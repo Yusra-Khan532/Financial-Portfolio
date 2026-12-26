@@ -1,0 +1,3324 @@
+{
+ "schema": 1,
+ "doc_id": "K047",
+ "path": "/learn/knowledge/mutual-funds/value-contra-and-focused-funds",
+ "title": "Value, Contra and Focused Funds",
+ "category": "Mutual Funds, ETFs & Fund Investing",
+ "sub": "What the scheme documents of these funds say they do, what they actually own, how long the style has lagged, and what owning 30 stocks at most does to the risk from one company.",
+ "as_of": "2026-12-26",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "Value and contra funds are share funds that look for cheap or unpopular companies, and a focused fund is one that owns only a small number of companies. SEBI, the market regulator, sets that number at 30 stocks or fewer.",
+   "body_html": "<p>The three names answer different questions. Value and contra say how a manager looks for shares. Focused says how many shares the fund may own, and nothing about how they are found. So a focused fund can follow a value approach, and one of them says that it does.</p><p>The rules changed in 2026. Until then a fund house had to choose between a value fund and a contra fund. Since 26 February 2026 it may run both, if not more than 50% of the two portfolios is the same. Five contra funds have opened since, against three before.</p><p>The names promise less than they seem to. SEBI has no test for cheap or for contrarian, so each fund house writes its own. HDFC Value Fund uses numbers that can be checked. SBI Contra Fund describes a blend of growth and value. The five value funds whose portfolios FinLit read on 30 November 2026 had banks as their largest industry, and shared only 7.12% to 18.82% with an index fund that picks value shares by a fixed rule, though banks led that index fund as well.</p><p>The style has had one long wait. By FinLit's rule, which is set out in the metrics section, the middle value or contra fund was behind a Nifty 50 index fund on three-year returns for 34 month-ends in a row, from September 2018 to June 2021. The test counts only schemes that exist today, and part of the gap is company size and not style.</p><p>Few stocks means that one company matters more. In four focused funds the largest holding was 9.05% to 10.33% of the money. An index fund on the 50 largest companies was just as heavy at the top. This document describes these funds. It does not say whether anyone ought to own one.</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "Value, contra and focused are three of SEBI's equity fund categories: the first two are named for a way of choosing shares, and the third for how few shares the fund may own.",
+   "body_html": "<p>Value fund. A value fund is an open-ended equity scheme that follows a value investment strategy. In the words most of these funds use, that means looking for shares priced below what the business is judged to be worth. An open-ended scheme takes in and pays out money on an ongoing basis.</p><p>Contra fund. A contra fund is an open-ended equity scheme that follows a contrarian strategy: it looks at companies that other investors have turned away from.</p><p>Focused fund. A focused fund is an open-ended equity scheme that owns 30 stocks at most. It also states where it intends to focus: multi cap (companies of all sizes), large cap, mid cap or small cap.</p><p>The minimum in shares is the same for all three, and FinLit's <a href=\"/learn/economy/mutual-fund-categories\">mutual fund categories page</a> records it beside the rule for every other category.</p><h3>Cheap and unpopular are not the same thing</h3><p>Value and contra are often spoken of as one. Aditya Birla Sun Life's scheme document draws the line between them. In value investing there is a gap between what a company is worth underneath and what the market thinks of it. In contrarian investing the share \"is out of favor and is trading at a valuation lower than its recent past and not necessarily at a discount to its inherent value\".</p><p>So the yardstick differs. Value compares a price with the business. Contra compares today's price and mood with yesterday's. A share can pass one test and fail the other: one that has always been cheap is not out of favour, and one that has fallen from a very high price may still not be cheap.</p><p>Three measures come up again and again below. Price to earnings (P/E) is the share price divided by the earnings per share. Price to book (P/B) is the share price divided by the net assets per share. Dividend yield is the yearly dividend divided by the share price. Intrinsic value is something else: an estimate of what a business is worth, and each manager makes that estimate afresh.</p><h3>What the regulator leaves open</h3><p>SEBI describes the three types in a line each. It gives no measure for value and no test for contrarian. It fixes the minimum in shares, the count of stocks, the name and, for a pair of value and contra funds, the overlap. What the strategy means in practice is written by the fund house in the scheme information document (SID), the scheme's own rulebook. That is why this document reads those papers first and the portfolios second.</p><h3>How large the three groups are</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>30 November 2026</th><th>Schemes</th><th>Folios</th><th>Net assets (₹ crore)</th></tr></thead><tbody><tr><td>Value funds</td><td>24</td><td>50,35,180</td><td>1,51,811.27</td></tr><tr><td>Contra funds</td><td>6</td><td>41,49,636</td><td>79,585.52</td></tr><tr><td>Focused funds</td><td>28</td><td>57,01,810</td><td>2,00,224.70</td></tr><tr><td>The three together (FinLit's sum)</td><td>58</td><td></td><td>4,31,621.49</td></tr></tbody></table></div><p>Together they hold 10.5% of the money in open-ended equity schemes. The table comes from AMFI, the fund industry's association. Its list of 24 December 2026 already has 8 contra funds, with one whose first offer opened on 27 November and one on 1 December. A folio is an account with a fund house, so one person can have several.</p><p>In April 2019 value and contra funds held ₹58,196.25 crore and focused funds ₹37,392.52 crore. By November 2026 the first group was at 4.0 times that level, with ₹2,31,396.79 crore, and the second at 5.4 times. The rise mixes new money with higher share prices.</p><p>A few schemes make up much of each group. SBI Contra Fund alone had 60.3% of all contra money, ICICI Prudential Value Fund 42.3% of value money and SBI Focused Fund 27.6% of focused money. A figure for the whole group is therefore to a large part a figure for one fund.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "A value, contra or focused fund works from the words of its scheme document to a list of companies, and then to a wait, because a cheap or unpopular share can stay that way for years.",
+   "body_html": "<h3>Step 1: the document turns the word value into a test</h3><p>FinLit searched the investment strategy section of all 24 value fund documents. Of these, 16 name price to book or book value, and 15 name price to earnings or earnings per share. Intrinsic, assessed or fundamental value appears in 19. A company's or the market's own history is used in 12, and dividends or dividend yield in 10. A document can name several, so the counts overlap. One of the 24 speaks of valuations without naming any measure.</p><p>Naming a measure is not the same as being bound by it. Two documents go further and set a number:</p><ul><li>HDFC Value Fund aims to have at least 80% of its shares in companies that pass one of four checks. The trailing P/E or P/B, based on past results, is below the median of the stocks in its Nifty 500 benchmark, or below the stock's own five-year average. Any one is enough, and the portfolio is reviewed every month.</li><li>Tata Value Fund keeps at least 70% of net assets in shares whose P/E, on the last four quarters of earnings, is lower than that of the BSE Sensex.</li></ul><p>Even a numeric test is wide. By the first, a share can count because it is cheaper than half the index, or only because it is cheaper than it used to be.</p><h3>Step 2: a contra document names an attitude, not a measure</h3><p>None of the 8 contra documents names price to earnings or price to book in its investment strategy section. FinLit read the versions dated between July and November 2026. Seven of the eight use the word contrarian. Four of these, from ICICI Prudential, Mirae Asset, Motilal Oswal and WhiteOak Capital, also speak of market sentiment or of companies that are out of favour. Kotak's uses neither: it looks for sound companies whose market price is below their estimated intrinsic value, which is the language of a value fund.</p><p>Mirae Asset comes closest to a list that could be checked. Its signs are a sharp fall behind other shares, cuts in earnings estimates, few analysts following the company, and falling ownership by institutions. Bandhan's strategy says only that companies are picked \"within the contrarian investment theme\". It names no measure of what counts as contrarian.</p><h3>Step 3: the manager chooses, and the holdings show what the words meant</h3><p>FinLit read the full portfolios of five value funds for 30 November 2026. They are the ones whose files could be opened, not a sample of the 24.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Value fund</th><th>Stocks</th><th>Largest holding</th><th>Ten largest</th><th>Banks</th></tr></thead><tbody><tr><td>Nippon India</td><td>86</td><td>HDFC Bank 8.20%</td><td>39.23%</td><td>28.70%</td></tr><tr><td>Tata</td><td>36</td><td>ICICI Bank 10.21%</td><td>52.38%</td><td>21.83%</td></tr><tr><td>DSP</td><td>57</td><td>HDFC Bank 9.85%</td><td>39.92%</td><td>23.84%</td></tr><tr><td>UTI</td><td>63</td><td>HDFC Bank 8.87%</td><td>44.44%</td><td>30.63%</td></tr><tr><td>Quantum</td><td>36</td><td>HDFC Bank 6.45%</td><td>42.46%</td><td>24.13%</td></tr><tr><td>UTI Nifty 500 Index Fund (for comparison)</td><td>498</td><td>HDFC Bank 6.31%</td><td>31.11%</td><td>21.15%</td></tr></tbody></table></div><p>Banks were the largest industry in all five, and in each of them a little to clearly above the index fund. Four companies were in every one: HDFC Bank, ICICI Bank, Kotak Mahindra Bank and Infosys. Two of those are the largest holdings of the broad index fund as well. So a value label did not mean a portfolio of forgotten names.</p><p>DSP Value Fund had 80.40% of its money in the shares of 57 companies, some of them foreign. It also held two REITs, trusts that own property (1.57%), and four overseas funds (3.09%). SEBI counts REIT units as equity related instruments, so for its minimum the figure is at least 81.97%. The other four value funds had between 97.09% and 99.87% in shares and held no fund units.</p><p>An index fund that follows a value rule held a different list. UTI Nifty 500 Value 50 Index Fund was led by State Bank of India (5.86%), Grasim (5.39%), Power Grid (5.00%), Hindalco (4.94%) and NTPC (4.89%). Its largest industry was also banks, at 21.49%, followed by power at 11.57% and petroleum products at 10.88%. The five managed value funds had between 7.12% (Quantum) and 18.82% (Tata) in common with it. Two things called value, one chosen by people and one by a rule, were mostly different portfolios. <a href=\"/learn/economy/smart-beta-factor-etfs\">Smart-beta and factor ETFs</a> covers the funds that follow a rule.</p><h3>Contra portfolios look ordinary at the top too</h3><p>Financial services was the largest sector in the three contra funds whose factsheets were read: 33.04% at Invesco India, 24.74% at SBI and 22.13% at ICICI Prudential. After it came healthcare at Invesco India (11.28%), and oil, gas and consumable fuels at SBI (10.06%).</p><p>Company size can differ as well. ICICI Prudential's contra fund had its shares in large, mid and small companies in the ratio 46, 26 and 28, while its value fund had 86, 7 and 7.</p><p>The mix can move a long way while the name stays the same. Invesco publishes its own count of the value part of its contra fund. It was 59.00% in December 2020, 31.43% in April 2025 and 53.61% in July 2026. Between the last two dates the share it calls de-rated growth companies went from 43.46% to 7.10%. The labels are the fund house's own. Its presentation says that it tries to keep the value part at 60% or more, and each of the three counts is below that.</p><h3>Step 4: a focused fund leaves names out</h3><p>A focused fund makes a different choice. It can own large banks and small companies, cheap shares and dear ones, but not more than 30 of them. What sets it apart is what it does not own. DSP Focused Fund shows this most clearly: all 30 of its stocks were also in the same house's flexi cap fund, which had 67. The focused fund is close to a shorter version of the other, with 67.77% in common.</p><p>Elsewhere the two were further apart. The overlap between the focused and the flexi cap fund was 46.95% at Tata, 40.72% at UTI and 39.61% at Nippon India. The focused funds of the four houses also differed from each other: any two of them shared 29.51% to 35.77%.</p><h3>Step 5: the wait</h3><p>A cheap share brings a gain only if others come to pay more for it, and no document says when that will be. Templeton India Value Fund buys at a discount to intrinsic value for the long term, with low turnover as a result. Invesco India Contra Fund's document says that its style may lag the market in strong upward or downward cycles. Axis Value Fund names the other danger, the value trap: a share that looks cheap because the business is weak.</p><p>The metrics section measures how long the longest wait has been in India, and the cases section tells what happened to the money in the meantime.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "Funds with the same label can differ a good deal: value funds by the kind of test, contra funds by how much they say about what makes a share unpopular, and focused funds by company size.",
+   "body_html": "<h3>Value funds, by the kind of test</h3><ul><li>A numeric line. HDFC and Tata set a share of the portfolio and a P/E or P/B comparison, as told above.</li><li>Several ratios and the manager's judgement. Bandhan Value Fund compares EV/sales (the value of the whole business, debt included, against its sales), P/E, P/B, dividend yield and free cash flow yield with broad indices and with sector peers. Axis Value Fund lists discounted cash flow, P/E, P/B and price to sales as possible measures.</li><li>An estimate of intrinsic value. Templeton India Value Fund is the plainest case.</li><li>A house method. quant Value Fund follows the firm's own framework of valuation, liquidity, risk appetite and time, and also names turnarounds and cases where value could be unlocked.</li></ul><p>The border with contra is not firm. Canara Robeco Value Fund explains its bargains by overreaction to short-term news and asks for a margin of safety, a cushion between price and estimated worth. Other houses use that kind of language for their contra funds.</p><h3>The eight contra funds</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Contra fund</th><th>Date, and what it marks</th><th>What it looks for, by its own document</th></tr></thead><tbody><tr><td>SBI</td><td>5 July 1999 (inception)</td><td>Companies \"within the contrarian investment theme\", in \"a blend of growth and value\"</td></tr><tr><td>Kotak</td><td>27 July 2005 (inception)</td><td>Sound companies priced below an estimate of intrinsic value</td></tr><tr><td>Invesco India</td><td>11 April 2007 (units allotted)</td><td>Companies below fundamental value, companies in a turnaround, and growth companies at attractive valuations</td></tr><tr><td>Motilal Oswal</td><td>8 May 2026 (launch date on AMFI's page)</td><td>Sound companies marked down by sentiment, the economy or short-term factors; the house's quality and growth filter may also apply</td></tr><tr><td>Bandhan</td><td>10 August 2026 (offer opened)</td><td>Companies \"within the contrarian investment theme\", of all sizes</td></tr><tr><td>ICICI Prudential</td><td>15 October 2026 (units allotted; launch date on AMFI's page 28 September)</td><td>Cases where prevailing sentiment has led to potential mispricing, in a stock, a sector, a theme or the market</td></tr><tr><td>Mirae Asset</td><td>27 November 2026 (offer opened)</td><td>Out-of-favour signs such as sharp underperformance and falling institutional ownership</td></tr><tr><td>WhiteOak Capital</td><td>1 December 2026 (offer opened)</td><td>Companies, sectors or themes out of favour but with strong long-term fundamentals</td></tr></tbody></table></div><p>Only the first three have a record longer than a few months. Any statement about how contra funds have done over years is a statement about these three.</p><h3>Focused funds: by size, and sometimes by style</h3><p>In 27 of the 28 focused fund documents the focus is multi cap, or a spread over large, mid and small companies. quant Focused Fund is the exception, with a \"maximum 30 large cap stocks\". One of the 28 documents, Sundaram's, dates from March 2023, so its present wording was not read. UTI is the only house that puts the number in the name: UTI Focused Fund (30 stocks).</p><p>The count says nothing about style, so a focused fund can have one of its own. Old Bridge Focused Fund describes \"out of favour\" businesses whose price reflects weak earnings, with low debt and a margin of safety. By its text it could pass for a value or a contra fund. Franklin India Focused Equity Fund kept the aim it had before it became a focused fund, which is to own companies with high growth rates or potential. Both carry the same category label.</p><p>Shares abroad are possible as well. SBI Focused Fund had 7.43% in Alphabet and 9.40% in foreign shares in all on 30 November 2026.</p><h3>Close neighbours</h3><p><a href=\"/learn/knowledge/mutual-funds/dividend-yield-funds\">Dividend Yield Funds</a> choose shares by the dividend and are a category of their own. <a href=\"/learn/knowledge/mutual-funds/flexi-cap-and-multi-cap-funds\">Flexi-Cap and Multi-Cap Funds</a> have no limit on the number of stocks and no style in their name. <a href=\"/learn/knowledge/corporate-finance/factor-investing\">Factor Investing</a> deals with value as a trait of shares that can be measured by a rule. The funds in this document are run by managers who may read the word in their own way.</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "These funds can be described by the price paid for earnings, overlap, concentration, the loss from one company, the wait against an index fund, the spread between funds, and cost with turnover.",
+   "body_html": "<h3>1. What a fund pays for earnings and assets</h3><p>P/E = share price ÷ earnings per share. P/B = share price ÷ net assets per share. For a fund, the house averages these over the shares it owns. A lower figure means that each rupee of earnings or net assets costs less.</p><p>One of the factsheets read, Aditya Birla Sun Life's, prints both for its schemes. It does not say how the average is made or which year's earnings are used. So the table compares funds of this one house and cannot be set beside another's.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Aditya Birla Sun Life, 30 November 2026</th><th>P/E</th><th>P/B</th><th>Dividend yield</th></tr></thead><tbody><tr><td>Value Fund</td><td>28.17</td><td>3.45</td><td>0.96</td></tr><tr><td>Flexi Cap Fund</td><td>32.16</td><td>4.34</td><td>0.79</td></tr><tr><td>Focused Fund</td><td>33.34</td><td>4.04</td><td>0.76</td></tr><tr><td>Large Cap Fund</td><td>30.48</td><td>5.06</td><td>1.00</td></tr></tbody></table></div><p>In this house the value fund did pay less: its P/E was 3.99 points below that of the flexi cap fund, and its P/B was the lowest of the four. On dividend yield the large cap fund was a little higher than the value fund. The focused fund had the highest P/E, which fits a label that speaks of number and not of price.</p><h3>2. Overlap: how much two funds share</h3><p>Overlap adds up the smaller weight of each share that two funds have in common. <a href=\"/learn/knowledge/mutual-funds/mutual-fund-portfolio-overlap\">Mutual Fund Portfolio Overlap</a> explains the method. The table gives one day, 30 November 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fund house</th><th>Value and flexi cap</th><th>Value and focused</th><th>Focused and flexi cap</th></tr></thead><tbody><tr><td>Nippon India</td><td>48.53%</td><td>29.97%</td><td>39.61%</td></tr><tr><td>DSP</td><td>47.27%</td><td>38.02%</td><td>67.77%</td></tr><tr><td>Quantum</td><td>46.28%</td><td>no focused fund</td><td>no focused fund</td></tr><tr><td>UTI</td><td>27.88%</td><td>37.77%</td><td>40.72%</td></tr><tr><td>Tata</td><td>22.81%</td><td>22.00%</td><td>46.95%</td></tr></tbody></table></div><p>The same pair of labels gives anything from about a fifth to about a half. Nippon India's own table prints 48.55% for its value and flexi cap funds, next to 48.53% in FinLit's sum.</p><p>Value funds of different houses are not copies of each other either. The ten pairs among the five value funds shared 21.52% (Tata and Quantum) to 44.78% (DSP and UTI), with a middle value of 34.75%. With the Nifty 500 index fund they shared 23.70% to 42.27%. A contra fund was no further away: Invesco India's shared at least 16.11% with Tata's value fund and at least 33.82% with UTI's. Those are lower bounds, because its factsheet lists only holdings of 1% or more.</p><p>Other pairs can be closer than one would guess. UTI's own disclosure for November 2026 puts its value fund at 72.93% with its ELSS fund, 66.07% with its dividend yield fund and 53.02% with its large cap fund. None of these pairs falls under the 50% limit, which for a value fund concerns only a contra fund of the same house.</p><h3>3. Concentration: how many stocks the money really sits in</h3><p>The count of stocks hides how the money is spread. DSP Focused Fund owned 30 stocks. The ten largest made up 53.11%, and the smallest was 0.09%.</p><p>One way to put the spread in a single number is to ask how many equal holdings would be as concentrated. Square each holding's share of the money in stocks, add the squares up, and divide one by the sum. For DSP Focused Fund the squares add up to 0.0496, so its 30 stocks work like about 20.2 equal ones. Thirty equal holdings would be 3.33% each.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fund, 30 November 2026</th><th>Stocks</th><th>Largest holding</th><th>Five largest</th><th>Ten largest</th><th>Works like this many equal holdings</th></tr></thead><tbody><tr><td>Nippon India Focused</td><td>30</td><td>9.71%</td><td>35.77%</td><td>53.93%</td><td>21.4</td></tr><tr><td>Tata Focused</td><td>29</td><td>9.05%</td><td>33.29%</td><td>52.64%</td><td>21.0</td></tr><tr><td>DSP Focused</td><td>30</td><td>10.33%</td><td>35.66%</td><td>53.11%</td><td>20.2</td></tr><tr><td>UTI Focused</td><td>30</td><td>9.06%</td><td>34.22%</td><td>54.44%</td><td>22.4</td></tr><tr><td>Tata Value</td><td>36</td><td>10.21%</td><td>31.75%</td><td>52.38%</td><td>23.0</td></tr><tr><td>Nippon India Value</td><td>86</td><td>8.20%</td><td>25.05%</td><td>39.23%</td><td>38.5</td></tr><tr><td>UTI Nifty 50 Index</td><td>50</td><td>11.09%</td><td>38.22%</td><td>54.68%</td><td>22.5</td></tr><tr><td>UTI Nifty 500 Index</td><td>498</td><td>6.31%</td><td>21.75%</td><td>31.11%</td><td>65.2</td></tr></tbody></table></div><p>Two readings follow. Tata's value fund was almost as concentrated as its focused fund without carrying the name. And an index fund on the 50 largest companies was as heavy at the top as the focused funds. The difference lies in who chooses the heavy names: an index rule in one case, a manager in the other.</p><p>Factsheets of other houses show the same range. The ten largest came to 59.75% at SBI Focused Fund, 49.75% at ICICI Prudential's, 43.28% at Invesco India's and 42.85% at Aditya Birla Sun Life's. The flexi cap funds of Nippon India, Tata, DSP and UTI had 53 to 82 stocks and 36.47% to 46.66% in ten of them.</p><h3>4. What one company can do</h3><p>Loss to the fund = weight of the holding × fall of the holding. The table assumes that the largest holding, or each of the five largest, loses half its price while everything else stands still. It is an illustration and not a forecast. No holding named here is expected to do this.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fund, weights of 30 November 2026</th><th>Largest holding halves: points lost</th><th>Five largest halve: points lost</th></tr></thead><tbody><tr><td>Nippon India Focused</td><td>4.9</td><td>17.9</td></tr><tr><td>Tata Focused</td><td>4.5</td><td>16.6</td></tr><tr><td>DSP Focused</td><td>5.2</td><td>17.8</td></tr><tr><td>UTI Focused</td><td>4.5</td><td>17.1</td></tr><tr><td>UTI Nifty 500 Index</td><td>3.2</td><td>10.9</td></tr></tbody></table></div><p>On an assumed ₹1,00,000 in DSP Focused Fund, the first case is a loss of ₹5,165. In the Nifty 500 index fund the same event costs a little over three points instead of about five. The gap widens with the second case, where several large holdings are hit together. In all four focused funds the two or three heaviest names were banks, so the five largest are not five separate risks.</p><p><a href=\"/learn/knowledge/mutual-funds/portfolio-turnover-and-concentration\">Portfolio Turnover and Concentration</a> takes the measures of concentration further.</p><h3>5. The wait: how long the style has lagged</h3><p>The rule, the same for every group and date:</p><ul><li>Funds. Every scheme under AMFI's Value, Contra and Focused headings on 24 December 2026, Regular plan, growth option, with NAVs from April 2006 or the first one after that.</li><li>Yardstick. UTI Nifty 50 Index Fund, Regular plan, growth option, so that costs are inside both sides.</li><li>Measure. At each month-end, the yearly return over the last three years. The month-end NAV is the last one that each fund printed in the calendar month. The group's middle fund (the median: half did better, half worse) is set against the index fund. At least five schemes are needed.</li><li>A lag. Twelve or more month-ends in a row with the middle fund behind. It ends at the first month-end when the middle fund is level or ahead.</li></ul><p>What the rule cannot do. It uses only schemes alive today, so funds that were closed or merged are missing. Some of the schemes had another name or mandate before 2018. And the Nifty 50 holds only large companies, while many of these funds own smaller ones as well, so part of any gap is size and not style.</p><h3>What the test found</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Group</th><th>Month-ends tested</th><th>Lags of 12 or more</th><th>Widest gap in the lag: middle fund and index fund, % a year</th></tr></thead><tbody><tr><td>Value and contra</td><td>212, from April 2009</td><td>One: September 2018 to June 2021, 34 month-ends</td><td>3.46 and 10.89, December 2020</td></tr><tr><td>Value alone</td><td>212, from April 2009</td><td>One: September 2018 to December 2021, 40 month-ends</td><td>2.73 and 10.89, December 2020</td></tr><tr><td>Focused</td><td>197, from July 2010</td><td>One: July 2018 to June 2021, 36 month-ends</td><td>6.69 and 10.89, December 2020</td></tr></tbody></table></div><p>The middle value or contra fund was behind in 47 of 212 month-ends, or 22.2%. Most of those fall in the one long lag. The three older contra funds are too few for the rule. Looked at anyway, they show no run of 12 months behind.</p><p>The index fund's NAV went from ₹67.6567 at the end of 2017 to ₹92.2614 at the end of 2020, which is 10.89% a year. The middle value or contra fund had 3.46%, about 7.4 points a year less. On an assumed ₹1,00,000 that is ₹1,10,743 against ₹1,36,357 after the three years, before tax. The widest lead the other way was in October 2016: 23.73% a year against 11.84%, with all 13 funds ahead.</p><p>Single funds differ a good deal from the middle. Among those with three-year records from 2009, Kotak Contra Fund was behind the index fund in 9% of month-ends, and JM Value Fund and Sundaram Value Fund in 42% each.</p><p>The same comparison at the end of every March shows how the gap has come and gone:</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Three years to March</th><th>Middle value or contra fund, % a year</th><th>Nifty 50 index fund, % a year</th></tr></thead><tbody><tr><td>2010</td><td>19.16</td><td>10.12</td></tr><tr><td>2011</td><td>12.94</td><td>6.62</td></tr><tr><td>2012</td><td>28.35</td><td>19.90</td></tr><tr><td>2013</td><td>2.88</td><td>2.65</td></tr><tr><td>2014</td><td>6.89</td><td>4.89</td></tr><tr><td>2015</td><td>23.63</td><td>17.54</td></tr><tr><td>2016</td><td>17.71</td><td>11.43</td></tr><tr><td>2017</td><td>21.26</td><td>11.86</td></tr><tr><td>2018</td><td>11.67</td><td>6.97</td></tr><tr><td>2019</td><td>14.51</td><td>15.62</td></tr><tr><td>2020</td><td>-7.18</td><td>-1.19</td></tr><tr><td>2021</td><td>9.16</td><td>14.20</td></tr><tr><td>2022</td><td>15.91</td><td>15.44</td></tr><tr><td>2023</td><td>30.08</td><td>27.40</td></tr><tr><td>2024</td><td>22.39</td><td>15.90</td></tr><tr><td>2025</td><td>17.99</td><td>11.35</td></tr><tr><td>2026</td><td>15.25</td><td>9.65</td></tr></tbody></table></div><p>The index fund led at three of these 17 dates, in 2019, 2020 and 2021. This is a record of past prices. It gives no rule for when a lag begins or ends.</p><h3>A broader yardstick</h3><p>A Nifty 500 index fund holds mid-sized and smaller companies too. The one used here is Motilal Oswal's, Regular plan, growth option, under the same rule. Its three-year record starts only in September 2022, after the long lag. Since then the middle value or contra fund was behind it in none of 51 month-ends. The middle focused fund was behind in 13 of 51, or 25.5%, and the longest run was nine, from February to October 2023. Against the Nifty 50 index fund the same focused group was behind in 5 of those 51. So the yardstick decides part of the answer.</p><p>To November 2026 the three-year figures were 11.21% a year for the middle value or contra fund, 9.99% for the Nifty 50 index fund and 10.66% for the Nifty 500 index fund. <a href=\"/learn/knowledge/mutual-funds/rolling-returns-vs-point-to-point-returns\">Rolling Returns vs Point-to-Point Returns</a> explains why one end date is never enough.</p><h3>6. The spread inside the group</h3><p>A middle fund hides the ends. Over the five years to November 2026 the 17 value funds with a record returned between 8.79% and 16.03% a year, a spread of 7.24 points. The 22 focused funds returned between 5.11% and 18.23%, a spread of 13.12 points. In the single year 2022 the focused funds ran from -14.5% to 18.3%, or 32.8 points from end to end.</p><p>Fewer stocks leave more to each choice, and a wider spread fits that. But the figures do not prove the link, because focused funds also differ in company size and style.</p><h3>7. Cost and turnover</h3><p>On 30 November 2026 the middle Regular plan cost 2.26% a year among value funds, 2.64% among contra funds and 2.18% among focused funds. Direct plans were at 1.24%, 1.27% and 1.09%. On an assumed ₹1,00,000 at the value fund rates that is ₹2,260 against ₹1,240 for one year.</p><p>The contra figure is pushed up by new funds. The three older ones charged 1.60% to 2.00%. The three 2026 funds with a figure on that day charged 3.28% to 5.52%. The highest belongs to ICICI Prudential Contra Fund, then six weeks old, and is a one-day figure: its base expense ratio was 1.75%, and brokerage and government levies came on top. <a href=\"/learn/knowledge/mutual-funds/direct-vs-regular-plans\">Direct vs Regular Plans</a> explains the two plans.</p><p>Turnover says how much a fund trades for its size. SEBI's Master Circular defines it as the lower of purchases and sales divided by average assets. Houses print it for different periods, and with or without derivatives, so the figures below are shown as printed and are not ranked.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fund</th><th>Turnover as printed</th><th>Date and basis printed</th></tr></thead><tbody><tr><td>Templeton India Value</td><td>31.81%</td><td>30 September 2026</td></tr><tr><td>HDFC Value</td><td>21.38%</td><td>30 September 2026, without derivatives</td></tr><tr><td>Quantum Value</td><td>18.68%</td><td>no date</td></tr><tr><td>DSP Value</td><td>1.32 times</td><td>no date</td></tr><tr><td>quant Value</td><td>3.45 times</td><td>30 September 2026</td></tr><tr><td>SBI Contra</td><td>1.43 times</td><td>31 October 2026</td></tr><tr><td>HDFC Focused</td><td>17.39%</td><td>30 September 2026, without derivatives</td></tr><tr><td>Old Bridge Focused</td><td>0.17</td><td>30 September 2026</td></tr><tr><td>Nippon India Focused</td><td>0.66</td><td>30 September 2026</td></tr><tr><td>UTI Focused</td><td>0.85</td><td>30 September 2026</td></tr><tr><td>DSP Focused</td><td>0.29 times</td><td>no date</td></tr><tr><td>quant Focused</td><td>6.87 times</td><td>30 September 2026</td></tr></tbody></table></div><p>SBI Contra Fund shows why the basis matters. Its November factsheet gives 0.16 for shares alone and 1.39 with derivatives. The same fund looks calm by one figure and busy by the other.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "In India the regulator fixes how much of these funds is in shares, how many stocks a focused fund may own and how far a value and a contra fund may overlap, and leaves the style itself to the fund house.",
+   "body_html": "<h3>Both a value and a contra fund, since February 2026</h3><p>A fund house may now run a value fund and a contra fund side by side. The condition is in SEBI's circular of 26 February 2026: the \"scheme portfolio overlap between the two schemes shall not be more than 50%\". Overlap is worked out for every day and averaged over the quarter.</p><p>Under the older rule a house could have only one of the two. It ran from October 2017 until February 2026 and has ended. The minimum in shares was 65% in that period and is 80% now.</p><p>The final text differs from the draft. The consultation paper of July 2025 had proposed that the 50% limit apply at any point in time, checked when the money from a new fund offer is invested and then every half year. It had also kept the minimum at 65%.</p><p>Neither the circular nor the Master Circular of March 2026 says what follows if a value and contra pair goes over 50%. The draft had a step for that: 30 business days to rebalance, up to 30 more with the investment committee's leave, and then an exit without exit load for investors in both schemes. The final text does not carry it.</p><p>Two houses had both kinds on AMFI's list of 24 December 2026: Bandhan and ICICI Prudential. For ICICI Prudential only a lower bound of the overlap can be given. HDFC Bank was the one share in the ten largest holdings of both funds on 30 November 2026, at 10.15% of the value fund and 9.67% of the contra fund, so the overlap was at least 9.67%. That is one day and a part of the portfolio. It is not the quarterly average that SEBI's limit uses, and says nothing about whether the limit was met. The full portfolios of these two houses could not be opened on 26 December 2026.</p><h3>What thirty stocks means</h3><p>The limit counts more than the shares a fund owns outright. In a letter of October 2023, now in SEBI's published collection of policy letters, SEBI said that Nifty or Bank Nifty futures and options count as exposure to every stock in the index, unless they are a perfect hedge. A focused fund with an index future can therefore pass 30 stocks without buying a single extra share.</p><p>The scheme must also say where it intends to focus, by company size. No rule read here asks for the stocks to be of equal weight.</p><h3>The limit on one company</h3><p>A scheme may not invest more than 10% of its NAV in the shares of any one company. NAV here means the scheme's net assets. Index funds, ETFs and sector or thematic schemes are outside this limit, and that is how an index fund can have 11.09% in one bank.</p><p>On 30 November 2026 four of the actively managed funds read had a holding a little above 10%: DSP Focused Fund (HDFC Bank 10.33%), Tata Value Fund (ICICI Bank 10.21%), ICICI Prudential Value Fund (ICICI Bank 10.19% and HDFC Bank 10.15%) and DSP Flexi Cap Fund (HDFC Bank 10.01%). The files do not say how the weights got there. If a scheme passes a limit of this kind through no act of its fund house, SEBI's Master Circular gives it 30 business days to rebalance. So a weight above 10% on one day does not by itself show a breach, and this document draws no conclusion from it.</p><h3>What else may be in the portfolio</h3><p>Up to 20% can sit outside the core. SEBI allows other equity, money market and other liquid instruments, gold and silver instruments and InvITs (infrastructure investment trusts) there, each within its own ceiling. If the split moves out of line through no trade of the fund, the scheme has 30 business days to put it right, and its investment committee may add up to 60 more.</p><h3>Benchmark and disclosure</h3><p>The first benchmark of such a scheme reflects its category. A second one that reflects the manager's style is optional, so a value fund need not be measured against a value index. ICICI Prudential's value and contra funds both use the Nifty 500 TRI. <a href=\"/learn/knowledge/mutual-funds/benchmark-selection-and-peer-comparison\">Benchmark Selection and Peer Comparison</a> goes further into the choice.</p><p>Each house also publishes, every month, how far its own schemes overlap by category. This is where Nippon India's and UTI's figures in the metrics section come from. <a href=\"/learn/knowledge/mutual-funds/mutual-fund-portfolio-disclosure\">Mutual Fund Portfolio Disclosure</a> describes the monthly portfolio files.</p><h3>Tax</h3><p>The tax follows the kind of fund, not its style. Units of an equity oriented fund on which securities transaction tax is charged come under two sections of the Income-tax Act, 2025. Under section 196 (earlier section 111A) short-term gains are taxed at 20%. Under section 198 (earlier section 112A) long-term gains above ₹1,25,000 in a tax year are taxed at 12.5%.</p><p>An assumed example: a long-term gain of ₹2,00,000 and a short-term gain of ₹60,000 in one tax year. The long-term part above the limit is ₹75,000, and the tax on it is ₹9,375. The tax on the short-term gain is ₹12,000. The example uses these two rates only and leaves everything else out. Three laws of 2026 were read for changes, and none of them amends the two sections: the Finance Act, the Income-tax (Amendment) Ordinance (No. 2 of 2026) and the Taxation and Other Laws (Amendment) Act (No. 21 of 2026). <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a> has the holding periods and the other cases.</p><h3>Pending changes</h3><p>For value, contra and focused funds FinLit found no change waiting at SEBI. The search went by title only, through three of its lists: circulars (27 October to 23 December 2026), consultation papers (11 August to 24 December 2026) and press releases (5 October to 22 December 2026). The table of announced changes below has one entry, and it is American.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "Other markets treat the same two questions by law: how much of a fund may sit in one company, and whether a fund with value in its name has to own what the name says.",
+   "body_html": "<h3>Few stocks: the American and the European way</h3><p>The United States sorts funds by how they spread their money, not by a count of stocks. A \"diversified\" fund keeps at least 75% of its assets where no single company is above 5% of the fund or 10% of that company's votes. A \"non-diversified\" fund is any other management company. A fund needs a vote of its own shareholders to move from the first kind to the second. India's focused category works with a number of stocks instead.</p><p>The European Union limits weights. The figures below are from the text of its directive for retail funds (UCITS) as it stood on 31 December 2020; later changes were not read. A fund may put 5% in one issuer. A member country may raise that to 10%, but then all holdings above 5% together may not pass 40% of assets.</p><p>Set beside that European test, the four Indian focused funds would pass one half easily. Their holdings above 5% added up to 31.33% at Nippon India, 29.28% at UTI, 29.04% at Tata and 26.61% at DSP. On the other half, DSP's largest holding of 10.33% was above the 10% line. The European rule does not apply to them; the comparison only gives a sense of scale.</p><h3>The word value in a name</h3><p>In 2023 the American regulator extended its fund names rule to words such as \"value\" and \"growth\". A fund with such a word adopts a policy to keep at least 80% of its assets in what the name suggests. Fund groups under $1 billion had until 11 December 2026, and larger ones until 11 June 2026. India's 80% is a different thing: it is a minimum in shares, and does not say that 80% has to be in value shares.</p><h3>What research abroad says about value</h3><p>The figures here are about foreign markets and about shares, not about Indian funds.</p><ul><li>A Federal Reserve Board staff paper finds that American value shares beat growth shares by 0.53% a month from July 1926 to December 2010. For January 1990 to December 2010 it finds 0.29% a month, too little to be told apart from chance. From July 1963 to December 2010 the figure is 0.55%. It is a preliminary paper and gives its authors' views, not the Board's.</li><li>Members of a New York Fed advisory panel spoke in May 2021 of \"cumulative returns close to zero since 1990\" for the American value premium. They linked the poor run in the pandemic to shocks to profits, discount rates and volatility, and to the different industries that value and growth companies sit in.</li><li>A box in the BIS Quarterly Review of February 2022 says growth shares beat value shares by nearly 40% in the course of 2020, and that investors turned back towards value from early 2021. It finds growth shares almost twice as sensitive to interest rates.</li></ul><p>These are the views of their authors and members. No study by the RBI or SEBI of a value premium in Indian shares or funds was found by web search on 26 December 2026, so none of this is carried over to India.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Indian records show how these labels work in practice: a rule reversed, a limit that was passed, a long wait, two renamed funds and a changed benchmark.",
+   "body_html": "<h3>One of the two, then both (2017 to 2026)</h3><p>What happened. For more than eight years SEBI let a fund house offer \"either Value fund or Contra fund\". On 26 February 2026 it allowed both, with the limit on overlap.</p><p>Why. The consultation paper of July 2025 speaks of room for product innovation. It also says that SEBI had found significant overlap between some schemes, so that clear limits were felt necessary. It gives no separate reason for ending the choice between the two.</p><p>What changed after. Five contra funds opened between May and December 2026. ICICI Prudential's document lists \"Portfolio Overlap Risk\": to stay within the limit, the manager may have to change holdings whatever their merit, and that can add trading cost. So a rule meant to keep two funds apart can itself lead to trades.</p><h3>Focused funds with more than thirty stocks (2019 to 2023)</h3><p>What happened. SEBI checked focused funds for April 2019 to March 2023. Three schemes had owned more than 30 stocks through their own trades, for 1 to 88 days. Twelve had Nifty or Bank Nifty futures and options that spread them over more than 30. SEBI named no scheme.</p><p>Why it mattered. SEBI reasoned that a position in an index is like a position in all its stocks, so a focused fund with Nifty 50 futures has exposure to more than 50 stocks unless the hedge is perfect. It wrote that such a scheme cannot be said to be true to label, meaning that it was not what its name says.</p><p>What changed after. The letter of 19 October 2023 gave the schemes one month to rebalance and asked AMFI to confirm that all members complied. No later result of the check was among the texts read.</p><h3>The long wait and the money that left (2018 to 2021)</h3><p>What happened. The middle value or contra fund fell behind the Nifty 50 index fund on three-year returns in September 2018 and stayed there for 34 month-ends. At the widest point, in December 2020, none of the 15 funds in the test was ahead. Single years tell the same story: in 2018 the middle fund lost 8.4% while the index fund gained 4.3%, and in 2019 it gained 2.6% against 13.2%.</p><p>Why. No Indian official source that gives a reason was found, so none is given here. The foreign research in the section above describes a slump in value shares in the same years, but that is not proof for India. Part of the gap is size, as the metrics section says.</p><p>What changed after. Investors took out more than they put in for ten months in a row, from July 2020 to April 2021, ₹9,873.60 crore in all. The largest month was December 2020, with ₹1,640.92 crore, which was also the month of the widest gap. In July 2021 the middle fund was back in front, at 13.70% a year against 12.52%. Net money returned from the year to March 2023:</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Year to March</th><th>Value and contra: net money in (₹ crore)</th></tr></thead><tbody><tr><td>2020</td><td>-1,930.46</td></tr><tr><td>2021</td><td>-8,829.32</td></tr><tr><td>2022</td><td>-27.54</td></tr><tr><td>2023</td><td>7,743.77</td></tr><tr><td>2024</td><td>14,824.53</td></tr><tr><td>2025</td><td>21,797.07</td></tr><tr><td>2026</td><td>13,411.19</td></tr></tbody></table></div><p>The two records fit together in time. They do not show that one caused the other, and what each investor earned or lost is not in these figures.</p><h3>A growth fund becomes a value fund (2018)</h3><p>What happened. On 4 June 2018 Templeton India Growth Fund became Templeton India Value Fund. On the same day Franklin India High Growth Companies Fund became Franklin India Focused Equity Fund, with 30 stocks at most.</p><p>Why. The fund house's notice gives SEBI's circulars of October and December 2017 on scheme categories as the reason.</p><p>What changed after. Less than the names suggest. The first fund already had a value index, the MSCI India Value, as one of its two benchmarks. The second kept its aim of owning companies with high growth rates or potential. A record that crosses June 2018 therefore runs under two names, and the name alone does not tell how much of the approach changed.</p><p>Other schemes changed names too. HDFC Focused Fund was once HDFC Core & Satellite Fund, and Tata Value Fund was Tata Equity P/E Fund.</p><h3>A value fund leaves its value index (2022 and 2025)</h3><p>What happened. On 1 January 2022 ICICI Prudential Value Discovery Fund moved its benchmark from the Nifty 500 Value 50 TRI, an index of value shares, to the Nifty 500 TRI, a broad one. On 16 June 2025 it became ICICI Prudential Value Fund.</p><p>Why. The scheme's factsheet gives the dates and not the reasons. SEBI's rule on benchmarks had begun a month before the first change, but no document read links the two.</p><p>What changed after. This fund, with 42.3% of all value fund money, is now compared with the broad market. The comparison answers whether the fund did better than shares in general. It no longer answers whether the manager did better than a simple value rule.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "Choosing one of these funds hands the manager one or both of two decisions that a broad index fund leaves out: which shares count as cheap or unpopular, and how few of them to own.",
+   "body_html": "<h3>For an investor</h3><p>The result can part from the market's for years, in both directions. Over three years the middle value or contra fund was far ahead of the Nifty 50 index fund in October 2016, at 23.73% a year against 11.84%, and far behind it in December 2020, at 3.46% against 10.89%. These figures count only the funds alive today, and part of each gap can come from company size.</p><p>Two funds with the same label are not the same product. Over five years the best and the worst of the focused funds were further apart than those of the value funds.</p><p>A second fund may add less than its name suggests. A person with both DSP's flexi cap and its focused fund had two funds and 67.77% in common on 30 November 2026. At Tata the value and the flexi cap fund shared 22.81%. <a href=\"/learn/knowledge/corporate-finance/portfolio-diversification-and-asset-allocation\">Portfolio Diversification and Asset Allocation</a> looks at the whole of a person's money.</p><h3>For fund houses</h3><p>A second heading is open to houses that had only one, and five contra launches in 2026 show that it is being used. A house with both has to watch the overlap of the two every quarter. Two value funds also opened in the year: NJ in July and Bank of India in August.</p><h3>For the flow of money</h3><p>Money into these funds has gone up and down with time. Value and contra funds took in ₹6,365.15 crore net from April to November 2026, but November itself was negative for both, with ₹960.45 crore going out. Focused funds took in ₹7,459.43 crore in the same eight months, and no month was negative. Their one negative year since FY2019-20 was FY2023-24, with ₹4,060.21 crore out.</p><p>Because a few schemes hold a large part of each group, money moving in or out of one of them can move the figure for all.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "The main risks are a share that is cheap for good reason, a long time behind the market, one company with a large weight, and a name that says less than it seems to.",
+   "body_html": "<h3>Risks in the funds</h3><ul><li><b>Value trap.</b> A share can look cheap because the business is weak. Axis Value Fund's own document warns of it. A low P/E does not tell the two cases apart.</li><li><b>A long wait.</b> Among the funds alive today, the one long lag lasted 34 month-ends for value and contra funds together and 40 for value funds alone, measured against an index fund of large companies only. Nothing in the record says how long another would last.</li><li><b>One company.</b> With 9% to 10% in one share, bad news about that company reaches the whole fund. The half-price table in the metrics section shows the size.</li><li><b>Several holdings of one kind.</b> Banks were the largest industry in all five value funds read. A fall in banks would reach several large holdings at the same time.</li><li><b>Selling.</b> Old Bridge Focused Fund's document says that a portfolio of up to 30 companies may be more volatile than other diversified equity schemes, and expects a higher liquidity risk, the risk of not being able to sell when wanted.</li><li><b>Style that moves.</b> Invesco's own count of value in its contra fund went from 31.43% to 53.61% in fifteen months. Such a change can be the manager's job, and still make last year's fund a poor guide to this year's.</li><li><b>Trading forced by a limit.</b> A manager may have to change holdings to stay within the overlap limit.</li></ul><h3>Mistakes in reading the figures</h3><ul><li>Taking the label as a measure. SEBI has no test for cheap or contrarian, and the documents range from a numeric line to a sentence.</li><li>Counting stocks and not weights. Thirty stocks worked like 20.2 to 22.4 equal ones in the four focused funds.</li><li>Taking an index fund as widely spread by nature. The Nifty 50 index fund had 54.68% in ten stocks.</li><li>Reading a record across a change of name or mandate as if it were one fund.</li><li>Comparing turnover, or a one-day expense ratio of a new fund, without looking at how each was worked out.</li><li>Reading a period of strong or weak returns as a sign of what comes next. The record here holds one long lag, and one case is no pattern.</li></ul><h3>Limits of this evidence</h3><p>The return test leaves out funds that were closed or merged, and those may have done worse or better. Portfolios were read in full for five houses only, because their files could be opened, and for one day. The P/E and P/B figures come from one house. Concentration makes a fund depend more on each choice; it does not say whether the choices will be good.</p>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "A handful of documents, most of them monthly, show whether one of these funds still does what its name and its own paper say.",
+   "body_html": "<ul><li><b>The scheme information document.</b> The investment strategy section: which measure is named, and whether a number is attached. <a href=\"/learn/knowledge/mutual-funds/scheme-documents-sid-kim-sai\">Scheme Documents: SID, KIM and SAI</a> tells where to find it.</li><li><b>The monthly portfolio file.</b> The number of stocks, the largest holding, the ten largest together and the largest industry, each compared with a year before.</li><li><b>The monthly overlap page of the fund house.</b> For a house with both a value and a contra fund, the pair; for a focused fund, its overlap with the flexi cap fund.</li><li><b>The factsheet.</b> The benchmark named, average P/E and P/B where printed, and turnover with the basis it is printed on.</li><li><b>Three-year returns at many month-ends</b> against a broad index fund and an index fund of large companies, and not one end date.</li><li><b>AMFI's monthly report.</b> Value and contra funds have had separate rows since the August 2026 report; until July they were one.</li><li><b>Notices of change.</b> A new name, benchmark, objective or manager marks a point where the old record may no longer describe the fund.</li></ul><h3>FinLit's live pages for this topic</h3><ul><li><a href=\"/learn/economy/mutual-fund-categories\">Mutual fund categories</a>: every category and its limits.</li><li><a href=\"/learn/economy/smart-beta-factor-etfs\">Smart-beta and factor ETFs</a>: value and other traits followed by a fixed rule.</li><li><a href=\"/learn/tools/mutual-funds-etfs\">Mutual funds and ETFs</a>: fund data.</li><li><a href=\"/learn/tools/mutual-fund-score\">Mutual fund score</a>: how FinLit's score is put together.</li><li><a href=\"/learn/tools/mf-portfolio\">Mutual fund portfolio</a>: overlap and holdings across a set of funds.</li></ul>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "Short answers to the questions people ask most about value, contra and focused funds, followed by the terms used in this document.",
+   "body_html": "<details class=\"kd-dd\"><summary>What is the difference between a value fund and a contra fund?</summary><div><p>A value fund compares a share's price with what the business is judged to be worth, while a contra fund looks for shares that other investors have turned away from. The two often meet, but a share can be out of favour without being cheap against its worth. SEBI sets no test for either word, so the scheme's own document decides.</p></div></details><details class=\"kd-dd\"><summary>Can one fund house run both a value fund and a contra fund?</summary><div><p>Yes, under a condition on how much the two portfolios share. SEBI has allowed both since 26 February 2026, if the overlap is not more than 50%. Before that date a house could offer only one of them. Bandhan and ICICI Prudential had both on AMFI's list of 24 December 2026.</p></div></details><details class=\"kd-dd\"><summary>What does a focused fund focus on?</summary><div><p>On a small number of stocks, and not on an industry or a style. The limit is 30. The scheme also names the company sizes it looks at, and in 27 of 28 documents that is a mix of sizes.</p></div></details><details class=\"kd-dd\"><summary>Are focused funds riskier than flexi cap funds?</summary><div><p>One company can hurt a focused fund more, because its money sits in fewer names. On 30 November 2026 the four focused funds read worked like 20.2 to 22.4 equal holdings, and the flexi cap funds of the same houses like 27.1 to 37.5. Whether prices swing more also depends on which companies are owned. The spread of returns among focused funds was wider than among value funds over five years.</p></div></details><details class=\"kd-dd\"><summary>Do value funds really own cheap shares?</summary><div><p>Only partly can this be checked, because few houses print the figures. Aditya Birla Sun Life's value fund had an average P/E of 28.17 on 30 November 2026, against 32.16 for its flexi cap fund. In the five value portfolios read in full, large banks led, as they do in a broad index fund.</p></div></details><details class=\"kd-dd\"><summary>How long have value funds lagged the Nifty 50 in India?</summary><div><p>Once for a long time, by FinLit's rule based on three-year returns. The middle value or contra fund was behind for 34 month-ends, from September 2018 to June 2021. The test uses only funds that still exist, and the Nifty 50 holds only large companies, so part of the gap is size.</p></div></details><details class=\"kd-dd\"><summary>Why did value funds do badly from 2018 to 2020?</summary><div><p>No Indian official source that gives a reason was found, so this document gives none. Research on the United States and other markets links the slump of value shares there to industries, the pandemic and interest rates. That is not proof for Indian funds.</p></div></details><details class=\"kd-dd\"><summary>What happens to a focused fund if its largest holding falls by half?</summary><div><p>The fund loses half of that holding's weight, if nothing else moves. For the four focused funds read, that is about 4.5 to 5.2 points of net assets, at the weights of 30 November 2026. For a Nifty 500 index fund it is about 3.2. This is arithmetic, not a forecast.</p></div></details><details class=\"kd-dd\"><summary>Is a value index fund the same as a value fund?</summary><div><p>No, because an index fund follows a fixed rule and a value fund follows a manager. The five value funds read had only 7.12% to 18.82% in common with UTI Nifty 500 Value 50 Index Fund on 30 November 2026.</p></div></details><details class=\"kd-dd\"><summary>How are gains on value, contra and focused funds taxed?</summary><div><p>As gains on an equity oriented fund, where the scheme meets that definition; the style makes no difference. Under the Income-tax Act, 2025 short-term gains are taxed at 20%, and long-term gains above ₹1,25,000 in a tax year at 12.5%.</p></div></details><h3>Glossary</h3><ul><li><b>Value fund</b>: An open-ended equity scheme that follows a value investment strategy, looking for shares priced below what the business is judged to be worth.</li><li><b>Contra fund</b>: An open-ended equity scheme that follows a contrarian strategy, looking for shares that other investors have turned away from.</li><li><b>Focused fund</b>: An open-ended equity scheme that owns 30 stocks at most.</li><li><b>Intrinsic value</b>: An estimate of what a business is worth, set against its market price.</li><li><b>Price to earnings (P/E)</b>: The share price divided by the earnings per share.</li><li><b>Price to book (P/B)</b>: The share price divided by the net assets per share.</li><li><b>Margin of safety</b>: The cushion between the price paid for a share and its estimated worth.</li><li><b>Value trap</b>: A share that looks cheap because the business is weak.</li><li><b>Equal-holdings number</b>: How many holdings of equal size would be as concentrated as the fund is; one divided by the sum of the squared weights.</li><li><b>Middle fund (median)</b>: The fund with half the group above it and half below.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "Built from scheme documents, factsheets and portfolio files of fund houses, AMFI's lists and NAV records, SEBI's circulars and the law, read up to 26 December 2026.",
+   "body_html": "<p>Method. Every fact comes from a listed source or is FinLit's calculation from one, with the date the source prints.</p><p>Scheme documents. The investment strategy sections of 24 value, 8 contra and 28 focused fund documents on AMFI's portal were searched for words. A count tells how many documents name a term. It does not tell how much weight the manager gives it. Sundaram Focused Fund's document is dated 31 March 2023, so its present wording was not read.</p><p>Holdings, overlap and concentration. Computed from the portfolio files of Nippon India, Tata, DSP, UTI and Quantum for 30 November 2026. Overlap follows SEBI's method: for each share in both funds, the smaller of the two weights, added up. The number of equal holdings uses only the part of the fund in shares, scaled to one. Units of funds and REITs are not counted as stocks. The UTI Nifty 500 Index Fund file lists 498 companies and three REITs. Among the portfolios read in full, only DSP Value Fund and UTI Nifty 500 Index Fund held any, and none held futures or options.</p><p>Returns. From the NAVs on AMFI's record, Regular plan, growth option, at each month-end. The month-end NAV is the last one each fund printed in the calendar month. With the last weekday of the month instead, no count changes, and of the figures printed only those for March 2024 move, by 0.01 point. The rule is printed in full in the metrics section. Both index funds are Regular plans too. The Nifty 500 one is Motilal Oswal's, whose NAVs start in September 2019.</p><p>Money in and out. FinLit's sums of AMFI's monthly figures.</p><h3>Not covered, and why</h3><p>The overlap between a value and a contra fund of one house could not be measured, because the full portfolios of the two houses that have both were not found in a form that could be opened. P/E and P/B by scheme were found in one factsheet only. The European limits are from the directive as it stood on 31 December 2020. The British rules on spread could not be opened and are left out.</p><p>The worked examples use amounts assumed by FinLit and say so.</p>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "mc26",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds, HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026",
+   "section": "para 3.8.1 items 8 to 10 and notes c, d, f (pages 30 to 32); 3.8.7 to 3.8.10 (pages 39, 40); 3.10.1 (page 41); 3.11 (pages 41 to 43); 7.22 (pages 146 to 148); 13.1 item 1 (page 197); 13.13.1 (page 216); turnover definition (page 582)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c26",
+   "publisher": "SEBI",
+   "document": "Categorization and Rationalization of Mutual Fund Schemes, circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026",
+   "section": "items 8, 9 and 10; clauses 2.6.3.3, 2.6.3.4, 2.6.3.6, 2.6.5, 2.6.7, 2.6.8; para 3 (page 12); Annexure A",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/1772079826878.pdf",
+   "published": "2026-02-26",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c17",
+   "publisher": "SEBI",
+   "document": "Categorization and Rationalization of Mutual Fund Schemes, circular SEBI/HO/IMD/DF3/CIR/P/2017/114",
+   "section": "para III; annexure items 7 and 8 and the starred note (page 5)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2017/1509103633344.pdf",
+   "published": "2017-10-06",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c20",
+   "publisher": "SEBI",
+   "document": "Introduction of Flexi Cap Fund as a new category, circular SEBI/HO/IMD/DF3/CIR/P/2020/228",
+   "section": "paras 4 and 6, page 2",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2020/1604664277439.pdf",
+   "published": "2020-11-06",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c21",
+   "publisher": "SEBI",
+   "document": "Guiding Principles for bringing uniformity in Benchmarks of Mutual Fund Schemes, circular SEBI/HO/IMD/IMD-II DF3/P/CIR/2021/652",
+   "section": "paras 3 and 5, page 3",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2021/1635332770473.pdf",
+   "published": "2021-10-27",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c22",
+   "publisher": "SEBI",
+   "document": "Timelines for Rebalancing of Portfolios of Mutual Fund Schemes, circular of 30 March 2022",
+   "section": "paras 1 and 2, page 2",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2022/1648639233807.pdf",
+   "published": "2022-03-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "reg96",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 1996, consolidated text",
+   "section": "Seventh Schedule clause 10 with footnotes 389, 390 and 392 (page 131)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768571780322.pdf",
+   "published": "2025-11-01",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "let",
+   "publisher": "SEBI",
+   "document": "Policy related letters and emails issued by SEBI, as on 20 March 2026",
+   "section": "item 121 (pages 137 and 138)",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/mar-2026/Policy%20related%20Letters%20and%20Emails%20issued%20by%20SEBI%20as%20on%20March%2020%202026_p.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "cp25",
+   "publisher": "SEBI",
+   "document": "Consultation paper with draft circular, Categorization and Rationalization of Mutual Fund Schemes",
+   "section": "paras 2.3 and 2.4 (page 1), proposal 2 and draft items for value, contra and focused funds",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2025/1752835259617.pdf",
+   "published": "2025-07-18",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "am26",
+   "publisher": "AMFI",
+   "document": "AMFI Monthly Report, November 2026",
+   "section": "Value Fund, Contra Fund and Focused Fund rows, equity total; data as on 2026-11-30, as printed; no release date printed",
+   "url": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "am19",
+   "publisher": "AMFI",
+   "document": "AMFI Monthly Report, April 2019",
+   "section": "Value Fund/Contra Fund and Focused Fund rows; data as on 2019-04-30, as printed; no release date printed",
+   "url": "https://portal.amfiindia.com/spages/amapr2019repo.pdf",
+   "published": "2019-04-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "amser",
+   "publisher": "AMFI",
+   "document": "AMFI Monthly Reports, April 2019 to November 2026 (92 reports, same address pattern: am<mon><yyyy>repo.pdf)",
+   "section": "Value and contra row(s) and Focused Fund row in each report; dated by the latest report, no release date printed",
+   "url": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "nav",
+   "publisher": "AMFI",
+   "document": "NAV history of each scheme",
+   "section": "daily NAVs to 24 December 2026 for the 60 value, contra and focused schemes and two index funds; no release date printed",
+   "url": "https://www.amfiindia.com/net-asset-value/nav-history",
+   "published": "2026-12-24",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "navall",
+   "publisher": "AMFI",
+   "document": "Latest NAV of all schemes",
+   "section": "headings Value Fund, Contra Fund and Focused Fund; NAVs of 24 December 2026; no release date printed",
+   "url": "https://portal.amfiindia.com/spages/NAVAll.txt",
+   "published": "2026-12-24",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ter",
+   "publisher": "AMFI",
+   "document": "Total expense ratio of mutual fund schemes, November 2026",
+   "section": "rows of 30 November 2026 for schemes under the Value, Contra and Focused headings",
+   "url": "https://www.amfiindia.com/ter-of-mf-schemes",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "pn",
+   "publisher": "Nippon India Mutual Fund",
+   "document": "Monthly portfolio of all schemes as on 30 November 2026",
+   "section": "sheets of the value, focused, flexi cap and index funds; no release date printed",
+   "url": "https://mf.nipponindiaim.com/InvestorServices/FactsheetsDocuments/NIMF-MONTHLY-PORTFOLIO-30-Nov-26.xls",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "pt",
+   "publisher": "Tata Mutual Fund",
+   "document": "Monthly portfolio as on 30 November 2026",
+   "section": "sheets of the value, focused, flexi cap and index funds; no release date printed",
+   "url": "https://www.tatamutualfund.com/system/files/2026-12/Monthly%20Portfolio%20as%20on%2030th%20November%202026.xlsx",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "pd",
+   "publisher": "DSP Mutual Fund",
+   "document": "Month-end portfolio as on 30 November 2026",
+   "section": "sheets of the value, focused, flexi cap and index funds; no release date printed",
+   "url": "https://www.dspim.com/media/pages/mandatory-disclosures/portfolio-disclosures/4e32342e92-1797836058/dsp-monthend-portfolio-as-on-30-november-2026.zip",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "pu",
+   "publisher": "UTI Mutual Fund",
+   "document": "Scheme portfolios as on 30 November 2026",
+   "section": "sheets of the value, focused, flexi cap and index funds; no release date printed",
+   "url": "https://d3ce1o48hc5oli.cloudfront.net/s3fs-public/2026-12/fw_uti_mf_scheme_portfolios_30.11.2026.zip",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ita",
+   "publisher": "Government of India, Gazette of India",
+   "document": "The Income-tax Act, 2025 (No. 30 of 2025)",
+   "section": "sections 196 and 198, pages 220 to 223; dated by the Gazette cover, 21 August 2025; e-Gazette number CG-DL-E-22082025-265620",
+   "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf",
+   "published": "2025-08-21",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "fa26",
+   "publisher": "Government of India, Gazette of India",
+   "document": "The Finance Act, 2026 (No. 4 of 2026)",
+   "section": "searched for sections 196 and 198: referred to, not amended; publication number CG-DL-E-31032026-271439",
+   "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf",
+   "published": "2026-03-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "sec23",
+   "publisher": "US Securities and Exchange Commission (Federal Register)",
+   "document": "Investment Company Names, final rule, 88 FR 70436",
+   "section": "summary and scope discussion, pages 4 to 12 of the file",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-11/pdf/2023-20793.pdf",
+   "published": "2023-10-11",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "sec25",
+   "publisher": "US Securities and Exchange Commission (Federal Register)",
+   "document": "Investment Company Names; Extension of Compliance Date, 90 FR 13076",
+   "section": "first page",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2025-03-20/pdf/2025-04705.pdf",
+   "published": "2025-03-20",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "sec26",
+   "publisher": "US Securities and Exchange Commission (Federal Register)",
+   "document": "Form N-PORT reporting related to fund names; extension of compliance date",
+   "section": "summary, dates and supplementary information, first pages",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-02-23/pdf/2026-03459.pdf",
+   "published": "2026-02-23",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "pq",
+   "publisher": "Quantum Mutual Fund",
+   "document": "Monthly portfolio statement of all schemes for the period ended 30 November 2026",
+   "section": "sheets QLTEVF and QFLEXI; no release date printed",
+   "url": "https://www.quantumamc.com/FileCDN/FactSheet/51ba6f00-8c66-4786-b970-b33df69f383a.xlsx",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "on",
+   "publisher": "Nippon India Mutual Fund",
+   "document": "Portfolio overlap as on 30 November 2026",
+   "section": "equity fund sheet, Value Fund and Focused Fund rows; date in the file title, no release date printed",
+   "url": "https://mf.nipponindiaim.com/InvestorServices/Documents/Portfolio-Overlap-30-Nov-2026.xlsx",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ou",
+   "publisher": "UTI Mutual Fund",
+   "document": "Disclosure of category-wise portfolio overlap, November 2026",
+   "section": "equity fund sheet, Value Fund and Focused Fund rows; month printed on the disclosure page, no release date printed",
+   "url": "https://www.utimf.com/statutory-disclosures/monthly-category-wise-portfolio-overlap-disclosure",
+   "published": "2026-11",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "fab",
+   "publisher": "Aditya Birla Sun Life Mutual Fund",
+   "document": "Factsheet with data as on 30 November 2026",
+   "section": "equity snapshot, pages 10 and 11; no release date printed",
+   "url": "https://mutualfund.adityabirlacapital.com/-/media/bsl/files/resources/factsheets/2026/absl-sebi-factsheet_december-2026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "fiv",
+   "publisher": "ICICI Prudential Mutual Fund",
+   "document": "ICICI Prudential Value Fund, scheme factsheet, data as on 30 November 2026",
+   "section": "whole sheet; no release date printed",
+   "url": "https://www.icicipruamc.com/blob/knowledgecentre/factsheet-schemes/Schemes/1.%20Equity%20Schemes/ICICI%20Prudential%20Value%20Fund.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "fic",
+   "publisher": "ICICI Prudential Mutual Fund",
+   "document": "ICICI Prudential Contra Fund, scheme factsheet, data as on 30 November 2026",
+   "section": "whole sheet; no release date printed",
+   "url": "https://www.icicipruamc.com/blob/knowledgecentre/factsheet-schemes/Schemes/1.%20Equity%20Schemes/ICICI%20Prudential%20Contra%20Fund.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "fif",
+   "publisher": "ICICI Prudential Mutual Fund",
+   "document": "ICICI Prudential Focused Fund, scheme factsheet, data as on 30 November 2026",
+   "section": "whole sheet; no release date printed",
+   "url": "https://www.icicipruamc.com/blob/knowledgecentre/factsheet-schemes/Schemes/1.%20Equity%20Schemes/ICICI%20Prudential%20Focused%20Fund.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "fsb",
+   "publisher": "SBI Mutual Fund",
+   "document": "All schemes factsheet, November 2026",
+   "section": "SBI Focused Fund pages 20 and 21; SBI Contra Fund pages 24 and 25; data as on 30 November 2026",
+   "url": "https://www.sbimf.com/docs/default-source/scheme-factsheets/all-sbimf-schemes-factsheet-november-2026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "fin",
+   "publisher": "Invesco Mutual Fund",
+   "document": "Factsheet, November 2026",
+   "section": "Contra Fund pages 10 to 12; Focused Fund pages 13 to 15; data as on 30 November 2026",
+   "url": "https://www.invescomutualfund.com/docs/default-source/factsheet/invesco-mf-factsheet-november-20262c0542c8-69b1-4ed5-a8a4-b7ca6a816a47.pdf?sfvrsn=73c13cd_1",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "icp",
+   "publisher": "Invesco Mutual Fund",
+   "document": "Invesco India Contra Fund, presentation with data as on 31 July 2026",
+   "section": "pages 7 to 9 and 15",
+   "url": "https://www.invescomutualfund.com/docs/default-source/presentations-pdf/invesco-india-contra-fund---jul-26.pdf?sfvrsn=95a49fc2_0",
+   "published": "2026-07-31",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "fob",
+   "publisher": "Old Bridge Mutual Fund",
+   "document": "Factsheet, November 2026",
+   "section": "pages 3 and 4",
+   "url": "https://www.oldbridgemf.com/uploads/OLD_BRIDGE_MF_Factsheet_Nov_26_65dffd0747.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "fr18",
+   "publisher": "Franklin Templeton Mutual Fund",
+   "document": "Addendum on merger and changes in fundamental attributes",
+   "section": "pages 3 to 5; dated on its last page",
+   "url": "https://www.franklintempletonindia.com/download/en-in/addendums/74d629a4-79a3-45a2-aeef-e81d01f713f5/Addendum_merger_and_fundamental_attribute_change_draft_180418-jfzh4g5a-en-in.pdf",
+   "published": "2018-04-19",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "bis22",
+   "publisher": "Bank for International Settlements",
+   "document": "BIS Quarterly Review, March 2022, box: Rotation from growth to value stocks and its implications",
+   "section": "whole box; views of the authors",
+   "url": "https://www.bis.org/publ/qtrpdf/r_qt2203x.htm",
+   "published": "2022-02-28",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ny21",
+   "publisher": "Federal Reserve Bank of New York",
+   "document": "Financial Advisory Roundtable, minutes of the meeting of 14 May 2021",
+   "section": "page 3; views of the members",
+   "url": "https://www.newyorkfed.org/medialibrary/media/research/advisory_panel/far/far_minutes_may_2021.pdf",
+   "published": "2021-05-14",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "fed11",
+   "publisher": "Federal Reserve Board",
+   "document": "Finance and Economics Discussion Series 2011-45, Bali and Zhou, Risk, Uncertainty, and Expected Returns",
+   "section": "pages 15 to 17 of the paper; views of the authors",
+   "url": "https://www.federalreserve.gov/pubs/feds/2011/201145/201145pap.pdf",
+   "published": "2011-09",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ica",
+   "publisher": "United States Government Publishing Office",
+   "document": "Investment Company Act of 1940, compiled text as amended through Public Law 119-159",
+   "section": "section 5(b), page 24; section 13(a), page 46; dated by the last amendment it includes",
+   "url": "https://www.govinfo.gov/content/pkg/COMPS-1879/pdf/COMPS-1879.pdf",
+   "published": "2026-12-09",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "uc",
+   "publisher": "legislation.gov.uk (The National Archives, United Kingdom)",
+   "document": "Directive 2009/65/EC (UCITS), article 52, text as it stood on 31 December 2020",
+   "section": "article 52(1) and (2)",
+   "url": "https://www.legislation.gov.uk/eudr/2009/65/article/52",
+   "published": "2009-07-13",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "calc",
+   "publisher": "FinLit Ventures",
+   "document": "FinLit calculation from AMFI and fund house files",
+   "section": "method stated in each fact",
+   "url": "https://www.amfiindia.com/net-asset-value/nav-history",
+   "published": "2026-12-24",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "d14546",
+   "publisher": "Bandhan Contra (filed document hosted on the AMFI portal)",
+   "document": "Scheme Information Document, Bandhan Contra Fund",
+   "section": "pages 16, 23",
+   "url": "https://portal.amfiindia.com/spages/14546.pdf",
+   "published": "2026-07-10",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "d14576",
+   "publisher": "ICICI Prudential Contra (filed document hosted on the AMFI portal)",
+   "document": "Scheme Information Document, ICICI Prudential Contra Fund",
+   "section": "pages 16, 17, 30",
+   "url": "https://portal.amfiindia.com/spages/14576.pdf",
+   "published": "2026-09-03",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "d2421",
+   "publisher": "Invesco India Contra (filed document hosted on the AMFI portal)",
+   "document": "Scheme Information Document, Invesco India Contra Fund",
+   "section": "pages 12, 23, 27",
+   "url": "https://portal.amfiindia.com/spages/2421.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "d1427",
+   "publisher": "Kotak Contra (filed document hosted on the AMFI portal)",
+   "document": "Scheme Information Document, Kotak Contra Fund",
+   "section": "pages 12, 16",
+   "url": "https://portal.amfiindia.com/spages/1427.pdf",
+   "published": "2026-11-27",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "d14633",
+   "publisher": "Mirae Asset Contra (filed document hosted on the AMFI portal)",
+   "document": "Scheme Information Document, Mirae Asset Contra Fund",
+   "section": "pages 14, 15",
+   "url": "https://portal.amfiindia.com/spages/14633.pdf",
+   "published": "2026-11-11",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "d14469",
+   "publisher": "Motilal Oswal Contra (filed document hosted on the AMFI portal)",
+   "document": "Scheme Information Document, Motilal Oswal Contra Fund",
+   "section": "pages 16, 17",
+   "url": "https://portal.amfiindia.com/spages/14469.pdf",
+   "published": "2026-11-26",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "d11591",
+   "publisher": "SBI Contra (filed document hosted on the AMFI portal)",
+   "document": "Scheme Information Document, SBI Contra Fund",
+   "section": "pages 11, 14",
+   "url": "https://portal.amfiindia.com/spages/11591.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "d14629",
+   "publisher": "WhiteOak Capital Contra (filed document hosted on the AMFI portal)",
+   "document": "Scheme Information Document, WhiteOak Capital Contra Fund",
+   "section": "pages 14, 15",
+   "url": "https://portal.amfiindia.com/spages/14629.pdf",
+   "published": "2026-11-02",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "d3358",
+   "publisher": "Aditya Birla Sun Life Value (filed document hosted on the AMFI portal)",
+   "document": "Scheme Information Document, Aditya Birla Sun Life Value Fund",
+   "section": "pages 12, 16",
+   "url": "https://portal.amfiindia.com/spages/3358.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "d860",
+   "publisher": "HDFC Value (filed document hosted on the AMFI portal)",
+   "document": "Scheme Information Document, HDFC Value Fund",
+   "section": "pages 14, 21, 64",
+   "url": "https://portal.amfiindia.com/spages/860.pdf",
+   "published": "2026-11-25",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "d6746",
+   "publisher": "Tata Value (filed document hosted on the AMFI portal)",
+   "document": "Scheme Information Document, Tata Value Fund",
+   "section": "pages 10, 22",
+   "url": "https://portal.amfiindia.com/spages/6746.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "d175",
+   "publisher": "Templeton India Value (filed document hosted on the AMFI portal)",
+   "document": "Scheme Information Document, Templeton India Value Fund",
+   "section": "pages 14, 19",
+   "url": "https://portal.amfiindia.com/spages/175.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "d1649",
+   "publisher": "Quantum Value (filed document hosted on the AMFI portal)",
+   "document": "Scheme Information Document, Quantum Value Fund",
+   "section": "pages 15, 22",
+   "url": "https://portal.amfiindia.com/spages/1649.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "d12170",
+   "publisher": "DSP Value (filed document hosted on the AMFI portal)",
+   "document": "Scheme Information Document, DSP Value Fund",
+   "section": "pages 13, 17",
+   "url": "https://portal.amfiindia.com/spages/12170.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "d12296",
+   "publisher": "Axis Value (filed document hosted on the AMFI portal)",
+   "document": "Scheme Information Document, Axis Value Fund",
+   "section": "page 12",
+   "url": "https://portal.amfiindia.com/spages/12296.pdf",
+   "published": "2026-11-27",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "d12341",
+   "publisher": "quant Value (filed document hosted on the AMFI portal)",
+   "document": "Scheme Information Document, quant Value Fund",
+   "section": "pages 14, 26",
+   "url": "https://portal.amfiindia.com/spages/12341.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "d12275",
+   "publisher": "Canara Robeco Value (filed document hosted on the AMFI portal)",
+   "document": "Scheme Information Document, Canara Robeco Value Fund",
+   "section": "page 19",
+   "url": "https://portal.amfiindia.com/spages/12275.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "d1263",
+   "publisher": "HDFC Focused (filed document hosted on the AMFI portal)",
+   "document": "Scheme Information Document, HDFC Focused Fund",
+   "section": "pages 4, 21, 62",
+   "url": "https://portal.amfiindia.com/spages/1263.pdf",
+   "published": "2026-11-25",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "d3735",
+   "publisher": "quant Focused (filed document hosted on the AMFI portal)",
+   "document": "Scheme Information Document, quant Focused Fund",
+   "section": "pages 1, 3, 26",
+   "url": "https://portal.amfiindia.com/spages/3735.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "d13850",
+   "publisher": "Old Bridge Focused (filed document hosted on the AMFI portal)",
+   "document": "Scheme Information Document, Old Bridge Focused Fund",
+   "section": "pages 19, 25",
+   "url": "https://portal.amfiindia.com/spages/13850.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "d12277",
+   "publisher": "UTI Focused (filed document hosted on the AMFI portal)",
+   "document": "Scheme Information Document, UTI Focused Fund (30 stocks)",
+   "section": "pages 1, 21, 41",
+   "url": "https://portal.amfiindia.com/spages/12277.pdf",
+   "published": "2026-11-19",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "d4663",
+   "publisher": "DSP Focused (filed document hosted on the AMFI portal)",
+   "document": "Scheme Information Document, DSP Focused Fund",
+   "section": "pages 1, 22",
+   "url": "https://portal.amfiindia.com/spages/4663.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "d2061",
+   "publisher": "Nippon India Focused (filed document hosted on the AMFI portal)",
+   "document": "Scheme Information Document, Nippon India Focused Fund",
+   "section": "pages 3, 14",
+   "url": "https://portal.amfiindia.com/spages/2061.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "d3631",
+   "publisher": "Bandhan Value (filed document hosted on the AMFI portal)",
+   "document": "Scheme Information Document, Bandhan Value Fund",
+   "section": "pages 1, 15",
+   "url": "https://portal.amfiindia.com/spages/3631.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "d12407",
+   "publisher": "Sundaram Focused (filed document hosted on the AMFI portal)",
+   "document": "Scheme Information Document, Sundaram Focused Fund",
+   "section": "cover pages",
+   "url": "https://portal.amfiindia.com/spages/12407.pdf",
+   "published": "2023-03-31",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "sidset",
+   "publisher": "AMFI portal (filed scheme documents)",
+   "document": "Scheme information documents of the 60 schemes under the Value, Contra and Focused headings",
+   "section": "investment strategy section and type of scheme line of each; dates run from October to November 2026 for schemes open earlier, launch documents for new ones, and 31 March 2023 for the Sundaram Focused Fund file",
+   "url": "https://www.amfiindia.com/otherdata/scheme-details",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "s70",
+   "publisher": "Ministry of Law and Justice, Legislative Department (Gazette of India Extraordinary, Part II Section 1, No. 21; hosted on India Code)",
+   "document": "The Income-tax (Amendment) Ordinance, 2026 (No. 2 of 2026)",
+   "section": "s.1(2), 2; read in full, 3 pages",
+   "url": "https://indiacode.gov.in/server/api/core/bitstreams/0cc736fe-55a6-460c-b8ed-a9dd6931d155/content",
+   "published": "2026-06-05",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "s71",
+   "publisher": "Ministry of Law and Justice, Legislative Department (Gazette of India Extraordinary, Part II Section 1, No. 37; hosted on India Code)",
+   "document": "The Taxation and Other Laws (Amendment) Act, 2026 (No. 21 of 2026)",
+   "section": "s.1(2), 2 to 7; read in full, 7 pages",
+   "url": "https://indiacode.gov.in/server/api/core/bitstreams/86723d62-11db-47af-ac08-46dd6a635dd1/content",
+   "published": "2026-08-17",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "flm",
+   "publisher": "FinLit",
+   "document": "Value, Contra and Focused Funds",
+   "section": "terms, worked examples (assumed amounts) and the record of pages searched, in this document",
+   "url": "https://finlitventures.com/learn/knowledge/mutual-funds/value-contra-and-focused-funds",
+   "published": "2026-12-26",
+   "read": "2026-12-26"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f001",
+   "text": "The October 2017 circular put Value Fund and Contra Fund in one row, 65% of total assets in equity each, with a note: \"Mutual Funds will be permitted to offer either Value fund or Contra fund.\"",
+   "value": "either",
+   "unit": "one of two",
+   "source": "c17",
+   "locator": "annexure item 7 and starred note, page 5",
+   "as_of": "2017-10-06"
+  },
+  {
+   "id": "f002",
+   "text": "Since 26 February 2026: \"Mutual Funds shall be permitted to offer both Value and Contra funds subject to the condition that scheme portfolio overlap between the two schemes shall not be more than 50%.\"",
+   "value": 50,
+   "unit": "% overlap ceiling",
+   "source": "c26",
+   "locator": "clause 2.6.3.4; master circular para 3.8.1 note (d)",
+   "as_of": "2026-02-26"
+  },
+  {
+   "id": "f003",
+   "text": "Overlap is judged every quarter, as the average of the daily overlap values of that quarter.",
+   "value": "quarterly average",
+   "unit": "basis",
+   "source": "c26",
+   "locator": "clause 2.6.3.6; master circular para 3.8.1 note (f)",
+   "as_of": "2026-02-26"
+  },
+  {
+   "id": "f004",
+   "text": "The July 2025 consultation paper had proposed both funds with overlap of not more than 50% at any point in time, checked when the new fund offer money is deployed and then half-yearly. It kept the 65% equity floor; the final circular went to 80% and to a quarterly average.",
+   "value": 50,
+   "unit": "% proposed ceiling",
+   "source": "cp25",
+   "locator": "proposal 2",
+   "as_of": "2025-07-18"
+  },
+  {
+   "id": "f005",
+   "text": "The three-year path to meet overlap limits is given to existing sectoral and thematic schemes. The circular gives no such path for a value and contra pair.",
+   "value": "none",
+   "unit": "path for value and contra",
+   "source": "c26",
+   "locator": "clauses 2.6.3.4 and 2.6.3.7",
+   "as_of": "2026-02-26"
+  },
+  {
+   "id": "f006",
+   "text": "Existing schemes were to be brought in line within six months; the 20 March 2026 master circular prints the date 26 August 2026.",
+   "value": "2026-08-26",
+   "unit": "deadline",
+   "source": "mc26",
+   "locator": "para 3.8.9, page 40",
+   "as_of": "2026-08-26"
+  },
+  {
+   "id": "f008",
+   "text": "The minimum in equity for value, contra and focused funds rose from 65% to 80% of total assets.",
+   "value": 80,
+   "unit": "% of total assets",
+   "source": "c26",
+   "locator": "items 8, 9 and 10",
+   "as_of": "2026-02-26"
+  },
+  {
+   "id": "f009",
+   "text": "SEBI describes the three types as: \"following a value investment strategy\", \"following contrarian investment strategy\" and investing in maximum 30 stocks. It gives no valuation test for \"value\" and no test for \"contrarian\" in the circular.",
+   "value": "no numeric test",
+   "unit": "definition",
+   "source": "mc26",
+   "locator": "para 3.8.1 items 8 to 10, page 30",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f010",
+   "text": "A focused fund states where it intends to focus: multi cap, large cap, mid cap or small cap.",
+   "value": "stated focus",
+   "unit": "disclosure",
+   "source": "mc26",
+   "locator": "para 3.8.1 item 10, page 30",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f011",
+   "text": "SEBI told AMFI in October 2023 that index futures and options held in a focused fund count as exposure to every stock in the index, unless they are a perfect hedge. Total equity exposure may not go beyond 30 stocks.",
+   "value": 30,
+   "unit": "stocks",
+   "source": "let",
+   "locator": "item 121.3 and 121.5, pages 138",
+   "as_of": "2023-10-19"
+  },
+  {
+   "id": "f012",
+   "text": "AMFI listed 60 schemes under the three headings on 24 December 2026: 24 value, 8 contra and 28 focused.",
+   "value": 60,
+   "unit": "schemes",
+   "source": "navall",
+   "locator": "headings",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f013",
+   "text": "Five contra funds came after the rule changed. AMFI's scheme pages give launch dates of 8 May 2026 (Motilal Oswal), 10 August (Bandhan), 28 September (ICICI Prudential; units allotted 15 October), 27 November (Mirae Asset) and 1 December (WhiteOak Capital). For Bandhan, Mirae Asset and WhiteOak Capital the scheme document shows that this is the day the offer opened.",
+   "value": 5,
+   "unit": "new contra funds",
+   "source": "sidset",
+   "locator": "launch dates in AMFI scheme details; covers of the scheme documents; ICICI Prudential allotment date from its factsheet",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f014",
+   "text": "Three contra funds are older: SBI (inception 5 July 1999), Kotak and Invesco India.",
+   "value": 3,
+   "unit": "older contra funds",
+   "source": "fsb",
+   "locator": "page 24 for the SBI date; AMFI headings for the list",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f015",
+   "text": "Two houses had both a value and a contra fund on AMFI's list of 24 December 2026: Bandhan and ICICI Prudential.",
+   "value": 2,
+   "unit": "houses",
+   "source": "navall",
+   "locator": "Value Fund and Contra Fund headings, matched by house",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f016",
+   "text": "Two value funds opened in 2026: NJ (10 July) and Bank of India (28 August).",
+   "value": 2,
+   "unit": "new value funds",
+   "source": "sidset",
+   "locator": "AMFI scheme details, launch date",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f017",
+   "text": "Of the 24 value fund documents, 15 name price to earnings or earnings per share in the investment strategy section and 16 name price to book or book value.",
+   "value": 16,
+   "unit": "of 24 documents",
+   "source": "sidset",
+   "locator": "FinLit text search",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f018",
+   "text": "19 of the 24 value documents speak of intrinsic, assessed or fundamental value or valuations, 12 of a company's or market's own history, and 10 of dividends or dividend yield. One speaks of valuations without naming any measure.",
+   "value": 19,
+   "unit": "of 24 documents",
+   "source": "sidset",
+   "locator": "FinLit's reading of every match in the strategy sections",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f019",
+   "text": "None of the 8 contra documents names price to earnings or price to book in its investment strategy section.",
+   "value": 0,
+   "unit": "of 8 documents",
+   "source": "sidset",
+   "locator": "FinLit text search",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f020",
+   "text": "Aditya Birla Sun Life sets the two apart: value investing needs a gap between a company's underlying value and the market's view of it. In contrarian investing \"the stock is out of favor and is trading at a valuation lower than its recent past and not necessarily at a discount to its inherent value\".",
+   "value": "own past v inherent value",
+   "unit": "distinction",
+   "source": "d3358",
+   "locator": "page 12",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f021",
+   "text": "HDFC Value Fund sets a numeric aim: at least 80% of its equity in stocks whose trailing price to earnings or price to book is below the median of its Nifty 500 benchmark stocks, or below the stock's own five-year average. The test may be met in any one of these ways and is reviewed monthly.",
+   "value": 80,
+   "unit": "% of equity portfolio",
+   "source": "d860",
+   "locator": "page 14",
+   "as_of": "2026-11-25"
+  },
+  {
+   "id": "f022",
+   "text": "Tata Value Fund keeps at least 70% of net assets in shares whose rolling price to earnings ratio is lower than that of the BSE Sensex, on the past four quarters of earnings.",
+   "value": 70,
+   "unit": "% of net assets",
+   "source": "d6746",
+   "locator": "page 10",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f023",
+   "text": "Bandhan Value Fund compares EV/sales, price to earnings, price to book, dividend yield and free cash flow yield with broad indices and sector peers.",
+   "value": "five ratios named",
+   "unit": "measures",
+   "source": "d3631",
+   "locator": "page 15",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f024",
+   "text": "Axis Value Fund warns of value traps: stocks that look cheap because the business is weak. It lists discounted cash flow, price to earnings, price to book and price to sales as possible measures.",
+   "value": "value traps",
+   "unit": "risk named",
+   "source": "d12296",
+   "locator": "page 12",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "f025",
+   "text": "Templeton India Value Fund buys at a discount to intrinsic value for the long term, \"leading to low portfolio valuations and low portfolio turnover\".",
+   "value": "low valuation, low turnover",
+   "unit": "aim",
+   "source": "d175",
+   "locator": "page 14",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f026",
+   "text": "Canara Robeco Value Fund describes overreaction to short-term news as the source of its bargains, with a margin of safety: a value fund using language other houses use for contra.",
+   "value": "overreaction",
+   "unit": "source of bargains",
+   "source": "d12275",
+   "locator": "page 19",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f027",
+   "text": "quant Value Fund uses the house's own framework of valuation, liquidity, risk appetite and time, and names turnaround and value-unlocking cases.",
+   "value": "VLRT framework",
+   "unit": "method",
+   "source": "d12341",
+   "locator": "page 14",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f029",
+   "text": "SBI Contra Fund says it \"follows a blend of growth and value style of investing\" and picks companies \"within the contrarian investment theme\".",
+   "value": "growth and value blend",
+   "unit": "style",
+   "source": "d11591",
+   "locator": "page 11",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f030",
+   "text": "Kotak Contra Fund looks for fundamentally sound companies with attractive valuations, defined as the difference between estimated intrinsic value and market price. The word contrarian does not appear in that passage.",
+   "value": "intrinsic value gap",
+   "unit": "method",
+   "source": "d1427",
+   "locator": "page 12",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "f031",
+   "text": "Invesco India Contra Fund looks for companies below fundamental value, in a turnaround phase, or growth companies at attractive valuations, and says it may lag in strong upward or downward cycles.",
+   "value": "three types",
+   "unit": "stock selection",
+   "source": "d2421",
+   "locator": "pages 12 and 23",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f032",
+   "text": "Mirae Asset Contra Fund lists measurable out-of-favour signs: sharp price underperformance, earnings downgrades, low analyst coverage or falling institutional ownership.",
+   "value": "four signs",
+   "unit": "stock selection",
+   "source": "d14633",
+   "locator": "pages 14 and 15",
+   "as_of": "2026-11-11"
+  },
+  {
+   "id": "f033",
+   "text": "ICICI Prudential Contra Fund looks for cases where prevailing sentiment has led to potential mispricing, in a stock, a sector, a theme or the whole market.",
+   "value": "mispricing by sentiment",
+   "unit": "method",
+   "source": "d14576",
+   "locator": "page 16",
+   "as_of": "2026-09-03"
+  },
+  {
+   "id": "f034",
+   "text": "The same document lists \"Portfolio Overlap Risk\": to stay within the limit the manager may have to change holdings whatever their merit, which can add trading cost.",
+   "value": "overlap risk",
+   "unit": "risk named",
+   "source": "d14576",
+   "locator": "page 30",
+   "as_of": "2026-09-03"
+  },
+  {
+   "id": "f035",
+   "text": "Motilal Oswal Contra Fund invests in sound companies undervalued because of market sentiment, macro conditions or short-term factors, and may also apply the house's quality and growth filter.",
+   "value": "sentiment, macro, short-term",
+   "unit": "stock selection",
+   "source": "d14469",
+   "locator": "pages 16 and 17",
+   "as_of": "2026-11-26"
+  },
+  {
+   "id": "f036",
+   "text": "27 of the 28 focused funds describe a multi cap focus or a spread across large, mid and small caps. quant Focused Fund is the exception: \"maximum 30 large cap stocks\".",
+   "value": 27,
+   "unit": "of 28 documents",
+   "source": "sidset",
+   "locator": "type of scheme line in each document",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f037",
+   "text": "UTI is the only house of the 28 that puts the number in the scheme name: UTI Focused Fund (30 stocks).",
+   "value": "30 stocks",
+   "unit": "scheme name",
+   "source": "d12277",
+   "locator": "page 1",
+   "as_of": "2026-11-19"
+  },
+  {
+   "id": "f038",
+   "text": "Old Bridge describes a value approach inside a focused fund: \"out of favour\" businesses whose price reflects depressed earnings, low debt and a margin of safety. Focused says how many stocks, not which style.",
+   "value": "low valuation",
+   "unit": "style",
+   "source": "fob",
+   "locator": "pages 3 and 4",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f039",
+   "text": "Bandhan Contra Fund's strategy says only that it picks companies \"within the contrarian investment theme\", bottom-up and across sizes. It names no measure of what counts as contrarian.",
+   "value": "no measure named",
+   "unit": "stock selection",
+   "source": "d14546",
+   "locator": "page 16",
+   "as_of": "2026-07-10"
+  },
+  {
+   "id": "f040",
+   "text": "Aditya Birla Sun Life Value Fund showed an average price to earnings of 28.17 and price to book of 3.45.",
+   "value": 28.17,
+   "unit": "times earnings",
+   "source": "fab",
+   "locator": "equity snapshot, page 11; the snapshot prints no definition or period for the earnings",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f041",
+   "text": "The same house's flexi cap fund showed 32.16 and 4.34, its focused fund 33.34 and 4.04, and its large cap fund 30.48 and 5.06.",
+   "value": 32.16,
+   "unit": "times earnings (flexi cap)",
+   "source": "fab",
+   "locator": "equity snapshot, page 10",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f042",
+   "text": "Average dividend yield was 0.96 for that value fund against 0.79 for the flexi cap and 0.76 for the focused fund.",
+   "value": 0.96,
+   "unit": "%",
+   "source": "fab",
+   "locator": "equity snapshot, pages 10 and 11",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f044",
+   "text": "Invesco counts its own contra fund's \"value\" holdings: 31.43% of the portfolio in April 2025 and 53.61% in July 2026. Over the same months \"de-rated growth companies\" fell from 43.46% to 7.10%. The labels are those of the house.",
+   "value": 53.61,
+   "unit": "% of portfolio",
+   "source": "icp",
+   "locator": "page 8",
+   "as_of": "2026-07-31"
+  },
+  {
+   "id": "f045",
+   "text": "Banks were the largest industry in each of the five value funds read: 28.70% of Nippon India Value, 21.83% of Tata Value, 23.84% of DSP Value, 30.63% of UTI Value and 24.13% of Quantum Value. In UTI Nifty 500 Index Fund they were 21.15%.",
+   "value": "21.83 to 30.63",
+   "unit": "% of net assets",
+   "source": "pu",
+   "locator": "FinLit sum from the house's monthly portfolio; files of the five houses",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f046",
+   "text": "HDFC Bank, ICICI Bank, Kotak Mahindra Bank and Infosys were held by all five value funds.",
+   "value": 4,
+   "unit": "stocks in all five",
+   "source": "pn",
+   "locator": "FinLit sum from the house's monthly portfolio; files of the five houses",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f047",
+   "text": "Largest holding of each value fund: HDFC Bank at Nippon India (8.20%), DSP (9.85%), UTI (8.87%) and Quantum (6.45%); ICICI Bank at Tata (10.21%).",
+   "value": "6.45 to 10.21",
+   "unit": "% of net assets",
+   "source": "pt",
+   "locator": "FinLit sum from the house's monthly portfolio; files of the five houses",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f048",
+   "text": "Tata Value Fund held shares of 36 companies and Quantum Value Fund 36; Nippon India Value held 86, DSP Value 57 and UTI Value 63. Units of funds and REITs are not counted.",
+   "value": "36 to 86",
+   "unit": "stocks",
+   "source": "pt",
+   "locator": "FinLit sum from the house's monthly portfolio; files of the five houses",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f049",
+   "text": "DSP Value Fund had 80.40% of net assets in shares, 1.57% in two REITs and 3.09% in four overseas funds; the other four value funds had between 97.09% and 99.87% in shares.",
+   "value": 80.4,
+   "unit": "% of net assets",
+   "source": "pd",
+   "locator": "FinLit sum from the house's monthly portfolio",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f050",
+   "text": "UTI Nifty 500 Value 50 Index Fund, which follows a rule, holds a different list: State Bank of India 5.86%, Grasim 5.39%, Power Grid 5.00%, Hindalco 4.94% and NTPC 4.89% lead, with banks at 21.49%, power at 11.57% and petroleum products at 10.88%.",
+   "value": 5.86,
+   "unit": "% of net assets",
+   "source": "pu",
+   "locator": "FinLit sum from the house's monthly portfolio",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f051",
+   "text": "The five actively run value funds overlapped with that value index fund by only 7.12% to 18.82%, with Quantum lowest and Tata highest.",
+   "value": "7.12 to 18.82",
+   "unit": "% overlap",
+   "source": "calc",
+   "locator": "SEBI Annexure 1A method, sum of the smaller weight for each common stock",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f052",
+   "text": "ICICI Prudential Value Fund had 40.15% in financial services; its contra fund had 22.13%.",
+   "value": 40.15,
+   "unit": "% of net assets",
+   "source": "fiv",
+   "locator": "sector table; contra figure from the contra sheet",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f053",
+   "text": "SBI Contra Fund: financial services 24.74%, oil, gas and consumable fuels 10.06%, healthcare 8.24%, information technology 8.17%.",
+   "value": 24.74,
+   "unit": "% of net assets",
+   "source": "fsb",
+   "locator": "page 24",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f054",
+   "text": "Invesco India Contra Fund: financial services 33.04%, healthcare 11.28%, capital goods 9.16%, information technology 8.59%.",
+   "value": 33.04,
+   "unit": "% of net assets",
+   "source": "fin",
+   "locator": "page 12",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f055",
+   "text": "ICICI Prudential Contra Fund held large, mid and small caps in the ratio 46, 26 and 28, against 86, 7 and 7 in its value fund.",
+   "value": "46/26/28",
+   "unit": "% by size",
+   "source": "fic",
+   "locator": "scheme sheets of both funds",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f056",
+   "text": "Overlap of a value fund with the flexi cap fund of the same house: Nippon India 48.53%, DSP 47.27%, Quantum 46.28%, UTI 27.88% and Tata 22.81%.",
+   "value": "22.81 to 48.53",
+   "unit": "% overlap",
+   "source": "calc",
+   "locator": "SEBI Annexure 1A method: sum of the smaller weight for each common stock; one day, not the quarterly average of the rule",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f057",
+   "text": "Overlap of a value fund with the UTI Nifty 500 Index Fund: UTI 42.27%, Nippon India 39.55%, DSP 33.88%, Quantum 30.80% and Tata 23.70%. DSP's figure includes one REIT held by both (0.17 points).",
+   "value": "23.70 to 42.27",
+   "unit": "% overlap",
+   "source": "calc",
+   "locator": "SEBI Annexure 1A method: sum of the smaller weight for each common stock; one day, not the quarterly average of the rule",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f058",
+   "text": "Among the five value funds, the ten pairs overlapped by 21.52% (Tata and Quantum) to 44.78% (DSP and UTI); the middle value is 34.75%.",
+   "value": 34.75,
+   "unit": "% overlap, median of 10 pairs",
+   "source": "calc",
+   "locator": "SEBI Annexure 1A method: sum of the smaller weight for each common stock; one day, not the quarterly average of the rule",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f059",
+   "text": "Overlap of a value fund with the focused fund of the same house: DSP 38.02%, UTI 37.77%, Nippon India 29.97% and Tata 22.00%.",
+   "value": "22.00 to 38.02",
+   "unit": "% overlap",
+   "source": "calc",
+   "locator": "SEBI Annexure 1A method: sum of the smaller weight for each common stock; one day, not the quarterly average of the rule",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f060",
+   "text": "Overlap of a focused fund with the flexi cap fund of the same house: DSP 67.77%, with all 30 of its stocks also in the flexi cap fund; Tata 46.95%, UTI 40.72% and Nippon India 39.61%.",
+   "value": 67.77,
+   "unit": "% overlap",
+   "source": "calc",
+   "locator": "SEBI Annexure 1A method: sum of the smaller weight for each common stock; one day, not the quarterly average of the rule",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f061",
+   "text": "Nippon India publishes its own overlap table: Value Fund 48.55% with its flexi cap, 46.77% with its large cap and 29.97% with its focused fund.",
+   "value": 48.55,
+   "unit": "% overlap",
+   "source": "on",
+   "locator": "equity fund sheet, Value Fund row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f062",
+   "text": "UTI's own table shows its Value Fund overlapping 72.93% with its ELSS Tax Saver Fund, 66.07% with its Dividend Yield Fund and 53.02% with its Large Cap Fund. SEBI's 50% ceiling for a value fund concerns only a contra fund of the same house.",
+   "value": 72.93,
+   "unit": "% overlap",
+   "source": "ou",
+   "locator": "equity fund sheet, Value Fund row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f063",
+   "text": "UTI's table shows its Focused Fund at 53.36% with its Large Cap Fund and 40.72% with its Flexi Cap Fund.",
+   "value": 53.36,
+   "unit": "% overlap",
+   "source": "ou",
+   "locator": "equity fund sheet, Focused Fund row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f064",
+   "text": "Invesco India Contra Fund overlapped with five value funds of other houses by at least 16.11% (Tata) to 33.82% (UTI). Its factsheet lists only stocks of 1% or more, so up to 18.36 points could be added.",
+   "value": "16.11 to 33.82",
+   "unit": "% overlap, lower bound",
+   "source": "calc",
+   "locator": "matched by company name; files of the five houses",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f065",
+   "text": "In ICICI Prudential's two funds only HDFC Bank was in both top ten lists: 10.15% of the value fund and 9.67% of the contra fund. That puts overlap at 9.67% or more; the full lists were not found.",
+   "value": 9.67,
+   "unit": "% overlap, lower bound",
+   "source": "calc",
+   "locator": "top ten holdings in the two scheme factsheets; smaller of the two weights",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f066",
+   "text": "Nippon India Focused Fund: 30 stocks; largest HDFC Bank 9.71%; top five 35.77%; top ten 53.93%.",
+   "value": 53.93,
+   "unit": "% in top ten",
+   "source": "pn",
+   "locator": "FinLit sum from the house's monthly portfolio",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f067",
+   "text": "Tata Focused Fund: 29 stocks; largest HDFC Bank 9.05%; top five 33.29%; top ten 52.64%.",
+   "value": 52.64,
+   "unit": "% in top ten",
+   "source": "pt",
+   "locator": "FinLit sum from the house's monthly portfolio",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f068",
+   "text": "DSP Focused Fund: 30 stocks; largest HDFC Bank 10.33%; top five 35.66%; top ten 53.11%.",
+   "value": 53.11,
+   "unit": "% in top ten",
+   "source": "pd",
+   "locator": "FinLit sum from the house's monthly portfolio",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f069",
+   "text": "UTI Focused Fund: 30 stocks; largest ICICI Bank 9.06%; top five 34.22%; top ten 54.44%.",
+   "value": 54.44,
+   "unit": "% in top ten",
+   "source": "pu",
+   "locator": "FinLit sum from the house's monthly portfolio",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f070",
+   "text": "SBI Focused Fund: largest Bajaj Finance 9.35%; top five 38.06%; top ten 59.75%. It held 7.43% in Alphabet and 9.40% in foreign shares in all.",
+   "value": 59.75,
+   "unit": "% in top ten",
+   "source": "fsb",
+   "locator": "pages 20 and 21; sums by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f071",
+   "text": "ICICI Prudential Focused Fund: largest ICICI Bank 9.83%; top five 31.43%; top ten 49.75%.",
+   "value": 49.75,
+   "unit": "% in top ten",
+   "source": "fif",
+   "locator": "scheme sheet; sums by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f072",
+   "text": "Aditya Birla Sun Life Focused Fund: 29 stocks and 42.85% in the top ten; its value fund had 72 stocks and 32.03%.",
+   "value": 42.85,
+   "unit": "% in top ten",
+   "source": "fab",
+   "locator": "equity snapshot, pages 10 and 11",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f073",
+   "text": "Invesco India Focused Fund: largest ICICI Bank 9.20%; top five 27.46%; top ten 43.28%.",
+   "value": 43.28,
+   "unit": "% in top ten",
+   "source": "fin",
+   "locator": "page 13; sums by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f074",
+   "text": "The flexi cap funds of the four houses had 36.47% to 46.66% in ten stocks and 53 to 82 stocks. UTI Nifty 500 Index Fund had 31.11% in ten stocks.",
+   "value": "36.47 to 46.66",
+   "unit": "% in top ten",
+   "source": "calc",
+   "locator": "Nippon India, Tata, DSP and UTI",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f075",
+   "text": "An index of the 50 largest companies can be as top-heavy as a focused fund: UTI Nifty 50 Index Fund had 11.09% in HDFC Bank and 54.68% in ten stocks.",
+   "value": 54.68,
+   "unit": "% in top ten",
+   "source": "pu",
+   "locator": "FinLit sum from the house's monthly portfolio",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f076",
+   "text": "By weight, 29 or 30 stocks worked like 20.2 to 22.4 equal holdings in the four focused funds, 27.1 to 37.5 in the flexi cap funds and 65.2 in the Nifty 500 index fund.",
+   "value": "20.2 to 22.4",
+   "unit": "equal-sized holdings",
+   "source": "calc",
+   "locator": "square of total equity weight divided by the sum of squared weights",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f077",
+   "text": "If the largest holding alone lost half its price and nothing else moved, the four focused funds would lose 4.53 to 5.17 points of net assets, and the Nifty 500 index fund 3.16.",
+   "value": "4.53 to 5.17",
+   "unit": "percentage points",
+   "source": "calc",
+   "locator": "half of the largest weight; arithmetic, not a forecast",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f078",
+   "text": "If the five largest holdings all halved, the four focused funds would lose 16.64 to 17.89 points.",
+   "value": "16.64 to 17.89",
+   "unit": "percentage points",
+   "source": "calc",
+   "locator": "half of the top five weight; arithmetic, not a forecast",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f079",
+   "text": "Thirty equal holdings would be 3.33% each. In the four funds the average holding was 3.13% to 3.28%, but the largest was close to three times that.",
+   "value": 3.33,
+   "unit": "% each",
+   "source": "calc",
+   "locator": "100 divided by 30",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f080",
+   "text": "By FinLit's rule, value and contra funds as a group have had one long lag since 2009: 34 month-ends in a row, September 2018 to June 2021, when the middle fund's three-year return was below that of a Nifty 50 index fund.",
+   "value": 34,
+   "unit": "month-ends",
+   "source": "calc",
+   "locator": "month-end three-year returns, regular growth plans, median of the group against UTI Nifty 50 Index Fund, 12 or more month-ends in a row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f081",
+   "text": "At the widest point, December 2020, the middle fund had returned 3.46% a year over three years against 10.89% for the index fund, and none of the 15 funds was ahead.",
+   "value": -7.44,
+   "unit": "points a year",
+   "source": "calc",
+   "locator": "month-end three-year returns, regular growth plans, median of the group against UTI Nifty 50 Index Fund, 12 or more month-ends in a row",
+   "as_of": "2020-12-31"
+  },
+  {
+   "id": "f082",
+   "text": "They were back in front in July 2021: 13.70% a year against 12.52%.",
+   "value": 13.7,
+   "unit": "% a year",
+   "source": "calc",
+   "locator": "month-end three-year returns, regular growth plans, median of the group against UTI Nifty 50 Index Fund, 12 or more month-ends in a row",
+   "as_of": "2021-07-31"
+  },
+  {
+   "id": "f083",
+   "text": "The widest lead was in October 2016: 23.73% a year against 11.84%, with all 13 funds ahead.",
+   "value": 23.73,
+   "unit": "% a year",
+   "source": "calc",
+   "locator": "month-end three-year returns, regular growth plans, median of the group against UTI Nifty 50 Index Fund, 12 or more month-ends in a row",
+   "as_of": "2016-10-31"
+  },
+  {
+   "id": "f084",
+   "text": "Over the 212 month-ends from April 2009 to November 2026 the middle fund was behind in 47.",
+   "value": 47,
+   "unit": "of 212 month-ends",
+   "source": "calc",
+   "locator": "month-end three-year returns, regular growth plans, median of the group against UTI Nifty 50 Index Fund, 12 or more month-ends in a row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f085",
+   "text": "Value funds alone lagged longer: 40 month-ends, September 2018 to December 2021. The three older contra funds had no run of 12 months behind.",
+   "value": 40,
+   "unit": "month-ends",
+   "source": "calc",
+   "locator": "month-end three-year returns, regular growth plans, median of the group against UTI Nifty 50 Index Fund, 12 or more month-ends in a row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f086",
+   "text": "To November 2026, three-year returns were 11.21% a year for the middle value or contra fund, 9.99% for the Nifty 50 index fund and 10.66% for a Nifty 500 index fund, all Regular plans.",
+   "value": 11.21,
+   "unit": "% a year",
+   "source": "calc",
+   "locator": "FinLit's calculation: month-end three-year returns, last NAV of each calendar month, Regular plan, growth option, group median against Motilal Oswal Nifty 500 Index Fund, Regular plan, growth option",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f087",
+   "text": "The Nifty 50 holds only large companies, so part of any gap is size and not style. Against the Nifty 500 index fund, whose three-year record starts in September 2022, the middle value or contra fund was behind in 0 of 51 month-ends.",
+   "value": 0,
+   "unit": "of 51 month-ends",
+   "source": "calc",
+   "locator": "FinLit's calculation: month-end three-year returns, last NAV of each calendar month, Regular plan, growth option, group median against Motilal Oswal Nifty 500 Index Fund, Regular plan, growth option",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f088",
+   "text": "Focused funds had a similar lag: 36 month-ends, July 2018 to June 2021, with the widest gap in December 2020 (6.69% a year against 10.89%).",
+   "value": 36,
+   "unit": "month-ends",
+   "source": "calc",
+   "locator": "month-end three-year returns, regular growth plans, median of the group against UTI Nifty 50 Index Fund, 12 or more month-ends in a row",
+   "as_of": "2021-06-30"
+  },
+  {
+   "id": "f089",
+   "text": "Against the Nifty 500 index fund the middle focused fund was behind in 13 of 51 month-ends, September 2022 to November 2026; the longest run was 9, February to October 2023. Against the Nifty 50 index fund it was behind in 5 of the same 51.",
+   "value": 13,
+   "unit": "of 51 month-ends",
+   "source": "calc",
+   "locator": "FinLit's calculation: month-end three-year returns, last NAV of each calendar month, Regular plan, growth option, group median against Motilal Oswal Nifty 500 Index Fund, Regular plan, growth option",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f090",
+   "text": "Spread within value funds over five years to November 2026: 8.79% to 16.03% a year, middle 13.40%, 17 schemes.",
+   "value": "8.79 to 16.03",
+   "unit": "% a year",
+   "source": "calc",
+   "locator": "FinLit's calculation",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f091",
+   "text": "Spread within focused funds over five years to November 2026: 5.11% to 18.23% a year, middle 11.79%, 22 schemes. That is wider than among value funds.",
+   "value": "5.11 to 18.23",
+   "unit": "% a year",
+   "source": "calc",
+   "locator": "FinLit's calculation",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f092",
+   "text": "In calendar 2022 focused funds returned from -14.5% to 18.3%, a gap of about 33 points in one year; the middle fund returned 1.0% and the Nifty 50 index fund 5.3%.",
+   "value": "-14.5 to 18.3",
+   "unit": "%",
+   "source": "calc",
+   "locator": "22 schemes with a full year",
+   "as_of": "2022-12-31"
+  },
+  {
+   "id": "f093",
+   "text": "In 2018 the middle value or contra fund lost 8.4% while the Nifty 50 index fund gained 4.3%. In 2019 it gained 2.6% against 13.2%.",
+   "value": -8.4,
+   "unit": "%",
+   "source": "calc",
+   "locator": "15 and 16 schemes",
+   "as_of": "2019-12-31"
+  },
+  {
+   "id": "f094",
+   "text": "Among funds with three-year records from 2009, Kotak Contra was behind the Nifty 50 index fund in 9% of month-ends and JM Value and Sundaram Value in 42% each.",
+   "value": "9 to 42",
+   "unit": "% of month-ends",
+   "source": "calc",
+   "locator": "212 month-ends; names and mandates of some schemes changed in 2018",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f095",
+   "text": "A box in the BIS Quarterly Review says growth stocks beat value stocks by nearly 40% in the course of 2020, and that investors turned from growth to value from early 2021 to February 2022.",
+   "value": 40,
+   "unit": "% (nearly)",
+   "source": "bis22",
+   "locator": "first paragraphs",
+   "as_of": "2022-02-28"
+  },
+  {
+   "id": "f096",
+   "text": "The same box finds growth stocks almost twice as sensitive to interest rates as value stocks. The study covers markets abroad, not Indian funds.",
+   "value": "almost twice",
+   "unit": "rate sensitivity",
+   "source": "bis22",
+   "locator": "second paragraph",
+   "as_of": "2022-02-28"
+  },
+  {
+   "id": "f097",
+   "text": "Members of a New York Fed advisory panel noted in May 2021 a collapse of the value premium in the United States, after three decades with \"cumulative returns close to zero since 1990\", and an outflow from value funds.",
+   "value": "close to zero",
+   "unit": "cumulative return since 1990",
+   "source": "ny21",
+   "locator": "page 3",
+   "as_of": "2021-05-14"
+  },
+  {
+   "id": "f098",
+   "text": "A Federal Reserve Board staff paper finds that US value stocks beat growth stocks by 0.53% a month from July 1926 to December 2010.",
+   "value": 0.53,
+   "unit": "% a month",
+   "source": "fed11",
+   "locator": "printed page 35 (Appendix A) and Table 2",
+   "as_of": "2010-12-31"
+  },
+  {
+   "id": "f099",
+   "text": "For January 1990 to December 2010 the same paper finds 0.29% a month, too small to be told apart from chance.",
+   "value": 0.29,
+   "unit": "% a month",
+   "source": "fed11",
+   "locator": "pages 16 and 17",
+   "as_of": "2010-12-31"
+  },
+  {
+   "id": "f100",
+   "text": "No study of a value premium in Indian shares or funds by the RBI or SEBI was found by web search on 26 December 2026.",
+   "value": "none found",
+   "unit": "search result",
+   "source": "flm",
+   "locator": "record of pages searched",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f101",
+   "text": "Value funds: 24 schemes, 50,35,180 folios and ₹1,51,811.27 crore at the end of November 2026.",
+   "value": 151811.27,
+   "unit": "₹ crore",
+   "source": "am26",
+   "locator": "Value Fund row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f102",
+   "text": "Contra funds: 6 schemes, 41,49,636 folios and ₹79,585.52 crore.",
+   "value": 79585.52,
+   "unit": "₹ crore",
+   "source": "am26",
+   "locator": "Contra Fund row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f103",
+   "text": "Focused funds: 28 schemes, 57,01,810 folios and ₹2,00,224.70 crore.",
+   "value": 200224.7,
+   "unit": "₹ crore",
+   "source": "am26",
+   "locator": "Focused Fund row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f104",
+   "text": "One scheme, SBI Contra Fund, held ₹48,002.57 crore, 60.3% of all contra fund money.",
+   "value": 60.3,
+   "unit": "% of contra assets",
+   "source": "fsb",
+   "locator": "page 24; share by FinLit from the AMFI contra total",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f105",
+   "text": "ICICI Prudential Value Fund held ₹64,212.28 crore, 42.3% of all value fund money.",
+   "value": 42.3,
+   "unit": "% of value assets",
+   "source": "fiv",
+   "locator": "scheme sheet; share by FinLit from the AMFI value total",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f106",
+   "text": "SBI Focused Fund held ₹55,162.75 crore, 27.6% of all focused fund money.",
+   "value": 27.6,
+   "unit": "% of focused assets",
+   "source": "fsb",
+   "locator": "page 20; share by FinLit from the AMFI focused total",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f107",
+   "text": "Together the three groups held ₹4,31,621.49 crore, 10.5% of the ₹40,95,413.80 crore in open-ended equity schemes.",
+   "value": 10.5,
+   "unit": "% of equity scheme assets",
+   "source": "am26",
+   "locator": "three rows and equity total; sum and share by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f108",
+   "text": "In April 2019 value and contra funds held ₹58,196.25 crore in 18 schemes and focused funds ₹37,392.52 crore in 18 schemes.",
+   "value": 58196.25,
+   "unit": "₹ crore",
+   "source": "am19",
+   "locator": "two rows",
+   "as_of": "2019-04-30"
+  },
+  {
+   "id": "f109",
+   "text": "AMFI printed value and contra as one row until July 2026; separate rows start with the August 2026 report.",
+   "value": "2026-08",
+   "unit": "first month of separate rows",
+   "source": "amser",
+   "locator": "reports for July and August 2026",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f110",
+   "text": "Net money out of value and contra funds was ₹1,930.46 crore in FY2019-20, ₹8,829.32 crore in FY2020-21 and ₹27.54 crore in FY2021-22.",
+   "value": -8829.32,
+   "unit": "₹ crore",
+   "source": "amser",
+   "locator": "sum of 12 monthly net flows",
+   "as_of": "2022-03-31"
+  },
+  {
+   "id": "f111",
+   "text": "Ten months in a row, July 2020 to April 2021, saw net outflows, ₹9,873.60 crore in all. The largest was ₹1,640.92 crore in December 2020.",
+   "value": -9873.6,
+   "unit": "₹ crore",
+   "source": "amser",
+   "locator": "FinLit's calculation",
+   "as_of": "2021-04-30"
+  },
+  {
+   "id": "f112",
+   "text": "Money came back later: ₹7,743.77 crore in FY2022-23, ₹14,824.53 crore in FY2023-24, ₹21,797.07 crore in FY2024-25 and ₹13,411.19 crore in FY2025-26.",
+   "value": 21797.07,
+   "unit": "₹ crore",
+   "source": "amser",
+   "locator": "FinLit's calculation",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f113",
+   "text": "In April to November 2026 value and contra funds took in ₹6,365.15 crore net. November was negative for both: ₹502.49 crore out of value and ₹457.96 crore out of contra.",
+   "value": 6365.15,
+   "unit": "₹ crore",
+   "source": "amser",
+   "locator": "FinLit's calculation",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f114",
+   "text": "Focused funds took in ₹12,834.96 crore net in FY2019-20, ₹15,997.98 crore in FY2021-22 and ₹15,883.24 crore in FY2025-26. FY2023-24 was their one negative year, at ₹4,060.21 crore out.",
+   "value": -4060.21,
+   "unit": "₹ crore",
+   "source": "amser",
+   "locator": "FinLit's calculation",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f115",
+   "text": "In April to November 2026 focused funds took in ₹7,459.43 crore net, with no negative month.",
+   "value": 7459.43,
+   "unit": "₹ crore",
+   "source": "amser",
+   "locator": "FinLit's calculation",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f116",
+   "text": "Total expense ratio on 30 November 2026, regular plans, middle scheme: value 2.26%, contra 2.64%, focused 2.18%.",
+   "value": 2.26,
+   "unit": "% a year",
+   "source": "ter",
+   "locator": "24 value, 6 contra and 28 focused schemes",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f117",
+   "text": "Direct plans, middle scheme: value 1.24%, contra 1.27%, focused 1.09%.",
+   "value": 1.24,
+   "unit": "% a year",
+   "source": "ter",
+   "locator": "same schemes",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f118",
+   "text": "Newer and smaller funds cost more. ICICI Prudential Contra Fund, six weeks old, showed 5.52% for the regular plan on that day, of which 1.75% was its base expense ratio. The daily figure also carries brokerage and statutory levies.",
+   "value": 5.52,
+   "unit": "% a year, one day",
+   "source": "ter",
+   "locator": "scheme row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f119",
+   "text": "Turnover in contra funds: SBI 1.43 times in its scheme document (31 October 2026), but 0.16 for shares alone and 1.39 with derivatives in its November factsheet.",
+   "value": 1.43,
+   "unit": "times",
+   "source": "d11591",
+   "locator": "page 14; factsheet figures from fsb page 24",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f120",
+   "text": "Turnover printed by value funds: Templeton India 31.81%, Quantum 18.68%, HDFC 21.38% without derivatives, DSP 1.32 times, quant 3.45 times.",
+   "value": "0.19 to 3.45",
+   "unit": "times a year",
+   "source": "d175",
+   "locator": "page 19; other figures from d1649 page 22, d860 page 21, d12170 page 17, d12341 page 26; most dated 30 September 2026, DSP undated",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f121",
+   "text": "Turnover printed by focused funds: Old Bridge 0.17, HDFC 17.39% without derivatives, DSP 0.29 times, Nippon India 0.66, UTI 0.85 and quant 6.87 times.",
+   "value": "0.17 to 6.87",
+   "unit": "times a year",
+   "source": "d3735",
+   "locator": "page 26; other figures from d13850 page 19, d1263 page 21, d4663 page 22, d2061 page 14, d12277 page 26; most dated 30 September 2026, DSP undated",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f122",
+   "text": "Turnover figures are not alike. SEBI's master circular defines the ratio as the lower of sales or purchases divided by average assets, but houses print it with or without derivatives, and Tata prints it for 13 months.",
+   "value": "lower of sales or purchases",
+   "unit": "definition",
+   "source": "mc26",
+   "locator": "page 582; Tata wording in d6746 page 22 and d12041 page 23",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f123",
+   "text": "From 4 June 2018 Templeton India Growth Fund, described until then as an open-end growth fund, became Templeton India Value Fund. It already used the MSCI India Value index as one of its two benchmarks.",
+   "value": "2018-06-04",
+   "unit": "effective date",
+   "source": "fr18",
+   "locator": "pages 3 and 4",
+   "as_of": "2018-06-04"
+  },
+  {
+   "id": "f124",
+   "text": "On the same date Franklin India High Growth Companies Fund became Franklin India Focused Equity Fund, a scheme of at most 30 stocks. Its aim of investing in companies with high growth rates or potential stayed.",
+   "value": "2018-06-04",
+   "unit": "effective date",
+   "source": "fr18",
+   "locator": "pages 4 and 5",
+   "as_of": "2018-06-04"
+  },
+  {
+   "id": "f125",
+   "text": "HDFC Focused Fund was once HDFC Core & Satellite Fund. The trustee approved the change to HDFC Focused 30 Fund on 30 November 2017.",
+   "value": "2017-11-30",
+   "unit": "trustee approval",
+   "source": "d1263",
+   "locator": "page 62",
+   "as_of": "2017-11-30"
+  },
+  {
+   "id": "f126",
+   "text": "Tata Value Fund was Tata Equity P/E Fund; its price to earnings test against the Sensex is still in the document.",
+   "value": "erstwhile Tata Equity P/E Fund",
+   "unit": "former name",
+   "source": "d6746",
+   "locator": "pages 1 and 10",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f127",
+   "text": "ICICI Prudential Value Discovery Fund became ICICI Prudential Value Fund on 16 June 2025.",
+   "value": "2025-06-16",
+   "unit": "effective date",
+   "source": "fiv",
+   "locator": "note on the scheme sheet",
+   "as_of": "2025-06-16"
+  },
+  {
+   "id": "f128",
+   "text": "The same fund changed its benchmark on 1 January 2022, from the Nifty 500 Value 50 TRI to the Nifty 500 TRI: from a value index to a broad one.",
+   "value": "2022-01-01",
+   "unit": "effective date",
+   "source": "fiv",
+   "locator": "note on the scheme sheet",
+   "as_of": "2022-01-01"
+  },
+  {
+   "id": "f130",
+   "text": "Sundaram Focused Fund is a different scheme, formerly Principal Focused Multicap Fund, renamed after the Principal asset manager was acquired on 31 December 2021.",
+   "value": "2021-12-31",
+   "unit": "date in the document",
+   "source": "d12407",
+   "locator": "cover page",
+   "as_of": "2021-12-31"
+  },
+  {
+   "id": "f132",
+   "text": "SEBI looked at focused funds for April 2019 to March 2023 and found three schemes that held more than 30 stocks through active deviations, for 1 to 88 days.",
+   "value": 3,
+   "unit": "schemes",
+   "source": "let",
+   "locator": "item 121.1(a), page 137",
+   "as_of": "2023-10-19"
+  },
+  {
+   "id": "f133",
+   "text": "Twelve focused funds held Nifty or Bank Nifty futures and options that gave exposure to more than 30 stocks.",
+   "value": 12,
+   "unit": "schemes",
+   "source": "let",
+   "locator": "item 121.1(b), page 138",
+   "as_of": "2023-10-19"
+  },
+  {
+   "id": "f134",
+   "text": "SEBI wrote that such a scheme cannot be said to be true to label, and gave one month from its letter to rebalance.",
+   "value": "1 month",
+   "unit": "time to rebalance",
+   "source": "let",
+   "locator": "items 121.4 and 121.5, page 138",
+   "as_of": "2023-10-19"
+  },
+  {
+   "id": "f135",
+   "text": "In the United States a \"diversified\" fund keeps at least 75% of assets where no single issuer is above 5% of the fund's total assets or 10% of the issuer's votes. A \"non-diversified\" fund is simply any other management company.",
+   "value": 75,
+   "unit": "% of total assets",
+   "source": "ica",
+   "locator": "section 5(b), page 24",
+   "as_of": "2026-12-09"
+  },
+  {
+   "id": "f136",
+   "text": "A United States fund needs a vote of its shareholders to turn from diversified to non-diversified.",
+   "value": "shareholder vote",
+   "unit": "condition",
+   "source": "ica",
+   "locator": "section 13(a)(1), page 46",
+   "as_of": "2026-12-09"
+  },
+  {
+   "id": "f137",
+   "text": "European retail (UCITS) funds may hold 5% in one issuer; a country may raise that to 10%, but then all holdings above 5% together may not pass 40% of assets.",
+   "value": 40,
+   "unit": "% of assets",
+   "source": "uc",
+   "locator": "article 52(1) and (2)",
+   "as_of": "2020-12-31"
+  },
+  {
+   "id": "f138",
+   "text": "Against that European test, holdings above 5% came to 31.33% in Nippon India Focused, 29.28% in UTI Focused, 29.04% in Tata Focused and 26.61% in DSP Focused, all under 40%. DSP's largest holding, 10.33%, was above the 10% line.",
+   "value": "26.61 to 31.33",
+   "unit": "% of net assets",
+   "source": "calc",
+   "locator": "comparison only, the rule does not apply in India; portfolio files of the four houses",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f139",
+   "text": "Four of the actively managed funds read had a holding just above 10% of net assets: DSP Focused Fund (HDFC Bank 10.33%), Tata Value Fund (ICICI Bank 10.21%), ICICI Prudential Value Fund (ICICI Bank 10.19%, HDFC Bank 10.15%) and DSP Flexi Cap Fund (HDFC Bank 10.01%). The files do not say how the weights got there.",
+   "value": 10.33,
+   "unit": "% of net assets",
+   "source": "pd",
+   "locator": "FinLit sum from the house's monthly portfolio; ICICI Prudential from fiv",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f140",
+   "text": "The United States regulator extended its fund names rule in 2023 to names with words such as \"growth\" or \"value\": such a fund adopts a policy to keep at least 80% of its assets in what the name suggests.",
+   "value": 80,
+   "unit": "% of assets",
+   "source": "sec23",
+   "locator": "pages 70439 to 70444 of the notice; the \"value\" wording is on its fifth page",
+   "as_of": "2023-10-11"
+  },
+  {
+   "id": "f141",
+   "text": "Fund groups under $1 billion had until 11 December 2026 to comply with that rule, and larger ones until 11 June 2026.",
+   "value": "2026-12-11",
+   "unit": "compliance date",
+   "source": "sec25",
+   "locator": "first page",
+   "as_of": "2026-12-11"
+  },
+  {
+   "id": "w1",
+   "text": "Terms as used in this document. Price to earnings (P/E): share price divided by earnings per share. Price to book (P/B): share price divided by net assets per share. Dividend yield: yearly dividend divided by share price. Intrinsic value: an estimate of what a business is worth, set against its market price. A share with a lower P/E or P/B costs less for each rupee of earnings or net assets.",
+   "value": null,
+   "unit": "",
+   "source": "flm",
+   "locator": "definition section",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "w2",
+   "text": "NAV of UTI Nifty 50 Index Fund, Regular Plan Growth: ₹67.6567 on 29 December 2017 and ₹92.2614 on 31 December 2020.",
+   "value": 92.2614,
+   "unit": "₹",
+   "source": "nav",
+   "locator": "daily NAVs of the scheme",
+   "as_of": "2020-12-31"
+  },
+  {
+   "id": "w3",
+   "text": "Three-year returns to the end of March, a year, middle value or contra fund against UTI Nifty 50 Index Fund: 2010 19.16% and 10.12%; 2011 12.94% and 6.62%; 2012 28.35% and 19.90%; 2013 2.88% and 2.65%; 2014 6.89% and 4.89%; 2015 23.63% and 17.54%; 2016 17.71% and 11.43%; 2017 21.26% and 11.86%; 2018 11.67% and 6.97%; 2019 14.51% and 15.62%; 2020 -7.18% and -1.19%; 2021 9.16% and 14.20%; 2022 15.91% and 15.44%; 2023 30.08% and 27.40%; 2024 22.39% and 15.90%; 2025 17.99% and 11.35%; 2026 15.25% and 9.65%.",
+   "value": null,
+   "unit": "% a year",
+   "source": "calc",
+   "locator": "FinLit's calculation: month-end three-year returns, regular growth plans, median of the group against UTI Nifty 50 Index Fund",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "w4",
+   "text": "The value and contra group had 10 schemes with a three-year record in April 2009 and 24 in November 2026, when 17 of the 24 were ahead of the index fund. The focused group had 5 in July 2010, its first month in the test, and 27 in November 2026, when 20 of the 27 were ahead.",
+   "value": 24,
+   "unit": "schemes",
+   "source": "calc",
+   "locator": "FinLit's calculation: month-end three-year returns, regular growth plans, median of the group against UTI Nifty 50 Index Fund",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "w5",
+   "text": "Value funds alone: middle fund 2.73% a year against 10.89% at the widest gap, December 2020, with none of 12 ahead; back in front in January 2022 at 19.01% against 17.94%; behind in 50 of 212 month-ends. Focused funds: behind in 51 of 197 month-ends, July 2010 to November 2026; back in front in July 2021 at 12.88% against 12.52%.",
+   "value": null,
+   "unit": "% a year",
+   "source": "calc",
+   "locator": "FinLit's calculation: month-end three-year returns, regular growth plans, median of the group against UTI Nifty 50 Index Fund",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "w6",
+   "text": "DSP Focused Fund's ten largest holdings on 30 November 2026: HDFC Bank 10.33%, ICICI Bank 9.57%, Axis Bank 6.71%, Mahindra & Mahindra 4.67%, SBI Life Insurance 4.38%, Bharti Airtel 4.26%, State Bank of India 3.45%, Cholamandalam Investment 3.34%, Persistent Systems 3.22% and Oberoi Realty 3.18%. The smallest of its 30 holdings was 0.09%.",
+   "value": 10.33,
+   "unit": "% of net assets",
+   "source": "pd",
+   "locator": "scheme sheet",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "w8",
+   "text": "Ten largest holdings together, and the number of equal holdings that would be as concentrated, in the five value funds: Nippon India 39.23% and 38.5, Tata 52.38% and 23.0, DSP 39.92% and 24.4, UTI 44.44% and 33.0, Quantum 42.46% and 30.5.",
+   "value": 52.38,
+   "unit": "% of net assets",
+   "source": "calc",
+   "locator": "FinLit's sum from the houses' monthly portfolio files",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "w9",
+   "text": "UTI Nifty 50 Index Fund's 50 stocks were as concentrated as 22.5 equal holdings on 30 November 2026.",
+   "value": 22.5,
+   "unit": "equal-sized holdings",
+   "source": "calc",
+   "locator": "FinLit's sum from the houses' monthly portfolio files",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "w10",
+   "text": "The six pairs among the focused funds of Nippon India, Tata, DSP and UTI overlapped by 29.51% to 35.77% on 30 November 2026.",
+   "value": 35.77,
+   "unit": "% overlap",
+   "source": "calc",
+   "locator": "FinLit's sum, SEBI Annexure 1A method",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "w11",
+   "text": "Regular plan expense ratios of the six contra funds on 30 November 2026: SBI 1.60%, Invesco India 1.82%, Kotak 2.00%, Bandhan 3.28%, Motilal Oswal 3.70%, ICICI Prudential 5.52%. The last three were launched in 2026.",
+   "value": 1.6,
+   "unit": "% a year",
+   "source": "ter",
+   "locator": "scheme rows",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "w13",
+   "text": "Invesco's own count of the value part of its contra fund: 49.89% in March 2018, 59.00% in December 2020, 31.43% in April 2025 and 53.61% in July 2026. It adds companies in a turnaround, companies trading below fundamental value and companies gaining from a business upcycle.",
+   "value": 53.61,
+   "unit": "% of portfolio",
+   "source": "icp",
+   "locator": "page 8",
+   "as_of": "2026-07-31"
+  },
+  {
+   "id": "w14",
+   "text": "The New York Fed panel's members linked the poor run of US value shares in the pandemic to shocks to profits, discount rates and volatility, and to the different industries that value and growth companies sit in.",
+   "value": null,
+   "unit": "",
+   "source": "ny21",
+   "locator": "page 3",
+   "as_of": "2021-05-14"
+  },
+  {
+   "id": "w15",
+   "text": "Old Bridge Focused Fund's document warns that a portfolio of up to 30 companies may be more volatile than other diversified equity schemes and is expected to have higher liquidity risk.",
+   "value": 30,
+   "unit": "companies",
+   "source": "d13850",
+   "locator": "page 25, concentration risk",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "w16",
+   "text": "Seven of the 8 contra documents use the word contrarian in the investment strategy section. Four of them, ICICI Prudential, Mirae Asset, Motilal Oswal and WhiteOak Capital, also speak of market sentiment or of being out of favour. Kotak's uses neither.",
+   "value": 7,
+   "unit": "of 8 documents",
+   "source": "sidset",
+   "locator": "FinLit's reading of the eight sections",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "w17",
+   "text": "WhiteOak Capital Contra Fund's document describes companies, sectors or themes that are out of favour with the market but have strong long-term fundamentals, and gains when sentiment reverses.",
+   "value": null,
+   "unit": "",
+   "source": "d14629",
+   "locator": "page 14",
+   "as_of": "2026-11-02"
+  },
+  {
+   "id": "w18",
+   "text": "A scheme may not put more than 10% of its NAV in the equity of any one entity; index funds, ETFs and sector or thematic schemes are outside this limit.",
+   "value": 10,
+   "unit": "% of NAV",
+   "source": "mc26",
+   "locator": "para 13.1 item 1, page 197",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "w19",
+   "text": "After a passive breach of its asset allocation a scheme has 30 business days to rebalance, and the investment committee may add up to 60 business days.",
+   "value": 30,
+   "unit": "business days",
+   "source": "mc26",
+   "locator": "para 3.11, pages 41 to 43",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "w20",
+   "text": "Sections 196 and 198 of the Income-tax Act, 2025: short-term gains on units of an equity oriented fund are taxed at 20%, and long-term gains at 12.5% above ₹1,25,000 in a tax year, where securities transaction tax applies.",
+   "value": 12.5,
+   "unit": "%",
+   "source": "ita",
+   "locator": "sections 196 and 198, pages 220 to 223",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "w21",
+   "text": "The American release of February 2026 also says the regulator has proposed to remove the new reporting items. No final rule on that was among the seven SEC rules and proposals naming Form N-PORT in the Federal Register from 1 February to 26 December 2026.",
+   "value": null,
+   "unit": "",
+   "source": "sec26",
+   "locator": "supplementary information",
+   "as_of": "2026-02-23"
+  },
+  {
+   "id": "w22",
+   "text": "The July 2025 paper speaks of flexibility for product innovation and of significant overlap found between the portfolios of some schemes, so that clear limits were felt necessary. It gives no separate reason for ending the choice between a value and a contra fund.",
+   "value": null,
+   "unit": "",
+   "source": "cp25",
+   "locator": "paras 2.3 and 2.4, page 1",
+   "as_of": "2025-07-18"
+  },
+  {
+   "id": "w23",
+   "text": "The Franklin Templeton addendum gives SEBI's circulars of October and December 2017 on scheme categories as the reason for the changes.",
+   "value": null,
+   "unit": "",
+   "source": "fr18",
+   "locator": "pages 3 to 5",
+   "as_of": "2018-04-19"
+  },
+  {
+   "id": "w24",
+   "text": "SEBI's letter reasons that an index position is like exposure to every stock in the index, so a focused fund with Nifty 50 futures or options has exposure to more than 50 stocks unless it is a perfect hedge.",
+   "value": 50,
+   "unit": "stocks",
+   "source": "let",
+   "locator": "item 121.3, page 138",
+   "as_of": "2023-10-19"
+  },
+  {
+   "id": "w25",
+   "text": "Pages read on 26 December 2026 in the search for pending changes: SEBI's lists of circulars (27 October to 23 December 2026), consultation papers (11 August to 24 December 2026) and press releases (5 October to 22 December 2026), by title. Nothing on value, contra or focused funds was found. Earlier months were not read.",
+   "value": null,
+   "unit": "",
+   "source": "flm",
+   "locator": "record of pages searched",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "w26",
+   "text": "Full portfolios of the two houses with both a value and a contra fund, Bandhan and ICICI Prudential, were not found in a form that could be opened on 26 December 2026.",
+   "value": null,
+   "unit": "",
+   "source": "flm",
+   "locator": "record of pages searched",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "w27",
+   "text": "The turnover lines of Quantum Value Fund, DSP Value Fund and DSP Focused Fund print no date; HDFC, Templeton India, quant, Nippon India, UTI and Old Bridge print 30 September 2026 and SBI Contra Fund 31 October 2026.",
+   "value": null,
+   "unit": "",
+   "source": "sidset",
+   "locator": "turnover line of each document",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "w28",
+   "text": "The October 2017 circular already asked a value fund to follow a value investment strategy and a contra fund a contrarian one.",
+   "value": null,
+   "unit": "",
+   "source": "c17",
+   "locator": "annexure item 7, page 4",
+   "as_of": "2017-10-06"
+  },
+  {
+   "id": "w29",
+   "text": "Assumption chosen for the example: ₹1,00,000 in a fund at the start, no money added or taken out, before tax.",
+   "value": 100000,
+   "unit": "₹",
+   "source": "flm",
+   "locator": "metrics section",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "w30",
+   "text": "Assumption chosen for the example: a holding, or each of the five largest, loses half its price while everything else stands still. It is arithmetic, not a forecast.",
+   "value": 50,
+   "unit": "%",
+   "source": "flm",
+   "locator": "metrics section",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "w31",
+   "text": "Assumption chosen for the example: a long-term gain of ₹2,00,000 and a short-term gain of ₹60,000 on units of an equity oriented fund in one tax year.",
+   "value": 200000,
+   "unit": "₹",
+   "source": "flm",
+   "locator": "India section",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "w32",
+   "text": "The January 2022 change of benchmark came a month after SEBI's two-tier benchmark rule began. No document read links the two, and the scheme factsheet gives no reason for either change.",
+   "value": null,
+   "unit": "",
+   "source": "fiv",
+   "locator": "note on the scheme sheet",
+   "as_of": "2025-06-16"
+  },
+  {
+   "id": "w33",
+   "text": "Largest five holdings together: Tata Value Fund 31.75%, Nippon India Value Fund 25.05%, UTI Nifty 50 Index Fund 38.22% and UTI Nifty 500 Index Fund 21.75%. The largest holding of the Nifty 500 index fund was HDFC Bank at 6.31%; it held shares of 498 companies and units of three REITs (0.30%).",
+   "value": 38.22,
+   "unit": "% of net assets",
+   "source": "pu",
+   "locator": "FinLit's sum from the scheme sheets of UTI, Tata and Nippon India",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "w34",
+   "text": "DSP Flexi Cap Fund held 67 stocks on 30 November 2026, Nippon India's 82, Tata's 65 and UTI's 53.",
+   "value": 67,
+   "unit": "stocks",
+   "source": "pd",
+   "locator": "scheme sheets of the four houses",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "w35",
+   "text": "Quantum Value Fund held 36 stocks on 30 November 2026, with 42.46% in the ten largest and 24.13% in banks.",
+   "value": 42.46,
+   "unit": "% of net assets",
+   "source": "pq",
+   "locator": "scheme sheet",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "w36",
+   "text": "Quantum Value Fund's document prints a portfolio turnover ratio of 18.68%, without a date.",
+   "value": 18.68,
+   "unit": "%",
+   "source": "d1649",
+   "locator": "page 22",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "w37",
+   "text": "DSP Value Fund's document prints a portfolio turnover rate of 1.3174 times, without a date.",
+   "value": 1.3174,
+   "unit": "times",
+   "source": "d12170",
+   "locator": "page 17",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "w38",
+   "text": "DSP Focused Fund's document prints a portfolio turnover rate of 0.291 times, without a date.",
+   "value": 0.291,
+   "unit": "times",
+   "source": "d4663",
+   "locator": "page 22",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "w39",
+   "text": "Nippon India Focused Fund's document prints a portfolio turnover ratio of 0.66 as on 30 September 2026.",
+   "value": 0.66,
+   "unit": "times",
+   "source": "d2061",
+   "locator": "page 14",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "w40",
+   "text": "ICICI Prudential's value fund and contra fund both name the Nifty 500 TRI as their benchmark on their factsheets of 30 November 2026.",
+   "value": null,
+   "unit": "",
+   "source": "fic",
+   "locator": "scheme sheet",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "w41",
+   "text": "The July 2025 draft: if a value and contra pair overlaps more than permitted, 30 business days to rebalance, up to 30 more from the investment committee, then an exit without exit load for investors of both schemes.",
+   "value": 30,
+   "unit": "business days",
+   "source": "cp25",
+   "locator": "page 7, starred note",
+   "as_of": "2025-07-18"
+  },
+  {
+   "id": "w50",
+   "text": "Neither the circular of 26 February 2026 nor the Master Circular of 20 March 2026 says what follows if a value and contra pair goes over 50%; the steps for merger and gradual compliance are for sectoral and thematic schemes.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 3.8.1 notes (d) to (h); circular clauses 2.6.3.4 to 2.6.3.8",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "w42",
+   "text": "Inception and allotment dates of the older contra funds: Kotak Contra Fund 27 July 2005 (scheme inception, scheme document) and Invesco India Contra Fund 11 April 2007 (allotment, factsheet).",
+   "value": null,
+   "unit": "",
+   "source": "fin",
+   "locator": "Invesco factsheet page 10; Kotak scheme document, notes to the returns tables",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "w43",
+   "text": "Aditya Birla Sun Life Large Cap Fund showed an average dividend yield of 1.00.",
+   "value": 1.0,
+   "unit": "%",
+   "source": "fab",
+   "locator": "equity snapshot, page 10",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "w44",
+   "text": "Invesco's presentation says the house endeavours to keep the value part of its contra fund at 60% of the portfolio at least.",
+   "value": 60,
+   "unit": "% of portfolio",
+   "source": "icp",
+   "locator": "pages 7 and 15",
+   "as_of": "2026-07-31"
+  },
+  {
+   "id": "w45",
+   "text": "The Federal Reserve staff paper gives 0.55% a month for July 1963 to December 2010. Its cover note calls such papers preliminary and says the conclusions are those of the authors.",
+   "value": 0.55,
+   "unit": "% a month",
+   "source": "fed11",
+   "locator": "Table 2; cover note",
+   "as_of": "2010-12-31"
+  },
+  {
+   "id": "w46",
+   "text": "The Finance Act, 2026 refers to sections 196 and 198 of the Income-tax Act, 2025 but does not amend them.",
+   "value": null,
+   "unit": "",
+   "source": "fa26",
+   "locator": "full text searched for both sections",
+   "as_of": "2026-03-30"
+  },
+  {
+   "id": "w47",
+   "text": "The Income-tax (Amendment) Ordinance, 2026 (No. 2 of 2026) does not mention section 196 or section 198.",
+   "value": null,
+   "unit": "",
+   "source": "s70",
+   "locator": "full text searched for both sections",
+   "as_of": "2026-06-05"
+  },
+  {
+   "id": "w48",
+   "text": "The Taxation and Other Laws (Amendment) Act, 2026 (No. 21 of 2026) amends the Income-tax Act, 2025 but does not mention section 196 or section 198.",
+   "value": null,
+   "unit": "",
+   "source": "s71",
+   "locator": "full text searched for both sections",
+   "as_of": "2026-08-17"
+  },
+  {
+   "id": "w49",
+   "text": "Month-end convention of the return test: the last NAV each fund printed in the calendar month. Run again with the last weekday of the month, no count changed, and of the printed figures only March 2024 moved, by 0.01 point.",
+   "value": 0.01,
+   "unit": "point",
+   "source": "calc",
+   "locator": "FinLit's calculation, run both ways",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "w51",
+   "text": "Master Circular para 3.11.1: when a scheme deviates from its asset allocation or from prudential limits, issuer limits included, through passive breaches, all schemes other than index funds, exchange traded funds and overnight funds have 30 business days to rebalance.",
+   "value": 30,
+   "unit": "business days",
+   "source": "mc26",
+   "locator": "para 3.11.1, pages 41 and 42",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "w52",
+   "text": "Investments by mutual funds in REITs are considered investments in equity related instruments; with its two REITs DSP Value Fund had 81.97% in shares and REITs.",
+   "value": 81.97,
+   "unit": "% of net assets",
+   "source": "mc26",
+   "locator": "para 13.13.1, page 216; holdings from the DSP portfolio file",
+   "as_of": "2026-11-30"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "m1",
+   "fn": "cagr",
+   "args": {
+    "start": 67.6567,
+    "end": 92.2614,
+    "years": 3
+   },
+   "result": 0.1089273,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "10.89%"
+  },
+  {
+   "id": "m2",
+   "fn": "top_n",
+   "args": {
+    "weights": [
+     0.1033,
+     0.0957,
+     0.0671,
+     0.0467,
+     0.0438,
+     0.0426,
+     0.0345,
+     0.0334,
+     0.0322,
+     0.0318,
+     0.0305,
+     0.0304,
+     0.0297,
+     0.0268,
+     0.0242,
+     0.0236,
+     0.0229,
+     0.0229,
+     0.0204,
+     0.0201,
+     0.0196,
+     0.0194,
+     0.0191,
+     0.019,
+     0.0177,
+     0.0175,
+     0.0157,
+     0.0146,
+     0.014,
+     0.0009
+    ],
+    "n": 10
+   },
+   "result": 0.5311,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "53.11%"
+  },
+  {
+   "id": "m3",
+   "fn": "hhi",
+   "args": {
+    "weights": [
+     0.109882,
+     0.101798,
+     0.071375,
+     0.049676,
+     0.046591,
+     0.045314,
+     0.036698,
+     0.035528,
+     0.034252,
+     0.033826,
+     0.032443,
+     0.032337,
+     0.031592,
+     0.028508,
+     0.025742,
+     0.025104,
+     0.024359,
+     0.024359,
+     0.0217,
+     0.021381,
+     0.020849,
+     0.020636,
+     0.020317,
+     0.020211,
+     0.018828,
+     0.018615,
+     0.0167,
+     0.01553,
+     0.014892,
+     0.000957
+    ]
+   },
+   "result": 0.0496,
+   "places": 4,
+   "pct": false,
+   "indian": false,
+   "text": "0.0496"
+  },
+  {
+   "id": "m4",
+   "fn": "ratio",
+   "args": {
+    "part": 1,
+    "whole": 0.0496
+   },
+   "result": 20.2,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "20.2"
+  },
+  {
+   "id": "m5",
+   "fn": "ratio",
+   "args": {
+    "part": 1,
+    "whole": 30
+   },
+   "result": 0.03333333,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "3.33%"
+  },
+  {
+   "id": "t1",
+   "fn": "total",
+   "args": {
+    "values": [
+     151811.27,
+     79585.52,
+     200224.7
+    ]
+   },
+   "result": 431621.49,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "4,31,621.49"
+  },
+  {
+   "id": "t2",
+   "fn": "ratio",
+   "args": {
+    "part": 431621.49,
+    "whole": 4095413.8
+   },
+   "result": 0.1053914,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "10.5%"
+  },
+  {
+   "id": "t3",
+   "fn": "total",
+   "args": {
+    "values": [
+     151811.27,
+     79585.52
+    ]
+   },
+   "result": 231396.79,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "2,31,396.79"
+  },
+  {
+   "id": "t4",
+   "fn": "ratio",
+   "args": {
+    "part": 231396.79,
+    "whole": 58196.25
+   },
+   "result": 4.0,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "4.0 times"
+  },
+  {
+   "id": "t5",
+   "fn": "ratio",
+   "args": {
+    "part": 200224.7,
+    "whole": 37392.52
+   },
+   "result": 5.4,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "5.4 times"
+  },
+  {
+   "id": "m6",
+   "fn": "ratio",
+   "args": {
+    "part": 47,
+    "whole": 212
+   },
+   "result": 0.2216981,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "22.2%"
+  },
+  {
+   "id": "m7",
+   "fn": "ratio",
+   "args": {
+    "part": 13,
+    "whole": 51
+   },
+   "result": 0.254902,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "25.5%"
+  },
+  {
+   "id": "m8",
+   "fn": "less",
+   "args": {
+    "amount": 0.1089,
+    "minus": 0.0346
+   },
+   "result": 0.0743,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "7.4"
+  },
+  {
+   "id": "m9",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.0346,
+    "years": 3
+   },
+   "result": 110743.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,10,743"
+  },
+  {
+   "id": "m10",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.1089,
+    "years": 3
+   },
+   "result": 136357.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,36,357"
+  },
+  {
+   "id": "m11",
+   "fn": "less",
+   "args": {
+    "amount": 0.1603,
+    "minus": 0.0879
+   },
+   "result": 0.0724,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "7.24"
+  },
+  {
+   "id": "m12",
+   "fn": "less",
+   "args": {
+    "amount": 0.1823,
+    "minus": 0.0511
+   },
+   "result": 0.1312,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "13.12"
+  },
+  {
+   "id": "m13",
+   "fn": "less",
+   "args": {
+    "amount": 0.183,
+    "minus": -0.145
+   },
+   "result": 0.328,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "32.8"
+  },
+  {
+   "id": "h1",
+   "fn": "share_of",
+   "args": {
+    "amount": 0.0971,
+    "share": 0.5
+   },
+   "result": 0.04855,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "4.9"
+  },
+  {
+   "id": "h2",
+   "fn": "share_of",
+   "args": {
+    "amount": 0.0905,
+    "share": 0.5
+   },
+   "result": 0.04525,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "4.5"
+  },
+  {
+   "id": "h3",
+   "fn": "share_of",
+   "args": {
+    "amount": 0.1033,
+    "share": 0.5
+   },
+   "result": 0.05165,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "5.2"
+  },
+  {
+   "id": "h4",
+   "fn": "share_of",
+   "args": {
+    "amount": 0.0906,
+    "share": 0.5
+   },
+   "result": 0.0453,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "4.5"
+  },
+  {
+   "id": "h5",
+   "fn": "share_of",
+   "args": {
+    "amount": 0.0631,
+    "share": 0.5
+   },
+   "result": 0.03155,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "3.2"
+  },
+  {
+   "id": "v1",
+   "fn": "share_of",
+   "args": {
+    "amount": 0.3577,
+    "share": 0.5
+   },
+   "result": 0.17885,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "17.9"
+  },
+  {
+   "id": "v2",
+   "fn": "share_of",
+   "args": {
+    "amount": 0.3329,
+    "share": 0.5
+   },
+   "result": 0.16645,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "16.6"
+  },
+  {
+   "id": "v3",
+   "fn": "share_of",
+   "args": {
+    "amount": 0.3566,
+    "share": 0.5
+   },
+   "result": 0.1783,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "17.8"
+  },
+  {
+   "id": "v4",
+   "fn": "share_of",
+   "args": {
+    "amount": 0.3422,
+    "share": 0.5
+   },
+   "result": 0.1711,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "17.1"
+  },
+  {
+   "id": "v5",
+   "fn": "share_of",
+   "args": {
+    "amount": 0.2175,
+    "share": 0.5
+   },
+   "result": 0.10875,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "10.9"
+  },
+  {
+   "id": "m14",
+   "fn": "share_of",
+   "args": {
+    "amount": 100000,
+    "share": 0.05165
+   },
+   "result": 5165.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹5,165"
+  },
+  {
+   "id": "m15",
+   "fn": "less",
+   "args": {
+    "amount": 32.16,
+    "minus": 28.17
+   },
+   "result": 3.99,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "3.99"
+  },
+  {
+   "id": "t6",
+   "fn": "total",
+   "args": {
+    "values": [
+     24,
+     6,
+     28
+    ]
+   },
+   "result": 58.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "58"
+  },
+  {
+   "id": "k1",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 0.0226
+   },
+   "result": 2260.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,260"
+  },
+  {
+   "id": "k2",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 0.0124
+   },
+   "result": 1240.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,240"
+  },
+  {
+   "id": "x1",
+   "fn": "less",
+   "args": {
+    "amount": 200000,
+    "minus": 125000
+   },
+   "result": 75000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹75,000"
+  },
+  {
+   "id": "x2",
+   "fn": "charge_at",
+   "args": {
+    "amount": 75000,
+    "rate": 0.125
+   },
+   "result": 9375.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹9,375"
+  },
+  {
+   "id": "x3",
+   "fn": "charge_at",
+   "args": {
+    "amount": 60000,
+    "rate": 0.2
+   },
+   "result": 12000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹12,000"
+  },
+  {
+   "id": "n1",
+   "fn": "total",
+   "args": {
+    "values": [
+     502.49,
+     457.96
+    ]
+   },
+   "result": 960.45,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹960.45"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "A fund house may offer both a value fund and a contra fund if their portfolio overlap is not more than 50%. Until then it could offer only one of the two.",
+   "instrument": "circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026, clause 2.6.3.4; now Master Circular of 20 March 2026, para 3.8.1 note (d)",
+   "effective": "2026-02-26",
+   "source": "c26",
+   "applies_to": "mutual funds offering both value and contra funds",
+   "effective_basis": "issue",
+   "start_read": "circular of 26 February 2026, para 3, page 12; date on page 1: 'This circular shall come into force with effect from the date of this circular.'"
+  },
+  {
+   "id": "r3",
+   "rule": "Overlap is computed every quarter from daily portfolio overlap values, as their average.",
+   "instrument": "circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026, clause 2.6.3.6; now Master Circular of 20 March 2026, para 3.8.1 note (f)",
+   "effective": "2026-02-26",
+   "source": "c26",
+   "applies_to": "the overlap condition, including that between a value and a contra fund of one house",
+   "effective_basis": "issue",
+   "start_read": "circular of 26 February 2026, para 3, page 12; date on page 1: 'This circular shall come into force with effect from the date of this circular.'"
+  },
+  {
+   "id": "r4",
+   "rule": "A value fund keeps at least 80% of total assets in equity and equity related instruments.",
+   "instrument": "circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026, item 8; now Master Circular of 20 March 2026, para 3.8.1 item 8",
+   "effective": "2026-02-26",
+   "source": "c26",
+   "applies_to": "open ended equity schemes in the value fund category",
+   "effective_basis": "issue",
+   "start_read": "circular of 26 February 2026, para 3, page 12; date on page 1: 'This circular shall come into force with effect from the date of this circular.'"
+  },
+  {
+   "id": "r5",
+   "rule": "A contra fund keeps at least 80% of total assets in equity and equity related instruments.",
+   "instrument": "circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026, item 9; now Master Circular of 20 March 2026, para 3.8.1 item 9",
+   "effective": "2026-02-26",
+   "source": "c26",
+   "applies_to": "open ended equity schemes in the contra fund category",
+   "effective_basis": "issue",
+   "start_read": "circular of 26 February 2026, para 3, page 12; date on page 1: 'This circular shall come into force with effect from the date of this circular.'"
+  },
+  {
+   "id": "r18",
+   "rule": "A value fund follows a value investment strategy, and a contra fund follows a contrarian investment strategy.",
+   "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2017/114, annexure item 7; now Master Circular of 20 March 2026, para 3.8.1 items 8 and 9",
+   "effective": "2017-10-06",
+   "source": "c17",
+   "applies_to": "open ended equity schemes in the value and contra categories",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r6",
+   "rule": "A focused fund keeps at least 80% of total assets in equity and equity related instruments.",
+   "instrument": "circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026, item 10; now Master Circular of 20 March 2026, para 3.8.1 item 10",
+   "effective": "2026-02-26",
+   "source": "c26",
+   "applies_to": "open ended equity schemes in the focused fund category",
+   "effective_basis": "issue",
+   "start_read": "circular of 26 February 2026, para 3, page 12; date on page 1: 'This circular shall come into force with effect from the date of this circular.'"
+  },
+  {
+   "id": "r8",
+   "rule": "A focused fund holds at most 30 stocks and mentions where it intends to focus: multi cap, large cap, mid cap or small cap.",
+   "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2017/114, annexure item 8; now Master Circular of 20 March 2026, para 3.8.1 item 10",
+   "effective": "2017-10-06",
+   "source": "c17",
+   "applies_to": "open ended equity schemes in the focused fund category",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r9",
+   "rule": "The total exposure of a focused fund to equity securities may not go beyond 30 stocks, counting the stocks behind index futures and options that are not a perfect hedge.",
+   "instrument": "SEBI letter to AMFI of 19 October 2023, item 121 of the policy letters as on 20 March 2026",
+   "effective": "2026-03-20",
+   "source": "let",
+   "applies_to": "AMCs having focused funds",
+   "effective_basis": "consolidated",
+   "other_dates": "19 October 2023 is the date of the SEBI letter that carries the reading"
+  },
+  {
+   "id": "r10",
+   "rule": "A fund house may run only one scheme per category, with listed exceptions. Value, contra and focused funds are not among them.",
+   "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2017/114, para III(a); now Master Circular of 20 March 2026, para 3.10.1",
+   "effective": "2017-10-06",
+   "source": "c17",
+   "applies_to": "open-ended schemes, except index funds and ETFs on different indices, funds of funds with different underlying schemes, and sectoral or thematic funds in different sectors or themes",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r11",
+   "rule": "The scheme name is the same as the scheme category.",
+   "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2020/228, para 4; now Master Circular of 20 March 2026, para 3.8.7",
+   "effective": "2020-11-06",
+   "source": "c20",
+   "applies_to": "schemes in each of SEBI's scheme categories, across mutual funds",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r12",
+   "rule": "Words that stress only a scheme's returns are barred from its name.",
+   "instrument": "circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026, clause 2.6.5; now Master Circular of 20 March 2026, para 3.8.7",
+   "effective": "2026-02-26",
+   "source": "c26",
+   "applies_to": "names of schemes in SEBI's scheme categories, across mutual funds, existing schemes included",
+   "effective_basis": "issue",
+   "start_read": "circular of 26 February 2026, para 3, page 12; date on page 1: 'This circular shall come into force with effect from the date of this circular.'"
+  },
+  {
+   "id": "r13",
+   "rule": "Fund houses disclose category-wise portfolio overlap on their websites every month. Existing schemes had until 26 August 2026.",
+   "instrument": "circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026, clause 2.6.8; now Master Circular of 20 March 2026, para 3.8.10 and, for existing schemes, para 3.8.9, which prints the date",
+   "effective": "2026-02-26",
+   "source": "c26",
+   "applies_to": "mutual funds, for their equity, debt and hybrid schemes, each compared with the others of its own kind",
+   "effective_basis": "issue",
+   "start_read": "circular of 26 February 2026, para 3, page 12; date on page 1: 'This circular shall come into force with effect from the date of this circular.'",
+   "other_dates": "26 August 2026 is the deadline for existing schemes, not a second start"
+  },
+  {
+   "id": "r14",
+   "rule": "The residual part, up to 20%, may go into equity, money market and other liquid instruments, gold and silver instruments and InvITs, within SEBI ceilings.",
+   "instrument": "circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026, clause 2.6.3.3; now Master Circular of 20 March 2026, para 3.8.1 note (c)",
+   "effective": "2026-02-26",
+   "source": "c26",
+   "applies_to": "schemes in the equity category, for the part not invested in their core asset classes",
+   "effective_basis": "issue",
+   "start_read": "circular of 26 February 2026, para 3, page 12; date on page 1: 'This circular shall come into force with effect from the date of this circular.'"
+  },
+  {
+   "id": "r15",
+   "rule": "A scheme may put at most 10% of its NAV in the equity of one company; index funds and sector or industry specific (now sector or thematic) schemes are outside this limit.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, Seventh Schedule clause 10; now SEBI (Mutual Funds) Regulations, 2026, Sixth Schedule clause 9, and Master Circular of 20 March 2026, para 13.1 item 1",
+   "effective": "1999-12-08",
+   "source": "reg96",
+   "applies_to": "mutual fund schemes other than index funds, exchange traded funds and sector or industry specific schemes",
+   "effective_basis": "start",
+   "start_read": "consolidated 1996 Regulations, Seventh Schedule clause 10, footnote 389, page 131: \"Inserted by the SEBI (Mutual Funds) (Amendment) Regulations, 1999 w.e.f. 8-12-1999.\""
+  },
+  {
+   "id": "r19",
+   "rule": "Exchange traded funds are also outside the limit of 10% of NAV in the equity of one company.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, Seventh Schedule, clause 10, proviso (footnote 392); now SEBI Master Circular for Mutual Funds, 20 March 2026, para 13.1, item 1",
+   "effective": "2021-03-05",
+   "source": "reg96",
+   "applies_to": "exchange traded funds",
+   "effective_basis": "start",
+   "start_read": "consolidated 1996 Regulations, Seventh Schedule clause 10, footnote 392, page 131: \"Inserted by the SEBI (Mutual Funds) (Amendment) Regulations, 2021, w.e.f. 5-3-2021.\""
+  },
+  {
+   "id": "r16",
+   "rule": "After a passive breach of its asset allocation, a scheme has 30 business days to rebalance; the investment committee may add up to 60 business days.",
+   "instrument": "Circular of 30 March 2022 on rebalancing timelines, paras 1(a), 1(b) and 2; now Master Circular of 20 March 2026, para 3.11",
+   "effective": "2022-07-01",
+   "source": "c22",
+   "applies_to": "schemes other than index funds, exchange traded funds and overnight funds",
+   "effective_basis": "start",
+   "start_read": "circular of 30 March 2022, para 2, page 2: \"shall be effective from July 01, 2022\""
+  },
+  {
+   "id": "r17",
+   "rule": "A growth or equity oriented scheme has a first tier benchmark that reflects its category; a second tier benchmark that reflects the fund manager's style is optional.",
+   "instrument": "Circular SEBI/HO/IMD/IMD-II DF3/P/CIR/2021/652, paras 3(a) and 5; now Master Circular of 20 March 2026, para 7.22",
+   "effective": "2021-12-01",
+   "source": "c21",
+   "applies_to": "growth and equity oriented schemes; sectoral and thematic schemes, index funds and ETFs have a single benchmark instead",
+   "effective_basis": "start",
+   "start_read": "circular of 27 October 2021, para 5, page 3: the framework at para 3(a) \"shall come into force with effect from December 1, 2021\""
+  },
+  {
+   "id": "t1",
+   "rule": "Short-term gains on units of an equity oriented fund, where securities transaction tax is charged, are taxed at 20%.",
+   "instrument": "Income-tax Act, 2025, section 196 (earlier section 111A of the 1961 Act)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "assessees with short-term capital gains on a unit of an equity oriented fund",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  },
+  {
+   "id": "t2",
+   "rule": "Long-term gains on units of an equity oriented fund, where securities transaction tax is paid on transfer, are taxed at 12.5% above ₹1,25,000 a tax year.",
+   "instrument": "Income-tax Act, 2025, section 198 (earlier section 112A of the 1961 Act)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "assessees with long-term capital gains on a unit of an equity oriented fund",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "x1",
+   "change": "United States: funds that report on Form N-PORT will tell the regulator how their holdings match the 80% policy tied to their names. Words such as \"value\" and \"growth\" count. The date was put back to 17 November 2027 for fund groups of $10 billion or more and to 18 May 2028 for smaller ones. The regulator has also proposed to remove these items; no final rule on that was found in the Federal Register up to 26 December 2026.",
+   "stage": "final rule, effective later",
+   "announced": "2026-02-23",
+   "expected": "2027-11-17",
+   "source": "sec26"
+  }
+ ],
+ "questions": [
+  {
+   "q": "What is the difference between a value fund and a contra fund?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can one fund house run both a value fund and a contra fund?",
+   "bank_ids": []
+  },
+  {
+   "q": "What does a focused fund focus on?",
+   "bank_ids": []
+  },
+  {
+   "q": "Are focused funds riskier than flexi cap funds?",
+   "bank_ids": []
+  },
+  {
+   "q": "Do value funds really own cheap shares?",
+   "bank_ids": []
+  },
+  {
+   "q": "How long have value funds lagged the Nifty 50 in India?",
+   "bank_ids": []
+  },
+  {
+   "q": "What happens to a focused fund if its largest holding falls by half?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is a value index fund the same as a value fund?",
+   "bank_ids": []
+  },
+  {
+   "q": "How are gains on value, contra and focused funds taxed?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/economy/mutual-fund-categories",
+   "/learn/economy/smart-beta-factor-etfs",
+   "/learn/tools/mutual-funds-etfs",
+   "/learn/tools/mutual-fund-score",
+   "/learn/tools/mf-portfolio"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "A value fund is an open-ended equity scheme that follows a value investment strategy."
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "Step 1: the document turns the word value into a test"
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "Value funds, by the kind of test"
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Loss to the fund = weight of the holding × fall of the holding."
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "A fund house may now run a value fund and a contra fund side by side."
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "The table of announced changes below has one entry, and it is American."
+  },
+  "tax": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "Under section 196 (earlier section 111A) short-term gains are taxed at 20%."
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "The European Union limits weights."
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "The long wait and the money that left (2018 to 2021)"
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "Two funds with the same label are not the same product."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "A share can look cheap because the business is weak."
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "The number of stocks, the largest holding, the ten largest together and the largest industry"
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "FinLit's live pages for this topic"
+  }
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-26",
+  "sources_reread": 71,
+  "calcs_recomputed": 37,
+  "findings": 28,
+  "fixed": 28,
+  "notes": 10,
+  "notes_open": []
+ },
+ "refresh": {
+  "rule": "Re-read AMFI's monthly report each quarter, redo the portfolio sums and the style-cycle test twice a year, look again for the portfolios of the houses with both a value and a contra fund, and re-read SEBI's lists; update on any notified change.",
+  "every": "quarter",
+  "next_review": "2027-03-26",
+  "watch": [
+   "AMFI monthly reports: rows for value, contra and focused funds",
+   "New contra or value funds on AMFI's scheme list",
+   "Overlap disclosures of Bandhan and ICICI Prudential for the value and contra pair",
+   "Any SEBI circular on scheme categories or the overlap limit",
+   "Income-tax Act, 2025, sections 196 and 198 after the Finance Bill, 2027",
+   "US Form N-PORT names items: whether the February 2026 proposal to remove them is adopted"
+  ]
+ },
+ "glossary": {
+  "Value fund": "An open-ended equity scheme that follows a value investment strategy, looking for shares priced below what the business is judged to be worth.",
+  "Contra fund": "An open-ended equity scheme that follows a contrarian strategy, looking for shares that other investors have turned away from.",
+  "Focused fund": "An open-ended equity scheme that owns 30 stocks at most.",
+  "Intrinsic value": "An estimate of what a business is worth, set against its market price.",
+  "Price to earnings (P/E)": "The share price divided by the earnings per share.",
+  "Price to book (P/B)": "The share price divided by the net assets per share.",
+  "Margin of safety": "The cushion between the price paid for a share and its estimated worth.",
+  "Value trap": "A share that looks cheap because the business is weak.",
+  "Equal-holdings number": "How many holdings of equal size would be as concentrated as the fund is; one divided by the sum of the squared weights.",
+  "Middle fund (median)": "The fund with half the group above it and half below."
+ }
+}
