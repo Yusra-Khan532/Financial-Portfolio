@@ -11,7 +11,7 @@
    "key": "summary",
    "title": "Executive summary",
    "access": "free",
-   "lead": "Flexi-cap and multi-cap funds can both own large, middle-sized and small companies: a flexi-cap manager chooses the mix, while a multi-cap fund must keep a minimum in each. In 9 of FinLit's 16 tests on two multi-cap funds, a new size list broke a minimum.",
+   "lead": "Flexi-cap and multi-cap funds can both own companies of all sizes: a flexi-cap manager chooses the mix, while a multi-cap fund keeps a minimum in each size. SEBI sets each minimum at 25% of assets; flexi-cap funds have only a 65% floor for equity.",
    "body_html": "<p>Flexi cap funds held ₹6,59,069 crore and multi cap funds ₹2,69,680 crore at the end of November 2026. Both are equity schemes that may own companies of any size. What tells them apart is who decides the size mix, the manager or a floor in the rule, as FinLit's <a href=\"/learn/economy/mutual-fund-categories\">mutual fund categories page</a> explains. This document looks at what managers have done with the freedom, what the floor makes a fund do when prices or lists move, and how the choice of benchmark changes the verdict on a fund.</p><p>The freedom is used. By FinLit's calculation from three funds' own portfolio statements, the large cap share of Nippon India Flexi Cap Fund went from 48.9% in November 2021 to 65.9% in November 2026, that of DSP Flexi Cap Fund from 56.1% to 65.8%, and that of Parag Parikh Flexi Cap Fund from 43.9% to 69.9%. These are three schemes, not the category.</p><p>The floor is felt. FinLit took the May and November holdings of two multi cap funds since 2021, or since launch, and sorted them by the next half-yearly list of company sizes. No share was traded in the test. In 9 of 16 cases at least one size group came out below 25%. SEBI, the market regulator, gives funds one month to adjust.</p><p>The benchmark matters. Of 27 flexi cap funds with a five-year record to 30 November 2026, 19 returned more than the Nifty 500, but only 10 returned more than the Nifty 500 Multicap 50:25:25, the index that all 14 multi cap documents FinLit used name as their benchmark. In the fall that began in 2024 the median drop in net asset value (NAV) was 18.5% for 38 flexi cap funds and 19.9% for 24 multi cap funds. None of the sources listed in this document puts a price on the floor itself, and AMFI's page of stress test results, opened on 26 December 2026, is for mid cap and small cap funds only.</p>"
   },
   {
@@ -4401,7 +4401,8 @@
    "effective": "2020-11-06",
    "source": "s6",
    "effective_basis": "start",
-   "applies_to": "open-ended equity schemes in the Flexi Cap Fund category"
+   "applies_to": "open-ended equity schemes in the Flexi Cap Fund category",
+   "start_read": "circular of 6 November 2020, para 6, page 2: 'Scheme under the aforesaid mentioned new category can be launched with effect from the date of this circular.'"
   },
   {
    "id": "r3",
@@ -4410,7 +4411,8 @@
    "effective": "2026-02-26",
    "source": "s2",
    "effective_basis": "start",
-   "applies_to": "schemes in the equity category, for the part not invested in their core asset classes"
+   "applies_to": "schemes in the equity category, for the part not invested in their core asset classes",
+   "start_read": "circular of 26 February 2026, para 3, page 12; date on page 1: 'This circular shall come into force with effect from the date of this circular.'"
   },
   {
    "id": "r4",
@@ -4427,7 +4429,8 @@
    "effective": "2026-02-26",
    "source": "s2",
    "effective_basis": "start",
-   "applies_to": "existing schemes modified to bring them in line with the revised scheme categories"
+   "applies_to": "existing schemes modified to bring them in line with the revised scheme categories",
+   "start_read": "circular of 26 February 2026, para 3, page 12; date on page 1: 'This circular shall come into force with effect from the date of this circular.'"
   },
   {
    "id": "r5",
@@ -4445,7 +4448,8 @@
    "effective": "2026-02-26",
    "source": "s2",
    "effective_basis": "start",
-   "applies_to": "names of schemes in SEBI's scheme categories, across mutual funds, existing schemes included"
+   "applies_to": "names of schemes in SEBI's scheme categories, across mutual funds, existing schemes included",
+   "start_read": "circular of 26 February 2026, para 3, page 12; date on page 1: 'This circular shall come into force with effect from the date of this circular.'"
   },
   {
    "id": "r6",
@@ -4545,7 +4549,8 @@
    "source": "s2",
    "effective_basis": "start",
    "other_dates": "26 August 2026 is the deadline for existing schemes, not a second start",
-   "applies_to": "mutual funds, for their equity, debt and hybrid schemes, each compared with the others of its own kind"
+   "applies_to": "mutual funds, for their equity, debt and hybrid schemes, each compared with the others of its own kind",
+   "start_read": "circular of 26 February 2026, para 3, page 12; date on page 1: 'This circular shall come into force with effect from the date of this circular.'"
   },
   {
    "id": "r14",
@@ -4572,7 +4577,8 @@
    "effective": "2025-04-01",
    "source": "s84",
    "effective_basis": "start",
-   "applies_to": "asset management companies, for the schemes SEBI specifies"
+   "applies_to": "asset management companies, for the schemes SEBI specifies",
+   "start_read": "Gazette notification No. SEBI/LAD-NRO/GN/2025/230, regulation 2, page 6 of the PDF: 'They shall come into force with effect from April 1, 2025.'"
   },
   {
    "id": "r16",
