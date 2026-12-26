@@ -104,7 +104,8 @@ async def _section(conn: Any, doc: Doc, key: str, levels: Sequence[str]) -> Opti
 
 def _fu(doc: Doc, asked: Sequence[str]) -> List[str]:
     ask = {"risk": f"What are the main risks for {doc.name}?", "drivers": f"What drives growth in {doc.name}?",
-           "cos": f"Which companies lead {doc.name}?", "money": f"How do {doc.name} companies make money?"}
+           "cos": f"Which companies lead {doc.name}?", "money": f"How do {doc.name} companies make money?",
+           "pol": f"Which policies shape {doc.name}?", "demand": f"What drives demand in {doc.name}?"}     # always two left to offer
     return [q for k, q in ask.items() if k not in asked][:2]
 
 
@@ -114,6 +115,21 @@ def strictest(sections: Any) -> str:
     from ..learn.access import NEED
     held = [str(s["access"]) for s in sections if s and s.get("access")]
     return max(held, key=lambda a: NEED.get(a, max(NEED.values()) + 1)) if held else "paid"
+
+
+def plain(parts: A.Parts) -> str:
+    """The card with ASK_EXPLAIN off: the doc's own lines in the plain card form the section card uses (the lead, then one point a line, a part
+    not held said in its reason line), no numbered parts, so the answer shape stays an ASK_EXPLAIN-on form (tests/test_answer_shape.py). Pure:
+    tested."""
+    lines = [parts.lead.strip()]
+    for x in list(parts.lead_points) + list(parts.meaning) + list(parts.context):
+        if x and x.strip():
+            lines.append(f"- {x.strip()}")
+    for key in ("meaning", "context"):
+        reason = (parts.missing.get(key) or "").strip()
+        if reason:
+            lines.append(f"- {reason}")
+    return "\n".join(lines)
 
 
 def _link(doc: Doc, sec: Dict[str, Any], label: str) -> Dict[str, str]:
@@ -175,9 +191,10 @@ async def sector_card(conn: Any, keys: Sequence[str], doc: Doc, levels: Sequence
     links += m_links + c_links
     parts = A.Parts(lead=lead, lead_points=lead_points, meaning=meaning, context=context, followups=_fu(doc, keys), missing=missing)
     view = first["view"]
-    card = {"kind": "sector", "text": A.render(parts),
+    shaped = A.enabled()
+    card = {"kind": "sector", "text": A.render(parts) if shaped else plain(parts),
             "pages": [{"to": f"{doc.slug}{'?view=full' if view == 'full' else ''}", "label": f"Learn: {doc.name}"[:60]}] + links,
             "sources": ["search_documents"], "shared": True, "access": strictest(got.values()), "subject": doc_subject(doc)}
-    if A.enabled():
+    if shaped:
         card.update(followups=parts.followups, parts=parts.as_dict())
     return card

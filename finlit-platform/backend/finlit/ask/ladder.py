@@ -608,11 +608,11 @@ def asks_meaning(question: str, label: str) -> bool:
     m = rx.search(q) if rx else None
     if not m:
         return False
-    before, after = q[:m.start()], q[m.end():]
-    if re.match(r"\s*(?:ratio\s+)?(?:of|for|at|in)\s+\S", after, re.I):        # "the face value of TCS": one company's figure
+    before, after = q[:m.start()], " ".join(q[m.end():].split())     # whitespace collapsed once: no \s run is matched below (CodeQL)
+    if re.match(r"(?:ratio )?(?:of|for|at|in) \S", after, re.I):        # "the face value of TCS": one company's figure
         return False
     before = before.strip()         # stripped here, never matched by \s* then \s+ (the regex-time check: quadratic on a run of spaces)
-    return bool(_TERM_LEAD.fullmatch(before) or (_TERM_MEAN.fullmatch(before) and re.match(r"\s*(?:ratio\s+)?mean\b", after, re.I)))
+    return bool(_TERM_LEAD.fullmatch(before) or (_TERM_MEAN.fullmatch(before) and re.match(r"(?:ratio )?mean\b", after, re.I)))
 
 
 def _glossary_of(label: str) -> Optional[Dict[str, Any]]:
@@ -652,7 +652,7 @@ _CONCEPT_TERM = re.compile(
 def concept_term(question: str) -> Optional[str]:
     """The term a definition-shaped question asks about ("What does ANDA mean?", "What is working capital? I saw it in X's report"), its
     article taken off, or None. Whether it is a Glossary term is the caller's look-up. Pure: tested."""
-    m = _CONCEPT_TERM.match(question or "")
+    m = _CONCEPT_TERM.match(" ".join((question or "").split()))      # whitespace collapsed once: a run of tabs never meets \s+ then \s* (CodeQL)
     if not m:
         return None
     t = next((g for g in m.groups() if g), "") or ""
@@ -671,7 +671,7 @@ def _asked_term(question: str, named: bool = False) -> Optional[str]:
     term = concept_term(question)
     if not term or re.search(r"'s\b|\b(?:of|for)\s+\S", term, re.I) or re.search(r"\b(?:my|mine)\b", question or "", re.I):
         return None
-    if named and re.match(r"\s*what(?:'s|\s+is|\s+are)\s+the\s", question or "", re.I):
+    if named and re.match(r"what(?:'s| is| are) the ", " ".join((question or "").split()), re.I):   # collapsed once (CodeQL)
         return None
     return term
 
@@ -3853,7 +3853,21 @@ def _bare_card(lines: Sequence[str], reads: Sequence[Tuple[str, Dict[str, Any], 
 async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol: Optional[str] = None,
                    reads: Sequence[Tuple[str, Dict[str, Any], Any]] = (), intro: str = DATA_INTRO, seconds: float = FALLBACK_SECONDS,
                    read_more: bool = True) -> Dict[str, Any]:
-    """Rungs 3 and 4: an answer without any model. {"text", "rung" ("data" | "have"), "calls", "tools", "pages"}. Never raises, never empty."""
+    """Rungs 3 and 4: an answer without any model. {"text", "rung" ("data" | "have"), "calls", "tools", "pages"}. Never raises, never empty.
+    A general question the rungs did not answer (the honest reply, or Learn lines from other pages) is explained from its one Learn page and
+    the Glossary (ask/general.py, OWN-AI, 26 Dec 2026), behind ASK_EXPLAIN, for a question naming no company."""
+    res = await _rungs(gw, question, named=named, symbol=symbol, reads=reads, intro=intro, seconds=seconds, read_more=read_more)
+    from . import explain, general
+    until = time.monotonic() + general.SECONDS
+    who = [x for x in [*named, *([symbol] if symbol else [])] if x]
+    if who or not explain.on():
+        return res
+    return await general.instead(gw, question, res, until)
+
+
+async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: Optional[str] = None,
+                 reads: Sequence[Tuple[str, Dict[str, Any], Any]] = (), intro: str = DATA_INTRO, seconds: float = FALLBACK_SECONDS,
+                 read_more: bool = True) -> Dict[str, Any]:
     until = time.monotonic() + seconds
     who = [x for x in [*named, *([symbol] if symbol else [])] if x]
     hidden: Optional[Dict[str, Any]] = None       # OWN-AI: the data answer the on-topic guard held back (its score and Learn links)

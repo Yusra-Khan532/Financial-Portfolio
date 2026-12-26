@@ -58,7 +58,7 @@ async def export(task: str, request: Request, run: str = "", exp: str = "", sig:
     t0 = time.monotonic()
     kept, not_used = await ledger.stored_export(store.redis, task, run) if spec.precompute else (None, None)
     if not_used:
-        log.warning("offload export %s: %s; built here", task, not_used)
+        log.warning("offload export %s: %s; built here", spec.name, not_used)      # the registry's name, never the request's text
     async with store.pool.acquire() as conn:
         if kept is not None:                     # built ahead by the dispatching job (ledger.precompute_export, for #899): served as it is
             raw, inputs = kept
@@ -71,7 +71,7 @@ async def export(task: str, request: Request, run: str = "", exp: str = "", sig:
     if took > SLOW_EXPORT_S:
         # for #899: the website's statement limit (10 s) is the export's too; one that comes near it is said, so it is made faster or built ahead
         # (Task.precompute) before it fails
-        log.warning("offload export %s took %.1f s in the web route (%s)", task, took, "built ahead" if kept is not None else "built here")
+        log.warning("offload export %s took %.1f s in the web route (%s)", spec.name, took, "built ahead" if kept is not None else "built here")
     if why:
         return _no(409, why)
     body = export_csv(raw) if fmt == "csv" else raw
