@@ -779,7 +779,7 @@
   },
   {
    "id": "f35",
-   "text": "The section also carries earnings per share for three years, the price-earnings ratio, return on net worth, net asset value and listed peers.",
+   "text": "The section also carries earnings per share for three years, the price-earnings ratio, return on net worth and net asset value, compared with peers of comparable size in the same industry.",
    "value": 3,
    "unit": "years of EPS",
    "source": "icdr",
@@ -3656,8 +3656,8 @@
   "date": "2026-12-26",
   "sources_reread": 36,
   "calcs_recomputed": 89,
-  "findings": 33,
-  "fixed": 33,
+  "findings": 34,
+  "fixed": 34,
   "notes": 15,
   "notes_open": [
    "SEBI's listings were checked by single pages on 24 December 2026: circulars from 27 October, orders of the Chairperson and Members from 25 August, adjudication orders from 30 September, press releases from 5 October, consultation papers from 11 August; earlier months are not covered",
