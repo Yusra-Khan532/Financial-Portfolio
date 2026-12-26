@@ -44,7 +44,8 @@ async def test_bench(app):  # noqa: F811
     out.mkdir(parents=True, exist_ok=True)
     want = [x.strip() for x in (os.environ.get("BENCH_SETS") or "bank60,claims10,set5").split(",") if x.strip()]
     modes = [x.strip() for x in (os.environ.get("BENCH_EXPLAIN") or "on").split(",") if x.strip()]
-    table = {"bank60": (S.BANK60_COMPANIES, S.BANK60), "claims10": (S.BANK60_COMPANIES, S.CLAIMS10), "set5": (S.SET5_COMPANIES, S.SET5)}
+    table = {"bank60": (S.BANK60_COMPANIES, S.BANK60), "claims10": (S.BANK60_COMPANIES, S.CLAIMS10), "set5": (S.SET5_COMPANIES, S.SET5),
+             "probe25": (S.PROBE25_COMPANIES, S.PROBE25)}
     summary = {}
     for name in want:
         companies, items = table[name]

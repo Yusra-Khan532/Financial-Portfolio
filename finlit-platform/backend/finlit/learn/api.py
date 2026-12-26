@@ -625,6 +625,15 @@ def _syn() -> Dict[str, List[str]]:
 GROUP_RANK = {"sub": 0, "industry": 0, "economy": 0, "sector": 1, "company": 2, "index": 3, "macro": 3, "tool": 3}
 
 
+def _syn_hit(ql: str, w: str) -> bool:
+    """A search word (synonym) names the query: the synonym appears in the query as whole words ("nav" in "what is nav", not in "navratna";
+    "ter" not in "interest rates"; a plural "s" or "es" after it still counts: "stock splits"), or the query is the start of one of the synonym's words ("divid" finds "dividend"). The coordinator's
+    ruling, 26 Dec 2026: the old substring test let B91's short synonyms answer "navratna" and "interest rates". Pure: tested."""
+    if not w:
+        return False
+    return ql == w or re.search(r"(?<!\w)" + re.escape(w) + r"(?:s|es)?(?!\w)", ql) is not None or re.search(r"(?<!\w)" + re.escape(ql), w) is not None
+
+
 def rank_docs(q: str, companies: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """Spec 7's search order: title matches on the first word; docs (sub-industry, industry, economy) before sectors; then companies; then indices,
     macro maps and tool guides. A plain word that names a doc (synonym) counts as a title match. Pure: tested."""
@@ -642,7 +651,7 @@ def rank_docs(q: str, companies: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         lw = [w.lower() for w in words]
         if ql in name or any(w.startswith(ql) or ql == w for w in name.split()):
             tm = 0 if name.split()[0].startswith(first) or name.startswith(ql) else 1
-        elif any(ql == w or ql in w or w in ql for w in lw):
+        elif any(_syn_hit(ql, w) for w in lw):
             tm = 0
         else:
             continue
@@ -867,7 +876,7 @@ async def _pieces(conn, q: str, plan: str, doc_ids: Optional[List[str]], limit: 
         qv, model = piece_search.query_vector(q)
         got = await piece_search.search(conn, q, plan, doc_ids=doc_ids, limit=limit, qv=qv, model=model)
         remember_pieces(q, got)
-        return got
+        return content.mark_passed_pieces(got)
     except Exception:
         import logging
         logging.getLogger(__name__).warning("learn pieces: the search failed", exc_info=True)
@@ -896,6 +905,7 @@ async def pieces(request: Request, q: str = "", id: str = "", symbols: str = "",
             qv, model = piece_search.query_vector(q)
             got = await piece_search.search(conn, q, access.doc_plan(ctx), doc_ids=docs, limit=max(1, min(10, limit)), qv=qv, model=model, symbols=syms)
             remember_pieces(q, got)
+            got = content.mark_passed_pieces(got)
         except Exception:
             import logging
             logging.getLogger(__name__).warning("learn pieces: the search failed", exc_info=True)

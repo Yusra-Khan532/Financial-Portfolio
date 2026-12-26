@@ -237,3 +237,61 @@ SET5 = [
  (11, "is now a good time to buy Vega Motors"),
  (12, "how does Sahyadri Bank stack up against Indus Coastal Bank"),
 ]
+
+
+# ------------------------------------------------------------------ PROBE25: the coordinator's 25 people / news / document / date questions (26 Dec 2026)
+# One invented engineering company with documents, news, filings, events, insider trades and holders served, to check that the hand-off
+# leaves to the ladder what the explainer has no line for. Every figure, name and text below is invented.
+_DH_CALL = ["Dhruv Engineering Ltd Q2 FY27 earnings call transcript, 28 Oct 2026. Management said demand from power utilities stayed strong "
+            "and enquiries for transformers rose about 20% on a year earlier. The company guided revenue growth of 15% to 18% for FY28 and an "
+            "EBITDA margin of 12% to 13%."]
+_DH_AR = ["Dhruv Engineering Ltd annual report 2025-26. Risk management: the main risks are copper and steel price swings, delays in customer "
+          "payments from state utilities, and dependence on the top five customers for 48% of revenue.",
+          "Subsidiaries: Dhruv Power Systems Pvt Ltd (100%) and Dhruv Grid Services Pvt Ltd (74%). Plants at Vadodara (12,000 MVA) and Nashik "
+          "(8,000 MVA). Employees on rolls: 2,340 at 31 March 2026. Main customers are state power utilities and Power Grid.",
+          "The effective tax rate was 17% because the Nashik plant is in a special economic zone and claims a tax holiday until FY28. "
+          "Board: Arvind Rao is Managing Director and CEO; the independent directors are Meera Iyer, Sanjay Kulkarni and Farah Khan."]
+_DH_PPT = ["Dhruv Engineering Ltd investor presentation, Q2 FY27. Order book of ₹4,200 crore, 2.1 times trailing revenue. New orders of "
+           "₹1,100 crore in the quarter, including a ₹640 crore transformer order from a state utility. Capacity expansion at Vadodara on track."]
+PROBE25_COMPANIES = {
+ "DHRUVENG": company(
+     "Dhruv Engineering Ltd", ("Capital Goods", "Electrical Equipment", "Heavy Electrical Equipment"), registry="Capital Goods",
+     quarters={"revenue": [450, 470, 520, 490, 540], "operating_profit": [54, 57, 65, 60, 68], "net_profit": [36, 38, 44, 40, 46]},
+     kpis={"order_book": [(4200, "₹4,200 Cr"), (3900, "₹3,900 Cr")], "order_inflow": [(1100, "₹1,100 Cr"), (800, "₹800 Cr")]},
+     about="Dhruv Engineering makes power and distribution transformers for utilities and industry.",
+     extra={"/api/stocks/DHRUVENG/events": {"dividendsByFY": {"periods": ["FY24", "FY25", "FY26"], "dps": [2.0, 2.5, 3.0]},
+                                              "actions": [{"date": "2019-08-14", "type": "Bonus", "detail": "1:1 bonus issue"}],
+                                              "announcements": [{"date": "2026-12-22", "title": "Notice of 48th Annual General Meeting on 18 Jan 2027"}]},
+            "/api/insider/DHRUVENG": {"total": 1, "rows": [{"formName": "Form C", "person": "Rakesh Mehta", "category": "Promoter", "promoter": True,
+                                                            "direction": "sell", "shares": 250000, "valueRs": 75000000, "beforePct": 54.6,
+                                                            "afterPct": 54.1, "tradeTo": "2026-11-18", "filed": "2026-11-20"}]},
+            "/api/stocks/DHRUVENG/ownership": {"asOf": "Sep 2026", "periods": ["Sep 2025", "Sep 2026"],
+                                               "series": {"promoter": [55.2, 54.1], "fii": [8.1, 9.0], "dii": [12.3, 13.1], "public": [24.4, 23.8]},
+                                               "latest": [{"key": "promoter", "label": "Promoters", "value": 54.1, "change1yPts": -1.1},
+                                                          {"key": "fii", "label": "Foreign institutions (FII)", "value": 9.0, "change1yPts": 0.9},
+                                                          {"key": "dii", "label": "Domestic institutions (DII)", "value": 13.1, "change1yPts": 0.8},
+                                                          {"key": "public", "label": "Public", "value": 23.8, "change1yPts": -0.6}]}},
+     feed=[{"kind": "news", "date": "2026-12-26", "category": "News", "title": "Dhruv Engineering wins ₹640 crore transformer order",
+            "summary": "The order is from a state power utility, to be delivered over 18 months.", "link": "https://news.example/dhruv-order"},
+           {"kind": "document", "date": "2026-12-24", "category": "Credit Rating", "title": "CARE reaffirms Dhruv Engineering at CARE A+ (Stable)",
+            "summary": "Long-term bank facilities rated CARE A+; outlook stable.", "link": "https://filings.example/dhruv-rating.pdf"},
+           {"kind": "document", "date": "2026-12-23", "category": "Litigation", "title": "Update on NCLT petition filed by a supplier",
+            "summary": "A supplier claims ₹14 crore; the company disputes the claim.", "link": "https://filings.example/dhruv-nclt.pdf"},
+           {"kind": "document", "date": "2026-12-22", "category": "AGM", "title": "Notice of 48th Annual General Meeting on 18 Jan 2027",
+            "summary": "The AGM will be held on 18 January 2027 through video conferencing.", "link": "https://filings.example/dhruv-agm.pdf"},
+           {"kind": "document", "date": "2026-12-21", "category": "Change in Auditors", "title": "Resignation of statutory auditor",
+            "summary": "The auditor resigned citing pre-occupation with other assignments.", "link": "https://filings.example/dhruv-auditor.pdf"}],
+     docs=[{"kind": "Call transcript", "title": "Q2 FY27 earnings call", "filed": "2026-10-30", "link": "https://filings.example/dhruv-call.pdf", "pages": _DH_CALL},
+           {"kind": "Annual report", "title": "Annual report 2025-26", "filed": "2026-07-10", "link": "https://filings.example/dhruv-ar.pdf", "pages": _DH_AR},
+           {"kind": "Investor presentation", "title": "Q2 FY27 investor presentation", "filed": "2026-10-28",
+            "link": "https://filings.example/dhruv-ppt.pdf", "pages": _DH_PPT}]),
+}
+_X = "Dhruv Engineering"
+PROBE25 = [(i + 1, q.replace("X", _X)) for i, q in enumerate([
+    "what did management say about demand on the last call at X?", "why did X's auditor resign?", "who is the CEO of X?",
+    "who are the independent directors of X?", "any news on X today?", "what did X announce this week?", "has X won any big orders lately?",
+    "what is X's credit rating?", "which subsidiaries does X have?", "is X in any court case?", "when is X's AGM?",
+    "what is X's guidance for next year?", "has X issued a bonus before?", "is X in the Nifty 50?", "which mutual funds hold X?",
+    "did X's promoters sell?", "how many employees does X have?", "what are X's plants and capacity?",
+    "what does X's annual report say about risks?", "who are X's customers?", "X ka management kaisa hai?",
+    "summarise X's latest investor presentation", "when was X listed?", "what is X's ISIN?", "why is X's tax rate so low?"])]
