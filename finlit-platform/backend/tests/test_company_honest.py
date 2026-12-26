@@ -54,7 +54,10 @@ def test_a_question_that_means_a_measure_without_its_words_finds_it():
 def test_a_lead_that_does_not_cover_what_was_asked_says_so_first():
     first = "In the Sep 2026 quarter, Testco Ltd's net profit was ₹210 Cr, down 19.2% on the Sep 2025 quarter."
     assert X.honesty_line("Are people leaving Testco?", "Testco Ltd", "TESTCO", first, "quarter") == (
-        "FinLit didn't find a figure that answers \"people leaving\" for Testco Ltd; here is what it holds:")
+        "FinLit isn't sure which figure you mean for Testco Ltd; here is what it holds:")
+    for q in ("mujhe Testco ke baare mein simple bhasha mein samjhao", "tell me what EBITDA means, Testco talks about it a lot", "Testco dividend date"):
+        got = X.honesty_line(q, "Testco Ltd", "TESTCO", first, "quarter") or ""
+        assert '"' not in got and "mujhe" not in got and "talks" not in got, got          # never the member's leftover words quoted back
     assert X.honesty_line("How did Testco's profit do?", "Testco Ltd", "TESTCO", first, "quarter") is None            # covered by the lead
     assert X.honesty_line("Testco ke results kaise rahe", "Testco Ltd", "TESTCO", first, "quarter") is None           # the quarter answers it
     assert X.honesty_line("Is Testco a good company?", "Testco Ltd", "TESTCO", first, "business").startswith("FinLit gives no view")

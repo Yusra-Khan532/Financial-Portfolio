@@ -1,0 +1,157 @@
+{
+ "industry": "*",
+ "written": "B7, 26 Dec 2026: the quarterly results lines every company files, from their plain definitions; never from a question set; a line marked not_for is left out for those industries (a bank files no operating margin); widened to 15 ways each with the words a bank's results use (income, profit before provisions, borrowings other than deposits), 26 Dec 2026",
+ "measures": [
+  {
+   "id": "revenue",
+   "plain": "The money the company took in from selling its goods and services in the period, before costs.",
+   "asks": [
+    "how much did it sell",
+    "top line",
+    "sales this quarter",
+    "how much business did it do",
+    "turnover",
+    "kitni bikri hui",
+    "is its business growing",
+    "money coming in from customers",
+    "income from operations",
+    "how big are its sales now",
+    "kamai kitni hui bikri se",
+    "total income in the quarter",
+    "total income from interest and fees",
+    "how much income did it earn in the quarter",
+    "interest earned plus other income"
+   ],
+   "confused_with": [
+    "net_profit",
+    "operating_profit"
+   ]
+  },
+  {
+   "id": "operating_profit",
+   "plain": "What the company earned from its business before interest, depreciation and tax.",
+   "asks": [
+    "profit from the core business",
+    "earnings before interest depreciation and tax",
+    "operating earnings",
+    "profit before interest and tax charges",
+    "how much does the business itself make",
+    "core earnings",
+    "dhande se kitna munafa",
+    "business profit before finance costs",
+    "is the business making money before tax and interest",
+    "earnings from operations",
+    "profit before depreciation",
+    "cash profit of the business",
+    "what is left of income after running costs",
+    "profit before provisions and tax",
+    "pre provision profit"
+   ],
+   "confused_with": [
+    "net_profit",
+    "operating_margin"
+   ]
+  },
+  {
+   "id": "operating_margin",
+   "plain": "Operating profit as a share of revenue: how much of each rupee of sales is left after running the business.",
+   "asks": [
+    "how much of each rupee of sales is profit",
+    "margins",
+    "is it keeping more of what it sells",
+    "profitability of sales",
+    "operating profit as a share of sales",
+    "margin pressure",
+    "kitna margin hai",
+    "are costs eating into sales",
+    "how much is left from sales after costs",
+    "margin squeeze",
+    "pricing power on costs",
+    "core margin",
+    "margin on sales after running costs",
+    "how much of revenue is left after operating costs",
+    "what share of sales turns into operating profit"
+   ],
+   "confused_with": [
+    "operating_profit",
+    "net_profit"
+   ],
+   "not_for": [
+    "Banks"
+   ]
+  },
+  {
+   "id": "net_profit",
+   "plain": "What is left for shareholders after every cost, interest and tax: the bottom line.",
+   "asks": [
+    "how much did it earn",
+    "bottom line",
+    "profit after tax",
+    "is it making money",
+    "how much profit did it make",
+    "munafa kitna hua",
+    "kamai kitni hui",
+    "earnings this quarter",
+    "did profits fall",
+    "net earnings",
+    "what is left after all costs",
+    "is it profitable",
+    "final profit for the quarter",
+    "what did it earn after provisions and tax",
+    "profit that finally belongs to shareholders"
+   ],
+   "confused_with": [
+    "operating_profit",
+    "revenue"
+   ]
+  },
+  {
+   "id": "eps",
+   "plain": "Net profit divided by the number of shares: the profit that belongs to one share.",
+   "asks": [
+    "profit per share",
+    "earnings for each share",
+    "how much does one share earn",
+    "per share earnings",
+    "ek share par kitni kamai",
+    "earnings divided by shares",
+    "profit attributable to each share",
+    "is earnings per share growing",
+    "per share profit",
+    "how much profit backs each share",
+    "share-level earnings",
+    "earnings on one share",
+    "the share of profit that belongs to one share",
+    "profit for each share held",
+    "har share par kitna munafa"
+   ],
+   "confused_with": [
+    "net_profit"
+   ]
+  },
+  {
+   "id": "borrowings",
+   "plain": "The money the company owes to lenders: loans, bonds and other debt.",
+   "asks": [
+    "how much does it owe",
+    "debt",
+    "loans on the books",
+    "is it borrowing more",
+    "how indebted is it",
+    "karz kitna hai",
+    "total debt",
+    "money owed to lenders",
+    "is debt going up",
+    "leverage",
+    "outstanding loans",
+    "how much has it borrowed",
+    "money borrowed other than deposits",
+    "borrowed funds apart from deposits",
+    "how much has it raised through bonds and loans"
+   ],
+   "confused_with": [
+    "net_profit"
+   ]
+  }
+ ]
+}

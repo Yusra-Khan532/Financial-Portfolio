@@ -1,0 +1,257 @@
+"""Matching a question to a measure by MEANING, not by its label (the coordinator's plan B, 26 Dec 2026; B7).
+
+The data (finlit/kpireg/meaning/<industry>.json and results.json) gives, for every KPI-registry measure and every results line, what it
+tells you in plain words, 8 to 15 ways an ordinary person asks for it WITHOUT its name (English and Hinglish), and what it is confused with.
+It is written from the registry's definitions, industry by industry, never from a question set.
+
+match() scores the whole question against those phrasings (a small naive Bayes over their words and the lexicon's concepts; our own
+model, no outside one), only for the measures of the company's industry (plus the results lines). The
+best measure leads only when it clears a floor AND beats the second by a clear margin; otherwise None, and the caller falls back to the
+industry's held measures (never "didn't find"). Wrong is worse than none. A qualifier the phrasing does not carry ("retail loans",
+"corporate", "standalone", another country) means no match: never the plain measure for a qualified question.
+
+Loaded once per process, lazily, and shared (a few hundred KB at most). Pure apart from reading the data files: tested in
+tests/test_meaning_match.py, with a held-out third of each measure's phrasings never used for tuning."""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import re
+from functools import lru_cache
+from pathlib import Path
+from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
+
+DATA = Path(__file__).resolve().parent.parent / "kpireg" / "meaning"
+# the naive Bayes probability floor and lead, set by leave-one-out on the tuning two-thirds only (wrong at most 3% there); the held-out third
+# is reported by tests/test_meaning_match.py and never tuned on
+FLOOR, MARGIN = 0.5, 0.3
+
+_STOP = set("""a an the of in on for to at by with and or but is are was were be been being do does did has have had it its it's this that these those
+i me my we our you your he she they them their what which who whom how much many when where why there here as from into about than then so
+very just also any some all more most such can could will would should may might must shall please tell show give know want let us really
+company company's firm business ltd limited ka ki ke ko ne hai hain tha thi kya kaisa kaise kitna kitni kitne mein me se par pe aur bhi raha
+rahi rahe ho hua hui gaya gayi now these days lately currently recently still yet""".split())
+# Hinglish and everyday words, to the English word the phrasings use
+_SAME = {"kamai": "earn", "kama": "earn", "kamata": "earn", "munafa": "profit", "munaafa": "profit", "nafa": "profit", "bikri": "sell",
+         "karz": "debt", "karza": "debt", "qarz": "debt", "sasta": "cheap", "saste": "cheap", "byaaj": "interest", "byaj": "interest",
+         "doob": "bad", "doobe": "bad", "bure": "bad", "bura": "bad", "kharcha": "cost", "paisa": "money", "paise": "money", "rakha": "kept",
+         "bache": "left", "dhande": "business", "dhanda": "business", "badha": "rise", "gira": "fall", "ghata": "fall",
+         "bank's": "bank", "shareholders'": "shareholder", "investors'": "investor", "owners'": "owner", "regulator's": "regulator"}
+QUALIFIERS = set("""retail corporate msme sme agri agriculture agricultural farm housing home mortgage vehicle auto gold microfinance unsecured
+secured credit-card card segment segments standalone subsidiary subsidiaries overseas international foreign abroad domestic us usa america
+american china chinese europe european uk britain gulf africa rural urban export exports wholesale""".split())
+
+
+def _stem(w: str) -> str:
+    w = _SAME.get(w, w)
+    for suf, keep in (("ies", "y"), ("ing", ""), ("ed", ""), ("es", ""), ("s", ""), ("ly", "")):
+        if w.endswith(suf) and len(w) - len(suf) >= 3:
+            return _SAME.get(w[: -len(suf)] + keep, w[: -len(suf)] + keep)
+    return w
+
+
+@lru_cache(maxsize=1)
+def _lexicon() -> Tuple[Any, Dict[str, str]]:
+    """One pattern of every lexicon phrase (longest first, whole words) and phrase -> concept token. Read once."""
+    lex = _file("lexicon.json").get("concepts") or {}
+    to = {p.lower(): f"_{c.lower()}_" for c, ps in lex.items() for p in ps}
+    if not to:
+        return None, {}
+    alts = sorted(to, key=len, reverse=True)
+    return re.compile(r"(?<![a-z])(?:" + "|".join(re.escape(a) for a in alts) + r")(?![a-z])"), to
+
+
+def concepts(text: str) -> str:
+    """The text with every lexicon phrase replaced by its concept token ("bad loans" -> " _badloan_ "). Pure apart from the lexicon file."""
+    rx, to = _lexicon()
+    t = " ".join((text or "").lower().replace("’", "'").split())
+    return rx.sub(lambda m: f" {to[m.group(0)]} ", t) if rx else t
+
+
+def words(text: str, drop: Iterable[str] = ()) -> List[str]:
+    """The content words of a text: concept tokens for the lexicon's phrases, the rest stemmed and Hinglish mapped, stop words and the given
+    words (the company's name) left out. Pure."""
+    dropped = {_stem(x) for x in drop}
+    names = {str(x).lower() for x in drop if x}
+    if names:                     # the company's own words out first, so a phrase around them reads whole ("left of <X>'s income")
+        text = " ".join(w for w in (text or "").lower().replace("’", "'").split() if w.strip("?,.!").removesuffix("'s") not in names)
+    out = []
+    for w in re.findall(r"_[a-z]+_|[a-z][a-z'\-]*", concepts(text)):
+        if w.startswith("_") and w.endswith("_") and len(w) > 2:
+            out.append(w)
+            continue
+        w = w.strip("'-")
+        if not w or w in _STOP:
+            continue
+        s = _stem(w.removesuffix("'s"))
+        if s and s not in _STOP and s not in dropped:
+            out.append(s)
+    return out
+
+
+@lru_cache(maxsize=None)
+def _file(name: str) -> Dict[str, Any]:
+    p = DATA / name
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
+def _slug(industry: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", (industry or "").lower()).strip("_")
+
+
+@lru_cache(maxsize=None)
+def entries(industry: str) -> Tuple[Dict[str, Any], ...]:
+    """The measures of an industry's meaning file, then the results lines: ({"id", "plain", "asks", "confused_with", "kind"}, ...). Empty
+    when the industry has no file yet. Pure apart from reading the files (once per process)."""
+    ind = _file(f"{_slug(industry)}.json")
+    if not ind:
+        return ()
+    res = _file("results.json")
+    none = _file("none.json")
+    return tuple([dict(m, kind="registry") for m in ind.get("measures") or []]
+                 + [dict(m, kind="results") for m in res.get("measures") or [] if industry not in (m.get("not_for") or [])]
+                 + [dict(m, kind="none") for m in none.get("measures") or [] if not m.get("for") or industry in m["for"]])
+
+
+def held_out(mid: str, phrase: str) -> bool:
+    """A third of each measure's phrasings, fixed by a hash (never chosen by hand), kept out of tuning. Pure."""
+    return int(hashlib.sha1(f"{mid}|{phrase}".encode(), usedforsecurity=False).hexdigest(), 16) % 3 == 0
+
+
+class Index:
+    """The phrasings of a set of measures, with each word's rarity across them."""
+
+    def __init__(self, items: Sequence[Dict[str, Any]], use: Optional[Any] = None):
+        self.items = list(items)
+        self.phrases: List[Tuple[str, List[str], set]] = []
+        for m in self.items:
+            for p in list(m.get("asks") or []) + ([m["plain"]] if m.get("plain") else []):
+                if use is not None and p != m.get("plain") and not use(m["id"], p):
+                    continue
+                w = words(p)
+                if w:
+                    self.phrases.append((m["id"], w, set(zip(w, w[1:]))))
+        df: Dict[str, int] = {}
+        for _, w, _ in self.phrases:
+            for t in set(w):
+                df[t] = df.get(t, 0) + 1
+        n = max(len(self.phrases), 1)
+        self.idf = {t: math.log(1 + n / c) for t, c in df.items()}
+        self.unknown = math.log(1 + n)                 # a word no phrasing uses: as rare as can be
+
+    def score(self, q: Sequence[str]) -> List[Tuple[float, str]]:
+        """Each measure's best score for the question's words: an F-measure of the rarity-weighted words shared with one phrasing, plus a
+        little for word pairs in the same order. Highest first. Pure."""
+        qs, qb = set(q), set(zip(q, q[1:]))
+        qw = sum(self.idf.get(t, self.unknown) for t in qs) or 1.0
+        best: Dict[str, float] = {}
+        for mid, w, b in self.phrases:
+            shared = qs & set(w)
+            if not shared:
+                continue
+            sw = sum(self.idf.get(t, self.unknown) for t in shared)
+            pw = sum(self.idf.get(t, self.unknown) for t in set(w)) or 1.0
+            p_, r_ = sw / qw, sw / pw
+            f = 2 * p_ * r_ / (p_ + r_) + 0.1 * len(qb & b)
+            if f > best.get(mid, 0.0):
+                best[mid] = f
+        return sorted(((v, k) for k, v in best.items()), reverse=True)
+
+
+class Bayes:
+    """A small multinomial naive Bayes over the words and concepts of each measure's phrasings (our own model, no outside one): the
+    probability of each measure given the question's words. Trained on the phrasings given."""
+
+    def __init__(self, items: Sequence[Dict[str, Any]], use: Optional[Any] = None):
+        self.counts: Dict[str, Dict[str, int]] = {}
+        self.total: Dict[str, int] = {}
+        vocab: set = set()
+        for m in items:
+            for p in list(m.get("asks") or []) + ([m["plain"]] if m.get("plain") else []):
+                if use is not None and p != m.get("plain") and not use(m["id"], p):
+                    continue
+                for t in words(p):
+                    self.counts.setdefault(m["id"], {})
+                    self.counts[m["id"]][t] = self.counts[m["id"]].get(t, 0) + 1
+                    self.total[m["id"]] = self.total.get(m["id"], 0) + 1
+                    vocab.add(t)
+        self.vocab = vocab
+
+    def score(self, q: Sequence[str]) -> List[Tuple[float, str]]:
+        """(probability, id) for every measure, highest first; [] when no question word is known to any phrasing. Pure."""
+        known = [t for t in q if t in self.vocab]
+        if not known:
+            return []
+        v = len(self.vocab) + 1
+        logp = {mid: sum(math.log((c.get(t, 0) + 0.5) / (self.total[mid] + 0.5 * v)) for t in known) for mid, c in self.counts.items()}
+        top = max(logp.values())
+        z = sum(math.exp(x - top) for x in logp.values())
+        return sorted(((math.exp(x - top) / z, mid) for mid, x in logp.items()), reverse=True)
+
+
+@lru_cache(maxsize=64)
+def _index(industry: str) -> Optional["Bayes"]:
+    es = entries(industry)
+    return Bayes(es) if es else None
+
+
+KNOWN = 0.6          # the share of the question's content words the model knows, below which it says none (the coordinator's cause 2)
+
+
+def decide(ranked: Sequence[Tuple[float, str]], floor: float = FLOOR, margin: float = MARGIN, known: float = 1.0) -> Optional[str]:
+    """The measure that leads, or None: below the floor, too close to the second, mostly words the model doesn't know, or the "not a
+    measure" class winning or coming within the margin (the coordinator's causes 2 and 3). Pure."""
+    if not ranked or ranked[0][0] < floor or known < KNOWN:
+        return None
+    if len(ranked) > 1 and ranked[0][0] - ranked[1][0] < margin:
+        return None
+    if ranked[0][1] == "_none" or any(mid == "_none" and ranked[0][0] - p < margin for p, mid in ranked[1:]):
+        return None
+    return ranked[0][1]
+
+
+def known_share(model: "Bayes", q: Sequence[str]) -> float:
+    """The share of the question's content words that any phrasing uses. Pure."""
+    return (sum(1 for t in q if t in model.vocab) / len(q)) if q else 0.0
+
+
+def qualified(question: str, mid: str, items: Sequence[Dict[str, Any]]) -> Optional[str]:
+    """A qualifier in the question that the measure's own phrasings never carry ("retail", "standalone", a country), else None. Pure."""
+    q = set(re.findall(r"[a-z][a-z\-]*", (question or "").lower()))
+    carried = set()
+    for m in items:
+        if m["id"] == mid:
+            for p in (m.get("asks") or []) + [m.get("plain") or ""]:
+                carried |= set(re.findall(r"[a-z][a-z\-]*", p.lower()))
+    hit = sorted((q & QUALIFIERS) - carried)
+    return hit[0] if hit else None
+
+
+def match(question: str, industry: str, held: Optional[Iterable[str]] = None, drop: Iterable[str] = ()) -> Dict[str, Any]:
+    """{"id": the measure that leads or None, "ranked": [(score, id), ...top 3], "why": None | "no clear match" | "qualified: retail" |
+    "no meaning file"}. `held`: the ids the company holds a figure for (results lines and registry measures); a measure not held can still
+    lead (the caller then says it isn't filed). `drop`: the company's own name words. Pure apart from the data files (read once)."""
+    idx = _index(industry)
+    if idx is None:
+        return {"id": None, "ranked": [], "why": "no meaning file"}
+    q = words(question, drop)
+    ranked = idx.score(q)
+    mid = decide(ranked, known=known_share(idx, q))
+    items = entries(industry)
+    if mid is None:
+        return {"id": None, "ranked": ranked[:3], "why": "no clear match"}
+    qual = qualified(question, mid, items)
+    if qual:
+        return {"id": None, "ranked": ranked[:3], "why": f"qualified: {qual}"}
+    return {"id": mid, "ranked": ranked[:3], "why": None}
+
+
+def kind_of(industry: str, mid: Optional[str]) -> Optional[str]:
+    """"registry", "results" or "none" for a measure id of the industry's entries, else None. Pure apart from the data files."""
+    return next((m["kind"] for m in entries(industry) if m["id"] == mid), None) if mid else None
+
+
+def plain(industry: str, mid: str) -> Optional[str]:
+    """The measure's plain meaning from the data, or None. Pure."""
+    return next((m.get("plain") for m in entries(industry) if m["id"] == mid), None)

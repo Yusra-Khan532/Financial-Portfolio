@@ -711,7 +711,8 @@ def honesty_line(question: str, name: str, sym: str, first_line: str, lead_kind:
         said = no_line_said(question, name)              # what was asked, in FinLit's words: people, news, documents, dates...
         if said:
             return said
-        return f"FinLit didn't find a figure that answers \"{' '.join(asked[:6])}\" for {name}; here is what it holds:"
+        # the coordinator (26 Dec 2026): never quote the member's leftover words back; say plainly that the figure meant is not certain
+        return f"FinLit isn't sure which figure you mean for {name}; here is what it holds:"
     if _VIEW.search(own_part(question) or "") and lead_kind not in ("measure",):
         return f"FinLit gives no view on whether {name} is doing well or badly; here is what its figures show:"
     return None
@@ -740,9 +741,30 @@ def match_measures(question: str, block: Dict[str, Any], name: str = "", sym: st
     two, a measure with filed values first among near ties; empty when no measure shares a telling word. Pure: tested."""
     import math
     from . import kpicards as KC
+    from . import meaningmatch as MM
     defs = [k for k in (block or {}).get("kpis") or [] if k.get("id") and applies(k, block)]
     if not defs:
         return []
+    if MM.entries(str((block or {}).get("industry") or "")):
+        # plan B (the coordinator, 26 Dec 2026): an industry with a meaning file is matched by meaning, not by label: the one measure the
+        # question means, clearly ahead, or none (the caller's other lead; never a guess). A results line meant is not a registry measure.
+        # the measure's own name, bracketed form or initials, said whole, wins first; then the meaning model
+        q = " " + " ".join(re.findall(r"[a-z0-9]+", own_part(question).lower())) + " "
+        named = []
+        for k in defs:
+            nm = str(k.get("name") or "").lower()
+            bare = " ".join(re.findall(r"[a-z0-9]+", re.sub(r"\([^)]*\)", "", nm)))
+            abbr = " ".join(re.findall(r"[a-z0-9]+", (re.search(r"\(([^)]*)\)", nm) or [None, ""])[1]))
+            words = bare.split()
+            forms = [f for f in (bare, abbr, "".join(w[0] for w in words) if len(words) >= 2 else "") if f]
+            hit = max((len(f) for f in forms if f" {f} " in q or f" {f}s " in q), default=0)
+            if hit:
+                named.append((hit, k["id"]))
+        if named:
+            mid = max(named)[1]
+            return [] if MM.qualified(question, mid, MM.entries(str(block.get("industry")))) else [mid]
+        got = MM.match(own_part(question), str(block.get("industry")), drop=tokens(f"{name} {sym}"))
+        return [got["id"]] if got["id"] in {k["id"] for k in defs} else []
     row = (block or {}).get("company") or {}
     co = set(tokens(f"{name} {sym}"))
     q = {t for t in tokens(own_part(question)) if t not in _GENERIC and not any(_same(t, c) for c in co)}
@@ -2327,9 +2349,21 @@ async def special_items(gw: Any, question: str, name: str, sym: str, summary: Di
                     got = measure_items(name, block, question, bool(_WHY.search(question or "")), lender, meant=meant)
             if got:
                 return got
+            from . import meaningmatch as MM               # the coordinator's cause 5: a results line meant leads with the quarter's results
+            ind = str(block.get("industry") or "")
+            if MM.entries(ind):
+                meant_line = MM.match(own_part(question), ind, drop=tokens(f"{name} {sym}"))["id"]
+                if MM.kind_of(ind, meant_line) == "results":
+                    return []                            # no special lead: the quarter's results lead, as for a results question
             parts = measure_parts(question)
             if not parts:            # a registry word of another industry, nothing held for it: the default does not open (None)
                 return None
+            if lender and parts[0] == "margin" and any(k.get("id") == "nim" for k in block.get("kpis") or []):
+                from . import kpicards as KC                 # the stated lender rule: a lender's margin is its NIM, read from the registry first
+                if KC._filed(block.get("company") or {}, "nim"):
+                    got = measure_items(name, block, question, bool(_WHY.search(question or "")), lender, meant=["nim"])
+                    if got:
+                        return got
             ratios = await gw.json(f"/api/stocks/{sym}/ratios", subject="The ratios") if parts[0] in ("valuation", "debt") else {}
             return part_items(name, sym, parts[0], fin or {}, ratios if isinstance(ratios, dict) else {}, lender, question) or None
         prof = summary.get("profile") or {}
