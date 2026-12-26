@@ -2065,7 +2065,8 @@
    "rule": "SEBI (Mutual Funds) Regulations, 2026 govern registration, trust structure, AMC, trustees, custodian, schemes, NAV, expenses and disclosures; the 1996 Regulations are repealed.",
    "instrument": "SEBI (Mutual Funds) Regulations, 2026, F. No. SEBI/LAD-NRO/GN/2026/296 (notification SEBI/LAD-NRO/GN/2026/294), as amended July 7 and Oct 10, 2026",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "mutual funds registered with SEBI, their sponsors, trustees, AMCs and custodians"
   },
   {
    "id": "r2",
@@ -2073,105 +2074,130 @@
    "instrument": "Master Circular HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026 dated March 20, 2026 (replaces Master Circular of June 27, 2024)",
    "effective": "2026-03-20",
    "source": "s2",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "applies_to": "mutual funds and their AMCs and trustees"
   },
   {
    "id": "r3",
    "rule": "Mutual fund to be a trust under a registered deed executed by sponsor in favour of trustee.",
    "instrument": "Reg 9",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "every mutual fund, its sponsor and its trustees"
   },
   {
    "id": "r4",
    "rule": "Sponsor eligibility (two routes), 40% minimum contribution, AMC net worth Rs 50 crore (Route 1) / Rs 150 crore at registration then Rs 100 crore (Route 2).",
    "instrument": "Reg 5",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "sponsors applying to set up a mutual fund, and their AMCs"
   },
   {
    "id": "r5",
    "rule": "Cross-holding cap: no 10% or more stake or board seat in another mutual fund's AMC/trustee.",
    "instrument": "Reg 6",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "sponsors, AMCs and trustees of mutual funds"
   },
   {
    "id": "r6",
    "rule": "Trustee board two-thirds independent with independent chair; trustees' rights and obligations and half-yearly reporting.",
    "instrument": "Regs 11-12",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "trustees of mutual funds"
   },
   {
    "id": "r7",
    "rule": "Custodian appointment and independence conditions.",
    "instrument": "Regs 13-14",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "mutual funds and their custodians"
   },
   {
    "id": "r8",
    "rule": "AMC eligibility, board 50% non-associate, change of control exit option, termination by 75% unitholders.",
    "instrument": "Regs 16-19",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "asset management companies of mutual funds"
   },
   {
    "id": "r9",
    "rule": "AMC obligations including RTA appointment, associate broker 5% limit, front-running mechanism, UHPC, valuation liability.",
    "instrument": "Reg 22",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "asset management companies of mutual funds"
   },
   {
    "id": "r10",
    "rule": "Scheme winding up and unitholder consent by simple majority of participating votes (one vote per unit).",
    "instrument": "Regs 36-38",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "mutual fund schemes being wound up, their trustees and unitholders"
   },
   {
    "id": "r11",
-   "rule": "Borrowing limited to 20% of net assets for up to six months; intraday borrowing for timing mismatches permitted under Reg 42(2), with conditions (purposes, amount limit, same-day repayment, cost on the AMC) set by the circular of July 10, 2026.",
-   "instrument": "Reg 42 (42(2) substituted w.e.f. 2026-07-07); Circular HO/(92)2026-IMD-POD-2/I/16006/2026 dated July 10, 2026",
+   "rule": "Intraday borrowing for timing mismatches is subject to the conditions (purposes, amount limit, same-day repayment, cost borne by the AMC) set by SEBI's circular dated 10 July 2026.",
+   "instrument": "Circular HO/(92)2026-IMD-POD-2/I/16006/2026 dated July 10, 2026",
    "effective": "2026-09-01",
-   "source": "s1"
+   "source": "s21",
+   "other_dates": "10 July 2026 is the circular's date, not a start",
+   "applies_to": "mutual fund schemes using intraday borrowing for timing mismatches, and their AMCs"
+  },
+  {
+   "id": "r11b",
+   "rule": "Intraday borrowing for timing mismatches is permitted under Regulation 42(2), as substituted with effect from 7 July 2026.",
+   "instrument": "Reg 42(2) (substituted w.e.f. 2026-07-07)",
+   "effective": "2026-07-07",
+   "source": "s1",
+   "applies_to": "mutual fund schemes"
   },
   {
    "id": "r12",
    "rule": "Daily NAV computation; exit load max 3% credited to scheme; 15% p.a. interest on delayed payouts.",
    "instrument": "Regs 43, 44, 46",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "mutual fund schemes and their AMCs"
   },
   {
    "id": "r13",
    "rule": "Base expense ratio limits, brokerage caps (6 bps cash, 2 bps derivatives) and TER definition.",
    "instrument": "Regs 66-67",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "mutual fund schemes and their AMCs"
   },
   {
    "id": "r14",
-   "rule": "Specialized Investment Fund minimum Rs 10 lakh per investor (except accredited investors).",
+   "rule": "Specialized Investment Fund minimum ₹10 lakh per investor (except accredited investors), under Regulation 49 of the 2026 Regulations; it carries over the minimum first set by SEBI's SIF circular of 27 February 2025.",
    "instrument": "Reg 49 and Master Circular Chapter 21 (circulars of Feb 27, 2025 and Apr 11, 2025)",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "other_dates": "27 February 2025 is the date of the SIF circular that first set the minimum, not this rule's start",
+   "applies_to": "investors in a Specialized Investment Fund, other than accredited investors"
   },
   {
    "id": "r15",
    "rule": "Mutual Fund Lite light-touch regime for passive schemes.",
    "instrument": "Chapter X (Regs 56-65) and Master Circular Chapter 20 (circular SEBI/HO/IMD/PoD2/P/CIR/2024/183 of Dec 31, 2024)",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "AMCs registered under the Mutual Fund Lite framework and their passive schemes"
   },
   {
    "id": "r16",
    "rule": "Grievance redressal within 21 calendar days; ODR-style dispute mechanism.",
    "instrument": "Reg 71",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "mutual funds and their AMCs, for investor complaints"
   },
   {
    "id": "r17",
@@ -2179,7 +2205,8 @@
    "instrument": "Master Circular para 9.4 (redemption cut-off per circular SEBI/HO/IMD/PoD2/P/CIR/2025/56 of Apr 22, 2025)",
    "effective": "2026-03-20",
    "source": "s2",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "applies_to": "purchases and redemptions in mutual fund schemes, by scheme type"
   },
   {
    "id": "r18",
@@ -2187,7 +2214,8 @@
    "instrument": "Master Circular para 15.3 (circular SEBI/HO/IMD/IMD-I DOF2/P/CIR/2022/161 of Nov 25, 2022)",
    "effective": "2026-03-20",
    "source": "s2",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "applies_to": "mutual fund schemes paying redemption proceeds"
   },
   {
    "id": "r19",
@@ -2195,7 +2223,8 @@
    "instrument": "Master Circular para 5.5 (circulars of Dec 28, 2018 and Nov 07, 2019)",
    "effective": "2026-03-20",
    "source": "s2",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "applies_to": "debt and money market schemes of mutual funds facing a credit event"
   },
   {
    "id": "r20",
@@ -2203,7 +2232,8 @@
    "instrument": "Master Circular paras 5.6-5.7 (circulars of Sep 20, 2019 and Nov 06, 2020)",
    "effective": "2026-03-20",
    "source": "s2",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "applies_to": "liquid funds and other debt-oriented mutual fund schemes"
   },
   {
    "id": "r21",
@@ -2211,7 +2241,8 @@
    "instrument": "Master Circular para 5.3 (circular of May 31, 2016)",
    "effective": "2026-03-20",
    "source": "s2",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "applies_to": "open-ended mutual fund schemes and their unitholders"
   },
   {
    "id": "r22",
@@ -2219,7 +2250,8 @@
    "instrument": "Master Circular para 6.16-6.17 (circular SEBI/HO/IMD/PoD1/CIR/P/2024/150 of Nov 05, 2024)",
    "effective": "2026-03-20",
    "source": "s2",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "applies_to": "mutual fund schemes and their AMCs"
   },
   {
    "id": "r23",
@@ -2227,7 +2259,8 @@
    "instrument": "Master Circular para 7.19",
    "effective": "2026-03-20",
    "source": "s2",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "applies_to": "mutual fund schemes and their investors"
   },
   {
    "id": "r24",
@@ -2235,7 +2268,8 @@
    "instrument": "Master Circular para 7.13 (circular SEBI/HO/IMD/IMD-IDOF5/P/CIR/2021/624 of Sep 2, 2021)",
    "effective": "2026-03-20",
    "source": "s2",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "applies_to": "asset management companies of mutual funds"
   },
   {
    "id": "r25",
@@ -2243,7 +2277,8 @@
    "instrument": "Master Circular para 7.17 (circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2024/107 of Aug 05, 2024); Reg 22(8)(b)",
    "effective": "2026-03-20",
    "source": "s2",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "applies_to": "asset management companies of mutual funds"
   },
   {
    "id": "r26",
@@ -2251,7 +2286,8 @@
    "instrument": "Master Circular para 13.1; Sixth Schedule",
    "effective": "2026-03-20",
    "source": "s2",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "applies_to": "mutual fund schemes' investments"
   },
   {
    "id": "r27",
@@ -2259,7 +2295,8 @@
    "instrument": "Master Circular paras 11.3.5, 11.5, 11.7",
    "effective": "2026-03-20",
    "source": "s2",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "applies_to": "mutual fund schemes, their AMCs and distributors"
   },
   {
    "id": "r28",
@@ -2267,56 +2304,66 @@
    "instrument": "Master Circular paras 6.14, 7.10 (UHPC per circular of Jul 07, 2023)",
    "effective": "2026-03-20",
    "source": "s2",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "applies_to": "mutual funds and their AMCs"
   },
   {
    "id": "r29",
    "rule": "PMS minimum Rs 50 lakh per client (2020 Regulations in force until replaced).",
    "instrument": "SEBI (Portfolio Managers) Regulations, 2020 (text as amended up to Sep 3, 2025), Reg 23(2)",
    "effective": "2025-09-03",
-   "source": "s18"
+   "source": "s18",
+   "applies_to": "clients of portfolio managers"
   },
   {
    "id": "r30",
    "rule": "AIF minimum investment Rs 1 crore per investor.",
    "instrument": "SEBI (AIF) Regulations, 2012, Reg 10(c)",
    "effective": "2026-10-15",
-   "source": "s17"
+   "source": "s17",
+   "applies_to": "investors in alternative investment funds"
   },
   {
    "id": "r34",
    "rule": "AMFI standards on claiming units or proceeds on a unit holder's death, simplified at SEBI's advice (address and name/signature mismatches); took effect on 16 July 2026 per AMFI, as reported in SEBI PR 41/2026 of 17 July 2026.",
    "instrument": "AMFI 'Procedure to Claim Units / Proceeds upon death of a Unit holder' (modified; AMFI release of July 16, 2026); SEBI press release PR No. 41/2026 dated July 17, 2026",
    "effective": "2026-07-16",
-   "source": "s30"
+   "source": "s30",
+   "other_dates": "17 July 2026 is the date of SEBI's press release reporting the change, not a start",
+   "applies_to": "claimants of units or redemption proceeds on a unit holder's death, and AMCs"
   },
   {
    "id": "r31",
    "rule": "Executive remuneration disclosure by AMCs within one month of financial year end (replaces Master Circular para 6.13).",
    "instrument": "Circular HO/24/13/15(6)2026-IMD-POD-1 I/27906/2026 dated December 15, 2026",
    "effective": "2026-12-15",
-   "source": "s23"
+   "source": "s23",
+   "applies_to": "asset management companies of mutual funds"
   },
   {
    "id": "r32",
    "rule": "Manager-led accreditation: SIF AMCs (and AIF managers, portfolio managers) may determine an investor's accredited status.",
    "instrument": "Circular HO/19/34/11(6)2026-AFD-POD1/I/25244/2026 dated November 5, 2026",
    "effective": "2026-11-05",
-   "source": "s24"
+   "source": "s24",
+   "applies_to": "AMCs offering Specialized Investment Funds, AIF managers and portfolio managers"
   },
   {
    "id": "r33",
    "rule": "SIF distributors need the NISM Series-V-D certification (Master Circular para 21.10 modified).",
    "instrument": "Circular HO/24/13/17(1)2026-IMD-POD-1/I/16895/2026 dated July 21, 2026",
    "effective": "2026-07-21",
-   "source": "s25"
+   "source": "s25",
+   "applies_to": "distributors of Specialized Investment Funds"
   },
   {
    "id": "r35",
    "rule": "Standing instructions for SWP/STP on mutual fund units held in demat form: the circular is in force; depositories are the nodal facilitator and must implement unit-based SWP/STP (Phase I) by 31 January 2027 and amount-based SWP/STP (Phase II) by 30 April 2027. The circular set 31 October 2026 as the deadline for the depositories' joint standard framework; FinLit has not verified its publication from a depository's own page.",
    "instrument": "SEBI circular HO/47/14/13(2)2026-MRD-POD2/I/16590/2026 dated July 17, 2026, paras 4-7 (para 7: in force with immediate effect)",
    "effective": "2026-07-17",
-   "source": "s31"
+   "source": "s31",
+   "other_dates": "31 October 2026, 31 January 2027 and 30 April 2027 are implementation deadlines the circular sets; the circular is in force from its date",
+   "applies_to": "mutual fund units held in demat form, and depositories"
   }
  ],
  "announced_changes": [
