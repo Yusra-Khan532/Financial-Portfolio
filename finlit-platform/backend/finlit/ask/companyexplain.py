@@ -504,6 +504,10 @@ _ASKED_ALWAYS = (
     (r"\bwhen (?:is|was|will|does|did) .{0,40}?\b(?:agm|egm|annual general meeting|record date|ex-date|ex date|book closure|listed|listing|ipo|"
      r"board meeting|results? date)\b|\b(?:agm|egm|record date|ex-date|book closure) (?:date|kab)\b|\bdividend (?:date|record date|payment date|kab)\b|"
      r"\bex-dividend\b|\bwhen is (?:the |its )?(?:agm|egm)\b|\b(?:agm|egm)\b", "its meeting, record and listing dates"),
+    (r"\bwhen (?:are|is|will|do|does) .{0,40}?\bresults?\b|\bresults? (?:date|kab)\b|\bresults? kab\b", "the date of its next results"),
+    (r"\b(?:what|how much|which) dividends?\b|\bdividends? (?:paid|declared|history|kitna|per share)\b|"
+     r"\b(?:did|has|have|will|when) .{0,40}?\b(?:pay|paid|declare\w*|announce\w*) .{0,20}?\bdividends?\b|\b(?:last|latest|recent|interim|final) dividends?\b",
+     "its dividends and their dates"),
     (r"\bwho (?:runs|heads|leads|manages|founded|owns the company)\b|\bwho (?:is|are|was|were) (?:the |its )?(?:ceo|cfo|md|chairman|chairperson|"
      r"founders?|promoters?|independent directors?|directors?|board|management|key managerial)\b|\b(?:name|names) of (?:the|its) (?:ceo|cfo|"
      r"md|chairman|chairperson|directors?|founders?)\b", "who runs it (its management and board)"),
@@ -518,7 +522,8 @@ _ASKED_ALWAYS = (
     (r"\b(?:annual report|presentation|transcript|filing)\b.{0,40}?\b(?:say|said|says|mention\w*|talk\w*)\b", "the text of its reports and presentations"),
     (r"\b(?:management|ceo|cfo|md|chairman|chairperson|promoters?|the call|concall|con-call|earnings call)\b"
      r".{0,40}?\b(?:say|said|says|guided|commented|talk\w*)\b|\bguidance\b|\boutlook\b|\bcommentary\b", "what its management said in calls or guidance"),
-    (r"\b(?:any|latest|recent) news\b|\bnews (?:on|about|of|from)\b|\bpress releases?\b|\bannouncements?\b", "its latest news and announcements"),
+    (r"\b(?:any|latest|recent) news\b|\bnews (?:on|about|of|from)\b|\bpress releases?\b|\bannouncements?\b|\bkhabar\w*\b|\bsamachar\b",
+     "its latest news and announcements"),
     (r"\bauditors?\b", "its auditors"),
 )
 # asked for when the question asks for no figure or money measure at all
@@ -580,6 +585,49 @@ def face(question: str, sym: str, text: str, intro: str) -> str:
     return (said + "\n\n" + body) if bare else body
 
 
+# The coordinator (26 Dec 2026, 77 questions on b7cc2904): a question is owned only on a POSITIVE sign that it asks about the business or its
+# money; a question with no such sign is the ladder's (held filings, events, insider trades: OWN-AI's rung), whatever it is. The signs: a
+# money word or measure (_MONEY), a measure of the Industry KPI registry by name, a claim about the business, how the company is doing, or
+# what the business is (what it does, an overview, an explain verb). Literal alternations with word edges and bounded gaps only (CodeQL).
+_BUSINESS = re.compile(
+    r"\bwhat (?:does|do) .{0,40}?\b(?:do|make|sell|offer|manufacture)\b|\bwhat is .{0,40}?\bbusiness\b|\bhow does .{0,40}?\b(?:make|earn) money\b|"
+    r"\bbusiness\w*\b|\bsegments?\b|\bproducts?\b|\boverview\b|\bsummar\w*\b|\bexplain\w*\b|\bwalk me through\b|\btell me about\b|"
+    r"\bbreak\w* (?:it |this )?down\b|\bsamjha\w*\b|\bbata\w*\b|\bkya kart[ai] h(?:ai|e|ain)\b|\bkaam kya\b|\bfundamentals?\b|"
+    r"\bhealth\w*\b|\bdoing\b|\bkais[aie] (?:hai|raha|rahi|rha|chal\w*)\b|\bstrong\b|\bweak\b|\bstab(?:le|ility)\b|\bpressure\b|\bmoney\b|"
+    # what a reader checks first, or the whole company in a few lines
+    r"\b(?:look at|watch|track|check|monitor)\b|\bkey things\b|\banalysts?\b|\bin (?:one|two|three|four|five|a few|\d+) (?:lines?|points?|words?|sentences?)\b|"
+    r"\bshort please\b|\bbriefly\b|\bin short\b|\bgood (?:company|business|shape)\b|\bin (?:good|bad|poor) shape\b|"
+    # the everyday words of the registry's operating measures (volumes, capacity, deposits, loan book, claims, people, occupancy, orders)
+    r"\bsell(?:s|ing)?\b|\bsold\b|\bship(?:s|ped|ping|ments?)?\b|\bproduc\w*\b|\bcapacity\b|\butili[sz]\w*\b|\bvolumes?\b|\bdeposits?\b|"
+    r"\bloans?\b|\bloan book\b|\blending\b|\bclaims?\b|\bpremiums?\b|\bhir(?:e|es|ed|ing)\b|\bheadcount\b|\battrition\b|\bleaving\b|"
+    r"\bfull\b|\boccupancy\b|\bload factor\b|\bsubscribers?\b|\busers\b|\bcustomers? (?:pay\w*|spend\w*)\b|\bpaying more\b|\bin hand\b|"
+    r"\border book\b|\bstores?\b|\bbranches\b|\bbookings?\b|\bprices? (?:hike|rise|increase)\w*\b|\braising prices\b", re.I)
+
+
+_MEASURE_NAMES: List[Any] = []
+
+
+def _measure_named(q: str) -> bool:
+    """Whether the question names a measure of the Industry KPI registry (its name without the bracket, or the bracket's abbreviation), as
+    whole words. Read once. Pure apart from the registry."""
+    if not _MEASURE_NAMES:
+        from ..kpireg import registry as R
+        names = set()
+        for ind in R.INDUSTRIES:
+            for k in ind.kpis:
+                bare = " ".join(re.sub(r"\([^()]*\)", " ", k.name).lower().split())
+                ab = re.search(r"\(([^()]*)\)", k.name)
+                names.update(x for x in (bare, ab.group(1).lower().strip() if ab else "") if len(x) >= 3)
+        _MEASURE_NAMES.append(re.compile(r"\b(?:" + "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True)) + r")\b"))
+    return bool(_MEASURE_NAMES[0].search(q.lower()))
+
+
+def own_sign(question: str) -> bool:
+    """The positive sign that a one-company question asks about the business or its money (see _BUSINESS above). Pure: tested."""
+    q = " ".join((question or "").replace("’", "'").split())
+    return bool(q) and bool(_MONEY.search(q) or _BUSINESS.search(q) or claim_of(q) is not None or _measure_named(q))
+
+
 def owns(question: str) -> bool:
     """The hand-off (the coordinator's ruling, 26 Dec 2026): with the switch on, the explainer owns every question that names one company once
     the guard, the advice rule and a card that matched the whole question have had their turn; the ladder's gathering never opens the reply.
@@ -587,7 +635,8 @@ def owns(question: str) -> bool:
     definition (the ladder's meaning-first, OWN-AI's), a general topic naming a company only as an example, and advice (answered before).
     Nor a question whose thing ASKED FOR is one the explainer has no line for (asked_no_line: who, what news, what someone said, when an
     event is, who holds, counts of employees or plants, index membership, a rating, a case or an identifier); a question asking for a
-    figure, a money measure or how the company is doing stays owned whatever else it mentions. A one-figure lookup IS owned now. The company count is checked by the caller. Pure: tested."""
+    figure, a money measure or how the company is doing stays owned whatever else it mentions. A one-figure lookup IS owned now. And only on
+    a positive sign (own_sign): a question with none is the ladder's. The company count is checked by the caller. Pure: tested."""
     from . import answershape
     from .advice import advice_intent
     from .blueprints import is_comparison
@@ -601,7 +650,9 @@ def owns(question: str) -> bool:
         return False
     if asked_no_line(q):                                # people, news, what was said, dates, holders...: the ladder's own evidence answers
         return False
-    return not (_PRICE.search(q) and claim_of(q) is None)
+    if _PRICE.search(q) and claim_of(q) is None:
+        return False
+    return own_sign(q)                                  # no positive sign: the ladder answers (the coordinator, 26 Dec 2026)
 
 
 # the coordinator's (b), 26 Dec 2026: a measure asked ("bad loans going up or down") is read from the Industry KPI registry's served row for
