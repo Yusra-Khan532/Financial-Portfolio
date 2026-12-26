@@ -31,8 +31,10 @@ both.
   site-wide check, learn/checks.py and test_learn_640_checks, holds every one-line answer to 45). Every other section's lead keeps the
   one-sentence rule above.
 - The first sentence of every section lead and every FAQ answer carries the topic's own words and does not open with a figure (₹, a
-  digit or a date): FinLit AI drops a piece whose first sentence opens with a number (the coordinator, 26 Dec 2026). Whether a figure
-  anywhere in that first sentence is also a fault is the coordinator's decision, pending.
+  digit or a date): FinLit AI drops a piece whose first sentence opens with a number (the coordinator, 26 Dec 2026). It opens in plain words
+  with the topic's own words; a figure may follow later in the same sentence (the coordinator, 26 Dec 2026). This is for documents being
+  written: finished documents are not reworded for it (only the three that opened with a figure, K062, K063 and K065, were fixed), and
+  their topic words are only counted and listed.
 - No heading directly above another heading or a run of folded FAQ questions with no text of its own between them: its words are lost
   from the search pieces and test_learn_760_pieces fails (KC-2's K072, 26 Dec 2026). Put a sentence under it, or drop it.
 - body_html: <p>, <h3>, <ul>/<li>, <table class="kd-t"> inside <div class="kd-tw">, <details class="kd-dd"><summary>Q</summary><div><p>A</p></div></details> for FAQs.
