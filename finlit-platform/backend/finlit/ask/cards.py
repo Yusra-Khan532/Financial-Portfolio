@@ -178,7 +178,7 @@ EVERYDAY = {"stock": "Stock (share)", "stocks": "Stock (share)", "security": "Se
             **{w: None for w in ("investing", "financing", "offer", "carry", "promote", "sponsor", "retention", "gap", "average", "strong", "healthy",
                                  "terms", "pipeline", "sovereign", "investments", "reserves", "acquirer", "issuer", "mom", "employees", "seasonal",
                                  "queries", "ranked", "confirmed", "fading", "gaining", "weakening", "washout", "thrust", "stretched", "delisting",
-                                 "price")}}
+                                 "price", "tax", "credit")}}
 INVENTORY = re.compile(r"\bstock[- ]in[- ]trade\b|\bstocks? (?:on|in) (?:the|a|its) balance sheet\b", re.I)
 
 

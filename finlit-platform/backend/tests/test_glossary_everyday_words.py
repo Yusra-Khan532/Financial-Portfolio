@@ -30,6 +30,7 @@ from finlit.ask import cards
     # the phrase that holds the word still works
     ("What is offer for sale?", "Offer for sale (OFS)"), ("What is carried interest?", "Carried interest"), ("What are forex reserves?", "Foreign exchange reserves"),
     ("What is an issuing bank?", "Issuing bank"), ("What is MOIC?", "Multiple on invested capital (MOIC)"),
+    ("What is tax?", None), ("What is credit?", None), ("What is a credit rating?", "Credit rating"), ("What is credit risk?", "Default risk"),
 ])
 def test_what_a_beginner_means(q, want):
     t = cards.define_term(q)
