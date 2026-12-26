@@ -61,3 +61,35 @@ def test_the_table_shows_not_read_yet_for_a_withdrawn_row_never_its_value():
     t = S.table(R.BANKS, [{"symbol": "ZZBANK", "name": "ZZ Bank", "basic_industry": "Private Sector Bank"}], keep, [deck], read, date(2026, 12, 26))
     cell = next(c for c in t["companies"][0]["kpis"]["roe"] if c["quarter"] == "Q2 FY27")
     assert cell["value"] is None and cell["reason"] == "not_read"
+
+
+def test_the_wrong_figures_of_the_live_audit_are_withdrawn_one_by_one_and_nothing_else():
+    # 26 Dec live audit: each figure shown from a presentation or call, its quote read by hand; the wrong ones are withdrawn by value
+    def row(sym, kpi, end, value, reader="bank-deck-2"):
+        return {"symbol": sym, "kpi": kpi, "period_end": date.fromisoformat(end), "value": value, "reader": reader, "link": f"https://x/{sym}.pdf"}
+    wrong = [row(s, k, e, v) for (s, k, e, v) in S.WITHDRAWN_FIGURES]
+    right = [row("BANKBARODA", "casa", "2026-09-30", 40.1), row("SBIN", "credit_cost", "2026-09-30", 0.22), row("SBIN", "casa", "2026-09-30", 38.32),
+             row("TECHM", "deal_wins", "2026-06-30", 1.0)]
+    keep, gone = S.withdraw(wrong + right)
+    assert keep == right and len(gone) == len(S.WITHDRAWN_FIGURES) >= 15
+    assert all(why for why in S.WITHDRAWN_FIGURES.values())
+    assert S._figure_withdrawn({"symbol": "SUNPHARMA", "kpi": "rnd_spend", "period_end": date(2026, 9, 30), "value": 35500.0000001})
+    assert not S._figure_withdrawn({"symbol": "SUNPHARMA", "kpi": "rnd_spend", "period_end": date(2026, 9, 30), "value": None})
+
+
+def test_a_withdrawn_figure_read_by_the_model_is_withdrawn_too():
+    import asyncio
+
+    class Conn:
+        async def fetch(self, sql, *args):
+            if "FROM kpi_rule_values" in sql:
+                return []
+            if "FROM company_kpis" in sql:
+                base = {"symbol": "TMPV", "period": "Q2 FY27", "period_end": date(2026, 9, 30), "unit": "count", "link": "https://x/tmpv-call.pdf",
+                        "kind": R.CALL, "filed": date(2026, 11, 19), "page": 2, "quote": "q", "made_at": None}
+                return [dict(base, id=1, measure="vol_pv", value=67000.0), dict(base, id=2, measure="vol_pv", value=150000.0, period_end=date(2026, 6, 30))]
+            return []
+    autos = next(i for i in R.INDUSTRIES if i.key == "autos")
+    gone: list = []
+    out = asyncio.run(S._values(Conn(), autos, ["TMPV"], date(2025, 1, 1), gone))
+    assert [(r["kpi"], r["value"]) for r in out] == [("vol_pv", 150000.0)] and gone == [("vol_pv", "https://x/tmpv-call.pdf")]

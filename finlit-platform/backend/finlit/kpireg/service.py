@@ -341,13 +341,42 @@ async def _companies(conn: Any, level: str, nse: str, symbols: Optional[Sequence
 # deleted; the rows go out of use by themselves once the fixed version reads the document again and rewrites them (kpi_rule_values per link).
 # 26 Dec 2026: bank-deck-1/-2's RoE label `roae?` matched "ROA", so an ROA line was shown as RoE (SBIN's Q2 FY27 "RoE 1.19%").
 WITHDRAWN = {("roe", "bank-deck-1"), ("roe", "bank-deck-2")}
+# single figures found wrong in the live audit of 26 Dec 2026 (every value shown from a presentation or a call, its quote read by hand; the
+# coordinator's check): (symbol, kpi, quarter end, value) -> why. Withdrawn at read time like the RoE rows, nothing deleted; the document reads
+# as not read yet for that KPI. Keyed by the value, so the same wrong figure stays withdrawn if a reader keeps it again.
+WITHDRAWN_FIGURES: Dict[Tuple[str, str, str, float], str] = {
+    ("BANKBARODA", "casa", "2026-09-30", 36.37): "domestic CASA, not the whole bank's",
+    ("BANKBARODA", "casa", "2026-06-30", 37.72): "domestic CASA, not the whole bank's",
+    ("BANKBARODA", "casa", "2025-09-30", 38.42): "domestic CASA, not the whole bank's",
+    ("UCOBANK", "casa", "2026-09-30", 8.9): "a three-year growth rate of domestic CASA deposits, not the CASA ratio",
+    ("SBIN", "credit_cost", "2025-09-30", 0.22): "the later column's figure put on the earlier quarter (a bps change column followed)",
+    ("TECHM", "deal_wins", "2026-09-30", 1.0): "\"deal wins above $1B\" over four quarters, read as US$ 1 mn for the quarter",
+    ("SUNPHARMA", "rnd_spend", "2026-09-30", 35500.0): "cumulative R&D spend to date, not the quarter's",
+    ("TMPV", "vol_pv", "2026-09-30", 67000.0): "the average monthly offtake, not the quarter's volume",
+    ("BEML", "order_inflow", "2026-09-30", 20000.0): "the year's guided order inflow quoted in an analyst's question, not the quarter's",
+    ("FLYSBS", "fleet", "2026-09-30", 3.5): "from \"3.5x own-permit fleet\", not a fleet count",
+    ("INDIGO", "fleet", "2026-03-31", 300.0): "\"300+ fleet\": a bound, not the fleet count",
+    ("J&KBANK", "pcr", "2026-09-30", 90.0): "\"above 90%\": a bound, not the bank's PCR",
+    ("AKUMS", "rnd_spend", "2026-09-30", 5.0): "the 5 of \"the last 5 years\", not an R&D spend",
+    ("PIRAMALFIN", "gnpa", "2025-09-30", 29.4): "a \"Stage 3\" row of about 30% (not the lender's gross NPA), and its third column put on Q2 FY26",
+    ("INDIGO", "passengers", "2026-06-30", 10000000.0): "\"over 10 million domestic passengers\": domestic only and not an exact figure",
+}
+
+
+def _figure_withdrawn(r: Dict[str, Any]) -> bool:
+    end = r.get("period_end")
+    v = r.get("value")
+    if end is None or v is None:
+        return False
+    key = (r.get("symbol"), r.get("kpi"), end.isoformat() if hasattr(end, "isoformat") else str(end))
+    return any(key == k[:3] and abs(float(v) - k[3]) <= 1e-6 * max(1.0, abs(k[3])) for k in WITHDRAWN_FIGURES)
 
 
 def withdraw(rows: Sequence[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List[Tuple[str, str]]]:
     """The rows that may be shown, and (kpi, link) of each row withdrawn, so its document reads as not read yet for that KPI. Pure: tested."""
     keep, gone = [], []
     for r in rows:
-        if (r.get("kpi"), r.get("reader")) in WITHDRAWN:
+        if (r.get("kpi"), r.get("reader")) in WITHDRAWN or _figure_withdrawn(r):
             gone.append((r["kpi"], r["link"]))
         else:
             keep.append(r)
@@ -370,6 +399,10 @@ async def _values(conn: Any, ind: R.Industry, symbols: Sequence[str], since: dat
         d = dict(r)
         d["kpi"] = to_kpi[d.pop("measure")]
         d["source"], d["basis"] = "filing", None
+        if _figure_withdrawn(d):                  # the model's reads go through the same withdrawal (WITHDRAWN_FIGURES)
+            if withdrawn is not None:
+                withdrawn.append((d["kpi"], d["link"]))
+            continue
         out.append(d)
     if any(k.segment for k in ind.kpis):
         out += segment_values(ind, [dict(r) for r in await conn.fetch(
