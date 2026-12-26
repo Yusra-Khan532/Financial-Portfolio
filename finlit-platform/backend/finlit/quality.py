@@ -33,6 +33,14 @@ def _latest_with_period(table: dict, key: str):
     return None, None
 
 
+def _unit_apart(a: float, b: float) -> bool:
+    """True when two counts differ by about a power of ten (10x, 100x, 1000x, within 20%): a crore/lakh/rupee slip, never a share issue. Pure."""
+    if not a or not b:
+        return False
+    ratio = max(abs(a), abs(b)) / min(abs(a), abs(b))
+    return any(abs(ratio / 10 ** k - 1) <= 0.2 for k in (1, 2, 3, 5, 7))
+
+
 def _aligned_latest(table: dict, *keys: str):
     """Latest period where every key has a value."""
     rows = (table or {}).get("rows", {})
@@ -120,14 +128,17 @@ def run(sections: Dict[str, dict], today: Optional[date] = None) -> dict:
     # refused). A unit slip (10x, 100x) is as far off against either count, so it is still refused.
     q_period, q_shares = _latest_with_period((sections.get("financials", {}).get("quarterly", {}) or {}).get("pl", {}), "diluted_shares_cr")
     y_period, y_shares = _latest_with_period(pl, "diluted_shares_cr")
-    shares_period, shares = (q_period, q_shares) if q_shares else (y_period, y_shares)
+    if q_shares and y_shares and _unit_apart(q_shares, y_shares):
+        q_shares = None          # the quarter's count is a power of ten off the year's: a unit slip there can never explain a market cap
+    shares_period, shares, shares_source = ((q_period, q_shares, "the latest quarter's results (diluted shares)") if q_shares
+                                            else (y_period, y_shares, "the latest annual accounts (diluted shares)"))
     market_cap = quote.get("marketCapCr")
     if price and shares and market_cap:
         gap = _gap(price * shares, market_cap)
         # A 10x or 100x gap means a crore/lakh/rupee unit slip somewhere.
         check("market_cap_consistent", gap <= 25, CRITICAL if gap > 60 else WARNING,
               f"Price × shares ({shares_period} count) differs from market cap by {gap:.1f}%.", value=round(gap, 2), sharesPeriod=shares_period,
-              sharesCr=shares)
+              sharesCr=shares, sharesSource=shares_source)
 
     # ---- statements present and plausible
     revenue = _latest(pl, "revenue")

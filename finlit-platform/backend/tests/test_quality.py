@@ -133,3 +133,15 @@ def test_the_check_says_which_share_count_it_used(clean):
     broken["summary"]["quote"]["marketCapCr"] *= 1.4                          # a 29% gap: a warning, with the count and its period named
     issue = [i for i in quality.run(broken, today=NOW.date())["issues"] if i["key"] == "market_cap_consistent"][0]
     assert issue["severity"] == "warning" and issue["sharesPeriod"] == "Jun 2026" and issue["sharesCr"] == 1353.25
+    assert issue["sharesSource"] == "the latest quarter's results (diluted shares)"      # a figure FinLit holds, never one worked back from the cap
+    broken["financials"]["quarterly"]["pl"]["rows"]["diluted_shares_cr"] = [None] * len(broken["financials"]["quarterly"]["pl"]["rows"]["diluted_shares_cr"])
+    issue = [i for i in quality.run(broken, today=NOW.date())["issues"] if i["key"] == "market_cap_consistent"][0]
+    assert (issue["sharesPeriod"], issue["sharesSource"]) == ("FY26", "the latest annual accounts (diluted shares)")   # no quarter: the year's
+
+
+def test_a_quarter_count_a_power_of_ten_off_never_explains_a_market_cap_off_by_the_same(clean):
+    broken = copy.deepcopy(clean)
+    broken["financials"]["quarterly"]["pl"]["rows"]["diluted_shares_cr"][-1] *= 100     # the quarter's count read in the wrong unit
+    broken["summary"]["quote"]["marketCapCr"] *= 100                                    # and the cap with the same slip
+    result = quality.run(broken, today=NOW.date())
+    assert result["status"] == "rejected" and "market_cap_consistent" in keys(result, "critical")
