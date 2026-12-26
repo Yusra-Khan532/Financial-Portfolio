@@ -5010,7 +5010,8 @@
    "effective": "2009-08-07",
    "source": "s3",
    "other_dates": "24 August 2009 was the last day SEBI gave for compliance",
-   "applies_to": "mutual fund schemes that charge an exit load, and all their unitholders"
+   "applies_to": "mutual fund schemes that charge an exit load, and all their unitholders",
+   "start_read": "SEBI's compilation of letters, item 10.2, page 21: 'circular was effective from the date of issuance of the circular'"
   },
   {
    "id": "r47",
@@ -5124,7 +5125,8 @@
    "instrument": "Circular SEBI/HO/IMD/IMD-I DOF5/P/CIR/2021/634 of October 4, 2021; circular SEBI/HO/IMD/IMD-I DOF5/P/CIR/2022/41, Annexure A, part B, item 1, keeps April 1, 2022 for the end of pooling, though para 3 moves the circulars' general date to July 1, 2022; now Master Circular paras 17.3.1-17.3.3",
    "effective": "2022-04-01",
    "source": "s108",
-   "applies_to": "mutual fund distributors, investment advisers, online platforms and other service providers outside the stock exchange platforms; SEBI-registered portfolio managers are left out"
+   "applies_to": "mutual fund distributors, investment advisers, online platforms and other service providers outside the stock exchange platforms; SEBI-registered portfolio managers are left out",
+   "start_read": "circular 2022/41, Annexure A, part B, item 1, page 3: 'All intermediate pooling will stop from 1st April 2022'"
   },
   {
    "id": "r14",
@@ -5237,7 +5239,8 @@
    "effective": "2022-01-25",
    "source": "s5",
    "applies_to": "mutual fund schemes that the trustees decide to wind up, and their unitholders",
-   "other_dates": "Consent as such is older: before 25 January 2022 reg 18(15)(c) already required it when a majority of the trustees decided to wind up, without setting the majority or the time"
+   "other_dates": "Consent as such is older: before 25 January 2022 reg 18(15)(c) already required it when a majority of the trustees decided to wind up, without setting the majority or the time",
+   "start_read": "1996 Regulations, footnote 182 to reg 39(3), page 50: 'Substituted by the SEBI (Mutual Funds) (Amendment) Regulations, 2022, w.e.f. 25-1-2022'"
   },
   {
    "id": "r25",
