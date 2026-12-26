@@ -608,6 +608,8 @@ def test_a_synonym_on_three_pages_or_naming_another_topic_is_a_fault():
     three = [dict(d) for d in base]
     three[2]["synonyms"] = ["buyback"]
     assert any("listed on 3 pages" in f for f in knowledge.synonym_faults(three))
+    shared = [dict(d, phase=1) for d in base]                  # K900 and X1 both published with "buyback": one page per form
+    assert any("also on published page(s) X1" in f for f in knowledge.synonym_faults(shared))
     other = [dict(d) for d in base]
     other[0]["synonyms"] = ["buyback", "bond prices"]          # a part of X1's name before ':'
     assert any("names another page's topic (X1)" in f for f in knowledge.synonym_faults(other))
@@ -650,16 +652,16 @@ def test_an_exact_name_or_synonym_still_opens_the_knowledge_centre_page(monkeypa
 
 
 def test_a_source_cited_without_its_address_never_shows_the_address():
-    """no_link (the coordinator, 26 Dec 2026: a study that names grey-market premium sites is cited in full, without a link): the address
+    """no_link (the coordinator, 26 Dec 2026: some sources are cited in full without a link; the reason is printed, so it must not point readers to the material): the address
     stays in the file for checkers and appears nowhere in the built page; the audit wants a reason in words and the address nowhere else."""
     d = good()
     url = d["sources"][0]["url"] = "https://www.iima.ac.in/grey-market-study.pdf"
-    d["sources"][0]["no_link"] = "the study names sites that publish premiums"
+    d["sources"][0]["no_link"] = "FinLit follows SEBI's advisory of December 2026 on grey market premium material"
     assert not [e for e in run(d)[0] if e.startswith("no_link")]
     built = json.dumps(knowledge.to_pack(d), ensure_ascii=False)
-    assert url not in built and "Not linked: the study names sites that publish premiums." in built
+    assert url not in built and "Not linked: FinLit follows SEBI&#x27;s advisory of December 2026 on grey market premium material." in built
     d["sources"][0]["no_link"] = "x"
     assert any(e.startswith("no_link") and "no reason" in e for e in run(d)[0])
-    d["sources"][0]["no_link"] = "the study names sites that publish premiums"
+    d["sources"][0]["no_link"] = "FinLit follows SEBI's advisory of December 2026 on grey market premium material"
     d["sections"][1]["body_html"] += f'<p>See {url}.</p>'
     assert any(e.startswith("no_link") and "elsewhere" in e for e in run(d)[0])
