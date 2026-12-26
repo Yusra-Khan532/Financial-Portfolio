@@ -156,6 +156,8 @@ def test_nothing_answers_with_it_yet():
     import pathlib
     root = pathlib.Path(A.__file__).resolve().parent
     users = sorted(f.name for f in root.rglob("*.py") if f.name != "answershape.py" and "answershape" in f.read_text(encoding="utf-8"))
+    SINCE = {"sectorcard.py": "B3, 26 Dec 2026: the house shape with ASK_EXPLAIN on, the plain card form with it off"}
+    assert set(SINCE) <= set(users)                       # a name that no longer uses the shape leaves the register
+    users = [u for u in users if u not in SINCE]
     assert users == ["cards.py", "check.py", "companyexplain.py", "explain.py", "explainsgrade.py", "groupresults.py", "ipocards.py", "kpicards.py",
-                     "resultscard.py", "sectorcard.py", "shapedcards.py", "smoke.py"]       # companyexplain.py (B7, 25 Dec 2026): the company explainer card renders in the house shape
-    # sectorcard.py (B3, 26 Dec 2026): the sector card renders in the house shape with ASK_EXPLAIN on, and in the plain card form with it off
+                     "resultscard.py", "shapedcards.py", "smoke.py"]       # companyexplain.py (B7, 25 Dec 2026): the company explainer card renders in the house shape
