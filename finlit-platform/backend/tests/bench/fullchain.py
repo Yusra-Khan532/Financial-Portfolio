@@ -32,14 +32,18 @@ RANGE52 = {"high": 360.0, "low": 240.0}
 def company(name: str, cls: Tuple[str, str, str], *, registry: Optional[str] = None, quarters: Optional[Dict[str, List[Any]]] = None,
             yearly: Optional[Dict[str, Dict[str, Any]]] = None, kpis: Optional[Dict[str, Any]] = None, metrics: Sequence[Dict[str, Any]] = (),
             ratios: Optional[Dict[str, Any]] = None, about: Optional[str] = None, quote: Optional[Dict[str, Any]] = None,
-            extra: Optional[Dict[str, Any]] = None, periods: Optional[Sequence[str]] = None) -> Dict[str, Any]:
+            extra: Optional[Dict[str, Any]] = None, periods: Optional[Sequence[str]] = None,
+            feed: Sequence[Dict[str, Any]] = (), docs: Sequence[Dict[str, Any]] = ()) -> Dict[str, Any]:
     """One invented company. `quarters`: {row: values oldest first}, aligned to the LAST len(values) of QUARTERS (Sep 2025 .. Sep 2026);
     `yearly`: {"pl": {"periods": [...], "rows": {...}}, "bs": ...}; `kpis`: {registry id: [(value, "valueText"), ... newest first] or
     "blank"}, newest = Q2 FY27, on consecutive quarters unless a third item names the period end ("2025-09-30"); `about`: the published brief's About line; `extra`: any other route path -> answer; `periods`: the quarter
-    labels the values stand for, when not the last ones (["Sep 2025", "Sep 2026"])."""
+    labels the values stand for, when not the last ones (["Sep 2025", "Sep 2026"]); `feed`: News & filings items ({"kind": "news" | "document" |
+    "result", "date", "category", "title", "summary", "link"}), served by /api/feed for this symbol; `docs`: documents whose text FinLit holds
+    ({"kind": "Annual report" | "Investor presentation" | "Call transcript", "title", "filed", "link", "pages": [...]}), written into the test
+    database's document store before the questions (docstore.put_pages), as the nightly reader would."""
     return {"name": name, "cls": cls, "registry": registry, "quarters": quarters or {}, "yearly": yearly, "kpis": kpis or {},
             "metrics": list(metrics), "ratios": ratios or {}, "about": about, "quote": quote or QUOTE, "extra": extra or {},
-            "periods": list(periods) if periods else None}
+            "periods": list(periods) if periods else None, "feed": list(feed), "docs": list(docs)}
 
 
 def _fin(c: Dict[str, Any]) -> Dict[str, Any]:
@@ -98,7 +102,7 @@ def routes(companies: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
     return out
 
 
-_COMPANY_ROUTE = re.compile(r"^/api/(?:stocks/(?!search-index)[^/?]+|kpi-registry/company/[^/?]+|taxonomy/company/[^/?]+)")
+_COMPANY_ROUTE = re.compile(r"^/api/(?:stocks/(?!search-index)[^/?]+|kpi-registry/company/[^/?]+|taxonomy/company/[^/?]+|insider/[^/?]+)")
 
 
 @contextmanager
@@ -116,6 +120,11 @@ def served(companies: Dict[str, Dict[str, Any]], asked: Optional[List[str]] = No
             asked.append(bare)
         if method == "GET" and bare in table:
             return json.loads(json.dumps(table[bare]))            # a fresh copy each read, as over the wire
+        if method == "GET" and bare == "/api/feed" and str((params or {}).get("symbol") or "").upper() in companies:
+            c = companies[str(params["symbol"]).upper()]
+            kind = (params or {}).get("kind")
+            items = [dict(i, symbol=str(params["symbol"]).upper(), company=c["name"]) for i in c.get("feed") or [] if not kind or i.get("kind") == kind]
+            return {"items": items[: int((params or {}).get("limit") or 60)]}
         if method == "GET" and (bare == "/api/stocks/search-index" or _COMPANY_ROUTE.match(bare)):
             return {}                                             # a company route the set does not serve: not held
         return await real(self, path, params, method=method, body=body, subject=subject)
@@ -155,6 +164,18 @@ async def _clear(redis: Any) -> None:
         await redis.delete(*keys[i:i + 500])
 
 
+async def put_docs(app: Any, companies: Dict[str, Dict[str, Any]]) -> int:
+    """Each set company's documents written into the test database's document store (docstore.put_pages), as the nightly reader would. Returns
+    how many were kept."""
+    from datetime import date
+    from finlit.ask import docstore
+    n = 0
+    for s, c in companies.items():
+        for d in c.get("docs") or []:
+            n += bool(await docstore.put_pages(app.state.store, d["link"], s, d["kind"], d.get("title"), date.fromisoformat(d["filed"]), d["pages"]))
+    return n
+
+
 async def run(app: Any, member: Any, companies: Dict[str, Dict[str, Any]], questions: Sequence[Any], explain: bool = True) -> List[Dict[str, Any]]:
     """Each question asked once through POST /api/ask, each by a NEW signed-in member from `member()` (an async factory returning a client), so
     no earlier question is carried over; ASK_EXPLAIN as given, answer cards on (as live). A question is a string, or (question, page symbol).
@@ -164,6 +185,7 @@ async def run(app: Any, member: Any, companies: Dict[str, Dict[str, Any]], quest
     os.environ["ASK_EXPLAIN"] = "on" if explain else "off"
     os.environ["ASK_CARDS"] = "on"
     out = []
+    await put_docs(app, companies)
     try:
         for item in questions:
             q, page = (item, None) if isinstance(item, str) else (item[0], item[1])
