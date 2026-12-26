@@ -55,6 +55,8 @@ REASONS = {
     "after_words": "the engine failed after its first words",
     "no_key": "no engine has an API key",
     "local_mode": "outside AI is switched off for this feature (local mode)",
+    "budget": "every engine with a key reached its daily budget (Console > FinLit AI > Engine)",
+    "own_data": "the question is about the member's own lists or account, answered on FinLit's own server (account data stays home)",
     "withdrawn": "the answer read like advice and was withdrawn",
     "withheld": "a Global Desk answer failed the desk's wording check",
     "allowance_used": "the month's questions were used up",
@@ -369,6 +371,31 @@ def piece_text(p: Dict[str, Any], question: str = "") -> str:
     return bare
 
 
+_LED = re.compile(r"\*\*([^*\n]{3,300}?\?)\*\* ")
+
+
+def drop_asked(question: str, text: str) -> str:
+    """The reply without the bold FAQ question a Learn line is led by when it is the member's own question (learn.search.is_asked): the member
+    just asked it, so it only repeats. It stays when the reply would not read as on the question without it (ontopic.on_topic on the visible
+    text, against the member's own question: B7 and the coordinator, 24 Dec 2026, never a hidden heading), and a FAQ question that is not the
+    member's always stays (the line needs it). Pure: tested."""
+    from ..learn.search import is_asked
+    from .ontopic import ON_TOPIC, on_topic
+    dropped = _LED.sub(lambda m: "" if is_asked(question, m.group(1)) else m.group(0), text or "")
+    if dropped == text:
+        return text
+    return dropped if on_topic(question, dropped) >= ON_TOPIC else text
+
+
+def _drop_in_parts(question: str, parts: Any) -> Any:
+    """The shaped parts with the same questions dropped as the reply (once the reply was found on topic without them)."""
+    from ..learn.search import is_asked
+    cut = lambda x: _LED.sub(lambda m: "" if is_asked(question, m.group(1)) else m.group(0), x) if isinstance(x, str) else x   # noqa: E731
+    if not isinstance(parts, dict):
+        return parts
+    return {k: ([cut(y) for y in v] if isinstance(v, list) else cut(v)) for k, v in parts.items()}
+
+
 def piece_lines(pieces: Sequence[Dict[str, Any]], question: str = "") -> List[str]:
     """FinLit Learn pieces (doc, heading, as_of, text, cite, link) as plain lines with their cite, the most on-topic first. Pure: tested."""
     out: List[str] = []
@@ -586,7 +613,7 @@ HAVE_NARROW = "Ask about one company, one figure or one period, and FinLit answe
 
 
 def have_text(question: str, named: Sequence[str], written: bool = True,
-              nearest: Sequence[Dict[str, str]] = ()) -> Tuple[str, List[Dict[str, str]]]:
+              nearest: Sequence[Dict[str, str]] = (), opener: Optional[str] = None, gap: Optional[str] = None) -> Tuple[str, List[Dict[str, str]]]:
     """Rung 4, "what FinLit has on this": says plainly that FinLit holds no figure that answers it, why that can be, and the FinLit pages
     with the nearest figures (the companies named, the Learn pages an answer held back by the on-topic guard read (`nearest`, at most 2), the
     pages the question's words point to, Learn). Never empty. Pure: tested."""
@@ -604,6 +631,17 @@ def have_text(question: str, named: Sequence[str], written: bool = True,
     if not any(x["to"].startswith("/learn") for x in links):
         links.append({"to": "/learn", "label": "FinLit Learn (sector, industry and economy documents)"})
     kept = not_kept(question)
+    if opener:          # behind ASK_EXPLAIN (OWN-AI, 24 Dec 2026): the nearest held fact first, then the gap in one short line (ask/nearest)
+        from .explain import HEADINGS
+        from .nearest import opener_leads
+        # the gap names what was asked, as the plain have reply does; the meaning leads only when it is the answer, and otherwise follows the
+        # gap as what the term means (the composer's own heading), so the reply stays an honest gap that explains
+        said = kept or gap or f"{HAVE_INTRO}{asked_about(question)}; nothing is guessed."
+        lines = [opener, said] if opener_leads(question) else [said, "", HEADINGS[0], opener, ""]
+        lines += ["The nearest figures FinLit has are on these pages:"]
+        lines += [f"- {x['label']}: finlitventures.com{x['to']}" for x in links]
+        lines.append(HAVE_AGAIN if written else HAVE_NARROW)
+        return "\n".join(lines), links
     lines = [f"{kept} The nearest figures FinLit has are on these pages:" if kept else
              f"{HAVE_INTRO}{asked_about(question)}: it may not be in the filings and data FinLit keeps, or FinLit could not read it just now. "
              "Nothing is guessed. "
@@ -3540,28 +3578,62 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             if kept and not gap:
                 gap = kept.replace("; nothing is guessed.", "; the nearest facts it has follow.")
             head = [intro, "", gap, ""] if gap else [intro, ""]
-            text = "\n".join(head + lines).strip()
+            from . import explain             # the owner's ask (24 Dec 2026): explained, not only stated; off by default (ASK_EXPLAIN)
+            shaped = explain.compose(question, lines)
+            plain = "\n".join(head + lines).strip()
+            # shaped, the answer comes first (the owner's D1): no fixed intro line before it; an honest "not held" gap line still leads
+            text = "\n".join(([gap, ""] if gap else []) + shaped["lines"]).strip() if shaped else plain
             # a company's figures are read for a company the question named, and the one industry doc the question names (task #866) for
             # that industry: both are built for the question, so only the open search's Learn lines go through the on-topic guard (train 18,
             # 22 Dec 2026: the guard hid the Fertilizers doc's excerpt from "Which fertilizer companies grew fastest?")
             learn_only = all(n == "search_documents" and not (a or {}).get("industry_doc") for n, a in used)
-            score = topic_score(question, text, " ".join(who)) if learn_only else None
+            score = topic_score(question, plain, " ".join(who)) if learn_only else None      # judged on the held lines, never on their layout
             if score is None or score >= _on_topic_min():
+                if shaped:                  # judged as read; then the Context and Watch of the doc behind it (ask/nearest, OWN-AI, 24 Dec 2026)
+                    from . import nearest
+                    extra = await nearest.read_blocks(gw, lines, question, until)
+                    reshaped = explain.compose(question, lines + extra) if extra else None
+                    if reshaped:
+                        shaped = reshaped
+                        text = "\n".join(head + shaped["lines"]).strip()
+                if explain.on():          # judged as written; shown without a FAQ question that only repeats the member's (OWN-AI, 24 Dec 2026)
+                    shown = drop_asked(question, text)
+                    if shown != text:
+                        text = shown
+                        if shaped:
+                            shaped = {**shaped, "parts": _drop_in_parts(question, shaped["parts"])}
                 return {"rung": "data", "text": text, "calls": used, "tools": [n for n, _ in used], "pages": shown_pages(links, lines),
-                        **({"onTopic": round(score, 3)} if score is not None else {})}
+                        **({"onTopic": round(score, 3)} if score is not None else {}),
+                        **({"parts": shaped["parts"], "followups": shaped["followups"]} if shaped else {})}
             hidden = {"score": round(score, 3), "pages": learn_pages(lines) + links, "gap": gap}      # no line on the question's subject and topic: the honest reply instead
     except _Unnamed:
         pass
     except _OnlyNotHeld as e:
-        text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL)
+        op = _have_opener(question)
+        text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL, opener=op)
         said = " ".join(x[2:].strip() for x in e.args[0])
+        from .nearest import opener_leads
+        if op and opener_leads(question):        # the meaning is the answer: it first, then what the reads could not give, then the rest
+            first, rest = text.split("\n", 1)
+            return {"rung": "have", "text": first + "\n" + said + "\n" + rest, "calls": [], "tools": [], "pages": links}
         return {"rung": "have", "text": said + "\n" + text, "calls": [], "tools": [], "pages": links}
     except Exception:
         log.warning("ask ladder: the no-model answer from FinLit's data failed; saying what FinLit has", exc_info=True)
     if hidden:
-        text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL, nearest=hidden["pages"])
-        if hidden.get("gap") and not text.startswith(hidden["gap"].split(";")[0]):   # said once: have_text may already name what is not kept
-            text = hidden["gap"].split(";")[0].rstrip(".") + ".\n" + text
+        op = _have_opener(question)
+        gap1 = hidden["gap"].split(";")[0].rstrip(".") + "." if hidden.get("gap") else None
+        text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL, nearest=hidden["pages"], opener=op, gap=gap1)
+        if not op and gap1 and not text.startswith(hidden["gap"].split(";")[0]):   # said once: have_text may already name what is not kept
+            text = gap1 + "\n" + text
         return {"rung": "have", "text": text, "calls": [], "tools": [], "pages": links, "offTopic": hidden["score"]}
-    text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL)
+    text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL, opener=_have_opener(question))
     return {"rung": "have", "text": text, "calls": [], "tools": [], "pages": links}
+
+
+def _have_opener(question: str) -> Optional[str]:
+    """Behind ASK_EXPLAIN only: the nearest held fact a have-reply opens with (ask/nearest.have_opener); None with the switch off."""
+    from . import explain
+    if not explain.on():
+        return None
+    from . import nearest
+    return nearest.have_opener(question)

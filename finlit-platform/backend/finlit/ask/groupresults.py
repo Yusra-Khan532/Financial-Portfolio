@@ -64,8 +64,12 @@ def card(rows: Iterable[Dict[str, Any]], members: set, label: str, quarter: Dict
         lines.append(f"- None of the {len(got)} {label} declared so far had lower revenue than a year earlier. [FinLit results page]")
     lines.append(f"- {len(got)} of the {len(members)} {label} FinLit classifies have declared this quarter so far. [FinLit results page]")
     slug = re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
-    return {"kind": "group_results", "text": "\n".join(lines), "pages": [{"to": "/results/quarter", "label": "Results this quarter"}],
-            "sources": ["get_company_section"], "shared": False, "subject": {"kind": "sector", "id": slug[:80]}}
+    out = {"kind": "group_results", "text": "\n".join(lines), "pages": [{"to": "/results/quarter", "label": "Results this quarter"}],
+           "sources": ["get_company_section"], "shared": False, "subject": {"kind": "sector", "id": slug[:80]}}
+    from . import answershape, shapedcards       # the qualitative shape (24 Dec 2026), with ASK_EXPLAIN on
+    if answershape.enabled():
+        out = shapedcards.shaped(out, shapedcards.group_parts(got, shrank, members, label, span.strip(), SOURCE, MOST))
+    return out
 
 
 async def group_growth_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]]:

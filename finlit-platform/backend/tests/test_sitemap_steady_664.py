@@ -17,7 +17,7 @@ from test_seo import every_sitemap
 
 pytestmark = pytest.mark.integration
 SYM = "ZZSTEADY"
-KEYS = (seo.SITEMAP_KEY, seo.SITEMAP_LAST_KEY, seo.SITEMAP_LOCK_KEY, seo.SITEMAP_FLAT_LAST_KEY, sitemapdays.KEY)
+KEYS = (seo.SITEMAP_KEY, seo.SITEMAP_LAST_KEY, seo.SITEMAP_LOCK_KEY, seo.SITEMAP_BEFORE_KEY, sitemapdays.KEY)
 
 
 async def _clean(st):
@@ -106,9 +106,10 @@ async def test_a_whole_copy_without_a_last_good_one_becomes_it_and_a_damaged_one
         assert (await _get(site)).text == whole
 
 
-async def test_on_the_first_start_the_flat_sitemap_from_before_stands_in_for_what_cannot_be_read(site, store, monkeypatch):  # noqa: F811
-    """Part 3 has a new shape and a new key: its first build finds no last good copy of its own, but the flat one's rows."""
-    await store.redis.set(seo.SITEMAP_FLAT_LAST_KEY, f"<urlset><url><loc>http://test/stocks/{SYM}</loc><lastmod>2026-11-06</lastmod></url></urlset>", ex=900)
+async def test_on_the_first_start_the_copy_from_the_version_before_stands_in_for_what_cannot_be_read(site, store, monkeypatch):  # noqa: F811
+    """A new version has a new key: its first build finds no last good copy of its own, but the rows of the version before (v4: the index and its parts, as JSON)."""
+    before = seo.sitemap_set("http://test", seo.sitemap_rows("http://test", [(SYM, date(2026, 11, 6))], date(2026, 12, 22), houses=("a-fund-house",)))
+    await store.redis.set(seo.SITEMAP_BEFORE_KEY, json.dumps(before), ex=900)
     monkeypatch.setattr(sitemapdays, "refresh", _boom)
     assert _day((await _get(site)).text) == "2026-11-06"
     await store.redis.delete(seo.SITEMAP_KEY)

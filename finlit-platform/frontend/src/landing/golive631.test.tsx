@@ -11,7 +11,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { GoLiveMarkup } from "./GoLiveMarkup";
+import { LandingMarkup } from "./r926/Landing926";
 import { initGoLive } from "./golive";
 import { PLANS } from "./goliveData.js";
 import { plansLede } from "../pages/Plans";
@@ -34,9 +34,9 @@ afterEach(() => { cleanup(); setWidth(1024); vi.restoreAllMocks(); });
 type Opts = Partial<Parameters<typeof initGoLive>[0]>;
 function page(width = 1440) {
   setWidth(width);
-  return render(<main><GoLiveMarkup tour={TOUR} signedIn={false} /></main>).container;
+  return render(<main><LandingMarkup tour={TOUR} /></main>).container;
 }
-function start(o: Opts = {}) { let stop = () => {}; act(() => { stop = initGoLive({ ...noop, ...o }); }); return () => act(() => stop()); }
+function start(o: Opts = {}) { let stop = () => {}; act(() => { stop = initGoLive({ redesign: true, ...noop, ...o }); }); return () => act(() => stop()); }
 const planLines = (c: HTMLElement) => [...c.querySelectorAll<HTMLElement>("[data-goplan]")].map((b) => [...b.querySelectorAll(".lp-go-p")].map((p) => p.textContent));
 const notes = (c: HTMLElement) => [...c.querySelectorAll<HTMLAnchorElement>("#lp-cq a.btn.hh-ghost")];
 const flush = () => act(async () => { for (let i = 0; i < 5; i++) await Promise.resolve(); });
@@ -47,21 +47,21 @@ describe("task #631 H1: each 'Where to begin' card names its plan once", () => {
     const stop1 = start({ signedIn: false });
     stop1();   // Home's effect cleans up when `signedIn` changes, then starts again
     const stop2 = start({ signedIn: true });
-    expect(planLines(c).map((l) => l.length)).toEqual([1, 1, 1, 1]);   // before the fix: [2, 2, 2, 2] ("Gold / Gold")
+    expect(planLines(c).map((l) => l.length)).toEqual([1, 1, 1]);   // before the fix: 2 on each ("Gold / Gold")
     stop2();
   });
   it("its cleanup puts each card back as the markup drew it", () => {
     const c = page();
     const before = c.querySelector("#begin")!.innerHTML;
     const stop = start();
-    expect(c.querySelectorAll("#begin .lp-go-x")).toHaveLength(4);
+    expect(c.querySelectorAll("#begin [data-goplan] .lp-go-x")).toHaveLength(3);
     stop();
     expect(c.querySelector("#begin")!.innerHTML).toBe(before);
   });
   it("the second line says what the plan opens, from the plan table's counts", () => {
     const c = page();
     const stop = start();
-    const want = [3, 4, 1, 2].map((k) => `${PLANS.P[k][0]}${PLANS.cnt[k]} of ${PLANS.n} tools`);
+    const want = [3, 4, 1].map((k) => `${PLANS.P[k][0]}${PLANS.cnt[k]} of ${PLANS.n} tools`);
     expect(planLines(c).map((l) => l[0])).toEqual(want);
     expect(c.querySelector('[data-goplan="3"] .lp-go-p .lp-go-n')!.textContent).toBe(`${PLANS.cnt[3]} of ${PLANS.n} tools`);
     stop();

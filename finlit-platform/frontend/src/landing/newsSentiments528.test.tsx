@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { act, cleanup, render } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, onTestFinished, vi } from "vitest";
-import { GoLiveMarkup } from "./GoLiveMarkup";
+import { LandingMarkup } from "./r926/Landing926";
 import { initGoLive } from "./golive";
 import { AREAS, PLANS } from "./goliveData";
 import { MENU } from "../lib/nav";
@@ -48,16 +48,16 @@ describe("task #528: News sentiments in Company 360", () => {
     expect(PLANS.cnt).toEqual(PLANS.P.map((_, k) => rows.filter((r) => r.v[k] !== "N" && r.v[k] !== "A").length));
     expect(PLANS.cnt[4]).toBe(PLANS.n);   // Platinum has every tool
     expect(rows.map((r) => r.n)).toEqual(expect.arrayContaining(["News sentiments", "SIP Pulse", "News Journal"]));
-    expect(src("GoLiveMarkup.tsx")).toContain("{countWord(AREA_COUNT)} areas. {roundedCount(TOOL_COUNT)} tools. <em>");   // task #550: counted, never typed
+    expect(src("r926/page.html")).toContain("{{AREAS}} areas. {{TOOLS_ROUND}} tools. <em>");   // task #550: counted, never typed
   });
 
   it("on the page: Company 360 says 7 tools, News sentiments has no New tag now, and its card opens /news (task #752)", () => {
     vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-11-30T12:00:00+05:30"));   // task #542: within its 14 days
     onTestFinished(() => { vi.useRealTimers(); });
     const navigate = vi.fn();
-    const { container } = render(<GoLiveMarkup tour={{ src: "/landing/finlit-tour-dark-720p.mp4", poster: "/landing/golive/tour-dark-poster.jpg" }} />);
+    const { container } = render(<LandingMarkup tour={{ src: "/landing/finlit-tour-dark-720p.mp4", poster: "/landing/golive/tour-dark-poster.jpg" }} />);
     let stop = () => {};
-    act(() => { stop = initGoLive({ navigate, searchIndex: async () => ({ rows: [], sectors: [], sec: [], mc: [] }), quote: async () => null }); });
+    act(() => { stop = initGoLive({ redesign: true, navigate, searchIndex: async () => ({ rows: [], sectors: [], sec: [], mc: [] }), quote: async () => null }); });
     try {
       act(() => { (container.querySelector('.lp-ex-a [data-area="1"]') as HTMLElement).click(); });
       expect(container.querySelector('.lp-ex-a [data-area="1"] i')!.textContent).toBe("7");
@@ -99,10 +99,10 @@ describe("task #542: the home page's New tags follow the 14-day rule", () => {
   it("the tag shows on the day added and the 14 days after it, then drops by itself", () => {
     const tagged = (when: string) => {
       vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date(when));
-      const { container, unmount } = render(<GoLiveMarkup tour={{ src: "/landing/finlit-tour-dark-720p.mp4", poster: "/landing/golive/tour-dark-poster.jpg" }} />);
+      const { container, unmount } = render(<LandingMarkup tour={{ src: "/landing/finlit-tour-dark-720p.mp4", poster: "/landing/golive/tour-dark-poster.jpg" }} />);
       let stop = () => {};
       try {
-        act(() => { stop = initGoLive({ navigate: vi.fn(), searchIndex: async () => ({ rows: [], sectors: [], sec: [], mc: [] }), quote: async () => null }); });
+        act(() => { stop = initGoLive({ redesign: true, navigate: vi.fn(), searchIndex: async () => ({ rows: [], sectors: [], sec: [], mc: [] }), quote: async () => null }); });
         act(() => { (container.querySelector('.lp-ex-a [data-area="2"]') as HTMLElement).click(); /* Quant Lab */ });
         const btn = [...container.querySelectorAll(".lp-ex-t [data-tool]")].find((b) => b.textContent!.startsWith("Sharpe ratio calculator"))!;   /* task #752: News sentiments has no day now */
         return !!btn.querySelector(".lp-new");

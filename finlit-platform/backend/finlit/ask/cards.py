@@ -35,19 +35,36 @@ import logging
 import os
 import re
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 from ..report_format import day_text, fmt_unit, time_ist
 from . import companies as C
 from .qbank import _LIVE, _STOP as QSTOP, _norm as qnorm, _stem
-from .calc import calc_card as _calc_card
+from .calc import calc_card as _calc_plain
+
+
+def _calc_card(question: str) -> Optional[Dict[str, Any]]:
+    """The calculator card (ask/calc.py), in the qualitative shape with ASK_EXPLAIN on (24 Dec 2026): never a new figure, only its own lines."""
+    card = _calc_plain(question)
+    from . import answershape, shapedcards
+    if card is not None and answershape.enabled():
+        card = shapedcards.shaped(card, shapedcards.calc_parts(card["text"].split("\n"), question, glossary_index(), term_of), question,
+                                  undated=True)
+    return card
 
 log = logging.getLogger("finlit.ask.cards")
 
 VERSION = "c1"                       # a new version is never served a card kept by an older one
 KEY = "ask:card:{v}:{tier}:{h}"      # a document card, by Learn access tier and the question's words
+
+
+def version() -> str:
+    """The kept cards' version: VERSION, and "s" after it with the qualitative shape on (ASK_EXPLAIN), so a card kept in one shape is never
+    served in the other (the switch never mixes shapes)."""
+    from .answershape import enabled
+    return VERSION + ("s" if enabled() else "")
 RUN_KEY = "ask:cards:last"           # the nightly job's last summary (counts only, never a member's question)
 NIGHT_SECONDS = 36 * 3600            # a precomputed card lives until after the next night's run
 LIVE_SECONDS = 6 * 3600              # a card built on a question keeps its copy for 6 hours (the docs change at night)
@@ -153,6 +170,8 @@ _DEFINE = [re.compile(p, re.I) for p in (
     r"why\s+(?:does\s+it|do\s+they|is\s+it)\s+(?:matter|important)|explained\s+(?:simply|in\s+plain\s+words)|in\s+plain\s+words|"
     r"(?:explained\s+)?with\s+an?\s+(?:simple\s+|investing\s+|real\s+|everyday\s+)?example))?\s*\??$",
     r"^what\s+does\s+(?:an?\s+|the\s+)?(?P<t>[^?]{2,60}?)\s+(?:mean|stand\s+for)\s*\??$",
+    # the qualitative shape's follow-up (24 Dec 2026): "How is P/E worked out?" is the entry's formula, read on its definition card
+    r"^how\s+(?:is|are|do\s+(?:you|i|we))\s+(?:an?\s+|the\s+)?(?P<t>[^?]{2,50}?)\s+(?:worked\s+out|calculated|computed|measured)\s*\??$",
     r"^(?:define|definition\s+of|meaning\s+of|explain\s+(?:the\s+)?(?:term|concept|meaning\s+of)|explain)\s+(?:an?\s+|the\s+)?(?P<t>[^?]{2,60}?)\s*\??$",
     r"^(?P<t>[^?]{2,60}?)\s+(?:meaning|definition|kya\s+(?:hota|hoti)\s+(?:hai|h)|kya\s+(?:hai|h))\s*\??$",
     # EST-11 (AI-CONTENT, 23 Dec 2026): "Should I trust a target price? What does it actually mean?": the term the first sentence names, its
@@ -249,8 +268,15 @@ def define_card(t: Dict[str, Any]) -> Dict[str, Any]:
         lines.append("- Example: " + " ".join(steps) + f" {src}")     # the steps in order, as one line (no step numbers: every figure is the entry's own)
     if t.get("finlit"):
         lines.append(f"- On FinLit: {t['finlit']} {src}")
-    return {"kind": "define", "text": "\n".join(lines), "pages": [_gloss_link(t)], "sources": ["lookup_glossary"], "shared": True,
+    card = {"kind": "define", "text": "\n".join(lines), "pages": [_gloss_link(t)], "sources": ["lookup_glossary"], "shared": True,
             "subject": {"kind": "concept", "id": str(t.get("id") or "")[:80]}, "term": str(t.get("term") or "")[:80]}
+    from . import answershape, shapedcards       # the qualitative shape (24 Dec 2026), with ASK_EXPLAIN on
+    if answershape.enabled():
+        from .service import DEFINE_ONLY
+        term = str(t.get("term") or "")
+        card = shapedcards.shaped(card, shapedcards.define_parts(t, glossary_index(), GLOSSARY_SOURCE), "",
+                                  term if term.strip().lower() in DEFINE_ONLY else None)
+    return card
 
 
 def terms_card(*ts: Dict[str, Any]) -> Dict[str, Any]:
@@ -264,8 +290,12 @@ def terms_card(*ts: Dict[str, Any]) -> Dict[str, Any]:
     lines = [f"{', '.join(names[:-1])} and {names[-1]}, side by side from the FinLit Glossary. [{GLOSSARY_SOURCE}]",
              "| | " + " | ".join(cell(n) for n in names) + " |", "|---|" + "---|" * len(ts)]
     lines += [f"| {name} | " + " | ".join(cell(t.get(k)) for t in ts) + " |" for name, k in rows]
-    return {"kind": "terms", "text": "\n".join(lines), "pages": [_gloss_link(t) for t in ts], "sources": ["lookup_glossary"], "shared": True,
+    card = {"kind": "terms", "text": "\n".join(lines), "pages": [_gloss_link(t) for t in ts], "sources": ["lookup_glossary"], "shared": True,
             "subject": {"kind": "concept", "id": str(ts[0].get("id") or "")[:80]}}
+    from . import answershape, shapedcards       # the qualitative shape (24 Dec 2026), with ASK_EXPLAIN on: two entries only
+    if answershape.enabled():
+        card = shapedcards.shaped(card, shapedcards.terms_parts(list(ts), lines[1:], GLOSSARY_SOURCE, sentences))
+    return card
 
 
 # The question is matched after its whitespace is collapsed to single spaces, so the patterns use one literal space (no \s* round a lazy group:
@@ -611,7 +641,12 @@ def _label_of(key: str) -> str:
     return _RATIO_LABELS.get(key, key.replace("_", " "))
 COMPARE_SET = ("market_cap", "pe", "pb", "roe", "roce", "net_margin", "revenue_cagr_5y", "profit_cagr_5y", "debt_to_equity")
 _PHRASES = sorted(((C.norm(p), k) for k, _, ps in METRICS for p in ps), key=lambda x: -len(x[0]))
-WHERE = {k: w for k, w, _ in METRICS}
+# M9 task 2 (task #796, the owner's 25 Dec member run, Q4 "Compare Maruti Suzuki and Tata Motors: business, growth, profitability and debt"):
+# "business" in a comparison is a row with each company's NSE industry (FinLit's classification, /api/taxonomy/company); never a single-company
+# measure (a company's business is its profile card).
+WHERE = {**{k: w for k, w, _ in METRICS}, "business": "taxonomy"}
+LABELS["business"] = "Business (NSE industry)"
+BUSINESS_SRC = "NSE classification, FinLit"
 LOOKUP_FILL = {w for w in """what whats is are was the a an of for s current currently latest today todays now right at moment how much its company
 stock share shares and & ltd limited tell me give show please value figure ratio on in compare comparison versus vs v between with both kya hai h kitna
 batao find check nse bse india rs inr side by its their were long does do take hold holds""".split()}
@@ -621,6 +656,7 @@ THEMES: Dict[str, Tuple[str, ...]] = {
     "growth": ("revenue_cagr_5y", "profit_cagr_5y"), "margins": ("operating_margin", "net_margin"), "margin": ("operating_margin", "net_margin"),
     "profitability": ("operating_margin", "net_margin", "roe"), "valuation": ("pe", "pb", "ev_ebitda"), "valuations": ("pe", "pb", "ev_ebitda"),
     "return ratios": ("roe", "roce"), "returns on capital": ("roe", "roce"), "leverage": ("debt_to_equity",), "debt": ("debt_to_equity",),
+    "business": ("business",), "businesses": ("business",),
 }
 _COMPARE_WORD = re.compile(r"\b(compare|comparison|versus|vs\.?|v/s|between|against|side by side)\b", re.I)
 
@@ -633,6 +669,8 @@ class Ask:
     chosen: bool = True        # the measures were named in the question (False: FinLit's standard comparison set)
     optional: Tuple[str, ...] = ()      # measures a theme word brought in ("margins", "valuation"): one blank for a company is left out and named
     dropped: Tuple[str, ...] = ()       # set by settle(): the optional measures left out
+    demerged: Tuple[str, ...] = ()      # the two companies a demerged name ("Tata Motors") means, in a comparison with another company
+    hidden: Tuple[str, ...] = ()        # measures read only to choose between them (their NSE industry), never shown
 
 
 def figures_ask(question: str, names: List[Tuple[str, str, bool]], symbols: set) -> Optional[Ask]:
@@ -690,14 +728,27 @@ def figures_ask(question: str, names: List[Tuple[str, str, bool]], symbols: set)
     left = [w for w in q.split() if w not in LOOKUP_FILL and not (w.endswith("s") and w[:-1] in LOOKUP_FILL)]
     if left:
         return None
+    pair = _demerged_pair(question, found)
+    hidden: Tuple[str, ...] = ("business",) if pair and "business" not in metrics else ()
     if themes:
-        return Ask(found, metrics[:10], True, chosen=True, optional=tuple(optional), dropped=())
+        return Ask(found, metrics[:10] + list(hidden), True, chosen=True, optional=tuple(optional) + hidden, dropped=(), demerged=pair, hidden=hidden)
     compare = len(found) >= 2
     if compare and not metrics and not _COMPARE_WORD.search(question):
         return None
     if not compare and not metrics:
         return None
-    return Ask(found, metrics[:8] or list(COMPARE_SET), compare, chosen=bool(metrics))
+    base = metrics[:8] or list(COMPARE_SET)
+    return Ask(found, base + list(hidden), compare, chosen=bool(metrics), optional=hidden, demerged=pair, hidden=hidden)
+
+
+def _demerged_pair(question: str, found: Sequence[str]) -> Tuple[str, ...]:
+    """The two symbols of a demerged name the question uses ("Tata Motors"), when both were found beside at least one other company. Pure."""
+    q = f" {C.norm(question)} "
+    for name in C.DEMERGED:
+        pair = C.alias_symbols(C.ALIASES.get(name))
+        if f" {name} " in q and len(pair) == 2 and all(s in found for s in pair) and len(set(found) - set(pair)) >= 1:
+            return tuple(pair)
+    return ()
 
 
 def _parse(tool_text: str) -> Optional[Dict[str, Any]]:
@@ -725,6 +776,13 @@ async def company_figures(gw: Any, sym: str, wanted: Sequence[str]) -> Optional[
     need_q = True        # the quote also gives the company's name
     need_r = any(WHERE[k] == "ratios" for k in wanted)
     need_b = any(WHERE[k] == "balance" for k in wanted)
+    taxonomy: Optional[Dict[str, Any]] = None
+    if "business" in wanted:            # M9 task 2: the company's NSE industry (a classification not read: the measure is missing, never guessed)
+        try:
+            c = await gw.json(f"/api/taxonomy/company/{sym}", subject="The classification")
+            taxonomy = c if isinstance(c, dict) else None
+        except Exception:
+            taxonomy = None
     calls = ([tools.run(gw, "get_stock_quote", {"symbol": sym})] if need_q else []) + ([tools.run(gw, "get_ratios", {"symbol": sym})] if need_r else [])
     calls += [tools.run(gw, "get_financials", {"symbol": sym, "period": "annual", "limit": 2})] if need_b else []
     got = await asyncio.gather(*calls)
@@ -811,6 +869,12 @@ async def company_figures(gw: Any, sym: str, wanted: Sequence[str]) -> Optional[
                 shown += (f"; investments {fmt_unit(float(inv), 'Cr')} are one total, long-term and current together, so they are not added "
                           f"to cash")
             out[k] = (LABELS[k], shown, "", "FinLit company report, balance sheet" + (f" · {basis}" if basis else ""))   # the period is in the line
+    if "business" in wanted:
+        ind = str((taxonomy or {}).get("basic_industry") or (taxonomy or {}).get("industry") or "").strip()
+        if ind:
+            out["business"] = (LABELS["business"], ind, "", BUSINESS_SRC)
+        else:
+            missing.append("business")
     return {"symbol": sym, "name": name, "figures": out, "missing": missing}
 
 
@@ -855,18 +919,50 @@ def settle(ask: Ask, rows: Sequence[Optional[Dict[str, Any]]]) -> Optional[Ask]:
     if any(r is None for r in rows):
         return None
     gone = [k for k in ask.metrics if any(k in (r or {}).get("missing", []) for r in rows)]
+    lost = [k for k in gone if k in ask.hidden]       # read only to choose (M9 task 2): not read, nothing is chosen, never a lost card
+    if lost:
+        ask = replace(ask, metrics=[k for k in ask.metrics if k not in lost], optional=tuple(k for k in ask.optional if k not in lost),
+                      hidden=tuple(k for k in ask.hidden if k not in lost))
+        gone = [k for k in gone if k not in lost]
     if not gone:
         return ask
     if ask.optional and not set(gone) - set(ask.optional):
         kept = [k for k in ask.metrics if k not in gone]
-        themes = {g for g in THEMES.values() if set(g) & set(ask.optional)}
+        themes = {g for g in THEMES.values() if set(g) & (set(ask.optional) - set(ask.hidden))}
         if kept and all(set(g) & set(kept) for g in themes):
-            return Ask(ask.symbols, kept, ask.compare, chosen=True, optional=ask.optional, dropped=tuple(gone))
+            return replace(ask, metrics=kept, chosen=True, dropped=tuple(gone))
         return None
     if ask.chosen:
         return None
     kept = [k for k in ask.metrics if k not in gone]
-    return Ask(ask.symbols, kept, ask.compare, chosen=False) if len(kept) >= 4 else None
+    return replace(ask, metrics=kept, chosen=False) if len([k for k in kept if k not in ask.hidden]) >= 4 else None
+
+
+def _demerged_choice(rows: List[Dict[str, Any]], ask: Ask) -> Tuple[List[Dict[str, Any]], str]:
+    """M9 task 2: with a demerged name in a comparison, the one of its two companies in the same NSE industry as the others is compared and
+    the line says which and names the other; when neither or both share it (or a classification was not read), both stay with the line.
+    Pure: tested."""
+    if len(ask.demerged) != 2:
+        return rows, ""
+    by = {r["symbol"]: r for r in rows}
+    pair = [by[s] for s in ask.demerged if s in by]
+    others = [r for r in rows if r["symbol"] not in ask.demerged]
+    if len(pair) != 2 or not others:
+        return rows, ""
+    biz = lambda r: ((r.get("figures") or {}).get("business") or ("", "", "", ""))[1]       # noqa: E731
+    word = next((n.title() for n in C.DEMERGED if tuple(C.alias_symbols(C.ALIASES.get(n))) == tuple(ask.demerged)), "The name")
+    theirs = {biz(r) for r in others if biz(r)}
+    same = [r for r in pair if biz(r) and biz(r) in theirs]
+    if len(same) == 1 and all(biz(r) for r in pair):
+        keep, gone = same[0], next(r for r in pair if r is not same[0])
+        peer = next(r for r in others if biz(r) == biz(keep))
+        note = (f"Since the {word} demerger, \"{word}\" is two listed companies. This compares {keep['name']} ({keep['symbol']}), in the "
+                f"same NSE industry as {peer['name']} ({biz(keep)}); the other is {gone['name']} ({gone['symbol']}, {biz(gone)}), which can be "
+                f"compared on its own.")
+        return [r for r in rows if r is not gone], note
+    a, b = pair
+    return rows, (f"Since the {word} demerger, \"{word}\" is two listed companies, {a['name']} ({a['symbol']}) and {b['name']} "
+                  f"({b['symbol']}); both are shown.")
 
 
 def figures_card(rows: List[Dict[str, Any]], ask: Ask) -> Dict[str, Any]:
@@ -877,20 +973,26 @@ def figures_card(rows: List[Dict[str, Any]], ask: Ask) -> Dict[str, Any]:
         for k in ask.metrics:
             label, shown, period, src = r["figures"][k]
             lines.append(f"- {label}: {shown}" + (f" ({period})" if period and period not in src else "") + f" [{src}]")
-        if len(ask.metrics) == 1:
-            t = _gloss_for_metric(ask.metrics[0])
-            if t:
-                lines.append(f"- What it measures: {t.get('meaning')} [{GLOSSARY_SOURCE}: {t.get('term')}]")
-                pages.append(_gloss_link(t))
-        return {"kind": "figures", "text": "\n".join(lines), "pages": pages[:4], "sources": sorted({"get_ratios" if WHERE[k] == "ratios" else "get_stock_quote" for k in ask.metrics}),
+        t = _gloss_for_metric(ask.metrics[0]) if len(ask.metrics) == 1 else None
+        if t:
+            lines.append(f"- What it measures: {t.get('meaning')} [{GLOSSARY_SOURCE}: {t.get('term')}]")
+            pages.append(_gloss_link(t))
+        card = {"kind": "figures", "text": "\n".join(lines), "pages": pages[:4], "sources": sorted({"get_ratios" if WHERE[k] == "ratios" else "get_stock_quote" for k in ask.metrics}),
                 "shared": False, "subject": {"kind": "company", "id": r["symbol"]}}
+        from . import answershape, shapedcards       # the qualitative shape (24 Dec 2026), with ASK_EXPLAIN on: one company, one measure
+        if answershape.enabled() and t:
+            label, shown, period, src = r["figures"][ask.metrics[0]]
+            card = shapedcards.shaped(card, shapedcards.figures_parts(r["name"], label, shown, period, src, t, GLOSSARY_SOURCE))
+        return card
+    rows, note = _demerged_choice(list(rows), ask)
+    pages = [{"to": f"/stocks/{r['symbol']}", "label": f"{r['symbol']} company report"} for r in rows]
     syms = [r["symbol"] for r in rows]
     lines = [f"{', '.join(r['name'] for r in rows[:-1])} and {rows[-1]['name']}, side by side from their FinLit company reports:",
              "| Measure | " + " | ".join(syms) + " | Period |", "|---|" + "---|" * len(syms) + "---|"]
     srcs: List[str] = []
     why_lender: Dict[str, List[str]] = {}       # a lender's cell is short; the reason is said once under the table
     reasons = set(LENDER_LINES.values())
-    for k in ask.metrics:
+    for k in [m for m in ask.metrics if m not in ask.hidden]:
         cells = [r["figures"][k] for r in rows]
         dated = [(s, c[2]) for s, c in zip(syms, cells) if c[2]]
         period = dated[0][1] if len({p for _, p in dated}) == 1 and len(dated) == len(cells) else "; ".join(f"{s}: {p}" for s, p in dated)
@@ -911,8 +1013,11 @@ def figures_card(rows: List[Dict[str, Any]], ask: Ask) -> Dict[str, Any]:
     left_out = [(k, who) for k, who in left_out if who]
     for why, labels in why_lender.items():
         lines.append(f"Not shown for a lender (a bank or finance company): {', '.join(labels)}: {why.split(': ', 1)[-1]}.")
+    left_out = [(k, who) for k, who in left_out if k not in ask.hidden]
     if left_out:
         lines.append("Not shown: " + "; ".join(f"{LABELS.get(k) or _label_of(k)} (FinLit's report has no figure for {', '.join(who)})" for k, who in left_out) + ".")
+    if note:
+        lines.append(note)
     lines.append("Source: " + "; ".join(sorted(set(re.sub(r" · .*$", "", s) for s in srcs))) + " · " +
                  "; ".join(sorted({m.group(1) for s in srcs for m in [re.search(r" · (.*)$", s)] if m})))
     return {"kind": "compare", "text": "\n".join(lines), "pages": pages[:4],
@@ -1265,11 +1370,21 @@ def breadth_lines(b: Dict[str, Any], crossed: bool, ad: bool = False) -> Optiona
 
 async def breadth_card(gw: Any, crossed: bool, ad: bool = False) -> Optional[Dict[str, Any]]:
     b = await gw.json("/api/sectors/breadth", subject="Market breadth")
+    return breadth_card_of(b or {}, crossed, ad)
+
+
+def breadth_card_of(b: Dict[str, Any], crossed: bool, ad: bool = False) -> Optional[Dict[str, Any]]:
+    """The breadth card from Sector Pulse's breadth payload, or None. Pure: tested."""
     lines = breadth_lines(b or {}, crossed, ad)
     if not lines:
         return None
-    return {"kind": "breadth", "text": "\n".join(lines), "pages": [{"to": "/sectors", "label": "Sector Pulse"}], "sources": ["get_market_overview"],
+    card = {"kind": "breadth", "text": "\n".join(lines), "pages": [{"to": "/sectors", "label": "Sector Pulse"}], "sources": ["get_market_overview"],
             "shared": False, "subject": {"kind": "market", "id": "breadth"}}
+    from . import answershape, shapedcards       # the qualitative shape (24 Dec 2026), with ASK_EXPLAIN on; "which crossed" keeps its lines
+    if answershape.enabled() and not crossed:
+        days = [d for d in (b.get("days") or []) if isinstance(d, dict) and d.get("d")]
+        card = shapedcards.shaped(card, shapedcards.breadth_parts(lines, days[-1], days[-2] if len(days) > 1 else None, ad))
+    return card
 
 
 async def breadth_card_gated(store: Any, crossed: bool, sector_ok: bool, ad: bool = False) -> Optional[Dict[str, Any]]:
@@ -1286,11 +1401,7 @@ async def breadth_card_gated(store: Any, crossed: bool, sector_ok: bool, ad: boo
     b = await BR.payload(store)
     if b is None:                     # before the first count: no card, the written answer says plainly it is not held (B7's dry run 2)
         return None
-    lines = breadth_lines({**b, "available": True}, crossed, ad)
-    if not lines:
-        return None
-    return {"kind": "breadth", "text": "\n".join(lines), "pages": [{"to": "/sectors", "label": "Sector Pulse"}], "sources": ["get_market_overview"],
-            "shared": False, "subject": {"kind": "market", "id": "breadth"}}
+    return breadth_card_of({**b, "available": True}, crossed, ad)
 
 
 def _num(v: float, unit: str) -> str:
@@ -1502,7 +1613,8 @@ async def holders_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
         if len(found) != 1:
             return None
         sym = found[0]
-        lines = PG.holder_lines(await gw.json(f"/api/stocks/{sym}/ownership", subject="The shareholding"), question)
+        own = await gw.json(f"/api/stocks/{sym}/ownership", subject="The shareholding")
+        lines = PG.holder_lines(own, question)
         if not lines:
             return None
         try:
@@ -1512,9 +1624,13 @@ async def holders_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
     except Exception as e:           # the pattern not read: the ladder goes on
         log.warning("ask cards: the holders card was not read (%s)", type(e).__name__)
         return None
-    return passes_guard({"kind": "holders", "text": "\n".join([f"{name} ({sym}): what institutions hold, from its shareholding pattern:"] + lines),
-                         "pages": [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}], "sources": ["get_shareholding"], "shared": False,
-                         "subject": {"kind": "company", "id": sym}})
+    card = {"kind": "holders", "text": "\n".join([f"{name} ({sym}): what institutions hold, from its shareholding pattern:"] + lines),
+            "pages": [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}], "sources": ["get_shareholding"], "shared": False,
+            "subject": {"kind": "company", "id": sym}}
+    from . import answershape, shapedcards       # the qualitative shape (24 Dec 2026), with ASK_EXPLAIN on
+    if answershape.enabled():
+        card = shapedcards.shaped(card, shapedcards.holders_parts(name, sym, own, lines, question), question)
+    return passes_guard(card)
 
 
 async def versus_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
@@ -1687,7 +1803,7 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
     figures (India's economy, FII and DII flows, the company's report), then a company's KPI from FinLit's KPI registry (task #868), then the Learn docs. A Glossary or document card is kept for its tier; live figures never."""
     if not enabled() or not question or len(question) > 300:
         return None
-    key = KEY.format(v=VERSION, tier=tier_of(levels), h=qhash(question))
+    key = KEY.format(v=version(), tier=tier_of(levels), h=qhash(question))
     card: Optional[Dict[str, Any]] = None
     try:
         # M6-10 (B3, 24 Dec 2026): a group's revenue growth in the latest quarter is the live ranking (groupresults); a kept document card (the
@@ -1724,6 +1840,13 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
             card = None
     if card is None:                          # B3 (23 Dec 2026, CMD-10): gold or silver against the Nifty, over the span FinLit holds both
         card = await versus_card(gw, question)
+    if card is None:                          # B7 (25 Dec 2026, A2): a broad company ask, explained from FinLit's figures (ask/companyexplain.py; switch on)
+        try:                                  # B3's review: a fault inside the explainer never sinks the chain (A1, each card in its own try)
+            from .companyexplain import company_card
+            card = passes_guard(await company_card(gw, store, question, page_symbol))
+        except Exception as e:
+            log.warning("ask cards: the company explainer was not read (%s)", type(e).__name__)
+            card = None
     if card is None:                          # B3 (22 Dec 2026): a company's latest quarterly results, figures and the filing's checked words
         card = await results_card(gw, store, question, page_symbol)
     if card is None:                          # B3 (22 Dec 2026): debt, one measure against peers, P/E against its own past (ask/valuecards.py)
@@ -1831,7 +1954,7 @@ async def precompute(store: Any, n: int = TOP, max_minutes: float = 20.0) -> Dic
                     card = None
                 if card is None:
                     continue
-                await store.redis.set(KEY.format(v=VERSION, tier=tier, h=qhash(q)), json.dumps(card), ex=NIGHT_SECONDS)
+                await store.redis.set(KEY.format(v=version(), tier=tier, h=qhash(q)), json.dumps(card), ex=NIGHT_SECONDS)
                 made[tier] += 1
                 if tier == "paid":
                     kinds[card["kind"]] = kinds.get(card["kind"], 0) + 1

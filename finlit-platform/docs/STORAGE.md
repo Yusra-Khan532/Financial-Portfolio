@@ -44,7 +44,7 @@ Every change to what the server keeps is written here: what changed, what was re
 |---|---|---|---|
 | `seo_facts.facts_hash` and `seo_facts.changed_at` (migration 247): a digest of the company's figures that do not move with the price, and when it last changed (`finlit/seofacts.py`) | two new columns, no default (added without rewriting the table); 65 bytes for the digest and 8 for the date a row, so under 1 MB for every company; the digest is filled as each record is next kept; the date stays empty until a later build brings different figures | the database (`seo_facts`); no member data | drop the two columns and revert the PR: nothing else reads them |
 | `indexnow_sent` (migration 247): each public address told to IndexNow and when (`finlit/indexnow.py`) | new table; measured 1.3 MB on the test database for the live sitemap's 11,027 addresses (13 Dec 2026), and it grows only with the sitemap | the database (`indexnow_sent`); addresses only, no member data | drop the table and revert the PR: the next run would send every address once more |
-| Redis `seo:company-days:v1` (each company page's sitemap day, about 5,850 short entries), `seo:sitemap:v4:last` (the last good sitemap index with its parts, about 1.7 MB, beside the hour's copy of the same size) and the short lock `seo:sitemap:v4:building`; `seo:sitemap:v3:last`, the flat one from before part 3, goes by itself within 7 days (task #664, `finlit/sitemapdays.py`, `web.py`) | new keys, replaced in place, never more than one of each | Redis; public addresses and dates only; kept 30 and 7 days | delete the keys: the days come back with the next `indexnow` run, the copy with the next sitemap built |
+| Redis `seo:company-days:v1` (each company page's sitemap day, about 5,850 short entries), `seo:sitemap:v6:last` (the last good sitemap index with its parts, about 1.7 MB, beside the hour's copy of the same size) and the short lock `seo:sitemap:v4:building`; `seo:sitemap:v3:last`, the flat one from before part 3, goes by itself within 7 days (task #664, `finlit/sitemapdays.py`, `web.py`) | new keys, replaced in place, never more than one of each | Redis; public addresses and dates only; kept 30 and 7 days | delete the keys: the days come back with the next `indexnow` run, the copy with the next sitemap built |
 
 **13 Dec 2026, task #678 part 3** (new Redis keys, nothing removed or moved; written from the first deploy of this change):
 
@@ -437,6 +437,28 @@ growing after 30 days). Above 50 MB a month at about 130 answers a day, so it st
 
 Off the server (11 Dec 2026): once `BACKUP_REMOTE` is set in `.env.aws`, `auto-deploy.sh` copies each dump to the other server within the hour, checks its SHA-256 there, and only then removes it here, always keeping the newest 2 here (`BACKUP_LOCAL_KEEP`). The other server keeps 14 days (the newest day up to 3 dumps, every earlier day its newest), about 14 GB. `deploy.sh offsite status` shows both sides; `deploy.sh offsite fetch FILE` brings one back for `deploy.sh restore`. Checked by `deploy/aws/test-backup-offsite.sh` (CI).
 
+**In another region, and is it good? (22 Dec 2026, task #667; both off until the owner's settings are on the server, nothing removed or moved.)** `deploy/aws/backup-region.sh` sends one dump a night to an S3 bucket in another region or with another provider (`BACKUP_S3_ENDPOINT`), and `deploy/aws/restore-test.sh` loads the newest dump into a scratch database once a month (`deploy/aws/README.md`, the two sections of those names).
+
+| What | Where | Undo |
+|---|---|---|
+| `restore-tests.jsonl` (the newest 24 results) and `region-copy.json` (the last upload), a few KB | the `backups` volume, beside the dumps; Console > Storage reads them | remove the setting; the files can stay |
+| `region-sent` (one line per dump sent, with its SHA-256), `last_region_copy`, `restore_test_ok` and the like | `/opt/finlit/state` | as above |
+| The dumps in the other place | the owner's bucket; only its own lifecycle rule removes them | the owner's decision |
+| `region-upload.tmp.gpg`, only with `BACKUP_S3_PUBKEY`: the encrypted dump while it is sent, as large as the dump; `region-gpg/`, gpg's own small files, no private key | `/opt/finlit/state`; the first is removed after each upload | remove the setting |
+| The scratch database | a throwaway volume, only while the test runs | goes with the container |
+
+Measured before it was built, on a test database made with the site's own migrations and filled to about the live size (not on the server, 22 Dec 2026):
+
+| | Small dump | Live-size dump |
+|---|---|---|
+| Database, dump file | not kept, 184 MB | 5,184 MB, 2,627 MB |
+| Tables, rows loaded and counted | 9.4 million rows | 798 tables, 8,423,614 rows |
+| Time at half a processor | 193 to 240 s | 780 to 847 s |
+| Most disk used | 223 MB | 5,384 MB (its largest table was 3,817 MB there and 5,066 MB when restored) |
+| Most memory used | 67 MB | 69 MB |
+
+So the disk it needs is about 1.5 times the largest table, which is what it checks for. The upload was measured with a 1 GB stream: 18 MB of memory, 1.1 s of processor time. **Not measured:** either of them on the live server.
+
 Where that server is (measured 13 Dec 2026, task #700): the FinData server, like the live server, is an EC2 server in Sydney (ap-southeast-2). Both addresses (54.66.237.222 and the live 54.253.190.17) are in AWS's published EC2 ranges for ap-southeast-2 (https://ip-ranges.amazonaws.com/ip-ranges.json). The privacy notice (/legal/privacy, "Where it is stored") says so, and `backend/tests/test_privacy_hosting_700.py` keeps the two in step.
 
 **20 Dec 2026, Redis's leftover processes** (a container setting, no data removed or moved; measured with the owner's read-only commands at 09:11 to 09:30 IST: 83 zombie processes, all children of `redis-server`, PID 1442, up 25 days):
@@ -499,7 +521,7 @@ days is only left out of counts, sums, medians and screens, and comes back the n
 
 1. **Compress the price history.** `price_daily` is a TimescaleDB table with no compression. TimescaleDB compression usually makes past days 80–90% smaller and they read the same. It is not switched on yet because the price writer (`store._upsert_prices`) rewrites a company's whole six-year series on every report save, since splits and bonuses change past prices. With old days compressed, every save would unpack and repack them and slow the nightly jobs. First the writer must update only the recent days, rewriting old days only when the series changed (a split or bonus). Then a compression policy for days older than 30 days can be added.
 2. **Store each daily price once.** The same daily prices are in `price_daily`, in `daily_candles` (Dhan, since 22 Nov 2026), and in each company's stored price section (`snapshots`, section `price`). Once `daily_candles` covers every company, keep one table and let the price section point at it.
-3. **Copy backups off the server**: built on 11 Dec 2026 (`deploy/aws/backup-offsite.sh`, to another server over SSH; README "Backups on another server"). Once `BACKUP_REMOTE` is set, each dump is copied and checked there within the hour and the live server keeps only the newest 2 (7 GB of dumps on 11 Dec 2026 becomes about 1.8 GB). An S3 copy in another region (launch readiness item 2) is still open.
+3. **Copy backups off the server**: built on 11 Dec 2026 (`deploy/aws/backup-offsite.sh`, to another server over SSH; README "Backups on another server"). Once `BACKUP_REMOTE` is set, each dump is copied and checked there within the hour and the live server keeps only the newest 2 (7 GB of dumps on 11 Dec 2026 becomes about 1.8 GB). The S3 copy in another region (launch readiness item 2) is built (`deploy/aws/backup-region.sh`, task #667) and waits for the owner's bucket and key.
 4. **Give back the space of dead rows** in the tables rewritten every day (the "Dead rows" column) with `pg_repack`, outside market hours.
 5. **Clean up run logs** older than 180 days in tables with no clean-up rule (`ingest_runs`, `macro_run_log`, `macro_audit_log`, `digest_log`, `disclosure_runs`).
 
