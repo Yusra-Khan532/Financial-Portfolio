@@ -249,3 +249,25 @@ def test_year_ends_must_be_n_years_apart_not_only_the_same_month():
     got = D.compare(ROWS + [relabelled], 3)
     assert "Relabelled Ltd (year end 31 Mar 2024 to 31 Mar 2026 is not 3 years)" in got["changed_end"]
     assert not any(m["name"] == "Relabelled Ltd" for m in got["moved"])
+
+
+# The whole-phrase probe (26 Dec 2026): two indices, another measure (net debt, debt to equity, working capital, costs), the member's own and
+# another country are not this card; nor is a question about one company ("Did Reliance cut debt the most?").
+@pytest.mark.parametrize("q", ["Which Nifty 50 and Nifty Next 50 companies cut debt the most?", "Which Nifty 50 companies cut net debt the most?",
+                               "Which Nifty 50 companies cut working capital debt the most?", "Which Nifty 50 companies cut their debt to equity the most?",
+                               "Which Nifty 50 companies cut costs the most in 3 years?", "Which of my stocks cut debt the most in the last 3 years?",
+                               "Which S&P 500 companies cut debt the most?", "Which Nifty 50 companies' credit ratings rose the most?"])
+def test_the_probes_near_misses_are_declined(q):
+    assert D.asks_debt_change(q) is None
+
+
+async def test_one_company_named_is_not_this_card():
+    import json
+    from finlit.ask import companies as C
+    from test_ask import FakeGateway
+    C._cache.update(at=0.0, names=[], symbols=set())
+    gw = FakeGateway({"/api/stocks/search-index": {"rows": [["RELIANCE", "Reliance Industries Ltd"]]}})
+    q = "Did Reliance Industries cut debt the most among Nifty 50 companies in the last 3 years?"
+    assert D.asks_debt_change(q) is not None
+    assert await D.debt_card(Conn([dict(r, bs=json.dumps(r["bs"])) for r in ROWS]), q, gw) is None
+    C._cache.update(at=0.0, names=[], symbols=set())

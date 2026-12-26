@@ -1835,7 +1835,7 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
             from .debtcard import asks_debt_change, debt_card
             if asks_debt_change(question):
                 async with store.pool.acquire() as conn:
-                    card = passes_guard(await debt_card(conn, question))
+                    card = passes_guard(await debt_card(conn, question, gw))
         except Exception as e:
             log.warning("ask cards: the debt comparison card was not read (%s)", type(e).__name__)
             card = None

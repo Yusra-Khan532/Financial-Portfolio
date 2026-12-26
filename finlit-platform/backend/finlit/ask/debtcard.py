@@ -30,6 +30,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from ..report_format import day_text
 from . import answershape as A
+from . import phrase as F
 
 log = logging.getLogger("finlit.ask.debtcard")
 
@@ -80,9 +81,13 @@ def asks_debt_change(question: str) -> Optional[Tuple[str, str, int, str]]:
     if not fell and not rose:
         return None
     way = "fell" if fell and (not rose or fell.start() <= rose.start()) else "rose"
-    code = next((c for rx, c in _index_names() if rx.search(q)), None)
-    if not code:
-        return None
+    if F.mine(q) or F.abroad(q) or F.fund(q) or set(F.measures(q)) - {"debt"}:
+        return None                          # the member's own, another country, a fund, or another measure: net debt, debt to equity, working capital
+    codes = list(dict.fromkeys(c for rx, c in _index_names() for m in [rx.search(q)] if m and not any(
+        m.start() >= o.start() and m.end() <= o.end() and len(o.group(0)) > len(m.group(0)) for rx2, _c in _index_names() for o in [rx2.search(q)] if o)))
+    if len(codes) != 1:
+        return None                          # no index, or two ("Nifty 50 and Nifty Next 50"): never one of them silently
+    code = codes[0]
     m = SPAN.search(q)
     years = DEFAULT_YEARS
     if m:
@@ -287,11 +292,16 @@ async def read(conn: Any, code: str) -> List[Dict[str, Any]]:
     return out
 
 
-async def debt_card(conn: Any, question: str) -> Optional[Dict[str, Any]]:
-    """The card, or None (another ask, or no member list held for the index)."""
+async def debt_card(conn: Any, question: str, gw: Any = None) -> Optional[Dict[str, Any]]:
+    """The card, or None (another ask; one company named: "Did Reliance cut debt the most?" is not this card's; no member list held)."""
     ask = asks_debt_change(question)
     if not ask:
         return None
+    if gw is not None:
+        from . import companies as C
+        names, symbols = await C.load(gw)
+        if C.find(question, names, symbols, limit=1):
+            return None
     code, label, years, way = ask
     try:
         rows = await read(conn, code)
