@@ -20,7 +20,7 @@ const DOCS: Record<string, { title: string; updated?: string; body: Section[] }>
     ["Liability", "To the extent the law allows, FinLit is not liable for losses arising from decisions made using the site."],
     ["Contact", `Questions: ${COMPANY.email}.`],
   ] },
-  privacy: { title: "Privacy notice", updated: "December 2026", body: [
+  privacy: { title: "Privacy notice", updated: "27 December 2026", body: [
     ["What we collect", "Details you give us (name, email, mobile, messages) when you contact us, enquire about a service or create an account, and basic usage data needed to run and secure the site."],
     ["Why", "To reply to you, deliver services, keep the site secure and improve it. We ask for your consent where the law requires it, and you can withdraw it at any time."],
     ["Counting visits", "We count how often each page is opened, on our own server and without cookies or anything that identifies you: the page address, the name of the site you came from (for example Google), and whether your screen is phone- or desktop-sized. Your internet address is used only for about a minute, to stop one script inflating the counts, and is not kept. Pages opened by administrators or by automated tools are not counted."],
