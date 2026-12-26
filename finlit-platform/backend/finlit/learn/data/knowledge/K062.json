@@ -2340,7 +2340,8 @@
    "effective": "2026-07-17",
    "source": "s22",
    "other_dates": "31 October 2026, 31 January 2027 and 30 April 2027 are implementation deadlines the circular sets; the circular is in force from its date",
-   "applies_to": "mutual fund units held in demat form, and depositories"
+   "applies_to": "mutual fund units held in demat form, and depositories",
+   "effective_basis": "issue"
   }
  ],
  "announced_changes": [
