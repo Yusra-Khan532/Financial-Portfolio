@@ -6,6 +6,8 @@ OWN-AI's #2697 in ladder.unheld.)
 Every figure below is synthetic."""
 import json
 
+import re
+
 import pytest
 
 from finlit.ask import ladder  # noqa: F401
@@ -240,7 +242,8 @@ def test_a_verdict_word_appears_only_where_it_is_certain(question, word, phrase)
     first = got[0]["text"]
     assert phrase in first, first
     if word is None:
-        assert first.startswith("FinLit hasn't checked that claim: ") and ". What it holds: " in first, first
+        assert first.startswith("FinLit hasn't checked that claim: ") and (". What it holds: " in first or "; it holds none" in first), first
+        assert ". What it holds: Vega Motors Ltd's net profit" not in first or re.search(r"\bprofit|\bearning|^it\b|\bit\b", question, re.I), first
         assert not first.startswith(V)
     else:
         assert first.startswith(word), first
@@ -258,3 +261,96 @@ def test_todays_share_price_claim_needs_todays_session():
     assert got[0]["text"].startswith(f"Yes: Vega Motors Ltd's share price rose 1.80% today, {today}.")
     assert X.subject_phrase("Is it true that Vega's operating profit doubled", "Vega Motors Ltd", "VEGA") == "operating profit"
     assert X.subject_phrase("record orders at Vega", "Vega Motors Ltd", "VEGA") == "orders"
+
+
+# ------------------------------------------------------------------ the words after the claim word (the coordinator, 26 Dec 2026)
+# The subject is right in every row; the tail varies. A verdict word only where every word after the claim word is read: a period FinLit
+# resolves, an amount within the bands, a per cent, a confirmation or "why". A comparison, "every year", a calendar year, a half year or a
+# word off the lists: no verdict, saying which part.
+TAIL = [  # (question, expected first words or None for no verdict, a phrase the first line must hold)
+    ("Vega's profit rose to 900 crore, right?", "No:", "it ended at ₹560 Cr, not the ₹900 Cr said"),
+    ("Vega's profit rose by 600 crore", "No:", "the change was ₹60 Cr, not the ₹600 Cr said"),
+    ("Vega's profit rose to ₹560 crore", "Yes", "it ended at ₹560 Cr."),
+    ("Vega's profit rose by ₹60 crore, right?", "Yes", "the change was ₹60 Cr."),
+    ("Vega's profit rose 12% to ₹600 crore", "Nearly", "not the ₹600 Cr said"),
+    ("Vega's profit rose to 900", None, "the amount \"to 900\" has no unit"),
+    ("Vega's operating profit doubled in the March quarter", None, "no operating profit for the quarter ending March 2025"),
+    ("Vega's operating profit doubled in the September quarter", "Yes", "from ₹200 Cr in the Sep 2025 quarter to ₹420 Cr in the Sep 2026 quarter"),
+    ("Vega's revenue fell in the June quarter", None, "no revenue for the quarter ending June 2025"),
+    ("Vega's profit rose in Q2 FY27", "Yes", "from ₹500 Cr in the Sep 2025 quarter to ₹560 Cr in the Sep 2026 quarter"),
+    ("Vega's profit rose in Q1 FY27", None, "quarter ending June 2025, a year before the June 2026 quarter"),
+    ("Vega's profit rose in the quarter ended September 2026", "Yes", "to ₹560 Cr in the Sep 2026 quarter"),
+    ("Vega's profit fell last year", "No:", "FinLit took FY26, the latest financial year it holds"),
+    ("Vega's profit rose in FY2025-26", "Yes", "from ₹520 Cr in FY25 to ₹620 Cr in FY26"),
+    ("Vega's profit doubled since FY23", "Yes", "from ₹300 Cr in FY23 to ₹620 Cr in FY26"),
+    ("Vega's profit doubled since the Sep 2025 quarter", "No:", "from ₹500 Cr in the Sep 2025 quarter to ₹560 Cr in the Sep 2026 quarter"),
+    ("Vega's profit doubled since 2020", None, "\"since 2020\" names a calendar year"),
+    ("Vega's profit doubled in 2024", None, "2024 is a calendar year"),
+    ("Vega's revenue fell in the last six months", None, "not for \"six months\""),
+    ("Vega's profit rose this week", None, "not by week"),
+    ("Vega's profit rose 12% today", None, "not for a day"),
+    ("Vega's profit rose less than its peers", None, "it compares profit with something else"),
+    ("Vega's profit grew faster than revenue", None, "it compares profit with something else"),
+    ("Vega's revenue rose more than its profit", None, "it compares revenue with something else"),
+    ("Vega's sales rose 10% every year", None, "a change in every year"),
+    ("Vega's profit rose, said my broker", None, "didn't check the words \"said my broker\""),
+    ("Vega's operating margin rose", "Yes", "rose 4.55 percentage points"),
+    ("Vega's operating margin fell last year", "No:", "rose 2.76 percentage points, from 7.7% in FY25 to 10.5% in FY26"),
+    ("Vega's operating margin rose to 9.5%", "Yes", "it ended at 9.5%"),
+    ("Vega's profit fell 5 points", None, "points apply to a measure in per cent"),
+    ("Vega's profit more than doubled", "No:", "1.12 times; that is not more than double"),
+    ("Vega's operating profit more than doubled", "Yes", "about 2.10 times"),
+    ("Vega's operating profit almost doubled", "Yes", "about 2.10 times"),
+    ("Vega's profit nearly doubled", "No:", "that is not nearly double"),
+    ("Vega's profit rose by more than 10%", "Yes", "net profit rose 12.0%"),
+    ("Vega's profit rose by more than 15%", "No:", "not more than 15%"),
+    ("Vega's profit less than doubled", None, "\"less than\" is a claim this answer doesn't check"),
+    ("Vega's profit did not fall, right?", "It did not fall", "net profit rose 12.0%"),
+    ("Vega's profit did not rise", "It did rise", "net profit rose 12.0%"),
+    ("Vega's operating profit didn't double, did it?", "It did double", "operating profit rose 110.0%"),
+    ("Vega ka profit double ho gaya kya?", "No:", "it did not double"),
+    ("Vega ka operating profit double ho gaya kya?", "Yes", "about 2.10 times"),
+    ("Vega's profit rose year on year", "Yes", "in the Sep 2025 quarter to ₹560 Cr in the Sep 2026 quarter"),
+    ("Vega's profit rose 12% sequentially", "No:", "fell 6.7% from ₹600 Cr in the Jun 2026 quarter"),
+    ("Vega's revenue rose compared to last year", "Yes", "from ₹15,500 Cr in FY25 to ₹17,000 Cr in FY26"),
+    ("Vega's EPS rose to ₹5.60", "Yes", "it ended at ₹5.60"),
+    ("Vega's revenue halved, what happened?", "No:", "it did not halve"),
+]
+METRICS = [{"label": "Promoter Holding", "value": 54.8, "unit": "%", "period": "Sep 2026"}]
+
+
+@pytest.mark.parametrize("question,word,phrase", TAIL)
+def test_every_word_after_the_claim_word_is_read_or_the_claim_is_not_judged(question, word, phrase):
+    first = X.claim_items("Vega Motors Ltd", COORD, False, question, METRICS, "VEGA", COORD_BLOCK, NOT_TODAY)[0]["text"]
+    assert phrase in first, first
+    if word is None:
+        assert first.startswith("FinLit hasn't checked that claim: ") and not first.startswith(V), first
+    else:
+        assert first.startswith(word), first
+    assert "rose 90.9%" not in first and not re.search(r"margin (?:rose|fell) [\d.]+% from", first), first     # a % measure moves in points
+
+
+def test_the_tail_table_is_at_least_thirty_with_both_kinds():
+    assert len(TAIL) >= 30 and sum(1 for _, w, _ in TAIL if w is None) >= 12 and sum(1 for _, w, _ in TAIL if w) >= 12
+
+
+def test_a_negated_claim_never_opens_with_yes_or_no():
+    for q in ("Vega's profit did not fall, right?", "Vega's profit hasn't risen", "Vega's revenue did not drop", "Vega's profit has not doubled"):
+        first = X.claim_items("Vega Motors Ltd", COORD, False, q, [], "VEGA", COORD_BLOCK, NOT_TODAY)[0]["text"]
+        assert first.startswith(("It did", "It nearly")) and not first.startswith(V), (q, first)
+
+
+def test_what_it_holds_is_the_subjects_own_figure_or_left_out():
+    cases = {"Vega's promoter holding fell?": "promoter holding is 54.80% (Sep 2026)", "Vega's customers doubled?": "it holds none for customers",
+             "Vega's market share dropped?": "it holds none for market share", "Vega's dividend doubled?": "it holds none for dividend"}
+    for q, want in cases.items():
+        first = X.claim_items("Vega Motors Ltd", COORD, False, q, METRICS, "VEGA", COORD_BLOCK, NOT_TODAY)[0]["text"]
+        assert want in first and "net profit" not in first and "share price" not in first, (q, first)
+
+
+def test_the_tail_reader_stays_linear_on_long_inputs():
+    import time
+    t0 = time.time()
+    X.claim_tail("in the " * 20000 + "quarter")
+    X.claim_items("Vega Motors Ltd", COORD, False, "Vega's profit rose " + "by " * 20000, [], "VEGA", COORD_BLOCK, NOT_TODAY)
+    assert time.time() - t0 < 5
