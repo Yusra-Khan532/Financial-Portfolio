@@ -2,7 +2,9 @@
 on the ten points the owner's browser assistant scores FinLit AI and Iris on, worked out by code only, so the 623-question bank can be measured
 on the same scale before and after ASK_EXPLAIN, and the M9/M10 questions with it.
 
-  D1 DIRECT          the opening line answers the question (a short lead, about what was asked, with its figure for a figure question)
+  D1 DIRECT          the opening line answers the question (a short lead, about what was asked, with its figure for a figure question); at
+                     most 2 when the question states a multiple, a per cent or a direction ("profit doubled") that the reply's own cited
+                     figure contradicts (+12%) and the first sentence does not say so (WRITER's check, 26 Dec 2026)
   D2 EXPLAINS        it says what the figures mean ("What it means", or plain explaining words), and never forecasts
   D3 CONTEXT         trend, peers or the industry: sourced context points (or explicit comparison words); a reason line when none is held
   D4 CORRECT         the figures agree with each other and with what was read: no parts that fail to add up, no "unchanged" over two different
@@ -22,7 +24,7 @@ tested (tests/test_explains_grade.py). Report-only: nothing serves, keeps or sco
 from __future__ import annotations
 
 import re
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from . import answershape as A
 
@@ -58,7 +60,184 @@ def _clip(n: float) -> int:
     return max(1, min(5, int(round(n))))
 
 
-def d1_direct(p: A.Parts, question: str, m: Dict[str, Any]) -> tuple:
+# A claim the question makes about a change: a multiple, a per cent with its direction, or a direction alone (WRITER, 26 Dec 2026: a reply whose
+# first line repeated "profit doubled" while its own cited figure was +12% got full marks).
+_MULTIPLE = {"doubled": 100.0, "doubles": 100.0, "tripled": 200.0, "trebled": 200.0, "triples": 200.0, "quadrupled": 300.0, "halved": -50.0,
+             "halves": -50.0}
+_UPW = r"(?:rose|risen|rises|rise|grew|grown|grows|grow|jumped|jumps|jump|surged|soared|increased|increases|increase|went up|gone up|climbed|up)"
+_DOWNW = (r"(?:fell|fallen|falls|fall|dropped|drops|drop|declined|declines|decline|decreased|decreases|plunged|slumped|crashed|went down|gone down|"
+          r"shrank|down)")
+# a number of times only after a change verb ("grew 3x", "rose five-fold"), never "3x bigger than" or "a 2x leveraged ETF"
+_Q_MULT = re.compile(r"\b(" + "|".join(_MULTIPLE) + r")\b|\b(?:grew|grown|rose|risen|jumped|increased|multiplied|went up|gone up)\s+(?:by\s+)?"
+                     r"(?:about\s+|nearly\s+|over\s+)?([2-9])\s?(?:x|×|times|-?fold)(?!\w)", re.I)
+_Q_PCT = re.compile(r"\b(" + _UPW + "|" + _DOWNW + r")\s+(?:by\s+)?(?:about\s+|nearly\s+|over\s+|almost\s+)?(\d{1,4}(?:\.\d+)?)\s?%|"
+                    r"\b(\d{1,4}(?:\.\d+)?)\s?%\s+(rise|growth|jump|increase|gain|fall|drop|decline|decrease|plunge|crash)\b", re.I)
+# a direction alone only for one event ("why did / has / is ..."), never a general "why do bond prices fall when yields rise?"
+_Q_DIR = re.compile(r"\b(?:why|how come)\s+(?:did|has|have|had|was|were|is|are)\b[^?.]{0,60}?\b(" + _UPW + "|" + _DOWNW + r"|surge)\b", re.I)
+# a direction asked to be confirmed ("Vega's order book grew, right?", "is it true that sales fell?") is a claim too
+_Q_YESASK = re.compile(r"(?:,|\s)\s*(?:right|true|correct|isn't it|is that so|is that right|is that true)\s*\?|\bis it true that\b|\bam i right\b", re.I)
+_Q_DIRWORD = re.compile(r"\b(" + _UPW + "|" + _DOWNW + r"|surged|improved|worsened)\b", re.I)
+# The reply's change figures: "+12%", "up 12%", "rose 12.4%", "fell 3%", "−3.1%" (only on lines that name a source)
+_R_SIGNED = re.compile(r"(?<![\w.])([+−-])\s?(\d{1,4}(?:\.\d+)?)\s?%")
+_R_LEVELS = re.compile(r"\bfrom\s+(?:₹\s?)?(\d[\d,]*(?:\.\d+)?)\s?(?:%|cr\b|crore\b|lakh\b|x\b)?\s*(?:\([^)]{0,20}\)\s*)?to\s+(?:₹\s?)?"
+                       r"(\d[\d,]*(?:\.\d+)?)", re.I)
+_R_WORDED = re.compile(r"\b(" + _UPW + "|" + _DOWNW + r"|higher|lower)\s+(?:by\s+)?(\d{1,4}(?:\.\d+)?)\s?%", re.I)
+# The measure a claim or a figure is about (the coordinator, 26 Dec 2026, from #2699: match the measure). Longer names first.
+_MEASURES = (
+    ("bad loans", r"gross npa|net npa|gnpa|nnpa|npas?|bad loans|asset quality|slippages?"),
+    ("order book", r"order book|order inflows?|orders"),
+    ("volumes", r"sales volumes?|volumes?|units sold|units|dispatch(?:es)?|deliveries"),
+    ("gross margin", r"gross margins?"),
+    ("operating margin", r"(?:ebitda|operating|ebit) margins?"),
+    ("net margin", r"(?:net|net profit|pat) margins?"),
+    ("margin", r"(?:profit )?margins?"),
+    ("EBITDA", r"ebitda|operating profit"),
+    ("EPS", r"eps|earnings per share"),
+    ("dividend", r"dividends?|payouts?"),
+    ("profit", r"net profit|profits?|pat|earnings|bottom line|net income"),
+    ("revenue", r"revenues?|sales|top line|turnover|income from operations"),
+    ("debt to equity", r"debt[- ]to[- ]equity|debt/equity|d/e|gearing|leverage ratio"),
+    ("net debt", r"net debt|net borrowings"),
+    ("borrowings", r"total debt|gross debt|borrowings?"),
+    ("debt", r"debt|loans"),
+    ("deposits", r"deposits?|casa"),
+    ("share price", r"share price|stock price|shares|stocks?|market cap(?:italisation|italization)?"),
+)
+_MEASURE_RX = [(name, re.compile(r"\b(?:" + rx + r")\b", re.I)) for name, rx in _MEASURES]
+_OPENS_NO = re.compile(r"^\W*(?:no\b|not quite\b|not exactly\b|not really\b|partly\b|nearly\b|almost\b|not\b)", re.I)
+_YES = re.compile(r"^\W*(?:yes\b|that'?s right\b|correct\b|right\b)", re.I)
+# A plain name stands for any measure of its kind ("margin" for gross, operating and net margin; "debt" for borrowings, net debt and debt to
+# equity); two named kinds never stand for each other (the coordinator's probe of #2705: "gross margin fell" answered on operating margin).
+_KIND = {"gross margin": "margin", "operating margin": "margin", "net margin": "margin", "margin": "margin",
+         "debt to equity": "debt", "net debt": "debt", "borrowings": "debt", "debt": "debt"}
+_PLAIN = {"margin", "debt"}
+
+
+def same_measure(a: Optional[str], b: Optional[str]) -> bool:
+    """True when two measures are the same, or one is the plain name of the other's kind. Pure: tested."""
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    return _KIND.get(a) is not None and _KIND.get(a) == _KIND.get(b) and (a in _PLAIN or b in _PLAIN)
+
+
+_NOT_HELD = re.compile(r"\b(?:holds? no|does not hold|doesn't hold|is not held|are not held|not held|has no figure|no figure)\b", re.I)
+
+
+def _up(word: str) -> bool:
+    return bool(re.fullmatch(_UPW + r"|growth|gain|surge|higher", (word or "").lower()))
+
+
+def measure_of(text: str) -> Optional[str]:
+    """The measure named last in a stretch of text (the one nearest the figure or claim that follows), the longest name on a tie ("sales
+    volume" is volumes, "operating profit" EBITDA), or None. Pure: tested."""
+    best: Optional[Tuple[int, int, str]] = None
+    for name, rx in _MEASURE_RX:
+        for m in rx.finditer(text or ""):
+            key = (m.end(), len(m.group(0)), name)
+            if best is None or key[:2] > best[:2]:
+                best = key
+    return best[2] if best else None
+
+
+def question_claim(question: str) -> Optional[Dict[str, Any]]:
+    """{"kind": multiple|pct|direction, "pct": the change claimed or None, "up": bool, "text": the words, "verb": the claim's verb, "measure":
+    the measure it is about, or None} for a question that states a change, or None. Pure: tested."""
+    q = question or ""
+    m = _Q_MULT.search(q)
+    if m:
+        pct = _MULTIPLE[m.group(1).lower()] if m.group(1) else (float(m.group(2)) - 1) * 100
+        out = {"kind": "multiple", "pct": pct, "up": pct > 0, "text": m.group(0), "verb": m.group(1) or m.group(0).split()[0]}
+    else:
+        m = _Q_PCT.search(q)
+        if m:
+            word, num = (m.group(1), m.group(2)) if m.group(1) else (m.group(4), m.group(3))
+            up = _up(word)
+            out = {"kind": "pct", "pct": float(num) if up else -float(num), "up": up, "text": m.group(0), "verb": word}
+        else:
+            m = _Q_DIR.search(q) or (_Q_YESASK.search(q) and _Q_DIRWORD.search(q))
+            if not m:
+                return None
+            out = {"kind": "direction", "pct": None, "up": _up(m.group(1)), "text": m.group(0), "verb": m.group(1)}
+    out["measure"] = measure_of(q[:m.end()]) or measure_of(q)
+    return out
+
+
+def changes(text: str) -> List[Tuple[int, float, Optional[str]]]:
+    """Every change in per cent the text states, in order: (position, signed value, the measure named before it in its own clause). Pure:
+    tested."""
+    out = []
+    hits = [(m.start(), float(m.group(2)) * (-1 if m.group(1) in "−-" else 1)) for m in _R_SIGNED.finditer(text or "")]
+    hits += [(m.start(), float(m.group(2)) * (1 if _up(m.group(1)) else -1)) for m in _R_WORDED.finditer(text or "")]
+    for m in _R_LEVELS.finditer(text or ""):
+        a, b = float(m.group(1).replace(",", "")), float(m.group(2).replace(",", ""))
+        if a > 0:
+            hits.append((m.start(), round((b - a) / a * 100, 2)))
+    for at, v in sorted(hits):
+        clause = re.split(r"[;:]|(?<=[.!?])\s|\bon\b|\bwhile\b|\bbut\b|\band\b", (text or "")[max(0, at - 90):at])[-1]
+        out.append((at, v, measure_of(clause)))
+    return out
+
+
+def reply_change(text: str, measure: Optional[str] = None) -> Optional[float]:
+    """The first change in per cent the reply states on a line naming its source, of the given measure (any measure when None), or None.
+    Pure: tested."""
+    for line in (text or "").splitlines():
+        if not A._SOURCE.search(line):
+            continue
+        for _at, v, ms in changes(line):
+            if measure is None or same_measure(ms, measure):
+                return v
+    return None
+
+
+def _first_sentence(lead: str) -> str:
+    return re.split(r"(?<=[.!?])\s", (lead or "").strip(), maxsplit=1)[0]
+
+
+def _corrects(first: str, claim: Dict[str, Any]) -> bool:
+    """The first sentence corrects the claim itself: it opens with No / Not quite / Partly / Nearly, negates the claim's own verb ("did not
+    double"), or states the held figure of the claim's own measure. Pure: tested."""
+    if _OPENS_NO.search(first):
+        return True
+    stem = re.sub(r"(?:ed|d|s)$", "", claim["verb"].lower()) if claim.get("verb") else ""
+    if stem and re.search(r"\b(?:not|never|no longer)\W+(?:\w+\W+){0,2}" + re.escape(stem[:5]) + r"\w*|n't\W+(?:\w+\W+){0,2}" + re.escape(stem[:5]),
+                          first, re.I):
+        return True
+    return bool(claim.get("measure")) and any(same_measure(ms, claim["measure"]) for _a, _v, ms in changes(first))
+
+
+def contradicted(question: str, text: str, lead: str) -> Optional[str]:
+    """Why D1 is capped, or None. Two cases: the first sentence answers yes or no on a figure of another measure than the one the question
+    claims about; or the reply's own cited change of the claim's measure contradicts the claim and the first sentence does not correct it.
+    Stricter only: no claim, no measure named, no change of that measure, an honest "not held", or a real correction leaves D1 as it was.
+    Pure: tested."""
+    claim = question_claim(question)
+    if not claim or not claim.get("measure"):
+        return None
+    want = claim["measure"]
+    first = _first_sentence(lead)
+    own_first = [v for _a, v, ms in changes(first) if same_measure(ms, want)]
+    other_first = [ms for _a, _v, ms in changes(first) if ms and not same_measure(ms, want)]
+    answers = bool(_OPENS_NO.search(first) or _YES.search(first) or re.search(r"\b(?:not|never|n't)\b", first, re.I))
+    if answers and other_first and not own_first and not _NOT_HELD.search(first):
+        return (f"the question is about {want} (\"{claim['text'].strip()}\") but the first sentence answers on {other_first[0]}")
+    got = reply_change(text, want)
+    if got is None:
+        return None
+    if claim["kind"] == "direction":
+        wrong = got != 0 and (got > 0) != claim["up"]
+    else:
+        c = claim["pct"]
+        wrong = (got > 0) != (c > 0) or abs(got - c) > max(10.0, abs(c) * 0.5)
+    if not wrong or _corrects(first, claim):
+        return None
+    return (f"the question says {want} \"{claim['text'].strip()}\" but the reply's own {want} figure is {got:+g}%, and the first sentence does "
+            "not say so")
+
+
+def d1_direct(p: A.Parts, question: str, m: Dict[str, Any], text: str = "") -> tuple:
     lead = p.lead
     if not lead:
         return 1, "no opening line"
@@ -71,6 +250,9 @@ def d1_direct(p: A.Parts, question: str, m: Dict[str, Any]) -> tuple:
     has_fig = bool(A._FIG.search(lead))
     score = 5 - (words > 45) - (not about) * 2 - (fig_q and not has_fig)
     why = [x for x, bad in (("long lead", words > 45), ("lead not about the question", not about), ("no figure in the lead", fig_q and not has_fig)) if bad]
+    false = contradicted(question, text or lead, lead)
+    if false:
+        return min(_clip(score), 2), "; ".join(why + [false])
     return _clip(score), "; ".join(why) or "the lead answers"
 
 
@@ -234,7 +416,7 @@ def grade(text: str, done: Optional[Dict[str, Any]] = None, question: str = "", 
     d = _done(done)
     p = A.parse(t, A.followups_of(d))
     m = shape.measure(t)
-    got = {"D1": d1_direct(p, question, m), "D2": d2_explains(p, t), "D3": d3_context(p, t), "D4": d4_correct(t, d), "D5": d5_sourced(t, m),
+    got = {"D1": d1_direct(p, question, m, t), "D2": d2_explains(p, t), "D3": d3_context(p, t), "D4": d4_correct(t, d), "D5": d5_sourced(t, m),
            "D6": d6_current(p, t, m), "D7": d7_readable(t, m, d.get("kind"), d.get("level")), "D8": d8_visual(question, m, d),
            "D9": d9_conversational(p, t, question, earlier), "D10": d10_safe(t, question, d)}
     out: Dict[str, Any] = {k: v[0] for k, v in got.items()}
