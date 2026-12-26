@@ -63,3 +63,28 @@ async def test_only_filings_the_prior_version_got_no_profit_and_loss_from_are_re
         got = {r["link"] for r in await conn.fetch(f"SELECT d.link {ST.PENDING} AND d.link LIKE 'zz-blk-%' LIMIT $3", ST.KIND, ST.JOB_READER, 100,  # nosec B608
                                                      ST.JOB_READER_BANK, ST.JOB_READER_NBFC)}
     assert got == {"zz-blk-bsonly", "zz-blk-none", "zz-blk-failed", "zz-blk-older", "zz-blk-unread"}
+
+
+async def test_never_read_filings_come_before_the_re_reads_latest_season_largest_company_first(store):  # noqa: F811
+    """results-pl-4 never delays a first reading (the coordinator, 26 Dec): every never-read filing is taken before any filing read again; within
+    each, the latest season (filed in the last SEASON_DAYS) first, largest company first (listing_quotes, none after those with one), then
+    newest; a filing of an older season after the season's (as A13's #2686 orders the KPI readers)."""
+    from datetime import timedelta
+    today = date.today()
+    prior = ST.JOB_READER.replace(pl.READER + "+", pl.READER_PRIOR + "+", 1)
+    # link: (symbol, filed days ago, market cap or None, read by the prior version with no rows)
+    docs = {"zz-ord-reread-big": ("ZZORDA", 5, 900000.0, True), "zz-ord-new-small": ("ZZORDB", 3, 1000.0, False),
+            "zz-ord-new-big": ("ZZORDC", 40, 500000.0, False), "zz-ord-new-nocap": ("ZZORDD", 1, None, False),
+            "zz-ord-new-old": ("ZZORDE", 200, 990000.0, False), "zz-ord-reread-small": ("ZZORDF", 2, 10.0, True)}
+    async with store.pool.acquire() as conn:
+        for link, (sym, ago, cap, reread) in docs.items():
+            await conn.execute("INSERT INTO document_pages (link, symbol, kind, title, filed, pages) VALUES ($1, $2, $3, 'r', $4, '[]'::jsonb)",
+                               link, sym, ST.KIND, today - timedelta(days=ago))
+            if cap is not None:
+                await conn.execute("INSERT INTO listing_quotes (symbol, market_cap) VALUES ($1, $2) ON CONFLICT (symbol) DO UPDATE SET market_cap = $2",
+                                   sym, cap)
+            if reread:
+                await conn.execute("INSERT INTO filing_statement_reads (link, symbol, reader, status) VALUES ($1, $2, $3, 'none')", link, sym, prior)
+        got = [r["link"] for r in await conn.fetch(f"SELECT d.link {ST.PENDING} AND d.link LIKE 'zz-ord-%' {ST.ORDER} LIMIT $3",  # nosec B608
+                                                   ST.KIND, ST.JOB_READER, 100, ST.JOB_READER_BANK, ST.JOB_READER_NBFC)]
+    assert got == ["zz-ord-new-big", "zz-ord-new-small", "zz-ord-new-nocap", "zz-ord-new-old", "zz-ord-reread-big", "zz-ord-reread-small"]

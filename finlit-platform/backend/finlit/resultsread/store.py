@@ -60,8 +60,16 @@ if PL.READER_PRIOR:
 else:
     _STAYS_READ = ""
 PENDING = ("FROM document_pages d LEFT JOIN filing_statement_reads r ON r.link = d.link "
-           "LEFT JOIN company_classification c ON c.symbol = d.symbol "
+           "LEFT JOIN company_classification c ON c.symbol = d.symbol LEFT JOIN listing_quotes q ON q.symbol = d.symbol "
            f"WHERE d.kind = $1 AND (r.link IS NULL OR (r.reader IS DISTINCT FROM {_READER_NOW}{_STAYS_READ}))")   # $3: the batch size (LIMIT)
+
+
+# The reading order (the coordinator, 26 Dec 2026): a filing never read before any filing read again, so a new version never delays a first
+# reading; within each, the latest season (filed in the last SEASON_DAYS) first, largest company first (listing_quotes' market value, a
+# company without one after those with one), then newest; an older season's filing after, newest first (as #2686 orders the KPI readers).
+SEASON_DAYS = 120
+ORDER = (f"ORDER BY (r.link IS NULL) DESC, (d.filed >= current_date - {SEASON_DAYS}) DESC NULLS LAST, "
+         f"(CASE WHEN d.filed >= current_date - {SEASON_DAYS} THEN q.market_cap END) DESC NULLS LAST, d.filed DESC NULLS LAST, d.link")
 
 
 def reader_for(industry: Optional[str]) -> str:
@@ -289,7 +297,7 @@ async def has_work(store: Any) -> bool:
 
 
 async def run(store: Any, max_minutes: float = 8.0, limit: int = 120, batch: int = 10) -> Dict[str, Any]:
-    """Read the kept results filings not read by this reader version, newest first, `batch` at a time, until `limit` or the time budget.
+    """Read the kept results filings not read by this reader version, in ORDER (never read first), `batch` at a time, until `limit` or the time budget.
     Resumable: a document read is recorded and not read again by the same reader version."""
     started = time.monotonic()
     from . import statements as YS           # here, not at the top: statements imports this module
@@ -303,7 +311,7 @@ async def run(store: Any, max_minutes: float = 8.0, limit: int = 120, batch: int
             break
         async with store.pool.acquire() as conn:
             todo = await conn.fetch(f"SELECT d.link, d.symbol, d.filed, c.industry {PENDING} "   # nosec B608 - a constant fragment
-                                    "ORDER BY d.filed DESC NULLS LAST, d.link LIMIT $3", KIND, JOB_READER, min(batch, limit - done),
+                                    f"{ORDER} LIMIT $3", KIND, JOB_READER, min(batch, limit - done),
                                     JOB_READER_BANK, JOB_READER_NBFC)
         if not todo:
             break
