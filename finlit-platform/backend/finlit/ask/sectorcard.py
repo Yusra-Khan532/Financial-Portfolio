@@ -22,7 +22,7 @@ import re
 from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 from . import answershape as A
-from .cards import (FILLER, GENERIC, SOFT, TOPICS, Doc, Library, _LIVE, _stem, cite, content, doc_subject, one_doc, sentences)
+from .cards import (FILLER, GENERIC, SOFT, TOPICS, Doc, Library, _LIVE, _plain, _stem, cite, content, doc_subject, one_doc, sentences)
 
 # Members write the British spelling; FinLit's doc names may use the American (the doc "Aerospace & Defense")
 SPELLING = {"defence": "defense", "defences": "defense"}
@@ -94,7 +94,7 @@ async def _section(conn: Any, doc: Doc, key: str, levels: Sequence[str]) -> Opti
         "ORDER BY piece_no", doc.doc_id, s["view"], key, list(levels))
     if not pieces:
         return None
-    lead = (s["answer_line"] or "").strip() or sentences(pieces[0]["text"], 1)
+    lead = _plain(s["answer_line"] or "") or sentences(pieces[0]["text"], 1)     # the lead line as text (A14's audit F4: its HTML was shown raw)
     subs = [p for p in pieces if p["heading"] and p["heading"] != s["title"] and "(part " not in p["heading"] and (p["text"] or "").strip()]
     items = [(p["heading"], f"{sentences(p['text'], 1)} [{cite(doc, s['title'], p['heading'], p['as_of'])}]") for p in subs]
     return {"title": s["title"], "view": s["view"], "access": s["access"], "key": key,
