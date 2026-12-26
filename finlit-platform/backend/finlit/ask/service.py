@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from ..lazymod import lazy
 
+from . import meter                 # the daily cap, request by request (26 Dec 2026)
 import asyncio
 import logging
 import re
@@ -663,6 +664,7 @@ async def _stream_round(client: anthropic.AsyncAnthropic, params: Dict[str, Any]
                 sink.append(event.text)
                 await emit("text", {"text": event.text})
             elif event.type == "content_block_start" and getattr(event.content_block, "type", "") == "server_tool_use":
+                meter.searched()
                 await emit("status", {"text": "Searching the web"})
         return await stream.get_final_message()
 
@@ -755,6 +757,7 @@ async def answer(client: anthropic.AsyncAnthropic, model: str, gw, messages: Lis
                                       output_config={"effort": effort}, cache_control={"type": "ephemeral"})
         if rescue or rounds >= budget.rounds or elapsed >= budget.tools_until:
             params["tool_choice"] = {"type": "none"}          # out of rounds, time or room: write the answer from what has been read
+        await meter.before(messages, max_tokens, thinking=True)              # the daily cap, request by request (ask/meter.py): refused, nothing is sent
         msg = None
         timed_out = False
         for attempt in range(2):
@@ -792,6 +795,9 @@ async def answer(client: anthropic.AsyncAnthropic, model: str, gw, messages: Lis
         usage["cache_write"] += getattr(u, "cache_creation_input_tokens", 0) or 0
         st = getattr(u, "server_tool_use", None)
         usage["web_searches"] += getattr(st, "web_search_requests", 0) or 0
+        meter.long_round(usage, str(params.get("model") or ""), u.input_tokens or 0, u.output_tokens or 0,
+                         getattr(u, "cache_read_input_tokens", 0) or 0, getattr(u, "cache_creation_input_tokens", 0) or 0)
+        meter.spent(usage)
         stop = msg.stop_reason or "end_turn"
         calls = [b for b in msg.content if b.type == "tool_use"]
         log.info("ask: request %d stop=%s output tokens=%s tool calls=%d", requests, stop, u.output_tokens, len(calls))
@@ -840,10 +846,13 @@ async def answer(client: anthropic.AsyncAnthropic, model: str, gw, messages: Lis
         params = dict(model=model, max_tokens=max_tokens, system=system, tools=defs, messages=with_write_now(messages), tool_choice={"type": "none"},
                       output_config={"effort": "low"}, cache_control={"type": "ephemeral"})
         try:
+            await meter.before(params["messages"], max_tokens, thinking=True)
             msg = await asyncio.wait_for(_stream_round(client, params, current, emit), timeout=WRITE_RESERVE)
             requests += 1
             usage["input"] += msg.usage.input_tokens or 0
             usage["output"] += msg.usage.output_tokens or 0
+            meter.long_round(usage, model, msg.usage.input_tokens or 0, msg.usage.output_tokens or 0)
+            meter.spent(usage)
         except asyncio.TimeoutError:
             log.warning("ask: the answer from what was read did not finish in %ss either", int(WRITE_RESERVE))
         except anthropic.APIError as e:

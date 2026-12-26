@@ -207,18 +207,24 @@ def _settings(claude=True, openai_key=False, px=False):
                                perplexity_api_key="pk" if px else "")
 
 
-def test_the_cap_is_hard_only_when_every_engine_with_a_key_is_at_its_budget():
+def test_the_cap_is_hard_and_fails_closed():
+    """Was "the cap is hard only when every engine with a key is at its budget": since 24 Dec 2026 (the coordinator) the cap also stops an
+    engine with no budget and a spend that cannot be read (tests/test_writer_cap.py has the whole rule). The cases below are the old ones, each
+    with its new answer."""
     st = _settings()
-    cfg = {"mode": "claude", "budgets": {"claude": 2.0}}
-    assert engines.capped(st, cfg, {"claude": 2.0}) and engines.capped(st, cfg, {"claude": 2.31})
-    assert not engines.capped(st, cfg, {"claude": 1.99}) and not engines.capped(st, cfg, None) and not engines.capped(st, cfg, {})
-    assert not engines.capped(st, {"mode": "claude"}, {"claude": 50.0})                     # no budget set: never capped
+    cfg = {"mode": "claude", "budgets": {"claude": 2.0, "openai": 0.0, "perplexity": 0.0}}
+    assert engines.capped(st, cfg, {"claude": 2.0, "openai": 0.0, "perplexity": 0.0}) and engines.capped(st, cfg, {"claude": 2.31, "openai": 0.0, "perplexity": 0.0})
+    assert not engines.capped(st, cfg, {"claude": 1.99, "openai": 0.0, "perplexity": 0.0})
+    assert engines.cap_reason(st, cfg, None) == "spend_unknown" and engines.cap_reason(st, cfg, {}) == "spend_unknown"   # (the day's spend is read for every engine: the total needs them all)   # was: under the cap
+    assert engines.cap_reason(st, {"mode": "claude"}, {"claude": 50.0, "openai": 0.0, "perplexity": 0.0}) == "no_budget"                                 # was: never capped
     both = _settings(openai_key=True)
-    assert not engines.capped(both, cfg, {"claude": 5.0})                                  # a second engine with a key and no budget: it may answer
-    assert engines.capped(both, {**cfg, "budgets": {"claude": 2.0, "openai": 0.01}}, {"claude": 5.0, "openai": 0.01})
-    assert not engines.capped(_settings(claude=False), cfg, {"claude": 5.0})                # no key at all: the no-key rung, not this one
-    assert engines.choose(st, cfg, "u", spent={"claude": 5.0}) == "claude"                 # choose() unchanged (an administrator's own check)
-    assert "budget" in ladder.REASONS
+    assert engines.cap_reason(both, cfg, {"claude": 5.0, "openai": 0.0, "perplexity": 0.0}) == "no_budget"   # was: the second engine, with no budget, may answer
+    assert not engines.capped(both, {**cfg, "budgets": {"claude": 2.0, "openai": 1.0, "perplexity": 0.0}}, {"claude": 1.5, "openai": 0.01, "perplexity": 0.0})   # both under their own
+    assert engines.capped(both, {**cfg, "budgets": {"claude": 2.0, "openai": 1.0, "perplexity": 0.0}}, {"claude": 3.0, "openai": 0.01, "perplexity": 0.0})       # the day's total ($3) passed
+    assert engines.capped(both, {**cfg, "budgets": {"claude": 2.0, "openai": 0.01, "perplexity": 0.0}}, {"claude": 5.0, "openai": 0.01, "perplexity": 0.0})
+    assert not engines.capped(_settings(claude=False), cfg, {"claude": 5.0, "openai": 0.0, "perplexity": 0.0})                # no key at all: the no-key rung, not this one
+    assert engines.choose(st, cfg, "u", spent={"claude": 5.0, "openai": 0.0, "perplexity": 0.0}) == "claude"                 # choose() unchanged (an administrator's own check)
+    assert {"budget", "no_budget", "spend_unknown"} <= set(ladder.REASONS)
 
 
 # ------------------------------------------------------------------------------------------------------------------ (c) the ask path, outside mode
@@ -289,7 +295,7 @@ async def test_c4_at_the_daily_budget_the_data_rung_answers_until_midnight_and_n
     f = await failed_today(w1)
     assert f.get("reason:budget") == 1
     # under the budget again (a new day, or a higher cap): the writer answers
-    engines._spent.update(value={"claude": 1.5}, at=time.monotonic(), day=engines.today_ist())
+    engines._spent.update(value={"claude": 1.5, "openai": 0.0, "perplexity": 0.0}, at=time.monotonic(), day=engines.today_ist())
     _, ev = await ask(m, "What is P/E?")
     assert ev[-1][1]["engine"] == "claude" and len(client.calls) == 1
 
