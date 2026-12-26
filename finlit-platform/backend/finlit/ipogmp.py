@@ -8,6 +8,9 @@ exchange set, as InvestorGain shows it) and the subscription, and work out:
     GMP said        = last GMP before listing / issue price              (in percent)
     actual listing  = (listing price - issue price) / issue price         (in percent)
 
+Each issue is read from InvestorGain's IPO page (/ipo/<slug>/<id>/). Its GMP page (/gmp/...), read until 17 Dec 2026, has arrived without its data since then
+(the figures load later in the browser): nothing was stored for nine days while the job said "ok" (task #931). A run that reads pages and gets nothing now fails.
+
 Pages are read slowly (one at a time, a pause between them) and only once an IPO has listed and its record is complete, plus a nightly look at issues
 still in progress. Pure parsing here; the job and the API are below. Describes the past; not a forecast and not a recommendation.
 """
@@ -17,8 +20,10 @@ from __future__ import annotations
 import html as _html
 import json
 import re
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
+
+from decimal import Decimal
 
 import asyncio
 import logging
@@ -30,19 +35,22 @@ UA = "Mozilla/5.0 (compatible; FinLitBot/1.0; +https://finlitventures.com)"
 SOURCE_NAME = "InvestorGain"
 SOURCE_URL = "https://www.investorgain.com/"
 # Two sitemap sections: the GMP pages (a=22) and the IPO pages (a=18). The GMP section leaves out most issues from 2020-21 (MTAR Technologies, Easy Trip,
-# Nazara ...), yet each of those has a GMP page at the same slug and id, so the IPO section's list is read too and every issue is read from its GMP page.
-SITEMAP = "https://www.investorgain.com/google_sitemap_urlredirect.asp?a=22"
-SITEMAPS = (SITEMAP, "https://www.investorgain.com/google_sitemap_urlredirect.asp?a=18")
+# Nazara ...); the IPO section has every issue (26 Dec 2026: 1,644 against 1,465, none only in the GMP section), at the same slug and id. So the IPO list must
+# answer, and the GMP list only adds an issue the IPO list might leave out.
+SITEMAP = "https://www.investorgain.com/google_sitemap_urlredirect.asp?a=18"
+SITEMAPS = (SITEMAP, "https://www.investorgain.com/google_sitemap_urlredirect.asp?a=22")
+TITLE_TAIL = re.compile(r"\s+(?:SME\s+)?(?:IPO|InvIT|REIT)\s+(?:GMP|Details)\b.*$", re.I | re.S)      # "Oswal Cables IPO Details 2026 Date, Price, ..." -> the name
+IST = timezone(timedelta(hours=5, minutes=30))
 PAGE_RE = re.compile(r"https://www\.investorgain\.com/(?:gmp|ipo)/([a-z0-9-]+)/(\d+)/")
 BAND_PTS = 5.0      # "within the band": the listing gain was within 5 percentage points of what the GMP said
 
 
 def page_urls(sitemap_xml: str) -> List[Dict[str, Any]]:
-    """Every IPO in InvestorGain's sitemap (its GMP pages or its IPO pages): [{id, slug, url}], each once, newest id first; url is always the GMP page."""
+    """Every IPO in InvestorGain's sitemap (its GMP pages or its IPO pages): [{id, slug, url}], each once, newest id first; url is always the IPO page."""
     seen: Dict[int, Dict[str, Any]] = {}
     for m in PAGE_RE.finditer(sitemap_xml or ""):
         i, slug = int(m.group(2)), m.group(1)
-        seen.setdefault(i, {"id": i, "slug": slug, "url": f"https://www.investorgain.com/gmp/{slug}/{i}/"})
+        seen.setdefault(i, {"id": i, "slug": slug, "url": f"https://www.investorgain.com/ipo/{slug}/{i}/"})
     return sorted(seen.values(), key=lambda x: -x["id"])
 
 
@@ -116,15 +124,32 @@ def _ld_props(page: str) -> Dict[str, str]:
     return {}
 
 
+def _daily_gmp(rows: list) -> List[Dict[str, Any]]:
+    """The IPO page's GMP table (one row a day) as history points, oldest first, each at the time InvestorGain last updated it ("26-Dec-2026 10:02", India
+    time). A row without a readable time or figure is left out: a figure is never kept without its own date."""
+    out = []
+    for h in rows:
+        if not isinstance(h, dict) or h.get("gmp") in (None, ""):
+            continue
+        v = _num(str(h["gmp"]))
+        try:
+            t = datetime.strptime(str(h.get("last_updated") or "").strip(), "%d-%b-%Y %H:%M").replace(tzinfo=IST).astimezone(timezone.utc)
+        except ValueError:
+            continue
+        if v is not None:
+            out.append({"t": t.strftime("%Y-%m-%dT%H:%M:%S.000Z"), "gmp": v})
+    return sorted(out, key=lambda p: p["t"])
+
+
 def parse_page(page: str, ig_id: int, url: str) -> Optional[Dict[str, Any]]:
-    """One IPO's record from its InvestorGain GMP page, or None when the page is not an IPO page we can read.
+    """One IPO's record from its InvestorGain page, or None when the page is not an IPO page we can read.
     `listed` is False while the issue has not listed yet (no listing price): such a record is not on the chart."""
     blob = _payload(page)
     props = _ld_props(page)
     name = None
     m = re.search(r"<title>(.*?)</title>", page, re.S)
     if m:
-        name = re.sub(r"\s+IPO GMP.*$", "", _html.unescape(m.group(1)).strip(), flags=re.I).strip() or None
+        name = TITLE_TAIL.sub("", _html.unescape(m.group(1)).strip()).strip() or None
     issue = _num(_str(blob, "allotment_price")) or _num(_str(blob, "max_price_to_display"))
     if not issue:
         band = _str(blob, "issue_price")
@@ -149,6 +174,8 @@ def parse_page(page: str, ig_id: int, url: str) -> Optional[Dict[str, Any]]:
             v = _num(str(h["gmp"]))
             if v is not None:
                 hist.append({"t": str(h["gmp_time"]), "gmp": v})
+    if not hist:                                     # the IPO page has no reading-by-reading log, only its table of one row a day
+        hist = _daily_gmp(gd)
     if not issue or not name:
         return None
     sub = _num(props.get("Subscription"))
@@ -158,7 +185,7 @@ def parse_page(page: str, ig_id: int, url: str) -> Optional[Dict[str, Any]]:
         "ig_id": ig_id, "url": url, "name": name[:160], "nse": _str(blob, "nse_cd") or _str(blob, "nse_script_symbol"), "bse": _str(blob, "bse_cd"),
         "isin": _str(blob, "isin"), "board": board, "sector": props.get("Sector") or None, "issue_price": issue, "listing_price": lp if listed else None,
         "listing_date": listing_date, "subscription": sub, "issue_size_cr": size, "gmp": gmp, "gmp_date": (last or {}).get("gmp_date"),
-        "history": hist[-200:], "listed": listed,
+        "history": sorted(hist, key=lambda h: h["t"])[-200:], "listed": listed,
     }
     rec.update(gains(rec))
     return rec
@@ -227,6 +254,68 @@ def to_row(r: Dict[str, Any]) -> tuple:
             json.dumps(det) if det else None, d(tt.get("open")), d(tt.get("close")))
 
 
+STORED_SQL = "SELECT * FROM ipo_gmp WHERE ig_id = $1"
+KEPT = ("nse", "bse", "isin", "sector", "listing_price", "listing_date", "subscription", "issue_size_cr", "gmp")
+# Figures that only mean something together (the total is the fresh issue plus the offer for sale): taken as a set, never one new and one old.
+SETS = (("totalCr", "freshCr", "ofsCr"), ("totalShares", "freshShares", "ofsShares"))
+MIN_READ = 3        # a run that read at least this many pages and could store none has failed
+
+
+def _json(v: Any) -> Any:
+    return json.loads(v) if isinstance(v, str) else v
+
+
+def fill(new: Any, old: Any) -> Any:
+    """The newly read value, with whatever the page no longer gives (null, blank, an empty list) kept from the stored one, at every level."""
+    if isinstance(new, dict) and isinstance(old, dict):
+        out = {k: fill(new.get(k), old.get(k)) for k in {**old, **new}}
+        for group in SETS:
+            if new.get(group[0]) is not None:
+                out.update({k: new.get(k) for k in group if k in out})
+        return out
+    return old if new is None or new == "" or new == [] or new == {} else new
+
+
+def join_history(old: List[Dict[str, Any]], new: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """The stored GMP log plus the readings newer than its last one. The same figure read again on the same day (India) only moves that day's last time."""
+    day = lambda p: datetime.fromisoformat(p["t"].replace("Z", "+00:00")).astimezone(IST).date()  # noqa: E731
+    out = sorted((dict(p) for p in old), key=lambda p: p["t"])
+    for p in new:
+        if out and p["t"] <= out[-1]["t"]:
+            continue
+        if out and p["gmp"] == out[-1]["gmp"] and day(p) == day(out[-1]):
+            out[-1] = dict(p)
+        else:
+            out.append(dict(p))
+    return out[-200:]
+
+
+def keep(rec: Dict[str, Any], old: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """The record to store: what the page gives now, and what we already hold where the page gives nothing. A page never blanks a stored value."""
+    if not old:
+        return rec
+    out = dict(rec)
+    for k in KEPT:
+        if out.get(k) is None and old.get(k) is not None:
+            out[k] = float(old[k]) if isinstance(old[k], Decimal) else old[k]
+    out["listed"] = bool(rec["listed"] or old.get("listed"))
+    out["history"] = join_history(_json(old.get("history")) or [], rec["history"])
+    out["detail"] = fill(rec.get("detail"), _json(old.get("detail")))
+    out.update(gains(out))
+    return out
+
+
+def outcome(out: Dict[str, Any]) -> Dict[str, Any]:
+    """How the run ended, from its counts: failed when it read several pages and could store none, partial when more than half of them gave nothing."""
+    empty = out["skipped"] + out["errors"]
+    tried = out["stored"] + empty
+    if tried >= MIN_READ and out["stored"] == 0:
+        return {"status": "failed", "error": f"InvestorGain: {tried} pages read, none could be stored (has the page changed?)"}
+    if empty * 2 > tried:
+        return {"status": "partial", "pages": {"status": "partial", "why": f"InvestorGain: {empty} of {tried} pages gave nothing that could be stored"}}
+    return {"status": "ok"}
+
+
 # Which stored rows need no new read: listed issues already read with their full record, and issues that closed long ago without listing (withdrawn or
 # never listed) read in the last week. Everything else (new pages, issues in progress, rows from before the full record) is read again.
 DONE_SQL = """SELECT ig_id FROM ipo_gmp WHERE (listed AND detail IS NOT NULL)
@@ -253,7 +342,7 @@ async def refresh(store, limit: int = 100, pause_s: float = 2.0, max_minutes: fl
     http = http or httpx.AsyncClient(timeout=40, headers={"User-Agent": UA}, follow_redirects=True)
     try:
         xml = []
-        for u in SITEMAPS:                          # the GMP list must answer; the IPO list only adds the issues the GMP list leaves out
+        for u in SITEMAPS:                          # the IPO list must answer; the GMP list only adds what it might leave out
             sm = await http.get(u)
             if u == SITEMAP:
                 sm.raise_for_status()
@@ -284,6 +373,8 @@ async def refresh(store, limit: int = 100, pause_s: float = 2.0, max_minutes: fl
                         log.warning("ipo record of %s not read", p["url"], exc_info=True)
                         rec["detail"] = None
                     async with store.pool.acquire() as conn:
+                        old = await conn.fetchrow(STORED_SQL, p["id"])
+                        rec = keep(rec, dict(old) if old else None)
                         await conn.execute(UPSERT, *to_row(rec))
                     out["stored"] += 1
                     out["listed"] += int(rec["listed"])
@@ -338,6 +429,7 @@ async def refresh(store, limit: int = 100, pause_s: float = 2.0, max_minutes: fl
                 await client.aclose()
             if own:
                 await ig.aclose()
+    out.update(outcome(out))
     return out
 
 
