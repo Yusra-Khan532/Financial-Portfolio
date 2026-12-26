@@ -2,7 +2,7 @@
 interest coverage ratio. Everyday words now get the meaning a beginner has in mind (cards.EVERYDAY), an entry's exact name never loses to
 another entry's alias (cards.glossary_index takes names first, then aliases, then the short forms in a name's brackets), and "Inventory" is
 reached by its own name or by stock-in-trade / stock on the balance sheet. One pass of "What is X?" over every Glossary name, bracketed short
-form and alias (4,131 forms) changed 93 answers: 45 fixed, 48 by choice (the coordinator's words, OWN-AI's list of plain words and site labels, and an exact name over another entry's alias); no other right answer lost; the cases are pinned below."""
+form and alias (4,131 forms) changed 95 answers: 47 fixed, 48 by choice (the coordinator's words, OWN-AI's list of plain words and site labels, and an exact name over another entry's alias); no other right answer lost; the cases are pinned below."""
 from __future__ import annotations
 
 import pytest
@@ -24,6 +24,12 @@ from finlit.ask import cards
     ("What is a put?", "Option (call and put)"), ("What is an offer?", None), ("What is a sponsor?", None), ("What are reserves?", None),
     ("What is delisting?", None), ("What is MoM?", None), ("What is price?", None), ("What is sovereign?", None), ("What is a gap?", None),
     ("What is a share?", "Stock (share)"), ("What is a bond?", "Bond"), ("What is a spread?", "Bid-ask spread"),
+    ("What is a term sheet?", "Term sheet"), ("What is float?", "Public float"), ("What is investing?", None), ("What is financing?", None),
+    ("What is a carry?", None), ("What is an issuer?", None), ("What is an acquirer?", None), ("What are investments?", None),
+    ("What is a pipeline?", None), ("What is retention?", None), ("What are terms?", None), ("What is an average?", None),
+    # the phrase that holds the word still works
+    ("What is offer for sale?", "Offer for sale (OFS)"), ("What is carried interest?", "Carried interest"), ("What are forex reserves?", "Foreign exchange reserves"),
+    ("What is an issuing bank?", "Issuing bank"), ("What is MOIC?", "Multiple on invested capital (MOIC)"),
 ])
 def test_what_a_beginner_means(q, want):
     t = cards.define_term(q)
