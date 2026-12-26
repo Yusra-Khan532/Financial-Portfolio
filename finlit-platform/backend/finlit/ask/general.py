@@ -51,56 +51,56 @@ NOT_HELD_NAME = "FinLit does not hold figures for {name}. What FinLit's pages ex
 READ_MORE = "Read more: FinLit Learn, {doc} ({site}{slug})"
 
 # ------------------------------------------------------------------------------------------------ recognising a general question
-_HI_WHAT = r"(?:kya\s+(?:hai|hota\s+hai|hoti\s+hai|hote\s+hain|h)|matlab\s+kya|ka\s+matlab|ki\s+paribhasha)"
-_HI_HOW = r"(?:kaise\s+(?:kaam\s+kar(?:ta|ti|te)|chal(?:ta|ti|te)|hota|hoti|banta|milta|nikal(?:ta|ti))|kaise\s+(?:hai|h)\b|kis\s+tarah)"
+_HI_WHAT = r"(?:kya (?:hai|hota hai|hoti hai|hote hain|h)|matlab kya|ka matlab|ki paribhasha)"
+_HI_HOW = r"(?:kaise (?:kaam kar(?:ta|ti|te)|chal(?:ta|ti|te)|hota|hoti|banta|milta|nikal(?:ta|ti))|kaise (?:hai|h)\b|kis tarah)"
 _HI_WHY = r"(?:kyun|kyon|kyu)\b"
-_HI_DIFF = r"(?:fark|farak|farq|antar|difference)\s+(?:kya|hai|h)\b|\bmein\s+(?:kya\s+)?(?:fark|farak|farq|antar)\b"
-_HI_CHOICE = r"\b(?:kaun\s*sa|kaunsa|konsa|kon\s*sa)\b[^?]{0,40}\b(?:better|accha|achha|sahi)\b|\b(?:better|accha|achha)\s+(?:hai|h)\b[^?]{0,10}\??\s*$"
+_HI_DIFF = r"(?:fark|farak|farq|antar|difference) (?:kya|hai|h)\b|\bmein (?:kya )?(?:fark|farak|farq|antar)\b"
+_HI_CHOICE = r"\b(?:kaun ?sa|kaunsa|konsa|kon ?sa)\b[^?]{0,40}\b(?:better|accha|achha|sahi)\b|\b(?:better|accha|achha) (?:hai|h)\b[^?]{0,10}\?? ?$"
 
-_CHOICE = re.compile(r"\b(?:is|are)\s+(?:an?\s+|the\s+)?[^?]{2,60}?\s+(?:better|safer|worse)\s+(?:than|or)\b|\bwhich\s+is\s+(?:better|safer)\b|"
-                     r"\b(?:should\s+i|shall\s+i)\s+(?:pick|choose|go\s+for|prefer|take)\b|\bor\b[^?]{2,40}:\s*which\b|" + _HI_CHOICE, re.I)
-_DIFF = re.compile(r"\bdifferen(?:ce|ces|t)\s+(?:between|from)\b|\bcompared?\s+(?:with|to)\b|\bhow\s+(?:is|are|does|do)\s+[^?]{2,60}?\s+differ\b|\b(?:vs\.?|versus|v/s)\s|"
+_CHOICE = re.compile(r"\b(?:is|are) (?:an? |the )?[^?]{2,60}? (?:better|safer|worse) (?:than|or)\b|\bwhich is (?:better|safer)\b|"
+                     r"\b(?:should i|shall i) (?:pick|choose|go for|prefer|take)\b|\bor\b[^?]{2,40}: ?which\b|" + _HI_CHOICE, re.I)
+_DIFF = re.compile(r"\bdifferen(?:ce|ces|t) (?:between|from)\b|\bcompared? (?:with|to)\b|\bhow (?:is|are|does|do) [^?]{2,60}? differ\b|\b(?:vs\.?|versus|v/s)\s|"
                    + _HI_DIFF, re.I)
-_RISKS = re.compile(r"^\s*(?:what\s+are\s+(?:the\s+)?(?:main\s+|biggest\s+|key\s+)?risks?\b|what\s+(?:is|are)\s+the\s+risks?\b|"
-                    r"what\s+can\s+go\s+wrong\b|risks?\s+(?:of|in)\b)|\b(?:risks?|khatre|jokhim)\s+(?:kya|hain|hai)\b", re.I)
-_WHY = re.compile(r"^\s*why\s+(?:do|does|is|are|did|would|can|should)\b|^\s*what\s+makes\b|" + _HI_WHY, re.I)
-_HOW = re.compile(r"^\s*(?:how\s+(?:does|do|can|is|are)\s+(?:an?\s+|the\s+)?[^?]{2,80}?\s+(?:work|works|affect|affects|move|moves|matter|set|"
-                  r"decided|calculated|worked\s+out|taxed|priced|regulated|used|reach|feed|differ|happen|make\s+money|earn)\b|"
-                  r"how\s+(?:does|do)\s+(?:an?\s+|the\s+)?[^?]{2,60}?\s+work\b|explain\b|walk\s+me\s+through\b|"
-                  r"what\s+happens\s+(?:to|when|if)\b|what\s+does\s+[^?]{2,60}?\s+mean\s+for\b|tell\s+me\s+(?:about|how)\b)|" + _HI_HOW, re.I)
-_WHAT = re.compile(r"^\s*(?:what(?:'s|s|\s+is|\s+are)\s+(?:an?\s+|the\s+)?(?!difference|risks?\s+(?:of|for|in|to|with)\b|best|top|price|level|rate\b|yield\b|current|latest|"
-                   r"outlook|forecast|probability)[a-z]|what\s+do\s+i\s+(?:own|get)\s+when\s+i\s+buy\b|what\s+does\s+[^?]{2,60}?\s+(?:mean|stand\s+for)\b|define\b|meaning\s+of\b)|" + _HI_WHAT, re.I)
+_RISKS = re.compile(r"^ ?(?:what are (?:the )?(?:main |biggest |key )?risks?\b|what (?:is|are) the risks?\b|"
+                    r"what can go wrong\b|risks? (?:of|in)\b)|\b(?:risks?|khatre|jokhim) (?:kya|hain|hai)\b", re.I)
+_WHY = re.compile(r"^ ?why (?:do|does|is|are|did|would|can|should)\b|^ ?what makes\b|" + _HI_WHY, re.I)
+_HOW = re.compile(r"^ ?(?:how (?:does|do|can|is|are) (?:an? |the )?[^?]{2,80}? (?:work|works|affect|affects|move|moves|matter|set|"
+                  r"decided|calculated|worked out|taxed|priced|regulated|used|reach|feed|differ|happen|make money|earn)\b|"
+                  r"how (?:does|do) (?:an? |the )?[^?]{2,60}? work\b|explain\b|walk me through\b|"
+                  r"what happens (?:to|when|if)\b|what does [^?]{2,60}? mean for\b|tell me (?:about|how)\b)|" + _HI_HOW, re.I)
+_WHAT = re.compile(r"^ ?(?:what(?:'s|s| is| are) (?:an? |the )?(?!difference|risks? (?:of|for|in|to|with)\b|best|top|price|level|rate\b|yield\b|current|latest|"
+                   r"outlook|forecast|probability)[a-z]|what do i (?:own|get) when i buy\b|what does [^?]{2,60}? (?:mean|stand for)\b|define\b|meaning of\b)|" + _HI_WHAT, re.I)
 
 # what makes it NOT general: the member's own money, a count or a list of companies, a forecast; for "what" and "why", a figure or a day's move
-_MINE = re.compile(r"\b(?:my|mine|i\s+(?:own|hold|bought|invested)|i\s+have\s+(?:a|an|some|\d|₹|rs|shares?|stocks?|units|money|invested)|our\s+portfolio)\b|\bmera\b|\bmeri\b|\bmere\b", re.I)
-_LISTING = re.compile(r"\bhow\s+(?:much|many)\b|\bwhich\s+(?:stocks?|shares?|companies|company|funds?|banks?|sectors?|etfs?|ipos?|countries)\b|"
-                      r"\btop\s+\d+\b|\bname\s+(?:the|some)\b|\blist\s+(?:the|of)\b", re.I)
-_FORECAST = re.compile(r"\b(?:outlook|forecasts?|will\s+(?:the|it|they|rates?|prices?|markets?)|going\s+to|expected\s+to|next\s+(?:year|month|quarter)|"
+_MINE = re.compile(r"\b(?:my|mine|i (?:own|hold|bought|invested)|i have (?:a|an|some|\d|₹|rs|shares?|stocks?|units|money|invested)|our portfolio)\b|\bmera\b|\bmeri\b|\bmere\b", re.I)
+_LISTING = re.compile(r"\bhow (?:much|many)\b|\bwhich (?:stocks?|shares?|companies|company|funds?|banks?|sectors?|etfs?|ipos?|countries)\b|"
+                      r"\btop \d+\b|\bname (?:the|some)\b|\blist (?:the|of)\b", re.I)
+_FORECAST = re.compile(r"\b(?:outlook|forecasts?|will (?:the|it|they|rates?|prices?|markets?)|going to|expected to|next (?:year|month|quarter)|"
                        r"targets?|predictions?|predict|implying|signall?ing|showing)\b", re.I)
-_NOW = re.compile(r"\b(?:now|today|right\s+now|this\s+(?:week|month|year|quarter)|latest|current(?:ly)?|at\s+the\s+moment|so\s+far\s+this|aaj|abhi|"
+_NOW = re.compile(r"\b(?:now|today|right now|this (?:week|month|year|quarter)|latest|current(?:ly)?|at the moment|so far this|aaj|abhi|"
                   r"doing|happening)\b", re.I)
-_THIS = re.compile(r"\b(?:the|this|that)\s+(?:company|stock|share|fund|etf|bank|deal|ipo|scheme)(?:'s)?\b(?!\s+(?:markets?|exchanges?)\b)", re.I)
-_YESNO = re.compile(r"^\s*(?:is|are|has|have|does|do|did|was|were|can|could|will|would|should|shall)\s", re.I)
+_THIS = re.compile(r"\b(?:the|this|that) (?:company|stock|share|fund|etf|bank|deal|ipo|scheme)(?:'s)?\b(?! (?:markets?|exchanges?)\b)", re.I)
+_YESNO = re.compile(r"^ ?(?:is|are|has|have|does|do|did|was|were|can|could|will|would|should|shall)\s", re.I)
 # 27 Dec 2026 (the coordinator): any "how does/do/is/are X <verb>" with no company, figure, date or day's move ("How do banks react when the RBI
 # changes rates?"); the old closing-verb list above stays as it was
-_HOW_WIDE = re.compile(r"^\s*how\s+(?:does|do|can)\s+(?:an?\s+|the\s+)?[a-z][^?]{2,90}?\s+[a-z]{3,}", re.I)
+_HOW_WIDE = re.compile(r"^ ?how (?:does|do|can) (?:an? |the )?[a-z][^?]{2,90}? [a-z]{3,}", re.I)
 _CAPS_OK = {"India", "Indian", "Indians", "I"}
 # a decision asked ("why should I buy ...", "lena chahiye"): the advice gate's, never an explanation
-_ADVICE = re.compile(r"\b(?:should|shall)\s+(?:i|we)\s+(?:\w+\s+){0,2}?(?:buy|sell|hold|exit|invest|switch|add|book|avoid|accumulate|keep)\b|"
-                     r"\bchahiye\b|\bgood\s+time\s+to\b|\bworth\s+(?:buying|it)\b|\bkhareed\w*|\bbech\w*", re.I)
+_ADVICE = re.compile(r"\b(?:should|shall) (?:i|we) (?:\w+ ){0,2}?(?:buy|sell|hold|exit|invest|switch|add|book|avoid|accumulate|keep)\b|"
+                     r"\bchahiye\b|\bgood time to\b|\bworth (?:buying|it)\b|\bkhareed\w*|\bbech\w*", re.I)
 # one day's or one stock's move ("why is TCS falling", "kyun gir raha hai"): data, not a mechanism
 _MOVE = re.compile(r"\b(?:falling|rising|trending|positioned|positioning|projected|crashing|surging|slumping|rallying|tanking|fell|rose|jumped|dropped|tanked|crashed|look(?:s|ing)?|"
-                   r"perform(?:s|ing)?|gir\s+(?:raha|rahe|rahi)|gira|badh\s+(?:raha|rahe|rahi)|chadh\s+(?:raha|rahe|rahi))\b", re.I)
+                   r"perform(?:s|ing)?|gir (?:raha|rahe|rahi)|gira|badh (?:raha|rahe|rahi)|chadh (?:raha|rahe|rahi))\b", re.I)
 # a first-person "I"/"my" that is anyone's, not the member's own money: "what do I own when I buy one", "my first share", "my loan rates"
 # FinLit's own service: a plan, an account, the site itself is never a general money subject
-_SELF = re.compile(r"\bfinlit\b|\b(?:platinum|gold|silver)\s+(?:plan|member(?:ship)?|tier)\b|\bupgrade\s+to\b|\bmy\s+(?:account|plan|subscription)\b|"
-                   r"\b(?:subscription|membership)\b|\bto\s+platinum\b", re.I)
-_ANYONE = re.compile(r"\bwhat\s+do\s+i\s+(?:own|get)\s+when\s+i\s+buy\b|\bmy\s+first\b|\bmy\s+(?:home\s+)?loans?(?:\s+and\s+(?:fd|deposit)s?)?\s+rates?\b", re.I)
-_EVENT = re.compile(r"^\s*why\s+did\b", re.I)          # one event's reason ("why did India restrict rice exports"): not a general mechanism
-_ENTITY = re.compile(r"\b[A-Z][\w&.-]*(?:'s|s')(?=\s)|\b(?:of|for)\s+(?:the\s+)?[A-Z][a-z]", 0)
+_SELF = re.compile(r"\bfinlit\b|\b(?:platinum|gold|silver) (?:plan|member(?:ship)?|tier)\b|\bupgrade to\b|\bmy (?:account|plan|subscription)\b|"
+                   r"\b(?:subscription|membership)\b|\bto platinum\b", re.I)
+_ANYONE = re.compile(r"\bwhat do i (?:own|get) when i buy\b|\bmy first\b|\bmy (?:home )?loans?(?: and (?:fd|deposit)s?)? rates?\b", re.I)
+_EVENT = re.compile(r"^ ?why did\b", re.I)          # one event's reason ("why did India restrict rice exports"): not a general mechanism
+_ENTITY = re.compile(r"\b[A-Z][\w&.-]*(?:'s|s')(?=\s)|\b(?:of|for) (?:the )?[A-Z][a-z]", 0)
 
 
-_POLITE = re.compile(r"^\s*(?:(?:hi|hello|hey)[,!]?\s+)?(?:(?:can|could|would)\s+you\s+(?:please\s+)?|please\s+|pls\s+|kindly\s+)+", re.I)
+_POLITE = re.compile(r"^ ?(?:(?:hi|hello|hey)[,!]? )?(?:(?:can|could|would) you (?:please )?|please |pls |kindly )+", re.I)
 
 
 def _plain(question: str) -> str:
@@ -124,7 +124,7 @@ def kind_of(question: str) -> Optional[str]:
     if _WHY.search(q):
         return None if _NOW.search(q) or _MOVE.search(q) else "why"
     if _HOW.search(q):
-        earns = re.search(r"\b(?:make|makes|making)\s+money\b|\bearns?\b", q, re.I)
+        earns = re.search(r"\b(?:make|makes|making) money\b|\bearns?\b", q, re.I)
         names = [w for w in re.findall(r"\b[A-Z][a-z][\w&.-]*", q)[1:] if w not in _CAPS_OK]
         return None if earns and names else "how"     # "How does Reliance make money?": one company's business, the company's path
     if _HOW_WIDE.search(q) and not (_NOW.search(q) or _MOVE.search(q)):
@@ -137,11 +137,11 @@ def kind_of(question: str) -> Optional[str]:
 
 
 _SIDES = [re.compile(p, re.I) for p in (
-    r"\bdifferen(?:ce|ces)\s+between\s+(?:an?\s+|the\s+)?(?P<a>[^?,]{2,50}?)\s+and\s+(?:an?\s+|the\s+)?(?P<b>[^?,]{2,50}?)(?:\s*[,?.]|\s+(?:and|in|for|when|why)\b|$)",
-    r"\b(?:is|are)\s+(?:an?\s+|the\s+)?(?P<a>[^?,]{2,50}?)\s+(?:better|safer|worse|different)\s+(?:than|from|or)\s+(?:an?\s+|the\s+)?(?P<b>[^?,]{2,50}?)(?:\s*[,?.]|\s+(?:over|for|in|when)\b|$)",
-    r"^\s*(?:an?\s+|the\s+)?(?P<a>[^?,]{2,40}?)\s+(?:vs\.?|versus|v/s|or|ya)\s+(?:an?\s+|the\s+)?(?P<b>[^?,:]{2,40}?)(?:\s*[,?.:]|\s+(?:mein|me|kaun|which|kya)\b|$)",
-    r"\bhow\s+(?:is|are|does|do)\s+(?:an?\s+|the\s+)?(?P<a>[^?,]{2,50}?)\s+differ\s+from\s+(?:an?\s+|the\s+)?(?P<b>[^?,]{2,50}?)(?:\s*[,?.]|$)",
-    r"\b(?:pick|choose|prefer|take)\s+(?:an?\s+|the\s+)?(?P<a>[^?,]{2,40}?)\s+or\s+(?:an?\s+|the\s+)?(?P<b>[^?,]{2,40}?)(?:\s*[,?.]|$)",
+    r"\bdifferen(?:ce|ces) between (?:an? |the )?(?P<a>[^?,]{2,50}?) and (?:an? |the )?(?P<b>[^?,]{2,50}?)(?: ?[,?.]| (?:and|in|for|when|why)\b|$)",
+    r"\b(?:is|are) (?:an? |the )?(?P<a>[^?,]{2,50}?) (?:better|safer|worse|different) (?:than|from|or) (?:an? |the )?(?P<b>[^?,]{2,50}?)(?: ?[,?.]| (?:over|for|in|when)\b|$)",
+    r"^ ?(?:an? |the )?(?P<a>[^?,]{2,40}?) (?:vs\.?|versus|v/s|or|ya) (?:an? |the )?(?P<b>[^?,:]{2,40}?)(?: ?[,?.:]| (?:mein|me|kaun|which|kya)\b|$)",
+    r"\bhow (?:is|are|does|do) (?:an? |the )?(?P<a>[^?,]{2,50}?) differ from (?:an? |the )?(?P<b>[^?,]{2,50}?)(?: ?[,?.]|$)",
+    r"\b(?:pick|choose|prefer|take) (?:an? |the )?(?P<a>[^?,]{2,40}?) or (?:an? |the )?(?P<b>[^?,]{2,40}?)(?: ?[,?.]|$)",
 )]
 _IT = {"it", "they", "this", "that", "them", "ye", "yeh"}
 
@@ -154,7 +154,7 @@ def sides_of(question: str) -> Optional[Tuple[str, str]]:
         m = rx.search(q)
         if not m:
             continue
-        a, b = (re.sub(r"^(?:what\s+is\s+the\s+|is\s+|an?\s+|the\s+)", "", m.group(x).strip(" '\"")) for x in ("a", "b"))
+        a, b = (re.sub(r"^(?:what is the |is |an? |the )", "", m.group(x).strip(" '\"")) for x in ("a", "b"))
         if a.lower() in _IT:
             first = _WHAT_SUBJ.search(q)
             a = first.group("x").strip() if first else ""
@@ -166,13 +166,13 @@ def sides_of(question: str) -> Optional[Tuple[str, str]]:
     return None
 
 
-_WHAT_SUBJ = re.compile(r"^\s*(?:what(?:'s|s|\s+is|\s+are)\s+(?:the\s+meaning\s+of\s+)?|what\s+does\s+|define\s+|meaning\s+of\s+)(?:an?\s+|the\s+)?(?P<x>[^?,;:]+?)"
-                        r"(?:\s*[,;:?(]|\s+and\s+(?:how|why|what|when|where|does|do|is|are|which|who)\b|\s+(?:mean|stand\s+for|explained|in\s+plain|"
-                        r"in\s+simple|with\s+an?|work|works)\b|$)", re.I)
-_HI_SUBJ = re.compile(r"^\s*(?P<x>[^?,]{2,60}?)\s+(?:kya\s+(?:hai|hota|hoti|hote|h)|ka\s+matlab|kaise|kyun|kyon|mein\s+(?:kya\s+)?(?:fark|farak|farq))\b", re.I)
-_HOW_SUBJ = re.compile(r"^\s*how\s+(?:does|do|can|is|are)\s+(?:an?\s+|the\s+)?(?P<x>[^?,]+?)\s+(?:work|works|affect|affects|move|moves|matter|set|"
-                       r"decided|calculated|worked\s+out|taxed|regulated|used|reach|feed|differ|happen|make\s+money|earn|change)\b", re.I)
-_RISK_SUBJ = re.compile(r"\brisks?\s+(?:of|for|in|to|with)\s+(?:an?\s+|the\s+)?(?P<x>[^?,]+?)(?:\s+(?:right\s+now|now|today|investors?)\b|\s*[,?]|$)", re.I)
+_WHAT_SUBJ = re.compile(r"^ ?(?:what(?:'s|s| is| are) (?:the meaning of )?|what does |define |meaning of )(?:an? |the )?(?P<x>[^?,;:]{1,80}?)"
+                        r"(?: ?[,;:?(]| and (?:how|why|what|when|where|does|do|is|are|which|who)\b| (?:mean|stand for|explained|in plain|"
+                        r"in simple|with an?|work|works)\b|$)", re.I)
+_HI_SUBJ = re.compile(r"^ ?(?P<x>[^?,]{2,60}?) (?:kya (?:hai|hota|hoti|hote|h)|ka matlab|kaise|kyun|kyon|mein (?:kya )?(?:fark|farak|farq))\b", re.I)
+_HOW_SUBJ = re.compile(r"^ ?how (?:does|do|can|is|are) (?:an? |the )?(?P<x>[^?,]{1,80}?) (?:work|works|affect|affects|move|moves|matter|set|"
+                       r"decided|calculated|worked out|taxed|regulated|used|reach|feed|differ|happen|make money|earn|change)\b", re.I)
+_RISK_SUBJ = re.compile(r"\brisks? (?:of|for|in|to|with) (?:an? |the )?(?P<x>[^?,]{1,80}?)(?: (?:right now|now|today|investors?)\b| ?[,?]|$)", re.I)
 
 
 def subjects_of(question: str, kind: str) -> List[str]:
@@ -190,7 +190,7 @@ def subjects_of(question: str, kind: str) -> List[str]:
         m = rx.search(q) if rx is not None else None
         if m and m.group("x").strip():
             return [m.group("x").strip()]
-    return [re.split(r"\?|,\s+and\s+|;\s", q)[0]]
+    return [re.split(r"\?|, and |;\s", q)[0]]
 
 
 # ------------------------------------------------------------------------------------------------ the Glossary
@@ -219,7 +219,7 @@ def _gloss_forms() -> List[Tuple["re.Pattern[str]", Dict[str, Any], bool]]:
         for t in glossary_terms():
             if not str(t.get("meaning") or "").strip():
                 continue
-            for name in {t.get("term", ""), *(t.get("aliases") or []), re.sub(r"\s*\([^)]*\)\s*", " ", t.get("term", "")).strip()}:
+            for name in {t.get("term", ""), *(t.get("aliases") or []), re.sub(r" ?\([^)]*\) ?", " ", t.get("term", "")).strip()}:
                 n = " ".join(str(name or "").split())
                 if len(n) < 2:
                     continue
@@ -234,7 +234,7 @@ def terms_in(question: str, limit: int = TERMS, strict: bool = False) -> List[Di
     """The Glossary entries the question names, in the question's order, each once, never two over the same words (the longest name wins). A
     name of five letters or fewer with no space counts only as written (NAV, REIT, CRR), so 'units' or 'cost' never pulls an entry in; strict,
     a one-word name counts only in capitals ('payouts' is no Glossary term then). Pure over the Glossary: tested."""
-    q = question or ""
+    q = " ".join((question or "").split())          # one space between words: the patterns read single spaces (CodeQL, 27 Dec 2026)
     taken: List[Tuple[int, int]] = []
     found: List[Tuple[int, Dict[str, Any]]] = []
     try:
@@ -294,7 +294,7 @@ _QUALIFIERS = {"us", "american", "japanese", "chinese", "european", "uk", "briti
 
 
 def _bare(text: str) -> str:
-    t = re.sub(r"^(?:an?|the)\s+", "", " ".join((text or "").lower().split()).strip(" '\"?.!"))
+    t = re.sub(r"^(?:an?|the) ", "", " ".join((text or "").lower().split()).strip(" '\"?.!"))
     return re.sub(r"(?<=[a-z])s$", "", t)
 
 
@@ -379,15 +379,15 @@ def _heads() -> Dict[str, Dict[str, Any]]:
         from .pages import glossary_terms
         idx: Dict[str, Dict[str, Any]] = {}
         for e in glossary_terms():
-            name = re.sub(r"\s*\([^)]*\)", " ", str(e.get("term") or ""))
+            name = re.sub(r" ?\([^)]*\)", " ", str(e.get("term") or ""))
             key = " ".join(re.sub(r"(?<=[a-z]{3})s$", "", re.sub(r"(?<=[a-z]{3})ies$", "y", w)) for w in _words_of(name))
             if key:
                 idx.setdefault(key, e)
         parts: Dict[str, Any] = {}
         for e in glossary_terms():
             term = str(e.get("term") or "")
-            for piece in [re.sub(r"\s*\([^)]*\)", " ", term), *re.findall(r"\(([^)]*)\)", term)]:
-                names = [x for x in re.split(r",\s*|\s+and\s+", piece.strip()) if x.strip()]
+            for piece in [re.sub(r" ?\([^)]*\)", " ", term), *re.findall(r"\(([^)]*)\)", term)]:
+                names = [x for x in re.split(r", ?| and ", piece.strip()) if x.strip()]
                 if len(names) < 2:
                     continue
                 for n in names:
@@ -397,7 +397,7 @@ def _heads() -> Dict[str, Dict[str, Any]]:
         shorts: Dict[str, Any] = {}
         for e in glossary_terms():
             for inside in re.findall(r"\(([^)]*)\)", str(e.get("term") or "")):
-                for n in re.split(r",\s*|\s*/\s*", inside):
+                for n in re.split(r", ?| ?/ ?", inside):
                     k = " ".join(_sing(w) for w in _words_of(n))
                     if k and n.strip().isupper():
                         shorts.setdefault(k, []).append(e)
@@ -489,7 +489,7 @@ def _clip(text: str, words: int) -> str:
 
 def _short(t: Dict[str, Any]) -> str:
     """A Glossary term as a reader says it: its bracketed short form when it has one ("REIT"), else the name."""
-    m = re.search(r"\(([^)]{2,12})\)\s*$", str(t.get("term") or ""))
+    m = re.search(r"\(([^)]{2,12})\) ?$", str(t.get("term") or ""))
     return m.group(1) if m and " " not in m.group(1).strip() else str(t.get("term") or "")
 
 
@@ -499,13 +499,13 @@ def _cite(p: Dict[str, Any]) -> str:
     return f"({cite}" + (f", {SITE}{link}" if link.startswith("/") else "") + ")"
 
 
-_FIGURE = re.compile(r"\d+(?:\.\d+)?\s*%|[₹$€£¥]\s?\d|\bUS\$|\b(?:rs\.?|inr)\s?\d|\b\d{1,3}(?:,\d{2,3})+\b|\b\d+(?:\.\d+)?\s*(?:lakh|crore|cr|billion|"
+_FIGURE = re.compile(r"\d+(?:\.\d+)? ?%|[₹$€£¥]\s?\d|\bUS\$|\b(?:rs\.?|inr)\s?\d|\b\d{1,3}(?:,\d{2,3})+\b|\b\d+(?:\.\d+)? ?(?:lakh|crore|cr|billion|"
                      r"trillion|bn|basis points|bps)\b|\b(?:19|20)\d\d\b", re.I)
 
 
 def _first_sentence(text: str) -> str:
     t = " ".join(html.unescape(text or "").split())
-    m = re.search(r"(?<=[.!?])\s+(?=[A-Z])", t)
+    m = re.search(r"(?<=[.!?]) (?=[A-Z])", t)
     return t[:m.start()] if m else t
 
 
@@ -599,7 +599,7 @@ def _shown(p: Dict[str, Any], words: int, head: bool = True) -> str:
     return lead + _clip(str(p.get("text") or ""), words)
 
 
-_NAMED = re.compile(r"\b((?:[A-Z][\w&.]*\s+){1,5}(?:REIT|InvIT|Fund|Trust|Ltd|Limited|Bank|ETF|[A-Z][\w&.]*))'s\b")
+_NAMED = re.compile(r"\b((?:[A-Z][\w&.]* ){1,5}(?:REIT|InvIT|Fund|Trust|Ltd|Limited|Bank|ETF|[A-Z][\w&.]*))'s\b")
 
 
 def unheld_name(question: str) -> Optional[str]:
