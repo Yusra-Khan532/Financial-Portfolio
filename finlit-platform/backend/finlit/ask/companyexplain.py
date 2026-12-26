@@ -2328,6 +2328,12 @@ async def special_items(gw: Any, question: str, name: str, sym: str, summary: Di
                     got = measure_items(name, block, question, bool(_WHY.search(question or "")), lender, meant=meant)
             if got:
                 return got
+            from . import meaningmatch as MM               # the coordinator's cause 5: a results line meant leads with the quarter's results
+            ind = str(block.get("industry") or "")
+            if MM.entries(ind):
+                meant_line = MM.match(own_part(question), ind, drop=tokens(f"{name} {sym}"))["id"]
+                if MM.kind_of(ind, meant_line) == "results":
+                    return []                            # no special lead: the quarter's results lead, as for a results question
             parts = measure_parts(question)
             if not parts:            # a registry word of another industry, nothing held for it: the default does not open (None)
                 return None

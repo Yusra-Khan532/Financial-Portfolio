@@ -25,7 +25,7 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 DATA = Path(__file__).resolve().parent.parent / "kpireg" / "meaning"
 # the naive Bayes probability floor and lead, set by leave-one-out on the tuning two-thirds only (wrong at most 3% there); the held-out third
 # is reported by tests/test_meaning_match.py and never tuned on
-FLOOR, MARGIN = 0.4, 0.2
+FLOOR, MARGIN = 0.5, 0.3
 
 _STOP = set("""a an the of in on for to at by with and or but is are was were be been being do does did has have had it its it's this that these those
 i me my we our you your he she they them their what which who whom how much many when where why there here as from into about than then so
@@ -73,6 +73,9 @@ def words(text: str, drop: Iterable[str] = ()) -> List[str]:
     """The content words of a text: concept tokens for the lexicon's phrases, the rest stemmed and Hinglish mapped, stop words and the given
     words (the company's name) left out. Pure."""
     dropped = {_stem(x) for x in drop}
+    names = {str(x).lower() for x in drop if x}
+    if names:                     # the company's own words out first, so a phrase around them reads whole ("left of <X>'s income")
+        text = " ".join(w for w in (text or "").lower().replace("’", "'").split() if w.strip("?,.!").removesuffix("'s") not in names)
     out = []
     for w in re.findall(r"_[a-z]+_|[a-z][a-z'\-]*", concepts(text)):
         if w.startswith("_") and w.endswith("_") and len(w) > 2:
@@ -105,8 +108,10 @@ def entries(industry: str) -> Tuple[Dict[str, Any], ...]:
     if not ind:
         return ()
     res = _file("results.json")
+    none = _file("none.json")
     return tuple([dict(m, kind="registry") for m in ind.get("measures") or []]
-                 + [dict(m, kind="results") for m in res.get("measures") or [] if industry not in (m.get("not_for") or [])])
+                 + [dict(m, kind="results") for m in res.get("measures") or [] if industry not in (m.get("not_for") or [])]
+                 + [dict(m, kind="none") for m in none.get("measures") or [] if not m.get("for") or industry in m["for"]])
 
 
 def held_out(mid: str, phrase: str) -> bool:
@@ -191,12 +196,24 @@ def _index(industry: str) -> Optional["Bayes"]:
     return Bayes(es) if es else None
 
 
-def decide(ranked: Sequence[Tuple[float, str]], floor: float = FLOOR, margin: float = MARGIN) -> Optional[str]:
-    if not ranked or ranked[0][0] < floor:
+KNOWN = 0.6          # the share of the question's content words the model knows, below which it says none (the coordinator's cause 2)
+
+
+def decide(ranked: Sequence[Tuple[float, str]], floor: float = FLOOR, margin: float = MARGIN, known: float = 1.0) -> Optional[str]:
+    """The measure that leads, or None: below the floor, too close to the second, mostly words the model doesn't know, or the "not a
+    measure" class winning or coming within the margin (the coordinator's causes 2 and 3). Pure."""
+    if not ranked or ranked[0][0] < floor or known < KNOWN:
         return None
     if len(ranked) > 1 and ranked[0][0] - ranked[1][0] < margin:
         return None
+    if ranked[0][1] == "_none" or any(mid == "_none" and ranked[0][0] - p < margin for p, mid in ranked[1:]):
+        return None
     return ranked[0][1]
+
+
+def known_share(model: "Bayes", q: Sequence[str]) -> float:
+    """The share of the question's content words that any phrasing uses. Pure."""
+    return (sum(1 for t in q if t in model.vocab) / len(q)) if q else 0.0
 
 
 def qualified(question: str, mid: str, items: Sequence[Dict[str, Any]]) -> Optional[str]:
@@ -220,7 +237,7 @@ def match(question: str, industry: str, held: Optional[Iterable[str]] = None, dr
         return {"id": None, "ranked": [], "why": "no meaning file"}
     q = words(question, drop)
     ranked = idx.score(q)
-    mid = decide(ranked)
+    mid = decide(ranked, known=known_share(idx, q))
     items = entries(industry)
     if mid is None:
         return {"id": None, "ranked": ranked[:3], "why": "no clear match"}
@@ -228,6 +245,11 @@ def match(question: str, industry: str, held: Optional[Iterable[str]] = None, dr
     if qual:
         return {"id": None, "ranked": ranked[:3], "why": f"qualified: {qual}"}
     return {"id": mid, "ranked": ranked[:3], "why": None}
+
+
+def kind_of(industry: str, mid: Optional[str]) -> Optional[str]:
+    """"registry", "results" or "none" for a measure id of the industry's entries, else None. Pure apart from the data files."""
+    return next((m["kind"] for m in entries(industry) if m["id"] == mid), None) if mid else None
 
 
 def plain(industry: str, mid: str) -> Optional[str]:

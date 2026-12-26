@@ -222,7 +222,11 @@
    "business did",
    "money coming in from customers",
    "income from operations",
-   "total income"
+   "total income",
+   "interest earned",
+   "other income",
+   "aamdani",
+   "income"
   ],
   "DEBT": [
    "debt",
@@ -238,7 +242,12 @@
    "leverage",
    "indebted",
    "outstanding loans",
-   "loans on the books"
+   "loans on the books",
+   "borrowed funds",
+   "money borrowed",
+   "raised through bonds",
+   "udhaar",
+   "bonds"
   ],
   "PERSHARE": [
    "per share",
@@ -270,7 +279,52 @@
    "after tax",
    "after all costs",
    "after every cost",
-   "left for shareholders"
+   "left for shareholders",
+   "final profit",
+   "finally",
+   "aakhir mein"
+  ],
+  "PREPROVISION": [
+   "before provisions",
+   "pre provision",
+   "pre-provision",
+   "after running costs",
+   "after paying staff and expenses",
+   "kharche ke baad",
+   "left of income",
+   "income left",
+   "left after running costs",
+   "left after costs",
+   "after expenses",
+   "after operating expenses",
+   "operating expenses",
+   "running costs"
+  ],
+  "OFFERRATE": [
+   "interest rate",
+   "interest rates",
+   "rate offered",
+   "rates offered",
+   "fd rate",
+   "fd rates",
+   "fixed deposit rate",
+   "fixed deposit rates",
+   "loan rate",
+   "loan rates",
+   "home loan rate",
+   "car loan rate",
+   "savings rate",
+   "savings account rate",
+   "mclr",
+   "rd rate",
+   "rate will i get",
+   "credit card interest",
+   "emi rate",
+   "byaaj dar",
+   "personal loan interest",
+   "loan interest",
+   "interest charged",
+   "interest on loans to customers"
   ]
  }
 }

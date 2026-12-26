@@ -28,27 +28,33 @@ def test_every_measure_of_a_written_industry_has_its_meaning_and_8_to_15_ways_of
 
 
 def _held_out_report(ind):
+    """By group (the coordinator's bar): registry measures and results lines right / wrong / none; the "not a measure" class right when none."""
     es = M.entries(ind)
     model = M.Bayes(es, use=lambda mid, p: not M.held_out(mid, p))
-    c, pairs = collections.Counter(), collections.Counter()
+    c, pairs = collections.defaultdict(collections.Counter), collections.Counter()
     for m in es:
         for p in m["asks"]:
             if not M.held_out(m["id"], p):
                 continue
-            d = M.decide(model.score(M.words(p)))
-            k = "none" if d is None else ("right" if d == m["id"] else "wrong")
-            c[k] += 1
+            q = M.words(p)
+            d = M.decide(model.score(q), known=M.known_share(model, q))
+            if m["kind"] == "none":
+                k = "right" if d is None else "wrong"
+            else:
+                k = "none" if d is None else ("right" if d == m["id"] else "wrong")
+            c[m["kind"]][k] += 1
             if k == "wrong":
                 pairs[(m["id"], d)] += 1
     return c, pairs
 
 
-def test_the_held_out_third_is_reported_and_wrong_stays_at_most_3_percent():
+def test_the_held_out_third_is_reported_and_wrong_stays_at_most_3_percent_in_each_group():
     for ind in WRITTEN:
         c, pairs = _held_out_report(ind)
-        n = sum(c.values())
-        print(f"\n{ind} held-out: right {c['right']}/{n}, wrong {c['wrong']}, none {c['none']}; wrong pairs {dict(pairs)}")
-        assert n >= 40 and c["wrong"] / n <= 0.03, (c, pairs)
+        groups = {k: dict(v) for k, v in c.items()}
+        print(f"\n{ind} held-out by group: {groups}; wrong pairs {dict(pairs)}")
+        for grp, n in c.items():
+            assert sum(n.values()) >= 5 and n["wrong"] / sum(n.values()) <= 0.03, (grp, dict(n), pairs)
 
 
 def test_a_qualified_question_never_gets_the_plain_measure():
@@ -89,3 +95,27 @@ def test_wired_a_bank_question_is_matched_by_meaning_and_its_name_wins_first():
     assert X.match_measures("is Testco Bank getting cheap funding from savings accounts", blk, "Testco Bank Ltd", "TESTBANK") == ["casa"]
     assert X.match_measures("How is Testco Bank doing?", blk, "Testco Bank Ltd", "TESTBANK") == []          # nothing meant: none guessed
     assert X.match_measures("Testco Bank's retail NIM", blk, "Testco Bank Ltd", "TESTBANK") == []          # a qualifier: never the plain measure
+
+
+
+def test_results_lines_and_the_not_a_measure_class():
+    # the coordinator's causes 1 to 4, by class: a results line a bank files, a question mostly of unknown words, and "not a measure"
+    assert M.match("what is left of income after running costs", "Banks")["id"] == "operating_profit"
+    assert M.match("money borrowed other than deposits", "Banks")["id"] == "borrowings"
+    assert M.match("what interest rate does it pay on a one year fixed deposit", "Banks")["id"] is None
+    assert M.match("how many branches and atms does it run", "Banks")["id"] is None
+    assert M.match("zxq blorp frimble quarnish loans", "Banks")["id"] is None          # mostly words the model doesn't know
+    assert M.kind_of("Banks", "operating_profit") == "results" and M.kind_of("Banks", "nim") == "registry"
+
+
+async def test_a_results_line_meant_at_a_bank_leads_with_the_quarter_not_another_lead():
+    from finlit.ask import companyexplain as X
+    block = _bank_block({"nim": [{"quarter": "Q2 FY27", "periodEnd": "2026-09-30", "value": 3.1, "valueText": "3.10%", "status": "filed",
+                                  "document": {"kind": "Investor presentation", "filed": "2026-10-22", "page": 8}}]})
+
+    class GW:
+        async def json(self, path, params=None, subject=""):
+            return block if "kpi-registry" in path else {}
+    got = await X.special_items(GW(), "what is left of Testco Bank's income after running costs?", "Testco Bank Ltd", "TESTBANK", {}, "measure",
+                                {}, True)
+    assert got == []                                    # nothing special: the quarter's results lead

@@ -1,6 +1,6 @@
 {
  "industry": "*",
- "written": "B7, 26 Dec 2026: the quarterly results lines every company files, from their plain definitions; never from a question set; a line marked not_for is left out for those industries (a bank files no operating margin)",
+ "written": "B7, 26 Dec 2026: the quarterly results lines every company files, from their plain definitions; never from a question set; a line marked not_for is left out for those industries (a bank files no operating margin); widened to 15 ways each with the words a bank's results use (income, profit before provisions, borrowings other than deposits), 26 Dec 2026",
  "measures": [
   {
    "id": "revenue",
@@ -17,7 +17,10 @@
     "income from operations",
     "how big are its sales now",
     "kamai kitni hui bikri se",
-    "total income in the quarter"
+    "total income in the quarter",
+    "total income from interest and fees",
+    "how much income did it earn in the quarter",
+    "interest earned plus other income"
    ],
    "confused_with": [
     "net_profit",
@@ -39,7 +42,10 @@
     "is the business making money before tax and interest",
     "earnings from operations",
     "profit before depreciation",
-    "cash profit of the business"
+    "cash profit of the business",
+    "what is left of income after running costs",
+    "profit before provisions and tax",
+    "pre provision profit"
    ],
    "confused_with": [
     "net_profit",
@@ -61,7 +67,10 @@
     "how much is left from sales after costs",
     "margin squeeze",
     "pricing power on costs",
-    "core margin"
+    "core margin",
+    "margin on sales after running costs",
+    "how much of revenue is left after operating costs",
+    "what share of sales turns into operating profit"
    ],
    "confused_with": [
     "operating_profit",
@@ -86,7 +95,10 @@
     "did profits fall",
     "net earnings",
     "what is left after all costs",
-    "is it profitable"
+    "is it profitable",
+    "final profit for the quarter",
+    "what did it earn after provisions and tax",
+    "profit that finally belongs to shareholders"
    ],
    "confused_with": [
     "operating_profit",
@@ -108,7 +120,10 @@
     "per share profit",
     "how much profit backs each share",
     "share-level earnings",
-    "earnings on one share"
+    "earnings on one share",
+    "the share of profit that belongs to one share",
+    "profit for each share held",
+    "har share par kitna munafa"
    ],
    "confused_with": [
     "net_profit"
@@ -129,7 +144,10 @@
     "is debt going up",
     "leverage",
     "outstanding loans",
-    "how much has it borrowed"
+    "how much has it borrowed",
+    "money borrowed other than deposits",
+    "borrowed funds apart from deposits",
+    "how much has it raised through bonds and loans"
    ],
    "confused_with": [
     "net_profit"
