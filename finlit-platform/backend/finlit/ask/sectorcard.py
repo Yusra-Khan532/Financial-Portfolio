@@ -8,9 +8,11 @@ holds every part asked, but no card answered: the section card (cards.section_as
 This card takes one doc and two or more of its parts (the sector itself, its companies, its growth drivers, its risks, how it makes money,
 policy, demand), and gives the doc's own lines in the answer shape, each with the doc's section and date, the doc linked:
     lead          the overview's answer line (else the first part asked)
-    lead points   the company snapshots
-    What it means the growth drivers (or how companies make money)
-    Context       the risks (then policy, demand)
+    lead points   the company snapshots ("4 of the 9 company snapshots in FinLit's report", the companies section linked, when there are more)
+    What it means the growth drivers and how companies make money
+    Context       the risks, policy and demand
+Each point starts with its part ("Growth driver (…): …", "Risk (…): …") so the member sees which is which, and each part asked gets at least one
+point before any part gets a second (the coordinator's review of #2692, 26 Dec 2026); a part left out for space is named with its section linked.
 A part asked that the doc does not hold is said in one reason line, never filled. Describes the industry from FinLit's own report; never advises.
 Pure helpers tested in tests/test_sector_card_m9.py.
 """
@@ -32,6 +34,8 @@ PART_WORDS = {_stem(w) for w in """india indian sector sectors industry industri
 player players order orders their its it explain describe overview tell give me what what's is are the and of in on""".split()}
 MEANING_FROM = ("drivers", "money")
 CONTEXT_FROM = ("risk", "pol", "demand")
+LABEL = {"drivers": "Growth driver", "money": "How its companies make money", "risk": "Risk", "pol": "Policy", "demand": "Demand"}
+NOT_HELD = {"drivers": "growth drivers", "money": "notes on how its companies make money", "risk": "risks", "pol": "policy notes", "demand": "demand notes"}
 HELD_KEY = {"pol": "policy"}            # the topic word's key and the doc's section key, where they differ
 POINTS = 4
 
@@ -92,15 +96,45 @@ async def _section(conn: Any, doc: Doc, key: str, levels: Sequence[str]) -> Opti
         return None
     lead = (s["answer_line"] or "").strip() or sentences(pieces[0]["text"], 1)
     subs = [p for p in pieces if p["heading"] and p["heading"] != s["title"] and "(part " not in p["heading"] and (p["text"] or "").strip()]
-    points = [f"{p['heading']}: {sentences(p['text'], 1)} [{cite(doc, s['title'], p['heading'], p['as_of'])}]" for p in subs]
-    return {"title": s["title"], "view": s["view"], "access": s["access"], "lead": f"{lead} [{cite(doc, s['title'], '', s['as_of'])}]" if lead else "",
-            "points": points}
+    items = [(p["heading"], f"{sentences(p['text'], 1)} [{cite(doc, s['title'], p['heading'], p['as_of'])}]") for p in subs]
+    return {"title": s["title"], "view": s["view"], "access": s["access"], "key": key,
+            "lead": f"{lead} [{cite(doc, s['title'], '', s['as_of'])}]" if lead else "",
+            "points": [f"{h}: {t}" for h, t in items], "items": items}
 
 
 def _fu(doc: Doc, asked: Sequence[str]) -> List[str]:
     ask = {"risk": f"What are the main risks for {doc.name}?", "drivers": f"What drives growth in {doc.name}?",
            "cos": f"Which companies lead {doc.name}?", "money": f"How do {doc.name} companies make money?"}
     return [q for k, q in ask.items() if k not in asked][:2]
+
+
+def _link(doc: Doc, sec: Dict[str, Any], label: str) -> Dict[str, str]:
+    return {"to": f"{doc.slug}{'?view=full' if sec['view'] == 'full' else ''}#{sec['key']}", "label": f"Learn: {doc.name}, {label}"[:60]}
+
+
+def _part(doc: Doc, keys: Sequence[str], got: Dict[str, Optional[Dict[str, Any]]], most: int) -> Tuple[List[str], List[str], List[Dict[str, str]], str]:
+    """(the points, the lead points naming a part asked but not held or left out, their links, the reason line when none is held) for one
+    part of the answer. Each part asked gets one point before any gets a second, each point labelled with its part. Pure: tested."""
+    asked = [k for k in keys if k]
+    held = [k for k in asked if (got.get(k) or {}).get("items")]
+    if not held:
+        return [], [], [], (f"No {' or '.join(NOT_HELD[k] for k in asked)} are held in FinLit's report on {doc.name}." if asked else "")
+    queues = {k: [f"{LABEL[k]} ({h}): {t}" for h, t in got[k]["items"]] for k in held}
+    points: List[str] = []
+    used = {k: 0 for k in held}
+    while len(points) < most and any(used[k] < len(queues[k]) for k in held):
+        for k in held:
+            if len(points) < most and used[k] < len(queues[k]):
+                points.append(queues[k][used[k]])
+                used[k] += 1
+    notes = [f"No {NOT_HELD[k]} are held in FinLit's report on {doc.name}." for k in asked if k not in held]
+    links = []
+    for k in held:
+        if not used[k]:
+            sec = got[k]
+            notes.append(f"{LABEL[k]}: left out here for space; FinLit's report on {doc.name} has it in its section \"{sec['title']}\" (linked).")
+            links.append(_link(doc, sec, sec["title"]))
+    return points, notes, links, ""
 
 
 async def sector_card(conn: Any, keys: Sequence[str], doc: Doc, levels: Sequence[str]) -> Optional[Dict[str, Any]]:
@@ -112,24 +146,29 @@ async def sector_card(conn: Any, keys: Sequence[str], doc: Doc, levels: Sequence
     lead = first["lead"]
     if not lead:
         return None
-    lead_points = (got.get("cos") or {}).get("points", [])[:POINTS] if "cos" in keys else []
+    links: List[Dict[str, str]] = []
+    lead_points: List[str] = []
+    if "cos" in keys:
+        cos = got.get("cos")
+        every = (cos or {}).get("points", [])
+        lead_points = every[:POINTS] or [f"No company snapshots are held in FinLit's report on {doc.name}."]
+        if len(every) > POINTS:
+            lead_points.append(f"{POINTS} of the {len(every)} company snapshots in FinLit's report on {doc.name}; all {len(every)} are in its section "
+                               f"\"{cos['title']}\" (linked).")
+            links.append(_link(doc, cos, "companies"))
     missing: Dict[str, str] = {}
-    meaning_key = next((k for k in MEANING_FROM if k in keys), None)
-    meaning = (got.get(meaning_key) or {}).get("points", [])[:A.MOST["meaning"]] if meaning_key else []
-    if meaning_key and not meaning:
-        missing["meaning"] = f"No {('growth drivers' if meaning_key == 'drivers' else 'note on how its companies make money')} are held in FinLit's report on {doc.name}."
-    context: List[str] = []
-    for k in CONTEXT_FROM:
-        if k in keys:
-            context += (got.get(k) or {}).get("points", [])
-    context = context[:A.MOST["context"]]
-    if any(k in keys for k in CONTEXT_FROM) and not context:
-        missing["context"] = f"No risks or policy notes are held in FinLit's report on {doc.name}."
-    if "cos" in keys and not lead_points:
-        lead_points = [f"No company snapshots are held in FinLit's report on {doc.name}."]
+    meaning, m_notes, m_links, m_reason = _part(doc, [k for k in MEANING_FROM if k in keys], got, A.MOST["meaning"])
+    context, c_notes, c_links, c_reason = _part(doc, [k for k in CONTEXT_FROM if k in keys], got, A.MOST["context"])
+    if m_reason:
+        missing["meaning"] = m_reason
+    if c_reason:
+        missing["context"] = c_reason
+    lead_points += m_notes + c_notes
+    links += m_links + c_links
     parts = A.Parts(lead=lead, lead_points=lead_points, meaning=meaning, context=context, followups=_fu(doc, keys), missing=missing)
     view = first["view"]
-    card = {"kind": "sector", "text": A.render(parts), "pages": [{"to": f"{doc.slug}{'?view=full' if view == 'full' else ''}", "label": f"Learn: {doc.name}"[:60]}],
+    card = {"kind": "sector", "text": A.render(parts),
+            "pages": [{"to": f"{doc.slug}{'?view=full' if view == 'full' else ''}", "label": f"Learn: {doc.name}"[:60]}] + links,
             "sources": ["search_documents"], "shared": True, "access": first["access"], "subject": doc_subject(doc)}
     if A.enabled():
         card.update(followups=parts.followups, parts=parts.as_dict())

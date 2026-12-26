@@ -38,11 +38,14 @@ SECTIONS = {
 
 
 class Conn:
+    def __init__(self, sections=None):
+        self.sections = sections or SECTIONS
+
     async def fetch(self, sql, *args):
         doc, key = args[0], (args[1] if "FROM doc_section" in sql else args[2])
-        if doc not in ("AD", "CEM") or key not in SECTIONS:
+        if doc not in ("AD", "CEM") or key not in self.sections:
             return []
-        title, line, subs = SECTIONS[key]
+        title, line, subs = self.sections[key]
         if "FROM doc_section" in sql:
             return [{"view": "full", "section_key": key, "title": title, "access": "free", "as_of": ASOF, "answer_line": line}]
         return [{"heading": title, "text": line, "table_rows": None, "as_of": ASOF}] + \
@@ -81,8 +84,10 @@ async def test_q7_the_docs_own_lines_in_the_answer_shape_each_cited():
     assert "1. What it means" in lines and "2. Context" in lines
     means = lines[lines.index("1. What it means") + 1:lines.index("2. Context") - 1]
     assert len(means) == 2 and all("Growth drivers" in l for l in means)
+    assert means[0].startswith("- Growth driver (The capital budget): The government's capital budget")     # each point names its part
     ctx = lines[lines.index("2. Context") + 1:]
     assert len(ctx) == 3 and all("Risks and who is most exposed" in l and "· 24 Dec 2026]" in l for l in ctx)
+    assert all(l.startswith("- Risk (") for l in ctx)
     assert c["pages"] == [{"to": "/learn/sectors/capital-goods/aerospace-defense?view=full", "label": "Learn: Aerospace & Defense"}]
     assert c["kind"] == "sector" and c["subject"]["kind"] in ("industry", "sector")
     from finlit.ask import answershape as A
@@ -93,6 +98,49 @@ async def test_a_part_the_doc_does_not_hold_is_said_and_no_part_means_no_card():
     c = await SC.sector_card(Conn(), ["overview", "cos", "money"], AD, ["free"])         # "money" not held in this doc's rows
     assert "1. What it means" in c["text"] and c["text"].splitlines()[c["text"].splitlines().index("1. What it means") + 1].startswith("- No ")
     assert await SC.sector_card(Conn(), ["money", "demand"], AD, ["free"]) is None
+
+
+MORE = {**SECTIONS,
+        "cos": ("Company snapshots", "Six listed makers.", [(f"Maker {i}", f"Maker {i} builds parts.") for i in range(1, 7)]),
+        "policy": ("Policy and regulation", "Policy sets what must be bought from Indian makers.",
+                   [("Positive indigenisation lists", "Items on the lists must be bought from Indian makers."),
+                    ("Export licences", "Exports need a licence.")])}
+
+
+async def test_more_company_snapshots_than_shown_are_counted_and_the_section_linked():
+    c = await SC.sector_card(Conn(MORE), ["overview", "cos"], AD, ["free"])
+    lines = c["text"].splitlines()
+    assert [l for l in lines if l.startswith("- Maker ")] == [l for l in lines if l.startswith("- Maker ")][:4] and \
+        sum(1 for l in lines if l.startswith("- Maker ")) == 4
+    assert ("- 4 of the 6 company snapshots in FinLit's report on Aerospace & Defense; all 6 are in its section \"Company snapshots\" (linked)."
+            in lines)
+    assert {"to": "/learn/sectors/capital-goods/aerospace-defense?view=full#cos", "label": "Learn: Aerospace & Defense, companies"} in c["pages"]
+
+
+async def test_risks_and_policy_asked_each_get_a_point_labelled_with_its_part():
+    c = await SC.sector_card(Conn(MORE), ["overview", "risk", "pol"], AD, ["free"])
+    lines = c["text"].splitlines()
+    ctx = lines[lines.index("1. Context") + 1:] if "1. Context" in lines else lines[lines.index("2. Context") + 1:]
+    assert len(ctx) == 3
+    assert ctx[0].startswith("- Risk (Order delays): ") and ctx[1].startswith("- Policy (Positive indigenisation lists): ")
+    assert ctx[2].startswith("- Risk (One buyer): ")                 # a second risk only after policy has its first point
+    assert not any("left out" in l for l in lines)
+
+
+async def test_a_part_asked_and_not_held_is_named_beside_the_parts_held():
+    c = await SC.sector_card(Conn(), ["overview", "risk", "pol"], AD, ["free"])          # no policy section in this doc
+    lines = c["text"].splitlines()
+    assert "- No policy notes are held in FinLit's report on Aerospace & Defense." in lines
+    assert all(l.startswith("- Risk (") for l in lines[lines.index("1. Context") + 1:])
+
+
+def test_a_part_left_out_for_space_is_named_with_its_link():
+    got = {"risk": {"title": "Risks", "view": "full", "key": "risk", "items": [("Order delays", "A delay. [c]")]},
+           "pol": {"title": "Policy and regulation", "view": "full", "key": "policy", "items": [("Lists", "Lists. [c]")]}}
+    points, notes, links, reason = SC._part(AD, ["risk", "pol"], got, 1)
+    assert points == ["Risk (Order delays): A delay. [c]"] and reason == ""
+    assert notes == ["Policy: left out here for space; FinLit's report on Aerospace & Defense has it in its section \"Policy and regulation\" (linked)."]
+    assert links == [{"to": "/learn/sectors/capital-goods/aerospace-defense?view=full#policy", "label": "Learn: Aerospace & Defense, Policy and regulation"}]
 
 
 async def test_library_card_answers_o2_with_it(monkeypatch):
