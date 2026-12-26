@@ -27,6 +27,13 @@ pg = pytest.mark.integration
 SMALL = "claude-haiku-5-5"
 
 
+async def counters(r, **micro):
+    """Today's spend counters as the server keeps them: every engine's, each marked as restored from ask_cost_log (engines.seed)."""
+    day = engines.today_ist()
+    for e in engines.ENGINES:
+        await r.hset(f"ask:usage:{day}:{e}", mapping={"spent_micro": micro.get(e, 0), engines.SEED_FIELD: 1})
+
+
 # ------------------------------------------------------------------------------------------------------------------ the rule
 
 def test_no_budget_or_zero_means_no_outside_answer():
@@ -98,7 +105,7 @@ async def test_several_answers_at_once_cannot_all_slip_under_the_budget(app):  #
     r = app.state.store.redis
     day = engines.today_ist()
     await r.delete(f"ask:reserved:{day}:claude", f"ask:usage:{day}:claude")
-    await r.hset(f"ask:usage:{day}:claude", "spent_micro", 1_850_000)                  # $1.85 spent of $2
+    await counters(r, claude=1_850_000)                                                  # $1.85 spent of $2
     cfg = {"budgets": {"claude": 2.0}}
     got = await asyncio.gather(*[engines.reserve(r, cfg, "claude", 0.04) for _ in range(8)])
     started = [k for why, k in got if why is None]
@@ -118,8 +125,7 @@ async def test_answers_on_two_engines_at_once_share_one_total(app):  # noqa: F81
     r, day = app.state.store.redis, engines.today_ist()
     names = [f"ask:reserved:{day}:{e}" for e in (*engines.ENGINES, "total")] + [f"ask:usage:{day}:{e}" for e in engines.ENGINES]
     await r.delete(*names)
-    await r.hset(f"ask:usage:{day}:claude", "spent_micro", 1_000_000)                    # $1.00 on Claude
-    await r.hset(f"ask:usage:{day}:openai", "spent_micro", 850_000)                      # $0.85 on ChatGPT: $1.85 of the $2 total
+    await counters(r, claude=1_000_000, openai=850_000)                                  # $1.00 on Claude, $0.85 on ChatGPT: $1.85 of the $2 total
     cfg = {"budgets": {"claude": 2.0, "openai": 2.0, "total": 2.0}}
     got = await asyncio.gather(*[engines.reserve(r, cfg, e, 0.04) for e in ("claude", "openai") * 4])
     assert sum(1 for why, _ in got if why is None) == 3                                   # 1.85 + 3 x 0.04 = 1.97; each engine alone had room for more
@@ -141,6 +147,10 @@ async def test_an_attempt_thrown_away_is_still_added_to_the_spend(app, monkeypat
     r = app.state.store.redis
     day = engines.today_ist()
     await r.delete(f"ask:reserved:{day}:claude", f"ask:usage:{day}:claude")
+    await counters(r)
+    pool = app.state.store.pool
+    async with pool.acquire() as c:
+        before = await c.fetchval("SELECT count(*) FROM ask_cost_log WHERE kind = 'extra' AND engine = 'claude'")
     usage = {"input": 10_000, "output": 2_000, "cache_read": 0, "cache_write": 0, "web_searches": 0}
 
     async def empty(*a, **k):
@@ -151,8 +161,10 @@ async def test_an_attempt_thrown_away_is_still_added_to_the_spend(app, monkeypat
     async def emit(*a):
         return None
     out = await engines.answer("claude", st, {"mode": "claude", "budgets": {"claude": 2.0}, "fallback": False}, None, [], emit, [], "low",
-                               None, allow_fallback=True, redis=r)
+                               None, allow_fallback=True, redis=r, pool=pool)
     assert not out["text"]
+    async with pool.acquire() as c:                     # and in ask_cost_log, so it survives Redis
+        assert await c.fetchval("SELECT count(*) FROM ask_cost_log WHERE kind = 'extra' AND engine = 'claude'") == before + 1
     assert int(await r.hget(f"ask:usage:{day}:claude", "spent_micro") or 0) == int(round(engines.cost(st.ask_model, usage) * 1e6)) > 0
     assert int(await r.get(f"ask:reserved:{day}:claude") or 0) == 0
     await r.delete(f"ask:reserved:{day}:claude", f"ask:usage:{day}:claude")
@@ -178,7 +190,7 @@ async def test_a_spend_that_cannot_be_read_spends_nothing(w1, monkeypatch):  # n
     client = FakeClient([{"text": ["P/E is the share price divided by the earnings per share."]}])
     enable(w1, client)
 
-    async def unreadable(redis):
+    async def unreadable(redis, pool=None):
         return None
     monkeypatch.setattr(engines, "spent_today", unreadable)
     m = await signed_in(w1, "cap-unknown@example.com", plan="gold")
@@ -264,3 +276,143 @@ async def test_a_reservation_refused_after_the_check_still_gives_the_answer_card
     done = ev[-1][1]
     assert client.calls == [] and done["engine"] == "card" and done["reason"] == "budget" and done["counted"] is False
     assert (await failed_today(w1)).get("reason:budget") == 1
+
+
+# ------------------------------------------------------------------------------------------------------------------ the coordinator's holes (26 Dec)
+async def _log_spend(pool, usd: float) -> int:
+    async with pool.acquire() as c:
+        return await c.fetchval("INSERT INTO ask_cost_log (day, engine, model, kind, cost_usd) VALUES ($1, 'claude', $2, 'question', $3) RETURNING id",
+                                __import__("datetime").date.fromisoformat(engines.today_ist()), SMALL, usd)
+
+
+@pg
+async def test_a_redis_restart_mid_day_does_not_give_another_budget(w1):  # noqa: F811
+    """Hole 1: Redis keeps nothing on disk on the server; after a restart the day's counters are gone. $1.95 is in ask_cost_log: the counters
+    are restored from it before the check, and the next answer does not start."""
+    client = FakeClient([{"text": ["x"]}])
+    enable(w1, client)
+    r, day, pool = w1.state.store.redis, engines.today_ist(), w1.state.store.pool
+    engines._cfg.update(value={**engines.DEFAULT, "mode": "claude", "budgets": {"claude": 2.0}}, at=1e12)
+    row = await _log_spend(pool, 1.95)
+    await r.delete(*[f"ask:usage:{day}:{e}" for e in engines.ENGINES], f"ask:reserved:{day}:claude", f"ask:reserved:{day}:total")   # the restart
+    engines.reset()
+    engines._cfg.update(value={**engines.DEFAULT, "mode": "claude", "budgets": {"claude": 2.0}}, at=1e12)
+    try:
+        m = await signed_in(w1, "cap-restart@example.com", plan="gold")
+        _, ev = await ask(m, "How is Reliance doing?", symbol="RELIANCE")
+        assert client.calls == [] and ev[-1][1]["reason"] == "budget" and ev[-1][1]["engine"] == "finlit-data"
+        assert int(await r.hget(f"ask:usage:{day}:claude", "spent_micro")) >= 1_950_000           # restored, marked
+        assert await r.hget(f"ask:usage:{day}:claude", engines.SEED_FIELD)
+    finally:
+        async with pool.acquire() as c:
+            await c.execute("DELETE FROM ask_cost_log WHERE id = $1", row)
+        await r.delete(*[f"ask:usage:{day}:{e}" for e in engines.ENGINES])
+
+
+@pg
+async def test_redis_counters_gone_and_postgres_unreadable_start_nothing(w1, monkeypatch):  # noqa: F811
+    client = FakeClient([{"text": ["x"]}])
+    enable(w1, client)
+    r, day = w1.state.store.redis, engines.today_ist()
+    await r.delete(*[f"ask:usage:{day}:{e}" for e in engines.ENGINES])
+    engines.reset()
+
+    async def down(pool):
+        raise OSError("postgres is down")
+    monkeypatch.setattr(engines, "logged_today", down)
+    assert await engines.seed(r, w1.state.store.pool) is False
+    assert await engines.spent_today(r, w1.state.store.pool) is None
+    m = await signed_in(w1, "cap-bothdown@example.com", plan="gold")
+    _, ev = await ask(m, "How is Reliance doing?", symbol="RELIANCE")
+    assert client.calls == [] and ev[-1][1]["reason"] == "spend_unknown"
+
+
+@pg
+async def test_a_counter_that_vanishes_after_the_check_stops_the_reservation(app):  # noqa: F811
+    r, day = app.state.store.redis, engines.today_ist()
+    await counters(r)
+    await r.hdel(f"ask:usage:{day}:openai", engines.SEED_FIELD)                     # evicted between the check and the start
+    assert (await engines.reserve(r, {"budgets": {"claude": 2.0}}, "claude", 0.04))[0] == "spend_unknown"
+    assert await engines.headroom(r, {"budgets": {"claude": 2.0}}, "claude", 0.04) == "spend_unknown"
+    assert int(await r.get(f"ask:reserved:{day}:claude") or 0) == 0
+    await r.delete(*[f"ask:usage:{day}:{e}" for e in engines.ENGINES])
+
+
+@pg
+async def test_the_reservation_is_held_until_the_cost_is_recorded(app, monkeypatch):  # noqa: F811
+    """Hole 2: between the end of an answer and record() writing its cost, its reservation still counts; a rewrite reserves its own."""
+    r, day = app.state.store.redis, engines.today_ist()
+    await r.delete(f"ask:reserved:{day}:claude", f"ask:reserved:{day}:total")
+    await counters(r)
+    usage = {"input": 1_000, "output": 200, "cache_read": 0, "cache_write": 0, "web_searches": 0}
+
+    async def ok(*a, **k):
+        return {"text": "An answer.", "stop": "end_turn", "usage": usage, "tools": [], "calls": []}
+    monkeypatch.setattr(engines, "_run_one", ok)
+
+    async def emit(*a):
+        return None
+    cfg, holds = {"mode": "claude", "budgets": {"claude": 2.0}, "fallback": False}, []
+    await engines.answer("claude", _settings(), cfg, None, [], emit, [], "low", None, redis=r, holds=holds)
+    first = int(await r.get(f"ask:reserved:{day}:claude") or 0)
+    assert len(holds) == 1 and first > 0                                             # still held: the cost is not recorded yet
+    await engines.answer("claude", _settings(), cfg, None, [], emit, [], "low", None, allow_fallback=False, redis=r, holds=holds)   # a rewrite
+    assert len(holds) == 2 and int(await r.get(f"ask:reserved:{day}:claude")) == 2 * first
+    await engines.release_holds(r, holds)
+    assert holds == [] and int(await r.get(f"ask:reserved:{day}:claude") or 0) == 0
+    await counters(r, claude=1_999_000)                                              # a rewrite that may not start raises the cap's reason
+    with pytest.raises(engines.Capped):
+        await engines.answer("claude", _settings(), cfg, None, [], emit, [], "low", None, allow_fallback=False, redis=r, holds=holds)
+    assert holds == []
+    await r.delete(*[f"ask:usage:{day}:{e}" for e in engines.ENGINES])
+
+
+@pg
+async def test_after_an_answer_nothing_stays_reserved_and_its_cost_is_counted(w1):  # noqa: F811
+    client = FakeClient([{"text": ["P/E is the share price divided by the earnings per share."]}])
+    enable(w1, client)
+    r, day = w1.state.store.redis, engines.today_ist()
+    await r.delete(f"ask:reserved:{day}:claude", f"ask:reserved:{day}:total")
+    m = await signed_in(w1, "cap-held@example.com", plan="gold")
+    await ask(m, "What is P/E?")
+    assert len(client.calls) == 1
+    await asyncio.sleep(0.2)
+    assert int(await r.get(f"ask:reserved:{day}:claude") or 0) == 0 and int(await r.get(f"ask:reserved:{day}:total") or 0) == 0
+
+
+@pg
+async def test_a_reservation_given_back_after_it_expired_never_goes_below_zero(app):  # noqa: F811
+    """Hole 3: release() after the key expired (RESERVE_TTL) made it negative, which let extra answers through."""
+    r, day = app.state.store.redis, engines.today_ist()
+    await counters(r, claude=1_850_000)
+    cfg = {"budgets": {"claude": 2.0}}
+    why, k = await engines.reserve(r, cfg, "claude", 0.04)
+    assert why is None
+    await r.delete(*k)                                                               # expired
+    await engines.release(r, k, 40_000)
+    assert int(await r.get(f"ask:reserved:{day}:claude") or 0) == 0
+    got = await asyncio.gather(*[engines.reserve(r, cfg, "claude", 0.04) for _ in range(8)])
+    assert sum(1 for w, _ in got if w is None) == 3                                  # as many as before, not more
+    for _, kk in got:
+        await engines.release(r, kk, 40_000)
+    await r.delete(*[f"ask:usage:{day}:{e}" for e in engines.ENGINES])
+
+
+@pg
+async def test_a_failed_counter_write_makes_the_next_check_restore_from_postgres(app):  # noqa: F811
+    from finlit.ask import api as ask_api
+    r, day = app.state.store.redis, engines.today_ist()
+    await counters(r)
+
+    class Half:
+        def __getattr__(self, n):
+            return getattr(r, n)
+
+        def pipeline(self, *a, **k):
+            raise OSError("the counter write failed")
+
+    class S:
+        redis, pool = Half(), None
+    await ask_api.record(S(), {"usage": {"input": 10, "output": 5}, "engine": "claude", "model": SMALL})
+    assert not await r.hget(f"ask:usage:{day}:claude", engines.SEED_FIELD)           # marks gone: the next check restores from ask_cost_log
+    await r.delete(*[f"ask:usage:{day}:{e}" for e in engines.ENGINES])

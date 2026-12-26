@@ -137,6 +137,14 @@ round at 40,000 new input tokens, the prefix written once, the whole output room
 heavy question), atomically against both budgets and on both server workers, and gives it back when it ends; an attempt whose answer is thrown
 away still adds its cost to the day's spend. The worst overshoot: one answer can pass its reservation only by input beyond 40,000 tokens a
 round, so a day ends at most a few cents over the total, never by the number of answers running at once. Tests: `backend/tests/test_writer_cap.py`.
+The day's spend survives Redis (the coordinator's holes, 26 Dec 2026): on the server Redis keeps nothing on disk and can be restarted by a
+deploy, so every check needs each engine's counter marked as restored from `ask_cost_log` (the durable record, which now also holds a row of
+kind `extra` for every attempt no answer row records); a missing mark restores it once, atomically, to the larger of the two (`engine.seed`),
+and neither readable means no outside answer. A reservation is held until `record()` has written the cost; each rewrite (stance, growth,
+not-disclosed) reserves its own, and one that may not start keeps the first answer with its correction; a reservation given back after it
+expired never goes below 0. A failed counter write in `record()` removes the marks, so the next check restores from Postgres. No other paid
+call runs in an ask when only "ask" is outside: the re-ranker (`rerank`) and the question vector (`query_vector`) are features of their own,
+set to local by migration 345 (so the global switch lets only "ask" out), and web searches are inside each answer's cost.
 
 **Account data stays home (W1b, PR "FinLit AI W1b").** The outside writer never receives the member's account data. Measured on the full
 request before the change (24 Dec 2026): no name, email, phone or member id was sent, but the plan was in the context line, five account tools

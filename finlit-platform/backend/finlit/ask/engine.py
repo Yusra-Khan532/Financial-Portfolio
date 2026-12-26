@@ -295,6 +295,79 @@ def reserve_usd(model: str, rounds: int, max_tokens: int) -> float:
                  + 2 * WEB_PRICES[engine_of_model(model)], 6)
 
 
+# The day's spend survives Redis (the coordinator, 26 Dec 2026): on the server Redis keeps nothing on disk and evicts the least used keys, and a
+# deploy can restart it, so ask:usage:<day>:<engine> can vanish mid-day and read as $0. The durable record is ask_cost_log in Postgres (every
+# answer's row, and a row for every attempt thrown away). Each engine's counter carries a "seeded" field, set only when it has been raised to
+# at least the day's sum in ask_cost_log; it vanishes with the counter. Every check (spent_today, headroom, reserve) needs all three marks,
+# and seed() sets them once, atomically, raising each counter to the larger of the two. Neither readable: "spend_unknown", nothing starts.
+SEED_FIELD = "seeded"
+USAGE_TTL = 120 * 86400
+_SEED_LUA = """
+for i = 1, #KEYS do
+  local cur = tonumber(redis.call('hget', KEYS[i], 'spent_micro') or '0')
+  local pg = tonumber(ARGV[i])
+  if pg > cur then redis.call('hset', KEYS[i], 'spent_micro', pg) end
+  redis.call('hset', KEYS[i], 'seeded', 1)
+  redis.call('expire', KEYS[i], tonumber(ARGV[#KEYS + 1]))
+end
+return 1
+"""
+_RELEASE_LUA = """
+for i = 1, #KEYS do
+  local v = redis.call('decrby', KEYS[i], tonumber(ARGV[1]))
+  if v <= 0 then redis.call('del', KEYS[i]) end
+end
+return 1
+"""
+
+
+def _usage_keys(day: str) -> List[str]:
+    return [f"ask:usage:{day}:{e}" for e in ENGINES]
+
+
+async def logged_today(pool) -> Dict[str, int]:
+    """Today's spend per engine in millionths of a dollar from ask_cost_log (the durable record). Raises when Postgres cannot be read."""
+    day = today_ist()
+    out = {e: 0 for e in ENGINES}
+    async with pool.acquire() as conn:
+        rows = await conn.fetch("SELECT engine, COALESCE(sum(cost_usd), 0) AS usd FROM ask_cost_log WHERE day = $1 GROUP BY engine",
+                                date.fromisoformat(day))
+    for r in rows:
+        if r["engine"] in out:
+            out[r["engine"]] = int(round(float(r["usd"]) * 1e6))
+    return out
+
+
+async def seed(redis, pool) -> bool:
+    """True when every engine's counter for today is marked as holding at least the day's sum in ask_cost_log (seeding it now if a mark is
+    missing: after a Redis restart or an eviction). False when that cannot be made sure: the cap then fails closed."""
+    ks = _usage_keys(today_ist())
+    try:
+        async with redis.pipeline(transaction=False) as p:
+            for k in ks:
+                p.hget(k, SEED_FIELD)
+            marks = await p.execute()
+    except Exception:
+        log.warning("ask engine: today's spend could not be read, so no outside answer starts", exc_info=True)
+        return False
+    if all(marks):
+        return True
+    if pool is None:
+        return False
+    try:
+        logged = await logged_today(pool)
+    except Exception:
+        log.warning("ask engine: today's spend is not in Redis and ask_cost_log could not be read, so no outside answer starts", exc_info=True)
+        return False
+    try:
+        await redis.eval(_SEED_LUA, len(ks), *ks, *[logged[e] for e in ENGINES], USAGE_TTL)
+    except Exception:
+        log.warning("ask engine: today's spend could not be restored in Redis, so no outside answer starts", exc_info=True)
+        return False
+    log.info("ask engine: today's spend restored from ask_cost_log (%s)", {e: logged[e] / 1e6 for e in ENGINES})
+    return True
+
+
 async def reserve(redis, cfg: Dict[str, Any], engine: str, usd: float) -> Tuple[Optional[str], Optional[Tuple[str, str]]]:
     """(why not, reservation keys): reserves `usd` for one attempt by `engine`, against its own budget and the daily total of every engine,
     or says why it may not start (CAP_REASONS). Atomic across workers: the reservation is added first and the check made on totals that
@@ -310,12 +383,16 @@ async def reserve(redis, cfg: Dict[str, Any], engine: str, usd: float) -> Tuple[
                 p.incrby(k, micro)
                 p.expire(k, RESERVE_TTL)
             for e in ENGINES:
-                p.hget(f"ask:usage:{day}:{e}", "spent_micro")
+                p.hmget(f"ask:usage:{day}:{e}", "spent_micro", SEED_FIELD)
             got = await p.execute()
     except Exception:
         log.warning("ask engine: the budget could not be checked, so no outside answer starts", exc_info=True)
         return "spend_unknown", None
-    held, held_all, spent = int(got[0]), int(got[2]), {e: int(v or 0) for e, v in zip(ENGINES, got[4:])}
+    held, held_all = int(got[0]), int(got[2])
+    if not all(m for _, m in got[4:]):           # a counter vanished since the check (a Redis restart): its spend is not known
+        await release(redis, keys_, micro)
+        return "spend_unknown", None
+    spent = {e: int(v or 0) for e, (v, _) in zip(ENGINES, got[4:])}
     if spent[engine] + held > int(round(cap * 1e6)) or sum(spent.values()) + held_all > int(round(daily_total(cfg) * 1e6)):
         await release(redis, keys_, micro)
         return "budget", None
@@ -329,32 +406,51 @@ async def headroom(redis, cfg: Dict[str, Any], engine: str, usd: float) -> Optio
     try:
         async with redis.pipeline(transaction=False) as p:
             for e in ENGINES:
-                p.hget(f"ask:usage:{day}:{e}", "spent_micro")
+                p.hmget(f"ask:usage:{day}:{e}", "spent_micro", SEED_FIELD)
             p.get(f"ask:reserved:{day}:{engine}")
             p.get(f"ask:reserved:{day}:{TOTAL}")
             got = await p.execute()
     except Exception:
         log.warning("ask engine: the budget could not be checked, so no outside answer starts", exc_info=True)
         return "spend_unknown"
-    spent = {e: int(v or 0) / 1e6 for e, v in zip(ENGINES, got)}
+    if not all(m for _, m in got[:3]):
+        return "spend_unknown"
+    spent = {e: int(v or 0) / 1e6 for e, (v, _) in zip(ENGINES, got)}
     mine, every = int(got[3] or 0) / 1e6, int(got[4] or 0) / 1e6
     return blocked(cfg, engine, spent, reserved=mine, one=usd) or ("budget" if sum(spent.values()) + every + usd >= daily_total(cfg) else None)
 
 
-async def settle(redis, engine: str, usd: float) -> None:
-    """Adds the cost of an attempt that was thrown away to the engine's spend for the day (the budget reads it)."""
+async def settle(redis, engine: str, usd: float, pool=None, model: str = "") -> None:
+    """Adds the cost of an attempt no member's answer row records (thrown away, or an answer not kept) to the engine's spend for the day: in
+    Redis (the budget reads it) and as a row of ask_cost_log (kind "extra"), so it survives Redis too."""
+    if usd <= 0 or engine not in ENGINES:
+        return
     try:
         await redis.hincrby(f"ask:usage:{today_ist()}:{engine}", "spent_micro", int(round(usd * 1e6)))
     except Exception:   # nosec B110 - the next reserve() fails closed if Redis is down
         log.warning("ask engine: a thrown-away attempt's cost could not be added to today's spend")
+    if pool is not None:
+        try:
+            async with pool.acquire() as conn:
+                await conn.execute("INSERT INTO ask_cost_log (day, engine, model, kind, cost_usd, exact, stop) VALUES ($1, $2, $3, 'extra', $4, false, 'extra')",
+                                   date.fromisoformat(today_ist()), engine, model[:80], round(usd, 6))
+        except Exception:   # nosec B110 - Redis holds it for the day; only a Redis restart could then lose it
+            log.warning("ask engine: a thrown-away attempt's cost could not be written to ask_cost_log", exc_info=True)
+
+
+async def release_holds(redis, holds: Optional[List[Tuple[Any, int]]]) -> None:
+    """Gives back the reservations an answer kept until its cost was recorded (ask/api.py, after record())."""
+    while holds:
+        keys_, micro = holds.pop()
+        await release(redis, keys_, micro)
 
 
 async def release(redis, keys_: Optional[Tuple[str, ...]], micro: int) -> None:
-    if not keys_:
+    """Gives a reservation back. Never below 0: a reservation that already expired (RESERVE_TTL) is not taken off the others'."""
+    if not keys_ or redis is None:
         return
     try:
-        for k in keys_:
-            await redis.decrby(k, micro)
+        await redis.eval(_RELEASE_LUA, len(keys_), *keys_, int(micro))
     except Exception:   # nosec B110 - the reservation expires on its own (RESERVE_TTL)
         log.warning("ask engine: a budget reservation could not be given back (it expires in %ss)", RESERVE_TTL)
 
@@ -425,7 +521,8 @@ def no_answer(result: Dict[str, Any]) -> Optional[str]:
 
 async def answer(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[str, Any]], emit, prefetched: Optional[List[Any]], effort: str,
                  claude_client, allow_fallback: bool = True, budget: Optional["service.Budget"] = None,
-                 spent: Optional[Dict[str, float]] = None, max_tokens: Optional[int] = None, on_failure=None, redis=None) -> Dict[str, Any]:
+                 spent: Optional[Dict[str, float]] = None, max_tokens: Optional[int] = None, on_failure=None, redis=None, pool=None,
+                 holds: Optional[List[Tuple[Any, int]]] = None) -> Dict[str, Any]:
     """One answer by `engine`, with the next engine of the fallback order standing in when the switch allows it (each stand-in tried once, in
     turn). Returns service.answer's result plus "engine" and "model" (and "fellBack", the engine that failed first); when every engine failed,
     the last provider error reaches the caller, or the last result with no text (the caller's no-model rungs answer then, ask/ladder.py).
@@ -438,7 +535,9 @@ async def answer(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[s
 
     The daily cap: with `redis` (ask/api.py always passes it), every attempt, a stand-in's too, first reserves its worst cost (reserve()); an
     engine that may not start is a failure with the cap's reason, and the next one is tried. An attempt whose result is thrown away still cost
-    money: its cost is added to that engine's spend for the day (the answer that is kept is recorded by ask/api.py's record())."""
+    money: its cost is added to that engine's spend for the day (the answer that is kept is recorded by ask/api.py's record()). With `holds`, the
+    reservation of the attempt whose result is returned is kept there, not given back, until ask/api.py has recorded its cost (so between the
+    end of an answer and its record nothing slips under the cap)."""
     from . import ladder
     started = time.monotonic()
     wrote = False
@@ -487,7 +586,7 @@ async def answer(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[s
         except provider_errors() as e:
             await release(redis, held, micro)
             if redis is not None and wrote:          # words were written, so tokens were paid for; their count is unknown: the reservation stays spent
-                await settle(redis, now, micro / 1e6)
+                await settle(redis, now, micro / 1e6, pool, model_of(now, st, cfg))
             why, last_exc, last_result = ("after_words" if wrote else ladder.reason_of(e)), e, None
             if not allow_fallback:
                 raise
@@ -495,8 +594,11 @@ async def answer(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[s
             await release(redis, held, micro)
             raise
         else:
-            await release(redis, held, micro)
             why = no_answer(result)
+            if holds is not None and held and (why is None or not allow_fallback):
+                holds.append((held, micro))          # given back once its cost is recorded (or added as "extra" when it is not)
+            else:
+                await release(redis, held, micro)
             if why is None:
                 messages[:] = trial
                 out = {**result, "engine": now, "model": model_of(now, st, cfg)}
@@ -504,7 +606,7 @@ async def answer(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[s
                     out["fellBack"] = first_failed
                 return out
             if redis is not None and allow_fallback:  # thrown away below (a stand-in or the data rung answers), but paid for
-                await settle(redis, now, cost(model_of(now, st, cfg), result.get("usage") or {}))
+                await settle(redis, now, cost(model_of(now, st, cfg), result.get("usage") or {}), pool, model_of(now, st, cfg))
             last_exc, last_result = None, {**result, "engine": now, "model": model_of(now, st, cfg)}
             if not allow_fallback:
                 messages[:] = trial
@@ -574,7 +676,7 @@ def today_ist() -> str:
     return datetime.now(IST).date().isoformat()
 
 
-async def spent_today(redis) -> Optional[Dict[str, float]]:
+async def spent_today(redis, pool=None) -> Optional[Dict[str, float]]:
     """Today's spend per engine in US dollars (India time), from the daily counters ask/api.py's record() keeps; read at most every 30 seconds
     (the hard check is reserve(), read fresh for every attempt). Unreadable: None, and nothing outside starts (the cap fails closed; it used
     to count as 0)."""
@@ -582,9 +684,14 @@ async def spent_today(redis) -> Optional[Dict[str, float]]:
     if _spent["day"] == day and time.monotonic() - _spent["at"] < 30:
         return dict(_spent["value"])
     out: Dict[str, float] = {}
+    if pool is not None and not await seed(redis, pool):
+        return None
     try:
         for e in ENGINES:
-            v = await redis.hget(f"ask:usage:{day}:{e}", "spent_micro")
+            v, mark = await redis.hmget(f"ask:usage:{day}:{e}", "spent_micro", SEED_FIELD)
+            if not mark:                 # not seeded from ask_cost_log: the counter may have lost the day's spend
+                log.warning("ask engine: today's spend for %s is not known (the counter was not restored), so no outside answer starts", e)
+                return None
             out[e] = int(v or 0) / 1e6
     except Exception:
         log.warning("ask engine: today's spend could not be read, so no outside answer starts", exc_info=True)
@@ -655,7 +762,7 @@ async def _today(request: Request) -> Dict[str, Any]:
             raw = await request.app.state.store.redis.hgetall(f"ask:usage:{day}:{eng}")
             vals = {(k.decode() if isinstance(k, bytes) else k): int(v) for k, v in (raw or {}).items()}
             models = {k[6:]: v for k, v in vals.items() if k.startswith("model:")}
-            usage = {k: v for k, v in vals.items() if not k.startswith("model:")}
+            usage = {k: v for k, v in vals.items() if not k.startswith("model:") and k != SEED_FIELD}
             m = max(models, key=models.get) if models else None
             spent = usage.get("spent_micro")
             out[eng] = {**usage, "model": m, "cost": round(spent / 1e6, 6) if spent is not None else (cost(m or "", usage) if usage.get("questions") else 0.0)}
@@ -759,12 +866,12 @@ async def costs(pool, days: int) -> Dict[str, Any]:
     first = min(since, month0, today - timedelta(days=6))
     async with pool.acquire() as conn:
         rows = await conn.fetch(
-            "SELECT day, engine, model, count(*) AS answers, sum(input) AS input, sum(output) AS output, sum(cache_read) AS cache_read, "
+            "SELECT day, engine, model, count(*) FILTER (WHERE kind <> 'extra') AS answers, sum(input) AS input, sum(output) AS output, sum(cache_read) AS cache_read, "
             "sum(cache_write) AS cache_write, sum(web_searches) AS web_searches, sum(cost_usd) AS cost, count(*) FILTER (WHERE exact) AS exact, "
             "avg(seconds) AS seconds, count(*) FILTER (WHERE fell_back IS NOT NULL) AS fell_back, count(DISTINCT user_id) AS members "
             "FROM ask_cost_log WHERE day >= $1 GROUP BY day, engine, model ORDER BY day DESC, engine, model", first)
         types = await conn.fetch(
-            "SELECT engine, coalesce(nullif(split_part(qtype, ',', 1), ''), 'other') AS qtype, count(*) AS answers, sum(cost_usd) AS cost, avg(seconds) AS seconds "
+            "SELECT engine, coalesce(nullif(split_part(qtype, ',', 1), ''), 'other') AS qtype, count(*) FILTER (WHERE kind <> 'extra') AS answers, sum(cost_usd) AS cost, avg(seconds) AS seconds "
             "FROM ask_cost_log WHERE day >= $1 GROUP BY 1, 2 ORDER BY 1, 3 DESC", since)
         votes = await conn.fetch(
             "SELECT engine, count(*) FILTER (WHERE rating = 1) AS up, count(*) FILTER (WHERE rating = -1) AS down FROM ai_feedback "
@@ -805,7 +912,7 @@ async def get_costs(request: Request, days: int = Query(30, ge=1, le=366), ctx: 
         return _reply({"status": "unavailable", "detail": "The cost table could not be read just now."}, 503)
     st = request.app.state.settings
     cfg = await setting(request.app.state.store.pool)
-    return _reply({**body, "budgets": clean_budgets(cfg.get("budgets")), "spentToday": await spent_today(request.app.state.store.redis) or {},
+    return _reply({**body, "budgets": clean_budgets(cfg.get("budgets")), "spentToday": await spent_today(request.app.state.store.redis, request.app.state.store.pool) or {},
                    "names": NAMES, "keys": keys(st)})
 
 
