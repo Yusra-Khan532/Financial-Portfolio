@@ -11,7 +11,7 @@
    "key": "summary",
    "title": "Executive summary",
    "access": "free",
-   "lead": "A mid-cap fund is a mutual fund that keeps most of its money in shares of India's middle-sized listed companies. The 34 such schemes held ₹5,53,045 crore in November 2026; the ten largest averaged 15.5 days to sell half their portfolios in AMFI's test.",
+   "lead": "A mid-cap fund is a mutual fund that keeps most of its money in shares of India's middle-sized listed companies. AMFI counts 34 such schemes holding ₹5,53,045 crore in November 2026; the ten largest averaged 15.5 days to sell half their portfolios in its test.",
    "body_html": "<p>A mid cap fund is an equity scheme that keeps most of its money in India's middle-sized listed companies; the size ranks and the groups that SEBI sorts all schemes into are on FinLit's <a href=\"/learn/economy/mutual-fund-categories\">mutual fund categories page</a>. This document takes up what follows from the mid cap rule: how easily the shares can be traded, how large a scheme can grow before its own orders move prices, how far valuations swing, and how deep the falls have been.</p><p>Liquidity is the first difference from a large cap fund. SEBI's own risk scoring gives a mid cap holding 7 points for size, against 5 for a large cap and 9 for a small cap. For every month from February 2024 fund houses have published how many days they would need to sell half and a quarter of each mid cap scheme. In November 2026 the ten largest mid cap schemes averaged 15.5 days for half and the ten largest small cap schemes 32.0 days. These are the fund houses' estimates under fixed assumptions, not a promise about how fast an investor would be paid.</p><p>Size is the second. Five schemes hold 56.8% of the money in the category, and the largest, HDFC Mid Cap Fund, had ₹1,09,851.42 crore. In June 2026 its assets were larger than the average market value of 140 of the 150 companies on the mid cap list. Some smaller schemes limit how much new money they accept in a day, and two such limits printed in the November 2026 documents are set out below.</p><p>Valuations and falls are the third. RBI put the price-to-earnings ratio of the Nifty Midcap 150 at about 43.7 in mid-December 2024, against a long-term average of 34.8. An index fund on that index fell 21.3% between September 2024 and February 2025, and 37.2% in about six weeks in early 2020. In 2008-09 the five schemes FinLit followed fell between 60.8% and 78.6%. The latest fall, of 10.3% to 13.5% between August and October 2026, had not been made good by 24 December 2026. All of these are falls in scheme net asset values (NAVs), calculated by FinLit from the NAVs that AMFI publishes; none is an index figure.</p>"
   },
   {
@@ -5431,7 +5431,8 @@
    "effective": "2026-02-26",
    "source": "s1",
    "other_dates": "26 August 2026 is the deadline for existing schemes, not a second start",
-   "applies_to": "mutual funds, for their equity, debt and hybrid schemes, each compared with the others of its own kind"
+   "applies_to": "mutual funds, for their equity, debt and hybrid schemes, each compared with the others of its own kind",
+   "start_read": "circular of 26 February 2026, para 3, page 12; date on page 1: 'This circular shall come into force with effect from the date of this circular.'"
   },
   {
    "id": "r7",
@@ -5546,7 +5547,8 @@
    "effective": "2025-04-01",
    "source": "s77",
    "effective_basis": "start",
-   "applies_to": "asset management companies, for the schemes SEBI specifies"
+   "applies_to": "asset management companies, for the schemes SEBI specifies",
+   "start_read": "Gazette notification No. SEBI/LAD-NRO/GN/2025/230, regulation 2, page 6 of the PDF: 'They shall come into force with effect from April 1, 2025.'"
   },
   {
    "id": "r14",
