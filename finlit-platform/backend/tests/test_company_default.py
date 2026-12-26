@@ -271,11 +271,13 @@ def test_a_blank_measure_says_so_in_the_first_line_and_names_where_it_is():
     assert items[0]["text"].startswith("FinLit's KPI registry holds no filed CASA ratio for Sahyog Bank Ltd (CASA ratio, Q2 FY27: no filed value. "
                                        "The bank did not print its CASA ratio this quarter).")
     empty = dict(BANK_BLOCK, company={"name": "Sahyog Bank Ltd", "symbol": "SBANK", "kpis": {}})
+    # no cell at all: where it is printed only in the registry's own words (filedIn, whenNotFiled), else nothing claimed (set 4 audit)
     assert X.measure_items("Sahyog Bank Ltd", empty, "Sahyog Bank bad loans?", True)[0]["text"] == (
-        "FinLit's KPI registry holds no filed Gross NPA for Sahyog Bank Ltd; the company prints it in its quarterly results filing and investor "
-        "presentation, which FinLit has not read for it yet. [FinLit KPI registry] FinLit's KPI registry holds no filed Net NPA for Sahyog Bank Ltd; "
-        "the company prints it in its quarterly results filing and investor presentation, which FinLit has not read for it yet. [FinLit KPI registry] "
-        "The figures read here don't give a reason; the results press release and the call may.")
+        "FinLit's KPI registry holds no filed Gross NPA for Sahyog Bank Ltd yet. [FinLit KPI registry] FinLit's KPI registry holds no filed Net NPA "
+        "for Sahyog Bank Ltd yet. [FinLit KPI registry] The figures read here don't give a reason; the results press release and the call may.")
+    worded = dict(empty, kpis=[dict(k, filedIn=["Investor presentation"]) if k["id"] == "casa" else k for k in BANK_BLOCK["kpis"]])
+    assert X.measure_items("Sahyog Bank Ltd", worded, "Sahyog Bank CASA ratio?", False)[0]["text"] == (
+        "FinLit's KPI registry holds no filed CASA ratio for Sahyog Bank Ltd yet; it is printed in the investor presentation. [FinLit KPI registry]")
     assert X.measure_items("Sahyog Bank Ltd", BANK_BLOCK, "How is Sahyog Bank doing?", False) == []      # no registry measure asked
     assert X.measure_items("Sahyog Bank Ltd", {}, "Sahyog Bank bad loans going up?", False)[0]["text"].startswith(
         "FinLit's KPI registry holds no bad-loan figures (gross and net NPA) for Sahyog Bank Ltd; the company prints them")    # no row at all
