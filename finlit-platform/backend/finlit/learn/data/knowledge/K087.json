@@ -2713,7 +2713,7 @@
   {
    "id": "r39",
    "rule": "The special pre-open session for IPO shares lasts one hour, from 9:00 to 10:00 am.",
-   "instrument": "Circular CIR/MRD/DP/01/2012",
+   "instrument": "Circular CIR/MRD/DP/01/2012 (to be implemented within four weeks from its date)",
    "applies_to": "IPO scrips and relisted scrips in the call auction in the pre-open session",
    "effective": "2012-01-20",
    "effective_basis": "issue",
@@ -2967,10 +2967,10 @@
   "by": "checker",
   "date": "2026-12-26",
   "sources_reread": 31,
-  "calcs_recomputed": 25,
-  "findings": 18,
-  "fixed": 18,
-  "notes": 19,
+  "calcs_recomputed": 26,
+  "findings": 29,
+  "fixed": 29,
+  "notes": 22,
   "notes_open": [
    "the Oravel case does not mention the corrigendum of 10 December 2026 to its red herring prospectus (optional)",
    "the text does not say that the 75% institutional portion of a Regulation 6(2) issue cannot be underwritten (optional)",

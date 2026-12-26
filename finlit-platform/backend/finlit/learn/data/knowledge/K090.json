@@ -221,7 +221,7 @@
    "id": "dip05",
    "publisher": "SEBI",
    "document": "SEBI (Disclosure and Investor Protection) Guidelines, 2000, updated to 19 September 2005",
-   "section": "Clause 11.3.1 with footnotes 172-179, pp. 131-133",
+   "section": "Clause 3.7.1 with footnote 39, pp. 19-20; clause 11.3.1 with footnotes 172-179, pp. 131-133",
    "url": "https://www.sebi.gov.in/sebi_data/commondocs/guid_p.pdf",
    "published": "2005-09-19",
    "read": "2026-12-24"
@@ -3117,7 +3117,7 @@
   {
    "id": "r2",
    "rule": "The cap of the band is at most 120% of the floor price.",
-   "instrument": "ICDR Regulations 2018, Reg 29(2); first set by Circular No. 11 of 14 August 2003, DIP Guidelines 2000, cl. 11.3.1",
+   "instrument": "ICDR Regulations 2018, Reg 29(2); first set for the band in a red herring prospectus by Circular No. 11 of 14 August 2003, DIP Guidelines 2000, cl. 11.3.1",
    "applies_to": "an issuer that sets a price band, on the main board (the SME regulation, Reg 250(2), has the same limit)",
    "effective": "2003-08-14",
    "source": "dip03",
@@ -3168,7 +3168,7 @@
   {
    "id": "r8",
    "rule": "The face value is shown next to the band or issue price in the same font size.",
-   "instrument": "ICDR Regulations 2018, Reg 27; first set by the circular of 28 May 2004 (the date is the circular's own), DIP Guidelines 2000, cl. 3.7.1",
+   "instrument": "ICDR Regulations 2018, Reg 27; in these words since the circular of 28 May 2004 (the date is the circular's own), DIP Guidelines 2000, cl. 3.7.1",
    "applies_to": "an issuer making an initial public offer on the main board: draft offer document, offer document, advertisements and application forms",
    "effective": "2004-05-28",
    "source": "dip05"
@@ -3244,20 +3244,18 @@
   {
    "id": "r17",
    "rule": "A revision of the band is told to the stock exchanges and shown by public notice, on the website and on the syndicate terminals.",
-   "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, para (7)(b)(iii)",
+   "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, para (7)(b)(iii); first set by Circular No. 11 of 14 August 2003, DIP Guidelines 2000, cl. 11.3.1 (a press release then, a public notice now)",
    "applies_to": "an issuer that revises its price band in a book built issue (Schedule XIII)",
-   "effective": "2026-03-21",
-   "effective_basis": "consolidated",
-   "source": "icdr"
+   "effective": "2003-08-14",
+   "source": "dip03"
   },
   {
    "id": "r18",
    "rule": "The red herring prospectus or the public notice states how a shortfall in project finance caused by a lower band would be met, and shares are not allotted unless the finance is tied up.",
-   "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, para (7)(b)(v)",
+   "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, para (7)(b)(v); first set by Circular No. 11 of 14 August 2003, DIP Guidelines 2000, cl. 11.3.1",
    "applies_to": "an issuer that has set a price band in a book built issue (Schedule XIII)",
-   "effective": "2026-03-21",
-   "effective_basis": "consolidated",
-   "source": "icdr"
+   "effective": "2003-08-14",
+   "source": "dip03"
   },
   {
    "id": "r19",
@@ -3622,10 +3620,10 @@
   "by": "checker",
   "date": "2026-12-26",
   "sources_reread": 34,
-  "calcs_recomputed": 86,
-  "findings": 18,
-  "fixed": 18,
-  "notes": 10,
+  "calcs_recomputed": 89,
+  "findings": 28,
+  "fixed": 28,
+  "notes": 13,
   "notes_open": [
    "SEBI's listings were checked by single pages on 24 December 2026: circulars from 27 October, orders of the Chairperson and Members from 25 August, adjudication orders from 30 September, press releases from 5 October, consultation papers from 11 August; earlier months are not covered",
    "fact f18, the count to 3 September 2021 from SEBI's October 2021 paper, is true but the text now uses the later count (optional)"

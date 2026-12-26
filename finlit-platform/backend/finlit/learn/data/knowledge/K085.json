@@ -20,7 +20,7 @@
    "id": "s2",
    "publisher": "SEBI",
    "document": "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, amended up to 21 March 2026",
-   "section": "Regs 7, 8, 8A, 14-17, 41",
+   "section": "Regs 7, 8, 8A, 14-17, 41; SME issues: 230, 238, 239",
    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774592300989.pdf",
    "published": "2026-03-21",
    "read": "2026-12-24"
@@ -1745,6 +1745,24 @@
    "source": "s5",
    "locator": "SCRR 1957, Rule 19A(2) proviso",
    "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr44",
+   "text": "SME IPO: the minimum promoters' contribution is locked in for three years, from the later of the start of commercial production and allotment; other pre-issue holders, with exceptions, for one year from allotment.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "Regs 238(a), 239",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "fr45",
+   "text": "SME IPO: general corporate purposes may take at most 15% of the amount raised or ₹10 crore, whichever is less; acquisitions not yet identified at most 25%, and the two together at most 35%.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "Reg 230(2)-(3)",
+   "as_of": "2026-03-21"
   }
  ],
  "calcs": [
@@ -2580,7 +2598,7 @@
    "id": "r28",
    "rule": "Voluntary delisting needs a special resolution in which public votes in favour are at least twice those against.",
    "instrument": "SEBI Delisting Regulations 2021, Reg 11",
-   "applies_to": "a company whose equity shares are to be delisted voluntarily",
+   "applies_to": "a company whose equity shares are to be delisted voluntarily, leaving out a public sector undertaking that delists under Reg 38B",
    "effective": "2021-06-10",
    "source": "s6"
   },
@@ -2856,10 +2874,10 @@
   "by": "checker",
   "date": "2026-12-26",
   "sources_reread": 38,
-  "calcs_recomputed": 34,
-  "findings": 15,
-  "fixed": 15,
-  "notes": 14,
+  "calcs_recomputed": 41,
+  "findings": 29,
+  "fixed": 29,
+  "notes": 16,
   "notes_open": [
    "a penalty relief for minimum public shareholding that ended on 30 September 2026 is not mentioned (optional)",
    "SEBI's listings were checked by single pages on 24 December 2026: circulars from 27 October, orders of the Chairperson and Members from 25 August, adjudication orders from 30 September, press releases from 5 October, consultation papers from 11 August; earlier months are not covered"

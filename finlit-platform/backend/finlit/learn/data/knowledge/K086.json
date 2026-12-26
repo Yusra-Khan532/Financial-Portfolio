@@ -54,7 +54,7 @@
    "title": "Global context",
    "access": "paid",
    "lead": "SEBI's comparison, on Bloomberg data, puts the offer for sale at 6% to 29% of IPO money in the US, 7% to 49% in South Korea and 0% to 4% in China and Hong Kong, while India's has often been above 50%.",
-   "body_html": "<h3>India sells more existing shares than its peers</h3><p>The comparison comes from a study in SEBI's annual report for 2025-26, covering April 2011 to December 2025. In those years 543 Main Board and 1,391 SME IPOs raised ₹7.9 lakh crore in India. Of this, ₹2.9 lakh crore (37%) was fresh money for companies and ₹5 lakh crore (63%) went to selling shareholders. In the US the sale part stayed below a third of the total in the range SEBI gives, and in China and Hong Kong it was close to nothing. South Korea's range reached nearly half.</p><p>The figures describe a difference without explaining it, and FinLit has not found a primary source that measures the causes. The ranges run over many years, so they hide the direction of change within each market, and the split by itself does not rank markets.</p><h3>What a US offer document must say about the company's money</h3><p>The US Securities and Exchange Commission's Regulation S-K sets the content of a prospectus item by item. Item 504 covers the use of proceeds. A company has to state each main purpose for its net proceeds, with the approximate amount for each. If it has no specific plan, it must say so and give the main reasons for the offering.</p><p>Two instructions go further. If the securities may not all be sold, the company gives the order of priority of its uses. If the money will repay debt, it states the interest rate and maturity of that debt. India takes another path: it caps unspecified money as a share of the amount raised, and makes an outside agency report on spending above a set size.</p><h3>What it must say about the sellers</h3><p>Item 507 covers selling holders. Each one has to be named, along with any position, office or other material relationship with the company in the past three years. The document shows the amount held before the offering, the amount offered and the amount left afterwards, with the percentage if that is 1% or more.</p><p>India's cover-page table overlaps with this and differs in one respect. It gives the sellers' average cost of acquisition, which Item 507 as read here does not list.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Point</th><th>India (ICDR)</th><th>United States (Regulation S-K)</th></tr></thead><tbody><tr><td>Use of fresh money</td><td>Objects of the issue; general corporate purposes at most 25%</td><td>Item 504: each main purpose and approximate amount</td></tr><tr><td>No specific plan</td><td>Within the 25% and 35% caps</td><td>Must say so and give the reasons for the offering</td></tr><tr><td>Outside monitor</td><td>Above ₹100 crore of fresh money (₹50 crore for SMEs)</td><td>Not part of Item 504</td></tr><tr><td>Seller disclosure</td><td>Sellers’ offers and average cost, in a table on the cover (which may show only the largest)</td><td>Item 507: name, relationship, holding before, offered and after</td></tr></tbody></table></div><p>The US text used here is the edition of the Code of Federal Regulations of 1 April 2025. FinLit has not compared the rules of other countries for this document.</p>"
+   "body_html": "<h3>India sells more existing shares than its peers</h3><p>The comparison comes from a study in SEBI's annual report for 2025-26, covering April 2011 to December 2025. In those years 543 Main Board and 1,391 SME IPOs raised ₹7.9 lakh crore in India. Of this, ₹2.9 lakh crore (37%) was fresh money for companies and ₹5 lakh crore (63%) went to selling shareholders. In the US the sale part stayed below a third of the total in the range SEBI gives, and in China and Hong Kong it was close to nothing. South Korea's range reached nearly half.</p><p>The figures describe a difference without explaining it, and FinLit has not found a primary source that measures the causes. The ranges run over many years, so they hide the direction of change within each market, and the split by itself does not rank markets.</p><h3>What a US offer document must say about the company's money</h3><p>The US Securities and Exchange Commission's Regulation S-K sets the content of a prospectus item by item. Item 504 covers the use of proceeds. A company has to state each main purpose for its net proceeds, with the approximate amount for each. If it has no specific plan, it must say so and give the main reasons for the offering.</p><p>Two instructions go further. If the securities may not all be sold, the company gives the order of priority of its uses. If the money will repay debt, it states the interest rate and maturity of that debt. India takes another path: it caps unspecified money as a share of the amount raised, and makes an outside agency report on spending above a set size.</p><h3>What it must say about the sellers</h3><p>Item 507 covers selling holders. Each one has to be named, along with any position, office or other material relationship with the company in the past three years. The document shows the amount held before the offering, the amount offered and the amount left afterwards, with the percentage if that is 1% or more.</p><p>India's cover-page table overlaps with this and differs in one respect. It gives the sellers' average cost of acquisition, which Item 507 as read here does not list.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Point</th><th>India (ICDR)</th><th>United States (Regulation S-K)</th></tr></thead><tbody><tr><td>Use of fresh money</td><td>Objects of the issue; general corporate purposes at most 25% (Main Board)</td><td>Item 504: each main purpose and approximate amount</td></tr><tr><td>No specific plan</td><td>Within the 25% and 35% caps</td><td>Must say so and give the reasons for the offering</td></tr><tr><td>Outside monitor</td><td>Above ₹100 crore of fresh money (₹50 crore for SMEs)</td><td>Not part of Item 504</td></tr><tr><td>Seller disclosure</td><td>Sellers’ offers and average cost, in a table on the cover (which may show only the largest)</td><td>Item 507: name, relationship, holding before, offered and after</td></tr></tbody></table></div><p>The US text used here is the edition of the Code of Federal Regulations of 1 April 2025. FinLit has not compared the rules of other countries for this document.</p>"
   },
   {
    "key": "cases",
@@ -1409,7 +1409,7 @@
   },
   {
    "id": "f_r4",
-   "text": "A company that does not meet the Regulation 6(1) tests can make an IPO only by book building with at least 75% of the net offer allotted to qualified institutional buyers, or refund all money.",
+   "text": "Main Board IPO: a company that does not meet the Regulation 6(1) tests can go public only by book building, with at least 75% of the net offer allotted to qualified institutional buyers, or refund all money.",
    "value": null,
    "unit": null,
    "source": "icdr09",
@@ -1598,20 +1598,20 @@
   },
   {
    "id": "f_r24",
-   "text": "A fresh draft must be filed if the estimated size of the fresh issue changes by more than 20%. On the pre-filing route a change made before SEBI's observations needs none; from the observations until the updated draft red herring prospectus-I is filed the line is 50%, and after that 20%.",
+   "text": "A fresh draft must be filed if the estimated size of the fresh issue changes by more than 20%.",
    "value": null,
    "unit": null,
    "source": "icdr",
-   "locator": "ICDR Regulations 2018, Schedule XVI, (1)(f)(i); Reg 59E(2)-(3) and Schedule XVI-A for the pre-filing route",
+   "locator": "ICDR Regulations 2018, Schedule XVI, (1)(f)(i)",
    "as_of": "2018-12-31"
   },
   {
    "id": "f_r25",
-   "text": "For an offer for sale, a fresh draft is needed if its size changes by more than 50%; an issue with both parts follows each limit for its part. On the pre-filing route a change made before SEBI's observations needs none.",
+   "text": "For an offer for sale, a fresh draft is needed if its size changes by more than 50%; an issue with both parts follows each limit for its part.",
    "value": null,
    "unit": null,
    "source": "icdr",
-   "locator": "ICDR Regulations 2018, Schedule XVI, (1)(f)(ii) and (iii); Reg 59E(2)-(3) for the pre-filing route",
+   "locator": "ICDR Regulations 2018, Schedule XVI, (1)(f)(ii) and (iii)",
    "as_of": "2018-12-31"
   },
   {
@@ -1811,6 +1811,15 @@
    "source": "varan",
    "locator": "Paras 200(xi) and 201, PDF p. 153",
    "as_of": "2026-08-25"
+  },
+  {
+   "id": "f_r40",
+   "text": "On the pre-filing route a change made before SEBI's observations needs no fresh draft; from the observations until the updated draft red herring prospectus-I is filed, one is needed if the fresh issue or the offer for sale changes by more than 50%; after that the ordinary limits apply (20% for the fresh issue, 50% for the offer for sale).",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Reg 59E(2)-(3) and Schedule XVI-A",
+   "as_of": "2022-11-21"
   }
  ],
  "calcs": [
@@ -3042,9 +3051,9 @@
   },
   {
    "id": "r4",
-   "rule": "A company that does not meet the Regulation 6(1) tests can make an IPO only by book building with at least 75% of the net offer allotted to qualified institutional buyers, or refund all money.",
+   "rule": "Main Board IPO: a company that does not meet the Regulation 6(1) tests can go public only by book building, with at least 75% of the net offer allotted to qualified institutional buyers, or refund all money.",
    "instrument": "ICDR Regulations 2018, Reg 6(2); first set by the Fourth Amendment of 2012 to the ICDR Regulations 2009, Reg 26(2)",
-   "applies_to": "an issuer that does not satisfy the conditions in Reg 6(1)",
+   "applies_to": "an issuer making an initial public offer on the main board that does not satisfy the conditions in Reg 6(1)",
    "effective": "2012-10-12",
    "source": "icdr09"
   },
@@ -3216,16 +3225,16 @@
   },
   {
    "id": "r24",
-   "rule": "A fresh draft must be filed if the estimated size of the fresh issue changes by more than 20%. On the pre-filing route a change made before SEBI's observations needs none; from the observations until the updated draft red herring prospectus-I is filed the line is 50%, and after that 20%.",
-   "instrument": "ICDR Regulations 2018, Schedule XVI, (1)(f)(i); Reg 59E(2)-(3) and Schedule XVI-A for the pre-filing route",
+   "rule": "A fresh draft must be filed if the estimated size of the fresh issue changes by more than 20%.",
+   "instrument": "ICDR Regulations 2018, Schedule XVI, (1)(f)(i)",
    "applies_to": "an issuer that has filed a draft offer document and changes the size of the fresh issue",
    "effective": "2018-12-31",
    "source": "icdr"
   },
   {
    "id": "r25",
-   "rule": "For an offer for sale, a fresh draft is needed if its size changes by more than 50%; an issue with both parts follows each limit for its part. On the pre-filing route a change made before SEBI's observations needs none.",
-   "instrument": "ICDR Regulations 2018, Schedule XVI, (1)(f)(ii) and (iii); Reg 59E(2)-(3) for the pre-filing route",
+   "rule": "For an offer for sale, a fresh draft is needed if its size changes by more than 50%; an issue with both parts follows each limit for its part.",
+   "instrument": "ICDR Regulations 2018, Schedule XVI, (1)(f)(ii) and (iii)",
    "applies_to": "an issuer that has filed a draft offer document and changes the size of the offer for sale",
    "effective": "2018-12-31",
    "source": "icdr"
@@ -3329,6 +3338,14 @@
    "source": "icdr18",
    "effective_basis": "count",
    "other_dates": "11 September 2018 is the publication date from which the sixty days are counted."
+  },
+  {
+   "id": "r40",
+   "rule": "On the pre-filing route a change made before SEBI's observations needs no fresh draft; from the observations until the updated draft red herring prospectus-I is filed, one is needed if the fresh issue or the offer for sale changes by more than 50%; after that the ordinary limits apply (20% for the fresh issue, 50% for the offer for sale).",
+   "instrument": "ICDR Regulations 2018, Reg 59E(2)-(3) and Schedule XVI-A",
+   "applies_to": "an issuer that has pre-filed its draft offer document under ICDR Chapter IIA",
+   "effective": "2022-11-21",
+   "source": "icdr"
   }
  ],
  "announced_changes": [
@@ -3518,10 +3535,10 @@
   "by": "checker",
   "date": "2026-12-26",
   "sources_reread": 26,
-  "calcs_recomputed": 55,
-  "findings": 23,
-  "fixed": 23,
-  "notes": 28,
+  "calcs_recomputed": 83,
+  "findings": 32,
+  "fixed": 32,
+  "notes": 30,
   "notes_open": [
    "the text does not say that the 75% institutional portion of a Regulation 6(2) issue cannot be underwritten (optional)",
    "the settlement of 4 December 2026 with Trafiksol's lead manager and three individuals is not mentioned here; K084 tells it (optional here)",
