@@ -40,14 +40,14 @@
    "title": "Key metrics and formulas",
    "access": "paid",
    "lead": "Coverage is demand divided by shares offered: in Illustration A it is 1.00 times at ₹22 and 2.50 times at ₹20, so the headline multiple of a book is larger than its coverage at the price.",
-   "body_html": "<p>The figures below come from two inputs: what the prospectuses print, and changes to their examples that FinLit has assumed and marks as assumed. The results are computed in code.</p><h3>1. Coverage at a price</h3><p>Coverage at price P = shares bid for at P or higher ÷ shares offered. The number quoted in public during an issue is the total of all bids divided by the shares offered, which is coverage at the bottom of the book. For Illustration A that is 2.50 times. At the cut-off it is 1.00. Both are correct: the first counts bids at any price, the second only those at the price or above. What a published multiple means in a live issue, and where to read it, is on FinLit's <a href=\"/learn/tools/ipo\">IPO tool</a>.</p><h3>2. The cut-off test</h3><p>Cut-off = the highest price at which coverage is at least 1. It takes two rows to prove it: the price itself, where coverage is 1 or more, and the next price up, where it is less. In Illustration A those rows are ₹22 (1.00) and ₹23 (0.50).</p><h3>3. What changes when the bids change</h3><p>Each row below alters one thing in Illustration A and leaves the rest as printed. The changes are assumptions chosen for this example.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Assumed change</th><th>Coverage just above the cut-off</th><th>Coverage at the cut-off</th><th>Cut-off</th></tr></thead><tbody><tr><td>None (as printed)</td><td>0.50 at ₹23</td><td>1.00 at ₹22</td><td>₹22</td></tr><tr><td>1,000 more shares are bid for at ₹24</td><td>0.83 at ₹23</td><td>1.33 at ₹22</td><td>₹22</td></tr><tr><td>2,000 more shares are bid for at ₹24</td><td>0.83 at ₹24</td><td>1.17 at ₹23</td><td>₹23</td></tr><tr><td>500 fewer shares are bid for at ₹22</td><td>0.83 at ₹22</td><td>1.50 at ₹21</td><td>₹21</td></tr><tr><td>1,500 more shares are bid for by retail investors at “cut-off”</td><td>0.67 at ₹24</td><td>1.00 at ₹23</td><td>₹23</td></tr><tr><td>The offer is 5,000 shares instead of 3,000</td><td>0.60 at ₹22</td><td>1.00 at ₹21</td><td>₹21</td></tr><tr><td>Only 2,600 shares are bid for in the whole book</td><td>Below 1 at every price</td><td>0.87 at the floor, ₹20</td><td>None</td></tr></tbody></table></div><p>Six lessons follow from the table.</p><ul><li><b>More demand does not always mean a higher price.</b> A thousand extra shares at the very top lift coverage at every price, yet the cut-off stays at ₹22, because ₹23 is still not covered. Demand moves the price only when it carries a higher step past the line.</li><li><b>The price moves in jumps.</b> With 2,000 extra shares the same book cuts off a full rupee higher.</li><li><b>A small loss at the margin can cost a step.</b> Taking away 500 shares at ₹22 lowers the cut-off to ₹21. The bidders nearest the price decide it.</li><li><b>Bids at cut-off push the whole curve outward.</b> They accept any price, so they count at every step, including the cap. They add demand without adding information about value.</li><li><b>Supply matters as much as demand.</b> The same bids give a lower price when more shares are on sale.</li><li><b>A book can fail to produce a price.</b> At 0.87 times, the last row falls short even at the floor. It is also below the 90% minimum subscription that applies to an offer other than an offer for sale, so the money would go back unless underwriting made good the shortfall.</li></ul><h3>4. Steepness: how much one step is worth</h3><p>DLF's prospectus of 18 June 2007 prints a longer example, called Illustration B here: 6,000 shares, a band of ₹40 to ₹48 and nine bids.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Bid price</th><th>Shares bid</th><th>Cumulative demand</th><th>Share of the issue covered</th></tr></thead><tbody><tr><td>₹48</td><td>500</td><td>500</td><td>8.33%</td></tr><tr><td>₹47</td><td>700</td><td>1,200</td><td>20.00%</td></tr><tr><td>₹46</td><td>1,000</td><td>2,200</td><td>36.67%</td></tr><tr><td>₹45</td><td>400</td><td>2,600</td><td>43.33%</td></tr><tr><td>₹44</td><td>500</td><td>3,100</td><td>51.67%</td></tr><tr><td>₹43</td><td>200</td><td>3,300</td><td>55.00%</td></tr><tr><td>₹42</td><td>2,800</td><td>6,100</td><td>101.67%</td></tr><tr><td>₹41</td><td>800</td><td>6,900</td><td>115.00%</td></tr><tr><td>₹40</td><td>1,200</td><td>8,100</td><td>135.00%</td></tr></tbody></table></div><p>The book cuts off at ₹42. Coverage goes from 0.55 times to 1.02 times in a single rupee, because one row holds 2,800 of the 8,100 shares. The other rows are gentle and this one is a cliff.</p><p>Now assume that the bid for 2,800 shares was never made. Demand at ₹42 is then 3,300, at ₹41 it is 4,100 (0.68 times), and at the floor it is 5,300 (0.88 times). No price covers the issue. The headline multiple of the printed book, 135.00%, gave no hint that the outcome rested on one line. Two books with the same total can differ greatly in how firmly they support their price.</p><h3>5. Position in the band</h3><p>Position = (final price − floor) ÷ (cap − floor). DLF's ₹525 in a band of ₹500 to ₹550 is ₹25 of ₹50, or 50%. A price at the floor scores zero and a price at the cap 100%. Between the two ends, the price is a reading of the curve. At the cap, the curve may have continued above the band, and nobody was allowed to say so.</p><h3>6. The cost of a discount</h3><p>One book can end with more than one price if a category is given a discount. Reliance Power priced at ₹450 in January 2008 with ₹20 off for retail bidders, 4.44% of the price. Its net issue raised ₹101,232 million, which is ₹1,368 million less than ₹450 on all 228,000,000 shares would have brought.</p>"
+   "body_html": "<p>The figures below come from two inputs: what the prospectuses print, and changes to their examples that FinLit has assumed and marks as assumed. Coverage multiples, amounts and percentages are computed in code.</p><h3>1. Coverage at a price</h3><p>Coverage at price P = shares bid for at P or higher ÷ shares offered. The number quoted in public during an issue is the total of all bids divided by the shares offered, which is coverage at the bottom of the book. For Illustration A that is 2.50 times. At the cut-off it is 1.00. Both are correct: the first counts bids at any price, the second only those at the price or above. What a published multiple means in a live issue, and where to read it, is on FinLit's <a href=\"/learn/tools/ipo\">IPO tool</a>.</p><h3>2. The cut-off test</h3><p>Cut-off = the highest price at which coverage is at least 1. It takes two rows to prove it: the price itself, where coverage is 1 or more, and the next price up, where it is less. In Illustration A those rows are ₹22 (1.00) and ₹23 (0.50).</p><h3>3. What changes when the bids change</h3><p>Each row below alters one thing in Illustration A and leaves the rest as printed. The changes are assumptions chosen for this example.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Assumed change</th><th>Coverage just above the cut-off</th><th>Coverage at the cut-off</th><th>Cut-off</th></tr></thead><tbody><tr><td>None (as printed)</td><td>0.50 at ₹23</td><td>1.00 at ₹22</td><td>₹22</td></tr><tr><td>1,000 more shares are bid for at ₹24</td><td>0.83 at ₹23</td><td>1.33 at ₹22</td><td>₹22</td></tr><tr><td>2,000 more shares are bid for at ₹24</td><td>0.83 at ₹24</td><td>1.17 at ₹23</td><td>₹23</td></tr><tr><td>500 fewer shares are bid for at ₹22</td><td>0.83 at ₹22</td><td>1.50 at ₹21</td><td>₹21</td></tr><tr><td>1,500 more shares are bid for by retail investors at “cut-off”</td><td>0.67 at ₹24</td><td>1.00 at ₹23</td><td>₹23</td></tr><tr><td>The offer is 5,000 shares instead of 3,000</td><td>0.60 at ₹22</td><td>1.00 at ₹21</td><td>₹21</td></tr><tr><td>Only 2,600 shares are bid for in the whole book</td><td>Below 1 at every price</td><td>0.87 at the floor, ₹20</td><td>None</td></tr></tbody></table></div><p>Six lessons follow from the table.</p><ul><li><b>More demand does not always mean a higher price.</b> A thousand extra shares at the very top lift coverage at every price, yet the cut-off stays at ₹22, because ₹23 is still not covered. Demand moves the price only when it carries a higher step past the line.</li><li><b>The price moves in jumps.</b> With 2,000 extra shares the same book cuts off a full rupee higher.</li><li><b>A small loss at the margin can cost a step.</b> Taking away 500 shares at ₹22 lowers the cut-off to ₹21. The bidders nearest the price decide it.</li><li><b>Bids at cut-off push the whole curve outward.</b> They accept any price, so they count at every step, including the cap. They add demand without adding information about value.</li><li><b>Supply matters as much as demand.</b> The same bids give a lower price when more shares are on sale.</li><li><b>A book can fail to produce a price.</b> At 0.87 times, the last row falls short even at the floor. It is also below the 90% minimum subscription that applies to a main board offer other than an offer for sale, so the money would go back unless underwriting made good the shortfall.</li></ul><h3>4. Steepness: how much one step is worth</h3><p>DLF's prospectus of 18 June 2007 prints a longer example, called Illustration B here: 6,000 shares, a band of ₹40 to ₹48 and nine bids.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Bid price</th><th>Shares bid</th><th>Cumulative demand</th><th>Share of the issue covered</th></tr></thead><tbody><tr><td>₹48</td><td>500</td><td>500</td><td>8.33%</td></tr><tr><td>₹47</td><td>700</td><td>1,200</td><td>20.00%</td></tr><tr><td>₹46</td><td>1,000</td><td>2,200</td><td>36.67%</td></tr><tr><td>₹45</td><td>400</td><td>2,600</td><td>43.33%</td></tr><tr><td>₹44</td><td>500</td><td>3,100</td><td>51.67%</td></tr><tr><td>₹43</td><td>200</td><td>3,300</td><td>55.00%</td></tr><tr><td>₹42</td><td>2,800</td><td>6,100</td><td>101.67%</td></tr><tr><td>₹41</td><td>800</td><td>6,900</td><td>115.00%</td></tr><tr><td>₹40</td><td>1,200</td><td>8,100</td><td>135.00%</td></tr></tbody></table></div><p>The book cuts off at ₹42. Coverage goes from 0.55 times to 1.02 times in a single rupee, because one row holds 2,800 of the 8,100 shares. The other rows are gentle and this one is a cliff.</p><p>Now assume that the bid for 2,800 shares was never made. Demand at ₹42 is then 3,300, at ₹41 it is 4,100 (0.68 times), and at the floor it is 5,300 (0.88 times). No price covers the issue. The headline multiple of the printed book, 135.00%, gave no hint that the outcome rested on one line. Two books with the same total can differ greatly in how firmly they support their price.</p><h3>5. Position in the band</h3><p>Position = (final price − floor) ÷ (cap − floor). DLF's ₹525 in a band of ₹500 to ₹550 is ₹25 of ₹50, or 50%. A price at the floor scores zero and a price at the cap 100%. Between the two ends, the price is a reading of the curve. At the cap, the curve may have continued above the band, and nobody was allowed to say so.</p><h3>6. The cost of a discount</h3><p>One book can end with more than one price if a category is given a discount. Reliance Power priced at ₹450 in January 2008 with ₹20 off for retail bidders, 4.44% of the price. Its net issue raised ₹101,232 million, which is ₹1,368 million less than ₹450 on all 228,000,000 shares would have brought.</p>"
   },
   {
    "key": "india",
    "title": "India-specific framework",
    "access": "paid",
    "lead": "A band revision adds at least 3 working days of bidding within a total of 10, demand is published every hour, and institutions may not withdraw a bid at any stage: these are the rules that shape an Indian book.",
-   "body_html": "<p>The process is in Schedule XIII of the ICDR Regulations, 2018, with the main regulations around it. They were first notified on 11 September 2018 and took effect on the sixtieth day after publication, 10 November 2018 by FinLit's count. FinLit read the text as amended up to 21 March 2026. The tables below give each rule with its own start date.</p><h3>Who decides the price</h3><p>The public issue carries a statement that the band, floor or issue price was determined by the issuer in consultation with the lead managers, on the basis of book building. SEBI does not approve or set the price. The lead manager and the registrar keep the final book, and SEBI may inspect it.</p><h3>The limits within which bids move</h3><p>The cap has to be between 105% and 120% of the floor, and during bidding the floor can be revised by at most 20% either way. These rules, with the timing of the announcement, are covered in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-price-band-and-cut-off-price\">IPO price band and cut-off price</a>. One point belongs here. The lower limit has applied since 14 January 2022, after a SEBI paper asked whether bands had become too narrow to discover a price.</p><p>That paper, of October 2021, measured the average gap between floor and cap. It was 8.42% in the issues of 2010, 2.36% in 2017 and 1.48% in 2020. In 2021, up to 3 September, it was 1.53%. Some bands were ₹1 to ₹3 wide. SEBI wrote that a narrow band lets an issuer camouflage a fixed price issue as a book-built one. If floor and cap are nearly the same, bidders can say only yes or no.</p><h3>Bids that can be changed, and bids that cannot</h3><p>Retail individual investors may withdraw or revise their bids until the issue closes. Institutional buyers and non-institutional investors may not withdraw a bid, or lower its size, at any stage. A large bid that can vanish on the last afternoon draws others in and then leaves them with a price it helped to set.</p><p>In an SME issue the line falls elsewhere. Since 8 March 2025 Schedule XIII reads “retail individual investors” there as individual investors who apply for the minimum application size. The rights to revise, withdraw and bid at cut-off are then theirs, and not those of an individual who applies for more.</p><p>The present position was reached category by category.</p><ul><li><b>Institutional buyers.</b> From 14 August 2003 they could not withdraw after closing. SEBI said the changes of that date were meant to make price discovery more realistic and immune from artificial demand. Since 12 October 2012 they cannot withdraw or lower a bid at any stage.</li><li><b>Non-institutional investors.</b> The clause placed no bar on them until 12 October 2012, when the same rule was extended to them.</li><li><b>Retail investors.</b> A right to withdraw as well as revise was written in on 12 October 2012, up to the finalisation of allotment. Since 1 January 2016 it ends when the issue closes.</li></ul><h3>How open the book is</h3><p>At the end of each day demand is shown as a graph on the bidding terminals and on the exchanges' websites, along with the allocation to <a href=\"/learn/knowledge/ipo-and-capital-raising/anchor-investors-and-institutional-demand\">anchor investors</a>, who bid before the issue opens. Total demand is aggregated and displayed every hour. The public table lists, by category, the securities offered, the securities bid for and the number of times subscribed. It splits retail demand into bids at cut-off and bids at a price. The data stay up for at least three days after closing.</p><p>Two limits are built in. The names of institutional bidders are not made public. And the display has to say that it shows only the position of bids, which does not necessarily convey the subscription to the issue.</p><p>The company itself has to stay quiet. While the issue is open, no advertisement may give an impression that it is fully subscribed or oversubscribed, or indicate investors' response.</p><h3>Time to bid, and more time when the band moves</h3><p>A public issue is open for at least three working days and at most ten. A revision of the band extends bidding by at least three working days, inside the ten. Unforeseen events, such as a banking strike, allow an extension of at least one working day; before 18 May 2024 it was three. Institutional bidding may close one day earlier than the rest if the red herring prospectus says so and every category has had at least three days.</p><h3>One price, with stated exceptions</h3><p>Retail investors and reserved employees may be offered shares at up to 10% below the price to others. Anchor investors are the opposite case. If the final price is above what they were allocated at, they pay the difference; if it is below, nothing is returned and their higher price stands. The Godrej Properties case shows what that can mean.</p><h3>When demand falls short</h3><p>An offer other than an offer for sale needs subscription of at least 90%. If it is not received, the money is refunded within four days of closing; before 14 January 2022 the limit was fifteen days.</p><p>Whether underwriting fills such a gap is less clear than it looks, because two texts on main board issues do not sit easily together. Regulation 40(3), rewritten from 23 May 2023, says that a book-built issue “shall be underwritten” by lead managers and syndicate members. The agreement made before the prospectus covers shares left “on account of rejection of bids”. Cover for under-subscription comes in “if the issuer desires”, by an agreement made before the red herring prospectus that states a maximum number. Before that date the agreement covered under-subscription in general. Schedule XIII still says that lead managers “shall compulsorily underwrite the issue” and that in an under-subscription “the shortfall shall be made good by the lead manager(s)”. FinLit found no SEBI text that reconciles the two, and does not decide between them.</p><p>Three points are plain. If a syndicate member fails in its obligation, the lead managers fulfil it. Where an issue is required to be underwritten, the obligation is at least to the extent of the minimum subscription. And the 75% institutional portion, on the route where it applies, cannot be underwritten, nor can what institutions leave there be moved to other categories. An SME IPO has its own rule at present: it is underwritten for 100% of the offer, with the lead managers taking at least 15% of the issue on their own account. The roles are described in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-underwriting-and-merchant-bankers\">IPO underwriting and merchant bankers</a>.</p><h3>The second discovery: the first hour of listing day</h3><p>The issue price is not where trading begins. An IPO share first trades in a <b>call auction</b>, a session that gathers buy and sell orders and matches them at one price. It runs from 9:00 to 10:00 am: 45 minutes for orders, 10 to match them and 5 as a buffer. The <b>equilibrium price</b> is the one at which most shares can trade. Ties go to the price that leaves the smallest unmatched quantity, and then to the one closest to the base price, which for an IPO is the issue price.</p><p>The logic resembles the book, with one large change. In the book there is one seller with a fixed quantity. In the call auction both sides bid, since those who were allotted shares can now sell. The range is wider as well. Exchanges begin with a range from 50% below to 100% above the issue price for main board IPOs, and 90% either way for SME IPOs. The main board range is moved outward in steps of 10% when the indicated price comes near its edge; the SME range is not moved. In SEBI's example, with a base of ₹100 and the first range, an order at ₹165 is accepted, and orders at ₹45 and ₹205 are cancelled.</p><p>The session came to IPOs through a circular of 20 January 2012. In June 2024 SEBI said that large orders at higher prices had been placed and then cancelled just before the auction closed, which may have created false demand. Order entry now stops at a random moment between the 35th and the 45th minute. If the exchanges arrive at prices further apart than the band, they set a common one weighted by volume. In SEBI's example 300 shares at ₹120 and 500 at ₹100 give ₹107.50. After the auction, trading on the first day is kept within 5% of the discovered price for issues up to ₹250 crore and within 20% for larger ones. If no equilibrium price is found, normal trading starts from the issue price.</p><h3>What is under review</h3><p>Two consultation papers of 2026 deal with call auctions. They are proposals. The first page of SEBI's circulars listing, read on 24 December 2026, covers 27 October to 23 December 2026 and shows no final circular on either; FinLit did not check the listing for the months before that. The paper of 21 May would treat a listing-day auction as successful only with orders from at least 5 buyers and 5 sellers, told apart by their tax numbers, and would extend the present widening in steps of 10%. The widening would also work in the last ten minutes of order entry, when it is now switched off. And where orders stand on one side only, widening that is now done by hand would become automatic once at least 5 different investors have placed them. The paper mentions a re-listed share in which 90% of buy orders were rejected for being outside the range. The paper of 11 June concerns the base price when a share is listed on several exchanges and did not trade on one of them.</p><p>A wider question was opened on 16 November 2026. A sub-group of SEBI's Primary Market Advisory Committee is to review the pricing and price discovery framework, including how the price, the band and the floor are determined and disclosed. SEBI's listings, read on 24 December 2026, show no proposal from it: the first page of press releases covers 5 October to 22 December 2026, and that of consultation papers and reports 11 August to 24 December 2026. On 22 December 2026 SEBI's board approved two SME changes that touch this subject: a new eligibility route that can be used only with book building, and an end to compulsory 100% underwriting and the lead managers' 15%, with a 90% minimum subscription as on the main board. The main terms of the SME decision are on the page on <a href=\"/learn/economy/sebi-board-meeting-decisions\">SEBI board meeting decisions</a>; the stage of each change is in the table below, “Changes announced, not yet in force”.</p><p>Book building fixes a price and is not itself a taxable event. Tax on a later sale of the shares is in <a href=\"/learn/knowledge/market-concepts/taxing-your-investments\">taxing your investments</a>.</p>"
+   "body_html": "<p>The process is in Schedule XIII of the ICDR Regulations, 2018, with the main regulations around it. They were first notified on 11 September 2018 and took effect on the sixtieth day after publication, 10 November 2018 by FinLit's count. FinLit read the text as amended up to 21 March 2026. The table of rules below dates a rule carried over from an earlier text from the amendment that first set it, where FinLit found one; otherwise it gives the date of the consolidated text FinLit read and marks the start as not verified.</p><h3>Who decides the price</h3><p>The public issue carries a statement that the band, floor or issue price was determined by the issuer in consultation with the lead managers, on the basis of book building. SEBI does not approve or set the price. The lead manager and the registrar keep the final book, and SEBI may inspect it.</p><h3>The limits within which bids move</h3><p>The cap has to be between 105% and 120% of the floor, and during bidding the floor can be revised by at most 20% either way. These rules, with the timing of the announcement, are covered in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-price-band-and-cut-off-price\">IPO price band and cut-off price</a>. One point belongs here. The lower limit has applied since 14 January 2022, after a SEBI paper asked whether bands had become too narrow to discover a price.</p><p>That paper, of October 2021, measured the average gap between floor and cap. It was 8.42% in the issues of 2010, 2.36% in 2017 and 1.48% in 2020. In 2021, up to 3 September, it was 1.53%. Some bands were ₹1 to ₹3 wide. SEBI wrote that a narrow band lets an issuer camouflage a fixed price issue as a book-built one. If floor and cap are nearly the same, bidders can say only yes or no.</p><h3>Bids that can be changed, and bids that cannot</h3><p>Retail individual investors may withdraw or revise their bids until the issue closes. Institutional buyers and non-institutional investors may not withdraw a bid, or lower its size, at any stage. A large bid that can vanish on the last afternoon draws others in and then leaves them with a price it helped to set.</p><p>In an SME issue the line falls elsewhere. Since 8 March 2025 Schedule XIII reads “retail individual investors” there as individual investors who apply for the minimum application size. The rights to revise, withdraw and bid at cut-off are then theirs, and not those of an individual who applies for more.</p><p>The present position was reached category by category.</p><ul><li><b>Institutional buyers.</b> From 14 August 2003 they could not withdraw after closing. SEBI said the changes of that date were meant to make price discovery more realistic and immune from artificial demand. Since 12 October 2012 they cannot withdraw or lower a bid at any stage.</li><li><b>Non-institutional investors.</b> The clause placed no bar on them until 12 October 2012, when the same rule was extended to them.</li><li><b>Retail investors.</b> A right to withdraw as well as revise was written in on 12 October 2012, up to the finalisation of allotment. Since 1 January 2016 it ends when the issue closes.</li></ul><h3>How open the book is</h3><p>At the end of each day demand is shown as a graph on the bidding terminals and on the exchanges' websites, along with the allocation to <a href=\"/learn/knowledge/ipo-and-capital-raising/anchor-investors-and-institutional-demand\">anchor investors</a>, who bid before the issue opens. Total demand is aggregated and displayed every hour. The public table lists, by category, the securities offered, the securities bid for and the number of times subscribed. It splits retail demand into bids at cut-off and bids at a price. The data stay up for at least three days after closing.</p><p>Two limits are built in. The names of institutional bidders are not made public. And the display has to say that it shows only the position of bids, which does not necessarily convey the subscription to the issue.</p><p>The company itself has to stay quiet. While the issue is open, no advertisement may give an impression that it is fully subscribed or oversubscribed, or indicate investors' response.</p><h3>Time to bid, and more time when the band moves</h3><p>A public issue is open for at least three working days and at most ten. A revision of the band extends bidding by at least three working days, inside the ten. Unforeseen events, such as a banking strike, allow an extension of at least one working day; before 18 May 2024 it was three. Institutional bidding may close one day earlier than the rest if the red herring prospectus says so and every category has had at least three days.</p><h3>One price, with stated exceptions</h3><p>Retail investors and reserved employees may be offered shares at up to 10% below the price to others. Anchor investors are the opposite case. If the final price is above what they were allocated at, they pay the difference; if it is below, nothing is returned and their higher price stands. The Godrej Properties case shows what that can mean.</p><h3>When demand falls short</h3><p>A main board offer other than an offer for sale needs subscription of at least 90%. If it is not received, the money is refunded within four days of closing; before 14 January 2022 the limit was fifteen days.</p><p>Whether underwriting fills such a gap is less clear than it looks, because two texts on main board issues do not sit easily together. Regulation 40(3), rewritten from 23 May 2023, says that a book-built issue “shall be underwritten” by lead managers and syndicate members. The agreement made before the prospectus covers shares left “on account of rejection of bids”. Cover for under-subscription comes in “if the issuer desires”, by an agreement made before the red herring prospectus that states a maximum number. Before that date the agreement covered under-subscription in general. Schedule XIII still says that lead managers “shall compulsorily underwrite the issue” and that in an under-subscription “the shortfall shall be made good by the lead manager(s)”. FinLit found no SEBI text that reconciles the two, and does not decide between them.</p><p>Three points are plain. If a syndicate member fails in its obligation, the lead managers fulfil it. Where an issue is required to be underwritten, the obligation is at least to the extent of the minimum subscription. And the 75% institutional portion, on the route where it applies, cannot be underwritten, nor can what institutions leave there be moved to other categories. An SME IPO has its own rule at present: it is underwritten for 100% of the offer, with the lead managers taking at least 15% of the issue on their own account. The roles are described in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-underwriting-and-merchant-bankers\">IPO underwriting and merchant bankers</a>.</p><h3>The second discovery: the first hour of listing day</h3><p>The issue price is not where trading begins. An IPO share first trades in a <b>call auction</b>, a session that gathers buy and sell orders and matches them at one price. It runs from 9:00 to 10:00 am: 45 minutes for orders, 10 to match them and 5 as a buffer. The <b>equilibrium price</b> is the one at which most shares can trade. Ties go to the price that leaves the smallest unmatched quantity, and then to the one closest to the base price, which for an IPO is the issue price.</p><p>The logic resembles the book, with one large change. In the book there is one seller with a fixed quantity. In the call auction both sides bid, since those who were allotted shares can now sell. The range is wider as well. Exchanges begin with a range from 50% below to 100% above the issue price for main board IPOs, and 90% either way for SME IPOs. The main board range is moved outward in steps of 10% when the indicated price comes near its edge; the SME range is not moved. In SEBI's example, with a base of ₹100 and the first range, an order at ₹165 is accepted, and orders at ₹45 and ₹205 are cancelled.</p><p>The session came to IPOs through a circular of 20 January 2012. In June 2024 SEBI said that large orders at higher prices had been placed and then cancelled just before the auction closed, which may have created false demand. Order entry now stops at a random moment between the 35th and the 45th minute. If the exchanges arrive at prices further apart than the band, they set a common one weighted by volume. In SEBI's example 300 shares at ₹120 and 500 at ₹100 give ₹107.50. After the auction, trading on the first day is kept within 5% of the discovered price for issues up to ₹250 crore and within 20% for larger ones. If no equilibrium price is found, normal trading starts from the issue price.</p><h3>What is under review</h3><p>Two consultation papers of 2026 deal with call auctions. They are proposals. The first page of SEBI's circulars listing, read on 24 December 2026, covers 27 October to 23 December 2026 and shows no final circular on either; FinLit did not check the listing for the months before that. The paper of 21 May would treat a listing-day auction as successful only with orders from at least 5 buyers and 5 sellers, told apart by their tax numbers, and would extend the present widening in steps of 10%. The widening would also work in the last ten minutes of order entry, when it is now switched off. And where orders stand on one side only, widening that is now done by hand would become automatic once at least 5 different investors have placed them. The paper mentions a re-listed share in which 90% of buy orders were rejected for being outside the range. The paper of 11 June concerns the base price when a share is listed on several exchanges and did not trade on one of them.</p><p>A wider question was opened on 16 November 2026. A sub-group of SEBI's Primary Market Advisory Committee is to review the pricing and price discovery framework, including how the price, the band and the floor are determined and disclosed. SEBI's listings, read on 24 December 2026, show no proposal from it: the first page of press releases covers 5 October to 22 December 2026, and that of consultation papers and reports 11 August to 24 December 2026. On 22 December 2026 SEBI's board approved two SME changes that touch this subject: a new eligibility route that can be used only with book building, and an end to compulsory 100% underwriting and the lead managers' 15%, with a 90% minimum subscription as on the main board. The main terms of the SME decision are on the page on <a href=\"/learn/economy/sebi-board-meeting-decisions\">SEBI board meeting decisions</a>; the stage of each change is in the table below, “Changes announced, not yet in force”.</p><p>Book building fixes a price and is not itself a taxable event. Tax on a later sale of the shares is in <a href=\"/learn/knowledge/market-concepts/taxing-your-investments\">taxing your investments</a>.</p>"
   },
   {
    "key": "global",
@@ -95,8 +95,8 @@
    "key": "sources",
    "title": "Sources and methodology",
    "access": "free",
-   "lead": "The document rests on SEBI's regulations, circulars, and papers, three orders and two Tribunal decisions that bear on one case, the offer documents of eight companies, and official texts from the United Kingdom, the United States and Hong Kong, all read on 24 December 2026.",
-   "body_html": "<p>Only primary sources were used. The rules come from the ICDR Regulations as amended up to 21 March 2026, with start dates from the amendment notes and from the text first notified in 2018. The history comes from SEBI's annual reports, press releases, circulars, the guidelines of 2000 and the ICDR Regulations of 2009 with their amendment notes. Company figures are what each offer document states.</p><p>The two illustrations are printed in the prospectuses of Godrej Properties (2009) and DLF (2007). FinLit added up the bids again and the totals agree. Coverage multiples, amounts raised and percentages were computed in code. The changes made to the bids, the bidder with three options and the pay-as-bid comparison are FinLit's own assumptions for teaching. The start dates of the 2018 regulations and of the 2023 and 2024 circulars on the call auction are FinLit's count from the periods those texts set.</p><p>Not covered: the actual bids in any of the Indian offers, which their documents do not print; subscription by category for DLF, Godrej Properties, Cairn India, NTPC, Emaar MGF Land and Innovision, because the stock exchanges' own pages were not used; the reason for Innovision's lower band, which no document read gives; the first Indian guidelines on book building, which FinLit did not find; and first-day returns for the whole Indian market, for which no official table was found. SEBI's press release on investor behaviour was read, not the full study. In the Vaswani matter, the order that restrained the broker for four years was not read: its outcome is taken from SEBI's order of 29 November 2024, which dates it 5 August 2014, while the 2022 order refers to one of 13 March 2015. An order of 11 January 2012 on the broker, and the 2013 orders on two groups of bidders, are known only from the 2022 order.</p>"
+   "lead": "The document rests on SEBI's regulations, circulars, and papers, three orders and two Tribunal decisions that bear on one case, the offer documents of eight companies, and official texts from the United Kingdom, the United States and Hong Kong, read 24 and 26 December 2026.",
+   "body_html": "<p>Only primary sources were used. The rules come from the ICDR Regulations as amended up to 21 March 2026, with start dates from the amendment notes. A rule carried over from the guidelines of 2000 or the regulations of 2009 is dated from the amendment that first set it where those texts show it; otherwise the table gives the date of the consolidated text and marks the start as not verified. The history comes from SEBI's annual reports, press releases, circulars, the guidelines of 2000 and the ICDR Regulations of 2009 with their amendment notes. Company figures are what each offer document states.</p><p>The two illustrations are printed in the prospectuses of Godrej Properties (2009) and DLF (2007). FinLit added up the bids again and the totals agree. Coverage multiples, amounts raised and percentages were computed in code. The changes made to the bids, the bidder with three options and the pay-as-bid comparison are FinLit's own assumptions for teaching. The start dates of the 2018 regulations and of the 2023 and 2024 circulars on the call auction are FinLit's count from the periods those texts set.</p><p>Not covered: the actual bids in any of the Indian offers, which their documents do not print; subscription by category for DLF, Godrej Properties, Cairn India, NTPC, Emaar MGF Land and Innovision, because the stock exchanges' own pages were not used; the reason for Innovision's lower band, which no document read gives; the first Indian guidelines on book building, which FinLit did not find; and first-day returns for the whole Indian market, for which no official table was found. SEBI's press release on investor behaviour was read, not the full study. In the Vaswani matter, the order that restrained the broker for four years was not read: its outcome is taken from SEBI's order of 29 November 2024, which dates it 5 August 2014, while the 2022 order refers to one of 13 March 2015. An order of 11 January 2012 on the broker, and the 2013 orders on two groups of bidders, are known only from the 2022 order.</p>"
   }
  ],
  "sources": [
@@ -509,10 +509,10 @@
    "id": "s47",
    "publisher": "SEBI",
    "document": "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2009, consolidated text",
-   "section": "Schedule XI, Part A, cl. (12)(i)-(j), footnotes 297-300 (dated here by the latest amendment it notes; it prints no issue date)",
+   "section": "Regs 13(2) and 26(2), footnotes 46 and 54; Schedule XI, Part A, cl. (12)(i)-(j), footnotes 297-300; Part D, footnotes 306-311 (dated here by the latest amendment it notes; it prints no issue date)",
    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2017/1492582355373.pdf",
    "published": "2017-02-15",
-   "read": "2026-12-24"
+   "read": "2026-12-26"
   },
   {
    "id": "own",
@@ -743,7 +743,7 @@
   },
   {
    "id": "f25",
-   "text": "The minimum subscription is 90% of the offer, except in an offer for sale.",
+   "text": "Main Board: the minimum subscription is 90% of the offer, except in an offer for sale.",
    "value": 90,
    "unit": "% of the offer",
    "source": "s1",
@@ -752,7 +752,7 @@
   },
   {
    "id": "f26",
-   "text": "If the minimum is not received, application money is refunded within four days of closure.",
+   "text": "Main Board: if the minimum is not received, application money is refunded within four days of closure.",
    "value": 4,
    "unit": "days",
    "source": "s1",
@@ -1321,7 +1321,7 @@
   },
   {
    "id": "f94",
-   "text": "Vaswani Industries: in July 2011 SEBI directed a withdrawal option for non-institutional and retail allottees, for the shares by which the allotment ratio had been changed. Superseded in this respect on 25 August 2011 (fact f161).",
+   "text": "Vaswani Industries: in July 2011 SEBI directed a withdrawal option for non-institutional and retail allottees, for the shares by which the allotment ratio had been changed.",
    "value": null,
    "unit": null,
    "source": "s37",
@@ -1980,6 +1980,15 @@
    "locator": "Metrics section, example 4",
    "as_of": "2026-12-24",
    "tag": "assumption"
+  },
+  {
+   "id": "f173",
+   "text": "The 2018 regulations took effect on the sixtieth day from the date of their publication, 11 September 2018, which is 10 November 2018 by FinLit's count.",
+   "value": "2018-11-10",
+   "unit": "date",
+   "source": "s2",
+   "locator": "Reg 1(2)",
+   "as_of": "2018-11-10"
   }
  ],
  "calcs": [
@@ -2598,6 +2607,234 @@
    "pct": true,
    "indian": false,
    "text": "10.1%"
+  },
+  {
+   "id": "c45",
+   "fn": "ratio",
+   "args": {
+    "part": 29,
+    "whole": 548
+   },
+   "key": "",
+   "result": 0.05292,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "5.3%"
+  },
+  {
+   "id": "c46",
+   "fn": "ratio",
+   "args": {
+    "part": 80,
+    "whole": 610
+   },
+   "key": "",
+   "result": 0.131148,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "13.1%"
+  },
+  {
+   "id": "c47",
+   "fn": "ratio",
+   "args": {
+    "part": 60,
+    "whole": 690
+   },
+   "key": "",
+   "result": 0.086957,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "8.7%"
+  },
+  {
+   "id": "c48",
+   "fn": "amount_for",
+   "args": {
+    "units": 548,
+    "per_unit": 0.950684
+   },
+   "key": "",
+   "result": 520.974832,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹521"
+  },
+  {
+   "id": "c49",
+   "fn": "ratio",
+   "args": {
+    "part": 83971.32498,
+    "whole": 408
+   },
+   "key": "",
+   "result": 205.812071,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹205.81"
+  },
+  {
+   "id": "c50",
+   "fn": "less",
+   "args": {
+    "amount": 102600,
+    "minus": 101232
+   },
+   "key": "",
+   "result": 1368.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,368"
+  },
+  {
+   "id": "c51",
+   "fn": "total",
+   "args": {
+    "values": [
+     12000,
+     23000,
+     33000
+    ]
+   },
+   "key": "",
+   "result": 68000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹68,000"
+  },
+  {
+   "id": "c52",
+   "fn": "total",
+   "args": {
+    "values": [
+     19,
+     18
+    ]
+   },
+   "key": "",
+   "result": 37.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "37"
+  },
+  {
+   "id": "c53",
+   "fn": "total",
+   "args": {
+    "values": [
+     6,
+     3
+    ]
+   },
+   "key": "",
+   "result": 9.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "9"
+  },
+  {
+   "id": "c54",
+   "fn": "total",
+   "args": {
+    "values": [
+     1,
+     4,
+     8,
+     2,
+     7,
+     6
+    ]
+   },
+   "key": "",
+   "result": 28.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "28"
+  },
+  {
+   "id": "c55",
+   "fn": "total",
+   "args": {
+    "values": [
+     2000,
+     2500
+    ]
+   },
+   "key": "",
+   "result": 4500.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "4,500"
+  },
+  {
+   "id": "c56",
+   "fn": "total",
+   "args": {
+    "values": [
+     100,
+     150,
+     200
+    ]
+   },
+   "key": "",
+   "result": 450.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "450"
+  },
+  {
+   "id": "c57",
+   "fn": "less",
+   "args": {
+    "amount": 6100,
+    "minus": 2800
+   },
+   "key": "",
+   "result": 3300.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "3,300"
+  },
+  {
+   "id": "c58",
+   "fn": "less",
+   "args": {
+    "amount": 6900,
+    "minus": 2800
+   },
+   "key": "",
+   "result": 4100.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "4,100"
+  },
+  {
+   "id": "c59",
+   "fn": "less",
+   "args": {
+    "amount": 8100,
+    "minus": 2800
+   },
+   "key": "",
+   "result": 5300.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "5,300"
   }
  ],
  "rules": [
@@ -2605,22 +2842,24 @@
    "id": "r1",
    "rule": "An issue may be priced by the issuer in consultation with the lead manager(s) or through book building under Schedule XIII.",
    "instrument": "ICDR Regulations 2018, Reg 28",
-   "effective": "2018-11-10",
-   "source": "s1",
-   "effective_basis": "count"
+   "applies_to": "an issuer making an initial public offer, on the main board or the SME exchange (Regs 28 and 249)",
+   "effective": "2026-03-21",
+   "effective_basis": "consolidated",
+   "source": "s1"
   },
   {
    "id": "r2",
    "rule": "An issuer that fails the Reg 6(1) tests may make an IPO only by book building, with at least 75% of the net offer to institutional buyers.",
-   "instrument": "ICDR Regulations 2018, Reg 6(2)",
-   "effective": "2018-11-10",
-   "source": "s1",
-   "effective_basis": "count"
+   "instrument": "ICDR Regulations 2018, Reg 6(2); first set by the Fourth Amendment of 2012 to the ICDR Regulations 2009, Reg 26(2)",
+   "applies_to": "an issuer that does not satisfy the conditions in Reg 6(1)",
+   "effective": "2012-10-12",
+   "source": "s47"
   },
   {
    "id": "r4",
    "rule": "The cap of the band must be at least 105% of the floor on the main board.",
    "instrument": "ICDR Regulations 2018, Reg 29(2), proviso; Schedule XIII, Part A, cl. 7",
+   "applies_to": "an issuer offering a price band in a book built initial public offer on the main board",
    "effective": "2022-01-14",
    "source": "s1"
   },
@@ -2628,69 +2867,75 @@
    "id": "r6",
    "rule": "The draft red herring prospectus must not contain the price.",
    "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, cl. 6",
-   "effective": "2018-11-10",
-   "source": "s1",
-   "effective_basis": "count"
+   "applies_to": "an issuer making a public issue through the book building process (ICDR Schedule XIII)",
+   "effective": "2026-03-21",
+   "effective_basis": "consolidated",
+   "source": "s1"
   },
   {
    "id": "r8",
    "rule": "A public issue stays open for at least three and at most ten working days.",
    "instrument": "ICDR Regulations 2018, Reg 46(1)",
-   "effective": "2018-11-10",
-   "source": "s1",
-   "effective_basis": "count"
+   "applies_to": "an issuer making an initial public offer, on the main board or the SME exchange (Regs 46(1) and 266(1))",
+   "effective": "2026-03-21",
+   "effective_basis": "consolidated",
+   "source": "s1"
   },
   {
    "id": "r9",
    "rule": "A band revision extends the bidding period by at least three working days, within the ten-day total.",
    "instrument": "ICDR Regulations 2018, Reg 46(2); Schedule XIII, Part A, cl. 9(i)",
-   "effective": "2018-11-10",
-   "source": "s1",
-   "effective_basis": "count"
+   "applies_to": "an issuer making a public issue through the book building process (ICDR Schedule XIII)",
+   "effective": "2026-03-21",
+   "effective_basis": "consolidated",
+   "source": "s1"
   },
   {
    "id": "r10",
    "rule": "Force majeure, a banking strike or similar unforeseen circumstances allow an extension of at least one working day (earlier three).",
    "instrument": "ICDR Regulations 2018, Reg 46(3); Schedule XIII, Part A, cl. 9",
+   "applies_to": "an issuer making a public issue through the book building process (ICDR Schedule XIII)",
    "effective": "2024-05-18",
    "source": "s1"
   },
   {
    "id": "r11",
    "rule": "The floor may be revised by at most 20% either way during bidding, with the change disclosed.",
-   "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, cl. 7",
-   "effective": "2018-11-10",
-   "source": "s1",
-   "effective_basis": "count"
+   "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, cl. 7; first set by Circular No. 11 of 14 August 2003, DIP Guidelines 2000, cl. 11.3.1",
+   "applies_to": "an issuer that has set a price band in a book built issue (Schedule XIII)",
+   "effective": "2003-08-14",
+   "source": "s21"
   },
   {
    "id": "r12",
    "rule": "Bidding is only through the electronically linked transparent facility of the stock exchanges.",
    "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, cl. 12(a)",
-   "effective": "2018-11-10",
-   "source": "s1",
-   "effective_basis": "count"
+   "applies_to": "an issuer making a public issue through the book building process (ICDR Schedule XIII)",
+   "effective": "2026-03-21",
+   "effective_basis": "consolidated",
+   "source": "s1"
   },
   {
    "id": "r13",
    "rule": "Retail investors may withdraw or revise bids until closing (main board).",
-   "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, cl. 12(h)",
-   "effective": "2018-11-10",
-   "source": "s1",
-   "effective_basis": "count"
+   "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, cl. 12(h); first set by the Fifth Amendment of 2015 to the ICDR Regulations 2009, Schedule XI",
+   "applies_to": "retail individual investors bidding in a book built issue on the main board",
+   "effective": "2016-01-01",
+   "source": "s47"
   },
   {
    "id": "r14",
    "rule": "Institutional and non-institutional bidders may not withdraw or lower bids at any stage.",
-   "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, cl. 12(i)",
-   "effective": "2018-11-10",
-   "source": "s2",
-   "effective_basis": "count"
+   "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, cl. 12(i); first set by the Fourth Amendment of 2012 to the ICDR Regulations 2009, Schedule XI",
+   "applies_to": "qualified institutional buyers and non-institutional investors bidding in a book built issue",
+   "effective": "2012-10-12",
+   "source": "s47"
   },
   {
    "id": "r33",
    "rule": "In an SME issue, \"retail individual investors\" in the book-building schedule means individual investors who apply for the minimum application size.",
    "instrument": "ICDR Regulations 2018, Schedule XIII, opening note",
+   "applies_to": "a public issue by an issuer to be listed on the SME exchange under Chapter IX",
    "effective": "2025-03-08",
    "source": "s1"
   },
@@ -2698,62 +2943,67 @@
    "id": "r15",
    "rule": "Demand is shown graphically each day, and total demand is aggregated and displayed hourly.",
    "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, cl. 12(g); Part B",
-   "effective": "2018-11-10",
-   "source": "s1",
-   "effective_basis": "count"
+   "applies_to": "stock exchanges and syndicate members in a book built issue",
+   "effective": "2026-03-21",
+   "effective_basis": "consolidated",
+   "source": "s1"
   },
   {
    "id": "r16",
    "rule": "Book data stays on the exchanges' websites for at least three days after closing.",
-   "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, cl. 12(p)",
-   "effective": "2018-11-10",
-   "source": "s1",
-   "effective_basis": "count"
+   "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, cl. 12(p); first set by the circular of 29 March 2005 (the date is the circular's own), DIP Guidelines 2000, cl. 11.3.4.1(xii)",
+   "applies_to": "stock exchanges displaying book building data",
+   "effective": "2005-03-29",
+   "source": "s21"
   },
   {
    "id": "r17",
    "rule": "The issuer, in consultation with the lead manager(s), determines the final price based on the bids received.",
    "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, cl. 13(a)",
-   "effective": "2018-11-10",
-   "source": "s1",
-   "effective_basis": "count"
+   "applies_to": "an issuer making a public issue through the book building process (ICDR Schedule XIII)",
+   "effective": "2026-03-21",
+   "effective_basis": "consolidated",
+   "source": "s1"
   },
   {
    "id": "r18",
    "rule": "All bidders at and above the final price are considered for allotment.",
    "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, cl. 13(b)",
-   "effective": "2018-11-10",
-   "source": "s1",
-   "effective_basis": "count"
+   "applies_to": "bidders in a book built issue whose bids are at and above the final price",
+   "effective": "2026-03-21",
+   "effective_basis": "consolidated",
+   "source": "s1"
   },
   {
    "id": "r19",
    "rule": "A discount of up to 10% may be given to retail investors and reserved employees.",
    "instrument": "ICDR Regulations 2018, Reg 30",
-   "effective": "2018-11-10",
-   "source": "s1",
-   "effective_basis": "count"
+   "applies_to": "retail individual investors, retail individual shareholders and employees entitled to a reservation, in a main board public offer",
+   "effective": "2026-03-21",
+   "effective_basis": "consolidated",
+   "source": "s1"
   },
   {
    "id": "r20",
    "rule": "An anchor pays more if the final price is higher and gets no refund if it is lower.",
-   "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, cl. 10(h)",
-   "effective": "2018-11-10",
-   "source": "s1",
-   "effective_basis": "count"
+   "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, cl. 10(h); first set by the circular of 9 July 2009 on the DIP Guidelines, cl. 11.3.5",
+   "applies_to": "anchor investors in a book built issue",
+   "effective": "2009-07-09",
+   "source": "s24"
   },
   {
    "id": "r22",
-   "rule": "A book-built issue is underwritten by lead managers and syndicate members; the 75% institutional portion under Reg 6(2) is not.",
-   "instrument": "ICDR Regulations 2018, Reg 40(3)(a)",
-   "effective": "2018-11-10",
-   "source": "s1",
-   "effective_basis": "count"
+   "rule": "Main Board: a book-built issue is underwritten by lead managers and syndicate members; the 75% institutional portion under Reg 6(2) is not.",
+   "instrument": "ICDR Regulations 2018, Reg 40(3)(a); first set by the Fourth Amendment of 2012 to the ICDR Regulations 2009, Reg 13(2)",
+   "applies_to": "lead managers and syndicate members of a book built issue on the main board",
+   "effective": "2012-10-12",
+   "source": "s47"
   },
   {
    "id": "r23",
-   "rule": "The agreement made before the prospectus covers shares left by rejected bids; cover for under-subscription, if the issuer desires it, is agreed before the red herring prospectus (earlier one agreement covered under-subscription in general).",
+   "rule": "Main Board: the agreement made before the prospectus covers shares left by rejected bids; cover for under-subscription, if the issuer desires it, is agreed before the red herring prospectus (earlier one agreement covered under-subscription in general).",
    "instrument": "ICDR Regulations 2018, Reg 40(3)(b)-(c)",
+   "applies_to": "an issuer making a book built public issue on the main board, with its lead managers and syndicate members",
    "effective": "2023-05-23",
    "source": "s1"
   },
@@ -2761,38 +3011,43 @@
    "id": "r34",
    "rule": "The lead managers compulsorily underwrite the issue and make good a shortfall in an under-subscription.",
    "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, cl. 3(a) and (d)",
-   "effective": "2018-11-10",
-   "source": "s1",
-   "effective_basis": "count"
+   "applies_to": "the lead managers of a book built issue (Schedule XIII)",
+   "effective": "2026-03-21",
+   "effective_basis": "consolidated",
+   "source": "s1"
   },
   {
    "id": "r35",
-   "rule": "Lead managers fulfil what a syndicate member fails to; where underwriting is required, it is at least to the extent of the minimum subscription.",
+   "rule": "Main Board: lead managers fulfil what a syndicate member fails to; where underwriting is required, it is at least to the extent of the minimum subscription.",
    "instrument": "ICDR Regulations 2018, Reg 40(3)(d) and (g) (earlier Reg 40(2)(c) and (f))",
-   "effective": "2018-11-10",
-   "source": "s1",
-   "effective_basis": "count"
+   "applies_to": "the lead managers of an underwritten book built issue on the main board",
+   "effective": "2026-03-21",
+   "effective_basis": "consolidated",
+   "source": "s1"
   },
   {
    "id": "r36",
    "rule": "An SME IPO is underwritten for 100% of the offer, with at least 15% of the issue on the lead managers' own account.",
    "instrument": "ICDR Regulations 2018, Reg 260(1)-(2)",
-   "effective": "2018-11-10",
-   "source": "s1",
-   "effective_basis": "count"
+   "applies_to": "the lead managers and issuer of an initial public offer on the SME exchange",
+   "effective": "2026-03-21",
+   "effective_basis": "consolidated",
+   "source": "s1"
   },
   {
    "id": "r24",
-   "rule": "The minimum subscription is 90% of the offer, except in an offer for sale.",
+   "rule": "Main Board: the minimum subscription is 90% of the offer, except in an offer for sale.",
    "instrument": "ICDR Regulations 2018, Reg 45(1)",
-   "effective": "2018-11-10",
-   "source": "s1",
-   "effective_basis": "count"
+   "applies_to": "an initial public offer on the main board, except an offer for sale of specified securities",
+   "effective": "2026-03-21",
+   "effective_basis": "consolidated",
+   "source": "s1"
   },
   {
    "id": "r25",
-   "rule": "Money is refunded within four days of closing if the minimum is not received (earlier fifteen days).",
+   "rule": "Main Board: money is refunded within four days of closing if the minimum is not received (earlier fifteen days).",
    "instrument": "ICDR Regulations 2018, Reg 45(2)",
+   "applies_to": "an initial public offer on the main board that does not receive the minimum subscription",
    "effective": "2022-01-14",
    "source": "s1"
   },
@@ -2800,30 +3055,33 @@
    "id": "r27",
    "rule": "On the 75% route an unsubscribed institutional portion cannot go to other categories.",
    "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, cl. 15(c)",
-   "effective": "2018-11-10",
-   "source": "s1",
-   "effective_basis": "count"
+   "applies_to": "book built issues made under Reg 6(2)",
+   "effective": "2026-03-21",
+   "effective_basis": "consolidated",
+   "source": "s1"
   },
   {
    "id": "r28",
    "rule": "In a further public offering the issuer may use the alternate method: price priority for institutions, the floor price for retail and non-institutional investors.",
-   "instrument": "ICDR Regulations 2018, Schedule XIII, Part D",
-   "effective": "2018-11-10",
-   "source": "s1",
-   "effective_basis": "count"
+   "instrument": "ICDR Regulations 2018, Schedule XIII, Part D; first set by the Second Amendment of 2010 to the ICDR Regulations 2009, Schedule XI, Part D",
+   "applies_to": "an issuer making a further public offer that opts for the alternate method of book building",
+   "effective": "2010-01-08",
+   "source": "s47"
   },
   {
    "id": "r29",
    "rule": "No advertisement during the issue may suggest it is fully subscribed or indicate investors' response.",
    "instrument": "ICDR Regulations 2018, Reg 43(4)",
-   "effective": "2018-11-10",
-   "source": "s1",
-   "effective_basis": "count"
+   "applies_to": "an issuer making an initial public offer, on the main board or the SME exchange (Regs 43(4) and 264(4))",
+   "effective": "2026-03-21",
+   "effective_basis": "consolidated",
+   "source": "s1"
   },
   {
    "id": "r30",
    "rule": "The listing-day call auction closes at a random moment in the last ten minutes of the 45-minute order window.",
    "instrument": "Circular SEBI/HO/MRD/MRD-PoD-3/P/CIR/2024/85",
+   "applies_to": "IPO scrips and relisted scrips in the call auction in the pre-open session",
    "effective": "2024-09-18",
    "source": "s10",
    "effective_basis": "count"
@@ -2832,6 +3090,7 @@
    "id": "r31",
    "rule": "If the exchanges' auction prices differ by more than the band, a common volume-weighted price is set.",
    "instrument": "Circular SEBI/HO/MRD-TPD1/CIR/P/2023/55",
+   "applies_to": "stock exchanges, on the first day of trading after an IPO or re-listing, leaving out scrips with derivative contracts",
    "effective": "2023-06-10",
    "source": "s7",
    "effective_basis": "count"
@@ -2840,6 +3099,7 @@
    "id": "r32",
    "rule": "First-day trading bands are 5% for issues up to ₹250 crore and 20% above that, around the auction price or, failing one, the issue price.",
    "instrument": "Circular CIR/MRD/DP/02/2012",
+   "applies_to": "IPO scrips on their first day of trading in the normal session",
    "effective": "2012-01-20",
    "source": "s9",
    "effective_basis": "issue"
