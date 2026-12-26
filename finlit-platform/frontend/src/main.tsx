@@ -3,6 +3,8 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import App from "./App";
+import { onLanding } from "./landing/introState";
+import { landingReady } from "./landing/r926/early";
 import { apiGet } from "./lib/api";
 import { politeDelay } from "./lib/retryRules";
 import { filtersFromParams, listPath, summaryPath } from "./lib/deals";
@@ -102,7 +104,7 @@ const client = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFoc
 aliasInter();   // task #631 DS3: plain "Inter" is the same variable build as "Inter Variable"
 keepServerPage();   // task #758: the server's text for this page, shown if the app cannot load its own data (lib/serverPage)
 startVitals();  // task #672: real-visitor page speed, one page load in five, first-party only (lib/vitals.ts)
-createRoot(document.getElementById("root")!).render(
+const draw = () => createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <QueryClientProvider client={client}>
       <ErrorBoundary>
@@ -120,6 +122,8 @@ createRoot(document.getElementById("root")!).render(
     </QueryClientProvider>
   </StrictMode>,
 );
+// S6 (task #666): the landing page is drawn once, whole, as soon as its own file is here (landing/r926/early.ts); every other page at once
+if (onLanding()) void landingReady().then(draw); else draw();
 
 // Installable app + offline shell (not in demo or development, where a cached build would confuse changes).
 if ("serviceWorker" in navigator && import.meta.env.PROD && import.meta.env.VITE_DEMO !== "1") {

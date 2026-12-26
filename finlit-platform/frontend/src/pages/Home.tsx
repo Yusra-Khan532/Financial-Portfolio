@@ -8,6 +8,7 @@ import { apiGet, type SearchIndex } from "../lib/api";
 import { notifyPlan } from "../lib/account";
 import { firstName } from "../lib/personName";   // task #660 (01-6): "Welcome back, Dash" for a name typed "dash check", as the Dashboard greets
 import type { GoLiveOptions } from "../landing/golive";   // types only: the script itself loads after the first paint (S6)
+import { landingPage, loadLanding } from "../landing/r926/early";
 import { OpeningAnimation } from "../landing/OpeningAnimation";
 import { LaunchSoon } from "../landing/LaunchSoon";
 import "../styles/human-home.css";
@@ -19,7 +20,7 @@ import "../landing/landing-overrides.css";   // task #553: the pack's changes, l
 
 /** Task #926: the page itself is a file of its own (95 KB that no other page needs). public/theme-init.js asks for it in the page head on "/", so it
  *  comes with the main script, not after it (vite.config.ts writes its names there). */
-const Landing926 = lazy(() => import("../landing/r926/Landing926"));
+const LandingLater = lazy(loadLanding);
 
 /** The product tour per page theme (the dark recording on the light page, the light one on the dark). The posters are the recordings' webp stills
  *  (the same frames as landing/golive/tour-*-poster.jpg, half the bytes; S6, task #666). public/theme-init.js asks for the same poster in the page
@@ -42,6 +43,8 @@ export function leaveHome() {
 
 /** The landing page, its Compare page (/#compare-hub) and its plans view (/#pricing): task #926, landing/r926. This gives them the site's data. */
 export function Home() {
+  // already here on a first load of "/" (main.tsx waits for it): drawn at once, with no loading screen before it
+  const [Landing926] = useState(() => landingPage() ?? LandingLater);
   const navigate = useNavigate();
   const qc = useQueryClient();
   const user = useAuthMaybe()?.user, signedIn = !!user;   // task #542 item 15: a member's start buttons read "Go to dashboard"

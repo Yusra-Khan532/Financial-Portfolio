@@ -79,7 +79,8 @@ describe("S6 (task #666): what the first download leaves out", () => {
     const home = read("src/pages/Home.tsx");
     expect(home).not.toMatch(/import \{[^}]*initGoLive[^}]*\} from "..\/landing\/golive"/);
     expect(read("src/landing/r926/Landing926.tsx")).toContain('import("../golive")');
-    expect(home).toContain('lazy(() => import("../landing/r926/Landing926"))');   // task #926: the page is a file of its own, asked for in the page head
+    expect(home).toContain("lazy(loadLanding)");
+    expect(read("src/landing/r926/early.ts")).toContain('import("./Landing926").then(');   // task #926: the page is a file of its own, asked for in the page head
   });
   it("the layout's questions box is loaded on its own (the site's question sets are about 24 KB compressed)", () => {
     const layout = read("src/components/Layout.tsx");

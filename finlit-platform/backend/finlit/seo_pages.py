@@ -64,13 +64,20 @@ TEXT: Dict[str, PageText] = {
         "The FinLit home page is the front door to the site's research on Indian stocks and mutual funds. A visitor can look up a company they own, watch a short tour of the live site, see example readings from FinLit Prism and Mutual Fund Score, browse the tools area by area and compare the plans.",
         (
             ("Check a company you own", ("A search box takes a company's name, with quick picks for Reliance, HDFC Bank, Infosys and ITC.", "Beside it: Start free, See a sample company report and Watch FinLit in 40 seconds, a tour of the live site.", "The line under it reads: Updated after every market close · Information only · Not investment advice.",)),
+            ("Your research lives in ten places. The answer lives in none.", ("Six everyday research problems, such as scattered tools, funds that are hard to compare and filings that get buried, each next to what FinLit gives instead.",)),
+            ("Every company and fund, scored and explained.", (
+                "FinLit Prism: a company score on 4 Fundamental Areas (Growth, Valuation, Quality, Risk), with 2 Technical Views kept apart, shown on an example of Reliance Industries.",
+                "Mutual Fund Score: one fund score from Performance, Risk, Cost and Quality against similar funds, shown on an example fund; it describes the past, not a forecast.")),
+            ("A score you can trust explains itself.", ("A table sets an AI chatbot rating and a typical platform score beside FinLit Prism and Mutual Fund Score: the method, the sector context, the years of data and how much of the working is shown.",)),
+            ("Your money deserves an answer you can check.", ("FinLit AI beside standard AI chatbots: the documents and data functions its answers come from, and the check of each figure against its source. It describes and does not advise.",)),
+            ("Life gets busy. FinLit watches what you can’t.", ("Example screens of the Advanced stock screener, All my investments, Alerts, Chart builder, Results, News sentiments, Sector Rotation and the Dashboard. The portfolios and the screener's scores on them are examples.",)),
             ("The platform", ("Tools in six areas: Discover, Company 360, Quant Lab, Track & manage, Follow the market, and Learn & connect; pick one to see its tools and their plans.",)),
-            ("FinLit Prism", ("A company score on 4 Fundamental Areas (Growth, Valuation, Quality, Risk), with 2 Technical Views kept apart, shown on an example of Reliance Industries.",)),
-            ("Mutual Fund Score", ("One fund score from Performance, Risk, Cost and Quality against similar funds, shown on an example fund; it describes the past, not a forecast.",)),
-            ("Where would you like to begin?", ("Four starting points, from Small & mid portfolios to Active stock investor, each opening the plan that fits.",)),
-            ("Start free. Add Prism when you need it.", ("A plan table marking each tool as in the plan, in the plan with a limit, not in the plan, or an Add-on.",)),
+            ("Where would you like to begin?", ("Let’s start opens three starting points: Mutual Funds, Equities and Investment Intelligence, each with the tools it leads to.",)),
+            ("Indian stock research tools, compared.", ("On the Compare page: dated side-by-side articles on the kinds of tools Indian investors use, such as stock screeners, broker apps, fund sites and AI chatbots.",)),
         ),
-        (("See a sample company report", "/stocks/RELIANCE"), ("Open FinLit Prism", "/prism/RELIANCE"), ("Open Mutual Fund Score", "/funds/122639"),)),
+        (("See a sample company report", "/stocks/RELIANCE"), ("Open FinLit Prism", "/prism/RELIANCE"), ("Open Mutual Fund Score", "/funds/122639"),),
+        (("Start free. Add Prism when you need it.", (
+            ("Plans and pricing", "/plans", "on the plans view, four starting points, from Small & mid portfolios to Businesses & teams, and a table that marks each tool as included, with a limit, not included or an add-on."),)),)),
     "companies": PageText(
         "The Companies page on FinLit is an A to Z index of the companies listed on India's exchanges. A visitor picks a letter, sees that letter's companies with their symbol and sector, and opens any name to read its full company report. It also links to the company report search, the stock screener and the glossary.",
         (

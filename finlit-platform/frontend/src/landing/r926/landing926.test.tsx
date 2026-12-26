@@ -91,10 +91,12 @@ describe("#926: it cannot reach another page", () => {
   });
   it("only the landing page loads it, as a file of its own", () => {
     const users: string[] = [];
-    const walk = (d: string) => { for (const e of readdirSync(d, { withFileTypes: true })) { const n = e.name, p = join(d, n); if (e.isDirectory()) walk(p); else if (/\.tsx?$/.test(n) && !/\.test\./.test(n) && /r926\/Landing926/.test(readFileSync(p, "utf8"))) users.push(n); } };
+    const walk = (d: string) => { for (const e of readdirSync(d, { withFileTypes: true })) { const n = e.name, p = join(d, n); if (e.isDirectory()) walk(p); else if (/\.tsx?$/.test(n) && !/\.test\./.test(n) && /(from|import\(?)\s*"[^"]*\/Landing926"/.test(readFileSync(p, "utf8"))) users.push(n); } };
     walk(join(FE, "src"));
-    expect(users).toEqual(["Home.tsx"]);
-    expect(read("src/pages/Home.tsx")).toContain('lazy(() => import("../landing/r926/Landing926"))');
+    expect(users).toEqual(["early.ts"]);   // S6 (task #666): the one place that fetches it, for pages/Home.tsx and the first draw (main.tsx)
+    expect(read("src/landing/r926/early.ts")).toContain('=> import("./Landing926")');
+    expect(read("src/landing/r926/early.ts")).not.toMatch(/^import(?! type)/m);
+    expect(read("src/pages/Home.tsx")).toContain("lazy(loadLanding)");
   });
   it("leaving takes everything away: dialogs, classes, listeners, and the drawn parts", async () => {
     const before = document.body.children.length;
