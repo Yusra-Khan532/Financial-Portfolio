@@ -73,12 +73,13 @@ def card_of(name: str, sym: str, std_fin: Any, con_fin: Any, term: Optional[Dict
                      f"{_gap(a, b)} |")
     lines.append(f"Source: {SRC} · standalone and consolidated" + (f", quarter ended {ended}" if ended else "") + ".")
     lines.append("- What the gap is: the consolidated figures add the subsidiaries' revenue and profit, and the company's share of its joint "
-                 "ventures and associates, to the parent's own; FinLit's company report does not split the gap by subsidiary. "
-                 "[FinLit company report]")
+                 "ventures and associates, to the parent's own, and take out sales and charges between group companies, so revenue can differ "
+                 "by less than the subsidiaries' own total. [FinLit Glossary: Consolidated financial statements] FinLit's company report does not "
+                 "split the gap by subsidiary. [FinLit company report]")
     a, b = sv.get("net_profit"), cv.get("net_profit")
     if isinstance(a, (int, float)) and isinstance(b, (int, float)) and b < a:
-        lines.append(f"- Here the group earned less than the parent alone in {period}: together the subsidiaries and associates added "
-                     f"{_cr(b - a)} to the parent's {_cr(a)} of net profit. [{SRC}]")
+        lines.append(f"- Here the group earned less than the parent alone in {period}: together the subsidiaries and associates took "
+                     f"{_cr(a - b)} off the parent's {_cr(a)} of net profit. [{SRC}]")
     return {"kind": "basis", "text": "\n".join(lines), "pages": [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}],
             "sources": ["get_financials"], "shared": False, "subject": {"kind": "company", "id": sym}}
 

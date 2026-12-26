@@ -78,6 +78,8 @@ async def test_q17_the_meaning_then_the_latest_quarter_side_by_side_with_the_gap
     assert lines[6] == ("Source: FinLit company report, quarterly results · standalone and consolidated, quarter ended 30 Sep 2026.")
     gap = next(l for l in lines if l.startswith("- What the gap is"))
     assert "subsidiaries" in gap and "less consolidated" not in gap
+    assert "take out sales and charges between group companies" in gap and "[FinLit Glossary: Consolidated financial statements]" in gap
+    assert "together the subsidiaries and associates took ₹1,000 Cr off the parent's ₹3,100 Cr of net profit" in c["text"]
     assert any(l.startswith("- Here the group earned less than the parent alone") for l in lines)    # the surprise, said as a fact
     assert ("/api/stocks/TATASTEEL/financials", "standalone") in gw.seen and ("/api/stocks/TATASTEEL/financials", "consolidated") in gw.seen
     assert c["kind"] == "basis" and c["subject"] == {"kind": "company", "id": "TATASTEEL"}
