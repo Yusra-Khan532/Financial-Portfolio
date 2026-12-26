@@ -578,8 +578,6 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
                 err.append(f"{i.rule}: {i.where}: {i.what}")
             elif i.rule == "official_source":
                 warn.append(f"{i.where}: {i.what}")
-            elif i.rule == "lead_length" and k == "summary" and len(re.sub(r"<[^>]+>", "", s.get("lead") or "").split()) <= 60:
-                continue    # the summary lead may be two sentences, 60 words (the coordinator, 26 Dec 2026); over 60 is lead_first's warning
             elif i.level == "error":
                 err.append(f"{i.rule}: {i.where}: {i.what}")
             else:
@@ -678,8 +676,6 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
         if re.search(r"\d", first):
             warn.append(f"lead_first: the summary's first sentence carries a figure or date ({first[:90]}...): answer the title's question in"
                         f" plain words first, the key figure second")
-        if len(summ["lead"].split()) > 60:
-            warn.append("lead_first: the summary's lead is longer than 60 words")
 
     # figures: every figure in the text is a fact, a calc input or result
     known = _known_numbers(doc)
