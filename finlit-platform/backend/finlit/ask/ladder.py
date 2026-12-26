@@ -3522,6 +3522,13 @@ def one_unnamed(question: str, who: Sequence[str]) -> bool:
     return not who and bool(_ONE_UNNAMED.search(question or ""))
 
 
+def _only_company_card(used: Sequence[Tuple[str, Dict[str, Any]]]) -> Optional[str]:
+    """The symbol when the reply would be one company's card and nothing else (the bare price card), else None. Pure: tested."""
+    if len(used) != 1 or used[0][0] != "get_company_card":
+        return None
+    return str((used[0][1] or {}).get("symbol") or "") or None
+
+
 async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol: Optional[str] = None,
                    reads: Sequence[Tuple[str, Dict[str, Any], Any]] = (), intro: str = DATA_INTRO, seconds: float = FALLBACK_SECONDS,
                    read_more: bool = True) -> Dict[str, Any]:
@@ -3552,6 +3559,19 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             quick = True
         lines = describe_only(lines)
         lines, used = off_topic_search(lines, used, more if quick else reads, question, " ".join(who))
+        sym1 = _only_company_card(used)
+        if sym1:                                   # B7 (the coordinator's ruling, 25 Dec 2026): the one-company default, switch on only
+            from .companyexplain import default_card
+            try:
+                got = await asyncio.wait_for(default_card(gw, question, sym1), timeout=max(0.5, until - time.monotonic()))
+            except Exception:
+                log.warning("ask ladder: the company explainer could not be made; the company card follows", exc_info=True)
+                got = None
+            if isinstance(got, dict) and str(got.get("text") or "").strip():
+                calls = list(got.get("calls") or used)
+                return {"rung": "data", "text": str(got["text"]).strip(), "calls": calls, "tools": [n for n, _ in calls],
+                        "pages": list(got.get("pages") or []), "level": got.get("level") or "standard",
+                        **({"parts": got["parts"]} if got.get("parts") else {}), **({"followups": list(got["followups"])} if got.get("followups") else {})}
         facts = [x for x in lines if x.startswith("- ")]
         if facts and all(_NOT_HELD_LINE.match(x) for x in facts):
             raise _OnlyNotHeld(facts)
