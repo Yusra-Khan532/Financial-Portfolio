@@ -1830,7 +1830,7 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
         card = await page_card(gw, question, page_symbol, store)
     if card is None:                          # B3 (23 Dec 2026): institutions' holding of one named company, no page needed
         card = await holders_card(gw, question)
-    if card is None:                          # B3 (26 Dec 2026, M9 Q11): a company's dividend record, five years (ask/dividendcard.py)
+    if card is None:                          # B3 (26 Dec 2026, M9 Q11): a company's dividend record, per share by year (ask/dividendcard.py)
         try:
             from .dividendcard import dividend_card
             card = passes_guard(await dividend_card(gw, question, page_symbol))
