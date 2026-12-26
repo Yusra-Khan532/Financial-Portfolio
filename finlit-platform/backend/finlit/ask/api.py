@@ -51,6 +51,7 @@ from . import companies, pages, quota, routing, service, tools
 from .gateway import MemberGateway
 from . import nodata   # 21 Dec 2026: FinLit keeps no analysts' estimates (the fixed reply)
 from . import memory   # task #349 PR 2: question memory (stores what was asked; changes no answer)
+from . import carryover   # OWN-AI (M9/M10 C1 to C3): a follow-up takes the subject of the member's last question (behind ASK_EXPLAIN)
 from . import ownwriter   # task #814 (F6): the most-asked questions (bank ids only)
 from . import shapedcards   # the qualitative shape (24 Dec 2026): a shaped card reports its own answer level
 from . import mine     # task #349 PR 4: how the member is linked to the company (holdings, funds, ETFs, watchlists, alerts)
@@ -506,8 +507,26 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     # answers outright (define, compare, a documented question, a doc's section, a company's figures) is answered from them at once, every line
     # with its source; no model, no question of the month used. A follow-up, a "Go deeper" (depth deep) or a test question goes to the written answer.
     # The coordinator's decision (22 Dec 2026): the finlit-own head-to-head asks with `cards`, so it measures what a member receives (card first).
-    cd = await card_lookup(request, st, store, ctx, body, question) if kind == "question" and wn is None and not body.history \
-        and (not checking or body.cards) and body.depth != "deep" else None
+    # The depth gate (B3's A1 finding; the coordinator's decision (B), 26 Dec 2026): under Detailed (depth "deep") the written answer is wanted, so
+    # a card answers only when the written answer cannot run (no key, outside AI off for answers, the daily cap reached, no written answers on
+    # the plan). The owner's M9 run was on Detailed with no writer: every question skipped the cards and got the bare data rung.
+    no_writer = no_key or local or over_cap or cap <= 0
+    # OWN-AI (the coordinator's decision, 24 Dec 2026; behind ASK_EXPLAIN): a chat's later questions are looked up like a first one, with the
+    # subject a follow-up borrows (carryover, resolved once here and reused by the no-model answers); a question back goes out before any card,
+    # a card that repeats the previous answer (a "Go deeper" asks the same question again) or opens the company explainer only on a borrowed
+    # subject is not served. Switch off: a follow-up never gets a card, as before.
+    carried_q, carried_back = question, None
+    if kind == "question" and wn is None and body.history and explainswitch.on():
+        cgw = gateway_of(request, st, ctx)
+        try:
+            carried_q, carried_back = await carried(request, cgw, question, body)
+        finally:
+            await cgw.aclose()
+    cd = await card_lookup(request, st, store, ctx, body, carried_q) if kind == "question" and wn is None \
+        and (not body.history or (explainswitch.on() and not carried_back)) and (not checking or body.cards) \
+        and (body.depth != "deep" or no_writer) else None
+    if cd is not None and body.history:
+        cd = carryover.card_fits(cd, question, carried_q, body.history)
     if cd is not None:
         # Task #875 (22 Dec 2026, the coordinator for the owner): a delivered card is one of the month's questions on a plan that has them (Combined,
         # Gold, Platinum); Free and the one-area plans keep cards uncounted; a used-up month still gets the card, with the renew note, uncounted.
@@ -1064,22 +1083,33 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             reads = memory.tool_results_of(pre.get("messages") or [], pre.get("cards") or [])
             who = list(pre.get("want") or early_want())
             try:
-                fb = await ladder.no_model(gw, question, named=who, reads=reads)
+                # OWN-AI (M9/M10 C1 to C3; behind ASK_EXPLAIN): a follow-up with no subject of its own takes the member's last one
+                asked, back = await carried(request, gw, question, body)
+                fb = ({"rung": "clarify", "text": back, "calls": [], "tools": [], "pages": []} if back
+                      else await ladder.no_model(gw, asked, named=who, reads=reads))
             finally:
                 await gw.aclose()
             rung = fb["rung"]
-            await ladder.count(store.redis, why or "failed", rung, checking=checking)
-            await ladder.count_topic(store.redis, fb, checking=checking)
-            await served(store, "fallback", checking)
+            # B7's review of #2640: a question back is no failed answer, here as in data_answer (served "clarify", engine "clarify", never in
+            # ask:failed, #873's clarify rule); given back like every other answer without written words
+            asked_back = rung == "clarify"
+            if asked_back:
+                await served(store, "clarify", checking)
+            else:
+                await ladder.count(store.redis, why or "failed", rung, checking=checking)
+                await ladder.count_topic(store.redis, fb, checking=checking)
+                await served(store, "fallback", checking)
+            fb_engine = "clarify" if asked_back else ladder.engine_of(rung)
             if took:
                 await give_back_safe(store, ctx.user_id, month, kind, owed)
                 state["returned"] = True
             state["delivered"] = True
             yield sse("replace", {"text": fb["text"]})
             yield sse("done", {"disclaimer": service.disclaimer_for((subject or {}).get("kind")), "sources": sorted(set(fb["tools"])), "pages": fb["pages"],
-                               "engine": ladder.engine_of(rung), "fallback": rung, "reason": why or "failed", "counted": False,
+                               "engine": fb_engine, "fallback": rung, "reason": why or "failed", "counted": False,
                                **shaped_done(fb),
-                               **({"check": {"style": "v2" if v2 else "v1", "engine": ladder.engine_of(rung), "model": None, "kind": None, "stop": "fallback",
+                               **({"check": {"style": "v2" if v2 else "v1", "engine": fb_engine, "model": None, "kind": None,
+                                             "stop": "clarify" if asked_back else "fallback",
                                              "usage": {}, "fallback": rung, "reason": why, **shaped_check(fb)}} if checking else {})})
             return
         await gw.aclose()
@@ -1399,6 +1429,7 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
         yield sse("status", {"text": "Reading what is new in your companies" if whats_new else "Reading FinLit's data"})
         gw = gateway_of(request, st, ctx)
         try:
+            back = None
             if whats_new:
                 named = []
                 wn_asked = whatsnew.reads(whats_new)
@@ -1408,9 +1439,11 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
             elif kind == "summary":
                 named = [body.symbol] if body.symbol else []
             else:
+                # OWN-AI (M9/M10 C1 to C3; behind ASK_EXPLAIN): a follow-up with no subject of its own takes the member's last one, in brackets
+                asked, back = await carried(request, gw, question, body) if kind == "question" else (question, None)
                 try:
                     # every company named, up to the ladder's card reads (OWN-AI, #873 M6-04: 2 left the third of three out)
-                    named = list(await asyncio.wait_for(companies.named_in(gw, question, ladder.CARD_READS), DATA_NAMED_SECONDS))
+                    named = list(await asyncio.wait_for(companies.named_in(gw, asked, ladder.CARD_READS), DATA_NAMED_SECONDS))
                 except Exception:
                     named = []
                 if not named and body.symbol and not routing.off_company(question):
@@ -1418,10 +1451,12 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
             phrase = clarify.unanchored(question, named, body.symbol) if kind == "question" and not body.history and not whats_new else None
             if whats_new:
                 pass        # answered above, from the member's own companies
+            elif back:      # two companies the member's last question named, and "its": asked back once, never guessed
+                fb = {"rung": "clarify", "text": back, "pages": [], "tools": []}
             elif phrase:    # COM-31: "this stock" with no company named and no company's page: ask which, never guess (no model, not counted)
                 fb = {"rung": "clarify", **clarify.which_one(phrase), "tools": []}
             else:
-                fb = await ladder.no_model(gw, question, named=named, intro=ladder.DATA_INTRO_NO_MODEL)
+                fb = await ladder.no_model(gw, question if kind == "summary" else asked, named=named, intro=ladder.DATA_INTRO_NO_MODEL)
         finally:
             await gw.aclose()
         if fb["rung"] == "clarify":
@@ -1547,6 +1582,16 @@ async def local_summary(request: Request, st, store, ctx: Ctx, symbol: str, cap:
         yield sse("done", {"disclaimer": service.disclaimer_for("company"), "sources": ["get_finlit_prism"], "pages": [{"to": f"/prism/{symbol}", "label": f"FinLit Prism report: {symbol}"}],
                            "engine": prism_local.ENGINE, "label": prism_local.LABEL, "counted": False})
     return StreamingResponse(out(), media_type="text/event-stream", headers={**STREAM_HEADERS})
+
+
+async def carried(request: Request, gw: Any, question: str, body: "AskIn") -> Tuple[str, Optional[str]]:
+    """carryover.carry_in for this request, resolved once: the card lookup and the no-model answers reuse the same result."""
+    hit = getattr(request.state, "ownai_carried", None)
+    if hit is not None and hit[0] == question:
+        return hit[1]
+    got = await carryover.carry_in(gw, question, body.history)
+    request.state.ownai_carried = (question, got)
+    return got
 
 
 async def card_lookup(request: Request, st, store, ctx: Ctx, body: AskIn, question: str) -> Optional[Dict[str, Any]]:
