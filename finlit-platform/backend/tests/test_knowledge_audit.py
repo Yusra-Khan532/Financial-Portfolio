@@ -246,6 +246,7 @@ def test_a_rule_dated_only_by_its_consolidated_text_never_reads_as_a_start_date(
     """K190 (24 Dec 2026): a rule whose own start date was not read carries the consolidated text's date, marked so on the page."""
     d = good()
     d["rules"][0]["effective_basis"] = "consolidated"
+    d["rules"][0]["effective"] = d["sources"][0]["published"]          # a consolidated date is its text's own date (26 Dec 2026)
     assert not errors_with(d, "rules")
     india = knowledge.to_pack(d)["sections"][5]["body_html"]
     assert d["rules"][0]["effective"] + ": in force under the consolidated text of this date (start date not verified)" in india
@@ -481,3 +482,53 @@ def test_a_repeated_id_within_a_list_fails_the_audit():
         d = good()
         d[part].append(dict(d[part][0]))
         assert any(e.startswith(f"ids: {part}:") for e in errors_with(d, "ids")), part
+
+
+def test_a_consolidated_or_issue_date_is_the_date_of_the_text_it_cites():
+    """The coordinator (26 Dec 2026): a cited date its source does not print is a fault a machine can see. A 'consolidated' date is the date of
+    the consolidated text cited, and an 'issue' date the date of the circular cited, so either must be that source's own date."""
+    d = good()
+    for basis in ("consolidated", "issue"):
+        d["rules"][0]["effective_basis"] = basis
+        d["rules"][0]["effective"] = "2018-11-10"                       # an older date, cited to a text of 2024
+        assert errors_with(d, "rule_date"), basis
+        d["rules"][0]["effective"] = d["sources"][0]["published"]
+        assert not errors_with(d, "rule_date"), basis
+    d["rules"][0]["effective_basis"] = "start"                          # a start date may differ from its source's date
+    d["rules"][0]["effective"] = "2024-10-01"
+    assert not errors_with(d, "rule_date")
+
+
+def test_a_rule_naming_a_second_date_is_split_or_says_what_that_date_is():
+    """KC-1's most frequent fault (26 Dec 2026): one rule joining two duties that began on different dates. A rule whose words name a full date
+    besides its own is split, or its 'other_dates' says that the other date is a deadline, a transition or a condition."""
+    assert knowledge.rule_dates("from 31 May 2016 for new schemes and July 1, 2016 or 1 Jul 2016 (2016-07-01) for existing ones; FY 2016") == \
+        {"2016-05-31", "2016-07-01"}
+    d = good()
+    d["rules"][0]["effective"] = "2016-05-31"
+    d["rules"][0]["rule"] = "Redemption limits apply to new schemes from 31 May 2016 and to existing schemes from 1 July 2016."
+    assert errors_with(d, "rule_date")
+    d["rules"][0]["rule"] = "Redemption limits apply to new schemes from 31 May 2016."  # split: its own date is no second date
+    assert not errors_with(d, "rule_date")
+    d["rules"][0]["rule"] = "Existing schemes had until 26 August 2026 to comply."
+    d["rules"][0]["other_dates"] = "26 August 2026 is the deadline for existing schemes, not a second start"
+    assert not errors_with(d, "rule_date")
+
+
+def test_one_rule_never_carries_two_start_dates_across_documents():
+    """The coordinator (26 Dec 2026): two K documents stating the same duty with different start dates means one of them is wrong."""
+    def doc(did, eff, rule, **kw):
+        return {"doc_id": did, "rules": [{"id": "r1", "rule": rule, "effective": eff, **kw}]}
+    a = doc("K001", "2025-04-01", "A SIF needs a minimum investment of 10 lakh per investor; accredited investors are exempt.")
+    b = doc("K002", "2026-04-01", "A SIF needs a minimum investment of 10 lakh per investor, except accredited investors.")
+    assert knowledge.rule_clashes([a, b])
+    assert not knowledge.rule_clashes([a, doc("K002", "2025-04-01", b["rules"][0]["rule"])])                     # the same date
+    assert not knowledge.rule_clashes([a, doc("K002", "2026-03-20", b["rules"][0]["rule"], effective_basis="consolidated")])
+    assert not knowledge.rule_clashes([a, doc("K002", "2026-04-01", b["rules"][0]["rule"],
+                                               other_dates="1 April 2025 is when the circular began; regulation 49 replaced it on 1 April 2026")])
+    assert not knowledge.rule_clashes([a, doc("K002", "2026-04-01", "A SIF needs a minimum investment of 25 lakh per investor.")])
+
+
+def test_no_two_written_k_documents_give_one_rule_two_start_dates():
+    docs = [knowledge.load(k) for k in sorted(knowledge.files())]
+    assert knowledge.rule_clashes([d for d in docs if d]) == []
