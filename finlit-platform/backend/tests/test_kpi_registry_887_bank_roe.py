@@ -93,3 +93,21 @@ def test_a_withdrawn_figure_read_by_the_model_is_withdrawn_too():
     gone: list = []
     out = asyncio.run(S._values(Conn(), autos, ["TMPV"], date(2025, 1, 1), gone))
     assert [(r["kpi"], r["value"]) for r in out] == [("vol_pv", 150000.0)] and gone == [("vol_pv", "https://x/tmpv-call.pdf")]
+
+
+def test_the_models_withdrawn_figure_is_hidden_on_the_report_pages_and_member_routes_too():
+    import asyncio
+    from finlit.ask import kpis as K
+
+    base = {"industry": "autos", "period": "Q2 FY27", "unit": "units", "unit_std": "units", "source": "filing", "link": "https://x/tmpv-call.pdf",
+            "kind": R.CALL, "filed": date(2026, 11, 19), "page": 2, "quote": "q", "symbol": "TMPV", "measure": "vol_pv"}
+    rows = [dict(base, period_end=date(2026, 9, 30), value=67000.0, value_std=67000.0),
+            dict(base, period="Q1 FY27", period_end=date(2026, 6, 30), value=150000.0, value_std=150000.0)]
+
+    class Conn:
+        async def fetch(self, sql, *args):
+            return rows if "FROM company_kpis" in sql else []
+    ind = asyncio.run(K.for_industry(Conn(), "autos"))
+    assert ind["companies"][0]["values"]["vol_pv"]["value"] == 150000.0                  # the withdrawn Q2 figure is not the latest shown
+    co = asyncio.run(K.for_company(Conn(), "TMPV"))
+    assert [v["value"] for m in co["measures"] for v in m["values"] if m["measure"] == "vol_pv"] == [150000.0]
