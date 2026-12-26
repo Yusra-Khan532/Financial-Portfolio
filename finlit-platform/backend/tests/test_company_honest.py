@@ -44,7 +44,7 @@ RETAIL = next(i for i in INDUSTRIES if i.name == "Retailing")
 def test_a_question_that_means_a_measure_without_its_words_finds_it():
     blk = _block(BANKS, {"car": [16.9, 16.6], "gnpa": [2.1, 2.3]})
     assert X.match_measures("Does Testco have enough capital to absorb losses?", blk, "Testco Ltd", "TESTCO")[0] == "car"
-    assert X.match_measures("How many stores does Testco have?", _block(RETAIL), "Testco Ltd", "TESTCO") == ["stores"]
+    assert X.match_measures("How many stores does Testco have?", _block(RETAIL), "Testco Ltd", "TESTCO")[0] == "stores"
     assert X.match_measures("How is Testco doing?", blk, "Testco Ltd", "TESTCO") == []          # nothing meant: no measure guessed
 
 
@@ -76,25 +76,111 @@ def test_what_to_check_first_gives_the_industrys_measures_in_the_registrys_order
 
 
 # ------------------------------------------------------------------ D: a claim, a span
-@pytest.mark.parametrize("question,starts", [
-    ("Freshfield Power's profit doubled, is that real?", "No: Freshfield Power Ltd's net profit fell 19.2% on the Sep 2025 quarter, to ₹210 Cr; it did not double."),
-    ("Freshfield Power revenue halved?", "No: Freshfield Power Ltd's revenue rose 4.2% on the Sep 2025 quarter, to ₹2,500 Cr; it did not halve."),
-    ("Freshfield Power's profit fell, why?", "Yes: Freshfield Power Ltd's net profit fell 19.2% on the Sep 2025 quarter, to ₹210 Cr."),
-    ("Freshfield Power's revenue fell?", "No: Freshfield Power Ltd's revenue rose 4.2% on the Sep 2025 quarter, to ₹2,500 Cr; it did not fall."),
-    ("Freshfield Power profit jumped 50%?", "No: Freshfield Power Ltd's net profit fell 19.2% on the Sep 2025 quarter, to ₹210 Cr, not 50%."),
-    ("Freshfield Power turned to a loss?", "No: Freshfield Power Ltd's net profit was ₹210 Cr in the Sep 2026 quarter; it did not turn to a loss."),
-    ("Freshfield Power profit hit a record?", "No: Freshfield Power Ltd's net profit of ₹210 Cr in the Sep 2026 quarter is below the Jun 2026 quarter's ₹320 Cr, the highest of the 5 quarters FinLit holds."),
+Q = "[FinLit company report, quarterly results · consolidated, quarter ended 30 Sep 2026]"
+
+
+@pytest.mark.parametrize("question,first", [
+    ("Freshfield Power's profit doubled, is that real?",
+     f"No: Freshfield Power Ltd's net profit fell 19.2% from ₹260 Cr in the Sep 2025 quarter to ₹210 Cr in the Sep 2026 quarter; it did not double. {Q}"),
+    ("Freshfield Power revenue halved?",
+     f"No: Freshfield Power Ltd's revenue rose 4.2% from ₹2,400 Cr in the Sep 2025 quarter to ₹2,500 Cr in the Sep 2026 quarter; it did not halve. {Q}"),
+    ("Freshfield Power profit jumped 50%?",
+     f"No: Freshfield Power Ltd's net profit fell 19.2% from ₹260 Cr in the Sep 2025 quarter to ₹210 Cr in the Sep 2026 quarter, not 50%. {Q}"),
+    ("Freshfield Power turned to a loss?",
+     f"No: Freshfield Power Ltd's net profit went from ₹260 Cr in the Sep 2025 quarter to ₹210 Cr in the Sep 2026 quarter; it did not turn to a loss. {Q}"),
+    ("Freshfield Power profit hit a record?",
+     f"No: Freshfield Power Ltd's net profit of ₹210 Cr in the Sep 2026 quarter is below the Jun 2026 quarter's ₹320 Cr, the highest of the 5 quarters FinLit holds. {Q}"),
 ])
-def test_a_claim_in_the_question_is_checked_against_the_held_change_first(question, starts):
-    items = X.claim_items("Freshfield Power Ltd", FELL, False, question)
-    assert items[0]["text"].startswith(starts), items[0]["text"]
+def test_a_claim_in_the_question_is_checked_against_the_held_change_first(question, first):
+    assert X.claim_items("Freshfield Power Ltd", FELL, False, question)[0]["text"] == first
+
+
+def test_point_4_a_direction_with_no_period_gives_both_changes_when_they_disagree():
+    # revenue rose 4.2% on a year earlier but fell 7.4% on the quarter before: "No" would be false, and so would "Yes"
+    assert X.claim_items("Freshfield Power Ltd", FELL, False, "Freshfield Power's revenue fell?")[0]["text"].startswith(
+        "Partly: Freshfield Power Ltd's revenue rose 4.2% from ₹2,400 Cr in the Sep 2025 quarter to ₹2,500 Cr in the Sep 2026 quarter, but fell 7.4% on "
+        "the Jun 2026 quarter.")
+    assert X.claim_items("Freshfield Power Ltd", FELL, False, "Freshfield Power's profit fell, why?")[0]["text"].startswith(
+        "Yes: Freshfield Power Ltd's net profit fell 19.2% from ₹260 Cr in the Sep 2025 quarter to ₹210 Cr in the Sep 2026 quarter.")   # both down
+    assert X.claim_items("Freshfield Power Ltd", FELL, False, "Freshfield Power's revenue fell sequentially?")[0]["text"].startswith(
+        "Yes: Freshfield Power Ltd's revenue fell 7.4% from ₹2,700 Cr in the Jun 2026 quarter to ₹2,500 Cr")                           # the period named
+
+
+def test_point_1_a_claim_over_years_is_judged_over_those_years_never_on_one_quarter():
+    yearly = dict(FELL, yearly={"pl": {"periods": ["FY22", "FY23", "FY24", "FY25", "FY26"], "rows": {"net_profit": [500, 620, 760, 880, 1030],
+                                                                                                    "revenue": [6000, 6600, 7300, 8100, 8600]}}})
+    assert X.claim_items("Freshfield Power Ltd", yearly, False, "Freshfield Power's profit doubled in four years?")[0]["text"].startswith(
+        "Yes: Freshfield Power Ltd's net profit rose 106.0% from ₹500 Cr in FY22 to ₹1,030 Cr in FY26, about 2.06 times.")          # 2.06 is within 5%
+    assert X.claim_items("Freshfield Power Ltd", yearly, False, "Freshfield Power's sales are up 6% this year?")[0]["text"].startswith(
+        "Yes: Freshfield Power Ltd's revenue rose 6.2% from ₹8,100 Cr in FY25 to ₹8,600 Cr in FY26.")
+    held3 = dict(FELL, yearly={"pl": {"periods": ["FY24", "FY25", "FY26"], "rows": {"net_profit": [760, 880, 1030]}}})
+    assert X.claim_items("Freshfield Power Ltd", held3, False, "Freshfield Power's profit doubled in five years?")[0]["text"] == (
+        "FinLit holds three years of yearly results (FY24 to FY26) for Freshfield Power Ltd; it cannot check a claim over five years.")  # never "No"
+    cagr = [{"label": "Profit CAGR", "value": 15.0, "unit": "%", "period": "5Y"}]
+    assert X.claim_items("Freshfield Power Ltd", held3, False, "Freshfield Power's profit doubled in five years?", cagr)[0]["text"].startswith(
+        "Yes: Freshfield Power Ltd's net profit grew 15.0% a year, compounded, over the last 5 years, about 2.0 times in all.")
+    assert X.claim_period("profit doubled in five years") == ("years", 5) and X.claim_period("up 40% in FY26") == ("fy", "FY26")
+    assert X.claim_period("sales fell this quarter") == ("quarter", None) and X.claim_period("sales fell") == ("none", None)
+
+
+def test_point_2_yes_only_within_five_per_cent_nearly_up_to_fifteen_else_no():
+    def q(np_now):
+        return _q([2400, 2300, 2500, 2700, 2500], [700, 640, 720, 800, 610], [100, 230, 280, 320, np_now])
+    assert X.claim_items("X Ltd", q(204), False, "X profit doubled?")[0]["text"].startswith("Yes: X Ltd's net profit rose 104.0%")
+    assert X.claim_items("X Ltd", q(172), False, "X profit doubled?")[0]["text"].startswith("Nearly: X Ltd's net profit rose 72.0%")
+    assert ": near, but not, double." in X.claim_items("X Ltd", q(172), False, "X profit doubled?")[0]["text"]
+    assert X.claim_items("X Ltd", q(160), False, "X profit doubled?")[0]["text"].startswith("No: X Ltd's net profit rose 60.0%")
+    assert X.claim_items("X Ltd", q(140), False, "X profit up 40%?")[0]["text"].startswith("Yes: X Ltd's net profit rose 40.0%")
+    assert X.claim_items("X Ltd", q(135), False, "X profit up 40%?")[0]["text"].startswith("Nearly: X Ltd's net profit rose 35.0%")
+    assert X.claim_items("X Ltd", q(130), False, "X profit up 40%?")[0]["text"].startswith("No: X Ltd's net profit rose 30.0%")
+
+
+def test_point_3_a_turn_claimed_that_was_not_one_says_it_was_already_there():
+    loss = _q([400, 380, 350, 330, 320], [10, -5, -20, -25, -30], [-500, -350, -260, -300, -220])
+    assert X.claim_items("Garuda Air Ltd", loss, False, "Garuda Air turned to a loss?")[0]["text"].startswith(
+        "It was already at a loss: Garuda Air Ltd's net profit went from a loss of ₹500 Cr in the Sep 2025 quarter to a loss of ₹220 Cr")
+    assert X.claim_items("Freshfield Power Ltd", FELL, False, "Freshfield Power swung to a profit?")[0]["text"].startswith(
+        "It was already in profit: Freshfield Power Ltd's net profit went from ₹260 Cr in the Sep 2025 quarter to ₹210 Cr")
+    swung = _q([400, 380, 350, 330, 320], [10, 5, 2, 1, -30], [40, 20, 10, 5, -60])
+    assert X.claim_items("X Ltd", swung, False, "X turned to a loss?")[0]["text"].startswith("Yes: X Ltd's net profit went from ₹40 Cr")
 
 
 def test_a_loss_claim_is_checked_on_the_size_of_the_loss():
     loss = _q([400, 380, 350, 330, 320], [10, -5, -20, -25, -30], [-500, -350, -260, -300, -220])
     assert X.claim_items("Garuda Air Ltd", loss, False, "Garuda Air losses doubled?")[0]["text"].startswith(
-        "No: in the Sep 2026 quarter, Garuda Air Ltd's net loss narrowed from ₹500 Cr in the Sep 2025 quarter to ₹220 Cr; it did not double.")
+        "No: Garuda Air Ltd's net loss narrowed from ₹500 Cr in the Sep 2025 quarter to ₹220 Cr in the Sep 2026 quarter; it did not double.")
+    assert X.claim_items("Garuda Air Ltd", loss, False, "Garuda Air losses fell 50%?")[0]["text"].startswith("FinLit gives no percentage on a loss:")
     assert X.claim_of("Why did Garuda Air's profit fall?") is None                   # a question, not a claim: the why lines answer it
+
+
+INSURANCE = next(i for i in INDUSTRIES if i.name == "Insurance")
+FINANCE = next(i for i in INDUSTRIES if i.name.startswith("Finance"))
+
+
+def _kinded(ind, basic, filed=None):
+    b = _block(ind, filed)
+    b["basicIndustry"] = basic
+    b["kpis"] = [dict(k, appliesTo=list(next(x for x in ind.kpis if x.id == k["id"]).applies or [])) for k in b["kpis"]]
+    return b
+
+
+def test_point_5_a_filed_measure_leads_a_blank_one_and_a_measure_of_another_kind_never_leads():
+    general = _kinded(INSURANCE, "General Insurance", {"combined_ratio": [102.4, 103.1]})
+    got = X.match_measures("Is Testco's underwriting profitable?", general, "Testco Ltd", "TESTCO")
+    assert not {"vnb", "vnb_margin", "ape", "persistency_13m", "persistency_61m", "conservation"} & set(got)     # a life insurer's: never for a general one
+    assert X.applies({"appliesTo": ["Life Insurance"]}, general) is False and X.applies({"appliesTo": []}, general) is True
+    nbfc = _kinded(FINANCE, "Non Banking Financial Company (NBFC)", {"gnpa": [2.8, 2.6]})
+    assert X.match_measures("How safe is Testco's loan book?", nbfc, "Testco Ltd", "TESTCO")[0] == "gnpa"    # the filed Stage 3 before blank Stage 1
+    retail = _kinded(RETAIL, "Diversified Retail", {"stores": [412.0, 398.0]})
+    assert X.match_measures("Are Testco's old stores selling more?", retail, "Testco Ltd", "TESTCO")[0] == "ssg"   # covers more of the question
+    items = X.check_items("Testco Ltd", "TESTCO", general, [])
+    assert "Value of new business" not in " ".join(x["text"] for x in items) and "Combined ratio" in items[0]["text"]
+
+
+async def test_the_claim_rules_hold_on_the_ladder_path(three):
+    from test_company_default import GW as GW_, ROUTES as R_
+    card = await X.default_card(GW_(R_), "Freshfield Power's revenue fell?", "FRPOWER")
+    assert card["text"].startswith("Partly: Freshfield Power Ltd's revenue rose 4.2%")
 
 
 def test_a_span_beyond_what_is_held_says_what_is_held_never_stretched():
