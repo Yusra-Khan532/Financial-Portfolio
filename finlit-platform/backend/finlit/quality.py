@@ -23,6 +23,16 @@ def _latest(table: dict, key: str) -> Optional[float]:
     return values[-1] if values else None
 
 
+def _latest_with_period(table: dict, key: str):
+    """(period, value) of the latest period with a value for `key`; (None, None) when there is none."""
+    periods = (table or {}).get("periods") or []
+    values = (table or {}).get("rows", {}).get(key) or []
+    for i in range(min(len(periods), len(values)) - 1, -1, -1):
+        if values[i] is not None:
+            return periods[i], values[i]
+    return None, None
+
+
 def _aligned_latest(table: dict, *keys: str):
     """Latest period where every key has a value."""
     rows = (table or {}).get("rows", {})
@@ -105,13 +115,19 @@ def run(sections: Dict[str, dict], today: Optional[date] = None) -> dict:
         check("eps_matches_profit", gap <= 15, WARNING,
               f"{period}: EPS × shares differs from net profit by {gap:.1f}%.", value=round(gap, 2), period=period)
 
-    shares = _latest(pl, "diluted_shares_cr")
+    # The newest share count the report holds: the latest quarter's, else the latest year's (26 Dec 2026, task #938: after a large allotment since
+    # the last annual accounts, RBL Bank's to Emirates NBD, the year's count is stale while the market cap is right, and the whole report was
+    # refused). A unit slip (10x, 100x) is as far off against either count, so it is still refused.
+    q_period, q_shares = _latest_with_period((sections.get("financials", {}).get("quarterly", {}) or {}).get("pl", {}), "diluted_shares_cr")
+    y_period, y_shares = _latest_with_period(pl, "diluted_shares_cr")
+    shares_period, shares = (q_period, q_shares) if q_shares else (y_period, y_shares)
     market_cap = quote.get("marketCapCr")
     if price and shares and market_cap:
         gap = _gap(price * shares, market_cap)
         # A 10x or 100x gap means a crore/lakh/rupee unit slip somewhere.
         check("market_cap_consistent", gap <= 25, CRITICAL if gap > 60 else WARNING,
-              f"Price × shares differs from market cap by {gap:.1f}%.", value=round(gap, 2))
+              f"Price × shares ({shares_period} count) differs from market cap by {gap:.1f}%.", value=round(gap, 2), sharesPeriod=shares_period,
+              sharesCr=shares)
 
     # ---- statements present and plausible
     revenue = _latest(pl, "revenue")
