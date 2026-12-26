@@ -47,11 +47,21 @@ JOB_READER_NBFC = f"{JOB_READER}+{NPL.READER}"
 JOB_READER_INS = f"{JOB_READER}+{IPL.READER}"
 if not re.fullmatch(r"[A-Za-z0-9.+-]+", JOB_READER_INS):
     raise ValueError(f"reader version not safe as a query constant: {JOB_READER_INS!r}")
+_READER_NOW = f"(CASE c.industry WHEN 'Banks' THEN $4 WHEN 'Finance' THEN $5 WHEN 'Insurance' THEN '{JOB_READER_INS}' ELSE $2 END)"
+# 26 Dec 2026 (the coordinator, for results-pl-4): a filing read by the version before (pl.READER_PRIOR, every other part of the reader the same)
+# stays read when it gave profit and loss rows and did not fail; only the others go again, so a move that opens unrecognised tables does not
+# set every kept filing back. With READER_PRIOR None every filing on another version goes again, as before.
+if PL.READER_PRIOR:
+    if not re.fullmatch(r"[A-Za-z0-9.-]+", PL.READER_PRIOR):
+        raise ValueError(f"reader version not safe as a query constant: {PL.READER_PRIOR!r}")
+    _STAYS_READ = (f" AND NOT (r.reader = replace({_READER_NOW}, '{PL.READER}+', '{PL.READER_PRIOR}+') AND r.status <> 'failed' "
+                   "AND EXISTS (SELECT 1 FROM filing_statement_rows f WHERE f.source_link = d.link "
+                   "AND f.statement IN ('pl_quarterly', 'pl_halfyear')))")
+else:
+    _STAYS_READ = ""
 PENDING = ("FROM document_pages d LEFT JOIN filing_statement_reads r ON r.link = d.link "
            "LEFT JOIN company_classification c ON c.symbol = d.symbol "
-           "WHERE d.kind = $1 AND (r.link IS NULL OR r.reader IS DISTINCT FROM "
-           "(CASE c.industry WHEN 'Banks' THEN $4 WHEN 'Finance' THEN $5 "
-           f"WHEN 'Insurance' THEN '{JOB_READER_INS}' ELSE $2 END))")   # $3: the batch size (LIMIT)
+           f"WHERE d.kind = $1 AND (r.link IS NULL OR (r.reader IS DISTINCT FROM {_READER_NOW}{_STAYS_READ}))")   # $3: the batch size (LIMIT)
 
 
 def reader_for(industry: Optional[str]) -> str:

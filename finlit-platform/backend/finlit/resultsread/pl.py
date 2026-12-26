@@ -44,6 +44,10 @@ from ..kpireg import bank_results as BR
 
 READER = "results-pl-4"        # 2: SME half-year tables (half_columns), stored as pl_halfyear (migration 342); 3: NIL_KEPT widened;
 # 4: a status line under a block's dates passed over (stitch_blocks, Sun Pharma's layout)
+# The version before READER. A move that changes only tables the earlier version did not recognise names it here, and the job reads again only
+# the filings that version got no profit and loss rows from, or that failed (store.PENDING); the others keep their rows and stay read. A move
+# that changes what a recognised table gives sets READER_PRIOR = None, so every kept filing is read again.
+READER_PRIOR: Optional[str] = "results-pl-3"
 # a line the filing prints as nil ("-", "NIL") whose column ties is kept as 0.0, a printed nil; a line it does not print stays absent, a gap
 # (the coordinator's rule, 24 Dec 2026; FinEdge's rows hold 0 there too). The expense lines A13's derived KPIs read joined with version 3.
 NIL_KEPT = ("exceptional", "associates", "discontinued", "other_income", "nci", "finance", "depreciation", "purchases", "inventories")

@@ -1,9 +1,13 @@
 """Task #923: a block of columns whose dates are followed by a status line ("Unaudited Unaudited"), as Sun Pharma's Sep 2026 filing prints
 them, is put back beside the rows (pl.stitch_blocks). Only lines of status words are passed over; any other line still ends the block, and a
-row that prints one figure for two columns still leaves the block out (which column is blank is never guessed)."""
+row that prints one figure for two columns still leaves the block out (which column is blank is never guessed). The move to results-pl-4
+reads again only the filings results-pl-3 got no profit and loss rows from (store.PENDING)."""
 from datetime import date
 
+from test_integration import store  # noqa: F401  (fixture)
+
 from finlit.resultsread import pl
+from finlit.resultsread import store as ST
 
 HEAD = ("Statement of Unaudited Standalone Financial Results\nQuarter ended Half Year ended\nParticulars 30.09.2026 30.06. 2026\n"
         "Unaudited Un audited\nRevenue from operations 100.0 90.0\nOther income 10.0 9.0\nTotal income 110.0 99.0\nF\nG\nH\nI\n")
@@ -32,5 +36,30 @@ def test_a_row_with_one_figure_for_two_columns_still_leaves_the_block_out():
     assert pl.stitch_blocks(HEAD + "30.09.2025 30.09.2026\nUnaudited Unaudited\n80.0 190.0\n8.0\n88.0 209.0\n") is None
 
 
-def test_the_reader_version_moved_so_kept_filings_are_read_again():
-    assert pl.READER == "results-pl-4"
+def test_the_reader_version_moved_and_names_the_version_it_reads_after():
+    assert pl.READER == "results-pl-4" and pl.READER_PRIOR == "results-pl-3"
+    assert ST.JOB_READER.replace(pl.READER + "+", pl.READER_PRIOR + "+", 1) == "results-pl-3+results-bs-1+results-cf-1"
+
+
+async def test_only_filings_the_prior_version_got_no_profit_and_loss_from_are_read_again(store):  # noqa: F811
+    """The move to results-pl-4 changes only tables pl-3 did not recognise, so a filing pl-3 read rows from stays read (its rows kept); one it
+    got no profit and loss rows from, or that failed, goes again, as does any filing of an older version or never read (the coordinator, 26 Dec)."""
+    prior = ST.JOB_READER.replace(pl.READER + "+", pl.READER_PRIOR + "+", 1)
+    cases = {"zz-blk-rows": (prior, "ok", "pl_quarterly"), "zz-blk-half": (prior, "ok", "pl_halfyear"),
+             "zz-blk-bsonly": (prior, "ok", "bs"), "zz-blk-none": (prior, "none", None), "zz-blk-failed": (prior, "failed", None),
+             "zz-blk-older": ("results-pl-2+results-bs-1+results-cf-1", "ok", "pl_quarterly"), "zz-blk-current": (ST.JOB_READER, "none", None),
+             "zz-blk-unread": (None, None, None)}
+    async with store.pool.acquire() as conn:
+        for link, (reader, status, statement) in cases.items():
+            await conn.execute("INSERT INTO document_pages (link, symbol, kind, title, filed, pages) VALUES ($1, 'ZZBLK', $2, 'r', $3, '[]'::jsonb)",
+                               link, ST.KIND, date(2026, 11, 5))
+            if reader:
+                await conn.execute("INSERT INTO filing_statement_reads (link, symbol, reader, status, kept, dropped) VALUES ($1, 'ZZBLK', $2, $3, 5, 1)",
+                                   link, reader, status)
+            if statement:
+                pe = date(2026, 3, 31) if statement in ("pl_halfyear", "bs") else date(2026, 9, 30)
+                await conn.execute("INSERT INTO filing_statement_rows (symbol, basis, statement, period_end, row, role, source_link, reader) "
+                                   "VALUES ($1, 'standalone', $2, $3, '{}'::jsonb, 'current', $4, 'r')", "ZZBLK" + link[-4:].upper(), statement, pe, link)
+        got = {r["link"] for r in await conn.fetch(f"SELECT d.link {ST.PENDING} AND d.link LIKE 'zz-blk-%' LIMIT $3", ST.KIND, ST.JOB_READER, 100,  # nosec B608
+                                                     ST.JOB_READER_BANK, ST.JOB_READER_NBFC)}
+    assert got == {"zz-blk-bsonly", "zz-blk-none", "zz-blk-failed", "zz-blk-older", "zz-blk-unread"}
