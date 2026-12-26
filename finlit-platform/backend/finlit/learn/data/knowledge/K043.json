@@ -4663,15 +4663,6 @@
    "applies_to": "AMFI, when it prepares the single consolidated list of stocks"
   },
   {
-   "id": "r4",
-   "rule": "Present text of the category, size and list rules in the consolidated circular now in force.",
-   "instrument": "SEBI Master Circular for Mutual Funds, 20 March 2026, paras 3.8 to 3.10",
-   "effective": "2026-04-01",
-   "effective_basis": "start",
-   "source": "s1",
-   "applies_to": "mutual funds with schemes in SEBI's categories, and AMFI as the body that prepares the size list"
-  },
-  {
    "id": "r5",
    "rule": "Existing small cap schemes had to comply with the 2026 categorisation rules by this date.",
    "instrument": "SEBI Master Circular for Mutual Funds, 20 March 2026, para 3.8.9",
@@ -4778,7 +4769,8 @@
    "effective": "2025-04-01",
    "effective_basis": "start",
    "source": "s69",
-   "applies_to": "asset management companies, for the schemes SEBI specifies"
+   "applies_to": "asset management companies, for the schemes SEBI specifies",
+   "start_read": "Gazette notification No. SEBI/LAD-NRO/GN/2025/230, regulation 2, page 6 of the PDF: 'They shall come into force with effect from April 1, 2025.'"
   },
   {
    "id": "r13",
