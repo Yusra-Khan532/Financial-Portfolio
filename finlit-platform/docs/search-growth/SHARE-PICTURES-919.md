@@ -38,4 +38,27 @@
 2. The website process's memory before and after.
 3. A link to a company page in the LinkedIn Post Inspector (LinkedIn keeps the old picture for about a week for links it has seen).
 
-Tests: `backend/tests/test_share_pictures_919.py`. Left in task #919: the image sitemap, after pull request #2117.
+Tests: `backend/tests/test_share_pictures_919.py`.
+
+## ETF, IPO and tracked investors' pages (26 Dec 2026)
+
+These still named the general picture: about 370 ETFs, the IPO records (about 1,650 addresses under `/ipo`) and the tracked investors. Each now names its own, by the same rules, code and limits as above. Samples: `share-samples/etf.png`, `ipo.png`, `investor.png`, drawn from what the live pages said on 26 Dec 2026.
+
+| Page | Name and lines | Figures |
+|---|---|---|
+| ETF | name, category, fund house, NSE symbol, ISIN | expense ratio, with its date |
+| IPO | name, mainboard or SME, sector, exchanges | bidding dates, issue size with the month of the offer, listing day once listed |
+| Tracked investor | name | in how many listed companies the filings name them with 1% or more, with the filings' quarter |
+
+- **Left out on purpose.** ETF: price, NAV, returns, premium, and the value traded a day (the page gives it no date). IPO: the price band and every later price, the listing gain, the grey market premium, and the times subscribed, which read as a reason to apply. Investor: the value of the stakes (it moves with share prices every day), any holding, the rank, and a photo.
+- An issue still to come says "dates as announced", as they can move. A withdrawn issue says so and shows no date.
+- An investor's count is shown only when the page says it. A filed name that FinLit's editors do not track stays out of search and has no picture.
+- The address stays the same while only prices move.
+
+Measured on a development machine, not the live server, over 269 pictures (201 recent IPOs, 40 ETFs, the tracked investors): median 7.2 ms, 95th percentile 7.6 ms, slowest 9.5 ms; 19 to 26 KB each; 0.1 MB more memory after all of them. Building the page's HTML: ETF 0.43 to 0.46 ms, IPO 0.44 to 0.47 ms, investor 0.23 to 0.24 ms.
+
+Tests: `backend/tests/test_share_pictures_more_919.py`.
+
+## Image sitemap: decided against (26 Dec 2026)
+
+Google's documentation says an image sitemap is for pictures it "might not otherwise find", such as "images your site reaches with JavaScript code" (<https://developers.google.com/search/docs/crawling-indexing/sitemaps/image-sitemaps>). Apart from logos our public pages carry next to no picture files (charts are drawn in the page), and each share picture is already named in its page's `og:image`. Look again when blog articles, company histories or Learn docs get pictures or chart files of their own. The full reasoning is on workspace task #919.

@@ -1,4 +1,4 @@
-"""A share picture of its own for each company, fund, glossary term and Learn doc (task #919): what WhatsApp, LinkedIn, X and Google Images show for a
+"""A share picture of its own for each company, fund, ETF, IPO, tracked investor, glossary term and Learn doc (task #919): what WhatsApp, LinkedIn, X and Google Images show for a
 link to the page. 1200 x 630, the logo, the page's name and two or three facts already public on that page, each with its period. No share price, NAV or
 return: a picture is kept by the apps that show it, so nothing on it may go out of date without its own date beside it. It describes and never advises.
 
@@ -104,6 +104,57 @@ def term(term_id: str, name: str, topic: str, meaning: str) -> Card:
 @_never_fails
 def learn(path: str, name: str, eyebrow: str, sub: str) -> Card:
     return Card(path, " · ".join(x for x in ("FinLit Learn", _words(eyebrow).split(" · ")[0]) if x), name, _words(sub))
+
+
+@_never_fails
+def etf(sym: str, name: str, category: Optional[str], house: Optional[str], isin: Any, ter: Any, ter_day: Optional[date]) -> Card:
+    """The ETF's names and its expense ratio with its date; no price, NAV, return or premium. What it trades a day has no date on the page, so it is left out."""
+    from .report_format import day_text
+    facts = [("Expense ratio", f"{float(ter):.2f}% a year", f"as of {day_text(ter_day)}")] if ter is not None and ter_day else []
+    return Card(f"etfs/{sym}", " \u00b7 ".join(x for x in ("Exchange-traded fund", _words(category)) if x), name,
+                " \u00b7 ".join(x for x in (_words(house), f"NSE: {sym}", f"ISIN {_words(isin)}" if isin else "") if x), tuple(facts))
+
+
+def _span(a: date, b: date) -> str:
+    """"3 to 5 Nov 2026", "30 Sep to 3 Oct 2019", "30 Dec 2026 to 1 Jan 2027"."""
+    from .report_format import day_text
+    left, right = day_text(a), day_text(b)
+    if a == b:
+        return right
+    same = 2 if (a.year, a.month) == (b.year, b.month) else 1 if a.year == b.year else 0
+    return f"{' '.join(left.split()[:3 - same])} to {right}"
+
+
+@_never_fails
+def ipo(ig_id: int, name: str, r: Dict[str, Any], opened: Optional[date], closed: Optional[date], listed: Optional[date]) -> Card:
+    """The issue's dates and size. Left out: the price band and every price since, the listing gain, the grey market premium and the times it was
+    subscribed (they read as a reason to apply or to buy). A withdrawn issue says so and shows no date."""
+    from .report_format import day_text
+    sme, status, size = str(r.get("board") or "").lower() == "sme", str(r.get("status") or ""), r.get("issueSizeCr")
+    exchanges = " and ".join(_words(x) for x in r.get("exchanges") or [] if x)
+    line = " \u00b7 ".join(x for x in (_words(r.get("sector")), exchanges) if x)
+    kicker = f"{'SME' if sme else 'Mainboard'} IPO"
+    if status == "withdrawn":
+        return Card(f"ipo/{ig_id}", kicker + " \u00b7 withdrawn", f"{name} IPO", line)
+    facts = []
+    if opened and closed and opened <= closed:
+        over = status in ("closed", "not_listed", "listed")
+        facts.append(("Bidding", _span(opened, closed), "closed" if over else "dates as announced"))      # an issue still to come can move its dates
+    if size and float(size) > 0 and opened:
+        v = float(size)
+        from .seo import inr
+        facts.append(("Issue size", f"\u20b9{inr(v, 2 if v < 100 else 0)} crore", f"offer of {' '.join(day_text(opened).split()[1:])}"))
+    if status == "listed" and listed:
+        facts.append(("Listed", day_text(listed), f"on {exchanges}" if exchanges else "first day of trading"))
+    return Card(f"ipo/{ig_id}", kicker, f"{name} IPO", line, tuple(facts))
+
+
+@_never_fails
+def investor(key: str, name: str, companies: Optional[int], as_of: Any) -> Card:
+    """A tracked investor: in how many listed companies the filings name them, and the filings' quarter. Never the value (it moves with the share prices
+    every day), a holding, a rank or a photo."""
+    facts = [("Named with 1% or more in", f"{companies} listed {'company' if companies == 1 else 'companies'}", f"filings to {_words(as_of)}")] if companies and as_of else []
+    return Card(f"superinvestors/{key}", "Superinvestor portfolio", name, "From listed companies' quarterly shareholding filings", tuple(facts))
 
 
 def address(card: Optional[Card]) -> Optional[str]:
