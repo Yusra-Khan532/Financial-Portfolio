@@ -686,3 +686,44 @@ def test_a_source_cited_without_its_address_never_shows_the_address():
     d["sources"][0]["no_link"] = "FinLit follows SEBI's advisory of December 2026 on grey market premium material"
     d["sections"][1]["body_html"] += f'<p>See {url}.</p>'
     assert any(e.startswith("no_link") and "elsewhere" in e for e in run(d)[0])
+
+
+def test_a_rule_on_a_replaced_or_withdrawn_instrument_fails_unless_told_as_history():
+    """The instrument register (the coordinator, 26 Dec 2026): each instrument is checked once; a rule resting on one marked replaced or
+    withdrawn fails unless it is told as history; one not in the register, or not yet checked, is a warning."""
+    from finlit.learn import knowledge as k
+    d = good()
+    url = d["sources"][0]["url"]
+    rule = dict(d["rules"][0], source=d["sources"][0]["id"])
+    d["rules"] = [rule]
+    reg = {k.instrument_key(url): {"url": url, "status": "withdrawn", "now_carried_by": "Cir/IMD/DF/6/2012, Part C para 2"}}
+    err, warn = k.instrument_faults(d, reg)
+    assert err and "withdrawn" in err[0] and "Cir/IMD/DF/6/2012" in err[0]
+    rule["history"] = True
+    assert k.instrument_faults(d, reg) == ([], [])
+    rule.pop("history")
+    reg[k.instrument_key(url)]["status"] = "consolidated"
+    assert k.instrument_faults(d, reg) == ([], [])
+    reg[k.instrument_key(url)]["status"] = ""
+    err, warn = k.instrument_faults(d, reg)
+    assert not err and "not yet checked" in warn[0]
+    err, warn = k.instrument_faults(d, {})
+    assert not err and "not in the instrument register" in warn[0]
+    reg[k.instrument_key(url)]["status"] = "gone"
+    assert "not one of" in k.instrument_faults(d, reg)[0][0]
+
+
+def test_the_instrument_register_is_well_formed():
+    from finlit.learn import knowledge as k
+    reg = k.instruments()
+    assert reg, "data/knowledge_instruments.csv is missing"
+    for key, r in reg.items():
+        assert key == k.instrument_key(r["url"]) and r["owner"] in ("KC-PLAN", "KC-1", "KC-2", "KC-3"), key
+        st = (r.get("status") or "").strip()
+        assert not st or st in k.INSTRUMENT_STATUS, (key, st)
+        if st:
+            assert r.get("evidence") and r.get("checked_by") and r.get("checked_on"), f"{key}: a status needs its evidence, checker and date"
+        if st in ("amended", "consolidated", "replaced"):
+            assert r.get("now_carried_by"), f"{key}: {st} names what carries it now"
+        if st == "cant_tell":
+            assert r.get("tried"), f"{key}: can't tell says what was tried"
