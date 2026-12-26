@@ -46,6 +46,8 @@ def asks_pledges(question: str, page_symbol: Optional[str] = None) -> bool:
     q = " ".join((question or "").split())
     if not q or len(q) > 220 or NOT_THIS.search(q):
         return False
+    if F.how_calculated(q) or F.reversed_rank(q):
+        return False                         # "how is it calculated" is the Glossary's; "the lowest pledges" is a list ask (the coordinator, 26 Dec 2026)
     if not (PLEDGE.search(q) or SELLING.search(q)) or not TELLS.search(q):
         return False
     if not PROMOTER.search(q) or F.mine(q) or F.abroad(q) or F.fund(q) or OTHER_PLEDGE.search(q):
