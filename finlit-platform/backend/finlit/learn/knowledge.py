@@ -7,7 +7,8 @@ yet is a draft: no page, no search, no sitemap).
 The source file (schema version 1):
   doc_id, path, title, category (slug), sub (one line), as_of (ISO date: "data as of"), schema: 1,
   sections   the 13 sections, in order, each {key, title, access, lead, body_html}; keys and access as SECTIONS below;
-  sources    [{id, publisher, document, section, url, published, read}]: every source with its publication date and the date it was read;
+  sources    [{id, publisher, document, section, url, published, read, no_link?}]: every source with its publication date and the date it was read;
+             no_link (a reason in words) cites the source in full without printing its address (kept in the file for checkers);
   facts      [{id, text, value, unit, source, locator, as_of}]: every figure, date, limit and rate the text may use, each with its source id;
   calcs      [{id, fn, args, key, result, places, pct, text}]: every worked example, computed by kcalc.<fn>; the text quotes `text`;
   rules      [{id, rule, instrument, effective, source, applies_to, effective_basis?, other_dates?, start_read?}]: the rules in force (circular number and effective date);
@@ -245,6 +246,9 @@ def _src_html(doc: Dict[str, Any]) -> str:
         if s.get("section"):
             bits.append(_html.escape(s["section"]))
         link = f'<a class="kd-lk2" href="{_html.escape(s.get("url") or "")}" rel="noopener">{_html.escape(s.get("url") or "")}</a>'
+        if str(s.get("no_link") or "").strip():
+            # cited in full without its address (the coordinator, 26 Dec 2026): the address stays in the file for checkers, never on the page
+            link = f"Not linked: {_html.escape(str(s['no_link']).strip())}."
         items.append(f'<li id="src-{_html.escape(s.get("id") or "")}">{", ".join(b for b in bits if b)}. Published {_html.escape(published_text(s.get("published")))}; '
                      f'read {s.get("read")}. {link}</li>')
     return '<h3>Sources</h3><ol class="kd-src">' + "".join(items) + "</ol>" if items else ""
@@ -668,6 +672,11 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
         for f in ("publisher", "document", "url"):
             if not s.get(f):
                 err.append(f"source_date: source {sid} has no {f}")
+        if "no_link" in s:
+            if len(str(s.get("no_link") or "").strip()) < 10:
+                err.append(f"no_link: source {sid} withholds its address but gives no reason in words")
+            elif s.get("url") and s["url"] in json.dumps({**doc, "sources": [x for x in doc.get("sources") or [] if x is not s]}, ensure_ascii=False):
+                err.append(f"no_link: source {sid}'s address appears elsewhere in the document; a withheld address is kept only in its source entry")
         pub = _published(s.get("published"))
         if pub is None:
             err.append(f"source_date: source {sid} has no publication date (a day, or the month or year the page prints)")

@@ -647,3 +647,19 @@ def test_an_exact_name_or_synonym_still_opens_the_knowledge_centre_page(monkeypa
     # a synonym B93 (an economy-level concept page) also lists goes to B93 first, the K page next: "ipo allotment"
     titles = [r["title"] for r in learn_api.rank_docs("ipo allotment", [])]
     assert titles[0].startswith("Shareholder events") and titles[1] == "IPO Allotment and Basis of Allotment"
+
+
+def test_a_source_cited_without_its_address_never_shows_the_address():
+    """no_link (the coordinator, 26 Dec 2026: a study that names grey-market premium sites is cited in full, without a link): the address
+    stays in the file for checkers and appears nowhere in the built page; the audit wants a reason in words and the address nowhere else."""
+    d = good()
+    url = d["sources"][0]["url"] = "https://www.iima.ac.in/grey-market-study.pdf"
+    d["sources"][0]["no_link"] = "the study names sites that publish premiums"
+    assert not [e for e in run(d)[0] if e.startswith("no_link")]
+    built = json.dumps(knowledge.to_pack(d), ensure_ascii=False)
+    assert url not in built and "Not linked: the study names sites that publish premiums." in built
+    d["sources"][0]["no_link"] = "x"
+    assert any(e.startswith("no_link") and "no reason" in e for e in run(d)[0])
+    d["sources"][0]["no_link"] = "the study names sites that publish premiums"
+    d["sections"][1]["body_html"] += f'<p>See {url}.</p>'
+    assert any(e.startswith("no_link") and "elsewhere" in e for e in run(d)[0])
