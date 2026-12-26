@@ -85,8 +85,8 @@ def pick(pledges: Sequence[Dict[str, Any]], sales: Sequence[Dict[str, Any]]) -> 
 def row_line(r: Dict[str, Any]) -> str:
     who = WHO.get(str(r.get("category") or "").lower()) or (str(r.get("category") or "").replace("_", " ").capitalize() or "Promoter")
     what = WHAT.get(str(r.get("how") or ""), str(r.get("how") or "").replace("_", " ").capitalize())
-    if r.get("how") == "sale" and r.get("mode"):
-        what += f" ({r['mode']})"
+    if r.get("how") == "sale":
+        what += f" ({r['mode']})" if r.get("mode") else " (mode not stated)"
     b, a = _pct(r.get("beforePct")), _pct(r.get("afterPct"))
     held = f"{b} → {a}" if b and a else "not stated"
     co = str(r.get("company") or r.get("symbol") or "")
@@ -96,8 +96,12 @@ def row_line(r: Dict[str, Any]) -> str:
     return f"| {_day(r.get('filed'))} | {co} | {who} | {what} | {_shares(r.get('shares'))} | {held} | {link} |"
 
 
-def card_parts(rows: Sequence[Dict[str, Any]], gloss: Dict[str, Dict[str, Any]]) -> A.Parts:
-    """The card's parts from the cases and the Glossary entries. Pure: tested."""
+FOLLOW_SCREEN = "Which Nifty 500 companies' promoter pledge rose more than 5 percentage points last quarter?"   # the shareholding screen's wording
+
+
+def card_parts(rows: Sequence[Dict[str, Any]], gloss: Dict[str, Dict[str, Any]], read_pledges: bool = True, read_sales: bool = True) -> A.Parts:
+    """The card's parts from the cases and the Glossary entries. A kind that could not be read is said so, and never counted as none: the
+    table then covers only the kind that was read. Pure: tested."""
     from .cards import _gkey
     pl = gloss.get(_gkey(GLOSS_PLEDGE)) or {}
     pro = gloss.get(_gkey("Promoter")) or {}
@@ -112,19 +116,29 @@ def card_parts(rows: Sequence[Dict[str, Any]], gloss: Dict[str, Dict[str, Any]])
     if pro.get("meaning"):
         points.append(f"Promoter: {pro['meaning']} [FinLit Glossary: {pro.get('term')}]")
     table: List[str] = []
+    kinds = ("promoter pledges, releases, invocations and sales" if read_pledges and read_sales
+             else "promoter pledges, releases and invocations" if read_pledges else "promoter sales")
+    unread = ("" if read_pledges and read_sales else
+              f"FinLit's insider filings could not be read just now for promoter {'sales' if read_pledges else 'pledges, releases and invocations'}, "
+              "so they are not shown.")
+    if unread:
+        points.append(f"{unread} [{SOURCE}]")
     if rows:
         days = sorted(str(r.get("filed") or "")[:10] for r in rows if r.get("filed"))
         span = f"filed {_day(days[0])} to {_day(days[-1])}" if days and days[0] != days[-1] else (f"filed {_day(days[0])}" if days else "")
         n = len(rows)
-        table = [f"The latest {n} promoter pledge{'s' if n != 1 else ''}, releases, invocations and sales in FinLit's insider filings, newest first"
+        table = [f"The latest {n} {kinds if n != 1 else kinds.replace('pledges', 'pledge', 1)} in FinLit's insider filings, newest first"
                  + (f" ({span})" if span else "") + (f"; only {n} are held" if n < SIX else "") + ":",
                  "| Filed | Company | Who (as filed) | What | Shares | Holding before → after | Filing |", "|---|---|---|---|---|---|---|"]
         table += [row_line(r) for r in rows]
         table.append(f"Source: {SOURCE} (SEBI Form C and Regulation 29 disclosures filed with the exchange, each checked by the form's own sum). "
-                     "Sales leave out inter-se transfers, gifts and off-market moves within the promoter group: they are not sales to the public. "
+                     "Sales leave out inter-se transfers, gifts and off-market moves within the promoter group: they are not sales to the public; "
+                     "a sale whose filing states no mode is shown as such. "
                      "FinLit does not hold the separate SAST encumbrance disclosures (Regulation 31), so a pledge filed only there is not shown.")
-    else:
+    elif read_pledges and read_sales:
         points.append(f"No promoter pledge, pledge release, pledge invocation or sale is in FinLit's insider filings yet. [{SOURCE}]")
+    else:
+        points.append(f"No {kinds} are in FinLit's insider filings yet. [{SOURCE}]")       # only the kind that was read; the other is said above
     meaning = []
     if inv.get("meaning"):
         meaning.append(f"Pledge invocation: {inv['meaning']} [FinLit Glossary: {inv.get('term')}]")
@@ -133,7 +147,7 @@ def card_parts(rows: Sequence[Dict[str, Any]], gloss: Dict[str, Dict[str, Any]])
                "company report. [FinLit company report, ownership]",
                f"{NOT_ADVICE} [{SOURCE}]"]
     return A.Parts(lead=lead, lead_points=points, table=table, meaning=meaning[:A.MOST["meaning"]], context=context,
-                   followups=["What is a pledge invocation?", "Which Nifty 500 companies' promoter pledge rose in the latest quarter?"])
+                   followups=["What is a pledge invocation?", FOLLOW_SCREEN])
 
 
 async def _rows(gw: Any, params: Dict[str, str]) -> Tuple[List[Dict[str, Any]], bool]:
@@ -157,7 +171,7 @@ async def pledge_card(gw: Any, question: str, page_symbol: Optional[str] = None)
     if not ok_p and not ok_s:
         return None
     from .cards import glossary_index
-    parts = card_parts(pick(pledges, sales), glossary_index())
+    parts = card_parts(pick(pledges, sales), glossary_index(), ok_p, ok_s)
     card = {"kind": "pledges", "text": A.render(parts),
             "pages": [{"to": "/glossary#promoter-holding-and-promoter-pledge", "label": "Glossary: Promoter holding and promoter pledge"}],
             "sources": ["get_insider_trades", "lookup_glossary"], "shared": False}

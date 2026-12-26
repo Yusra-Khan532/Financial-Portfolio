@@ -39,9 +39,12 @@ class GW(FakeGateway):
         self.pledges, self.sales, self.calls = pledges, sales, []
 
     async def json(self, path, params=None, *, method="GET", body=None, subject="That"):
+        from finlit.ask.tools import ToolError
         if path == "/api/insider":
             self.calls.append(dict(params or {}))
             rows = self.sales if params.get("how") == "sale" else self.pledges
+            if rows is None:
+                raise ToolError("The insider filings could not be read just now.")
             return {"rows": rows[:int(params.get("limit", 50))]}
         return await super().json(path, params, method=method, body=body, subject=subject)
 
@@ -153,3 +156,33 @@ def test_the_route_filter_knows_its_values_and_refuses_others():
     with pytest.raises(ValueError):
         IA._list("pledge,drop table", forms.HOWS)
     assert "LIMIT $4" in IA.LATEST_SQL and IA.LATEST_SQL.index("WHERE") < IA.LATEST_SQL.index("LIMIT")   # filtered before the limit
+
+
+async def test_a_failed_read_is_said_and_never_counted_as_none():
+    c = await P.pledge_card(GW(PLEDGES, None), Q16)                 # the sales could not be read
+    lines = c["text"].splitlines()
+    assert ("- FinLit's insider filings could not be read just now for promoter sales, so they are not shown. [FinLit insider filings]") in lines
+    head = next(l for l in lines if l.startswith("The latest "))
+    assert head.startswith("The latest 5 promoter pledges, releases and invocations in FinLit's insider filings, newest first")
+    assert "sale" not in head and "| Sale" not in c["text"]
+    c = await P.pledge_card(GW(None, []), Q16)                      # the pledges could not be read, no sale held
+    text = c["text"]
+    assert "could not be read just now for promoter pledges, releases and invocations" in text
+    assert "- No promoter sales are in FinLit's insider filings yet. [FinLit insider filings]" in text
+    assert "No promoter pledge, pledge release, pledge invocation or sale" not in text          # "none" only when both were read
+    assert await P.pledge_card(GW(None, None), Q16) is None
+
+
+def test_a_sale_with_no_mode_stated_is_shown_as_such_and_the_source_line_says_so():
+    p = P.card_parts([_r(8, "HHH", "sale", "2026-10-01")], cards.glossary_index())
+    assert any("| Sale (mode not stated) |" in l for l in p.table)
+    assert any("a sale whose filing states no mode is shown as such" in l for l in p.table)
+
+
+def test_the_screen_follow_up_is_one_the_shareholding_screen_answers():
+    from finlit import holdings_screen as H
+    from finlit.ask import ladder as L
+    got = L.ownership_ask(P.FOLLOW_SCREEN)
+    assert got == {"index": "NIFTY500", "show": "pledge", "where": "pledge>5"}
+    assert H.parse_where(got["where"]) == [{"holder": "pledge", "on": "change", "op": ">", "value": 5.0}]
+    assert not P.asks_pledges(P.FOLLOW_SCREEN)                       # the follow-up goes to the screen, not back to this card
