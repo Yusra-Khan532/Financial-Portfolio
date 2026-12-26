@@ -1,0 +1,3166 @@
+{
+ "schema": 1,
+ "doc_id": "K094",
+ "path": "/learn/knowledge/ipo-and-capital-raising/ipo-valuation",
+ "title": "IPO Valuation",
+ "category": "IPO, Primary Markets & Capital Raising",
+ "sub": "How to find and test the ratios and peers in an offer document, what changes because the company is not yet listed, and why the answer moves with the assumptions.",
+ "as_of": "2026-12-26",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "IPO valuation is the work of judging what a company about to sell shares to the public may be worth, often by comparing it with listed companies. SEBI's FAQ of 15 May 2025 says it plays no role in fixing the price.",
+   "body_html": "<p>A listed share has a price every trading day. A company coming to market has none. Its owners and its bankers propose a price, and the offer document explains it in a section usually called <b>basis for issue price</b> or <b>basis for offer price</b>. Reading that section well is most of what IPO valuation means for an investor.</p>\n<p>The section gives <b>ratios</b>. The best known is the price to earnings ratio, or P/E: the price of one share divided by the profit earned on one share. It also compares the company with a <b>peer group</b>, meaning companies of comparable size in the same industry. SEBI's rules ask for both. They do not say what ratio is acceptable, and SEBI does not approve the price.</p>\n<p>A comparison of this kind has no single answer. In the made-up example used on this page, one price of ₹250 is 25 times earnings on one basis and 41.7 times on another. The average of its peers is 22 or 35, depending on which three companies are picked. Every one of those figures is correct arithmetic.</p>\n<p>So the useful question is narrower than “is it high?”. It is “high against whom, on which year's profit, and on how many shares?”. This page shows where to find each part, how to test it, and why the answer moves.</p>\n<p><b>This page gives no verdict on any issue.</b> It never says that a real IPO is or was priced high or low. All its worked examples use made-up companies with round numbers. How the band and the final price come about is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-price-band-and-cut-off-price\">IPO price band and cut-off price</a> and <a href=\"/learn/knowledge/ipo-and-capital-raising/book-building-and-price-discovery\">book building and price discovery</a>.</p>\n"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "IPO valuation compares a proposed issue price with something the business has, such as profit, net assets, sales or future cash, and for a company not yet listed every one of those comparisons has to be built from the offer document.",
+   "body_html": "<h3>Price and value</h3>\n<p>The <b>issue price</b> is what a new shareholder pays. <b>Value</b> is somebody's estimate of what the share is worth. The first is a fact once it is set. The second depends on a method and on assumptions, so two careful people can reach two figures.</p>\n<p>SEBI's own description keeps to the first. Its FAQ, updated to 15 May 2025, says that the company decides the price in consultation with the merchant banker on the basis of market demand. It adds that the offer document discloses what they took into account. The FAQ names earnings per share, the P/E multiple, return on net worth and a comparison with peer companies.</p>\n<h3>What a multiple is</h3>\n<p>A <b>multiple</b> is a price divided by a measure of the business. University course notes on valuation, updated in January 2026, put it in one line: the top of the fraction is what is being paid for the asset, and the bottom is what is received in return.</p>\n<p>Some multiples price the shares alone. Others price the whole business, including the part financed by lenders. The notes insist that the two halves of a fraction belong to the same people. The value of the shares goes with profit left for shareholders. The value of the whole business goes with profit before interest, because lenders are paid out of it. The difference between the two is explained in <a href=\"/learn/economy/market-cap-vs-enterprise-value\">market capitalisation and enterprise value</a> and in <a href=\"/learn/knowledge/corporate-finance/enterprise-value-vs-equity-value\">enterprise value vs equity value</a>.</p>\n<h3>Why an unlisted company is a special case</h3>\n<p>The same notes say that valuing a company for an IPO looks more like valuing a listed company than a private business, because its new owners can spread their risk and its disclosures become those of a listed company. The methods are therefore the ordinary ones. Four things around them change.</p>\n<ul>\n<li><b>There is no market price to test against.</b> The price in the fraction is a proposal, not the result of trading.</li>\n<li><b>The share count is about to change.</b> New shares may be issued, and old convertible securities and options may become shares.</li>\n<li><b>Money may be about to arrive.</b> A fresh issue adds cash or removes debt. An offer for sale does neither. The two are set out in <a href=\"/learn/knowledge/ipo-and-capital-raising/fresh-issue-vs-offer-for-sale\">fresh issue vs offer for sale</a>.</li>\n<li><b>The peers are chosen by the side that sets the price.</b> The company and its lead managers pick them, within the rules described below.</li>\n</ul>\n<h3>Pre-issue and post-issue</h3>\n<p><b>Pre-issue</b> means counted on the shares that exist before the IPO. <b>Post-issue</b> means counted on the shares that will exist after it. India's rules ask for a P/E and earnings per share on the first basis. For net asset value, which is the company's assets less its debts, they ask for the figure per share both from the last balance sheet and after the issue. No line in the ratio clause asks for a P/E after the issue. A reader who wants one works it out, and this page shows how.</p>\n"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "IPO valuation, for a reader, is a sequence: find the price section, read its ratio and peer tables, put both sides on one basis, and then change one input at a time to see how far the answer moves.",
+   "body_html": "<p>The order below is FinLit's own arrangement. The documents it draws on are official.</p>\n<h3>Step 1: find the price section</h3>\n<p>The section sits in the draft and in the red herring prospectus. Its title is “Basis for Issue Price” or “Basis for Offer Price”. Before the price band is known, parts of it are blank. The advertisement that announces the band says that the section has been updated with the band, points to the lead managers' websites, and carries a QR code that leads to the updated chapter. The updated version is the one with usable ratios. FinLit's <a href=\"/learn/tools/ipo\">IPO tool</a> lists current and coming issues.</p>\n<h3>Step 2: read the ratio table</h3>\n<p>SEBI's rules include a model table. It lists earnings per share for three years with a weighted average, the P/E based on the latest full year, the industry's highest, lowest and average P/E, return on net worth for three years, and net asset value before and after the issue. The formula behind each ratio has to be shown. Two notes matter to a reader.</p>\n<ul>\n<li>The three-year averages are <b>weighted</b>, and the rules set no weights. They leave the choice to the lead managers, who have to exercise due diligence.</li>\n<li>The table asks for the <b>source</b> of the industry figures. An industry range can cover companies very unlike the one being sold.</li>\n</ul>\n<h3>Step 3: read the peer table</h3>\n<p>A second table sets the company beside its peer group. The peers' numbers have to come from their own regulatory filings, and consolidated figures are to be compared with consolidated figures. The clause, as read, names no day on which the peers' share prices are to be taken. The date is therefore worth finding in the notes under the table, because a peer's multiple moves with its share price every day.</p>\n<p>The document prints a second peer comparison, for <b>key performance indicators</b>. These are the numbers the company uses to track itself, such as customers or output. The two comparisons follow different tests, explained in the India section.</p>\n<h3>Step 4: test the choice of peers</h3>\n<p>Three questions help. Are the peers alike in size, business and growth? Is any similar listed company missing, and does the document say why? Does one peer sit far from the rest and pull the average? The course notes say that no two companies are identical, so differences have to be allowed for. They also say that a comparable company is one with similar risk, growth and cash flow, which need not be the same industry. How to build a peer set from scratch is in <a href=\"/learn/knowledge/corporate-finance/comparable-company-analysis\">comparable company analysis</a>, and <a href=\"/learn/tools/compare-companies\">Compare companies</a> sets listed companies side by side.</p>\n<h3>Step 5: test the year</h3>\n<p>The table uses the latest full year. If profit jumped in that year, the P/E looks low beside one based on an earlier year. If profit fell, it looks high. Neither year is the true one. The three years printed in the table let a reader see how much rests on the last of them.</p>\n<h3>Step 6: test the share count</h3>\n<p>The printed P/E divides by the shares before the issue, adjusted for bonus issues and splits. Ratios are worked out as if compulsory conversions and outstanding options had already become shares. New shares sold in the IPO are not in it. When the fresh issue is large, the reader's own post-issue figure can differ a good deal.</p>\n<h3>Step 7: test the debt</h3>\n<p>If the money raised will repay loans, last year's profit was earned while paying interest that will stop. A ratio based on profit after interest therefore changes. A ratio based on the whole business may not. The fourth worked example below shows both. The planned uses of the money are in the section on the objects of the issue.</p>\n<h3>Step 8: test for one-off items</h3>\n<p>Profit can include things that will not recur, such as a gain on land or the cost of a closed plant. The industry standard on indicators notes that some measures are adjusted by including or excluding specific items to give a clearer picture. A reader can do the same with the notes to the accounts, on both sides of the comparison. Taking out a gain for the company but not for its peers would make the comparison less fair, not more. Reading the accounts themselves is covered in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-financial-statement-analysis\">IPO financial statement analysis</a>.</p>\n<h3>Step 9: ask what growth the price assumes</h3>\n<p>A higher multiple can go with faster expected growth. The offer document does not supply the forecast, for reasons in the India section, so the reader has to work backwards: what growth would make this price reasonable? <a href=\"/learn/tools/reverse-valuation\">Reverse valuation</a> does that sum for listed companies, and the idea carries over.</p>\n"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "IPO valuation uses three families of method: multiples compared with peers, discounted cash flow, and measures special to one industry, and the first question is whether the company is a lender or another financial business.",
+   "body_html": "<h3>The multiples in the offer document</h3>\n<p>The price band advertisement follows a set format. It names price to revenue, P/E, enterprise value to EBITDA, earnings per share, net asset value per share, return on equity and return on capital employed as examples of the ratios to show for the company and its peers. EBITDA is profit before interest, tax, depreciation and amortisation. Each multiple answers a different question.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Multiple</th><th>What is divided by what</th><th>Where it helps</th><th>Where it misleads</th></tr></thead><tbody><tr><td>P/E</td><td>Price of a share ÷ profit per share</td><td>Companies with steady profit</td><td>No meaning when there is a loss; moves when debt is repaid</td></tr><tr><td>EV/EBITDA</td><td>Shares plus debt less cash ÷ EBITDA</td><td>Peers with very different debt</td><td>Ignores tax and the cost of replacing equipment; not suited to lenders</td></tr><tr><td>Price to book (P/B)</td><td>Value of the shares ÷ net worth</td><td>Lenders and other businesses built on capital</td><td>New money from the IPO changes net worth</td></tr><tr><td>Price to sales</td><td>Value of the shares ÷ sales</td><td>Companies with no profit yet</td><td>Says nothing on whether sales will ever earn a profit; distorted by debt and cash</td></tr></tbody></table></div>\n\n<p>The definitions of P/E, EV/EBITDA, P/B and price to sales come from the course notes. The first is explained with a calculator on <a href=\"/learn/tools/p-e-eps-peg-calculator\">P/E, EPS and PEG</a>.</p>\n<p>One point from the notes prevents a common mistake. EV/EBITDA gives smaller numbers than P/E for the same company, because EBITDA is counted before several costs. The two are not on one scale. An EV/EBITDA of 10 beside a P/E of 20 says nothing by itself.</p>\n<h3>Companies with a loss</h3>\n<p>With a loss there is no meaningful P/E. SEBI said so in its own way in 2022: the usual ratios become redundant when the company has yet to make a profit. Two routes remain. Price to sales works because sales cannot be negative. Key performance indicators describe the business in other units, such as users or orders, and are disclosed with a peer comparison where one is available. Neither shows when a profit will come. Companies with almost no sales need other methods, covered in <a href=\"/learn/economy/valuing-a-pre-revenue-startup\">valuing a pre-revenue startup</a>.</p>\n<h3>Banks and other lenders</h3>\n<p>The course notes put the question “Is this a financial service business?” first among the choices to be made. They add that financial firms may report no sales figure in the ordinary sense, which rules out price to sales. Price to book is the usual start, read together with return on equity. For a stable company, the notes say, that multiple depends on the gap between the return the company earns on its equity and the return its investors require. A higher return goes with a higher price to book.</p>\n<h3>Life insurers</h3>\n<p>Life insurance profits arrive over many years, so a single year's P/E tells little. That sentence is FinLit's own reasoning. The measure made for the industry is <b>embedded value</b>. An actuarial standard adopted in December 2012 defines it as a measure of shareholders' interest in the life insurance business, and leaves out the value of future new business. FinLit read version 1.00 of that standard. A later version exists. What insurance regulations now ask an insurer to disclose in an IPO was not checked.</p>\n<h3>Businesses that move in cycles</h3>\n<p>In steel, shipping or chemicals, one year can be a peak or a trough. The notes ask how much the number in the fraction swings with the cycle. A P/E on peak profit can look small just when profit is about to fall, and one on trough profit can look very large. The Institute of Chartered Accountants of India (ICAI) says in an exposure draft of November 2026, which is not in force, that a forecast for a cyclical business should ordinarily cover one full cycle. The three years in an offer document may not.</p>\n<h3>Discounted cash flow</h3>\n<p>This method, called DCF, estimates the cash a business will produce and converts it into today's money at a rate that reflects the risk. It needs no peers. It needs a forecast, which an Indian offer document does not give. Its steps are in <a href=\"/learn/knowledge/corporate-finance/discounted-cash-flow-valuation\">discounted cash flow valuation</a>, and the <a href=\"/learn/tools/dcf-valuation-calculator\">DCF calculator</a> runs a full version. The part that matters for an IPO, its sensitivity to assumptions, is worked out in the next section.</p>\n"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "IPO valuation ratios depend on their inputs: for one made-up company, the same ₹250 price is 25 times earnings before the issue, 31.25 times after it and 41.7 times on the previous year's profit.",
+   "body_html": "<p>Every company in this section is made up, with round numbers, and stands for no real issue.</p>\n<h3>Example 1: P/E against three peers</h3>\n<p><b>P/E = price per share ÷ earnings per share.</b> Example Pumps is a made-up company. It has 10 crore shares before its issue and earned ₹100 crore last year, or ₹10 a share. Its band is ₹230 to ₹250. The P/E is 23 at the floor and 25 at the cap.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Made-up peer</th><th>Share price</th><th>Earnings per share</th><th>P/E</th></tr></thead><tbody><tr><td>Peer A</td><td>₹200</td><td>₹10</td><td>20</td></tr><tr><td>Peer B</td><td>₹360</td><td>₹15</td><td>24</td></tr><tr><td>Peer C</td><td>₹800</td><td>₹20</td><td>40</td></tr></tbody></table></div>\n\n<p>The peers' average is 28. The middle one of the three, the <b>median</b>, is 24. At the cap, Example Pumps stands below the average and above the median. Peer C pulls the average up. The table has not answered the question. It has shown that the answer depends on Peer C, so the next thing to study is how alike Peer C is.</p>\n<h3>Example 2: the same price, other peers</h3>\n<p>Suppose three more made-up companies could have been chosen: Peer D at 22 times earnings, Peer E at 30 and Peer F at 35. With A, B and D the average is 22. With C, E and F it is 35. Example Pumps at 25 is above one and below the other, and nothing about the company has changed. Between the two peer sets the average moves by 13. Between the floor and the cap of the band, the company's own P/E moves by 2. In this example the choice of peers matters far more than where in the band the price ends up.</p>\n<h3>Example 3: the same price, other earnings and share counts</h3>\n<p>Example Pumps earned ₹30 crore, ₹60 crore and ₹100 crore in its last three years, or ₹3, ₹6 and ₹10 a share. A weighted average with weights 1, 2 and 3 gives ₹45 ÷ 6 = ₹7.50. The weights are chosen for the example.</p>\n<p>Now the new shares. The issue adds 2.5 crore, so 12.5 crore shares will exist. Last year's profit spread over them is ₹8 a share. This is the post-issue sum that the ratio clause does not ask for. It can be checked in total: 12.5 crore shares at ₹250 are worth ₹3,125 crore, which is 31.25 times the profit of ₹100 crore.</p>\n<p>Last, suppose ₹10 crore of last year's profit was a gain on land that will not recur. Without it, profit is ₹90 crore, or ₹9 a share on the old count.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Basis, at a price of ₹250</th><th>Earnings per share</th><th>P/E</th></tr></thead><tbody><tr><td>Latest year, shares before the issue</td><td>₹10</td><td>25</td></tr><tr><td>Latest year without the one-off gain, shares before the issue</td><td>₹9</td><td>27.8</td></tr><tr><td>Latest year, shares after the issue</td><td>₹8</td><td>31.25</td></tr><tr><td>Three-year weighted average, shares before the issue</td><td>₹7.50</td><td>33.3</td></tr><tr><td>Previous year, shares before the issue</td><td>₹6</td><td>41.7</td></tr></tbody></table></div>\n\n<p>Five multiples describe one price. Each is right on its own basis. The post-issue figure has a weakness of its own: it counts the new shares but not what the new money may earn. Comparing the first line for the company with the third line for a peer would be an error, whatever the result.</p>\n<h3>Example 4: price to book for a lender</h3>\n<p><b>P/B = price per share ÷ net worth per share.</b> Example Lender, also made up, has net worth of ₹1,000 crore, 10 crore shares and a profit of ₹120 crore. Its issue price is ₹200. Net worth per share is ₹100, so P/B is 2.0. The issue of 2.5 crore new shares brings in ₹500 crore, ignoring costs. Net worth becomes ₹1,500 crore, or ₹120 a share, and P/B falls to 1.67.</p>\n<p>The business has not changed. The buyers' own money raised net worth per share. Return on net worth moves too: 12% on the old base and 8% on the new one, until the new money is lent out. If made-up peers trade at 1.5 times book with a return of 10%, 2 times with 14% and 3 times with 18%, the multiple and the return rise together. A P/B compared without the return beside it leaves out half of the picture.</p>\n<h3>Example 5: price to sales when there is a loss</h3>\n<p>Example Apps, made up, has sales of ₹500 crore and a loss of ₹100 crore. After its issue it will have 20 crore shares at ₹100, worth ₹2,000 crore, no debt, and ₹500 crore of cash from the issue. Price to sales is 4. A made-up peer is worth ₹3,000 crore on sales of ₹1,000 crore, a ratio of 3. It also has ₹1,000 crore of debt and no cash.</p>\n<p>Count debt and cash, and the order reverses. The business of Example Apps is priced at ₹1,500 crore, or 3 times sales. The peer's is priced at ₹4,000 crore, or 4 times. The course notes warn of exactly this: price to sales can mislead where debt or cash is large.</p>\n<h3>Example 6: an issue that repays debt</h3>\n<p>Example Foods, made up, has 10 crore shares at ₹200, debt of ₹600 crore, cash of ₹100 crore, EBITDA of ₹250 crore and depreciation of ₹50 crore. Interest is 10% and tax 25%. It issues 2.5 crore new shares at ₹200 and uses the ₹500 crore to repay debt, leaving ₹100 crore. Costs are ignored.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th></th><th>Before the issue</th><th>After the issue</th></tr></thead><tbody><tr><td>Value of the shares</td><td>₹2,000 crore</td><td>₹2,500 crore</td></tr><tr><td>Plus debt, less cash (enterprise value)</td><td>₹2,500 crore</td><td>₹2,500 crore</td></tr><tr><td>EV/EBITDA</td><td>10</td><td>10</td></tr><tr><td>Interest for a year</td><td>₹60 crore</td><td>₹10 crore</td></tr><tr><td>Profit before tax</td><td>₹140 crore</td><td>₹190 crore</td></tr><tr><td>Profit after tax</td><td>₹105 crore</td><td>₹142.5 crore</td></tr><tr><td>Earnings per share</td><td>₹10.50</td><td>₹11.40</td></tr><tr><td>P/E</td><td>19.0</td><td>17.5</td></tr></tbody></table></div>\n\n<p>EV/EBITDA stays at 10 times, because debt was replaced by shares of equal value. P/E moves from 19.0 to 17.5, because interest falls. A common slip is to use the new share count with the old debt. That gives ₹3,000 crore, or 12 times EBITDA, and counts the same ₹500 crore twice. Had existing owners sold those shares instead, no money would have reached the company, and neither ratio would have moved.</p>\n<h3>Example 7: how far a DCF value moves</h3>\n<p>In its simplest form, with growth at one rate for ever, <b>value = next year's cash flow ÷ (discount rate − growth rate)</b>. A made-up business will produce ₹100 crore of free cash next year. At a discount rate of 12% and growth of 4%, the divisor is 8%, and the value is ₹1,250 crore. All the rates here are assumptions chosen for the example.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Discount rate</th><th>Growth 2%</th><th>Growth 4%</th><th>Growth 6%</th></tr></thead><tbody><tr><td>10%</td><td>₹1,250 crore</td><td>₹1,667 crore</td><td>₹2,500 crore</td></tr><tr><td>12%</td><td>₹1,000 crore</td><td>₹1,250 crore</td><td>₹1,667 crore</td></tr><tr><td>14%</td><td>₹833 crore</td><td>₹1,000 crore</td><td>₹1,250 crore</td></tr></tbody></table></div>\n\n<p>The largest value is 3.0 times the smallest, and the business is the same in every cell.</p>\n<p>A fuller version lets cash flow grow quickly for a time. Let the same ₹100 crore grow at 10% a year up to the fifth year and at 4% after that, discounted at 12%. The first five years are worth ₹431 crore today and everything later ₹1,080 crore. The total is ₹1,511 crore, and 71% of it lies beyond the fifth year. With early growth of 5% the total is ₹1,291 crore. With 15% it is ₹1,761 crore, which is 17% more than the middle case.</p>\n<h3>Working backwards from a price</h3>\n<p>The simple formula can be turned round. If a made-up business is priced at ₹2,500 crore and its cash flow next year is ₹100 crore, the cash flow is 4% of the price. With a discount rate of 12%, the price assumes growth of 8% a year for ever. The reader can then ask whether that is likely. This does not remove the assumption. It brings it into view.</p>\n"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "India's rules on IPO valuation work through disclosure: the offer document prints set ratios and peer comparisons, and SEBI's FAQ of 15 May 2025 says that SEBI does not play any role in fixing the price.",
+   "body_html": "<h3>SEBI's own words on price</h3>\n<p>SEBI's FAQ says that Indian issues moved to free pricing in 1992, and that “SEBI does not play any role in price fixation”. A memorandum for its Board, taken up at the meeting of 30 September 2022, says that SEBI follows a disclosure-based regime and “cannot dictate IPO pricing”. The same memorandum lists what the price is usually based on: financial ratios, trends in key performance indicators, values at earlier rounds of fund raising, and market conditions.</p>\n<p>So a price in an offer document is one that SEBI has neither set nor approved. What the law demands is that the reasons be shown.</p>\n<h3>The ratio table</h3>\n<p>The rules are in SEBI's Issue of Capital and Disclosure Requirements (ICDR) Regulations, 2018, in the part of Schedule VI on the basis for issue price. FinLit read them as amended to 21 March 2026. The section gives, on a consolidated basis and after any bonus or split since the last balance sheet:</p>\n<ul>\n<li>earnings per share, basic and diluted, for three years, before the issue;</li>\n<li>the P/E ratio, before the issue;</li>\n<li>average return on net worth over three years;</li>\n<li>net asset value per share from the last balance sheet;</li>\n<li>net asset value per share after the issue, compared with the issue price.</li>\n</ul>\n<p>All ratios count compulsory conversions and outstanding options as if they had become shares. The note on weights, which leaves them to the lead managers' care, has applied since 8 March 2025. Similar ratios stood in SEBI's older rules, so the 2018 text did not begin them. An SME issue follows the same schedule.</p>\n<h3>Two peer tests, kept apart</h3>\n<p>The section holds two comparisons, and they do not use the same test.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th></th><th>Ratio table</th><th>Performance-indicator table</th></tr></thead><tbody><tr><td>What is compared</td><td>Earnings per share, P/E, return on net worth, net asset value</td><td>The indicators the company discloses</td></tr><tr><td>Who counts as a peer</td><td>Companies of comparable size in the same industry</td><td>Companies of comparable size, in the same industry and with a similar business model</td></tr><tr><td>Where they are listed</td><td>The clause does not say; it asks for figures from regulatory filings</td><td>Indian listed or global listed companies, wherever available</td></tr><tr><td>If the match is imperfect</td><td>No instruction in the clause</td><td>Notes may explain the differences</td></tr><tr><td>Applies</td><td>In the rules as read; start date not verified</td><td>Red herring prospectuses filed on or after 21 November 2022</td></tr></tbody></table></div>\n\n<p>A company can therefore show one set of peers in one table and explain a wider set in the other. Both notes are worth reading.</p>\n<p>For the second table, all indicators shown to investors in the three years before filing are disclosed. The rules on approving and certifying them, and on reporting them after listing, are in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-price-band-and-cut-off-price\">IPO price band and cut-off price</a>. The price is also set against what earlier buyers paid. Where it is a multiple of that cost, the company explains why, beside its ratios and indicators for three years and any part year.</p>\n<h3>The industry standard on choosing peers</h3>\n<p>An industry standard prepared by ASSOCHAM, CII and FICCI in consultation with SEBI goes further. A SEBI circular of 28 February 2025 requires companies and merchant bankers to follow it, for documents filed on or after 1 April 2025. On peers for the indicator table, it says that the company:</p>\n<ul>\n<li>will strive to compare itself with at least three peers, where feasible;</li>\n<li>gives preference to Indian listed peers;</li>\n<li>may use listed global peers if there are no Indian ones, with their figures also in rupees and the basis of conversion shown;</li>\n<li>says so when only one or two peers are available;</li>\n<li>explains what is unique about its business, and states clearly that no peer is available, when that is the case.</li>\n</ul>\n<p>The standard also divides the work. An outside professional checks that the indicators are calculated accurately. Whether they are relevant and sufficient remains the responsibility of the company's management. A certificate is therefore about arithmetic, not about the choice.</p>\n<h3>The price band advertisement</h3>\n<p>The announcement of the band carries the financial ratios at both its ends. The format in force since 8 March 2025 prints the P/E on diluted earnings per share at the floor and at the cap. Its risk section shows ratios for the company and its peers for the latest full year. Its text tells investors to rely only on the red herring prospectus and the terms of the offer. The same format serves SME issues.</p>\n<h3>No forecasts</h3>\n<p>A reader will not find next year's profit. The rules say that the company describes its strategy “without any forecast of projections relating to the financial performance of the issuer”. The industry standard excludes projections from the indicators. SEBI's 2022 memorandum gives the reason: projections are subjective and speculative, and so the disclosures behind a price cannot be based on them.</p>\n<p>Two narrower rules say the same for special cases. On the innovators growth platform, the price section contains the basis of valuation, “except projections”. In a prospectus for Indian Depository Receipts, projected earnings may not be used to justify the price. FinLit did not find that last sentence in the schedule for ordinary IPOs as it stands today.</p>\n<h3>Standards for valuers</h3>\n<p>Chartered accountants who value businesses use ICAI's Valuation Standards, 2018. On 2 November 2026 ICAI published exposure drafts of a 2026 set, with comments open to 22 November 2026. They are drafts, and they guide valuers. They do not say what an IPO document has to print. FinLit read two of the drafts, not the 2018 set.</p>\n<h3>What is under review</h3>\n<p>On 16 November 2026 SEBI formed a sub-group to review several chapters of the ICDR Regulations. Its terms cover disclosure in offer documents and how a price or band is determined and disclosed. The chapters named do not include the one on SME issues. On the first page of SEBI's lists, read on 24 December 2026, there was no proposal from it.</p>\n<p>The SEBI Board's decisions of 22 December 2026 would make a company's market value after the issue decide between the SME platform and the main board, tested on the cap price in a book-built issue. They await notification. The details are in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-price-band-and-cut-off-price\">IPO price band and cut-off price</a>, and other terms on FinLit's page about <a href=\"/learn/economy/sebi-board-meeting-decisions\">that board meeting</a>.</p>\n<p>One question stays open. The regulations' own format for the abridged prospectus and the format in SEBI's master circular of 9 February 2026 are not the same, and the texts read do not settle which one governs today. The full offer document is the safer place to read the ratios.</p>\n"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "IPO valuation disclosures differ by country: United States rules ask an unlisted company to describe the factors behind its price, United Kingdom rules allow a maximum price or a method, and studies of peers reach different results.",
+   "body_html": "<h3>United States: factors, dilution and projections</h3>\n<p>Under 17 CFR 229.505, a company whose shares have no established public market describes the factors considered in setting the offer price. The rule prints no list of ratios.</p>\n<p>17 CFR 229.506 covers dilution. It applies where insiders paid much less than the public will pay, for shares acquired in the past five years, and to companies with losses in each of the last three years, when the public's stake is materially diluted. The document then gives net tangible book value per share before and after the offer, and the immediate dilution that buyers absorb. For the made-up lender above, treating all its net worth as tangible, a buyer pays ₹200 for a share backed by ₹120 of net worth. The immediate dilution is ₹80. India asks for net asset value after the issue beside the issue price, which lets a reader do the same subtraction.</p>\n<p>On forecasts, the two texts differ. SEBI's consultation paper of 18 February 2022 said that IPOs globally prohibit projections for marketing an issue. The United States rule at 17 CFR 229.10(b) is about filings, and it encourages management's projections there when they have a reasonable basis and a suitable format.</p>\n<h3>United Kingdom: a cap or a method</h3>\n<p>Under rules in force since 19 January 2026, a prospectus that cannot state the final price has two routes. It lets investors withdraw for at least two working days after the price is filed. Or it states a maximum price, or the valuation methods and criteria by which the price will be set, with an explanation. Some exempt offers are outside the rule. How this compares with India's band is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-price-band-and-cut-off-price\">IPO price band and cut-off price</a>.</p>\n<h3>What studies measured: prices against peers</h3>\n<p>The results below describe samples, not any single issue. They come from particular markets and years, and they do not all point one way.</p>\n<ul>\n<li><b>United States, 1980 to 1997.</b> A 2004 paper covered more than 2,000 IPOs. Its abstract says that the median issue was priced above values based on the multiples of industry peers, by 14% to 50% depending on how peers were matched. FinLit read the abstract only.</li>\n<li><b>Peers chosen by underwriters.</b> A 2014 paper compared peers printed in prospectuses with peers chosen by matching rules or by analysts. Its abstract says that the printed ones had multiples 13% to 38% higher on average. It also says that underwriters left out candidates that would have made the issue look highly priced. The abstract does not name the market, period or sample size.</li>\n<li><b>The same bank, before and after.</b> A 2015 paper found that, on average, three of seven peers had changed when the bank that ran the IPO later wrote research on the company. The peers printed in the prospectus had the higher valuations. The abstract says that this tilt was smaller for banks that came back to the IPO market often. It gives no sample size.</li>\n</ul>\n<p>The first range shows the main lesson. The authors' own choice of matching rule moved their result from 14% to 50%, with the same issues in the sample.</p>\n<h3>What studies measured: methods and growth</h3>\n<ul>\n<li><b>France, 1990 to 1999.</b> Two papers by one author use underwriters' reports on 228 IPOs in Paris. Where peer multiples were used, they carried an average weight of 50.3% in the estimate of value. Where DCF was used, it carried 36.8%. Underwriters then set the preliminary price 18.2% below their own estimate, on average. The second paper found that the estimates ran 8% above later market value on average, and that no method was clearly more accurate than another on the same companies.</li>\n<li><b>France, Germany and Italy, 1995 to 2001.</b> A 2010 working paper turned a DCF round for 184 IPOs. The prices assumed cash flow growth of 33.8% a year for five years on average, and 21.5% at the median. The growth later recorded had a median of 1.8%. The authors had full valuation inputs for 68 issues and estimated them for 116, and they treat 1999 to 2001 as an internet bubble.</li>\n<li><b>Listed United States companies.</b> A 2002 study of 8,621 companies, on 1998 accounts, found that forecast earnings gave better estimates than past earnings, and that accuracy varied widely with size, profit and intangible value. These were not IPOs.</li>\n</ul>\n<p>The last finding matters for India by inference only, and the inference is FinLit's: an Indian offer document offers past earnings, so a reader works with the less informative of the two.</p>\n"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "IPO valuation cases in India show where the line is drawn: in January 2001 a tribunal left the price to the company, but said that the company could not decide for itself whether to disclose the reasons.",
+   "body_html": "<h3>Eider-e-Commerce, January 2001: the price and the reasons are separate matters</h3>\n<p><b>What happened.</b> A company making its first public issue filed a draft offer document through its lead manager. In a letter of 24 May 2000 SEBI told the lead manager that the draft was deficient on several counts. On 1 August 2000 it closed the file and said that the issue could not go ahead on that document. The company appealed to the Securities Appellate Tribunal.</p>\n<p><b>What each side said.</b> The company questioned SEBI's authority over the amount of the issue price, and argued that SEBI had in effect stopped its issue without power to do so. SEBI answered that its objection was to inadequate and inaccurate disclosure, including on pricing, and that the company was free to file a fresh document with the required disclosures.</p>\n<p><b>What the tribunal found on price.</b> It said that the amount to be raised and the price of the shares are left to the company, as a management decision. It also recorded that SEBI had not questioned the rate itself and had asked only for the reasons.</p>\n<p><b>What it found on disclosure.</b> Once money is sought from the public, it said, the matter is no longer left only to the company. It was not possible to hold that a company may decide for itself whether to disclose adequately the basis of its price. SEBI could not be blamed for insisting on it. The appeal was dismissed.</p>\n<p><b>What came after.</b> The order left the company free to file again. It is dated “January, 2001”, with no day. FinLit did not look up whether it was appealed or whether a new document was filed. This page gives no price from the order, because it takes no view on any issue's price.</p>\n<h3>2022: the usual ratios and companies without a profit</h3>\n<p><b>The problem.</b> SEBI's consultation paper of 18 February 2022 noted more filings by companies without a record of operating profit, mostly new-age technology companies. It said that P/E, return on net worth and similar ratios typically describe companies that make a profit, and may not help investors to decide on one that makes a loss. The later memorandum added that companies chose which performance indicators to show, in a manner “to suit their purpose”.</p>\n<p><b>The responses.</b> Comments came from 32 entities. Of the 25 that spoke on whether indicators belong in the price section, 20 said yes. Five saw no need, since the figures were already elsewhere in the document. On global peers, 16 of 24 agreed that their indicators be disclosed, but the comparison was not to be made compulsory.</p>\n<p><b>What changed.</b> SEBI's Board approved the proposal on 30 September 2022. For red herring prospectuses filed on or after 21 November 2022, the price section carries performance indicators, compared with listed peers wherever available, and sets the price against what earlier buyers paid. The industry standard on choosing peers followed in 2025.</p>\n<p><b>What it shows.</b> The remedy was more information, with one statement added. A committee of independent directors says in the advertisement that the band is justified, set against the indicators and what earlier buyers paid. The rules read set no ratio at which a price would fail.</p>\n<h3>A sentence that is no longer there</h3>\n<p><b>The older texts.</b> SEBI's 2000 guidelines, as updated to 19 September 2005, said that the lead merchant banker shall not proceed with the issue if the accounting ratios do not justify the issue price. The 2009 regulations, as amended to 15 February 2017, put the same duty on the company.</p>\n<p><b>The newer texts.</b> FinLit searched the 2018 regulations as first notified, and as amended to 21 March 2026. The sentence is in neither.</p>\n<p><b>What can be said.</b> The words are absent. The texts read give no reason, and FinLit offers none. The present section asks for the ratios and the comparison. In a fixed-price issue the document states that the company, in consultation with its lead managers, determined the price and justified it on that information. That route is described in <a href=\"/learn/knowledge/ipo-and-capital-raising/fixed-price-ipos\">fixed-price IPOs</a>. In a book-built issue the statement is that the price was determined on the basis of book building.</p>\n<h3>Three prospectuses with no close peer</h3>\n<p>These documents are used only for their wording. No figure is taken from them.</p>\n<p><b>No P/E and no peer.</b> The prospectus of Physicswallah Limited, dated 13 November 2025, says that because earnings per share were negative, the P/E “is not ascertainable”. It says that no listed company in India or abroad is comparable in business and scale. It warns that this may affect investors' ability to assess its relative performance.</p>\n<p><b>An SME issue.</b> The prospectus of Pramara Promotions Limited, dated 28 August 2023, says that no listed company in India does similar business, so an industry P/E cannot be given. Its risk factors tell investors to rely on their own examination of its ratios.</p>\n<p><b>Peers from abroad.</b> The prospectus of Bharat Coking Coal Limited, dated 13 January 2026, says that there are no Indian listed peers of comparable size and similar business. It uses two companies listed in New York and notes that their figures were converted into rupees.</p>\n<p><b>What it shows.</b> The absence of a peer is itself a disclosure. It does not mean that a price is wrong. It means that the peer method has little to say, and that other evidence has to carry more weight. That conclusion is FinLit's own.</p>\n"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "IPO valuation affects each side differently: the price divides value between old and new shareholders, and an Indian study of 292 issues found, in its abstract, that peer and industry P/Es do explain the P/Es at which IPOs are priced.",
+   "body_html": "<h3>For a person who applies</h3>\n<p>The price fixes how much of the company an amount of money obtains. A person who studies the price section knows three things that a subscription figure or a talked-about premium does not reveal: which profit the price rests on, which companies it is being compared with, and what earlier buyers paid. Demand during the issue is a separate subject, covered in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-subscription-qib-nii-and-retail\">IPO subscription: QIB, NII and retail</a>. Unofficial figures are covered in <a href=\"/learn/knowledge/ipo-and-capital-raising/grey-market-premium-gmp\">grey market premium</a>.</p>\n<h3>For the company and its old owners</h3>\n<p>In a fresh issue, a higher price means fewer new shares for the same money, so the old owners keep a larger part. In an offer for sale, a higher price means more money for the sellers and none for the company. Either way, those who propose the price gain when it is higher. That is FinLit's own reading of the arithmetic, not an accusation. It explains why the reasons and the peers have to be printed for others to test.</p>\n<h3>What the Indian evidence says</h3>\n<p>One study of Indian issues was found, published in 2017 and read as an abstract. It covers 292 IPOs listed from 2004 to 2013 and compares the P/E at the offer price with industry and peer P/Es, using the benchmarks printed in the prospectus. It reports three things.</p>\n<ul>\n<li>Industry and peer valuations do explain the valuation of the issues.</li>\n<li>Issues stood on both sides of their peers, some above and some below.</li>\n<li>A first-day rise is not evidence about the comparison with peers: an issue may be priced above its industry and still rise on the first day.</li>\n</ul>\n<p>The abstract gives no figure for how many issues stood on each side. The period ended before today's rules on performance indicators. And because the study used the peers that the prospectus printed, it could not test whether they were the right ones. That last point is FinLit's own inference.</p>\n<h3>First-day gains are a different question</h3>\n<p>People often read a jump on listing day as proof that the price was low. The Indian abstract treats the two as separate questions, though not unrelated ones: it adds that issues valued below their peers can have larger first-day rises. A first-day rise compares the issue price with one day's trading. A valuation compares it with the business and its peers. How the first price is formed is in <a href=\"/learn/knowledge/ipo-and-capital-raising/book-building-and-price-discovery\">book building and price discovery</a>.</p>\n<h3>For the market as a whole</h3>\n<p>Peer multiples carry the mood of the day. The course notes say so directly: valuing by comparison reflects market perceptions more than a DCF does, and this can be an advantage when the aim is to obtain that price today, as in an IPO. If every listed company in an industry is priced generously, a new issue can match its peers exactly and still rest on the same optimism. The general level of prices on any date is on <a href=\"/learn/economy/market-state\">Market state</a>.</p>\n"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "IPO valuation can mislead even when every figure is correct, because a peer comparison answers only “against these peers”, and in the made-up example above a change of peers alone moved the average from 22 to 35.",
+   "body_html": "<h3>Being right against the wrong yardstick</h3>\n<p>The course notes state the limit plainly. A comparison concludes only that a share is priced above or below its comparable group. The comparison can be right while the whole group is mispriced. A peer table therefore cannot say what a business is worth. It can say how the market prices others that resemble it.</p>\n<h3>The peers are picked by an interested side</h3>\n<p>The rules limit the choice by size, industry and, for indicators, business model. Within those limits judgment remains. The 2014 abstract quoted above reports a tilt towards peers with higher multiples in its sample. It does not name its market, so it is no evidence about India. It is a reason to look at who was left out. FinLit found no SEBI order on how a company chose its peers, by web search only, and draws nothing from that.</p>\n<h3>An average hides its parts</h3>\n<p>Three peers are few. One unusual company can set the average, as Peer C did above. ICAI's exposure drafts of November 2026, which are not in force, make two points to valuers. An average or median multiple is not to be applied mechanically without checking how comparable the companies are. And outliers are to be investigated, not automatically discarded. A peer with a very high multiple may be a poor match, or it may be the only one with similar growth.</p>\n<h3>Accounts that do not line up</h3>\n<p>Two companies can measure profit differently. The course notes ask that accounting rules be applied in the same way across a peer group. Foreign peers add currency, and often a different year-end. The same ratio can also be defined in several ways by different users, so the formula under the table is part of the figure.</p>\n<h3>Growth that nobody has forecast</h3>\n<p>A multiple well above the peers is usually explained by growth. The Indian document cannot print a forecast to support it. The reader is left with past growth, the plans for the money, and an assumption. Three cautions follow.</p>\n<ul>\n<li>Fast growth from a small base is hard to repeat. This is FinLit's own caution.</li>\n<li>Growth costs money. The ICAI exposure draft on business valuation asks valuers to check that projected growth is matched by the investment it needs.</li>\n<li>In a DCF, small changes in long-run growth have large effects, as the table in Example 7 shows. The 2002 study describes the method as sensitive to a host of assumptions.</li>\n</ul>\n<h3>Two methods, two answers</h3>\n<p>A DCF and a peer comparison often disagree. The other ICAI exposure draft, on methods, says that a valuer shall not merely average diverging results without investigating why they differ. The disagreement is information: the peers may be priced for a growth rate that the DCF does not assume. In the French sample, on the same companies, neither method was clearly more accurate.</p>\n<h3>What the ratios leave out</h3>\n<p>No multiple shows a lawsuit, a customer who brings most of the sales, or a promoter's dealings with the company. Those are in the risk factors, explained in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-risk-factors-and-governance-red-flags\">IPO risk factors and governance red flags</a>. A ratio that looks modest may simply reflect a risk described there.</p>\n<h3>Limits of this page</h3>\n<p>Four studies were read only as abstracts. Research on SME issues and on how Indian issuers choose peers was not found. FinLit did not find an Indian official source on which ratio suits a cyclical company, apart from the ICAI exposure draft. This page does not cover tax, and it does not test any real issue.</p>\n"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "IPO valuation is worth checking again whenever an input changes, and the first moment is the price band advertisement, published at least two working days before the issue opens, when the ratios at the floor and cap are printed.",
+   "body_html": "<h3>For one issue</h3>\n<ul>\n<li><b>The updated price section.</b> The version with the band filled in replaces the blanks in the earlier document.</li>\n<li><b>A change in the peer list.</b> Compare the draft with the red herring prospectus. A peer added or dropped changes the average. How to read each document is in <a href=\"/learn/knowledge/ipo-and-capital-raising/drhp-analysis\">DRHP analysis</a> and <a href=\"/learn/knowledge/ipo-and-capital-raising/rhp-and-final-offer-document-analysis\">RHP and final offer document analysis</a>.</li>\n<li><b>The date of the peers' prices.</b> If the market has moved since, the peer ratios have moved too.</li>\n<li><b>Newer accounts.</b> A part-year result printed beside three full years can show whether the latest year was typical.</li>\n<li><b>The size of the fresh issue.</b> It sets the share count after the issue, and so the reader's own post-issue ratio.</li>\n</ul>\n<h3>For the rules</h3>\n<ul>\n<li><b>SEBI's sub-group on the ICDR Regulations.</b> Any consultation paper on how a price or band is determined and disclosed.</li>\n<li><b>The notification of the SEBI Board's decisions of 22 December 2026,</b> which would tie the choice of platform to market value after the issue.</li>\n<li><b>ICAI's Valuation Standards, 2026.</b> Whether the exposure drafts become final, and from which date.</li>\n<li><b>The industry standard on performance indicators.</b> A revision could change how peers are selected.</li>\n</ul>\n<h3>For the market around it</h3>\n<p><a href=\"/learn/economy/market-state\">Market state</a> shows how the market as a whole is priced on each date. <a href=\"/learn/tools/compare-companies\">Compare companies</a> refreshes the figures of listed peers. <a href=\"/learn/tools/ipo\">The IPO tool</a> lists current and coming issues with their dates. None of these gives an opinion on an issue, and neither does this page.</p>\n<h3>After listing</h3>\n<p>Companies that disclosed performance indicators in the price section keep reporting them for a time after listing. That record lets a reader compare what the price seemed to assume with what followed.</p>\n"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "IPO valuation questions come back to one point: the ratios in an offer document are disclosures to be tested, not a verdict, and in India neither SEBI nor this page says whether a price is high or low.",
+   "body_html": "<details class=\"kd-dd\"><summary>Is the IPO priced high compared with listed peers?</summary><div>\n<p>Whether an IPO is priced high compared with listed peers depends on which peers, which year's profit and how many shares are used, and this page gives no verdict on any issue. The method is as follows. Open the red herring prospectus at “Basis for Issue Price” or “Basis for Offer Price”, in the version updated with the price band. Find the ratio table and the table of peers. Then test five things. Are the peers alike in size and business, and is a similar one missing? Is the P/E based on an unusually good or bad year? What is the P/E on the shares that will exist after the issue? Will the money repay debt, which lowers interest? Does the profit include a one-off item? Put the peers on the same basis each time. In this page's made-up example, a price of ₹250 is 25 times earnings before the issue and 31.25 after it, while the peer average is 22 or 35 depending on the three companies chosen. The answer moves because the question has several correct forms.</p></div></details>\n<details class=\"kd-dd\"><summary>Where in the offer document is the peer comparison?</summary><div>\n<p>The peer comparison in an IPO is in the section called “Basis for Issue Price” or “Basis for Offer Price”. It appears twice: once for ratios such as P/E and net asset value, and once for key performance indicators. The price band advertisement repeats the main ratios for the company and its peers for the latest full year, and carries a QR code that leads to the updated section.</p></div></details>\n<details class=\"kd-dd\"><summary>Does SEBI judge the valuation in an offer document?</summary><div>\n<p>No, SEBI does not judge an IPO's valuation. Its FAQ says that it does not play any role in price fixation, and its Board memorandum of 2022 says that it cannot dictate IPO pricing. The rules make the company show its ratios, its peers and the prices earlier buyers paid. They set no acceptable level for any of them.</p></div></details>\n<details class=\"kd-dd\"><summary>Why is the P/E in the advertisement different from the one a reader works out?</summary><div>\n<p>The P/E in an IPO advertisement uses the latest full year's diluted earnings per share, counted on the shares before the issue. A reader who adds the new shares gets a higher figure on the same profit. In the made-up example, 25 becomes 31.25. A different year, a weighted average or the removal of a one-off gain changes it again.</p></div></details>\n<details class=\"kd-dd\"><summary>How can a loss-making company be valued in an IPO?</summary><div>\n<p>A loss-making company in an IPO has no meaningful P/E, so its price is compared with sales or with performance indicators such as users or orders. Price to sales always gives a number, but it can mislead when debt or cash is large, and it does not show when a profit will come. One 2025 prospectus says in so many words that its P/E is not ascertainable.</p></div></details>\n<details class=\"kd-dd\"><summary>Which ratio suits a bank or finance company in an IPO?</summary><div>\n<p>Price to book, read with return on net worth, is the usual starting ratio for a lender's IPO. Two cautions apply. The issue itself raises net worth, so the ratio before and after differs: in the made-up example, 2.0 becomes 1.67. And a lender that earns more on its net worth tends to have a higher price to book, so one figure without the other says little.</p></div></details>\n<details class=\"kd-dd\"><summary>Why does net asset value per share rise after a fresh issue?</summary><div>\n<p>Net asset value per share rises after an IPO's fresh issue when new shares are priced above the existing net asset value per share. The buyers' money lifts the average. In the made-up lender's case it goes from ₹100 to ₹120 at an issue price of ₹200. The company did not earn the increase. The new shareholders brought it.</p></div></details>\n<details class=\"kd-dd\"><summary>Can an Indian IPO document include a profit forecast?</summary><div>\n<p>An Indian IPO document describes the company's strategy without any forecast of its financial performance, and the industry standard keeps projections out of the performance indicators. United States policy differs: it encourages projections in filings when they have a reasonable basis. A growth rate used to judge an Indian issue is therefore the reader's own assumption.</p></div></details>\n<details class=\"kd-dd\"><summary>Does repaying loans with IPO money change the valuation?</summary><div>\n<p>Repaying loans with IPO money can change one valuation ratio and leave another alone. In the made-up example, EV/EBITDA stays at 10 times, because shares replace debt of equal value, while the P/E goes from 19.0 to 17.5 as interest falls. Using the new share count with the old debt counts the same money twice.</p></div></details>\n<details class=\"kd-dd\"><summary>Can a DCF be done for a company that is not yet listed?</summary><div>\n<p>A DCF can be done for a company before its IPO, but every forecast in it has to come from the person doing it. The result moves widely. For one made-up cash flow, discount rates of 10% to 14% and growth of 2% to 6% give values from ₹833 crore to ₹2,500 crore. A range with its assumptions beside it says more than a single figure.</p></div></details>\n<details class=\"kd-dd\"><summary>Is a P/E below the peer average enough to settle the question?</summary><div>\n<p>A P/E below the peer average does not settle an IPO's valuation. One unusual peer can lift the average, as in the made-up example where the average is 28 and the middle peer stands at 24. A lower figure can also reflect slower growth, more risk or an unusually good year. It is where the questions start.</p></div></details>\n<details class=\"kd-dd\"><summary>Does a first-day gain show how an IPO was priced against its peers?</summary><div>\n<p>A first-day gain does not show how an IPO was priced against its peers. The abstract of an Indian study of 292 IPOs, listed from 2004 to 2013, says that an issue may be priced above its industry and still rise on the first day. The gain compares the issue price with one day's trading, not with other companies.</p></div></details>\n<h3>Glossary</h3>\n<ul>\n<li><b>Peer group</b>: In the ratio table of an Indian offer document: companies of comparable size in the same industry.</li>\n<li><b>Pre-issue P/E</b>: The issue price divided by earnings per share, counted on the shares that exist before the IPO.</li>\n<li><b>Post-issue P/E</b>: The same price and profit counted on the shares that will exist after the IPO. In India it is the reader's own sum.</li>\n<li><b>Price to book</b>: The price of a share divided by net worth per share.</li>\n<li><b>Price to sales</b>: The market value of the shares divided by yearly sales.</li>\n<li><b>Return on net worth</b>: A year's profit as a share of the shareholders' funds.</li>\n<li><b>Embedded value</b>: For a life insurer: a measure of shareholders' interest in the business already written, without future new business.</li>\n<li><b>Stub period</b>: The part of a year, after the last full financial year, for which accounts are included in an offer document.</li>\n<li><b>Implied growth</b>: The growth rate at which a given price would equal the value worked out by a formula.</li>\n<li><b>Outlier</b>: A value far from the others in a group, which can pull their average.</li></ul>\n"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "IPO valuation is described here from SEBI's regulations and papers, one tribunal order, three prospectuses read for wording only, foreign rules, valuation notes and eight research papers, all read by 26 December 2026.",
+   "body_html": "<p><b>What was left out on purpose.</b> The page gives no price, earnings, multiple or peer table of any real company, and no opinion on any issue. Seven examples use made-up companies or a made-up cash flow with round numbers. Their inputs, including every rate, were chosen by FinLit.</p>\n<p><b>How the numbers were made.</b> The results of the examples, including totals, averages and multiples, were worked out in code. Figures from studies are as printed by their authors.</p>\n<p><b>Dates of rules.</b> Where the text of a rule carries its own start, that date is shown. Several duties on ratios and peers also stood in older SEBI texts. For them the table gives the date of the text read and says that the start is not verified. The industry standard prints no date and is dated by the SEBI circular that adopts it. The Board memorandum of 2022 is undated and is dated by the meeting that its subject matches.</p>\n<p><b>Drafts and abstracts.</b> ICAI's two papers are exposure drafts of November 2026 and are not rules. Four of the eight research papers were read as abstracts only. The others were read in full text.</p>\n<p><b>FinLit's own inferences.</b> Seven statements are FinLit's own and are marked where they stand: the order of the nine steps; that a single year's P/E tells little about a life insurer; that a reader in India works with the less informative kind of earnings; that the absence of a peer moves weight to other evidence; that those who propose a price gain when it is higher; that a study using printed peers could not test the choice of them; that fast growth from a small base is hard to repeat.</p>\n<p><b>What was not read.</b> ICAI's Valuation Standards, 2018, the later version of the actuarial standard, and current insurance regulations. Singapore's rules could not be read: one page refused the request and another was out of service. A guide for Hong Kong prints no date and was left out.</p>\n"
+  }
+ ],
+ "sources": [
+  {
+   "id": "icdr",
+   "publisher": "SEBI",
+   "document": "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, as amended to 21 March 2026",
+   "section": "Regs 24, 29, 245, 250, 285; Schedule VI Part A para (9)(K) and Business Strategy, Part E; Schedule VIII; Schedule X Part A",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774592300989.pdf",
+   "published": "2026-03-21",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "icdr18",
+   "publisher": "SEBI",
+   "document": "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, as first notified",
+   "section": "Reg 1(2); Reg 29; Schedule VI Part A para (9)(K)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2018/1537157692085.pdf",
+   "published": "2018-09-11",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "icdr09",
+   "publisher": "SEBI",
+   "document": "SEBI (ICDR) Regulations, 2009, consolidated to 15 February 2017 (repealed)",
+   "section": "Schedule VIII Part A, Basis for Issue Price",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2017/1492582355373.pdf",
+   "published": "2017-02-15",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "dip05",
+   "publisher": "SEBI",
+   "document": "SEBI (Disclosure and Investor Protection) Guidelines, 2000, updated to 19 September 2005 (replaced)",
+   "section": "Clause 6.8.4.11; Schedule XV",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/guid_p.pdf",
+   "published": "2005-09-19",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "mc",
+   "publisher": "SEBI",
+   "document": "Master Circular for Issue of Capital and Disclosure Requirements",
+   "section": "Chapter 3, para 1.3.1 (abridged prospectus format); Chapter 13",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/1770636136785.pdf",
+   "published": "2026-02-09",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "kpicirc",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/CFD/CFD-PoD-2/P/CIR/2025/28: Industry Standards on Key Performance Indicators (KPIs) Disclosures (listing page; the text is carried in Master Circular Chapter 13)",
+   "section": "Title and date",
+   "url": "https://www.sebi.gov.in/legal/circulars/feb-2025/industry-standards-on-key-performance-indicators-kpis-disclosures-in-the-draft-offer-document-and-offer-document_92380.html",
+   "published": "2025-02-28",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "kpistd",
+   "publisher": "Industry Standards Forum (ASSOCHAM, CII, FICCI), hosted by FICCI",
+   "document": "Industry Standards on Key Performance Indicators (KPIs) Disclosures in the Basis for Issue Price Chapter of Offer Documents",
+   "section": "Parts A and B. The document prints no date of its own; it is dated here by the SEBI circular of 28 February 2025 that adopts it",
+   "url": "https://ficci.in/public/storage/sector/6/Add_docs/b5MunEoAiFLFDoedYoyOYmfyvvzWJrEO8jcNyZCr.pdf",
+   "published": "2025-02-28",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "cp22",
+   "publisher": "SEBI",
+   "document": "Consultation Paper on Disclosures for Basis of Issue Price section in offer document",
+   "section": "Sections 2 to 4",
+   "url": "https://www.sebi.gov.in/reports-and-statistics/reports/feb-2022/consultation-paper-on-disclosures-for-basis-of-issue-price-section-in-offer-document-under-sebi-issue-of-capital-and-disclosure-requirements-regulations-2018_56218.html",
+   "published": "2022-02-18",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "pr29",
+   "publisher": "SEBI",
+   "document": "Press Release No. 29/2022: SEBI Board Meeting",
+   "section": "Item II",
+   "url": "https://www.sebi.gov.in/media/press-releases/sep-2022/sebi-board-meeting_63565.html",
+   "published": "2022-09-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "bm22",
+   "publisher": "SEBI",
+   "document": "Disclosure of Key Performance Indicators (KPIs) and price per share of issuer based on past transactions and past fund raising from the investors: undated memorandum, for the board meeting of 30 September 2022",
+   "section": "Paras 2.1 to 3.4. Undated; dated here by the SEBI Board meeting of 30 September 2022, whose press release carries the same subject as item II",
+   "url": "https://www.sebi.gov.in/sebi_data/meetingfiles/nov-2022/1667447918457_1.pdf",
+   "published": "2022-09-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "faq",
+   "publisher": "SEBI",
+   "document": "Frequently Asked Questions on the ICDR Regulations, 2018",
+   "section": "Question 4.1. The first page prints “updated as on May 15, 2025”",
+   "url": "https://www.sebi.gov.in/sebi_data/faqfiles/may-2025/1747290561386.pdf",
+   "published": "2025-05-15",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "pr73",
+   "publisher": "SEBI",
+   "document": "Press Release No. 73/2026: sub-group of the Primary Market Advisory Committee to review the ICDR Regulations",
+   "section": "Terms of reference 4 and 5",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1794829566875.pdf",
+   "published": "2026-11-16",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "eider",
+   "publisher": "Securities Appellate Tribunal (copy on SEBI site)",
+   "document": "Eider-e-Commerce Ltd v SEBI, Appeal No. 20/2000",
+   "section": "Whole order. Its last line prints “January, 2001” with no day",
+   "url": "https://www.sebi.gov.in/satorders/Eider.html",
+   "published": "2001-01",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "vs103",
+   "publisher": "Institute of Chartered Accountants of India (ICAI)",
+   "document": "Exposure Draft of ICAI Valuation Standard 103, Valuation Approaches and Methods (DRAFT, not in force)",
+   "section": "Paras 2, 14, 29-51, 72-116",
+   "url": "https://resource.cdn.icai.org/94996ibvsb-aps6678-vs103.pdf",
+   "published": "2026-11-02",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "vs301",
+   "publisher": "Institute of Chartered Accountants of India (ICAI)",
+   "document": "Exposure Draft of ICAI Valuation Standard 301 (business valuation) (DRAFT, not in force)",
+   "section": "Paras 43, 60-68",
+   "url": "https://resource.cdn.icai.org/95002ibvsb-aps6678-vs301.pdf",
+   "published": "2026-11-02",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "icaied",
+   "publisher": "Institute of Chartered Accountants of India (ICAI)",
+   "document": "Announcement: Request for suggestions on the Exposure Draft of ICAI Valuation Standards, 2026",
+   "section": "Announcement",
+   "url": "https://www.icai.org/post/ibvsb-exp-draft-02112026",
+   "published": "2026-11-02",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "dam",
+   "publisher": "NYU Stern School of Business (Aswath Damodaran)",
+   "document": "Valuation course notes, packet 2: relative valuation and private company valuation",
+   "section": "Slides 5-9, 43-56, 104-105 and 159. Prints “Updated: January 2026”",
+   "url": "https://pages.stern.nyu.edu/~adamodar/pdfiles/eqnotes/valpacket2spr26.pdf",
+   "published": "2026-01",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "aps10",
+   "publisher": "Institute of Actuaries of India",
+   "document": "Actuarial Practice Standard 10: Determination of the Embedded Value of life insurance companies for the purpose of an IPO, Version 1.00",
+   "section": "Sections 1, 2 and 5. A later version (1.02, 28 March 2015) exists and was not opened",
+   "url": "https://actuariesindia.org/sites/default/files/inline-files/APS-10-final-23012013.pdf",
+   "published": "2012-12-08",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "pw",
+   "publisher": "SEBI (offer document filed with it)",
+   "document": "Physicswallah Limited: prospectus",
+   "section": "Basis for Offer Price; risk factor on peers. Form of disclosure only; no figure taken",
+   "url": "https://www.sebi.gov.in/filings/public-issues/nov-2025/physicswallah-limited-prospectus_97816.html",
+   "published": "2025-11-13",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "pram",
+   "publisher": "SEBI (offer document filed with it)",
+   "document": "Pramara Promotions Limited: SME prospectus (fixed price)",
+   "section": "Risk factor 27; Basis for Issue Price. Form of disclosure only; no figure taken",
+   "url": "https://www.sebi.gov.in/filings/public-issues/aug-2023/pramara-promotions-limited-sme-prospectus_76475.html",
+   "published": "2023-08-28",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "bccl",
+   "publisher": "SEBI (offer document filed with it)",
+   "document": "Bharat Coking Coal Limited: prospectus",
+   "section": "Basis for Offer Price, items 6 and 7. Form of disclosure only; no figure taken",
+   "url": "https://www.sebi.gov.in/filings/public-issues/jan-2026/bharat-coking-coal-limited-prospectus_99054.html",
+   "published": "2026-01-13",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ps",
+   "publisher": "Review of Financial Studies 17(3), abstract on IDEAS/RePEc",
+   "document": "Purnanandam and Swaminathan, Are IPOs Really Underpriced?, pp. 811-848 (ABSTRACT ONLY)",
+   "section": "Abstract",
+   "url": "https://ideas.repec.org/a/oup/rfinst/v17y2004i3p811-848.html",
+   "published": "2004",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "psv",
+   "publisher": "Financial Management 43(4), abstract on IDEAS/RePEc",
+   "document": "Paleari, Signori and Vismara, How Do Underwriters Select Peers When Valuing IPOs?, pp. 731-755 (ABSTRACT ONLY)",
+   "section": "Abstract",
+   "url": "https://ideas.repec.org/a/bla/finmgt/v43y2014i4p731-755.html",
+   "published": "2014",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "vsp",
+   "publisher": "Journal of Corporate Finance 34, abstract on EconPapers",
+   "document": "Vismara, Signori and Paleari, Changes in underwriters' selection of comparable firms pre- and post-IPO, pp. 235-250 (ABSTRACT ONLY)",
+   "section": "Abstract",
+   "url": "https://econpapers.repec.org/article/eeecorfin/v_3a34_3ay_3a2015_3ai_3ac_3ap_3a235-250.htm",
+   "published": "2015",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "gs",
+   "publisher": "Vision 21(4), abstract on IDEAS/RePEc",
+   "document": "Gupta and Suri, Valuation and Pricing of Indian IPOs, pp. 375-384 (ABSTRACT ONLY)",
+   "section": "Abstract",
+   "url": "https://ideas.repec.org/a/sae/vision/v21y2017i4p375-384.html",
+   "published": "2017",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "cpv",
+   "publisher": "University of Bergamo",
+   "document": "Cogliati, Paleari and Vismara, IPO pricing: growth rates implied in offer prices, working paper 02/2010 (FULL TEXT)",
+   "section": "Sections 1, 3-5 and conclusion",
+   "url": "https://aisberg.unibg.it/bitstream/10446/600/1/WPIngGe02(2010).pdf",
+   "published": "2010",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "roos07",
+   "publisher": "Contemporary Accounting Research 24(4), on Erasmus University repository",
+   "document": "Roosenboom, How Do Underwriters Value Initial Public Offerings? An Empirical Analysis of the French IPO Market (FULL TEXT)",
+   "section": "pp. 1217-1243",
+   "url": "https://repub.eur.nl/pub/68790/Roosenboom-2007-Contemporary_Accounting_Research.pdf",
+   "published": "2007",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "roos12",
+   "publisher": "Erasmus University repository",
+   "document": "Roosenboom, Valuing and pricing IPOs, accepted manuscript for the Journal of Banking and Finance (FULL TEXT)",
+   "section": "Sections 1 to 4.1",
+   "url": "https://repub.eur.nl/pub/31355/Valuingand%20Pricing_2012.pdf",
+   "published": "2012-01-17",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "lie",
+   "publisher": "Financial Analysts Journal, on University of Iowa site",
+   "document": "Lie and Lie, Multiples Used to Estimate Corporate Value, March/April 2002 (FULL TEXT)",
+   "section": "pp. 1-2",
+   "url": "https://www.biz.uiowa.edu/faculty/elie/ValByMult.pdf",
+   "published": "2002-03",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "us505",
+   "publisher": "US Government Publishing Office",
+   "document": "17 CFR 229.505 (Regulation S-K Item 505), Determination of offering price, 2025 edition",
+   "section": "Para (a)",
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol3/xml/CFR-2025-title17-vol3-sec229-505.xml",
+   "published": "2025-04-01",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "us506",
+   "publisher": "US Government Publishing Office",
+   "document": "17 CFR 229.506 (Regulation S-K Item 506), Dilution, 2025 edition",
+   "section": "Whole section",
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol3/xml/CFR-2025-title17-vol3-sec229-506.xml",
+   "published": "2025-04-01",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "us10",
+   "publisher": "US Government Publishing Office",
+   "document": "17 CFR 229.10 (Regulation S-K Item 10), General, 2025 edition",
+   "section": "Para (b)",
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol3/xml/CFR-2025-title17-vol3-sec229-10.xml",
+   "published": "2025-04-01",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "fca",
+   "publisher": "Financial Conduct Authority (UK)",
+   "document": "Policy Statement PS25/9, with the Prospectus Rules: Admission to Trading on a Regulated Market sourcebook (PRM)",
+   "section": "PRM 2.4.1R",
+   "url": "https://www.fca.org.uk/publication/policy/ps25-9.pdf",
+   "published": "2025-07-15",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "bd26",
+   "publisher": "SEBI",
+   "document": "Key decisions of the SEBI Board meeting of 22 December 2026, press release PR 85/2026",
+   "section": "Paras 1.2.1.1 to 1.2.1.3 (market value and choice of platform)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798102768606.pdf",
+   "published": "2026-12-22",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "own",
+   "publisher": "FinLit",
+   "document": "This document's own worked-example assumptions and arithmetic (chosen or worked out by FinLit; not taken from any outside source)",
+   "section": "Metrics section, Examples 1 to 7",
+   "url": "https://finlitventures.com/learn/knowledge/ipo-and-capital-raising/ipo-valuation",
+   "published": "2026-12-26",
+   "read": "2026-12-26"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "text": "SEBI says it plays no part in fixing the price of an issue. The company sets it with its merchant banker, on market demand.",
+   "value": null,
+   "unit": "",
+   "source": "faq",
+   "locator": "Q 4.1, pdf p. 10",
+   "as_of": "2025-05-15"
+  },
+  {
+   "id": "f2",
+   "text": "India moved to free pricing of issues in 1992.",
+   "value": 1992,
+   "unit": "year",
+   "source": "faq",
+   "locator": "Q 4.1, pdf p. 10",
+   "as_of": "2025-05-15"
+  },
+  {
+   "id": "f3",
+   "text": "The memorandum for SEBI's Board says SEBI follows a disclosure-based regime and cannot dictate IPO pricing.",
+   "value": null,
+   "unit": "",
+   "source": "bm22",
+   "locator": "Para 2.8, pdf p. 3",
+   "as_of": "2022-09-30"
+  },
+  {
+   "id": "f4",
+   "text": "It lists what usually drives the price: financial ratios, trends in key performance indicators, values at earlier fund raisings, and market conditions.",
+   "value": null,
+   "unit": "",
+   "source": "bm22",
+   "locator": "Para 2.5(c), pdf p. 2",
+   "as_of": "2022-09-30"
+  },
+  {
+   "id": "f5",
+   "text": "The offer document has a section on the basis for the price. It works on consolidated numbers, adjusted for any later bonus or split.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule VI, Part A, para (9)(K)(1), pdf p. 281",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f6",
+   "text": "It gives earnings per share for three years, before the issue.",
+   "value": 3,
+   "unit": "years",
+   "source": "icdr",
+   "locator": "Schedule VI, Part A, para (9)(K)(1)(a), pdf p. 281",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f7",
+   "text": "It gives the price to earnings ratio, also before the issue.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule VI, Part A, para (9)(K)(1)(b), pdf p. 281",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f8",
+   "text": "It gives average return on net worth over three years.",
+   "value": 3,
+   "unit": "years",
+   "source": "icdr",
+   "locator": "Schedule VI, Part A, para (9)(K)(1)(c), pdf p. 281",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f9",
+   "text": "It gives net asset value per share from the last balance sheet and after the issue, the second compared with the issue price.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule VI, Part A, para (9)(K)(1)(d) and (e), pdf p. 281",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f10",
+   "text": "The model table works out P/E on the latest full year's earnings per share.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule VI, Part A, para (9)(K)(1)(f), format item (2)(a), pdf p. 282",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f11",
+   "text": "The model table asks for the source of the industry P/E range.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule VI, Part A, para (9)(K)(1)(f), format item (2)(b), pdf p. 282",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f12",
+   "text": "The formula behind each ratio must be shown.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule VI, Part A, para (9)(K)(1)(f), note, pdf p. 283",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f13",
+   "text": "The weights used for the three-year averages are the lead manager's choice, made with care. The rule sets no weights.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule VI, Part A, para (9)(K)(1)(f), note, pdf p. 283",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f14",
+   "text": "Peers here means companies of similar size in the same industry.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule VI, Part A, para (9)(K)(1)(g), pdf p. 283",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f15",
+   "text": "Peer numbers must come from the peers' own regulatory filings.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule VI, Part A, para (9)(K)(1)(g), pdf p. 283",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f16",
+   "text": "Consolidated ratios are compared with consolidated ratios.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule VI, Part A, para (9)(K)(1)(g), pdf p. 283",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f17",
+   "text": "The ratios assume that convertible securities convert and outstanding options are used.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule VI, Part A, para (9)(K)(1)(k), pdf p. 284",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f18",
+   "text": "For key performance indicators, peers may be Indian or global listed companies, where available.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule VI, Part A, para (9)(K)(3)(h)(v), pdf p. 285",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f19",
+   "text": "That peer set must match on size, industry and business model. If no close match exists, notes explain the differences.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule VI, Part A, para (9)(K)(3)(h)(v), pdf p. 285",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f20",
+   "text": "All indicators shown to investors in the three years before filing are disclosed.",
+   "value": 3,
+   "unit": "years",
+   "source": "icdr",
+   "locator": "Schedule VI, Part A, para (9)(K)(3)(h)(i), pdf p. 285",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f21",
+   "text": "The company explains the price against what earlier buyers paid, together with its ratios and indicators for three years.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule VI, Part A, para (9)(K)(4)(d), pdf p. 287",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f22",
+   "text": "The strategy part of the offer document may not forecast financial performance.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule VI, Part A, Business Strategy, pdf p. 288",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f23",
+   "text": "The price band advertisement prints the P/E at the bottom and the top of the band.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule X, Part A, pdf p. 412",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f24",
+   "text": "Its risk section lists ratios such as price to revenue, P/E, EV/EBITDA, earnings per share, net asset value per share, return on equity and return on capital employed, for the company and its peers, for the latest full year.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule X, Part A, Risks to Investors, item 2, pdf p. 413",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f25",
+   "text": "The advertisement tells investors to rely only on the red herring prospectus and the terms of the offer.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule X, Part A, pdf p. 413",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f26",
+   "text": "The price section is updated once the band is known, and a QR code leads to it.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule X, Part A, Basis for Offer Price, pdf p. 415",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f27",
+   "text": "In a book-built issue, the section says the price was set through book-building.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule VI, Part A, para (9)(K)(1)(i), pdf p. 283",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f30",
+   "text": "The industry standard says key performance indicators are measures of past performance that help investors judge value.",
+   "value": null,
+   "unit": "",
+   "source": "kpistd",
+   "locator": "Part A, para 1, pdf p. 3",
+   "as_of": "2025-02-28"
+  },
+  {
+   "id": "f32",
+   "text": "The company will strive to compare its indicators with at least three peers, where feasible.",
+   "value": 3,
+   "unit": "peers",
+   "source": "kpistd",
+   "locator": "Para 4(4)(b), pdf p. 6",
+   "as_of": "2025-02-28"
+  },
+  {
+   "id": "f33",
+   "text": "Indian listed peers come first.",
+   "value": null,
+   "unit": "",
+   "source": "kpistd",
+   "locator": "Para 4(4)(b)(i), pdf p. 6",
+   "as_of": "2025-02-28"
+  },
+  {
+   "id": "f34",
+   "text": "If there are none, listed global peers may be used, in rupees, with the conversion shown.",
+   "value": null,
+   "unit": "",
+   "source": "kpistd",
+   "locator": "Para 4(4)(b)(ii), pdf p. 6",
+   "as_of": "2025-02-28"
+  },
+  {
+   "id": "f35",
+   "text": "If only one or two peers exist, the document says so.",
+   "value": null,
+   "unit": "",
+   "source": "kpistd",
+   "locator": "Para 4(4)(c), pdf p. 6",
+   "as_of": "2025-02-28"
+  },
+  {
+   "id": "f36",
+   "text": "If no suitable peer exists, the company explains what is different about its business.",
+   "value": null,
+   "unit": "",
+   "source": "kpistd",
+   "locator": "Para 4(4)(d), pdf p. 6",
+   "as_of": "2025-02-28"
+  },
+  {
+   "id": "f37",
+   "text": "It must also say plainly that no peer is available.",
+   "value": null,
+   "unit": "",
+   "source": "kpistd",
+   "locator": "Para 4(4)(d), pdf p. 6",
+   "as_of": "2025-02-28"
+  },
+  {
+   "id": "f38",
+   "text": "Projections are kept out of the indicators.",
+   "value": null,
+   "unit": "",
+   "source": "kpistd",
+   "locator": "Para 4(5)(a)(i), pdf p. 6",
+   "as_of": "2025-02-28"
+  },
+  {
+   "id": "f40",
+   "text": "The outside certifier checks the arithmetic.",
+   "value": null,
+   "unit": "",
+   "source": "kpistd",
+   "locator": "Para 5(2), pdf p. 8",
+   "as_of": "2025-02-28"
+  },
+  {
+   "id": "f41",
+   "text": "Whether an indicator is relevant and enough stays management's responsibility.",
+   "value": null,
+   "unit": "",
+   "source": "kpistd",
+   "locator": "Para 5(2), pdf p. 8",
+   "as_of": "2025-02-28"
+  },
+  {
+   "id": "f42",
+   "text": "SEBI's 2022 paper said the usual ratios describe companies that make a profit.",
+   "value": null,
+   "unit": "",
+   "source": "cp22",
+   "locator": "Section 2, pdf p. 2",
+   "as_of": "2022-02-18"
+  },
+  {
+   "id": "f43",
+   "text": "It said those ratios may not help investors decide on a loss-making company.",
+   "value": null,
+   "unit": "",
+   "source": "cp22",
+   "locator": "Section 2, pdf p. 2",
+   "as_of": "2022-02-18"
+  },
+  {
+   "id": "f45",
+   "text": "The paper said that IPOs globally follow a disclosure-based regime and prohibit projections for marketing the issue.",
+   "value": null,
+   "unit": "",
+   "source": "cp22",
+   "locator": "Section 3, pdf p. 2",
+   "as_of": "2022-02-18"
+  },
+  {
+   "id": "f46",
+   "text": "The memorandum said the usual ratios become redundant when a company has yet to make a profit.",
+   "value": null,
+   "unit": "",
+   "source": "bm22",
+   "locator": "Para 2.7, pdf p. 3",
+   "as_of": "2022-09-30"
+  },
+  {
+   "id": "f47",
+   "text": "It called projections subjective and speculative.",
+   "value": null,
+   "unit": "",
+   "source": "bm22",
+   "locator": "Para 2.6, pdf p. 3",
+   "as_of": "2022-09-30"
+  },
+  {
+   "id": "f48",
+   "text": "So the reasons for a price cannot rest on projections.",
+   "value": null,
+   "unit": "",
+   "source": "bm22",
+   "locator": "Para 2.6, pdf p. 3",
+   "as_of": "2022-09-30"
+  },
+  {
+   "id": "f49",
+   "text": "Before this rule, companies chose which indicators to show.",
+   "value": null,
+   "unit": "",
+   "source": "bm22",
+   "locator": "Para 2.1, pdf p. 1",
+   "as_of": "2022-09-30"
+  },
+  {
+   "id": "f50",
+   "text": "SEBI received comments from 32 entities.",
+   "value": 32,
+   "unit": "entities",
+   "source": "bm22",
+   "locator": "Para 2.12, pdf p. 4",
+   "as_of": "2022-09-30"
+  },
+  {
+   "id": "f51",
+   "text": "On whether indicators belong in the price section, 25 commentators spoke: 20 for, and 5 who saw no need because they were already disclosed elsewhere.",
+   "value": 25,
+   "unit": "commentators",
+   "source": "bm22",
+   "locator": "Para 3.3(1), pdf p. 7",
+   "as_of": "2022-09-30"
+  },
+  {
+   "id": "f52",
+   "text": "On global peers, 16 of 24 agreed they should be adopted and shown, but asked that comparison not be compulsory.",
+   "value": 16,
+   "unit": "of 24 commentators",
+   "source": "bm22",
+   "locator": "Para 3.3, pdf p. 14",
+   "as_of": "2022-09-30"
+  },
+  {
+   "id": "f53",
+   "text": "SEBI's Board approved the change on 30 September 2022.",
+   "value": null,
+   "unit": "",
+   "source": "pr29",
+   "locator": "Item II, para 1, pdf p. 1",
+   "as_of": "2022-09-30"
+  },
+  {
+   "id": "f54",
+   "text": "The guidelines, as updated to 19 September 2005, said the lead merchant banker shall not proceed with the issue if the accounting ratios do not justify the issue price.",
+   "value": null,
+   "unit": "",
+   "source": "dip05",
+   "locator": "Clause 6.8.4.11(b), pdf p. 48",
+   "as_of": "2005-09-19"
+  },
+  {
+   "id": "f55",
+   "text": "They also barred the use of projected earnings to justify the price.",
+   "value": null,
+   "unit": "",
+   "source": "dip05",
+   "locator": "Clause 6.8.4.11, pdf p. 48",
+   "as_of": "2005-09-19"
+  },
+  {
+   "id": "f56",
+   "text": "The 2009 regulations, as amended to 15 February 2017, put that duty on the company.",
+   "value": null,
+   "unit": "",
+   "source": "icdr09",
+   "locator": "Schedule VIII, Part A, Basis for Issue Price, item (2), pdf p. 114",
+   "as_of": "2017-02-15"
+  },
+  {
+   "id": "f58",
+   "text": "The 2018 regulations as first notified carry the ratio and peer disclosures. A full-text search found no sentence telling the company or lead manager not to proceed if the ratios do not justify the price, there or in the text amended to 21 March 2026.",
+   "value": null,
+   "unit": "",
+   "source": "icdr18",
+   "locator": "Schedule VI, Part A, para (9)(K); full text searched",
+   "as_of": "2018-09-11"
+  },
+  {
+   "id": "f59",
+   "text": "P/E is the market price per share divided by earnings per share.",
+   "value": null,
+   "unit": "",
+   "source": "dam",
+   "locator": "Slide 9, pdf p. 9",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f60",
+   "text": "Every multiple has the price of the asset on top and what is received in return below.",
+   "value": null,
+   "unit": "",
+   "source": "dam",
+   "locator": "Slide 6, pdf p. 6",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f61",
+   "text": "The two halves belong to the same people: equity value with equity earnings, whole-firm value with whole-firm earnings.",
+   "value": null,
+   "unit": "",
+   "source": "dam",
+   "locator": "Slide 8, pdf p. 8",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f62",
+   "text": "The same multiple can be defined in different ways, so the definition must be checked.",
+   "value": null,
+   "unit": "",
+   "source": "dam",
+   "locator": "Slide 7, pdf p. 7",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f63",
+   "text": "Accounting rules used to measure earnings should be applied the same way across the peers.",
+   "value": null,
+   "unit": "",
+   "source": "dam",
+   "locator": "Slide 8, pdf p. 8",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f64",
+   "text": "Enterprise value is the market value of shares plus the market value of debt, less cash.",
+   "value": null,
+   "unit": "",
+   "source": "dam",
+   "locator": "Slide 6, pdf p. 6",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f65",
+   "text": "EV/EBITDA is enterprise value divided by earnings before interest, tax, depreciation and amortisation.",
+   "value": null,
+   "unit": "",
+   "source": "dam",
+   "locator": "Slide 47, pdf p. 47",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f66",
+   "text": "More companies have positive EBITDA than positive profit, so fewer drop out of a peer table.",
+   "value": null,
+   "unit": "",
+   "source": "dam",
+   "locator": "Slide 47, pdf p. 47",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f67",
+   "text": "EV/EBITDA gives a smaller number than P/E. The two are not on one scale.",
+   "value": null,
+   "unit": "",
+   "source": "dam",
+   "locator": "Slide 47, pdf p. 47",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f68",
+   "text": "For the whole business, the notes write value as free cash flow to the firm next year divided by (cost of capital less growth).",
+   "value": null,
+   "unit": "",
+   "source": "dam",
+   "locator": "Slide 48, pdf p. 48",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f70",
+   "text": "For a stable company, price to book depends on the gap between return on equity and the return investors require.",
+   "value": null,
+   "unit": "",
+   "source": "dam",
+   "locator": "Slide 45, pdf p. 45",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f71",
+   "text": "Price to sales is market capitalisation divided by sales.",
+   "value": null,
+   "unit": "",
+   "source": "dam",
+   "locator": "Slide 51, pdf p. 51",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f72",
+   "text": "Price to sales can mislead when a company has large debt or cash.",
+   "value": null,
+   "unit": "",
+   "source": "dam",
+   "locator": "Slide 51, pdf p. 51",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f73",
+   "text": "It works for loss-making companies because revenue cannot be negative.",
+   "value": null,
+   "unit": "",
+   "source": "dam",
+   "locator": "Slide 51, pdf p. 51",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f74",
+   "text": "It cannot be worked out for companies with no reportable revenue; the notes give financial service firms as the example.",
+   "value": null,
+   "unit": "",
+   "source": "dam",
+   "locator": "Slide 51, pdf p. 51",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f75",
+   "text": "The first question in choosing a measure is whether the company is a financial business.",
+   "value": null,
+   "unit": "",
+   "source": "dam",
+   "locator": "Slide 104, pdf p. 104",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f76",
+   "text": "Another is how far the number swings with the business cycle.",
+   "value": null,
+   "unit": "",
+   "source": "dam",
+   "locator": "Slide 104, pdf p. 104",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f77",
+   "text": "A comparable company is one with similar risk, growth and cash flow, which may not be the same industry.",
+   "value": null,
+   "unit": "",
+   "source": "dam",
+   "locator": "Slide 56, pdf p. 56",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f78",
+   "text": "No two companies are identical, so differences must be allowed for.",
+   "value": null,
+   "unit": "",
+   "source": "dam",
+   "locator": "Slide 56, pdf p. 56",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f79",
+   "text": "A peer comparison answers only \"compared with these peers\".",
+   "value": null,
+   "unit": "",
+   "source": "dam",
+   "locator": "Slide 105, pdf p. 105",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f80",
+   "text": "A peer comparison can be done correctly while the whole peer group is mispriced.",
+   "value": null,
+   "unit": "",
+   "source": "dam",
+   "locator": "Slide 105, pdf p. 105",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f81",
+   "text": "Valuing by comparison reflects market perceptions and moods more than discounted cash flow does; the notes call this an advantage when the aim is to obtain that price today, as in an IPO.",
+   "value": null,
+   "unit": "",
+   "source": "dam",
+   "locator": "Slide 5, pdf p. 5",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f83",
+   "text": "Money taken out by selling owners is left out of the company's value.",
+   "value": null,
+   "unit": "",
+   "source": "dam",
+   "locator": "Slide 162, pdf p. 162",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f84",
+   "text": "Money kept as cash is added to the discounted cash flow value.",
+   "value": null,
+   "unit": "",
+   "source": "dam",
+   "locator": "Slide 162, pdf p. 162",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f86",
+   "text": "ICAI exposure draft of November 2026: no single method is appropriate for every valuation.",
+   "value": null,
+   "unit": "",
+   "source": "vs103",
+   "locator": "(draft standard, not in force) Para 2, pdf p. 4",
+   "as_of": "2026-11-02"
+  },
+  {
+   "id": "f87",
+   "text": "ICAI exposure draft of November 2026: diverging values are not merely averaged without investigating the cause.",
+   "value": null,
+   "unit": "",
+   "source": "vs103",
+   "locator": "(draft standard, not in force) Para 14, pdf p. 6",
+   "as_of": "2026-11-02"
+  },
+  {
+   "id": "f89",
+   "text": "ICAI exposure draft of November 2026: average or median multiples are not applied mechanically without analysing comparability.",
+   "value": null,
+   "unit": "",
+   "source": "vs103",
+   "locator": "(draft standard, not in force) Para 49, pdf p. 11",
+   "as_of": "2026-11-02"
+  },
+  {
+   "id": "f96",
+   "text": "ICAI exposure draft of November 2026: for a cyclical business, the forecast should ordinarily cover one full cycle.",
+   "value": null,
+   "unit": "",
+   "source": "vs103",
+   "locator": "(draft standard, not in force) Para 89(a), pdf p. 16",
+   "as_of": "2026-11-02"
+  },
+  {
+   "id": "f100",
+   "text": "ICAI exposure draft of November 2026: outliers are investigated, not automatically discarded.",
+   "value": null,
+   "unit": "",
+   "source": "vs301",
+   "locator": "(draft standard, not in force) Para 43, pdf p. 10",
+   "as_of": "2026-11-02"
+  },
+  {
+   "id": "f101",
+   "text": "ICAI exposure draft of November 2026: the valuer assesses whether projected growth is supported by matching reinvestment.",
+   "value": null,
+   "unit": "",
+   "source": "vs301",
+   "locator": "(draft standard, not in force) Para 61, pdf p. 13",
+   "as_of": "2026-11-02"
+  },
+  {
+   "id": "f102",
+   "text": "For a life insurer, embedded value measures shareholders' interest in the business.",
+   "value": null,
+   "unit": "",
+   "source": "aps10",
+   "locator": "Para 1.1, pdf p. 2",
+   "as_of": "2012-12-08"
+  },
+  {
+   "id": "f103",
+   "text": "It leaves out the value of future new business.",
+   "value": null,
+   "unit": "",
+   "source": "aps10",
+   "locator": "Para 5.8, pdf p. 6",
+   "as_of": "2012-12-08"
+  },
+  {
+   "id": "f105",
+   "text": "One prospectus of a loss-making company says its P/E cannot be worked out.",
+   "value": null,
+   "unit": "",
+   "source": "pw",
+   "locator": "Basis for Offer Price, item B (printed p. 188), pdf p. 193",
+   "as_of": "2025-11-13"
+  },
+  {
+   "id": "f106",
+   "text": "It says no listed company in India or abroad is comparable in business and scale.",
+   "value": null,
+   "unit": "",
+   "source": "pw",
+   "locator": "Basis for Offer Price, item C (printed p. 188), pdf p. 193",
+   "as_of": "2025-11-13"
+  },
+  {
+   "id": "f107",
+   "text": "It warns that this may make it harder to judge the company.",
+   "value": null,
+   "unit": "",
+   "source": "pw",
+   "locator": "Basis for Offer Price, before item G, pdf p. 194",
+   "as_of": "2025-11-13"
+  },
+  {
+   "id": "f108",
+   "text": "A small-company prospectus with no listed peer tells investors to do their own examination.",
+   "value": null,
+   "unit": "",
+   "source": "pram",
+   "locator": "Risk factor 27, pdf p. 33",
+   "as_of": "2023-08-28"
+  },
+  {
+   "id": "f109",
+   "text": "Its price section says an industry P/E is not possible.",
+   "value": null,
+   "unit": "",
+   "source": "pram",
+   "locator": "Basis for Issue Price, item 4 (printed p. 77), pdf p. 79",
+   "as_of": "2023-08-28"
+  },
+  {
+   "id": "f110",
+   "text": "Another prospectus found no Indian listed peer of similar size and business, so it used two companies listed abroad.",
+   "value": null,
+   "unit": "",
+   "source": "bccl",
+   "locator": "Basis for Offer Price, item 6 (printed p. 125), pdf p. 129",
+   "as_of": "2026-01-14"
+  },
+  {
+   "id": "f111",
+   "text": "Its notes say the foreign peers' numbers were converted into rupees.",
+   "value": null,
+   "unit": "",
+   "source": "bccl",
+   "locator": "Basis for Offer Price, item 6 (printed p. 125), pdf p. 129",
+   "as_of": "2026-01-14"
+  },
+  {
+   "id": "f112",
+   "text": "A 2004 study of more than 2,000 IPOs from 1980 to 1997 found the median issue priced above values based on industry peer multiples. Abstract only; that the issues are United States ones is taken from a later paper that describes the study.",
+   "value": null,
+   "unit": "",
+   "source": "ps",
+   "locator": "Abstract",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f113",
+   "text": "The gap ran from 14% to 50%, depending on how peers were matched.",
+   "value": "14 to 50",
+   "unit": "%",
+   "source": "ps",
+   "locator": "Abstract",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f114",
+   "text": "A later study found that peers printed in prospectuses had multiples 13% to 38% higher than peers picked by matching rules or by analysts. Abstract only; the abstract does not name the market or period.",
+   "value": "13 to 38",
+   "unit": "%",
+   "source": "psv",
+   "locator": "Abstract",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f115",
+   "text": "It says underwriters left out peers that would make the issue look highly priced.",
+   "value": null,
+   "unit": "",
+   "source": "psv",
+   "locator": "Abstract",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f116",
+   "text": "When the same bank later wrote research on the company, on average three of seven peers had changed. Abstract only.",
+   "value": 3,
+   "unit": "of 7 peers",
+   "source": "vsp",
+   "locator": "Abstract",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f117",
+   "text": "The peer bias was lower for banks that returned to the IPO market often.",
+   "value": null,
+   "unit": "",
+   "source": "vsp",
+   "locator": "Abstract",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f118",
+   "text": "An Indian study of 292 IPOs from 2004 to 2013 found that peer and industry P/Es do explain IPO P/Es. Abstract only.",
+   "value": 292,
+   "unit": "IPOs",
+   "source": "gs",
+   "locator": "Abstract",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f119",
+   "text": "It found Indian issues on both sides of their peers, which differs from the one-sided United States result.",
+   "value": null,
+   "unit": "",
+   "source": "gs",
+   "locator": "Abstract",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f120",
+   "text": "It also found that a first-day rise does not show that the price was low against peers.",
+   "value": null,
+   "unit": "",
+   "source": "gs",
+   "locator": "Abstract",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f121",
+   "text": "A European working paper worked backwards from the prices of 184 IPOs (France, Germany and Italy, 1995 to 2001) to the cash flow growth they assumed: 33.8% a year on average for five years, 21.5% at the median.",
+   "value": 33.8,
+   "unit": "% a year",
+   "source": "cpv",
+   "locator": "Section 5, pdf p. 16",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f122",
+   "text": "Actual cash flow growth over five years had a median of 1.8% a year.",
+   "value": 1.8,
+   "unit": "% a year",
+   "source": "cpv",
+   "locator": "Section 5, pdf p. 16",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f123",
+   "text": "Full valuation inputs were available for 68 of the 184 issues. The authors estimated them for the other 116.",
+   "value": 68,
+   "unit": "of 184 IPOs",
+   "source": "cpv",
+   "locator": "Section 4, pdf p. 14",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f124",
+   "text": "In 228 French IPOs from 1990 to 1999, underwriters valued the company first and then cut the price: 18.2% on average.",
+   "value": 18.2,
+   "unit": "%",
+   "source": "roos07",
+   "locator": "p. 1219, pdf p. 3",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f125",
+   "text": "Peer multiples carried an average weight of 50.3% where they were used.",
+   "value": 50.3,
+   "unit": "%",
+   "source": "roos07",
+   "locator": "p. 1231, pdf p. 15",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f126",
+   "text": "Discounted cash flow carried 36.8% where it was used.",
+   "value": 36.8,
+   "unit": "%",
+   "source": "roos07",
+   "locator": "p. 1231, pdf p. 15",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f127",
+   "text": "The same French data showed the underwriters' value estimates ran 8% above later market value on average, before their price discount.",
+   "value": 8,
+   "unit": "%",
+   "source": "roos12",
+   "locator": "Section 4.1.1, pdf p. 15",
+   "as_of": "2012-01-17"
+  },
+  {
+   "id": "f128",
+   "text": "No method was clearly more accurate than another when compared on the same companies.",
+   "value": null,
+   "unit": "",
+   "source": "roos12",
+   "locator": "Section 4.1.2, pdf p. 16",
+   "as_of": "2012-01-17"
+  },
+  {
+   "id": "f129",
+   "text": "A study of 8,621 listed United States companies (fiscal 1998 data, not IPOs) found forecast earnings gave better estimates than past earnings.",
+   "value": 8621,
+   "unit": "companies",
+   "source": "lie",
+   "locator": "Abstract, p. 1, pdf p. 1",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f130",
+   "text": "It found that accuracy varies widely with size, profitability and intangible value.",
+   "value": null,
+   "unit": "",
+   "source": "lie",
+   "locator": "Abstract, p. 1, pdf p. 1",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f131",
+   "text": "It describes discounted cash flow as sensitive to many assumptions.",
+   "value": null,
+   "unit": "",
+   "source": "lie",
+   "locator": "p. 1, pdf p. 1",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f132",
+   "text": "In January 2001 a tribunal said the amount raised and the price are left to the company, as a management decision.",
+   "value": null,
+   "unit": "",
+   "source": "eider",
+   "locator": "Order, reasons",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f133",
+   "text": "It also said the company cannot choose to hold back the basis for the price.",
+   "value": null,
+   "unit": "",
+   "source": "eider",
+   "locator": "Order, reasons",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f134",
+   "text": "It recorded that SEBI had asked for reasons and had not questioned the price itself.",
+   "value": null,
+   "unit": "",
+   "source": "eider",
+   "locator": "Order, reasons",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f135",
+   "text": "Under 17 CFR 229.505, a company with no established public market for its shares describes the factors considered in setting the offer price.",
+   "value": null,
+   "unit": "",
+   "source": "us505",
+   "locator": "Para (a)",
+   "as_of": "2025-04-01"
+  },
+  {
+   "id": "f136",
+   "text": "Under 17 CFR 229.506, in stated cases, a company gives net tangible book value per share before and after the offer.",
+   "value": null,
+   "unit": "",
+   "source": "us506",
+   "locator": "Para (a)",
+   "as_of": "2025-04-01"
+  },
+  {
+   "id": "f137",
+   "text": "17 CFR 229.506 also asks for the immediate dilution that buyers absorb.",
+   "value": null,
+   "unit": "",
+   "source": "us506",
+   "locator": "Para (c)",
+   "as_of": "2025-04-01"
+  },
+  {
+   "id": "f138",
+   "text": "17 CFR 229.10(b) encourages management's projections in filings if they have a reasonable basis and a suitable format.",
+   "value": null,
+   "unit": "",
+   "source": "us10",
+   "locator": "Para (b)",
+   "as_of": "2025-04-01"
+  },
+  {
+   "id": "f139",
+   "text": "A measure outside accounting standards must be shown with the nearest standard measure, at equal or greater prominence.",
+   "value": null,
+   "unit": "",
+   "source": "us10",
+   "locator": "Para (e)(1)(i)(A)",
+   "as_of": "2025-04-01"
+  },
+  {
+   "id": "f140",
+   "text": "In the United Kingdom, a prospectus that cannot state the final price either lets investors withdraw for at least two working days after it is filed, or gives a maximum price or the valuation methods and criteria.",
+   "value": null,
+   "unit": "",
+   "source": "fca",
+   "locator": "PRM 2.4.1R(1), pdf pp. 169-170",
+   "as_of": "2025-07-15"
+  },
+  {
+   "id": "g1",
+   "text": "The offer document discloses what the merchant banker and company took into account, including earnings per share, P/E, return on net worth and a comparison with peers.",
+   "value": null,
+   "unit": "",
+   "source": "faq",
+   "locator": "Q 4.1, pdf p. 10",
+   "as_of": "2025-05-15"
+  },
+  {
+   "id": "g2",
+   "text": "The advertisement states the P/E on diluted earnings per share for a fiscal year, at the floor and at the cap.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule X, Part A, pdf p. 412",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "g3",
+   "text": "In a fixed-price issue the section states that the price was determined, and justified on the information given, by the issuer in consultation with the lead managers.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule VI, Part A, para (9)(K)(1)(j), pdf p. 283",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "g4",
+   "text": "The industry standard says that some measures adjust accounting figures by including or excluding specific items to give a clearer picture.",
+   "value": null,
+   "unit": "",
+   "source": "kpistd",
+   "locator": "Part A, para 2(2), pdf p. 3",
+   "as_of": "2025-02-28"
+  },
+  {
+   "id": "g5",
+   "text": "The standard was prepared in consultation with SEBI by a forum of ASSOCHAM, CII and FICCI, and companies and merchant bankers are to follow it.",
+   "value": null,
+   "unit": "",
+   "source": "mc",
+   "locator": "Chapter 13, paras 1 and 2, pdf p. 40",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "g6",
+   "text": "On the innovators growth platform, the basis of issue price includes disclosures, except projections, and contains the basis of valuation.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Reg 285(3), pdf p. 211",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "g7",
+   "text": "In an Indian Depository Receipt prospectus, projected earnings shall not be used to justify the issue price.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule VIII, pdf p. 385",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "g8",
+   "text": "The sub-group's terms cover Chapters II, IIA, IV, V and VI of the ICDR Regulations, including disclosure in offer documents and the determination and disclosure of the price or price band.",
+   "value": null,
+   "unit": "",
+   "source": "pr73",
+   "locator": "pdf pp. 1-2",
+   "as_of": "2026-11-16"
+  },
+  {
+   "id": "g9",
+   "text": "The master circular tells issuers to use its own abridged prospectus format instead of the one in the regulations; the regulations replaced theirs on 21 March 2026, after the circular.",
+   "value": null,
+   "unit": "",
+   "source": "mc",
+   "locator": "Chapter 3, para 1.3.1, pdf p. 10",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "g10",
+   "text": "In the older guidelines and regulations, the same section also asked for earnings per share, P/E, return on net worth, net asset value and a peer comparison.",
+   "value": null,
+   "unit": "",
+   "source": "icdr09",
+   "locator": "Schedule VIII, Part A, Basis for Issue Price, pdf pp. 113-114",
+   "as_of": "2017-02-15"
+  },
+  {
+   "id": "g11",
+   "text": "DCF means estimating the cash flows of a company and discounting them at a rate that matches their risk.",
+   "value": null,
+   "unit": "",
+   "source": "lie",
+   "locator": "p. 1, pdf p. 1",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "g12",
+   "text": "ICAI published exposure drafts of its Valuation Standards, 2026 on 2 November 2026, with comments to 22 November 2026, building on the 2018 set.",
+   "value": null,
+   "unit": "",
+   "source": "icaied",
+   "locator": "Announcement",
+   "as_of": "2026-11-02"
+  },
+  {
+   "id": "g13",
+   "text": "SEBI told the lead manager on 24 May 2000 that the draft was deficient on several counts, and closed the file on 1 August 2000.",
+   "value": null,
+   "unit": "",
+   "source": "eider",
+   "locator": "Order, facts",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "g14",
+   "text": "SEBI said that its objection was to inadequate disclosure, including on pricing, and that the company was free to file a fresh document.",
+   "value": null,
+   "unit": "",
+   "source": "eider",
+   "locator": "Order, submissions and conclusion",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "g15",
+   "text": "The tribunal dismissed the appeal.",
+   "value": null,
+   "unit": "",
+   "source": "eider",
+   "locator": "Order, last paragraph",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "g16",
+   "text": "SEBI's paper noted more filings by companies without a record of operating profit, mostly new-age technology companies.",
+   "value": null,
+   "unit": "",
+   "source": "cp22",
+   "locator": "Section 3, pdf p. 2",
+   "as_of": "2022-02-18"
+  },
+  {
+   "id": "g17",
+   "text": "Under the 22 December 2026 decision, market value after the issue decides access to the SME platform and the main board, assessed on the cap price in a book-built issue.",
+   "value": null,
+   "unit": "",
+   "source": "bd26",
+   "locator": "Paras 1.2.1.1-1.2.1.3, pp. 1-2",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "g18",
+   "text": "The Indian study used the industry and peer benchmarks printed in the prospectus.",
+   "value": null,
+   "unit": "",
+   "source": "gs",
+   "locator": "Abstract",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "g19",
+   "text": "Reports by underwriters were read for 228 IPOs on the Paris exchange in 1990 to 1999.",
+   "value": 228,
+   "unit": "IPOs",
+   "source": "roos12",
+   "locator": "Section 1, pdf p. 3",
+   "as_of": "2012-01-17"
+  },
+  {
+   "id": "g20",
+   "text": "FinLit's own illustration: seven examples with made-up companies or a made-up cash flow, and assumed discount rates of 10%, 12% and 14%, long-run growth of 2%, 4% and 6%, early growth of 5%, 10% and 15%, interest at 10% and tax at 25%. Made-up lenders at 1.5, 2 and 3 times book with returns of 10%, 14% and 18%.",
+   "value": null,
+   "unit": "",
+   "source": "own",
+   "locator": "Metrics section",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "g21",
+   "text": "The peers named in the 2026 prospectus are two companies listed on a New York exchange.",
+   "value": null,
+   "unit": "",
+   "source": "bccl",
+   "locator": "Basis for Offer Price, item 6, pdf p. 129",
+   "as_of": "2026-01-13"
+  },
+  {
+   "id": "g24",
+   "text": "A committee of independent directors states in the price band advertisement that the band is justified, based on the indicators set against what earlier buyers paid.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule VI, Part A, para (9)(K)(4), last paragraph, pdf p. 287",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "g25",
+   "text": "The circular that adopts the industry standard is dated 28 February 2025.",
+   "value": null,
+   "unit": "",
+   "source": "kpicirc",
+   "locator": "Title and date",
+   "as_of": "2025-02-28"
+  },
+  {
+   "id": "g26",
+   "text": "The authors treat 1999 to 2001 as an internet bubble.",
+   "value": null,
+   "unit": "",
+   "source": "cpv",
+   "locator": "Table of variables, D_BUBBLE",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "g27",
+   "text": "The Indian abstract adds that issues valued below comparable peers can have higher first-day returns.",
+   "value": null,
+   "unit": "",
+   "source": "gs",
+   "locator": "Abstract",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "g22",
+   "text": "The advertisement is published at least two working days before the issue opens.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Reg 29(4), pdf p. 38; Reg 250(4), pdf p. 189",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "g23",
+   "text": "Performance indicators printed in the price section are reported for a time after listing.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule VI, Part A, para (9)(K)(3)(i), pdf p. 285",
+   "as_of": "2026-03-21"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "c1",
+   "fn": "ratio",
+   "args": {
+    "part": 100,
+    "whole": 10
+   },
+   "key": "",
+   "result": 10.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹10"
+  },
+  {
+   "id": "c2",
+   "fn": "pe",
+   "args": {
+    "price": 230,
+    "eps": 10
+   },
+   "key": "",
+   "result": 23.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "23"
+  },
+  {
+   "id": "c3",
+   "fn": "pe",
+   "args": {
+    "price": 250,
+    "eps": 10
+   },
+   "key": "",
+   "result": 25.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "25"
+  },
+  {
+   "id": "c4",
+   "fn": "pe",
+   "args": {
+    "price": 200,
+    "eps": 10
+   },
+   "key": "",
+   "result": 20.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "20"
+  },
+  {
+   "id": "c5",
+   "fn": "pe",
+   "args": {
+    "price": 360,
+    "eps": 15
+   },
+   "key": "",
+   "result": 24.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "24"
+  },
+  {
+   "id": "c6",
+   "fn": "pe",
+   "args": {
+    "price": 800,
+    "eps": 20
+   },
+   "key": "",
+   "result": 40.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "40"
+  },
+  {
+   "id": "c7",
+   "fn": "mean",
+   "args": {
+    "values": [
+     20,
+     24,
+     40
+    ]
+   },
+   "key": "",
+   "result": 28.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "28"
+  },
+  {
+   "id": "c8",
+   "fn": "mean",
+   "args": {
+    "values": [
+     20,
+     24,
+     22
+    ]
+   },
+   "key": "",
+   "result": 22.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "22"
+  },
+  {
+   "id": "c9",
+   "fn": "mean",
+   "args": {
+    "values": [
+     40,
+     30,
+     35
+    ]
+   },
+   "key": "",
+   "result": 35.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "35"
+  },
+  {
+   "id": "c10",
+   "fn": "less",
+   "args": {
+    "amount": 35,
+    "minus": 22
+   },
+   "key": "",
+   "result": 13.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "13"
+  },
+  {
+   "id": "c11",
+   "fn": "less",
+   "args": {
+    "amount": 25,
+    "minus": 23
+   },
+   "key": "",
+   "result": 2.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "2"
+  },
+  {
+   "id": "c12",
+   "fn": "ratio",
+   "args": {
+    "part": 30,
+    "whole": 10
+   },
+   "key": "",
+   "result": 3.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹3"
+  },
+  {
+   "id": "c13",
+   "fn": "ratio",
+   "args": {
+    "part": 60,
+    "whole": 10
+   },
+   "key": "",
+   "result": 6.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹6"
+  },
+  {
+   "id": "c14",
+   "fn": "pe",
+   "args": {
+    "price": 250,
+    "eps": 6
+   },
+   "key": "",
+   "result": 41.66667,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "41.7"
+  },
+  {
+   "id": "c15",
+   "fn": "total",
+   "args": {
+    "values": [
+     3,
+     12,
+     30
+    ]
+   },
+   "key": "",
+   "result": 45.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹45"
+  },
+  {
+   "id": "c16",
+   "fn": "ratio",
+   "args": {
+    "part": 45,
+    "whole": 6
+   },
+   "key": "",
+   "result": 7.5,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹7.50"
+  },
+  {
+   "id": "c17",
+   "fn": "pe",
+   "args": {
+    "price": 250,
+    "eps": 7.5
+   },
+   "key": "",
+   "result": 33.33333,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "33.3"
+  },
+  {
+   "id": "c18",
+   "fn": "total",
+   "args": {
+    "values": [
+     10,
+     2.5
+    ]
+   },
+   "key": "",
+   "result": 12.5,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "12.5"
+  },
+  {
+   "id": "c19",
+   "fn": "ratio",
+   "args": {
+    "part": 100,
+    "whole": 12.5
+   },
+   "key": "",
+   "result": 8.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹8"
+  },
+  {
+   "id": "c20",
+   "fn": "pe",
+   "args": {
+    "price": 250,
+    "eps": 8
+   },
+   "key": "",
+   "result": 31.25,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "31.25"
+  },
+  {
+   "id": "c21",
+   "fn": "market_cap",
+   "args": {
+    "shares": 12.5,
+    "price": 250
+   },
+   "key": "",
+   "result": 3125.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹3,125 crore"
+  },
+  {
+   "id": "c22",
+   "fn": "ratio",
+   "args": {
+    "part": 3125,
+    "whole": 100
+   },
+   "key": "",
+   "result": 31.25,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "31.25"
+  },
+  {
+   "id": "c23",
+   "fn": "less",
+   "args": {
+    "amount": 100,
+    "minus": 10
+   },
+   "key": "",
+   "result": 90.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹90 crore"
+  },
+  {
+   "id": "c24",
+   "fn": "ratio",
+   "args": {
+    "part": 90,
+    "whole": 10
+   },
+   "key": "",
+   "result": 9.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹9"
+  },
+  {
+   "id": "c25",
+   "fn": "pe",
+   "args": {
+    "price": 250,
+    "eps": 9
+   },
+   "key": "",
+   "result": 27.77778,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "27.8"
+  },
+  {
+   "id": "c26",
+   "fn": "ratio",
+   "args": {
+    "part": 1000,
+    "whole": 10
+   },
+   "key": "",
+   "result": 100.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹100"
+  },
+  {
+   "id": "c27",
+   "fn": "ratio",
+   "args": {
+    "part": 200,
+    "whole": 100
+   },
+   "key": "",
+   "result": 2.0,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "2.0"
+  },
+  {
+   "id": "c28",
+   "fn": "amount_for",
+   "args": {
+    "units": 2.5,
+    "per_unit": 200
+   },
+   "key": "",
+   "result": 500.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹500 crore"
+  },
+  {
+   "id": "c29",
+   "fn": "total",
+   "args": {
+    "values": [
+     1000,
+     500
+    ]
+   },
+   "key": "",
+   "result": 1500.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,500 crore"
+  },
+  {
+   "id": "c30",
+   "fn": "ratio",
+   "args": {
+    "part": 1500,
+    "whole": 12.5
+   },
+   "key": "",
+   "result": 120.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹120"
+  },
+  {
+   "id": "c31",
+   "fn": "ratio",
+   "args": {
+    "part": 200,
+    "whole": 120
+   },
+   "key": "",
+   "result": 1.666667,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "1.67"
+  },
+  {
+   "id": "c32",
+   "fn": "ratio",
+   "args": {
+    "part": 120,
+    "whole": 1000
+   },
+   "key": "",
+   "result": 0.12,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "12%"
+  },
+  {
+   "id": "c33",
+   "fn": "ratio",
+   "args": {
+    "part": 120,
+    "whole": 1500
+   },
+   "key": "",
+   "result": 0.08,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "8%"
+  },
+  {
+   "id": "c34",
+   "fn": "less",
+   "args": {
+    "amount": 200,
+    "minus": 120
+   },
+   "key": "",
+   "result": 80.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹80"
+  },
+  {
+   "id": "c35",
+   "fn": "market_cap",
+   "args": {
+    "shares": 20,
+    "price": 100
+   },
+   "key": "",
+   "result": 2000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,000 crore"
+  },
+  {
+   "id": "c36",
+   "fn": "ratio",
+   "args": {
+    "part": 2000,
+    "whole": 500
+   },
+   "key": "",
+   "result": 4.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "4"
+  },
+  {
+   "id": "c37",
+   "fn": "ratio",
+   "args": {
+    "part": 3000,
+    "whole": 1000
+   },
+   "key": "",
+   "result": 3.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "3"
+  },
+  {
+   "id": "c38",
+   "fn": "less",
+   "args": {
+    "amount": 2000,
+    "minus": 500
+   },
+   "key": "",
+   "result": 1500.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,500 crore"
+  },
+  {
+   "id": "c39",
+   "fn": "ratio",
+   "args": {
+    "part": 1500,
+    "whole": 500
+   },
+   "key": "",
+   "result": 3.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "3"
+  },
+  {
+   "id": "c40",
+   "fn": "total",
+   "args": {
+    "values": [
+     3000,
+     1000
+    ]
+   },
+   "key": "",
+   "result": 4000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹4,000 crore"
+  },
+  {
+   "id": "c41",
+   "fn": "ratio",
+   "args": {
+    "part": 4000,
+    "whole": 1000
+   },
+   "key": "",
+   "result": 4.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "4"
+  },
+  {
+   "id": "c42",
+   "fn": "market_cap",
+   "args": {
+    "shares": 10,
+    "price": 200
+   },
+   "key": "",
+   "result": 2000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,000 crore"
+  },
+  {
+   "id": "c43",
+   "fn": "total",
+   "args": {
+    "values": [
+     2000,
+     600,
+     -100
+    ]
+   },
+   "key": "",
+   "result": 2500.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,500 crore"
+  },
+  {
+   "id": "c44",
+   "fn": "ratio",
+   "args": {
+    "part": 2500,
+    "whole": 250
+   },
+   "key": "",
+   "result": 10.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "10"
+  },
+  {
+   "id": "c45",
+   "fn": "market_cap",
+   "args": {
+    "shares": 12.5,
+    "price": 200
+   },
+   "key": "",
+   "result": 2500.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,500 crore"
+  },
+  {
+   "id": "c46",
+   "fn": "less",
+   "args": {
+    "amount": 600,
+    "minus": 500
+   },
+   "key": "",
+   "result": 100.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹100 crore"
+  },
+  {
+   "id": "c47",
+   "fn": "total",
+   "args": {
+    "values": [
+     2500,
+     100,
+     -100
+    ]
+   },
+   "key": "",
+   "result": 2500.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,500 crore"
+  },
+  {
+   "id": "c48",
+   "fn": "total",
+   "args": {
+    "values": [
+     2500,
+     600,
+     -100
+    ]
+   },
+   "key": "",
+   "result": 3000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹3,000 crore"
+  },
+  {
+   "id": "c49",
+   "fn": "ratio",
+   "args": {
+    "part": 3000,
+    "whole": 250
+   },
+   "key": "",
+   "result": 12.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "12"
+  },
+  {
+   "id": "c50",
+   "fn": "charge_at",
+   "args": {
+    "amount": 600,
+    "rate": 0.1
+   },
+   "key": "",
+   "result": 60.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹60 crore"
+  },
+  {
+   "id": "c51",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100,
+    "rate": 0.1
+   },
+   "key": "",
+   "result": 10.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹10 crore"
+  },
+  {
+   "id": "c52",
+   "fn": "total",
+   "args": {
+    "values": [
+     250,
+     -50,
+     -60
+    ]
+   },
+   "key": "",
+   "result": 140.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹140 crore"
+  },
+  {
+   "id": "c53",
+   "fn": "total",
+   "args": {
+    "values": [
+     250,
+     -50,
+     -10
+    ]
+   },
+   "key": "",
+   "result": 190.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹190 crore"
+  },
+  {
+   "id": "c54",
+   "fn": "after_charge",
+   "args": {
+    "amount": 140,
+    "charge": 0.25
+   },
+   "key": "",
+   "result": 105.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹105 crore"
+  },
+  {
+   "id": "c55",
+   "fn": "after_charge",
+   "args": {
+    "amount": 190,
+    "charge": 0.25
+   },
+   "key": "",
+   "result": 142.5,
+   "places": 1,
+   "pct": false,
+   "indian": true,
+   "text": "₹142.5 crore"
+  },
+  {
+   "id": "c56",
+   "fn": "ratio",
+   "args": {
+    "part": 105,
+    "whole": 10
+   },
+   "key": "",
+   "result": 10.5,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹10.50"
+  },
+  {
+   "id": "c57",
+   "fn": "ratio",
+   "args": {
+    "part": 142.5,
+    "whole": 12.5
+   },
+   "key": "",
+   "result": 11.4,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹11.40"
+  },
+  {
+   "id": "c58",
+   "fn": "pe",
+   "args": {
+    "price": 200,
+    "eps": 10.5
+   },
+   "key": "",
+   "result": 19.04762,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "19.0"
+  },
+  {
+   "id": "c59",
+   "fn": "pe",
+   "args": {
+    "price": 200,
+    "eps": 11.4
+   },
+   "key": "",
+   "result": 17.54386,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "17.5"
+  },
+  {
+   "id": "c60",
+   "fn": "less",
+   "args": {
+    "amount": 12,
+    "minus": 4
+   },
+   "key": "",
+   "result": 8.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "8%"
+  },
+  {
+   "id": "c61",
+   "fn": "ratio",
+   "args": {
+    "part": 100,
+    "whole": 0.08
+   },
+   "key": "",
+   "result": 1250.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,250 crore"
+  },
+  {
+   "id": "c62",
+   "fn": "ratio",
+   "args": {
+    "part": 100,
+    "whole": 0.06
+   },
+   "key": "",
+   "result": 1666.6667,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,667 crore"
+  },
+  {
+   "id": "c63",
+   "fn": "ratio",
+   "args": {
+    "part": 100,
+    "whole": 0.04
+   },
+   "key": "",
+   "result": 2500.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,500 crore"
+  },
+  {
+   "id": "c64",
+   "fn": "ratio",
+   "args": {
+    "part": 100,
+    "whole": 0.1
+   },
+   "key": "",
+   "result": 1000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,000 crore"
+  },
+  {
+   "id": "c65",
+   "fn": "ratio",
+   "args": {
+    "part": 100,
+    "whole": 0.12
+   },
+   "key": "",
+   "result": 833.3333,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹833 crore"
+  },
+  {
+   "id": "c66",
+   "fn": "ratio",
+   "args": {
+    "part": 2500,
+    "whole": 833.3333
+   },
+   "key": "",
+   "result": 3.0,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "3.0"
+  },
+  {
+   "id": "c67",
+   "fn": "ratio",
+   "args": {
+    "part": 100,
+    "whole": 2500
+   },
+   "key": "",
+   "result": 0.04,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "4%"
+  },
+  {
+   "id": "c68",
+   "fn": "total",
+   "args": {
+    "values": [
+     89.2857,
+     87.6913,
+     86.1254,
+     84.5875,
+     83.077
+    ]
+   },
+   "key": "",
+   "result": 430.7669,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹431 crore"
+  },
+  {
+   "id": "c69",
+   "fn": "ratio",
+   "args": {
+    "part": 1903.33,
+    "whole": 1.762342
+   },
+   "key": "",
+   "result": 1080.0004,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,080 crore"
+  },
+  {
+   "id": "c70",
+   "fn": "total",
+   "args": {
+    "values": [
+     89.2857,
+     83.7054,
+     78.4738,
+     73.5692,
+     68.9711,
+     896.6242
+    ]
+   },
+   "key": "",
+   "result": 1290.6294,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,291 crore"
+  },
+  {
+   "id": "c71",
+   "fn": "total",
+   "args": {
+    "values": [
+     89.2857,
+     87.6913,
+     86.1254,
+     84.5875,
+     83.077,
+     1080.0006
+    ]
+   },
+   "key": "",
+   "result": 1510.7675,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,511 crore"
+  },
+  {
+   "id": "c72",
+   "fn": "total",
+   "args": {
+    "values": [
+     89.2857,
+     91.6773,
+     94.1329,
+     96.6544,
+     99.2433,
+     1290.1631
+    ]
+   },
+   "key": "",
+   "result": 1761.1567,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,761 crore"
+  },
+  {
+   "id": "c73",
+   "fn": "ratio",
+   "args": {
+    "part": 1080.0006,
+    "whole": 1510.77
+   },
+   "key": "",
+   "result": 0.7149,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "71%"
+  },
+  {
+   "id": "c74",
+   "fn": "ratio",
+   "args": {
+    "part": 250.39,
+    "whole": 1510.77
+   },
+   "key": "",
+   "result": 0.1657,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "17%"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "The price section gives earnings per share for three years and the P/E, both before the issue, average return on net worth over three years, and net asset value per share before and after the issue.",
+   "instrument": "ICDR Regulations 2018, Schedule VI, Part A, para (9)(K)(1)(a)-(e)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "the red herring prospectus and prospectus of an initial public offer on the main board (Reg 24(2)(b)), and the offer document of an SME issue (Reg 245(2)(b))"
+  },
+  {
+   "id": "r2",
+   "rule": "The company's ratios are compared with the industry average and with peers of comparable size in the same industry, using the peers' regulatory filings.",
+   "instrument": "ICDR Regulations 2018, Schedule VI, Part A, para (9)(K)(1)(g)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "the red herring prospectus and prospectus of an initial public offer on the main board (Reg 24(2)(b)), and the offer document of an SME issue (Reg 245(2)(b))"
+  },
+  {
+   "id": "r3",
+   "rule": "Ratios are calculated as if compulsory conversions had taken place and outstanding options had been exercised.",
+   "instrument": "ICDR Regulations 2018, Schedule VI, Part A, para (9)(K)(1)(k)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "the red herring prospectus and prospectus of an initial public offer on the main board (Reg 24(2)(b)), and the offer document of an SME issue (Reg 245(2)(b))"
+  },
+  {
+   "id": "r4",
+   "rule": "Lead managers exercise due diligence before assigning weights to the yearly figures in the ratio table. The rules set no weights.",
+   "instrument": "ICDR Regulations 2018, Schedule VI, Part A, para (9)(K)(1)(f), note, inserted by the (Amendment) Regulations, 2025",
+   "effective": "2025-03-08",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "the lead managers of an issue whose offer document follows Schedule VI, Part A"
+  },
+  {
+   "id": "r5",
+   "rule": "Performance indicators are compared with Indian or global listed peers, wherever available, of comparable size, in the same industry and with a similar business model.",
+   "instrument": "ICDR Regulations 2018, Schedule VI, Part A, para (9)(K)(3)(h)(v), inserted by the Fourth Amendment Regulations, 2022",
+   "effective": "2022-11-21",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "the issuer company and lead merchant bankers, for issues whose red herring prospectus is filed on or after 21 November 2022"
+  },
+  {
+   "id": "r6",
+   "rule": "Where the price is a multiple of what earlier buyers paid, the company explains why, beside its ratios and indicators for three years and any part year.",
+   "instrument": "ICDR Regulations 2018, Schedule VI, Part A, para (9)(K)(4)(d)",
+   "effective": "2022-11-21",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "the issuer company and lead merchant bankers, for issues whose red herring prospectus is filed on or after 21 November 2022"
+  },
+  {
+   "id": "r7",
+   "rule": "Companies and merchant bankers follow the industry standard on performance indicators, including its rules on choosing peers.",
+   "instrument": "SEBI Master Circular of 9 February 2026, Chapter 13; first issued as Circular SEBI/HO/CFD/CFD-PoD-2/P/CIR/2025/28 of 28 February 2025",
+   "effective": "2025-04-01",
+   "source": "mc",
+   "effective_basis": "start",
+   "applies_to": "the issuer companies and merchant bankers, for draft offer documents and offer documents filed with SEBI or the stock exchanges on or after 1 April 2025"
+  },
+  {
+   "id": "r8",
+   "rule": "The announcement gives the financial ratios at both ends of the band and points to the “basis of issue price” section.",
+   "instrument": "ICDR Regulations 2018, Regs 29(5) and 250(5)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "an issuer announcing a floor price or price band (Regs 29(5) and 250(5))"
+  },
+  {
+   "id": "r9",
+   "rule": "The combined advertisement shows ratios such as price to revenue, P/E, EV/EBITDA and return on equity for the company and its peer group, for the latest full year.",
+   "instrument": "ICDR Regulations 2018, Schedule X, Part A, Risks to Investors, item 2, substituted by the (Amendment) Regulations, 2025",
+   "effective": "2025-03-08",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "an issuer making a pre-issue and price band advertisement for a public issue"
+  },
+  {
+   "id": "r10",
+   "rule": "The offer document of an SME issue contains the disclosures of Schedule VI, Part A, which include the basis for issue price.",
+   "instrument": "ICDR Regulations 2018, Reg 245(2)(b)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "the offer document of an initial public offer by a small and medium enterprise (Chapter IX)"
+  },
+  {
+   "id": "r11",
+   "rule": "The offer document describes business strategy without any forecast of financial performance.",
+   "instrument": "ICDR Regulations 2018, Schedule VI, Part A, para (10)(B)(2), Business Strategy",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "the red herring prospectus and prospectus of an initial public offer on the main board (Reg 24(2)(b)), and the offer document of an SME issue (Reg 245(2)(b))"
+  },
+  {
+   "id": "r12",
+   "rule": "The basis of issue price contains the basis of valuation and other disclosures, except projections.",
+   "instrument": "ICDR Regulations 2018, Reg 285(3)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "an issuer listing through an initial public offer on the innovators growth platform (Chapter X, Part III)"
+  },
+  {
+   "id": "r13",
+   "rule": "Projected earnings are not used to justify the issue price.",
+   "instrument": "ICDR Regulations 2018, Schedule VIII",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "the prospectus for an issue of Indian Depository Receipts; the sentence was not found in the schedule for ordinary initial public offers"
+  },
+  {
+   "id": "r14",
+   "rule": "United States: the company describes the various factors considered in determining the offering price.",
+   "instrument": "17 CFR 229.505(a)",
+   "effective": "2025-04-01",
+   "source": "us505",
+   "effective_basis": "consolidated",
+   "applies_to": "common equity being registered for which there is no established public trading market, or where the offering price differs materially from the market price of shares of the same class"
+  },
+  {
+   "id": "r15",
+   "rule": "United States: the company discloses net tangible book value per share before and after the offer, and buyers' immediate dilution.",
+   "instrument": "17 CFR 229.506",
+   "effective": "2025-04-01",
+   "source": "us506",
+   "effective_basis": "consolidated",
+   "applies_to": "companies outside the Exchange Act's reporting rules whose insiders paid substantially less than the public price in the past five years; and companies with losses in each of the last three fiscal years where buyers' interest is materially diluted"
+  },
+  {
+   "id": "r16",
+   "rule": "United Kingdom: if the final price cannot be included, acceptances may be withdrawn for at least two working days after it is filed, or the prospectus gives a maximum price or the valuation methods and criteria.",
+   "instrument": "FCA Handbook, PRM 2.4.1R, made by instrument FCA 2025/30",
+   "effective": "2026-01-19",
+   "source": "fca",
+   "effective_basis": "start",
+   "applies_to": "a prospectus for an offer that is not made reliant on the exemptions in paragraphs (1) to (5) and (12) of Schedule 1 to the Public Offers and Admissions to Trading Regulations"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "A review of the ICDR Regulations that covers disclosure in offer documents and how the price or price band is determined and disclosed.",
+   "stage": "committee sub-group at work; no proposal on the first page of SEBI's lists read on 24 December 2026",
+   "announced": "2026-11-16",
+   "expected": "not announced",
+   "source": "pr73"
+  },
+  {
+   "id": "a2",
+   "change": "ICAI Valuation Standards, 2026, a revision of the 2018 set used by chartered accountants who value businesses.",
+   "stage": "exposure drafts; comments closed on 22 November 2026; no final text found",
+   "announced": "2026-11-02",
+   "expected": "not announced",
+   "source": "icaied"
+  },
+  {
+   "id": "a3",
+   "change": "A company's market value after the issue would decide between the SME platform and the main board, tested on the cap price in a book-built issue.",
+   "stage": "approved by the SEBI Board; Gazette notification awaited",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "bd26"
+  }
+ ],
+ "questions": [
+  {
+   "q": "Is the IPO priced high compared with listed peers?",
+   "bank_ids": [
+    "DEA-08"
+   ]
+  },
+  {
+   "q": "Where in the offer document is the peer comparison?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does SEBI judge the valuation in an offer document?",
+   "bank_ids": []
+  },
+  {
+   "q": "Why is the P/E in the advertisement different from the one a reader works out?",
+   "bank_ids": []
+  },
+  {
+   "q": "How can a loss-making company be valued in an IPO?",
+   "bank_ids": []
+  },
+  {
+   "q": "Which ratio suits a bank or finance company in an IPO?",
+   "bank_ids": []
+  },
+  {
+   "q": "Why does net asset value per share rise after a fresh issue?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can an Indian IPO document include a profit forecast?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does repaying loans with IPO money change the valuation?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can a DCF be done for a company that is not yet listed?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is a P/E below the peer average enough to settle the question?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does a first-day gain show how an IPO was priced against its peers?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/tools/dcf-valuation-calculator",
+   "/learn/tools/p-e-eps-peg-calculator",
+   "/learn/economy/market-cap-vs-enterprise-value",
+   "/learn/tools/reverse-valuation",
+   "/learn/tools/compare-companies",
+   "/learn/economy/valuing-a-pre-revenue-startup",
+   "/learn/economy/market-state",
+   "/learn/tools/ipo"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "What a multiple is"
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "Step 4: test the choice of peers"
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "The multiples in the offer document"
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "P/E = price per share ÷ earnings per share"
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "Two peer tests, kept apart"
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "What is under review"
+  },
+  "tax": {
+   "status": "not_applicable",
+   "reason": "A valuation is not itself taxed; how sellers in an IPO are taxed is covered in the document on fresh issues and offers for sale."
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "What studies measured: prices against peers"
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "Eider-e-Commerce, January 2001: the price and the reasons are separate matters"
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "What the Indian evidence says"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "The peers are picked by an interested side"
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "For one issue"
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "lists current and coming issues with their dates"
+  }
+ },
+ "refresh": {
+  "rule": "Check SEBI's circulars, consultation papers and regulations each quarter for changes to the basis-for-issue-price section, its peer tests or the advertisement format; check whether ICAI's 2026 valuation standards are final; never add a price, earnings, multiple or peer table of a real company, or a verdict on an issue.",
+  "every": "quarter",
+  "next_review": "2027-03-31",
+  "watch": [
+   "SEBI ICDR Regulations, Schedule VI Part A para (9)(K) and Schedule X Part A",
+   "SEBI sub-group on the ICDR Regulations: any paper",
+   "Industry standard on key performance indicators",
+   "Notification of the SEBI Board decisions of 22 December 2026",
+   "ICAI Valuation Standards, 2026",
+   "Abridged prospectus format: regulation or master circular"
+  ]
+ },
+ "glossary": {
+  "Peer group": "In the ratio table of an Indian offer document: companies of comparable size in the same industry.",
+  "Pre-issue P/E": "The issue price divided by earnings per share, counted on the shares that exist before the IPO.",
+  "Post-issue P/E": "The same price and profit counted on the shares that will exist after the IPO. In India it is the reader's own sum.",
+  "Price to book": "The price of a share divided by net worth per share.",
+  "Price to sales": "The market value of the shares divided by yearly sales.",
+  "Return on net worth": "A year's profit as a share of the shareholders' funds.",
+  "Embedded value": "For a life insurer: a measure of shareholders' interest in the business already written, without future new business.",
+  "Stub period": "The part of a year, after the last full financial year, for which accounts are included in an offer document.",
+  "Implied growth": "The growth rate at which a given price would equal the value worked out by a formula.",
+  "Outlier": "A value far from the others in a group, which can pull their average."
+ },
+ "reviewed": {}
+}
