@@ -1455,12 +1455,13 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
 def shaped_done(fb: Dict[str, Any]) -> Dict[str, Any]:
     """The explained shape's extras on a FinLit-data answer (ask/explain.py, ASK_EXPLAIN on): done.followups for the panel's chips (#2584) and
     done.parts for the panel and the graders, exactly as the card answers send them. Empty when the answer was not shaped. Pure: tested."""
-    return {**({"followups": list(fb["followups"])} if fb.get("followups") else {}), **({"parts": fb["parts"]} if fb.get("parts") else {})}
+    return {**({"followups": list(fb["followups"])} if fb.get("followups") else {}), **({"parts": fb["parts"]} if fb.get("parts") else {}),
+            **({"level": fb["level"]} if fb.get("level") else {})}      # the company explainer's own level (a full answer, judged as one)
 
 
 def shaped_check(fb: Dict[str, Any]) -> Dict[str, Any]:
     """done.check's copy of the follow-ups, which the graders' explains check reads (the shape library's followups_of). Pure: tested."""
-    return {"followups": list(fb["followups"])} if fb.get("followups") else {}
+    return {**({"followups": list(fb["followups"])} if fb.get("followups") else {}), **({"level": fb["level"]} if fb.get("level") else {})}
 
 
 def answer_subject(kind: str, question: str, early: Optional[Dict[str, Any]], symbol: Optional[str], wn: Optional[Dict[str, Any]]) -> Dict[str, str]:
