@@ -2856,7 +2856,8 @@
    "instrument": "SEBI (Mutual Funds) (Second Amendment) Regulations, 2000, which inserted regulation 18(15A) in the 1996 Regulations, in force on publication in the Gazette of 22 May 2000; now SEBI (Mutual Funds) Regulations, 2026, regulation 22(9)(c)",
    "effective": "2000-05-22",
    "source": "s57",
-   "applies_to": "asset management companies since 1 April 2026, and trustees under the 2000 text, when a change alters the fundamental attributes or fees of any scheme or affects the interest of its unitholders"
+   "applies_to": "asset management companies since 1 April 2026, and trustees under the 2000 text, when a change alters the fundamental attributes or fees of any scheme or affects the interest of its unitholders",
+   "start_read": "SEBI (Mutual Funds) (Second Amendment) Regulations, 2000, regulation I(2), Gazette of 22 May 2000; SEBI (Mutual Funds) Regulations, 1996 (consolidated), page 23, footnote on regulation 18(15A): 'They shall come into force on the date of their publication in the Official Gazette. ... Inserted by the SEBI (Mutual Funds) (Second Amendment) Regulations, 2000, w.e.f. 22-5-2000.'"
   },
   {
    "id": "r32",
@@ -2872,7 +2873,8 @@
    "instrument": "now SEBI (Mutual Funds) Regulations, 2026, regulation 44(4); from the SEBI (Mutual Funds) (Second Amendment) Regulations, 2025 (No. SEBI/LAD-NRO/GN/2025/272), which raised the repurchase price floor in regulation 49(3) of the 1996 Regulations from 95% to 97% of NAV. In force on publication in the Gazette: the issue is dated 31 October 2025 and its publication number carries 1 November 2025, the date used here",
    "effective": "2025-11-01",
    "source": "s12",
-   "applies_to": "open-ended mutual fund schemes"
+   "applies_to": "open-ended mutual fund schemes",
+   "start_read": "SEBI (Mutual Funds) (Second Amendment) Regulations, 2025, regulation 2 (Gazette No. 702); SEBI (Mutual Funds) Regulations, 1996 (consolidated), page 56, footnote 220 on regulation 49(3): 'They shall come into force on the date of their publication in the Official Gazette. ... Substituted for the words and figures “95 per cent” by the SEBI (Mutual Funds) (Second Amendment) Regulations, 2025, w.e.f. 1-11-2025.'"
   },
   {
    "id": "r17",
@@ -2888,7 +2890,8 @@
    "instrument": "Circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2025/53 of 9 April 2025, paras 2.2 and 3; now Master Circular of 20 March 2026, para 21.4.1, proviso",
    "effective": "2025-04-09",
    "source": "s56",
-   "applies_to": "mandatory investments made by AMCs for designated employees"
+   "applies_to": "mandatory investments made by AMCs for designated employees",
+   "start_read": "para 3, page 2; date on page 1: 'The provisions of this circular shall come into force with effect from the date of this circular.'"
   },
   {
    "id": "r18",

@@ -3166,7 +3166,8 @@
    "effective": "2026-02-26",
    "source": "s3",
    "other_dates": "26 August 2026 is the deadline for existing schemes, not a second start",
-   "applies_to": "names of schemes in SEBI's scheme categories, across mutual funds, existing schemes included"
+   "applies_to": "names of schemes in SEBI's scheme categories, across mutual funds, existing schemes included",
+   "start_read": "circular of February 26, 2026, para 3, page 12; date on page 1: 'This circular shall come into force with effect from the date of this circular.'"
   },
   {
    "id": "r4",
@@ -3285,7 +3286,8 @@
    "effective": "2026-02-26",
    "source": "s3",
    "other_dates": "26 August 2026 is the deadline for existing schemes, not a second start",
-   "applies_to": "mutual funds, for their equity, debt and hybrid schemes, each compared with the others of its own kind"
+   "applies_to": "mutual funds, for their equity, debt and hybrid schemes, each compared with the others of its own kind",
+   "start_read": "circular of February 26, 2026, para 3, page 12; date on page 1: 'This circular shall come into force with effect from the date of this circular.'"
   },
   {
    "id": "r18",
