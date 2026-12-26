@@ -564,3 +564,14 @@ def test_an_older_start_is_never_hidden_in_other_dates():
     assert errors_with(d, "rule_date")
     d["rules"][0]["instrument"] = "Income-tax Act, 2025, s.198; earlier 1961 Act s.112A, the rate from 23 July 2024"
     assert not errors_with(d, "rule_date")
+
+
+def test_a_start_equal_to_the_instruments_own_date_is_listed_for_a_checker():
+    """The coordinator (26 Dec 2026): a 'start' that is the date its instrument prints for itself is listed (a warning), not failed."""
+    d = good()
+    d["rules"][0]["effective"] = "2024-06-27"
+    d["rules"][0]["instrument"] = "Circular SEBI/HO/IMD/2024/90 dated 27 June 2024"
+    err, warn, _ = run(d)
+    assert not [e for e in err if e.startswith("rule_date")] and [w for w in warn if w.startswith("rule_date")]
+    d["rules"][0]["effective_basis"] = "issue"
+    assert not [w for w in run(d)[1] if w.startswith("rule_date")]
