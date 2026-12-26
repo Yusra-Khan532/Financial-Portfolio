@@ -397,3 +397,67 @@ def dated_meta(meta: Optional[str], today: date, later: Optional[date] = None) -
 def meta_is_past(meta: Optional[str], today: date) -> bool:
     """True when the meta line's "Next release" day has passed (a calendar lookup is worth making)."""
     return bool(meta) and dated_meta(meta, today) != meta
+
+
+# ------------------------------------------------------------------------------------------------ a piece's look-ahead sentence once its day has passed
+# The coordinator, 26 Dec 2026: a reply saying "November CPI comes out on Monday 14 December 2026" on 27 December is simply wrong. At search time, in the
+# pieces FinLit AI reads (api._pieces and /pieces), a sentence that looks ahead and names a full date (day, month and year) that has passed in India
+# gets PASSED_NOTE right after that date, so "that date" is never in doubt when a sentence names two. A past-tense sentence is never touched, nor a
+# date without a year, nor anything else in the piece.
+PASSED_NOTE = " (written before that date; it has now passed)"
+_AHEAD = re.compile(r"\b(?:comes? out|comes? on|comes? around|is due|are due|falls? due|due (?:on|around|by)|will be (?:released|published|out|announced|held)|"
+                    r"next (?:release|meeting|print|bulletin|data|reading|policy decision)|scheduled for|(?:is|are) expected on|follows? on)\b|\bNext:", re.I)
+# a date belongs to the look-ahead only when a cue stands before it in the same clause (no ";", "(" or ")" between) with no past-tense verb after
+# the cue (nor "was due" / "were due", nor "of", "since", "after" or "from" just before the date): "results are due by 14 Feb 2027, core data
+# around 21 Dec 2026" is marked; "read on 21 Dec 2026", "NTPC said on 31 Oct 2026", "the November figure was due on 14 Dec 2026" are not
+_PAST = re.compile(r"\b(?:said|noted|read|released|issued|held|completed|was|were|listed|raised|announced|published|came|reported|began|started|after|since)\b", re.I)
+_FULL_DAY = re.compile(r"(?<![\w-])(\d{1,2})\s+" + _MON + r"\b\.?,?\s+(\d{4})\b"
+                       r"(?:(?:,\s*|\s+at\s+)(?:\d{1,2}(?:[:.]\d{2})?\s*(?:am|pm)|\d{1,2}\s+noon|noon|midnight)\b)?", re.I)
+_SENTENCE = re.compile(r"[^.!?]*(?:[.!?]+(?=\s|$)|$)")
+
+
+def _full_day(m: "re.Match") -> Optional[date]:
+    try:
+        return date(int(m.group(3)), _month(m.group(2)), int(m.group(1)))
+    except ValueError:
+        return None
+
+
+def mark_passed(text: str, today: date) -> str:
+    """`text` with PASSED_NOTE after each full date that has passed and that a look-ahead cue ("comes out", "is due", "next release" ...) governs in
+    its own clause; unchanged otherwise. "Around <date>" passes five days on, as in the meta line."""
+    if not text or not _AHEAD.search(text):
+        return text
+    out = []
+    for s in _SENTENCE.finditer(text):
+        part = s.group(0)
+        if not part or not _AHEAD.search(part):
+            out.append(part)
+            continue
+        bits, at = [], 0
+        for m in _FULL_DAY.finditer(part):
+            day = _full_day(m)
+            if day is None:
+                continue
+            if re.search(r"\b(?:around|about|approx(?:imately)?\.?)\s*(?:\w{3}\s+)?$", part[:m.start()], re.I):
+                day = date.fromordinal(day.toordinal() + AROUND_DAYS)
+            clause = re.split(r"[;()]|(?<!Next):", part[:m.start()])[-1]
+            cues = list(_AHEAD.finditer(clause))
+            if not cues or _PAST.search(clause[cues[-1].end():]) or re.search(r"\b(?:was|were|had been)\s+$", clause[:cues[-1].start()], re.I):
+                continue
+            if re.search(r"\b(?:of|since|after|from)\s+(?:[A-Z][a-z]{2,8}\s+)?$", clause):   # "the excise duty of 1 Feb 2026": a reference date
+                continue
+            if day < today and not part[m.end():].startswith(PASSED_NOTE):
+                bits += [part[at:m.end()], PASSED_NOTE]
+                at = m.end()
+        out.append("".join(bits) + part[at:])
+    return "".join(out)
+
+
+def mark_passed_pieces(pieces: List[Dict[str, Any]], today: Optional[date] = None) -> List[Dict[str, Any]]:
+    """FinLit AI's search results with mark_passed applied to each piece's text (its table rows are not sentences and are left as they are)."""
+    today = today or today_ist()
+    for p in pieces or []:
+        if isinstance(p.get("text"), str):
+            p["text"] = mark_passed(p["text"], today)
+    return pieces
