@@ -405,6 +405,15 @@
    "url": "https://www.sebi.gov.in/legal/circulars/aug-2003/amendments-to-the-sebi-disclosure-and-investor-protection-guidelines-2000_15942.html",
    "published": "2003-08-14",
    "read": "2026-12-26"
+  },
+  {
+   "id": "s36",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/CFD/DIL2/CIR/P/2021/2480/1/M: streamlining the process of IPOs with UPI in ASBA and redressal of investors grievances",
+   "section": "Paras 13-17; Annexures V and VI",
+   "url": "https://www.sebi.gov.in/legal/circulars/mar-2021/streamlining-the-process-of-ipos-with-upi-in-asba-and-redressal-of-investors-grievances_49522.html",
+   "published": "2021-03-16",
+   "read": "2026-12-26"
   }
  ],
  "facts": [
@@ -2687,11 +2696,10 @@
   {
    "id": "r26",
    "rule": "A bank pays ₹100 a day or 15% a year, whichever is higher, for late unblocking.",
-   "instrument": "ICDR Master Circular, Annexure XXI",
-   "applies_to": "self-certified syndicate banks, for the ASBA applications they process",
-   "effective": "2026-02-09",
-   "source": "s2",
-   "effective_basis": "consolidated"
+   "instrument": "Circular SEBI/HO/CFD/DIL2/CIR/P/2021/2480/1/M, paras 14 and 17 and Annexure V; now ICDR Master Circular, Annexure XXI",
+   "applies_to": "self-certified syndicate banks, for applications made through UPI in IPOs opening on or after 1 May 2021; extended to all ASBA applications by Circular SEBI/HO/CFD/DIL2/CIR/P/2022/51, para 6",
+   "effective": "2021-05-01",
+   "source": "s36"
   },
   {
    "id": "r27",
@@ -2967,10 +2975,10 @@
  "reviewed": {
   "by": "checker",
   "date": "2026-12-26",
-  "sources_reread": 31,
+  "sources_reread": 32,
   "calcs_recomputed": 26,
-  "findings": 29,
-  "fixed": 29,
+  "findings": 30,
+  "fixed": 30,
   "notes": 22,
   "notes_open": [
    "the Oravel case does not mention the corrigendum of 10 December 2026 to its red herring prospectus (optional)",
