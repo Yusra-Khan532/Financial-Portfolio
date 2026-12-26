@@ -239,6 +239,58 @@ NEVER_KEPT = frozenset({"quote", "daily_quotes", "daily_price_ratios"})   # pric
 KEEP_PARTS_MAX = 300
 
 
+# 26 Dec 2026 (task #938): a build of a company with no stored report (or of one cut at the cap last time) takes a part from the FinEdge
+# capture's stored answer (finedge_raw, read through dataplatform.frozen: the exact request, never written) when that answer is fresh enough for
+# the part, and asks FinEdge for the rest. The rules (capture_fit):
+CAPTURE_AFTER_RESULTS = frozenset({"pl_annual", "bs_annual", "cf_annual", "pl_quarterly", "segments", "ratios_pr", "ratios_le", "ratios_li",
+                                   "ratios_ef", "growth", "basic", "annual_price_ratios"})   # stored after the latest results filing FinLit holds
+CAPTURE_MAX_AGE_S = {"dividends": 86400, "profile": 7 * 86400, "peers": 7 * 86400}
+CAPTURE_SHAREHOLDING = "shareholding"      # its newest quarter at least the latest quarter already due (21 days after the quarter's end, Reg 31)
+REG31_DAYS = 21
+# never from the stored copy: prices, price ratios, the quote (moved since), corporate actions and announcements (the capture asks them over other
+# windows, so no stored answer is the build's own request anyway)
+
+
+def _utcnow() -> datetime:
+    from datetime import timezone
+    return datetime.now(timezone.utc)
+
+
+def _latest_due_quarter(now: datetime) -> Tuple[int, int]:
+    """(year, month) of the newest quarter end whose shareholding pattern is due by now (the quarter's end + REG31_DAYS). Pure: tested."""
+    from datetime import timedelta
+    y = now.year
+    ends = [date(yy, mm, dd) for yy in (y, y - 1, y - 2) for mm, dd in ((12, 31), (9, 30), (6, 30), (3, 31))]
+    due = [e for e in ends if e + timedelta(days=REG31_DAYS) <= now.date()]
+    newest = max(due)
+    return newest.year, newest.month
+
+
+def capture_fit(part: str, payload: Any, fetched_at: Any, results_at: Optional[float], now: Optional[datetime] = None) -> bool:
+    """Is the capture's stored answer for `part`, fetched at `fetched_at` (ISO), fresh enough to build with? Pure: tested."""
+    now = now or _utcnow()
+    try:
+        at = datetime.fromisoformat(str(fetched_at))
+    except ValueError:
+        return False
+    if at.tzinfo is None:
+        from datetime import timezone
+        at = at.replace(tzinfo=timezone.utc)
+    if part in CAPTURE_AFTER_RESULTS:
+        return results_at is not None and at.timestamp() > results_at
+    if part in CAPTURE_MAX_AGE_S:
+        return 0 <= (now - at).total_seconds() <= CAPTURE_MAX_AGE_S[part]
+    if part == CAPTURE_SHAREHOLDING:
+        cols = (payload or {}).get("columns") if isinstance(payload, dict) else None
+        newest = None
+        for c in cols or []:
+            d = parse_date(f"01-{str(c)[:3]}-{str(c)[-4:]}") if c and len(str(c)) >= 8 else None
+            if d and (newest is None or (d.year, d.month) > newest):
+                newest = (d.year, d.month)
+        return newest is not None and newest >= _latest_due_quarter(now)
+    return False
+
+
 class PartKeeper:
     """The parts one company's build was answered, kept in Redis by the exact request (path and parameters, the key left out), so a consolidated
     answer never serves a standalone request; each with its fetch time, gzip-compressed, expiring after KEEP_PARTS_S. `read` is True only for a
@@ -249,12 +301,26 @@ class PartKeeper:
     PART = "ingest:part:{symbol}:{req}"
     COMPANIES = "ingest:parts:companies"    # sorted set: each company keeping parts, by when it started keeping them (the cap drops the oldest)
 
-    def __init__(self, redis: Any, symbol: str, read: bool, now: Any = time.time, results_at: Optional[float] = None):
+    def __init__(self, redis: Any, symbol: str, read: bool, now: Any = time.time, results_at: Optional[float] = None, capture: bool = False):
         """`results_at`: when FinLit learned of the company's latest results filing (epoch seconds; feed_items, kind 'result'). A part kept before
         it may hold the old statements, so it is not used."""
         self.redis, self.symbol, self.read, self._now = redis, symbol.strip().upper(), bool(read), now
         self.results_at = results_at
-        self.reused = self.fetched = 0
+        self.capture = bool(capture)      # task #938: take fresh-enough parts from the FinEdge capture's stored answers (capture_fit)
+        self.reused = self.fetched = self.from_capture = 0
+
+    async def stored(self, name: str, path: str, params: Optional[Dict[str, Any]]) -> Optional[Tuple[Any, str]]:
+        """(the capture's stored answer, its fetch time ISO) when this keeper takes from the capture and the answer is fresh enough for `name`;
+        None otherwise. Never raises: a stored copy that cannot be read means a live call."""
+        if not self.capture or name in NEVER_KEPT or not (name in CAPTURE_AFTER_RESULTS or name in CAPTURE_MAX_AGE_S or name == CAPTURE_SHAREHOLDING):
+            return None
+        try:
+            got = await _dp.frozen(path, params)
+        except Exception:
+            return None
+        if not got or not capture_fit(name, got[0], got[1], self.results_at):
+            return None
+        return got
 
     def _key(self, path: str, params: Optional[Dict[str, Any]]) -> str:
         import hashlib
@@ -631,9 +697,15 @@ class FinEdgeClient:
             got, err = None, None
             try:
                 kept = await keeper.get(key, path, params) if keeper is not None else None
+                stored = await keeper.stored(key, path, params) if keeper is not None and kept is None else None
                 if kept is not None:
                     got = kept
                     keeper.reused += 1
+                elif stored is not None:
+                    got = stored[0]
+                    keeper.from_capture += 1
+                    _note_stored(path, stored[1])      # the report's as-of is the stored answer's own day (meta.providerAsOf)
+                    await keeper.put(key, path, params, got)
                 else:
                     got = await (self.get(path, params, timeout, low=True) if low else self.get(path, params, timeout))
                     if keeper is not None and got is not None:

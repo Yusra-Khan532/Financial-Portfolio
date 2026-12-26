@@ -290,7 +290,7 @@ def _timing() -> Dict[str, Any]:
     keeper = KEEP_PARTS.get()
     out = dict(ph or {})
     if keeper is not None:
-        out.update(keptParts=keeper.reused, fetchedParts=keeper.fetched)
+        out.update(keptParts=keeper.reused, fetchedParts=keeper.fetched, **({"capturedParts": keeper.from_capture} if keeper.capture else {}))
     return {"timing": out} if out else {}
 
 
@@ -481,6 +481,21 @@ async def _step_aside(store: Store, patience: float = 240.0) -> None:
             STEPPED_ASIDE["times"] += 1
 
 
+async def _unbuilt(store: Store, symbols: List[str], statement: str) -> set:
+    """Of `symbols`, those with no stored report (no summary section): their build may take parts from the FinEdge capture (task #938). An empty
+    set when it cannot be read (the build asks live, as before)."""
+    if not symbols:
+        return set()
+    try:
+        async with store.pool.acquire() as conn:
+            have = {r["symbol"] for r in await conn.fetch("SELECT DISTINCT symbol FROM snapshots WHERE statement = $1 AND section = 'summary' "
+                                                          "AND symbol = ANY($2::text[])", statement, [x.upper() for x in symbols])}
+        return {x.upper() for x in symbols} - have
+    except Exception:
+        log.warning("stored reports not read; no part is taken from the capture this run")
+        return set()
+
+
 async def _results_at(store: Store, symbols: Collection[str]) -> Optional[Dict[str, float]]:
     """When FinLit learned of each company's latest results filing (feed_items, kind 'result', created_at, epoch seconds), for the companies
     whose kept parts may be read; None when it cannot be read, and then no kept part is read (the build asks live, as before task #938)."""
@@ -501,8 +516,12 @@ async def ingest_many(client: FinEdgeClient, store: Store, items: Iterable[Tuple
     # With `deadline` (time.monotonic()) no new company starts after it ("skipped", taken by the next run); with `company_timeout_s` one slow company
     # never holds the run longer than that ("failed", tried again next run). Together they keep a capped run inside its job's time limit.
     sem = asyncio.Semaphore(parallel)
-    # task #938: a company cut last time reads what that run kept, unless a results filing came in since (its statements may have changed)
-    results_at = await _results_at(store, long_for) if long_for else {}
+    # task #938: a company cut last time reads what that run kept, unless a results filing came in since (its statements may have changed); a
+    # company with no stored report, or one cut last time, also takes fresh-enough parts from the FinEdge capture's stored answers (capture_fit)
+    items = list(items)
+    unbuilt = await _unbuilt(store, [s for s, _ in items], items[0][1] if items else "consolidated")
+    capture_for = set(long_for or ()) | unbuilt
+    results_at = await _results_at(store, capture_for) if capture_for else {}
 
     async def run(symbol, statement):
         async with sem:
@@ -521,7 +540,7 @@ async def ingest_many(client: FinEdgeClient, store: Store, items: Iterable[Tuple
         throttled_before = getattr(client, "throttled", 0) or 0
         # task #938: what this build fetches is kept, and a company whose last run was cut takes what that run kept (finedge.PartKeeper)
         keeper = PartKeeper(getattr(store, "redis", None), symbol, read=cut_last and results_at is not None,
-                            results_at=(results_at or {}).get(symbol))
+                            results_at=(results_at or {}).get(symbol), capture=symbol in capture_for and results_at is not None)
         phases: Dict[str, Any] = {}
         tokens = (KEEP_PARTS.set(keeper), PHASES.set(phases))
         try:
@@ -536,7 +555,8 @@ async def ingest_many(client: FinEdgeClient, store: Store, items: Iterable[Tuple
             log.warning("%s: no answer within %g s, tried again next run (%d parts kept for it)", symbol, cap, keeper.fetched)
             phases.update(throttles=(getattr(client, "throttled", 0) or 0) - throttled_before)
             timing = {**{k: v for k, v in phases.items() if v}, **({"keptParts": keeper.reused, "fetchedParts": keeper.fetched}
-                                                                      if keeper.reused or keeper.fetched else {})}
+                                                                      if keeper.reused or keeper.fetched else {}),
+                      **({"capturedParts": keeper.from_capture} if keeper.from_capture else {})}
             errors = {"error": reason, **({"timing": timing} if timing else {})}
             try:
                 await store.log_run(symbol, statement, "failed", getattr(client, "calls", 0) - calls_before, int((time.perf_counter() - t0) * 1000),
