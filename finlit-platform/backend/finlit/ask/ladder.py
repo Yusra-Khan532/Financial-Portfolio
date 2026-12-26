@@ -659,7 +659,8 @@ def _asked_term(question: str, named: bool = False) -> Optional[str]:
     return term
 
 
-def meaning_lead(question: str, lines: Sequence[str], defined: Optional[Dict[str, Any]] = None, named: bool = False) -> Optional[str]:
+def meaning_lead(question: str, lines: Sequence[str], defined: Optional[Dict[str, Any]] = None, named: bool = False,
+                 industry: Optional[str] = None) -> Optional[str]:
     """Said first when the question asks what a term means: the Glossary's meaning; else the Industry KPI registry's definition (registry_def);
     else, when term_meaning_of found the term names no company (`defined`), that the Glossary holds no entry for it.
     None when no term is asked, when a line shown already gives the meaning, or when nothing was looked up (a company name or a phrase is
@@ -672,7 +673,7 @@ def meaning_lead(question: str, lines: Sequence[str], defined: Optional[Dict[str
     if t:
         meaning = str(t["meaning"]).strip()
         return None if meaning[:60].lower() in shown else UNHELD_MEANING.format(term=t["term"], meaning=meaning) + " The nearest facts FinLit has follow."
-    r = registry_def(term)
+    r = registry_def(term, industry=industry)
     if r:
         meaning = r["meaning"]
         return None if meaning[:60].lower() in shown else UNHELD_REGISTRY.format(term=r["term"], meaning=meaning) + " The nearest facts FinLit has follow."
@@ -685,28 +686,63 @@ def _norm_term(x: Any) -> str:
     return " ".join(re.sub(r"s\b", "", w) for w in re.findall(r"[a-z0-9]+", str(x or "").lower()))
 
 
-def registry_def(term: str, kpis: Optional[Sequence[Any]] = None) -> Optional[Dict[str, Any]]:
-    """The Industry KPI registry measure whose name is the term ("average selling price" is "Average selling price (ASP)", "combined ratio"),
-    with its definition; across every industry unless `kpis` [(industry name, kpi)] is given. Several industries with different definitions:
-    the first, with its industry named. Pure: tested."""
+# the coordinator's review of #2697: a registry name is matched whole, never as a part ("loan" is not "Stage 1 loans", "rate" not "Average room
+# rate"): the whole name, the name without its bracket, the abbreviation in the bracket, or the name less one of these trailing words
+_REG_TAIL = ("filed", "reported", "approved", "launched")
+
+
+def _reg_forms(name: str) -> set:
+    base = re.sub(r"\s*\([^()]*\)\s*$", "", name).strip()
+    forms = {name, base, *re.findall(r"\(([^()]+)\)", name)}
+    words = base.split()
+    if len(words) > 1 and words[-1].lower() in _REG_TAIL:
+        forms.add(" ".join(words[:-1]))
+    return {_norm_term(f) for f in forms if _norm_term(f)}
+
+
+def registry_def(term: str, kpis: Optional[Sequence[Any]] = None, industry: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    """The Industry KPI registry measure the term names ("average selling price" is "Average selling price (ASP)", "ANDA" is "ANDAs filed",
+    "combined ratio"), matched whole (_reg_forms), with its definition; across every industry unless `kpis` [(industry key, industry name,
+    kpi)] is given. Several industries define it: the named company's industry (`industry`, a registry key) when it is one of them, else the
+    first, with its industry named. Pure: tested."""
     want = _norm_term(term)
     if not want:
         return None
     if kpis is None:
         from ..kpireg import registry as R
-        kpis = [(ind.name, k) for ind in R.INDUSTRIES for k in ind.kpis]
+        kpis = [(ind.key, ind.name, k) for ind in R.INDUSTRIES for k in ind.kpis]
     hits = []
-    for ind_name, k in kpis:
+    for ind_key, ind_name, k in kpis:
         name, d = str(getattr(k, "name", "") or ""), str(getattr(k, "definition", "") or "").strip()
-        n = _norm_term(name)
-        if d and n and (n == want or re.search(rf"(?:^| ){re.escape(want)}(?: |$)", n) or n.split(" (")[0] == want):
-            hits.append((ind_name, name, d))
+        if d and name and want in _reg_forms(name):
+            hits.append((ind_key, ind_name, name, d))
     if not hits:
         return None
-    ind_name, name, d = hits[0]
-    if len({h[2] for h in hits}) > 1:
+    own = [h for h in hits if industry and h[0] == industry]
+    if own:
+        return {"term": own[0][2], "meaning": own[0][3]}
+    _, ind_name, name, d = hits[0]
+    if len({h[3] for h in hits}) > 1:
         name = f"{name} (for {ind_name})"
     return {"term": name, "meaning": d}
+
+
+def company_industry(reads: Sequence[Tuple[str, Dict[str, Any], Any]], who: Sequence[str]) -> Optional[str]:
+    """The registry industry key of the one company named, from its company card's classification (NSE basic industry, industry, sector);
+    None when not exactly one company is named or its card was not read. Pure: tested."""
+    syms = list(dict.fromkeys(str(x).upper() for x in who if x))
+    if len(syms) != 1:
+        return None
+    env = next((_env(t) for n, a, t in reads if n == "get_company_card" and str((a or {}).get("symbol") or "").upper() == syms[0]), None)
+    data = (env or {}).get("data") if isinstance(env, dict) else None
+    if not isinstance(data, dict):
+        return None
+    vals = set()
+    for part in (data.get("classification"), data.get("profile")):
+        if isinstance(part, dict):
+            vals |= {str(v) for k, v in part.items() if k in ("sector", "industry", "basic_industry", "basicIndustry", "macro") and v}
+    from ..kpireg import registry as R
+    return next((ind.key for ind in R.INDUSTRIES if any(v in vals for _, v in ind.levels)), None)
 
 
 async def term_meaning_of(gw: Any, question: str, who: Sequence[str], until: float) -> Optional[Dict[str, Any]]:
@@ -746,7 +782,8 @@ def face_line(face: Dict[str, Any], today: Optional[_dt.date] = None) -> str:
     line = f"{sym}'s shares have a face value of {_face_money(face['value'])} each [{cite}]."
     # the coordinator's review (26 Dec 2026): the new face value comes from the LATEST split that has happened; a split dated after today is
     # announced, not effective, and is said as recorded for its date
-    day = (today or _dt.date.today()).isoformat()
+    from .service import IST
+    day = (today or _dt.datetime.now(IST).date()).isoformat()
     splits = sorted((x for x in face.get("splits") or [] if x.get("date")), key=lambda x: str(x.get("date")))
     done = [x for x in splits if str(x["date"])[:10] <= day]
     ahead = [x for x in splits if str(x["date"])[:10] > day]
@@ -758,12 +795,12 @@ def face_line(face: Dict[str, Any], today: Optional[_dt.date] = None) -> str:
         got = _FACE_TO.search(f"{sp.get('ratio') or ''} {sp.get('title') or ''}")
         line += f"; the split's record gives the new face value as {_face_money(got.group(1))}." if got else "."
     if ahead:
-        line += f" A stock split is recorded for {_face_day(ahead[0].get('date'))}; the figure is the one before it."
+        line += f" A stock split is recorded for {_face_day(ahead[0].get('date'))}, which has not happened yet; the figure is the one before it."
     return line
 
 
 def unheld(question: str, lines: Sequence[str], face: Optional[Dict[str, Any]] = None,
-           defined: Optional[Dict[str, Any]] = None, named: bool = False) -> Optional[str]:
+           defined: Optional[Dict[str, Any]] = None, named: bool = False, industry: Optional[str] = None) -> Optional[str]:
     """The line said first when the question names a measure (SUBJECTS) that no line shown carries; None when every measure named is there.
     OWN-AI (B7's set 4, 26 Dec 2026): a question about what one measure means ("What is a net interest margin, X's report keeps using it")
     asks no figure, so it is never told FinLit "holds nothing on" it when the Glossary explains the term: the Glossary's meaning leads instead
@@ -773,7 +810,7 @@ def unheld(question: str, lines: Sequence[str], face: Optional[Dict[str, Any]] =
     body = "\n".join(lines)
     missing = [label for label, rx in SUBJECTS if rx.search(question or "") and not rx.search(body)]
     if not (missing == ["face value"] and face and face.get("value")):
-        lead = meaning_lead(question, lines, defined, named)    # any term asked in a definition shape (B7's review), SUBJECTS or not
+        lead = meaning_lead(question, lines, defined, named, industry)  # any term asked in a definition shape (B7's review), SUBJECTS or not
         if lead:
             return lead
     if not missing:
@@ -3816,7 +3853,8 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             written = faq_answers(question, lines)        # a Learn FAQ written for this question is shown: FinLit holds the answer (M6-28)
             face = await face_value_of(gw, who, until) if not written and _FACE_RX.search(question or "") else None
             defined = await term_meaning_of(gw, question, who, until) if not written else None
-            gap = None if written else unheld(question, lines, face, defined, named=bool(who))
+            gap = None if written else unheld(question, lines, face, defined, named=bool(who),
+                                              industry=company_industry(more if quick else reads, who))
             kept = None if written else not_kept(question)
             if kept and not gap:
                 gap = kept.replace("; nothing is guessed.", "; the nearest facts it has follow.")

@@ -50,7 +50,7 @@ def test_the_glossary_not_read_gives_the_plain_line(monkeypatch):
     from finlit.ask import cards
     monkeypatch.setattr(cards, "term_of", lambda t: (_ for _ in ()).throw(RuntimeError("no file")))
     assert L.unheld("What is a net interest margin?", CARD).startswith("Net interest margin, as FinLit's KPI registry defines it:")
-    monkeypatch.setattr(L, "registry_def", lambda term, kpis=None: None)
+    monkeypatch.setattr(L, "registry_def", lambda term, kpis=None, industry=None: None)
     assert L.unheld("What is a net interest margin?", CARD) == \
         "FinLit's data read for this holds nothing on net interest margin; the nearest facts it has follow."
 
@@ -196,5 +196,42 @@ def test_a_split_dated_after_today_is_recorded_not_happened():
     import datetime as dt
     ahead = dict(FACE, splits=[{"date": "2027-01-15", "type": "split", "ratio": "From Rs 2 to Rs 1"}])
     got = L.face_line(ahead, today=dt.date(2026, 12, 26))
-    assert "A stock split is recorded for 15 Jan 2027; the figure is the one before it." in got
+    assert "A stock split is recorded for 15 Jan 2027, which has not happened yet; the figure is the one before it." in got
     assert "from before the split" not in got and "new face value" not in got
+
+
+def test_one_split_past_and_one_to_come():
+    import datetime as dt
+    both = dict(FACE, splits=[{"date": "2026-12-10", "type": "split", "ratio": "From Rs 10 to Rs 5"},
+                              {"date": "2027-02-01", "type": "split", "ratio": "From Rs 5 to Rs 1"}])
+    got = L.face_line(both, today=dt.date(2026, 12, 26))
+    assert "dated 10 Dec 2026, after that filing, so this figure is from before the split; the split's record gives the new face value as ₹5." in got
+    assert "A stock split is recorded for 1 Feb 2027, which has not happened yet" in got and "₹1." not in got
+
+
+# ------------------------------------------------------------------------------------------------ the registry, matched whole (coordinator)
+@pytest.mark.parametrize("term", ["loan", "cost", "growth", "ratio", "premium", "book", "rate"])
+def test_a_part_of_a_registry_name_gives_no_meaning(term):
+    assert L.registry_def(term) is None
+
+
+@pytest.mark.parametrize("term,name", [("combined ratio", "Combined ratio"), ("ANDA", "ANDAs filed"), ("average selling price", "Average selling price")])
+def test_a_registry_name_matched_whole_by_its_name_bracket_or_trailing_word(term, name):
+    got = L.registry_def(term)
+    assert got and got["term"].startswith(name)
+
+
+def test_several_industries_define_it_the_named_company_s_industry_wins():
+    from types import SimpleNamespace as K
+    kpis = [("banks", "Banks", K(name="Credit cost", definition="Bank's provisions over loans.")),
+            ("finance", "Finance", K(name="Credit cost", definition="NBFC's provisions over assets."))]
+    assert L.registry_def("credit cost", kpis, industry="finance") == {"term": "Credit cost", "meaning": "NBFC's provisions over assets."}
+    assert L.registry_def("credit cost", kpis) == {"term": "Credit cost (for Banks)", "meaning": "Bank's provisions over loans."}
+
+
+def test_company_industry_from_the_card_classification():
+    import json
+    reads = [("get_company_card", {"symbol": "HDFCBANK"}, json.dumps({"tool": "get_company_card", "data": {"symbol": "HDFCBANK",
+             "classification": {"sector": "Private Sector Bank", "industry": "Banks"}}}))]
+    assert L.company_industry(reads, ["HDFCBANK"]) == "banks"
+    assert L.company_industry(reads, ["HDFCBANK", "TCS"]) is None and L.company_industry([], ["HDFCBANK"]) is None
