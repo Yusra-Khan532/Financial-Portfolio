@@ -1,0 +1,2663 @@
+{
+ "schema": 1,
+ "doc_id": "K074",
+ "path": "/learn/knowledge/mutual-funds/fund-manager-analysis",
+ "title": "Fund Manager Analysis",
+ "category": "Mutual Funds, ETFs & Fund Investing",
+ "sub": "Who runs a mutual fund, what that person decides, where the names and dates are published, and how to read a record before and after a change of manager",
+ "as_of": "2026-12-26",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "Fund manager analysis means finding out who runs a mutual fund, what they decide, and how much of its record falls in their time. In one fund's scheme document, about 10 months of the five-year return came before its present main manager.",
+   "body_html": "<p>A mutual fund's return belongs to the fund. The people who produced it may have left, and the people named today may have arrived last month. The first job is therefore a simple one: put the manager's dates beside the dates of the return.</p><p><b>The names are public.</b> The scheme information document (SID) gives each manager's name, age, time in charge, education, last ten years of work and other schemes. A shorter form, the scheme summary, gives the starting date itself. Changes come as notices on the fund house's website.</p><p><b>The manager does not decide alone.</b> The scheme's papers set the limits, an investment committee and a chief investment officer stand above, a dealer carries out the trades, and risk and compliance staff check. A record is the work of all of them.</p><p><b>A record says less than it seems to.</b> One American study found that a past record does not separate managers with skill from lucky ones. Britain's regulator found little evidence in academic work that funds ahead of the market go on being ahead. No Indian study on the question could be read in full for this page.</p><p><b>A new manager changes how the record is read.</b> By itself the change does not alter the scheme's objective or limits. No source read here gives an exit without load because the manager changed. What changes is which part of the old record still speaks about the people in charge.</p><p>The page ends with a record sheet that can be filled in from free documents. It ranks nobody. Fund houses and schemes are named only because their papers serve as examples.</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "A mutual fund manager is the person at a fund house who decides what a scheme buys and sells, within the limits its documents set, and answers for those decisions.",
+   "body_html": "<p>The money is not the manager's, and it is not the fund house's either. Trustees hold the scheme's property in trust for the people who own its units. The fund house, called the asset management company, is hired to look after it, and the manager works for the fund house. FinLit's page on <a href=\"/learn/sectors/financial-services/capital-markets/asset-management-company\">asset management companies</a> explains how such a business earns its money.</p><p>SEBI's rules look past job titles. The duties of a fund manager fall on whoever does the work, “whatever be the designation”, and on the chief investment officer too. A person called portfolio manager or senior vice president on a business card is a fund manager under the rules if that person runs a scheme.</p><h3>What the word analysis covers here</h3><ul><li><b>Who:</b> the names, the part of the portfolio each one looks after, and the date each one began.</li><li><b>What they may decide:</b> the space left by the scheme's own limits.</li><li><b>What happened in their time:</b> returns beside the benchmark, for periods that fall within their dates.</li><li><b>What else they run:</b> other schemes, and other products of the same fund house.</li><li><b>What they have at stake:</b> their own units in the scheme, bought by choice or by rule.</li><li><b>What has changed:</b> notices, and the holdings before and after.</li></ul><h3>What it does not cover</h3><p>It is not a character reference. Nothing in the public papers shows how hard a person works or how they think. It is not a ranking of people, because the figures that would be ranked belong to schemes with different limits, sizes and dates. And it is not the whole study of a fund. <a href=\"/learn/knowledge/mutual-funds/how-to-analyse-a-mutual-fund\">How to analyse a mutual fund</a> sets out all ten steps; this page opens up the one about people.</p><h3>Three words that are easily confused</h3><p><b>Tenure</b> is the time a person has run this one scheme. <b>Experience</b> is the length of the whole career. A manager with thirty years of work can have a tenure of one month. The return table of the scheme can be read only against the tenure.</p><p><b>Track record</b> is the looser word. It can mean the scheme's past return, the person's results at this scheme, or results at an earlier employer. Only the first is printed in the scheme's documents. The other two have to be worked out, and results from an earlier employer often cannot be checked at all from the present fund house's papers.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "A fund manager's decision passes through written limits, a recorded reason, a dealer and several checks before it reaches a scheme's portfolio.",
+   "body_html": "<p>Seeing that chain makes it clear what a manager can be asked about, and what belongs to the house.</p><h3>From the scheme's limits to a trade</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Who</th><th>What they decide or do</th><th>What they do not decide</th></tr></thead><tbody><tr><td>Scheme documents</td><td>The objective, the asset table, the benchmark</td><td>Which shares or bonds are bought</td></tr><tr><td>Investment committee</td><td>Reviews the investment policy and the plan for meeting the SID's objectives</td><td>The single trade, day by day</td></tr><tr><td>Chief investment officer</td><td>Handles investment risk across all schemes; defines each manager's responsibility</td><td>Risk reports, which come from a separate officer</td></tr><tr><td>Fund manager</td><td>What the scheme buys and sells, and why; its daily investment risk</td><td>The scheme's objective, its fees, or its risk class</td></tr><tr><td>Dealer</td><td>How the order is carried out, on the terms available in the market</td><td>Which securities are traded</td></tr><tr><td>Chief risk officer</td><td>Reports on risk, independently of the chief investment officer</td><td>The portfolio</td></tr><tr><td>Trustees</td><td>Watch over the fund house for the unit holders</td><td>The portfolio</td></tr></tbody></table></div><p>The manager must have an adequate basis for each decision and must write down the reasons for each purchase and sale. The chief executive answers for all risks of the house and of each scheme. If a manager wants to change how much risk a scheme takes, within the class set for it, the chief investment officer has to approve.</p><p>Orders in shares go to a dealer through a recorded order system. If one order serves several schemes, the result is shared out in proportion, at the average price. Departing from that needs the written approval of three officers. In February 2021 SEBI reminded the industry that the investment decision stays with the manager. A dealer who sees a trade that does not seem to serve unit holders asks the manager for a written explanation.</p><h3>How much room is there?</h3><p>The room for decisions differs greatly between schemes. An index fund holds securities in the same proportion as its index, so its manager has little to choose. <a href=\"/learn/knowledge/mutual-funds/index-funds\">Index funds</a> have a page of their own. An actively run equity scheme leaves far more open. The asset table in the SID shows how much, and <a href=\"/learn/knowledge/mutual-funds/scheme-documents-sid-kim-sai\">the scheme documents page</a> explains how to read it. The wider the room, the more of the result can come from the manager's own choices.</p><h3>A way to study a manager in six steps</h3><p>Each step names a document, a thing to write down, and a limit.</p><ul><li><b>Step 1: List the people.</b> Open the SID at the question “Who manages the scheme?” and the scheme summary on AMFI's site. Write down each name, what part of the portfolio it covers, and the starting date. Limit: both papers show today's managers, not those who left.</li><li><b>Step 2: Look for changes.</b> Open the list of notices, often called addenda, on the fund house's website, and an older copy of the SID if one is kept. Write down who came, who left and from which day. Limit: a notice need not give a reason.</li><li><b>Step 3: Lay the dates over the returns.</b> For each period in the return table, write down how many months fall within the manager's time. Limit: this shows presence, not cause.</li><li><b>Step 4: Compare with the benchmark, more than once.</b> Use the same dates for scheme and index, several periods, and the manager's other schemes. Limit: a few years can be luck.</li><li><b>Step 5: Look at the portfolio before and after.</b> Compare the files of two or three month-ends on each side of a change. Limit: trades between the dates stay hidden.</li><li><b>Step 6: Note what the manager has at stake.</b> Take the own-investment line in the SID. Limit: part of it is compulsory, and fund houses lay it out in different ways.</li></ul><h3>Has the way of working stayed the same?</h3><p>A SID usually describes an investment approach: large companies or small, bonds held to maturity or traded, many holdings or few. The approach can be tested against the portfolio files. If the number of holdings, the largest sectors, the share of cash or the turnover moved a lot after a new name appeared, the style may have moved too. If they stayed put, the change may be one of names alone.</p><p>Such a comparison finds a difference; it does not find its reason. Prices, money coming in and new limits can move the same figures. <a href=\"/learn/knowledge/mutual-funds/mutual-fund-portfolio-disclosure\">The portfolio disclosure page</a> shows how to compare two month-ends, and <a href=\"/learn/knowledge/mutual-funds/portfolio-turnover-and-concentration\">the turnover page</a> explains how much trading lies between them.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "Fund managers can be sorted by the part they play in a scheme and by the kind of scheme they run, and both change what their record can tell.",
+   "body_html": "<h3>By role in the scheme</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Role</th><th>What it means</th><th>Example in the papers read</th></tr></thead><tbody><tr><td>Main manager</td><td>Listed for the scheme as a whole</td><td>HDFC Large Cap Fund, September 2026</td></tr><tr><td>Co-manager</td><td>Shares the scheme with others</td><td>All three managers of Franklin India Large Cap Fund, by its scheme summary</td></tr><tr><td>Specialist</td><td>Looks after one part, such as arbitrage, bonds, gold or foreign shares</td><td>HSBC Multi Asset Allocation Fund, March 2026</td></tr><tr><td>Associate manager</td><td>Listed below the managers of a scheme</td><td>Two Quantum schemes before 1 April 2026</td></tr></tbody></table></div><p>The role decides how much of the return to look at. In HDFC Large Cap Fund's SID, two of the three people named look after gold and silver instruments and overseas investments. One is listed for 28 other schemes and the other for 46. Their names appear on many schemes because their part exists in many schemes. The return of a large-cap share fund is a poor guide to their part of the work.</p><p>A separate manager for commodities or overseas securities is optional; the person chosen needs suitable expertise and experience in that market. The rule dates from 30 April 2024. A scheme's list can therefore grow or shrink without any change in who picks its Indian shares.</p><h3>One person or a team</h3><p>Papers show both forms. PPFAS names seven managers for its flexi cap fund: two since it began, one since 2022, one since 2023 and three since 1 September 2025. In a team it is harder to say whose decision a holding was. With a single name the answer looks clearer, yet the house's research, committee and dealers still stand behind it.</p><p>No study that compares the two forms was read in full for this page. The British study described below left teams out, because its authors expected one member's exit to matter less there. That was an expectation and not a finding.</p><h3>By kind of scheme</h3><ul><li><b>Actively run equity schemes.</b> Choice of shares carries most of the difference from the index. Dates, benchmark and turnover all matter.</li><li><b>Debt schemes.</b> The manager chooses how long to lend, to whom, and at what risk. Lending to weaker borrowers can raise the return for a time and also the risk, so ratings belong beside the return.</li><li><b>Schemes of several assets.</b> Different people run different parts. A single return figure mixes their work.</li><li><b>Index funds and exchange traded funds.</b> Orders may stay outside the fund manager's order system if the house can show that no judgement is needed. The manager stays responsible for them. The useful question is how closely the fund copies its index.</li><li><b>Specialized Investment Funds.</b> The Regulations ask their managers to hold a certificate from the National Institute of Securities Markets (NISM). SEBI said on 22 September 2026 that none had been prescribed for them so far.</li></ul><h3>One manager, many funds</h3><p>A fund house may also manage pooled money outside mutual funds. One person may run both kinds if at least 70% of the portfolio value is the same, and may never take opposite positions in them. The house then shows the returns of all of that manager's schemes and products on its website every month. If they differ by more than 10%, it explains why.</p><p>For a reader this is a rare chance to see one person's results side by side. It applies only to managers who run both kinds of product.</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "Fund manager figures need only a few sums: the share of a period spent in charge, the gap to the benchmark, the parts of a long return, and the money at stake.",
+   "body_html": "<p>The first two use figures printed in the SID of HDFC Large Cap Fund for 30 September 2026. They show how a table is read. They are not a view on the fund or on anybody named in it.</p><h3>Share of a period in charge</h3><p><b>Share = months in charge that fall within the period ÷ months in the period.</b> The main manager had 4 years and 2 months, or 50 months.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Period to 30 September 2026</th><th>Months in charge</th><th>Share</th></tr></thead><tbody><tr><td>1 year</td><td>all months</td><td>all</td></tr><tr><td>3 years</td><td>all months</td><td>all</td></tr><tr><td>5 years</td><td>50 of 60</td><td>83.3%</td></tr><tr><td>Since 11 October 1996</td><td>50 of about 360</td><td>13.9%</td></tr></tbody></table></div><p>About 10 months of the five-year figure, and about 310 months of the figure since the start, come from before that time. The other two managers had one month. No return in the table says anything about them.</p><h3>Gap to the benchmark</h3><p><b>Gap = yearly return of the plan − yearly return of its benchmark</b>, for the same dates and in percentage points. The benchmark is Nifty 100 TRI, an index that counts dividends.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>To 30 September 2026, regular plan</th><th>Scheme</th><th>Benchmark</th><th>Gap</th></tr></thead><tbody><tr><td>1 year</td><td>-5.02%</td><td>-5.18%</td><td>0.16</td></tr><tr><td>3 years, a year</td><td>7.01%</td><td>7.80%</td><td>-0.79</td></tr><tr><td>5 years, a year</td><td>9.03%</td><td>7.06%</td><td>1.97</td></tr></tbody></table></div><p>Three periods give three answers: slightly ahead, behind, ahead. The plan matters as well. In the direct plan, which costs less, the three-year return was 7.64% and the five-year return 9.67%. <a href=\"/learn/knowledge/mutual-funds/benchmark-selection-and-peer-comparison\">Benchmark selection</a> explains why the index has to fit the scheme, and <a href=\"/learn/knowledge/mutual-funds/alpha-beta-and-r-squared\">the page on alpha and beta</a> goes further than a plain gap.</p><h3>Taking a long return apart</h3><p><b>Growth in the early part = growth over the long period ÷ growth over the recent part.</b> At 9.03% a year for five years, ₹100 becomes ₹154.07. At 7.01% a year for the last three, ₹100 becomes ₹122.54. Dividing one by the other leaves about 12.1% a year for the first two years. For the benchmark the same sum gives ₹140.65, ₹125.27 and about 6.0% a year.</p><p>So the scheme's lead over five years was built in the first two of them, and it was behind in the last three. Of those first 24 months, about 10 came before the main manager's time. The sum starts from rounded figures, so its results are rounded too. It does not say who made the lead. It says that the five-year line cannot be read as one person's five years.</p><h3>Before and after a date</h3><p><b>Yearly return = (last NAV ÷ first NAV)<sup>1 ÷ years</sup> − 1</b>, once for the time before a date and once for the time after, each beside the benchmark for the same days. The sum describes the fund on each side of the date. It cannot judge a manager, because the market, the rest of the team and the length of the window all go into the result.</p><p>A short window and a long one can give different answers, so the sum is worth repeating with longer ones. <a href=\"/learn/knowledge/mutual-funds/rolling-returns-vs-point-to-point-returns\">Rolling returns</a> are a way to use many windows in place of one. No real fund is worked out here before and after a change, since such an example could be read as a verdict on the people named in its papers.</p><h3>Luck, in one sum</h3><p>Assume 1,000 managers who each have a one in two chance of being ahead of the index in any year, whatever happened the year before. On average about 31 of them would be ahead in all five years with no skill at all. Real managers are not coins, and the figure is an illustration. It shows why a run of good years, picked out afterwards from a long list, proves less than it seems to.</p><h3>Money at stake</h3><p><b>Share = value of the units held ÷ net assets of the scheme.</b> PPFAS prints ₹686.42 crore held by people it calls insiders in a fund of ₹1,61,562.09 crore, which is 0.42%. The sum is easy. The factsheet does not say whom the word insiders covers, and the third case study returns to that.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "India's rules tell a fund manager how to decide, record and trade, and tell the fund house what to publish about its managers' names, dates, own units and pay.",
+   "body_html": "<p>The duties sit in the SEBI (Mutual Funds) Regulations, 2026, in force since 1 April 2026, and in the Master Circular of 20 March 2026. Most are older. Several starting dates below were read from footnotes of the Regulations of 1996, which the 2026 text replaced, and not from the amending texts themselves.</p><h3>What the manager owes the scheme</h3><p>Since 29 May 2003 the Regulations have said that managers invest to meet the scheme's objectives and in the interest of its unit holders. A code of conduct for managers and dealers followed on 29 October 2020. Each of them certifies to the trustees every quarter that it was kept, or lists the exceptions. The code asks for written reasons, bars favouring one scheme over another, and forbids acts that dress up the NAV. The 2026 text added acts that artificially raise or lower a scheme's valuation or its duration.</p><p>Key people must be fit and proper persons. A new scheme's managers are appointed before launch, and their bio-data goes to the trustees within 15 calendar days of appointment. What of a licence? No SEBI rule was found that asks managers of ordinary schemes for an NISM certificate. The search covered the 2026 Regulations, the Master Circular and a web search limited to SEBI, NISM and AMFI, and NISM's own list did not open. That is a limit of the search, not proof that no such rule exists.</p><h3>Names, time in charge and other schemes</h3><p>From 1 May 2016 the SID and the key information memorandum (KIM) have had to give the manager's time in charge, and the SID the managers' own investment in the scheme. The present SID format began on 1 June 2024, two months after the date first set. It asks for name, age, education, experience over the last ten years and other schemes managed.</p><p>An advertisement that shows a scheme's performance must also show the manager's other schemes, each with its benchmark, over 1, 3 and 5 years. If there are more than six, it gives the number and the three highest and three lowest. A footnote says so if the manager was not there for the whole period. In this form the rule has applied to advertisements issued from 1 April 2017; a circular of August 2011 had already asked for the other schemes' performance.</p><h3>Own money in the scheme</h3><p>Part of the pay of fund managers and other named staff goes into units of the schemes they work on. The rule was first set for 1 July 2021, put off, and began on 1 October 2021. Staff who work only on index funds, exchange traded funds, overnight funds, a fund of funds that holds one exchange traded fund, or close-ended schemes that existed on 30 September 2021 are left out. Junior staff other than fund managers were brought in by steps.</p><p>At first it was at least 20% of pay after tax and statutory contributions. Since 1 April 2025 the minimum for a fund manager depends on yearly pay: nothing up to ₹25 lakh, 10% up to ₹50 lakh, 14% up to ₹1 crore and 18% above that. Someone who works only on liquid funds stays at the 10% step on higher pay too. A house may leave stock options out of the count and use minimums of 12.5%, 17.5% and 22.5% for the three upper bands.</p><p>The units are locked in for three years, or for the scheme's life if that is shorter. Also since 1 April 2025, someone who resigns or retires early has the lock-in cut to one year from the last day of work, or to the end of the three years if that comes sooner. For misconduct the units can be taken back and their value goes to the scheme.</p><p>As an example, assume pay above ₹1 crore, with ₹70 lakh left after income tax and statutory contributions. At the minimum of 18%, ₹12,60,000 goes into units in that year. The total for each scheme is published every quarter on the stock exchanges' websites; before April 2025 it was a monthly total on the fund house's own site. It is one total, not a figure for each person.</p><h3>What a unit holder can see of pay</h3><p>From 1 April 2016 fund houses had to put on their websites the names and pay of the chief executive, investment and operations officers and of staff paid ₹60 lakh or more a year. The ten highest paid were added later, and the limit was last set at ₹1.02 crore a year. On 15 December 2026 the names ended. SEBI gave privacy, misuse of personal information and data protection as the reasons.</p><p>The page must now show combined figures for the same groups. A unit holder can also ask the fund house for the combined pay of the managers of the schemes they are invested in. The answer gives, for each scheme, the number of managers and the total.</p><h3>Guarding orders and information</h3><p>A fund house's coming orders are worth money to anyone who hears of them early. Trading ahead of them is called <b>front running</b>, and staff have been barred from it since SEBI's guidelines of 8 May 2001. Staff with access to such information need approval before trading in most securities for themselves. All staff are to refrain from profiting from a round trip in the same security within 30 calendar days, and must explain it to the compliance officer if it happens. The guidelines of 2001 said 60; the Master Circular of May 2012 already had 30.</p><p>Two pairs of dates are easy to mix up. Recorded lines in market hours became a rule on 29 October 2020, and talks face to face were left out of it from 3 August 2025. The system that has to catch market abuse began on 3 November 2024 for houses with ₹10,000 crore or more, and on 3 February 2025 for smaller ones. Since 1 November 2024 the insider trading rules have covered units of mutual funds as well.</p><h3>When the manager changes</h3><p>The manager is not in the list of fundamental attributes, the features whose change opens an exit without load. A change that is not fundamental is made by an addendum, shown on the website immediately. Since 20 August 2025 fund houses no longer file notices of a new manager with SEBI, but they still publish them for unit holders. No text read for this page says how long before the change the notice must appear.</p><p>The Regulations also ask for notice and an exit without load for “any other change that would modify the scheme and affect the interest of unit holders”. No SEBI text read here says whether a new manager can fall within those words. What can be said is that the manager is not on the list and that neither of the notices in the first case study mentioned an exit.</p><h3>Tax and cost for someone who leaves</h3><p>Tax looks at the units and the time they were held, not at who ran the scheme. For an equity-oriented fund, gains on units held for up to 12 months are taxed at 20%, and later gains at 12.5% on the part above ₹1,25,000 in a tax year, where securities transaction tax is paid. <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">The taxation page</a> has the other classes. An exit load may apply too, up to a ceiling of 3%; <a href=\"/learn/knowledge/mutual-funds/exit-load-redemption-and-settlement\">the exit load page</a> explains when.</p><h3>Rules still to come</h3><p>A Common Advertisement Code starts on 8 April 2027. It is added to the present advertisement rules for fund houses, so the lines about a manager's other schemes stay. In February 2026 SEBI did not accept a request to let fund houses waive compulsory leave for managers and dealers, and asked AMFI to update its standards. No updated standard was found.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "Fund manager records have been studied in the United States and Britain for decades, and the studies read here urge care with past results and with a change of manager.",
+   "body_html": "<p>None of these studies covers Indian funds, and their figures cannot be carried over to India. An Indian study on the subject was looked for, and none could be read in full. They are reported here as what each one counted, in its own place and period.</p><h3>Skill or luck: United States</h3><p>One study found, for American equity funds from January 1984 to September 2006, that few actively run funds had returns after costs high enough to show skill that covered those costs. It also says that managers with enough skill are probably there, but cannot be told apart from lucky ones by their past record. Before costs, it saw signs of both good and poor skill at the extremes. Ranking funds on a short past record, it warns, largely ranks chance.</p><p>A paper of March 2026 in the Federal Reserve's staff working paper series looked at American equity funds from 1999 to 2023. It splits past extra return into two parts. The part it calls skill lasted very little from one period to the next. The other part, which it calls efficiency, lasted longer, and the authors found that looking at the two apart predicted later extra return better. The cover calls such papers preliminary material meant to draw comment.</p><h3>Does success last: Britain</h3><p>Britain's Financial Conduct Authority concluded in 2017 that there is little evidence in academic work that funds ahead of the market go on being ahead. Where past results do last, it wrote, they are poor results. It added that weaker funds were more likely to be closed or merged into better ones. A list of the funds alive today is therefore a list of survivors.</p><h3>After a change of manager: Britain</h3><p>One study examined more than 900 changes of manager in British funds run by a single person, between 1997 and 2011. The paper prints two slightly different totals, so no exact number is given here. Results were measured against benchmarks. Among all equity funds taken together, the 12 months after the change were 0.15% a month better than the 12 months before.</p><p>That average hides two opposite movements. In the tenth of equity funds with the best year before the change, results fell by 1.56% a month. In the tenth with the worst year, they rose by 1.77% a month. The authors read this as houses replacing weak managers with some success, and finding it hard to replace strong ones.</p><p>Two cautions belong beside it. The paper itself notes that studies of this kind cannot separate the manager's part from the company's. And this is FinLit's own caution: in any group picked for an extreme year, some movement towards the middle can be expected by chance alone.</p><h3>Own money in the fund: United States</h3><p>A working paper of August 2006, discussed at seminars in London and the United States, covered 1,406 funds with ownership figures for the end of 2004 and left out money-market funds. In 57% of cases the managers held nothing in the funds they ran. Returns in 2005 were higher where they held more: between 2.4 and 5 basis points for each basis point of the fund they owned. A basis point is one hundredth of one per cent. Funds reported holdings only as ranges, so the authors had to estimate the amounts.</p><p>The authors could not tell whether owning units makes managers work better, or whether managers buy into funds they expect to do well. The result covers one year of returns.</p><h3>How India's papers differ</h3><p>At the time of that paper, American funds reported only a range for each manager's holding, seven ranges in all, the highest starting above $1,000,000. India's SID gives the total of the scheme's managers in units and rupees. India also makes part of the holding compulsory, so an amount in an Indian SID mixes duty and choice. The American finding was about holdings that its authors took to be mostly voluntary.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Five fund manager cases show what the papers reveal: two notices, a return table, three ways to show own money, and two front running matters that concern dealers.",
+   "body_html": "<h3>Case 1: Two notices of a change, March 2026</h3><p><b>HSBC.</b> A notice dated 17 March 2026 changed who runs HSBC Multi Asset Allocation Fund from the next day. A manager for arbitrage was added. The five people already named, for equity, gold and silver, fixed income and foreign securities, all stayed.</p><p><b>Quantum.</b> An addendum dated 25 March 2026 changed two schemes from 1 April 2026, seven days later. The first-named manager left both lists. Two people who were already on the lists became the fund managers: one had run the fixed income part of one scheme and been associate manager of the other, and the second had been associate manager of both. The addendum says that the trustee company's board approved the change.</p><p><b>What the notices do not say.</b> Neither gives a reason. Both state that all other terms stay as they are, and neither mentions an option to leave without exit load.</p><p><b>How to read them.</b> The two have the same heading and mean different things. The first adds a specialist and removes nobody. The second replaces the person listed first, though with people who knew the schemes. For a reader the useful questions are which part of the portfolio is affected, whether the newcomers were there before, and from which date the old record stops describing the people in charge.</p><h3>Case 2: Time in charge against the return table, September 2026</h3><p><b>What the paper shows.</b> HDFC Large Cap Fund began in October 1996. Its SID prints returns for one, three and five years and since the start, and 17.62% a year for the last of these in the regular plan. The main manager's time is 4 years and 2 months.</p><p><b>What follows.</b> The one-year and three-year lines fall wholly within that time. The five-year line includes about 10 months from before it, and the figure since the start nearly 26 years. The 17.62% is a true figure about the scheme and says very little about the present team.</p><p><b>What it does not show.</b> It does not say who ran the scheme earlier. It does not say what the main manager changed, or what the committee, the analysts or the market contributed. The SID lists two other schemes for the same person, one of them shared, and their returns stand in their own documents.</p><p><b>A second paper helps.</b> For another scheme, Franklin India Large Cap Fund, the SID gives times of 4 years and 11 months, 2 years and 10 months, and 4 years and 11 months. The scheme summary gives the dates behind them: 18 October 2021, 1 December 2023 and 18 October 2021. A date can be laid over a return period exactly. A rounded length cannot.</p><h3>Case 3: Three houses, three ways to show own money, autumn 2026</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fund house and scheme</th><th>What is printed</th><th>Who is counted</th></tr></thead><tbody><tr><td>PPFAS, flexi cap fund, 30 November 2026</td><td>₹686.42 crore</td><td>People the house calls insiders</td></tr><tr><td>PPFAS, same fund and date</td><td>₹11,37,76,906.76</td><td>Staff units under SEBI's rule, direct plan</td></tr><tr><td>HDFC Large Cap Fund, 30 September 2026</td><td>₹1,10,73,423.41; ₹52,333.69; ₹12,080.58</td><td>Each of the three managers, with compulsory units, if any, included</td></tr><tr><td>Franklin India Large Cap Fund, SID of 30 November 2026</td><td>₹1,39,85,658.22</td><td>The scheme's managers together</td></tr></tbody></table></div><p><b>Why they cannot be compared.</b> The first row covers a group that the factsheet read does not define. The second covers all staff who fall under the rule. The third gives one line for each manager, with compulsory units, if any, included, and the fourth one total for a team of three. The dates differ too. Setting the first row beside the last would compare the answers to two different questions.</p><p><b>What SEBI's format asks for.</b> Only the last kind: the total of the scheme's managers in that scheme, in units and rupees. Anything beyond it is the house's own choice of layout. Holdings of directors and other key staff are in another paper, the statement of additional information, as on 31 May.</p><p><b>What can be taken from them.</b> Each figure can be followed over time within its own series. Between houses they are examples of layout, and no conclusion about any house is drawn from them here.</p><h3>Case 4: Orders of Axis Mutual Fund and trades ahead of them, 2021 to 2026</h3><p><b>The matter is open.</b> What follows is what the orders read here decided, each at its own stage. SEBI looked at trades from 1 April 2021 to 31 March 2022 that appeared to run ahead of the fund house's orders. On 28 February 2023 it passed an interim order together with a notice asking those named to explain. Such an order is passed before the other side is heard, so it is not a final finding.</p><p><b>The final order of 24 July 2026</b> is on SEBI's listing of orders, but its text was not opened for this page. It is told here only through a later SEBI order of 3 November 2026. As reported there, it found that the then chief dealer had shared non-public information on coming orders, and that another person used it to trade first in several accounts. The parts quoted bar five persons and one partnership firm from the securities market for three years, with fines of ₹10 lakh to ₹40 lakh each. They also say that the allegations did not show a specific amount of loss to investors.</p><p><b>What was ordered against the former chief dealer is known only in part.</b> The parts quoted count that person among those liable for the wrongful gains in two of the accounts. The quotation leaves entries out, so it does not show whether a ban or a fine was ordered as well.</p><p><b>The order of 3 November 2026</b> is a separate one, about brokers. It fined two stock brokers and one director of each ₹10 lakh apiece for making the trades possible through their terminals. The proceedings against six other directors ended without a penalty. For the five whose cases were examined, the order found nothing on record beyond the fact that they were directors.</p><p><b>An order of 6 November 2026</b> concerns another broker, and one client whose trades were suspected to run ahead of the same fund house. It fined the broker ₹3 lakh for failures over order records, trading terminals and the audit of its agent. Whether the broker appealed was not checked. An order of 22 July 2026 about certain clients of a broker was not read.</p><p><b>Where it stands.</b> One of those fined on 3 November had appealed against the final order to the Securities Appellate Tribunal. No stay had been given by that day, so the final order was in force while the appeal was open. The outcome could not be checked.</p><p><b>What it shows about roles.</b> The person at the centre was a dealer, the one who carries out orders. A scheme's list of fund managers does not show who its dealers are.</p><h3>Case 5: A dealer at HDFC Asset Management Company, 2010 to 2018</h3><p><b>What happened.</b> SEBI passed an interim order on 17 June 2010 and told the fund's trustees to set up a committee to look at the dealer's other trades. On 24 July 2014 it barred the dealer and at least two others from the market for ten years, counted from June 2010. The Securities Appellate Tribunal dismissed the appeals on 21 December 2017.</p><p><b>The later order.</b> On 27 July 2018 SEBI dealt with more such trades. It found that the dealer had passed on the house's orders and that others had traded ahead of them. The order says that this cost the fund house and other investors a better price. Six persons and accounts were told to give up their gains, with simple interest at 12% a year. The investigation covered ten years, from June 2000 to June 2010.</p><p><b>Where it ended is not known here.</b> The dealer and one other told SEBI that they had gone to the Supreme Court, and no stay had been given when SEBI passed its order of 2018. The outcome was not found by one web search limited to the sites of the court, the tribunal and SEBI. The case took more than eight years from the first order to the last one read, which is a reason to give the date and stage of any order before repeating it.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "A change of fund manager alters what an investor's old figures describe, and by itself does not change the scheme's objective, limits or tax treatment.",
+   "body_html": "<h3>For someone who holds the units</h3><p>The two notices read here ask nothing of unit holders. The units, the NAV and the objective are not altered by the notice. What has changed is the evidence. A record of five years under one person is now a record of the scheme under somebody else, and a newcomer's own record in this scheme starts at zero.</p><p>That makes some questions fresh. Did the one who left run the whole portfolio, or a part? Was the successor already on the team? Does the approach in the SID still match the portfolio files three and six months later? Has the turnover jumped, which may bring trading costs? None of these can be answered on the first day; later scheme documents and portfolio files may help with some of them.</p><p>Leaving has a price that can be worked out beforehand. Assume units of an equity-oriented fund worth ₹2,00,000 and held for less than 12 months, a gain of ₹40,000, and an exit load of 1%. The load is ₹2,000. Tax at 20% on the gain is ₹8,000, before surcharge and cess, and leaving aside the small effect of the load on the gain. Together that is ₹10,000. The load is taken when the units are sold, and the tax is part of that year's income tax. Whether that price is worth paying is a personal question, and a SEBI-registered investment adviser is the person who may advise on it.</p><h3>For someone who is comparing schemes</h3><p>A return table can put a scheme whose people have been there throughout beside one whose people arrived this spring, without a word about it. Adding one column, months in charge, changes how the table reads. FinLit's <a href=\"/learn/tools/mutual-fund-score\">Mutual Fund Score</a> has a page that explains how the score is made up and what it leaves open; a manager's starting date is worth noting beside any score built on past figures. The <a href=\"/learn/tools/mf-portfolio\">mutual fund portfolio tool</a> helps in a different way: two schemes run by one person may own many of the same shares, and the tool shows how much several funds have in common.</p><h3>For fund houses</h3><p>Houses choose how much weight to put on names. A house that builds its message around one person has more to explain when that person leaves. One that describes a process has to show that the process exists. The rules ask for parts of such a process: a committee, written reasons, named duties for each post since 1 January 2022, and an order trail that can be checked afterwards.</p><p>SEBI also asked houses to offer “Change in Fund Manager” among the reasons an investor can tick on cancelling a systematic investment plan online. No count of how often it is ticked was looked for.</p><h3>For the market</h3><p>Large orders move prices, so knowledge of them has value, and that is why so many rules on managers and dealers are about information. SEBI took up 49 front running cases in 2025-26, against 44 the year before, and completed 51 in each year. These figures cover the whole securities market and not only fund houses. They count cases, and cannot show how much goes undetected.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "Fund manager analysis can mislead in several ways: short periods, shared decisions, missing reasons, survivors in the lists and own-money figures that measure different things.",
+   "body_html": "<h3>Reading too much into a name</h3><ul><li><b>Presence taken for cause.</b> A manager was there while the return was made. So were the analysts, the committee, the money flowing in, and the market.</li><li><b>A short time.</b> An American study warns that ranking funds on a short past record largely ranks chance.</li><li><b>Chosen dates.</b> A comparison that starts at a low point flatters whoever arrived then. The date of appointment is itself such a starting point.</li><li><b>A new mandate in the middle.</b> If the asset table or the benchmark changed in the same year, before and after describe two different schemes.</li><li><b>Only the schemes that survived.</b> The list of a manager's other schemes shows those that exist now. Closed or merged ones are gone.</li><li><b>Three highest and three lowest.</b> An advertisement with more than six other schemes shows six of them. The middle is left out, and the total number is the hint.</li></ul><h3>Reading too much into own money</h3><p>A large holding can be the result of a large salary and a compulsory rule. A small one can belong to someone who joined last month, or who looks after gold in dozens of schemes. A total for a team does not say how it is split. The American paper found a link between holdings and one year of returns and could not say which caused which. The line in the SID is worth writing down, and it is not a score.</p><h3>What the papers leave out</h3><p>The papers read here give no reason for a change. They do not say how a team divides its votes, how much freedom the chief investment officer leaves, or whether another change is near. They do not list past managers: the SID and the scheme summary show those in charge now. The rest has to be pieced together from old notices and old documents, if the house still shows them.</p><p>Rules reduce some dangers without removing them. In the two dealing cases trades went on after front running had been barred for staff in 2001. The systems that must raise alerts are recent, and the reader of a fact sheet cannot see how well they work.</p><h3>The opposite mistake</h3><p>It is also possible to make too little of a change. If one person ran a concentrated portfolio by personal judgement and leaves with the analysts, a scheme with the same name may become a different product. A calm notice in a standard form looks the same in both situations. That is why the portfolio files after the change are worth reading beside the notice.</p><p>The manager is not on the list of fundamental attributes, and no SEBI text read here says whether a new manager opens an exit without load. The scheme documents read here do not promise that a manager will stay.</p>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "Fund manager changes can be followed with a short calendar and one sheet of notes, filled in from notices, scheme documents and quarterly figures.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>When</th><th>What to look at</th><th>Where</th></tr></thead><tbody><tr><td>When a notice appears</td><td>Who came, who left, which part, from which day</td><td>Notices on the fund house's website</td></tr><tr><td>Month-ends after a change</td><td>Number of holdings, largest sectors, cash, turnover</td><td>Portfolio files and factsheet</td></tr><tr><td>Within 10 calendar days of each quarter's end</td><td>Holdings of designated persons, trustees and their close relatives in the house's schemes, as a total</td><td>The stock exchanges' websites, the place named for the first figures</td></tr><tr><td>Within 15 calendar days of each quarter's end</td><td>Compulsory staff investment in each scheme, as one total</td><td>Stock exchanges' websites</td></tr><tr><td>At each new SID</td><td>Time in charge, other schemes, own investment</td><td>SID; scheme summary for the dates</td></tr><tr><td>Within a month of 31 March</td><td>Combined pay figures without names</td><td>Pay page of the fund house</td></tr><tr><td>On 8 April 2027</td><td>The Common Advertisement Code begins</td><td>SEBI's circular of 18 December 2026</td></tr></tbody></table></div><p>By FinLit's count, the figures for the quarter to 31 December 2026 are due by 10 January 2027 for holdings and by 15 January 2027 for compulsory investment. The pay page for the year to 31 March 2027 is due by 30 April 2027. It will be the first for a financial year that ends after the names were dropped.</p><h3>A sheet for one scheme</h3><p>The sheet has room for facts and dates, and no box for a verdict. An empty line is better than a guess. A new sheet is started when a manager changes, and the old one is kept beside it, so that the two periods stay apart.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Line</th><th>What to write down</th><th>Source</th></tr></thead><tbody><tr><td>1</td><td>Each manager, part of the portfolio covered, starting date</td><td>SID; scheme summary</td></tr><tr><td>2</td><td>Last change: date of notice, date of effect, who left</td><td>Notices</td></tr><tr><td>3</td><td>Months in charge within the 1-, 3- and 5-year periods</td><td>Lines 1 and the return table</td></tr><tr><td>4</td><td>Return and benchmark for those periods, same plan, same dates</td><td>SID or factsheet</td></tr><tr><td>5</td><td>The same comparison for the manager's other schemes</td><td>Their own SIDs; performance advertisements</td></tr><tr><td>6</td><td>Holdings, top sectors, cash and turnover before and after</td><td>Portfolio files</td></tr><tr><td>7</td><td>Managers' units in the scheme, with the date and who is counted</td><td>SID, own-investment item</td></tr><tr><td>8</td><td>What could not be found</td><td>Own notes</td></tr></tbody></table></div><p>Line 8 matters as much as the others. For fees and size beside the names, FinLit's <a href=\"/learn/tools/mutual-funds-etfs\">Mutual funds &amp; ETFs</a> page lists each scheme's NAV, size and cost. A unit holder who wants the managers' combined pay can ask the fund house in writing and keep the answer with the sheet.</p>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "Fund manager questions mostly come down to three: who is in charge, since when, and what a new name means for people who already hold units.",
+   "body_html": "<details class=\"kd-dd\"><summary>How can I find out who manages my mutual fund?</summary><div><p>The manager of a mutual fund is named in the scheme information document under “Who manages the scheme?”, in the shorter key information memorandum, and in the scheme summary on AMFI's site. The summary gives the starting date. The factsheet read for this page names them as well. If a notice is newer than the document, the notice counts.</p></div></details><details class=\"kd-dd\"><summary>How do I see whether a fund got a new manager lately, and whether results moved afterwards?</summary><div><p>A recent change of fund manager shows up in the starting dates of the scheme summary and in the notices on the fund house's website. For the results, take the same length of time before and after the date, put the benchmark beside both, and repeat with a longer window. A short period after a change is weak evidence, and the sum cannot show the cause.</p></div></details><details class=\"kd-dd\"><summary>Can I leave a fund without exit load because its manager left?</summary><div><p>A change of fund manager is not in the list of fundamental attributes, whose change opens an exit without load. Neither of the two notices read for this page mentioned one. The Regulations also speak of any other change that would modify the scheme and affect unit holders, and no SEBI text read here says whether a new manager can fall under those words. The scheme's normal exit load terms are in its documents.</p></div></details><details class=\"kd-dd\"><summary>How long should a manager have been in charge before the record means something?</summary><div><p>A fund manager's time in charge has no official minimum for being meaningful. A useful first check is whether the period of the return lies wholly inside that time. Even then, an American study warns that ranking funds on short records largely ranks chance. Several periods, a fair benchmark and the manager's other schemes say more than one long number.</p></div></details><details class=\"kd-dd\"><summary>Does the fund manager alone decide what the fund buys?</summary><div><p>A fund manager decides what to buy and sell, and writes down why, but works inside limits set by others. The scheme's documents set the objective and the asset table. An investment committee and a chief investment officer oversee the work, a dealer places the trades, and risk and compliance staff check.</p></div></details><details class=\"kd-dd\"><summary>Is it a good sign if the manager owns units of the fund?</summary><div><p>A fund manager's own units show that the manager shares in gains and losses. Part of them may be compulsory: at the highest pay band at least 18% of pay after tax goes into units, or at least 22.5% if stock options are left out of the count. One American paper found higher returns in one year where managers held more, but could not say why. No Indian study was read in full.</p></div></details><details class=\"kd-dd\"><summary>Can I find out how much my fund's manager is paid?</summary><div><p>A fund manager's own pay is not shown by name. Since 15 December 2026 the fund house's pay page must give combined figures for groups of staff. As a unit holder you can ask the house for the combined pay of the managers of your schemes, and the answer gives the number of managers and the total for each scheme.</p></div></details><details class=\"kd-dd\"><summary>Does the manager matter in an index fund?</summary><div><p>The manager of an index fund has little to choose, because the fund holds securities in the same proportion as its index. The work lies in copying closely and keeping costs down. How far the fund's return falls short of the index is the figure to look at.</p></div></details><details class=\"kd-dd\"><summary>What is the difference between a fund manager and a dealer?</summary><div><p>A fund manager decides what a scheme buys and sells; a dealer carries out the orders on the terms the market offers. Both follow the same code of conduct and certify this every quarter. The two enforcement cases on this page centre on dealers.</p></div></details><details class=\"kd-dd\"><summary>What does front running by a fund's employee mean?</summary><div><p>Front running of a mutual fund means trading for oneself, or for someone else, with the knowledge that the fund is about to trade in the same security. It is strictly prohibited. It can harm unit holders if the price moves before the fund's own order goes through.</p></div></details><details class=\"kd-dd\"><summary>Do fund managers in India need a licence?</summary><div><p>Fund managers of ordinary schemes were not found to need an NISM certificate under any SEBI rule read here, though the search was limited and NISM's own list did not open. They must be fit and proper persons. For managers of Specialized Investment Funds the Regulations ask for a certificate, and SEBI said in September 2026 that none has been prescribed so far.</p></div></details><h3>Terms</h3><ul><li><b>Tenure:</b> The time for which a person has managed one particular scheme.</li><li><b>Co-manager:</b> One of two or more people who share the running of a scheme.</li><li><b>Dealer:</b> The employee who carries out a fund's orders in the market.</li><li><b>Chief investment officer:</b> The person in charge of investment across all schemes of a fund house.</li><li><b>Investment committee:</b> A group inside the fund house that reviews its investment policy and how schemes meet their objectives.</li><li><b>Front running:</b> Trading ahead of a large order that one knows is coming.</li><li><b>Interim order:</b> A regulator's order passed before the matter is fully heard; it can be confirmed, changed or withdrawn.</li><li><b>Designated employees:</b> The staff, fund managers among them, who must put part of their pay into units.</li><li><b>Lock-in:</b> A time during which units cannot be sold.</li><li><b>Survivors:</b> The funds that still exist, left in a list from which closed and merged ones have dropped out.</li><li><b>Window:</b> The length of time chosen for a comparison before and after a date.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "Fund manager rules, names and figures on this page come from SEBI's texts, fund houses' own papers and foreign studies, read between 24 and 26 December 2026.",
+   "body_html": "<h3>How the page was built</h3><p>Rules were traced from the Regulations and the Master Circular of 2026 back to the circular that began them. Several older starts were read from footnotes of the 1996 Regulations as consolidated to 1 November 2025, and the start of the compulsory staff investment from the Master Circular of June 2024, because the first texts were not found or not opened. If a circular prints no start, the table shows its own date and says so.</p><p>Names, dates and own holdings come from the fund houses' scheme documents, notices and one factsheet. The scheme summary used prints no date and is dated by its file. The schemes were picked because their papers opened and show different layouts, not for their results.</p><p>The gaps to the benchmark are taken from returns printed to two decimals. The sum that takes the five-year return apart starts from printed, rounded returns. All of these are FinLit's calculations, and the assumptions are named beside each example.</p><p>Two of the studies are working papers: the American one of 2006 on managers' own holdings and the Federal Reserve staff paper of 2026. The study on skill and luck was read in a business school's copy of the journal article, and the British study in the university's accepted version.</p><h3>What could not be found or confirmed</h3><ul><li>The text of SEBI's final order of 24 July 2026 on trades ahead of Axis Mutual Fund's orders. SEBI's listing shows its title and date, but no address for the text was found, and it is told here only through SEBI's order of 3 November 2026. The listing also shows an order of 22 July 2026 about certain clients of a broker, which was not read. The tribunal's site was closed to FinLit on 26 December 2026, so the state of the appeal was not checked.</li><li>The outcome in the Supreme Court of the appeals in the HDFC Asset Management Company dealer's case.</li><li>SEBI's circulars of 25 June and 20 September 2021 on staff investment, its circular of 5 August 2024 on market abuse, and AMFI's standards made under it.</li><li>A SEBI rule that asks managers of ordinary schemes for an NISM certificate.</li><li>A text that says how long before a change of manager the notice must appear, or that gives an exit without load for one.</li><li>An Indian study on changes of manager, on managers' own holdings or on lasting results that could be read in full.</li><li>Any study read in full that compares teams with single managers.</li></ul><h3>What is left to other pages</h3><p>Scheme documents, portfolio files, rolling returns, benchmarks, exit load, taxation and the full ten-step study of a fund have pages of their own, linked where each comes up.</p>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "mc",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds as on March 20, 2026, HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026",
+   "section": "paras 1.2.2, 1.9.1, 3.11, 6.12, 7.6, 7.8, 7.14 to 7.18, 7.26, 14.2.6, 22.1; risk framework annexure; SID, KIM and SAI formats",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "regs26",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 2026, as amended to 10 October 2026",
+   "section": "regs 1(2), 12, 16, 21, 22, 49; Fourth Schedule, Part B",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792659909505.pdf",
+   "published": "2026-10-10",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "regs96",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 1996, consolidated to 1 November 2025 (now replaced)",
+   "section": "regs 18(15A), 24, 25, 49U to 49X; Fifth Schedule, Part B; footnotes",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768571780322.pdf",
+   "published": "2025-11-01",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "letters",
+   "publisher": "SEBI",
+   "document": "Policy related Letters and Emails issued by SEBI as on March 20, 2026",
+   "section": "items 59, 69, 132, 143, 187, 190, 192, 199",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/mar-2026/Policy%20related%20Letters%20and%20Emails%20issued%20by%20SEBI%20as%20on%20March%2020%202026_p.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "mc24",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds, June 2024 edition (page heads print \"as on March 31, 2024\")",
+   "section": "para 6.10 and footnotes 237, 238",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2024/1719488538007.pdf",
+   "published": "2024-06-27",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2000",
+   "publisher": "SEBI",
+   "document": "Circular MFD/CIR/6/73/2000, Recording of investment decisions by Mutual Funds",
+   "section": "whole",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/cirmf62000_p.pdf",
+   "published": "2000-07-27",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2001",
+   "publisher": "SEBI",
+   "document": "Circular MFD/CIR No.4/216/2001, Investment/Trading in Securities by Employees of AMCs and Mutual Fund Trustee Companies",
+   "section": "whole",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/CIR04MF2001_h.html",
+   "published": "2001-05-08",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2008",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/IMD/CIR No. 5/126096/08 on the SID, SAI and KIM",
+   "section": "para 5",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/mfdcir0508_h.html",
+   "published": "2008-05-23",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2012",
+   "publisher": "SEBI",
+   "document": "Circular Cir/IMD/DF/7/2012, Circular for Mutual Funds",
+   "section": "section B",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1330427564505.pdf",
+   "published": "2012-02-28",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2016",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF2/CIR/P/2016/42",
+   "section": "paras B.1, B.2, C and the closing paragraph on effective dates",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1458300086490.pdf",
+   "published": "2016-03-18",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2017",
+   "publisher": "SEBI",
+   "document": "Circular CIR/IMD/DF/23/2017, Review of advertisement guidelines for Mutual Funds",
+   "section": "paras A and C",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1489580582241.pdf",
+   "published": "2017-03-15",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2020",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF2/CIR/P/2020/175, Circular on Mutual Funds",
+   "section": "paras 2 and 3",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2020/1600340944693.pdf",
+   "published": "2020-09-17",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2021k",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF2/CIR/P/2021/024",
+   "section": "para 10 and section D",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2021/1614862755176.pdf",
+   "published": "2021-03-04",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2021a",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/IMD-I/DOF5/P/CIR/2021/553, Alignment of interest of Key Employees of AMCs with the unitholders",
+   "section": "whole",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2021/1619614807999.pdf",
+   "published": "2021-04-28",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2021r",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/IMD-1 DOF2/P/CIR/2021/630, Risk Management Framework for Mutual Funds",
+   "section": "paras 5 to 7",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2021/1632747917045.pdf",
+   "published": "2021-09-27",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2021t",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/IMD-I DOF5/P/CIR/2021/654, Investment/Trading in securities by employees and Board members of AMCs and Trustees",
+   "section": "paras 2 and 3",
+   "url": "https://www.sebi.gov.in/legal/circulars/oct-2021/investment-trading-in-securities-by-employees-and-board-members-of-amc-s-and-trustees-of-mutual-funds_53618.html",
+   "published": "2021-10-28",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2023",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/IMD-RAC-2/P/CIR/2023/000175, Simplification and streamlining of Offer Documents",
+   "section": "paras 5 and 6; SID format, Part II E and H",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2023/1698840059596.pdf",
+   "published": "2023-11-01",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2024s",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/IMD-RAC-2/P/CIR/2024/000015, Offer Documents, extension of timelines (scanned)",
+   "section": "para 2",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2024/1710243621710.pdf",
+   "published": "2024-03-12",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2024f",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/IMD-PoD-2/P/CIR/2024/30, Fund manager for schemes investing in commodities and overseas securities",
+   "section": "paras 2.1 and 2.2",
+   "url": "https://www.sebi.gov.in/legal/circulars/apr-2024/ease-of-doing-business-fund-manager-for-mutual-fund-schemes-investing-in-commodities-and-overseas-securities-_83120.html",
+   "published": "2024-04-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2024p",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2024/144, Inclusion of Mutual Fund units in the PIT Regulations",
+   "section": "paras 1 to 4",
+   "url": "https://www.sebi.gov.in/legal/circulars/oct-2024/inclusion-of-mutual-fund-units-in-the-sebi-prohibition-of-insider-trading-regulations-2015_87833.html",
+   "published": "2024-10-22",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "pit",
+   "publisher": "SEBI",
+   "document": "SEBI (Prohibition of Insider Trading) Regulations, 2015, consolidated text posted August 2026",
+   "section": "Chapter IIA, regs 5A to 5F, footnote 62",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786963663321.pdf",
+   "published": "2025-03-12",
+   "read": "2026-12-26",
+   "date_note": "the text prints its last amendment as March 12, 2025; the file is in the August 2026 folder"
+  },
+  {
+   "id": "c2025",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2025/36, relaxation of the alignment of interest framework",
+   "section": "paras 1 to 3",
+   "url": "https://www.sebi.gov.in/legal/circulars/mar-2025/facilitating-ease-of-doing-business-relating-to-the-framework-on-alignment-of-interest-of-the-designated-employees-of-the-asset-management-company-amc-with-the-interest-of-the-unitholders-_92842.html",
+   "published": "2025-03-21",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "faqsif",
+   "publisher": "SEBI",
+   "document": "FAQs for Specialized Investment Funds, Part B and C",
+   "section": "question C5, p. 15",
+   "url": "https://www.sebi.gov.in/sebi_data/faqfiles/sep-2026/1790074573227.pdf",
+   "published": "2026-09-22",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2026p",
+   "publisher": "SEBI",
+   "document": "Circular HO/24/13/15(6)2026-IMD-POD-1 I/27906/2026, disclosures relating to executive remuneration by AMCs",
+   "section": "paras 1 to 6; Annexures A and B",
+   "url": "https://www.sebi.gov.in/legal/circulars/dec-2026/rationalisation-and-harmonisation-of-disclosures-relating-to-executive-remuneration-by-amcs_106292.html",
+   "published": "2026-12-15",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2026ad",
+   "publisher": "SEBI",
+   "document": "Circular HO/38/14/(8)2026-MIRSD-POD/I/28230/2026, Common Advertisement Code",
+   "section": "paras 2, 4 to 11, 13, 15",
+   "url": "https://www.sebi.gov.in/legal/circulars/dec-2026/common-advertisement-code-for-specified-sebi-regulated-entities_106360.html",
+   "published": "2026-12-18",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ar26",
+   "publisher": "SEBI",
+   "document": "Annual Report 2025-26, Chapter 10",
+   "section": "Table 10.5",
+   "url": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2010.pdf",
+   "published": "2026-08",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "itact",
+   "publisher": "Parliament of India (Lok Sabha; bill text hosted on sansad.in)",
+   "document": "The Income-tax Bill, 2025 as passed by both Houses; cover prints assent on 21 August 2025 (the Income-tax Act, 2025)",
+   "section": "ss 2(101), 196, 197, 198",
+   "url": "https://sansad.in/getFile/BillsTexts/LSBillTexts/PassedBothHouses/Income828202553007PM.pdf?source=legislation",
+   "published": "2025-08-21",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "hsbc",
+   "publisher": "HSBC Mutual Fund",
+   "document": "Notice Cum Addendum, change in fund management responsibilities, HSBC Multi Asset Allocation Fund",
+   "section": "whole",
+   "url": "https://www.assetmanagement.hsbc.co.in/assets/documents/mutual-funds/en/fb88ea1f-b22b-4a90-846b-ac99b3439ccd/march-17-2026-notice-cum-addendum-change-in-fund-management-responsiblities.pdf",
+   "published": "2026-03-17",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "quantum",
+   "publisher": "Quantum Mutual Fund",
+   "document": "Notice Cum Addendum No. 04/2026, change in fund management responsibilities",
+   "section": "whole",
+   "url": "https://www.quantumamc.com/regulatory-document/Addendum-And-News/0/460",
+   "published": "2026-03-25",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "sidh",
+   "publisher": "HDFC Mutual Fund (hosted by AMFI)",
+   "document": "Scheme Information Document, HDFC Large Cap Fund",
+   "section": "Part II, items E, G and H",
+   "url": "https://portal.amfiindia.com/spages/873.pdf",
+   "published": "2026-11-25",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "sidf",
+   "publisher": "Franklin Templeton Mutual Fund (filed on the AMFI portal)",
+   "document": "Scheme Information Document, Franklin India Large Cap Fund",
+   "section": "Part II, items E, G and H",
+   "url": "https://portal.amfiindia.com/spages/187.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ssdf",
+   "publisher": "Franklin Templeton Mutual Fund (filed on the AMFI portal)",
+   "document": "Scheme Summary Document, Franklin India Large Cap Fund",
+   "section": "fields 18 to 20",
+   "url": "https://portal.amfiindia.com/spages/SSD_187.pdf",
+   "published": "2026-12-02",
+   "read": "2026-12-26",
+   "date_note": "no date printed; the file's own properties give this day"
+  },
+  {
+   "id": "ppfas",
+   "publisher": "PPFAS Mutual Fund",
+   "document": "Factsheet for November 2026",
+   "section": "Parag Parikh Flexi Cap Fund, manager details and \"Skin in the Game\" boxes",
+   "url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-November-2026.pdf?09122026",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "axis",
+   "publisher": "SEBI",
+   "document": "Adjudication order in the matter of front running of the trades of Axis Mutual Fund, Order/JS/YK/2026-27/32823-32832",
+   "section": "paras 1 to 5, 17 to 21, 27, 28, 95, 127 to 131",
+   "url": "https://www.sebi.gov.in/enforcement/orders/nov-2026/adjudication-order-in-the-matter-of-front-running-of-the-trades-of-axis-mutual-fund_105574.html",
+   "published": "2026-11-03",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "hdfcord",
+   "publisher": "SEBI",
+   "document": "Order WTM/MPB/SEBI/EFD/DRA-3/28/2018, front running of the HDFC group's trades",
+   "section": "paras 1 to 5, 12, 13, 31, 51 to 54",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2018/1532705976100.pdf",
+   "published": "2018-07-27",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "khorana",
+   "publisher": "European Corporate Governance Institute (ECGI), Finance Working Paper 148/2007",
+   "document": "Portfolio Manager Ownership and Fund Performance (version of August 2006)",
+   "section": "introduction, sections 2, 3 and conclusion",
+   "url": "https://www.ecgi.global/sites/default/files/2026-10/fin-148-2007_portfolio_manager_ownership_and_fund_performance.pdf",
+   "published": "2006-08",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "city",
+   "publisher": "City Research Online, City St George's, University of London (accepted version; journal: International Review of Financial Analysis, vol. 35, 2014)",
+   "document": "What impact does a change of fund manager have on mutual fund performance?",
+   "section": "abstract, sections 1, 2, 4 and 5; Table 2",
+   "url": "https://openaccess.city.ac.uk/id/eprint/7572/1/Fund%20manager%20Change_IRFA_CRO.pdf",
+   "published": "2014-07",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ff",
+   "publisher": "Tuck School of Business, Dartmouth College (copy of The Journal of Finance, vol. 65 no. 5, October 2010)",
+   "document": "Luck versus Skill in the Cross-Section of Mutual Fund Returns",
+   "section": "abstract and pp. 1915, 1916, 1932, 1933",
+   "url": "https://mba.tuck.dartmouth.edu/bespeneckbo/default/AFA611-Eckbo%20web%20site/AFA611-S8C-FamaFrench-LuckvSkill-JF10.pdf",
+   "published": "2010-10",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "fca",
+   "publisher": "UK Financial Conduct Authority",
+   "document": "Asset Management Market Study, Final Report, MS15/2.3",
+   "section": "paras 1.13 and 1.14",
+   "url": "https://www.fca.org.uk/publication/market-studies/ms15-2-3.pdf",
+   "published": "2017-06",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "feds",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "document": "Finance and Economics Discussion Series 2026-032, Skill and Efficiency in the U.S. Mutual Fund Industry (staff working paper)",
+   "section": "abstract, introduction and note on the cover",
+   "url": "https://www.federalreserve.gov/econres/feds/files/2026032pap.pdf",
+   "published": "2026-03-25",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "mc12",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds SEBI/IMD/MC No.3/10554/2012 of May 11, 2012",
+   "section": "para 6.4.4.3 (f) and footnote 133",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1337083696184.pdf",
+   "published": "2012-05-11",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2011",
+   "publisher": "SEBI",
+   "document": "Circular Cir/IMD/DF/13/2011",
+   "section": "para C(7)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1314009686727.pdf",
+   "published": "2011-08-22",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ordbrk",
+   "publisher": "SEBI",
+   "document": "Adjudication order Order/MS/RG/2026-27/32852-32853, on a stock broker and one client whose trades were suspected to run ahead of Axis Mutual Fund's",
+   "section": "paras 1, 2, 26, 34, 46 and 52",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/ORDER_1793958576.pdf",
+   "published": "2026-11-06",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "finlit",
+   "publisher": "FinLit",
+   "document": "Assumptions and method for the worked examples on this page",
+   "section": "amounts and odds named as assumptions beside each example",
+   "url": "https://finlitventures.com/learn/tools/mf-portfolio",
+   "published": "2026-12-26",
+   "read": "2026-12-26"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The fund manager must make sure that the scheme's money is invested to meet the scheme's objectives and in the interest of unit holders. The duty covers a fund manager whatever the job title, and the chief investment officer too.",
+   "value": null,
+   "unit": "",
+   "source": "regs26",
+   "locator": "reg 22(4)(b)(i), pp. 23 and 24",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f2",
+   "text": "Fund managers must have an adequate basis for each investment decision and are responsible for the investments of the funds they manage.",
+   "value": null,
+   "unit": "",
+   "source": "regs26",
+   "locator": "Fourth Schedule, Part B, clause 3(a)(i), p. 74",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f3",
+   "text": "Dealers, not fund managers, carry out the trades. They must get the best available terms in the interest of all unit holders.",
+   "value": null,
+   "unit": "",
+   "source": "regs26",
+   "locator": "reg 22(4)(c), p. 24",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f4",
+   "text": "SEBI told AMFI in February 2021 that responsibility for investment decisions stays with fund managers. A dealer who sees a trade that on its face does not serve unit holders must ask the fund manager for a documented clarification.",
+   "value": null,
+   "unit": "",
+   "source": "letters",
+   "locator": "item 59.3 (letter of 9 February 2021), p. 61",
+   "as_of": "2021-02-09"
+  },
+  {
+   "id": "f5",
+   "text": "The chief executive officer is responsible for all risks, both of the fund house and of each scheme, and sets the risk appetite framework for schemes.",
+   "value": null,
+   "unit": "",
+   "source": "mc",
+   "locator": "risk framework annexure, 1.1.2.2.1, p. 358",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f6",
+   "text": "The chief investment officer handles daily management of investment risk across all schemes and defines the specific responsibility of each fund manager.",
+   "value": null,
+   "unit": "",
+   "source": "mc",
+   "locator": "risk framework annexure, 1.1.2.2.3, pp. 359 and 360",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f7",
+   "text": "The fund manager handles daily investment risk of the schemes managed, and needs the chief investment officer's approval to change a scheme's risk appetite within its potential risk class.",
+   "value": null,
+   "unit": "",
+   "source": "mc",
+   "locator": "risk framework annexure, 1.1.2.2.5, pp. 360 and 361",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f8",
+   "text": "The chief risk officer reports on risk independently of the chief investment officer.",
+   "value": null,
+   "unit": "",
+   "source": "mc",
+   "locator": "risk framework annexure, 1.1.2.2.2(ii)(f), p. 359",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f9",
+   "text": "The fund house must set up an investment committee. It reviews the investment policy at set intervals and reviews the plan for meeting the objectives stated in the Scheme Information Document (SID).",
+   "value": null,
+   "unit": "",
+   "source": "mc",
+   "locator": "risk framework annexure, investment risk, p. 367",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f11",
+   "text": "Trustees hold the scheme's money and property in trust for unit holders and are accountable for it.",
+   "value": null,
+   "unit": "",
+   "source": "regs26",
+   "locator": "reg 12(3)(d), p. 15",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f13",
+   "text": "Every half-year the trustees certify to SEBI that there was no self-dealing or front running by trustees, directors or key personnel of the fund house.",
+   "value": null,
+   "unit": "",
+   "source": "regs26",
+   "locator": "reg 12(4)(f)(ii), p. 16",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f14",
+   "text": "The type of scheme, its main objective, its investment pattern and its terms of issue, including fees, are fundamental attributes. The fund manager is not in the list.",
+   "value": null,
+   "unit": "",
+   "source": "mc",
+   "locator": "para 1.9.1, pp. 13 and 14",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f15",
+   "text": "Fund house systems must refuse an order that would breach a legal limit or an allocation limit stated in the SID.",
+   "value": null,
+   "unit": "",
+   "source": "mc",
+   "locator": "para 7.15.3(e), p. 138",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f17",
+   "text": "Trades pooled for several schemes are shared in proportion to each order, at the weighted average price. A departure needs prior written approval of the chief investment officer, the risk officer and the compliance officer.",
+   "value": null,
+   "unit": "",
+   "source": "mc",
+   "locator": "para 7.15.4(c), p. 139",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f18",
+   "text": "The dealing room uses recorded telephone lines only, and mobile phones are not allowed in it.",
+   "value": null,
+   "unit": "",
+   "source": "mc",
+   "locator": "para 7.15.4(a), p. 138",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f19",
+   "text": "An index fund invests in securities in the same proportion as an index.",
+   "value": null,
+   "unit": "",
+   "source": "regs26",
+   "locator": "reg 2(1)(y)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f20",
+   "text": "Orders of index funds, exchange traded funds and schemes run mainly on pre-set rules or models need not go through the fund manager's order system or a dedicated dealer, if the fund house can show that no judgement of the fund manager is needed. Responsibility for the orders stays with the fund manager.",
+   "value": null,
+   "unit": "",
+   "source": "mc",
+   "locator": "para 7.15.3(b), (c) and (f), pp. 137 and 138",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f21",
+   "text": "For schemes that invest in commodities or overseas securities, a dedicated fund manager is optional. The person appointed must have adequate expertise and experience in that market.",
+   "value": null,
+   "unit": "",
+   "source": "c2024f",
+   "locator": "paras 2.1 and 2.2",
+   "as_of": "2024-04-30"
+  },
+  {
+   "id": "f22",
+   "text": "Key personnel include the chief executive, chief investment, risk, information security and operations officers, fund managers, dealers, the compliance officer, the sales head, investor relation officers and other heads of department.",
+   "value": null,
+   "unit": "",
+   "source": "mc",
+   "locator": "para 6.12.2, pp. 92 and 93",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f23",
+   "text": "Directors and key personnel must be fit and proper persons under SEBI's Intermediaries Regulations.",
+   "value": null,
+   "unit": "",
+   "source": "regs26",
+   "locator": "reg 16(2)(b), p. 19",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f24",
+   "text": "Before a scheme is launched, its fund managers must be appointed. Their bio-data, with education and securities market experience, goes to the trustees within 15 calendar days of appointment.",
+   "value": 15,
+   "unit": "calendar days",
+   "source": "regs26",
+   "locator": "reg 22(2)(ii), p. 22",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f25",
+   "text": "The Regulations say that the fund manager of a Specialized Investment Fund must hold the NISM certificate that SEBI specifies.",
+   "value": null,
+   "unit": "",
+   "source": "regs26",
+   "locator": "reg 49(2)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f26",
+   "text": "SEBI's questions and answers of September 2026 say that no NISM certificate has so far been prescribed specifically for fund managers of Specialized Investment Funds.",
+   "value": null,
+   "unit": "",
+   "source": "faqsif",
+   "locator": "question C5, p. 15",
+   "as_of": "2026-09-22"
+  },
+  {
+   "id": "f27",
+   "text": "Fund managers and dealers follow a code of conduct set out in the Regulations. Each files a certificate with the trustees every quarter that the code was followed, or lists the exceptions.",
+   "value": null,
+   "unit": "",
+   "source": "regs26",
+   "locator": "reg 22(4)(b)(ii) and (c)(ii), p. 24",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f28",
+   "text": "The fund manager must record in writing each decision to buy or sell a security, with detailed reasons.",
+   "value": null,
+   "unit": "",
+   "source": "regs26",
+   "locator": "Fourth Schedule, Part B, clause 3(a)(ii), p. 74",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f29",
+   "text": "SEBI has said that the record must be prepared on the fund manager's instruction and approved by the fund manager.",
+   "value": null,
+   "unit": "",
+   "source": "letters",
+   "locator": "item 59.2, pp. 60 and 61",
+   "as_of": "2021-02-09"
+  },
+  {
+   "id": "f31",
+   "text": "The fund manager must not take part in any act that dresses up the NAV artificially.",
+   "value": null,
+   "unit": "",
+   "source": "regs26",
+   "locator": "Fourth Schedule, Part B, clause 3(a)(iii), p. 75",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f32",
+   "text": "The 2026 Regulations added a bar on acts that artificially raise or lower a scheme's valuation or its Macaulay duration. The earlier code, as last consolidated, had no such clause.",
+   "value": null,
+   "unit": "",
+   "source": "regs26",
+   "locator": "Fourth Schedule, Part B, clause 3(a)(iv), p. 75; compared with the 1996 Fifth Schedule, Part B, clause 3.1",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f33",
+   "text": "Fund managers and dealers may not favour one scheme over another when securities, profits or losses are shared out.",
+   "value": null,
+   "unit": "",
+   "source": "regs26",
+   "locator": "Fourth Schedule, Part B, clause 3(b)(iv), p. 75",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f34",
+   "text": "The code requires all communication in market hours to be through recorded channels. Face-to-face talks, including those out of the office, need not be recorded.",
+   "value": null,
+   "unit": "",
+   "source": "regs96",
+   "locator": "Fifth Schedule, Part B, clause 2(b) and footnote 367, p. 123",
+   "as_of": "2025-11-01"
+  },
+  {
+   "id": "f37",
+   "text": "Every quarter, fund managers and other decision makers declare to the trustees that their votes on company resolutions were cast only in the interest of unit holders.",
+   "value": null,
+   "unit": "",
+   "source": "mc",
+   "locator": "para 7.26.13, p. 154",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f38",
+   "text": "A fund house may do certain other business, such as managing pooled money for others. It must then appoint a separate manager for each separate fund, unless objective, allocation and portfolio are the same across the funds. Certain categories of foreign portfolio investor are left out.",
+   "value": null,
+   "unit": "",
+   "source": "regs26",
+   "locator": "reg 21(b)(vi), p. 21",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f39",
+   "text": "SEBI treats a match of at least 70% of portfolio value as enough for this. The manager may never take opposite positions in the schemes managed.",
+   "value": 70,
+   "unit": "% of portfolio value",
+   "source": "mc",
+   "locator": "para 22.1.1, p. 312",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f40",
+   "text": "Where a manager runs both mutual fund schemes and other products, the fund house shows on its website every month the returns of all of them.",
+   "value": null,
+   "unit": "",
+   "source": "mc",
+   "locator": "para 22.1.2(a), p. 312",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f41",
+   "text": "If the yearly returns of that manager's schemes differ by more than 10%, the fund house reports it to the trustee and explains it on its website.",
+   "value": 10,
+   "unit": "%",
+   "source": "mc",
+   "locator": "para 22.1.2(c), p. 312",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f42",
+   "text": "Access persons, a group that includes fund managers, dealers and research analysts, need the compliance officer's approval before they buy or sell securities for themselves. The approval lasts 7 trading days.",
+   "value": 7,
+   "unit": "trading days",
+   "source": "mc",
+   "locator": "paras 7.6.2(b)(iii) and 7.6.3(c), pp. 116 to 118",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f43",
+   "text": "If a scheme of the fund house holds a security, an access person's request to trade in it is cleared only if the mutual fund has not traded in it for at least 15 calendar days.",
+   "value": 15,
+   "unit": "calendar days",
+   "source": "mc",
+   "locator": "para 7.6.4(c)(ii)(II), p. 120",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f45",
+   "text": "Employees are to refrain from profiting from buying and selling the same security within 30 calendar days. If one does, the explanation goes to the compliance officer and then to the boards of the fund house and the trustees.",
+   "value": 30,
+   "unit": "calendar days",
+   "source": "mc",
+   "locator": "para 7.6.3(c)(vi), p. 118",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f47",
+   "text": "Front running means that an employee trades in a security, for themselves or another person, knowing that the fund house also intends to trade in it for its schemes. It is strictly prohibited.",
+   "value": null,
+   "unit": "",
+   "source": "mc",
+   "locator": "para 7.6.4(c)(vi), p. 123",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f48",
+   "text": "Self-dealing means trading on price sensitive information that the employee has because of the job. It is prohibited.",
+   "value": null,
+   "unit": "",
+   "source": "mc",
+   "locator": "para 7.6.4(c)(vii), p. 123",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f50",
+   "text": "An insider may not trade in units of a scheme while holding unpublished information that may have a material effect on its NAV or on unit holders. Trades such as the compulsory staff investment and systematic plans registered at least two months earlier are listed as defences.",
+   "value": null,
+   "unit": "",
+   "source": "pit",
+   "locator": "reg 5D(1)",
+   "as_of": "2025-03-12"
+  },
+  {
+   "id": "f51",
+   "text": "Unpublished price sensitive information about a scheme includes a likely material change in valuation, limits on redemption, winding up, a segregated portfolio, swing pricing, a material change in liquidity or a material default. A change of fund manager is not named in the list, which is not a closed one.",
+   "value": null,
+   "unit": "",
+   "source": "pit",
+   "locator": "reg 5B(1)(f)",
+   "as_of": "2025-03-12"
+  },
+  {
+   "id": "f52",
+   "text": "Fund houses must run a system that raises and examines alerts for market abuse by their employees. It covers chats, emails, dealing room access logs, and camera footage if there is any.",
+   "value": null,
+   "unit": "",
+   "source": "mc",
+   "locator": "para 7.17.1(b) and (c), pp. 140 and 141",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f53",
+   "text": "The chief executive and the chief compliance officer are accountable for that system. The fund house must also have a whistle blower policy.",
+   "value": null,
+   "unit": "",
+   "source": "regs26",
+   "locator": "reg 22(8)(b) and (c), p. 27",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f54",
+   "text": "Part of the pay of designated employees must be invested in units of the schemes in which they have a role. They include fund managers, dealers, research staff, the chief executive, the chief investment officer and heads of department.",
+   "value": null,
+   "unit": "",
+   "source": "mc",
+   "locator": "paras 7.14.1 and 7.14.2, p. 130",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f55",
+   "text": "For fund managers the minimum share depends on yearly pay: nil up to ₹25 lakh, 10% above ₹25 lakh and up to ₹50 lakh, 14% above ₹50 lakh and up to ₹1 crore, and 18% above ₹1 crore. The minimum is worked on pay after income tax and statutory contributions, with employee stock options counted in.",
+   "value": 18,
+   "unit": "% above ₹1 crore",
+   "source": "mc",
+   "locator": "para 7.14.2(a), Option A, pp. 130 and 131",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f56",
+   "text": "A fund house may instead leave stock options out of the count. The minimum shares are then nil, 12.5%, 17.5% and 22.5% for the same pay bands.",
+   "value": 22.5,
+   "unit": "% above ₹1 crore",
+   "source": "mc",
+   "locator": "para 7.14.2(a), Option B, pp. 130 and 131",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f57",
+   "text": "The units are locked in for 3 years, or for the tenure of the scheme if that is shorter.",
+   "value": 3,
+   "unit": "years",
+   "source": "mc",
+   "locator": "para 7.14.7(c), p. 133",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f58",
+   "text": "On resignation or early retirement the lock-in is cut to 1 year from the end of employment, or to the end of the 3 years if that comes first. Units of close-ended schemes stay locked in for the scheme's tenure.",
+   "value": 1,
+   "unit": "year",
+   "source": "mc",
+   "locator": "para 7.14.16(b), p. 135",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f59",
+   "text": "Staff whose only role is in exchange traded funds, index funds, overnight funds, a fund of funds that holds a single exchange traded fund, or close-ended schemes that existed on 30 September 2021 are left out of the compulsory investment.",
+   "value": null,
+   "unit": "",
+   "source": "mc",
+   "locator": "para 7.14.23, p. 136",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f60",
+   "text": "A manager of a single scheme or a single category must put at least half of the compulsory amount in that scheme or category. The rest may go to schemes with the same or higher risk and a similar portfolio.",
+   "value": 50,
+   "unit": "%",
+   "source": "mc",
+   "locator": "para 7.14.8, p. 133",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f62",
+   "text": "If SEBI finds a breach of the code of conduct, fraud or gross negligence, the units can be taken back. They are redeemed and the money goes to the scheme.",
+   "value": null,
+   "unit": "",
+   "source": "mc",
+   "locator": "para 7.14.20(a), p. 135",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f63",
+   "text": "The first circular, of April 2021, asked for at least 20% of the net pay of key employees, whatever the pay, and let nobody redeem in the lock-in on resignation.",
+   "value": 20,
+   "unit": "% of net pay",
+   "source": "c2021a",
+   "locator": "paras 2(i) and 2(v)",
+   "as_of": "2021-04-28"
+  },
+  {
+   "id": "f64",
+   "text": "Junior employees under 35 had a lower share at first: 10% from 1 October 2021 to 30 September 2022 and 15% up to 30 September 2023. Fund managers did not get this easing.",
+   "value": null,
+   "unit": "",
+   "source": "mc24",
+   "locator": "para 6.10.1.1 and footnote 238, p. 172",
+   "as_of": "2024-06-27"
+  },
+  {
+   "id": "f65",
+   "text": "Each scheme's total compulsory staff investment is published every quarter on the stock exchanges' websites, within 15 calendar days of the quarter end. It is one total for the scheme, not a figure for each person.",
+   "value": 15,
+   "unit": "calendar days",
+   "source": "mc",
+   "locator": "para 7.14.22, p. 136",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f66",
+   "text": "Fund houses also publish every quarter the total holdings of designated persons, trustees and their immediate relatives in their own schemes, within 10 calendar days of the quarter end.",
+   "value": 10,
+   "unit": "calendar days",
+   "source": "mc",
+   "locator": "para 7.18.1, p. 142",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f68",
+   "text": "The SID gives each fund manager's name, age, time in charge of the scheme, education, experience over the last 10 years and other schemes managed.",
+   "value": null,
+   "unit": "",
+   "source": "mc",
+   "locator": "Format 5A, Part II, item E, p. 620",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f69",
+   "text": "The Key Information Memorandum (KIM) gives the fund manager's name and how long they have managed the scheme.",
+   "value": null,
+   "unit": "",
+   "source": "mc",
+   "locator": "Format of the KIM, p. 647",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f70",
+   "text": "The SID shows the total investment of the scheme's fund managers in that scheme: units, NAV per unit and market value in rupees.",
+   "value": null,
+   "unit": "",
+   "source": "mc",
+   "locator": "Format 5A, Part II, item H(vi), pp. 621 and 622",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f71",
+   "text": "The Statement of Additional Information (SAI) shows the total invested in each scheme by the fund house's board, by other key personnel and by the fund manager, as on 31 May.",
+   "value": null,
+   "unit": "",
+   "source": "mc",
+   "locator": "Format of the SAI, p. 639",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f72",
+   "text": "The Scheme Summary Document lists each fund manager, whether primary or co-manager, and the date from which they have managed the scheme.",
+   "value": null,
+   "unit": "",
+   "source": "letters",
+   "locator": "item 69 (letter of 28 December 2021), fields 18 to 20",
+   "as_of": "2021-12-28"
+  },
+  {
+   "id": "f73",
+   "text": "An advertisement that shows a scheme's performance must also show the 1-, 3- and 5-year yearly growth of all other schemes of the same manager, each with its benchmark. If the manager has more than six schemes, the total number and the top three and bottom three are shown.",
+   "value": 6,
+   "unit": "schemes",
+   "source": "mc",
+   "locator": "para 14.2.6, p. 234",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f74",
+   "text": "If the manager did not run the scheme for the whole period shown in the advertisement, a footnote must say so.",
+   "value": null,
+   "unit": "",
+   "source": "mc",
+   "locator": "para 14.2.6(c), p. 234",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f75",
+   "text": "A change that is not in a fundamental attribute is made by an addendum shown on the fund house's website immediately. The latest addendum is part of the SID and KIM.",
+   "value": null,
+   "unit": "",
+   "source": "mc",
+   "locator": "para 1.2.2(b), pp. 10 and 11",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f76",
+   "text": "SEBI's list of notices that need no longer be filed with it includes \"Change in fund manager of the scheme\". They must still be published for unit holders.",
+   "value": null,
+   "unit": "",
+   "source": "letters",
+   "locator": "item 190.3 and Annexure A, pp. 267 and 268",
+   "as_of": "2025-08-19"
+  },
+  {
+   "id": "f77",
+   "text": "SEBI asked fund houses to offer \"Change in Fund Manager\" among the reasons an investor can choose on cancelling a systematic investment plan online.",
+   "value": null,
+   "unit": "",
+   "source": "letters",
+   "locator": "item 132.1(c), p. 150",
+   "as_of": "2024-04-01"
+  },
+  {
+   "id": "f78",
+   "text": "Since 15 December 2026 the pay page of a fund house shows combined figures with no names: the chief executive, investment and operations officers together, the ten highest paid together, and all those paid ₹1.02 crore or more in the year.",
+   "value": 1.02,
+   "unit": "₹ crore",
+   "source": "c2026p",
+   "locator": "para 4, revised para 6.13.1",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f79",
+   "text": "A unit holder can ask the fund house for the combined pay of the fund managers of the schemes in which they are invested. The answer gives the number of managers and the total, for each scheme.",
+   "value": null,
+   "unit": "",
+   "source": "c2026p",
+   "locator": "para 4, revised para 6.13.3; Annexure B",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f80",
+   "text": "SEBI gave privacy, misuse of personal information and data protection as the reasons for dropping the names.",
+   "value": null,
+   "unit": "",
+   "source": "c2026p",
+   "locator": "paras 2 and 3",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f81",
+   "text": "Until then the Master Circular asked for the name, designation and pay of those officers, of the ten highest paid, and of each employee paid ₹1.02 crore or more in the year.",
+   "value": 1.02,
+   "unit": "₹ crore",
+   "source": "mc",
+   "locator": "para 6.13.1, p. 93",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f82",
+   "text": "A change in a fundamental attribute, in fees or expenses, or \"any other change that would modify the scheme and affect the interest of unit holders\" needs a message to unit holders and a chance to leave without exit load.",
+   "value": null,
+   "unit": "",
+   "source": "regs26",
+   "locator": "reg 22(9)(c), p. 27",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f83",
+   "text": "HSBC Mutual Fund announced on 17 March 2026 a change in who manages HSBC Multi Asset Allocation Fund from 18 March 2026. A manager for arbitrage was added and the five existing managers stayed.",
+   "value": null,
+   "unit": "",
+   "source": "hsbc",
+   "locator": "whole, p. 1",
+   "as_of": "2026-03-17"
+  },
+  {
+   "id": "f84",
+   "text": "The HSBC notice says that all other terms of the SID and KIM remain unchanged. It mentions no option to leave without exit load.",
+   "value": null,
+   "unit": "",
+   "source": "hsbc",
+   "locator": "whole, p. 1",
+   "as_of": "2026-03-17"
+  },
+  {
+   "id": "f85",
+   "text": "Quantum Mutual Fund's addendum of 25 March 2026 changed the managers of two schemes from 1 April 2026. The first-named manager left the list, and two people already on it became the fund managers.",
+   "value": null,
+   "unit": "",
+   "source": "quantum",
+   "locator": "whole",
+   "as_of": "2026-03-25"
+  },
+  {
+   "id": "f86",
+   "text": "Before the change one of the two was associate fund manager of both schemes. The other was fund manager for fixed income in one and associate fund manager in the other.",
+   "value": null,
+   "unit": "",
+   "source": "quantum",
+   "locator": "table",
+   "as_of": "2026-03-25"
+  },
+  {
+   "id": "f87",
+   "text": "The Quantum addendum changes the SID, the KIM and the SAI, says all other terms remain unchanged, and mentions no option to leave without exit load.",
+   "value": null,
+   "unit": "",
+   "source": "quantum",
+   "locator": "closing paragraphs",
+   "as_of": "2026-03-25"
+  },
+  {
+   "id": "f88",
+   "text": "HDFC Large Cap Fund began on 11 October 1996. Its SID gives the manager listed for the scheme as a whole 4 years and 2 months in charge up to 30 September 2026.",
+   "value": null,
+   "unit": "",
+   "source": "sidh",
+   "locator": "Part II, items E and G, pp. 15 and 20",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f89",
+   "text": "Growth of the regular plan, for one year and yearly over longer periods, was -5.02% over 1 year, 7.01% over 3 years, 9.03% over 5 years and 17.62% since the start.",
+   "value": null,
+   "unit": "",
+   "source": "sidh",
+   "locator": "Part II, item G, p. 20",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f90",
+   "text": "The Nifty 100 Total Returns Index gave -5.18% over 1 year, 7.80% a year over 3 years and 7.06% a year over 5 years.",
+   "value": null,
+   "unit": "",
+   "source": "sidh",
+   "locator": "Part II, item G, p. 20",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f91",
+   "text": "The same SID names two more managers, one for gold and silver instruments and one for overseas investments. Each had 1 month in charge of the scheme.",
+   "value": 1,
+   "unit": "month",
+   "source": "sidh",
+   "locator": "Part II, item E, pp. 15 to 18",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f92",
+   "text": "The manager listed for the scheme as a whole is also listed for two other schemes, one of them co-managed. The list leaves out overseas investments, if any.",
+   "value": 2,
+   "unit": "schemes",
+   "source": "sidh",
+   "locator": "Part II, item E, p. 15",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f93",
+   "text": "The manager for gold and silver instruments is listed for 28 other schemes and the manager for overseas investments for 46.",
+   "value": null,
+   "unit": "",
+   "source": "sidh",
+   "locator": "Part II, item E, pp. 15 to 18",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f94",
+   "text": "Franklin India Large Cap Fund names three managers, with 4 years and 11 months, 2 years and 10 months, and 4 years and 11 months in charge at 30 September 2026. The third is for foreign securities.",
+   "value": null,
+   "unit": "",
+   "source": "sidf",
+   "locator": "Part II, item E, pp. 14 and 15",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f95",
+   "text": "The Scheme Summary Document of that fund gives the same three managers and their starting dates: 18 October 2021, 1 December 2023 and 18 October 2021. It calls them co-managers.",
+   "value": null,
+   "unit": "",
+   "source": "ssdf",
+   "locator": "fields 18 to 20",
+   "as_of": "2026-12-02"
+  },
+  {
+   "id": "f96",
+   "text": "PPFAS Mutual Fund says that insiders held ₹686.42 crore of Parag Parikh Flexi Cap Fund at 30 November 2026. The fund had ₹1,61,562.09 crore in all.",
+   "value": 686.42,
+   "unit": "₹ crore",
+   "source": "ppfas",
+   "locator": "skin in the game box and fund details",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f97",
+   "text": "The same factsheet shows the staff units held under SEBI's rule separately: 1,167,609.66 units of the direct plan worth ₹11,37,76,906.76.",
+   "value": 113776906.76,
+   "unit": "₹",
+   "source": "ppfas",
+   "locator": "SEBI Skin in the Game box",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f98",
+   "text": "PPFAS names seven managers of the fund. Two have run it since it began, one since 2022, one since 2023 and three since 1 September 2025.",
+   "value": 7,
+   "unit": "managers",
+   "source": "ppfas",
+   "locator": "Fund Manager Details",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f99",
+   "text": "HDFC Large Cap Fund's three managers held 9,532.04 units worth ₹1,10,73,423.41, 45.05 units worth ₹52,333.69 and 10.40 units worth ₹12,080.58. The figures include units held under SEBI's rule, if there are any.",
+   "value": null,
+   "unit": "",
+   "source": "sidh",
+   "locator": "Part II, item H, aggregate investment",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f100",
+   "text": "Franklin India Large Cap Fund shows one total for its managers: 13,091.26 units worth ₹1,39,85,658.22.",
+   "value": 13985658.22,
+   "unit": "₹",
+   "source": "sidf",
+   "locator": "Part II, item H(iv)",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f101",
+   "text": "SEBI examined trades from 1 April 2021 to 31 March 2022 that looked like front running of Axis Mutual Fund's orders, after its surveillance system raised alerts.",
+   "value": null,
+   "unit": "",
+   "source": "axis",
+   "locator": "para 1",
+   "as_of": "2026-11-03"
+  },
+  {
+   "id": "f102",
+   "text": "The first step was an interim order without hearing the other side, joined to a show cause notice, on 28 February 2023. It rested on allegations of possible front running.",
+   "value": null,
+   "unit": "",
+   "source": "axis",
+   "locator": "submissions of Noticees 1 to 6, paras a and b",
+   "as_of": "2026-11-03"
+  },
+  {
+   "id": "f103",
+   "text": "SEBI's final order came on 24 July 2026. As a later SEBI order reports it, the final order found that the then chief dealer had shared non-public information on impending orders, and that another person used it to trade first in several accounts.",
+   "value": null,
+   "unit": "",
+   "source": "axis",
+   "locator": "paras 5(a) and 27",
+   "as_of": "2026-11-03"
+  },
+  {
+   "id": "f104",
+   "text": "The final order, as quoted later, says the whole impounded amount was deposited and that the allegations did not indicate the amount of a specific loss to investors.",
+   "value": null,
+   "unit": "",
+   "source": "axis",
+   "locator": "para 127, quoting para 196 of the final order",
+   "as_of": "2026-11-03"
+  },
+  {
+   "id": "f105",
+   "text": "The parts quoted bar five persons and one partnership firm from the securities market for 3 years and fine them ₹10 lakh to ₹40 lakh each. They count the former chief dealer among those liable for the wrongful gains in two of the accounts. The quotation leaves out other entries, so it does not show whether the chief dealer was barred or fined.",
+   "value": 3,
+   "unit": "years",
+   "source": "axis",
+   "locator": "para 127, quoting paras 190 and 197 of the final order",
+   "as_of": "2026-11-03"
+  },
+  {
+   "id": "f106",
+   "text": "On 3 November 2026 a SEBI adjudicating officer fined two stock brokers and one director of each ₹10 lakh apiece for their part. The proceedings against six other directors ended without a penalty.",
+   "value": 10,
+   "unit": "₹ lakh each",
+   "source": "axis",
+   "locator": "paras 11 to 14, 117, 124, 130 and 131",
+   "as_of": "2026-11-03"
+  },
+  {
+   "id": "f107",
+   "text": "One of those fined had appealed against the final order to the Securities Appellate Tribunal (Appeal No. 285 of 2026). On 3 November 2026 the order was not stayed.",
+   "value": null,
+   "unit": "",
+   "source": "axis",
+   "locator": "para 28",
+   "as_of": "2026-11-03"
+  },
+  {
+   "id": "f108",
+   "text": "SEBI found that an equities dealer of HDFC Asset Management Company passed on the fund house's orders, and that others traded ahead of them. SEBI's investigation covered June 2000 to June 2010.",
+   "value": null,
+   "unit": "",
+   "source": "hdfcord",
+   "locator": "paras 1 and 45 to 50",
+   "as_of": "2018-07-27"
+  },
+  {
+   "id": "f109",
+   "text": "It began with an interim order of 17 June 2010. That order also told the trustees of HDFC Mutual Fund to set up a committee to examine the dealer's other trades.",
+   "value": null,
+   "unit": "",
+   "source": "hdfcord",
+   "locator": "para 1",
+   "as_of": "2018-07-27"
+  },
+  {
+   "id": "f110",
+   "text": "A SEBI order of 24 July 2014 barred the dealer and at least two others from the market for 10 years, counted from 17 June 2010. The tribunal dismissed the appeals on 21 December 2017.",
+   "value": 10,
+   "unit": "years",
+   "source": "hdfcord",
+   "locator": "paras 13, 31 and 32",
+   "as_of": "2018-07-27"
+  },
+  {
+   "id": "f111",
+   "text": "On 27 July 2018 SEBI ordered six persons and accounts to give up their gains from more such trades, with simple interest at 12% a year.",
+   "value": 12,
+   "unit": "% a year",
+   "source": "hdfcord",
+   "locator": "para 53(i)",
+   "as_of": "2018-07-27"
+  },
+  {
+   "id": "f113",
+   "text": "By their own submission, the dealer and one other had appealed to the Supreme Court against the tribunal's order. When SEBI passed its 2018 order, no stay had been given.",
+   "value": null,
+   "unit": "",
+   "source": "hdfcord",
+   "locator": "para 52",
+   "as_of": "2018-07-27"
+  },
+  {
+   "id": "f114",
+   "text": "SEBI took up 49 front running cases in 2025-26, against 44 in 2024-25, and completed 51 in each year. The count covers the whole securities market, not only fund houses.",
+   "value": 49,
+   "unit": "cases",
+   "source": "ar26",
+   "locator": "Table 10.5, p. 144",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f115",
+   "text": "One study of US equity funds from January 1984 to September 2006 found that few active funds had returns, after costs, high enough to show skill that covered those costs. Before costs it saw evidence of both superior and inferior performance at the extremes.",
+   "value": null,
+   "unit": "",
+   "source": "ff",
+   "locator": "abstract and p. 1916",
+   "as_of": "2006-09-30"
+  },
+  {
+   "id": "f116",
+   "text": "The same study says that fund managers with enough skill are probably there, but cannot be told apart from lucky ones by their past record.",
+   "value": null,
+   "unit": "",
+   "source": "ff",
+   "locator": "pp. 1932 and 1933",
+   "as_of": "2006-09-30"
+  },
+  {
+   "id": "f117",
+   "text": "It also warns that ranking funds on a short past record largely ranks chance.",
+   "value": null,
+   "unit": "",
+   "source": "ff",
+   "locator": "p. 1916",
+   "as_of": "2006-09-30"
+  },
+  {
+   "id": "f118",
+   "text": "The UK regulator concluded in 2017 that there is little evidence in academic work that funds that beat the market go on doing so. Where past results do last, they are poor results.",
+   "value": null,
+   "unit": "",
+   "source": "fca",
+   "locator": "para 1.13",
+   "as_of": "2017-06-01"
+  },
+  {
+   "id": "f119",
+   "text": "The UK regulator added that worse funds were more likely to be closed or merged into better ones, which affects what a list of surviving funds shows.",
+   "value": null,
+   "unit": "",
+   "source": "fca",
+   "locator": "para 1.14",
+   "as_of": "2017-06-01"
+  },
+  {
+   "id": "f120",
+   "text": "A 2026 working paper by an author at the Federal Reserve Board and a co-author, on US equity funds from 1999 to 2023, found that the part of past extra return it calls skill lasted very little from one period to the next. A second part, which it calls efficiency, lasted longer than skill, and looking at the two apart predicted later extra return better. The paper is preliminary.",
+   "value": null,
+   "unit": "",
+   "source": "feds",
+   "locator": "abstract; introduction, p. 2; cover note",
+   "as_of": "2023-12-31"
+  },
+  {
+   "id": "f121",
+   "text": "One study looked at more than 900 changes of manager in UK funds run by a single person, from 1997 to 2011. Funds that had done best before the change did worse after it, and funds that had done worst did better.",
+   "value": null,
+   "unit": "",
+   "source": "city",
+   "locator": "abstract; sections 1, 2 and 5",
+   "as_of": "2011-12-31"
+  },
+  {
+   "id": "f122",
+   "text": "In that study equity funds on average did 0.15% a month better in the 12 months after the manager left than in the 12 months before.",
+   "value": 0.15,
+   "unit": "% a month",
+   "source": "city",
+   "locator": "section 4, Table 2 Panel B",
+   "as_of": "2011-12-31"
+  },
+  {
+   "id": "f123",
+   "text": "The study left out funds run by teams, as its authors expected one member's exit to matter less there.",
+   "value": null,
+   "unit": "",
+   "source": "city",
+   "locator": "section 2, note 4",
+   "as_of": "2011-12-31"
+  },
+  {
+   "id": "f124",
+   "text": "A working paper of August 2006 looked at 1,406 US funds with ownership figures for the end of 2004. Returns in 2005 were higher where managers held more of their own fund: between 2.4 and 5 basis points for each basis point of the fund they owned. Money-market funds were left out, and the amounts were estimated from the ranges reported.",
+   "value": 1406,
+   "unit": "funds",
+   "source": "khorana",
+   "locator": "introduction, p. 2; section 2",
+   "as_of": "2005-12-31"
+  },
+  {
+   "id": "f125",
+   "text": "In that paper 57% of managers held nothing in the funds they managed.",
+   "value": 57,
+   "unit": "%",
+   "source": "khorana",
+   "locator": "introduction, p. 2",
+   "as_of": "2004-12-31"
+  },
+  {
+   "id": "f126",
+   "text": "Its authors could not tell whether owning units makes managers work better, or whether managers buy into funds they expect to do well. The result covers one year of returns. The paper was discussed at seminars, among them at London Business School and Stanford University.",
+   "value": null,
+   "unit": "",
+   "source": "khorana",
+   "locator": "conclusion",
+   "as_of": "2005-12-31"
+  },
+  {
+   "id": "f127",
+   "text": "Short-term gains on units of an equity-oriented fund, held for up to 12 months, are taxed at 20% where securities transaction tax is paid.",
+   "value": 20,
+   "unit": "%",
+   "source": "itact",
+   "locator": "ss 2(101) and 196",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f128",
+   "text": "Long-term gains on units of an equity-oriented fund are taxed at 12.5% on the part above ₹1,25,000 in a tax year, where securities transaction tax was paid.",
+   "value": 12.5,
+   "unit": "%",
+   "source": "itact",
+   "locator": "s 198",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f129",
+   "text": "The exit load of an open-ended scheme may not be more than 3% of NAV.",
+   "value": 3,
+   "unit": "% of NAV",
+   "source": "regs26",
+   "locator": "reg 44(4)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f130",
+   "text": "SEBI turned down in February 2026 a request to let fund houses waive compulsory leave for fund managers and dealers. AMFI was asked to update its standards on market abuse.",
+   "value": null,
+   "unit": "",
+   "source": "letters",
+   "locator": "item 199 (email of 6 February 2026), pp. 274 and 275",
+   "as_of": "2026-02-06"
+  },
+  {
+   "id": "f131",
+   "text": "In July 2000 SEBI told fund houses to keep records in support of each investment decision, after inspections found large losses in some schemes and companies that had never paid interest or principal.",
+   "value": null,
+   "unit": "",
+   "source": "c2000",
+   "locator": "whole",
+   "as_of": "2000-07-27"
+  },
+  {
+   "id": "f132",
+   "text": "In May 2001 SEBI's guidelines on staff trading banned front running and self-dealing and set 60 calendar days in which staff should not take a profit on a security.",
+   "value": 60,
+   "unit": "calendar days",
+   "source": "c2001",
+   "locator": "guidelines on employees, general part",
+   "as_of": "2001-05-08"
+  },
+  {
+   "id": "f133",
+   "text": "SEBI's circular of May 2008 made the addendum the way to tell investors of a change that is not fundamental.",
+   "value": null,
+   "unit": "",
+   "source": "c2008",
+   "locator": "para 5(ii)(b)",
+   "as_of": "2008-05-23"
+  },
+  {
+   "id": "f134",
+   "text": "The 70% test for one manager over several funds comes from a SEBI circular of February 2012.",
+   "value": 70,
+   "unit": "% of portfolio value",
+   "source": "c2012",
+   "locator": "section B, para 4",
+   "as_of": "2012-02-28"
+  },
+  {
+   "id": "f135",
+   "text": "In March 2016 SEBI asked for the manager's time in charge in the SID and KIM, and for the managers' own investment in the scheme in the SID. Both applied from 1 May 2016.",
+   "value": null,
+   "unit": "",
+   "source": "c2016",
+   "locator": "paras B.1(a) and B.2(a); closing paragraph on dates",
+   "as_of": "2016-03-18"
+  },
+  {
+   "id": "f136",
+   "text": "The rule on showing the manager's other schemes in performance advertisements applies to advertisements issued from 1 April 2017.",
+   "value": null,
+   "unit": "",
+   "source": "c2017",
+   "locator": "paras A.4 and C.1",
+   "as_of": "2017-03-15"
+  },
+  {
+   "id": "f137",
+   "text": "The order system, the recorded dealing room and the sharing rules applied from 1 January 2021.",
+   "value": null,
+   "unit": "",
+   "source": "c2020",
+   "locator": "paras 2 and 3",
+   "as_of": "2020-09-17"
+  },
+  {
+   "id": "f138",
+   "text": "SEBI defined key personnel by a list in March 2021, in place of the older term key managerial personnel.",
+   "value": null,
+   "unit": "",
+   "source": "c2021k",
+   "locator": "paras 10.1 and 10.2",
+   "as_of": "2021-03-04"
+  },
+  {
+   "id": "f139",
+   "text": "The risk framework with named duties for each post applied from 1 January 2022 and replaced a SEBI circular of 2002.",
+   "value": null,
+   "unit": "",
+   "source": "c2021r",
+   "locator": "para 6",
+   "as_of": "2021-09-27"
+  },
+  {
+   "id": "f140",
+   "text": "In October 2021 SEBI restated the 30 calendar day period for staff trades, left compulsory investments in units out of it, and set out anew who counts as an access person, from 1 December 2021.",
+   "value": 30,
+   "unit": "calendar days",
+   "source": "c2021t",
+   "locator": "paras 2.1, 2.3 and 3",
+   "as_of": "2021-10-28"
+  },
+  {
+   "id": "f142",
+   "text": "The SID format of November 2023 asked for the manager's name, age, education, experience over the last 10 years and other schemes managed.",
+   "value": null,
+   "unit": "",
+   "source": "c2023",
+   "locator": "SID format, Part II, item E, p. 10",
+   "as_of": "2023-11-01"
+  },
+  {
+   "id": "f143",
+   "text": "SEBI put off the start of the new SID format from 1 April 2024 to 1 June 2024.",
+   "value": null,
+   "unit": "",
+   "source": "c2024s",
+   "locator": "para 2(a)",
+   "as_of": "2024-03-12"
+  },
+  {
+   "id": "f144",
+   "text": "From 1 November 2024 units of mutual funds came under the insider trading rules, by a change that had been notified on 24 November 2022.",
+   "value": null,
+   "unit": "",
+   "source": "c2024p",
+   "locator": "para 1",
+   "as_of": "2024-10-22"
+  },
+  {
+   "id": "f146",
+   "text": "From 1 April 2025 minimum shares by pay band, from nil to 18%, replaced the single minimum of 20%.",
+   "value": null,
+   "unit": "",
+   "source": "c2025",
+   "locator": "paras 2 and 3",
+   "as_of": "2025-03-21"
+  },
+  {
+   "id": "f147",
+   "text": "The Common Advertisement Code, in force from 8 April 2027, adds to the present advertisement rules for fund houses and does not replace them.",
+   "value": null,
+   "unit": "",
+   "source": "c2026ad",
+   "locator": "paras 13 and 15",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "f148",
+   "text": "In the US paper on managers' holdings, funds had to report only the range in which a manager's holding fell: seven ranges, from $0 to above $1,000,000. The duty applied to annual reports filed after 28 February 2005.",
+   "value": "7",
+   "unit": "ranges",
+   "source": "khorana",
+   "locator": "section 2",
+   "as_of": "2006-08-01"
+  },
+  {
+   "id": "f149",
+   "text": "In the UK study the tenth of equity funds with the best 12 months before the change did 1.56% a month worse in the 12 months after it than before, and the tenth with the worst did 1.77% a month better, measured against benchmarks.",
+   "value": "1.56 / 1.77",
+   "unit": "per cent a month",
+   "source": "city",
+   "locator": "section 3.1, Table 2",
+   "as_of": "2011-12-31"
+  },
+  {
+   "id": "f150",
+   "text": "The UK paper notes that studies of a change of manager cannot separate the part of a fund's result that comes from the manager from the part that comes from the management company.",
+   "value": null,
+   "unit": "",
+   "source": "city",
+   "locator": "section 1, p. 4",
+   "as_of": "2014-07-01"
+  },
+  {
+   "id": "f151",
+   "text": "The pay page is published within one month of the end of each financial year, with the figure for the year before beside it.",
+   "value": 1,
+   "unit": "month",
+   "source": "c2026p",
+   "locator": "para 4, new para 6.13.1",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f152",
+   "text": "The Quantum addendum opens by saying that the board of the trustee company approved the change.",
+   "value": null,
+   "unit": "",
+   "source": "quantum",
+   "locator": "first paragraph",
+   "as_of": "2026-03-25"
+  },
+  {
+   "id": "f153",
+   "text": "Direct plan, growth: HDFC Large Cap Fund's SID shows -4.47% over 1 year, 7.64% a year over 3 years and 9.67% a year over 5 years to 30 September 2026.",
+   "value": "-4.47 / 7.64 / 9.67",
+   "unit": "per cent",
+   "source": "sidh",
+   "locator": "Part II, item G",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f154",
+   "text": "The Master Circular of 11 May 2012 already has the 30 calendar days in which staff are not to take a profit on a security, and refers for it to a SEBI circular of 11 July 2003.",
+   "value": 30,
+   "unit": "calendar days",
+   "source": "mc12",
+   "locator": "para 6.4.4.3 (f), footnote 133",
+   "as_of": "2012-05-11"
+  },
+  {
+   "id": "f155",
+   "text": "Before April 2025 each scheme's total compulsory staff investment was shown monthly on the fund house's own website, by the Master Circular of June 2024.",
+   "value": null,
+   "unit": "",
+   "source": "mc24",
+   "locator": "para 6.10.8.3",
+   "as_of": "2024-06-27"
+  },
+  {
+   "id": "f156",
+   "text": "On 6 November 2026 a SEBI adjudicating officer fined another stock broker ₹3 lakh. It had not kept records of client orders, had let an unauthorised person use trading terminals from an unauthorised place, and had not had its agent independently audited. The case concerned one client whose trades were suspected to run ahead of Axis Mutual Fund's.",
+   "value": 300000,
+   "unit": "₹",
+   "source": "ordbrk",
+   "locator": "paras 1, 2, 26, 34, 46 and 52",
+   "as_of": "2026-11-06"
+  },
+  {
+   "id": "f157",
+   "text": "SEBI's order of 2018 says that the trades caused the fund house and other investors a loss of opportunity, because their own trades were then done at worse prices.",
+   "value": null,
+   "unit": "",
+   "source": "hdfcord",
+   "locator": "para 45",
+   "as_of": "2018-07-27"
+  },
+  {
+   "id": "f158",
+   "text": "Staff who work only on liquid funds are placed in the 10% band even if their pay falls in a higher one.",
+   "value": 10,
+   "unit": "per cent",
+   "source": "mc",
+   "locator": "para 7.14.3",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f159",
+   "text": "In March 2016 SEBI asked fund houses to publish the name and pay of the chief executive, investment and operations officers and of every employee paid ₹60 lakh or more in the year.",
+   "value": 6000000,
+   "unit": "₹ a year",
+   "source": "c2016",
+   "locator": "para C",
+   "as_of": "2016-03-18"
+  },
+  {
+   "id": "f160",
+   "text": "A SEBI circular of 22 August 2011 already asked an advertisement of a scheme's performance to show the performance of all other schemes of the same manager. With more than six, the total number and the top three and bottom three could be shown.",
+   "value": null,
+   "unit": "",
+   "source": "c2011",
+   "locator": "para C(7)",
+   "as_of": "2011-08-22"
+  },
+  {
+   "id": "z1",
+   "text": "Assumed for the luck example: 1,000 managers, each with a one in two chance of being ahead of the index in any year, whatever happened the year before. An assumption, not a measurement.",
+   "value": 1000,
+   "unit": "managers",
+   "source": "finlit",
+   "locator": "assumption",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "z2",
+   "text": "Assumed for the pay example: yearly pay above ₹1 crore, of which ₹70,00,000 is left after income tax and statutory contributions.",
+   "value": 7000000,
+   "unit": "₹",
+   "source": "finlit",
+   "locator": "assumption",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "z3",
+   "text": "Assumed for the example on leaving: units of an equity-oriented fund worth ₹2,00,000, held for less than 12 months, a gain of ₹40,000 and an exit load of 1%.",
+   "value": "200000 / 40000 / 1",
+   "unit": "₹ / ₹ / per cent",
+   "source": "finlit",
+   "locator": "assumption",
+   "as_of": "2026-12-26"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "cov5",
+   "fn": "ratio",
+   "args": {
+    "part": 50,
+    "whole": 60
+   },
+   "key": null,
+   "result": 0.8333333333333334,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "83.3%"
+  },
+  {
+   "id": "covs",
+   "fn": "ratio",
+   "args": {
+    "part": 50,
+    "whole": 360
+   },
+   "key": null,
+   "result": 0.1388888888888889,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "13.9%"
+  },
+  {
+   "id": "bef",
+   "fn": "less",
+   "args": {
+    "amount": 60,
+    "minus": 50
+   },
+   "key": null,
+   "result": 10,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "10"
+  },
+  {
+   "id": "bef26",
+   "fn": "less",
+   "args": {
+    "amount": 360,
+    "minus": 50
+   },
+   "key": null,
+   "result": 310,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "310"
+  },
+  {
+   "id": "g1",
+   "fn": "less",
+   "args": {
+    "amount": -5.02,
+    "minus": -5.18
+   },
+   "key": null,
+   "result": 0.16000000000000014,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.16"
+  },
+  {
+   "id": "g3",
+   "fn": "less",
+   "args": {
+    "amount": 7.01,
+    "minus": 7.8
+   },
+   "key": null,
+   "result": -0.79,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "-0.79"
+  },
+  {
+   "id": "g5",
+   "fn": "less",
+   "args": {
+    "amount": 9.03,
+    "minus": 7.06
+   },
+   "key": null,
+   "result": 1.9699999999999998,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "1.97"
+  },
+  {
+   "id": "f5",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100,
+    "annual_rate": 0.0903,
+    "years": 5
+   },
+   "key": null,
+   "result": 154.07424931619315,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹154.07"
+  },
+  {
+   "id": "f3",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100,
+    "annual_rate": 0.0701,
+    "years": 3
+   },
+   "key": null,
+   "result": 122.53865021010002,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹122.54"
+  },
+  {
+   "id": "i5",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100,
+    "annual_rate": 0.0706,
+    "years": 5
+   },
+   "key": null,
+   "result": 140.64885313584773,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹140.65"
+  },
+  {
+   "id": "i3",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100,
+    "annual_rate": 0.078,
+    "years": 3
+   },
+   "key": null,
+   "result": 125.27265520000002,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹125.27"
+  },
+  {
+   "id": "f2",
+   "fn": "cagr",
+   "args": {
+    "start": 122.54,
+    "end": 154.07,
+    "years": 2
+   },
+   "key": null,
+   "result": 0.12129556208659098,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "12.1%"
+  },
+  {
+   "id": "i2",
+   "fn": "cagr",
+   "args": {
+    "start": 125.27,
+    "end": 140.65,
+    "years": 2
+   },
+   "key": null,
+   "result": 0.05961068625138766,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "6.0%"
+  },
+  {
+   "id": "ins",
+   "fn": "ratio",
+   "args": {
+    "part": 686.42,
+    "whole": 161562.09
+   },
+   "key": null,
+   "result": 0.004248645211262122,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.42%"
+  },
+  {
+   "id": "luck",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 1000,
+    "annual_rate": -0.5,
+    "years": 5
+   },
+   "key": null,
+   "result": 31.25,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "31"
+  },
+  {
+   "id": "payu",
+   "fn": "share_of",
+   "args": {
+    "amount": 7000000,
+    "share": 0.18
+   },
+   "key": null,
+   "result": 1260000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹12,60,000"
+  },
+  {
+   "id": "ld",
+   "fn": "charge_at",
+   "args": {
+    "amount": 200000,
+    "rate": 0.01
+   },
+   "key": null,
+   "result": 2000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,000"
+  },
+  {
+   "id": "tx",
+   "fn": "charge_at",
+   "args": {
+    "amount": 40000,
+    "rate": 0.2
+   },
+   "key": null,
+   "result": 8000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹8,000"
+  },
+  {
+   "id": "lt",
+   "fn": "total",
+   "args": {
+    "values": [
+     2000,
+     8000
+    ]
+   },
+   "key": null,
+   "result": 10000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹10,000"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r3",
+   "rule": "Fund managers must invest the schemes' money to meet the schemes' objectives and in the interest of unit holders. Since 29 October 2020 the text names the chief investment officer as well.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, reg 25(6B)(a); now reg 22(4)(b)(i) of the 2026 Regulations; start as printed in a footnote of the 1996 text",
+   "effective": "2003-05-29",
+   "effective_basis": "start",
+   "source": "regs96",
+   "applies_to": "\"The fund managers (whatever be the designation)\"; since 29 October 2020 this expressly includes the chief investment officer",
+   "start_read": "footnote 97, whose bracket opens before (6A) and closes after (6B)(a): \"Inserted by the SEBI (Mutual Funds) (Amendment) Regulations, 2003, w.e.f. 29-5-2003\"",
+   "other_dates": "29 October 2020 is when the wording on the chief investment officer came in"
+  },
+  {
+   "id": "r4",
+   "rule": "Fund managers follow the code of conduct for fund managers and dealers and certify this to the trustees every quarter.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, reg 25(6B)(b) and Fifth Schedule, Part B; now reg 22(4)(b)(ii) and Fourth Schedule, Part B, of the 2026 Regulations; start as printed in a footnote of the 1996 text",
+   "effective": "2020-10-29",
+   "effective_basis": "start",
+   "source": "regs96",
+   "applies_to": "\"The Fund Managers (whatever be the designation)\", including the chief investment officer; fund houses under the lighter framework have the same duty in provisions of their own",
+   "start_read": "footnote 104 \"Inserted ibid.\" and footnote 364: \"Inserted by the SEBI (Mutual Funds) (Second Amendment) Regulations, 2020, w.e.f. 29-10-2020\""
+  },
+  {
+   "id": "r7",
+   "rule": "The fund manager records in writing each decision to buy or sell, with detailed reasons. A SEBI circular of 27 July 2000 had already told fund houses to keep records in support of each investment decision.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, Fifth Schedule, Part B, clause 3.1(b); now 2026 Regulations, Fourth Schedule, Part B, clause 3(a)(ii); start as printed in a footnote of the 1996 text",
+   "effective": "2020-10-29",
+   "effective_basis": "start",
+   "source": "regs96",
+   "applies_to": "\"Fund Managers\"",
+   "start_read": "footnote 364: \"w.e.f. 29-10-2020\"",
+   "other_dates": "27 July 2000 is the date of the older circular, whose duty was on the fund house"
+  },
+  {
+   "id": "r9",
+   "rule": "A fund manager may not take part in any act that artificially raises or lowers a scheme's valuation or its Macaulay duration.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, Fourth Schedule, Part B, clause 3(a)(iv)",
+   "effective": "2026-04-01",
+   "effective_basis": "start",
+   "source": "regs26",
+   "applies_to": "\"Fund Managers\"",
+   "start_read": "reg 1(2): the Regulations come into force on April 1, 2026"
+  },
+  {
+   "id": "r5",
+   "rule": "Dealers execute orders on the best available terms, follow the same code and certify this every quarter.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, reg 25(6C); now reg 22(4)(c) of the 2026 Regulations; start as printed in a footnote of the 1996 text",
+   "effective": "2020-10-29",
+   "effective_basis": "start",
+   "source": "regs96",
+   "applies_to": "\"The Dealers (whatever be the designation)\"",
+   "start_read": "footnote 105 \"Inserted ibid.\", after footnote 103 on the Second Amendment Regulations, 2020, \"w.e.f. 29-10-2020\""
+  },
+  {
+   "id": "r13",
+   "rule": "Fund managers place orders in shares and related instruments scheme by scheme in an order system, dedicated dealers execute them, and pooled trades are shared in proportion. Some index-following and rule-based orders may stay outside the system on conditions.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2020/175 of 17 September 2020, paras 2 and 3; now Master Circular 2026 para 7.15",
+   "effective": "2021-01-01",
+   "effective_basis": "start",
+   "source": "c2020",
+   "applies_to": "orders \"pertaining to equity and equity related instruments\" for the system; the dealing room and sharing rules cover all instruments. In the 2026 text arbitrage, stock lending, passive and rule-based orders are left out of the system on conditions",
+   "start_read": "para 3: \"The circular shall be applicable with effect from January 1, 2021\"",
+   "other_dates": "17 September 2020 is the date of the circular"
+  },
+  {
+   "id": "r37",
+   "rule": "Chief executive, chief risk officer, chief investment officer and fund manager each have named duties for risk.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-1 DOF2/P/CIR/2021/630 of 27 September 2021, which replaced one of 30 September 2002; now the annexure on the risk management framework in the Master Circular 2026",
+   "effective": "2022-01-01",
+   "effective_basis": "start",
+   "source": "c2021r",
+   "applies_to": "fund houses; the framework has \"mandatory elements\" and \"recommendatory elements\"",
+   "start_read": "para 6: \"with effect from January 01, 2022\"",
+   "other_dates": "27 September 2021 is the date of the circular; it replaced one of 30 September 2002"
+  },
+  {
+   "id": "r36",
+   "rule": "Before a scheme is launched its fund managers are appointed, and their bio-data goes to the trustees within 15 calendar days of appointment. The 1996 Regulations, which these replaced, had a similar duty whose start is not printed in the text read.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, reg 22(2)(ii)",
+   "effective": "2026-10-10",
+   "effective_basis": "consolidated",
+   "source": "regs26",
+   "applies_to": "\"all key personnel specified by the Board, including fund managers for the scheme(s)\", before a scheme is launched",
+   "start_read": "",
+   "other_dates": "the duty is older than the text cited; its own start was not read"
+  },
+  {
+   "id": "r40",
+   "rule": "The fund manager of a Specialized Investment Fund holds the NISM certificate that SEBI specifies. By SEBI's answers of 22 September 2026, none has been specified so far.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, reg 49X(2); now reg 49(2) of the 2026 Regulations",
+   "effective": "2025-04-01",
+   "effective_basis": "start",
+   "source": "regs96",
+   "applies_to": "fund managers \"of Specialized Investment Funds\"; SEBI said on 22 September 2026 that no certificate has been prescribed for them so far. Managers of ordinary mutual fund schemes are not named",
+   "start_read": "footnote 241 to Chapter VI-C: \"w.e.f. 01-04-2025\"",
+   "other_dates": "22 September 2026 is the date of SEBI's questions and answers"
+  },
+  {
+   "id": "r39",
+   "rule": "A dedicated fund manager for commodities or overseas securities is optional, not compulsory.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-PoD-2/P/CIR/2024/30 of 30 April 2024; now in the Master Circular 2026",
+   "effective": "2024-04-30",
+   "effective_basis": "issue",
+   "source": "c2024f",
+   "applies_to": "\"commodity based funds such as Gold ETFs, Silver ETFs and other funds participating in commodities market\" and overseas investments",
+   "start_read": "no start printed; dated by the circular"
+  },
+  {
+   "id": "r2",
+   "rule": "One manager may run mutual fund schemes and the fund house's other funds if at least 70% of the portfolio value is the same. The returns of all that manager's schemes and products then go on the website monthly, and a gap of more than 10% between them is explained there.",
+   "instrument": "SEBI circular Cir/IMD/DF/7/2012 of 28 February 2012, section B; now Master Circular 2026 para 22.1",
+   "effective": "2012-02-28",
+   "effective_basis": "issue",
+   "source": "c2012",
+   "applies_to": "\"wherein a fund manager is common across mutual fund schemes and schemes/products under other permissible activities of AMC\"; a manager who runs mutual fund schemes only is not covered by the monthly table",
+   "start_read": "section B prints no start; dated by the circular"
+  },
+  {
+   "id": "r28",
+   "rule": "The SID and KIM give the time for which the fund manager has managed the scheme.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2016/42 of 18 March 2016, para B.1(a); now the SID and KIM formats of the Master Circular 2026",
+   "effective": "2016-05-01",
+   "effective_basis": "start",
+   "source": "c2016",
+   "applies_to": "\"for existing scheme / new scheme, as applicable\"",
+   "start_read": "\"Para B and D will be effective from May 1, 2016\"",
+   "other_dates": "18 March 2016 is the date of the circular"
+  },
+  {
+   "id": "r30",
+   "rule": "The new SID format shows each manager's name, age, education, experience over the last 10 years and other schemes. This is the start of the format: 1 April 2024 was set first, and SIDs already in use had until 30 June 2024. The time in charge had been asked for earlier.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-RAC-2/P/CIR/2024/000015 of 12 March 2024, para 2, revising the circular of 1 November 2023; now Format 5A of the Master Circular 2026",
+   "effective": "2024-06-01",
+   "effective_basis": "start",
+   "source": "c2024s",
+   "applies_to": "\"All Mutual Funds (MFs)\"; draft SIDs filed by the end of May 2024 could use the old format if later updated; as in document K070, rule r2",
+   "start_read": "para 2(a): \"Updated format for SID/KIM/SAI to be implemented w.e.f. June 01, 2024\"",
+   "other_dates": "1 April 2024 is the date first set; 30 June 2024 the last day for existing SIDs; 12 March 2024 and 1 November 2023 are the dates of the circulars"
+  },
+  {
+   "id": "r29",
+   "rule": "The SID gives the total investment of the scheme's fund managers in the scheme.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2016/42 of 18 March 2016, para B.2(a); now Format 5A of the Master Circular 2026, item H (new format in use since 1 June 2024)",
+   "effective": "2016-05-01",
+   "effective_basis": "start",
+   "source": "c2016",
+   "applies_to": "\"Concerned scheme's Fund Manager(s)\"; the figures for the board and other key personnel moved to the SAI in the format in use since 1 June 2024",
+   "start_read": "\"Para B and D will be effective from May 1, 2016\"",
+   "other_dates": "18 March 2016 is the date of the circular; 1 June 2024 is the start of the new formats"
+  },
+  {
+   "id": "r31",
+   "rule": "A performance advertisement also shows the returns of the manager's other schemes, and a footnote where the manager did not run the scheme for the whole period. A circular of 22 August 2011 had already asked for the performance of the manager's other schemes; this is the start of the present form.",
+   "instrument": "SEBI circular CIR/IMD/DF/23/2017 of 15 March 2017, para A; now Master Circular 2026 para 14.2.6",
+   "effective": "2017-04-01",
+   "effective_basis": "start",
+   "source": "c2017",
+   "applies_to": "\"performance advertisements of Mutual Fund schemes\"; with more than six schemes, the number and the top three and bottom three",
+   "start_read": "para C.1: \"applicable for advertisements issued from April 01, 2017 onwards\"",
+   "other_dates": "15 March 2017 is the date of the circular; 22 August 2011 the date of the older one"
+  },
+  {
+   "id": "r21",
+   "rule": "Part of the pay of designated employees, fund managers among them, is invested in units of the schemes they work on and locked in for 3 years, and can be taken back for misconduct. The start first printed, 1 July 2021, was put off. Staff who work only on exchange traded funds, index funds, overnight funds, a fund of funds that holds one exchange traded fund, or close-ended schemes that existed on 30 September 2021 are left out.",
+   "instrument": "SEBI circulars of 28 April 2021 (no. 553), 25 June 2021 (no. 582) and 20 September 2021 (no. 629), as carried in the Master Circular of June 2024, para 6.10; now Master Circular 2026 para 7.14",
+   "effective": "2021-10-01",
+   "effective_basis": "start",
+   "source": "mc24",
+   "applies_to": "designated employees; those with a role only in exchange traded funds, index funds, overnight funds and close-ended schemes that existed on 30 September 2021 are left out, and junior employees were phased in",
+   "start_read": "para 6.10.1.1: \"other designated employees shall comply with the provision from October 01, 2021\"",
+   "other_dates": "1 July 2021 is the start first printed, in the circular of 28 April 2021, para 8; it was put off. The circulars of 25 June and 20 September 2021 were not opened"
+  },
+  {
+   "id": "r22",
+   "rule": "The minimum share of pay to be invested depends on the pay band and the role: nil to 18%, or nil to 22.5% if stock options are left out of the count. Staff who work only on liquid funds stay at the 10% step. Before this it was at least 20%.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2025/36 of 21 March 2025, para 2; SEBI (Mutual Funds) Regulations, 1996, reg 25(16B); now Master Circular 2026 para 7.14.2",
+   "effective": "2025-04-01",
+   "effective_basis": "start",
+   "source": "c2025",
+   "applies_to": "chief executive, chief investment officer, fund managers, research, dealers, chief risk officer, compliance officer and investment committee members by pay band; other named employees in the first two bands as the fund house decides",
+   "start_read": "para 3: \"This circular shall come into effect from April 1, 2025\"",
+   "other_dates": "21 March 2025 is the date of the circular; before this start the minimum was 20%"
+  },
+  {
+   "id": "r23",
+   "rule": "A designated employee who resigns or retires early has the lock-in cut to 1 year from the end of employment, or to the 3-year date if earlier. By a SEBI letter of 30 July 2025 this also covers those who left before 1 April 2025. Units of close-ended schemes are left out.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2025/36 of 21 March 2025; now Master Circular 2026 para 7.14.16(b)",
+   "effective": "2025-04-01",
+   "effective_basis": "start",
+   "source": "c2025",
+   "applies_to": "resignation, or retirement before the age of superannuation; units of close-ended schemes are left out. SEBI said on 30 July 2025 that employees who left before 1 April 2025 get it too (item 187 of its letters)",
+   "start_read": "para 3: \"This circular shall come into effect from April 1, 2025\"",
+   "other_dates": "30 July 2025 is the date of the letter; 21 March 2025 is the date of the circular"
+  },
+  {
+   "id": "r24",
+   "rule": "The compulsory investment in each scheme is published as one total every quarter on the stock exchanges' websites. By the Master Circular of June 2024 it had been a monthly total on the fund house's own website.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2025/36 of 21 March 2025, para 2, item H; now Master Circular 2026 para 7.14.22",
+   "effective": "2025-04-01",
+   "effective_basis": "start",
+   "source": "c2025",
+   "applies_to": "\"Every scheme\"; \"at quarterly aggregate level showing the total investment across all relevant employees in a specific scheme\"",
+   "start_read": "para 3: \"This circular shall come into effect from April 1, 2025\"",
+   "other_dates": "21 March 2025 is the date of the circular"
+  },
+  {
+   "id": "r19",
+   "rule": "Fund houses publish every quarter the total holdings of designated persons, trustees and their immediate relatives in their own schemes. The first figures were as on 31 October 2024, due by 15 November 2024.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2024/144 of 22 October 2024, para 2.1; now Master Circular 2026 para 7.18.1",
+   "effective": "2024-11-01",
+   "effective_basis": "start",
+   "source": "c2024p",
+   "applies_to": "\"Designated Persons of AMCs, trustees and their immediate relatives on aggregate basis\"",
+   "start_read": "para 2.1: \"on aggregate basis from November 1, 2024 on quarterly basis\"",
+   "other_dates": "22 October 2024 is the date of the circular; the first figures, as on 31 October 2024, were due by 15 November 2024"
+  },
+  {
+   "id": "r25",
+   "rule": "The fund house's pay page gives combined figures, without names, for its three top officers, its ten highest paid and all staff paid ₹1.02 crore or more in the year. Names of top officers and of staff above a pay limit had been published under a circular of 18 March 2016, in force from 1 April 2016.",
+   "instrument": "SEBI circular HO/24/13/15(6)2026-IMD-POD-1 I/27906/2026 of 15 December 2026, para 4, which rewrites Master Circular 2026 para 6.13",
+   "effective": "2026-12-15",
+   "effective_basis": "issue",
+   "source": "c2026p",
+   "applies_to": "\"MFs /AMCs\"; within one month of the end of each financial year, with the figure for the year before",
+   "start_read": "para 6: \"This circular shall come into effect from the date of issuance of this circular\"",
+   "other_dates": "18 March 2016 and 1 April 2016 belong to the earlier rule with names"
+  },
+  {
+   "id": "r26",
+   "rule": "A unit holder gets, on request, the combined pay of the fund managers of the schemes they are invested in.",
+   "instrument": "SEBI circular HO/24/13/15(6)2026-IMD-POD-1 I/27906/2026 of 15 December 2026, para 4, new para 6.13.3",
+   "effective": "2026-12-15",
+   "effective_basis": "issue",
+   "source": "c2026p",
+   "applies_to": "\"unitholders ... invested as on the date of the request\"; a person with no units in the scheme is not covered",
+   "start_read": "para 6: \"from the date of issuance of this circular\""
+  },
+  {
+   "id": "r16",
+   "rule": "Employees of fund houses and trustee companies trade in securities for themselves only under SEBI's guidelines, which ban front running and self-dealing. The period in which no profit is to be taken was 60 calendar days then and is 30 now.",
+   "instrument": "SEBI circular MFD/CIR No.4/216/2001 of 8 May 2001; now Master Circular 2026 para 7.6",
+   "effective": "2001-05-08",
+   "effective_basis": "issue",
+   "source": "c2001",
+   "applies_to": "\"all employees of AMCs and TCs\"; it covered mutual fund units too at first, and units of the employer's schemes are now left out",
+   "start_read": "\"The Guidelines shall cover all employees of AMCs and TCs and shall be implemented with immediate effect\"",
+   "other_dates": "none"
+  },
+  {
+   "id": "r17",
+   "rule": "Employees are to refrain from profiting from buying and selling the same security within 30 calendar days, and must explain any such case. Access persons, a list set out anew, need approval before they trade. The 30 days are older: the Master Circular of 11 May 2012 already has them.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-I DOF5/P/CIR/2021/654 of 28 October 2021, which changes guidelines of 17 November 2016; now Master Circular 2026 para 7.6",
+   "effective": "2021-12-01",
+   "effective_basis": "start",
+   "source": "c2021t",
+   "applies_to": "employees and board members of fund houses and trustees; compulsory investments in units under the alignment framework are left out",
+   "start_read": "para 3: \"applicable with effect from December 01, 2021\"",
+   "other_dates": "11 May 2012 is the date of the older compilation; 28 October 2021 the date of the circular; 17 November 2016 the date of the guidelines it changes, not opened"
+  },
+  {
+   "id": "r10",
+   "rule": "All communication of fund managers and dealers in market hours is through recorded channels. Face-to-face talks are left out since 3 August 2025.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, Fifth Schedule, Part B, clause 2(b); now 2026 Regulations, Fourth Schedule, Part B; start as printed in a footnote of the 1996 text",
+   "effective": "2020-10-29",
+   "effective_basis": "start",
+   "source": "regs96",
+   "applies_to": "\"Dealers and Fund Managers\"; face-to-face communication is left out since 3 August 2025",
+   "start_read": "footnote 364: \"w.e.f. 29-10-2020\"",
+   "other_dates": "3 August 2025 is the start of the face-to-face exception, a rule of its own"
+  },
+  {
+   "id": "r11",
+   "rule": "Face-to-face communication, including talks out of the office, need not be recorded.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, Fifth Schedule, Part B, clause 2(b), proviso; start as printed in a footnote of the 1996 text",
+   "effective": "2025-08-03",
+   "effective_basis": "start",
+   "source": "regs96",
+   "applies_to": "\"face-to-face communication including out-of-office interactions\" of dealers and fund managers",
+   "start_read": "footnote 367: \"Inserted by the Securities and Exchange Board of India (Mutual Funds) (Second Amendment) Regulations, 2024 w.e.f. 03-08-2025\""
+  },
+  {
+   "id": "r14",
+   "rule": "A fund house with assets of ₹10,000 crore or more has a system to find and deter market abuse, including front running, and a whistle blower policy. Smaller houses had until 3 February 2025.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, reg 25(27) to (29); now reg 22(8)(b) and (c) of the 2026 Regulations and Master Circular 2026 para 7.17; start as printed in a footnote of the 1996 text",
+   "effective": "2024-11-03",
+   "effective_basis": "start",
+   "source": "regs96",
+   "applies_to": "fund houses with assets of ₹10,000 crore or more",
+   "start_read": "footnote 122: \"w.e.f. 03-11-2024 for asset management companies of mutual funds having assets under management of rupees ten thousand crores or more; and w.e.f. 03-02-2025 for asset management companies of mutual funds having assets under management less than rupees ten thousand crores\"",
+   "other_dates": "3 February 2025 is the start for smaller fund houses, a rule of its own"
+  },
+  {
+   "id": "r15",
+   "rule": "A fund house with assets below ₹10,000 crore has a system to find and deter market abuse, including front running, and a whistle blower policy. For larger houses it began on 3 November 2024.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, reg 25(27) to (29); now reg 22(8)(b) and (c) of the 2026 Regulations and Master Circular 2026 para 7.17; start as printed in a footnote of the 1996 text",
+   "effective": "2025-02-03",
+   "effective_basis": "start",
+   "source": "regs96",
+   "applies_to": "fund houses with assets below ₹10,000 crore",
+   "start_read": "footnote 122: \"w.e.f. 03-11-2024 for asset management companies of mutual funds having assets under management of rupees ten thousand crores or more; and w.e.f. 03-02-2025 for asset management companies of mutual funds having assets under management less than rupees ten thousand crores\"",
+   "other_dates": "3 November 2024 is the start for larger fund houses, a rule of its own"
+  },
+  {
+   "id": "r18",
+   "rule": "The insider trading rules apply to units of mutual funds. An insider with unpublished price sensitive information on a scheme may not trade in its units.",
+   "instrument": "SEBI (Prohibition of Insider Trading) Regulations, 2015, Chapter IIA, regs 5A to 5G, put in by an amendment notified on 24 November 2022",
+   "effective": "2024-11-01",
+   "effective_basis": "start",
+   "source": "pit",
+   "applies_to": "\"No insider shall trade in the units of a scheme of a mutual fund\"; the listed defences include compulsory staff investment and systematic transactions registered at least two months before",
+   "start_read": "footnote 62: \"Inserted by the ... (Amendment) Regulations, 2022 (w.e.f. November 1, 2024)\"",
+   "other_dates": "24 November 2022 is the date of the notification"
+  },
+  {
+   "id": "r41",
+   "rule": "Trustees certify to SEBI every half-year that there was no self-dealing or front running by trustees, directors or key personnel. The duty is older than this text: a SEBI circular of 8 May 2001 already refers to such a certificate.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, reg 12(4)(f)(ii)",
+   "effective": "2026-10-10",
+   "effective_basis": "consolidated",
+   "source": "regs26",
+   "applies_to": "\"trustees, directors, or key personnel of the asset management company\"",
+   "start_read": "",
+   "other_dates": "the duty is older than the text cited; its own start was not read"
+  },
+  {
+   "id": "r32",
+   "rule": "A change that is not fundamental is made by an addendum on the website, and the latest addendum is part of the SID and KIM. The rule does not name a change of manager, but both notices read for this page used it for one.",
+   "instrument": "SEBI circular SEBI/IMD/CIR No. 5/126096/08 of 23 May 2008, para 5(ii)(b); the newspaper notice ended from 5 March 2021; now Master Circular 2026 para 1.2.2(b)",
+   "effective": "2008-05-23",
+   "effective_basis": "issue",
+   "source": "c2008",
+   "applies_to": "changes other than a change in fundamental attributes; as in document K070, rule r13. The rule does not name a change of manager",
+   "start_read": "para 5: \"Henceforth\"; no other start printed",
+   "other_dates": "The newspaper notice for such changes ended from 5 March 2021"
+  },
+  {
+   "id": "r33",
+   "rule": "Notices of a change of fund manager are no longer filed with SEBI but are still published for unit holders.",
+   "instrument": "SEBI email of 19 August 2025, item 190 of its policy letters",
+   "effective": "2025-08-20",
+   "effective_basis": "start",
+   "source": "letters",
+   "applies_to": "the notices in Annexure A, item 9: \"Change in fund manager of the scheme/change in designation of KMP/change in fund management responsibilities\"",
+   "start_read": "item 190.3: \"applicable with effect from August 20, 2025\"",
+   "other_dates": "19 August 2025 is the date of the email"
+  },
+  {
+   "id": "r34",
+   "rule": "A fundamental attribute, a fee or another change that would modify the scheme and affect the interest of unit holders is made only after notice to each of them and an exit at NAV without exit load.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, reg 18(15A); now reg 22(9)(c) of the 2026 Regulations; start as printed in a footnote of the 1996 text",
+   "effective": "2000-05-22",
+   "effective_basis": "start",
+   "source": "regs96",
+   "applies_to": "\"no change in the fundamental attributes of any scheme, the fees and expenses payable or any other change which would modify the scheme and affect the interest of the unit holders\"; as in document K070, rule r14",
+   "start_read": "footnote 69: \"w.e.f. 22-5-2000\""
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "A Common Advertisement Code will apply to fund houses beside Chapter 14 of the Master Circular, so the rule that a performance advertisement shows the manager's other schemes stays. Advertisements will also be reported to AMFI.",
+   "stage": "final circular issued, not yet in force",
+   "announced": "2026-12-18",
+   "expected": "2027-04-08",
+   "source": "c2026ad"
+  },
+  {
+   "id": "a2",
+   "change": "Compulsory leave for fund managers and dealers under AMFI's standards on market abuse. SEBI did not accept a proposal to let fund houses waive it and asked AMFI to update the standards. Whether and when the updated standards were issued was not found.",
+   "stage": "SEBI email to AMFI; not a circular",
+   "announced": "2026-02-06",
+   "expected": "not announced",
+   "source": "letters"
+  }
+ ],
+ "questions": [
+  {
+   "q": "How can I find out who manages my mutual fund?",
+   "bank_ids": []
+  },
+  {
+   "q": "How do I see whether a fund got a new manager lately, and whether results moved afterwards?",
+   "bank_ids": [
+    "MFD-14"
+   ]
+  },
+  {
+   "q": "Can I leave a fund without exit load because its manager left?",
+   "bank_ids": []
+  },
+  {
+   "q": "How long should a manager have been in charge before the record means something?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does the fund manager alone decide what the fund buys?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is it a good sign if the manager owns units of the fund?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can I find out how much my fund's manager is paid?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does the manager matter in an index fund?",
+   "bank_ids": []
+  },
+  {
+   "q": "What is the difference between a fund manager and a dealer?",
+   "bank_ids": []
+  },
+  {
+   "q": "What does front running by a fund's employee mean?",
+   "bank_ids": []
+  },
+  {
+   "q": "Do fund managers in India need a licence?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/tools/mutual-fund-score",
+   "/learn/tools/mf-portfolio",
+   "/learn/sectors/financial-services/capital-markets/asset-management-company"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "The duties of a fund manager fall on whoever does the work"
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "The manager must have an adequate basis for each decision"
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "The role decides how much of the return to look at."
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Share = months in charge that fall within the period ÷ months in the period."
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "From 1 May 2016 the SID and the key information memorandum (KIM) have had to give the manager's time in charge"
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "A Common Advertisement Code starts on 8 April 2027."
+  },
+  "tax": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "Tax looks at the units and the time they were held, not at who ran the scheme."
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "One study examined more than 900 changes of manager in British funds"
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "An addendum dated 25 March 2026 changed two schemes from 1 April 2026"
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "Leaving has a price that can be worked out beforehand."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "A manager was there while the return was made."
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "The sheet has room for facts and dates, and no box for a verdict."
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "page lists each scheme's NAV, size and cost"
+  }
+ },
+ "glossary": {
+  "Tenure": "The time for which a person has managed one particular scheme.",
+  "Co-manager": "One of two or more people who share the running of a scheme.",
+  "Dealer": "The employee who carries out a fund's orders in the market.",
+  "Chief investment officer": "The person in charge of investment across all schemes of a fund house.",
+  "Investment committee": "A group inside the fund house that reviews its investment policy and how schemes meet their objectives.",
+  "Front running": "Trading ahead of a large order that one knows is coming.",
+  "Interim order": "A regulator's order passed before the matter is fully heard; it can be confirmed, changed or withdrawn.",
+  "Designated employees": "The staff, fund managers among them, who must put part of their pay into units.",
+  "Lock-in": "A time during which units cannot be sold.",
+  "Survivors": "The funds that still exist, left in a list from which closed and merged ones have dropped out.",
+  "Window": "The length of time chosen for a comparison before and after a date."
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-26",
+  "sources_reread": 42,
+  "calcs_recomputed": 19,
+  "findings": 36,
+  "fixed": 36,
+  "notes": 12,
+  "notes_open": [
+   "The text of SEBI's final order of 24 July 2026 (on SEBI's listing by title and date; told only through the order of 3 November 2026)",
+   "SEBI's adjudication order of 22 July 2026 about certain clients of a broker (seen only as a listing entry)",
+   "The state of Appeal No. 285 of 2026, and whether the order of 6 November 2026 was appealed: sat.gov.in was closed on 26 December 2026",
+   "The outcome in the Supreme Court of the HDFC Asset Management Company dealer's appeals",
+   "SEBI's circulars of 25 June and 20 September 2021 on staff investment and of 5 August 2024 on market abuse, and AMFI's standards",
+   "Whether any SEBI rule asks managers of ordinary schemes for an NISM certificate",
+   "The Income-tax Act text was read only as a held copy",
+   "Whom PPFAS counts as insiders"
+  ]
+ },
+ "refresh": {
+  "rule": "Re-read the scheme documents of the two example funds after each half-yearly update and replace the time in charge, the returns and the own-investment figures together; re-read SEBI's orders lists for the Axis matter and the tribunal's own copy of the appeal.",
+  "every": "quarter",
+  "next_review": "2027-03-31",
+  "watch": [
+   "The text of SEBI's final order of 24 July 2026, and other orders on the same trades, and the outcome of Appeal No. 285 of 2026",
+   "AMFI's updated standards on market abuse and compulsory leave",
+   "The Common Advertisement Code from 8 April 2027",
+   "The first pay pages without names, after 31 March 2027",
+   "The next Master Circular for Mutual Funds"
+  ]
+ }
+}
