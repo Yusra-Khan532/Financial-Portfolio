@@ -126,9 +126,21 @@ async def test_every_company_is_compared_and_nothing_stored_changes(store, monke
 
             # no time left: nothing is called fine, and what was known stands
             none = await SC.run(conn, TODAY + timedelta(days=2), json.loads(json.dumps(again)), budget_s=-1, pause_s=0)
-            assert none["checked"] == 0 and none["level"] == "amber" and "5 smaller companies: not reached" in none["notChecked"][0]
+            assert none["checked"] == 0 and none["level"] == "amber" and "5 companies: not reached" in none["notChecked"][0]
             assert [f["symbol"] for f in none["findings"]] == [f["symbol"] for f in again["findings"]] and none["known"] == again["known"]
+
+            # a run that ends at its limit every night: the next one starts where it stopped, so every company gets its turn
+            seen, prev, clock = [], None, iter(range(1000))
+            judged = SC.judge
+            monkeypatch.setattr(SC, "judge", lambda sym, *a: (seen.append(sym), judged(sym, *a))[1])
+            monkeypatch.setattr(SC, "_clock", lambda: next(clock))
+            for night in range(3):                                        # one batch of two companies fits in each run
+                prev = json.loads(json.dumps(await SC.run(conn, TODAY + timedelta(days=night), prev, budget_s=1, pause_s=0)))
+                assert prev["resumeAt"] is not None
+            assert seen == ["ZZGOOD", "ZZHID", "ZZPREF", "ZZSMALL", "ZZGOOD"]      # ZZNONE holds no count: reached, nothing to judge
+            assert {f["symbol"] for f in prev["findings"]} == {"ZZHID", "ZZPREF", "ZZSMALL"}
         finally:
+            monkeypatch.undo()
             await _wipe(conn)
 
 

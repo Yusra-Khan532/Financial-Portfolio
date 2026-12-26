@@ -14,8 +14,8 @@ issue, a bonus after the quarter's end). For the same reason no figure is ever c
     own words, added to the held count, gives the count behind the market value. Such a company is listed apart, not as a difference;
   - which figures of the company's page come from the same count, and which are the provider's own;
   - since when it stands: the same finding stays one row, with its first date, until one of its counts changes.
-Reads stored data only, a few companies at a time with a pause, the largest first, inside the job's own time limit. A company not reached keeps the
-finding of the night before. Limit: a wrong count that the provider also puts in its quarterly figures shows only where a filing count is held.
+Reads stored data only, a few companies at a time with a pause, the largest first, inside the job's own time limit. A run that ends at its limit is
+continued the next night from the company it stopped at, so the smaller ones get their turn; a company not reached keeps its last finding. Limit: a wrong count that the provider also puts in its quarterly figures shows only where a filing count is held.
 """
 from __future__ import annotations
 
@@ -35,6 +35,7 @@ BATCH, PAUSE_S = 100, 0.2
 SHOWN = 60            # findings kept for the Console, the largest companies first
 KEEP = ("heldAt", "ours", "second", "since")     # what tells tomorrow's run that a finding is the same one (every finding, also those not shown)
 CR = 1e7
+_clock = time.monotonic
 
 ISSUE = (("bonus", re.compile(r"\bbonus\b", re.I)), ("split", re.compile(r"\b(?:stock split|sub-?\s?division|split of)\b", re.I)),
          ("QIP", re.compile(r"\bqip\b|qualified institution", re.I)), ("rights issue", re.compile(r"\brights (?:issue|entitlement|equity)", re.I)),
@@ -180,14 +181,16 @@ PART_SQL = ("SELECT body::jsonb #> $3::text[] FROM snapshots WHERE symbol = $1 A
 
 async def run(conn: Any, today: date, previous: Optional[Dict[str, Any]] = None, budget_s: float = 180.0, pause_s: float = PAUSE_S) -> Dict[str, Any]:
     """The check over every company with a price and a market value, as one entry of datachecks' `checks`. Reads only."""
-    t0 = time.monotonic()
+    t0 = _clock()
     listed = [dict(r) for r in await conn.fetch(LIST_SQL)]
+    start = next((i for i, r in enumerate(listed) if r["symbol"] == (previous or {}).get("resumeAt")), 0)      # where the last run stopped
+    listed = listed[start:] + listed[:start]
     shown = {f["symbol"]: f for f in (previous or {}).get("findings") or [] if isinstance(f, dict) and f.get("symbol")}
     known = {**{s: {k: f.get(k) for k in KEEP} for s, f in shown.items()}, **((previous or {}).get("known") or {})}
     rows: List[Dict[str, Any]] = []
     compared = from_filing = no_count = reached = 0
     for i in range(0, len(listed), BATCH):
-        if time.monotonic() - t0 > budget_s:
+        if _clock() - t0 > budget_s:
             break
         part = listed[i:i + BATCH]
         syms = [r["symbol"] for r in part]
@@ -215,8 +218,8 @@ async def run(conn: Any, today: date, previous: Optional[Dict[str, Any]] = None,
     open_ = [f for f in rows if f["level"] == "amber"]
     explained = len(rows) - len(open_)
     not_checked = ([f"{no_count} companies: no share count held (no stored accounts, or none states one)"] if no_count else []) + (
-        [f"{len(left)} smaller companies: not reached inside the time limit; last night's findings stand"] if left else [])
+        [f"{len(left)} companies: not reached inside the time limit; their last findings stand and the next run starts with them"] if left else [])
     msg = (f"{compared} companies compared ({from_filing} with a filing's own count), {len(open_)} more than {TOL * 100:.0f}% apart"
            + (f", {explained} more explained by an announced number of shares" if explained else ""))
     return {"key": KEY, "label": LABEL, "level": "amber" if open_ or not compared else "green", "checked": compared, "bad": len(open_), "message": msg,
-            "findings": rows[:SHOWN], "known": keep, "notChecked": not_checked, "examples": [f["message"] for f in open_[:3]], "seconds": round(time.monotonic() - t0, 1)}
+            "findings": rows[:SHOWN], "known": keep, "resumeAt": listed[reached]["symbol"] if left else None, "notChecked": not_checked, "examples": [f["message"] for f in open_[:3]], "seconds": round(_clock() - t0, 1)}
