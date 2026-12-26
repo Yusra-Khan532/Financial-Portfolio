@@ -259,6 +259,30 @@ def no_session(d: date) -> bool:
     return d.weekday() >= 5 or d in exchange_holidays()
 
 
+def last_session(d: date) -> date:
+    """The last session day before `d`: the walk back over weekend days and the one list of exchange holidays (as eod_bhav.previous_weekday)."""
+    d -= timedelta(days=1)
+    while no_session(d):
+        d -= timedelta(days=1)
+    return d
+
+
+CLOSE_IST = (15, 30)
+
+
+def is_close_of(snap: Dict[str, Any], day: date) -> bool:
+    """True when the stored snapshot is `day`'s closing snapshot: its trade day is `day` and it was taken at or after 15:30 IST that day."""
+    if snap.get("tradeDay") != day.isoformat() or not snap.get("takenAt"):
+        return False
+    try:
+        taken = datetime.fromisoformat(snap["takenAt"])
+    except ValueError:
+        return False
+    if taken.tzinfo is None:
+        taken = taken.replace(tzinfo=IST)
+    return taken >= datetime(day.year, day.month, day.day, *CLOSE_IST, tzinfo=IST)
+
+
 def trade_day(rows: List[dict], fallback: date) -> date:
     """The session the quotes belong to: the most common date of the shares' last trade (a holiday or the weekend shows the last session)."""
     days = Counter(r["asOf"][:10] for r in rows if r.get("asOf"))
@@ -334,11 +358,15 @@ async def refresh(store, client, now: Optional[datetime] = None, history_seconds
         # ends OK saying so. On a session day the failure stays a failure, with its retries.
         if no_session(now.date()):
             kept = await store.redis.get(LATEST_KEY)
-            kept_day = (jsonx.loads(kept) or {}).get("tradeDay") if kept else None
-            why = "the weekend" if now.date().weekday() >= 5 else "a listed exchange holiday"
-            return {"status": "ok", "noSession": now.date().isoformat(), "kept": kept_day,
-                    "note": (f"no session on {now.date():%d %b} ({why}); the {kept_day} closing snapshot is kept"
-                             if kept_day else f"no session on {now.date():%d %b} ({why}); no snapshot stored yet") + f" (the quote feed answered: {e})"[:200]}
+            snap = (jsonx.loads(kept) or {}) if kept else {}
+            last = last_session(now.date())
+            if is_close_of(snap, last):
+                why = "the weekend" if now.date().weekday() >= 5 else "a listed exchange holiday"
+                return {"status": "ok", "noSession": now.date().isoformat(), "kept": last.isoformat(),
+                        "note": f"no session on {now.date():%d %b} ({why}); the {last.isoformat()} closing snapshot is kept"
+                                + f" (the quote feed answered: {e})"[:200]}
+            # the last session's close is still owed (none stored, or one taken before its close, or an older session's): a failure, with its
+            # retries, on a day without a session too (the coordinator, 26 Dec 2026: quotes missed 24 Dec's close this way)
         raise
     eq_rows = {sym: raw.get(("NSE_EQ", s["security_id"])) or {} for sym, s in shares.items()}
     day = trade_day([{"asOf": to_quote(r).get("asOf")} for r in eq_rows.values() if r], now.date())
