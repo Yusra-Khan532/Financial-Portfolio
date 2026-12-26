@@ -19,7 +19,7 @@ def test_every_measure_of_a_written_industry_has_its_meaning_and_8_to_15_ways_of
         assert ids <= set(es), ids - set(es)
         for k in IND[ind].kpis:
             m = es[k.id]
-            assert m["plain"] and 8 <= len(m["asks"]) <= 15, k.id
+            assert m["plain"] and 8 <= len(m["asks"]) <= 25, k.id      # 8 to 15 in English, plus the Hinglish third (the coordinator)
             bare = re.sub(r"\s*\([^)]*\)", "", k.name).lower()
             abbr = (re.search(r"\(([^)]*)\)", k.name) or [None, None])[1]
             for p in m["asks"]:
@@ -119,3 +119,19 @@ async def test_a_results_line_meant_at_a_bank_leads_with_the_quarter_not_another
     got = await X.special_items(GW(), "what is left of Testco Bank's income after running costs?", "Testco Bank Ltd", "TESTBANK", {}, "measure",
                                 {}, True)
     assert got == []                                    # nothing special: the quarter's results lead
+
+
+
+def test_short_typed_forms_own_money_and_income_left_both_ways():
+    # the coordinator (26 Dec 2026): two or three content words are enough when they all point to one measure; "qtr", "q2", "%" and "last"
+    # are never unknown words; the member's own money is decided by a rule; "income left after running costs" in rupees or per 100
+    drop = ["sahyadri", "bank"]
+    assert M.match("Sahyadri Bank bad loans %", "Banks", drop=drop)["id"] == "gnpa"
+    assert M.match("Sahyadri Bank profit last qtr", "Banks", drop=drop)["id"] == "net_profit"
+    assert M.match("munafa kitna hua", "Banks")["id"] == "net_profit"
+    assert M.match("karz kitna hai", "Banks")["id"] == "borrowings"
+    for q in ("my loan emi with them", "is my fd safe with Sahyadri Bank", "mera account balance", "can I get my money back from my deposit"):
+        got = M.match(q, "Banks", drop=drop)
+        assert got["id"] is None and got["why"] == "the member's own money", q
+    assert M.match("what is left of income after running costs", "Banks")["id"] == "operating_profit"
+    assert M.match("out of every 100 rupees of income how much is left after costs", "Banks")["id"] == "operating_profit"

@@ -34,7 +34,9 @@
    "wapas nahi",
    "defaulted",
    "loans going bad",
-   "not paying back"
+   "not paying back",
+   "wapas nahi aaye",
+   "dooba hua"
   ],
   "PROVISION": [
    "provision",
@@ -58,7 +60,8 @@
    "safety net",
    "charge against profit",
    "charged against profit",
-   "set aside this quarter"
+   "set aside this quarter",
+   "alag rakha"
   ],
   "AFTER": [
    "after",
@@ -100,7 +103,8 @@
    "capital buffer",
    "capital enough",
    "under the rules",
-   "capital adequacy"
+   "capital adequacy",
+   "nuksaan jhelne"
   ],
   "CORE": [
    "core",
@@ -113,7 +117,9 @@
    "cet",
    "purest",
    "equity cushion",
-   "core shareholder funds"
+   "core shareholder funds",
+   "sabse pakka",
+   "core equity"
   ],
   "RISKY": [
    "risk weighted",
@@ -134,7 +140,8 @@
    "book value",
    "stake",
    "shareholders' funds",
-   "investors' money"
+   "investors' money",
+   "malikon"
   ],
   "ASSET": [
    "asset",
@@ -167,7 +174,8 @@
    "cost the bank little",
    "almost no interest",
    "kam byaaj",
-   "little interest"
+   "little interest",
+   "kam byaj"
   ],
   "EARN": [
    "earn",
@@ -186,7 +194,12 @@
    "munafa",
    "kamai",
    "kama",
-   "nafa"
+   "nafa",
+   "kamaai",
+   "kamaya",
+   "kamata",
+   "munafaa",
+   "nafaa"
   ],
   "LOAN": [
    "loan",
@@ -209,7 +222,8 @@
    "charges",
    "interest income",
    "funds cost",
-   "paying for funds"
+   "paying for funds",
+   "biyaj"
   ],
   "SALES": [
    "sales",
@@ -247,14 +261,17 @@
    "money borrowed",
    "raised through bonds",
    "udhaar",
-   "bonds"
+   "bonds",
+   "karj",
+   "udhar"
   ],
   "PERSHARE": [
    "per share",
    "each share",
    "one share",
    "every share",
-   "ek share"
+   "ek share",
+   "har share"
   ],
   "MARGIN": [
    "margin",
@@ -298,7 +315,15 @@
    "after expenses",
    "after operating expenses",
    "operating expenses",
-   "running costs"
+   "running costs",
+   "har 100 rupaye ki income",
+   "out of every 100 of income",
+   "provision se pehle",
+   "every 100 rupees of income",
+   "per 100 rupees of income",
+   "out of every 100 rupees",
+   "har 100 rupaye",
+   "per 100 of income"
   ],
   "OFFERRATE": [
    "interest rate",

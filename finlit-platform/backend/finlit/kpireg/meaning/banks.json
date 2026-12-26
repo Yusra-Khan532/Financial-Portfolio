@@ -1,6 +1,6 @@
 {
  "industry": "Banks",
- "written": "B7, 26 Dec 2026, from finlit/kpireg/registry.py's definitions only (the coordinator's plan B); never from a question set; widened to 15 ways of asking per measure (26 Dec 2026), again from the definitions",
+ "written": "B7, 26 Dec 2026, from finlit/kpireg/registry.py's definitions only (the coordinator's plan B); never from a question set; widened to 15 ways of asking per measure (26 Dec 2026), again from the definitions; Hinglish typed forms to about a third and short typed forms (the coordinator, 26 Dec 2026), from the definitions",
  "measures": [
   {
    "id": "casa",
@@ -20,7 +20,13 @@
     "savings plus current deposits out of all deposits",
     "deposits that earn almost no interest as a share of all deposits",
     "how much of the deposit base is in current accounts",
-    "kam byaaj wale deposit kitne hain"
+    "kam byaaj wale deposit kitne hain",
+    "bank ke paas saving aur current account ka paisa kitna hai",
+    "sasta deposit kitna percent hai",
+    "kam byaj wala deposit share",
+    "casa kitna hai bank ka",
+    "casa %",
+    "low cost deposits share"
    ],
    "confused_with": [
     "nim"
@@ -44,7 +50,14 @@
     "how much does it make from interest for every rupee lent",
     "core lending profitability",
     "what does it keep from interest after paying for funds",
-    "net interest income compared with its earning assets"
+    "net interest income compared with its earning assets",
+    "loan par byaj se kitni kamaai ho rahi hai",
+    "byaaj ki kamai kitni bachti hai",
+    "lending se munafa margin kya hai",
+    "loan par kitna kama rahi hai bank",
+    "nim last qtr",
+    "lending margin %",
+    "byaaj ka margin kitna hai"
    ],
    "confused_with": [
     "roa",
@@ -69,7 +82,17 @@
     "overdue loans more than ninety days",
     "how much lending has turned sour",
     "kitna loan wapas nahi aa raha",
-    "the pile of non paying loans before any cushion"
+    "the pile of non paying loans before any cushion",
+    "kitne loan wapas nahi aaye",
+    "bure loan kitne percent hain",
+    "npa kitna hai",
+    "dooba hua loan kitna hai",
+    "bad loans %",
+    "bad loans q2",
+    "bad loans",
+    "npa %",
+    "bad loan ratio",
+    "npa ratio"
    ],
    "confused_with": [
     "nnpa",
@@ -95,7 +118,13 @@
     "unprovided bad debt as a share of loans",
     "what is left of the bad loans once provisions are taken off",
     "net exposure to defaulted loans",
-    "bad loans minus the money set aside"
+    "bad loans minus the money set aside",
+    "provision ke baad bura loan kitna bacha",
+    "bache hue bad loans kitne hai",
+    "bache hue bure loan kitne hain",
+    "net bad loans %",
+    "provision hatake kitne bure loan bache",
+    "bina cover wale bure loan kitne"
    ],
    "confused_with": [
     "gnpa",
@@ -120,7 +149,13 @@
     "how much of the bad loan pile is covered",
     "what share of its bad loans has it already covered",
     "has it built enough reserves against defaults",
-    "safety net for bad loans"
+    "safety net for bad loans",
+    "bure loan ke liye kitna paisa alag rakha",
+    "npa ke against kitna provision hai",
+    "kitna cover kiya hai bure loan ko",
+    "coverage ratio %",
+    "bure loan ka kitna hissa cover hai",
+    "doobe loan ke liye kitna rakha hai"
    ],
    "confused_with": [
     "nnpa",
@@ -145,7 +180,13 @@
     "bad loan ka kharcha is quarter",
     "provisioning cost against advances",
     "what did it charge against profit for bad loans",
-    "how much did it set aside this quarter for loans going bad"
+    "how much did it set aside this quarter for loans going bad",
+    "is quarter bure loan ka kharcha kitna",
+    "provision ka kharcha badh raha hai kya",
+    "loan loss ka kharcha kitna hua",
+    "provisions as % of loans last qtr",
+    "is baar loan nuksaan ke liye kitna rakha",
+    "bure loan ka kharcha munafe se kitna gaya"
    ],
    "confused_with": [
     "pcr",
@@ -170,7 +211,13 @@
     "how safe is the bank's balance sheet against losses",
     "how much capital does it hold against its risks",
     "is its capital enough under the rules",
-    "capital buffer kitna hai"
+    "capital buffer kitna hai",
+    "bank ke paas kitna capital hai nuksaan jhelne ke liye",
+    "capital adequacy kitni hai",
+    "kya bank ka capital kaafi hai",
+    "capital ratio %",
+    "nuksaan jhelne ki taakat kitni hai",
+    "bank ki poonji kaafi hai kya"
    ],
    "confused_with": [
     "cet1"
@@ -194,7 +241,13 @@
     "core loss absorbing equity",
     "the purest capital it holds against risks",
     "equity cushion before other capital",
-    "core shareholder funds against risky loans"
+    "core shareholder funds against risky loans",
+    "sabse pakka capital kitna hai",
+    "core equity kitni hai bank ki",
+    "shareholders ka core paisa kitna hai",
+    "core capital %",
+    "sabse achhi quality ka capital kitna",
+    "core poonji kitni hai"
    ],
    "confused_with": [
     "car"
@@ -218,7 +271,13 @@
     "bottom line against total assets",
     "how much does each rupee on the balance sheet earn",
     "return on everything it owns",
-    "kitna kamata hai apni sampatti par"
+    "kitna kamata hai apni sampatti par",
+    "assets par kitna munafa",
+    "balance sheet se kitni kamai",
+    "har rupaye ki sampatti par kitna kamaya",
+    "profit per 100 of assets %",
+    "sampatti par kamai kitni hai",
+    "har 100 rupaye ki assets par kitna munafa"
    ],
    "confused_with": [
     "nim",
@@ -243,7 +302,13 @@
     "is it earning well on its capital",
     "what return do owners get on their capital",
     "how much does it earn on shareholders' funds",
-    "return on investors' money in the bank"
+    "return on investors' money in the bank",
+    "equity par kitni kamai",
+    "malikon ko kitna return mila",
+    "profit on shareholders money %",
+    "shareholders ko kitna return mil raha hai",
+    "malikon ke paise par kitna munafa",
+    "owners ke paise par kitni kamai"
    ],
    "confused_with": [
     "roa"

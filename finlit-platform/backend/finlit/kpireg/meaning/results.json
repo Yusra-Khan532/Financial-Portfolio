@@ -20,7 +20,13 @@
     "total income in the quarter",
     "total income from interest and fees",
     "how much income did it earn in the quarter",
-    "interest earned plus other income"
+    "interest earned plus other income",
+    "kul kamai kitni hui",
+    "aamdani kitni rahi is quarter",
+    "income kitni hui",
+    "total income last qtr",
+    "is quarter kitna business hua",
+    "bikri kitni badhi"
    ],
    "confused_with": [
     "net_profit",
@@ -45,7 +51,17 @@
     "cash profit of the business",
     "what is left of income after running costs",
     "profit before provisions and tax",
-    "pre provision profit"
+    "pre provision profit",
+    "kharche ke baad kitni income bachi",
+    "har 100 rupaye ki income mein kharche ke baad kitna bachta hai",
+    "out of every 100 of income how much is left after running costs",
+    "operating profit last qtr",
+    "provision se pehle ka munafa",
+    "out of every 100 rupees of income how much is left after costs",
+    "per 100 rupees of income what is left after expenses",
+    "kaam kaaj se kitna munafa",
+    "tax aur byaaj se pehle kitna kamaya",
+    "dhande ki kamai kitni"
    ],
    "confused_with": [
     "net_profit",
@@ -70,7 +86,10 @@
     "core margin",
     "margin on sales after running costs",
     "how much of revenue is left after operating costs",
-    "what share of sales turns into operating profit"
+    "what share of sales turns into operating profit",
+    "margin kitna hai",
+    "margin %",
+    "kharche ke baad sales ka kitna hissa bacha"
    ],
    "confused_with": [
     "operating_profit",
@@ -98,7 +117,17 @@
     "is it profitable",
     "final profit for the quarter",
     "what did it earn after provisions and tax",
-    "profit that finally belongs to shareholders"
+    "profit that finally belongs to shareholders",
+    "munafaa kitna raha",
+    "net profit last qtr",
+    "profit q2",
+    "kitna kamaya is quarter",
+    "nafa kitna hua",
+    "profit",
+    "profit last quarter",
+    "quarterly profit",
+    "profit kitna",
+    "net profit q2"
    ],
    "confused_with": [
     "operating_profit",
@@ -123,7 +152,13 @@
     "earnings on one share",
     "the share of profit that belongs to one share",
     "profit for each share held",
-    "har share par kitna munafa"
+    "har share par kitna munafa",
+    "eps last qtr",
+    "ek share ki kamai kitni",
+    "har share par munafa kitna",
+    "per share kitna kamaya",
+    "ek share ke hisse kitna munafa aaya",
+    "share ke hisaab se kamai kitni"
    ],
    "confused_with": [
     "net_profit"
@@ -147,7 +182,13 @@
     "how much has it borrowed",
     "money borrowed other than deposits",
     "borrowed funds apart from deposits",
-    "how much has it raised through bonds and loans"
+    "how much has it raised through bonds and loans",
+    "karza kitna badha",
+    "udhaar kitna liya",
+    "borrowings last year",
+    "kitna udhaar hai",
+    "kitna karz liya hai",
+    "bond aur loan se kitna paisa uthaya"
    ],
    "confused_with": [
     "net_profit"

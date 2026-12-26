@@ -25,13 +25,14 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 DATA = Path(__file__).resolve().parent.parent / "kpireg" / "meaning"
 # the naive Bayes probability floor and lead, set by leave-one-out on the tuning two-thirds only (wrong at most 3% there); the held-out third
 # is reported by tests/test_meaning_match.py and never tuned on
-FLOOR, MARGIN = 0.5, 0.3
+FLOOR, MARGIN = 0.2, 0.35
 
 _STOP = set("""a an the of in on for to at by with and or but is are was were be been being do does did has have had it its it's this that these those
 i me my we our you your he she they them their what which who whom how much many when where why there here as from into about than then so
 very just also any some all more most such can could will would should may might must shall please tell show give know want let us really
 company company's firm business ltd limited ka ki ke ko ne hai hain tha thi kya kaisa kaise kitna kitni kitne mein me se par pe aur bhi raha
-rahi rahe ho hua hui gaya gayi now these days lately currently recently still yet""".split())
+rahi rahe ho hua hui gaya gayi now these days lately currently recently still yet qtr quarter q1 q2 q3 q4 last latest yoy qoq pct percent
+percentage fy year""".split())
 # Hinglish and everyday words, to the English word the phrasings use
 _SAME = {"kamai": "earn", "kama": "earn", "kamata": "earn", "munafa": "profit", "munaafa": "profit", "nafa": "profit", "bikri": "sell",
          "karz": "debt", "karza": "debt", "qarz": "debt", "sasta": "cheap", "saste": "cheap", "byaaj": "interest", "byaj": "interest",
@@ -191,6 +192,19 @@ class Bayes:
 
 
 @lru_cache(maxsize=64)
+def _exact(industry: str) -> Dict[frozenset, str]:
+    """A phrasing's whole set of content words -> its measure, for the sets that belong to one measure only: a short typed form said
+    exactly ("bad loans %", "profit last qtr") leads without a probability (the coordinator, 26 Dec 2026). Pure apart from the data files."""
+    seen: Dict[frozenset, set] = {}
+    for m in entries(industry):
+        for p in m.get("asks") or []:
+            w = frozenset(words(p))
+            if w:
+                seen.setdefault(w, set()).add(m["id"])
+    return {w: next(iter(ids)) for w, ids in seen.items() if len(ids) == 1}
+
+
+@lru_cache(maxsize=64)
 def _index(industry: str) -> Optional["Bayes"]:
     es = entries(industry)
     return Bayes(es) if es else None
@@ -228,6 +242,12 @@ def qualified(question: str, mid: str, items: Sequence[Dict[str, Any]]) -> Optio
     return hit[0] if hit else None
 
 
+# the member's own loan, account, deposit, EMI or money is never a measure: a rule, not a probability (the coordinator, 26 Dec 2026)
+_OWN_MONEY = re.compile(r"\b(?:my|mera|meri|mere|i|i've|i'm|we|our|mujhe|maine)\b.{0,30}?\b(?:loans?|accounts?|deposits?|fds?|emis?|money|paisa|savings|"
+                        r"balance|cards?|policy|policies|rd|locker|cheque|salary)\b|\b(?:loans?|accounts?|deposits?|fds?|emis?|money|paisa|savings|balance|"
+                        r"cards?)\b.{0,20}?\b(?:of mine|mera|meri|mere)\b", re.I)
+
+
 def match(question: str, industry: str, held: Optional[Iterable[str]] = None, drop: Iterable[str] = ()) -> Dict[str, Any]:
     """{"id": the measure that leads or None, "ranked": [(score, id), ...top 3], "why": None | "no clear match" | "qualified: retail" |
     "no meaning file"}. `held`: the ids the company holds a figure for (results lines and registry measures); a measure not held can still
@@ -235,11 +255,15 @@ def match(question: str, industry: str, held: Optional[Iterable[str]] = None, dr
     idx = _index(industry)
     if idx is None:
         return {"id": None, "ranked": [], "why": "no meaning file"}
+    if _OWN_MONEY.search(" ".join((question or "").split())):
+        return {"id": None, "ranked": [], "why": "the member's own money"}
     q = words(question, drop)
     ranked = idx.score(q)
     mid = decide(ranked, known=known_share(idx, q))
+    if mid is None and q and len(set(q)) <= 4:          # a short typed form said exactly as one measure's own phrasing
+        mid = _exact(industry).get(frozenset(q))
     items = entries(industry)
-    if mid is None:
+    if mid is None or mid == "_none":
         return {"id": None, "ranked": ranked[:3], "why": "no clear match"}
     qual = qualified(question, mid, items)
     if qual:
