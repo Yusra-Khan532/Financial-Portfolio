@@ -12,6 +12,9 @@ only from your pack, and a separate CHECKER will re-read every source you cite. 
   Institute) for global fund statistics, IOSCO.
 - Filings: offer documents (DRHP/RHP), SIDs, KIMs, SAI, factsheets, index methodology documents, annual reports.
 NOT allowed as sources: news sites, blogs, brokers, other investing websites (never copy any outside site's text).
+Gazette sources (KC-PLAN, 26 Dec 2026): "published" is the date the Gazette prints on its cover, which is the Act's or notification's own
+date (Income-tax Act, 2025: 21 August 2025; Finance Act, 2026: 30 March 2026). The CG-DL-E number gives the e-Gazette upload date; it may
+be named in the document text, but it is not the published date.
 Academic papers (KC-PLAN, 26 Dec 2026; after KC-2's K072 and KC-3's K093): allowed only when (1) the full text is read from the authors'
 institution, the journal or the conference that presented it, never from an abstract or a third-party index; (2) it is told as "one study
 found", with its period, its sample and the authors' own caution; (3) it is never used for a rule, a rate or an official count, and no fund,
