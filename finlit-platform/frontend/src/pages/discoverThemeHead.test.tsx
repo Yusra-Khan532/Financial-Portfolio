@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import type { Board } from "../discovery/model";
+import type { Board, DRow } from "../discovery/model";
+import { sameList } from "../discovery/Views";
 import { headOf } from "./Discovery";
 
 const theme = (name: string, n: number, also: number) => ({ name, label: name, short: name, broad: false, n, also, news: { filings: 0, positive: 0, negative: 0 }, verify: [], merged: [] });
@@ -37,6 +38,16 @@ describe("a macro sector's, a sector's and an industry's own title and heading",
   it("keeps Discover's own title for a made-up one, the lists, and until the board is in", () => {
     for (const p of ["/discover/sectors", "/discover/sectors/energy", "/discover/sectors/energy/power", "/discover/industries", "/discover/industries/power/x"]) expect(headOf(p, B)[0]).toBe("Discover");
     expect(headOf("/discover/sectors/utilities", undefined)[0]).toBe("Discover");
+  });
+  it("links a level that repeats the one above to the page that is in search, as the server's text does", () => {
+    const r = (mac: string, sct: string, ind: string) => ({ mac, sct, ind }) as DRow;
+    const all = [r("Healthcare", "Healthcare", "Pharma"), r("Healthcare", "Healthcare", "Hospitals"), r("Utilities", "Power", "Power"), r("Utilities", "Utilities", "Water"), r("Energy", "Oil", "Gas")];
+    const at = (f: (x: DRow) => boolean, mac: string, sct?: string) => sameList(all, all.filter(f), mac, sct)?.to ?? null;
+    expect(at((x) => x.sct === "Healthcare", "Healthcare")).toBe("/discover/sectors/healthcare");
+    expect(at((x) => x.ind === "Power", "Utilities", "Power")).toBe("/discover/sectors/utilities/power");
+    expect(at((x) => x.ind === "Gas", "Energy", "Oil")).toBe("/discover/sectors/energy");
+    expect(at((x) => x.ind === "Pharma", "Healthcare", "Healthcare")).toBeNull();
+    expect(at((x) => x.sct === "Power", "Utilities")).toBeNull();
   });
   it("has one h1: the level's name", () => {
     const v = src("../discovery/Views.tsx");
