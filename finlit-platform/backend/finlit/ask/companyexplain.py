@@ -489,12 +489,84 @@ def default_opens(question: str) -> bool:
     return True
 
 
+# The coordinator (26 Dec 2026): the explainer has no line for people, news, announcements, documents and calls, ratings, legal matters, holders,
+# dates, index membership, identifiers and the like; those stay with the ladder's own evidence (documents, news, filings, events, holders).
+_NO_LINE = re.compile(
+    r"\b(?:ceo|cfo|md|chairman|chairperson|founder|directors?|board|management|managing|promoters?|auditors?|leadership)\b|"
+    r"\b(?:news|announce\w*|announcements?|filings?|filed|disclos\w*|press release|today|this week|lately|recently)\b|"
+    r"\b(?:call|calls|concall|con-call|transcript|guidance|commentary|outlook|said|say|says|annual report|presentation|document\w*|report say)\b|"
+    r"\b(?:rating|rated|credit rating|court|case|cases|legal|litigation|nclt|lawsuit|penalt\w*|sebi order|fraud|probe)\b|"
+    r"\b(?:mutual funds?|funds hold|holders?|holding pattern|shareholding|fii|dii|stake|pledge\w*)\b|"
+    r"\b(?:agm|egm|record date|ex-date|ex date|book closure|listed|listing|ipo|isin|face value|lot size|bse code|nse code|scrip)\b|"
+    r"\b(?:nifty|sensex|index|indices|f&o)\b|"
+    r"\b(?:subsidiar\w*|joint ventures?|associates?|customers?|clients?|orders?(?! book| inflow)|contracts?|plants?|factor(?:y|ies)|employees?|"
+    r"tax rate|dividends?|bonus|split|buyback|rights issue|merger|acquisition\w*|demerger)\b", re.I)
+
+
+_NO_LINE_SAID = (   # what was asked, in FinLit's own plain words (never the member's words quoted back), for the honest first line
+    (r"\b(?:ceo|cfo|md|chairman|chairperson|founder|directors?|board|management|managing|leadership)\b", "who runs it (its management and board)"),
+    (r"\bauditors?\b", "its auditors"),
+    (r"\b(?:annual report|presentation|document\w*|report say)\b", "the text of its reports and presentations"),
+    (r"\b(?:call|calls|concall|con-call|transcript|guidance|commentary|outlook|said|say|says)\b", "what its management said in calls or guidance"),
+    (r"\b(?:news|announce\w*|announcements?|filings?|filed|disclos\w*|press release|today|this week|lately|recently)\b", "its latest news and announcements"),
+    (r"\b(?:rating|rated|credit rating)\b", "its credit rating"),
+    (r"\b(?:court|case|cases|legal|litigation|nclt|lawsuit|penalt\w*|sebi order|fraud|probe)\b", "legal cases"),
+    (r"\b(?:promoters?)\b", "what its promoters did"),
+    (r"\b(?:mutual funds?|funds hold|holders?|holding pattern|shareholding|fii|dii|stake|pledge\w*)\b", "who holds its shares"),
+    (r"\b(?:agm|egm|record date|ex-date|ex date|book closure)\b", "its meeting and record dates"),
+    (r"\b(?:listed|listing|ipo)\b", "its listing"),
+    (r"\b(?:isin|face value|lot size|bse code|nse code|scrip)\b", "its identifiers (ISIN, codes, face value)"),
+    (r"\b(?:nifty|sensex|index|indices|f&o)\b", "index membership"),
+    (r"\b(?:subsidiar\w*|joint ventures?|associates?)\b", "its subsidiaries and associates"),
+    (r"\b(?:customers?|clients?)\b", "its customers"),
+    (r"\b(?:orders?(?! book| inflow)|contracts?)\b", "its order wins"),
+    (r"\b(?:plants?|factor(?:y|ies))\b", "its plants and capacity"),
+    (r"\bemployees?\b", "its number of employees"),
+    (r"\btax rate\b", "its tax rate"),
+    (r"\b(?:dividends?|bonus|split|buyback|rights issue|merger|acquisition\w*|demerger)\b", "its dividends and corporate actions"),
+)
+
+
+def no_line_said(question: str, name: str) -> Optional[str]:
+    """The honest first line for a question the explainer has no line for: what was asked, in FinLit's own words, then that what follows is
+    what FinLit's figures show. It says what this answer covers, never that FinLit holds nothing (a filing may hold it). None for any other
+    question. Pure: tested."""
+    q = own_part(question) or ""
+    if claim_of(q) is not None:
+        return None
+    for rx, said in _NO_LINE_SAID:
+        if re.search(rx, q, re.I):
+            return f"This answer doesn't include {said} for {name}; what FinLit's figures show follows."
+    return None
+
+
+def face(question: str, sym: str, text: str, intro: str) -> str:
+    """The ladder's reply to a one-company question the explainer has no line for, never opened by the lead-in or the bare price card (the
+    coordinator, 26 Dec 2026): that opening gives way to no_line_said's line. Any other reply is returned as it is. Pure: tested."""
+    m = re.search(r"\*\*([^*\n]{2,80})\*\* \(" + re.escape(sym) + r"\)", text or "")
+    said = no_line_said(question, m.group(1) if m else sym)
+    if not said or not text:
+        return text
+    led_in = bool(intro) and text.startswith(intro)
+    body = text[len(intro):].lstrip("\n") if led_in else text
+    if not led_in and not text.startswith("**"):
+        return text
+    # the line says what THIS reply covers, so it goes in only when the reply holds nothing but the company card, FinLit Learn or the
+    # Glossary; when the ladder found evidence of its own, the lead-in is only taken away
+    facts = [x for x in body.split("\n") if x.startswith("- ")]
+    bare = all(x.startswith(("- Price:", "- 52-week range:", "- Market cap", "- P/E", "- P/B", "- Dividend yield", "- **")) or
+               "FinLit Learn" in x or "FinLit Glossary" in x for x in facts)
+    return (said + "\n\n" + body) if bare else body
+
+
 def owns(question: str) -> bool:
     """The hand-off (the coordinator's ruling, 26 Dec 2026): with the switch on, the explainer owns every question that names one company once
     the guard, the advice rule and a card that matched the whole question have had their turn; the ladder's gathering never opens the reply.
     Not owned: the price or a share move (the price card is right for it), the member's own holding, a comparison (the comparison path), a
     definition (the ladder's meaning-first, OWN-AI's), a general topic naming a company only as an example, and advice (answered before).
-    A one-figure lookup IS owned now. The company count is checked by the caller. Pure: tested."""
+    Nor what the explainer has no line for (_NO_LINE: people, news, announcements, documents and calls, ratings, legal matters, holders,
+    dates, index membership, identifiers, subsidiaries, customers, orders, plants, employees, tax, dividends and corporate actions): the
+    ladder's own evidence answers those. A one-figure lookup IS owned now. The company count is checked by the caller. Pure: tested."""
     from . import answershape
     from .advice import advice_intent
     from .blueprints import is_comparison
@@ -505,6 +577,8 @@ def owns(question: str) -> bool:
     if not q or len(q) > 300:
         return False
     if _MINE.search(q) or _EXAMPLE.search(q) or is_comparison(q) or advice_intent(q) or define_term(q) or concept_term(q):
+        return False
+    if _NO_LINE.search(q) and claim_of(q) is None:     # people, news, documents, dates, holders...: the ladder's own evidence answers
         return False
     return not (_PRICE.search(q) and claim_of(q) is None)
 
@@ -613,6 +687,9 @@ def honesty_line(question: str, name: str, sym: str, first_line: str, lead_kind:
     lead = set(tokens(first_line)) | set(tokens(" ".join(labels or [])))
     covered = [w for w in asked if any(_same(_stem(w), t) for t in lead)]
     if asked and not covered:
+        said = no_line_said(question, name)              # what was asked, in FinLit's words: people, news, documents, dates...
+        if said:
+            return said
         return f"FinLit didn't find a figure that answers \"{' '.join(asked[:6])}\" for {name}; here is what it holds:"
     if _VIEW.search(own_part(question) or "") and lead_kind not in ("measure",):
         return f"FinLit gives no view on whether {name} is doing well or badly; here is what its figures show:"
