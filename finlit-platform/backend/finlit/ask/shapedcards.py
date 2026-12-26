@@ -7,7 +7,7 @@ A card whose parts do not explain (answershape.problems) is left as it was: the 
 from __future__ import annotations
 
 import re
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Sequence
 
 from . import answershape as A
 
@@ -130,7 +130,7 @@ def _named(term: str) -> str:
     return t
 
 
-def define_parts(t: Dict[str, Any], idx: Dict[str, Dict[str, Any]], source: str) -> Optional[A.Parts]:
+def define_parts(t: Dict[str, Any], idx: Dict[str, Dict[str, Any]], source: str, asked: Sequence[str] = ()) -> Optional[A.Parts]:
     """A Glossary entry as Parts: the lead is its meaning; "What it means" is why it matters; Context is how it is read, its formula and what
     FinLit does with it (the worked example fills a place left empty); the follow-ups ask for the entries its own words name."""
     term = str(t.get("term") or "").strip()
@@ -163,7 +163,8 @@ def define_parts(t: Dict[str, Any], idx: Dict[str, Dict[str, Any]], source: str)
         missing["meaning"] = "No note on why it matters is held for this term."
     if not context:
         missing["context"] = "No worked reading is held for this term."
-    return A.Parts(lead=f"{term}: {meaning} {src}", meaning=[why] if why else [], context=context[:3], followups=fu[:3], missing=missing)
+    return A.Parts(lead=f"{term}: {meaning} {src}", lead_points=list(asked), meaning=[why] if why else [], context=context[:3], followups=fu[:3],
+                   missing=missing)    # asked: the lines answering the part asked "for" (M9 Q5), with the lead
 
 
 # ------------------------------------------------------------------------------------------------ breadth: the market's day (MKT-13 and the rest)

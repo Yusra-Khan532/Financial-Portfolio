@@ -168,6 +168,8 @@ _DEFINE = [re.compile(p, re.I) for p in (
     r"^(?:what|wat|wht)(?:'s|\s+is|\s+are)\s+(?:an?\s+|the\s+)?(?:meaning\s+of\s+|term\s+|concept\s+of\s+)?(?P<t>[^?]{2,60}?)"
     r"(?:\s*,?\s*(?:and\s+)?(?:how\s+(?:is\s+it|are\s+they|is\s+this)\s+(?:calculated|measured|computed|worked\s+out|read)|how\s+does\s+it\s+work|"
     r"why\s+(?:does\s+it|do\s+they|is\s+it)\s+(?:matter|important)|explained\s+(?:simply|in\s+plain\s+words)|in\s+plain\s+words|"
+    # M9 Q5 (train-36 queue): "..., and how should I read it for an Indian bank versus an IT company?" (the part after "for" is said, not answered)
+    r"how\s+(?:should|do|can|would|to)\s+(?:i\s+|you\s+|we\s+|one\s+)?(?:read|use|interpret|look\s+at)\s+(?:it|them)(?:\s+for\s+[^?]{2,80})?|"
     r"(?:explained\s+)?with\s+an?\s+(?:simple\s+|investing\s+|real\s+|everyday\s+)?example))?\s*\??$",
     r"^what\s+does\s+(?:an?\s+|the\s+)?(?P<t>[^?]{2,60}?)\s+(?:mean|stand\s+for)\s*\??$",
     # the qualitative shape's follow-up (24 Dec 2026): "How is P/E worked out?" is the entry's formula, read on its definition card
@@ -220,8 +222,62 @@ def term_written_otherwise(t: str) -> Optional[Dict[str, Any]]:
     return term_of(m.group("x")) if m else None
 
 
+# M9 Q5: a sentence before the question that only says who is asking ("I am new to investing.", "As a beginner,") is not part of the term
+_WHO_ASKS = re.compile(r"^(?:(?:i\s*am|i'm|im)\s+(?:new\s+to\s+(?:investing|investment|the\s+(?:stock\s+)?market|stocks|markets)|a\s+(?:complete\s+)?"
+                       r"(?:beginner|new\s+investor|first[- ]time\s+investor|student))|as\s+a\s+(?:complete\s+)?(?:beginner|new\s+investor|"
+                       r"first[- ]time\s+investor|student))\s*[.,:;!]?\s+", re.I)
+_READ_FOR = re.compile(r"\bhow\s+(?:should|do|can|would|to)\s+(?:i\s+|you\s+|we\s+|one\s+)?(?:read|use|interpret|look\s+at)\s+(?:it|them)\s+for\s+"
+                       r"(?P<f>[^?]{2,80}?)\s*\??$", re.I)
+
+
+def read_for(question: str) -> Optional[str]:
+    """The part a definition question asks the reading 'for' ("an Indian bank versus an IT company"), which the Glossary entry does not answer
+    (M9 Q5). Pure: tested."""
+    m = _READ_FOR.search(" ".join((question or "").split()))
+    return m.group("f").strip() if m else None
+
+
+# M9 Q5 (the coordinator, 26 Dec 2026): how a valuation ratio is read for a kind of company, from the Glossary entries that say it. Each kind
+# names the entries (by Glossary key) and the field holding the line; a kind no entry covers is said plainly, never "read the same way".
+READ_KINDS: Tuple[Tuple[re.Pattern, str, Tuple[Tuple[str, str, str], ...]], ...] = (
+    (re.compile(r"\b(?:banks?|lenders?|nbfcs?|finance compan(?:y|ies)|insurers?|insurance compan(?:y|ies)|asset[- ]heavy)\b", re.I),
+     "a bank, an insurer or an asset-heavy company",
+     (("pricetobookratiopb", "why", "Price-to-book (P/B) is read beside the P/E"), ("bookvalue", "why", "Book value"))),
+    # "IT" only in capitals, or "IT company / IT services" in any case: never the word "it" ("for a company when it grows")
+    (re.compile(r"\bIT\b|\b(?i:it)\s+(?i:compan(?:y|ies)|services|sector|firms?)\b|\b(?i:software|technology compan(?:y|ies)|tech compan(?:y|ies))\b"),
+     "an IT company", (("pricetoearningsratiope", "", "compare the P/E with its own history and its industry"),)),
+    (re.compile(r"\b(?:fast[- ]growing|high[- ]growth|growth compan(?:y|ies)|growth stocks?)\b", re.I),
+     "a fast-growing company", (("pegratio", "why", "The PEG ratio"),)),
+)
+_VALUATION_TERMS = ("pricetoearningsratiope", "pe", "peratio")
+
+
+def read_for_lines(t: Dict[str, Any], for_part: str) -> List[str]:
+    """The lines answering "how should I read it for <for_part>" from the Glossary entries that cover each kind of company named, each with its
+    entry; a part no held entry covers is said plainly. Pure over the data file: tested."""
+    idx = glossary_index()
+    own = {k for k, v in idx.items() if v.get("id") == t.get("id")}
+    out: List[str] = []
+    covered = False
+    if own & set(_VALUATION_TERMS) or "price-to-earnings" in str(t.get("term") or "").lower():
+        for rx, kind, refs in READ_KINDS:
+            if not rx.search(for_part):
+                continue
+            for key, field_, lead in refs:
+                e = idx.get(key) or {}
+                if not field_ and e:                      # the term's own entry: its reading, said once above, pointed to
+                    out.append(f"- For {kind}: {lead}. [{GLOSSARY_SOURCE}: {e.get('term')}]")
+                    covered = True
+                elif e.get(field_):
+                    out.append(f"- For {kind}: {lead}: {str(e[field_]).rstrip('.')}. [{GLOSSARY_SOURCE}: {e.get('term')}]")
+                    covered = True
+    if not covered:
+        out.append(f"- For {for_part}: FinLit's Glossary does not cover how the reading differs. [{GLOSSARY_SOURCE}: {t.get('term')}]")
+    return out
+
+
 def define_term(question: str) -> Optional[Dict[str, Any]]:
-    q = " ".join((question or "").split())
+    q = _WHO_ASKS.sub("", " ".join((question or "").split()), count=1)
     bare = _no_brackets(q)                         # examples in brackets ("factor ETFs (momentum, low volatility, quality)")
     for text in dict.fromkeys((q, bare)):
         for rx in _DEFINE:
@@ -253,13 +309,15 @@ def _gloss_link(t: Dict[str, Any]) -> Dict[str, str]:
     return {"to": f"/glossary#{t.get('id')}", "label": f"Glossary: {str(t.get('term'))[:48]}"}
 
 
-def define_card(t: Dict[str, Any]) -> Dict[str, Any]:
+def define_card(t: Dict[str, Any], read_for_: Optional[str] = None) -> Dict[str, Any]:
     src = f"[{GLOSSARY_SOURCE}: {t.get('term')}]"
     lines = [f"{t.get('term')}: {t.get('meaning')} {src}"]
     if t.get("why"):
         lines.append(f"- Why it matters: {t['why']} {src}")
     if t.get("how"):
         lines.append(f"- How to read it: {t['how']} {src}")
+    for_lines = read_for_lines(t, read_for_) if read_for_ else []
+    lines += for_lines         # M9 Q5: the part asked "for", answered from the entries FinLit holds; said plainly where none covers it
     if t.get("formula"):
         lines.append(f"- Formula: {t['formula']} {src}")
     ex = t.get("example")
@@ -274,7 +332,7 @@ def define_card(t: Dict[str, Any]) -> Dict[str, Any]:
     if answershape.enabled():
         from .service import DEFINE_ONLY
         term = str(t.get("term") or "")
-        card = shapedcards.shaped(card, shapedcards.define_parts(t, glossary_index(), GLOSSARY_SOURCE), "",
+        card = shapedcards.shaped(card, shapedcards.define_parts(t, glossary_index(), GLOSSARY_SOURCE, [x[2:] for x in for_lines]), "",
                                   term if term.strip().lower() in DEFINE_ONLY else None)
     return card
 
@@ -637,6 +695,10 @@ _RATIO_LABELS = {"pe": "P/E", "pb": "P/B", "roe": "ROE", "roce": "ROCE", "net_ma
                  "profit_cagr_5y": "5Y profit CAGR", "debt_to_equity": "Debt / equity"}
 
 
+GROWTH_HELD = {"revenue_cagr_5y": "sales_cagr", "profit_cagr_5y": "profit_cagr"}     # the growth a company holds over its own years (ratios)
+DEMERGED_SYMBOLS = {s for n in C.DEMERGED for s in C.alias_symbols(C.ALIASES.get(n))}
+
+
 def _label_of(key: str) -> str:
     return _RATIO_LABELS.get(key, key.replace("_", " "))
 COMPARE_SET = ("market_cap", "pe", "pb", "roe", "roce", "net_margin", "revenue_cagr_5y", "profit_cagr_5y", "debt_to_equity")
@@ -833,6 +895,16 @@ async def company_figures(gw: Any, sym: str, wanted: Sequence[str]) -> Optional[
                 continue
             if k != "wc_days" and isinstance(r, dict) and isinstance(r.get("value"), (int, float)):
                 out[k] = (str(r.get("label") or LABELS.get(k) or k), fmt_unit(float(r["value"]), r.get("unit")), str(r.get("period") or ""), src)
+                continue
+            held = latest.get(GROWTH_HELD.get(k, "")) if k in GROWTH_HELD else None
+            if isinstance(held, dict) and isinstance(held.get("value"), (int, float)) and str(held.get("period") or "") not in ("", "5Y"):
+                # M9 Q4 (26 Dec 2026): a company listed for fewer than five years (TMCV since the Tata Motors demerger) shows the growth it holds,
+                # its period stated, never a blank that costs the comparison its growth row
+                yrs = str(held["period"]).rstrip("Y")
+                # the coordinator (26 Dec 2026): a demerged company's first year may be the demerger itself, not growth: said beside it
+                since = (" since the demerger" if sym in DEMERGED_SYMBOLS else "")
+                when = (f"first year{since}" if yrs == "1" and since else f"{yrs} year{'' if yrs == '1' else 's'} held{since}")
+                out[k] = (_label_of(k), f"{fmt_unit(float(held['value']), held.get('unit'))} ({when}; no 5-year figure yet)", str(held["period"]), src)
                 continue
             if k in LENDER_LINES:
                 if lender is None:
@@ -1473,7 +1545,7 @@ def passes_guard(card: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     return card
 
 
-def define_guard(t: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+def define_guard(t: Dict[str, Any], read_for_: Optional[str] = None) -> Optional[Dict[str, Any]]:
     """A Glossary definition card through the advice guard. A term the guard holds by name (service.DEFINE_ONLY: "target price", AI-CONTENT's
     EST-11 entry) is judged as that term's definition (service.reads_like_advice with glossary_term), and without its worked example (a
     company's target is a target, whatever explains it); every other term goes through passes_guard as always. Pure over the data file apart
@@ -1481,8 +1553,8 @@ def define_guard(t: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     from .service import DEFINE_ONLY, reads_like_advice
     term = str(t.get("term") or "").strip()
     if term.lower() not in DEFINE_ONLY:
-        return passes_guard(define_card(t))
-    card = define_card(dict(t, example=None))
+        return passes_guard(define_card(t, read_for_))
+    card = define_card(dict(t, example=None), read_for_)
     return None if reads_like_advice(card["text"], glossary_term=term) else card
 
 
@@ -1503,7 +1575,7 @@ def glossary_card(question: str) -> Optional[Dict[str, Any]]:
     """A card from the Glossary alone (the same for every member): define or terms. Pure over the data file: tested."""
     t = define_term(question)
     if t:
-        return define_guard(t)
+        return define_guard(t, read_for(question))
     pair = two_terms(question)
     if pair:
         return passes_guard(define_card(pair[0]) if pair[0].get("id") == pair[1].get("id") else terms_card(*pair))
@@ -1531,6 +1603,12 @@ async def library_card(conn: Any, question: str, levels: Sequence[str]) -> Optio
     p = faq_match(question, lib, levels)
     if p is not None:
         return passes_guard(faq_card(p, lib))
+    from .sectorcard import sector_ask, sector_card      # train-36 item 4 (M9 O2, Q7): two or more parts of one sector's doc
+    sa = sector_ask(question, lib)
+    if sa is not None:
+        got = passes_guard(await sector_card(conn, sa[0], sa[1], levels))
+        if got is not None:
+            return got
     s = section_ask(question, lib)
     if s is not None:
         return passes_guard(await section_card(conn, s[0], s[1], levels))
@@ -1826,10 +1904,42 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
         card = passes_guard(regime_card(question))
     if card is None:
         card = await glossary_answer(gw, question)
+    if card is None:                          # B3 (26 Dec 2026, M9 Q16): what promoter pledges and sales tell, with the latest cases filed
+        try:
+            from .pledgecard import pledge_card
+            card = passes_guard(await pledge_card(gw, question, page_symbol))
+        except Exception as e:
+            log.warning("ask cards: the pledge card was not read (%s)", type(e).__name__)
+            card = None
     if card is None and page_symbol:          # B3 (22 Dec 2026): figures FinLit holds only for a company, for the page's company (ask/pagecards.py)
         card = await page_card(gw, question, page_symbol, store)
     if card is None:                          # B3 (23 Dec 2026): institutions' holding of one named company, no page needed
         card = await holders_card(gw, question)
+    if card is None:                          # B3 (26 Dec 2026, M9 Q6): how a sector's or an index's stocks moved over a period (ask/pricemoves.py)
+        try:
+            from .pricemoves import asks_price_moves, price_moves_card
+            if asks_price_moves(question):
+                async with store.pool.acquire() as conn:
+                    card = passes_guard(await price_moves_card(gw, conn, question))
+        except Exception as e:
+            log.warning("ask cards: the price moves card was not read (%s)", type(e).__name__)
+            card = None
+    if card is None:                          # B3 (26 Dec 2026, M9 Q11): a company's dividend record, per share by year (ask/dividendcard.py)
+        try:
+            from .dividendcard import dividend_card
+            card = passes_guard(await dividend_card(gw, question, page_symbol))
+        except Exception as e:
+            log.warning("ask cards: the dividend card was not read (%s)", type(e).__name__)
+            card = None
+    if card is None:                          # B3 (26 Dec 2026, Q15): whose borrowings fell or rose the most across an index (ask/debtcard.py)
+        try:
+            from .debtcard import asks_debt_change, debt_card
+            if asks_debt_change(question):
+                async with store.pool.acquire() as conn:
+                    card = passes_guard(await debt_card(conn, question, gw))
+        except Exception as e:
+            log.warning("ask cards: the debt comparison card was not read (%s)", type(e).__name__)
+            card = None
     if card is None:
         card = await live_card(gw, question, store, sector_ok)
     if card is None and page_symbol:          # B3 (23 Dec 2026): a figure asked of the page's company ("What is the bank's debt to equity?")
@@ -1840,6 +1950,13 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
             card = None
     if card is None:                          # B3 (23 Dec 2026, CMD-10): gold or silver against the Nifty, over the span FinLit holds both
         card = await versus_card(gw, question)
+    if card is None:                          # B3 (24 Dec 2026, M9 Q17): standalone against consolidated, side by side (ask/basiscard.py); before the
+        try:                                  # explainer, which would take "Explain the difference ..." for one basis's figures
+            from .basiscard import basis_card
+            card = passes_guard(await basis_card(gw, question, page_symbol))
+        except Exception as e:
+            log.warning("ask cards: the standalone and consolidated card was not read (%s)", type(e).__name__)
+            card = None
     if card is None:                          # B7 (25 Dec 2026, A2): a broad company ask, explained from FinLit's figures (ask/companyexplain.py; switch on)
         try:                                  # B3's review: a fault inside the explainer never sinks the chain (A1, each card in its own try)
             from .companyexplain import company_card

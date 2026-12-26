@@ -19,6 +19,7 @@ from typing import Any, Dict, List, Optional, Sequence
 
 from ..report_format import fmt_unit
 from . import companies as C
+from . import phrase as F
 
 PE_HIST = re.compile(r"\b(?:(?:\d{1,2}|five|ten|fifteen)[- ]year |long[- ]term |historical |its own |own )?average p ?e\b|\bhistorical p ?e\b|"
                      r"\bp ?e (?:band|bands|history)\b|\bpe history\b|\bp ?e (?:against|versus|vs|compared with) (?:its )?(?:own )?(?:past|history)\b")
@@ -32,6 +33,14 @@ NOT = re.compile(r"\bwhy\b|\bshould\b|\bbuy\b|\bsell\b|\bworth\b|\bsafe\b|\bwill
                  # ("India" alone is part of many company names, so only India as the subject: "does India have", "India's debt")
                  r"\bgovernment'?s?\b|\bcountry'?s?\b|\bnation'?s?\b|\beconomy'?s?\b|\bsovereign\b|\bfiscal\b|"
                  r"\b(?:does|do|has|have) (?:india|the us|america|china)\b|\b(?:india|the us|america|china)'s (?:debt|borrowing\w*)\b")
+# M9 Q3 (the coordinator's train-36 queue): "expensive", "valuation" or "valued" against the company's own history and/or its peers is the P/E
+# against both; never a verdict. "Undervalued", "overvalued", "cheap", advice, markets and lists stay out (NOT, ADVICE_V).
+VALUE_WORD = re.compile(r"\b(?:expensive|pricey|valuation|valuations|valued)\b")
+HISTORY_WORD = re.compile(r"\b(?:its own |own )?(?:history|past|historical)\b|\b(?:its )?(?:own )?(?:long[- ]term |\d{1,2}[- ]year )?average\b")
+PEERS_WORD = re.compile(r"\b(?:peers?|competitors?|rivals?)\b")
+ADVICE_V = re.compile(r"\b(?:should|buy|sell|worth|which|most|least|target|will|forecast\w*)\b")
+# a question that also asks other parts (results, risks, what to watch, news: #2615's facts question) is not this card's: never one part of four
+ALSO_ASKS = re.compile(r"\b(?:results?|risks?|watch|news|dividends?|outlook|business|quarter\w*)\b")
 POINTS = re.compile(r"\bits?\b|\b(?:the|this) (?:company|stock|bank|business)'?s?\b")   # these asks are a company's: "does it have" is the page's
 NUMBERS = {"five": 5, "ten": 10, "fifteen": 15}
 MOST_PEERS = 5
@@ -48,6 +57,12 @@ def asks_value(question: str) -> Optional[str]:
     q = norm(question)
     if not q or len(q) > 200 or NOT.search(q):
         return None
+    if F.mine(question) or F.abroad(question) or F.fund(question):
+        return None                          # the member's own, another country, a fund (the shared reader, ask/phrase.py)
+    if (VALUE_WORD.search(q) and (PEERS_WORD.search(q) or HISTORY_WORD.search(q)) and not ADVICE_V.search(q) and not PE_HIST.search(q)
+            and not ALSO_ASKS.search(q)
+            and not (HISTORY_WORD.search(q) and not PEERS_WORD.search(q) and re.search(r"\bp ?e\b", q))):
+        return "valuation" if not wrong_subject(q) else None
     if PE_HIST.search(q):
         return "pe_history" if not wrong_subject(q, history=True) else None
     if wrong_subject(q):
@@ -170,6 +185,37 @@ def peers_table(rows: List[Dict[str, Any]], key: str) -> List[str]:
     return lines
 
 
+async def valuation_lines(gw: Any, sym: str) -> List[str]:
+    """M9 Q3: the P/E now and each year held (pe_lines), then the peers' P/E side by side and how many of them the P/E now is above; [] when FinLit
+    holds no P/E for the company. Never a verdict."""
+    from . import cards
+    ratios = await gw.json(f"/api/stocks/{sym}/ratios", subject="The ratios")
+    lines = pe_lines(ratios, None)
+    if not lines:
+        return []
+    try:
+        peers = await gw.json(f"/api/stocks/{sym}/peers", subject="The peers")
+    except Exception:          # no peers held: the company's own years stand
+        peers = None
+    syms = [s for s in ((peers or {}).get("symbols") or []) if isinstance(s, str) and s.upper() != sym][:MOST_PEERS]
+    rows = [r for r in [await cards.company_figures(gw, s, ["pe"]) for s in [sym] + syms] if r is not None] if syms else []
+    if rows and rows[0]["symbol"] == sym and "pe" in rows[0]["figures"] and len(rows) > 1:
+        rows = [dict(r, figures={k: (("P/E",) + tuple(v[1:])) if k == "pe" else v for k, v in r["figures"].items()}) for r in rows]
+        lines += [""] + peers_table(rows, "pe")
+        own = _num(rows[0]["figures"]["pe"][1])
+        theirs = [x for x in (_num(r["figures"]["pe"][1]) for r in rows[1:] if "pe" in r["figures"]) if x is not None]
+        if own is not None and theirs:
+            above = sum(1 for x in theirs if own > x)
+            lines.append(f"- Against its peers: the P/E now is higher than {above} of the {len(theirs)} peers shown "
+                         f"[FinLit company reports, ratios]")
+    return lines
+
+
+def _num(shown: str) -> Optional[float]:
+    m = re.search(r"-?\d[\d,]*\.?\d*", shown or "")
+    return float(m.group(0).replace(",", "")) if m else None
+
+
 async def value_card(gw: Any, question: str, page_symbol: Optional[str] = None) -> Optional[Dict[str, Any]]:
     """The card, or None: not these asks, not one company, or nothing FinLit holds."""
     kind = asks_value(question)
@@ -200,6 +246,9 @@ async def value_card(gw: Any, question: str, page_symbol: Optional[str] = None) 
     elif kind == "pe_history":
         lines = pe_lines(await gw.json(f"/api/stocks/{sym}/ratios", subject="The ratios"), years_asked(question))
         head, sources = f"{name} ({sym}): its P/E now and in earlier years, from its FinLit company report:", ["get_ratios"]
+    elif kind == "valuation":
+        lines = await valuation_lines(gw, sym)
+        head, sources = f"{name} ({sym}): its P/E against its own past and its peers, from FinLit's company reports:", ["get_ratios", "get_company_section"]
     else:
         from .pagecards import trend_metric
         key = trend_metric(q) or ""
