@@ -148,8 +148,10 @@ def test_the_claim_and_name_matches_stay_linear_on_long_inputs():
     X._name_in({"text": "A" + "a " * 10000}, "SYM")
     X.asked_words("x " * 5000, "Testco Ltd", "TESTCO")
     assert time.monotonic() - t0 < 1.0
-    assert X.claim_of("X's sales fell") == {"kind": "direction", "down": True}
-    assert X.claim_of("Why did X's sales fall? They fell.") == {"kind": "direction", "down": True}   # a statement after the question
+    got = X.claim_of("X's sales fell")
+    assert {k: got[k] for k in ("kind", "down", "prog", "judged")} == {"kind": "direction", "down": True, "prog": False, "judged": False}
+    got = X.claim_of("Why did X's sales fall? They fell.")                                        # a statement after the question
+    assert got["kind"] == "direction" and got["down"] is True
     assert X.claim_of("Did X's sales fall?") is None
 
 
@@ -292,8 +294,8 @@ TAIL = [  # (question, expected first words or None for no verdict, a phrase the
     ("Vega's profit rose less than its peers", None, "it compares profit with something else"),
     ("Vega's profit grew faster than revenue", None, "it compares profit with something else"),
     ("Vega's revenue rose more than its profit", None, "it compares revenue with something else"),
-    ("Vega's sales rose 10% every year", None, "a change in every year"),
-    ("Vega's profit rose, said my broker", None, "didn't check the words \"said my broker\""),
+    ("Vega's sales rose 10% every year", None, "a change in every period"),
+    ("Vega's profit rose, said my broker", None, "didn't check the part \"said my broker\""),
     ("Vega's operating margin rose", "Yes", "rose 4.55 percentage points"),
     ("Vega's operating margin fell last year", "No:", "rose 2.76 percentage points, from 7.7% in FY25 to 10.5% in FY26"),
     ("Vega's operating margin rose to 9.5%", "Yes", "it ended at 9.5%"),
@@ -354,3 +356,58 @@ def test_the_tail_reader_stays_linear_on_long_inputs():
     X.claim_tail("in the " * 20000 + "quarter")
     X.claim_items("Vega Motors Ltd", COORD, False, "Vega's profit rose " + "by " * 20000, [], "VEGA", COORD_BLOCK, NOT_TODAY)
     assert time.time() - t0 < 5
+
+
+# ------------------------------------------------------------------ round 5 (the coordinator, 26 Dec 2026): every period, how people write, levels
+ROUND5 = [  # (question, expected first words or None for no verdict, a phrase the first line must hold)
+    ("Vega's profit never fell, true?", "It did fall", "in the 5 quarters FinLit holds (Sep 2025 to Sep 2026)"),
+    ("Vega's operating profit never fell", "It did not fall", "never fell from one quarter to the next"),
+    ("Vega's profit always rose", "No:", "did not rise every quarter; it fell once"),
+    ("Vega's operating profit rose in every quarter", "Yes, within what FinLit holds", "rose every quarter, from ₹200 Cr to ₹420 Cr"),
+    ("Vega's revenue rose every year", "Yes, within what FinLit holds", "in the 4 years FinLit holds (FY23 to FY26)"),
+    ("Vega's profit has been falling since FY24", "No:", "in the 3 years FinLit holds (FY24 to FY26)"),
+    ("Vega's revenue is falling", "No:", "did not fall every quarter"),
+    ("Vega's profit rose 10% every year", None, "a change in every period"),
+    ("Vega's profit up 12% on the year", "Yes", "from ₹500 Cr in the Sep 2025 quarter to ₹560 Cr in the Sep 2026 quarter"),
+    ("Vega's profit grew 12% year on year", "Yes", "net profit rose 12.0%"),
+    ("Vega's profit doubled from FY23 to FY26", "Yes", "from ₹300 Cr in FY23 to ₹620 Cr in FY26"),
+    ("Vega's revenue rose between FY24 and FY26", "Yes", "from ₹14,000 Cr in FY24 to ₹17,000 Cr in FY26"),
+    ("Vega's operating profit grew 2x", "Yes", "about 2.10 times"),
+    ("Vega's profit grew 5x", "No:", "it did not grow 5 times"),
+    ("Vega's operating profit grew 3 times", "No:", "it did not grow 3 times"),
+    ("Vega doubled its profit", "No:", "net profit rose 12.0%"),
+    ("Did Vega double its debt in FY26?", "No:", "from ₹210 Cr in FY25 to ₹220 Cr in FY26"),
+    ("Vega ki kamai double ho gayi", "No:", "net profit rose 12.0%"),
+    ("Vega ka karz FY24 mein double hua kya?", "Yes", "from ₹100 Cr in FY23 to ₹205 Cr in FY24"),
+    ("Vega ki bikri gir gayi kya?", "Partly", "revenue rose 10.0%"),
+    ("Vega's operating margin improved by 18 percentage points", "No:", "rose 4.55 percentage points"),
+    ("Vega's NIM improved", None, "\"improved\" depends on which way is better for nim"),
+    ("Vega's profit rose 12% but fell short of estimates", None, "didn't check the part \"but fell short of estimates\""),
+    ("Vega's profit doubled in 2024, right?", None, "2024 is a calendar year"),
+    ("Vega's profit in the September quarter was 900 crore, right?", "No:", "net profit was ₹560 Cr in the Sep 2026 quarter, not the ₹900 Cr said"),
+    ("Vega's revenue crossed 5000 crore in FY26", "Yes", "revenue was ₹17,000 Cr in FY26, above ₹5,000 Cr"),
+    ("Vega's operating margin above 30%?", "No:", "operating margin was 9.5% in the Sep 2026 quarter, below 30%"),
+    ("Is Vega debt free?", "No:", "borrowings were ₹220 Cr in FY26"),
+    ("Is Vega losing money?", "No:", "net profit was ₹560 Cr in the Sep 2026 quarter"),
+    ("Vega's profit rose by more than 10%", "Yes", "net profit rose 12.0%"),
+]
+
+
+@pytest.mark.parametrize("question,word,phrase", ROUND5)
+def test_round_5_every_period_how_people_write_and_levels(question, word, phrase):
+    first = X.claim_items("Vega Motors Ltd", COORD, False, question, METRICS, "VEGA", COORD_BLOCK, NOT_TODAY)[0]["text"]
+    assert phrase in first, first
+    if word is None:
+        assert first.startswith("FinLit hasn't checked that claim: ") and not first.startswith(V), first
+    else:
+        assert first.startswith(word), first
+
+
+def test_never_and_always_are_never_judged_from_one_pair():
+    for q in ("Vega's profit never fell, true?", "Vega's profit always rose", "Vega's revenue rose in every quarter", "Vega's revenue is rising"):
+        first = X.claim_items("Vega Motors Ltd", COORD, False, q, [], "VEGA", COORD_BLOCK, NOT_TODAY)[0]["text"]
+        assert "FinLit holds (" in first and not first.startswith(("It did not fall: Vega", "Yes: Vega")), (q, first)
+
+
+def test_a_level_of_a_figure_not_held_leaves_the_usual_answer():
+    assert X.claim_items("Vega Motors Ltd", COORD, False, "Vega's P/E is 22, right?", [], "VEGA", COORD_BLOCK, NOT_TODAY) == []

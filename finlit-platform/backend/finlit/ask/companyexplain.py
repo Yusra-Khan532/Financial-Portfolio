@@ -694,18 +694,22 @@ def check_items(name: str, sym: str, block: Dict[str, Any], docs: Sequence[str])
 
 # D: a claim in the question, and a span asked
 _WORDNUM = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "fifteen": 15, "twenty": 20}
-_MULT = re.compile(r"\b(doubled|tripled|trebled|quadrupled|halved)\b|\b(two|three|four|2|3|4)[- ]?(?:fold|x|times)\b", re.I)
+_MULT = re.compile(r"\b(doubled|tripled|trebled|quadrupled|halved|double|triple|treble|quadruple|halve)\b(?![-\w])(?! digit)|"
+                   r"\b(two|three|four|five|six|seven|eight|nine|ten|[2-9]|10)[- ]?(?:fold|x|times)\b", re.I)
 _PCT_CLAIM = re.compile(r"\b(?:up|down|rose|fell|jumped|grew|dropped|declined|surged|increased|decreased|climbed|by)\s+(\d+(?:\.\d+)?)\s*(?:%|per ?cent\b)", re.I)
 # "did not fall", "hasn't doubled": a claim with a "not", answered without a Yes or No (the coordinator, 26 Dec 2026)
 _NEG = re.compile(r"\b(?:did not|didn't|didnt|has not|hasn't|hasnt|have not|haven't|was not|wasn't|never|not)\s+(fall|fallen|fell|drop|dropped|"
                   r"decline|declined|rise|risen|rose|grow|grown|increase|increased|decrease|decreased|double|doubled|halve|halved|triple|tripled)\b", re.I)
 # Hinglish: "double ho gaya", "aadha ho gaya", "gir gaya", "badh gaya", "kam ho gaya"
-_HMULT = re.compile(r"\b(double|doguna|duguna|tiguna|aadha|adha)\s+(?:ho\s+)?(?:gaya|gayi|gaye|gya|gyi|hua|hui|hue)\b", re.I)
+_HMULT = re.compile(r"\b(double|doguna|duguna|tiguna|aadha|adha)\s+(?:ho\s+)?(?:gaya|gayi|gaye|gya|gyi|hua|hui|hue|kiya|kia|kar diya)\b", re.I)
 _HDIR = re.compile(r"\b(gir|ghat|badh|barh)\s+(?:gaya|gayi|gaye|gya|gyi)\b|\b(gira|giri|ghata|ghati|badha|badhi|barha|barhi)\b|"
                    r"\b(kam|zyada|jyada)\s+ho\s+(?:gaya|gayi|gaye|gya|gyi)\b", re.I)
 _TURN = re.compile(r"\b(?:turned?|swung|went|slipped|moved)\s+(?:in)?to\s+(?:a\s+)?(loss|profit)\b", re.I)
 _RECORD = re.compile(r"\brecord\b|\bbest ever\b|\bhighest ever\b|\ball[- ]time high\b|\blowest ever\b|\bworst ever\b", re.I)
-_DIRCLAIM = re.compile(r"\b(fell|dropped|declined|slumped|crashed|plunged|tanked|shrank|rose|jumped|surged|soared|grew|climbed)\b", re.I)
+_DIRCLAIM = re.compile(r"\b(fell|dropped|declined|slumped|crashed|plunged|tanked|shrank|rose|jumped|surged|soared|grew|climbed|falling|rising|"
+                       r"declining|growing|shrinking|dropping|increased|decreased|improved|improving|worsened|deteriorated)\b(?! short\b)", re.I)
+_DOWNW = ("fell", "dropped", "declined", "slumped", "crashed", "plunged", "tanked", "shrank", "falling", "declining", "shrinking", "dropping",
+          "decreased", "worsened", "deteriorated")
 _SPAN = re.compile(r"\b(\d{1,2}|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty)[- ]years?\b|\b(\d{1,2}|two|three|four|five|six|seven|"
                    r"eight|nine|ten|fifteen|twenty)\s+years?\b|\bdecade\b", re.I)
 
@@ -722,7 +726,7 @@ def claim_of(question: str) -> Optional[Dict[str, Any]]:
                 "doubled": "double", "halved": "halve", "tripled": "triple"}.get(w, w)
         if base in ("double", "halve", "triple"):
             return {"kind": "multiple", "neg": True, "verb": base, "factor": {"double": 2.0, "halve": 0.5, "triple": 3.0}[base], "word": base}
-        return {"kind": "direction", "neg": True, "verb": base, "down": base == "fall"}
+        return {"kind": "direction", "neg": True, "verb": base, "down": base == "fall", "all": m.group(0).lower().startswith("never")}
     m = _HMULT.search(q)
     if m:
         f = {"double": 2.0, "doguna": 2.0, "duguna": 2.0, "tiguna": 3.0, "aadha": 0.5, "adha": 0.5}[m.group(1).lower()]
@@ -732,10 +736,12 @@ def claim_of(question: str) -> Optional[Dict[str, Any]]:
         w = (m.group(1) or m.group(2) or m.group(3) or "").lower()
         return {"kind": "direction", "down": w.startswith(("gir", "ghat", "kam"))}
     m = _MULT.search(q)
+    if m and (m.group(1) or "").lower() in ("double", "triple", "treble", "quadruple", "halve") and _WHY.search(re.split(r"[.?!]", q[:m.start()])[-1]):
+        m = None                                         # "why did profit double" stays a why question
     if m:
-        w = (m.group(1) or "").lower()
-        f = {"doubled": 2.0, "tripled": 3.0, "trebled": 3.0, "quadrupled": 4.0, "halved": 0.5}.get(w) or float(_WORDNUM.get((m.group(2) or "").lower(), m.group(2) or 2))
-        base = {"doubled": "double", "tripled": "triple", "trebled": "treble", "quadrupled": "quadruple", "halved": "halve"}.get(w)
+        w = (m.group(1) or "").lower().removesuffix("d")
+        f = {"double": 2.0, "triple": 3.0, "treble": 3.0, "quadruple": 4.0, "halve": 0.5}.get(w) or float(_WORDNUM.get((m.group(2) or "").lower(), m.group(2) or 2))
+        base = w if w in ("double", "triple", "treble", "quadruple", "halve") else None
         return {"kind": "multiple", "factor": f, "word": base or f"grow {m.group(2)} times"}
     m = _TURN.search(q)
     if m:
@@ -750,8 +756,20 @@ def claim_of(question: str) -> Optional[Dict[str, Any]]:
     # CodeQL care: the direction word is found first, then a helper verb is looked for in the text before it, back to the last . or ?
     # (a pattern restarting at every "did" would be quadratic)
     before = re.split(r"[.?]", q[:m.start()])[-1] if m else ""
-    if m and not re.search(r"\b(?:did|does|has|have|will)\b", before, re.I):
-        return {"kind": "direction", "down": m.group(1).lower() in ("fell", "dropped", "declined", "slumped", "crashed", "plunged", "tanked", "shrank")}
+    # a question form ("did sales fall", "has profit risen") is asked, not claimed; "profit has been falling" is claimed
+    if m and not re.search(r"\b(?:did|does|will)\b", before, re.I) and not re.match(r"\s*(?:has|have|is|are)\b", before, re.I):
+        w = m.group(1).lower()
+        return {"kind": "direction", "down": w in _DOWNW, "prog": w.endswith("ing") or bool(re.search(r"\bbeen\s*$", before, re.I)),
+                "judged": w in ("improved", "improving", "worsened", "deteriorated"), "said": w}
+    if _DEBTFREE.search(q):
+        return {"kind": "debtfree"}
+    if _LOSING.search(q):
+        return {"kind": "losing"}
+    m = _LEVEL.search(q)
+    if m:
+        w = m.group(1).lower()
+        return {"kind": "level", "cmp": ">=" if w in ("crossed", "exceeded", "topped", "above", "over", "more than", "at least") else
+                ("<=" if w in ("below", "under", "less than") else "="), "said": w}
     return None
 
 
@@ -772,11 +790,12 @@ def span_of(question: str) -> Optional[int]:
 # values are for the PERIOD claimed; the claim's per cent and the measure's change are the same kind (UNIT); and the question makes ONE
 # claim. Otherwise no verdict word at all: "FinLit hasn't checked that claim: <why>. What it holds: <the nearest figure, named, with its period>."
 FIGS: Dict[str, Tuple[str, ...]] = {
-    "net_profit": ("net profit", "pat", "profit", "profits", "earnings", "profit after tax", "net income", "bottom line", "loss", "losses", "net loss"),
-    "revenue": ("revenue", "revenues", "turnover", "total sales", "net sales", "sales", "top line", "topline"),
+    "net_profit": ("net profit", "pat", "profit", "profits", "earnings", "profit after tax", "net income", "bottom line", "loss", "losses", "net loss",
+                   "munafa", "munaafa", "kamai", "kamaai", "nafa"),
+    "revenue": ("revenue", "revenues", "turnover", "total sales", "net sales", "sales", "top line", "topline", "bikri", "bikree", "aamdani"),
     "operating_profit": ("operating profit",),
     "eps": ("eps", "earnings per share"),
-    "borrowings": ("borrowings", "debt", "total debt", "total borrowings"),
+    "borrowings": ("borrowings", "debt", "total debt", "total borrowings", "karz", "karza", "qarz", "qarza", "karj"),
     "operating_margin": ("operating margin",),
 }
 FIG_NAME = {"net_profit": "net profit", "revenue": "revenue", "operating_profit": "operating profit", "eps": "EPS", "borrowings": "borrowings",
@@ -786,42 +805,92 @@ _POINTS = re.compile(r"\b(?:percentage points?|points?|pts|bps|basis points)\b",
 _LEAD_DROP = set("is it's true that did does do has have the its their so and but why how what when really in at of for a an was were said "
                  "heard read i ka ki ke kya ne".split())
 _TAIL_DROP = set("hit reached a an the has have had is are was were been saw posted reported just really also be more than almost nearly close to "
-                 "about around roughly approximately over well least at under less".split())
-_ANCHORS = (_NEG, _HMULT, _HDIR, _MULT, _TURN, _RECORD, _PCT_CLAIM, _DIRCLAIM)
+                 "about around roughly approximately over well least at under less mein always consistently continuously steadily grew rose jumped "
+                 "surged increased climbed fell dropped declined by up down in for during".split())
+# a level ("profit was ₹900 crore", "revenue crossed ₹5,000 crore", "margin above 30%"), debt free, losing money (the coordinator, 26 Dec 2026)
+_LEVEL = re.compile(r"\b(was|is|were|are|stood at|came in at|reached|hit|crossed|exceeded|topped|above|below|over|under|more than|less than|"
+                    r"at least)\s+(?=(?:about |around |nearly |almost |roughly )?(?:₹ ?|rs\.? ?|inr )?\d)", re.I)
+_DEBTFREE = re.compile(r"\bdebt[- ]free\b|\bzero[- ]debt\b", re.I)
+_LOSING = re.compile(r"\blosing money\b|\bloss[- ]making\b|\bmaking (?:a )?loss(?:es)?\b|\bin (?:the )?red\b|\bin loss\b|\bghaate mein\b", re.I)
+_ANCHORS = (_NEG, _HMULT, _HDIR, _MULT, _TURN, _RECORD, _PCT_CLAIM, _DIRCLAIM, _LEVEL, _DEBTFREE, _LOSING)
 
 
 def _anchors(q: str) -> List[Any]:
-    """The claim words of a question, overlapping ones counted once, in order. Pure."""
+    """The claim words of a question, overlapping ones counted once, in order; a direction word followed at once by its own size ("grew
+    2x", "rose by 10%") is one claim. Pure."""
     found = sorted((m for rx in _ANCHORS for m in rx.finditer(q)), key=lambda m: (m.start(), -m.end()))
     out: List[Any] = []
     for m in found:
         if not out or m.start() >= out[-1].end():
+            if (out and out[-1].re is _DIRCLAIM and m.re in (_MULT, _PCT_CLAIM)
+                    and q[out[-1].end():m.start()].strip().lower() in ("", "by")):
+                out[-1] = m
+                continue
+            if out and m.re is _LEVEL and out[-1].re is not _LEVEL and q[out[-1].end():m.start()].strip().lower() in ("", "by", "to"):
+                continue                                 # "rose by more than 10%": the size of the claim before, read with its tail
             out.append(m)
     return out
 
 
-def _before_keep(q: str, m: Any, name: str, sym: str) -> List[str]:
-    """The subject words before a claim word: after the company's own words, without leading and trailing filler. Pure."""
+_POSS = ("its", "their", "the", "his", "her", "apna", "apni", "apne")
+
+
+def _claim_parts(q: str, m: Any, name: str, sym: str) -> Tuple[List[str], str, Optional[Tuple[str, Any]]]:
+    """(the subject words, the words after the claim to read as its tail, a period named before the claim word). The subject is the words
+    before the claim word after the company's own words, periods and filler taken out ("In FY25 Vega's profit", "Vega ka karz FY24 mein");
+    with none there, the words right after the claim word ("Vega doubled its profit", "Did Vega double its debt in FY26?"). Pure."""
     before = re.split(r"[.?!,;]", q[:m.start()])[-1]
+    toks = _TOK.findall(before)
+    lw = [t.lower().replace("’", "'") for t in toks]
     co = set(tokens(f"{name} {sym}"))
     keep: List[str] = []
-    for w in re.findall(r"[A-Za-z][A-Za-z&'’\-]*", before):
-        lw = w.lower().removesuffix("'s").removesuffix("’s").removesuffix("'")
-        if co and any(_same(_stem(lw), c) for c in co):
+    period = None
+    i = 0
+    while i < len(lw):
+        per, k = _period_at(lw, i)
+        if per and k > i and per[0] not in ("unheld",):
+            period = period or per
+            i = k
+            continue
+        w = lw[i].removesuffix("'s").removesuffix("'")
+        i += 1
+        if not re.fullmatch(r"[a-z][a-z&'\-]*", w):
+            continue
+        if co and any(_same(_stem(w), c) for c in co):
             keep = []                                   # the subject is what follows the company's name
             continue
-        keep.append(lw)
+        keep.append(w)
     while keep and keep[0] in _LEAD_DROP and keep[0] != "it":
         keep.pop(0)
     while keep and keep[-1] in _TAIL_DROP:
         keep.pop()
-    return keep
+    rest = re.split(r"[?!;]|\.(?!\d)", q[m.end():], maxsplit=1)[0]
+    if keep or _RECORD.match(m.group(0)) or m.re is _TURN:
+        return keep, rest, period
+    found = list(_TOK.finditer(rest))
+    al = [f.group(0).lower().replace("’", "'") for f in found]
+    words: List[str] = []
+    cut = 0
+    stop = _T_FILL | _T_CONFIRM | _T_WHY | _T_COMPARE | _T_EVERY | {"to", "by", "from", "since", "with", "than"}
+    for j, w in enumerate(al):
+        if not words and w in _POSS:
+            cut = found[j].end()
+            continue
+        if not re.fullmatch(r"[a-z][a-z&'\-]*", w) or w in stop or (_period_at(al, j)[0] is not None):
+            break
+        words.append(w)
+        cut = found[j].end()
+    return (words, rest[cut:], period) if words else ([], rest, period)
+
+
+def _before_keep(q: str, m: Any, name: str, sym: str) -> List[str]:
+    return _claim_parts(q, m, name, sym)[0]
 
 
 def subject_phrase(question: str, name: str = "", sym: str = "") -> Optional[str]:
     """The whole subject phrase of the (first) claim: the words before its claim word, after the company's own words, without leading and
-    trailing filler ("Is it true that Vega's operating profit doubled" -> "operating profit"); for "record <x>" the words after it. None: no
-    claim. Pure: tested."""
+    trailing filler ("Is it true that Vega's operating profit doubled" -> "operating profit"), else the words right after it ("Vega doubled
+    its profit" -> "profit"); for "record <x>" the words after it. None: no claim. Pure: tested."""
     q = own_part(question) or ""
     an = _anchors(q)
     if not an:
@@ -947,6 +1016,11 @@ def _q_named(series: Sequence[Tuple[str, float, Optional[str]]], period: Tuple[s
     quarter to the latest held; {"why": ...} when FinLit does not hold them. Pure."""
     kind, arg = period
     yms = [_ym(p, e) for p, _, e in series]
+    if kind == "qspan":
+        (a, b) = arg
+        if a not in yms or b not in yms or yms.index(a) >= yms.index(b):
+            return {"why": f"FinLit holds no {label} for both the {_MONTH_NAME.get(a[1], a[1])} {a[0]} and the {_MONTH_NAME.get(b[1], b[1])} {b[0]} quarters"}
+        return {"old": yms.index(a), "new": yms.index(b)}
     if kind == "since":
         spec = arg
         if spec[0] != "qend":
@@ -994,6 +1068,19 @@ def _pair(fig: Tuple[str, Any], period: Tuple[str, Any], fin: Dict[str, Any], bl
         return {"why": f"FinLit holds {lab0} by quarter and by year, not by {period_arg.rstrip('s')}"}
     if kind == "today":
         return {"why": f"FinLit holds {lab0} by quarter and by year, not for a day"}
+    if kind == "fyspan" and fig[0] == "registry":
+        return {"why": f"FinLit's KPI registry holds {lab0} by quarter, not by year"}
+    if kind == "fyspan" or (kind == "since" and period_arg and period_arg[0] == "fy" and fig[0] != "registry"):
+        a, b = period_arg if kind == "fyspan" else (period_arg[1], None)
+        ys = _y_series(fin, fig[1])
+        labs = [p_ for p_, _ in ys]
+        b = b or (labs[-1] if labs else None)
+        if a not in labs or b not in labs or labs.index(a) >= labs.index(b):
+            held = f"{labs[0]} to {labs[-1]}" if labs else "no years"
+            return {"why": f"FinLit holds {lab0} for {held}, so not " + (f"from {a} to {b}" if kind == "fyspan" else f"since {a}")}
+        basis = str(((fin or {}).get("meta") or {}).get("statement") or "")
+        return {"label": lab0, "old": (a, ys[labs.index(a)][1], None), "new": (b, ys[labs.index(b)][1], None),
+                "cite": f"[FinLit company report, yearly results{' · ' + basis if basis else ''}]"}
     if kind == "since" and (not period_arg or period_arg[0] == "namedq"):
         return {"why": "this answer couldn't place the date after \"since\""}
     if fig[0] == "registry":
@@ -1007,7 +1094,7 @@ def _pair(fig: Tuple[str, Any], period: Tuple[str, Any], fin: Dict[str, Any], bl
             return {"why": f"FinLit's KPI registry holds {label} by quarter, not by year"}
         series = [(c["quarter"], float(c["value"]), str(c.get("periodEnd") or "")[:10] or None) for c in reversed(cells)]
         texts = {c["quarter"]: str(c.get("valueText") or c["value"]) for c in cells}       # the registry's own wording of each value
-        if kind in ("qend", "namedq", "since"):
+        if kind in ("qend", "namedq", "since", "qspan"):
             got = _q_named(series, period, label)
             if "why" in got:
                 return got
@@ -1038,7 +1125,7 @@ def _pair(fig: Tuple[str, Any], period: Tuple[str, Any], fin: Dict[str, Any], bl
         return {"label": label, "old": (ys[idx][0], ys[idx][1], None), "new": (ys[-1][0], ys[-1][1], None), "cite": ysrc}
     if key == "borrowings" or kind in ("years", "fy"):
         ys = _y_series(fin, key)
-        if key == "borrowings" and kind in ("quarter", "qoq", "qend", "namedq", "since"):
+        if key == "borrowings" and kind in ("quarter", "qoq", "qend", "namedq", "since", "qspan"):
             return {"why": "FinLit holds borrowings by year only, not by quarter"}
         if kind == "years":
             n = period_arg
@@ -1062,7 +1149,7 @@ def _pair(fig: Tuple[str, Any], period: Tuple[str, Any], fin: Dict[str, Any], bl
         if len(qs) < 2:
             return {"why": f"FinLit holds only the {qs[-1][0]} quarter for {label}"}
         return {"label": label, "old": qs[-2], "new": qs[-1], "cite": cite, "series": qs, "quarterly": True}
-    if kind in ("qend", "namedq", "since"):
+    if kind in ("qend", "namedq", "since", "qspan"):
         got = _q_named(qs, period, label)
         if "why" in got:
             return got
@@ -1155,13 +1242,13 @@ def _session_note(summary: Dict[str, Any]) -> Tuple[Optional[str], bool]:
 # resolve, an amount ("to ₹900 crore", "by ₹60 crore"), a per cent ("by more than 10%"), a confirmation (right, true, correct, really, kya)
 # or "why". Anything else (a comparison, "every year", a word off the lists) means no verdict, saying which part wasn't checked.
 # CodeQL care: the tail is cut into tokens by one linear pattern and read token by token in Python, never by a pattern over the raw text.
-_TOK = re.compile(r"₹|\d[\d,]*(?:\.\d+)?%?|[A-Za-z][A-Za-z0-9'’\-]*|%")
+_TOK = re.compile(r"₹|\d+(?:,\d+)*(?:\.\d+)?%?|[A-Za-z][A-Za-z0-9'’\-]*|%")
 _MONTH = {"january": 1, "jan": 1, "february": 2, "feb": 2, "march": 3, "mar": 3, "april": 4, "apr": 4, "may": 5, "june": 6, "jun": 6,
           "july": 7, "jul": 7, "august": 8, "aug": 8, "september": 9, "sept": 9, "sep": 9, "october": 10, "oct": 10, "november": 11, "nov": 11,
           "december": 12, "dec": 12}
 _MONTH_NAME = {3: "March", 6: "June", 9: "September", 12: "December"}
 _QEND = {1: 6, 2: 9, 3: 12, 4: 3}                        # an Indian financial year's quarter -> the month it ends
-_T_FILL = set("a an the its their it has have had is was been so and also just in on for during of over at across this last past".split())
+_T_FILL = set("a an the its their it has have had is was been so and also just in on for during of over at across this last past between".split())
 _T_CONFIRM = set("right true correct really na naa hai kya yes no isn't isnt didn't didnt hasn't hasnt wasn't wasnt is that so sach mein ok "
                  "okay am i wrong did does has was".split())
 _T_WHY = set("why kyun kyon kyu".split())
@@ -1249,6 +1336,8 @@ def _period_at(lw: Sequence[str], i: int) -> Tuple[Optional[Tuple[str, Any]], in
         return ("quarter", None), i + 2
     if w in ("yoy", "y-o-y", "year-on-year") or (w == "year" and nx == "on" and lw[i + 2:i + 3] == ["year"]):
         return ("quarter", None), i + (1 if w != "year" else 3)
+    if w in ("on", "over") and lw[i + 1:i + 3] == ["the", "year"]:
+        return ("quarter", None), i + 3
     if w == "a" and nx == "year" and lw[i + 2:i + 3] in (["ago"], ["earlier"], ["back"]):
         return ("quarter", None), i + 3
     fy, k = _fy_at(lw, i)
@@ -1290,7 +1379,7 @@ def _value_at(lw: Sequence[str], toks: Sequence[str], i: int) -> Tuple[Optional[
     rupee = False
     if j < n and lw[j] in ("₹", "rs", "rs.", "inr", "rupees"):
         rupee, j = True, j + 1
-    if j >= n or not re.fullmatch(r"\d[\d,]*(?:\.\d+)?%?", lw[j]):
+    if j >= n or not re.fullmatch(r"\d+(?:,\d+)*(?:\.\d+)?%?", lw[j]):
         return None, i
     raw = lw[j]
     if j + 1 < n and lw[j + 1] in ("years", "year", "yrs", "yr", "months", "month", "quarters", "quarter", "weeks", "days"):
@@ -1323,24 +1412,43 @@ def _value_at(lw: Sequence[str], toks: Sequence[str], i: int) -> Tuple[Optional[
     return {"how": how, "qual": qual, "num": num, "unit": unit, "words": " ".join(toks[i:j])}, j
 
 
-def claim_tail(text: str) -> Dict[str, Any]:
-    """The words after a claim word read against the exact lists: {"period", "values": [...], "unknown": [...], "compare", "every", "why",
-    "confirm"}. Pure: tested."""
-    toks = _TOK.findall(text or "")
+def claim_tail(text: str, skip: Any = (), co: Any = ()) -> Dict[str, Any]:
+    """The words after a claim word read against the exact lists: {"period", "values": [...], "unknown": [...], "unknown_text" (the
+    member's own words from the first word not read to the last), "compare", "every", "all" ("quarter"/"year"/"period" for "every
+    quarter"), "why", "confirm"}. Pure: tested."""
+    text = text or ""
+    found = list(_TOK.finditer(text))
+    toks = [m.group(0) for m in found]
     lw = [t.lower().replace("’", "'") for t in toks]
-    out: Dict[str, Any] = {"period": None, "values": [], "unknown": [], "compare": False, "every": False, "why": False, "confirm": False,
-                           "words": lw}
+    out: Dict[str, Any] = {"period": None, "values": [], "unknown": [], "unknown_text": "", "compare": False, "every": False, "all": None,
+                           "why": False, "confirm": False, "words": lw}
+    bad: List[int] = []
+
+    def unread(i0: int, i1: int) -> None:
+        bad.extend(range(i0, i1))
+        out["unknown"].append(" ".join(toks[i0:i1]))
     cmp_open = False
     i, n = 0, len(lw)
     while i < n:
         w = lw[i]
+        nx = lw[i + 1] if i + 1 < n else ""
         if w in ("compared", "comparing", "versus", "vs", "against", "relative"):
             cmp_open, i = True, i + 1 + (lw[i + 1:i + 2] in (["to"], ["with"]))
             continue
+        if w in ("every", "each", "all") and nx in ("quarter", "quarters", "year", "years", "period", "periods", "time"):
+            out["all"] = "year" if nx.startswith("year") else ("quarter" if nx.startswith("quarter") else "period")
+            i += 2
+            continue
         per, k = _period_at(lw, i)
         if per and k > i:
-            if out["period"] and out["period"] != per:
-                out["unknown"].append(" ".join(toks[i:k]))
+            old = out["period"]
+            if old and old != per:
+                if old[0] == "fy" and per[0] == "fy" and old[1] and per[1]:
+                    out["period"] = ("fyspan", (old[1], per[1]))         # "from FY23 to FY26", "between FY24 and FY26"
+                elif old[0] == "qend" and per[0] == "qend":
+                    out["period"] = ("qspan", (old[1], per[1]))
+                else:
+                    unread(i, k)
             out["period"] = out["period"] or per
             cmp_open, i = False, k
             continue
@@ -1354,10 +1462,9 @@ def claim_tail(text: str) -> Dict[str, Any]:
             continue
         if w in _T_COMPARE:
             out["compare"] = True
-            out["unknown"].append(toks[i])
+            unread(i, i + 1)
             i += 1
             continue
-        nx = lw[i + 1] if i + 1 < n else ""
         if w in _T_WHY or (w == "what" and nx in ("happened", "caused", "drove", "led", "went", "explains")) or (w, nx) in (
                 ("how", "come"), ("kya", "hua"), ("kaise", "hua"), ("the", "reason"), ("reason", "")):
             out["why"] = True                            # "why" and the words of its own question ("why did it fall?", "what happened?")
@@ -1365,14 +1472,171 @@ def claim_tail(text: str) -> Dict[str, Any]:
         if w in _T_CONFIRM:
             out["confirm"], i = True, i + 1
             continue
-        if w in _T_FILL or w in ("to", "by", "from", "with"):
+        if w in _T_FILL or w in ("to", "by", "from", "with") or w in skip or (co and any(_same(_stem(w.removesuffix("'s")), x) for x in co)):
             i += 1
             continue
-        out["unknown"].append(toks[i])
+        unread(i, i + 1)
         i += 1
     if cmp_open:
         out["compare"] = True
+    if bad:                                              # the member's own words, as written, from the first word not read to the last
+        out["unknown_text"] = text[found[min(bad)].start():found[max(bad)].end()]
     return out
+
+
+def _every_period(c: Dict[str, Any], fig: Tuple[str, Any], period: Tuple[str, Any], every: Any, name: str, fin: Dict[str, Any],
+                  block: Dict[str, Any], metrics: Sequence[Dict[str, Any]], nv: Any) -> str:
+    """"Never fell", "always rose", "rose every quarter", "is falling", "has been falling since FY24": every period FinLit holds in the range
+    is checked, one to the next, and the line says how many it holds; never judged from one pair (the coordinator, 26 Dec 2026). Pure."""
+    from . import kpicards as KC
+    kind, arg = period
+    yearly = every == "year" or kind in ("fy", "years", "fyspan") or (kind == "since" and arg and arg[0] == "fy")
+    texts: Dict[str, str] = {}
+    if fig[0] == "registry":
+        if yearly:
+            return nv("FinLit's KPI registry holds that measure by quarter, not by year")[0]["text"]
+        d = next((k for k in (block or {}).get("kpis") or [] if k.get("id") == fig[1]), {})
+        label, unit = d.get("name") or fig[1], d.get("unit")
+        cells = [x for x in KC._filed((block or {}).get("company") or {}, fig[1]) if isinstance(x.get("value"), (int, float))]
+        series = [(x["quarter"], float(x["value"])) for x in reversed(cells)]
+        texts = {x["quarter"]: str(x.get("valueText") or x["value"]) for x in cells}
+        cite = f"[{KC.cite(cells[0])}]" if cells else ""
+        qtr, pct_m = False, unit in ("%", "pct")
+    else:
+        key = fig[1]
+        label, pct_m = FIG_NAME[key], key == "operating_margin"
+        if yearly or key == "borrowings":
+            series = _y_series(fin, key)
+            basis = str(((fin or {}).get("meta") or {}).get("statement") or "")
+            cite, qtr = f"[FinLit company report, yearly results{' · ' + basis if basis else ''}]", False
+            if kind == "since" and arg and arg[0] == "fy":
+                labs = [p for p, _ in series]
+                series = series[labs.index(arg[1]):] if arg[1] in labs else []
+            elif kind == "years" and len(series) > arg:
+                series = series[-arg - 1:]
+            elif kind == "fyspan":
+                labs = [p for p, _ in series]
+                series = series[labs.index(arg[0]):labs.index(arg[1]) + 1] if arg[0] in labs and arg[1] in labs else []
+        else:
+            qs = _q_series(fin, key)
+            series, cite, qtr = [(p, v) for p, v, _ in qs], _cite(quarter_rows(fin, False)), True
+            if kind == "since" and arg and arg[0] == "qend":
+                yms = [_ym(p, e) for p, _, e in qs]
+                series = series[yms.index(arg[1]):] if arg[1] in yms else []
+    if len(series) < 2:
+        return nv(f"FinLit doesn't hold two or more periods of {label} for that range")[0]["text"]
+
+    def said(lab: str, v: float) -> str:
+        if lab in texts:
+            return texts[lab]
+        if pct_m:
+            return f"{v:.1f}%"
+        return _fmt(fig[1], v) if v >= 0 or fig[1] not in ("net_profit", "operating_profit") else f"a loss of {_fmt(fig[1], -v)}"
+
+    def at(lab: str) -> str:
+        return f"the {lab} quarter" if qtr else lab
+    unit = "quarters" if qtr or fig[0] == "registry" else "years"
+    step = "quarter" if unit == "quarters" else "year"
+    down = c["down"]
+    moves = list(zip(series, series[1:]))
+    if c.get("neg"):                                     # "never fell": the moves that did fall
+        against = [(a, b) for a, b in moves if (b[1] < a[1] if down else b[1] > a[1])]
+    else:                                                # "always rose": the moves that did not rise
+        against = [(a, b) for a, b in moves if not (b[1] < a[1] if down else b[1] > a[1])]
+    held = f"in the {len(series)} {unit} FinLit holds ({series[0][0]} to {series[-1][0]}), {name}'s {label}"
+    listed = "; ".join(f"from {said(*a)} in {at(a[0])} to {said(*b)} in {at(b[0])}" for a, b in against[:3]) + ("; and more" if len(against) > 3 else "")
+    times = {1: "once", 2: "twice"}.get(len(against), f"{len(against)} times")
+    if c.get("neg"):
+        verb, past = c["verb"], _PAST.get(c["verb"], c["verb"])
+        if against:
+            return f"It did {verb}: {held} {past} {times} from one {step} to the next: {listed}. {cite}"
+        return f"It did not {verb}: {held} never {past} from one {step} to the next, going from {said(*series[0])} to {said(*series[-1])}. {cite}"
+    word = "fell" if down else "rose"
+    if not against:
+        return f"Yes, within what FinLit holds: {held} {word} every {step}, from {said(*series[0])} to {said(*series[-1])}. {cite}"
+    other = [("rose" if b[1] > a[1] else "fell" if b[1] < a[1] else "stayed level") for a, b in against]
+    return (f"No: {held} did not {'fall' if down else 'rise'} every {step}; it {other[0] if len(set(other)) == 1 else 'moved the other way'} "
+            f"{times}: {listed}. {cite}")
+
+
+def _level_line(c: Dict[str, Any], fig: Tuple[str, Any], t: Dict[str, Any], period: Tuple[str, Any], name: str, fin: Dict[str, Any],
+                block: Dict[str, Any], nv: Any) -> str:
+    """A level claim checked against the figure for its period (the latest quarter, or year for borrowings, when none is named): "was ₹X"
+    within the bands, "crossed / above ₹X" at or above, "below ₹X" at or below; "debt free" (borrowings nil) and "losing money" (a net loss
+    in the latest quarter). Pure."""
+    from . import kpicards as KC
+    kind, arg = period
+    texts: Dict[str, str] = {}
+    if fig[0] == "registry":
+        d = next((k for k in (block or {}).get("kpis") or [] if k.get("id") == fig[1]), {})
+        label, unit = d.get("name") or fig[1], d.get("unit")
+        cells = [x for x in KC._filed((block or {}).get("company") or {}, fig[1]) if isinstance(x.get("value"), (int, float))]
+        if not cells or kind not in ("none", "quarter"):
+            return nv(f"FinLit holds no filed {label} for that period" if not cells else f"FinLit's KPI registry holds {label} by quarter")[0]["text"]
+        at, v, texts, cite, key = cells[0]["quarter"], float(cells[0]["value"]), {cells[0]["quarter"]: str(cells[0].get("valueText"))}, f"[{KC.cite(cells[0])}]", None
+        pct_m, qtr = unit in ("%", "pct"), False
+    else:
+        key = fig[1]
+        label, pct_m = FIG_NAME[key], key == "operating_margin"
+        basis = str(((fin or {}).get("meta") or {}).get("statement") or "")
+        ysrc = f"[FinLit company report, yearly results{' · ' + basis if basis else ''}]"
+        if key == "borrowings" or kind in ("fy", "years"):
+            if kind in ("quarter", "qoq", "qend", "namedq") and key == "borrowings":
+                return nv("FinLit holds borrowings by year only, not by quarter")[0]["text"]
+            ys = _y_series(fin, key)
+            hit = [y for y in ys if y[0] == arg] if (kind == "fy" and arg) else ys[-1:]
+            if not hit:
+                return nv(f"FinLit holds no {label} for {arg or 'the year'}")[0]["text"]
+            (at, v), cite, qtr = hit[-1], ysrc, False
+        elif kind in ("none", "quarter", "qend", "namedq"):
+            qs = _q_series(fin, key)
+            if kind in ("qend", "namedq"):
+                yms = [_ym(p, e) for p, _, e in qs]
+                idx = (yms.index(arg) if arg in yms else None) if kind == "qend" else max((i for i, ym in enumerate(yms) if ym and ym[1] == arg), default=None)
+            else:
+                idx = len(qs) - 1 if qs else None
+            if idx is None:
+                return nv(f"FinLit holds no {label} for that quarter")[0]["text"]
+            at, v, _ = qs[idx]
+            cite, qtr = _cite(quarter_rows(fin, False)), True
+        else:
+            return nv("this answer checks a level for one quarter or one financial year")[0]["text"]
+
+    def said(x: float, lab: Optional[str] = None) -> str:
+        if lab in texts:
+            return texts[lab]
+        if pct_m:
+            return f"{x:.1f}%"
+        return _fmt(key or "net_profit", x) if x >= 0 or key not in ("net_profit", "operating_profit") else f"a loss of {_fmt(key, -x)}"
+    when = f"the {at} quarter" if qtr else at
+    if c["kind"] == "debtfree":
+        return (f"Yes: {name}'s borrowings were nil in {when}. {cite}" if v == 0 else
+                f"No: {name}'s borrowings were {fmt_unit(v, 'Cr')} in {when}. {cite}")
+    if c["kind"] == "losing":
+        return (f"Yes: {name} made a net loss of {_fmt('net_profit', -v)} in {when}. {cite}" if v < 0 else
+                f"No: {name}'s net profit was {_fmt('net_profit', v)} in {when}. {cite}")
+    vals = [x for x in t["values"] if x["how"] in (None, "at", "to")]
+    if len(vals) != 1 or len(t["values"]) != 1:
+        return nv("this answer checks one level at a time")[0]["text"]
+    a = vals[0]
+    ok_unit = "%" if pct_m else ("rs" if key == "eps" else ("cr" if key in ("net_profit", "revenue", "operating_profit", "borrowings") else None))
+    u = a["unit"] or ("rs" if key == "eps" else None)
+    if u is None:
+        return nv(f"the amount \"{a['words']}\" has no unit")[0]["text"]
+    if u != ok_unit or (fig[0] == "registry" and not pct_m):
+        return nv(f"this answer doesn't check \"{a['words']}\" for {label}")[0]["text"]
+    x = a["num"]
+    shown = f"{x:g}%" if pct_m else said(x)
+    if c["cmp"] == "=":
+        word = _band(v, x, a["qual"], False)
+        if word is None:
+            return nv("\"less than\" is a claim this answer doesn't check")[0]["text"]
+        tail = ("." if said(v, at) == shown else f", near the {shown} said.") if word == "Yes" else f", not the {shown} said."
+    else:
+        above = v >= x if c["cmp"] == ">=" else v <= x
+        word = "Yes" if above else "No"
+        tail = f", {'above' if v > x else 'below' if v < x else 'at'} {shown}."
+    return f"{word}: {name}'s {label} was {said(v, at)} in {when}{tail} {cite}"
 
 
 def _band(actual: float, claimed: float, qual: Optional[str], down: bool) -> Optional[str]:
@@ -1436,14 +1700,17 @@ def claim_items(name: str, fin: Dict[str, Any], lender: bool, question: str, met
     if len(an) > 1:
         return nv("the question makes more than one claim")
     m0 = an[0]
-    t = claim_tail(_tail_text(q, m0, c["kind"] == "record" and not _before_keep(q, m0, name, sym)))
+    words_b, tail_text, before_period = _claim_parts(q, m0, name, sym)
     if c["kind"] == "record":
-        for w in ("high", "low", "highs", "lows", "level", "levels"):
-            if w in t["unknown"] or w.capitalize() in t["unknown"]:
-                t["unknown"] = [u for u in t["unknown"] if u.lower() != w]
-                c["low"] = c["low"] or w.startswith("low")
+        tail_text = _tail_text(q, m0, not words_b)
     co = set(tokens(f"{name} {sym}"))
-    t["unknown"] = [u for u in t["unknown"] if not (co and any(_same(_stem(u.lower().removesuffix("'s")), x) for x in co))]
+    rec_words = {"high", "low", "highs", "lows", "level", "levels"} if c["kind"] == "record" else set()
+    t = claim_tail(tail_text, rec_words, co)
+    if c["kind"] == "record" and ({"low", "lows"} & set(t["words"])):
+        c["low"] = True
+    said_part = t["unknown_text"] or " ".join(t["unknown"])
+    before_words = [w.lower() for w in re.findall(r"[A-Za-z]+", re.split(r"[.?!,;]", q[:m0.start()])[-1])]
+    every = c.get("all") or t["all"] or c.get("prog") or any(w in ("always", "consistently", "continuously", "steadily") for w in before_words)
     qual = _before_qual(q, m0)
     if any(w in _NOT_WORDS for w in phrase.split()):
         return nv("the question says \"not\" in a way this answer doesn't read", phrase.split()[0] if phrase else "")
@@ -1454,15 +1721,29 @@ def claim_items(name: str, fin: Dict[str, Any], lender: bool, question: str, met
         fig: Optional[Tuple[str, Any]] = ("fig", "net_profit")
     else:
         fig = claim_figure(phrase, block)
+    if c["kind"] in ("debtfree", "losing"):
+        fig = ("fig", "borrowings" if c["kind"] == "debtfree" else "net_profit")
+    if fig is None and c["kind"] == "level":
+        return []                                        # a level of a figure this answer doesn't hold: the usual answer, not a claim line
     if fig is None:
         return nv(f"this answer can't check {phrase}")
+    if c["kind"] in ("level", "debtfree", "losing"):
+        if t["unknown"] or t["compare"] or t["every"] or every:
+            return nv(f"this answer didn't check the part \"{said_part}\"" if said_part else "this answer checks one level in one period")
+        subj = {"debtfree": "debt", "losing": "profit"}.get(c["kind"], phrase)
+        return lead(_level_line(c, fig, t, t["period"] or before_period or claim_period(q[:m0.start()]), name, fin, block,
+                                lambda why: nv(why, subj)))
+    if c.get("judged") and not (fig[0] == "fig" and fig[1] in ("net_profit", "revenue", "operating_profit", "eps", "operating_margin")):
+        return nv(f"\"{c['said']}\" depends on which way is better for {phrase}, which this answer doesn't decide")
     # every word after the claim word must be read
-    if t["every"]:
-        return nv("it claims a change in every year, which two figures can't show")
+    if t["every"] or (every and c["kind"] != "direction"):
+        return nv("it claims a change in every period, which this answer checks only for a rise or a fall")
     if t["compare"]:
-        return nv(f"it compares {phrase or 'it'} with something else (\"{' '.join(t['unknown'])}\"), which this answer doesn't check")
+        return nv(f"it compares {phrase or 'it'} with something else (\"{said_part}\"), which this answer doesn't check")
     if t["unknown"]:
-        return nv(f"this answer didn't check the words \"{' '.join(t['unknown'])}\"")
+        return nv(f"this answer didn't check the part \"{said_part}\"")
+    if every and (t["values"] or fig[0] == "price"):
+        return nv("it claims a change in every period together with a size, which this answer doesn't check")
     if qual == "below":
         return nv("\"less than\" is a claim this answer doesn't check")
     vals = list(t["values"])
@@ -1494,7 +1775,9 @@ def claim_items(name: str, fin: Dict[str, Any], lender: bool, question: str, met
         if v is None:
             return nv("\"less than\" is a claim this answer doesn't check", "price")
         return lead(f"{v}: {name}'s share price {'rose' if ch >= 0 else 'fell'} {abs(ch):.2f}% today, {d}. [FinLit's {sym} company page]")
-    period = t["period"] or claim_period(q[:m0.start()])
+    period = t["period"] or before_period or claim_period(q[:m0.start()])
+    if every:
+        return lead(_every_period(c, fig, period, every, name, fin, block, metrics, nv))
     if period[0] == "since" and period[1] and period[1][0] == "calendar":
         return nv(f"\"since {period[1][1]}\" names a calendar year, and FinLit holds yearly figures by financial year")
     # a record is read over every period held, not against the same quarter a year earlier
