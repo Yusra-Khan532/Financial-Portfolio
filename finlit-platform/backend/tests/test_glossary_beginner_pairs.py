@@ -15,6 +15,7 @@ import pytest
 
 from finlit.ask import cards
 from finlit.normalize.glossary import describe
+from finlit.learn.checks import CALLS
 
 ROOT = Path(__file__).resolve().parents[2]
 TERMS = json.loads((ROOT / "backend/finlit/normalize/glossary_data.json").read_text(encoding="utf-8"))["terms"]
@@ -72,9 +73,10 @@ def test_no_name_or_alias_of_these_entries_belongs_to_another_entry():
 def test_each_new_entry_opens_plainly_without_a_figure_and_gives_no_advice(name):
     t = BY[name]
     first = re.split(r"(?<=[.])\s", t["meaning"])[0]
-    assert not re.search(r"\d", first.replace("2013", "").replace("2(30)", "")), first   # Debenture names its Act; no other figure
-    text = " ".join([t["meaning"], t["why"], t["how"]]).lower()
-    assert not re.search(r"\b(buy|sell|should|must invest|recommend|best|target)\b", text), name
+    assert not re.search(r"\d", first), first
+    text = " ".join([t["meaning"], t["why"], t["how"]])
+    assert not [why for pat, why in CALLS if re.search(pat, text, re.I)], name      # the Learn pack's own call-word check
+    assert not re.search(r"\b(best|recommend|multibagger|top pick)\b", text, re.I), name
     assert t["change"] == "new"
 
 
