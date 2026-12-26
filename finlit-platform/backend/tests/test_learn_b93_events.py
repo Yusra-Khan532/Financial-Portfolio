@@ -56,3 +56,25 @@ def test_bonus_and_split_keep_the_holdings_value():
     a = _faq("What does the bonus issue or stock split mean for my holding?")
     assert 200 * (1000 / 2) == 500 * (1000 / 5) == 100 * 1000
     assert "200 shares at about ₹500" in a and "500 shares at about ₹200" in a and "still ₹1,00,000" in a
+
+
+def test_the_upi_section_gives_the_rules_steps_dates_allotment_and_what_to_check():
+    """Coordinator, 26 Dec 2026: a short section on applying through UPI and how allotment is decided, from the SEBI texts B93 already cites
+    (ICDR master circular of 9 Feb 2026, chapters 10 and 11 and Annexure XXIII; ICDR regulations 2(1)(vv) and 49, Schedule XIV Example B)."""
+    sec = next(s for s in pack.doc("B93")["sections"] if s["key"] == "ipo")
+    body = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", sec["body_html"]))
+    # who: retail up to ₹2 lakh; any individual through UPI up to the UPI blocking limit, ₹5 lakh at present
+    assert "applies for up to ₹2 lakh (ICDR regulation 2(1)(vv))" in body and "at present ₹5 lakh" in body
+    # the steps are numbered, in order, and the T to T+3 dates are Annexure XXIII's
+    steps = re.findall(r"<li>(.*?)</li>", sec["body_html"].split("</ol>")[0])
+    assert len(steps) == 5 and "UPI ID" in steps[0] and "mandate" in steps[1] and "T+1" in steps[2] and "T+2" in steps[3] and "T+3" in steps[4]
+    for day, words in (("T+1", "by 9 pm"), ("T+2", "unblocked by 4 pm"), ("T+2", "shares credited by 6 pm"), ("T+3", "trading begins")):
+        assert re.search(re.escape(day) + r" .{0,160}" + re.escape(words), body), (day, words)
+    # allotment: SEBI's Example B, every figure recomputed
+    retail, lot, applicants = 35_00_000, 20, 2_00_000
+    lots = retail // lot
+    assert f"at most {_ind(lots)} of them can get a lot, so {_ind(applicants - lots)} get none" in body
+    assert f"the same {lots / applicants:.1%} in every group" in body
+    # what to check if no shares arrive: unblocking on T+2, compensation from T+3, SCORES
+    assert "₹100 or 15% a year on the amount, whichever is higher" in body and "counted from T+3" in body and "SCORES" in body
+    assert not re.search(r"\b(?:you should|we recommend|best IPO|apply now)\b", body, re.I)
