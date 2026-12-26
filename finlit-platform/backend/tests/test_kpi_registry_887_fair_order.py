@@ -32,7 +32,8 @@ def test_each_reader_keeps_results_first_and_newest_first_and_the_turns_follow_r
             (_doc("nbfc-res", R.RESULTS, date(2026, 10, 20)), S.NR.READER, None),
             (_doc("bank-deck", R.DECK, date(2026, 11, 5)), S.BD.READER, None),
             (_doc("bank-res", R.RESULTS, date(2026, 10, 18)), S.BR.READER, None)]
-    assert [t[0]["link"] for t in S.order(todo)] == ["bank-res", "bank-deck", "nbfc-res", "it-res-new", "it-res-old", "it-deck"]
+    # 26 Dec (train 36): the latest season first (120 days), so IT's July results filing comes after its November presentation
+    assert [t[0]["link"] for t in S.order(todo, date(2026, 12, 26))] == ["bank-res", "bank-deck", "nbfc-res", "it-res-new", "it-deck", "it-res-old"]
 
 
 def test_a_reader_not_in_readers_takes_its_turn_after_them_and_nothing_is_lost():

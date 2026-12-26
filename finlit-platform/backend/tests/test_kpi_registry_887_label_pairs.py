@@ -30,6 +30,8 @@ LABELS = _labels()
 PAIRS = [
     ("ROA (%) 1.17 1.11 1.19", "roa", "roe"), ("Return on assets 1.1%", "roa", "roe"),
     ("ROE (%) 15.0 15.5 16.2", "roe", "roa"), ("RoAE 15.2%", "roe", "roa"),
+    ("RoAA 1.1%", "roa", "roe"), ("Return on average assets (annualised) 1.1%", "roa", "roe"),
+    ("Return on equity 15%", "roe", "roa"), ("Return on average equity (annualised) 15.2%", "roe", "roa"),
     ("Gross NPA (%) 2.1 2.0 1.9", "gnpa", "nnpa"), ("GNPA 2.1%", "gnpa", "nnpa"),
     ("Net NPA (%) 0.5 0.5 0.4", "nnpa", "gnpa"), ("NNPA 0.5%", "nnpa", "gnpa"),
     ("NIM (%) 3.5 3.4 3.4", "nim", "nii"), ("NII (Rs crore) 5,000 5,100 5,200", "nii", "nim"),
