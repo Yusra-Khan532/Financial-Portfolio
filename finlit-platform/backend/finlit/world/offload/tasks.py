@@ -50,6 +50,8 @@ class OffloadTask:
     needs_store: bool = False        # the export also reads Redis (Part 14b: the Nifty 500 from the index store), so it is given store=
     dispatch_from: Optional[Tuple[int, int]] = None   # (hour, minute) IST: dispatched only from this time of the NIGHT window (task #899: the
                                                       # repository's quietest Actions hour), never in the hour or two before it
+    precompute: bool = False         # the export is built by the job that dispatches the run, in its own process, and the route serves that file
+                                     # (ledger.precompute_export; for #899, 26 Dec 2026: analog-stats' export took 14.6 s in the web route)
 
 
 # ------------------------------------------------------------------------------------------------ world betas: the export
@@ -296,7 +298,14 @@ async def sector_returns(conn: Any, days: Sequence[date]) -> Dict[str, Dict[str,
     if not days or not sectors:
         return sectors
     index = {d: i for i, d in enumerate(days)}
-    for r in await conn.fetch(SECTOR_SQL, list(days), factors.SECTOR_POOL, factors.CA_GUARD / 100.0, factors.SECTOR_MIN_STOCKS):
+    # Planned for its own values every time (for #899, 26 Dec 2026). asyncpg prepares each statement once per connection and the website's pool
+    # keeps its connections, so from the 6th run on one connection PostgreSQL may switch to its generic plan, which knows neither the sessions nor
+    # the pool size: measured on a production-shaped copy (2.2 million daily candles, 857 sessions, PostgreSQL 16), runs 1 to 5 took 2.3 to 3.3 s
+    # and runs 6 and 7 took 40.9 and 45.1 s. analog-stats' export (and factor-betas', the same statement) then passed the website's 10 s.
+    async with conn.transaction():
+        await conn.execute("SET LOCAL plan_cache_mode = force_custom_plan")
+        rows = await conn.fetch(SECTOR_SQL, list(days), factors.SECTOR_POOL, factors.CA_GUARD / 100.0, factors.SECTOR_MIN_STOCKS)
+    for r in rows:
         s, i = sectors.get(r["sector_code"]), index.get(r["day"])
         if s is not None and i is not None and r["r"] is not None and math.isfinite(r["r"]):
             s["ret"][i] = round(float(r["r"]), 8)
