@@ -25,7 +25,7 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 DATA = Path(__file__).resolve().parent.parent / "kpireg" / "meaning"
 # the naive Bayes probability floor and lead, set by leave-one-out on the tuning two-thirds only (wrong at most 3% there); the held-out third
 # is reported by tests/test_meaning_match.py and never tuned on
-FLOOR, MARGIN = 0.5, 0.0
+FLOOR, MARGIN = 0.4, 0.2
 
 _STOP = set("""a an the of in on for to at by with and or but is are was were be been being do does did has have had it its it's this that these those
 i me my we our you your he she they them their what which who whom how much many when where why there here as from into about than then so
