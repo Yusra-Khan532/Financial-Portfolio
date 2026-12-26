@@ -217,3 +217,13 @@ async def test_with_the_switch_off_the_card_is_the_plain_card_form(monkeypatch):
     assert any(l.startswith("- Growth driver (The capital budget):") for l in lines) and any(l.startswith("- Risk (") for l in lines)
     off = await SC.sector_card(Conn(), ["overview", "cos", "money"], AD, ["free"])
     assert any(l.startswith("- No notes on how its companies make money are held") for l in off["text"].splitlines())
+
+
+async def test_a_lead_line_holding_html_is_shown_as_text():
+    # A14's audit, F4 (26 Dec 2026): a section's lead line can hold the page's HTML (a live figure's <span>, a link); the card shows the text
+    raw = dict(SECTIONS)
+    raw["risk"] = ("Risks and who is most exposed", 'Delays in <b>government</b> orders cost <span class="live-fig">₹1,200 Cr</span> &amp; more '
+                   '(<a href="/x">payments</a>).', SECTIONS["risk"][2])
+    got = await SC._section(Conn(raw), AD, "risk", ["free"])
+    assert got["lead"].startswith("Delays in government orders cost ₹1,200 Cr & more (payments). [")
+    assert "<" not in got["lead"].split(" [")[0]
