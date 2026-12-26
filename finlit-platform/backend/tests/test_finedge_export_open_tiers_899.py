@@ -16,7 +16,11 @@ from test_integration import store  # noqa: F401
 
 pytestmark = [pytest.mark.asyncio, pytest.mark.integration]
 ROOMY = lambda: {"total": 10**12, "used": 10**11, "free": 9 * 10**11}   # noqa: E731
-TODAY = datetime.now(fc.IST).date()
+
+
+def _today():
+    """Today in IST, read when the test runs (not when the file is imported: a run that crosses midnight IST stays right)."""
+    return datetime.now(fc.IST).date()
 
 
 def _week(tier, a, b):
@@ -26,7 +30,7 @@ def _week(tier, a, b):
 
 async def _tier0(conn, pending_to):
     """Tier 0: one answered weekly window, one pending window ending on `pending_to`."""
-    done = _week(0, TODAY - timedelta(days=13), TODAY - timedelta(days=7))
+    done = _week(0, _today() - timedelta(days=13), _today() - timedelta(days=7))
     left = _week(0, pending_to - timedelta(days=6), pending_to)
     await fc.insert_rows(conn, [done, left])
     await fc.store_answer(conn, done, 200, json.dumps({"rows": [1]}).encode(), "capture")
@@ -41,7 +45,9 @@ def _manifest(out, tier):
 async def test_a_tier_whose_only_requests_left_are_open_windows_is_written_as_interim_still_open(store, tmp_path):  # noqa: F811
     await _reset(store)
     async with store.pool.acquire() as conn:
-        done, _ = await _tier0(conn, TODAY + timedelta(days=1))                      # this week's window ends tomorrow
+        # this week's window ends in 3 days: still open "a day on" (now + 25 h) whatever the hour; ending tomorrow, the test failed when run
+        # after 22:30 IST, where now + 25 h is already the day after tomorrow in IST (train 35's CI, 26 Dec 2026)
+        done, _ = await _tier0(conn, _today() + timedelta(days=3))
         assert (await fc.tiers_left(conn))[0] == {"toCapture": 1, "open": 1}
         assert await fc._due_tiers(conn, {"tiers": {}}) == [0]
     res = await fc.export(store, str(tmp_path), disk_bytes=ROOMY)
@@ -62,7 +68,7 @@ async def test_a_tier_whose_only_requests_left_are_open_windows_is_written_as_in
 async def test_a_closed_request_still_to_ask_keeps_the_tier_waiting_as_before(store, tmp_path):  # noqa: F811
     await _reset(store)
     async with store.pool.acquire() as conn:
-        await _tier0(conn, TODAY - timedelta(days=1))                                # its window is over: the capture can still ask it
+        await _tier0(conn, _today() - timedelta(days=1))                                # its window is over: the capture can still ask it
         assert (await fc.tiers_left(conn))[0] == {"toCapture": 1, "open": 0}
         assert await fc._due_tiers(conn, {"tiers": {}}) == []
     res = await fc.export(store, str(tmp_path), disk_bytes=ROOMY)
@@ -72,7 +78,7 @@ async def test_a_closed_request_still_to_ask_keeps_the_tier_waiting_as_before(st
 async def test_once_the_plan_has_ended_the_tier_is_written_as_its_export_listing_what_it_never_captured(store, tmp_path):  # noqa: F811
     await _reset(store)
     async with store.pool.acquire() as conn:
-        await _tier0(conn, TODAY - timedelta(days=1))                                # closed, never captured
+        await _tier0(conn, _today() - timedelta(days=1))                                # closed, never captured
         await set_meta(conn, fc.META_LAST, {"at": datetime.now(timezone.utc).isoformat(), "stop": f"FinEdge refused the key (HTTP 401): {fc.PLAN_ENDED_NOTE}"})
         assert await fc.capture_over(conn) is True
         assert await fc._due_tiers(conn, {"tiers": {}}) == [0]
@@ -96,7 +102,7 @@ async def test_past_the_capture_s_last_request_time_it_is_over(store):  # noqa: 
 async def test_a_tier_with_nothing_pending_is_unchanged(store, tmp_path):  # noqa: F811
     await _reset(store)
     async with store.pool.acquire() as conn:
-        done, left = await _tier0(conn, TODAY + timedelta(days=1))
+        done, left = await _tier0(conn, _today() + timedelta(days=1))
         await conn.execute("UPDATE finedge_plan SET state = 'empty' WHERE req_key = $1", left["req_key"])
         assert 0 not in await fc.tiers_left(conn)
         assert await fc._due_tiers(conn, {"tiers": {}}) == [0]
