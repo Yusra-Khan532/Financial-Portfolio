@@ -5,14 +5,14 @@
  "title": "Flexi-Cap and Multi-Cap Funds",
  "category": "Mutual Funds, ETFs & Fund Investing",
  "sub": "How flexi cap managers have used their freedom over company size, what the 25% floors make a multi cap fund do when prices and lists move, and how the choice of index changes the result.",
- "as_of": "2026-12-24",
+ "as_of": "2026-12-26",
  "sections": [
   {
    "key": "summary",
    "title": "Executive summary",
    "access": "free",
    "lead": "Swapping one AMFI size list for the next left a size group short of 25% in 9 of 16 tests on two multi cap funds; three flexi cap managers meanwhile took large caps to about two-thirds of the fund or more.",
-   "body_html": "<p>Flexi cap funds held ₹6,59,069 crore and multi cap funds ₹2,69,680 crore at the end of November 2026. Both are equity schemes that may own companies of any size. The difference is who decides the mix. In a flexi cap fund the manager does. In a multi cap fund the rule sets a floor under large, mid and small companies, and the manager decides only what lies above it. FinLit's <a href=\"/learn/economy/mutual-fund-categories\">mutual fund categories page</a> answers in a line how the two labels differ. This document looks at what managers have done with the freedom, what the floor makes a fund do when prices or lists move, and how the choice of benchmark changes the verdict on a fund.</p><p>The freedom is used. By FinLit's calculation from three funds' own portfolio statements, the large cap share of Nippon India Flexi Cap Fund went from 48.9% in November 2021 to 65.9% in November 2026, that of DSP Flexi Cap Fund from 56.1% to 65.8%, and that of Parag Parikh Flexi Cap Fund from 43.9% to 69.9%. These are three schemes, not the category.</p><p>The floor is felt. In 16 tests on two multi cap funds, one for every May and November since the floor took effect, simply replacing one half-yearly list of company sizes with the next left at least one size group below 25% in 9 cases, without a share being traded. SEBI, the market regulator, gives funds one month to adjust.</p><p>The benchmark matters. Of 27 flexi cap funds with a five-year record to 30 November 2026, 19 returned more than the Nifty 500, but only 10 returned more than the Nifty 500 Multicap 50:25:25, the index that all 14 multi cap documents FinLit used name as their benchmark. In the fall that began in 2024 the median drop in net asset value (NAV) was 18.5% for 38 flexi cap funds and 19.9% for 24 multi cap funds. No source FinLit read puts a price on the floor itself, and no published stress test for either category was found.</p>"
+   "body_html": "<p>Flexi cap funds held ₹6,59,069 crore and multi cap funds ₹2,69,680 crore at the end of November 2026. Both are equity schemes that may own companies of any size. The difference is who decides the mix. In a flexi cap fund the manager does. In a multi cap fund the rule sets a floor under large, mid and small companies, and the manager decides only what lies above it. FinLit's <a href=\"/learn/economy/mutual-fund-categories\">mutual fund categories page</a> answers in a line how the two labels differ. This document looks at what managers have done with the freedom, what the floor makes a fund do when prices or lists move, and how the choice of benchmark changes the verdict on a fund.</p><p>The freedom is used. By FinLit's calculation from three funds' own portfolio statements, the large cap share of Nippon India Flexi Cap Fund went from 48.9% in November 2021 to 65.9% in November 2026, that of DSP Flexi Cap Fund from 56.1% to 65.8%, and that of Parag Parikh Flexi Cap Fund from 43.9% to 69.9%. These are three schemes, not the category.</p><p>The floor is felt. FinLit took the May and November holdings of two multi cap funds since 2021, or since launch, and sorted them by the next half-yearly list of company sizes. No share was traded in the test. In 9 of 16 cases at least one size group came out below 25%. SEBI, the market regulator, gives funds one month to adjust.</p><p>The benchmark matters. Of 27 flexi cap funds with a five-year record to 30 November 2026, 19 returned more than the Nifty 500, but only 10 returned more than the Nifty 500 Multicap 50:25:25, the index that all 14 multi cap documents FinLit used name as their benchmark. In the fall that began in 2024 the median drop in net asset value (NAV) was 18.5% for 38 flexi cap funds and 19.9% for 24 multi cap funds. No source FinLit read puts a price on the floor itself, and AMFI's page of stress test results, opened on 26 December 2026, is for mid cap and small cap funds only.</p>"
   },
   {
    "key": "definition",
@@ -47,14 +47,14 @@
    "title": "India-specific framework",
    "access": "paid",
    "lead": "SEBI set the multi cap floors in September 2020 and the flexi cap category in November 2020; the February 2026 rewrite of the category rules kept both.",
-   "body_html": "<p>The table under this section lists the rules in force with their dates and instruments. The text here covers what they mean for a fund that has to keep, or may ignore, a size mix. What each category has to hold is set out on the <a href=\"/learn/economy/mutual-fund-categories\">mutual fund categories page</a>.</p><h3>From one category to two</h3><p>SEBI's circular of 11 September 2020 gave existing multi cap funds until one month after AMFI's next stock list, \"i.e. January 2021\". It gave no separate starting date and no different date for any other scheme. Two days later a press release put the last day at 31 January 2021 and listed other ways to comply besides buying smaller shares: letting investors switch, merging with a large cap scheme, or converting to another category. The circular of 6 November 2020 then opened the flexi cap category from its own date. An existing scheme could convert if it followed the rules on changing a fundamental attribute, one of the basic terms of a scheme.</p><p>A draft that SEBI published in July 2025 kept the multi cap floors and the flexi cap level of equity, and so did the final circular of 26 February 2026. What changed was the part outside equity, which may now also go into gold and silver instruments and units of infrastructure investment trusts, within SEBI's ceilings. Existing schemes had six months, to 26 August 2026, to fall in line. The rules now sit in the Master Circular of 20 March 2026.</p><h3>The size list and the month that follows</h3><p>AMFI's list is made from the average full market value over the previous six months, as at the end of June and December. For newly listed companies, and those created by a demerger, there is a monthly list in between. SEBI's paragraphs on the list mention no buffer around the lines: the company ranked 251st is small cap even if it was 250th in the last list. A multi cap fund then has one month to rebalance if it needs to. That month has no extension in the text: SEBI's letter of 29 June 2022 says the rule on list changes is to be followed independently of the longer timelines for passive breaches, described next. HDFC Multi Cap Fund's document says the portfolio is rebalanced within a month of any update.</p><h3>When a fund slips below the floor</h3><p>SEBI treats a departure that the fund house did not cause, such as one that follows a substantial fall in prices or large redemptions, as a passive breach. An actively managed scheme has 30 business days to correct it. If it cannot, the reasons go in writing to the fund house's Investment Committee, which can allow up to 60 more business days. A fund still out of line after 30 business days is disclosed on the fund house's website, and if the part out of line is more than 10% of the main portfolio, investors are told directly by message and by email or letter. If the extended time also runs out, the fund house cannot launch a new scheme until the portfolio is rebalanced, and cannot charge exit load to investors who leave that scheme. A June 2025 circular made clear that these timelines cover all types of passive breach by actively managed schemes.</p><h3>Which index a fund is measured against</h3><p>Since 1 December 2021 every scheme has a first tier benchmark that reflects its category, drawn from a list AMFI publishes, and may add a second one for the manager's style. SEBI's text asks for one broad market index per index provider for each category. That is why two names turn up for flexi cap funds. Of the 24 scheme documents FinLit used, eight of the ten flexi cap ones name the Nifty 500 TRI, and ICICI Prudential's and SBI's name the BSE 500 TRI. All 14 multi cap ones name the Nifty 500 Multicap 50:25:25 TRI. The documents were those that could be found on AMFI's site; four of the ten largest multi cap schemes were not among them, so FinLit does not say that every multi cap fund uses that index.</p><p>All three benchmarks named here, the Nifty 500, the BSE 500 and the Nifty500 Multicap 50:25:25, are on SEBI's list of Significant Indices of 5 May 2026, which SEBI left unchanged on 25 November 2026. The companies that run them had six months from 5 May 2026 to apply to SEBI for registration as index providers.</p><h3>Overlap and one scheme per category</h3><p>A fund house may run one scheme in each category. A rule of 26 February 2026, which existing schemes had to meet by 26 August 2026, also has it publish every month how far its equity schemes overlap with each other. That matters here because a flexi cap fund is free to hold the same shares as the same house's large cap or multi cap fund. <a href=\"/learn/knowledge/mutual-funds/mutual-fund-portfolio-overlap\">Mutual Fund Portfolio Overlap</a> explains the measure.</p><h3>Stress tests: done inside, not published</h3><p>Since 1 April 2022 SEBI's risk management rules have asked fund houses to stress test every scheme, other than close-ended and interval ones, at least once a month. The results may be placed before the trustees each quarter. That covers flexi cap and multi cap funds. Publishing is a separate matter. <a href=\"/learn/knowledge/mutual-funds/mid-cap-funds\">Mid-Cap Funds</a> deals with the stress results published for mid cap and small cap funds. FinLit found no published stress figure for a flexi cap or multi cap fund.</p><h3>Changes announced, not yet in force</h3><p><b>Published stress results for every scheme.</b> Approved by SEBI's board on 18 December 2024. Since 1 April 2025 the regulations have carried a general duty to stress test the schemes SEBI specifies and disclose the results. No circular setting out published results for these two categories was found, and no date has been announced.</p><p><b>Net settlement of funds.</b> From 1 April 2027 a scheme's outright purchases and sales in the cash market can be settled for the net amount of money, under a circular of 5 November 2026. Shares still settle gross. For a multi cap fund that sells large caps and buys small caps on the same day, less cash would have to be found in between.</p><p><b>A common advertisement code.</b> From 8 April 2027 fund houses follow one advertising code with several other regulated firms, under a circular of 18 December 2026.</p><p>FinLit's check for newer rules is not complete. On SEBI's listing pages it read circulars dated 27 October to 23 December 2026 and consultation papers dated 11 August to 24 December 2026. For the earlier part of the year, back to December 2025, it relies on the documents listed under this page, not on a full reading of the listings.</p><p>Tax was not researched for this document. <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a> is its home.</p>"
+   "body_html": "<p>The table under this section lists the rules in force with their dates and instruments. The text here covers what they mean for a fund that has to keep, or may ignore, a size mix. What each category has to hold is set out on the <a href=\"/learn/economy/mutual-fund-categories\">mutual fund categories page</a>.</p><h3>From one category to two</h3><p>SEBI's circular of 11 September 2020 gave existing multi cap funds until one month after AMFI's next stock list, \"i.e. January 2021\". It gave no separate starting date and no different date for any other scheme. Two days later a press release put the last day at 31 January 2021 and listed other ways to comply besides buying smaller shares: letting investors switch, merging with a large cap scheme, or converting to another category. The circular of 6 November 2020 then opened the flexi cap category from its own date. An existing scheme could convert if it followed the rules on changing a fundamental attribute, one of the basic terms of a scheme.</p><p>A draft that SEBI published in July 2025 kept the multi cap floors and the flexi cap level of equity, and so did the final circular of 26 February 2026. What changed was the part outside equity, which may now also go into gold and silver instruments and units of infrastructure investment trusts, within SEBI's ceilings. Existing schemes had six months, to 26 August 2026, to fall in line. The rules now sit in the Master Circular of 20 March 2026.</p><h3>The size list and the month that follows</h3><p>AMFI's list is made from the average full market value over the previous six months, as at the end of June and December. For newly listed companies, and those created by a demerger, there is a monthly list in between. SEBI's paragraphs on the list mention no buffer around the lines: the company ranked 251st is small cap even if it was 250th in the last list. A multi cap fund then has one month to rebalance if it needs to. That month has no extension in the text: SEBI's letter of 29 June 2022 says the rule on list changes is to be followed independently of the longer timelines for passive breaches, described next. HDFC Multi Cap Fund's document says the portfolio is rebalanced within a month of any update.</p><h3>When a fund slips below the floor</h3><p>SEBI treats a departure that the fund house did not cause, such as one that follows a substantial fall in prices or large redemptions, as a passive breach. An actively managed scheme has 30 business days to correct it. If it cannot, the reasons go in writing to the fund house's Investment Committee, which can allow up to 60 more business days. A fund still out of line after 30 business days is disclosed on the fund house's website, and if the part out of line is more than 10% of the main portfolio, investors are told directly by message and by email or letter. If the extended time also runs out, the fund house cannot launch a new scheme until the portfolio is rebalanced, and cannot charge exit load to investors who leave that scheme. A June 2025 circular made clear that these timelines cover all types of passive breach by actively managed schemes.</p><h3>Which index a fund is measured against</h3><p>Since 1 December 2021 every scheme has a first tier benchmark that reflects its category, drawn from a list AMFI publishes, and may add a second one for the manager's style. SEBI's text asks for one broad market index per index provider for each category. That is why two names turn up for flexi cap funds. Of the 24 scheme documents FinLit used, eight of the ten flexi cap ones name the Nifty 500 TRI, and ICICI Prudential's and SBI's name the BSE 500 TRI. All 14 multi cap ones name the Nifty 500 Multicap 50:25:25 TRI. The documents were those that could be found on AMFI's site; four of the ten largest multi cap schemes were not among them, so FinLit does not say that every multi cap fund uses that index.</p><p>All three benchmarks named here, the Nifty 500, the BSE 500 and the Nifty500 Multicap 50:25:25, are on SEBI's list of Significant Indices of 5 May 2026, which SEBI left unchanged on 25 November 2026. The companies that run them had six months from 5 May 2026 to apply to SEBI for registration as index providers.</p><h3>Overlap and one scheme per category</h3><p>A fund house may run one scheme in each category. A rule of 26 February 2026, which existing schemes had to meet by 26 August 2026, also has it publish every month how far its equity schemes overlap with each other. That matters here because a flexi cap fund is free to hold the same shares as the same house's large cap or multi cap fund. <a href=\"/learn/knowledge/mutual-funds/mutual-fund-portfolio-overlap\">Mutual Fund Portfolio Overlap</a> explains the measure.</p><h3>Stress tests: done inside the fund house</h3><p>Since 1 April 2022 SEBI's risk management rules have asked fund houses to stress test every scheme, other than close-ended and interval ones, at least once a month. The results may be placed before the trustees each quarter. That covers flexi cap and multi cap funds. Publishing is a separate matter. <a href=\"/learn/knowledge/mutual-funds/mid-cap-funds\">Mid-Cap Funds</a> deals with the stress results published for mid cap and small cap funds. The page is AMFI's, and on 26 December 2026 it was headed as a disclosure for those two categories and named no flexi cap or multi cap fund. Fund houses' own sites were not searched for such figures.</p><h3>Changes announced, not yet in force</h3><p><b>Published stress results for every scheme.</b> Approved by SEBI's board on 18 December 2024. Since 1 April 2025 the regulations have carried a general duty to stress test the schemes SEBI specifies and disclose the results. FinLit has not seen a circular that extends publication to these two categories, but it has not looked everywhere: SEBI's circular listing page, opened on 26 December 2026, shows titles from 27 October to 23 December 2026, and none is on this subject.</p><p><b>Net settlement of funds.</b> From 1 April 2027 a scheme's outright purchases and sales in the cash market can be settled for the net amount of money, under a circular of 5 November 2026. Shares still settle gross. For a multi cap fund that sells large caps and buys small caps on the same day, less cash would have to be found in between.</p><p><b>A common advertisement code.</b> From 8 April 2027 fund houses follow one advertising code with several other regulated firms, under a circular of 18 December 2026.</p><p>FinLit's check for newer rules is not complete. SEBI's two listing pages, as they opened on 26 December 2026, show circulars dated 27 October to 23 December 2026 and consultation papers dated 11 August to 24 December 2026. By title, none changes the rules for these two categories. For circulars from December 2025 to 26 October 2026, and consultation papers from December 2025 to 10 August 2026, FinLit makes no claim beyond the documents it lists as sources.</p><p>Tax was not researched for this document. <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a> is its home.</p>"
   },
   {
    "key": "global",
    "title": "Global context",
    "access": "paid",
    "lead": "In the United States a fund whose name points to a kind of investment has to keep 80% of its assets in it, and gets up to 90 days to return after drifting away.",
-   "body_html": "<h3>United States: size by index, not by a regulator's list</h3><p>India fixes large, mid and small by a list that every fund uses. The US texts FinLit read work differently: the size groups come from index providers. In the Russell family the Russell 3000 covers the 3,000 largest US companies, about 99% of the US equity market. It splits into the Russell 1000 and the Russell 2000. The midcap index is the 201st to the 1,000th company. A mid cap in that family is therefore a far lower rank than in India, where the group ends at 250.</p><p>The second difference is a buffer. When Russell rebuilds its indexes, in June and December, a company already in one stays put if it is near the line. Around rank 1,000 the buffer is plus or minus 2.5% of cumulative market value. The stated aim is to avoid needless trading. India's list has no such buffer in the paragraphs FinLit read, and the tests in this document show what a sharp line can do to a fund near its floor.</p><h3>United States: the names rule</h3><p>The US regulator, the Securities and Exchange Commission, works on the fund's name. A fund whose name suggests a focus has to invest at least 80% of its assets in line with it, check at least every quarter, and come back within 90 consecutive days if it falls out. The regulator discussed the very case that troubles a size-based fund: a mid cap holding that grows into a large cap and back. It called such movement \"a natural fluctuation in a portfolio\". Larger fund groups had to comply with the amended rule by 11 June 2026 and smaller ones by 11 December 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Question</th><th>India</th><th>United States</th></tr></thead><tbody><tr><td>Who draws the size lines</td><td>AMFI, under SEBI rules, for all funds</td><td>Index providers, for their own indexes</td></tr><tr><td>Buffer at the line</td><td>None in the paragraphs read</td><td>Yes, in the Russell indexes</td></tr><tr><td>Time to return after drift</td><td>One month after a new list; 30 business days for a passive breach, which can be extended</td><td>90 consecutive days under the names rule</td></tr></tbody></table></div><h3>Europe: is the freedom used?</h3><p>The European question is nearer to flexi cap funds: does a fund that says it is active in fact follow its index? In a statement of 2 February 2016 the European Securities and Markets Authority reported tests on equity funds for 2012 to 2014. Between 5% and 15% of the sample looked like possible closet trackers, funds that call themselves active but stay close to the index, depending on the test. The widest test flagged funds with active share, the part of a portfolio that differs from its index, under 60%, together with tracking error, the variation of the fund's return around the index's, under 4%. The authority called this a first step and not proof. FinLit found no such study for Indian flexi cap funds and has not calculated active share for the funds in this document. It also found no EU rule on funds named after a company size.</p>"
+   "body_html": "<h3>United States: size by index, not by a regulator's list</h3><p>India fixes large, mid and small by a list that every fund uses. The US texts FinLit read work differently: the size groups come from index providers. In the Russell family the Russell 3000 covers the 3,000 largest US companies, about 99% of the US equity market. It splits into the Russell 1000 and the Russell 2000. The midcap index is the 201st to the 1,000th company. A mid cap in that family is therefore a far lower rank than in India, where the group ends at 250.</p><p>The second difference is a buffer. When Russell rebuilds its indexes, in June and December, a company already in one stays put if it is near the line. Around rank 1,000 the buffer is plus or minus 2.5% of cumulative market value. The stated aim is to avoid needless trading. India's list has no such buffer in the paragraphs FinLit read, and the tests in this document show what a sharp line can do to a fund near its floor.</p><h3>United States: the names rule</h3><p>The US regulator, the Securities and Exchange Commission, works on the fund's name. A fund whose name suggests a focus has to invest at least 80% of its assets in line with it, check at least every quarter, and come back within 90 consecutive days if it falls out. The regulator discussed the very case that troubles a size-based fund: a mid cap holding that grows into a large cap and back. It called such movement \"a natural fluctuation in a portfolio\". Larger fund groups had to comply with the amended rule by 11 June 2026 and smaller ones by 11 December 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Question</th><th>India</th><th>United States</th></tr></thead><tbody><tr><td>Who draws the size lines</td><td>AMFI, under SEBI rules, for all funds</td><td>Index providers, for their own indexes</td></tr><tr><td>Buffer at the line</td><td>None in the paragraphs read</td><td>Yes, in the Russell indexes</td></tr><tr><td>Time to return after drift</td><td>One month after a new list; 30 business days for a passive breach, which can be extended</td><td>90 consecutive days under the names rule</td></tr></tbody></table></div><h3>Europe: is the freedom used?</h3><p>The European question is nearer to flexi cap funds: does a fund that says it is active in fact follow its index? In a statement of 2 February 2016 the European Securities and Markets Authority reported tests on equity funds for 2012 to 2014. Between 5% and 15% of the sample looked like possible closet trackers, funds that call themselves active but stay close to the index, depending on the test. The widest test flagged funds with active share, the part of a portfolio that differs from its index, under 60%, together with tracking error, the variation of the fund's return around the index's, under 4%. The authority called this a first step and not proof. None of the sources of this document is such a study of Indian flexi cap funds, and FinLit has not calculated active share for the funds here. This statement is the only EU text read, so nothing is said here about EU rules on fund names.</p>"
   },
   {
    "key": "cases",
@@ -68,14 +68,14 @@
    "title": "Impact on investors and markets",
    "access": "paid",
    "lead": "If every multi cap fund meets its floor, the 33 schemes together hold at least ₹67,420 crore of small caps, whatever their managers think of small caps at the time.",
-   "body_html": "<h3>For the market</h3><p>That figure is a quarter of the category's ₹2,69,679.87 crore at the end of November 2026. It is a minimum, worked out from the rule, not a count of holdings. The same sum applies to mid caps. It means that money arriving in multi cap funds has a set path into smaller companies, and that money leaving has a set path out of them.</p><p>Flexi cap funds have no such path. They took in a net ₹3,122.01 crore in November 2026, and how much went to each size depended on 47 separate decisions.</p><p>Net flows by financial year, added up by FinLit from AMFI's monthly reports:</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>April to March</th><th>Flexi cap, net ₹ crore</th><th>Multi cap, net ₹ crore</th></tr></thead><tbody><tr><td>2021-22</td><td>35,876.90</td><td>28,156.34</td></tr><tr><td>2022-23</td><td>16,961.47</td><td>11,420.23</td></tr><tr><td>2023-24</td><td>15,502.10</td><td>22,958.50</td></tr><tr><td>2024-25</td><td>49,579.77</td><td>42,282.40</td></tr><tr><td>2025-26</td><td>89,213.30</td><td>33,217.19</td></tr><tr><td>2026-27 (April to November)</td><td>45,126.96</td><td>24,683.39</td></tr></tbody></table></div><p>Neither was steady. Multi cap funds had net outflows in every month from June to December 2020, before the floors took effect, and again in March, April and August 2021. They had their largest month in December 2021, a net ₹10,576.51 crore. Flexi cap funds had net outflows in November 2022 and in May, June and July 2023.</p><h3>For an investor's portfolio</h3><p>A multi cap fund gives a known minimum of mid and small caps. Someone who also owns a mid cap or small cap fund can work out the least exposure they have in total. With a flexi cap fund the exposure has to be looked up, and looked up again, because it moves. In the four flexi cap funds in the types section, mid and small caps together ran from 13.4% to 43.0% in November 2026.</p><p>The flexi cap category is also concentrated in a few large schemes. Parag Parikh Flexi Cap Fund alone averaged ₹1,47,064.5 crore in July to September 2026, about 24.5% of the category, so a category total or average leans on one fund's choices.</p><h3>For costs</h3><p>Restoring a floor means trading, and HSBC Multi Cap Fund's document warns that mid and small caps usually have a higher impact cost, the price an order pays for its own size. A higher bill does not show up neatly in the printed figures. FinLit compared the five houses with the largest multi cap funds, on 30 November 2026:</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fund house</th><th>Brokerage cost: multi cap</th><th>Brokerage cost: flexi cap</th><th>Statutory levies: multi cap</th><th>Statutory levies: flexi cap</th><th>Total expense, direct plan: multi cap</th><th>Total expense, direct plan: flexi cap</th></tr></thead><tbody><tr><td>HDFC</td><td>0.03%</td><td>0.02%</td><td>0.21%</td><td>0.16%</td><td>0.94%</td><td>0.74%</td></tr><tr><td>ICICI Prudential</td><td>0.02%</td><td>0.03%</td><td>0.20%</td><td>0.20%</td><td>1.00%</td><td>0.86%</td></tr><tr><td>Kotak</td><td>0.0411%</td><td>0.0084%</td><td>0.23%</td><td>0.12%</td><td>0.6958%</td><td>0.6595%</td></tr><tr><td>Nippon India</td><td>0.05%</td><td>0.03%</td><td>0.22%</td><td>0.14%</td><td>0.85%</td><td>0.64%</td></tr><tr><td>SBI</td><td>0.05%</td><td>0.09%</td><td>0.28%</td><td>0.42%</td><td>1.05%</td><td>1.23%</td></tr></tbody></table></div><p>Brokerage was higher in the multi cap fund at three houses and lower at two. Statutory levies, which are larger than brokerage in every row, were higher in the multi cap fund at the same three houses, equal at ICICI Prudential and lower at SBI. AMFI prints a third column, transaction cost, which was 0.01% or less in all ten funds. All of these come from the whole of a fund's trading, not only from the trades the floor causes, and none of them includes impact cost. So these figures do not settle which category costs more to run. <a href=\"/learn/knowledge/mutual-funds/nav-aum-and-expense-ratio\">NAV, AUM and Expense Ratio</a> explains what goes into the total.</p>"
+   "body_html": "<h3>For the market</h3><p>That figure is a quarter of the category's ₹2,69,679.87 crore at the end of November 2026. It is a minimum, worked out from the rule, not a count of holdings. The same sum applies to mid caps. It means that money arriving in multi cap funds has a set path into smaller companies, and that money leaving has a set path out of them.</p><p>Flexi cap funds have no such path. They took in a net ₹3,122.01 crore in November 2026, and how much went to each size depended on 47 separate decisions.</p><p>Net flows by financial year, added up by FinLit from AMFI's monthly reports:</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>April to March</th><th>Flexi cap, net ₹ crore</th><th>Multi cap, net ₹ crore</th></tr></thead><tbody><tr><td>2021-22</td><td>35,876.90</td><td>28,156.34</td></tr><tr><td>2022-23</td><td>16,961.47</td><td>11,420.23</td></tr><tr><td>2023-24</td><td>15,502.10</td><td>22,958.50</td></tr><tr><td>2024-25</td><td>49,579.77</td><td>42,282.40</td></tr><tr><td>2025-26</td><td>89,213.30</td><td>33,217.19</td></tr><tr><td>2026-27 (April to November)</td><td>45,126.96</td><td>24,683.39</td></tr></tbody></table></div><p>Neither was steady. Multi cap funds had net outflows in every month from June to December 2020, before the floors took effect, and again in March, April and August 2021. They had their largest month in December 2021, a net ₹10,576.51 crore. The January and February 2021 figures stand apart. AMFI prints net outflows from flexi cap funds of ₹5,933.67 crore and ₹4,497.23 crore, and net inflows to multi cap funds of ₹2,857.90 crore and ₹4,077.94 crore. Its notes say that 16 and then 9 multi cap funds changed category in those months and that the figures for their money in and out are shown in the flexi cap row, which left negative amounts in the multi cap row. FinLit therefore does not read either row as what investors did in those two months. After that, flexi cap funds had net outflows in November 2022 and in May, June and July 2023.</p><h3>For an investor's portfolio</h3><p>A multi cap fund gives a known minimum of mid and small caps. Someone who also owns a mid cap or small cap fund can work out the least exposure they have in total. With a flexi cap fund the exposure has to be looked up, and looked up again, because it moves. In the four flexi cap funds in the types section, mid and small caps together ran from 13.4% to 43.0% in November 2026.</p><p>The flexi cap category is also concentrated in a few large schemes. Parag Parikh Flexi Cap Fund alone averaged ₹1,47,064.5 crore in July to September 2026, about 24.5% of the category, so a category total or average leans on one fund's choices.</p><h3>For costs</h3><p>Restoring a floor means trading, and HSBC Multi Cap Fund's document warns that mid and small caps usually have a higher impact cost, the price an order pays for its own size. A higher bill does not show up neatly in the printed figures. FinLit compared the five houses with the largest multi cap funds, on 30 November 2026:</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fund house</th><th>Brokerage cost: multi cap</th><th>Brokerage cost: flexi cap</th><th>Statutory levies: multi cap</th><th>Statutory levies: flexi cap</th><th>Total expense, direct plan: multi cap</th><th>Total expense, direct plan: flexi cap</th></tr></thead><tbody><tr><td>HDFC</td><td>0.03%</td><td>0.02%</td><td>0.21%</td><td>0.16%</td><td>0.94%</td><td>0.74%</td></tr><tr><td>ICICI Prudential</td><td>0.02%</td><td>0.03%</td><td>0.20%</td><td>0.20%</td><td>1.00%</td><td>0.86%</td></tr><tr><td>Kotak</td><td>0.0411%</td><td>0.0084%</td><td>0.23%</td><td>0.12%</td><td>0.6958%</td><td>0.6595%</td></tr><tr><td>Nippon India</td><td>0.05%</td><td>0.03%</td><td>0.22%</td><td>0.14%</td><td>0.85%</td><td>0.64%</td></tr><tr><td>SBI</td><td>0.05%</td><td>0.09%</td><td>0.28%</td><td>0.42%</td><td>1.05%</td><td>1.23%</td></tr></tbody></table></div><p>Brokerage was higher in the multi cap fund at three houses and lower at two. Statutory levies, which are larger than brokerage in every row, were higher in the multi cap fund at the same three houses, equal at ICICI Prudential and lower at SBI. AMFI prints a third column, transaction cost, which was 0.01% or less in all ten funds. All of these come from the whole of a fund's trading, not only from the trades the floor causes, and none of them includes impact cost. So these figures do not settle which category costs more to run. <a href=\"/learn/knowledge/mutual-funds/nav-aum-and-expense-ratio\">NAV, AUM and Expense Ratio</a> explains what goes into the total.</p>"
   },
   {
    "key": "risks",
    "title": "Risks and limitations",
    "access": "paid",
    "lead": "A size rule controls how a fund is labelled, not how far it can fall: from their 2024 highs the median drop was 18.5% in flexi cap funds and 19.9% in multi cap funds.",
-   "body_html": "<h3>Risks of the flexi cap freedom</h3><ul><li><b>The fund can change under the same name.</b> Franklin India Flexi Cap Fund's document warns that the split between sizes may vary significantly over time. An investor who chose a fund for its small caps, or for its lack of them, may find a different mix a year later.</li><li><b>The manager can be wrong or late.</b> The same document says that the allocation decisions may not prove favourable, and that changes may come at the wrong time.</li><li><b>Two flexi cap funds may have little in common.</b> A comparison inside the category can set a mostly large cap portfolio against one with 43.0% in mid and small caps.</li></ul><h3>Risks of the multi cap floor</h3><ul><li><b>There is no way out of small caps.</b> HSBC Multi Cap Fund's document says the 25% each in mid and small caps has to stay whatever the market outlook.</li><li><b>It buys into falls.</b> When one group drops behind the others, the floor calls for more of it. That helps if prices recover and hurts if they keep falling. The rule takes no view.</li><li><b>Trading is harder in smaller shares.</b> HSBC's document warns of higher liquidity risk in mid and small caps, and that meeting redemptions in a stressed market may be affected.</li><li><b>The list sets the timing.</b> Every multi cap fund gets the new list at the same time and has the same month. FinLit found no source that measures what this does to prices.</li></ul><h3>Limits of the evidence here</h3><ul><li><b>Few funds.</b> Size splits come from three fund houses over several years, and from two more for a single month. They describe those schemes on those dates.</li><li><b>Month-ends only.</b> A split is a photograph on one day. New listings, partly paid shares and holdings through derivatives can fall outside it, so a figure under 25% is not evidence of a breach.</li><li><b>Survivors only.</b> Funds that closed or merged are missing from the falls and the five-year counts, which makes the record look better than it was.</li><li><b>Causes not known.</b> Neither the NAV record nor the portfolio statements say why a fund moved or fell.</li><li><b>One period.</b> The five-year figures begin on 30 November 2021 and end on 30 November 2026. A different start could change which index did better.</li></ul><h3>What the benchmark count shows and does not</h3><p>Of 27 flexi cap direct plans with a five-year record, 19 returned more than the 11.83% a year of the Nifty 500 TRI. Against the 13.22% of the fixed-mix index the number is 10. The funds are the same in both counts; only the yardstick moved. Among nine multi cap funds, 8 returned more than the 13.22%. These counts do not show skill. A flexi cap fund with more mid and small caps than the Nifty 500 had a tailwind in these years, and part of its lead may be the size mix. Some of the 27 name the BSE 500, so for them the Nifty 500 is not their own benchmark.</p>"
+   "body_html": "<h3>Risks of the flexi cap freedom</h3><ul><li><b>The fund can change under the same name.</b> Franklin India Flexi Cap Fund's document warns that the split between sizes may vary significantly over time. An investor who chose a fund for its small caps, or for its lack of them, may find a different mix a year later.</li><li><b>The manager can be wrong or late.</b> The same document says that the allocation decisions may not prove favourable, and that changes may come at the wrong time.</li><li><b>Two flexi cap funds may have little in common.</b> A comparison inside the category can set a mostly large cap portfolio against one with 43.0% in mid and small caps.</li></ul><h3>Risks of the multi cap floor</h3><ul><li><b>There is no way out of small caps.</b> HSBC Multi Cap Fund's document says the 25% each in mid and small caps has to stay whatever the market outlook.</li><li><b>It buys into falls.</b> When one group drops behind the others, the floor calls for more of it. That helps if prices recover and hurts if they keep falling. The rule takes no view.</li><li><b>Trading is harder in smaller shares.</b> HSBC's document warns of higher liquidity risk in mid and small caps, and that meeting redemptions in a stressed market may be affected.</li><li><b>The list sets the timing.</b> Every multi cap fund gets the new list at the same time and has the same month. None of the sources of this document measures what this does to prices.</li></ul><h3>Limits of the evidence here</h3><ul><li><b>Few funds.</b> Size splits come from three fund houses over several years, and from two more for a single month. They describe those schemes on those dates.</li><li><b>Month-ends only.</b> A split is a photograph on one day. New listings, partly paid shares and holdings through derivatives can fall outside it, so a figure under 25% is not evidence of a breach.</li><li><b>Survivors only.</b> Funds that closed or merged are missing from the falls and the five-year counts, which makes the record look better than it was.</li><li><b>Causes not known.</b> Neither the NAV record nor the portfolio statements say why a fund moved or fell.</li><li><b>One period.</b> The five-year figures begin on 30 November 2021 and end on 30 November 2026. A different start could change which index did better.</li></ul><h3>What the benchmark count shows and does not</h3><p>Of 27 flexi cap direct plans with a five-year record, 19 returned more than the 11.83% a year of the Nifty 500 TRI. Against the 13.22% of the fixed-mix index the number is 10. The funds are the same in both counts; only the yardstick moved. Among nine multi cap funds, 8 returned more than the 13.22%. These counts do not show skill. A flexi cap fund with more mid and small caps than the Nifty 500 had a tailwind in these years, and part of its lead may be the size mix. Some of the 27 name the BSE 500, so for them the Nifty 500 is not their own benchmark.</p>"
   },
   {
    "key": "monitor",
@@ -89,14 +89,14 @@
    "title": "FAQs and glossary",
    "access": "free",
    "lead": "From their 2024 highs the middle fund fell 18.5% among 38 flexi cap funds and 19.9% among 24 multi cap funds; the answers below cover size, lists, indexes and costs.",
-   "body_html": "<details class=\"kd-dd\"><summary>Can a flexi cap fund hold no small caps at all?</summary><div><p>Yes. The category sets a level for equity as a whole and none for any size. In practice the four funds shown here held between 5.4% and 15.6% in small caps at the end of November 2026. A fund could move to zero, or to a great deal more, without leaving its category.</p></div></details><details class=\"kd-dd\"><summary>Has a multi cap fund broken the rule if one size reads 24%?</summary><div><p>Not by itself. A month-end figure can be below 25% because prices moved, because AMFI's list has just changed, or because some holdings, such as new listings, are placed by a separate monthly list. The fund has one month after a new list, and 30 business days after a passive breach, to put it right.</p></div></details><details class=\"kd-dd\"><summary>Why did so many multi cap funds become flexi cap funds in 2021?</summary><div><p>The September 2020 rule asked for a quarter of the fund in small caps, and two months later SEBI offered a category with no such floor. AMFI's notes record 16 changes in January 2021 and 9 in February. The fund houses' own reasons are not in those reports.</p></div></details><details class=\"kd-dd\"><summary>Which index is a flexi cap fund compared with?</summary><div><p>A broad index of 500 companies. In the ten flexi cap documents FinLit used, eight name the Nifty 500 and two the BSE 500, each with dividends counted. The scheme information document of the fund gives its own.</p></div></details><details class=\"kd-dd\"><summary>Why does a fund look better against one index than another?</summary><div><p>The indexes hold different mixes. The 50:25:25 index has half its weight in mid and small caps at each reset, and it returned 13.22% a year over the five years to 30 November 2026, against 11.83% for the Nifty 500. The same flexi cap fund can be ahead of the second and behind the first.</p></div></details><details class=\"kd-dd\"><summary>Do multi cap funds fall more than flexi cap funds?</summary><div><p>In the fall that began in 2024 the middle multi cap fund dropped 19.88% and the middle flexi cap fund 18.52%, so the gap was small. The spread inside each category was far wider than the gap between them. One episode is not enough for a general answer.</p></div></details><details class=\"kd-dd\"><summary>How much can AMFI's list change a multi cap portfolio overnight?</summary><div><p>In 16 tests on two funds the result ran from almost nothing to more than eight points in one size group. The largest came with the June 2021 list, when Nippon India's fund went from 27.46% to 19.04% in small caps on the same holdings.</p></div></details><details class=\"kd-dd\"><summary>Does the 25% floor make a multi cap fund dearer to run?</summary><div><p>The printed figures do not settle it. Brokerage was higher in the multi cap fund at three of the five houses compared and lower at the other two. No source read by FinLit separates the cost of keeping to the floor from the cost of the manager's other trades.</p></div></details><details class=\"kd-dd\"><summary>Can turnover ratios from two fund houses be compared directly?</summary><div><p>Only after checking the definition, the unit and the period. One document prints 45.34%, another 0.47, a third covers six months, a fourth 13 months, and a fifth adds purchases and sales together. A figure of 0.42 times and one of 42% are the same thing written in two ways.</p></div></details><details class=\"kd-dd\"><summary>Does a multi cap fund have to match the 50:25:25 index?</summary><div><p>No. The index is a yardstick. The fund has to keep a quarter in each size and can place the rest as its manager decides. DSP's fund had 36.83% in large caps at the end of November 2026 and Nippon India's 45.14%, both under the index's 50% at a reset.</p></div></details><details class=\"kd-dd\"><summary>Are stress test results published for these funds?</summary><div><p>FinLit found none. Fund houses have to run such tests inside the firm every month for open-ended schemes. SEBI's board approved publishing results for all schemes on 18 December 2024, and no circular doing so for these two categories was found.</p></div></details><h3>Glossary</h3><ul><li><b>50:25:25:</b> Short for an index that fixes half its weight in large caps and a quarter each in mid and small caps at every reset.</li><li><b>Active share:</b> The part of a portfolio that differs from its benchmark index.</li><li><b>Drift:</b> The change in a fund's size split that builds up over time.</li><li><b>Fundamental attribute:</b> A basic term of a scheme, which can be changed only by following a set procedure.</li><li><b>Headroom:</b> In this document, the distance between a multi cap fund's smallest size group and the 25% floor.</li><li><b>Passive breach:</b> A departure from a scheme's limits that the fund house did not cause.</li><li><b>Reset:</b> The quarterly return of an index's segments to their fixed weights.</li><li><b>Size split:</b> The shares of a fund's assets in large, mid and small caps.</li></ul>"
+   "body_html": "<details class=\"kd-dd\"><summary>Can a flexi cap fund hold no small caps at all?</summary><div><p>Yes. The category sets a level for equity as a whole and none for any size. In practice the four funds shown here held between 5.4% and 15.6% in small caps at the end of November 2026. A fund could move to zero, or to a great deal more, without leaving its category.</p></div></details><details class=\"kd-dd\"><summary>Has a multi cap fund broken the rule if one size reads 24%?</summary><div><p>Not by itself. A month-end figure can be below 25% because prices moved, because AMFI's list has just changed, or because some holdings, such as new listings, are placed by a separate monthly list. The fund has one month after a new list, and 30 business days after a passive breach, to put it right.</p></div></details><details class=\"kd-dd\"><summary>Why did so many multi cap funds become flexi cap funds in 2021?</summary><div><p>The September 2020 rule asked for a quarter of the fund in small caps, and two months later SEBI offered a category with no such floor. AMFI's notes record 16 changes in January 2021 and 9 in February. The fund houses' own reasons are not in those reports.</p></div></details><details class=\"kd-dd\"><summary>Which index is a flexi cap fund compared with?</summary><div><p>A broad index of 500 companies. In the ten flexi cap documents FinLit used, eight name the Nifty 500 and two the BSE 500, each with dividends counted. The scheme information document of the fund gives its own.</p></div></details><details class=\"kd-dd\"><summary>Why does a fund look better against one index than another?</summary><div><p>The indexes hold different mixes. The 50:25:25 index has half its weight in mid and small caps at each reset, and it returned 13.22% a year over the five years to 30 November 2026, against 11.83% for the Nifty 500. The same flexi cap fund can be ahead of the second and behind the first.</p></div></details><details class=\"kd-dd\"><summary>Do multi cap funds fall more than flexi cap funds?</summary><div><p>In the fall that began in 2024 the middle multi cap fund dropped 19.88% and the middle flexi cap fund 18.52%, so the gap was small. The spread inside each category was far wider than the gap between them. One episode is not enough for a general answer.</p></div></details><details class=\"kd-dd\"><summary>How much can AMFI's list change a multi cap portfolio overnight?</summary><div><p>In 16 tests on two funds the result ran from almost nothing to more than eight points in one size group. The largest came with the June 2021 list, when Nippon India's fund went from 27.46% to 19.04% in small caps on the same holdings.</p></div></details><details class=\"kd-dd\"><summary>Does the 25% floor make a multi cap fund dearer to run?</summary><div><p>The printed figures do not settle it. Brokerage was higher in the multi cap fund at three of the five houses compared and lower at the other two. No source read by FinLit separates the cost of keeping to the floor from the cost of the manager's other trades.</p></div></details><details class=\"kd-dd\"><summary>Can turnover ratios from two fund houses be compared directly?</summary><div><p>Only after checking the definition, the unit and the period. One document prints 45.34%, another 0.47, a third covers six months, a fourth 13 months, and a fifth adds purchases and sales together. A figure of 0.42 times and one of 42% are the same thing written in two ways.</p></div></details><details class=\"kd-dd\"><summary>Does a multi cap fund have to match the 50:25:25 index?</summary><div><p>No. The index is a yardstick. The fund has to keep a quarter in each size and can place the rest as its manager decides. DSP's fund had 36.83% in large caps at the end of November 2026 and Nippon India's 45.14%, both under the index's 50% at a reset.</p></div></details><details class=\"kd-dd\"><summary>Are stress test results published for these funds?</summary><div><p>Not on AMFI's page of stress results, which was headed for mid cap and small cap funds when opened on 26 December 2026. Fund houses have to run such tests inside the firm every month, close-ended and interval schemes apart. SEBI's board approved publishing results for all schemes on 18 December 2024, and no title on SEBI's circular listing page for 27 October to 23 December 2026 does so. Earlier months were not checked on that page.</p></div></details><h3>Glossary</h3><ul><li><b>50:25:25:</b> Short for an index that fixes half its weight in large caps and a quarter each in mid and small caps at every reset.</li><li><b>Active share:</b> The part of a portfolio that differs from its benchmark index.</li><li><b>Drift:</b> The change in a fund's size split that builds up over time.</li><li><b>Fundamental attribute:</b> A basic term of a scheme, which can be changed only by following a set procedure.</li><li><b>Headroom:</b> In this document, the distance between a multi cap fund's smallest size group and the 25% floor.</li><li><b>Passive breach:</b> A departure from a scheme's limits that the fund house did not cause.</li><li><b>Reset:</b> The quarterly return of an index's segments to their fixed weights.</li><li><b>Size split:</b> The shares of a fund's assets in large, mid and small caps.</li></ul>"
   },
   {
    "key": "sources",
    "title": "Sources and methodology",
    "access": "free",
-   "lead": "Built from 76 primary sources read on 24 December 2026: SEBI, AMFI and fund house documents, the texts of US and EU regulators and one index provider.",
-   "body_html": "<p>Method. Every fact comes from a listed primary source, dated as the page prints it. Where a page prints no release date, its data date is used. Size splits are FinLit's own calculations: each holding in a fund's month-end statement was matched to the AMFI list in force on that date, and the weights were added up. The match uses the company part of the security code, so a share split does not lose a holding. REITs are classed by the list from June 2026, the first of the 17 lists read that carries them. Shares listed after the list in force were placed by the first later half-yearly list that has them; AMFI's monthly list for new listings was not used. At November 2026 no later list exists, so new listings are left out: 0.45% in Nippon India Multi Cap Fund and 0.42% in Nippon India Flexi Cap Fund. Foreign shares, partly paid shares, debt and cash are outside the three groups. The three houses with a history were chosen because their public pages answered with old statements, not for their performance. In the list test the same holdings were sorted by two lists one after the other.</p><p>Falls. They come from the NAVs of direct plans, growth option, published by AMFI, from 30 December 2020 or launch to 24 December 2026 (23 December 2026 for one fund). The fall in Case 5 runs from the highest NAV dated June 2024 to January 2025 to the lowest NAV before that high was regained. Schemes that have closed or merged are not in the data. The five-year counts use the NAVs of 30 November 2021 and 30 November 2026 against index returns printed in a fund house's factsheet. The worked examples use amounts assumed by FinLit and say so. Every calculated figure was run in FinLit's calculation functions.</p><p>Not covered, and why. SEBI's listings for the whole year: the ordinary listing pages show circulars from 27 October 2026 and consultation papers from 11 August 2026. This document does not claim a listing check for circulars from December 2025 to 26 October 2026, or for consultation papers from December 2025 to 10 August 2026. Splits for the whole category: most fund houses' pages did not answer, so no category figure is given. A published stress test for either category: none was found. The index provider's own methodology: its site did not answer, so the index rules come from two scheme documents that track the indexes. The cost of keeping to the floor: no source gives it. The reason Parag Parikh Flexi Cap Fund's mix moved: not stated in the documents read. AMFI's list of first tier benchmarks prints no date, so scheme documents were used instead: 24 of them, ten flexi cap and 14 multi cap.</p>"
+   "lead": "Built from 80 primary sources read on 24 and 26 December 2026: SEBI, AMFI and fund house documents, the texts of US and EU regulators and one index provider.",
+   "body_html": "<p>Method. Every fact comes from a listed primary source, dated as the page prints it. Where a page prints no release date, its data date is used. Size splits are FinLit's own calculations: each holding in a fund's month-end statement was matched to the AMFI list in force on that date, and the weights were added up. The match uses the company part of the security code, so a share split does not lose a holding. REITs are classed by the list from June 2026, the first of the 17 lists read that carries them. Shares listed after the list in force were placed by the first later half-yearly list that has them; AMFI's monthly list for new listings was not used. At November 2026 no later list exists, so new listings are left out: 0.45% in Nippon India Multi Cap Fund and 0.42% in Nippon India Flexi Cap Fund. Foreign shares, partly paid shares, debt and cash are outside the three groups. The three houses with a history were chosen because their public pages answered with old statements, not for their performance. In the list test the same holdings were sorted by two lists one after the other.</p><p>Falls. They come from the NAVs of direct plans, growth option, published by AMFI, from 30 December 2020 or launch to 24 December 2026 (23 December 2026 for one fund). The fall in Case 5 runs from the highest NAV dated June 2024 to January 2025 to the lowest NAV before that high was regained. Schemes that have closed or merged are not in the data. The five-year counts use the NAVs of 30 November 2021 and 30 November 2026 against index returns printed in a fund house's factsheet. The worked examples use amounts assumed by FinLit and say so. Every calculated figure was run in FinLit's calculation functions.</p><p>Not covered, and why. SEBI's listings for the whole year: the two listing pages, as they opened on 26 December 2026, show circulars from 27 October 2026 and consultation papers from 11 August 2026, and were read by title. This document does not claim a listing check for circulars from December 2025 to 26 October 2026, or for consultation papers from December 2025 to 10 August 2026. Splits for the whole category: most fund houses' pages did not answer, so no category figure is given. A published stress test for either category: AMFI's page is headed for mid cap and small cap funds, and fund houses' own sites were not searched. The index provider's own methodology: its site did not answer, so the index rules come from two scheme documents that track the indexes. The cost of keeping to the floor: none of the sources listed gives it. The reason Parag Parikh Flexi Cap Fund's mix moved: not stated in the documents read. AMFI's list of first tier benchmarks prints no date, so scheme documents were used instead: 24 of them, ten flexi cap and 14 multi cap.</p>"
   }
  ],
  "sources": [
@@ -770,7 +770,7 @@
    "id": "s84",
    "publisher": "SEBI",
    "document": "SEBI (Mutual Funds) (Amendment) Regulations, 2025, No. SEBI/LAD-NRO/GN/2025/230, Gazette of India, 14 February 2025",
-   "section": "regulations 2 and 3(I)(ii), PDF page 6",
+   "section": "regulations 2 and 3(I)(ii), PDF page 6: start date and regulation 25(30), later renumbered 25(31)",
    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2025/1739872679126.pdf",
    "published": "2025-02-14",
    "read": "2026-12-24"
@@ -810,6 +810,42 @@
    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795604722724.pdf",
    "published": "2026-11-25",
    "read": "2026-12-24"
+  },
+  {
+   "id": "s89",
+   "publisher": "SEBI",
+   "document": "Circulars, listing page",
+   "section": "the page as it opens: 25 titles, 27 October to 23 December 2026; dated by the latest entry",
+   "url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=1&ssid=7&smid=0",
+   "published": "2026-12-23",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "s90",
+   "publisher": "SEBI",
+   "document": "Consultation papers, listing page",
+   "section": "the page as it opens: 25 titles, 11 August to 24 December 2026; dated by the latest entry",
+   "url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=4&ssid=38&smid=35",
+   "published": "2026-12-24",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "s91",
+   "publisher": "AMFI",
+   "document": "Disclosure of Stress Test and Liquidity Analysis in respect of Mid Cap and Small Cap Funds",
+   "section": "page title and selection boxes; no release date printed, dated by its latest data month, November 2026",
+   "url": "https://www.amfiindia.com/risk-parameters",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "s92",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 1996, consolidated text with amendment footnotes (repealed from 1 April 2026)",
+   "section": "regulation 25(30) and (31), footnotes 123 to 125, page 39; no release date printed, so the date of the latest amendment in it is used",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768571780322.pdf",
+   "published": "2025-11-01",
+   "read": "2026-12-26"
   }
  ],
  "facts": [
@@ -1166,11 +1202,11 @@
   },
   {
    "id": "f43",
-   "text": "After the early 2021 reshuffle, flexi cap funds had net outflows in four months: November 2022 (₹863.43 crore), May 2023 (367.73), June 2023 (17.30) and July 2023 (932.17).",
-   "value": 4,
+   "text": "Flexi cap funds had net outflows, as printed, in six months: January and February 2021, when funds changing category distort the figures, and then November 2022 (₹863.43 crore), May 2023 (367.73), June 2023 (17.30) and July 2023 (932.17).",
+   "value": 6,
    "unit": "months",
    "source": "s29",
-   "locator": "net inflow column; January and February 2021 excluded, when re-categorisation distorts the figures",
+   "locator": "Flexi Cap Fund row, net inflow column, January 2021 to November 2026",
    "as_of": "2026-11-30"
   },
   {
@@ -1184,7 +1220,7 @@
   },
   {
    "id": "f45",
-   "text": "Multi cap funds had net outflows in each month from June to December 2020, from ₹777.60 crore in June to ₹3,540.77 crore in December, and again in March 2021 (₹191.81 crore), April 2021 (₹157.70 crore) and August 2021 (₹17.53 crore). These are the only such months in the reports from April 2019 to November 2026.",
+   "text": "Multi cap funds had net outflows in each month from June to December 2020, from ₹777.60 crore in June to ₹3,540.77 crore in December, and again in March 2021 (₹191.81 crore), April 2021 (₹157.70 crore) and August 2021 (₹17.53 crore). These are the only months printed with a net outflow in the reports from April 2019 to November 2026. January and February 2021 are printed as net inflows, but AMFI notes that figures of funds changing category were moved to the flexi cap row in those months.",
    "value": 3540.77,
    "unit": "₹ crore",
    "source": "s29",
@@ -2939,7 +2975,7 @@
   },
   {
    "id": "n8",
-   "text": "The Amendment Regulations of 14 February 2025, in force from 1 April 2025, put into the 1996 Regulations a duty on the fund house to stress test the schemes SEBI specifies and disclose the results as SEBI specifies.",
+   "text": "The Amendment Regulations of 14 February 2025, in force from 1 April 2025, put into the 1996 Regulations a duty on the fund house to stress test the schemes SEBI specifies and disclose the results as SEBI specifies: regulation 25(31), notified as 25(30).",
    "value": null,
    "unit": "",
    "source": "s84",
@@ -3026,6 +3062,60 @@
    "source": "s88",
    "locator": "para 2",
    "as_of": "2026-11-25"
+  },
+  {
+   "id": "p1",
+   "text": "SEBI's circular listing page, opened on 26 December 2026, shows 25 titles dated 27 October to 23 December 2026. By title, none is about publishing stress test results or about the flexi cap or multi cap category.",
+   "value": 25,
+   "unit": "titles",
+   "source": "s89",
+   "locator": "titles read; the page as it opens",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "p2",
+   "text": "SEBI's consultation paper listing page, opened on 26 December 2026, shows 25 titles dated 11 August to 24 December 2026. By title, none is about publishing stress test results or about the flexi cap or multi cap category.",
+   "value": 25,
+   "unit": "titles",
+   "source": "s90",
+   "locator": "titles read; the page as it opens",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "p3",
+   "text": "AMFI's page of stress test results, opened on 26 December 2026, is headed as a disclosure in respect of mid cap and small cap funds; it names no flexi cap or multi cap fund.",
+   "value": null,
+   "unit": "",
+   "source": "s91",
+   "locator": "page title",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "n18",
+   "text": "The stress testing duty was renumbered from regulation 25(30) to 25(31) by a corrigendum of 4 March 2025, before it took effect on 1 April 2025; regulation 25(30) of the 1996 Regulations is the duty to comply with the Investor Charter. FinLit read this in the footnotes of the consolidated text, not in the corrigendum itself.",
+   "value": null,
+   "unit": "",
+   "source": "s92",
+   "locator": "regulation 25(30) and (31), footnotes 124 and 125, page 39",
+   "as_of": "2025-03-04"
+  },
+  {
+   "id": "n19",
+   "text": "January 2021 as printed: flexi cap funds, net outflow ₹5,933.67 crore; multi cap funds, net inflow ₹2,857.90 crore. AMFI's note says the money raised and redeemed by the 16 re-categorised funds is now shown under flexi cap, which made the multi cap figures for both negative.",
+   "value": -5933.67,
+   "unit": "₹ crore, flexi cap",
+   "source": "s18",
+   "locator": "Multi Cap Fund and Flexi Cap Fund rows; note $$",
+   "as_of": "2021-01-31"
+  },
+  {
+   "id": "n20",
+   "text": "February 2021 as printed: flexi cap funds, net outflow ₹4,497.23 crore; multi cap funds, net inflow ₹4,077.94 crore. AMFI's note is the same, for 9 re-categorised funds.",
+   "value": -4497.23,
+   "unit": "₹ crore, flexi cap",
+   "source": "s19",
+   "locator": "Multi Cap Fund and Flexi Cap Fund rows; note $$",
+   "as_of": "2021-02-28"
   }
  ],
  "calcs": [
@@ -3057,10 +3147,10 @@
   },
   {
    "id": "h1",
-   "fn": "charge_at",
+   "fn": "share_of",
    "args": {
     "amount": 270,
-    "rate": 0.2
+    "share": 0.2
    },
    "result": 54.0,
    "places": 0,
@@ -3109,10 +3199,10 @@
   },
   {
    "id": "h5",
-   "fn": "charge_at",
+   "fn": "share_of",
    "args": {
     "amount": 946,
-    "rate": 0.25
+    "share": 0.25
    },
    "result": 236.5,
    "places": 1,
@@ -3132,6 +3222,22 @@
    "pct": false,
    "indian": false,
    "text": "₹20.5 crore"
+  },
+  {
+   "id": "h7t",
+   "fn": "total",
+   "args": {
+    "values": [
+     450,
+     280,
+     324
+    ]
+   },
+   "result": 1054.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,054 crore"
   },
   {
    "id": "h7",
@@ -3201,10 +3307,10 @@
   },
   {
    "id": "h11",
-   "fn": "charge_at",
+   "fn": "share_of",
    "args": {
     "amount": 1718.64,
-    "rate": 0.25
+    "share": 0.25
    },
    "result": 429.66,
    "places": 2,
@@ -3214,10 +3320,10 @@
   },
   {
    "id": "u1",
-   "fn": "charge_at",
+   "fn": "share_of",
    "args": {
     "amount": 269679.87,
-    "rate": 0.25
+    "share": 0.25
    },
    "result": 67420.0,
    "places": 0,
@@ -3227,10 +3333,10 @@
   },
   {
    "id": "k1",
-   "fn": "charge_at",
+   "fn": "share_of",
    "args": {
     "amount": 27,
-    "rate": 0.75
+    "share": 0.75
    },
    "result": 20.25,
    "places": 2,
@@ -3266,10 +3372,10 @@
   },
   {
    "id": "k4",
-   "fn": "charge_at",
+   "fn": "share_of",
    "args": {
     "amount": 25.5,
-    "rate": 0.75
+    "share": 0.75
    },
    "result": 19.125,
    "places": 3,
@@ -3388,6 +3494,22 @@
    "text": "28.75"
   },
   {
+   "id": "i4t",
+   "fn": "total",
+   "args": {
+    "values": [
+     51,
+     27.5,
+     28.75
+    ]
+   },
+   "result": 107.25,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "107.25"
+  },
+  {
    "id": "i4",
    "fn": "ratio",
    "args": {
@@ -3428,10 +3550,10 @@
   },
   {
    "id": "i7",
-   "fn": "charge_at",
+   "fn": "share_of",
    "args": {
     "amount": 107.25,
-    "rate": 0.5
+    "share": 0.5
    },
    "result": 53.625,
    "places": 3,
@@ -3855,7 +3977,7 @@
   {
    "id": "r9",
    "rule": "A separate rule covers passive breaches, those not caused by the fund house: 30 business days to rebalance, which the Investment Committee may extend by up to 60 business days on written reasons. It does not apply to a change of the AMFI list.",
-   "instrument": "Master Circular HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026, paras 3.11.1 and 3.11.2; first set by SEBI/HO/IMD/IMD-II DOF3/P/CIR/2022/39",
+   "instrument": "Master Circular HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026, paras 3.11.1 and 3.11.2; first set by SEBI/HO/IMD/IMD-II DOF3/P/CIR/2022/39; SEBI letter SEBI/HO/IMD-I DOF-2/P/OW/2022/26571/1 of 29 June 2022 (policy letters, item 84.2)",
    "effective": "2022-07-01",
    "source": "s1",
    "effective_basis": "start"
@@ -3910,8 +4032,8 @@
   },
   {
    "id": "r15",
-   "rule": "The fund house stress tests the schemes SEBI specifies and discloses the results in the form SEBI specifies. No SEBI instruction on published results that names flexi cap or multi cap funds was found.",
-   "instrument": "First set by SEBI (Mutual Funds) (Amendment) Regulations, 2025, No. SEBI/LAD-NRO/GN/2025/230, regulation 25(30) of the 1996 Regulations; now SEBI (Mutual Funds) Regulations, 2026, AMC obligations, clause (e)",
+   "rule": "Duty in the Regulations to stress test the schemes SEBI specifies and disclose the results as SEBI specifies.",
+   "instrument": "SEBI (Mutual Funds) (Amendment) Regulations, 2025, No. SEBI/LAD-NRO/GN/2025/230, regulation 25(31) of the 1996 Regulations (notified as 25(30) and renumbered by a corrigendum of 4 March 2025); now SEBI (Mutual Funds) Regulations, 2026, AMC obligations, clause (e)",
    "effective": "2025-04-01",
    "source": "s84",
    "effective_basis": "start"
@@ -3944,7 +4066,7 @@
   },
   {
    "id": "a3",
-   "change": "Stress test results to be published for all mutual fund schemes, which would include flexi cap and multi cap. Approved by SEBI's board on 18 December 2024; no circular setting out published stress results for these categories was found.",
+   "change": "Stress test results to be published for all mutual fund schemes, which would include flexi cap and multi cap. Approved by SEBI's board on 18 December 2024. No title on SEBI's circular listing page, opened on 26 December 2026 and covering 27 October to 23 December 2026, puts it into effect for these categories; earlier months were not checked on that page.",
    "stage": "SEBI board decision",
    "announced": "2024-12-18",
    "expected": "not announced",
@@ -4094,6 +4216,5 @@
   "Passive breach": "A departure from a scheme's limits that the fund house did not cause.",
   "Reset": "The quarterly return of an index's segments to their fixed weights.",
   "Size split": "The shares of a fund's assets in large, mid and small caps."
- },
- "reviewed": {}
+ }
 }

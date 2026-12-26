@@ -5,14 +5,14 @@
  "title": "ELSS Funds",
  "category": "Mutual Funds, ETFs & Fund Investing",
  "sub": "How the three-year lock-in runs separately for each instalment, how ELSS sits beside the other tax-saving routes, and what is left of its tax case under the new regime, with the rules, flows and results as of 24 December 2026.",
- "as_of": "2026-12-24",
+ "as_of": "2026-12-26",
  "sections": [
   {
    "key": "summary",
    "title": "Executive summary",
    "access": "free",
    "lead": "ELSS funds held ₹2,53,587.29 crore on 30 November 2026, yet more money left them than came in for 15 months in a row; the tax deduction that defines them, up to ₹1.5 lakh a year, exists only in the old regime.",
-   "body_html": "<p>ELSS stands for Equity Linked Savings Scheme. It is a mutual fund that invests mainly in shares, that locks each investment for three years, and whose investment counts towards a tax deduction. The deduction is why the category exists, and the lock-in is the condition that comes with it. The category's basic limits are on FinLit's <a href=\"/learn/economy/mutual-fund-categories\">mutual fund categories page</a>. This document deals with three questions that a list of limits leaves open.</p><p><b>When does the money become free?</b> The three years run from the date each lot of units is allotted, not from the date a monthly plan began. In FinLit's worked example, a plan of ₹12,500 a month that started on 5 April 2023 had nine of its twelve instalments open on 24 December 2026 and three still locked, more than three years and eight months after the first payment.</p><p><b>How does it compare with the other tax-saving routes?</b> They share one annual limit, so the deduction is the same in rupees whichever is used. What differs is how the return arises, how long the money is out of reach and how the proceeds are taxed. ELSS has no set rate and can fall. The Public Provident Fund (PPF) has a rate set by the government, 7.1% a year for October to December 2026, and a 15-year term.</p><p><b>What is left of the case under the new regime?</b> The new regime gives no deduction for ELSS. It has been the default since FY2023-24, and 72% of the 7.28 crore returns filed for assessment year 2024-25 up to 31 July 2024 were in it. That is the latest official split FinLit could open. For those filers an ELSS is an equity fund with a lock-in and no tax benefit on the way in. For an old-regime filer with room under the limit, a full ₹1.5 lakh is worth up to ₹46,800 of tax at the 30% slab, with 4% cess and no surcharge.</p><p>The flows have turned negative. In FY2025-26 ELSS had a net outflow of ₹5,857.78 crore, and in the first eight months of FY2026-27 one of ₹6,413.24 crore. No official source FinLit read says why, so this document sets out the order of events and claims no cause. Tax rules here are as of 24 December 2026, under the Income-tax Act, 2025. The Union Budget for 2027-28 is not out.</p>"
+   "body_html": "<p>ELSS stands for Equity Linked Savings Scheme. It is a mutual fund that invests mainly in shares, that locks each investment for three years, and whose investment counts towards a tax deduction. The deduction is why the category exists, and the lock-in is the condition that comes with it. How ELSS sits among the other kinds of fund is on FinLit's <a href=\"/learn/economy/mutual-fund-categories\">mutual fund categories page</a>. This document deals with three questions about it.</p><p><b>When does the money become free?</b> The three years run from the date each lot of units is allotted, not from the date a monthly plan began. In FinLit's worked example, a plan of ₹12,500 a month that started on 5 April 2023 had nine of its twelve instalments open on 24 December 2026 and three still locked, more than three years and eight months after the first payment.</p><p><b>How does it compare with the other tax-saving routes?</b> They share one annual limit, so the deduction is the same in rupees whichever is used. What differs is how the return arises, how long the money is out of reach and how the proceeds are taxed. ELSS has no set rate and can fall. The Public Provident Fund (PPF) has a rate set by the government, 7.1% a year for October to December 2026, and a 15-year term.</p><p><b>What is left of the case under the new regime?</b> The new regime gives no deduction for ELSS. It has been the default since FY2023-24, and 72% of the 7.28 crore returns filed for assessment year 2024-25 up to 31 July 2024 were in it. That is the latest official count FinLit holds. For those filers an ELSS is an equity fund with a lock-in and no tax benefit on the way in. For an old-regime filer with room under the limit, a full ₹1.5 lakh is worth up to ₹46,800 of tax at the 30% slab, with 4% cess and no surcharge.</p><p>The flows have turned negative. In FY2025-26 ELSS had a net outflow of ₹5,857.78 crore, and in the first eight months of FY2026-27 one of ₹6,413.24 crore. AMFI's monthly reports to November 2026 and its Factbook 2026, which FinLit read, give no reason, so this document sets out the order of events and claims no cause. Tax rules here are as of 24 December 2026, under the Income-tax Act, 2025. The Union Budget for 2027-28 is not out.</p>"
   },
   {
    "key": "definition",
@@ -26,28 +26,28 @@
    "title": "How it works",
    "access": "paid",
    "lead": "The lock-in belongs to each lot of units: a ₹12,500 monthly plan begun on 5 April 2023 opens in twelve steps, the first on 5 April 2026 and the last on 5 March 2027, by FinLit's count from the 2005 scheme.",
-   "body_html": "<h3>Step 1: the payment</h3><p>The 2005 scheme takes amounts in multiples of ₹500, with a minimum of ₹500. The multiple is peculiar to ELSS: AMFI says other schemes take any amount above their minimum. It told the government that fund houses otherwise have to reject an application or refund part of it. Eligible investors under the scheme are individuals, HUFs and, where the community-property system of Goa, Dadra and Nagar Haveli and Daman and Diu applies, a husband and wife together.</p><p>Money can come as one amount or through a systematic investment plan (SIP), a standing instruction for equal payments at regular dates. <a href=\"/learn/knowledge/mutual-funds/sip-lumpsum-and-step-up-sip\">SIP, Lumpsum and Step-up SIP</a> covers how the two behave.</p><h3>Step 2: allotment starts the clock</h3><p>The scheme's words are that the investment has to be kept “for a minimum period of three years from the date of allotment of units”, and that after that period the investor has the option to tender the units for repurchase. It also defines a year as one that begins on the date of allotment. The date that matters is therefore the day units are issued, not the day a SIP was registered and not the end of a financial year.</p><p>The scheme document of Mirae Asset states the same rule for “the Units proposed to be redeemed”, and Invesco's speaks of three years from the date of “their” allotment. The test is applied to the units themselves.</p><h3>Step 3: the money is invested</h3><p>At least 80% of the plan's funds stay in shares, cumulative convertible preference shares, and fully convertible debentures and bonds. A convertible is a security that turns into shares. The scheme lets a fund depart from this in exceptional circumstances to protect investors. After three years from allotment it also lets a fund keep up to 20% of net assets in short-term money market and other liquid instruments, so that it can pay investors whose lock-in has ended.</p><h3>Step 4: the deduction is claimed</h3><p>In the old regime the amount paid in a tax year is deducted from that year's income, within the shared limit of ₹1,50,000 across everything in Schedule XV. The deduction follows the payment and is claimed once. The lock-in outlasts it: a payment made in March 2027 would count for tax year 2026-27 and stay locked into 2030.</p><h3>Step 5: a SIP unlocks in the order it was paid</h3><p>No regulator's page FinLit read says in so many words that each SIP instalment has its own lock-in. It follows from the rule: each instalment gets its own allotment date, so each has its own three years. Fund houses say it directly. SBI Mutual Fund's page on ELSS says that “the SIP instalments will also be locked in for three years from the allotment date”, and UTI's scheme page speaks of a lock-in of three years for each investment.</p><p>FinLit's worked example uses past prices from AMFI's file. It takes ₹12,500 on the 5th of each month from April 2023 to March 2024, which is ₹1.5 lakh in one financial year, in the direct growth plan of Axis ELSS Tax Saver Fund, one of the larger schemes. When the 5th had no price, the next available one is used. Units are shown before stamp duty.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Units allotted</th><th>NAV (₹)</th><th>Units</th><th>Three years end</th><th>On 24 December 2026</th></tr></thead><tbody><tr><td>5 April 2023</td><td>68.808</td><td>181.665</td><td>5 April 2026</td><td>Open</td></tr><tr><td>5 May 2023</td><td>72.7981</td><td>171.708</td><td>5 May 2026</td><td>Open</td></tr><tr><td>5 June 2023</td><td>76.1444</td><td>164.162</td><td>5 June 2026</td><td>Open</td></tr><tr><td>5 July 2023</td><td>79.9962</td><td>156.257</td><td>5 July 2026</td><td>Open</td></tr><tr><td>7 August 2023</td><td>79.6001</td><td>157.035</td><td>7 August 2026</td><td>Open</td></tr><tr><td>5 September 2023</td><td>79.6322</td><td>156.972</td><td>5 September 2026</td><td>Open</td></tr><tr><td>5 October 2023</td><td>80.5885</td><td>155.109</td><td>5 October 2026</td><td>Open</td></tr><tr><td>6 November 2023</td><td>80.2539</td><td>155.756</td><td>6 November 2026</td><td>Open</td></tr><tr><td>5 December 2023</td><td>85.591</td><td>146.043</td><td>5 December 2026</td><td>Open</td></tr><tr><td>5 January 2024</td><td>89.3931</td><td>139.832</td><td>5 January 2027</td><td>Locked</td></tr><tr><td>5 February 2024</td><td>87.9175</td><td>142.179</td><td>5 February 2027</td><td>Locked</td></tr><tr><td>5 March 2024</td><td>90.0501</td><td>138.812</td><td>5 March 2027</td><td>Locked</td></tr></tbody></table></div><p>The first row reads as follows: ₹12,500 divided by a NAV (net asset value, the price of a unit) of ₹68.808 gives 181.665 units. At the NAV of ₹118.0638 on 24 December 2026 they were worth ₹21,448. Across all twelve rows the units were worth ₹2,20,251, of which ₹1,70,568 was open and ₹49,684 locked. The parts differ from the total by ₹1 because of rounding. This is a record of one past year in one fund, not a forecast.</p><p>Two details in the table are easy to miss. The August and November payments were allotted on the 7th and the 6th, because the 5th had no price, and their three years end on the 7th and the 6th too. And some three-year dates fall on a day with no dealing. For the first instalment, 5 April 2026 was a Sunday; the next price in AMFI's file is dated 6 April. Nippon India's document says repurchase is offered on business days after the lock-in. The end dates are FinLit's count, the same calendar date three years on. The notification prints no example.</p><h3>Step 6: a running SIP always has a locked part</h3><p>While payments continue, new units keep entering the lock as old ones leave it. In a monthly SIP with no missed instalment, the latest 36 instalments are inside their three years on any day. At ₹12,500 a month that is ₹4,50,000 of payments that cannot be reached, whether the SIP is four years old or fourteen. To open everything, the payments have to stop and three more years have to pass from the last one.</p><h3>Step 7: actions the lock-in blocks</h3><p>During the three years the units cannot be redeemed. Invesco's document adds that they cannot be assigned, transferred, pledged or switched out, and the 2005 scheme allows transfer and pledge only after three years. A systematic withdrawal plan or a systematic transfer plan out of the fund, which are standing instructions to take money out, works only on units that have completed the period, as Bajaj Finserv's document states. Moving into the same house's other fund because the ELSS has done badly is one of the things a holder cannot do.</p><p>There is one exception. If the holder dies, the nominee or legal heir can withdraw after one year from the date the units were allotted to the holder, or any time after that.</p><h3>Step 8: after three years nothing happens by itself</h3><p>In an open-ended ELSS the units do not mature. They stay invested at the daily NAV until the holder asks for repurchase. UTI's fund page states a nil exit load. The gain, if any, is taxed as a long-term gain on equity, described in the India section. <a href=\"/learn/knowledge/mutual-funds/exit-load-redemption-and-settlement\">Exit Load, Redemption and Settlement</a> covers how a redemption is paid.</p>"
+   "body_html": "<h3>Step 1: the payment</h3><p>The 2005 scheme takes amounts in multiples of ₹500, with a minimum of ₹500. The multiple is peculiar to ELSS: AMFI says other schemes take any amount above their minimum. It told the government that fund houses otherwise have to reject an application or refund part of it. Eligible investors under the scheme are individuals, HUFs and, where the community-property system of Goa, Dadra and Nagar Haveli and Daman and Diu applies, a husband and wife together.</p><p>Money can come as one amount or through a systematic investment plan (SIP), a standing instruction for equal payments at regular dates. <a href=\"/learn/knowledge/mutual-funds/sip-lumpsum-and-step-up-sip\">SIP, Lumpsum and Step-up SIP</a> covers how the two behave.</p><h3>Step 2: allotment starts the clock</h3><p>The scheme's words are that the investment has to be kept “for a minimum period of three years from the date of allotment of units”, and that after that period the investor has the option to tender the units for repurchase. It also defines a year as one that begins on the date of allotment. The date that matters is therefore the day units are issued, not the day a SIP was registered and not the end of a financial year.</p><p>The scheme document of Mirae Asset states the same rule for “the Units proposed to be redeemed”, and Invesco's speaks of three years from the date of “their” allotment. The test is applied to the units themselves.</p><h3>Step 3: the money is invested</h3><p>At least 80% of the plan's funds stay in shares, cumulative convertible preference shares, and fully convertible debentures and bonds. A convertible is a security that turns into shares. The scheme lets a fund depart from this in exceptional circumstances to protect investors. After three years from allotment it also lets a fund keep up to 20% of net assets in short-term money market and other liquid instruments, so that it can pay investors whose lock-in has ended.</p><h3>Step 4: the deduction is claimed</h3><p>In the old regime the amount paid in a tax year is deducted from that year's income, within the shared limit of ₹1,50,000 across everything in Schedule XV. The deduction follows the payment and is claimed once. The lock-in outlasts it: a payment made in March 2027 would count for tax year 2026-27 and stay locked into 2030.</p><h3>Step 5: a SIP unlocks in the order it was paid</h3><p>No regulator's page FinLit read says in so many words that each SIP instalment has its own lock-in. It follows from the rule: each instalment gets its own allotment date, so each has its own three years. Fund houses say it directly. SBI Mutual Fund's page on ELSS says that “the SIP instalments will also be locked in for three years from the allotment date”, and UTI's scheme page speaks of a lock-in of three years for each investment.</p><p>FinLit's worked example uses past prices from AMFI's file. It takes ₹12,500 on the 5th of each month from April 2023 to March 2024, which is ₹1.5 lakh in one financial year, in the direct growth plan of Axis ELSS Tax Saver Fund, one of the larger schemes. When the 5th had no price, the next available one is used. Units are shown before stamp duty.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Units allotted</th><th>NAV (₹)</th><th>Units</th><th>Three years end</th><th>On 24 December 2026</th></tr></thead><tbody><tr><td>5 April 2023</td><td>68.808</td><td>181.665</td><td>5 April 2026</td><td>Open</td></tr><tr><td>5 May 2023</td><td>72.7981</td><td>171.708</td><td>5 May 2026</td><td>Open</td></tr><tr><td>5 June 2023</td><td>76.1444</td><td>164.162</td><td>5 June 2026</td><td>Open</td></tr><tr><td>5 July 2023</td><td>79.9962</td><td>156.257</td><td>5 July 2026</td><td>Open</td></tr><tr><td>7 August 2023</td><td>79.6001</td><td>157.035</td><td>7 August 2026</td><td>Open</td></tr><tr><td>5 September 2023</td><td>79.6322</td><td>156.972</td><td>5 September 2026</td><td>Open</td></tr><tr><td>5 October 2023</td><td>80.5885</td><td>155.109</td><td>5 October 2026</td><td>Open</td></tr><tr><td>6 November 2023</td><td>80.2539</td><td>155.756</td><td>6 November 2026</td><td>Open</td></tr><tr><td>5 December 2023</td><td>85.591</td><td>146.043</td><td>5 December 2026</td><td>Open</td></tr><tr><td>5 January 2024</td><td>89.3931</td><td>139.832</td><td>5 January 2027</td><td>Locked</td></tr><tr><td>5 February 2024</td><td>87.9175</td><td>142.179</td><td>5 February 2027</td><td>Locked</td></tr><tr><td>5 March 2024</td><td>90.0501</td><td>138.812</td><td>5 March 2027</td><td>Locked</td></tr></tbody></table></div><p>The first row reads as follows: ₹12,500 divided by a NAV (net asset value, the price of a unit) of ₹68.808 gives 181.665 units. At the NAV of ₹118.0638 on 24 December 2026 they were worth ₹21,448. Across all twelve rows the units were worth ₹2,20,251, of which ₹1,70,568 (1,444.707 units) was open and ₹49,684 (420.823 units) locked. The parts differ from the total by ₹1 because of rounding. This is a record of one past year in one fund, not a forecast.</p><p>Two details in the table are easy to miss. The August and November payments were allotted on the 7th and the 6th, because the 5th had no price, and their three years end on the 7th and the 6th too. And some three-year dates fall on a day with no dealing. For the first instalment, 5 April 2026 was a Sunday; the next price in AMFI's file is dated 6 April. Nippon India's document says repurchase is offered on business days after the lock-in. The end dates are FinLit's count, the same calendar date three years on. The notification prints no example.</p><h3>Step 6: a running SIP always has a locked part</h3><p>While payments continue, new units keep entering the lock as old ones leave it. In a monthly SIP with no missed instalment, the latest 36 instalments are inside their three years on any day. At ₹12,500 a month that is ₹4,50,000 of payments that cannot be reached, whether the SIP is four years old or fourteen. To open everything, the payments have to stop and three more years have to pass from the last one.</p><h3>Step 7: actions the lock-in blocks</h3><p>During the three years the units cannot be redeemed. Invesco's document adds that they cannot be assigned, transferred, pledged or switched out, and the 2005 scheme allows transfer and pledge only after three years. A systematic withdrawal plan or a systematic transfer plan out of the fund, which are standing instructions to take money out, works only on units that have completed the period, as Bajaj Finserv's document states. Moving into the same house's other fund because the ELSS has done badly is one of the things a holder cannot do.</p><p>There is one exception. If the holder dies, the nominee or legal heir can withdraw after one year from the date the units were allotted to the holder, or any time after that.</p><h3>Step 8: after three years nothing happens by itself</h3><p>In an open-ended ELSS the units do not mature. They stay invested at the daily NAV until the holder asks for repurchase. UTI's fund page states a nil exit load. The gain, if any, is taxed as a long-term gain on equity, described in the India section. <a href=\"/learn/knowledge/mutual-funds/exit-load-redemption-and-settlement\">Exit Load, Redemption and Settlement</a> covers how a redemption is paid.</p>"
   },
   {
    "key": "types",
    "title": "Types and classifications",
    "access": "paid",
    "lead": "AMFI counts 39 open-ended and 12 close-ended ELSS schemes, and three index-based ones appear in its price file; as a tax route ELSS shares one ₹1.5 lakh limit with payments such as PPF, whose term is 15 years.",
-   "body_html": "<h3>Open-ended and close-ended</h3><p>An open-ended scheme takes in and pays out money continuously. That is where the money is: 39 schemes and ₹2,53,587.29 crore at the end of November 2026. The 2005 scheme also provides for plans that open for a period, allot units and end. Such a plan is terminated at the close of the tenth year from the year of allotment, or earlier at the fund's discretion once 90% or more of the units have been repurchased. AMFI still counted 12 close-ended schemes, with 2,40,150 folios. A fund house may run one open-ended plan, with SEBI's prior approval.</p><h3>Active and passive</h3><p>An active ELSS has a manager who picks shares. A passive one copies an index. SEBI lets a fund house offer one or the other, not both, and the index has to be made of shares from the 250 largest companies by market value. Three passive ELSS funds were in AMFI's file on 24 December 2026: two follow the Nifty 50 and one the Nifty LargeMidcap 250. Both kinds carry the same lock-in and the same deduction. Cost is a visible difference. The passive 360 ONE ELSS Tax Saver Nifty 50 Index Fund charged 0.63% a year in its regular plan and 0.39% in its direct plan on 23 December 2026. AMFI's expense table lists that fund among index funds, and FinLit has not verified whether AMFI's count of 39 includes the passive ones.</p><h3>Plans and options</h3><p>A direct plan is bought from the fund house without a distributor's commission; a regular plan includes it. <a href=\"/learn/knowledge/mutual-funds/direct-vs-regular-plans\">Direct vs Regular Plans</a> compares them. A growth option keeps gains in the NAV, while an IDCW option may pay part of them out (<a href=\"/learn/knowledge/mutual-funds/growth-vs-idcw-options\">Growth vs IDCW Options</a>). One point is particular to ELSS: in Nippon India's scheme an IDCW amount reinvested in the fund is itself locked for three years. A payout that turns into new units starts a new clock.</p><h3>One category, different portfolios</h3><p>The rules say how much has to be in shares, not in which. FinLit could read the size split of four schemes for 30 November 2026. They are the four whose own pages or factsheets printed it and could be opened, so they are not a sample and do not stand for the category.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Scheme (alphabetical)</th><th>Large cap</th><th>Mid cap</th><th>Small cap</th><th>Assets (₹ crore)</th></tr></thead><tbody><tr><td>Aditya Birla Sun Life ELSS</td><td>60.05%</td><td>16.78%</td><td>22.48%</td><td>14,935.30</td></tr><tr><td>DSP ELSS</td><td>78.1%</td><td>13.3%</td><td>6.9%</td><td>17,601.97</td></tr><tr><td>Kotak ELSS</td><td>63.23%</td><td>20.87%</td><td>15.55%</td><td>6,643</td></tr><tr><td>Parag Parikh ELSS</td><td>70.60%</td><td>6.74%</td><td>19.94%</td><td>5,959.58</td></tr></tbody></table></div><p>Even in these four the small company share runs from 6.9% to 22.48%. All four measure themselves against the same index, the Nifty 500 with dividends reinvested. The word ELSS tells a reader about tax and lock-in; it says little about size or style.</p><h3>The other tax-saving routes</h3><p>Schedule XV lists many payments that share the ₹1,50,000 limit: an employee's own provident fund contribution, PPF, life insurance premium, tuition fees for up to two children, repayment of principal on a home loan, NSC, SCSS, five-year deposits and ELSS among them. A person's own NPS contribution counts in the list too, within a share of income, and has a further deduction of up to ₹50,000 under section 124(3). The same rupee cannot be claimed twice.</p><p>The two tables that follow are kept apart on purpose. In the first, a rate is declared by the government, a provident fund board or a bank. In the second, the result depends on markets, on a fund or on a policy's terms. A rate that is declared and a past result that varied are different kinds of number, and one is not a forecast to set against the other. Tax entries are for the 2025 Act, as of 24 December 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Declared rate</th><th>Rate and period</th><th>Access to the money</th><th>Tax on what comes out</th></tr></thead><tbody><tr><td>PPF</td><td>7.1%, October to December 2026</td><td>15 years; up to 50% can be withdrawn after five years from the end of the opening year</td><td>Exempt under Schedule II</td></tr><tr><td>Sukanya Samriddhi, for a girl child</td><td>8.2%, October to December 2026</td><td>21 years from opening, with deposits for 15; up to 50% for education once the girl is 18 or has passed class 10</td><td>Exempt under Schedule II</td></tr><tr><td>Employees’ Provident Fund (EPF)</td><td>8.25% for 2025-26: a board recommendation of 2 March 2026; FinLit found no notification</td><td>Up to 75% after 12 months of service, subject to conditions; the rest 12 months after leaving work</td><td>Exempt after five years of continuous service, or if service ended for listed causes; interest on own contributions above ₹2.5 lakh a year is taxed</td></tr><tr><td>National Savings Certificate (NSC)</td><td>7.7%, October to December 2026</td><td>Five years; earlier only on death, forfeiture by a pledgee or a court order</td><td>No exemption for the interest found in the text read</td></tr><tr><td>Senior Citizens’ Savings Scheme (SCSS)</td><td>8.2%, October to December 2026</td><td>Five years, extendable by three; early closure costs 1.5% or 1% of the deposit after one and two years</td><td>No exemption for the interest found in the text read</td></tr><tr><td>Five-year post office deposit</td><td>7.5%, October to December 2026</td><td>Five years; money taken out earlier is taxed back</td><td>No exemption for the interest found in the text read</td></tr><tr><td>Tax-saver bank deposit</td><td>No dated rate found under this name</td><td>Five years; no loan or pledge against it</td><td>Interest taxable</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>No declared rate</th><th>Basis of the return</th><th>Access to the money</th><th>Tax on what comes out</th></tr></thead><tbody><tr><td>ELSS</td><td>Change in NAV; no set rate. Median of three-year results in the set below: 7.8% to 20.6% a year, worst minus 42.1% in total</td><td>Three years for each allotment</td><td>12.5% on gains above ₹1.25 lakh a year</td></tr><tr><td>National Pension System (NPS)</td><td>No set rate; FinLit holds no dated return figure</td><td>Normal exit after 15 years, at 60 or on retirement; up to 25% of own contributions after three years, for listed purposes</td><td>Up to 60% of the total exempt on exit; pension from the annuity taxed as income where a deduction was allowed</td></tr><tr><td>Unit-linked insurance (ULIP)</td><td>Fund value less charges; no single rate</td><td>Five years, except on death or another covered event</td><td>Exempt within limits on the premium; money paid on death is exempt</td></tr><tr><td>Other life insurance</td><td>Set by each policy; FinLit gives no rate</td><td>Deduction reversed if the policy ends within two years</td><td>Exempt within limits on the premium; money paid on death is exempt</td></tr></tbody></table></div><p>Several entries need a caution.</p><ul><li>The small savings rates are for October to December 2026. The government kept them unchanged for that quarter. The rates for January to March 2027 were not out when FinLit read the sources on 24 December 2026.</li><li>For NSC, SCSS and the post office deposit, the Act exempts interest on central government certificates and deposits only where the government has notified them. FinLit found no such exemption in the text it read, and has not read a list of notified certificates.</li><li>FinLit has found no dated rate for a tax-saver deposit by that name. The nearest figure is a different product row: ICICI Bank paid 6.5% on ordinary deposits of 3 years 1 day to 5 years on 24 December 2026, and 7.1% to senior citizens. The lock-in and tax lines come from UCO Bank's page on its own tax-saver deposit, last updated on 7 June 2024.</li><li>For insurance FinLit read the regulator's lock-in rule for ULIPs only. It has not read the surrender values of traditional policies.</li><li>NPS now lets a non-government subscriber take up to 80% as a lump sum, while the Act exempts up to 60% of the total. FinLit's reading is that a lump sum between 60% and 80% has no exemption in the Act as read and falls to be taxed.</li></ul><p>Each route has its own home: <a href=\"/learn/knowledge/financial-instruments/small-savings-schemes\">small savings schemes</a>, <a href=\"/learn/knowledge/mutual-funds/national-pension-system\">National Pension System</a>, <a href=\"/learn/knowledge/financial-instruments/fixed-deposits\">fixed deposits</a> and <a href=\"/learn/knowledge/financial-instruments/insurance-and-investing\">insurance and investing</a>.</p>"
+   "body_html": "<h3>Open-ended and close-ended</h3><p>An open-ended scheme takes in and pays out money continuously. That is where the money is: 39 schemes and ₹2,53,587.29 crore at the end of November 2026. The 2005 scheme also provides for plans that open for a period, allot units and end. Such a plan is terminated at the close of the tenth year from the year of allotment, or earlier at the fund's discretion once 90% or more of the units have been repurchased. At the end of November 2026 AMFI still counted 12 close-ended schemes, with 2,40,150 folios. A fund house may run one open-ended plan, with SEBI's prior approval.</p><h3>Active and passive</h3><p>An active ELSS has a manager who picks shares. A passive one copies an index. SEBI lets a fund house offer one or the other, not both, and the index has to be made of shares from the 250 largest companies by market value. Three passive ELSS funds were in AMFI's file on 24 December 2026: two follow the Nifty 50 and one the Nifty LargeMidcap 250. Both kinds carry the same lock-in and the same deduction. Cost is a visible difference. The passive 360 ONE ELSS Tax Saver Nifty 50 Index Fund charged 0.63% a year in its regular plan and 0.39% in its direct plan on 23 December 2026. AMFI's expense table lists that fund among index funds, and FinLit has not verified whether AMFI's count of 39 includes the passive ones.</p><h3>Plans and options</h3><p>A direct plan is bought from the fund house without a distributor's commission; a regular plan includes it. <a href=\"/learn/knowledge/mutual-funds/direct-vs-regular-plans\">Direct vs Regular Plans</a> compares them. A growth option keeps gains in the NAV, while an IDCW option may pay part of them out (<a href=\"/learn/knowledge/mutual-funds/growth-vs-idcw-options\">Growth vs IDCW Options</a>). One point is particular to ELSS: in Nippon India's scheme an IDCW amount reinvested in the fund is itself locked for three years. A payout that turns into new units starts a new clock.</p><h3>One category, different portfolios</h3><p>The rules say how much has to be in shares, not in which. FinLit could read the size split of four schemes for 30 November 2026. They are the four whose own pages or factsheets printed it and could be opened, so they are not a sample and do not stand for the category.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Scheme (alphabetical)</th><th>Large cap</th><th>Mid cap</th><th>Small cap</th><th>Assets (₹ crore)</th></tr></thead><tbody><tr><td>Aditya Birla Sun Life ELSS</td><td>60.05%</td><td>16.78%</td><td>22.48%</td><td>14,935.30</td></tr><tr><td>DSP ELSS</td><td>78.1%</td><td>13.3%</td><td>6.9%</td><td>17,601.97</td></tr><tr><td>Kotak ELSS</td><td>63.23%</td><td>20.87%</td><td>15.55%</td><td>6,643</td></tr><tr><td>Parag Parikh ELSS</td><td>70.60%</td><td>6.74%</td><td>19.94%</td><td>5,959.58</td></tr></tbody></table></div><p>Even in these four the small company share runs from 6.9% to 22.48%. All four measure themselves against the same index, the Nifty 500 with dividends reinvested. The word ELSS tells a reader about tax and lock-in; it says little about size or style.</p><h3>The other tax-saving routes</h3><p>Schedule XV lists many payments that share the ₹1,50,000 limit: an employee's own provident fund contribution, PPF, life insurance premium, tuition fees for up to two children, repayment of principal on a home loan, NSC, SCSS, five-year deposits and ELSS among them. A person's own NPS contribution counts in the list too, within a share of income, and has a further deduction of up to ₹50,000 under section 124(3). The same rupee cannot be claimed twice.</p><p>The two tables that follow are kept apart on purpose. In the first, a rate is declared by the government, a provident fund board or a bank. In the second, the result depends on markets, on a fund or on a policy's terms. A rate that is declared and a past result that varied are different kinds of number, and one is not a forecast to set against the other. Tax entries are for the 2025 Act, as of 24 December 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Declared rate</th><th>Rate and period</th><th>Access to the money</th><th>Tax on what comes out</th></tr></thead><tbody><tr><td>PPF</td><td>7.1%, October to December 2026</td><td>15 years; up to 50% can be withdrawn after five years from the end of the opening year</td><td>Exempt under Schedule II</td></tr><tr><td>Sukanya Samriddhi, for a girl child</td><td>8.2%, October to December 2026</td><td>21 years from opening, with deposits for 15; up to 50% for education once the girl is 18 or has passed class 10</td><td>Exempt under Schedule II</td></tr><tr><td>Employees’ Provident Fund (EPF)</td><td>8.25% for 2025-26, as recommended by the EPF board on 2 March 2026; the government's order was not read</td><td>Up to 75% after 12 months of membership, for listed purposes or special circumstances; the whole on retirement at 55 and in listed cases, otherwise 12 months after leaving covered work</td><td>Exempt after five years of continuous service, or if service ended for listed causes; interest on own contributions above ₹2.5 lakh a year is taxed</td></tr><tr><td>National Savings Certificate (NSC)</td><td>7.7%, October to December 2026</td><td>Five years; earlier only on death, forfeiture by a pledgee or a court order</td><td>No exemption for the interest found in the text read</td></tr><tr><td>Senior Citizens’ Savings Scheme (SCSS)</td><td>8.2%, October to December 2026</td><td>Five years, extendable in blocks of three years; early closure costs 1.5% of the deposit after one year and 1% after two</td><td>No exemption for the interest found in the text read</td></tr><tr><td>Five-year post office deposit</td><td>7.5%, October to December 2026</td><td>Five years. Opened since 10 November 2023, it cannot be closed before four years and after that earns the savings account rate. Money taken out before five years brings the deduction back into income</td><td>No exemption for the interest found in the text read</td></tr><tr><td>Tax-saver bank deposit</td><td>No dated rate found under this name</td><td>Five years; no loan or pledge against it</td><td>Interest taxable</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>No declared rate</th><th>Basis of the return</th><th>Access to the money</th><th>Tax on what comes out</th></tr></thead><tbody><tr><td>ELSS</td><td>Change in NAV; no set rate. Median of three-year results in the set below: 7.8% to 20.6% a year, worst minus 42.1% in total</td><td>Three years for each allotment</td><td>12.5% on gains above ₹1.25 lakh a year</td></tr><tr><td>National Pension System (NPS)</td><td>No set rate; FinLit holds no dated return figure</td><td>Normal exit after 15 years, at 60 or on retirement; up to 25% of own contributions after three years, for listed purposes</td><td>Up to 60% of the total exempt on exit; pension from the annuity taxed as income where a deduction was allowed</td></tr><tr><td>Unit-linked insurance (ULIP)</td><td>Fund value less charges; no single rate</td><td>Five years, except on death or another covered event</td><td>Exempt within limits on the premium; money paid on death is exempt</td></tr><tr><td>Other life insurance</td><td>Set by each policy; FinLit gives no rate</td><td>Deduction reversed if the policy ends within two years</td><td>Exempt within limits on the premium; money paid on death is exempt</td></tr></tbody></table></div><p>Several entries need a caution.</p><ul><li>The small savings rates are for October to December 2026, unchanged for that quarter. The memorandum FinLit read, dated 30 September 2026, stops at 31 December. FinLit held no rates for January to March 2027 on 26 December 2026.</li><li>For NSC, SCSS and the post office deposit, the Act exempts interest on central government certificates and deposits only where the government has notified them. FinLit read Schedule II of the Act and found no exemption there that names them. It has not read a list of notified certificates.</li><li>FinLit holds no dated rate for a tax-saver deposit by that name. It read two banks' pages on the product, those of UCO Bank and ICICI Bank, and neither printed one. The nearest figure is for a different product that also bars early withdrawal: ICICI Bank paid 6.55% on ordinary deposits of 3 years 1 day to 5 years on 24 December 2026, to general and senior customers alike. The lock-in and tax lines come from UCO Bank's page, last updated on 7 June 2024.</li><li>EPF follows the Employees' Provident Funds Scheme, 2026, which replaced the 1952 scheme on 29 June 2026. Under it the government fixes the interest rate in consultation with the EPF board. FinLit read the board's recommendation and not the government's order, so it does not say when the rate was credited.</li><li>For insurance FinLit read the regulator's lock-in rule for ULIPs only. It has not read the surrender values of traditional policies.</li><li>NPS now lets a non-government subscriber take up to 80% as a lump sum, while the Act exempts up to 60% of the total. FinLit's reading is that a lump sum between 60% and 80% has no exemption in the Act as read and falls to be taxed.</li></ul><p>Each route has its own home: <a href=\"/learn/knowledge/financial-instruments/small-savings-schemes\">small savings schemes</a>, <a href=\"/learn/knowledge/mutual-funds/national-pension-system\">National Pension System</a>, <a href=\"/learn/knowledge/financial-instruments/fixed-deposits\">fixed deposits</a> and <a href=\"/learn/knowledge/financial-instruments/insurance-and-investing\">insurance and investing</a>.</p>"
   },
   {
    "key": "metrics",
    "title": "Key metrics and formulas",
    "access": "paid",
    "lead": "A full ₹1.5 lakh deduction is worth ₹46,800 at the 30% slab, ₹31,200 at 20% and nothing in the new regime, with 4% cess and no surcharge; across ten ELSS funds, 0.0% to 21.0% of three-year periods ended in a loss.",
-   "body_html": "<h3>The value of the deduction</h3><p>The tax saved is the amount deducted, times the slab rate, plus 4% health and education cess on that tax. The examples assume no surcharge, which starts above ₹50 lakh of income, and a taxpayer below 60 in the old regime for tax year 2026-27.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Where the whole ₹1.5 lakh falls</th><th>Tax at the slab rate</th><th>With 4% cess</th></tr></thead><tbody><tr><td>30% slab (above ₹10 lakh)</td><td>₹45,000</td><td>₹46,800</td></tr><tr><td>20% slab (₹5 lakh to ₹10 lakh)</td><td>₹30,000</td><td>₹31,200</td></tr><tr><td>5% slab, where no rebate applies</td><td>₹7,500</td><td>₹7,800</td></tr><tr><td>New regime, any slab</td><td>Nil</td><td>Nil</td></tr></tbody></table></div><p>The 5% row rarely applies to a resident. In the old regime a resident with total income up to ₹5 lakh gets a rebate of up to ₹12,500, which already takes the tax to nil, so a deduction inside that slab saves nothing. The same rebate can make the deduction worth more than the slab rate suggests. Take an assumed taxable income of ₹6,50,000 before the deduction. Tax is ₹12,500 on the 5% slab and ₹30,000 on the 20% slab, ₹42,500 in all, or ₹44,200 with cess. A deduction of ₹1.5 lakh brings income down to ₹5,00,000 and the rebate removes all of it, so the saving is ₹44,200.</p><h3>The deduction as part of the result</h3><p>At the 30% slab, ₹1,50,000 invested costs ₹1,03,200 after the tax saved. Suppose the unit price has not moved after three years, an assumption made only to isolate the effect. The money is still worth ₹1,50,000, and measured against the net cost that is a gain of 13.3% a year from the deduction alone. The same deduction taken on a route held for 15 years, again with no growth at all, comes to 2.5% a year. The tax saved is identical; a shorter wait spreads it over fewer years.</p><p>The sum also works in the other direction. A fall of 31.2% in the unit price takes ₹1,50,000 down to ₹1,03,200, which is where an old-regime investor at the 30% slab stood after the tax saved. A new-regime investor has no such cushion. In the table of three-year results below, two of the ten funds had a worst period near or beyond that size: HDFC at minus 31.0% and Quant at minus 42.1%.</p><h3>Stated rates after tax</h3><p>Where interest is fully taxed, the rate printed is not the rate kept. At the 30% slab with cess, 31.2% of the interest goes in tax. A rate of 7.7% then leaves 5.30%, 8.2% leaves 5.64%, 7.5% leaves 5.16% and 6.5% leaves 4.47%. Those are the NSC, SCSS, post office deposit and ICICI Bank figures above, on the reading that no exemption applies. PPF's 7.1% stays 7.1%: its interest is exempt, and a PPF deposit of at most ₹1.5 lakh a year stays well under the ₹5 lakh above which interest on such contributions is taxed. This is a one-year reading at one slab, and it leaves out the deduction taken at the start. In the old regime a senior citizen can also deduct up to ₹50,000 of deposit interest a year.</p><h3>Three-year results from every starting day</h3><p>The lock-in makes three years the shortest period for which an ELSS investor holds units, the death rule apart, so FinLit measured it directly. For each day with a price in AMFI's file, the NAV on the first day available on or after the same date three years later is compared with it. Regular growth plans are used, with data to 24 December 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Scheme (alphabetical)</th><th>AMFI data from</th><th>Starting days</th><th>Ended in a loss</th><th>Median, a year</th><th>Worst three years, in total</th></tr></thead><tbody><tr><td>Aditya Birla Sun Life</td><td>March 2008</td><td>3,882</td><td>3.7%</td><td>12.2%</td><td>−13.5%</td></tr><tr><td>Axis</td><td>December 2009</td><td>3,445</td><td>0.0%</td><td>13.8%</td><td>+1.8%</td></tr><tr><td>DSP</td><td>January 2007</td><td>4,166</td><td>2.9%</td><td>16.5%</td><td>−17.0%</td></tr><tr><td>HDFC</td><td>April 2006</td><td>4,364</td><td>7.8%</td><td>13.7%</td><td>−31.0%</td></tr><tr><td>Mirae Asset</td><td>December 2015</td><td>1,970</td><td>0.6%</td><td>17.4%</td><td>−8.3%</td></tr><tr><td>Motilal Oswal</td><td>January 2015</td><td>2,197</td><td>6.7%</td><td>17.8%</td><td>−16.5%</td></tr><tr><td>Navi Nifty 50 index</td><td>March 2023</td><td>186</td><td>0.0%</td><td>7.8%</td><td>+12.8%</td></tr><tr><td>Parag Parikh</td><td>July 2019</td><td>1,087</td><td>0.0%</td><td>20.6%</td><td>+20.0%</td></tr><tr><td>Quant</td><td>April 2006</td><td>4,371</td><td>21.0%</td><td>15.1%</td><td>−42.1%</td></tr><tr><td>SBI</td><td>May 2007</td><td>4,084</td><td>4.9%</td><td>14.5%</td><td>−24.4%</td></tr></tbody></table></div><p>The table needs four cautions. It is not a ranking: the funds began at different times and met different markets. The ten were picked for size, length of record or a different style, not as a sample. The periods overlap heavily, so a share of starting days is not a probability. And schemes that closed or merged are not in it, so the table cannot say how their investors did.</p><p>The start date matters to the clean records. Axis and Parag Parikh show no three-year loss, but both began after the fall of 2008 and never met it. The Navi index fund has only 186 completed periods, all begun between March and December 2023. Quant breaks any simple story about risk and result. It has the highest share of losing periods in the set, 21.0%, and also the best single one, plus 257.8% for a purchase on 23 March 2020. How such periods are read in general is in <a href=\"/learn/knowledge/mutual-funds/rolling-returns-vs-point-to-point-returns\">Rolling Returns vs Point-to-Point Returns</a>.</p><h3>Cost</h3><p>The total expense ratio (TER) is the yearly cost taken from the fund, including brokerage, transaction costs and statutory levies. Across 37 active ELSS schemes in AMFI's table for 22 to 24 December 2026, the median was 2.13% for regular plans and 1.13% for direct plans, by FinLit's calculation. Regular plans ran from 1.72% to 3.24% and direct plans from 0.66% to 2.06%. One entry in AMFI's ELSS list, LIC MF ULIS, is a unit-linked insurance scheme by name and is left out. <a href=\"/learn/knowledge/mutual-funds/nav-aum-and-expense-ratio\">NAV, AUM and Expense Ratio</a> covers the measure.</p><h3>The same year of payments in ten funds</h3><p>FinLit ran the SIP of the worked example, ₹1.5 lakh over twelve months from April 2023, through the direct growth plans of the same ten funds. On 24 December 2026 the result lay between ₹1,97,420 in the Navi index fund and ₹2,67,380 in Motilal Oswal ELSS. In the Navi fund ₹1,53,060 was open and ₹44,361 locked. A reader can try other amounts and dates on FinLit's <a href=\"/learn/tools/sip-calculator\">SIP calculator</a>, which can use a real fund's past direct-plan return and estimates tax under the equity-fund rules.</p>"
+   "body_html": "<h3>The value of the deduction</h3><p>The tax saved is the amount deducted, times the slab rate, plus 4% health and education cess on that tax. The examples assume no surcharge, which starts above ₹50 lakh of income, and a taxpayer below 60 in the old regime for tax year 2026-27.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Where the whole ₹1.5 lakh falls</th><th>Tax at the slab rate</th><th>Cess at 4%</th><th>Tax saved</th></tr></thead><tbody><tr><td>30% slab (above ₹10 lakh)</td><td>₹45,000</td><td>₹1,800</td><td>₹46,800</td></tr><tr><td>20% slab (₹5 lakh to ₹10 lakh)</td><td>₹30,000</td><td>₹1,200</td><td>₹31,200</td></tr><tr><td>5% slab, where no rebate applies</td><td>₹7,500</td><td>₹300</td><td>₹7,800</td></tr><tr><td>New regime, any slab</td><td>Nil</td><td>Nil</td><td>Nil</td></tr></tbody></table></div><p>The 5% row rarely applies to a resident. In the old regime a resident with total income up to ₹5 lakh gets a rebate of up to ₹12,500, which already takes the tax to nil, so a deduction inside that slab saves nothing. The same rebate can make the deduction worth more than the slab rate suggests. Take an assumed taxable income of ₹6,50,000 before the deduction. Tax is ₹12,500 on the 5% slab and ₹30,000 on the 20% slab, ₹42,500 in all. Cess adds ₹1,700, which makes ₹44,200. A deduction of ₹1.5 lakh brings income down to ₹5,00,000 and the rebate removes all of it, so the saving is ₹44,200.</p><h3>The deduction as part of the result</h3><p>At the 30% slab, ₹1,50,000 invested costs ₹1,03,200 after the tax saved. Suppose the unit price has not moved after three years, an assumption made only to isolate the effect. The money is still worth ₹1,50,000, and measured against the net cost that is a gain of 13.3% a year from the deduction alone. The same deduction taken on a route held for 15 years, again with no growth at all, comes to 2.5% a year. The tax saved is identical; a shorter wait spreads it over fewer years.</p><p>The sum also works in the other direction. A fall of 31.2% in the unit price takes ₹1,50,000 down to ₹1,03,200, which is where an old-regime investor at the 30% slab stood after the tax saved. A new-regime investor has no such cushion. In the table of three-year results below, two of the ten funds had a worst period near or beyond that size: HDFC at minus 31.0% and Quant at minus 42.1%.</p><h3>Stated rates after tax</h3><p>Where interest is fully taxed, the rate printed is not the rate kept. At the 30% slab, cess adds 1.2% of the interest, so 31.2% of it goes in tax. A rate of 7.7% then leaves 5.30%, 8.2% leaves 5.64%, 7.5% leaves 5.16% and 6.55% leaves 4.51%. Those are the NSC, SCSS, post office deposit and ICICI Bank figures above, on the reading that no exemption applies. PPF's 7.1% stays 7.1%: its interest is exempt, and a PPF deposit of at most ₹1.5 lakh a year stays well under the ₹5 lakh above which interest on such contributions is taxed. This is a one-year reading at one slab, and it leaves out the deduction taken at the start. In the old regime a senior citizen can also deduct up to ₹50,000 of deposit interest a year.</p><h3>Three-year results from every starting day</h3><p>The lock-in makes three years the shortest period for which an ELSS investor holds units, the death rule apart, so FinLit measured it directly. For each day with a price in AMFI's file, the NAV on the first day available on or after the same date three years later is compared with it. Regular growth plans are used, with data to 24 December 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Scheme (alphabetical)</th><th>AMFI data from</th><th>Starting days</th><th>Ended in a loss</th><th>Median, a year</th><th>Worst three years, in total</th></tr></thead><tbody><tr><td>Aditya Birla Sun Life</td><td>March 2008</td><td>3,882</td><td>3.7%</td><td>12.2%</td><td>−13.5%</td></tr><tr><td>Axis</td><td>December 2009</td><td>3,445</td><td>0.0%</td><td>13.8%</td><td>+1.8%</td></tr><tr><td>DSP</td><td>January 2007</td><td>4,166</td><td>2.9%</td><td>16.5%</td><td>−17.0%</td></tr><tr><td>HDFC</td><td>April 2006</td><td>4,364</td><td>7.8%</td><td>13.7%</td><td>−31.0%</td></tr><tr><td>Mirae Asset</td><td>December 2015</td><td>1,970</td><td>0.6%</td><td>17.4%</td><td>−8.3%</td></tr><tr><td>Motilal Oswal</td><td>January 2015</td><td>2,197</td><td>6.7%</td><td>17.8%</td><td>−16.5%</td></tr><tr><td>Navi Nifty 50 index</td><td>March 2023</td><td>186</td><td>0.0%</td><td>7.8%</td><td>+12.8%</td></tr><tr><td>Parag Parikh</td><td>July 2019</td><td>1,087</td><td>0.0%</td><td>20.6%</td><td>+20.0%</td></tr><tr><td>Quant</td><td>April 2006</td><td>4,371</td><td>21.0%</td><td>15.1%</td><td>−42.1%</td></tr><tr><td>SBI</td><td>May 2007</td><td>4,084</td><td>4.9%</td><td>14.5%</td><td>−24.4%</td></tr></tbody></table></div><p>The table needs four cautions. It is not a ranking: the funds began at different times and met different markets. The ten were picked for size, length of record or a different style, not as a sample. The periods overlap heavily, so a share of starting days is not a probability. And schemes that closed or merged are not in it, so the table cannot say how their investors did.</p><p>The start date matters to the clean records. Axis and Parag Parikh show no three-year loss, but both began after the fall of 2008 and never met it. The Navi index fund has only 186 completed periods, all begun between March and December 2023. Quant breaks any simple story about risk and result. It has the highest share of losing periods in the set, 21.0%, and also the best single one, plus 257.8% for a purchase on 23 March 2020. How such periods are read in general is in <a href=\"/learn/knowledge/mutual-funds/rolling-returns-vs-point-to-point-returns\">Rolling Returns vs Point-to-Point Returns</a>.</p><h3>Cost</h3><p>The total expense ratio (TER) is the yearly cost taken from the fund, including brokerage, transaction costs and statutory levies. Across 37 active ELSS schemes in AMFI's table for 22 to 24 December 2026, the median was 2.13% for regular plans and 1.13% for direct plans, by FinLit's calculation. Regular plans ran from 1.72% to 3.24% and direct plans from 0.66% to 2.06%. One entry in AMFI's ELSS list, LIC MF ULIS, is a unit-linked insurance scheme by name and is left out. <a href=\"/learn/knowledge/mutual-funds/nav-aum-and-expense-ratio\">NAV, AUM and Expense Ratio</a> covers the measure.</p><h3>The same year of payments in ten funds</h3><p>FinLit ran the SIP of the worked example, ₹1.5 lakh over twelve months from April 2023, through the direct growth plans of the same ten funds. On 24 December 2026 the result lay between ₹1,97,420 in the Navi index fund and ₹2,67,380 in Motilal Oswal ELSS. In the Navi fund ₹1,53,060 was open and ₹44,361 locked. A reader can try other amounts and dates on FinLit's <a href=\"/learn/tools/sip-calculator\">SIP calculator</a>, which can use a real fund's past direct-plan return and estimates tax under the equity-fund rules.</p>"
   },
   {
    "key": "india",
    "title": "India-specific framework",
    "access": "paid",
    "lead": "Section 123 of the Income-tax Act, 2025, in force since 1 April 2026, allows up to ₹1,50,000 a year for ELSS and other listed payments, and section 202 withholds it in the new regime; the lock-in still comes from the 2005 notification.",
-   "body_html": "<p>Everything in this section is as of 24 December 2026. The Union Budget for 2027-28 has not been presented, so nothing here should be read as next year's rule.</p><h3>The deduction and its limit</h3><p>Section 123 allows the deduction for sums paid in the tax year, up to ₹1,50,000 in all, to individuals and HUFs. The Finance Act, 2026 made small changes to other sections of the new Act. FinLit's reading of its text found none to section 123 or Schedule XV, so the limit is unchanged.</p><p>In the new regime, section 202(2) allows no deduction from Chapter VIII, the part of the Act that holds section 123, except those under sections 124(1), 124(2), 125(2) and 146. Section 123 is not among them. Of the routes compared in this document, one still brings a deduction in the new regime: an employer's contribution to NPS, up to 14% of salary, which is the employer's payment and not the investor's own. The separate ₹50,000 for a person's own NPS payment is an old-regime deduction.</p><h3>Choosing the regime</h3><p>The new regime applies unless a person opts out. Someone with no business income makes the choice each year, with the return, by its due date. Someone with business income who opts out stays out for later years, and can withdraw that choice only once. The slabs and rebates of both regimes are in the rules table below, and the level of deductions at which the two give equal tax is on FinLit's <a href=\"/learn/economy/old-vs-new-tax-regime\">old and new regime page</a>.</p><h3>Tax on the way out</h3><p>ELSS units come out of the lock-in after three years, so in FinLit's reading a gain on them is always long-term. An equity-oriented fund is one with at least 65% of its money in shares of listed domestic companies on a yearly average, and FinLit's <a href=\"/learn/economy/income-tax-and-capital-gains\">income tax and capital gains page</a> sets out how gains on such funds are taxed. Three points matter here.</p><ul><li>The annual exemption of ₹1.25 lakh is one limit for all long-term equity gains of the person in the year, not one for each fund.</li><li>The gain cannot be reduced by a section 123 deduction, and the rebate does not cancel the tax on it.</li><li>The tax is the same in both regimes and the same for an equity fund that has no lock-in.</li></ul><p>An example with an assumed gain: units sold in one tax year bring a long-term gain of ₹2,00,000, and there is no other such gain. The amount above ₹1,25,000 is ₹75,000. Tax at 12.5% is ₹9,375, or ₹9,750 with 4% cess and no surcharge. That is 4.9% of the gain. In the SIP example, the nine open instalments cost ₹1,12,500 and were worth ₹1,70,568, a gain of ₹58,068. On its own that is below the exemption.</p><p>The rate moved from 10% to 12.5% for sales on or after 23 July 2024. The government told the Lok Sabha on 20 July 2026 that no proposal to scrap the tax for retail investors was under consideration. <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a> covers funds of all kinds.</p><h3>Deductions that can be taken back</h3><p>Schedule XV has tables that reverse a deduction when a condition is broken. A life insurance policy that ends within two years, or money taken from an SCSS account or five-year post office deposit within five years, brings the amount back into income. FinLit's reading is that these tables have no line for ELSS. An ELSS holder cannot redeem early in the first place, short of the death rule. A deduction claimed under the 1961 Act on conditions keeps those conditions: if one is broken now, section 536(2)(h) taxes the sum in the year of the breach.</p><h3>The scheme and SEBI's rules</h3><p>The 2005 scheme fixes the lock-in, the ₹500 multiple, the 80% floor and the one-year rule on death. SEBI's Master Circular of 20 March 2026, in force from 1 April 2026, adds the category description and the choice between an active and a passive fund. It leaves ELSS out of the usual limits on how long a new fund offer may stay open, and out of the rule that a new scheme opens for repurchase within five working days of allotment. The second exemption fits the lock-in, since no unit can be repurchased for three years.</p><p>Two SEBI letters to AMFI set further terms. The letter of 10 January 2023 says a house that wants a passive ELSS first stops all new money into its active one. The letter of 26 September 2023 required one naming style. Both are told as cases below.</p><p>The Master Circular also describes a voluntary lock or debit freeze that investors can place on a folio, in force since 30 April 2026. It is a safety feature chosen by the investor and has nothing to do with the ELSS lock-in. New nomination norms have applied to folios since 1 September 2026, and matter for who can claim units after a death; <a href=\"/learn/knowledge/mutual-funds/kyc-nomination-and-account-operations\">KYC, Nomination and Account Operations</a> covers them.</p><h3>Rules of the other routes</h3><p>The table lists the rules behind the comparison. PPF, NSC, SCSS and Sukanya Samriddhi each have a government scheme that sets the term and the grounds for early closure. NPS exits follow the pension regulator's regulations, whose exit terms for non-government subscribers changed on 16 December 2025: at least 20% now buys an annuity, a contract that pays a pension, at a normal exit, and at least 80% at an early one. A balance of up to ₹8 lakh can be taken whole at a normal exit, and one of up to ₹5 lakh at an early exit. Banks and post offices deduct tax at source once a depositor's interest passes ₹50,000 a year, or ₹1,00,000 for a senior citizen.</p><h3>What is announced and not yet in force</h3><p>FinLit found no announced change to the ELSS deduction or lock-in. SEBI's board release of 22 December 2026 has no decision on ELSS, on scheme categories or on any lock-in for mutual fund investors, in FinLit's reading of the full text. The table below lists changes to things around ELSS.</p><p>Two concern EPF. The board decided on 19 November 2026 to lower the balance that has to stay in an account from 25% to 10%, to cut the wait for final withdrawal after leaving work from 12 months to 2, and to offer a systematic withdrawal plan. That would make EPF easier to reach, and it needs a government notification. The 8.25% interest for 2025-26 is a recommendation in the same position: FinLit found no notification.</p><p>The third is a SEBI proposal of 20 May 2026 to let certain employers pay for employees' mutual fund investments through payroll. The paper does not name ELSS. Comments closed on 10 June 2026 and FinLit found no final circular. The last two are foreign and are described in the next section.</p><p>One request has gone nowhere so far as FinLit can see. In its proposals for the Budget of FY2025-26, AMFI asked for ELSS to accept any amount from ₹500 upwards, not only multiples. FinLit found no acceptance in the rules it read.</p>"
+   "body_html": "<p>Everything in this section is as of 24 December 2026. The Union Budget for 2027-28 has not been presented, so nothing here should be read as next year's rule.</p><h3>The deduction and its limit</h3><p>Section 123 allows the deduction for sums paid in the tax year, up to ₹1,50,000 in all, to individuals and HUFs. The Finance Act, 2026 made small changes to other sections of the new Act. FinLit read its text and found none to section 123 or Schedule XV, so the limit is unchanged.</p><p>In the new regime, section 202(2) allows no deduction from Chapter VIII, the part of the Act that holds section 123, except those under sections 124(1), 124(2), 125(2) and 146. Section 123 is not among them. Of the routes compared in this document, one still brings a deduction in the new regime: an employer's contribution to NPS, up to 14% of salary, which is the employer's payment and not the investor's own. The separate ₹50,000 for a person's own NPS payment is an old-regime deduction.</p><h3>Choosing the regime</h3><p>The new regime applies unless a person opts out. Someone with no business income makes the choice each year, with the return, by its due date. Someone with business income who opts out stays out for later years, and can withdraw that choice only once. After that the old regime is closed to them for as long as they have business income. The slabs of the new regime are on FinLit's <a href=\"/learn/economy/income-tax-and-capital-gains\">income tax and capital gains page</a>, and the level of deductions at which the two give equal tax is on FinLit's <a href=\"/learn/economy/old-vs-new-tax-regime\">old and new regime page</a>.</p><h3>Tax on the way out</h3><p>ELSS units come out of the lock-in after three years, so in FinLit's reading a gain on them is always long-term. An equity-oriented fund is one with at least 65% of its money in shares of listed domestic companies on a yearly average, and FinLit's <a href=\"/learn/economy/income-tax-and-capital-gains\">income tax and capital gains page</a> sets out how gains on such funds are taxed. Three points matter here.</p><ul><li>The annual exemption of ₹1.25 lakh is one limit for all long-term equity gains of the person in the year, not one for each fund.</li><li>The gain cannot be reduced by a section 123 deduction, and the rebate does not cancel the tax on it.</li><li>The tax is the same in both regimes and the same for an equity fund that has no lock-in.</li></ul><p>An example with an assumed gain: units sold in one tax year bring a long-term gain of ₹2,00,000, and there is no other such gain. The amount above ₹1,25,000 is ₹75,000. Tax at 12.5% is ₹9,375. Cess at 4% adds ₹375, which makes ₹9,750 with no surcharge. That is 4.9% of the gain. In the SIP example, the nine open instalments cost ₹1,12,500 and were worth ₹1,70,568, a gain of ₹58,068. On its own that is below the exemption.</p><p>The rate moved from 10% to 12.5% for sales on or after 23 July 2024. The government told the Lok Sabha on 20 July 2026 that no proposal to scrap the tax for retail investors was under consideration. <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a> covers funds of all kinds.</p><h3>Deductions that can be taken back</h3><p>Schedule XV has tables that reverse a deduction when a condition is broken. A life insurance policy that ends within two years, or money taken from an SCSS account or five-year post office deposit within five years, brings the amount back into income. FinLit's reading is that these tables have no line for ELSS. An ELSS holder cannot redeem early in the first place, short of the death rule. A deduction claimed under the 1961 Act on conditions keeps those conditions: if one is broken now, section 536(2)(h) taxes the sum in the year of the breach.</p><h3>The scheme and SEBI's rules</h3><p>The 2005 scheme fixes the lock-in, the ₹500 multiple, the 80% floor and the one-year rule on death. SEBI's Master Circular of 20 March 2026, in force from 1 April 2026, adds the category description and the choice between an active and a passive fund. It leaves ELSS out of the usual limits on how long a new fund offer may stay open, and out of the rule that a new scheme opens for repurchase within five working days of allotment. The choice between an active and a passive fund dates from 1 July 2022. The repurchase exemption fits the lock-in, since no unit can be repurchased for three years.</p><p>Two SEBI letters to AMFI set further terms. The letter of 10 January 2023 says a house that wants a passive ELSS first stops all new money into its active one. The letter of 26 September 2023 required one naming style. Both are told as cases below.</p><p>The Master Circular also describes a voluntary lock or debit freeze that investors can place on a folio, in force since 30 April 2026. It is a safety feature chosen by the investor and has nothing to do with the ELSS lock-in. New nomination norms have applied to folios since 1 September 2026, and matter for who can claim units after a death; <a href=\"/learn/knowledge/mutual-funds/kyc-nomination-and-account-operations\">KYC, Nomination and Account Operations</a> covers them.</p><h3>Rules of the other routes</h3><p>The table lists the rules behind the comparison. PPF, NSC, SCSS and Sukanya Samriddhi each have a government scheme that sets the term and the grounds for early closure. NPS exits follow the pension regulator's regulations, whose exit terms for non-government subscribers changed on 16 December 2025: at least 20% now buys an annuity, a contract that pays a pension, at a normal exit, and at least 80% at an early one. A balance of up to ₹8 lakh can be taken whole at a normal exit, and one of up to ₹5 lakh at an early exit. Banks and post offices deduct tax at source once a depositor's interest passes ₹50,000 a year, or ₹1,00,000 for a senior citizen.</p><h3>What is announced and not yet in force</h3><p>Nothing on ELSS itself turned up in what FinLit read: SEBI's board release of 22 December 2026, in full, and the titles on the first page of three SEBI lists, which cover circulars from 27 October to 23 December 2026, consultation papers from 11 August to 24 December 2026 and press releases from 5 October to 22 December 2026. Earlier months of those lists were not read. The table below lists changes to things around ELSS.</p><p>The first concerns EPF. The board decided on 19 November 2026 to lower the balance that has to stay in an account from 25% to 10%, and to cut the wait for final withdrawal after leaving work from 12 months to 2. It also approved a systematic withdrawal plan for retiring members, which may be extended to family members. The Gazette text FinLit read, of 29 June 2026 with its corrections of 4 August 2026, still has the 25% and the 12 months. FinLit has not checked every later Gazette.</p><p>The second is a SEBI proposal of 20 May 2026 to let certain employers pay for employees' mutual fund investments through payroll. The paper does not name ELSS. Comments closed on 10 June 2026. No final circular is among the titles dated 27 October to 23 December 2026 on SEBI's circulars page; the months before that were not read. The last two are foreign and are described in the next section.</p><p>Two requests from the industry are not law. In its paper for the Budget of 2026-27, AMFI asked for ELSS to accept any amount from ₹500 upwards, not only multiples, and for a separate deduction for ELSS in the new regime, up to a notified cap. The paper says ELSS lacks a distinct tax incentive there. The Finance Act, 2026 has neither, in FinLit's reading: section 202(2) still leaves ELSS out. The ₹500 multiple is in the 2005 scheme, as printed in Mirae Asset's document of 30 November 2026. AMFI's paper for the 2027-28 Budget is not covered here.</p>"
   },
   {
    "key": "global",
@@ -61,42 +61,42 @@
    "title": "Real-world case studies",
    "access": "paid",
    "lead": "Five dated episodes, from a ₹3 lakh penalty upheld in 2001 to 15 straight months of outflow ending November 2026, show disclosure, fund closure, naming, market falls and money leaving, as they played out in ELSS.",
-   "body_html": "<h3>Canpep 93: a tax-saving scheme opens up with a thin form, 1999 to 2001</h3><p><b>What happened.</b> Canbank Mutual Fund launched a close-ended tax-saving scheme, Canpep 93, in 1993 and converted it into an open-ended one by 15 May 1999. New investors needed an updated offer document and a short form carrying the key information. SEBI had written on 1 April 1999 that both were to contain everything prescribed. It later found that the short form in circulation differed from the copy filed with it.</p><p><b>Why it was penalised.</b> The form left out information that was in SEBI's copy: associate transactions, investors' rights and grievances, penalties, pending litigation and criminal cases. SEBI's adjudicating officer imposed ₹3 lakh on the asset manager on 10 November 2000. The company told the tribunal that the omission happened in a reprint and that only 51 applications, for 0.3% of the units outstanding, had come in on it.</p><p><b>What changed after.</b> The company replaced the form and offered an exit to those who had used it. The Securities Appellate Tribunal was not persuaded that this showed goodwill: it said the company had no other option once SEBI had taken up the matter. On 30 March 2001 it upheld the penalty and dismissed the appeal. FinLit has not checked for a further appeal, and no rule change is claimed. Today's equivalents of that form are covered in <a href=\"/learn/knowledge/mutual-funds/scheme-documents-sid-kim-sai\">Scheme Documents: SID, KIM and SAI</a>.</p><h3>Navi: the active fund takes no new money and an index fund appears, 2023 to 2025</h3><p><b>What happened.</b> The Navi ELSS Tax Saver Nifty 50 Index Fund has its first NAV in AMFI's file on 21 March 2023. The older active Navi ELSS Tax Saver Fund states on the cover of its scheme document that it accepts no inflows, SIPs and transfer plans included. The notice is in a version in SEBI's December 2024 folder and again in the document of 28 November 2025.</p><p><b>The rule behind it.</b> SEBI's letter to AMFI of 10 January 2023 lets a house with an active open-ended ELSS launch a passive one only after stopping all new money into the first. Each holder has to be told in writing, with reasons, and an advertisement placed. FinLit could not open Navi's own notice to holders or find the date on which new money stopped, so the link between the two funds rests on SEBI's rule and not on a reason stated by Navi.</p><p><b>What changed after.</b> Holders of the active fund can still redeem once their lock-in is over. SEBI's letter adds a later step: three years after the inflows stop, the fund house makes disclosures for merging the two schemes, subject to SEBI's approval, with an exit option. FinLit has found no filing for that step. For a holder the point is general. A fund can close to new money while old units are still locked, and the lock-in goes on.</p><h3>One name for every ELSS, September 2023</h3><p><b>What happened.</b> On 26 September 2023 SEBI wrote to AMFI that only 4 schemes used the category's name while 37 deviated from it. All were to be renamed “ELSS Tax saver” within three months, with no separate SEBI approval needed.</p><p><b>Why.</b> The letter gives the reasons: easier identification by retail investors, and one naming style across fund houses. The category had been defined in October 2017, so mixed names had lasted almost six years.</p><p><b>What changed after.</b> In the ELSS category of AMFI's expense table for December 2026 the 37 active schemes all carry both ELSS and Tax Saver in their names. The only other entry is LIC MF ULIS, the insurance-linked scheme. The new name says what the category is for. It does not say that the tax benefit is missing in the new regime.</p><h3>The buyers of March 2017 come out in March 2020</h3><p><b>What happened.</b> Units allotted on 23 March 2017 completed three years on 23 March 2020. That was the lowest day of a sharp market fall for the five funds in the risk table that FinLit measured through it. Eight funds in FinLit's set have prices on both dates. Seven were below the purchase price on the first day the holder was free to leave.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Scheme (alphabetical)</th><th>NAV, 23 March 2017 (₹)</th><th>NAV, 23 March 2020 (₹)</th><th>Change over the lock-in</th><th>Change to 23 March 2023</th></tr></thead><tbody><tr><td>Aditya Birla Sun Life</td><td>24.99</td><td>21.86</td><td>−12.5%</td><td>+51.9%</td></tr><tr><td>Axis</td><td>34.1596</td><td>34.7754</td><td>+1.8%</td><td>+76.1%</td></tr><tr><td>DSP</td><td>40.037</td><td>33.282</td><td>−16.9%</td><td>+98.3%</td></tr><tr><td>HDFC</td><td>456.361</td><td>315.744</td><td>−30.8%</td><td>+72.2%</td></tr><tr><td>Mirae Asset</td><td>13.217</td><td>12.154</td><td>−8.0%</td><td>+125.8%</td></tr><tr><td>Motilal Oswal</td><td>14.587</td><td>12.1772</td><td>−16.5%</td><td>+80.8%</td></tr><tr><td>Quant</td><td>77.9905</td><td>62.1788</td><td>−20.3%</td><td>+185.2%</td></tr><tr><td>SBI</td><td>124.4734</td><td>94.4333</td><td>−24.1%</td><td>+86.0%</td></tr></tbody></table></div><p><b>Why.</b> FinLit has not read an official source on the cause of the fall for this document, so none is given. What the case shows is mechanical. A lock-in fixes the earliest date, and markets decide what the price is on it. Axis, up 1.8%, is the exception in the set.</p><p><b>What changed after.</b> By 23 March 2023, three years later, all eight were above the 2017 price, by 51.9% to 185.2%. This is one window that happened to end near a low, chosen because it does. Buyers of other months met other prices, and nothing in it says that a later fall would be followed by a similar rise. The end of a lock-in is a right to redeem, not a duty.</p><h3>Fifteen months of money leaving, September 2025 to November 2026</h3><p><b>What happened.</b> Open-ended ELSS had a net outflow in each month from September 2025 to November 2026. April to July 2025 were negative as well; August 2025 was positive by ₹59.15 crore. FinLit added the ELSS row of AMFI's monthly reports for each financial year.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Financial year</th><th>Sales (₹ crore)</th><th>Net flow (₹ crore)</th><th>January to March sales (₹ crore)</th><th>Share of the year</th></tr></thead><tbody><tr><td>2019-20</td><td>17,429.37</td><td>8,187.06</td><td>5,850.80</td><td>33.6%</td></tr><tr><td>2020-21</td><td>16,072.59</td><td>−148.49</td><td>6,597.50</td><td>41.0%</td></tr><tr><td>2021-22</td><td>21,134.93</td><td>1,451.62</td><td>8,544.18</td><td>40.4%</td></tr><tr><td>2022-23</td><td>23,863.88</td><td>7,743.92</td><td>9,231.57</td><td>38.7%</td></tr><tr><td>2023-24</td><td>23,705.55</td><td>1,040.30</td><td>8,981.26</td><td>37.9%</td></tr><tr><td>2024-25</td><td>24,567.63</td><td>1,306.08</td><td>6,493.20</td><td>26.4%</td></tr><tr><td>2025-26</td><td>17,897.89</td><td>−5,857.78</td><td>4,373.36</td><td>24.4%</td></tr><tr><td>April to November 2026</td><td>8,932.44</td><td>−6,413.24</td><td>not yet due</td><td></td></tr></tbody></table></div><p>The season has faded too. January to March, the last quarter in which an old-regime filer can still pay in for the year, brought 41.0% of the year's sales in FY2020-21 and 24.4% in FY2025-26. March sales alone went from ₹4,208.01 crore in 2023 to ₹1,599.27 crore in 2026, a fall of 62.0%.</p><p><b>Why.</b> No official source FinLit read gives a reason. The order of events is on record. The new regime became the default from FY2023-24, 72% of returns for assessment year 2024-25 filed by 31 July 2024 were in it, and the yearly net flow was still positive in FY2023-24 and FY2024-25 before it turned negative, as it had also been, slightly, in FY2020-21. The outflow followed the change; no source says that it was caused by it, and this document does not say so either. ELSS, open and close-ended together, had net outflows in 2011-12, 2012-13 and 2013-14 as well, long before the new regime.</p><p><b>What changed after.</b> Assets did not shrink with the flows. They were ₹2,53,587.29 crore in November 2026, close to the highest month-end figure in the series, ₹2,57,824.29 crore in September 2024. Since more money left than came in, the level reflects market value and not new investment, in FinLit's reading. Folios fell from a high of 1,70,11,131 in March 2025 by 6.0% to November 2026.</p>"
+   "body_html": "<h3>Canpep 93: a tax-saving scheme opens up with a thin form, 1999 to 2001</h3><p><b>What happened.</b> Canbank Mutual Fund launched a close-ended tax-saving scheme, Canpep 93, in 1993 and converted it into an open-ended one by 15 May 1999. New investors needed an updated offer document and a short form carrying the key information. SEBI had written on 1 April 1999 that both were to contain everything prescribed. It later found that the short form in circulation differed from the copy filed with it.</p><p><b>Why it was penalised.</b> The form left out information that was in SEBI's copy: associate transactions, investors' rights and grievances, penalties, pending litigation and criminal cases. SEBI's adjudicating officer imposed ₹3 lakh on the asset manager on 10 November 2000. The company told the tribunal that the omission happened in a reprint and that only 51 applications, for 0.3% of the units outstanding, had come in on it.</p><p><b>What changed after.</b> The company replaced the form and offered an exit to those who had used it. The Securities Appellate Tribunal was not persuaded that this showed goodwill: it said the company had no other option once SEBI had taken up the matter. On 30 March 2001 it upheld the penalty and dismissed the appeal. On 26 December 2026 FinLit looked for a later order with a web search limited to the sites of SEBI, the tribunal and the Supreme Court, and found none. The courts' own case lists were not searched. No rule change is claimed. Today's equivalents of that form are covered in <a href=\"/learn/knowledge/mutual-funds/scheme-documents-sid-kim-sai\">Scheme Documents: SID, KIM and SAI</a>.</p><h3>HSBC and Navi: two ELSS funds stop taking money and end, 2022 to 2026</h3><p><b>What happened at HSBC.</b> HSBC's fund house took over L&amp;T's in November 2022. New money into its own ELSS, HSBC Tax saver Equity Fund, launched in 2007, was stopped from 25 November 2022. A letter of 17 December 2025 told holders that it would merge into HSBC Flexi Cap Fund on 23 January 2026, with an exit period of 30 days from 24 December 2025 to 22 January 2026.</p><p><b>Why.</b> The letter gives the reason: only one open-ended ELSS is permitted to a fund house. It also explains the wait. Money had stopped on 25 November 2022, so by 25 November 2025 every investor had completed three years. The lock-in decided when the merger could be proposed.</p><p><b>What happened at Navi.</b> The Navi ELSS Tax Saver Nifty 50 Index Fund has its first NAV in AMFI's file on 21 March 2023. The older active Navi ELSS Tax Saver Fund said on the cover of its scheme document that it accepted no inflows, SIPs and transfer plans included. The notice is in a version in SEBI's December 2024 folder and again in the document of 28 November 2025. AMFI's file shows the last price of the active fund on 10 April 2026.</p><p><b>The rule around it.</b> SEBI's letter to AMFI of 10 January 2023 lets a house with an active ELSS launch a passive one only after stopping all new money into the first, with a written notice to each holder. Three years after the stop, the house makes disclosures for merging the two, subject to SEBI's approval and with an exit option. FinLit has not read a notice from Navi, whose own site did not open, so it does not say how the active fund ended or what its holders received.</p><p><b>What changed after.</b> Neither fund is priced in AMFI's file of 24 December 2026. AMFI's count of open-ended ELSS schemes went from 42 at the end of December 2025 to 41 a month later, and from 41 at the end of March 2026 to 40 at the end of April. HSBC's merger was into a flexi cap fund, outside the ELSS category. SEBI's letter of January 2023 is about merging two ELSS funds of one house.</p><h3>One name for every ELSS, September 2023</h3><p><b>What happened.</b> On 26 September 2023 SEBI wrote to AMFI that only 4 schemes used the category's name while 37 deviated from it. All were to be renamed “ELSS Tax saver” within three months, with no separate SEBI approval needed.</p><p><b>Why.</b> The letter gives the reasons: easier identification by retail investors, and one naming style across fund houses. The category had been defined in October 2017, so mixed names had lasted almost six years.</p><p><b>What changed after.</b> In the ELSS category of AMFI's expense table for December 2026 the 37 active schemes all carry both ELSS and Tax Saver in their names. The only other entry is LIC MF ULIS, the insurance-linked scheme. Not every change came within the three months: Tata's document says Tata ELSS Fund became Tata ELSS - Tax Saver Fund with effect from 26 August 2026. The new name says what the category is for. It does not say that the tax benefit is missing in the new regime.</p><h3>The buyers of March 2017 come out in March 2020</h3><p><b>What happened.</b> Units allotted on 23 March 2017 completed three years on 23 March 2020. That was the lowest day of a sharp market fall for the five funds in the risk table that FinLit measured through it. Eight funds in FinLit's set have prices on both dates. Seven were below the purchase price on the first day the holder was free to leave.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Scheme (alphabetical)</th><th>NAV, 23 March 2017 (₹)</th><th>NAV, 23 March 2020 (₹)</th><th>Change over the lock-in</th><th>Change to 23 March 2023</th></tr></thead><tbody><tr><td>Aditya Birla Sun Life</td><td>24.99</td><td>21.86</td><td>−12.5%</td><td>+51.9%</td></tr><tr><td>Axis</td><td>34.1596</td><td>34.7754</td><td>+1.8%</td><td>+76.1%</td></tr><tr><td>DSP</td><td>40.037</td><td>33.282</td><td>−16.9%</td><td>+98.3%</td></tr><tr><td>HDFC</td><td>456.361</td><td>315.744</td><td>−30.8%</td><td>+72.2%</td></tr><tr><td>Mirae Asset</td><td>13.217</td><td>12.154</td><td>−8.0%</td><td>+125.8%</td></tr><tr><td>Motilal Oswal</td><td>14.587</td><td>12.1772</td><td>−16.5%</td><td>+80.8%</td></tr><tr><td>Quant</td><td>77.9905</td><td>62.1788</td><td>−20.3%</td><td>+185.2%</td></tr><tr><td>SBI</td><td>124.4734</td><td>94.4333</td><td>−24.1%</td><td>+86.0%</td></tr></tbody></table></div><p><b>Why.</b> FinLit has not read an official source on the cause of the fall for this document, so none is given. What the case shows is mechanical. A lock-in fixes the earliest date, and markets decide what the price is on it. Axis, up 1.8%, is the exception in the set.</p><p><b>What changed after.</b> By 23 March 2023, three years later, all eight were above the 2017 price, by 51.9% to 185.2%. This is one window that happened to end near a low, chosen because it does. Buyers of other months met other prices, and nothing in it says that a later fall would be followed by a similar rise. The end of a lock-in is a right to redeem, not a duty.</p><h3>Fifteen months of money leaving, September 2025 to November 2026</h3><p><b>What happened.</b> Open-ended ELSS had a net outflow in each month from September 2025 to November 2026. April to July 2025 were negative as well; August 2025 was positive by ₹59.15 crore. FinLit added the ELSS row of AMFI's monthly reports for each financial year.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Financial year</th><th>Sales (₹ crore)</th><th>Net flow (₹ crore)</th><th>January to March sales (₹ crore)</th><th>Share of the year</th></tr></thead><tbody><tr><td>2019-20</td><td>17,429.37</td><td>8,187.06</td><td>5,850.80</td><td>33.6%</td></tr><tr><td>2020-21</td><td>16,072.59</td><td>−148.49</td><td>6,597.50</td><td>41.0%</td></tr><tr><td>2021-22</td><td>21,134.93</td><td>1,451.62</td><td>8,544.18</td><td>40.4%</td></tr><tr><td>2022-23</td><td>23,863.88</td><td>7,743.92</td><td>9,231.57</td><td>38.7%</td></tr><tr><td>2023-24</td><td>23,705.55</td><td>1,040.30</td><td>8,981.26</td><td>37.9%</td></tr><tr><td>2024-25</td><td>24,567.63</td><td>1,306.08</td><td>6,493.20</td><td>26.4%</td></tr><tr><td>2025-26</td><td>17,897.89</td><td>−5,857.78</td><td>4,373.36</td><td>24.4%</td></tr><tr><td>April to November 2026</td><td>8,932.44</td><td>−6,413.24</td><td>not yet due</td><td></td></tr></tbody></table></div><p>The season has faded too. January to March, the last quarter in which an old-regime filer can still pay in for the year, brought 41.0% of the year's sales in FY2020-21 and 24.4% in FY2025-26. March sales alone went from ₹4,208.01 crore in 2023 to ₹1,599.27 crore in 2026, a fall of 62.0%.</p><p><b>Why.</b> FinLit read AMFI's monthly reports from April 2019 to November 2026 and its Factbook 2026, and neither gives a reason. The order of events is on record. The new regime became the default from FY2023-24, 72% of returns for assessment year 2024-25 filed by 31 July 2024 were in it, and the yearly net flow was still positive in FY2023-24 and FY2024-25 before it turned negative, as it had also been, slightly, in FY2020-21. The outflow followed the change; no source says that it was caused by it, and this document does not say so either. ELSS, open and close-ended together, had net outflows in 2011-12, 2012-13 and 2013-14 as well, long before the new regime.</p><p><b>What changed after.</b> Assets did not shrink with the flows. They were ₹2,53,587.29 crore in November 2026, close to the highest month-end figure in the series, ₹2,57,824.29 crore in September 2024. Since more money left than came in, the level reflects market value and not new investment, in FinLit's reading. Folios fell from a high of 1,70,11,131 in March 2025 by 6.0% to November 2026.</p>"
   },
   {
    "key": "impact",
    "title": "Impact on investors and markets",
    "access": "paid",
    "lead": "ELSS brings a deduction worth up to ₹46,800 to an old-regime filer with room under the limit, and none to filers in the new regime, which held 72% of the assessment year 2024-25 returns filed by 31 July 2024.",
-   "body_html": "<p>The tax case for ELSS is not one case. It depends on the regime, on what else already fills the limit, and on income. The groups below describe the rules as they stand on 24 December 2026. None of this says which regime or product suits a reader.</p><h3>New-regime filers</h3><p>There is no deduction for the investment. What remains is an equity fund with at least 80% in shares and similar securities, a bar on withdrawal for three years from each allotment, and the same tax on gains as any equity-oriented fund. An equity-oriented fund outside the ELSS category, held for the same three years, is taxed in the same way, and the lock-in of the 2005 scheme does not apply to it. For this filer the lock-in has no deduction set against it. FinLit found no AMFI data on how long ELSS investors stay, so it cannot say how the lock-in changes behaviour. PPF interest, by contrast, stays exempt for a new-regime filer, in FinLit's reading of section 202(2), although the PPF deposit earns no deduction either.</p><h3>Old-regime filers with room under the limit</h3><p>For this group the deduction works as section 123 sets it out. Each ₹500 invested up to the shared ₹1.5 lakh lowers taxable income. The saving is the same rupee figure as from PPF, NSC or any other item in Schedule XV. The choice among them turns on access, on the kind of return and on tax at the end, which the comparison tables set side by side. SEBI's investor page calls three years the shortest lock-in among the options under the old section 80C.</p><h3>Old-regime filers whose limit is already full</h3><p>An employee's own provident fund contribution, tuition fees, life insurance premium and home loan principal draw on the same limit. Once those reach ₹1.5 lakh, a further ELSS investment brings no deduction. It is still locked for three years, because the 2005 scheme applies the lock-in to investment in the plan and makes no exception for money that earned no deduction. That is FinLit's reading of its text.</p><h3>People whose tax is already nil</h3><p>A resident with total income up to ₹5 lakh in the old regime, or up to ₹12 lakh in the new one, has the tax at slab rates removed by the rebate. For someone below those levels a deduction has nothing left to save. The rebate does not reach the tax on long-term equity gains.</p><h3>People who move between regimes</h3><p>A person without business income can be in the old regime one year and the new one the next. The deduction follows the year of payment and the lock-in follows the units. Someone who claimed the deduction for tax year 2026-27 and then moves to the new regime still has locked units until 2029 or 2030, depending on the month of allotment. FinLit found nothing in Schedule XV that takes the earlier deduction back for the move. A SIP that carries on after the move keeps adding locked units without a deduction.</p><h3>People who already have units past three years</h3><p>Units that have completed the lock-in are ordinary redeemable equity fund units. Leaving them invested needs no action and earns no further deduction. Redeeming them can bring tax, if the year's long-term equity gains pass ₹1.25 lakh.</p><h3>For fund houses and the market</h3><p>For fund houses, ELSS is a smaller part of the SIP business than it was. ELSS made up 12.1% of all SIP assets in March 2021 and 6.8% in March 2026, although the rupee figure doubled from ₹51,604 crore to ₹1,03,413 crore. SIP assets were 47.6% of the category's assets in March 2026, so much of the category was bought in instalments, each with its own date. In November 2026, when all open-ended equity schemes together had a net inflow of ₹6,929.26 crore, ELSS had a net outflow of ₹1,283.38 crore. The wider series is on FinLit's <a href=\"/learn/economy/mutual-fund-and-sip-flows\">mutual fund and SIP flows page</a>.</p>"
+   "body_html": "<p>The tax case for ELSS is not one case. It depends on the regime, on what else already fills the limit, and on income. The groups below describe the rules as they stand on 24 December 2026. None of this says which regime or product suits a reader.</p><h3>New-regime filers</h3><p>There is no deduction for the investment. What remains is an equity fund with at least 80% in shares and similar securities, a bar on withdrawal for three years from each allotment, and the same tax on gains as any equity-oriented fund. An equity-oriented fund outside the ELSS category, held for the same three years, is taxed in the same way, and the lock-in of the 2005 scheme does not apply to it. For this filer the lock-in has no deduction set against it. AMFI's monthly reports and Factbook 2026, which FinLit read, do not say how long ELSS investors stay, so how the lock-in changes behaviour is not covered here. PPF interest, by contrast, stays exempt for a new-regime filer, in FinLit's reading of section 202(2), although the PPF deposit earns no deduction either.</p><h3>Old-regime filers with room under the limit</h3><p>For this group the deduction works as section 123 sets it out. Each ₹500 invested up to the shared ₹1.5 lakh lowers taxable income. The saving is the same rupee figure as from PPF, NSC or any other item in Schedule XV. The choice among them turns on access, on the kind of return and on tax at the end, which the comparison tables set side by side. SEBI's investor page calls three years the shortest lock-in among the options under the old section 80C.</p><h3>Old-regime filers whose limit is already full</h3><p>An employee's own provident fund contribution, tuition fees, life insurance premium and home loan principal draw on the same limit. Once those reach ₹1.5 lakh, a further ELSS investment brings no deduction. It is still locked for three years, because the 2005 scheme applies the lock-in to investment in the plan and makes no exception for money that earned no deduction. That is FinLit's reading of its text.</p><h3>People whose tax is already nil</h3><p>A resident with total income up to ₹5 lakh in the old regime, or up to ₹12 lakh in the new one, has the tax at slab rates removed by the rebate. For someone below those levels a deduction has nothing left to save. The rebate does not reach the tax on long-term equity gains.</p><h3>People who move between regimes</h3><p>A person without business income can be in the old regime one year and the new one the next. The deduction follows the year of payment and the lock-in follows the units. Someone who claimed the deduction for tax year 2026-27 and then moves to the new regime still has locked units until 2029 or 2030, depending on the month of allotment. FinLit read Schedule XV and found nothing in it that takes the earlier deduction back for the move. A SIP that carries on after the move keeps adding locked units without a deduction.</p><h3>People who already have units past three years</h3><p>Units that have completed the lock-in are ordinary redeemable equity fund units. Leaving them invested needs no action and earns no further deduction. Redeeming them can bring tax, if the year's long-term equity gains pass ₹1.25 lakh.</p><h3>For fund houses and the market</h3><p>For fund houses, ELSS is a smaller part of the SIP business than it was. ELSS made up 12.1% of all SIP assets in March 2021 and 6.8% in March 2026, although the rupee figure doubled from ₹51,604 crore to ₹1,03,413 crore. SIP assets were 47.6% of the category's assets in March 2026, so much of the category was bought in instalments, each with its own date. In November 2026, when all open-ended equity schemes together had a net inflow of ₹6,929.26 crore, ELSS had a net outflow of ₹1,283.38 crore. The wider series is on FinLit's <a href=\"/learn/economy/mutual-fund-and-sip-flows\">mutual fund and SIP flows page</a>.</p>"
   },
   {
    "key": "risks",
    "title": "Risks and limitations",
    "access": "paid",
    "lead": "A lock-in limits access and not loss: four ELSS funds fell between 59.9% and 67.9% in 2008-09, and one of them took until March 2017 to regain its old high.",
-   "body_html": "<h3>Market risk is the full risk of shares</h3><p>At least 80% of an ELSS is in shares and share-linked securities, and nothing in the scheme protects the amount invested. FinLit measured falls from an all-time-high NAV to the lowest NAV before that high was regained, on daily regular growth prices, by the same rule for every fund. AMFI's file starts in April 2006 at the earliest, so older falls are not shown.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Scheme</th><th>High to low</th><th>NAV (₹)</th><th>Fall</th><th>High regained</th></tr></thead><tbody><tr><td>Quant</td><td>January 2008 to March 2009</td><td>77.4665 to 24.8601</td><td>−67.9%</td><td>1 March 2017</td></tr><tr><td>DSP</td><td>January 2008 to March 2009</td><td>19.747 to 6.893</td><td>−65.1%</td><td>9 December 2013</td></tr><tr><td>HDFC</td><td>January 2008 to March 2009</td><td>208.583 to 83.659</td><td>−59.9%</td><td>5 April 2010</td></tr><tr><td>SBI</td><td>January 2008 to March 2009</td><td>70.63 to 27.19</td><td>−61.5%</td><td>9 December 2013</td></tr><tr><td>HDFC</td><td>January 2018 to March 2020</td><td>573.434 to 315.744</td><td>−44.9%</td><td>13 January 2021</td></tr><tr><td>SBI</td><td>January 2018 to March 2020</td><td>155.055 to 94.4333</td><td>−39.1%</td><td>23 November 2020</td></tr><tr><td>Mirae Asset</td><td>January to March 2020</td><td>19.594 to 12.154</td><td>−38.0%</td><td>9 October 2020</td></tr><tr><td>Axis</td><td>February to March 2020</td><td>52.3457 to 34.7754</td><td>−33.6%</td><td>13 November 2020</td></tr><tr><td>Parag Parikh</td><td>February to March 2020</td><td>11.1199 to 7.8198</td><td>−29.7%</td><td>24 July 2020</td></tr><tr><td>Motilal Oswal</td><td>December 2024 to March 2025</td><td>57.043 to 41.1351</td><td>−27.9%</td><td>12 August 2026</td></tr><tr><td>Quant</td><td>September 2024 to March 2025</td><td>416.7769 to 307.5935</td><td>−26.2%</td><td>9 November 2026</td></tr><tr><td>Axis</td><td>September 2024 to February 2025</td><td>101.2611 to 84.312</td><td>−16.7%</td><td>11 November 2026</td></tr><tr><td>SBI</td><td>September 2024 to April 2025</td><td>459.0999 to 385.0537</td><td>−16.1%</td><td>not by 24 December 2026</td></tr><tr><td>Navi Nifty 50 index</td><td>September 2024 to March 2025</td><td>15.4018 to 12.967</td><td>−15.8%</td><td>20 November 2025</td></tr><tr><td>Parag Parikh</td><td>October 2025 to October 2026</td><td>32.6751 to 27.5611</td><td>−15.7%</td><td>not by 24 December 2026</td></tr></tbody></table></div><p>The table shows the falls FinLit looked at around three periods, 2008-09, 2020 and 2024-26, for the funds named. It is not a full list. Two patterns that readers may expect do not hold. A deep fall was not always followed by a long wait: HDFC regained its 2008 high in April 2010, while Quant, whose fall was deeper, took until March 2017. And a mild fall was not always quickly repaired: SBI's 2024 high had not been regained by 24 December 2026, after a fall of 16.1%. <a href=\"/learn/knowledge/mutual-funds/standard-deviation-and-maximum-drawdown\">Standard Deviation and Maximum Drawdown</a> covers the measure itself.</p><h3>The lock-in removes the exits</h3><p>A change of manager, cost or portfolio does not open the lock. An ELSS holder cannot redeem or switch locked units for any of those reasons, and SEBI's letter on passive funds shows the case: even when a fund stops taking money ahead of a planned merger, holders leave subject to the lock-in. The units cannot be pledged for a loan either. Money needed at a known date within three years of the last instalment is not available from those units.</p><h3>The dates can be misread</h3><p>Counting from the first SIP date gives the wrong answer for every later instalment. By FinLit's worked example a twelve-month SIP takes one month short of four years from its first instalment to open in full.FinLit also saw a fund house's web page whose own example of a three-year lock-in adds up to four years. The statement of allotment dates, lot by lot, is what the rule refers to.</p><h3>The tax rule can change after the money is in</h3><p>A person can choose ELSS for a deduction and be in the other regime two years later, or see the law itself change. The gains rate rose from 10% to 12.5% on 23 July 2024 for sales from that date, which included units bought earlier under the lower rate. A new Budget is due for 2027-28 and is not out.</p><h3>Costs vary inside one category</h3><p>In December 2026 regular-plan expense ratios ran from 1.72% to 3.24% across 37 active schemes. A holder still inside the lock-in cannot switch out because of cost. FinLit's <a href=\"/learn/tools/mutual-fund-score\">Mutual Fund Score</a> describes each fund on performance, risk, cost and quality against others of the same category and plan. It describes the past and is not a view on the next year.</p><h3>Limits of this document</h3><ul><li>The regime split is for assessment year 2024-25. FinLit could not open a newer official count.</li><li>The three-year results and falls cover ten named funds that exist today. Closed and merged schemes are missing, and the table cannot show how leaving them out changes the picture.</li><li>FinLit found no AMFI data on how long ELSS investors stay after the lock-in.</li><li>There is no category average for large, mid and small companies, only the four schemes shown.</li><li>The small savings scheme texts were read on the National Savings Institute's site, and the tax entries for NSC, SCSS and the post office deposit rest on finding no exemption in the text read. How NSC's yearly interest is treated under the 2025 Act has not been verified.</li><li>This is a description of rules and records. It ranks no fund and recommends no regime.</li></ul>"
+   "body_html": "<h3>Market risk is the full risk of shares</h3><p>At least 80% of an ELSS is in shares and share-linked securities, and nothing in the scheme protects the amount invested. FinLit measured falls from an all-time-high NAV to the lowest NAV before that high was regained, on daily regular growth prices, by the same rule for every fund. AMFI's file starts in April 2006 at the earliest, so older falls are not shown.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Scheme</th><th>High to low</th><th>NAV (₹)</th><th>Fall</th><th>High regained</th></tr></thead><tbody><tr><td>Quant</td><td>January 2008 to March 2009</td><td>77.4665 to 24.8601</td><td>−67.9%</td><td>1 March 2017</td></tr><tr><td>DSP</td><td>January 2008 to March 2009</td><td>19.747 to 6.893</td><td>−65.1%</td><td>9 December 2013</td></tr><tr><td>HDFC</td><td>January 2008 to March 2009</td><td>208.583 to 83.659</td><td>−59.9%</td><td>5 April 2010</td></tr><tr><td>SBI</td><td>January 2008 to March 2009</td><td>70.63 to 27.19</td><td>−61.5%</td><td>9 December 2013</td></tr><tr><td>HDFC</td><td>January 2018 to March 2020</td><td>573.434 to 315.744</td><td>−44.9%</td><td>13 January 2021</td></tr><tr><td>SBI</td><td>January 2018 to March 2020</td><td>155.055 to 94.4333</td><td>−39.1%</td><td>23 November 2020</td></tr><tr><td>Mirae Asset</td><td>January to March 2020</td><td>19.594 to 12.154</td><td>−38.0%</td><td>9 October 2020</td></tr><tr><td>Axis</td><td>February to March 2020</td><td>52.3457 to 34.7754</td><td>−33.6%</td><td>13 November 2020</td></tr><tr><td>Parag Parikh</td><td>February to March 2020</td><td>11.1199 to 7.8198</td><td>−29.7%</td><td>24 July 2020</td></tr><tr><td>Motilal Oswal</td><td>December 2024 to March 2025</td><td>57.043 to 41.1351</td><td>−27.9%</td><td>12 August 2026</td></tr><tr><td>Quant</td><td>September 2024 to March 2025</td><td>416.7769 to 307.5935</td><td>−26.2%</td><td>9 November 2026</td></tr><tr><td>Axis</td><td>September 2024 to February 2025</td><td>101.2611 to 84.312</td><td>−16.7%</td><td>11 November 2026</td></tr><tr><td>SBI</td><td>September 2024 to April 2025</td><td>459.0999 to 385.0537</td><td>−16.1%</td><td>not by 24 December 2026</td></tr><tr><td>Navi Nifty 50 index</td><td>September 2024 to March 2025</td><td>15.4018 to 12.967</td><td>−15.8%</td><td>20 November 2025</td></tr><tr><td>Parag Parikh</td><td>October 2025 to October 2026</td><td>32.6751 to 27.5611</td><td>−15.7%</td><td>not by 24 December 2026</td></tr></tbody></table></div><p>The table shows the falls FinLit looked at around three periods, 2008-09, 2020 and 2024-26, for the funds named. It is not a full list. Two patterns that readers may expect do not hold. A deep fall was not always followed by a long wait: HDFC regained its 2008 high in April 2010, while Quant, whose fall was deeper, took until March 2017. And a mild fall was not always quickly repaired: SBI's 2024 high had not been regained by 24 December 2026, after a fall of 16.1%. <a href=\"/learn/knowledge/mutual-funds/standard-deviation-and-maximum-drawdown\">Standard Deviation and Maximum Drawdown</a> covers the measure itself.</p><h3>The lock-in removes the exits</h3><p>A change of manager, cost or portfolio does not open the lock. An ELSS holder cannot redeem or switch locked units for any of those reasons, and SEBI's letter on passive funds shows the case: even when a fund stops taking money ahead of a planned merger, holders leave subject to the lock-in. The units cannot be pledged for a loan either. Money needed at a known date within three years of the last instalment is not available from those units.</p><h3>The dates can be misread</h3><p>Counting from the first SIP date gives the wrong answer for every later instalment. By FinLit's worked example a twelve-month SIP takes one month short of four years from its first instalment to open in full. The statement of allotment dates, lot by lot, is what the rule refers to.</p><h3>The tax rule can change after the money is in</h3><p>A person can choose ELSS for a deduction and be in the other regime two years later, or see the law itself change. The gains rate rose from 10% to 12.5% on 23 July 2024 for sales from that date, which included units bought earlier under the lower rate. A new Budget is due for 2027-28 and is not out.</p><h3>Costs vary inside one category</h3><p>In December 2026 regular-plan expense ratios ran from 1.72% to 3.24% across 37 active schemes. A holder still inside the lock-in cannot switch out because of cost. FinLit's <a href=\"/learn/tools/mutual-fund-score\">Mutual Fund Score</a> describes each fund on performance, risk, cost and quality against others of the same category and plan. It describes the past and is not a view on the next year.</p><h3>Limits of this document</h3><ul><li>The regime split is for assessment year 2024-25, on returns filed up to 31 July 2024. It is the latest official count FinLit holds.</li><li>The three-year results and falls cover ten named funds that exist today. Closed and merged schemes are missing, and the table cannot show how leaving them out changes the picture.</li><li>How long ELSS investors stay after the lock-in is not covered: AMFI's monthly reports and Factbook 2026 do not give it.</li><li>There is no category average for large, mid and small companies, only the four schemes shown.</li><li>The small savings scheme texts were read on the National Savings Institute's site, and the tax entries for NSC, SCSS and the post office deposit rest on finding no exemption that names them in Schedule II of the Act. How NSC's yearly interest is treated under the 2025 Act has not been verified.</li><li>This is a description of rules and records. It ranks no fund and recommends no regime.</li></ul>"
   },
   {
    "key": "monitor",
    "title": "What to monitor",
    "access": "paid",
-   "lead": "The Budget for 2027-28 and the January to March 2027 small savings rates were not out on 24 December 2026; after them, AMFI's March 2027 sales figure, against ₹1,599.27 crore in March 2026, is the next reading of the tax-saving season.",
-   "body_html": "<h3>Tax and rates</h3><ul><li><b>The Union Budget for 2027-28.</b> Three lines bear on ELSS: the ₹1.5 lakh limit in section 123, the list of deductions that survive in section 202(2), and the 12.5% rate and ₹1.25 lakh exemption in section 198.</li><li><b>Small savings rates for January to March 2027.</b> The memorandum of 30 September 2026 covered the quarter to 31 December. A new one replaces the rates in this document's first comparison table.</li><li><b>EPF.</b> A notification of the 8.25% rate for 2025-26, and one giving effect to the board's decision of 19 November 2026 on withdrawals.</li><li><b>The regime split.</b> A newer official count of returns by regime would replace the 72% for assessment year 2024-25.</li></ul><h3>ELSS data</h3><ul><li><b>AMFI's monthly report.</b> The ELSS row gives sales, redemptions, net flow, folios and assets. The run of net outflows stood at 15 months in November 2026.</li><li><b>January to March sales.</b> The share of the year's sales in that quarter was 24.4% in FY2025-26. The figure for FY2026-27 will be complete in April's report on March.</li><li><b>Fund notices.</b> A merger filing under step 3 of SEBI's letter of 10 January 2023 would be the next event for a house that has replaced its active ELSS with a passive one.</li></ul><h3>FinLit's live pages for this topic</h3><ul><li>The <a href=\"/learn/tools/mutual-funds-etfs\">mutual funds and ETFs list</a> has a quick screen for ELSS and shows current scheme data.</li><li>The <a href=\"/learn/tools/sip-calculator\">SIP calculator</a> works out a monthly plan with step-ups and an estimate of tax.</li><li>The <a href=\"/learn/tools/mutual-fund-score\">Mutual Fund Score</a> page explains how a fund is read against its own group.</li></ul><p>Any unit's own date is simpler to watch than any of these. It is the allotment date in the account statement, plus three years.</p>"
+   "lead": "The Budget for 2027-28 and the January to March 2027 small savings rates were not in hand on 26 December 2026; after them, AMFI's March 2027 sales figure, against ₹1,599.27 crore in March 2026, is the next reading of the tax-saving season.",
+   "body_html": "<h3>Tax and rates</h3><ul><li><b>The Union Budget for 2027-28.</b> Three lines bear on ELSS: the ₹1.5 lakh limit in section 123, the list of deductions that survive in section 202(2), and the 12.5% rate and ₹1.25 lakh exemption in section 198.</li><li><b>Small savings rates for January to March 2027.</b> The memorandum of 30 September 2026 covered the quarter to 31 December. A new one replaces the rates in this document's first comparison table.</li><li><b>EPF.</b> A Gazette amendment that gives effect to the board's decision of 19 November 2026 on withdrawals.</li><li><b>The regime split.</b> A newer official count of returns by regime would replace the 72% for assessment year 2024-25.</li></ul><h3>ELSS data</h3><ul><li><b>AMFI's monthly report.</b> The ELSS row gives sales, redemptions, net flow, folios and assets. The run of net outflows stood at 15 months in November 2026.</li><li><b>January to March sales.</b> The share of the year's sales in that quarter was 24.4% in FY2025-26. The figure for FY2026-27 will be complete in April's report on March.</li><li><b>Fund notices.</b> When a house stops new money into an ELSS, a merger notice can follow once three years have passed. The notice gives the date, the exit period and the fund the units move into.</li></ul><h3>FinLit's live pages for this topic</h3><ul><li>The <a href=\"/learn/tools/mutual-funds-etfs\">mutual funds and ETFs list</a> has a quick screen for ELSS and shows current scheme data.</li><li>The <a href=\"/learn/tools/sip-calculator\">SIP calculator</a> works out a monthly plan with step-ups and an estimate of tax.</li><li>The <a href=\"/learn/tools/mutual-fund-score\">Mutual Fund Score</a> page explains how a fund is read against its own group.</li></ul><p>Any unit's own date is simpler to watch than any of these. It is the allotment date in the account statement, plus three years.</p>"
   },
   {
    "key": "faq",
    "title": "FAQs and glossary",
    "access": "free",
    "lead": "Every ELSS instalment opens three years after its own allotment, a full ₹1.5 lakh is worth up to ₹46,800 of tax in the old regime and nothing in the new one; eleven common questions are answered here.",
-   "body_html": "<details class=\"kd-dd\"><summary>Is the ELSS lock-in counted from the first SIP date or from each instalment?</summary><div><p>From each instalment. The 2005 scheme counts three years from the date of allotment of units, and every instalment is allotted on its own date. A SIP begun on 5 April 2023 opened its first units on 5 April 2026, by FinLit's count, and the instalment of 5 March 2024 opens on 5 March 2027.</p></div></details><details class=\"kd-dd\"><summary>Does ELSS give any deduction under the new tax regime?</summary><div><p>No. Section 202(2) of the Income-tax Act, 2025 allows only a few Chapter VIII deductions in the new regime, and section 123, which covers ELSS, is not one of them. The investment can still be made. It is locked for three years and its gains are taxed like those of other equity-oriented funds.</p></div></details><details class=\"kd-dd\"><summary>Which section covers ELSS in the Income-tax Act, 2025?</summary><div><p>Section 123, read with paragraph 1(m) of Schedule XV, from 1 April 2026. It takes the place of section 80C of the 1961 Act. The limit is still ₹1,50,000 a year for all the listed payments together, as of 24 December 2026.</p></div></details><details class=\"kd-dd\"><summary>What is the full deduction worth at the 20% and 30% slabs?</summary><div><p>With 4% cess and no surcharge, ₹46,800 at the 30% slab and ₹31,200 at the 20% slab, if the whole ₹1.5 lakh falls in that slab. A resident with total income up to ₹5 lakh already has nil tax through the rebate. A taxpayer coming down from ₹6.5 lakh to ₹5 lakh saves ₹44,200, because the rebate then applies.</p></div></details><details class=\"kd-dd\"><summary>Is ELSS money above ₹1.5 lakh in a year also locked?</summary><div><p>Yes, in FinLit's reading. The scheme applies the three years to investment in the plan and has no exception for amounts that earn no deduction. There is no upper limit on investing in the scheme text FinLit read; the ₹1.5 lakh limit is on the deduction.</p></div></details><details class=\"kd-dd\"><summary>Can locked ELSS units be switched, pledged or used for an SWP?</summary><div><p>No. During the three years they cannot be redeemed, switched out, transferred or pledged. A systematic withdrawal or transfer plan out of the fund works only on units that have completed the period.</p></div></details><details class=\"kd-dd\"><summary>When can a nominee withdraw ELSS units after the holder's death?</summary><div><p>After one year from the date the units were allotted to the holder, or any time after that. The nominee or legal heir does not have to wait for the full three years. The rule is in the 2005 scheme and is repeated in fund documents.</p></div></details><details class=\"kd-dd\"><summary>Can an ELSS be worth less than the amount invested after three years?</summary><div><p>Yes. Of eight funds FinLit checked for units allotted on 23 March 2017, seven were lower on 23 March 2020, by 8.0% to 30.8%. In a longer check of ten funds, the share of three-year periods ending in a loss ran from none to 21.0%. Past results do not say what comes next.</p></div></details><details class=\"kd-dd\"><summary>Is an index-based ELSS locked and taxed differently from an active one?</summary><div><p>No. Both follow the 2005 scheme, so the lock-in and the deduction are the same. The passive fund copies an index of shares from the 250 largest companies. A fund house can have one kind open for new money, not both.</p></div></details><details class=\"kd-dd\"><summary>Has money been leaving ELSS funds?</summary><div><p>Yes. AMFI's data show a net outflow in every month from September 2025 to November 2026. The outflow was ₹5,857.78 crore in FY2025-26 and ₹6,413.24 crore from April to November 2026. No official source FinLit read gives the reason.</p></div></details><details class=\"kd-dd\"><summary>Why does ELSS accept only multiples of ₹500?</summary><div><p>Because the 2005 scheme says so: multiples of ₹500, with a minimum of ₹500. AMFI has said the multiple made it easier to take subscriptions in cash at bank branches, and has asked for it to go. FinLit has found no change.</p></div></details><h3>Glossary</h3><ul><li><b>Allotment date:</b> The day a fund house issues units for a payment; the ELSS lock-in is counted from it.</li><li><b>Cess:</b> The 4% health and education charge added to income tax and surcharge.</li><li><b>Hindu undivided family (HUF):</b> A family unit taxed as one person; it can claim the section 123 deduction.</li><li><b>Lock-in (ELSS):</b> The three years from allotment during which units cannot be redeemed, transferred or pledged.</li><li><b>Net flow:</b> Money that came into a fund less money that went out, over a period.</li><li><b>Passive ELSS:</b> An ELSS that copies an index of shares from the 250 largest companies in place of picking shares.</li><li><b>Schedule XV:</b> The list in the Income-tax Act, 2025 of payments that qualify for the section 123 deduction.</li><li><b>Section 123:</b> The provision allowing up to ₹1,50,000 a year for the payments in Schedule XV; it replaced section 80C.</li><li><b>Tax year:</b> The year from 1 April to 31 March for which income is taxed under the 2025 Act.</li></ul>"
+   "body_html": "<details class=\"kd-dd\"><summary>Is the ELSS lock-in counted from the first SIP date or from each instalment?</summary><div><p>From each instalment. The 2005 scheme counts three years from the date of allotment of units, and every instalment is allotted on its own date. In FinLit's example, a SIP begun on 5 April 2023 opened its first units on 5 April 2026, by FinLit's count, and the instalment of 5 March 2024 opens on 5 March 2027.</p></div></details><details class=\"kd-dd\"><summary>Does ELSS give any deduction under the new tax regime?</summary><div><p>No. Section 202(2) of the Income-tax Act, 2025 allows only a few Chapter VIII deductions in the new regime, and section 123, which covers ELSS, is not one of them. The investment can still be made. It is locked for three years and its gains are taxed like those of other equity-oriented funds.</p></div></details><details class=\"kd-dd\"><summary>Which section covers ELSS in the Income-tax Act, 2025?</summary><div><p>Section 123, read with paragraph 1(m) of Schedule XV, from 1 April 2026. It takes the place of section 80C of the 1961 Act. The limit is still ₹1,50,000 a year for all the listed payments together, as of 24 December 2026.</p></div></details><details class=\"kd-dd\"><summary>What is the full deduction worth at the 20% and 30% slabs?</summary><div><p>With 4% cess and no surcharge, ₹46,800 at the 30% slab and ₹31,200 at the 20% slab, if the whole ₹1.5 lakh falls in that slab. A resident with total income up to ₹5 lakh already has nil tax through the rebate. A taxpayer coming down from ₹6.5 lakh to ₹5 lakh saves ₹44,200, because the rebate then applies.</p></div></details><details class=\"kd-dd\"><summary>Is ELSS money above ₹1.5 lakh in a year also locked?</summary><div><p>Yes, in FinLit's reading. The scheme applies the three years to investment in the plan and has no exception for amounts that earn no deduction. There is no upper limit on investing in the scheme text FinLit read; the ₹1.5 lakh limit is on the deduction.</p></div></details><details class=\"kd-dd\"><summary>Can locked ELSS units be switched, pledged or used for an SWP?</summary><div><p>No. During the three years they cannot be redeemed, switched out, transferred or pledged. A systematic withdrawal or transfer plan out of the fund works only on units that have completed the period.</p></div></details><details class=\"kd-dd\"><summary>When can a nominee withdraw ELSS units after the holder's death?</summary><div><p>After one year from the date the units were allotted to the holder, or any time after that. The nominee or legal heir does not have to wait for the full three years. The rule is in the 2005 scheme and is repeated in fund documents.</p></div></details><details class=\"kd-dd\"><summary>Can an ELSS be worth less than the amount invested after three years?</summary><div><p>Yes. Of eight funds FinLit checked for units allotted on 23 March 2017, seven were lower on 23 March 2020, by 8.0% to 30.8%. In a longer check of ten funds, the share of three-year periods ending in a loss ran from none to 21.0%. Past results do not say what comes next.</p></div></details><details class=\"kd-dd\"><summary>Is an index-based ELSS locked and taxed differently from an active one?</summary><div><p>No. Both follow the 2005 scheme, so the lock-in and the deduction are the same. The passive fund copies an index of shares from the 250 largest companies. A fund house can have one kind open for new money, not both.</p></div></details><details class=\"kd-dd\"><summary>Has money been leaving ELSS funds?</summary><div><p>Yes. AMFI's data show a net outflow in every month from September 2025 to November 2026. The outflow was ₹5,857.78 crore in FY2025-26 and ₹6,413.24 crore from April to November 2026. AMFI's monthly reports to November 2026 and its Factbook 2026 give no reason.</p></div></details><details class=\"kd-dd\"><summary>Why does ELSS accept only multiples of ₹500?</summary><div><p>Because the 2005 scheme says so: multiples of ₹500, with a minimum of ₹500. AMFI's paper for the 2026-27 Budget says the multiple once helped manage cash collections at bank branches, and asks for it to go. The scheme text printed in a fund document of 30 November 2026 still has it.</p></div></details><h3>Glossary</h3><ul><li><b>Allotment date:</b> The day a fund house issues units for a payment; the ELSS lock-in is counted from it.</li><li><b>Cess:</b> The 4% health and education charge added to income tax and surcharge.</li><li><b>Hindu undivided family (HUF):</b> A family unit taxed as one person; it can claim the section 123 deduction.</li><li><b>Lock-in (ELSS):</b> The three years from allotment during which units cannot be redeemed, transferred or pledged.</li><li><b>Net flow:</b> Money that came into a fund less money that went out, over a period.</li><li><b>Passive ELSS:</b> An ELSS that copies an index of shares from the 250 largest companies in place of picking shares.</li><li><b>Schedule XV:</b> The list in the Income-tax Act, 2025 of payments that qualify for the section 123 deduction.</li><li><b>Section 123:</b> The provision allowing up to ₹1,50,000 a year for the payments in Schedule XV; it replaced section 80C.</li><li><b>Tax year:</b> The year from 1 April to 31 March for which income is taxed under the 2025 Act.</li></ul>"
   },
   {
    "key": "sources",
    "title": "Sources and methodology",
    "access": "free",
-   "lead": "Built from primary sources read on 24 December 2026: the Income-tax Act, 2025, the 2005 ELSS notification as reproduced in a filed scheme document, SEBI's circulars and letters, AMFI's data, government rate notices and the official pages of three other countries.",
-   "body_html": "<p>Method. Each fact in this document comes from one of the sources listed below, and each source carries the date it prints and the date FinLit read it. Where a page prints no date, its entry says so. The 2005 ELSS notification was read as reproduced in full in Mirae Asset's scheme document filed on AMFI's site. Fund returns, falls and the SIP example are FinLit's calculations from AMFI's daily NAVs. The yearly flows are FinLit's sums of the ELSS row in 92 monthly AMFI reports, checked against the printed net flow each month. Tax examples use the rates of tax year 2026-27 with 4% cess and no surcharge. One entry, FinLit's own, holds the assumptions used in the examples; they are choices made for illustration and not facts from any page.</p><p>Not covered, and why. No rate for January to March 2027 is given for small savings, because none was out. No return figure is given for NPS, ULIPs or traditional insurance, because FinLit holds no dated one. No reason is given for the outflows or for the market falls, because no official source read states one. AMFI's budget proposals after FY2025-26 could not be opened. The choice between regimes, the taxation of other funds, and the detail of each other route have their own documents, linked where they come up.</p>"
+   "lead": "Built from primary sources read on 24 and 26 December 2026: the Income-tax Act, 2025, the 2005 ELSS notification as reproduced in a filed scheme document, SEBI's circulars and letters, AMFI's data, government rate notices and the official pages of three other countries.",
+   "body_html": "<p>Method. Each fact in this document comes from one of the sources listed below, and each source carries the date it prints and the date FinLit read it. Where a page prints no date, its entry says so. The 2005 ELSS notification was read as reproduced in full in Mirae Asset's scheme document filed on AMFI's site. Fund returns, falls and the SIP example are FinLit's calculations from AMFI's daily NAVs. The yearly flows are FinLit's sums of the ELSS row in 92 monthly AMFI reports, checked against the printed net flow each month. Tax examples use the rates of tax year 2026-27 with 4% cess and no surcharge. One entry, FinLit's own, holds the assumptions used in the examples; they are choices made for illustration and not facts from any page.</p><p>Not covered, and why. No rate for January to March 2027 is given for small savings, because FinLit held none on 26 December 2026. No return figure is given for NPS, ULIPs or traditional insurance, because FinLit holds no dated one. No reason is given for the outflows or for the market falls, because AMFI's monthly reports and Factbook 2026, the official sources read on them, state none. The government's order on EPF interest for 2025-26, a notice from Navi on the end of its active ELSS, and AMFI's paper for the 2027-28 Budget were not read. The choice between regimes, the taxation of other funds, and the detail of each other route have their own documents, linked where they come up.</p>"
   }
  ],
  "sources": [
@@ -143,15 +143,6 @@
    "section": "s.2(16) cess, ss.56 and 122, First Schedule Part I (old-regime slabs)",
    "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf",
    "published": "2026-03-30",
-   "read": "2026-12-24"
-  },
-  {
-   "id": "s6",
-   "publisher": "Ministry of Finance, Union Budget",
-   "document": "Memorandum explaining the provisions in the Finance Bill, 2026",
-   "section": "pp. 5-11, rates of income-tax and surcharge for tax year 2026-27",
-   "url": "https://www.indiabudget.gov.in/doc/memo.pdf",
-   "published": "2026-02-01",
    "read": "2026-12-24"
   },
   {
@@ -239,10 +230,10 @@
    "id": "s17",
    "publisher": "AMFI",
    "document": "Daily NAV file (NAVAll.txt)",
-   "section": "ELSS sections, scheme names and codes, NAVs of 24 December 2026",
+   "section": "ELSS sections, scheme names and codes, NAVs of 24 December 2026; the last NAV date of the Navi ELSS Tax Saver Fund",
    "url": "https://portal.amfiindia.com/spages/NAVAll.txt",
    "published": "2026-12-24",
-   "read": "2026-12-24"
+   "read": "2026-12-26"
   },
   {
    "id": "s18",
@@ -311,7 +302,7 @@
    "id": "s25",
    "publisher": "Tata Mutual Fund (filed with AMFI)",
    "document": "Scheme Information Document, Tata ELSS - Tax Saver Fund",
-   "section": "items VI, load structure; benchmark; portfolio turnover",
+   "section": "items VI, load structure; benchmark; portfolio turnover; item on the lock-in, for the change of name",
    "url": "https://portal.amfiindia.com/spages/470.pdf",
    "published": "2026-11-30",
    "read": "2026-12-24"
@@ -359,15 +350,6 @@
    "section": "whole page. No date printed; dated here by the year it was read",
    "url": "https://investor.sebi.gov.in/elss.html",
    "published": "2026",
-   "read": "2026-12-24"
-  },
-  {
-   "id": "s33",
-   "publisher": "AMFI",
-   "document": "Proposals for Union Budget - FY 2025-26",
-   "section": "proposals 8 and 10",
-   "url": "https://www.amfiindia.com/Themes/Theme1/downloads/AMFIUnionBudgetProposalsforFY2025-26.pdf",
-   "published": "2025",
    "read": "2026-12-24"
   },
   {
@@ -443,15 +425,6 @@
    "read": "2026-12-24"
   },
   {
-   "id": "s42",
-   "publisher": "Press Information Bureau, Ministry of Labour and Employment",
-   "document": "Employees' Provident Funds Scheme, 2026",
-   "section": "release text (PRID 2330727)",
-   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330727&reg=3&lang=1",
-   "published": "2026-10-31",
-   "read": "2026-12-24"
-  },
-  {
    "id": "s43",
    "publisher": "Press Information Bureau, Ministry of Labour and Employment",
    "document": "240th meeting of the Central Board of Trustees, EPF",
@@ -491,10 +464,10 @@
    "id": "s47",
    "publisher": "ICICI Bank",
    "document": "Fixed deposit interest rates",
-   "section": "table for deposits below Rs 3 crore, w.e.f. 24 December 2026; FAQ on tax",
+   "section": "table for deposits below Rs 3 crore, w.e.f. 24 December 2026, column without premature withdrawal; FAQ on tax",
    "url": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates",
    "published": "2026-12-24",
-   "read": "2026-12-24"
+   "read": "2026-12-26"
   },
   {
    "id": "s48",
@@ -612,6 +585,78 @@
    "url": "https://finlitventures.com/learn/knowledge/mutual-funds/elss-funds",
    "published": "2026-12-24",
    "read": "2026-12-24"
+  },
+  {
+   "id": "s61",
+   "publisher": "AMFI",
+   "document": "Suggestions and recommendations for the Union Budget for FY 2026-27",
+   "section": "proposals 4, 5 and 6. No date printed; dated here by the creation date in the file's own properties, September 2025",
+   "url": "https://www.amfiindia.com/uploads/Suggestions_Union_Budget2026_27_cf01baf81e.pdf",
+   "published": "2025-09",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "s62",
+   "publisher": "Department of Posts, Ministry of Communications",
+   "document": "SB Order No. 22/2023, with the Gazette notifications of 7 November 2023 attached",
+   "section": "table (I) and (II), para 4, and the attached G.S.R. 829(E) (Senior Citizens' Savings Scheme) and G.S.R. 830(E) (National Savings Time Deposit Scheme), published in the Gazette on 9 November 2023",
+   "url": "https://utilities.cept.gov.in/dop/pdfbind.ashx?id=9187",
+   "published": "2023-11-14",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "s63",
+   "publisher": "Department of Posts, Ministry of Communications",
+   "document": "SB Order No. 22/2023, corrigendum and clarification",
+   "section": "clarification paras 2 and 3, with the Department of Economic Affairs memorandum of 28 November 2023",
+   "url": "https://utilities.cept.gov.in/dop/pdfbind.ashx?id=9226",
+   "published": "2023-11-29",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "s64",
+   "publisher": "Government of India, Gazette of India",
+   "document": "Employees' Provident Funds Scheme, 2026, G.S.R. 525(E)",
+   "section": "paras 1(2), 42(1), 46 and 49. The corrigenda of 4 August 2026 (G.S.R. 703(E)) were read too",
+   "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf",
+   "published": "2026-06-29",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "s65",
+   "publisher": "SEBI",
+   "document": "Circular on development of passive funds, 23 May 2022",
+   "section": "part XI(B), pp. 12-13, and para 3 (start date)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2022/1653307308174.pdf",
+   "published": "2022-05-23",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "s66",
+   "publisher": "HSBC Mutual Fund",
+   "document": "Letter to unitholders: merger of HSBC Tax saver Equity Fund into HSBC Flexi Cap Fund",
+   "section": "opening paragraphs and points 3, 5, 6 and 7",
+   "url": "https://www.assetmanagement.hsbc.co.in/assets/documents/mutual-funds/en/1b14fcce-eb70-4e9e-8c71-bcd2ca056135/letter-to-unitholder-htsef-and-hfcp.pdf",
+   "published": "2025-12-17",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "s67",
+   "publisher": "SEBI",
+   "document": "Circulars, list of the latest 25",
+   "section": "first page of the list, titles dated 27 October to 23 December 2026; earlier months were not read",
+   "url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=1&ssid=7&smid=0",
+   "published": "2026-12-23",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "s68",
+   "publisher": "ICICI Bank",
+   "document": "Tax Saver Fixed Deposit",
+   "section": "whole page. It prints no dated rate for this deposit; no date printed, dated here by the year it was read",
+   "url": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/tax-saver-fd",
+   "published": "2026",
+   "read": "2026-12-26"
   }
  ],
  "facts": [
@@ -887,7 +932,7 @@
   },
   {
    "id": "f33",
-   "text": "Of 7.28 crore income tax returns filed for assessment year 2024-25 up to 31 July 2024, 5.27 crore (72%) were in the new regime and 2.01 crore (28%) in the old one. The assessment year covers income of FY2023-24. It is the latest official split FinLit could open.",
+   "text": "Of 7.28 crore income tax returns filed for assessment year 2024-25 up to 31 July 2024, 5.27 crore (72%) were in the new regime and 2.01 crore (28%) in the old one. The assessment year covers income of FY2023-24. It is the latest official split FinLit holds.",
    "value": 72,
    "unit": "% new regime",
    "source": "s9",
@@ -1094,7 +1139,7 @@
   },
   {
    "id": "f64",
-   "text": "A year later its document, dated 28 November 2025, carried the same notice. It says units can be redeemed after the lock-in.",
+   "text": "A year later its document, dated 28 November 2025, carried the same notice. It said units could be redeemed after the lock-in.",
    "value": null,
    "unit": null,
    "source": "s27",
@@ -1454,21 +1499,21 @@
   },
   {
    "id": "f105",
-   "text": "The EPF board recommended 8.25% for 2025-26. The release says the rate is credited after the government notifies it; that notification was not found.",
+   "text": "The EPF board recommended 8.25% for 2025-26 on 2 March 2026. The release says the government notifies the rate and it is then credited. FinLit has not read the government's order.",
    "value": 8.25,
    "unit": "% a year",
    "source": "s41",
    "locator": "release text",
-   "as_of": "2026-03-31"
+   "as_of": "2026-03-02"
   },
   {
    "id": "f106",
-   "text": "A framework introduced in October 2025 lets eligible EPF members withdraw up to 75% of the balance, including the employer's contribution, subject to conditions, after a minimum of 12 months of service.",
+   "text": "EPF Scheme, 2026: a member can withdraw up to the whole balance less a minimum balance of 25%, that is up to 75%, after twelve months' membership, for illness, education, marriage, housing or special circumstances. The minimum balance counts employee and employer shares and interest.",
    "value": 75,
    "unit": "%",
-   "source": "s42",
-   "locator": "release text",
-   "as_of": "2026-10-31"
+   "source": "s64",
+   "locator": "para 46",
+   "as_of": "2026-06-29"
   },
   {
    "id": "f107",
@@ -1517,11 +1562,11 @@
   },
   {
    "id": "f112",
-   "text": "ICICI Bank's deposit rate for 3 years 1 day to 5 years was 6.5% (7.1% for senior citizens), on deposits below ₹3 crore. The page prints no separate row for its tax-saver deposit.",
-   "value": 6.5,
+   "text": "ICICI Bank's rate for 3 years 1 day to 5 years, without premature withdrawal, was 6.55% for general and senior customers alike, on deposits below ₹3 crore. It is an ordinary deposit.",
+   "value": 6.55,
    "unit": "% a year",
    "source": "s47",
-   "locator": "table below Rs 3 crore, with premature withdrawal",
+   "locator": "table below Rs 3 crore, without premature withdrawal",
    "as_of": "2026-12-24"
   },
   {
@@ -1634,11 +1679,11 @@
   },
   {
    "id": "f_r2",
-   "text": "A fund house can have either an active ELSS or a passive ELSS (an index fund), not both open for new money. The passive one must follow an index of equity shares from the top 250 companies by market capitalisation. SEBI's footnote traces this to its circular of 23 May 2022.",
-   "value": null,
-   "unit": null,
-   "source": "s1",
-   "locator": "SEBI Master Circular, para 3.10.2",
+   "text": "A fund house can have either an active or a passive ELSS. The passive one must follow an index of equity shares from the top 250 companies by market capitalisation. The rule began on 1 July 2022, under the circular of 23 May 2022, and is now para 3.10.2 of the Master Circular.",
+   "value": 250,
+   "unit": "companies",
+   "source": "s65",
+   "locator": "part XI(B) and para 3; Master Circular para 3.10.2",
    "as_of": "2026-12-24"
   },
   {
@@ -1715,20 +1760,11 @@
   },
   {
    "id": "f_r21",
-   "text": "The new regime applies unless the taxpayer opts out. A person without business income can choose each year with the return by its due date; a person with business income can withdraw the opt-out only once.",
+   "text": "The new regime applies unless the taxpayer opts out. A person without business income can choose each year with the return by its due date. A person with business income can withdraw the opt-out only once and then cannot opt out again while that income lasts.",
    "value": null,
    "unit": null,
    "source": "s4",
    "locator": "Income-tax Act, 2025, section 202(4)",
-   "as_of": "2026-12-24"
-  },
-  {
-   "id": "f_r22",
-   "text": "New-regime slabs: nil to ₹4 lakh, 5% to ₹8 lakh, 10% to ₹12 lakh, 15% to ₹16 lakh, 20% to ₹20 lakh, 25% to ₹24 lakh, 30% above.",
-   "value": null,
-   "unit": null,
-   "source": "s4",
-   "locator": "Income-tax Act, 2025, section 202(1)",
    "as_of": "2026-12-24"
   },
   {
@@ -1747,15 +1783,6 @@
    "unit": null,
    "source": "s5",
    "locator": "Finance Act, 2026, First Schedule and section 2",
-   "as_of": "2026-12-24"
-  },
-  {
-   "id": "f_r25",
-   "text": "Surcharge for individuals: 10% above ₹50 lakh, 15% above ₹1 crore, 25% above ₹2 crore, 37% above ₹5 crore (old regime only), held to 15% on gains under sections 196, 197 and 198 and on dividends.",
-   "value": null,
-   "unit": null,
-   "source": "s6",
-   "locator": "Memorandum to the Finance Bill, 2026, pp. 5-11",
    "as_of": "2026-12-24"
   },
   {
@@ -1796,7 +1823,7 @@
   },
   {
    "id": "f_r32",
-   "text": "Life policy maturity money is exempt only if premiums stay within 10% of the sum assured and, for policies from 1 April 2023, total premium is up to ₹5 lakh a year (₹2.5 lakh for ULIPs from 1 February 2021). Money paid on death is exempt.",
+   "text": "Life policy maturity money is exempt only if premiums stay within 10% of the sum assured for policies from 1 April 2012 (20% for policies of 1 April 2003 to 31 March 2012, 15% for specified disability or illness) and, for policies from 1 April 2023, total premium is up to ₹5 lakh a year (₹2.5 lakh for ULIPs from 1 February 2021). Money paid on death is exempt.",
    "value": null,
    "unit": null,
    "source": "s4",
@@ -1841,7 +1868,7 @@
   },
   {
    "id": "f_r37",
-   "text": "SCSS: up to ₹30 lakh, five years, can be extended by three years, with a cut of 1.5% or 1% of the deposit for early closure after one and two years.",
+   "text": "SCSS: up to ₹30 lakh, five years, with a cut of 1.5% or 1% of the deposit for early closure after one and two years. (Extension: see the November 2023 amendment.)",
    "value": null,
    "unit": null,
    "source": "s39",
@@ -1949,12 +1976,12 @@
   },
   {
    "id": "f_n5",
-   "text": "In its proposals for the Budget of FY2025-26 AMFI asked the government to allow any amount above a minimum of ₹500 in ELSS. It said all other schemes take any amount above a set minimum, that fund houses reject or part-refund ELSS amounts that are not multiples of ₹500, and that the multiple had made cash subscriptions at bank branches easier to take. It dated ELSS to 1992, when it gave a rebate under section 88. FinLit has found no acceptance of the request.",
+   "text": "In its paper for the Budget of FY2026-27 AMFI asked for ELSS to accept any amount, with a minimum of ₹500, in place of multiples of ₹500 (proposal 4). It said other schemes accept any amount above their minimum, that funds have to reject or part-refund applications that are not multiples, and that the multiple once helped manage cash collections at bank branches. It dated ELSS to 1992, when it gave a rebate under section 88.",
    "value": 500,
    "unit": "₹",
-   "source": "s33",
-   "locator": "proposal 8",
-   "as_of": "2026-12-24"
+   "source": "s61",
+   "locator": "proposal 4",
+   "as_of": "2025-09-06"
   },
   {
    "id": "f_n7",
@@ -2192,12 +2219,174 @@
   },
   {
    "id": "f_x1",
-   "text": "The EPF board approved cutting the minimum balance from 25% to 10%, the wait for final withdrawal from 12 months to 2, and a systematic withdrawal plan.",
+   "text": "The EPF board approved cutting the minimum balance from 25% to 10% and the wait for final withdrawal from 12 months to 2, and a systematic withdrawal plan that lets retiring members take their savings in instalments. The option may be extended to eligible family members.",
    "value": null,
    "unit": null,
    "source": "s43",
    "locator": "release text",
    "as_of": "2026-11-19"
+  },
+  {
+   "id": "f_s1",
+   "text": "Surcharge for individuals starts above ₹50 lakh of total income.",
+   "value": 5000000,
+   "unit": "₹",
+   "source": "s5",
+   "locator": "First Schedule Part I and section 2",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f_n9",
+   "text": "The same paper asked for a separate deduction for ELSS alone in the new regime, on the lines of the extra NPS deduction, with a notified cap (proposal 6). It said ELSS lacks a distinct tax incentive in that regime. It also asked for long-term gains on equity funds held for more than three years to be exempt (proposal 5).",
+   "value": null,
+   "unit": null,
+   "source": "s61",
+   "locator": "proposals 5 and 6",
+   "as_of": "2025-09-06"
+  },
+  {
+   "id": "f_n10",
+   "text": "FinLit's reading of the Finance Act, 2026: section 56 amends section 202(2) without adding ELSS or section 123 to the deductions kept in the new regime, and the Act changes neither the 12.5% rate and ₹1.25 lakh exemption of section 198 nor Schedule XV.",
+   "value": null,
+   "unit": null,
+   "source": "s5",
+   "locator": "section 56 and whole text",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f_x2",
+   "text": "EPF Scheme, 2026: the whole balance is payable on retirement at 55 and in listed cases such as permanent incapacity, moving abroad and retrenchment. In other cases a member who has left work needs twelve months without covered employment; women resigning to marry are exempt from the wait. The scheme replaced the 1952 one and took effect on its publication, 29 June 2026.",
+   "value": 55,
+   "unit": "years of age",
+   "source": "s64",
+   "locator": "paras 1(2) and 49",
+   "as_of": "2026-06-29"
+  },
+  {
+   "id": "f_x3",
+   "text": "EPF interest is credited at the rate determined by the Central Government in consultation with the EPF board.",
+   "value": null,
+   "unit": null,
+   "source": "s64",
+   "locator": "para 42(1)",
+   "as_of": "2026-06-29"
+  },
+  {
+   "id": "f_p1",
+   "text": "SCSS accounts can be extended in blocks of three years, any number of times until the depositor's death, since the amendment published on 9 November 2023. It covers existing accounts too.",
+   "value": 3,
+   "unit": "years a block",
+   "source": "s62",
+   "locator": "para 4; G.S.R. 829(E) para 7",
+   "as_of": "2023-11-14"
+  },
+  {
+   "id": "f_p2",
+   "text": "A five-year post office deposit opened on or after 10 November 2023 cannot be closed before four years, and after four years earns the Post Office Savings Account rate.",
+   "value": 4,
+   "unit": "years",
+   "source": "s62",
+   "locator": "para 4; G.S.R. 830(E) para 8(d)",
+   "as_of": "2023-11-14"
+  },
+  {
+   "id": "f_p3",
+   "text": "The Department of Posts clarified that the time deposit change applies only to accounts opened on or after 10 November 2023, and the SCSS change to old and new accounts.",
+   "value": null,
+   "unit": null,
+   "source": "s63",
+   "locator": "clarification paras 2 and 3",
+   "as_of": "2023-11-29"
+  },
+  {
+   "id": "f_b2",
+   "text": "ICICI Bank's own page on its tax-saver deposit gives a five-year lock-in and says the interest is taxable, and prints no dated rate for that deposit.",
+   "value": 5,
+   "unit": "years",
+   "source": "s68",
+   "locator": "whole page",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f_v1",
+   "text": "AMFI's NAV file shows no price for the active Navi ELSS Tax Saver Fund after 10 April 2026, in any of its four plans and options, while the Navi Nifty 50 index ELSS is priced to 24 December 2026.",
+   "value": 4,
+   "unit": "plans and options",
+   "source": "s17",
+   "locator": "Navi Mutual Fund, ELSS rows",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f_v2",
+   "text": "AMFI's monthly reports count 42 open-ended ELSS schemes at the end of December 2025, 41 at the end of January, February and March 2026, 40 from the end of April to August, and 39 from the end of September.",
+   "value": 41,
+   "unit": "schemes, March 2026",
+   "source": "s11",
+   "locator": "ELSS row, December 2025 to November 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f_h1",
+   "text": "HSBC Tax saver Equity Fund was launched in 2007. After HSBC's fund house took over L&T's in November 2022, new money into it was stopped from 25 November 2022, because only one open-ended ELSS is permitted. By 25 November 2025 all its investors would have completed three years.",
+   "value": 3,
+   "unit": "years",
+   "source": "s66",
+   "locator": "point 3",
+   "as_of": "2025-12-17"
+  },
+  {
+   "id": "f_h2",
+   "text": "The letter gives an exit period of 24 December 2025 to 22 January 2026 (30 days) and an effective date of 23 January 2026 for the merger into HSBC Flexi Cap Fund, with SEBI's no objection of 1 December 2025.",
+   "value": 30,
+   "unit": "days",
+   "source": "s66",
+   "locator": "opening paragraphs, points 6 and 7",
+   "as_of": "2025-12-17"
+  },
+  {
+   "id": "f_h3",
+   "text": "HSBC Tax saver Equity Fund has no row in AMFI's NAV file of 24 December 2026.",
+   "value": null,
+   "unit": null,
+   "source": "s17",
+   "locator": "HSBC Mutual Fund rows",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f_n11",
+   "text": "Tata's document says its scheme, called Tata ELSS Fund before, has been named Tata ELSS - Tax Saver Fund with effect from 26 August 2026, almost three years after SEBI's letter.",
+   "value": null,
+   "unit": null,
+   "source": "s25",
+   "locator": "item on the lock-in",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f_l1",
+   "text": "The 25 latest titles on SEBI's circulars page, dated 27 October to 23 December 2026, have none on payroll payments into mutual funds or on ELSS. Earlier months were not read.",
+   "value": 25,
+   "unit": "titles",
+   "source": "s67",
+   "locator": "first page",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f_c1",
+   "text": "FinLit's sums: the nine open instalments come to 1,444.707 units and the three locked ones to 420.823.",
+   "value": null,
+   "unit": null,
+   "source": "s16",
+   "locator": "SIP example, Axis ELSS direct growth",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f_k7",
+   "text": "FinLit looked on 26 December 2026 for a later order in the Canpep matter by a web search limited to the sites of SEBI, the tribunal and the Supreme Court, and found none. The courts' own case lists were not searched.",
+   "value": null,
+   "unit": null,
+   "source": "s34",
+   "locator": "search for later orders",
+   "as_of": "2026-12-26"
   }
  ],
  "calcs": [
@@ -2216,10 +2405,12 @@
   },
   {
    "id": "c2",
-   "fn": "charge_at",
+   "fn": "total",
    "args": {
-    "amount": 45000,
-    "rate": 1.04
+    "values": [
+     45000,
+     1800
+    ]
    },
    "result": 46800.0,
    "places": 0,
@@ -2229,10 +2420,12 @@
   },
   {
    "id": "c3",
-   "fn": "charge_at",
+   "fn": "total",
    "args": {
-    "amount": 30000,
-    "rate": 1.04
+    "values": [
+     30000,
+     1200
+    ]
    },
    "result": 31200.0,
    "places": 0,
@@ -2242,10 +2435,12 @@
   },
   {
    "id": "c4",
-   "fn": "charge_at",
+   "fn": "total",
    "args": {
-    "amount": 7500,
-    "rate": 1.04
+    "values": [
+     7500,
+     300
+    ]
    },
    "result": 7800.0,
    "places": 0,
@@ -2255,10 +2450,12 @@
   },
   {
    "id": "c5",
-   "fn": "charge_at",
+   "fn": "total",
    "args": {
-    "amount": 42500,
-    "rate": 1.04
+    "values": [
+     42500,
+     1700
+    ]
    },
    "result": 44200.0,
    "places": 0,
@@ -2322,10 +2519,12 @@
   },
   {
    "id": "c10",
-   "fn": "charge_at",
+   "fn": "total",
    "args": {
-    "amount": 0.3,
-    "rate": 1.04
+    "values": [
+     0.3,
+     0.012
+    ]
    },
    "result": 0.312,
    "places": 1,
@@ -2363,14 +2562,14 @@
    "id": "c13",
    "fn": "after_charge",
    "args": {
-    "amount": 0.065,
+    "amount": 0.0655,
     "charge": 0.312
    },
-   "result": 0.04472,
+   "result": 0.045064,
    "places": 2,
    "pct": true,
    "indian": false,
-   "text": "4.47%"
+   "text": "4.51%"
   },
   {
    "id": "c14",
@@ -2413,10 +2612,12 @@
   },
   {
    "id": "c17",
-   "fn": "charge_at",
+   "fn": "total",
    "args": {
-    "amount": 9375,
-    "rate": 1.04
+    "values": [
+     9375,
+     375
+    ]
    },
    "result": 9750.0,
    "places": 0,
@@ -3034,6 +3235,680 @@
    "pct": true,
    "indian": false,
    "text": "15.7%"
+  },
+  {
+   "id": "c65",
+   "fn": "charge_at",
+   "args": {
+    "amount": 150000,
+    "rate": 0.2
+   },
+   "result": 30000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "30,000"
+  },
+  {
+   "id": "c66",
+   "fn": "charge_at",
+   "args": {
+    "amount": 150000,
+    "rate": 0.05
+   },
+   "result": 7500.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "7,500"
+  },
+  {
+   "id": "c67",
+   "fn": "charge_at",
+   "args": {
+    "amount": 250000,
+    "rate": 0.05
+   },
+   "result": 12500.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "12,500"
+  },
+  {
+   "id": "c68",
+   "fn": "total",
+   "args": {
+    "values": [
+     12500,
+     30000
+    ]
+   },
+   "result": 42500.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "42,500"
+  },
+  {
+   "id": "c69",
+   "fn": "charge_at",
+   "args": {
+    "amount": 45000,
+    "rate": 0.04
+   },
+   "result": 1800.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,800"
+  },
+  {
+   "id": "c70",
+   "fn": "charge_at",
+   "args": {
+    "amount": 30000,
+    "rate": 0.04
+   },
+   "result": 1200.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,200"
+  },
+  {
+   "id": "c71",
+   "fn": "charge_at",
+   "args": {
+    "amount": 7500,
+    "rate": 0.04
+   },
+   "result": 300.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "300"
+  },
+  {
+   "id": "c72",
+   "fn": "charge_at",
+   "args": {
+    "amount": 42500,
+    "rate": 0.04
+   },
+   "result": 1700.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,700"
+  },
+  {
+   "id": "c73",
+   "fn": "charge_at",
+   "args": {
+    "amount": 9375,
+    "rate": 0.04
+   },
+   "result": 375.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "375"
+  },
+  {
+   "id": "c74",
+   "fn": "charge_at",
+   "args": {
+    "amount": 0.3,
+    "rate": 0.04
+   },
+   "result": 0.012,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "1.2%"
+  },
+  {
+   "id": "c75",
+   "fn": "total",
+   "args": {
+    "values": [
+     181.665,
+     171.708,
+     164.162,
+     156.257,
+     157.035,
+     156.972,
+     155.109,
+     155.756,
+     146.043
+    ]
+   },
+   "result": 1444.707,
+   "places": 3,
+   "pct": false,
+   "indian": false,
+   "text": "1,444.707"
+  },
+  {
+   "id": "c76",
+   "fn": "total",
+   "args": {
+    "values": [
+     139.832,
+     142.179,
+     138.812
+    ]
+   },
+   "result": 420.823,
+   "places": 3,
+   "pct": false,
+   "indian": false,
+   "text": "420.823"
+  },
+  {
+   "id": "c77",
+   "fn": "total",
+   "args": {
+    "values": [
+     1353.75,
+     1309.93,
+     1208.85,
+     1379.03,
+     1274.47,
+     1174.15,
+     1141.83,
+     1281.27,
+     1455.29,
+     1889.97,
+     1772.69,
+     2188.14
+    ]
+   },
+   "result": 17429.37,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "17,429.37"
+  },
+  {
+   "id": "c78",
+   "fn": "total",
+   "args": {
+    "values": [
+     458.65,
+     516.39,
+     500.03,
+     737.48,
+     826.97,
+     573.96,
+     452.2,
+     287.67,
+     479.57,
+     931.72,
+     871.32,
+     1551.1
+    ]
+   },
+   "result": 8187.06,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "8,187.06"
+  },
+  {
+   "id": "c79",
+   "fn": "total",
+   "args": {
+    "values": [
+     1889.97,
+     1772.69,
+     2188.14
+    ]
+   },
+   "result": 5850.8,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "5,850.80"
+  },
+  {
+   "id": "c80",
+   "fn": "total",
+   "args": {
+    "values": [
+     1025.14,
+     989.99,
+     1216.82,
+     1161.66,
+     988.64,
+     978.0,
+     925.59,
+     890.8,
+     1298.45,
+     1566.91,
+     1476.07,
+     3554.52
+    ]
+   },
+   "result": 16072.59,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "16,072.59"
+  },
+  {
+   "id": "c81",
+   "fn": "total",
+   "args": {
+    "values": [
+     752.42,
+     712.37,
+     586.67,
+     279.1,
+     28.85,
+     -38.87,
+     -274.38,
+     -804.06,
+     -1274.91,
+     -820.09,
+     -847.84,
+     1552.25
+    ]
+   },
+   "result": -148.49,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "148.49"
+  },
+  {
+   "id": "c82",
+   "fn": "total",
+   "args": {
+    "values": [
+     1566.91,
+     1476.07,
+     3554.52
+    ]
+   },
+   "result": 6597.5,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "6,597.50"
+  },
+  {
+   "id": "c83",
+   "fn": "total",
+   "args": {
+    "values": [
+     1374.63,
+     1154.01,
+     1255.54,
+     1338.5,
+     1281.47,
+     1340.77,
+     1397.22,
+     1555.28,
+     1893.33,
+     2290.62,
+     2175.39,
+     4078.17
+    ]
+   },
+   "result": 21134.93,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "21,134.93"
+  },
+  {
+   "id": "c84",
+   "fn": "total",
+   "args": {
+    "values": [
+     -136.74,
+     -289.7,
+     -791.86,
+     -511.75,
+     -778.65,
+     -872.08,
+     -488.11,
+     174.29,
+     567.04,
+     804.73,
+     1098.11,
+     2676.34
+    ]
+   },
+   "result": 1451.62,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "1,451.62"
+  },
+  {
+   "id": "c85",
+   "fn": "total",
+   "args": {
+    "values": [
+     2290.62,
+     2175.39,
+     4078.17
+    ]
+   },
+   "result": 8544.18,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "8,544.18"
+  },
+  {
+   "id": "c86",
+   "fn": "total",
+   "args": {
+    "values": [
+     1787.74,
+     1668.76,
+     1467.18,
+     1320.54,
+     1433.39,
+     1596.31,
+     1509.21,
+     1653.23,
+     2195.95,
+     2739.16,
+     2284.4,
+     4208.01
+    ]
+   },
+   "result": 23863.88,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "23,863.88"
+  },
+  {
+   "id": "c87",
+   "fn": "total",
+   "args": {
+    "values": [
+     306.82,
+     746.84,
+     640.06,
+     327.85,
+     -131.06,
+     76.56,
+     385.95,
+     -253.88,
+     564.06,
+     1414.0,
+     981.14,
+     2685.58
+    ]
+   },
+   "result": 7743.92,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "7,743.92"
+  },
+  {
+   "id": "c88",
+   "fn": "total",
+   "args": {
+    "values": [
+     2739.16,
+     2284.4,
+     4208.01
+    ]
+   },
+   "result": 9231.57,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "9,231.57"
+  },
+  {
+   "id": "c89",
+   "fn": "total",
+   "args": {
+    "values": [
+     1523.09,
+     1444.49,
+     1574.12,
+     1592.52,
+     1766.34,
+     1587.5,
+     1696.9,
+     1594.9,
+     1944.43,
+     2635.87,
+     2469.26,
+     3876.13
+    ]
+   },
+   "result": 23705.55,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "23,705.55"
+  },
+  {
+   "id": "c90",
+   "fn": "total",
+   "args": {
+    "values": [
+     61.16,
+     -504.6,
+     -474.86,
+     -591.87,
+     -26.69,
+     -141.15,
+     266.35,
+     104.4,
+     -313.5,
+     532.89,
+     339.11,
+     1789.06
+    ]
+   },
+   "result": 1040.3,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "1,040.30"
+  },
+  {
+   "id": "c91",
+   "fn": "total",
+   "args": {
+    "values": [
+     2635.87,
+     2469.26,
+     3876.13
+    ]
+   },
+   "result": 8981.26,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "8,981.26"
+  },
+  {
+   "id": "c92",
+   "fn": "total",
+   "args": {
+    "values": [
+     2345.33,
+     1954.35,
+     1942.98,
+     2065.4,
+     1881.32,
+     1911.16,
+     2074.71,
+     1898.34,
+     2000.84,
+     2273.33,
+     1837.48,
+     2382.39
+    ]
+   },
+   "result": 24567.63,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "24,567.63"
+  },
+  {
+   "id": "c93",
+   "fn": "total",
+   "args": {
+    "values": [
+     -144.04,
+     -249.8,
+     -445.37,
+     -637.63,
+     -205.25,
+     -348.8,
+     383.36,
+     618.52,
+     187.98,
+     797.03,
+     614.7,
+     735.38
+    ]
+   },
+   "result": 1306.08,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "1,306.08"
+  },
+  {
+   "id": "c94",
+   "fn": "total",
+   "args": {
+    "values": [
+     2273.33,
+     1837.48,
+     2382.39
+    ]
+   },
+   "result": 6493.2,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "6,493.20"
+  },
+  {
+   "id": "c95",
+   "fn": "total",
+   "args": {
+    "values": [
+     1642.78,
+     1443.59,
+     1553.64,
+     1662.74,
+     1522.41,
+     1554.06,
+     1376.3,
+     1337.42,
+     1431.59,
+     1479.05,
+     1295.04,
+     1599.27
+    ]
+   },
+   "result": 17897.89,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "17,897.89"
+  },
+  {
+   "id": "c96",
+   "fn": "total",
+   "args": {
+    "values": [
+     -372.0,
+     -678.11,
+     -556.11,
+     -368.18,
+     59.15,
+     -307.92,
+     -665.66,
+     -570.17,
+     -717.73,
+     -593.69,
+     -650.02,
+     -437.34
+    ]
+   },
+   "result": -5857.78,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "5,857.78"
+  },
+  {
+   "id": "c97",
+   "fn": "total",
+   "args": {
+    "values": [
+     1479.05,
+     1295.04,
+     1599.27
+    ]
+   },
+   "result": 4373.36,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "4,373.36"
+  },
+  {
+   "id": "c98",
+   "fn": "total",
+   "args": {
+    "values": [
+     1292.2,
+     1122.97,
+     1224.52,
+     1175.5,
+     1132.84,
+     1087.92,
+     964.29,
+     932.2
+    ]
+   },
+   "result": 8932.44,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "8,932.44"
+  },
+  {
+   "id": "c99",
+   "fn": "total",
+   "args": {
+    "values": [
+     -567.73,
+     -650.78,
+     -633.88,
+     -959.13,
+     -1078.32,
+     -662.14,
+     -577.88,
+     -1283.38
+    ]
+   },
+   "result": -6413.24,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "6,413.24"
   }
  ],
  "rules": [
@@ -3041,23 +3916,23 @@
    "id": "r1",
    "rule": "ELSS Tax Saver Fund is a scheme category: at least 80% of total assets in equity and equity related instruments, described as an open-ended scheme with attributes in accordance with the Equity Linked Saving Scheme, 2005 notified by the Ministry of Finance.",
    "instrument": "SEBI Master Circular for Mutual Funds, 20 March 2026, para 3.8.1 item 13",
-   "effective": "2026-04-01",
+   "effective": "2026-03-20",
    "effective_basis": "consolidated",
    "source": "s1"
   },
   {
    "id": "r2",
-   "rule": "A fund house can have either an active ELSS or a passive ELSS (an index fund), not both open for new money. The passive one must follow an index of equity shares from the top 250 companies by market capitalisation. SEBI's footnote traces this to its circular of 23 May 2022.",
-   "instrument": "SEBI Master Circular, para 3.10.2",
-   "effective": "2026-04-01",
-   "effective_basis": "consolidated",
-   "source": "s1"
+   "rule": "A fund house can have either an active ELSS or a passive ELSS (an index fund), not both open for new money. The passive one must follow an index of equity shares from the top 250 companies by market capitalisation.",
+   "instrument": "SEBI circular of 23 May 2022, part XI(B); in force now as Master Circular of 20 March 2026, para 3.10.2",
+   "effective": "2022-07-01",
+   "effective_basis": "start",
+   "source": "s65"
   },
   {
    "id": "r4",
    "rule": "ELSS is left out of the usual new-fund-offer period limits, which follow the government's ELSS guidelines, and out of the rule that a scheme must open for repurchase within 5 working days of allotment.",
    "instrument": "SEBI Master Circular, paras 1.7.1, 1.7.2 and 1.7.4",
-   "effective": "2026-04-01",
+   "effective": "2026-03-20",
    "effective_basis": "consolidated",
    "source": "s1"
   },
@@ -3167,16 +4042,8 @@
   },
   {
    "id": "r21",
-   "rule": "The new regime applies unless the taxpayer opts out. A person without business income can choose each year with the return by its due date; a person with business income can withdraw the opt-out only once.",
+   "rule": "The new regime applies unless the taxpayer opts out. A person without business income can choose each year with the return by its due date. A person with business income can withdraw the opt-out only once and then cannot opt out again while that income lasts.",
    "instrument": "Income-tax Act, 2025, section 202(4)",
-   "effective": "2026-04-01",
-   "effective_basis": "start",
-   "source": "s4"
-  },
-  {
-   "id": "r22",
-   "rule": "New-regime slabs: nil to ₹4 lakh, 5% to ₹8 lakh, 10% to ₹12 lakh, 15% to ₹16 lakh, 20% to ₹20 lakh, 25% to ₹24 lakh, 30% above.",
-   "instrument": "Income-tax Act, 2025, section 202(1)",
    "effective": "2026-04-01",
    "effective_basis": "start",
    "source": "s4"
@@ -3198,17 +4065,9 @@
    "source": "s5"
   },
   {
-   "id": "r25",
-   "rule": "Surcharge for individuals: 10% above ₹50 lakh, 15% above ₹1 crore, 25% above ₹2 crore, 37% above ₹5 crore (old regime only), held to 15% on gains under sections 196, 197 and 198 and on dividends.",
-   "instrument": "Memorandum to the Finance Bill, 2026, pp. 5-11",
-   "effective": "2026-04-01",
-   "effective_basis": "start",
-   "source": "s6"
-  },
-  {
    "id": "r26",
    "rule": "Long-term gains on units of an equity-oriented fund, with securities transaction tax paid on transfer, are taxed at 12.5% above ₹1,25,000 a tax year. Chapter VIII deductions are not allowed against these gains, and the section 156 rebate does not reduce this tax.",
-   "instrument": "Income-tax Act, 2025, section 198",
+   "instrument": "Income-tax Act, 2025, section 198 (earlier section 112A of the 1961 Act)",
    "effective": "2026-04-01",
    "effective_basis": "start",
    "source": "s4"
@@ -3240,7 +4099,7 @@
   {
    "id": "r30",
    "rule": "An individual's own NPS contribution up to ₹50,000 has a separate deduction, in the old regime only.",
-   "instrument": "Income-tax Act, 2025, section 124(3)",
+   "instrument": "Income-tax Act, 2025, section 124(3) (earlier section 80CCD(1B) of the 1961 Act)",
    "effective": "2026-04-01",
    "effective_basis": "start",
    "source": "s4"
@@ -3255,7 +4114,7 @@
   },
   {
    "id": "r32",
-   "rule": "Life policy maturity money is exempt only if premiums stay within 10% of the sum assured and, for policies from 1 April 2023, total premium is up to ₹5 lakh a year (₹2.5 lakh for ULIPs from 1 February 2021). Money paid on death is exempt.",
+   "rule": "Life policy maturity money is exempt only if premiums stay within 10% of the sum assured for policies from 1 April 2012 (20% for policies of 1 April 2003 to 31 March 2012, 15% for specified disability or illness) and, for policies from 1 April 2023, total premium is up to ₹5 lakh a year (₹2.5 lakh for ULIPs from 1 February 2021). Money paid on death is exempt.",
    "instrument": "Income-tax Act, 2025, Schedule II Sl. 2",
    "effective": "2026-04-01",
    "effective_basis": "start",
@@ -3278,6 +4137,14 @@
    "source": "s4"
   },
   {
+   "id": "r50",
+   "rule": "EPF: after twelve months' membership a member can withdraw all but a minimum balance of 25%, for illness, education, marriage, housing or special circumstances. The whole balance is payable on retirement at 55 and in other listed cases. Anyone else who leaves work waits twelve months without covered employment. Women who resign to marry are exempt from that wait.",
+   "instrument": "Employees' Provident Funds Scheme, 2026, G.S.R. 525(E), paras 46 and 49 (replacing the 1952 scheme)",
+   "effective": "2026-06-29",
+   "effective_basis": "start",
+   "source": "s64"
+  },
+  {
    "id": "r35",
    "rule": "PPF: ₹500 to ₹1.5 lakh a year; 15 years; withdrawal of up to 50% after five years from the end of the opening year; early closure after five years only on listed grounds with 1% less interest; extension in blocks of five years.",
    "instrument": "Public Provident Fund Scheme, 2019",
@@ -3295,11 +4162,35 @@
   },
   {
    "id": "r37",
-   "rule": "SCSS: up to ₹30 lakh, five years, can be extended by three years, with a cut of 1.5% or 1% of the deposit for early closure after one and two years.",
+   "rule": "SCSS: a deposit runs for five years. Closing early costs 1.5% of the deposit after one year and 1% after two.",
+   "instrument": "Senior Citizens' Savings Scheme, 2019, G.S.R. 916(E), text as amended to 31 March 2023",
+   "effective": "2023-03-31",
+   "effective_basis": "consolidated",
+   "source": "s39"
+  },
+  {
+   "id": "r37a",
+   "rule": "SCSS: up to ₹30 lakh can be deposited.",
    "instrument": "Senior Citizens' Savings Scheme, 2019, as amended by G.S.R. 240(E) of 31 March 2023",
    "effective": "2023-03-31",
    "effective_basis": "issue",
    "source": "s39"
+  },
+  {
+   "id": "r37b",
+   "rule": "SCSS: the account can be extended in blocks of three years, any number of times. An extended account closed within a year of the extension loses 1% of the deposit. This covers accounts opened earlier as well.",
+   "instrument": "Senior Citizens' Savings (Fourth Amendment) Scheme, 2023, G.S.R. 829(E) of 7 November 2023",
+   "effective": "2023-11-09",
+   "effective_basis": "start",
+   "source": "s62"
+  },
+  {
+   "id": "r49",
+   "rule": "Five-year post office deposit: it cannot be closed before four years. Closed after four years, it earns the Post Office Savings Account rate. This applies to accounts opened on or after 10 November 2023; older ones keep the rules they were opened under.",
+   "instrument": "National Savings Time Deposit (Fourth Amendment) Scheme, 2023, G.S.R. 830(E) of 7 November 2023",
+   "effective": "2023-11-09",
+   "effective_basis": "start",
+   "source": "s62"
   },
   {
    "id": "r38",
@@ -3377,24 +4268,16 @@
  "announced_changes": [
   {
    "id": "a1",
-   "change": "EPF: the minimum balance that must stay in the account would fall from 25% to 10%, the wait for final withdrawal after leaving work from 12 months to 2, and a systematic withdrawal plan would be offered.",
+   "change": "EPF: the minimum balance that must stay in the account would fall from 25% to 10%, the wait for final withdrawal after leaving work from 12 months to 2, and retiring members would be offered a systematic withdrawal plan.",
    "stage": "Board decision; needs government notification",
    "announced": "2026-11-19",
    "expected": "not announced",
    "source": "s43"
   },
   {
-   "id": "a2",
-   "change": "EPF interest of 8.25% for 2025-26.",
-   "stage": "Recommended by the EPF board; notification not found",
-   "announced": "2026-03-02",
-   "expected": "not announced",
-   "source": "s41"
-  },
-  {
    "id": "a3",
    "change": "SEBI proposes to let listed and EPFO-registered employers pay for employees' mutual fund investments through payroll deduction. The paper covers schemes of the employee's choice and does not name ELSS.",
-   "stage": "Consultation closed 10 June 2026; no final circular found",
+   "stage": "Consultation closed 10 June 2026. No final circular among the titles on SEBI's circulars page dated 27 October to 23 December 2026; June to October not read",
    "announced": "2026-05-20",
    "expected": "not announced",
    "source": "s54"
@@ -3539,7 +4422,7 @@
    "Union Budget 2027-28 and Finance Bill, 2027",
    "Small savings rates for January to March 2027",
    "AMFI monthly report, ELSS row",
-   "EPF interest notification for 2025-26 and the withdrawal changes of 19 November 2026",
+   "Gazette amendment for the EPF withdrawal changes of 19 November 2026",
    "Official count of returns by regime for assessment year 2025-26 onwards",
    "SEBI Master Circular for Mutual Funds, paras 3.8.1 and 3.10.2",
    "SEBI circular on payroll payments into mutual funds",
