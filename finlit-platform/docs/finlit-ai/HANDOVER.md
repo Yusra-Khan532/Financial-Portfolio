@@ -22,7 +22,39 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
-## 26 Dec 2026, 19:50 UTC (01:20 IST 27 Dec): the 23 are tested, sealed set 5 failed (read first)
+## 26 Dec 2026, 21:30 UTC (03:00 IST 27 Dec): train 36A2 in test, matching by meaning measured (read first)
+
+Newer than the two sections below where they differ.
+- **Live and main:** 6cb245d5; nothing merged. **The MERGE HOLD for #2598 stands** and the owner's answer is still awaited. Train 35 is green and
+  frozen (#2210, 4930f395). If yes: the search group's eight, then train 35 (merge commits #2679 #2680 #2681 #2633 #2635), live proof, #2706 by
+  itself, then 36A2.
+- **Train 36A was red**: one register test (#2692) and five alerts in the check named "CodeQL" (#2697 slow patterns, #2693 request text in a log
+  line). All three are fixed at new heads. **Lesson:** the "codeql" WORKFLOW says success even when alerts are found; read the CHECK named "CodeQL"
+  and its alert count, on the train and on every PR. "neutral, 1 configuration not found" means it could not judge. Read each PR's own CI as well
+  before freezing it.
+- **Train 36A2 is in CI** (#2224, head ff6bfda6, tree df557109, on train 35's head), in this order. Squash: #2706 dd4b61a9, #2684 707df19d, #2709
+  71577de2, #2702 2af6ef38, #2693 a693a9f6, #2705 4e2e5cba, #2703 7daea36c, #2686 0b0d32ff, #2678 fcefaef6. MERGE: #2692 f6d0c284. Squash: #2695
+  fc63af04. MERGE: #2694 980b71ca, #2691 c3c72a45, #2697 d028a20c, #2698 5b6c104d, #2707 ba35edff, #2711 d63da98a. Squash: #2713 9874762c, #2712
+  dddc2455, #2715 29efa08b.
+- **#2706 matters before Monday 28 Dec, 09:15 IST:** lab-flow has failed since the 25 Dec holiday, and this is its fix.
+- **Whole-chain measure (#2712, the real route, 60 known questions):** today's site 0 really answered; the unreleased work switched on 41; with
+  #2714 (the explainer keeps its own questions) 49. The bank is known to its authors, so these are not proof.
+- **Matching a question by meaning (#2718, banks first), on 79 questions nobody building it had seen:** the ten bank measures 34 of 40 right and
+  1 wrong (passes); the results lines 8 of 24 right and 6 wrong (fails); 13 of 15 others right. Not approved. The coordinator holds a second unseen
+  set. Bar: wrong at most 3% in each group, bank measures at least 75% right, results lines at least 60%, near-misses all left alone.
+- **Next in review:** #2714 with #2699 (a 25-question before/after is owed), #2716 (Glossary everyday words), #2719 (beginner questions; four fixes
+  asked), #2717 (80C is section 123 of the Income-tax Act, 2025; two small checks), #2710 (passed dates marked in answers), and B3's seven cards,
+  chained and landing as MERGE commits in this order: #2708 #2696 #2701 #2685 #2704 #2690 #2688.
+- **Beginner questions:** 68 of 161 tested find no held explanation. AI-CONTENT writes the Glossary entries, then 15 explanations; the coordinator
+  reads all of them before the next batch.
+- **Outside writer:** it was given the answering fact in 0 of 12 questions, so WRITER builds a company fact block (PR 1) and a check that cuts any
+  figure, date, rule or name not in the evidence (PR 2). `ai_outside` stays OFF until #2676, #2684 and PR 2 are live, with a cap of $2 a day.
+- **Knowledge Centre: 16 of 199 finished.** K089 to K091 need only #2695. With 199 loaded, 3 of 198 search checks fail: one document can take four
+  places by its title words. A cap of two places helps (13 short questions become 5) but isn't enough yet. Nothing merges before that is solved.
+- **Sunday 27 Dec, the owner's server commands, one at a time, each read before the next:** #923 results count; #938 command 1; FinEdge block 1; #938
+  command 2; #887 bank layouts; #938 command 3; FinEdge blocks 2 to 4 (update 7300 on #899; the expected total stays 616,713).
+
+## 26 Dec 2026, 19:50 UTC (01:20 IST 27 Dec): the 23 are tested, sealed set 5 failed
 
 Newer than the 17:55 section below where the two differ.
 - **Live and main:** 6cb245d5. **The MERGE HOLD for #2598 stands**; nothing is merged. The owner has been asked, unanswered: may the search
