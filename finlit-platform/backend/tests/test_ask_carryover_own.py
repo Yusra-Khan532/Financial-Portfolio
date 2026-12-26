@@ -135,4 +135,133 @@ def test_both_no_model_calls_of_the_ask_route_read_the_follow_up_first():
     calls = [i for i in range(len(src)) if src.startswith("await ladder.no_model(", i)]
     assert len(calls) == 2
     for at in calls:
-        assert "carryover.carry_in(gw, question, body.history)" in src[max(0, at - 1600):at]
+        assert "await carried(request, gw, question, body)" in src[max(0, at - 1600):at]
+
+
+# ------------------------------------------------------------------------------------------------ answer cards for a chat's later questions
+# The coordinator's decision (24 Dec 2026): every question after the first in a chat skipped the answer cards (`not body.history`), so with no
+# model a member's second question onward fell to the ladder. Behind ASK_EXPLAIN a follow-up is looked up like a first question, with its
+# subject carried; a question back goes first; a card that repeats the previous answer, or the company explainer opened only by a borrowed
+# subject, is not served. Switch off: no card with history, as before.
+
+def test_card_fits_keeps_a_new_card_and_drops_a_repeat_or_a_borrowed_explainer():
+    hist = [{"role": "user", "content": C1[0]}, {"role": "assistant", "content": "Dixon Technologies makes electronics for other brands. More text."}]
+    fig = {"kind": "figures", "text": "Dixon Technologies: operating margin 3.8% in Jul-Sep 2026."}
+    assert K.card_fits(fig, C1[1], f"{C1[1]} (about Dixon Technologies)", hist) is fig
+    same = {"kind": "company", "text": "Dixon Technologies makes electronics for other brands. More text."}
+    assert K.card_fits(same, "Go deeper", "Go deeper", hist) is None                       # the same answer again: the ladder answers
+    explainer = {"kind": "company", "text": "Dixon Technologies: what it does, its figures, what to watch."}
+    assert K.card_fits(explainer, C1[1], f"{C1[1]} (about Dixon Technologies)", hist) is None
+    assert K.card_fits(explainer, "Tell me more about the company.", "Tell me more about the company. (about Dixon Technologies)", hist) is explainer
+    assert K.card_fits(explainer, "Tell me about TCS.", "Tell me about TCS.", hist) is explainer   # named by the question itself
+    assert K.card_fits(None, C1[1], C1[1], hist) is None
+
+
+def test_a_history_of_twelve_turns_is_resolved_well_inside_the_lookup_s_time():
+    import time
+    hist = []
+    for i in range(6):
+        hist += [{"role": "user", "content": f"Tell me about Dixon Technologies, part {i}. " + "words " * 40},
+                 {"role": "assistant", "content": "An answer. " * 200}]
+    t = time.perf_counter()
+    for _ in range(20):
+        K.carry(C1[1], K.user_turns(hist), NAMES, SYMBOLS)
+    assert (time.perf_counter() - t) / 20 < 0.05
+
+
+def _cards(monkeypatch):
+    from finlit.ask import cards
+    seen = []
+
+    async def card_for(store, gw, question, levels, page_symbol=None, **k):
+        seen.append(question)
+        if "Amber" in question and "Dixon" in question:
+            return {"kind": "compare", "text": "Dixon Technologies against Amber Enterprises: operating margin 3.8% and 6.1% in Jul-Sep 2026.",
+                    "pages": [], "sources": ["get_ratios"], "shared": False}
+        if question.startswith("What is TCS's P/E"):
+            return {"kind": "figures", "text": "TCS: P/E 29.4x on 18 Dec 2026.", "pages": [], "sources": ["get_ratios"], "shared": False}
+        if question.startswith("Repeat"):
+            return {"kind": "figures", "text": "The same answer as before.", "pages": [], "sources": [], "shared": False}
+        return None
+    monkeypatch.setattr(cards, "card_for", card_for)
+    monkeypatch.setenv("ASK_CARDS", "on")                               # off by default in the test suite (conftest)
+    return seen
+
+
+def _hist(*pairs):
+    out = []
+    for q, a in pairs:
+        out += [{"role": "user", "content": q}, {"role": "assistant", "content": a}]
+    return out
+
+
+def _done(ev):
+    return [d for e, d in ev if e == "done"][0]
+
+
+@pytest.mark.integration
+async def test_a_stand_alone_second_question_gets_the_same_card_as_a_first_one(app, monkeypatch):  # noqa: F811
+    seen = _cards(monkeypatch)
+    monkeypatch.setattr(C, "load", lambda gw: _index())
+    monkeypatch.setenv(explain.ENV, "on")
+    m = await signed_in(app, "carry3@example.com", plan="gold")
+    r, ev = await ask(m, "What is TCS's P/E?")
+    first = "".join(d.get("text", "") for e, d in ev if e == "text")
+    r, ev = await ask(m, "What is TCS's P/E?", history=_hist((C1[0], "Dixon makes electronics for other brands.")))
+    assert _done(ev).get("engine") == "card" and "".join(d.get("text", "") for e, d in ev if e == "text") == first
+    assert seen == ["What is TCS's P/E?", "What is TCS's P/E?"]          # its own subject: nothing borrowed
+    await m.aclose()
+
+
+@pytest.mark.integration
+async def test_c1_3_reaches_the_compare_card_with_dixon_carried(app, monkeypatch):  # noqa: F811
+    seen = _cards(monkeypatch)
+    monkeypatch.setattr(C, "load", lambda gw: _index())
+    monkeypatch.setenv(explain.ENV, "on")
+    m = await signed_in(app, "carry4@example.com", plan="gold")
+    r, ev = await ask(m, C1[2], history=_hist((C1[0], "Dixon makes electronics."), (C1[1], "Its margin is thin.")))
+    assert _done(ev).get("card") == "compare" and seen[-1] == f"{C1[2]} (about Dixon Technologies)"
+    await m.aclose()
+
+
+@pytest.mark.integration
+async def test_a_portfolio_chat_lends_nothing_to_the_card(app, monkeypatch):  # noqa: F811
+    seen = _cards(monkeypatch)
+    monkeypatch.setattr(C, "load", lambda gw: _index())
+    monkeypatch.setenv(explain.ENV, "on")
+    m = await signed_in(app, "carry5@example.com", plan="gold")
+    r, ev = await ask(m, "Which sectors am I missing?", history=_hist(("Summarise my portfolio", "Your portfolio holds three companies.")))
+    assert seen == ["Which sectors am I missing?"]
+    await m.aclose()
+
+
+@pytest.mark.integration
+async def test_a_card_that_repeats_the_previous_answer_is_not_served(app, monkeypatch):  # noqa: F811
+    seen = _cards(monkeypatch)
+    monkeypatch.setattr(C, "load", lambda gw: _index())
+    monkeypatch.setenv(explain.ENV, "on")
+    m = await signed_in(app, "carry6@example.com", plan="gold")
+    r, ev = await ask(m, "Repeat TCS's figures", history=_hist(("Repeat TCS's figures", "The same answer as before.")))
+    assert seen == ["Repeat TCS's figures"] and _done(ev).get("engine") != "card"
+    await m.aclose()
+
+
+@pytest.mark.integration
+async def test_switch_off_a_chat_s_later_question_gets_no_card_as_before(app, monkeypatch):  # noqa: F811
+    seen = _cards(monkeypatch)
+    monkeypatch.delenv(explain.ENV, raising=False)
+    m = await signed_in(app, "carry7@example.com", plan="gold")
+    r, ev = await ask(m, "What is TCS's P/E?", history=_hist((C1[0], "Dixon makes electronics.")))
+    assert seen == [] and _done(ev).get("engine") != "card"
+    await m.aclose()
+
+
+@pytest.mark.integration
+async def test_a_question_back_goes_out_before_any_card(app, monkeypatch):  # noqa: F811
+    seen = _cards(monkeypatch)
+    monkeypatch.setattr(C, "load", lambda gw: _index())
+    monkeypatch.setenv(explain.ENV, "on")
+    m = await signed_in(app, "carry8@example.com", plan="gold")
+    r, ev = await ask(m, "Why is its margin higher?", history=_hist(("Compare Dixon Technologies with Amber Enterprises", "Both make goods.")))
+    assert seen == [] and _done(ev)["engine"] == "clarify"
+    await m.aclose()

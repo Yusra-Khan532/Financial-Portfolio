@@ -507,8 +507,20 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     # answers outright (define, compare, a documented question, a doc's section, a company's figures) is answered from them at once, every line
     # with its source; no model, no question of the month used. A follow-up, a "Go deeper" (depth deep) or a test question goes to the written answer.
     # The coordinator's decision (22 Dec 2026): the finlit-own head-to-head asks with `cards`, so it measures what a member receives (card first).
-    cd = await card_lookup(request, st, store, ctx, body, question) if kind == "question" and wn is None and not body.history \
-        and (not checking or body.cards) and body.depth != "deep" else None
+    # OWN-AI (the coordinator's decision, 24 Dec 2026; behind ASK_EXPLAIN): a chat's later questions are looked up like a first one, with the
+    # subject a follow-up borrows (carryover, resolved once here and reused by the no-model answers); a question back goes out before any card,
+    # a card that repeats the previous answer or opens the company explainer only on a borrowed subject is not served.
+    carried_q, carried_back = question, None
+    if kind == "question" and wn is None and body.history and explainswitch.on():
+        cgw = gateway_of(request, st, ctx)
+        try:
+            carried_q, carried_back = await carried(request, cgw, question, body)
+        finally:
+            await cgw.aclose()
+    cd = await card_lookup(request, st, store, ctx, body, carried_q) if kind == "question" and wn is None \
+        and (not body.history or (explainswitch.on() and not carried_back)) and (not checking or body.cards) and body.depth != "deep" else None
+    if cd is not None and body.history:
+        cd = carryover.card_fits(cd, question, carried_q, body.history)
     if cd is not None:
         # Task #875 (22 Dec 2026, the coordinator for the owner): a delivered card is one of the month's questions on a plan that has them (Combined,
         # Gold, Platinum); Free and the one-area plans keep cards uncounted; a used-up month still gets the card, with the renew note, uncounted.
@@ -1066,7 +1078,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             who = list(pre.get("want") or early_want())
             try:
                 # OWN-AI (M9/M10 C1 to C3; behind ASK_EXPLAIN): a follow-up with no subject of its own takes the member's last one
-                asked, back = await carryover.carry_in(gw, question, body.history)
+                asked, back = await carried(request, gw, question, body)
                 fb = ({"rung": "clarify", "text": back, "calls": [], "tools": [], "pages": []} if back
                       else await ladder.no_model(gw, asked, named=who, reads=reads))
             finally:
@@ -1414,7 +1426,7 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
                 named = [body.symbol] if body.symbol else []
             else:
                 # OWN-AI (M9/M10 C1 to C3; behind ASK_EXPLAIN): a follow-up with no subject of its own takes the member's last one, in brackets
-                asked, back = await carryover.carry_in(gw, question, body.history) if kind == "question" else (question, None)
+                asked, back = await carried(request, gw, question, body) if kind == "question" else (question, None)
                 try:
                     # every company named, up to the ladder's card reads (OWN-AI, #873 M6-04: 2 left the third of three out)
                     named = list(await asyncio.wait_for(companies.named_in(gw, asked, ladder.CARD_READS), DATA_NAMED_SECONDS))
@@ -1556,6 +1568,16 @@ async def local_summary(request: Request, st, store, ctx: Ctx, symbol: str, cap:
         yield sse("done", {"disclaimer": service.disclaimer_for("company"), "sources": ["get_finlit_prism"], "pages": [{"to": f"/prism/{symbol}", "label": f"FinLit Prism report: {symbol}"}],
                            "engine": prism_local.ENGINE, "label": prism_local.LABEL, "counted": False})
     return StreamingResponse(out(), media_type="text/event-stream", headers={**STREAM_HEADERS})
+
+
+async def carried(request: Request, gw: Any, question: str, body: "AskIn") -> Tuple[str, Optional[str]]:
+    """carryover.carry_in for this request, resolved once: the card lookup and the no-model answers reuse the same result."""
+    hit = getattr(request.state, "ownai_carried", None)
+    if hit is not None and hit[0] == question:
+        return hit[1]
+    got = await carryover.carry_in(gw, question, body.history)
+    request.state.ownai_carried = (question, got)
+    return got
 
 
 async def card_lookup(request: Request, st, store, ctx: Ctx, body: AskIn, question: str) -> Optional[Dict[str, Any]]:
