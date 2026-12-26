@@ -133,7 +133,7 @@ when (1) an engine's budget is 0 or not set (reason `no_budget`; the Console say
 (`spend_unknown`; it used to count as $0), or (3) the engine's own budget or the **daily total for every engine together** would be passed
 (`budget`). The total is "All engines together" on the Engine page (`budgets.total`); left empty it is the sum of the engines' budgets.
 Answers already running count: each attempt, a stand-in's too, reserves its worst cost in Redis before it starts (`engine.reserve`: every
-round at 40,000 new input tokens, the prefix written once, the whole output room, two web searches; about $0.07 for the small model and a
+round at 40,000 new input tokens, the prefix written once, the whole output room, two web searches; $0.058 for the small model, $0.079 for a
 heavy question), atomically against both budgets and on both server workers, and gives it back when it ends; an attempt whose answer is thrown
 away still adds its cost to the day's spend. The worst overshoot: one answer can pass its reservation only by input beyond 40,000 tokens a
 round, so a day ends at most a few cents over the total, never by the number of answers running at once. Tests: `backend/tests/test_writer_cap.py`.
