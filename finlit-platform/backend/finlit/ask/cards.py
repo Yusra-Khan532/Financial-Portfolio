@@ -1830,6 +1830,13 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
         card = await page_card(gw, question, page_symbol, store)
     if card is None:                          # B3 (23 Dec 2026): institutions' holding of one named company, no page needed
         card = await holders_card(gw, question)
+    if card is None:                          # B3 (26 Dec 2026, M9 Q11): a company's dividend record, five years (ask/dividendcard.py)
+        try:
+            from .dividendcard import dividend_card
+            card = passes_guard(await dividend_card(gw, question, page_symbol))
+        except Exception as e:
+            log.warning("ask cards: the dividend card was not read (%s)", type(e).__name__)
+            card = None
     if card is None:
         card = await live_card(gw, question, store, sector_ok)
     if card is None and page_symbol:          # B3 (23 Dec 2026): a figure asked of the page's company ("What is the bank's debt to equity?")
