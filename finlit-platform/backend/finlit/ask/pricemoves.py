@@ -146,6 +146,15 @@ def _taxonomy_names() -> List[Tuple[str, str, re.Pattern]]:
 
 POSSESSED = re.compile(r"\b(?:stocks|shares|companies|names)'s?\s+([a-z]+)", re.I)
 PRICE_WORDS = {"share", "shares", "stock", "price", "prices"}
+# Common ways of asking that the shared reader does not strip (kept here, so ask/phrase.py stays the same file in every branch)
+EXTRA_FILLER = {"performing", "performers", "gainers", "losers", "gaining", "losing", "among", "are", "were", "the", "of", "top", "best", "worst",
+                "which", "biggest", "major"}
+OF_FORM = re.compile(r"\b(?:stocks|shares)\s+of\s+(?:the\s+)?(?!(?:the|last|past|this|previous|recent|year|month)\b)([A-Za-z][A-Za-z &-]*?)"
+                     r"(?:\s+(?:companies|firms|makers|sector|industry))?(?=\s+(?:over|in|during|since|this|last|past|so|do|did|done|doing|move|moved|"
+                     r"perform\w*|fare|fared|go|went|gain\w*|fall|fell|rise|rose|rall\w*|slid|drop\w*)\b|\s*[,?.]|\s*$)", re.I)
+VERSUS = re.compile(r"\b(?:compared (?:to|with)|against|versus|vs\.?|than|relative to)\s+(?:the\s+)?([A-Za-z0-9 &-]+?)(?=\s+(?:over|in the|during|since|"
+                    r"this|last|past)\b|\s*[,?.]|\s*$)", re.I)
+RAISED_PRICES = re.compile(r"\b(?:raised|raise|cut|hiked|hike|increased|reduced|lowered)\s+(?:their\s+|its\s+|product\s+)?prices\b", re.I)
 NOT_PRICE = re.compile(r"\b(?:deposits?|employees?|headcount|exports?|imports?|orders?|staff|hiring|capex|production|output|volumes?)\b", re.I)
 
 
@@ -197,13 +206,31 @@ def asks_price_moves(question: str) -> Optional[Dict[str, Any]]:
     period = period_of(q)
     if not period:
         return None
-    phrases = [x for x in F.subject_phrases(q) if x]
+    if RAISED_PRICES.search(q):
+        return None                          # "IT companies raised prices": their products' prices, not their shares
+    versus = None
+    vm = VERSUS.search(q)
+    if vm and not F.NOUN.search(vm.group(1)):
+        versus = resolve(vm.group(1))
+        if not versus or versus.get("names") or not versus.get("levels"):
+            return None                      # compared with something that is not an index FinLit holds levels for: no card
+    of = OF_FORM.search(q)
+    raw = [of.group(1).lower()] if of else F.subject_phrases(q)
+
+    def strip(p: str) -> str:
+        ws = p.split()
+        while ws and (ws[0] in EXTRA_FILLER or ws[0] in F.FILLER):
+            ws.pop(0)
+        return " ".join(ws)
+    phrases = [x for x in (strip(p) for p in raw) if x]
     if not phrases:
         return None
     got = [resolve(x) for x in phrases]
     if any(g is None for g in got) or len({g["code"] + str(g["names"]) for g in got}) != 1:
         return None                          # a word left over, or two groups
-    return dict(got[0], period=period, months=period["months"], why=bool(re.search(r"\bwhy\b|\bwhat (?:drove|caused)\b|\breasons?\b", q, re.I)))
+    if versus and versus["code"] == got[0]["code"]:
+        versus = None
+    return dict(got[0], period=period, months=period["months"], versus=versus, why=bool(re.search(r"\bwhy\b|\bwhat (?:drove|caused)\b|\breasons?\b", q, re.I)))
 
 
 def _pct(a: float, b: float) -> float:
@@ -292,6 +319,11 @@ def card_parts(ask: Dict[str, Any], got: Dict[str, Any], idx: Optional[Tuple[str
     if ask.get("why"):
         points.append("Why they moved: FinLit holds the price moves, not the reasons for them, so it reads none in; the moves themselves are "
                       f"below. {src}")
+    vs = ask.get("versus")
+    if vs:
+        vi = ask.get("versus_change")
+        points.append(f"Against the {vs['index']} index: it moved {_sign(_pct(vi[1], vi[3]))} over the same two sessions ({vi[1]:,.2f} to {vi[3]:,.2f}). "
+                      "[FinLit index history]" if vi else f"Against the {vs['index']} index: its levels for these two sessions are not held.")
     points.append(f"The list: {ask['label']}.")
     if got.get("short"):
         points.append(f"FinLit's daily prices for these companies start on {_day(g0)}, after the period's start ({_day(start)}), so the period "
@@ -365,6 +397,13 @@ async def price_moves_card(gw: Any, conn: Any, question: str) -> Optional[Dict[s
                                got["g0"], got["g1"])
         except ToolError:
             idx = None
+    if ask.get("versus"):
+        from .tools import ToolError
+        try:
+            ask = dict(ask, versus_change=index_change(await gw.json(f"/api/indices/{ask['versus']['levels']}/history", {"years": 2},
+                                                                     subject="FinLit's index history"), got["g0"], got["g1"]))
+        except ToolError:
+            ask = dict(ask, versus_change=None)
     parts = card_parts(ask, got, idx)
     card = {"kind": "pricemoves", "text": A.render(parts), "pages": [{"to": "/indices", "label": "Indices"}], "sources": ["get_stock_quote"],
             "shared": False}

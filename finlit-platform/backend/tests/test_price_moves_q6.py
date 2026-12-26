@@ -325,3 +325,36 @@ def test_the_owners_why_wording_gets_the_moves_and_says_the_reasons_are_not_held
     assert p.lead.startswith("Over the last 3 months (24 Sep 2026 to 24 Dec 2026), the NIFTY IT index moved −4.0%")
     assert p.lead_points[0].startswith("Why they moved: FinLit holds the price moves, not the reasons for them, so it reads none in")
     assert P.period_of("How did IT stocks move in the last month?")["said"] == "the last month"
+
+
+# The coordinator's second read (26 Dec 2026): common forms as exact extras; a comparison with an index held gets that index's change over the
+# same two sessions in one line, anything else no card; "raised prices" is not share prices.
+@pytest.mark.parametrize("q, code", [("Which are the best performing pharma stocks of the last 6 months?", "NIFTYPHARMA"),
+                                     ("Top gainers among metal stocks last month", "NIFTYMETAL"),
+                                     ("How did stocks of IT companies do over the last 3 months?", "NIFTYIT"),
+                                     ("How have shares of banks moved in the last month?", "NIFTYBANK"),
+                                     ("Top losers among pharma stocks this year", "NIFTYPHARMA")])
+def test_common_forms_as_exact_extras(q, code):
+    assert P.asks_price_moves(q)["code"] == code
+
+
+@pytest.mark.parametrize("q", ["How have IT stocks done over the last 3 months compared to gold?", "Which IT companies raised prices in the last 3 months?",
+                               "How have shares of Tata Steel moved in the last month?", "How have stocks of US tech companies done this year?",
+                               "How did IT stocks do versus the US market over the last 3 months?"])
+def test_a_comparison_not_held_raised_prices_and_one_company_are_not_this_card(q):
+    assert P.asks_price_moves(q) is None
+
+
+async def test_a_comparison_with_an_index_held_gets_one_line_over_the_same_sessions():
+    q = "How have IT stocks done over the last 3 months compared to the Nifty 50?"
+    a = P.asks_price_moves(q)
+    assert a["code"] == "NIFTYIT" and a["versus"]["code"] == "NIFTY50" and a["versus"]["levels"] == "NIF50"
+
+    class G(GW):
+        async def json(self, path, params=None, *, method="GET", body=None, subject="That"):
+            if path == "/api/indices/NIF50/history":
+                return {"rows": [{"d": "2026-09-24", "c": 25000.0}, {"d": "2026-12-24", "c": 25500.0}]}
+            return await super().json(path, params, method=method, body=body, subject=subject)
+    c = await P.price_moves_card(G(), Conn(ROWS), q)
+    lines = c["text"].splitlines()
+    assert "- Against the NIFTY 50 index: it moved +2.0% over the same two sessions (25,000.00 to 25,500.00). [FinLit index history]" in lines
