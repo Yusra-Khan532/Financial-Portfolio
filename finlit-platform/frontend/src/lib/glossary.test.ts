@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { LETTERS, TERMS, TOPICS, norm, search } from "./glossary";
 
 describe("glossary", () => {
-  it("has the 1,274 terms, each complete (task #381: the team's 1,000-term glossary added 812; Short selling (reported) added 27 Nov 2026; task #843 added 12; 2 and 20 added 22 Dec 2026)", () => {
-    expect(TERMS.length).toBe(1274);
+  it("has the 1,275 terms, each complete (task #381: the team's 1,000-term glossary added 812; Short selling (reported) added 27 Nov 2026; task #843 added 12; 2 and 20 added 22 Dec 2026)", () => {
+    expect(TERMS.length).toBe(1275);
     TERMS.forEach((t) => expect(t.meaning && t.why && t.how && TOPICS.includes(t.topic) && LETTERS.includes(t.letter)).toBeTruthy());
   });
   it("ignores spaces and punctuation: EV / CFO finds EV/CFO", () => {
