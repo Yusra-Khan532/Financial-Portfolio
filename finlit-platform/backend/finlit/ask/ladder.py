@@ -622,6 +622,120 @@ def _face_money(v: Any) -> str:
     return f"₹{f:g}"
 
 
+# B7's review of #2697 (26 Dec 2026): the Glossary lead was only for the measures in SUBJECTS; "What is a combined ratio? Raksha General
+# Insurance reports it." got the bare price card. The term of any definition-shaped question is looked up (the shapes of B7's
+# companyexplain.concept_term, the term ending at a comma or semicolon: "What is average selling price, as Rath Motors uses it?"). Every gap
+# is bounded ({1,60}), so the pattern stays linear on a long question (tests/test_ladder_regex_time_own.py).
+_CONCEPT_TERM = re.compile(
+    r"^\s*(?:what\s+(?:does|do)\s+(?P<a>[^?.!,;]{1,60}?)\s+(?:mean|stand\s+for)\b|what\s+is\s+meant\s+by\s+(?P<b>[^?.!,;]{1,60})|"
+    r"(?:define|meaning\s+of|explain(?:\s+the\s+(?:term|concept|idea)(?:\s+of)?)?)\s+(?P<c>[^?.!,;]{1,60})|"
+    r"what(?:'s|\s+is|\s+are)\s+(?P<d>[^?.!,;]{1,60}?)\s*(?:[?,;]|$))", re.I)
+
+
+def concept_term(question: str) -> Optional[str]:
+    """The term a definition-shaped question asks about ("What does ANDA mean?", "What is working capital? I saw it in X's report"), its
+    article taken off, or None. Whether it is a Glossary term is the caller's look-up. Pure: tested."""
+    m = _CONCEPT_TERM.match(question or "")
+    if not m:
+        return None
+    t = next((g for g in m.groups() if g), "") or ""
+    t = re.sub(r"^(?:an?|the)\s+", "", t.strip(), flags=re.I).strip(" '\"")
+    return t or None
+
+
+UNHELD_REGISTRY = "{term}, as FinLit's KPI registry defines it: {meaning} [FinLit KPI registry: {term}]"
+UNHELD_NO_ENTRY = "FinLit's Glossary holds no entry for {term} yet, so its meaning is not given here; the nearest facts FinLit has follow."
+
+
+def _asked_term(question: str, named: bool = False) -> Optional[str]:
+    """The term asked, or None when the question asks a figure: "HDFC Bank's NIM", "the face value of TCS", the member's own ("the Sharpe ...
+    of my portfolio", PRT-11), or "the <measure>" asked about a named company ("What is the promoter holding, and how much is pledged?" on a
+    company's page, COM-30)."""
+    term = concept_term(question)
+    if not term or re.search(r"'s\b|\b(?:of|for)\s+\S", term, re.I) or re.search(r"\b(?:my|mine)\b", question or "", re.I):
+        return None
+    if named and re.match(r"\s*what(?:'s|\s+is|\s+are)\s+the\s", question or "", re.I):
+        return None
+    return term
+
+
+def meaning_lead(question: str, lines: Sequence[str], defined: Optional[Dict[str, Any]] = None, named: bool = False) -> Optional[str]:
+    """Said first when the question asks what a term means: the Glossary's meaning; else the Industry KPI registry's definition (registry_def);
+    else, when term_meaning_of found the term names no company (`defined`), that the Glossary holds no entry for it.
+    None when no term is asked, when a line shown already gives the meaning, or when nothing was looked up (a company name or a phrase is
+    never told it has no entry). Pure over the Glossary file: tested."""
+    term = _asked_term(question, named)
+    if not term:
+        return None
+    shown = "\n".join(lines).lower()
+    t = _glossary_of(term)
+    if t:
+        meaning = str(t["meaning"]).strip()
+        return None if meaning[:60].lower() in shown else UNHELD_MEANING.format(term=t["term"], meaning=meaning) + " The nearest facts FinLit has follow."
+    r = registry_def(term)
+    if r:
+        meaning = r["meaning"]
+        return None if meaning[:60].lower() in shown else UNHELD_REGISTRY.format(term=r["term"], meaning=meaning) + " The nearest facts FinLit has follow."
+    if defined and defined.get("none"):
+        return UNHELD_NO_ENTRY.format(term=term)
+    return None
+
+
+def _norm_term(x: Any) -> str:
+    return " ".join(re.sub(r"s\b", "", w) for w in re.findall(r"[a-z0-9]+", str(x or "").lower()))
+
+
+def registry_def(term: str, kpis: Optional[Sequence[Any]] = None) -> Optional[Dict[str, Any]]:
+    """The Industry KPI registry measure whose name is the term ("average selling price" is "Average selling price (ASP)", "combined ratio"),
+    with its definition; across every industry unless `kpis` [(industry name, kpi)] is given. Several industries with different definitions:
+    the first, with its industry named. Pure: tested."""
+    want = _norm_term(term)
+    if not want:
+        return None
+    if kpis is None:
+        from ..kpireg import registry as R
+        kpis = [(ind.name, k) for ind in R.INDUSTRIES for k in ind.kpis]
+    hits = []
+    for ind_name, k in kpis:
+        name, d = str(getattr(k, "name", "") or ""), str(getattr(k, "definition", "") or "").strip()
+        n = _norm_term(name)
+        if d and n and (n == want or re.search(rf"(?:^| ){re.escape(want)}(?: |$)", n) or n.split(" (")[0] == want):
+            hits.append((ind_name, name, d))
+    if not hits:
+        return None
+    ind_name, name, d = hits[0]
+    if len({h[2] for h in hits}) > 1:
+        name = f"{name} (for {ind_name})"
+    return {"term": name, "meaning": d}
+
+
+async def term_meaning_of(gw: Any, question: str, who: Sequence[str], until: float) -> Optional[Dict[str, Any]]:
+    """For a term asked in a definition shape that neither the Glossary nor the KPI registry holds, in a question that names a company ("What
+    does ANDA mean? Dhanvantari Labs keeps filing them"): {"none": True} when the term itself names no company (companies.find), so the reply
+    says the Glossary holds no entry for it. Never for a question naming no company: "What is India VIX now" or "What is the dollar-rupee rate
+    today" ask a figure, not a term (the 623-question bank). None otherwise, or when the index cannot be read in time; never raises."""
+    term = _asked_term(question, bool(who))
+    if not who or not term or _glossary_of(term) or registry_def(term):
+        return None
+
+    async def read() -> Optional[Dict[str, Any]]:
+        from . import companies as C
+        names, symbols = await C.load(gw)
+        if not names or C.find(term, names, symbols, limit=1):
+            return None             # the index not read, or the "term" is a company: never told it has no entry
+        return {"none": True}
+    try:
+        return await asyncio.wait_for(read(), timeout=max(0.5, min(3.0, until - time.monotonic())))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _own_lead(gap: str) -> bool:
+    """The gap line is one this rung wrote from a definition or a filing (meaning_lead, face_line), not a "holds nothing" line. Pure."""
+    return any(x in gap for x in (" as FinLit's Glossary defines it:", " as FinLit's KPI registry defines it:", "'s shares have a face value of ")) \
+        or gap.startswith("FinLit's Glossary holds no entry for ")
+
+
 def face_line(face: Dict[str, Any]) -> str:
     """The face value FinLit read from the company's latest results filing (resultsread: filing_statement_rows.row["faceValue"]), with the
     filing's date, page and link; a split recorded after that filing is said, and a new face value only when the split's own row gives it
@@ -639,7 +753,8 @@ def face_line(face: Dict[str, Any]) -> str:
     return line
 
 
-def unheld(question: str, lines: Sequence[str], face: Optional[Dict[str, Any]] = None) -> Optional[str]:
+def unheld(question: str, lines: Sequence[str], face: Optional[Dict[str, Any]] = None,
+           defined: Optional[Dict[str, Any]] = None, named: bool = False) -> Optional[str]:
     """The line said first when the question names a measure (SUBJECTS) that no line shown carries; None when every measure named is there.
     OWN-AI (B7's set 4, 26 Dec 2026): a question about what one measure means ("What is a net interest margin, X's report keeps using it")
     asks no figure, so it is never told FinLit "holds nothing on" it when the Glossary explains the term: the Glossary's meaning leads instead
@@ -648,6 +763,10 @@ def unheld(question: str, lines: Sequence[str], face: Optional[Dict[str, Any]] =
     Pure over the Glossary file: tested."""
     body = "\n".join(lines)
     missing = [label for label, rx in SUBJECTS if rx.search(question or "") and not rx.search(body)]
+    if not (missing == ["face value"] and face and face.get("value")):
+        lead = meaning_lead(question, lines, defined, named)    # any term asked in a definition shape (B7's review), SUBJECTS or not
+        if lead:
+            return lead
     if not missing:
         return None
     if len(missing) == 1:
@@ -3687,7 +3806,8 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
                 links = [x for x in links if x.get("to") != "/documents"]
             written = faq_answers(question, lines)        # a Learn FAQ written for this question is shown: FinLit holds the answer (M6-28)
             face = await face_value_of(gw, who, until) if not written and _FACE_RX.search(question or "") else None
-            gap = None if written else unheld(question, lines, face)
+            defined = await term_meaning_of(gw, question, who, until) if not written else None
+            gap = None if written else unheld(question, lines, face, defined, named=bool(who))
             kept = None if written else not_kept(question)
             if kept and not gap:
                 gap = kept.replace("; nothing is guessed.", "; the nearest facts it has follow.")
@@ -3701,7 +3821,10 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             # that industry: both are built for the question, so only the open search's Learn lines go through the on-topic guard (train 18,
             # 22 Dec 2026: the guard hid the Fertilizers doc's excerpt from "Which fertilizer companies grew fastest?")
             learn_only = all(n == "search_documents" and not (a or {}).get("industry_doc") for n, a in used)
-            score = topic_score(question, plain, " ".join(who)) if learn_only else None      # judged on the held lines, never on their layout
+            # judged on the held lines, never on their layout, nor on a lead this rung wrote itself (a Glossary or registry meaning, the face value):
+            # the term's own words would lift the score of off-topic Learn lines (the 623 bank, 26 Dec 2026)
+            judged = "\n".join([intro, ""] + lines).strip() if gap and _own_lead(gap) else plain
+            score = topic_score(question, judged, " ".join(who)) if learn_only else None
             if score is None or score >= _on_topic_min():
                 if shaped:                  # judged as read; then the Context and Watch of the doc behind it (ask/nearest, OWN-AI, 24 Dec 2026)
                     from . import nearest

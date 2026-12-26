@@ -34,9 +34,11 @@ def test_face_value_not_held_says_where_it_is_printed_and_what_it_means(q):
     assert "Face value, as FinLit's Glossary defines it: The nominal value of a share" in got
 
 
-def test_a_line_shown_that_carries_the_measure_still_says_nothing():
-    assert L.unheld("What is face value?", CARD + ["- Face value: ₹1 per share"]) is None
-    assert L.unheld("What is a net interest margin?", ["- HDFC Bank's NIM was 3.4% in Jul-Sep 2026"]) is None
+def test_a_line_shown_that_already_gives_the_meaning_says_nothing_and_a_figure_line_does_not_answer_what_it_means():
+    assert L.unheld("What is face value?", CARD + ["- Face value: The nominal value of a share printed in the company's records, such as ₹1"]) is None
+    assert L.unheld("HDFC Bank face value", CARD + ["- Face value: ₹1 per share"]) is None             # a figure asked and shown
+    got = L.unheld("What is a net interest margin?", ["- HDFC Bank's NIM was 3.4% in Jul-Sep 2026"])    # a figure is not what it means
+    assert got.startswith("Net interest margin (NIM), as FinLit's Glossary defines it:")
 
 
 def test_two_measures_missing_keep_the_plain_line():
@@ -47,6 +49,8 @@ def test_two_measures_missing_keep_the_plain_line():
 def test_the_glossary_not_read_gives_the_plain_line(monkeypatch):
     from finlit.ask import cards
     monkeypatch.setattr(cards, "term_of", lambda t: (_ for _ in ()).throw(RuntimeError("no file")))
+    assert L.unheld("What is a net interest margin?", CARD).startswith("Net interest margin, as FinLit's KPI registry defines it:")
+    monkeypatch.setattr(L, "registry_def", lambda term, kpis=None: None)
     assert L.unheld("What is a net interest margin?", CARD) == \
         "FinLit's data read for this holds nothing on net interest margin; the nearest facts it has follow."
 
@@ -127,3 +131,54 @@ async def test_face_value_of_reads_the_newest_current_filing_row_and_later_split
     assert "superseded_at IS NULL" in sql and "ORDER BY period_end DESC" in sql and gw.paths == ["/api/stocks/HDFCBANK/events"]
     assert await L.face_value_of(_GW(None, []), ["HDFCBANK"], time.monotonic() + 5) is None          # no row holds it
     assert await L.face_value_of(gw, ["HDFCBANK", "TCS"], time.monotonic() + 5) is None              # not exactly one company
+
+
+# ------------------------------------------------------------------------------------------------ any term (B7's review of #2697)
+# B7's 60-question bank: all 4 concept questions got the bare price card, their terms not being in SUBJECTS.
+@pytest.mark.parametrize("q,lead", [
+    ("What is a combined ratio? Raksha General Insurance reports it.", "Combined ratio, as FinLit's KPI registry defines it:"),
+    ("What does ANDA mean? Dhanvantari Labs keeps filing them", "as FinLit's KPI registry defines it: Abbreviated new drug applications"),
+    ("What is average selling price, as Rath Motors uses it?", "Average selling price, as FinLit's KPI registry defines it:"),
+    ("What is working capital? I saw it in Yantra Engineering's report", "Working capital, as FinLit's Glossary defines it:"),
+    ("What does operating leverage mean?", "Operating leverage, as FinLit's Glossary defines it:"),
+])
+def test_any_term_asked_in_a_definition_shape_leads_with_the_glossary_or_the_registry(q, lead):
+    got = L.unheld(q, CARD)
+    assert lead in got and "holds nothing" not in got and ("[FinLit Glossary: " in got or "[FinLit KPI registry: " in got)
+
+
+@pytest.mark.parametrize("q,term", [("What is a combined ratio? X reports it.", "combined ratio"), ("What does ANDA mean?", "ANDA"),
+                                    ("What is average selling price, as Rath Motors uses it?", "average selling price"),
+                                    ("Define free float", "free float"), ("What is meant by book value?", "book value"),
+                                    ("How did TCS do?", None), ("Why did HDFC Bank fall?", None)])
+def test_the_term_of_a_definition_shaped_question(q, term):
+    assert L.concept_term(q) == term
+
+
+def test_a_term_no_source_holds_says_the_glossary_has_no_entry_only_when_it_names_no_company():
+    q = "What is a widget yield? Rath Motors mentions it."
+    assert L.unheld(q, CARD) is None                                                        # nothing looked up: nothing said about an entry
+    assert L.unheld(q, CARD, None, {"none": True}) == ("FinLit's Glossary holds no entry for widget yield yet, so its meaning is not given here; "
+                                                       "the nearest facts FinLit has follow.")
+
+
+async def test_term_meaning_of_says_no_entry_only_with_a_company_named_and_never_for_a_company_name(monkeypatch):
+    import time
+    from finlit.ask import companies as C
+
+    async def load(gw):
+        return C.index_from([["HDFCBANK", "HDFC Bank Ltd"], ["RATH", "Rath Motors Ltd"]])
+    monkeypatch.setattr(C, "load", load)
+    t = time.monotonic() + 5
+    assert await L.term_meaning_of(object(), "What is a widget yield? Rath Motors mentions it.", ["RATH"], t) == {"none": True}
+    assert await L.term_meaning_of(object(), "What is HDFC Bank?", ["HDFCBANK"], t) is None                   # the "term" is a company
+    assert await L.term_meaning_of(object(), "What is India VIX now, and what does a high reading mean?", [], t) is None   # bank MKT-21
+    assert await L.term_meaning_of(object(), "What is the dollar-rupee rate today?", [], t) is None                       # bank CUR-01
+    assert await L.term_meaning_of(object(), "What is working capital? Rath Motors", ["RATH"], t) is None     # the Glossary holds it
+    assert await L.term_meaning_of(object(), "How did TCS do?", ["TCS"], t) is None                           # no definition shape
+
+
+def test_a_lead_written_here_is_told_apart_from_a_holds_nothing_line():
+    assert L._own_lead(L.unheld("What is working capital?", CARD)) and L._own_lead(L.unheld("HDFC Bank face value", CARD, FACE))
+    assert L._own_lead(L.UNHELD_NO_ENTRY.format(term="x"))
+    assert not L._own_lead(L.unheld("What is HDFC Bank's net interest margin?", CARD))
