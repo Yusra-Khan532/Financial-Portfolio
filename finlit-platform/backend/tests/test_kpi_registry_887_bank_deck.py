@@ -98,7 +98,8 @@ def test_the_job_reads_banks_presentations_with_this_reader_and_results_first():
             ({"link": "nofile", "kind": R.DECK, "filed": None}, "x", None),
             ({"link": "res-new", "kind": R.RESULTS, "filed": date(2026, 10, 30)}, "x", None),
             ({"link": "deck-old", "kind": R.DECK, "filed": date(2026, 7, 21)}, "x", None)]
-    assert [t[0]["link"] for t in S.order(todo)] == ["res-new", "res-old", "deck-new", "deck-old", "nofile"]
+    # the latest season first (26 Dec, train 36), results first within it and within the older filings; no filing date last
+    assert [t[0]["link"] for t in S.order(todo, date(2026, 12, 26))] == ["res-new", "deck-new", "res-old", "deck-old", "nofile"]
 
 
 def test_the_sample_route_knows_the_bank_deck_reader():

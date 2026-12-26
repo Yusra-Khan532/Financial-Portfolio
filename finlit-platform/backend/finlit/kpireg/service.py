@@ -468,7 +468,8 @@ async def _symbols(conn: Any, industry: str) -> List[str]:
 # listing_quotes), so the banks members ask about are read in the first run, not after every smaller bank's later filing (#887, 26 Dec 2026)
 SEASON_DAYS = 120
 ORDER = (f"ORDER BY (d.filed >= current_date - {SEASON_DAYS}) DESC NULLS LAST, "
-         f"(CASE WHEN d.filed >= current_date - {SEASON_DAYS} THEN q.market_cap END) DESC NULLS LAST, d.filed DESC NULLS LAST, d.link")
+         f"(CASE WHEN d.filed >= current_date - {SEASON_DAYS} THEN q.market_cap END) DESC NULLS LAST, (d.kind = '{R.RESULTS}') DESC, "
+         "d.filed DESC NULLS LAST, d.link")
 PENDING = ("FROM document_pages d LEFT JOIN kpi_rule_reads r ON r.link = d.link LEFT JOIN listing_quotes q ON q.symbol = d.symbol "
            "WHERE d.kind = ANY($1::text[]) AND d.symbol = ANY($2::text[]) AND (r.link IS NULL OR r.reader IS DISTINCT FROM $3)")
 
@@ -486,7 +487,7 @@ def _key(t: Any, since: date) -> Tuple[bool, bool, float, int]:
     filed = t["filed"]
     season = bool(filed and filed >= since)
     cap = _get(t, "market_cap") if season else None
-    return (t["kind"] != R.RESULTS, not season, -(float(cap) if cap is not None else -1.0), -(filed or date.min).toordinal())
+    return (not season, -(float(cap) if cap is not None else -1.0), t["kind"] != R.RESULTS, -(filed or date.min).toordinal())
 
 
 def _get(t: Any, k: str) -> Any:
@@ -497,9 +498,11 @@ def _get(t: Any, k: str) -> Any:
 
 
 def order(todo: Sequence[Tuple[Any, str, Any]], today: Optional[date] = None) -> List[Tuple[Any, str, Any]]:
-    """The run's reading order. Each reader's own documents: results filings first (the ratios a regulator's format requires), then the
-    presentations and calls; within each, the latest season (filed in the last SEASON_DAYS) first, largest company first (market value; a
-    company without one after those with one), then newest; an older filing after the season's, newest first; no filing date last. The readers then take turns, one document each, in
+    """The run's reading order. Each reader's own documents: the latest season (filed in the last SEASON_DAYS) first, largest company first
+    (market value; a company without one after those with one); a company's results filing before its presentation and call (the ratios a
+    regulator's format requires), then newest; an older filing after the season's, results first, newest first; no filing date last. So the
+    largest company's presentation is read before a small company's results filing (26 Dec: UltraTech's presentation waited behind every
+    cement results filing). The readers then take turns, one document each, in
     READERS' order (the banks', insurers' and lenders' formats first; a reader not listed after them), so one industry's newer filings never
     fill a run and leave another reader's older ones unread (23 Dec 2026: the banks' October results filings were not reached in two runs).
     Pure: tested."""

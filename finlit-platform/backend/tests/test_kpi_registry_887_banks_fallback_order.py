@@ -93,3 +93,25 @@ def test_the_largest_banks_are_read_in_the_first_run_instead_of_several():
         took = newest_first(left)[:6]
         left = [t for t in left if t not in took]
     assert after == 1 and before >= 20, (before, after)                # measured: the largest banks first run vs about 27 runs before
+
+
+def test_roa_is_read_from_its_own_line_only_and_roe_from_its_own_both_ways():
+    # the layout that misled bank-deck-2 (a made-up page): both lines, one after the other, in either order
+    for body in ("ROA (%) 1.17 1.11 1.19\nROE (%) 19.0 18.5 18.9\n", "ROE (%) 19.0 18.5 18.9\nROA (%) 1.17 1.11 1.19\n"):
+        got = _kpis(H + body)
+        assert got[("roa", "Q2 FY27")] == 1.19 and got[("roe", "Q2 FY27")] == 18.9, body
+    assert ("roe", "Q2 FY27") not in _kpis(H + "ROA (%) 1.17 1.11 1.19\n")              # RoA alone: no RoE
+    assert ("roa", "Q2 FY27") not in _kpis(H + "ROE (%) 19.0 18.5 18.9\n")              # RoE alone: no RoA
+    roa = next(s.label for s in BD.SPECS if s.kpi == "roa")
+    assert roa.search("RoAA 1.1%") and roa.search("Return on average assets 1.1%")
+    assert not roa.search("RoAE 15.2%") and not roa.search("Return on average equity 15.2%") and not roa.search("ROE (%) 19.0")
+
+
+def test_the_largest_companys_presentation_is_read_before_a_small_companys_results_and_its_own_results_first():
+    def d(link, kind, filed, mcap):
+        return ({"link": link, "kind": kind, "filed": filed, "market_cap": mcap}, "cement-deck-2", None)
+    todo = [d("small-results", R.RESULTS, date(2026, 11, 10), 5e10), d("big-deck", R.DECK, date(2026, 10, 19), 3e12),
+            d("big-results", R.RESULTS, date(2026, 10, 19), 3e12), d("big-call", R.CALL, date(2026, 10, 21), 3e12),
+            d("old-results", R.RESULTS, date(2026, 7, 20), 3e12), d("old-deck", R.DECK, date(2026, 7, 25), 3e12)]
+    assert [t[0]["link"] for t in S.order(todo, TODAY)] == ["big-results", "big-call", "big-deck", "small-results", "old-results", "old-deck"]
+    assert "(d.kind = 'Results filing') DESC" in S.ORDER and S.ORDER.index("market_cap") < S.ORDER.index("d.kind")
