@@ -138,25 +138,52 @@ def _gkey(s: str) -> str:
 
 
 def glossary_index() -> Dict[str, Dict[str, Any]]:
+    """Every name an entry may be asked by -> the entry. An entry's own name (and its name without brackets) is taken first, then the short forms
+    in aliases, then the short forms in its name's brackets, so an exact name never loses to another entry's alias ("Other income", "Stock (share)"; the
+    coordinator's live fault of 26 Dec 2026: "What is a stock?" gave Inventory)."""
     if not _GLOSS:
         from .pages import glossary_terms
         idx: Dict[str, Dict[str, Any]] = {}
-        for t in glossary_terms():
-            for name in [t.get("term", ""), *(t.get("aliases") or [])]:
-                k = _gkey(name)
-                if len(k) >= 2:
-                    idx.setdefault(k, t)
-                    bare = _gkey(re.sub(r"\s*\([^)]*\)\s*", " ", name))   # "Accounts receivable (debtors)" is also "accounts receivable"
-                    if len(bare) >= 2:
-                        idx.setdefault(bare, t)
+        terms = glossary_terms()
+
+        def put(name: str, t: Dict[str, Any]) -> None:
+            k = _gkey(name)
+            if len(k) >= 2:
+                idx.setdefault(k, t)
+                bare = _gkey(re.sub(r"\s*\([^)]*\)\s*", " ", name))   # "Accounts receivable (debtors)" is also "accounts receivable"
+                if len(bare) >= 2:
+                    idx.setdefault(bare, t)
+        for t in terms:
+            put(t.get("term", ""), t)
+        for t in terms:
+            for name in t.get("aliases") or []:
+                put(name, t)
+        for t in terms:                          # the short forms in a name's brackets only fill gaps ("Nifty 500, Midcap 150, Smallcap 250")
+            for short in re.findall(r"\(([^()]*)\)", t.get("term", "")):
+                put(short, t)
         _GLOSS["idx"] = idx
     return _GLOSS["idx"]
+
+
+# Everyday words with a commoner investor meaning than the entry an alias would give (the coordinator, 26 Dec 2026): the entry a beginner means,
+# or None for no card. "Inventory" only when the question says inventory, stock-in-trade or stock on the balance sheet. A rule that a one-word
+# question never reaches a multi-word entry through part of its name was measured on every Glossary form and lost 100+ right answers ("Sharpe",
+# "Cash", "Breakout"), so the words are listed here instead.
+EVERYDAY = {"stock": "Stock (share)", "stocks": "Stock (share)", "security": "Securities", "securities": "Securities", "interest": None,
+            "gross margin": "Gross profit margin", "term deposit": "Fixed deposit", "industry breadth": "Stocks rising (industry breadth)",
+            "leverage ratio": "Leverage multiple"}
+INVENTORY = re.compile(r"\bstock[- ]in[- ]trade\b|\bstocks? (?:on|in) (?:the|a|its) balance sheet\b", re.I)
 
 
 def term_of(text: str) -> Optional[Dict[str, Any]]:
     """The Glossary entry whose name or alias is exactly this text (an article or 'ratio' around it is allowed). Pure over the data file: tested."""
     t = re.sub(r"^(?:an?|the)\s+", "", (text or "").strip().strip("?.!\"' ").lower())
     idx = glossary_index()
+    if INVENTORY.search(t):
+        return idx.get(_gkey("inventory"))
+    if t in EVERYDAY:
+        name = EVERYDAY[t]
+        return idx.get(_gkey(name)) if name else None
     for cand in (t, re.sub(r"\s+ratio$", "", t), t + " ratio", re.sub(r"s$", "", t)):
         hit = idx.get(_gkey(cand))
         if hit:
@@ -165,7 +192,7 @@ def term_of(text: str) -> Optional[Dict[str, Any]]:
 
 
 _DEFINE = [re.compile(p, re.I) for p in (
-    r"^(?:what|wat|wht)(?:'s|\s+is|\s+are)\s+(?:an?\s+|the\s+)?(?:meaning\s+of\s+|term\s+|concept\s+of\s+)?(?P<t>[^?]{2,60}?)"
+    r"^(?:what|wat|wht)(?:'s|\s+is|\s+are)\s+(?:an?\s+|the\s+)?(?:meaning\s+of\s+|term\s+(?!deposits?\b|loans?\b|insurance\b|plans?\b)|concept\s+of\s+)?(?P<t>[^?]{2,60}?)"
     r"(?:\s*,?\s*(?:and\s+)?(?:how\s+(?:is\s+it|are\s+they|is\s+this)\s+(?:calculated|measured|computed|worked\s+out|read)|how\s+does\s+it\s+work|"
     r"why\s+(?:does\s+it|do\s+they|is\s+it)\s+(?:matter|important)|explained\s+(?:simply|in\s+plain\s+words)|in\s+plain\s+words|"
     r"(?:explained\s+)?with\s+an?\s+(?:simple\s+|investing\s+|real\s+|everyday\s+)?example))?\s*\??$",
