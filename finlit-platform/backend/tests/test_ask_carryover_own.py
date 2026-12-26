@@ -294,3 +294,25 @@ async def test_a_question_back_is_served_alike_on_the_engine_failure_path_and_wi
     assert a["engine"] == b["engine"] == "clarify" and b["fallback"] == "clarify" and b["counted"] is False
     assert no_key_kinds == kinds == ["clarify"]                      # served as a question back on both paths, never "fallback"
     await m.aclose()
+
+
+@pytest.mark.integration
+async def test_detailed_a_second_question_with_no_key_gets_the_card(app, monkeypatch):  # noqa: F811
+    """With B3's depth gate (#2679): under Detailed with no writer (no key), a chat's second question is served its card."""
+    seen = _cards(monkeypatch)
+    monkeypatch.setattr(C, "load", lambda gw: _index())
+    monkeypatch.setenv(explain.ENV, "on")
+    m = await signed_in(app, "carry10@example.com", plan="gold")
+    r, ev = await ask(m, "What is TCS's P/E?", depth="deep", history=_hist((C1[0], "Dixon makes electronics.")))
+    assert _done(ev).get("engine") == "card" and seen == ["What is TCS's P/E?"]
+    await m.aclose()
+
+
+@pytest.mark.integration
+async def test_switch_off_detailed_with_history_gets_no_card_as_on_main(app, monkeypatch):  # noqa: F811
+    seen = _cards(monkeypatch)
+    monkeypatch.delenv(explain.ENV, raising=False)
+    m = await signed_in(app, "carry11@example.com", plan="gold")
+    r, ev = await ask(m, "What is TCS's P/E?", depth="deep", history=_hist((C1[0], "Dixon makes electronics.")))
+    assert seen == [] and _done(ev).get("engine") != "card"
+    await m.aclose()
