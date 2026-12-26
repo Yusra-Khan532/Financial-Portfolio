@@ -47,7 +47,7 @@
    "title": "India-specific framework",
    "access": "paid",
    "lead": "Regulation 44 of the SEBI (Mutual Funds) Regulations, 2026 caps the load at 3% and gives it to the scheme; regulation 46 and SEBI's Master Circular set the 3-working-day payment limit and 15% interest.",
-   "body_html": "<h3>The legal frame</h3>\n<p>Two texts hold most of the rules. The <b>SEBI (Mutual Funds) Regulations, 2026</b>, in force since 1 April 2026, set the principles. The <b>Master Circular for Mutual Funds</b> of 20 March 2026 holds the detail and gathers SEBI's earlier circulars. Below them, each scheme's information document (SID) and the fund house's statement of additional information (SAI) state what that scheme does. <a href=\"/learn/knowledge/mutual-funds/scheme-documents-sid-kim-sai\">Scheme Documents: SID, KIM and SAI</a> describes how to read them.</p>\n<h3>Exit load: who decides and where it goes</h3>\n<p>Regulation 44(4) sets the ceiling, and the fund house sets the schedule under it. Five limits apply to that choice, all in para 11.7 of the Master Circular.</p>\n<ul><li><b>The scheme gets the money.</b> Goods and services tax on the load is paid out of the load itself, and the net amount is credited to the scheme. The investor does not pay the tax on top.</li>\n<li><b>No distinction by amount.</b> A fund house may not charge large and small investors different loads according to how much they put in. SEBI wrote this rule in August 2009. In July 2010 it repeated it after observing different loads for SIP and other investors.</li>\n<li><b>Parity at portfolio level.</b> The same treatment runs across all classes of unitholders in one portfolio.</li>\n<li><b>New money only.</b> A new or higher load applies to prospective investments. Units already held keep the load they were bought with.</li>\n<li><b>Disclosure.</b> A change needs an addendum on the website and attached to the scheme documents, and account statements show the load that applies.</li></ul>\n<p>A SIP raises a question the circular does not spell out: which day's load governs an instalment? The documents answer it. HDFC Large Cap Fund, HDFC Corporate Bond Fund and two DSP schemes apply the load in force when the systematic plan was registered. This is not uniform. When the graded liquid fund load came in on 20 October 2019, DSP Liquid Fund applied it to later instalments of plans registered earlier, and Axis Liquid Fund to transfers and withdrawals falling due from that date under plans already registered. Withdrawal and transfer plans have their own points, covered in <a href=\"/learn/knowledge/mutual-funds/swp-and-stp\">SWP and STP</a>.</p>\n<p>Schemes with an exit load were for years allowed to charge an additional 5 basis points (0.05 of a percentage point) a year in expenses. SEBI's 2023 consultation paper compared the two flows for 2021-22. The extra expense charged to those schemes was ₹735 crore, and the exit load they collected was around ₹611 crore. The allowance cost investors ₹124 crore more than the load brought back, or 1.20 times as much. SEBI's board approved removing the allowance on 17 December 2025.</p>\n<h3>Redemption: what the rules protect</h3>\n<p><b>Where the money may go.</b> Payment goes only to the registered and verified bank account. For a platform outside the exchanges it moves straight from the scheme's account to the investor's. For a redemption through an exchange platform the clearing corporation pays the investor directly. Since 1 April 2022 no broker, distributor or platform may pool investors' money or units on the way; registered portfolio managers are outside that ban.</p>\n<p><b>A recent change of bank account slows things.</b> Fund houses set a waiting period against fraud. TRUST Mutual Fund follows a cooling period of 10 calendar days when a change of bank details arrives with a redemption request or a few days before it. UTI Mutual Fund asks for the change at least 10 calendar days ahead, and otherwise pays into the new account after a 10-day cooling period. These are fund house terms and differ from the SEBI limit.</p>\n<p><b>Unauthorised redemptions.</b> The fund house has to compensate a unitholder's loss from an unauthorised transaction caused by fraud, negligence or deficiency on its side or by persons it uses, whether or not the unitholder reports the fraud. Transactions done by an investment adviser while serving the unitholder are left out.</p>\n<p><b>Minors.</b> Proceeds go to the minor's verified bank account, whoever paid for the units. When the minor turns major, no further transactions are allowed until KYC and bank details are renewed and the status is changed.</p>\n<p><b>Minimum amounts.</b> These are set by the scheme. The documents read show ₹100 at HDFC Large Cap Fund, ₹1,000 at Franklin India Flexi Cap Fund, ₹5,000 or one unit at SBI Overnight Fund, and no minimum at Axis Flexi Cap Fund.</p>\n<h3>Instant access</h3>\n<p>Overnight and liquid schemes may offer an instant access facility, in which the money is credited on the day of the request. Four conditions define it. It is only for resident individuals. It works only online. It is limited to ₹50,000 or 90% of the latest value of the investment, whichever is lower, per day, per scheme and per investor. And its NAV is the lower of two, so speed has a small price.</p>\n<ul><li>Request up to 3:00 p.m.: the lower of the previous calendar day's NAV and the same day's.</li>\n<li>Request after 3:00 p.m.: the lower of the same day's NAV and the next calendar day's.</li></ul>\n<p>A holding of ₹40,000 allows ₹36,000. A holding of ₹1,00,000 would allow ₹90,000 on the 90% test, so the ₹50,000 limit binds. The two tests meet at about ₹55,556. The money has to come from the scheme's own available funds, because borrowing for this purpose is barred. The documents say when the facility may be suspended, and a request is then handled as an ordinary redemption. DSP Liquid Fund, for example, offers it in its growth option from ₹100 upwards, at all times, and leaves out demat units, pledged units and units not yet cleared.</p>\n<h3>Settlement: rule, promise and practice</h3>\n<p>Three different things are often run together. The <b>rule</b> is SEBI's outer limit, and its breach carries interest. A <b>promise</b> is what a scheme's own document says. <b>Practice</b> is what usually happens.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Scheme type</th><th>SEBI's limit</th><th>What documents read for this page say</th></tr></thead><tbody><tr><td>Equity, debt and hybrid schemes</td><td>3 working days</td><td>Franklin India Flexi Cap Fund: 2 days, citing AMFI guidelines of 27 January 2023</td></tr><tr><td>Liquid</td><td>3 working days</td><td>DSP Liquid Fund: within 1 business day of acceptance</td></tr><tr><td>At least 80% of assets in permitted overseas investments</td><td>5 working days</td><td>Mirae Asset NYSE FANG+ ETF Fund of Fund: 4 business days; Axis Global Equity Alpha Fund of Fund: five working days</td></tr><tr><td>Payment by cheque or demand draft because electronic transfer is not possible</td><td>Time allowed in AMFI's list of exceptional circumstances</td><td>UTI Arbitrage Fund: 2 additional working days</td></tr></tbody></table></div>\n<p>SEBI's circular of 25 November 2022 set the 3-day and 5-day limits. They are counted in working days from the date of redemption. The interest rule in para 15.4 counts from the date the request is received. If a payment misses a fund's own 2-day promise and arrives on the third working day, the limit has not been breached and the 15% is not due under it.</p>\n<p>As for practice, FinLit found no official figures on how many days redemptions actually take. The 2-day cycle rests on an AMFI guideline that FinLit has seen only as quoted in a scheme document. A published target is not a measured result.</p>\n<p>Everyone who redeems on the same terms is paid on the same day. SEBI's letter of 30 September 2024 requires a uniform payout on a single day and bars early payment to the few who ask for it. Beyond interest, a fund house that pays late may face action by SEBI under regulation 46(3).</p>\n<p>The settlement of the fund's own trades sits behind these limits. SEBI let exchanges offer T+1 settlement in shares, payment one working day after the trade, by a circular of 7 September 2021. A circular of 10 December 2024 calls T+1 the existing cycle for the equity cash market and extends an optional same-day (T+0) cycle in stages to the top 500 shares. A fund that sells shares today to meet redemptions therefore has the cash within its own payment limit.</p>\n<h3>Money that nobody claims</h3>\n<p>If a payment is not encashed or the bank account is closed, the amount becomes unclaimed. After 90 calendar days, and not later than 105, it moves to a separate plan of an overnight, liquid or money market scheme. That plan charges no exit load, and its base expense ratio is capped at the direct plan's ratio or 50 basis points, whichever is lower.</p>\n<p>The deadline for the investor is about income and not about the money itself. A claim within 3 years brings the amount and all the income earned on it. A later claim brings the amount and the income up to the end of the third year. Later income goes to investor education. SEBI's annual report puts unclaimed redemption money at ₹1,122 crore and unclaimed dividends at ₹2,689 crore at 31 March 2026, ₹3,811 crore together. The first was almost flat on the year and the second rose 15.7%. Fund houses and AMFI both run a search on their websites, which shows a holder's own entry after details such as PAN and date of birth are given.</p>\n<h3>Taxes taken at exit</h3>\n<p>What leaves the payment itself is limited, and the main tax on the gain is settled later in the return.</p>\n<ul><li><b>Securities transaction tax.</b> On the sale of units of an equity-oriented scheme to the mutual fund, the seller pays 0.001% of the value. The charge comes from section 98 of the Finance (No. 2) Act, 2004, which set 0.15% at the start. The Finance Act, 2013 cut the rate from 0.25% to 0.001% from 1 June 2013. The Finance Act, 2026, in section 159, changed only the row on options and futures, and the statement of additional information of TRUST Mutual Fund dated 10 December 2026 still prints 0.001%. On the SIP example it came to ₹1.57.</li>\n<li><b>Stamp duty.</b> None on redemption. SEBI's FAQs say redemption is neither a transfer nor an issue nor a sale. The 0.005% duty falls on the issue of units, so it returns when the money goes into another scheme.</li>\n<li><b>Tax deducted at source.</b> None on the capital gains of a resident. For a non-resident Indian the Finance Act, 2026 lists 12.5% on long-term gains, above ₹1,25,000 for equity-oriented units, and 20% on short-term gains on them. On an assumed short-term gain of ₹50,000 the deduction would be ₹10,000, before any surcharge and cess.</li></ul>\n<p>Income tax on the gain follows the age of each lot, on the same FIFO order. For equity-oriented units chargeable to securities transaction tax the rates are 20% on short-term gains and 12.5% on long-term gains above ₹1,25,000. The securities transaction tax itself is not deductible in working out the gain. How gains are classed, set off and reported is explained in <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a>, and the rates across assets on <a href=\"/learn/economy/income-tax-and-capital-gains\">income tax and capital gains</a>.</p>\n<h3>When redemption can be restricted</h3>\n<p>The right to redeem can be limited only in narrow conditions, first set in a circular of 31 May 2016. There has to be a systemic crisis or an event that severely constricts market liquidity or the efficient functioning of markets. SEBI lists three kinds: illiquidity affecting almost all securities, market failures and exchange closures, and exceptional operational failures. The circular rules out two uses. A restriction cannot be an ordinary tool for managing a scheme's cash, and it cannot be used because one security turned illiquid after a poor investment decision.</p>\n<p>The boards of both the fund house and the trustees have to approve, and SEBI has to be told at once. The restriction may last at most 10 working days in any 90 calendar days. Requests up to ₹2 lakh are outside it. For a request of ₹5,00,000 the first ₹2 lakh is paid and ₹3,00,000 waits.</p>\n<h3>Segregated portfolios</h3>\n<p>When a bond in the scheme is downgraded below investment grade, or an unrated one actually defaults, the fund house may move the affected paper into a <b>segregated portfolio</b>, also called a side pocket. The aim is to stop early leavers from exiting at a price that ignores the loss.</p>\n<p>It is optional, and only a scheme whose document provides for it can do so. The trustees have to approve within one business day of the event, and dealings are suspended until they do. Every holder on that day then has two sets of units, equal in number: one in the main portfolio and one in the segregated portfolio. A person who redeems gets the NAV of the main portfolio and keeps the segregated units. Those cannot be redeemed. They are listed on an exchange within 10 business days, their NAV is published every business day, and they pay out if and when money is recovered.</p>\n<h3>Swing pricing</h3>\n<p>Swing pricing has been part of the rules since 1 May 2022, for open-ended debt schemes other than overnight and the two gilt categories. It has two modes. In normal times it is the fund house's choice, and the scheme's document has to provide for it. Adding it to a scheme counts as a change of a fundamental attribute, which opens the load-free exit window described above. TRUST Mutual Fund, for one, has decided against that mode. In a <b>market dislocation</b>, which only SEBI can declare, it becomes mandatory for a period SEBI notifies, for schemes with high or very high risk on the risk-o-meter that sit in the riskier cells of the potential risk class matrix. <a href=\"/learn/knowledge/mutual-funds/riskometer-and-scheme-risk-classification\">Riskometer and Scheme Risk Classification</a> explains that matrix.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Interest rate risk</th><th>Credit risk class A (lowest)</th><th>Class B</th><th>Class C (highest)</th></tr></thead><tbody><tr><td>Class I</td><td>Optional</td><td>Optional</td><td>1.5%</td></tr><tr><td>Class II</td><td>Optional</td><td>1.25%</td><td>1.75%</td></tr><tr><td>Class III</td><td>1%</td><td>1.5%</td><td>2%</td></tr></tbody></table></div>\n<p>These are minimum factors, and a scheme may use more up to a cap it has set. Redemptions up to ₹2 lakh per scheme, counted by PAN, are exempt. The rule does not say that the first ₹2 lakh of a larger redemption is exempt, which is how the separate rule on restrictions is worded. Swing pricing also applies when a scheme reopens after a winding-up announcement. A scheme's published performance uses the unswung NAV. HDFC Corporate Bond Fund's document of 25 November 2026 states that the scheme has not triggered swing pricing so far. FinLit has not verified whether SEBI has ever declared a market dislocation.</p>\n<h3>Buffers that make redemption possible</h3>\n<p>Liquid funds hold at least 20% of net assets in cash, government securities and similar assets, and other open-ended debt schemes, apart from overnight and the two gilt categories, at least 10%. Open-ended debt schemes other than overnight funds are stress-tested at least monthly. Specified debt schemes also put 25 basis points of their assets into the Corporate Debt Market Development Fund. In a market dislocation declared by SEBI that fund buys listed investment-grade paper with up to 5 years left to run, paying 90% in cash and 10% in its own units. <a href=\"/learn/knowledge/mutual-funds/debt-mutual-funds\">Debt Mutual Funds: Complete Guide</a> covers these portfolios.</p>\n<p>A scheme may also borrow, but only for payouts to unitholders and certain exchange settlements, up to 20% of net assets and for up to six months. Since 7 July 2026 a separate sub-regulation allows intraday borrowing to bridge timing gaps between money going out and coming in, on SEBI's conditions.</p>\n<h3>Closed-end, interval and exchange-traded schemes</h3>\n<p>A <b>closed-end</b> scheme's units may not be repurchased before maturity. It has to be listed, so the exchange is the only early way out, at whatever price another investor pays. The document of a 1,098-day Franklin fixed maturity plan of 2018 says exactly this. At maturity the units are redeemed in full. A scheme may be rolled over only for those who consent in writing, and the others are paid at the NAV-based price of the maturity date.</p>\n<p>An <b>interval</b> scheme opens for redemption only in a stated transaction period of at least 2 working days, with at least 15 calendar days between periods, and charges no load in the window. Its units are listed for the time in between.</p>\n<p>An <b>ETF</b> investor normally sells on the exchange, at the market price and on the exchange's settlement cycle. Dealing directly with the fund house is reserved for transactions above ₹25 crore, apart from market makers, and in blocks: 20,000 units at HDFC Nifty 50 ETF and 50,000 at UTI Nifty 50 ETF. SEBI opens the direct route to smaller holders, up to ₹25 crore and with no load, when the exchange route fails in one of three ways:</p>\n<ul><li>the closing price is more than 1% below the day-end NAV for 7 continuous trading days;</li><li>there are no quotes for 3 consecutive trading days; or</li><li>total bids are below half a creation unit a day, averaged over 7 consecutive trading days.</li></ul>\n<p>Requests in that window by 3:00 p.m. get the day's closing NAV. <a href=\"/learn/knowledge/mutual-funds/exchange-traded-funds-etfs\">Exchange-Traded Funds (ETFs)</a> explains creation units and market makers.</p>\n<h3>Winding up</h3>\n<p>An open-ended scheme can be closed for good if the trustees think an event requires it, if 75% of unitholders resolve it, or if SEBI directs it. Notice goes to SEBI and the newspapers within one day, and redemptions stop from the notice. If the decision was the trustees' own, they need the consent of a simple majority of the unitholders who vote, one vote per unit, with results published within 45 calendar days. If consent fails, the scheme reopens from the second business day after the results.</p>\n<p>If it passes, the assets are sold. Liabilities and winding-up expenses are paid first, and the rest goes to unitholders in proportion to their holding. Advisory fees and distribution commission do not count as winding-up costs. Listing the units on an exchange is compulsory for the scheme, and using it is optional for the investor. There is no date by which the money has to come back.</p>\n<h3>Changes announced, and what each would do</h3>\n<p>None of the items below is in force on 24 December 2026. The table after the rules lists them with their dates.</p>\n<ul><li><b>Net settlement for funds' own trades.</b> A circular of 5 November 2026 lets a scheme pay or receive one net amount for its outright cash-market trades of a day, from 1 April 2027. Securities still move gross. It concerns the scheme's cash needs on a day of both purchases and sales, and does not alter the investor's payment limit.</li>\n<li><b>Portfolio managers' mutual fund route.</b> The SEBI (Portfolio Managers) Regulations, 2026 take effect on 1 April 2027 and create a route, known as PRIM, for managing mutual fund portfolios from ₹25 lakh, in direct plans only. The board's release of 24 September 2026 lists “Waiver of Exit Load Provisions” among its features. The waiver is a board decision that the notified regulations do not mention: approved by the board on 24 September 2026; not yet notified. FinLit found no circular giving effect to it on the first page of SEBI's list of circulars (27 October to 23 December 2026) or by web search for the months before.</li>\n<li><b>Standing instructions for demat units.</b> Unit-based systematic withdrawals and transfers are due by 31 January 2027 and amount-based ones by 30 April 2027, under a circular of 17 July 2026.</li>\n<li><b>Payments to a social cause.</b> A consultation paper of 20 May 2026 proposes letting investors direct a specified portion of a redemption to a social cause, as an exception to the rule that money goes only to the investor. FinLit found no final circular on the first page of SEBI's list of circulars (27 October to 23 December 2026) or by web search for the months before.</li></ul>"
+   "body_html": "<h3>The legal frame</h3>\n<p>Two texts hold most of the rules. The <b>SEBI (Mutual Funds) Regulations, 2026</b>, in force since 1 April 2026, set the principles. The <b>Master Circular for Mutual Funds</b> of 20 March 2026 holds the detail and gathers SEBI's earlier circulars. Below them, each scheme's information document (SID) and the fund house's statement of additional information (SAI) state what that scheme does. <a href=\"/learn/knowledge/mutual-funds/scheme-documents-sid-kim-sai\">Scheme Documents: SID, KIM and SAI</a> describes how to read them.</p>\n<h3>Exit load: who decides and where it goes</h3>\n<p>Regulation 44(4) sets the ceiling, and the fund house sets the schedule under it. Five limits apply to that choice, all in para 11.7 of the Master Circular.</p>\n<ul><li><b>The scheme gets the money.</b> Goods and services tax on the load is paid out of the load itself, and the net amount is credited to the scheme. The investor does not pay the tax on top.</li>\n<li><b>No distinction by amount.</b> A fund house may not charge large and small investors different loads according to how much they put in. SEBI wrote this rule in August 2009. In July 2010 it repeated it after observing different loads for SIP and other investors.</li>\n<li><b>Parity at portfolio level.</b> The same treatment runs across all classes of unitholders in one portfolio.</li>\n<li><b>New money only.</b> A new or higher load applies to prospective investments. Units already held keep the load they were bought with.</li>\n<li><b>Disclosure.</b> A change needs an addendum on the website and attached to the scheme documents, and account statements show the load that applies.</li></ul>\n<p>A SIP raises a question the circular does not spell out: which day's load governs an instalment? The documents answer it. HDFC Large Cap Fund, HDFC Corporate Bond Fund and two DSP schemes apply the load in force when the systematic plan was registered. This is not uniform. When the graded liquid fund load came in on 20 October 2019, DSP Liquid Fund applied it to later instalments of plans registered earlier, and Axis Liquid Fund to transfers and withdrawals falling due from that date under plans already registered. Withdrawal and transfer plans have their own points, covered in <a href=\"/learn/knowledge/mutual-funds/swp-and-stp\">SWP and STP</a>.</p>\n<p>Schemes with an exit load were for years allowed to charge an additional 5 basis points (0.05 of a percentage point) a year in expenses. SEBI's 2023 consultation paper compared the two flows for 2021-22. The extra expense charged to those schemes was ₹735 crore, and the exit load they collected was around ₹611 crore. The allowance cost investors ₹124 crore more than the load brought back, or 1.20 times as much. SEBI's board approved removing the allowance on 17 December 2025.</p>\n<h3>Redemption: what the rules protect</h3>\n<p><b>Where the money may go.</b> Payment goes only to the registered and verified bank account. For a platform outside the exchanges it moves straight from the scheme's account to the investor's. For a redemption through an exchange platform the clearing corporation pays the investor directly. No broker, distributor or platform may pool investors' money or units on the way; registered portfolio managers are outside that ban. SEBI's timetable ended pooling on 1 April 2022 for platforms outside the exchanges and on 1 July 2022 for exchange platforms.</p>\n<p><b>A recent change of bank account slows things.</b> Fund houses set a waiting period against fraud. TRUST Mutual Fund follows a cooling period of 10 calendar days when a change of bank details arrives with a redemption request or a few days before it. UTI Mutual Fund asks for the change at least 10 calendar days ahead, and otherwise pays into the new account after a 10-day cooling period. These are fund house terms and differ from the SEBI limit.</p>\n<p><b>Unauthorised redemptions.</b> The fund house has to compensate a unitholder's loss from an unauthorised transaction caused by fraud, negligence or deficiency on its side or by persons it uses, whether or not the unitholder reports the fraud. Transactions done by an investment adviser while serving the unitholder are left out.</p>\n<p><b>Minors.</b> Proceeds go to the minor's verified bank account, whoever paid for the units. When the minor turns major, no further transactions are allowed until KYC and bank details are renewed and the status is changed.</p>\n<p><b>Minimum amounts.</b> These are set by the scheme. The documents read show ₹100 at HDFC Large Cap Fund, ₹1,000 at Franklin India Flexi Cap Fund, ₹5,000 or one unit at SBI Overnight Fund, and no minimum at Axis Flexi Cap Fund.</p>\n<h3>Instant access</h3>\n<p>Overnight and liquid schemes may offer an instant access facility, in which the money is credited on the day of the request. Four conditions define it. It is only for resident individuals. It works only online. It is limited to ₹50,000 or 90% of the latest value of the investment, whichever is lower, per day, per scheme and per investor. And its NAV is the lower of two, so speed has a small price.</p>\n<ul><li>Request up to 3:00 p.m.: the lower of the previous calendar day's NAV and the same day's.</li>\n<li>Request after 3:00 p.m.: the lower of the same day's NAV and the next calendar day's.</li></ul>\n<p>A holding of ₹40,000 allows ₹36,000. A holding of ₹1,00,000 would allow ₹90,000 on the 90% test, so the ₹50,000 limit binds. The two tests meet at about ₹55,556. The money has to come from the scheme's own available funds, because borrowing for this purpose is barred. The documents say when the facility may be suspended, and a request is then handled as an ordinary redemption. DSP Liquid Fund, for example, offers it in its growth option from ₹100 upwards, at all times, and leaves out demat units, pledged units and units not yet cleared.</p>\n<h3>Settlement: rule, promise and practice</h3>\n<p>Three different things are often run together. The <b>rule</b> is SEBI's outer limit, and its breach carries interest. A <b>promise</b> is what a scheme's own document says. <b>Practice</b> is what usually happens.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Scheme type</th><th>SEBI's limit</th><th>What documents read for this page say</th></tr></thead><tbody><tr><td>Equity, debt and hybrid schemes</td><td>3 working days</td><td>Franklin India Flexi Cap Fund: 2 days, citing AMFI guidelines of 27 January 2023</td></tr><tr><td>Liquid</td><td>3 working days</td><td>DSP Liquid Fund: within 1 business day of acceptance</td></tr><tr><td>At least 80% of assets in permitted overseas investments</td><td>5 working days</td><td>Mirae Asset NYSE FANG+ ETF Fund of Fund: 4 business days; Axis Global Equity Alpha Fund of Fund: five working days</td></tr><tr><td>Payment by cheque or demand draft because electronic transfer is not possible</td><td>Time allowed in AMFI's list of exceptional circumstances</td><td>UTI Arbitrage Fund: 2 additional working days</td></tr></tbody></table></div>\n<p>SEBI's circular of 25 November 2022 set the 3-day and 5-day limits. They are counted in working days from the date of redemption. The interest rule in para 15.4 counts from the date the request is received. If a payment misses a fund's own 2-day promise and arrives on the third working day, the limit has not been breached and the 15% is not due under it.</p>\n<p>As for practice, FinLit found no official figures on how many days redemptions actually take. The 2-day cycle rests on an AMFI guideline that FinLit has seen only as quoted in a scheme document. A published target is not a measured result.</p>\n<p>Everyone who redeems on the same terms is paid on the same day. SEBI's letter of 30 September 2024 requires a uniform payout on a single day and bars early payment to the few who ask for it. Beyond interest, a fund house that pays late may face action by SEBI under regulation 46(3).</p>\n<p>The settlement of the fund's own trades sits behind these limits. SEBI let exchanges offer T+1 settlement in shares, payment one working day after the trade, by a circular of 7 September 2021. A circular of 10 December 2024 calls T+1 the existing cycle for the equity cash market and extends an optional same-day (T+0) cycle in stages to the top 500 shares. A fund that sells shares today to meet redemptions therefore has the cash within its own payment limit.</p>\n<h3>Money that nobody claims</h3>\n<p>If a payment is not encashed or the bank account is closed, the amount becomes unclaimed. After 90 calendar days, and not later than 105, it moves to a separate plan of an overnight, liquid or money market scheme. That plan charges no exit load, and its base expense ratio is capped at the direct plan's ratio or 50 basis points, whichever is lower.</p>\n<p>The deadline for the investor is about income and not about the money itself. A claim within 3 years brings the amount and all the income earned on it. A later claim brings the amount and the income up to the end of the third year. Later income goes to investor education. SEBI's annual report puts unclaimed redemption money at ₹1,122 crore and unclaimed dividends at ₹2,689 crore at 31 March 2026, ₹3,811 crore together. The first was almost flat on the year and the second rose 15.7%. Fund houses and AMFI both run a search on their websites, which shows a holder's own entry after details such as PAN and date of birth are given.</p>\n<h3>Taxes taken at exit</h3>\n<p>What leaves the payment itself is limited, and the main tax on the gain is settled later in the return.</p>\n<ul><li><b>Securities transaction tax.</b> On the sale of units of an equity-oriented scheme to the mutual fund, the seller pays 0.001% of the value. The charge comes from section 98 of the Finance (No. 2) Act, 2004, which set 0.15% at the start. The Finance Act, 2013 cut the rate from 0.25% to 0.001% from 1 June 2013. The Finance Act, 2026, in section 159, changed only the row on options and futures, and the statement of additional information of TRUST Mutual Fund dated 10 December 2026 still prints 0.001%. On the SIP example it came to ₹1.57.</li>\n<li><b>Stamp duty.</b> None on redemption. SEBI's FAQs say redemption is neither a transfer nor an issue nor a sale. The 0.005% duty falls on the issue of units, so it returns when the money goes into another scheme.</li>\n<li><b>Tax deducted at source.</b> None on the capital gains of a resident. For a non-resident Indian the Finance Act, 2026 lists 12.5% on long-term gains, above ₹1,25,000 for equity-oriented units, and 20% on short-term gains on them. On an assumed short-term gain of ₹50,000 the deduction would be ₹10,000, before any surcharge and cess.</li></ul>\n<p>Income tax on the gain follows the age of each lot, on the same FIFO order. For equity-oriented units chargeable to securities transaction tax the rates are 20% on short-term gains and 12.5% on long-term gains above ₹1,25,000. The securities transaction tax itself is not deductible in working out the gain. How gains are classed, set off and reported is explained in <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a>, and the rates across assets on <a href=\"/learn/economy/income-tax-and-capital-gains\">income tax and capital gains</a>.</p>\n<h3>When redemption can be restricted</h3>\n<p>The right to redeem can be limited only in narrow conditions, first set in a circular of 31 May 2016, which applied at once to new schemes and from 1 July 2016 to existing ones. There has to be a systemic crisis or an event that severely constricts market liquidity or the efficient functioning of markets. SEBI lists three kinds: illiquidity affecting almost all securities, market failures and exchange closures, and exceptional operational failures. The circular rules out two uses. A restriction cannot be an ordinary tool for managing a scheme's cash, and it cannot be used because one security turned illiquid after a poor investment decision.</p>\n<p>The boards of both the fund house and the trustees have to approve, and SEBI has to be told at once. The restriction may last at most 10 working days in any 90 calendar days. Requests up to ₹2 lakh are outside it. For a request of ₹5,00,000 the first ₹2 lakh is paid and ₹3,00,000 waits.</p>\n<h3>Segregated portfolios</h3>\n<p>When a bond in the scheme is downgraded below investment grade, or an unrated one actually defaults, the fund house may move the affected paper into a <b>segregated portfolio</b>, also called a side pocket. The aim is to stop early leavers from exiting at a price that ignores the loss.</p>\n<p>It is optional, and only a scheme whose document provides for it can do so. The trustees have to approve within one business day of the event, and dealings are suspended until they do. Every holder on that day then has two sets of units, equal in number: one in the main portfolio and one in the segregated portfolio. A person who redeems gets the NAV of the main portfolio and keeps the segregated units. Those cannot be redeemed. They are listed on an exchange within 10 business days, their NAV is published every business day, and they pay out if and when money is recovered.</p>\n<h3>Swing pricing</h3>\n<p>Swing pricing has been part of the rules since 1 May 2022, for open-ended debt schemes other than overnight and the two gilt categories. It has two modes. In normal times it is the fund house's choice, and the scheme's document has to provide for it. Adding it to a scheme counts as a change of a fundamental attribute, which opens the load-free exit window described above. TRUST Mutual Fund, for one, has decided against that mode. In a <b>market dislocation</b>, which only SEBI can declare, it becomes mandatory for a period SEBI notifies, for schemes with high or very high risk on the risk-o-meter that sit in the riskier cells of the potential risk class matrix. <a href=\"/learn/knowledge/mutual-funds/riskometer-and-scheme-risk-classification\">Riskometer and Scheme Risk Classification</a> explains that matrix.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Interest rate risk</th><th>Credit risk class A (lowest)</th><th>Class B</th><th>Class C (highest)</th></tr></thead><tbody><tr><td>Class I</td><td>Optional</td><td>Optional</td><td>1.5%</td></tr><tr><td>Class II</td><td>Optional</td><td>1.25%</td><td>1.75%</td></tr><tr><td>Class III</td><td>1%</td><td>1.5%</td><td>2%</td></tr></tbody></table></div>\n<p>These are minimum factors, and a scheme may use more up to a cap it has set. Redemptions up to ₹2 lakh per scheme, counted by PAN, are exempt. The rule does not say that the first ₹2 lakh of a larger redemption is exempt, which is how the separate rule on restrictions is worded. Swing pricing also applies when a scheme reopens after a winding-up announcement. A scheme's published performance uses the unswung NAV. HDFC Corporate Bond Fund's document of 25 November 2026 states that the scheme has not triggered swing pricing so far. FinLit has not verified whether SEBI has ever declared a market dislocation.</p>\n<h3>Buffers that make redemption possible</h3>\n<p>Liquid funds hold at least 20% of net assets in cash, government securities and similar assets, and other open-ended debt schemes, apart from overnight and the two gilt categories, at least 10%. Open-ended debt schemes other than overnight funds are stress-tested at least monthly. Specified debt schemes also put 25 basis points of their assets into the Corporate Debt Market Development Fund. In a market dislocation declared by SEBI that fund buys listed investment-grade paper with up to 5 years left to run, paying 90% in cash and 10% in its own units. <a href=\"/learn/knowledge/mutual-funds/debt-mutual-funds\">Debt Mutual Funds: Complete Guide</a> covers these portfolios.</p>\n<p>A scheme may also borrow, but only for payouts to unitholders and certain exchange settlements, up to 20% of net assets and for up to six months. Since 7 July 2026 a separate sub-regulation allows intraday borrowing to bridge timing gaps between money going out and coming in, on SEBI's conditions.</p>\n<h3>Closed-end, interval and exchange-traded schemes</h3>\n<p>A <b>closed-end</b> scheme's units may not be repurchased before maturity if it was launched on or after 8 April 2009. It has to be listed, so the exchange is the only early way out, at whatever price another investor pays. The document of a 1,098-day Franklin fixed maturity plan of 2018 says exactly this. At maturity the units are redeemed in full. A scheme may be rolled over only for those who consent in writing, and the others are paid at the NAV-based price of the maturity date.</p>\n<p>An <b>interval</b> scheme opens for redemption only in a stated transaction period of at least 2 working days, with at least 15 calendar days between periods, and charges no load in the window. Its units are listed for the time in between.</p>\n<p>An <b>ETF</b> investor normally sells on the exchange, at the market price and on the exchange's settlement cycle. Dealing directly with the fund house is reserved for transactions above ₹25 crore, apart from market makers, and in blocks: 20,000 units at HDFC Nifty 50 ETF and 50,000 at UTI Nifty 50 ETF. SEBI opens the direct route to smaller holders, up to ₹25 crore and with no load, when the exchange route fails in one of three ways:</p>\n<ul><li>the closing price is more than 1% below the day-end NAV for 7 continuous trading days;</li><li>there are no quotes for 3 consecutive trading days; or</li><li>total bids are below half a creation unit a day, averaged over 7 consecutive trading days.</li></ul>\n<p>Requests in that window by 3:00 p.m. get the day's closing NAV. <a href=\"/learn/knowledge/mutual-funds/exchange-traded-funds-etfs\">Exchange-Traded Funds (ETFs)</a> explains creation units and market makers.</p>\n<h3>Winding up</h3>\n<p>An open-ended scheme can be closed for good if the trustees think an event requires it, if 75% of unitholders resolve it, or if SEBI directs it. Notice goes to SEBI and the newspapers within one day, and redemptions stop from the notice. If the decision was the trustees' own, they need the consent of a simple majority of the unitholders who vote, one vote per unit, with results published within 45 calendar days. If consent fails, the scheme reopens from the second business day after the results.</p>\n<p>If it passes, the assets are sold. Liabilities and winding-up expenses are paid first, and the rest goes to unitholders in proportion to their holding. Advisory fees and distribution commission do not count as winding-up costs. Listing the units on an exchange is compulsory for the scheme, and using it is optional for the investor. There is no date by which the money has to come back.</p>\n<h3>Changes announced, and what each would do</h3>\n<p>None of the items below is in force on 24 December 2026. The table after the rules lists them with their dates.</p>\n<ul><li><b>Net settlement for funds' own trades.</b> A circular of 5 November 2026 lets a scheme pay or receive one net amount for its outright cash-market trades of a day, from 1 April 2027. Securities still move gross. It concerns the scheme's cash needs on a day of both purchases and sales, and does not alter the investor's payment limit.</li>\n<li><b>Portfolio managers' mutual fund route.</b> The SEBI (Portfolio Managers) Regulations, 2026 take effect on 1 April 2027 and create a route, known as PRIM, for managing mutual fund portfolios from ₹25 lakh, in direct plans only. The board's release of 24 September 2026 lists “Waiver of Exit Load Provisions” among its features. The waiver is a board decision that the notified regulations do not mention: approved by the board on 24 September 2026; not yet notified. FinLit found no circular giving effect to it on the first page of SEBI's list of circulars (27 October to 23 December 2026) or by web search for the months before.</li>\n<li><b>Standing instructions for demat units.</b> Unit-based systematic withdrawals and transfers are due by 31 January 2027 and amount-based ones by 30 April 2027, under a circular of 17 July 2026.</li>\n<li><b>Payments to a social cause.</b> A consultation paper of 20 May 2026 proposes letting investors direct a specified portion of a redemption to a social cause, as an exception to the rule that money goes only to the investor. FinLit found no final circular on the first page of SEBI's list of circulars (27 October to 23 December 2026) or by web search for the months before.</li></ul>"
   },
   {
    "key": "global",
@@ -89,7 +89,7 @@
    "title": "FAQs and glossary",
    "access": "free",
    "lead": "The load ends for each purchase on its own date, and the longest load period in the documents read is three years; a payment later than 3 working days earns interest at 15% a year in most schemes.",
-   "body_html": "<details class=\"kd-dd\"><summary>Does every mutual fund charge for leaving early?</summary><div><p>No. Overnight, ultra short, corporate bond, index and ELSS schemes read for this page charge nothing, and so does one flexi cap scheme. Others charge from 0.0070% on day 1 in a liquid fund to 3% in the first year of a life cycle fund. The charge stops when the load period in the scheme's document is over, counted separately for each purchase: after 7 days in one large-cap scheme and after one year in another.</p></div></details><details class=\"kd-dd\"><summary>How is the load counted on a SIP?</summary><div><p>Instalment by instalment, with the oldest units leaving first. Each instalment has its own load period from its own allotment date. In FinLit's example of fifteen instalments and an assumed 1% load within one year, four instalments left free and eleven paid, ₹1,160.49 in all.</p></div></details><details class=\"kd-dd\"><summary>Who receives the exit load?</summary><div><p>The scheme, and so the investors who remain. The fund house does not keep it. Goods and services tax on the load is paid out of the load before the rest is credited. This has been the rule since 1 October 2012.</p></div></details><details class=\"kd-dd\"><summary>Can a fund house raise the load on units already held?</summary><div><p>No. SEBI's Master Circular says a new or higher load applies to prospective investments only. The change is published in an addendum. For systematic plans, several of the documents read, such as HDFC Large Cap Fund, apply the load in force when the plan was registered. This is not uniform: two liquid fund documents applied the graded load of October 2019 to later transactions under existing plans.</p></div></details><details class=\"kd-dd\"><summary>How many days does the money take?</summary><div><p>SEBI's limit is 3 working days, or 5 for schemes with at least 80% of assets in permitted overseas investments. Documents often promise less: 1 business day in one liquid fund, 2 days in one equity fund. The promise is the fund's own, and the interest of 15% a year is tied to SEBI's limit.</p></div></details><details class=\"kd-dd\"><summary>Which NAV does a request made on a Sunday get?</summary><div><p>For schemes other than liquid and overnight funds, the closing NAV of the next business day. Requests at any time on a non-business day, and after 3:00 p.m. on a business day, are treated alike.</p></div></details><details class=\"kd-dd\"><summary>Is the instant payout from a liquid fund the full amount?</summary><div><p>Not always. It is limited to ₹50,000 or 90% of the latest value, whichever is lower, for each day, scheme and investor, and only for resident individuals using an online request. It gets the lower of two NAVs. The rest of the holding follows the ordinary redemption route.</p></div></details><details class=\"kd-dd\"><summary>Can a fund refuse to pay?</summary><div><p>It can delay part of the payment in a systemic crisis, with approval of both boards and notice to SEBI, for at most 10 working days in any 90 calendar days. The first ₹2 lakh of each request is still paid. A scheme being wound up stops redemptions altogether and pays as its assets are sold.</p></div></details><details class=\"kd-dd\"><summary>Does moving to another scheme of the same fund house count as an exit?</summary><div><p>Yes. SEBI treats a switch out as a sale by the investor and a switch in as a purchase. The first scheme's load and any tax on the gain apply, and stamp duty applies to the new units. Moving between the regular and direct plans of one scheme carries no load.</p></div></details><details class=\"kd-dd\"><summary>How can a closed-end fund be left before maturity?</summary><div><p>Only by selling the units on the stock exchange where they are listed, at the price another investor will pay. The fund itself cannot take the units back before the maturity date.</p></div></details><details class=\"kd-dd\"><summary>Is a payout that was never collected lost?</summary><div><p>No. After 90 to 105 days it moves to a separate plan with no load. A claim within three years brings the amount and all its income; a later one brings the amount and three years' income. Fund houses and AMFI run a search for such amounts on their websites.</p></div></details><h3>Glossary</h3><ul><li><b>Exit load:</b> a charge, as a percentage of NAV, taken from units redeemed within a period the scheme sets.</li>\n<li><b>Load period:</b> the time after allotment in which the load applies to a lot.</li>\n<li><b>Lot:</b> the units allotted on one date at one price.</li>\n<li><b>First in, first out (FIFO):</b> the order in which the oldest units leave first.</li>\n<li><b>Applicable NAV:</b> the NAV a request gets under the cut-off table.</li>\n<li><b>Repurchase price:</b> the applicable NAV less the exit load.</li>\n<li><b>Instant access facility:</b> same-day payment from overnight and liquid schemes, within a limit.</li>\n<li><b>Segregated portfolio:</b> bonds hit by a credit event, held apart from the main portfolio, with their own units.</li>\n<li><b>Swing pricing:</b> moving the NAV down when a debt scheme has net outflows, so that leavers bear the cost of the sales.</li>\n<li><b>Market dislocation:</b> a period of stress declared by SEBI, in which swing pricing is mandatory for riskier debt schemes.</li>\n<li><b>Winding up:</b> closing a scheme, selling its assets and paying the unitholders their share.</li></ul>"
+   "body_html": "<details class=\"kd-dd\"><summary>Does every mutual fund charge for leaving early?</summary><div><p>No. Overnight, ultra short, corporate bond, index and ELSS schemes read for this page charge nothing, and so does one flexi cap scheme. Others charge from 0.0070% on day 1 in a liquid fund to 3% in the first year of a life cycle fund. The charge stops when the load period in the scheme's document is over, counted separately for each purchase: after 7 days in one large-cap scheme and after one year in another.</p></div></details><details class=\"kd-dd\"><summary>How is the load counted on a SIP?</summary><div><p>Instalment by instalment, with the oldest units leaving first. Each instalment has its own load period from its own allotment date. In FinLit's example of fifteen instalments and an assumed 1% load within one year, four instalments left free and eleven paid, ₹1,160.49 in all.</p></div></details><details class=\"kd-dd\"><summary>Who receives the exit load?</summary><div><p>The scheme, and so the investors who remain. The fund house does not keep it. This has been the rule since 1 October 2012. Goods and services tax on the load is paid out of the load before the rest is credited.</p></div></details><details class=\"kd-dd\"><summary>Can a fund house raise the load on units already held?</summary><div><p>No. SEBI's Master Circular says a new or higher load applies to prospective investments only. The change is published in an addendum. For systematic plans, several of the documents read, such as HDFC Large Cap Fund, apply the load in force when the plan was registered. This is not uniform: two liquid fund documents applied the graded load of October 2019 to later transactions under existing plans.</p></div></details><details class=\"kd-dd\"><summary>How many days does the money take?</summary><div><p>SEBI's limit is 3 working days, or 5 for schemes with at least 80% of assets in permitted overseas investments. Documents often promise less: 1 business day in one liquid fund, 2 days in one equity fund. The promise is the fund's own, and the interest of 15% a year is tied to SEBI's limit.</p></div></details><details class=\"kd-dd\"><summary>Which NAV does a request made on a Sunday get?</summary><div><p>For schemes other than liquid and overnight funds, the closing NAV of the next business day. Requests at any time on a non-business day, and after 3:00 p.m. on a business day, are treated alike.</p></div></details><details class=\"kd-dd\"><summary>Is the instant payout from a liquid fund the full amount?</summary><div><p>Not always. It is limited to ₹50,000 or 90% of the latest value, whichever is lower, for each day, scheme and investor, and only for resident individuals using an online request. It gets the lower of two NAVs. The rest of the holding follows the ordinary redemption route.</p></div></details><details class=\"kd-dd\"><summary>Can a fund refuse to pay?</summary><div><p>It can delay part of the payment in a systemic crisis, with approval of both boards and notice to SEBI, for at most 10 working days in any 90 calendar days. The first ₹2 lakh of each request is still paid. A scheme being wound up stops redemptions altogether and pays as its assets are sold.</p></div></details><details class=\"kd-dd\"><summary>Does moving to another scheme of the same fund house count as an exit?</summary><div><p>Yes. SEBI treats a switch out as a sale by the investor and a switch in as a purchase. The first scheme's load and any tax on the gain apply, and stamp duty applies to the new units. Moving between the regular and direct plans of one scheme carries no load.</p></div></details><details class=\"kd-dd\"><summary>How can a closed-end fund be left before maturity?</summary><div><p>Only by selling the units on the stock exchange where they are listed, at the price another investor will pay. The fund itself cannot take the units back before the maturity date.</p></div></details><details class=\"kd-dd\"><summary>Is a payout that was never collected lost?</summary><div><p>No. After 90 to 105 days it moves to a separate plan with no load. A claim within three years brings the amount and all its income; a later one brings the amount and three years' income. Fund houses and AMFI run a search for such amounts on their websites.</p></div></details><h3>Glossary</h3><ul><li><b>Exit load:</b> a charge, as a percentage of NAV, taken from units redeemed within a period the scheme sets.</li>\n<li><b>Load period:</b> the time after allotment in which the load applies to a lot.</li>\n<li><b>Lot:</b> the units allotted on one date at one price.</li>\n<li><b>First in, first out (FIFO):</b> the order in which the oldest units leave first.</li>\n<li><b>Applicable NAV:</b> the NAV a request gets under the cut-off table.</li>\n<li><b>Repurchase price:</b> the applicable NAV less the exit load.</li>\n<li><b>Instant access facility:</b> same-day payment from overnight and liquid schemes, within a limit.</li>\n<li><b>Segregated portfolio:</b> bonds hit by a credit event, held apart from the main portfolio, with their own units.</li>\n<li><b>Swing pricing:</b> moving the NAV down when a debt scheme has net outflows, so that leavers bear the cost of the sales.</li>\n<li><b>Market dislocation:</b> a period of stress declared by SEBI, in which swing pricing is mandatory for riskier debt schemes.</li>\n<li><b>Winding up:</b> closing a scheme, selling its assets and paying the unitholders their share.</li></ul>"
   },
   {
    "key": "sources",
@@ -104,7 +104,7 @@
    "id": "s1",
    "publisher": "SEBI",
    "document": "SEBI (Mutual Funds) Regulations, 2026 (amended upto October 10, 2026)",
-   "section": "regs 2, 29, 30, 36-38, 42, 44, 46",
+   "section": "regs 1(2), 2, 29, 30, 36-38, 42, 44, 46",
    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792659909505.pdf",
    "published": "2026-10-10",
    "read": "2026-12-24"
@@ -122,7 +122,7 @@
    "id": "s3",
    "publisher": "SEBI",
    "document": "Policy related Letters and Emails issued by SEBI as on March 20, 2026 (compilation)",
-   "section": "items 44, 51, 151, 163",
+   "section": "items 10, 44, 51, 151, 163, 172",
    "url": "https://www.sebi.gov.in/sebi_data/commondocs/mar-2026/Policy%20related%20Letters%20and%20Emails%20issued%20by%20SEBI%20as%20on%20March%2020%202026_p.pdf",
    "published": "2026-03-20",
    "read": "2026-12-24"
@@ -140,7 +140,7 @@
    "id": "s5",
    "publisher": "SEBI",
    "document": "SEBI (Mutual Funds) Regulations, 1996 (consolidated, with footnotes)",
-   "section": "reg 39(3), 49(3), 51A and footnotes 182, 219, 220, 255",
+   "section": "regs 1(2), 2(1)(jb), 18(15), 32, 33(1), 39(3), 44(2), 49(3), 51A, 53 and footnotes 15, 67, 151, 153, 154, 182, 219, 220, 255, 287",
    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768571780322.pdf",
    "published": "2025-11-01",
    "read": "2026-12-24"
@@ -365,7 +365,7 @@
    "id": "s30",
    "publisher": "Parliament of India",
    "document": "Income-tax Bill, 2025 as passed by both Houses (enacted as the Income-tax Act, 2025, Act 30 of 2025)",
-   "section": "ss. 72, 196, 197, 198",
+   "section": "ss. 1(3), 72, 196, 197, 198, 393(4) Table Sl. No. 4",
    "url": "https://sansad.in/getFile/BillsTexts/LSBillTexts/PassedBothHouses/Income828202553007PM.pdf?source=legislation",
    "published": "2025-08-21",
    "read": "2026-12-24"
@@ -1052,6 +1052,78 @@
    "section": "clause 135, opening words and (v), pp. 50-51",
    "url": "https://sansad.in/getFile/BillsTexts/LSBillTexts/PassedBothHouses/18F_2013_LS_Eng.pdf?source=legislation",
    "published": "2013-05-10",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s108",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/IMD-I DOF5/P/CIR/2022/41, discontinuation of pool accounts, two-factor authentication for redemption and other requirements: extension of timeline",
+   "section": "paras 1 and 3, Annexure A",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2022/1648730619283.pdf",
+   "published": "2022-03-31",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s109",
+   "publisher": "SEBI",
+   "document": "SEBI letter No. SEBI/HO/IMD/IMD-SEC-1/P/OW/2024/30794/1 of 30 September 2024, Advisory to AMCs on payout of Redemption proceeds, as reproduced in SEBI's compilation of policy letters as on March 20, 2026",
+   "section": "item 163",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/mar-2026/Policy%20related%20Letters%20and%20Emails%20issued%20by%20SEBI%20as%20on%20March%2020%202026_p.pdf",
+   "published": "2024-09-30",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s110",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/IMD/CIR No.11/78450/06 of 11 October 2006: Uniform cut-off timings for applicability of NAV",
+   "section": "paras 3, 5(2), 6(3), 7 and 11",
+   "url": "https://www.sebi.gov.in/legal/circulars/oct-2006/uniform-cut-off-timings-for-applicability-of-net-asset-value-nav-of-mutual-fund-scheme-s-plan-s-_14660.html",
+   "published": "2006-10-11",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s111",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/IMD/CIR No. 7/173650/2009 of 17 August 2009: Exit load, parity among all classes of unit holders",
+   "section": "paras 1 and 2",
+   "url": "https://www.sebi.gov.in/legal/circulars/aug-2009/exit-load-parity-among-all-classes-of-unit-holders_5769.html",
+   "published": "2009-08-17",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s112",
+   "publisher": "SEBI",
+   "document": "Circular CIR/IMD/DF/21/2012, Steps to re-energise Mutual Fund Industry",
+   "section": "paras B.3 and N.1",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1347547815927.pdf",
+   "published": "2012-09-13",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s113",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds, SEBI/HO/IMD/IMD-PoD-1/P/CIR/2024/90 of June 27, 2024",
+   "section": "para 3.6.2.2",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2024/1719488538007.pdf",
+   "published": "2024-06-27",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s114",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds SEBI/IMD/MC No.3/10554/2012 of May 11, 2012",
+   "section": "paras 12.17.2, 14.1.2 and footnotes 288, 296",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1337083696184.pdf",
+   "published": "2012-05-11",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s115",
+   "publisher": "Ministry of Law and Justice (Gazette of India)",
+   "document": "Finance Act, 2020 (No. 12 of 2020)",
+   "section": "ss. 1(2)(a) and 80 (new s. 194K)",
+   "url": "https://indiacode.gov.in/server/api/core/bitstreams/eddc3da0-64f6-425f-93a2-125ccb21cfb7/content",
+   "published": "2020-03-27",
    "read": "2026-12-24"
   }
  ],
@@ -2972,6 +3044,33 @@
    "source": "s101",
    "locator": "assumption chosen for the example",
    "as_of": "2026-12-24"
+  },
+  {
+   "id": "f216",
+   "text": "SEBI's circular of 31 March 2022 moved the general date of applicability of the two pool-account circulars of 4 October 2021 from 1 April 2022 to 1 July 2022; its Annexure A sets 1 July 2022 for the end of pooling on stock exchange platforms and 1 April 2022 on other platforms.",
+   "value": null,
+   "unit": null,
+   "source": "s108",
+   "locator": "paras 1, 3 and 5; Annexure A",
+   "as_of": "2022-03-31"
+  },
+  {
+   "id": "f217",
+   "text": "SEBI's circular of 4 October 2021 on pool accounts for fund transactions on stock exchange platforms was to apply from 1 April 2022.",
+   "value": null,
+   "unit": null,
+   "source": "s22",
+   "locator": "para 11",
+   "as_of": "2021-10-04"
+  },
+  {
+   "id": "f218",
+   "text": "Section 194K of the Income-tax Act, 1961, with its exception for income that is a capital gain, was inserted with effect from 1 April 2020.",
+   "value": "1 April 2020",
+   "unit": "date",
+   "source": "s115",
+   "locator": "ss. 1(2)(a) and 80, new s. 194K, proviso (ii)",
+   "as_of": "2020-04-01"
   }
  ],
  "calcs": [
@@ -4854,6 +4953,19 @@
    "pct": false,
    "indian": true,
    "text": "10,000"
+  },
+  {
+   "id": "dil_stay",
+   "fn": "less",
+   "args": {
+    "amount": 1000,
+    "minus": 100
+   },
+   "result": 900.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "900"
   }
  ],
  "rules": [
@@ -4862,191 +4974,324 @@
    "rule": "Exit load of an open-ended scheme is capped at 3% of NAV.",
    "instrument": "Reg 49(3) of the SEBI (Mutual Funds) Regulations, 1996, as amended w.e.f. November 1, 2025 (footnote 220, p. 57); carried over as reg 44(4) of the 2026 Regulations",
    "effective": "2025-11-01",
-   "source": "s5"
+   "source": "s5",
+   "applies_to": "open-ended mutual fund schemes"
   },
   {
    "id": "r2",
    "rule": "Exit load is credited to the scheme.",
    "instrument": "Reg 51A of the SEBI (Mutual Funds) Regulations, 1996, inserted w.e.f. October 1, 2012 (footnote 255, p. 73); carried over as reg 44(3) of the 2026 Regulations",
    "effective": "2012-10-01",
-   "source": "s5"
+   "source": "s5",
+   "applies_to": "mutual fund schemes that charge an exit load, for loads charged after the 2012 amendment began"
   },
   {
    "id": "r3",
-   "rule": "No entry load on any scheme.",
+   "rule": "No entry load on any scheme, for investments made from August 1, 2009 and SIPs registered from that date.",
    "instrument": "Circular SEBI/IMD/CIR No.4/168230/09; Master Circular para 11.7.1",
    "effective": "2009-08-01",
-   "source": "s10"
+   "source": "s10",
+   "applies_to": "all mutual fund schemes, for investments made from 1 August 2009 (additional purchases and switch-ins included) and SIPs registered from that date"
   },
   {
    "id": "r4",
-   "rule": "No exit load on bonus units, reinvested-dividend units, or regular-direct switches in the same scheme; equal treatment; load rises are prospective only.",
-   "instrument": "Master Circular paras 11.7.3-11.7.5",
+   "rule": "No exit load on bonus units, reinvested-dividend units, or regular-direct switches in the same scheme.",
+   "instrument": "Master Circular para 11.7.3; the part on bonus and reinvested units is older: the Master Circular of May 11, 2012 has it, from a circular of March 18, 2008",
    "effective": "2026-03-20",
    "source": "s2",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "other_dates": "The part on bonus and reinvested units is older: the Master Circular of 11 May 2012 has it, from a circular of 18 March 2008 whose start is not printed in a text we hold",
+   "applies_to": "mutual fund schemes that charge an exit load and their unitholders: bonus units, units from reinvested dividends and switches between the regular and direct plans of one scheme carry none"
+  },
+  {
+   "id": "r39",
+   "rule": "Exit load makes no distinction among unitholders by the amount subscribed.",
+   "instrument": "Circular SEBI/IMD/CIR No. 6/172445/2009 of August 7, 2009, effective from its date of issue by SEBI's email of July 7, 2010 (compilation item 10.2); now Master Circular para 11.7.4; the last day for compliance was August 24, 2009",
+   "effective": "2009-08-07",
+   "source": "s3",
+   "other_dates": "24 August 2009 was the last day SEBI gave for compliance",
+   "applies_to": "mutual fund schemes that charge an exit load, and all their unitholders"
+  },
+  {
+   "id": "r47",
+   "rule": "Parity among all classes of unitholders in charging exit load applies at the portfolio level.",
+   "instrument": "Circular SEBI/IMD/CIR No. 7/173650/2009 of August 17, 2009, paras 1 and 2; now Master Circular para 11.7.5",
+   "effective": "2009-08-24",
+   "source": "s111",
+   "other_dates": "24 August 2009 is the last day SEBI gave for compliance",
+   "applies_to": "mutual fund schemes that charge an exit load, and all classes of their unitholders"
+  },
+  {
+   "id": "r48",
+   "rule": "A new or higher exit load applies to prospective investments only.",
+   "instrument": "Master Circular para 11.7.4; the rule is older: SEBI's circular of August 17, 2009 quotes it from one of May 23, 2008",
+   "effective": "2026-03-20",
+   "source": "s2",
+   "effective_basis": "consolidated",
+   "other_dates": "The rule is older: SEBI's circular of 17 August 2009 quotes it from one of 23 May 2008, whose start is not printed in a text we hold",
+   "applies_to": "mutual fund schemes that bring in or raise a load; units already held keep the earlier load"
   },
   {
    "id": "r5",
-   "rule": "GST on exit load is paid out of the load; the net is credited to the scheme.",
-   "instrument": "Master Circular para 11.7.6",
-   "effective": "2026-03-20",
-   "source": "s2",
-   "effective_basis": "consolidated"
+   "rule": "Tax on exit load (service tax in 2012, now GST) is paid out of the load; the net is credited to the scheme.",
+   "instrument": "Circular CIR/IMD/DF/21/2012, paras B.3 and N.1; now Master Circular para 11.7.6, which says Goods and Service Tax",
+   "effective": "2012-10-01",
+   "source": "s112",
+   "applies_to": "mutual fund schemes that charge an exit load on which the tax falls"
   },
   {
    "id": "r6",
-   "rule": "Liquid funds levy at least the graded exit load on exits within 7 calendar days.",
+   "rule": "Liquid funds levy at least the graded exit load on exits within 7 calendar days, for investments made from October 20, 2019.",
    "instrument": "Circular of September 20, 2019; Master Circular para 5.6.5; levels per SEBI letter of October 15, 2019",
    "effective": "2019-10-20",
    "source": "s12",
-   "effective_basis": "count"
+   "effective_basis": "count",
+   "applies_to": "investors who leave a liquid fund within 7 days of investing; investments made before the start date are left out"
   },
   {
    "id": "r7",
-   "rule": "Redemption proceeds are transferred within 3 working days, or 5 for schemes at least 80% overseas; delay costs 15% a year.",
-   "instrument": "Circular SEBI/HO/IMD/IMD-I DOF2/P/CIR/2022/161; Regulations 2026 reg 46(1)-(2); Master Circular paras 15.3-15.4",
+   "rule": "Redemption proceeds are transferred within 3 working days of redemption, or 5 for schemes with at least 80% of assets in permitted overseas investments, except in the exceptional circumstances AMFI lists.",
+   "instrument": "Circular SEBI/HO/IMD/IMD-I DOF2/P/CIR/2022/161, para 2(II), under reg 53 of the 1996 Regulations as substituted w.e.f. January 14, 2023; now reg 46(1) of the 2026 Regulations and Master Circular para 15.3",
    "effective": "2022-11-25",
    "source": "s21",
-   "effective_basis": "issue"
+   "effective_basis": "issue",
+   "applies_to": "unitholders who redeem and the mutual fund schemes that pay them, with a longer limit for schemes that have at least 80% of total assets in permitted overseas investments; the exceptional circumstances on AMFI's list have their own timelines"
+  },
+  {
+   "id": "r34",
+   "rule": "A fund house that pays redemption proceeds late owes the investor interest for the delay, from its own money, at the rate SEBI sets: now 15% a year.",
+   "instrument": "Reg 53(c) of the SEBI (Mutual Funds) Regulations, 1996, inserted w.e.f. March 14, 2000 (footnote 287, pp. 79-80); rate: circular SEBI/HO/IMD/IMD-I DOF2/P/CIR/2022/161, para 2(III), of November 25, 2022, which kept the 15% already in the Master Circular of May 11, 2012, para 14.1.2, and rescinded a circular of May 19, 2000 on such interest; now reg 46(2) of the 2026 Regulations and Master Circular para 15.4",
+   "effective": "2000-03-14",
+   "source": "s5",
+   "applies_to": "asset management companies that pay redemption or repurchase proceeds late, and the unitholders who are owed the interest",
+   "other_dates": "The 15% rate was restated on 25 November 2022; it already stood in the Master Circular of 11 May 2012, which cites a circular of 19 May 2000"
   },
   {
    "id": "r8",
    "rule": "Uniform payout to all investors on a single day.",
    "instrument": "SEBI letter dated September 30, 2024; Master Circular para 15.3.4",
    "effective": "2024-09-30",
-   "source": "s2",
-   "effective_basis": "issue"
+   "source": "s109",
+   "effective_basis": "issue",
+   "applies_to": "asset management companies, for all investors who place valid redemption requests"
   },
   {
    "id": "r9",
-   "rule": "Repurchase cut-off of 3:00 p.m. on a business day for the applicable NAV; it does not apply to international schemes or to units dealt in on a stock exchange.",
-   "instrument": "Master Circular paras 9.4.3(b)-(c)",
-   "effective": "2026-03-20",
-   "source": "s2",
-   "effective_basis": "consolidated"
+   "rule": "Repurchase cut-off of 3:00 p.m. on a business day for the applicable NAV; online requests in overnight funds follow a later cut-off, given separately. It does not apply to international schemes, to units dealt in on a stock exchange or to large direct dealing in ETF units.",
+   "instrument": "Circular SEBI/IMD/CIR No.11/78450/06 of October 11, 2006, paras 3, 5(2), 6(3) and 11, which replaced a circular of March 19, 2004 with the same 3:00 p.m. rule for schemes other than liquid ones, to begin by March 25, 2004; now Master Circular paras 9.4.3(b)-(c), with para 4.5.2(b)(ii) for ETFs",
+   "effective": "2006-10-16",
+   "source": "s110",
+   "other_dates": "A circular of 19 March 2004, which this one withdrew, set the same 3 pm rule for schemes other than liquid ones, to begin not later than 25 March 2004",
+   "applies_to": "investors who redeem or switch out of mutual fund units; online requests in overnight funds have a later cut-off, and international schemes, units dealt in on a recognised stock exchange and direct dealing in ETF units by market makers and other eligible investors are left out"
   },
   {
    "id": "r10",
    "rule": "Overnight funds: 7:00 p.m. cut-off for online redemption requests.",
    "instrument": "Circular SEBI/HO/IMD/PoD2/P/CIR/2025/56",
    "effective": "2025-06-01",
-   "source": "s23"
+   "source": "s23",
+   "applies_to": "investors who redeem units of overnight fund schemes through online mode"
   },
   {
    "id": "r11",
-   "rule": "Instant access facility limit of ₹50,000 or 90% of value, whichever is lower.",
+   "rule": "Instant access facility in liquid funds, for resident individuals using an online request: up to ₹50,000 or 90% of the latest value, whichever is lower, per day, per scheme and per investor.",
    "instrument": "Circular SEBI/HO/IMD/DF2/CIR/P/2017/39; Master Circular para 15.11",
    "effective": "2017-05-08",
-   "source": "s19"
+   "source": "s19",
+   "effective_basis": "issue",
+   "applies_to": "resident individual investors in liquid schemes whose fund house offers the facility, for online requests"
   },
   {
    "id": "r12",
-   "rule": "Instant access facility extended to overnight funds.",
+   "rule": "Instant access facility extended to overnight funds, on the same terms.",
    "instrument": "Circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/608",
    "effective": "2021-07-30",
-   "source": "s20"
+   "source": "s20",
+   "effective_basis": "issue",
+   "applies_to": "resident individual investors in overnight schemes whose fund house offers the facility, for online requests"
   },
   {
    "id": "r13",
-   "rule": "No pooling of investor money or units by platforms or intermediaries.",
-   "instrument": "Circular SEBI/HO/IMD/IMD-I DOF5/P/CIR/2021/635; Master Circular para 17.3",
+   "rule": "Stock exchange platforms: stock brokers and clearing members may not pool investor money or units in any form for mutual fund transactions.",
+   "instrument": "Circular SEBI/HO/IMD/IMD-I DOF5/P/CIR/2021/635 of October 4, 2021, its date moved from April 1 to July 1, 2022 by circular SEBI/HO/IMD/IMD-I DOF5/P/CIR/2022/41, para 3 and Annexure A, part A; now Master Circular paras 17.3.1-17.3.3",
+   "effective": "2022-07-01",
+   "source": "s108",
+   "applies_to": "stock brokers and clearing members who handle mutual fund transactions on stock exchange platforms"
+  },
+  {
+   "id": "r38",
+   "rule": "Other platforms: distributors, investment advisers and other service providers may not pool investor money or units in any form; SEBI-registered portfolio managers are left out.",
+   "instrument": "Circular SEBI/HO/IMD/IMD-I DOF5/P/CIR/2021/634 of October 4, 2021; circular SEBI/HO/IMD/IMD-I DOF5/P/CIR/2022/41, Annexure A, part B, item 1, keeps April 1, 2022 for the end of pooling, though para 3 moves the circulars' general date to July 1, 2022; now Master Circular paras 17.3.1-17.3.3",
    "effective": "2022-04-01",
-   "source": "s22"
+   "source": "s108",
+   "applies_to": "mutual fund distributors, investment advisers, online platforms and other service providers outside the stock exchange platforms; SEBI-registered portfolio managers are left out"
   },
   {
    "id": "r14",
-   "rule": "Redemption may be restricted only in systemic events, for up to 10 working days in 90 calendar days, with both boards approving and SEBI told at once; ₹2 lakh protected.",
-   "instrument": "Circular SEBI/HO/IMD/DF2/CIR/P/2016/57 (new schemes at once, existing schemes from July 1, 2016); Master Circular para 5.3",
+   "rule": "Schemes launched before May 31, 2016: redemption may be restricted only in systemic events, for up to 10 working days in any 90 calendar days, with both boards approving and SEBI told at once; requests up to ₹2 lakh, and the first ₹2 lakh of larger ones, are outside it.",
+   "instrument": "Circular SEBI/HO/IMD/DF2/CIR/P/2016/57, para 4(ii); approval by both boards was already required by a circular of May 23, 2008; Master Circular para 5.3",
    "effective": "2016-07-01",
-   "source": "s13"
+   "source": "s13",
+   "other_dates": "31 May 2016 is the date of the circular and divides existing schemes from new ones; a separate rule covers new schemes",
+   "applies_to": "mutual fund schemes that existed before 31 May 2016 and their unitholders; requests up to ₹2 lakh, and the first ₹2 lakh of larger ones, are left out"
+  },
+  {
+   "id": "r33",
+   "rule": "Schemes launched on or after May 31, 2016: the same limits on restricting redemption apply from launch.",
+   "instrument": "Circular SEBI/HO/IMD/DF2/CIR/P/2016/57, para 4(i); Master Circular para 5.3",
+   "effective": "2016-05-31",
+   "source": "s13",
+   "effective_basis": "issue",
+   "applies_to": "mutual fund schemes launched on or after 31 May 2016 and their unitholders; requests up to ₹2 lakh, and the first ₹2 lakh of larger ones, are left out"
   },
   {
    "id": "r15",
-   "rule": "Segregated portfolio on a downgrade below investment grade.",
+   "rule": "A scheme whose document provides for it may, at the fund house's option and with trustee approval, segregate debt or money market paper when a rating agency downgrades it below investment grade, downgrades it further, or similarly downgrades a loan rating.",
    "instrument": "Circular SEBI/HO/IMD/DF2/CIR/P/2018/160; Master Circular para 5.5",
    "effective": "2018-12-28",
    "source": "s14",
-   "effective_basis": "issue"
+   "effective_basis": "issue",
+   "applies_to": "mutual fund schemes that hold debt or money market instruments and whose scheme information document provides for a segregated portfolio"
   },
   {
    "id": "r16",
-   "rule": "Segregated portfolio extended to unrated instruments on actual default.",
-   "instrument": "Circular SEBI/HO/IMD/DF2/CIR/P/2019/127",
+   "rule": "Segregation extended to unrated paper on actual default, where the issuer has no other outstanding rated debt or money market paper.",
+   "instrument": "Circular SEBI/HO/IMD/DF2/CIR/P/2019/127, paras 1 and 3",
    "effective": "2019-11-07",
-   "source": "s15"
+   "source": "s15",
+   "effective_basis": "issue",
+   "applies_to": "mutual fund schemes that hold unrated debt or money market instruments of an issuer with no outstanding rated ones"
   },
   {
    "id": "r17",
    "rule": "Liquid funds hold at least 20% in liquid assets.",
    "instrument": "Circular of September 20, 2019, para A-1; Master Circular para 5.6",
    "effective": "2020-04-01",
-   "source": "s12"
+   "source": "s12",
+   "applies_to": "liquid funds"
   },
   {
    "id": "r18",
-   "rule": "Other specified open-ended debt schemes hold at least 10% in liquid assets.",
+   "rule": "Open-ended debt schemes other than overnight, liquid, gilt and 10-year constant maturity gilt funds hold at least 10% of net assets in liquid assets.",
    "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2020/229, para 1; Master Circular para 5.7",
    "effective": "2021-02-01",
-   "source": "s16"
+   "source": "s16",
+   "applies_to": "open-ended debt schemes; overnight, liquid, gilt and 10-year constant duration gilt funds are left out"
   },
   {
    "id": "r19",
-   "rule": "Stress testing for all open-ended debt schemes except overnight.",
+   "rule": "Stress testing extended to all open-ended debt schemes except overnight funds; liquid and money market funds already had it under a circular of April 30, 2015.",
    "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2020/229, para 2; Master Circular para 5.2",
    "effective": "2020-12-01",
-   "source": "s16"
+   "source": "s16",
+   "other_dates": "30 April 2015 is the date of the older circular for liquid and money market funds, not a second start",
+   "applies_to": "open-ended debt schemes; overnight schemes are left out, and liquid and money market funds were already covered"
   },
   {
    "id": "r20",
-   "rule": "Liquidity risk management framework based on liquidity ratios set by AMFI.",
+   "rule": "Open-ended debt schemes other than overnight, gilt and 10-year constant maturity gilt funds follow the liquidity risk framework set by AMFI in consultation with SEBI.",
    "instrument": "Circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/583; Master Circular para 5.7.4",
    "effective": "2021-12-01",
-   "source": "s17"
+   "source": "s17",
+   "applies_to": "open-ended debt schemes and the asset management companies that run them; overnight, gilt and 10-year constant duration gilt funds are left out"
   },
   {
    "id": "r21",
-   "rule": "Swing pricing framework for open-ended debt schemes except overnight and the two gilt categories: optional in normal times, mandatory for high-risk schemes in a market dislocation declared by SEBI.",
+   "rule": "Swing pricing for net outflows from open-ended debt schemes except overnight and the two gilt categories: optional in normal times; mandatory in a market dislocation declared by SEBI for schemes at high or very high risk in cells A-III, B-II, B-III, C-I, C-II and C-III; redemptions up to ₹2 lakh are exempt.",
    "instrument": "Circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/631, extended by SEBI/HO/IMD/IMD-II DOF3/P/CIR/2022/24; Master Circular para 5.8",
    "effective": "2022-05-01",
-   "source": "s18"
+   "source": "s18",
+   "applies_to": "open-ended debt schemes and the investors who enter or leave them while it applies; overnight funds, gilt funds and 10-year constant maturity gilt funds are left out, and redemptions up to ₹2 lakh are exempt"
   },
   {
    "id": "r22",
-   "rule": "Debt schemes contribute 25 bps of assets to the Corporate Debt Market Development Fund.",
+   "rule": "Open-ended debt schemes and conservative hybrid funds invest 25 bps of assets in the Corporate Debt Market Development Fund; overnight and gilt funds, index funds and ETFs are left out.",
    "instrument": "Circular SEBI/HO/IMD/PoD2/P/CIR/2023/129; Master Circular para 18.2",
    "effective": "2023-07-27",
-   "source": "s25"
+   "source": "s25",
+   "effective_basis": "issue",
+   "applies_to": "open-ended debt-oriented mutual fund schemes and conservative hybrid funds; overnight funds, gilt funds, 10-year constant maturity gilt funds, index funds and ETFs are left out"
   },
   {
    "id": "r23",
-   "rule": "Units of a scheme being wound up are listed on an exchange; trading there is optional for unitholders.",
-   "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2020/086; Master Circular para 8.2; reg 37(d) of the SEBI (Mutual Funds) Regulations, 2026",
+   "rule": "Units of a scheme being wound up on the trustees' own decision are listed on an exchange; trading there is optional for unitholders.",
+   "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2020/086, paras 2 and 8",
    "effective": "2020-05-20",
-   "source": "s24"
+   "source": "s24",
+   "effective_basis": "issue",
+   "applies_to": "mutual fund schemes being wound up because the trustees think an event requires it, and their unitholders"
+  },
+  {
+   "id": "r36",
+   "rule": "Units of any scheme under winding up after a notice (trustee decision, 75% vote or SEBI direction) are listed on an exchange; trading there is optional for unitholders.",
+   "instrument": "Reg 37(d) of the SEBI (Mutual Funds) Regulations, 2026, with reg 1(2); Master Circular paras 8.2.1-8.2.2; for the trustees' own decision the rule dates from May 20, 2020, given separately",
+   "effective": "2026-04-01",
+   "source": "s1",
+   "other_dates": "For winding up on the trustees' own decision the listing rule dates from 20 May 2020, given separately",
+   "applies_to": "mutual fund schemes under winding up by trustee decision, by a vote of 75% of unitholders or by SEBI direction, and their unitholders"
   },
   {
    "id": "r24",
    "rule": "Trustee-led winding up needs consent of a simple majority of voting unitholders after the notice.",
-   "instrument": "Reg 39(3) of the SEBI (Mutual Funds) Regulations, 1996, as substituted w.e.f. January 25, 2022 (footnote 182, p. 50); carried over as reg 36(4)-(5) of the 2026 Regulations",
+   "instrument": "Reg 39(3) of the SEBI (Mutual Funds) Regulations, 1996, as substituted w.e.f. January 25, 2022 (footnote 182, p. 50); carried over as reg 36(4)-(5) of the 2026 Regulations; before January 25, 2022 reg 18(15)(c) already required unitholders' consent, without setting the majority or the time",
    "effective": "2022-01-25",
-   "source": "s5"
+   "source": "s5",
+   "applies_to": "mutual fund schemes that the trustees decide to wind up, and their unitholders",
+   "other_dates": "Consent as such is older: before 25 January 2022 reg 18(15)(c) already required it when a majority of the trustees decided to wind up, without setting the majority or the time"
   },
   {
    "id": "r25",
-   "rule": "Close-ended units are not repurchased before maturity; schemes without daily dealing and all ETFs are listed.",
-   "instrument": "SEBI (Mutual Funds) Regulations, 2026, regs 29(2)-(3), 30(1)",
-   "effective": "2026-10-10",
-   "source": "s1",
-   "effective_basis": "consolidated"
+   "rule": "Units of a close-ended scheme launched on or after April 8, 2009 are not repurchased before maturity; the 1996 Regulations left out equity linked savings schemes, and the 2026 Regulations, in force from April 1, 2026, do not.",
+   "instrument": "Reg 33(1) of the SEBI (Mutual Funds) Regulations, 1996, as substituted w.e.f. April 8, 2009 (footnote 154, p. 45); carried over as reg 30(1) of the 2026 Regulations",
+   "effective": "2009-04-08",
+   "source": "s5",
+   "applies_to": "close-ended schemes launched on or after 8 April 2009; equity linked savings schemes were left out under the 1996 Regulations",
+   "other_dates": "Close-ended equity linked savings schemes come under it from 1 April 2026, when the 2026 Regulations began"
+  },
+  {
+   "id": "r35",
+   "rule": "Close-ended schemes launched on or after April 8, 2009 are listed on a recognised stock exchange; the 1996 Regulations left out equity linked savings schemes, and the 2026 Regulations, in force from April 1, 2026, do not.",
+   "instrument": "Reg 32 of the SEBI (Mutual Funds) Regulations, 1996, as substituted w.e.f. April 8, 2009 (footnotes 151 and 153, p. 44); now reg 29(2) of the 2026 Regulations, which covers every scheme without daily investment and redemption; schemes launched earlier kept wide exceptions until March 5, 2021",
+   "effective": "2009-04-08",
+   "source": "s5",
+   "other_dates": "Close-ended equity linked savings schemes come under it from 1 April 2026. Before 8 April 2009 close-ended schemes had to be listed within six months of the subscription closing, with wide exceptions; older schemes kept those exceptions until 5 March 2021",
+   "applies_to": "close-ended schemes launched on or after 8 April 2009; equity linked savings schemes were left out under the 1996 Regulations"
+  },
+  {
+   "id": "r45",
+   "rule": "Units of interval schemes are listed on a stock exchange.",
+   "instrument": "Circular CIR/IMD/DF/19/2010 of November 26, 2010, as given in the Master Circular of May 11, 2012, para 12.17.2.1 and footnote 288; now reg 29(2) of the 2026 Regulations",
+   "effective": "2011-04-01",
+   "source": "s114",
+   "other_dates": "A scheme whose next transaction period came after 1 April 2011 had until that period",
+   "applies_to": "interval schemes and plans"
+  },
+  {
+   "id": "r46",
+   "rule": "Units of exchange traded funds that track an index of securities are listed on a recognised stock exchange; the 2026 Regulations, in force from April 1, 2026, say this of every exchange traded fund.",
+   "instrument": "Reg 2(1)(jb) of the SEBI (Mutual Funds) Regulations, 1996, inserted w.e.f. March 5, 2021 (footnote 15, p. 9); now reg 29(3) of the 2026 Regulations",
+   "effective": "2021-03-05",
+   "source": "s5",
+   "applies_to": "exchange traded funds that track an index of securities; the 1996 Regulations define gold and silver funds separately and do not mention listing there",
+   "other_dates": "Reg 29(3) of the 2026 Regulations, which says every exchange traded fund, began on 1 April 2026"
   },
   {
    "id": "r26",
-   "rule": "ETF direct dealing above ₹25 crore only, with a liquidity window up to ₹25 crore in three stated conditions.",
-   "instrument": "Master Circular paras 4.5.2-4.5.3",
+   "rule": "ETF direct dealing with the fund house above ₹25 crore only, except for market makers.",
+   "instrument": "Circulars of July 28, 2022 and October 28, 2022, as given in the Master Circular of June 27, 2024, para 3.6.2.2; now Master Circular para 4.5.2(a)",
+   "effective": "2023-05-01",
+   "source": "s113",
+   "applies_to": "ETF investors who deal directly with the asset management company; market makers are outside the ₹25 crore threshold"
+  },
+  {
+   "id": "r40",
+   "rule": "ETF investors may redeem up to ₹25 crore directly with the fund house, without exit load, in three stated conditions.",
+   "instrument": "Master Circular para 4.5.3; the Master Circular of June 27, 2024 already had this window, in para 3.6.6",
    "effective": "2026-03-20",
    "source": "s2",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "other_dates": "The Master Circular of 27 June 2024 already had this window, in para 3.6.6; it prints no start",
+   "applies_to": "ETF investors who redeem up to ₹25 crore directly with the asset management company while one of the three conditions is met"
   },
   {
    "id": "r27",
@@ -5054,21 +5299,33 @@
    "instrument": "Finance (No. 2) Act, 2004, s. 98, Table, Sl. No. 5, as amended by the Finance Act, 2013 (No. 17 of 2013), clause 135(v) of the Bill as passed",
    "effective": "2013-06-01",
    "source": "s107",
-   "effective_basis": "start"
+   "effective_basis": "start",
+   "applies_to": "sellers of units of equity-oriented funds, on a sale to the mutual fund itself"
   },
   {
    "id": "r28",
    "rule": "Stamp duty applies on issue, not on redemption, of units.",
    "instrument": "Indian Stamp Act, 1899, as amended; SEBI letter of June 29, 2020 (compilation item 51)",
    "effective": "2020-07-01",
-   "source": "s3"
+   "source": "s3",
+   "applies_to": "investors to whom mutual fund units are issued, new units on a switch included; redemption is outside the duty"
   },
   {
    "id": "r29",
-   "rule": "Rates for the tax year from April 1, 2026: tax is deducted at source on a non-resident Indian at 12.5% or 20% by type of gain; none for residents.",
-   "instrument": "Finance Act, 2026, First Schedule Part II item 1(b)(i); Income-tax Act, 2025, s. 393",
+   "rule": "Tax year from April 1, 2026: tax is deducted at source on the gains of a non-resident Indian at 20% on short-term gains on equity-oriented units, 12.5% on long-term gains on them above ₹1,25,000 and 12.5% on other long-term gains, before surcharge and cess.",
+   "instrument": "Finance Act, 2026, First Schedule Part II item 1(b)(i)(B), (C) and (E)",
    "effective": "2026-04-01",
-   "source": "s31"
+   "source": "s31",
+   "applies_to": "non-resident Indians with capital gains on mutual fund units"
+  },
+  {
+   "id": "r37",
+   "rule": "No tax is deducted at source on a resident's capital gain on mutual fund units. Replaces section 194K of the 1961 Act, which had the same exception since 1 April 2020.",
+   "instrument": "Income-tax Act, 2025, s. 393(4), Table, Sl. No. 4; for the earlier date: Finance Act, 2020, ss. 1(2)(a) and 80",
+   "effective": "2026-04-01",
+   "source": "s30",
+   "applies_to": "residents who have a capital gain on mutual fund units, and those who pay them",
+   "other_dates": "1 April 2020 is when section 194K of the 1961 Act began, with the same exception"
   },
   {
    "id": "r30",
@@ -5076,23 +5333,61 @@
    "instrument": "Master Circular, Annexure 1B, para 3",
    "effective": "2026-03-20",
    "source": "s2",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "applies_to": "investors who leave a life cycle fund within three years of investing"
   },
   {
    "id": "r31",
-   "rule": "Unclaimed redemption money moves to a separate plan after 90 and within 105 calendar days, free of exit load, with income to the investor for three years.",
-   "instrument": "Master Circular paras 15.5.2-15.5.5",
+   "rule": "Unclaimed redemption money moves to a separate plan after 90 and within 105 calendar days.",
+   "instrument": "SEBI letter to AMFI of January 22, 2025 (compilation item 172); now Master Circular para 15.5.4(a)",
+   "effective": "2025-04-01",
+   "source": "s3",
+   "applies_to": "asset management companies that hold unclaimed redemption or IDCW amounts"
+  },
+  {
+   "id": "r41",
+   "rule": "The separate plan that holds unclaimed redemption money charges no exit load.",
+   "instrument": "Circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/608, paras 1(b) and 3, which modified a circular of February 25, 2016, not read for this page, so the ban may be older; now Master Circular para 15.5.2",
+   "effective": "2021-12-01",
+   "source": "s20",
+   "other_dates": "The 2021 circular modified one of 25 February 2016, which we do not hold; the ban may be older",
+   "applies_to": "separate plans of overnight, liquid and money market schemes that hold unclaimed amounts"
+  },
+  {
+   "id": "r42",
+   "rule": "An investor who claims unclaimed redemption money is paid the amount with the income earned on it, up to the end of the third year.",
+   "instrument": "Master Circular para 15.5.5 (the same text stood in the Master Circular of June 27, 2024, para 14.3.4)",
    "effective": "2026-03-20",
    "source": "s2",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "applies_to": "investors who claim unclaimed redemption or IDCW amounts, and the asset management companies that hold them"
   },
   {
    "id": "r32",
-   "rule": "Borrowing only for payouts to unitholders and stated settlements, up to 20% of net assets and six months; intraday borrowing for timing mismatches allowed on SEBI's conditions.",
-   "instrument": "SEBI (Mutual Funds) Regulations, 2026, reg 42(1), and reg 42(2) as substituted from July 7, 2026",
-   "effective": "2026-10-10",
+   "rule": "Borrowing by a scheme to pay unitholders is limited to 20% of net assets and six months.",
+   "instrument": "Reg 44(2) of the SEBI (Mutual Funds) Regulations, 1996, which carries no amendment note, with reg 1(2) and the Gazette date on p. 7; now reg 42(1) of the 2026 Regulations; the 1996 Regulations replaced those of 1993, not read for this page, so the limit may be older",
+   "effective": "1996-12-09",
+   "source": "s5",
+   "applies_to": "mutual funds, for borrowing to meet repurchase, redemption, interest or dividend payouts to unitholders",
+   "other_dates": "The 1996 Regulations replaced those of 1993, which we do not hold; the limit may be older"
+  },
+  {
+   "id": "r43",
+   "rule": "Equity-oriented index funds and ETFs may also borrow, within the same limits, to settle trades when their sell trades on the exchange are not fully executed; SEBI allows this only for taking part in the closing auction session.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, reg 42(1), with reg 1(2); Master Circular para 5.9.2, which allows it only from the day SEBI's closing auction circular of January 16, 2026 applies",
+   "effective": "2026-04-01",
    "source": "s1",
-   "effective_basis": "consolidated"
+   "applies_to": "equity-oriented index funds and equity-oriented exchange traded funds that take part in the closing auction session",
+   "other_dates": "1 April 2026 is the start of the regulation; the permission can be used from the day SEBI's circular of 16 January 2026 on the closing auction session applies, which the Master Circular does not print"
+  },
+  {
+   "id": "r44",
+   "rule": "Intraday borrowing for timing mismatches between a scheme's outflows and inflows is allowed on SEBI's conditions.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, reg 42(2), as substituted (footnote 2, p. 36); the text it replaced, in force from April 1, 2026, already took intraday borrowing outside the 20% limit",
+   "effective": "2026-07-07",
+   "source": "s1",
+   "other_dates": "From 1 April 2026 the earlier text already took intraday borrowing outside the 20% limit",
+   "applies_to": "mutual funds, for intraday borrowing that covers a timing mismatch between the outflows and inflows of a scheme"
   }
  ],
  "announced_changes": [
@@ -5266,12 +5561,12 @@
  },
  "reviewed": {
   "by": "checker",
-  "date": "2026-12-24",
-  "sources_reread": 106,
-  "calcs_recomputed": 131,
-  "findings": 14,
-  "fixed": 14,
-  "notes": 15,
+  "date": "2026-12-26",
+  "sources_reread": 114,
+  "calcs_recomputed": 132,
+  "findings": 59,
+  "fixed": 59,
+  "notes": 19,
   "notes_open": [
    "Links to pages of the Knowledge Centre that are not published yet open once those pages are live.",
    "The outcome of any appeal against SEBI's order of 7 June 2021 on Franklin Templeton could not be confirmed from an official copy: sat.gov.in answered 503 at 22:40 UTC on 24 December 2026."
