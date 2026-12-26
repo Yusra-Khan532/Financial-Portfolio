@@ -17,6 +17,8 @@ export type Profile = {
   symbol: string; name: string; nse: string | null; bse: string | null; sector: string | null; industry: string | null;
   subIndustry: string | null; macroSector: string | null; website: string | null; description: string | null;
   employees: number | null; marketCapCr: number | null; hasConsolidated: boolean;
+  /** task #935: the words beside a market value whose share count was settled from the company's filing, or why there is none */
+  marketCapNote?: string;
 };
 export type Quote = {
   price: number | null; changePct: number | null; change: number | null; previousClose: number | null; open: number | null;

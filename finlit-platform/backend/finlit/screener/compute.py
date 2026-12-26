@@ -11,7 +11,7 @@ import math
 from datetime import date, datetime
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from .. import acc_checks, compare_fields
+from .. import acc_checks, compare_fields, settled_shares
 from ..advanced.derive import latest as ax_latest
 from ..normalize.common import consecutive_quarters, months_apart
 from ..normalize.duplicates import guard_financials
@@ -189,6 +189,9 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
     capex0 = _n(abs(_last(capex_r))) if _last(capex_r) is not None else None
     market_cap = _n(quote.get("marketCapCr")) or _n(profile.get("marketCapCr")) or latest.get("market_cap")
     price = _n(quote.get("price"))
+    held_back = profile.get("marketCapSource") == "checking"      # task #935: the share count is being checked, so nothing is built on it
+    if held_back:
+        market_cap = None
 
     out["market_cap"], out["price"] = market_cap, price
     out["revenue"], out["net_profit"], out["total_assets"] = rev0, np0, assets0
@@ -212,6 +215,8 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
     out["ret_1y_total"] = _n((rets.get("1Y") or {}).get("total"))
 
     # ---------------- valuation
+    if held_back or (settled_shares.covers(profile.get("symbol")) and not settled_shares.built(profile, profile.get("symbol"))):
+        latest = {k: v for k, v in latest.items() if k not in settled_shares.MULTIPLES}      # multiples of a report built before the count was settled
     pe, pb, ps = latest.get("pe"), latest.get("pb"), latest.get("ps")
     out.update(pe=pe, pb=pb, ps=ps, pfcf=latest.get("pfcf"), ev_ebitda=latest.get("ev_ebitda"), dividend_yield=latest.get("dividend_yield"),
                dividend_payout=latest.get("dividend_payout"))
