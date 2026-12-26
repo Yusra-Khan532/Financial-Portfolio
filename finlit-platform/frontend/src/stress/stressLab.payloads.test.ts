@@ -155,10 +155,10 @@ describe("what the page says for each kind of company (task 79)", () => {
   });
   it("the pass-through note follows the company's calibration, and the sources follow the data", () => {
     let { root } = draw(base());
-    expect(root.getElementById("asm")!.textContent).toMatch(/Pass-through: from Asian Paints’ biggest cost years, pulled towards the Paints industry \(few such years\)\./);   // task #482: the shorter note
+    expect(root.getElementById("asm")!.textContent).toMatch(/What is passed on, and what moves with volume, are the values that fit companies’ past years best; Asian Paints’ own years do not clearly point elsewhere\./);
     document.body.innerHTML = "";
     ({ root } = draw(VARIANTS.noCalibration));
-    expect(root.getElementById("asm")!.textContent).toMatch(/Pass-through: too few big cost years in Asian Paints’ own results, so it comes from the source in the table\./);
+    expect(root.getElementById("asm")!.textContent).toMatch(/are the values that fit companies’ past years best; Asian Paints’ own years/);
     expect(root.getElementById("asm")!.textContent).not.toMatch(/pulled towards/);
     document.body.innerHTML = "";
     ({ root } = draw(VARIANTS.standalone));

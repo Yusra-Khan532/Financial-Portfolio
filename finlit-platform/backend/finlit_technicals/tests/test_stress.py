@@ -57,7 +57,7 @@ def test_hand_calculation_crude_only():
 
 
 def test_full_pass_through_at_home_keeps_ebitda():
-    co = toy(exposure=S.Exposure(crude_rm=0.5, import_rm=0.2, export_rev=0.0, pass_through=1.0))
+    co = toy(exposure=S.Exposure(crude_rm=0.5, import_rm=0.2, export_rev=0.0, pass_through=1.0, infl_pass=1.0))
     x = S._engine(co, S.Scenario(crude=40, cpi=2))
     close(x["E1"], co.ebitda, 1e-9)
 
@@ -173,26 +173,68 @@ def test_today_counts_months_not_points_when_daily_rates_follow_the_monthly_aver
     assert [d for d, _ in S.monthly_averages(s["usdinr"], s["usdinr_d"])] == ["2025-08-31", "2026-10-31", "2026-11-30", "2026-12-31"]
 
 
-def test_calibration_recovers_a_known_pass_through():
-    e = S.Exposure(crude_rm=0.5, crude_beta=0.4, import_rm=0.2, pass_through=0.6)
-    mf = S.load_macro_fy()
-    years = mf["years"]
-    true_pass, s, rev = 0.8, 0.55, 1000.0
-    revs, cogs = [rev], [rev * s]
-    for a, b in zip(years, years[1:]):
-        i, j = years.index(a), years.index(b)
-        crude_inr = (mf["brent_usd"][j] * mf["usdinr"][j]) / (mf["brent_usd"][i] * mf["usdinr"][i]) - 1
-        pi, _ = S.input_inflation(e, crude_inr=crude_inr, fx=mf["usdinr"][j] / mf["usdinr"][i] - 1,
-                                  wpi=mf["wpi_mfg"][j] / 100, cpi=mf["cpi"][j] / 100, agri=mf["wpi_primary"][j] / 100)
-        p = true_pass * pi * s                            # price rise that recovers 80% of the cost rise
-        rev, s = rev * (1 + p), s * (1 + pi) / (1 + p)
-        revs.append(rev)
-        cogs.append(rev * s)
-    per = [str(2000 + int(y[2:])) for y in years][::-1]
-    fake = {"yearly": {"periods": per, "rows": {"revenue": revs[::-1], "cost_of_goods_sold": cogs[::-1],
-                                                "otherExpenses": [100.0] * len(per)}}}
-    cal = S.calibrate(fake, e, macro_fy=mf)
-    assert abs(cal["pass_through"]["estimate"] - true_pass) < 0.02, cal["pass_through"]
+def test_calibration_recovers_known_settings():
+    e = S.company_from_pack(pack(), base="fy", calibrate_history=False).exposure
+    for true in ((0.25, 0.3, 0.6), (1.0, 1.0, 0.95)):
+        rows = S.past_years(pack(), e)
+        for r in rows:                                    # what a company with exactly these settings would have reported
+            r["margin_reported"], _ = S.implied_margin(S.replace(r["co"], exposure=S._with(r["co"].exposure, true)), r["sc"], r["revenue"])
+        S.fit_candidates(rows)
+        k = S.CANDIDATES.index(true)
+        assert all(r["miss"][k] < 1e-9 for r in rows)
+        got, n = S.own_settings(rows * 4)                 # enough years to outweigh the pull towards the general settings
+        assert got == true and n > 0
+    assert S.own_settings([]) == (S.GENERAL, 0)
+
+
+def test_past_margins_are_tested_with_earlier_years_only():
+    rows = S.backtest_years(pack())
+    p = pack()
+    k = [str(x) for x in p["yearly"]["periods"]].index("2026") if "2026" in [str(x) for x in p["yearly"]["periods"]] else 0
+    for key in ("operating_profit",):                     # a very different last year cannot change what the earlier years were given
+        p["yearly"]["rows"][key][k] = p["yearly"]["rows"][key][k] * 0.2
+    again = S.backtest_years(p)
+    assert [r["margin_predicted"] for r in again[:-1]] == [r["margin_predicted"] for r in rows[:-1]]
+    assert again[-1]["margin_predicted"] == rows[-1]["margin_predicted"] and again[-1]["margin_reported"] != rows[-1]["margin_reported"]
+
+
+def test_the_lease_rule_year_is_shown_but_not_counted():
+    rows = S.backtest_years(pack())
+    marked = [{**r, "basis_change": True, "error_pts": 40.0} if r["to"] == "FY20" else r for r in rows]
+    a, b = S.backtest_summary(rows)["all_years"], S.backtest_summary(marked)["all_years"]
+    assert b["years"] == a["years"] - 1 and b["mean_abs_error_pts"] < 5
+
+
+def test_a_refiner_keeps_its_rupee_spread_when_crude_moves():
+    co = toy(revenue=1000.0, rm=880.0, emp=10.0, opex=40.0, exposure=S.Exposure(crude_rm=0.9, crude_rev=0.9, crude_beta=1.0, energy_opex=0.0))
+    for c in (-50, 50):
+        x = S._engine(co, S.Scenario(crude=c))
+        close(x["E1"], co.ebitda, 1e-9)                   # sells at the cost of its crude plus the same rupees
+        assert (x["R1"] > co.revenue) == (c > 0)
+    own = toy(exposure=S.Exposure(crude_rm=0.0, crude_rev=0.8, crude_rev_beta=1.0, energy_opex=0.0))     # a producer sells its own oil: the price is its gain
+    assert S._engine(own, S.Scenario(crude=20))["E1"] > own.ebitda
+
+
+def test_a_lockdown_takes_travel_volume_not_just_the_economys_fall():
+    stay, fly = toy(), toy(exposure=S.replace(toy().exposure, travel=0.6))
+    sc = S.PRESETS["2020"]
+    close(S._engine(stay, sc)["q"], -0.06)
+    close(S._engine(fly, sc)["q"], -0.6)
+    assert S.run(fly, sc)["stressed"]["ebitda"] < S.run(stay, sc)["stressed"]["ebitda"]
+    for k, other in S.PRESETS.items():
+        if k != "2020":
+            close(S._engine(fly, other)["q"], S._engine(stay, other)["q"])
+    t = S.exposures()
+    assert t.lookup(basic="Airline").travel == 0.6 and t.lookup(basic="Paints").travel == 0
+
+
+def test_the_cost_walk_adds_up_to_the_ebitda_change():
+    for e in (toy().exposure, S.Exposure(crude_rm=0.6, crude_rev=0.5), S.Exposure(crude_rm=0.0, crude_rev=0.8), S.Exposure(export_rev=0.6)):
+        co = toy(exposure=e)
+        r = S.run(co, S.Scenario(crude=30, usdinr=5, cpi=2, wpi=3, demand=-4))
+        w, vol = r["working"], next(d["rs_cr"] for d in r["drivers"] if d["key"] == "demand")
+        close(vol - w["cost_increase_total_rs_cr"] + w["recovered_through_prices_rs_cr"] + w["export_gain_rs_cr"] + w["crude_revenue_rs_cr"],
+              r["stressed"]["ebitda"] - r["base"]["ebitda"], 0.02)
 
 
 def test_asian_paints_today_end_to_end():
@@ -200,7 +242,7 @@ def test_asian_paints_today_end_to_end():
     co = S.company_from_pack(pack())
     sc = S.load_today(m, co.base_end)
     r = S.run(co, sc)
-    assert -20 < r["change_pct"]["eps"] < -5 and r["drivers"][0]["key"] == "crude"
+    assert -10 < r["change_pct"]["eps"] < 0 and r["drivers"][0]["key"] == "crude"
     page = S.stress_page(co, {"today": sc, **S.PRESETS})
     txt = json.dumps(page)
     assert set(page["scenarios"]) == {"today", *S.PRESETS}

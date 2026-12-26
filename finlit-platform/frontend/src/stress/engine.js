@@ -12,7 +12,7 @@
 const G = {};
 (function (root) {
   'use strict';
-  var RF = 7.0, ERP = 6.0, LONG_RATE_SHARE = 0.5, COVER_FLOOR = 1.5;
+  var RF = 7.0, ERP = 6.0, LONG_RATE_SHARE = 0.5, COVER_FLOOR = 1.5, EXPORT_KEEP = 0.5;
   var RANGES = { crude: [-90, 300], usdinr: [-30, 50], cpi: [-5, 15], wpi: [-10, 25], agri: [-10, 25], metals: [-50, 100],
                  rate_bp: [-500, 1000], demand: [-60, 30], erp_bp: [-300, 600] };
   var DRIVER_NAMES = { demand: 'Demand / volumes', crude: 'Crude oil', rupee: 'Rupee', inflation: 'Wages and general inflation',
@@ -24,7 +24,7 @@ const G = {};
   function scenario(s) {
     var o = {};
     for (var k in s) o[k] = s[k];
-    ['crude', 'usdinr', 'cpi', 'rate_bp', 'demand', 'erp_bp'].forEach(function (k) { o[k] = num(o[k], 0); });
+    ['crude', 'usdinr', 'cpi', 'rate_bp', 'demand', 'erp_bp', 'travel'].forEach(function (k) { o[k] = num(o[k], 0); });
     ['wpi', 'agri', 'metals'].forEach(function (k) { o[k] = num(o[k], null); });
     o.persistence = o.persistence || 'one_year';
     return o;
@@ -49,7 +49,9 @@ const G = {};
   }
 
   function domesticRm(e) { return Math.max(0, 1 - e.crude_rm - e.import_rm - e.metal_rm - e.agri_rm); }
-  function domesticRev(e) { return Math.max(0, 1 - e.export_rev - e.crude_rev); }
+  /** Buys crude-linked materials and sells crude-linked products: its prices follow the cost of those materials rupee for rupee (stress.py Exposure.spread). */
+  function spread(e) { return e.crude_rm > 0 && e.crude_rev > 0; }
+  function domesticRev(e) { return Math.max(0, 1 - e.export_rev - (spread(e) ? 0 : e.crude_rev)); }
   function ebitda(co) { return co.revenue - co.rm - co.emp - co.opex; }
   function pbt(co) { return ebitda(co) + co.other_income - co.dep - co.interest; }
   function eps(co) { return co.shares ? pbt(co) * (1 - co.tax_rate) / co.shares : NaN; }
@@ -60,41 +62,44 @@ const G = {};
     var wpi = (sc.wpi === null ? sc.cpi : sc.wpi) / 100;
     var agri = sc.agri === null ? wpi : sc.agri / 100;
     var met = sc.metals === null ? wpi : sc.metals / 100;
-    var q = e.demand_beta * sc.demand / 100;
+    var q = sc.travel && e.travel ? -e.travel * sc.travel / 100 : e.demand_beta * sc.demand / 100;
     var cInr = (1 + c) * (1 + f) - 1, crPart = c * (1 + f), fxPart = f;
-    var R = co.revenue, RM = co.rm, EMP = co.emp, OPX = co.opex, v = e.var_opex;
-    var opexVol = OPX * ((1 - v) + v * (1 + q));
+    var R = co.revenue, RM = co.rm, EMP = co.emp, OPX = co.opex, v = e.var_opex, ve = num(e.var_emp, 0.8), ip = num(e.infl_pass, 0.95);
+    var opexVol = OPX * (1 + v * q), empVol = EMP * (1 + ve * q);
+    var crudeRm = RM * (1 + q) * e.crude_rm * e.crude_beta, energy = opexVol * e.energy_opex * e.energy_beta, imported = RM * (1 + q) * e.import_rm;
     var dC = {
-      crude: RM * (1 + q) * e.crude_rm * e.crude_beta * crPart + opexVol * e.energy_opex * e.energy_beta * crPart,
-      rupee: RM * (1 + q) * (e.crude_rm * e.crude_beta + e.import_rm) * fxPart + opexVol * e.energy_opex * e.energy_beta * fxPart,
+      crude: (crudeRm + energy) * crPart,
+      rupee: (crudeRm + energy + imported) * fxPart,
       commodities: RM * (1 + q) * (e.metal_rm * met + e.agri_rm * agri),
-      inflation: RM * (1 + q) * domesticRm(e) * wpi + opexVol * (1 - e.energy_opex) * cpi + EMP * cpi
+      inflation: RM * (1 + q) * domesticRm(e) * wpi + opexVol * (1 - e.energy_opex) * cpi + empVol * cpi
     };
     var dCt = dC.crude + dC.rupee + dC.commodities + dC.inflation;
-    var passShare = e.pass_through * domesticRev(e);
-    var priceGain = passShare * dCt;
-    var revFx = R * (1 + q) * (e.export_rev * f + e.crude_rev * e.crude_rev_beta * fxPart);
-    var revCrude = R * (1 + q) * e.crude_rev * e.crude_rev_beta * crPart;
+    var home = e.pass_through * domesticRev(e), passed = spread(e) ? crudeRm : 0, moved = passed + home * (crudeRm - passed + energy);
+    var back = { crude: moved * crPart, rupee: (moved + home * imported) * fxPart, commodities: home * dC.commodities, inflation: ip * dC.inflation };
+    var priceGain = back.crude + back.rupee + back.commodities + back.inflation;
+    var ownCrude = spread(e) ? 0 : R * (1 + q) * e.crude_rev * e.crude_rev_beta;      // a producer: its own oil's price
+    var revCrude = ownCrude * crPart, revFx = R * (1 + q) * e.export_rev * EXPORT_KEEP * f + ownCrude * fxPart;
+    var passShare = Math.abs(dCt) > 1e-9 ? priceGain / dCt : home;
     var R1 = R * (1 + q) + revFx + revCrude + priceGain;
     var RM1 = RM * (1 + q) + RM * (1 + q) * (e.crude_rm * e.crude_beta * cInr + e.import_rm * f + e.metal_rm * met + e.agri_rm * agri + domesticRm(e) * wpi);
     var OPX1 = opexVol * (1 + e.energy_opex * e.energy_beta * cInr + (1 - e.energy_opex) * cpi);
-    var EMP1 = EMP * (1 + cpi);
+    var EMP1 = empVol * (1 + cpi);
     var E1 = R1 - RM1 - OPX1 - EMP1;
     var dr = sc.rate_bp / 10000;
     var I1 = Math.max(0, co.interest + co.debt * e.floating_debt * dr);
     var OI1 = co.other_income + co.cash * dr * 0.5;          // half of liquid funds reprice within the year
     var PBT1 = E1 + OI1 - co.dep - I1;
     var eps0 = eps(co), eps1 = PBT1 * (1 - co.tax_rate) / co.shares;
-    var volume = q * (R - RM - v * OPX);                    // contribution margin on the extra / lost volume
+    var volume = q * (R - RM - v * OPX - ve * EMP);         // contribution margin on the extra / lost volume
     return {
       R1: R1, RM1: RM1, OPX1: OPX1, EMP1: EMP1, E1: E1, I1: I1, OI1: OI1, PBT1: PBT1, eps0: eps0, eps1: eps1, q: q, c_inr: cInr,
-      dC: dC, dC_total: dCt, price_gain: priceGain, pass_share: passShare,
+      dC: dC, dC_total: dCt, price_gain: priceGain, pass_share: passShare, rev_fx: revFx, rev_crude: revCrude,
       drivers_rs: {
         demand: volume,
-        crude: revCrude - dC.crude * (1 - passShare),
-        rupee: revFx - dC.rupee * (1 - passShare),
-        inflation: -dC.inflation * (1 - passShare),
-        commodities: -dC.commodities * (1 - passShare),
+        crude: revCrude + back.crude - dC.crude,
+        rupee: revFx + back.rupee - dC.rupee,
+        inflation: back.inflation - dC.inflation,
+        commodities: back.commodities - dC.commodities,
         interest: -(I1 - co.interest) + (OI1 - co.other_income)
       }
     };
@@ -159,7 +164,7 @@ const G = {};
       value: val, value_other_persistence: valPerm,
       score: score === null ? null : Math.round(score), label: lb[0], label_reason: lb[1], drivers: drivers,
       working: { volume_change_pct: x.q * 100, crude_in_rupees_pct: x.c_inr * 100, cost_increase_rs_cr: x.dC,
-                 cost_increase_total_rs_cr: x.dC_total, recovered_through_prices_rs_cr: x.price_gain, share_recovered: x.pass_share },
+                 cost_increase_total_rs_cr: x.dC_total, recovered_through_prices_rs_cr: x.price_gain, share_recovered: x.pass_share, export_gain_rs_cr: x.rev_fx, crude_revenue_rs_cr: x.rev_crude },
       raw: x
     };
   }
