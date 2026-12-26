@@ -10,7 +10,7 @@ The source file (schema version 1):
   sources    [{id, publisher, document, section, url, published, read}]: every source with its publication date and the date it was read;
   facts      [{id, text, value, unit, source, locator, as_of}]: every figure, date, limit and rate the text may use, each with its source id;
   calcs      [{id, fn, args, key, result, places, pct, text}]: every worked example, computed by kcalc.<fn>; the text quotes `text`;
-  rules      [{id, rule, instrument, effective, source, applies_to, effective_basis?, other_dates?}]: the rules in force (circular number and effective date);
+  rules      [{id, rule, instrument, effective, source, applies_to, effective_basis?, other_dates?, start_read?}]: the rules in force (circular number and effective date);
   announced_changes [{id, change, stage, announced, expected, source}]: announced and not yet in force (stage: board decision, consultation
              paper, draft, Budget proposal, notified-not-effective ...), each with its date;
   questions  [{q, bank_ids}]: the questions the document answers, with the question bank ids (ask/qbank.json, ask/smoke.json) it answers;
@@ -715,11 +715,13 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
         if hidden:   # KC-2 (26 Dec 2026): other_dates is never printed, so it explains dates the reader sees and never holds an older start alone
             err.append(f"rule_date: {r.get('id')} gives {', '.join(hidden)} only in 'other_dates', which the page never shows: put it in the"
                        f" rule or its instrument (e.g. 'replacing the circular of ... that set it')")
-        if basis == "start" and _date_ok(eff) and eff in _dates_as_issued(r.get("instrument") or ""):
+        if basis == "start" and _date_ok(eff) and eff in _dates_as_issued(r.get("instrument") or "") \
+                and not str(r.get("start_read") or "").strip():
             # the coordinator (26 Dec 2026): a start that is also the date the instrument prints for itself is often an issue date read as a
             # start (a master circular's "inserted vide circular ... dated X"); listed for a checker to read, not failed
             warn.append(f"rule_date: {r.get('id')} starts on {eff}, the date its instrument prints for itself: read the instrument for its own"
-                        f" start; if it prints none, the basis is 'issue' (cited to that circular) or 'consolidated'")
+                        f" start; if it prints none, the basis is 'issue' (cited to that circular) or 'consolidated'; once read and"
+                        f" confirmed, quote where it prints the start in 'start_read'")
         scope_err = rule_scope_fault(r)
         if scope_err:
             err.append(f"rule_scope: {r.get('id')} {scope_err}")
