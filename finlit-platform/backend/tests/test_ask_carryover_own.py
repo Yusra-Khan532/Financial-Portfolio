@@ -152,7 +152,7 @@ def test_card_fits_keeps_a_new_card_and_drops_a_repeat_or_a_borrowed_explainer()
     assert K.card_fits(same, "Go deeper", "Go deeper", hist) is None                       # the same answer again: the ladder answers
     explainer = {"kind": "company", "text": "Dixon Technologies: what it does, its figures, what to watch."}
     assert K.card_fits(explainer, C1[1], f"{C1[1]} (about Dixon Technologies)", hist) is None
-    assert K.card_fits(explainer, "Tell me more about the company.", "Tell me more about the company. (about Dixon Technologies)", hist) is explainer
+    assert K.card_fits(explainer, "Tell me more about it.", "Tell me more about it. (about Dixon Technologies)", hist) is None   # as #2681
     assert K.card_fits(explainer, "Tell me about TCS.", "Tell me about TCS.", hist) is explainer   # named by the question itself
     assert K.card_fits(None, C1[1], C1[1], hist) is None
 

@@ -177,9 +177,7 @@ async def carry_in(gw: Any, question: str, history: Sequence[Any]) -> Tuple[str,
 
 # The coordinator's decision (24 Dec 2026, from #2640's C1.3 point): every question after the first in a chat skipped the answer cards
 # (`not body.history`). Behind ASK_EXPLAIN, a follow-up is now looked up like a first question, with its subject carried; these keep it honest.
-_ASKS_COMPANY = re.compile(r"\b(?:tell me (?:more )?about|what (?:does|do|is)|explain|describe|walk me through|give me an overview of)\s+"
-                           r"(?:it|them|this company|that company|the company|this business|the business)\b|\bwhat (?:does|do) (?:it|they) do\b",
-                           re.I)
+
 
 
 def _norm(text: Any) -> str:
@@ -198,7 +196,8 @@ def last_answer(history: Sequence[Any]) -> str:
 def card_fits(card: Optional[Dict[str, Any]], question: str, asked: str, history: Sequence[Any]) -> Optional[Dict[str, Any]]:
     """The answer card for a follow-up, or None when it must not be served: the same card as the previous answer ("Go deeper" asks the same
     question again; the ladder answers instead), or the full company explainer opened only by a borrowed subject for a narrow question ("Why
-    has its profit margin been so low? (about Dixon Technologies)"): the explainer comes only when the question itself asks about the company.
+    has its profit margin been so low? (about Dixon Technologies)", or "Tell me more about it."): the explainer comes only when the question itself
+    names the company, as in B7's one-company default (companyexplain.asks_about_company, #2681), so the two never disagree.
     Pure: tested."""
     if not card or not str(card.get("text") or "").strip():
         return None
@@ -206,6 +205,6 @@ def card_fits(card: Optional[Dict[str, Any]], question: str, asked: str, history
     text = _norm(card.get("text"))
     if prev and (text == prev or text in prev or text.split(" ")[:24] == prev.split(" ")[:24]):
         return None
-    if card.get("kind") == "company" and asked != question and not _ASKS_COMPANY.search(question or ""):
-        return None
+    if card.get("kind") == "company" and asked != question:
+        return None     # one rule with B7's companyexplain.asks_about_company (#2681): a borrowed subject never opens the explainer
     return card
