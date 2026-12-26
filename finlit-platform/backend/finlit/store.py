@@ -388,6 +388,21 @@ def code_version() -> str:
     return os.getenv("APP_VERSION") or "unknown"
 
 
+async def _own_nse_codes(conn, records: List[tuple]) -> List[tuple]:
+    """Task #936: the import's (symbol, name, nse, bse, consolidated) rows, where a symbol that itself trades on NSE is its own NSE code. The provider
+    gives GATECHDVR, a second share with its own ISIN, the code of GATECH; prices, end-of-day files, ISINs and holdings are matched by that code, so
+    GATECHDVR showed GATECH's price. A renamed company's old row (NOVARTIND, code EVONILE) no longer trades and keeps the code it was given."""
+    from .dhan import EQUITY_SERIES
+    other = [r[0] for r in records if r[2] and str(r[2]).upper() != r[0]]
+    if not other:
+        return records
+    own = {r["symbol"] for r in await conn.fetch("SELECT DISTINCT symbol FROM dhan_instruments WHERE exch = 'NSE' AND symbol = ANY($1::text[]) "
+                                                 "AND series = ANY($2::text[])", other, list(EQUITY_SERIES))}
+    if own:
+        log.info("companies: %s trade on NSE under their own symbols; the provider's NSE code for them is not used", ", ".join(sorted(own)))
+    return [(r[0], r[1], r[0], *r[3:]) if r[0] in own else r for r in records]
+
+
 # Each company's ISIN, the same way the search list finds it: Dhan's NSE instrument (the EQ series first), else its BSE instrument, else the fund
 # disclosure files' ISIN -> symbol list.
 COMPANY_ISIN_SQL = """
@@ -1022,6 +1037,7 @@ class Store:
         records = [(str(r["symbol"]).upper(), r.get("name") or r["symbol"], r.get("nse_code"), r.get("bse_code"),
                     bool(r.get("consolidated_ind", True))) for r in rows if r.get("symbol")]
         async with self.pool.acquire() as conn:
+            records = await _own_nse_codes(conn, records)
             full = await company_names.full_names(conn, [(s, n, nse, bse) for s, n, nse, bse, _c in records])
             await conn.executemany(
                 """INSERT INTO companies(symbol, name, nse_code, bse_code, has_consolidated, provider_name) VALUES($1, $2, $3, $4, $5, $6)
