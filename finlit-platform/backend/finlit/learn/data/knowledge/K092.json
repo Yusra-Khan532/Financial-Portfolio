@@ -3289,7 +3289,7 @@
   {
    "id": "r33",
    "rule": "SME issues: the basis of allotment is finalised in minimum lots and multiples of them, using the lot sizes SEBI prints by price band.",
-   "instrument": "Circular CIR/MRD/DSA/06/2012, paras 2, 3 and 10",
+   "instrument": "Circular CIR/MRD/DSA/06/2012, paras 2, 3 and 10; now Stock Exchanges and Clearing Corporations Master Circular of 30 December 2024, Chapter 6, para 8.2",
    "effective": "2012-02-21",
    "source": "lot12",
    "effective_basis": "issue",
@@ -3598,14 +3598,14 @@
   "date": "2026-12-26",
   "sources_reread": 42,
   "calcs_recomputed": 85,
-  "findings": 33,
-  "fixed": 33,
+  "findings": 34,
+  "fixed": 34,
   "notes": 13,
   "notes_open": [
    "no basis of allotment for an SME issue under the rules in force since 8 March 2025 was found on a site we may use; the document says so",
    "the Supreme Court order of 11 July 2016 in the Opee matter was not opened; it is reported from SEBI's order of August 2018",
    "later orders were looked for only in SEBI's listings as read on 24 December 2026; earlier months are not covered",
-   "the SME lot circular of 2012 stands until SEBI issues the separate circular that its board announced on 22 December 2026"
+   "the SME lot table of 2012, now in Chapter 6 of SEBI's master circular for stock exchanges of 30 December 2024, stands until SEBI issues the separate circular that its board announced on 22 December 2026"
   ]
  }
 }
