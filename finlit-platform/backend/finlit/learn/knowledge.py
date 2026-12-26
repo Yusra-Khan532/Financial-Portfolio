@@ -10,7 +10,7 @@ The source file (schema version 1):
   sources    [{id, publisher, document, section, url, published, read}]: every source with its publication date and the date it was read;
   facts      [{id, text, value, unit, source, locator, as_of}]: every figure, date, limit and rate the text may use, each with its source id;
   calcs      [{id, fn, args, key, result, places, pct, text}]: every worked example, computed by kcalc.<fn>; the text quotes `text`;
-  rules      [{id, rule, instrument, effective, source, effective_basis?, other_dates?}]: the rules in force (circular number and effective date);
+  rules      [{id, rule, instrument, effective, source, applies_to, effective_basis?, other_dates?}]: the rules in force (circular number and effective date);
   announced_changes [{id, change, stage, announced, expected, source}]: announced and not yet in force (stage: board decision, consultation
              paper, draft, Budget proposal, notified-not-effective ...), each with its date;
   questions  [{q, bank_ids}]: the questions the document answers, with the question bank ids (ask/qbank.json, ask/smoke.json) it answers;
@@ -268,6 +268,28 @@ def _rule_words(text: str) -> Set[str]:
     return set(re.findall(r"[a-z]{4,}", text.lower()))
 
 
+_WHOLE = re.compile(r"^\s*(all|every|any|each)\b", re.I)
+_NARROW = re.compile(r"\b(only|except|other than|excluding|leaving out|not applicable|does not apply|exempt)\b", re.I)
+_BOARDS = (("SME", re.compile(r"\bSME\b")), ("Main Board", re.compile(r"\bmain board\b", re.I)))
+
+
+def rule_scope_fault(r: Dict[str, Any]) -> str:
+    """The coordinator (26 Dec 2026): every rule says whom it covers, in 'applies_to', in the words of its source. Faults a machine can see: no
+    scope; a scope of everyone ("all investors", "every AMC") on a rule whose own sentence narrows it ("only", "except", "other than" ...); and
+    a scope naming one board (SME or Main Board) on a rule that names only the other."""
+    scope = str(r.get("applies_to") or "").strip()
+    rule = r.get("rule") or ""
+    if not scope:
+        return "says nowhere whom it covers: add 'applies_to', in the words of its source"
+    if _WHOLE.match(scope) and _NARROW.search(rule):
+        return (f"applies_to is {scope!r}, but the rule's own sentence narrows it ({_NARROW.search(rule).group(0)!r}): say whom it covers and"
+                f" whom it leaves out")
+    for (a, ra), (b, rb) in (_BOARDS, _BOARDS[::-1]):
+        if ra.search(scope) and not rb.search(scope) and rb.search(rule) and not ra.search(rule):
+            return f"applies_to names the {a} board, but the rule names only the {b} board"
+    return ""
+
+
 def rule_clashes(docs: Iterable[Dict[str, Any]], alike: float = 0.5) -> List[str]:
     """One rule, two start dates, across K documents (the coordinator, 26 Dec 2026): two rules in different documents that state the same duty
     (the same figures, and half their words alike) and both claim a date of their own (basis start, issue or count) must give the same date. A
@@ -496,7 +518,7 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
           require_reviewed: bool = True) -> Tuple[List[str], List[str], Dict[str, Any]]:
     """The P5 audit of one K document. Returns (errors, warnings, stats); the document passes with no error. Each error names its rule:
     section, depth, figure, source_date, fact_source, calc, advice, provider, other_site, closed_site, link, must_link, duplicate, as_of, rules, changes,
-    questions, aspects, reviewed, refresh, schema, rule_date."""
+    questions, aspects, reviewed, refresh, schema, rule_date, rule_scope."""
     err: List[str] = []
     warn: List[str] = []
     today = today or date.today()
@@ -676,6 +698,9 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
         if other and not str(r.get("other_dates") or "").strip():
             err.append(f"rule_date: {r.get('id')} names {', '.join(other)} besides its date {eff}: a rule with two start dates is split in two;"
                        f" if the other date is a deadline, a transition or a condition, say which in the rule's 'other_dates'")
+        scope_err = rule_scope_fault(r)
+        if scope_err:
+            err.append(f"rule_scope: {r.get('id')} {scope_err}")
         if r.get("effective_basis", "start") not in RULE_BASIS:
             err.append(f"rules: {r.get('id')} effective_basis is 'start' (the day it took effect), 'consolidated' (the date of the text carrying"
                        f" it), 'issue' (the circular's date; it prints no separate start) or 'count' (FinLit's count of a period the instrument sets)")
