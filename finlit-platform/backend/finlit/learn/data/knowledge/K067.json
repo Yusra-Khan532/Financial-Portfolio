@@ -4988,7 +4988,7 @@
   {
    "id": "r3",
    "rule": "No entry load on any scheme, for investments made from August 1, 2009 and SIPs registered from that date.",
-   "instrument": "Circular SEBI/IMD/CIR No.4/168230/09; Master Circular para 11.7.1",
+   "instrument": "Circular SEBI/IMD/CIR No.4/168230/09; Master Circular 2026 para 11.7.1",
    "effective": "2009-08-01",
    "source": "s10",
    "applies_to": "all mutual fund schemes, for investments made from 1 August 2009 (additional purchases and switch-ins included) and SIPs registered from that date"
@@ -4996,7 +4996,7 @@
   {
    "id": "r4",
    "rule": "No exit load on bonus units, reinvested-dividend units, or regular-direct switches in the same scheme.",
-   "instrument": "Master Circular para 11.7.3; the part on bonus and reinvested units is older: the Master Circular of May 11, 2012 has it, from a circular of March 18, 2008",
+   "instrument": "Master Circular 2026 para 11.7.3; the part on bonus and reinvested units is older: the Master Circular of May 11, 2012 has it, from a circular of March 18, 2008",
    "effective": "2026-03-20",
    "source": "s2",
    "effective_basis": "consolidated",
@@ -5006,7 +5006,7 @@
   {
    "id": "r39",
    "rule": "Exit load makes no distinction among unitholders by the amount subscribed.",
-   "instrument": "Circular SEBI/IMD/CIR No. 6/172445/2009 of August 7, 2009, effective from its date of issue by SEBI's email of July 7, 2010 (compilation item 10.2); now Master Circular para 11.7.4; the last day for compliance was August 24, 2009",
+   "instrument": "Circular SEBI/IMD/CIR No. 6/172445/2009 of August 7, 2009, effective from its date of issue by SEBI's email of July 7, 2010 (compilation item 10.2); now Master Circular 2026 para 11.7.4; the last day for compliance was August 24, 2009",
    "effective": "2009-08-07",
    "source": "s3",
    "other_dates": "24 August 2009 was the last day SEBI gave for compliance",
@@ -5016,7 +5016,7 @@
   {
    "id": "r47",
    "rule": "Parity among all classes of unitholders in charging exit load applies at the portfolio level.",
-   "instrument": "Circular SEBI/IMD/CIR No. 7/173650/2009 of August 17, 2009, paras 1 and 2; now Master Circular para 11.7.5",
+   "instrument": "Circular SEBI/IMD/CIR No. 7/173650/2009 of August 17, 2009, paras 1 and 2; now Master Circular 2026 para 11.7.5",
    "effective": "2009-08-24",
    "source": "s111",
    "other_dates": "24 August 2009 is the last day SEBI gave for compliance",
@@ -5025,7 +5025,7 @@
   {
    "id": "r48",
    "rule": "A new or higher exit load applies to prospective investments only.",
-   "instrument": "Master Circular para 11.7.4; the rule is older: SEBI's circular of August 17, 2009 quotes it from one of May 23, 2008",
+   "instrument": "Master Circular 2026 para 11.7.4; the rule is older: SEBI's circular of August 17, 2009 quotes it from one of May 23, 2008",
    "effective": "2026-03-20",
    "source": "s2",
    "effective_basis": "consolidated",
@@ -5035,7 +5035,7 @@
   {
    "id": "r5",
    "rule": "Tax on exit load (service tax in 2012, now GST) is paid out of the load; the net is credited to the scheme.",
-   "instrument": "Circular CIR/IMD/DF/21/2012, paras B.3 and N.1; now Master Circular para 11.7.6, which says Goods and Service Tax",
+   "instrument": "Circular CIR/IMD/DF/21/2012, paras B.3 and N.1; now Master Circular 2026 para 11.7.6, which says Goods and Service Tax",
    "effective": "2012-10-01",
    "source": "s112",
    "applies_to": "mutual fund schemes that charge an exit load on which the tax falls"
@@ -5043,7 +5043,7 @@
   {
    "id": "r6",
    "rule": "Liquid funds levy at least the graded exit load on exits within 7 calendar days, for investments made from October 20, 2019.",
-   "instrument": "Circular of September 20, 2019; Master Circular para 5.6.5; levels per SEBI letter of October 15, 2019",
+   "instrument": "Circular of September 20, 2019; Master Circular 2026 para 5.6.5; levels per SEBI letter of October 15, 2019",
    "effective": "2019-10-20",
    "source": "s12",
    "effective_basis": "count",
@@ -5052,7 +5052,7 @@
   {
    "id": "r7",
    "rule": "Redemption proceeds are transferred within 3 working days of redemption, or 5 for schemes with at least 80% of assets in permitted overseas investments, except in the exceptional circumstances AMFI lists.",
-   "instrument": "Circular SEBI/HO/IMD/IMD-I DOF2/P/CIR/2022/161, para 2(II), under reg 53 of the 1996 Regulations as substituted w.e.f. January 14, 2023; now reg 46(1) of the 2026 Regulations and Master Circular para 15.3",
+   "instrument": "Circular SEBI/HO/IMD/IMD-I DOF2/P/CIR/2022/161, para 2(II), under reg 53 of the 1996 Regulations as substituted w.e.f. January 14, 2023; now reg 46(1) of the 2026 Regulations and Master Circular 2026 para 15.3",
    "effective": "2022-11-25",
    "source": "s21",
    "effective_basis": "issue",
@@ -5061,7 +5061,7 @@
   {
    "id": "r34",
    "rule": "A fund house that pays redemption proceeds late owes the investor interest for the delay, from its own money, at the rate SEBI sets: now 15% a year.",
-   "instrument": "Reg 53(c) of the SEBI (Mutual Funds) Regulations, 1996, inserted w.e.f. March 14, 2000 (footnote 287, pp. 79-80); rate: circular SEBI/HO/IMD/IMD-I DOF2/P/CIR/2022/161, para 2(III), of November 25, 2022, which kept the 15% already in the Master Circular of May 11, 2012, para 14.1.2, and rescinded a circular of May 19, 2000 on such interest; now reg 46(2) of the 2026 Regulations and Master Circular para 15.4",
+   "instrument": "Reg 53(c) of the SEBI (Mutual Funds) Regulations, 1996, inserted w.e.f. March 14, 2000 (footnote 287, pp. 79-80); rate: circular SEBI/HO/IMD/IMD-I DOF2/P/CIR/2022/161, para 2(III), of November 25, 2022, which kept the 15% already in the Master Circular of May 11, 2012, para 14.1.2, and rescinded a circular of May 19, 2000 on such interest; now reg 46(2) of the 2026 Regulations and Master Circular 2026 para 15.4",
    "effective": "2000-03-14",
    "source": "s5",
    "applies_to": "asset management companies that pay redemption or repurchase proceeds late, and the unitholders who are owed the interest",
@@ -5070,7 +5070,7 @@
   {
    "id": "r8",
    "rule": "Uniform payout to all investors on a single day.",
-   "instrument": "SEBI letter dated September 30, 2024; Master Circular para 15.3.4",
+   "instrument": "SEBI letter dated September 30, 2024; Master Circular 2026 para 15.3.4",
    "effective": "2024-09-30",
    "source": "s109",
    "effective_basis": "issue",
@@ -5079,7 +5079,7 @@
   {
    "id": "r9",
    "rule": "Repurchase cut-off of 3:00 p.m. on a business day for the applicable NAV; online requests in overnight funds follow a later cut-off, given separately. It does not apply to international schemes, to units dealt in on a stock exchange or to large direct dealing in ETF units.",
-   "instrument": "Circular SEBI/IMD/CIR No.11/78450/06 of October 11, 2006, paras 3, 5(2), 6(3) and 11, which replaced a circular of March 19, 2004 with the same 3:00 p.m. rule for schemes other than liquid ones, to begin by March 25, 2004; now Master Circular paras 9.4.3(b)-(c), with para 4.5.2(b)(ii) for ETFs",
+   "instrument": "Circular SEBI/IMD/CIR No.11/78450/06 of October 11, 2006, paras 3, 5(2), 6(3) and 11, which replaced a circular of March 19, 2004 with the same 3:00 p.m. rule for schemes other than liquid ones, to begin by March 25, 2004; now Master Circular 2026 paras 9.4.3(b)-(c), with para 4.5.2(b)(ii) for ETFs",
    "effective": "2006-10-16",
    "source": "s110",
    "other_dates": "A circular of 19 March 2004, which this one withdrew, set the same 3 pm rule for schemes other than liquid ones, to begin not later than 25 March 2004",
@@ -5088,7 +5088,7 @@
   {
    "id": "r10",
    "rule": "Overnight funds: 7:00 p.m. cut-off for online redemption requests.",
-   "instrument": "Circular SEBI/HO/IMD/PoD2/P/CIR/2025/56",
+   "instrument": "Circular SEBI/HO/IMD/PoD2/P/CIR/2025/56; now Master Circular 2026 para 9.4.3(b)",
    "effective": "2025-06-01",
    "source": "s23",
    "applies_to": "investors who redeem units of overnight fund schemes through online mode"
@@ -5096,7 +5096,7 @@
   {
    "id": "r11",
    "rule": "Instant access facility in liquid funds, for resident individuals using an online request: up to ₹50,000 or 90% of the latest value, whichever is lower, per day, per scheme and per investor.",
-   "instrument": "Circular SEBI/HO/IMD/DF2/CIR/P/2017/39; Master Circular para 15.11",
+   "instrument": "Circular SEBI/HO/IMD/DF2/CIR/P/2017/39; Master Circular 2026 para 15.11",
    "effective": "2017-05-08",
    "source": "s19",
    "effective_basis": "issue",
@@ -5114,7 +5114,7 @@
   {
    "id": "r13",
    "rule": "Stock exchange platforms: stock brokers and clearing members may not pool investor money or units in any form for mutual fund transactions.",
-   "instrument": "Circular SEBI/HO/IMD/IMD-I DOF5/P/CIR/2021/635 of October 4, 2021, its date moved from April 1 to July 1, 2022 by circular SEBI/HO/IMD/IMD-I DOF5/P/CIR/2022/41, para 3 and Annexure A, part A; now Master Circular paras 17.3.1-17.3.3",
+   "instrument": "Circular SEBI/HO/IMD/IMD-I DOF5/P/CIR/2021/635 of October 4, 2021, its date moved from April 1 to July 1, 2022 by circular SEBI/HO/IMD/IMD-I DOF5/P/CIR/2022/41, para 3 and Annexure A, part A; now Master Circular 2026 paras 17.3.1-17.3.3",
    "effective": "2022-07-01",
    "source": "s108",
    "applies_to": "stock brokers and clearing members who handle mutual fund transactions on stock exchange platforms"
@@ -5122,7 +5122,7 @@
   {
    "id": "r38",
    "rule": "Other platforms: distributors, investment advisers and other service providers may not pool investor money or units in any form; SEBI-registered portfolio managers are left out.",
-   "instrument": "Circular SEBI/HO/IMD/IMD-I DOF5/P/CIR/2021/634 of October 4, 2021; circular SEBI/HO/IMD/IMD-I DOF5/P/CIR/2022/41, Annexure A, part B, item 1, keeps April 1, 2022 for the end of pooling, though para 3 moves the circulars' general date to July 1, 2022; now Master Circular paras 17.3.1-17.3.3",
+   "instrument": "Circular SEBI/HO/IMD/IMD-I DOF5/P/CIR/2021/634 of October 4, 2021; circular SEBI/HO/IMD/IMD-I DOF5/P/CIR/2022/41, Annexure A, part B, item 1, keeps April 1, 2022 for the end of pooling, though para 3 moves the circulars' general date to July 1, 2022; now Master Circular 2026 paras 17.3.1-17.3.3",
    "effective": "2022-04-01",
    "source": "s108",
    "applies_to": "mutual fund distributors, investment advisers, online platforms and other service providers outside the stock exchange platforms; SEBI-registered portfolio managers are left out",
@@ -5131,7 +5131,7 @@
   {
    "id": "r14",
    "rule": "Schemes launched before May 31, 2016: redemption may be restricted only in systemic events, for up to 10 working days in any 90 calendar days, with both boards approving and SEBI told at once; requests up to ₹2 lakh, and the first ₹2 lakh of larger ones, are outside it.",
-   "instrument": "Circular SEBI/HO/IMD/DF2/CIR/P/2016/57, para 4(ii); approval by both boards was already required by a circular of May 23, 2008; Master Circular para 5.3",
+   "instrument": "Circular SEBI/HO/IMD/DF2/CIR/P/2016/57, para 4(ii); approval by both boards was already required by a circular of May 23, 2008; Master Circular 2026 para 5.3",
    "effective": "2016-07-01",
    "source": "s13",
    "other_dates": "31 May 2016 is the date of the circular and divides existing schemes from new ones; a separate rule covers new schemes",
@@ -5140,7 +5140,7 @@
   {
    "id": "r33",
    "rule": "Schemes launched on or after May 31, 2016: the same limits on restricting redemption apply from launch.",
-   "instrument": "Circular SEBI/HO/IMD/DF2/CIR/P/2016/57, para 4(i); Master Circular para 5.3",
+   "instrument": "Circular SEBI/HO/IMD/DF2/CIR/P/2016/57, para 4(i); Master Circular 2026 para 5.3",
    "effective": "2016-05-31",
    "source": "s13",
    "effective_basis": "issue",
@@ -5149,7 +5149,7 @@
   {
    "id": "r15",
    "rule": "A scheme whose document provides for it may, at the fund house's option and with trustee approval, segregate debt or money market paper when a rating agency downgrades it below investment grade, downgrades it further, or similarly downgrades a loan rating.",
-   "instrument": "Circular SEBI/HO/IMD/DF2/CIR/P/2018/160; Master Circular para 5.5",
+   "instrument": "Circular SEBI/HO/IMD/DF2/CIR/P/2018/160; Master Circular 2026 para 5.5",
    "effective": "2018-12-28",
    "source": "s14",
    "effective_basis": "issue",
@@ -5167,7 +5167,7 @@
   {
    "id": "r17",
    "rule": "Liquid funds hold at least 20% in liquid assets.",
-   "instrument": "Circular of September 20, 2019, para A-1; Master Circular para 5.6",
+   "instrument": "Circular of September 20, 2019, para A-1; Master Circular 2026 para 5.6",
    "effective": "2020-04-01",
    "source": "s12",
    "applies_to": "liquid funds"
@@ -5175,7 +5175,7 @@
   {
    "id": "r18",
    "rule": "Open-ended debt schemes other than overnight, liquid, gilt and 10-year constant maturity gilt funds hold at least 10% of net assets in liquid assets.",
-   "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2020/229, para 1; Master Circular para 5.7",
+   "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2020/229, para 1; Master Circular 2026 para 5.7",
    "effective": "2021-02-01",
    "source": "s16",
    "applies_to": "open-ended debt schemes; overnight, liquid, gilt and 10-year constant duration gilt funds are left out"
@@ -5183,7 +5183,7 @@
   {
    "id": "r19",
    "rule": "Stress testing extended to all open-ended debt schemes except overnight funds; liquid and money market funds already had it under a circular of April 30, 2015.",
-   "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2020/229, para 2; Master Circular para 5.2",
+   "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2020/229, para 2; Master Circular 2026 para 5.2",
    "effective": "2020-12-01",
    "source": "s16",
    "other_dates": "30 April 2015 is the date of the older circular for liquid and money market funds, not a second start",
@@ -5192,7 +5192,7 @@
   {
    "id": "r20",
    "rule": "Open-ended debt schemes other than overnight, gilt and 10-year constant maturity gilt funds follow the liquidity risk framework set by AMFI in consultation with SEBI.",
-   "instrument": "Circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/583; Master Circular para 5.7.4",
+   "instrument": "Circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/583; Master Circular 2026 para 5.7.4",
    "effective": "2021-12-01",
    "source": "s17",
    "applies_to": "open-ended debt schemes and the asset management companies that run them; overnight, gilt and 10-year constant duration gilt funds are left out"
@@ -5200,7 +5200,7 @@
   {
    "id": "r21",
    "rule": "Swing pricing for net outflows from open-ended debt schemes except overnight and the two gilt categories: optional in normal times; mandatory in a market dislocation declared by SEBI for schemes at high or very high risk in cells A-III, B-II, B-III, C-I, C-II and C-III; redemptions up to ₹2 lakh are exempt.",
-   "instrument": "Circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/631, extended by SEBI/HO/IMD/IMD-II DOF3/P/CIR/2022/24; Master Circular para 5.8",
+   "instrument": "Circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/631, extended by SEBI/HO/IMD/IMD-II DOF3/P/CIR/2022/24; Master Circular 2026 para 5.8",
    "effective": "2022-05-01",
    "source": "s18",
    "applies_to": "open-ended debt schemes and the investors who enter or leave them while it applies; overnight funds, gilt funds and 10-year constant maturity gilt funds are left out, and redemptions up to ₹2 lakh are exempt"
@@ -5208,7 +5208,7 @@
   {
    "id": "r22",
    "rule": "Open-ended debt schemes and conservative hybrid funds invest 25 bps of assets in the Corporate Debt Market Development Fund; overnight and gilt funds, index funds and ETFs are left out.",
-   "instrument": "Circular SEBI/HO/IMD/PoD2/P/CIR/2023/129; Master Circular para 18.2",
+   "instrument": "Circular SEBI/HO/IMD/PoD2/P/CIR/2023/129; Master Circular 2026 para 18.2",
    "effective": "2023-07-27",
    "source": "s25",
    "effective_basis": "issue",
@@ -5226,7 +5226,7 @@
   {
    "id": "r36",
    "rule": "Units of any scheme under winding up after a notice (trustee decision, 75% vote or SEBI direction) are listed on an exchange; trading there is optional for unitholders.",
-   "instrument": "Reg 37(d) of the SEBI (Mutual Funds) Regulations, 2026, with reg 1(2); Master Circular paras 8.2.1-8.2.2; for the trustees' own decision the rule dates from May 20, 2020, given separately",
+   "instrument": "Reg 37(d) of the SEBI (Mutual Funds) Regulations, 2026, with reg 1(2); Master Circular 2026 paras 8.2.1-8.2.2; for the trustees' own decision the rule dates from May 20, 2020, given separately",
    "effective": "2026-04-01",
    "source": "s1",
    "other_dates": "For winding up on the trustees' own decision the listing rule dates from 20 May 2020, given separately",
@@ -5263,7 +5263,7 @@
   {
    "id": "r45",
    "rule": "Units of interval schemes are listed on a stock exchange.",
-   "instrument": "Circular CIR/IMD/DF/19/2010 of November 26, 2010, as given in the Master Circular of May 11, 2012, para 12.17.2.1 and footnote 288; now reg 29(2) of the 2026 Regulations",
+   "instrument": "Circular CIR/IMD/DF/19/2010 of November 26, 2010, as given in the Master Circular of May 11, 2012, para 12.17.2.1 and footnote 288; now SEBI (Mutual Funds) Regulations, 2026, reg 29(2), and Master Circular 2026 para 3.6.2(a)",
    "effective": "2011-04-01",
    "source": "s114",
    "other_dates": "A scheme whose next transaction period came after 1 April 2011 had until that period",
@@ -5281,7 +5281,7 @@
   {
    "id": "r26",
    "rule": "ETF direct dealing with the fund house above ₹25 crore only, except for market makers.",
-   "instrument": "Circulars of July 28, 2022 and October 28, 2022, as given in the Master Circular of June 27, 2024, para 3.6.2.2; now Master Circular para 4.5.2(a)",
+   "instrument": "Circulars of July 28, 2022 and October 28, 2022, as given in the Master Circular of June 27, 2024, para 3.6.2.2; now Master Circular 2026 para 4.5.2(a)",
    "effective": "2023-05-01",
    "source": "s113",
    "applies_to": "ETF investors who deal directly with the asset management company; market makers are outside the ₹25 crore threshold"
@@ -5289,7 +5289,7 @@
   {
    "id": "r40",
    "rule": "ETF investors may redeem up to ₹25 crore directly with the fund house, without exit load, in three stated conditions.",
-   "instrument": "Master Circular para 4.5.3; the Master Circular of June 27, 2024 already had this window, in para 3.6.6",
+   "instrument": "Master Circular 2026 para 4.5.3; the Master Circular of June 27, 2024 already had this window, in para 3.6.6",
    "effective": "2026-03-20",
    "source": "s2",
    "effective_basis": "consolidated",
@@ -5342,7 +5342,7 @@
   {
    "id": "r31",
    "rule": "Unclaimed redemption money moves to a separate plan after 90 and within 105 calendar days.",
-   "instrument": "SEBI letter to AMFI of January 22, 2025 (compilation item 172); now Master Circular para 15.5.4(a)",
+   "instrument": "SEBI letter to AMFI of January 22, 2025 (compilation item 172); now Master Circular 2026 para 15.5.4(a)",
    "effective": "2025-04-01",
    "source": "s3",
    "applies_to": "asset management companies that hold unclaimed redemption or IDCW amounts"
@@ -5350,7 +5350,7 @@
   {
    "id": "r41",
    "rule": "The separate plan that holds unclaimed redemption money charges no exit load.",
-   "instrument": "Circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/608, paras 1(b) and 3, which modified a circular of February 25, 2016, not read for this page, so the ban may be older; now Master Circular para 15.5.2",
+   "instrument": "Circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/608, paras 1(b) and 3, which modified a circular of February 25, 2016, not read for this page, so the ban may be older; now Master Circular 2026 para 15.5.2",
    "effective": "2021-12-01",
    "source": "s20",
    "other_dates": "The 2021 circular modified one of 25 February 2016, which we do not hold; the ban may be older",
@@ -5359,7 +5359,7 @@
   {
    "id": "r42",
    "rule": "An investor who claims unclaimed redemption money is paid the amount with the income earned on it, up to the end of the third year.",
-   "instrument": "Master Circular para 15.5.5 (the same text stood in the Master Circular of June 27, 2024, para 14.3.4)",
+   "instrument": "Master Circular 2026 para 15.5.5 (the same text stood in the Master Circular of June 27, 2024, para 14.3.4)",
    "effective": "2026-03-20",
    "source": "s2",
    "effective_basis": "consolidated",
@@ -5377,7 +5377,7 @@
   {
    "id": "r43",
    "rule": "Equity-oriented index funds and ETFs may also borrow, within the same limits, to settle trades when their sell trades on the exchange are not fully executed; SEBI allows this only for taking part in the closing auction session.",
-   "instrument": "SEBI (Mutual Funds) Regulations, 2026, reg 42(1), with reg 1(2); Master Circular para 5.9.2, which allows it only from the day SEBI's closing auction circular of January 16, 2026 applies",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, reg 42(1), with reg 1(2); Master Circular 2026 para 5.9.2, which allows it only from the day SEBI's closing auction circular of January 16, 2026 applies",
    "effective": "2026-04-01",
    "source": "s1",
    "applies_to": "equity-oriented index funds and equity-oriented exchange traded funds that take part in the closing auction session",

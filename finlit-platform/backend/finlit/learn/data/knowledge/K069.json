@@ -3688,7 +3688,7 @@
   {
    "id": "r16",
    "rule": "A statement of account is issued within 5 working days (30 days before this date).",
-   "instrument": "SEBI (Mutual Funds) Regulations, 1996, reg 36(1), as amended with effect from 29 July 2010 (footnote 170); now Master Circular para 15.1.1",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, reg 36(1), as amended with effect from 29 July 2010 (footnote 170); now SEBI (Mutual Funds) Regulations, 2026, reg 33(2), and Master Circular 2026 para 15.1.1",
    "effective": "2010-07-29",
    "effective_basis": "start",
    "source": "k_r96",
@@ -3697,7 +3697,7 @@
   {
    "id": "r16b",
    "rule": "Units held in statement form are issued in demat form within 2 working days of a request.",
-   "instrument": "SEBI (Mutual Funds) Regulations, 1996, reg 36(3), as substituted with effect from 5 March 2021 (footnote 172; until then the limit covered listed close ended schemes only); now Master Circular para 15.1.2",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, reg 36(3), as substituted with effect from 5 March 2021 (footnote 172; until then the limit covered listed close ended schemes only); now SEBI (Mutual Funds) Regulations, 2026, reg 33(3), and Master Circular 2026 para 15.1.2",
    "effective": "2021-03-05",
    "effective_basis": "start",
    "source": "k_r96",
@@ -3716,7 +3716,7 @@
   {
    "id": "r18",
    "rule": "Redemption proceeds are transferred within 3 working days of redemption, or 5 for schemes with at least 80% of assets in permitted overseas investments, except in the exceptional circumstances AMFI lists. The limit before was 10 working days.",
-   "instrument": "Circular SEBI/HO/IMD/IMD-I DOF2/P/CIR/2022/161, para 2(II), under reg 53 of the 1996 Regulations as substituted w.e.f. January 14, 2023; now reg 46(1) of the 2026 Regulations and Master Circular para 15.3",
+   "instrument": "Circular SEBI/HO/IMD/IMD-I DOF2/P/CIR/2022/161, para 2(II), under reg 53 of the 1996 Regulations as substituted w.e.f. January 14, 2023; now reg 46(1) of the 2026 Regulations and Master Circular 2026 para 15.3",
    "effective": "2022-11-25",
    "effective_basis": "issue",
    "source": "k_c161",
@@ -3726,7 +3726,7 @@
   {
    "id": "r18b",
    "rule": "A fund house that pays redemption proceeds late owes the investor interest for the delay, from its own money: now 15% a year, the rate printed in the 2026 Regulations.",
-   "instrument": "Reg 53(c) of the SEBI (Mutual Funds) Regulations, 1996, inserted w.e.f. March 14, 2000 (footnote 287); rate: circular SEBI/HO/IMD/IMD-I DOF2/P/CIR/2022/161, para 2(III), of November 25, 2022, which kept the 15% already in the Master Circular of May 11, 2012, para 14.1.2; now reg 46(2) of the 2026 Regulations and Master Circular para 15.4",
+   "instrument": "Reg 53(c) of the SEBI (Mutual Funds) Regulations, 1996, inserted w.e.f. March 14, 2000 (footnote 287); rate: circular SEBI/HO/IMD/IMD-I DOF2/P/CIR/2022/161, para 2(III), of November 25, 2022, which kept the 15% already in the Master Circular of May 11, 2012, para 14.1.2; now reg 46(2) of the 2026 Regulations and Master Circular 2026 para 15.4",
    "effective": "2000-03-14",
    "effective_basis": "start",
    "source": "k_r96",
@@ -3736,7 +3736,7 @@
   {
    "id": "r18c",
    "rule": "Income payouts (IDCW) are paid within 7 working days of the record date.",
-   "instrument": "SEBI circular SEBI/HO/IMD/IMD-I DOF2/P/CIR/2022/161 of 25 November 2022, para 2(I)(b); now SEBI (Mutual Funds) Regulations, 2026, reg 46(1), and Master Circular para 12.4",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-I DOF2/P/CIR/2022/161 of 25 November 2022, para 2(I)(b); now SEBI (Mutual Funds) Regulations, 2026, reg 46(1), and Master Circular 2026 para 12.4",
    "effective": "2022-11-25",
    "effective_basis": "issue",
    "source": "k_c161",
@@ -3745,7 +3745,7 @@
   {
    "id": "r_uncl",
    "rule": "Unclaimed redemption and income money moves to a separate plan after 90 and within 105 calendar days.",
-   "instrument": "SEBI letter to AMFI of January 22, 2025 (compilation item 172); now Master Circular para 15.5.4(a)",
+   "instrument": "SEBI letter to AMFI of January 22, 2025 (compilation item 172); now Master Circular 2026 para 15.5.4(a)",
    "effective": "2025-04-01",
    "effective_basis": "start",
    "source": "s6",
@@ -3754,7 +3754,7 @@
   {
    "id": "r_uncl2",
    "rule": "An investor who claims unclaimed money is paid the amount with the income earned on it, up to the end of the third year.",
-   "instrument": "Master Circular para 15.5.5 (the same text stood in the Master Circular of June 27, 2024, para 14.3.4)",
+   "instrument": "Master Circular 2026 para 15.5.5 (the same text stood in the Master Circular of June 27, 2024, para 14.3.4)",
    "effective": "2026-03-20",
    "effective_basis": "consolidated",
    "source": "s7",
@@ -3790,7 +3790,7 @@
   {
    "id": "r13p",
    "rule": "Stock exchange platforms: stock brokers and clearing members may not pool investor money or units in any form for mutual fund transactions.",
-   "instrument": "Circular SEBI/HO/IMD/IMD-I DOF5/P/CIR/2021/635 of October 4, 2021, its date moved from April 1 to July 1, 2022 by circular SEBI/HO/IMD/IMD-I DOF5/P/CIR/2022/41, para 3 and Annexure A, part A; now Master Circular paras 17.3.1-17.3.3",
+   "instrument": "Circular SEBI/HO/IMD/IMD-I DOF5/P/CIR/2021/635 of October 4, 2021, its date moved from April 1 to July 1, 2022 by circular SEBI/HO/IMD/IMD-I DOF5/P/CIR/2022/41, para 3 and Annexure A, part A; now Master Circular 2026 paras 17.3.1-17.3.3",
    "effective": "2022-07-01",
    "effective_basis": "start",
    "source": "s108",
@@ -3799,7 +3799,7 @@
   {
    "id": "r38p",
    "rule": "Other platforms: distributors, investment advisers and other service providers may not pool investor money or units in any form; SEBI-registered portfolio managers are left out.",
-   "instrument": "Circular SEBI/HO/IMD/IMD-I DOF5/P/CIR/2021/634 of October 4, 2021; circular SEBI/HO/IMD/IMD-I DOF5/P/CIR/2022/41, Annexure A, part B, item 1, keeps April 1, 2022 for the end of pooling, though para 3 moves the circulars' general date to July 1, 2022; now Master Circular paras 17.3.1-17.3.3",
+   "instrument": "Circular SEBI/HO/IMD/IMD-I DOF5/P/CIR/2021/634 of October 4, 2021; circular SEBI/HO/IMD/IMD-I DOF5/P/CIR/2022/41, Annexure A, part B, item 1, keeps April 1, 2022 for the end of pooling, though para 3 moves the circulars' general date to July 1, 2022; now Master Circular 2026 paras 17.3.1-17.3.3",
    "effective": "2022-04-01",
    "effective_basis": "start",
    "source": "s108",
@@ -3809,7 +3809,7 @@
   {
    "id": "r102",
    "rule": "Two-factor authentication for online redemptions outside the stock exchange platforms.",
-   "instrument": "Circular SEBI/HO/IMD/IMD-I DOF5/P/CIR/2021/634, as recorded in circular 2022/132, para 1; now Master Circular para 17.4.5",
+   "instrument": "Circular SEBI/HO/IMD/IMD-I DOF5/P/CIR/2021/634, as recorded in circular 2022/132, para 1; now Master Circular 2026 para 17.4.5",
    "effective": "2022-06-01",
    "effective_basis": "start",
    "source": "s109",
@@ -3818,7 +3818,7 @@
   {
    "id": "r103",
    "rule": "Two-factor authentication for redemptions on the stock exchange platforms.",
-   "instrument": "Circulars SEBI/HO/IMD/IMD-I DOF5/P/CIR/2021/635 and 2022/41, as recorded in circular 2022/132, para 1; now Master Circular para 17.4.5",
+   "instrument": "Circulars SEBI/HO/IMD/IMD-I DOF5/P/CIR/2021/635 and 2022/41, as recorded in circular 2022/132, para 1; now Master Circular 2026 para 17.4.5",
    "effective": "2022-07-01",
    "effective_basis": "start",
    "source": "s109",
@@ -3827,7 +3827,7 @@
   {
    "id": "r104",
    "rule": "Two-factor authentication for online purchases of units; for a standing instruction it applies only when the instruction is registered.",
-   "instrument": "Circular SEBI/HO/IMD/IMD-I DOF1/P/CIR/2022/132, paras 2 and 5.1; now Master Circular para 17.4.5",
+   "instrument": "Circular SEBI/HO/IMD/IMD-I DOF1/P/CIR/2022/132, paras 2 and 5.1; now Master Circular 2026 para 17.4.5",
    "effective": "2023-04-01",
    "effective_basis": "start",
    "source": "s109",
@@ -3845,7 +3845,7 @@
   {
    "id": "r23",
    "rule": "A change of email or mobile number is checked against the other registered details and told to both the old and the new ones; a change of bank account is confirmed by letter and by SMS or email.",
-   "instrument": "AMFI Best Practice Guidelines Circular No. 97/2021-22; Master Circular para 17.4.8 makes AMFI's guidelines mandatory for fund houses",
+   "instrument": "AMFI Best Practice Guidelines Circular No. 97/2021-22; Master Circular 2026 para 17.4.8 makes AMFI's guidelines mandatory for fund houses",
    "effective": "2022-04-01",
    "effective_basis": "start",
    "source": "s20",
@@ -3854,7 +3854,7 @@
   {
    "id": "r24",
    "rule": "An investor can lock a mutual fund folio, demat or statement of account, against debits until it is unlocked; in the first phase through MF Central.",
-   "instrument": "SEBI circular HO/24/12/12(5)2026-IMD-SEC-1/I/6373/2026 of 6 March 2026, para 3, since rescinded; now Master Circular para 15.20",
+   "instrument": "SEBI circular HO/24/12/12(5)2026-IMD-SEC-1/I/6373/2026 of 6 March 2026, para 3, since rescinded; now Master Circular 2026 para 15.20",
    "effective": "2026-04-30",
    "effective_basis": "start",
    "source": "s17",
@@ -3863,7 +3863,7 @@
   {
    "id": "r25",
    "rule": "The MITRA platform lets an investor or heir trace inactive and unclaimed folios.",
-   "instrument": "Circular SEBI/HO/IMD/IMD-SEC-3/P/CIR/2025/15, since rescinded; now Master Circular para 15.6",
+   "instrument": "Circular SEBI/HO/IMD/IMD-SEC-3/P/CIR/2025/15, since rescinded; now Master Circular 2026 para 15.6",
    "effective": "2025-02-12",
    "effective_basis": "issue",
    "source": "s16",
