@@ -229,7 +229,7 @@ export function MacroPage({ m, sc }: { m: string; sc?: string }) {
   const indRows = (list: DRow[]) => count(list, (r) => r.ind).map(([i]) => [i, list.filter((r) => r.ind === i)] as [string, DRow[]]);
   return <>
     <Crumb trail={sc ? [[VIEW_PATH.sectors, "Sectors"], [macroPath(m), m]] : [[VIEW_PATH.sectors, "Sectors"]]} here={name} />
-    <div className="dsc-dh"><div><p className="dsc-kind">{sc ? "Sector" : "Macro sector"} · NSE</p><h2>{name}</h2><p>{lead}</p></div><div className="dsc-dha"><Jump /></div></div>
+    <div className="dsc-dh"><div><p className="dsc-kind">{sc ? "Sector" : "Macro sector"} · NSE</p><h1 className="ui-title dsc-th1">{name}</h1><p>{lead}</p></div><div className="dsc-dha"><Jump /></div></div>
     <FourKpis rows={rows} />
     <div className="dsc-panel dsc-mb"><h3>{sc ? "Industries in this sector" : "Sectors and industries"}</h3>
       <div className="dsc-tw dsc-stick" ref={box}><table className="dsc-ind"><thead>{IND_HEAD(sc ? "Industry" : "Sector › industry")}</thead>
@@ -254,7 +254,7 @@ export function IndustryPage({ ind }: { ind: string }) {
   const trail: [string, string][] = [[VIEW_PATH.sectors, "Sectors"], ...(mac ? [[macroPath(mac), mac] as [string, string]] : []), ...(mac && sct ? [[sectorPath(mac, sct), sct] as [string, string]] : [])];
   return <>
     <Crumb trail={trail} here={ind} />
-    <div className="dsc-dh"><div><p className="dsc-kind">Industry · NSE</p><h2>{ind}</h2><p>{rows.length} {rows.length === 1 ? "company" : "companies"}, placed in {tl.length} {tl.length === 1 ? "theme" : "themes"}.</p></div><div className="dsc-dha"><Jump /></div></div>
+    <div className="dsc-dh"><div><p className="dsc-kind">Industry · NSE</p><h1 className="ui-title dsc-th1">{ind}</h1><p>{rows.length} {rows.length === 1 ? "company" : "companies"}, placed in {tl.length} {tl.length === 1 ? "theme" : "themes"}.</p></div><div className="dsc-dha"><Jump /></div></div>
     <FourKpis rows={rows} />
     <div className="dsc-two">
       <div className="dsc-panel dsc-endp"><h3>This industry today</h3>
