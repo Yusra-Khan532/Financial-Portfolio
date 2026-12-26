@@ -378,6 +378,20 @@ def breadcrumb(d: Dict[str, Any]) -> List[Dict[str, Any]]:
     return out
 
 
+async def dated_meta(conn, doc_id: str, meta: Optional[str], today: Optional[date] = None) -> Optional[str]:
+    """The meta line as of today in India (content.dated_meta): a "Next release" day that has passed reads "Release was due ..."; or the next day
+    FinLit's economic calendar holds for exactly this doc's series (live.RELEASES; a publisher's own date, never the usual-day estimate)."""
+    today = today or content.today_ist()
+    if not content.meta_is_past(meta, today):
+        return meta
+    later = None
+    series = content.release_series(doc_id)
+    if series:
+        rows = live.monthly_releases(today, await live.official_dates(conn, today))
+        later = next((date.fromisoformat(r["date"]) for r in rows if r["kind"] == series and r["basis"] == "calendar"), None)
+    return content.dated_meta(meta, today, later)
+
+
 async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool = True, app: Any = None) -> Optional[Dict[str, Any]]:
     doc = await stored_doc(conn, d["doc_id"], view)
     if not doc:
@@ -385,6 +399,7 @@ async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool
     plan = access.doc_plan(ctx)
     last = await _last_visit(conn, ctx.user_id, d["doc_id"])
     out = access.payload(doc, plan, last.date().isoformat() if last else None, ai=access.ai_on(ctx), admin=access.is_admin(ctx))
+    out["meta"] = await dated_meta(conn, d["doc_id"], out.get("meta"))
     src = Sources(conn)
     if d["doc_id"] in pack.deep_ids():      # task #890 (A14, step d): what changed since the report's last version, from the section versions
         from . import whatchanged
