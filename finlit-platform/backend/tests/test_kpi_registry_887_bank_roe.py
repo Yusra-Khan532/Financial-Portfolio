@@ -111,3 +111,31 @@ def test_the_models_withdrawn_figure_is_hidden_on_the_report_pages_and_member_ro
     assert ind["companies"][0]["values"]["vol_pv"]["value"] == 150000.0                  # the withdrawn Q2 figure is not the latest shown
     co = asyncio.run(K.for_company(Conn(), "TMPV"))
     assert [v["value"] for m in co["measures"] for v in m["values"] if m["measure"] == "vol_pv"] == [150000.0]
+
+
+def test_the_unproven_figures_are_withheld_on_both_doors_and_an_older_proven_value_may_show():
+    import asyncio
+    from finlit.ask import kpis as K
+
+    assert len(S.WITHHELD_FIGURES) == 18 and all("does not show which measure or quarter" in w for w in S.WITHHELD_FIGURES.values())
+    base = {"industry": "banks", "unit": "%", "unit_std": "%", "source": "filing", "link": "https://x/centralbk-deck.pdf", "kind": R.DECK,
+            "filed": date(2026, 12, 7), "page": 11, "quote": "q", "symbol": "CENTRALBK", "measure": "casa"}
+    rows = [dict(base, period="Q2 FY27", period_end=date(2026, 9, 30), value=44.65, value_std=44.65),
+            dict(base, period="Q1 FY27", period_end=date(2026, 6, 30), value=46.83, value_std=46.83)]
+
+    class Conn:
+        async def fetch(self, sql, *args):
+            return rows if "FROM company_kpis" in sql else []
+    ind = asyncio.run(K.for_industry(Conn(), "banks"))
+    assert ind["companies"][0]["values"]["casa"]["value"] == 46.83             # newest shown is the older value; the withheld one never
+    co = asyncio.run(K.for_company(Conn(), "CENTRALBK"))
+    assert [v["value"] for m in co["measures"] for v in m["values"] if m["measure"] == "casa"] == [46.83]
+    keep, gone = S.withdraw([{"symbol": "UFO", "kpi": "screens", "period_end": date(2026, 9, 30), "value": 3946.0, "reader": "cinemas-deck-1",
+                              "link": "https://x/ufo-call.pdf"}])
+    assert keep == [] and gone == [("screens", "https://x/ufo-call.pdf")]
+
+
+def test_a_model_measure_is_matched_through_the_kpi_it_feeds(monkeypatch):
+    monkeypatch.setitem(S._KPI_OF_MEASURE, "casa_ratio_model", "casa")
+    assert S._figure_withdrawn({"symbol": "CENTRALBK", "kpi": "casa_ratio_model", "period_end": date(2026, 9, 30), "value": 44.65})
+    assert not S._figure_withdrawn({"symbol": "CENTRALBK", "kpi": "casa_ratio_model", "period_end": date(2026, 9, 30), "value": 45.0})

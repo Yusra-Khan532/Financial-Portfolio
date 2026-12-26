@@ -363,13 +363,43 @@ WITHDRAWN_FIGURES: Dict[Tuple[str, str, str, float], str] = {
 }
 
 
+_UNPROVEN = "the quote does not show which measure or quarter it is"
+# figures whose quote does not prove them (a chart's bare numbers, more figures than quarters, a head that gives no figure for the document's
+# own quarter): withheld the same way, not deleted; each comes back when its page proves it (the coordinator, 26 Dec 2026)
+WITHHELD_FIGURES: Dict[Tuple[str, str, str, float], str] = {
+    **{("CAPITALSFB", "casa", e, v): _UNPROVEN + " (\"O/s CASA(%): 34.5/33.9/36.7\": no Q2 FY27 figure in a Q2 FY27 deck)"
+       for e, v in (("2026-06-30", 36.7), ("2025-09-30", 33.9))},
+    **{("BANDHANBNK", "credit_cost", e, v): _UNPROVEN + " (seven figures put on five quarters)"
+       for e, v in (("2026-09-30", 1.8), ("2026-06-30", 1.8), ("2026-03-31", 2.0), ("2025-12-31", 3.3), ("2025-09-30", 3.4))},
+    ("CENTRALBK", "casa", "2026-09-30", 44.65): _UNPROVEN + " (a chart's numbers without a label)",
+    ("CENTRALBK", "pcr", "2026-09-30", 97.16): _UNPROVEN + " (a chart's numbers without a label)",
+    ("ALLETEC", "geo_north_america", "2026-09-30", 53.6): _UNPROVEN + " (a chart's numbers without a label)",
+    ("ALLETEC", "geo_europe", "2026-09-30", 4.3): _UNPROVEN + " (a chart's numbers without a label)",
+    ("ALLETEC", "geo_india", "2026-09-30", 25.0): _UNPROVEN + " (a chart's numbers without a label)",
+    ("AKUMS", "india_revenue", "2026-09-30", 132.0): _UNPROVEN + " (a chart's numbers without a label)",
+    **{("WANBURY", "india_revenue", e, v): _UNPROVEN + " (a chart's numbers without a label)"
+       for e, v in (("2026-09-30", 22.0), ("2026-06-30", 17.0), ("2025-09-30", 21.0))},
+    ("SUNPHARMA", "rnd_pct", "2026-09-30", 4.8): _UNPROVEN + " (four figures, none named as the quarter's)",
+    ("UFO", "screens", "2026-09-30", 3946.0): _UNPROVEN + " (the advertising footprint, which may include partners' screens)",
+}
+# a model row (company_kpis) names its measure; the registry's KPI id it feeds (Kpi.sources) is what the lists above are keyed by
+_KPI_OF_MEASURE: Dict[str, str] = {}
+for _ind in R.INDUSTRIES:
+    for _k in _ind.kpis:
+        for _src in _k.sources:
+            _KPI_OF_MEASURE.setdefault(_src, _k.id)
+
+
 def _figure_withdrawn(r: Dict[str, Any]) -> bool:
+    """Whether a row (a rule reader's, keyed by KPI id; or the model's, by measure name) is a figure withdrawn or withheld above. Pure."""
     end = r.get("period_end")
     v = r.get("value")
     if end is None or v is None:
         return False
-    key = (r.get("symbol"), r.get("kpi"), end.isoformat() if hasattr(end, "isoformat") else str(end))
-    return any(key == k[:3] and abs(float(v) - k[3]) <= 1e-6 * max(1.0, abs(k[3])) for k in WITHDRAWN_FIGURES)
+    day = end.isoformat() if hasattr(end, "isoformat") else str(end)
+    kpis = {r.get("kpi"), _KPI_OF_MEASURE.get(r.get("kpi") or "")}
+    return any(k[0] == r.get("symbol") and k[1] in kpis and k[2] == day and abs(float(v) - k[3]) <= 1e-6 * max(1.0, abs(k[3]))
+               for k in (*WITHDRAWN_FIGURES, *WITHHELD_FIGURES))
 
 
 def withdraw(rows: Sequence[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List[Tuple[str, str]]]:
