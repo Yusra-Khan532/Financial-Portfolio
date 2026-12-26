@@ -24,6 +24,7 @@ def profile(payload: Any, symbol_row: Optional[dict] = None) -> dict:
     p = payload if isinstance(payload, dict) else {}
     s = symbol_row or {}
     description = (p.get("description") or "").strip()
+    own_code = bool(s.get("symbol")) and s.get("nse_code") == s["symbol"]      # task #936: GATECHDVR, which the provider calls GATECH
     employees = None
     match = re.search(r"employs\s+([\d,]+)", description)
     if match:
@@ -31,7 +32,7 @@ def profile(payload: Any, symbol_row: Optional[dict] = None) -> dict:
     return {
         "symbol": p.get("symbol") or s.get("symbol"),
         "name": _name(p.get("name"), s.get("name")),
-        "nse": p.get("nse_code") or s.get("nse_code"),
+        "nse": s["symbol"] if own_code else p.get("nse_code") or s.get("nse_code"),
         "bse": p.get("bse_code") or s.get("bse_code"),
         "sector": p.get("sector"),
         "industry": p.get("industry"),
