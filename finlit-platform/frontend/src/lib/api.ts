@@ -7,7 +7,7 @@ import { viewAsHeader } from "./adminView";
 import { useQuery, type UseQueryOptions } from "@tanstack/react-query";
 
 export type Band = { key: "strong" | "healthy" | "mixed" | "watch" | "insufficient"; label: string };
-export type Meta = { symbol: string; statement: "consolidated" | "standalone"; generatedAt: string; version: number; scoreModel: string; /** key numbers stored, the ownership / peers / segments / announcements blocks still being fetched */ partial?: boolean; pendingParts?: string[] };
+export type Meta = { symbol: string; statement: "consolidated" | "standalone"; generatedAt: string; version: number; scoreModel: string; /** key numbers stored, the ownership / peers / segments / announcements blocks still being fetched */ partial?: boolean; pendingParts?: string[]; /** task #932: the symbols this company had before, newest first */ formerly?: string[] };
 export type Series = (number | null)[];
 /** Task #907: a period shown blank because its figures were exactly an earlier period's (the later one is the copy); its column is null. */
 export type BlankedPeriod = { period: string; periodEnd?: string | null; sameAs?: string | null; sameAsEnd?: string | null; rule?: string; reason: string };
@@ -119,7 +119,8 @@ export type SearchRow = [symbol: string, name: string, bse: string | null, ready
  *  rupees crore, rounded up (0: not known); `isin[i]` is the row's ISIN ("": not known); `bseId[i]` its BSE scrip ID when that is a name the row does not
  *  already hold ("SPICY" for BSE code 540084; "": none). The lists run parallel to `rows`; an older server sends none of them. */
 export type SearchIndex = { fields: string[]; rows: SearchRow[]; sectors?: string[]; sec?: number[]; mc?: number[]; isin?: string[]; bseId?: string[];
-  /** task #336: NSE industry names (most companies first) and, per row, its index into them (-1: not known) */ industries?: string[]; ind?: number[] };
+  /** task #336: NSE industry names (most companies first) and, per row, its index into them (-1: not known) */ industries?: string[]; ind?: number[];
+  /** task #932: a company's old symbol (or its BSE code, once it is on NSE) -> its current symbol. The old rows stay for looking a saved symbol up; lists people see leave them out. */ was?: Record<string, string> };
 
 /** The rows with each company's BSE scrip ID in place 6, for reading holdings files (a broker names a BSE-only company by it: "SPICY").
  *  Rows without one are the same arrays; an older server's list comes back as it is. */
