@@ -23,7 +23,7 @@ from __future__ import annotations
 
 import json
 import re
-from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Any, Dict, FrozenSet, Iterable, List, NamedTuple, Optional, Sequence, Set, Tuple
 
 from . import figcheck
 
@@ -90,6 +90,22 @@ class Evidence:
 
     def __init__(self, reads: Sequence[Tuple[str, Dict[str, Any], Any]]):
         self.sources = figcheck.Sources(reads)
+        self._periods: Dict[str, List[Tuple[float, FrozenSet[str]]]] = {}
+        for name, args, res in reads:
+            owner = str((args or {}).get("symbol") or "").upper()
+            if not owner:
+                continue
+            try:
+                data = json.loads(res) if isinstance(res, str) else res
+            except (TypeError, ValueError):
+                data = None
+            if isinstance(data, dict) and isinstance(data.get("text"), str):
+                try:
+                    data = json.loads(data["text"])
+                except (TypeError, ValueError):
+                    pass
+            if isinstance(data, (dict, list)):
+                self._periods.setdefault(owner, []).extend(period_map(data))
         parts, n = [], 0
         for _, _, res in reads:
             t = res if isinstance(res, str) else json.dumps(res, default=str, ensure_ascii=False) if res is not None else ""
@@ -101,6 +117,20 @@ class Evidence:
         self.text = " ".join(" ".join(parts).split())
         self.low = self.text.lower()
         self._sentences: Optional[List[set]] = None
+
+    def held(self, value: float, decimals: int, unit: str, named: FrozenSet[str] = frozenset()) -> Optional["Held"]:
+        """The figure as held: whose (the read's company, else the read) and its periods (those the read gives it, best those the sentence
+        names), or None when no read holds it."""
+        idx = self.sources.find(value, decimals, figcheck.SCALES[unit])
+        if idx is None:
+            return None
+        name, args = self.sources.reads[idx]
+        owner = str(args.get("symbol") or "").upper() or f"#{idx}"
+        periods: Set[str] = set()
+        for n, nm in self._periods.get(owner, []):
+            if any(figcheck._same(n * k, abs(value), decimals) for k in figcheck.SCALES[unit]):
+                periods |= nm
+        return Held(abs(value), unit, owner, frozenset(periods))
 
     def has(self, s: str) -> bool:
         return bool(s) and " ".join(s.lower().split()) in self.low
@@ -217,46 +247,146 @@ def is_forecast(sentence: str) -> bool:
 
 SMALL = (2, 3, 4, 5)                             # a split or bonus factor ("adjusted for the 1:1 bonus": half)
 ADJUSTED = re.compile(r"\b(?:split|bonus|adjust\w*|sub-?divi\w*|face value)\b", re.I)
+YEARS_N = (re.compile(r"\^\s?\(?1\s?/\s?(\d{1,2})\)?"), re.compile(r"\b(\d{1,2})[- ](?:years?|yrs?)\b", re.I))
+MONTH3 = {m[:3]: i + 1 for i, m in enumerate(MONTHS)}
+PERIOD_KEYS = ("quarter", "period", "periodEnd", "fy", "forFY", "year", "date", "asOf")
 
 
-def worked_out(v: float, decimals: int, inputs: Sequence[float], factor: bool = False) -> bool:
-    """Whether v is worked out from `inputs` (figures held and written in the same sentence, so a reader can check it): a sum, a difference,
-    a ratio, a % change or share, or a growth rate over 2 to 10 years; with `factor` (the sentence names a split or bonus), one input divided
-    or multiplied by 2 to 5. Pure: tested."""
+class Held(NamedTuple):
+    """A figure held for this answer: its value, its unit's SCALES row, whose it is (the read's company, else the read) and its periods."""
+    value: float
+    unit: str
+    owner: str
+    periods: FrozenSet[str]
+
+
+def canon(label: Any) -> Set[str]:
+    """A period's names in one spelling: 'FY2026', 'FY 26' -> FY26; 'Q2 FY27' -> Q2FY27; '2026-09-30' and 'Sep 2026' -> Q2FY27 and SEP2026;
+    a March end also names its year (FY26). Pure: tested."""
+    t = str(label or "")
+    out: Set[str] = set()
+    for q, y in QFY.findall(t):
+        out.add(f"{q.upper()}FY{y[-2:]}")
+    for m in FY.finditer(QFY.sub(" ", t)):                  # "Q2 FY27" is the quarter, not the year
+        out.add(f"FY{m.group(1)[-2:]}")
+    months = [(int(y), int(mo)) for y, mo in re.findall(r"\b((?:19|20)\d{2})-(\d{2})-\d{2}\b", t)]
+    months += [(int(y), MONTH3[mo.lower()[:3]]) for mo, y in re.findall(r"\b([A-Za-z]{3,9})\s((?:19|20)\d{2})\b", t) if mo.lower()[:3] in MONTH3]
+    for y, mo in months:
+        if not 1 <= mo <= 12:
+            continue
+        fy = y + 1 if mo >= 4 else y
+        out.add(f"{MONTHS[mo - 1][:3].upper()}{y}")
+        if mo in (3, 6, 9, 12):
+            out.add(f"Q{ {6: 1, 9: 2, 12: 3, 3: 4}[mo]}FY{fy % 100:02d}")
+        if mo == 3:
+            out.add(f"FY{y % 100:02d}")
+    return out
+
+
+def _numbers(o: Any) -> List[float]:
+    out: List[float] = []
+    for v in (o if isinstance(o, list) else [o]):
+        if isinstance(v, bool):
+            continue
+        if isinstance(v, (int, float)):
+            out.append(abs(float(v)))
+        elif isinstance(v, str) and re.fullmatch(r"-?[\d,]+(?:\.\d+)?%?", v.strip()):
+            out.append(abs(float(v.strip().rstrip("%").replace(",", ""))))
+    return out
+
+
+def period_map(o: Any, out: Optional[List[Tuple[float, FrozenSet[str]]]] = None) -> List[Tuple[float, FrozenSet[str]]]:
+    """(number, its periods) for the numbers a read gives with a period: a table of rows under its "periods" (and "periodEnds"), or a record
+    with a quarter, period or date beside its values. Pure: tested."""
+    out = [] if out is None else out
+    if isinstance(o, dict):
+        cols = [o.get(k) for k in ("periods", "periodEnds") if isinstance(o.get(k), list)]
+        if cols:
+            names = [frozenset(set().union(*(canon(c[i]) for c in cols if i < len(c)))) for i in range(max(len(c) for c in cols))]
+            rows = o.get("rows") if isinstance(o.get("rows"), dict) else o
+            for v in rows.values():
+                if isinstance(v, list) and len(v) == len(names):
+                    for x, nm in zip(v, names):
+                        out += [(n, nm) for n in _numbers(x)]
+        own = frozenset(set().union(*(canon(o[k]) for k in PERIOD_KEYS if k in o and not isinstance(o[k], (dict, list)))))
+        if own:
+            for v in o.values():
+                if not isinstance(v, (dict, list)):
+                    out += [(n, own) for n in _numbers(v)]
+        for v in o.values():
+            if isinstance(v, (dict, list)):
+                period_map(v, out)
+    elif isinstance(o, list):
+        for v in o:
+            period_map(v, out)
+    return out
+
+
+def years_named(sentence: str) -> Set[int]:
+    """The counts of years a growth rate in this sentence may be over: '^(1/5)', '5-year', '5 years', or the span of two years it names
+    (FY21 to FY26: 5). Pure: tested."""
+    out = {int(m.group(1)) for rx in YEARS_N for m in rx.finditer(sentence)}
+    fys = sorted({int(m.group(1)[-2:]) for m in FY.finditer(sentence)})
+    if len(fys) >= 2:
+        out.add(fys[-1] - fys[0])
+    return {n for n in out if 1 <= n <= 30}
+
+
+def worked_out(v: float, decimals: int, unit: str, inputs: Sequence["Held"], years: Set[int] = frozenset(), factor: bool = False) -> bool:
+    """Whether v (in `unit`, its SCALES row) is worked out again, to the rounding written, from at most two of `inputs` (figures held and written
+    in the same sentence) of one company: a sum or difference (in their unit), a ratio (no unit, or x), a % change or share (%), a growth rate
+    over a count of years the sentence names (%), or, when the sentence names a split or bonus, one input divided or multiplied by 2 to 5 (in its
+    unit). Pure: tested."""
     v = abs(v)
     half = 0.5 * 10 ** (-decimals) + 1e-9 * max(1.0, v)           # rounded as written: 36.33 / 2 = 18.165 is "18.17"
     same = lambda c: abs(abs(c) - v) <= half                       # noqa: E731
-    vals = [abs(x) for x in inputs if x]
-    if factor and any(same(a * k) or same(a / k) for a in vals for k in SMALL):
+    vals = [h for h in inputs if h.value]
+    if factor and any(h.unit == unit and (same(h.value * k) or same(h.value / k)) for h in vals for k in SMALL):
         return True
     for i, a in enumerate(vals):
         for b in vals[i + 1:]:
-            if a == b:
+            if a.value == b.value or a.owner != b.owner:
                 continue
             for x, y in ((a, b), (b, a)):
-                r = x / y
-                if same(x + y) or same(x - y) or same(r) or same((r - 1) * 100) or same(r * 100):
+                r = x.value / y.value
+                if x.unit == y.unit == unit and (same(x.value + y.value) or same(x.value - y.value)):
                     return True
-                if r > 0 and any(same((r ** (1 / n) - 1) * 100) for n in range(2, 11)):
+                if unit in ("", "x") and same(r):
+                    return True
+                if unit == "%" and x.unit == y.unit and (same((r - 1) * 100) or same(r * 100)
+                                                         or (r > 0 and any(same((r ** (1 / n) - 1) * 100) for n in years))):
                     return True
     return False
 
 
-def faults(sentence: str, ev: Evidence, pool: Optional[List[float]] = None) -> List[str]:
+def faults(sentence: str, ev: Evidence, pool: Optional[List["Held"]] = None) -> List[str]:
     """What this sentence states that the evidence does not hold: 'figure 12.4%', 'date March 2027', 'rule Regulation 33', 'person X Y',
     'forecast'. Empty: the sentence stands. `pool` holds the figures held so far in the answer (it grows by this sentence's figures when the
-    sentence stands): a figure kept earlier may be an input here. Pure: tested."""
+    sentence stands): a figure kept earlier and written again here may be an input. Pure: tested."""
     out: List[str] = []
     pool = pool if pool is not None else []
+    named = frozenset(canon(sentence))
     figs = figcheck.figures_in(sentence)
-    found = [ev.sources.find(f["value"], f["decimals"], figcheck.SCALES[figcheck.scale_key(f["unit"], f["money"])]) is not None
-             or any(figcheck._same(abs(p), abs(f["value"]), f["decimals"]) for p in pool) for f in figs]
-    inputs = [f["value"] for f, ok in zip(figs, found) if ok]
-    factor = bool(ADJUSTED.search(sentence))
-    for f, ok in zip(figs, found):
-        if not ok and not worked_out(f["value"], f["decimals"], [x for x in inputs if x != f["value"]], factor):
+    held: List[Held] = []
+    missing = []
+    for f in figs:
+        unit = figcheck.scale_key(f["unit"], f["money"])
+        again = next((p for p in pool if (p.unit == unit or not unit) and figcheck._same(abs(p.value), abs(f["value"]), f["decimals"])), None)
+        # a bare number that repeats a figure held earlier ("(59.69 / 18.17)") is that figure, in its unit
+        h = (again if not unit and again else None) or ev.held(f["value"], f["decimals"], unit, named) or again
+        if h is not None:
+            held.append(h)
+        else:
+            missing.append((f, unit))
+    # an input must be of the periods the sentence names (when it names any and the input's are known)
+    inputs = [h for h in held if not named or not h.periods or h.periods & named]
+    years, factor = years_named(sentence), bool(ADJUSTED.search(sentence))
+    for f, unit in missing:
+        if worked_out(f["value"], f["decimals"], unit, inputs, years, factor):
+            owners = {h.owner for h in inputs}
+            held.append(Held(abs(f["value"]), unit, owners.pop() if len(owners) == 1 else "", named))
+        else:
             out.append(f"figure {f['text']}")
-    held = [f["value"] for f in figs]
     dated = []
     for kind, g, txt in dates_in(sentence):
         ok = _date_found(ev, kind, g)
@@ -315,7 +445,7 @@ def check(text: str, reads: Sequence[Tuple[str, Dict[str, Any], Any]]) -> Dict[s
     """The answer with every sentence that states something the evidence does not hold cut, whole. Returns {text, cut: [{sentence, faults}],
     leadCut, kept}. A table row with a fault is cut, its header and rule rows stay. Headings stay. Pure: tested."""
     ev = Evidence(reads)
-    pool: List[float] = []
+    pool: List[Held] = []
     out_lines: List[str] = []
     cut: List[Dict[str, Any]] = []
     lead_seen = False

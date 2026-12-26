@@ -133,6 +133,51 @@ def test_the_general_path_is_only_for_no_company_and_no_finlit_data():
 
 
 # ------------------------------------------------------------------------------------------------ the web is off
+# ------------------------------------------------------------------------------------------------ worked-out figures (the coordinator's ruling)
+EPS_READS = [("get_financials", {"symbol": "RELIANCE"}, json.dumps({"profitAndLoss": {"periods": ["FY21", "FY26"], "rows": {
+                 "eps": [36.33, 59.69], "revenue": [120, 170], "net_profit": [-2, 16]}}})),
+             ("get_financials", {"symbol": "TCS"}, json.dumps({"profitAndLoss": {"periods": ["FY21", "FY26"], "rows": {"eps": [86.71, 134.19]}}}))]
+WO_LEAD = "FinLit read both companies' annual figures.\n"
+
+
+def test_a_growth_rate_recomputed_from_held_figures_stands():
+    for t in ("Reliance EPS went from Rs 36.33 in FY21 to Rs 59.69 in FY26, a CAGR of 10.4% over 5 years.",
+              "**FY21 to FY26 (adjusted for the 1:1 bonus)**\n- FY21 EPS: Rs 36.33, adjusted for the 1:1 bonus: Rs 18.17\n- FY26 EPS: Rs 59.69\n"
+              "- CAGR = (59.69 / 18.17)^(1/5) - 1 = 26.9%"):
+        assert W.check(t, EPS_READS)["cut"] == [], t
+
+
+def test_the_same_sentence_with_a_wrong_growth_rate_is_cut():
+    r = W.check(WO_LEAD + "- Reliance EPS went from Rs 36.33 in FY21 to Rs 59.69 in FY26, a CAGR of 12.4% over 5 years.", EPS_READS)
+    assert [c["faults"] for c in r["cut"]] == [["figure 12.4%"]]
+    r = W.check(WO_LEAD + "- Reliance EPS went from Rs 36.33 to Rs 59.69, a CAGR of 10.4%.", EPS_READS)     # no count of years named
+    assert [c["faults"] for c in r["cut"]] == [["figure 10.4%"]]
+
+
+def test_a_sum_of_two_unrelated_held_figures_is_cut():
+    # revenue is FY26's, the loss FY21's: both held, but not both of the year the sentence names
+    r = W.check(WO_LEAD + "- Revenue of Rs 170 crore and a loss of Rs 2 crore come to Rs 172 crore in FY26.", EPS_READS)
+    assert [c["faults"] for c in r["cut"]] == [["figure Rs 172 crore"]]
+    # the unit must follow: a ratio of two Rs figures is no Rs figure
+    assert W.worked_out(1.42, 2, "money", [W.Held(170, "money", "RELIANCE", frozenset()), W.Held(120, "money", "RELIANCE", frozenset())]) is False
+    assert W.worked_out(1.42, 2, "", [W.Held(170, "money", "RELIANCE", frozenset()), W.Held(120, "money", "RELIANCE", frozenset())]) is True
+
+
+def test_a_growth_rate_using_another_companys_figure_is_cut():
+    r = W.check(WO_LEAD + "- EPS went from Rs 36.33 in FY21 to Rs 134.19 in FY26, a CAGR of 29.8% over 5 years.", EPS_READS)
+    assert [c["faults"] for c in r["cut"]] == [["figure 29.8%"]]
+
+
+def test_periods_are_read_in_one_spelling():
+    assert W.canon("Q2 FY27") == {"Q2FY27"} and W.canon("2026-09-30") == W.canon("Sep 2026") == {"Q2FY27", "SEP2026"}
+    assert W.canon("2026-03-31") == {"FY26", "Q4FY26", "MAR2026"} and W.canon("FY2026") == {"FY26"}
+    assert W.years_named("from FY21 to FY26") == {5} and W.years_named("(59.69 / 18.17)^(1/5) - 1") == {5} and W.years_named("a 3-year CAGR") == {3}
+
+
+def test_the_web_search_is_off_by_default():
+    assert tools.WEB_ON is False
+
+
 def test_no_engine_is_ever_offered_a_web_search():
     assert tools.WEB_ON is False
     for account in (True, False):
