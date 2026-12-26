@@ -573,5 +573,8 @@ def test_a_start_equal_to_the_instruments_own_date_is_listed_for_a_checker():
     d["rules"][0]["instrument"] = "Circular SEBI/HO/IMD/2024/90 dated 27 June 2024"
     err, warn, _ = run(d)
     assert not [e for e in err if e.startswith("rule_date")] and [w for w in warn if w.startswith("rule_date")]
+    d["rules"][0]["start_read"] = "para 4: 'shall come into force from the date of issue of this circular'"   # read and confirmed: no longer listed
+    assert not [w for w in run(d)[1] if w.startswith("rule_date")]
+    d["rules"][0].pop("start_read")
     d["rules"][0]["effective_basis"] = "issue"
     assert not [w for w in run(d)[1] if w.startswith("rule_date")]
