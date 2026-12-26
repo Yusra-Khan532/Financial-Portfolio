@@ -6,22 +6,22 @@ import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { cleanup, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { GoLiveMarkup } from "./GoLiveMarkup";
+import { LandingMarkup } from "./r926/Landing926";
 import { OpeningAnimation } from "./OpeningAnimation";
 import { TOURS } from "../pages/Home";
 
 const css = readFileSync(join(__dirname, "..", "styles", "luxe.css"), "utf8");
 let sheet: HTMLStyleElement;
 beforeEach(() => {
-  sessionStorage.clear(); window.history.replaceState(null, "", "/");
+  sessionStorage.clear(); window.history.replaceState(null, "", "/?splash=1");   // task #926: the opening logo plays for ?splash=1 only
   sheet = document.createElement("style"); sheet.textContent = css; document.head.append(sheet);
 });
-afterEach(() => { cleanup(); sheet.remove(); sessionStorage.clear(); });
+afterEach(() => { cleanup(); sheet.remove(); sessionStorage.clear(); window.history.replaceState(null, "", "/"); });
 const settles = (el: Element) => /luxe-in/.test(getComputedStyle(el).animation || getComputedStyle(el).animationName);
 
 describe("the home page does not flash up before the opening logo (task #666)", () => {
   it("the logo's cover and the landing page under it are drawn at once, as the page renders them", () => {
-    const { container } = render(<MemoryRouter><main><GoLiveMarkup tour={TOURS.light} /><OpeningAnimation /></main></MemoryRouter>);
+    const { container } = render(<MemoryRouter><main><LandingMarkup tour={TOURS.light} /><OpeningAnimation /></main></MemoryRouter>);
     const cover = container.querySelector('main > [data-testid="opening-animation"]')!, page = container.querySelector("main > .hh")!;
     expect(cover).not.toBeNull(); expect(page).not.toBeNull();
     expect([settles(cover), settles(page)]).toEqual([false, false]);

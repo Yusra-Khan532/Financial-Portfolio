@@ -4,7 +4,7 @@
 // comparison (landing page and /plans read the same data) as free for every plan.
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { GoLiveMarkup } from "./GoLiveMarkup";
+import { LandingMarkup } from "./r926/Landing926";
 import { initGoLive } from "./golive";
 import { AREAS, PLANS, roundedCount } from "./goliveData";
 
@@ -40,10 +40,10 @@ describe("task #527: the Sharpe and Sortino ratio calculators in Quant Lab", () 
     expect(PLANS.G.find((g) => g.id === "quant")!.rows).toHaveLength(8);
   });
   it("on the page: Quant Lab shows 8, the heading says the counted total, and each calculator's panel opens its own page", () => {
-    const { container } = render(<GoLiveMarkup tour={{ src: "/landing/finlit-tour-dark-720p.mp4", poster: "/landing/golive/tour-dark-poster.jpg" }} />);
+    const { container } = render(<LandingMarkup tour={{ src: "/landing/finlit-tour-dark-720p.mp4", poster: "/landing/golive/tour-dark-poster.jpg" }} />);
     let stop = () => {};
-    act(() => { stop = initGoLive({ navigate: vi.fn(), searchIndex: async () => ({ rows: [], sectors: [], sec: [], mc: [] }), quote: vi.fn() }); });
-    expect(container.querySelector("#xt-title")!.textContent).toBe(`Six areas. ${roundedCount(PLANS.n)} tools. One score underneath.`);
+    act(() => { stop = initGoLive({ redesign: true, navigate: vi.fn(), searchIndex: async () => ({ rows: [], sectors: [], sec: [], mc: [] }), quote: vi.fn() }); });
+    expect(container.querySelector("#xt-title")!.textContent).toBe(`Six areas. ${roundedCount(PLANS.n)} tools. One scoring model underneath.`);
     const quant = [...container.querySelectorAll<HTMLButtonElement>(".lp-ex-a button")].find((b) => /Quant Lab/.test(b.textContent!))!;
     expect(quant.textContent).toBe("Quant Lab8");
     act(() => { fireEvent.click(quant); });

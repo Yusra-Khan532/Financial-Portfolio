@@ -59,7 +59,7 @@ describe("item 54: one score badge for FinLit Prism and the Mutual Fund Score", 
     // task #548: the compare page follows its design pack (FinLit-MF-Compare): the score with one decimal and its label chip, since the table ranks and
     // subtracts the stored figure; it never shows the old capital word or an estimate
     expect(code("mf/compare548/Matrix.tsx")).toMatch(/nf\(f\.score\.v!, 1\)/);
-    expect(code("landing/GoLiveMarkup.tsx")).not.toMatch(/>57\.9<|>59\.0</);
+    expect(code("landing/r926/page.html")).not.toMatch(/>57\.9<|>59\.0</);
   });
 });
 
