@@ -264,6 +264,19 @@ def rule_dates(text: str) -> Set[str]:
     return out
 
 
+_STARTS = re.compile(r"(w\.?e\.?f\.?|with effect from|effective(?: from)?|in force(?: from| on)?|from|since|to|until|on or after|moved|applicable (?:from|to)|starting)\W*$", re.I)
+
+
+def _dates_as_issued(text: str) -> Set[str]:
+    """The full dates an instrument prints as its own date ("dated 8 January 2025", "of 4 March 2021"), leaving out any it prints as a start
+    ("w.e.f.", "with effect from", "effective", "from")."""
+    out: Set[str] = set()
+    for m in _FULL_DATE.finditer(text):
+        if not _STARTS.search(text[max(0, m.start() - 30):m.start()]):
+            out |= rule_dates(m.group(0))
+    return out
+
+
 def _rule_words(text: str) -> Set[str]:
     return set(re.findall(r"[a-z]{4,}", text.lower()))
 
@@ -702,6 +715,11 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
         if hidden:   # KC-2 (26 Dec 2026): other_dates is never printed, so it explains dates the reader sees and never holds an older start alone
             err.append(f"rule_date: {r.get('id')} gives {', '.join(hidden)} only in 'other_dates', which the page never shows: put it in the"
                        f" rule or its instrument (e.g. 'replacing the circular of ... that set it')")
+        if basis == "start" and _date_ok(eff) and eff in _dates_as_issued(r.get("instrument") or ""):
+            # the coordinator (26 Dec 2026): a start that is also the date the instrument prints for itself is often an issue date read as a
+            # start (a master circular's "inserted vide circular ... dated X"); listed for a checker to read, not failed
+            warn.append(f"rule_date: {r.get('id')} starts on {eff}, the date its instrument prints for itself: read the instrument for its own"
+                        f" start; if it prints none, the basis is 'issue' (cited to that circular) or 'consolidated'")
         scope_err = rule_scope_fault(r)
         if scope_err:
             err.append(f"rule_scope: {r.get('id')} {scope_err}")
