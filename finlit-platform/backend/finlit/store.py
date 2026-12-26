@@ -1797,8 +1797,8 @@ class Store:
                           COALESCE(NULLIF(m.macro_sector, ''), NULLIF(m.sector, ''), NULLIF(c.sector, '')) AS sector,
                           NULLIF(k.macro_sector, '') AS cls_macro, NULLIF(k.industry, '') AS cls_industry,
                           COALESCE(NULLIF(l.market_cap, 0), x.market_cap)::float8 AS mcap,
-                          COALESCE((SELECT n.isin FROM dhan_instruments n WHERE n.exch = 'NSE' AND n.symbol = c.nse_code AND c.nse_code <> '' AND n.isin IS NOT NULL
-                                     ORDER BY (n.series = 'EQ') DESC, n.series LIMIT 1),
+                          COALESCE((SELECT n.isin FROM dhan_instruments n WHERE n.exch = 'NSE' AND n.symbol IN (c.symbol, NULLIF(c.nse_code, '')) AND n.isin IS NOT NULL
+                                     ORDER BY (n.symbol = c.symbol) DESC, (n.series = 'EQ') DESC, n.series LIMIT 1),
                                    (SELECT b.isin FROM dhan_instruments b WHERE b.exch = 'BSE' AND b.security_id = c.bse_code AND c.bse_code <> '' AND b.isin IS NOT NULL LIMIT 1),
                                    (SELECT min(d.isin) FROM disclosure_isin d WHERE d.symbol = c.symbol)) AS isin,
                           (SELECT b.symbol FROM dhan_instruments b WHERE b.exch = 'BSE' AND b.security_id = c.bse_code AND c.bse_code <> ''

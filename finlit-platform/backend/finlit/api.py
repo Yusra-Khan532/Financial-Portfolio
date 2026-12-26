@@ -237,7 +237,7 @@ def accepts_gzip(header: Optional[str]) -> bool:
     return False
 
 
-def _universe_head(rows: list, light: list, isins: Optional[dict] = None) -> tuple:
+def _universe_head(rows: list, light: list, isins: Optional[dict] = None, moves: Optional[dict] = None) -> tuple:
     """The screener list's scored set, score date, all rows and the screener's own count (runs in a worker thread: build_universe)."""
     from .looplag import off_loop
     off_loop("screener universe head")
@@ -249,7 +249,7 @@ def _universe_head(rows: list, light: list, isins: Optional[dict] = None) -> tup
     # in the list for pages that look a code up. Task #789: a share ISIN under two symbols is one company too, and each twin row now says which
     # row stands for its company (`twin_of`), so a page that adds the list up counts each company once
     rows = rows + light
-    tw = twins(rows, isins)
+    tw = twins(rows, isins, moves)        # task #933: an old symbol by the pages' own rule (renames.py) first
     if tw:
         rows = [dict(r, twin_of=tw[id(r)]) if id(r) in tw else r for r in rows]
     listed = len(rows) - len(tw)
@@ -338,7 +338,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         # 11 Dec 2026 (website-wide stalls): the list's Python work (about 5,800 rows shaped, the 5 MB of JSON written and compressed) runs in a
         # worker thread; only the database and Redis reads stay on the event loop. The bytes are the same as before.
         isins = await isin_mod.symbol_isins(app)       # task #183: every row carries the company's share ISIN; task #789: one row per ISIN
-        scored, as_of, rows, listed = await asyncio.to_thread(_universe_head, rows, light, isins)
+        moves = {old: m.now for old, m in (await renames.held(app)).items()}
+        scored, as_of, rows, listed = await asyncio.to_thread(_universe_head, rows, light, isins, moves)
         # task #789: a listing that no longer trades stays for code look-ups, marked `not_trading` (since when) and off the company count; a
         # rights entitlement is not a company
         from .screener import trading
