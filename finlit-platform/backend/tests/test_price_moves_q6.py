@@ -1,0 +1,198 @@
+"""M9 Q6 (the owner's 25 Dec member run): "How have IT stocks done over the last three months?" had no path. The price-moves card
+(ask/pricemoves.py), with the coordinator's rules: a sector's stocks are its sector index's members (NIFTY IT), a sector with no index is its
+members inside the Nifty 500, an index named is that index, and the card says which; line 1 is the GROUP (the index's change over the dates, how
+many rose and fell, the median), never a winner; the top and bottom five follow, each with its first and last close and dates; a move beyond ±40%
+or a single-day step over 20% is marked "check: a demerger or other corporate action can do this"; a member whose prices start late or are missing
+is named apart; past price change only, dividends not included. One query with a time limit. Made-up prices."""
+from __future__ import annotations
+
+from datetime import date
+
+import pytest
+
+from finlit.ask import answershape as A, cards, pricemoves as P
+
+Q6 = "How have IT stocks done over the last three months?"
+WORDINGS = [Q6, "How did IT stocks perform in the past 3 months?", "IT shares: how much have they moved over the last 3 months?",
+            "Which IT stocks gained or fell the most in the last three months?", "IT stocks ka pichhle 3 months mein kya performance raha? Over the last 3 months",
+            "How have information technology companies done over the past three months?"]
+START, ASOF = date(2026, 9, 24), date(2026, 12, 24)
+
+
+def row(sym, name, c0, c1, d0=date(2026, 9, 24), d1=ASOF, step=0.02):
+    return {"symbol": sym, "name": name, "c0": c0, "c1": c1, "d0": d0, "d1": d1, "step": step, "start": START, "asof": ASOF}
+
+
+ROWS = [row("TCS", "Tata Consultancy Services Ltd", 4000.0, 3800.0), row("INFY", "Infosys Ltd", 1800.0, 1890.0),
+        row("WIPRO", "Wipro Ltd", 300.0, 280.0), row("HCLTECH", "HCL Technologies Ltd", 1600.0, 1700.0),
+        row("TECHM", "Tech Mahindra Ltd", 1500.0, 1400.0), row("LTIM", "LTIMindtree Ltd", 5000.0, 4500.0),
+        row("MPHASIS", "Mphasis Ltd", 2500.0, 2600.0), row("COFORGE", "Coforge Ltd", 8000.0, 4000.0),           # −50%: a demerger-sized move
+        row("PERSISTENT", "Persistent Systems Ltd", 5000.0, 5400.0, step=0.25),                                  # a 25% one-day step
+        row("OFSS", "Oracle Financial Services Software Ltd", 9000.0, 9300.0),
+        row("NEWCO", "Newly Listed Ltd", 100.0, 120.0, d0=date(2026, 11, 20)),                                  # prices start late
+        row("NOPX", "No Prices Ltd", None, None, d0=None, d1=None)]
+HIST = {"rows": [{"d": "2026-09-23", "c": 35000.0}, {"d": "2026-09-24", "c": 35500.0}, {"d": "2026-12-24", "c": 34080.0}]}
+
+
+@pytest.mark.parametrize("q", WORDINGS)
+def test_the_owners_wording_and_five_others_read_the_sector_index(q):
+    a = P.asks_price_moves(q)
+    assert a and a["code"] == "NIFTYIT" and a["levels"] == "NIFIT" and a["months"] == 3 and a["names"] is None, q
+
+
+@pytest.mark.parametrize("q, code, names, months", [
+    ("How did Nifty 50 stocks move over the past year?", "NIFTY50", None, 12),
+    ("How have pharma stocks performed in the last 6 months?", "NIFTYPHARMA", None, 6),
+    ("Which bank stocks gained the most in the last month?", "NIFTYBANK", None, 1),
+    ("How have cement stocks done over the last 3 months?", "NIFTY500", ["Cement & Cement Products"], 3),     # no sector index: Nifty 500 members
+    ("How have defence stocks moved in the last 3 months?", "NIFTY500", ["Aerospace & Defense"], 3),
+])
+def test_any_index_or_sector_and_span(q, code, names, months):
+    a = P.asks_price_moves(q)
+    assert (a["code"], a["names"], a["months"]) == (code, names, months)
+
+
+@pytest.mark.parametrize("q", ["How has it done over 3 months?", "Should I buy IT stocks after a fall over the last 3 months?",
+                               "Will IT stocks rise over the next 3 months?", "Why did IT stocks fall in the last 3 months?",
+                               "How have IT stocks done?", "What were IT companies' profits over the last 3 months?"])
+def test_not_this_card(q):
+    assert P.asks_price_moves(q) is None
+
+
+def _parts(rows=ROWS, hist=HIST):
+    ask = P.asks_price_moves(Q6)
+    got = P.compare(rows)
+    return P.card_parts(ask, got, P.index_change(hist, got["start"], got["asof"]))
+
+
+def test_line_one_is_the_group_with_the_index_never_a_winner():
+    p = _parts()
+    assert p.lead == ("Over the last 3 months (24 Sep 2026 to 24 Dec 2026), the NIFTY IT index moved −4.0% (from 35,500.00 on 24 Sep 2026 to "
+                      "34,080.00 on 24 Dec 2026) [FinLit index history]; of its 12 members FinLit compared 10: 5 rose and 5 fell, the median "
+                      "change −0.8%. [FinLit daily prices, to 24 Dec 2026]")          # the middle of −5.0% and +3.3%
+    for w in ("Persistent", "Coforge", "best", "top gainer", "should", "buy"):
+        assert w.lower() not in p.lead.lower()
+
+
+def test_the_list_used_past_only_and_no_dividends_are_said():
+    p = _parts()
+    assert p.lead_points[0] == "The list: the NIFTY IT index's members today (FinLit's list for this sector)."
+    assert p.lead_points[1].startswith("These are past price changes only, adjusted for splits and bonuses; dividends are not included")
+    assert "Not compared, prices start late: Newly Listed Ltd (prices from 20 Nov 2026)." in p.lead_points
+    assert "Not compared, no prices held for the period: No Prices Ltd." in p.lead_points
+
+
+def test_top_and_bottom_five_with_dates_and_the_marks():
+    p = _parts()
+    assert p.table[0] == "All compared, by price change:"                         # ten compared: all shown
+    assert p.table[3] == "| 1 | Persistent Systems Ltd † | ₹5,000.00 (24 Sep 2026) | ₹5,400.00 (24 Dec 2026) | +8.0% |"
+    assert p.table[-3].startswith("| 10 | Coforge Ltd † | ₹8,000.00 (24 Sep 2026) | ₹4,000.00 (24 Dec 2026) | −50.0% |")
+    assert p.table[-2].startswith("Source: FinLit daily prices, adjusted for splits and bonuses") and "dividends are not included" in p.table[-2]
+    assert p.table[-1] == "† A move beyond ±40%, or a single-day step over 20%: check: a demerger or other corporate action can do this."
+    more = ROWS + [row(f"X{i}", f"Extra {i} Ltd", 100.0, 100.0 + i) for i in range(1, 6)]
+    q = _parts(rows=more)
+    assert q.table[0] == "The top 5 and bottom 5 of the 15, by price change:" and len([l for l in q.table if l.startswith("| ") and "#" not in l]) == 10
+
+
+def test_a_sector_with_no_index_says_which_list_and_holds_no_index_line():
+    ask = P.asks_price_moves("How have cement stocks done over the last 3 months?")
+    p = P.card_parts(ask, P.compare(ROWS[:3]), None)
+    assert p.lead.startswith("Over the last 3 months (24 Sep 2026 to 24 Dec 2026), of its 3 members FinLit compared 3:")
+    assert p.lead_points[0] == "The list: the NIFTY 500 members in NSE's industry Cement & Cement Products (no sector index is kept for it)."
+
+
+def test_index_levels_not_held_are_said():
+    p = _parts(hist={"rows": []})
+    assert "the NIFTY IT index's levels for these dates are not held;" in p.lead
+
+
+def test_no_tip_words_and_the_shape_passes():
+    text = A.render(_parts())
+    for w in ("should", "buy", "sell", "will ", "outperform", "winner", "tip"):
+        assert w not in text.lower(), w
+    assert A.problems(text, ["How did the same stocks move over the last 12 months?", "Which sector moved the most?"], Q6) == []
+
+
+class Conn:
+    def __init__(self, rows=None, fail=None):
+        self.rows, self.fail, self.sql = rows or [], fail, []
+
+    def transaction(self):
+        conn = self
+
+        class T:
+            async def __aenter__(self):
+                return conn
+
+            async def __aexit__(self, *a):
+                return False
+        return T()
+
+    async def execute(self, sql, *a):
+        self.sql.append(sql)
+
+    async def fetch(self, sql, *a):
+        self.sql.append((sql, a))
+        if self.fail:
+            raise self.fail
+        return self.rows
+
+
+class GW:
+    def __init__(self, hist=HIST):
+        self.hist, self.paths = hist, []
+
+    async def json(self, path, params=None, *, method="GET", body=None, subject="That"):
+        from finlit.ask.tools import ToolError
+        self.paths.append(path)
+        if path == "/api/indices/NIFIT/history":
+            return self.hist
+        if path == "/api/stocks/search-index":
+            return {"rows": [["TCS", "Tata Consultancy Services Ltd"]]}
+        raise ToolError(f"{subject} was not found in FinLit's data.")
+
+
+async def test_one_query_under_a_time_limit_and_the_honest_line_when_it_runs_over():
+    conn = Conn(ROWS)
+    c = await P.price_moves_card(GW(), conn, Q6)
+    assert conn.sql[0] == "SET LOCAL statement_timeout = 4000" and conn.sql[2][0] == P.SQL and conn.sql[2][1] == ("NIFTYIT", 3, None)
+    assert c["kind"] == "pricemoves" and c["text"].startswith("Over the last 3 months (24 Sep 2026 to 24 Dec 2026), the NIFTY IT index moved −4.0%")
+    import asyncio
+    slow = await P.price_moves_card(GW(), Conn(fail=asyncio.TimeoutError()), Q6)
+    assert slow["text"].startswith("FinLit could not compare the prices of the NIFTY IT index's members today")
+
+
+class _Redis:
+    async def get(self, k):
+        return None
+
+    async def set(self, *a, **k):
+        return True
+
+
+class _Pool:
+    def __init__(self, conn):
+        self.conn = conn
+
+    def acquire(self):
+        conn = self.conn
+
+        class Ctx:
+            async def __aenter__(self):
+                return conn
+
+            async def __aexit__(self, *a):
+                return False
+        return Ctx()
+
+
+@pytest.mark.parametrize("explain", ["off", "on"])
+@pytest.mark.parametrize("q", WORDINGS)
+async def test_the_card_chain_answers_each_wording_with_it(monkeypatch, q, explain):
+    monkeypatch.setenv("ASK_CARDS", "on")
+    monkeypatch.setenv("ASK_EXPLAIN", explain)
+
+    class S:
+        redis, pool = _Redis(), _Pool(Conn(ROWS))
+    got = await cards.card_for(S(), GW(), q, ["free"])
+    assert got is not None and got["kind"] == "pricemoves", q
