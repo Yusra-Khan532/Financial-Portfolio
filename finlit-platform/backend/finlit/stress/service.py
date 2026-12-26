@@ -326,6 +326,41 @@ async def weekly_closes(store, sym: str, app: Any = None) -> Dict[str, float]:
     return {d: c for d, c in out.items() if d >= HISTORY_FROM}
 
 
+JOIN_DAYS = 7      # the stored daily closes and price_daily must meet within a week; a gap is never bridged with a guess
+
+
+async def daily_closes(store, sym: str) -> Dict[str, float]:
+    """The company's daily closes from 2018 to the latest close: price_daily for the days it keeps (500), and before them NSE's adjusted closes from
+    price_history_daily (stress/nse_daily.py), put on price_daily's basis at the first day both have. So a bonus or split too new for NSE's list of actions on this
+    server, which price_daily already allows for, cannot show as a fall. {} when none are stored or the two do not meet within a week."""
+    async with store.pool.acquire() as conn:
+        try:
+            row = await conn.fetchrow("SELECT dates, closes FROM price_history_daily WHERE symbol = $1", sym)
+        except Exception:   # nosec B110 - before the migration has run: the weekly closes are used
+            return {}
+        recent = await conn.fetch("SELECT day, close FROM price_daily WHERE symbol = $1 AND day >= $2 AND close > 0 ORDER BY day", sym, date.fromisoformat(HISTORY_FROM))
+    old = {d: float(c) for d, c in zip(row["dates"], row["closes"]) if c and c > 0} if row else {}
+    if not old:
+        return {}
+    if recent:
+        first = recent[0]["day"]
+        meet = next((r for r in recent if r["day"] in old and (r["day"] - first).days <= JOIN_DAYS), None)
+        if meet is None:
+            log.warning("stress %s: the stored daily closes and the newer ones (from %s) do not meet; weekly closes used", sym, first)
+            return {}
+        k = float(meet["close"]) / old[meet["day"]]
+        old = {**{d: c * k for d, c in old.items() if d < meet["day"]}, **{r["day"]: float(r["close"]) for r in recent if r["day"] >= meet["day"]}}
+    return {d.isoformat(): c for d, c in sorted(old.items()) if d.isoformat() >= HISTORY_FROM}
+
+
+async def shock_closes(store, sym: str, app: Any = None) -> Tuple[Dict[str, float], str]:
+    """(closes, "daily" or "weekly") for the past shocks: the daily closes when they are stored and reach back as far as the weekly ones, else the weekly closes."""
+    weekly, daily = await weekly_closes(store, sym, app), await daily_closes(store, sym)
+    if daily and (not weekly or date.fromisoformat(min(daily)) <= date.fromisoformat(min(weekly)) + timedelta(days=JOIN_DAYS)):
+        return daily, "daily"
+    return weekly, "weekly"
+
+
 NIFTY_PAST_KEY = "stress:nifty:past"      # Nifty 50 closes from 2018 to three years back: fixed history, fetched once and kept
 
 
@@ -413,7 +448,7 @@ async def build_payload_and_pack(app, sym: str, *, size: str, statement: str = "
             raise NotReady(f"{sym} has no stored close on or before {close}")
         pack["quote"] = {**(pack.get("quote") or {}), "price": got[1], "asOf": got[0], "date": got[0]}
     pack, co, today, today_in, eia = await company_and_today(app, sym, statement, pack=pack)
-    closes, nifty = await weekly_closes(store, sym, app), await nifty_closes(app)
+    (closes, basis), nifty = await shock_closes(store, sym, app), await nifty_closes(app)
     start = today.inputs["base_window"]
     dates = {k: ((today_in["series"].get(k) or {}).get("points") or [[""]])[-1][0] for k in ("cpi", "gdp", "repo", "usdinr", "wpi_mfg")}
     dates["wpi"] = dates.pop("wpi_mfg")
@@ -428,7 +463,7 @@ async def build_payload_and_pack(app, sym: str, *, size: str, statement: str = "
         log.info("stress %s build note: %s", sym, note)
     payload = P.page_payload(pack, co, today, eia_brent_next4=eia, today_dates=dates, base_window=(start[0], start[1]), closes=closes, nifty=nifty,
                           as_of=close.isoformat() if close else (today_in.get("as_of") or date.today().isoformat()), size=size,
-                          price_as_of=str((pack.get("quote") or {}).get("asOf") or (pack.get("quote") or {}).get("date") or "")[:10], inventory_days=round(inv) if isinstance(inv, (int, float)) and inv > 0 else None, latest_quarter=lq)
+                          price_as_of=str((pack.get("quote") or {}).get("asOf") or (pack.get("quote") or {}).get("date") or "")[:10], inventory_days=round(inv) if isinstance(inv, (int, float)) and inv > 0 else None, latest_quarter=lq, history_closes=basis)
     return payload, pack
 
 
@@ -549,12 +584,19 @@ async def refresh_stress(store, settings, *, max_minutes: float = 40.0, limit: O
     stored: Dict[str, Tuple[Any, Optional[str]]] = {}       # symbol: (built_at, base_end of the stored page)
     on_close: set = set()                                   # pages built on the latest close, with this model and the site's own rupee series (SL-9)
     recent_fail: set = set()
+    no_basis: set = set()                                   # pages from before the daily closes (26 Dec 2026): built once more, from their stored statements
+    try:
+        from . import nse_daily
+        await nse_daily.refresh(store, [s for s, _ in wanted])
+    except Exception as exc:   # the pages are built on the closes already stored
+        log.warning("stress: the daily closes step failed: %s", type(exc).__name__)
     if not force:
         async with store.pool.acquire() as conn:
             try:
                 rows = await conn.fetch("SELECT symbol, built_at, payload #>> '{company,base_end}' AS base_end, as_of, payload ->> 'model' AS model, "
-                                        "payload #>> '{today_inputs,usdinr_source}' AS fx FROM stress_pages")
+                                        "payload #>> '{today_inputs,usdinr_source}' AS fx, payload ? 'history_closes' AS has_basis FROM stress_pages")
                 stored = {r["symbol"]: (r["built_at"], r["base_end"]) for r in rows}
+                no_basis = {r["symbol"] for r in rows if not r["has_basis"]}
                 on_close = {r["symbol"] for r in rows if page_is_current({"as_of": r["as_of"], "model": r["model"], "today_inputs": {"usdinr_source": r["fx"]}}, close)}
             except Exception:   # nosec B110 - before the migration has run
                 stored = {}
@@ -580,7 +622,7 @@ async def refresh_stress(store, settings, *, max_minutes: float = 40.0, limit: O
         at = (stored.get(sym) or (None, None))[0]
         return at is not None and (datetime.now(timezone.utc) - at).total_seconds() < RECENT_FAIL_H * 3600
 
-    done_today = {s for s, _ in wanted if built_today(s) and (not new_results(s) or fresh(s))}
+    done_today = {s for s, _ in wanted if built_today(s) and (not new_results(s) or fresh(s)) and s not in no_basis}
     todo = [(s, mc) for s, mc in wanted if s not in done_today]
 
     def order(item: Tuple[str, float]):
