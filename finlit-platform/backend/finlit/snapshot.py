@@ -165,6 +165,8 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
         prof["marketCapShares"] = settled_shares.ROWS[symbol.upper()].full      # this report is built on that count (settled_shares.built)
     if hold:
         capmove.on_profile(prof, hold)
+    elif not settled and cap_source == "quote" and capmove.count_note(live):
+        prof["marketCapNote"] = capmove.count_note(live)
     lender = statements.is_bank(pl_rows)
     computed = derived.compute(statements.calc_view(pl), bs, cf, first_pass["latest"], bundle.get("basic"), market_cap, dividend_yield, lender, statements.calc_view(pl_q))
     growth_from_quarter = computed.pop("growth_basis", None) == "quarter"

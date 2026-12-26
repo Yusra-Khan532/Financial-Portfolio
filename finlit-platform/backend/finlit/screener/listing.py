@@ -4,13 +4,15 @@ Why it exists: the screener used to be built only from stored full reports (a fe
 when someone opens them). This keeps a light row for every listed company, so the screener lists all of them. It costs two provider calls (the
 symbol list and the market-wide quote list) and one short database write, once a night; it never touches a company's report.
 
-Only figures the provider sent are stored. A figure it did not send stays empty (the screener shows a dash); nothing is worked out from thin air.
+Only figures the provider sent are stored. A figure it did not send stays empty (the screener shows a dash); nothing is worked out from thin air. One
+exception since task #935: a market value it did not send this time is the last share count it did send, with that count's day, at today's price.
 """
 
 from __future__ import annotations
 
+import json
 import logging
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
 from ..normalize import market
@@ -91,7 +93,10 @@ async def last_refresh(store) -> Optional[datetime]:
 # Task #935 (26 Dec 2026): each run started from the provider's market-wide quote list alone. When that list is an old one (FinLit's stored copy, once the
 # provider ends), Dhan's price was judged against the OLD price: a share more than 25% away from it was refused, and its row went back to the old
 # price and market value while its own page showed today's. The run now starts from the newest price FinLit holds, the row it wrote last included.
-HELD_SQL = "SELECT symbol, price::float8 AS price, change_pct::float8 AS change_pct, volume, traded_at FROM listing_quotes WHERE price > 0 AND traded_at IS NOT NULL"
+HELD_SQL = ("SELECT symbol, price::float8 AS price, change_pct::float8 AS change_pct, volume, traded_at, market_cap::float8 AS market_cap, shares_day, cap_hold "
+            "FROM listing_quotes WHERE price > 0 AND traded_at IS NOT NULL")
+# the company's own notices around the first price of a value held back: the exchange filings FinLit keeps (a few companies at a time)
+NOTICES_SQL = "SELECT symbol, item_date, concat_ws(' ', title, summary) AS text FROM feed_items WHERE symbol = ANY($1::text[]) AND item_date BETWEEN $2 AND $3"
 
 
 def keep_newest(records: List[dict], held: Dict[str, dict]) -> int:
@@ -108,6 +113,51 @@ def keep_newest(records: List[dict], held: Dict[str, dict]) -> int:
         r.update(price=h["price"], change_pct=h.get("change_pct"), volume=h.get("volume"), traded_at=h["traded_at"])
         n += 1
     return n
+
+
+def _quote(r: Optional[dict]) -> dict:
+    """A row in the shape of a stored report's quote (normalize/market, capmove)."""
+    r = r or {}
+    hold, day = r.get("cap_hold"), r.get("shares_day")
+    return {"price": r.get("price"), "marketCapCr": r.get("market_cap") or None, "asOf": r["traded_at"].isoformat() if r.get("traded_at") else None,
+            **({"sharesDay": day.isoformat()} if day else {}), **({"capHold": json.loads(hold) if isinstance(hold, str) else hold} if hold else {})}
+
+
+def settle_counts(records: List[dict], lists: Dict[str, dict], held: Dict[str, dict], notices: Dict[str, List[dict]]) -> Dict[str, int]:
+    """Task #935, C2: each row's market value is its final price x the newest share count, the provider list's (`lists`, the row as it came) or the
+    row's own of the last run, by the same rules as a company's page: an older stored list never brings an older count back, a company the list has
+    no market value for (BSE only, after the provider ends) keeps its last count, and over a bonus or split the value is held back. Pure."""
+    from .. import capmove, settled_shares
+    out = {"heldCount": 0, "heldBack": 0}
+    for r in records:
+        sym, src, h = r["symbol"], _quote(lists.get(r["symbol"])), _quote(held.get(r["symbol"]))
+        r["shares_day"], r["cap_hold"] = None, None
+        if settled_shares.covers(sym):                # a count settled from a filing: its own rule, already on the list's price
+            r["market_cap"] = (settled_shares.value(sym, r["price"]) or (None,))[0]
+            continue
+        if not r["price"]:
+            continue
+        h = capmove.with_notice(h, notices.get(sym)) or h
+        got = market.newest_count({"price": r["price"], "marketCapCr": None, "asOf": r["traded_at"].isoformat() if r["traded_at"] else None}, src, h if h.get("price") else None)
+        r["market_cap"] = got.get("marketCapCr")
+        r["shares_day"] = date.fromisoformat(got["sharesDay"]) if got.get("sharesDay") else None
+        r["cap_hold"] = capmove.with_notice(got, notices.get(sym))["capHold"] if got.get("capHold") else None      # type: ignore[index]
+        out["heldBack"] += bool(r["cap_hold"])
+        out["heldCount"] += bool(r["market_cap"] and not src["marketCapCr"])
+    return out
+
+
+async def _notices(conn, held: Dict[str, dict]) -> Dict[str, List[dict]]:
+    """The kept filings of the companies whose value is held back, around that day; a company with none kept is left out (then nothing is known)."""
+    from .. import capmove
+    since = {s: _quote(h)["capHold"]["since"] for s, h in held.items() if h.get("cap_hold")}
+    if not since:
+        return {}
+    days = [date.fromisoformat(d) for d in since.values()]
+    out: Dict[str, List[dict]] = {}
+    for r in await conn.fetch(NOTICES_SQL, sorted(since), min(days) - timedelta(days=capmove.NOTICE_BEFORE), max(days) + timedelta(days=capmove.NOTICE_AFTER)):
+        out.setdefault(r["symbol"], []).append({"date": r["item_date"].isoformat(), "description": r["text"]})
+    return out
 
 
 def fits(q: dict, r: dict) -> bool:
@@ -180,18 +230,23 @@ async def refresh_listing(client, store, force: bool = False, dhan_client=None) 
         return {"refused": True, "quotes": len(records), "listed": len(universe)}
     async with store.pool.acquire() as conn:
         held = {h["symbol"]: dict(h) for h in await conn.fetch(HELD_SQL)}
+        notices = await _notices(conn, held)
+    lists = {r["symbol"]: {k: r[k] for k in ("price", "market_cap", "traded_at")} for r in records}
     kept = keep_newest(records, held)
     from_dhan = await dhan_overlay(records, store, dhan_client)
-    rows = [(r["symbol"], r["price"], r["change_pct"], r["market_cap"], r["high52"], r["low52"], r["volume"], r["traded_at"]) for r in records]
+    counts = settle_counts(records, lists, held, notices)
+    rows = [(r["symbol"], r["price"], r["change_pct"], r["market_cap"], r["high52"], r["low52"], r["volume"], r["traded_at"], r["shares_day"],
+             json.dumps(r["cap_hold"]) if r["cap_hold"] else None) for r in records]
     async with store.pool.acquire() as conn:
         async with conn.transaction():
             await conn.execute("CREATE TEMP TABLE _lq (LIKE listing_quotes INCLUDING DEFAULTS) ON COMMIT DROP")
-            await conn.copy_records_to_table("_lq", records=rows, columns=["symbol", "price", "change_pct", "market_cap", "high52", "low52", "volume", "traded_at"])
+            await conn.copy_records_to_table("_lq", records=rows, columns=["symbol", "price", "change_pct", "market_cap", "high52", "low52", "volume", "traded_at", "shares_day", "cap_hold"])
             await conn.execute(
-                "INSERT INTO listing_quotes (symbol, price, change_pct, market_cap, high52, low52, volume, traded_at, updated_at) "
-                "SELECT symbol, price, change_pct, market_cap, high52, low52, volume, traded_at, now() FROM _lq "
+                "INSERT INTO listing_quotes (symbol, price, change_pct, market_cap, high52, low52, volume, traded_at, shares_day, cap_hold, updated_at) "
+                "SELECT symbol, price, change_pct, market_cap, high52, low52, volume, traded_at, shares_day, cap_hold, now() FROM _lq "
                 "ON CONFLICT (symbol) DO UPDATE SET price = EXCLUDED.price, change_pct = EXCLUDED.change_pct, market_cap = EXCLUDED.market_cap, "
-                "high52 = EXCLUDED.high52, low52 = EXCLUDED.low52, volume = EXCLUDED.volume, traded_at = EXCLUDED.traded_at, updated_at = now()")
+                "high52 = EXCLUDED.high52, low52 = EXCLUDED.low52, volume = EXCLUDED.volume, traded_at = EXCLUDED.traded_at, "
+                "shares_day = EXCLUDED.shares_day, cap_hold = EXCLUDED.cap_hold, updated_at = now()")
             await conn.execute("DELETE FROM listing_quotes WHERE updated_at < now()")   # not in tonight's list: no price rather than an old one
             # task #789: who was in tonight's list and who was not; a company missing for weeks no longer trades (screener/trading.py)
             stopped = await trading.record(conn)
@@ -200,4 +255,4 @@ async def refresh_listing(client, store, force: bool = False, dhan_client=None) 
                                "WHERE l.symbol = h.symbol AND h.ath IS NOT NULL AND l.price > h.ath")
     with_price = sum(1 for r in records if r["price"] is not None)
     log.info("listing refreshed: %d listed, %d quoted, %d with a price", len(universe), len(records), with_price)
-    return {"listed": len(universe), "quoted": len(records), "withPrice": with_price, "fromDhan": from_dhan, "keptNewer": kept, "stoppedTrading": stopped}
+    return {"listed": len(universe), "quoted": len(records), "withPrice": with_price, "fromDhan": from_dhan, "keptNewer": kept, **counts, "stoppedTrading": stopped}

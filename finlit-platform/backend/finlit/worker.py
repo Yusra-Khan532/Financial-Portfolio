@@ -598,6 +598,9 @@ def one_market_cap(summary: Dict[str, Any]) -> None:
     if isinstance(summary.get("profile"), dict):
         summary["profile"].pop("marketCapNote", None)        # a row that ended: its words go with it
         summary["profile"]["marketCapCr"], summary["profile"]["marketCapSource"] = cap, "quote"
+        old_count = capmove.count_note(summary["quote"])
+        if old_count:
+            summary["profile"]["marketCapNote"] = old_count
     for m in summary.get("keyMetrics") or []:
         if isinstance(m, dict) and m.get("key") == "market_cap" and m.get("period") == "Today":
             m["value"] = cap
