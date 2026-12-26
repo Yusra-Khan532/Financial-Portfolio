@@ -3525,7 +3525,7 @@
    "instrument": "SEBI circular SEBI/HO/IMD/IMD-RAC-1/P/CIR/2024/179 of 20 December 2024, paras 5 to 7; now Master Circular 2026 para 1.1.2(a)",
    "effective": "2024-12-20",
    "source": "c2024d",
-   "effective_basis": "start",
+   "effective_basis": "issue",
    "applies_to": "\"SID on which observations are issued by SEBI\"",
    "start_read": "para 7: \"shall come into force with immediate effect\"",
    "other_dates": "31 March 1998 is the date of the older circular"
@@ -3706,7 +3706,7 @@
    "instrument": "SEBI circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026 of 26 February 2026, paras 2.6.7 and 3; now Master Circular 2026 para 3.8.9, which prints the last day",
    "effective": "2026-02-26",
    "source": "c2026f",
-   "effective_basis": "start",
+   "effective_basis": "issue",
    "applies_to": "existing schemes whose \"nomenclature, investment objective, investment strategy, benchmark and other parameters\" are modified to match the categories",
    "start_read": "PDF p. 12, para 3: \"This circular shall come into force with effect from the date of this circular\"",
    "other_dates": "26 August 2026 is the last day for existing schemes"
@@ -3794,7 +3794,7 @@
    "instrument": "SEBI circular SEBI/IMD/CIR No. 10/22701/03 of 12 December 2003; now Master Circular 2026 para 7.19.1",
    "effective": "2003-12-12",
    "source": "c2003d",
-   "effective_basis": "start",
+   "effective_basis": "issue",
    "applies_to": "\"Applicability for an open-ended scheme\"; close-ended and interval schemes have a paragraph of their own",
    "start_read": "\"For New Schemes/Plans launched on and after the date of this Circular\"; for existing open-ended schemes \"not later than December 31, 2004\"",
    "other_dates": "31 December 2004 is the last day for existing open-ended schemes"

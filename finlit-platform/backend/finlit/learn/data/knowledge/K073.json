@@ -6047,7 +6047,7 @@
    "instrument": "SEBI circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026, paras 2.6.7 and 3; now Master Circular 2026 para 3.8.9",
    "effective": "2026-02-26",
    "source": "c2026f",
-   "effective_basis": "start",
+   "effective_basis": "issue",
    "applies_to": "existing schemes whose name, objective, strategy, benchmark and other parameters are modified to match the categories",
    "start_read": "PDF p. 12, para 3: \"with effect from the date of this circular\"",
    "other_dates": "26 August 2026 was the last day for existing schemes; 26 February 2026 is the date of the circular"
