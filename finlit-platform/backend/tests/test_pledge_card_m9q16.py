@@ -208,3 +208,12 @@ def test_a_promoters_margin_pledge_is_still_this_card():
                                "Explain the lowest promoter pledges"])
 def test_a_calculation_or_a_reversed_ranking_is_not_this_card(q):
     assert not P.asks_pledges(q)
+
+
+def test_the_unknown_values_are_named_from_the_query_itself_never_from_an_exception():
+    # CodeQL (py/stack-trace-exposure): the 400 reply is built from the unknown values the visitor sent, not from an exception's text
+    assert IA._unknown("pledge,drop table, Sale ,nonsense", forms.HOWS) == ["drop table", "nonsense"]
+    assert IA._unknown(None, forms.HOWS) == [] and IA._unknown("off market,ESOP", forms.MODES) == []
+    import inspect
+    src = inspect.getsource(IA.latest)
+    assert not re.search(r"^ +except\b", src, re.M) and "str(e)" not in src and "{e}" not in src     # no except clause feeds the reply

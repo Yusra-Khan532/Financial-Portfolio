@@ -63,16 +63,21 @@ async def company(request: Request, symbol: str = Path(..., pattern=r"^[A-Za-z0-
     return JSONResponse(await for_symbol(request.app.state.store.pool, symbol.upper(), limit), headers=HEADERS)
 
 
+def _unknown(text: Optional[str], allowed: Sequence[str]) -> List[str]:
+    """The values in a comma list that are not known, as the visitor wrote them. Pure: tested."""
+    known = {a.lower() for a in allowed}
+    return [w.strip() for w in (text or "").split(",") if w.strip() and w.strip().lower() not in known]
+
+
 def _list(text: Optional[str], allowed: Sequence[str]) -> Optional[List[str]]:
     """A comma list of known values, or None for no filter; an unknown value is refused (HTTP 400), never ignored. Pure: tested."""
     if text is None or not text.strip():
         return None
-    known = {a.lower(): a for a in allowed}
-    got = [w.strip() for w in text.split(",") if w.strip()]
-    bad = [w for w in got if w.lower() not in known]
+    bad = _unknown(text, allowed)
     if bad:
         raise ValueError(", ".join(bad))
-    return list(dict.fromkeys(known[w.lower()] for w in got))
+    known = {a.lower(): a for a in allowed}
+    return list(dict.fromkeys(known[w.strip().lower()] for w in text.split(",") if w.strip()))
 
 
 # The filter (B3, 26 Dec 2026, for FinLit AI's pledge card, M9 Q16): applied in SQL before the LIMIT, so "the latest six promoter pledges" are
@@ -91,10 +96,10 @@ async def latest(request: Request, limit: int = Query(50, ge=1, le=200), promote
     transfer (modes left out, forms.MODES). The answer is the same for every visitor; the query string is part of the cache key."""
     from .forms import HOWS, MODES
     from .job import summary
-    try:
-        hows, modes = _list(how, HOWS), _list(not_mode, MODES)
-    except ValueError as e:
-        return JSONResponse({"error": f"unknown value: {e}"}, status_code=400)
+    bad = _unknown(how, HOWS) + _unknown(not_mode, MODES)
+    if bad:                                  # named from the query itself, never from an exception's text (CodeQL py/stack-trace-exposure)
+        return JSONResponse({"error": "unknown value: " + ", ".join(bad)}, status_code=400)
+    hows, modes = _list(how, HOWS), _list(not_mode, MODES)
     pool = request.app.state.store.pool
     async with pool.acquire() as conn:
         rs = await conn.fetch(LATEST_SQL, promoter, hows, modes, limit)
