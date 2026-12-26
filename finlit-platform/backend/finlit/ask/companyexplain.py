@@ -723,7 +723,7 @@ def honesty_line(question: str, name: str, sym: str, first_line: str, lead_kind:
 def _measure_text(k: Dict[str, Any]) -> str:
     from .cards import term_of
     name = str(k.get("name") or "")
-    t = term_of(re.sub(r" ?\([^)]*\)", "", name)) or term_of(name)
+    t = term_of(re.sub(r" ?\([^()]*\)", "", name)) or term_of(name)
     return f"{name} {k.get('definition') or ''} {(t or {}).get('meaning') or ''}"
 
 
@@ -897,7 +897,7 @@ def claim_of(question: str) -> Optional[Dict[str, Any]]:
     # (a pattern restarting at every "did" would be quadratic)
     before = re.split(r"[.?]", q[:m.start()])[-1] if m else ""
     # a question form ("did sales fall", "has profit risen") is asked, not claimed; "profit has been falling" is claimed
-    if m and not re.search(r"\b(?:did|does|will)\b", before, re.I) and not re.match(r"\s*(?:has|have|is|are)\b", before, re.I):
+    if m and not re.search(r"\b(?:did|does|will)\b", before, re.I) and not re.match(r"(?:has|have|is|are)\b", before.lstrip(), re.I):
         w = m.group(1).lower()
         return {"kind": "direction", "down": w in _DOWNW, "prog": w.endswith("ing") or bool(re.search(r"\bbeen\s*$", before, re.I)),
                 "judged": w in ("improved", "improving", "worsened", "deteriorated"), "said": w}
@@ -1057,8 +1057,8 @@ def claim_figure(phrase: str, block: Dict[str, Any]) -> Optional[Tuple[str, Any]
         if not k.get("id") or not applies(k, block):
             continue
         nm = str(k.get("name") or "").lower()
-        bare = re.sub(r" ?\([^)]*\)", "", nm).strip()
-        abbr = (re.search(r"\(([^)]*)\)", nm) or [None, None])[1]
+        bare = re.sub(r" ?\([^()]*\)", "", nm).strip()
+        abbr = (re.search(r"\(([^()]*)\)", nm) or [None, None])[1]
         words = re.findall(r"[a-z0-9]+", bare)
         initials = "".join(w[0] for w in words) if len(words) >= 2 else ""      # "net interest margin" is "nim"
         if p and p in {nm, bare, (abbr or "").strip(), bare + "s"} | ({initials, initials + "s"} if initials else set()):
@@ -1331,7 +1331,7 @@ def _nearest(phrase: str, name: str, fin: Dict[str, Any], block: Dict[str, Any],
                 return f"{name}'s {lab.lower()} is {val}{per} [FinLit's {sym} company page]"
         row = (block or {}).get("company") or {}
         for k in (block or {}).get("kpis") or []:        # a registry measure whose own name holds the subject's words
-            nm = " ".join(re.findall(r"[a-z0-9]+", re.sub(r"\([^)]*\)", "", str(k.get("name") or "").lower())))
+            nm = " ".join(re.findall(r"[a-z0-9]+", re.sub(r"\([^()]*\)", "", str(k.get("name") or "").lower())))
             if p and re.fullmatch(r"[a-z0-9 ]+", p) and f" {p} " in f" {nm} ":     # the subject's words, in order, inside the measure's name
                 cells = KC._filed(row, k["id"])
                 if cells:
@@ -2562,9 +2562,9 @@ def _definition_shares(name: str, question: str) -> bool:
     """Whether the registry definition of the measure called `name` shares a content word with the question ("cheap deposits" and the CASA
     ratio's "...savings account deposits as a share of total deposits"). Pure apart from the registry module."""
     from ..kpireg import registry as R
-    want = re.sub(r"\s*\([^)]*\)", "", name or "").strip().lower()
+    want = " ".join(re.sub(r"\([^()]*\)", " ", name or "").split()).lower()      # CodeQL care: no \s* before the bracket
     defs = [k.definition for v in vars(R).values() if type(v).__name__ == "Industry" for k in v.kpis
-            if re.sub(r"\s*\([^)]*\)", "", k.name).strip().lower() == want]
+            if " ".join(re.sub(r"\([^()]*\)", " ", k.name).split()).lower() == want]
     def content(text: str) -> set:
         return {w for w in tokens(text) if w not in _GENERIC and w not in _STOP and len(w) > 3}
     ask = content(question)
@@ -2587,8 +2587,8 @@ def _unfiled_never_opens(question: str, card: Dict[str, Any], measure_led: bool 
     asked = set(tokens(question))
 
     def wanted(name: str) -> bool:
-        bare = re.sub(r"\s*\([^)]*\)", "", name)
-        inner = (re.search(r"\(([^)]*)\)", name) or [None, ""])[1]
+        bare = " ".join(re.sub(r"\([^()]*\)", " ", name).split())      # CodeQL care: no \s* before it, no "(" inside it
+        inner = (re.search(r"\(([^()]*)\)", name) or [None, ""])[1]
         return any(ws and all(any(_same(w, a) for a in asked) for w in ws) for ws in (tokens(bare), tokens(inner)))
     # CodeQL care: cut into sentences at "] " (each registry sentence ends with its source in brackets), no pattern over the line
     parts = re.split(r"(?<=\]) ", rows[i])
