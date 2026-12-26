@@ -8086,7 +8086,8 @@
    "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2016/57 of 31 May 2016, para 4(i); now MF Master Circular 2026 para 5.3",
    "effective": "2016-05-31",
    "source": "s42",
-   "applies_to": "Mutual fund schemes launched on or after the date of the circular, 31 May 2016, and investors redeeming from them; schemes already existing then are left out"
+   "applies_to": "Mutual fund schemes launched on or after the date of the circular, 31 May 2016, and investors redeeming from them; schemes already existing then are left out",
+   "effective_basis": "issue"
   },
   {
    "id": "r14",
