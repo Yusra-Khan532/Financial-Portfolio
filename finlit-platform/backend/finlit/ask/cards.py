@@ -1840,6 +1840,13 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
             card = None
     if card is None:                          # B3 (23 Dec 2026, CMD-10): gold or silver against the Nifty, over the span FinLit holds both
         card = await versus_card(gw, question)
+    if card is None:                          # B3 (24 Dec 2026, M9 Q17): standalone against consolidated, side by side (ask/basiscard.py); before the
+        try:                                  # explainer, which would take "Explain the difference ..." for one basis's figures
+            from .basiscard import basis_card
+            card = passes_guard(await basis_card(gw, question, page_symbol))
+        except Exception as e:
+            log.warning("ask cards: the standalone and consolidated card was not read (%s)", type(e).__name__)
+            card = None
     if card is None:                          # B7 (25 Dec 2026, A2): a broad company ask, explained from FinLit's figures (ask/companyexplain.py; switch on)
         try:                                  # B3's review: a fault inside the explainer never sinks the chain (A1, each card in its own try)
             from .companyexplain import company_card
