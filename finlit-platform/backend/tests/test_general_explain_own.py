@@ -451,7 +451,7 @@ def test_an_explainer_page_keeps_a_dated_part_that_carries_a_rate_and_drops_one_
     assert G._usable([_kp(TAX, doc_id="B90")]) == [_kp(TAX, doc_id="B90")]                       # a concept doc: kept too
     assert G._usable([_kp(TAX, as_of=None)]) == []                                                # undated: its figure cannot be shown
     assert G._usable([_kp("12.5% is the rate on long-term gains from listed shares.")]) == []      # opens with the figure
-    assert G._usable([_kp("In 2024 the rate on long-term gains rose.")]) == []
+    assert G._usable([_kp("In 2024 the rate on long-term gains rose.")]) != []                  # a dated lead-in, not a figure as its first word
     assert G._usable([_kp(TAX, doc_id="A12")]) == []                                              # any other page: as before
     assert G._usable([_kp(TAX, doc_id="B24")]) == []                                              # an economy data page (B01-B41) too
 
@@ -481,3 +481,26 @@ async def test_answer_never_replaces_with_a_reply_whose_shown_text_is_off_the_qu
     assert await G.answer(_GW([PIECE]), q, (), time.monotonic() + 5) is not None
     monkeypatch.setattr(G, "shaped", lambda *a, **k: {"text": "- Taiwan's export orders rose in November. (FinLit Learn: Taiwan › Orders)"})
     assert await G.answer(_GW([PIECE]), q, (), time.monotonic() + 5) is None
+
+
+# KC-PLAN's first sentences from the written Knowledge Centre documents (workspace task #796, 27 Dec 2026): figures later in the sentence
+KC_FIRST = [
+    "SEBI's 2026 Regulations define a unit as one undivided share in a scheme's assets, require a mutual fund to be",
+    "The Russell 2000, a US small cap index, takes companies ranked 1,001 to 3,000 by market value, while India's c",
+    "In November 2026 the ten largest schemes averaged 32.0 days and the five largest 42.0.",
+    "A size rule controls how a fund is labelled, not how far it can fall: from their 2024 highs the median drop was 18.5% in flexi cap funds",
+    "SEBI's February 2024 email named moderating inflows as one way to protect investors already in a scheme.",
+]
+
+
+@pytest.mark.parametrize("sentence", KC_FIRST)
+def test_a_knowledge_centre_sentence_whose_figure_comes_later_is_kept_dated(sentence):
+    assert not G._opens_with_figure(sentence)
+    assert G._usable([_kp(sentence)]) == [_kp(sentence)]
+    assert G._usable([_kp(sentence, doc_id="A12")]) == [] or not G._FIGURE.search(G._first_sentence(sentence))
+
+
+@pytest.mark.parametrize("sentence", ["12.5% is the rate on gains from listed shares held over a year.", "₹1.25 lakh of gains a year is exempt.",
+                                      "2024 changed the rates on capital gains."])
+def test_a_sentence_whose_first_word_is_a_figure_opens_with_it(sentence):
+    assert G._opens_with_figure(sentence) and G._usable([_kp(sentence)]) == []

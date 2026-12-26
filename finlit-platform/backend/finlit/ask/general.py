@@ -530,7 +530,10 @@ def _explainer_page(p: Dict[str, Any]) -> bool:
 
 
 def _opens_with_figure(sentence: str) -> bool:
-    return bool(_FIGURE.search(" ".join(sentence.split()[:3])))
+    """The sentence's first word is a figure ("12.5% is ...", "₹1.25 lakh ...", "2024 saw ..."): not "SEBI's 2026 Regulations define ..." nor
+    "The Russell 2000 takes ...", whose figures come later (KC-PLAN's 688 first sentences, 27 Dec 2026)."""
+    first = (sentence.split() or [""])[0]
+    return bool(re.match(r"[₹$€£¥]|\d|US\$|(?:rs\.?|inr)\d", first, re.I))
 
 
 def _usable(pieces: Any) -> List[Dict[str, Any]]:
