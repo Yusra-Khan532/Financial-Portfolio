@@ -121,6 +121,32 @@ def not_older(new_as_of: Any, held_as_of: Any) -> bool:
     return True if held is None else new >= held
 
 
+def shares_day(q: Optional[dict]) -> Optional[str]:
+    """The day the share count behind a PROVIDER's quote belongs to: the quote's own day (India), when it has a price and a market value. Pure."""
+    at = _moment((q or {}).get("asOf"))
+    return at.astimezone(_IST).date().isoformat() if at and q.get("price") and q.get("marketCapCr") else None    # type: ignore[union-attr]
+
+
+def newest_count(out: dict, live: Optional[dict], held: Optional[dict]) -> dict:
+    """Task #935, step C1 (26 Dec 2026): the price and the share count each keep their own day, and the newest count wins whatever the newer price is.
+    Before, the newer price came with its own older market value: a provider's file with new shares (a QIP, a bonus) dated the day before, or the same
+    day at 15:30 against a price held from 15:59, was dropped, and the page kept the old count for good.
+
+    `live` is the provider's quote (its count is of its own day), `held` the stored report's (`sharesDay`, kept through every price move; one stored
+    before this field has no day and gives way to a dated one). On the same day the provider's count is taken. Neither has one: nothing changes. Pure."""
+    counts = []
+    for q, day in ((live, shares_day(live)), (held, (held or {}).get("sharesDay"))):
+        if q and q.get("price") and q.get("marketCapCr"):
+            counts.append((str(day or ""), q))
+    if not counts or not out.get("price"):
+        return out
+    day, src = max(counts, key=lambda c: c[0])                   # the provider's is first in the list, so it wins a tie
+    res = {k: v for k, v in out.items() if k != "sharesDay"}
+    if out.get("marketCapCr") is None or out["price"] != src["price"] or out["marketCapCr"] != src["marketCapCr"]:
+        res["marketCapCr"] = round(src["marketCapCr"] * out["price"] / src["price"], 2)
+    return {**res, **({"sharesDay": day} if day else {})}
+
+
 def newest_quote(live: dict, held: Optional[dict], history: dict) -> Tuple[dict, Optional[str]]:
     """Task #923, B2 (22 Dec 2026): the quote a report build uses, and why it is not the bundle's own (None when it is).
 
@@ -129,6 +155,7 @@ def newest_quote(live: dict, held: Optional[dict], history: dict) -> Tuple[dict,
        must never put it back over a newer one.
     2. A quote whose day is before the last official daily candle gives way to that candle's close (its previous close the candle before; the
        market cap moves with the price), dated with the candle's day.
+    3. The market value is that price x the newest share count of the two quotes (newest_count, task #935).
     Pure."""
     out, why = dict(live or {}), None
     if held and held.get("price") and (not out.get("price") or not not_older(out.get("asOf"), held.get("asOf"))):
@@ -144,7 +171,7 @@ def newest_quote(live: dict, held: Optional[dict], history: dict) -> Tuple[dict,
                    "change": round(close - prev, 2) if prev else None, "changePct": round((close / prev - 1) * 100, 2) if prev else None,
                    "marketCapCr": round(cap * close / out["price"], 2) if cap and out.get("price") else None, "asOf": last.isoformat()}
             why = "candle"
-    return out, why
+    return newest_count(out, live, held), why
 
 
 # ---------------------------------------------------------------- price history
