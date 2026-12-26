@@ -11,7 +11,7 @@
    "key": "summary",
    "title": "Executive summary",
    "access": "free",
-   "lead": "In tax year 2026-27, equity-oriented fund gains are taxed at 20% within 12 months and 12.5% after, above ₹1,25,000 a year; gains on debt funds bought since 1 April 2023 are taxed at slab rates.",
+   "lead": "Selling fund units is taxed on the gain, at rates set by the fund's holdings and when units were bought and sold; payouts are taxed as income. In tax year 2026-27, equity-oriented fund gains bear 20% within 12 months, then 12.5% above ₹1,25,000 a year.",
    "body_html": "<p>Three questions settle the tax on almost any mutual fund gain in India. What does the fund own? When were the units bought? How long were they held? The answers put the gain in one of three tax classes, and the class fixes the rate. The law is the Income-tax Act, 2025, which has applied since 1 April 2026.</p><p><b>Equity-oriented funds.</b> These keep at least 65% of their money in shares of Indian companies listed in India. A gain on units held for up to 12 months is taxed at 20%. A gain on units held longer is taxed at 12.5%, and only on the part above ₹1,25,000 in the tax year.</p><p><b>Specified Mutual Funds.</b> This is the law's name for funds with more than 65% in debt and money market instruments, which covers most debt funds. If the units were bought on or after 1 April 2023, the gain is always short-term, however long they were held, and it is taxed at the investor's own slab rate. Older units of the same funds are treated differently: after 24 months the rate is 12.5%.</p><p><b>Everything else.</b> Gold funds, overseas equity funds and evenly balanced hybrids pass neither test. Their gains become long-term after 12 months if the units are listed on an exchange and after 24 months if they are not. The long-term rate is 12.5%, with no ₹1,25,000 amount. Shorter gains are taxed at slab rates.</p><p>These rates are before surcharge and a 4% cess. Inflation adjustment of cost, called indexation, is no longer available for any fund unit. A switch between schemes counts as a redemption. A merger carried out by the fund house does not, when the law's condition is met.</p><p>Two examples show the arithmetic. On one index fund's published prices, 1,000 units bought on 1 April 2026 and redeemed on 23 December 2026 gave a short-term gain of ₹28,401.90 and tax of ₹5,907.60 with cess. The same number of units bought in April 2015 had a long-term gain of ₹1,45,122.80, after a rule that protects gains made up to 31 January 2018 took out ₹23,592.10.</p><p><b>This is an explanation, not tax advice.</b> It describes the law as FinLit read it on 24 December 2026. Tax law changes, often in February and sometimes in the middle of a year, and one person's facts can change the answer. Verify the current law on the Income Tax Department's site, or with a qualified tax professional, before acting on anything here.</p>"
   },
   {
@@ -4361,8 +4361,8 @@
   "date": "2026-12-26",
   "sources_reread": 45,
   "calcs_recomputed": 121,
-  "findings": 38,
-  "fixed": 38,
+  "findings": 41,
+  "fixed": 41,
   "notes": 9,
   "notes_open": [
    "The headline rates are repeated from the linked page on income tax and capital gains, because a reader needs them here; the two pages agree.",
