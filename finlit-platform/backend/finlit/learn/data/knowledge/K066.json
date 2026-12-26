@@ -11,7 +11,7 @@
    "key": "summary",
    "title": "Executive summary",
    "access": "free",
-   "lead": "Two Nifty 50 index funds with NAVs of ₹249.8541 and ₹15.1705 on 23 December 2026 had returned 56.29% and 56.32% over five years: the size of a NAV says nothing about how cheap a fund is.",
+   "lead": "NAV is the value of one fund unit, AUM that of all units together, and the expense ratio the yearly share taken for costs, lowering returns. SEBI caps it, before trading costs and levies, at 2.10% on an open-ended active equity fund's first ₹500 crore.",
    "body_html": "<p>Three numbers describe a mutual fund scheme before anyone looks at its returns. The <b>NAV</b> (net asset value) is the value of one unit. The <b>AUM</b> (assets under management) is the value of all the units together. The <b>expense ratio</b> is the share of those assets taken each year to run the scheme. They are linked: the AUM decides the cap on the expense ratio, and the expense ratio is taken out of the NAV a little every day.</p><p><b>NAV is a division, not a price set by demand.</b> The scheme's investments are valued, what it owes is subtracted, and the rest is divided by the units outstanding. SEBI requires this every day. A NAV of ₹15 is not cheaper than one of ₹250, because each rupee invested owns the same slice of a portfolio either way. It gets more units at the lower figure, and that is the whole difference.</p><p><b>The NAV an investor gets depends on when the application and the money arrive.</b> For schemes other than liquid and overnight funds, a purchase gets the closing NAV of the business day by whose 3 pm cut-off both the application and the money are in, whatever the amount. If either comes later, the NAV is a later one.</p><p><b>AUM moves for two reasons.</b> Prices change, and investors put in or take out money. In November 2026 the industry's assets rose 6.6% while ₹4,179 crore, net, went out. A growing AUM is not a return.</p><p><b>The cost is capped in two layers since 1 April 2026.</b> The base expense ratio (BER) covers the management fee, running costs and distribution, and has a limit that falls as an active scheme grows: 2.10% on the first ₹500 crore of an equity scheme down to 0.95% above ₹50,000 crore. Brokerage, transaction cost and statutory levies come on top, and the sum of all four is the total expense ratio (TER). Ratios printed before and after that date do not measure the same thing.</p><p><b>A small yearly ratio becomes a large sum.</b> On FinLit's assumption of 10% a year before costs, ₹10,00,000 grows to ₹67,27,500 in 20 years with no cost and to ₹56,04,411 with a cost of 1% a year. The gap of ₹11,23,089 is 16.7% of the no-cost value, far more than 1%.</p>"
   },
   {
@@ -5266,8 +5266,8 @@
   "date": "2026-12-26",
   "sources_reread": 62,
   "calcs_recomputed": 129,
-  "findings": 53,
-  "fixed": 53,
+  "findings": 56,
+  "fixed": 56,
   "notes": 9,
   "notes_open": [
    "The outcome of any appeal against SEBI's order of 7 June 2021 on Franklin Templeton could not be confirmed: sat.gov.in answered 503 at 22:18 UTC on 24 December 2026."
