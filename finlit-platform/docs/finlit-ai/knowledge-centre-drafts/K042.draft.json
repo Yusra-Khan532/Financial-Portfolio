@@ -54,7 +54,7 @@
    "title": "Global context",
    "access": "paid",
    "lead": "The Russell Midcap Index takes companies ranked 201 to 1,000 in the US market, 800 of them, while India's mid cap class has 150 companies.",
-   "body_html": "<h3>What \"mid cap\" means elsewhere</h3><p>Mid cap is defined differently from market to market. In the United States the Russell Midcap Index holds the companies ranked 201 to 1,000 by total market capitalisation. The Russell 1000 is everything from rank 1 to 1,000, so the mid cap index sits inside the large one, and the Russell 2000 takes ranks 1,001 to 3,000. India's classes do not overlap: each company is in one class only. A comparison of \"mid cap\" returns or valuations between the two countries is therefore a comparison of different things. The American class starts further down its list and is more than five times as long. FinLit has not verified how other index providers draw the line, because their pages refused access.</p><h3>How others handle funds with hard-to-sell shares</h3><p><b>United States.</b> The securities regulator's rule 22e-4 works through a ceiling. An open-end fund may not buy an illiquid investment if more than 15% of its net assets would then be in illiquid investments. An investment is illiquid if it cannot be sold in current market conditions in seven calendar days or less without the sale significantly changing its market value. If a fund goes over the ceiling, its board must be told within one business day. The seven-day test is applied to each investment. India's published measure asks a different question: how long a large slice of the whole portfolio would take to sell.</p><p><b>United Kingdom.</b> The Financial Conduct Authority made new liquidity rules on 30 July 2026, which take effect on 1 February 2027. They expect liquidity stress tests at least quarterly, where Indian mid cap schemes publish theirs monthly. The guidance also says a manager should not assume that a portfolio can be sold at the full average daily traded volume of an asset unless evidence supports it. India's test handles the same question by fixing the assumption for everyone: a tenth of volume, but of a volume three times normal. On those two numbers a fund is assumed to trade 30% of a normal day's volume.</p><p><b>European Union.</b> The law requires managers of UCITS funds and of open-ended alternative funds to choose at least two liquidity management tools. The European regulator's guidelines describe the menu, which includes redemption gates, notice periods, redemption fees and swing pricing, an adjustment of the fund's price for the cost of dealing. FinLit has not verified the calendar date from which those guidelines apply, so none is given.</p><p>Set beside these, the Indian approach leans on disclosure. A saver can read a days-to-sell figure for each scheme on one public page and can compare it from month to month. India's rules also allow a restriction on redemptions, but only in exceptional circumstances: a market-wide shortage of liquidity, a market failure or exchange closure, or an unpredictable operational breakdown. The first ₹2 lakh is always paid.</p>"
+   "body_html": "<h3>What \"mid cap\" means elsewhere</h3><p>Mid cap is defined differently from market to market. In the United States the Russell Midcap Index holds the companies ranked 201 to 1,000 by total market capitalisation. The Russell 1000 is everything from rank 1 to 1,000, so the mid cap index sits inside the large one, and the Russell 2000 takes ranks 1,001 to 3,000. India's classes do not overlap: each company is in one class only. A comparison of \"mid cap\" returns or valuations between the two countries is therefore a comparison of different things. The American class starts further down its list and is 5.3 times as long, 800 companies against 150. FinLit has not verified how other index providers draw the line, because their pages refused access.</p><h3>How others handle funds with hard-to-sell shares</h3><p><b>United States.</b> The securities regulator's rule 22e-4 works through a ceiling. An open-end fund may not buy an illiquid investment if more than 15% of its net assets would then be in illiquid investments. An investment is illiquid if it cannot be sold in current market conditions in seven calendar days or less without the sale significantly changing its market value. If a fund goes over the ceiling, its board must be told within one business day. The seven-day test is applied to each investment. India's published measure asks a different question: how long a large slice of the whole portfolio would take to sell.</p><p><b>United Kingdom.</b> The Financial Conduct Authority made new liquidity rules on 30 July 2026, which take effect on 1 February 2027. They expect liquidity stress tests at least quarterly, where Indian mid cap schemes publish theirs monthly. The guidance also says a manager should not assume that a portfolio can be sold at the full average daily traded volume of an asset unless evidence supports it. India's test handles the same question by fixing the assumption for everyone: a tenth of volume, but of a volume three times normal. On those two numbers a fund is assumed to trade 30% of a normal day's volume.</p><p><b>European Union.</b> The law requires managers of UCITS funds and of open-ended alternative funds to choose at least two liquidity management tools. The European regulator's guidelines describe the menu, which includes redemption gates, notice periods, redemption fees and swing pricing, an adjustment of the fund's price for the cost of dealing. FinLit has not verified the calendar date from which those guidelines apply, so none is given.</p><p>Set beside these, the Indian approach leans on disclosure. A saver can read a days-to-sell figure for each scheme on one public page and can compare it from month to month. India's rules also allow a restriction on redemptions, but only in exceptional circumstances: a market-wide shortage of liquidity, a market failure or exchange closure, or an unpredictable operational breakdown. The first ₹2 lakh is always paid.</p>"
   },
   {
    "key": "cases",
@@ -96,7 +96,7 @@
    "title": "Sources and methodology",
    "access": "free",
    "lead": "Built from 85 primary sources read between 24 and 26 December 2026: SEBI, AMFI and RBI documents, fund house notices and the texts of US, UK and EU regulators and one index provider.",
-   "body_html": "<p>Method. Every fact comes from a listed primary source, read between 24 and 26 December 2026 and dated as the page prints it. Where a statistics page prints no release date, its data date is used and the entry says so. The falls in NAV are FinLit's calculations from AMFI's NAV history: daily NAVs of the regular plan's growth option, the lowest NAV after a high divided by that high, less one. The table of falls was produced by one rule applied to all six NAV series, as stated above it. The history was read from April 2006 to 24 December 2026. Averages of stress days are simple averages of the schemes in AMFI's tables, with repeated rows counted once. The worked examples marked illustrative use made-up shares, holdings and prices, chosen by FinLit and labelled as assumptions. Every calculated figure was run in FinLit's calculation functions.</p><p>Not covered, and why. Index-level falls and the index provider's methodology: its site refused the request. The cause of the 2018-19 mid cap fall: SEBI's Annual Report 2018-19 and its Bulletin of August 2019 give none for mid cap shares. The reasons for the 2026 limits on lump sums: not printed in the WhiteOak Capital and ICICI Prudential documents named below. The list of limits covers only the fund houses whose documents were read. Tax and expense ratios: they have their own documents, <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a> and <a href=\"/learn/knowledge/mutual-funds/nav-aum-and-expense-ratio\">NAV, AUM and Expense Ratio</a>. The US investor glossary and another US index provider's mid cap range: both sites refused access.</p>"
+   "body_html": "<p>Method. Every fact comes from a listed primary source, read between 24 and 26 December 2026 and dated as the page prints it. Where a statistics page prints no release date, its data date is used and the entry says so. The falls in NAV are FinLit's calculations from AMFI's NAV history: daily NAVs of the regular plan's growth option, the lowest NAV after a high divided by that high, less one. The table of falls was produced by one rule applied to all six NAV series, as stated above it. The history was read from April 2006 to 24 December 2026. Averages of stress days are simple averages of the schemes in AMFI's tables, with repeated rows counted once. The worked examples marked illustrative use made-up shares, holdings and prices, chosen by FinLit and labelled as assumptions. Every calculated figure was run in FinLit's calculation functions, except the combined value of the small caps, which FinLit added up from the 5,177 small cap rows of AMFI's list.</p><p>Not covered, and why. Index-level falls and the index provider's methodology: its site refused the request. The cause of the 2018-19 mid cap fall: SEBI's Annual Report 2018-19 and its Bulletin of August 2019 give none for mid cap shares. The reasons for the 2026 limits on lump sums: not printed in the WhiteOak Capital and ICICI Prudential documents named below. The list of limits covers only the fund houses whose documents were read. Tax and expense ratios: they have their own documents, <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a> and <a href=\"/learn/knowledge/mutual-funds/nav-aum-and-expense-ratio\">NAV, AUM and Expense Ratio</a>. The US investor glossary and another US index provider's mid cap range: both sites refused access.</p>"
   }
  ],
  "sources": [
@@ -914,11 +914,11 @@
   },
   {
    "id": "f5",
-   "text": "Existing schemes had to comply with the 2026 categorisation rules by 26 August 2026, except that existing sectoral and thematic schemes have three years from the circular's date for the 50% portfolio overlap limit; the changes are not treated as a fundamental attribute change.",
+   "text": "Existing schemes had to comply with the 2026 categorisation rules by 26 August 2026, except that existing sectoral and thematic schemes have three years from the date of the circular that set it (26 February 2026) for the 50% portfolio overlap limit; the changes are not treated as a fundamental attribute change.",
    "value": null,
    "unit": "",
    "source": "s2",
-   "locator": "para 3.8.9, p 40; sectoral and thematic overlap, item (g) of the conditions",
+   "locator": "para 3.8.9, p 40; sectoral and thematic overlap, item (g) of the conditions; first set in s1, para 2.6.3.7",
    "as_of": "2026-03-20"
   },
   {
@@ -5374,6 +5374,19 @@
    "pct": false,
    "indian": false,
    "text": "800"
+  },
+  {
+   "id": "russellx",
+   "fn": "ratio",
+   "args": {
+    "part": 800,
+    "whole": 150
+   },
+   "result": 5.333333,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "5.3"
   }
  ],
  "rules": [
@@ -5734,5 +5747,15 @@
    "UK liquidity rules effective 2027-02-01",
    "lump sum limits in scheme documents"
   ]
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-26",
+  "sources_reread": 85,
+  "calcs_recomputed": 114,
+  "findings": 44,
+  "fixed": 44,
+  "notes": 23,
+  "notes_open": []
  }
 }

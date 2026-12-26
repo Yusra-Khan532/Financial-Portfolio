@@ -4440,5 +4440,24 @@
   "Section 123": "The provision allowing up to ₹1,50,000 a year for the payments in Schedule XV; it replaced section 80C.",
   "Tax year": "The year from 1 April to 31 March for which income is taxed under the 2025 Act."
  },
- "reviewed": {}
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-26",
+  "sources_reread": 61,
+  "calcs_recomputed": 99,
+  "findings": 25,
+  "fixed": 25,
+  "notes": 9,
+  "notes_open": [
+   "N1",
+   "N2",
+   "N3",
+   "N4",
+   "N5",
+   "F16",
+   "F17",
+   "F18",
+   "F24"
+  ]
+ }
 }
