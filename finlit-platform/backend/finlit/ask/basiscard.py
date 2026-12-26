@@ -17,7 +17,8 @@ from ..report_format import day_text
 from . import companies as C
 from . import phrase as F
 
-BASIS = re.compile(r"\bstandalone\b[\s\S]*\bconsolidated\b|\bconsolidated\b[\s\S]*\bstandalone\b", re.I)
+STANDALONE = re.compile(r"\bstandalone\b", re.I)          # both words named, in either order: two plain checks, no pattern spanning the question
+CONSOLIDATED = re.compile(r"\bconsolidated\b", re.I)
 OTHER = re.compile(r"\b(?:should|buy|sell|better|worth|forecast|predict\w*|will|target|invest\w*)\b", re.I)
 TERM = "consolidatedandstandaloneresults"
 OWN = ("revenue", "profit")
@@ -36,7 +37,7 @@ def asks_basis(question: str) -> bool:
         return False
     if any(w.lower() not in BASIS_NEXT for w in re.findall(r"\b(?:standalone|consolidated)\s+([a-z]+)", q, re.I)):
         return False                         # "standalone health insurers": a kind of company, not the basis of one company's results                         # the member's own, a fund, another country, or a measure the card does not show (ask/phrase.py)
-    return len(q) <= 220 and bool(BASIS.search(q)) and not OTHER.search(q)
+    return len(q) <= 220 and bool(STANDALONE.search(q)) and bool(CONSOLIDATED.search(q)) and not OTHER.search(q)
 
 
 def latest(fin: Any) -> Optional[Tuple[str, str, Dict[str, Optional[float]]]]:

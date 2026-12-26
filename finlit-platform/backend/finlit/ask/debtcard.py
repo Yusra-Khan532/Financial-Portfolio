@@ -43,8 +43,9 @@ MOST = re.compile(r"\b(?:most|biggest|largest|highest|top|maximum|which|whose|wh
 # a negation ("did not cut") is not this card; a period other than 1 to 5 full years ("this year", "in 10 years") is never answered with 3.
 NOT_DEBT = re.compile(r"\bbad debts?\b|\bdebt (?:news|funds?|mutual funds?|markets?|recovery|collection)\b|\b(?:stocks?|shares?|prices?)\s+"
                       r"(?:fell|rose|dropped|gained|jumped|slid|crashed)\b|\b(?:not|never|didn't|did not|haven't|have not|hasn't|has not|failed to)\b", re.I)
-PERIODISH = re.compile(r"\b(?:this|last|past|previous|in|over|within)\s+(?:the\s+)?(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|a|few)?\s*"
-                       r"(?:years?|months?|quarters?|decades?)\b|\bthis year\b|\bytd\b|\bsince\s+\w+|\bdecade\b", re.I)
+# the question's spaces are collapsed first (asks_debt_change), so plain single spaces and bounded words, no whitespace quantifiers
+PERIODISH = re.compile(r"\b(?:this|last|past|previous|in|over|within) (?:the )?(?:(?:\d{1,3}|one|two|three|four|five|six|seven|eight|nine|ten|a|few) )?"
+                       r"(?:years?|months?|quarters?|decades?)\b|\bthis year\b|\bytd\b|\bsince \w{1,20}\b|\bdecade\b", re.I)
 NOT_THIS = re.compile(r"\b(?:should|buy|sell|will|forecast\w*|next year|target|my portfolio|ratio|to equity|per share)\b", re.I)
 # A lender's loans are the other side of its balance sheet (the coordinator, 26 Dec 2026): "Which Nifty 500 banks' loans grew the most?" asks a
 # loan book, not borrowings, and is not this card.
