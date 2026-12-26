@@ -116,3 +116,12 @@ def test_the_doc_still_passes_the_loaders_checks_and_describes_without_advising(
     for s in d["sections"]:
         assert len((s.get("lead") or "").split()) <= 45, s["key"]
     assert not re.search(r"\b(?:should|must) (?:buy|sell|hold|switch|exit)\b|\byou should\b", _text(d), re.I)
+
+
+def test_no_next_release_date_that_has_passed():
+    """KC-1, 26 Dec 2026: the meta printed "Next release: Compliance by Aug 2026", already past. No source gives a next scheduled release for the
+    category rules, so the line goes (data/pack_errata.json)."""
+    d, _ = _doc()
+    assert "Next release" not in d["meta"] and "Compliance by Aug 2026" not in d["meta"]
+    assert "SEBI Master Circular" in d["meta"] and "Source: SEBI, AMFI" in d["meta"]
+
