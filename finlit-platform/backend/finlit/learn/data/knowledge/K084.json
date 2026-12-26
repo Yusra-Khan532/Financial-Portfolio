@@ -1939,7 +1939,8 @@
    "effective": "2026-12-16",
    "source": "s25",
    "other_dates": "23 November 2026 is the date of the press release the advisory follows",
-   "applies_to": "market infrastructure institutions, SEBI-registered intermediaries and other SEBI-regulated entities, their agents and employees"
+   "applies_to": "market infrastructure institutions, SEBI-registered intermediaries and other SEBI-regulated entities, their agents and employees",
+   "effective_basis": "issue"
   }
  ],
  "announced_changes": [
