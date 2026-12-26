@@ -99,7 +99,7 @@ def test_a_why_answer_states_the_held_change_and_says_plainly_no_reason_is_held(
     head, shows = X.why_lines("Freshfield Power Ltd", X.quarter_rows(FELL, False), "Why did Freshfield Power's profit fall?")
     assert head.startswith("In the Sep 2026 quarter, Freshfield Power Ltd's net profit fell 19.2% on the Sep 2025 quarter, to ₹210 Cr.")
     assert "FinLit holds no reason stated by Freshfield Power Ltd for the change" in head and head.endswith("quarter ended 30 Sep 2026]")
-    assert shows[0].startswith("Revenue rose 4.2% on a year earlier while net profit fell 19.2% on a year earlier: the difference lies below the revenue line")
+    assert shows[0].startswith("What the figures show: Revenue rose 4.2% on a year earlier while net profit fell 19.2% on a year earlier: the difference lies below the revenue line")
     assert all(x.endswith("quarter ended 30 Sep 2026]") for x in shows)
     assert not any(w in " ".join([head, *shows]).lower() for w in ("because", "due to", "driven by"))       # no cause is supplied
 
@@ -217,3 +217,153 @@ def test_whether_the_question_itself_asks_about_a_company_is_one_function_for_th
     assert X.asks_about_company("Why is its margin so low? (about Freshfield Power Ltd)", names, symbols) is None
     assert X.own_part("Why is its margin so low? (about Freshfield Power Ltd)") == "Why is its margin so low?"
     assert X.asks_about_company("Tell me about Freshfield Power (the generator).", names, symbols) == "FRPOWER"   # its own brackets stay
+
+
+# ------------------------------------------------------------------ the sealed set's findings (the coordinator, 26 Dec 2026): (a), (b), (c), (e)
+@pytest.mark.parametrize("question", [
+    "What does operating leverage mean? I saw it in Freshfield Power's report",
+    "What does zibble ratio mean? Freshfield Power's annual report uses it",          # a term in no glossary: still a concept question
+    "What is meant by working capital? I read it in Freshfield Power's results",
+    "Define free cash flow, as Freshfield Power's results use it.",
+    "What is EBITDA? Freshfield Power mentions it a lot."])
+def test_a_concept_question_that_cites_a_company_never_opens_for_any_term(question):
+    names, symbols = companies.index_from([["FRPOWER", "Freshfield Power Ltd"]])
+    assert X.asks_about_company(question, names, symbols) is None
+
+
+@pytest.mark.parametrize("question", ["What is Freshfield Power?", "What is going on at Freshfield Power?",
+                                      "What does Freshfield Power's latest quarter mean for the business?"])
+def test_a_definition_shape_about_the_company_itself_still_opens(question):
+    names, symbols = companies.index_from([["FRPOWER", "Freshfield Power Ltd"]])
+    assert X.asks_about_company(question, names, symbols) == "FRPOWER"
+
+
+def _cell(q, v, filed, page):
+    return {"quarter": q, "value": v, "valueText": f"{v:.2f}%", "status": "filed",
+            "document": {"kind": "Investor presentation", "filed": filed, "page": page}}
+
+
+BANK_BLOCK = {"symbol": "SBANK", "industry": "Banks", "kpis": [{"id": "gnpa", "name": "Gross NPA", "definition": "Bad loans as a share of all loans, before provisions."},
+                                                               {"id": "nnpa", "name": "Net NPA", "definition": "Bad loans after provisions, as a share of loans."},
+                                                               {"id": "casa", "name": "CASA ratio", "definition": "Low-cost deposits as a share of all deposits."}],
+              "company": {"name": "Sahyog Bank Ltd", "symbol": "SBANK", "kpis": {
+                  "gnpa": [_cell("Q2 FY27", 2.1, "2026-10-18", 12), _cell("Q1 FY27", 2.3, "2026-07-19", 11), _cell("Q4 FY26", 2.5, "2026-04-20", 12)],
+                  "nnpa": [_cell("Q2 FY27", 0.6, "2026-10-18", 12)],
+                  "casa": [{"quarter": "Q2 FY27", "status": "blank", "reason": "not_printed", "why": "The bank did not print its CASA ratio this quarter."}]}}}
+
+
+def test_a_measure_asked_is_answered_from_the_registry_with_its_direction_quarters_and_filing():
+    items = X.measure_items("Sahyog Bank Ltd", BANK_BLOCK, "Sahyog Bank bad loans going up or down, and does it matter?", False)
+    lead = items[0]["text"]
+    assert lead.startswith("Sahyog Bank Ltd's Gross NPA fell from 2.30% in Q1 FY27 to 2.10% in Q2 FY27, down in each of the last 2 quarters "
+                           "[Investor presentation, filed 18 Oct 2026, p.12].")
+    assert "Sahyog Bank Ltd's Net NPA was 0.60% in Q2 FY27; FinLit's KPI registry holds no earlier filed quarter to compare" in lead
+    assert "Gross NPA, Q4 FY26: 2.50% [Investor presentation, filed 20 Apr 2026, p.12]" in [x["text"] for x in items if x["part"] == "points"]
+    assert [x["text"] for x in items if x["part"] == "define"][0].startswith("Gross NPA: Bad loans as a share of all loans, before provisions.")
+
+
+def test_a_blank_measure_says_so_in_the_first_line_and_names_where_it_is():
+    items = X.measure_items("Sahyog Bank Ltd", BANK_BLOCK, "What is Sahyog Bank's CASA ratio doing?", False)
+    assert items[0]["text"].startswith("FinLit's KPI registry holds no filed CASA ratio for Sahyog Bank Ltd (CASA ratio, Q2 FY27: no filed value. "
+                                       "The bank did not print its CASA ratio this quarter).")
+    empty = dict(BANK_BLOCK, company={"name": "Sahyog Bank Ltd", "symbol": "SBANK", "kpis": {}})
+    assert X.measure_items("Sahyog Bank Ltd", empty, "Sahyog Bank bad loans?", True)[0]["text"] == (
+        "FinLit's KPI registry holds no filed Gross NPA for Sahyog Bank Ltd; the company prints it in its quarterly results filing and investor "
+        "presentation, which FinLit has not read for it yet. [FinLit KPI registry] FinLit's KPI registry holds no filed Net NPA for Sahyog Bank Ltd; "
+        "the company prints it in its quarterly results filing and investor presentation, which FinLit has not read for it yet. [FinLit KPI registry] "
+        "FinLit holds no reason stated by Sahyog Bank Ltd for the change.")
+    assert X.measure_items("Sahyog Bank Ltd", BANK_BLOCK, "How is Sahyog Bank doing?", False) == []      # no registry measure asked
+    assert X.measure_items("Sahyog Bank Ltd", {}, "Sahyog Bank bad loans going up?", False)[0]["text"].startswith(
+        "FinLit's KPI registry holds no bad-loan figures (gross and net NPA) for Sahyog Bank Ltd; the company prints them")    # no row at all
+    assert X.measure_items("Sahyog Bank Ltd", {}, "Sahyog Bank CASA?", False) == []
+
+
+async def test_the_default_reads_the_registry_served_row_for_a_measure_and_leads_with_it(three, monkeypatch):
+    names, symbols = companies.index_from([["SBANK", "Sahyog Bank Ltd"]])
+
+    async def load(gw):
+        return names, symbols
+    monkeypatch.setattr(companies, "load", load)
+    gw = GW({"/api/stocks/SBANK": {"profile": {"name": "Sahyog Bank Ltd"}}, "/api/stocks/SBANK/financials": FELL,
+             "/api/kpi-registry/company/SBANK": BANK_BLOCK})
+    card = await X.default_card(gw, "Sahyog Bank bad loans going up or down, and does it matter?", "SBANK")
+    assert card["text"].startswith("Sahyog Bank Ltd's Gross NPA fell from 2.30% in Q1 FY27 to 2.10% in Q2 FY27")
+    assert "- Gross NPA, Q1 FY27: 2.30% [Investor presentation, filed 19 Jul 2026, p.11]" in card["text"]
+    assert "1. What it means\n- Gross NPA: Bad loans as a share of all loans, before provisions." in card["text"]
+    assert "/api/kpi-registry/company/SBANK" in gw.asked and ("get_kpis", {"symbol": "SBANK"}) in card["calls"]
+
+
+async def test_before_the_annual_report_gives_the_sectors_reading_points_or_says_none_is_held(three, monkeypatch):
+    import finlit.ask.ladder as L
+    monkeypatch.setattr(L, "industry_doc", lambda text: "nbfc" if "Finance" in text else None)
+    piece = {"text": "Read the loan book's growth, its gross and net stage 3 assets, and the cost of borrowing first.", "doc": "NBFCs",
+             "heading": "Reading an NBFC's report", "cite": "FinLit Learn: NBFCs › Reading an NBFC's report · 20 Dec 2026"}
+    routes = dict(ROUTES)
+    routes["/api/stocks/FRPOWER"] = dict(SUMMARY, profile={"name": "Freshfield Power Ltd", "industry": "Finance", "sector": "Financial Services"})
+
+    class LearnGW(GW):
+        async def json(self, path, subject=""):
+            self.asked.append(path)
+            if path == "/api/learn/pieces":
+                return {"pieces": [piece]} if subject.get("id") == "nbfc" else {}
+            return self.routes.get(path, {})
+    card = await X.default_card(LearnGW(routes), "What should I understand about Freshfield Power before reading its annual report?", "FRPOWER")
+    assert card["text"].startswith("Before Freshfield Power Ltd's annual report: what FinLit Learn's Finance guide says to read first")
+    assert "- Read the loan book's growth, its gross and net stage 3 assets, and the cost of borrowing first. (FinLit Learn: NBFCs" in card["text"]
+    monkeypatch.setattr(L, "industry_doc", lambda text: None)
+    none = await X.default_card(LearnGW(routes), "What should I understand about Freshfield Power before reading its annual report?", "FRPOWER")
+    assert none["text"].startswith("FinLit Learn holds no reading guide for Finance yet.")      # opens but says so in its first line
+
+
+LOSS = _q([400, 380, 350, 330, 320], [10, -5, -20, -25, -30], [-15, -30, -45, -50, -60])
+
+
+def test_a_loss_on_both_sides_is_worded_as_the_loss_widening_with_the_no_reason_line():
+    rows = X.quarter_rows(LOSS, False)
+    np_ = next(r for r in rows if r["key"] == "net_profit")
+    assert X.loss_change(np_) == "net loss widened from ₹15 Cr in the Sep 2025 quarter to ₹60 Cr"
+    assert X.verdict("Orion Chemicals Ltd", rows).startswith("In the Sep 2026 quarter, Orion Chemicals Ltd's net loss widened from ₹15 Cr in the "
+                                                             "Sep 2025 quarter to ₹60 Cr, on revenue down 20.0%.")
+    head, shows = X.why_lines("Orion Chemicals Ltd", rows, "why is everyone worried about Orion Chemicals")
+    assert head.startswith("In the Sep 2026 quarter, Orion Chemicals Ltd's net loss widened from ₹15 Cr in the Sep 2025 quarter to ₹60 Cr. "
+                           "FinLit holds no reason stated by Orion Chemicals Ltd for the change")
+    assert shows[1] == ("What the figures show: Operating profit swung to a loss of ₹30 Cr, from a profit of ₹10 Cr in the Sep 2025 quarter. "
+                        "[FinLit company report, quarterly results · consolidated, quarter ended 30 Sep 2026]")
+    assert "%" not in X.loss_change(np_) and X._shown("eps", -6.0) == "−₹6.00" and "| EPS | −₹4.00 |" not in X.table(rows)
+    narrowed = dict(np_, now=-10.0)
+    assert X.loss_change(narrowed) == "net loss narrowed from ₹15 Cr in the Sep 2025 quarter to ₹10 Cr"
+
+
+def test_the_eps_sign_goes_before_the_rupee_in_the_table():
+    neg = _q([400, 380, 350, 330, 320], [10, -5, -20, -25, -30], [-15, -30, -45, -50, -60])
+    neg["quarterly"]["pl"]["rows"]["eps"] = [-1.5, -3.0, -4.5, -5.0, -6.0]
+    t = "\n".join(X.table(X.quarter_rows(neg, False)))
+    assert "| EPS | −₹6.00 | −₹1.50 | — |" in t and "₹−" not in t
+
+
+@pytest.mark.parametrize("question,short", [("Summarise Freshfield Power for a beginner in a few lines", True),
+                                            ("Tell me about Freshfield Power briefly.", True), ("Freshfield Power in short?", True),
+                                            ("Tell me about Freshfield Power.", False), ("Summarise Freshfield Power's last quarter.", False)])
+def test_a_few_lines_asks_the_short_level(question, short):
+    assert X.asks_short(question) is short
+
+
+async def test_a_few_lines_gives_a_short_answer_with_the_sector_line_when_no_brief_is_published(three):
+    routes = dict(ROUTES)
+    routes["/api/stocks/FRPOWER"] = dict(SUMMARY, profile={"name": "Freshfield Power Ltd", "subIndustry": "Power Generation", "sector": "Utilities"})
+    card = await X.default_card(GW(routes), "Summarise Freshfield Power for a beginner in a few lines", "FRPOWER")
+    assert card["level"] == "brief" and "|" not in card["text"] and "1. What it means" not in card["text"]
+    assert "Freshfield Power Ltd is in Power Generation (Utilities). [FinLit's FRPOWER company page, 24 Dec 2026]" in card["text"]
+    assert len(card["text"].split("\n")) <= 4
+    assert X.sector_line("X Ltd", "X", {}, None) is None
+
+
+def test_a_measure_in_a_filing_not_yet_read_names_that_filing_as_the_live_registry_serves_it():
+    # the live shape (HDFC Bank's served row, 26 Dec 2026, synthetic name): every quarter "not_filed", the figure in the results filing
+    cell = {"quarter": "Q2 FY27", "kpi": "gnpa", "label": "Gross NPA", "value": None, "status": "not_filed", "reason": "not_printed",
+            "why": "Not read from the results filing of 17 Oct 2026; the figure is in the filing.",
+            "document": {"kind": "Results filing", "filed": "2026-10-17"}}
+    block = dict(BANK_BLOCK, company={"name": "Sahyog Bank Ltd", "symbol": "SBANK", "kpis": {"gnpa": [cell], "nnpa": []}})
+    lead = X.measure_items("Sahyog Bank Ltd", block, "Is Sahyog Bank's gross NPA going up?", False)[0]["text"]
+    assert lead == ("FinLit's KPI registry holds no filed Gross NPA for Sahyog Bank Ltd: the results filing for Q2 FY27 prints it, and FinLit has "
+                    "not read the line from it yet [Results filing, filed 17 Oct 2026].")

@@ -29,6 +29,9 @@ def asks_well_and_not(question: str) -> bool:
 
 
 def _shown(key: str, v: float) -> str:
+    """A figure as shown: "−₹6.00" for a negative EPS (the sign before the rupee, the coordinator, 26 Dec 2026), never "₹−6.00"."""
+    if v < 0:
+        return "−" + _shown(key, -v)
     return "₹" + fmt_unit(v) if key == "eps" else fmt_unit(v, "Cr")
 
 
@@ -107,6 +110,25 @@ def _cite(rows: Sequence[Dict[str, Any]]) -> str:
     return f"[{SRC}" + (f" · {basis}" if basis else "") + when + "]"
 
 
+def loss_change(r: Dict[str, Any], then: str = "year") -> Optional[str]:
+    """A profit measure's change when either side is a loss, in words (no percentage on a negative base): "net loss widened from ₹15 Cr in the
+    Sep 2025 quarter to ₹60 Cr", "net profit swung to a loss of ₹60 Cr, from a profit of ₹15 Cr ...", "net profit turned to ₹35 Cr, from a loss
+    of ₹120 Cr ...". `then` is "year" (a year earlier) or "quarter" (the quarter before). None: no loss on either side. Pure: tested."""
+    old, per = (r["year_ago"], r["year_period"]) if then == "year" else (r["before"], r["before_period"])
+    now, key = r["now"], r["key"]
+    if old is None or key not in ("net_profit", "operating_profit") or (now >= 0 and old >= 0):
+        return None
+    word = "net" if key == "net_profit" else "operating"
+    when = f"in the {per} quarter"
+    if now < 0 and old < 0:
+        how = "widened" if -now > -old else ("narrowed" if -now < -old else "held")
+        return (f"{word} loss {how} from {_shown(key, -old)} {when} to {_shown(key, -now)}" if how != "held"
+                else f"{word} loss held at {_shown(key, -now)}, as {when}")
+    if now < 0:
+        return f"{r['short'].lower()} swung to a loss of {_shown(key, -now)}, from a profit of {_shown(key, old)} {when}"
+    return f"{r['short'].lower()} turned to {_shown(key, now)}, from a loss of {_shown(key, -old)} {when}"
+
+
 def verdict(name: str, rows: Sequence[Dict[str, Any]]) -> Optional[str]:
     """The one-line answer for a results question: the quarter, its net profit (or revenue) and the change on a year earlier, restated from the
     held figures only, cited. None: no figure to say."""
@@ -114,8 +136,12 @@ def verdict(name: str, rows: Sequence[Dict[str, Any]]) -> Optional[str]:
     main = by.get("net_profit") or by.get("revenue")
     if not main:
         return None
-    line = f"In the {main['period']} quarter, {name}'s {main['short'].lower()} was {_said(main['key'], main['now'])}"
-    if main["yoy"] is not None:
+    lost = loss_change(main)
+    line = (f"In the {main['period']} quarter, {name}'s {lost}" if lost else
+            f"In the {main['period']} quarter, {name}'s {main['short'].lower()} was {_said(main['key'], main['now'])}")
+    if lost:
+        pass
+    elif main["yoy"] is not None:
         line += f", {'up' if main['yoy'] >= 0 else 'down'} {abs(main['yoy']):.1f}% on the {main['year_period']} quarter"
     elif main["year_ago"] is not None:
         line += f", against {_said(main['key'], main['year_ago'])} in the {main['year_period']} quarter"
@@ -226,7 +252,7 @@ def _fit(line: str, most: int = 40) -> str:
     return " ".join(out) + (f" {cite}" if cite else "")
 
 
-def render(pack_: Dict[str, Any], question: str, lead_kind: Optional[str] = None) -> Optional[Dict[str, Any]]:
+def render(pack_: Dict[str, Any], question: str, lead_kind: Optional[str] = None, short: bool = False) -> Optional[Dict[str, Any]]:
     """The pack in the house shape (answershape's parts, so the panel and the graders read it as every shaped answer): the direct answer first
     (the quarter's verdict for a results question, else what the company does), the quarter's table under it, "What went well" and "What did
     not" as points under the lead when asked, then "What it means", "Context" and "What to watch" (each only when held; a missing meaning or
@@ -240,29 +266,38 @@ def render(pack_: Dict[str, Any], question: str, lead_kind: Optional[str] = None
     quarter = (by.get("quarter") or [None])[0]
     about = (by.get("about") or [None])[0]
     results_first = asks_results(question) or asks_well_and_not(question)
-    if lead_kind in ("quarter", "why"):                  # the one-company default (lead_of): the question's own shape decides the lead
+    if lead_kind in ("quarter", "why", "measure", "reading"):    # the one-company default (lead_of): the question's shape decides the lead
         results_first = True
     elif lead_kind == "business":
         results_first = False
-    why = (by.get("why") or [None])[0] if lead_kind == "why" else None
-    lead = why or (quarter if results_first else about) or quarter or about
+    # the why, a measure asked (the KPI registry) or a report-reading guide (Learn) leads with its own line and points, built for the question
+    special = (by.get("lead") or [None])[0] if lead_kind in ("why", "measure", "reading") else None
+    lead = special or (quarter if results_first else about) or quarter or about
     if lead is None:
         return None
+    sector = (by.get("sector") or [None])[0]
+    if short:                                            # "in a few lines" (the coordinator's (e)): what the company is, the lead, one more
+        lines = list(dict.fromkeys(x["text"] for x in (about or sector, lead, quarter) if x is not None))[:3]
+        lines += [x["text"] for x in by.get("growth", [])][:1]
+        return {"text": "\n".join(lines), "parts": {"meaning": [], "context": [], "watch": [], "missing": {}}, "followups": [],
+                "asOf": (pack_ or {}).get("asOf"), "level": "brief"}
     lines: List[str] = [lead["text"]]
-    if why is not None and by.get("shows"):              # what the held figures show about the change, never a reason FinLit does not hold
-        lines += [""] + [f"- What the figures show: {x['text']}" for x in by["shows"]]
+    if special is not None and by.get("points"):         # the held figures under the lead (never a reason FinLit does not hold)
+        lines += [""] + [f"- {x['text']}" for x in by["points"]]
     if quarter is not None and by.get("table"):            # one table where several figures and periods meet (the owner's habit 5)
         lines += [""] + by["table"][0]["text"].split("\n")
     if by.get("well") or by.get("not"):
         lines += [""] + [f"- What went well: {x['text']}" for x in by.get("well", [])] + [f"- What did not: {x['text']}" for x in by.get("not", [])]
-    meaning = [about["text"]] if about is not None and lead is not about else []
+    meaning = [about["text"]] if about is not None and lead is not about else ([sector["text"]] if sector is not None else [])
     from .explain import glossary_meaning                # what the measure the answer leads with means, from FinLit's own Glossary (D2)
     g = None
     if results_first and quarter is not None:
         g = glossary_meaning("What is net profit?" if "net profit" in quarter["text"] else "What is revenue from operations?", "")
     elif by.get("growth"):
         g = glossary_meaning("What is CAGR?", "")
-    if g:
+    if by.get("define"):                                 # a measure asked: what it measures, from the registry's own definition, first
+        meaning = [x["text"] for x in by["define"]] + meaning
+    elif g:
         meaning = [_fit(g)] + meaning
     context = ([quarter["text"]] if quarter is not None and lead is not quarter else []) + [x["text"] for x in by.get("growth", [])]
     context += [x["text"] for x in by.get("risk", [])]
@@ -288,7 +323,7 @@ def render(pack_: Dict[str, Any], question: str, lead_kind: Optional[str] = None
     return {"text": "\n".join(lines), "parts": parts, "followups": followups, "asOf": (pack_ or {}).get("asOf")}
 
 
-async def _explain(gw: Any, question: str, sym: str, lead_kind: Optional[str] = None) -> Optional[Dict[str, Any]]:
+async def _explain(gw: Any, question: str, sym: str, lead_kind: Optional[str] = None, short: bool = False) -> Optional[Dict[str, Any]]:
     """The explainer for one company already found: its three reads run together (the company summary, the quarterly results, the published
     brief), each failing alone; any figure it says is the reads'. None: nothing held to say."""
     import asyncio
@@ -309,17 +344,23 @@ async def _explain(gw: Any, question: str, sym: str, lead_kind: Optional[str] = 
         about = first[2:] if first else None
     as_of = str(((summary.get("quote") or {}).get("asOf")) or "")[:10] or None
     p = pack(question, name, sym, fin, lender, metrics=summary.get("keyMetrics") or [], about=about, as_of=as_of)
+    if about is None:        # no published brief (all five live briefs "empty, in review", 24 Dec): the sector line, which supports, never leads
+        sec = sector_line(name, sym, summary.get("profile") or {}, as_of)
+        if sec:
+            p["items"].append({"part": "sector", "text": sec, "source": f"FinLit's {sym} company page", "date": as_of})
     if lead_kind == "why":
         w = why_lines(name, quarter_rows(fin, lender), question)
         if w:
-            p["items"] = [{"part": "why", "text": w[0], "source": SRC, "date": p.get("asOf")}] + \
-                [{"part": "shows", "text": x, "source": SRC, "date": p.get("asOf")} for x in w[1]] + p["items"]
-    r = render(p, question, lead_kind)
+            p["items"] = [{"part": "lead", "text": w[0], "source": SRC, "date": p.get("asOf")}] + \
+                [{"part": "points", "text": x, "source": SRC, "date": p.get("asOf")} for x in w[1]] + p["items"]
+    elif lead_kind in ("measure", "reading"):
+        p["items"] = (await special_items(gw, question, name, sym, summary, lead_kind)) + p["items"]
+    r = render(p, question, lead_kind, short=short)
     if r is None:
         return None
     return {"kind": "company", "text": r["text"], "pages": [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}],
             "sources": ["get_company_card", "get_financials", "get_company_brief"], "shared": False, "subject": {"kind": "company", "id": sym},
-            "followups": r["followups"], "parts": r["parts"], "level": "standard"}     # a full answer, judged as one (not a brief card)
+            "followups": r["followups"], "parts": r["parts"], "level": r.get("level") or "standard"}     # a full answer, judged as one
 
 
 # ------------------------------------------------------------------ the company explainer card (A2; the coordinator's placement, 25 Dec 2026)
@@ -403,10 +444,124 @@ def default_opens(question: str) -> bool:
     return True
 
 
+# the coordinator's (b), 26 Dec 2026: a measure asked ("bad loans going up or down") is read from the Industry KPI registry's served row for
+# the company; "before reading its annual report" gets the sector's reading points from FinLit Learn, tied to the company's held figures
+_BAD_LOANS = re.compile(r"\bbad loans?\b|\bnpas?\b|\bnon[- ]performing\b|\basset quality\b|\bstressed (?:loans?|assets?)\b", re.I)
+_READING = re.compile(r"\bannual report\b|\bbefore (?:reading|i read|looking at)\b|\bwhat should i (?:understand|know|look (?:at|for)|check|read)\b|"
+                      r"\bhow (?:do i|to|should i) read\b", re.I)
+_SHORT = re.compile(r"\bfew lines\b|\bin short\b|\bbriefly\b|\bin brief\b|\bone line\b|\bin a (?:line|sentence|nutshell)\b|\bquick summary\b|"
+                    r"\btl;?dr\b|\bshort summary\b", re.I)
+
+
+def asks_measure(question: str) -> bool:
+    """The question names a company measure the KPI registry may hold (its words, kpicards.WORDS, or "bad loans"/NPA). Pure: tested."""
+    from . import kpicards as KC
+    return bool(_BAD_LOANS.search(question or "")) or bool(KC.ANY.search(f" {KC.norm(question)} "))
+
+
+def asks_short(question: str) -> bool:
+    """"In a few lines", "briefly", "in short": the short level (the coordinator's (e)). Pure: tested."""
+    return bool(_SHORT.search(question or ""))
+
+
+def sector_line(name: str, sym: str, profile: Dict[str, Any], as_of: Optional[str]) -> Optional[str]:
+    """What the company is when no brief is published: its industry and sector from FinLit's company page. None: neither held. Pure: tested."""
+    ind = str(profile.get("subIndustry") or profile.get("industry") or "").strip()
+    sec = str(profile.get("sector") or profile.get("macroSector") or "").strip()
+    if not ind and not sec:
+        return None
+    where = ind + (f" ({sec})" if sec and sec.lower() != ind.lower() else "") if ind else sec
+    return f"{name} is in {where}. [FinLit's {sym} company page" + (f", {_day(as_of)}" if as_of else "") + "]"
+
+
+def measure_items(name: str, block: Dict[str, Any], question: str, ask_why: bool) -> List[Dict[str, Any]]:
+    """The lead, points and definition for a measure asked, from the registry's served company block: the direction over the filed quarters
+    (newest first, at most five), each quarter with its filing and page; a blank measure says so in the first line and names the filing that
+    prints it. Empty: no registry measure of this company's industry is asked. Pure: tested."""
+    from . import kpicards as KC
+    row = (block or {}).get("company") or {}
+    defs = {k["id"]: k for k in (block or {}).get("kpis") or []}
+    if (not row or not defs) and _BAD_LOANS.search(question or ""):     # no registry row at all: what is not held, said first, and where it is
+        return [{"part": "lead", "text": f"FinLit's KPI registry holds no bad-loan figures (gross and net NPA) for {name}; the company prints "
+                 f"them in its quarterly results filing. FinLit's own figures for {name} follow.", "source": "FinLit KPI registry", "date": None}]
+    if not row or not defs:
+        return []
+    kpis = KC.kpis_asked(question, list(defs))
+    if not kpis and _BAD_LOANS.search(question or ""):
+        kpis = [k for k in ("gnpa", "nnpa") if k in defs]
+    if not kpis:
+        return []
+    out: List[Dict[str, Any]] = []
+    heads: List[str] = []
+    for k in kpis[:2]:
+        label = (defs.get(k) or {}).get("name") or k
+        cells = KC._filed(row, k)[:5]
+        if not cells:
+            gap = KC.blank_line(row, k, label)
+            said = gap[2:].removesuffix(" [FinLit KPI registry]").strip() if gap else ""
+            doc = next((c for c in (row.get("kpis") or {}).get(k) or [] if (c.get("document") or {}).get("kind")), None)
+            if said:                                     # a settled reason (not printed, not applicable ...), as the registry words it
+                heads.append(f"FinLit's KPI registry holds no filed {label} for {name} ({said.rstrip('.')}). [FinLit KPI registry]")
+            elif doc is not None:                        # the figure is in a filing FinLit has not read the line from: that filing, named
+                heads.append(f"FinLit's KPI registry holds no filed {label} for {name}: the {doc['document']['kind'].lower()} for {doc['quarter']} "
+                             f"prints it, and FinLit has not read the line from it yet [{KC.cite(doc)}].")
+            else:
+                heads.append(f"FinLit's KPI registry holds no filed {label} for {name}; the company prints it in its quarterly results filing and "
+                             f"investor presentation, which FinLit has not read for it yet. [FinLit KPI registry]")
+            continue
+        new = cells[0]
+        if len(cells) >= 2 and isinstance(new.get("value"), (int, float)) and isinstance(cells[1].get("value"), (int, float)):
+            vals = [c["value"] for c in cells if isinstance(c.get("value"), (int, float))]
+            down, up = all(a < b for a, b in zip(vals, vals[1:])), all(a > b for a, b in zip(vals, vals[1:]))
+            way = "fell" if new["value"] < cells[1]["value"] else ("rose" if new["value"] > cells[1]["value"] else "held")
+            run = f", {'down' if down else 'up'} in each of the last {len(vals) - 1} quarters" if (down or up) and len(vals) >= 3 else ""
+            heads.append(f"{name}'s {label} {way} from {cells[1]['valueText']} in {cells[1]['quarter']} to {new['valueText']} in {new['quarter']}{run} "
+                         f"[{KC.cite(new)}].")
+        else:
+            heads.append(f"{name}'s {label} was {new['valueText']} in {new['quarter']}; FinLit's KPI registry holds no earlier filed quarter to "
+                         f"compare [{KC.cite(new)}].")
+        out += [{"part": "points", "text": f"{label}, {c['quarter']}: {c['valueText']} [{KC.cite(c)}]", "source": "FinLit KPI registry",
+                 "date": (c.get("document") or {}).get("filed")} for c in cells[1:]]
+        d = (defs.get(k) or {}).get("definition")
+        if d:
+            out.append({"part": "define", "text": f"{label}: {d} [FinLit KPI registry: {label}]", "source": "FinLit KPI registry", "date": None})
+    lead = " ".join(heads) + (f" FinLit holds no reason stated by {name} for the change." if ask_why else "")
+    return [{"part": "lead", "text": lead, "source": "FinLit KPI registry", "date": None}] + out
+
+
+async def special_items(gw: Any, question: str, name: str, sym: str, summary: Dict[str, Any], lead_kind: str) -> List[Dict[str, Any]]:
+    """The served reads a measure or a report-reading question needs: the KPI registry's company row (/api/kpi-registry/company/<sym>, never
+    the table), or the sector's FinLit Learn pieces on what to read (the sector doc of the company's industry). Empty: nothing held, and the
+    answer leads as the quarter. Never raises."""
+    try:
+        if lead_kind == "measure":
+            block = await gw.json(f"/api/kpi-registry/company/{sym}", subject="The KPI registry")
+            return measure_items(name, block if isinstance(block, dict) else {}, question, bool(_WHY.search(question or "")))
+        prof = summary.get("profile") or {}
+        from .ladder import industry_doc, piece_text
+        doc = industry_doc(" ".join(str(prof.get(k) or "") for k in ("subIndustry", "industry", "sector")))
+        got = await gw.json("/api/learn/pieces", {"q": "what to read in the annual report key measures", "id": doc, "limit": 3}) if doc else None
+        pieces = [p for p in ((got or {}).get("pieces") or []) if isinstance(p, dict) and piece_text(p)][:3]
+        ind = str(prof.get("industry") or prof.get("sector") or "its industry")
+        if not pieces:
+            return [{"part": "lead", "text": f"FinLit Learn holds no reading guide for {ind} yet. In {name}'s annual report, the Management "
+                     f"Discussion and Analysis section sets out the business, its risks and the year's figures; FinLit's figures for {name} follow.",
+                     "source": "FinLit Learn", "date": None}]
+        lead = f"Before {name}'s annual report: what FinLit Learn's {ind} guide says to read first, with {name}'s latest held figures below."
+        return [{"part": "lead", "text": lead, "source": "FinLit Learn", "date": None}] + \
+            [{"part": "points", "text": f"{piece_text(p)} ({p.get('cite') or 'FinLit Learn'})", "source": "FinLit Learn", "date": None} for p in pieces]
+    except Exception:
+        return []
+
+
 def lead_of(question: str) -> str:
     """The lead the question's own shape asks for: "why" (why did profit fall, kyun gira), "quarter" (the quarter, results, numbers, recent
     performance, how is it doing), else "business" (tell me about X, a bare name). Pure: tested."""
     q = question or ""
+    if _READING.search(q):
+        return "reading"
+    if asks_measure(q):
+        return "measure"
     if _WHY.search(q):
         return "why"
     return "quarter" if _QUARTERISH.search(q) else "business"
@@ -434,8 +589,20 @@ def why_lines(name: str, rows: Sequence[Dict[str, Any]], question: str) -> Optio
 
     def move(pct: float, against: str) -> str:
         return f"{'rose' if pct >= 0 else 'fell'} {abs(pct):.1f}% on {against}"
-    if r["yoy"] is None and r["qoq"] is None:
-        return None
+    if r["yoy"] is None and r["qoq"] is None:          # a loss on either side: the change in words (loss_change), then the no-reason line
+        lost = loss_change(r) or loss_change(r, "quarter")
+        if not lost:
+            return None
+        head = (f"In the {r['period']} quarter, {name}'s {lost}. FinLit holds no reason stated by {name} for the change; the figures below "
+                f"show where it sits. {cite}")
+        rev = by.get("revenue")
+        shows = []
+        if key != "revenue" and rev is not None and rev["yoy"] is not None:
+            shows.append(f"What the figures show: Revenue {move(rev['yoy'], 'a year earlier')}, to {_shown('revenue', rev['now'])}. {cite}")
+        op = by.get("operating_profit")
+        if key == "net_profit" and op is not None and loss_change(op):
+            shows.append(f"What the figures show: {loss_change(op)[0].upper()}{loss_change(op)[1:]}. {cite}")
+        return head, shows[:2]
     yoy_dir = None if r["yoy"] is None else ("up" if r["yoy"] >= 0 else "down")
     qoq_dir = None if r["qoq"] is None else ("up" if r["qoq"] >= 0 else "down")
     now = _shown(key, r["now"])
@@ -453,13 +620,13 @@ def why_lines(name: str, rows: Sequence[Dict[str, Any]], question: str) -> Optio
     rev = by.get("revenue")
     if key != "revenue" and rev is not None and rev["yoy"] is not None and r["yoy"] is not None:
         if (rev["yoy"] >= 0) != (r["yoy"] >= 0) or abs(rev["yoy"] - r["yoy"]) >= 5:
-            shows.append(f"Revenue {move(rev['yoy'], 'a year earlier')} while {measure} {move(r['yoy'], 'a year earlier')}: the difference lies "
+            shows.append(f"What the figures show: Revenue {move(rev['yoy'], 'a year earlier')} while {measure} {move(r['yoy'], 'a year earlier')}: the difference lies "
                          f"below the revenue line (costs, interest, tax or one-off items), which the results filing sets out line by line. {cite}")
         else:
-            shows.append(f"Revenue {move(rev['yoy'], 'a year earlier')}, close to the change in {measure}: the change moved with revenue. {cite}")
+            shows.append(f"What the figures show: Revenue {move(rev['yoy'], 'a year earlier')}, close to the change in {measure}: the change moved with revenue. {cite}")
     op = by.get("operating_profit")
     if key == "net_profit" and op is not None and op["yoy"] is not None and r["yoy"] is not None and (op["yoy"] >= 0) != (r["yoy"] >= 0):
-        shows.append(f"{op['short']} {move(op['yoy'], 'a year earlier')}, the other way from {measure}: the change came after operating "
+        shows.append(f"What the figures show: {op['short']} {move(op['yoy'], 'a year earlier')}, the other way from {measure}: the change came after operating "
                      f"profit (interest, depreciation, tax or one-off items). {cite}")
     return head, shows[:2]
 
@@ -474,6 +641,22 @@ def own_part(question: str) -> str:
     return _CARRIED.sub("", question or "")
 
 
+# the coordinator's (a), 26 Dec 2026: a definition question that names a company only as where the member met the term ("What does operating
+# leverage mean? I saw it in X's report") is a concept question, for any term, in the glossary or not
+_DEFINE_FORM = re.compile(r"^\s*(?:what\s+(?:does|do)\s+(?P<a>.+?)\s+(?:mean|stand for)\b|what\s+is\s+meant\s+by\s+(?P<b>[^?.!,;]+)|"
+                          r"(?:define|meaning\s+of|explain\s+the\s+(?:term|concept|idea)(?:\s+of)?)\s+(?P<c>[^?.!,;]+)|"
+                          r"what\s+(?:is|are)\s+(?:an?\s+|the\s+)?(?P<d>[^?.!]+?)\s*\?)", re.I)
+
+
+def concept_term(question: str) -> Optional[str]:
+    """The term of a definition-shaped first sentence ("What does X mean", "What is meant by X", "Define X", "What is X?"), else None. The
+    caller decides whether the term itself names the company. Pure: tested."""
+    m = _DEFINE_FORM.match(question or "")
+    if not m:
+        return None
+    return next((g for g in m.groups() if g), None)
+
+
 def asks_about_company(question: str, names: Any, symbols: Any) -> Optional[str]:
     """Does the question itself ask about a company? The symbol of the one company it names by itself (companies.find, with #2621's weak-match
     rule inside it), when no must-not rule holds (default_opens); else None. For OWN-AI's carry-over (#2640): a follow-up whose subject is
@@ -481,6 +664,9 @@ def asks_about_company(question: str, names: Any, symbols: Any) -> Optional[str]
     from . import companies as C
     question = own_part(question)
     if not default_opens(question):
+        return None
+    term = concept_term(question)
+    if term is not None and not C.find(term, names, symbols, limit=1):     # "What does operating leverage mean? I saw it in X's report"
         return None
     found = C.find(question, names, symbols, limit=2)
     return found[0] if len(found) == 1 else None
@@ -496,7 +682,13 @@ async def default_card(gw: Any, question: str, sym: str) -> Optional[Dict[str, A
     names, symbols = await C.load(gw)
     if asks_about_company(question, names, symbols) != sym:   # two companies, another one, or none named: never a guess (A1, #2621)
         return None
-    card = await _explain(gw, question, sym, lead_of(question))
+    card = await _explain(gw, question, sym, lead_of(question), short=asks_short(question))
     if card is None:
         return None
-    return dict(card, calls=[("get_company_card", {"symbol": sym}), ("get_financials", {"symbol": sym}), ("get_company_brief", {"symbol": sym})])
+    calls = [("get_company_card", {"symbol": sym}), ("get_financials", {"symbol": sym}), ("get_company_brief", {"symbol": sym})]
+    kind = lead_of(question)
+    if kind == "measure":
+        calls.append(("get_kpis", {"symbol": sym}))
+    elif kind == "reading":
+        calls.append(("search_documents", {"query": "what to read in the annual report", "symbol": sym}))
+    return dict(card, calls=calls)
