@@ -17,6 +17,7 @@ from ..normalize import market
 from . import trading
 
 log = logging.getLogger("finlit.listing")
+IST = timezone(timedelta(hours=5, minutes=30))
 MIN_QUOTES = 1000          # a quote list shorter than this is a provider hiccup, never a market: keep the last good rows
 MIN_SHARE = 0.5            # ...and so is one that covers under half of the symbols we list
 STALE_TRADE_DAYS = 400    # last traded over a year ago: its price and 52-week range say nothing about today, so they are not shown
@@ -87,9 +88,53 @@ async def last_refresh(store) -> Optional[datetime]:
         return await conn.fetchval("SELECT max(updated_at) FROM listing_quotes")
 
 
+# Task #935 (26 Dec 2026): each run started from the provider's market-wide quote list alone. When that list is an old one (FinLit's stored copy, once the
+# provider ends), Dhan's price was judged against the OLD price: a share more than 25% away from it was refused, and its row went back to the old
+# price and market value while its own page showed today's. The run now starts from the newest price FinLit holds, the row it wrote last included.
+HELD_SQL = "SELECT symbol, price::float8 AS price, change_pct::float8 AS change_pct, volume, traded_at FROM listing_quotes WHERE price > 0 AND traded_at IS NOT NULL"
+
+
+def keep_newest(records: List[dict], held: Dict[str, dict]) -> int:
+    """A row whose list quote is older than the price held (or has no time) keeps the held price, its day change, volume and time. The market value
+    is the list's own, moved from the list's price to the held one: its share count is the list's, which may be newer than the row's. Returns how
+    many rows kept the held price. Pure."""
+    n = 0
+    for r in records:
+        h = held.get(r["symbol"])
+        if not h or not h.get("price") or not h.get("traded_at") or (r["price"] and r["traded_at"] and r["traded_at"] >= h["traded_at"]):
+            continue
+        if r["market_cap"] and r["price"]:
+            r["market_cap"] = round(r["market_cap"] * h["price"] / r["price"], 2)
+        r.update(price=h["price"], change_pct=h.get("change_pct"), volume=h.get("volume"), traded_at=h["traded_at"])
+        n += 1
+    return n
+
+
+def fits(q: dict, r: dict) -> bool:
+    """dhan.plausible against the newest price held: Dhan's previous close within 25% of that price, or of the close before it (its price less its
+    day change), so a share that has moved more than 25% since this morning's close is not taken for a wrong match. Pure."""
+    from ..dhan import plausible
+    price, chg = r.get("price"), r.get("change_pct")
+    if not price:
+        return plausible(q, {})
+    return plausible(q, {"price": price}) or (chg is not None and chg > -100 and plausible(q, {"price": price / (1 + chg / 100)}))
+
+
+def _older(as_of: Optional[str], r: dict) -> bool:
+    """Is a Dhan quote from an earlier day than the price held (or without a time, while the held one has one)? By the day, India time: two sources
+    stamp the same close a few seconds apart, and there Dhan's change against the exchange's own previous close is the one wanted. Pure."""
+    if r.get("traded_at") is None or not r.get("price"):
+        return False
+    try:
+        return datetime.fromisoformat(as_of or "").astimezone(IST).date() < r["traded_at"].astimezone(IST).date()
+    except (TypeError, ValueError):
+        return True
+
+
 async def dhan_overlay(records: List[dict], store, dhan_client) -> int:
     """Where Dhan answers, its exchange quote replaces the provider's price, day change and volume (the day change is against the exchange's own previous
-    close, which is what other sites show); market cap moves with the price. A company Dhan does not match or answers implausibly for keeps the provider's."""
+    close, which is what other sites show); market cap moves with the price. A company Dhan does not match or answers implausibly
+    for (against the newest price held: fits), or whose quote is older than that price, keeps what it has."""
     from .. import dhan
     if dhan_client is None or not dhan_client.configured or not records:
         return 0
@@ -102,7 +147,7 @@ async def dhan_overlay(records: List[dict], store, dhan_client) -> int:
     n = 0
     for r in records:
         q = dhan.to_quote(raw.get(ids.get(r["symbol"])) or {}) if r["symbol"] in ids else {}
-        if not q or not q.get("price") or q.get("changePct") is None or not dhan.plausible(q, {"price": r["price"]} if r["price"] else {}):
+        if not q or not q.get("price") or q.get("changePct") is None or _older(q.get("asOf"), r) or not fits(q, r):
             continue
         if r["market_cap"] and r["price"]:
             r["market_cap"] = round(r["market_cap"] * q["price"] / r["price"], 2)
@@ -133,6 +178,9 @@ async def refresh_listing(client, store, force: bool = False, dhan_client=None) 
     if len(records) < MIN_QUOTES or len(records) < MIN_SHARE * len(universe):
         log.warning("listing refresh refused: the provider sent %d quotes for %d listed companies; keeping the last good rows", len(records), len(universe))
         return {"refused": True, "quotes": len(records), "listed": len(universe)}
+    async with store.pool.acquire() as conn:
+        held = {h["symbol"]: dict(h) for h in await conn.fetch(HELD_SQL)}
+    kept = keep_newest(records, held)
     from_dhan = await dhan_overlay(records, store, dhan_client)
     rows = [(r["symbol"], r["price"], r["change_pct"], r["market_cap"], r["high52"], r["low52"], r["volume"], r["traded_at"]) for r in records]
     async with store.pool.acquire() as conn:
@@ -152,4 +200,4 @@ async def refresh_listing(client, store, force: bool = False, dhan_client=None) 
                                "WHERE l.symbol = h.symbol AND h.ath IS NOT NULL AND l.price > h.ath")
     with_price = sum(1 for r in records if r["price"] is not None)
     log.info("listing refreshed: %d listed, %d quoted, %d with a price", len(universe), len(records), with_price)
-    return {"listed": len(universe), "quoted": len(records), "withPrice": with_price, "fromDhan": from_dhan, "stoppedTrading": stopped}
+    return {"listed": len(universe), "quoted": len(records), "withPrice": with_price, "fromDhan": from_dhan, "keptNewer": kept, "stoppedTrading": stopped}
