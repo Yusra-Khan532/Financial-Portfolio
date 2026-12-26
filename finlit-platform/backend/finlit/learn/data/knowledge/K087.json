@@ -2184,10 +2184,10 @@
   },
   {
    "id": "c8",
-   "fn": "charge_at",
+   "fn": "share_of",
    "args": {
     "amount": 3350,
-    "rate": 0.9
+    "share": 0.9
    },
    "key": "",
    "result": 3015.0,
@@ -2296,10 +2296,10 @@
   },
   {
    "id": "c16",
-   "fn": "charge_at",
+   "fn": "share_of",
    "args": {
     "amount": 3000,
-    "rate": 0.5
+    "share": 0.5
    },
    "key": "",
    "result": 1500.0,
