@@ -7,7 +7,7 @@ export type IpoDetails = {
   subscription?: { overall?: number; qib?: number; nii?: number; retail?: number; employees?: number; shareholders?: number };
   allotmentDate?: string; refundDate?: string; creditDate?: string; faceValue?: number; minInvestmentProvided?: number; issuePrice?: number;
   freshIssueCr?: number; ofsCr?: number; promoterPrePct?: number; promoterPostPct?: number; objectives?: string[];
-  docs?: { drhp?: string; rhp?: string; prospectus?: string }; about?: string; statusText?: string; gmp?: { rupees: number; pct: number; source: string };
+  docs?: { drhp?: string; rhp?: string; prospectus?: string }; about?: string; statusText?: string; gmp?: { rupees: number; pct: number; source: string; asOf?: string | null };
 };
 export type Ipo = {
   id: number; name: string; symbol: string | null; kind: "mainboard" | "sme"; sector: string | null; status: "upcoming" | "open" | "closed" | "listed" | "not_listed";   // not_listed: 15 days or more past the close with no listing date (task #329)

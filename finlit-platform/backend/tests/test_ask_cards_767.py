@@ -22,6 +22,13 @@ from test_ask import FakeClient, ask, events_of, pg
 from test_auth import app, signed_in  # noqa: F401
 from test_integration import ingested, store  # noqa: F401
 
+
+@pytest.fixture(autouse=True)
+def _explain_off(monkeypatch):
+    """These tests pin today's unshaped card text: the explain switch is held off here, whatever the environment says (B7's finding, 24 Dec
+    2026: with ASK_EXPLAIN=on set, 11 of them read the shaped text). The shaped forms are pinned in tests/test_shaped_cards.py."""
+    monkeypatch.setenv("ASK_EXPLAIN", "off")
+
 ROWS = [["TCS", "Tata Consultancy Services Ltd", "532540"], ["INFY", "Infosys Ltd", "500209"], ["HDFCBANK", "HDFC Bank Ltd", "500180"],
         ["ICICIBANK", "ICICI Bank Ltd", "532174"], ["ITC", "ITC Ltd", "500875"]]
 NAMES, SYMBOLS = C.index_from(ROWS)

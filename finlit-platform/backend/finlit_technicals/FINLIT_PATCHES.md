@@ -85,3 +85,12 @@ status. Test: `tests/test_sector_job.py::test_the_relay_request_carries_a_browse
 17. `fetch.py` `fetch_refs`: a reference list that NSE sends unchanged is not written again (its time stays, so the job's signature and the panel cache
     stay valid). `staged.py` `run_staged(..., on_stage=)`: told each stage as it starts, so the job records it.
 
+
+## A recent holiday's 404 is no session (26 Dec 2026, for #881/#899)
+
+18. `fetch.py` `fetch_days`: a day up to 3 days old that NSE answers 404 for, and that is a weekend day or one of FinLit's listed exchange holidays
+    (`FINLIT_NSE_HOLIDAYS`, ISO dates, which `finlit/sector_job.py` `run_fetch` passes from `finedge_capture.exchange_holidays`), counts as no session,
+    not as a day that could not be fetched. It is not written off yet: it is asked again at the next run and written off by the 3-day rule as before,
+    so a special session still lands. A day the market's own calendar (`_CALENDAR.csv`) knows as a session, or any weekday not listed, stays a failed
+    day. Found on the run of 26 Dec 2026: the fetch step read "2 days could not be fetched" for Christmas and the Saturday after it, while the run
+    itself was done (24 Dec held). Test: `tests/test_sector_holiday_404_899.py`.

@@ -14,8 +14,11 @@ export function FundHouses() {
   );
 }
 
-/** Task #921 (PR D): from a fund up to its house's page, as in the server's breadcrumb. Nothing when the house has no page or the list is not at hand. */
+/** Task #921 (PR D): from a fund up to its house's page, as in the server's breadcrumb. Nothing when the house has no page or the list is not at hand.
+ *  While the list loads, the same words keep their room unseen: on a phone the link takes a second line, and the whole report moved down when it came (task #666). */
 export function HouseLink({ amc }: { amc: string }) {
-  const h = useFundHouses().data?.houses?.find((x) => x.name === amc);
+  const q = useFundHouses();
+  if (q.isLoading) return <span className="room-kept" aria-hidden="true"> · {amc}: all funds</span>;
+  const h = q.data?.houses?.find((x) => x.name === amc);
   return h ? <> · <Link to={`/funds/house/${h.slug}`}>{h.name}: all funds</Link></> : null;
 }
