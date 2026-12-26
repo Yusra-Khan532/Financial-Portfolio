@@ -115,6 +115,12 @@ Reply with the audit's last lines (stats and PASS/FAIL), the word count, and the
 - **Tax and levy examples** use `kcalc.charge_at(amount, rate)` and `kcalc.less(amount, minus)`, never `market_cap` or `nav`.
 - **Case studies use the order's own words**: "till further orders" is not "until a final order"; an interim order's restraints end where the
   order says they end; a person is called what the order calls them.
+- **An order is told only from the order itself**, never by way of another that quotes it, unless the page says so (the coordinator,
+  through KC-2, 26 Dec 2026). Say only what an order that was read says, with its date and stage (interim, adjudication, final, under
+  appeal). For a final order not read, say only that SEBI's list shows it and that FinLit has not read it, and nothing on what it decided.
+  Earlier orders that a read order records are told as "the order of <date> records ...", with a line that they were not opened. Name no
+  person who is not in an order that was read, and treat no allegation as proved. This holds in every section and the stored facts, not
+  only the cases section (lead, risks, FAQ, facts).
 - **Run the guards with your document alone in place**, not only beside the others: K190's FAQ passed `test_learn_concepts.py` with six
   documents written and failed CI on its own pull request, because other documents' pieces had masked it.
 - **FAQ headings avoid the "What happens ... if" form**: they match the guard's "What happens to global markets if the yen carry trade

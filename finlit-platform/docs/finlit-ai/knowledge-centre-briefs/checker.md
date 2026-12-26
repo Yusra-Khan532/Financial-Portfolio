@@ -18,6 +18,9 @@ You get only the finished document (JSON). Your job is to find every error.
 4a. The summary's lead: does its FIRST sentence answer the title's question in plain words a beginner understands, with no figure, date or
    case, and the key figure come second? Quote the sentence and say pass or fail (the coordinator, 26 Dec 2026). If it fails, give the
    reason (a figure first; a date first; answers another question; jargon a beginner would not know).
+4c. Orders: is every order told from the order itself, with its date and stage? Is a final order not read only listed, with nothing on
+    what it decided? Is anyone named who is not in an order that was read, or an allegation worded as proved? Check the lead, risks, FAQ
+    and facts as well as the cases (the coordinator, through KC-2, 26 Dec 2026).
 4b. Synonyms: are there 4 to 8, in words a member would type (English and Hinglish), each about this page and none naming another page's
    topic? List any that fail. And does any section lead or FAQ answer open its first sentence with a figure, or lack the topic's own words?
    Quote each one.

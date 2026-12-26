@@ -49,6 +49,12 @@ LESSONS FROM THE CHECKS OF K085-K087 (KC-3, 24 Dec 2026)
   more than 480 words (a long paragraph between two headings). Split the text under a sub-heading; never change the test (KC-1, 24 Dec 2026).
 - For every SEBI or court order a document tells, the checker looks for what followed (appeal, settlement, later order) on SEBI's own pages
   and the court's site: K084's Trafiksol case had left out the tribunal's dismissal of the appeal and the lead manager's settlement (KC-3).
+- An order is told only from the order itself, never by way of another that quotes it, unless the page says so (the coordinator,
+  through KC-2, 26 Dec 2026). Say only what an order that was read says, with its date and stage (interim, adjudication, final, under
+  appeal). For a final order not read, say only that SEBI's list shows it and that FinLit has not read it, and nothing on what it decided.
+  Earlier orders that a read order records are told as "the order of <date> records ...", with a line that they were not opened. Name no
+  person who is not in an order that was read, and treat no allegation as proved. This holds in every section and the stored facts, not
+  only the cases section (lead, risks, FAQ, facts).
 - Run the retrieval guards with the finished pilots loaded beside your documents (fresh copies from their branches), not alone only: K039
   and K085 each passed alone but together tipped MFD-17 in test_learn_pieces_gold_873, through K085's heading "Fresh money and exit money".
   A heading with "exit", "load", "direct", "regular", "growth" or "IDCW" is worth that run (KC-3, 26 Dec 2026).
