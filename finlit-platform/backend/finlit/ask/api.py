@@ -357,13 +357,15 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     v2 = (body.variant == "v2") if (body.variant and is_admin) else await variant.answer_v2_on(request.app.state.store.pool)
     # Which engine writes this answer (ask/engine.py): the Console's switch, a member kept on one engine; never one without its key.
     cfg = await engines.setting(store.pool)
-    spent = await engines.spent_today(store.redis) if cfg.get("budgets") else None     # a daily budget per engine (Console), at most every 30 s
+    spent = await engines.spent_today(store.redis)      # today's spend per engine (Console budgets), at most every 30 s; None: unreadable
     # "route": the engine by the kind of question (ask/routing.py); a card summary is a company question
     qtypes = (["company"] if kind == "summary" else routing.classify(question, bool(body.symbol))) if cfg.get("mode") == "route" else None
     eng = engines.choose(st, cfg, ctx.user_id, body.engine if is_admin else None, qtypes=qtypes, spent=spent) or "claude"
     # W1 (docs/finlit-ai/ANSWER-PIPELINE.md section 4): the daily budget is a hard cap. Every engine with a key at its cap: FinLit's own data
     # answers until midnight, without a model (an administrator who asks one engine on purpose is not capped, as choose() allows)
-    over_cap = not (is_admin and body.engine) and engines.capped(st, cfg, spent)
+    # The cap fails closed (24 Dec 2026): no budget set, or the spend unreadable, stops the writer too (engines.cap_reason)
+    cap_why = None if (is_admin and body.engine) else engines.cap_reason(st, cfg, spent)
+    over_cap = cap_why is not None
     if checking:
         body = body.model_copy(update={"fresh": True})          # a test question: the full answer, never "since you last asked"
     # Task #781 (D18): "remember that ...", "forget ...", "what do you remember about me?" keep, delete or list the member's own facts, at once,
@@ -547,7 +549,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         n_f = await used_safe(store.pool, ctx.user_id, month, kind) if cap > 0 else 0
         # Task #875: on a plan with questions (no key, or local mode), FinLit's data answer is one of them when delivered; Free keeps it uncounted
         return data_answer(request, st, ctx, body, question, kind, cap, n_f, month,
-                           "free_plan" if cap <= 0 else "local_mode" if local else "no_key" if no_key else "own_data" if own else "budget",
+                           "free_plan" if cap <= 0 else "local_mode" if local else "no_key" if no_key else "own_data" if own else cap_why or "budget",
                            ladder.FREE_NOTE if cap <= 0 else "", checking=checking, upgrade=cap <= 0, count=cap > 0,
                            whats_new=wn if wn and wn.get("companies") and cap > 0 else None)
     early = await since_lookup(request, st, store, ctx, body, question) if kind == "question" and wn is None else None
@@ -1000,7 +1002,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             pre.update(messages=copy.deepcopy(messages), cards=[(card_tool, {"symbol": s}, g) for s, g in zip(want[:READ_FIRST], got)] + extra_reads,
                        named=named, want=want, page=page)
             result = await engines.answer(eng, st, cfg, gw, messages, emit, prefetched, effort, client_for, budget=budget, spent=spent, max_tokens=room,
-                                          on_failure=heard)
+                                          on_failure=heard, redis=None if (is_admin and body.engine) else store.redis)
             if kind == "summary":
                 result = await stance_checked(result, messages, gw, emit)
             else:

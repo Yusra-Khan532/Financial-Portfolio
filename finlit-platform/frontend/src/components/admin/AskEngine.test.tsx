@@ -38,6 +38,8 @@ describe("what the switch says", () => {
     expect(sayMode(form({ mode: "split", shares: { claude: 40, openai: 30, perplexity: 30 } }), s)).toMatch(/About 40% get Claude .*, 30% get ChatGPT .*, 30% get Perplexity/);
     expect(sayMode(form({ mode: "route", routes: { news: "perplexity", default: "claude" } }), s)).toMatch(/news and today's events: Perplexity\); everything else: Claude/);
     expect(sayMode(form({ mode: "claude", budgets: { perplexity: 2 } }), s)).toMatch(/Daily budgets: Perplexity \$2; at its budget an engine rests until midnight/);
+    expect(sayMode(form({ mode: "claude", budgets: { claude: 2, total: 2 } as never }), s)).toMatch(/Daily budgets: Claude \$2; .* All engines together stop at \$2 a day\./);
+    expect(sayMode(form({ mode: "claude", budgets: {} }), s)).toMatch(/No daily budget is set, so no engine answers: set a daily budget first\./);
   });
   it("names the Claude model the form picks, else the server's (5 Dec 2026)", () => {
     expect(sayMode({ mode: "claude", share: 50, fallback: true, openaiModel: "", claudeSelected: "claude-opus-5-5" }, s)).toMatch(/Claude \(claude-opus-5-5\)/);

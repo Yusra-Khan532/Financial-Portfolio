@@ -128,6 +128,16 @@ turning the global switch `ai_outside` on lets only the answers reach an outside
 own data (the ladder's data rung, and the composer once it is on) until midnight, India time (`engine.capped`, reason "budget" in the
 unanswered counts). Tests: `backend/tests/test_writer_w1.py`.
 
+**The cap fails closed (26 Dec 2026, the coordinator: the $2 is the owner's promise).** No outside answer starts, and FinLit's own data answers,
+when (1) an engine's budget is 0 or not set (reason `no_budget`; the Console says "Set a daily budget first"), (2) today's spend cannot be read
+(`spend_unknown`; it used to count as $0), or (3) the engine's own budget or the **daily total for every engine together** would be passed
+(`budget`). The total is "All engines together" on the Engine page (`budgets.total`); left empty it is the sum of the engines' budgets.
+Answers already running count: each attempt, a stand-in's too, reserves its worst cost in Redis before it starts (`engine.reserve`: every
+round at 40,000 new input tokens, the prefix written once, the whole output room, two web searches; about $0.07 for the small model and a
+heavy question), atomically against both budgets and on both server workers, and gives it back when it ends; an attempt whose answer is thrown
+away still adds its cost to the day's spend. The worst overshoot: one answer can pass its reservation only by input beyond 40,000 tokens a
+round, so a day ends at most a few cents over the total, never by the number of answers running at once. Tests: `backend/tests/test_writer_cap.py`.
+
 **Account data stays home (W1b, PR "FinLit AI W1b").** The outside writer never receives the member's account data. Measured on the full
 request before the change (24 Dec 2026): no name, email, phone or member id was sent, but the plan was in the context line, five account tools
 were offered (get_my_portfolio, get_my_funds, get_my_watchlists, get_my_past_chats, get_my_exposure), a `<member_relation>` block (quantity,
@@ -161,10 +171,11 @@ Tests at the network layer, on every byte of every request (first turn, follow-u
 One step at a time; check each one before the next.
 1. **The key.** Console > FinLit AI > Engine, the list "Keys on the server": the writer's engine reads **key set**. If it reads "key missing",
    stop here and tell the team (the key goes only in `/opt/finlit/.env.aws`, never in the chat).
-   Any other engine that also reads "key set" needs its own budget in step 2. Otherwise it could answer with no cap once the first one is at its budget.
+   An engine with a key and no budget never answers (the cap fails closed), so only the engines given a budget in step 2 can be used.
 2. **The budget.** On the same page, "Who answers": the writer's engine alone. "Models": the small model (the cheapest in the list).
-   "Daily budget per engine": **2** for that engine (US dollars a day, India time); for any other engine with a key, a small budget such as 0.5.
-   Press Save. Check: under the budget it reads "spent today $0.00 of $2", and "Last changed" shows your name.
+   "Daily budget per engine": **2** for that engine (US dollars a day, India time), and "All engines together": **2**. Never 0 to mean
+   "no limit": 0 or empty means that engine does not answer. Press Save. Check: under the budget it reads "spent today $0.00 of $2", no
+   "Set a daily budget first" line for the writer's engine, and "Last changed" shows your name.
 3. **The switch.** Console > Data health > FinLit AI modes: press **Switch outside AI on** and confirm. Check: "Outside AI: on"; the row
    "FinLit AI answers" reads "Outside"; every other row still reads "Local". The server reads the modes once a minute, so wait one minute.
 4. **A live answer.** As a member on a paid plan, ask FinLit AI: "What is P/E, and why does it differ between banks and IT companies?" Check: a

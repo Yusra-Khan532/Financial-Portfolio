@@ -111,11 +111,20 @@ def clean_order(v: Any) -> List[str]:
     return seen + [e for e in ENGINES if e not in seen]
 
 
+TOTAL = "total"     # budgets["total"]: one daily cap for every engine together (the coordinator, 26 Dec 2026)
+
+
+def daily_total(cfg: Dict[str, Any]) -> float:
+    """The day's cap for all engines together: budgets["total"] when set, else the sum of the engines' own budgets (0: none set)."""
+    b = clean_budgets(cfg.get("budgets"))
+    return b.get(TOTAL) or round(sum(v for e, v in b.items() if e in ENGINES), 2)
+
+
 def clean_budgets(v: Any) -> Dict[str, float]:
     d = _json(v, {})
     out: Dict[str, float] = {}
     for e, x in d.items():
-        if e in ENGINES and isinstance(x, (int, float)) and not isinstance(x, bool) and x > 0:
+        if (e in ENGINES or e == TOTAL) and isinstance(x, (int, float)) and not isinstance(x, bool) and x > 0:
             out[e] = round(min(float(x), 10000.0), 2)
     return out
 
@@ -217,17 +226,118 @@ def wanted(cfg: Dict[str, Any], user_id: str, qtypes: Optional[List[str]] = None
     return "claude"
 
 
-def over_budget(cfg: Dict[str, Any], engine: str, spent: Optional[Dict[str, float]]) -> bool:
+# The daily cap fails closed (the coordinator, 24 Dec 2026: the cap is the owner's promise, $2 a day). An engine writes nothing when:
+#   1. its budget is 0 or not set ("no_budget": every engine is paid, so the switch alone never spends without a cap);
+#   2. today's spend cannot be read ("spend_unknown": Redis down, or a counter missing), where it used to count as "under the cap";
+#   3. its spend, with the answers already running (reserve() below) and one more answer's worst cost, would pass the budget ("budget").
+# In each case FinLit's own data answers, as at the budget before. Each engine has its own budget, and every engine together has one daily
+# total (budgets["total"], else the sum of the engines' budgets): an answer starts only under both, so the day's spend across engines never
+# passes the total by more than one answer's excess over its reservation.
+CAP_REASONS = ("no_budget", "spend_unknown", "budget")
+
+
+class Capped(Exception):
+    """No engine may start an answer under the daily cap (reason: one of CAP_REASONS); FinLit's own data answers (ask/ladder.reason_of)."""
+    def __init__(self, reason: str) -> None:
+        super().__init__(reason)
+        self.reason_code = reason
+
+
+def blocked(cfg: Dict[str, Any], engine: str, spent: Optional[Dict[str, float]], reserved: float = 0.0, one: float = 0.0) -> Optional[str]:
+    """Why `engine` may not start an answer now (one of CAP_REASONS), or None. `spent` is today's spend per engine (None: unreadable);
+    `reserved` what the answers already running may still cost; `one` this answer's worst cost (reserve_usd)."""
     cap = clean_budgets(cfg.get("budgets")).get(engine)
-    return bool(cap and spent and float(spent.get(engine, 0.0)) >= cap)
+    if not cap:
+        return "no_budget"
+    if spent is None or engine not in spent:
+        return "spend_unknown"
+    if float(spent[engine]) + reserved + one >= cap:
+        return "budget"
+    if any(e not in spent for e in ENGINES):
+        return "spend_unknown"
+    return "budget" if sum(float(spent[e]) for e in ENGINES) + reserved + one >= daily_total(cfg) else None
+
+
+def over_budget(cfg: Dict[str, Any], engine: str, spent: Optional[Dict[str, float]]) -> bool:
+    return blocked(cfg, engine, spent) is not None
+
+
+def cap_reason(st, cfg: Dict[str, Any], spent: Optional[Dict[str, float]]) -> Optional[str]:
+    """None when an engine with a key may answer; else why none may (the one the owner can act on first: a budget to set, then a spend that
+    cannot be read, then the budget reached). No key at all is the no-key rung, not this one (None)."""
+    have = [e for e, on in keys(st).items() if on]
+    why = [blocked(cfg, e, spent) for e in have]
+    if not have or None in why:
+        return None
+    return next(r for r in CAP_REASONS if r in why)
 
 
 def capped(st, cfg: Dict[str, Any], spent: Optional[Dict[str, float]]) -> bool:
-    """True when every engine with a key has a daily budget and has reached it: no written answer may start until midnight (India time), and
-    FinLit's own data answers instead (ask/api.py, reason "budget"). An engine with a key and no budget can still answer, so it is never capped;
-    no key at all is the no-key rung, not this one."""
-    have = [e for e, on in keys(st).items() if on]
-    return bool(have) and all(over_budget(cfg, e, spent) for e in have)
+    """True when no engine with a key may start an answer (cap_reason): FinLit's own data answers instead (ask/api.py) until the owner sets a
+    budget, the spend can be read again, or midnight (India time) for a budget reached."""
+    return cap_reason(st, cfg, spent) is not None
+
+
+# Answers already running count against the budget (the coordinator: one long answer, or several at once, must not overshoot by much). Each
+# attempt reserves its worst cost in Redis before it starts (both server workers see it), atomically against the budget, and gives it back
+# when it ends; the cost that is then recorded (ask/api.py record) replaces it. The worst cost of one answer, for a model: every tool round
+# it may take (budget.rounds, plus the writing round) at RESERVE_INPUT new input tokens, the cached prefix written once, the whole output
+# room, and two web searches (SYSTEM: "twice at most").
+RESERVE_INPUT = 40_000          # new input tokens per round (question, note, tool results; the prefix is cached)
+RESERVE_PREFIX = 21_000         # the cached prefix (instructions and tools, measured 24 Dec 2026: about 20,600 tokens), written once
+RESERVE_TTL = 300               # seconds a reservation lives if a worker dies before giving it back (an answer ends within 80 s + writing)
+
+
+def reserve_usd(model: str, rounds: int, max_tokens: int) -> float:
+    p, _ = prices_of(model)
+    turns = max(1, int(rounds)) + 1
+    return round((turns * RESERVE_INPUT * p[0] + RESERVE_PREFIX * p[0] * 1.25 + turns * int(max_tokens) * p[2]) / 1e6
+                 + 2 * WEB_PRICES[engine_of_model(model)], 6)
+
+
+async def reserve(redis, cfg: Dict[str, Any], engine: str, usd: float) -> Tuple[Optional[str], Optional[Tuple[str, str]]]:
+    """(why not, reservation keys): reserves `usd` for one attempt by `engine`, against its own budget and the daily total of every engine,
+    or says why it may not start (CAP_REASONS). Atomic across workers: the reservation is added first and the check made on totals that
+    include it, so two answers starting together cannot both slip under a budget. Any Redis failure: "spend_unknown" (nothing starts)."""
+    cap = clean_budgets(cfg.get("budgets")).get(engine)
+    if not cap:
+        return "no_budget", None
+    day, micro = today_ist(), int(round(usd * 1e6))
+    keys_ = (f"ask:reserved:{day}:{engine}", f"ask:reserved:{day}:{TOTAL}")
+    try:
+        async with redis.pipeline(transaction=True) as p:
+            for k in keys_:
+                p.incrby(k, micro)
+                p.expire(k, RESERVE_TTL)
+            for e in ENGINES:
+                p.hget(f"ask:usage:{day}:{e}", "spent_micro")
+            got = await p.execute()
+    except Exception:
+        log.warning("ask engine: the budget could not be checked, so no outside answer starts", exc_info=True)
+        return "spend_unknown", None
+    held, held_all, spent = int(got[0]), int(got[2]), {e: int(v or 0) for e, v in zip(ENGINES, got[4:])}
+    if spent[engine] + held > int(round(cap * 1e6)) or sum(spent.values()) + held_all > int(round(daily_total(cfg) * 1e6)):
+        await release(redis, keys_, micro)
+        return "budget", None
+    return None, keys_
+
+
+async def settle(redis, engine: str, usd: float) -> None:
+    """Adds the cost of an attempt that was thrown away to the engine's spend for the day (the budget reads it)."""
+    try:
+        await redis.hincrby(f"ask:usage:{today_ist()}:{engine}", "spent_micro", int(round(usd * 1e6)))
+    except Exception:   # nosec B110 - the next reserve() fails closed if Redis is down
+        log.warning("ask engine: a thrown-away attempt's cost could not be added to today's spend")
+
+
+async def release(redis, keys_: Optional[Tuple[str, ...]], micro: int) -> None:
+    if not keys_:
+        return
+    try:
+        for k in keys_:
+            await redis.decrby(k, micro)
+    except Exception:   # nosec B110 - the reservation expires on its own (RESERVE_TTL)
+        log.warning("ask engine: a budget reservation could not be given back (it expires in %ss)", RESERVE_TTL)
 
 
 def usable(st, cfg: Dict[str, Any], spent: Optional[Dict[str, float]] = None) -> List[str]:
@@ -296,7 +406,7 @@ def no_answer(result: Dict[str, Any]) -> Optional[str]:
 
 async def answer(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[str, Any]], emit, prefetched: Optional[List[Any]], effort: str,
                  claude_client, allow_fallback: bool = True, budget: Optional["service.Budget"] = None,
-                 spent: Optional[Dict[str, float]] = None, max_tokens: Optional[int] = None, on_failure=None) -> Dict[str, Any]:
+                 spent: Optional[Dict[str, float]] = None, max_tokens: Optional[int] = None, on_failure=None, redis=None) -> Dict[str, Any]:
     """One answer by `engine`, with the next engine of the fallback order standing in when the switch allows it (each stand-in tried once, in
     turn). Returns service.answer's result plus "engine" and "model" (and "fellBack", the engine that failed first); when every engine failed,
     the last provider error reaches the caller, or the last result with no text (the caller's no-model rungs answer then, ask/ladder.py).
@@ -305,7 +415,11 @@ async def answer(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[s
     Task #771 (FinLit AI B7, never a dead end): a stand-in also answers after a refusal with no text, an empty answer, a deadline with no text,
     and a failure after the first words (the half answer is cleared with "replace" and the stand-in writes it whole: never a half answer with an
     error under it). With no stand-in, a passing fault (busy, connection, timeout, 5xx) is asked once more on the same engine after a short
-    pause. Nothing new starts after STANDIN_BY seconds. `on_failure(engine, reason, exc)` hears each failure (counted, a refused key alerted)."""
+    pause. Nothing new starts after STANDIN_BY seconds. `on_failure(engine, reason, exc)` hears each failure (counted, a refused key alerted).
+
+    The daily cap: with `redis` (ask/api.py always passes it), every attempt, a stand-in's too, first reserves its worst cost (reserve()); an
+    engine that may not start is a failure with the cap's reason, and the next one is tried. An attempt whose result is thrown away still cost
+    money: its cost is added to that engine's spend for the day (the answer that is kept is recorded by ask/api.py's record())."""
     from . import ladder
     started = time.monotonic()
     wrote = False
@@ -331,14 +445,38 @@ async def answer(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[s
             wrote = False
         trial = copy.deepcopy(messages)
         late = time.monotonic() - started > 20
+        this = service.normal() if late and now != engine else budget
+        held, micro = None, 0
+        if redis is not None:
+            micro = int(round(reserve_usd(model_of(now, st, cfg), (this or service.normal()).rounds, max_tokens or st.ask_max_tokens) * 1e6))
+            stop, held = await reserve(redis, cfg, now, micro / 1e6)
+            if stop:
+                log.warning("ask engine: %s may not start an answer (%s)", NAMES.get(now, now), stop)
+                why, last_exc, last_result = stop, Capped(stop), None
+                first_failed = first_failed or now
+                if on_failure is not None:
+                    try:
+                        await on_failure(now, stop, None)
+                    except Exception:   # nosec B110 - hearing a failure never changes the answer
+                        pass
+                if stand_ins is None:
+                    stand_ins = [x for x in usable(st, cfg, spent) if x != engine] if cfg.get("fallback", True) else []
+                    queue += stand_ins
+                continue
         try:
-            result = await _run_one(now, st, cfg, gw, trial, watched, prefetched, effort, claude_client,
-                                    (service.normal() if late and now != engine else budget), max_tokens)
+            result = await _run_one(now, st, cfg, gw, trial, watched, prefetched, effort, claude_client, this, max_tokens)
         except provider_errors() as e:
+            await release(redis, held, micro)
+            if redis is not None and wrote:          # words were written, so tokens were paid for; their count is unknown: the reservation stays spent
+                await settle(redis, now, micro / 1e6)
             why, last_exc, last_result = ("after_words" if wrote else ladder.reason_of(e)), e, None
             if not allow_fallback:
                 raise
+        except BaseException:
+            await release(redis, held, micro)
+            raise
         else:
+            await release(redis, held, micro)
             why = no_answer(result)
             if why is None:
                 messages[:] = trial
@@ -346,6 +484,8 @@ async def answer(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[s
                 if first_failed:
                     out["fellBack"] = first_failed
                 return out
+            if redis is not None and allow_fallback:  # thrown away below (a stand-in or the data rung answers), but paid for
+                await settle(redis, now, cost(model_of(now, st, cfg), result.get("usage") or {}))
             last_exc, last_result = None, {**result, "engine": now, "model": model_of(now, st, cfg)}
             if not allow_fallback:
                 messages[:] = trial
@@ -415,9 +555,10 @@ def today_ist() -> str:
     return datetime.now(IST).date().isoformat()
 
 
-async def spent_today(redis) -> Dict[str, float]:
-    """Today's spend per engine in US dollars (India time), from the daily counters ask/api.py's record() keeps; read at most every 30 seconds.
-    An unreadable counter is 0 (a budget never stops answers because Redis did not answer)."""
+async def spent_today(redis) -> Optional[Dict[str, float]]:
+    """Today's spend per engine in US dollars (India time), from the daily counters ask/api.py's record() keeps; read at most every 30 seconds
+    (the hard check is reserve(), read fresh for every attempt). Unreadable: None, and nothing outside starts (the cap fails closed; it used
+    to count as 0)."""
     day = today_ist()
     if _spent["day"] == day and time.monotonic() - _spent["at"] < 30:
         return dict(_spent["value"])
@@ -427,7 +568,8 @@ async def spent_today(redis) -> Dict[str, float]:
             v = await redis.hget(f"ask:usage:{day}:{e}", "spent_micro")
             out[e] = int(v or 0) / 1e6
     except Exception:
-        log.warning("ask engine: today's spend could not be read", exc_info=True)
+        log.warning("ask engine: today's spend could not be read, so no outside answer starts", exc_info=True)
+        return None
     _spent.update(value=out, at=time.monotonic(), day=day)
     return dict(out)
 
@@ -467,8 +609,8 @@ def problems(body: EngineIn, have: Dict[str, bool]) -> Optional[Tuple[int, Dict[
         return 422, {"status": "bad_routes", "detail": f"Unknown question type or engine: {', '.join(bad)}."}
     if any(e not in ENGINES for e in body.order) or len(set(body.order)) != len(body.order):
         return 422, {"status": "bad_order", "detail": "The fallback order lists each engine at most once."}
-    if any(e not in ENGINES or not 0 <= v <= 10000 for e, v in body.budgets.items()):
-        return 422, {"status": "bad_budget", "detail": "A daily budget is from $0 (no cap) to $10,000, per engine."}
+    if any((e not in ENGINES and e != TOTAL) or not 0 <= v <= 10000 for e, v in body.budgets.items()):
+        return 422, {"status": "bad_budget", "detail": "A daily budget is from $0 to $10,000, per engine, plus one total for every engine together; an engine with no budget (or $0) does not answer."}
     if body.mode in ENGINES:
         used = {body.mode}
     elif body.mode == "both":
@@ -514,6 +656,9 @@ async def _state(request: Request) -> Dict[str, Any]:
             "prices": {**{k: list(v) for k, v in CLAUDE_MODELS.items()}, **{k: list(v) for k, v in OPENAI_MODELS.items()},
                        **{k: list(v) for k, v in PERPLEXITY_MODELS.items()}},
             "webPrices": WEB_PRICES, "routeTypes": list(ROUTE_TYPES), "usable": usable(st, cfg, {e: (today.get(e) or {}).get("cost", 0.0) for e in ENGINES}),
+            # why each engine with a key may not answer now (the Console says it in words): no_budget, spend_unknown, budget
+            "blocked": {e: why for e, on in keys(st).items() if on
+                        and (why := blocked(cfg, e, {x: (today.get(x) or {}).get("cost", 0.0) for x in ENGINES} if today is not None else None))},
             "today": today}
 
 
@@ -641,7 +786,7 @@ async def get_costs(request: Request, days: int = Query(30, ge=1, le=366), ctx: 
         return _reply({"status": "unavailable", "detail": "The cost table could not be read just now."}, 503)
     st = request.app.state.settings
     cfg = await setting(request.app.state.store.pool)
-    return _reply({**body, "budgets": clean_budgets(cfg.get("budgets")), "spentToday": await spent_today(request.app.state.store.redis),
+    return _reply({**body, "budgets": clean_budgets(cfg.get("budgets")), "spentToday": await spent_today(request.app.state.store.redis) or {},
                    "names": NAMES, "keys": keys(st)})
 
 
