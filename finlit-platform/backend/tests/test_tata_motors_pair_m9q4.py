@@ -134,3 +134,8 @@ def test_with_a_second_company_both_tata_motors_are_kept_and_the_other_too(q, wa
 @pytest.mark.parametrize("q", ["What is Tata Motors Finance's loan book?", "Tata Motors Finance NPA", "Tata Motors Capital results"])
 def test_a_subsidiary_finlit_does_not_list_is_not_the_pair(q):
     assert C.find(q, NAMES, SYMBOLS, limit=2) == []
+
+
+@pytest.mark.parametrize("q", ["Compare Tata Motors commercial vehicles with Ashok Leyland", "Tata Motors trucks vs Ashok Leyland"])
+def test_the_business_pick_keeps_the_other_companys_slot(q):
+    assert sorted(C.find(q, NAMES, SYMBOLS, limit=2)) == ["ASHOKLEY", "TMCV"]       # the coordinator's read: Ashok Leyland is never dropped
