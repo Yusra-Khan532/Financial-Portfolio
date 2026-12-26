@@ -24,7 +24,10 @@ def _latest(table: dict, key: str) -> Optional[float]:
 
 
 def _unit_apart(a: float, b: float) -> bool:
-    """True when two counts differ by about a power of ten (10x, 100x, 1000x, within 20%): a crore/lakh/rupee slip, never a share issue. Pure."""
+    """True when two counts differ by about a power of ten (10x, 100x, 1000x, within 20%). Read as a crore/lakh/rupee slip, so such a quarter's
+    count is not used. Not always one: a 10-for-1 split (face value 10 to 1) since the last annual accounts is exactly 10x too, and such a company
+    is still refused here, as it was before task #938. What clears it is a known corporate action explaining the ratio (task #935's split and
+    bonus clause, claude/share-ex-day-935), meant to sit on top of this rule. Pure."""
     if not a or not b:
         return False
     ratio = max(abs(a), abs(b)) / min(abs(a), abs(b))
@@ -44,7 +47,8 @@ def _latest_with_end(table: dict, key: str):
 
 def _share_counts(yearly_pl: dict, quarterly_pl: dict) -> List[dict]:
     """The diluted share counts the statements state, newest period end first: the latest quarter's (only when it ends on or after the latest
-    year's end, and is not a power of ten off the year's: a unit slip) and the latest year's. Pure: tested."""
+    year's end, and is not a power of ten off the year's: read as a unit slip; a 10-for-1 split also looks so, see _unit_apart) and the latest
+    year's. Pure: tested."""
     y = _latest_with_end(yearly_pl, "diluted_shares_cr")
     q = _latest_with_end(quarterly_pl, "diluted_shares_cr")
     out: List[dict] = []
