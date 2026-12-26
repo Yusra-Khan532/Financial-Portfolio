@@ -1877,7 +1877,8 @@
    "effective": "2009-12-03",
    "source": "s59",
    "other_dates": "31 March 2010 was the deadline for full compliance; brokers were to implement immediately",
-   "applies_to": "stock brokers and their clients' inactive trading accounts"
+   "applies_to": "stock brokers and their clients' inactive trading accounts",
+   "effective_basis": "issue"
   },
   {
    "id": "r13",
