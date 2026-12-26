@@ -98,7 +98,8 @@ ROSE_YOY_FELL_QOQ = _q([2400, 2300, 2500, 2700, 2600], [700, 640, 720, 800, 750]
 def test_a_why_answer_states_the_held_change_and_says_plainly_no_reason_is_held():
     head, shows = X.why_lines("Freshfield Power Ltd", X.quarter_rows(FELL, False), "Why did Freshfield Power's profit fall?")
     assert head.startswith("In the Sep 2026 quarter, Freshfield Power Ltd's net profit fell 19.2% on the Sep 2025 quarter, to ₹210 Cr.")
-    assert "FinLit holds no reason stated by Freshfield Power Ltd for the change" in head and head.endswith("quarter ended 30 Sep 2026]")
+    assert "The figures read here don't give a reason; the results press release and the call for the Sep 2026 quarter may." in head
+    assert head.endswith("quarter ended 30 Sep 2026]") and "FinLit holds no reason" not in head
     assert shows[0].startswith("What the figures show: Revenue rose 4.2% on a year earlier while net profit fell 19.2% on a year earlier: the difference lies below the revenue line")
     assert all(x.endswith("quarter ended 30 Sep 2026]") for x in shows)
     assert not any(w in " ".join([head, *shows]).lower() for w in ("because", "due to", "driven by"))       # no cause is supplied
@@ -274,11 +275,12 @@ def test_a_blank_measure_says_so_in_the_first_line_and_names_where_it_is():
         "FinLit's KPI registry holds no filed Gross NPA for Sahyog Bank Ltd; the company prints it in its quarterly results filing and investor "
         "presentation, which FinLit has not read for it yet. [FinLit KPI registry] FinLit's KPI registry holds no filed Net NPA for Sahyog Bank Ltd; "
         "the company prints it in its quarterly results filing and investor presentation, which FinLit has not read for it yet. [FinLit KPI registry] "
-        "FinLit holds no reason stated by Sahyog Bank Ltd for the change.")
+        "The figures read here don't give a reason; the results press release and the call may.")
     assert X.measure_items("Sahyog Bank Ltd", BANK_BLOCK, "How is Sahyog Bank doing?", False) == []      # no registry measure asked
     assert X.measure_items("Sahyog Bank Ltd", {}, "Sahyog Bank bad loans going up?", False)[0]["text"].startswith(
         "FinLit's KPI registry holds no bad-loan figures (gross and net NPA) for Sahyog Bank Ltd; the company prints them")    # no row at all
     assert X.measure_items("Sahyog Bank Ltd", {}, "Sahyog Bank CASA?", False) == []
+    assert X.measure_items("Freshfield Power Ltd", {}, "Freshfield Power bad loans?", False, lender=False) == []    # lenders only
 
 
 async def test_the_default_reads_the_registry_served_row_for_a_measure_and_leads_with_it(three, monkeypatch):
@@ -296,26 +298,55 @@ async def test_the_default_reads_the_registry_served_row_for_a_measure_and_leads
     assert "/api/kpi-registry/company/SBANK" in gw.asked and ("get_kpis", {"symbol": "SBANK"}) in card["calls"]
 
 
-async def test_before_the_annual_report_gives_the_sectors_reading_points_or_says_none_is_held(three, monkeypatch):
-    import finlit.ask.ladder as L
-    monkeypatch.setattr(L, "industry_doc", lambda text: "nbfc" if "Finance" in text else None)
+async def test_before_the_annual_report_gives_the_reading_points_of_the_companys_own_learn_docs(three, monkeypatch):
     piece = {"text": "Read the loan book's growth, its gross and net stage 3 assets, and the cost of borrowing first.", "doc": "NBFCs",
              "heading": "Reading an NBFC's report", "cite": "FinLit Learn: NBFCs › Reading an NBFC's report · 20 Dec 2026"}
+    nbfc = {"sector": "Financial Services", "industry": "Finance", "basic_industry": "Non Banking Financial Company (NBFC)"}
+    docs = X.learn_docs_for(nbfc)
+    assert docs and docs[0].endswith("/non-banking-financial-company") and docs[1].endswith("/finance")    # the sub-industry's first
     routes = dict(ROUTES)
-    routes["/api/stocks/FRPOWER"] = dict(SUMMARY, profile={"name": "Freshfield Power Ltd", "industry": "Finance", "sector": "Financial Services"})
+    routes["/api/taxonomy/company/FRPOWER"] = nbfc
 
     class LearnGW(GW):
         async def json(self, path, subject=""):
             self.asked.append(path)
             if path == "/api/learn/pieces":
-                return {"pieces": [piece]} if subject.get("id") == "nbfc" else {}
+                return {"pieces": [piece]} if subject.get("id") == docs[0] else {}
             return self.routes.get(path, {})
-    card = await X.default_card(LearnGW(routes), "What should I understand about Freshfield Power before reading its annual report?", "FRPOWER")
-    assert card["text"].startswith("Before Freshfield Power Ltd's annual report: what FinLit Learn's Finance guide says to read first")
+    q = "What should I understand about Freshfield Power before reading its annual report?"
+    card = await X.default_card(LearnGW(routes), q, "FRPOWER")
+    assert card["text"].startswith("Before Freshfield Power Ltd's annual report: what FinLit Learn's Non Banking Financial Company (NBFC) guide says")
     assert "- Read the loan book's growth, its gross and net stage 3 assets, and the cost of borrowing first. (FinLit Learn: NBFCs" in card["text"]
-    monkeypatch.setattr(L, "industry_doc", lambda text: None)
-    none = await X.default_card(LearnGW(routes), "What should I understand about Freshfield Power before reading its annual report?", "FRPOWER")
-    assert none["text"].startswith("FinLit Learn holds no reading guide for Finance yet.")      # opens but says so in its first line
+
+    class Slow(LearnGW):
+        async def json(self, path, subject=""):
+            return {} if path == "/api/learn/pieces" else await super().json(path, subject)
+    held = await X.default_card(Slow(routes), q, "FRPOWER")                       # a guide is held but sent nothing back: never "no guide"
+    assert "holds no reading guide" not in held["text"] and docs[0] in held["text"].split("\n")[0]
+    routes["/api/taxonomy/company/FRPOWER"] = {"sector": "Nowhere", "industry": "Nothing", "basic_industry": "None at all"}
+    none = await X.default_card(LearnGW(routes), q, "FRPOWER")
+    assert none["text"].startswith("FinLit Learn holds no reading guide for None at all yet.")
+
+
+def test_every_published_learn_doc_is_found_from_a_company_of_its_classification():
+    # the coordinator's point 1: "no guide" is said for no classification that has one. Every sub-industry of the tree, as a company's
+    # classification row: its published sub-industry doc and its published industry doc are found, sub-industry first
+    from finlit.learn import tree
+    by = tree.by_id()
+    subs = [d for d in tree.doc_list() if d.get("level") == "sub"]
+    assert len(subs) > 50
+    for d in subs:
+        row = {"sector": d["sector"], "industry": d["industry"], "basic_industry": d["sub"]}
+        got = X.learn_docs_for(row)
+        chain = [x for x in tree.chain(d["doc_id"]) if x.get("level") in ("sub", "industry") and x.get("phase") == 1 and x.get("slug")]
+        assert got == [x["slug"] for x in sorted(chain, key=lambda x: x["level"] != "sub")], (d["doc_id"], got)
+    live = [d for d in tree.doc_list() if d.get("level") in ("sub", "industry") and d.get("phase") == 1 and d.get("slug")]
+    found = {slug for d in subs for slug in X.learn_docs_for({"sector": d["sector"], "industry": d["industry"], "basic_industry": d["sub"]})}
+    assert {d["slug"] for d in live} <= found
+    for words in (("Financial Services", "Finance", "Non Banking Financial Company (NBFC)"), ("Information Technology", "IT - Software",
+                  "Computers - Software & Consulting"), ("Consumer Services", "Leisure Services", "Hotels & Resorts"),
+                  ("Consumer Services", "Retailing", "E-Retail/ E-Commerce")):
+        assert X.learn_docs_for(dict(zip(("sector", "industry", "basic_industry"), words))), words
 
 
 LOSS = _q([400, 380, 350, 330, 320], [10, -5, -20, -25, -30], [-15, -30, -45, -50, -60])
@@ -329,7 +360,7 @@ def test_a_loss_on_both_sides_is_worded_as_the_loss_widening_with_the_no_reason_
                                                              "Sep 2025 quarter to ₹60 Cr, on revenue down 20.0%.")
     head, shows = X.why_lines("Orion Chemicals Ltd", rows, "why is everyone worried about Orion Chemicals")
     assert head.startswith("In the Sep 2026 quarter, Orion Chemicals Ltd's net loss widened from ₹15 Cr in the Sep 2025 quarter to ₹60 Cr. "
-                           "FinLit holds no reason stated by Orion Chemicals Ltd for the change")
+                           "The figures read here don't give a reason; the results press release and the call for the Sep 2026 quarter may.")
     assert shows[1] == ("What the figures show: Operating profit swung to a loss of ₹30 Cr, from a profit of ₹10 Cr in the Sep 2025 quarter. "
                         "[FinLit company report, quarterly results · consolidated, quarter ended 30 Sep 2026]")
     assert "%" not in X.loss_change(np_) and X._shown("eps", -6.0) == "−₹6.00" and "| EPS | −₹4.00 |" not in X.table(rows)
@@ -401,7 +432,7 @@ async def test_a_measure_named_leads_with_that_measure_from_held_data_or_says_fi
     card = await X.default_card(GW(MROUTES), question, "FRPOWER")
     assert card is not None and card["text"].startswith(starts), card and card["text"][:300]
     if question.startswith("Why"):
-        assert "FinLit holds no reason stated by Freshfield Power Ltd for the change." in card["text"].split("\n")[0]
+        assert "The figures read here don't give a reason; the results press release and the call may." in card["text"].split("\n")[0]
 
 
 async def test_a_lenders_margin_is_its_registry_nim_or_a_first_line_naming_the_filing(three, monkeypatch):
@@ -427,3 +458,31 @@ async def test_a_measure_word_with_nothing_held_and_no_place_named_does_not_open
                                       "How is Titan Company valued against its history?"])
 def test_a_measure_over_time_is_not_a_one_figure_lookup(question):
     assert X.default_opens(question)
+
+
+
+def test_a_run_of_quarters_is_said_only_when_the_filed_quarters_follow_each_other():
+    gap = dict(BANK_BLOCK, company={"name": "Sahyog Bank Ltd", "symbol": "SBANK", "kpis": {
+        "gnpa": [_cell("Q2 FY27", 2.1, "2026-10-18", 12), _cell("Q4 FY26", 2.3, "2026-04-20", 11), _cell("Q2 FY26", 2.5, "2025-10-18", 12)]}})
+    lead = X.measure_items("Sahyog Bank Ltd", gap, "Is Sahyog Bank's gross NPA going down?", False)[0]["text"]
+    assert lead.startswith("Sahyog Bank Ltd's Gross NPA fell from 2.30% in Q4 FY26 to 2.10% in Q2 FY27 [") and "in each of the last" not in lead
+    assert X.consecutive([{"quarter": "Q2 FY27"}, {"quarter": "Q1 FY27"}, {"quarter": "Q4 FY26"}])
+    assert not X.consecutive([{"quarter": "Q2 FY27"}, {"quarter": "Q4 FY26"}]) and not X.consecutive([{"quarter": "Sep 2026"}, {"quarter": "x"}])
+    assert X.consecutive([{"periodEnd": "2026-09-30"}, {"periodEnd": "2026-06-30"}])
+
+
+def test_a_measure_wins_over_a_reading_question_unless_the_annual_report_is_named():
+    assert X.lead_of("What should I check in Freshfield Power's order book?") == "measure"
+    assert X.lead_of("What should I check before reading Freshfield Power's annual report?") == "reading"
+    assert X.lead_of("What should I understand about Freshfield Power?") == "reading"
+
+
+def test_valuation_with_no_pe_history_says_so_plainly():
+    items = X.part_items("Freshfield Power Ltd", "FRPOWER", "valuation", FULL, {}, False, "How is Freshfield Power valued?")
+    assert items[0]["text"] == "FinLit holds no P/E history for Freshfield Power Ltd yet. FinLit's own figures for Freshfield Power Ltd follow."
+
+
+async def test_the_default_goes_through_the_cards_advice_guard(three, monkeypatch):
+    import finlit.ask.cards as cards
+    monkeypatch.setattr(cards, "passes_guard", lambda card: None)                  # a text the guard refuses is never returned
+    assert await X.default_card(GW(ROUTES), "Tell me about Freshfield Power.", "FRPOWER") is None

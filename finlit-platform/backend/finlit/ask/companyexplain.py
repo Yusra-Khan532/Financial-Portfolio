@@ -454,6 +454,7 @@ def default_opens(question: str) -> bool:
 # the coordinator's (b), 26 Dec 2026: a measure asked ("bad loans going up or down") is read from the Industry KPI registry's served row for
 # the company; "before reading its annual report" gets the sector's reading points from FinLit Learn, tied to the company's held figures
 _BAD_LOANS = re.compile(r"\bbad loans?\b|\bnpas?\b|\bnon[- ]performing\b|\basset quality\b|\bstressed (?:loans?|assets?)\b", re.I)
+_REPORT = re.compile(r"\bannual report\b|\bbefore (?:reading|i read|looking at)\b", re.I)
 _READING = re.compile(r"\bannual report\b|\bbefore (?:reading|i read|looking at)\b|\bwhat should i (?:understand|know|look (?:at|for)|check|read)\b|"
                       r"\bhow (?:do i|to|should i) read\b", re.I)
 _SHORT = re.compile(r"\bfew lines\b|\bin short\b|\bbriefly\b|\bin brief\b|\bone line\b|\bin a (?:line|sentence|nutshell)\b|\bquick summary\b|"
@@ -476,9 +477,15 @@ PARTS: Tuple[Tuple[str, Any], ...] = tuple((k, re.compile(v, re.I)) for k, v in 
 ))
 # where each part is printed when FinLit holds it for no company page: named in the first line of an answer that cannot give it
 WHERE = {"segment": "its annual report's segment note and its investor presentation", "order_book": "its investor presentation and its "
-         "quarterly results press release", "margin": "its quarterly results filing and investor presentation", "valuation": "FinLit's company page "
-         "once its ratios are read", "debt": "its annual report's balance sheet", "cash_flow": "its annual report's cash flow statement",
+         "quarterly results press release", "margin": "its quarterly results filing and investor presentation", "debt": "its annual report's balance sheet", "cash_flow": "its annual report's cash flow statement",
          "capex": "its annual report's cash flow statement", "working_capital": "its annual report's balance sheet"}
+
+
+def no_reason(period: Optional[str]) -> str:
+    """The coordinator's point 3 (26 Dec 2026): FinLit keeps results press releases, presentations and call transcripts for many companies, so
+    "FinLit holds no reason" may be untrue; the answer says only what was read. Pure: tested."""
+    when = f" for {period}" if period else ""
+    return f"The figures read here don't give a reason; the results press release and the call{when} may."
 
 
 def measure_parts(question: str) -> List[str]:
@@ -506,7 +513,7 @@ def part_items(name: str, sym: str, part: str, fin: Dict[str, Any], ratios: Dict
     from .cards import LENDER_RATIO_WHY, NOT_FOR_LENDERS
     basis = str(((fin or {}).get("meta") or {}).get("statement") or "")
     b = f" · {basis}" if basis else ""
-    why = f" FinLit holds no reason stated by {name} for the change." if _WHY.search(question or "") else ""
+    why = " " + no_reason(None) if _WHY.search(question or "") else ""
 
     def item(part_, text):
         return {"part": part_, "text": text, "source": "FinLit company report", "date": None}
@@ -517,9 +524,10 @@ def part_items(name: str, sym: str, part: str, fin: Dict[str, Any], ratios: Dict
         first = lines[0][2:] if lines[0].startswith("- ") else lines[0]
         return [item("lead", f"{head}{first}{why}")] + [item("points", x[2:] if x.startswith("- ") else x) for x in lines[1:]]
     not_held = [item("lead", f"FinLit's company report holds no {part.replace('_', ' ')} figures for {name}; {WHERE.get(part, 'its filings')} "
-                f"print{'s' if part in ('valuation',) else ''} them. FinLit's own figures for {name} follow.")]
+                f"print them. FinLit's own figures for {name} follow.")]
     if part == "valuation":
-        return lead_and(VC.pe_lines(ratios, VC.years_asked(question)), f"{name}'s valuation, from FinLit's company report: ") or not_held
+        return lead_and(VC.pe_lines(ratios, VC.years_asked(question)), f"{name}'s valuation, from FinLit's company report: ") or \
+            [item("lead", f"FinLit holds no P/E history for {name} yet. FinLit's own figures for {name} follow.")]
     if part == "debt":
         lines = VC.debt_lines(fin, ratios, bool(re.search(r"\bservic\w*|\bcoverage\b|\binterest\b", question or "", re.I)))
         if lender:
@@ -587,14 +595,36 @@ def sector_line(name: str, sym: str, profile: Dict[str, Any], as_of: Optional[st
     return f"{name} is in {where}. [FinLit's {sym} company page" + (f", {_day(as_of)}" if as_of else "") + "]"
 
 
-def measure_items(name: str, block: Dict[str, Any], question: str, ask_why: bool) -> List[Dict[str, Any]]:
+def _q_index(c: Dict[str, Any]) -> Optional[int]:
+    """A filed cell's quarter as a running number (its period end's year and month, else its "Q2 FY27" label). Pure."""
+    end = str(c.get("periodEnd") or "")[:10]
+    try:
+        d = date.fromisoformat(end)
+        return d.year * 4 + (d.month - 1) // 3
+    except ValueError:
+        pass
+    m = re.match(r"^\s*Q([1-4])\s*FY\s*'?(\d{2,4})\s*$", str(c.get("quarter") or ""), re.I)
+    if not m:
+        return None
+    fy = int(m.group(2)) % 100
+    return fy * 4 + int(m.group(1))
+
+
+def consecutive(cells: Sequence[Dict[str, Any]]) -> bool:
+    """The coordinator's point 2: the filed cells (newest first) are quarters that follow each other, with none missing between them (SBI and
+    Kotak hold 3 of 5). Pure: tested."""
+    ix = [_q_index(c) for c in cells]
+    return len(ix) >= 2 and all(x is not None for x in ix) and all(a - b == 1 for a, b in zip(ix, ix[1:]))
+
+
+def measure_items(name: str, block: Dict[str, Any], question: str, ask_why: bool, lender: bool = True) -> List[Dict[str, Any]]:
     """The lead, points and definition for a measure asked, from the registry's served company block: the direction over the filed quarters
     (newest first, at most five), each quarter with its filing and page; a blank measure says so in the first line and names the filing that
     prints it. Empty: no registry measure of this company's industry is asked. Pure: tested."""
     from . import kpicards as KC
     row = (block or {}).get("company") or {}
     defs = {k["id"]: k for k in (block or {}).get("kpis") or []}
-    if (not row or not defs) and _BAD_LOANS.search(question or ""):     # no registry row at all: what is not held, said first, and where it is
+    if (not row or not defs) and lender and _BAD_LOANS.search(question or ""):    # a lender with no registry row: what is not held, and where
         return [{"part": "lead", "text": f"FinLit's KPI registry holds no bad-loan figures (gross and net NPA) for {name}; the company prints "
                  f"them in its quarterly results filing. FinLit's own figures for {name} follow.", "source": "FinLit KPI registry", "date": None}]
     if not row or not defs:
@@ -627,7 +657,8 @@ def measure_items(name: str, block: Dict[str, Any], question: str, ask_why: bool
             vals = [c["value"] for c in cells if isinstance(c.get("value"), (int, float))]
             down, up = all(a < b for a, b in zip(vals, vals[1:])), all(a > b for a, b in zip(vals, vals[1:]))
             way = "fell" if new["value"] < cells[1]["value"] else ("rose" if new["value"] > cells[1]["value"] else "held")
-            run = f", {'down' if down else 'up'} in each of the last {len(vals) - 1} quarters" if (down or up) and len(vals) >= 3 else ""
+            run = (f", {'down' if down else 'up'} in each of the last {len(vals) - 1} quarters" if (down or up) and len(vals) >= 3
+                   and consecutive([c for c in cells if isinstance(c.get("value"), (int, float))]) else "")
             heads.append(f"{name}'s {label} {way} from {cells[1]['valueText']} in {cells[1]['quarter']} to {new['valueText']} in {new['quarter']}{run} "
                          f"[{KC.cite(new)}].")
         else:
@@ -638,7 +669,8 @@ def measure_items(name: str, block: Dict[str, Any], question: str, ask_why: bool
         d = (defs.get(k) or {}).get("definition")
         if d:
             out.append({"part": "define", "text": f"{label}: {d} [FinLit KPI registry: {label}]", "source": "FinLit KPI registry", "date": None})
-    lead = " ".join(heads) + (f" FinLit holds no reason stated by {name} for the change." if ask_why else "")
+    newest = next((KC._filed(row, k)[0]["quarter"] for k in kpis[:2] if KC._filed(row, k)), None)
+    lead = " ".join(heads) + (" " + no_reason(newest) if ask_why else "")
     return [{"part": "lead", "text": lead, "source": "FinLit KPI registry", "date": None}] + out
 
 
@@ -650,7 +682,7 @@ async def special_items(gw: Any, question: str, name: str, sym: str, summary: Di
     try:
         if lead_kind == "measure":
             block = await gw.json(f"/api/kpi-registry/company/{sym}", subject="The KPI registry")
-            got = measure_items(name, block if isinstance(block, dict) else {}, question, bool(_WHY.search(question or "")))
+            got = measure_items(name, block if isinstance(block, dict) else {}, question, bool(_WHY.search(question or "")), lender)
             if got:
                 return got
             parts = measure_parts(question)
@@ -659,15 +691,23 @@ async def special_items(gw: Any, question: str, name: str, sym: str, summary: Di
             ratios = await gw.json(f"/api/stocks/{sym}/ratios", subject="The ratios") if parts[0] in ("valuation", "debt") else {}
             return part_items(name, sym, parts[0], fin or {}, ratios if isinstance(ratios, dict) else {}, lender, question) or None
         prof = summary.get("profile") or {}
-        from .ladder import industry_doc, piece_text
-        doc = industry_doc(" ".join(str(prof.get(k) or "") for k in ("subIndustry", "industry", "sector")))
-        got = await gw.json("/api/learn/pieces", {"q": "what to read in the annual report key measures", "id": doc, "limit": 3}) if doc else None
-        pieces = [p for p in ((got or {}).get("pieces") or []) if isinstance(p, dict) and piece_text(p)][:3]
-        ind = str(prof.get("industry") or prof.get("sector") or "its industry")
-        if not pieces:
+        from .ladder import piece_text
+        tax = await gw.json(f"/api/taxonomy/company/{sym}", subject="The classification")
+        docs = learn_docs_for(tax if isinstance(tax, dict) else {})
+        pieces: List[Dict[str, Any]] = []
+        for slug in docs:                           # the sub-industry's doc first, then the industry's
+            got = await gw.json("/api/learn/pieces", {"q": "what to read in the annual report key measures", "id": slug, "limit": 3})
+            pieces = [p for p in ((got or {}).get("pieces") or []) if isinstance(p, dict) and piece_text(p)][:3]
+            if pieces:
+                break
+        ind = str((tax or {}).get("basic_industry") or (tax or {}).get("industry") or prof.get("industry") or "its industry")
+        if not docs:
             return [{"part": "lead", "text": f"FinLit Learn holds no reading guide for {ind} yet. In {name}'s annual report, the Management "
                      f"Discussion and Analysis section sets out the business, its risks and the year's figures; FinLit's figures for {name} follow.",
                      "source": "FinLit Learn", "date": None}]
+        if not pieces:            # a guide is held, but none of its pieces came back in time: never "no guide", the page is named
+            return [{"part": "lead", "text": f"FinLit Learn's {ind} guide sets out what to read in {name}'s annual report (finlitventures.com"
+                     f"{docs[0]}); FinLit's figures for {name} follow.", "source": "FinLit Learn", "date": None}]
         lead = f"Before {name}'s annual report: what FinLit Learn's {ind} guide says to read first, with {name}'s latest held figures below."
         return [{"part": "lead", "text": lead, "source": "FinLit Learn", "date": None}] + \
             [{"part": "points", "text": f"{piece_text(p)} ({p.get('cite') or 'FinLit Learn'})", "source": "FinLit Learn", "date": None} for p in pieces]
@@ -675,14 +715,28 @@ async def special_items(gw: Any, question: str, name: str, sym: str, summary: Di
         return None if lead_kind == "measure" else []
 
 
+def learn_docs_for(tax: Dict[str, Any]) -> List[str]:
+    """The FinLit Learn docs of a company's classification (its company_classification row, as /api/taxonomy/company serves it): the
+    sub-industry's doc first, then the industry's, those that are published (phase 1, with a page), as learn_api._sub_id and tree.chain place
+    them (filingday.industry_docs does the same). Empty: no published doc in the company's chain. Pure: tested."""
+    from ..learn import api as learn_api, tree
+    sub = learn_api._sub_id({k: tax.get(k) for k in ("sector", "industry", "basic_industry")})
+    if not sub:
+        return []
+    chain = [d for d in tree.chain(sub) if d.get("level") in ("sub", "industry") and d.get("phase") == 1 and d.get("slug")]
+    return [str(d["slug"]) for d in sorted(chain, key=lambda d: d["level"] != "sub")]
+
+
 def lead_of(question: str) -> str:
     """The lead the question's own shape asks for: "why" (why did profit fall, kyun gira), "quarter" (the quarter, results, numbers, recent
     performance, how is it doing), else "business" (tell me about X, a bare name). Pure: tested."""
     q = question or ""
+    if _REPORT.search(q):                    # the annual report or "before reading" named: the sector's reading points
+        return "reading"
+    if asks_measure(q):                      # a measure wins over "what should I check in X's order book" (the coordinator's point 5)
+        return "measure"
     if _READING.search(q):
         return "reading"
-    if asks_measure(q):
-        return "measure"
     if _WHY.search(q):
         return "why"
     return "quarter" if _QUARTERISH.search(q) else "business"
@@ -714,8 +768,7 @@ def why_lines(name: str, rows: Sequence[Dict[str, Any]], question: str) -> Optio
         lost = loss_change(r) or loss_change(r, "quarter")
         if not lost:
             return None
-        head = (f"In the {r['period']} quarter, {name}'s {lost}. FinLit holds no reason stated by {name} for the change; the figures below "
-                f"show where it sits. {cite}")
+        head = f"In the {r['period']} quarter, {name}'s {lost}. {no_reason('the ' + str(r['period']) + ' quarter')} {cite}"
         rev = by.get("revenue")
         shows = []
         if key != "revenue" and rev is not None and rev["yoy"] is not None:
@@ -736,7 +789,7 @@ def why_lines(name: str, rows: Sequence[Dict[str, Any]], question: str) -> Optio
         head = f"In the {r['period']} quarter, {name}'s {measure} {move(r['yoy'], 'the ' + str(r['year_period']) + ' quarter')}, to {now}."
     else:
         head = f"In the {r['period']} quarter, {name}'s {measure} {move(r['qoq'], 'the quarter before (' + str(r['before_period']) + ')')}, to {now}."
-    head += f" FinLit holds no reason stated by {name} for the change; the figures below show where it sits. {cite}"
+    head += f" {no_reason('the ' + str(r['period']) + ' quarter')} {cite}"
     shows: List[str] = []
     rev = by.get("revenue")
     if key != "revenue" and rev is not None and rev["yoy"] is not None and r["yoy"] is not None:
@@ -804,7 +857,8 @@ async def default_card(gw: Any, question: str, sym: str) -> Optional[Dict[str, A
     if asks_about_company(question, names, symbols) != sym:   # two companies, another one, or none named: never a guess (A1, #2621)
         return None
     card = await _explain(gw, question, sym, lead_of(question), short=asks_short(question))
-    if card is None:
+    from .cards import passes_guard
+    if passes_guard(card) is None:           # the same advice guard as every card (OWN-AI's review: the ladder returns before its own guards)
         return None
     calls = [("get_company_card", {"symbol": sym}), ("get_financials", {"symbol": sym}), ("get_company_brief", {"symbol": sym})]
     kind = lead_of(question)
