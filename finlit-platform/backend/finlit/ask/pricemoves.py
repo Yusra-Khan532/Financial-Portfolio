@@ -58,7 +58,7 @@ IT = re.compile(r"\bIT\b|\b[Ii]nformation [Tt]echnology\b|\b[Ss]oftware (?:stock
 GROUP = re.compile(r"\b(?:stocks|shares|companies|names|scrips|counters)\b", re.I)
 MOVE = re.compile(r"\b(?:perform\w*|did|done|doing|moved?|moves|movement|returns?|returned|gained|gains?|fell|fall(?:en)?|rose|risen|rise|up|down|"
                   r"change[ds]?|best|worst|gainers|losers|rall(?:y|ied)|slid|dropped|drop)\b", re.I)
-NOT_THIS = re.compile(r"\b(?:should|buy|sell|will|would|forecast\w*|predict\w*|expect\w*|target|next|why|dividends?|debt|profit|revenue|results?|"
+NOT_THIS = re.compile(r"\b(?:should|buy|sell|will|would|forecast\w*|predict\w*|expect\w*|target|next|dividends?|debt|profit|revenue|results?|"
                       r"p/?e|valuation|my portfolio)\b", re.I)
 MONTHS = re.compile(r"\b(?:(?:last|past|previous|over the)\s+)?(one|two|three|six|nine|twelve|1|2|3|6|9|12)\s+months?\b|\b(?:last|past|previous)\s+"
                     r"(month|quarter|year|12 months)\b|\b(?:over|in)\s+(?:the\s+)?(?:last|past)\s+(month|quarter|year)\b", re.I)
@@ -72,17 +72,21 @@ MON = {m: i for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "ju
 def period_of(question: str, today: Optional[date] = None) -> Optional[Dict[str, Any]]:
     """The period a question names: {"months": n} | {"days": n} | {"since": date}, with "said" (the words the card repeats); None when it names
     none. "since April" is 1 April of the latest year not after today; "this year" is 1 January. Pure: tested."""
-    today = today or date.today()
+    if today is None:
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        today = datetime.now(ZoneInfo("Asia/Kolkata")).date()
     q = question or ""
     m = SINCE.search(q)
     if m:
         mon = MON[m.group(1).lower()[:3]]
         year = int(m.group(2)) if m.group(2) else (today.year if mon <= today.month else today.year - 1)
         d = date(year, mon, 1)
-        return {"months": 0, "days": 0, "since": d, "said": f"since {d.day} {d:%B %Y}"}
+        return {"months": 0, "days": 0, "since": d, "said": f"since {d.day} {d:%B %Y}", "opener": f"Since {d.day} {d:%B %Y}"}
     if THIS_YEAR.search(q):
         d = date(today.year, 1, 1)
-        return {"months": 0, "days": 0, "since": d, "said": f"this year (since 1 January {today.year})"}
+        return {"months": 0, "days": 0, "since": d, "said": f"this year (since 1 January {today.year})",
+                "opener": f"This year (since 1 January {today.year})"}
     m = WEEKS.search(q)
     if m:
         n = int(m.group(1)) if m.group(1) and m.group(1).isdigit() else WORDS.get((m.group(1) or "one").lower(), 1)
@@ -91,19 +95,25 @@ def period_of(question: str, today: Optional[date] = None) -> Optional[Dict[str,
     if m:
         w = next(g for g in m.groups() if g).lower()
         n = int(w) if w.isdigit() else WORDS[w]
-        return {"months": n, "days": 0, "since": None, "said": f"the last {n} month{'s' if n != 1 else ''}" if n != 12 else "the last 12 months"}
+        return {"months": n, "days": 0, "since": None, "said": "the last month" if n == 1 else f"the last {n} months"}
     return None
 
 SQL = ("WITH mem AS (SELECT m.symbol FROM index_members m LEFT JOIN company_classification cc ON cc.symbol = m.symbol "
        "WHERE m.index_code = $1 AND ($3::text[] IS NULL OR cc.industry = ANY($3::text[]) OR cc.sector = ANY($3::text[]))), "
-       "lastd AS (SELECT max(p.day) AS d1 FROM price_daily p JOIN mem ON mem.symbol = p.symbol WHERE p.day > CURRENT_DATE - 15) "
-       "SELECT mem.symbol, c.name, z.d0, z.c0, z.d1, z.c1, z.step, (SELECT d1 FROM lastd) AS asof, "
-       "COALESCE($5::date, ((SELECT d1 FROM lastd) - make_interval(months => $2, days => $4))::date) AS start FROM mem LEFT JOIN companies c ON c.symbol = mem.symbol "
-       "LEFT JOIN LATERAL (SELECT min(w.day) AS d0, max(w.day) AS d1, (array_agg(w.close ORDER BY w.day))[1] AS c0, "
-       "(array_agg(w.close ORDER BY w.day DESC))[1] AS c1, max(abs(w.close / NULLIF(w.prev, 0) - 1)) AS step "
+       "lastd AS (SELECT max(p.day) AS d1 FROM price_daily p JOIN mem ON mem.symbol = p.symbol WHERE p.day > CURRENT_DATE - 15), "
+       "per AS (SELECT COALESCE($5::date, ((SELECT d1 FROM lastd) - make_interval(months => $2, days => $4))::date) AS st, (SELECT d1 FROM lastd) AS d1) "
+       "SELECT mem.symbol, c.name, z.d0, z.c0, z.d1, z.c1, z.step, (SELECT d1 FROM per) AS asof, (SELECT st FROM per) AS start "
+       "FROM mem LEFT JOIN companies c ON c.symbol = mem.symbol "
+       "LEFT JOIN LATERAL (SELECT "
+       "CASE WHEN $6 THEN max(w.day) FILTER (WHERE w.day < (SELECT st FROM per)) ELSE min(w.day) FILTER (WHERE w.day >= (SELECT st FROM per)) END AS d0, "
+       "CASE WHEN $6 THEN (array_agg(w.close ORDER BY w.day DESC) FILTER (WHERE w.day < (SELECT st FROM per)))[1] "
+       "ELSE (array_agg(w.close ORDER BY w.day) FILTER (WHERE w.day >= (SELECT st FROM per)))[1] END AS c0, "
+       "max(w.day) AS d1, (array_agg(w.close ORDER BY w.day DESC))[1] AS c1, "
+       "max(abs(w.close / NULLIF(w.prev, 0) - 1)) FILTER (WHERE w.day >= (SELECT st FROM per)) AS step "
        "FROM (SELECT day, close, lag(close) OVER (ORDER BY day) AS prev FROM price_daily WHERE symbol = mem.symbol "
-       "AND day BETWEEN COALESCE($5::date, ((SELECT d1 FROM lastd) - make_interval(months => $2, days => $4))::date) AND (SELECT d1 FROM lastd)) w) z "
-       "ON true ORDER BY mem.symbol")
+       "AND day BETWEEN (SELECT st FROM per) - 15 AND (SELECT d1 FROM per)) w) z ON true ORDER BY mem.symbol")
+# $6: measured from the last close BEFORE the period ("this year" from 31 December, "since April" from 31 March), as every other site does;
+# a span ("the last 3 months") from the first close in it.
 
 
 ALIAS = {"Aerospace & Defense": r"defen[cs]e|aerospace", "Cement & Cement Products": r"cement", "Telecom - Services": r"telecoms?"}
@@ -133,32 +143,90 @@ def _taxonomy_names() -> List[Tuple[str, str, re.Pattern]]:
     return sorted(out, key=lambda x: (-len(x[1]), x[0] != "industry"))
 
 
-def asks_price_moves(question: str) -> Optional[Dict[str, Any]]:
-    """{"code": index_members code, "names": NSE sector or industry names inside it or None, "label": the list as said, "levels": the index's own
-    code or None, "months": 1 to 12} for a question asking how a group of stocks moved over a period; None otherwise. Pure: tested."""
+FILLER = {"why", "how", "have", "has", "had", "did", "do", "does", "which", "what", "the", "all", "listed", "indian", "india's", "indias", "nse", "of",
+          "in", "were", "are", "is", "about", "top", "best", "worst", "much", "many", "so", "far", "among", "from", "for", "our", "these", "those",
+          "most", "main", "major", "big", "largest", "leading", "key", "india", "done", "doing", "performed", "moved"}
+STOP = {"with", "than", "versus", "vs", "compared", "against", "or"}
+NOUN = re.compile(r"\b(?:stocks|shares|companies|names|scrips|counters)\b", re.I)
+POSSESSED = re.compile(r"\b(?:stocks|shares|companies|names)'s?\s+([a-z]+)", re.I)
+PRICE_WORDS = {"share", "shares", "stock", "price", "prices"}
+NOT_PRICE = re.compile(r"\b(?:my|mine|deposits?|employees?|headcount|exports?|imports?|sales|margins?|orders?|earnings|loans?|advances|staff|"
+                       r"hiring|capex|production|output|volumes?)\b", re.I)
+
+
+def subject_phrases(question: str) -> List[str]:
+    """The words before each stocks / shares / companies in the question, back to a stop or a punctuation mark, filler left out, lower case.
+    Pure: tested."""
+    q = " ".join((question or "").split())
+    out = []
+    for m in NOUN.finditer(q):
+        before = re.split(r"[,:;?!.()]", q[:m.start()])[-1]
+        words = re.findall(r"[A-Za-z0-9&'-]+", before)
+        keep: List[str] = []
+        for w in reversed(words[-7:]):
+            lw = w.lower().strip("'")
+            if lw in STOP:
+                break
+            keep.insert(0, lw)
+        while keep and keep[0] in FILLER:
+            keep.pop(0)
+        out.append(" ".join(w for w in keep if w not in ("the",)))
+    return out
+
+
+def _words_of(text: str) -> List[str]:
+    ws = [w for w in re.findall(r"[a-z0-9]+", text.lower().replace("&", " and ")) if w not in _SKIP and len(w) > 1]
+    return [w[:-1] if len(w) > 4 and w.endswith("s") else w for w in dict.fromkeys(ws)]
+
+
+def resolve(phrase: str) -> Optional[Dict[str, Any]]:
+    """The list a subject phrase names EXACTLY (an index, a sector with its index, or an NSE sector or industry), or None when any word is left
+    over ("US tech", "small cap IT", "Tata Steel", "IT and pharma"). Pure: tested."""
     from .ladder import _index_names
     from ..screener.catalog import INDEX_LISTS
-    q = " ".join((question or "")[:300].split())
-    if not q or not GROUP.search(q) or not MOVE.search(q) or NOT_THIS.search(q):
+    p = " ".join(phrase.split()).lower()
+    if not p:
         return None
-    months = period_of(q)
-    if not months:
-        return None
-    code = next((c for rx, c in _index_names() if rx.search(q)), None)
-    if code:
-        return {"code": code, "names": None, "label": f"the {INDEX_LISTS[code][0]} index's members today (companies that left it in the period are not counted)", "levels": LEVELS.get(code),
-                "index": INDEX_LISTS[code][0], "period": months, "months": months["months"]}
-    hits = [c for rx, c in SECTOR_INDEX if re.search(r"\b(?:" + rx + r")\b", q, re.I)]
-    if IT.search(q):                         # capital IT only: "it" the pronoun is not IT
-        hits.insert(0, "NIFTYIT")
-    for c in hits[:1]:
-        return {"code": c, "names": None, "label": f"the {INDEX_LISTS[c][0]} index's members today, FinLit's list for this sector (companies that left it in the period are not counted)",
-                "levels": LEVELS.get(c), "index": INDEX_LISTS[c][0], "period": months, "months": months["months"]}
-    for lvl, name, rx in _taxonomy_names():
-        if rx.search(q):
-            return {"code": "NIFTY500", "names": [name], "label": f"the NIFTY 500 members in NSE's {lvl} {name} (no sector index is kept for it)",
-                    "levels": None, "index": None, "period": months, "months": months["months"]}
+    for rx, code in _index_names():
+        m = rx.fullmatch(p)
+        if m:
+            return {"code": code, "names": None, "levels": LEVELS.get(code), "index": INDEX_LISTS[code][0],
+                    "label": f"the {INDEX_LISTS[code][0]} index's members today (companies that left it in the period are not counted)"}
+    sector = "NIFTYIT" if re.fullmatch(r"it|information technology|software|tech(?:nology)?", p) else next(
+        (c for rx, c in SECTOR_INDEX if re.fullmatch(r"(?:" + rx + r")(?: sector| industry)?", p)), None)
+    if sector:
+        return {"code": sector, "names": None, "levels": LEVELS.get(sector), "index": INDEX_LISTS[sector][0],
+                "label": (f"the {INDEX_LISTS[sector][0]} index's members today, FinLit's list for this sector (companies that left it in the period "
+                          "are not counted)")}
+    p = re.sub(r" (?:sector|industry)$", "", p)
+    want = _words_of(p)
+    for lvl, name, _rx in _taxonomy_names():
+        if (name in ALIAS and re.fullmatch(r"(?:" + ALIAS[name] + r")", p)) or (want and _words_of(name) == want):
+            return {"code": "NIFTY500", "names": [name], "levels": None, "index": None,
+                    "label": f"the NIFTY 500 members in NSE's {lvl} {name} (no sector index is kept for it)"}
     return None
+
+
+def asks_price_moves(question: str) -> Optional[Dict[str, Any]]:
+    """{"code", "names", "label", "levels", "index", "period", "months"} for a question asking how ONE group of stocks moved over a period,
+    the group read from the whole subject phrase (the coordinator's rule, as B7's: never a word inside it); None otherwise: a word left over,
+    two groups, "my", a company's other measure ("companies' deposits"), a forecast or advice. A company named is checked by the card itself
+    (companies.find needs FinLit's list). Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if not q or not NOUN.search(q) or not MOVE.search(q) or NOT_THIS.search(q) or NOT_PRICE.search(q):
+        return None
+    if any(w.lower() not in PRICE_WORDS for w in POSSESSED.findall(q)):
+        return None
+    period = period_of(q)
+    if not period:
+        return None
+    phrases = [x for x in subject_phrases(q) if x]
+    if not phrases:
+        return None
+    got = [resolve(x) for x in phrases]
+    if any(g is None for g in got) or len({g["code"] + str(g["names"]) for g in got}) != 1:
+        return None                          # a word left over, or two groups
+    return dict(got[0], period=period, months=period["months"], why=bool(re.search(r"\bwhy\b|\bwhat (?:drove|caused)\b|\breasons?\b", q, re.I)))
 
 
 def _pct(a: float, b: float) -> float:
@@ -199,7 +267,7 @@ def compare(rows: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
         step = float(r["step"]) if isinstance(r.get("step"), (int, float)) else 0.0
         moved.append({"symbol": r.get("symbol"), "name": name, "c0": float(r["c0"]), "c1": float(r["c1"]), "d0": r["d0"], "d1": r["d1"], "chg": chg,
                       "mark": abs(chg) > BIG_MOVE or step > BIG_STEP})
-    short = bool(start and g0 and isinstance(g0, date) and (g0 - start).days > LATE_DAYS)
+    short = bool(start and g0 and isinstance(g0, date) and (g0 - start).days > LATE_DAYS)      # g0 before the start (a "since" period) is never short
     return {"start": start, "asof": asof, "g0": g0, "g1": g1, "short": short, "moved": moved, "none": none, "late": late}
 
 
@@ -239,11 +307,15 @@ def card_parts(ask: Dict[str, Any], got: Dict[str, Any], idx: Optional[Tuple[str
     named = [x for x in got["late"]] + [f"{x} (no prices held)" for x in got["none"]]
     left = (f" ({len(out)} left out: {'; '.join(named)})" if 0 < len(out) <= 3 else f" ({len(out)} left out, named below)" if out else "")
     if moved:
-        lead = (f"Over {said} ({dates}), {idx_txt}of its {total} members FinLit compared {len(moved)}{left}: {up} rose and {down} fell, the "
+        lead = (f"{per.get('opener') or 'Over ' + said} ({dates}), {idx_txt}of its {total} members FinLit compared {len(moved)}{left}: {up} rose and {down} fell, the "
                 f"median change {_sign(med)}. {src}")
     else:
-        lead = f"Over {said} ({dates}), {idx_txt}FinLit holds no prices to compare for its {total} members. {src}"
-    points = [f"The list: {ask['label']}."]
+        lead = f"{per.get('opener') or 'Over ' + said} ({dates}), {idx_txt}FinLit holds no prices to compare for its {total} members. {src}"
+    points = []
+    if ask.get("why"):
+        points.append("Why they moved: FinLit holds the price moves, not the reasons for them, so it reads none in; the moves themselves are "
+                      f"below. {src}")
+    points.append(f"The list: {ask['label']}.")
     if got.get("short"):
         points.append(f"FinLit's daily prices for these companies start on {_day(g0)}, after the period's start ({_day(start)}), so the period "
                       f"shown starts there. {src}")
@@ -285,7 +357,8 @@ async def read(conn: Any, ask: Dict[str, Any]) -> List[Dict[str, Any]]:
         await conn.execute(f"SET LOCAL statement_timeout = {int(TIMEOUT_MS)}")
         await conn.execute("SET LOCAL plan_cache_mode = force_custom_plan")   # each company's compressed days found by its own segment (store.py)
         per = ask["period"]
-        rs = await conn.fetch(SQL, ask["code"], int(per.get("months") or 0), ask.get("names"), int(per.get("days") or 0), per.get("since"))
+        rs = await conn.fetch(SQL, ask["code"], int(per.get("months") or 0), ask.get("names"), int(per.get("days") or 0), per.get("since"),
+                              per.get("since") is not None)
     return [dict(r) for r in rs]
 
 
@@ -294,6 +367,10 @@ async def price_moves_card(gw: Any, conn: Any, question: str) -> Optional[Dict[s
     ask = asks_price_moves(question)
     if not ask:
         return None
+    from . import companies as C
+    names, symbols = await C.load(gw)
+    if C.find(question, names, symbols, limit=1):
+        return None                          # one company's shares: never answered with its sector's list
     try:
         rows = await read(conn, ask)
     except Exception as e:                   # the time limit or a failed read: said honestly, nothing guessed

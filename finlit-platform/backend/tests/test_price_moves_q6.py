@@ -13,7 +13,8 @@ import pytest
 from finlit.ask import answershape as A, cards, pricemoves as P
 
 Q6 = "How have IT stocks done over the last three months?"
-WORDINGS = [Q6, "How did IT stocks perform in the past 3 months?", "IT shares: how much have they moved over the last 3 months?",
+OWNER_Q6 = "Why have Indian IT stocks moved the way they have over the last three months?"     # the owner's own wording (M9-06)
+WORDINGS = [Q6, OWNER_Q6, "How did IT stocks perform in the past 3 months?", "IT shares: how much have they moved over the last 3 months?",
             "Which IT stocks gained or fell the most in the last three months?", "IT stocks ka pichhle 3 months mein kya performance raha? Over the last 3 months",
             "How have information technology companies done over the past three months?"]
 START, ASOF = date(2026, 9, 24), date(2026, 12, 24)
@@ -53,7 +54,7 @@ def test_any_index_or_sector_and_span(q, code, names, months):
 
 
 @pytest.mark.parametrize("q", ["How has it done over 3 months?", "Should I buy IT stocks after a fall over the last 3 months?",
-                               "Will IT stocks rise over the next 3 months?", "Why did IT stocks fall in the last 3 months?",
+                               "Will IT stocks rise over the next 3 months?",
                                "How have IT stocks done?", "What were IT companies' profits over the last 3 months?"])
 def test_not_this_card(q):
     assert P.asks_price_moves(q) is None
@@ -160,7 +161,7 @@ async def test_one_query_under_a_time_limit_and_the_honest_line_when_it_runs_ove
     c = await P.price_moves_card(GW(), conn, Q6)
     assert conn.sql[0] == "SET LOCAL statement_timeout = 4000" and conn.sql[2][0] == P.SQL
     assert c["kind"] == "pricemoves" and c["text"].startswith("Over the last 3 months (24 Sep 2026 to 24 Dec 2026), the NIFTY IT index moved −4.0%")
-    assert conn.sql[2][1] == ("NIFTYIT", 3, None, 0, None)
+    assert conn.sql[2][1] == ("NIFTYIT", 3, None, 0, None, False)
     import asyncio
     slow = await P.price_moves_card(GW(), Conn(fail=asyncio.TimeoutError()), Q6)
     assert slow["text"].startswith("FinLit could not compare the prices of the NIFTY IT index's members today")
@@ -220,11 +221,14 @@ def test_the_index_and_the_median_disagreeing_in_sign_are_both_said_plainly():
 
 @pytest.mark.parametrize("q, want", [
     ("How have IT stocks done over the last 3 months?", {"months": 3, "days": 0, "since": None, "said": "the last 3 months"}),
-    ("How have IT stocks done since April?", {"months": 0, "days": 0, "since": date(2026, 4, 1), "said": "since 1 April 2026"}),
-    ("How have IT stocks done this year?", {"months": 0, "days": 0, "since": date(2026, 1, 1), "said": "this year (since 1 January 2026)"}),
+    ("How have IT stocks done since April?", {"months": 0, "days": 0, "since": date(2026, 4, 1), "said": "since 1 April 2026",
+                                              "opener": "Since 1 April 2026"}),
+    ("How have IT stocks done this year?", {"months": 0, "days": 0, "since": date(2026, 1, 1), "said": "this year (since 1 January 2026)",
+                                            "opener": "This year (since 1 January 2026)"}),
     ("How did IT stocks move last week?", {"months": 0, "days": 7, "since": None, "said": "the last week"}),
     ("How did IT stocks move over the last two weeks?", {"months": 0, "days": 14, "since": None, "said": "the last 2 weeks"}),
-    ("How have IT stocks done since December 2025?", {"months": 0, "days": 0, "since": date(2025, 12, 1), "said": "since 1 December 2025"}),
+    ("How have IT stocks done since December 2025?", {"months": 0, "days": 0, "since": date(2025, 12, 1), "said": "since 1 December 2025",
+                                                      "opener": "Since 1 December 2025"}),
 ])
 def test_the_questions_own_period(q, want):
     assert P.period_of(q, date(2026, 12, 26)) == want
@@ -236,3 +240,87 @@ def test_a_period_the_store_does_not_cover_says_from_which_date_it_does():
     p = P.card_parts(ask, P.compare(rows), None)
     assert ("FinLit's daily prices for these companies start on 24 Sep 2026, after the period's start (1 Jan 2025), so the period shown starts "
             "there.") in " ".join(p.lead_points)
+
+
+# The coordinator's probe of #2708 (26 Dec 2026): the WHOLE subject phrase must be exactly a sector or index name (as B7's rule); one company,
+# a non-price measure, another group, "my" or two groups are never this card.
+PROBE_NOT = [
+    "How did Tata Steel shares do over the last 3 months?", "How did HDFC Bank shares move last month?",
+    "How have Sun Pharma shares done over the last 6 months?", "Did Adani Green Energy shares fall last week?",
+    "Did bank companies' deposits rise over the last 3 months?", "How many IT companies' employees fell in the last 3 months?",
+    "How did pharma companies' exports move over the last year?", "How did US tech stocks do in the last 3 months?",
+    "How have small cap IT stocks done over the last 3 months?", "How have auto ancillary stocks done over the last 3 months?",
+    "How have green energy stocks done in the last 6 months?", "How have life insurance stocks done in the last 3 months?",
+    "How did my IT stocks do over the last 3 months?", "How have IT and pharma stocks done over the last 3 months?",
+    "How did bank stocks do compared with IT stocks over the last 3 months?", "How have Chinese tech stocks moved in the last 3 months?",
+    "How did midcap pharma stocks do over the last 3 months?", "How have PSU stocks moved since April?",
+    "How have IT shares done since 2020?", "How did IT stocks do over the last 5 years?",
+    # my own
+    "How have Infosys shares done over the last 3 months?", "How did Reliance Industries shares move this year?",
+    "Did IT companies' revenue rise over the last 3 months?", "How did IT companies' margins move in the last 6 months?",
+    "How have the stocks in my portfolio done over the last 3 months?", "How have Japanese auto stocks done this year?",
+    "How did large cap bank stocks move last week?", "How have pharma and FMCG stocks done since April?",
+    "How did metal stocks do versus realty stocks over the last month?", "How have new-age tech stocks done over the last 6 months?",
+    "Will IT stocks rise over the next 3 months?", "Should I buy pharma stocks after their fall over the last month?",
+    "How has it done over the last 3 months?", "How did EV stocks move over the last 3 months?", "How have defence PSU stocks done this year?",
+]
+PROBE_YES = [
+    ("How have it stocks done over the last 3 months?", "NIFTYIT"), ("How have IT companies done since April?", "NIFTYIT"),
+    ("Which bank stocks gained the most in the last month?", "NIFTYBANK"), ("How did the Nifty 50 stocks move this year?", "NIFTY50"),
+    ("How have private bank stocks done over the last 6 months?", "NIFTYPVTBANK"), ("How have cement stocks done since April?", "NIFTY500"),
+    ("How have all listed pharma stocks moved in the last 3 months?", "NIFTYPHARMA"), ("How did metal shares do last week?", "NIFTYMETAL"),
+    ("How have Indian IT stocks done this year?", "NIFTYIT"),
+]
+
+
+@pytest.mark.parametrize("q", PROBE_NOT)
+def test_the_whole_phrase_probe_declines(q):
+    assert P.asks_price_moves(q) is None, q
+
+
+@pytest.mark.parametrize("q, code", PROBE_YES)
+def test_the_whole_phrase_probe_takes(q, code):
+    a = P.asks_price_moves(q)
+    assert a is not None and a["code"] == code, q
+
+
+def test_subject_phrases_and_resolve():
+    assert P.subject_phrases("How have IT and pharma stocks done?") == ["it and pharma"]
+    assert P.subject_phrases("How did bank stocks do compared with IT stocks?") == ["bank", "it"]
+    assert P.resolve("tata steel") is None and P.resolve("small cap it") is None and P.resolve("it")["code"] == "NIFTYIT"
+
+
+async def test_a_company_named_beside_a_group_is_never_this_card():
+    class G(GW):
+        async def json(self, path, params=None, *, method="GET", body=None, subject="That"):
+            if path == "/api/stocks/search-index":
+                return {"rows": [["INFY", "Infosys Ltd"], ["TCS", "Tata Consultancy Services Ltd"]]}
+            return await super().json(path, params, method=method, body=body, subject=subject)
+    from finlit.ask import companies as C
+    C._cache.update(at=0.0, names=[], symbols=set())
+    q = "How have IT stocks like Infosys done over the last 3 months?"
+    assert P.asks_price_moves(q) is not None
+    assert await P.price_moves_card(G(), Conn(ROWS), q) is None
+    C._cache.update(at=0.0, names=[], symbols=set())
+
+
+async def test_since_and_this_year_start_from_the_last_close_before_the_period():
+    conn = Conn([dict(r, d0=date(2026, 3, 31), start=date(2026, 4, 1)) for r in ROWS[:4]])
+    c = await P.price_moves_card(GW({"rows": [{"d": "2026-03-31", "c": 100.0}, {"d": "2026-12-24", "c": 90.0}]}), conn,
+                                 "How have IT stocks done since April?")
+    assert conn.sql[2][1][4] == date(2026, 4, 1) and conn.sql[2][1][5] is True       # since 1 April, measured from the close before it
+    assert c["text"].startswith("Since 1 April 2026 (31 Mar 2026 to 24 Dec 2026), the NIFTY IT index moved −10.0%")
+    assert "after the period's start" not in c["text"]
+    span = Conn(ROWS)
+    await P.price_moves_card(GW(), span, Q6)
+    assert span.sql[2][1][5] is False                                                # a span: from the first close in it
+
+
+
+def test_the_owners_why_wording_gets_the_moves_and_says_the_reasons_are_not_held():
+    ask = P.asks_price_moves(OWNER_Q6)
+    assert ask["code"] == "NIFTYIT" and ask["why"] is True
+    p = P.card_parts(ask, P.compare(ROWS), P.index_change(HIST, START, ASOF))
+    assert p.lead.startswith("Over the last 3 months (24 Sep 2026 to 24 Dec 2026), the NIFTY IT index moved −4.0%")
+    assert p.lead_points[0].startswith("Why they moved: FinLit holds the price moves, not the reasons for them, so it reads none in")
+    assert P.period_of("How did IT stocks move in the last month?")["said"] == "the last month"
