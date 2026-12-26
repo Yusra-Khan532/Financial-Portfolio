@@ -736,7 +736,7 @@ def _own_lead(gap: str) -> bool:
         or gap.startswith("FinLit's Glossary holds no entry for ")
 
 
-def face_line(face: Dict[str, Any]) -> str:
+def face_line(face: Dict[str, Any], today: Optional[_dt.date] = None) -> str:
     """The face value FinLit read from the company's latest results filing (resultsread: filing_statement_rows.row["faceValue"]), with the
     filing's date, page and link; a split recorded after that filing is said, and a new face value only when the split's own row gives it
     (never worked out). Nothing about value or price. Pure: tested."""
@@ -744,12 +744,21 @@ def face_line(face: Dict[str, Any]) -> str:
     cite = ", ".join(x for x in (f"results filing, {_face_day(face.get('filed') or face.get('periodEnd'))}",
                                  f"page {face['page']}" if face.get("page") else "", str(face.get("link") or "")) if x)
     line = f"{sym}'s shares have a face value of {_face_money(face['value'])} each [{cite}]."
-    splits = list(face.get("splits") or [])
-    if splits:
-        sp = splits[0]
-        line += f" Its corporate actions record a stock split dated {_face_day(sp.get('date'))}, after that filing, so this figure is from before the split"
+    # the coordinator's review (26 Dec 2026): the new face value comes from the LATEST split that has happened; a split dated after today is
+    # announced, not effective, and is said as recorded for its date
+    day = (today or _dt.date.today()).isoformat()
+    splits = sorted((x for x in face.get("splits") or [] if x.get("date")), key=lambda x: str(x.get("date")))
+    done = [x for x in splits if str(x["date"])[:10] <= day]
+    ahead = [x for x in splits if str(x["date"])[:10] > day]
+    if done:
+        sp = done[-1]
+        many = f" (the latest of {len(done)})" if len(done) > 1 else ""
+        line += (f" Its corporate actions record a stock split dated {_face_day(sp.get('date'))}{many}, after that filing, so this figure is from "
+                 f"before the split")
         got = _FACE_TO.search(f"{sp.get('ratio') or ''} {sp.get('title') or ''}")
         line += f"; the split's record gives the new face value as {_face_money(got.group(1))}." if got else "."
+    if ahead:
+        line += f" A stock split is recorded for {_face_day(ahead[0].get('date'))}; the figure is the one before it."
     return line
 
 

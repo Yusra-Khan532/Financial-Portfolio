@@ -182,3 +182,19 @@ def test_a_lead_written_here_is_told_apart_from_a_holds_nothing_line():
     assert L._own_lead(L.unheld("What is working capital?", CARD)) and L._own_lead(L.unheld("HDFC Bank face value", CARD, FACE))
     assert L._own_lead(L.UNHELD_NO_ENTRY.format(term="x"))
     assert not L._own_lead(L.unheld("What is HDFC Bank's net interest margin?", CARD))
+
+
+def test_with_two_splits_after_the_filing_the_new_face_value_comes_from_the_latest_that_has_happened():
+    import datetime as dt
+    two = dict(FACE, splits=[{"date": "2026-11-05", "type": "split", "ratio": "From Rs 10 to Rs 5"},
+                             {"date": "2026-12-10", "type": "split", "ratio": "From Rs 5 to Rs 1"}])
+    got = L.face_line(two, today=dt.date(2026, 12, 26))
+    assert "dated 10 Dec 2026 (the latest of 2)" in got and "new face value as ₹1." in got and "₹5." not in got
+
+
+def test_a_split_dated_after_today_is_recorded_not_happened():
+    import datetime as dt
+    ahead = dict(FACE, splits=[{"date": "2027-01-15", "type": "split", "ratio": "From Rs 2 to Rs 1"}])
+    got = L.face_line(ahead, today=dt.date(2026, 12, 26))
+    assert "A stock split is recorded for 15 Jan 2027; the figure is the one before it." in got
+    assert "from before the split" not in got and "new face value" not in got
