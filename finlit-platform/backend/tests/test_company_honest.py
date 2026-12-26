@@ -76,83 +76,6 @@ def test_what_to_check_first_gives_the_industrys_measures_in_the_registrys_order
 
 
 # ------------------------------------------------------------------ D: a claim, a span
-Q = "[FinLit company report, quarterly results · consolidated, quarter ended 30 Sep 2026]"
-
-
-@pytest.mark.parametrize("question,first", [
-    ("Freshfield Power's profit doubled, is that real?",
-     f"No: Freshfield Power Ltd's net profit fell 19.2% from ₹260 Cr in the Sep 2025 quarter to ₹210 Cr in the Sep 2026 quarter; it did not double. {Q}"),
-    ("Freshfield Power revenue halved?",
-     f"No: Freshfield Power Ltd's revenue rose 4.2% from ₹2,400 Cr in the Sep 2025 quarter to ₹2,500 Cr in the Sep 2026 quarter; it did not halve. {Q}"),
-    ("Freshfield Power profit jumped 50%?",
-     f"No: Freshfield Power Ltd's net profit fell 19.2% from ₹260 Cr in the Sep 2025 quarter to ₹210 Cr in the Sep 2026 quarter, not 50%. {Q}"),
-    ("Freshfield Power turned to a loss?",
-     f"No: Freshfield Power Ltd's net profit went from ₹260 Cr in the Sep 2025 quarter to ₹210 Cr in the Sep 2026 quarter; it did not turn to a loss. {Q}"),
-    ("Freshfield Power profit hit a record?",
-     f"No: Freshfield Power Ltd's net profit of ₹210 Cr in the Sep 2026 quarter is below the Jun 2026 quarter's ₹320 Cr, the highest of the 5 quarters FinLit holds. {Q}"),
-])
-def test_a_claim_in_the_question_is_checked_against_the_held_change_first(question, first):
-    assert X.claim_items("Freshfield Power Ltd", FELL, False, question)[0]["text"] == first
-
-
-def test_point_4_a_direction_with_no_period_gives_both_changes_when_they_disagree():
-    # revenue rose 4.2% on a year earlier but fell 7.4% on the quarter before: "No" would be false, and so would "Yes"
-    assert X.claim_items("Freshfield Power Ltd", FELL, False, "Freshfield Power's revenue fell?")[0]["text"].startswith(
-        "Partly: Freshfield Power Ltd's revenue rose 4.2% from ₹2,400 Cr in the Sep 2025 quarter to ₹2,500 Cr in the Sep 2026 quarter, but fell 7.4% on "
-        "the Jun 2026 quarter.")
-    assert X.claim_items("Freshfield Power Ltd", FELL, False, "Freshfield Power's profit fell, why?")[0]["text"].startswith(
-        "Yes: Freshfield Power Ltd's net profit fell 19.2% from ₹260 Cr in the Sep 2025 quarter to ₹210 Cr in the Sep 2026 quarter.")   # both down
-    assert X.claim_items("Freshfield Power Ltd", FELL, False, "Freshfield Power's revenue fell sequentially?")[0]["text"].startswith(
-        "Yes: Freshfield Power Ltd's revenue fell 7.4% from ₹2,700 Cr in the Jun 2026 quarter to ₹2,500 Cr")                           # the period named
-
-
-def test_point_1_a_claim_over_years_is_judged_over_those_years_never_on_one_quarter():
-    yearly = dict(FELL, yearly={"pl": {"periods": ["FY22", "FY23", "FY24", "FY25", "FY26"], "rows": {"net_profit": [500, 620, 760, 880, 1030],
-                                                                                                    "revenue": [6000, 6600, 7300, 8100, 8600]}}})
-    assert X.claim_items("Freshfield Power Ltd", yearly, False, "Freshfield Power's profit doubled in four years?")[0]["text"].startswith(
-        "Yes: Freshfield Power Ltd's net profit rose 106.0% from ₹500 Cr in FY22 to ₹1,030 Cr in FY26, about 2.06 times.")          # 2.06 is within 5%
-    assert X.claim_items("Freshfield Power Ltd", yearly, False, "Freshfield Power's sales are up 6% this year?")[0]["text"].startswith(
-        "Yes: Freshfield Power Ltd's revenue rose 6.2% from ₹8,100 Cr in FY25 to ₹8,600 Cr in FY26.")
-    held3 = dict(FELL, yearly={"pl": {"periods": ["FY24", "FY25", "FY26"], "rows": {"net_profit": [760, 880, 1030]}}})
-    assert X.claim_items("Freshfield Power Ltd", held3, False, "Freshfield Power's profit doubled in five years?")[0]["text"] == (
-        "FinLit holds three years of yearly results (FY24 to FY26) for Freshfield Power Ltd; it cannot check a claim over five years.")  # never "No"
-    cagr = [{"label": "Profit CAGR", "value": 15.0, "unit": "%", "period": "5Y"}]
-    assert X.claim_items("Freshfield Power Ltd", held3, False, "Freshfield Power's profit doubled in five years?", cagr)[0]["text"].startswith(
-        "Yes: Freshfield Power Ltd's net profit grew 15.0% a year, compounded, over the last 5 years, about 2.0 times in all.")
-    assert X.claim_period("profit doubled in five years") == ("years", 5) and X.claim_period("up 40% in FY26") == ("fy", "FY26")
-    assert X.claim_period("sales fell this quarter") == ("quarter", None) and X.claim_period("sales fell") == ("none", None)
-
-
-def test_point_2_yes_only_within_five_per_cent_nearly_up_to_fifteen_else_no():
-    def q(np_now):
-        return _q([2400, 2300, 2500, 2700, 2500], [700, 640, 720, 800, 610], [100, 230, 280, 320, np_now])
-    assert X.claim_items("X Ltd", q(204), False, "X profit doubled?")[0]["text"].startswith("Yes: X Ltd's net profit rose 104.0%")
-    assert X.claim_items("X Ltd", q(172), False, "X profit doubled?")[0]["text"].startswith("Nearly: X Ltd's net profit rose 72.0%")
-    assert ": near, but not, double." in X.claim_items("X Ltd", q(172), False, "X profit doubled?")[0]["text"]
-    assert X.claim_items("X Ltd", q(160), False, "X profit doubled?")[0]["text"].startswith("No: X Ltd's net profit rose 60.0%")
-    assert X.claim_items("X Ltd", q(140), False, "X profit up 40%?")[0]["text"].startswith("Yes: X Ltd's net profit rose 40.0%")
-    assert X.claim_items("X Ltd", q(135), False, "X profit up 40%?")[0]["text"].startswith("Nearly: X Ltd's net profit rose 35.0%")
-    assert X.claim_items("X Ltd", q(130), False, "X profit up 40%?")[0]["text"].startswith("No: X Ltd's net profit rose 30.0%")
-
-
-def test_point_3_a_turn_claimed_that_was_not_one_says_it_was_already_there():
-    loss = _q([400, 380, 350, 330, 320], [10, -5, -20, -25, -30], [-500, -350, -260, -300, -220])
-    assert X.claim_items("Garuda Air Ltd", loss, False, "Garuda Air turned to a loss?")[0]["text"].startswith(
-        "It was already at a loss: Garuda Air Ltd's net profit went from a loss of ₹500 Cr in the Sep 2025 quarter to a loss of ₹220 Cr")
-    assert X.claim_items("Freshfield Power Ltd", FELL, False, "Freshfield Power swung to a profit?")[0]["text"].startswith(
-        "It was already in profit: Freshfield Power Ltd's net profit went from ₹260 Cr in the Sep 2025 quarter to ₹210 Cr")
-    swung = _q([400, 380, 350, 330, 320], [10, 5, 2, 1, -30], [40, 20, 10, 5, -60])
-    assert X.claim_items("X Ltd", swung, False, "X turned to a loss?")[0]["text"].startswith("Yes: X Ltd's net profit went from ₹40 Cr")
-
-
-def test_a_loss_claim_is_checked_on_the_size_of_the_loss():
-    loss = _q([400, 380, 350, 330, 320], [10, -5, -20, -25, -30], [-500, -350, -260, -300, -220])
-    assert X.claim_items("Garuda Air Ltd", loss, False, "Garuda Air losses doubled?")[0]["text"].startswith(
-        "No: Garuda Air Ltd's net loss narrowed from ₹500 Cr in the Sep 2025 quarter to ₹220 Cr in the Sep 2026 quarter; it did not double.")
-    assert X.claim_items("Garuda Air Ltd", loss, False, "Garuda Air losses fell 50%?")[0]["text"].startswith("FinLit gives no percentage on a loss:")
-    assert X.claim_of("Why did Garuda Air's profit fall?") is None                   # a question, not a claim: the why lines answer it
-
-
 INSURANCE = next(i for i in INDUSTRIES if i.name == "Insurance")
 FINANCE = next(i for i in INDUSTRIES if i.name.startswith("Finance"))
 
@@ -181,6 +104,8 @@ async def test_the_claim_rules_hold_on_the_ladder_path(three):
     from test_company_default import GW as GW_, ROUTES as R_
     card = await X.default_card(GW_(R_), "Freshfield Power's revenue fell?", "FRPOWER")
     assert card["text"].startswith("Partly: Freshfield Power Ltd's revenue rose 4.2%")
+    card = await X.default_card(GW_(R_), "Freshfield Power's EBITDA doubled?", "FRPOWER")
+    assert card["text"].startswith("FinLit hasn't checked that claim: this answer can't check ebitda. What it holds: ")
 
 
 def test_a_span_beyond_what_is_held_says_what_is_held_never_stretched():
@@ -226,55 +151,110 @@ def test_the_claim_and_name_matches_stay_linear_on_long_inputs():
     assert X.claim_of("Did X's sales fall?") is None
 
 
-# ------------------------------------------------------------------ a claim is only checked against the measure it is about (26 Dec 2026)
-AUTOS = next(i for i in INDUSTRIES if i.name == "Automobiles")
-VEGA = dict(_q([9000, 9300, 9800, 9500, 10100], [1100, 1150, 1260, 1200, 1300], [700, 730, 800, 760, 740]),
-            yearly={"bs": {"periods": ["FY25", "FY26"], "rows": {"borrowings": [1000.0, 1300.0], "inventories": [800.0, 900.0]}}})
-VEGA_BLOCK = _kinded(AUTOS, "Passenger Cars & Utility Vehicles", {"vol_total": [182000.0, 175000.0, 190000.0]})
-VEGA_SUMMARY = {"quote": {"changePct": 2.5, "asOf": "2026-12-26T15:30:00"}}
-
-
-def _vega(question):
-    got = X.claim_items("Vega Motors Ltd", VEGA, False, question, [], "VEGA", VEGA_BLOCK, VEGA_SUMMARY)
-    return got[0]["text"] if got else None
-
-
-@pytest.mark.parametrize("question,first", [
-    ("Vega's debt doubled, is that right?", "No: Vega Motors Ltd's borrowings went from ₹1,000 Cr in FY25 to ₹1,300 Cr in FY26"),
-    ("Vega's debt rose 30%?", "Yes: Vega Motors Ltd's borrowings went from ₹1,000 Cr in FY25 to ₹1,300 Cr in FY26"),
-    ("Vega's NPAs doubled", "FinLit holds no figure for NPAs for Vega Motors Ltd, so it can't check that"),
-    ("Vega's margins fell, why?", "No: Vega Motors Ltd's operating margin went from 12.2% in the Sep 2025 quarter to 12.9% in the Sep 2026 quarter"),
-    ("Vega's attrition dropped", "FinLit holds no figure for attrition for Vega Motors Ltd, so it can't check that"),
-    ("Vega's exports tripled this year", "FinLit's KPI registry holds Vehicles exported by quarter for Vega Motors Ltd, so it can't check a claim over the year."),
-    ("Vega's order book grew", "FinLit's company report holds no order book figures for Vega Motors Ltd, so it can't check that"),
-    ("record orders at Vega", "FinLit holds no figure for orders for Vega Motors Ltd, so it can't check that"),
-    ("why did the share price jump, it rose 20%", "FinLit doesn't check that share-price claim: it holds Vega Motors Ltd's price move for the day only"),
-    ("Vega's share price rose today?", "Yes: Vega Motors Ltd's share price rose 2.50% today, as of 2026-12-26."),
-    ("Vega's car sales fell?", "FinLit's KPI registry holds no filed Passenger vehicles sold for Vega Motors Ltd, so it can't check that."),   # cars: PV, blank
-    ("Vega's vehicle sales fell?", "No: Vega Motors Ltd's Vehicles sold rose from 175000.00% in Q1 FY27 to 182000.00% in Q2 FY27"),
-    ("Vega's vehicle sales hit a record?", "No: Vega Motors Ltd's Vehicles sold of 182000.00% in Q2 FY27 is below Q4 FY26's 190000.00%"),
-    ("it doubled at Vega?", "No: Vega Motors Ltd's net profit rose 5.7% from ₹700 Cr in the Sep 2025 quarter to ₹740 Cr in the Sep 2026 quarter; it did not double."),
-    ("Vega's profit turned to a loss?", "No: Vega Motors Ltd's net profit went from ₹700 Cr in the Sep 2025 quarter to ₹740 Cr in the Sep 2026 quarter; it did not turn to a loss."),
-])
-def test_a_claim_is_only_checked_against_the_measure_it_is_about(question, first):
-    got = _vega(question)
-    assert got is not None and got.startswith(first), got
-    if not question.startswith(("it doubled", "Vega's profit")):
-        assert "net profit" not in got                                              # never another measure's change
-
-
-def test_a_claim_subject_is_read_from_the_question():
-    assert X.claim_subject("Vega's debt doubled", VEGA_BLOCK, "Vega Motors Ltd", "VEGA") == ("part", "debt")
-    assert X.claim_subject("Vega's car sales fell", VEGA_BLOCK, "Vega Motors Ltd", "VEGA") == ("registry", "vol_pv")      # units, not revenue
-    assert X.claim_subject("Vega's vehicle sales fell", VEGA_BLOCK, "Vega Motors Ltd", "VEGA") == ("registry", "vol_total")
-    assert X.claim_subject("Vega's sales fell", VEGA_BLOCK, "Vega Motors Ltd", "VEGA") == ("revenue", None)
-    assert X.claim_subject("Vega's earnings doubled", VEGA_BLOCK, "Vega Motors Ltd", "VEGA") == ("profit", None)
-    assert X.claim_subject("it doubled", VEGA_BLOCK, "Vega Motors Ltd", "VEGA") == ("none", None)
-    assert X.claim_subject("Vega's share price jumped", VEGA_BLOCK, "Vega Motors Ltd", "VEGA") == ("price", None)
-
-
 def test_the_year_earlier_quarter_is_found_from_the_labels_when_no_period_ends_are_served():
     no_ends = {"meta": {"statement": "consolidated"}, "quarterly": {"pl": {"periods": ["Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"],
                "rows": {"revenue": [2400, 2300, 2500, 2700, 2500], "net_profit": [260, 230, 280, 320, 210]}}}}
     np_ = next(r for r in X.quarter_rows(no_ends, False) if r["key"] == "net_profit")
     assert np_["year_period"] == "Sep 2025" and round(np_["yoy"], 1) == -19.2
+
+
+# ------------------------------------------------------------------ a verdict only when it is certain (the coordinator, 26 Dec 2026)
+# subject x period x unit: a verdict word (Yes / Nearly / No / Partly / It was already) only where expected; everywhere else "FinLit hasn't
+# checked that claim: <why>. What it holds: <the nearest figure>". The coordinator's probe figures: profit 500 -> 560, operating profit
+# 200 -> 420, borrowings 100 / 205 / 210 / 220 for FY23 to FY26.
+COORD = {"meta": {"statement": "consolidated"},
+         "quarterly": {"pl": {"periods": ["Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"],
+                              "periodEnds": ["2025-09-30", "2025-12-31", "2026-03-31", "2026-06-30", "2026-09-30"],
+                              "rows": {"revenue": [4000, 4100, 4300, 4500, 4400], "operating_profit": [200, 260, 300, 380, 420],
+                                       "net_profit": [500, 510, 540, 600, 560], "eps": [5.0, 5.1, 5.4, 6.0, 5.6]}}},
+         "yearly": {"pl": {"periods": ["FY23", "FY24", "FY25", "FY26"], "rows": {"revenue": [12000, 14000, 15500, 17000],
+                                                                                "operating_profit": [600, 900, 1200, 1785], "net_profit": [300, 410, 520, 620]}},
+                    "bs": {"periods": ["FY23", "FY24", "FY25", "FY26"], "rows": {"borrowings": [100.0, 205.0, 210.0, 220.0]}}}}
+
+
+def _nim_cell(q, end, v):
+    return {"quarter": q, "periodEnd": end, "value": v, "valueText": f"{v:.2f}%", "status": "filed",
+            "document": {"kind": "Results filing", "filed": "2026-10-20", "page": 4}}
+
+
+COORD_BLOCK = _kinded(BANKS, "Private Sector Bank")
+COORD_BLOCK["kpis"] = [dict(k, unit="%") for k in COORD_BLOCK["kpis"]]
+COORD_BLOCK["company"]["kpis"] = {
+    "nim": [_nim_cell("Q2 FY27", "2026-09-30", 3.10), _nim_cell("Q1 FY27", "2026-06-30", 3.20), _nim_cell("Q4 FY26", "2026-03-31", 3.30),
+            _nim_cell("Q3 FY26", "2025-12-31", 3.35), _nim_cell("Q2 FY26", "2025-09-30", 3.42)],
+    "gnpa": [_nim_cell("Q2 FY27", "2026-09-30", 2.40), _nim_cell("Q1 FY27", "2026-06-30", 2.10)]}
+NOT_TODAY = {"quote": {"changePct": 1.8, "asOf": "2026-12-24T15:30:00"}}
+V = ("Yes", "Nearly", "No:", "Partly", "It was already")
+
+TABLE = [  # (question, expected verdict word or None, a phrase the first line must hold)
+    ("Vega's operating profit doubled?", "Yes", "operating profit rose 110.0%"),                   # 2.10 times: within 5%
+    ("Vega's profit before tax halved?", None, "this answer can't check profit before tax"),
+    ("Vega's gross margin fell?", None, "can't check gross margin"),
+    ("Vega's net margin fell?", None, "can't check net margin"),
+    ("Vega's working capital doubled?", None, "can't check working capital"),
+    ("Vega's debt doubled in FY24?", "Yes", "from ₹100 Cr in FY23 to ₹205 Cr in FY24"),
+    ("Vega's debt doubled this quarter?", None, "by year only"),
+    ("Vega's debt to equity doubled?", None, "can't check debt to equity"),
+    ("Vega's net debt halved?", None, "can't check net debt"),
+    ("Vega's margins doubled over three years?", None, "can't check margins"),
+    ("Vega's operating margin doubled over three years?", "Yes", "from 5.0% in FY23 to 10.5% in FY26"),   # 2.10 times: within 5%
+    ("Vega's EV sales tripled?", None, "can't check ev sales"),
+    ("Vega's revenue rose but profit fell?", None, "more than one claim"),
+    ("Vega's market share dropped?", None, "can't check market share"),
+    ("Vega's earnings per share doubled?", "No:", "EPS rose 12.0%"),
+    ("Vega's EBITDA doubled?", None, "can't check ebitda"),
+    ("Vega's dividend doubled?", None, "can't check dividend"),
+    ("Vega's promoter holding fell?", None, "can't check promoter holding"),
+    ("Vega's NIM fell 0.3%?", None, "could mean percentage points or per cent"),
+    ("Vega's NIM fell 0.3 percentage points?", "Nearly", "fell 0.32 percentage points"),
+    ("Vega's net interest margin fell?", "Yes", "from 3.42% in Q2 FY26 to 3.10% in Q2 FY27"),
+    ("Vega's gross NPA doubled?", None, "no Gross NPA for the same quarter a year earlier"),
+    ("Vega's gross NPA rose on the previous quarter?", "Yes", "from 2.10% in Q1 FY27 to 2.40% in Q2 FY27"),
+    ("Vega's share price rose today?", None, "no session today; the last was 2026-12-24"),
+    ("why did the share price jump, it rose 20%", None, "not certain what \"it\" refers to"),
+    ("it doubled at Vega?", "No:", "net profit rose 12.0%"),
+    ("Vega's profit doubled?", "No:", "net profit rose 12.0% from ₹500 Cr in the Sep 2025 quarter to ₹560 Cr in the Sep 2026 quarter"),
+    ("Vega's profit rose 12%?", "Yes", "net profit rose 12.0%"),
+    ("Vega's profit up 10%?", "No:", "not 10%"),
+    ("Vega's profit rose 11%?", "Nearly", "near the 11% said"),
+    ("Vega's revenue fell?", "Partly", "but fell 2.2% on the Jun 2026 quarter"),
+    ("Vega's revenue fell on the previous quarter?", "Yes", "from ₹4,500 Cr in the Jun 2026 quarter to ₹4,400 Cr"),
+    ("Vega's sales fell this quarter?", "No:", "revenue rose 10.0%"),
+    ("Vega's car sales fell?", None, "can't check car sales"),
+    ("Vega's turnover doubled in five years?", None, "not over 5 years"),
+    ("Vega's profit doubled in three years?", "Yes", "from ₹300 Cr in FY23 to ₹620 Cr in FY26"),
+    ("Vega's profit turned to a loss?", "No:", "it did not turn to a loss"),
+    ("Vega's profit hit a record?", "No:", "below the Jun 2026 quarter's ₹600 Cr"),
+    ("Vega's operating profit hit a record?", "Yes", "the highest of the 5 periods FinLit holds"),
+    ("Vega's borrowings rose 5%?", "Yes", "from ₹210 Cr in FY25 to ₹220 Cr in FY26"),
+    ("Vega's debt turned to a loss?", None, "applies to profit, not borrowings"),
+    ("Vega's NIM hit a record?", None, "can't check nim") if False else ("Vega's net interest margin hit a record?", "No:", "below"),
+    ("Vega's revenue tripled this year?", "No:", "from ₹15,500 Cr in FY25 to ₹17,000 Cr in FY26"),
+    ("Vega's profit rose 37% in FY24?", "Yes", "from ₹300 Cr in FY23 to ₹410 Cr in FY24"),
+]
+
+
+@pytest.mark.parametrize("question,word,phrase", TABLE)
+def test_a_verdict_word_appears_only_where_it_is_certain(question, word, phrase):
+    got = X.claim_items("Vega Motors Ltd", COORD, False, question, [], "VEGA", COORD_BLOCK, NOT_TODAY)
+    first = got[0]["text"]
+    assert phrase in first, first
+    if word is None:
+        assert first.startswith("FinLit hasn't checked that claim: ") and ". What it holds: " in first, first
+        assert not first.startswith(V)
+    else:
+        assert first.startswith(word), first
+
+
+def test_the_table_is_at_least_forty_and_mostly_no_verdict():
+    assert len(TABLE) >= 40 and sum(1 for _, w, _ in TABLE if w is None) >= 18
+
+
+def test_todays_share_price_claim_needs_todays_session():
+    from datetime import datetime, timedelta, timezone
+    today = (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).date().isoformat()
+    got = X.claim_items("Vega Motors Ltd", COORD, False, "Vega's share price rose today?", [], "VEGA", COORD_BLOCK,
+                        {"quote": {"changePct": 1.8, "asOf": today + "T15:30:00"}})
+    assert got[0]["text"].startswith(f"Yes: Vega Motors Ltd's share price rose 1.80% today, {today}.")
+    assert X.subject_phrase("Is it true that Vega's operating profit doubled", "Vega Motors Ltd", "VEGA") == "operating profit"
+    assert X.subject_phrase("record orders at Vega", "Vega Motors Ltd", "VEGA") == "orders"
