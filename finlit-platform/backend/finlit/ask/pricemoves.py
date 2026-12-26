@@ -121,8 +121,8 @@ ALIAS = {"Aerospace & Defense": r"defen[cs]e|aerospace", "Cement & Cement Produc
 _SKIP = {"and", "other", "products", "product", "services", "service", "related", "allied", "equipment", "equipments"}
 
 
-def _taxonomy_names() -> List[Tuple[str, str, re.Pattern]]:
-    """NSE's sector and industry names (level, name, a pattern that needs every distinctive word of the name, or its alias), the longer first."""
+def _taxonomy_names() -> List[Tuple[str, str, Optional[re.Pattern]]]:
+    """NSE's sector and industry names (level, name, its alias pattern or None), the longer first."""
     from .. import taxonomy as T
     names = set()
     for v in T.tree().values():
@@ -137,10 +137,7 @@ def _taxonomy_names() -> List[Tuple[str, str, re.Pattern]]:
         if name in ALIAS:
             out.append((lvl, name, re.compile(r"\b(?:" + ALIAS[name] + r")\b", re.I)))
             continue
-        words = list(dict.fromkeys(w for w in re.findall(r"[a-z]+", name.lower()) if w not in _SKIP and len(w) > 2))
-        if words:
-            stems = [w[:-1] if len(w) > 4 and w.endswith("s") else w for w in words]       # "textiles" also "textile"
-            out.append((lvl, name, re.compile("".join(r"(?=.*\b" + re.escape(w) + r"s?\b)" for w in stems), re.I | re.S)))
+        out.append((lvl, name, None))              # matched by its word list in resolve(): no pattern
     return sorted(out, key=lambda x: (-len(x[1]), x[0] != "industry"))
 
 
@@ -149,11 +146,48 @@ PRICE_WORDS = {"share", "shares", "stock", "price", "prices"}
 # Common ways of asking that the shared reader does not strip (kept here, so ask/phrase.py stays the same file in every branch)
 EXTRA_FILLER = {"performing", "performers", "gainers", "losers", "gaining", "losing", "among", "are", "were", "the", "of", "top", "best", "worst",
                 "which", "biggest", "major"}
-OF_FORM = re.compile(r"\b(?:stocks|shares)\s+of\s+(?:the\s+)?(?!(?:the|last|past|this|previous|recent|year|month)\b)([A-Za-z][A-Za-z &-]*?)"
-                     r"(?:\s+(?:companies|firms|makers|sector|industry))?(?=\s+(?:over|in|during|since|this|last|past|so|do|did|done|doing|move|moved|"
-                     r"perform\w*|fare|fared|go|went|gain\w*|fall|fell|rise|rose|rall\w*|slid|drop\w*)\b|\s*[,?.]|\s*$)", re.I)
-VERSUS = re.compile(r"\b(?:compared (?:to|with)|against|versus|vs\.?|than|relative to)\s+(?:the\s+)?([A-Za-z0-9 &-]+?)(?=\s+(?:over|in the|during|since|"
-                    r"this|last|past)\b|\s*[,?.]|\s*$)", re.I)
+OF_WORDS = ("stocks of ", "shares of ")
+OF_TAIL = {"companies", "company", "firms", "makers", "sector", "industry"}
+OF_STOP = {"over", "in", "during", "since", "this", "last", "past", "so", "do", "did", "done", "doing", "move", "moved", "go", "went", "fare",
+           "fared", "fall", "fell", "rise", "rose", "slid", "drop", "dropped", "gain", "gained", "gaining", "rally", "rallied", "performed",
+           "perform", "performing"}
+OF_NOT = {"the", "last", "past", "this", "previous", "recent", "year", "month"}
+VERSUS_WORDS = ("compared to ", "compared with ", "against ", "versus ", "vs ", "vs. ", "than ", "relative to ")
+VERSUS_STOP = {"over", "during", "since", "this", "last", "past", "in"}
+MAX_WORDS = 6
+
+
+def _words_after(q: str, starts: Sequence[str], stop: set) -> Optional[str]:
+    """The words after the first of `starts` in the question (spaces already collapsed), up to a stop word or a mark, at most MAX_WORDS, lower
+    case; None when none of `starts` is there. A plain scan: no pattern runs over free text. Pure: tested."""
+    low = q.lower()
+    at = min((low.find(x) + len(x) for x in starts if x in low), default=-1)
+    if at < 0:
+        return None
+    out: List[str] = []
+    for w in low[at:].split(" ")[:MAX_WORDS + 2]:
+        bare = w.strip(",?.!;:")
+        if not bare or bare in stop:
+            break
+        out.append(bare)
+        if bare != w:
+            break                                    # a mark ends the phrase
+    return " ".join(out[:MAX_WORDS])
+
+
+def of_form(q: str) -> Optional[str]:
+    """"stocks / shares of X [companies]": X, or None. Pure: tested."""
+    x = _words_after(q, OF_WORDS, OF_STOP)
+    if not x:
+        return None
+    ws = [w for w in x.split() if w != "the"] if x.split()[0] == "the" else x.split()
+    if not ws or ws[0] in OF_NOT:
+        return None
+    if ws[-1] in OF_TAIL:
+        ws = ws[:-1]
+    return " ".join(ws) or None
+
+
 RAISED_PRICES = re.compile(r"\b(?:raised|raise|cut|hiked|hike|increased|reduced|lowered)\s+(?:their\s+|its\s+|product\s+)?prices\b", re.I)
 NOT_PRICE = re.compile(r"\b(?:deposits?|employees?|headcount|exports?|imports?|orders?|staff|hiring|capex|production|output|volumes?)\b", re.I)
 
@@ -209,13 +243,15 @@ def asks_price_moves(question: str) -> Optional[Dict[str, Any]]:
     if RAISED_PRICES.search(q):
         return None                          # "IT companies raised prices": their products' prices, not their shares
     versus = None
-    vm = VERSUS.search(q)
-    if vm and not F.NOUN.search(vm.group(1)):
-        versus = resolve(vm.group(1))
+    vs_words = _words_after(q, VERSUS_WORDS, VERSUS_STOP)
+    if vs_words and vs_words.startswith("the "):
+        vs_words = vs_words[4:]
+    if vs_words and not F.NOUN.search(vs_words):
+        versus = resolve(vs_words)
         if not versus or versus.get("names") or not versus.get("levels"):
             return None                      # compared with something that is not an index FinLit holds levels for: no card
-    of = OF_FORM.search(q)
-    raw = [of.group(1).lower()] if of else F.subject_phrases(q)
+    of = of_form(q)
+    raw = [of] if of else F.subject_phrases(q)
 
     def strip(p: str) -> str:
         ws = p.split()
