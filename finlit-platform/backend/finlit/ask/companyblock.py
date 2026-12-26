@@ -16,10 +16,17 @@ from __future__ import annotations
 
 import asyncio
 import re
+import time
 from datetime import date
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 ROUTES = ("/api/stocks/{s}", "/api/stocks/{s}/financials", "/api/kpi-registry/company/{s}", "/api/stocks/{s}/brief", "/api/stocks/{s}/events")
+PARTS = ("summary", "results", "registry", "brief", "events")    # ROUTES in order
+FAILED = object()          # a read that failed or ran out of time: never "not held"
+NOT_FOUND = "was not found in FinLit's data"                     # the gateway's 404: the route answered, and holds nothing
+UNREAD = {"results": "FinLit's quarterly results page could not be read just now",
+          "registry": "FinLit's KPI registry could not be read just now",
+          "events": "FinLit's corporate-actions page could not be read just now"}
 MAX_MEASURES = 6          # headline measures only (the coordinator: keep the block small)
 MAX_NOT_READ = 6          # names on the one "not read yet" line
 MAX_TERMS = 3
@@ -158,19 +165,20 @@ def _filed(cells: Any, sym: str = "", kpi: str = "") -> List[Dict[str, Any]]:
             and not _withdrawn(sym, kpi, c)]
 
 
-def _year_before(cells: List[Dict[str, Any]], latest: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+def _year_before(cells: List[Dict[str, Any]], latest: Dict[str, Any]) -> Tuple[Optional[Dict[str, Any]], bool]:
+    """(the same quarter a year earlier, True), else (the quarter before, False), else (None, False)."""
     try:
         e = date.fromisoformat(str(latest.get("periodEnd"))[:10])
     except (TypeError, ValueError):
-        return cells[1] if len(cells) > 1 else None
+        return (cells[1] if len(cells) > 1 else None), False
     for c in cells[1:]:
         try:
             d = date.fromisoformat(str(c.get("periodEnd"))[:10])
         except (TypeError, ValueError):
             continue
         if d.year == e.year - 1 and d.month == e.month:
-            return c
-    return cells[1] if len(cells) > 1 else None
+            return c, True
+    return (cells[1] if len(cells) > 1 else None), False
 
 
 def named_in(question: str, name: str, mid: str) -> bool:
@@ -202,11 +210,11 @@ def measures_of(registry: Any, question: str = "") -> Tuple[List[Dict[str, Any]]
             if not applies or not basic or basic in applies:     # a measure for another kind of company (a two-wheeler count for a car maker) is not named
                 empty.append(str(k.get("name") or k["id"]))
             continue
-        latest, prior = got[0], _year_before(got, got[0])
+        latest, (prior, same) = got[0], _year_before(got, got[0])
         side = lambda c: {"quarter": str(c.get("quarter") or ""), "periodEnd": str(c.get("periodEnd") or ""), "valueText": str(c["valueText"]),  # noqa: E731
                           "source": _cite(c.get("document"))}
         filled.append({"id": k["id"], "name": str(k.get("name") or k["id"]), "definition": " ".join(str(k.get("definition") or "").split()),
-                       "unit": str(k.get("unit") or ""), "latest": side(latest), "prior": side(prior) if prior else None,
+                       "unit": str(k.get("unit") or ""), "latest": side(latest), "prior": side(prior) if prior else None, "sameQuarter": same,
                        "_named": named_in(question, str(k.get("name") or ""), k["id"])})
     filled.sort(key=lambda m: not m["_named"])                   # stable: the registry's order within each group
     for m in filled:
@@ -292,8 +300,10 @@ def terms_of(question: str, limit: int = MAX_TERMS) -> List[Dict[str, str]]:
 
 
 # ------------------------------------------------------------------------------------------------ the block
-def build(sym: str, summary: Any, fin: Any, registry: Any, brief: Any, events: Any, question: str = "", terms: bool = True) -> Optional[Dict[str, Any]]:
-    """The company block from the five reads (any may be None or {}), or None when FinLit holds nothing for the company beyond its name. Pure."""
+def build(sym: str, summary: Any, fin: Any, registry: Any, brief: Any, events: Any, question: str = "", terms: bool = True,
+          failed: Sequence[str] = ()) -> Optional[Dict[str, Any]]:
+    """The company block from the five reads (any may be None or {}), or None when FinLit holds nothing for the company beyond its name.
+    `failed` names the parts (PARTS) whose read failed or ran out of time: each is said to be unread just now, never "not held". Pure."""
     prof = ((summary or {}).get("profile") or {}) if isinstance(summary, dict) else {}
     reg_co = (registry.get("company") or {}) if isinstance(registry, dict) and isinstance(registry.get("company"), dict) else {}
     name = str(prof.get("name") or reg_co.get("name") or ((brief or {}).get("name") if isinstance(brief, dict) else "") or "")
@@ -301,11 +311,12 @@ def build(sym: str, summary: Any, fin: Any, registry: Any, brief: Any, events: A
     measures, not_read = measures_of(registry, question)
     dividend = dividend_of(events)
     asked = bool(DIVIDEND_ASK.search(question or ""))
-    if not (about or results or measures or not_read or dividend or asked):
+    unread = [p for p in PARTS if p in failed and p in UNREAD]
+    if not (about or results or measures or not_read or dividend or asked or unread):
         return None                  # a name alone is no evidence (its card already names it)
     return {"symbol": sym.upper(), "name": name or sym.upper(), "about": about, "results": results, "measures": measures, "notRead": not_read,
             "industry": str((registry or {}).get("industry") or "") if isinstance(registry, dict) else "", "dividend": dividend,
-            "dividendAsked": asked, "terms": terms_of(question) if terms else []}
+            "dividendAsked": asked and "events" not in unread, "unread": unread, "terms": terms_of(question) if terms else []}
 
 
 def _fig(v: Optional[float]) -> str:
@@ -337,7 +348,8 @@ def render(block: Dict[str, Any]) -> str:
             lt, pr = m["latest"], m.get("prior")
             fig = f"{lt['valueText']} ({lt['quarter']}) [{lt['source']}]"
             if pr:
-                fig += f" against {pr['valueText']} ({pr['quarter']}) [{pr['source']}]"
+                vs = "" if m.get("sameQuarter", True) else ", the quarter before"
+                fig += f" against {pr['valueText']} ({pr['quarter']}{vs}) [{pr['source']}]"
             else:
                 fig += "; no earlier quarter filed"
             lines.append(f"- {m['name']}: {fig}." + (f" Meaning: {m['definition']}" if m.get("definition") else ""))
@@ -348,6 +360,8 @@ def render(block: Dict[str, Any]) -> str:
     elif b.get("dividendAsked"):
         lines.append(f"Dividends: FinLit holds no dividend or record date for {b['name']} in its corporate actions; say so, and name the company's "
                      "results filing or the exchange's corporate-actions page as where it is announced.")
+    for part in b.get("unread") or []:
+        lines.append(f"{UNREAD[part]}: its figures are unknown for this answer, not missing. Say it could not be read just now.")
     for t in b.get("terms") or []:
         lines.append(f"Meaning of {t['term']}: {t['meaning']} [{t['source']}]")
     lines.append("</finlit_figures>")
@@ -364,18 +378,18 @@ def render_terms(terms: Sequence[Dict[str, str]]) -> str:
 def not_held(name: str) -> str:
     """The line for a company the question names that FinLit does not hold, so the writer says so instead of comparing one side."""
     n = " ".join(str(name or "").split())
-    return (f"<finlit_figures company=\"{n}\">\nFinLit does not hold {n}: no listed company of that name is in FinLit's data. Say so plainly by name; "
-            f"do not compare the other company with it as if both were read.\n</finlit_figures>")
+    return (f"<finlit_figures company=\"{n}\">\nFinLit's data has no listed company under the name {n}. Say so plainly by name; do not compare the "
+            f"other company with it as if both were read.\n</finlit_figures>")
 
 
 # ------------------------------------------------------------------------------------------------ companies named but not held
-_COMPARE = re.compile(r"\b(?:vs\.?|versus|against|compared?\s+(?:with|to)|stack(?:s)?\s+up\s+(?:against|to|with)|or|and|than)\s+"
-                      r"((?:[A-Z][\w&.'-]*\s?){1,5})")
+_COMPARE = re.compile(r"\b(?:vs\.?|versus|against|compared? (?:with|to)|stacks? up (?:against|to|with)|or|and|than) "
+                      r"((?:[A-Z][\w&.'-]* ?){1,5})")             # on the question with its spaces collapsed to one
 NOT_COMPANIES = {"nifty", "sensex", "bank nifty", "india", "indian", "rbi", "sebi", "gold", "silver", "fd", "fds", "the", "its", "it", "us", "usa",
                  "china", "gdp", "inflation", "fmcg", "psu", "psus", "reit", "reits", "etf", "etfs", "sip", "sips", "mutual", "a", "an", "which",
                  "what", "how", "is", "are", "should", "i", "my", "last", "this", "q1", "q2", "q3", "q4", "fy", "cpi", "wpi", "repo", "crude",
                  "brent", "dollar", "rupee", "bitcoin", "nasdaq", "dow", "s&p", "msci", "smallcap", "midcap", "largecap", "peers", "others"}
-_TAIL = re.compile(r"\s+(?:in|on|for|over|this|last|these|now|today)\b.*$")
+_TAIL = re.compile(r" (?:in|on|for|over|this|last|these|now|today)\b.*$")
 
 
 def unheld_names(question: str, held_names: Sequence[str]) -> List[str]:
@@ -383,7 +397,7 @@ def unheld_names(question: str, held_names: Sequence[str]) -> List[str]:
     held companies' names: at most 2, each with a capital letter, never a held name or a part of one. Pure: tested."""
     held = [" ".join(h.lower().split()) for h in held_names if h]
     out: List[str] = []
-    for m in _COMPARE.finditer(question or ""):
+    for m in _COMPARE.finditer(" ".join((question or "").split())):
         cand = _TAIL.sub("", m.group(1).strip()).strip(" ?.,'")
         cand = re.sub(r"(?:'s|’s)$", "", cand)
         if len(cand) < 3 or not cand[0].isupper():
@@ -399,16 +413,34 @@ def unheld_names(question: str, held_names: Sequence[str]) -> List[str]:
     return out[:2]
 
 
+def known_name(name: str, names: Sequence[Tuple[str, str, bool]], symbols: Any) -> bool:
+    """Whether the company index knows this name in any form: a symbol, one of its aliases (HUL, L&T, Zomato for Eternal, Tata Motors for both
+    of its demerged companies), or the words a listed company's name starts with or holds ("SBI Life", "Apollo": Apollo Tyres and Apollo
+    Hospitals, "Jio": Jio Financial Services). Only a name it does not know is said to be missing. Pure: tested."""
+    from . import companies
+    n = companies.norm(name)
+    if not n:
+        return True
+    if n in companies.ALIASES or name.strip().upper() in (symbols or ()) or n.replace(" ", "").upper() in (symbols or ()):
+        return True
+    return any(k == n or k.startswith(n + " ") or f" {n} " in f" {k} " for k, _, _ in names or ())
+
+
 # ------------------------------------------------------------------------------------------------ the reader
-async def read(gw: Any, sym: str, question: str = "", terms: bool = True) -> Optional[Dict[str, Any]]:
-    """The five reads for one company as the member, in parallel, and the block. Each read that fails counts as not held; never raises."""
+async def read(gw: Any, sym: str, question: str = "", terms: bool = True, until: Optional[float] = None) -> Optional[Dict[str, Any]]:
+    """The five reads for one company as the member, in parallel, and the block; never raises. A route that answers that it holds nothing
+    (the gateway's 404) is not held. A read that fails, or is not done by `until` (time.monotonic(), the cards' own limit, less a margin so the
+    block is back before it), is unread just now: the block goes out without it, never later, and never says FinLit holds none."""
+    left = None if until is None else max(0.05, until - time.monotonic() - 0.25)
+
     async def one(path: str) -> Any:
         try:
-            return await gw.json(path.format(s=sym), subject="The company report")
-        except Exception:
-            return None
+            return await asyncio.wait_for(gw.json(path.format(s=sym), subject="The company report"), timeout=left)
+        except Exception as e:     # noqa: BLE001 (a timeout, the data service down, a plan limit: unread, not missing)
+            return None if NOT_FOUND in str(e) else FAILED
     got = await asyncio.gather(*(one(p) for p in ROUTES))
+    failed = [part for part, g in zip(PARTS, got) if g is FAILED]
     try:
-        return build(sym, *got, question=question, terms=terms)
+        return build(sym, *(None if g is FAILED else g for g in got), question=question, terms=terms, failed=failed)
     except Exception:
         return None

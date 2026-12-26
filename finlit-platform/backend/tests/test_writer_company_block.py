@@ -1,7 +1,9 @@
 """WRITER PR 1 (the coordinator, 26 Dec 2026): the company block (ask/companyblock.py) and what the writer is given before it starts
 (ask/evidence.py, the Learn-doc routing fixes in ask/ownreports.py). The measured gap: on set 5 FinLit held every answering fact and the
 writer's evidence held none of them."""
+import asyncio
 import json
+import time
 
 import pytest
 
@@ -181,7 +183,80 @@ def test_a_second_company_not_held_is_named():
     assert B.unheld_names("Compare TCS and Infosys", ["Tata Consultancy Services Ltd", "Infosys Ltd"]) == []
     assert B.unheld_names("Compare Tata Motors and Vega Motors", ["Tata Motors Ltd"]) == ["Vega Motors"]   # api.py checks the search index too
     line = B.not_held("Indus Coastal Bank")
-    assert "FinLit does not hold Indus Coastal Bank" in line
+    assert "FinLit's data has no listed company under the name Indus Coastal Bank" in line and "does not hold" not in line
+
+
+INDEX_ROWS = [["ETERNAL", "Eternal Ltd"], ["HINDUNILVR", "Hindustan Unilever Ltd"], ["LT", "Larsen & Toubro Ltd"],
+              ["SBILIFE", "SBI Life Insurance Company Ltd"], ["TMPV", "Tata Motors Passenger Vehicles Ltd"],
+              ["TMCV", "Tata Motors Commercial Vehicles Ltd"], ["NESTLEIND", "Nestle India Ltd"], ["MRF", "MRF Ltd"], ["APOLLOTYRE", "Apollo Tyres Ltd"],
+              ["APOLLOHOSP", "Apollo Hospitals Enterprise Ltd"], ["JIOFIN", "Jio Financial Services Ltd"], ["RELIANCE", "Reliance Industries Ltd"]]
+
+
+def test_a_name_the_index_knows_in_any_form_is_never_said_to_be_missing():
+    from finlit.ask import companies
+    names, symbols = companies.index_from(INDEX_ROWS)
+    for near in ("Jio", "Zomato", "HUL", "L&T", "SBI Life", "Tata Motors", "Nestle", "MRF", "Apollo", "Eternal", "Larsen"):
+        assert B.known_name(near, names, symbols), near
+    for unknown in ("Indus Coastal Bank", "Vega Motors"):
+        assert not B.known_name(unknown, names, symbols), unknown
+    # "MRF or Apollo" on MRF's page: Apollo is a candidate, and the index knows it, so no line is written for it
+    assert B.unheld_names("Is MRF better or Apollo?", ["MRF Ltd"]) == ["Apollo"] and B.known_name("Apollo", names, symbols)
+
+
+def test_a_previous_measure_that_is_not_a_year_earlier_says_the_quarter_before():
+    reg = json.loads(json.dumps(BANK_REG))
+    reg["company"]["kpis"]["nim"] = reg["company"]["kpis"]["nim"][:2]          # Q2 FY27 and Q1 FY27 only
+    measures, _ = B.measures_of(reg, "NIM")
+    assert measures[0]["sameQuarter"] is False
+    text = B.render(B.build("SAHYBANK", SUMMARY, None, reg, None, None, "NIM"))
+    assert "against 3.20% (Q1 FY27, the quarter before)" in text
+    measures, _ = B.measures_of(BANK_REG, "NIM")
+    assert measures[0]["sameQuarter"] is True and "the quarter before" not in B.render(B.build("SAHYBANK", SUMMARY, None, BANK_REG, None, None, "NIM"))
+
+
+def _gw(fail: str = "", slow: str = "", missing: str = ""):
+    data = {"/api/stocks/SAHYBANK": SUMMARY, "/api/stocks/SAHYBANK/financials": FIN, "/api/kpi-registry/company/SAHYBANK": BANK_REG,
+            "/api/stocks/SAHYBANK/brief": BRIEF, "/api/stocks/SAHYBANK/events": EVENTS}
+
+    class Gw:
+        async def json(self, path, subject=None):
+            if fail and path.endswith(fail):
+                raise RuntimeError("The data service is not available right now. Please try again shortly.")
+            if missing and path.endswith(missing):
+                raise RuntimeError("The company report was not found in FinLit's data.")
+            if slow and path.endswith(slow):
+                await asyncio.sleep(30)
+            return data[path]
+    return Gw()
+
+
+@pytest.mark.parametrize("route,part,word", [("/events", "events", "corporate-actions"), ("/financials", "results", "quarterly results"),
+                                             ("/company/SAHYBANK", "registry", "KPI registry")])
+async def test_a_failed_read_is_never_not_held(route, part, word):
+    block = await B.read(_gw(fail=route), "SAHYBANK", "Does it pay a dividend? Its NIM and results?")
+    text = B.render(block)
+    assert block["unread"] == [part] and f"{word}" in text and "could not be read just now" in text
+    assert "holds no" not in text.lower()
+    if part == "registry":
+        assert "Not read from the filings yet" not in text and not block["measures"]
+    if part == "events":
+        assert not block["dividendAsked"] and "Dividends: FinLit holds no" not in text
+    if part == "results":
+        assert block["results"] is None and "Results," not in text
+
+
+async def test_a_route_that_answers_with_nothing_is_not_held():
+    block = await B.read(_gw(missing="/events"), "SAHYBANK", "Does it pay a dividend?")
+    text = B.render(block)
+    assert block["unread"] == [] and "FinLit holds no dividend or record date" in text and "could not be read" not in text
+
+
+async def test_a_slow_read_goes_out_without_that_part_in_time():
+    started = time.monotonic()
+    block = await B.read(_gw(slow="/events"), "SAHYBANK", "Does it pay a dividend? NIM?", until=started + 1.0)
+    took = time.monotonic() - started
+    assert took < 1.0                                                      # back before the cards' own limit, never later
+    assert block["unread"] == ["events"] and block["measures"] and block["results"] and "holds no" not in B.render(block).lower()
 
 
 async def test_the_reader_reads_as_the_member_and_never_raises():

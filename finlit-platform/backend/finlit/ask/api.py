@@ -883,7 +883,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             # periods, filing and meaning, the last dividend, and the Glossary meaning of the terms the question names. Read with the cards.
             block_syms = want[:READ_FIRST] if kind == "question" and wn is None else []
             both = await within([tools.run(gw, card_tool, {"symbol": s}) for s in want[:READ_FIRST]] + ([tools.run(gw, "get_news_and_filings", feed_args)] if subj else [])
-                                + [companyblock.read(gw, s, question, terms=i == 0) for i, s in enumerate(block_syms)], until)
+                                + [companyblock.read(gw, s, question, terms=i == 0, until=until) for i, s in enumerate(block_syms)], until)
             got = [g or LATE for g in both[:len(want[:READ_FIRST])]]
             feed = both[len(want[:READ_FIRST])] if subj else None
             co_blocks = [b for b in both[len(want[:READ_FIRST]) + (1 if subj else 0):] if b]
@@ -891,8 +891,13 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             co_text = [companyblock.render(b) for b in co_blocks]
             if kind == "question" and wn is None:
                 if want:              # a second company the question names that FinLit does not hold is said so by name (set 5 Q12)
-                    for cand in companyblock.unheld_names(question, [b["name"] for b in co_blocks]):
-                        if not await companies.named_in(gw, cand, limit=1):
+                    unheld = companyblock.unheld_names(question, [b["name"] for b in co_blocks])
+                    try:
+                        index = await companies.load(gw) if unheld else ([], set())
+                    except Exception:   # the index cannot be read: no name is said to be missing
+                        index, unheld = ([], set()), []
+                    for cand in unheld:     # only a name the company index does not know in any form (an alias, a short or old name)
+                        if not companyblock.known_name(cand, *index) and not await companies.named_in(gw, cand, limit=1):
                             co_text.append(companyblock.not_held(cand))
                 if not co_blocks:     # no company block: the Glossary meanings of the terms the question names, on their own
                     co_text.append(companyblock.render_terms(companyblock.terms_of(question)))
