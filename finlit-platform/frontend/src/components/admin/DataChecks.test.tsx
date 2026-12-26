@@ -31,5 +31,12 @@ describe("DataChecks (task #675)", () => {
     expect(screen.getByText("1 not checked, and why")).toBeTruthy();
     expect(screen.getAllByText("Red").length).toBe(2);
     expect(screen.getByText("Green")).toBeTruthy();
+    expect(screen.queryByRole("link")).toBeNull();                                                                        // no link unless a finding has one
+  });
+  it("links a finding to its filing and announcement (task #935)", () => {
+    render(<DataChecks r={{ ...RESULT, checks: [{ key: "shares", label: "Market value against the share count held, every company", level: "amber", checked: 5000, bad: 1,
+      message: "5000 companies compared", notChecked: [], examples: [], findings: [{ symbol: "ZZH", field: "marketCap", level: "amber", message: "ZZH market value",
+        links: [{ label: "results filing", url: "https://example.com/r.pdf" }, { label: "announcement", url: "https://example.com/a.pdf" }] }] }] }} />);
+    expect(screen.getAllByRole("link", { hidden: true }).map((a) => [a.textContent, a.getAttribute("href")])).toEqual([["results filing", "https://example.com/r.pdf"], ["announcement", "https://example.com/a.pdf"]]);
   });
 });
