@@ -10,6 +10,7 @@ In each case FinLit's own data answers, and the Console says why. Each engine ha
 from __future__ import annotations
 
 import asyncio
+import dataclasses
 import time
 
 import pytest
@@ -346,7 +347,10 @@ async def test_the_reservation_is_held_until_the_cost_is_recorded(app, monkeypat
     await counters(r)
     usage = {"input": 1_000, "output": 200, "cache_read": 0, "cache_write": 0, "web_searches": 0}
 
-    async def ok(*a, **k):
+    async def ok(*a, **k):                      # one request, through the meter, as the engines' loops do
+        from finlit.ask import meter
+        await meter.before([{"role": "user", "content": "What is P/E?"}], 6000)
+        meter.spent(usage)
         return {"text": "An answer.", "stop": "end_turn", "usage": usage, "tools": [], "calls": []}
     monkeypatch.setattr(engines, "_run_one", ok)
 
@@ -415,4 +419,102 @@ async def test_a_failed_counter_write_makes_the_next_check_restore_from_postgres
         redis, pool = Half(), None
     await ask_api.record(S(), {"usage": {"input": 10, "output": 5}, "engine": "claude", "model": SMALL})
     assert not await r.hget(f"ask:usage:{day}:claude", engines.SEED_FIELD)           # marks gone: the next check restores from ask_cost_log
+    await r.delete(*[f"ask:usage:{day}:{e}" for e in engines.ENGINES])
+
+
+
+# ------------------------------------------------------------------------------------------------------------------ request by request (B, 26 Dec)
+def _fake_loop(requests: int, usage_each: dict, chars_each: int = 30_000):
+    """An engine's request loop as ask/service.py runs it: the meter before each request, the usage so far after it."""
+    async def run(*a, **k):
+        from finlit.ask import meter
+        total = {key: 0 for key in usage_each}
+        for _ in range(requests):
+            await meter.before([{"role": "user", "content": "x" * chars_each}], 6000)
+            for key, v in usage_each.items():
+                total[key] += v
+            meter.spent(total)
+            await asyncio.sleep(0)
+        return {"text": "An answer.", "stop": "end_turn", "usage": total, "tools": [], "calls": []}
+    return run
+
+
+async def _emit(*a):
+    return None
+
+
+@pg
+async def test_each_request_is_topped_up_and_a_refused_one_is_not_sent(app, monkeypatch):  # noqa: F811
+    r, day = app.state.store.redis, engines.today_ist()
+    await r.delete(f"ask:reserved:{day}:claude", f"ask:reserved:{day}:total")
+    usage = {"input": 12_000, "output": 600, "cache_read": 21_000, "cache_write": 0, "web_searches": 0}
+    model = engines.model_of("claude", _settings(), {"mode": "claude"})
+    one = int(round(engines.cost(model, usage) * 1e6))
+    from finlit.ask import meter
+    worst = int(round(engines.request_usd(model, meter.chars([{"role": "user", "content": "x" * 30_000}]) // engines.TOKEN_CHARS, 6000) * 1e6))
+    seen = []
+
+    async def run(*a, **k):
+        from finlit.ask import meter
+        total = {key: 0 for key in usage}
+        for _ in range(3):
+            await meter.before([{"role": "user", "content": "x" * 30_000}], 6000)
+            seen.append(int(await r.get(f"ask:reserved:{day}:claude") or 0))
+            for key, v in usage.items():
+                total[key] += v
+            meter.spent(total)
+        return {"text": "An answer.", "stop": "end_turn", "usage": total, "tools": [], "calls": []}
+    monkeypatch.setattr(engines, "_run_one", run)
+    await counters(r)
+    holds = []
+    await engines.answer("claude", _settings(), {"mode": "claude", "budgets": {"claude": 2.0}, "fallback": False}, None, [], _emit, [], "low",
+                         None, redis=r, holds=holds)
+    assert seen == [worst, one + worst, 2 * one + worst]               # what it cost so far + the worst of the next request, never the whole answer
+    await engines.release_holds(r, holds)
+    # the budget leaves room for one request only: the second is refused and not sent; the first's cost is added to the spend
+    await counters(r, claude=2_000_000 - worst - one // 2)
+    monkeypatch.setattr(engines, "_run_one", _fake_loop(3, usage))
+    with pytest.raises(engines.Capped):
+        await engines.answer("claude", _settings(), {"mode": "claude", "budgets": {"claude": 2.0}, "fallback": False}, None, [], _emit, [], "low",
+                             None, redis=r, holds=[])
+    assert int(await r.hget(f"ask:usage:{day}:claude", "spent_micro")) == 2_000_000 - worst - one // 2 + one
+    assert int(await r.get(f"ask:reserved:{day}:claude") or 0) == 0
+    await r.delete(*[f"ask:usage:{day}:{e}" for e in engines.ENGINES])
+
+
+@pg
+async def test_answers_at_once_on_a_costly_and_a_small_model_and_never_past_the_cap(app, monkeypatch):  # noqa: F811
+    """The coordinator's finding B: reserving the heaviest whole answer ($1.83 at 2.00 / 10.00 per million) let one member at a time be answered
+    under $2. Request by request: on that model two members at once are both answered; on the small model ten at once are; and however many
+    run, the day's spend never passes the cap (every request's real cost is under its estimate). Near the cap a running answer can be refused
+    at a later request: its finished requests are added to the spend, and the member gets the answer card or the no-model answer."""
+    r, day = app.state.store.redis, engines.today_ist()
+    big = "claude-sonnet-5-5"
+    await r.delete(f"ask:reserved:{day}:claude", f"ask:reserved:{day}:total")
+    await counters(r)
+    usage = {"input": 9_000, "output": 900, "cache_read": 21_000, "cache_write": 0, "web_searches": 0}     # one request: about $0.03
+    monkeypatch.setattr(engines, "_run_one", _fake_loop(4, usage))
+    st = dataclasses.replace(_settings(), ask_model=big)
+    cfg = {"mode": "claude", "claudeSelected": big, "budgets": {"claude": 2.0}, "fallback": False}
+
+    async def member():
+        holds = []
+        try:
+            res = await engines.answer("claude", st, cfg, None, [], _emit, [], "low", None, redis=r, holds=holds)
+            await r.hincrby(f"ask:usage:{day}:claude", "spent_micro", int(round(engines.cost(big, res["usage"]) * 1e6)))   # record()
+            return "answered"
+        except engines.Capped:
+            return "capped"
+        finally:
+            await engines.release_holds(r, holds)
+    assert (await asyncio.gather(member(), member())) == ["answered", "answered"]      # two at once (the old reservation: one)
+    for _ in range(20):                                                # the rest of the day, ten at a time, until the cap stops them
+        await asyncio.gather(*[member() for _ in range(10)])
+    spent = int(await r.hget(f"ask:usage:{day}:claude", "spent_micro"))
+    assert 1_500_000 < spent <= 2_000_000                              # used, and never past the cap
+    assert int(await r.get(f"ask:reserved:{day}:claude") or 0) == 0
+    # the small model: ten at once, all answered
+    await counters(r)
+    st, cfg = dataclasses.replace(_settings(), ask_model=SMALL), {**cfg, "claudeSelected": SMALL}
+    assert (await asyncio.gather(*[member() for _ in range(10)])).count("answered") == 10
     await r.delete(*[f"ask:usage:{day}:{e}" for e in engines.ENGINES])

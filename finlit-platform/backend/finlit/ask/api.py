@@ -369,13 +369,16 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     # answers until midnight, without a model (an administrator who asks one engine on purpose is not capped, as choose() allows)
     # The cap fails closed (26 Dec 2026): no budget set (0 or empty), the spend unreadable, or the engine's budget or the all-engines total used
     # up stops the writer too (engines.cap_reason). Decided here, before the answer cards (B3's depth gate reads over_cap), and with the answers
-    # already running and one more answer's worst cost counted, read fresh (engines.headroom), so a budget that is full a moment before the writer
-    # would start opens the card gate instead of failing at the reservation.
+    # already running and room for this question's first request counted, read fresh (engines.headroom), so a budget that is full a moment
+    # before the writer would start opens the card gate instead of failing at the reservation.
     over_cap = not (is_admin and body.engine) and engines.capped(st, cfg, spent)
     cap_why = (engines.cap_reason(st, cfg, spent) or "budget") if over_cap else None
     if not over_cap and not (is_admin and body.engine) and engines.keys(st).get(eng):
-        cap_why = await engines.headroom(store.redis, cfg, eng, engines.reserve_usd(engines.model_of(eng, st, cfg), service.HEAVY_ROUNDS,
-                                                                                    depth.max_tokens("deep", st)))
+        # room for this question's first request at its own level (the coordinator, 26 Dec 2026: not the heaviest answer; each later request
+        # is topped up before it is sent, ask/meter.py)
+        lvl = body.depth if body.depth in depth.LEVELS else "standard"
+        cap_why = await engines.headroom(store.redis, cfg, eng, engines.request_usd(engines.model_of(eng, st, cfg), engines.RESERVE_INPUT,
+                                                                                     depth.max_tokens(lvl, st)))
         over_cap = cap_why is not None
     if checking:
         body = body.model_copy(update={"fresh": True})          # a test question: the full answer, never "since you last asked"

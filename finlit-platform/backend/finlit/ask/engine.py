@@ -43,6 +43,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from ..auth.routes import NO_STORE, Ctx, admin_ctx, ip_of
 from ..auth.service import audit
+from . import meter as meter_mod         # the daily cap, request by request (26 Dec 2026)
 from . import openai_engine
 from . import perplexity_engine
 from . import routing
@@ -278,11 +279,10 @@ def capped(st, cfg: Dict[str, Any], spent: Optional[Dict[str, float]]) -> bool:
     return cap_reason(st, cfg, spent) is not None
 
 
-# Answers already running count against the budget (the coordinator: one long answer, or several at once, must not overshoot by much). Each
-# attempt reserves its worst cost in Redis before it starts (both server workers see it), atomically against the budget, and gives it back
-# when it ends; the cost that is then recorded (ask/api.py record) replaces it. The worst cost of one answer, for a model: every tool round
-# it may take (budget.rounds, plus the writing round) at RESERVE_INPUT new input tokens, the cached prefix written once, the whole output
-# room, and two web searches (SYSTEM: "twice at most").
+# Answers already running count against the budget (the coordinator: one long answer, or several at once, must not overshoot by much). Since
+# 26 Dec 2026 request by request (ask/meter.py, Meter below): before each request the attempt's reservation in Redis (both server workers see
+# it) is topped up to its cost so far plus that request's worst (request_usd), atomically against the budget and the total, and held until
+# ask/api.py's record() has written the cost. reserve_usd() is a whole answer's worst at every round, for the docs' table and its test only.
 RESERVE_INPUT = 40_000          # new input tokens per round (question, note, tool results; the prefix is cached)
 RESERVE_PREFIX = 21_000         # the cached prefix (instructions and tools, measured 24 Dec 2026: about 20,600 tokens), written once
 RESERVE_TTL = 300               # seconds a reservation lives if a worker dies before giving it back (an answer ends within 80 s + writing)
@@ -397,6 +397,46 @@ async def reserve(redis, cfg: Dict[str, Any], engine: str, usd: float) -> Tuple[
         await release(redis, keys_, micro)
         return "budget", None
     return None, keys_
+
+
+TOKEN_CHARS = 3                 # characters per token for the estimate of a request's input (FinLit's text: about 3.5 to 4; 3 errs high)
+
+
+def request_usd(model: str, input_tokens: int, max_tokens: int) -> float:
+    """The worst one request can cost: its input as sent, the cached prefix as if written again, its whole output room, two web searches."""
+    p, _ = prices_of(model)
+    return round((int(input_tokens) * p[0] + RESERVE_PREFIX * p[0] * 1.25 + int(max_tokens) * p[2]) / 1e6 + 2 * WEB_PRICES[engine_of_model(model)], 6)
+
+
+class Meter:
+    """One attempt's reservation, topped up before each request (ask/meter.py). held >= what the attempt has cost so far + the worst of the
+    request about to be sent; given back (or kept in `holds` until record()) when the attempt ends."""
+
+    def __init__(self, redis, cfg: Dict[str, Any], engine: str, model: str):
+        self.redis, self.cfg, self.engine, self.model = redis, cfg, engine, model
+        self.keys: Optional[Tuple[str, ...]] = None
+        self.held = 0           # millionths of a dollar reserved
+        self.cost = 0           # millionths of a dollar spent so far (all its requests)
+        self.requests = 0
+
+    async def before(self, messages: Any, max_tokens: int, extra: Any = None) -> None:
+        from .meter import chars
+        worst = int(round(request_usd(self.model, chars(messages) // TOKEN_CHARS, max_tokens) * 1e6))
+        need = self.cost + worst - self.held
+        if need > 0:
+            why, keys_ = await reserve(self.redis, self.cfg, self.engine, need / 1e6)
+            if why:
+                log.warning("ask engine: %s may not send request %d (%s)", NAMES.get(self.engine, self.engine), self.requests + 1, why)
+                raise Capped(why)
+            self.keys, self.held = keys_, self.held + need
+        self.requests += 1
+
+    def spent_by(self, usage: Dict[str, Any]) -> None:
+        self.cost = int(round(cost(self.model, usage) * 1e6))
+
+    async def give_back(self) -> None:
+        await release(self.redis, self.keys, self.held)
+        self.held = 0
 
 
 async def headroom(redis, cfg: Dict[str, Any], engine: str, usd: float) -> Optional[str]:
@@ -533,8 +573,9 @@ async def answer(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[s
     error under it). With no stand-in, a passing fault (busy, connection, timeout, 5xx) is asked once more on the same engine after a short
     pause. Nothing new starts after STANDIN_BY seconds. `on_failure(engine, reason, exc)` hears each failure (counted, a refused key alerted).
 
-    The daily cap: with `redis` (ask/api.py always passes it), every attempt, a stand-in's too, first reserves its worst cost (reserve()); an
-    engine that may not start is a failure with the cap's reason, and the next one is tried. An attempt whose result is thrown away still cost
+    The daily cap: with `redis` (ask/api.py always passes it), every attempt, a stand-in's too, runs with a Meter (ask/meter.py) that reserves
+    before each request; a request the cap refuses is not sent, the attempt is a failure with the cap's reason (its finished requests added to
+    the spend), and the next engine is tried. An attempt whose result is thrown away still cost
     money: its cost is added to that engine's spend for the day (the answer that is kept is recorded by ask/api.py's record()). With `holds`, the
     reservation of the attempt whose result is returned is kept there, not given back, until ask/api.py has recorded its cost (so between the
     end of an answer and its record nothing slips under the cap)."""
@@ -564,49 +605,52 @@ async def answer(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[s
         trial = copy.deepcopy(messages)
         late = time.monotonic() - started > 20
         this = service.normal() if late and now != engine else budget
-        held, micro = None, 0
-        if redis is not None:
-            micro = int(round(reserve_usd(model_of(now, st, cfg), (this or service.normal()).rounds, max_tokens or st.ask_max_tokens) * 1e6))
-            stop, held = await reserve(redis, cfg, now, micro / 1e6)
-            if stop:
-                log.warning("ask engine: %s may not start an answer (%s)", NAMES.get(now, now), stop)
-                why, last_exc, last_result = stop, Capped(stop), None
-                first_failed = first_failed or now
-                if on_failure is not None:
-                    try:
-                        await on_failure(now, stop, None)
-                    except Exception:   # nosec B110 - hearing a failure never changes the answer
-                        pass
-                if stand_ins is None:
-                    stand_ins = [x for x in usable(st, cfg, spent) if x != engine] if cfg.get("fallback", True) else []
-                    queue += stand_ins
-                continue
+        m = Meter(redis, cfg, now, model_of(now, st, cfg)) if redis is not None else None
+        token = meter_mod.METER.set(m)
         try:
             result = await _run_one(now, st, cfg, gw, trial, watched, prefetched, effort, claude_client, this, max_tokens)
+        except Capped as e:                          # the cap refused a request (the first: nothing was sent): the next engine is tried
+            meter_mod.METER.reset(token)
+            assert m is not None  # nosec B101 - Capped comes only from a meter
+            if m.cost:                               # earlier requests of this attempt were paid for
+                await settle(redis, now, m.cost / 1e6, pool, m.model)
+            await m.give_back()
+            why, last_exc, last_result = e.reason_code, e, None
+            if not allow_fallback:
+                raise
         except provider_errors() as e:
-            await release(redis, held, micro)
-            if redis is not None and wrote:          # words were written, so tokens were paid for; their count is unknown: the reservation stays spent
-                await settle(redis, now, micro / 1e6, pool, model_of(now, st, cfg))
+            meter_mod.METER.reset(token)
+            if m is not None:
+                # what the attempt's finished requests cost is known; a request cut by the error, after words, is counted at its worst
+                lost = m.held if wrote else m.cost
+                if lost:
+                    await settle(redis, now, lost / 1e6, pool, m.model)
+                await m.give_back()
             why, last_exc, last_result = ("after_words" if wrote else ladder.reason_of(e)), e, None
             if not allow_fallback:
                 raise
         except BaseException:
-            await release(redis, held, micro)
+            meter_mod.METER.reset(token)
+            if m is not None:
+                if m.cost:
+                    await settle(redis, now, m.cost / 1e6, pool, m.model)
+                await m.give_back()
             raise
         else:
+            meter_mod.METER.reset(token)
             why = no_answer(result)
-            if holds is not None and held and (why is None or not allow_fallback):
-                holds.append((held, micro))          # given back once its cost is recorded (or added as "extra" when it is not)
-            else:
-                await release(redis, held, micro)
+            if m is not None and m.held and holds is not None and (why is None or not allow_fallback):
+                holds.append((m.keys, m.held))       # given back once its cost is recorded (or added as "extra" when it is not)
+            elif m is not None:
+                await m.give_back()
             if why is None:
                 messages[:] = trial
                 out = {**result, "engine": now, "model": model_of(now, st, cfg)}
                 if first_failed:
                     out["fellBack"] = first_failed
                 return out
-            if redis is not None and allow_fallback:  # thrown away below (a stand-in or the data rung answers), but paid for
-                await settle(redis, now, cost(model_of(now, st, cfg), result.get("usage") or {}), pool, model_of(now, st, cfg))
+            if m is not None and allow_fallback:     # thrown away below (a stand-in or the data rung answers), but paid for
+                await settle(redis, now, cost(m.model, result.get("usage") or {}), pool, m.model)
             last_exc, last_result = None, {**result, "engine": now, "model": model_of(now, st, cfg)}
             if not allow_fallback:
                 messages[:] = trial

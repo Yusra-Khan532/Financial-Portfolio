@@ -91,7 +91,8 @@ a series over time is the point; follow-up chips under "To go deeper:"; the figu
 ## 4. The cost cap
 - The writer for FinLit AI answers uses the small model by default (about $0.002 an answer with the cached prefix). The daily cap is set in
   Console > FinLit AI > Engine ("budgets", US dollars a day, India time); at the cap the composer answers until midnight.
-- Starting cap: **$2 a day** (at most about ₹5,000 a month; about 1,000 answers a day). The cost table (Console > FinLit AI > Cost) shows the
+- Starting cap: **$2 a day** (at most about ₹5,000 a month; about 300 answers a day on the small model, about 35 on a model at $2 / $10 per
+  million tokens: estimates from the price table, to be replaced by the measured cost per answer from ask_cost_log after the live check). The cost table (Console > FinLit AI > Cost) shows the
   spend and the month's projection.
 - A larger model is used only where the measured ten-point gain on the M9 set justifies its cost (`route` mode by kind of question), under
   the same cap.
@@ -132,11 +133,13 @@ unanswered counts). Tests: `backend/tests/test_writer_w1.py`.
 when (1) an engine's budget is 0 or not set (reason `no_budget`; the Console says "Set a daily budget first"), (2) today's spend cannot be read
 (`spend_unknown`; it used to count as $0), or (3) the engine's own budget or the **daily total for every engine together** would be passed
 (`budget`). The total is "All engines together" on the Engine page (`budgets.total`); left empty it is the sum of the engines' budgets.
-Answers already running count: each attempt, a stand-in's too, reserves its worst cost in Redis before it starts (`engine.reserve`: every
-round at 40,000 new input tokens, the prefix written once, the whole output room, two web searches; $0.058 for the small model, $0.079 for a
-heavy question), atomically against both budgets and on both server workers, and gives it back when it ends; an attempt whose answer is thrown
-away still adds its cost to the day's spend. The worst overshoot: one answer can pass its reservation only by input beyond 40,000 tokens a
-round, so a day ends at most a few cents over the total, never by the number of answers running at once. Tests: `backend/tests/test_writer_cap.py`.
+Answers already running count, request by request (`ask/meter.py`): before each request an engine sends, the attempt's reservation in
+Redis is topped up to what it has cost so far plus the worst that one request can cost (its input as sent, the cached prefix as if written
+again, its whole output room, two web searches), atomically against the engine's budget and the daily total, on both server workers; a
+refused request is not sent. The first request of a question is checked before the answer cards, at the question's own level. The
+reservation is held until `record()` has written the answer's cost. The worst overshoot: one request costing more than its estimate (input
+over 3 characters a token), so a few cents at most on the $2 cap, never the number of answers running. Near the cap a running answer can be
+refused at a later request: its finished requests are added to the spend and the member gets the answer card or FinLit's own answer. Tests: `backend/tests/test_writer_cap.py`.
 The day's spend survives Redis (the coordinator's holes, 26 Dec 2026): on the server Redis keeps nothing on disk and can be restarted by a
 deploy, so every check needs each engine's counter marked as restored from `ask_cost_log` (the durable record, which now also holds a row of
 kind `extra` for every attempt no answer row records); a missing mark restores it once, atomically, to the larger of the two (`engine.seed`),

@@ -21,6 +21,7 @@ from __future__ import annotations
 
 from ..lazymod import lazy
 
+from . import meter                 # the daily cap, request by request (26 Dec 2026)
 import asyncio
 import dataclasses
 import json
@@ -218,6 +219,7 @@ async def answer(client: openai.AsyncOpenAI, model: str, gw, messages: List[Dict
             params["tool_choice"] = "none"          # out of rounds, time or room: write the answer from what has been read
         for k in dropped:
             params.pop(k, None)
+        await meter.before(params.get("input"), max_tokens, params.get("instructions"))   # the daily cap, request by request (ask/meter.py)
         resp = None
         timed_out = False
         for attempt in range(4 + len(flavour.optional)):
@@ -279,6 +281,7 @@ async def answer(client: openai.AsyncOpenAI, model: str, gw, messages: List[Dict
         usage["cost_micro"] += _cost_micro(u)
         output = list(getattr(resp, "output", None) or [])
         usage["web_searches"] += sum(1 for i in output if getattr(i, "type", "") in ("web_search_call", "search_results"))
+        meter.spent(usage)
         calls = [i for i in output if getattr(i, "type", "") == "function_call"]
         incomplete = getattr(getattr(resp, "incomplete_details", None), "reason", None) if getattr(resp, "status", "") == "incomplete" else None
         log.info("%s: request %d status=%s output tokens=%s tool calls=%d", who, requests, getattr(resp, "status", "?"),
@@ -337,10 +340,12 @@ async def answer(client: openai.AsyncOpenAI, model: str, gw, messages: List[Dict
         for k in dropped:
             last.pop(k, None)
         try:
+            await meter.before(last.get("input"), max_tokens, last.get("instructions"))
             resp = await asyncio.wait_for(_stream_round(client, last, current, emit, flavour), timeout=S.WRITE_RESERVE)
             requests += 1
             usage["output"] += getattr(getattr(resp, "usage", None), "output_tokens", 0) or 0
             usage["cost_micro"] += _cost_micro(getattr(resp, "usage", None))
+            meter.spent(usage)
         except asyncio.TimeoutError:
             log.warning("%s: the answer from what was read did not finish in %ss either", who, int(S.WRITE_RESERVE))
         except openai.APIError as e:
