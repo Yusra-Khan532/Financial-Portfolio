@@ -47,11 +47,14 @@ def _by(vals):
 
 def test_the_bank_labels_are_the_registrys_deck_only_kpis():
     deck_only = {k.id for k in R.BANKS.kpis if R.RESULTS not in k.filed}
-    assert {s.kpi for s in BD.SPECS} == {"casa", "nim", "pcr", "credit_cost", "roe"} == deck_only
+    fallback = {"gnpa", "nnpa", "car", "cet1", "roa"}   # 4 (26 Dec): also read from the presentation, the results filing always first
+    assert {"casa", "nim", "pcr", "credit_cost", "roe"} == deck_only
+    assert {s.kpi for s in BD.SPECS} == deck_only | fallback
+    assert all(R.BANKS.kpis[R.BANKS.kpi_ids.index(k)].filed[0] == R.RESULTS for k in fallback)
     for s in BD.SPECS:
         k = R.BANKS.kpis[R.BANKS.kpi_ids.index(s.kpi)]
         assert s.unit == k.unit == "%" and R.DECK in k.filed, s.kpi
-    assert BD.READER == "bank-deck-2" and [x[0] for x in BD.LABELS] == [s.kpi for s in BD.SPECS]      # 2: read again with A14's head fixes
+    assert BD.READER == "bank-deck-4" and [x[0] for x in BD.LABELS] == [s.kpi for s in BD.SPECS]      # 3: RoE never from "ROA"; 4: fallback
 
 
 def test_a_presentations_table_gives_casa_nim_roe_credit_cost_and_pcr_for_three_quarters():
@@ -95,7 +98,8 @@ def test_the_job_reads_banks_presentations_with_this_reader_and_results_first():
             ({"link": "nofile", "kind": R.DECK, "filed": None}, "x", None),
             ({"link": "res-new", "kind": R.RESULTS, "filed": date(2026, 10, 30)}, "x", None),
             ({"link": "deck-old", "kind": R.DECK, "filed": date(2026, 7, 21)}, "x", None)]
-    assert [t[0]["link"] for t in S.order(todo)] == ["res-new", "res-old", "deck-new", "deck-old", "nofile"]
+    # the latest season first (26 Dec, train 36), results first within it and within the older filings; no filing date last
+    assert [t[0]["link"] for t in S.order(todo, date(2026, 12, 26))] == ["res-new", "deck-new", "res-old", "deck-old", "nofile"]
 
 
 def test_the_sample_route_knows_the_bank_deck_reader():
