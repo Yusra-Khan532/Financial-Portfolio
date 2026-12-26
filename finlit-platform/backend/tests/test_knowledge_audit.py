@@ -50,7 +50,8 @@ def good() -> dict:
                    "as_of": "2024-06-27"}],
         "calcs": [{"id": "c1", "fn": "sip_fv", "args": {"monthly": 10000, "annual_rate": 0.12, "months": 120}, "result": round(sv, 2),
                    "places": 0, "indian": True, "text": kcalc.indian(sv)}],
-        "rules": [{"id": "r1", "rule": "A rule", "instrument": "SEBI/HO/IMD/IMD-PoD-1/P/CIR/2024/90", "effective": "2024-10-01", "source": "s1"}],
+        "rules": [{"id": "r1", "rule": "A rule", "instrument": "SEBI/HO/IMD/IMD-PoD-1/P/CIR/2024/90", "effective": "2024-10-01", "source": "s1",
+                   "applies_to": "every AMC"}],
         "announced_changes": [{"id": "a1", "change": "A change", "stage": "consultation paper", "announced": "2026-11-01",
                                "expected": "not announced", "source": "s1"}],
         "questions": [{"q": f"Question {i}?", "bank_ids": ["MFD-01"] if i == 0 else []} for i in range(5)],
@@ -532,3 +533,23 @@ def test_one_rule_never_carries_two_start_dates_across_documents():
 def test_no_two_written_k_documents_give_one_rule_two_start_dates():
     docs = [knowledge.load(k) for k in sorted(knowledge.files())]
     assert knowledge.rule_clashes([d for d in docs if d]) == []
+
+
+def test_every_rule_says_whom_it_covers():
+    """The coordinator (26 Dec 2026): 'applies_to' on every rule, in the words of its source. The audit fails an empty one, one of everyone on
+    a rule whose sentence narrows it, and one naming the other board."""
+    d = good()
+    d["rules"][0].pop("applies_to")
+    assert errors_with(d, "rule_scope")
+    d["rules"][0]["applies_to"] = "   "
+    assert errors_with(d, "rule_scope")
+    d["rules"][0]["rule"] = "Minimum subscription of 90% applies only to fresh issues, except offers for sale."
+    d["rules"][0]["applies_to"] = "all issuers"
+    assert errors_with(d, "rule_scope")
+    d["rules"][0]["applies_to"] = "Main Board issuers making a fresh issue (not an offer for sale)"
+    assert not errors_with(d, "rule_scope")
+    d["rules"][0]["rule"] = "A monitoring agency is needed for a Main Board issue above 100 crore."
+    d["rules"][0]["applies_to"] = "SME issuers"
+    assert errors_with(d, "rule_scope")
+    d["rules"][0]["applies_to"] = "Main Board issuers"
+    assert not errors_with(d, "rule_scope")
