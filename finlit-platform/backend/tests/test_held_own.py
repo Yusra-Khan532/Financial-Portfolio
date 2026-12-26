@@ -69,7 +69,7 @@ class GW:
 
 
 def ask(q, gw=None):
-    return asyncio.run(H.answer(gw or GW(), q, "KESTREL", time.monotonic() + 5, today=TODAY))
+    return asyncio.run(H.answer(gw or GW(), q, "KESTREL", time.monotonic() + 5, today=TODAY, names=[CO, "Kestrel Forge", "KESTREL"]))
 
 
 # ---------------------------------------------------------------- the one owner table (rule 10)
@@ -124,7 +124,7 @@ def test_a_run_of_tabs_is_read_fast_and_the_same():
 
 def test_a_rating_line_is_given_as_filed_and_a_downgrade_is_not_claimed():
     got = ask("What is Kestrel Forge's credit rating?")
-    assert got["text"].startswith(f"On 20 Dec 2026, {CO} said in an exchange filing: CARE AA, a reaffirmation.")
+    assert got["text"].startswith(f"On 20 Dec 2026, {CO} said in an exchange filing: CARE reaffirmed it at CARE AA.")
     got = ask("Has Kestrel Forge's rating been downgraded?")["text"]
     assert not got.startswith("Yes") and "doesn't say the rating was downgraded" in got
 
@@ -149,7 +149,7 @@ def test_an_auditor_resignation_is_yes_with_the_reason_only_as_filed():
 
 def test_an_appointment_is_never_told_as_a_resignation():
     got = ask("Did Kestrel Forge's CFO resign?")["text"]
-    assert not got.startswith("Yes") and "That filing is an appointment, not a resignation." in got
+    assert not got.startswith("Yes") and "For the CFO, that filing names an appointment, not a resignation." in got
     assert ask("Who is Kestrel Forge's new CFO?")["text"].startswith(f"On 15 Oct 2026, {CO} filed an appointment:")
 
 
@@ -196,7 +196,7 @@ def test_the_next_results_date_comes_from_the_calendar():
 
 def test_a_past_bonus_is_told_as_past_with_its_ex_date():
     got = ask("Did Kestrel Forge announce a bonus?")["text"]
-    assert "ex-date on 12 Jun 2025 (past)" in got and "Bonus 1:1, ratio 1:1" in got
+    assert "ex-date 12 Jun 2025 (past)" in got and "Bonus 1:1, ratio 1:1" in got
 
 
 # ---------------------------------------------------------------- rule 6 and 7: sources, subsidiaries
@@ -243,10 +243,10 @@ def test_a_question_that_is_not_held_is_left_to_the_ladder():
 def test_the_rung_reads_one_or_two_sources_and_nothing_outside():
     gw = GW()
     ask("What is Kestrel Forge's credit rating?", gw)
-    assert gw.calls == ["/api/feed"]
+    assert gw.calls == ["/api/feed", "/api/feed"]
     gw = GW()
     got = ask("Did Kestrel Forge announce a bonus?", gw)["text"]
-    assert gw.calls == ["/api/feed", "/api/stocks/KESTREL/events"] and got.startswith(f"{CO}'s latest bonus")
+    assert sorted(gw.calls) == ["/api/feed", "/api/feed", "/api/stocks/KESTREL/events"] and got.startswith(f"{CO}'s latest bonus")
 
 
 # ---------------------------------------------------------------- the hook: behind ASK_EXPLAIN, one company only
@@ -277,12 +277,12 @@ def test_no_model_answers_from_held_items_only_with_the_switch_on_and_one_compan
 def test_the_legal_matter_asked_is_looked_for_and_its_absence_said_with_the_newest_legal_filing():
     got = ask("Has SEBI penalised Kestrel Forge?")["text"]
     assert got.startswith(f"FinLit's copy of {CO}'s exchange filings and news (newest item 22 Dec 2026) holds no SEBI penalty filing. "
-                          "FinLit reads exchange filings and news, not court records. Its newest legal or regulatory filing, of 30 Sep 2026: ")
+                          "FinLit reads exchange filings and news, not court records. Its newest legal or regulatory item, of 30 Sep 2026: ")
 
 
 def test_an_action_missing_from_both_lists_names_both():
     got = ask("When did Kestrel Forge last split its shares?")["text"]
-    assert got == f"FinLit's copy of {CO}'s corporate actions and exchange filings and news (newest item 22 Dec 2026) holds no split item."
+    assert got == f"FinLit's copy of {CO}'s corporate actions and exchange filings holds no split."
 
 
 def test_one_item_is_said_once_with_its_source():
@@ -298,7 +298,7 @@ def test_a_held_summary_is_shown_as_the_item_s_own_words_and_a_grade_naming_its_
                           "claims ₹14 crore; the company disputes the claim.")
     feed = [F(9, "2026-12-24", "CARE reaffirms Kestrel Forge at CARE A+ (Stable)", category="Credit Rating")]
     got = ask("What is Kestrel Forge's credit rating?", GW(feed=feed))["text"]
-    assert ": CARE A+, a reaffirmation." in got and "CARE CARE" not in got
+    assert ": CARE reaffirmed it at CARE A+." in got and "CARE CARE" not in got
 
 
 @pytest.mark.parametrize("q", [
@@ -322,3 +322,180 @@ def test_bank_questions_that_only_mention_a_held_word_are_never_the_held_rung_s(
                                     ("When are the next results, and what is the record date for the dividend?", "record_date")])
 def test_bank_questions_about_the_page_company_s_held_items_are_the_held_rung_s(q, kind):
     assert held_kind(q) == kind
+
+
+# ---------------------------------------------------------------- the coordinator's read of 33420ef3 (A: false replies, B: owner table, C)
+
+def P(i, d, title, line=""):
+    return F(i, d, title, line, category="Change in Management", line_kind="Management change", topic="people")
+
+
+def R(i, d, line):
+    return F(i, d, "Credit Rating", line, category="Credit Rating", line_kind="Credit rating", topic="rating")
+
+
+def M(i, d, title, line):
+    return F(i, d, title, line, category="AGM", line_kind="General meeting", topic="meetings")
+
+
+def test_a1_the_role_is_looked_for_in_every_held_filing_before_three_are_shown():
+    feed = [P(11, "2026-12-24", "Appointment of Independent Director"), P(12, "2026-12-23", "Appointment of Company Secretary"),
+            P(13, "2026-12-22", "Resignation of Independent Director"), P(14, "2026-12-21", "Appointment of Mr. S. Pai as Chief Financial Officer")]
+    got = ask("Who is Kestrel Forge's new CFO?", GW(feed=feed))["text"]
+    assert got.startswith(f"On 21 Dec 2026, {CO} filed an appointment: Appointment of Mr. S. Pai as Chief Financial Officer.")
+    assert "holds no" not in got and "doesn't say" not in got
+
+
+def test_a2_yes_only_when_the_role_and_the_event_share_one_clause():
+    feed = [P(15, "2026-12-24", "Resignation of Chief Financial Officer and appointment of Chief Executive Officer")]
+    got = ask("Has Kestrel Forge's CEO resigned?", GW(feed=feed))["text"]
+    assert not got.startswith("Yes") and "For the CEO, that filing names an appointment, not a resignation." in got
+    assert "Resignation of Chief Financial Officer and appointment of Chief Executive Officer" in got
+
+
+def test_a3_never_yes_on_a_subsidiary_s_matter():
+    feed = [P(16, "2026-12-24", "Resignation of CEO of its wholly owned subsidiary Kestrel Rail")]
+    got = ask("Has Kestrel Forge's CEO resigned?", GW(feed=feed))["text"]
+    assert got.startswith(f"FinLit holds no such filing about {CO} itself; its newest one, of 24 Dec 2026, is about its wholly owned subsidiary: ")
+    assert "Yes" not in got
+
+
+def test_a4_each_rating_is_tied_to_its_own_agency_grade_and_action():
+    got = ask("Has Kestrel Forge's rating been downgraded?", GW(feed=[R(17, "2026-12-24", "CARE reaffirmed CARE AA on bank loans; ICRA downgraded ICRA A on NCDs")]))["text"]
+    assert got.startswith(f"Yes: on 24 Dec 2026, {CO} said in an exchange filing that ICRA downgraded its rating, to ICRA A. "
+                          "The same filing says: CARE reaffirmed it at CARE AA.")
+    assert "CARE downgraded" not in got
+    assert [H._said(r) for r in H.ratings_in("CARE reaffirmed CARE AA; ICRA downgraded ICRA A")] == [
+        "CARE reaffirmed it at CARE AA", "ICRA downgraded it to ICRA A"]
+
+
+def test_a5_a_withdrawal_is_told_as_a_withdrawal_and_an_earlier_grade_as_earlier():
+    got = ask("What is Kestrel Forge's credit rating?", GW(feed=[R(18, "2026-12-24", "CRISIL withdraws rating; earlier CRISIL AA")]))["text"]
+    assert got.startswith(f"On 24 Dec 2026, {CO} said in an exchange filing: CRISIL withdrew its rating; CRISIL AA (named as the earlier rating).")
+
+
+def test_a6_a_read_cut_at_its_limit_never_says_holds_no_and_the_kind_s_topic_is_read():
+    big = [F(100 + i, "2026-12-%02d" % (1 + i % 25), "Business update %d" % i) for i in range(200)]
+    gw = GW(feed=big)
+    got = ask("What is Kestrel Forge's credit rating?", gw)["text"]
+    assert got == (f"FinLit read {CO}'s newest 200 filings and news, back to 1 Dec 2026; none of them is a credit-rating item, "
+                   "and older ones were not read for this answer.")
+    assert gw.calls == ["/api/feed", "/api/feed"]
+
+    class Topic(GW):
+        async def json(self, path, params=None):
+            self.calls.append((params or {}).get("topic"))
+            return {"items": FEED[1:2] if (params or {}).get("topic") == "rating" else big}
+
+    got = ask("What is Kestrel Forge's credit rating?", Topic())["text"]
+    assert got.startswith(f"On 20 Dec 2026, {CO} said in an exchange filing: CARE reaffirmed it at CARE AA.")
+    rows = [dict(INSIDER["rows"][1], filed="2026-10-%02d" % (1 + i % 28), how="purchase") for i in range(H.INSIDER_LIMIT)]
+    got = ask("Did Kestrel Forge's insiders sell shares?", GW(insider={"rows": rows, "since": "2025-04-01"}))["text"]
+    assert got.startswith(f"FinLit's copy of {CO}'s newest {H.INSIDER_LIMIT} insider-trade filings, back to 1 Oct 2026 holds no sale.")
+
+
+def test_a7_a_new_filing_leads_an_older_corporate_action():
+    feed = [F(19, "2026-12-20", "Board approves bonus issue in the ratio 1:1", "Bonus 1:1 approved by the board", category="Bonus",
+              line_kind="Bonus or split", topic="capital")]
+    got = ask("Did Kestrel Forge announce a bonus?", GW(feed=feed))["text"]
+    assert got.startswith(f"On 20 Dec 2026, {CO} said in an exchange filing: Bonus 1:1 approved by the board.")
+    assert "Bonus 1:1, ratio 1:1, ex-date 12 Jun 2025 (in FinLit's list of corporate actions; past)." in got
+
+
+def test_a8_no_coming_date_is_said_first_then_the_last_one_as_past():
+    got = ask("When is Kestrel Forge's next dividend?")["text"]
+    assert got.startswith(f"FinLit holds no coming dividend date for {CO}. The last one, told as past:\n- Final dividend, ₹4.5 a share, ex-date 30 Jul 2026")
+
+
+def test_a9_last_results_are_the_last_past_date():
+    feed = FEED + [F(20, "2026-11-05", "Kestrel Forge results", kind="result", source=H.CALENDAR)]
+    got = ask("When did Kestrel Forge last announce results?", GW(feed=feed))["text"]
+    assert got.startswith(f"{CO}'s last results in the results calendar FinLit reads were on 5 Nov 2026 (past)") and "10 Feb 2027" not in got
+
+
+def test_a10_a_legal_news_item_counts_by_its_own_words_and_dismissed_is_told():
+    feed = [F(21, "2026-12-24", "Court dismisses plea seeking insolvency of Kestrel Forge", source="Business Daily", category="News")]
+    got = ask("Is there any insolvency case against Kestrel Forge?", GW(feed=feed))["text"]
+    assert got.startswith("On 24 Dec 2026, Business Daily reported: Court dismisses plea seeking insolvency of Kestrel Forge.")
+
+
+def test_a11_a_postponement_names_the_earlier_notice():
+    feed = [M(22, "2026-12-24", "AGM postponed", "Annual general meeting postponed"), M(23, "2026-12-01", "Notice of AGM", "General meeting on 14 Jan 2027")]
+    got = ask("Has Kestrel Forge's AGM been postponed?", GW(feed=feed))["text"]
+    assert got.startswith(f"On 24 Dec 2026, {CO} said in an exchange filing: Annual general meeting postponed.")
+    assert got.endswith("The earlier notice, of 1 Dec 2026, gave 14 Jan 2027.")
+
+
+def test_a12_no_sale_held_says_no_sale_not_no_trade():
+    got = ask("Did Kestrel Forge's insiders sell shares?", GW(insider={"rows": [INSIDER["rows"][0]], "since": "2025-04-01"}))["text"]
+    assert got.startswith(f"FinLit's copy of {CO}'s insider-trade filings (read from 1 Apr 2025) holds no sale. The newest insider filing, of "
+                          "12 Dec 2026, is a pledge.")
+    assert "no trade" not in got
+
+
+ORDINARY = [   # (question, the company's own names): held words in another sense; the held rung never takes them
+    ("What is CRISIL's revenue?", ["CRISIL Ltd", "CRISIL"]), ("What does ICRA do?", ["ICRA Ltd", "ICRA"]),
+    ("How has CARE Ratings grown?", ["CARE Ratings Ltd", "CARE Ratings"]), ("What is NDTV's news business margin?", ["New Delhi Television Ltd", "NDTV"]),
+    ("Does TV Today own news channels?", ["TV Today Network Ltd", "TV Today"]), ("What is ITC's revenue split?", ["ITC Ltd", "ITC"]),
+    ("How does HDFC Bank detect fraud?", ["HDFC Bank Ltd", "HDFC Bank"]), ("How much did SBI lose to fraud?", ["State Bank of India", "SBI"]),
+    ("What is Quick Heal's threat investigation business?", ["Quick Heal Technologies Ltd", "Quick Heal"]),
+    ("Does the company build court complexes?", []), ("What is the legal name of Titan?", ["Titan Company Ltd", "Titan"]),
+    ("How many patent filings does Biocon have?", ["Biocon Ltd", "Biocon"]), ("When did results start improving at Tata Motors?", ["Tata Motors Ltd", "Tata Motors"]),
+    ("When will the new plant show in results?", []), ("Is TCS's last dividend higher than Infosys's?", ["Tata Consultancy Services Ltd", "TCS"]),
+    ("Is the latest dividend covered by profit?", []), ("How much bonus is paid to employees at Infosys?", ["Infosys Ltd", "Infosys"]),
+    ("Did Zomato change its CEO's pay?", ["Zomato Ltd", "Zomato"]), ("What new products did the director mention?", []),
+    ("What is Bajaj Finance's rating of its loans?", ["Bajaj Finance Ltd", "Bajaj Finance"]), ("Is TCS good after the recent news?", ["TCS"]),
+    ("What does the news business of Zee earn?", ["Zee Entertainment Enterprises Ltd", "Zee"]), ("How big is the news segment?", []),
+    ("Does the company sell news subscriptions?", []), ("What is the board's size?", []), ("How independent is the board?", []),
+    ("Who is the CEO of the company?", []), ("Who are the directors?", []), ("What is the company's dividend yield?", []),
+    ("How much dividend did the company pay over five years?", []), ("What is the payout ratio?", []), ("What is the record of the company in exports?", []),
+    ("How does a stock split work?", []), ("What is a bonus issue?", []), ("What does a buyback mean for shareholders?", []),
+    ("What is the company's case for growth?", []), ("Is there a bull case for the stock?", []), ("What is the base case for margins?", []),
+    ("Does the company make legal software?", []), ("How much legal expense did the company book?", []), ("What does the company's tax rate look like?", []),
+    ("How did the court ruling on telecom dues affect Vodafone Idea's numbers?", ["Vodafone Idea Ltd", "Vodafone Idea"]),
+    ("What is the company's auditor fee as a share of revenue?", []), ("How does the company report its results?", []),
+    ("What are the results of the company's cost cuts?", []), ("Which segment drove the results?", []), ("What do the results show about margins?", []),
+    ("What are the company's rating products?", []), ("How does a rating agency make money?", []), ("Is CRISIL a monopoly?", ["CRISIL"]),
+    ("What share of revenue comes from ratings at ICRA?", ["ICRA"]), ("What does the company announce in its sustainability report?", []),
+    ("What is the market share of the company's news app?", []), ("Does the company have a probe card business?", []),
+    ("What insider knowledge does management have of the sector?", []), ("Who buys the company's products?", []),
+    ("What do promoters own in the company?", []), ("How do directors get paid?", []), ("What is the company's update on capex?", []),
+    ("What is the company's plan for its rights in the brand?", []), ("How much did the company split between capex and dividends?", []),
+    ("What was the company's AGM speech theme?", []),
+]
+
+
+@pytest.mark.parametrize("q,names", ORDINARY)
+def test_b_an_ordinary_question_with_a_held_word_in_another_sense_is_never_taken(q, names):
+    assert held_kind(q, names) is None and owner(q, 1, names) == "explainer"
+
+
+def test_b_there_are_at_least_sixty_ordinary_questions():
+    assert len(ORDINARY) >= 60
+
+
+@pytest.mark.parametrize("q,names,kind", [
+    ("Kya ITC ke khilaf koi case hai?", ["ITC Ltd", "ITC"], "legal"), ("Has any director of ITC sold shares?", ["ITC Ltd", "ITC"], "insider"),
+    ("Who audits TCS?", ["Tata Consultancy Services Ltd", "TCS"], "auditor"), ("Did ICRA's rating get downgraded?", ["ICRA Ltd", "ICRA"], "rating"),
+    ("Did Infosys split its shares?", ["Infosys Ltd", "Infosys"], "action"), ("What happened at Titan's AGM?", ["Titan Company Ltd", "Titan"], "agm"),
+])
+def test_b_the_missed_shapes_are_taken_with_the_name_out(q, names, kind):
+    assert held_kind(q, names) == kind
+
+
+def test_b_the_company_s_own_name_is_taken_out_before_the_question_is_read():
+    feed = [dict(x, company="CRISIL Ltd") for x in FEED]
+    assert asyncio.run(H.answer(GW(feed=feed), "What is CRISIL's revenue?", "CRISIL", today=TODAY, names=["CRISIL Ltd", "CRISIL"])) is None
+    got = asyncio.run(H.answer(GW(feed=feed), "What is CRISIL's credit rating?", "CRISIL", today=TODAY, names=["CRISIL Ltd", "CRISIL"]))
+    assert got["text"].startswith("On 20 Dec 2026, CRISIL Ltd said in an exchange filing: CARE reaffirmed it at CARE AA.")
+
+
+def test_b_who_audits_with_no_filing_naming_the_auditor_says_so():
+    got = ask("Who audits Kestrel Forge?", GW(feed=[FEED[1]]))["text"]
+    assert got == f"FinLit's copy of {CO}'s exchange filings and news (newest item 20 Dec 2026) holds no filing naming the auditor."
+
+
+def test_c_a_two_part_question_says_in_one_line_what_it_did_not_answer():
+    got = ask("When is Kestrel Forge's AGM and what is its credit rating?")["text"]
+    assert got.splitlines()[-1] == "This answers the credit rating part; the general meeting part is answered when asked on its own."
+    assert "\nThis answers" not in ask("What is Kestrel Forge's credit rating?")["text"]
