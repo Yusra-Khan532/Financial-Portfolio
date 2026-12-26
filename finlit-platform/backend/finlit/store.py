@@ -1811,7 +1811,14 @@ class Store:
                                       ORDER BY (statement = 'consolidated') DESC, updated_at DESC LIMIT 1) m ON true
                    ORDER BY COALESCE(NULLIF(l.market_cap, 0), x.market_cap) DESC NULLS LAST, c.symbol""")  # biggest companies first: the order of the list is the ranking the search shows
         # 11 Dec 2026 (website-wide stalls): the list's shaping, its JSON and the level-9 gzip run in a worker thread, not on the event loop
-        body, packed = await asyncio.to_thread(_search_body, rows)
+        try:                # task #932: the old symbols and where each company is now
+            from . import renames
+            async with self.pool.acquire() as conn:
+                was = {old: m.now for old, m in (await renames.read(conn))[0].items()}
+        except Exception:
+            log.warning("search index: the old symbols could not be read; the list goes out without them", exc_info=True)
+            was = {}
+        body, packed = await asyncio.to_thread(_search_body, rows, was)
         etag = etag_for(body)
         try:
             await self.redis.hset(SEARCH_KEY, mapping={"body": body, "gzip": packed, "etag": etag.encode()})
@@ -1914,7 +1921,7 @@ def _get(row, name: str):
         return None
 
 
-def _search_body(rows) -> Tuple[bytes, bytes]:
+def _search_body(rows, was: Optional[Dict[str, str]] = None) -> Tuple[bytes, bytes]:
     """The search list's JSON and its gzip copy from the companies query (runs in a worker thread: Store.search_index)."""
     from .looplag import off_loop
     off_loop("search index body")
@@ -1952,6 +1959,7 @@ def _search_body(rows) -> Tuple[bytes, bytes]:
         sec.append(code.get(sector, -1) if sector else -1)          # -1: sector not known
         mc.append(int(math.ceil(r["mcap"])) if r["mcap"] and r["mcap"] > 0 else 0)   # market value in rupees crore, rounded up (every band edge is a whole number, so the band is unchanged); 0: not known
     body = dumps({"fields": ["symbol", "name", "bse", "ready", "nse"], "rows": out, "sectors": sectors, "sec": sec, "mc": mc, "isin": isin, "bseId": bse_id,
-                  "industries": industries, "ind": ind})
+                  "industries": industries, "ind": ind,
+                  **({"was": was} if was else {})})      # task #932: old symbol -> current one; the old rows stay for look-ups, the lists people see leave them out
     packed = gzip.compress(body, compresslevel=9, mtime=0)
     return body, packed

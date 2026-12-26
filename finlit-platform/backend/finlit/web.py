@@ -22,7 +22,7 @@ from urllib.parse import quote
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 
-from . import asset_archive, crawlers, edgecache, newsjournal, sector_api, seo, seo_md, seofacts, share_pictures, sitemapdays
+from . import asset_archive, crawlers, edgecache, newsjournal, renames, sector_api, seo, seo_md, seofacts, share_pictures, sitemapdays
 from .blog_articles import ARTICLES
 from .mf import ETF_OF_SCHEME, LIST_COLS, growth_siblings
 from .store import TRANSIENT_DB_ERRORS
@@ -178,7 +178,8 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             return value  # type: ignore[return-value]
         async with request.app.state.store.pool.acquire() as conn:
             rows = await conn.fetch("SELECT symbol, name, sector FROM companies ORDER BY lower(name)")
-        groups = seo.bucket([(r["symbol"], r["name"], r["sector"]) for r in rows])
+        old = await renames.held(request.app)          # task #932: a company under its current symbol only
+        groups = seo.bucket([(r["symbol"], r["name"], r["sector"]) for r in rows if r["symbol"] not in old])
         seo.remember("dir:all", groups, 3600.0)  # type: ignore[arg-type]
         return groups
 
@@ -462,6 +463,8 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         themes = await part("themes", read_themes, lambda: tuple(sitemapdays.under(last, "discover/themes/")))
         from . import content_dates
         base = base_of(request)
+        old = await renames.held(request.app)          # task #932: an old symbol's address leads to the current one, so only that is listed
+        companies = [(sym, day) for sym, day in companies if sym not in old]
         return json.dumps(seo.sitemap_set(base, seo.sitemap_rows(base, companies, datetime.now(timezone.utc).date(), letters, funds, journal, learn, etfs,
                                                                  ipos, stories, content_dates.dated(), houses, years, themes))), missed
 
@@ -548,6 +551,9 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         """A page of the app: the shell with this address's head and crawler text in it (the plain shell when a lookup failed; for a crawler whose
         lookup found the database busy twice, a 503 that asks it to come back, task #708)."""
         one = seo.one_address(path)         # task #917: this page's one address, when it was asked for another way (/stocks/tcs/, //stocks//TCS)
+        current = await current_page(request, path if one is None else one)
+        if current is not None:
+            return current
         r = await rendered(request, path if one is None else one)
         if one is not None and r is not None and r.status == 200:       # one 301, with the query; a page that does not exist is a 404 here, not after a move
             q = request.url.query
@@ -565,11 +571,27 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             headers["X-Robots-Tag"] = "noindex, nofollow"
         return Response(seo.inject(shell_text(), r), status_code=r.status, media_type="text/html", headers=headers)
 
+    async def current_page(request: Request, p: str, before: str = "", after: str = "") -> Optional[Response]:
+        """Task #932: one 301 from a page of a company's old symbol to the same page of its current one (finlit/renames.py), the query kept; None for
+        every other page. `before` and `after`: what the address has around the page (/share/<page>.png, <page>.md)."""
+        p = seo.clean(p)
+        if not p.startswith(tuple(h + "/" for h in renames.PAGES)):
+            return None
+        to = renames.moved_path(await renames.held(request.app), p)
+        if to is None:
+            return None
+        q = request.url.query
+        return RedirectResponse(f"/{before}{quote(to, safe='/&')}{after}" + (f"?{q}" if q else ""), status_code=301,
+                                headers={"Cache-Control": f"public, max-age=3600, s-maxage={edgecache.EDGE_SECONDS}", **SITE_HEADERS})
+
     async def share_picture(request: Request, p: str) -> Response:
         """Task #919: a page's own share picture, /share/<page>.png (seo.py names it in the page's head). Drawn on request in a worker thread, one at a
         time (about 10 ms); nothing is kept here, Cloudflare keeps it. While the lookup is busy, a drawing fails or more than SHARE_QUEUE wait, the site's general
         picture goes out for a minute, so a link never shows without one. A page that has none (unknown, noindex, another kind) is a 404."""
         headers = {**SITE_HEADERS, "Cross-Origin-Resource-Policy": "cross-origin", "Access-Control-Allow-Origin": "*"}
+        current = await current_page(request, p, "share/", ".png")
+        if current is not None:
+            return current
         r = await rendered(request, p)
         if r is not None and (r.card is None or r.status != 200 or r.robots != "index" or r.location or r.card.path != seo.clean(p)):
             return Response("not found", status_code=404, media_type="text/plain", headers={"Cache-Control": "no-store", **SITE_HEADERS})
@@ -595,6 +617,9 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         missing = Response("not found", status_code=404, media_type="text/plain", headers=plain)
         if not seo_md.copied(seo.clean(p)):
             return missing
+        current = await current_page(request, p, after=".md")
+        if current is not None:
+            return current
         r = await rendered(request, p)
         if r is None:                       # a lookup failed: no shell to fall back on here, so a short busy answer the reader can try again
             return Response("FinLit is busy for a moment. Please try this page again in two minutes.", status_code=503, media_type="text/plain",
