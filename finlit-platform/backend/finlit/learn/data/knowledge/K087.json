@@ -2632,7 +2632,8 @@
    "instrument": "ICDR Regulations 2018, Reg 49(1); first set by Circular No. 11 of 14 August 2003, DIP Guidelines 2000, cl. 2.2.2A",
    "applies_to": "an issuer making a public issue on the main board",
    "effective": "2003-08-14",
-   "source": "s35"
+   "source": "s35",
+   "effective_basis": "issue"
   },
   {
    "id": "r20",

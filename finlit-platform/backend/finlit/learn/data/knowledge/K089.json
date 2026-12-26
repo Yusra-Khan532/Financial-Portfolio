@@ -2726,7 +2726,8 @@
    "instrument": "ICDR Reg 49(1); first set by Circular No. 11 of 14 August 2003, DIP Guidelines 2000, cl. 2.2.2A",
    "applies_to": "an issuer making a public issue on the main board",
    "effective": "2003-08-14",
-   "source": "dip03"
+   "source": "dip03",
+   "effective_basis": "issue"
   },
   {
    "id": "r25",
@@ -2742,7 +2743,8 @@
    "instrument": "SEBI circular CIR/MRD/DSA/06/2012",
    "applies_to": "initial public offers proposing to list on an SME exchange or platform, and secondary trading there",
    "effective": "2012-02-21",
-   "source": "lot"
+   "source": "lot",
+   "effective_basis": "issue"
   },
   {
    "id": "r28",

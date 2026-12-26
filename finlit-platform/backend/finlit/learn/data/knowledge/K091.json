@@ -130,9 +130,9 @@
   {
    "id": "dip05",
    "publisher": "SEBI",
-   "document": "SEBI (Disclosure and Investor Protection) Guidelines, 2000, updated to 19 September 2005",
-   "section": "Clause 11.3.5(ii-a), p. 141",
-   "url": "https://www.sebi.gov.in/sebi_data/commondocs/guid_p.pdf",
+   "document": "Circular SEBI/CFD/DIL/DIP/16/2005/19/9, amendments to the DIP Guidelines",
+   "section": "Para 2.1; Annexure, clause 11.3.5(ii-a)",
+   "url": "https://www.sebi.gov.in/legal/circulars/sep-2005/amendments-to-the-sebi-disclosure-and-investor-protection-dip-guidelines-2000_8392.html",
    "published": "2005-09-19",
    "read": "2026-12-26"
   },
@@ -3255,7 +3255,7 @@
   {
    "id": "r4",
    "rule": "Book-built issues: 5% of the institutional portion is set aside for mutual funds, which can also take from the balance.",
-   "instrument": "DIP Guidelines 2000, clause 11.3.5(ii-a); now ICDR 2018, Regs 32 and 253",
+   "instrument": "Circular SEBI/CFD/DIL/DIP/16/2005/19/9, DIP Guidelines 2000, clause 11.3.5(ii-a); now ICDR 2018, Regs 32 and 253",
    "effective": "2005-09-19",
    "source": "dip05",
    "effective_basis": "issue",

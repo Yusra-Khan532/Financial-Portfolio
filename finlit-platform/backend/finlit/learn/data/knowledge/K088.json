@@ -2989,7 +2989,8 @@
    "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, cl. 10(h); first set by the circular of 9 July 2009 on the DIP Guidelines, cl. 11.3.5",
    "applies_to": "anchor investors in a book built issue",
    "effective": "2009-07-09",
-   "source": "s24"
+   "source": "s24",
+   "effective_basis": "issue"
   },
   {
    "id": "r22",
