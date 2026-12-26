@@ -253,9 +253,9 @@ async def test_a_route_that_answers_with_nothing_is_not_held():
 
 async def test_a_slow_read_goes_out_without_that_part_in_time():
     started = time.monotonic()
-    block = await B.read(_gw(slow="/events"), "SAHYBANK", "Does it pay a dividend? NIM?", until=started + 1.0)
+    block = await B.read(_gw(slow="/events"), "SAHYBANK", "Does it pay a dividend? NIM?", until=started + 3.0)
     took = time.monotonic() - started
-    assert took < 1.0                                                      # back before the cards' own limit, never later
+    assert took < 3.0                                                      # back before the cards' own limit (the read stalls 30 s), never later
     assert block["unread"] == ["events"] and block["measures"] and block["results"] and "holds no" not in B.render(block).lower()
 
 

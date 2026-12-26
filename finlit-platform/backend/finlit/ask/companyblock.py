@@ -284,6 +284,8 @@ def terms_of(question: str, limit: int = MAX_TERMS) -> List[Dict[str, str]]:
     out: List[Dict[str, str]] = []
     seen = set()
     for key, cs, t in _term_index():
+        if key not in (orig if cs else low):          # a plain look first: thousands of keys, a regex only for the few that occur
+            continue
         m = re.search(r"(?<![A-Za-z0-9])" + re.escape(key) + r"(?![A-Za-z0-9])", orig if cs else low)
         if not m or any(a < m.end() and m.start() < b for a, b in taken):
             continue
@@ -300,7 +302,7 @@ def terms_of(question: str, limit: int = MAX_TERMS) -> List[Dict[str, str]]:
 
 
 # ------------------------------------------------------------------------------------------------ the block
-def build(sym: str, summary: Any, fin: Any, registry: Any, brief: Any, events: Any, question: str = "", terms: bool = True,
+def build(sym: str, summary: Any, fin: Any, registry: Any, brief: Any, events: Any, question: str = "", terms: Any = True,
           failed: Sequence[str] = ()) -> Optional[Dict[str, Any]]:
     """The company block from the five reads (any may be None or {}), or None when FinLit holds nothing for the company beyond its name.
     `failed` names the parts (PARTS) whose read failed or ran out of time: each is said to be unread just now, never "not held". Pure."""
@@ -312,11 +314,12 @@ def build(sym: str, summary: Any, fin: Any, registry: Any, brief: Any, events: A
     dividend = dividend_of(events)
     asked = bool(DIVIDEND_ASK.search(question or ""))
     unread = [p for p in PARTS if p in failed and p in UNREAD]
+    glossary = list(terms) if isinstance(terms, (list, tuple)) else terms_of(question) if terms else []
     if not (about or results or measures or not_read or dividend or asked or unread):
         return None                  # a name alone is no evidence (its card already names it)
     return {"symbol": sym.upper(), "name": name or sym.upper(), "about": about, "results": results, "measures": measures, "notRead": not_read,
             "industry": str((registry or {}).get("industry") or "") if isinstance(registry, dict) else "", "dividend": dividend,
-            "dividendAsked": asked and "events" not in unread, "unread": unread, "terms": terms_of(question) if terms else []}
+            "dividendAsked": asked and "events" not in unread, "unread": unread, "terms": glossary}
 
 
 def _fig(v: Optional[float]) -> str:
@@ -438,9 +441,17 @@ async def read(gw: Any, sym: str, question: str = "", terms: bool = True, until:
             return await asyncio.wait_for(gw.json(path.format(s=sym), subject="The company report"), timeout=left)
         except Exception as e:     # noqa: BLE001 (a timeout, the data service down, a plan limit: unread, not missing)
             return None if NOT_FOUND in str(e) else FAILED
+    # the Glossary match (a first call loads the Glossary) runs beside the reads, inside the same limit
+    glossary = asyncio.ensure_future(asyncio.to_thread(terms_of, question)) if terms else None
     got = await asyncio.gather(*(one(p) for p in ROUTES))
     failed = [part for part, g in zip(PARTS, got) if g is FAILED]
+    found: Any = []
+    if glossary is not None:
+        try:
+            found = await asyncio.wait_for(glossary, timeout=None if until is None else max(0.01, until - time.monotonic() - 0.1))
+        except Exception:          # not in time: the block goes without the meanings
+            found = []
     try:
-        return build(sym, *(None if g is FAILED else g for g in got), question=question, terms=terms, failed=failed)
+        return build(sym, *(None if g is FAILED else g for g in got), question=question, terms=found, failed=failed)
     except Exception:
         return None
