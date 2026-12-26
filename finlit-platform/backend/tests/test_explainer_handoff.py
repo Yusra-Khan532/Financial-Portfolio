@@ -167,3 +167,14 @@ def test_a_no_line_question_is_named_in_finlits_words_and_never_opened_by_the_le
     got = X.face("did Dhruv Engineering's promoters sell?", "DHRUVENG", found, intro)
     assert got.startswith("**Dhruv") and "doesn't include" not in got          # evidence found: the lead-in only goes
     assert X.face("How is Dhruv Engineering doing?", "DHRUVENG", intro + "\n\n" + card, intro) == intro + "\n\n" + card
+
+
+def test_the_new_patterns_stay_linear_on_long_runs_of_tabs_and_brackets():
+    # CodeQL (26 Dec 2026, #2714 based on main): no \s* before an anchored word or a bracket; no "(" inside a bracket's class
+    import time
+    t0 = time.monotonic()
+    X.claim_of("x" + "\t" * 30000 + "rose")
+    X._definition_shares("(" * 20000, "q")
+    X._unfiled_never_opens("q", {"text": "FinLit's KPI registry holds no filed " + "(" * 20000 + " for X"})
+    X.asked_no_line("who is " + "\t" * 20000 + "the ceo")
+    assert time.monotonic() - t0 < 1.0
