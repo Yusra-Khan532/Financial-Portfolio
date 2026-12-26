@@ -3632,6 +3632,9 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
                         text = shown
                         if shaped:
                             shaped = {**shaped, "parts": _drop_in_parts(question, shaped["parts"])}
+                if explain.on() and len(set(who)) == 1:      # B7: a one-company reply never opens with the lead-in or the bare card
+                    from .companyexplain import face
+                    text = face(question, str(who[0]).upper(), text, intro)
                 return {"rung": "data", "text": text, "calls": used, "tools": [n for n, _ in used], "pages": links,
                         **({"onTopic": round(score, 3)} if score is not None else {}),
                         **({"parts": shaped["parts"], "followups": shaped["followups"]} if shaped else {})}

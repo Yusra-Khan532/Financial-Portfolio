@@ -10,8 +10,20 @@ from test_company_default import GW, ROUTES, three  # noqa: F401  (three: the fi
 
 @pytest.mark.parametrize("q,owned", [
     ("Is Freshfield Power earning enough these days?", True),
-    ("Freshfield Power dividend date", True),                     # a one-figure ask no card answered: the explainer, not the price card
-    ("Freshfield Power P/E", True),
+    ("Freshfield Power dividend date", False),                    # the ladder's events read answers a date (the coordinator's 25)
+    ("Freshfield Power P/E", True),                               # a one-figure ask no card answered: the explainer, not the price card
+    ("who is the CEO of Freshfield Power?", False),               # people, news, documents, ratings, legal, holders, dates: the ladder's evidence
+    ("any news on Freshfield Power today?", False),
+    ("what did management say about demand on the last call at Freshfield Power?", False),
+    ("what is Freshfield Power's credit rating?", False),
+    ("is Freshfield Power in any court case?", False),
+    ("which mutual funds hold Freshfield Power?", False),
+    ("when is Freshfield Power's AGM?", False),
+    ("is Freshfield Power in the Nifty 50?", False),
+    ("Freshfield Power ka management kaisa hai?", False),
+    ("Freshfield Power profit fell today?", True),                # a claim is still checked by the explainer
+    ("How is Freshfield Power's credit cost moving?", True),      # a registry measure is not a rating
+    ("How big is Freshfield Power's order book?", True),          # nor an order win
     ("mujhe Freshfield Power ke baare mein simple bhasha mein samjhao", True),
     ("Freshfield Power share price", False),                      # the price card is right for it
     ("Freshfield Power stock fell today, why?", True),            # a claim about the day's move: the claim check answers it with the session
@@ -87,6 +99,25 @@ def test_an_unfiled_registry_line_opens_only_for_the_measure_asked():
 
 
 async def test_a_one_figure_ask_no_card_answered_is_owned_and_finds_its_company(three):
-    card = await X.default_card(GW(ROUTES), "Freshfield Power dividend date", "FRPOWER", own=True)
+    card = await X.default_card(GW(ROUTES), "Freshfield Power P/E", "FRPOWER", own=True)
     assert card is not None and not card["text"].startswith("**")
-    assert await X.default_card(GW(ROUTES), "Freshfield Power dividend date", "FRPOWER") is None      # the old default is unchanged
+    assert await X.default_card(GW(ROUTES), "Freshfield Power P/E", "FRPOWER") is None      # the old default is unchanged
+
+
+def test_a_no_line_question_is_named_in_finlits_words_and_never_opened_by_the_lead_in_or_the_bare_card():
+    from finlit.ask import ladder
+    said = X.no_line_said("who is the CEO of Dhruv Engineering?", "Dhruv Engineering Ltd")
+    assert said.startswith("This answer doesn't include who runs it") and "CEO" not in said and '"' not in said
+    assert X.no_line_said("How is Dhruv Engineering doing?", "Dhruv Engineering Ltd") is None
+    assert "the text of its reports" in X.no_line_said("what does Dhruv Engineering's annual report say about risks?", "Dhruv Engineering Ltd")
+    assert X.no_line_said("Dhruv Engineering profit fell today?", "Dhruv Engineering Ltd") is None          # a claim is checked instead
+    card = "**Dhruv Engineering Ltd** (DHRUVENG), Capital Goods\n- Price: ₹300 (-0.60% on the day)\n- 52-week range: ₹240 to ₹360"
+    intro = ladder.DATA_INTRO_NO_MODEL
+    got = X.face("how many employees does Dhruv Engineering have?", "DHRUVENG", card, intro)
+    assert got.startswith("This answer doesn't include its number of employees for Dhruv Engineering Ltd") and got.endswith(card)
+    led = X.face("did Dhruv Engineering's promoters sell?", "DHRUVENG", intro + "\n\n" + card, intro)
+    assert not led.startswith(intro) and led.startswith("This answer doesn't include what its promoters did")
+    found = intro + "\n\n" + card + "\n- 18 Nov 2026: Rakesh Mehta (Promoter) sold 2,50,000 shares [Form C, filed 20 Nov 2026]"
+    got = X.face("did Dhruv Engineering's promoters sell?", "DHRUVENG", found, intro)
+    assert got.startswith("**Dhruv") and "doesn't include" not in got          # evidence found: the lead-in only goes
+    assert X.face("How is Dhruv Engineering doing?", "DHRUVENG", intro + "\n\n" + card, intro) == intro + "\n\n" + card
