@@ -698,6 +698,10 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
         if other and not str(r.get("other_dates") or "").strip():
             err.append(f"rule_date: {r.get('id')} names {', '.join(other)} besides its date {eff}: a rule with two start dates is split in two;"
                        f" if the other date is a deadline, a transition or a condition, say which in the rule's 'other_dates'")
+        hidden = sorted(rule_dates(str(r.get("other_dates") or "")) - rule_dates((r.get("rule") or "") + " " + (r.get("instrument") or "")) - {eff})
+        if hidden:   # KC-2 (26 Dec 2026): other_dates is never printed, so it explains dates the reader sees and never holds an older start alone
+            err.append(f"rule_date: {r.get('id')} gives {', '.join(hidden)} only in 'other_dates', which the page never shows: put it in the"
+                       f" rule or its instrument (e.g. 'replacing the circular of ... that set it')")
         scope_err = rule_scope_fault(r)
         if scope_err:
             err.append(f"rule_scope: {r.get('id')} {scope_err}")
