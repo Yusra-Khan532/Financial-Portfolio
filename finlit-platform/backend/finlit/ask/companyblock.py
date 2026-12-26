@@ -72,7 +72,21 @@ def _indian(n: float) -> str:
 
 
 def _pct(a: float, b: float) -> Optional[float]:
-    return round((a / b - 1) * 100, 1) if b not in (0, None) and a is not None and b > 0 else None
+    """The % change, only between two positive figures: a loss against a profit (or the reverse) has no meaningful percent."""
+    return round((a / b - 1) * 100, 1) if a is not None and b is not None and a > 0 and b > 0 else None
+
+
+def _gap(later: Any, earlier: Any) -> Optional[int]:
+    """Months between two period ends ('2026-09-30', '2025-12-31': 9), or None."""
+    try:
+        a, b = date.fromisoformat(str(later)[:10]), date.fromisoformat(str(earlier)[:10])
+    except (TypeError, ValueError):
+        return None
+    return (a.year - b.year) * 12 + a.month - b.month
+
+
+def _vs(kind: str) -> str:
+    return {"year": "the same quarter a year earlier", "quarter": "the quarter before"}.get(kind, "an earlier quarter")
 
 
 def _cite(doc: Any) -> str:
@@ -136,6 +150,8 @@ def results_of(fin: Any, lender: bool = False) -> Optional[Dict[str, Any]]:
         pass
     if j is None and i > 0:
         j = i - 1
+    kind = "year" if same else ("quarter" if j is not None and _gap(ends[i] if i < len(ends) else None, ends[j] if j < len(ends) else None) == 3
+                                else "earlier")
     out_rows = []
     for key, label in RESULT_ROWS:
         vals = rows.get(key) or []
@@ -157,7 +173,7 @@ def results_of(fin: Any, lender: bool = False) -> Optional[Dict[str, Any]]:
     prior = periods[j] if j is not None else None
     return {"basis": basis, "latest": periods[i], "latestEnd": str(ends[i])[:10] if i < len(ends) else "", "prior": prior,
             "latestLabel": f"{periods[i]} quarter", "priorLabel": f"{prior} quarter" if prior else None,
-            "against": ("year" if same else "quarter") if prior else None, "lender": lender,
+            "against": kind if prior else None, "lender": lender, "priorKind": kind if prior else None,
             "sameQuarter": same, "rows": out_rows, "unit": str(q.get("unit") or (fin.get("unit") if isinstance(fin, dict) else "") or "Cr"),
             "source": f"{SOURCE_RESULTS} · {basis}, quarter ended {_day(ends[i]) if i < len(ends) else periods[i]}"}
 
@@ -178,20 +194,15 @@ def _filed(cells: Any, sym: str = "", kpi: str = "") -> List[Dict[str, Any]]:
             and not _withdrawn(sym, kpi, c)]
 
 
-def _year_before(cells: List[Dict[str, Any]], latest: Dict[str, Any]) -> Tuple[Optional[Dict[str, Any]], bool]:
-    """(the same quarter a year earlier, True), else (the quarter before, False), else (None, False)."""
-    try:
-        e = date.fromisoformat(str(latest.get("periodEnd"))[:10])
-    except (TypeError, ValueError):
-        return (cells[1] if len(cells) > 1 else None), False
+def _year_before(cells: List[Dict[str, Any]], latest: Dict[str, Any]) -> Tuple[Optional[Dict[str, Any]], str]:
+    """(the same quarter a year earlier, "year"), else (the newest earlier one, "quarter" when it is the quarter just before, else "earlier"),
+    else (None, "")."""
     for c in cells[1:]:
-        try:
-            d = date.fromisoformat(str(c.get("periodEnd"))[:10])
-        except (TypeError, ValueError):
-            continue
-        if d.year == e.year - 1 and d.month == e.month:
-            return c, True
-    return (cells[1] if len(cells) > 1 else None), False
+        if _gap(latest.get("periodEnd"), c.get("periodEnd")) == 12:
+            return c, "year"
+    if len(cells) < 2:
+        return None, ""
+    return cells[1], "quarter" if _gap(latest.get("periodEnd"), cells[1].get("periodEnd")) == 3 else "earlier"
 
 
 def named_in(question: str, name: str, mid: str) -> bool:
@@ -235,14 +246,15 @@ def measures_of(registry: Any, question: str = "", meant: Optional[str] = None, 
             if not applies or not basic or basic in applies:     # a measure for another kind of company (a two-wheeler count for a car maker) is not named
                 empty.append(str(k.get("name") or k["id"]))
             continue
-        latest, (prior, same) = got[0], _year_before(got, got[0])
+        latest, (prior, kind) = got[0], _year_before(got, got[0])
         side = lambda c: {"quarter": str(c.get("quarter") or ""), "periodEnd": str(c.get("periodEnd") or ""), "valueText": str(c["valueText"]),  # noqa: E731
                           "source": _cite(c.get("document"))}
         definition = " ".join(str(k.get("definition") or "").split())
         filled.append({"id": k["id"], "name": str(k.get("name") or k["id"]), "definition": definition,
                        "meaning": " ".join(str(plain(str(registry.get("industry") or ""), k["id"]) or definition).split()),
                        **({"meant": True} if meant and k["id"] == meant else {}),
-                       "unit": str(k.get("unit") or ""), "latest": side(latest), "prior": side(prior) if prior else None, "sameQuarter": same,
+                       "unit": str(k.get("unit") or ""), "latest": side(latest), "prior": side(prior) if prior else None, "sameQuarter": kind == "year",
+                       "priorKind": kind or None,
                        "_named": named_in(question, str(k.get("name") or ""), k["id"])})
     filled.sort(key=lambda m: (not m.get("meant"), not m["_named"]))   # stable: the registry's order within each group
     for m in filled:
@@ -250,19 +262,34 @@ def measures_of(registry: Any, question: str = "", meant: Optional[str] = None, 
     return filled[:max(1, limit)], empty[:MAX_NOT_READ]
 
 
-def dividend_of(events: Any) -> Optional[Dict[str, str]]:
-    """The newest dividend among the corporate actions, dated. Pure."""
+def dividend_of(events: Any, today: Optional[date] = None) -> Optional[Dict[str, Any]]:
+    """The last dividend that has gone ex, and the next one still to come, from the corporate actions. The events route's date is the ex-date
+    (normalize/events.py reads ex_date first). Pure."""
     acts = (events or {}).get("actions") if isinstance(events, dict) else None
     divs = [a for a in acts or [] if isinstance(a, dict) and "dividend" in str(a.get("type") or "").lower() and a.get("date")]
     if not divs:
         return None
-    a = max(divs, key=lambda x: str(x["date"]))
-    title = str(a.get("title") or "Dividend").replace("\u00b7", "-")
-    fy = f" (for {a['forFY']})" if a.get("forFY") else ""
-    return {"text": f"{title}{fy}, dated {_day(a['date'])}", "date": str(a["date"])[:10], "source": SOURCE_EVENTS}
+    now = (today or date.today()).isoformat()
+
+    def one(a: Dict[str, Any]) -> Dict[str, str]:
+        title = str(a.get("title") or "Dividend").replace("\u00b7", "-")
+        fy = f" (for {a['forFY']})" if a.get("forFY") else ""
+        return {"text": f"{title}{fy}, ex-date {_day(a['date'])}", "date": str(a["date"])[:10]}
+    past = [a for a in divs if str(a["date"])[:10] <= now]
+    coming = [a for a in divs if str(a["date"])[:10] > now]
+    last = one(max(past, key=lambda x: str(x["date"]))) if past else None
+    nxt = one(min(coming, key=lambda x: str(x["date"]))) if coming else None
+    return {**(last or {}), "next": nxt, "source": SOURCE_EVENTS} if (last or nxt) else None
 
 
 _TERMS: Dict[str, Any] = {"idx": None}
+# acronyms matched in capitals only, because in lower case they are everyday words (English or Hinglish): "car" is never CAR
+CAPS_ONLY = frozenset({"car", "pat", "cap", "mat", "art", "act", "aim", "all", "any", "are", "bet", "bid", "big", "can", "due", "end", "era", "fee",
+                       "few", "fit", "for", "fun", "gap", "get", "hit", "hot", "its", "key", "law", "let", "lot", "low", "man", "may", "net", "nil",
+                       "not", "now", "odd", "off", "oil", "old", "one", "out", "own", "pay", "per", "put", "raw", "red", "run", "sat", "say", "see",
+                       "set", "sip", "tax", "ten", "the", "top", "two", "use", "war", "was", "way", "win", "yes", "yet", "you", "cost", "core",
+                       "data", "debt", "fund", "gold", "high", "list", "loan", "long", "mark", "rate", "risk", "sale", "save", "term", "unit",
+                       "zero", "cash", "bank", "kya", "hai", "aur", "par", "nav", "ipo"})
 PLAIN_WORDS = {"profit", "profits", "revenue", "sales", "price", "prices", "share", "shares", "stock", "stocks", "company", "companies", "business",
                "loan", "loans", "market", "markets", "income", "growth", "debt", "cash", "bank", "banks", "dividend", "dividends", "results",
                "quarter", "quarterly", "investing", "investment", "investments", "investor", "investors", "earnings", "interest", "financial",
@@ -284,8 +311,12 @@ def _keys(t: Dict[str, Any]) -> List[Tuple[str, bool]]:
         letters = re.sub(r"[^A-Za-z]", "", r)
         if re.fullmatch(r"[A-Z][A-Z0-9&]{1,6}s?", r):                 # an acronym: ROE, EBITDA, REIT, NPA, CAGR
             out.append((r, True))
+            if r.lower() not in CAPS_ONLY and len(r) >= 3:            # members type in lower case: "what is ebitda", "roe kya hai"
+                out.append((r.lower(), False))
         elif re.search(r"[A-Za-z][/&][A-Za-z]|\d-[a-z]", r) and len(letters) >= 2:
             out.append((r.lower(), False))                            # P/E, D/E, 52-week high
+            if re.fullmatch(r"[A-Za-z]/[A-Za-z]", r) and "ratio" in name.lower():
+                out.append((f"{letters.lower()} ratio", False))       # "pe ratio", "pb ratio"
         elif len(r.split()) >= 2 and not all(w.lower() in PLAIN_WORDS | {"and", "of", "the", "a", "an", "in", "to", "or"} for w in r.split()):
             out.append((r.lower(), False))
         elif len(r.split()) == 1 and len(letters) >= 8 and r.lower() not in PLAIN_WORDS:
@@ -369,7 +400,7 @@ def render(block: Dict[str, Any]) -> str:
         lines.append(f"What it does: {b['about']['text']} [{b['about']['source']}]")
     r = b.get("results")
     if r:
-        vs = "the same quarter a year earlier" if r.get("sameQuarter") else "the quarter before"
+        vs = _vs("year" if r.get("sameQuarter") else r.get("priorKind") or "earlier")
         head = f"Results, {r['latest']} quarter against {r['prior']} ({vs}), {r['basis']}, Rs crore:" if r.get("prior") else \
             f"Results, {r['latest']} quarter, {r['basis']}, Rs crore (no earlier quarter held):"
         parts = []
@@ -379,6 +410,11 @@ def render(block: Dict[str, Any]) -> str:
                 parts.append(f"operating margin {x['latest']}%" + (f" against {x['prior']}%{ch}" if x.get("prior") is not None else ""))
                 continue
             ch = f" ({'+' if x['changePct'] >= 0 else ''}{x['changePct']}%)" if x.get("changePct") is not None else ""
+            a, p_ = x.get("latest"), x.get("prior")
+            if x["key"] in ("operating_profit", "net_profit") and ((a is not None and a < 0) or (p_ is not None and p_ < 0)):
+                said = lambda v: "not held" if v is None else (f"a loss of {_indian(-v)}" if v < 0 else f"a profit of {_indian(v)}")  # noqa: E731
+                parts.append(f"{x['label'].lower()}: {said(a)}" + (f" against {said(p_)}" if r.get("prior") else ""))
+                continue
             parts.append(f"{x['label'].lower()} {_fig(x['latest'])}" + (f" against {_fig(x['prior'])}{ch}" if r.get("prior") else ""))
         lines.append(f"{head} " + "; ".join(parts) + f" [{r['source']}]")
     if b.get("measures"):
@@ -388,7 +424,7 @@ def render(block: Dict[str, Any]) -> str:
             lt, pr = m["latest"], m.get("prior")
             fig = f"{lt['valueText']} ({lt['quarter']}) [{lt['source']}]"
             if pr:
-                vs = "" if m.get("sameQuarter", True) else ", the quarter before"
+                vs = "" if m.get("sameQuarter", True) else ", " + _vs(m.get("priorKind") or "earlier")
                 fig += f" against {pr['valueText']} ({pr['quarter']}{vs}) [{pr['source']}]"
             else:
                 fig += "; no earlier quarter filed"
@@ -398,7 +434,11 @@ def render(block: Dict[str, Any]) -> str:
     if b.get("notRead"):
         lines.append(f"Not read from the filings yet (FinLit has no figure; never a zero, and never the opening of the answer): {', '.join(b['notRead'])}.")
     if b.get("dividend"):
-        lines.append(f"Last dividend: {b['dividend']['text']} [{b['dividend']['source']}].")
+        d = b["dividend"]
+        if d.get("next"):
+            lines.append(f"Next dividend: {d['next']['text']} [{d['source']}].")
+        if d.get("text"):
+            lines.append(f"Last dividend: {d['text']} [{d['source']}].")
     elif b.get("dividendAsked"):
         lines.append(f"Dividends: FinLit holds no dividend or record date for {b['name']} in its corporate actions; say so, and name the company's "
                      "results filing or the exchange's corporate-actions page as where it is announced.")
@@ -425,8 +465,24 @@ def not_held(name: str) -> str:
 
 
 # ------------------------------------------------------------------------------------------------ companies named but not held
-_COMPARE = re.compile(r"\b(?:vs\.?|versus|against|compared? (?:with|to)|stacks? up (?:against|to|with)|or|and|than) "
+_COMPARE = re.compile(r"\b(?:vs\.?|versus|against|compared? (?:with|to)|stacks? up (?:against|to|with)|or|and|than|with) "
                       r"((?:[A-Z][\w&.'-]* ?){1,5})")             # on the question with its spaces collapsed to one
+WEAK = {"or", "and", "than", "with"}                 # these set two companies side by side only in a comparison
+COMPARING = re.compile(r"\b(?:compare|comparison|vs|versus|better|worse|which|bigger|larger|smaller|cheaper|costlier|stronger|weaker|"
+                       r"higher|lower|ahead|behind|beat|beats|than)\b", re.I)
+PLAIN_PHRASE = frozenset({"growth", "fixed", "deposit", "deposits", "global", "steel", "prices", "price", "union", "budget", "gold", "silver",
+                          "rate", "rates", "inflation", "economy", "sector", "sectors", "index", "indices", "market", "markets", "policy", "oil",
+                          "crude", "real", "estate", "government", "bond", "bonds", "equity", "equities", "debt", "fund", "funds", "mutual",
+                          "interest", "tax", "taxes", "gst", "income", "profit", "profits", "revenue", "sales", "margin", "margins", "demand",
+                          "exports", "imports", "rupee", "dollar", "us", "fed", "monsoon", "election", "elections", "war", "tariff", "tariffs",
+                          "capex", "the", "of", "and", "in", "on", "new", "old", "world", "india", "indian", "china", "asia", "europe",
+                          "savings", "account", "accounts", "insurance", "pension", "loan", "loans", "home", "car", "auto", "it", "banks", "bank",
+                          "pharma", "fmcg", "metal", "metals", "power", "energy", "cement", "telecom", "realty", "infra", "infrastructure",
+                          "q1", "q2", "q3", "q4", "fy", "results", "quarter", "year", "dividend", "dividends", "shares", "stock", "stocks"})
+PERSON_CONTEXT = re.compile(r"\b(?:stake|stakes|owner|owns|owned|promoter|promoters|ceo|cfo|md|chairman|chairperson|founder|founders|"
+                            r"family|holding|holdings|shareholding|net worth|richest|son|daughter|wife|husband)\b", re.I)
+COMPANY_WORD = re.compile(r"\b(?:ltd|limited|bank|industries|motors|steel|energy|power|pharma|finance|financial|insurance|tech|technologies|"
+                          r"systems|enterprises|corporation|corp|group|labs|foods|cement|chemicals|auto|infra|services|holdings)\b", re.I)
 NOT_COMPANIES = {"nifty", "sensex", "bank nifty", "india", "indian", "rbi", "sebi", "gold", "silver", "fd", "fds", "the", "its", "it", "us", "usa",
                  "china", "gdp", "inflation", "fmcg", "psu", "psus", "reit", "reits", "etf", "etfs", "sip", "sips", "mutual", "a", "an", "which",
                  "what", "how", "is", "are", "should", "i", "my", "last", "this", "q1", "q2", "q3", "q4", "fy", "cpi", "wpi", "repo", "crude",
@@ -439,7 +495,15 @@ def unheld_names(question: str, held_names: Sequence[str]) -> List[str]:
     held companies' names: at most 2, each with a capital letter, never a held name or a part of one. Pure: tested."""
     held = [" ".join(h.lower().split()) for h in held_names if h]
     out: List[str] = []
-    for m in _COMPARE.finditer(" ".join((question or "").split())):
+    q = " ".join((question or "").split())
+    comparing = bool(COMPARING.search(q))
+    people = bool(PERSON_CONTEXT.search(q))
+    for m in _COMPARE.finditer(q):
+        word = m.group(0).split(" ", 1)[0].lower()
+        if word in WEAK and not comparing:
+            continue
+        if word == "with" and not re.search(r"\bcompar", q, re.I):
+            continue
         cand = _TAIL.sub("", m.group(1).strip()).strip(" ?.,'")
         cand = re.sub(r"(?:'s|’s)$", "", cand)
         if len(cand) < 3 or not cand[0].isupper():
@@ -448,6 +512,10 @@ def unheld_names(question: str, held_names: Sequence[str]) -> List[str]:
         first = low.split()[0]
         if first in NOT_COMPANIES or low in NOT_COMPANIES:
             continue
+        if all(w in PLAIN_PHRASE or w in PLAIN_WORDS for w in re.findall(r"[a-z0-9]+", low)):
+            continue                 # "Growth", "Fixed Deposit", "Global Steel Prices", "Union Budget": not a company's name
+        if people and 2 <= len(cand.split()) <= 3 and not COMPANY_WORD.search(cand):
+            continue                 # "Mukesh Ambani's stake": a person, not a company
         if any(low in h or h.startswith(first) or first in h.split() for h in held):
             continue
         if cand not in out:

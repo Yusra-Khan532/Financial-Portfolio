@@ -393,3 +393,75 @@ def test_results_say_their_periods_and_which_comparison_it_is():
 def test_no_brief_line_is_no_about_never_the_classification():
     block = B.build("SAHYBANK", SUMMARY, FIN, BANK_REG, None, None)
     assert block["about"] is None and "What it does" not in B.render(block)
+
+
+# ------------------------------------------------------------------------------------------------ the coordinator's six points on #2723
+def _fin(periods, ends, rows):
+    return {"meta": {"statement": "consolidated"}, "quarterly": {"pl": {"periods": periods, "periodEnds": ends, "rows": rows}}}
+
+
+def test_a_loss_keeps_its_sign_and_gets_no_percent():
+    fin = _fin(["Sep 2025", "Sep 2026"], ["2025-09-30", "2026-09-30"], {"revenue": [500, 480], "net_profit": [40, -30]})
+    r = B.results_of(fin)
+    assert next(x for x in r["rows"] if x["key"] == "net_profit")["changePct"] is None
+    text = B.render(B.build("X", {"profile": {"name": "X Ltd"}}, fin, None, None, None))
+    assert "net profit: a loss of 30 against a profit of 40" in text and "%)" not in text.split("revenue")[1].split(";")[1]
+    back = _fin(["Sep 2025", "Sep 2026"], ["2025-09-30", "2026-09-30"], {"revenue": [500, 480], "net_profit": [-30, 40]})
+    assert "net profit: a profit of 40 against a loss of 30" in B.render(B.build("X", {"profile": {"name": "X Ltd"}}, back, None, None, None))
+    assert B._pct(-30, 40) is None and B._pct(40, -30) is None and B._pct(-30, -40) is None and B._pct(50, 40) == 25.0
+
+
+def test_a_coming_dividend_is_the_next_one_and_the_last_past_one_stays():
+    from datetime import date
+    ev = {"actions": [{"date": "2027-02-05", "type": "interim_dividend", "title": "Interim dividend \u00b7 \u20b94 per share", "forFY": "FY27"},
+                      {"date": "2026-06-05", "type": "final_dividend", "title": "Final dividend \u00b7 \u20b96 per share", "forFY": "FY26"}]}
+    d = B.dividend_of(ev, today=date(2026, 12, 27))
+    assert d["next"]["date"] == "2027-02-05" and d["date"] == "2026-06-05"
+    text = B.render(B.build("X", {"profile": {"name": "X Ltd"}}, None, None, None, ev))
+    assert "Next dividend: Interim dividend - \u20b94 per share (for FY27), ex-date" in text
+    assert "Last dividend: Final dividend - \u20b96 per share (for FY26), ex-date" in text and "dated" not in text
+    only_next = B.dividend_of({"actions": ev["actions"][:1]}, today=date(2026, 12, 27))
+    assert only_next["next"] and "text" not in only_next
+
+
+def test_the_quarter_before_is_said_only_when_it_is():
+    fin = _fin(["Dec 2025", "Sep 2026"], ["2025-12-31", "2026-09-30"], {"revenue": [500, 480]})
+    r = B.results_of(fin)
+    assert r["priorKind"] == "earlier" and "(an earlier quarter)" in B.render(B.build("X", {"profile": {"name": "X Ltd"}}, fin, None, None, None))
+    fin = _fin(["Jun 2026", "Sep 2026"], ["2026-06-30", "2026-09-30"], {"revenue": [500, 480]})
+    assert B.results_of(fin)["priorKind"] == "quarter"
+    reg = json.loads(json.dumps(BANK_REG))
+    reg["company"]["kpis"]["nim"] = [reg["company"]["kpis"]["nim"][0],
+                                     {"quarter": "Q3 FY26", "periodEnd": "2025-12-31", "value": 3.3, "valueText": "3.30%", "status": "filed",
+                                      "document": {"kind": "Investor presentation", "filed": "2026-01-20", "page": 8}}]
+    assert B._year_before(B._filed(reg["company"]["kpis"]["nim"]), reg["company"]["kpis"]["nim"][0])[1] == "earlier"
+    assert "(Q3 FY26, an earlier quarter)" in B.render(B.build("SAHYBANK", SUMMARY, None, reg, None, None, "NIM"))
+
+
+def test_lower_case_acronyms_find_their_meaning_but_everyday_words_stay_capitals_only():
+    assert B.terms_of("what is ebitda")[0]["term"] == "EBITDA"
+    assert B.terms_of("roe kya hai")[0]["term"].startswith("Return on equity")
+    assert B.terms_of("pe ratio")[0]["term"].startswith("Price-to-earnings ratio")
+    for t in ("car loan", "pat on the back", "small cap", "mat finish", "which is better"):
+        assert not [x for x in B.terms_of(t) if x["term"].split()[0].isupper()], t
+    # the acronyms kept capitals-only, because in lower case they are everyday words
+    assert {"car", "pat", "cap", "mat", "net", "tax", "gap", "low", "sip", "ipo", "nav", "hai", "kya"} <= B.CAPS_ONLY
+    assert B.terms_of("What is CAR for a bank?")[0]["term"].startswith("Capital adequacy")
+
+
+def test_only_company_names_in_a_comparison_are_said_to_be_missing():
+    for q, held in (("Does Reliance have growth and Growth plans?", ["Reliance Industries Ltd"]),
+                    ("Reliance or Fixed Deposit for safety?", ["Reliance Industries Ltd"]),
+                    ("How do Global Steel Prices affect Tata Steel?", ["Tata Steel Ltd"]),
+                    ("What did the Union Budget and Reliance results show?", ["Reliance Industries Ltd"]),
+                    ("Is Reliance better now that Mukesh Ambani raised his stake?", ["Reliance Industries Ltd"])):
+        assert B.unheld_names(q, held) == [], q
+    assert B.unheld_names("Compare Maruti with Ather Energy", ["Maruti Suzuki India Ltd"]) == ["Ather Energy"]
+    assert B.unheld_names("Infosys vs Accenture", ["Infosys Ltd"]) == ["Accenture"]
+    assert B.unheld_names("Infosys and Accenture results", ["Infosys Ltd"]) == []        # "and" with no comparison
+
+
+def test_kitna_and_price_to_are_not_price_asks():
+    assert not E.price_ask("TCS ka profit kitna hai") and not E.price_ask("What is the price to earnings of TCS?")
+    assert not E.price_ask("TCS price-to-book?")
+    assert E.price_ask("TCS kitna hai") and E.price_ask("TCS share price?") and E.price_ask("What price is TCS trading at?")
