@@ -134,3 +134,10 @@ async def test_with_the_switch_on_the_explainer_never_takes_q17(monkeypatch):
                                "ITC standalone vs consolidated EPS"])
 def test_the_probes_near_misses_are_declined(q):
     assert not B.asks_basis(q)
+
+
+# The coordinator's second read (26 Dec 2026): "standalone" naming a kind of company is not the basis of one company's results.
+@pytest.mark.parametrize("q", ["Are standalone health insurers growing faster than consolidated ones?",
+                               "Do standalone NBFCs earn more than consolidated groups?", "Which standalone hospitals beat consolidated chains?"])
+def test_a_kind_of_company_is_not_the_basis(q):
+    assert not B.asks_basis(q)

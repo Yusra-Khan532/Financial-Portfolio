@@ -20,7 +20,11 @@ from . import phrase as F
 BASIS = re.compile(r"\bstandalone\b[\s\S]*\bconsolidated\b|\bconsolidated\b[\s\S]*\bstandalone\b", re.I)
 OTHER = re.compile(r"\b(?:should|buy|sell|better|worth|forecast|predict\w*|will|target|invest\w*)\b", re.I)
 TERM = "consolidatedandstandaloneresults"
-OWN = ("revenue", "profit")               # the measures the card shows; another one named (debt, dividend, EPS ...) is not answered here
+OWN = ("revenue", "profit")
+# The words that may follow "standalone" / "consolidated" when the question is about the basis of results (the coordinator's read, 26 Dec 2026)
+BASIS_NEXT = {"results", "result", "figures", "financials", "financial", "statements", "statement", "numbers", "accounts", "basis", "profit",
+              "profits", "revenue", "revenues", "earnings", "net", "and", "vs", "versus", "or", "results", "quarterly", "q1", "q2", "q3", "q4",
+              "terms", "level", "levels", "view", "data", "reports", "report", "pl", "p", "income", "sales", "mean", "means"}               # the measures the card shows; another one named (debt, dividend, EPS ...) is not answered here
 SRC = "FinLit company report, quarterly results"
 MEASURES = (("revenue", "Revenue"), ("net_profit", "Net profit"))
 
@@ -29,7 +33,9 @@ def asks_basis(question: str) -> bool:
     """Both bases named, and nothing beyond the figures (no view, no advice). Pure: tested."""
     q = question or ""
     if F.mine(q) or F.fund(q) or F.abroad(q) or F.other_measures(q, OWN):
-        return False                         # the member's own, a fund, another country, or a measure the card does not show (ask/phrase.py)
+        return False
+    if any(w.lower() not in BASIS_NEXT for w in re.findall(r"\b(?:standalone|consolidated)\s+([a-z]+)", q, re.I)):
+        return False                         # "standalone health insurers": a kind of company, not the basis of one company's results                         # the member's own, a fund, another country, or a measure the card does not show (ask/phrase.py)
     return len(q) <= 220 and bool(BASIS.search(q)) and not OTHER.search(q)
 
 
