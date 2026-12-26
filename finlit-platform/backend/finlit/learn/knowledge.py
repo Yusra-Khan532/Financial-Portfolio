@@ -139,9 +139,11 @@ def _topic_names(name: str) -> List[str]:
 def synonym_faults(docs: List[Dict[str, Any]]) -> List[str]:
     """The synonyms column's rules over the whole doc list (tree.doc_list()): a written K document lists 4 to 8, each 1 to 60 characters; no
     synonym of a K document is listed on 3 or more pages (FinLit AI ignores it then); and none names another page's topic (its name, or a part
-    of its name on either side of ':' or a dash). Returns the faults, empty when sound."""
+    of its name on either side of ':' or a dash); and a published K document's form is on no other published page. Returns the faults, empty
+    when sound."""
     out: List[str] = []
     written = set(files())
+    published = {d["doc_id"] for d in docs if d.get("phase") == 1 or (d.get("family") == "K" and d["doc_id"] in written)}
     pages: Dict[str, set] = {}
     for d in docs:
         for w in d.get("synonyms") or []:
@@ -161,6 +163,11 @@ def synonym_faults(docs: List[Dict[str, Any]]) -> List[str]:
                 out.append(f"{d['doc_id']}: synonym {w!r} is not 1 to 60 characters")
             if len(pages.get(w.casefold(), ())) > SYNONYM_PAGES_MAX:
                 out.append(f"{d['doc_id']}: synonym {w!r} is listed on {len(pages[w.casefold()])} pages ({', '.join(sorted(pages[w.casefold()]))}); FinLit AI ignores it")
+            # one page per form (the coordinator, 26 Dec 2026): FinLit AI's picker gives no page on a tie, so a K document's form may not sit on
+            # another published page; a form moves to a K page in the same pull request that publishes the page, and leaves the B row there
+            shared = sorted(x for x in pages.get(w.casefold(), ()) if x != d["doc_id"] and x in published)
+            if d["doc_id"] in published and shared:
+                out.append(f"{d['doc_id']}: synonym {w!r} is also on published page(s) {', '.join(shared)}; one page per form")
             other = names.get(w.casefold(), set()) - {d["doc_id"]}
             if other:
                 out.append(f"{d['doc_id']}: synonym {w!r} names another page's topic ({', '.join(sorted(other))})")
