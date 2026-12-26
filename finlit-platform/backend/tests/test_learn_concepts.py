@@ -151,9 +151,8 @@ FEWER_PLACES = {"How can someone in India invest in US stocks, and what are the 
                 # B91's own FAQ answer and its rules section first and second; other docs' pieces on SIP flows (B82, the capital-markets
                 # industry FAQ, D08) share "SIP", a rare word, and take the next places
                 "SIP or lump sum: which works better when markets are high?": 2,
-                # B93's own FAQ answer and rules section first and second; D37, the fintech report's FAQ and B86's SME IPO section, all on IPOs,
-                # come next (24 Dec 2026: B86's SME table gained the offer-for-sale row of SEBI's release and takes the fifth place; 3 -> 2)
-                "How do I apply for an IPO through UPI, and how is allotment decided?": 2,
+                # B93's own FAQ answer and rules section first and second; D37 and B86's SME IPO section, both on IPOs, come next
+                "How do I apply for an IPO through UPI, and how is allotment decided?": 3,
                 # B94's own FAQ answer and payoffs section first and second; B61 (volatility spikes and option sellers) is on the same subject and
                 # takes the next three places
                 "What do delta, gamma, theta and vega tell me about an option?": 3}
