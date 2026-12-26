@@ -286,8 +286,9 @@ async def run(store: Any, max_minutes: float = 8.0, limit: int = 120, batch: int
     Resumable: a document read is recorded and not read again by the same reader version."""
     started = time.monotonic()
     from . import statements as YS           # here, not at the top: statements imports this module
-    res: Dict[str, Any] = {"status": "ok", "reader": JOB_READER, "yearRows": 0, "read": 0, "withRows": 0, "rows": 0, "added": 0, "changes": 0, "kept": 0,
-                           "dropped": 0, "failed": 0, "companies": 0}
+    res: Dict[str, Any] = {"status": "ok", "reader": JOB_READER, "yearRows": 0, "read": 0, "withRows": 0, "noTable": 0, "none": 0, "rows": 0, "added": 0,
+                           "changes": 0, "kept": 0, "dropped": 0, "failed": 0, "companies": 0}
+    dropped_why: Dict[str, int] = {}
     touched: set = set()
     done = 0
     while done < limit:
@@ -316,6 +317,10 @@ async def run(store: Any, max_minutes: float = 8.0, limit: int = 120, batch: int
                 kept = sum(x["counts"]["kept"] for x in tables + bst + cft)
                 dropped = sum(x["counts"]["dropped"] for x in tables + bst + cft)
                 why = _not_read(tables + bst + cft)
+                if not tables:
+                    res["noTable"] += 1        # no profit and loss table found in the filing's text (a layout not read yet, or a scan)
+                for k, n in why.items():
+                    dropped_why[k] = dropped_why.get(k, 0) + n
                 rows, changes = plan(tables, await _sections(store, sym)) if tables and sym else ([], [])
                 yrows = YS.plan(bst, cft) if sym else []
                 if yrows:
@@ -339,6 +344,8 @@ async def run(store: Any, max_minutes: float = 8.0, limit: int = 120, batch: int
                 why = {f"{type(e).__name__}: {str(e)[:160]}": 1}
                 res["failed"] += 1
                 log.exception("results reader failed on %s", t["link"])
+            if status == "none":
+                res["none"] += 1
             res["kept"] += kept
             res["dropped"] += dropped
             async with store.pool.acquire() as conn:
@@ -349,6 +356,43 @@ async def run(store: Any, max_minutes: float = 8.0, limit: int = 120, batch: int
                     "not_read = EXCLUDED.not_read, read_at = now()", t["link"], sym, reader_for(t.get("industry")), status, kept, dropped, json.dumps(why))
     res["companies"] = len(touched)
     res["touched"] = sorted(touched)[:200]
+    # the reasons figures were dropped in this run, the most frequent first: fixed wording from the readers, counts only (no company, no figure)
+    res["droppedWhy"] = [{"reason": k, "n": n} for k, n in sorted(dropped_why.items(), key=lambda kv: (-kv[1], kv[0]))[:WHY_TOP]]
+    res.update(await progress(store))
     res["peakMb"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0, 1)
     res["seconds"] = round(time.monotonic() - started, 1)
     return res
+
+
+WHY_TOP = 8
+PROGRESS_FIELDS = ("at", "status", "reader", "read", "withRows", "noTable", "none", "failed", "kept", "dropped", "rows", "added", "changes", "yearRows",
+                   "companies", "seconds", "peakMb", "filings", "readOnVersion", "toRead", "droppedWhy")
+
+
+async def progress(store: Any) -> Dict[str, Optional[int]]:
+    """How far the current reader versions have got through the kept results filings: filings (all kept), readOnVersion and toRead. Counts only;
+    never raises (None when the database could not be read), so a run's result is recorded even then."""
+    try:
+        async with store.pool.acquire() as conn:
+            filings = await conn.fetchval("SELECT count(*) FROM document_pages WHERE kind = $1", KIND)
+            to_read = await conn.fetchval(f"SELECT count(*) FROM (SELECT 1 {PENDING} LIMIT $3) x", KIND, JOB_READER, PROGRESS_CAP,   # nosec B608 - a constant fragment
+                                          JOB_READER_BANK, JOB_READER_NBFC)
+    except Exception:
+        log.warning("results reader progress not counted", exc_info=True)
+        return {"filings": None, "readOnVersion": None, "toRead": None}
+    return {"filings": int(filings), "readOnVersion": int(filings) - int(to_read), "toRead": int(to_read)}
+
+
+PROGRESS_CAP = 10_000_000       # the LIMIT the shared PENDING fragment needs as $3; far above any number of kept filings
+
+
+def public_progress(last: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """The last run's record (mf_meta "run:results-reader", written by worker.record_run) as the public job status shows it: numbers and the readers'
+    fixed wording only, never the companies a run touched. Pure."""
+    if not last:
+        return {"at": None, "note": "the results reader has not recorded a run yet"}
+    out = {k: last.get(k) for k in PROGRESS_FIELDS if k in last}
+    out["note"] = ("the last run of the job results-reader (task #923): read = filings read in that run; withRows = filings that gave quarterly rows; "
+                   "noTable = filings with no profit and loss table found; readOnVersion and toRead = all kept results filings, read or not yet read by "
+                   "the current reader versions")
+    return out
