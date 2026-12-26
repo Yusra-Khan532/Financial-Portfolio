@@ -132,6 +132,15 @@ def test_a_new_page_needs_only_its_name_and_synonyms():
     assert G.pick_page("How does a CIBIL score work?", PAGES + [kc])["doc_id"] == "K01"
 
 
+def test_a_title_s_parts_either_side_of_a_colon_or_a_dash_name_the_page_with_no_synonyms_listed():
+    kc = [{"doc_id": "K001", "name": "GDP – Gross Domestic Product", "slug": "/learn/knowledge/macroeconomics/gdp", "level": "knowledge",
+           "synonyms": []},
+          {"doc_id": "K111", "name": "Share Buybacks", "slug": "/learn/knowledge/x/share-buybacks", "level": "knowledge", "synonyms": []}]
+    assert G.pick_page("What is GDP, and why does it matter?", kc)["doc_id"] == "K001"
+    assert G.pick_page("What is gross domestic product?", kc)["doc_id"] == "K001"
+    assert G.pick_page("Why do companies do share buybacks?", kc)["doc_id"] == "K111"
+
+
 def test_the_learn_index_s_pages_leave_out_sector_and_industry_pages():
     rows = G.learn_pages()
     assert rows and not any(d.get("level") in ("sub", "industry", "sector", "macro", "index") for d in rows)

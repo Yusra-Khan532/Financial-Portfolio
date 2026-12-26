@@ -254,7 +254,8 @@ def learn_pages() -> List[Dict[str, Any]]:
 
 def _forms_of(doc: Dict[str, Any]) -> List[str]:
     name = " ".join(str(doc.get("name") or "").split())
-    out = [name, name.split(":")[0].strip()] + [" ".join(str(s or "").split()) for s in doc.get("synonyms") or []]
+    parts = [x.strip() for x in re.split(r":|\s[–—-]\s", name) if x.strip()]       # "GDP – Gross Domestic Product": GDP, and its long form
+    out = [name, *parts] + [" ".join(str(s or "").split()) for s in doc.get("synonyms") or []]
     return [f for f in dict.fromkeys(out) if len(f) >= 2]
 
 
