@@ -19,6 +19,7 @@ from typing import Any, Dict, List, Optional, Sequence
 
 from ..report_format import fmt_unit
 from . import companies as C
+from . import phrase as F
 
 PE_HIST = re.compile(r"\b(?:(?:\d{1,2}|five|ten|fifteen)[- ]year |long[- ]term |historical |its own |own )?average p ?e\b|\bhistorical p ?e\b|"
                      r"\bp ?e (?:band|bands|history)\b|\bpe history\b|\bp ?e (?:against|versus|vs|compared with) (?:its )?(?:own )?(?:past|history)\b")
@@ -56,6 +57,8 @@ def asks_value(question: str) -> Optional[str]:
     q = norm(question)
     if not q or len(q) > 200 or NOT.search(q):
         return None
+    if F.mine(question) or F.abroad(question) or F.fund(question):
+        return None                          # the member's own, another country, a fund (the shared reader, ask/phrase.py)
     if (VALUE_WORD.search(q) and (PEERS_WORD.search(q) or HISTORY_WORD.search(q)) and not ADVICE_V.search(q) and not PE_HIST.search(q)
             and not ALSO_ASKS.search(q)
             and not (HISTORY_WORD.search(q) and not PEERS_WORD.search(q) and re.search(r"\bp ?e\b", q))):

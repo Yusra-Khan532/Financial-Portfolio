@@ -88,3 +88,27 @@ def test_a_question_that_asks_other_parts_too_is_not_this_card():
     from finlit.ask import nearest
     assert V.asks_value(nearest.advice_facts_question("INFY")) is None     # #2615's facts question: results, valuation, risks, what to watch
     assert V.asks_value("Asian Paints' latest results and its valuation against its peers") is None
+
+
+# The whole-phrase probe (26 Dec 2026): "Is Asian Paints' dividend yield expensive versus peers?" is the peers card on dividend yield, which is
+# not a price multiple: it is used only when the peer table holds that measure, otherwise no card. The member's own, another country and a
+# fund are not these cards.
+DY_Q = "Is Asian Paints' dividend yield expensive versus peers?"
+
+
+async def test_dividend_yield_against_peers_only_when_the_table_holds_it():
+    assert V.asks_value(DY_Q) == "peers"
+    assert await V.value_card(gw(), DY_Q) is None                      # no dividend yield held for the company: no card, never a P/E table
+    g = gw()
+    for sym, v in (("ASIANPAINT", 0.9), ("BERGEPAINT", 0.6), ("KANSAINER", 1.1)):
+        r = dict(g.answers[f"/api/stocks/{sym}/ratios"])
+        r["latest"] = dict(r.get("latest") or {}, dividend_yield={"value": v, "unit": "%", "period": "TTM", "label": "Dividend yield"})
+        g.answers[f"/api/stocks/{sym}/ratios"] = r
+    c = await V.value_card(g, DY_Q)
+    assert c is not None and "Dividend yield" in c["text"] and "P/E" not in c["text"].split("\n", 1)[1]
+
+
+@pytest.mark.parametrize("q", ["Is my portfolio expensive compared with its peers?", "Is Apple in the US expensive versus its peers?",
+                               "Is the Parag Parikh mutual fund expensive compared with its history?"])
+def test_mine_abroad_and_a_fund_are_not_these_cards(q):
+    assert V.asks_value(q) is None
