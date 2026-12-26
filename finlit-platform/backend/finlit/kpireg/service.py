@@ -95,7 +95,10 @@ def _doc(d: Dict[str, Any]) -> Dict[str, Any]:
 
 def _is_read(kpi: R.Kpi, d: Dict[str, Any], read: Dict[str, str]) -> bool:
     """A document is read for a KPI once a reader of that KPI read it: a KPI kept from the segment table (Kpi.segment) counts a results filing as
-    read only once the segment reader read it (its reads are in `read` as "seg:<link>", _docs); every other KPI by its own readers."""
+    read only once the segment reader read it (its reads are in `read` as "seg:<link>", _docs); every other KPI by its own readers. A document
+    whose row for the KPI is withdrawn (WITHDRAWN) is not read yet for it, until it is read again."""
+    if f"withdrawn:{kpi.id}:{d['link']}" in read:
+        return False
     if kpi.segment and d["kind"] == R.RESULTS:
         return ("seg:" + d["link"]) in read
     return d["link"] in read
@@ -334,11 +337,32 @@ async def _companies(conn: Any, level: str, nse: str, symbols: Optional[Sequence
     return [r for r in rows if symbols is None or r["symbol"] in symbols]
 
 
-async def _values(conn: Any, ind: R.Industry, symbols: Sequence[str], since: date) -> List[Dict[str, Any]]:
+# (KPI, reader version) whose stored rows are never shown: a reader that kept them under the wrong label. A read-time rule only, nothing is
+# deleted; the rows go out of use by themselves once the fixed version reads the document again and rewrites them (kpi_rule_values per link).
+# 26 Dec 2026: bank-deck-1/-2's RoE label `roae?` matched "ROA", so an ROA line was shown as RoE (SBIN's Q2 FY27 "RoE 1.19%").
+WITHDRAWN = {("roe", "bank-deck-1"), ("roe", "bank-deck-2")}
+
+
+def withdraw(rows: Sequence[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List[Tuple[str, str]]]:
+    """The rows that may be shown, and (kpi, link) of each row withdrawn, so its document reads as not read yet for that KPI. Pure: tested."""
+    keep, gone = [], []
+    for r in rows:
+        if (r.get("kpi"), r.get("reader")) in WITHDRAWN:
+            gone.append((r["kpi"], r["link"]))
+        else:
+            keep.append(r)
+    return keep, gone
+
+
+async def _values(conn: Any, ind: R.Industry, symbols: Sequence[str], since: date,
+                  withdrawn: Optional[List[Tuple[str, str]]] = None) -> List[Dict[str, Any]]:
     to_kpi = {s: k.id for k in ind.kpis for s in k.sources}
-    out = [dict(r, source="rules") for r in await conn.fetch(
-        "SELECT id, symbol, kpi, period, period_end, value, unit, basis, link, kind, filed, page, quote, made_at FROM kpi_rule_values "
+    rows = [dict(r, source="rules") for r in await conn.fetch(
+        "SELECT id, symbol, kpi, period, period_end, value, unit, basis, link, kind, filed, page, quote, made_at, reader FROM kpi_rule_values "
         "WHERE symbol = ANY($1::text[]) AND period_end >= $2", list(symbols), since)]
+    out, gone = withdraw(rows)
+    if withdrawn is not None:
+        withdrawn.extend(gone)
     for r in await conn.fetch(
             "SELECT id, symbol, measure, period, period_end, value_std AS value, unit_std AS unit, link, kind, filed, page, quote, made_at FROM company_kpis "
             "WHERE source = 'filing' AND symbol = ANY($1::text[]) AND measure = ANY($2::text[]) AND period_end >= $3 AND period ~ '^Q[1-4] FY[0-9]{2}$'",
@@ -374,7 +398,8 @@ async def industry_table(conn: Any, ind: R.Industry, level: str, nse: str, today
     companies = await _companies(conn, level, nse, symbols)
     syms = [c["symbol"] for c in companies]
     since = today - timedelta(days=QUARTERS * 92 + 200)
-    values = await _values(conn, ind, syms, since) if syms else []
+    withdrawn: List[Tuple[str, str]] = []
+    values = await _values(conn, ind, syms, since, withdrawn) if syms else []
     if "cost_per_tonne" in ind.kpi_ids:
         values += derive_cost(values)
     if ind.key in RDV.KEYS and syms:                # worked out from the results filing's own lines (#887, 24 Dec 2026)
@@ -384,6 +409,8 @@ async def industry_table(conn: Any, ind: R.Industry, level: str, nse: str, today
         values += derived
         derived_count = {"values": len(derived), "gaps": gaps}     # what the formulas gave and why the rest did not, counted (the coordinator)
     docs, read = await _docs(conn, syms, since) if syms else ([], {})
+    for kpi_id, link in withdrawn:               # a withdrawn row's document is not read yet for that KPI (WITHDRAWN), until it is read again
+        read[f"withdrawn:{kpi_id}:{link}"] = "withdrawn"
     titles = {d["link"]: d["title"] for d in docs if d.get("title")}
     body = table(ind, companies, values, docs, read, today, titles)
     return {"industry": ind.name, "key": ind.key, "level": level, "nseName": nse, "asOf": today.isoformat(),
