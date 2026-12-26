@@ -94,6 +94,23 @@ async def test_save_keeps_the_newest_and_read_gives_it_back():
         await st.close()
 
 
+async def test_a_closing_price_without_a_change_is_stored_with_the_days_own_move():
+    """24 Dec 2026: GET /api/search/live hands the stored quote to the company page as it is; without a change the page kept the earlier price's."""
+    _, st = await _store()
+    noon = {"price": 1280.0, "change": -10.0, "changePct": -0.78, "previousClose": 1290.0, "asOf": "2026-12-11T14:03:13+05:30"}
+    try:
+        await st.redis.delete(livequote.KEY)
+        await livequote.save(st.redis, {"SAMEDAY": noon, "DAYOLD": {**noon, "asOf": "2026-12-10T15:29:59+05:30"}})
+        assert await livequote.save(st.redis, {"SAMEDAY": EVE, "DAYOLD": EVE, "FIRST": EVE}) == 3
+        got = await livequote.read(st.redis)
+        assert got["SAMEDAY"] == {"price": 1284.7, "change": -5.3, "changePct": -0.41, "previousClose": 1290.0, "asOf": EVE["asOf"]}
+        assert got["DAYOLD"] == got["FIRST"] == {"price": 1284.7, "asOf": EVE["asOf"]}        # another day's move is never taken over
+        assert await livequote.save(st.redis, {"SAMEDAY": EVE}) == 0                          # the same closing price again: nothing to write
+    finally:
+        await st.redis.delete(livequote.KEY)
+        await st.close()
+
+
 async def test_live_endpoint_and_the_watchlist_rows_give_the_same_price():
     import gzip
     import json

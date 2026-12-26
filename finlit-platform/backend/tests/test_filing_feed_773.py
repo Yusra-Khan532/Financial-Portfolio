@@ -142,7 +142,8 @@ async def test_a_check_counts_each_source_filing_by_filing_and_says_what_the_pla
         assert top["finedge"]["announcements"] == 3 and top["platform"]["announcements"] == 2 and top["stored"]["announcements"] >= 1
         assert top["platformHasOfFinedge"] == 2 and top["finedgeOnly"] == 1 and top["finedgeOnlyCompanies"] == ["ZZFF2"]
         assert top["stored"]["delayMedianMin"] is not None and top["finedge"]["delayMedianMin"] is not None
-        assert rep["summary"]["verdict"]["state"] == "short" and "66.7%" in rep["summary"]["verdict"]["text"]
+        assert rep["summary"]["platformVsFinedge"]["state"] == "short" and "66.7%" in rep["summary"]["platformVsFinedge"]["text"]
+        assert rep["summary"]["verdict"]["state"] == "not_measured"           # for #899: the store against the platform, full days only
         # a second check keeps the first time each was seen; the platform catching up later counts with its own (later) time
         pl.append(_item("ZZFF2", f"{t2:%Y-%m-%d %H:%M:%S}", b))
         rep2 = await FF.run(store, None, today=today, platform_client=client, finedge=finedge)

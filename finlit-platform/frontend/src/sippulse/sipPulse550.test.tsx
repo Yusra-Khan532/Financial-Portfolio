@@ -57,7 +57,7 @@ describe("task #550: the landing page lists it, with the counts worked out and i
     expect(PLANS.cnt).toEqual(PLANS.P.map((_, k) => rows.filter((x) => x.n !== "SIP Pulse" && inPlan(x.v[k])).length + 1));
     // the counts are no longer typed anywhere
     expect(readFileSync(resolve(root, "src/landing/goliveData.js"), "utf8")).not.toMatch(/"n": 4\d,/);
-    expect(readFileSync(resolve(root, "src/landing/GoLiveMarkup.tsx"), "utf8")).not.toMatch(/Six areas\. \d+ tools/);
+    expect(readFileSync(resolve(root, "src/landing/r926/page.html"), "utf8")).not.toMatch(/Six areas\. \d+\+? tools/);
   });
   it("its recording and poster are on the site, named the way every tool's are (the ▶ Video badge of task #531)", () => {
     expect(CLIPS["SIP Pulse"]).toBe("/landing/golive/clips/sip-pulse.mp4");

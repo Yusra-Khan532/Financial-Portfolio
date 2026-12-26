@@ -34,7 +34,7 @@ def test_every_route_in_the_app_is_classified_so_none_is_a_soft_404_by_accident(
     assert len(paths) > 60
     # task #662 (search S2): a value must look like one, so these routes are tried with a value of the right shape (a fund and an IPO are numbers;
     # a lesson and a legal document are fixed lists)
-    sample = {"funds/:id": "funds/119551", "funds/:id/similar": "funds/119551/similar", "ipo/:id": "ipo/1913", "learn/fno-academy/:slug": "learn/fno-academy/delta",
+    sample = {"funds/:id": "funds/119551", "funds/:id/similar": "funds/119551/similar", "funds/house/:slug": "funds/house/icici-prudential", "ipo/:id": "ipo/1913", "ipo/year/:year": "ipo/year/2025", "learn/fno-academy/:slug": "learn/fno-academy/delta",
               "legal/:doc": "legal/terms", "research/data/:slug": "research/data/debt-free-listed-companies-india-december-2026", "learn/paths/:slug": "learn/paths/financial-ratios"}   # task #787: a real story; #786: the learning paths are a fixed list
     for raw in paths:
         if raw == "*":
@@ -293,7 +293,7 @@ def test_a_long_fund_name_is_cut_at_a_whole_word_in_the_title():
     import datetime
     row = {"name": "Aditya Birla Sun Life Banking & PSU Debt Fund", "amc": "A", "category": "Debt - Banking", "plan": "Direct", "option_class": "Growth", "nav": 1.0, "nav_date": datetime.date(2026, 11, 9), "active": True}
     t = seo.render_fund(BASE, 1, row).title
-    assert len(t) <= 70 and "Debt NAV and Returns" in t and "Fun " not in t
+    assert len(t) <= 70 and "Banking & PSU Debt Fund NAV and Returns" in t   # 26 Dec 2026: the whole name, the words after it give way
 
 
 def test_task_474_the_sharpe_and_sortino_calculators_are_public_indexed_pages_in_the_sitemap():

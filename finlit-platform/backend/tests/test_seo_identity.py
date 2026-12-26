@@ -85,3 +85,9 @@ def test_llms_txt_names_the_same_profiles_as_the_organization_and_no_other():
     page = seo.inject(INDEX, seo.render_static(BASE, ""))
     org = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)][0]
     assert org["sameAs"] == list(seo.PROFILES)                                        # what the home page actually serves
+
+
+def test_the_home_title_opens_with_the_company_name():
+    """A search for the brand showed the home page under a slogan, with no company name in the title (the owner, 25 Dec 2026)."""
+    t = seo.PUBLIC[""].title
+    assert t.startswith("FinLit Ventures: ") and "Indian Stock" in t and len(t) <= 60

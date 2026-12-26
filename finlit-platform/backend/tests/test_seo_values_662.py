@@ -239,10 +239,12 @@ async def test_a_company_news_sentiments_address_opens_news_and_filings_for_that
     assert (await site.get("/timeline/ZZNOTREAL")).status_code == 404
 
 
-async def test_an_etf_isin_moves_to_its_symbol_and_a_lower_case_symbol_names_the_upper_case_page(site):
+async def test_an_etf_isin_moves_to_its_symbol_and_a_lower_case_symbol_moves_to_the_upper_case_page(site):
     r = await site.get("/etfs/INF000X01012", follow_redirects=False)
     assert r.status_code == 301 and r.headers["location"] == "/etfs/EXAMPLEBEES"
-    low = await site.get("/etfs/examplebees")
+    low = await site.get("/etfs/examplebees", follow_redirects=False)              # task #917: one 301 to the page, no longer a second copy of it
+    assert low.status_code == 301 and low.headers["location"] == "/etfs/EXAMPLEBEES"
+    low = await site.get("/etfs/EXAMPLEBEES")
     assert low.status_code == 200 and f'rel="canonical" href="{BASE}/etfs/EXAMPLEBEES"' in low.text
     assert (await site.get("/etfs/INF000X09999")).status_code == 404
 

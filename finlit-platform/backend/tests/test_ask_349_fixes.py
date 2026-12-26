@@ -142,7 +142,9 @@ async def test_a_field_question_after_a_company_question_does_not_inherit_that_c
     await clear_cache(app)
     client = FakeClient([{"text": ["Inflation in the July to September 2026 quarter averaged 4.94%."]}])
     enable(app, client)
-    hist = [{"role": "user", "content": "How is TCS doing? Do I hold it?"}, {"role": "assistant", "content": "TCS is on your Equity portfolio."}]
+    # WRITER W1b (24 Dec 2026): a chat that carries the member's own lists stays home (ask/owndata.py; tests/test_writer_w1b.py), so the earlier
+    # company question here is a plain one: the point is still that the CPI question does not inherit TCS's tag, link or disclaimer.
+    hist = [{"role": "user", "content": "How is TCS doing?"}, {"role": "assistant", "content": "TCS's revenue grew 6% in the September 2026 quarter."}]
     r, ev = await asked(m, "How was the last quarter's CPI inflation?", symbol="RELIANCE", history=hist)
     assert r.status_code == 200 and ev[-1][0] == "done", ev
     meta, done = ev[0][1], dict(ev)["done"]

@@ -1,5 +1,6 @@
 """Task #915: the live audit's own false alarms (22 Dec 2026). Sentences a person has read and one moved address that is kept out of search on purpose
 are no longer listed; the same verbs in any other sentence, and any other such move, still are."""
+import asyncio
 import importlib.util
 from pathlib import Path
 
@@ -35,3 +36,28 @@ def test_the_same_verbs_in_any_other_sentence_still_are(text):
 
 def test_a_move_to_a_page_out_of_search_is_accepted_only_where_it_was_decided():
     assert {k.strip("/") for k in audit.MOVED_NOINDEX_OK} <= set(REDIRECT_TO_PRIVATE_OK) and all(audit.MOVED_NOINDEX_OK.values())
+
+
+class Site:
+    """Stands in for httpx.AsyncClient: counts the requests that are open at the same time."""
+    open = most = 0
+
+    async def get(self, url, **_):
+        self.open += 1
+        self.most = max(self.most, self.open)
+        await asyncio.sleep(0.01)
+        self.open -= 1
+        return url
+
+
+def test_one_request_at_a_time_with_a_pause_unless_asked_otherwise(monkeypatch):
+    async def ask(a):
+        site = Site()
+        await asyncio.gather(*(a.get(site, f"/{n}") for n in range(6)))
+        return site.most
+
+    slept, real = [], asyncio.sleep
+    monkeypatch.setattr(audit.asyncio, "sleep", lambda s: slept.append(s) or real(min(s, 0.01)))
+    assert asyncio.run(ask(audit.Audit("http://x", 2, 12))) == 1
+    assert slept.count(2.0) == 6
+    assert asyncio.run(ask(audit.Audit("http://x", 2, 12, at_once=4, pause=0))) == 4

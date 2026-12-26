@@ -2,7 +2,9 @@
   var t = null, p = null, pv = null, d = null, root = document.documentElement;
   try { t = localStorage.getItem("finlit-theme"); p = localStorage.getItem("finlit-plan"); pv = localStorage.getItem("finlit-palette-vars"); d = localStorage.getItem("finlit-density"); } catch (e) {}
   if (t !== "dark" && t !== "light") {
-    t = "light";   // a first visit opens in the light theme; the visitor's own choice is saved after that
+    // a first visit opens in the light theme, and the landing page in the dark one (task #926, lib/theme.ts defaultThemeFor); the visitor's own choice
+    // is saved after that and wins everywhere
+    t = location.pathname === "/" ? "dark" : "light";
   }
   if (["basic", "bronze", "gold"].indexOf(p) < 0) p = "gold";
   root.setAttribute("data-theme", t);
@@ -20,9 +22,16 @@
       pl.rel = "preload"; pl.as = "image"; pl.href = "/landing/finlit-tour-" + (t === "dark" ? "light" : "dark") + "-poster.webp";
       pl.setAttribute("fetchpriority", "high");
       document.head.appendChild(pl);
-      // On a phone the tour shows under the start buttons (golive.js place(); Data Saver keeps the "Watch FinLit" button instead): known before the
-      // first paint, so the button, and its own poster picture, is never drawn first
-      if (matchMedia("(max-width:760px)").matches && !(navigator.connection && navigator.connection.saveData)) root.classList.add("lp-vph");
+      // The landing page's own script and style files (task #926): the build writes their addresses here (vite.config.ts), so they arrive with the main
+      // script instead of being asked for after it has run.
+      var files = [/*landing-files*/];
+      for (var i = 0; i < files.length; i++) {
+        var ml = document.createElement("link"), css = /\.css$/.test(files[i]);
+        ml.rel = css ? "preload" : "modulepreload"; if (css) ml.as = "style";
+        ml.crossOrigin = "";   // as the build's own loader asks for them: without it the browser fetches the style sheet twice
+        ml.href = files[i];
+        document.head.appendChild(ml);
+      }
     }
   } catch (e) {}
   // The member's palette, saved as ready-made variables by the app, so the first paint is already in their colours.

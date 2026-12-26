@@ -142,6 +142,7 @@ export function SiteHeader({ onSearch }: { onSearch?: () => void }) {
   const counts = { "/alerts": unread };
   const signIn = ready || DEMO;
   const visitor = <>
+    {pathname === "/" && <Link to="/#pricing" className="flh-btn flh-in fx-prbtn" aria-hidden={signIn ? undefined : true} tabIndex={signIn ? undefined : -1}>Pricing</Link>}{/* task #926: on the landing page only */}
     <Link to="/login" className="flh-btn flh-in" aria-hidden={signIn ? undefined : true} tabIndex={signIn ? undefined : -1}>Sign in</Link>
     <Link to={DEMO ? "/login" : "/login?mode=signup"} className="flh-btn flh-free" aria-hidden={signIn ? undefined : true} tabIndex={signIn ? undefined : -1}>Start free</Link>
   </>;

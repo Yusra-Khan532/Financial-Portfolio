@@ -13,7 +13,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { act, cleanup, render } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { GoLiveMarkup } from "./GoLiveMarkup";
+import { LandingMarkup } from "./r926/Landing926";
 import { initGoLive } from "./golive";
 
 const src = (p: string) => readFileSync(join(__dirname, p), "utf8");
@@ -38,9 +38,9 @@ afterEach(() => { cleanup(); setWidth(1024); });
 
 function landing(width = 1440) {
   setWidth(width);
-  const { container } = render(<main><GoLiveMarkup tour={TOUR} /></main>);
+  const { container } = render(<main><LandingMarkup tour={TOUR} /></main>);
   let stop = () => {};
-  act(() => { stop = initGoLive({ ...noop }); });
+  act(() => { stop = initGoLive({ redesign: true, ...noop }); });
   return { container, stop: () => stop() };
 }
 
@@ -118,8 +118,8 @@ describe("task #436 (11): prices hidden until payments open (task #553: SHOW_PRI
 });
 
 describe("task #436 (12): the hero fills the first screen again", () => {
-  it("the hero takes the fill class from 761px (tablets too), not on phones", () => {
-    for (const [w, on] of [[1440, true], [1100, true], [1024, true], [761, true], [760, false], [390, false]] as [number, boolean][]) {
+  it("the hero has the fill class at every width; its own sheet fills the screen from 761px only (task #926)", () => {
+    for (const [w, on] of [[1440, true], [1100, true], [1024, true], [761, true], [760, true], [390, true]] as [number, boolean][]) {
       const { container, stop } = landing(w);
       expect(container.querySelector(".hh-top")!.classList.contains("lp-fill"), String(w)).toBe(on);
       stop(); cleanup();

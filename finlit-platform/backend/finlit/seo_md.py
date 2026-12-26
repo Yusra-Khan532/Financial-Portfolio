@@ -181,7 +181,7 @@ def _table(rows: List[List[str]]) -> str:
 def to_markdown(body: str, site: str, page_url: str) -> str:
     """The Markdown copy of a crawler body: its own part, then one line naming the page it copies."""
     parser = _Markdown(site)
-    parser.feed(own_part(body))
+    parser.feed(re.sub(r'<nav aria-label="Breadcrumb">.*?</nav>', "", own_part(body), count=1))      # task #921: a copy opens with the page's title
     parser.close()
     return parser.markdown() + f"\n---\n\nSource: [{html.unescape(page_url)}]({page_url}), FinLit Ventures. Information only, not investment advice.\n"
 

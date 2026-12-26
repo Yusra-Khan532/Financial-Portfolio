@@ -4,9 +4,11 @@ Run it after any redesign, new logo, page move or new page type, and once a mont
 
     .venv/bin/python scripts/seo_audit.py                       # the live site, report to stdout (Markdown)
     .venv/bin/python scripts/seo_audit.py --json out.json       # the raw findings too
-    .venv/bin/python scripts/seo_audit.py --base http://localhost:8000 --sample 3
+    .venv/bin/python scripts/seo_audit.py --base http://localhost:8000 --sample 3 --at-once 4 --pause 0     # a local server: fast
 
-Read-only and polite: GET/HEAD only, at most 4 requests at a time, a few hundred requests in all. It checks:
+Read-only and polite: GET only, one request at a time with a pause of 2 s after each. Most of the time goes into the links (1,458 on 23 Dec 2026), so
+a run takes about 70 minutes (68 that evening, the live site at 0.4 to 1.0 s an answer nearly all the time).
+On 23 Dec 2026 four at once slowed the live site to 6.6 s an answer within 49 seconds (workspace task #720): not on the live site. It checks:
 - the site files (robots.txt, sitemap.xml, llms.txt, favicon.ico, security.txt, the web manifest and its icons) and the hosts (www, http, app.);
 - for every page type (home, company, fund, glossary, tools, sectors, learn, news, legal...): the status, title, description, canonical, robots,
   H1, the crawler text (<main data-seo>), JSON-LD types and logos, the share image and the tab icons, the same HTML for Googlebot and GPTBot,
@@ -14,7 +16,12 @@ Read-only and polite: GET/HEAD only, at most 4 requests at a time, a few hundred
 - every logo and share image named in the HTML: does it load, and is it the current logo pack (task #553) or the 28 Nov artwork;
 - a sample of sitemap addresses per type and every internal link found: anything that does not answer 200 (a moved or removed page);
 - 40 random company pages: how many carry the facts block (stage S3);
-- made-up addresses under each kind of page: each must answer 404, not 200.
+- made-up addresses under each kind of page: each must answer 404, not 200;
+- six pages opened in Chrome, one after another, as Google does: the title and description after the page has drawn itself must still be the ones the
+  server sent (until #2647, 25 Dec 2026, the site's own code replaced both on every public page, and Google showed the slogan as our title). A page that
+  does not load or draw is "not checked", never passed. This part alone, in about a minute, for example after a deploy:
+
+    .venv/bin/python scripts/seo_audit.py --drawn-only
 """
 from __future__ import annotations
 
@@ -22,9 +29,12 @@ import argparse
 import asyncio
 import html
 import json
+import os
 import random
 import re
+import shutil
 import sys
+import tempfile
 from collections import Counter, defaultdict
 from datetime import date
 from html.parser import HTMLParser
@@ -50,6 +60,13 @@ PAGES = ["/", "/about", "/contact", "/plans", "/stocks/TCS", "/stocks/RELIANCE",
          "/sectors/rotation", "/sectors/finance", "/sectors/information-technology", "/etfs/NIFTYBEES", "/etfs/GOLDBEES", "/superinvestors/rekha-jhunjhunwala",
          "/superinvestors/radhakishan-damani", "/prism/TCS", "/timeline/TCS", "/discover/themes", "/learn/fno-academy", "/learn/fno-academy/delta",
          "/learn/fno-academy/payoff-diagram", "/ipo/1913", "/world/gauges", "/mcp", "/faq"]   # task #662: real investors (rakesh-jhunjhunwala is in no filing), an IPO, a lesson
+# Opened in a browser too, one after another: the server's title and description against those the page shows once it has drawn itself.
+DRAWN = ["/", "/stocks/TCS", "/funds/120586", "/about", "/glossary", "/learn"]
+CHROMES = ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser")   # GitHub's ubuntu runner has the first one installed
+# How Google's renderer names itself. "Googlebot" also keeps these visits out of the site's visitor figures (backend/finlit/visits.py BOT).
+CHROME_UA = "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Googlebot/2.1; +http://www.google.com/bot.html) Chrome/140.0.0.0 Safari/537.36"
+CHROME_S = 90
+BROKEN_H1 = ("This page did not finish loading", "Something went wrong on this page")   # frontend/src/components/ErrorBoundary.tsx
 ADVICE = re.compile(r"\b(multibagger|top pick|undervalued|overvalued|target price|fair value|strong buy|must buy)\b", re.I)      # never allowed
 VERBS = re.compile(r"\b(buy|sell|hold|accumulate|reduce your|avoid)\b", re.I)    # allowed only when they describe, never as advice: a person reads each one
 # Advice words are fine inside the disclaimer and a few fixed phrases; the scan removes those first.
@@ -86,7 +103,7 @@ class Page(HTMLParser):
     def handle_starttag(self, tag: str, attrs: List[Tuple[str, Optional[str]]]) -> None:
         a = {k: (v or "") for k, v in attrs}
         if tag == "title":
-            self._in["title"] = True
+            self._in["title"] = not self.title   # the page's own is the first; a drawn page's charts have titles too
         elif tag == "meta":
             key = a.get("name") or a.get("property")
             if key:
@@ -161,12 +178,52 @@ def logos_in(items: List[Dict[str, Any]]) -> List[str]:
     return found
 
 
+def one_line(s: str) -> str:
+    return re.sub(r"\s+", " ", s).strip()
+
+
+async def chrome_dom(url: str) -> str:
+    """The page's HTML after Chrome has loaded it and run its code. Raises RuntimeError with the reason when there is none."""
+    exe = os.environ.get("CHROME") or next((x for x in map(shutil.which, CHROMES) if x), None)
+    if not exe:
+        raise RuntimeError("no Chrome on this machine")
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:   # a first visit each time
+        args = ["--headless", "--disable-gpu", "--no-first-run", f"--user-data-dir={profile}", f"--user-agent={CHROME_UA}", "--virtual-time-budget=15000", "--dump-dom", url]
+        if hasattr(os, "geteuid") and os.geteuid() == 0:
+            args.insert(0, "--no-sandbox")   # Chrome does not start as root otherwise
+        p = await asyncio.create_subprocess_exec(exe, *args, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL)
+        try:
+            out, _ = await asyncio.wait_for(p.communicate(), CHROME_S)
+        except asyncio.TimeoutError:
+            raise RuntimeError(f"not loaded within {CHROME_S} s") from None
+        finally:
+            if p.returncode is None:
+                p.kill()
+                await p.wait()
+    if p.returncode != 0 or not out:
+        raise RuntimeError(f"Chrome ended with code {p.returncode}")
+    return out.decode("utf-8", "replace")
+
+
+def undrawn(dom: str, g: Page) -> str:
+    """Why this HTML is not a page the site has drawn ("" when it is): then its title is still the server's only because nothing ran."""
+    if 'id="root"' not in dom:
+        return "the page did not load"
+    if g.seo_text:
+        return "the page did not draw itself: it still shows the server's text"
+    heads = [one_line(h) for h in g.h1 if one_line(h)]
+    if not heads:
+        return "the page did not finish drawing: no heading"
+    return next((f'the page shows "{h}"' for h in heads if h in BROKEN_H1), "")
+
+
 class Audit:
-    def __init__(self, base: str, sample: int, seed: int) -> None:
+    def __init__(self, base: str, sample: int, seed: int, at_once: int = 1, pause: float = 2.0) -> None:
         self.base = base.rstrip("/")
         self.sample = sample
         self.rnd = random.Random(seed)
-        self.sem = asyncio.Semaphore(4)
+        self.sem = asyncio.Semaphore(at_once)
+        self.pause = pause
         self.status_cache: Dict[str, Tuple[int, str]] = {}
         self.findings: Dict[str, Any] = {"base": self.base, "date": date.today().isoformat()}
         self.problems: List[Tuple[str, str, str]] = []   # (severity, area, text)
@@ -178,7 +235,9 @@ class Audit:
         async with self.sem:
             for attempt in range(3):
                 try:
-                    return await c.get(url, headers={"User-Agent": UA.get(ua, ua)}, follow_redirects=follow, timeout=30)
+                    r = await c.get(url, headers={"User-Agent": UA.get(ua, ua)}, follow_redirects=follow, timeout=30)
+                    await asyncio.sleep(self.pause)   # inside the turn: the next request waits for it too
+                    return r
                 except httpx.HTTPError:
                     if attempt == 2:
                         raise
@@ -335,6 +394,47 @@ class Audit:
         if not p["og_image"] and not noindex:
             self.flag("medium", "pages", f"{path}: no og:image (share previews show no picture)")
 
+    async def words(self, c: httpx.AsyncClient, path: str) -> Tuple[str, str]:
+        """The title and description in the server's HTML."""
+        r = await self.get(c, self.base + path)
+        if r.status_code != 200:
+            raise RuntimeError(f"the server answers {r.status_code}")
+        g = Page()
+        g.feed(r.text)
+        return one_line(g.title), one_line(g.meta.get("description", ""))
+
+    async def drawn(self, c: httpx.AsyncClient) -> None:
+        """Google draws a page before it reads the title and description: what the site's own code leaves there against what the server sent."""
+        rows: List[Dict[str, Any]] = []
+        for path in DRAWN:   # one after another
+            row: Dict[str, Any] = {"path": path}
+            rows.append(row)
+            try:
+                sent = await self.words(c, path)
+                async with self.sem:
+                    dom = await chrome_dom(self.base + path)
+                    await asyncio.sleep(self.pause)
+                g = Page()
+                g.feed(dom)
+                if why := undrawn(dom, g):
+                    raise RuntimeError(why)
+                now = (one_line(g.title), one_line(g.meta.get("description", "")))
+                if now != sent:
+                    sent = await self.words(c, path)   # a figure in the text may have moved in between
+            except Exception as e:  # noqa: BLE001 - one page that cannot be read never ends the audit, and never counts as passed
+                row["not_checked"] = str(e) or type(e).__name__
+                self.flag("medium", "drawn", f"{path}: title and description after drawing NOT CHECKED ({row['not_checked']})")
+                continue
+            for sev, what, a, b in (("high", "title", sent[0], now[0]), ("medium", "description", sent[1], now[1])):
+                row[what] = {"server": a, "drawn": b, "same": a == b}
+                if a != b:
+                    self.flag(sev, "drawn", f'{path}: the {what} changes when the page draws itself. Server: "{a}". Drawn: "{b}"')
+        self.findings["drawn"] = rows
+
+    async def run_drawn(self) -> None:
+        async with httpx.AsyncClient(http2=False, headers={"Accept": "text/html,application/xhtml+xml"}) as c:
+            await self.drawn(c)
+
     async def run(self) -> None:
         async with httpx.AsyncClient(http2=False, headers={"Accept": "text/html,application/xhtml+xml"}) as c:
             locs = await self.site_files(c)
@@ -391,6 +491,7 @@ class Audit:
             for img, n in old.items():
                 self.flag("high", "brand", f"{img} is the 28 Nov logo artwork (not the 6 Dec logo pack), used on {n} of {len(ok)} pages audited")
             self.findings["pages"] = pages
+            await self.drawn(c)
             # Company pages with the facts block (stage S3): a random sample of 40 from the sitemap.
             stocks = self.rnd.sample(by_type.get("stocks", []), min(40, len(by_type.get("stocks", []))))
             got = await asyncio.gather(*(self.get(c, self.base + p) for p in stocks))
@@ -429,6 +530,20 @@ class Audit:
                 else:
                     self.flag("high", "moved", f"{l} ({where}) answers {st}")
 
+    def problem_lines(self) -> List[str]:
+        order = {"high": 0, "medium": 1, "low": 2}
+        return [f"- **{sev}** · {area} · {text}" for sev, area, text in dict.fromkeys(sorted(self.problems, key=lambda x: (order[x[0]], x[1], x[2])))]
+
+    def drawn_lines(self) -> List[str]:
+        out = ["## Title and description after the page has drawn itself", ""]
+        for r in self.findings.get("drawn", []):
+            says = f"**not checked** ({r['not_checked']})" if "not_checked" in r else "; ".join(f"{w} {'same' if r[w]['same'] else '**differs**'}" for w in ("title", "description"))
+            out.append(f"- {r['path']}: {says}")
+        return out
+
+    def report_drawn(self) -> str:
+        return "\n".join([f"# Titles after drawing: {self.base} ({self.findings['date']})", "", *self.drawn_lines(), "", "## Problems found", "", *(self.problem_lines() or ["None."])]) + "\n"
+
     def report(self) -> str:
         f = self.findings
         files = f["files"]
@@ -442,12 +557,8 @@ class Audit:
                  f"- company pages with the facts block: {f.get('company_facts', {}).get('with_facts')} of {f.get('company_facts', {}).get('sampled')} sampled",
                  *(f"  - {p.rsplit('/', 1)[-1]}: {w}" for p, w in f.get("company_facts", {}).get("why", {}).items()), "",
                  "## Problems found (most serious first)", ""]
-        order = {"high": 0, "medium": 1, "low": 2}
-        seen = set()
-        for sev, area, text in sorted(self.problems, key=lambda x: (order[x[0]], x[1], x[2])):
-            if (sev, area, text) not in seen:
-                seen.add((sev, area, text))
-                lines.append(f"- **{sev}** · {area} · {text}")
+        lines += self.problem_lines()
+        lines += ["", *self.drawn_lines()]
         lines += ["", "## Pages", "", "| page | status | title chars | desc chars | H1 | words (own) | JSON-LD | share image |", "|---|---|---|---|---|---|---|---|"]
         for p in f["pages"]:
             if p["status"] != 200:
@@ -466,10 +577,15 @@ def main() -> int:
     ap.add_argument("--sample", type=int, default=2, help="sitemap addresses audited per page type (and 3x that checked for status)")
     ap.add_argument("--seed", type=int, default=12)
     ap.add_argument("--json", type=Path)
+    ap.add_argument("--at-once", type=int, default=1, help="requests at a time (default 1; 4 only for a local server)")
+    ap.add_argument("--pause", type=float, default=2.0, help="seconds to wait after each request (default 2)")
+    ap.add_argument("--drawn-only", action="store_true", help="only the six pages opened in Chrome (about a minute)")
     a = ap.parse_args()
-    audit = Audit(a.base, a.sample, a.seed)
-    asyncio.run(audit.run())
-    sys.stdout.write(audit.report())
+    if a.at_once < 1 or a.pause < 0:
+        ap.error("--at-once must be 1 or more, --pause 0 or more")
+    audit = Audit(a.base, a.sample, a.seed, a.at_once, a.pause)
+    asyncio.run(audit.run_drawn() if a.drawn_only else audit.run())
+    sys.stdout.write(audit.report_drawn() if a.drawn_only else audit.report())
     if a.json:
         a.json.write_text(json.dumps({"findings": audit.findings, "problems": audit.problems}, indent=1, default=str))
     return 1 if any(s == "high" for s, _, _ in audit.problems) else 0

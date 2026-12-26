@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -17,6 +17,8 @@
 <!-- tab icons (each address carries ?v=900 so browsers drop the favicons they cached before task #900 and fetch the new mark): the FinLit mark of the team's logo PNGs of 21 Dec 2026 (task #900; before it the 6 Dec 2026 pack of task #553): the SVG tab icon served as favicon-theme.svg, the pack's 32 px, 180 px and 512 px icons drawn again with the new mark in the same place, the other sizes drawn from the SVG; scripts/make-favicons.py -->
 <link rel="icon" href="%BASE_URL%favicon.ico?v=900" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="96x96" href="%BASE_URL%favicon-96.png?v=900"><link rel="icon" type="image/png" sizes="48x48" href="%BASE_URL%favicon-48.png?v=900"><link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%favicon-32.png?v=900"><link rel="icon" type="image/png" sizes="16x16" href="%BASE_URL%favicon-16.png?v=900"><link rel="icon" type="image/svg+xml" sizes="any" href="%BASE_URL%favicon-theme.svg?v=900">
 <link rel="stylesheet" href="/src/styles/logo-loader.css">
+<!-- Without scripts nothing takes the opening logo (#ll-boot, below) away, and it covered the page's text for ever: some crawlers, link readers and visitors open pages that way. With scripts this is never read. The theme on <html> is for the same readers: without one the text was black on black; theme-init.js sets the real one before the first paint. -->
+<noscript><style>#ll-boot { display: none; }</style></noscript>
 <!-- Sets theme and plan before first paint (external file so the CSP needs no inline scripts). -->
 <script src="%BASE_URL%theme-init.js"></script>
 </head>
