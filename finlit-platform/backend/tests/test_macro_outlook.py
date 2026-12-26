@@ -469,6 +469,8 @@ async def test_ac01_ac06_ac08_ac09_company_page_endpoint(seeded, monkeypatch):
         raise AssertionError("the company page must not call an external source")
     monkeypatch.setattr(httpx.AsyncClient, "send", no_http)
     async with new_client(seeded) as c:
+        # task #932: the hourly read of old symbols runs beside a request and may open one more database connection; here it has been done already
+        c._transport.app.state.renames = (time.monotonic() + 3600, {})
         monkeypatch.setattr(httpx.AsyncClient, "send", real)                          # the test client itself is httpx: allow it, then block real sockets only
         r = await c.get("/api/stocks/ZZBANK/macro-outlook")
         assert r.status_code == 200, r.text

@@ -213,10 +213,10 @@ async def test_the_screener_list_is_built_off_the_loop_once_for_concurrent_visit
 async def test_the_search_list_is_built_off_the_loop_once(app, anon, monkeypatch):  # noqa: F811
     real, calls = store_mod._search_body, []
 
-    def slow(rows):
+    def slow(rows, was=None):
         calls.append(threading.current_thread() is threading.main_thread())
         busy(0.5)
-        return real(rows)
+        return real(rows, was)
 
     monkeypatch.setattr(store_mod, "_search_body", slow)
     await app.state.store.redis.delete(store_mod.SEARCH_KEY)
