@@ -5,14 +5,14 @@ Engine: `backend/finlit_technicals/stress.py` (v2.1.1, vendored; the 2.1.1 patch
 | Route | Plan | |
 | --- | --- | --- |
 | `GET /api/stress/{SYM}/page` | Silver, Gold | the page payload. Silver gets Today, Crude eases, 2022 and 2020 only, plus the names of the locked ones (`locked_scenarios`) |
-| `POST /api/stress/{SYM}/run` | Gold | one scenario on the server (preset and/or sliders, clipped to the spec ranges; `settings` = the six "your value" boxes) |
+| `POST /api/stress/{SYM}/run` | Gold | one scenario on the server (preset and/or sliders, clipped to the spec ranges; `settings` = the seven "your value" boxes) |
 | `POST /api/stress/compare` | Gold | two companies, one shock |
 | `GET /api/stress/{SYM}/peer` | Gold | `default_peer()`: the first covered peer with results to the same quarter |
 
 * **Covered:** large and mid caps (market cap 10,000 Cr or more) that are not banks, NBFCs, insurers or other financial companies (the screener table and NSE's sector decide, `service.coverage_reason`), with three years of results. Others get a 404 `not_covered` whose message the page shows as it is. Rebuild `launch-universe-*.csv` on launch day.
 * **Inputs** are what the site already holds: the stored report sections (summary, financials, peers), the premium statements kept in Redis, the macro table (CPI, WPI, GDP, repo, USD/INR, Brent) and `price_history_long` weekly closes. Nothing new is called except one macro step: `eia_steo` (nightly, needs `EIA_API_KEY`) stores the EIA outlook for the next four quarters; without it the "Crude eases" scenario is not offered.
 * **The value move** is a percentage and never a price. `STRESS_SHOW_VALUE=0` removes it from every answer (`flags.showValue` tells the page).
-* **Latest-quarter check and inventory days** (task 79): `page.latest_quarter_check()` replays the latest reported quarter against the same quarter a year earlier (crude, rupee and inflation averaged over each quarter, volume from revenue less WPI) with the company's own settings, and sets the margin it gives beside the margin reported (Asian Paints: 17.6% before, 13.9% model, 15.6% reported). Inventory days come from the stored ratios. Either one is a blank on the page when its data is missing. The company logos come from the site's shared logo list.
+* **Latest-quarter check and inventory days** (task 79): `page.latest_quarter_check()` replays the latest reported quarter against the same quarter a year earlier (crude, rupee and inflation averaged over each quarter, volume implied by the revenue reported) with the company's own settings, and sets the margin it gives beside the margin reported (Asian Paints: 17.6% before, 15.3% model, 15.6% reported). Inventory days come from the stored ratios. Either one is a blank on the page when its data is missing. The company logos come from the site's shared logo list.
 * **Still to do before launch** (content, not code; START-HERE): fill the exposure table (50 company rows, the 84 industries without a row, from annual reports), run the back-test gate on those 50, set `EIA_API_KEY` on the server so "Crude eases" is offered, the FinEdge answer, the adviser's view on the value move.
 
 ## Fixes after the live check of 12 Nov 2026 (task 79, SL-1 to SL-8)
@@ -65,3 +65,31 @@ What still stopped pages after PR 361 and 362, and what changed:
 - **Real shocks (SL-10).** The company's closes are the long weekly history, the chart's price-MAX section (read through the store) and the daily closes, put together from 1 Jan 2018 to the latest close; when the site holds nothing before 2022 they are fetched once from the provider and kept in `price_history_long`. The Nifty 50's older years are fetched a year at a time and kept (`stress:nifty:past`); the recent years come from the site's own index history.
 - **Small fixes (SL-12).** The i button is never upper-cased by its label; text boxes are 16 px on phones; on a phone "Share feedback" (site-wide) is a small round icon that steps aside while the page scrolls down; Compare two says "about the same" only under half a point of EPS, otherwise names the company that takes the bigger hit.
 - **The team's check (`stress_check.py`).** Its default close is the screener's `as_of`, which is a calendar date (it read 14 Nov, a Saturday, on 14 Nov). Run it with `--close <latest trading day>` (for example `--close 2026-11-13` over a weekend).
+
+## Profit model 1.1 (26 Dec 2026)
+
+`MODEL_VERSION` is `stress-1.1`. Checked on 222 companies and 1,576 company-years (FY19 to FY26): each year replayed from the figures reported the year before, with the settings its **earlier** years gave, against the EBITDA margin reported.
+
+| | 1.0 | 1.1 | "no change" |
+| --- | --- | --- | --- |
+| Average gap, margin points | 5.0 | 3.8 | 4.1 |
+| Average gap in years with a cost shock | 6.0 | 4.8 | |
+| Direction right, all years | 60% | 61 to 62% | |
+| Direction right, cost-shock years the margin moved 1 point or more | 59% | 68% | |
+| Direction right, oil and gas companies | 43% | 65 to 68% | |
+| Margin really moved, for each point the model said | 0.28 | 0.69 | |
+
+What was wrong, and the rule now:
+
+- **Pay was fixed.** Every fall in volume landed on profit in full. Pay and other expenses now move with volume by 80% (`var_emp`, `var_opex`).
+- **General inflation was treated like a crude shock.** Companies recover nearly all of it: `infl_pass` 95%, beside `pass_through` 85% for materials, fuel and imports.
+- **A refiner gained from dear crude.** Revenue and materials moved by the same percentage, so the rupee gap between them grew. A company with both `crude_rm` and `crude_rev` (`Exposure.spread`) now passes its crude-linked material cost into prices rupee for rupee. A producer (`crude_rev` alone) still gains.
+- **Exporters kept the whole rupee gain.** Past margins show about half (`EXPORT_KEEP`).
+- **The lockdown quarter was held for a year.** The 2020 scenario is now April 2020 to March 2021 on average. Airlines, hotels, cinemas, travel services and airports carry a `travel` share: the volume they lost that year, used in place of the economy's fall. A reader's own demand number replaces it.
+- **Company settings** come from the company's own past margins, pulled to the general values unless its years clearly say otherwise (`own_settings`). The back-test no longer counts a price rise as volume as well (`implied_margin`), and FY20 is shown but not counted where the lease rule (Ind AS 116) moved rent out of operating costs (`basis_change`).
+
+What it still cannot do: most big moves in a margin have causes outside these shocks (competition, one-off orders, product mix). In the years a margin fell by more than 5 points (middle value 7.8), the model put the fall at 1.3 (middle value). About 40 companies fit slightly worse than before (Asian Paints: average gap 2.2 points, was 1.8). It is a stress test, not a forecast.
+
+The `travel` shares are set from the revenue these industries reported for FY21, so the lockdown scenario is fitted to that year for them, not tested on it.
+
+Stored pages carry the model version, so every page is built again: on the next visit from the stored statements, or by the nightly `stress` job.
