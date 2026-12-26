@@ -504,6 +504,7 @@ SUBJECTS: Tuple[Tuple[str, re.Pattern], ...] = tuple((label, re.compile(p, re.I)
     ("expected credit loss stages", r"\bstage [123]\b|\becl\b|\bexpected credit loss\w*"),
     ("EPS growth", r"\beps\b|\bearnings per share\b"),
     ("net interest margin", r"\bnims?\b|\bnet interest margins?\b"),
+    ("face value", r"\bface[- ]values?\b"),     # OWN-AI (B7's set 4, Q10): not on the company card; where it is printed is said (WHERE_PRINTED)
     ("CASA ratio", r"\bcasa\b"),
     ("market share", r"\bmarket shares?\b"),
     ("value of new business margin", r"\bvnb\b|\bvalue of new business\b"),
@@ -570,13 +571,58 @@ def faq_answers(question: str, lines: Sequence[str]) -> bool:
     return False
 
 
+# OWN-AI (B7's set 4, Q10, 26 Dec 2026): a measure FinLit does not hold whose home is known is said with where a member finds it
+WHERE_PRINTED: Dict[str, str] = {
+    "face value": "it is printed in the company's annual report and on the stock exchange's company page",
+}
+UNHELD_MEANING = "{term}, as FinLit's Glossary defines it: {meaning} [FinLit Glossary: {term}]"
+_TERM_LEAD = re.compile(r"(?:what(?:'s|\s+is|\s+are)|explain|define)(?:\s+(?:an?|the))?(?:\s+(?:term|meaning\s+of|concept\s+of))?", re.I)
+_TERM_MEAN = re.compile(r"what\s+(?:does|do)(?:\s+(?:an?|the))?", re.I)
+
+
+def asks_meaning(question: str, label: str) -> bool:
+    """The question asks what the measure itself means: it follows "what is (a)", "explain" or "define" directly, or "what does <it> mean"
+    ("What is a net interest margin, X's report keeps using it?"), never a company's figure ("What is HDFC Bank's net interest margin?",
+    "What is the face value of TCS?").
+    Pure: tested."""
+    rx = dict(SUBJECTS).get(label)
+    q = question or ""
+    m = rx.search(q) if rx else None
+    if not m:
+        return False
+    before, after = q[:m.start()], q[m.end():]
+    if re.match(r"\s*(?:ratio\s+)?(?:of|for|at|in)\s+\S", after, re.I):        # "the face value of TCS": one company's figure
+        return False
+    before = before.strip()         # stripped here, never matched by \s* then \s+ (the regex-time check: quadratic on a run of spaces)
+    return bool(_TERM_LEAD.fullmatch(before) or (_TERM_MEAN.fullmatch(before) and re.match(r"\s*(?:ratio\s+)?mean\b", after, re.I)))
+
+
+def _glossary_of(label: str) -> Optional[Dict[str, Any]]:
+    try:
+        from .cards import term_of
+        t = term_of(label)
+    except Exception:  # noqa: BLE001  (the Glossary not read: the plain gap line, as before)
+        return None
+    return t if t and str(t.get("meaning") or "").strip() else None
+
+
 def unheld(question: str, lines: Sequence[str]) -> Optional[str]:
     """The line said first when the question names a measure (SUBJECTS) that no line shown carries; None when every measure named is there.
-    Pure: tested."""
+    OWN-AI (B7's set 4, 26 Dec 2026): a question about what one measure means ("What is a net interest margin, X's report keeps using it")
+    asks no figure, so it is never told FinLit "holds nothing on" it when the Glossary explains the term: the Glossary's meaning leads instead
+    (Q9). A measure with a known home (WHERE_PRINTED: face value) says where it is printed, and its Glossary meaning follows (Q10).
+    Pure over the Glossary file: tested."""
     body = "\n".join(lines)
     missing = [label for label, rx in SUBJECTS if rx.search(question or "") and not rx.search(body)]
     if not missing:
         return None
+    if len(missing) == 1:
+        t = _glossary_of(missing[0])
+        if t and asks_meaning(question, missing[0]):
+            return UNHELD_MEANING.format(term=t["term"], meaning=str(t["meaning"]).strip()) + " The nearest facts FinLit has follow."
+        if missing[0] in WHERE_PRINTED:
+            line = f"FinLit's data read for this holds nothing on {missing[0]} ({WHERE_PRINTED[missing[0]]}); the nearest facts it has follow."
+            return line + (" " + UNHELD_MEANING.format(term=t["term"], meaning=str(t["meaning"]).strip()) if t else "")
     what = missing[0] if len(missing) == 1 else ", ".join(missing[:-1]) + " or " + missing[-1]
     return UNHELD.format(what=what)
 
