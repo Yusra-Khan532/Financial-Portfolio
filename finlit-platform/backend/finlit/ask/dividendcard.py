@@ -33,6 +33,8 @@ OWN = ("dividend", "profit", "price")      # the card's own measures: dividends 
 # "Is ITC a good dividend stock to buy?" (the coordinator, 26 Dec 2026): a buy, best or worth ask is advice. "Achha / good dividend stock?" alone
 # keeps the card with its no-judgement line: the owner's own Q11 asks exactly that, and the record is what FinLit can describe.
 BUY = re.compile(r"\b(?:buy|buying|purchase|sell|to hold|best|top|worth|should i|invest in)\b", re.I)
+# The payout ratio alone (the coordinator, 26 Dec 2026) is the ratio answer's: the record must be asked in another word as well
+PAYOUT_RATIO = re.compile(r"\b(?:dividend )?payout (?:ratios?|percentage|percent|%)", re.I)
 VIEW = re.compile(r"\b(?:good|achha|accha|acha|safe|reliable|great|worth)\b", re.I)
 # Banks, NBFCs and insurers (NSE's industries): their operating cash flow moves with lending and deposits, so it does not show whether a dividend
 # is covered; the card leaves that column and the cash cover out for them, with one line saying why (the coordinator, 26 Dec 2026).
@@ -45,7 +47,9 @@ def asks_dividends(question: str) -> bool:
     q = question or ""
     if F.fund(q) or F.abroad(q) or OWN_MONEY.search(q) or BUY.search(q):
         return False                         # also a buy, best or worth ask: the no-advice reply answers it (advice.advice_intent)                         # a fund, another country, or the member's own dividends received (the shared reader, ask/phrase.py)
-    return len(q) <= 200 and bool(DIVIDEND.search(q)) and bool(RECORD.search(q)) and not NOT_THIS.search(q)
+    if F.how_calculated(q):
+        return False                         # "how is it calculated / worked out": the Glossary's or the ratio answer's, not the record
+    return len(q) <= 200 and bool(DIVIDEND.search(q)) and bool(RECORD.search(PAYOUT_RATIO.sub(" ", q))) and not NOT_THIS.search(q)
 
 
 def _cr(v: float) -> str:
