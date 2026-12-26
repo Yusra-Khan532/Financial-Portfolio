@@ -141,11 +141,14 @@ reservation is held until `record()` has written the answer's cost. The worst ov
 over 3 characters a token), so a few cents at most on the $2 cap, never the number of answers running. Near the cap a running answer can be
 refused at a later request: its finished requests are added to the spend and the member gets the answer card or FinLit's own answer.
 An answer cut off (the member presses Stop, a time-out, any error once a request went out) is counted too: its finished requests and the
-request in flight (its estimated input, and the text it streamed, or its whole output room when none came), written in a task of its own and
-then given back. A provider error counts what is known: an error in the first request adds nothing, so an outage cannot stop answers.
+request in flight (its estimated input; the text it streamed, counted by script, or its whole output room when none came or it was sent with
+thinking on; each web search whose start appeared; never above its reservation), written in a task of its own and then given back. A provider error counts what is known: an error in the first request adds nothing, so an outage cannot stop answers.
 `record()` writes the ask_cost_log row before the Redis counter. The estimate counts three ASCII characters a token and every other character
 (Hindi in Devanagari, the rupee sign) as a token. A model not in the price table never answers ("no_price"); the prices in `ask/engine.py`
-were checked on each provider's own current price page on 26 Dec 2026 (all matched). Tests: `backend/tests/test_writer_cap.py`.
+were checked on each provider's own current price page on 26 Dec 2026 (all matched). A request whose whole input (cached prefix included)
+passes a model's long-prompt threshold (Haiku 5.5: 100,000 tokens; the ChatGPT models: 272,000) is estimated and costed at the long-prompt
+rate (`LONG_PROMPT`); a rate the provider states only until a date carries it (`PRICE_UNTIL`: gemini-3.8-flash, 31 Dec 2026) and gives
+"no_price" after it until the table is checked again. Tests: `backend/tests/test_writer_cap.py`.
 The day's spend survives Redis (the coordinator's holes, 26 Dec 2026): on the server Redis keeps nothing on disk and can be restarted by a
 deploy, so every check needs each engine's counter marked as restored from `ask_cost_log` (the durable record, which now also holds a row of
 kind `extra` for every attempt no answer row records); a missing mark restores it once, atomically, to the larger of the two (`engine.seed`),

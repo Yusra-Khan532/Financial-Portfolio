@@ -14,11 +14,12 @@ from typing import Any, Dict, List, Optional
 METER: contextvars.ContextVar[Optional[Any]] = contextvars.ContextVar("finlit_ask_meter", default=None)
 
 
-async def before(messages: Any, max_tokens: int, extra: Any = None) -> None:
-    """Ahead of one request: raises engine.Capped when the cap does not allow it (the request is then not sent)."""
+async def before(messages: Any, max_tokens: int, extra: Any = None, thinking: bool = False) -> None:
+    """Ahead of one request: raises engine.Capped when the cap does not allow it (the request is then not sent). `thinking`: the request is
+    sent with thinking or reasoning on (its thinking is not seen in the stream)."""
     m = METER.get()
     if m is not None:
-        await m.before(messages, max_tokens, extra)
+        await m.before(messages, max_tokens, extra, thinking)
 
 
 def spent(usage: Dict[str, Any]) -> None:
@@ -26,6 +27,23 @@ def spent(usage: Dict[str, Any]) -> None:
     m = METER.get()
     if m is not None:
         m.spent_by(usage)
+
+
+def searched() -> None:
+    """A web search has started in the request in flight (its start event in the stream): counted if the request is cut off."""
+    m = METER.get()
+    if m is not None:
+        m.searches += 1
+
+
+def long_round(usage: Dict[str, Any], model: str, input: int, output: int, cache_read: int = 0, cache_write: int = 0) -> None:
+    """After one request: when its whole input (cached prefix included) passes the model's long-prompt threshold, its tokens are also added
+    under long_* keys, so ask/engine.cost prices them at the long-prompt rate (the totals keep counting them as before)."""
+    from .engine import LONG_PROMPT
+    lp = LONG_PROMPT.get(model)
+    if lp and int(input) + int(cache_read) + int(cache_write) > lp[0]:
+        for k, v in (("input", input), ("output", output), ("cache_read", cache_read), ("cache_write", cache_write)):
+            usage[f"long_{k}"] = int(usage.get(f"long_{k}", 0)) + int(v or 0)
 
 
 def tokens(*parts: Any) -> int:
@@ -53,4 +71,4 @@ def chars(*parts: Any) -> int:
     return n
 
 
-__all__: List[str] = ["METER", "before", "spent", "chars", "tokens"]
+__all__: List[str] = ["METER", "before", "spent", "searched", "long_round", "chars", "tokens"]

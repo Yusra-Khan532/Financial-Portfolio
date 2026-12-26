@@ -136,6 +136,7 @@ async def _stream_round(client: openai.AsyncOpenAI, params: Dict[str, Any], sink
                 sink.append(ev.delta)
                 await emit("text", {"text": ev.delta})
             elif kind == "response.web_search_call.in_progress":
+                meter.searched()
                 await emit("status", {"text": "Searching the web"})
         return await stream.get_final_response()
 
@@ -151,6 +152,8 @@ async def _raw_round(client: openai.AsyncOpenAI, params: Dict[str, Any], sink: L
             sink.append(ev.delta)
             await emit("text", {"text": ev.delta})
         elif kind in ("response.web_search_call.in_progress", "response.search_results.in_progress") or kind.startswith("response.web_search"):
+            if kind in ("response.web_search_call.in_progress", "response.search_results.in_progress"):
+                meter.searched()                  # once per search: its start event
             await emit("status", {"text": "Searching the web"})
         elif kind in ("response.completed", "response.incomplete"):
             final = getattr(ev, "response", None)
@@ -219,7 +222,7 @@ async def answer(client: openai.AsyncOpenAI, model: str, gw, messages: List[Dict
             params["tool_choice"] = "none"          # out of rounds, time or room: write the answer from what has been read
         for k in dropped:
             params.pop(k, None)
-        await meter.before(params.get("input"), max_tokens, params.get("instructions"))   # the daily cap, request by request (ask/meter.py)
+        await meter.before(params.get("input"), max_tokens, params.get("instructions"), thinking=bool(params.get("reasoning")))   # the daily cap, request by request (ask/meter.py)
         resp = None
         timed_out = False
         for attempt in range(4 + len(flavour.optional)):
@@ -281,6 +284,7 @@ async def answer(client: openai.AsyncOpenAI, model: str, gw, messages: List[Dict
         usage["cost_micro"] += _cost_micro(u)
         output = list(getattr(resp, "output", None) or [])
         usage["web_searches"] += sum(1 for i in output if getattr(i, "type", "") in ("web_search_call", "search_results"))
+        meter.long_round(usage, model, max(0, (getattr(u, "input_tokens", 0) or 0) - cached), getattr(u, "output_tokens", 0) or 0, cached)
         meter.spent(usage)
         calls = [i for i in output if getattr(i, "type", "") == "function_call"]
         incomplete = getattr(getattr(resp, "incomplete_details", None), "reason", None) if getattr(resp, "status", "") == "incomplete" else None
@@ -340,7 +344,7 @@ async def answer(client: openai.AsyncOpenAI, model: str, gw, messages: List[Dict
         for k in dropped:
             last.pop(k, None)
         try:
-            await meter.before(last.get("input"), max_tokens, last.get("instructions"))
+            await meter.before(last.get("input"), max_tokens, last.get("instructions"), thinking=True)   # a reasoning model reasons unasked
             resp = await asyncio.wait_for(_stream_round(client, last, current, emit, flavour), timeout=S.WRITE_RESERVE)
             requests += 1
             usage["output"] += getattr(getattr(resp, "usage", None), "output_tokens", 0) or 0

@@ -72,6 +72,17 @@ CLAUDE_MODELS: Dict[str, Tuple[float, float, float]] = {
 }
 # Perplexity's (ask/perplexity_engine.py): estimates only; the cost kept for a Perplexity answer is the one Perplexity reports.
 PERPLEXITY_MODELS: Dict[str, Tuple[float, float, float]] = dict(perplexity_engine.MODELS)
+# Long prompts (each provider's price page, checked 26 Dec 2026): a request whose whole input (cached prefix included) passes the threshold is
+# priced at these rates instead, for all its tokens. Perplexity reports its own cost, so it needs none.
+LONG_PROMPT: Dict[str, Tuple[int, Tuple[float, float, float]]] = {
+    "claude-haiku-5-5": (100_000, (0.50, 0.05, 2.50)),
+    "gpt-6-luna": (272_000, (0.20, 0.02, 0.75)),
+    "gpt-5.6-luna": (272_000, (0.40, 0.04, 1.80)),
+    "gpt-6.1-terra": (272_000, (2.00, 0.10, 7.50)),
+    "gpt-6.2-sol": (272_000, (4.00, 0.20, 15.00)),
+}
+# A rate the provider states only until a date: after it (India time) the model gives "no_price" until the table is checked again.
+PRICE_UNTIL: Dict[str, date] = {"google/gemini-3.8-flash": date(2026, 12, 31)}
 WEB_SEARCH_PRICE = 10.0 / 1000          # $ per search on Claude and ChatGPT
 WEB_PRICES = {"claude": WEB_SEARCH_PRICE, "openai": WEB_SEARCH_PRICE, "perplexity": perplexity_engine.WEB_SEARCH_PRICE}
 ROUTE_TYPES: Tuple[str, ...] = tuple(routing.TYPES)
@@ -405,7 +416,7 @@ _CLOSERS: set = set()           # the settle-and-release tasks of attempts cut o
 
 def request_usd(model: str, input_tokens: int, max_tokens: int) -> float:
     """The worst one request can cost: its input as sent, the cached prefix as if written again, its whole output room, two web searches."""
-    p, _ = prices_of(model)
+    p = long_prices(model, int(input_tokens) + RESERVE_PREFIX)
     return round((int(input_tokens) * p[0] + RESERVE_PREFIX * p[0] * 1.25 + int(max_tokens) * p[2]) / 1e6 + 2 * WEB_PRICES[engine_of_model(model)], 6)
 
 
@@ -419,10 +430,11 @@ class Meter:
         self.held = 0           # millionths of a dollar reserved
         self.cost = 0           # millionths of a dollar spent so far (all its finished requests)
         self.requests = 0
-        self.flight: Optional[Tuple[int, int]] = None   # the request sent and not finished: (its estimated input tokens, its output room)
-        self.streamed = 0       # characters of answer text that request has streamed so far
+        self.flight: Optional[Tuple[int, int, bool]] = None   # the request sent and not finished: (estimated input tokens, output room, thinking)
+        self.streamed: List[str] = []   # the answer text that request has streamed so far
+        self.searches = 0       # web searches started in that request
 
-    async def before(self, messages: Any, max_tokens: int, extra: Any = None) -> None:
+    async def before(self, messages: Any, max_tokens: int, extra: Any = None, thinking: bool = False) -> None:
         from .meter import tokens
         _, known = prices_of(self.model)
         if not known:                                   # the cap is only as right as the price table: no price, no outside answer
@@ -438,21 +450,24 @@ class Meter:
                 raise Capped(why)
             self.keys, self.held = keys_, self.held + need
         self.requests += 1
-        self.flight, self.streamed = (est, int(max_tokens)), 0
+        self.flight, self.streamed, self.searches = (est, int(max_tokens), bool(thinking)), [], 0
 
     def spent_by(self, usage: Dict[str, Any]) -> None:
         self.cost = int(round(cost(self.model, usage) * 1e6))
         self.flight = None
 
     def in_flight(self) -> int:
-        """What the request sent and not finished has cost, in millionths of a dollar: its estimated input (the prefix as if written again)
-        and the answer text it streamed (its whole output room when it streamed none: its thinking is not seen)."""
+        """What the request sent and not finished has cost, in millionths of a dollar: its estimated input (the prefix as if written again),
+        its output (the text it streamed, counted as meter.tokens does; its whole output room when it streamed none or was sent with thinking
+        on, since the thinking is not seen) and each web search whose start has appeared. Never above what is reserved for it."""
         if self.flight is None:
             return 0
-        est, room = self.flight
-        out = self.streamed // TOKEN_CHARS + 1 if self.streamed else room
-        p, _ = prices_of(self.model)
-        return int(round(est * p[0] + RESERVE_PREFIX * p[0] * 1.25 + out * p[2]))
+        from .meter import tokens
+        est, room, thinking = self.flight
+        out = room if thinking or not self.streamed else min(room, tokens("".join(self.streamed)) + 1)
+        p = long_prices(self.model, est + RESERVE_PREFIX)
+        raw = int(round(est * p[0] + RESERVE_PREFIX * p[0] * 1.25 + out * p[2] + self.searches * WEB_PRICES[engine_of_model(self.model)] * 1e6))
+        return min(raw, max(0, self.held - self.cost))
 
     def close_later(self, pool, include_flight: bool = True) -> None:
         """For an attempt cut off (the member pressed Stop, a time-out, any error once a request went out): its finished requests and the one
@@ -637,7 +652,7 @@ async def answer(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[s
             wrote = True
             mm = meter_mod.METER.get()
             if mm is not None:
-                mm.streamed += len(str(data.get("text")))
+                mm.streamed.append(str(data.get("text")))
         elif event == "replace":
             wrote = bool(data.get("text"))
         await emit(event, data)
@@ -742,7 +757,16 @@ async def answer(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[s
 def prices_of(model: str) -> Tuple[Tuple[float, float, float], bool]:
     """(input, cached input, output) $ per million tokens for a model, and whether it was listed (an unknown model: Haiku's prices)."""
     p = OPENAI_MODELS.get(model) or CLAUDE_MODELS.get(model) or PERPLEXITY_MODELS.get(model)
+    until = PRICE_UNTIL.get(model)
+    if p and until is not None and date.fromisoformat(today_ist()) > until:
+        return p, False                                 # the stated rate has run out: unknown until the table is checked again
     return (p, True) if p else (CLAUDE_MODELS["claude-haiku-5-5"], False)
+
+
+def long_prices(model: str, whole_input: int) -> Tuple[float, float, float]:
+    """The model's rates for one request whose whole input (cached prefix included) is `whole_input` tokens."""
+    lp = LONG_PROMPT.get(model)
+    return lp[1] if lp and int(whole_input) > lp[0] else prices_of(model)[0]
 
 
 def engine_of_model(model: str) -> str:
@@ -760,9 +784,16 @@ def cost(model: str, usage: Dict[str, Any]) -> float:
     if exact(usage):
         return round(int(usage["cost_micro"]) / 1e6, 6)
     p, _ = prices_of(model)
-    write = p[0] * 1.25 if model in CLAUDE_MODELS or engine_of_model(model) == "claude" else 0.0
-    return round((int(usage.get("input", 0)) * p[0] + int(usage.get("cache_read", 0)) * p[1] + int(usage.get("cache_write", 0)) * write
-                  + int(usage.get("output", 0)) * p[2]) / 1e6 + int(usage.get("web_searches", 0)) * WEB_PRICES[engine_of_model(model)], 6)
+    claude = model in CLAUDE_MODELS or engine_of_model(model) == "claude"
+    write = p[0] * 1.25 if claude else 0.0
+    usd = (int(usage.get("input", 0)) * p[0] + int(usage.get("cache_read", 0)) * p[1] + int(usage.get("cache_write", 0)) * write
+           + int(usage.get("output", 0)) * p[2])
+    lp = LONG_PROMPT.get(model)
+    if lp:                                              # the requests past the long-prompt threshold (meter.long_round): the difference
+        q = lp[1]
+        usd += (int(usage.get("long_input", 0)) * (q[0] - p[0]) + int(usage.get("long_cache_read", 0)) * (q[1] - p[1])
+                + int(usage.get("long_cache_write", 0)) * ((q[0] * 1.25 if claude else 0.0) - write) + int(usage.get("long_output", 0)) * (q[2] - p[2]))
+    return round(usd / 1e6 + int(usage.get("web_searches", 0)) * WEB_PRICES[engine_of_model(model)], 6)
 
 
 def today_ist() -> str:

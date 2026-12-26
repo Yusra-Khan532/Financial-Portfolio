@@ -617,3 +617,85 @@ async def test_a_model_with_no_price_never_answers():
         await m.before([{"role": "user", "content": "x"}], 6000)
     assert e.value.reason_code == "no_price" and "no_price" in engines.CAP_REASONS and "no_price" in ladder.REASONS
     assert engines.price_known("claude-haiku-5-5") and not engines.price_known("claude-made-up-9")
+
+
+# ------------------------------------------------------------------------------------------- the request in flight: script, thinking, searches
+def _flying(model="claude-haiku-5-5", thinking=False, held_usd=1.0):
+    m = engines.Meter(None, {"budgets": {"claude": 2.0}}, "claude", model)
+    m.flight, m.held, m.cost = (1_000, 6_000, thinking), int(held_usd * 1e6), 0
+    return m
+
+
+def _flight_usd(model, est, out, searches=0):
+    p = engines.long_prices(model, est + engines.RESERVE_PREFIX)
+    return int(round(est * p[0] + engines.RESERVE_PREFIX * p[0] * 1.25 + out * p[2] + searches * engines.WEB_PRICES[engines.engine_of_model(model)] * 1e6))
+
+
+def test_a_stopped_hindi_answer_counts_its_script():
+    from finlit.ask import meter
+    hindi = "मुनाफा पिछले साल से बारह प्रतिशत बढ़ा। " * 20
+    m = _flying()
+    m.streamed = [hindi[:50], hindi[50:]]
+    assert m.in_flight() == _flight_usd(m.model, 1_000, meter.tokens(hindi) + 1)
+    assert meter.tokens(hindi) > 2 * (len(hindi) // engines.TOKEN_CHARS)          # the old count, three characters a token, was under half
+
+
+def test_a_stopped_answer_sent_with_thinking_counts_its_whole_room():
+    m = _flying(thinking=True)
+    m.streamed = ["word " * 60]
+    assert m.in_flight() == _flight_usd(m.model, 1_000, 6_000)
+
+
+def test_a_stopped_answer_counts_its_searches_but_never_above_its_reservation():
+    from finlit.ask import meter
+    m = _flying()
+    m.streamed = ["word " * 60]
+    tok = meter.METER.set(m)
+    try:
+        meter.searched()
+        meter.searched()
+    finally:
+        meter.METER.reset(tok)
+    assert m.searches == 2 and m.in_flight() == _flight_usd(m.model, 1_000, 101, searches=2)
+    m.held = 5_000                                                                  # $0.005 reserved: the count stops there
+    assert m.in_flight() == 5_000
+
+
+# --------------------------------------------------------------------------------------------------------------------------------- long prompts
+@pytest.mark.parametrize("model", ["claude-haiku-5-5", "gpt-6-luna"])
+def test_long_prompts_cost_the_long_rate_one_token_past_the_threshold(model):
+    from finlit.ask import meter
+    thr, q = engines.LONG_PROMPT[model]
+    p, _ = engines.prices_of(model)
+    # the reservation's estimate
+    under = engines.request_usd(model, thr - engines.RESERVE_PREFIX, 1_000)
+    over = engines.request_usd(model, thr - engines.RESERVE_PREFIX + 1, 1_000)
+    web = 2 * engines.WEB_PRICES[engines.engine_of_model(model)]
+    assert under == round(((thr - engines.RESERVE_PREFIX) * p[0] + engines.RESERVE_PREFIX * p[0] * 1.25 + 1_000 * p[2]) / 1e6 + web, 6)
+    assert over == round(((thr - engines.RESERVE_PREFIX + 1) * q[0] + engines.RESERVE_PREFIX * q[0] * 1.25 + 1_000 * q[2]) / 1e6 + web, 6)
+    # the real cost, one request at a time: cached prefix included in the whole input
+    for extra, rate in ((0, p), (1, q)):
+        u = {"input": 0, "output": 0, "cache_read": 0, "cache_write": 0, "web_searches": 0}
+        u["input"], u["output"], u["cache_read"] = 20_000 + extra, 500, thr - 20_000
+        meter.long_round(u, model, u["input"], u["output"], u["cache_read"])
+        assert engines.cost(model, u) == round(((20_000 + extra) * rate[0] + (thr - 20_000) * rate[1] + 500 * rate[2]) / 1e6, 6)
+    # two short requests whose sum passes the threshold stay at the usual rate
+    u = {"input": 0, "output": 0, "cache_read": 0, "cache_write": 0, "web_searches": 0}
+    for _ in range(2):
+        u["input"] += thr - 10
+        meter.long_round(u, model, thr - 10, 0)
+    assert engines.cost(model, u) == round(2 * (thr - 10) * p[0] / 1e6, 6)
+
+
+# ------------------------------------------------------------------------------------------------------------------------- a rate with an end date
+async def test_a_rate_stated_until_a_date_gives_no_price_after_it(monkeypatch):
+    model = "google/gemini-3.8-flash"
+    assert engines.PRICE_UNTIL[model].isoformat() == "2026-12-31"
+    monkeypatch.setattr(engines, "today_ist", lambda: "2026-12-31")
+    assert engines.price_known(model)
+    monkeypatch.setattr(engines, "today_ist", lambda: "2027-01-01")
+    assert not engines.price_known(model) and engines.price_known("perplexity/sonar")
+    m = engines.Meter(None, {"budgets": {"perplexity": 2.0}}, "perplexity", model)
+    with pytest.raises(engines.Capped) as e:
+        await m.before([{"role": "user", "content": "x"}], 6000)
+    assert e.value.reason_code == "no_price"
