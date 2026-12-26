@@ -1,0 +1,355 @@
+{
+ "v": 1,
+ "type": "results",
+ "subject": {
+  "kind": "company",
+  "id": "BAJFINANCE",
+  "name": "Bajaj Finance"
+ },
+ "cells": {
+  "rev.now": {
+   "value": 24546.37,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹24,546 crore"
+  },
+  "rev.then": {
+   "value": 20178.9,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹20,179 crore"
+  },
+  "rev.chg": {
+   "value": 21.6,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+21.6%"
+  },
+  "op.now": {
+   "value": 8825.09,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹8,825 crore"
+  },
+  "op.then": {
+   "value": 6861.03,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹6,861 crore"
+  },
+  "op.chg": {
+   "value": 28.6,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+28.6%"
+  },
+  "np.now": {
+   "value": 6266.2,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹6,266 crore"
+  },
+  "np.then": {
+   "value": 4875.36,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹4,875 crore"
+  },
+  "np.chg": {
+   "value": 28.5,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+28.5%"
+  },
+  "eps.now": {
+   "value": 10.06,
+   "unit": "inr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹10.06"
+  },
+  "eps.then": {
+   "value": 7.84,
+   "unit": "inr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹7.84"
+  },
+  "eps.chg": {
+   "value": 28.3,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+28.3%"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Bajaj Finance made a net profit of {np.now} in the Sep 2026 quarter, {np.chg} on a year earlier. Every main line FinLit holds for the quarter was stronger."
+  },
+  {
+   "kind": "scope",
+   "text": "Bajaj Finance, quarter ended 30 Sep 2026, against the quarter ended 30 Sep 2025 (a year earlier); consolidated."
+  },
+  {
+   "kind": "keyfigures",
+   "items": [
+    {
+     "name": "Revenue, Sep 2026",
+     "cell": "rev.now",
+     "change": "rev.chg",
+     "says": "against {rev.then} a year earlier"
+    },
+    {
+     "name": "Operating profit (after interest), Sep 2026",
+     "cell": "op.now",
+     "change": "op.chg",
+     "says": "against {op.then} a year earlier"
+    },
+    {
+     "name": "Net profit, Sep 2026",
+     "cell": "np.now",
+     "change": "np.chg",
+     "says": "against {np.then} a year earlier"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "The Sep 2026 quarter against a year earlier",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Measure",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "now",
+     "label": "Sep 2026",
+     "type": "number",
+     "priority": 1
+    },
+    {
+     "key": "then",
+     "label": "Sep 2025",
+     "type": "number",
+     "priority": 3
+    },
+    {
+     "key": "chg",
+     "label": "Change",
+     "type": "number",
+     "priority": 2
+    },
+    {
+     "key": "means",
+     "label": "What it means",
+     "type": "text",
+     "priority": 4
+    }
+   ],
+   "rows": [
+    {
+     "cells": {
+      "name": {
+       "text": "Revenue"
+      },
+      "now": {
+       "cell": "rev.now"
+      },
+      "then": {
+       "cell": "rev.then"
+      },
+      "chg": {
+       "cell": "rev.chg"
+      },
+      "means": {
+       "text": "Mostly interest earned on loans; it grew."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Operating profit (after interest)"
+      },
+      "now": {
+       "cell": "op.now"
+      },
+      "then": {
+       "cell": "op.then"
+      },
+      "chg": {
+       "cell": "op.chg"
+      },
+      "means": {
+       "text": "It grew faster than revenue."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Net profit"
+      },
+      "now": {
+       "cell": "np.now"
+      },
+      "then": {
+       "cell": "np.then"
+      },
+      "chg": {
+       "cell": "np.chg"
+      },
+      "means": {
+       "text": "It grew more slowly than operating profit."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Earnings per share"
+      },
+      "now": {
+       "cell": "eps.now"
+      },
+      "then": {
+       "cell": "eps.then"
+      },
+      "chg": {
+       "cell": "eps.chg"
+      },
+      "means": {
+       "text": "The profit or loss for each share."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "twosides",
+   "left": {
+    "title": "What went well",
+    "points": [
+     "Net profit rose to {np.now} from {np.then} a year earlier ({np.chg}).",
+     "Revenue rose to {rev.now} from {rev.then} a year earlier ({rev.chg}).",
+     "Operating profit (after interest) rose to {op.now} from {op.then} a year earlier ({op.chg})."
+    ]
+   },
+   "right": {
+    "title": "What did not",
+    "points": [],
+    "emptyWhy": "No line FinLit holds for this quarter was weaker than a year earlier."
+   }
+  },
+  {
+   "kind": "chart",
+   "title": "Net profit was the highest of the eight quarters shown",
+   "form": "bar",
+   "unit": "inr_cr",
+   "x": [
+    "Dec 2024",
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "series": [
+    {
+     "name": "Net profit",
+     "values": [
+      4246.54,
+      4479.57,
+      4699.61,
+      4875.36,
+      3977.85,
+      5464.57,
+      5985.75,
+      6266.2
+     ],
+     "loss": true
+    }
+   ],
+   "source": "s1"
+  },
+  {
+   "kind": "howtoread",
+   "title": "How to read it",
+   "text": "Net interest income is interest earned on loans minus interest paid on deposits and borrowings. Net interest margin (NIM) is that figure as a share of interest-earning assets. It is a lender's core earnings engine.",
+   "source": "s2"
+  },
+  {
+   "kind": "watch",
+   "title": "What to watch",
+   "items": [
+    {
+     "measure": "Net profit in the next quarterly results; this quarter: {np.now}.",
+     "why": "It shows whether this quarter's result lasts."
+    }
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit company report, quarterly results",
+     "link": "/stocks/BAJFINANCE"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit Glossary: Net interest income and NIM",
+     "link": "/glossary"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "How has Bajaj Finance's net profit changed over five years?"
+    },
+    {
+     "text": "How is Bajaj Finance valued against its own history?"
+    }
+   ]
+  }
+ ]
+}

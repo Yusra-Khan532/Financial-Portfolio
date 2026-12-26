@@ -1,0 +1,355 @@
+{
+ "v": 1,
+ "type": "results",
+ "subject": {
+  "kind": "company",
+  "id": "HDFCBANK",
+  "name": "HDFC Bank"
+ },
+ "cells": {
+  "rev.now": {
+   "value": 95131.63,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹95,132 crore"
+  },
+  "rev.then": {
+   "value": 86993.84,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹86,994 crore"
+  },
+  "rev.chg": {
+   "value": 9.4,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+9.4%"
+  },
+  "op.now": {
+   "value": 32871.54,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹32,872 crore"
+  },
+  "op.then": {
+   "value": 30940.72,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹30,941 crore"
+  },
+  "op.chg": {
+   "value": 6.2,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+6.2%"
+  },
+  "np.now": {
+   "value": 20700.03,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹20,700 crore"
+  },
+  "np.then": {
+   "value": 19610.67,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹19,611 crore"
+  },
+  "np.chg": {
+   "value": 5.6,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+5.6%"
+  },
+  "eps.now": {
+   "value": 13.43,
+   "unit": "inr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹13.43"
+  },
+  "eps.then": {
+   "value": 12.76,
+   "unit": "inr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹12.76"
+  },
+  "eps.chg": {
+   "value": 5.3,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+5.3%"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "HDFC Bank made a net profit of {np.now} in the Sep 2026 quarter, {np.chg} on a year earlier. Every main line FinLit holds for the quarter was stronger."
+  },
+  {
+   "kind": "scope",
+   "text": "HDFC Bank, quarter ended 30 Sep 2026, against the quarter ended 30 Sep 2025 (a year earlier); consolidated."
+  },
+  {
+   "kind": "keyfigures",
+   "items": [
+    {
+     "name": "Revenue, Sep 2026",
+     "cell": "rev.now",
+     "change": "rev.chg",
+     "says": "against {rev.then} a year earlier"
+    },
+    {
+     "name": "Operating profit (after interest), Sep 2026",
+     "cell": "op.now",
+     "change": "op.chg",
+     "says": "against {op.then} a year earlier"
+    },
+    {
+     "name": "Net profit, Sep 2026",
+     "cell": "np.now",
+     "change": "np.chg",
+     "says": "against {np.then} a year earlier"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "The Sep 2026 quarter against a year earlier",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Measure",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "now",
+     "label": "Sep 2026",
+     "type": "number",
+     "priority": 1
+    },
+    {
+     "key": "then",
+     "label": "Sep 2025",
+     "type": "number",
+     "priority": 3
+    },
+    {
+     "key": "chg",
+     "label": "Change",
+     "type": "number",
+     "priority": 2
+    },
+    {
+     "key": "means",
+     "label": "What it means",
+     "type": "text",
+     "priority": 4
+    }
+   ],
+   "rows": [
+    {
+     "cells": {
+      "name": {
+       "text": "Revenue"
+      },
+      "now": {
+       "cell": "rev.now"
+      },
+      "then": {
+       "cell": "rev.then"
+      },
+      "chg": {
+       "cell": "rev.chg"
+      },
+      "means": {
+       "text": "Mostly interest earned on loans; it grew."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Operating profit (after interest)"
+      },
+      "now": {
+       "cell": "op.now"
+      },
+      "then": {
+       "cell": "op.then"
+      },
+      "chg": {
+       "cell": "op.chg"
+      },
+      "means": {
+       "text": "It grew more slowly than revenue."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Net profit"
+      },
+      "now": {
+       "cell": "np.now"
+      },
+      "then": {
+       "cell": "np.then"
+      },
+      "chg": {
+       "cell": "np.chg"
+      },
+      "means": {
+       "text": "It grew more slowly than operating profit."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Earnings per share"
+      },
+      "now": {
+       "cell": "eps.now"
+      },
+      "then": {
+       "cell": "eps.then"
+      },
+      "chg": {
+       "cell": "eps.chg"
+      },
+      "means": {
+       "text": "The profit or loss for each share."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "twosides",
+   "left": {
+    "title": "What went well",
+    "points": [
+     "Net profit rose to {np.now} from {np.then} a year earlier ({np.chg}).",
+     "Revenue rose to {rev.now} from {rev.then} a year earlier ({rev.chg}).",
+     "Operating profit (after interest) rose to {op.now} from {op.then} a year earlier ({op.chg})."
+    ]
+   },
+   "right": {
+    "title": "What did not",
+    "points": [],
+    "emptyWhy": "No line FinLit holds for this quarter was weaker than a year earlier."
+   }
+  },
+  {
+   "kind": "chart",
+   "title": "Net profit was the highest of the eight quarters shown",
+   "form": "bar",
+   "unit": "inr_cr",
+   "x": [
+    "Dec 2024",
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "series": [
+    {
+     "name": "Net profit",
+     "values": [
+      17656.61,
+      18834.88,
+      16257.91,
+      19610.67,
+      19806.63,
+      20350.76,
+      19244.71,
+      20700.03
+     ],
+     "loss": true
+    }
+   ],
+   "source": "s1"
+  },
+  {
+   "kind": "howtoread",
+   "title": "How to read it",
+   "text": "Net interest income is interest earned on loans minus interest paid on deposits and borrowings. Net interest margin (NIM) is that figure as a share of interest-earning assets. It is a lender's core earnings engine.",
+   "source": "s2"
+  },
+  {
+   "kind": "watch",
+   "title": "What to watch",
+   "items": [
+    {
+     "measure": "Net profit in the next quarterly results; this quarter: {np.now}.",
+     "why": "It shows whether this quarter's result lasts."
+    }
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit company report, quarterly results",
+     "link": "/stocks/HDFCBANK"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit Glossary: Net interest income and NIM",
+     "link": "/glossary"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "How has HDFC Bank's net profit changed over five years?"
+    },
+    {
+     "text": "How is HDFC Bank valued against its own history?"
+    }
+   ]
+  }
+ ]
+}

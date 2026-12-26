@@ -1,0 +1,437 @@
+{
+ "v": 1,
+ "type": "results",
+ "subject": {
+  "kind": "company",
+  "id": "ITC",
+  "name": "ITC"
+ },
+ "cells": {
+  "rev.now": {
+   "value": 30578.4,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹30,578 crore"
+  },
+  "rev.then": {
+   "value": 21255.86,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹21,256 crore"
+  },
+  "rev.chg": {
+   "value": 43.9,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+43.9%"
+  },
+  "op.now": {
+   "value": 5644.83,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹5,645 crore"
+  },
+  "op.then": {
+   "value": 6694.69,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹6,695 crore"
+  },
+  "op.chg": {
+   "value": -15.7,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "−15.7%"
+  },
+  "opm.now": {
+   "value": 18.5,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "18.5%"
+  },
+  "opm.then": {
+   "value": 31.5,
+   "unit": "pct",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "31.5%"
+  },
+  "opm.chg": {
+   "value": -13.0,
+   "unit": "pp",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "−13.0 percentage points"
+  },
+  "exc.now": {
+   "value": -25.66,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "−₹25.7 crore"
+  },
+  "exc.then": {
+   "value": 88.08,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹88.1 crore"
+  },
+  "np.now": {
+   "value": 4168.4,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹4,168 crore"
+  },
+  "np.then": {
+   "value": 5126.11,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹5,126 crore"
+  },
+  "np.chg": {
+   "value": -18.7,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "−18.7%"
+  },
+  "eps.now": {
+   "value": 3.33,
+   "unit": "inr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹3.33"
+  },
+  "eps.then": {
+   "value": 4.09,
+   "unit": "inr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹4.09"
+  },
+  "eps.chg": {
+   "value": -18.6,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "−18.6%"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "ITC made a net profit of {np.now} in the Sep 2026 quarter, {np.chg} on a year earlier, even though revenue rose to {rev.now}."
+  },
+  {
+   "kind": "scope",
+   "text": "ITC, quarter ended 30 Sep 2026, against the quarter ended 30 Sep 2025 (a year earlier); consolidated."
+  },
+  {
+   "kind": "keyfigures",
+   "items": [
+    {
+     "name": "Revenue, Sep 2026",
+     "cell": "rev.now",
+     "change": "rev.chg",
+     "says": "against {rev.then} a year earlier"
+    },
+    {
+     "name": "Operating profit, Sep 2026",
+     "cell": "op.now",
+     "change": "op.chg",
+     "says": "against {op.then} a year earlier"
+    },
+    {
+     "name": "Net profit, Sep 2026",
+     "cell": "np.now",
+     "change": "np.chg",
+     "says": "against {np.then} a year earlier"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "The Sep 2026 quarter against a year earlier",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Measure",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "now",
+     "label": "Sep 2026",
+     "type": "number",
+     "priority": 1
+    },
+    {
+     "key": "then",
+     "label": "Sep 2025",
+     "type": "number",
+     "priority": 3
+    },
+    {
+     "key": "chg",
+     "label": "Change",
+     "type": "number",
+     "priority": 2
+    },
+    {
+     "key": "means",
+     "label": "What it means",
+     "type": "text",
+     "priority": 4
+    }
+   ],
+   "rows": [
+    {
+     "cells": {
+      "name": {
+       "text": "Revenue"
+      },
+      "now": {
+       "cell": "rev.now"
+      },
+      "then": {
+       "cell": "rev.then"
+      },
+      "chg": {
+       "cell": "rev.chg"
+      },
+      "means": {
+       "text": "The company sold more, in rupees, than a year earlier."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Operating profit"
+      },
+      "now": {
+       "cell": "op.now"
+      },
+      "then": {
+       "cell": "op.then"
+      },
+      "chg": {
+       "cell": "op.chg"
+      },
+      "means": {
+       "text": "It fell although revenue did not: running costs took a larger share."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Operating margin"
+      },
+      "now": {
+       "cell": "opm.now"
+      },
+      "then": {
+       "cell": "opm.then"
+      },
+      "chg": {
+       "cell": "opm.chg"
+      },
+      "means": {
+       "text": "Less of each rupee of revenue was left after running costs."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Exceptional items, before tax"
+      },
+      "now": {
+       "cell": "exc.now"
+      },
+      "then": {
+       "cell": "exc.then"
+      },
+      "chg": {
+       "blank": "one-off"
+      },
+      "means": {
+       "text": "A one-off charge is inside this quarter's profit."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Net profit"
+      },
+      "now": {
+       "cell": "np.now"
+      },
+      "then": {
+       "cell": "np.then"
+      },
+      "chg": {
+       "cell": "np.chg"
+      },
+      "means": {
+       "text": "It fell faster than operating profit."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Earnings per share"
+      },
+      "now": {
+       "cell": "eps.now"
+      },
+      "then": {
+       "cell": "eps.then"
+      },
+      "chg": {
+       "cell": "eps.chg"
+      },
+      "means": {
+       "text": "The profit or loss for each share."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "twosides",
+   "left": {
+    "title": "What went well",
+    "points": [
+     "Revenue rose to {rev.now} from {rev.then} a year earlier ({rev.chg})."
+    ],
+    "emptyWhy": "No other line FinLit holds for this quarter was stronger than a year earlier."
+   },
+   "right": {
+    "title": "What did not",
+    "points": [
+     "Net profit fell to {np.now} from {np.then} a year earlier ({np.chg}).",
+     "Operating profit fell to {op.now} from {op.then} a year earlier ({op.chg}).",
+     "Operating margin fell to {opm.now} from {opm.then} a year earlier ({opm.chg})."
+    ]
+   }
+  },
+  {
+   "kind": "chart",
+   "title": "Net profit was the lowest of the eight quarters shown",
+   "form": "bar",
+   "unit": "inr_cr",
+   "x": [
+    "Dec 2024",
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "series": [
+    {
+     "name": "Net profit",
+     "values": [
+      4934.8,
+      19727.37,
+      5244.2,
+      5126.11,
+      4931.19,
+      5387.97,
+      4394.13,
+      4168.4
+     ],
+     "loss": true
+    }
+   ],
+   "source": "s1",
+   "note": "Not like for like: a large discontinued-operations gain is inside Mar 2025."
+  },
+  {
+   "kind": "howtoread",
+   "title": "How to read it",
+   "text": "Operating profit: profit from the core business: revenue minus operating costs, before interest, depreciation, tax and other income. FinLit's P&L shows it this way, which is close to EBITDA. It shows how much the business itself earns, separate from how it is financed. Exceptional items: unusual, one-time gains or losses, such as selling a factory or paying a large fine. They distort comparisons between periods.",
+   "source": "s2"
+  },
+  {
+   "kind": "watch",
+   "title": "What to watch",
+   "items": [
+    {
+     "measure": "Operating profit in the next quarterly results; this quarter: {op.now}.",
+     "why": "It was weaker than a year earlier, so the next figure shows whether that goes on."
+    }
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit company report, quarterly results",
+     "link": "/stocks/ITC"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit Glossary: Operating profit and exceptional items",
+     "link": "/glossary"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "How has ITC's net profit changed over five years?"
+    },
+    {
+     "text": "How is ITC valued against its own history?"
+    }
+   ]
+  }
+ ]
+}

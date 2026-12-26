@@ -1,0 +1,390 @@
+{
+ "v": 1,
+ "type": "results",
+ "subject": {
+  "kind": "company",
+  "id": "RELIANCE",
+  "name": "Reliance Industries"
+ },
+ "cells": {
+  "rev.now": {
+   "value": 332861.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹3,32,861 crore"
+  },
+  "rev.then": {
+   "value": 311850.0,
+   "unit": "inr_cr",
+   "period": "Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹3,11,850 crore"
+  },
+  "rev.chg": {
+   "value": 6.7,
+   "unit": "pct",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+6.7%"
+  },
+  "op.now": {
+   "value": 56616.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹56,616 crore"
+  },
+  "op.then": {
+   "value": 47517.0,
+   "unit": "inr_cr",
+   "period": "Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹47,517 crore"
+  },
+  "op.chg": {
+   "value": 19.1,
+   "unit": "pct",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+19.1%"
+  },
+  "opm.now": {
+   "value": 17.0,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "17.0%"
+  },
+  "opm.then": {
+   "value": 15.2,
+   "unit": "pct",
+   "period": "Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "15.2%"
+  },
+  "opm.chg": {
+   "value": 1.8,
+   "unit": "pp",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+1.8 percentage points"
+  },
+  "np.now": {
+   "value": 25548.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹25,548 crore"
+  },
+  "np.then": {
+   "value": 20946.0,
+   "unit": "inr_cr",
+   "period": "Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹20,946 crore"
+  },
+  "np.chg": {
+   "value": 22.0,
+   "unit": "pct",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+22.0%"
+  },
+  "eps.now": {
+   "value": 18.88,
+   "unit": "inr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹18.88"
+  },
+  "eps.then": {
+   "value": 15.48,
+   "unit": "inr",
+   "period": "Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹15.48"
+  },
+  "eps.chg": {
+   "value": 22.0,
+   "unit": "pct",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+22.0%"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Reliance Industries made a net profit of {np.now} in the Sep 2026 quarter, {np.chg} on the quarter before. Every main line FinLit holds for the quarter was stronger."
+  },
+  {
+   "kind": "scope",
+   "text": "Reliance Industries, quarter ended 30 Sep 2026, against the quarter ended 30 Jun 2026 (the quarter before); consolidated. FinLit does not hold the same quarter a year earlier."
+  },
+  {
+   "kind": "keyfigures",
+   "items": [
+    {
+     "name": "Revenue, Sep 2026",
+     "cell": "rev.now",
+     "change": "rev.chg",
+     "says": "against {rev.then} in the quarter before"
+    },
+    {
+     "name": "Operating profit, Sep 2026",
+     "cell": "op.now",
+     "change": "op.chg",
+     "says": "against {op.then} in the quarter before"
+    },
+    {
+     "name": "Net profit, Sep 2026",
+     "cell": "np.now",
+     "change": "np.chg",
+     "says": "against {np.then} in the quarter before"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "The Sep 2026 quarter against the quarter before",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Measure",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "now",
+     "label": "Sep 2026",
+     "type": "number",
+     "priority": 1
+    },
+    {
+     "key": "then",
+     "label": "Jun 2026",
+     "type": "number",
+     "priority": 3
+    },
+    {
+     "key": "chg",
+     "label": "Change",
+     "type": "number",
+     "priority": 2
+    },
+    {
+     "key": "means",
+     "label": "What it means",
+     "type": "text",
+     "priority": 4
+    }
+   ],
+   "rows": [
+    {
+     "cells": {
+      "name": {
+       "text": "Revenue"
+      },
+      "now": {
+       "cell": "rev.now"
+      },
+      "then": {
+       "cell": "rev.then"
+      },
+      "chg": {
+       "cell": "rev.chg"
+      },
+      "means": {
+       "text": "The company sold more, in rupees, than in the quarter before."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Operating profit"
+      },
+      "now": {
+       "cell": "op.now"
+      },
+      "then": {
+       "cell": "op.then"
+      },
+      "chg": {
+       "cell": "op.chg"
+      },
+      "means": {
+       "text": "It grew faster than revenue."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Operating margin"
+      },
+      "now": {
+       "cell": "opm.now"
+      },
+      "then": {
+       "cell": "opm.then"
+      },
+      "chg": {
+       "cell": "opm.chg"
+      },
+      "means": {
+       "text": "More of each rupee of revenue was left after running costs."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Net profit"
+      },
+      "now": {
+       "cell": "np.now"
+      },
+      "then": {
+       "cell": "np.then"
+      },
+      "chg": {
+       "cell": "np.chg"
+      },
+      "means": {
+       "text": "It grew faster than operating profit."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Earnings per share"
+      },
+      "now": {
+       "cell": "eps.now"
+      },
+      "then": {
+       "cell": "eps.then"
+      },
+      "chg": {
+       "cell": "eps.chg"
+      },
+      "means": {
+       "text": "The profit or loss for each share."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "twosides",
+   "left": {
+    "title": "What went well",
+    "points": [
+     "Net profit rose to {np.now} from {np.then} in the quarter before ({np.chg}).",
+     "Revenue rose to {rev.now} from {rev.then} in the quarter before ({rev.chg}).",
+     "Operating profit rose to {op.now} from {op.then} in the quarter before ({op.chg}).",
+     "Operating margin rose to {opm.now} from {opm.then} in the quarter before ({opm.chg})."
+    ]
+   },
+   "right": {
+    "title": "What did not",
+    "points": [],
+    "emptyWhy": "No line FinLit holds for this quarter was weaker than in the quarter before."
+   }
+  },
+  {
+   "kind": "chart",
+   "title": "Net profit was the highest of the three quarters shown",
+   "form": "bar",
+   "unit": "inr_cr",
+   "x": [
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "series": [
+    {
+     "name": "Net profit",
+     "values": [
+      16971.0,
+      20946.0,
+      25548.0
+     ],
+     "loss": true
+    }
+   ],
+   "source": "s1"
+  },
+  {
+   "kind": "howtoread",
+   "title": "How to read it",
+   "text": "Operating profit: profit from the core business: revenue minus operating costs, before interest, depreciation, tax and other income. FinLit's P&L shows it this way, which is close to EBITDA. It shows how much the business itself earns, separate from how it is financed.",
+   "source": "s2"
+  },
+  {
+   "kind": "watch",
+   "title": "What to watch",
+   "items": [
+    {
+     "measure": "Net profit in the next quarterly results; this quarter: {np.now}.",
+     "why": "It shows whether this quarter's result lasts."
+    }
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit company report, quarterly results",
+     "link": "/stocks/RELIANCE"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit Glossary: Operating profit",
+     "link": "/glossary"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "How has Reliance Industries's net profit changed over five years?"
+    },
+    {
+     "text": "How is Reliance Industries valued against its own history?"
+    }
+   ]
+  }
+ ]
+}

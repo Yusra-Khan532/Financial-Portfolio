@@ -18,7 +18,7 @@ TYPES = ("results", "overview", "change", "comparison", "valuation", "sector", "
          "management", "advice", "howto", "figure")
 BLOCKS = ("verdict", "scope", "keyfigures", "table", "chart", "points", "twosides", "definition", "timeline", "quote", "howtoread", "watch",
           "nothold", "sources", "followups")
-UNITS = ("inr_cr", "inr", "pct", "pp", "x", "count", "days", "text")
+UNITS = ("inr_cr", "inr", "pct", "pct2", "pp", "pp2", "x", "count", "days", "text")
 COLUMN_TYPES = ("text", "money", "percent", "multiple", "number", "date")
 BASES = ("consolidated", "standalone")
 REF = re.compile(r"\{([a-z][a-z0-9_.]*)\}")
@@ -42,19 +42,20 @@ def grouped(v: float, places: int) -> str:
 
 def show(value: Any, unit: str, signed: bool = False, loss: bool = False) -> str:
     """A cell's display text; the only place in an answer document where a number becomes text. `signed`: a change, "+5.6%". `loss`: a profit
-    line, where below zero reads "loss of", never a bare minus."""
+    line, where below zero reads "loss of", never a bare minus. "pct2" is a ratio a filing prints to two decimals (net NPA 0.42%), where one
+    decimal would lose the change; every other percentage has one."""
     if unit == "text":
         return " ".join(str(value).split())
     v = float(value)
-    places = {"inr_cr": 0 if abs(v) >= 100 else 1, "inr": 2, "pct": 1, "pp": 1, "x": 1, "count": 0, "days": 0}[unit]
+    places = {"inr_cr": 0 if abs(v) >= 100 else 1, "inr": 2, "pct": 1, "pct2": 2, "pp": 1, "pp2": 2, "x": 1, "count": 0, "days": 0}[unit]
     if unit == "count" and v != int(v):
         places = 1
     n = grouped(v, places)
     zero = not re.search(r"[1-9]", n)
-    body = {"inr_cr": f"{RUPEE}{n} crore", "inr": f"{RUPEE}{n}", "pct": f"{n}%", "pp": f"{n} percentage points", "x": f"{n} times",
+    body = {"inr_cr": f"{RUPEE}{n} crore", "inr": f"{RUPEE}{n}", "pct": f"{n}%", "pct2": f"{n}%", "pp": f"{n} percentage points", "pp2": f"{n} percentage points", "x": f"{n} times",
             "count": n, "days": f"{n} days"}[unit]
     if zero:
-        return body
+        return "nil" if unit == "inr_cr" else body
     if loss and v < 0:
         return f"loss of {body}"
     return (MINUS if v < 0 else "+" if signed else "") + body
@@ -320,7 +321,7 @@ def _block_text(b: Dict[str, Any], cells: Dict[str, Any]) -> List[str]:
         return head + [s(b["text"])]
     if k == "keyfigures":
         return head + ["- " + x["name"] + ": " + s("{" + x["cell"] + "}") + (f" ({s('{' + x['change'] + '}')})" if x.get("change") else "")
-                       + (f". {s(x['says'])}" if x.get("says") else "") for x in b["items"]]
+                       + (f", {s(x['says'])}" if x.get("says") else "") for x in b["items"]]
     if k == "table":
         return head + _table_text(b, cells) + ([s(b["note"])] if b.get("note") else [])
     if k == "chart":       # the drawing has no plain form: its finding, then its first and last points
@@ -329,7 +330,7 @@ def _block_text(b: Dict[str, Any], cells: Dict[str, Any]) -> List[str]:
         for r in b["series"]:
             held = [(q, v) for q, v in zip(x, r["values"]) if v is not None]
             out.append(f"- {r['name']}: " + " to ".join(f"{show(v, b['unit'], loss=bool(r.get('loss')))} ({q})" for q, v in (held[0], held[-1])))
-        return head + out
+        return head + out + ([s(b["note"])] if b.get("note") else [])
     if k == "points":
         return head + ["- " + s(x["claim"]) + (" " + s(x["meaning"]) if x.get("meaning") else "") for x in b["items"]]
     if k == "twosides":
@@ -385,7 +386,7 @@ def schema() -> Dict[str, Any]:
         block("table", ["columns", "rows"], title=text, note=text, columns=arr(column, 2, 5),
               rows=arr(obj(["cells"], cells={"type": "object", "additionalProperties": value}), 2, 10)),
         block("chart", ["title", "form", "unit", "x", "series", "source"], title=text, form={"enum": ["bar", "line"]}, unit={"enum": list(UNITS)},
-              x={"type": "array", "minItems": 3, "items": text}, series=arr(series, 1, 3), source=text),
+              x={"type": "array", "minItems": 3, "items": text}, series=arr(series, 1, 3), source=text, note=text),
         block("points", ["title", "items"], title=text, items=arr(obj(["claim"], claim=text, meaning=text), 2, 5)),
         block("twosides", ["left", "right"], title=text, left=side, right=side),
         block("definition", ["text"], term=text, text=text, formula=text, example=text, source=text),

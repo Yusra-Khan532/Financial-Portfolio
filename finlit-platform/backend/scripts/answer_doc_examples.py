@@ -1,0 +1,33 @@
+"""Writes docs/finlit-ai/answer-doc/: the contract's JSON schema and the example documents the page is drawn against, from the figures in
+tests/fixtures/answer_doc and tests/test_writer_company_block.py. Run from backend/: python scripts/answer_doc_examples.py"""
+import copy
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "tests")]
+from test_writer_company_block import BANK_REG, FIN  # noqa: E402
+
+from finlit.ask import answerdoc, answerfill, answerwords  # noqa: E402
+
+OUT = ROOT.parent / "docs" / "finlit-ai" / "answer-doc"
+NAMES = (("HDFCBANK", "HDFC Bank", True), ("IDEA", "Vodafone Idea", False), ("ITC", "ITC", False), ("RELIANCE", "Reliance Industries", False),
+         ("BAJFINANCE", "Bajaj Finance", True))
+
+
+def files() -> dict:
+    five = json.loads((ROOT / "tests" / "fixtures" / "answer_doc" / "quarterly_five.json").read_text())
+    docs = {f"results-{s.lower()}": answerfill.results(s, n, five[s], lender=ln) for s, n, ln in NAMES}
+    docs["results-made-up-bank-with-ratios"] = answerfill.results("SAHYBANK", "Sahyadri Bank", FIN, BANK_REG, lender=True)
+    short = copy.deepcopy(five["RELIANCE"])
+    q = short["quarterly"]["pl"]
+    q["periods"], q["periodEnds"], q["rows"] = q["periods"][-3:], q["periodEnds"][-3:], {k: v[-3:] for k, v in q["rows"].items()}
+    docs["results-no-year-earlier-quarter"] = answerfill.results("RELIANCE", "Reliance Industries", short)
+    return {"schema": answerdoc.schema(), **docs, "word-requests-itc": answerwords.requests(docs["results-itc"])}
+
+
+if __name__ == "__main__":
+    OUT.mkdir(parents=True, exist_ok=True)
+    for name, body in files().items():
+        (OUT / f"{name}.json").write_text(json.dumps(body, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
