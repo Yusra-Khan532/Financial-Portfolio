@@ -26,7 +26,7 @@
    "title": "How it works",
    "access": "paid",
    "lead": "On each SWP date the fund house divides the rupee amount by the day's NAV and redeems that many units: ₹5,000 took 148.78 units of one index fund in February 2008 and only 27.84 units in December 2026.",
-   "body_html": "<h3>Step 1: the instruction</h3><p>The investor names the scheme, the amount or number of units, the frequency, the first date and, if wanted, the last date. For online instructions SEBI requires two-factor authentication (a second check of identity) when a systematic transaction is registered, and not again for each payment. AMFI's 2022 guidelines add a condition for platforms: if a platform does not send the registration details along with a later SWP or STP instalment, that instalment is treated as a new redemption that needs a new authentication.</p><p>Missing details are filled by default, and the defaults differ. At SBI Mutual Fund an SWP with no date is processed on the 10th, with no frequency it is monthly, and with no end date it is perpetual. At Franklin Templeton an SWP with no stated duration runs for 3 years. The scheme documents carry these terms, so an incomplete form still produces a working instruction, only not always the one intended. A start can also be delayed by the terms: at UTI an SWP begins only after a cooling period of one month, not counting the month of investment.</p><h3>Step 2: the date and the NAV of an SWP</h3><p>On the chosen date the fund house redeems units at that day's NAV. If the date is a market holiday, the Working Group report notes that current practice is to process on the next trading day. For schemes other than liquid and overnight funds, a redemption request received by 3:00 p.m. on a business day gets that day's closing NAV, and a later one gets the next business day's. For liquid and overnight funds, a request received by 3:00 p.m. gets the NAV of the day immediately before the next business day. How a NAV is struck is explained in <a href=\"/learn/knowledge/mutual-funds/nav-aum-and-expense-ratio\">NAV, AUM and Expense Ratio</a>.</p><p>The units redeemed are the amount divided by the NAV. SEBI's master circular states the price an investor receives as the applicable NAV multiplied by one minus the exit load, if any. Franklin Templeton Mutual Fund prints a hypothetical example: 1,000 units, ₹1,000 a month, and NAVs of 12, 15, 9 and 12. The four payments redeem 83.333, 66.667, 111.111 and 83.333 units, 344.444 in all, for ₹4,000. FinLit's recalculation leaves 655.556 units, worth ₹7,867 at the last NAV of 12. The payment at NAV 9 took a third more units than the one at 12 for the same ₹1,000. This is averaging working against the investor: a SIP collects more units when prices are low, and an SWP gives up more.</p><h3>Step 3: which units leave first</h3><p>ICICI Prudential and UTI both state that they redeem on a first in, first out basis: the oldest units in the folio (the account number under which a fund house records units) go first, and the Income-tax Act, 2025 applies the same order to securities held in a depository. The order settles three things for each payment: the cost that is deducted, the holding period, and whether the exit load period is over. A holding built through a SIP has a separate lot for every instalment, so an SWP from it works through those lots one by one.</p><h3>Step 4: the money reaches the bank</h3><p>Redemption proceeds have to be transferred within 3 working days of the redemption, or 5 working days for schemes with at least 80% of their assets in permitted overseas investments. If the fund house is late it owes 15% a year on the delay, from its own pocket. <a href=\"/learn/knowledge/mutual-funds/exit-load-redemption-and-settlement\">Exit Load, Redemption and Settlement</a> sets out the settlement rules. For an SWP this means that the SWP date and the date the money lands are different days.</p><h3>Step 5: the two legs of an STP</h3><p>An STP runs two sets of rules on each date. The <b>first leg</b> is a redemption from the source scheme at its applicable NAV, less any exit load. SEBI's master circular treats a “switch out” as a sale by the investor and a “switch in” as a purchase, and says the amount allotted in the target scheme equals the redemption payout from the source scheme.</p><p>The <b>second leg</b> is a purchase. For every scheme other than liquid and overnight funds, the NAV is the closing NAV of the day the money is available to the target scheme, with a cut-off of 3:00 p.m., whatever the amount. Under that rule the two legs can carry NAVs of different days. FinLit found no single rule for STPs and no fixed number of days between the legs, and the fund houses word it differently. UTI's document prices both legs at the NAV as on the specified date. Kotak Mahindra's daily STP allots the target units according to when the money from the source scheme is realised. ICICI Prudential's Booster STP uses the closing NAV of the day the money is available, whatever the instalment date. Where there is a gap, the money follows neither scheme's price during it.</p><p>Stamp duty of 0.005% is then taken from the purchase. On a transfer of ₹1,00,000 that is ₹5. SEBI's stamp-duty FAQ confirms that units issued on a switch attract the duty although no cash changes hands, and that a redemption does not. If the date is not a business day for either scheme, Franklin Templeton processes both legs on the following business day for both.</p><h3>Step 6: how a plan ends</h3><p>A plan ends on its last date, on a cancellation request, or when units run out. Practice at the end differs. At DSP Mutual Fund, if fewer units remain than the withdrawal needs, those units are redeemed and the SWP stops. Kotak Mahindra Mutual Fund also pays out what is left, and if the balance after the last instalment is below ₹1,000 it pays the whole. At Nippon India Mutual Fund a short balance is transferred and later STPs stay active, though the plan may be discontinued after three consecutive months. TRUST Mutual Fund ends either plan after three failures in a row for lack of balance. UTI Mutual Fund ends an STP on the death of the first holder, or when a lien or pledge (a lender's claim on the units) is marked. For a minor's folio, SEBI's rule suspends SIP, STP and SWP instructions when the minor becomes an adult, until the status is changed.</p>"
+   "body_html": "<h3>Step 1: the instruction</h3><p>The investor names the scheme, the amount or number of units, the frequency, the first date and, if wanted, the last date. For online instructions SEBI requires two-factor authentication (a second check of identity) when a systematic transaction is registered, and not again for each payment. AMFI's 2022 guidelines add a condition for platforms: if a platform does not send the registration details along with a later SWP or STP instalment, that instalment is treated as a new redemption that needs a new authentication.</p><p>Missing details are filled by default, and the defaults differ. At SBI Mutual Fund an SWP with no date is processed on the 10th, with no frequency it is monthly, and with no end date it is perpetual. At Franklin Templeton an SWP with no stated duration runs for 3 years. The scheme documents carry these terms, so an incomplete form still produces a working instruction, only not always the one intended. A start can also be delayed by the terms: at UTI an SWP begins only after a cooling period of one month, not counting the month of investment.</p><h3>Step 2: the date and the NAV of an SWP</h3><p>On the chosen date the fund house redeems units at that day's NAV. If the date is a market holiday, the Working Group report notes that current practice is to process on the next trading day. For schemes other than liquid and overnight funds, a redemption request received by 3:00 p.m. on a business day gets that day's closing NAV, and a later one gets the next business day's. For liquid and overnight funds, a request received by 3:00 p.m. gets the NAV of the day immediately before the next business day. How a NAV is struck is explained in <a href=\"/learn/knowledge/mutual-funds/nav-aum-and-expense-ratio\">NAV, AUM and Expense Ratio</a>.</p><p>The units redeemed are the amount divided by the NAV. SEBI's master circular states the price an investor receives as the applicable NAV multiplied by one minus the exit load, if any. Franklin Templeton Mutual Fund prints a hypothetical example: 1,000 units, ₹1,000 a month, and NAVs of 12, 15, 9 and 12. The four payments redeem 83.333, 66.667, 111.111 and 83.333 units, 344.444 in all, for ₹4,000. FinLit's recalculation leaves 655.556 units, worth ₹7,867 at the last NAV of 12. The payment at NAV 9 took 33.33% more units than the one at 12 for the same ₹1,000. This is averaging working against the investor: a SIP collects more units when prices are low, and an SWP gives up more.</p><h3>Step 3: which units leave first</h3><p>ICICI Prudential and UTI both state that they redeem on a first in, first out basis: the oldest units in the folio (the account number under which a fund house records units) go first, and the Income-tax Act, 2025 applies the same order to securities held in a depository. The order settles three things for each payment: the cost that is deducted, the holding period, and whether the exit load period is over. A holding built through a SIP has a separate lot for every instalment, so an SWP from it works through those lots one by one.</p><h3>Step 4: the money reaches the bank</h3><p>Redemption proceeds have to be transferred within 3 working days of the redemption, or 5 working days for schemes with at least 80% of their assets in permitted overseas investments. AMFI's list of exceptional circumstances sets other time limits. If the fund house is late it owes 15% a year on the delay, from its own pocket. <a href=\"/learn/knowledge/mutual-funds/exit-load-redemption-and-settlement\">Exit Load, Redemption and Settlement</a> sets out the settlement rules. For an SWP this means that the SWP date and the date the money lands are different days.</p><h3>Step 5: the two legs of an STP</h3><p>An STP runs two sets of rules on each date. The <b>first leg</b> is a redemption from the source scheme at its applicable NAV, less any exit load. SEBI's master circular treats a “switch out” as a sale by the investor and a “switch in” as a purchase, and says the amount allotted in the target scheme equals the redemption payout from the source scheme.</p><p>The <b>second leg</b> is a purchase. For schemes other than liquid, overnight and international funds, the NAV is the closing NAV of the day the money is available to the target scheme, with a cut-off of 3:00 p.m., whatever the amount. Under that rule the two legs can carry NAVs of different days. FinLit found no single rule for STPs and no fixed number of days between the legs, and the fund houses word it differently. UTI's document prices both legs at the NAV as on the specified date. Kotak Mahindra's daily STP allots the target units according to when the money from the source scheme is realised. ICICI Prudential's Booster STP uses the closing NAV of the day the money is available, whatever the instalment date. Where there is a gap, the money follows neither scheme's price during it.</p><p>Stamp duty of 0.005% is then taken from the purchase. On a transfer of ₹1,00,000 that is ₹5. SEBI's stamp-duty FAQ confirms that units issued on a switch attract the duty although no cash changes hands, and that a redemption does not. If the date is not a business day for either scheme, Franklin Templeton processes both legs on the following business day for both.</p><h3>Step 6: how a plan ends</h3><p>A plan ends on its last date, on a cancellation request, or when units run out. Practice at the end differs. At DSP Mutual Fund, if fewer units remain than the withdrawal needs, those units are redeemed and the SWP stops. Kotak Mahindra Mutual Fund also pays out what is left, and if the balance after the last instalment is below ₹1,000 it pays the whole. At Nippon India Mutual Fund a short balance is transferred and later STPs stay active, though the plan may be discontinued after three consecutive months. TRUST Mutual Fund ends either plan after three failures in a row for lack of balance. UTI Mutual Fund ends an STP on the death of the first holder, or when a lien or pledge (a lender's claim on the units) is marked. For a minor's folio, SEBI's rule suspends SIP, STP and SWP instructions when the minor becomes an adult, until the status is changed.</p>"
   },
   {
    "key": "types",
@@ -40,14 +40,14 @@
    "title": "Key metrics and formulas",
    "access": "paid",
    "lead": "With the same ten-year growth of 72.33%, a pot of ₹10,00,000 paying ₹5,000 a month ended at ₹6,26,045 in the actual order of returns and at ₹11,04,521 in the reverse order.",
-   "body_html": "<h3>The three formulas of a withdrawal</h3><p><b>Units redeemed</b> = amount ÷ (NAV × (1 − exit load)). <b>Cost of the units</b> = units redeemed × the price paid for them, taking the oldest units first. <b>Gain</b> = amount received − cost. Everything else about an SWP, from its tax to its survival, follows from these three lines.</p><p>Take 100 units bought at ₹40 and another 100 at ₹50, made-up figures for the arithmetic. A withdrawal of ₹9,000 at a NAV of ₹60 redeems 150 units: all 100 of the first lot and 50 of the second. Their cost is ₹6,500 and the gain is ₹2,500, of which ₹2,000 belongs to the older lot and ₹500 to the newer. If the older lot has passed the holding period for long-term gains and the newer one has not, one withdrawal contains two kinds of gain.</p><h3>Part principal, part gain, on real NAVs</h3><p>The next table uses the printed NAVs of UTI Nifty 50 Index Fund, Regular Plan, Growth option, chosen only because AMFI's site gives a long daily history for it. It is a data example from one scheme and says nothing about any scheme's future. Units are bought on 1 January 2008 at ₹38.9092 and ₹5,000 is redeemed on each date shown. Loads, stamp duty and taxes are left out.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Date of redemption</th><th>NAV</th><th>Units redeemed</th><th>Cost of those units</th><th>Gain or loss inside the ₹5,000</th></tr></thead><tbody><tr><td>1 February 2008</td><td>₹33.6057</td><td>148.78</td><td>₹5,789</td><td>Loss of ₹789</td></tr><tr><td>1 January 2018</td><td>₹67.0513</td><td>74.57</td><td>₹2,901</td><td>Gain of ₹2,099</td></tr><tr><td>1 December 2026</td><td>₹179.6042</td><td>27.84</td><td>₹1,083</td><td>Gain of ₹3,917</td></tr></tbody></table></div><p>The investor sees ₹5,000 each time. The first payment is entirely the investor's own money and books a loss. The last is mostly gain. The share of gain rises as the NAV pulls away from the purchase price, so the tax on a level withdrawal tends to grow over the life of a plan. The split is arithmetic, not a tax computation: equity fund units bought before 1 February 2018 have a special cost rule, explained in <a href=\"/learn/knowledge/market-concepts/taxing-your-investments\">Taxing Your Investments</a>.</p><p>A tax example needs later units. Say the units were bought on 1 January 2020 at ₹79.9725, and ₹5,000 is redeemed on 1 December 2026 at ₹179.6042. The cost is ₹2,226 and the gain ₹2,774, or 55.47% of the payment. Suppose the whole gain is taxed at 12.5%, the rate section 198 of the Income-tax Act, 2025 sets for long-term gains on equity-oriented units above the yearly exemption, and ignore surcharge and cess. The tax is ₹347, which leaves ₹4,653. The same rate on the full ₹5,000 would be ₹625. The difference is what “taxed on the gain only” means in rupees.</p><h3>The order of returns: one set of returns, two orders</h3><p>The danger that poor returns arrive early in a withdrawal plan is called <b>sequence-of-returns risk</b>. FinLit tested it with the first NAV printed in each month from 1 January 2008 to 1 January 2018, which gives 120 monthly changes. ₹10,00,000 buys 25,700.86 units on the first date. A fixed withdrawal is then made on the first NAV date of every later month. No load, stamp duty, securities transaction tax or income tax is counted. The <b>actual order</b> uses the NAVs as printed. The <b>reversed order</b> is FinLit's own construction: the same 120 changes, applied last to first. It starts at the same NAV of ₹38.9092 and multiplies it by the 120 monthly ratios (each month's NAV ÷ the month before) in reverse order. No scheme ever had that path.</p><p>Both paths begin at ₹38.9092 and end at ₹67.0513. Without withdrawals both turn ₹10,00,000 into ₹17,23,276, a growth of 72.33% or 5.59% a year compounded. An investor who only holds cannot tell the two orders apart at the end. An investor who withdraws can. The table shows the value left with ₹8,000 withdrawn each month.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Point in the plan</th><th>Actual order</th><th>Reversed order</th></tr></thead><tbody><tr><td>After 12 months</td><td>₹4,19,232</td><td>₹11,74,043</td></tr><tr><td>After 24 months</td><td>₹5,89,299</td><td>₹11,18,956</td></tr><tr><td>After 60 months</td><td>₹3,51,285</td><td>₹11,66,176</td></tr><tr><td>After 108 months</td><td>₹55,797</td><td>₹16,31,130</td></tr><tr><td>After 120 months</td><td>Nil: ran out at the 117th withdrawal</td><td>₹7,33,268</td></tr></tbody></table></div><p>In the actual order the 2008 fall came first. Within a year the pot was worth ₹4,19,232. The strong rise of 2009 followed, but it acted on a holding that had already given up many units at low prices. The 117th withdrawal, in October 2017, could not be paid in full, and ₹9,28,396 had been paid in all. In the reversed order the fall comes last, on a pot that has already grown: it drops from ₹16,31,130 to ₹7,33,268 in the final year but does not run out. The reversed NAV peaks at ₹154.63 (the first NAV × the last ÷ the lowest in the series) and then falls 56.64%, which is why the ending can be the same.</p><p>At ₹5,000 a month neither order runs out, but the gap remains: ₹6,26,045 against ₹11,04,521, or 9,336.80 units against 16,472.78. The smaller withdrawal gives the order of returns less to work on.</p><p>A steady path is a third case. If the same yearly growth of 5.59% had arrived evenly (compounded, so that twelve months give exactly that rate), ₹8,000 a month would have left ₹4,50,330 after ten years and could have been paid for 185 months; ₹5,000 a month would have left ₹9,27,685. A plan checked only against an average return misses the whole range between nil and ₹7,33,268.</p><h3>The level amount that empties the pot exactly</h3><p>A 2020 paper by E. Dante Suarez in Financial Services Review makes the point as a rule: for any series of returns there is one, and only one, constant withdrawal that takes a starting balance to a chosen ending balance in a given time. For an SWP that ends at zero, the formula is the units held at the start divided by the sum of 1 ÷ NAV over the withdrawal dates. The sum is 3.2728 for the actual order and 1.8456 for the reversed one.</p><p>The answers are ₹7,853 a month in the actual order and ₹13,925 in the reversed order, from the same ₹10,00,000 and the same total growth. The figure exists only in hindsight, because it needs every NAV of the ten years. It is a measure of how much the order mattered, not a rate anyone could have known at the start, and FinLit found no official source that gives such a rate.</p><h3>A steady return, and why it flatters</h3><p>Many illustrations use one constant rate. At an assumed 8% a year, divided by 12 and earned every month, with the withdrawal at each month's end, ₹10,00,000 paying ₹8,000 a month still holds ₹7,56,072 after 120 months and pays for 269 months. In month one the growth is ₹6,667, so a withdrawal of that size would leave the balance level and anything above it eats into the balance. The arithmetic is correct and the assumption is not real: no market pays the same return each month. The growth of money going in is on <a href=\"/learn/tools/sip-calculator\">FinLit's SIP calculator</a>, which uses the same annual-divided-by-12 convention by default. The money needed for a retirement with rising expenses is worked out on <a href=\"/learn/economy/retiring-early-and-inflation\">retiring early and inflation</a> and is not repeated here.</p><h3>The flex transfer</h3><p>Assume a Flex STP of ₹10,000 at its sixth transfer. The line to reach is ₹60,000. If the units built so far are worth ₹45,000 after a fall, the formula gives ₹15,000; if they are worth ₹52,000 it gives ₹8,000. If they are worth ₹66,000, the holding is ₹6,000 above the line, and a Swing STP moves that excess back.</p><h3>An STP against a lump sum, on real NAVs</h3><p>FinLit ran the same STP in three periods. ₹12,00,000 goes into UTI Liquid Fund (Regular Plan, Growth) on the first date, and ₹1,00,000 moves to the index fund on its first NAV date of each of the next 12 months. The lump sum puts all ₹12,00,000 into the index fund on the first date. Both are valued on the date of the last transfer. Load, duty, tax and any gap between the two legs are ignored, and both schemes are used only as data.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>First date to last transfer</th><th>Lump sum NAV</th><th>STP average cost</th><th>STP: index units + liquid balance</th><th>STP total</th><th>Lump sum</th></tr></thead><tbody><tr><td>1 January 2008 to 1 January 2009</td><td>₹38.9092</td><td>₹25.23</td><td>₹9,10,523 + ₹57,766</td><td>₹9,68,288</td><td>₹5,90,489</td></tr><tr><td>2 March 2009 to 2 March 2010</td><td>₹16.8717</td><td>₹27.98</td><td>₹13,39,959 + ₹34,016</td><td>₹13,73,975</td><td>₹22,22,152</td></tr><tr><td>1 January 2020 to 1 January 2021</td><td>₹79.9725</td><td>₹71.64</td><td>₹15,49,496 + ₹30,572</td><td>₹15,80,068</td><td>₹13,88,033</td></tr></tbody></table></div><p>The STP lost less in 2008, when prices fell for most of the year. It earned far less from March 2009, when they rose from the start. In 2020 the market dipped and recovered inside the window, and the STP ended ahead. Three windows show a mechanism, not a frequency: they were picked because they contain a fall, a rise and a dip. An STP's advantage or cost is only the difference between its average purchase price and the price on day one, plus what the source scheme earned meanwhile.</p>"
+   "body_html": "<h3>The three formulas of a withdrawal</h3><p><b>Units redeemed</b> = amount ÷ (NAV × (1 − exit load)). <b>Cost of the units</b> = units redeemed × the price paid for them, taking the oldest units first. <b>Gain</b> = amount received − cost. Everything else about an SWP, from its tax to its survival, follows from these three lines.</p><p>Take 100 units bought at ₹40 and another 100 at ₹50, made-up figures for the arithmetic. A withdrawal of ₹9,000 at a NAV of ₹60 redeems 150 units: all 100 of the first lot and 50 of the second. Their cost is ₹6,500 and the gain is ₹2,500, of which ₹2,000 belongs to the older lot and ₹500 to the newer. If the older lot has passed the holding period for long-term gains and the newer one has not, one withdrawal contains two kinds of gain.</p><h3>Part principal, part gain, on real NAVs</h3><p>The next table uses the printed NAVs of UTI Nifty 50 Index Fund, Regular Plan, Growth option, chosen only because AMFI's site gives a long daily history for it. It is a data example from one scheme and says nothing about any scheme's future. Units are bought on 1 January 2008 at ₹38.9092 and ₹5,000 is redeemed on each date shown. Loads, stamp duty and taxes are left out.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Date of redemption</th><th>NAV</th><th>Units redeemed</th><th>Cost of those units</th><th>Gain or loss inside the ₹5,000</th></tr></thead><tbody><tr><td>1 February 2008</td><td>₹33.6057</td><td>148.78</td><td>₹5,789</td><td>Loss of ₹789</td></tr><tr><td>1 January 2018</td><td>₹67.0513</td><td>74.57</td><td>₹2,901</td><td>Gain of ₹2,099</td></tr><tr><td>1 December 2026</td><td>₹179.6042</td><td>27.84</td><td>₹1,083</td><td>Gain of ₹3,917</td></tr></tbody></table></div><p>The investor sees ₹5,000 each time. The first payment is entirely the investor's own money and books a loss. The last is mostly gain. The share of gain rises as the NAV pulls away from the purchase price, so the tax on a level withdrawal tends to grow over the life of a plan. The split is arithmetic, not a tax computation: equity fund units bought before 1 February 2018 have a special cost rule, explained in <a href=\"/learn/knowledge/market-concepts/taxing-your-investments\">Taxing Your Investments</a>.</p><p>A tax example needs later units. Say the units were bought on 1 January 2020 at ₹79.9725, and ₹5,000 is redeemed on 1 December 2026 at ₹179.6042. The cost is ₹2,226 and the gain ₹2,774, or 55.47% of the payment. Suppose the whole gain is taxed at 12.5%, the rate section 198 of the Income-tax Act, 2025 sets for long-term gains on equity-oriented units above the yearly exemption, and ignore surcharge and cess. The tax is ₹347, which leaves ₹4,653. The same rate on the full ₹5,000 would be ₹625. The difference is what “taxed on the gain only” means in rupees.</p><h3>The order of returns: one set of returns, two orders</h3><p>The danger that poor returns arrive early in a withdrawal plan is called <b>sequence-of-returns risk</b>. FinLit tested it with the first NAV printed in each month from 1 January 2008 to 1 January 2018, which gives 120 monthly changes. ₹10,00,000 buys 25,700.86 units on the first date. A fixed withdrawal is then made on the first NAV date of every later month. No load, stamp duty, securities transaction tax or income tax is counted. The <b>actual order</b> uses the NAVs as printed. The <b>reversed order</b> is FinLit's own construction: the same 120 changes, applied last to first. It starts at the same NAV of ₹38.9092 and multiplies it by the 120 monthly ratios (each month's NAV ÷ the month before) in reverse order. No scheme ever had that path.</p><p>Both paths begin at ₹38.9092 and end at ₹67.0513. Without withdrawals both turn ₹10,00,000 into ₹17,23,276, a growth of 72.33% or 5.59% a year compounded. An investor who only holds cannot tell the two orders apart at the end. An investor who withdraws can. The table shows the value left with ₹8,000 withdrawn each month.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Point in the plan</th><th>Actual order</th><th>Reversed order</th></tr></thead><tbody><tr><td>After 12 months</td><td>₹4,19,232</td><td>₹11,74,043</td></tr><tr><td>After 24 months</td><td>₹5,89,299</td><td>₹11,18,956</td></tr><tr><td>After 60 months</td><td>₹3,51,285</td><td>₹11,66,176</td></tr><tr><td>After 108 months</td><td>₹55,797</td><td>₹16,31,130</td></tr><tr><td>After 120 months</td><td>Nil: ran out at the 117th withdrawal</td><td>₹7,33,268</td></tr></tbody></table></div><p>In the actual order the 2008 fall came first. Within a year the pot was worth ₹4,19,232. The strong rise of 2009 followed, but it acted on a holding that had already given up many units at low prices. The 117th withdrawal, in October 2017, could not be paid in full, and ₹9,28,396 had been paid in all. In the reversed order the fall comes last, on a pot that has already grown: it drops from ₹16,31,130 to ₹7,33,268 in the final year but does not run out. The reversed NAV peaks at ₹154.63 (the first NAV × the last ÷ the lowest in the series) and then falls 56.64%, which is why the ending can be the same.</p><p>At ₹5,000 a month neither order runs out, but the gap remains: ₹6,26,045 against ₹11,04,521, or 9,336.80 units against 16,472.78. The smaller withdrawal gives the order of returns less to work on.</p><p>A steady path is a third case. If the same yearly growth of 5.59% had arrived evenly (compounded, so that twelve months give exactly that rate), ₹8,000 a month would have left ₹4,50,330 after ten years and could have been paid for 185 months; ₹5,000 a month would have left ₹9,27,685. A plan checked only against an average return misses the whole range between nil and ₹7,33,268.</p><h3>The level amount that empties the pot exactly</h3><p>A 2020 paper by E. Dante Suarez in Financial Services Review makes the point as a rule: for any series of returns there is one, and only one, constant withdrawal that takes a starting balance to a chosen ending balance in a given time. For an SWP that ends at zero, the formula is the units held at the start divided by the sum of 1 ÷ NAV over the withdrawal dates. The sum is 3.2728 for the actual order and 1.8456 for the reversed one.</p><p>The answers are ₹7,853 a month in the actual order and ₹13,925 in the reversed order, from the same ₹10,00,000 and the same total growth. The figure exists only in hindsight, because it needs every NAV of the ten years. It is a measure of how much the order mattered, not a rate anyone could have known at the start, and FinLit found no official source that gives such a rate.</p><h3>A steady return, and why it flatters</h3><p>Many illustrations use one constant rate. At an assumed 8% a year, divided by 12 and earned every month, with the withdrawal at each month's end, ₹10,00,000 paying ₹8,000 a month still holds ₹7,56,072 after 120 months and pays for 269 months. In month one the growth is ₹6,667, so a withdrawal of that size would leave the balance level and anything above it eats into the balance. The arithmetic is correct and the assumption is not real: no market pays the same return each month. The growth of money going in is on <a href=\"/learn/tools/sip-calculator\">FinLit's SIP calculator</a>, which uses the same annual-divided-by-12 convention by default. The money needed for a retirement with rising expenses is worked out on <a href=\"/learn/economy/retiring-early-and-inflation\">retiring early and inflation</a> and is not repeated here.</p><h3>The flex transfer</h3><p>Assume a Flex STP of ₹10,000 at its sixth transfer. The line to reach is ₹10,000 × 6 = ₹60,000. If the units built so far are worth ₹45,000 after a fall, the formula gives ₹15,000; if they are worth ₹52,000 it gives ₹8,000. If they are worth ₹66,000, the holding is ₹6,000 above the line, and a Swing STP moves that excess back.</p><h3>An STP against a lump sum, on real NAVs</h3><p>FinLit ran the same STP in three periods. ₹12,00,000 goes into UTI Liquid Fund (Regular Plan, Growth) on the first date, and ₹1,00,000 moves to the index fund on its first NAV date of each of the next 12 months. The lump sum puts all ₹12,00,000 into the index fund on the first date. Both are valued on the date of the last transfer. Load, duty, tax and any gap between the two legs are ignored, and both schemes are used only as data.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>First date to last transfer</th><th>Lump sum NAV</th><th>STP average cost</th><th>STP: index units + liquid balance</th><th>STP total</th><th>Lump sum</th></tr></thead><tbody><tr><td>1 January 2008 to 1 January 2009</td><td>₹38.9092</td><td>₹25.23</td><td>₹9,10,523 + ₹57,766</td><td>₹9,68,288</td><td>₹5,90,489</td></tr><tr><td>2 March 2009 to 2 March 2010</td><td>₹16.8717</td><td>₹27.98</td><td>₹13,39,959 + ₹34,016</td><td>₹13,73,975</td><td>₹22,22,152</td></tr><tr><td>1 January 2020 to 1 January 2021</td><td>₹79.9725</td><td>₹71.64</td><td>₹15,49,496 + ₹30,572</td><td>₹15,80,068</td><td>₹13,88,033</td></tr></tbody></table></div><p>The STP lost less in 2008, when prices fell for most of the year. It earned far less from March 2009, when they rose from the start. In 2020 the market dipped and recovered inside the window, and the STP ended ahead. Three windows show a mechanism, not a frequency: they were picked because they contain a fall, a rise and a dip. An STP's advantage or cost is only the difference between its average purchase price and the price on day one, plus what the source scheme earned meanwhile.</p>"
   },
   {
    "key": "india",
    "title": "India-specific framework",
    "access": "paid",
    "lead": "SEBI's Master Circular of 20 March 2026 governs NAVs, loads and payouts for both plans; a circular of 17 July 2026 extends them to demat units by 31 January and 30 April 2027; gains fall under the Income-tax Act, 2025.",
-   "body_html": "<h3>The securities rules that apply today</h3><p>No single SEBI circular is devoted to SWPs or STPs. The rules sit in several places. The SEBI (Mutual Funds) Regulations, 2026, in force since 1 April 2026, count systematic withdrawals and transfers among the transactions a consolidated account statement has to show. The Master Circular for Mutual Funds of 20 March 2026 (HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026) holds the working rules: the cut-off times and NAVs in para 9.4, loads in para 9.2 and para 11.7, payouts in para 15.3 and para 15.4, two-factor authentication in para 17.4.5 and the suspension for minors in para 15.13.4. The table below lists them. Where only the consolidated text was read, it says so instead of giving a start date.</p><p>The para 9.4 cut-off times do not apply to international schemes, or to transactions in units carried out on a recognised stock exchange. The second exception matters for demat units, whose transfers run through the exchange platform.</p><h3>Exit load in a plan</h3><p>An SWP or STP gives no exemption from exit load. DSP Liquid Fund's scheme document applies its graded load to normal purchases and to SIP, STP and SWP transactions alike: 0.0070% on day 1, falling to 0.0045% on day 6 and nil from day 7. SEBI requires liquid funds to charge investors who leave within 7 calendar days, on a scale set by AMFI. So a daily STP that begins the day after money enters a liquid fund pays a small load on its first transfers: ₹7 on ₹1,00,000 at the day 1 rate.</p><p>Longer load periods matter more at the other end. Mahindra Manulife Mid Cap Fund charges 1% on units redeemed within 3 months of allotment. Every STP instalment into such a scheme begins its own 3 months, so an investor who redeems soon after the last transfer pays on the recent units and not on the old ones. On a NAV of ₹50, a load of 1% (both assumed here) cuts the price received to ₹49.50. A payment of ₹5,000 after load would need 101.01 units instead of 100; if 100 units are redeemed, ₹4,950 arrives. Which of the two applies depends on the scheme's terms.</p><p>The documents differ on which load governs a plan. PPFAS and DSP Liquid Fund use the load in force when the plan is registered. Franklin Templeton uses the target scheme's load on the date the STP is registered. HDFC Mutual Fund uses the date of allotment for lump-sum units and the date of registration for units that came through a SIP or STP. SEBI's own rule is that any new or higher load applies only to future investments. <a href=\"/learn/knowledge/mutual-funds/exit-load-redemption-and-settlement\">Exit Load, Redemption and Settlement</a> covers how loads are set and capped.</p><h3>Demat units: in force, but not yet available</h3><p>Units can be held in a statement of account with the fund house, or in demat form, as electronic securities with a depository. SEBI's circular of 17 July 2026 (HO/47/14/13(2)2026-MRD-POD2/I/16590/2026) says that the standing-instruction facility was not available for demat units, and extends it. The circular took effect at once. The facility did not. It arrives in two phases, with the depositories responsible for both:</p><ul><li><b>Phase I, by 31 January 2027:</b> unit-based plans, meaning a fixed number of units redeemed at each interval, either for payout or to purchase units of another scheme of the same fund house.</li><li><b>Phase II, by 30 April 2027:</b> amount-based plans, meaning a fixed rupee amount at each interval.</li></ul><p>As of 24 December 2026 neither date has arrived, so a demat holder still gives a separate instruction for every withdrawal or transfer. The consultation paper describes the route: a delivery instruction slip to the depository participant, or two-factor authentication, or an authority given to the broker; then orders on the exchange platform, settlement through the clearing corporation, and confirmation by the registrar.</p><p>Phase I will not reproduce what statement-of-account holders have. The consultation paper itself called it only a subset of the plans in use, because a fixed number of units gives a varying rupee income. The paper also listed appreciation-based switches and Swing STP as variants the second phase could allow; the circular names only the amount-based form.</p><p>The circular directed the depositories to publish a joint standard framework on their websites by 31 October 2026. National Securities Depository Limited (NSDL) sent an operational framework to its participants on 30 October 2026 (circular NSDL/POLICY/2026/0171). It lists officials of both depositories, the exchanges, their clearing corporations and two registrars as taking part. FinLit read that copy; cdslindia.com refused the request. Its main terms:</p><ul><li><b>One mandate.</b> The holder gives it once, on paper or online, through the depository participant, or on an exchange's mutual fund platform through a broker or distributor. The holder confirms it by a one-time password. In a joint account the messages go to the first holder only.</li><li><b>No changes.</b> A mandate cannot be modified. A new amount, date or scheme takes a cancellation and a fresh mandate.</li><li><b>Stopping or pausing.</b> A mandate can be cancelled or paused until 3 days before the next instalment.</li><li><b>A failed instalment.</b> The depository does not try it again, and the holder is told by the body where it failed.</li><li><b>Schemes left out.</b> No SWP or transfer out from closed-ended schemes, or from ELSS, children's and retirement schemes during lock-in, and no transfer into liquid or overnight schemes.</li></ul><p>The framework prints no start date for the service, so the two dates in SEBI's circular still stand. How demat accounts and depositories work is explained in <a href=\"/learn/knowledge/market-concepts/demat-depositories-and-settlement\">Demat Accounts, Depositories and How a Share Trade Settles</a>.</p><h3>Locking a folio, and what it does to a plan</h3><p>SEBI's circular of 6 March 2026 (HO/24/12/12(5)2026-IMD-SEC-1/I/6373/2026), in force since 30 April 2026, created a voluntary lock, or debit freeze, for mutual fund folios in both demat and statement-of-account form. While a folio is locked no units are to be debited from it. In the first phase the registrars offer the lock through the MF Central platform, to investors whose KYC is complete and who have a valid email address and mobile number. The circular leaves the list of permitted transactions to AMFI and requires each fund house to print the effects in its SAI.</p><p>The documents of DSP, Franklin Templeton, ICICI Prudential, Nippon India, PPFAS and UTI offer the lock to individual investors only, resident or non-resident. It is used by the first or sole holder of a folio held singly or on an “anyone or survivor” basis. The six documents also say the same thing about these plans. An SWP or STP registered <b>before</b> the lock continues while the folio is locked. A <b>new</b> SWP or STP cannot be registered, and a one-time redemption or switch cannot be made, until the folio is unlocked. A lock therefore does not stop a running plan: units go on leaving on each date. For demat units MF Central sends the holder to the depositories' own lock services. On FinLit's reading, stopping a running plan takes a cancellation of the plan itself, with the fund house's notice.</p><h3>How each withdrawal and transfer is taxed</h3><p>The Income-tax Act, 2025, in force since 1 April 2026, taxes a capital gain in the tax year in which the transfer of the asset takes place (section 67). The gain is the consideration received less the cost of acquisition and the expenses of the transfer (section 72). SBI Mutual Fund's document draws the link in plain terms: an SWP redeems units for the amount withdrawn, so it is treated as capital gains for tax. An STP's first leg is a redemption too, and is treated the same way even though no money reaches the investor's bank account.</p><p>Four points decide the tax on a particular payment:</p><ul><li><b>Which units.</b> The oldest first. Section 67 sets first in, first out for securities in a depository, for both cost and holding period.</li><li><b>How long they were held.</b> Units count as short-term up to 24 months, or up to 12 months for an equity-oriented fund and for securities listed in India. The clock runs separately for each lot, and each STP instalment begins a new clock in the target scheme.</li><li><b>What the scheme holds.</b> A Specified Mutual Fund, one with more than 65% of its proceeds in debt and money market instruments, or a fund with 65% or more in such funds, is treated differently: gains on units acquired on or after 1 April 2023 are always short-term, however long they are held. On FinLit's reading a liquid fund, which holds such instruments, falls here, so the first leg of a liquid-to-equity STP yields short-term gains.</li><li><b>What the year's other gains and losses are.</b> A short-term loss can be set off against any capital gain of the year, a long-term loss only against long-term gains, and neither against other income. A loss left over is carried forward under section 111 for up to eight tax years, on the same terms.</li></ul><p>The rates and the yearly exemption are on <a href=\"/learn/economy/income-tax-and-capital-gains\">income tax and capital gains</a>, and the method for funds is in <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a>. They apply to an SWP exactly as to any other redemption; there is no separate rate for systematic plans.</p><p>The gain in the first leg of a liquid-to-equity STP is usually small. In the 2008 example, the first transfer of ₹1,00,000 contained a gain of ₹685 and the twelfth ₹8,175, since the liquid units had by then grown for a year. Twelve transfers are still twelve entries in the year's capital gains statement. In the other direction, from equity to a liquid fund, each transfer can carry a much larger gain.</p><p><b>Tax deducted at source.</b> Section 393 requires 10% to be deducted on income from mutual fund units paid to a resident above ₹10,000, but not where the income is of the nature of capital gain. A resident therefore receives SWP payments without deduction and reports the gains in the return. UTI Mutual Fund's document says the same. For a non-resident, tax is deducted from the gain in each redemption at the rates the Finance Act, 2026 sets, so the amount received is smaller; see <a href=\"/learn/knowledge/market-concepts/investing-in-india-as-an-nri\">Investing in India as an NRI</a>.</p><p><b>Securities transaction tax and stamp duty.</b> A redemption from an equity-oriented fund also carries securities transaction tax, which cannot be deducted in computing the gain. The rate is 0.001% of the value, paid by the seller: ₹1 on ₹1,00,000. The charge sits in section 98 of the Finance (No. 2) Act, 2004. The Finance Act, 2013 cut the rate for units sold to the fund from 0.25% to 0.001% from 1 June 2013, and the documents of UTI and ICICI Prudential of 30 June 2026 still print 0.001%. The Finance Act, 2026 changed that section only for options and futures. Stamp duty falls on the purchase leg of an STP and not on any redemption. The Finance Act, 2019 added article 56A to the Indian Stamp Act, 1899, with a duty of 0.005% on the issue of a security other than a debenture; SEBI's FAQ prints the same rate from 1 July 2020 and says that all mutual fund business is covered.</p><h3>What a fund house may say about an SWP</h3><p>SEBI wrote to fund houses on 3 March 2023 (letter IMD/SEC4/OW/P/2023/9448/1) to stop using illustrations that would lead investors to believe they will receive fixed returns, and named one kind: showing an SWP as a multiple of a SIP. It also objected to illustrations of future returns built on assumptions and projections. The letter remains in SEBI's compilation of 20 March 2026. In an earlier letter, of 31 May 2017, SEBI had noted that investor education gave too little attention to STPs and SWPs, and advised that AMFI and mutual funds may create awareness of them.</p><p>The Common Advertisement Code that SEBI issued on 18 December 2026 will add standard warnings, reporting of advertisements and prior approval for celebrity advertisements. It is due to apply from 8 April 2027, on top of the existing chapter on mutual fund advertising, and so to any promotion of these plans.</p><h3>When redemptions stop</h3><p>An SWP depends on the scheme being open for redemption. SEBI allows a fund house to restrict redemptions only in a systemic crisis or event, for up to 10 working days in any 90 calendar days, and requests up to ₹2 lakh are outside the restriction. A scheme being wound up is a different matter: under regulation 37 of the 2026 Regulations it stops issuing and redeeming units from the publication of the notice. Trustees who wind up a scheme on their own view of events need the consent of unitholders by a simple majority of those voting, with the result published within 45 days. The Franklin Templeton case below shows what that means for a plan already running. A merger is different again: SEBI's model notice for one says that the SIP, STP and SWP registrations of investors who stay continue in the surviving scheme without a new registration.</p>"
+   "body_html": "<h3>The securities rules that apply today</h3><p>No single SEBI circular is devoted to SWPs or STPs. The rules sit in several places. The SEBI (Mutual Funds) Regulations, 2026, in force since 1 April 2026, count systematic withdrawals and transfers among the transactions a consolidated account statement has to show. The Master Circular for Mutual Funds of 20 March 2026 (HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026) holds the working rules: the cut-off times and NAVs in para 9.4, loads in para 9.2 and para 11.7, payouts in para 15.3 and para 15.4, two-factor authentication in para 17.4.5 and the suspension for minors in para 15.13.4. The table below lists them. Where only the consolidated text was read, it says so instead of giving a start date.</p><p>The para 9.4 cut-off times do not apply to international schemes, or to transactions in units carried out on a recognised stock exchange. The second exception matters for demat units, whose transfers run through the exchange platform.</p><h3>Exit load in a plan</h3><p>An SWP or STP gives no exemption from exit load. DSP Liquid Fund's scheme document applies its graded load to normal purchases and to SIP, STP and SWP transactions alike: 0.0070% on day 1, falling to 0.0045% on day 6 and nil from day 7. SEBI requires liquid funds to charge investors who leave within 7 calendar days, on a scale set by AMFI. So a daily STP that begins the day after money enters a liquid fund pays a small load on its first transfers: ₹7 on ₹1,00,000 at the day 1 rate.</p><p>Longer load periods matter more at the other end. Mahindra Manulife Mid Cap Fund charges 1% on units redeemed within 3 months of allotment. Every STP instalment into such a scheme begins its own 3 months, so an investor who redeems soon after the last transfer pays on the recent units and not on the old ones. On a NAV of ₹50, a load of 1% (both assumed here) cuts the price received to ₹49.50. A payment of ₹5,000 after load would need 101.01 units instead of 100; if 100 units are redeemed, ₹4,950 arrives. Which of the two applies depends on the scheme's terms.</p><p>The documents differ on which load governs a plan. PPFAS and DSP Liquid Fund use the load in force when the plan is registered. Franklin Templeton uses the target scheme's load on the date the STP is registered. HDFC Mutual Fund uses the date of allotment for lump-sum units and the date of registration for units that came through a SIP or STP. SEBI's own rule is that any new or higher load applies only to future investments. <a href=\"/learn/knowledge/mutual-funds/exit-load-redemption-and-settlement\">Exit Load, Redemption and Settlement</a> covers how loads are set and capped.</p><h3>Demat units: in force, but not yet available</h3><p>Units can be held in a statement of account with the fund house, or in demat form, as electronic securities with a depository. SEBI's circular of 17 July 2026 (HO/47/14/13(2)2026-MRD-POD2/I/16590/2026) says that the standing-instruction facility was not available for demat units, and extends it. The circular took effect at once. The facility did not. It arrives in two phases, with the depositories responsible for both:</p><ul><li><b>Phase I, by 31 January 2027:</b> unit-based plans, meaning a fixed number of units redeemed at each interval, either for payout or to purchase units of another scheme of the same fund house.</li><li><b>Phase II, by 30 April 2027:</b> amount-based plans, meaning a fixed rupee amount at each interval.</li></ul><p>As of 24 December 2026 neither date has arrived, so a demat holder still gives a separate instruction for every withdrawal or transfer. The consultation paper describes the route: a delivery instruction slip to the depository participant, or two-factor authentication, or an authority given to the broker; then orders on the exchange platform, settlement through the clearing corporation, and confirmation by the registrar.</p><p>Phase I will not reproduce what statement-of-account holders have. The consultation paper itself called it only a subset of the plans in use, because a fixed number of units gives a varying rupee income. The paper also listed appreciation-based switches and Swing STP as variants the second phase could allow; the circular names only the amount-based form.</p><p>The circular directed the depositories to publish a joint standard framework on their websites by 31 October 2026. National Securities Depository Limited (NSDL) sent an operational framework to its participants on 30 October 2026 (circular NSDL/POLICY/2026/0171). It lists officials of both depositories, the exchanges, their clearing corporations and two registrars as taking part. FinLit read that copy; cdslindia.com refused the request. Its main terms:</p><ul><li><b>One mandate.</b> The holder gives it once, on paper or online, through the depository participant, or on an exchange's mutual fund platform through a broker or distributor. The holder confirms it by a one-time password. In a joint account the messages go to the first holder only.</li><li><b>No changes.</b> A mandate cannot be modified. A new amount, date or scheme takes a cancellation and a fresh mandate.</li><li><b>Stopping or pausing.</b> A mandate can be cancelled or paused until 3 days before the next instalment.</li><li><b>A failed instalment.</b> The depository does not try it again, and the holder is told by the body where it failed.</li><li><b>Schemes left out.</b> No SWP or transfer out from closed-ended schemes, or from ELSS, children's and retirement schemes during lock-in, and no transfer into liquid or overnight schemes.</li></ul><p>The framework prints no start date for the service, so the two dates in SEBI's circular still stand. How demat accounts and depositories work is explained in <a href=\"/learn/knowledge/market-concepts/demat-depositories-and-settlement\">Demat Accounts, Depositories and How a Share Trade Settles</a>.</p><h3>Locking a folio, and what it does to a plan</h3><p>SEBI's circular of 6 March 2026 (HO/24/12/12(5)2026-IMD-SEC-1/I/6373/2026), in force since 30 April 2026, created a voluntary lock, or debit freeze, for mutual fund folios in both demat and statement-of-account form. While a folio is locked no units are to be debited from it. In the first phase the registrars offer the lock through the MF Central platform, to investors whose KYC is complete and who have a valid email address and mobile number. The circular leaves the list of permitted transactions to AMFI and requires each fund house to print the effects in its SAI.</p><p>The documents of DSP, Franklin Templeton, ICICI Prudential, Nippon India, PPFAS and UTI offer the lock to individual investors only, resident or non-resident. It is used by the first or sole holder of a folio held singly or on an “anyone or survivor” basis. The six documents also say the same thing about these plans. An SWP or STP registered <b>before</b> the lock continues while the folio is locked. A <b>new</b> SWP or STP cannot be registered, and a one-time redemption or switch cannot be made, until the folio is unlocked. A lock therefore does not stop a running plan: units go on leaving on each date. For demat units MF Central sends the holder to the depositories' own lock services. On FinLit's reading, stopping a running plan takes a cancellation of the plan itself, with the fund house's notice.</p><h3>How each withdrawal and transfer is taxed</h3><p>The Income-tax Act, 2025, in force since 1 April 2026, taxes a capital gain in the tax year in which the transfer of the asset takes place (section 67). The gain is the consideration received less the cost of acquisition and the expenses of the transfer (section 72). SBI Mutual Fund's document draws the link in plain terms: an SWP redeems units for the amount withdrawn, so it is treated as capital gains for tax. An STP's first leg is a redemption too, and is treated the same way even though no money reaches the investor's bank account.</p><p>Four points decide the tax on a particular payment:</p><ul><li><b>Which units.</b> The oldest first. Section 67 sets first in, first out for securities in a depository, for both cost and holding period.</li><li><b>How long they were held.</b> Units count as short-term up to 24 months, or up to 12 months for an equity-oriented fund and for securities listed in India. Specified Mutual Fund units bought on or after 1 April 2023 are always short-term. The clock runs separately for each lot, and each STP instalment begins a new clock in the target scheme.</li><li><b>What the scheme holds.</b> A Specified Mutual Fund, one with more than 65% of its proceeds in debt and money market instruments, or a fund with 65% or more in such funds, is treated differently: gains on units acquired on or after 1 April 2023 are always short-term, however long they are held. On FinLit's reading a liquid fund, which holds such instruments, falls here, so the first leg of a liquid-to-equity STP yields short-term gains.</li><li><b>What the year's other gains and losses are.</b> A short-term loss can be set off against any capital gain of the year, a long-term loss only against long-term gains, and neither against other income. A loss left over is carried forward under section 111 for up to eight tax years, on the same terms.</li></ul><p>The rates and the yearly exemption are on <a href=\"/learn/economy/income-tax-and-capital-gains\">income tax and capital gains</a>, and the method for funds is in <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a>. They apply to an SWP exactly as to any other redemption; there is no separate rate for systematic plans.</p><p>The gain in the first leg of a liquid-to-equity STP is usually small. In the 2008 example, the first transfer of ₹1,00,000 contained a gain of ₹685 and the twelfth ₹8,175, since the liquid units had by then grown for a year. Twelve transfers are still twelve entries in the year's capital gains statement. In the other direction, from equity to a liquid fund, each transfer can carry a much larger gain.</p><p><b>Tax deducted at source.</b> Section 393 requires 10% to be deducted on income from mutual fund units paid to a resident above ₹10,000, but not where the income is of the nature of capital gain. A resident therefore receives SWP payments without deduction and reports the gains in the return. UTI Mutual Fund's document says the same. For a non-resident, tax is deducted from the gain in each redemption at the rates the Finance Act, 2026 sets, so the amount received is smaller; see <a href=\"/learn/knowledge/market-concepts/investing-in-india-as-an-nri\">Investing in India as an NRI</a>.</p><p><b>Securities transaction tax and stamp duty.</b> A redemption from an equity-oriented fund also carries securities transaction tax, which cannot be deducted in computing the gain. The rate is 0.001% of the value, paid by the seller: ₹1 on ₹1,00,000. The charge sits in section 98 of the Finance (No. 2) Act, 2004. The Finance Act, 2013 cut the rate for units sold to the fund from 0.25% to 0.001% from 1 June 2013, and the documents of UTI and ICICI Prudential of 30 June 2026 still print 0.001%. The Finance Act, 2026 changed that section only for options and futures. Stamp duty falls on the purchase leg of an STP and not on any redemption. The Finance Act, 2019 added article 56A to the Indian Stamp Act, 1899, with a duty of 0.005% on the issue of a security other than a debenture; SEBI's FAQ prints the same rate from 1 July 2020 and says that all mutual fund business is covered.</p><h3>What a fund house may say about an SWP</h3><p>SEBI wrote to fund houses on 3 March 2023 (letter IMD/SEC4/OW/P/2023/9448/1) to stop using illustrations that would lead investors to believe they will receive fixed returns, and named one kind: showing an SWP as a multiple of a SIP. It also objected to illustrations of future returns built on assumptions and projections. The letter remains in SEBI's compilation of 20 March 2026. In an earlier letter, of 31 May 2017, SEBI had noted that investor education gave too little attention to STPs and SWPs, and advised that AMFI and mutual funds may create awareness of them.</p><p>The Common Advertisement Code that SEBI issued on 18 December 2026 will add standard warnings, reporting of advertisements and prior approval for celebrity advertisements. It is due to apply from 8 April 2027, on top of the existing chapter on mutual fund advertising, and so to any promotion of these plans.</p><h3>When redemptions stop</h3><p>An SWP depends on the scheme being open for redemption. SEBI allows a fund house to restrict redemptions only in a systemic crisis or event, for up to 10 working days in any 90 calendar days, and requests up to ₹2 lakh are outside the restriction. A scheme being wound up is a different matter: under regulation 37 of the 2026 Regulations it stops issuing and redeeming units from the publication of the notice. Trustees who wind up a scheme on their own view of events need the consent of unitholders by a simple majority of those voting, with the result published within 45 days. The Franklin Templeton case below shows what that means for a plan already running. A merger is different again: SEBI's model notice for one says that the SIP, STP and SWP registrations of investors who stay continue in the surviving scheme without a new registration.</p>"
   },
   {
    "key": "global",
@@ -95,8 +95,8 @@
    "key": "sources",
    "title": "Sources and methodology",
    "access": "free",
-   "lead": "FinLit built this document on 24 December 2026 from SEBI, AMFI, Parliament, Gazette and Supreme Court texts, fund house filings, foreign official pages and two journals, and computed every example in code.",
-   "body_html": "<p>The rules come from SEBI's Master Circular of 20 March 2026, the SEBI (Mutual Funds) Regulations, 2026, the circular of 17 July 2026 with its consultation paper and Working Group report, NSDL's framework of 30 October 2026, and SEBI's published letters and FAQs. The tax text is the Income-tax Bill, 2025 as passed by both Houses, enacted as the Income-tax Act, 2025, and the Finance Act, 2026. The Finance Act, 2013, which set the securities transaction tax rate, was read as passed by Parliament (Bill No. 18-F of 2013, assented to on 10 May 2013). FinLit checked that the 2026 Act does not amend sections 2(101), 67, 72, 76, 90, 108 to 111 or 196 to 198 of the Income-tax Act, 2025, and that its change to section 393 leaves serial number 4 of the tables, on fund units, as it was. Fund house terms come from documents filed on AMFI's portal, each dated by the day it prints, and are examples of practice. All were read on 24 December 2026.</p><p>The NAVs come from AMFI's NAV history page, which prints a date on each row but no release date, so the source is dated by its last NAV. The series is the first NAV printed in each month. The highest and lowest daily NAVs of 2008 and of early 2020, and the liquid fund NAVs of the STP examples, were read again from that page on the same day. Scheme names are today's; the schemes' names and loads in 2008 were not checked. The scheme is used because its history is long, and its use is not a view on it.</p><p>Every example was computed in code. The withdrawal runs assume a purchase on the first NAV date, a fixed withdrawal on the first NAV date of each later month, and no load, stamp duty, securities transaction tax or income tax. The reversed series is FinLit's own, made from the same 120 monthly changes. The amounts of ₹5,000, ₹8,000, ₹10,00,000 and ₹12,00,000, the 8% rate and the made-up lots are inputs chosen for the examples.</p><p>Not covered or not verified, and why: the other depository's copy of the framework for demat units (cdslindia.com refused the request, so the terms given are from NSDL's circular of 30 October 2026); the number or value of SWPs and STPs in India (no official figure found); any fixed withdrawal rate (no official source found); the final total repaid by the six Franklin Templeton schemes; any single rule or number of days between the two legs of an STP (fund houses word it differently); and SEBI's older circulars, which were read through the Master Circular. Only the first page of SEBI's list of circulars was read, with titles from 23 December 2026 back to 27 October 2026; the months before it were not searched there. The Master Circular of 20 March 2026 covers what came before that date. Its consultations were read back to 11 August 2026 and earlier ones were looked for by web search only, so a consultation may be missing.</p>"
+   "lead": "FinLit built this document on 24 December 2026 from SEBI, AMFI, Parliament, Gazette and Supreme Court texts, fund house filings, foreign official pages and two journals, and computed its own examples in code.",
+   "body_html": "<p>The rules come from SEBI's Master Circular of 20 March 2026, the SEBI (Mutual Funds) Regulations, 2026, the circular of 17 July 2026 with its consultation paper and Working Group report, NSDL's framework of 30 October 2026, and SEBI's published letters and FAQs. The tax text is the Income-tax Bill, 2025 as passed by both Houses, enacted as the Income-tax Act, 2025, and the Finance Act, 2026. The Finance Act, 2013, which set the securities transaction tax rate, was read as passed by Parliament (Bill No. 18-F of 2013, assented to on 10 May 2013). FinLit checked that the 2026 Act does not amend sections 2(101), 67, 72, 76, 90, 108 to 111 or 196 to 198 of the Income-tax Act, 2025, and that its change to section 393 leaves serial number 4 of the tables, on fund units, as it was. Fund house terms come from documents filed on AMFI's portal, each dated by the day it prints, and are examples of practice. All were read on 24 December 2026.</p><p>The NAVs come from AMFI's NAV history page, which prints a date on each row but no release date, so the source is dated by its last NAV. The series is the first NAV printed in each month. The highest and lowest daily NAVs of 2008 and of early 2020, and the liquid fund NAVs of the STP examples, were read again from that page on the same day. Scheme names are today's; the schemes' names and loads in 2008 were not checked. The scheme is used because its history is long, and its use is not a view on it.</p><p>FinLit's own examples were computed in code. The withdrawal runs assume a purchase on the first NAV date, a fixed withdrawal on the first NAV date of each later month, and no load, stamp duty, securities transaction tax or income tax. The reversed series is FinLit's own, made from the same 120 monthly changes. The amounts of ₹5,000, ₹8,000, ₹10,00,000 and ₹12,00,000, the 8% rate and the made-up lots are inputs chosen for the examples.</p><p>Not covered or not verified, and why: the other depository's copy of the framework for demat units (cdslindia.com refused the request, so the terms given are from NSDL's circular of 30 October 2026); the number or value of SWPs and STPs in India (no official figure found); any fixed withdrawal rate (no official source found); the final total repaid by the six Franklin Templeton schemes; any single rule or number of days between the two legs of an STP (fund houses word it differently); and most of SEBI's older circulars, which were read only through a master circular; the ones in the source list were read directly. Only the first page of SEBI's list of circulars was read, with titles from 23 December 2026 back to 27 October 2026; the months before it were not searched there. The Master Circular of 20 March 2026 covers what came before that date. Its consultations were read back to 11 August 2026 and earlier ones were looked for by web search only, so a consultation may be missing.</p>"
   }
  ],
  "sources": [
@@ -485,6 +485,87 @@
    "section": "s.3(b)",
    "url": "https://indiacode.gov.in/server/api/core/bitstreams/556bf6b5-ea49-42db-a2e5-4f1a4c3c6b35/content",
    "published": "2024-08-16",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s90",
+   "publisher": "SEBI",
+   "document": "SEBI letter No. IMD/SEC4/OW/P/2023/9448/1 of 3 March 2023, Compliance with Advertisement Code, as reproduced in SEBI's compilation of policy letters as on March 20, 2026",
+   "section": "item 104",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/mar-2026/Policy%20related%20Letters%20and%20Emails%20issued%20by%20SEBI%20as%20on%20March%2020%202026_p.pdf",
+   "published": "2023-03-03",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s91",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 1996 (consolidated, with footnotes)",
+   "section": "reg 36(4) with its Explanation, 39(3), 51A and footnotes 173, 182, 255",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768571780322.pdf",
+   "published": "2025-11-01",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s92",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/IMD/CIR No.4/168230/09, transparency in payment of commission and load structure",
+   "section": "whole",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1289885073854.pdf",
+   "published": "2009-06-30",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s94",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/IMD/CIR No.11/78450/06 of 11 October 2006: Uniform cut-off timings for applicability of NAV",
+   "section": "paras 3, 5(2), 6(3), 7 and 11",
+   "url": "https://www.sebi.gov.in/legal/circulars/oct-2006/uniform-cut-off-timings-for-applicability-of-net-asset-value-nav-of-mutual-fund-scheme-s-plan-s-_14660.html",
+   "published": "2006-10-11",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s95",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/PoD2/P/CIR/2025/56, cut-off timings for overnight schemes",
+   "section": "paras 3-4",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2025/1745324364753.pdf",
+   "published": "2025-04-22",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s96",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/IMD-I DOF1/P/CIR/2022/132: Two-Factor Authentication for transactions in units of Mutual Funds",
+   "section": "paras 1, 2 and 5.1",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2022/1664539414581.pdf",
+   "published": "2022-09-30",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s97",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds SEBI/IMD/MC No.3/10554/2012 of May 11, 2012",
+   "section": "para 14.1.2",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1337083696184.pdf",
+   "published": "2012-05-11",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s98",
+   "publisher": "SEBI",
+   "document": "Circular CIR/IMD/DF/21/2012, Steps to re-energise Mutual Fund Industry",
+   "section": "paras G and N.1",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1347547815927.pdf",
+   "published": "2012-09-13",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s99",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF2/CIR/P/2019/42, Review of Commission, Expenses, Disclosure norms etc.",
+   "section": "paras E and I(2)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2019/1553515852324.pdf",
+   "published": "2019-03-25",
    "read": "2026-12-24"
   }
  ],
@@ -1337,7 +1418,7 @@
   },
   {
    "id": "f97",
-   "text": "Units are short-term if held for not more than 24 months; 12 months for units of an equity-oriented fund and for securities listed on a recognised stock exchange in India.",
+   "text": "Units are short-term if held for not more than 24 months; 12 months for units of an equity-oriented fund and for securities listed on a recognised stock exchange in India. Specified Mutual Fund units acquired on or after 1 April 2023 are always short-term (section 76).",
    "value": 12,
    "unit": "months",
    "source": "s25",
@@ -2576,6 +2657,33 @@
    "source": "s12",
    "locator": "tax section, PDF pages 204 and 208",
    "as_of": "2026-06-30"
+  },
+  {
+   "id": "f2027",
+   "text": "SEBI's Master Circular of 11 May 2012 already set interest at 15% a year for late payment of redemption money and dividend.",
+   "value": 15,
+   "unit": "% a year",
+   "source": "s97",
+   "locator": "para 14.1.2",
+   "as_of": "2012-05-11"
+  },
+  {
+   "id": "f2028",
+   "text": "For purchases of ₹2 lakh or more in schemes other than liquid schemes, the closing NAV of the day the funds are available has applied since 1 October 2012.",
+   "value": 200000,
+   "unit": "₹",
+   "source": "s98",
+   "locator": "paras G and N.1",
+   "as_of": "2012-10-01"
+  },
+  {
+   "id": "f2029",
+   "text": "SIPs registered before 1 August 2009 have carried no entry load since 15 April 2019.",
+   "value": null,
+   "unit": null,
+   "source": "s99",
+   "locator": "paras E and I(2)",
+   "as_of": "2019-04-15"
   }
  ],
  "calcs": [
@@ -7820,6 +7928,32 @@
    "pct": false,
    "indian": true,
    "text": "8,175"
+  },
+  {
+   "id": "fxl",
+   "fn": "amount_for",
+   "args": {
+    "units": 6,
+    "per_unit": 10000
+   },
+   "result": 60000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "60,000"
+  },
+  {
+   "id": "ftm",
+   "fn": "absolute_return",
+   "args": {
+    "start": 83.333,
+    "end": 111.111
+   },
+   "result": 0.3333,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "33.33"
   }
  ],
  "rules": [
@@ -7829,70 +7963,104 @@
    "instrument": "SEBI circular HO/47/14/13(2)2026-MRD-POD2/I/16590/2026, paras 3-7",
    "effective": "2026-07-17",
    "source": "s1",
-   "effective_basis": "issue"
+   "effective_basis": "issue",
+   "applies_to": "Mutual fund investors holding units in demat form who want an SWP, or an STP within the same mutual fund; the depositories carry it out"
   },
   {
    "id": "r2",
-   "rule": "Purchase and switch-in units (including STP instalments) in schemes other than liquid and overnight funds are allotted at the closing NAV of the day the funds are available, cut-off 3:00 pm.",
-   "instrument": "MF Master Circular 2026 para 9.4.3(a); SEBI circular SEBI/HO/IMD/DF2/CIR/P/2020/175 of 17 September 2020, its start moved from 1 January to 1 February 2021 (AMFI release of 31 December 2020)",
+   "rule": "Purchase and switch-in units (including STP instalments) in schemes other than liquid and overnight funds are allotted at the closing NAV of the day the funds are available, cut-off 3:00 pm, whatever the amount. International schemes and transactions on a recognised stock exchange are left out.",
+   "instrument": "MF Master Circular 2026 paras 9.4.3(a) and (c); SEBI circular SEBI/HO/IMD/DF2/CIR/P/2020/175 of 17 September 2020, its start moved from 1 January 2021 to 1 February 2021 (AMFI release of 31 December 2020); for INR 2 lakh or more since 1 October 2012 (SEBI circular CIR/IMD/DF/21/2012 of 13 September 2012, para G)",
    "effective": "2021-02-01",
-   "source": "s22"
+   "source": "s22",
+   "applies_to": "Investors buying or switching into mutual fund schemes other than liquid and overnight funds, whatever the amount; outside: international schemes and transactions on a recognised stock exchange",
+   "other_dates": "1 October 2012 is when the same rule began for applications of INR 2 lakh or more; 1 January 2021 was the first start set for the 2020 circular"
   },
   {
    "id": "r3",
-   "rule": "Redemption and switch-out applications up to 3:00 p.m. get that business day's closing NAV (other than liquid and overnight funds).",
-   "instrument": "MF Master Circular 2026 para 9.4.3(b) Sr 3-4",
-   "effective": "2026-03-20",
-   "source": "s4",
-   "effective_basis": "consolidated"
+   "rule": "Redemption and switch-out applications up to 3:00 p.m. get that business day's closing NAV (other than liquid and overnight funds). International schemes and transactions on a recognised stock exchange are left out.",
+   "instrument": "SEBI circular SEBI/IMD/CIR No.11/78450/06 of 11 October 2006, paras 3, 6(3), 7(1) and 11, which replaced a circular of 19 March 2004 that set the same limit from no later than 25 March 2004; now MF Master Circular 2026 para 9.4.3(b) Sr 3-4 and para 9.4.3(c)",
+   "effective": "2006-10-16",
+   "source": "s94",
+   "applies_to": "Investors redeeming or switching out of mutual fund schemes other than liquid and overnight funds; outside: international schemes and transactions on a recognised stock exchange",
+   "other_dates": "A circular of 19 March 2004, which this one withdrew, set the same 3:00 p.m. rule to begin not later than 25 March 2004"
   },
   {
    "id": "r4",
-   "rule": "Liquid and overnight fund redemptions up to 3:00 p.m. (7:00 p.m. online for overnight funds) get the NAV of the day immediately preceding the next business day.",
-   "instrument": "MF Master Circular 2026 para 9.4.3(b) Sr 1-2; circular SEBI/HO/IMD/PoD2/P/CIR/2025/56 of 22 April 2025",
-   "effective": "2026-03-20",
-   "source": "s4",
-   "effective_basis": "consolidated"
+   "rule": "Liquid fund redemptions up to 3:00 p.m. get the NAV of the day immediately preceding the next business day. International schemes and transactions on a recognised stock exchange are left out.",
+   "instrument": "SEBI circular SEBI/IMD/CIR No.11/78450/06 of 11 October 2006, paras 3, 5(2) and 11; now MF Master Circular 2026 para 9.4.3(b) Sr 1-2 and para 9.4.3(c)",
+   "effective": "2006-10-16",
+   "source": "s94",
+   "applies_to": "Investors redeeming or switching out of liquid funds; outside: international schemes and transactions on a recognised stock exchange"
+  },
+  {
+   "id": "r33",
+   "rule": "Overnight fund redemptions up to 3:00 p.m., or up to 7:00 p.m. online, get the NAV of the day immediately preceding the next business day. The date is that of the 7:00 p.m. limit; the 3:00 p.m. one is older. International schemes and transactions on a recognised stock exchange are left out.",
+   "instrument": "SEBI circular SEBI/HO/IMD/PoD2/P/CIR/2025/56 of 22 April 2025, paras 3 and 4; now MF Master Circular 2026 para 9.4.3(b) Sr 1-2 and para 9.4.3(c)",
+   "effective": "2025-06-01",
+   "source": "s95",
+   "applies_to": "Investors redeeming or switching out of overnight funds, the later time being for online applications; outside: international schemes and transactions on a recognised stock exchange",
+   "other_dates": "1 June 2025 is the start of the 7:00 p.m. online limit; the 3:00 p.m. limit applied to overnight funds before it, from a date FinLit did not read"
   },
   {
    "id": "r5",
    "rule": "In a switch the switch-in amount equals the redemption payout of the switch-out.",
-   "instrument": "MF Master Circular 2026 para 9.4.1(e)-(f)",
-   "effective": "2026-03-20",
-   "source": "s4",
-   "effective_basis": "consolidated"
+   "instrument": "SEBI circular SEBI/IMD/CIR No.11/78450/06 of 11 October 2006, paras 7(2) and 11; now MF Master Circular 2026 para 9.4.1(e)-(f)",
+   "effective": "2006-10-16",
+   "source": "s94",
+   "applies_to": "Investors making a switch transaction from one mutual fund scheme to another"
   },
   {
    "id": "r6",
-   "rule": "Redemption proceeds are paid within 3 working days (5 for schemes with at least 80% permissible overseas assets).",
-   "instrument": "SEBI circular SEBI/HO/IMD/IMD-I DOF2/P/CIR/2022/161 of 25 November 2022, para 2; now MF Master Circular 2026 paras 15.3.1, 15.3.2",
+   "rule": "Redemption proceeds are paid within 3 working days (5 for schemes with at least 80% permissible overseas assets), except in the exceptional circumstances on AMFI's list, which carry their own time limits.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-I DOF2/P/CIR/2022/161 of 25 November 2022, para 2, under reg 53 of the 1996 Regulations as substituted from 14 January 2023; now MF Master Circular 2026 paras 15.3.1 to 15.3.3",
    "effective": "2022-11-25",
    "source": "s44",
-   "effective_basis": "issue"
+   "effective_basis": "issue",
+   "applies_to": "Unitholders redeeming mutual fund units; the longer limit is for schemes investing at least 80% of total assets in permissible overseas investments, and schemes in the exceptional circumstances on AMFI's list follow that list's own limits"
   },
   {
    "id": "r7",
-   "rule": "No entry load on any scheme; exit load is a percentage of NAV, is credited to the scheme, and any increase is prospective only.",
-   "instrument": "MF Master Circular 2026 paras 9.2.2, 11.7.1, 11.7.2, 11.7.4",
+   "rule": "No entry load on any scheme, for investments made from 1 August 2009 (additional purchases and switch-ins included) and SIPs registered from that date. SIPs registered earlier have had none since 15 April 2019.",
+   "instrument": "SEBI circular SEBI/IMD/CIR No.4/168230/09 of 30 June 2009; for SIPs registered earlier, circular SEBI/HO/IMD/DF2/CIR/P/2019/42 of 25 March 2019, para E; now MF Master Circular 2026 para 11.7.1",
+   "effective": "2009-08-01",
+   "source": "s92",
+   "applies_to": "All mutual fund schemes, for investments made from 1 August 2009 (additional purchases and switch-ins included), new schemes launched from that date and SIPs registered from it; SIPs registered earlier are covered from 15 April 2019",
+   "other_dates": "SIPs registered before 1 August 2009 have had no entry load since 15 April 2019, under a later circular"
+  },
+  {
+   "id": "r30",
+   "rule": "Any exit load charged is credited to the scheme.",
+   "instrument": "Reg 51A of the SEBI (Mutual Funds) Regulations, 1996 (footnote 255); now reg 44(3) of the 2026 Regulations and MF Master Circular 2026 para 11.7.2",
+   "effective": "2012-10-01",
+   "source": "s91",
+   "applies_to": "Mutual fund schemes that charge an exit load, for loads charged after the 2012 amendment began"
+  },
+  {
+   "id": "r31",
+   "rule": "Exit load is a percentage of NAV, and a new or higher load applies only to investments made after it.",
+   "instrument": "MF Master Circular 2026 paras 9.2.2 and 11.7.4",
    "effective": "2026-03-20",
    "source": "s4",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "applies_to": "Mutual fund schemes that charge an exit load and their unit holders, whatever the amount subscribed; a new or higher load reaches prospective investments and leaves out earlier ones"
   },
   {
    "id": "r8",
-   "rule": "Liquid funds must levy an exit load on investors leaving within 7 calendar days, on AMFI's graded scale.",
+   "rule": "Liquid funds must levy an exit load on investors leaving within 7 days of investing (7 calendar days in the Master Circular), on AMFI's graded scale. Applies to fresh investments from the start date; earlier investments are left out.",
    "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2019/101 of 20 September 2019, para A-4 (fresh investments from the 30th day after its date, by FinLit's count); now MF Master Circular 2026 para 5.6.5",
    "effective": "2019-10-20",
    "source": "s43",
-   "effective_basis": "count"
+   "effective_basis": "count",
+   "applies_to": "Investors who leave a liquid fund within 7 days of investing, for fresh investments from the 30th day after the circular; earlier investments are left out"
   },
   {
    "id": "r9",
-   "rule": "Two-factor authentication for systematic transactions applies only at registration of the mandate.",
-   "instrument": "MF Master Circular 2026 para 17.4.5",
-   "effective": "2026-03-20",
-   "source": "s4",
-   "effective_basis": "consolidated"
+   "rule": "For online systematic transactions, two-factor authentication applies only at registration of the mandate; offline ones use the signature method.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-I DOF1/P/CIR/2022/132 of 30 September 2022, paras 2 and 5.1 (two-factor authentication for redemptions since 1 June 2022, and since 1 July 2022 on stock exchange platforms); now MF Master Circular 2026 para 17.4.5",
+   "effective": "2023-04-01",
+   "source": "s96",
+   "applies_to": "Unit holders subscribing to or redeeming mutual fund units through mandates or systematic transactions, online or offline; for demat transactions the depositories' own two-factor process is followed",
+   "other_dates": "Two-factor authentication for redemptions themselves began on 1 June 2022, and on 1 July 2022 on stock exchange platforms"
   },
   {
    "id": "r10",
@@ -7900,117 +8068,152 @@
    "instrument": "MF Master Circular 2026 para 15.13.4",
    "effective": "2026-03-20",
    "source": "s4",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "applies_to": "Investments made in the name of a minor through a guardian, with a SIP, STP or SWP instruction running when the minor attains majority"
   },
   {
    "id": "r11",
-   "rule": "Redemption may be restricted only in systemic events, for up to 10 working days in any 90 calendar days, with the first INR 2 lakh unrestricted.",
-   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2016/57 of 31 May 2016, para 4 (new schemes at once, existing schemes from 1 July 2016); now MF Master Circular 2026 para 5.3",
+   "rule": "Redemption from a scheme that already existed on 31 May 2016 may be restricted only in a systemic crisis or event, for up to 10 working days in any 90 days (90 calendar days in the Master Circular), with the first INR 2 lakh of a request unrestricted.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2016/57 of 31 May 2016, para 4(ii); now MF Master Circular 2026 para 5.3",
    "effective": "2016-07-01",
-   "source": "s42"
+   "source": "s42",
+   "other_dates": "31 May 2016 is the date of the circular and divides existing schemes from new ones; the next rule covers new schemes",
+   "applies_to": "Existing mutual fund schemes, meaning those already running at the date of the circular, 31 May 2016, and investors redeeming from them; schemes launched on or after that date are left out"
+  },
+  {
+   "id": "r29",
+   "rule": "Redemption from a scheme launched on or after 31 May 2016 may be restricted only in a systemic crisis or event, for up to 10 working days in any 90 days (90 calendar days in the Master Circular), with the first INR 2 lakh of a request unrestricted.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2016/57 of 31 May 2016, para 4(i); now MF Master Circular 2026 para 5.3",
+   "effective": "2016-05-31",
+   "source": "s42",
+   "applies_to": "Mutual fund schemes launched on or after the date of the circular, 31 May 2016, and investors redeeming from them; schemes already existing then are left out"
   },
   {
    "id": "r14",
-   "rule": "AMCs may offer SWP and STP on Specialized Investment Fund strategies subject to the INR 10 lakh threshold.",
-   "instrument": "MF Master Circular 2026 para 21.4.3",
+   "rule": "AMCs may offer SWP and STP on Specialized Investment Fund strategies subject to the INR 10 lakh threshold, counted for each PAN across all strategies of the fund; accredited investors and an AMC's mandatory investments for designated employees are left out of the threshold.",
+   "instrument": "MF Master Circular 2026 paras 21.4.1 and 21.4.3; SEBI (Mutual Funds) Regulations, 2026, reg 49(1) (the threshold since 1 April 2025, in reg 49X of the 1996 Regulations)",
    "effective": "2026-03-20",
    "source": "s4",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "applies_to": "AMCs offering investment strategies under a Specialized Investment Fund, and investors in them counted at PAN level; accredited investors and an AMC's mandatory investments for designated employees are left out of the threshold",
+   "other_dates": "The INR 10 lakh threshold itself began on 1 April 2025, in reg 49X of the 1996 Regulations; the permission for SWP and STP was read only in the Master Circular"
   },
   {
    "id": "r15",
-   "rule": "Winding up on trustees' opinion needs unitholders' consent by simple majority of those voting; from the notice units are not issued or redeemed.",
-   "instrument": "SEBI (Mutual Funds) Regulations, 2026, regs 36(2)-(5) and 37",
-   "effective": "2026-04-01",
-   "source": "s7",
-   "effective_basis": "consolidated"
+   "rule": "Winding up on trustees' opinion needs unitholders' consent by simple majority of those voting.",
+   "instrument": "Reg 39(3) of the SEBI (Mutual Funds) Regulations, 1996, as substituted (footnote 182); reg 18(15)(c) already required consent, without stating the majority; now regs 36(2)-(5) of the 2026 Regulations",
+   "effective": "2022-01-25",
+   "source": "s91",
+   "applies_to": "Mutual fund schemes to be wound up because of an event that, in the trustees' opinion, requires it, and the unitholders taking part in the vote; winding up by unitholders' resolution or SEBI's direction does not need this consent"
+  },
+  {
+   "id": "r32",
+   "rule": "From the notice of winding up, units are not issued or redeemed.",
+   "instrument": "Reg 40(c) of the SEBI (Mutual Funds) Regulations, 1996; now reg 37(c) of the 2026 Regulations",
+   "effective": "1996-12-09",
+   "source": "s91",
+   "applies_to": "Mutual fund schemes being wound up on the trustees' opinion, by unitholders' resolution or on SEBI's direction, once the newspaper notice is published; the duty is on the trustees or the asset management company"
   },
   {
    "id": "r16",
    "rule": "SWP and STP count as transactions for the consolidated account statement.",
-   "instrument": "SEBI (Mutual Funds) Regulations, 2026, reg 34 Explanation",
-   "effective": "2026-04-01",
-   "source": "s7",
-   "effective_basis": "consolidated"
+   "instrument": "Reg 36(4), Explanation, of the SEBI (Mutual Funds) Regulations, 1996 (footnote 173); now reg 34, Explanation, of the 2026 Regulations",
+   "effective": "2011-08-30",
+   "source": "s91",
+   "applies_to": "Investors in whose folios a transaction has taken place during the month, across the schemes of all mutual funds"
   },
   {
    "id": "r17",
    "rule": "AMCs must not use illustrations implying fixed returns, including showing SWP as a multiple of SIP.",
    "instrument": "SEBI letter IMD/SEC4/OW/P/2023/9448/1 (compilation item 104)",
    "effective": "2023-03-03",
-   "source": "s5",
-   "effective_basis": "issue"
+   "source": "s90",
+   "effective_basis": "issue",
+   "applies_to": "AMCs, which must also advise their distributors not to use such advertisements, presentations, pamphlets and brochures"
   },
   {
    "id": "r18",
-   "rule": "Each SWP or STP-out redemption is a transfer; the gain is consideration less cost, taxed in the tax year of the transfer.",
+   "rule": "Each SWP or STP-out redemption is a transfer; the gain is consideration less cost, taxed in the tax year of the transfer. Replaces sections 45 and 48 of the 1961 Act.",
    "instrument": "Income-tax Act, 2025, ss. 67(1) and 72(1)",
    "effective": "2026-04-01",
-   "source": "s25"
+   "source": "s25",
+   "applies_to": "A person whose units are a capital asset and who transfers them in the tax year, save as otherwise provided in sections 82 to 89"
   },
   {
    "id": "r19",
    "rule": "First in, first out for cost and holding period of securities in a depository.",
    "instrument": "Income-tax Act, 2025, s. 67(7)(c)",
    "effective": "2026-04-01",
-   "source": "s25"
+   "source": "s25",
+   "applies_to": "A person with a beneficial interest in securities held in a depository, where the depository or participant makes the transfer"
   },
   {
    "id": "r20",
-   "rule": "Units are short-term if held for not more than 24 months; the limit is 12 months for units of an equity-oriented fund and for securities listed in India. Replaces section 2(42A) of the 1961 Act (24 months since 23 July 2024).",
-   "instrument": "Income-tax Act, 2025, s. 2(101)",
+   "rule": "Units are short-term if held for not more than 24 months; the limit is 12 months for units of an equity-oriented fund and for securities listed in India. Specified Mutual Fund units acquired on or after 1 April 2023 are left out, as their gains are always short-term. Replaces section 2(42A) of the 1961 Act (24 months since 23 July 2024).",
+   "instrument": "Income-tax Act, 2025, s. 2(101); for the date 23 July 2024: Finance (No. 2) Act, 2024, s. 3(b)",
    "effective": "2026-04-01",
-   "source": "s25"
+   "source": "s25",
+   "other_dates": "23 July 2024 is when the 24-month limit began under the 1961 Act; 1 April 2023 is the purchase date from which units are left out",
+   "applies_to": "An assessee holding a capital asset; the shorter limit is for a security listed in a recognised stock exchange in India, a unit of the Unit Trust of India, a unit of an equity-oriented fund or a zero-coupon bond. Specified Mutual Fund units acquired on or after 1 April 2023 are left out, being short-term however long held"
   },
   {
    "id": "r21",
    "rule": "Specified Mutual Fund units acquired on or after 1 April 2023: gains always short-term. Replaces section 50AA of the 1961 Act.",
    "instrument": "Income-tax Act, 2025, s. 76",
    "effective": "2026-04-01",
-   "source": "s25"
+   "source": "s25",
+   "other_dates": "1 April 2023 is the purchase date from which units are covered, not a second start",
+   "applies_to": "Holders of units of a Specified Mutual Fund acquired on or after 1 April 2023: a fund investing more than 65% of its total proceeds in debt and money market instruments, or 65% or more in units of such a fund"
   },
   {
    "id": "r23",
    "rule": "Tax is not deducted at source from a resident's mutual fund income that is of the nature of capital gain, which covers the gain in an SWP or STP redemption. Replaces section 194K of the 1961 Act.",
    "instrument": "Income-tax Act, 2025, s. 393(4) Table Sl. 4 with s. 393(1) Table Sl. 4(i)",
    "effective": "2026-04-01",
-   "source": "s25"
+   "source": "s25",
+   "applies_to": "Residents receiving income in respect of mutual fund units, where that income is of the nature of capital gain; non-residents are left out"
   },
   {
    "id": "r24",
-   "rule": "Tax is deducted at source from a non-resident's gains at the rates in force.",
-   "instrument": "Income-tax Act, 2025, s. 393(2) Table Sl. 17; Finance Act, 2026, First Schedule Part II item 1(b)",
+   "rule": "Tax is deducted at source from a non-resident's gains at the rates in force. Two cases are left out: capital gains on securities covered by section 210 paid to a Foreign Institutional Investor, and an offshore fund's long-term capital gains on units bought in foreign currency, where the rate is fixed at 12.5%. Replaces section 195 of the 1961 Act.",
+   "instrument": "Income-tax Act, 2025, s. 393(2) Table Sl. 12 and 17, s. 208(1) and s. 393(4) Table Sl. 16; Finance Act, 2026, First Schedule Part II item 1(b)",
    "effective": "2026-04-01",
-   "source": "s26"
+   "source": "s26",
+   "applies_to": "Non-residents other than companies, and foreign companies, on gains chargeable to tax; left out are a Foreign Institutional Investor's gains on securities covered by section 210, and an offshore fund's long-term gains on units bought in foreign currency, which have their own fixed rate. The rates cited in item 1(b) are for a non-resident who is not a company"
   },
   {
    "id": "r25",
    "rule": "Stamp duty of 0.005% on issue of units, including the switch-in leg of an STP; none on redemption.",
    "instrument": "Indian Stamp Act, 1899, s. 9A and Schedule I, Article 56A(a), inserted by the Finance Act, 2019 (No. 7 of 2019), s. 21; rates with effect from 1 July 2020 (SEBI's FAQ, Q33)",
    "effective": "2020-07-01",
-   "source": "s8"
+   "source": "s8",
+   "applies_to": "Mutual fund units issued to investors, in demat or statement of account form, including units issued on a switch; redemption is not liable to the duty"
   },
   {
    "id": "r26",
    "rule": "Securities transaction tax of 0.001% is payable by the seller on redemption of equity-oriented fund units.",
    "instrument": "Finance (No. 2) Act, 2004, s. 98, Table, Sl. No. 5, as amended by the Finance Act, 2013 (No. 17 of 2013), s. 135(v)",
    "effective": "2013-06-01",
-   "source": "s45"
+   "source": "s45",
+   "applies_to": "The seller of a unit of an equity-oriented fund to the mutual fund"
   },
   {
    "id": "r27",
    "rule": "An investor can lock a mutual fund folio, demat or statement of account, against debits until it is unlocked; in the first phase through MF Central, for KYC-complied investors with a valid email and mobile number.",
    "instrument": "SEBI circular HO/24/12/12(5)2026-IMD-SEC-1/I/6373/2026 of 6 March 2026, para 3; MF Master Circular 2026 para 15.20",
    "effective": "2026-04-30",
-   "source": "s38"
+   "source": "s38",
+   "applies_to": "Mutual fund investors with demat or statement of account folios who are KYC complied (Registered or Validated) and have a valid email ID and mobile number, both being mandatory"
   },
   {
    "id": "r28",
    "rule": "A fund house that pays redemption proceeds late owes the investor interest of 15% a year for the delay, borne by the asset management company.",
-   "instrument": "MF Master Circular 2026 para 15.4.1",
-   "effective": "2026-03-20",
-   "source": "s4",
-   "effective_basis": "consolidated"
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-I DOF2/P/CIR/2022/161 of 25 November 2022, para 2(III), which rescinded a circular of 19 May 2000; the duty to pay interest was in reg 53 of the 1996 Regulations from 14 March 2000; now MF Master Circular 2026 para 15.4.1",
+   "effective": "2022-11-25",
+   "source": "s44",
+   "effective_basis": "issue",
+   "applies_to": "Unitholders whose redemption or repurchase proceeds are transferred late; the AMC bears the interest",
+   "other_dates": "14 March 2000 is when the duty to pay interest entered reg 53 of the 1996 Regulations; the 2022 circular restates the 15% rate"
   }
  ],
  "announced_changes": [
@@ -8159,15 +8362,13 @@
  },
  "reviewed": {
   "by": "checker",
-  "date": "2026-12-24",
-  "sources_reread": 43,
-  "calcs_recomputed": 109,
-  "findings": 15,
-  "fixed": 15,
+  "date": "2026-12-26",
+  "sources_reread": 52,
+  "calcs_recomputed": 111,
+  "findings": 59,
+  "fixed": 59,
   "notes": 28,
-  "notes_open": [
-   "Rule r4 is dated by the Master Circular that carries it; it names its original circular of 22 April 2025."
-  ]
+  "notes_open": []
  },
  "refresh": {
   "rule": "Re-read SEBI's circulars and the depositories' sites each month until both demat phases are live; re-read the fund house terms each half-year and the capital gains sections after each Union Budget; extend the NAV runs once a year.",
