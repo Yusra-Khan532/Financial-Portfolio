@@ -516,7 +516,7 @@ LIMIT_POLICY: Dict[str, str] = {
     "universe": "fixed: one provider list, Sundays only",
     "indices": "fixed: one membership list per index; measured about 6 s",
     "integrity": "fixed: a sample of at most 40 companies, one provider call each; measured about 25 s",
-    "data-checks": "deadline: no new company after --max-minutes 6 (limit 12); 20 companies, 20 funds and at most 20 corporate actions, a few stored rows each and at most 3 Upstox calls a company when a token is set; read-only",
+    "data-checks": "deadline: no new company after --max-minutes 6 (limit 12); 20 companies, 20 funds and at most 20 corporate actions, a few stored rows each and at most 3 Upstox calls a company when a token is set; then every company's share count (task #935), 100 at a time for at most 3 of those minutes; read-only",
     "logos": "measured: about 132 s against a 30-minute limit; the early warning watches it",
     "macro": "measured: about 50 s against a 20-minute limit; the early warning watches it",
     "macro-outlook": "database: scores 35 sectors from tables already held, no provider calls; measured about 5 s",
@@ -870,7 +870,10 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="FinLit's own vectors (task #759, docs/finlit-ai/PLAN.md B1): every FinLit Learn piece (task #760: the sections cut at their sub-"
                  "headings, at most half of a run while passages wait) and every kept filing passage embedded on our own server by the small open "
                  "model already in the image (bge-small-en-v1.5, int8), the retrieval test's pages first; night shift "
-                 "only, stops when the server's free memory is low; the weekly retrieval test compares them with Perplexity's"),
+                 "only, stops when the server's free memory is low; the weekly retrieval test compares them with Perplexity's. Task #899: the "
+                 "free Learn pieces are also made on GitHub's free machines (the offload own-embed-learn, the same model and code); while those "
+                 "results are inside their 30-hour promise and at most one offload run (8,000 pieces) waits, this job leaves the free pieces out "
+                 "(passages and paid pieces as before); with more waiting it reads every piece from the other end of its order"),
         # task #767 (FinLit AI plan B3): the answer cards of the 500 questions asked most, built from the Glossary and the Learn docs for both Learn
         # tiers and kept in Redis until after the next night, so they answer at once. Light: database reads and Redis writes only, no model, no
         # provider (measured 18 Dec 2026 on a copy of the full library, 383 docs: 161 MB peak, the same as the job process doing nothing, so the
@@ -1028,9 +1031,13 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "column differs (logged in filing_statement_changes); newest first, 10 documents at a time; database only; resumable"),
         Job("news-sentiment", ("score-sentiment", "--max-minutes", "30", "--limit", "40000"), cls="bulk", priority=44, max_runtime_min=40, weight_mb=550,
             stall_min=20, windows=(W("NIGHT", 20), W("MORNING", 14)), interval_min=180, sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=5,
+            probe="news-sentiment",
             what="News sentiment (task #365): scores every news item and exchange filing not scored yet with the financial-news language model "
                  "(finlit/sentiment.py: an int8 ONNX DistilRoBERTa, one thread, about 300 MB), newest first, up to 40,000 a run; the score is "
-                 "P(positive) - P(negative) from -1 to +1. Database only; continues where it stopped"),
+                 "P(positive) - P(negative) from -1 to +1. Database only; continues where it stopped. Task #899: the fallback of the offload "
+                 "news-sentiment (GitHub's free machines, the same model): while those results are inside this job's 30-hour promise and at "
+                 "most one offload run (12,000 items) waits, it scores nothing and finishes at once, and its every-3-hours runs are held by its "
+                 "probe; with more waiting it scores too, oldest first (the offload reads newest first)"),
         Job("market-mood", ("refresh-market-mood",), priority=30, max_runtime_min=10, weight_mb=520, stall_min=10,
             interval_min=30, active_hours=(6, 23), sla=Sla("active", 2.0), catchup=False,
             what="Trading Lab Market mood: world headlines from Google News for eight topics that move Indian markets (the Fed, crude, the rupee, "
@@ -1186,7 +1193,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="the company report PDFs an administrator asked for in Console > Data source: FinEdge, the FinLit Data platform and the comparison (report_job.py)"),
         # Launch pipeline L9 (task #675): three read-only data checks, once a night after the integrity audit's lane opens (finlit/datachecks.py).
         Job("data-checks", ("audit-data-checks", "--max-minutes", "6"), cls="audit", priority=64, max_runtime_min=12, weight_mb=80, windows=(W("NIGHT", 20),),
-            sla=Sla("hours", 30), what="L9 data checks: 20 companies against a second source, splits and bonuses end to end, last-updated dates (Console > Data health)"),
+            sla=Sla("hours", 30), what="L9 data checks: 20 companies against a second source, splits and bonuses end to end, last-updated dates, every company's market value against the share count held (Console > Data health)"),
         Job("integrity", ("audit-integrity",), cls="audit", priority=63, max_runtime_min=25, weight_mb=190, ok_exit=(0, 1), windows=night_morning, sla=Sla("hours", 30),
             what="nightly data integrity sample"),
         Job("logos", ("refresh-logos",), priority=80, max_runtime_min=30, weight_mb=170, windows=(W("NIGHT", 20),), sla=Sla("hours", 60), what="company and fund-house logos"),

@@ -435,7 +435,7 @@ class Supervisor:
         need = self.weight_mb(job) + (self.cfg.reserve_mb if job.cls == "bulk" else 0)
         avail = free_mb - reserved["mb"]
         if avail < need:
-            most = self.idle_max_mb()
+            most = self.most_free_mb(now)
             # 20 Dec 2026 (task #773): filing-feed-check (150 MB, raised) is lighter than the most the container has had free (192 MB), so it never
             # ran alone: it waited for 150 MB to be free at the moment it was looked at, while each late world job (450 MB and the like) took the
             # run-alone turn ahead of it, and the free memory read near 0 between them. While its raise lasts, a raised light job that does not fit
@@ -801,8 +801,15 @@ class Supervisor:
         # to run alone (claim) keeps its turn, so the turn never flips back and forth. Only the order changes: nothing is skipped, weakened or re-weighted.
         # The dependency rules keep their say: a prerequisite its due dependent goes without (yields), and a job whose own prerequisite is due or
         # running (it reads that job's output), are never moved up by it.
+        # 25 Dec 2026 (for #899, the owner: "run all jobs as soon as possible"): a due prerequisite blocks the fair turn only while the dependent
+        # should wait for it (_waits_for_due). presets (prism every 2 hours, so prism is due nearly always) and basket-changes (after presets) had
+        # waited 25.6 and 26.5 hours on the live table at 15:42 IST: prism had newer output than presets' last run, so it already yielded to presets,
+        # yet this filter still read "prism is due" and kept presets off the starved list, so each late world job went first, cycle after cycle.
+        def held_by_prereq(j: Job) -> bool:
+            return any(p in self.running or (p in verdicts and verdicts[p].due and self._waits_for_due(j, p, plan, now)) for p in j.prerequisites)
+
         starved = {n: w for n, j in self.jobs.items() if verdicts[n].due and n not in self.running and n not in yields
-                   and not any(p in self.running or (p in verdicts and verdicts[p].due) for p in j.prerequisites)
+                   and not held_by_prereq(j)
                    for w in [self.starved_h(j, states.get(n), now)] if w is not None}
         # a light job whose priority is raised for now (Job.raised: filing-feed-check until 21 Dec 2026, task #773) keeps the first turn while the
         # raise lasts: it counts as starved with the longest wait, so no starved job outranks it
@@ -812,7 +819,7 @@ class Supervisor:
         # run does not send it to the back
         for n, j in self.jobs.items():
             w = self.no_promise_overdue(j, states.get(n), now) if verdicts[n].due and n not in self.running and n not in yields else None
-            if w is not None and not any(p in self.running or (p in verdicts and verdicts[p].due) for p in j.prerequisites):
+            if w is not None and not held_by_prereq(j):
                 starved[n] = max(starved.get(n, 0.0), w)
         plan.starved = sorted(starved, key=lambda n: -starved[n])
         # #881: the due jobs past their promise (no-promise jobs are never "late"); a run-alone claim held by a job inside its promise, not starved,
@@ -1087,6 +1094,18 @@ class Supervisor:
     def idle_max_mb(self) -> Optional[int]:
         """The most memory this container had free with no job of ours running, in the last IDLE_WINDOW_S; None before the first such reading."""
         return max((f for _, f in self._idle_free), default=None)
+
+    def most_free_mb(self, now: datetime) -> Optional[int]:
+        """The most memory a waiting job can count on. As a rule idle_max_mb(), the best of the last IDLE_WINDOW_S. But once nothing of ours has run
+        for ALONE_IDLE_START_S (two readings or more), it is the best reading since then: nothing of ours is left to give memory back, so a better
+        moment hours ago is not coming because a job waits for it (_memory_steady's own reason).
+        25 Dec 2026, live from 15:01 UTC: one 361 MB reading made every job of 130 to 360 MB wait for its weight to be free at that moment, the
+        website kept all but 0 to 83 MB, and the jobs above 361 MB gave way to a late one that was itself waiting. 54 jobs waited and none
+        started, with nothing running. Now such a job takes the run-alone turn, one at a time, as the bigger ones already did."""
+        since = [f for t, f in self._idle_free if t >= self._last_busy]
+        if not self.running and now.timestamp() - self._last_busy >= ALONE_IDLE_START_S and len(since) >= 2:
+            return max(since)
+        return self.idle_max_mb()
 
     async def refresh_weights(self, now: datetime, force: bool = False) -> None:
         """Read the recent peaks again (every WEIGHTS_REFRESH_S, or at once after an out-of-memory kill) and publish what the gate now uses. A failed

@@ -55,8 +55,19 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); document.body.innerHTML = ""; vi.useRealTimers(); vi.unstubAllGlobals(); history.replaceState(null, "", "/"); });
 
-describe("point 64: the opening animation", () => {
-  it("plays on the landing page in a new session: covers the page, marks <html> while it plays, takes over from the first-load splash, then removes itself", () => {
+describe("point 64: the opening animation (task #926: on the landing page with ?splash=1 only; a plain visit opens at once)", () => {
+  beforeEach(() => { history.replaceState(null, "", "/?splash=1"); });
+
+  it("task #926: a first visit without ?splash=1 opens the page at once: no animation, no waiting", () => {
+    history.replaceState(null, "", "/");
+    newHeader();
+    render(<OpeningAnimation />);
+    expect(introPending()).toBe(false);
+    expect(screen.queryByTestId("opening-animation")).toBeNull();
+    expect(html.hasAttribute("data-fl-intro")).toBe(false);
+  });
+
+  it("plays on the landing page when asked for: covers the page, marks <html> while it plays, takes over from the first-load splash, then removes itself", () => {
     document.body.insertAdjacentHTML("beforeend", '<div id="ll-boot"></div>');
     newHeader();
     render(<OpeningAnimation />);
@@ -77,6 +88,7 @@ describe("point 64: the opening animation", () => {
     const first = render(<OpeningAnimation />);
     act(() => { vi.advanceTimersByTime(INTRO_MS); });
     first.unmount();
+    history.replaceState(null, "", "/");
     render(<OpeningAnimation />);                                                  // the reload: the page mounts again, same session
     expect(screen.queryByTestId("opening-animation")).toBeNull();
     expect(html.hasAttribute("data-fl-intro")).toBe(false);
@@ -216,6 +228,7 @@ describe("point 65: the Launching soon pop-up", () => {
   });
 
   it("never shows while the opening animation plays: it waits, and comes once the animation has finished", async () => {
+    history.replaceState(null, "", "/?splash=1");
     newHeader();
     render(<><OpeningAnimation /><MemoryRouter><LaunchSoon /></MemoryRouter></>);
     expect(html.getAttribute("data-fl-intro")).toBe("playing");

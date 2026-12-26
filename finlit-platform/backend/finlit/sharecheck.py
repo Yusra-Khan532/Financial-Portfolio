@@ -1,0 +1,225 @@
+"""Task #935, part A (26 Dec 2026): every company's market value against the share count FinLit holds, once a night. It only reports.
+
+Why: the market value on the site is the provider's (price x the provider's own share count) and nothing compared that count with a dated one. Found
+by hand on 26 Dec 2026: Evonile Pharma at 4.32 crore shares against 2.47 crore in its accounts. The nightly check of task #675 draws 20 companies.
+
+What is compared: market value / price (listing_quotes: what the screener, the lists and the size class use) with the newest count held:
+  filing    paid-up capital / face value read from the company's own results filing (filing_statement_rows, resultsread/pl.py), with its date and
+            link. It wins over an equally dated one: the only count that does not come from the provider;
+  accounts  the diluted shares of the newest quarter or year in the stored financials (the provider's).
+More than TOL apart is ONE amber finding for the company. Never red: on 26 Dec 2026 the count HELD was the old one in most cases (a QIP, a preferential
+issue, a bonus after the quarter's end). For the same reason no figure is ever changed from here. Each finding says:
+  - both counts, the held one with its date, source and link;
+  - what was announced after that date and may explain it (the stored announcements): "adds up" when a number of shares in an announcement's
+    own words, added to the held count, gives the count behind the market value. Such a company is listed apart, not as a difference;
+  - which figures of the company's page come from the same count, and which are the provider's own;
+  - since when it stands: the same finding stays one row, with its first date, until one of its counts changes.
+Reads stored data only, a few companies at a time with a pause, the largest first, inside the job's own time limit. A run that ends at its limit is
+continued the next night from the company it stopped at, so the smaller ones get their turn; a company not reached keeps its last finding. Limit: a wrong count that the provider also puts in its quarterly figures shows only where a filing count is held.
+"""
+from __future__ import annotations
+
+import asyncio
+import json
+import re
+import time
+from datetime import date
+from typing import Any, Dict, Iterable, List, Optional, Tuple
+
+KEY = "shares"
+LABEL = "Market value against the share count held, every company"
+TOL = 0.10            # as datachecks.MCAP_TOL: small issues and stock options move a count a little between two filings
+FIT = 0.01            # an announced number of shares "adds up" within 1%
+SAME = 0.01           # a count that moved less than this since last night is the same finding
+BATCH, PAUSE_S = 100, 0.2
+SHOWN = 60            # findings kept for the Console, the largest companies first
+KEEP = ("heldAt", "ours", "second", "since")     # what tells tomorrow's run that a finding is the same one (every finding, also those not shown)
+CR = 1e7
+_clock = time.monotonic
+
+ISSUE = (("bonus", re.compile(r"\bbonus\b", re.I)), ("split", re.compile(r"\b(?:stock split|sub-?\s?division|split of)\b", re.I)),
+         ("QIP", re.compile(r"\bqip\b|qualified institution", re.I)), ("rights issue", re.compile(r"\brights (?:issue|entitlement|equity)", re.I)),
+         ("preferential issue", re.compile(r"\bpreferential\b", re.I)), ("warrants", re.compile(r"\bwarrants?\b", re.I)),
+         ("merger", re.compile(r"\b(?:amalgamation|merger|scheme of arrangement)\b", re.I)),
+         ("allotment", re.compile(r"\ballot(?:ment|ted)\b", re.I)))
+ALLOT = re.compile(r"\ballot(?:ment|ted)\b", re.I)
+NUMBER = re.compile(r"(?<![\d.,])(\d{1,3}(?:,\d{2,3})+|\d{5,12})(?![\d,]*\.?\d)")
+UNITS = re.compile(r"^\s*(?:fully[- ]paid(?:[- ]up)?\s+|partly[- ]paid(?:[- ]up)?\s+)?(?:equity\s+shares?|securities|shares?)\b", re.I)
+# the ratios of a company's page that are worked out from the market value or the share price, by their name there
+FROM_VALUE = {"pe": "P/E", "pb": "P/B", "ps": "P/S", "pfcf": "price to free cash flow", "ev_ebitda": "EV/EBITDA"}
+
+
+def _f(v: Any) -> Optional[float]:
+    try:
+        x = None if v is None or isinstance(v, bool) else float(v)
+    except (TypeError, ValueError):
+        return None
+    return x if x is not None and x == x and abs(x) != float("inf") else None
+
+
+def _day(v: Any) -> Optional[date]:
+    if isinstance(v, date):
+        return v
+    try:
+        return date.fromisoformat(str(v or "")[:10])
+    except ValueError:
+        return None
+
+
+def _json(v: Any) -> Any:
+    if isinstance(v, (str, bytes)):
+        try:
+            return json.loads(v)
+        except ValueError:
+            return None
+    return v
+
+
+def newest_of(shares: Any, ends: Any) -> Optional[Tuple[float, date]]:
+    """The newest (crore shares, period end) of a stored row and its period ends. Pure."""
+    s, e = _json(shares) or [], _json(ends) or []
+    for i in range(min(len(s), len(e)) - 1, -1, -1):
+        n, d = _f(s[i]), _day(e[i])
+        if n and n > 0 and d:
+            return n, d
+    return None
+
+
+def held_count(filing: Optional[Dict[str, Any]], quarter: Optional[Tuple[float, date]], year: Optional[Tuple[float, date]]) -> Optional[Dict[str, Any]]:
+    """The newest count held: {"cr", "day", "source": filing | accounts, "link"}; a filing's wins over an equally dated one. Pure."""
+    out: List[Dict[str, Any]] = []
+    n, d = _f((filing or {}).get("shares")), _day((filing or {}).get("period_end"))
+    if n and n > 0 and d:
+        out.append({"cr": n / CR, "day": d, "source": "filing", "link": (filing or {}).get("source_link")})
+    out += [{"cr": x[0], "day": x[1], "source": "accounts", "link": None} for x in (quarter, year) if x]
+    return max(out, key=lambda x: (x["day"], x["source"] == "filing"), default=None)
+
+
+def allotted(text: str) -> List[int]:
+    """The numbers of shares an allotment announcement names in its own words ("allotment of 27341993 securities"). Pure."""
+    if not ALLOT.search(text or ""):
+        return []
+    return [int(m.group(1).replace(",", "")) for m in NUMBER.finditer(text) if UNITS.match(text[m.end():])]
+
+
+def explain(held: Dict[str, Any], implied_cr: float, announcements: Iterable[Any]) -> Dict[str, Any]:
+    """What was announced after the held count's day: {"addsUp": bool, "text", "link"}, or {} when nothing fits. Pure."""
+    later = []
+    for a in announcements or []:
+        d = _day(a.get("date")) if isinstance(a, dict) else None
+        text = str((a or {}).get("description") or "") if isinstance(a, dict) else ""
+        kind = next((k for k, rx in ISSUE if rx.search(text)), None)
+        if d and d > held["day"] and kind:
+            later.append({"day": d, "kind": kind, "link": a.get("link"), "n": allotted(text)})
+    if not later:
+        return {}
+    later.sort(key=lambda x: x["day"], reverse=True)
+    fits = lambda n: abs((held["cr"] + n / CR) / implied_cr - 1) <= FIT      # noqa: E731
+    numbers = {n: x for x in later for n in x["n"]}                           # one allotment is often filed twice: each number once
+    for n, x in numbers.items():
+        if fits(n):
+            return {"addsUp": True, "text": f"{x['kind']} of {n:,} shares announced on {x['day']} adds up", "link": x["link"]}
+    if len(numbers) > 1 and fits(sum(numbers)):
+        return {"addsUp": True, "text": f"{len(numbers)} allotments since {held['day']} ({sum(numbers):,} shares) add up", "link": later[0]["link"]}
+    x = next((y for y in later if y["kind"] != "allotment"), later[0])
+    return {"addsUp": False, "text": f"{x['kind']} announced on {x['day']} may explain it; the number of shares is not confirmed", "link": x["link"]}
+
+
+def page_figures(latest: Any) -> str:
+    """Which figures of the page come from the same share count, from the stored ratios' own rule. Pure."""
+    ours, theirs = [], []
+    for k, name in FROM_VALUE.items():
+        e = (latest or {}).get(k) if isinstance(latest, dict) else None
+        if isinstance(e, dict) and _f(e.get("value")) is not None:
+            (theirs if e.get("rule") == "finedge" else ours).append(name)
+    text = "From this market value: size class, enterprise value" + "".join(f", {n}" for n in ours)
+    return text + (f". The provider's own, perhaps on the same count: {', '.join(theirs)}" if theirs else "")
+
+
+def judge(symbol: str, price: Any, market_cap: Any, held: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """The difference as figures, or None when there is none or nothing to compare. Pure."""
+    p, m = _f(price), _f(market_cap)
+    if not p or p <= 0 or not m or m <= 0 or not held:
+        return None
+    implied = m / p
+    gap = implied / held["cr"] - 1
+    if abs(gap) <= TOL:
+        return None
+    return {"symbol": symbol, "marketCap": m, "price": p, "implied": implied, "held": held, "gap": gap}
+
+
+def row(d: Dict[str, Any], why: Dict[str, Any], latest: Any, today: date, before: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """One finding in the shape Console > Data health lists (datachecks.finding), with its links and its first day. Pure."""
+    h = d["held"]
+    same = bool(before) and before.get("heldAt") == h["day"].isoformat() and all(
+        _f(before.get(k)) and abs(_f(before.get(k)) / v - 1) <= SAME for k, v in (("ours", d["implied"]), ("second", h["cr"])))
+    since = before["since"] if same and before.get("since") else today.isoformat()
+    src = "its results filing" if h["source"] == "filing" else "the stored accounts (the provider's figure)"
+    msg = (f"{d['symbol']} market value ₹{d['marketCap']:,.0f} Cr at ₹{d['price']:,.2f} needs {d['implied']:,.3f} crore shares; {src} to {h['day']} "
+           f"{'says' if h['source'] == 'filing' else 'say'} {h['cr']:,.3f} crore ({d['gap'] * 100:+.1f}%). "
+           f"{(why.get('text') or 'No announcement held explains it') + '.'} {page_figures(latest)}. Since {since}")
+    links = [{"label": n, "url": u} for n, u in (("results filing", h.get("link")), ("announcement", why.get("link"))) if u and str(u).startswith("https://")]
+    return {"check": KEY, "symbol": d["symbol"], "field": "marketCap", "level": "green" if why.get("addsUp") else "amber", "message": msg,
+            "ours": round(d["implied"], 4), "second": round(h["cr"], 4), "diffPercent": round(d["gap"] * 100, 2), "heldAt": h["day"].isoformat(),
+            "source": h["source"], "since": since, "links": links, "size": round(d["marketCap"])}
+
+
+# ---------------------------------------------------------------- reading the database (read-only)
+
+LIST_SQL = "SELECT symbol, price::float8 AS price, market_cap::float8 AS market_cap FROM listing_quotes WHERE price > 0 AND market_cap > 0 ORDER BY market_cap DESC, symbol"
+COUNT_SQL = ("WITH pick AS (SELECT DISTINCT ON (symbol) symbol, statement FROM snapshots WHERE symbol = ANY($1::text[]) AND section = 'financials' "
+             "ORDER BY symbol, (statement = 'consolidated') DESC) "
+             "SELECT p.symbol, j #> '{quarterly,pl,rows,diluted_shares_cr}' AS q, j #> '{quarterly,pl,periodEnds}' AS qe, "
+             "j #> '{yearly,pl,rows,diluted_shares_cr}' AS y, j #> '{yearly,pl,periodEnds}' AS ye "
+             "FROM pick p JOIN snapshots s ON s.symbol = p.symbol AND s.statement = p.statement AND s.section = 'financials' "
+             "CROSS JOIN LATERAL (SELECT s.body::jsonb AS j) x")
+FILING_SQL = ("SELECT DISTINCT ON (symbol) symbol, period_end, row->>'shares' AS shares, source_link FROM filing_statement_rows "
+              "WHERE symbol = ANY($1::text[]) AND statement = 'pl_quarterly' AND superseded_at IS NULL AND row ? 'shares' "
+              "ORDER BY symbol, period_end DESC, (role = 'current') DESC, id DESC")
+PART_SQL = ("SELECT body::jsonb #> $3::text[] FROM snapshots WHERE symbol = $1 AND section = $2 ORDER BY (statement = 'consolidated') DESC LIMIT 1")
+
+
+async def run(conn: Any, today: date, previous: Optional[Dict[str, Any]] = None, budget_s: float = 180.0, pause_s: float = PAUSE_S) -> Dict[str, Any]:
+    """The check over every company with a price and a market value, as one entry of datachecks' `checks`. Reads only."""
+    t0 = _clock()
+    listed = [dict(r) for r in await conn.fetch(LIST_SQL)]
+    start = next((i for i, r in enumerate(listed) if r["symbol"] == (previous or {}).get("resumeAt")), 0)      # where the last run stopped
+    listed = listed[start:] + listed[:start]
+    shown = {f["symbol"]: f for f in (previous or {}).get("findings") or [] if isinstance(f, dict) and f.get("symbol")}
+    known = {**{s: {k: f.get(k) for k in KEEP} for s, f in shown.items()}, **((previous or {}).get("known") or {})}
+    rows: List[Dict[str, Any]] = []
+    compared = from_filing = no_count = reached = 0
+    for i in range(0, len(listed), BATCH):
+        if _clock() - t0 > budget_s:
+            break
+        part = listed[i:i + BATCH]
+        syms = [r["symbol"] for r in part]
+        counts = {r["symbol"]: r for r in await conn.fetch(COUNT_SQL, syms)}
+        filings = {r["symbol"]: dict(r) for r in await conn.fetch(FILING_SQL, syms)}
+        for r in part:
+            sym, c = r["symbol"], counts.get(r["symbol"])
+            held = held_count(filings.get(sym), newest_of(c["q"], c["qe"]) if c else None, newest_of(c["y"], c["ye"]) if c else None)
+            if held is None:
+                no_count += 1
+                continue
+            compared += 1
+            from_filing += held["source"] == "filing"
+            d = judge(sym, r["price"], r["market_cap"], held)
+            if d is None:
+                continue
+            why = explain(held, d["implied"], _json(await conn.fetchval(PART_SQL, sym, "events", ["announcements"])) or [])
+            rows.append(row(d, why, _json(await conn.fetchval(PART_SQL, sym, "ratios", ["latest"])), today, known.get(sym)))
+        reached += len(part)
+        await asyncio.sleep(pause_s)
+    left = {r["symbol"] for r in listed[reached:]}
+    keep = {**{s: k for s, k in known.items() if s in left}, **{f["symbol"]: {k: f.get(k) for k in KEEP} for f in rows}}
+    rows += [f for s, f in shown.items() if s in left]           # not reached tonight: last night's finding stands
+    rows.sort(key=lambda f: (f["level"] != "amber", -(f.get("size") or 0), f["symbol"]))
+    open_ = [f for f in rows if f["level"] == "amber"]
+    explained = len(rows) - len(open_)
+    not_checked = ([f"{no_count} companies: no share count held (no stored accounts, or none states one)"] if no_count else []) + (
+        [f"{len(left)} companies: not reached inside the time limit; their last findings stand and the next run starts with them"] if left else [])
+    msg = (f"{compared} companies compared ({from_filing} with a filing's own count), {len(open_)} more than {TOL * 100:.0f}% apart"
+           + (f", {explained} more explained by an announced number of shares" if explained else ""))
+    return {"key": KEY, "label": LABEL, "level": "amber" if open_ or not compared else "green", "checked": compared, "bad": len(open_), "message": msg,
+            "findings": rows[:SHOWN], "known": keep, "resumeAt": listed[reached]["symbol"] if left else None, "notChecked": not_checked, "examples": [f["message"] for f in open_[:3]], "seconds": round(_clock() - t0, 1)}

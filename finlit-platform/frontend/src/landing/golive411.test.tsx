@@ -7,7 +7,9 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { act, cleanup, render } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { GoLiveMarkup, GoLiveCompare } from "./GoLiveMarkup";
+import { GoLiveCompare } from "./GoLiveMarkup";
+import { LandingMarkup } from "./r926/Landing926";
+import { startParts } from "./__fixtures__/parts926";
 import { initGoLive } from "./golive";
 import { AREAS, PLANS, COMBINED } from "./goliveData";
 
@@ -32,9 +34,9 @@ afterEach(() => { cleanup(); setWidth(1024); document.documentElement.removeAttr
 vi.mock("../lib/config", () => ({ SHOW_PRICES: true }));
 function landing(width = 1440, extra: { combinedCard?: boolean } = {}) {
   setWidth(width);
-  const { container } = render(<GoLiveMarkup tour={TOUR} />);
+  const { container } = render(<main><LandingMarkup tour={TOUR} /></main>);
   let stop = () => {};
-  act(() => { stop = initGoLive({ ...noop, ...extra }); });
+  act(() => { stop = initGoLive({ redesign: true, ...noop, ...extra }); });
   return { container, stop: () => stop() };
 }
 
@@ -84,7 +86,7 @@ describe("task #411: the combined plan's data (goliveData.js, one source)", () =
 
 describe("task #411: the markup", () => {
   it("no figcaption under the hero video and no jump-to chips; the only label is the 29 Nov control bar's (change 5)", () => {
-    const { container } = render(<GoLiveMarkup tour={TOUR} />);
+    const { container } = render(<LandingMarkup tour={TOUR} />);
     const fig = container.querySelector("#lp-vid")!;
     expect(fig.querySelector("figcaption")).toBeNull();
     expect(fig.querySelector(".lp-vid-c")).toBeNull();
@@ -92,7 +94,7 @@ describe("task #411: the markup", () => {
     expect(fig.querySelector(".lp-vc-k")!.textContent).toBe("Product tour · 40 sec");
   });
   it("FinLit Prism is built on the page (HTML, no pictures): the ring 58 (a whole number, task #542 item 54), the four parts, the technical views and the caption", () => {
-    const { container } = render(<GoLiveMarkup tour={TOUR} />);
+    const { container } = render(<LandingMarkup tour={TOUR} />);
     const pz = container.querySelector("#prism")!;
     expect(pz.querySelectorAll("img, picture")).toHaveLength(0);
     const fund = pz.querySelector(".nx-fund")!, tech = pz.querySelector(".nx-tech")!;
@@ -105,7 +107,7 @@ describe("task #411: the markup", () => {
     expect(pz.querySelector(".lp-sh-cap")!.textContent).toBe("From the report of 22 Nov 2026 · Reliance Industries · An example, not a recommendation");   // task #542 line 149
   });
   it("the Mutual Fund Score is built on the page: ring 59 (a whole number), rank, four rows to light up, four facts and the caption", () => {
-    const { container } = render(<GoLiveMarkup tour={TOUR} />);
+    const { container } = render(<LandingMarkup tour={TOUR} />);
     const mf = container.querySelector("#mf-score")!;
     expect(mf.querySelectorAll("img, picture, .lp-hlb")).toHaveLength(0);
     expect(mf.querySelector(".nx-total-n b")!.textContent).toBe("59");
@@ -116,7 +118,7 @@ describe("task #411: the markup", () => {
     expect(mf.querySelector(".lp-sh-cap")!.textContent).toMatch(/^From the fund page of \d{1,2} [A-Z][a-z]{2} \d{4} · .* · An example, not a recommendation$/);   // task #542 line 149: the date first, then the name
   });
   it("no picture of the old shots/ folder is named anywhere, and the folder is gone", () => {
-    for (const f of ["GoLiveMarkup.tsx", "golive.js", "golive.css", "goliveData.js"]) expect(src(f), f).not.toMatch(/golive\/shots|shots\/(x\/)?(p|mfs)-/);
+    for (const f of ["r926/page.html", "r926/landing.css", "golive.js", "golive.css", "goliveData.js"]) expect(src(f), f).not.toMatch(/golive\/shots|shots\/(x\/)?(p|mfs)-/);
     expect(existsSync(join(PUB, "golive/shots"))).toBe(false);
   });
 });
@@ -184,10 +186,10 @@ describe("task #411: the plans table", () => {
     const lead = container.querySelector(".lq-head .lq-lead2")!;
     expect(lead.querySelector(".lq-lt")!.textContent).toBe("What each plan gives you");
     expect(lead.querySelector(".lq-ls")!.textContent).toBe("Yearly plans, shown per month. Prices before GST.");
-    expect([...lead.querySelectorAll(".lq-key-in > span")].map((s) => s.textContent)).toEqual(["In the plan", "20 a weekWith a limit", "Not in the plan", "Add-onBuy just that tool"]);
+    expect(lead.querySelector(".lq-key-in")).toBeNull();   // task #926: the key is above the table, in words that say what each mark means
+    expect([...container.querySelectorAll(".lq-bar .lq-key .kx")].map((s) => [s.querySelector("b:not(.kn)")!.textContent, s.querySelector("small")!.textContent])).toEqual([["Included", "Full use in this plan"], ["With a limit", "Up to the number shown"], ["Not included", "Comes with a higher plan"], ["Add-on", "Buy just this tool on a paid plan"]]);
     expect(lead.querySelector(".lq-lc")!.textContent).toBe("Tools by area ↓");
-    // the key above the table is inside the table now, so the bar shows it on phones only; Open all areas stays
-    expect((container.querySelector(".lq-bar .lq-key") as HTMLElement).style.visibility).toBe("hidden");
+    expect((container.querySelector(".lq-bar .lq-key") as HTMLElement).style.visibility).toBe("");
     expect(container.querySelector(".lq-bar [data-cq=groups]")).not.toBeNull();
     stop();
   });
@@ -223,7 +225,11 @@ describe("task #411: the plans table", () => {
     expect(pv.querySelector(".lq-pv-w")!.textContent).toBe("Equity portfolio + mutual funds + ETFs, plus five tools from Gold");
     expect(pv.textContent).toContain(`${CMB_N} of ${TOTAL} tools.`);
     expect(pv.textContent).toContain("₹375");
-    expect((container.querySelector(".lq-bar .lq-key") as HTMLElement).style.visibility).toBe("");
+    const key = container.querySelector(".lq-bar .lq-key") as HTMLElement;   // task #926: on a phone the key comes with the first open area
+    act(() => { container.querySelectorAll<HTMLElement>(".lq-g.on .lq-gh").forEach((h) => h.click()); });
+    expect(key.style.visibility).toBe("hidden");
+    act(() => { (container.querySelector("[data-cq=groups]") as HTMLElement).click(); });
+    expect(key.style.visibility).toBe("");
     stop();
   });
   it("/plans keeps its own layout: five columns and the combined plan's card, no band", () => {
@@ -241,22 +247,30 @@ describe("task #411: the plans table", () => {
 });
 
 describe("task #411: hover lights the right part", () => {
-  it("4 Fundamental Areas lights the fundamental block, 2 Technical Views the technical one; each fund feature its own row", () => {
+  // task #926: the links between the labels and the blocks are the redesign's (r926/behaviour.js), both ways and for the keyboard too
+  it("4 Fundamental Areas lights the fundamental block, 2 Technical Views the technical one; each fund feature its own row and the score", async () => {
     const { container, stop } = landing();
+    const parts = await startParts();
+    const lit = (s: string) => container.querySelector(s)!.classList.contains("rd-lit");
     const feats = container.querySelectorAll("#prism .hpz-feats .hpz-feat");
-    feats[0].dispatchEvent(new MouseEvent("mouseenter"));
-    expect(container.querySelector("#prism .nx-fund")!.classList.contains("lit")).toBe(true);
-    expect(container.querySelector("#prism .nx-tech")!.classList.contains("lit")).toBe(false);
-    feats[0].dispatchEvent(new MouseEvent("mouseleave")); feats[1].dispatchEvent(new MouseEvent("mouseenter"));
-    expect(container.querySelector("#prism .nx-fund")!.classList.contains("lit")).toBe(false);
-    expect(container.querySelector("#prism .nx-tech")!.classList.contains("lit")).toBe(true);
+    for (const [enter, leave] of [["mouseenter", "mouseleave"], ["focus", "blur"]]) {
+      feats[0].dispatchEvent(new Event(enter));
+      expect([lit("#prism .nx-fund"), lit("#prism .nx-tech")], enter).toEqual([true, false]);
+      feats[0].dispatchEvent(new Event(leave)); feats[1].dispatchEvent(new Event(enter));
+      expect([lit("#prism .nx-fund"), lit("#prism .nx-tech")], enter).toEqual([false, true]);
+      feats[1].dispatchEvent(new Event(leave));
+      expect([lit("#prism .nx-fund"), lit("#prism .nx-tech")], leave).toEqual([false, false]);
+    }
     const mf = container.querySelectorAll("#mf-score .hpz-feats .hpz-feat");
     ["performance", "risk", "cost", "quality"].forEach((k, i) => {
       mf[i].dispatchEvent(new MouseEvent("mouseenter"));
-      expect([...container.querySelectorAll("#mf-score .nx-mbar.lit")].map((r) => r.getAttribute("data-hl"))).toEqual([k]);
+      expect([...container.querySelectorAll("#mf-score .nx-mbar.rd-lit")].map((r) => r.getAttribute("data-hl"))).toEqual([k]);
+      expect(lit("#mf-score .nx-total")).toBe(true);
       mf[i].dispatchEvent(new MouseEvent("mouseleave"));
     });
-    stop();
+    container.querySelector("#prism .nx-fund")!.dispatchEvent(new MouseEvent("mouseenter"));   // and the block lights its label
+    expect(feats[0].classList.contains("rd-lit-f")).toBe(true);
+    parts.stop(); stop();
   });
 });
 

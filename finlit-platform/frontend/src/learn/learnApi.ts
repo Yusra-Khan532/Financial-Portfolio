@@ -92,7 +92,7 @@ export function useLearnSearch(q: string, on = true) {
 /** E1 / E2: the doc of a company or of an industry name; null when there is none (or the docs are switched off: the entry point then stays away). */
 export function useLearnEntity(by: { symbol?: string | null; name?: string | null }, on = true) {
   const key = by.symbol ? `symbol=${encodeURIComponent(by.symbol)}` : by.name ? `name=${encodeURIComponent(by.name)}` : "";
-  return useQuery<EntityAnswer | null>({ queryKey: ["learn", "entity", key], enabled: on && !!key, staleTime: 300_000, retry: 0,
+  return useQuery<EntityAnswer | null>({ queryKey: ["learn", "entity", key], enabled: on && !!key, staleTime: 300_000, retry: quickRetry(1), retryDelay: quickDelay,
     queryFn: () => apiGet<EntityAnswer>(`/api/learn/entity?${key}`).catch((e) => (notFound(e) ? null : Promise.reject(e))) });
 }
 

@@ -94,11 +94,14 @@ async def test_a_visitor_is_never_held_up_and_never_gets_503(make_site):
     assert pool.calls == 1                                                    # no second try for a visitor
 
 
-async def test_a_lookup_bug_is_not_called_busy(make_site):
+async def test_any_failed_lookup_asks_a_crawler_to_come_back(make_site):
+    """Task #917 changed this: a lookup that failed for another reason gave a crawler the empty shell with a 200, titled as the home page."""
     pool = _Pool(broken=True)
     r = await make_site(pool).get("/funds/990004", headers={"user-agent": GOOGLEBOT})
-    assert r.status_code == 200 and r.text == SHELL                          # unchanged: only a busy database answers 503
-    assert pool.calls == 1
+    assert r.status_code == 503 and r.headers["retry-after"] == "120" and 'id="root"' not in r.text
+    assert pool.calls == 1                                                    # a second try is for a busy database only
+    r = await make_site(_Pool(broken=True)).get("/funds/990004", headers={"user-agent": BROWSER})
+    assert r.status_code == 200 and r.text == SHELL                          # a visitor's page draws itself, as before
 
 
 async def test_a_head_request_from_a_crawler_gets_the_same_503(make_site):
