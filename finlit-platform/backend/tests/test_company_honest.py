@@ -224,3 +224,57 @@ def test_the_claim_and_name_matches_stay_linear_on_long_inputs():
     assert X.claim_of("X's sales fell") == {"kind": "direction", "down": True}
     assert X.claim_of("Why did X's sales fall? They fell.") == {"kind": "direction", "down": True}   # a statement after the question
     assert X.claim_of("Did X's sales fall?") is None
+
+
+# ------------------------------------------------------------------ a claim is only checked against the measure it is about (26 Dec 2026)
+AUTOS = next(i for i in INDUSTRIES if i.name == "Automobiles")
+VEGA = dict(_q([9000, 9300, 9800, 9500, 10100], [1100, 1150, 1260, 1200, 1300], [700, 730, 800, 760, 740]),
+            yearly={"bs": {"periods": ["FY25", "FY26"], "rows": {"borrowings": [1000.0, 1300.0], "inventories": [800.0, 900.0]}}})
+VEGA_BLOCK = _kinded(AUTOS, "Passenger Cars & Utility Vehicles", {"vol_total": [182000.0, 175000.0, 190000.0]})
+VEGA_SUMMARY = {"quote": {"changePct": 2.5, "asOf": "2026-12-26T15:30:00"}}
+
+
+def _vega(question):
+    got = X.claim_items("Vega Motors Ltd", VEGA, False, question, [], "VEGA", VEGA_BLOCK, VEGA_SUMMARY)
+    return got[0]["text"] if got else None
+
+
+@pytest.mark.parametrize("question,first", [
+    ("Vega's debt doubled, is that right?", "No: Vega Motors Ltd's borrowings went from ₹1,000 Cr in FY25 to ₹1,300 Cr in FY26"),
+    ("Vega's debt rose 30%?", "Yes: Vega Motors Ltd's borrowings went from ₹1,000 Cr in FY25 to ₹1,300 Cr in FY26"),
+    ("Vega's NPAs doubled", "FinLit holds no figure for NPAs for Vega Motors Ltd, so it can't check that"),
+    ("Vega's margins fell, why?", "No: Vega Motors Ltd's operating margin went from 12.2% in the Sep 2025 quarter to 12.9% in the Sep 2026 quarter"),
+    ("Vega's attrition dropped", "FinLit holds no figure for attrition for Vega Motors Ltd, so it can't check that"),
+    ("Vega's exports tripled this year", "FinLit's KPI registry holds Vehicles exported by quarter for Vega Motors Ltd, so it can't check a claim over the year."),
+    ("Vega's order book grew", "FinLit's company report holds no order book figures for Vega Motors Ltd, so it can't check that"),
+    ("record orders at Vega", "FinLit holds no figure for orders for Vega Motors Ltd, so it can't check that"),
+    ("why did the share price jump, it rose 20%", "FinLit doesn't check that share-price claim: it holds Vega Motors Ltd's price move for the day only"),
+    ("Vega's share price rose today?", "Yes: Vega Motors Ltd's share price rose 2.50% today, as of 2026-12-26."),
+    ("Vega's car sales fell?", "FinLit's KPI registry holds no filed Passenger vehicles sold for Vega Motors Ltd, so it can't check that."),   # cars: PV, blank
+    ("Vega's vehicle sales fell?", "No: Vega Motors Ltd's Vehicles sold rose from 175000.00% in Q1 FY27 to 182000.00% in Q2 FY27"),
+    ("Vega's vehicle sales hit a record?", "No: Vega Motors Ltd's Vehicles sold of 182000.00% in Q2 FY27 is below Q4 FY26's 190000.00%"),
+    ("it doubled at Vega?", "No: Vega Motors Ltd's net profit rose 5.7% from ₹700 Cr in the Sep 2025 quarter to ₹740 Cr in the Sep 2026 quarter; it did not double."),
+    ("Vega's profit turned to a loss?", "No: Vega Motors Ltd's net profit went from ₹700 Cr in the Sep 2025 quarter to ₹740 Cr in the Sep 2026 quarter; it did not turn to a loss."),
+])
+def test_a_claim_is_only_checked_against_the_measure_it_is_about(question, first):
+    got = _vega(question)
+    assert got is not None and got.startswith(first), got
+    if not question.startswith(("it doubled", "Vega's profit")):
+        assert "net profit" not in got                                              # never another measure's change
+
+
+def test_a_claim_subject_is_read_from_the_question():
+    assert X.claim_subject("Vega's debt doubled", VEGA_BLOCK, "Vega Motors Ltd", "VEGA") == ("part", "debt")
+    assert X.claim_subject("Vega's car sales fell", VEGA_BLOCK, "Vega Motors Ltd", "VEGA") == ("registry", "vol_pv")      # units, not revenue
+    assert X.claim_subject("Vega's vehicle sales fell", VEGA_BLOCK, "Vega Motors Ltd", "VEGA") == ("registry", "vol_total")
+    assert X.claim_subject("Vega's sales fell", VEGA_BLOCK, "Vega Motors Ltd", "VEGA") == ("revenue", None)
+    assert X.claim_subject("Vega's earnings doubled", VEGA_BLOCK, "Vega Motors Ltd", "VEGA") == ("profit", None)
+    assert X.claim_subject("it doubled", VEGA_BLOCK, "Vega Motors Ltd", "VEGA") == ("none", None)
+    assert X.claim_subject("Vega's share price jumped", VEGA_BLOCK, "Vega Motors Ltd", "VEGA") == ("price", None)
+
+
+def test_the_year_earlier_quarter_is_found_from_the_labels_when_no_period_ends_are_served():
+    no_ends = {"meta": {"statement": "consolidated"}, "quarterly": {"pl": {"periods": ["Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"],
+               "rows": {"revenue": [2400, 2300, 2500, 2700, 2500], "net_profit": [260, 230, 280, 320, 210]}}}}
+    np_ = next(r for r in X.quarter_rows(no_ends, False) if r["key"] == "net_profit")
+    assert np_["year_period"] == "Sep 2025" and round(np_["yoy"], 1) == -19.2

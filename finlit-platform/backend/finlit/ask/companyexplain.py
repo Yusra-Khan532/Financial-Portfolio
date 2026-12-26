@@ -58,6 +58,13 @@ def _pct(now: Optional[float], then: Optional[float]) -> Optional[float]:
     return (now / then - 1) * 100
 
 
+def _label_end(label: Any) -> Optional[Tuple[int, int]]:
+    """(year, month) of a "Sep 2026" period label, else None. Pure."""
+    m = re.match(r"^([A-Za-z]{3})[a-z]* (\d{4})$", str(label or "").strip())
+    months = {m_: i for i, m_ in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), 1)}
+    return (int(m.group(2)), months[m.group(1).lower()]) if m and m.group(1).lower() in months else None
+
+
 def quarter_rows(fin: Dict[str, Any], lender: bool) -> List[Dict[str, Any]]:
     """The latest quarter's measures beside the same quarter a year earlier and the quarter before, from the company report's quarterly results.
     Empty: no quarter with a revenue or a net profit."""
@@ -71,6 +78,10 @@ def quarter_rows(fin: Dict[str, Any], lender: bool) -> List[Dict[str, Any]]:
         return []
     year_ago = None
     end = ends[latest] if latest < len(ends) else None
+    if not end:                                          # no period ends served: the "Sep 2026" labels say the same
+        lab = _label_end(per[latest])
+        if lab:
+            year_ago = next((i for i, x in enumerate(per) if _label_end(x) == (lab[0] - 1, lab[1])), None)
     if end:
         try:
             e = date.fromisoformat(str(end)[:10])
@@ -466,9 +477,12 @@ def default_opens(question: str) -> bool:
     q = " ".join((question or "").split())
     if not q or len(q) > 300:
         return False
-    if _PRICE.search(q) or _MINE.search(q) or _EXAMPLE.search(q) or is_comparison(q) or advice_intent(q):
+    if _MINE.search(q) or _EXAMPLE.search(q) or is_comparison(q) or advice_intent(q):
         return False
-    if _FIGURE.search(q) and not (_WHY.search(q) or _EXPLAIN_VERB.search(q) or _TREND.search(q)):
+    claim = claim_of(q) is not None          # a claim ("debt doubled", "the share price jumped 20%") is checked, or said uncheckable: no lookup
+    if _PRICE.search(q) and not claim:
+        return False
+    if _FIGURE.search(q) and not (_WHY.search(q) or _EXPLAIN_VERB.search(q) or _TREND.search(q) or claim):
         return False
     if define_term(q):                           # "What is EPS?", "What does ROE mean?": the Glossary answers it
         return False
@@ -729,6 +743,149 @@ def span_of(question: str) -> Optional[int]:
     return int(w) if w.isdigit() else _WORDNUM.get(w)
 
 
+_PROFIT_W = re.compile(r"\bprofits?\b|\bearnings\b|\bpat\b|\bmunafa\b|\bbottom ?line\b|\bnet income\b|\bloss(?:es)?\b", re.I)
+_REVENUE_W = re.compile(r"\brevenues?\b|\bturnover\b|\btop ?line\b|\bsales\b", re.I)
+_UNIT_SALES = re.compile(r"\b(?:cars?|vehicles?|units?|tonnes?|bikes?|trucks?|two[- ]wheelers?|tractors?)\s+sales\b|\bsales\s+volumes?\b|"
+                         r"\bunits?\s+sold\b|\bvolumes?\b", re.I)
+_PRICE_W = re.compile(r"\bshare price\b|\bstock price\b|\bshares?\b|\bstock\b|\bprice\b", re.I)
+_CLAIM_WORDS = set("""doubled tripled trebled quadrupled halved double triple half twice times fold percent per cent fell rose dropped declined slumped
+crashed plunged tanked shrank jumped surged soared grew climbed up down turned swung went slipped moved into loss profit record best ever highest
+lowest worst all-time high low hit true right real really correct wrong happened happen is was were that this year quarter last years""".split())
+
+
+def claim_subject(question: str, block: Dict[str, Any], name: str = "", sym: str = "") -> Tuple[str, Any]:
+    """What a claim is about (the coordinator, 26 Dec 2026: a claim is only checked against the measure it is about): ("price", None); a
+    registry measure ("registry", id) or a part of the statements ("part", name) when the question names one (unit sales are volume, never
+    revenue); ("profit", None) or ("revenue", None); ("unknown", words) for a subject FinLit does not recognise; ("none", None) when the
+    claim names no subject (profit is then named in the answer). Pure: tested."""
+    from . import kpicards as KC
+    q = own_part(question) or ""
+    if _PRICE_W.search(q) and not re.search(r"\bprice to (?:book|earnings)\b|\bp\s*/\s*e\b|\bselling price\b|\bprice per\b", q, re.I):
+        return ("price", None)
+    row_ids = [k["id"] for k in (block or {}).get("kpis") or [] if k.get("id") and applies(k, block)]
+    asked = KC.kpis_asked(q, row_ids) if row_ids else []
+    if not asked and _BAD_LOANS.search(q):
+        asked = [k for k in ("gnpa", "nnpa") if k in row_ids]
+    if row_ids and (_UNIT_SALES.search(q) or not (_PROFIT_W.search(q) or _REVENUE_W.search(q))):
+        asked = list(dict.fromkeys(asked + match_measures(q, block, name, sym)))
+    if asked:                                # the first candidate with a filed value, else the first named
+        row = (block or {}).get("company") or {}
+        return ("registry", next((k for k in asked if KC._filed(row, k)), asked[0]))
+    parts = [p for p in measure_parts(q) if p != "valuation"]
+    if parts:
+        return ("part", parts[0])
+    if _UNIT_SALES.search(q) or _BAD_LOANS.search(q):
+        return ("unknown", "sales volume" if _UNIT_SALES.search(q) else "NPAs")
+    if _PROFIT_W.search(q):
+        return ("profit", None)
+    if _REVENUE_W.search(q):
+        return ("revenue", None)
+    rest = [w for w in asked_words(q, name, sym) if w.lower() not in _CLAIM_WORDS and not re.fullmatch(r"\d+(?:\.\d+)?%?", w)]
+    return ("unknown", " ".join(rest[:4])) if rest else ("none", None)
+
+
+def _verdict(c: Dict[str, Any], old: float, new: float) -> Optional[str]:
+    """Yes / Nearly / No for a multiple, a per cent or a direction between two positive values; None when it cannot be judged. Pure."""
+    if old is None or new is None or old <= 0 or new <= 0:
+        return None
+    if c["kind"] == "multiple":
+        d = abs(new / old - c["factor"]) / c["factor"]
+    elif c["kind"] == "pct":
+        p_, pct = c["pct"], (new / old - 1) * 100
+        if (pct >= 0) != (p_ >= 0):
+            return "No"
+        d = abs(pct - p_) / max(abs(p_), 1e-9)
+    elif c["kind"] == "direction":
+        return "Yes" if (new < old) == c["down"] and new != old else "No"
+    else:
+        return None
+    return "Yes" if d <= 0.05 else ("Nearly" if d <= 0.15 else "No")
+
+
+def _other_claim(name: str, sym: str, subj: Tuple[str, Any], c: Dict[str, Any], question: str, fin: Dict[str, Any], lender: bool,
+                 block: Dict[str, Any], summary: Dict[str, Any]) -> Optional[str]:
+    """A claim about a measure other than net profit or revenue, checked on that measure's own two periods with the same rule, or the first
+    line saying why it cannot be checked. Never judged on another measure's change. Pure: tested."""
+    from . import kpicards as KC
+    kind, what = subj
+    period = claim_period(question)
+    if kind == "unknown":
+        return f"FinLit holds no figure for {what} for {name}, so it can't check that; here is what it holds."
+    if kind == "price":
+        q = (summary or {}).get("quote") or {}
+        if re.search(r"\btoday\b|\baaj\b", own_part(question) or "", re.I) and isinstance(q.get("changePct"), (int, float)):
+            ch = float(q["changePct"])
+            if c["kind"] == "direction":
+                v = "Yes" if (ch < 0) == c["down"] and ch != 0 else "No"
+            elif c["kind"] == "pct":
+                v = "Yes" if abs(ch - c["pct"]) <= 0.05 * abs(c["pct"]) else ("Nearly" if abs(ch - c["pct"]) <= 0.15 * abs(c["pct"]) else "No")
+            else:
+                v = None
+            if v:
+                return (f"{v}: {name}'s share price {'rose' if ch >= 0 else 'fell'} {abs(ch):.2f}% today, as of {str(q.get('asOf') or '')[:10]}. "
+                        f"[FinLit's {sym} company page]")
+        return f"FinLit doesn't check that share-price claim: it holds {name}'s price move for the day only, and none for the period said."
+    if kind == "registry":
+        d = next((k for k in (block or {}).get("kpis") or [] if k.get("id") == what), {})
+        label = d.get("name") or what
+        row = (block or {}).get("company") or {}
+        cells = KC._filed(row, what)
+        if period[0] in ("years", "fy"):
+            return f"FinLit's KPI registry holds {label} by quarter for {name}, so it can't check a claim over {'the year' if period[0] == 'fy' else str(period[1]) + ' years'}."
+        if not cells:
+            return f"FinLit's KPI registry holds no filed {label} for {name}, so it can't check that."
+        if c["kind"] == "record":
+            vals = [x for x in cells if isinstance(x.get("value"), (int, float))]
+            if len(vals) < 2:
+                return f"FinLit holds only {cells[0]['quarter']} for {label} for {name}, so it can't say whether it is a record."
+            top = (min if c["low"] else max)(vals[1:], key=lambda x: x["value"])
+            beats = vals[0]["value"] <= top["value"] if c["low"] else vals[0]["value"] >= top["value"]
+            word = "lowest" if c["low"] else "highest"
+            if beats:
+                return (f"Yes, within what FinLit holds: {name}'s {label} of {vals[0]['valueText']} in {vals[0]['quarter']} is the {word} of the "
+                        f"{len(vals)} quarters FinLit's KPI registry holds [{KC.cite(vals[0])}].")
+            return (f"No: {name}'s {label} of {vals[0]['valueText']} in {vals[0]['quarter']} is {'above' if c['low'] else 'below'} {top['quarter']}'s "
+                    f"{top['valueText']}, the {word} of the {len(vals)} quarters FinLit's KPI registry holds [{KC.cite(vals[0])}].")
+        if len(cells) < 2:
+            return f"FinLit holds only {cells[0]['quarter']} for {label} for {name}, so it can't check a change [{KC.cite(cells[0])}]."
+        new, old = cells[0], cells[1]
+        v = _verdict(c, old.get("value"), new.get("value"))
+        if v is None:
+            return f"FinLit can't check that claim on {label}: {name}'s {label} went from {old['valueText']} in {old['quarter']} to {new['valueText']} in {new['quarter']} [{KC.cite(new)}]."
+        how = "rose" if new["value"] > old["value"] else ("fell" if new["value"] < old["value"] else "held")
+        pct = (new["value"] / old["value"] - 1) * 100
+        tail = "." if v == "Yes" else ("; close to, but not, what was said." if v == "Nearly" else "; not as said.")
+        return (f"{v}: {name}'s {label} {how} from {old['valueText']} in {old['quarter']} to {new['valueText']} in {new['quarter']} "
+                f"({pct:+.1f}%){tail} [{KC.cite(new)}]")
+    # a part of the statements
+    part = what
+    if part in ("order_book", "segment"):
+        return f"FinLit's company report holds no {part.replace('_', ' ')} figures for {name}, so it can't check that; {WHERE.get(part, 'its filings')} print them."
+    basis = str(((fin or {}).get("meta") or {}).get("statement") or "")
+    if part == "margin":
+        rows = {r["key"]: r for r in quarter_rows(fin, lender)}
+        rev, op = rows.get("revenue"), rows.get("operating_profit")
+        if not rev or not op or not rev["year_ago"] or op["year_ago"] is None or not rev["now"]:
+            return f"FinLit holds no two comparable quarters of operating margin for {name}, so it can't check that."
+        old, new = op["year_ago"] / rev["year_ago"] * 100, op["now"] / rev["now"] * 100
+        v = _verdict(c, old, new) if old > 0 and new > 0 else None
+        line = (f"{name}'s operating margin went from {old:.1f}% in the {rev['year_period']} quarter to {new:.1f}% in the {rev['period']} quarter "
+                f"{_cite(list(rows.values()))}")
+        return f"{v}: {line}." if v else f"FinLit can't check that claim on the margin: {line}."
+    stmt, key, label = {"debt": ("bs", "borrowings", "borrowings"), "cash_flow": ("cf", "operating", "cash from operations"),
+                        "capex": ("cf", "capex", "capital expenditure"), "working_capital": ("bs", "inventories", "inventories")}.get(part, (None, None, None))
+    vals = _yearly(fin, stmt, key) if stmt else []
+    if len(vals) < 2:
+        return (f"FinLit holds only {vals[0][0]} for {name}'s {label}, so it can't check a change." if vals else
+                f"FinLit holds no {label or part.replace('_', ' ')} figures for {name}, so it can't check that.")
+    if period[0] == "years" and len(vals) < period[1] + 1:
+        return f"FinLit holds {name}'s {label} for {vals[0][0]} to {vals[-1][0]}, so it can't check a claim over {period[1]} years."
+    old, new = (vals[-1 - period[1]] if period[0] == "years" else vals[-2]), vals[-1]
+    v = _verdict(c, old[1], new[1])
+    line = f"{name}'s {label} went from {fmt_unit(old[1], 'Cr')} in {old[0]} to {fmt_unit(new[1], 'Cr')} in {new[0]} [FinLit company report{', ' + basis if basis else ''}]"
+    return f"{v}: {line}." if v else f"FinLit can't check that claim: {line}."
+
+
 def _claim_key(question: str) -> str:
     q = (question or "").lower()
     if re.search(r"\brevenue|\bsales\b|\bturnover|\btop ?line", q):
@@ -803,7 +960,8 @@ def _change(name: str, fin: Dict[str, Any], lender: bool, key: str, period: Tupl
     return base
 
 
-def claim_items(name: str, fin: Dict[str, Any], lender: bool, question: str, metrics: Sequence[Dict[str, Any]] = ()) -> List[Dict[str, Any]]:
+def claim_items(name: str, fin: Dict[str, Any], lender: bool, question: str, metrics: Sequence[Dict[str, Any]] = (), sym: str = "",
+                block: Optional[Dict[str, Any]] = None, summary: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
     """The first line answers the claim from the held change over the period it names (the coordinator, 26 Dec 2026): years from the yearly
     figures (or the page's growth rate over exactly that span), "this year" / "FY26" from the annual figures, a quarter only when a quarter or
     no period is named. "Yes" only within about 5% of the claim, "Nearly" up to 15%, else "No"; "It was already at a loss" when the turn
@@ -811,7 +969,11 @@ def claim_items(name: str, fin: Dict[str, Any], lender: bool, question: str, met
     c = claim_of(question)
     if not c:
         return []
-    key = _claim_key(question)
+    subj = claim_subject(question, block or {}, name, sym)
+    if subj[0] not in ("profit", "revenue", "none"):     # a claim is only checked against the measure it is about
+        other = _other_claim(name, sym, subj, c, question, fin, lender, block or {}, summary or {})
+        return [{"part": "lead", "text": other, "source": SRC, "date": None}] if other else []
+    key = "revenue" if subj[0] == "revenue" else "net_profit"
     m = "net profit" if key == "net_profit" else "revenue"
     ch = _change(name, fin, lender, key, claim_period(question), metrics)
 
@@ -1126,7 +1288,9 @@ async def special_items(gw: Any, question: str, name: str, sym: str, summary: Di
     answer leads as the quarter. Never raises."""
     try:
         if lead_kind == "claim":
-            return claim_items(name, fin or {}, lender, question, summary.get("keyMetrics") or []) or None
+            block = await gw.json(f"/api/kpi-registry/company/{sym}", subject="The KPI registry")
+            return claim_items(name, fin or {}, lender, question, summary.get("keyMetrics") or [], sym,
+                               block if isinstance(block, dict) else {}, summary) or None
         if lead_kind == "span":
             return span_items(name, sym, fin or {}, summary.get("keyMetrics") or [], str(((summary.get("quote") or {}).get("asOf")) or "")[:10] or None,
                               question) or None
