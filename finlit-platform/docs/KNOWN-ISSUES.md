@@ -126,7 +126,7 @@ the coverage audit (`audit-coverage`), `scripts/preflight.sh` before every push,
 
 | Figure | Shown from | When FinEdge sends none | Period label |
 |---|---|---|---|
-| Market cap (strip, overview card, quote, score inputs, screener `market_cap`) | ONE number: FinEdge `/quote` `market_cap`, else `/company-profile` `market_cap` (`summary.profile.marketCapSource` says which) | blank, with a reason in `ratios.blanks` | "Today" (quote) or "Company profile" |
+| Market cap (strip, overview card, quote, score inputs, screener `market_cap`) | ONE number: FinEdge `/quote` `market_cap`, else `/company-profile` `market_cap` (`summary.profile.marketCapSource` says which). A company in `settled_shares.ROWS` (task #935, first Evonile): fully paid shares from its own filing x price ("filing"), or blank while its count is checked ("checking"), with the words in `profile.marketCapNote`; its P/B, P/S and P/FCF are then FinLit's own | blank, with a reason in `ratios.blanks` | "Today" (quote) or "Company profile" |
 | P/E, P/B, P/S, P/FCF | FinEdge `/daily-price-ratios` latest row, as sent, never re-priced (also in the screener metrics) | ours: market cap / TTM profit, / equity, / TTM sales, / free cash flow, with a plain-words note; a loss or negative equity gives no number and a reason | "As of 28 Sep 2026" (FinEdge's row date); fallback: "TTM" or the year |
 | EV/EBITDA, dividend yield | FinEdge sends neither at stock level in any recorded payload, so ours is the labelled fallback (rule `fallback`, note says so). If a FinEdge field appears, `compare-provider --discover` lists it and flags a MISMATCH until the rule reads it | n/a | "TTM" |
 | ROE, ROCE, D/E, margins, growth | FinEdge ratio rows (unchanged) | n/a | unchanged |

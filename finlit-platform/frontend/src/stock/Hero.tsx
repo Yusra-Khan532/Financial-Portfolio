@@ -48,6 +48,12 @@ function KpiLabel({ label, i }: { label: string; i: ReactNode }) {
   const parts = label.split("/");
   return <span className="kl-t">{parts.map((x, n) => <Fragment key={n}>{n > 0 && <>/<wbr /></>}{n < parts.length - 1 ? <span>{x}</span> : <span className="kl-end">{x}{i}</span>}</Fragment>)}</span>;
 }
+/** The market value and, for a company whose share count was settled from its filing (task #935), the words that say so or why there is none. */
+export function CapValue({ p }: { p: { marketCapCr: number | null; marketCapNote?: string } }) {
+  return <><b title={marketCapText(p.marketCapCr) ?? undefined}>{p.marketCapCr != null ? marketCapLine(p.marketCapCr)?.replace(/^Market cap /, "") : p.marketCapNote ? "Not available" : "Not reported"}</b>
+    {p.marketCapNote && <span className="hx-capn">{p.marketCapNote}</span>}</>;
+}
+
 export function blankWhy(key: string, label: string, lender: boolean | undefined, blanks?: Record<string, string>): { short: string; long: string } {
   if (lender && LENDER_NA.has(key)) return { short: "Not used for lenders", long: blanks?.[key] ?? `${label} is not shown for banks and lenders: their debt is their raw material.` };
   if (blanks?.[key]) return { short: "Not available", long: blanks[key] };
@@ -103,7 +109,7 @@ export function PathLine({ symbol, fallback }: { symbol: string; fallback?: stri
  *  box's own row of four buttons (Set alert, Watchlist, Value (DCF), Share). */
 function CompanyColumn({ s, jump, acts }: { s: Summary; jump: (id: string) => void; acts: React.ReactNode }) {
   const p = s.profile, asOf = s.quote.asOf ? new Date(s.quote.asOf) : null;
-  const cap = p.marketCapCr != null ? marketCapLine(p.marketCapCr)?.replace(/^Market cap /, "") : "Market cap not reported";
+  const cap = p.marketCapCr != null ? marketCapLine(p.marketCapCr)?.replace(/^Market cap /, "") : p.marketCapNote ? "Market cap not available" : "Market cap not reported";
   return (
     <div className="hx hx-d tbs">
       <div className="tbs-top">
@@ -160,7 +166,7 @@ export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (
           <div className="hxd-strip">
             <div className="hx-rate"><span className="hx-k">FinLit Prism<OwnModelMark /></span><RatingCell s={s} effPlan={effPlan} seesAll={seesAll} prismIn={prismIn} /><TechRows effPlan={effPlan} seesAll={seesAll} prismIn={prismIn} /></div>
             <div className="hxpeer"><span className="hx-k">Against peers</span><LeadLine symbol={p.symbol} jump={jump} /></div>
-            <div className="hx-cap"><span className="hx-k">Market cap<Info g={TIP_CAP} /></span><b title={marketCapText(p.marketCapCr) ?? undefined}>{p.marketCapCr != null ? marketCapLine(p.marketCapCr)?.replace(/^Market cap /, "") : "Not reported"}</b></div>
+            <div className="hx-cap"><span className="hx-k">Market cap<Info g={TIP_CAP} /></span><CapValue p={p} /></div>
             <div className="hx-list"><span className="hx-k">Listed as</span><div className="tags"><span className="tag tk">{p.nse || p.symbol}</span><span className="tag">NSE</span>{p.bse && <span className="tag mono">BSE {p.bse}</span>}</div></div>
           </div>
           <ClassPathDoc symbol={p.symbol} fallback={p.industry} levels={[p.macroSector, p.sector, p.industry, p.subIndustry]} />{/* task #640 (spec 8, E1): the sub-industry links its Learn doc */}

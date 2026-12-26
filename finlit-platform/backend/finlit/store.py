@@ -1683,6 +1683,14 @@ class Store:
             hit = own_guard(bytes(hit[0]), hit[1])
         if section in ("financials", "ratios", "summary"):
             hit = await Store._lender_restated(self, symbol, statement, section, hit)   # called on the class: test doubles of the store keep working
+        if section in ("ratios", "summary"):      # task #935: the few companies whose share count was settled from a filing (a dictionary lookup for every other)
+            from . import settled_shares
+            if settled_shares.covers(symbol):
+                try:
+                    summ = await self._section_stored(symbol, statement, "summary") if section == "ratios" else None
+                    hit = settled_shares.guard_body(section, bytes(hit[0]), hit[1], symbol, bytes(summ[0]) if summ else None)
+                except Exception:   # never fail a read over this
+                    log.exception("settled share count skipped for %s", _loggable(symbol))
         return hit
 
     _LENDER_SEEN: Dict[tuple, bool] = {}
