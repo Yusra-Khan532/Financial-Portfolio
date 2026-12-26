@@ -506,8 +506,13 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     # answers outright (define, compare, a documented question, a doc's section, a company's figures) is answered from them at once, every line
     # with its source; no model, no question of the month used. A follow-up, a "Go deeper" (depth deep) or a test question goes to the written answer.
     # The coordinator's decision (22 Dec 2026): the finlit-own head-to-head asks with `cards`, so it measures what a member receives (card first).
+    # The depth gate (B3's A1 finding; the coordinator's decision (B), 26 Dec 2026): under Detailed (depth "deep") the written answer is wanted, so
+    # a card answers only when the written answer cannot run (no key, outside AI off for answers, the daily cap reached, no written answers on
+    # the plan). The owner's M9 run was on Detailed with no writer: every question skipped the cards and got the bare data rung. A "Go deeper"
+    # always carries the chat (history), so it never gets a card either way.
+    no_writer = no_key or local or over_cap or cap <= 0
     cd = await card_lookup(request, st, store, ctx, body, question) if kind == "question" and wn is None and not body.history \
-        and (not checking or body.cards) and body.depth != "deep" else None
+        and (not checking or body.cards) and (body.depth != "deep" or no_writer) else None
     if cd is not None:
         # Task #875 (22 Dec 2026, the coordinator for the owner): a delivered card is one of the month's questions on a plan that has them (Combined,
         # Gold, Platinum); Free and the one-area plans keep cards uncounted; a used-up month still gets the card, with the renew note, uncounted.
