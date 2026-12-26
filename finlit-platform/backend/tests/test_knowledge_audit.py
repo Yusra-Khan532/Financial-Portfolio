@@ -588,5 +588,5 @@ def test_a_figure_in_the_summarys_first_sentence_is_listed_for_the_checker():
     assert [w for w in run(d)[1] if w.startswith("lead_first")]
     summ["lead"] = "An IPO is a company's first sale of its shares to the public. India listed 366 companies through IPOs in 2025-26."
     assert not [w for w in run(d)[1] if w.startswith("lead_first")]
-    summ["lead"] = "An IPO is a company's first sale of its shares to the public, after which they trade on a stock exchange. " + "word " * 40
+    summ["lead"] = "An IPO is a company's first sale of its shares to the public, after which they trade on a stock exchange. " + "word " * 35
     assert not [w for w in run(d)[1] if "lead_length" in w]            # two sentences up to 60 words: no 45-word warning on the summary
