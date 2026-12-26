@@ -180,6 +180,7 @@ describe("category map", () => {
   it("the six cards: categories, tabs and the owner's descriptor lines", () => {
     expect(CARDS.map((c) => [c.key, c.tab])).toEqual([["elss", "equity"], ["large-cap", "equity"], ["flexi-cap", "equity"], ["small-cap", "equity"], ["money-market", "debt"], ["corporate-bond", "debt"]]);
     const elss = CARDS[0];
+    // The owner's descriptor line, renumbered by law: Income-tax Act, 2025, section 123 (earlier 80C), in force 1 Apr 2026; changed 26 Dec 2026, the coordinator (#2717). The footnote below follows the same change.
     expect(elss.lines).toEqual(["Lock-in for three years.", "Tax savings of up to ₹46,800 under section 123 (earlier 80C)"]);
     expect(elss.note).toMatch(/old tax regime/);
     expect(Math.round(150000 * 0.3 * 1.04)).toBe(46800);   // ₹1.5 lakh at the 30% slab plus 4% cess
