@@ -30,7 +30,7 @@ def regime_card(question: str) -> Optional[Dict[str, Any]]:
     lines: List[str] = [
         "Old or new income-tax regime: how to compare the two for your own salary and deductions (FinLit Glossary and calculator steps):",
         f"- Formula: {ded['formula']} {src}",
-        "- Step 1, old regime: your gross salary less the old regime's standard deduction and the deductions you claim (Section 80C investments, "
+        "- Step 1, old regime: your gross salary less the old regime's standard deduction and the deductions you claim (investments under section 123 of the Income-tax Act, 2025, earlier Section 80C, "
         f"health insurance, house rent, home-loan interest and the like) gives its taxable income. {steps}",
         "- Step 2, new regime: your gross salary less the new regime's standard deduction; most deductions are not allowed, so its taxable income "
         f"is usually higher, taxed at lower rates. {src}",

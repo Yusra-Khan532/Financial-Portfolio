@@ -26,7 +26,7 @@
  "reviewed": "2026-12-23",
  "glossary": {
   "New tax regime": "The default income-tax regime: lower slab rates and few deductions besides the ₹75,000 standard deduction for salaries.",
-  "Old tax regime": "The income-tax regime with higher slab rates that still allows deductions such as 80C, HRA and home-loan interest.",
+  "Old tax regime": "The income-tax regime with higher slab rates that still allows deductions such as those under section 123 of the Income-tax Act, 2025 (earlier 80C), HRA and home-loan interest.",
   "Break-even deductions": "The total of old-regime deductions at which the tax under both regimes is the same."
  },
  "questions": [
@@ -68,11 +68,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Work the tax both ways on the same salary: the <span class=\"kd-term\">New tax regime</span><button type=\"button\" class=\"kd-i\" data-g=\"New tax regime\" aria-label=\"What is New tax regime?\">i</button> on salary less ₹75,000, the <span class=\"kd-term\">Old tax regime</span><button type=\"button\" class=\"kd-i\" data-g=\"Old tax regime\" aria-label=\"What is Old tax regime?\">i</button> on salary less ₹50,000 and every deduction you claim.",
-   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Step</th><th>New regime</th><th>Old regime</th></tr></thead><tbody><tr><td>1. Taxable income</td><td>Salary − ₹75,000</td><td>Salary − ₹50,000 − deductions (80C, HRA, home-loan interest and others)</td></tr><tr><td>2. Slab tax</td><td>Nil to ₹4 lakh, then 5% more every ₹4 lakh, to 30% above ₹24 lakh</td><td>Nil to ₹2.5 lakh, 5% to ₹5 lakh, 20% to ₹10 lakh, 30% above</td></tr><tr><td>3. Rebate</td><td>Up to ₹60,000, if taxable income is ₹12 lakh or less</td><td>Up to ₹12,500, if taxable income is ₹5 lakh or less</td></tr><tr><td>4. Cess</td><td>Add 4%</td><td>Add 4%</td></tr></tbody></table></div><p>The slabs are set out in <a class=\"kd-lk2\" href=\"/learn/economy/income-tax-and-capital-gains\">FinLit: Income tax and capital gains tax</a>. Above ₹50 lakh, a surcharge also applies.</p>",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Step</th><th>New regime</th><th>Old regime</th></tr></thead><tbody><tr><td>1. Taxable income</td><td>Salary − ₹75,000</td><td>Salary − ₹50,000 − deductions (section 123, earlier 80C; HRA; home-loan interest and others)</td></tr><tr><td>2. Slab tax</td><td>Nil to ₹4 lakh, then 5% more every ₹4 lakh, to 30% above ₹24 lakh</td><td>Nil to ₹2.5 lakh, 5% to ₹5 lakh, 20% to ₹10 lakh, 30% above</td></tr><tr><td>3. Rebate</td><td>Up to ₹60,000, if taxable income is ₹12 lakh or less</td><td>Up to ₹12,500, if taxable income is ₹5 lakh or less</td></tr><tr><td>4. Cess</td><td>Add 4%</td><td>Add 4%</td></tr></tbody></table></div><p>The slabs are set out in <a class=\"kd-lk2\" href=\"/learn/economy/income-tax-and-capital-gains\">FinLit: Income tax and capital gains tax</a>. Above ₹50 lakh, a surcharge also applies.</p>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 105
+   "words": 108
   },
   {
    "no": 3,
@@ -96,11 +96,11 @@
    "access": "paid",
    "layer": "primer",
    "lead": "Use your own salary and the deductions you actually claim; the table is a guide to where the line falls, not a substitute for the sum.",
-   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>Why</th></tr></thead><tbody><tr><td>Which deductions count</td><td>Only those the old regime allows, each within its own cap</td></tr><tr><td>Other income</td><td>Interest, rent and gains change the taxable income in both</td></tr><tr><td>Equity gains</td><td>Taxed at their own flat rates under both regimes</td></tr><tr><td>Next Budget</td><td>Rates can change on 1 Feb 2027</td></tr></tbody></table></div>",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>Why</th></tr></thead><tbody><tr><td>Which deductions count</td><td>Only those the old regime allows, each within its own cap</td></tr><tr><td>Other income</td><td>Interest, rent and gains change the taxable income in both</td></tr><tr><td>Section 123 (earlier 80C)</td><td>Up to ₹1.5 lakh a year for the sums in Schedule XV of the Income-tax Act, 2025; old regime only (section 202(2)(a)(xii))</td></tr><tr><td>Equity gains</td><td>Taxed at their own flat rates under both regimes</td></tr><tr><td>Next Budget</td><td>Rates can change on 1 Feb 2027</td></tr></tbody></table></div>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 48
+   "words": 74
   },
   {
    "no": 5,
@@ -110,11 +110,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on choosing between the regimes.",
-   "body_html": "<details class=\"kd-dd\" open><summary>Old or new tax regime: which is better for my salary and deductions?</summary><div><p>It depends on how large your deductions are, so work out the tax both ways: new-regime taxable income = salary − ₹75,000, on lower slabs with nil tax up to ₹12 lakh; old-regime taxable income = salary − ₹50,000 − deductions (80C, HRA, home-loan interest), on higher slabs. For a ₹15 lakh salary the two give the same tax when old-regime deductions total about ₹5.44 lakh; at ₹20 lakh, about ₹7.08 lakh; from ₹25 lakh up, about ₹8 lakh. With fewer deductions the new regime's tax is lower (FinLit's worked figures on 2026-27 rates, below 60, no surcharge). This is arithmetic, not tax advice.</p></div></details><details class=\"kd-dd\"><summary>How do I compare the two tax regimes?</summary><div><p>Take your salary, subtract ₹75,000 and apply the new slabs; then subtract ₹50,000 and all your deductions and apply the old slabs. Take away each regime's rebate if your taxable income is within its limit (₹12 lakh new, ₹5 lakh old), add 4% cess to both, and compare.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>Old or new tax regime: which is better for my salary and deductions?</summary><div><p>It depends on how large your deductions are, so work out the tax both ways: new-regime taxable income = salary − ₹75,000, on lower slabs with nil tax up to ₹12 lakh; old-regime taxable income = salary − ₹50,000 − deductions (those under section 123 of the Income-tax Act, 2025, earlier 80C, plus HRA and home-loan interest), on higher slabs. For a ₹15 lakh salary the two give the same tax when old-regime deductions total about ₹5.44 lakh; at ₹20 lakh, about ₹7.08 lakh; from ₹25 lakh up, about ₹8 lakh. With fewer deductions the new regime's tax is lower (FinLit's worked figures on 2026-27 rates, below 60, no surcharge). This is arithmetic, not tax advice.</p></div></details><details class=\"kd-dd\"><summary>How do I compare the two tax regimes?</summary><div><p>Take your salary, subtract ₹75,000 and apply the new slabs; then subtract ₹50,000 and all your deductions and apply the old slabs. Take away each regime's rebate if your taxable income is within its limit (₹12 lakh new, ₹5 lakh old), add 4% cess to both, and compare.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 173
+   "words": 185
   },
   {
    "no": 6,
@@ -124,11 +124,11 @@
    "access": "free",
    "layer": "live",
    "lead": "Rates, standard deductions and rebates are the Income Tax Department's for 2026-27, as set out in FinLit's income-tax doc; the break-even figures are FinLit's arithmetic.",
-   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"/learn/economy/income-tax-and-capital-gains\">FinLit: Income tax and capital gains tax</a>: 2026-27 slabs, standard deductions, rebates and cess (Income Tax Department; Budget of 1 Feb 2026), read 23 Dec 2026</li></ol>",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"/learn/economy/income-tax-and-capital-gains\">FinLit: Income tax and capital gains tax</a>: 2026-27 slabs, standard deductions, rebates and cess (Income Tax Department; Budget of 1 Feb 2026), read 23 Dec 2026</li><li>Income-tax Act, 2025 (No. 30 of 2025, as passed, Gazette of India, 21 Aug 2025): section 123 (a deduction of the sums in Schedule XV as does not exceed ₹150000), section 202(2)(a)(xii) (the new regime allows no Chapter VIII deduction other than sections 124(1), 124(2), 125(2) and 146) and section 536(1) (repeal of the Income-tax Act, 1961); amendments checked on India Code up to Act No. 21 of 2026, read 26 Dec 2026</li></ol>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 27
+   "words": 100
   }
  ]
 }

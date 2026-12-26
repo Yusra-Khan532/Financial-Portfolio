@@ -102,8 +102,8 @@ function Legend({ stopped, facts }: { stopped: number | null; facts?: { source?:
           <p><b>Return and cost bands.</b> The table shows figures only; hover or tap a return to see its band: for 1 year, Negative, 0–8%, 8–15% or Above 15%; for 3 and 5 years (yearly rates), Below 8%, 8–12%, 12–15% or Above 15%. For an expense ratio the band is Low, Moderate or High against the median of the same category and plan (20% or more under or over it).
             These are screening bands, not performance standards: equity, debt and hybrid funds need different yardsticks, so compare a fund with its own category. Funds younger than the period show a dash (hover or tap it: <b>Insufficient history</b>) rather than being left out. A fund's benchmark return is not shown yet because AMFI does not put it in the NAV files.</p>
         </NoteCard>
-          <NoteCard title="ELSS" short="ELSS units are locked in for three years. The 80C tax deduction applies under the old tax regime only.">
-          <p>ELSS: up to ₹1.5 lakh a year put into ELSS can be deducted under Section 80C in the old tax regime; at the 30% slab plus 4% cess that saves up to ₹46,800 of tax. The new tax regime has no 80C deduction. ELSS units are locked in for three years.</p>
+          <NoteCard title="ELSS" short="ELSS units are locked in for three years. The section 123 (earlier 80C) tax deduction applies under the old tax regime only.">
+          <p>ELSS: up to ₹1.5 lakh a year put into ELSS can be deducted under section 123 of the Income-tax Act, 2025 (earlier Section 80C) in the old tax regime; at the 30% slab plus 4% cess that saves up to ₹46,800 of tax. The new tax regime has no such deduction. ELSS units are locked in for three years.</p>
         </NoteCard>
         </ul></section>
         <section className="mf-note-group" aria-labelledby="mf-ng-2"><h3 className="mf-ng-h" id="mf-ng-2" data-step={2}>Understanding mutual fund scores</h3>
