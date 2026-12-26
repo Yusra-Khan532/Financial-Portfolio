@@ -8,6 +8,9 @@ read the WHOLE subject, never one word in it). One small pure module that every 
   measures(q)        the measures a question names (profit, revenue, debt, net debt, dividend, margin ...), so a card answers only its own and
                      never drops another one silently
   other_measures     the measures named beyond those a card holds
+  reversed_rank(q)   a reversed ranking ("cut debt the least", "smallest", "barely"): a card that ranks the most declines, never answers it with
+                     the opposite list
+  how_calculated(q)  "how is it calculated / worked out", "the formula for": the Glossary's or the ratio answer's, never a card's figures
 
 This file is copied unchanged into each card's branch (identical files merge without conflict). Pure: tested in tests/test_phrase.py.
 """
@@ -26,6 +29,13 @@ FILLER = {"why", "how", "have", "has", "had", "did", "do", "does", "which", "wha
           "those", "most", "main", "major", "big", "largest", "leading", "key", "india", "done", "doing", "performed", "moved"}
 STOP = {"with", "than", "versus", "vs", "compared", "against", "or"}
 NOUN = re.compile(r"\b(?:stocks|shares|companies|names|scrips|counters)\b", re.I)
+# Reversed rankings and calculation asks (the coordinator's probe, 26 Dec 2026): read as plain words, no pattern over the question.
+# "sabse kam" is "the least" except before a verb ("debt sabse kam kiya" is "reduced debt the most"), so the next word decides.
+REVERSED = {"least", "smallest", "slowest", "lowest", "fewest", "minimum", "minimal", "weakest", "barely", "hardly", "scarcely", "bottom"}
+KAM_VERBS = {"kiya", "kiye", "kiyi", "ki", "kar", "kara", "karna", "karne", "karke", "kari", "hua", "hue", "hui", "ho", "hota", "hote", "hoti"}
+CALC = {"calculate", "calculated", "calculates", "calculating", "calculation", "calculations", "compute", "computed", "computes", "computing",
+        "formula", "formulas", "formulae", "derive", "derived", "nikalte", "nikala", "nikale", "nikalta", "nikalein"}
+CALC_PAIRS = {("worked", "out"), ("work", "out"), ("works", "out"), ("arrived", "at"), ("arrive", "at")}
 
 # The measures, longer names first; each a family and a kind (a plain name stands for any kind of its family)
 MEASURES = (
@@ -106,3 +116,21 @@ def other_measures(question: str, own: Iterable[str]) -> List[str]:
     """The measures the question names beyond the card's own. Pure: tested."""
     keep: Set[str] = set(own)
     return [m for m in measures(question) if m not in keep]
+
+
+def _plain_words(question: str) -> List[str]:
+    return re.findall(r"[a-z0-9']+", (question or "")[:400].lower())
+
+
+def reversed_rank(question: str) -> bool:
+    """A reversed ranking: the least, smallest, slowest, lowest, fewest, barely, "sabse kam" before a noun. Pure: tested."""
+    w = _plain_words(question)
+    if any(x in REVERSED for x in w):
+        return True
+    return any(w[i] == "sabse" and w[i + 1] == "kam" and (i + 2 >= len(w) or w[i + 2] not in KAM_VERBS) for i in range(len(w) - 1))
+
+
+def how_calculated(question: str) -> bool:
+    """How a figure is calculated, computed, worked out or arrived at, or its formula. Pure: tested."""
+    w = _plain_words(question)
+    return any(x in CALC for x in w) or any(p in CALC_PAIRS for p in zip(w, w[1:]))

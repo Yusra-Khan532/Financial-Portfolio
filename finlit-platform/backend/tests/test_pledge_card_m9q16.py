@@ -200,3 +200,11 @@ def test_the_probes_wrong_takes_are_declined(q):
 
 def test_a_promoters_margin_pledge_is_still_this_card():
     assert P.asks_pledges("What does promoter pledging for a margin loan tell investors? Examples")
+
+
+# The coordinator's probe (26 Dec 2026): "how is it calculated" is the Glossary's, never this card's cases; a reversed ranking is a list ask
+@pytest.mark.parametrize("q", ["Explain how a promoter pledge is calculated", "Explain how promoter pledging is worked out for investors",
+                               "What is the formula a promoter pledge tells investors about?", "Which promoters pledged the least, and what does it tell?",
+                               "Explain the lowest promoter pledges"])
+def test_a_calculation_or_a_reversed_ranking_is_not_this_card(q):
+    assert not P.asks_pledges(q)

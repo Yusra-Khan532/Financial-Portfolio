@@ -141,3 +141,36 @@ def test_the_probes_near_misses_are_declined(q):
                                "Do standalone NBFCs earn more than consolidated groups?", "Which standalone hospitals beat consolidated chains?"])
 def test_a_kind_of_company_is_not_the_basis(q):
     assert not B.asks_basis(q)
+
+
+# The coordinator's probe (26 Dec 2026): "Which should I look at, standalone or consolidated?" is what a beginner types; it asks how to read
+# accounts, not what to buy. With no company named it gets the Glossary's own card for the two bases (described, no verdict), and so does
+# "how is it calculated" with a company named: the Glossary's answer, never one quarter's table
+READING = ["Which should I look at, standalone or consolidated?", "Should I read standalone or consolidated results?",
+           "Which is better to read, standalone or consolidated?", "Which one should I follow: consolidated or standalone numbers?"]
+
+
+@pytest.mark.parametrize("q", READING)
+def test_a_reading_question_is_the_ask(q):
+    assert B.asks_basis(q)
+
+
+@pytest.mark.parametrize("q", ["Should I buy Tata Steel on its standalone or consolidated numbers?", "Which is better, standalone or consolidated?",
+                               "Should I look at standalone or consolidated results before investing?",
+                               "Which should I sell, the standalone or consolidated story?"])
+def test_a_buy_or_a_verdict_is_still_not_the_ask(q):
+    assert not B.asks_basis(q)
+
+
+@pytest.mark.parametrize("q", READING + ["How are standalone and consolidated numbers calculated?",
+                                         "How is Tata Steel's consolidated profit calculated against its standalone profit?"])
+async def test_no_company_or_a_calculation_gets_the_glossarys_card_and_no_table(q):
+    gw = _gw()
+    card = await B.basis_card(gw, q)
+    assert card and card["kind"] == "define"
+    assert card["text"].startswith("Consolidated and standalone results: Standalone results cover only the listed company itself.")
+    assert "|" not in card["text"] and not [p for p in gw.seen if p[0].endswith("/financials")]
+
+
+async def test_two_companies_named_still_give_no_card():
+    assert await B.basis_card(_gw(), "Which should I look at for Tata Steel and TCS, standalone or consolidated?") is None
