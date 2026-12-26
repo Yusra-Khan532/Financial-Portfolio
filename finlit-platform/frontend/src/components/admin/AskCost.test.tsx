@@ -49,7 +49,7 @@ describe("Console > FinLit AI > Cost", () => {
     expect(px.textContent).toContain("75% of 4");
     expect(px.textContent).toContain("$0.0075 of $2");
     expect(within(side).getByRole("row", { name: /ChatGPT/ }).textContent).toContain("(no key)");
-    expect(within(side).getByRole("row", { name: /Claude/ }).textContent).toMatch(/No cap/);
+    expect(within(side).getByRole("row", { name: /Claude/ }).textContent).toMatch(/No budget: does not answer/);   // was "No cap": since 26 Dec an engine with no budget does not answer
   });
   it("lists day by day with the model, by kind of question and the heaviest members", async () => {
     show();
