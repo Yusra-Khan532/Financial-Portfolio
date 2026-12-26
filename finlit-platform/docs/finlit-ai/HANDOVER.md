@@ -36,14 +36,17 @@ state to #796. The newest version on `main` wins.
 - **Train 35 (15, all approved and frozen):** #2679 #2680 #2681 #2682 #2683 #2687 #2630 #2636 #2639 #2638 #2637 #2676 #2640 #2633 #2635. Merge
   commits: #2679, #2680, #2681, #2633, #2635; the rest squash (#2636 squash only). **Lesson:** a PR that another waiting PR is stacked on must
   land as a merge commit; a squash of #2680 or #2681 would have put #2686 and #2691 in conflict. Lane 3 (#2210) tests main + the eight + the 15.
-  The first run was red on one CodeQL alert (a quadratic pattern in #2681), fixed at 5c928d3d. **Lesson:** CodeQL runs only on PRs based on
+  The first run was red on one CodeQL alert (a quadratic pattern in #2681, fixed at 5c928d3d) and one test of #2683 that failed only between
+  23:00 and 24:00 IST (fixed at 2f510b6d); the second run is on 4930f395, whose tree is the one rehearsed (ad985dfe). **Lesson:** CodeQL runs only on PRs based on
   main, so a stacked PR has never been scanned; its author checks every regex by hand.
-- **Train 36 (after 35 is live):** approved #2685 (merge main in first) #2688 #2689 (after the owner's market-cap check) #2690 #2691 #2693
-  #2686 #2694 (merge commit) #2698 #2678; #2677 merges main in first; still to read or finish #2684 #2692 #2695 #2696 #2697 #2699 #2700.
+- **Train 36 (after 35 is live):** approved #2685 and #2696 (merge main in first) #2684 (707df19d, the $2 cap) #2688 #2689 (after the owner's
+  market-cap check) #2690 #2691 #2692 #2693 #2686 #2694 (merge commit) #2695 #2698 #2678 #2700 (after #2694 and the owner's count) #2702 #2703;
+  #2677 merges main in first; points still open on #2697 #2699 #2701 #2704.
 - **Two switches, two gates.**
   - `ask_explain` (our own AI's better answers; Console, Data health, Feature switches): OFF until #2699 is live and passes sealed set 5 in one
     run: nothing false, at least 6 of its 8 questions really answered, every other one honest in its first line. Results so far: set 3, 1 of 7;
-    set 4, 2 of 8. Both are used up and may be shown to anyone. The coordinator keeps set 5.
+    set 4, 2 of 8. Both are used up and may be shown to anyone. The coordinator keeps set 5. **Found on 26 Dec in review, not by any question
+    bank:** #2699 checked a claim about debt, bad loans or orders against net profit and said "No" or "Yes" to it; it must be fixed first.
   - `ai_outside` (the capped outside writer, FinLit AI answers only; Console, Data health, FinLit AI modes): the owner chose it on 25 Dec with a
     hard cap of $2 a day. OFF until #2676 (the Privacy notice, wording approved by the owner) and #2684 (the cap, whole) are live, a key and a
     model are set, and both the engine's budget and "All engines together" are 2. The model is chosen by the same ten questions on a small and a
@@ -51,11 +54,12 @@ state to #796. The newest version on `main` wins.
 - **Measured faults and their fixes.** 21 wrong and 18 unproven industry figures are on the site until #2680 is live (nothing is deleted; 38 of
   77 audited values were right). Stored reports: 977 of the top 1,000 (target 98%) and 2,259 of the top 2,500 (target 95%); #2694 and #2700
   address it. The usage-limit outage of 24 to 26 Dec stopped every session; nothing was lost. Nightly backups do NOT hold FinEdge's raw answers,
-  so the last off-server copy is 21 Dec's; C2's copy plan follows the tier 0 export (#2683).
+  so the last off-server copy is 21 Dec's. The exports ON the server are current: all six tiers, 616,713 lines (C2, 26 Dec 18:14Z, correcting an
+  earlier alarm: tier 0's 25 Dec export already holds every tier 0 answer). A new off-server copy is planned for 27 Dec.
 - **FinEdge:** the capture is practically complete. `finedge_end.py` says 22 Jan 2027 (provisional); 26 Dec 23:59 IST is treated as possible.
-- **Knowledge Centre round two (phase two; merges wait for the coordinator's "ready"):** 6 of 199 fully finished, 23 written. An earlier count of
-  6 was withdrawn when the new date checks found 116 errors; these 6 (K039 K062 K084 K190 K194 K196) pass the new checks, an independent checker
-  and a database run. A rule's date is the date of the text actually held; every earlier date is shown to the reader.
+- **Knowledge Centre round two (phase two; merges wait for the coordinator's "ready"):** 2 of 199 fully finished (K190 K196), 23 written. K039 K062
+  K084 K194 are reopened: each has rules whose start may only be the circular's issue date, and each listed rule needs a recorded outcome before the
+  document counts again (#2575's list, 23 rules over 11 documents). A rule's date is the date of the text actually held; every earlier date is shown to the reader.
 - **For the owner on 27 Dec, one at a time, read-only, each sent only after the coordinator has read the last output:** the results count (#923),
   the coverage check (#938), the market-cap check (#938), the six banks' layout (#887), then the optional estimate for #2700 (#938).
 
