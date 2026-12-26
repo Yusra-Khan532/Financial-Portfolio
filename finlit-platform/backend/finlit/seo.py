@@ -845,6 +845,42 @@ def _fund_terms(row: Dict[str, Any], rets: bool, vols: bool) -> List[str]:
     return list(dict.fromkeys(t for t in want if t and t in TERMS))
 
 
+# What AMFI's scheme names carry in brackets that is not the fund's name: a former name, or a note on segregated portfolios
+_FUND_ASIDE = re.compile(r"erstwhile|former|known? as|earlier|previous|segregated portfolio", re.I)
+
+
+def fund_short_name(name: str) -> str:
+    """The scheme's name for a search title: without "(erstwhile ...)", "(formerly ...)" and the notes on segregated portfolios. The page itself says the
+    whole name. A bracket AMFI never closes ("(Formerly Union Tax Saver (ELSS) Fund") runs to the end; every other bracket is part of the name."""
+    out, i = "", 0
+    while i < len(name):
+        if name[i] == "(":
+            depth, j = 0, i
+            while j < len(name):
+                depth += (name[j] == "(") - (name[j] == ")")
+                j += 1
+                if depth == 0:
+                    break
+            if _FUND_ASIDE.search(name[i:j]):
+                i = j
+                continue
+        out += name[i]
+        i += 1
+    return " ".join(out.split()).rstrip(" -,&") or name
+
+
+def fund_title(code: int, row: Dict[str, Any]) -> str:
+    """A fund's search title: always the whole name, so no two funds share one (26 Dec 2026: cut at 46 characters, 53 funds of the sitemap shared 23 titles,
+    and others ended in "(erstwhile" or "Fund of"). The words after the name give way first; a few very long names make a title over 70 characters.
+    `twins`: other active schemes AMFI lists under the very same name, plan and kind of option; then the scheme code tells them apart."""
+    name = fund_short_name(row["name"]) + (f" ({code})" if row.get("twins") else "")
+    fof = re.sub(r"\bFund of Funds?\b", "FoF", name, flags=re.I)
+    for t in (f"{name} NAV, Returns and Details | {BRAND}", f"{name} NAV and Returns | {BRAND}", f"{name} NAV | {BRAND}", f"{fof} NAV and Returns | {BRAND}", f"{fof} NAV | {BRAND}"):
+        if len(t) <= 70:
+            return t
+    return f"{fof} | {BRAND}"
+
+
 def render_fund(base: str, code: int, row: Dict[str, Any]) -> Rendered:
     """One mutual fund plan: its name, AMC, category and the latest NAV and returns the stored data holds. Only an active scheme is offered to search engines.
     Task #542 (item 14): an ETF has one page, /etfs/<symbol>; its AMFI scheme code (/funds/<code>) moves there for good.
@@ -852,9 +888,7 @@ def render_fund(base: str, code: int, row: Dict[str, Any]) -> Rendered:
     if row.get("etf"):
         return moved(f"/etfs/{quote(str(row['etf']), safe='')}")
     name, amc, cat = row["name"], row["amc"], row["category"]
-    title = f"{name} NAV, Returns and Details | {BRAND}"
-    if len(title) > 70:
-        title = f"{name[:46].rsplit(' ', 1)[0].rstrip(' &,-')} NAV and Returns | {BRAND}"      # cut at a whole word
+    title = fund_title(code, row)
     nav = row.get("nav")
     nav_txt = f"Latest NAV Rs {nav:,.4f} on {day_text(row['nav_date'])}." if nav and row.get("nav_date") else "The latest NAV is not available yet."
     desc = f"{name}: {cat} from {amc}. {nav_txt} Returns, risk and holdings described from public data. Information only, not investment advice."
@@ -1291,15 +1325,22 @@ def _near_terms(term_id: str) -> List[str]:
     return [k for k in (ring[at + 1:] + ring[:at])[:NEAR_TERMS]]
 
 
+def term_title(term: str) -> str:
+    """A term's search title with the whole term, or the term without its closing bracket ("Broad market indices (Nifty 500, ...)"): never cut inside a word."""
+    main = re.sub(r"\s*\([^()]*\)$", "", term)
+    for t in (f"{term}: Meaning, Formula and Example | {BRAND}", f"{term}: Meaning and Formula | {BRAND}", f"{term}: Meaning | {BRAND}", f"{main}: Meaning and Formula | {BRAND}"):
+        if len(t) <= 70:
+            return t
+    return f"{main}: Meaning | {BRAND}"
+
+
 def render_term(base: str, term_id: str, examples: Optional[Dict[str, Any]] = None) -> Optional[Rendered]:
     """`examples`: the term's "Example from listed companies" (task #786, finlit/glossary_examples.for_term), or None when it has none."""
     t = TERMS.get(term_id)
     if not t:
         return None
     meaning = t["meaning"].strip()
-    title = f"{t['term']}: Meaning, Formula and Example | {BRAND}"
-    if len(title) > 70:
-        title = f"{t['term'][:40].rstrip()}: Meaning and Formula | {BRAND}"
+    title = term_title(t["term"])
     desc = (meaning if len(meaning) <= 155 else meaning[:152].rsplit(" ", 1)[0] + "...")
     ld = [_crumbs(base, [("Glossary", "/glossary"), (t["term"], f"/glossary/{term_id}")]),
           {"@context": "https://schema.org", "@type": "DefinedTerm", "name": t["term"], "description": meaning, "url": f"{base}/glossary/{term_id}",
