@@ -11,7 +11,7 @@
    "key": "summary",
    "title": "Executive summary",
    "access": "free",
-   "lead": "India listed 366 companies through IPOs in 2025-26, raising ₹1,88,616 crore, and SEBI's annual report ranks India first in the world by number of IPOs and third by money raised.",
+   "lead": "An IPO, or initial public offering, is the first time a company's shares are offered to the public, after which they trade on a stock exchange. India listed 366 companies through IPOs in 2025-26, raising ₹1,88,616 crore.",
    "body_html": "<p>An initial public offering (IPO) is the first time a company offers its shares to the general public and then lists them on a stock exchange. Before the IPO, the shares are held by a small group: founders, promoters, employees and private investors. After it, anyone with a demat account can own and trade them. In India the process is governed by the SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, known as the ICDR, whose consolidated text was last amended on 21 March 2026.</p><p>The money in an IPO goes to one of two places. In a fresh issue the company creates new shares and keeps the money. In an offer for sale (OFS), existing shareholders sell part of what they hold and the money goes to them, not to the company. SEBI's own study of IPOs from April 2011 to December 2025 found that ₹5 lakh crore of ₹7.9 lakh crore raised, or 63 per cent, went to selling shareholders. That single split is the first thing an offer document tells a reader about who benefits from the issue.</p><p>This primer covers what listing is, how the primary market (where shares are first issued) differs from the secondary market (where they then trade), the life cycle from the draft offer document to the first trade at T+3, and who does what along the way. Each deep step has its own document in this category, linked where it comes up. Live issue data (what opens this week, price bands, lot sizes, subscription) is on FinLit's <a href=\"/learn/tools/ipo\">IPO tool</a>, which lists open, upcoming, closed and listed issues for the Main Board and the SME platforms.</p><p>Five real issues anchor the explanation: LIC in 2022 (a government offer for sale), Paytm in 2021 (a company with no identifiable promoter, sold mostly to institutions), Hyundai Motor India in 2024 (a foreign parent selling part of its Indian unit), Reliance Power in 2008 (the older rule set) and Trafiksol in 2024 (an SME issue whose listing was stopped and whose money was ordered refunded).</p>"
   },
   {
@@ -770,7 +770,7 @@
   },
   {
    "id": "f50",
-   "text": "Schedule XIII (10)(j): lock-in of 90 days on fifty per cent of shares allotted to anchors and 30 days on the remaining fifty per cent (earlier 30 days on all; changed for issues opening on or after 1.4.2022).",
+   "text": "Schedule XIII (10)(j): lock-in of 90 days on fifty per cent of shares allotted to anchors and 30 days on the remaining fifty per cent (earlier 30 days on all; changed for issues opening on or after 1.4.2022, and from 1.7.2022 for issues of ₹10,000 crore or more).",
    "value": 90,
    "unit": "days (half of anchor shares)",
    "source": "s1",
@@ -1809,11 +1809,12 @@
   },
   {
    "id": "r7c",
-   "rule": "Anchor lock-in: 90 days on 50% of shares allotted and 30 days on the rest (issues opening on or after 1 Apr 2022).",
+   "rule": "Anchor lock-in: 90 days on 50% of shares allotted and 30 days on the rest (issues opening on or after 1 Apr 2022; for issues of ₹10,000 crore or more, from 1 Jul 2022).",
    "instrument": "ICDR Schedule XIII para (10)(j)",
    "effective": "2022-04-01",
    "source": "s1",
-   "applies_to": "shares allotted to anchor investors in issues opening on or after 1 April 2022"
+   "applies_to": "shares allotted to anchor investors in issues opening on or after 1 April 2022; for issues of ₹10,000 crore or more, those opening on or after 1 July 2022",
+   "other_dates": "1 July 2022 is the later date the ICDR (Second Amendment) Regulations, 2022 set for issues of ₹10,000 crore or more (footnote 795)"
   },
   {
    "id": "r8",
