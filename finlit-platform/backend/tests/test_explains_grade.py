@@ -222,6 +222,40 @@ def test_d1_a_real_correction_of_the_claim_is_not_capped(lead):
 
 def test_the_measure_is_read_as_written():
     assert G.measure_of("Sales volume up 6%") == "volumes" and G.measure_of("operating profit rose") == "EBITDA"
-    assert G.measure_of("net profit margin") == "margin" and G.measure_of("Gross NPA fell") == "bad loans"
+    assert G.measure_of("net profit margin") == "net margin" and G.measure_of("Gross NPA fell") == "bad loans"
     assert G.reply_change(f"Revenue up 12% and net profit rose 104% {SRC}", "profit") == 104.0
     assert G.reply_change(f"Revenue up 12% {SRC}", "profit") is None
+
+
+# The coordinator's probe of #2705: a direction asked to be confirmed is a claim; named kinds of margin and debt are different measures, and a
+# level ("from 20% to 38%") is a figure of its measure.
+@pytest.mark.parametrize("q", ["Vega's order book grew, right?", "Vega's order book grew, true?", "Is it true that Vega's order book grew?",
+                               "Vega's order book grew, is that so?", "Vega's order book grew, correct?"])
+def test_d1_a_direction_asked_to_be_confirmed_is_a_claim(q):
+    g = _d1(q, f"Yes: net profit rose 5.7% in Q2 FY27 {SRC}")
+    assert g["D1"] <= 2 and "about order book" in g["why"]["D1"] and "on profit" in g["why"]["D1"]
+    assert "answers on" not in _d1(q, f"Yes: the order book rose 12% to ₹40,000 Cr {SRC}")["why"]["D1"]
+
+
+def test_d1_named_kinds_of_margin_and_debt_are_different_measures():
+    g = _d1("Vega's gross margin fell, true?", f"No: operating margin went from 20% to 38% {SRC}")
+    assert g["D1"] <= 2 and "about gross margin" in g["why"]["D1"] and "on operating margin" in g["why"]["D1"]
+    g = _d1("Vega's net debt doubled, right?", f"Yes: debt to equity went from 0.5x to 1.0x {SRC}")
+    assert g["D1"] <= 2 and "about net debt" in g["why"]["D1"] and "on debt to equity" in g["why"]["D1"]
+
+
+@pytest.mark.parametrize("q, lead", [
+    ("Vega's margin fell, true?", f"No: operating margin went from 20% to 38% {SRC}"),           # plain "margin" is any margin
+    ("Vega's gross margin fell, true?", f"No: gross margin went from 20% to 38% in FY26 {SRC}"),
+    ("Is it true that Vega's debt doubled?", f"No: net debt fell from ₹210 Cr to ₹190 Cr {SRC}"),  # plain "debt" is any debt
+    ("Is it true that Vega's debt doubled?", f"No: borrowings rose from ₹210 Cr to ₹220 Cr {SRC}"),
+])
+def test_d1_plain_names_match_their_kind_and_levels_count(q, lead):
+    assert "answers on" not in _d1(q, lead)["why"]["D1"] and "does not say so" not in _d1(q, lead)["why"]["D1"]
+
+
+def test_levels_are_read_as_a_change_and_kinds_match():
+    assert G.changes(f"gross margin went from 20% to 38% {SRC}")[0][1:] == (90.0, "gross margin")
+    assert G.changes(f"borrowings from ₹210 Cr to ₹220 Cr {SRC}")[0][2] == "borrowings"
+    assert G.same_measure("margin", "gross margin") and not G.same_measure("gross margin", "operating margin")
+    assert G.same_measure("debt", "net debt") and not G.same_measure("net debt", "debt to equity") and not G.same_measure("debt", "profit")

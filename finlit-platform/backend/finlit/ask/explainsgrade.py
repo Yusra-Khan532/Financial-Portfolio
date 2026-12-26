@@ -74,27 +74,54 @@ _Q_PCT = re.compile(r"\b(" + _UPW + "|" + _DOWNW + r")\s+(?:by\s+)?(?:about\s+|n
                     r"\b(\d{1,4}(?:\.\d+)?)\s?%\s+(rise|growth|jump|increase|gain|fall|drop|decline|decrease|plunge|crash)\b", re.I)
 # a direction alone only for one event ("why did / has / is ..."), never a general "why do bond prices fall when yields rise?"
 _Q_DIR = re.compile(r"\b(?:why|how come)\s+(?:did|has|have|had|was|were|is|are)\b[^?.]{0,60}?\b(" + _UPW + "|" + _DOWNW + r"|surge)\b", re.I)
+# a direction asked to be confirmed ("Vega's order book grew, right?", "is it true that sales fell?") is a claim too
+_Q_YESASK = re.compile(r"(?:,|\s)\s*(?:right|true|correct|isn't it|is that so|is that right|is that true)\s*\?|\bis it true that\b|\bam i right\b", re.I)
+_Q_DIRWORD = re.compile(r"\b(" + _UPW + "|" + _DOWNW + r"|surged|improved|worsened)\b", re.I)
 # The reply's change figures: "+12%", "up 12%", "rose 12.4%", "fell 3%", "−3.1%" (only on lines that name a source)
 _R_SIGNED = re.compile(r"(?<![\w.])([+−-])\s?(\d{1,4}(?:\.\d+)?)\s?%")
+_R_LEVELS = re.compile(r"\bfrom\s+(?:₹\s?)?(\d[\d,]*(?:\.\d+)?)\s?(?:%|cr\b|crore\b|lakh\b|x\b)?\s*(?:\([^)]{0,20}\)\s*)?to\s+(?:₹\s?)?"
+                       r"(\d[\d,]*(?:\.\d+)?)", re.I)
 _R_WORDED = re.compile(r"\b(" + _UPW + "|" + _DOWNW + r"|higher|lower)\s+(?:by\s+)?(\d{1,4}(?:\.\d+)?)\s?%", re.I)
 # The measure a claim or a figure is about (the coordinator, 26 Dec 2026, from #2699: match the measure). Longer names first.
 _MEASURES = (
     ("bad loans", r"gross npa|net npa|gnpa|nnpa|npas?|bad loans|asset quality|slippages?"),
     ("order book", r"order book|order inflows?|orders"),
     ("volumes", r"sales volumes?|volumes?|units sold|units|dispatch(?:es)?|deliveries"),
-    ("margin", r"(?:ebitda |operating |net |profit )?margins?"),
+    ("gross margin", r"gross margins?"),
+    ("operating margin", r"(?:ebitda|operating|ebit) margins?"),
+    ("net margin", r"(?:net|net profit|pat) margins?"),
+    ("margin", r"(?:profit )?margins?"),
     ("EBITDA", r"ebitda|operating profit"),
     ("EPS", r"eps|earnings per share"),
     ("dividend", r"dividends?|payouts?"),
     ("profit", r"net profit|profits?|pat|earnings|bottom line|net income"),
     ("revenue", r"revenues?|sales|top line|turnover|income from operations"),
-    ("debt", r"total debt|net debt|debt|borrowings?|loans"),
+    ("debt to equity", r"debt[- ]to[- ]equity|debt/equity|d/e|gearing|leverage ratio"),
+    ("net debt", r"net debt|net borrowings"),
+    ("borrowings", r"total debt|gross debt|borrowings?"),
+    ("debt", r"debt|loans"),
     ("deposits", r"deposits?|casa"),
     ("share price", r"share price|stock price|shares|stocks?|market cap(?:italisation|italization)?"),
 )
 _MEASURE_RX = [(name, re.compile(r"\b(?:" + rx + r")\b", re.I)) for name, rx in _MEASURES]
 _OPENS_NO = re.compile(r"^\W*(?:no\b|not quite\b|not exactly\b|not really\b|partly\b|nearly\b|almost\b|not\b)", re.I)
 _YES = re.compile(r"^\W*(?:yes\b|that'?s right\b|correct\b|right\b)", re.I)
+# A plain name stands for any measure of its kind ("margin" for gross, operating and net margin; "debt" for borrowings, net debt and debt to
+# equity); two named kinds never stand for each other (the coordinator's probe of #2705: "gross margin fell" answered on operating margin).
+_KIND = {"gross margin": "margin", "operating margin": "margin", "net margin": "margin", "margin": "margin",
+         "debt to equity": "debt", "net debt": "debt", "borrowings": "debt", "debt": "debt"}
+_PLAIN = {"margin", "debt"}
+
+
+def same_measure(a: Optional[str], b: Optional[str]) -> bool:
+    """True when two measures are the same, or one is the plain name of the other's kind. Pure: tested."""
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    return _KIND.get(a) is not None and _KIND.get(a) == _KIND.get(b) and (a in _PLAIN or b in _PLAIN)
+
+
 _NOT_HELD = re.compile(r"\b(?:holds? no|does not hold|doesn't hold|is not held|are not held|not held|has no figure|no figure)\b", re.I)
 
 
@@ -129,7 +156,7 @@ def question_claim(question: str) -> Optional[Dict[str, Any]]:
             up = _up(word)
             out = {"kind": "pct", "pct": float(num) if up else -float(num), "up": up, "text": m.group(0), "verb": word}
         else:
-            m = _Q_DIR.search(q)
+            m = _Q_DIR.search(q) or (_Q_YESASK.search(q) and _Q_DIRWORD.search(q))
             if not m:
                 return None
             out = {"kind": "direction", "pct": None, "up": _up(m.group(1)), "text": m.group(0), "verb": m.group(1)}
@@ -143,6 +170,10 @@ def changes(text: str) -> List[Tuple[int, float, Optional[str]]]:
     out = []
     hits = [(m.start(), float(m.group(2)) * (-1 if m.group(1) in "−-" else 1)) for m in _R_SIGNED.finditer(text or "")]
     hits += [(m.start(), float(m.group(2)) * (1 if _up(m.group(1)) else -1)) for m in _R_WORDED.finditer(text or "")]
+    for m in _R_LEVELS.finditer(text or ""):
+        a, b = float(m.group(1).replace(",", "")), float(m.group(2).replace(",", ""))
+        if a > 0:
+            hits.append((m.start(), round((b - a) / a * 100, 2)))
     for at, v in sorted(hits):
         clause = re.split(r"[;:]|(?<=[.!?])\s|\bon\b|\bwhile\b|\bbut\b|\band\b", (text or "")[max(0, at - 90):at])[-1]
         out.append((at, v, measure_of(clause)))
@@ -156,7 +187,7 @@ def reply_change(text: str, measure: Optional[str] = None) -> Optional[float]:
         if not A._SOURCE.search(line):
             continue
         for _at, v, ms in changes(line):
-            if measure is None or ms == measure:
+            if measure is None or same_measure(ms, measure):
                 return v
     return None
 
@@ -174,7 +205,7 @@ def _corrects(first: str, claim: Dict[str, Any]) -> bool:
     if stem and re.search(r"\b(?:not|never|no longer)\W+(?:\w+\W+){0,2}" + re.escape(stem[:5]) + r"\w*|n't\W+(?:\w+\W+){0,2}" + re.escape(stem[:5]),
                           first, re.I):
         return True
-    return bool(claim.get("measure")) and any(ms == claim["measure"] for _a, _v, ms in changes(first))
+    return bool(claim.get("measure")) and any(same_measure(ms, claim["measure"]) for _a, _v, ms in changes(first))
 
 
 def contradicted(question: str, text: str, lead: str) -> Optional[str]:
@@ -187,8 +218,8 @@ def contradicted(question: str, text: str, lead: str) -> Optional[str]:
         return None
     want = claim["measure"]
     first = _first_sentence(lead)
-    own_first = [v for _a, v, ms in changes(first) if ms == want]
-    other_first = [ms for _a, _v, ms in changes(first) if ms and ms != want]
+    own_first = [v for _a, v, ms in changes(first) if same_measure(ms, want)]
+    other_first = [ms for _a, _v, ms in changes(first) if ms and not same_measure(ms, want)]
     answers = bool(_OPENS_NO.search(first) or _YES.search(first) or re.search(r"\b(?:not|never|n't)\b", first, re.I))
     if answers and other_first and not own_first and not _NOT_HELD.search(first):
         return (f"the question is about {want} (\"{claim['text'].strip()}\") but the first sentence answers on {other_first[0]}")
