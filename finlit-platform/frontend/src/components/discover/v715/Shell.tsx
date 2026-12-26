@@ -89,7 +89,7 @@ function Jump() {
 
 function TitleBox() {
   const c = useDsc(), b = c.d.board, phone = usePhone(), f = useFigsMaybe();
-  const Name = c.route.theme ? "p" : "h1";   // on a theme's page the heading of the page is the theme (Views.tsx ThemePage); this box looks the same
+  const Name = c.route.theme || c.route.macro || c.route.industry ? "p" : "h1";   // on a theme's or a sector's page the heading is its name (Views.tsx); this box looks the same
   const pres = dLong(b?.updated), px = dLong(c.d.pricesAsOf);
   const asOf = pres && px ? (pres === px ? `Presentations and prices to ${pres}` : `Presentations to ${pres}, prices to ${px}`) : pres ? `Presentations to ${pres}` : "";
   return <header className="d7-title" aria-labelledby="d7-h1">

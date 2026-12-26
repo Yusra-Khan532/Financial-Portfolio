@@ -57,6 +57,9 @@ REASONS = {
     "local_mode": "outside AI is switched off for this feature (local mode)",
     "budget": "every engine with a key reached its daily budget (Console > FinLit AI > Engine)",
     "own_data": "the question is about the member's own lists or account, answered on FinLit's own server (account data stays home)",
+    "no_budget": "no daily budget is set for an engine with a key: set a daily budget first (Console > FinLit AI > Engine)",
+    "no_price": "no price is known for the engine's model, so its cost cannot be capped: no outside answer starts (choose a model in the list)",
+    "spend_unknown": "today's spend could not be read, so no outside answer starts (the daily cap fails closed)",
     "withdrawn": "the answer read like advice and was withdrawn",
     "withheld": "a Global Desk answer failed the desk's wording check",
     "allowance_used": "the month's questions were used up",
@@ -96,6 +99,8 @@ def _today(tz) -> str:
 
 def reason_of(exc: BaseException) -> str:
     """The reason code of a provider or internal error. Named by class name, so the SDKs need not be loaded to tell them apart."""
+    if getattr(exc, "reason_code", None) in REASONS:          # engine.Capped: the daily cap's own reason
+        return str(exc.reason_code)                            # type: ignore[attr-defined]
     names = {c.__name__ for c in type(exc).__mro__}
     if "RateLimitError" in names:
         return "busy"
@@ -273,6 +278,18 @@ def on_topic(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, 
         title = f"{p.get('doc') or ''} {p.get('heading') or ''} {p.get('cite') or ''}".lower()
         return sum(1 for w in words if w in title)
     return sorted([p for p in pieces if isinstance(p, dict)], key=lambda p: -hits(p))
+
+
+def shown_pages(links: Sequence[Dict[str, str]], lines: Sequence[str]) -> List[Dict[str, str]]:
+    """The "Read on FinLit" links without a Learn page the answer shows no line from (the owner's member run M9 Q6, 25 Dec 2026: "Why have
+    Indian IT stocks moved ...?" was answered from the IT - Software doc and linked to Footwear, the open search's top piece, never shown). A
+    Learn link stays when its page (address without view or anchor) is cited in a shown line. Other pages are kept as they are. Pure: tested."""
+    shown = " ".join(str(x) for x in lines or [])
+    def base(to: str) -> str:
+        return re.split(r"[?#]", to or "", maxsplit=1)[0].rstrip("/")
+    def cited(to: str) -> bool:             # the whole address: what follows it ends it (a page whose address only begins the same is not cited)
+        return bool(re.search(re.escape(f"finlitventures.com{base(to)}") + r"""(?:$|[\s"')\]?#,;]|/(?:$|[\s"')\]?#,;]))""", shown))
+    return [x for x in links if not str(x.get("to") or "").startswith("/learn/") or cited(str(x["to"]))]
 
 
 def relevant(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, Any]]:
@@ -504,6 +521,7 @@ SUBJECTS: Tuple[Tuple[str, re.Pattern], ...] = tuple((label, re.compile(p, re.I)
     ("expected credit loss stages", r"\bstage [123]\b|\becl\b|\bexpected credit loss\w*"),
     ("EPS growth", r"\beps\b|\bearnings per share\b"),
     ("net interest margin", r"\bnims?\b|\bnet interest margins?\b"),
+    ("face value", r"\bface[- ]values?\b"),     # OWN-AI (B7's set 4, Q10): not on the company card; where it is printed is said (WHERE_PRINTED)
     ("CASA ratio", r"\bcasa\b"),
     ("market share", r"\bmarket shares?\b"),
     ("value of new business margin", r"\bvnb\b|\bvalue of new business\b"),
@@ -570,13 +588,259 @@ def faq_answers(question: str, lines: Sequence[str]) -> bool:
     return False
 
 
-def unheld(question: str, lines: Sequence[str]) -> Optional[str]:
-    """The line said first when the question names a measure (SUBJECTS) that no line shown carries; None when every measure named is there.
+# OWN-AI (B7's set 4, Q10, 26 Dec 2026): a measure FinLit does not hold whose home is known is said with where a member finds it
+WHERE_PRINTED: Dict[str, str] = {
+    "face value": "every quarterly results filing prints it beside the paid-up equity share capital, as do the company's annual report and the "
+                  "stock exchange's company page",
+}
+UNHELD_MEANING = "{term}, as FinLit's Glossary defines it: {meaning} [FinLit Glossary: {term}]"
+_TERM_LEAD = re.compile(r"(?:what(?:'s|\s+is|\s+are)|explain|define)(?:\s+(?:an?|the))?(?:\s+(?:term|meaning\s+of|concept\s+of))?", re.I)
+_TERM_MEAN = re.compile(r"what\s+(?:does|do)(?:\s+(?:an?|the))?", re.I)
+
+
+def asks_meaning(question: str, label: str) -> bool:
+    """The question asks what the measure itself means: it follows "what is (a)", "explain" or "define" directly, or "what does <it> mean"
+    ("What is a net interest margin, X's report keeps using it?"), never a company's figure ("What is HDFC Bank's net interest margin?",
+    "What is the face value of TCS?").
     Pure: tested."""
+    rx = dict(SUBJECTS).get(label)
+    q = question or ""
+    m = rx.search(q) if rx else None
+    if not m:
+        return False
+    before, after = q[:m.start()], " ".join(q[m.end():].split())     # whitespace collapsed once: no \s run is matched below (CodeQL)
+    if re.match(r"(?:ratio )?(?:of|for|at|in) \S", after, re.I):        # "the face value of TCS": one company's figure
+        return False
+    before = before.strip()         # stripped here, never matched by \s* then \s+ (the regex-time check: quadratic on a run of spaces)
+    return bool(_TERM_LEAD.fullmatch(before) or (_TERM_MEAN.fullmatch(before) and re.match(r"(?:ratio )?mean\b", after, re.I)))
+
+
+def _glossary_of(label: str) -> Optional[Dict[str, Any]]:
+    try:
+        from .cards import term_of
+        t = term_of(label)
+    except Exception:  # noqa: BLE001  (the Glossary not read: the plain gap line, as before)
+        return None
+    return t if t and str(t.get("meaning") or "").strip() else None
+
+
+_FACE_TO = re.compile(r"(?:to|into)\s+(?:rs\.?|₹|inr)\s*(\d+(?:\.\d+)?)", re.I)
+
+
+def _face_day(iso: Any) -> str:
+    try:
+        return _dt.date.fromisoformat(str(iso)[:10]).strftime("%-d %b %Y")
+    except Exception:  # noqa: BLE001
+        return str(iso or "")
+
+
+def _face_money(v: Any) -> str:
+    f = float(v)
+    return f"₹{f:g}"
+
+
+# B7's review of #2697 (26 Dec 2026): the Glossary lead was only for the measures in SUBJECTS; "What is a combined ratio? Raksha General
+# Insurance reports it." got the bare price card. The term of any definition-shaped question is looked up (the shapes of B7's
+# companyexplain.concept_term, the term ending at a comma or semicolon: "What is average selling price, as Rath Motors uses it?"). Every gap
+# is bounded ({1,60}), so the pattern stays linear on a long question (tests/test_ladder_regex_time_own.py).
+_CONCEPT_TERM = re.compile(
+    r"^\s*(?:what\s+(?:does|do)\s+(?P<a>[^?.!,;]{1,60}?)\s+(?:mean|stand\s+for)\b|what\s+is\s+meant\s+by\s+(?P<b>[^?.!,;]{1,60})|"
+    r"(?:define|meaning\s+of|explain(?:\s+the\s+(?:term|concept|idea)(?:\s+of)?)?)\s+(?P<c>[^?.!,;]{1,60})|"
+    r"what(?:'s|\s+is|\s+are)\s+(?P<d>[^?.!,;]{1,60}?)\s*(?:[?,;]|$))", re.I)
+
+
+def concept_term(question: str) -> Optional[str]:
+    """The term a definition-shaped question asks about ("What does ANDA mean?", "What is working capital? I saw it in X's report"), its
+    article taken off, or None. Whether it is a Glossary term is the caller's look-up. Pure: tested."""
+    m = _CONCEPT_TERM.match(" ".join((question or "").split()))      # whitespace collapsed once: a run of tabs never meets \s+ then \s* (CodeQL)
+    if not m:
+        return None
+    t = next((g for g in m.groups() if g), "") or ""
+    t = re.sub(r"^(?:an?|the)\s+", "", t.strip(), flags=re.I).strip(" '\"")
+    return t or None
+
+
+UNHELD_REGISTRY = "{term}, as FinLit's KPI registry defines it: {meaning} [FinLit KPI registry: {term}]"
+UNHELD_NO_ENTRY = "FinLit's Glossary holds no entry for {term} yet, so its meaning is not given here; the nearest facts FinLit has follow."
+
+
+def _asked_term(question: str, named: bool = False) -> Optional[str]:
+    """The term asked, or None when the question asks a figure: "HDFC Bank's NIM", "the face value of TCS", the member's own ("the Sharpe ...
+    of my portfolio", PRT-11), or "the <measure>" asked about a named company ("What is the promoter holding, and how much is pledged?" on a
+    company's page, COM-30)."""
+    term = concept_term(question)
+    if not term or re.search(r"'s\b|\b(?:of|for)\s+\S", term, re.I) or re.search(r"\b(?:my|mine)\b", question or "", re.I):
+        return None
+    if named and re.match(r"what(?:'s| is| are) the ", " ".join((question or "").split()), re.I):   # collapsed once (CodeQL)
+        return None
+    return term
+
+
+def meaning_lead(question: str, lines: Sequence[str], defined: Optional[Dict[str, Any]] = None, named: bool = False,
+                 industry: Optional[str] = None) -> Optional[str]:
+    """Said first when the question asks what a term means: the Glossary's meaning; else the Industry KPI registry's definition (registry_def);
+    else, when term_meaning_of found the term names no company (`defined`), that the Glossary holds no entry for it.
+    None when no term is asked, when a line shown already gives the meaning, or when nothing was looked up (a company name or a phrase is
+    never told it has no entry). Pure over the Glossary file: tested."""
+    term = _asked_term(question, named)
+    if not term:
+        return None
+    shown = "\n".join(lines).lower()
+    t = _glossary_of(term)
+    if t:
+        meaning = str(t["meaning"]).strip()
+        return None if meaning[:60].lower() in shown else UNHELD_MEANING.format(term=t["term"], meaning=meaning) + " The nearest facts FinLit has follow."
+    r = registry_def(term, industry=industry)
+    if r:
+        meaning = r["meaning"]
+        return None if meaning[:60].lower() in shown else UNHELD_REGISTRY.format(term=r["term"], meaning=meaning) + " The nearest facts FinLit has follow."
+    if defined and defined.get("none"):
+        return UNHELD_NO_ENTRY.format(term=term)
+    return None
+
+
+def _norm_term(x: Any) -> str:
+    return " ".join(re.sub(r"s\b", "", w) for w in re.findall(r"[a-z0-9]+", str(x or "").lower()))
+
+
+# the coordinator's review of #2697: a registry name is matched whole, never as a part ("loan" is not "Stage 1 loans", "rate" not "Average room
+# rate"): the whole name, the name without its bracket, the abbreviation in the bracket, or the name less one of these trailing words
+_REG_TAIL = ("filed", "reported", "approved", "launched")
+
+
+def _reg_forms(name: str) -> set:
+    base = re.sub(r"\s*\([^()]*\)\s*$", "", name).strip()
+    forms = {name, base, *re.findall(r"\(([^()]+)\)", name)}
+    words = base.split()
+    if len(words) > 1 and words[-1].lower() in _REG_TAIL:
+        forms.add(" ".join(words[:-1]))
+    return {_norm_term(f) for f in forms if _norm_term(f)}
+
+
+def registry_def(term: str, kpis: Optional[Sequence[Any]] = None, industry: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    """The Industry KPI registry measure the term names ("average selling price" is "Average selling price (ASP)", "ANDA" is "ANDAs filed",
+    "combined ratio"), matched whole (_reg_forms), with its definition; across every industry unless `kpis` [(industry key, industry name,
+    kpi)] is given. Several industries define it: the named company's industry (`industry`, a registry key) when it is one of them, else the
+    first, with its industry named. Pure: tested."""
+    want = _norm_term(term)
+    if not want:
+        return None
+    if kpis is None:
+        from ..kpireg import registry as R
+        kpis = [(ind.key, ind.name, k) for ind in R.INDUSTRIES for k in ind.kpis]
+    hits = []
+    for ind_key, ind_name, k in kpis:
+        name, d = str(getattr(k, "name", "") or ""), str(getattr(k, "definition", "") or "").strip()
+        if d and name and want in _reg_forms(name):
+            hits.append((ind_key, ind_name, name, d))
+    if not hits:
+        return None
+    own = [h for h in hits if industry and h[0] == industry]
+    if own:
+        return {"term": own[0][2], "meaning": own[0][3]}
+    _, ind_name, name, d = hits[0]
+    if len({h[3] for h in hits}) > 1:
+        name = f"{name} (for {ind_name})"
+    return {"term": name, "meaning": d}
+
+
+def company_industry(reads: Sequence[Tuple[str, Dict[str, Any], Any]], who: Sequence[str]) -> Optional[str]:
+    """The registry industry key of the one company named, from its company card's classification (NSE basic industry, industry, sector);
+    None when not exactly one company is named or its card was not read. Pure: tested."""
+    syms = list(dict.fromkeys(str(x).upper() for x in who if x))
+    if len(syms) != 1:
+        return None
+    env = next((_env(t) for n, a, t in reads if n == "get_company_card" and str((a or {}).get("symbol") or "").upper() == syms[0]), None)
+    data = (env or {}).get("data") if isinstance(env, dict) else None
+    if not isinstance(data, dict):
+        return None
+    vals = set()
+    for part in (data.get("classification"), data.get("profile")):
+        if isinstance(part, dict):
+            vals |= {str(v) for k, v in part.items() if k in ("sector", "industry", "basic_industry", "basicIndustry", "macro") and v}
+    from ..kpireg import registry as R
+    return next((ind.key for ind in R.INDUSTRIES if any(v in vals for _, v in ind.levels)), None)
+
+
+async def term_meaning_of(gw: Any, question: str, who: Sequence[str], until: float) -> Optional[Dict[str, Any]]:
+    """For a term asked in a definition shape that neither the Glossary nor the KPI registry holds, in a question that names a company ("What
+    does ANDA mean? Dhanvantari Labs keeps filing them"): {"none": True} when the term itself names no company (companies.find), so the reply
+    says the Glossary holds no entry for it. Never for a question naming no company: "What is India VIX now" or "What is the dollar-rupee rate
+    today" ask a figure, not a term (the 623-question bank). None otherwise, or when the index cannot be read in time; never raises."""
+    term = _asked_term(question, bool(who))
+    if not who or not term or _glossary_of(term) or registry_def(term):
+        return None
+
+    async def read() -> Optional[Dict[str, Any]]:
+        from . import companies as C
+        names, symbols = await C.load(gw)
+        if not names or C.find(term, names, symbols, limit=1):
+            return None             # the index not read, or the "term" is a company: never told it has no entry
+        return {"none": True}
+    try:
+        return await asyncio.wait_for(read(), timeout=max(0.5, min(3.0, until - time.monotonic())))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _own_lead(gap: str) -> bool:
+    """The gap line is one this rung wrote from a definition or a filing (meaning_lead, face_line), not a "holds nothing" line. Pure."""
+    return any(x in gap for x in (" as FinLit's Glossary defines it:", " as FinLit's KPI registry defines it:", "'s shares have a face value of ")) \
+        or gap.startswith("FinLit's Glossary holds no entry for ")
+
+
+def face_line(face: Dict[str, Any], today: Optional[_dt.date] = None) -> str:
+    """The face value FinLit read from the company's latest results filing (resultsread: filing_statement_rows.row["faceValue"]), with the
+    filing's date, page and link; a split recorded after that filing is said, and a new face value only when the split's own row gives it
+    (never worked out). Nothing about value or price. Pure: tested."""
+    sym = str(face.get("symbol") or "The company").upper()
+    cite = ", ".join(x for x in (f"results filing, {_face_day(face.get('filed') or face.get('periodEnd'))}",
+                                 f"page {face['page']}" if face.get("page") else "", str(face.get("link") or "")) if x)
+    line = f"{sym}'s shares have a face value of {_face_money(face['value'])} each [{cite}]."
+    # the coordinator's review (26 Dec 2026): the new face value comes from the LATEST split that has happened; a split dated after today is
+    # announced, not effective, and is said as recorded for its date
+    from .service import IST
+    day = (today or _dt.datetime.now(IST).date()).isoformat()
+    splits = sorted((x for x in face.get("splits") or [] if x.get("date")), key=lambda x: str(x.get("date")))
+    done = [x for x in splits if str(x["date"])[:10] <= day]
+    ahead = [x for x in splits if str(x["date"])[:10] > day]
+    if done:
+        sp = done[-1]
+        many = f" (the latest of {len(done)})" if len(done) > 1 else ""
+        line += (f" Its corporate actions record a stock split dated {_face_day(sp.get('date'))}{many}, after that filing, so this figure is from "
+                 f"before the split")
+        got = _FACE_TO.search(f"{sp.get('ratio') or ''} {sp.get('title') or ''}")
+        line += f"; the split's record gives the new face value as {_face_money(got.group(1))}." if got else "."
+    if ahead:
+        line += f" A stock split is recorded for {_face_day(ahead[0].get('date'))}, which has not happened yet; the figure is the one before it."
+    return line
+
+
+def unheld(question: str, lines: Sequence[str], face: Optional[Dict[str, Any]] = None,
+           defined: Optional[Dict[str, Any]] = None, named: bool = False, industry: Optional[str] = None) -> Optional[str]:
+    """The line said first when the question names a measure (SUBJECTS) that no line shown carries; None when every measure named is there.
+    OWN-AI (B7's set 4, 26 Dec 2026): a question about what one measure means ("What is a net interest margin, X's report keeps using it")
+    asks no figure, so it is never told FinLit "holds nothing on" it when the Glossary explains the term: the Glossary's meaning leads instead
+    (Q9). Face value (Q10): the figure from the company's latest results filing when `face` carries it (face_value_of, read only when the
+    question names face value and one company), else not held with where it is printed (WHERE_PRINTED); its Glossary meaning follows.
+    Pure over the Glossary file: tested."""
     body = "\n".join(lines)
     missing = [label for label, rx in SUBJECTS if rx.search(question or "") and not rx.search(body)]
+    if not (missing == ["face value"] and face and face.get("value")):
+        lead = meaning_lead(question, lines, defined, named, industry)  # any term asked in a definition shape (B7's review), SUBJECTS or not
+        if lead:
+            return lead
     if not missing:
         return None
+    if len(missing) == 1:
+        t = _glossary_of(missing[0])
+        if missing[0] == "face value" and face and face.get("value"):          # held in the company's results filing (the coordinator, 26 Dec)
+            return face_line(face) + (" " + UNHELD_MEANING.format(term=t["term"], meaning=str(t["meaning"]).strip()) if t else "")
+        if t and asks_meaning(question, missing[0]):
+            return UNHELD_MEANING.format(term=t["term"], meaning=str(t["meaning"]).strip()) + " The nearest facts FinLit has follow."
+        if missing[0] in WHERE_PRINTED:
+            line = f"FinLit's data read for this holds nothing on {missing[0]} ({WHERE_PRINTED[missing[0]]}); the nearest facts it has follow."
+            return line + (" " + UNHELD_MEANING.format(term=t["term"], meaning=str(t["meaning"]).strip()) if t else "")
     what = missing[0] if len(missing) == 1 else ", ".join(missing[:-1]) + " or " + missing[-1]
     return UNHELD.format(what=what)
 
@@ -699,6 +963,12 @@ SECTION_TOPICS: Tuple[Tuple[Tuple[str, ...], re.Pattern], ...] = tuple((keys, re
     (("peer", "cos"), r"\bmarket shares?\b|\bgained or lost\b|\b(?:which|what) companies\b|\bfastest\b|\bleaders?\b|\blead it\b"),
     (("val",), r"\bvaluations?\b|\bp/?e\b|\bprice[- ]to[- ]\w+"),
     (("bs",), r"\bbalance sheets?\b|\bnpas?\b|\bbad loans\b|\bnet debt\b|\bleverage\b"),
+    # OWN-AI (the owner's member run M9, 25 Dec 2026, Q6 "Why have Indian IT stocks moved the way they have over the last three months?"):
+    # how an industry's shares moved is told by its doc's "At a glance" lead (Sector Pulse, Sector Rotation) and what drove it, never by one
+    # company's row
+    (("glance", "drivers"), r"\b(?:stocks?|shares?|sector|industry)\b[^?.]{0,40}\b(?:moved?|moving|fallen|fall|fell|risen|rise|rose|rall(?:y|ied)|"
+                            r"slumped|lagged|(?:under|out)perform\w*|performed|performance)\b|\bhow (?:have|has) [^?.]{0,40}\b(?:stocks?|shares?) "
+                            r"(?:done|fared)\b"),
 ))
 # a word the lead of any section may carry where no topic names it (exports in Specialty Chemicals' policy section)
 _SECTION_WORDS = re.compile(r"\b(?:exports?|imports?(?! alerts?)|electric|capacity|realisation|kiln|fuel)\b", re.I)
@@ -3387,6 +3657,49 @@ def engine_of(rung: str) -> str:
     return "finlit-own" if rung == "own" else "finlit-data"
 
 
+_FACE_RX = dict(SUBJECTS)["face value"]
+
+
+async def face_value_of(gw: Any, who: Sequence[str], until: float) -> Optional[Dict[str, Any]]:
+    """The face value FinLit read for the one company named, from its newest current results-filing row (filing_statement_rows, superseded_at
+    IS NULL), with the stock splits its corporate actions record after that filing; None when not exactly one company is named, no row holds
+    it, or it cannot be read in time. Read only when the question names face value; never raises."""
+    syms = list(dict.fromkeys(str(x).upper() for x in who if x))
+    if len(syms) != 1:
+        return None
+    try:
+        store = getattr(getattr(getattr(gw, "app", None), "state", None), "store", None)
+        if store is None:
+            return None
+
+        async def read() -> Optional[Dict[str, Any]]:
+            async with store.pool.acquire() as conn:
+                r = await conn.fetchrow(
+                    "SELECT row->'faceValue' AS fv, source_link, filed, page, period_end FROM filing_statement_rows "
+                    "WHERE symbol = $1 AND superseded_at IS NULL AND jsonb_typeof(row->'faceValue') = 'number' "
+                    "ORDER BY period_end DESC, filed DESC NULLS LAST LIMIT 1", syms[0])
+            if r is None:
+                return None
+            fv = float(json.loads(r["fv"]) if isinstance(r["fv"], str) else r["fv"])
+            if fv <= 0:
+                return None
+            since = r["filed"] or r["period_end"]
+            splits: List[Dict[str, Any]] = []
+            try:
+                ev = await gw.json(f"/api/stocks/{syms[0]}/events", {})
+                acts = ((ev or {}).get("data") or ev or {}).get("actions") or []
+                splits = sorted([a for a in acts if isinstance(a, dict) and a.get("type") == "split" and str(a.get("date") or "") > since.isoformat()],
+                                key=lambda a: str(a.get("date")))
+            except Exception:  # noqa: BLE001  (no corporate actions read: the filing's figure with its date, which says when it holds)
+                splits = []
+            return {"symbol": syms[0], "value": fv, "link": r["source_link"], "filed": (r["filed"] or r["period_end"]).isoformat(),
+                    "page": r["page"], "periodEnd": r["period_end"].isoformat(), "splits": splits}
+        return await asyncio.wait_for(read(), timeout=max(0.5, min(3.0, until - time.monotonic())))
+    except Exception:  # noqa: BLE001
+        log.warning("ask ladder: the face value could not be read", exc_info=True)
+        return None
+
+
 async def _own_answer(gw: Any, question: str, until: float) -> Optional[Dict[str, Any]]:
     """Task #814 part 2 (NO-API.md F6): our own writer's kept answer to exactly this question (ask/ownwriter.answer_for), only once its gate is
     open (14 straight days scored at least equal to outside mode). Written from FinLit's data as the Free plan sees it, so the same for every
@@ -3522,10 +3835,39 @@ def one_unnamed(question: str, who: Sequence[str]) -> bool:
     return not who and bool(_ONE_UNNAMED.search(question or ""))
 
 
+def _bare_card(lines: Sequence[str], reads: Sequence[Tuple[str, Dict[str, Any], Any]], who: Sequence[str]) -> Optional[str]:
+    """The symbol when the reply would show one named company's card and nothing else (the bare price card), else None. OWN-AI's review: judged
+    on what is shown, not on what was read (a document search whose every line the gates dropped stays in `used`), and only when exactly one
+    company is named. Pure: tested."""
+    syms = list(dict.fromkeys(str(x) for x in who if x))
+    if len(syms) != 1:
+        return None
+    env = next((_env(t) for n, a, t in reads if n == "get_company_card" and str((a or {}).get("symbol") or "") == syms[0]), None)
+    if not env or not isinstance(env.get("data"), dict):
+        return None
+    shown = set(card_lines(env["data"], env.get("asOf")))
+    facts = [x for x in lines if x.strip()]
+    return syms[0] if facts and all(x in shown for x in facts) else None
+
+
 async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol: Optional[str] = None,
                    reads: Sequence[Tuple[str, Dict[str, Any], Any]] = (), intro: str = DATA_INTRO, seconds: float = FALLBACK_SECONDS,
                    read_more: bool = True) -> Dict[str, Any]:
-    """Rungs 3 and 4: an answer without any model. {"text", "rung" ("data" | "have"), "calls", "tools", "pages"}. Never raises, never empty."""
+    """Rungs 3 and 4: an answer without any model. {"text", "rung" ("data" | "have"), "calls", "tools", "pages"}. Never raises, never empty.
+    A general question the rungs did not answer (the honest reply, or Learn lines from other pages) is explained from its one Learn page and
+    the Glossary (ask/general.py, OWN-AI, 26 Dec 2026), behind ASK_EXPLAIN, for a question naming no company."""
+    res = await _rungs(gw, question, named=named, symbol=symbol, reads=reads, intro=intro, seconds=seconds, read_more=read_more)
+    from . import explain, general
+    until = time.monotonic() + general.SECONDS
+    who = [x for x in [*named, *([symbol] if symbol else [])] if x]
+    if who or not explain.on():
+        return res
+    return await general.instead(gw, question, res, until)
+
+
+async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: Optional[str] = None,
+                 reads: Sequence[Tuple[str, Dict[str, Any], Any]] = (), intro: str = DATA_INTRO, seconds: float = FALLBACK_SECONDS,
+                 read_more: bool = True) -> Dict[str, Any]:
     until = time.monotonic() + seconds
     who = [x for x in [*named, *([symbol] if symbol else [])] if x]
     hidden: Optional[Dict[str, Any]] = None       # OWN-AI: the data answer the on-topic guard held back (its score and Learn links)
@@ -3552,6 +3894,19 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             quick = True
         lines = describe_only(lines)
         lines, used = off_topic_search(lines, used, more if quick else reads, question, " ".join(who))
+        sym1 = _bare_card(lines, more if quick else reads, who)
+        if sym1:                                   # B7 (the coordinator's ruling, 25 Dec 2026): the one-company default, switch on only
+            from .companyexplain import default_card
+            try:
+                got = await asyncio.wait_for(default_card(gw, question, sym1), timeout=max(0.5, until - time.monotonic()))
+            except Exception:
+                log.warning("ask ladder: the company explainer could not be made; the company card follows", exc_info=True)
+                got = None
+            if isinstance(got, dict) and str(got.get("text") or "").strip():
+                calls = list(got.get("calls") or used)
+                return {"rung": "data", "text": str(got["text"]).strip(), "calls": calls, "tools": [n for n, _ in calls],
+                        "pages": list(got.get("pages") or []), "level": got.get("level") or "standard",
+                        **({"parts": got["parts"]} if got.get("parts") else {}), **({"followups": list(got["followups"])} if got.get("followups") else {})}
         facts = [x for x in lines if x.startswith("- ")]
         if facts and all(_NOT_HELD_LINE.match(x) for x in facts):
             raise _OnlyNotHeld(facts)
@@ -3561,7 +3916,10 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             if quick:              # only Learn was searched here, never the filings: no "documents" link
                 links = [x for x in links if x.get("to") != "/documents"]
             written = faq_answers(question, lines)        # a Learn FAQ written for this question is shown: FinLit holds the answer (M6-28)
-            gap = None if written else unheld(question, lines)
+            face = await face_value_of(gw, who, until) if not written and _FACE_RX.search(question or "") else None
+            defined = await term_meaning_of(gw, question, who, until) if not written else None
+            gap = None if written else unheld(question, lines, face, defined, named=bool(who),
+                                              industry=company_industry(more if quick else reads, who))
             kept = None if written else not_kept(question)
             if kept and not gap:
                 gap = kept.replace("; nothing is guessed.", "; the nearest facts it has follow.")
@@ -3575,7 +3933,10 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             # that industry: both are built for the question, so only the open search's Learn lines go through the on-topic guard (train 18,
             # 22 Dec 2026: the guard hid the Fertilizers doc's excerpt from "Which fertilizer companies grew fastest?")
             learn_only = all(n == "search_documents" and not (a or {}).get("industry_doc") for n, a in used)
-            score = topic_score(question, plain, " ".join(who)) if learn_only else None      # judged on the held lines, never on their layout
+            # judged on the held lines, never on their layout, nor on a lead this rung wrote itself (a Glossary or registry meaning, the face value):
+            # the term's own words would lift the score of off-topic Learn lines (the 623 bank, 26 Dec 2026)
+            judged = "\n".join([intro, ""] + lines).strip() if gap and _own_lead(gap) else plain
+            score = topic_score(question, judged, " ".join(who)) if learn_only else None
             if score is None or score >= _on_topic_min():
                 if shaped:                  # judged as read; then the Context and Watch of the doc behind it (ask/nearest, OWN-AI, 24 Dec 2026)
                     from . import nearest
@@ -3590,7 +3951,7 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
                         text = shown
                         if shaped:
                             shaped = {**shaped, "parts": _drop_in_parts(question, shaped["parts"])}
-                return {"rung": "data", "text": text, "calls": used, "tools": [n for n, _ in used], "pages": links,
+                return {"rung": "data", "text": text, "calls": used, "tools": [n for n, _ in used], "pages": shown_pages(links, lines),
                         **({"onTopic": round(score, 3)} if score is not None else {}),
                         **({"parts": shaped["parts"], "followups": shaped["followups"]} if shaped else {})}
             hidden = {"score": round(score, 3), "pages": learn_pages(lines) + links, "gap": gap}      # no line on the question's subject and topic: the honest reply instead

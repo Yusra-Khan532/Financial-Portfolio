@@ -233,6 +233,15 @@ def test_search_ranks_docs_by_spec_and_finds_plain_words():
     assert all(r["kind"] == "doc" for r in res[:titles.index("Bank X")])
 
 
+def test_a_synonym_matches_as_whole_words_and_a_query_from_a_words_start():
+    """The coordinator's ruling, 26 Dec 2026: B91's short synonyms answered "navratna" and "interest rates" through a substring test."""
+    hit = learn_api._syn_hit
+    assert hit("what is nav", "nav") and hit("nav", "nav") and hit("stock splits", "stock split")
+    assert not hit("navratna", "nav") and not hit("interest rates", "ter") and not hit("inside trading", "sid")
+    assert hit("divid", "dividend") and hit("split", "stock split") and not hit("ivid", "dividend")
+    assert [r["to"] for r in learn_api.rank_docs("navratna", [])] == []
+
+
 def test_reading_time_is_230_words_a_minute_plus_2_seconds_a_table_row():
     secs = [{"lead": "one two", "body_html": "<p>" + "w " * 460 + "</p><table><tr><td>a</td></tr>" + "<tr><td>b</td></tr>" * 29 + "</table>"}]
     r = learn_api.reading(secs)

@@ -81,13 +81,34 @@ def _open(req: urllib.request.Request, timeout: float):
     return urllib.request.urlopen(req, timeout=timeout)   # nosec B310 - https (or a local test address), checked in base_url
 
 
-def fetch_export(base: str, key: bytes, task: str, run_id: str, now: Optional[float] = None) -> Dict[str, Any]:
+def fetch_export(base: str, key: bytes, task: str, run_id: str, now: Optional[float] = None, tries: int = POST_TRIES,
+                 sleep: Callable[[float], None] = time.sleep) -> Dict[str, Any]:
+    """Fetches the task's inputs. Like post(), a 5xx or a dropped connection is tried again (a deploy restarts the site for up to a minute or two)
+    with the same signed address; a 4xx is final. The last failure is raised, and run() reports it to the server as the run's failure, so a
+    retry never hides an export that keeps failing (for #899, 26 Dec 2026: analog-stats' Actions run ended on one 503 after 14 s). The server's
+    own time for the export (X-Export-Seconds) is printed, so an export that only just fits is seen before it stops fitting."""
     exp = int((time.time() if now is None else now) + contract.EXPORT_DEFAULT_S)
     url = f"{base}/api/world/offload/export/{task}?{contract.export_query(key, task, run_id, exp)}"
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "identity"})
-    with _open(req, 120) as r:
-        raw = r.read()
-    say("export", bytes=len(raw))
+    for attempt in range(1, tries + 1):
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "identity"})
+        try:
+            with _open(req, 120) as r:
+                raw = r.read()
+                took = r.headers.get("X-Export-Seconds") if getattr(r, "headers", None) is not None else None
+            break
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or attempt == tries:
+                raise
+            say("retry", attempt=attempt, http=e.code)
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if attempt == tries:
+                raise
+            say("retry", attempt=attempt, network=1)
+        sleep(min(60.0, 5.0 * 2 ** (attempt - 1)))
+    try:
+        say("export", bytes=len(raw), attempts=attempt, **({"server_seconds": float(took)} if took else {}))
+    except ValueError:
+        say("export", bytes=len(raw), attempts=attempt)
     return json.loads(gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw)
 
 
@@ -119,6 +140,14 @@ def post(base: str, key: bytes, task: str, run_id: str, payload: Dict[str, Any],
     return {"status": "unreachable"}
 
 
+def _export_failed(base: str, key: bytes, task: str, rid: str, runner: str, why: str, t0: float, sleep: Callable[[float], None]) -> None:
+    """The run's failure goes to the server at once (for #899): the jobs page then reads failed, with the reason, instead of "running ... results
+    due by" until the deadline, and the failure counts towards the task's failing ladder. If the site cannot take it either, the deadline still
+    expires the run (dispatch.run)."""
+    post(base, key, task, rid, {"task": task, "runId": rid, "runner": runner, "status": "failed",
+                                "error": f"{why} after {time.time() - t0:.0f} s; nothing was computed"[:200]}, sleep=sleep)
+
+
 def run(task: str, runner: str, run_id: Optional[str] = None, skip_if_fresh_h: Optional[float] = None, env: Optional[Dict[str, str]] = None,
         sleep: Callable[[float], None] = time.sleep) -> int:
     env = dict(os.environ if env is None else env)
@@ -134,12 +163,15 @@ def run(task: str, runner: str, run_id: Optional[str] = None, skip_if_fresh_h: O
     say("start", runner=runner)
     t0 = time.time()
     try:
-        export = fetch_export(base, key, task, rid)
+        export = fetch_export(base, key, task, rid, sleep=sleep)
     except urllib.error.HTTPError as e:
         say("failed", http=e.code)
+        _export_failed(base, key, task, rid, runner, f"the export answered HTTP {e.code}" + (f" {POST_TRIES} times" if e.code >= 500 else ""), t0, sleep)
         return 1
-    except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError):
+    except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError) as e:
         say("failed", network=1)
+        what = "the export could not be read" if isinstance(e, ValueError) else f"the export could not be reached {POST_TRIES} times"
+        _export_failed(base, key, task, rid, runner, f"{what} ({type(e).__name__})", t0, sleep)
         return 1
     fetch_s = time.time() - t0
     age = export.get("lastOkAgeHours")

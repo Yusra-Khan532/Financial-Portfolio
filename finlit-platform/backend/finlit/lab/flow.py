@@ -253,6 +253,36 @@ def summarize(rows: List[dict]) -> dict:
             "buildups": {b: builds.get(b, 0) for b in BUILDUPS}, "distribution": distribution(ch), "sectors": out}
 
 
+def no_session(d: date) -> bool:
+    """A weekend day or a day in the one list of exchange holidays (finedge_capture.exchange_holidays; a day with any special session is never listed)."""
+    from ..finedge_capture import exchange_holidays
+    return d.weekday() >= 5 or d in exchange_holidays()
+
+
+def last_session(d: date) -> date:
+    """The last session day before `d`: the walk back over weekend days and the one list of exchange holidays (as eod_bhav.previous_weekday)."""
+    d -= timedelta(days=1)
+    while no_session(d):
+        d -= timedelta(days=1)
+    return d
+
+
+CLOSE_IST = (15, 30)
+
+
+def is_close_of(snap: Dict[str, Any], day: date) -> bool:
+    """True when the stored snapshot is `day`'s closing snapshot: its trade day is `day` and it was taken at or after 15:30 IST that day."""
+    if snap.get("tradeDay") != day.isoformat() or not snap.get("takenAt"):
+        return False
+    try:
+        taken = datetime.fromisoformat(snap["takenAt"])
+    except ValueError:
+        return False
+    if taken.tzinfo is None:
+        taken = taken.replace(tzinfo=IST)
+    return taken >= datetime(day.year, day.month, day.day, *CLOSE_IST, tzinfo=IST)
+
+
 def trade_day(rows: List[dict], fallback: date) -> date:
     """The session the quotes belong to: the most common date of the shares' last trade (a holiday or the weekend shows the last session)."""
     days = Counter(r["asOf"][:10] for r in rows if r.get("asOf"))
@@ -319,7 +349,25 @@ async def refresh(store, client, now: Optional[datetime] = None, history_seconds
     if not shares:
         return {"status": "failed", "error": "no F&O shares in the instrument table (refresh-instruments has not run)"}
     ids = [("NSE_EQ", s["security_id"]) for s in shares.values()] + [("NSE_FNO", f["security_id"]) for fs in futures.values() for f in fs[:KEEP_CONTRACTS]]
-    raw = await client.quotes(ids)
+    try:
+        raw = await client.quotes(ids)
+    except DhanError as e:
+        # 26 Dec 2026 (for #899): on Christmas, a listed exchange holiday, the closing snapshot's quote call answered HTTP 502 and the job failed
+        # (10 failures through the weekend). The call is still made first, so a session nobody listed is never missed; when it fails on a day with
+        # no session (a weekend day or the one list of exchange holidays), the stored snapshot stays as it is, nothing is written, and the run
+        # ends OK saying so. On a session day the failure stays a failure, with its retries.
+        if no_session(now.date()):
+            kept = await store.redis.get(LATEST_KEY)
+            snap = (jsonx.loads(kept) or {}) if kept else {}
+            last = last_session(now.date())
+            if is_close_of(snap, last):
+                why = "the weekend" if now.date().weekday() >= 5 else "a listed exchange holiday"
+                return {"status": "ok", "noSession": now.date().isoformat(), "kept": last.isoformat(),
+                        "note": f"no session on {now.date():%d %b} ({why}); the {last.isoformat()} closing snapshot is kept"
+                                + f" (the quote feed answered: {e})"[:200]}
+            # the last session's close is still owed (none stored, or one taken before its close, or an older session's): a failure, with its
+            # retries, on a day without a session too (the coordinator, 26 Dec 2026: quotes missed 24 Dec's close this way)
+        raise
     eq_rows = {sym: raw.get(("NSE_EQ", s["security_id"])) or {} for sym, s in shares.items()}
     day = trade_day([{"asOf": to_quote(r).get("asOf")} for r in eq_rows.values() if r], now.date())
 

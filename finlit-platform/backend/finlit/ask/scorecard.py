@@ -739,7 +739,7 @@ async def _docs_live(conn) -> Dict[str, Optional[Dict[str, int]]]:
 
 async def _costs(conn, today: date) -> Tuple[int, float, List[float], List[float]]:
     since = today - timedelta(days=WINDOW_DAYS - 1)
-    r = await conn.fetchrow("SELECT count(*) AS n, coalesce(sum(cost_usd), 0) AS cost FROM ask_cost_log WHERE day >= $1", since)
+    r = await conn.fetchrow("SELECT count(*) FILTER (WHERE kind <> 'extra') AS n, coalesce(sum(cost_usd), 0) AS cost FROM ask_cost_log WHERE day >= $1", since)
     rows = await conn.fetch("SELECT seconds, first_seconds FROM ask_cost_log WHERE day >= $1", since)
     whole = [round(float(x["seconds"]), 2) for x in rows if x["seconds"] is not None]          # real columns: 1.4 comes back as 1.3999999
     first = [round(float(x["first_seconds"]), 2) for x in rows if x["first_seconds"] is not None]

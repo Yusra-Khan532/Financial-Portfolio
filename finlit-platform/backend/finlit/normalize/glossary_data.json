@@ -18786,6 +18786,24 @@
    ]
   },
   {
+   "term": "Target price",
+   "topic": "Market basics",
+   "meaning": "An analyst's opinion of where a share's price may be at a future date, usually 12 months ahead. It is an opinion, not a fact, and FinLit gives none.",
+   "why": "It rests on one analyst's own forecasts and assumptions; another analyst using different ones reaches a different figure, and the price may never reach it.",
+   "how": "Read it as the result of a method, not a promise: an analyst usually projects earnings per share and multiplies it by a price-to-earnings multiple they assume. FinLit shows a company's reported figures and its valuation history, so those assumptions can be set against what the company has actually reported.",
+   "formula": "Typical method: Estimate = Projected earnings per share × Assumed P/E multiple",
+   "id": "target-price",
+   "letter": "T",
+   "finlit": "",
+   "aliases": [
+    "Price target",
+    "Analyst target",
+    "Target prices",
+    "Analyst target price"
+   ],
+   "change": "new"
+  },
+  {
    "term": "Tax deduction",
    "topic": "Loans, tax and planning",
    "meaning": "An amount you can subtract from income before tax is calculated, such as Section 80C investments under the old tax regime.",

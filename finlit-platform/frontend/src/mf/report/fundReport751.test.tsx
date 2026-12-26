@@ -11,7 +11,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { UIProvider } from "../../lib/ui";
 
 const S = vi.hoisted(() => ({ detail: null as null | Record<string, unknown>, facts: null as null | Record<string, unknown>, portfolio: null as null | Record<string, unknown>,
-  score: null as null | Record<string, unknown>, hist: null as null | Record<string, unknown> }));
+  score: null as null | Record<string, unknown>, hist: null as null | Record<string, unknown>, scoreWait: false, plan: null as null | string }));
 
 vi.mock("../../lib/mf", async (orig) => ({ ...(await orig<typeof import("../../lib/mf")>()),
   useFundDetail: () => ({ data: S.detail, isLoading: !S.detail, error: null, refetch: () => {} }),
@@ -20,7 +20,7 @@ vi.mock("../../lib/mf", async (orig) => ({ ...(await orig<typeof import("../../l
   useFundFilters: () => ({ data: { categories: [] }, isError: false }),
   mfGet: async () => ({ items: [], total: 0, peers: {} }) }));
 vi.mock("../../lib/mfScore", async (orig) => ({ ...(await orig<typeof import("../../lib/mfScore")>()),
-  useFundScore: () => ({ data: S.score, isLoading: false }),
+  useFundScore: () => ({ data: S.score ?? undefined, isLoading: S.scoreWait }),
   useScores: () => ({ data: { locked: !!S.score?.locked, items: [], total: 0 } }) }));
 vi.mock("../../lib/mfScoreUp", async (orig) => ({ ...(await orig<typeof import("../../lib/mfScoreUp")>()),
   useScoreHistory: () => ({ data: S.hist ?? undefined, isLoading: false }) }));
@@ -31,7 +31,7 @@ vi.mock("../ScoreAlertButton", () => ({ ScoreAlertButton: () => <button type="bu
 vi.mock("../../lib/fundWishlist", () => ({ WISH_MAX: 50, useFundWishlist: () => ({ has: () => false, toggle: () => "sign-in" }) }));
 vi.mock("../../lib/auth", async (orig) => ({ ...(await orig<typeof import("../../lib/auth")>()),
   useAuth: () => ({ ready: true, user: null, plan: "free", limits: {}, isAdmin: false, seesAll: false, showcase: [], prismReportsPerDay: null, refresh: async () => {}, signOut: async () => {} }),
-  useAuthMaybe: () => null }));
+  useAuthMaybe: () => (S.plan ? { user: null, plan: S.plan } : null) }));
 
 const { FundReportPage } = await import("./FundReport");
 
@@ -89,7 +89,7 @@ const draw = (at = "/funds/122639") => render(
     <Routes><Route path="/funds/:id" element={<FundReportPage />} /></Routes>
   </UIProvider></QueryClientProvider></MemoryRouter>);
 const ADVICE = /\b(buy|sell|hold|reduce|avoid|accumulate|target|best|multibagger|top pick)\b/i;
-const set = (o: Partial<typeof S>) => { Object.assign(S, { detail: DETAIL, facts: FACTS, portfolio: PORTFOLIO, score: LOCKED, hist: null }, o); };
+const set = (o: Partial<typeof S>) => { Object.assign(S, { detail: DETAIL, facts: FACTS, portfolio: PORTFOLIO, score: LOCKED, hist: null, scoreWait: false, plan: null }, o); };
 afterEach(() => { cleanup(); Object.assign(S, { detail: null, facts: null, portfolio: null, score: null, hist: null }); });
 
 const STY = join(__dirname, "..", "..", "styles");
@@ -157,5 +157,19 @@ describe("task #751 A3: the questions block sits at the foot of the page", () =>
     expect(sum.getAttribute("aria-expanded")).toBe("true");
     expect(blk.textContent!.length).toBeGreaterThan(40);
     expect(blk.textContent).not.toMatch(ADVICE);
+  });
+});
+
+describe("task #666: the header's buttons keep their places when the score's answer comes", () => {
+  const lock = (o: Partial<typeof S>) => { set(o); const b = [...draw().container.querySelectorAll(".msr-actions button")].find((x) => x.textContent!.startsWith("Follow score"))!; const l = b.querySelector(".msr-lock"); return l && [l.textContent, l.classList.contains("room-kept"), l.getAttribute("aria-hidden")]; };
+  it("the Gold mark's room is kept unseen while the score loads, then the real mark is there", () => {
+    expect(lock({ score: null, scoreWait: true, plan: "basic" })).toEqual(["Gold", true, "true"]);
+    cleanup();
+    expect(lock({ plan: "basic" })).toEqual(["Gold", false, null]);
+  });
+  it("no room for a member whose plan has the score, and none for a fund with no score to follow", () => {
+    expect(lock({ score: null, scoreWait: true, plan: "gold" })).toBeNull();
+    cleanup();
+    expect(lock({ score: null })).toBeNull();
   });
 });

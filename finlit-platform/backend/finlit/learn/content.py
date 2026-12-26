@@ -137,6 +137,21 @@ def line_key(doc_id: str, when: date, text_html: str) -> str:
     return hashlib.sha1(f"{doc_id}|{when.isoformat()}|{sanitize.plain(text_html)}".encode(), usedforsecurity=False).hexdigest()[:20]
 
 
+# A dated "What changed" line found wrong and rewritten in the pack: doc_change keeps a line by a hash of its text (line_key), so the rewritten
+# line is added as a new row and the old one would stay on the page and in the hub feed. Each line here is held at the next sync (loader._write),
+# never deleted (the row and its text stay for the record), with why. Name a line here only with its correction already in the pack.
+RETIRED_LINES: Dict[Tuple[str, str], str] = {
+    # B41: "Solution-oriented schemes (children's and retirement) stopped taking new money and are to merge with similar schemes; life cycle funds
+    # replace them." SEBI's Master Circular of 20 Mar 2026 (in force 1 Apr 2026, Annexure 1B, life cycle funds para 5) replaced that rule; the
+    # pack's line now gives both rules with their dates (coordinator and KC-1, 24 Dec 2026)
+    ("B41", "f9a855343971837eb0f2"): "replaced by the 20 Mar 2026 master circular's rule on children's and retirement funds",
+    # B25: "Gold ETFs drew ... the industry overall saw a net outflow of ₹4,093 Cr." AMFI's November 2026 report prints a Grand Total of -4,178.72
+    # crore; the pack's figure left out the close-ended ELSS row (net -86.01). The pack's line now says ₹4,179 Cr (data/pack_errata.json;
+    # coordinator and KC-1, 24 Dec 2026)
+    ("B25", "6e265f8f45d04e4407dd"): "replaced by AMFI's Grand Total for November 2026, a net outflow of Rs 4,179 Cr (the close-ended ELSS row was left out)",
+}
+
+
 def all_changes() -> List[Dict[str, Any]]:
     rows: List[Dict[str, Any]] = []
     for doc_id, view in every_view():
@@ -146,7 +161,7 @@ def all_changes() -> List[Dict[str, Any]]:
             rows.append({**c, "doc_id": doc_id})
     for r in rows:
         r["line_key"] = line_key(r["doc_id"], r["happened_on"], r["text_html"])
-    return rows
+    return [r for r in rows if (r["doc_id"], r["line_key"]) not in RETIRED_LINES]
 
 
 def eyebrow(d: Dict[str, Any], view: str) -> str:
@@ -289,3 +304,235 @@ def content_hash() -> str:
     h.update(b"v5")                    # v5: a piece's heading is stored as a reader sees it, "BEL's" not "BEL&#x27;s" (chunker._heading), so the pieces are written again
     h.update(pack.overlay_digest().encode())   # task #862: the published pipeline reports laid over the seed (empty: the hash is unchanged)
     return h.hexdigest()[:16]
+
+
+# ------------------------------------------------------------------------------------------------ a meta line's "Next release" once it has passed
+# The coordinator, 26 Dec 2026: a doc's meta line says "Next release <date>" as its text was written; once that day has passed in India the line reads
+# "Release was due <date>" instead. Nothing is removed and no date is guessed: a later date is printed only when FinLit's own release calendar holds
+# one for exactly the same series (live.RELEASES names each series' doc). Applied where the page is served (api.doc_payload), so the Learn page,
+# the crawler copy (seo.render_learn_doc) and FinLit AI's doc reader all carry it, on the day, without a new pack or deploy.
+IST_OFFSET_S = 5 * 3600 + 30 * 60
+_MONTHS = ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
+_MON = r"(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)"
+_NEXT = re.compile(r"<span>Next release <b>(.*?)</b>(.*?)</span>", re.S)
+_DAY = re.compile(r"(?<![\w-])(\d{1,2})\s+" + _MON + r"\b\.?(?:\s+(\d{4}))?", re.I)
+_PART = re.compile(r"\b(early|mid|late|end)[-\s]+" + _MON + r"\b(?:\s+(\d{4}))?", re.I)
+_MONTH_YEAR = re.compile(r"(?<![\w-])" + _MON + r"\b\.?\s+(\d{4})\b", re.I)
+_RELEASED = re.compile(r"released\s+(?:<b>)?(\d{1,2})\s+" + _MON + r"\b\.?\s+(\d{4})", re.I)
+# "Around 21 Dec": counted as past only once its latest possible day has passed, taken as five days after the day named (a working week)
+AROUND_DAYS = 5
+_PART_DAY = {"early": 10, "mid": 20}
+
+
+def today_ist(now: Optional["datetime"] = None) -> date:
+    """Today's date in India (UTC+5:30), whatever the server's clock zone."""
+    from datetime import datetime, timedelta, timezone
+    now = now or datetime.now(timezone.utc)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=timezone.utc)
+    return (now.astimezone(timezone.utc) + timedelta(seconds=IST_OFFSET_S)).date()
+
+
+def _month(name: str) -> int:
+    return _MONTHS.index(name[:3].lower()) + 1
+
+
+def _last_day(y: int, m: int) -> int:
+    from calendar import monthrange
+    return monthrange(y, m)[1]
+
+
+def release_latest_day(phrase: str, meta: str = "") -> Optional[date]:
+    """The latest day a "Next release" phrase can mean: "Fri 18 Dec 2026" that day; "Around 21 Dec 2026" five days on; "mid-January 2027" the 20th,
+    "early-" the 10th, "late-" or "end-" the month's last day; a month alone ("Jan 2027", the last of "Jan–Feb 2027") its last day, five days on
+    after "about". A phrase without a year takes the year of the meta line's own "released <date>", or the
+    next year for a month before it. None when the phrase holds no such date (a data period such as "November 2026 data" alone is not read)."""
+    text = re.sub(r"<[^>]+>", " ", phrase)
+    seen = _RELEASED.search(meta or "")
+    base = (int(seen.group(3)), _month(seen.group(2))) if seen else None
+
+    def year(y: Optional[str], m: int) -> Optional[int]:
+        if y:
+            return int(y)
+        if not base:
+            return None
+        return base[0] + (1 if m < base[1] else 0)
+
+    hit = _DAY.search(text)
+    if hit:
+        m = _month(hit.group(2))
+        y = year(hit.group(3), m)
+        if y is None or not 1 <= int(hit.group(1)) <= _last_day(y, m):
+            return None
+        day = date(y, m, int(hit.group(1)))
+        if re.search(r"\b(?:around|about|approx(?:imately)?\.?)\s*$", text[:hit.start()], re.I):
+            day = date.fromordinal(day.toordinal() + AROUND_DAYS)
+        return day
+    hit = _PART.search(text)
+    if hit:
+        m = _month(hit.group(2))
+        y = year(hit.group(3), m)
+        if y is None:
+            return None
+        return date(y, m, _PART_DAY.get(hit.group(1).lower()) or _last_day(y, m))
+    hits = list(_MONTH_YEAR.finditer(text))
+    if hits:
+        hit = hits[-1]
+        y, m = int(hit.group(2)), _month(hit.group(1))
+        day = date(y, m, _last_day(y, m))
+        if re.search(r"\b(?:around|about|approx(?:imately)?\.?)\s*$", text[:hit.start()], re.I):
+            day = date.fromordinal(day.toordinal() + AROUND_DAYS)
+        return day
+    return None
+
+
+def release_series(doc_id: str) -> Optional[str]:
+    """The release series FinLit's calendar keeps for exactly this doc (live.RELEASES), else None: matched by the declared doc, never by topic."""
+    from . import live
+    return next((key for key, _code, _name, _pub, _day, _off, _lag, doc in live.RELEASES if doc == doc_id), None)
+
+
+def dated_meta(meta: Optional[str], today: date, later: Optional[date] = None) -> Optional[str]:
+    """`meta` with its "Next release" line as of `today` (India): unchanged while the release is still ahead or its date cannot be read; once its
+    latest possible day has passed, "Release was due <date>", or "Next release <later>" from FinLit's release calendar when `later` (a calendar day
+    for the same series, after today) is given."""
+    if not meta:
+        return meta
+
+    def one(m: "re.Match") -> str:
+        last = release_latest_day(m.group(1) + m.group(2), meta)
+        if last is None or last >= today:
+            return m.group(0)
+        if later and later >= today:
+            return f"<span>Next release <b>{later.strftime('%a')} {later.day} {later.strftime('%b %Y')}</b> (FinLit's release calendar)</span>"
+        return f"<span>Release was due <b>{m.group(1)}</b>{m.group(2)}</span>"
+    return _NEXT.sub(one, meta)
+
+
+def meta_is_past(meta: Optional[str], today: date) -> bool:
+    """True when the meta line's "Next release" day has passed (a calendar lookup is worth making)."""
+    return bool(meta) and dated_meta(meta, today) != meta
+
+
+# ------------------------------------------------------------------------------------------------ a piece's look-ahead sentence once its day has passed
+# The coordinator, 26 Dec 2026: a reply saying "November CPI comes out on Monday 14 December 2026" on 27 December is simply wrong. At search time, in the
+# pieces FinLit AI reads (api._pieces and /pieces), a sentence that looks ahead and names a full date (day, month and year) that has passed in India
+# gets PASSED_NOTE right after that date, so "that date" is never in doubt when a sentence names two. A past-tense sentence is never touched, nor a
+# date without a year, nor anything else in the piece.
+PASSED_NOTE = " (written before that date; it has now passed)"
+_AHEAD = re.compile(r"\b(?:comes? out|comes? on|comes? around|is due|are due|falls? due|due (?:on|around|by)|will be (?:released|published|out|announced|held)|"
+                    r"next (?:release|meeting|print|bulletin|data|reading|policy decision)|scheduled for|(?:is|are) expected on|follows? on)\b|\bNext:", re.I)
+# a date belongs to the look-ahead only when a cue stands before it in the same clause (no ";", "(" or ")" between) with no past-tense verb after
+# the cue (nor "was due" / "were due", nor "of", "since", "after" or "from" just before the date): "results are due by 14 Feb 2027, core data
+# around 21 Dec 2026" is marked; "read on 21 Dec 2026", "NTPC said on 31 Oct 2026", "the November figure was due on 14 Dec 2026" are not
+_PAST = re.compile(r"\b(?:said|noted|read|released|issued|held|completed|was|were|listed|raised|announced|published|came|reported|began|started|after|since)\b", re.I)
+_FULL_DAY = re.compile(r"(?<![\w-])(\d{1,2})\s+" + _MON + r"\b\.?,?\s+(\d{4})\b"
+                       r"(?:(?:,\s*|\s+at\s+)(?:\d{1,2}(?:[:.]\d{2})?\s*(?:am|pm)|\d{1,2}\s+noon|noon|midnight)\b)?", re.I)
+_SENTENCE = re.compile(r"[^.!?]*(?:[.!?]+(?=\s|$)|$)")
+
+
+def _full_day(m: "re.Match") -> Optional[date]:
+    try:
+        return date(int(m.group(3)), _month(m.group(2)), int(m.group(1)))
+    except ValueError:
+        return None
+
+
+_NO_YEAR = re.compile(r"(?<![\w-])(\d{1,2})\s+" + _MON + r"\b(?!\.?,?\s+\d{4}\b)"
+                      r"(?:(?:,\s*|\s+at\s+)(?:\d{1,2}(?:[:.]\d{2})?\s*(?:am|pm)|\d{1,2}\s+noon|noon|midnight)\b)?", re.I)
+_WEEKDAY = re.compile(r"\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\.?,?\s*$", re.I)
+_NEXT_COLON = re.compile(r"\bNext(?:\s+(?:release|meeting|print|bulletin|data|reading|policy decision))?\s*$", re.I)
+NO_YEAR_DAYS = 60     # a date without a year is read as the first such day on or after the piece's as-of date, at most this many days later
+
+
+def _clause(before: str) -> str:
+    """The clause a date stands in: the text after the last ";", "(", ")" or ":" before it, where a colon straight after a "next ..." cue
+    ("Next:", "Next release:", "Next meeting:") does not end the clause."""
+    cut = 0
+    for m in re.finditer(r"[;():]", before):
+        if m.group(0) == ":" and _NEXT_COLON.search(before[:m.start()]):
+            continue
+        cut = m.end()
+    return before[cut:]
+
+
+def _no_year_day(m: "re.Match", before: str, as_of: Optional[date]) -> Optional[date]:
+    """A date written without a year, placed by the piece's as-of date (the coordinator, 26 Dec 2026): the first such day on or after it, at
+    most NO_YEAR_DAYS later; a weekday written before it must be that day's. None when any condition fails."""
+    if as_of is None:
+        return None
+    mon, dd = _month(m.group(2)), int(m.group(1))
+    for y in (as_of.year, as_of.year + 1):
+        try:
+            day = date(y, mon, dd)
+        except ValueError:
+            continue
+        if day >= as_of:
+            break
+    else:
+        return None
+    if (day - as_of).days > NO_YEAR_DAYS:
+        return None
+    wd = _WEEKDAY.search(before)
+    if wd and day.strftime("%a").lower() != wd.group(1)[:3].lower():
+        return None
+    return day
+
+
+def mark_passed(text: str, today: date, as_of: Optional[date] = None) -> str:
+    """`text` with a note after each date that has passed and that a look-ahead cue ("comes out", "is due", "next release" ...) governs in its own
+    clause; unchanged otherwise. A full date gets PASSED_NOTE; a date without a year, placed by `as_of` (the piece's own date, _no_year_day), gets
+    the note with the year it was read as. "Around <date>" passes five days on, as in the meta line."""
+    if not text or not _AHEAD.search(text):
+        return text
+    out = []
+    for s in _SENTENCE.finditer(text):
+        part = s.group(0)
+        if not part or not _AHEAD.search(part):
+            out.append(part)
+            continue
+        found = [(m, _full_day(m), None) for m in _FULL_DAY.finditer(part)]
+        found += [(m, _no_year_day(m, part[:m.start()], as_of), "y") for m in _NO_YEAR.finditer(part)]
+        bits, at = [], 0
+        for m, day, placed in sorted(found, key=lambda x: x[0].start()):
+            if day is None or m.start() < at:
+                continue
+            shown = day
+            if re.search(r"\b(?:around|about|approx(?:imately)?\.?)\s*(?:\w{3}\s+)?$", part[:m.start()], re.I):
+                day = date.fromordinal(day.toordinal() + AROUND_DAYS)
+            clause = _clause(part[:m.start()])
+            cues = list(_AHEAD.finditer(clause))
+            if not cues or _PAST.search(clause[cues[-1].end():]) or re.search(r"\b(?:was|were|had been)\s+$", clause[:cues[-1].start()], re.I):
+                continue
+            if re.search(r"\b(?:of|since|after|from)\s+(?:[A-Z][a-z]{2,8}\s+)?$", clause):   # "the excise duty of 1 Feb 2026": a reference date
+                continue
+            if re.search(r"\bbetween\b", clause) or re.search(r"\d\s*(?:and|to|–|-)\s*$", clause):      # a range ("between 20 and 22 Dec", "3–5 Feb"): left as written
+                continue
+            note = PASSED_NOTE if not placed else f" (written before that date, {shown.day} {shown.strftime('%b %Y')}; it has now passed)"
+            if day < today and not part[m.end():].startswith(" (written before that date"):
+                bits += [part[at:m.end()], note]
+                at = m.end()
+        out.append("".join(bits) + part[at:])
+    return "".join(out)
+
+
+def mark_passed_pieces(pieces: List[Dict[str, Any]], today: Optional[date] = None) -> List[Dict[str, Any]]:
+    """FinLit AI's search results with mark_passed applied to each piece's text, a date without a year placed by the day the doc's text was written
+    (written_on); its table rows are not sentences and are left as they are."""
+    today = today or today_ist()
+    for p in pieces or []:
+        if isinstance(p.get("text"), str):
+            p["text"] = mark_passed(p["text"], today, written_on(p.get("doc_id"), p.get("view")))
+    return pieces
+
+
+def written_on(doc_id: Optional[str], view: Optional[str]) -> Optional[date]:
+    """The day a doc's text was written: its pack view's own as-of date. Not the piece's stored as_of, which is the nightly data date the loader
+    stamps on every write (loader.stamp_of) and so moves forward each night; a date without a year is placed by the text's own day."""
+    if not doc_id:
+        return None
+    raw = (head(doc_id, view or "quick") or {}).get("as_of")
+    try:
+        return date.fromisoformat(str(raw)[:10]) if raw else None
+    except ValueError:
+        return None

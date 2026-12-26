@@ -3,7 +3,7 @@
 // dates; the countdowns use India's calendar date. Plus the pack's helpers: countdowns, journey %, lot maths, quick filters, filters and sorting.
 import { describe, expect, it } from "vitest";
 import type { Ipo } from "../lib/ipo";
-import {
+import { gmpText,
   crore, daysBetween, fmtDay, inr, initials, journey, lotMaths, matchesIssue, matchesListed, money, nextEvent, ONE_X, pct, price, priceLabel, QUICK,
   sortIssues, sortListed, subsNote, subsWidth, todayIST, toDetail, toIssue, toListed, type Filters, type Issue,
 } from "./model";
@@ -140,5 +140,14 @@ describe("filters and sorting", () => {
   });
   it("Issue keeps the watchlist key on the symbol, or the id when the API sends no symbol", () => {
     expect((mk({ symbol: null, id: 77 }) as Issue).key).toBe("77");
+  });
+});
+
+describe("gmpText: an old grey market figure carries its own date (task #931)", () => {
+  const now = Date.parse("2026-12-26T06:00:00.000Z");
+  it("says the day once the reading is more than two days old, in India's time", () => {
+    expect(gmpText({ premium: 27, pct: 27.6, asOf: "2026-12-16T22:02:01.000Z" }, now)).toMatch(/^₹27 · \+27\.6% on 17 Dec$/);
+    expect(gmpText({ premium: 8, pct: 7.5, asOf: "2026-12-26T04:32:00.000Z" }, now)).toBe("₹8 · +7.5%");
+    expect(gmpText(null, now)).toBe("not recorded");
   });
 });

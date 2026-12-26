@@ -311,7 +311,8 @@ class _Report:
         size = None
         if mc is not None and mc > 0:
             size = "Large cap" if mc > 75000 else "Mid cap" if mc >= 25000 else "Small cap" if mc >= 10000 else "Micro cap"
-        self.kv([("Market cap", f"₹{nf(mc, 0)} Cr · {size}" if mc and mc > 0 else "Not reported"),
+        note = p.get("marketCapNote")     # task #935: a share count settled from a filing says so
+        self.kv([("Market cap", (f"₹{nf(mc, 0)} Cr · {size}" + (f" · {note}" if note else "")) if mc and mc > 0 else note or "Not reported"),
                  ("Listed as", " · ".join(x for x in (p.get("nse") or p.get("symbol"), "NSE", f"BSE {p['bse']}" if p.get("bse") else None) if x)),
                  ("Sector (data source)", p.get("sector") or BLANK), ("Industry (data source)", p.get("industry") or BLANK)])
         self.kpis()

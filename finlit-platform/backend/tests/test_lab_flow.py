@@ -9,7 +9,7 @@ from datetime import date, datetime
 from finlit import jsonx
 import pytest
 
-from finlit.dhan import IST
+from finlit.dhan import IST, DhanError
 from finlit.lab import flow
 from test_auth import ORIGIN, app, new_client, signed_in, signup  # noqa: F401
 from test_integration import ingested, make_settings, store  # noqa: F401
@@ -184,6 +184,60 @@ async def test_a_holiday_snapshot_belongs_to_the_last_session_and_writes_no_new_
     assert res["tradeDay"] == "2026-11-24"
     async with store.pool.acquire() as conn:
         assert await conn.fetchval("SELECT count(*) FROM fno_oi_daily WHERE day = '2026-11-25'") == 0
+
+
+class FailingDhan(FakeDhan):
+    async def quotes(self, ids):
+        raise DhanError("/marketfeed/quote: HTTP 502")
+
+
+@pg
+async def test_a_failed_quote_call_on_a_day_without_a_session_keeps_the_last_close_and_ends_ok(store):  # noqa: F811
+    # 26 Dec 2026 (for #899): on Christmas the closing snapshot's quote call answered HTTP 502 and lab-flow failed 10 times through the weekend
+    await seed(store)
+    await flow.refresh(store, FakeDhan(at="24/12/2026 15:29:59"), now=datetime(2026, 12, 24, 15, 40, tzinfo=IST))      # Thursday's closing snapshot
+    before = await store.redis.get(flow.LATEST_KEY)
+    async with store.pool.acquire() as conn:
+        rows_before = await conn.fetchval("SELECT count(*) FROM fno_oi_daily")
+    for when, why in ((datetime(2026, 12, 25, 15, 40, tzinfo=IST), "a listed exchange holiday"), (datetime(2026, 12, 26, 20, 59, tzinfo=IST), "the weekend")):
+        res = await flow.refresh(store, FailingDhan(), now=when)
+        assert res["status"] == "ok" and res["noSession"] == when.date().isoformat() and res["kept"] == "2026-12-24"
+        assert res["note"].startswith(f"no session on {when:%d %b} ({why}); the 2026-12-24 closing snapshot is kept") and "HTTP 502" in res["note"]
+    assert await store.redis.get(flow.LATEST_KEY) == before                                    # nothing written
+    async with store.pool.acquire() as conn:
+        assert await conn.fetchval("SELECT count(*) FROM fno_oi_daily") == rows_before
+    # on a session day the same failure stays a failure (the job's retries follow)
+    with pytest.raises(DhanError):
+        await flow.refresh(store, FailingDhan(), now=datetime(2026, 12, 28, 9, 18, tzinfo=IST))
+    # the call is always made first: on a listed holiday that does answer, the snapshot is taken (filed under the last session, as before)
+    res = await flow.refresh(store, FakeDhan(at="24/12/2026 15:29:59"), now=datetime(2026, 12, 25, 15, 40, tzinfo=IST))
+    assert res["status"] == "ok" and res["tradeDay"] == "2026-12-24" and "noSession" not in res
+
+
+@pg
+@pytest.mark.parametrize("stored", ["friday_1403", "thursday_close", "nothing"])
+async def test_a_close_still_owed_stays_a_failure_on_a_day_without_a_session(store, stored):  # noqa: F811
+    # the coordinator (26 Dec 2026): Friday 18 Dec's 15:40 run fails on a real 502 and its retry comes on Saturday; the stored snapshot must not be
+    # called the closing snapshot unless it is the last session's close, or Friday's close would never be taken (quotes missed 24 Dec's that way)
+    await seed(store)
+    await store.redis.delete(flow.LATEST_KEY)
+    if stored == "friday_1403":       # Friday, a session day: a snapshot taken at 14:03, before the close
+        await flow.refresh(store, FakeDhan(at="18/12/2026 14:02:55"), now=datetime(2026, 12, 18, 14, 3, tzinfo=IST))
+    elif stored == "thursday_close":  # Thursday's close stored; Friday, a session day, missed entirely
+        await flow.refresh(store, FakeDhan(at="17/12/2026 15:29:59"), now=datetime(2026, 12, 17, 15, 40, tzinfo=IST))
+    with pytest.raises(DhanError):
+        await flow.refresh(store, FailingDhan(), now=datetime(2026, 12, 19, 10, 0, tzinfo=IST))         # Saturday: the close is still owed
+
+
+def test_the_last_session_walks_back_over_weekends_and_the_listed_holidays():
+    assert flow.last_session(date(2026, 12, 26)) == date(2026, 12, 24)        # Saturday after Christmas
+    assert flow.last_session(date(2026, 12, 25)) == date(2026, 12, 24)
+    assert flow.last_session(date(2026, 12, 28)) == date(2026, 12, 24)        # Monday: Friday 25 Dec was a holiday
+    assert flow.last_session(date(2026, 12, 21)) == date(2026, 12, 18)
+    assert flow.is_close_of({"tradeDay": "2026-12-24", "takenAt": "2026-12-25T15:40:00+05:30"}, date(2026, 12, 24))   # taken on the holiday, filed under 24 Dec
+    assert not flow.is_close_of({"tradeDay": "2026-12-24", "takenAt": "2026-12-24T15:29:00+05:30"}, date(2026, 12, 24))
+    assert not flow.is_close_of({"tradeDay": "2026-12-23", "takenAt": "2026-12-23T15:40:00+05:30"}, date(2026, 12, 24))
+    assert not flow.is_close_of({}, date(2026, 12, 24))
 
 
 @pg

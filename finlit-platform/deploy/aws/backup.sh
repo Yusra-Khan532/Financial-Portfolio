@@ -33,7 +33,10 @@ do_backup() {
   out="$DIR/finlit-$stamp.dump"
   # finedge_raw (the raw FinEdge capture, finlit/finedge_capture.py) is left out of every backup: its answers are already gzip-compressed, so each of
   # the many backups kept would carry another full copy of it and fill the shared disk. Its table and the plan are still backed up; the capture's
-  # durable copy is the export the job writes itself (/data/exports/finedge_capture), and the job can always fetch again what is missing.
+  # durable copy is the export the job writes itself (/data/exports/finedge_capture, on this same server), and each tier is exported again when it
+  # holds newer answers (finedge_capture._due_tiers). FinEdge cannot be asked again once its access ends (finlit/finedge_end.py), so an answer
+  # stored after a tier's last export is only in the live database until that tier is exported again, and a copy off this server is made by hand
+  # (docs/STORAGE.md: the one of 21 Dec 2026). Corrected 26 Dec 2026 (#899): this said the job could always fetch again what is missing.
   if pg_dump --format=custom --compress=6 --no-owner --no-privileges --exclude-table-data=finedge_raw --file="$tmp" && pg_restore --list "$tmp" >/dev/null 2>&1; then
     mv "$tmp" "$out"
     log "saved $out ($(du -h "$out" | cut -f1))"
