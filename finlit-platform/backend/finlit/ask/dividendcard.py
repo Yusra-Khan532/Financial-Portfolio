@@ -30,6 +30,9 @@ NOT_THIS = re.compile(r"\b(?:next|when|date|record date|ex[- ]date|which|highest
 # record is the same for everyone (the coordinator, 26 Dec 2026).
 OWN_MONEY = re.compile(r"\b(?:did i|have i|will i|i got|i get|i received|i receive|i earned|me paid|paid me)\b", re.I)
 OWN = ("dividend", "profit", "price")      # the card's own measures: dividends with the profit and the price they are read against
+# "Is ITC a good dividend stock to buy?" (the coordinator, 26 Dec 2026): a buy, best or worth ask is advice. "Achha / good dividend stock?" alone
+# keeps the card with its no-judgement line: the owner's own Q11 asks exactly that, and the record is what FinLit can describe.
+BUY = re.compile(r"\b(?:buy|buying|purchase|sell|to hold|best|top|worth|should i|invest in)\b", re.I)
 VIEW = re.compile(r"\b(?:good|achha|accha|acha|safe|reliable|great|worth)\b", re.I)
 # Banks, NBFCs and insurers (NSE's industries): their operating cash flow moves with lending and deposits, so it does not show whether a dividend
 # is covered; the card leaves that column and the cash cover out for them, with one line saying why (the coordinator, 26 Dec 2026).
@@ -40,8 +43,8 @@ YEARS = 6                     # six complete financial years, as the company rep
 def asks_dividends(question: str) -> bool:
     """A question about a company's dividend record (not a date ahead, a list, a definition or a forecast). Pure: tested."""
     q = question or ""
-    if F.fund(q) or F.abroad(q) or OWN_MONEY.search(q):
-        return False                         # a fund, another country, or the member's own dividends received (the shared reader, ask/phrase.py)
+    if F.fund(q) or F.abroad(q) or OWN_MONEY.search(q) or BUY.search(q):
+        return False                         # also a buy, best or worth ask: the no-advice reply answers it (advice.advice_intent)                         # a fund, another country, or the member's own dividends received (the shared reader, ask/phrase.py)
     return len(q) <= 200 and bool(DIVIDEND.search(q)) and bool(RECORD.search(q)) and not NOT_THIS.search(q)
 
 

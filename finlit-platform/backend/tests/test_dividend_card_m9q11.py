@@ -209,3 +209,16 @@ async def test_my_shares_keep_the_card_and_another_measure_is_said():
     lines = (await D.dividend_card(_gw(), "What is ITC's dividend payout history versus its debt?"))["text"].splitlines()
     assert lines[1] == ("- This card answers the dividend record only; the debt part of the question is not answered here. "
                         "[FinLit company report]")
+
+
+# The coordinator's second read (26 Dec 2026): a buy, best, worth or hold ask is advice, answered by the no-advice reply (advice_intent now reads
+# "a good dividend stock to buy"); "good / achha dividend stock?" alone keeps the card and its no-judgement line (the owner's own Q11).
+@pytest.mark.parametrize("q", ["Is ITC a good dividend stock to buy?", "Which is the best dividend stock to buy?", "Is ITC worth buying for dividends?",
+                               "Is ITC a good dividend stock to hold?"])
+def test_a_buy_ask_is_the_no_advice_reply_not_this_card(q):
+    from finlit.ask.advice import advice_intent
+    assert not D.asks_dividends(q) and advice_intent(q)
+
+
+def test_good_alone_keeps_the_card():
+    assert D.asks_dividends(Q11) and D.asks_dividends("Is ITC a good dividend stock?")
