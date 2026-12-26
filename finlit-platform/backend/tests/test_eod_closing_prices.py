@@ -205,3 +205,17 @@ async def test_a_past_day_without_files_was_a_holiday_and_is_not_asked_again(mar
 
 def test_a_monday_morning_looks_back_to_friday():
     assert eod_bhav.days_to_look(datetime(2026, 11, 30, 2, 0, tzinfo=timezone.utc)) == [date(2026, 11, 27)]
+
+
+def test_a_listed_holiday_is_never_asked_for_for_899(monkeypatch):
+    # after Christmas 2026 (an NSE and BSE holiday) the job asked for 25 Dec until Tuesday, and BSE's answer read "2026-12-25 BSE file failed"
+    sat = datetime(2026, 12, 26, 18, 32, tzinfo=timezone.utc)                 # 27 Dec 00:02 IST, Sunday: the next try
+    assert eod_bhav.days_to_look(sat) == [date(2026, 12, 24)]
+    assert eod_bhav.days_to_look(datetime(2026, 12, 28, 2, 0, tzinfo=timezone.utc)) == [date(2026, 12, 24)]       # Monday morning
+    assert eod_bhav.days_to_look(datetime(2026, 12, 29, 2, 0, tzinfo=timezone.utc)) == [date(2026, 12, 28)]       # Tuesday morning
+    assert eod_bhav.looking(datetime(2026, 12, 25, 12, 0, tzinfo=timezone.utc)) is None                          # 17:30 IST on the holiday
+    # a holiday added in the environment counts too; an ordinary weekday is unchanged
+    monkeypatch.setenv("FINEDGE_CAPTURE_HOLIDAYS", "2026-11-26")
+    assert eod_bhav.days_to_look(datetime(2026, 11, 27, 2, 0, tzinfo=timezone.utc)) == [date(2026, 11, 25)]
+    monkeypatch.delenv("FINEDGE_CAPTURE_HOLIDAYS")
+    assert eod_bhav.days_to_look(datetime(2026, 11, 27, 2, 0, tzinfo=timezone.utc)) == [date(2026, 11, 26)]
