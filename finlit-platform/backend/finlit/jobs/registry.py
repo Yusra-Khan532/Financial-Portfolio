@@ -364,15 +364,6 @@ def _weekdays(d: date) -> bool:
     return d.weekday() < 5
 
 
-def _session_days(d: date) -> bool:
-    """A weekday that is not a listed exchange holiday (finedge_capture.exchange_holidays, the one list; a day with any special session is never
-    listed). For the jobs that read the market's own prices (26 Dec 2026, for #899): on Christmas lab-flow's 15:40 IST closing snapshot asked Dhan's
-    quote feed, which answered HTTP 502, and its retries went on through the weekend (10 failures). Jobs about filings, members' mail and briefs
-    keep _weekdays."""
-    from ..finedge_capture import exchange_holidays
-    return d.weekday() < 5 and d not in exchange_holidays()
-
-
 def _until_finedge_ends(d: date) -> bool:
     """ingest-day's days (22 Dec 2026, for #899): up to and including the last day of FinEdge's access (FINEDGE_ENDS, IST). Pure: tested."""
     return d <= INGEST_DAY_UNTIL
@@ -578,7 +569,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         # NSE posts the day's bulk and block files after the close: every 30 minutes from 16:00 to 22:00 IST on weekdays, and once in the morning
         # (the previous evening's files if the evening runs missed them, and the next month of history). docs/DEALS.md
         Job("deals", ("refresh-deals", "--backfill-months", "1", "--max-minutes", "8"), priority=3, max_runtime_min=12, weight_mb=90, honours_pause=False,
-            stall_min=10, interval_min=30, active_hours=(16, 21), day_rule=_session_days, windows=(W("MORNING", 10),), sla=Sla("none"),
+            stall_min=10, interval_min=30, active_hours=(16, 21), day_rule=_weekdays, windows=(W("MORNING", 10),), sla=Sla("none"),
             deploy_hold_exempt=True, what="NSE's bulk, block and short-selling deals (today's files, then two years of history a month a run): Bulk & Block Deals page, IPO report, company report"),
         Job("calendars", ("refresh-calendars",), priority=3, max_runtime_min=10, weight_mb=160, honours_pause=False, stall_min=10,
             interval_min=40, active_hours=(8, 23), windows=(W("MORNING", 4),), sla=Sla("active", 1.0), visitor_gate="env:RESULTS_NEED_VISITOR",
@@ -588,27 +579,27 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             interval_min=qe, interval_idle_min=15, interval_market=True, visitor_gate="visitor_or_alerts", owns=("quotes",),
             # 24 Dec 2026: the last run was at 14:03 and none came before 15:45, so every company page kept the 14:03 price after the close (listing writes
             # another table). One run a weekday after the session, visitors or not, is owed until it succeeds: the closing prices.
-            daily_at=(15, 47), day_rule=_session_days, catchup=False, what="live prices into stored summaries: every minute while a visitor is on the site, every 15 minutes when only member alerts need them, and once after the close"),
+            daily_at=(15, 47), day_rule=_weekdays, catchup=False, what="live prices into stored summaries: every minute while a visitor is on the site, every 15 minutes when only member alerts need them, and once after the close"),
         Job("scores-live", ("refresh-scores-live", "--max-minutes", "10"), priority=7, max_runtime_min=15, weight_mb=420, honours_pause=False, stall_min=10, probe="scores-live", min_gap_min=3,
             windows=(W("MORNING", 6),), catchup=False, owns=("score_lag",),
             what="real-time scores: the FinLit Prism rating of every company whose results were just stored, recalculated within minutes, one at a time (docs/REALTIME-SCORES.md)"),
         Job("alerts-live", ("check-alerts", "--kind", "live"), priority=5, max_runtime_min=10, weight_mb=160, honours_pause=False, stall_min=10,
             interval_min=15, interval_market=True, visitor_gate="alerts", prerequisites=("quotes",), catchup=False, what="member price alerts during market hours"),
         Job("lab-flow", ("refresh-lab-flow",), priority=6, max_runtime_min=4, weight_mb=90, honours_pause=False, stall_min=4,
-            interval_min=3, interval_market=True, daily_at=(15, 40), day_rule=_session_days, catchup=False,
+            interval_min=3, interval_market=True, daily_at=(15, 40), day_rule=_weekdays, catchup=False,
             gate=Gate("DHAN_CLIENT_ID", "Dhan is not set up (DHAN_CLIENT_ID empty)", kind="set"),
             what="Trading Lab Order Flow: change, futures open interest and build-up, VWAP and pivot zone of every F&O stock, every 3 minutes in market hours plus the closing snapshot (docs/TRADING-LAB.md)"),
         # weight_mb 320 (was 90): the server measured a peak of about 287 MB on 11 Dec 2026 (job_runs.peak_rss_mb), plus 10% for the sampling gap
         Job("lab-rsi", ("refresh-lab-rsi", "--max-minutes", "6"), priority=6, max_runtime_min=9, weight_mb=320, peak_floor_mb=287, honours_pause=False, stall_min=9,
-            interval_min=15, interval_market=True, daily_at=(15, 45), day_rule=_session_days, catchup=False,
+            interval_min=15, interval_market=True, daily_at=(15, 45), day_rule=_weekdays, catchup=False,
             gate=Gate("DHAN_CLIENT_ID", "Dhan is not set up (DHAN_CLIENT_ID empty)", kind="set"),
             what="Trading Lab RSI heatmap: RSI(14) of every F&O stock on 5-minute, 15-minute, hourly and daily bars, every 15 minutes in market hours plus a closing pass (docs/TRADING-LAB.md)"),
         Job("lab-candles", ("refresh-lab-candles", "--max-minutes", "6"), priority=7, max_runtime_min=10, weight_mb=180, honours_pause=False, stall_min=10,
-            daily_at=(15, 55), windows=(W("AFTER_CLOSE", 3, not_before=(19, 30)),), day_rule=_session_days, catchup=True,
+            daily_at=(15, 55), windows=(W("AFTER_CLOSE", 3, not_before=(19, 30)),), day_rule=_weekdays, catchup=True,
             gate=Gate("DHAN_CLIENT_ID", "Dhan is not set up (DHAN_CLIENT_ID empty)", kind="set"),
             what="Trading Lab Time Machine: 5-minute candles of every F&O share into candles_5m (about 100 days), weekdays from 15:55 IST and again from 19:30 for shares not reached (docs/TRADING-LAB.md)"),
         Job("lab-oi-flow", ("refresh-lab-oi-flow",), priority=6, max_runtime_min=4, weight_mb=100, honours_pause=False, stall_min=4,
-            interval_min=3, interval_market=True, day_rule=_session_days, catchup=False,
+            interval_min=3, interval_market=True, day_rule=_weekdays, catchup=False,
             gate=Gate("DHAN_CLIENT_ID", "Dhan is not set up (DHAN_CLIENT_ID empty)", kind="set"),
             what="Trading Lab OI Flow: call and put open interest by strike of each index's nearest expiry, every 3 minutes in market hours (docs/TRADING-LAB.md)"),
         Job("listing", ("refresh-listing", "--force"), priority=6, max_runtime_min=15, weight_mb=150, honours_pause=False, stall_min=10,
@@ -677,7 +668,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         # the candle jobs it reads are running or due (prerequisites), and again when a newer session reaches the candle store later (probe, e.g. the next
         # morning). In the bulk lane, right after price-sections, so it never runs beside a heavier bulk job; database and Redis only, no provider calls
         Job("lab-scanner", ("refresh-lab-scanner", "--max-minutes", "12"), cls="bulk", priority=12, max_runtime_min=16, weight_mb=380, stall_min=10,
-            prerequisites=("eod-candles", "candles"), probe="lab-scanner", min_gap_min=60, day_rule=_session_days,
+            prerequisites=("eod-candles", "candles"), probe="lab-scanner", min_gap_min=60, day_rule=_weekdays,
             windows=(W("AFTER_CLOSE", 0, (19, 40)), W("MORNING", 0)), sla=Sla("session", 14), catchup=False,
             what="Trading Lab Setup scanner: the NSE stocks whose latest daily bar matches each of the 23 fixed rules, with each rule's past results on the stock (stored candles only; docs/TRADING-LAB.md)"),
         # every morning on the previous session's close (5 Dec 2026; docs/JOBS.md "The sector job"): it reads FinLit's own price store (finlit/sector_feed.py),
@@ -1447,7 +1438,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             sla=Sla("hours", 30), prerequisites=("mf",), gate=FUNDS_GATE, what="fund size, expense ratios, launch dates (AMFI)"),
         Job("industry", ("refresh-industry",), priority=25, max_runtime_min=20, weight_mb=180, group="funds", windows=(W("AFTER_CLOSE", 20, (19, 10)), W("MORNING", 14)),
             sla=Sla("hours", 30), gate=FUNDS_GATE, what="AMFI monthly category report"),
-        Job("etf", ("refresh-etf", "--resume"), priority=26, max_runtime_min=30, weight_mb=180, group="funds", day_rule=_session_days,
+        Job("etf", ("refresh-etf", "--resume"), priority=26, max_runtime_min=30, weight_mb=180, group="funds", day_rule=_weekdays,
             windows=(W("AFTER_CLOSE", 20, (21, 10)), W("NIGHT", 1.5), W("MORNING", 14)), sla=Sla("hours", 80), prerequisites=("instruments",), gate=FUNDS_GATE,
             owns=("etf_prices",), what="ETF prices and metrics, weekdays (a second pass picks up what the first could not reach)"),
         # ---------------------------------------------------------------- always-on processes kept alive by deploy/scheduler.sh (shown, not scheduled)
