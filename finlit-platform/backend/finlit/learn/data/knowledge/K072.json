@@ -1,0 +1,3501 @@
+{
+ "schema": 1,
+ "doc_id": "K072",
+ "path": "/learn/knowledge/mutual-funds/mutual-fund-portfolio-disclosure",
+ "title": "Mutual Fund Portfolio Disclosure",
+ "category": "Mutual Funds, ETFs & Fund Investing",
+ "sub": "What a fund publishes about its holdings and when, how to read a monthly statement and a factsheet line by line, and what two months side by side cannot show",
+ "as_of": "2026-12-26",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "A mutual fund publishes a dated list of everything it owns, so that investors can see where their money is. SEBI asks for the list within 10 calendar days of each month's end, and more often for debt funds.",
+   "body_html": "<p>The list is called the portfolio statement. It is a spreadsheet with one row for each holding: its name, its code, how much is held, what it was worth and its share of the fund. A shorter and friendlier paper, the factsheet, comes out each month beside it.</p><p><b>Two dates matter.</b> One is the date the list describes, printed at the top. The other is the day it is read. A monthly list can be 41 days old just before the next one falls due, by FinLit's count. Debt funds publish every fortnight, within 5 calendar days.</p><p><b>The quantity column shows buying and selling; the weight column does not.</b> Between October and November 2026 one fund held the same number of HDFC Bank shares, yet their weight rose from 7.49% to 8.59%. The price had moved.</p><p><b>The notes hold what the table leaves out.</b> Defaulted bonds, derivatives, turnover and foreign holdings are found below the grand total.</p><p><b>Two lists are two photographs.</b> They cannot show what was bought and sold in between, or why. One Indian study found signs that some lists are tidied up just before the photograph; its strict test picked out 8.95% of all the lists it looked at. A list cannot prove it for any single fund.</p><p>This page reads one monthly statement and two factsheets line by line, then gives a short routine that works on any fund. Funds are named as examples of how the papers are laid out. Nothing here is a view on any of them.</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "A portfolio statement is the complete, dated list of a scheme's holdings, and SEBI's format asks for the whole of it, however small a holding is.",
+   "body_html": "<p>A mutual fund scheme holds shares, bonds, short-term paper and cash on behalf of its unit holders. The value of that pool, less what it owes, gives the net asset value (NAV) of a unit. The NAV says what a unit is worth. It does not say what is inside. The portfolio statement does.</p><p>Three words recur in every statement. <b>Net assets</b> means the total value of the scheme after what it owes. <b>Weight</b>, printed as “% to net assets”, is the share of that total held in one security. An <b>ISIN</b> is the code that identifies one security, so that two schemes that spell a company's name differently can still be matched.</p><h3>Statement and factsheet are two papers</h3><p>The <b>portfolio statement</b> is a duty under SEBI's rules. It follows a set format, gives every holding with its quantity and value, and ends with notes. The <b>factsheet</b> is a summary for readers. In 2007 the industry body AMFI wrote that factsheets were voluntary and not mandated by the regulator. A SEBI letter of 12 April 2024, on scheme documents, then asked AMFI to include a monthly factsheet in what it clarifies to fund houses.</p><p>The factsheet adds what the statement may not show at a glance: past returns, expense ratios, the managers' names, sector charts and risk ratios. In turn it can leave out quantities: the two factsheets read for this page print weights only. Without quantities, a reader can see that a weight changed but not whether anything was bought or sold.</p><h3>How the duty grew</h3><p>Full portfolios were at first a half-yearly matter. From 14 March 2000 a fund house had to send unit holders a complete statement after each half-year, or print it as a newspaper advertisement. The advertisement stopped being enough on 30 May 2018. In March 2009 a monthly list was asked of close-ended and interval debt schemes only. A circular of 13 September 2012 extended the monthly list to all schemes from 1 October 2012. Email and AMFI's website were added in 2018, and debt schemes moved to a fortnightly list from 1 October 2020.</p><p>The 2026 Regulations, in force since 1 April 2026, no longer print a half-yearly date for the portfolio. SEBI's consultation paper had said that the half-yearly list mostly repeated the monthly and fortnightly ones. The half-yearly financial results are a separate duty and they continue.</p><p>What a scheme may own is a different question. It is settled by its category, set out on FinLit's page on <a href=\"/learn/economy/mutual-fund-categories\">mutual fund categories</a>, and by the asset table in its <a href=\"/learn/knowledge/mutual-funds/scheme-documents-sid-kim-sai\">scheme documents</a>. The portfolio statement shows what it does own inside those limits.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "A mutual fund portfolio passes through three dates before it is read: the last day of the period, the day of publication up to 10 calendar days later, and the day the reader opens it.",
+   "body_html": "<h3>From month end to the reader</h3><p>On the last day of the month the fund house values each holding and fixes the list. It then has 10 calendar days to publish a spreadsheet on its own website and on AMFI's. A debt scheme closes its list twice a month, on the 15th and on the last day, and has 5 calendar days each time.</p><p>Unit holders with a registered email address are sent the statement within the same limits. In November 2022 SEBI told AMFI that the email should carry the portfolio itself, or a link that downloads it at once, rather than a link to a website where the reader has to search. The link shows only the schemes the reader holds. Anyone who prefers paper can ask for a printed copy, which is free.</p><h3>How old the list is when it is read</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Kind of scheme</th><th>Age when due</th><th>Age just before the next is due</th></tr></thead><tbody><tr><td>Most schemes, monthly</td><td>10 days</td><td>41 days</td></tr><tr><td>Debt schemes, fortnightly</td><td>5 days</td><td>21 days</td></tr><tr><td>Equity index funds and ETFs on permitted indices, quarterly</td><td>10 days</td><td>102 days</td></tr><tr><td>Specialized Investment Funds, alternate months</td><td>10 days</td><td>72 days</td></tr></tbody></table></div><p>These ages are FinLit's calculation from the limits in the rules. They take a list as on 30 November followed by one due on 10 January, a list as on 15 December followed by one due on 5 January, a list as on 30 September followed by one due on 10 January, and a list as on 30 November followed by one due on 10 February. A fund house may publish sooner. The statements read for this page do not print the day of release, so the file alone does not show how late it was.</p><h3>The blocks of a real monthly statement</h3><p>Take the statement of Parag Parikh Flexi Cap Fund as on 30 November 2026, one of the statements that the fund house offers as a spreadsheet. Its columns are the name, the ISIN, the industry or rating, the quantity, the value in lakh of rupees, the weight, and a yield for debt paper. Its rows fall into blocks.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Block</th><th>What the November statement shows</th><th>How to read it</th></tr></thead><tbody><tr><td>Indian shares held outright</td><td>77.84%; HDFC Bank first at 8.59%, 15,87,29,224 shares</td><td>Listed from the largest weight down</td></tr><tr><td>Arbitrage</td><td>1.24%, against futures of -1.24%</td><td>Shares paired with an opposite futures position</td></tr><tr><td>REITs</td><td>5.44% in three trusts</td><td>Real estate investment trusts, a block of their own</td></tr><tr><td>Foreign shares</td><td>9.43% in four companies</td><td>Alphabet 3.19%, Netflix 3.01%, Amazon 2.06%, Microsoft 1.17%</td></tr><tr><td>Certificates of deposit, commercial paper, treasury bills</td><td>1.62%, 0.95% and 0.41%; each paper with its due date, rating and yield</td><td>A NABARD certificate due on 19 January 2027, rated A1+, yields 7.82%</td></tr><tr><td>Mutual fund units</td><td>0.36%</td><td>Units of another scheme, here the same house's liquid fund</td></tr><tr><td>TREPS</td><td>2.88%</td><td>Overnight lending against government securities</td></tr><tr><td>Net receivables or payables</td><td>-0.17%</td><td>A minus sign: more is owed than is due to come in</td></tr><tr><td>Grand total</td><td>₹1,61,56,208.59 lakh</td><td>The base of every weight above it</td></tr></tbody></table></div><p>The blocks add up to 100.00%: 77.84 + 1.24 + 5.44 + 9.43 + 1.62 + 0.95 + 0.41 + 0.36 + 2.88 - 0.17. The futures stand outside this sum.</p><h3>What stands below the grand total</h3><p>Derivatives have a table of their own, after the total. Here the fund held 35,01,000 Reliance Industries shares worth ₹48,432.83 lakh in the arbitrage block. In the futures table it was short of the same number, at ₹-48,775.93 lakh. Read alone, the first line looks like a holding in Reliance. Read together, the two lines offset each other. The same applies to the other shares in the arbitrage block.</p><p>Numbered notes come next. In this statement they give, among others, defaulted securities (NIL), illiquid shares (Nil), the NAV at the start and end of the month, total derivative exposure, foreign holdings and turnover. A reader who stops at the grand total misses all of them.</p><h3>A routine for reading any statement</h3><ul><li><b>Date and scheme.</b> Read the date on top and count how old it is.</li><li><b>Blocks before names.</b> Note the weight of each block: shares, foreign shares, debt, cash. Check that they add up to 100% with the net receivables line.</li><li><b>The first ten rows.</b> Add their weights, then look for the same names lower down, in arbitrage or in deposits.</li><li><b>Below the total.</b> Read derivatives beside the shares they offset.</li><li><b>Marks and notes.</b> Find the key to the symbols, then the notes on default, illiquid shares and turnover.</li><li><b>Last month's file.</b> Match rows by ISIN and compare quantities first, weights second.</li></ul>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "Fund disclosures differ in how often they come and what they leave out: a full list is monthly for most schemes, fortnightly for debt schemes and quarterly for some index funds.",
+   "body_html": "<h3>Which scheme publishes when</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Scheme</th><th>Full portfolio</th><th>Limit</th></tr></thead><tbody><tr><td>Equity, hybrid and other schemes in general, open or closed-end</td><td>Monthly</td><td>10 calendar days</td></tr><tr><td>Debt schemes, overnight and closed-end ones included</td><td>Fortnightly, with the yield of each instrument</td><td>5 calendar days</td></tr><tr><td>Equity index funds and ETFs on permitted indices</td><td>Quarterly</td><td>10 calendar days</td></tr><tr><td>Debt and hybrid passive schemes on permitted indices</td><td>Monthly</td><td>10 calendar days</td></tr><tr><td>Specialized Investment Funds</td><td>As on the end of May, July, September, November, January and March</td><td>10 calendar days</td></tr></tbody></table></div><p>The lighter dates for passive schemes come from a framework that SEBI made for fund houses with simple index products. Yet the dates apply to every scheme on a permitted index, <b>whichever fund house runs it</b>. A large house that is not registered under the framework may use them too. Gold and silver ETFs and overseas funds follow the older practice, as a SEBI reply in its collected letters says.</p><p>An equity or debt index fund still gives a monthly glimpse: its exposure to the top 7 stocks or issuers, the top 7 groups and the top 4 sectors. An equity ETF also shows an indicative NAV on the exchange during trading hours, with a delay of 15 seconds at most. <a href=\"/learn/knowledge/mutual-funds/index-funds\">The index fund page</a> explains how closely such a fund follows its index.</p><p>A Specialized Investment Fund is a separate product with its own rules. Its debt strategies follow the alternate-month dates as well, so a reader used to fortnightly debt lists will find far fewer.</p><h3>Disclosures that sit beside the portfolio</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Disclosure</th><th>What it adds</th><th>How often</th></tr></thead><tbody><tr><td>Debt trades</td><td>Each trade in debt and money market paper</td><td>Daily, 15 calendar days late</td></tr><tr><td>Average assets</td><td>Split by category, city group, investor, distributor type and State</td><td>Monthly, within 7 working days</td></tr><tr><td>Votes</td><td>How the fund voted in the companies it owns, with reasons</td><td>Quarterly, within 10 working days</td></tr><tr><td>Overlap</td><td>How far schemes of one kind hold the same securities</td><td>Monthly</td></tr><tr><td>Stress test</td><td>Days to sell part of a small cap or mid cap portfolio</td><td>Monthly</td></tr><tr><td>Half-yearly results</td><td>Unaudited accounts of the scheme</td><td>Within one month of 31 March and 30 September</td></tr><tr><td>Annual report</td><td>The scheme's accounts for the year, or a short form</td><td>Within four months of the year end</td></tr></tbody></table></div><p>The debt trades page answers a question the portfolio cannot: at what price paper changed hands on a given day. No matching list exists for shares. The rule names debt and money market securities only, so for equity a reader has the month-end quantities and nothing in between.</p><p>Debt schemes, other than overnight funds, also run stress tests at least once a month. Those are done inside the fund house and weak spots go to the trustees. A reader does not find them beside the published results of small cap and mid cap funds.</p><h3>Marks and symbols</h3><p>SEBI's format asks for a mark, such as an asterisk, against debt that is below investment grade or in default. It asks for a double asterisk against thinly traded, non-traded and illiquid securities. Beyond that, each house has its own key. In the Parag Parikh statement a hash (#) means that a security was traded and a dollar sign ($) means a weight under 0.01%. In a DSP debt statement two asterisks mean non-traded. In its credit risk fund, 19 of the 20 bonds listed on 30 November 2026 carry them. The key at the foot of the file is therefore read before the symbols.</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "Most figures in a statement rest on one division: a holding's value over net assets, so ₹13,87,769.61 lakh of HDFC Bank in a fund of ₹1,61,56,208.59 lakh is 8.59%.",
+   "body_html": "<h3>Weight, and value per share</h3><p>Weight = quantity × price ÷ net assets.</p><p>Three things can move a weight: the number of shares, the price, and the size of the whole fund. A statement in lakh is turned into crore by dividing by 100, which gives ₹1,61,562.09 crore of net assets here. The factsheet prints the same figure.</p><p>Value per share = market value ÷ quantity.</p><p>The statement does not print the price it used, but this division recovers it. For HDFC Bank it gives ₹874.30 at the end of November and ₹692.80 a month earlier. All the results in this section are FinLit's calculations from the figures in the files.</p><h3>Splitting a change into trading and price</h3><p>Change from trading = change in quantity × latest value per share. The rest of the change in value comes from price.</p><p>Coal India shows both at work. The fund held 18,66,24,374 shares in October and 20,54,35,435 in November, an addition of 1,88,11,061 shares, or 10.1%. At ₹390.95 a share, that is ₹73,541.84 lakh. The holding's value rose by ₹77,181.02 lakh in all, so ₹3,639.18 lakh came from price. The trading part equals 0.46% of net assets, the figure the factsheet prints for Coal India in its list of additions.</p><p>One caution: a bonus issue or a stock split changes the number of shares without a purchase. The page on <a href=\"/learn/knowledge/ipo-and-capital-raising/bonus-issues-and-stock-splits\">bonus issues and stock splits</a> explains how. A jump in quantity with a matching fall in value per share points to one of these.</p><h3>An equity factsheet, figure by figure</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Figure in the November 2026 factsheet</th><th>What it says</th></tr></thead><tbody><tr><td>Base expense ratio: regular 1.04%, direct 0.52%</td><td>The yearly charge for running each plan, before the items charged on top</td></tr><tr><td>Exit load: 2.00% up to 365 days, 1.00% up to 730 days</td><td>The charge for leaving early; 10% of the units are free of it</td></tr><tr><td>Turnover: 42.38% with arbitrage, 19.94% without</td><td>How much of the portfolio was replaced in a year</td></tr><tr><td>Beta 0.61, standard deviation 10.74%</td><td>How far the NAV has moved with the index, and how widely it has varied</td></tr><tr><td>Sharpe ratio 0.64, information ratio 0.01</td><td>Past return set against risk taken, and against the benchmark</td></tr><tr><td>Large cap 69.86%, mid cap 8.07%, small cap 5.35%</td><td>Size of the companies, Indian part only</td></tr></tbody></table></div><p>Pages of their own explain the <a href=\"/learn/knowledge/mutual-funds/nav-aum-and-expense-ratio\">expense ratio</a>, <a href=\"/learn/knowledge/mutual-funds/exit-load-redemption-and-settlement\">exit load</a>, <a href=\"/learn/knowledge/mutual-funds/portfolio-turnover-and-concentration\">turnover and concentration</a>, <a href=\"/learn/knowledge/mutual-funds/alpha-beta-and-r-squared\">beta</a>, <a href=\"/learn/knowledge/mutual-funds/standard-deviation-and-maximum-drawdown\">standard deviation</a> and <a href=\"/learn/knowledge/mutual-funds/sharpe-sortino-and-information-ratios\">the ratios of return to risk</a>. What matters here is that these figures look back, while the holdings beside them are a single day's.</p><h3>Checking the sector chart against the list</h3><p>The same factsheet's chart shows Banks at 22.39%. Adding the four banks held outright, 8.59%, 6.00%, 4.90% and 2.90%, gives 22.39%. So the chart leaves out the banks in the arbitrage block and the certificates of deposit that banks issued. Realty stands at 9.31%, which is DLF at 3.87% plus REITs at 5.44%: 9.31%.</p><p>A sum like this shows what a chart counts. It matters when two funds are compared, because another house may count differently. The nine asset classes in the factsheet add up to 100.00%: core equity 77.84%, overseas 9.43%, REITs 5.44%, TREPS with net payables 2.71%, certificates of deposit 1.62%, arbitrage 1.24%, commercial paper 0.95%, treasury bills 0.41% and mutual fund units 0.36%.</p><p>One name can also stand in several blocks. Kotak Mahindra Bank is 4.90% as a share and issuer of two certificates of deposit of 0.07% and 0.06%, 5.03% together. The ten largest Indian shares add up to 53.25% of net assets: 8.59, 6.00, 5.83, 5.40, 5.19, 4.97, 4.90, 4.36, 4.14 and 3.87.</p><h3>A debt factsheet, figure by figure</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>DSP Short Term Fund, 31 August 2026</th><th>Printed</th><th>Meaning</th></tr></thead><tbody><tr><td>Portfolio yield to maturity</td><td>7.44%; 7.45% annualised</td><td>Average yearly yield of the paper at its valuation, if held until maturity</td></tr><tr><td>Average maturity</td><td>2.93 years</td><td>Average time until the paper falls due</td></tr><tr><td>Macaulay duration</td><td>2.12 years</td><td>Average time to receive the cash flows; the scheme keeps it between 1 and 3 years</td></tr><tr><td>Modified duration</td><td>2.01 years</td><td>How far the price moves when yields change</td></tr><tr><td>Ratings</td><td>AAA 52.79%, sovereign 19.81%, A1+ 15.80%, AA+ 7.00%, AAA(SO) 4.09%</td><td>Rating agencies' grades for the paper held</td></tr><tr><td>Base expense ratio</td><td>Regular 0.80%, direct 0.30%</td><td>Taken out of the NAV; the yield above is that of the paper</td></tr></tbody></table></div><p>Two sums tie the ratings to the list. Bonds rated AAA and AA+ make 59.79%, the printed total of the bond table. Certificates of deposit and commercial paper make 15.80%, the A1+ share. The largest issuer, SIDBI, appears in two tables, 7.03% in bonds and 1.51% in certificates of deposit, 8.54% in all. With units of an alternative investment fund at 0.35% and cash at 0.16%, the rating profile comes to 100.00%.</p><h3>What duration means in rupees</h3><p>Price change ≈ modified duration × change in yield, with the opposite sign.</p><p>Assume ₹1,00,000 in the fund and a rise of 1 percentage point in yields. With a modified duration of 2.01 the value falls by about ₹2,010 at once, while the higher yield is earned from then on. This is an assumption for illustration, not a forecast.</p><p>One published method for modified duration is Macaulay duration divided by one plus the yearly yield. On the printed totals that gives 1.97, not 2.01. The factsheet does not explain the gap. A figure of this kind is best compared with the same house's figure a month earlier. The factsheet lists five interest rate swaps. A note says that the duration of floating rate paper and swaps follows the date on which their interest is reset, and asks readers to look at the maturity as well. <a href=\"/learn/knowledge/market-concepts/duration-and-convexity\">Duration and convexity</a> and <a href=\"/learn/knowledge/market-concepts/yield-to-maturity-and-yield-to-call\">yield to maturity</a> have fuller pages.</p><h3>Turnover: match the units first</h3><p>Turnover = the lower of purchases and sales over a year ÷ average assets.</p><p>The Parag Parikh statement prints 42.38 and the factsheet 42.38%. HSBC Focused Fund's annual report prints 0.41, meaning 0.41 times, or 41%. Set side by side without the units, 42.38 and 0.41 look worlds apart, yet they stand for 42.38% and 41%.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "India's monthly portfolio rule began on 1 October 2012 and now gives a fund house 10 calendar days, on its own website, on AMFI's and by email.",
+   "body_html": "<h3>The core duty</h3><p>SEBI's Master Circular of 20 March 2026 collects the present rule in paragraph 6.1. It asks for the portfolio of all schemes as on the last day of the month, with ISINs, in a spreadsheet that can be downloaded. The rule goes back to circular CIR/IMD/DF/21/2012 of 13 September 2012, which took effect on 1 October 2012. The Master Circular is a compilation; its date is not the start of the duty.</p><p>Circular 2018/92 of 5 June 2018 added AMFI's website, email and the free printed copy. It gave 30 days to comply, which ends on 5 July 2018 by FinLit's count. Circular 2020/130 of 22 July 2020 put debt schemes on a fortnightly list with yields, from 1 October 2020. An email of 30 September 2020 fixed the two fortnights: the 1st to the 15th, and the 16th to the end of the month.</p><p>A circular of 31 August 2021 added the riskometer of the scheme and of its main benchmark to the emailed statement from 1 October 2021. How those levels are worked out is on <a href=\"/learn/knowledge/mutual-funds/riskometer-and-scheme-risk-classification\">the riskometer page</a>.</p><h3>What changed on 1 April 2026</h3><p>The 1996 Regulations had a regulation for the half-yearly portfolio. It was added from 14 March 2000 with a limit of one month, and the limit was cut to ten days from 30 May 2018. The 2026 Regulations replaced it with a shorter line: a complete statement of the portfolio goes to all unit holders in the manner SEBI specifies. The manner is the monthly and fortnightly list described above. So the half-yearly date has gone from the text, and the monthly duty is unchanged.</p><p>The unaudited half-yearly results are not the same paper, and they stay. They are due within one month of 31 March and 30 September. The annual report or its short form is due within four months of the year end.</p><h3>Lighter dates for passive schemes</h3><p>SEBI's circular of 31 December 2024 set up a lighter framework for passive funds from 16 March 2025. An equity scheme on a permitted index publishes its portfolio each quarter, within 10 calendar days. A debt or hybrid one does so each month, and is outside the fortnightly rule. Neither publishes half-yearly results. The circular says that this holds irrespective of whether the fund house is registered under the framework. FinLit did not check which schemes sit on a permitted index.</p><h3>The format and its notes</h3><p>The format for the statement, numbered 4C in the Master Circular, asks for every holding in descending order of weight within its block. The turnover note, the industry names and the average maturity date from a circular of 19 September 2002, at first for the half-yearly list.</p><p>The default note has had its present form since 24 September 2019. If a bond is still unpaid after its maturity date, the statement gives its ISIN, its name, the value still counted in the NAV and the total due. The note stays until the value counted in the NAV has been received or three years have passed since maturity, whichever is later.</p><p>Bad debt can also be split off into a segregated portfolio. A circular of 28 December 2018 asks for it to be shown in the monthly portfolio and the annual report. How units are treated then is on <a href=\"/learn/knowledge/mutual-funds/exit-load-redemption-and-settlement\">the page on exits</a>.</p><h3>Around the portfolio: trades, votes, overlap and stress tests</h3><p>Debt trades are published 15 days late since 1 October 2020, in place of 30. Votes have been published each quarter since 1 April 2014; from the financial year 2010-11 they had been shown on the website and in the annual report. Voting itself became compulsory in two steps: on listed matters from 1 April 2021 and on the remaining resolutions from 1 April 2022. The monthly overlap table came with the category circular of 26 February 2026, which gave existing schemes until 26 August 2026 to comply.</p><p>Stress test results of small cap and mid cap funds began with a SEBI email to AMFI of 27 February 2024. A regulation for the schemes that SEBI names followed from 1 April 2025.</p><h3>Rules for the factsheet</h3><p>The factsheet's content rests mainly on AMFI's guidelines. Those of 25 October 2007 set common headings and one way of working out ratios. Those of 30 July 2020 ask members to show Macaulay duration, modified duration, average maturity and yield separately from 1 August 2020; the 2007 list already had modified duration and average maturity for debt funds. These are best practices of the industry body, not SEBI rules. SEBI's letter of 12 April 2024, on scheme documents, names a monthly factsheet but not its contents. FinLit did not open the two AMFI circulars that came between them, of 2015 and 2018.</p><h3>What the rules say about window dressing</h3><p>The code for fund managers in the 2026 Regulations bars any act or practice that results in “artificial window dressing of the NAV”. The bar began on 29 October 2020, in the 1996 Regulations, and was carried over. The words speak of the NAV. They do not mention the dates on which portfolios are published. The section on risks sets out what one Indian study found.</p><h3>What is still to come</h3><p>No change to the timing or format of India's portfolio disclosure was found in the SEBI listings that FinLit read on 26 December 2026. Those pages reach back to 27 October 2026 for circulars and 11 August 2026 for consultation papers, so earlier months of the year were not covered in full. The changes in the table below are American. They matter here only for comparison.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "For most mutual funds, India shows investors more month-end portfolios than the United States does: US funds file every month, but only one month in three is made public, within 60 days of the end of the fiscal quarter.",
+   "body_html": "<h3>United States: what applies today</h3><p>Most US funds, money market funds aside, file their monthly holdings on Form N-PORT, all three months of a fiscal quarter within 60 days of its end. Only the third month is then made public. The US regulator has noted that a position started just after a quarter end may stay unseen for up to about 5 months.</p><p>Some US funds show more. An ETF that relies on the regulator's main ETF rule puts its full holdings on its website each business day before the market opens. US money market funds post theirs monthly, by the fifth business day of the next month.</p><h3>United States: adopted, but not in force</h3><p>In 2024 the regulator adopted amendments to make every month public, 60 days after the month end, with filing within 30 days. In April 2025 it put them off, to 17 November 2027 for fund groups of $1 billion or more and to 18 May 2028 for smaller ones. They do not apply today.</p><h3>United States: proposed</h3><p>On 23 February 2026 the regulator proposed a different path: filing within 45 days of the month end, and one month in three made public, as now. This is a proposal, and no final rule was found on 26 December 2026. Its reasons name two risks of frequent disclosure. Others may copy a strategy without paying for the research, or trade ahead of a fund that is still buying or selling.</p><h3>Europe and the United Kingdom</h3><p>The European directive for retail funds asks for an annual report within four months and a half-yearly report within two. Money market funds there tell investors, at least weekly, their 10 largest holdings among other details. FinLit read both texts as kept in UK law, which stops at 31 December 2020. EU changes after that date were not read.</p><p>In the UK the fund manager publishes the annual long report within four months and the half-yearly one within two. The report includes a portfolio statement.</p><h3>How India compares</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Place</th><th>Full list made public</th><th>How late</th></tr></thead><tbody><tr><td>India, most schemes</td><td>Monthly</td><td>10 calendar days</td></tr><tr><td>India, debt schemes</td><td>Fortnightly</td><td>5 calendar days</td></tr><tr><td>United States, most funds</td><td>One month in three</td><td>Within 60 days of the end of the fiscal quarter</td></tr><tr><td>United States, ETFs under the main ETF rule</td><td>Each business day</td><td>Before the market opens</td></tr><tr><td>United Kingdom</td><td>Half-yearly and yearly reports</td><td>Two and four months</td></tr></tbody></table></div><p>Faster is not better in every way. A short delay helps the reader. It also helps anyone who wants to trade against the fund. How long to wait is a balance between the two.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Mutual fund portfolio files reveal some things and hide others, as four dated cases show, from two month-ends of one fund in 2026 to an interest rate printed wrongly for five months in 2019 and 2020.",
+   "body_html": "<h3>1. Parag Parikh Flexi Cap Fund: one fund on two dates</h3><p><b>What happened.</b> The statements as on 31 October and 30 November 2026 can be matched row by row. Net assets rose from ₹1,46,784.53 crore to ₹1,61,562.09 crore, or 10.1%. The direct plan's NAV rose 9.6% from 30 October, the date of the opening NAV in the November statement, to 30 November.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Share</th><th>Quantity, October to November</th><th>Weight, October to November</th><th>What the rows show</th></tr></thead><tbody><tr><td>HDFC Bank</td><td>15,87,29,224, unchanged</td><td>7.49% to 8.59%</td><td>Value rose 26.2%, faster than the fund</td></tr><tr><td>HCL Technologies</td><td>4,66,63,705, unchanged</td><td>4.54% to 4.14%</td><td>Value rose 0.5%, slower than the fund</td></tr><tr><td>Mahindra &amp; Mahindra</td><td>2,04,10,025 to 2,01,10,025</td><td>3.95% to 4.36%</td><td>Fewer shares, higher weight</td></tr><tr><td>Coal India</td><td>18,66,24,374 to 20,54,35,435</td><td>4.95% to 4.97%</td><td>More shares, almost the same weight</td></tr><tr><td>AIA Engineering</td><td>None to 8,02,680</td><td>New, 0.17%</td><td>A new row</td></tr></tbody></table></div><p><b>Why the weights moved.</b> The fund held 3,00,000 fewer Mahindra &amp; Mahindra shares, yet the weight rose. The value per share had gone from ₹2,840.30 to ₹3,500.00, up 23.2%, while the whole fund grew 10.1%. HCL Technologies is the mirror image. Its value rose 0.5% and the number of shares did not change, but the fund as a whole grew faster, so its weight fell. In Coal India the number of shares grew 10.1%, about as fast as the fund, and the weight hardly moved.</p><p><b>What the comparison adds.</b> Of the 34 Indian shares held outright in November, 21 had the same quantity as in October, 10 had more, 2 had fewer and 1 was new. The factsheet lists the same changes as a share of assets: Coal India 0.46% and AIA Engineering 0.17% among the additions, and Mahindra &amp; Mahindra 0.07% among the reductions. FinLit's own sum for the last is ₹10,500 lakh, or 0.065%.</p><p>Infosys left the first ten without a share being sold. It went from 3.45% to 3.13% with 4,27,39,573 shares on both dates, and DLF took tenth place at 3.87%. Neither file gives a reason for any trade, and this page offers none.</p><h3>2. DSP Credit Risk Fund: a default that lives in the notes</h3><p><b>What happened.</b> The statement as on 30 November 2026 lists its bonds with ratings and yields and ends at net assets of ₹34,819.64 lakh. Note 4 then names three bonds of the IL&amp;FS group. Each is counted at zero in the NAV. The amounts due are ₹23,396.18 lakh, ₹13,861.96 lakh and ₹10,645.02 lakh, ₹47,903.16 lakh together.</p><p><b>Why it is there.</b> SEBI's format asks for this note when a security is in default beyond its maturity date. Two of the three bonds matured in June 2019. The holding no longer adds to the NAV, so it has no weight in the main table.</p><p><b>What it shows.</b> The sum due is larger than the whole fund's net assets. It is a claim, not a value, and the zero says what the fund counts on today. For the largest of the three the note records interim payments of ₹1,459.66 lakh, ₹738.78 lakh and ₹1,345.52 lakh, ₹3,543.96 lakh in all, and units with a face value of ₹2,588.67 lakh. The other two brought in ₹12.03 lakh and ₹5.01 lakh, ₹17.04 lakh together, and ₹9.19 lakh and ₹3.82 lakh, ₹13.01 lakh together. Another line of the same statement, for provisions on defaulted paper, shows only a dash. The main table and that line together give no hint of the three bonds. <a href=\"/learn/knowledge/mutual-funds/credit-risk-funds\">The credit risk fund page</a> covers this category.</p><h3>3. Small cap and mid cap funds: days to sell</h3><p><b>What happened.</b> AMFI's page gives stress test results for each month from February 2024. The figure is the number of days needed to sell a half or a quarter of the portfolio, in proportion across what remains after the least liquid 20% is set aside.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fund, November 2026</th><th>Half</th><th>A quarter</th><th>Assets</th></tr></thead><tbody><tr><td>SBI Small Cap</td><td>59 days</td><td>30 days</td><td>₹42,243.04 crore</td></tr><tr><td>HDFC Small Cap</td><td>54 days</td><td>27 days</td><td>₹40,813.62 crore</td></tr><tr><td>DSP Small Cap</td><td>33 days</td><td>17 days</td><td>₹21,283.17 crore</td></tr><tr><td>Nippon India Small Cap</td><td>29 days</td><td>15 days</td><td>₹82,509.02 crore</td></tr><tr><td>HDFC Mid Cap</td><td>41 days</td><td>20 days</td><td>₹1,09,851.42 crore</td></tr><tr><td>Nippon India Growth Mid Cap</td><td>13 days</td><td>7 days</td><td>₹53,842.01 crore</td></tr></tbody></table></div><p><b>Why it began.</b> SEBI wrote to AMFI on 27 February 2024 of concern over froth building up in small and mid cap shares. It said fund houses would publish the results monthly, and asked trustees for a policy that could include slowing new money.</p><p><b>What it shows.</b> Size alone does not set the days. The Nippon India small cap fund had 1.95 times the assets of the SBI one and needed about half the days. The results rest on assumptions: beside leaving out the least liquid 20%, AMFI's heading reads “considering 10% PV with 3x volumes”. The page does not explain the shorthand; it appears to mean that the fund's sales are 10% of trading, with volumes at three times a usual level. They are not a promise of how fast money would be paid. AMFI's rows are filled in by the fund houses, and some columns do not use one unit, so only days and assets are used here.</p><h3>4. Franklin Templeton: a wrong line in a monthly list</h3><p><b>What happened.</b> SEBI's order of 7 June 2021 on Franklin Templeton's asset management company looked at six debt schemes. One finding concerned the monthly portfolio on the website. For October 2019 to February 2020 it showed 14% interest on one security, though the rate had been revised to 16%. The new rate appeared in the March 2020 portfolio. The order called the disclosure for those five months incorrect.</p><p><b>Why.</b> The order records that the change in terms had not been passed to the back office or to the agencies that value and rate the paper. This was one part of one finding among many in the order.</p><p><b>What followed.</b> The fund house's own document of 30 November 2026 says that the Securities Appellate Tribunal granted a stay on conditions and that the appeals are pending. The outcome of any appeal could not be confirmed from an official copy on 26 December 2026.</p><p><b>What it shows.</b> A published list is prepared by the fund house. A figure can be wrong for months, and the file gives a reader no sign of it.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "Regular portfolio lists let an investor check a fund against its own promises, but they do not add up to a market-wide ranking: AMFI gives one net figure, such as net sales of ₹25,888 crore in November 2026.",
+   "body_html": "<h3>What an investor can check</h3><p>The list turns a label into something that can be tested. A fund described as large cap can be checked for its large companies. A short-term debt fund can be checked for its duration and ratings. A fund that says it holds foreign shares can be checked for how much. If a scheme is still outside its asset limits after the extra time allowed to rebalance, it has to say so with its portfolio.</p><p>The list also shows what two funds have in common. SEBI's method takes each security that both hold, keeps the smaller of the two weights and adds them up. In its worked table the smaller weights are 10%, 15%, 10% and 10%, an overlap of 45%. <a href=\"/learn/knowledge/mutual-funds/mutual-fund-portfolio-overlap\">The overlap page</a> explains what such a figure can and cannot say, and FinLit's <a href=\"/learn/tools/mf-portfolio\">mutual fund portfolio tool</a> works it out across several funds.</p><h3>What all funds together bought and sold</h3><p>No official ranked list of the shares that mutual funds bought or sold most in a month was found. AMFI's note for November 2026 gives one total: funds were net sellers of ₹25,888 crore of shares, after net purchases of ₹39,251 crore in October. That is a sum over all shares and says nothing about any one of them.</p><p>A ranking can be built, with some work, from the monthly statements:</p><ul><li>Collect the statement of every scheme for two month-ends, from each fund house or from AMFI.</li><li>Match the rows by ISIN and add up the quantity of each share across schemes.</li><li>Subtract the earlier total from the later one. Adjust for bonus issues and splits.</li><li>Multiply by the latest value per share, then sort.</li></ul><p>Three things spoil the result if they are missed. Arbitrage shares are offset by futures. Index schemes that publish quarterly leave holes. And the answer is a net change between two dates, not the month's trading. FinLit's page on <a href=\"/learn/economy/mutual-fund-and-sip-flows\">mutual fund and SIP flows</a> follows the money that investors put in, which is a different figure.</p><h3>Which funds own a given company</h3><p>The same files answer this question by a shorter road. The company's ISIN is searched in every scheme's statement for one date, and the rows are sorted by quantity or by value. Sorted by weight, the order changes: a small fund with a high weight may own far fewer shares than a large fund with a low one. No official list of this kind was found either. The answer is as old as the statements it is built from.</p><h3>What it means for a holder of several funds</h3><p>Several funds may own the same few companies. Seeing them in one place shows what a household really owns. FinLit's <a href=\"/learn/tools/all-my-investments\">guide to seeing all investments together</a> deals with holdings of different kinds, and the <a href=\"/learn/tools/etf-portfolio\">ETF portfolio tool</a> does the same for ETFs, with their cost and how they move together. What a fund's holdings say about its quality is a longer subject, on <a href=\"/learn/knowledge/mutual-funds/how-to-analyse-a-mutual-fund\">how to analyse a mutual fund</a>. Reading a portfolio has no tax effect; <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">the tax page</a> covers what happens when units are sold.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "A portfolio list has blind spots: it is up to 41 days old, it shows two dates and not the days between, and it can contain mistakes.",
+   "body_html": "<h3>What two lists cannot show</h3><p><b>Trades in between.</b> A share bought on the 5th and sold on the 20th leaves no trace in either month-end list. How many trades monthly lists miss is not known here.</p><p><b>The order and the price.</b> The value per share is the month-end price. What the fund paid or received is not in the list.</p><p><b>Reasons.</b> A smaller quantity may follow from money leaving the fund, from a limit, or from a changed view of the company. The files do not say which.</p><p><b>Today.</b> By the time the next list is due, any row may have changed. A reader who copies a holding from the list copies a position that the fund may have left.</p><h3>Weights mislead more easily than quantities</h3><p>A rising weight is often read as buying. The first case above shows a weight that rose while shares were sold, and one that fell with none sold. A list of the ten largest holdings has the same weakness: a name can drop out only because others rose. The quantity column answers the question that the weight column seems to answer.</p><h3>Window dressing: what the words mean</h3><p>Window dressing is tidying a portfolio just before the date on which it is shown. The US regulator has described it as buying or selling shortly before the disclosure date, so that the manager seems to have held shares that did very well. It described a second practice, portfolio pumping, as buying more of a share already held on the last day of the period, to push up its price and the fund's result.</p><p>The mechanism depends on a known date. Between two dates outside investors do not see the portfolio, so what is shown on the date need not be what was held in the weeks before.</p><h3>Window dressing: what research has found</h3><p><b>India.</b> One study found signs of the practice in some lists. It is a working paper from the Indian Institute of Management Calcutta, presented at the 2018 meeting of the European Financial Management Association (EFMA). It looked at 326 Indian equity funds and 17,704 month-end lists from June 2008 to June 2016. Closed-ended, index and hybrid funds were left out.</p><p>The paper gives two kinds of figure, and they count different things. The first is an estimate for the whole group of lists: 21.3% lowered market risk just before the date, and 7.5% swapped losers for recent winners, almost three to one. The second is a count of single lists picked out by a strict test: 1,585, or 8.95%, showed at least one form. The lists picked out were more common after weak results and, less surely, after low inflows. The authors found no effect on the money that investors put in two and three months later.</p><p>The authors add cautions. They infer the practice by setting a fund's daily returns beside those of its published list, not from its trades. They aimed for 10% false alarms and did not always get there: the rate was 13.6% for market risk and 15.3% for a measure of cheap against costly shares. For company size it was 71%, too high, they say, for any meaningful conclusion. They call the earlier evidence at best mixed. FinLit read the paper in full and did not search academic databases.</p><p><b>United States.</b> In 2024 the US regulator cited studies which suggest that its 2004 move from half-yearly to quarterly lists did not reduce the practice. One of them found that it grew worse, with higher trading costs and lower fund performance. FinLit read these studies through the regulator's own text, not in the original.</p><p><b>What a reader can take from this.</b> The findings are about groups of funds. No list can prove window dressing in a single fund, since a purchase near the month end may have any reason. This page names no fund in this context. No SEBI finding that measures the practice was seen in the regulations, circulars and letters read; SEBI's orders were not searched in full.</p><h3>Limits of the file itself</h3><ul><li><b>Errors.</b> The fourth case above shows a wrong interest rate in the published list for five months.</li><li><b>Valuation.</b> Many bonds do not trade daily. Their value rests on prices from valuation agencies, not on a sale.</li><li><b>Different layouts.</b> Marks, sector counts and units of turnover differ between houses, so a figure is compared only after its label.</li><li><b>Offsets.</b> A share in the arbitrage block looks like a holding until the futures table is read.</li></ul>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "Mutual fund portfolios as on 31 December 2026 are due by 10 January 2027, and the debt lists for the same date by 5 January, by FinLit's count from the rules.",
+   "body_html": "<h3>For a fund that is owned or studied</h3><ul><li><b>Monthly statement:</b> due by the 10th. Quantities against the month before, by ISIN.</li><li><b>Fortnightly debt list:</b> due by the 5th and the 20th. On 26 December 2026 DSP's website already listed its debt portfolios as on 15 December.</li><li><b>Notes:</b> any new entry under default or illiquid shares, and any new segregated portfolio.</li><li><b>Factsheet:</b> turnover, duration, rating mix and expense ratio beside last month's. The Parag Parikh fund's turnover went from 44.15 at the end of October to 42.38 at the end of November.</li><li><b>Overlap and stress test pages:</b> monthly.</li><li><b>Votes:</b> within 10 working days of each quarter's end.</li></ul><h3>For the rules</h3><ul><li><b>SEBI's circulars and the next Master Circular,</b> for any change to paragraph 6.1 or Format 4C.</li><li><b>The list of permitted indices,</b> because it decides which passive schemes show their portfolio only once a quarter.</li><li><b>The US proposal of February 2026,</b> and the dates of 17 November 2027 and 18 May 2028 set for the 2024 changes.</li><li><b>The Franklin Templeton appeals,</b> if an official order appears.</li></ul><p>FinLit's <a href=\"/learn/tools/mutual-funds-etfs\">mutual funds and ETFs tool</a> shows each scheme's category, NAV, size and cost, which can be set beside its portfolio file.</p>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "Most questions about fund portfolios come down to when the list is published, within 10 calendar days of the month's end for most schemes, and which column is read.",
+   "body_html": "<h3>Questions</h3><details class=\"kd-dd\"><summary>How often does a fund show what it owns?</summary><div><p>Most Indian mutual fund schemes show their full portfolio every month, within 10 calendar days of the month's end. Debt schemes do so every fortnight, within 5 calendar days. Equity index funds and ETFs on indices permitted by SEBI's lighter framework do so once a quarter, and Specialized Investment Funds for every second month.</p></div></details><details class=\"kd-dd\"><summary>Where is the portfolio file found?</summary><div><p>A mutual fund's portfolio file is on the fund house's website, for example under a heading such as portfolio disclosures, and on AMFI's website. It is a spreadsheet, sometimes one file for each scheme and sometimes a bundle for all. Unit holders with a registered email address are sent it, and a printed copy is free on request.</p></div></details><details class=\"kd-dd\"><summary>What are a fund's ten largest holdings, and what does each sector weigh?</summary><div><p>A fund's ten largest holdings and its sector weights come from its monthly portfolio statement or its factsheet. The largest holdings are the first rows of each block, since rows run from the highest weight down. In Parag Parikh Flexi Cap Fund on 30 November 2026, HDFC Bank led with 8.59%, then ICICI Bank with 6.00% and ITC with 5.83%; the ten largest Indian shares made 53.25%. Its factsheet showed Banks at 22.39%, IT software at 10.12% and Realty at 9.31%. Sector weights can also be added up from the industry column. They are data for one date, not a view on the fund.</p></div></details><details class=\"kd-dd\"><summary>Can a holding's weight rise while the fund sells part of it?</summary><div><p>Yes, a holding's weight can rise while the fund sells part of it, because weight is the holding's value divided by the whole fund. If the price rises faster than the fund grows, the weight can rise even with fewer shares. In November 2026 one fund held 3,00,000 fewer Mahindra &amp; Mahindra shares than in October, and the weight still went from 3.95% to 4.36%. Only the quantity column shows net buying or selling.</p></div></details><details class=\"kd-dd\"><summary>Which shares did mutual funds as a group add or cut in a month?</summary><div><p>No official ranked list of the shares that mutual funds bought or sold in a month was found. AMFI publishes one net total for all shares: net sales of ₹25,888 crore in November 2026 after net purchases of ₹39,251 crore in October. A ranking has to be built by adding up each share's quantity across all schemes, by ISIN, for two month-ends and taking the difference, after adjusting for bonus issues and splits.</p></div></details><details class=\"kd-dd\"><summary>How can one see which funds own the most of a company?</summary><div><p>The funds that own the most of a company are found by looking up its ISIN in every scheme's portfolio statement for the same date and sorting the rows by the number of shares. No official ranked list was found. Sorting by weight gives a different order, because it shows how much the company matters to the fund and not how much of the company the fund owns.</p></div></details><details class=\"kd-dd\"><summary>How is the common part of two funds' portfolios measured?</summary><div><p>The common part of two funds' portfolios, called overlap, is the sum of the smaller weight of each security that both hold. In SEBI's worked table two schemes share four of seven securities and the result is 45%. A SEBI circular of 26 February 2026 asks fund houses to publish such figures for their own schemes each month.</p></div></details><details class=\"kd-dd\"><summary>What is the difference between a factsheet and a portfolio statement?</summary><div><p>A portfolio statement is the full list of holdings with quantities, values and notes, in a format set by SEBI. A factsheet is a shorter monthly summary with returns, costs, ratios and charts, shaped mainly by AMFI's guidelines. The factsheet is easier to read. The statement is the one that shows how many shares were held.</p></div></details><details class=\"kd-dd\"><summary>Why does an index fund show its full list less often?</summary><div><p>SEBI set lighter dates for passive schemes on permitted indices from 16 March 2025, so an equity one shows its full list once a quarter. The rule covers such schemes at any fund house. Between quarters equity and debt ones still publish their top 7 stocks or issuers, top 7 groups and top 4 sectors each month.</p></div></details><details class=\"kd-dd\"><summary>What does a zero beside a defaulted bond mean?</summary><div><p>A defaulted bond shown at zero adds nothing to the fund's NAV today. The amount due is printed beside it and is a claim, not a value. If money is received later, it adds to the fund. The note stays in the statement for at least three years after the bond's maturity date.</p></div></details><details class=\"kd-dd\"><summary>Is the list a picture of what the fund owns today?</summary><div><p>No, a fund's portfolio list shows what it held on the date printed at the top, not what it owns today. A monthly list may be up to 41 days old before the next one is due, and shares may have been bought or sold since.</p></div></details><h3>Terms</h3><ul><li><b>Portfolio statement:</b> The full list of a scheme's holdings on a date, with quantity, value and weight, in SEBI's format.</li><li><b>Factsheet:</b> A fund house's monthly summary of a scheme: returns, costs, main holdings and ratios.</li><li><b>ISIN:</b> The code that identifies one security, used to match rows between two lists.</li><li><b>Weight (% to net assets):</b> A holding's value divided by the scheme's net assets.</li><li><b>TREPS:</b> Overnight lending against government securities, where funds keep ready money.</li><li><b>Net receivables or payables:</b> Money due to the scheme less money it owes on the date of the list.</li><li><b>Arbitrage position:</b> Shares held against an equal short futures position in the same company.</li><li><b>Average maturity:</b> The average time until a debt portfolio's paper falls due, weighted by size.</li><li><b>Window dressing:</b> Changing a portfolio just before the date on which it is shown, so that it looks better.</li><li><b>Portfolio pumping:</b> Buying more of a share already held on the last day of a period, to lift its price and the fund's result.</li><li><b>Stress test (small and mid cap funds):</b> An estimate of the days needed to sell a half or a quarter of a portfolio under stated assumptions.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "This page on mutual fund portfolios rests on SEBI and AMFI texts, fund houses' own files, foreign official rules and one Indian working paper, read between 24 and 26 December 2026; every sum was computed in code.",
+   "body_html": "<h3>How the page was built</h3><p>Each duty was traced back from SEBI's present texts, the 2026 Regulations and the Master Circular of 20 March 2026, to the circular, email or letter that first imposed it. The rules table gives the day a duty began if that day is printed. If it is not, the table shows the circular's own date or a day counted by FinLit, and says so.</p><p>The example fund's two statements were downloaded as spreadsheets from the fund house and matched by ISIN. The debt example uses a factsheet of 31 August 2026, and the default example a statement of 30 November 2026. The changes in value, value per share, split between trading and price, sector sums, counts of shares and ages of the lists are FinLit's calculations from those files and rules. The duration example uses an assumed amount and an assumed change in yield.</p><p>The funds were picked because their files opened and show the points clearly. They are not a sample of the market.</p><h3>What could not be confirmed or was not read</h3><ul><li>The outcome of any appeal against SEBI's order of 7 June 2021 on Franklin Templeton.</li><li>Whether SEBI has measured how many fund houses miss the 10-day or 5-day limit.</li><li>The studies that the US regulator cites on window dressing. They are told through its text.</li><li>The circulars of 2000 that set the first portfolio format, and SEBI's circular of 5 March 2021 on votes. The start dates for votes come from the Master Circular of 27 June 2024.</li><li>EU rules after 31 December 2020.</li><li>SEBI circulars between 21 March and 26 October 2026, and orders before 30 September 2026, which the listings read did not reach.</li><li>A live statement that shows a segregated portfolio.</li></ul><h3>What is left to other pages</h3><p>Costs, exit loads, riskometers, scheme documents, risk ratios, turnover, overlap and the analysis of a fund have pages of their own and are linked where they come up. The shareholding pattern that a company itself files was not part of this work.</p>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "mc",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds as on March 20, 2026, HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026",
+   "section": "chapters 3 to 7, 10, 20 and 21; Annexure 1A; Formats 4A, 4C and 7C",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "regs26",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 2026, as amended to 10 October 2026",
+   "section": "regs 1(2), 22(9)(e), 70; Fourth Schedule, Part B",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792659909505.pdf",
+   "published": "2026-10-10",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "regs96",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 1996, consolidated to 1 November 2025 (now replaced)",
+   "section": "regs 25(31), 56, 58, 59, 59A; Fifth Schedule, Part B",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768571780322.pdf",
+   "published": "2025-11-01",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2012",
+   "publisher": "SEBI",
+   "document": "Circular CIR/IMD/DF/21/2012, Steps to re-energise Mutual Fund Industry",
+   "section": "paras H and N",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1347547815927.pdf",
+   "published": "2012-09-13",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2018",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF2/CIR/P/2018/92, Go Green Initiative in Mutual Funds",
+   "section": "paras B.2, B.3 and C",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2018/1528207366367.pdf",
+   "published": "2018-06-05",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2020",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF3/CIR/P/2020/130, transactions through RFQ platform and transparency of debt schemes",
+   "section": "paras 1.B and 2",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2020/1595419277590.pdf",
+   "published": "2020-07-22",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2020t",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF4/CIR/P/2020/163, Review of debt and money market securities transactions disclosure",
+   "section": "paras 1 to 4",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2020/1598962540197.pdf",
+   "published": "2020-09-01",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2012t",
+   "publisher": "SEBI",
+   "document": "Circular Cir/IMD/DF/6/2012",
+   "section": "para 3",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1330426357024.pdf",
+   "published": "2012-02-28",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2009",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/IMD/CIR No. 15/157701/2009, Portfolio format for debt oriented close-ended and interval schemes / plans",
+   "section": "paras 1 and 2",
+   "url": "https://www.sebi.gov.in/legal/circulars/mar-2009/circular-portfolio-format-for-debt-oriented-close-ended-and-interval-schemes-plans_14185.html",
+   "published": "2009-03-19",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "mc2011",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds, SEBI/IMD/MC No.2/836/2011",
+   "section": "paras 5.1 and 5.5",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1295932761762.pdf",
+   "published": "2011-01-07",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2002",
+   "publisher": "SEBI",
+   "document": "Circular MFD/CIR/14/18337/2002",
+   "section": "whole",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/cirmfd142002_h.html",
+   "published": "2002-09-19",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2014",
+   "publisher": "SEBI",
+   "document": "Circular CIR/IMD/DF/05/2014, Enhancing disclosures, investor education and awareness campaign",
+   "section": "parts A, B and III",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1395658919125.pdf",
+   "published": "2014-03-24",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2014b",
+   "publisher": "SEBI",
+   "document": "Circular CIR/IMD/DF/07/2014, Disclosures pertaining to Assets Under Management",
+   "section": "para I",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1396436217250.pdf",
+   "published": "2014-04-02",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2016",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF2/CIR/P/2016/42, Circular on Mutual Funds",
+   "section": "para B.4 and applicability",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1458300086490.pdf",
+   "published": "2016-03-18",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2019v",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF4/CIR/P/2019/102, Valuation of money market and debt securities",
+   "section": "paras 6.1.5 and 13.1",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2019/1569342616444.pdf",
+   "published": "2019-09-24",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2021",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/621, disclosure of risk-o-meter of scheme, benchmark and portfolio details",
+   "section": "paras 1 to 8",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2021/1630410765383.pdf",
+   "published": "2021-08-31",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2022",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DOF2/P/CIR/2022/69, Development of Passive Funds",
+   "section": "paras 2(V), 2(VII), 2(X) and 3",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2022/1653307308174.pdf",
+   "published": "2022-05-23",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2024l",
+   "publisher": "SEBI",
+   "document": "Circular on the Mutual Funds Lite framework for passively managed schemes",
+   "section": "portfolio disclosure, unaudited half-yearly financials and para 9",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2025/1735711711401.pdf",
+   "published": "2024-12-31",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2025i",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/IMD-PoD-2/P/CIR/2025/6, Disclosure of Risk adjusted Return - Information Ratio",
+   "section": "paras 5.1.1 to 5.1.4 and 6",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2025/1737111319202.pdf",
+   "published": "2025-01-17",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2025s",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2025/26, Regulatory framework for Specialized Investment Funds",
+   "section": "para 5 and Annexure A, para 13.1",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2025/1740659043547.pdf",
+   "published": "2025-02-27",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2026f",
+   "publisher": "SEBI",
+   "document": "Circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026, Categorization and rationalization of mutual fund schemes",
+   "section": "paras 2.6.7, 2.6.8 and 3",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/1772079826878.pdf",
+   "published": "2026-02-26",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "letters",
+   "publisher": "SEBI",
+   "document": "Policy related Letters and Emails issued by SEBI as on March 20, 2026",
+   "section": "items 5, 55, 98, 137, 143",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/mar-2026/Policy%20related%20Letters%20and%20Emails%20issued%20by%20SEBI%20as%20on%20March%2020%202026_p.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "cp25",
+   "publisher": "SEBI",
+   "document": "Consultation paper on a review of the SEBI (Mutual Funds) Regulations, 1996",
+   "section": "table of proposed changes, item 4, pp. 13-14",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2025/1761660314120.pdf",
+   "published": "2025-10-28",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ftord",
+   "publisher": "SEBI",
+   "document": "Order in the matter of Franklin Templeton Asset Management Company Limited",
+   "section": "p. 4, para 5.3.7 (p. 50) and para 5.3.1.3",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2021/1623071597911.pdf",
+   "published": "2021-06-07",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ftpen",
+   "publisher": "Franklin Templeton Mutual Fund",
+   "document": "Penalties and Pending Litigation section, dated November 30, 2026",
+   "section": "six schemes under winding up",
+   "url": "https://www.franklintempletonindia.com/download/en-in/odd-penalties/6e03f15a-bb96-4cfb-a3cf-ca14711b1a82/Penalties-and-Pending-Litigation-Section.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "a14",
+   "publisher": "AMFI",
+   "document": "Best Practices Guidelines Circular No. 14/2007-08, Standardization of Fact Sheets and News Letters",
+   "section": "letter and annexed recommendations",
+   "url": "https://www.amfiindia.com/Themes/Theme1/downloads/circulars/SEBI/CU27-BP%2014%20Standardization%20-Fact%20Sheets%20Dt.October%2025,%202007.pdf",
+   "published": "2007-10-25",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "a88",
+   "publisher": "AMFI",
+   "document": "Best Practices Guidelines Circular No. 88/2020-21, Additional Disclosures in Monthly Factsheet",
+   "section": "items 1 to 6",
+   "url": "https://www.amfiindia.com/Themes/Theme1/downloads/circulars/SEBI/CU115-AMFI%20BP%20Cir%20No.%2088%20dt.%2030-Jul-2020-Additional%20disclosures%20in%20monthly%20Fact%20Sheets.pdf",
+   "published": "2020-07-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "arp",
+   "publisher": "AMFI",
+   "document": "Disclosure of Stress Test & Liquidity Analysis in respect of Mid Cap & Small Cap Funds (web page)",
+   "section": "column headings and month list; November 2026 is the latest month listed; no release date printed",
+   "url": "https://www.amfiindia.com/risk-parameters",
+   "published": "2026-11",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "asm",
+   "publisher": "AMFI",
+   "document": "Stress test and liquidity analysis, small cap funds, November 2026 (data behind the page)",
+   "section": "row of each scheme; no release date printed",
+   "url": "https://www.amfiindia.com/api/risk-parameter-data-revised?strCatId=18&date=01-Nov-2026",
+   "published": "2026-11",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ami",
+   "publisher": "AMFI",
+   "document": "Stress test and liquidity analysis, mid cap funds, November 2026 (data behind the page)",
+   "section": "row of each scheme; no release date printed",
+   "url": "https://www.amfiindia.com/api/risk-parameter-data-revised?strCatId=17&date=01-Nov-2026",
+   "published": "2026-11",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "anote",
+   "publisher": "AMFI",
+   "document": "AMFI Monthly Note, November 2026",
+   "section": "p. 4 and text on markets",
+   "url": "https://www.amfiindia.com/uploads/AMFI_Monthly_Note_Nov2026_de9a67eb76.pdf",
+   "published": "2026-11",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "ppo",
+   "publisher": "PPFAS Mutual Fund",
+   "document": "Parag Parikh Flexi Cap Fund, Monthly Portfolio Statement as on October 31, 2026 (spreadsheet)",
+   "section": "scheme sheet; no release date printed",
+   "url": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFCF_PPFAS_Monthly_Portfolio_Report_October_31_2026.xlsx?09112026",
+   "published": "2026-10-31",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ppn",
+   "publisher": "PPFAS Mutual Fund",
+   "document": "Parag Parikh Flexi Cap Fund, Monthly Portfolio Statement as on November 30, 2026 (spreadsheet)",
+   "section": "scheme sheet; no release date printed",
+   "url": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFCF_PPFAS_Monthly_Portfolio_Report_November_30_2026.xlsx?09122026",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ppfs",
+   "publisher": "PPFAS Mutual Fund",
+   "document": "Factsheet for November 2026",
+   "section": "Parag Parikh Flexi Cap Fund, pp. 2 to 5; data as on November 30, 2026",
+   "url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-November-2026.pdf?09122026",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ppm",
+   "publisher": "PPFAS Mutual Fund",
+   "document": "Calculation methodology (Annexure 2) for factsheet measures",
+   "section": "items 1 to 12; no date printed; dated by the day FinLit read it",
+   "url": "https://amc.ppfas.com/downloads/calculation-methodology.pdf",
+   "published": "2026-12-26",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "dspn",
+   "publisher": "DSP Mutual Fund",
+   "document": "Month-end portfolios as on 30 November 2026 (debt and equity workbooks in one zip file)",
+   "section": "sheet CREDIT RISK; no release date printed",
+   "url": "https://www.dspim.com/media/pages/mandatory-disclosures/portfolio-disclosures/4e32342e92-1797836058/dsp-monthend-portfolio-as-on-30-november-2026.zip",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "dspf",
+   "publisher": "DSP Mutual Fund",
+   "document": "Factsheet, August 31, 2026",
+   "section": "p. 80 (DSP Short Term Fund), pp. 176-177 (How to read a factsheet)",
+   "url": "https://www.dspim.com/media/pages/downloads/33cdbbf589-1791792494/dsp-factsheet-august-2026.pdf",
+   "published": "2026-08-31",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "dsppd",
+   "publisher": "DSP Mutual Fund",
+   "document": "Portfolio Disclosures (web page)",
+   "section": "list of fortnightly and month-end files; the newest file is as on December 15, 2026; no release date printed",
+   "url": "https://www.dspim.com/mandatory-disclosures/portfolio-disclosures",
+   "published": "2026-12-15",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "hsbc",
+   "publisher": "HSBC Mutual Fund",
+   "document": "HSBC Focused Fund, Abridged Annual Report 2025-2026",
+   "section": "key statistics; year ended 31 March 2026; no release date printed",
+   "url": "https://www.assetmanagement.hsbc.co.in/assets/documents/mutual-funds/en/39343be2-7eea-4760-aebf-d1ed9d2d6c99/hsbc-focused-fund-arb-25-26.pdf",
+   "published": "2026",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "ecfr",
+   "publisher": "US Government (eCFR), rules of the US Securities and Exchange Commission",
+   "document": "17 CFR 270.30b1-9, Monthly report",
+   "section": "text as in force on 2026-12-22",
+   "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-22/title-17.xml?chapter=II&part=270&section=270.30b1-9",
+   "published": "2026-12-22",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ecfr6",
+   "publisher": "US Government (eCFR), rules of the US Securities and Exchange Commission",
+   "document": "17 CFR 270.6c-11, Exchange-traded funds",
+   "section": "para (c)(1)(i), text as in force on 2026-12-22",
+   "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-22/title-17.xml?chapter=II&part=270&section=270.6c-11",
+   "published": "2026-12-22",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ecfr2",
+   "publisher": "US Government (eCFR), rules of the US Securities and Exchange Commission",
+   "document": "17 CFR 270.2a-7, Money market funds",
+   "section": "para (h)(10)(i), text as in force on 2026-12-01",
+   "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-17.xml?part=270&section=270.2a-7",
+   "published": "2026-12-01",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "fr26",
+   "publisher": "US SEC, in the Federal Register",
+   "document": "Form N-PORT Reporting, proposed rule, Release IC-35962, 91 FR 8582",
+   "section": "pp. 8582-8584, Table 1 and economic analysis",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-02-23/pdf/2026-03460.pdf",
+   "published": "2026-02-23",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "fr25",
+   "publisher": "US SEC, in the Federal Register",
+   "document": "Form N-PORT and Form N-CEN Reporting, delay of effective and compliance dates, Release IC-35538, 90 FR 16812",
+   "section": "Dates",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2025-04-22/pdf/2025-06861.pdf",
+   "published": "2025-04-22",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "fr24",
+   "publisher": "US SEC, in the Federal Register",
+   "document": "Form N-PORT and Form N-CEN Reporting, final rule, Release IC-35308, 89 FR 73764",
+   "section": "p. 73787, notes 234 to 236",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2024-09-11/pdf/2024-19819.pdf",
+   "published": "2024-09-11",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "fr03",
+   "publisher": "US SEC, in the Federal Register",
+   "document": "Shareholder Reports and Quarterly Portfolio Disclosure of Registered Management Investment Companies, proposed rule",
+   "section": "benefits of quarterly disclosure",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2003-01-02/pdf/02-32470.pdf",
+   "published": "2003-01-02",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "eu68",
+   "publisher": "UK Government (legislation.gov.uk copy of EU law)",
+   "document": "Directive 2009/65/EC (UCITS), Article 68",
+   "section": "text as at 31 December 2020, the last this copy carries",
+   "url": "https://www.legislation.gov.uk/eudr/2009/65/article/68",
+   "published": "2009-07-13",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "mmf",
+   "publisher": "UK Government (legislation.gov.uk)",
+   "document": "Regulation (EU) 2017/1131 on money market funds, as kept in UK law, Article 36",
+   "section": "Article 36(2)",
+   "url": "https://www.legislation.gov.uk/eur/2017/1131/article/36",
+   "published": "2017-06-14",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "coll",
+   "publisher": "Financial Conduct Authority, UK",
+   "document": "Collective Investment Schemes sourcebook (COLL)",
+   "section": "COLL 4.5.8R, 4.5.9R(7A), 4.5.14R; last updated in November 2026",
+   "url": "https://api-handbook.fca.org.uk/files/sourcebook/COLL.pdf",
+   "published": "2026-11",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2018s",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF2/CIR/P/2018/160, Creation of segregated portfolio in mutual fund schemes",
+   "section": "para C.7(b) and (c)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2018/1545995832816.pdf",
+   "published": "2018-12-28",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2008",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/IMD/CIR No.8/132968/2008, Abridged scheme-wise annual report format and periodic disclosures to the unit holders",
+   "section": "part C",
+   "url": "https://www.sebi.gov.in/circulars/2008/imdcir0808.html",
+   "published": "2008-07-24",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "mc24",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds, June 27, 2024 (replaced in 2026)",
+   "section": "paras 6.16.10 to 6.16.12",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2024/1719488538007.pdf",
+   "published": "2024-06-27",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "iim",
+   "publisher": "Indian Institute of Management Calcutta, authors' working paper (hosted by the European Financial Management Association)",
+   "document": "Bobbur Abhilash Chowdary and Ashok Banerjee, Window Dressing in Mutual Funds: New Evidence, version of December 2017; working paper presented at the association's 2018 annual meeting, Milan",
+   "section": "sections II, IV, V and VI; Tables 1 to 4, and the table on later flows",
+   "url": "https://efmaefm.org/0EFMAMEETINGS/EFMA%20ANNUAL%20MEETINGS/2018-Milan/papers/EFMA2018_0515_fullpaper.pdf",
+   "published": "2017-12",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "finlit",
+   "publisher": "FinLit",
+   "document": "Assumptions and method for the worked examples on this page",
+   "section": "amounts and rate changes named as assumptions beside each example",
+   "url": "https://finlitventures.com/learn/tools/mutual-funds-etfs",
+   "published": "2026-12-26",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "l24f",
+   "publisher": "SEBI",
+   "document": "Email to AMFI on small and mid cap schemes, in Policy related Letters and Emails issued by SEBI",
+   "section": "item 137; the compilation is dated 20 March 2026",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/mar-2026/Policy%20related%20Letters%20and%20Emails%20issued%20by%20SEBI%20as%20on%20March%2020%202026_p.pdf",
+   "published": "2024-02-27",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "l24a",
+   "publisher": "SEBI",
+   "document": "Letter SEBI/HO/IMD/IMD-RAC-2/P/OW/2024/14312/1 to AMFI, in Policy related Letters and Emails issued by SEBI",
+   "section": "item 143; the compilation is dated 20 March 2026",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/mar-2026/Policy%20related%20Letters%20and%20Emails%20issued%20by%20SEBI%20as%20on%20March%2020%202026_p.pdf",
+   "published": "2024-04-12",
+   "read": "2026-12-26"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "text": "A fund house publishes the portfolio of every scheme, with the ISIN of each holding, as on the last day of the month, within 10 calendar days of the close of the month.",
+   "value": 10,
+   "unit": "calendar days",
+   "source": "mc",
+   "locator": "para 6.1.1, p. 86",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f2",
+   "text": "For debt schemes the portfolio, with the yield of each instrument, is published every fortnight, within 5 calendar days of the fortnight.",
+   "value": 5,
+   "unit": "calendar days",
+   "source": "mc",
+   "locator": "para 6.1.1, p. 86",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f3",
+   "text": "The two fortnights are the 1st to the 15th, and the 16th to the last day of the month.",
+   "value": "1-15; 16-month end",
+   "unit": "days",
+   "source": "letters",
+   "locator": "item 55, para 55.1(a), email of September 30, 2020",
+   "as_of": "2020-09-30"
+  },
+  {
+   "id": "f4",
+   "text": "The portfolio goes on the fund house's own website and on AMFI's website, as a user-friendly spreadsheet that can be downloaded.",
+   "value": 2,
+   "unit": "places",
+   "source": "mc",
+   "locator": "para 6.1.1, p. 86",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f5",
+   "text": "Unit holders with a registered email address are sent the monthly or fortnightly statement within the same time limits. A link must let them see only the schemes they hold, with the riskometers of the scheme and its benchmark.",
+   "value": "same time limits",
+   "unit": "rule",
+   "source": "mc",
+   "locator": "para 6.1.2, p. 86",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f6",
+   "text": "A unit holder who asks is given a printed copy of the portfolio statement at no cost.",
+   "value": 0,
+   "unit": "rupees",
+   "source": "mc",
+   "locator": "para 6.1.4, p. 86",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f8",
+   "text": "Unaudited half-yearly financial results go on the website within one month of March 31 and September 30.",
+   "value": 1,
+   "unit": "month",
+   "source": "regs26",
+   "locator": "reg 70(2)(a), p. 59",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f9",
+   "text": "The scheme annual report, or its abridged summary, goes to all unit holders in digital form within four months of the end of the financial year.",
+   "value": 4,
+   "unit": "months",
+   "source": "regs26",
+   "locator": "reg 70(1)(a), p. 59",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f10",
+   "text": "A printed abridged summary is free on request. A printed full annual report may carry a nominal fee.",
+   "value": 0,
+   "unit": "rupees",
+   "source": "regs26",
+   "locator": "reg 70(1)(c) and (d), p. 59",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f11",
+   "text": "A dashboard on the fund house website gives, for each scheme, its assets, objective, expense ratios, portfolio details and past performance, in a form that can be compared and downloaded.",
+   "value": 5,
+   "unit": "named items",
+   "source": "mc",
+   "locator": "para 6.8.2, p. 89",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f12",
+   "text": "Monthly average assets are published within 7 working days of the month end, split by scheme category, city group, investor type, distributor type and State.",
+   "value": 7,
+   "unit": "working days",
+   "source": "mc",
+   "locator": "para 6.6.2, p. 88",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f13",
+   "text": "Votes cast are published every quarter, within 10 working days of its end, in a machine readable spreadsheet.",
+   "value": 10,
+   "unit": "working days",
+   "source": "mc",
+   "locator": "para 7.26.8, p. 154",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f14",
+   "text": "Mutual fund schemes, including index funds and ETFs, must vote on all resolutions of the companies they hold. A fund with no economic interest on the day of voting may be exempted.",
+   "value": "all resolutions",
+   "unit": "rule",
+   "source": "mc",
+   "locator": "paras 7.26.3 and 7.26.11, pp. 153-154",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f15",
+   "text": "Every debt and money market trade of a scheme is published daily by settlement date, 15 calendar days late.",
+   "value": 15,
+   "unit": "calendar days",
+   "source": "mc",
+   "locator": "para 10.15.2",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f16",
+   "text": "ETFs and index funds publish each month their exposure to the top 7 issuers or stocks, the top 7 groups and the top 4 sectors.",
+   "value": "7, 7, 4",
+   "unit": "names",
+   "source": "mc",
+   "locator": "para 4.5.6",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f18",
+   "text": "The indicative NAV of an equity ETF is shown on the exchange during trading hours with a time lag of at most 15 seconds.",
+   "value": 15,
+   "unit": "seconds",
+   "source": "c2022",
+   "locator": "para 2(VII)(A)(i)",
+   "as_of": "2022-05-23"
+  },
+  {
+   "id": "f20",
+   "text": "Fund houses publish each month how much their equity, debt and hybrid schemes overlap with other schemes of the same kind.",
+   "value": "monthly",
+   "unit": "frequency",
+   "source": "mc",
+   "locator": "para 3.8.10",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f21",
+   "text": "An equity index fund or ETF on one of the indices permitted under the lighter passive framework of SEBI publishes its portfolio once a quarter, within 10 calendar days of its close. This holds whichever fund house runs it.",
+   "value": 10,
+   "unit": "calendar days",
+   "source": "mc",
+   "locator": "para 20.5.4(b)(ii)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f22",
+   "text": "Debt and hybrid passive schemes on such indices publish monthly, within 10 calendar days, not fortnightly. Passive schemes on such indices publish no separate half-yearly results.",
+   "value": 10,
+   "unit": "calendar days",
+   "source": "mc",
+   "locator": "paras 20.5.4(b)(i) and 20.5.4(c)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f23",
+   "text": "A Specialized Investment Fund publishes its portfolio for every alternate month: May, July, September, November, January and March, within 10 calendar days.",
+   "value": 6,
+   "unit": "times a year",
+   "source": "mc",
+   "locator": "para 21.13.1, pp. 309-310",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f24",
+   "text": "A scheme that is still outside its asset allocation after the extra time to rebalance must say so along with its portfolio disclosure.",
+   "value": "with portfolio",
+   "unit": "rule",
+   "source": "mc",
+   "locator": "para 3.11.4(d)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f25",
+   "text": "The mutual fund regulations of 2026 replaced those of 1996 from April 1, 2026.",
+   "value": "2026-04-01",
+   "unit": "date",
+   "source": "regs26",
+   "locator": "reg 1(2)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f26",
+   "text": "The 2026 regulations no longer print a half-yearly date for the portfolio. They ask for a complete statement of the scheme portfolio in the manner SEBI specifies.",
+   "value": "as SEBI specifies",
+   "unit": "rule",
+   "source": "regs26",
+   "locator": "reg 70(3), p. 59",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f27",
+   "text": "SEBI's consultation paper said the half-yearly portfolio mostly repeated the monthly and fortnightly one, and that the separate duty was being dropped.",
+   "value": "duty dropped",
+   "unit": "proposal",
+   "source": "cp25",
+   "locator": "item 4, pp. 13-14",
+   "as_of": "2025-10-28"
+  },
+  {
+   "id": "f28",
+   "text": "A duty to send unit holders a full half-yearly portfolio statement entered the 1996 regulations from March 14, 2000.",
+   "value": "2000-03-14",
+   "unit": "date",
+   "source": "regs96",
+   "locator": "footnote 311, reg 59A",
+   "as_of": "2025-11-01"
+  },
+  {
+   "id": "f29",
+   "text": "The time for that half-yearly statement was cut from one month to ten days from May 30, 2018.",
+   "value": 10,
+   "unit": "days",
+   "source": "regs96",
+   "locator": "footnote 313, reg 59A",
+   "as_of": "2025-11-01"
+  },
+  {
+   "id": "f30",
+   "text": "From May 30, 2018 a newspaper advertisement could no longer stand in for sending the statement.",
+   "value": "2018-05-30",
+   "unit": "date",
+   "source": "regs96",
+   "locator": "footnote 315, reg 59A",
+   "as_of": "2025-11-01"
+  },
+  {
+   "id": "f31",
+   "text": "In March 2009 a monthly duty covered debt oriented close-ended and interval schemes only, by the 3rd working day of the next month.",
+   "value": 3,
+   "unit": "working days",
+   "source": "c2009",
+   "locator": "paras 1 and 2",
+   "as_of": "2009-03-19"
+  },
+  {
+   "id": "f32",
+   "text": "SEBI's compilation of January 2011 still asked for half-yearly portfolios within one month for schemes in general.",
+   "value": 1,
+   "unit": "month",
+   "source": "mc2011",
+   "locator": "para 5.1.1",
+   "as_of": "2011-01-07"
+  },
+  {
+   "id": "f33",
+   "text": "In 2012 SEBI asked for the portfolio of all schemes every month, by the tenth day of the next month.",
+   "value": 10,
+   "unit": "day of the month",
+   "source": "c2012",
+   "locator": "para H.1",
+   "as_of": "2012-09-13"
+  },
+  {
+   "id": "f34",
+   "text": "In 2018 AMFI's website and email to unit holders were added to the monthly portfolio duty.",
+   "value": 2018,
+   "unit": "year",
+   "source": "c2018",
+   "locator": "para B.3, 1(a) and 1(b)",
+   "as_of": "2018-06-05"
+  },
+  {
+   "id": "f35",
+   "text": "In 2020 debt schemes moved to a fortnightly portfolio within 5 days, with the yield of each instrument.",
+   "value": 5,
+   "unit": "days",
+   "source": "c2020",
+   "locator": "para 1.B",
+   "as_of": "2020-07-22"
+  },
+  {
+   "id": "f36",
+   "text": "The delay in publishing debt trades was 30 days under the 2012 circular.",
+   "value": 30,
+   "unit": "days",
+   "source": "c2012t",
+   "locator": "para 3",
+   "as_of": "2012-02-28"
+  },
+  {
+   "id": "f37",
+   "text": "The delay in publishing debt trades was cut to 15 days in 2020.",
+   "value": 15,
+   "unit": "days",
+   "source": "c2020t",
+   "locator": "para 2",
+   "as_of": "2020-09-01"
+  },
+  {
+   "id": "f38",
+   "text": "From 2002 the half-yearly portfolio of an equity scheme showed its turnover ratio, with an industry name beside each security. That of a debt scheme showed its average maturity.",
+   "value": "turnover; maturity",
+   "unit": "items",
+   "source": "c2002",
+   "locator": "whole",
+   "as_of": "2002-09-19"
+  },
+  {
+   "id": "f39",
+   "text": "In 2014 SEBI asked for a monthly break-up of assets within 7 working days, and for quarterly votes with reasons within 10 working days.",
+   "value": "7; 10",
+   "unit": "working days",
+   "source": "c2014",
+   "locator": "parts A and B",
+   "as_of": "2014-03-24"
+  },
+  {
+   "id": "f40",
+   "text": "Nine days later SEBI said the assets in that break-up must be read as the monthly average.",
+   "value": "2014-04-02",
+   "unit": "date",
+   "source": "c2014b",
+   "locator": "para I",
+   "as_of": "2014-04-02"
+  },
+  {
+   "id": "f41",
+   "text": "The dashboard on fund house websites was ordered in March 2016.",
+   "value": "2016-03-18",
+   "unit": "date",
+   "source": "c2016",
+   "locator": "para B.4",
+   "as_of": "2016-03-18"
+  },
+  {
+   "id": "f42",
+   "text": "The note on paper in default past its maturity date was given its present form in September 2019.",
+   "value": "2019-09-24",
+   "unit": "date",
+   "source": "c2019v",
+   "locator": "para 6.1.5(b)",
+   "as_of": "2019-09-24"
+  },
+  {
+   "id": "f43",
+   "text": "A 2021 circular added the riskometers of the scheme and the benchmark to portfolio disclosures.",
+   "value": 2021,
+   "unit": "year",
+   "source": "c2021",
+   "locator": "paras 3 and 6",
+   "as_of": "2021-08-31"
+  },
+  {
+   "id": "f45",
+   "text": "The monthly overlap disclosure came with the category circular of February 26, 2026.",
+   "value": "2026-02-26",
+   "unit": "date",
+   "source": "c2026f",
+   "locator": "paras 2.6.8 and 3",
+   "as_of": "2026-02-26"
+  },
+  {
+   "id": "f46",
+   "text": "A 2025 circular brought daily disclosure of the information ratio for equity oriented schemes.",
+   "value": "daily",
+   "unit": "frequency",
+   "source": "c2025i",
+   "locator": "paras 5.1.1 and 5.1.3",
+   "as_of": "2025-01-17"
+  },
+  {
+   "id": "f47",
+   "text": "The lighter dates for passive schemes took effect on March 16, 2025. They cover passive schemes on permitted indices, whether or not the fund house is registered under the lighter framework.",
+   "value": "2025-03-16",
+   "unit": "date",
+   "source": "c2024l",
+   "locator": "paras 6 and 9",
+   "as_of": "2024-12-31"
+  },
+  {
+   "id": "f48",
+   "text": "The Specialized Investment Fund circular set the alternate-month portfolio.",
+   "value": 2,
+   "unit": "months between dates",
+   "source": "c2025s",
+   "locator": "Annexure A, para 13.1",
+   "as_of": "2025-02-27"
+  },
+  {
+   "id": "f49",
+   "text": "The format asks for the whole portfolio, whatever the size of a holding, in descending order of weight within each group.",
+   "value": "whole portfolio",
+   "unit": "rule",
+   "source": "mc",
+   "locator": "Format 4C, note 1, p. 588",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f50",
+   "text": "A holding below 0.01% of net assets may carry a mark in place of 0.00.",
+   "value": 0.01,
+   "unit": "percent",
+   "source": "mc",
+   "locator": "Format 4C, note 1, p. 588",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f51",
+   "text": "A mark such as an asterisk stands against debt that is below investment grade or in default.",
+   "value": "asterisk",
+   "unit": "mark",
+   "source": "mc",
+   "locator": "Format 4C, note 2, p. 588",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f52",
+   "text": "A double asterisk stands against thinly traded, non-traded and illiquid securities.",
+   "value": "double asterisk",
+   "unit": "mark",
+   "source": "mc",
+   "locator": "Format 4C, note 3, p. 589",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f53",
+   "text": "The default note gives the ISIN, the name, the value still counted in the NAV and the total amount due. It continues until the value counted in the NAV is received or for 3 years from maturity, whichever is later.",
+   "value": 3,
+   "unit": "years",
+   "source": "mc",
+   "locator": "Format 4C, note 4(a), p. 589",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f54",
+   "text": "Footnotes also give illiquid equity shares, the NAV at the start and end of the period, dividends, total derivative exposure and total foreign securities.",
+   "value": 5,
+   "unit": "items",
+   "source": "mc",
+   "locator": "Format 4C, note 4(b) to (e), p. 589",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f56",
+   "text": "An interest rate swap is shown as two notional positions, one long and one short.",
+   "value": 2,
+   "unit": "positions",
+   "source": "mc",
+   "locator": "Format 4C, derivatives, p. 588",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f57",
+   "text": "A segregated portfolio must be shown in the monthly portfolio disclosure and in the annual report of the scheme.",
+   "value": "monthly",
+   "unit": "frequency",
+   "source": "mc",
+   "locator": "para 5.5.6",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f58",
+   "text": "Net assets of Parag Parikh Flexi Cap Fund on November 30, 2026.",
+   "value": 16156208.59,
+   "unit": "lakh rupees",
+   "source": "ppn",
+   "locator": "GRAND TOTAL row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f59",
+   "text": "Net assets of Parag Parikh Flexi Cap Fund on October 31, 2026.",
+   "value": 14678453.25,
+   "unit": "lakh rupees",
+   "source": "ppo",
+   "locator": "GRAND TOTAL row",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f60",
+   "text": "HDFC Bank, ISIN INE040A01034, industry Banks: shares held on November 30, 2026.",
+   "value": 158729224,
+   "unit": "shares",
+   "source": "ppn",
+   "locator": "equity, row 1",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f61",
+   "text": "HDFC Bank: market value on November 30, 2026.",
+   "value": 1387769.61,
+   "unit": "lakh rupees",
+   "source": "ppn",
+   "locator": "equity, row 1",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f62",
+   "text": "HDFC Bank: share of net assets on November 30, 2026.",
+   "value": 8.59,
+   "unit": "percent",
+   "source": "ppn",
+   "locator": "equity, row 1",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f63",
+   "text": "HDFC Bank: shares held on October 31, 2026, the same number as a month later.",
+   "value": 158729224,
+   "unit": "shares",
+   "source": "ppo",
+   "locator": "equity, row 1",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f64",
+   "text": "HDFC Bank: market value on October 31, 2026.",
+   "value": 1099676.06,
+   "unit": "lakh rupees",
+   "source": "ppo",
+   "locator": "equity, row 1",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f65",
+   "text": "HDFC Bank: share of net assets on October 31, 2026.",
+   "value": 7.49,
+   "unit": "percent",
+   "source": "ppo",
+   "locator": "equity, row 1",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f66",
+   "text": "HCL Technologies: 46,663,705 shares on both dates. Its share of net assets was 4.54% on October 31, 2026.",
+   "value": 4.54,
+   "unit": "percent",
+   "source": "ppo",
+   "locator": "equity, HCL Technologies row",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f67",
+   "text": "HCL Technologies: share of net assets on November 30, 2026, with the number of shares unchanged.",
+   "value": 4.14,
+   "unit": "percent",
+   "source": "ppn",
+   "locator": "equity, HCL Technologies row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f68",
+   "text": "Mahindra & Mahindra: 20,410,025 shares and 3.95% of net assets on October 31, 2026.",
+   "value": 20410025,
+   "unit": "shares",
+   "source": "ppo",
+   "locator": "equity, Mahindra & Mahindra row",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f69",
+   "text": "Mahindra & Mahindra: 20,110,025 shares and 4.36% of net assets on November 30, 2026.",
+   "value": 20110025,
+   "unit": "shares",
+   "source": "ppn",
+   "locator": "equity, Mahindra & Mahindra row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f70",
+   "text": "Coal India: shares held on October 31, 2026, at 4.95% of net assets.",
+   "value": 186624374,
+   "unit": "shares",
+   "source": "ppo",
+   "locator": "equity, Coal India row",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f71",
+   "text": "Coal India: shares held on November 30, 2026, at 4.97% of net assets, valued at ₹8,03,149.83 lakh.",
+   "value": 205435435,
+   "unit": "shares",
+   "source": "ppn",
+   "locator": "equity, Coal India row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f72",
+   "text": "AIA Engineering appears in the November statement with 802,680 shares, 0.17% of net assets. It is not in the October statement.",
+   "value": 802680,
+   "unit": "shares",
+   "source": "ppn",
+   "locator": "equity, AIA Engineering row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f73",
+   "text": "Infosys was tenth by weight in October, at 3.45%, with 42,739,573 shares.",
+   "value": 3.45,
+   "unit": "percent",
+   "source": "ppo",
+   "locator": "equity, Infosys row",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f74",
+   "text": "Infosys had the same 42,739,573 shares in November but 3.13% of net assets, outside the first ten. DLF, at 3.87%, was tenth.",
+   "value": 3.13,
+   "unit": "percent",
+   "source": "ppn",
+   "locator": "equity, Infosys and DLF rows",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f75",
+   "text": "The direct plan growth NAV of the scheme was ₹89.2332 on October 30 and ₹97.7858 on November 30, 2026.",
+   "value": "89.2332; 97.7858",
+   "unit": "rupees per unit",
+   "source": "ppn",
+   "locator": "note 3",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f76",
+   "text": "Indian shares held outright made up 77.84% of net assets on November 30, 2026.",
+   "value": 77.84,
+   "unit": "percent",
+   "source": "ppn",
+   "locator": "equity sub total",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f77",
+   "text": "Shares held for arbitrage made up 1.24% of net assets. Short stock futures of -1.24% stood against them.",
+   "value": 1.24,
+   "unit": "percent",
+   "source": "ppn",
+   "locator": "arbitrage and futures sub totals",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f78",
+   "text": "One arbitrage pair: 3,501,000 Reliance Industries shares worth ₹48,432.83 lakh, against a short future of ₹-48,775.93 lakh.",
+   "value": "48432.83; -48775.93",
+   "unit": "lakh rupees",
+   "source": "ppn",
+   "locator": "arbitrage and derivatives tables",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f79",
+   "text": "Total derivative exposure of the scheme on November 30, 2026, printed in brackets.",
+   "value": 19737138852,
+   "unit": "rupees",
+   "source": "ppn",
+   "locator": "note 6",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f80",
+   "text": "Foreign shares made up 9.43% of net assets: Alphabet 3.19%, Netflix 3.01%, Amazon 2.06% and Microsoft 1.17%.",
+   "value": 9.43,
+   "unit": "percent",
+   "source": "ppn",
+   "locator": "foreign investments",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f81",
+   "text": "A NABARD certificate of deposit due on January 19, 2027, rated ICRA A1+, is listed with a yield of 7.82%.",
+   "value": 7.82,
+   "unit": "percent",
+   "source": "ppn",
+   "locator": "certificate of deposit rows",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f83",
+   "text": "Net receivables and payables were -0.17% of net assets: more was owed than was due to come in.",
+   "value": -0.17,
+   "unit": "percent",
+   "source": "ppn",
+   "locator": "net receivables row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f84",
+   "text": "The note on securities below investment grade or in default reads NIL, and illiquid equity shares read Nil.",
+   "value": 0,
+   "unit": "securities",
+   "source": "ppn",
+   "locator": "notes 1 and 2",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f85",
+   "text": "In this statement # marks a security with trades and $ marks a holding below 0.01%. These are the marks of this fund house.",
+   "value": "#; $",
+   "unit": "marks",
+   "source": "ppn",
+   "locator": "notes and symbols",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f86",
+   "text": "Turnover ratio on November 30, 2026: 42.38 with equity arbitrage and 19.94 without it. The factsheet prints the same numbers as percentages.",
+   "value": "42.38; 19.94",
+   "unit": "percent",
+   "source": "ppn",
+   "locator": "notes 10 and 11",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f87",
+   "text": "The factsheet of the scheme prints a base expense ratio of 1.04% for the regular plan and 0.52% for the direct plan, on the last business day of November 2026.",
+   "value": "1.04; 0.52",
+   "unit": "percent",
+   "source": "ppfs",
+   "locator": "p. 2, Expense Ratio",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f88",
+   "text": "The same factsheet prints a beta of 0.61 and a standard deviation of 10.74%.",
+   "value": "0.61; 10.74",
+   "unit": "ratio; percent",
+   "source": "ppfs",
+   "locator": "p. 2, Quantitative Measures",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f89",
+   "text": "The same factsheet prints a Sharpe ratio of 0.64 and an information ratio of 0.01.",
+   "value": "0.64; 0.01",
+   "unit": "ratio",
+   "source": "ppfs",
+   "locator": "p. 2, Quantitative Measures",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f90",
+   "text": "Exit load in that factsheet: 2.00% on or before 365 days, 1.00% after 365 days but on or before 730 days, none after 730 days. 10% of the units may be redeemed free of load.",
+   "value": "2.00; 1.00",
+   "unit": "percent",
+   "source": "ppfs",
+   "locator": "p. 2, Load Structure",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f91",
+   "text": "The sector chart in that factsheet shows Banks 22.39%, IT - Software 10.12%, Realty 9.31%, Automobiles 7.11% and Diversified FMCG 5.83% of net assets.",
+   "value": 22.39,
+   "unit": "percent",
+   "source": "ppfs",
+   "locator": "p. 4, Allocation of Net Asset by Sectors",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f93",
+   "text": "The factsheet lists the month's largest additions as a share of assets: Coal India 0.46%, Netflix 0.32%, DLF 0.29%, AIA Engineering 0.17% as new.",
+   "value": 0.46,
+   "unit": "percent",
+   "source": "ppfs",
+   "locator": "p. 4, Top 10 changes in Holding",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f94",
+   "text": "It lists two reductions: Maruti Suzuki 0.07% and Mahindra & Mahindra 0.07%.",
+   "value": 0.07,
+   "unit": "percent",
+   "source": "ppfs",
+   "locator": "p. 4, Top 10 changes in Holding",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f96",
+   "text": "DSP Short Term Fund, factsheet of August 31, 2026: portfolio yield to maturity 7.44%, or 7.45% when put on an annual basis.",
+   "value": "7.44; 7.45",
+   "unit": "percent",
+   "source": "dspf",
+   "locator": "p. 80",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f97",
+   "text": "DSP Short Term Fund: average maturity of the portfolio.",
+   "value": 2.93,
+   "unit": "years",
+   "source": "dspf",
+   "locator": "p. 80",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f98",
+   "text": "DSP Short Term Fund: modified duration of the portfolio.",
+   "value": 2.01,
+   "unit": "years",
+   "source": "dspf",
+   "locator": "p. 80",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f99",
+   "text": "DSP Short Term Fund: Macaulay duration of the portfolio. The scheme keeps it between 1 and 3 years.",
+   "value": 2.12,
+   "unit": "years",
+   "source": "dspf",
+   "locator": "p. 80",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f100",
+   "text": "DSP Short Term Fund: rating profile of 52.79% AAA, 19.81% sovereign, 15.80% A1+, 7.00% AA+ and 4.09% AAA(SO).",
+   "value": "52.79; 19.81; 15.80; 7.00; 4.09",
+   "unit": "percent",
+   "source": "dspf",
+   "locator": "p. 80, Rating Profile",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f101",
+   "text": "DSP Short Term Fund: month-end base expense ratio of 0.80% for the regular plan and 0.30% for the direct plan.",
+   "value": "0.80; 0.30",
+   "unit": "percent",
+   "source": "dspf",
+   "locator": "p. 80",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f103",
+   "text": "DSP Short Term Fund lists five interest rate swaps, with notional values from ₹50 crore to ₹150 crore.",
+   "value": 5,
+   "unit": "swaps",
+   "source": "dspf",
+   "locator": "p. 80, Disclosure in Derivatives",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f105",
+   "text": "The factsheet describes yield to maturity as the rate of return expected on a bond if held until maturity, shown as a yearly rate.",
+   "value": "definition",
+   "unit": "definition",
+   "source": "dspf",
+   "locator": "p. 176",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f106",
+   "text": "One fund house's published method for beta: covariance of NAV returns and index returns, divided by the variance of index returns.",
+   "value": "formula",
+   "unit": "formula",
+   "source": "ppm",
+   "locator": "item 3",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f107",
+   "text": "Its method for modified duration: Macaulay duration divided by one plus the annualised yield.",
+   "value": "formula",
+   "unit": "formula",
+   "source": "ppm",
+   "locator": "item 5",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f108",
+   "text": "Its method for Macaulay duration: present value of each cash flow times its time period, added up, then divided by the market price of the bond.",
+   "value": "formula",
+   "unit": "formula",
+   "source": "ppm",
+   "locator": "item 6",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f109",
+   "text": "Its method for turnover: the lower of purchases or sales over the last one year, divided by average assets. TREPS, repo and deposits are left out.",
+   "value": 1,
+   "unit": "year",
+   "source": "ppm",
+   "locator": "item 7",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f110",
+   "text": "Its method for portfolio yield: the weighted average of the yields used to value the assets, shown only for debt funds.",
+   "value": "formula",
+   "unit": "formula",
+   "source": "ppm",
+   "locator": "item 9",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f112",
+   "text": "SEBI's formula for the information ratio: portfolio return less benchmark return, divided by the standard deviation of that excess return, using daily values.",
+   "value": "formula",
+   "unit": "formula",
+   "source": "c2025i",
+   "locator": "para 5.1.4",
+   "as_of": "2025-01-17"
+  },
+  {
+   "id": "f113",
+   "text": "SEBI's format for half-yearly results works out turnover as the lower of sales or purchases divided by average assets for the period.",
+   "value": "formula",
+   "unit": "formula",
+   "source": "mc",
+   "locator": "Format 4A, note 3, p. 582",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f114",
+   "text": "In 2007 AMFI wrote that factsheets were issued by fund houses voluntarily and were not mandated by the regulator.",
+   "value": "voluntary",
+   "unit": "status",
+   "source": "a14",
+   "locator": "letter, p. 1",
+   "as_of": "2007-10-25"
+  },
+  {
+   "id": "f115",
+   "text": "A SEBI letter of April 12, 2024 on scheme documents told AMFI to include, in its clarifications to fund houses, a monthly factsheet to be published by them.",
+   "value": "monthly",
+   "unit": "frequency",
+   "source": "l24a",
+   "locator": "item 143, para 143.5(b)",
+   "as_of": "2024-04-12"
+  },
+  {
+   "id": "f116",
+   "text": "AMFI asks its members to show Macaulay duration, modified duration, average maturity and yield to maturity separately in the monthly factsheet.",
+   "value": 4,
+   "unit": "measures",
+   "source": "a88",
+   "locator": "item 1",
+   "as_of": "2020-07-30"
+  },
+  {
+   "id": "f117",
+   "text": "For a floating rate bond AMFI takes the contracted maturity for average maturity, but allows duration to run only to the next reset date.",
+   "value": "two measures",
+   "unit": "rule",
+   "source": "a88",
+   "locator": "item 5",
+   "as_of": "2020-07-30"
+  },
+  {
+   "id": "f118",
+   "text": "HSBC Focused Fund prints its turnover ratio in the abridged annual report as 0.41 for 2025-26 and 0.53 for the year before, not as a percentage.",
+   "value": "0.41; 0.53",
+   "unit": "times",
+   "source": "hsbc",
+   "locator": "key statistics, item 6",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f119",
+   "text": "DSP Credit Risk Fund, November 30, 2026: an IL&FS Transportation Networks bond, INE975G08140, counted at zero in the NAV. The amount due is ₹23,396.18 lakh.",
+   "value": 23396.18,
+   "unit": "lakh rupees",
+   "source": "dspn",
+   "locator": "sheet CREDIT RISK, note 4",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f120",
+   "text": "For the same bond the note lists interim payments of ₹1,459.66 lakh, ₹738.78 lakh and ₹1,345.52 lakh. The first two are dated October 19, 2023 and February 27, 2025.",
+   "value": "1459.66; 738.78; 1345.52",
+   "unit": "lakh rupees",
+   "source": "dspn",
+   "locator": "sheet CREDIT RISK, note 4",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f121",
+   "text": "Two IL&FS Energy Development bonds, due June 7 and June 28, 2019, are also counted at zero. ₹13,861.96 lakh and ₹10,645.02 lakh are due.",
+   "value": "13861.96; 10645.02",
+   "unit": "lakh rupees",
+   "source": "dspn",
+   "locator": "sheet CREDIT RISK, note 4",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f122",
+   "text": "Net assets of DSP Credit Risk Fund on November 30, 2026.",
+   "value": 34819.64,
+   "unit": "lakh rupees",
+   "source": "dspn",
+   "locator": "sheet CREDIT RISK, GRAND TOTAL",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f123",
+   "text": "The same statement prints a yield of 8.70%, Macaulay duration of 1.69 years, modified duration of 1.59 years and residual maturity of 2.03 years. The printed values are longer and are rounded here.",
+   "value": "8.70; 1.69; 1.59; 2.03",
+   "unit": "percent; years",
+   "source": "dspn",
+   "locator": "sheet CREDIT RISK, note 5",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f124",
+   "text": "On February 27, 2024 SEBI wrote to AMFI that fund houses would publish stress test results of small cap and mid cap schemes every month.",
+   "value": "monthly",
+   "unit": "frequency",
+   "source": "l24f",
+   "locator": "item 137, para 137.2",
+   "as_of": "2024-02-27"
+  },
+  {
+   "id": "f125",
+   "text": "The same letter spoke of concern over a build-up of froth in small and mid cap shares. It asked trustees for a policy that could include slowing new money.",
+   "value": "policy",
+   "unit": "rule",
+   "source": "l24f",
+   "locator": "item 137, paras 137.1 and 137.4",
+   "as_of": "2024-02-27"
+  },
+  {
+   "id": "f126",
+   "text": "AMFI's page lists results from February 2024 onwards. It gives days to sell 50% and 25% of the portfolio: \"Pro-rata liquidation after removing bottom 20% of portfolio based on scrip liquidity (considering 10% PV with 3x volumes)\".",
+   "value": "50; 25; 20; 10",
+   "unit": "percent",
+   "source": "arp",
+   "locator": "table headings and month list",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f127",
+   "text": "SBI Small Cap Fund, November 2026: 59 days to sell half the portfolio and 30 days to sell a quarter, on assets of ₹42,243.04 crore.",
+   "value": "59; 30",
+   "unit": "days",
+   "source": "asm",
+   "locator": "row SBI Small Cap Fund",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f128",
+   "text": "HDFC Small Cap Fund, November 2026: 54 days to sell half the portfolio and 27 days to sell a quarter, on assets of ₹40,813.62 crore.",
+   "value": "54; 27",
+   "unit": "days",
+   "source": "asm",
+   "locator": "row HDFC Small Cap Fund",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f129",
+   "text": "Nippon India Small Cap Fund, November 2026: 29 days to sell half the portfolio and 15 days to sell a quarter, on assets of ₹82,509.02 crore.",
+   "value": "29; 15",
+   "unit": "days",
+   "source": "asm",
+   "locator": "row Nippon India Small Cap Fund",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f130",
+   "text": "DSP Small Cap Fund, November 2026: 33 days to sell half the portfolio and 17 days to sell a quarter, on assets of ₹21,283.17 crore.",
+   "value": "33; 17",
+   "unit": "days",
+   "source": "asm",
+   "locator": "row DSP Small Cap Fund",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f131",
+   "text": "HDFC Mid Cap Fund, November 2026: 41 days to sell half the portfolio and 20 days to sell a quarter, on assets of ₹1,09,851.42 crore.",
+   "value": "41; 20",
+   "unit": "days",
+   "source": "ami",
+   "locator": "row HDFC Mid Cap Fund",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f132",
+   "text": "Nippon India Growth Mid Cap Fund, November 2026: 13 days to sell half the portfolio and 7 days to sell a quarter, on assets of ₹53,842.01 crore.",
+   "value": "13; 7",
+   "unit": "days",
+   "source": "ami",
+   "locator": "row Nippon India Growth Mid Cap Fund",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f133",
+   "text": "The published rows do not all use one unit. DSP Small Cap Fund shows a turnover of 0.11 and Sundaram Small Cap Fund shows 32.1.",
+   "value": "0.11; 32.1",
+   "unit": "as printed",
+   "source": "asm",
+   "locator": "turnover column",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f134",
+   "text": "The stress tests that all open-ended debt schemes except overnight funds must run are done inside the fund house at least monthly. Weak spots are reported to the trustees.",
+   "value": "monthly",
+   "unit": "frequency",
+   "source": "mc",
+   "locator": "paras 5.2.2 to 5.2.4",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f135",
+   "text": "SEBI's method for overlap: for each security held by both schemes take the smaller of the two weights, then add them up.",
+   "value": "sum of smaller weights",
+   "unit": "formula",
+   "source": "mc",
+   "locator": "Annexure 1A, paras 3 and 4",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f136",
+   "text": "In SEBI's worked table two schemes share four of seven securities, with smaller weights of 10%, 15%, 10% and 10%. The overlap is 45%.",
+   "value": 45,
+   "unit": "percent",
+   "source": "mc",
+   "locator": "Annexure 1A, para 4",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f137",
+   "text": "AMFI's note shows mutual funds as net sellers of ₹25,888 crore of shares in November 2026.",
+   "value": -25888,
+   "unit": "crore rupees",
+   "source": "anote",
+   "locator": "p. 4, chart, MF - Equity investment",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f138",
+   "text": "The same chart shows mutual funds as net buyers of ₹39,251 crore of shares in October 2026.",
+   "value": 39251,
+   "unit": "crore rupees",
+   "source": "anote",
+   "locator": "p. 4, chart, MF - Equity investment",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f139",
+   "text": "DSP's website lists fortnightly debt portfolios up to December 15, 2026, beside its month-end files.",
+   "value": "2026-12-15",
+   "unit": "date",
+   "source": "dsppd",
+   "locator": "list of files",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f143",
+   "text": "SEBI's order of June 7, 2021 noted that Franklin Templeton's monthly portfolio on its website showed 14% interest on a security, instead of the revised 16%, for October 2019 to February 2020.",
+   "value": "14; 16",
+   "unit": "percent",
+   "source": "ftord",
+   "locator": "para 5.3.7, p. 50",
+   "as_of": "2021-06-07"
+  },
+  {
+   "id": "f144",
+   "text": "The new rate appeared only in the March 2020 portfolio. The order said the monthly portfolio disclosure was incorrect from October 2019 to February 2020.",
+   "value": "2020-03",
+   "unit": "month",
+   "source": "ftord",
+   "locator": "para 5.3.7, p. 50",
+   "as_of": "2021-06-07"
+  },
+  {
+   "id": "f145",
+   "text": "The fund house's own document of November 30, 2026 says the Securities Appellate Tribunal granted a stay on conditions and that the appeals remain pending.",
+   "value": "pending",
+   "unit": "status",
+   "source": "ftpen",
+   "locator": "six schemes under winding up",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f146",
+   "text": "Under the code of conduct in the 2026 regulations, a fund manager may not take part in any act or practice that results in artificial window dressing of the NAV.",
+   "value": "prohibited",
+   "unit": "rule",
+   "source": "regs26",
+   "locator": "Fourth Schedule, Part B, clause (3)(a)(iii), p. 75",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f147",
+   "text": "The replaced 1996 regulations had the same bar in their code for fund managers.",
+   "value": "prohibited",
+   "unit": "rule",
+   "source": "regs96",
+   "locator": "Fifth Schedule, Part B, para 3.1(c)",
+   "as_of": "2025-11-01"
+  },
+  {
+   "id": "f148",
+   "text": "The US regulator has described window dressing as buying or selling shortly before the disclosure date, so that the manager seems to have held shares that did very well.",
+   "value": "definition",
+   "unit": "definition",
+   "source": "fr03",
+   "locator": "section on benefits, note 102",
+   "as_of": "2003-01-02"
+  },
+  {
+   "id": "f149",
+   "text": "It has described portfolio pumping as buying more of a share already held on the last day of the period, to push up its price and the fund's results.",
+   "value": "definition",
+   "unit": "definition",
+   "source": "fr03",
+   "locator": "section on benefits, note 102",
+   "as_of": "2003-01-02"
+  },
+  {
+   "id": "f150",
+   "text": "In 2024 the US regulator cited studies of its 2004 move from half-yearly to quarterly holdings. They suggest the move did not reduce window dressing or portfolio pumping.",
+   "value": "no reduction",
+   "unit": "finding",
+   "source": "fr24",
+   "locator": "p. 73787, note 235",
+   "as_of": "2024-09-11"
+  },
+  {
+   "id": "f151",
+   "text": "It cited one study that found the 2004 move made window dressing worse, with higher trading costs and lower fund performance.",
+   "value": "worse",
+   "unit": "finding",
+   "source": "fr24",
+   "locator": "p. 73787, note 235",
+   "as_of": "2024-09-11"
+  },
+  {
+   "id": "f152",
+   "text": "US funds file monthly holdings on Form N-PORT for each month of a fiscal quarter, no later than 60 days after that quarter ends. Money market funds are left out.",
+   "value": 60,
+   "unit": "days",
+   "source": "ecfr",
+   "locator": "17 CFR 270.30b1-9",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f153",
+   "text": "Of those US reports only the third month of each fiscal quarter is made public, on filing.",
+   "value": 1,
+   "unit": "month in three",
+   "source": "fr26",
+   "locator": "Table 1, p. 8584, column 1 and note 1",
+   "as_of": "2026-02-23"
+  },
+  {
+   "id": "f154",
+   "text": "The 2024 US amendments would make every month public, 60 days after the month end, with filing within 30 days.",
+   "value": "60; 30",
+   "unit": "days",
+   "source": "fr26",
+   "locator": "Table 1, p. 8584",
+   "as_of": "2026-02-23"
+  },
+  {
+   "id": "f155",
+   "text": "The 2024 US amendments were put off to November 17, 2027 for fund groups with $1 billion or more, and to May 18, 2028 for smaller groups.",
+   "value": "2027-11-17; 2028-05-18",
+   "unit": "dates",
+   "source": "fr25",
+   "locator": "Dates, p. 16812",
+   "as_of": "2025-04-22"
+  },
+  {
+   "id": "f156",
+   "text": "In February 2026 the US regulator proposed filing within 45 days of the month end, and going back to publishing one month in three.",
+   "value": 45,
+   "unit": "days",
+   "source": "fr26",
+   "locator": "pp. 8582-8584",
+   "as_of": "2026-02-23"
+  },
+  {
+   "id": "f157",
+   "text": "The US regulator noted that a position started just after a quarter end may not be seen publicly for up to about 5 months under the requirements before 2024, which still apply.",
+   "value": 5,
+   "unit": "months",
+   "source": "fr26",
+   "locator": "note 116",
+   "as_of": "2026-02-23"
+  },
+  {
+   "id": "f158",
+   "text": "A US exchange-traded fund set up as an open-end fund, relying on the regulator's main ETF rule, shows its full holdings on its website each business day, before the market opens.",
+   "value": "each business day",
+   "unit": "frequency",
+   "source": "ecfr6",
+   "locator": "17 CFR 270.6c-11(a)(1) and (c)(1)(i)",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f159",
+   "text": "A US money market fund posts its holdings monthly, by the fifth business day of the next month.",
+   "value": 5,
+   "unit": "business days",
+   "source": "ecfr2",
+   "locator": "17 CFR 270.2a-7(h)(10)(i)",
+   "as_of": "2026-12-01"
+  },
+  {
+   "id": "f160",
+   "text": "An EU retail fund (UCITS) publishes an annual report within four months and a half-yearly report within two months.",
+   "value": "4; 2",
+   "unit": "months",
+   "source": "eu68",
+   "locator": "Article 68(2)",
+   "as_of": "2020-12-31"
+  },
+  {
+   "id": "f161",
+   "text": "In the UK the fund manager publishes the annual long report within four months and the half-yearly long report within two months.",
+   "value": "4; 2",
+   "unit": "months",
+   "source": "coll",
+   "locator": "COLL 4.5.14R(1)",
+   "as_of": "2026-11-05"
+  },
+  {
+   "id": "f162",
+   "text": "The UK fund manager's report must include a portfolio statement.",
+   "value": "portfolio statement",
+   "unit": "item",
+   "source": "coll",
+   "locator": "COLL 4.5.9R(7A)",
+   "as_of": "2026-11-05"
+  },
+  {
+   "id": "f163",
+   "text": "Money market funds under the EU rule, as kept in UK law, give investors at least once a week details of the 10 largest holdings.",
+   "value": 10,
+   "unit": "holdings",
+   "source": "mmf",
+   "locator": "Article 36(2)(d)",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f164",
+   "text": "Mahindra & Mahindra: market value of ₹5,79,705.94 lakh on October 31, 2026.",
+   "value": 579705.94,
+   "unit": "lakh rupees",
+   "source": "ppo",
+   "locator": "equity, Mahindra & Mahindra row",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f165",
+   "text": "Mahindra & Mahindra: market value of ₹7,03,850.88 lakh on November 30, 2026.",
+   "value": 703850.88,
+   "unit": "lakh rupees",
+   "source": "ppn",
+   "locator": "equity, Mahindra & Mahindra row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f166",
+   "text": "HCL Technologies: market value of ₹6,66,404.37 lakh on October 31, 2026.",
+   "value": 666404.37,
+   "unit": "lakh rupees",
+   "source": "ppo",
+   "locator": "equity, HCL Technologies row",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f167",
+   "text": "HCL Technologies: market value of ₹6,69,530.84 lakh on November 30, 2026.",
+   "value": 669530.84,
+   "unit": "lakh rupees",
+   "source": "ppn",
+   "locator": "equity, HCL Technologies row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f168",
+   "text": "Coal India: market value of ₹7,25,968.81 lakh on October 31, 2026.",
+   "value": 725968.81,
+   "unit": "lakh rupees",
+   "source": "ppo",
+   "locator": "equity, Coal India row",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f169",
+   "text": "Weights on November 30, 2026: ICICI Bank 6.00%, ITC 5.83%, Power Grid 5.40%, Bajaj Holdings 5.19%, Kotak Mahindra Bank 4.90%, Axis Bank 2.90%.",
+   "value": "6.00; 5.83; 5.40; 5.19; 4.90; 2.90",
+   "unit": "percent",
+   "source": "ppn",
+   "locator": "equity rows",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f170",
+   "text": "HDFC Bank also appears as the issuer of a certificate of deposit, 0.06% of net assets. Kotak Mahindra Bank is the issuer of two, 0.07% and 0.06%.",
+   "value": "0.06; 0.07; 0.06",
+   "unit": "percent",
+   "source": "ppn",
+   "locator": "certificate of deposit rows",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f171",
+   "text": "Allocation by asset class in the factsheet: core equity 77.84%, overseas 9.43%, REITs 5.44%, TREPS with net receivables and payables 2.71%, certificates of deposit 1.62%, arbitrage 1.24%, commercial paper 0.95%, treasury bills 0.41%, mutual fund units 0.36%.",
+   "value": "77.84; 9.43; 5.44; 2.71; 1.62; 1.24; 0.95; 0.41; 0.36",
+   "unit": "percent",
+   "source": "ppfs",
+   "locator": "p. 2, Allocation of Net Asset by Asset Class",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f172",
+   "text": "The factsheet prints assets of ₹1,61,562.09 crore for the scheme on November 30, 2026, and average assets of ₹1,55,554.33 crore.",
+   "value": "161562.09; 155554.33",
+   "unit": "crore rupees",
+   "source": "ppfs",
+   "locator": "p. 2, Fund Details",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f173",
+   "text": "The three REITs are Embassy Office Parks 2.17%, Knowledge Realty Trust 1.91% and Brookfield India 1.36%, together 5.44%.",
+   "value": 5.44,
+   "unit": "percent",
+   "source": "ppn",
+   "locator": "REITs block",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f174",
+   "text": "The TREPS line, overnight lending against government securities, was 2.88% of net assets.",
+   "value": 2.88,
+   "unit": "percent",
+   "source": "ppn",
+   "locator": "reverse repo / TREPS row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f175",
+   "text": "Market capitalisation of the Indian part of the fund in the factsheet: large cap 69.86%, mid cap 8.07%, small cap 5.35%.",
+   "value": "69.86; 8.07; 5.35",
+   "unit": "percent",
+   "source": "ppfs",
+   "locator": "p. 4, Market Capitalisation",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f176",
+   "text": "Turnover ratio on October 31, 2026: 44.15 with equity arbitrage and 20.33 without it.",
+   "value": "44.15; 20.33",
+   "unit": "percent",
+   "source": "ppo",
+   "locator": "notes 10 and 11",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f177",
+   "text": "DSP Short Term Fund: bonds 52.79% AAA and 7.00% AA+ total 59.79%; certificates of deposit are 14.28% and commercial paper 1.52%; its largest name, SIDBI, has 7.03% in bonds and 1.51% in certificates of deposit.",
+   "value": "59.79; 14.28; 1.52; 7.03; 1.51",
+   "unit": "percent",
+   "source": "dspf",
+   "locator": "p. 80, portfolio table",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f178",
+   "text": "DSP Short Term Fund: total assets of ₹3,235 crore and a monthly average of ₹3,436 crore.",
+   "value": "3235; 3436",
+   "unit": "crore rupees",
+   "source": "dspf",
+   "locator": "p. 80",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f179",
+   "text": "The factsheet's glossary: modified duration is the price sensitivity and the percentage change in price for a unit change in yield.",
+   "value": "definition",
+   "unit": "definition",
+   "source": "dspf",
+   "locator": "p. 177",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f180",
+   "text": "A note in the factsheet says that the duration of floating rate paper and swaps follows the interest reset period, and asks readers to look at the unadjusted maturity too.",
+   "value": "note",
+   "unit": "note",
+   "source": "dspf",
+   "locator": "p. 80, note 3",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f181",
+   "text": "In the DSP Credit Risk Fund statement a double asterisk means non-traded. Of 20 bonds listed, 19 carry it.",
+   "value": 20,
+   "unit": "bonds",
+   "source": "dspn",
+   "locator": "sheet CREDIT RISK, rows 1 to 20 and note 1",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f182",
+   "text": "The line of that statement for the total of securities below investment grade and default provided for shows a dash.",
+   "value": "dash",
+   "unit": "mark",
+   "source": "dspn",
+   "locator": "sheet CREDIT RISK, note 9",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f183",
+   "text": "SEBI told AMFI in an email of November 17, 2022 that the portfolio email should hold the file or a link that downloads it at once, without sending the reader to the fund house website.",
+   "value": "2022-11-17",
+   "unit": "date",
+   "source": "letters",
+   "locator": "item 98, para 98.3",
+   "as_of": "2022-11-17"
+  },
+  {
+   "id": "f184",
+   "text": "A segregated portfolio is shown in all scheme documents, in the monthly and half-yearly portfolio and in the annual report, and its NAV is declared daily.",
+   "value": "daily",
+   "unit": "frequency",
+   "source": "c2018s",
+   "locator": "para C.7(b) and (c)",
+   "as_of": "2018-12-28"
+  },
+  {
+   "id": "f185",
+   "text": "Mutual funds had to vote on listed matters, such as mergers, capital changes and directors, from April 1, 2021, and on all other resolutions from April 1, 2022.",
+   "value": "2021-04-01; 2022-04-01",
+   "unit": "dates",
+   "source": "mc24",
+   "locator": "paras 6.16.10 and 6.16.11",
+   "as_of": "2024-06-27"
+  },
+  {
+   "id": "f186",
+   "text": "The paper covers 326 Indian equity funds and 17,704 month-end portfolio lists from June 2008 to June 2016. Closed-ended, index and hybrid funds and funds of funds were left out.",
+   "value": "326; 17704",
+   "unit": "funds; lists",
+   "source": "iim",
+   "locator": "section IV and Table 1",
+   "as_of": "2017-12-31"
+  },
+  {
+   "id": "f187",
+   "text": "By a strict test the authors mark 1,585 of those lists, 8.95%, as showing at least one of four forms of window dressing.",
+   "value": "1585; 8.95",
+   "unit": "lists; percent",
+   "source": "iim",
+   "locator": "section VI.2",
+   "as_of": "2017-12-31"
+  },
+  {
+   "id": "f188",
+   "text": "In a separate estimate for the whole group, 21.3% of lists lowered market risk just before the date and 7.5% swapped losers for recent winners, almost three to one.",
+   "value": "21.3; 7.5",
+   "unit": "percent",
+   "source": "iim",
+   "locator": "section VI.1, Table 2",
+   "as_of": "2017-12-31"
+  },
+  {
+   "id": "f189",
+   "text": "The marked lists were more frequent after weak performance and, with weaker statistical support, after low inflows. The authors found no effect on inflows two and three months later.",
+   "value": "finding",
+   "unit": "finding",
+   "source": "iim",
+   "locator": "sections VI.3 and VI.4, Table 4 and the table after it",
+   "as_of": "2017-12-31"
+  },
+  {
+   "id": "f190",
+   "text": "The authors aimed for 10% false alarms. They reached 10.0% for return swapping, 13.6% for market risk, 15.3% for value-growth risk and 71.0% for company size, which they call too high for any meaningful conclusion.",
+   "value": "10; 10.0; 13.6; 15.3; 71.0",
+   "unit": "percent",
+   "source": "iim",
+   "locator": "section VI.2, Table 3",
+   "as_of": "2017-12-31"
+  },
+  {
+   "id": "f191",
+   "text": "Before 2012 a circular of July 24, 2008 had already asked mutual funds to display unaudited half-yearly results on their website.",
+   "value": "2008-07-24",
+   "unit": "date",
+   "source": "c2008",
+   "locator": "part C.2",
+   "as_of": "2008-07-24"
+  },
+  {
+   "id": "f192",
+   "text": "Mutual funds had to disclose their votes on the website and in the annual report from the financial year 2010-11, under a circular of March 15, 2010.",
+   "value": "2010-03-15",
+   "unit": "date",
+   "source": "mc2011",
+   "locator": "para 6.17 and footnote 139",
+   "as_of": "2011-01-07"
+  },
+  {
+   "id": "f193",
+   "text": "The rest of the rating profile of DSP Short Term Fund is alternative investment fund units, 0.35%, and cash, 0.16%.",
+   "value": "0.35; 0.16",
+   "unit": "percent",
+   "source": "dspf",
+   "locator": "p. 80, rating profile",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f197",
+   "text": "In the DSP Credit Risk Fund statement the first bond also brought in units, ₹2,588.67 lakh at face value. The other two brought in ₹12.03 lakh and ₹5.01 lakh, and ₹9.19 lakh and ₹3.82 lakh.",
+   "value": "2588.67; 12.03; 5.01; 9.19; 3.82",
+   "unit": "lakh rupees",
+   "source": "dspn",
+   "locator": "sheet CREDIT RISK, note 4",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f198",
+   "text": "The bar on artificial window dressing of the NAV entered the 1996 regulations with the code for fund managers on October 29, 2020.",
+   "value": "2020-10-29",
+   "unit": "date",
+   "source": "regs96",
+   "locator": "Fifth Schedule, Part B, para 3.1(c); footnote 364, p. 122",
+   "as_of": "2025-11-01"
+  },
+  {
+   "id": "f199",
+   "text": "The statement's NAV columns are headed October 30, 2026 and November 30, 2026.",
+   "value": "2026-10-30; 2026-11-30",
+   "unit": "dates",
+   "source": "ppn",
+   "locator": "note 3",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f200",
+   "text": "Schemes that already existed when the category circular came had until August 26, 2026 to comply with it.",
+   "value": "2026-08-26",
+   "unit": "date",
+   "source": "mc",
+   "locator": "para 3.8.9",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f194",
+   "text": "The US regulator named two risks of frequent disclosure: outsiders copy a strategy without paying for it (free riding), or trade ahead of the fund (front running).",
+   "value": 2,
+   "unit": "risks",
+   "source": "fr26",
+   "locator": "pp. 8582-8585, reasons for the proposal",
+   "as_of": "2026-02-23"
+  },
+  {
+   "id": "f195",
+   "text": "Assumed for the duration example: ₹1,00,000 in the fund and a rise of 1 percentage point in yields. An assumption for illustration, not a forecast.",
+   "value": 100000,
+   "unit": "rupees",
+   "source": "finlit",
+   "locator": "assumption",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f196",
+   "text": "NABARD certificate of deposit due on January 19, 2027: market value ₹24,740.28 lakh, 0.15% of net assets.",
+   "value": "24740.28; 0.15",
+   "unit": "lakh rupees; percent",
+   "source": "ppn",
+   "locator": "certificate of deposit row 1",
+   "as_of": "2026-11-30"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "d41",
+   "fn": "total",
+   "args": {
+    "values": [
+     10,
+     31
+    ]
+   },
+   "key": null,
+   "result": 41.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "41 days"
+  },
+  {
+   "id": "d21",
+   "fn": "total",
+   "args": {
+    "values": [
+     5,
+     16
+    ]
+   },
+   "key": null,
+   "result": 21.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "21 days"
+  },
+  {
+   "id": "d102",
+   "fn": "total",
+   "args": {
+    "values": [
+     10,
+     92
+    ]
+   },
+   "key": null,
+   "result": 102.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "102 days"
+  },
+  {
+   "id": "d72",
+   "fn": "total",
+   "args": {
+    "values": [
+     10,
+     62
+    ]
+   },
+   "key": null,
+   "result": 72.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "72 days"
+  },
+  {
+   "id": "na_n",
+   "fn": "ratio",
+   "args": {
+    "part": 16156208.59,
+    "whole": 100
+   },
+   "key": null,
+   "result": 161562.0859,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,61,562.09 crore"
+  },
+  {
+   "id": "na_o",
+   "fn": "ratio",
+   "args": {
+    "part": 14678453.25,
+    "whole": 100
+   },
+   "key": null,
+   "result": 146784.5325,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,46,784.53 crore"
+  },
+  {
+   "id": "na_g",
+   "fn": "absolute_return",
+   "args": {
+    "start": 14678453.25,
+    "end": 16156208.59
+   },
+   "key": null,
+   "result": 0.10067514027746749,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "10.1%"
+  },
+  {
+   "id": "nav_g",
+   "fn": "absolute_return",
+   "args": {
+    "start": 89.2332,
+    "end": 97.7858
+   },
+   "key": null,
+   "result": 0.09584549248485996,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "9.6%"
+  },
+  {
+   "id": "hd_w",
+   "fn": "ratio",
+   "args": {
+    "part": 1387769.61,
+    "whole": 16156208.59
+   },
+   "key": null,
+   "result": 0.08589698519112769,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "8.59%"
+  },
+  {
+   "id": "hd_g",
+   "fn": "absolute_return",
+   "args": {
+    "start": 1099676.06,
+    "end": 1387769.61
+   },
+   "key": null,
+   "result": 0.2619803781124417,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "26.2%"
+  },
+  {
+   "id": "hd_p1",
+   "fn": "ratio",
+   "args": {
+    "part": 109967606000,
+    "whole": 158729224
+   },
+   "key": null,
+   "result": 692.7999975606257,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹692.80"
+  },
+  {
+   "id": "hd_p2",
+   "fn": "ratio",
+   "args": {
+    "part": 138776961000,
+    "whole": 158729224
+   },
+   "key": null,
+   "result": 874.300002877857,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹874.30"
+  },
+  {
+   "id": "hc_g",
+   "fn": "absolute_return",
+   "args": {
+    "start": 666404.37,
+    "end": 669530.84
+   },
+   "key": null,
+   "result": 0.0046915508672309425,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "0.5%"
+  },
+  {
+   "id": "mm_p1",
+   "fn": "ratio",
+   "args": {
+    "part": 57970594000,
+    "whole": 20410025
+   },
+   "key": null,
+   "result": 2840.2999996325334,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,840.30"
+  },
+  {
+   "id": "mm_p2",
+   "fn": "ratio",
+   "args": {
+    "part": 70385088000,
+    "whole": 20110025
+   },
+   "key": null,
+   "result": 3500.0000248632214,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹3,500.00"
+  },
+  {
+   "id": "mm_g",
+   "fn": "absolute_return",
+   "args": {
+    "start": 2840.3,
+    "end": 3500.0
+   },
+   "key": null,
+   "result": 0.2322641974439319,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "23.2%"
+  },
+  {
+   "id": "mm_n",
+   "fn": "less",
+   "args": {
+    "amount": 20410025,
+    "minus": 20110025
+   },
+   "key": null,
+   "result": 300000,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "3,00,000"
+  },
+  {
+   "id": "mm_v",
+   "fn": "amount_for",
+   "args": {
+    "units": 3,
+    "per_unit": 3500
+   },
+   "key": null,
+   "result": 10500,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹10,500 lakh"
+  },
+  {
+   "id": "mm_s",
+   "fn": "ratio",
+   "args": {
+    "part": 10500,
+    "whole": 16156208.59
+   },
+   "key": null,
+   "result": 0.000649904953969154,
+   "places": 3,
+   "pct": true,
+   "indian": false,
+   "text": "0.065%"
+  },
+  {
+   "id": "ci_n",
+   "fn": "less",
+   "args": {
+    "amount": 205435435,
+    "minus": 186624374
+   },
+   "key": null,
+   "result": 18811061,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,88,11,061"
+  },
+  {
+   "id": "ci_g",
+   "fn": "ratio",
+   "args": {
+    "part": 18811061,
+    "whole": 186624374
+   },
+   "key": null,
+   "result": 0.1007963782908657,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "10.1%"
+  },
+  {
+   "id": "ci_p",
+   "fn": "ratio",
+   "args": {
+    "part": 80314983000,
+    "whole": 205435435
+   },
+   "key": null,
+   "result": 390.94999847519,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹390.95"
+  },
+  {
+   "id": "ci_ch",
+   "fn": "less",
+   "args": {
+    "amount": 803149.83,
+    "minus": 725968.81
+   },
+   "key": null,
+   "result": 77181.0199999999,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹77,181.02 lakh"
+  },
+  {
+   "id": "ci_tr",
+   "fn": "amount_for",
+   "args": {
+    "units": 188.11061,
+    "per_unit": 390.95
+   },
+   "key": null,
+   "result": 73541.8429795,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹73,541.84 lakh"
+  },
+  {
+   "id": "ci_pr",
+   "fn": "less",
+   "args": {
+    "amount": 77181.02,
+    "minus": 73541.84
+   },
+   "key": null,
+   "result": 3639.1800000000076,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹3,639.18 lakh"
+  },
+  {
+   "id": "ci_s",
+   "fn": "ratio",
+   "args": {
+    "part": 73541.84,
+    "whole": 16156208.59
+   },
+   "key": null,
+   "result": 0.00455192439428637,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.46%"
+  },
+  {
+   "id": "bk",
+   "fn": "total",
+   "args": {
+    "values": [
+     8.59,
+     6.0,
+     4.9,
+     2.9
+    ]
+   },
+   "key": null,
+   "result": 22.39,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "22.39%"
+  },
+  {
+   "id": "rl",
+   "fn": "total",
+   "args": {
+    "values": [
+     3.87,
+     5.44
+    ]
+   },
+   "key": null,
+   "result": 9.31,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "9.31%"
+  },
+  {
+   "id": "ko",
+   "fn": "total",
+   "args": {
+    "values": [
+     4.9,
+     0.07,
+     0.06
+    ]
+   },
+   "key": null,
+   "result": 5.03,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "5.03%"
+  },
+  {
+   "id": "ac",
+   "fn": "total",
+   "args": {
+    "values": [
+     77.84,
+     9.43,
+     5.44,
+     2.71,
+     1.62,
+     1.24,
+     0.95,
+     0.41,
+     0.36
+    ]
+   },
+   "key": null,
+   "result": 100.0,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "100.00%"
+  },
+  {
+   "id": "tt",
+   "fn": "top_n",
+   "args": {
+    "weights": [
+     8.59,
+     6.0,
+     5.83,
+     5.4,
+     5.19,
+     4.97,
+     4.9,
+     4.36,
+     4.14,
+     3.87
+    ],
+    "n": 10
+   },
+   "key": null,
+   "result": 53.25,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "53.25%"
+  },
+  {
+   "id": "cnt",
+   "fn": "total",
+   "args": {
+    "values": [
+     21,
+     10,
+     2,
+     1
+    ]
+   },
+   "key": null,
+   "result": 34.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "34"
+  },
+  {
+   "id": "md",
+   "fn": "ratio",
+   "args": {
+    "part": 2.12,
+    "whole": 1.0745
+   },
+   "key": null,
+   "result": 1.9730107026523966,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "1.97"
+  },
+  {
+   "id": "ms",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 0.0201
+   },
+   "key": null,
+   "result": 2010.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,010"
+  },
+  {
+   "id": "bd",
+   "fn": "total",
+   "args": {
+    "values": [
+     52.79,
+     7.0
+    ]
+   },
+   "key": null,
+   "result": 59.79,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "59.79%"
+  },
+  {
+   "id": "ap",
+   "fn": "total",
+   "args": {
+    "values": [
+     14.28,
+     1.52
+    ]
+   },
+   "key": null,
+   "result": 15.799999999999999,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "15.80%"
+  },
+  {
+   "id": "sd",
+   "fn": "total",
+   "args": {
+    "values": [
+     7.03,
+     1.51
+    ]
+   },
+   "key": null,
+   "result": 8.540000000000001,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "8.54%"
+  },
+  {
+   "id": "il",
+   "fn": "total",
+   "args": {
+    "values": [
+     23396.18,
+     13861.96,
+     10645.02
+    ]
+   },
+   "key": null,
+   "result": 47903.16,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹47,903.16 lakh"
+  },
+  {
+   "id": "ip",
+   "fn": "total",
+   "args": {
+    "values": [
+     1459.66,
+     738.78,
+     1345.52
+    ]
+   },
+   "key": null,
+   "result": 3543.96,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹3,543.96 lakh"
+  },
+  {
+   "id": "ov",
+   "fn": "total",
+   "args": {
+    "values": [
+     10,
+     15,
+     10,
+     10
+    ]
+   },
+   "key": null,
+   "result": 45.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "45%"
+  },
+  {
+   "id": "hs",
+   "fn": "ratio",
+   "args": {
+    "part": 0.41,
+    "whole": 1
+   },
+   "key": null,
+   "result": 0.41,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "41%"
+  },
+  {
+   "id": "st",
+   "fn": "ratio",
+   "args": {
+    "part": 82509.02,
+    "whole": 42243.04
+   },
+   "key": null,
+   "result": 1.9531979706006009,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "1.95"
+  },
+  {
+   "id": "wd",
+   "fn": "ratio",
+   "args": {
+    "part": 1585,
+    "whole": 17704
+   },
+   "key": null,
+   "result": 0.08952779032986896,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "8.95%"
+  },
+  {
+   "id": "i2",
+   "fn": "total",
+   "args": {
+    "values": [
+     12.03,
+     5.01
+    ]
+   },
+   "key": null,
+   "result": 17.04,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹17.04 lakh"
+  },
+  {
+   "id": "i3",
+   "fn": "total",
+   "args": {
+    "values": [
+     9.19,
+     3.82
+    ]
+   },
+   "key": null,
+   "result": 13.01,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹13.01 lakh"
+  },
+  {
+   "id": "bl",
+   "fn": "total",
+   "args": {
+    "values": [
+     77.84,
+     1.24,
+     5.44,
+     9.43,
+     1.62,
+     0.95,
+     0.41,
+     0.36,
+     2.88,
+     -0.17
+    ]
+   },
+   "key": null,
+   "result": 100.0,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "100.00%"
+  },
+  {
+   "id": "rt",
+   "fn": "total",
+   "args": {
+    "values": [
+     52.79,
+     19.81,
+     15.8,
+     7.0,
+     4.09,
+     0.35,
+     0.16
+    ]
+   },
+   "key": null,
+   "result": 100.0,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "100.00%"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "A fund house shows the full portfolio of its schemes, with ISINs, as on the last day of each month. The first version asked for it on its own website by the tenth day of the next month. Close-ended and interval debt schemes had a monthly list from a circular of 19 March 2009, which this one replaced. Debt schemes, passive schemes on permitted indices and Specialized Investment Funds now have dates of their own, given below.",
+   "instrument": "SEBI circular CIR/IMD/DF/21/2012 of 13 September 2012, para H; now Master Circular 2026 para 6.1.1, which says within 10 calendar days",
+   "effective": "2012-10-01",
+   "source": "c2012",
+   "effective_basis": "start",
+   "applies_to": "\"portfolio (along with ISIN) as on the last day of the month for all their schemes\"; equity passive schemes on permitted indices have a quarterly date and Specialized Investment Funds an alternate-month one",
+   "start_read": "para N.1: \"All the paras except para D will become effective from October 1, 2012\"",
+   "other_dates": "19 March 2009 is the date of the older circular for close-ended and interval debt schemes; 13 September 2012 is the date of this circular"
+  },
+  {
+   "id": "r2",
+   "rule": "The monthly portfolio also goes on AMFI's website and, by email, to unit holders with a registered address. A printed copy is free on request.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2018/92 of 5 June 2018, para B.3; now Master Circular 2026 paras 6.1.1 to 6.1.4",
+   "effective": "2018-07-05",
+   "source": "c2018",
+   "effective_basis": "count",
+   "applies_to": "\"portfolio (along with ISIN) as on the last day of the month / half-year for all their schemes\"; email for \"unitholders whose e-mail addresses are registered\"",
+   "start_read": "para C(i): \"All provisions in the circular except paragraph B (2) (d) shall be complied within a period of 30 days from the date of issuance of this circular\"",
+   "other_dates": "5 July 2018 is FinLit's count of 30 days from 5 June 2018"
+  },
+  {
+   "id": "r3",
+   "rule": "Debt schemes show their portfolio every fortnight, within 5 days, with the yield of each instrument. Debt index funds and ETFs on permitted indices have had a monthly date of their own since 16 March 2025, and Specialized Investment Funds have dates of their own.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF3/CIR/P/2020/130 of 22 July 2020, para 1.B; now Master Circular 2026 para 6.1.1",
+   "effective": "2020-10-01",
+   "source": "c2020",
+   "effective_basis": "start",
+   "applies_to": "\"it is decided for debt schemes that, such disclosure shall be done on fortnightly basis\"; other schemes stay monthly",
+   "start_read": "para 2: \"The above shall come into force with effect from October 1, 2020\"",
+   "other_dates": "16 March 2025 is the start of the lighter dates for passive schemes (rule r19)"
+  },
+  {
+   "id": "r19",
+   "rule": "Passive schemes on permitted indices have lighter dates, whichever fund house runs them. Equity ones publish the portfolio once a quarter, and debt and hybrid ones once a month, each within 10 days. Gold and silver ETFs and overseas funds follow the older practice.",
+   "instrument": "SEBI circular of 31 December 2024 on the Mutual Funds Lite framework, portfolio disclosure section and para 9; now Master Circular 2026 para 20.5.4",
+   "effective": "2025-03-16",
+   "source": "c2024l",
+   "effective_basis": "start",
+   "applies_to": "\"all passive schemes based on underlying indices those are permitted under clause 3 and clause 4 of this circular, irrespective of the AMC being registered under the MF Lite Framework or not\"; gold and silver ETFs and overseas funds follow the current practice by a SEBI reply in its policy letters",
+   "start_read": "para 9: \"The provisions of this circular shall come into effect from March 16, 2025\"",
+   "other_dates": "31 December 2024 is the date of the circular"
+  },
+  {
+   "id": "r20",
+   "rule": "A Specialized Investment Fund shows its portfolio, derivatives included, for every alternate month within 10 days, debt strategies included.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2025/26 of 27 February 2025, Annexure A, para 13.1; now Master Circular 2026 para 21.13.1",
+   "effective": "2025-04-01",
+   "source": "c2025s",
+   "effective_basis": "start",
+   "applies_to": "\"for all its investment strategies (including debt based investment strategies)\"",
+   "start_read": "para 5: \"This circular shall come into force with effect from April 01, 2025\""
+  },
+  {
+   "id": "r4",
+   "rule": "The portfolio statement emailed to unit holders carries the scheme's riskometer and the name and riskometer of its main benchmark. The link in the email opens only the schemes that the holder has.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/621 of 31 August 2021, paras 3 and 6; now Master Circular 2026 para 6.1.2",
+   "effective": "2021-10-01",
+   "source": "c2021",
+   "effective_basis": "start",
+   "applies_to": "portfolio statements sent to unit holders whose email addresses are registered; the benchmark riskometer \"is applicable for primary benchmark which is specified in the Scheme Information Document\"",
+   "start_read": "para 8: \"applicable with effect from October 1, 2021. However, AMCs may choose to adopt the provisions of this circular before the effective date\""
+  },
+  {
+   "id": "r5",
+   "rule": "The regulations no longer print a half-yearly date for the portfolio. They ask for a complete statement of the scheme portfolio in the manner SEBI specifies. The half-yearly statement, sent or advertised, had been required since 14 March 2000; the monthly duty began on 1 October 2012 and goes on.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, reg 70(3), in place of reg 59A of the 1996 Regulations",
+   "effective": "2026-04-01",
+   "source": "regs26",
+   "effective_basis": "start",
+   "applies_to": "\"An asset management company shall send to all unitholders a complete statement of its scheme portfolio in the manner as specified by the Board\"",
+   "start_read": "reg 1(2): \"These regulations shall come into force with effect from April 1, 2026\"",
+   "other_dates": "14 March 2000 and 1 October 2012 are the starts of the older half-yearly and monthly duties"
+  },
+  {
+   "id": "r7",
+   "rule": "Unaudited half-yearly results are put on the website within one month of each half-year. SEBI had asked for website display since a circular of 24 July 2008. From 1 October 2012 the website copy replaced printing the results in newspapers, though an advertisement still had to say that they were there. Passive schemes on permitted indices no longer publish them.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, reg 59 as substituted; now 2026 regulations, reg 70(2), and Master Circular para 6.3",
+   "effective": "2012-10-01",
+   "source": "regs96",
+   "effective_basis": "start",
+   "applies_to": "\"A mutual fund and asset management company\"; passive schemes on the permitted indices have been left out since 16 March 2025",
+   "start_read": "footnote 310: \"Substituted by the SEBI (Mutual Funds) (Second Amendment) Regulations, 2012, w.e.f. 01-10-2012\"",
+   "other_dates": "24 July 2008 is the date of the older circular on website display"
+  },
+  {
+   "id": "r8",
+   "rule": "The annual report or its abridged summary reaches unit holders within four months of the year end. It was six months before.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, reg 56; now 2026 regulations, reg 70(1)",
+   "effective": "2008-09-29",
+   "source": "regs96",
+   "effective_basis": "start",
+   "applies_to": "\"to all unitholders\", for each scheme and each financial year",
+   "start_read": "footnote 294: \"Substituted for 'six months' by the SEBI (Mutual Funds) (Third Amendment) Regulations, 2008, w.e.f. 29-9-2008\""
+  },
+  {
+   "id": "r9",
+   "rule": "The portfolio disclosure shows a turnover ratio and an industry name for equity schemes, and average maturity for debt schemes. At first this was part of the half-yearly portfolio.",
+   "instrument": "SEBI circular MFD/CIR/14/18337/2002 of 19 September 2002; now Master Circular 2026, Format 4C, notes 5 and 6",
+   "effective": "2002-09-19",
+   "source": "c2002",
+   "effective_basis": "issue",
+   "applies_to": "equity oriented schemes for turnover and industry; debt oriented schemes for average maturity",
+   "start_read": "the circular prints no separate start; dated by the circular"
+  },
+  {
+   "id": "r10",
+   "rule": "Debt still in default after its maturity date is listed in a note with its ISIN, name, value in the NAV and total due. The note runs until the value counted in the NAV is received or for three years from maturity, whichever is later.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF4/CIR/P/2019/102 of 24 September 2019, para 6.1.5(b); now Master Circular 2026, Format 4C, note 4(a)",
+   "effective": "2019-09-24",
+   "source": "c2019v",
+   "effective_basis": "issue",
+   "applies_to": "\"If a security is in default beyond its maturity date\"",
+   "start_read": "para 13.1 applies paragraph 6 \"with immediate effect\"; dated by the circular"
+  },
+  {
+   "id": "r11",
+   "rule": "A segregated portfolio, bad debt split off from the rest of a scheme, is shown in the monthly portfolio and in the annual report, and its NAV is declared daily.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2018/160 of 28 December 2018, para C.7; now Master Circular 2026 para 5.5.6",
+   "effective": "2018-12-28",
+   "source": "c2018s",
+   "effective_basis": "issue",
+   "applies_to": "schemes that have created a segregated portfolio of debt or money market instruments",
+   "start_read": "the circular prints no separate start; dated by the circular"
+  },
+  {
+   "id": "r12",
+   "rule": "A scheme's debt and money market trades are published daily by settlement date, 15 days late. The delay was 30 days under a circular of 28 February 2012. Trades in shares are not covered.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF4/CIR/P/2020/163 of 1 September 2020; now Master Circular 2026 para 10.15.2",
+   "effective": "2020-10-01",
+   "source": "c2020t",
+   "effective_basis": "start",
+   "applies_to": "\"debt and money market securities transacted (including inter scheme transfers) in its schemes portfolio\"; shares are not covered",
+   "start_read": "para 4: \"This circular shall come in to effect from October 01, 2020\"",
+   "other_dates": "28 February 2012 is the date of the circular that set the older 30-day delay"
+  },
+  {
+   "id": "r13",
+   "rule": "Monthly average assets are published within 7 working days of the month end, split by category, city group, investor type, distributor type and State.",
+   "instrument": "SEBI circular CIR/IMD/DF/05/2014 of 24 March 2014, part A, read with the circular of 2 April 2014; now Master Circular 2026 para 6.6.2",
+   "effective": "2014-04-01",
+   "source": "c2014",
+   "effective_basis": "start",
+   "applies_to": "\"Mutual Funds shall disclose the following on monthly basis\"; the consolidated data is on AMFI's website",
+   "start_read": "part III: \"This circular shall be applicable with effect from April 1, 2014\"",
+   "other_dates": "2 April 2014 is the date of the circular that made the figure an average"
+  },
+  {
+   "id": "r14",
+   "rule": "Votes cast are published each quarter within 10 working days, with the reason for each vote and a summary. A circular of 15 March 2010 had asked for them on the website and in the annual report from the financial year 2010-11.",
+   "instrument": "SEBI circular CIR/IMD/DF/05/2014 of 24 March 2014, part B; now Master Circular 2026 para 7.26.8",
+   "effective": "2014-04-01",
+   "source": "c2014",
+   "effective_basis": "start",
+   "applies_to": "fund houses, for votes in general meetings of \"the investee companies\"",
+   "start_read": "part III: \"This circular shall be applicable with effect from April 1, 2014\"",
+   "other_dates": "15 March 2010 is the date of the older circular"
+  },
+  {
+   "id": "r15",
+   "rule": "Mutual funds, passive schemes included, cast votes on listed matters in the companies they hold: governance and mergers, capital changes, stock option plans, social responsibility, directors and dealings with related parties.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF4/CIR/P/2021/29 of 5 March 2021, as set out in the Master Circular of 27 June 2024, para 6.16.10; the circular itself was not opened",
+   "effective": "2021-04-01",
+   "source": "mc24",
+   "effective_basis": "start",
+   "applies_to": "\"Mutual Funds including their passive investment schemes like Index Funds, Exchange Traded Funds etc.\"; a fund with no economic interest on the day of voting may be exempted",
+   "start_read": "para 6.16.10: \"with effect from April 1, 2021\""
+  },
+  {
+   "id": "r29",
+   "rule": "Voting became compulsory on the remaining resolutions of the companies held. A fund with no economic interest on the day of voting may be exempted.",
+   "instrument": "Master Circular of 27 June 2024, para 6.16.11; now Master Circular 2026 paras 7.26.3 and 7.26.11",
+   "effective": "2022-04-01",
+   "source": "mc24",
+   "effective_basis": "start",
+   "applies_to": "\"Mutual Funds including their passive investment schemes like Index Funds, Exchange Traded Funds etc.\"; a fund with no economic interest on the day of voting may be exempted",
+   "start_read": "para 6.16.11: \"with effect from April 01, 2022\""
+  },
+  {
+   "id": "r16",
+   "rule": "Each fund house keeps a website dashboard of assets, objective, expense ratios, portfolio details and past performance for every scheme.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2016/42 of 18 March 2016, para B.4; now Master Circular 2026 para 6.8.2",
+   "effective": "2016-05-01",
+   "source": "c2016",
+   "effective_basis": "start",
+   "applies_to": "\"Each MF is required to have a dashboard on their website\", for \"each scheme managed by AMC\"",
+   "start_read": "applicability, para 2: \"Para B and D will be effective from May 1, 2016\""
+  },
+  {
+   "id": "r17",
+   "rule": "Equity and debt ETFs and index funds publish monthly their exposure to the top 7 issuers or stocks, the top 7 groups and the top 4 sectors.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DOF2/P/CIR/2022/69 of 23 May 2022, para 2(X); now Master Circular 2026 para 4.5.6",
+   "effective": "2022-07-01",
+   "source": "c2022",
+   "effective_basis": "start",
+   "applies_to": "\"debt and equity ETFs/ Index Funds\", existing and new; gold and silver ETFs are not named",
+   "start_read": "para 3: \"shall come into force with effect from July 01, 2022 and shall also be applicable to all existing ETFs/ Index Funds\""
+  },
+  {
+   "id": "r18",
+   "rule": "The indicative NAV of an ETF is shown on the exchange through trading hours: within 15 seconds for equity ETFs and at least four times a day for debt ETFs. Hybrid ETFs, allowed since the circular of 31 December 2024, also show it at least four times a day.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DOF2/P/CIR/2022/69 of 23 May 2022, para 2(VII); now Master Circular 2026 para 4.5.9",
+   "effective": "2022-07-01",
+   "source": "c2022",
+   "effective_basis": "start",
+   "applies_to": "ETFs only; for gold, silver and international ETFs the figure may rest on the latest available data",
+   "start_read": "para 3: \"shall come into force with effect from July 01, 2022\"",
+   "other_dates": "31 December 2024 is the date of the circular that allowed hybrid ETFs"
+  },
+  {
+   "id": "r24",
+   "rule": "Fund houses publish each month how far their schemes overlap: equity with equity, debt with debt, hybrid with hybrid. Schemes that already existed had until 26 August 2026 to comply with the circular.",
+   "instrument": "SEBI circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026 of 26 February 2026, para 2.6.8; now Master Circular 2026 para 3.8.10",
+   "effective": "2026-02-26",
+   "source": "c2026f",
+   "effective_basis": "start",
+   "applies_to": "\"equity scheme vs other equity schemes, debt scheme vs other debt schemes and hybrid vs other hybrid schemes\"",
+   "start_read": "para 3: \"This circular shall come into force with effect from the date of this circular\"",
+   "other_dates": "26 August 2026 is the last day for existing schemes to comply"
+  },
+  {
+   "id": "r22",
+   "rule": "Fund houses publish stress test results of small cap and mid cap schemes every month.",
+   "instrument": "SEBI email to AMFI of 27 February 2024, item 137 of its policy letters",
+   "effective": "2024-02-27",
+   "source": "l24f",
+   "effective_basis": "issue",
+   "applies_to": "\"small cap and mid-cap schemes\"; other equity schemes are not named",
+   "start_read": "item 137.2 prints no start: \"it has been agreed that AMCs will, on a monthly basis, disclose the stress testing results\"; dated by the email"
+  },
+  {
+   "id": "r21",
+   "rule": "Stress test results are published for the schemes SEBI names, in the form it sets. Monthly results for small cap and mid cap schemes had begun earlier, after an email of 27 February 2024.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, reg 25(31); now 2026 regulations, reg 22(9)(e)",
+   "effective": "2025-04-01",
+   "source": "regs96",
+   "effective_basis": "start",
+   "applies_to": "only the schemes SEBI specifies: \"such schemes as specified by the Board\"",
+   "start_read": "footnote 124: \"Inserted by the Securities and Exchange Board of India (Mutual Funds) (Amendment) Regulations, 2025, w.e.f. 01-04-2025\"",
+   "other_dates": "a separate and earlier step for small and mid cap schemes began by letter of 27 February 2024"
+  },
+  {
+   "id": "r23",
+   "rule": "The information ratio of equity oriented schemes is shown daily with performance.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-PoD-2/P/CIR/2025/6 of 17 January 2025; now Master Circular 2026 para 6.10",
+   "effective": "2025-04-17",
+   "source": "c2025i",
+   "effective_basis": "count",
+   "applies_to": "\"IR disclosure shall be applicable only for equity oriented schemes\"",
+   "start_read": "para 6: \"shall come into force with effect within three months from issuance of this circular\"",
+   "other_dates": "17 April 2025 is FinLit's count of three months from 17 January 2025, the last day"
+  },
+  {
+   "id": "r25",
+   "rule": "Monthly factsheets show Macaulay duration, modified duration, average maturity and yield to maturity separately. AMFI's list of 2007 already named modified duration and average maturity for debt funds.",
+   "instrument": "AMFI Best Practices Guidelines Circular No. 88/2020-21 of 30 July 2020; a best practice of the industry body, not a SEBI rule",
+   "effective": "2020-08-01",
+   "source": "a88",
+   "effective_basis": "start",
+   "applies_to": "\"all AMFI Members\", in the monthly factsheet; the measures are those of debt portfolios",
+   "start_read": "\"Members are requested to adopt the above Best Practice guidelines effective from August 1, 2020\""
+  },
+  {
+   "id": "r26",
+   "rule": "Factsheets follow common headings and one way of working out ratios.",
+   "instrument": "AMFI Best Practices Guidelines Circular No. 14/2007-08 of 25 October 2007, issued at SEBI's wish",
+   "effective": "2007-10-25",
+   "source": "a14",
+   "effective_basis": "issue",
+   "applies_to": "\"all open ended schemes\", in factsheets and newsletters of fund houses",
+   "start_read": "\"with immediate effect\"; dated by the circular"
+  },
+  {
+   "id": "r27",
+   "rule": "In a letter on scheme documents, SEBI told AMFI to include a monthly factsheet, published by fund houses, among the points it clarifies to them.",
+   "instrument": "SEBI letter SEBI/HO/IMD/IMD-RAC-2/P/OW/2024/14312/1 of 12 April 2024, item 143.5 of its policy letters",
+   "effective": "2024-04-12",
+   "source": "l24a",
+   "effective_basis": "issue",
+   "applies_to": "\"Monthly factsheet to be published by AMCs\"",
+   "start_read": "the item prints no start for this point; dated by the letter"
+  },
+  {
+   "id": "r28",
+   "rule": "A fund manager may not take part in any act that results in artificial window dressing of the NAV. The bar began under the 1996 Regulations and was carried into the 2026 Regulations from 1 April 2026.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, Fifth Schedule, Part B, inserted by the Second Amendment Regulations, 2020; now 2026 Regulations, Fourth Schedule, Part B, clause (3)(a)(iii)",
+   "effective": "2020-10-29",
+   "source": "regs96",
+   "effective_basis": "start",
+   "applies_to": "\"Fund Managers\"; it speaks of the NAV and does not name portfolio disclosure dates",
+   "start_read": "footnote 364: \"Inserted by the SEBI (Mutual Funds) (Second Amendment) Regulations, 2020, w.e.f. 29-10-2020\"",
+   "other_dates": "1 April 2026 is the start of the 2026 Regulations"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "US: file Form N-PORT within 45 days of the month end, and make one month in three public, as now, instead of every month as adopted in 2024. No final rule was found in the Federal Register list on 26 December 2026.",
+   "stage": "proposed rule; comments closed on 24 April 2026",
+   "announced": "2026-02-23",
+   "expected": "not announced",
+   "source": "fr26"
+  },
+  {
+   "id": "a2",
+   "change": "US: make every month's holdings public, 60 days after the month end, with filing within 30 days. The amendments of 2024 were put off in April 2025. They stand adopted but not in force: 17 November 2027 for fund groups of $1 billion or more, 18 May 2028 for smaller ones.",
+   "stage": "final rule adopted in 2024, effective date delayed",
+   "announced": "2025-04-22",
+   "expected": "2027-11-17",
+   "source": "fr25"
+  }
+ ],
+ "questions": [
+  {
+   "q": "How often does a fund show what it owns?",
+   "bank_ids": []
+  },
+  {
+   "q": "Where is the portfolio file found?",
+   "bank_ids": []
+  },
+  {
+   "q": "What are a fund's ten largest holdings, and what does each sector weigh?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can a holding's weight rise while the fund sells part of it?",
+   "bank_ids": []
+  },
+  {
+   "q": "Which shares did mutual funds as a group add or cut in a month?",
+   "bank_ids": []
+  },
+  {
+   "q": "How can one see which funds own the most of a company?",
+   "bank_ids": []
+  },
+  {
+   "q": "How is the common part of two funds' portfolios measured?",
+   "bank_ids": []
+  },
+  {
+   "q": "What is the difference between a factsheet and a portfolio statement?",
+   "bank_ids": []
+  },
+  {
+   "q": "Why does an index fund show its full list less often?",
+   "bank_ids": []
+  },
+  {
+   "q": "What does a zero beside a defaulted bond mean?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is the list a picture of what the fund owns today?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/tools/mf-portfolio",
+   "/learn/tools/etf-portfolio",
+   "/learn/tools/mutual-funds-etfs",
+   "/learn/tools/all-my-investments",
+   "/learn/economy/mutual-fund-categories"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "The portfolio statement is a duty under SEBI's rules."
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "On the last day of the month the fund house values each holding and fixes the list."
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "An equity or debt index fund still gives a monthly glimpse"
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Weight = quantity × price ÷ net assets."
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "which took effect on 1 October 2012."
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "No change to the timing or format of India's portfolio disclosure was found"
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "Only the third month is then made public."
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "The statements as on 31 October and 30 November 2026 can be matched row by row."
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "The list turns a label into something that can be tested."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "A share bought on the 5th and sold on the 20th leaves no trace in either month-end list."
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "Quantities against the month before, by ISIN."
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "shows each scheme's category, NAV, size and cost"
+  },
+  "tax": {
+   "status": "not_applicable",
+   "reason": "Publishing or reading a portfolio has no tax effect; tax on fund units is covered on the page on mutual fund taxation, which is linked."
+  }
+ },
+ "glossary": {
+  "Portfolio statement": "The full list of a scheme's holdings on a date, with quantity, value and weight, in SEBI's format.",
+  "Factsheet": "A fund house's monthly summary of a scheme: returns, costs, main holdings and ratios.",
+  "ISIN": "The code that identifies one security, used to match rows between two lists.",
+  "Weight (% to net assets)": "A holding's value divided by the scheme's net assets.",
+  "TREPS": "Overnight lending against government securities, where funds keep ready money.",
+  "Net receivables or payables": "Money due to the scheme less money it owes on the date of the list.",
+  "Arbitrage position": "Shares held against an equal short futures position in the same company.",
+  "Average maturity": "The average time until a debt portfolio's paper falls due, weighted by size.",
+  "Window dressing": "Changing a portfolio just before the date on which it is shown, so that it looks better.",
+  "Portfolio pumping": "Buying more of a share already held on the last day of a period, to lift its price and the fund's result.",
+  "Stress test (small and mid cap funds)": "An estimate of the days needed to sell a half or a quarter of a portfolio under stated assumptions."
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-26",
+  "sources_reread": 55,
+  "calcs_recomputed": 47,
+  "findings": 25,
+  "fixed": 25,
+  "notes": 8,
+  "notes_open": [
+   "The present state of the Franklin Templeton appeals: the tribunal site was closed; the pending status is told from the fund house's document of 30 November 2026.",
+   "EU rules after 31 December 2020: EUR-Lex was closed.",
+   "SEBI circulars from 21 March to 26 October 2026 and orders before 30 September 2026: the listings read do not reach them.",
+   "SEBI circular of 5 March 2021 on votes: not opened; rules r15 and r29 rest on the Master Circular of 27 June 2024.",
+   "SEBI circular of 15 March 2010 on votes: not opened; read through the Master Circular of 7 January 2011.",
+   "The two AMFI circulars of 2015 and 2018 on factsheets, and the studies the US regulator cites: not opened, and the page says so.",
+   "SEBI Master Circular of 20 March 2026 in the second round, the policy letters, and board papers: read as held copies.",
+   "An addendum of 28 July 2022 to the passive funds circular was not opened. The Master Circulars of 2024 and 2026 show no other date for the monthly exposure list or the indicative NAV (rules r17 and r18)."
+  ]
+ },
+ "refresh": {
+  "rule": "Re-read SEBI's circulars on portfolio disclosure each month; replace the two-month example, the factsheet figures and AMFI's stress test rows when newer files are used, all from the same dates.",
+  "every": "month",
+  "next_review": "2027-01-31",
+  "watch": [
+   "SEBI circulars and the next Master Circular, paragraph 6.1 and Format 4C",
+   "The list of permitted indices for passive schemes",
+   "AMFI's stress test page and monthly note",
+   "US SEC: final rule on the February 2026 proposal",
+   "An official order in the Franklin Templeton appeals"
+  ]
+ }
+}
