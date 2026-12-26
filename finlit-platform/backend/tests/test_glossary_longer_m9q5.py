@@ -38,7 +38,8 @@ def test_the_part_asked_for_is_answered_from_the_entries_held():
     fors = [l for l in lines if l.startswith("- For ")]
     assert fors[0].startswith("- For a bank, an insurer or an asset-heavy company: Price-to-book (P/B) is read beside the P/E: Most useful for banks, "
                               "insurers and asset-heavy companies") and fors[0].endswith("[FinLit Glossary: Price-to-book ratio (P/B)]")
-    assert any(l.startswith("- For an IT company: the P/E is the usual reading, against the company's own history and its peers") for l in fors)
+    assert "- For an IT company: compare the P/E with its own history and its industry. [FinLit Glossary: Price-to-earnings ratio (P/E)]" in fors
+    assert not any("usual" in l for l in lines)
     assert not any("the same way" in l or "does not cover" in l for l in fors)
     assert not any(l.startswith("- For ") for l in cards.glossary_card("What is P/E, and how should I interpret it?")["text"].splitlines())
 
@@ -58,7 +59,7 @@ def test_a_kind_no_entry_covers_is_said_plainly():
 def test_with_the_switch_on_the_answer_to_the_part_asked_stays(monkeypatch):
     monkeypatch.setenv("ASK_EXPLAIN", "on")
     c = cards.glossary_card(Q5)
-    assert "Price-to-book (P/B) is read beside the P/E" in c["text"] and "the P/E is the usual reading" in c["text"]
+    assert "Price-to-book (P/B) is read beside the P/E" in c["text"] and "compare the P/E with its own history and its industry" in c["text"]
 
 
 class _Redis:
@@ -90,3 +91,13 @@ async def test_the_card_chain_answers_q5_with_the_definition(monkeypatch, explai
     got = await cards.card_for(_Store(), _GW(), Q5, ["free"])
     C._cache.update(at=0.0, names=[], symbols=set())
     assert got is not None and got["kind"] == "define"
+
+
+@pytest.mark.parametrize("q, it", [("What is a P/E ratio and how should I read it for an IT company?", True),
+                                   ("What is a P/E ratio and how should I read it for it services firms?", True),
+                                   ("What is a P/E ratio and how should I read it for a software maker?", True),
+                                   ("What is a P/E ratio and how should I read it for a company when it grows?", False),
+                                   ("What is a P/E ratio and how should I read it for a company if it is small?", False)])
+def test_the_it_line_only_for_an_it_company_never_the_word_it(q, it):
+    lines = cards.glossary_card(q)["text"].splitlines()
+    assert any(l.startswith("- For an IT company:") for l in lines) is it, q

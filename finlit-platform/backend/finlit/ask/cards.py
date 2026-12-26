@@ -243,9 +243,9 @@ READ_KINDS: Tuple[Tuple[re.Pattern, str, Tuple[Tuple[str, str, str], ...]], ...]
     (re.compile(r"\b(?:banks?|lenders?|nbfcs?|finance compan(?:y|ies)|insurers?|insurance compan(?:y|ies)|asset[- ]heavy)\b", re.I),
      "a bank, an insurer or an asset-heavy company",
      (("pricetobookratiopb", "why", "Price-to-book (P/B) is read beside the P/E"), ("bookvalue", "why", "Book value"))),
-    (re.compile(r"\b(?:it compan(?:y|ies)|it services|software|technology compan(?:y|ies)|tech compan(?:y|ies)|it)\b", re.I),
-     "an IT company", (("pricetoearningsratiope", "", "the P/E is the usual reading, against the company's own history and its peers "
-                       "(how to read it, above)"),)),
+    # "IT" only in capitals, or "IT company / IT services" in any case: never the word "it" ("for a company when it grows")
+    (re.compile(r"\bIT\b|\b(?i:it)\s+(?i:compan(?:y|ies)|services|sector|firms?)\b|\b(?i:software|technology compan(?:y|ies)|tech compan(?:y|ies))\b"),
+     "an IT company", (("pricetoearningsratiope", "", "compare the P/E with its own history and its industry"),)),
     (re.compile(r"\b(?:fast[- ]growing|high[- ]growth|growth compan(?:y|ies)|growth stocks?)\b", re.I),
      "a fast-growing company", (("pegratio", "why", "The PEG ratio"),)),
 )
