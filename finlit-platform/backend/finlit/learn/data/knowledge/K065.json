@@ -11,7 +11,7 @@
    "key": "summary",
    "title": "Executive summary",
    "access": "free",
-   "lead": "On 25 September 2026 one equity scheme's IDCW option declared ₹1.10 a unit; its NAV went from ₹23.1933 to ₹21.8212 on the next NAV date, a market fall of 1.17% plus the ₹1.10 itself.",
+   "lead": "In Growth, gains or losses stay in the unit price; in IDCW, part of the investor's money may be paid out, cutting the price by that amount. On AMFI's NAVs, September 2024 to December 2026, one scheme lost 9.43% either way, payouts reinvested, before tax.",
    "body_html": "<p>A mutual fund scheme usually offers two options over one portfolio. In the Growth option, whatever the scheme earns stays inside the net asset value (NAV, the price of one unit). In the IDCW option, short for Income Distribution cum Capital Withdrawal and called the dividend option until April 2021, the trustees may from time to time pay part of the NAV to the holder. The money is the holder's own: it leaves the NAV by the same amount as it reaches the bank account.</p><p>Real NAVs show it exactly. Franklin India Dividend Yield Fund, used here only as a data example, made five payouts between September 2024 and September 2026, ₹5.35 a unit in all. With each payout put back at the next NAV, ₹1,00,000 became ₹90,570, a loss of 9.43%. The Growth option of the same plan lost 9.43%. The payouts added nothing to the return and took nothing from it, before tax and stamp duty.</p><p>Tax is what separates the two. An IDCW is added to the holder's income in the year it is paid and taxed at the holder's own rate, with 10% deducted at source once the income crosses ₹10,000. From 1 April 2026 no expense, not even interest on borrowed money, may be deducted against it where it is taxed as income from other sources. A Growth holder has no income to report until units are redeemed, and then only the gain counts.</p><p>The rules follow from the capital inside the payout. A payout may come only from realised surplus, never from unrealised gains. For an unlisted scheme the notice must say in bold that the NAV will fall. The money is due within 7 working days of the record date, and late money earns 15% a year from the fund house. No payout is assured, in amount or in timing.</p><p>This document explains the NAV arithmetic, the sub-options, the rules in force, the tax, and six dated cases. It describes how the two options work; it takes no view on any scheme or on which option suits a reader.</p>"
   },
   {
@@ -4557,8 +4557,8 @@
   "date": "2026-12-26",
   "sources_reread": 67,
   "calcs_recomputed": 127,
-  "findings": 56,
-  "fixed": 56,
+  "findings": 60,
+  "fixed": 60,
   "notes": 25,
   "notes_open": []
  }
