@@ -227,6 +227,74 @@ _live_seq = itertools.count()
 # parts it fetches in parallel (asyncio.gather) inherit it, and nothing outside that task sees it.
 PREWARM: ContextVar[bool] = ContextVar("finedge_prewarm", default=False)
 
+# 26 Dec 2026 (task #938): about 670 of 852 build runs in 7 days ended at ingest-all's per-company cap, and a cut build threw away every part it
+# had fetched (the bundle is gathered in memory and asyncio.wait_for cancels it), so the next try asked for all of them again and a company that
+# needs more than the cap at a throttled pace could never finish. While ingest-all builds a company, each part it is answered is kept (KEEP_PARTS,
+# set per company by worker.ingest_many) and the next try of a company whose last run was cut takes them instead of asking again.
+KEEP_PARTS_S = 12 * 3600                                     # a kept part is used at most this long after it was fetched, then expires
+NEVER_KEPT = frozenset({"quote", "daily_quotes", "daily_price_ratios"})   # prices and quotes: always asked live, never from a kept copy
+
+
+class PartKeeper:
+    """The parts one company's build was answered, kept in Redis by the exact request (path and parameters, the key left out), so a consolidated
+    answer never serves a standalone request; each with its fetch time, gzip-compressed, expiring after KEEP_PARTS_S. `read` is True only for a
+    company whose last run was cut at the cap: the others always ask live (and still keep what they fetch, for their own next try). Never raises:
+    Redis is a convenience here, the build goes on without it."""
+
+    INDEX = "ingest:parts:{symbol}"
+    PART = "ingest:part:{symbol}:{req}"
+
+    def __init__(self, redis: Any, symbol: str, read: bool, now: Any = time.time):
+        self.redis, self.symbol, self.read, self._now = redis, symbol.strip().upper(), bool(read), now
+        self.reused = self.fetched = 0
+
+    def _key(self, path: str, params: Optional[Dict[str, Any]]) -> str:
+        import hashlib
+        p = {str(k): str(v) for k, v in (params or {}).items() if str(k).lower() != "token"}
+        req = hashlib.sha1(json.dumps([path, sorted(p.items())]).encode()).hexdigest()   # nosec B324 - a cache key, not security
+        return self.PART.format(symbol=self.symbol, req=req)
+
+    async def get(self, name: str, path: str, params: Optional[Dict[str, Any]]) -> Optional[Any]:
+        if not self.read or name in NEVER_KEPT or self.redis is None:
+            return None
+        try:
+            raw = await self.redis.get(self._key(path, params))
+            if not raw:
+                return None
+            kept = json.loads(gzip.decompress(raw if isinstance(raw, (bytes, bytearray)) else str(raw).encode("latin-1")))
+            if kept.get("symbol") != self.symbol or self._now() - float(kept.get("at") or 0) > KEEP_PARTS_S:
+                return None
+            return kept.get("body")
+        except Exception:
+            return None
+
+    async def put(self, name: str, path: str, params: Optional[Dict[str, Any]], body: Any) -> None:
+        if name in NEVER_KEPT or self.redis is None or body is None:
+            return
+        try:
+            key = self._key(path, params)
+            raw = gzip.compress(json.dumps({"symbol": self.symbol, "part": name, "at": self._now(), "body": body}).encode(), 6)
+            await self.redis.set(key, raw, ex=KEEP_PARTS_S)
+            index = self.INDEX.format(symbol=self.symbol)
+            await self.redis.sadd(index, key)
+            await self.redis.expire(index, KEEP_PARTS_S)
+        except Exception:   # nosec B110 - the part is in the build anyway; only its next try would ask for it again
+            pass
+
+    async def clear(self) -> None:
+        """A build that finished needs no kept parts: the next build asks live."""
+        if self.redis is None:
+            return
+        try:
+            index = self.INDEX.format(symbol=self.symbol)
+            keys = list(await self.redis.smembers(index) or [])
+            await self.redis.delete(*keys, index) if keys else await self.redis.delete(index)
+        except Exception:   # nosec B110 - they expire by themselves
+            pass
+
+
+KEEP_PARTS: ContextVar[Optional[PartKeeper]] = ContextVar("finedge_keep_parts", default=None)
+
 
 class LiveUnknown(Exception):
     """The live marks could not be read (Redis down): the capture treats it as a live call in flight and holds (fail safe)."""
@@ -533,11 +601,21 @@ class FinEdgeClient:
         return response.status_code, response.content
 
     async def _fetch_many(self, requests: Dict[str, Tuple[str, Dict[str, Any], float]], low: bool = False, on_part=None) -> Tuple[Dict[str, Any], Dict[str, str]]:
+        keeper = KEEP_PARTS.get()
+
         async def one(key, spec):
             path, params, timeout = spec
             got, err = None, None
             try:
-                got = await (self.get(path, params, timeout, low=True) if low else self.get(path, params, timeout))
+                kept = await keeper.get(key, path, params) if keeper is not None else None
+                if kept is not None:
+                    got = kept
+                    keeper.reused += 1
+                else:
+                    got = await (self.get(path, params, timeout, low=True) if low else self.get(path, params, timeout))
+                    if keeper is not None and got is not None:
+                        keeper.fetched += 1
+                        await keeper.put(key, path, params, got)
             except FinEdgeError as exc:
                 log.info("finedge %s failed: %s", key, exc)
                 err = "keep" if getattr(exc, "keep_last_good", False) else str(exc.status or "error")
