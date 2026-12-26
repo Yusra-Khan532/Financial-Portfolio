@@ -14,6 +14,7 @@ from datetime import date, datetime, timedelta, timezone
 
 import pytest
 
+from finlit.world.offload import api as oapi
 from finlit.world.offload import client, dispatch, ledger, tasks
 from test_integration import store  # noqa: F401  (fixture)
 from test_world_offload import KEY, export_url, http, ledger_row, oapp  # noqa: F401  (fixture)
@@ -271,3 +272,30 @@ async def test_a_kept_file_from_an_earlier_day_is_never_served_as_todays(oapp, m
     # an unreadable kept value: built here too
     await st.redis.set("offload:export:world-betas:github-5555555-1", b"no header line")
     assert (await ledger.stored_export(st.redis, "world-betas", "github-5555555-1")) == (None, "the kept file could not be read")
+
+
+@pytest.mark.asyncio
+async def test_the_export_logs_the_registry_s_task_name_never_the_request_s_text(oapp, monkeypatch, caplog):  # noqa: F811
+    # CodeQL "Log Injection" (train 36A, 26 Dec 2026): the task in the address went into the log lines; now the registry's own name does
+    st = oapp.state.store
+    async with st.pool.acquire() as conn:
+        await conn.execute("DELETE FROM offload_runs")
+    calls = []
+    spec = replace(tasks.TASKS["world-betas"], precompute=True, export=_export_counting(calls))
+    monkeypatch.setitem(tasks.TASKS, "wb-alias", spec)                   # the address says "wb-alias"; the registry's task is named world-betas
+    monkeypatch.setattr(oapi, "SLOW_EXPORT_S", -1.0)                     # every export is "slow": the line is always written
+    await st.redis.set("offload:export:wb-alias:github-6666666-1", b'{"builtOn": "2000-01-01", "inputs": 1}\nold')
+    with caplog.at_level(logging.WARNING, logger="finlit.world.offload"):
+        async with http(oapp) as c:
+            r = await c.get(export_url(task="wb-alias", run="github-6666666-1"))
+    assert r.status_code == 200
+    lines = [m for m in caplog.messages if m.startswith("offload export ")]
+    assert len(lines) == 2 and all(m.split()[2].rstrip(":") == "world-betas" for m in lines)       # the kept-file line and the slow line
+    assert not any("wb-alias" in m for m in caplog.messages)                                         # the request's text is never logged
+    assert all("\n" not in m and "\r" not in m for m in lines)
+    # a name the registry does not hold never reaches a log line: refused before
+    caplog.clear()
+    with caplog.at_level(logging.WARNING, logger="finlit.world.offload"):
+        async with http(oapp) as c:
+            r = await c.get("/api/world/offload/export/x%0Aforged%20line?run=github-1-1&exp=1&sig=x")
+    assert r.status_code == 404 and not [m for m in caplog.messages if "forged" in m]
