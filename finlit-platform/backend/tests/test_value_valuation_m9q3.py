@@ -1,0 +1,84 @@
+"""M9 Q3 (the owner's 25 Dec member run; the coordinator's train-36 queue, item 1): "Is Asian Paints expensive right now compared with its own
+history and its peers?" No card answered it: the value card read "expensive ... compared with its own 10-year average P/E" but not "its own
+history and its peers", which names no measure. The run's FIX: the P/E against its own past (the five-year median) and a table with its peers.
+The card now reads "expensive", "valuation" or "valued" against the company's history and/or its peers as P/E against both: the P/E now, each
+year held with their average and the distance from it, and the peers' P/E side by side. It never says expensive or cheap; "undervalued",
+"overvalued", "cheap", "should I buy" stay views (no card). Made-up figures."""
+from __future__ import annotations
+
+import pytest
+
+from finlit.ask import valuecards as V
+from test_value_cards import RAT, _ratios, _stock
+from test_ask import FakeGateway
+
+Q3 = "Is Asian Paints expensive right now compared with its own history and its peers?"
+WORDINGS = [Q3,
+            "How does Asian Paints' valuation compare with its own past and with its peers?",
+            "Asian Paints valuation versus its history and its peers",
+            "Is Asian Paints expensive compared with its peers and its own past?",
+            "Is Asian Paints richly valued relative to its history and its competitors?",
+            "How expensive is Asian Paints against its own history and its peers?"]
+
+
+@pytest.mark.parametrize("q", WORDINGS)
+def test_the_owners_wording_and_five_others_are_read(q):
+    assert V.asks_value(q) == "valuation"
+
+
+@pytest.mark.parametrize("q", ["Is Asian Paints undervalued compared with its history?", "Is Asian Paints cheap against its peers?",
+                               "Should I buy Asian Paints, is it expensive against its peers?", "Which paint stock is the most expensive?",
+                               "Is the Nifty expensive compared with its history?", "Is Asian Paints expensive?"])
+def test_views_markets_lists_and_no_basis_stay_out(q):
+    assert V.asks_value(q) is None
+
+
+@pytest.mark.parametrize("q", ["Is Nestle India expensive compared with its own 10-year average P/E?", "Show the company's P/E history"])
+def test_the_pe_history_ask_is_unchanged(q):
+    assert V.asks_value(q) == "pe_history"
+
+
+def gw():
+    rows = [["ASIANPAINT", "Asian Paints Ltd"], ["BERGEPAINT", "Berger Paints India Ltd"], ["KANSAINER", "Kansai Nerolac Paints Ltd"]]
+    return FakeGateway({"/api/stocks/search-index": {"rows": rows},
+                        "/api/stocks/ASIANPAINT": _stock("Asian Paints Ltd"), "/api/stocks/ASIANPAINT/ratios": RAT,
+                        "/api/stocks/ASIANPAINT/peers": {"symbols": ["ASIANPAINT", "BERGEPAINT", "KANSAINER"]},
+                        "/api/stocks/BERGEPAINT": _stock("Berger Paints India Ltd"), "/api/stocks/BERGEPAINT/ratios": _pe(55.2),
+                        "/api/stocks/KANSAINER": _stock("Kansai Nerolac Paints Ltd"), "/api/stocks/KANSAINER/ratios": _pe(38.4)})
+
+
+def _pe(v):
+    r = _ratios(1.0)
+    r["latest"] = {"pe": {"value": v, "unit": "x", "period": "TTM", "label": "P/E"}}
+    return r
+
+
+@pytest.fixture(autouse=True)
+def _fresh_names():
+    from finlit.ask import companies
+    companies._cache.update(at=0.0, names=[], symbols=set())
+
+
+@pytest.mark.parametrize("q", WORDINGS)
+async def test_the_card_pe_against_its_own_years_and_its_peers_never_a_verdict(q):
+    c = await V.value_card(gw(), q)
+    lines = c["text"].splitlines()
+    assert lines[0] == "Asian Paints Ltd (ASIANPAINT): its P/E against its own past and its peers, from FinLit's company reports:"
+    assert lines[1].startswith("- P/E now: 70.00× (TTM)")
+    assert any(l.startswith("- Average of those 9 years (FY17 to FY26): ") and "the P/E now is" in l for l in lines)
+    assert "| Company | P/E | Period |" in lines
+    assert "| Berger Paints India Ltd (BERGEPAINT) | 55.20× | TTM |" in lines and "| Kansai Nerolac Paints Ltd (KANSAINER) | 38.40× | TTM |" in lines
+    assert any(l.startswith("- Against its peers: the P/E now is higher than 2 of the 2 peers shown") for l in lines)
+    low = c["text"].lower()
+    assert "expensive" not in low and "cheap" not in low and "undervalued" not in low and "overvalued" not in low
+    assert c["kind"] == "value" and c["subject"] == {"kind": "company", "id": "ASIANPAINT"}
+
+
+async def test_with_no_pe_years_held_as_on_live_data_the_pe_now_and_the_peers_stand():
+    g = gw()
+    g.answers["/api/stocks/ASIANPAINT/ratios"] = {**RAT, "valuationHistory": {"periods": [], "rows": {}}}    # live Maruti, 26 Dec 2026: none held
+    c = await V.value_card(g, Q3)
+    lines = c["text"].splitlines()
+    assert lines[1].startswith("- P/E now: 70.00× (TTM)")
+    assert lines[2].startswith("- P/E by financial year: FinLit's company report holds none for this company, so no average is worked out")
+    assert "| Berger Paints India Ltd (BERGEPAINT) | 55.20× | TTM |" in lines
