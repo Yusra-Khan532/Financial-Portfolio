@@ -59,3 +59,16 @@ def test_the_sme_offer_for_sale_framework_is_given_and_the_faq_keeps_the_questio
     faq = next(s for s in d["sections"] if s["key"] == "faq")["body_html"]
     assert re.findall(r"<summary>(.*?)</summary>", faq) == ["What did SEBI change at its latest board meeting?", "What are SEBI's new SME IPO rules?"]
     assert "none was notified as of 24 Dec 2026, so today's rules still apply" in faq
+
+
+def test_the_monitoring_agency_scope_reads_the_same_everywhere_and_no_template_mark_is_left():
+    """Coordinator, 26 Dec 2026: the summary and the FAQ said "for every issue" while the table and the section said "every issue but an offer
+    for sale"; the release (3.1) excludes an offer for sale by selling shareholders. And the last FAQ answer printed "(SEBI, {D})"."""
+    d, _ = _doc()
+    t = json.dumps([d["meta"], d["sections"]], ensure_ascii=False) + json.dumps(content.stored("B86"), ensure_ascii=False)
+    raw = json.loads(open(content.pack.concept_files()["B86"], encoding="utf-8").read())
+    t += json.dumps(raw["ai_answers"], ensure_ascii=False)
+    assert not re.search(r"every issue(?! but an offer for sale)", t)
+    assert len(re.findall(r"every issue but an offer for sale", t)) >= 4
+    assert "{D}" not in t and "(SEBI, 22 Dec 2026)." in t
+
