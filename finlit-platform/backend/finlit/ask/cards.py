@@ -223,18 +223,23 @@ def term_written_otherwise(t: str) -> Optional[Dict[str, Any]]:
 
 
 # M9 Q5: a sentence before the question that only says who is asking ("I am new to investing.", "As a beginner,") is not part of the term
-_WHO_ASKS = re.compile(r"^(?:(?:i\s*am|i'm|im)\s+(?:new\s+to\s+(?:investing|investment|the\s+(?:stock\s+)?market|stocks|markets)|a\s+(?:complete\s+)?"
-                       r"(?:beginner|new\s+investor|first[- ]time\s+investor|student))|as\s+a\s+(?:complete\s+)?(?:beginner|new\s+investor|"
-                       r"first[- ]time\s+investor|student))\s*[.,:;!]?\s+", re.I)
-_READ_FOR = re.compile(r"\bhow\s+(?:should|do|can|would|to)\s+(?:i\s+|you\s+|we\s+|one\s+)?(?:read|use|interpret|look\s+at)\s+(?:it|them)\s+for\s+"
-                       r"(?P<f>[^?]{2,80}?)\s*\??$", re.I)
+# Both read the question with its spaces collapsed once (read_for, define_term), so plain single spaces, no whitespace quantifiers (CodeQL)
+_WHO_ASKS = re.compile(r"^(?:(?:i ?am|i'm|im) (?:new to (?:investing|investment|the (?:stock )?market|stocks|markets)|a (?:complete )?"
+                       r"(?:beginner|new investor|first[- ]time investor|student))|as a (?:complete )?(?:beginner|new investor|"
+                       r"first[- ]time investor|student))[.,:;!]? ", re.I)
+_READ_FOR = re.compile(r"\bhow (?:should|do|can|would|to) (?:(?:i|you|we|one) )?(?:read|use|interpret|look at) (?:it|them) for ", re.I)
 
 
 def read_for(question: str) -> Optional[str]:
     """The part a definition question asks the reading 'for' ("an Indian bank versus an IT company"), which the Glossary entry does not answer
     (M9 Q5). Pure: tested."""
-    m = _READ_FOR.search(" ".join((question or "").split()))
-    return m.group("f").strip() if m else None
+    q = " ".join((question or "").split())
+    m = _READ_FOR.search(q)
+    if not m:
+        return None
+    rest = q[m.end():].rstrip()
+    rest = rest[:-1].rstrip() if rest.endswith("?") else rest
+    return rest if 2 <= len(rest) <= 80 and "?" not in rest else None      # the part runs to the end, as before, without a pattern over it
 
 
 # M9 Q5 (the coordinator, 26 Dec 2026): how a valuation ratio is read for a kind of company, from the Glossary entries that say it. Each kind
