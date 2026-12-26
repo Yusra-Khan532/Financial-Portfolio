@@ -10,7 +10,7 @@ import { sendContact } from "../../lib/siteApi";
 import { useDocTitle } from "../../lib/title";
 import { initLanding926, type Article } from "./behaviour";
 import { withFigures } from "./figures";
-import { viewOf } from "./views";
+import { siteLink, viewOf } from "./views";
 import PAGE from "./page.html?raw";
 import CONTACT from "./contact.html?raw";
 import ARTICLES from "./articles.json?raw";
@@ -77,6 +77,17 @@ export default function Landing926({ tour, live, member }: { tour: { src: string
     return () => { parts.current = null; p.stop(); };
   }, []);
 
+  const running = useRef(false);   // golive.js is running and opens the page's links itself; until then this does (task #666)
+  const { navigate } = live;
+  useLayoutEffect(() => {
+    const open = (e: MouseEvent) => {
+      const to = running.current ? null : siteLink(e);
+      if (to) { e.preventDefault(); navigate(to); }
+    };
+    document.addEventListener("click", open);
+    return () => document.removeEventListener("click", open);
+  }, [navigate]);
+
   // S6 (task #666): the parts on live data (golive.js) are fetched after the first view and run once the page has loaded and drawn two more frames, so
   // the tour's poster is on screen before that work starts.
   useEffect(() => {
@@ -87,8 +98,8 @@ export default function Landing926({ tour, live, member }: { tour: { src: string
       if (document.readyState === "complete") frames(); else window.addEventListener("load", frames, { once: true });
       cancelWait = () => window.removeEventListener("load", frames);
     });
-    void Promise.all([code, drawn]).then(([{ initGoLive }]) => { if (gone) return; stop = initGoLive(live); place(false); });
-    return () => { gone = true; cancelWait(); cancelAnimationFrame(frame); stop?.(); };
+    void Promise.all([code, drawn]).then(([{ initGoLive }]) => { if (gone) return; stop = initGoLive(live); running.current = true; place(false); });
+    return () => { gone = true; running.current = false; cancelWait(); cancelAnimationFrame(frame); stop?.(); };
   }, [live]);   // eslint-disable-line react-hooks/exhaustive-deps -- place() reads the address of the moment it runs
 
   // each view opens at its top, or at the part the address names; again once the plan table is drawn (it changes the height above #business)
