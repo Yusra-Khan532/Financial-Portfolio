@@ -20,6 +20,7 @@ import pytest
 from finlit.ask import api as ask_api, engine as engines, openai_engine as OE, service, tools as T
 from test_ask import RATIOS, FakeClient, FakeGateway, ask, events_of  # noqa: F401
 from test_ask_answer_v2 import admin_with_mfa
+from conftest import TEST_BUDGETS
 from test_auth import anon, app, signed_in  # noqa: F401
 from test_integration import ingested, store  # noqa: F401
 
@@ -241,7 +242,9 @@ async def run_engine(engine, cfg, claude, oa, st=None):
     async def emit(e, d):
         events.append((e, d))
     msgs = service.build_messages([], "What is P/E?", None, "silver")
-    res = await engines.answer(engine, st, cfg, FakeGateway({}), msgs, emit, None, "low", lambda key: claude)
+    # since 24 Dec 2026 the daily cap fails closed: a stand-in needs a budget and a readable spend, as the live switch has (tests/test_writer_cap.py)
+    res = await engines.answer(engine, st, {"budgets": dict(TEST_BUDGETS), **cfg}, FakeGateway({}), msgs, emit, None, "low", lambda key: claude,
+                               spent={e: 0.0 for e in engines.ENGINES})
     return res, events
 
 

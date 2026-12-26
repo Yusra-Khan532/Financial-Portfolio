@@ -57,6 +57,9 @@ REASONS = {
     "local_mode": "outside AI is switched off for this feature (local mode)",
     "budget": "every engine with a key reached its daily budget (Console > FinLit AI > Engine)",
     "own_data": "the question is about the member's own lists or account, answered on FinLit's own server (account data stays home)",
+    "no_budget": "no daily budget is set for an engine with a key: set a daily budget first (Console > FinLit AI > Engine)",
+    "no_price": "no price is known for the engine's model, so its cost cannot be capped: no outside answer starts (choose a model in the list)",
+    "spend_unknown": "today's spend could not be read, so no outside answer starts (the daily cap fails closed)",
     "withdrawn": "the answer read like advice and was withdrawn",
     "withheld": "a Global Desk answer failed the desk's wording check",
     "allowance_used": "the month's questions were used up",
@@ -96,6 +99,8 @@ def _today(tz) -> str:
 
 def reason_of(exc: BaseException) -> str:
     """The reason code of a provider or internal error. Named by class name, so the SDKs need not be loaded to tell them apart."""
+    if getattr(exc, "reason_code", None) in REASONS:          # engine.Capped: the daily cap's own reason
+        return str(exc.reason_code)                            # type: ignore[attr-defined]
     names = {c.__name__ for c in type(exc).__mro__}
     if "RateLimitError" in names:
         return "busy"
