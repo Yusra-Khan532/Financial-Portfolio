@@ -7,7 +7,8 @@ finlit/learn/data/knowledge_instruments.csv without touching the answers already
 
 One row per source address (finlit.learn.knowledge.instrument_key). Columns: url, title, published, publisher, docs, rules, owner, status,
 now_carried_by, evidence, checked_by, checked_on, tried. status is one of finlit.learn.knowledge.INSTRUMENT_STATUS, or empty (not yet
-checked); now_carried_by names what carries the duty now (for amended, consolidated, replaced); evidence is the primary source and the
+checked); now_carried_by names what carries the duty now (for amended, consolidated, replaced); now_cite, for consolidated, the
+form(s) a rule must name ('|'-separated, e.g. 'ICDR Regulations, 2018|Regulations 2018'; default now_carried_by); evidence is the primary source and the
 paragraph that settles it; tried, for cant_tell, says what was tried. owner: KC-PLAN for an instrument two or more documents cite or that a
 pilot cites; otherwise the lane of the one document that cites it (knowledge_docs.csv wave and lane map below).
 """
@@ -21,7 +22,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from finlit.learn import knowledge  # noqa: E402
 
-COLUMNS = ["url", "title", "published", "publisher", "docs", "rules", "owner", "status", "now_carried_by", "evidence", "checked_by",
+COLUMNS = ["url", "title", "published", "publisher", "docs", "rules", "owner", "status", "now_carried_by", "now_cite", "evidence", "checked_by",
            "checked_on", "tried"]
 PILOTS = {"K039", "K062", "K084", "K190", "K194", "K196"}
 LANES = (("KC-1", 40, 61, {"K188", "K198"}), ("KC-2", 63, 83, {"K197"}), ("KC-3", 85, 98, {"K195"}))

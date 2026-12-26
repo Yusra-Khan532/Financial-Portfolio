@@ -123,7 +123,6 @@ NAMED = re.compile(r"\b(?:T\s?\+\s?\d|Tier[- ]\d|Category[- ](?:I{1,3}|\d)|Basel
 
 
 # ------------------------------------------------------------------------------------------------ the list
-@lru_cache(maxsize=1)
 def instrument_key(url: str) -> str:
     """A source address as the instrument register keys it: no fragment, no trailing slash."""
     return (url or "").split("#")[0].strip().rstrip("/")
@@ -136,6 +135,17 @@ def instruments(path: Optional[Path] = None) -> Dict[str, Dict[str, str]]:
         return {}
     with p.open(newline="", encoding="utf-8") as fh:
         return {instrument_key(r["url"]): r for r in csv.DictReader(fh)}
+
+
+def _cites_now(r: Dict[str, Any], row: Dict[str, str]) -> bool:
+    """Whether a rule names what carries its consolidated instrument now: one of the register's now_cite forms ('|'-separated; default the
+    now_carried_by text itself) appears in the rule or its instrument, case and spacing aside."""
+    if not (row.get("now_carried_by") or "").strip():
+        return False
+    norm = lambda t: re.sub(r"\s+", " ", (t or "").lower()).strip()
+    text = norm((r.get("rule") or "") + " " + (r.get("instrument") or ""))
+    forms = [norm(f) for f in (row.get("now_cite") or row.get("now_carried_by") or "").split("|") if f.strip()]
+    return any(f in text for f in forms)
 
 
 def instrument_faults(doc: Dict[str, Any], register: Dict[str, Dict[str, str]]) -> Tuple[List[str], List[str]]:
@@ -155,6 +165,10 @@ def instrument_faults(doc: Dict[str, Any], register: Dict[str, Dict[str, str]]) 
         status = (row.get("status") or "").strip()
         if not status:
             warn.append(f"instrument: {r.get('id')} rests on {r.get('source')}, which the instrument register has not yet checked")
+        elif status == "consolidated" and not r.get("history") and not _cites_now(r, row):
+            # the coordinator (26 Dec 2026): a rule on a consolidated circular also names what carries it now, or it fails like "replaced"
+            err.append(f"instrument: {r.get('id')} rests on {r.get('source')}, which the register marks consolidated into"
+                       f" {row.get('now_carried_by') or '(not named)'}: the rule's text or instrument must name that text too")
         elif status in INSTRUMENT_DEAD and not r.get("history"):
             now = (row.get("now_carried_by") or "").strip()
             err.append(f"instrument: {r.get('id')} rests on {r.get('source')}, which the instrument register marks {status}"
@@ -164,6 +178,7 @@ def instrument_faults(doc: Dict[str, Any], register: Dict[str, Dict[str, str]]) 
     return err, warn
 
 
+@lru_cache(maxsize=1)
 def registry() -> Tuple[Dict[str, str], ...]:
     """The K document list (data/knowledge_docs.csv): doc_id, category_no, category, category_slug, slug, path, title, wave, bank_primary,
     synonyms (';'-separated: the words members type for the page, 4 to 8 for a written document; see synonym_faults)."""

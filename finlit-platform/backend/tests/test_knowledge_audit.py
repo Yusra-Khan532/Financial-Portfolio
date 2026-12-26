@@ -702,8 +702,16 @@ def test_a_rule_on_a_replaced_or_withdrawn_instrument_fails_unless_told_as_histo
     rule["history"] = True
     assert k.instrument_faults(d, reg) == ([], [])
     rule.pop("history")
-    reg[k.instrument_key(url)]["status"] = "consolidated"
+    # consolidated (the coordinator, 26 Dec 2026): fine only if the rule names what carries it now; otherwise it fails like replaced
+    reg[k.instrument_key(url)].update(status="consolidated", now_carried_by="SEBI (ICDR) Regulations, 2018", now_cite="ICDR Regulations, 2018|Regulations 2018")
+    rule["instrument"] = "Old guideline, now ICDR Regulations, 2018, reg 32"
     assert k.instrument_faults(d, reg) == ([], [])
+    rule["instrument"] = "Old guideline of 2009"
+    rule["rule"] = "A rule that says nothing of what carries it now."
+    err, _ = k.instrument_faults(d, reg)
+    assert err and "consolidated" in err[0]
+    reg[k.instrument_key(url)]["now_carried_by"] = ""
+    assert k.instrument_faults(d, reg)[0]
     reg[k.instrument_key(url)]["status"] = ""
     err, warn = k.instrument_faults(d, reg)
     assert not err and "not yet checked" in warn[0]
