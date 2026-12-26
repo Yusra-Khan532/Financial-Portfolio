@@ -371,6 +371,7 @@ def test_kcalc_examples_match_hand_checked_values():
     assert kcalc.slab_charge(300, [[500, 0.02], [None, 0.01]])["charge"] == 6 and kcalc.total([1.5, 2.5, 6]) == 10
     with pytest.raises(ValueError):
         kcalc.slab_charge(1000, [[500, 0.02]])
+    assert round(kcalc.share_of(10, 0.35), 6) == 3.5 and kcalc.share_of(1000, 0.24) == 240
     assert kcalc.amount_for(150, 20) == 3000 and kcalc.amount_for(2, 151) == 302 and round(kcalc.amount_for(0.07, 14), 2) == 0.98
 
 
