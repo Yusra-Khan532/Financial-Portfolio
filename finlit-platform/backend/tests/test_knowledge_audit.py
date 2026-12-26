@@ -613,3 +613,5 @@ def test_a_synonym_on_three_pages_or_naming_another_topic_is_a_fault():
     assert any("names another page's topic (X1)" in f for f in knowledge.synonym_faults(other))
     other[0]["synonyms"] = ["Dividends"]
     assert any("(X2)" in f for f in knowledge.synonym_faults(other))
+    other[0]["synonyms"] = ["OND"]                              # inside "bond"
+    assert any("short synonym 'OND'" in f for f in knowledge.synonym_faults(other))
