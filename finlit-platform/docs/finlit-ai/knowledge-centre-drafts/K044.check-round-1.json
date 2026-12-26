@@ -1,0 +1,210 @@
+{
+ "doc_id": "K044",
+ "checked": "2026-12-24",
+ "sources_reread": 72,
+ "calcs_recomputed": 52,
+ "calcs_note": "52 of 52 compute as printed; h9 has a wrong input (F1).",
+ "sources_note": "70 primary sources and the 2 FinLit index pages, all opened fresh. s80 is this document's own address and was not opened.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "error",
+   "where": "facts g1, g90; how, Step 5; calc h9",
+   "what": "Nippon India Flexi Cap, end May 2022, is misclassified. Jubilant Foodworks (0.76%) was put in mid cap because its ISIN changed on a share split (INE797F01012 to INE797F01020). It was rank 95, Large Cap, in the list then in force.",
+   "evidence": "https://www.amfiindia.com/otherdata/categorisation-of-stocks : list for July-December 2021, rank 95, Large Cap, INE797F01012; Nippon statement of 31 May 2022 (URL pattern of s34). Recomputed 48.71 large / 19.15 mid / 25.77 small.",
+   "fix": "g1: 48.71% / 19.15% / 25.77%. g90 and Step 5: from 48.71% to 70.22%, a range of 21.5 points. h9: 70.22 - 48.71 = 21.51. Match by issuer code where the ISIN changed. The other 44 split facts recompute as printed."
+  },
+  {
+   "id": "F2",
+   "severity": "error",
+   "where": "facts f53, f67, z2, z3; definition (Size split); types table and text; how Steps 4; cases 3; impact; faq 1; sources (method)",
+   "what": "The document says property trust units fall outside large, mid and small. The rule and the list in force say otherwise, and rule r14 of the same document says AMFI places REITs in the size list. Parag Parikh Flexi Cap held 5.44% in REITs at 30 November 2026, which the document never mentions.",
+   "evidence": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf paras 3.9.1 and 3.9.2, page 40 (\"entities\"; \"the list of stocks/REITs prepared by AMFI\"); AMFI list June 2026: Knowledge Realty 195 mid, Embassy 220 mid, Brookfield 296 small; s37: Embassy 2.17%, Knowledge Realty 1.91%, Brookfield 1.36%.",
+   "fix": "Parag Parikh November 2026: 69.86 large, 8.07 mid, 5.35 small, 13.4 together. Then: small cap range of four flexi funds 5.4% to 15.6%; mid plus small 13.4% to 43.0%; delete \"8.0% or less since November 2024\" and redo Step 4, case 3 and z3. Definition: \"REITs are in AMFI's size list since the June 2026 list; before that they were outside it.\" Lists before June 2026 carry no REIT, so earlier splits stand."
+  },
+  {
+   "id": "F3",
+   "severity": "fix",
+   "where": "fact f53; how, tables and list test; sources (method); faq 2; fact f80",
+   "what": "The method statement is not what was done. A holding missing from the list in force was put in the group the NEXT half-yearly list gave it, but this is not said. For November 2026 new listings were left out instead. Under the rules new listings do have a group in between: AMFI's monthly list, which the document itself mentions (t11, India section). FAQ 2 says new listings \"are not in the three groups\".",
+   "evidence": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf para 3.9.4, page 41; https://www.sebi.gov.in/sebi_data/commondocs/mar-2026/Policy%20related%20Letters%20and%20Emails%20issued%20by%20SEBI%20as%20on%20March%2020%202026_p.pdf item 71 (pages 69-70): AMFI classes a new listing at month end against ranks 100 and 250 of the last list, available to fund houses from 1 March 2022. Size of the effect: DSP Multi Cap May 2024 5.75% (small 29.71 without, 35.46 with), November 2025 3.58%, May 2025 1.63%; Nippon Flexi Cap November 2021 4.99%. Without them Nippon Multi Cap November 2024 mid cap is 24.96%, not 25.18%.",
+   "fix": "State it: \"Shares listed after the list in force were placed by the next half-yearly list; AMFI's monthly list for new listings was not used. At November 2026 no later list exists, so they are left out (0.45% in Nippon India Multi Cap, 0.42% in Nippon India Flexi Cap).\" Change FAQ 2 to \"because some holdings, such as new listings, are placed by a separate monthly list\". Say in the list test that the old-list column includes them."
+  },
+  {
+   "id": "F4",
+   "severity": "fix",
+   "where": "summary; how Step 3; fact l12; faq 7",
+   "what": "The list test starts in November 2023 although the same Nippon India statements were read from May 2021 (f162). The start is not explained, and it changes the result.",
+   "evidence": "Recomputed on https://www.amfiindia.com/otherdata/categorisation-of-stocks and the Nippon statements: May 2021 small cap 27.46 to 19.04 (below 25, a change of 8.4 points); November 2021 mid cap 25.34 to 24.88 (below 25); May 2022, November 2022 and May 2023 stay at or above 25. All 16 tests: 9 below 25.",
+   "fix": "Extend to 16 tests: \"9 of 16\"; largest change \"more than eight points\"; faq 7: the largest was Nippon India Multi Cap's small cap share, 27.46% to 19.04%, on the June 2021 list. Or say why the test starts in November 2023 and limit \"largest\" to that window."
+  },
+  {
+   "id": "F5",
+   "severity": "fix",
+   "where": "how Step 7; india, \"When a fund slips below the floor\"; rules r8, r9",
+   "what": "The two clocks are right, but SEBI's own statement that they are separate is not cited. The reading of a price fall as a passive breach is fair and has better support than \"FinLit reads\".",
+   "evidence": "https://www.sebi.gov.in/sebi_data/commondocs/mar-2026/Policy%20related%20Letters%20and%20Emails%20issued%20by%20SEBI%20as%20on%20March%2020%202026_p.pdf item 84.2, PDF pages 92-93, letter SEBI/HO/IMD-I DOF-2/P/OW/2022/26571/1 of 29 June 2022: paragraph 9 of the October 2017 circular (the one-month rule) \"shall not be read in conjunction with\" the March 2022 circular \"and shall be complied with independently\". Same letter is cited in footnote 47 to para 3.11 of https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf (page 41). Price falls: s9, circular of 26 June 2025, para 2, names \"substantial rise/ fall in the price of an underlying scrip\".",
+   "fix": "Add the letter as a source. Step 7: \"SEBI told fund houses on 29 June 2022 that the one-month rule stands on its own, so the 30 business days and the extension do not apply to a change of list.\" Replace \"FinLit reads a fall in prices...\" with \"SEBI's June 2025 circular names a sharp rise or fall in a share's price as a cause of passive breaches; FinLit reads a fall that takes a group under 25% as such a case.\" r8: add the letter."
+  },
+  {
+   "id": "F6",
+   "severity": "fix",
+   "where": "rule r15; india, \"Changes announced\", \"The 2026 regulations carry a general duty\"",
+   "what": "The duty to disclose stress tests is dated 1 April 2026. It was first put into the 1996 Regulations from 1 April 2025. K042 r13 already dates it 2025-04-01, so two documents would disagree.",
+   "evidence": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2025/1739872679126.pdf , No. SEBI/LAD-NRO/GN/2025/230, regulation 25(30), PDF page 6.",
+   "fix": "r15: effective 2025-04-01, basis start, instrument \"first set by SEBI (Mutual Funds) (Amendment) Regulations, 2025, No. SEBI/LAD-NRO/GN/2025/230; now the 2026 Regulations, AMC obligations, clause (e)\". Text: \"Since 1 April 2025 the regulations have carried a general duty...\""
+  },
+  {
+   "id": "F7",
+   "severity": "fix",
+   "where": "rule r16; fact t1; india, \"Stress tests\"",
+   "what": "Dated 20 March 2026 as consolidated, but an earlier instrument exists: the internal monthly test has applied since 1 April 2022. Also, results \"may be placed\" before trustees; the document makes this a duty (\"with results placed\", \"ask fund houses ... to place\"). t1 names page 370; the clause is on page 371.",
+   "evidence": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf Annexure 4 para 2.3.2.1(iii), PDF page 371: \"The results of the stress testing may be placed before trustees in every quarter\"; origin SEBI/HO/IMD/IMD-1 DOF2/P/CIR/2021/630 of 27 September 2021; https://www.sebi.gov.in/sebi_data/attachdocs/dec-2021/1639136728133.pdf para 3.2 (page 4) moved the start to 1 April 2022. K042 r21 agrees.",
+   "fix": "r16: effective 2022-04-01, basis start, both circulars in the instrument; \"the results may be placed before the trustees every quarter\". Same wording in the India section and t1. Locator page 371. Exclude close-ended and interval schemes as t1 does."
+  },
+  {
+   "id": "F8",
+   "severity": "fix",
+   "where": "rule r5",
+   "what": "One date for two rules. The name = category limb dates from 6 November 2020; only the bar on return-stressing words is from 26 February 2026. K040 (r13, r29) and K041 (r3, r21) split them.",
+   "evidence": "s6, circular SEBI/HO/IMD/DF3/CIR/P/2020/228, para 4: scheme name shall be the same as the scheme category.",
+   "fix": "Split into two rules: name = category, 2020-11-06, basis issue, 2020/228 para 4; words that stress only returns, 2026-02-26, basis start."
+  },
+  {
+   "id": "F9",
+   "severity": "fix",
+   "where": "india, \"Overlap and one scheme per category\"; rule r13",
+   "what": "\"Since February 2026 it also publishes, every month\" is too early for existing funds: they had until 26 August 2026.",
+   "evidence": "Circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026, six months for existing schemes (s2); K041 r17 and K042 r6 both state 26 August 2026.",
+   "fix": "\"A rule of 26 February 2026, which existing schemes had to meet by 26 August 2026, also has it publish every month...\" Add \"Existing schemes had until 26 August 2026\" to r13."
+  },
+  {
+   "id": "F10",
+   "severity": "fix",
+   "where": "metrics, turnover table; fact f102",
+   "what": "quant Flexi Cap's 3.64 times sits under \"SEBI's format\" (the lower of purchases and sales), but its document defines turnover as purchases plus sales.",
+   "evidence": "s53, Portfolio Turnover Policy: \"the aggregate of purchases and sales as a percentage of the corpus\"; s43 (PDF page 40, 31 October 2026) prints equity turnover 0.65 and gross exposure turnover 3.72 for the same fund.",
+   "fix": "Note in the row: \"its document defines turnover as purchases plus sales; the house's 31 October 2026 factsheet prints 0.65 for equity and 3.72 for gross exposure\". Say under the table that definitions differ, not only units and periods. Add that Axis's figures cover equity, equity derivatives and fixed income trades only."
+  },
+  {
+   "id": "F11",
+   "severity": "fix",
+   "where": "metrics, turnover table; fact f103; faq 9",
+   "what": "HDFC Multi Cap 45.34% is printed \"Without Derivatives\". The note is given for HDFC Flexi Cap but not here.",
+   "evidence": "s56: \"Without Derivatives - 45.34%\".",
+   "fix": "Add \"without derivatives\" to the row and to f103."
+  },
+  {
+   "id": "F12",
+   "severity": "fix",
+   "where": "impact, \"For costs\"; fact f139",
+   "what": "The trading cost comparison uses brokerage alone and says only impact cost is left out. The same AMFI table prints transaction cost and statutory levies (securities transaction tax, stamp duty) separately, and those are several times larger than brokerage. \"Brokerage ... covers all of a fund's trading\" reads as the whole cost.",
+   "evidence": "https://www.amfiindia.com/ter-of-mf-schemes , direct plans, 30 November 2026, statutory levies multi / flexi: HDFC 0.21 / 0.16, ICICI Prudential 0.20 / 0.20, Kotak 0.23 / 0.12, Nippon India 0.22 / 0.14, SBI 0.28 / 0.42. All ten brokerage and ten total expense figures confirmed.",
+   "fix": "Add a levies column, or: \"It leaves out impact cost, and AMFI prints transaction costs and statutory levies in separate columns: levies were higher in the multi cap fund at three houses, equal at ICICI Prudential and lower at SBI.\" The conclusion that the figures do not settle the question stands."
+  },
+  {
+   "id": "F13",
+   "severity": "fix",
+   "where": "india, \"Which index a fund is measured against\"; monitor",
+   "what": "Omission. SEBI's Significant Indices circular of 5 May 2026 covers all three benchmarks named here. Its half-yearly review of 25 November 2026 falls inside the listing window the document says it read (27 October to 23 December 2026) and is not mentioned.",
+   "evidence": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2026/1777994522786.pdf paras 7 and 11 and Annexure-A, PDF pages 4-5 (BSE 500 no. 4, Nifty 500 no. 25, Nifty500 Multicap 50:25:25 no. 48); https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795604722724.pdf para 2: the list \"is unchanged\".",
+   "fix": "One sentence is needed: \"All three benchmarks named here, the Nifty 500, the BSE 500 and the Nifty500 Multicap 50:25:25, are on SEBI's list of Significant Indices of 5 May 2026, which SEBI left unchanged on 25 November 2026; the companies that run them had six months from 5 May 2026 to apply to SEBI for registration as index providers.\" Add both circulars as sources."
+  },
+  {
+   "id": "F14",
+   "severity": "fix",
+   "where": "summary lead; definition lead; faq lead",
+   "what": "The three leads restate what task.md says to link: 75% with 25% in each size, 65% in any size, and how the two labels differ.",
+   "evidence": "https://finlitventures.com/learn/economy/mutual-fund-categories prints \"Flexi Cap can hold any size; Multi Cap must keep at least 25% each in large, mid and small.\" The table with 75% and 65% is in the repo copy of that page.",
+   "fix": "Lead with this document's own finding (use of the freedom, effect of a new list) and leave the percentages to the linked page. The rules table can keep them."
+  },
+  {
+   "id": "F15",
+   "severity": "note",
+   "where": "impact, \"Neither was steady\"; fact f45",
+   "what": "Multi cap net outflows began in June 2020 (-777.60 crore) and also came in March, April and August 2021. Only July to December 2020 is told, while every flexi cap outflow month is listed. f43's locator leaves out that January 2021 is excluded too.",
+   "evidence": "AMFI monthly reports, Multi Cap Fund row, June 2020; March, April and August 2021.",
+   "fix": "\"from June to December 2020\" and add the three 2021 months. Correct the locator."
+  },
+  {
+   "id": "F16",
+   "severity": "note",
+   "where": "rule r14",
+   "what": "The date 1 January 2026 belongs to REITs counting as equity related instruments. The circular tells AMFI to include REITs without a separate date (K042 r16).",
+   "evidence": "s10, circular of 28 November 2025, para 1(a) and (c).",
+   "fix": "Split the wording: \"REIT units count as equity related instruments from 1 January 2026; the same circular tells AMFI to put REITs in its size list.\""
+  },
+  {
+   "id": "F17",
+   "severity": "note",
+   "where": "rule r10; how Step 7; india",
+   "what": "\"until it is put right\" is applied to both penalties. The text attaches \"till the time the portfolio is rebalanced\" to new schemes only.",
+   "evidence": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf para 3.11.3(a) and (b), page 42.",
+   "fix": "Attach the end point to the launch bar only."
+  },
+  {
+   "id": "F18",
+   "severity": "note",
+   "where": "metrics 4 and types, \"the same 500 companies\"",
+   "what": "The linked page says the Nifty 500 factsheet of 30 November 2026 lists 501 constituents for a short time.",
+   "evidence": "https://finlitventures.com/learn/indices/nifty-500 , \"What it is and how stocks get in\".",
+   "fix": "\"hold the same companies\"."
+  },
+  {
+   "id": "F19",
+   "severity": "note",
+   "where": "types, quant Multi Cap row",
+   "what": "quant prints \"contribution by market cap\"; it may not have the same base as a share of net assets.",
+   "evidence": "s43, printed page 40, PDF page 38: 35.49 / 34.20 / 27.68.",
+   "fix": "Add the factsheet's own label to the Basis column."
+  },
+  {
+   "id": "F20",
+   "severity": "note",
+   "where": "risks, \"8 beat the 13.22%\"; metrics, \"Taking the lower of the two keeps out most of the trading...\"",
+   "what": "\"beat\" reads as a contest. The second sentence is unsourced reasoning.",
+   "evidence": "Document text; https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf page 582 gives the format, not the reason.",
+   "fix": "\"returned more than\"; mark the second as FinLit's reasoning."
+  },
+  {
+   "id": "F21",
+   "severity": "note",
+   "where": "live page, not this document",
+   "what": "The categories page still prints \"Next release Compliance by Aug 2026\"; the date has passed. It does not contradict K044.",
+   "evidence": "https://finlitventures.com/learn/economy/mutual-fund-categories header line; the date was 26 August 2026, https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf para 3.8.9.",
+   "fix": "Report to the page's owner."
+  }
+ ],
+ "missed_changes": [
+  {
+   "change": "Significant Indices circular HO/47/17/12(8)2025-MRD-POD2, 5 May 2026, and half-yearly review HO/47/17/12(53)2026-MRD-POD5/I/26407/2026, 25 November 2026",
+   "see": "F13"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "status": "unchanged (searched SEBI circulars listing, 27 October to 23 December 2026, on 24 December 2026)"
+  },
+  {
+   "id": "a2",
+   "status": "unchanged (same listing, 24 December 2026)"
+  },
+  {
+   "id": "a3",
+   "status": "unchanged (same listing, SEBI press releases 5 October to 22 December 2026, board release of 22 December 2026 and master circulars listing, on 24 December 2026); no publishing circular in the windows read"
+  }
+ ],
+ "sweep_statement": "Correct: the first listing pages show circulars 27 October to 23 December 2026 and consultation papers 11 August to 24 December 2026. The document read that window but missed the 25 November 2026 review (F13).",
+ "passive_breach_reading": "Fair on Master Circular 3.11.1 and the 26 June 2025 circular; cite the 29 June 2022 letter (F5).",
+ "live_pages": {
+  "checked": 6,
+  "contradictions": 0,
+  "note": "11.84%, 10.29% and 16.24% match the live index pages."
+ },
+ "not_checked": [
+  "SEBI circulars from December 2025 to 26 October 2026 as a listing",
+  "whether the US names rule dates moved again after the February 2026 release (a search found nothing later)"
+ ],
+ "unreachable": []
+}
