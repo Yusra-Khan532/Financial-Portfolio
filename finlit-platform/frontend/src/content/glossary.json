@@ -2828,6 +2828,21 @@
    "change": "new"
   },
   {
+   "term": "Cash flow",
+   "topic": "Efficiency and cash flow",
+   "meaning": "Cash flow is the money that actually comes into and goes out of a business or a household over a period. It differs from profit, which counts income and costs when they are earned or owed, not when the cash moves.",
+   "why": "A company can report a profit and still run short of cash if its customers pay late or it spends heavily on new plant.",
+   "how": "A company's cash flow statement sets its cash flow out in three parts: operating, investing and financing activities.",
+   "formula": "",
+   "id": "cash-flow",
+   "letter": "C",
+   "finlit": "",
+   "aliases": [
+    "Cash flows"
+   ],
+   "change": "new"
+  },
+  {
    "term": "Cash flow from operations",
    "topic": "Efficiency and cash flow",
    "meaning": "The cash a company generates from its core business in a period, after adjusting profit for non-cash items such as depreciation and for changes in working capital.",
@@ -6555,6 +6570,23 @@
    "change": "new"
   },
   {
+   "term": "Equity fund",
+   "topic": "Mutual funds, ETFs, bonds and derivatives",
+   "meaning": "An equity fund is a mutual fund that puts most of its money into company shares, so its value rises and falls with the prices of the shares it holds.",
+   "why": "It gives an investor a spread of many companies, chosen by a fund manager or by an index, in one purchase.",
+   "how": "SEBI groups equity funds into categories such as large cap, mid cap, small cap, flexi cap and ELSS, each with its own rule on what the fund must hold.",
+   "formula": "",
+   "id": "equity-fund",
+   "letter": "E",
+   "finlit": "",
+   "aliases": [
+    "Equity funds",
+    "Equity mutual fund",
+    "Equity mutual funds"
+   ],
+   "change": "new"
+  },
+  {
    "term": "Equity value",
    "topic": "Valuation",
    "meaning": "The value of a company that belongs to its shareholders; for a listed company, the share price multiplied by the number of shares outstanding.",
@@ -8343,6 +8375,21 @@
    "letter": "F",
    "finlit": "",
    "aliases": []
+  },
+  {
+   "term": "Futures price",
+   "topic": "Mutual funds, ETFs, bonds and derivatives",
+   "meaning": "The futures price is the price agreed today, in a futures contract, for buying or selling an asset on a set future date.",
+   "why": "It shows what traders are willing to pay now for delivery later.",
+   "how": "As the contract's end date nears, the futures price moves towards the spot price, and on that date the two meet.",
+   "formula": "",
+   "id": "futures-price",
+   "letter": "F",
+   "finlit": "",
+   "aliases": [
+    "Futures prices"
+   ],
+   "change": "new"
   },
   {
    "term": "G-Sec ETF (gilt ETF)",
@@ -12787,6 +12834,22 @@
    "change": "new"
   },
   {
+   "term": "NPS",
+   "topic": "Loans, tax and planning",
+   "meaning": "NPS, the National Pension System, is a voluntary, market-linked retirement savings scheme regulated by PFRDA, in which contributions are invested in shares, corporate bonds and government securities until retirement.",
+   "why": "It is one of the main ways people in India save for retirement, beside EPF and PPF.",
+   "how": "At exit, part of the amount is used to buy an annuity that pays a regular pension. Contribution limits, tax treatment and withdrawal rules change over time; PFRDA publishes the rules in force.",
+   "formula": "",
+   "id": "nps",
+   "letter": "N",
+   "finlit": "",
+   "aliases": [
+    "National Pension System",
+    "National Pension Scheme"
+   ],
+   "change": "new"
+  },
+  {
    "term": "NRE account",
    "topic": "Loans, tax and planning",
    "meaning": "A Non-Resident External rupee account, which a non-resident Indian (NRI) opens in India to hold money earned outside India; the balance is kept in rupees.",
@@ -13887,6 +13950,21 @@
    "finlit": "",
    "aliases": [
     "Post-money"
+   ],
+   "change": "new"
+  },
+  {
+   "term": "PPF",
+   "topic": "Loans, tax and planning",
+   "meaning": "PPF, the Public Provident Fund, is a long-term savings scheme of the Government of India, offered through banks and post offices, that pays interest at a rate the government sets each quarter.",
+   "why": "The money is backed by the government and its interest does not move with the markets.",
+   "how": "The interest rate, the deposit limits and the lock-in are set by the government and change over time; the current figures are in the government's small savings notices.",
+   "formula": "",
+   "id": "ppf",
+   "letter": "P",
+   "finlit": "",
+   "aliases": [
+    "Public Provident Fund"
    ],
    "change": "new"
   },
@@ -15977,6 +16055,22 @@
    ]
   },
   {
+   "term": "Return",
+   "topic": "Returns and risk",
+   "meaning": "A return is what an investment gains or loses over a period, from its price change and any income it pays, usually shown as a percentage of the amount put in.",
+   "why": "Returns let you compare investments, but only over the same period and after costs and tax.",
+   "how": "A higher expected return usually comes with more risk, and a past return does not promise a future one. For example (round, made-up numbers): ₹100 that becomes ₹108 and pays ₹2 of income has returned 10%.",
+   "formula": "Return = (End value − Start value + Income received) ÷ Start value",
+   "id": "return",
+   "letter": "R",
+   "finlit": "",
+   "aliases": [
+    "Returns",
+    "Investment return"
+   ],
+   "change": "new"
+  },
+  {
    "term": "Return on assets (ROA)",
    "topic": "Profitability",
    "meaning": "Net profit earned for every ₹100 of assets the company owns.",
@@ -16879,6 +16973,21 @@
     "SSSG",
     "Same-store sales",
     "Comparable-store sales"
+   ],
+   "change": "new"
+  },
+  {
+   "term": "Saving",
+   "topic": "Market basics",
+   "meaning": "Saving is setting aside part of your income instead of spending it, usually somewhere safe such as a bank account, where the amount put in does not fall.",
+   "why": "Saved money is ready for near-term needs and emergencies; it grows slowly, if at all, once inflation is taken into account.",
+   "how": "Saving and investing differ in purpose: saving protects the amount, while investing accepts that the value can fall in return for the chance of more growth over time.",
+   "formula": "",
+   "id": "saving",
+   "letter": "S",
+   "finlit": "",
+   "aliases": [
+    "Savings"
    ],
    "change": "new"
   },
@@ -18078,6 +18187,22 @@
    "finlit": "",
    "aliases": [
     "Sponsor investment"
+   ],
+   "change": "new"
+  },
+  {
+   "term": "Spot price",
+   "topic": "Mutual funds, ETFs, bonds and derivatives",
+   "meaning": "The spot price is the price for buying or selling an asset for delivery now, as opposed to on a future date.",
+   "why": "It is the reference against which futures and options prices are read.",
+   "how": "A futures price usually differs from the spot price by the cost of holding the asset until the contract ends, less any income the asset pays in that time.",
+   "formula": "",
+   "id": "spot-price",
+   "letter": "S",
+   "finlit": "",
+   "aliases": [
+    "Spot rate",
+    "Cash price"
    ],
    "change": "new"
   },
