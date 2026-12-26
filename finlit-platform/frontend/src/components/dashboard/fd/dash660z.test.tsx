@@ -165,7 +165,8 @@ describe("01-6 the home page's phone door greets with a capital first letter", (
   });
   it("Home.tsx reads it, not the raw first word", () => {
     const home = read("pages/Home.tsx");
-    expect(home).toContain("`Welcome back, ${firstName(user.name)}`");
+    expect(home).toContain("member={user ? firstName(user.name) : null}");   // task #926: the page writes "Welcome back, <name>" (landing/r926/Landing926.tsx)
+    expect(read("landing/r926/Landing926.tsx")).toContain("member ? `Welcome back, ${member}`");
     expect(home).not.toContain('user.name.split(" ")[0]');
   });
 });

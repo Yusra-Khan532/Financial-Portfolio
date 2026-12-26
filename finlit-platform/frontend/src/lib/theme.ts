@@ -11,7 +11,6 @@ export function readStoredTheme(): Theme | null {
 
 /** A first visit opens in the light theme whatever the device prefers; the visitor's own choice (the sun / moon button) is kept after that. */
 export const DEFAULT_THEME: Theme = "light";
-
-export function getInitialTheme(root: HTMLElement = document.documentElement): Theme {
-  return readStoredTheme() || (root.dataset.theme === "dark" || root.dataset.theme === "light" ? root.dataset.theme : DEFAULT_THEME);
-}
+/** Task #926: the redesigned landing page (with its Compare page and plans view) opens dark for a visitor who has not chosen; every other page stays
+ *  light for them, as before. public/theme-init.js has the same rule for the first paint. */
+export const defaultThemeFor = (pathname: string): Theme => (pathname === "/" ? "dark" : DEFAULT_THEME);

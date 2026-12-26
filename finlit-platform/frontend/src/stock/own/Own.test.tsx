@@ -108,6 +108,14 @@ describe("the section", () => {
     const one = { ...o, periods: o.periods!.slice(-1), series: Object.fromEntries(Object.entries(o.series!).map(([k, v]) => [k, (v as number[]).slice(-1)])) } as Ownership;
     const { container } = wrap(<OwnershipSection o={one} insWhy="FinLit has one quarterly shareholding filing of this company so far." />);
     expect(container.querySelector(".ow-donut")).toBeTruthy(); expect(container.textContent).toContain("one quarterly shareholding filing"); expect(container.textContent).not.toMatch(/NaN|undefined/);
+    // one bar a group: the same filing was drawn twice, "Sep 2026" over "Sep 2026", each marked "Not filed" (seen live, 23 Dec 2026)
+    const rows = [...container.querySelectorAll(".ow-move")]; expect(rows.length).toBeGreaterThanOrEqual(4);
+    for (const x of rows) { expect(x.querySelectorAll(".ow-track")).toHaveLength(1); expect(x.textContent).toContain("Sep 2026"); expect(x.querySelector(".ow-badge")).toBeNull(); }
+    expect(container.textContent).toContain("nothing earlier to compare with"); expect(container.textContent).not.toContain("Not filed");
+  });
+  it("with an earlier filing each group keeps its two bars and its badge", () => {
+    const { container } = wrap(<OwnershipSection o={o} ins={full} />);
+    for (const x of container.querySelectorAll(".ow-move")) { expect(x.querySelectorAll(".ow-track")).toHaveLength(2); expect(x.querySelector(".ow-badge")).toBeTruthy(); }
   });
   it("shows a placeholder before the shareholding arrives and a reason when there is none", () => {
     const a = wrap(<OwnershipSection />); expect(a.container.querySelector(".skeleton")).toBeTruthy(); cleanup();

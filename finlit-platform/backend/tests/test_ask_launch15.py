@@ -163,8 +163,8 @@ def test_rank_private_banks_by_gross_npa_highest_first_each_with_its_filing():
     c = KT.table_card(_block(PRIVATE, vals), ["gnpa"], KT.quarters_asked(q), KT.order_asked(q), "private sector banks")
     lines = c["text"].splitlines()
     assert ", highest first by Gross NPA" in lines[0] and "(Q2 FY27)" in lines[0]
-    assert [l.split(",")[0][2:] for l in lines[1:6]] == ["IDFC First Bank Ltd", "Yes Bank Ltd", "ICICI Bank Ltd", "Axis Bank Ltd", "Kotak Mahindra Bank Ltd"]
-    assert all("[Results filing, filed" in l for l in lines[1:6])
+    assert [l.split(" | ")[0][2:] for l in lines[3:8]] == ["IDFC First Bank Ltd", "Yes Bank Ltd", "ICICI Bank Ltd", "Axis Bank Ltd", "Kotak Mahindra Bank Ltd"]
+    assert all(l.endswith(" | Results filing, filed 18 Oct 2026, p.6 |") for l in lines[3:8])       # M9 task 2: a table, each row's filing
 
 
 @pytest.mark.parametrize("q", ["Rank private banks by how good they are", "Rank the best private banks", "Should I rank private banks by gross NPA?"])

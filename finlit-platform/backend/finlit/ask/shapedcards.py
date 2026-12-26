@@ -12,7 +12,18 @@ from typing import Any, Dict, List, Optional
 from . import answershape as A
 
 
-def shaped(card: Optional[Dict[str, Any]], parts: Optional[A.Parts], question: str = "", glossary_term: Optional[str] = None) -> Optional[Dict[str, Any]]:
+def level_of(card: Optional[Dict[str, Any]]) -> str:
+    """The answer level a card reports in its done (the house limits, ask/depth.LIMITS): "standard" only when the shape made it longer than a
+    brief answer may be; any other card, shaped or not, stays "brief" (the coordinator, 24 Dec 2026: the level says what the answer is)."""
+    from . import shape
+    from .depth import LIMITS
+    if not card or not card.get("parts"):
+        return "brief"
+    return "standard" if int(shape.measure(str(card.get("text") or ""))["words"]) > int(LIMITS["brief"]["words"]) else "brief"
+
+
+def shaped(card: Optional[Dict[str, Any]], parts: Optional[A.Parts], question: str = "", glossary_term: Optional[str] = None,
+           undated: bool = False) -> Optional[Dict[str, Any]]:
     """The card with its text in the shape, its follow-ups and its parts; the card unchanged when the parts are missing or do not explain.
     `glossary_term`: a DEFINE_ONLY term's definition card, judged as service.reads_like_advice judges it (the term's own name taken out)."""
     if card is None or parts is None:
@@ -21,7 +32,7 @@ def shaped(card: Optional[Dict[str, Any]], parts: Optional[A.Parts], question: s
         text = A.render(parts)
     except ValueError:
         return card
-    if A.problems(text, parts.followups, question, glossary_term):
+    if A.problems(text, parts.followups, question, glossary_term, undated):
         return card
     return dict(card, text=text, followups=list(parts.followups), parts=parts.as_dict())
 
@@ -107,9 +118,12 @@ def _mentioned(t: Dict[str, Any], idx: Dict[str, Dict[str, Any]], most: int = 2,
 def _named(term: str) -> str:
     """A term as a question names it: its short form when it has one ("P/E"), else the term with a lower-case first letter unless it is an
     abbreviation ("collateral", "EBITDA", "CASA ratio")."""
-    m = re.search(r"\(([^)]{1,24})\)\s*$", term or "")
+    m = re.match(r"^(.+?)\s*\(([^)]{1,40})\)\s*$", (term or "").strip())
     if m:
-        return m.group(1)
+        before, inside = m.group(1).strip(), m.group(2).strip()
+        if re.fullmatch(r"[A-Z][A-Za-z0-9&/.-]{0,9}", inside) and any(c.isupper() for c in inside[1:] + inside[:1]) and len(inside) <= 10:
+            return inside                       # "Price-to-earnings ratio (P/E)" -> "P/E"
+        term = before                           # "EMI (equated monthly instalment)" -> "EMI"; "duration (interest-rate sensitivity)" -> "duration"
     t = (term or "").strip()
     if len(t) > 1 and t[0].isupper() and t[1].islower():
         return t[0].lower() + t[1:]
@@ -261,6 +275,7 @@ def results_parts(name: str, sym: str, quarter: str, figures: List[str], quotes:
     if not figures or not quarter:
         return None
     pts = [x[2:] if x.startswith("- ") else x for x in figures]
+    ended = next((m.group(0) for x in pts if x.startswith("Quarter: ") for m in [re.search(r"\(ended [^)]+\)", x)] if m), "")
     pts = [x for x in pts if not x.startswith("Quarter: ")]
     rev, npf = yoy.get("revenue"), yoy.get("net_profit")
     missing: Dict[str, str] = {}
@@ -274,7 +289,7 @@ def results_parts(name: str, sym: str, quarter: str, figures: List[str], quotes:
     else:
         missing["meaning"] = "No change on a year earlier is worked out here, as one of the two quarters shows a loss or is not held."
     context = [x[2:] if x.startswith("- ") else x for x in quotes][:3]
-    return A.Parts(lead=f"{name} ({sym}): its latest quarterly results, {quarter}. {RESULTS_SRC}", lead_points=pts, meaning=meaning,
+    return A.Parts(lead=f"{name} ({sym}): its latest quarterly results, {quarter}{' ' + ended if ended else ''}. {RESULTS_SRC}", lead_points=pts, meaning=meaning,
                    context=context, missing=missing | ({} if context else {"context": "No checked words of this quarter's results filing are held yet."}),
                    followups=[f"How does {name}'s revenue growth compare with its peers?", f"What is {name}'s P/E?"])
 
@@ -366,3 +381,89 @@ def ipo_parts(rows: List[Dict[str, Any]], lines: List[str], sector: str, span: s
     return A.Parts(lead=f"{n} IPO{'s' if n != 1 else ''} in {sector} {span}, newest first, as of {as_of_text}. [{src}]", lead_points=pts,
                    meaning=meaning, context=context, missing=missing,
                    followups=[f"Which {sector} IPOs listed in {follow_year}?", "What is issue price?"])
+
+
+# ------------------------------------------------------------------------------------------------ two Glossary entries side by side
+def _clause(text: str, most: int = 16) -> str:
+    """The first clause of a meaning, for a short lead: up to its first comma or semicolon once 6 words are in, else its first `most` words."""
+    words = " ".join(str(text or "").split()).split(" ")
+    depth = 0
+    for i, w in enumerate(words[:most]):
+        depth += w.count("(") - w.count(")")
+        if depth > 0:
+            continue                                             # never cut inside a parenthesis ("(one month, one year)")
+        if w.endswith(".") and not re.search(r"\d\.$|\b[A-Z]\.$", w):
+            return " ".join(words[:i + 1]).rstrip(".")          # the first sentence ends first
+        if i >= 5 and w.endswith((",", ";")):
+            return " ".join(words[:i + 1]).rstrip(",;")
+    cut = words[:most]
+    while cut and sum(x.count("(") - x.count(")") for x in cut) > 0:
+        cut = cut[:-1]                                           # no open parenthesis left at the end
+    return " ".join(cut).rstrip(",;.")
+
+
+def _lower_name(term: str) -> str:
+    """A term in the middle of a sentence: "backwardation", but "SME IPO" and "NRO account" keep their capitals."""
+    t = (term or "").strip()
+    return t[0].lower() + t[1:] if len(t) > 1 and t[0].isupper() and t[1].islower() else t
+
+
+def terms_parts(ts: List[Dict[str, Any]], table: List[str], source: str, first: Any) -> Optional[A.Parts]:
+    """Two Glossary entries compared as Parts: the lead sets each one's first clause side by side (a short, direct line); the table keeps what
+    each is (and the formula); "What it means" is why each matters; Context is how each is read; the follow-ups ask for each one alone. Two
+    entries only: three or four stay as today's table. The table loses its why and how rows, which the parts now say once."""
+    if len(ts) != 2 or not all(t.get("meaning") for t in ts):
+        return None
+    a, b = ts
+    na, nb = str(a.get("term") or ""), str(b.get("term") or "")
+    src = f"[{source}]"
+    def says(name: str, meaning: str) -> str:              # "Contango is a futures market in which ..." (a sentence, never a "Term:" label)
+        c = _clause(meaning)
+        c = c[0].lower() + c[1:] if c.split(" ")[0] in ("A", "An", "The") else c
+        return f"{name} is {c}" if c.split(" ")[0].lower() in ("a", "an", "the") else f"{name}: {c}"
+    lead = f"{says(na, str(a['meaning']))}, while {says(_lower_name(nb), str(b['meaning']))}. {src}"
+    keep = [x for x in table if x.startswith(("| |", "|---", "| What it is |", "| Formula |"))]
+    meaning = [f"{n}: {first(str(t['why']), 1)}" for n, t in ((na, a), (nb, b)) if t.get("why")]          # one sentence each: a brief answer
+    context = [f"{n}, how it is read: {first(str(t['how']), 1)} [{source}: {n}]" for n, t in ((na, a), (nb, b)) if t.get("how")]
+    return A.Parts(lead=lead, table=keep, meaning=meaning, context=context,
+                   missing=({} if meaning else {"meaning": "No note on why they matter is held for these terms."}) |
+                           ({} if context else {"context": "No worked reading is held for these terms."}),
+                   followups=[f"What is {_named(na)}?", f"What is {_named(nb)}?"])
+
+
+# ------------------------------------------------------------------------------------------------ a calculation on the member's own figures
+_CALC_SKIP = re.compile(r"^(?:Formula|Assumes|This works|With |Using )", re.I)
+
+
+def calc_parts(lines: List[str], question: str, idx: Dict[str, Dict[str, Any]], term_of: Any) -> Optional[A.Parts]:
+    """The calculator card as Parts: the result leads (its own source line); "What it means" is the calculator's own reading of the result (its
+    first plain line: the total paid, the gain spread over the years); Context is the formula, the assumption and the note that it is not a
+    forecast, each with the calculator as source; the follow-ups ask what the measure is and how it is worked out. Never a new figure."""
+    if not lines or "[" not in lines[0]:
+        return None
+    pts = [x[2:] if x.startswith("- ") else x for x in lines[1:]]
+    plain = [x for x in pts if not _CALC_SKIP.match(x)]
+    rest = [x for x in pts if _CALC_SKIP.match(x)]
+    if not plain:
+        return None
+    src = "[FinLit calculator]"
+    toks = re.findall(r"[A-Za-z0-9][A-Za-z0-9/&'-]*", question or "")
+    hits = []                                    # Glossary names the question holds: one with a formula first, then the longest, then the first
+    for size in (3, 2, 1):
+        for i in range(len(toks) - size + 1):
+            cand = " ".join(toks[i:i + size])
+            if size == 1 and (len(cand) < 3 or cand.lower() in _GENERIC or cand.lower() in _STOP):
+                continue
+            t = term_of(cand)
+            if t and _clean(t):
+                hits.append((0 if t.get("formula") else 1, -size, i, t))
+    term = sorted(hits, key=lambda h: h[:3])[0][3] if hits else None
+    if not term:
+        return None
+    named = _named(str(term.get("term") or ""))
+    follow = [f"What is {named}?"] + ([f"How is {named} worked out?"] if term.get("formula") else [])
+    if len(follow) < 2:
+        return None
+    context = [x if "[" in x else f"{x.rstrip('.')}. {src}" for x in rest][:3]
+    return A.Parts(lead=lines[0], meaning=[plain[0]], context=context, missing={} if context else {"context": "No formula line is held."},
+                   followups=follow)

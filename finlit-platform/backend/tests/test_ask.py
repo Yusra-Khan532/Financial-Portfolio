@@ -114,7 +114,7 @@ async def test_fast_settings_low_effort_cached_prefix_and_the_same_tools_for_eve
     p = client.calls[0]
     assert p["model"] == "claude-haiku-5-5" and p["output_config"] == {"effort": "low"} and p["max_tokens"] == service.MAX_TOKENS
     assert p["system"][0]["cache_control"] == {"type": "ephemeral"} and p["cache_control"] == {"type": "ephemeral"}
-    assert [t["name"] for t in p["tools"]] == [t["name"] for t in T.definitions()]          # one fixed list: the cache stays warm
+    assert [t["name"] for t in p["tools"]] == [t["name"] for t in T.definitions(account=False)]   # one fixed list: the cache stays warm (W1b: never the account tools)
     assert "Today is" not in p["system"][0]["text"] and "Today is" in p["messages"][-1]["content"]   # the date is after the cached prefix
 
 
@@ -417,14 +417,17 @@ async def test_the_ai_reads_data_as_the_member_so_a_plan_never_sees_more_than_on
 
 @pg
 async def test_personal_answers_are_never_cached(app):
+    # WRITER W1b (24 Dec 2026): account data stays home. A question about the member's own lists is answered on FinLit's own server (reason
+    # "own_data"), never by the writer; asked twice, the second answer is again the member's own, never a cached one.
     client = FakeClient([{"tools": [("get_my_watchlists", {})]}, {"text": ["You have no watchlists yet."]},
                          {"tools": [("get_my_watchlists", {})]}, {"text": ["You have no watchlists yet."]}])
     enable(app, client)
     m = await signed_in(app, "p@example.com", plan="silver")
     _, ev1 = await ask(m, "What is on my watchlist?")
     _, ev2 = await ask(m, "What is on my watchlist?")
-    assert ev2[0][1]["cached"] is False and len(client.calls) == 4
-    assert ("status", {"text": "Reading your watchlists"}) in ev1
+    assert ev2[0][1]["cached"] is False and client.calls == []
+    assert ev1[-1][1]["reason"] == ev2[-1][1]["reason"] == "own_data" and ev1[-1][1].get("cached") is not True
+    assert "".join(d["text"] for e, d in ev2 if e == "text").strip()
 
 
 # ------------------------------------------------------------------------------------------------------------------ the company page (rework, 18 Nov 2026)

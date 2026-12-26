@@ -52,7 +52,7 @@ function fit(svg: SVGSVGElement) {
 function run() {
   queued = false;
   document.querySelectorAll<SVGSVGElement>("svg[viewBox]").forEach((svg) => {
-    if (!svg.querySelector("text")) return;
+    if (!svg.querySelector("text") || svg.closest("[data-text-asis]")) return;   // task #926: the landing page's example pictures keep the approved design's own sizes
     if (ro && !watched.has(svg)) { watched.add(svg); ro.observe(svg); }
     const r = svg.getBoundingClientRect();
     if (r.width > 0 && r.height > 0) fit(svg);

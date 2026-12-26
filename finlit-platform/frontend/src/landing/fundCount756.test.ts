@@ -5,9 +5,10 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { FIGURE, STATS } from "../lib/platformTools";
+import { withFigures } from "./r926/figures";
 
 const read = (p: string) => readFileSync(resolve(__dirname, "..", p), "utf8");
-const files = ["landing/GoLiveMarkup.tsx", "landing/goliveData.js", "content/blog594/gold-silver-etf-inflows-2026.html", "content/blog594/what-is-repo-rate.html"];
+const files = ["landing/r926/page.html", "landing/r926/articles.json", "landing/goliveData.js", "content/blog594/gold-silver-etf-inflows-2026.html", "content/blog594/what-is-repo-rate.html"];
 
 describe("one fund count across the home page, the tool cards and the blog", () => {
   it("never claims 8,500+ funds", () => {
@@ -17,7 +18,7 @@ describe("one fund count across the home page, the tool cards and the blog", () 
   it("the home panel shows the same figure as the platform directory", () => {
     const fig = STATS.find((s) => s.label === "Mutual funds")!.value;
     expect(fig).toBe("8,300+");
-    expect(read("landing/GoLiveMarkup.tsx")).toContain(`<dd>${fig}</dd><dt>Mutual funds</dt>`);
+    expect(withFigures(read("landing/r926/page.html"), { TOUR_SRC: "", TOUR_POSTER: "", V: "" })).toContain(`<dd>${fig}</dd><dt>Mutual funds</dt>`);
     expect(FIGURE["mutual-funds"][0]).toBe(fig);
   });
 

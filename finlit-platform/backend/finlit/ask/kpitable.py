@@ -59,7 +59,17 @@ comparison show give list tell me table their its each all every as at ratio rat
 latest last past previous recent most current this quarter quarters q1 q2 q3 q4 fy25 fy26 fy27 how has have did changed change changes moved
 trend over time highest lowest top largest biggest best strongest weakest least worst leading two three four five six 2 3 4 5 6 banks bank
 companies company stocks firms players makers lenders sector industry india indian listed per cent percent % it they them these those 's
-rank ranked ranking order ordered sort sorted first share shares revenue revenues get gets got clients client customers do does""".split())
+rank ranked ranking order ordered sort sorted first share shares revenue revenues get gets got clients client customers do does
+make simple""".split())
+# M9 task 2 (task #796, Q24 of the owner's 25 Dec member run): measures FinLit's company report holds for every company, asked beside a KPI
+# ("the five largest private banks with their latest net profit, ROE and gross NPA"). Read from the scores table (the latest quarter's net
+# profit and its change on a year earlier, and ROE), each column naming its source. "Net profit margin" is a margin, never the profit.
+MEASURES: Tuple[Tuple[str, re.Pattern], ...] = (
+    ("net_profit", re.compile(r"\b(?:net profits?|profits? after tax|pat)\b(?! margins?)")),
+    ("roe", re.compile(r"\b(?:roe|return on equity)\b")),
+)
+MEASURE_HEAD = {"net_profit": "Net profit", "roe": "ROE [FinLit company report, ratios]"}
+RESULTS_SRC = "[FinLit company report, results]"
 MOST_COMPANIES = 6
 DEFAULT_GROUP = 5
 
@@ -104,10 +114,31 @@ def order_asked(question: str) -> Tuple[str, Optional[int]]:
     return "named", None
 
 
-def leftover(question: str, kpi_ids: Sequence[str], names_removed: str, group_span: Optional[Tuple[int, int]] = None) -> List[str]:
-    """The words of the question not accounted for by the companies (already removed), the group, the KPIs asked and the table words: a
-    measure FinLit does not hold shows here. Pure: tested."""
+def measures_asked(q_norm: str) -> List[str]:
+    """The company measures (MEASURES) a normalised question asks for, in MEASURES' order. Pure: tested."""
+    return [k for k, rx in MEASURES if rx.search(q_norm)]
+
+
+def split_dual(kpis: Sequence[str], mids: Sequence[str], rows: Sequence[Dict[str, Any]]) -> Tuple[List[str], List[str]]:
+    """A measure that is also a registry KPI (a bank's ROE): the company's own filing when at least two of the companies filed it, else
+    FinLit's company report. Returns (kpis, company measures), each in its own order. Pure: tested."""
+    ks, ms = list(kpis), [m for m in mids if m not in kpis]
+    for k in [k for k in kpis if k in dict(MEASURES)]:
+        if sum(1 for r in rows if _newest(r, k) is not None) < 2 and len(ks) > 1:
+            ks.remove(k)
+            ms.append(k)
+    order = [m for m, _ in MEASURES]
+    return ks, sorted(ms, key=order.index)
+
+
+def leftover(question: str, kpi_ids: Sequence[str], names_removed: str, group_span: Optional[Tuple[int, int]] = None,
+             measures: Sequence[str] = ()) -> List[str]:
+    """The words of the question not accounted for by the companies (already removed), the group, the KPIs asked, the company measures asked
+    and the table words: a measure FinLit does not hold shows here. Pure: tested."""
     q = f" {names_removed} "
+    for k, rx in MEASURES:
+        if k in measures:
+            q = rx.sub(" ", q)
     for rx, *_ in GROUPS:
         q = rx.sub(" ", q)
     for k in kpi_ids:
@@ -170,10 +201,136 @@ def side_by_side_ok(question: str, named: int, group: bool) -> bool:
     return 2 <= named <= MOST_COMPANIES and not RANKING.search(q) and order_asked(question)[0] == "named"
 
 
+def measures_of(row: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """A company's measures from its scores row (np, yoy, roe, qend as read in kpi_table_card), or None when it holds none. Pure: tested."""
+    def num(v: Any) -> Optional[float]:          # the scores table's numeric columns come back as Decimal
+        if v is None or isinstance(v, (bool, str)):
+            return None
+        try:
+            return float(v)
+        except (TypeError, ValueError):
+            return None
+    out = {"net_profit": num(row.get("np")), "net_profit_yoy": num(row.get("yoy")), "roe": num(row.get("roe")),
+           "period_end": _ymd(row.get("qend"))}
+    return out if out["net_profit"] is not None or out["roe"] is not None else None
+
+
+def _ymd(v: Any) -> Optional[date]:
+    try:
+        n = int(float(v))
+        return date(n // 10000, n // 100 % 100, n % 100)
+    except (TypeError, ValueError):
+        return None
+
+
+def quarter_label(d: date) -> str:
+    """'Q2 FY27' for the quarter ending 30 Sep 2026 (India's financial year, April to March). Pure: tested."""
+    return f"Q{(d.month - 4) % 12 // 3 + 1} FY{(d.year + (d.month >= 4)) % 100:02d}"
+
+
+def _decimals(*vs: float) -> int:
+    return max(len(f"{v:g}".split(".")[1]) if "." in f"{v:g}" else 0 for v in vs)
+
+
+def _change(new: Dict[str, Any], old: Dict[str, Any]) -> str:
+    """How a KPI moved between two filed cells: points for a percentage, else the change in per cent. Pure."""
+    a, b = float(new["value"]), float(old["value"])
+    if str(new.get("unit") or "") == "%":
+        d = round(a - b, _decimals(a, b))
+        return f"{d:+.{_decimals(a, b)}f} pts".replace("+0 pts", "0 pts").replace("-0 pts", "0 pts")
+    if b == 0:
+        return "not worked out (from zero)"
+    return f"{(a / b - 1) * 100:+.1f}%"
+
+
+def _filed(c: Optional[Dict[str, Any]]) -> bool:
+    return bool(c) and c.get("status") == "filed" and c.get("value") is not None and bool(c.get("valueText"))
+
+
+def _rupees_cr(v: float) -> str:
+    return f"₹{v:,.0f} Cr" if v >= 0 else f"-₹{-v:,.0f} Cr"
+
+
+def grid(rows: Sequence[Dict[str, Any]], kpis: Sequence[str], defs: Dict[str, Dict[str, Any]], qs: Sequence[str],
+         measures: Optional[Dict[str, Dict[str, Any]]] = None, mids: Sequence[str] = ()) -> List[str]:
+    """The table lines (M9 task 2): for the latest quarter one table, a column per KPI with its change on the quarter before, the company
+    measures asked, and the filing each KPI cell came from; for several quarters a table per KPI, a column per quarter, the change over the
+    quarters shown, and each quarter's filing. Pure: tested."""
+    name = lambda k: (defs.get(k) or {}).get("name") or k            # noqa: E731
+    cell = lambda c: c["valueText"] if _filed(c) else _blank(c or {})   # noqa: E731
+    out: List[str] = []
+    if len(qs) == 1:
+        head = ["Company"]
+        for k in kpis:
+            head += [f"{name(k)}, {qs[0]}", f"Change on {_prior_label(rows, k) or 'the quarter before'}"]
+        ends = {m.get("period_end") for m in (measures or {}).values() if m and m.get("period_end")}
+        latest = max(ends) if ends else None
+        for m in mids:
+            if m == "net_profit":
+                head += [f"Net profit, {quarter_label(latest) if latest else 'latest quarter'} {RESULTS_SRC}", "Change on a year earlier"]
+            else:
+                head.append(MEASURE_HEAD[m])
+        head += [f"{name(kpis[0])} filed in" if len(kpis) == 1 else "Filed in"]
+        out += ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+        for r in rows:
+            cells = [str(r.get("name") or r["symbol"])]
+            cites = []
+            for k in kpis:
+                got = ((r.get("kpis") or {}).get(k) or [])
+                new = got[0] if got else None
+                old = got[1] if len(got) > 1 else None
+                cells += [cell(new), _change(new, old) if _filed(new) and _filed(old) else "not worked out (one quarter not filed)"]
+                if _filed(new):
+                    cites.append(KC.cite(new) if len(kpis) == 1 else f"{name(k)}: {KC.cite(new)}")
+            m = (measures or {}).get(r["symbol"]) or {}
+            for mid in mids:
+                if mid == "net_profit":
+                    np_, yoy, end = m.get("net_profit"), m.get("net_profit_yoy"), m.get("period_end")
+                    other = f" ({quarter_label(end)})" if np_ is not None and end and latest and end != latest else ""
+                    cells.append(_rupees_cr(np_) + other if np_ is not None else "not in FinLit's company report")
+                    cells.append((f"up {yoy:.1f}%" if yoy >= 0 else f"down {abs(yoy):.1f}%") if np_ is not None and yoy is not None
+                                 else "not worked out (a loss in one of the two quarters, or not held)")
+                else:
+                    cells.append(f"{m['roe']:.1f}%" if m.get("roe") is not None else "not in FinLit's company report")
+            cells.append("; ".join(cites) or "no filing kept")
+            out.append("| " + " | ".join(cells) + " |")
+        return out
+    for k in kpis:
+        out += [f"{name(k)}:", "| Company | " + " | ".join(qs) + f" | Change since {qs[-1]} | Filed in |", "|---|" + "---|" * (len(qs) + 2)]
+        for r in rows:
+            got = ((r.get("kpis") or {}).get(k) or [])[:len(qs)]
+            got += [{"quarter": q, "reason": "no_document"} for q in qs[len(got):]]
+            filed = [c for c in got if _filed(c)]
+            if len(filed) >= 2:
+                ch = _change(filed[0], filed[-1]) + (f" (since {filed[-1]['quarter']})" if filed[-1]["quarter"] != qs[-1] else "")
+            else:
+                ch = "not worked out (fewer than two quarters filed)"
+            cites: List[str] = []
+            kind = None
+            for c in filed:
+                d = KC.cite(c)
+                k0 = (c.get("document") or {}).get("kind")
+                cites.append((d if k0 != kind else d.split(", filed ", 1)[-1]) + f" ({c['quarter']})")
+                kind = k0
+            out.append(f"| {r.get('name') or r['symbol']} | " + " | ".join(cell(c) for c in got) + f" | {ch} | " + ("; ".join(cites) or "no filing kept")
+                       + " |")
+    return out
+
+
+def _prior_label(rows: Sequence[Dict[str, Any]], k: str) -> Optional[str]:
+    for r in rows:
+        got = (r.get("kpis") or {}).get(k) or []
+        if len(got) > 1 and got[1].get("quarter"):
+            return str(got[1]["quarter"])
+    return None
+
+
 def table_card(block: Dict[str, Any], kpis: Sequence[str], n_quarters: int, order: Tuple[str, Optional[int]], label: str,
-               caps: Optional[Dict[str, float]] = None, named: Optional[Sequence[str]] = None, side: bool = False) -> Optional[Dict[str, Any]]:
+               caps: Optional[Dict[str, float]] = None, named: Optional[Sequence[str]] = None, side: bool = False,
+               measures: Optional[Dict[str, Dict[str, Any]]] = None, mids: Sequence[str] = ()) -> Optional[Dict[str, Any]]:
     """The card from an industry block (service.industry_table) for the KPIs asked, or None when fewer than two companies have a filed newest
-    figure for every KPI. `order`: from order_asked; `caps`: market value by symbol (for "largest"); `named`: the symbols named, in order;
+    figure for every KPI, or when a company measure asked (`mids`, the latest quarter only) is held for fewer than two of them (no half card).
+    `measures`: by symbol, from measures_of. `order`: from order_asked; `caps`: market value by symbol (for "largest"); `named`: the symbols named, in order;
     `side`: a KPI not comparable across companies, side by side for the named companies, each cell with its basis and the filing's words, never
     ranked (M6-04). Pure: tested."""
     rows = list(block.get("companies") or [])
@@ -201,16 +358,25 @@ def table_card(block: Dict[str, Any], kpis: Sequence[str], n_quarters: int, orde
     for k in kpis:
         if sum(1 for r in rows if _newest(r, k) is not None) < 2:
             return None
+    mids = list(mids) if len(qs) == 1 and not side else []
+    for m in mids:
+        if sum(1 for r in rows if ((measures or {}).get(r["symbol"]) or {}).get(m) is not None) < 2:
+            return None
     names = " and ".join((defs.get(k) or {}).get("name") or k for k in kpis)
     span = qs[0] if len(qs) == 1 else f"{qs[0]} back to {qs[-1]}"
-    if side:
+    if not side:
+        every = [(defs.get(k) or {}).get("name") or k for k in kpis] + [{"net_profit": "net profit", "roe": "ROE"}[m] for m in mids]
+        names = ", ".join(every[:-1]) + f" and {every[-1]}" if len(every) > 1 else every[0]
+        lines = [f"{names} of {label}" + (f", {note}" if note else "") + f" ({span}): each company's own figures, copied from its filings "
+                 f"(FinLit KPI registry)" + (", and from its FinLit company report" if mids else "") + ":"] + grid(rows, kpis, defs, qs, measures, mids)
+    elif side:
         lines = [f"{names} of {label}, each on its own basis, not ranked" + (f", {note}" if note else "") + f" ({span}): each company's own "
                  f"figure as it prints it, copied from its "
                  f"filings (FinLit KPI registry):"]
     else:
         lines = [f"{names} of {label}" + (f", {note}" if note else "") + f" ({span}): each company's own figures, copied from its filings "
                  f"(FinLit KPI registry):"]
-    for r in rows:
+    for r in rows if side else []:
         for k in kpis:
             klabel = (defs.get(k) or {}).get("name") or k
             parts = []
@@ -290,13 +456,27 @@ async def kpi_table_card(conn: Any, question: str, names: List[Tuple[str, str, b
     side = any(not k.comparable for k in ind.kpis if k.id in kpis)
     if not kpis or (side and not side_by_side_ok(question, len(named), grp is not None)):
         return None
-    if leftover(question, kpis, rest):
+    mids = measures_asked(rest) if not side and quarters_asked(question) == 1 else []
+    if leftover(question, kpis, rest, measures=mids):
         return None                             # a word the table does not answer (a measure FinLit does not hold): the written answer
     block = await KS.industry_table(conn, ind, scope[0], scope[1], today, symbols=syms)
+    if mids:
+        kpis, mids = split_dual(kpis, mids, block.get("companies") or [])
     order = ("size", top_of_group(question)) if side and grp is not None else order_asked(question)
     caps: Dict[str, float] = {}
     if grp is not None:
         got = [r["symbol"] for r in block.get("companies") or []]
         caps = {r["symbol"]: float(r["market_cap"]) for r in await conn.fetch(
             "SELECT symbol, market_cap FROM listing_quotes WHERE symbol = ANY($1::text[]) AND market_cap IS NOT NULL", got)}
-    return table_card(block, kpis, quarters_asked(question), order, label, caps, named if grp is None else None, side=side)
+    measures: Dict[str, Dict[str, Any]] = {}
+    if mids:                                    # M9 task 2: the company report's latest quarter and ROE (the scores table, as the results page)
+        got = [r["symbol"] for r in block.get("companies") or []]
+        for r in await conn.fetch(
+                "SELECT DISTINCT ON (symbol) symbol, roe, (metrics->>'q_net_profit')::float8 AS np, (metrics->>'q_profit_yoy')::float8 AS yoy, "
+                "(metrics->>'q_period_end')::float8 AS qend FROM scores WHERE model = 'v1' AND symbol = ANY($1::text[]) "
+                "ORDER BY symbol, (statement = 'consolidated') DESC, updated_at DESC", got):
+            m = measures_of(dict(r))
+            if m:
+                measures[r["symbol"]] = m
+    return table_card(block, kpis, quarters_asked(question), order, label, caps, named if grp is None else None, side=side, measures=measures,
+                      mids=mids)
