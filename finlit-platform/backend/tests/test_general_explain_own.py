@@ -358,3 +358,22 @@ def test_a_last_word_is_dropped_only_where_its_loss_keeps_the_meaning():
     assert a is b and a["term"].startswith("CPI and WPI")             # one entry defines both
     got = G.compose("What is the difference between CPI and WPI inflation?", "diff", None, [], [], (a, b), ("CPI", "WPI inflation"))
     assert got["text"].startswith("CPI and WPI (consumer and wholesale price indices): ") and "holds no entry" not in got["text"]
+
+
+# ------------------------------------------------------------------------------------------------ everyday words (the coordinator, 26 Dec 2026)
+def test_stock_against_bond_is_a_share_against_a_bond_never_inventory():
+    a, b = G.side_meanings(G.sides_of("What is the difference between a stock and a bond?"))
+    assert a["term"] == "Stock (share)" and b["term"] == "Bond"
+    assert G.exact_entry("stocks")["term"] == "Stock (share)"
+    assert G.exact_entry("securities")["term"] == G.exact_entry("security")["term"] == "Securities"
+
+
+@pytest.mark.parametrize("word", ["interest", "investing", "financing", "offer", "sponsor", "carry", "retention", "gap", "average", "terms",
+                                  "pipeline", "sovereign", "investments", "reserves", "profit", "float"])
+def test_an_everyday_word_listed_only_as_another_entry_s_alias_holds_no_side(word):
+    assert G.exact_entry(word) is None
+
+
+def test_a_support_meaning_is_never_another_entry_s_corner():
+    assert [x["term"] for x in G.terms_in("How does a security get listed?")] == []
+    assert [x["term"] for x in G.terms_in("What are the risks of investing in small caps?")] == ["Large cap, mid cap, small cap and micro cap"]

@@ -228,6 +228,10 @@ def terms_in(question: str, limit: int = TERMS, strict: bool = False) -> List[Di
         one_word = " " not in m.group(0).strip()
         if (short or (strict and one_word)) and not m.group(0).rstrip("s").isupper():
             continue
+        if one_word and not m.group(0).rstrip("s").isupper():
+            own = exact_entry(m.group(0))
+            if own is None or own.get("term") != t.get("term"):
+                continue                   # an everyday word another entry only lists ("security" is no Collateral, "investing" no cash flow)
         taken.append((m.start(), m.end()))
         if all(x.get("term") != t.get("term") for _, x in found):
             found.append((m.start(), t))
@@ -345,15 +349,36 @@ def _words_of(text: str) -> List[str]:
     return re.findall(r"[a-z0-9&]+", re.sub(r"\([^)]*\)", " ", (text or "").lower()))
 
 
+_HEADS: Dict[str, Any] = {}
+
+
+def _heads() -> Dict[str, Dict[str, Any]]:
+    """Each Glossary entry by its own name, the bracket left off and plurals made singular: "stock" is "Stock (share)", "security" is
+    "Securities". Built once."""
+    if "idx" not in _HEADS:
+        from .pages import glossary_terms
+        idx: Dict[str, Dict[str, Any]] = {}
+        for e in glossary_terms():
+            name = re.sub(r"\s*\([^)]*\)", " ", str(e.get("term") or ""))
+            key = " ".join(re.sub(r"(?<=[a-z]{3})s$", "", re.sub(r"(?<=[a-z]{3})ies$", "y", w)) for w in _words_of(name))
+            if key:
+                idx.setdefault(key, e)
+        _HEADS["idx"] = idx
+    return _HEADS["idx"]
+
+
 def exact_entry(side: str) -> Optional[Dict[str, Any]]:
     """The Glossary entry that IS this side, or None. An entry found only through a shorter or neighbouring name does not count: "cash flow"
     is not "Cash and cash equivalents", and "profit" is not the profit and loss statement, though "Profit" is one of its aliases (a one-name
     alias that is only part of the entry's own name names a neighbour). Pure over the Glossary: tested."""
+    asked = [w for w in _words_of(side) if w not in ("a", "an", "the")]
+    asked = [re.sub(r"(?<=[a-z]{3})s$", "", w) for w in asked]
+    head = _heads().get(" ".join(re.sub(r"(?<=[a-z]{3})ie$", "y", w) for w in asked)) or _heads().get(" ".join(asked))
+    if head:
+        return head                        # an entry named so ("Stock (share)") beats one that only lists the word ("Inventory (stock)")
     t = meaning_of(side)
     if not t:
         return None
-    asked = [w for w in _words_of(side) if w not in ("a", "an", "the")]
-    asked = [re.sub(r"(?<=[a-z]{3})s$", "", w) for w in asked]
     term = [re.sub(r"(?<=[a-z]{3})s$", "", w) for w in _words_of(str(t.get("term")))]
     if asked == term:
         return t
@@ -363,6 +388,8 @@ def exact_entry(side: str) -> Optional[Dict[str, Any]]:
         return t
     for al in t.get("aliases") or []:
         aw = [re.sub(r"(?<=[a-z]{3})s$", "", w) for w in re.findall(r"[a-z0-9&]+", str(al).lower())]
+        if aw == asked and len(aw) == 1 and not re.fullmatch(r"[A-Z0-9&/.\-]{2,}s?", str(al).strip()):
+            return None                    # a one-word alias that is an everyday word ("investing", "sponsor", "offer"): another entry's corner
         if aw == asked:
             if len(aw) < len(term) and set(aw) <= set(term):
                 return None                # the alias is only part of the entry's own name: a neighbour ("Profit" of the P&L statement)
