@@ -93,7 +93,7 @@ Reply with: counts (sources, facts, rules, announced changes, cases, gaps, pages
   only one that discontinues them stops subscriptions and merges them. Any document on retirement or children's funds (K040, K185 and
   others) uses this reading (found by lane KC-1).
 - `effective_basis` now has four values: "start" (the printed start date), "consolidated" (the date of the text carrying the rule),
-  "issue" (the circular's own date, where it prints no separate start date: "with immediate effect" or nothing) and "count" (FinLit's count of a period the instrument sets).
+  "issue" (the circular's own date, where it prints no separate start date: "with immediate effect", "from the date of this circular", "from the date of issuance" or nothing) and "count" (FinLit's count of a period the instrument sets).
 
 ## Two more primary routes (KC-3, 24 Dec 2026)
 - egazette.gov.in fails certificate checks in curl, but its PDFs open through the web-fetch tool with TLS checks on. Never disable

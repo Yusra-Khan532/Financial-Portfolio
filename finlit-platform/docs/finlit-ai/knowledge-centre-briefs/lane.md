@@ -63,6 +63,7 @@ LESSONS FROM THE CHECKS OF K085-K087 (KC-3, 24 Dec 2026)
   1. A master circular's footnote ("Inserted vide circular ... dated X") gives the circular's issue date, not the rule's start. Open the
      circular for its own start (KC-3: CIR/CFD/DIL/2/2011 of 16 May 2011 applies to prospectuses filed on or after 15 June 2011). If it
      is not read, date the rule "consolidated" by the text held and keep the circular's date in the instrument.
-  2. "With immediate effect", "implement immediately" or no start at all: basis "issue", dated by the circular cited as the source.
+  2. "With immediate effect", "implement immediately", "from the date of this circular", "from the date of issuance" or no start at all:
+     basis "issue", dated by the circular cited as the source. "start" is only for a source that prints a date of its own (KC-2, 26 Dec 2026).
   3. other_dates is not printed: any older start goes in the rule or its instrument (the audit now checks full dates).
   4. Every rule has applies_to, in the words of its source; a changed date is re-read and recorded (old, new, page, quote).
