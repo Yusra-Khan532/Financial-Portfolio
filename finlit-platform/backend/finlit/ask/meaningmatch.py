@@ -111,7 +111,7 @@ def entries(industry: str) -> Tuple[Dict[str, Any], ...]:
 
 def held_out(mid: str, phrase: str) -> bool:
     """A third of each measure's phrasings, fixed by a hash (never chosen by hand), kept out of tuning. Pure."""
-    return int(hashlib.sha1(f"{mid}|{phrase}".encode()).hexdigest(), 16) % 3 == 0
+    return int(hashlib.sha1(f"{mid}|{phrase}".encode(), usedforsecurity=False).hexdigest(), 16) % 3 == 0
 
 
 class Index:
