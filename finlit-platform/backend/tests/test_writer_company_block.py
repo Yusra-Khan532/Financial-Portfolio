@@ -1,0 +1,274 @@
+"""WRITER PR 1 (the coordinator, 26 Dec 2026): the company block (ask/companyblock.py) and what the writer is given before it starts
+(ask/evidence.py, the Learn-doc routing fixes in ask/ownreports.py). The measured gap: on set 5 FinLit held every answering fact and the
+writer's evidence held none of them."""
+import json
+
+import pytest
+
+from finlit.ask import companyblock as B
+from finlit.ask import evidence as E
+from finlit.ask import ownreports as O
+
+BANK_REG = {
+    "symbol": "SAHYBANK", "industry": "Banks", "basicIndustry": "Private Sector Bank",
+    "kpis": [{"id": "casa", "name": "CASA ratio", "definition": "Current and savings account deposits as a share of total deposits.", "unit": "pct"},
+             {"id": "nim", "name": "Net interest margin", "definition": "Net interest income as a share of average interest-earning assets.", "unit": "pct"},
+             {"id": "gnpa", "name": "Gross NPA", "definition": "Gross non-performing assets as a % of gross advances.", "unit": "pct"},
+             {"id": "car", "name": "Capital adequacy ratio (CRAR)", "definition": "Capital as a % of risk-weighted assets.", "unit": "pct"}],
+    "company": {"name": "Sahyadri Bank Ltd", "symbol": "SAHYBANK", "kpis": {
+        "nim": [{"quarter": "Q2 FY27", "periodEnd": "2026-09-30", "value": 3.1, "valueText": "3.10%", "status": "filed",
+                 "document": {"kind": "Investor presentation", "filed": "2026-10-22", "page": 8}},
+                {"quarter": "Q1 FY27", "periodEnd": "2026-06-30", "value": 3.2, "valueText": "3.20%", "status": "filed",
+                 "document": {"kind": "Investor presentation", "filed": "2026-07-20", "page": 9}},
+                {"quarter": "Q2 FY26", "periodEnd": "2025-09-30", "value": 3.42, "valueText": "3.42%", "status": "filed",
+                 "document": {"kind": "Investor presentation", "filed": "2026-10-22", "page": 8}}],
+        "casa": [{"quarter": "Q2 FY27", "periodEnd": "2026-09-30", "value": 38.0, "valueText": "38.00%", "status": "filed",
+                  "document": {"kind": "Investor presentation", "filed": "2026-10-22", "page": 8}}],
+        "gnpa": [{"quarter": "Q2 FY27", "periodEnd": "2026-09-30", "value": None, "status": "not_filed", "reason": "not_printed",
+                  "document": {"kind": "Results filing", "filed": "2026-10-24"}}]}}}
+FIN = {"meta": {"statement": "consolidated"},
+       "quarterly": {"pl": {"periods": ["Sep 2025", "Jun 2026", "Sep 2026"], "periodEnds": ["2025-09-30", "2026-06-30", "2026-09-30"],
+                            "rows": {"revenue": [1000, 1050, 970], "operating_profit": [360, 330, 300.7], "net_profit": [365.85, 320, 300]}}}}
+BRIEF = {"symbol": "MADHUBAN", "name": "Madhuban Foods Ltd", "state": "published",
+         "brief": {"about": [{"text": "Madhuban Foods makes packaged flour, edible oils and spices, sold in 14 states.", "cites": [{"doc": "AR", "page": 3}]}],
+                   "docs": {"AR": {"title": "Annual report 2025-26", "kind": "Annual report", "date": "2026-06-15"}}}}
+EVENTS = {"actions": [{"date": "2026-06-05", "type": "final_dividend", "title": "Final dividend \u00b7 \u20b96 per share", "forFY": "FY26"},
+                      {"date": "2025-08-14", "type": "final_dividend", "title": "Final dividend \u00b7 \u20b95.5 per share", "forFY": "FY25"},
+                      {"date": "2026-09-01", "type": "bonus", "title": "Bonus 1:1"}]}
+SUMMARY = {"profile": {"name": "Sahyadri Bank Ltd", "sector": "Financial Services", "industry": "Banks"}}
+
+
+# ------------------------------------------------------------------------------------------------ the registry measures
+def test_measures_carry_both_periods_their_filing_and_page_and_a_meaning():
+    ms, empty = B.measures_of(BANK_REG, "Is Sahyadri Bank earning enough on its loans these days?")
+    nim = next(m for m in ms if m["id"] == "nim")
+    assert nim["latest"] == {"quarter": "Q2 FY27", "periodEnd": "2026-09-30", "valueText": "3.10%", "source": "Investor presentation, filed 22 Oct 2026, p.8"}
+    assert nim["prior"]["quarter"] == "Q2 FY26" and nim["prior"]["valueText"] == "3.42%"     # the same quarter a year earlier, not Q1 FY27
+    assert nim["definition"].startswith("Net interest income")
+    assert "Gross NPA" in empty and "Capital adequacy ratio (CRAR)" in empty                   # not filed, or no row: named, never zero
+
+
+def test_a_measure_the_question_names_comes_first():
+    ms, _ = B.measures_of(BANK_REG, "What is Sahyadri Bank's net interest margin?")
+    assert ms[0]["id"] == "nim"
+    ms, _ = B.measures_of(BANK_REG, "What is Sahyadri Bank's CASA?")
+    assert ms[0]["id"] == "casa"
+
+
+def test_a_withdrawn_or_withheld_figure_never_reaches_the_writer(monkeypatch):
+    from finlit.kpireg import service as KS
+    gone = {("SAHYBANK", "nim", "2026-09-30", 3.1)}
+    monkeypatch.setattr(KS, "_figure_withdrawn", lambda r: (r["symbol"], r["kpi"], str(r["period_end"]), r["value"]) in gone, raising=False)
+    block = B.build("SAHYBANK", SUMMARY, FIN, BANK_REG, None, None, "Is Sahyadri Bank earning enough on its loans?")
+    text = B.render(block)
+    assert "3.10%" not in text
+    nim = next(m for m in block["measures"] if m["id"] == "nim")
+    assert nim["latest"]["valueText"] == "3.20%"                 # the next filed figure stands; the withdrawn one is never shown
+
+
+def test_a_measure_with_every_figure_withdrawn_reads_not_read_yet(monkeypatch):
+    from finlit.kpireg import service as KS
+    monkeypatch.setattr(KS, "_figure_withdrawn", lambda r: r["kpi"] == "casa", raising=False)
+    ms, empty = B.measures_of(BANK_REG, "")
+    assert "casa" not in [m["id"] for m in ms] and "CASA ratio" in empty
+
+
+def test_at_most_six_measures_and_six_names_not_read():
+    kpis = [{"id": f"k{i}", "name": f"Measure {i}", "definition": "d", "unit": "pct"} for i in range(10)]
+    cells = {f"k{i}": [{"quarter": "Q2 FY27", "periodEnd": "2026-09-30", "value": i, "valueText": f"{i}%", "status": "filed", "document": {}}]
+             for i in range(8)}
+    ms, empty = B.measures_of({"symbol": "X", "kpis": kpis, "company": {"kpis": cells}}, "")
+    assert len(ms) == B.MAX_MEASURES and empty == ["Measure 8", "Measure 9"]
+
+
+def test_a_measure_for_another_kind_of_company_is_not_named_as_not_read():
+    reg = {"symbol": "VEGAMOT", "basicIndustry": "Passenger Cars & Utility Vehicles",
+           "kpis": [{"id": "vol_2w", "name": "Two-wheelers sold", "appliesTo": ["2/3 Wheelers"]},
+                    {"id": "vol_total", "name": "Vehicles sold", "appliesTo": []},
+                    {"id": "vol_pv", "name": "Passenger vehicles sold", "appliesTo": ["Passenger Cars & Utility Vehicles"]}], "company": {"kpis": {}}}
+    assert B.measures_of(reg, "")[1] == ["Vehicles sold", "Passenger vehicles sold"]
+
+
+# ------------------------------------------------------------------------------------------------ results, About, dividend, terms
+def test_results_are_the_quarter_against_the_same_quarter_a_year_earlier_with_the_basis():
+    r = B.results_of(FIN)
+    assert (r["latest"], r["prior"], r["sameQuarter"], r["basis"]) == ("Sep 2026", "Sep 2025", True, "consolidated")
+    rows = {x["key"]: x for x in r["rows"]}
+    assert rows["revenue"]["latest"] == 970 and rows["revenue"]["prior"] == 1000 and rows["revenue"]["changePct"] == -3.0
+    assert rows["net_profit"]["changePct"] == -18.0
+
+
+def test_results_say_when_only_the_quarter_before_is_held():
+    fin = {"meta": {"statement": "standalone"}, "quarterly": {"pl": {"periods": ["Jun 2026", "Sep 2026"], "periodEnds": ["2026-06-30", "2026-09-30"],
+                                                                     "rows": {"revenue": [100, 110]}}}}
+    r = B.results_of(fin)
+    assert r["prior"] == "Jun 2026" and r["sameQuarter"] is False
+    text = B.render(B.build("X", {"profile": {"name": "X Ltd"}}, fin, None, None, None))
+    assert "the quarter before" in text and "standalone" in text
+
+
+def test_the_about_line_is_the_brief_s_with_its_document_never_the_classification():
+    a = B.about_of(BRIEF)
+    assert a == {"text": "Madhuban Foods makes packaged flour, edible oils and spices, sold in 14 states.", "source": "Annual report 2025-26, 15 Jun 2026, p.3"}
+    assert B.about_of({**BRIEF, "state": "empty"}) is None
+    block = B.build("MADHUBAN", {"profile": {"name": "Madhuban Foods Ltd", "industry": "Packaged Foods"}}, FIN, None, {**BRIEF, "state": "empty"}, None)
+    assert block["about"] is None and "Packaged Foods" not in B.render(block)
+
+
+def test_the_last_dividend_is_one_dated_line():
+    d = B.dividend_of(EVENTS)
+    assert d["date"] == "2026-06-05" and "\u20b96 per share" in d["text"] and "5 Jun 2026" in d["text"] and "FY26" in d["text"]
+    assert B.dividend_of({"actions": [{"date": "2026-09-01", "type": "bonus"}]}) is None
+
+
+def test_a_dividend_asked_with_none_held_is_said_so():
+    block = B.build("TARANG", {"profile": {"name": "Tarang Telecom Ltd"}}, FIN, None, None, {"actions": []}, "Tarang Telecom dividend date")
+    assert "FinLit holds no dividend or record date for Tarang Telecom Ltd" in B.render(block)
+    block = B.build("TARANG", {"profile": {"name": "Tarang Telecom Ltd"}}, FIN, None, None, {"actions": []}, "how did Tarang do")
+    assert "dividend" not in B.render(block).lower()
+
+
+def test_glossary_terms_named_in_the_question_at_most_three():
+    got = [t["term"] for t in B.terms_of("tell me what EBITDA means, Setu Infotech talks about it a lot")]
+    assert got and got[0].upper().startswith("EBITDA")
+    assert len(B.terms_of("EBITDA, P/E ratio, ROE, ROCE and free cash flow explained")) == 3
+    assert B.terms_of("how did the company's profit and revenue do this quarter") == []    # plain words are no term
+
+
+def test_plain_words_are_never_taken_for_a_term():
+    for q in ("What did FMCG companies say about rural demand in their latest earnings calls?",     # never "Option (call and put)"
+              "What GST changes in the last year affected car and two-wheeler makers, and how?",    # never "Capital adequacy ratio (CAR)"
+              "What are the biggest risks for Indian small-cap investors right now?",
+              "What would make it more diversified, in general terms?",
+              "Explain the aerospace and defence sector in India and the companies in it"):
+        assert B.terms_of(q) == [], q
+    assert [t["term"] for t in B.terms_of("What is a P/E ratio, and how should I read it?")] == ["Price-to-earnings ratio (P/E)"]
+    assert "Real estate investment trust (REIT)" in [t["term"] for t in B.terms_of("What is a REIT in India?")]
+
+
+def test_nothing_held_is_no_block():
+    assert B.build("ZZZ", {}, {}, {}, {}, {}) is None
+    assert B.build("TITAN", {"profile": {"name": "Titan Company Ltd"}}, {}, {"kpis": []}, {"state": "empty"}, {"actions": []}) is None
+
+
+# ------------------------------------------------------------------------------------------------ the rendered block
+def test_every_figure_in_the_block_carries_its_period_and_source_and_not_read_never_opens():
+    block = B.build("SAHYBANK", SUMMARY, FIN, BANK_REG, None, EVENTS, "Is Sahyadri Bank earning enough on its loans these days?")
+    text = B.render(block)
+    assert text.startswith('<finlit_figures company="Sahyadri Bank Ltd (SAHYBANK)">')
+    assert "Net interest margin: 3.10% (Q2 FY27) [Investor presentation, filed 22 Oct 2026, p.8] against 3.42% (Q2 FY26)" in text
+    assert "revenue 970 against 1,000 (-3.0%)" in text and "Sep 2026 quarter against Sep 2025" in text
+    nr = next(ln for ln in text.splitlines() if ln.startswith("Not read"))
+    assert "never a zero" in nr and "never the opening of the answer" in nr and "Gross NPA" in nr
+    assert text.splitlines()[2] != nr
+
+
+def test_the_block_stays_small():
+    kpis = [{"id": f"k{i}", "name": f"A long measure name number {i}", "definition": "x" * 160, "unit": "pct"} for i in range(12)]
+    cells = {f"k{i}": [{"quarter": "Q2 FY27", "periodEnd": "2026-09-30", "value": i, "valueText": f"{i}.00%", "status": "filed",
+                        "document": {"kind": "Investor presentation", "filed": "2026-10-22", "page": 8}},
+                       {"quarter": "Q2 FY26", "periodEnd": "2025-09-30", "value": i, "valueText": f"{i}.00%", "status": "filed",
+                        "document": {"kind": "Investor presentation", "filed": "2026-10-22", "page": 8}}] for i in range(12)}
+    block = B.build("X", {"profile": {"name": "X Ltd"}}, FIN, {"symbol": "X", "kpis": kpis, "company": {"kpis": cells}}, BRIEF, EVENTS,
+                    "what is EBITDA and P/E and ROE for X")
+    assert len(B.render(block)) < 3600                    # about 800 tokens at most for one company
+
+
+def test_a_second_company_not_held_is_named():
+    assert B.unheld_names("how does Sahyadri Bank stack up against Indus Coastal Bank", ["Sahyadri Bank Ltd"]) == ["Indus Coastal Bank"]
+    assert B.unheld_names("Compare Sahyadri Bank vs Indus Coastal Bank on NIM", ["Sahyadri Bank Ltd"]) == ["Indus Coastal Bank"]
+    assert B.unheld_names("How does HDFC Bank compare with the Nifty?", ["HDFC Bank Ltd"]) == []
+    assert B.unheld_names("Compare TCS and Infosys", ["Tata Consultancy Services Ltd", "Infosys Ltd"]) == []
+    assert B.unheld_names("Compare Tata Motors and Vega Motors", ["Tata Motors Ltd"]) == ["Vega Motors"]   # api.py checks the search index too
+    line = B.not_held("Indus Coastal Bank")
+    assert "FinLit does not hold Indus Coastal Bank" in line
+
+
+async def test_the_reader_reads_as_the_member_and_never_raises():
+    seen = []
+
+    class Gw:
+        async def json(self, path, subject=None):
+            seen.append(path)
+            if path.endswith("/brief"):
+                raise RuntimeError("down")
+            return {"/api/stocks/SAHYBANK": SUMMARY, "/api/stocks/SAHYBANK/financials": FIN, "/api/kpi-registry/company/SAHYBANK": BANK_REG,
+                    "/api/stocks/SAHYBANK/events": EVENTS}[path]
+    block = await B.read(Gw(), "SAHYBANK", "net interest margin")
+    assert sorted(seen) == sorted(p.format(s="SAHYBANK") for p in B.ROUTES)
+    assert block["about"] is None and block["measures"][0]["id"] == "nim" and block["dividend"]
+
+
+# ------------------------------------------------------------------------------------------------ evidence: cards, theme reads, documents
+def test_with_the_writer_on_a_card_stands_in_only_when_it_answers():
+    price = {"kind": "figures", "text": "Reliance (RELIANCE): Rs 1,412 on 24 Dec 2026.", "sources": ["get_stock_quote"]}
+    assert E.answers(price, "What is Reliance's share price?") is True
+    assert E.answers(price, "Is Reliance in good shape?") is False
+    assert E.answers({"kind": "company", "text": "FinLit didn't find a figure that answers this for Setu Infotech.", "sources": ["get_company_card"]},
+                     "how is Setu doing") is False
+    assert E.answers({"kind": "figures", "text": "Not shown: ROCE (FinLit's report has no figure for X).", "sources": ["get_ratios"]}, "X's ROCE?") is False
+    assert E.answers({"kind": "company", "text": "Setu Infotech: ...", "parts": {"meaning": [], "context": [], "missing": {"meaning": "x"}}}, "Setu?") is False
+    assert E.answers({"kind": "define", "text": "P/E ratio: the share price divided by earnings per share.", "sources": ["lookup_glossary"]},
+                     "What is a P/E ratio?") is True
+    assert E.answers(None, "x") is False and E.answers({"text": " "}, "x") is False
+
+
+def test_a_theme_question_with_no_learn_doc_reads_the_search_s_best_pages():
+    q = "What did FMCG companies say about rural demand in their latest earnings calls?"
+    assert E.theme_search(q, ["financials", "sector:rural_agri"], [], False) == ("search_documents", {"query": q, "limit": E.THEME_PAGES})
+    assert E.theme_search(q, ["financials"], ["HINDUNILVR"], False) is None           # a company named: its own reads
+    assert E.theme_search(q, ["financials"], [], False, page="ITC") is None
+    assert E.theme_search("What is EBITDA?", ["concept"], [], False) is None
+    assert E.theme_search(q, ["financials"], [], True) is None                         # the member's own data never goes out
+    assert E.theme_search("Why has its profit margin been so low over the years?", ["financials"], [], False, followup=True) is None
+
+
+def test_the_second_and_third_companies_get_documents_inside_the_same_total():
+    kinds, shares = ["investor_presentation", "results_filing", "call_transcript"], [4500, 4500, 4500]
+    one = E.doc_plan(["A"], kinds, shares)
+    three = E.doc_plan(["A", "B", "C", "D"], kinds, shares)
+    assert sum(c for _, _, c in one) == 13500 and sum(c for _, _, c in three) == 13500
+    assert {s for s, _, _ in three} == {"A", "B", "C"}
+    assert all(c >= 1500 for _, _, c in E.doc_plan(["A", "B", "C"], ["results_filing"], [3000]))
+
+
+# ------------------------------------------------------------------------------------------------ the Learn doc routes
+def test_a_bank_fixed_deposit_is_not_the_banks_report():
+    assert O.wants_report("What is a REIT in India, and how have Embassy Office Parks REIT's payouts compared with a bank fixed deposit?") is None
+    assert O.wants_report("Compare bank FD rates with debt funds") is None
+    assert O.wants_report("Why did bank profits jump last quarter?")[1] == "Banks"
+    assert O.wants_report("How are mutual funds and foreign investors positioned in Indian banks this year?")[1] == "Banks"
+
+
+def test_two_wordings_of_one_sector_ask_read_the_same_doc():
+    o2 = O.wants_report("Explain the aerospace and defence sector in India and the companies in it")
+    q7 = O.wants_report("Explain India's defence and aerospace sector: the listed companies, what drives their orders, and the main risks.")
+    assert o2 is not None and o2 == q7
+
+
+# ------------------------------------------------------------------------------------------------ end to end: the writer's first message
+@pytest.mark.integration
+async def test_the_writer_s_first_message_holds_the_company_block(app, ingested):  # noqa: F811
+    from test_ask import FakeClient, FakeStream, ask, enable
+
+    class Recorder(FakeClient):
+        def __init__(self):
+            super().__init__([])
+
+        def stream(self, **params):
+            self.calls.append({**params, "messages": list(params["messages"])})
+            return FakeStream({"text": ["Reliance's last dividend was Rs 6 a share."]})
+
+    rec = Recorder()
+    enable(app, rec)
+    m = await signed_in(app, "block-member@example.com", plan="gold")
+    r, ev = await ask(m, "When did Reliance Industries last pay a dividend, and how did its latest quarter go?")
+    assert r.status_code == 200 and rec.calls, ev[-1:]
+    first = json.dumps(rec.calls[0]["messages"][0], ensure_ascii=False)
+    assert '<finlit_figures company=\\"Reliance Industries Ltd (RELIANCE)\\">' in first
+    assert "Last dividend: Final dividend" in first and "Results, " in first
+    assert "block-member" not in json.dumps(rec.calls[0], ensure_ascii=False, default=str)
+
+
+from test_auth import app, signed_in  # noqa: E402,F401
+from test_integration import ingested, store  # noqa: E402,F401
