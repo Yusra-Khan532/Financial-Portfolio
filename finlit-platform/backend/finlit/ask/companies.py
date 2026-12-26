@@ -270,9 +270,10 @@ def find(question: str, names: List[Tuple[str, str, bool]], symbols: set, limit:
             hit = False                                  # task #573: "margin bridge" is not Bridge Securities; task #628: a one-word whole name too
         if hit and not meant(question, key, loose or one, loose):
             hit = False                                  # M9 Q5 "an Indian bank", M10 Q23 "Embassy Office Parks REIT": not the company
-        if hit and key in DEMERGED:
+        if hit and key in DEMERGED and all(s in symbols for s in alias_symbols(ALIASES.get(key))):
             hit = False                                  # M9 Q4 (26 Dec 2026): a listed name that is itself a demerged name ("Tata Motors Ltd", TMCV's
             #                                              name in FinLit's list) is the demerger's alias below: both companies, never one silently
+            #                                              (only when both are in the list: an older list keeps its one company)
         if hit and not any(key in t for t in taken) and sym not in found:
             found.append(sym)
             taken.append(key)

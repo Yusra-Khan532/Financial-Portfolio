@@ -90,3 +90,10 @@ async def test_tata_motors_results_never_answer_for_tmcv_alone():
     C._cache.update(at=0.0, names=[], symbols=set())
     assert await RC.results_card(_gw(), object(), "What were Tata Motors' latest quarterly results?") is None   # two companies: the written answer
     C._cache.update(at=0.0, names=[], symbols=set())
+
+
+@pytest.mark.parametrize("rows, want", [([["TATAMOTORS", "Tata Motors Ltd"], ["TATASTEEL", "Tata Steel Ltd"]], ["TATAMOTORS"]),   # before the demerger
+                                        ([["TMCV", "Tata Motors Ltd"], ["MARUTI", "Maruti Suzuki India Ltd"]], ["TMCV"])])          # one of the two listed
+def test_a_list_without_both_companies_keeps_the_one_it_has(rows, want):
+    names, syms = C.index_from(rows)
+    assert C.find("How is Tata Motors doing?", names, syms, limit=3) == want
