@@ -93,7 +93,7 @@ NEAR = [   # (question, companies named): never the held rung's
     ("What are X's revenue and profit?", 1), ("Who are X's biggest shareholders?", 1), ("How much have promoters pledged in X?", 1),
     ("What did X's management say about margins?", 1), ("What is X's guidance for FY27?", 1), ("Should I sell X before the AGM?", 1),
     ("What is insider trading?", 0), ("Which companies got rating upgrades this week?", 0), ("What news moved the market today?", 0),
-    ("Who is X's CEO?", 1), ("What does X do?", 1), ("Why is X down today?", 1), ("Did promoters increase their stake in X?", 1),
+    ("Who are X's directors?", 1), ("What does X do?", 1), ("Why is X down today?", 1), ("Did promoters increase their stake in X?", 1),
 ]
 
 
@@ -122,40 +122,42 @@ def test_a_run_of_tabs_is_read_fast_and_the_same():
 
 # ---------------------------------------------------------------- rule 1 and 2: only what the held text says; Yes only when filed
 
-def test_a_rating_line_is_given_as_filed_and_a_downgrade_is_not_claimed():
+def test_a_rating_is_quoted_as_filed_and_no_direction_is_read_into_it():
     got = ask("What is Kestrel Forge's credit rating?")
-    assert got["text"].startswith(f"On 20 Dec 2026, {CO} said in an exchange filing: CARE reaffirmed it at CARE AA.")
+    assert got["text"].startswith(f'The newest credit-rating filing FinLit holds about {CO}, of 20 Dec 2026, says: "Credit rating: CARE AA, reaffirmed".')
     got = ask("Has Kestrel Forge's rating been downgraded?")["text"]
-    assert not got.startswith("Yes") and "doesn't say the rating was downgraded" in got
+    assert not got.startswith("Yes") and "downgraded" not in got
 
 
-def test_a_rating_filing_whose_held_text_gives_no_rating_says_so_and_reads_the_filing_when_kept():
+def test_a_rating_filing_whose_held_text_gives_no_rating_says_so_and_quotes_the_filing_when_kept():
     feed = [F(2, "2026-12-20", "Credit Rating", "", category="Credit Rating", line_kind="Credit rating", topic="rating")]
     got = ask("Has Kestrel Forge's rating been downgraded?", GW(feed=feed))["text"]
-    assert got.startswith(f"{CO} filed a credit-rating update on 20 Dec 2026; the text FinLit holds doesn't give the rating or say whether it changed.")
+    assert got.startswith(f'The newest credit-rating filing FinLit holds about {CO}, of 20 Dec 2026, is titled "Credit Rating"; the text FinLit '
+                          "holds doesn't give the rating.")
     fid = H._filing_id(LINK.format(2))
     gw = GW(feed=feed, filings={fid: "Dear Sir. ICRA has downgraded the long-term rating to ICRA A+ (Stable). Kindly take note."})
     got = ask("Has Kestrel Forge's rating been downgraded?", gw)["text"]
-    assert got.startswith(f"Yes: on 20 Dec 2026, {CO} said in an exchange filing that ICRA downgraded its rating, to ICRA A+.")
-    assert 'The filing reads: "ICRA has downgraded the long-term rating to ICRA A+ (Stable)."' in got
+    assert got.startswith(f"The newest credit-rating filing FinLit holds about {CO} is of 20 Dec 2026. The filing's text reads: "
+                          '"ICRA has downgraded the long-term rating to ICRA A+ (Stable)".')
+    assert "Yes" not in got
 
 
-def test_an_auditor_resignation_is_yes_with_the_reason_only_as_filed():
+def test_an_auditor_resignation_is_quoted_with_the_reason_only_as_filed():
     got = ask("Has Kestrel Forge's auditor resigned?")["text"]
-    assert got.startswith(f"Yes: on 2 Nov 2026, {CO} filed a resignation:")
-    got = ask("Kestrel ka auditor kyun gaya?")["text"]
-    assert 'The reason, as filed: "due to pre-occupation in other assignments"' in got
+    assert got.startswith(f'The newest filing FinLit holds about {CO}\'s auditor, of 2 Nov 2026, says: "Resignation of Statutory Auditor".') and "Yes" not in got
+    got = ask("Kestrel Forge ka auditor kyun gaya?")["text"]
+    assert 'It gives this reason: "due to pre-occupation in other assignments".' in got
 
 
-def test_an_appointment_is_never_told_as_a_resignation():
+def test_an_appointment_is_quoted_never_told_as_a_resignation():
     got = ask("Did Kestrel Forge's CFO resign?")["text"]
-    assert not got.startswith("Yes") and "For the CFO, that filing names an appointment, not a resignation." in got
-    assert ask("Who is Kestrel Forge's new CFO?")["text"].startswith(f"On 15 Oct 2026, {CO} filed an appointment:")
+    assert got.startswith(f'The newest filing FinLit holds about {CO}\'s CFO, of 15 Oct 2026, says: "Appointment of Mr. R. Iyer as Chief Financial Officer".')
+    assert "Yes" not in got and "resign" not in got.lower()
 
 
 def test_a_why_without_a_filed_reason_says_the_filing_gives_none():
     got = ask("Why did Kestrel Forge appoint a new CFO?")["text"]
-    assert "The filing FinLit holds doesn't give a reason." in got
+    assert "The filing FinLit holds gives no reason." in got
 
 
 # ---------------------------------------------------------------- rule 3: absence, and a failed read
@@ -217,7 +219,7 @@ def test_a_subsidiary_s_matter_is_said_to_be_the_subsidiary_s():
 
 def test_insider_trades_carry_person_category_kind_value_and_date_and_a_pledge_is_not_a_sale():
     got = ask("Did Kestrel Forge's promoters sell shares?")["text"]
-    assert got.startswith(f"Yes: {CO}'s newest sale by a promoter in FinLit's copy of its insider-trade filings was filed on 22 Nov 2026. "
+    assert got.startswith(f"{CO}'s newest sale by a promoter in FinLit's copy of its insider-trade filings was filed on 22 Nov 2026. "
                           "A newer filing, of 12 Dec 2026, is a pledge, not a sale.")
     assert "- filed 22 Nov 2026: Vikram Rao (Promoter), a sale, 50,000 shares, worth ₹0.75 crore, traded 20 Nov 2026" in got
     got = ask("Who bought Kestrel Forge shares recently, insiders?")["text"]
@@ -237,7 +239,7 @@ def test_no_reply_links_an_item_to_the_price_or_advises():
 
 def test_a_question_that_is_not_held_is_left_to_the_ladder():
     assert ask("What is Kestrel Forge's dividend yield?") is None
-    assert ask("Who is Kestrel Forge's CEO?") is None
+    assert ask("Who are Kestrel Forge's directors?") is None
 
 
 def test_the_rung_reads_one_or_two_sources_and_nothing_outside():
@@ -276,8 +278,8 @@ def test_no_model_answers_from_held_items_only_with_the_switch_on_and_one_compan
 
 def test_the_legal_matter_asked_is_looked_for_and_its_absence_said_with_the_newest_legal_filing():
     got = ask("Has SEBI penalised Kestrel Forge?")["text"]
-    assert got.startswith(f"FinLit's copy of {CO}'s exchange filings and news (newest item 22 Dec 2026) holds no SEBI penalty filing. "
-                          "FinLit reads exchange filings and news, not court records. Its newest legal or regulatory item, of 30 Sep 2026: ")
+    assert got.startswith(f"FinLit's copy of {CO}'s exchange filings and news (newest item 22 Dec 2026) holds no SEBI penalty filing or news item. "
+                          "FinLit reads exchange filings and news, not court records. Its newest legal or regulatory item, of 30 Sep 2026, is a filing: ")
 
 
 def test_an_action_missing_from_both_lists_names_both():
@@ -287,18 +289,18 @@ def test_an_action_missing_from_both_lists_names_both():
 
 def test_one_item_is_said_once_with_its_source():
     got = ask("Has Kestrel Forge's auditor resigned?")["text"]
-    assert got.count("Resignation of statutory auditor") == 1 and got.endswith(LINK.format(3))
+    assert got.count("Resignation of Statutory Auditor") == 1 and got.endswith(LINK.format(3))
 
 
-def test_a_held_summary_is_shown_as_the_item_s_own_words_and_a_grade_naming_its_agency_once():
+def test_a_held_summary_is_shown_as_the_item_s_own_words_and_a_rating_title_is_quoted_whole():
     feed = [F(8, "2026-12-23", "Update on NCLT petition filed by a supplier", category="Litigation", topic="legal",
               summary="A supplier claims ₹14 crore; the company disputes the claim.")]
     got = ask("Is Kestrel Forge in any court case?", GW(feed=feed))["text"]
-    assert got.startswith(f"On 23 Dec 2026, {CO} said in an exchange filing: Update on NCLT petition filed by a supplier. It says: A supplier "
-                          "claims ₹14 crore; the company disputes the claim.")
+    assert got.startswith(f'The newest legal or regulatory item FinLit holds about {CO}, of 23 Dec 2026, is a filing: "Update on NCLT petition '
+                          'filed by a supplier". It says: A supplier claims ₹14 crore; the company disputes the claim.')
     feed = [F(9, "2026-12-24", "CARE reaffirms Kestrel Forge at CARE A+ (Stable)", category="Credit Rating")]
     got = ask("What is Kestrel Forge's credit rating?", GW(feed=feed))["text"]
-    assert ": CARE reaffirmed it at CARE A+." in got and "CARE CARE" not in got
+    assert 'says: "CARE reaffirms Kestrel Forge at CARE A+ (Stable)".' in got
 
 
 @pytest.mark.parametrize("q", [
@@ -342,15 +344,22 @@ def test_a1_the_role_is_looked_for_in_every_held_filing_before_three_are_shown()
     feed = [P(11, "2026-12-24", "Appointment of Independent Director"), P(12, "2026-12-23", "Appointment of Company Secretary"),
             P(13, "2026-12-22", "Resignation of Independent Director"), P(14, "2026-12-21", "Appointment of Mr. S. Pai as Chief Financial Officer")]
     got = ask("Who is Kestrel Forge's new CFO?", GW(feed=feed))["text"]
-    assert got.startswith(f"On 21 Dec 2026, {CO} filed an appointment: Appointment of Mr. S. Pai as Chief Financial Officer.")
-    assert "holds no" not in got and "doesn't say" not in got
+    assert got.startswith(f'The newest filing FinLit holds about {CO}\'s CFO, of 21 Dec 2026, says: "Appointment of Mr. S. Pai as Chief Financial Officer".')
+    assert "holds no" not in got
 
 
-def test_a2_yes_only_when_the_role_and_the_event_share_one_clause():
-    feed = [P(15, "2026-12-24", "Resignation of Chief Financial Officer and appointment of Chief Executive Officer")]
-    got = ask("Has Kestrel Forge's CEO resigned?", GW(feed=feed))["text"]
-    assert not got.startswith("Yes") and "For the CEO, that filing names an appointment, not a resignation." in got
-    assert "Resignation of Chief Financial Officer and appointment of Chief Executive Officer" in got
+@pytest.mark.parametrize("q,title", [
+    ("Has Kestrel Forge's CEO resigned?", "Resignation of Chief Financial Officer and appointment of Chief Executive Officer"),
+    ("Has Kestrel Forge's CEO resigned?", "The company denies that its CEO has resigned"),
+    ("Has Kestrel Forge's CFO resigned?", "Board to consider resignation of CFO on 5 January"),
+    ("Did Kestrel Forge's CFO resign?", "Withdrawal of resignation by CFO"),
+    ("Does Kestrel Forge have a new CEO?", "Re-appointment of Mr. A. Rao as CEO"),
+    ("Who is Kestrel Forge's CFO?", "Ms. K. Sen as Interim CFO"),
+])
+def test_a2_a_person_gets_no_verdict_only_the_newest_filing_naming_the_role_quoted(q, title):
+    got = ask(q, GW(feed=[P(15, "2026-12-24", title)]))["text"]
+    role = "CFO" if "CFO" in q else "CEO"
+    assert got == f'The newest filing FinLit holds about {CO}\'s {role}, of 24 Dec 2026, says: "{title}". Source: {LINK.format(15)}'
 
 
 def test_a3_never_yes_on_a_subsidiary_s_matter():
@@ -360,18 +369,18 @@ def test_a3_never_yes_on_a_subsidiary_s_matter():
     assert "Yes" not in got
 
 
-def test_a4_each_rating_is_tied_to_its_own_agency_grade_and_action():
-    got = ask("Has Kestrel Forge's rating been downgraded?", GW(feed=[R(17, "2026-12-24", "CARE reaffirmed CARE AA on bank loans; ICRA downgraded ICRA A on NCDs")]))["text"]
-    assert got.startswith(f"Yes: on 24 Dec 2026, {CO} said in an exchange filing that ICRA downgraded its rating, to ICRA A. "
-                          "The same filing says: CARE reaffirmed it at CARE AA.")
-    assert "CARE downgraded" not in got
-    assert [H._said(r) for r in H.ratings_in("CARE reaffirmed CARE AA; ICRA downgraded ICRA A")] == [
-        "CARE reaffirmed it at CARE AA", "ICRA downgraded it to ICRA A"]
+@pytest.mark.parametrize("line", [
+    "CARE reaffirmed CARE AA on bank loans; ICRA downgraded ICRA A on NCDs", "ICRA revised the outlook to Negative and reaffirmed ICRA AA",
+    "CRISIL upgraded the rating to CRISIL A from CRISIL BBB+"])
+def test_a4_each_rating_clause_is_quoted_whole_agency_by_agency(line):
+    got = ask("Has Kestrel Forge's rating been downgraded?", GW(feed=[R(17, "2026-12-24", line)]))["text"]
+    assert got == f'The newest credit-rating filing FinLit holds about {CO}, of 24 Dec 2026, says: "{line}". Source: {LINK.format(17)}'
+    assert H.rating_clauses("CARE reaffirmed CARE AA; ICRA downgraded ICRA A") == ["CARE reaffirmed CARE AA", "ICRA downgraded ICRA A"]
 
 
-def test_a5_a_withdrawal_is_told_as_a_withdrawal_and_an_earlier_grade_as_earlier():
+def test_a5_a_withdrawal_is_quoted_as_filed():
     got = ask("What is Kestrel Forge's credit rating?", GW(feed=[R(18, "2026-12-24", "CRISIL withdraws rating; earlier CRISIL AA")]))["text"]
-    assert got.startswith(f"On 24 Dec 2026, {CO} said in an exchange filing: CRISIL withdrew its rating; CRISIL AA (named as the earlier rating).")
+    assert got.startswith(f'The newest credit-rating filing FinLit holds about {CO}, of 24 Dec 2026, says: "CRISIL withdraws rating; earlier CRISIL AA".')
 
 
 def test_a6_a_read_cut_at_its_limit_never_says_holds_no_and_the_kind_s_topic_is_read():
@@ -388,7 +397,7 @@ def test_a6_a_read_cut_at_its_limit_never_says_holds_no_and_the_kind_s_topic_is_
             return {"items": FEED[1:2] if (params or {}).get("topic") == "rating" else big}
 
     got = ask("What is Kestrel Forge's credit rating?", Topic())["text"]
-    assert got.startswith(f"On 20 Dec 2026, {CO} said in an exchange filing: CARE reaffirmed it at CARE AA.")
+    assert got.startswith(f'The newest credit-rating filing FinLit holds about {CO}, of 20 Dec 2026, says: "Credit rating: CARE AA, reaffirmed".')
     rows = [dict(INSIDER["rows"][1], filed="2026-10-%02d" % (1 + i % 28), how="purchase") for i in range(H.INSIDER_LIMIT)]
     got = ask("Did Kestrel Forge's insiders sell shares?", GW(insider={"rows": rows, "since": "2025-04-01"}))["text"]
     assert got.startswith(f"FinLit's copy of {CO}'s newest {H.INSIDER_LIMIT} insider-trade filings, back to 1 Oct 2026 holds no sale.")
@@ -416,7 +425,15 @@ def test_a9_last_results_are_the_last_past_date():
 def test_a10_a_legal_news_item_counts_by_its_own_words_and_dismissed_is_told():
     feed = [F(21, "2026-12-24", "Court dismisses plea seeking insolvency of Kestrel Forge", source="Business Daily", category="News")]
     got = ask("Is there any insolvency case against Kestrel Forge?", GW(feed=feed))["text"]
-    assert got.startswith("On 24 Dec 2026, Business Daily reported: Court dismisses plea seeking insolvency of Kestrel Forge.")
+    assert got.startswith(f'The newest legal or regulatory item FinLit holds about {CO}, of 24 Dec 2026, is Business Daily: '
+                          '"Court dismisses plea seeking insolvency of Kestrel Forge".')
+
+
+def test_a_suit_the_company_filed_is_put_as_the_newest_legal_item_not_a_yes():
+    feed = [F(9, "2026-12-24", "Kestrel Forge files suit against supplier in Bombay High Court", category="Litigation", topic="legal")]
+    got = ask("Is there any case against Kestrel Forge?", GW(feed=feed))["text"]
+    assert got.startswith(f'The newest legal or regulatory item FinLit holds about {CO}, of 24 Dec 2026, is a filing: "Kestrel Forge files suit')
+    assert "Yes" not in got
 
 
 def test_a11_a_postponement_names_the_earlier_notice():
@@ -447,7 +464,7 @@ ORDINARY = [   # (question, the company's own names): held words in another sens
     ("What is Bajaj Finance's rating of its loans?", ["Bajaj Finance Ltd", "Bajaj Finance"]), ("Is TCS good after the recent news?", ["TCS"]),
     ("What does the news business of Zee earn?", ["Zee Entertainment Enterprises Ltd", "Zee"]), ("How big is the news segment?", []),
     ("Does the company sell news subscriptions?", []), ("What is the board's size?", []), ("How independent is the board?", []),
-    ("Who is the CEO of the company?", []), ("Who are the directors?", []), ("What is the company's dividend yield?", []),
+    ("Who are the company's independent directors?", []), ("Who are the directors?", []), ("What is the company's dividend yield?", []),
     ("How much dividend did the company pay over five years?", []), ("What is the payout ratio?", []), ("What is the record of the company in exports?", []),
     ("How does a stock split work?", []), ("What is a bonus issue?", []), ("What does a buyback mean for shareholders?", []),
     ("What is the company's case for growth?", []), ("Is there a bull case for the stock?", []), ("What is the base case for margins?", []),
@@ -487,7 +504,7 @@ def test_b_the_company_s_own_name_is_taken_out_before_the_question_is_read():
     feed = [dict(x, company="CRISIL Ltd") for x in FEED]
     assert asyncio.run(H.answer(GW(feed=feed), "What is CRISIL's revenue?", "CRISIL", today=TODAY, names=["CRISIL Ltd", "CRISIL"])) is None
     got = asyncio.run(H.answer(GW(feed=feed), "What is CRISIL's credit rating?", "CRISIL", today=TODAY, names=["CRISIL Ltd", "CRISIL"]))
-    assert got["text"].startswith("On 20 Dec 2026, CRISIL Ltd said in an exchange filing: CARE reaffirmed it at CARE AA.")
+    assert got["text"].startswith('The newest credit-rating filing FinLit holds about CRISIL Ltd, of 20 Dec 2026, says: "Credit rating: CARE AA, reaffirmed".')
 
 
 def test_b_who_audits_with_no_filing_naming_the_auditor_says_so():
@@ -499,3 +516,63 @@ def test_c_a_two_part_question_says_in_one_line_what_it_did_not_answer():
     got = ask("When is Kestrel Forge's AGM and what is its credit rating?")["text"]
     assert got.splitlines()[-1] == "This answers the credit rating part; the general meeting part is answered when asked on its own."
     assert "\nThis answers" not in ask("What is Kestrel Forge's credit rating?")["text"]
+
+
+# ---------------------------------------------------------------- the coordinator's read of de0e3757: no verdict, general questions, misses
+
+@pytest.mark.parametrize("q", ["What is the meaning of record date?", "How do I read a credit rating?", "What is insider trading?",
+                               "What is a record date?", "What happens at an AGM?"])
+def test_a_general_question_is_never_the_held_rung_s_end_to_end_even_on_a_company_s_page(q, monkeypatch):
+    """A held kind needs one company named in the question itself: asked on Kestrel Forge's page (the symbol is known, nothing named),
+    the ladder answers, never the held rung."""
+    from finlit.ask import explain, ladder
+
+    async def rungs(*a, **k):
+        return {"rung": "have", "text": "ladder", "calls": [], "tools": [], "pages": []}
+
+    async def names(gw, symbol):
+        return [CO, "Kestrel Forge", "KESTREL"]
+
+    monkeypatch.setattr(ladder, "_rungs", rungs)
+    monkeypatch.setattr(H, "company_names", names)
+    monkeypatch.setattr(explain, "on", lambda: True)
+    assert held_kind(q, [CO, "Kestrel Forge"]) is None
+    assert asyncio.run(ladder.no_model(GW(), q, symbol="KESTREL"))["text"] == "ladder"
+    assert asyncio.run(ladder.no_model(GW(), q, named=["KESTREL"]))["text"] == "ladder"
+    # the same page, the company named: the held rung answers
+    got = asyncio.run(ladder.no_model(GW(), "When is Kestrel Forge's AGM?", symbol="KESTREL"))["text"]
+    assert got.startswith(f"FinLit holds no coming general meeting date for {CO}.")
+
+
+@pytest.mark.parametrize("q,names,kind", [
+    ("Who quit at Paytm this month?", ["One 97 Communications Ltd", "Paytm"], "people"),
+    ("Has Wipro got a new chief executive?", ["Wipro Ltd", "Wipro"], "people"),
+    ("Infosys ka naya CEO kaun hai?", ["Infosys Ltd", "Infosys"], "people"),
+    ("Any penalty on HDFC Bank from the RBI?", ["HDFC Bank Ltd", "HDFC Bank"], "legal"),
+    ("When will Tata Motors announce its quarterly numbers?", ["Tata Motors Ltd", "Tata Motors"], "results_date"),
+    ("Has anyone at Zomato bought shares in the last month?", ["Zomato Ltd", "Zomato"], "insider"),
+    ("What has Cipla told the exchanges this week?", ["Cipla Ltd", "Cipla"], "news"),
+    ("Kya SBI ke chairman badle?", ["State Bank of India", "SBI"], "people"),
+    ("Is Vedanta's rating cut", ["Vedanta Ltd", "Vedanta"], "rating"),
+    ("TCS news today", ["Tata Consultancy Services Ltd", "TCS"], "news"),
+    ("When will Infosys declare Q3 results?", ["Infosys Ltd", "Infosys"], "results_date"),
+    ("Who is Kestrel's CFO?", ["Kestrel Forge Ltd", "Kestrel"], "people"),
+])
+def test_the_coordinator_s_second_misses_are_taken(q, names, kind):
+    assert held_kind(q, names) == kind
+
+
+def test_other_rbi_news_stays_with_the_ladder():
+    assert held_kind("What did RBI announce today?") is None and held_kind("How will the RBI rate cut affect HDFC Bank?", ["HDFC Bank"]) is None
+
+
+def test_no_person_legal_or_rating_reply_gives_a_verdict():
+    for q in ("Has Kestrel Forge's auditor resigned?", "Did Kestrel Forge's CFO resign?", "Has Kestrel Forge's rating been downgraded?",
+              "Is there an NCLT case against Kestrel Forge?", "Who is Kestrel Forge's new CFO?", "Did Kestrel Forge's promoters sell shares?"):
+        got = ask(q)["text"]
+        assert not got.startswith("Yes") and "filed a resignation" not in got and "filed an appointment" not in got, q
+
+
+def test_no_filing_naming_the_role_asked_says_so_and_quotes_no_other_role_s_filing():
+    got = ask("Who is Kestrel Forge's CEO?")["text"]
+    assert got == f"FinLit's copy of {CO}'s exchange filings and news (newest item 22 Dec 2026) holds no filing naming the CEO."

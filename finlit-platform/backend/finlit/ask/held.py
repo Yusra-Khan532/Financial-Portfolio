@@ -25,7 +25,7 @@ import time
 from datetime import date, datetime
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from .owners import held_kinds
+from .owners import held_kinds, without_names
 
 log = logging.getLogger("finlit.ask.held")
 
@@ -66,19 +66,11 @@ PART = {"rating": "credit rating", "auditor": "auditor", "people": "management c
 RATING = None                                     # filing_lines.RATING, imported when first needed
 _AGENCY = r"crisil|icra|care ratings|care edge|care|india ratings|ind-?ra|brickwork|acuite|infomerics|fitch|moody'?s|s&p"
 _ROLE = re.compile(r"\b(ceo|cfo|coo|managing director|md|chairman|chairperson|whole[- ]time director|independent director|director|"
-                   r"company secretary|compliance officer|chief \w{2,20} officer|auditors?|kmp)\b", re.I)
+                   r"company secretary|compliance officer|chief \w{2,20} officer|chief executive|auditors?|kmp)\b", re.I)
 _LONG = {"ceo": r"ceo|chief executive(?: officer)?", "cfo": r"cfo|chief financial officer", "coo": r"coo|chief operating officer",
          "md": r"\bmd\b|managing director", "managing director": r"\bmd\b|managing director", "auditor": r"auditors?", "auditors": r"auditors?",
          "chairman": r"chair(?:man|person)", "chairperson": r"chair(?:man|person)"}
-_WHAT = (("resignation", re.compile(r"resign", re.I)), ("retirement", re.compile(r"retire", re.I)),
-         ("cessation", re.compile(r"cessation|ceased|removal|removed", re.I)), ("appointment", re.compile(r"appoint|induct|join", re.I)))
-_ASKED_WHAT = (("resignation", re.compile(r"resign|quit|left|leave|leaving|step(?:s|ped)? down|stepping down|exit|gaya|gayi|chhod", re.I)),
-               ("retirement", re.compile(r"retire", re.I)), ("cessation", re.compile(r"removed|cessation|sacked|fired", re.I)),
-               ("appointment", re.compile(r"appoint|\bnew\b|join|replac", re.I)))
-_DID = {"resignation": "resigned", "retirement": "retired", "cessation": "ceased to hold office", "appointment": "was appointed"}
 _TITLE = r"(?<!\bMr)(?<!\bMs)(?<!\bDr)(?<!\bMrs)(?<!\bNo)(?<!\bSh)(?<!\bSmt)(?<!\bM/s)\. "   # a sentence's end, not "Mr. Pai"
-_CLAUSE = re.compile(r";|(?-i:(?<!\b[A-Z]))" + _TITLE + r"| while |, and |, | and (?=(?:the )?(?:appointment|re-?appointment|resignation|retirement|cessation|change|"
-                     r"crisil|icra|care|india ratings|brickwork|acuite|infomerics)\b)", re.I)
 _RATING_CLAUSE = re.compile(r";|" + _TITLE + r"| while |,? and (?=(?:" + _AGENCY + r")\b)|, (?=(?:" + _AGENCY + r")\b)", re.I)
 _REASON = re.compile(r"(?:reason|due to|owing to|on account of|citing|because of)[^.;]{3,160}", re.I)
 _SUBSIDIARY = re.compile(r"\b(?:wholly[- ]owned subsidiary|step[- ]down subsidiary|material subsidiary|subsidiary|associate company|"
@@ -86,14 +78,11 @@ _SUBSIDIARY = re.compile(r"\b(?:wholly[- ]owned subsidiary|step[- ]down subsidia
 _WINDOW = ((re.compile(r"\btoday\b|\baaj\b", re.I), 1, "today"), (re.compile(r"\bthis week\b|\bis hafte\b|\bpast week\b|\blast week\b", re.I), 7,
            "in the last 7 days"), (re.compile(r"\bthis month\b|\bpast month\b|\blast month\b", re.I), 31, "in the last 31 days"),
            (re.compile(r"\brecent(?:ly)?\b|\blately\b", re.I), 31, "in the last 31 days"))
-_YESNO = re.compile(r"^(?:has|have|did|does|is|are|was|were|will)\b", re.I)
 _WHY = re.compile(r"\bwhy\b|\bkyun\b|\bkyon\b|\breason\b", re.I)
 _UPCOMING = re.compile(r"\bwhen (?:is|are|will)\b|\bnext\b|\bupcoming\b|\bcoming\b|\bkab\b|\bdate\b", re.I)
 _PAST = re.compile(r"\blast\b|\bprevious\b|\bwhen (?:did|was|were)\b|\bhas \w{1,20}(?: \w{1,20}){0,3} (?:issued|declared|announced|done)\b|\bbefore\b", re.I)
 _DIR = (("downgrade", re.compile(r"downgrad", re.I)), ("upgrade", re.compile(r"upgrad", re.I)), ("reaffirmation", re.compile(r"reaffirm", re.I)),
         ("withdrawal", re.compile(r"withdr[ae]w", re.I)), ("assignment", re.compile(r"\bassign", re.I)))
-_ASKED_DIR = (("downgrade", re.compile(r"downgrad|\bcut\b|lower", re.I)), ("upgrade", re.compile(r"upgrad|raise", re.I)))
-_EARLIER = re.compile(r"\bearlier\b|\bprevious(?:ly)?\b|\bprior\b|\bwas rated\b|\bhad been\b|\bfrom\b", re.I)
 _POSTPONED = re.compile(r"postpon|adjourn|resched|deferred", re.I)
 _ACTION_WORDS = {"bonus": r"\bbonus\b", "split": r"\bsplit\b|sub-?division", "buyback": r"buy-?back", "rights": r"rights issue",
                  "dividend": r"dividend"}
@@ -141,10 +130,6 @@ def _role_name(role: str) -> str:
 
 def _names_role(role: str, text: str) -> bool:
     return bool(re.search(r"\b(?:" + _LONG.get(role, re.escape(role)) + r")\b", text, re.I))
-
-
-def _clauses(text: str) -> List[str]:
-    return [c.strip() for c in _CLAUSE.split(" ".join(str(text or "").split())) if c and c.strip()]
 
 
 def _want_action(q: str) -> Optional[str]:
@@ -312,6 +297,8 @@ async def answer(gw: Any, question: str, symbol: str, until: Optional[float] = N
         q = " ".join((question or "").split())
         if names is None:
             names = await company_names(gw, symbol)
+        if without_names(q, names) == q:
+            return None             # a held kind needs the company named in the question itself ("What is insider trading?" on its page)
         kinds = held_kinds(q, names)
         if not kinds:
             return None
@@ -383,37 +370,55 @@ async def _filings(gw: Any, q: str, kind: str, symbol: str, until: float, today:
     return _reply(_lead(company, shown[0]) + _earlier(shown, company), calls)
 
 
-# ------------------------------------------------------------------ ratings
+# ------------------------------------------------------------------ the quoted filing: people, legal matters and ratings
+# The coordinator's design (27 Dec 2026, on de0e3757): on a person, a legal matter or a rating the reply gives NO verdict and no label of
+# its own (no "Yes", no "filed a resignation"): its first line is the newest held filing that names the thing, in its own words, with its
+# date and link. A quoted filing can't be false. A kind's name is used only as the heading of a list.
 
-def rating_of(text: str) -> Optional[Dict[str, str]]:
-    """{"agency", "rating", "action", "sentence"} from the first rating a held text gives, or None. Pure: tested."""
-    got = ratings_in(text)
-    return got[0] if got else None
+def _generic(text: str, item: Dict[str, Any]) -> bool:
+    """A title that names only its category ("Credit Rating", "Change in Management") says nothing to quote."""
+    t = text.lower().strip(" .")
+    return len(t) < 20 or t == _clean(item.get("category")).lower()
 
 
-def ratings_in(text: str) -> List[Dict[str, str]]:
-    """Every rating a held text gives, clause by clause: the agency, the grade and the action of ONE clause together, an earlier grade
-    marked as earlier, a withdrawal with or without a grade (rule 1: "CARE reaffirmed CARE AA; ICRA downgraded ICRA A" is two). Pure: tested."""
-    t = " ".join(str(text or "").split())[:20000]
-    out: List[Dict[str, str]] = []
-    for c in [x.strip() for x in _RATING_CLAUSE.split(t) if x and x.strip()]:
-        m = _rating_rx().search(c)
-        action = next((name for name, rx in _DIR if rx.search(c)), "")
-        if m:
-            grade = m.group(2).strip()
-            nxt = c[m.end(2):m.end(2) + 1]
-            if nxt and nxt in "+-" and not grade.endswith(("+", "-")):
-                grade += nxt                    # "A+": the shared pattern's word boundary stops before a closing sign
-            out.append({"agency": m.group(1), "rating": grade, "action": action,
-                        "earlier": "yes" if _EARLIER.search(c) and action != "withdrawal" else "", "sentence": c[:300]})
-        elif action == "withdrawal":
-            a = re.search(r"\b(" + _AGENCY + r")\b", c, re.I)
-            if a:
-                out.append({"agency": a.group(1), "rating": "", "action": "withdrawal", "earlier": "", "sentence": c[:300]})
-    for i, r in enumerate(out):            # a withdrawal, then a grade with no action: the grade is the earlier one
-        if r["action"] == "withdrawal" and i + 1 < len(out) and not out[i + 1]["action"]:
-            out[i + 1]["earlier"] = "yes"
-    return out
+def quoted(item: Dict[str, Any], role: str = "") -> str:
+    """The item's own words to quote: its title, else FinLit's line from its text, else its summary; with a role asked, the first of them
+    that names the role. Pure: tested."""
+    fields = [_clean(item.get(k)) for k in ("title", "line", "summary")]
+    fields = [f for f in fields if f and not _generic(f, item)] or [f for f in fields if f]
+    if role:
+        named = [f for f in fields if _names_role(role, f)]
+        fields = named or fields
+    return fields[0][:400] if fields else ""
+
+
+def _quote_line(item: Dict[str, Any], company: str, role: str = "") -> str:
+    return f'"{quoted(item, role)}"'
+
+
+def _qbullet(item: Dict[str, Any], company: str, role: str = "") -> str:
+    d = _words(_day(item.get("date")))
+    who = "filing" if _source(item, company).endswith("exchange filing") else _source(item, company).replace(" reported", "").replace("a news report said", "news report")
+    return f"- {d} ({who}): {_quote_line(item, company, role)}{_link(item)}"
+
+
+def _by(item: Dict[str, Any], company: str) -> str:
+    """'' for the company's filing, else ' (<publisher>)'."""
+    src = _source(item, company)
+    return "" if src.endswith("exchange filing") else f" ({src.replace(' reported', '').replace('a news report said', 'a news report')})"
+
+
+def _newest(about: str, item: Dict[str, Any], company: str, role: str = "", extra: str = "") -> str:
+    """'The newest filing FinLit holds about X's CEO, of 20 Dec 2026, says: "…".' (about "" gives "Its newest filing, of …"), then extra,
+    then the link."""
+    d = _words(_day(item.get("date")))
+    noun = "filing" if not _by(item, company) else "news item"
+    lead = f"The newest {noun} FinLit holds about {about}" if about else f"Its newest {noun}"
+    return f"{lead}, of {d}{_by(item, company)}, says: {_quote_line(item, company, role)}.{extra}{_link(item)}"
+
+
+def _list(heading: str, items: List[Dict[str, Any]], company: str, role: str = "") -> str:
+    return (f"\n{heading}:\n" + "\n".join(_qbullet(x, company, role) for x in items)) if items else ""
 
 
 def _filing_id(link: str) -> Optional[str]:
@@ -428,116 +433,76 @@ async def _filing_text(gw: Any, item: Dict[str, Any], until: float) -> str:
     return str((data or {}).get("text") or "") if ok else ""
 
 
-def _grade(r: Dict[str, str]) -> str:
-    g = r["rating"]
-    return g if g.upper().startswith(r["agency"].upper()) else f"{r['agency']} {g}"
-
-
-def _said(r: Dict[str, str]) -> str:
-    if r["action"] == "withdrawal":
-        return f"{r['agency']} withdrew its rating"
-    if r["earlier"]:
-        return f"{_grade(r)} (named as the earlier rating)"
-    verb = {"downgrade": "downgraded", "upgrade": "upgraded", "reaffirmation": "reaffirmed", "assignment": "assigned"}.get(r["action"])
-    prep = "to" if r["action"] in ("downgrade", "upgrade") else "at"
-    return f"{r['agency']} {verb} it {prep} {_grade(r)}" if verb else _grade(r)
+def rating_clauses(text: str) -> List[str]:
+    """The clauses of a held text that give a rating or a rating action, each whole and agency by agency ("ICRA revised the outlook to
+    Negative and reaffirmed ICRA AA"; "upgraded to CRISIL A from CRISIL BBB+"), with no reading of which grade is earlier. Pure: tested."""
+    t = " ".join(str(text or "").split())[:20000]
+    out: List[str] = []
+    for c in (x.strip() for x in _RATING_CLAUSE.split(t)):
+        if c and re.search(r"\b(?:" + _AGENCY + r")\b", c, re.I) and (_rating_rx().search(c) or any(rx.search(c) for _, rx in _DIR)):
+            out.append(c[:300])
+    return out
 
 
 async def _rating(gw: Any, q: str, company: str, shown: List[Dict[str, Any]], until: float) -> str:
-    """Rule 1: each rating as filed, clause by clause; Yes only when one clause states what was asked (rule 2)."""
+    """The newest credit-rating filing, quoted: its rating clauses whole, agency by agency; from the filing's own text where the held
+    title and line give none. No verdict, no direction read into it."""
     top = shown[0]
     d = _words(_day(top.get("date")))
-    found = ratings_in(_text(top, ("line", "title", "summary")))
-    quoted = ""
+    found = rating_clauses(" ; ".join(f for f in (_clean(top.get(k)) for k in ("title", "line", "summary")) if f and not _generic(f, top)))
+    where = ""
     if not found:
-        found = ratings_in(await _filing_text(gw, top, until))
-        quoted = "; ".join(r["sentence"] for r in found[:2])
-    asked = next((name for name, rx in _ASKED_DIR if rx.search(q)), None)
-    rest = _link(top).lstrip() + _earlier(shown, company)
+        found = rating_clauses(await _filing_text(gw, top, until))[:2]
+        where = " The filing's text reads"
+    rest = _link(top) + _list("Earlier credit-rating filings", shown[1:], company)
     if not found:
-        return f"{company} filed a credit-rating update on {d}; the text FinLit holds doesn't give the rating or say whether it changed. " + rest
-    hit = next((r for r in found if asked and r["action"] == asked), None)
-    if hit:
-        verb = "downgraded" if asked == "downgrade" else "upgraded"
-        head = f"Yes: on {d}, {company} said in an exchange filing that {hit['agency']} {verb} its rating" + (f", to {_grade(hit)}." if hit["rating"] else ".")
-        others = [r for r in found if r is not hit]
-        if others:
-            head += " The same filing says: " + "; ".join(_said(r) for r in others) + "."
-    elif asked:
-        head = (f"On {d}, {company} said in an exchange filing: {'; '.join(_said(r) for r in found)}. The filing FinLit holds doesn't say the rating was "
-                f"{'downgraded' if asked == 'downgrade' else 'upgraded'}.")
-    else:
-        head = f"On {d}, {company} said in an exchange filing: {'; '.join(_said(r) for r in found)}."
-    if quoted:
-        head += f' The filing reads: "{quoted}."'
-    return head + " " + rest
-
-
-# ------------------------------------------------------------------ people
-
-def _ties(item: Dict[str, Any], role: str) -> Tuple[bool, Optional[str]]:
-    """(names the role, the event of the clause naming it): rule 2, the role and the event must belong to the same clause."""
-    for c in _clauses(_text(item)):
-        if not role or _names_role(role, c):
-            return True, next((name for name, rx in _WHAT if rx.search(c)), None)
-    return (not role), None
+        return (f"The newest credit-rating filing FinLit holds about {company}, of {d}, is titled {_quote_line(top, company)}; the text FinLit "
+                f"holds doesn't give the rating.{rest}")
+    words = "; ".join(found[:3])
+    if where:
+        return f"The newest credit-rating filing FinLit holds about {company} is of {d}.{where}: \"{words}\".{rest}"
+    return f"The newest credit-rating filing FinLit holds about {company}, of {d}, says: \"{words}\".{rest}"
 
 
 def _people(q: str, kind: str, company: str, held: List[Dict[str, Any]], read: Read) -> str:
-    """Rule 2: a resignation, an appointment and a retirement are three things; Yes only when one clause names both the role and the event
-    asked, about the company itself (rule 7). The role is looked for in every held item, then cut to three. A why gets the reason only as
-    filed."""
+    """The newest held filing naming the role asked (looked for in every held item), quoted, then up to two earlier ones under a heading.
+    A subsidiary's filing is said to be the subsidiary's. A why gets the reason only as quoted from the filing."""
     asked_role = _ROLE.search(q)
     role = (asked_role.group(1).lower() if asked_role else ("auditor" if kind == "auditor" else ""))
     if role.startswith("auditor"):
         role = "auditor"
-    asked_what = next((name for name, rx in _ASKED_WHAT if rx.search(q)), None)
+    if role == "chief executive":
+        role = "ceo"
     R = _role_name(role) if role else ""
+    about = f"{company}'s {R}" if role else f"{company}'s management and board"
     if not held:
         return read.none_of(company, f"filing naming the {R}" if role else "management or board filing")
-    fit = [x for x in held if _ties(x, role)[0]] if role else held
-    if not fit:
-        x = held[0]
-        return (read.none_of(company, f"filing naming the {R}") + f" Its newest management or board filing, of {_words(_day(x.get('date')))}: "
-                f"{_subject(x)}{_about_other(x)}.{_link(x)}")
+    fit = [x for x in held if _names_role(role, _text(x))] if role else held
+    if not fit:             # a filing that names another role says nothing about this one: none is quoted
+        return read.none_of(company, f"filing naming the {R}")
     own = [x for x in fit if not _other(x)]
     if not own:
         x = fit[0]
         return (f"FinLit holds no such filing about {company} itself; its newest one, of {_words(_day(x.get('date')))}, is about its {_other(x)}: "
-                f"{_subject(x)}.{_link(x)}")
+                f"{_quote_line(x, company, role)}.{_link(x)}")
     shown = own[:SHOW]
     top = shown[0]
-    _, what = _ties(top, role)
-    d = _words(_day(top.get("date")))
-    rest = _link(top).lstrip() + _earlier(shown, company)
-    whole = next((name for name, rx in _WHAT if rx.search(_text(top))), None)
-    if _YESNO.match(q) and asked_what and what == asked_what:
-        head = f"Yes: on {d}, {company} filed {_a(what)} {what}: {_subject(top)}."
-    else:
-        label = f"{_a(what)} {what}" if what else (f"{_a(whole)} {whole}" if whole else "a management or board update")
-        head = f"On {d}, {company} filed {label}: {_subject(top)}."
-        if asked_what and role and what and what != asked_what:
-            head += f" For the {R}, that filing names {_a(what)} {what}, not {_a(asked_what)} {asked_what}."
-        elif asked_what and role and not what:
-            head += f" It doesn't say the {R} {_DID[asked_what]}."
-        elif asked_what and not role and whole and whole != asked_what:
-            head += f" That filing is {_a(whole)} {whole}, not {_a(asked_what)} {asked_what}."
+    extra = ""
     if _WHY.search(q):
         r = _REASON.search(_text(top))
-        head += f' The reason, as filed: "{r.group(0).strip()}".' if r else " The filing FinLit holds doesn't give a reason."
-    return head + " " + rest
+        extra = f' It gives this reason: "{r.group(0).strip()}".' if r else " The filing FinLit holds gives no reason."
+    return _newest(about, top, company, role, extra) + _list(f"Earlier filings naming the {R}" if role else "Earlier management and board filings", shown[1:], company, role)
 
 
-# ------------------------------------------------------------------ legal
-
-_LEGAL_ASKED = ((re.compile(r"\bsebi\b", re.I), r"\bsebi\b", "SEBI"), (re.compile(r"penal|fine", re.I), r"penalt|fine", "penalty"),
+_LEGAL_ASKED = ((re.compile(r"\bsebi\b", re.I), r"\bsebi\b", "SEBI"), (re.compile(r"\brbi\b", re.I), r"\brbi\b|reserve bank", "RBI"),
+                (re.compile(r"penal|fine", re.I), r"penalt|fine", "penalty"),
                 (re.compile(r"\bnclt\b|\bnclat\b|insolven|\bcirp\b", re.I), r"\bnclt\b|\bnclat\b|insolven|\bcirp\b", "NCLT or insolvency"),
                 (re.compile(r"\bfraud\b", re.I), r"\bfraud\b", "fraud"), (re.compile(r"\btax\b", re.I), r"\btax\b", "tax"))
 
 
 def _legal(q: str, company: str, held: List[Dict[str, Any]], read: Read) -> str:
-    """Rule 8 and rule 3: a legal matter only as filed or reported, in its own words ("Court dismisses plea …"); the matter asked (SEBI, a
-    penalty, NCLT) is looked for among them, and when none is held that is said, with the newest legal item after it."""
+    """The newest held legal or regulatory item, quoted after "The newest legal item FinLit holds" (a suit the company filed, or a win,
+    is not read as a yes); the matter asked (SEBI, the RBI, a penalty, NCLT) is looked for among them, and when none is held that is said."""
     asked = [(words, name) for rx, words, name in _LEGAL_ASKED if rx.search(q)]
     shown = held[:SHOW]
     if asked:
@@ -545,10 +510,17 @@ def _legal(q: str, company: str, held: List[Dict[str, Any]], read: Read) -> str:
         if not fit:
             what = " ".join(n for _, n in asked)
             x = held[0]
-            return (read.none_of(company, what + " filing", legal=True)
-                    + f" Its newest legal or regulatory item, of {_words(_day(x.get('date')))}: {_source(x, company)}: {_subject(x)}{_about_other(x)}.{_link(x)}")
+            return read.none_of(company, what + " filing or news item", legal=True) + " " + _legal_lead(company, x, "Its newest legal or regulatory item")
         shown = fit[:SHOW]
-    return _lead(company, shown[0]) + _earlier(shown, company)
+    return _legal_lead(company, shown[0]) + _list("Earlier legal or regulatory items", shown[1:], company)
+
+
+def _legal_lead(company: str, x: Dict[str, Any], lead: str = "") -> str:
+    d = _words(_day(x.get("date")))
+    by = _by(x, company).strip(" ()") or "a filing"
+    lead = lead or f"The newest legal or regulatory item FinLit holds about {company}"
+    return f"{lead}, of {d}, is {by}: {_quote_line(x, company)}{_about_other(x)}.{_summary(x)}{_link(x)}"
+
 
 
 # ------------------------------------------------------------------ dates
@@ -705,7 +677,7 @@ async def _insider(gw: Any, q: str, symbol: str, today: date, name: str = "") ->
                               + _trade(top), calls)
             return _reply(head, calls)
         top = fit[0]
-        head = (f"{'Yes: ' if _YESNO.match(q) else ''}{company}'s newest {want}{by} in FinLit's copy of its insider-trade filings was filed on "
+        head = (f"{company}'s newest {want}{by} in FinLit's copy of its insider-trade filings was filed on "
                 f"{_words(_day(top.get('filed')))}.")
         newer = [r for r in rows_in if (_day(r.get("filed")) or date.min) > (_day(top.get("filed")) or date.min)]
         if newer:
