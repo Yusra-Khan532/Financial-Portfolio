@@ -174,3 +174,28 @@ def _real_library():
 def test_on_finlits_published_docs_the_one_doc_named(q, doc):
     got = SC.sector_ask(q, _real_library())                  # a doc named "Private Sector Bank" never blocks the word "sector"
     assert got is not None and got[1].name == doc, q
+
+
+class PaidConn(Conn):
+    """The overview free, the risks paid."""
+    async def fetch(self, sql, *args):
+        rows = await super().fetch(sql, *args)
+        key = args[1] if "FROM doc_section" in sql else args[2]
+        if "FROM doc_section" in sql and key == "risk":
+            return [{**r, "access": "paid"} for r in rows] if "paid" in args[2] else []
+        if "FROM ai_piece" in sql and key == "risk" and "paid" not in args[3]:
+            return []
+        return rows
+
+
+async def test_the_card_takes_the_strictest_access_of_every_section_it_quotes():
+    c = await SC.sector_card(PaidConn(), ["overview", "drivers", "risk"], AD, ["free", "paid"])
+    assert any(l.startswith("- Risk (") for l in c["text"].splitlines())
+    assert c["access"] == "paid"                     # first section free, a later one paid: the card is paid
+    free = await SC.sector_card(PaidConn(), ["overview", "drivers", "risk"], AD, ["free"])
+    assert free["access"] == "free" and "- Risk (" not in free["text"]
+
+
+def test_strictest():
+    assert SC.strictest([{"access": "free"}, None, {"access": "paid"}]) == "paid"
+    assert SC.strictest([{"access": "free"}]) == "free"

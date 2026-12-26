@@ -108,6 +108,14 @@ def _fu(doc: Doc, asked: Sequence[str]) -> List[str]:
     return [q for k, q in ask.items() if k not in asked][:2]
 
 
+def strictest(sections: Any) -> str:
+    """The access of a card quoting several sections: the strictest of them all (learn/access.NEED), so a card kept in the shared cache for one
+    tier never holds a section another tier does not open ("shared caches never mix people or plans"). Pure: tested."""
+    from ..learn.access import NEED
+    held = [str(s["access"]) for s in sections if s and s.get("access")]
+    return max(held, key=lambda a: NEED.get(a, max(NEED.values()) + 1)) if held else "paid"
+
+
 def _link(doc: Doc, sec: Dict[str, Any], label: str) -> Dict[str, str]:
     return {"to": f"{doc.slug}{'?view=full' if sec['view'] == 'full' else ''}#{sec['key']}", "label": f"Learn: {doc.name}, {label}"[:60]}
 
@@ -169,7 +177,7 @@ async def sector_card(conn: Any, keys: Sequence[str], doc: Doc, levels: Sequence
     view = first["view"]
     card = {"kind": "sector", "text": A.render(parts),
             "pages": [{"to": f"{doc.slug}{'?view=full' if view == 'full' else ''}", "label": f"Learn: {doc.name}"[:60]}] + links,
-            "sources": ["search_documents"], "shared": True, "access": first["access"], "subject": doc_subject(doc)}
+            "sources": ["search_documents"], "shared": True, "access": strictest(got.values()), "subject": doc_subject(doc)}
     if A.enabled():
         card.update(followups=parts.followups, parts=parts.as_dict())
     return card
