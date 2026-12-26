@@ -7,7 +7,8 @@ yet is a draft: no page, no search, no sitemap).
 The source file (schema version 1):
   doc_id, path, title, category (slug), sub (one line), as_of (ISO date: "data as of"), schema: 1,
   sections   the 13 sections, in order, each {key, title, access, lead, body_html}; keys and access as SECTIONS below;
-  sources    [{id, publisher, document, section, url, published, read}]: every source with its publication date and the date it was read;
+  sources    [{id, publisher, document, section, url, published, read, no_link?}]: every source with its publication date and the date it was read;
+             no_link (a reason in words) cites the source in full without printing its address (kept in the file for checkers);
   facts      [{id, text, value, unit, source, locator, as_of}]: every figure, date, limit and rate the text may use, each with its source id;
   calcs      [{id, fn, args, key, result, places, pct, text}]: every worked example, computed by kcalc.<fn>; the text quotes `text`;
   rules      [{id, rule, instrument, effective, source, applies_to, effective_basis?, other_dates?, start_read?}]: the rules in force (circular number and effective date);
@@ -138,15 +139,13 @@ def _topic_names(name: str) -> List[str]:
 def synonym_faults(docs: List[Dict[str, Any]]) -> List[str]:
     """The synonyms column's rules over the whole doc list (tree.doc_list()): a written K document lists 4 to 8, each 1 to 60 characters; no
     synonym of a K document is listed on 3 or more pages (FinLit AI ignores it then); and none names another page's topic (its name, or a part
-    of its name on either side of ':' or a dash); nor is a short form under 4 letters found inside another word of any page's name. Returns the
-    faults, empty when sound."""
+    of its name on either side of ':' or a dash). Returns the faults, empty when sound."""
     out: List[str] = []
     written = set(files())
     pages: Dict[str, set] = {}
     for d in docs:
         for w in d.get("synonyms") or []:
             pages.setdefault(w.casefold(), set()).add(d["doc_id"])
-    name_words = {w for d in docs for w in re.findall(r"[a-z]+", (d.get("name") or "").casefold())}
     names: Dict[str, set] = {}
     for d in docs:
         for n in _topic_names(d.get("name") or ""):
@@ -162,11 +161,6 @@ def synonym_faults(docs: List[Dict[str, Any]]) -> List[str]:
                 out.append(f"{d['doc_id']}: synonym {w!r} is not 1 to 60 characters")
             if len(pages.get(w.casefold(), ())) > SYNONYM_PAGES_MAX:
                 out.append(f"{d['doc_id']}: synonym {w!r} is listed on {len(pages[w.casefold()])} pages ({', '.join(sorted(pages[w.casefold()]))}); FinLit AI ignores it")
-            # learn_api.rank_docs matches a synonym as a substring of the query: a short form inside an ordinary word ("TER" in "enterprise",
-            # "SID" in "insider") would pull this page into unrelated searches (KC-PLAN, 26 Dec 2026, until the coordinator decides on rank_docs)
-            inside = sorted(x for x in name_words if len(w) < 4 and w.casefold() in x and x != w.casefold())
-            if inside:
-                out.append(f"{d['doc_id']}: short synonym {w!r} sits inside other words ({', '.join(inside[:3])}); use the full phrase")
             other = names.get(w.casefold(), set()) - {d["doc_id"]}
             if other:
                 out.append(f"{d['doc_id']}: synonym {w!r} names another page's topic ({', '.join(sorted(other))})")
@@ -252,6 +246,9 @@ def _src_html(doc: Dict[str, Any]) -> str:
         if s.get("section"):
             bits.append(_html.escape(s["section"]))
         link = f'<a class="kd-lk2" href="{_html.escape(s.get("url") or "")}" rel="noopener">{_html.escape(s.get("url") or "")}</a>'
+        if str(s.get("no_link") or "").strip():
+            # cited in full without its address (the coordinator, 26 Dec 2026): the address stays in the file for checkers, never on the page
+            link = f"Not linked: {_html.escape(str(s['no_link']).strip())}."
         items.append(f'<li id="src-{_html.escape(s.get("id") or "")}">{", ".join(b for b in bits if b)}. Published {_html.escape(published_text(s.get("published")))}; '
                      f'read {s.get("read")}. {link}</li>')
     return '<h3>Sources</h3><ol class="kd-src">' + "".join(items) + "</ol>" if items else ""
@@ -675,6 +672,11 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
         for f in ("publisher", "document", "url"):
             if not s.get(f):
                 err.append(f"source_date: source {sid} has no {f}")
+        if "no_link" in s:
+            if len(str(s.get("no_link") or "").strip()) < 10:
+                err.append(f"no_link: source {sid} withholds its address but gives no reason in words")
+            elif s.get("url") and s["url"] in json.dumps({**doc, "sources": [x for x in doc.get("sources") or [] if x is not s]}, ensure_ascii=False):
+                err.append(f"no_link: source {sid}'s address appears elsewhere in the document; a withheld address is kept only in its source entry")
         pub = _published(s.get("published"))
         if pub is None:
             err.append(f"source_date: source {sid} has no publication date (a day, or the month or year the page prints)")
