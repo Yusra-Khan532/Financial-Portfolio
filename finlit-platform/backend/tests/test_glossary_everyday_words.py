@@ -2,7 +2,7 @@
 interest coverage ratio. Everyday words now get the meaning a beginner has in mind (cards.EVERYDAY), an entry's exact name never loses to
 another entry's alias (cards.glossary_index takes names first, then aliases, then the short forms in a name's brackets), and "Inventory" is
 reached by its own name or by stock-in-trade / stock on the balance sheet. One pass of "What is X?" over every Glossary name, bracketed short
-form and alias (4,131 forms) changed 56 answers: 45 fixed, 7 by choice, 0 right answers lost otherwise; the cases are pinned below."""
+form and alias (4,131 forms) changed 93 answers: 45 fixed, 48 by choice (the coordinator's words, OWN-AI's list of plain words and site labels, and an exact name over another entry's alias); no other right answer lost; the cases are pinned below."""
 from __future__ import annotations
 
 import pytest
@@ -19,6 +19,11 @@ from finlit.ask import cards
     ("What is other income?", "Other income"), ("What are per-share figures?", "Per-share figures"), ("What is a leverage ratio?", "Leverage multiple"),
     ("What is industry breadth?", "Stocks rising (industry breadth)"), ("What is PCA?", "Prompt corrective action (PCA)"),
     ("What is Sharpe?", "Sharpe ratio"), ("What is cash?", "Cash and cash equivalents"), ("What is a swap?", "Interest rate swap"),
+    # OWN-AI's list: the investor meaning, or no card for a plain word or a site label
+    ("What is profit?", "Net income (net profit, PAT)"), ("What is turnover?", "Revenue (sales)"), ("What is a call?", "Option (call and put)"),
+    ("What is a put?", "Option (call and put)"), ("What is an offer?", None), ("What is a sponsor?", None), ("What are reserves?", None),
+    ("What is delisting?", None), ("What is MoM?", None), ("What is price?", None), ("What is sovereign?", None), ("What is a gap?", None),
+    ("What is a share?", "Stock (share)"), ("What is a bond?", "Bond"), ("What is a spread?", "Bid-ask spread"),
 ])
 def test_what_a_beginner_means(q, want):
     t = cards.define_term(q)
