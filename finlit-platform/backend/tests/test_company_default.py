@@ -217,3 +217,14 @@ def test_whether_the_question_itself_asks_about_a_company_is_one_function_for_th
     assert X.asks_about_company("Why is its margin so low? (about Freshfield Power Ltd)", names, symbols) is None
     assert X.own_part("Why is its margin so low? (about Freshfield Power Ltd)") == "Why is its margin so low?"
     assert X.asks_about_company("Tell me about Freshfield Power (the generator).", names, symbols) == "FRPOWER"   # its own brackets stay
+
+
+def test_the_carried_suffix_match_stays_linear_on_a_long_run_of_spaces():
+    # CodeQL's polynomial-regex alert on #2681: 20,000 tabs (with and without a bracket) finish at once, and the output is as before
+    import time
+    t0 = time.monotonic()
+    for q in ("x" + "\t" * 20000 + "y", "x" + "\t" * 20000, "(about " + "\t" * 20000, "Why? " + "\t" * 20000 + "(about Freshfield Power Ltd)"):
+        X.own_part(q)
+    assert time.monotonic() - t0 < 0.5
+    assert X.own_part("Why is its margin so low? (about Freshfield Power Ltd)  ") == "Why is its margin so low?"
+    assert X.own_part("Tell me about Freshfield Power (the generator).") == "Tell me about Freshfield Power (the generator)."

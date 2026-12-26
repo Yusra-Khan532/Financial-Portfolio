@@ -466,12 +466,15 @@ def why_lines(name: str, rows: Sequence[Dict[str, Any]], question: str) -> Optio
 
 # OWN-AI's carry-over (#2640, ask/carryover.carry) answers a follow-up with no subject of its own as "<question> (about <company>)": the
 # bracket is borrowed, not asked, so it never counts as the question naming the company itself (no full explainer for "and its margin?").
-_CARRIED = re.compile(r"\s*\(about [^()]+\)\s*$")
+# CodeQL (train 35, 26 Dec 2026): no \s* at either end, which made the match quadratic on a long run of spaces; the text is stripped instead
+_CARRIED = re.compile(r"\(about [^()]+\)$")
 
 
 def own_part(question: str) -> str:
     """The member's own words of a question the carry-over completed (its trailing "(about ...)" taken off). Pure: tested."""
-    return _CARRIED.sub("", question or "")
+    q = (question or "").rstrip()
+    m = _CARRIED.search(q)
+    return (q[:m.start()] if m else q).rstrip()
 
 
 def asks_about_company(question: str, names: Any, symbols: Any) -> Optional[str]:
