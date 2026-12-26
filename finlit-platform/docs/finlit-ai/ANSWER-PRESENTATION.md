@@ -73,8 +73,10 @@ gets one line, never a report. A block with nothing held behind it is left out; 
 
 ## 6. How it must look
 - The verdict is the largest text; everything under it is quieter. One serif line, then sans.
-- On a phone a table of 3 or fewer columns stays a table; a wider one turns each row into a small card, its first column as the title. Never a
-  sideways scroll for the answer itself, never text cut with "…".
+- **The pattern to match is `answer-look-sample.html`** (three answers: a bank's results, a comparison with a loss, a concept).
+- On a phone a table stays a table: up to three figure columns beside the row's name, and "What it means" on its own full-width line under the row. Only a
+  table of words (no figures) stacks, each cell under its column's name. Never a tall box per row, never a sideways scroll, never text cut with "…".
+- A chart has its own phone drawing (fewer labels, the same text size), never the desktop one shrunk.
 - Figures: Indian grouping, ₹ crore, one decimal for percentages, right-aligned, the same number of decimals in a column; a loss says "loss".
 - Colour never carries the meaning alone: "+5.6%" and "−26.4%" have their signs, and up is not painted good where it isn't (costs, bad loans).
 - No web address in the text, no repeated source, no glossary longer than the answer.
@@ -92,8 +94,14 @@ gets one line, never a report. A block with nothing held behind it is left out; 
 - **tool-ui** (MIT; its repository is archived) and **AI Elements** (Apache 2.0; its page says it is being retired) both need another styling system
   (Tailwind and shadcn) that FinLit doesn't use. Not installed.
 - **Streamdown** (Apache 2.0) draws markdown text, which is the approach this system leaves behind. Not installed.
-- **Ideas taken, written in our own code:** a checked schema per block; column priorities, with rows becoming cards on a phone; a block drawn only when
+- **Ideas taken, written in our own code:** a checked schema per block; column priorities on a phone; a block drawn only when
   it is complete; source cards that show plain text when a link isn't safe.
+
+## 8a. The 17 faults of the first audit (A14, the owner's 35 questions drawn 116 ways, 27 Dec 2026)
+None of the 35 was free of faults. Most common: a source without a link (24), empty sections as filler (18), raw dates such as 2026-12-26 (15), the
+answer not in the first line (11, and 8 more opening with "Here is what FinLit's own data shows"), tables stacked into tall cards on a phone (10), figures
+in lines that belong in a table (9), the same source after every line (9). The blocks remove each of these by design; the new drawing is checked against
+all 17.
 
 ## 9. Who does what
 | Part | Owner |
