@@ -568,3 +568,27 @@ async def test_answer_reads_a_run_of_tabs_fast(monkeypatch):
     t = time.monotonic()
     await G.answer(_GW([]), "define\t" + "\t\t" * 5000, (), time.monotonic() + 5)
     assert time.monotonic() - t < 2.0
+
+
+async def test_a_difference_the_grader_cannot_judge_stands_when_both_sides_names_stand_in_it(monkeypatch):
+    """MKT-27 (the coordinator, 27 Dec 2026): price, return and total are generic to the grader, so it keeps no word of its own and its 0 judges
+    nothing; the last guard then asks that both sides' Glossary names stand in the reply, and the correct table returns."""
+    monkeypatch.setattr(G, "learn_pages", lambda: [])
+    q = "What is the difference between price-return and total-return indices?"
+    assert G._grader_blind(q, G.sides_of(q))
+    got = await G.answer(_GW([]), q, (), time.monotonic() + 5)
+    assert got and got["text"].startswith("Price return: ") and "| Price return | Total return |" in got["text"]
+
+
+def test_the_grader_is_blind_only_when_its_own_words_are_the_difference_and_the_two_sides():
+    assert G._grader_blind("What is the difference between price return and total return?", ("price return", "total return"))
+    assert not G._grader_blind("What is the difference between price return and total return for gold mining stocks in Peru?",
+                               ("price return", "total return"))
+
+
+def test_a_reply_without_both_sides_names_is_not_kept_by_the_blind_rule():
+    q = "What is the difference between price return and total return?"
+    sides = ({"term": "Price return"}, {"term": "Total return"})
+    assert G._both_sides_stand(q, "diff", ("price return", "total return"), sides, "Price return: x. Total return: y.")
+    assert not G._both_sides_stand(q, "diff", ("price return", "total return"), sides, "Price return: x. Something else.")
+    assert not G._both_sides_stand(q, "what", ("price return", "total return"), sides, "Price return: x. Total return: y.")

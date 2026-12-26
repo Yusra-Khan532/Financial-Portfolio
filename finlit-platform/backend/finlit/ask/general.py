@@ -517,6 +517,28 @@ def _unhyphen(text: str) -> str:
     return re.sub(r"(?<=\w)-(?=\w)", " ", text or "")
 
 
+_DIFF_FRAME = {"difference", "differences", "different", "differ", "between", "compare", "compared", "comparison", "versus", "vs"}
+
+
+def _grader_blind(question: str, names: Any) -> bool:
+    """The grader keeps no word of its own from a difference question: its own words (neither generic nor how a question asks) are only the
+    frame of the difference and the words of the two sides as asked (MKT-27: "price-return and total-return indices": price, return and total
+    are generic to it, so its 0 judges nothing). Then it cannot judge, and the two sides decide."""
+    from . import ontopic as O
+    q = _unhyphen(question)
+    own = {w for w in O._words(q) - O.subject_of(q) - O._NOT_SUBJECT - O._GENERIC - O._FRAME if not w.isdigit()}
+    side_words = O._words(_unhyphen(" ".join(names or ())))
+    return not (own - _DIFF_FRAME - side_words)
+
+
+def _both_sides_stand(question: str, kind: Optional[str], names: Any, sides: Any, text: str) -> bool:
+    """A difference reply the grader cannot judge stands when both sides' Glossary names stand in it; any other reply the grader rejects goes."""
+    if kind not in ("diff", "choice") or not names or not sides or len(sides) != 2 or not all(sides) or not _grader_blind(question, names):
+        return False
+    low = text.lower()
+    return all(_unhyphen(str(m.get("term") or "")).lower() in low for m in sides)
+
+
 def _concept_ids() -> frozenset:
     """The concept docs (data/concept_docs.csv: B42 onwards, written to explain); B01-B41 are the economy's data pages. Read once."""
     if "ids" not in _CONCEPT_IDS:
@@ -784,7 +806,8 @@ async def answer(gw: Any, question: str, who: Sequence[str] = (), until: Optiona
             return None
         out = shaped(question, kind, page, pieces, terms, out, sides)
         from .ontopic import ON_TOPIC, on_topic as topic
-        if topic(_unhyphen(question), _unhyphen(str(out.get("text") or ""))) < ON_TOPIC:
+        text = _unhyphen(str(out.get("text") or ""))
+        if topic(_unhyphen(question), text) < ON_TOPIC and not _both_sides_stand(question, kind, names, sides, text):
             return None                   # the reply as shown is not about the question (a heading the house shape left off): today's reply stays
         return {**out, "kind": kind, "page": (page or {}).get("doc_id"),
                 "calls": [("search_documents", {"query": question[:200], "page": (page or {}).get("slug")})] if pieces else []}
