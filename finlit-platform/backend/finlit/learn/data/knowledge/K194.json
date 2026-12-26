@@ -2454,217 +2454,257 @@
    "rule": "SCORES 2.0 workflow: entity ATR within 21 calendar days; complainant review within 15 days; first review by Designated Body within 10 days; second review by SEBI on request within 15 days; auto-escalation.",
    "instrument": "SEBI (Facilitation of Grievance Redressal Mechanism) (Amendment) Regulations, 2023 and circular SEBI/HO/OIAE/IGRD/CIR/P/2023/156",
    "effective": "2023-12-04",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "entities regulated by SEBI handling complaints on SCORES, complainants and designated bodies"
   },
   {
    "id": "r2",
    "rule": "SCORES complaint must be lodged within one year of the cause of action after first approaching the entity; opting for ODR disposes the SCORES complaint.",
    "instrument": "Circular SEBI/HO/OIAE/IGRD/CIR/P/2023/156, Annexure II",
    "effective": "2023-12-04",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "investors lodging a complaint on SCORES"
   },
   {
    "id": "r3",
    "rule": "Listed companies: ₹1000 per day per complaint fine by the Designated Stock Exchange for failure to redress SCORES complaints (LODR Reg 13(1)), escalating to freezing of promoters' demat accounts.",
    "instrument": "Circular SEBI/HO/OIAE/IGRD/CIR/P/2023/156, Annexure I para 7",
    "effective": "2023-12-04",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "listed companies failing to redress SCORES complaints"
   },
   {
    "id": "r4",
    "rule": "ODR (SMART ODR) for disputes against stock brokers and depository participants.",
    "instrument": "SEBI (ADR Mechanism) (Amendment) Regulations, 2023; ODR master circular para 46",
    "effective": "2023-08-16",
-   "source": "s2"
+   "source": "s2",
+   "applies_to": "investors with disputes against stock brokers and depository participants"
   },
   {
    "id": "r5",
    "rule": "ODR for disputes against all other market participants (listed companies, RTAs, IAs, RAs, MFs, PMS and others).",
    "instrument": "ODR master circular para 47",
    "effective": "2023-09-16",
-   "source": "s2"
+   "source": "s2",
+   "applies_to": "investors with disputes against market participants other than stock brokers and depository participants"
   },
   {
    "id": "r6",
    "rule": "ODR timelines and fees: MII review 21 days; conciliation 21(+10) days; award 30(+30) days; no registration fee; conciliation fee borne by market participant; 100% admissible claim deposit by market participant. Text as updated to December 2023; the master circular does not say which paragraph changed on which update.",
    "instrument": "Master Circular SEBI/HO/OIAE/OIAE_IAD-3/P/CIR/2023/195 dated July 31, 2023 (as updated August 04, December 20 and December 28, 2023)",
    "effective": "2023-07-31",
-   "source": "s2"
+   "source": "s2",
+   "applies_to": "parties to ODR disputes, MIIs, conciliators and arbitrators"
   },
   {
    "id": "r7",
    "rule": "Stock exchange IPF: five-member trust; claims period at least one year from declaration of default; per-investor limits reviewed at least every three years; at least 20% of listing fees to ISF. In effect 'from 30th day of issuance' of the circular of May 30, 2023 (29 June 2023, counting 30 days from the issue date; SEBI prints no calendar date); now consolidated in Chapter 6 of the master circular of December 30, 2024 (footnote 42).",
    "instrument": "Circular SEBI/HO/MRD/MRD-PoD-3/P/CIR/2023/81 dated May 30, 2023 (Master Circular for Stock Exchanges and Clearing Corporations, Chapter 6 section 6)",
    "effective": "2023-06-29",
-   "source": "s48"
+   "source": "s48",
+   "effective_basis": "count",
+   "other_dates": "30 May 2023 is the circular's date (the rule applies from its 30th day, counted by FinLit); 30 December 2024 is the master circular that now carries it",
+   "applies_to": "stock exchanges and their investor protection funds"
   },
   {
    "id": "r9",
    "rule": "Bar on association of regulated entities and agents with unregistered advisers or persons making unauthorised return/performance claims (except via specified digital platforms).",
    "instrument": "SEBI (Intermediaries) Regulations, 2008, Regulation 16A (inserted by Amendment Regulations, 2024)",
    "effective": "2024-08-29",
-   "source": "s8"
+   "source": "s8",
+   "applies_to": "SEBI-regulated entities and their agents"
   },
   {
    "id": "r31",
    "rule": "IAs, RAs and exchange-empanelled algo providers may claim returns or performance only as risk and return metrics verified by a recognised Past Risk and Return Verification Agency (PaRRVA).",
    "instrument": "SEBI (Intermediaries) Regulations, 2008, Chapter IIIC, Regulations 16D-16F (inserted by the Intermediaries (Second Amendment) Regulations, 2025)",
    "effective": "2025-03-21",
-   "source": "s8"
+   "source": "s8",
+   "applies_to": "investment advisers, research analysts and exchange-empanelled algo providers"
   },
   {
    "id": "r32",
    "rule": "PaRRVA (Care Ratings Limited, with NSE as data centre) in regular operation; IAs/RAs communicating certified past performance must enrol (deadline extended to September 03, 2026 by circular of August 03, 2026) and may show certified pre-PaRRVA performance only up to May 03, 2028.",
    "instrument": "Circular HO/38/14/(4)2026-MIRSD-POD/I/10557/2026 dated April 29, 2026",
    "effective": "2026-05-04",
-   "source": "s49"
+   "source": "s49",
+   "other_dates": "3 August 2026 is the date of the extending circular, 3 September 2026 the extended enrolment deadline, and 3 May 2028 the last day pre-PaRRVA performance may be shown",
+   "applies_to": "investment advisers and research analysts communicating certified past performance"
   },
   {
    "id": "r10",
    "rule": "Persons engaged solely in education may not use price data of the preceding three months to name securities (FAQ 8 as originally issued).",
    "instrument": "Circular SEBI/HO/MIRSD/MIRSD-PoD-1/P/CIR/2025/11, FAQ 8 (original)",
    "effective": "2025-01-29",
-   "source": "s10"
+   "source": "s10",
+   "applies_to": "persons engaged solely in investor education"
   },
   {
    "id": "r11",
    "rule": "Time lag for usage of price data by education-only persons reduced to thirty days (FAQ 8 as modified). The modifying circular applies from July 01, 2026 (para 7); the FAQ circular's footnote says the response was modified with effect from May 8, 2026.",
    "instrument": "Circular HO/47/17/12(11)2025-MRD-POD3/I/11107/2026, para 6.2, modifying FAQ 8 of circular SEBI/HO/MIRSD/MIRSD-PoD-1/P/CIR/2025/11",
    "effective": "2026-07-01",
-   "source": "s11"
+   "source": "s11",
+   "other_dates": "8 May 2026 is the date the FAQ circular's footnote gives for the modified response; the modifying circular applies from 1 July 2026 (para 7); the rule states both",
+   "applies_to": "persons engaged solely in investor education"
   },
   {
    "id": "r12",
    "rule": "Price data shared for investor education to carry a thirty-day lag (earlier one day); NISM one-day lag for simulation lab.",
    "instrument": "Circular HO/47/17/12(11)2025-MRD-POD3/I/11107/2026",
    "effective": "2026-07-01",
-   "source": "s11"
+   "source": "s11",
+   "applies_to": "MIIs sharing price data for investor education, and NISM"
   },
   {
    "id": "r13",
    "rule": "Regulated entities and agents to disclose registered name and registration number on social media handles and at the start of securities market content posted on or after this date.",
    "instrument": "Circular HO/(79)2026-MIRSD-PODMMC",
    "effective": "2026-05-01",
-   "source": "s12"
+   "source": "s12",
+   "applies_to": "SEBI-regulated entities and their agents posting securities market content"
   },
   {
    "id": "r14",
    "rule": "Investment advice definition excludes trading calls; part-time IA introduced.",
    "instrument": "SEBI (Investment Advisers) (Second Amendment) Regulations, 2024",
    "effective": "2024-12-16",
-   "source": "s6"
+   "source": "s6",
+   "applies_to": "investment advisers"
   },
   {
    "id": "r15",
    "rule": "Research analyst definition substituted to include part-time RA; 'research services' defined.",
    "instrument": "SEBI (Research Analysts) (Third Amendment) Regulations, 2024",
    "effective": "2024-12-16",
-   "source": "s7"
+   "source": "s7",
+   "applies_to": "research analysts"
   },
   {
    "id": "r16",
    "rule": "IA fee cap for individual/HUF clients who are not accredited investors: 2.5% of AUA per annum per family, or a fixed fee of at most ₹1,51,000 per annum per family (earlier ₹1,25,000), whichever limit is higher; for new clients from the date of the circular; existing clients' fee terms unchanged till their agreement expired or June 30, 2025, whichever was earlier.",
    "instrument": "Circular SEBI/HO/MIRSD/MIRSD-PoD-1/P/CIR/2025/003 dated January 08, 2025, para viii",
    "effective": "2025-01-08",
-   "source": "s45"
+   "source": "s45",
+   "other_dates": "30 June 2025 was the deadline for existing clients' fee terms (a transition)",
+   "applies_to": "investment advisers' individual and HUF clients who are not accredited investors"
   },
   {
    "id": "r17",
    "rule": "RA fee cap: at most ₹1,51,000 per annum per family for individual/HUF clients (not accredited investors); for new clients from the date of the circular; existing clients brought into compliance by June 30, 2025.",
    "instrument": "Circular SEBI/HO/MIRSD/MIRSD-PoD-1/P/CIR/2025/004 dated January 08, 2025, para ix(b), (i)",
    "effective": "2025-01-08",
-   "source": "s46"
+   "source": "s46",
+   "other_dates": "30 June 2025 was the deadline for bringing existing clients into compliance (a transition)",
+   "applies_to": "research analysts' individual and HUF clients who are not accredited investors"
   },
   {
    "id": "r18",
    "rule": "RA fee: on premature termination the client is refunded proportionate fees for the unexpired period; no breakage fee.",
    "instrument": "Circular SEBI/HO/MIRSD/MIRSD-PoD-1/P/CIR/2025/004 dated January 08, 2025, para ix(g)",
    "effective": "2025-01-08",
-   "source": "s46"
+   "source": "s46",
+   "applies_to": "research analysts and their clients"
   },
   {
    "id": "r30",
    "rule": "IA and RA advance fee: at most one year, if agreed by the client (earlier: RAs one quarter, IAs two quarters).",
    "instrument": "Circular SEBI/HO/MIRSD/MIRSD-PoD/P/CIR/2025/48 dated April 02, 2025",
    "effective": "2025-04-02",
-   "source": "s47"
+   "source": "s47",
+   "applies_to": "investment advisers, research analysts and their clients"
   },
   {
    "id": "r19",
    "rule": "IA deposit slabs (₹1 lakh to ₹10 lakhs by client count) lien-marked to IAASB.",
    "instrument": "Circular dated August 12, 2025 (consolidated in IA master circular para 1(iv))",
    "effective": "2025-08-12",
-   "source": "s4"
+   "source": "s4",
+   "applies_to": "investment advisers"
   },
   {
    "id": "r20",
    "rule": "Validated '@valid' UPI IDs mandatory for registered intermediaries collecting from investors; available to investors.",
    "instrument": "Circular SEBI/HO/DEPA-II/DEPA-II_SRG/P/CIR/2025/86, para 8",
    "effective": "2025-10-01",
-   "source": "s16"
+   "source": "s16",
+   "applies_to": "SEBI-registered intermediaries collecting funds from investors"
   },
   {
    "id": "r21",
    "rule": "RA call-recording requirement relaxed for institutional investor clients (Regulation 25(1)(vii)). (SEBI's call-records circular applies from November 08, 2026, one day earlier.)",
    "instrument": "SEBI (Research Analysts) (Amendment) Regulations, 2026",
    "effective": "2026-11-09",
-   "source": "s7"
+   "source": "s7",
+   "other_dates": "8 November 2026 is the start of the related call-records circular, a separate rule (r22)",
+   "applies_to": "research analysts with institutional investor clients"
   },
   {
    "id": "r22",
    "rule": "RA master circular provisions on record-keeping replaced to reflect the institutional-client relaxation. (The matching Regulation 25(1)(vii) amendment is w.e.f. November 09, 2026, one day later.)",
    "instrument": "Circular HO/38/11/(9)2026-MIRSD-POD/I/24272/2026",
    "effective": "2026-11-08",
-   "source": "s41"
+   "source": "s41",
+   "other_dates": "9 November 2026 is the start of the matching regulation amendment, a separate rule (r21)",
+   "applies_to": "research analysts"
   },
   {
    "id": "r23",
    "rule": "Lighter NISM Series-XXV-B certification for PAIA doing only sales and non-core services.",
    "instrument": "Circular HO/38/12/11(5)2026-MIRSD-POD/I/14660/2026",
    "effective": "2026-06-24",
-   "source": "s42"
+   "source": "s42",
+   "applies_to": "persons associated with investment advisers doing only sales and non-core services"
   },
   {
    "id": "r24",
    "rule": "Execution Only Platforms for direct plans of mutual funds: Category 1 (AMFI-registered, agent of AMCs) and Category 2 (stock broker in EOP segment, agent of investor).",
    "instrument": "Circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2023/86 (Master Circular for Mutual Funds Chapter 19)",
    "effective": "2023-06-13",
-   "source": "s40"
+   "source": "s40",
+   "applies_to": "Execution Only Platforms for direct plans of mutual funds"
   },
   {
    "id": "r25",
    "rule": "RB-IOS 2026 replaces RB-IOS 2021 for complaints received on or after this date: 30-day wait, 90-day filing window, compensation up to Rs 30 lakh plus Rs 3 lakh.",
    "instrument": "Reserve Bank - Integrated Ombudsman Scheme, 2026",
    "effective": "2026-07-01",
-   "source": "s27"
+   "source": "s27",
+   "applies_to": "customers of RBI-regulated entities, for complaints received on or after the scheme's date"
   },
   {
    "id": "r26",
    "rule": "Insurance Ombudsman: complaints within one year; award up to Rupees Thirty lakhs; no fee.",
    "instrument": "Insurance Ombudsman Rules, 2017",
    "effective": "2017-04-27",
-   "source": "s31"
+   "source": "s31",
+   "applies_to": "insurance policyholders and insurers"
   },
   {
    "id": "r27",
    "rule": "NPS Trust to respond to escalated grievances within twenty one days (earlier thirty); appeal to Ombudsman within forty-five days.",
    "instrument": "PFRDA (Redressal of Subscriber Grievance) (Second Amendment) Regulations, 2023",
    "effective": "2024-02-21",
-   "source": "s32"
+   "source": "s32",
+   "applies_to": "NPS subscribers and NPS Trust"
   },
   {
    "id": "r28",
    "rule": "PFRDA subscriber grievance framework: intermediary disposes grievances within thirty days; Ombudsman award within ninety days.",
    "instrument": "PFRDA (Redressal of Subscriber Grievance) Regulations, 2015",
    "effective": "2015-01-29",
-   "source": "s32"
+   "source": "s32",
+   "applies_to": "NPS subscribers and PFRDA-regulated intermediaries"
   },
   {
    "id": "r29",
    "rule": "UK FOS award limit £455,000 (conduct on/after 1 April 2019) and £205,000 (earlier conduct) for complaints referred on or after this date.",
    "instrument": "FOS award limits",
    "effective": "2026-04-01",
-   "source": "s33"
+   "source": "s33",
+   "other_dates": "1 April 2019 is the conduct date that decides which award limit applies (a condition)",
+   "applies_to": "complaints referred to the UK Financial Ombudsman Service on or after the rule's date"
   }
  ],
  "announced_changes": [
