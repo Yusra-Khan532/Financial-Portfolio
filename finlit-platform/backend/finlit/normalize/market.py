@@ -72,7 +72,8 @@ def quote(payload: Any, symbol: str) -> dict:
     price = to_number(data.get("current_price"))
     change_pct = to_number(data.get("change"))
     previous = round(price / (1 + change_pct / 100), 2) if price and change_pct is not None else None
-    return {
+    from ..settled_shares import on_quote       # task #935: the few companies whose share count was settled from a filing
+    return on_quote({
         "price": rnd(price),
         "changePct": rnd(change_pct),
         "change": rnd(price - previous) if price and previous else None,
@@ -85,7 +86,7 @@ def quote(payload: Any, symbol: str) -> dict:
         "volume": int(to_number(data.get("volume")) or 0) or None,
         "marketCapCr": rnd(data.get("market_cap")),
         "asOf": ist_timestamp(data.get("tradetime")),
-    }
+    }, symbol)
 
 
 _IST = timezone(timedelta(hours=5, minutes=30))
