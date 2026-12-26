@@ -65,5 +65,7 @@ LESSONS FROM THE CHECKS OF K085-K087 (KC-3, 24 Dec 2026)
      is not read, date the rule "consolidated" by the text held and keep the circular's date in the instrument.
   2. "With immediate effect", "implement immediately", "from the date of this circular", "from the date of issuance" or no start at all:
      basis "issue", dated by the circular cited as the source. "start" is only for a source that prints a date of its own (KC-2, 26 Dec 2026).
+     When the cited source is a later compilation or letter that dates the older circular ("effective from the date of issuance" of the
+     circular of 7 August 2009), that date is the source's own: "start", with start_read quoting it (KC-2's K067 r39).
   3. other_dates is not printed: any older start goes in the rule or its instrument (the audit now checks full dates).
   4. Every rule has applies_to, in the words of its source; a changed date is re-read and recorded (old, new, page, quote).
