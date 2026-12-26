@@ -233,6 +233,10 @@ PREWARM: ContextVar[bool] = ContextVar("finedge_prewarm", default=False)
 # set per company by worker.ingest_many) and the next try of a company whose last run was cut takes them instead of asking again.
 KEEP_PARTS_S = 12 * 3600                                     # a kept part is used at most this long after it was fetched, then expires
 NEVER_KEPT = frozenset({"quote", "daily_quotes", "daily_price_ratios"})   # prices and quotes: always asked live, never from a kept copy
+# Redis is shared with members' sessions and caches (256 MB, saved to disk). Measured on a real-size bundle (RELIANCE's fixture): the kept parts
+# of one company are about 23 KB of gzip (18 parts; prices and quotes are not kept), about 46 KB when both bases are fetched. At most this many
+# companies keep parts at once, the oldest dropped first: about 14 MB at the worst (300 x 46 KB), for the 241 unbuilt companies of 26 Dec.
+KEEP_PARTS_MAX = 300
 
 
 class PartKeeper:
@@ -243,9 +247,13 @@ class PartKeeper:
 
     INDEX = "ingest:parts:{symbol}"
     PART = "ingest:part:{symbol}:{req}"
+    COMPANIES = "ingest:parts:companies"    # sorted set: each company keeping parts, by when it started keeping them (the cap drops the oldest)
 
-    def __init__(self, redis: Any, symbol: str, read: bool, now: Any = time.time):
+    def __init__(self, redis: Any, symbol: str, read: bool, now: Any = time.time, results_at: Optional[float] = None):
+        """`results_at`: when FinLit learned of the company's latest results filing (epoch seconds; feed_items, kind 'result'). A part kept before
+        it may hold the old statements, so it is not used."""
         self.redis, self.symbol, self.read, self._now = redis, symbol.strip().upper(), bool(read), now
+        self.results_at = results_at
         self.reused = self.fetched = 0
 
     def _key(self, path: str, params: Optional[Dict[str, Any]]) -> str:
@@ -262,8 +270,11 @@ class PartKeeper:
             if not raw:
                 return None
             kept = json.loads(gzip.decompress(raw if isinstance(raw, (bytes, bytearray)) else str(raw).encode("latin-1")))
-            if kept.get("symbol") != self.symbol or self._now() - float(kept.get("at") or 0) > KEEP_PARTS_S:
+            at = float(kept.get("at") or 0)
+            if kept.get("symbol") != self.symbol or self._now() - at > KEEP_PARTS_S:
                 return None
+            if self.results_at is not None and at < self.results_at:
+                return None              # kept before the company's latest results filing: may be the old statements
             return kept.get("body")
         except Exception:
             return None
@@ -278,8 +289,19 @@ class PartKeeper:
             index = self.INDEX.format(symbol=self.symbol)
             await self.redis.sadd(index, key)
             await self.redis.expire(index, KEEP_PARTS_S)
+            await self._cap()
         except Exception:   # nosec B110 - the part is in the build anyway; only its next try would ask for it again
             pass
+
+    async def _cap(self) -> None:
+        """Counts this company among those keeping parts and drops the oldest companies' parts past KEEP_PARTS_MAX."""
+        await self.redis.zadd(self.COMPANIES, {self.symbol: self._now()}, nx=True)
+        await self.redis.expire(self.COMPANIES, KEEP_PARTS_S)
+        over = int(await self.redis.zcard(self.COMPANIES)) - KEEP_PARTS_MAX
+        if over > 0:
+            for old in await self.redis.zrange(self.COMPANIES, 0, over - 1):
+                name = old.decode() if isinstance(old, (bytes, bytearray)) else str(old)
+                await PartKeeper(self.redis, name, read=False).clear()
 
     async def clear(self) -> None:
         """A build that finished needs no kept parts: the next build asks live."""
@@ -289,6 +311,7 @@ class PartKeeper:
             index = self.INDEX.format(symbol=self.symbol)
             keys = list(await self.redis.smembers(index) or [])
             await self.redis.delete(*keys, index) if keys else await self.redis.delete(index)
+            await self.redis.zrem(self.COMPANIES, self.symbol)
         except Exception:   # nosec B110 - they expire by themselves
             pass
 

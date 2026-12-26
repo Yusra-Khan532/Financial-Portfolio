@@ -481,6 +481,19 @@ async def _step_aside(store: Store, patience: float = 240.0) -> None:
             STEPPED_ASIDE["times"] += 1
 
 
+async def _results_at(store: Store, symbols: Collection[str]) -> Optional[Dict[str, float]]:
+    """When FinLit learned of each company's latest results filing (feed_items, kind 'result', created_at, epoch seconds), for the companies
+    whose kept parts may be read; None when it cannot be read, and then no kept part is read (the build asks live, as before task #938)."""
+    try:
+        async with store.pool.acquire() as conn:
+            rows = await conn.fetch("SELECT symbol, max(created_at) AS at FROM feed_items WHERE kind = 'result' AND symbol = ANY($1::text[]) "
+                                    "GROUP BY symbol", [str(x).upper() for x in symbols])
+        return {r["symbol"]: r["at"].timestamp() for r in rows if r["at"] is not None}
+    except Exception:
+        log.warning("results filings not read; kept parts are not used this run")
+        return None
+
+
 async def ingest_many(client: FinEdgeClient, store: Store, items: Iterable[Tuple[str, str]], parallel: int = 2, yield_to_readers: bool = False,
                       slim: bool = False, deadline: Optional[float] = None, company_timeout_s: Optional[float] = None,
                       long_for: Optional[Collection[str]] = None, long_timeout_s: Optional[float] = None) -> List[dict]:
@@ -488,6 +501,8 @@ async def ingest_many(client: FinEdgeClient, store: Store, items: Iterable[Tuple
     # With `deadline` (time.monotonic()) no new company starts after it ("skipped", taken by the next run); with `company_timeout_s` one slow company
     # never holds the run longer than that ("failed", tried again next run). Together they keep a capped run inside its job's time limit.
     sem = asyncio.Semaphore(parallel)
+    # task #938: a company cut last time reads what that run kept, unless a results filing came in since (its statements may have changed)
+    results_at = await _results_at(store, long_for) if long_for else {}
 
     async def run(symbol, statement):
         async with sem:
@@ -505,7 +520,8 @@ async def ingest_many(client: FinEdgeClient, store: Store, items: Iterable[Tuple
         calls_before, t0 = getattr(client, "calls", 0), time.perf_counter()
         throttled_before = getattr(client, "throttled", 0) or 0
         # task #938: what this build fetches is kept, and a company whose last run was cut takes what that run kept (finedge.PartKeeper)
-        keeper = PartKeeper(getattr(store, "redis", None), symbol, read=cut_last)
+        keeper = PartKeeper(getattr(store, "redis", None), symbol, read=cut_last and results_at is not None,
+                            results_at=(results_at or {}).get(symbol))
         phases: Dict[str, Any] = {}
         tokens = (KEEP_PARTS.set(keeper), PHASES.set(phases))
         try:

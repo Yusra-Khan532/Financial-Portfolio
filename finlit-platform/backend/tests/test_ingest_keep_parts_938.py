@@ -43,6 +43,31 @@ class FakeRedis:
         for k in ks:
             self.kv.pop(k, None)
             self.sets.pop(k, None)
+            self.zs.pop(k, None)
+
+    zs: dict = None
+
+    def _z(self, k):
+        if self.zs is None:
+            self.zs = {}
+        return self.zs.setdefault(k, {})
+
+    async def zadd(self, k, mapping, nx=False):
+        z = self._z(k)
+        for m, sc in mapping.items():
+            if not (nx and m in z):
+                z[m] = sc
+
+    async def zcard(self, k):
+        return len(self._z(k))
+
+    async def zrange(self, k, a, b):
+        items = sorted(self._z(k).items(), key=lambda kv: kv[1])
+        return [m for m, _ in items[a: (None if b == -1 else b + 1)]]
+
+    async def zrem(self, k, *ms):
+        for m in ms:
+            self._z(k).pop(m, None)
 
 
 def _client(asked, slow=()):
@@ -149,6 +174,10 @@ async def test_ingest_many_keeps_a_cut_companys_parts_reads_them_on_the_long_try
         worker.PHASES.get()["fetchMs"] = 12
         await asyncio.sleep(5)
     monkeypatch.setattr(worker, "ingest_one", slow)
+
+    async def results(store_, symbols):
+        return {}
+    monkeypatch.setattr(worker, "_results_at", results)
     st = _Store()
     got = await worker.ingest_many(_C(), st, [("ZZA", "consolidated"), ("ZZB", "consolidated")], parallel=2, company_timeout_s=0.2,
                                    long_for={"ZZB"}, long_timeout_s=0.3)
@@ -170,3 +199,59 @@ async def test_a_kept_part_round_trips_through_the_stores_real_redis_and_clears(
     await PartKeeper(store.redis, "ZZKREAL", read=False).clear()
     assert await PartKeeper(store.redis, "ZZKREAL", read=True).get("pl_annual", path, params) is None
     assert not await store.redis.exists("ingest:parts:ZZKREAL")
+
+
+async def test_parts_kept_before_a_results_filing_are_not_used():
+    """The coordinator: a company that files results while its parts are kept would be rebuilt from the old statements. Parts fetched before
+    the latest results filing FinLit holds (feed_items, kind 'result', created_at) are not used; the next try asks for them again."""
+    r = FakeRedis()
+    path, params = REQS["pl_annual"][:2]
+    await PartKeeper(r, "ZZK", read=False, now=lambda: 1000.0).put("pl_annual", path, params, {"v": "old"})
+    assert await PartKeeper(r, "ZZK", read=True, now=lambda: 1500.0, results_at=900.0).get("pl_annual", path, params) == {"v": "old"}
+    assert await PartKeeper(r, "ZZK", read=True, now=lambda: 1500.0, results_at=1200.0).get("pl_annual", path, params) is None
+
+
+async def test_the_kept_companies_are_capped_and_the_oldest_are_dropped(monkeypatch):
+    """Redis is shared with members' sessions and caches (256 MB in all): at most KEEP_PARTS_MAX companies keep parts at once (about 23 KB of
+    gzip each on a real-size bundle, 46 KB with both bases); a new one past the cap drops the oldest company's parts."""
+    monkeypatch.setattr(finedge, "KEEP_PARTS_MAX", 2)
+    r = FakeRedis()
+    path, params = REQS["pl_annual"][:2]
+    for i, sym in enumerate(("ZZ1", "ZZ2", "ZZ3")):
+        await PartKeeper(r, sym, read=False, now=lambda i=i: 1000.0 + i).put("pl_annual", path.replace("ZZK", sym), params, {"v": sym})
+    assert await PartKeeper(r, "ZZ1", read=True, now=lambda: 1010.0).get("pl_annual", path.replace("ZZK", "ZZ1"), params) is None
+    assert await PartKeeper(r, "ZZ3", read=True, now=lambda: 1010.0).get("pl_annual", path.replace("ZZK", "ZZ3"), params) == {"v": "ZZ3"}
+    assert await r.zcard("ingest:parts:companies") == 2 and not await r.smembers("ingest:parts:ZZ1")
+
+
+async def test_ingest_many_reads_no_kept_part_when_the_results_filings_cannot_be_read_and_passes_the_filing_time(monkeypatch):
+    seen = []
+
+    async def quick(client, store_, symbol, statement="consolidated", slim=False, low=False):
+        k = finedge.KEEP_PARTS.get()
+        seen.append((symbol, k.read, k.results_at))
+        return {"symbol": symbol, "status": "ok", "errors": {}}
+    monkeypatch.setattr(worker, "ingest_one", quick)
+    for answer, want in ((None, ("ZZB", False, None)), ({"ZZB": 1234.0}, ("ZZB", True, 1234.0))):
+        async def results(store_, symbols, answer=answer):
+            return answer
+        monkeypatch.setattr(worker, "_results_at", results)
+        seen.clear()
+        await worker.ingest_many(_C(), _Store(), [("ZZB", "consolidated")], parallel=1, company_timeout_s=1.0, long_for={"ZZB"}, long_timeout_s=1.0)
+        assert seen == [want]
+
+
+@pytest.mark.integration
+async def test_results_at_reads_the_latest_results_filing_of_each_company(store):  # noqa: F811
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM feed_items WHERE symbol = 'ZZKRES'")
+        await conn.execute("INSERT INTO feed_items (kind, title, symbol, item_date, dedupe, created_at) VALUES "
+                           "('result', 'Q2', 'ZZKRES', '2026-11-01', 'zzkres-1', '2026-11-01T10:00:00+00:00'), "
+                           "('result', 'Q3', 'ZZKRES', '2026-12-20', 'zzkres-2', '2026-12-20T10:00:00+00:00'), "
+                           "('document', 'AGM', 'ZZKRES', '2026-12-25', 'zzkres-3', '2026-12-25T10:00:00+00:00')")
+    try:
+        got = await worker._results_at(store, {"ZZKRES", "ZZNONE"})
+        assert set(got) == {"ZZKRES"} and got["ZZKRES"] == 1797760800.0          # 20 Dec 2026 10:00 UTC, the newest result, not the AGM document
+    finally:
+        async with store.pool.acquire() as conn:
+            await conn.execute("DELETE FROM feed_items WHERE symbol = 'ZZKRES'")
