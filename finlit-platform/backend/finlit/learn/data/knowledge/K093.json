@@ -1,0 +1,2507 @@
+{
+ "schema": 1,
+ "doc_id": "K093",
+ "path": "/learn/knowledge/ipo-and-capital-raising/grey-market-premium-gmp",
+ "title": "Grey Market Premium (GMP)",
+ "category": "IPO, Primary Markets & Capital Raising",
+ "sub": "What the unofficial premium on IPO shares is, how the figure is made, what studies found about it, what SEBI and Indian law say, and why it is not a valuation.",
+ "as_of": "2026-12-26",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "The grey market premium is an unofficial figure for how much more than the issue price people say they would pay for IPO shares before listing. SEBI's press release of 23 November 2026 calls such figures unofficial, unverified and unregulated.",
+   "body_html": "\n<p>Before a new share trades on an exchange, some people already deal in it privately. The price they talk about, less the top of the IPO's price band, is called the <b>grey market premium</b>, or <b>GMP</b>. No exchange publishes it. No regulator checks it. There is no public record of the deals behind it.</p>\n<p>How reliable is it? Two statements are true together. Across many issues, studies in India, Germany and elsewhere in Europe find that grey market prices do carry information about the first day of trading. For a single issue, the figure can miss by a wide margin. In the most detailed study read, which covers 357 German listings from 1998 to 2001, the average error was close to zero, yet the usual spread of errors around it was 15.74%. That market had named dealers and published quotes. The informal Indian one has neither.</p>\n<p>A third point matters as much. Even a figure that got the first day right would not be a valuation. It would describe what a crowd paid on one morning, not what the business earns.</p>\n<p>SEBI has spoken twice. On 23 November 2026 it cautioned investors and advised intermediaries and market participants to stop publishing these figures. On 16 December 2026 it advised the entities it regulates not to publish them and not to link to those who do. Both texts advise. Neither says that the grey market is banned.</p>\n<p>FinLit follows the same line. This document prints no premium for any real issue, past or present, and names no place that carries one. Every worked example uses invented numbers for a company that does not exist.</p>\n<p>What follows covers how the figure is made, what studies found and where they stop, what Indian law says and leaves open, and three enforcement cases from India and one from Hong Kong. How an issue price is set in the first place is explained in <a href=\"/learn/knowledge/ipo-and-capital-raising/book-building-and-price-discovery\">book building and price discovery</a>.</p>\n"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "SEBI's advisory of 16 December 2026 describes the “IPO Grey Market” as an unofficial market operating in connection with initial public offerings, and the premium is the gap between that market's price and the issue price.",
+   "body_html": "\n<h3>Three terms, one idea</h3>\n<p>The <b>grey market</b> is the informal dealing in shares of a company that has announced an IPO but is not yet listed. The <b>grey market price</b> is what someone in that market says a share would change hands for. The <b>grey market premium</b> is that price less the issue price. While the issue price is not yet known, the top of the price band stands in for it.</p>\n<p>A SEBI order of 29 May 2026 describes the figure as a speculative premium that people in the grey market are willing to pay over the issue price before listing. It also gives the usual sum: grey market price less the upper end of the price band. The order says this is what is “normally” meant. It is a description of market habit, not a rule or an official method.</p>\n<h3>What makes the market “grey”</h3>\n<p>SEBI's press release of 23 November 2026 sets out what is missing. The dealing happens outside the exchange framework and without regulatory oversight. There is no settlement guarantee, which on an exchange means that a trade is completed even when one side fails. There is no investor protection and no formal process for finding a price.</p>\n<p>An academic study of Indian IPOs, presented in 2010, describes the same thing from the inside. It calls the grey market an unofficial market in which IPO shares are bought and sold before trading on the exchange begins. Deals usually rest on trust between people who know each other. They are settled on the day the share lists.</p>\n<h3>Where it sits in the life of an IPO</h3>\n<p>An IPO has an official path: a price band, a few days of bidding, an issue price, allotment, and then listing. The steps are in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-process-end-to-end\">the IPO process from end to end</a>. Grey market talk runs beside that path and is not part of it. The 2010 study says it runs from the time the bidding dates are announced. It ends when the share opens on the exchange, because from that moment there is a public price.</p>\n<p>The official opening price is found in a different way. On listing day the exchange runs a call auction from 9:00 to 10:00 am, and the price at which the most shares can change hands becomes the first price. It is a public price, made from orders on the exchange.</p>\n<h3>Not a new subject</h3>\n<p>The practice is older than the websites and phone messages that now carry it. SEBI's annual report for 1997-98 says it took up 14 cases of manipulation around new issues that year, which mainly concerned allegations such as grey market operations, late applications and misuse of payment instruments. It took up 4 more the next year. The reports for 1999-2000 and 2000-01 again list grey market operations among the irregularities found.</p>\n<h3>Words FinLit does not define</h3>\n<p>Dealers use slang for particular kinds of deal. FinLit found no official text that defines those words, so this document describes the deals in plain language and leaves the slang out.</p>\n"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "A premium starts as one person's quoted price: in an invented case with a band top of ₹100, a quote of ₹130 becomes a “premium” of ₹30, or 30%, with no public trade behind it.",
+   "body_html": "\n<h3>Step 1: somebody names a price</h3>\n<p>On an exchange a price exists because a trade took place, and the trade is recorded. In the grey market a price exists because somebody says it. It may reflect a completed deal, an offer nobody accepted, or a guess. The listener cannot tell which. SEBI's November 2026 release makes the point with one word: these are shares that are “supposedly” traded before listing.</p>\n<h3>Step 2: the price is turned into a premium</h3>\n<p>The sum is a subtraction. Take an invented company whose band runs up to ₹100. A dealer names ₹130. The premium is ₹130 less ₹100, which is ₹30, or 30% of the band's top. The answer looks exact. Its accuracy is only that of the ₹130, and that number has no public source.</p>\n<p>Two dealers can name two prices. Suppose, again with invented numbers, that one offers to pay ₹120 and asks ₹135 from anyone who wants the share. The premium is ₹20 on the first number and ₹35 on the second. The gap of ₹15 is 11.8% of the midpoint, ₹127.5. A headline that prints a single figure hides that choice.</p>\n<h3>Step 3: deals are struck on trust</h3>\n<p>The 2010 study describes two kinds of deal. In one, an IPO application itself changes hands for a fee. In the other, the shares that may be allotted change hands at an agreed price. In the second kind the seller has promised shares that may never arrive. The study says that a seller who is allotted fewer shares than were sold has to get the rest from the market once the share lists.</p>\n<p>The study says that dealing usually takes place between people who trust each other, because there is no official platform and there are no clearly defined rules. SEBI's release says the same from the regulator's side: no settlement guarantee stands behind the promise. A stranger has only the other person's word.</p>\n<h3>Step 4: the figure spreads</h3>\n<p>The figure then travels by word of mouth, messages, videos and web pages. SEBI said in November 2026 that such premiums were being published across websites, digital platforms and newspapers. Some registered intermediaries were publishing them too, and presenting them as signs of the likely listing price or expected return. Each repetition makes the figure look better supported, though nothing has been added to it.</p>\n<h3>Step 5: listing day replaces it</h3>\n<p>On listing day the exchange's auction gathers real orders from both sides. The people allotted shares can sell for the first time, and everyone else can bid. The first public price comes out of that. The grey market price has no role in the calculation. How that session works is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-process-end-to-end\">the IPO process from end to end</a>, and why it can differ from the issue price is in <a href=\"/learn/knowledge/ipo-and-capital-raising/book-building-and-price-discovery\">book building and price discovery</a>.</p>\n<h3>What pushes the figure up or down</h3>\n<p>The May 2026 order lists four things that people in the market usually link to the premium:</p>\n<ul>\n<li><b>Demand and supply.</b> Heavy subscription often goes with a higher premium, and low subscription with a lower or negative one.</li>\n<li><b>Mood.</b> The figure reflects hope or fear about the first day.</li>\n<li><b>The company.</b> Strong finances and a known name tend to go with a higher figure.</li>\n<li><b>The issue price.</b> When people think the issue price is low for the business, the premium tends to be higher.</li></ul>\n\n<p>The order adds a warning about its own list. These factors are perceptions in the market. They do not come from any regulatory mandate, and they are not fixed. In the case before it, the authority found that the premium reflected neither demand and supply nor mood.</p>\n<h3>Why the figure moves so much</h3>\n<p>Several features of the market make for unstable figures. Each quote can rest on a few deals or none, so one new quote can move the number. Subscription figures change hour by hour while the issue is open, and the 2010 study found subscription to be a major driver of the premium. People who already have a position gain from talking the number up or down. And nothing stops a figure from being invented. These last two points, on motive and invention, are FinLit's reasoning from how the market is built, supported by SEBI's description of the figures as unverified.</p>\n<p>The 2010 study says that the grey market price fluctuates over time, but no source read measures by how much. The German study gives one hint: quotes there became steadily more accurate during the subscription period, which means that early quotes were worse than late ones.</p>\n"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "Academic work on Indian IPOs describes two kinds of grey market deal, one for the application and one for the shares, and neither is the same as the regulated “when issued” trading that exists for government bonds or on some foreign exchanges.",
+   "body_html": "\n<h3>Two kinds of deal</h3>\n<p>The 2010 study of the Indian market sorts deals by what is being passed on.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th></th><th>A deal in the application</th><th>A deal in the shares</th></tr></thead><tbody><tr><td>What changes hands</td><td>An IPO application, for a fee</td><td>Shares allotted in the IPO, at an agreed price</td></tr><tr><td>If fewer shares are allotted</td><td>The study does not say</td><td>The seller still has to deliver, and gets the rest from the market</td></tr><tr><td>When it is settled</td><td>On listing day</td><td>On listing day</td></tr><tr><td>What stands behind it</td><td>Trust between the two people</td><td>Trust between the two people</td></tr></tbody></table></div>\n\n<p>The study is an account of how the market worked when its authors looked at it, around 2007 and 2008. FinLit found no official description and cannot say whether practice has changed since.</p>\n<h3>Premium, zero and discount</h3>\n<p>The figure can be positive, zero or negative. If an invented share with a band top of ₹100 is quoted at ₹92, people are naming a price ₹8 below the band's top, a discount of 8%. The 2010 study says some issues did trade below the offer price in the grey market. The May 2026 order also speaks of a negative premium where subscription is low.</p>\n<h3>Figures that are often mixed up with it</h3>\n<p>Several numbers circulate around an IPO at the same time. They come from different places and answer different questions.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Figure</th><th>Who produces it</th><th>What it tells</th><th>Checked by anyone?</th></tr></thead><tbody><tr><td>Issue price</td><td>The company with its lead managers, after the bidding</td><td>What allottees pay</td><td>Set out in the prospectus filed under SEBI rules</td></tr><tr><td>Subscription multiple</td><td>The exchanges, from actual bids</td><td>Demand at or above one price during the issue</td><td>Counted from recorded bids</td></tr><tr><td>Opening price</td><td>The exchange, in a call auction on listing day</td><td>The first price at which the share trades</td><td>Made from orders on the exchange</td></tr><tr><td>Listing-day return</td><td>Simple arithmetic on two official prices</td><td>What the first day was, after it happened</td><td>Can be recomputed by anyone</td></tr><tr><td>Grey market premium</td><td>Unnamed people outside the exchange</td><td>What somebody says the share may fetch</td><td>No</td></tr></tbody></table></div>\n\n<p>What the subscription multiple counts, and what it leaves out, is explained on the <a href=\"/learn/tools/ipo\">IPO tool</a>, which also lists the key dates of current issues.</p>\n<h3>Regulated trading before issue: government bonds</h3>\n<p>Trading something before it exists is not strange in itself. India has a regulated form of it for one kind of security. Under Reserve Bank directions of 24 July 2018, central government securities can be traded “when issued”: after the government announces the issue and before the security exists. The trades settle only if and when the security is issued. If the auction is cancelled, they are null and void. Who may take part is set out, and if a seller cannot deliver, a clearing corporation's default process applies.</p>\n<p>Every one of those features is missing from the grey market in IPO shares. The comparison shows what the word “grey” leaves out: named participants, a rule for cancellation and a system for failure. The directions cover government securities only and give no permission for shares.</p>\n<h3>Dealing in shares of unlisted companies</h3>\n<p>People also deal privately in shares of companies that have no IPO under way. That is a separate activity. On 9 December 2024 SEBI warned about electronic platforms that let people trade securities of unlisted public limited companies. It said the activity violated the Securities Contracts (Regulation) Act and the SEBI Act, that the platforms were neither authorised nor recognised, and that only recognised stock exchanges may provide a platform for trading in securities that are listed or “to be listed”. The release is about platforms. It does not mention the grey market premium.</p>\n"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "The premium itself is one subtraction, and the measure that matters more is the error, the listing price compared with the grey price: an invented quote of ₹130 and a listing at ₹95 give an error of -26.9%.",
+   "body_html": "\n<h3>The premium</h3>\n<p><b>Grey market premium = grey market price − top of the price band</b></p>\n<p>As a percentage, divide by the top of the band. Invented numbers: a grey price of ₹130 and a band top of ₹100 give ₹30, or 30%. The formula is the one that the May 2026 order calls the normal one.</p>\n<p>The result has three weak points. The grey price is a claim. The band's top may not be the final issue price. And the percentage is often read as an expected return, which it is not, since it ignores the chance of getting no shares at all.</p>\n<h3>The error</h3>\n<p><b>Error = (listing price − grey price) ÷ grey price</b></p>\n<p>This is how the German study tests its data. If an invented share quoted at ₹130 opens at ₹95, the error is -26.9%. The premium pointed to a gain and the share opened below its issue price of ₹100.</p>\n<h3>Average error and typical error</h3>\n<p>An average can hide a great deal. Take five invented issues in which the listing price differed from the last grey price by +20%, −18%, +12%, −15% and +1%.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Measure</th><th>Working</th><th>Result</th></tr></thead><tbody><tr><td>Average error</td><td>The five numbers added with their signs, divided by five</td><td>0%</td></tr><tr><td>Average size of the miss</td><td>The same numbers added without their signs, divided by five</td><td>13.2%</td></tr></tbody></table></div>\n\n<p>On average these quotes were exactly right. On any one issue they were wrong by 13.2% on average. Both statements are correct, and a person looks at one issue at a time.</p>\n<p>The real German figures have the same shape. Across 357 firms the average error of the last quote was 0.6%, which is too small to tell from zero. The <b>standard deviation</b>, the usual measure of how widely results scatter around their average, was 15.74%. On an invented quote of ₹130, one standard deviation is ₹20.46 in either direction.</p>\n<p>In fairness to the quotes, the offer price did worse as a guide to the first day. Its errors in the same German sample had a standard deviation of 69%. The quotes told people more than the offer price did, and still left wide misses.</p>\n<h3>The gap between buying and selling quotes</h3>\n<p>Dealers name one price at which they pay and a higher one at which they supply. In the German sample the gap averaged 10.5%. A wide gap means that “the” price is really a range. The first exchange price fell inside the last range in 52.9% of the issues, so in almost half it fell outside.</p>\n<h3>What a “per lot” figure leaves out</h3>\n<p>Premiums are sometimes multiplied by the lot size to look like money in hand. Invented numbers again: a lot of 150 shares and a premium of ₹30 give ₹4,500. That sum assumes three things: that shares are allotted, that the grey price is right, and that a sale at that price is possible.</p>\n<p>Take only the first. If one applicant in eight receives a lot, a chance of 12.5%, the average across all applicants is ₹562.50, and seven of the eight receive nothing. This is arithmetic on invented numbers, not an estimate of any outcome. How the chance of a lot is worked out is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-allotment-and-basis-of-allotment\">IPO allotment and basis of allotment</a>.</p>\n<h3>Why the premium is not a valuation</h3>\n<p>A valuation starts from the business: its earnings, assets, growth and risks. Suppose the invented company earns ₹4 a share. At ₹100 the price is 25 times its earnings. At a grey price of ₹130 it is 32.5 times. The company is the same on both lines. Only the price that somebody named has changed. A premium can therefore show that people are ready to pay more for each rupee of earnings, but not whether that is sensible. The methods that try to answer that are in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-valuation\">IPO valuation</a>.</p>\n"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "SEBI issued two texts in 2026, a press release on 23 November and an advisory on 16 December, both of which advise, and no order read by FinLit decides whether grey market deals in IPO shares are lawful.",
+   "body_html": "\n<h3>The press release of 23 November 2026</h3>\n<p>Press Release No. 75/2026 speaks to two groups. To <b>investors</b> it is a caution. SEBI advises them not to treat the premium as an indicator of the listing price or of expected returns, to refrain from transactions linked to it, and to deal in IPOs only through registered intermediaries and authorised platforms. It explains what they would lack: investor protection benefits from SEBI or an exchange, the exchanges' grievance system, and the online dispute resolution portal.</p>\n<p>To <b>registered intermediaries and market participants</b> it is an advisory: refrain from publishing, displaying or broadcasting the figures, including by email, SMS and social media. SEBI says that publishing them may harm investors and run against transparency and accountability, and that publication and circulation may be discontinued across the securities market. The release names no section of any law as its basis.</p>\n<p>Four days later, on 27 November 2026, SEBI's Chairman told a conference that intermediaries and participants had been advised to stop publishing unregulated grey market premiums on any platform.</p>\n<h3>The advisory of 16 December 2026</h3>\n<p>The second text is a formal advisory with its own addressees: market infrastructure institutions (the stock exchanges, clearing corporations and depositories), all registered intermediaries and other regulated entities. It also reaches their agents, distributors, employees and representatives. It is not addressed to investors, or to websites that SEBI does not regulate.</p>\n<p>It advises four things:</p>\n<ul>\n<li>not to publish or spread the premium or related information, directly or indirectly;</li>\n<li>not to associate with any website, platform or third party that does, including through links, feeds, widgets or shared content;</li>\n<li>to see that employees, agents and service providers do not spread it on their behalf;</li>\n<li>to keep internal checks so that no material for investors presents the premium as an indicator of the listing price or returns.</li></ul>\n\n<p>Unlike the November release, it cites powers: section 11 of the SEBI Act and two sets of regulations, on exchanges and clearing corporations and on intermediaries. It reminds intermediaries of existing duties, among them that information given to investors is not misleading and that they do not associate with people who make unpermitted claims about returns. It ends by advising entities to comply.</p>\n<h3>Rules on what an issuer may say</h3>\n<p>Older rules cover publicity by those running an issue. Under Schedule IX of SEBI's issue regulations, public communications by the issuer, its associate company, the lead managers and their associates, or any other intermediary connected with the issue may contain only what is in the offer document. They have to be truthful, with no untrue or misleading statement or forecast. While an issue is open, no advertisement may suggest that it is fully subscribed or show investors' response.</p>\n<p>A premium does not appear in an offer document. In the May 2026 order described below, SEBI's authority applied Schedule IX to the lead manager of an SME issue for that reason among others.</p>\n<h3>Contract law: what the texts say</h3>\n<p>Whether a private deal in IPO shares is a valid contract is a separate question from publishing its price. The main law is the Securities Contracts (Regulation) Act, 1956. Section 16 lets the government or SEBI prohibit contracts in securities in order to prevent undesirable speculation, and says that a contract made in breach of such a notification is illegal.</p>\n<p>A central government prohibition dated from 27 June 1969. SEBI's notification of 1 March 2000 barred contracts other than the kinds it listed. The notification of 3 October 2013 replaced that one. It says no person may, without SEBI's permission, enter into a contract for the sale or purchase of securities unless it falls within four kinds:</p>\n<ul>\n<li>spot delivery contracts;</li>\n<li>contracts for cash, hand or special delivery, or in derivatives, as permitted under the Acts, the regulations and the bye-laws of a recognised exchange;</li>\n<li>pre-emption, first refusal and similar rights in shareholder or company agreements;</li>\n<li>certain options in such agreements, on conditions.</li></ul>\n\n<p>A <b>spot delivery contract</b> has two forms in section 2(i) of the Act. In the first, shares and money change hands on the day of the contract or the next day. In the second, a depository transfers the shares from one account to another.</p>\n<h3>What courts and officers have said</h3>\n<p>On 15 July 2013 the Supreme Court held, in Bhagwati Developers v. Peerless General Finance, that shares of a public company are securities under the Act even when they are not listed. Part of the payment in that case came more than six years after the transfer, so the deal was not a spot delivery contract, and it broke section 16 and the 1969 notification. The case concerned a transfer between two parties, not an IPO.</p>\n<p>On 25 June 2018 a SEBI adjudicating officer, in the matter of IFL Promoters, said that every contract in securities has to go through an exchange unless it is a spot delivery contract, and penalised eight parties over off-market transfers. Those shares were already listed. FinLit did not check whether that order was appealed.</p>\n<h3>Why the question stays open</h3>\n<p>An agreement struck before allotment and settled on listing day does not, on its face, meet the same-day or next-day timing. That is FinLit's own reading, not a ruling. No source read applies the second form, the depository transfer, to such a deal either. The 2013 notification does not mention IPO grey market deals, and no order read applies it to them.</p>\n<p>The closest official words are in the May 2026 order. It says that the premium, “though is not illegal per se”, belongs to an over the counter market which lacks regulatory protection. The same order says that investigating the legality of the premium was not its purpose. The remark is therefore not a decision on the point. The authors of the 2010 study take the opposite view: they write that this trading is not officially sanctioned and “is therefore not legal”. That is an opinion of academics, not a ruling. This document says neither that grey market deals are lawful nor that they are unlawful.</p>\n<p>The Act itself treats breaches seriously. Contracts that contravene section 13 or 16, and breaches of section 19, which deals with unrecognised exchanges, are offences under section 23(1). Since 12 October 2004 the maximum on conviction has been ten years in prison, a fine of ₹25 crore, or both. No order read uses it against an IPO grey market deal.</p>\n<h3>A regulated alternative has been mentioned</h3>\n<p>The May 2026 order recounts two public remarks. In January 2025 SEBI's then Chairperson said that SEBI was looking at a system in which investors could sell shares as soon as they were allotted, and that talks were under way with two stock exchanges on a “when listed” platform for the three days between allotment and listing. A party in the case also cited a remark of August 2025 hinting that SEBI was evaluating a regulated platform for pre-IPO trading.</p>\n<p>FinLit knows of these remarks only from the order's account of them. It found no consultation paper, circular or start date for such a platform in the SEBI pages it read. The SEBI Board's decisions of 22 December 2026 on IPO rules are on FinLit's page about <a href=\"/learn/economy/sebi-board-meeting-decisions\">that board meeting</a>.</p>\n"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "Several markets allow trading before listing under rules, and Germany's version was accurate to 0.6% on average between 1998 and 2001 while single issues scattered by 15.74%, so organised trading reduces the uncertainty without removing it.",
+   "body_html": "\n<h3>Germany: dealers with quotes</h3>\n<p>Germany had an active market in shares “as if and when issued”. The study by Löffler, Panther and Theissen, in its version of March 2002, describes broker-dealers who quoted prices to buyers and sellers, supervised by the securities regulator, in a market the authors call largely unregulated. Trades were settled on the first day of exchange trading and undone if the IPO was cancelled. The accuracy figures come from one dealer's quotes for 357 firms listed between 30 March 1998 and 30 June 2001.</p>\n<p>The quotes were unbiased, meaning not wrong in one direction, only in the second half of the subscription period. A 2004 paper by Aussenegg, Pichler and Stomper, read as an abstract, found that such trading showed how German IPOs should be priced but did not fully replace the information gathered from bids.</p>\n<h3>Taiwan: trading required before listing</h3>\n<p>Taiwan went further. A post of 1 August 2016 by Chang, Chiang, Qian and Ritter reports that since 2005 companies have had to trade on an organised market for unlisted shares for at least six months before their IPO. Prices there were very informative about later prices, more so for shares that traded often. Even so, issue prices stayed well below market prices: the average first-day rise was 55% in 2005-2011. It fell to 27% after a 2011 rule tied the offer price to the earlier market price. Knowing the market's price did not by itself make issuers use it.</p>\n<h3>United Kingdom and United States: conditional trades</h3>\n<p>The London Stock Exchange can allow “when issued dealing”, a period of conditional trading with later settlement. Under its standards of January 2026, it starts only after the offer price and the allocations are public. If the securities are not then admitted unconditionally, every such trade is void. In the United States, a FINRA rule for brokers says that a contract made “when, as and if issued” is cancelled if the securities are not issued. Both texts settle in advance what an informal deal leaves to argument.</p>\n<h3>Hong Kong: a licence is needed</h3>\n<p>In Hong Kong a court declared on 26 May 2009 that carrying on a business of dealing in securities in a grey market without a licence breaks the securities law, whether or not the shares have been issued or listed. The case is described in the next section.</p>\n<h3>What the comparison shows</h3>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Market</th><th>Who stands behind the trade</th><th>If the issue fails</th></tr></thead><tbody><tr><td>Germany, 1998-2001 (shares)</td><td>Broker-dealers who published quotes</td><td>Trades undone</td></tr><tr><td>London, 2026 (shares)</td><td>The exchange, on its own conditions</td><td>Every trade void</td></tr><tr><td>United States (broker contracts)</td><td>Broker rules</td><td>Contract cancelled</td></tr><tr><td>India, 2018 (central government securities)</td><td>Reserve Bank directions and a clearing corporation</td><td>Trades null and void</td></tr><tr><td>India (grey market in IPO shares)</td><td>Nobody outside the two parties</td><td>No rule found</td></tr></tbody></table></div>\n\n<p>Results from the first rows do not carry over to the last. The German and Taiwanese findings come from markets where quotes were published by known firms. Nobody has shown that unrecorded figures passed around in messages are as good.</p>\n"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Four cases from 1995 to 2026 show the grey market used to sell a weak issue, to create a picture of demand, to dispose of shares wrongly allotted, and to offer shares that never came.",
+   "body_html": "\n<h3>Veerkrupa Jewellers: a premium used to promote an SME issue (order of 29 May 2026)</h3>\n<p><b>What happened.</b> The company made a small issue on an SME platform in June and July 2022. While it was open, a paid article and online videos promoted it and highlighted a grey market premium. The IPO was 1.76 times subscribed while these ran. After regulatory action, investors were offered an exit and the issue was kept open for three more days. It then fell short, and the lead manager had to take up 5,04,000 shares as underwriter.</p>\n<p><b>The allegation.</b> SEBI alleged that eleven of the seventeen parties were part of a scheme to publish misleading information about the issue. It separately alleged that the premium quoted was arbitrary and without any basis. A further set of charges concerned manipulated trading after listing.</p>\n<p><b>The replies.</b> Two of the parties argued that a grey market premium is a speculative estimate, produced by demand and supply in an informal market that is neither recognised nor regulated, and so outside SEBI's reach. They also relied on public remarks by SEBI's heads. Others denied any role. The lead manager denied responsibility for the material.</p>\n<p><b>What was found.</b> The authority held that the article and videos were misleading. It held that section 12A of the SEBI Act, which bars fraud in securities, is wide enough to cover a premium used as a device for fraud in a coming IPO. The absence of regulation, it said, does not excuse a fraudulent act. It found that the premium in this case did not reflect demand and supply: the company's finances and name were not strong enough to explain the interest, and exaggerated promotion did. The lead manager was also held to have breached the publicity rules and its duty of care.</p>\n<p><b>What was not upheld.</b> The charge that the premium was arbitrary and without basis did not stand. The authority noted that the issue and listing had been allowed and that the share had long been trading. It also declined to treat the issue or the listing as illegal, which the notice had not alleged.</p>\n<p><b>The directions.</b> Eleven parties were barred from the securities market for five years and six for three years. Penalties ran from ₹10 lakh to ₹50 lakh under each head. Six parties were ordered to give up gains of ₹6,22,81,526 in all, with simple interest at 12% a year. Those gains came from the share trading after listing, not from the published premium.</p>\n<p><b>Where it stands.</b> The order is not described here as final. SEBI's site lists a corrigendum of 2 June 2026, whose text FinLit could not open and has not read, so it may change details above. A separate order of 31 August 2026 imposed penalties of ₹16 lakh in all on five parties, including the lead manager, over how the issue money left the escrow account. FinLit could not confirm whether anyone has appealed.</p>\n<h3>Infoquest Software Exports: buying before a 1996 listing (tribunal, 18 March 2005)</h3>\n<p><b>What happened.</b> The issue was open from 15 to 18 April 1996. The share was issued at ₹10 and reached ₹50 when it listed, 5 times the issue price, and ₹64 on two days.</p>\n<p><b>The allegation.</b> SEBI said that ₹1,61,30,000 went from the company to a firm which used it to acquire the company's shares, first in the grey market and then on the exchange after listing.</p>\n<p><b>The reply.</b> The director said that the payments were for purchasing shares from the secondary market as a good investment. He denied knowing of any market operations by the firm, and said that none of the promoters knew the applicants.</p>\n<p><b>The finding.</b> SEBI barred the two for two years in July 2004. The Securities Appellate Tribunal confirmed that there had been a breach. It noted that 100 applicants had cornered half the subscription, and described the tenfold oversubscription as a mirage.</p>\n<p><b>What changed after.</b> The tribunal cut the bar to nine months, because of the delay and because others had been treated more lightly. FinLit did not find, and could not look for, a later appeal. The case shows that a grey market price can be made by the people with the most to gain from it.</p>\n<h3>Manu Finlease: an outlet for irregular allotments (tribunal, 27 October 2003)</h3>\n<p><b>What happened.</b> The issue was open from 14 to 18 October 1995. SEBI's investigation reported forged payment instruments, back-dated and multiple applications, and the irregular allotment of 4,94,200 shares, about 42% of the net offer.</p>\n<p><b>The grey market part.</b> SEBI's findings, as the tribunal recites them, say that two unregistered dealers traded the shares in the grey market and so made it easier to dispose of the irregular allotments. The dealers were not among those who appealed.</p>\n<p><b>The replies.</b> The appellants said that SEBI's order was punitive, that an earlier proceeding had cleared them, and that the fraud regulations came into force after the issue had closed.</p>\n<p><b>The decision.</b> The tribunal noted that they had not disputed the findings. It dismissed the appeals and left SEBI's five-year bar of 29 November 2002 in place.</p>\n<p><b>Where it stands.</b> On 8 March 2004 the Supreme Court refused an interim stay but admitted appeals against the decision. FinLit has not found the result. The tribunal's decision is therefore not presented as the last word.</p>\n<h3>Hong Kong: shares sold before they existed (court declaration, 26 May 2009)</h3>\n<p><b>What happened.</b> Between March and June 2006 two men offered investors shares of Bank of China before those shares were issued or listed, through a company registered overseas. Neither held a licence. The regulator's release says that the scheme failed and that nobody who signed up received any shares.</p>\n<p><b>The allegation and the reply.</b> The Securities and Futures Commission alleged that this was an unlicensed business of dealing in securities. Its release does not record what the men said in reply.</p>\n<p><b>The decision.</b> The Court of First Instance declared that they had contravened the Securities and Futures Ordinance. The regulator said that it had brought the case to clarify the law, and that it would prosecute unlicensed grey market trading as a crime. FinLit did not look for an appeal.</p>\n<h3>What the four have in common</h3>\n<p>In each case the harm came from the absence of a record. Nobody outside could see who was dealing, at what price or with whose money until an investigation years later. These are cases that regulators chose to pursue, so they show what can go wrong, not how often it does.</p>\n"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "Listing results vary far more than a single quoted figure suggests: in SEBI's study of 144 main board IPOs from April 2021 to December 2023, 75% rose on listing day and the other 36 did not.",
+   "body_html": "\n<h3>On people who apply</h3>\n<p>SEBI said in a paper of 13 November 2025 that retail investors often rely on secondary and unregulated sources, such as grey market trends and unverified social media. It called this information not accurate, and said that relying on it does not suit the orderly growth of the market.</p>\n<p>The effect works through attention. A single number is easy to repeat and compare. A prospectus takes hours. When the number is high, the harder questions about earnings, debt and use of the money may not be asked. This is FinLit's description of the risk, not a measured effect.</p>\n<h3>On demand itself</h3>\n<p>The figure may shape what it claims to measure. A 2014 study of the Indian market by Brooks, Mathew and Yang, read as an abstract, links higher premiums to higher subscription, and higher subscription to a larger first-day rise. The 2010 study sees a link the other way, with subscription explaining much of the premium: a regression on subscription alone had an adjusted R-squared of 65%, a statistical measure of how much of the variation is accounted for. Both can hold at once. A high premium attracts bids, and heavy bidding lifts the premium.</p>\n<p>That loop matters for reliability. If people apply because of the figure, the first-day price is partly an echo of the figure, not a separate check on it.</p>\n<h3>What first-day results have looked like</h3>\n<p>Official listing-day records show how wide outcomes are. These figures are listing returns, not grey market premiums.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Times subscribed</th><th>Issues</th><th>Median listing-day return</th></tr></thead><tbody><tr><td>More than 100</td><td>17</td><td>82%</td></tr><tr><td>10 to 100</td><td>75</td><td>22%</td></tr><tr><td>5 to 10</td><td>10</td><td>10%</td></tr><tr><td>1 to 5</td><td>40</td><td>−2%</td></tr><tr><td>Below 1</td><td>2</td><td>2%</td></tr><tr><td>All bands</td><td>144</td><td>Not printed in the table</td></tr></tbody></table></div>\n\n<p>Source: SEBI's study of September 2024, main board issues listed from April 2021 to December 2023. More demand went with higher returns, yet the 40 issues subscribed one to five times had a negative median.</p>\n<p>SME issues show a similar mix. A SEBI paper of November 2024 counted 255 SME companies listed on one exchange in the then current and previous financial years: 224 opened with a gain and 31 below the issue price, or 87.8% and 12.2%. Many of the largest SME gains sit close to one level. SEBI's bulletin of October 2026 put the cluster near 90% mainly down to regulatory caps on the first day's move.</p>\n<p>Recent months show the exceptions. According to SEBI's December 2026 bulletin, one SME issue subscribed 154 times opened 1% below its issue price, and another subscribed 21 times fell 20%. The November bulletin says SME issues subscribed below 30 times ranged from a 20% loss to a 90% gain, and that heavy oversubscription did not guarantee large returns.</p>\n<h3>On intermediaries and publishers</h3>\n<p>For brokers, exchanges and other regulated firms, the December 2026 advisory changes daily work. Research notes, apps, emails, partner pages and embedded feeds all fall within its words. A firm that removes the figure but keeps a link to a page that shows it has not followed the advice on links. Publishers that SEBI does not regulate are not addressed by that advisory, so figures may continue to circulate outside regulated firms.</p>\n<h3>On companies</h3>\n<p>A company does not set or receive the premium. The money goes to whoever sells. A high figure can still help an issue fill, which gives some people a motive to create one, as the Veerkrupa order describes. The company then has the shareholders the figure attracted, many of whom may have come for the first day only.</p>\n"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "The largest single risk is treating a claim as a price: SEBI's release of 23 November 2026 says the figures are unverified, and no source read by FinLit records the deals behind them.",
+   "body_html": "\n<h3>What the studies can and cannot support</h3>\n<p>It would be wrong to say that grey market prices contain no information. The four studies below all found some, for at least part of their samples. It would be just as wrong to use their averages as support for a figure seen today.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Study</th><th>Sample</th><th>What it found</th><th>Limits</th></tr></thead><tbody><tr><td>Krishnamurti, Thong and Vishwanath (2010), India</td><td>75 IPOs, May 2007 to December 2008</td><td>Listing-day returns were strongly and positively related to the premium the day before; listing prices were below what grey prices implied</td><td>Small and old; only the last price before listing; prices from unofficial sources; listing then took about three weeks from the close</td></tr><tr><td>Brooks, Mathew and Yang (2014), India</td><td>Not stated in the abstract</td><td>Such trading plays an important role in price discovery</td><td>Abstract only read</td></tr><tr><td>Cornelli, Goldreich and Ljungqvist (2006), Europe</td><td>Not stated in the abstract</td><td>High grey prices predicted first-day prices very well; low ones did not</td><td>Abstract only read; other markets</td></tr><tr><td>Löffler, Panther and Theissen (2002), Germany</td><td>357 firms, 1998 to 2001</td><td>Average error 0.6%; standard deviation 15.74%</td><td>One dealer; organised market; a boom and its end</td></tr></tbody></table></div>\n\n<p>All four samples are more than ten years old. None covers today's shorter Indian timetable, today's volume of SME issues or figures spread by social media. No official or independent record of Indian grey market prices was found, so nobody can state how accurate current figures are.</p>\n<h3>Prices fell back from grey levels</h3>\n<p>The 2010 Indian study measured prices after listing against the last grey price. The median fall over the following weeks was about 25% for issues with a high premium and about 18% for those with a low one. Buying at the grey price and selling after listing gave returns that were mostly negative. On an invented grey price of ₹130, a fall of 25% leaves ₹97.50.</p>\n<p>The studies do not agree on everything. The European paper found long-run reversals only after high grey prices. The Indian authors say that their own tests of returns after listing do not show a steeper correction for high-premium issues, and describe the premium as perhaps a noisy stand-in for investors' mood.</p>\n<h3>A single issue can miss badly</h3>\n<p>Two invented examples show who bears the miss.</p>\n<p><b>The person who paid the grey price.</b> Fifty shares are agreed at ₹130, a cost of ₹6,500. The issue price is ₹100, and the share opens at ₹95. The shares are worth ₹4,750. The loss is ₹1,750, or 26.9% of the money paid. Someone allotted the same fifty shares at ₹100 paid ₹5,000 and is down ₹250, or 5%.</p>\n<p><b>The person who promised shares.</b> Someone agrees to deliver fifty shares at ₹130 before allotment and is allotted none. The share opens at ₹180. Obtaining fifty shares costs ₹9,000, against ₹6,500 received. The loss is ₹2,500 on shares never owned, and it grows with every rupee the price rises.</p>\n<h3>The other side may not perform</h3>\n<p>Both examples assume that the deal is honoured. The larger the miss, the stronger one side's reason to walk away. On an exchange a settlement guarantee covers that failure. Here SEBI says there is none, and no exchange grievance system or online dispute portal to turn to. Whether a court would enforce such an agreement is part of the open legal question described in the India section.</p>\n<h3>The figure can be manufactured</h3>\n<p>The May 2026 order says that a lack of transparency in trading before listing leaves ground for manipulation. In the Infoquest matter, money from the company itself was found to have paid for grey market purchases. In the Veerkrupa matter, the premium was part of a paid promotion. A reader who sees only the number cannot tell a made-up figure from an honest one.</p>\n<p>Messages that promise returns or allotment are a different and more direct danger. The warning signs, and how to check a sender, are on FinLit's page on <a href=\"/learn/economy/stock-tips-and-guaranteed-returns\">stock tips and promised returns</a>.</p>\n<h3>Being right about the first day is not enough</h3>\n<p>A first-day price can itself be far from what a business turns out to be worth. The premium speaks, at best, about the opening. It says nothing on the accounts, the promoters, the use of the money or the price a year later. Those questions belong to <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-valuation\">IPO valuation</a> and <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-risk-factors-and-governance-red-flags\">risk factors and governance</a>.</p>\n<h3>Limits of this document</h3>\n<p>FinLit found no official text on how grey market gains are taxed, and says nothing on it. The 1956 Act was read as amended to 1 April 2021, the latest copy found on SEBI's site. Two of the four studies above were read only as abstracts.</p>\n"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "The two texts of 2026 are advisories, so the things to watch are any circular, regulation or order that turns advice into a rule, and any paper on regulated trading between allotment and listing.",
+   "body_html": "\n<h3>Rules and announcements</h3>\n<ul>\n<li><b>SEBI's circulars and press releases.</b> A circular or a change to the regulations on grey market figures would go further than the advisories of 23 November and 16 December 2026.</li>\n<li><b>Any consultation paper on trading before listing.</b> None was found in the pages read. The idea is known here only from the May 2026 order.</li>\n<li><b>The listing-day auction.</b> A SEBI paper of 21 May 2026 proposed that an auction should count as successful only with orders from at least five different buyers and five different sellers. Comments closed on 11 June 2026. The details are in <a href=\"/learn/knowledge/ipo-and-capital-raising/book-building-and-price-discovery\">book building and price discovery</a>.</li>\n<li><b>Orders and appeals.</b> The corrigendum of 2 June 2026 to the Veerkrupa order, any appeal against that order, and any order that applies the 2013 notification to an IPO grey market deal.</li></ul>\n\n<h3>Data that does not depend on the grey market</h3>\n<ul>\n<li><b>SEBI's monthly bulletin</b> sets listing results beside subscription levels after the event, for main board and SME issues.</li>\n<li><b>The <a href=\"/learn/tools/ipo\">IPO tool</a></b> lists current and coming issues with their key dates.</li>\n<li><b>The subscription tables</b> count real bids by group. How to read them is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-subscription-qib-nii-and-retail\">IPO subscription: QIB, NII and retail</a>.</li>\n<li><b>The offer document</b> gives the accounts, the risks and the basis for the price.</li></ul>\n\n<h3>Questions to ask of any figure</h3>\n<p>Who produced it? From which trades? On which date? Can anyone check it? For an opening price or a subscription count, each question has an answer. For a grey market premium, none does.</p>\n"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "The grey market premium is an unofficial figure that SEBI advises investors not to treat as an indicator of the listing price, and the answers below cover its reliability, its legal position, its protection and its limits.",
+   "body_html": "<details class=\"kd-dd\"><summary>What is the grey market premium, and how reliable is it?</summary><div>\n<p>The grey market premium (GMP) is the amount above an IPO's issue price that people in an unofficial market say they would pay for the shares before listing. It is not reliable for a single issue. Studies find that such prices carry information on average: in a German sample of 357 firms from 1998 to 2001 the average error was 0.6%. But the errors scattered widely, with a standard deviation of 15.74%, and that was an organised market. SEBI calls the Indian figures unofficial, unverified and unregulated, and advises investors not to treat them as an indicator of the listing price or returns. It is also not a valuation of the company.</p></div></details>\n\n<details class=\"kd-dd\"><summary>Is the grey market for IPO shares legal in India?</summary><div>\n<p>No order read by FinLit decides this. A 2013 SEBI notification allows only certain kinds of securities contract, such as spot delivery contracts, but it does not mention IPO grey market deals. A SEBI order of 29 May 2026 says that the premium is “not illegal per se” and lacks regulatory protection, and adds that its legality was not under investigation. SEBI has advised investors to refrain from transactions linked to it.</p></div></details>\n\n<details class=\"kd-dd\"><summary>Who decides the GMP figure?</summary><div>\n<p>Nobody with an official role. It is a price named by people dealing privately, less the top of the price band. No exchange calculates it, no trades are published behind it, and nothing makes two quotes for the same issue agree.</p></div></details>\n\n<details class=\"kd-dd\"><summary>What did SEBI ask brokers to do about GMP in December 2026?</summary><div>\n<p>The advisory of 16 December 2026 advises exchanges, registered intermediaries and other regulated entities not to publish or spread the premium, not to link to or carry content from anyone who does, to see that staff and agents do not spread it for them, and to keep internal checks. It follows the press release of 23 November 2026, which also cautioned investors.</p></div></details>\n\n<details class=\"kd-dd\"><summary>Can the grey market premium be negative?</summary><div>\n<p>Yes. When the price named is below the issue price, the premium is negative, which is a discount. For an invented share with a band top of ₹100 quoted at ₹92, the discount is ₹8. A negative figure is as unverified as a positive one, and the 2006 European study found that low grey prices were not good predictors of the first day.</p></div></details>\n\n<details class=\"kd-dd\"><summary>Does a high GMP mean the company is worth more?</summary><div>\n<p>No. The premium says what somebody would pay before listing. It does not use the company's earnings, assets or risks. If an invented share is quoted at ₹130 instead of ₹100, the company earns exactly what it did before. In the 2010 Indian study, prices in the weeks after listing were lower than the last grey price, by a median of about 25% for the high-premium group.</p></div></details>\n\n<details class=\"kd-dd\"><summary>Do academic studies support using GMP?</summary><div>\n<p>They support a narrow statement: on average, across many issues, grey market prices were related to first-day prices. They do not support relying on one figure for one issue. The Indian study with a full text covers 75 IPOs from 2007 and 2008, and the detailed accuracy figures come from Germany. None tests the figures that circulate in India today.</p></div></details>\n\n<details class=\"kd-dd\"><summary>Does heavy subscription push the premium up?</summary><div>\n<p>Often, according to the 2010 study, which found subscription to be a major driver. Both can still mislead. SEBI's December 2026 bulletin reports an SME issue that was subscribed 154 times and opened 1% below its issue price.</p></div></details>\n\n<details class=\"kd-dd\"><summary>What protection is there if a grey market deal goes wrong?</summary><div>\n<p>SEBI says there is no settlement guarantee, no investor protection benefit, no exchange grievance system and no access to the online dispute resolution portal. The deal rests on the word of the other person.</p></div></details>\n\n<details class=\"kd-dd\"><summary>How is GMP different from the listing gain?</summary><div>\n<p>The premium is a claim made before listing. The listing gain is the opening price less the issue price, worked out afterwards from two official prices. Only someone who was allotted shares can have a listing gain, and it can be negative.</p></div></details>\n\n<details class=\"kd-dd\"><summary>Will India have a regulated market for shares between allotment and listing?</summary><div>\n<p>It is not known. The SEBI order of May 2026 recounts remarks from 2025 about a possible “when listed” platform. FinLit found no consultation paper, circular or date for it, and has not seen the remarks themselves.</p></div></details>\n\n<details class=\"kd-dd\"><summary>Why does FinLit not show GMP figures?</summary><div>\n<p>Because they cannot be verified, and because SEBI has asked the entities it regulates not to publish them or link to those who do. FinLit keeps to the same standard: this page gives no figure for any real issue and names no source of one.</p></div></details>\n<h3>Glossary</h3>\n<ul>\n<li><b>Grey market</b>: Informal dealing in IPO shares before they are listed, outside any exchange.</li>\n<li><b>Grey market premium (GMP)</b>: The price named in that market less the top of the IPO's price band. It is unofficial and unverified.</li>\n<li><b>Grey market price</b>: The price at which someone in the informal market says a share would change hands.</li>\n<li><b>Pricing error</b>: The difference between the first exchange price and an earlier quote, as a share of the quote.</li>\n<li><b>Settlement guarantee</b>: An arrangement on an exchange that completes a trade even when one side fails.</li>\n<li><b>Spot delivery contract</b>: In section 2(i) of the 1956 Act: a contract with delivery and payment on the same day or the next, or a transfer between accounts by a depository.</li>\n<li><b>Standard deviation</b>: A measure of how widely results scatter around their average.</li>\n<li><b>When-issued trading</b>: Trading in a security that has been announced but not yet issued, settled only if it is issued.</li></ul>\n"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "The document rests on SEBI's texts and orders from 1998 to 2026, the 1956 Act, one Supreme Court judgment, two tribunal decisions, six academic papers and foreign rules, read on 26 December 2026.",
+   "body_html": "\n<p><b>What was left out on purpose.</b> The hard rule for this page is that it carries no grey market premium for any real issue, no name of a site, app, channel or news outlet that carries them, and no link to one. One SEBI order and one study used here print such details. FinLit has not repeated them. The order and the study are linked because they are the primary sources for what is said about them.</p>\n<p><b>How the numbers were made.</b> Every worked example uses invented numbers and says so. The sums were run in code. The percentages from SEBI's listing studies were recomputed from the printed counts. The gains ordered to be given up in the Veerkrupa matter were added up again from the order's table and agree with its total.</p>\n<p><b>FinLit's own inferences.</b> Three statements are FinLit's reasoning and are marked where they appear: that a deal struck before allotment and settled at listing does not on its face meet the same-day or next-day timing; that people with a position have a motive to influence the figure; and that attention to one number can crowd out harder questions.</p>\n<p><b>What was not read.</b> The corrigendum of 2 June 2026 to the Veerkrupa order is listed on SEBI's site, but FinLit could not open its text. The full texts of the 2004, 2006 and 2014 papers were not available, so only their abstracts were used. SEBI's own text of the 2025 remarks on a “when listed” platform was not found. The result of the Manu Finlease appeals in the Supreme Court was not found, and appeals against the May 2026 order could not be checked.</p>\n<p><b>What could not be established.</b> No official or independent record of grey market prices or volumes in India was found. This document therefore gives no accuracy figure for current Indian premiums. It also gives no view on tax.</p>\n"
+  }
+ ],
+ "sources": [
+  {
+   "id": "pr75",
+   "publisher": "SEBI",
+   "document": "Press Release No. 75/2026: Advisory regarding unregulated pre-listing premium, often called grey market premium (GMP), for upcoming IPOs",
+   "section": "Whole release (2 pages)",
+   "url": "https://www.sebi.gov.in/media-and-notifications/press-releases/nov-2026/advisory-regarding-unregulated-pre-listing-premium-often-called-as-grey-market-premium-gmp-for-upcoming-initial-public-offers-ipos-_105942.html",
+   "published": "2026-11-23",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "adv16",
+   "publisher": "SEBI",
+   "document": "Advisory HO/49/14/17(50)2026-CFD-POD1/I/28018/2026 on publication and dissemination of information relating to Grey Market Premium",
+   "section": "Whole advisory (3 pages)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797420314167.pdf",
+   "published": "2026-12-16",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "sp27",
+   "publisher": "SEBI",
+   "document": "Inaugural address by the Chairman, 17th Capital Market Conference, ASSOCHAM, New Delhi",
+   "section": "Page 2",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795761059727.pdf",
+   "published": "2026-11-27",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "pr34",
+   "publisher": "SEBI",
+   "document": "Press Release No. 34/2024: Transaction in securities of unlisted public limited companies on electronic platforms",
+   "section": "Paras 1-5",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2024/1733747145812.pdf",
+   "published": "2024-12-09",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "cp25n",
+   "publisher": "SEBI",
+   "document": "Consultation Paper on amendments to the ICDR Regulations (lock-in and abridged prospectus)",
+   "section": "Para 11.2",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2025/1763048588868.pdf",
+   "published": "2025-11-13",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ar98",
+   "publisher": "SEBI",
+   "document": "Annual Report 1997-98",
+   "section": "Issue related manipulation, p. 69",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/1997-98_p.pdf",
+   "published": "1998-06-29",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ar99",
+   "publisher": "SEBI",
+   "document": "Annual Report 1998-99",
+   "section": "Issue related manipulation, p. 93",
+   "url": "https://www.sebi.gov.in/reports/annual-reports/mar-1999/annual-report-1998-1999_18760.html",
+   "published": "1999-10-07",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ar00",
+   "publisher": "SEBI",
+   "document": "Annual Report 1999-2000",
+   "section": "Investigations, p. 126",
+   "url": "https://www.sebi.gov.in/reports/annual-reports/mar-2000/annual-report-1999-2000_17310.html",
+   "published": "2000",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ar00n",
+   "publisher": "SEBI",
+   "document": "Annual Report 1999-2000, regulatory chapter",
+   "section": "Notifications under section 16",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/ar99001b6_p.pdf",
+   "published": "2000",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ar01",
+   "publisher": "SEBI",
+   "document": "Annual Report 2000-01",
+   "section": "Investigations",
+   "url": "https://www.sebi.gov.in/reports/annual-reports/mar-2001/annual-report-2000-2001_17719.html",
+   "published": "2001",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ar04",
+   "publisher": "SEBI",
+   "document": "Annual Report 2003-04",
+   "section": "Part Four, pp. 116-117: Manu Finlease",
+   "url": "https://www.sebi.gov.in/reports-and-statistics/annual-reports/mar-2004/annual-report-2003-2004_9530.html",
+   "published": "2004",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "scra",
+   "publisher": "SEBI (text of an Act of Parliament)",
+   "document": "Securities Contracts (Regulation) Act, 1956, as amended by the Finance Act, 2021, w.e.f. 1 April 2021",
+   "section": "Sections 2(i), 13, 16, 18, 19, 23",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2024/1712903397070.pdf",
+   "published": "2021-04-01",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "n2013",
+   "publisher": "SEBI, Gazette of India",
+   "document": "Notification LAD-NRO/GN/2013-14/26/6667 under sections 16 and 28 of the SCRA",
+   "section": "Whole notification",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1380791858733.pdf",
+   "published": "2013-10-03",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "n2000",
+   "publisher": "SEBI, Gazette of India",
+   "document": "Notification S.O. 184(E) under section 16(1) of the SCRA",
+   "section": "Gazette No. 133",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2019/1547112921910.pdf",
+   "published": "2000-03-01",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "sc13",
+   "publisher": "Supreme Court of India",
+   "document": "Bhagwati Developers Pvt. Ltd. v. Peerless General Finance & Investment Company Ltd., Civil Appeal 7445 of 2004, [2013] 7 S.C.R. 547",
+   "section": "Headnote and judgment",
+   "url": "https://hcraj.nic.in/sci/2004/3-7445-2004_2013-07-15.pdf",
+   "published": "2013-07-15",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ifl",
+   "publisher": "SEBI adjudicating officer",
+   "document": "Adjudication order in the matter of IFL Promoters Ltd., BS/AO/53-60/2018-19",
+   "section": "Paras 22-31",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2018/1529928629932.pdf",
+   "published": "2018-06-25",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "icdr",
+   "publisher": "SEBI",
+   "document": "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, last amended 21 March 2026",
+   "section": "Regs 42, 43(4), 263, 264(4); Schedule IX",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774592300989.pdf",
+   "published": "2026-03-21",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "vjl",
+   "publisher": "SEBI Quasi-Judicial Authority",
+   "document": "Order in the matter of Veerkrupa Jewellers Limited, QJA/SS/IVD-2/ID13/32429/2026-27",
+   "section": "Paras 39-65, 91, 200 and directions",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2026/ORDER_1780047568.pdf",
+   "published": "2026-05-29",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "isel",
+   "publisher": "Securities Appellate Tribunal (text on SEBI site)",
+   "document": "Decision in Appeals 124 and 155 of 2004, Infoquest Software Exports matter",
+   "section": "Paras 4.2.6-4.2.11 and 7-12",
+   "url": "https://www.sebi.gov.in/sebi_data/docfiles/11501_t.html",
+   "published": "2005-03-18",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "manu",
+   "publisher": "Securities Appellate Tribunal (text on SEBI site)",
+   "document": "Decision in the Manu Finlease Ltd. appeals",
+   "section": "Findings recited and conclusion",
+   "url": "https://www.sebi.gov.in/satorders/manuorder1.html",
+   "published": "2003-10-27",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "kr",
+   "publisher": "C. Krishnamurti, T. Y. Thong and S. R. Vishwanath (EFMA 2010 conference copy)",
+   "document": "Grey Market for Indian IPOs: Investor Sentiment and After-market Performance",
+   "section": "Pages 2-22 and Table 3; conference of 2010, no date printed on the paper",
+   "url": "https://efmaefm.org/0EFMSYMPOSIUM/2010-China/papers/Grey%20Market%20for%20Indian%20IPOs.Full%20Paper.pdf",
+   "published": "2010",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "bmy",
+   "publisher": "Brooks, Mathew and Yang, Journal of Financial Markets 19 (2014), 170-196",
+   "document": "When-issued trading in the Indian IPO market",
+   "section": "Abstract only",
+   "url": "https://ideas.repec.org/a/eee/finmar/v19y2014icp170-196.html",
+   "published": "2014",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "cgl",
+   "publisher": "Cornelli, Goldreich and Ljungqvist, Journal of Finance 61(3) (2006), 1187-1216",
+   "document": "Investor Sentiment and Pre-IPO Markets",
+   "section": "Abstract only",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v61y2006i3p1187-1216.html",
+   "published": "2006",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "lpt",
+   "publisher": "Löffler, Panther and Theissen",
+   "document": "Who Knows What When? The Information Content of Pre-IPO Market Prices (this version March 2002)",
+   "section": "Pages 2-12",
+   "url": "https://www.fbv.kit.edu/symposium/9th/papers/Pan_Loef_The.pdf",
+   "published": "2002-03",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "aps",
+   "publisher": "Aussenegg, Pichler and Stomper, FEEM Working Paper 8.2004",
+   "document": "IPO Pricing with Bookbuilding and a When-Issued Market",
+   "section": "Abstract only",
+   "url": "https://feem.it/?p=7994",
+   "published": "2004",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "tw",
+   "publisher": "Chang, Chiang, Qian and Ritter, Harvard Law School Forum on Corporate Governance",
+   "document": "Pre-Market Trading and IPO Pricing",
+   "section": "Whole post",
+   "url": "https://corpgov.law.harvard.edu/2016/08/01/pre-market-trading-and-ipo-pricing/",
+   "published": "2016-08-01",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "rbiwi",
+   "publisher": "Reserve Bank of India",
+   "document": "When Issued Transactions (Reserve Bank) Directions, 2018",
+   "section": "Paras 1-7",
+   "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11344&Mode=0",
+   "published": "2018-07-24",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "sfc09",
+   "publisher": "Securities and Futures Commission, Hong Kong",
+   "document": "Press release: Court clarifies grey market dealing",
+   "section": "Whole release and notes",
+   "url": "https://apps.sfc.hk/edistributionWeb/api/news/list-content?refNo=09PR72&lang=EN",
+   "published": "2009-05-26",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "finra",
+   "publisher": "FINRA, United States",
+   "document": "Rule 11130, When, As and If Issued/Distributed Contracts",
+   "section": "Paras (h)(2); the date is that of the last amendment printed on the page",
+   "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/11130",
+   "published": "2010-12-15",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "lse",
+   "publisher": "London Stock Exchange",
+   "document": "Admission and Disclosure Standards, effective January 2026",
+   "section": "Glossary; Rules 3.8-3.9; Schedule 2",
+   "url": "https://www.londonstockexchange.com/content/dam/lse/en_us/documents/rules-and-regulations/admission-and-disclosure-standards.pdf",
+   "published": "2026-01",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "study",
+   "publisher": "SEBI (Department of Economic and Policy Analysis)",
+   "document": "Analysis of Investor Behavior in Initial Public Offerings (IPOs)",
+   "section": "Background and Table 4",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2024/1725270963087.pdf",
+   "published": "2024-09",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "cpsme24",
+   "publisher": "SEBI",
+   "document": "Consultation Paper on review of the SME segment framework",
+   "section": "Para 18",
+   "url": "https://www.sebi.gov.in/reports-and-statistics/reports/nov-2024/consultation-paper-on-review-of-sme-segment-framework-under-sebi-icdr-regulations-2018-and-applicability-of-corporate-governance-provisions-under-sebi-lodr-regulations-2015-on-sme-companies-to-_88627.html",
+   "published": "2024-11-19",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "bulo",
+   "publisher": "SEBI",
+   "document": "SEBI Monthly Bulletin, October 2026",
+   "section": "Page 6",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1793185067723.pdf",
+   "published": "2026-10",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "buln",
+   "publisher": "SEBI",
+   "document": "SEBI Monthly Bulletin, November 2026",
+   "section": "Page 6",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1796034497050.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "buld",
+   "publisher": "SEBI",
+   "document": "SEBI Monthly Bulletin, December 2026",
+   "section": "Page 6",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798009162810.pdf",
+   "published": "2026-12-23",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "cpcall",
+   "publisher": "SEBI",
+   "document": "Consultation Paper on review of price discovery mechanism through Pre-open Call Auction Session for IPO and re-listed scrips",
+   "section": "Paras 2-14",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2026/1779362049037.pdf",
+   "published": "2026-05-21",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "vjao",
+   "publisher": "SEBI adjudicating officer",
+   "document": "Adjudication order in the matter of Veerkrupa Jewellers Limited (handling of issue money)",
+   "section": "Paras 41, 63-65",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/ORDER_1788172346.pdf",
+   "published": "2026-08-31",
+   "read": "2026-12-26"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "text": "SEBI said these premiums were being widely published, including by some registered intermediaries, as signs of the likely listing price.",
+   "value": null,
+   "unit": "",
+   "source": "pr75",
+   "locator": "pdf p. 1",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f2",
+   "text": "SEBI called the figures unofficial, unverified and unregulated.",
+   "value": null,
+   "unit": "",
+   "source": "pr75",
+   "locator": "pdf p. 1",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f3",
+   "text": "Grey market deals are done outside the exchange framework, without regulatory oversight.",
+   "value": null,
+   "unit": "",
+   "source": "pr75",
+   "locator": "pdf p. 1",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f4",
+   "text": "They carry no settlement guarantee or investor protection, and no formal price-discovery process.",
+   "value": null,
+   "unit": "",
+   "source": "pr75",
+   "locator": "pdf p. 1",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f5",
+   "text": "SEBI said publishing such premiums may harm investors and run against transparency and accountability.",
+   "value": null,
+   "unit": "",
+   "source": "pr75",
+   "locator": "pdf p. 1",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f6",
+   "text": "SEBI said publication and circulation may be discontinued across the securities market, on any platform.",
+   "value": null,
+   "unit": "",
+   "source": "pr75",
+   "locator": "pdf p. 2",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f7",
+   "text": "Registered intermediaries and market participants were advised not to publish, display or broadcast GMP figures, including by email, SMS and social media.",
+   "value": null,
+   "unit": "",
+   "source": "pr75",
+   "locator": "pdf p. 2",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f8",
+   "text": "SEBI advised investors not to treat GMP as an indicator of listing price or expected returns.",
+   "value": null,
+   "unit": "",
+   "source": "pr75",
+   "locator": "pdf p. 2",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f9",
+   "text": "SEBI advised investors to refrain from GMP-linked transactions.",
+   "value": null,
+   "unit": "",
+   "source": "pr75",
+   "locator": "pdf p. 2",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f10",
+   "text": "SEBI advised investors to deal in IPOs only through registered intermediaries and authorised platforms.",
+   "value": null,
+   "unit": "",
+   "source": "pr75",
+   "locator": "pdf p. 2",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f11",
+   "text": "For a dispute over such a deal, SEBI says exchange grievance redressal and the online dispute resolution portal are not available.",
+   "value": null,
+   "unit": "",
+   "source": "pr75",
+   "locator": "pdf p. 2",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f12",
+   "text": "SEBI or exchange investor protection benefits are not available either.",
+   "value": null,
+   "unit": "",
+   "source": "pr75",
+   "locator": "pdf p. 2",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f13",
+   "text": "On 27 November 2026 the SEBI Chairman said intermediaries and participants had been advised to stop publishing unregulated grey market premiums on any platform, to protect the integrity of IPOs.",
+   "value": null,
+   "unit": "",
+   "source": "sp27",
+   "locator": "pdf p. 2",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "f14",
+   "text": "SEBI describes the IPO Grey Market as an unofficial market operating in connection with initial public offerings.",
+   "value": null,
+   "unit": "",
+   "source": "adv16",
+   "locator": "Para 1, pdf p. 1",
+   "as_of": "2026-12-16"
+  },
+  {
+   "id": "f15",
+   "text": "SEBI said GMP information creates misleading expectations about the likely listing price and returns.",
+   "value": null,
+   "unit": "",
+   "source": "adv16",
+   "locator": "Para 2, pdf p. 1",
+   "as_of": "2026-12-16"
+  },
+  {
+   "id": "f16",
+   "text": "SEBI said investors may be led to decide on unverified and unauthenticated information.",
+   "value": null,
+   "unit": "",
+   "source": "adv16",
+   "locator": "Para 2, pdf p. 1",
+   "as_of": "2026-12-16"
+  },
+  {
+   "id": "f17",
+   "text": "SEBI said such practices expose investors to financial risks.",
+   "value": null,
+   "unit": "",
+   "source": "adv16",
+   "locator": "Para 2, pdf p. 1",
+   "as_of": "2026-12-16"
+  },
+  {
+   "id": "f18",
+   "text": "The December advisory is addressed to market infrastructure institutions, all registered intermediaries and regulated entities.",
+   "value": null,
+   "unit": "",
+   "source": "adv16",
+   "locator": "Address, pdf p. 1",
+   "as_of": "2026-12-16"
+  },
+  {
+   "id": "f19",
+   "text": "It also reaches their agents, distributors, employees, representatives and persons acting for them.",
+   "value": null,
+   "unit": "",
+   "source": "adv16",
+   "locator": "Para 5, pdf p. 2",
+   "as_of": "2026-12-16"
+  },
+  {
+   "id": "f20",
+   "text": "It relies on section 11 of the SEBI Act and two sets of regulations.",
+   "value": null,
+   "unit": "",
+   "source": "adv16",
+   "locator": "Para 5, pdf p. 2",
+   "as_of": "2026-12-16"
+  },
+  {
+   "id": "f21",
+   "text": "Entities are advised to comply and to follow the code of conduct for their activities.",
+   "value": null,
+   "unit": "",
+   "source": "adv16",
+   "locator": "Para 6, pdf p. 3",
+   "as_of": "2026-12-16"
+  },
+  {
+   "id": "f22",
+   "text": "It points intermediaries to a duty to see that information given to investors is not misleading.",
+   "value": null,
+   "unit": "",
+   "source": "adv16",
+   "locator": "Para 4(b), pdf p. 2",
+   "as_of": "2026-12-16"
+  },
+  {
+   "id": "f23",
+   "text": "It points to the bar on association with anyone who makes unpermitted claims of returns.",
+   "value": null,
+   "unit": "",
+   "source": "adv16",
+   "locator": "Para 4, pdf p. 2",
+   "as_of": "2026-12-16"
+  },
+  {
+   "id": "f24",
+   "text": "In November 2025 SEBI observed that retail investors often rely on unregulated sources such as grey market trends.",
+   "value": null,
+   "unit": "",
+   "source": "cp25n",
+   "locator": "Para 11.2, pdf p. 6",
+   "as_of": "2025-11-13"
+  },
+  {
+   "id": "f25",
+   "text": "The same paper said this information is not accurate, and relying on it does not suit orderly growth of the market.",
+   "value": null,
+   "unit": "",
+   "source": "cp25n",
+   "locator": "Para 11.2, pdf p. 6",
+   "as_of": "2025-11-13"
+  },
+  {
+   "id": "f26",
+   "text": "In 1997-98 SEBI took up 14 cases of issue-related manipulation, which mainly pertained to allegations including grey market operations.",
+   "value": 14,
+   "unit": "cases",
+   "source": "ar98",
+   "locator": "pdf p. 71",
+   "as_of": "1998-06-29"
+  },
+  {
+   "id": "f27",
+   "text": "In 1998-99 SEBI took up 4 more such cases.",
+   "value": 4,
+   "unit": "cases",
+   "source": "ar99",
+   "locator": "pdf p. 93",
+   "as_of": "1999-10-07"
+  },
+  {
+   "id": "f28",
+   "text": "SEBI's 1999-2000 report again listed grey market operations among issue irregularities investigated.",
+   "value": null,
+   "unit": "",
+   "source": "ar00",
+   "locator": "pdf p. 126",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f29",
+   "text": "So did the 2000-01 report.",
+   "value": null,
+   "unit": "",
+   "source": "ar01",
+   "locator": "pdf p. 62",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f30",
+   "text": "In December 2024 SEBI warned about electronic platforms for unlisted public company securities, saying such activity violated the SCRA and the SEBI Act.",
+   "value": null,
+   "unit": "",
+   "source": "pr34",
+   "locator": "Para 1, pdf p. 1",
+   "as_of": "2024-12-09"
+  },
+  {
+   "id": "f31",
+   "text": "SEBI said only recognised stock exchanges may provide a platform for trading \"to be listed\" and listed securities.",
+   "value": null,
+   "unit": "",
+   "source": "pr34",
+   "locator": "Para 4, pdf p. 2",
+   "as_of": "2024-12-09"
+  },
+  {
+   "id": "f32",
+   "text": "SEBI said those platforms were neither authorised nor recognised by it.",
+   "value": null,
+   "unit": "",
+   "source": "pr34",
+   "locator": "Para 3, pdf p. 1",
+   "as_of": "2024-12-09"
+  },
+  {
+   "id": "f33",
+   "text": "One limb of a spot delivery contract needs delivery and payment on the contract day or the next day.",
+   "value": null,
+   "unit": "",
+   "source": "scra",
+   "locator": "Section 2(i), pdf p. 8",
+   "as_of": "2021-04-01"
+  },
+  {
+   "id": "f34",
+   "text": "The definition has a second limb: a transfer by the depository from one beneficial owner's account to another's.",
+   "value": null,
+   "unit": "",
+   "source": "scra",
+   "locator": "Section 2(i)(b), pdf p. 8",
+   "as_of": "2021-04-01"
+  },
+  {
+   "id": "f35",
+   "text": "Contracts that break a section 16 notification are illegal under the Act.",
+   "value": null,
+   "unit": "",
+   "source": "scra",
+   "locator": "Section 16(2), pdf p. 20",
+   "as_of": "2021-04-01"
+  },
+  {
+   "id": "f36",
+   "text": "Section 16 exists to prevent undesirable speculation.",
+   "value": null,
+   "unit": "",
+   "source": "scra",
+   "locator": "Section 16(1), pdf p. 20",
+   "as_of": "2021-04-01"
+  },
+  {
+   "id": "f37",
+   "text": "In 2000 SEBI barred securities contracts across India other than the listed permitted kinds, to prevent undesirable speculation.",
+   "value": null,
+   "unit": "",
+   "source": "n2000",
+   "locator": "pdf p. 4",
+   "as_of": "2000-03-01"
+  },
+  {
+   "id": "f38",
+   "text": "The 2000 changes replaced a central government prohibition dating from 27 June 1969.",
+   "value": null,
+   "unit": "",
+   "source": "ar00n",
+   "locator": "pdf p. 14",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f39",
+   "text": "The Supreme Court held in 2013 that shares of a public limited company, though not listed, are securities under the Act.",
+   "value": null,
+   "unit": "",
+   "source": "sc13",
+   "locator": "Headnote, pdf p. 1",
+   "as_of": "2013-07-15"
+  },
+  {
+   "id": "f40",
+   "text": "In that case, payment years after the transfer meant the deal was not a spot delivery contract, so it broke section 16 and the 1969 notification.",
+   "value": null,
+   "unit": "",
+   "source": "sc13",
+   "locator": "Headnote, pdf p. 2",
+   "as_of": "2013-07-15"
+  },
+  {
+   "id": "f41",
+   "text": "A SEBI adjudicating officer said in 2018 that every securities contract must go through the exchange unless it is a spot delivery contract.",
+   "value": null,
+   "unit": "",
+   "source": "ifl",
+   "locator": "Para 22, pdf p. 10",
+   "as_of": "2018-06-25"
+  },
+  {
+   "id": "f42",
+   "text": "That order fined eight parties for off-market share transfers that did not meet the spot timing. It concerned a listed scrip, not an IPO.",
+   "value": null,
+   "unit": "",
+   "source": "ifl",
+   "locator": "Para 22, pdf p. 11",
+   "as_of": "2018-06-25"
+  },
+  {
+   "id": "f43",
+   "text": "A SEBI order of May 2026 said GMP belongs to an unregulated sphere and is still not part of the regulated ecosystem.",
+   "value": null,
+   "unit": "",
+   "source": "vjl",
+   "locator": "Para 59, pdf p. 33",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f44",
+   "text": "The order said lack of transparency in pre-listing trade practices leaves ground for manipulation.",
+   "value": null,
+   "unit": "",
+   "source": "vjl",
+   "locator": "Para 59, pdf p. 33",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f45",
+   "text": "The order described GMP as a speculative premium over the issue price before listing.",
+   "value": null,
+   "unit": "",
+   "source": "vjl",
+   "locator": "Para 60, pdf p. 33",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f46",
+   "text": "It held that GMP cannot be misused for fraudulent, manipulative or unfair practices.",
+   "value": null,
+   "unit": "",
+   "source": "vjl",
+   "locator": "Para 60, pdf p. 33",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f47",
+   "text": "It held section 12A of the SEBI Act wide enough to cover GMP used as a device for fraud in an IPO.",
+   "value": null,
+   "unit": "",
+   "source": "vjl",
+   "locator": "Para 60, pdf p. 33",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f48",
+   "text": "It said the absence of regulation does not excuse a fraudulent and unfair act.",
+   "value": null,
+   "unit": "",
+   "source": "vjl",
+   "locator": "Para 62, pdf p. 34",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f49",
+   "text": "It gives the usual formula: grey market price less the upper end of the IPO price band.",
+   "value": null,
+   "unit": "",
+   "source": "vjl",
+   "locator": "Para 63, pdf p. 34",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f50",
+   "text": "It names demand and supply, sentiment, fundamentals and IPO pricing as the usual drivers.",
+   "value": null,
+   "unit": "",
+   "source": "vjl",
+   "locator": "Para 63, pdf p. 34",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f51",
+   "text": "It said low subscription can go with a lower or negative GMP.",
+   "value": null,
+   "unit": "",
+   "source": "vjl",
+   "locator": "Para 63, pdf p. 34",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f52",
+   "text": "It said these factors are market perceptions and do not come from any regulatory mandate.",
+   "value": null,
+   "unit": "",
+   "source": "vjl",
+   "locator": "Para 64, pdf p. 34",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f53",
+   "text": "In that case the authority found the GMP was not based on demand and supply.",
+   "value": null,
+   "unit": "",
+   "source": "vjl",
+   "locator": "Para 64, pdf p. 34",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f54",
+   "text": "The IPO was 1.76 times subscribed while the promotions ran.",
+   "value": 1.76,
+   "unit": "times",
+   "source": "vjl",
+   "locator": "Para 65, pdf p. 35",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f55",
+   "text": "After regulatory action, an exit offer and three more days, the issue was undersubscribed and the lead manager had to underwrite 5,04,000 shares.",
+   "value": 504000,
+   "unit": "shares",
+   "source": "vjl",
+   "locator": "Para 65, pdf p. 35",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f56",
+   "text": "The order held that questioning the GMP as being without any basis and arbitrary “would not sustain”.",
+   "value": null,
+   "unit": "",
+   "source": "vjl",
+   "locator": "Para 59, pdf p. 33",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f57",
+   "text": "The order says GMP is not illegal per se but lacks regulatory protection. It says this while discussing a former Chairperson's remarks.",
+   "value": null,
+   "unit": "",
+   "source": "vjl",
+   "locator": "Para 61, pdf p. 33",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f58",
+   "text": "The authority said the legality of GMP was not the subject of the investigation.",
+   "value": null,
+   "unit": "",
+   "source": "vjl",
+   "locator": "Para 56, pdf p. 32",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f59",
+   "text": "Gains from trading in the shares after listing, ordered to be given up by six parties, came to ₹6,22,81,526, plus 12% a year simple interest.",
+   "value": 62281526,
+   "unit": "INR",
+   "source": "vjl",
+   "locator": "Table 38, para 200, pdf p. 93; direction (c), pdf p. 102",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f60",
+   "text": "The order records that in January 2025 SEBI's then Chairperson said it was looking at letting investors sell shares as soon as they are allotted.",
+   "value": null,
+   "unit": "",
+   "source": "vjl",
+   "locator": "Para 61, pdf p. 34",
+   "as_of": "2025-01-21"
+  },
+  {
+   "id": "f61",
+   "text": "The order records talks with two stock exchanges on a \"when listed\" platform for the three days between allotment and listing.",
+   "value": 3,
+   "unit": "days",
+   "source": "vjl",
+   "locator": "Para 61, pdf p. 34",
+   "as_of": "2025-01-21"
+  },
+  {
+   "id": "f62",
+   "text": "The order notes that a party cited an August 2025 remark hinting that SEBI was evaluating a regulated platform for pre-IPO trading.",
+   "value": null,
+   "unit": "",
+   "source": "vjl",
+   "locator": "Para 58, pdf p. 32",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f63",
+   "text": "In the Infoquest matter, SEBI found that a firm dealt in the shares in the grey market before listing and in the secondary market after it.",
+   "value": null,
+   "unit": "",
+   "source": "isel",
+   "locator": "Para 4.2.11",
+   "as_of": "2005-03-18"
+  },
+  {
+   "id": "f64",
+   "text": "₹1,61,30,000 went from the company to that firm, which used it to acquire the company's shares.",
+   "value": 16130000,
+   "unit": "INR",
+   "source": "isel",
+   "locator": "Para 4.2.6",
+   "as_of": "2005-03-18"
+  },
+  {
+   "id": "f65",
+   "text": "The tribunal noted that half the subscription money was cornered by 100 applicants.",
+   "value": 50,
+   "unit": "percent",
+   "source": "isel",
+   "locator": "Para 7",
+   "as_of": "2005-03-18"
+  },
+  {
+   "id": "f66",
+   "text": "It noted that the share rose from ₹10 to ₹50 on listing, and to ₹64 on two days.",
+   "value": null,
+   "unit": "",
+   "source": "isel",
+   "locator": "Para 7",
+   "as_of": "2005-03-18"
+  },
+  {
+   "id": "f67",
+   "text": "The tribunal confirmed the finding but cut the bar from two years to nine months.",
+   "value": 9,
+   "unit": "months",
+   "source": "isel",
+   "locator": "Para 12",
+   "as_of": "2005-03-18"
+  },
+  {
+   "id": "f68",
+   "text": "In the Manu Finlease matter, SEBI found that two unregistered dealers traded the shares in the grey market and helped dispose of irregular allotments.",
+   "value": null,
+   "unit": "",
+   "source": "manu",
+   "locator": "Findings recited and conclusion",
+   "as_of": "2003-10-27"
+  },
+  {
+   "id": "f69",
+   "text": "The Supreme Court refused an interim stay but admitted the company's appeal in March 2004.",
+   "value": null,
+   "unit": "",
+   "source": "ar04",
+   "locator": "p. 117, pdf p. 15",
+   "as_of": "2004-03-08"
+  },
+  {
+   "id": "f70",
+   "text": "An academic study describes the grey market as an unofficial market where IPO shares are bought and sold before exchange trading.",
+   "value": null,
+   "unit": "",
+   "source": "kr",
+   "locator": "pdf p. 10",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f71",
+   "text": "It describes two kinds of deal: applications traded for a fee, and allotted shares traded at a price.",
+   "value": null,
+   "unit": "",
+   "source": "kr",
+   "locator": "pdf p. 11",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f72",
+   "text": "Deals usually rest on trust between people who know each other.",
+   "value": null,
+   "unit": "",
+   "source": "kr",
+   "locator": "pdf p. 11",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f73",
+   "text": "Deals are settled on the day of listing.",
+   "value": null,
+   "unit": "",
+   "source": "kr",
+   "locator": "pdf p. 11",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f74",
+   "text": "A seller who is allotted fewer shares than sold must buy the rest in the market.",
+   "value": null,
+   "unit": "",
+   "source": "kr",
+   "locator": "pdf p. 11",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f75",
+   "text": "Some issues trade below the offer price in the grey market.",
+   "value": null,
+   "unit": "",
+   "source": "kr",
+   "locator": "pdf p. 11",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f76",
+   "text": "The authors say grey trading is not officially sanctioned and \"therefore not legal\". That is their view, not a ruling.",
+   "value": null,
+   "unit": "",
+   "source": "kr",
+   "locator": "pdf p. 11",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f77",
+   "text": "That study covers 75 IPOs from May 2007 to December 2008.",
+   "value": 75,
+   "unit": "IPOs",
+   "source": "kr",
+   "locator": "pdf p. 12",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f78",
+   "text": "It found that listing-day returns are strongly and positively related to the premium the day before listing.",
+   "value": null,
+   "unit": "",
+   "source": "kr",
+   "locator": "pdf p. 16",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f79",
+   "text": "It found subscription was a major driver of the premium.",
+   "value": null,
+   "unit": "",
+   "source": "kr",
+   "locator": "pdf p. 15",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f80",
+   "text": "It found listing prices were lower than grey market prices implied.",
+   "value": null,
+   "unit": "",
+   "source": "kr",
+   "locator": "pdf p. 18",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f81",
+   "text": "Measured from the grey price, the median fall over the next weeks was about 25% for high-premium firms and 18% for low-premium ones.",
+   "value": 25,
+   "unit": "percent",
+   "source": "kr",
+   "locator": "pdf p. 18",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f82",
+   "text": "The authors say the measured premium is perhaps a noisy proxy for sentiment.",
+   "value": null,
+   "unit": "",
+   "source": "kr",
+   "locator": "pdf p. 21",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f83",
+   "text": "A 2014 study of Indian IPOs (abstract) links higher when-issued premiums to higher subscription, and higher subscription to a larger first-day rise.",
+   "value": null,
+   "unit": "",
+   "source": "bmy",
+   "locator": "Abstract only",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f84",
+   "text": "It concludes that such trading plays an important role in price discovery in India.",
+   "value": null,
+   "unit": "",
+   "source": "bmy",
+   "locator": "Abstract only",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f85",
+   "text": "A 2006 study of European IPOs found high grey prices predict first-day prices very well, but low grey prices do not.",
+   "value": null,
+   "unit": "",
+   "source": "cgl",
+   "locator": "Abstract only",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f86",
+   "text": "It found long-run price reversal only after high grey prices.",
+   "value": null,
+   "unit": "",
+   "source": "cgl",
+   "locator": "Abstract only",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f87",
+   "text": "A German study covers 357 firms from 1998 to 2001, using one broker's quotes.",
+   "value": 357,
+   "unit": "firms",
+   "source": "lpt",
+   "locator": "pdf p. 7",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f88",
+   "text": "The last pre-IPO quotes were off by 0.6% on average from the first exchange price.",
+   "value": 0.6,
+   "unit": "percent",
+   "source": "lpt",
+   "locator": "pdf p. 10",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f89",
+   "text": "Single issues still missed widely: the standard deviation of the error was 15.74%.",
+   "value": 15.74,
+   "unit": "percent",
+   "source": "lpt",
+   "locator": "pdf p. 11",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f90",
+   "text": "The quotes were unbiased only in the second half of the subscription period.",
+   "value": null,
+   "unit": "",
+   "source": "lpt",
+   "locator": "pdf p. 12",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f91",
+   "text": "The quoted gap between buying and selling prices averaged 10.5%.",
+   "value": 10.5,
+   "unit": "percent",
+   "source": "lpt",
+   "locator": "pdf p. 8",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f92",
+   "text": "If the German IPO was cancelled, the early trades were undone.",
+   "value": null,
+   "unit": "",
+   "source": "lpt",
+   "locator": "pdf p. 5",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f93",
+   "text": "A 2004 paper found German when-issued trading showed how IPOs should be priced, but did not fully replace bookbuilding.",
+   "value": null,
+   "unit": "",
+   "source": "aps",
+   "locator": "Abstract only",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f94",
+   "text": "In Taiwan, prices from a required pre-IPO market were very informative about later prices, more so for liquid shares.",
+   "value": null,
+   "unit": "",
+   "source": "tw",
+   "locator": "Whole post",
+   "as_of": "2016-08-01"
+  },
+  {
+   "id": "f95",
+   "text": "Even so, Taiwan's average first-day rise was 55% in 2005-2011.",
+   "value": 55,
+   "unit": "percent",
+   "source": "tw",
+   "locator": "Whole post",
+   "as_of": "2016-08-01"
+  },
+  {
+   "id": "f96",
+   "text": "In India, the RBI runs a regulated \"when issued\" market, but for central government securities only.",
+   "value": null,
+   "unit": "",
+   "source": "rbiwi",
+   "locator": "Paras 1-7",
+   "as_of": "2018-07-24"
+  },
+  {
+   "id": "f97",
+   "text": "Those trades settle only if the security is actually issued.",
+   "value": null,
+   "unit": "",
+   "source": "rbiwi",
+   "locator": "Paras 1-7",
+   "as_of": "2018-07-24"
+  },
+  {
+   "id": "f98",
+   "text": "If the auction is cancelled, the trades are treated as null and void.",
+   "value": null,
+   "unit": "",
+   "source": "rbiwi",
+   "locator": "Paras 1-7",
+   "as_of": "2018-07-24"
+  },
+  {
+   "id": "f104",
+   "text": "A Hong Kong court confirmed in 2009 that running a grey market dealing business without a licence breaks the law, whether or not the shares are listed.",
+   "value": null,
+   "unit": "",
+   "source": "sfc09",
+   "locator": "Whole release and notes",
+   "as_of": "2009-05-26"
+  },
+  {
+   "id": "f105",
+   "text": "No one who signed up with that operator obtained any shares.",
+   "value": null,
+   "unit": "",
+   "source": "sfc09",
+   "locator": "Note 3",
+   "as_of": "2009-05-26"
+  },
+  {
+   "id": "f106",
+   "text": "United States broker rules cancel a when-issued contract if the securities are not issued.",
+   "value": null,
+   "unit": "",
+   "source": "finra",
+   "locator": "Para (h)(2)",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f107",
+   "text": "The London exchange can allow when-issued dealing: conditional trading with later settlement.",
+   "value": null,
+   "unit": "",
+   "source": "lse",
+   "locator": "Glossary, pdf p. 8",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f108",
+   "text": "If the London securities are not admitted unconditionally, every such trade is void.",
+   "value": null,
+   "unit": "",
+   "source": "lse",
+   "locator": "Rule 3.9 guidance, pdf p. 16",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f109",
+   "text": "London when-issued dealing starts only after the offer price and allocations are public.",
+   "value": null,
+   "unit": "",
+   "source": "lse",
+   "locator": "Schedule 2, pdf p. 37",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f110",
+   "text": "Of 144 main board IPOs listed from April 2021 to December 2023, 108, or 75%, gave positive listing-day returns.",
+   "value": 75,
+   "unit": "percent",
+   "source": "study",
+   "locator": "pdf p. 6",
+   "as_of": "2023-12-31"
+  },
+  {
+   "id": "f111",
+   "text": "In that study, issues subscribed 1 to 5 times had a median listing-day return of -2%.",
+   "value": -2,
+   "unit": "percent",
+   "source": "study",
+   "locator": "Table 4, pdf p. 19",
+   "as_of": "2023-12-31"
+  },
+  {
+   "id": "f112",
+   "text": "Of 255 SME companies listed on one exchange in the then current and previous financial years, 224 listed with a gain and 31 below the issue price.",
+   "value": 255,
+   "unit": "companies",
+   "source": "cpsme24",
+   "locator": "Para 18, pdf p. 5",
+   "as_of": "2024-10-15"
+  },
+  {
+   "id": "f113",
+   "text": "SEBI's November 2026 bulletin says heavy oversubscription did not guarantee massive returns.",
+   "value": null,
+   "unit": "",
+   "source": "buln",
+   "locator": "pdf p. 6",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f114",
+   "text": "The same bulletin says SME issues subscribed below 30 times ranged from a 20% loss to a 90% gain.",
+   "value": null,
+   "unit": "",
+   "source": "buln",
+   "locator": "pdf p. 6",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f115",
+   "text": "In November 2026 one SME issue subscribed 154 times opened 1% below its issue price.",
+   "value": 154,
+   "unit": "times",
+   "source": "buld",
+   "locator": "pdf p. 6",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f116",
+   "text": "Another SME issue, subscribed 21 times, fell 20% on listing.",
+   "value": null,
+   "unit": "",
+   "source": "buld",
+   "locator": "pdf p. 6",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f117",
+   "text": "SEBI's October 2026 bulletin put the cluster of SME gains near 90% mainly down to regulatory caps on first-day moves.",
+   "value": null,
+   "unit": "",
+   "source": "bulo",
+   "locator": "pdf p. 6",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f118",
+   "text": "The official opening price comes from a call auction on listing day, from 9:00 to 10:00 a.m.",
+   "value": 60,
+   "unit": "minutes",
+   "source": "cpcall",
+   "locator": "Para 3.1, pdf p. 1",
+   "as_of": "2026-05-21"
+  },
+  {
+   "id": "f119",
+   "text": "That price is where the most shares can change hands.",
+   "value": null,
+   "unit": "",
+   "source": "cpcall",
+   "locator": "Para 6.1, pdf p. 4",
+   "as_of": "2026-05-21"
+  },
+  {
+   "id": "g1",
+   "text": "SEBI's study gives the median listing-day return by level of subscription: more than 100 times, 17 issues, 82%; 10 to 100 times, 75 issues, 22%; 5 to 10 times, 10 issues, 10%; 1 to 5 times, 40 issues, −2%; undersubscribed, 2 issues, 2%.",
+   "value": 82,
+   "unit": "%",
+   "source": "study",
+   "locator": "Table 4, pdf p. 19",
+   "as_of": "2023-12-31"
+  },
+  {
+   "id": "g2",
+   "text": "A regression of the premium on overall subscription alone had an adjusted R-squared of 65%.",
+   "value": 65,
+   "unit": "%",
+   "source": "kr",
+   "locator": "pdf p. 15",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "g3",
+   "text": "Buying at the grey market price and selling after listing gave returns that were predominantly negative at every horizon tested.",
+   "value": null,
+   "unit": "",
+   "source": "kr",
+   "locator": "pdf p. 20",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "g4",
+   "text": "The study's own tests of returns after listing do not show a steeper correction for issues with a higher grey market price, unlike the 2006 European study.",
+   "value": null,
+   "unit": "",
+   "source": "kr",
+   "locator": "pdf p. 18",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "g5",
+   "text": "Median fall from the grey market price for issues with a low premium: about 18%.",
+   "value": 18,
+   "unit": "%",
+   "source": "kr",
+   "locator": "pdf p. 18",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "g6",
+   "text": "The first exchange price fell within the last pre-IPO quotes for 52.9% of the German issues.",
+   "value": 52.9,
+   "unit": "%",
+   "source": "lpt",
+   "locator": "pdf pp. 9-10",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "g7",
+   "text": "The errors of the offer price as a guide to the first exchange price had a standard deviation of 69%.",
+   "value": 69,
+   "unit": "%",
+   "source": "lpt",
+   "locator": "pdf p. 11",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "g8",
+   "text": "Quotes became steadily more accurate during the German subscription period.",
+   "value": null,
+   "unit": "",
+   "source": "lpt",
+   "locator": "pdf p. 12",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "g9",
+   "text": "The German sample runs from 30 March 1998 to 30 June 2001. Dealers were supervised by the federal securities supervisor in a market the authors call largely unregulated.",
+   "value": null,
+   "unit": "",
+   "source": "lpt",
+   "locator": "pdf pp. 4-7",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "g10",
+   "text": "After a 2011 rule tied the offer price to the pre-market price, Taiwan's average first-day rise fell to 27%.",
+   "value": 27,
+   "unit": "%",
+   "source": "tw",
+   "locator": "Whole post",
+   "as_of": "2016-08-01"
+  },
+  {
+   "id": "g11",
+   "text": "Taiwan has required companies to trade on its organised pre-IPO market for at least six months since 2005.",
+   "value": 6,
+   "unit": "months",
+   "source": "tw",
+   "locator": "Whole post",
+   "as_of": "2016-08-01"
+  },
+  {
+   "id": "g12",
+   "text": "The Veerkrupa order names seventeen parties. Eleven were barred for five years and six for three years from its date.",
+   "value": 17,
+   "unit": "parties",
+   "source": "vjl",
+   "locator": "Direction (a), Table 39, pdf pp. 101-102",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "g13",
+   "text": "Monetary penalties in the Veerkrupa order run from ₹10 lakh to ₹50 lakh under each head.",
+   "value": 50,
+   "unit": "₹ lakh",
+   "source": "vjl",
+   "locator": "Para 225, Table 40, pdf pp. 103-104",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "g14",
+   "text": "The six amounts to be given up are ₹2,92,96,300, ₹2,09,88,900, ₹12,46,771, ₹59,70,800, ₹6,94,199 and ₹40,84,556.",
+   "value": null,
+   "unit": "",
+   "source": "vjl",
+   "locator": "Table 38, para 200, pdf p. 93",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "g15",
+   "text": "The authority found that the article and videos were misleading, and that eleven parties were part of a scheme to publish misleading information about the issue.",
+   "value": null,
+   "unit": "",
+   "source": "vjl",
+   "locator": "Paras 55, 67 and 122",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "g16",
+   "text": "The lead manager was held to have failed in due diligence and to have breached the publicity rules, since the premium was not in the offer document.",
+   "value": null,
+   "unit": "",
+   "source": "vjl",
+   "locator": "Para 91, pdf p. 44; Table 40",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "g17",
+   "text": "A separate order of 31 August 2026 imposed penalties of ₹5 lakh, ₹5 lakh, ₹1 lakh, ₹2 lakh and ₹3 lakh on five parties, including the lead manager, over the handling of the issue money. No misuse of the money or loss to investors was alleged there.",
+   "value": 5,
+   "unit": "₹ lakh",
+   "source": "vjao",
+   "locator": "Paras 41, 63 and 64, pdf pp. 79-80",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "g18",
+   "text": "Infoquest's issue was open from 15 to 18 April 1996. SEBI's order of 9 July 2004 barred the appellants for two years. The tribunal called the oversubscription of 10 times a mirage.",
+   "value": 10,
+   "unit": "times",
+   "source": "isel",
+   "locator": "Paras 4 and 7",
+   "as_of": "2005-03-18"
+  },
+  {
+   "id": "g19",
+   "text": "Manu Finlease: 4,94,200 shares, about 42% of the net offer, were irregularly allotted, according to SEBI's findings.",
+   "value": 494200,
+   "unit": "shares",
+   "source": "manu",
+   "locator": "Findings recited",
+   "as_of": "2003-10-27"
+  },
+  {
+   "id": "g20",
+   "text": "Manu Finlease: the issue was open from 14 to 18 October 1995, and SEBI's order of 29 November 2002 barred the appellants for five years. The tribunal noted that they had not disputed the findings.",
+   "value": 5,
+   "unit": "years",
+   "source": "manu",
+   "locator": "Findings recited and conclusion",
+   "as_of": "2003-10-27"
+  },
+  {
+   "id": "g21",
+   "text": "The penalty in section 23(1), up to ten years in prison or a fine of up to ₹25 crore or both, replaced one of up to one year or a fine or both from 12 October 2004.",
+   "value": 25,
+   "unit": "₹ crore",
+   "source": "scra",
+   "locator": "Section 23(1) and footnote 106, pdf p. 27",
+   "as_of": "2021-04-01"
+  },
+  {
+   "id": "g22",
+   "text": "Part of the payment in the Bhagwati Developers case was made more than six years after the transfer.",
+   "value": 6,
+   "unit": "years",
+   "source": "sc13",
+   "locator": "Judgment",
+   "as_of": "2013-07-15"
+  },
+  {
+   "id": "g23",
+   "text": "SEBI's November 2026 bulletin says SME issues subscribed below 30 times ranged from a 20% loss to a 90% gain.",
+   "value": 30,
+   "unit": "times",
+   "source": "buln",
+   "locator": "pdf p. 6",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "g24",
+   "text": "Hong Kong: two men offered Bank of China H shares between March and June 2006, before issue and listing, through a company in the British Virgin Islands.",
+   "value": null,
+   "unit": "",
+   "source": "sfc09",
+   "locator": "Whole release",
+   "as_of": "2009-05-26"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "c1",
+   "fn": "less",
+   "args": {
+    "amount": 130,
+    "minus": 100
+   },
+   "key": "",
+   "result": 30.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹30"
+  },
+  {
+   "id": "c2",
+   "fn": "ratio",
+   "args": {
+    "part": 30,
+    "whole": 100
+   },
+   "key": "",
+   "result": 0.3,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "30%"
+  },
+  {
+   "id": "c3",
+   "fn": "less",
+   "args": {
+    "amount": 100,
+    "minus": 92
+   },
+   "key": "",
+   "result": 8.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹8"
+  },
+  {
+   "id": "c4",
+   "fn": "ratio",
+   "args": {
+    "part": 8,
+    "whole": 100
+   },
+   "key": "",
+   "result": 0.08,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "8%"
+  },
+  {
+   "id": "c5",
+   "fn": "amount_for",
+   "args": {
+    "units": 50,
+    "per_unit": 130
+   },
+   "key": "",
+   "result": 6500.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹6,500"
+  },
+  {
+   "id": "c6",
+   "fn": "amount_for",
+   "args": {
+    "units": 50,
+    "per_unit": 95
+   },
+   "key": "",
+   "result": 4750.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹4,750"
+  },
+  {
+   "id": "c7",
+   "fn": "less",
+   "args": {
+    "amount": 6500,
+    "minus": 4750
+   },
+   "key": "",
+   "result": 1750.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,750"
+  },
+  {
+   "id": "c8",
+   "fn": "ratio",
+   "args": {
+    "part": 1750,
+    "whole": 6500
+   },
+   "key": "",
+   "result": 0.26923,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "26.9%"
+  },
+  {
+   "id": "c9",
+   "fn": "amount_for",
+   "args": {
+    "units": 50,
+    "per_unit": 100
+   },
+   "key": "",
+   "result": 5000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹5,000"
+  },
+  {
+   "id": "c10",
+   "fn": "less",
+   "args": {
+    "amount": 5000,
+    "minus": 4750
+   },
+   "key": "",
+   "result": 250.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹250"
+  },
+  {
+   "id": "c11",
+   "fn": "ratio",
+   "args": {
+    "part": 250,
+    "whole": 5000
+   },
+   "key": "",
+   "result": 0.05,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "5%"
+  },
+  {
+   "id": "c12",
+   "fn": "amount_for",
+   "args": {
+    "units": 50,
+    "per_unit": 180
+   },
+   "key": "",
+   "result": 9000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹9,000"
+  },
+  {
+   "id": "c13",
+   "fn": "less",
+   "args": {
+    "amount": 9000,
+    "minus": 6500
+   },
+   "key": "",
+   "result": 2500.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,500"
+  },
+  {
+   "id": "c14",
+   "fn": "mean",
+   "args": {
+    "values": [
+     20,
+     -18,
+     12,
+     -15,
+     1
+    ]
+   },
+   "key": "",
+   "result": 0.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "0%"
+  },
+  {
+   "id": "c15",
+   "fn": "mean",
+   "args": {
+    "values": [
+     20,
+     18,
+     12,
+     15,
+     1
+    ]
+   },
+   "key": "",
+   "result": 13.2,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "13.2%"
+  },
+  {
+   "id": "c16",
+   "fn": "less",
+   "args": {
+    "amount": 135,
+    "minus": 120
+   },
+   "key": "",
+   "result": 15.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹15"
+  },
+  {
+   "id": "c17",
+   "fn": "mean",
+   "args": {
+    "values": [
+     120,
+     135
+    ]
+   },
+   "key": "",
+   "result": 127.5,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "₹127.5"
+  },
+  {
+   "id": "c18",
+   "fn": "ratio",
+   "args": {
+    "part": 15,
+    "whole": 127.5
+   },
+   "key": "",
+   "result": 0.11765,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "11.8%"
+  },
+  {
+   "id": "c19",
+   "fn": "less",
+   "args": {
+    "amount": 120,
+    "minus": 100
+   },
+   "key": "",
+   "result": 20.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹20"
+  },
+  {
+   "id": "c20",
+   "fn": "less",
+   "args": {
+    "amount": 135,
+    "minus": 100
+   },
+   "key": "",
+   "result": 35.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹35"
+  },
+  {
+   "id": "c21",
+   "fn": "absolute_return",
+   "args": {
+    "start": 130,
+    "end": 95
+   },
+   "key": "",
+   "result": -0.26923,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "-26.9%"
+  },
+  {
+   "id": "c22",
+   "fn": "share_of",
+   "args": {
+    "amount": 130,
+    "share": 0.1574
+   },
+   "key": "",
+   "result": 20.462,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹20.46"
+  },
+  {
+   "id": "c23",
+   "fn": "amount_for",
+   "args": {
+    "units": 150,
+    "per_unit": 30
+   },
+   "key": "",
+   "result": 4500.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹4,500"
+  },
+  {
+   "id": "c24",
+   "fn": "share_of",
+   "args": {
+    "amount": 4500,
+    "share": 0.125
+   },
+   "key": "",
+   "result": 562.5,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹562.50"
+  },
+  {
+   "id": "c25",
+   "fn": "ratio",
+   "args": {
+    "part": 1,
+    "whole": 8
+   },
+   "key": "",
+   "result": 0.125,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "12.5%"
+  },
+  {
+   "id": "c26",
+   "fn": "ratio",
+   "args": {
+    "part": 100,
+    "whole": 4
+   },
+   "key": "",
+   "result": 25.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "25 times"
+  },
+  {
+   "id": "c27",
+   "fn": "ratio",
+   "args": {
+    "part": 130,
+    "whole": 4
+   },
+   "key": "",
+   "result": 32.5,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "32.5 times"
+  },
+  {
+   "id": "c28",
+   "fn": "share_of",
+   "args": {
+    "amount": 130,
+    "share": 0.75
+   },
+   "key": "",
+   "result": 97.5,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹97.50"
+  },
+  {
+   "id": "c29",
+   "fn": "ratio",
+   "args": {
+    "part": 108,
+    "whole": 144
+   },
+   "key": "",
+   "result": 0.75,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "75%"
+  },
+  {
+   "id": "c30",
+   "fn": "less",
+   "args": {
+    "amount": 144,
+    "minus": 108
+   },
+   "key": "",
+   "result": 36.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "36"
+  },
+  {
+   "id": "c31",
+   "fn": "total",
+   "args": {
+    "values": [
+     17,
+     75,
+     10,
+     40,
+     2
+    ]
+   },
+   "key": "",
+   "result": 144.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "144"
+  },
+  {
+   "id": "c32",
+   "fn": "ratio",
+   "args": {
+    "part": 224,
+    "whole": 255
+   },
+   "key": "",
+   "result": 0.87843,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "87.8%"
+  },
+  {
+   "id": "c33",
+   "fn": "ratio",
+   "args": {
+    "part": 31,
+    "whole": 255
+   },
+   "key": "",
+   "result": 0.12157,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "12.2%"
+  },
+  {
+   "id": "c34",
+   "fn": "total",
+   "args": {
+    "values": [
+     224,
+     31
+    ]
+   },
+   "key": "",
+   "result": 255.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "255"
+  },
+  {
+   "id": "c35",
+   "fn": "total",
+   "args": {
+    "values": [
+     29296300,
+     20988900,
+     1246771,
+     5970800,
+     694199,
+     4084556
+    ]
+   },
+   "key": "",
+   "result": 62281526.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹6,22,81,526"
+  },
+  {
+   "id": "c36",
+   "fn": "ratio",
+   "args": {
+    "part": 50,
+    "whole": 10
+   },
+   "key": "",
+   "result": 5.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "5 times"
+  },
+  {
+   "id": "c37",
+   "fn": "total",
+   "args": {
+    "values": [
+     5,
+     5,
+     1,
+     2,
+     3
+    ]
+   },
+   "key": "",
+   "result": 16.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹16 lakh"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "Intermediaries and market participants are advised to refrain from publishing, displaying or broadcasting grey market premium figures, including by email, SMS and social media.",
+   "instrument": "SEBI Press Release No. 75/2026 (an advisory that cites no section)",
+   "effective": "2026-11-23",
+   "source": "pr75",
+   "effective_basis": "issue",
+   "applies_to": "SEBI-registered intermediaries and market participants"
+  },
+  {
+   "id": "r2",
+   "rule": "Regulated entities are advised not to publish or disseminate the grey market premium or related information, directly or indirectly.",
+   "instrument": "SEBI advisory HO/49/14/17(50)2026-CFD-POD1/I/28018/2026, para 5(a)",
+   "effective": "2026-12-16",
+   "source": "adv16",
+   "effective_basis": "issue",
+   "applies_to": "market infrastructure institutions, SEBI-registered intermediaries and other SEBI-regulated entities, with their agents, distributors, employees and representatives; investors and websites SEBI does not regulate are not addressed"
+  },
+  {
+   "id": "r3",
+   "rule": "They are advised not to associate with any website, platform or third party that publishes it, including through links, feeds, widgets or shared content.",
+   "instrument": "SEBI advisory HO/49/14/17(50)2026-CFD-POD1/I/28018/2026, para 5(b)",
+   "effective": "2026-12-16",
+   "source": "adv16",
+   "effective_basis": "issue",
+   "applies_to": "market infrastructure institutions, SEBI-registered intermediaries and other SEBI-regulated entities, with their agents, distributors, employees and representatives; investors and websites SEBI does not regulate are not addressed"
+  },
+  {
+   "id": "r4",
+   "rule": "They are advised to see that employees, agents, associates and service providers do not spread it on their behalf.",
+   "instrument": "SEBI advisory HO/49/14/17(50)2026-CFD-POD1/I/28018/2026, para 5(c)",
+   "effective": "2026-12-16",
+   "source": "adv16",
+   "effective_basis": "issue",
+   "applies_to": "market infrastructure institutions, SEBI-registered intermediaries and other SEBI-regulated entities, with their agents, distributors, employees and representatives; investors and websites SEBI does not regulate are not addressed"
+  },
+  {
+   "id": "r5",
+   "rule": "They are advised to keep internal checks so that no material for investors presents the premium as an indicator of the listing price or returns.",
+   "instrument": "SEBI advisory HO/49/14/17(50)2026-CFD-POD1/I/28018/2026, para 5(d)",
+   "effective": "2026-12-16",
+   "source": "adv16",
+   "effective_basis": "issue",
+   "applies_to": "market infrastructure institutions, SEBI-registered intermediaries and other SEBI-regulated entities, with their agents, distributors, employees and representatives; investors and websites SEBI does not regulate are not addressed"
+  },
+  {
+   "id": "r6",
+   "rule": "Without SEBI's permission, no person may enter into a contract to buy or sell securities unless it is of a permitted kind: spot delivery; contracts allowed under the Acts, regulations and exchange bye-laws; pre-emption and similar rights; certain options in shareholder agreements. The text does not mention IPO grey market deals.",
+   "instrument": "SEBI notification LAD-NRO/GN/2013-14/26/6667 under sections 16 and 28 of the Securities Contracts (Regulation) Act, 1956",
+   "effective": "2013-10-03",
+   "source": "n2013",
+   "effective_basis": "issue",
+   "applies_to": "persons in the territory to which the Act extends"
+  },
+  {
+   "id": "r7",
+   "rule": "A spot delivery contract is one with delivery and payment on the same day or the next day, or a transfer from one account to another by a depository.",
+   "instrument": "Securities Contracts (Regulation) Act, 1956, section 2(i), as substituted by the Depositories Act, 1996",
+   "effective": "1995-09-20",
+   "source": "scra",
+   "effective_basis": "start",
+   "applies_to": "contracts in securities under the Act"
+  },
+  {
+   "id": "r8",
+   "rule": "No person may, except with permission, organise or be a member of a stock exchange other than a recognised one for contracts in securities.",
+   "instrument": "Securities Contracts (Regulation) Act, 1956, section 19(1)",
+   "effective": "2021-04-01",
+   "source": "scra",
+   "effective_basis": "consolidated",
+   "applies_to": "persons in areas where the section has been notified (section 19(2))"
+  },
+  {
+   "id": "r9",
+   "rule": "Contracts that contravene section 13 or 16, and breaches of section 19, carry up to ten years in prison, a fine of up to ₹25 crore, or both. No order read applies this to an IPO grey market deal.",
+   "instrument": "Securities Contracts (Regulation) Act, 1956, section 23(1), as amended by the Securities Laws (Amendment) Act, 2004",
+   "effective": "2004-10-12",
+   "source": "scra",
+   "effective_basis": "start",
+   "applies_to": "persons who contravene the provisions named in the section, on conviction"
+  },
+  {
+   "id": "r10",
+   "rule": "Public communications and publicity material for an issue may contain only information that is in the offer document.",
+   "instrument": "ICDR Regulations 2018, Regs 42 and 263, with Schedule IX",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "the issuer or its associate company, the lead managers or their associates, and any other intermediary connected with the issue or their associates"
+  },
+  {
+   "id": "r11",
+   "rule": "Such material is truthful and fair, and carries no statement, promise or forecast that is untrue or misleading.",
+   "instrument": "ICDR Regulations 2018, Schedule IX, para (1)(a)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "the issuer or its associate company, the lead managers or their associates, and any other intermediary connected with the issue or their associates"
+  },
+  {
+   "id": "r12",
+   "rule": "While an issue is open, no advertisement may suggest that it is fully subscribed or oversubscribed, or indicate investors' response.",
+   "instrument": "ICDR Regulations 2018, Regs 43(4) and 264(4)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "advertisements while an initial public offer, on the main board or the SME exchange, is open for subscription"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "A “when listed” platform on which allotted shares could be traded between allotment and listing.",
+   "stage": "an idea in public remarks of 2025, known to FinLit only from the account in the SEBI order of 29 May 2026; no consultation paper, circular or start date found",
+   "announced": "2025-01-21",
+   "expected": "not announced",
+   "source": "vjl"
+  },
+  {
+   "id": "a2",
+   "change": "A listing-day call auction would count as successful only with orders from at least 5 unique buyers and 5 unique sellers, told apart by PAN.",
+   "stage": "consultation paper; comments closed 11 June 2026; no final circular in SEBI's list from 27 October to 23 December 2026; earlier months not checked",
+   "announced": "2026-05-21",
+   "expected": "not announced",
+   "source": "cpcall"
+  }
+ ],
+ "questions": [
+  {
+   "q": "What is the grey market premium, and how reliable is it?",
+   "bank_ids": [
+    "DEA-05"
+   ]
+  },
+  {
+   "q": "Is the grey market for IPO shares legal in India?",
+   "bank_ids": []
+  },
+  {
+   "q": "Who decides the GMP figure?",
+   "bank_ids": []
+  },
+  {
+   "q": "What did SEBI ask brokers to do about GMP in December 2026?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can the grey market premium be negative?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does a high GMP mean the company is worth more?",
+   "bank_ids": []
+  },
+  {
+   "q": "Do academic studies support using GMP?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does heavy subscription push the premium up?",
+   "bank_ids": []
+  },
+  {
+   "q": "What protection is there if a grey market deal goes wrong?",
+   "bank_ids": []
+  },
+  {
+   "q": "How is GMP different from the listing gain?",
+   "bank_ids": []
+  },
+  {
+   "q": "Will India have a regulated market for shares between allotment and listing?",
+   "bank_ids": []
+  },
+  {
+   "q": "Why does FinLit not show GMP figures?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/economy/stock-tips-and-guaranteed-returns",
+   "/learn/tools/ipo",
+   "/learn/economy/sebi-board-meeting-decisions"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "Three terms, one idea"
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "Step 2: the price is turned into a premium"
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "Two kinds of deal"
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Grey market premium = grey market price − top of the price band"
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "The advisory of 16 December 2026"
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "A regulated alternative has been mentioned"
+  },
+  "tax": {
+   "status": "no_data",
+   "reason": "No official text on how gains or losses in grey market deals are taxed was found."
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "Germany: dealers with quotes"
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "Veerkrupa Jewellers: a premium used to promote an SME issue (order of 29 May 2026)"
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "On people who apply"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "What the studies can and cannot support"
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "Rules and announcements"
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "lists current and coming issues with their key dates"
+  }
+ },
+ "refresh": {
+  "rule": "Check SEBI's circulars, press releases and orders each quarter for any new text on grey market premiums or on trading before listing; read the corrigendum of 2 June 2026 to the Veerkrupa order when it can be opened and correct the case; check for an appeal; never add a premium figure or the name of a place that carries one.",
+  "every": "quarter",
+  "next_review": "2027-03-31",
+  "watch": [
+   "SEBI circulars and press releases",
+   "SEBI orders and appeals in the Veerkrupa Jewellers matter",
+   "SEBI consultation papers on trading between allotment and listing",
+   "SEBI Monthly Bulletin",
+   "Securities Contracts (Regulation) Act and its notifications"
+  ]
+ },
+ "glossary": {
+  "Grey market": "Informal dealing in IPO shares before they are listed, outside any exchange.",
+  "Grey market premium (GMP)": "The price named in that market less the top of the IPO's price band. It is unofficial and unverified.",
+  "Grey market price": "The price at which someone in the informal market says a share would change hands.",
+  "Pricing error": "The difference between the first exchange price and an earlier quote, as a share of the quote.",
+  "Settlement guarantee": "An arrangement on an exchange that completes a trade even when one side fails.",
+  "Spot delivery contract": "In section 2(i) of the 1956 Act: a contract with delivery and payment on the same day or the next, or a transfer between accounts by a depository.",
+  "Standard deviation": "A measure of how widely results scatter around their average.",
+  "When-issued trading": "Trading in a security that has been announced but not yet issued, settled only if it is issued."
+ },
+ "reviewed": {}
+}
