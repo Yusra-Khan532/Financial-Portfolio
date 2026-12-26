@@ -81,7 +81,7 @@
    "key": "monitor",
    "title": "What to monitor",
    "access": "paid",
-   "lead": "The grey market premium is covered by advice only in SEBI's two texts of 2026, so watch any circular, regulation or order that turns advice into a rule, and any paper on regulated trading between allotment and listing.",
+   "lead": "The grey market premium is the subject of advice, not of a rule, in SEBI's two texts of 2026, so watch any circular, regulation or order that turns advice into a rule, and any paper on regulated trading between allotment and listing.",
    "body_html": "\n<h3>Rules and announcements</h3>\n<ul>\n<li><b>SEBI's circulars and press releases.</b> A circular or a change to the regulations on grey market figures would go further than the advisories of 23 November and 16 December 2026.</li>\n<li><b>Any consultation paper on trading before listing.</b> None was found in the pages read. The idea is known here only from the May 2026 order.</li>\n<li><b>The listing-day auction.</b> A SEBI paper of 21 May 2026 proposed that an auction should count as successful only with orders from at least five different buyers and five different sellers. Comments closed on 11 June 2026. The details are in <a href=\"/learn/knowledge/ipo-and-capital-raising/book-building-and-price-discovery\">book building and price discovery</a>.</li>\n<li><b>Orders and appeals.</b> The corrigendum of 2 June 2026 to the Veerkrupa order, any appeal against that order, and any order that applies the 2013 notification to an IPO grey market deal.</li>\n<li><b>The Securities Markets Code, 2025.</b> This Bill would repeal the 1956 Act, the SEBI Act and the Depositories Act, so the contract rules described above could be rewritten. It was introduced in the Lok Sabha on 18 December 2025 and went to the Standing Committee on Finance, whose report was presented on 23 July 2026. On 26 December 2026 FinLit read the Bill as introduced and that report, and no later official text on the Code.</li></ul>\n\n<h3>Data that does not depend on the grey market</h3>\n<ul>\n<li><b>SEBI's monthly bulletin</b> sets listing results beside subscription levels after the event, for main board and SME issues.</li>\n<li><b>The <a href=\"/learn/tools/ipo\">IPO tool</a></b> lists current and coming issues with their key dates.</li>\n<li><b>The subscription tables</b> count real bids by group. How to read them is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-subscription-qib-nii-and-retail\">IPO subscription: QIB, NII and retail</a>.</li>\n<li><b>The offer document</b> gives the accounts, the risks and the basis for the price.</li></ul>\n\n<h3>Questions to ask of any figure</h3>\n<p>Who produced it? From which trades? On which date? Can anyone check it? For an opening price or a subscription count, each question has an answer. For a grey market premium, none does.</p>\n"
   },
   {
@@ -2683,8 +2683,8 @@
   "date": "2026-12-26",
   "sources_reread": 39,
   "calcs_recomputed": 37,
-  "findings": 18,
-  "fixed": 18,
+  "findings": 19,
+  "fixed": 19,
   "notes": 14,
   "notes_open": [
    "SEBI's corrigendum of 2 June 2026 to the Veerkrupa order was not read, so details of that case may change",
