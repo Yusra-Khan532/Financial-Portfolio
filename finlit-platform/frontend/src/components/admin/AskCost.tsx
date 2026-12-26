@@ -82,7 +82,7 @@ export function AskCost() {
               <td>{usd(t?.month.cost ?? 0)} <small className="muted">({t?.month.answers ?? 0})</small></td>
               <td>{t?.window.perAnswer != null ? `${usd(t.window.perAnswer)} (${inr(t.window.perAnswer)})` : "—"}</td>
               <td>{upShare(c.votes[e])}</td><td>{fb}</td>
-              <td className={cap && spent >= cap ? "aeng-bad" : ""}>{cap ? `${usd(spent)} of $${cap}${spent >= cap ? ", resting" : ""}` : "No cap"}</td></tr>; })}</tbody></table></div>
+              <td className={(cap && spent >= cap) || !cap ? "aeng-bad" : ""}>{cap ? `${usd(spent)} of $${cap}${spent >= cap ? ", resting" : ""}` : "No budget: does not answer"}</td></tr>; })}</tbody></table></div>
 
         {c.byDay.length === 0 ? <p className="muted">No answers in this period yet.</p> : <>
           <details className="acost-d" open={c.days <= 7}><summary>Day by day, with the model ({c.byDay.length} rows)</summary>

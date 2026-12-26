@@ -486,7 +486,9 @@ choice on cost); the extra tokens are a few lines in the note with the question,
     (`prefs.sectorAlerts`) on its NSE sector or industry.
   - Kept in Redis for 10 minutes: `ask:rel:v1:<user>:<user_state updated_at>:<symbols>` (a change to the member's lists moves `updated_at`, so it
     is read at once).
-- **Prompt.** A `<member_relation>` block per company and one instruction, in the per-question note (never the system prompt: the provider's
+- **WRITER W1b (24 Dec 2026): no longer sent.** Account data stays home: the block below is not added to a request for the outside writer;
+  the tags are still shown. See docs/finlit-ai/ANSWER-PIPELINE.md section 7.
+- **Prompt (until W1b).** A `<member_relation>` block per company and one instruction, in the per-question note (never the system prompt: the provider's
   cache stays warm, and PR 1's byte-identity test passes). Every figure carries its date. Example:
 
   ```
@@ -783,7 +785,8 @@ multipl model working ... also its cost monitoring table" and "that should also 
   one engine by a hash of their id; the older "both" reads as a split); **route** (the engine by `routing.classify`'s kind of question, with a
   default; suggested: news, economy and rules to Perplexity, the rest to Claude). The **fallback order** names who stands in, in turn, when an
   engine fails before any word reached the member. A **daily budget** (US dollars, India time) per engine: at its cap the engine is skipped until
-  midnight; when every engine is at its cap the first in the order still answers. Never an engine without its key. Saved by administrators only,
+  midnight; when every engine with a key is at its cap, members' answers come from FinLit's own data without a model until midnight (a hard
+  cap since W1, 25 Dec 2026: `engine.capped`, reason "budget"; docs/finlit-ai/ANSWER-PIPELINE.md section 7). Never an engine without its key. Saved by administrators only,
   checked first (shares add up to 100%, known models and kinds, keys set), audited.
 - **The cost table** (`ask_cost_log`, Console > FinLit AI > Cost). One row per answer written fresh for a member: engine, model, the engine that
   failed first, the kind of question, tokens, web searches, the cost (Perplexity's own price; Claude's and ChatGPT's from the price lists),
@@ -1578,6 +1581,8 @@ the member's own kept questions, each with when it was asked, its subject and, f
 gives the latest questions. The search matches the words as written, so a phrase that matches nothing is tried word by word (the three longest
 words of 3 letters or more). Memory switched off and nothing found are said in the notes. The instructions name the tool and say never to claim
 that past chats cannot be searched. Private: listed with the member's own data in the coverage map. Tests: `backend/tests/test_ask_past_chats_867.py`.
+**WRITER W1b (24 Dec 2026):** the outside writer no longer has this tool (account data stays home); a past-chats question is answered on
+FinLit's own server, and the instructions say so (never "cannot search past chats"). Open: a past-chats answer in FinLit's own ladder.
 
 ## Actions from chat and asking back (task #775, FinLit AI plan D16, 18 Dec 2026)
 
@@ -1742,7 +1747,8 @@ Nothing is ever inferred from questions.
   avoid, other) and where it came from; Edit, Delete, Add, "Delete all facts" with a confirm. "forget that I avoid tobacco" deletes the facts
   that match; "forget everything you know about me" deletes all; "what do you remember about me?" lists them.
 - Used only in the member's own written answers, in the note with the question after the cached prefix, with the rule to use a fact only where
-  it helps describe and never to advise. An answer that read the facts is never kept in or served from the shared answer cache.
+  it helps describe and never to advise. **WRITER W1b (24 Dec 2026): no longer sent to the outside writer** (account data stays home); they are
+  kept, shown and editable as before. An answer that read the facts is never kept in or served from the shared answer cache.
 - "Remember my FinLit AI questions" off: no new fact from the chat and none used; the kept ones stay listed until deleted.
 - At most 30 facts of 200 characters; a password, OTP, PIN or card number is never kept (`guard.find`, 422). Routes: `GET/POST/DELETE
   /api/ask/facts`, `PATCH/DELETE /api/ask/facts/{id}` (signed in, Origin and CSRF; another member's fact answers 404).

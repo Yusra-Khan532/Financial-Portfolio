@@ -21,6 +21,7 @@ import httpx
 import openai
 import pytest
 
+from conftest import TEST_BUDGETS
 from finlit.ask import api as ask_api, engine as engines, openai_engine as OE, perplexity_engine as PX, service, tools as T
 from test_ask import RATIOS, FakeClient, FakeGateway, ask, events_of  # noqa: F401
 from test_ask_answer_v2 import admin_with_mfa
@@ -91,7 +92,7 @@ async def px_collect(client, gw, question="What is TCS's ROE?", model="perplexit
 
 def test_perplexity_gets_finlits_own_tools_then_its_web_search_indian_results_first():
     defs = PX.definitions()
-    assert [d["name"] for d in defs if d["type"] == "function"] == [d["name"] for d in T.definitions() if "input_schema" in d]
+    assert [d["name"] for d in defs if d["type"] == "function"] == [d["name"] for d in T.definitions(account=False) if "input_schema" in d]   # W1b
     web = [d for d in defs if d["type"] == "web_search"]
     assert web == [{"type": "web_search", "user_location": {"country": "IN"}, "max_results": 8}]
     assert PX.BASE_URL == "https://api.perplexity.ai/v1" and PX.DEFAULT_MODEL in PX.MODELS
@@ -187,9 +188,10 @@ def test_route_sends_each_kind_of_question_to_its_engine():
 
 def test_a_daily_budget_skips_an_engine_until_midnight_but_never_leaves_members_without_an_answer():
     st = settings()
-    cfg = {"mode": "perplexity", "budgets": {"perplexity": 2.0}, "order": ["perplexity", "openai", "claude"]}
-    assert engines.choose(st, cfg, "u", spent={"perplexity": 1.99}) == "perplexity"
-    assert engines.choose(st, cfg, "u", spent={"perplexity": 2.0}) == "openai"
+    # since 24 Dec 2026 an engine with no budget never answers (tests/test_writer_cap.py): ChatGPT and Claude have budgets here to stand in
+    cfg = {"mode": "perplexity", "budgets": {"perplexity": 2.0, "openai": 2.0, "claude": 2.0}, "order": ["perplexity", "openai", "claude"]}
+    assert engines.choose(st, cfg, "u", spent={"perplexity": 1.99, "openai": 0.0, "claude": 0.0}) == "perplexity"
+    assert engines.choose(st, cfg, "u", spent={"perplexity": 2.0, "openai": 0.0, "claude": 0.0}) == "openai"
     cfg_all = {**cfg, "budgets": {"perplexity": 1, "openai": 1, "claude": 1}}
     assert engines.choose(st, cfg_all, "u", spent={"perplexity": 5, "openai": 5, "claude": 5}) == "perplexity"
     assert engines.clean_budgets({"perplexity": 0, "openai": -3, "claude": 2.555, "x": 1}) == {"claude": 2.56}
@@ -197,7 +199,8 @@ def test_a_daily_budget_skips_an_engine_until_midnight_but_never_leaves_members_
 
 def test_the_fallback_order_is_each_engine_once_in_the_order_given():
     assert engines.clean_order(["perplexity", "perplexity", "gemini"]) == ["perplexity", "claude", "openai"]
-    assert engines.usable(settings(openai_key=False), {"order": ["openai", "perplexity", "claude"]}) == ["perplexity", "claude"]
+    assert engines.usable(settings(openai_key=False), {"order": ["openai", "perplexity", "claude"], "budgets": dict(TEST_BUDGETS)},
+                          {e: 0.0 for e in engines.ENGINES}) == ["perplexity", "claude"]      # each with a budget (the cap fails closed since 24 Dec)
 
 
 def test_the_perplexity_model_is_the_consoles_choice_else_the_servers_default_else_sonar():
@@ -235,6 +238,17 @@ def test_the_switch_is_checked_before_it_is_saved():
     assert engines.problems(engines.EngineIn(mode="claude", budgets={"claude": 20000}), have)[1]["status"] == "bad_budget"
 
 
+@pytest.mark.parametrize("mtd,today,want", [
+    (0.004, date(2026, 12, 25), 0.005),            # 0.00496: rounded to 2 places it was 0.0, below the 0.004 already spent
+    (0.00412345, date(2026, 12, 31), 0.00412345),   # the last day of a 31-day month: the month to date itself, never rounded below it
+    (0.00412345, date(2026, 2, 28), 0.00412345),    # and of a 28-day month
+    (0.004, date(2026, 12, 1), 0.124),              # day 1: the day's pace for 31 days
+    (0.0, date(2026, 12, 25), 0.0)])
+def test_the_projection_is_never_below_the_month_to_date(mtd, today, want):
+    got = engines.project_month(mtd, today)
+    assert got == pytest.approx(want) and got >= mtd
+
+
 def test_the_months_projection_and_the_csv():
     assert engines.project_month(10.0, date(2026, 12, 10)) == 31.0
     assert engines.project_month(3.0, date(2026, 2, 28)) == 3.0
@@ -254,8 +268,8 @@ async def test_when_perplexity_fails_before_any_word_the_next_engine_in_the_orde
         events.append((e, d))
     msgs = service.build_messages([], "What is P/E?", None, "silver")
     claude = FakeClient([{"text": ["P/E is price over earnings."]}])
-    res = await engines.answer("perplexity", st, {"fallback": True, "order": ["perplexity", "openai", "claude"]}, FakeGateway({}), msgs, emit, None,
-                               "low", lambda key: claude)
+    res = await engines.answer("perplexity", st, {"fallback": True, "order": ["perplexity", "openai", "claude"], "budgets": dict(TEST_BUDGETS)},
+                               FakeGateway({}), msgs, emit, None, "low", lambda key: claude, spent={e: 0.0 for e in engines.ENGINES})
     assert res["engine"] == "claude" and res["fellBack"] == "perplexity" and res["text"] == "P/E is price over earnings."
     assert events.count(("status", {"text": "Answering another way"})) == 2           # ChatGPT tried, then Claude
 
@@ -270,8 +284,9 @@ async def test_an_engine_at_its_budget_does_not_stand_in():
 
     async def emit(e, d):
         pass
-    res = await engines.answer("perplexity", st, {"fallback": True, "order": ["perplexity", "openai", "claude"], "budgets": {"openai": 1}}, FakeGateway({}),
-                               msgs, emit, None, "low", lambda key: claude, spent={"openai": 3})
+    res = await engines.answer("perplexity", st, {"fallback": True, "order": ["perplexity", "openai", "claude"],
+                                                  "budgets": {"openai": 1, "perplexity": 5, "claude": 5}}, FakeGateway({}),
+                               msgs, emit, None, "low", lambda key: claude, spent={"openai": 3, "perplexity": 0.0, "claude": 0.0})
     assert res["engine"] == "claude" and oa.calls == []
 
 

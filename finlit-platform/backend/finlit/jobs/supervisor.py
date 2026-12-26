@@ -32,6 +32,7 @@ SHUTDOWN_WAIT_S = 20.0
 PROBE_EVERY_S = 300.0
 FRESHNESS_EVERY_S = 600.0
 FORCE_MAX_ATTEMPTS = 2
+STARVED_ALERT_H = 24.0   # task #928: a due job waiting this long for its turn raises an admin alert (every job runs every day)
 # A job that needs more memory than this container has had free with no job running (in the last IDLE_WINDOW_S) can never fit beside another job:
 # it runs ALONE. The jobs started before it finish, nothing new starts beside it, and once nothing else runs it starts, even below its weight, after
 # ALONE_SETTLE_S with nothing running (memory a moment ago in use by the report lane or the page cache gets the chance to come back first). Never
@@ -67,6 +68,14 @@ IDLE_WINDOW_S = 6 * 3600.0
 # (world-classify, 210 MB) counted as "runs alone" and held everything behind them. They are kept in Redis now (IDLE_KEY, a server-wide reading,
 # nothing personal, expiring with the window) and read back at the first decision after a start; without Redis the supervisor starts empty, as before.
 IDLE_KEY = "jobs:idle-free"
+# 24 Dec 2026 (task #9 for #899, the coordinator's launch fix): when each due job became due (_due_since) lived only in the supervisor's memory, so
+# every restart of the jobs container (each deploy) set it back to the restart: a job starved for 24 hours had to wait STARVED_WAIT_S again before it
+# could take the run-alone turn. After the 19:45 UTC move on 24 Dec, ownership-insights (24 h starved) claimed only at 20:45, and data-shadow's retry
+# took the box 2.5 minutes before (it then held the queue about 47 minutes). It is kept in Redis now (DUE_KEY: job names and times only) and read
+# back once after a start, for jobs still due at that moment whose time is not in the future and not older than their last success. Missing,
+# unreadable or Redis down: the supervisor starts empty, as before. Who goes first, the slices, the promises and STARVED_WAIT_S are unchanged.
+DUE_KEY = "jobs:due-since"
+DUE_KEY_TTL_S = 2 * 86400
 # 20 Dec 2026 (the coordinator, from the live /api/jobs/status): on the 2 GB host nearly every job runs alone, and the world jobs, always past
 # their promise, took every run-alone turn: own-embed, doc-kpis, learning-loop, learn-tell-me and connection-map had never been attempted since
 # they merged, and quotes had not run since 18 Dec. A due job that has waited longer than its own rhythm plus STARVE_GRACE_H (since its last
@@ -247,6 +256,8 @@ class Supervisor:
         self._probe_cache: Dict[str, tuple] = {}
         self._last_reason: Dict[str, str] = {}
         self._due_since: Dict[str, float] = {}
+        self._due_loaded = False                    # DUE_KEY read back once after a start (task #9)
+        self._due_saved: Optional[Dict[str, float]] = None
         self.last_fresh_report: Optional[Dict[str, Any]] = None
         self.last_error: Optional[str] = None
         self.db_ok = True
@@ -424,7 +435,7 @@ class Supervisor:
         need = self.weight_mb(job) + (self.cfg.reserve_mb if job.cls == "bulk" else 0)
         avail = free_mb - reserved["mb"]
         if avail < need:
-            most = self.idle_max_mb()
+            most = self.most_free_mb(now)
             # 20 Dec 2026 (task #773): filing-feed-check (150 MB, raised) is lighter than the most the container has had free (192 MB), so it never
             # ran alone: it waited for 150 MB to be free at the moment it was looked at, while each late world job (450 MB and the like) took the
             # run-alone turn ahead of it, and the free memory read near 0 between them. While its raise lasts, a raised light job that does not fit
@@ -759,11 +770,13 @@ class Supervisor:
         # a while before it reaches its weight, and a second heavy job started into that gap pushed the container over its limit (SIGKILL). Every
         # running job's weight not yet reached (weight minus its peak so far) is kept free for it, so two heavy jobs never collide.
         reserved = {"mb": float(self.outstanding_mb())}
+        await self._load_due(now, verdicts, states)
         for n, v in verdicts.items():
             if v.due:
                 self._due_since.setdefault(n, now.timestamp())
             else:
                 self._due_since.pop(n, None)
+        await self._save_due()
         # priority first, then first come first served among equals
         # Late jobs first, then the rest by priority. A bulk job that is only continuing (a resumable job back after its time cap or a restart) or is
         # still inside its promise goes to the back of the queue, so a long or repeating job (ingest, portfolios, prism) never holds up the jobs that
@@ -788,8 +801,15 @@ class Supervisor:
         # to run alone (claim) keeps its turn, so the turn never flips back and forth. Only the order changes: nothing is skipped, weakened or re-weighted.
         # The dependency rules keep their say: a prerequisite its due dependent goes without (yields), and a job whose own prerequisite is due or
         # running (it reads that job's output), are never moved up by it.
+        # 25 Dec 2026 (for #899, the owner: "run all jobs as soon as possible"): a due prerequisite blocks the fair turn only while the dependent
+        # should wait for it (_waits_for_due). presets (prism every 2 hours, so prism is due nearly always) and basket-changes (after presets) had
+        # waited 25.6 and 26.5 hours on the live table at 15:42 IST: prism had newer output than presets' last run, so it already yielded to presets,
+        # yet this filter still read "prism is due" and kept presets off the starved list, so each late world job went first, cycle after cycle.
+        def held_by_prereq(j: Job) -> bool:
+            return any(p in self.running or (p in verdicts and verdicts[p].due and self._waits_for_due(j, p, plan, now)) for p in j.prerequisites)
+
         starved = {n: w for n, j in self.jobs.items() if verdicts[n].due and n not in self.running and n not in yields
-                   and not any(p in self.running or (p in verdicts and verdicts[p].due) for p in j.prerequisites)
+                   and not held_by_prereq(j)
                    for w in [self.starved_h(j, states.get(n), now)] if w is not None}
         # a light job whose priority is raised for now (Job.raised: filing-feed-check until 21 Dec 2026, task #773) keeps the first turn while the
         # raise lasts: it counts as starved with the longest wait, so no starved job outranks it
@@ -799,7 +819,7 @@ class Supervisor:
         # run does not send it to the back
         for n, j in self.jobs.items():
             w = self.no_promise_overdue(j, states.get(n), now) if verdicts[n].due and n not in self.running and n not in yields else None
-            if w is not None and not any(p in self.running or (p in verdicts and verdicts[p].due) for p in j.prerequisites):
+            if w is not None and not held_by_prereq(j):
                 starved[n] = max(starved.get(n, 0.0), w)
         plan.starved = sorted(starved, key=lambda n: -starved[n])
         # #881: the due jobs past their promise (no-promise jobs are never "late"); a run-alone claim held by a job inside its promise, not starved,
@@ -928,6 +948,44 @@ class Supervisor:
         if old:
             self._idle_free = sorted(old + self._idle_free)[-500:]
 
+    async def _load_due(self, now: datetime, verdicts: Mapping[str, Verdict], states: Mapping[str, JobState]) -> None:
+        """Once after a start: when each job that is still due became due, as kept in Redis (DUE_KEY), before this run counts its own. Kept only
+        for a job that is due now, with a time not in the future and not older than its last success (a job that ran since starts clean). Any
+        failure (no Redis, a missing or odd value) leaves the counts as they are: each due job counts from now, as before (task #9)."""
+        if self._due_loaded:
+            return
+        self._due_loaded = True
+        try:
+            kept = await self.signals.get_json(DUE_KEY)
+        except Exception:                       # nosec B110 - a missing value only means counting from now, as before
+            log.info("jobs: when the due jobs became due was not read back from Redis; counting from now", exc_info=True)
+            return
+        if not isinstance(kept, dict):
+            return
+        back = 0
+        for name, t in kept.items():
+            v = verdicts.get(name)
+            if v is None or not v.due or name in self._due_since or isinstance(t, bool) or not isinstance(t, (int, float)):
+                continue
+            t = float(t)
+            st = states.get(name)
+            if t > now.timestamp() or (st is not None and st.last_success_at is not None and t < st.last_success_at.timestamp()):
+                continue
+            self._due_since[name] = t
+            back += 1
+        if back:
+            log.info("jobs: %d due jobs keep the time they became due across the restart (%s)", back, DUE_KEY)
+
+    async def _save_due(self) -> None:
+        """The due times, kept for the next start (only when they changed). A failure is logged; the supervisor carries on without it."""
+        if self._due_saved == self._due_since:
+            return
+        try:
+            await self.signals.set_json(DUE_KEY, {n: round(t, 1) for n, t in self._due_since.items()}, ttl=DUE_KEY_TTL_S)
+            self._due_saved = dict(self._due_since)
+        except Exception:                       # nosec B110 - kept for the next start only
+            log.info("jobs: the due times were not kept in Redis", exc_info=True)
+
     async def _save_idle(self) -> None:
         try:
             await self.signals.set_json(IDLE_KEY, [[round(t, 1), f] for t, f in self._idle_free], ttl=int(IDLE_WINDOW_S))
@@ -1036,6 +1094,18 @@ class Supervisor:
     def idle_max_mb(self) -> Optional[int]:
         """The most memory this container had free with no job of ours running, in the last IDLE_WINDOW_S; None before the first such reading."""
         return max((f for _, f in self._idle_free), default=None)
+
+    def most_free_mb(self, now: datetime) -> Optional[int]:
+        """The most memory a waiting job can count on. As a rule idle_max_mb(), the best of the last IDLE_WINDOW_S. But once nothing of ours has run
+        for ALONE_IDLE_START_S (two readings or more), it is the best reading since then: nothing of ours is left to give memory back, so a better
+        moment hours ago is not coming because a job waits for it (_memory_steady's own reason).
+        25 Dec 2026, live from 15:01 UTC: one 361 MB reading made every job of 130 to 360 MB wait for its weight to be free at that moment, the
+        website kept all but 0 to 83 MB, and the jobs above 361 MB gave way to a late one that was itself waiting. 54 jobs waited and none
+        started, with nothing running. Now such a job takes the run-alone turn, one at a time, as the bigger ones already did."""
+        since = [f for t, f in self._idle_free if t >= self._last_busy]
+        if not self.running and now.timestamp() - self._last_busy >= ALONE_IDLE_START_S and len(since) >= 2:
+            return max(since)
+        return self.idle_max_mb()
 
     async def refresh_weights(self, now: datetime, force: bool = False) -> None:
         """Read the recent peaks again (every WEIGHTS_REFRESH_S, or at once after an out-of-memory kill) and publish what the gate now uses. A failed
@@ -1378,10 +1448,30 @@ class Supervisor:
             for d in self.last_fresh_report.get("datasets", []):
                 if d["status"] != "stale":
                     continue
+                # task #928 (the owner, 24 Dec 2026: "make it alert on admin and everywhere"): a stale dataset alerts the moment it is seen, not only
+                # after its job was forced twice (that could take hours). The text says what has been done about it; when the forced runs did not
+                # help, the alert is updated to say so.
                 owners = [states.get(o) for o in d.get("jobs", []) if o in states]
                 if owners and all(o.forced_attempts >= FORCE_MAX_ATTEMPTS for o in owners if o) and not any(o.running for o in owners if o):
-                    problems.append((f"stale:{d['key']}", f"FinLit data is stale: {d['label']}",
-                                     f"{d['label']} is stale (expected {d.get('expected')}, found {d.get('actual')}) even after the job was run again twice. {d.get('detail') or ''}"))
+                    done = "even after the job was run again twice."
+                elif owners:
+                    done = "its job has been asked to run again now."
+                else:
+                    done = "no job is set to refresh it automatically."
+                problems.append((f"stale:{d['key']}", f"FinLit data is stale: {d['label']}",
+                                 f"{d['label']} is stale (expected {d.get('expected')}, found {d.get('actual')}): {done} {d.get('detail') or ''}"))
+        # task #928: a due job that has waited more than STARVED_ALERT_H for its turn (memory, the lane, a run-alone job) alerts too, also one with no
+        # time promise (the FinEdge export waited 65 hours in Dec 2026 with no alert at all); a job already reported overdue is not repeated
+        overdue_keys = {k for k, _, _ in problems if k.startswith("overdue:")}
+        for name in plan.starved:
+            job, st, v = self.jobs.get(name), plan.states.get(name), plan.verdicts.get(name)
+            if job is None or st is None or v is None or f"overdue:{name}" in overdue_keys:
+                continue
+            waits = [w for w in (self.starved_h(job, st, now), self.no_promise_overdue(job, st, now)) if w is not None and w != float("inf")]
+            if waits and max(waits) >= STARVED_ALERT_H:
+                problems.append((f"starved:{name}", f"FinLit job has not run for a day: {name}",
+                                 f"{name} ({job.what}) has waited {max(waits):.1f} hours for its turn and has not run since. State: {v.state}: {v.reason}. "
+                                 f"Last result: {st.last_status}. Open /api/jobs/status for the full picture."))
         if self.extra_alerts:
             try:
                 problems += await self.extra_alerts(now)
@@ -1390,6 +1480,12 @@ class Supervisor:
         for key, subject, body in problems:
             if await self.notifier.alert(key, subject, body, now):
                 sent.append(key)
+        digest = getattr(self.notifier, "daily_digest", None)
+        if digest is not None and problems:     # task #928: one mail a day per admin while anything is open (alerts.Notifier.daily_digest)
+            try:
+                await digest(now)
+            except Exception:
+                log.exception("the daily digest failed")
         open_keys = getattr(self.notifier, "open_keys", None)
         if open_keys is not None:       # a problem that is no longer there closes its alert, with a short 'resolved' notice
             live = {k for k, _, _ in problems}

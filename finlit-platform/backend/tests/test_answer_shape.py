@@ -151,8 +151,46 @@ def test_good_follow_ups_pass():
 
 
 def test_nothing_answers_with_it_yet():
-    """No card or writer uses it until the shape moves together after the launch freeze; only the graders read it (P2, report-only)."""
+    """The graders read it (P2, report-only) and the cards use it only with ASK_EXPLAIN on (P3); the composer's follow-ups use its judgement
+    rule (B7, 24 Dec 2026: the same rule the graders apply to them); nothing else does."""
     import pathlib
     root = pathlib.Path(A.__file__).resolve().parent
     users = sorted(f.name for f in root.rglob("*.py") if f.name != "answershape.py" and "answershape" in f.read_text(encoding="utf-8"))
-    assert users == ["check.py", "smoke.py"]
+    assert users == ["cards.py", "check.py", "companyexplain.py", "explain.py", "explainsgrade.py", "groupresults.py", "ipocards.py", "kpicards.py",
+                     "resultscard.py", "shapedcards.py", "smoke.py"]       # companyexplain.py (B7, 25 Dec 2026): the company explainer card renders in the house shape
+
+
+
+# The coordinator's ruling (24 Dec 2026, from WRITER's finding in #2620 via B7): a "Source(s):" line is the answer's close or a table's source, never
+# a point of a part. parse() filed a trailing "Sources: ..." line after the last part into that part (What to watch), and watch_problem then
+# flagged it for "no dated event". A "Source(s):" line is now never filed; a bare "Sources:" heading takes the list of points under it with it; a
+# point after a table's source line inside a part stays in that part.
+WATCHED = ("TCS's Q2 FY27 revenue was ₹65,799 Cr, up 6.1% [results filing, 9 Oct 2026].\n\n1. What it means\n- Revenue grew while the margin "
+           "slipped [FinLit Learn: IT services].\n\n2. What to watch\n- The operating margin in the Q3 FY27 results, due on 9 Jan 2027 "
+           "[NSE results calendar].")
+
+
+def test_a_trailing_sources_line_is_never_a_point_of_the_last_part():
+    p = A.parse(WATCHED + "\nSources: TCS results filing, 9 Oct 2026; NSE results calendar.")
+    assert p.watch == ["The operating margin in the Q3 FY27 results, due on 9 Jan 2027 [NSE results calendar]."]
+    assert A.watch_problem(p.watch[0]) is None
+    assert A.parse(WATCHED + "\n**Sources:** TCS results filing, 9 Oct 2026.").watch == p.watch           # the bold form too
+    assert A.parse(WATCHED + "\n\nSource: FinLit company report.").watch == p.watch
+
+
+def test_a_sources_heading_takes_its_list_with_it():
+    p = A.parse(WATCHED + "\n\nSources:\n- TCS results filing, 9 Oct 2026\n- NSE results calendar")
+    assert p.watch == ["The operating margin in the Q3 FY27 results, due on 9 Jan 2027 [NSE results calendar]."]
+
+
+def test_a_point_after_a_tables_source_line_stays_in_its_part():
+    text = ("HDFC Bank's margin was lower than ICICI Bank's in Q2 FY27 [results filings, Oct 2026].\n\n1. Context\n| | HDFC Bank | ICICI Bank |\n"
+            "|---|---|---|\n| NIM | 3.4% | 4.3% |\nSource: the banks' results filings, Oct 2026.\n- Both margins moved less than 0.2 points from Q1 FY27 "
+            "[results filings, Oct 2026].")
+    p = A.parse(text)
+    assert p.context[-1].startswith("Both margins moved less than 0.2 points") and not any(c.startswith("Source") for c in p.context)
+
+
+def test_a_sources_line_in_the_lead_is_no_lead_point():
+    p = A.parse("ICICI Bank had the higher margin [results filings, Oct 2026].\n- NIM 4.3% against 3.4%\nSources:\n- results filings, Oct 2026")
+    assert p.lead_points == ["NIM 4.3% against 3.4%"]

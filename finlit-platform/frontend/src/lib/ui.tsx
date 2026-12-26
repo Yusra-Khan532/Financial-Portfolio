@@ -1,5 +1,5 @@
 // App-wide UI state: theme, plan, toasts. The plan comes from the signed-in account (server-side); demo mode previews it locally.
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { useAuth, type Plan, type PlanKey } from "./auth";
 import { DEMO } from "./demo";
@@ -7,7 +7,7 @@ import { planName } from "./planNames";
 import { applyPalette } from "./palettes";
 import { usePrefs } from "./prefs";
 import { SectorAccess } from "./sectorAccess";
-import { getInitialTheme, THEME_STORAGE_KEY, type Theme } from "./theme";
+import { defaultThemeFor, readStoredTheme, THEME_STORAGE_KEY, type Theme } from "./theme";
 
 export type { Plan };
 /** Task #410: what a gate can ask for. An access tier (basic, silver, gold), or what a tier cannot say: a Platinum-only tool ("platinum"), the shares
@@ -52,10 +52,11 @@ const write = (k: string, v: string) => { try { localStorage.setItem(k, v); } ca
 
 export function UIProvider({ children }: { children: ReactNode }) {
   const root = document.documentElement;
-  const [theme, setTheme] = useState<Theme>(() => getInitialTheme(root));
+  const [chosen, setChosen] = useState<Theme | null>(readStoredTheme);   // null: the visitor has not chosen, so the page decides (task #926)
   const auth = useAuth();
   const nav = useNavigate();
   const loc = useLocation();
+  const theme = chosen ?? defaultThemeFor(loc.pathname);
   // Demo only: preview each tier locally. Otherwise the plan is whatever the server says the account has.
   const [preview, setPreview] = useState<Plan>(((read("finlit-plan") as Plan) || (root.dataset.plan as Plan) || "gold"));
   const plan: Plan = DEMO ? preview : auth.plan;
@@ -63,7 +64,8 @@ export function UIProvider({ children }: { children: ReactNode }) {
   const timer = useRef<number>(0);
 
   const prefs = usePrefs();
-  useEffect(() => { root.dataset.theme = theme; applyPalette(prefs.palette, theme, root); }, [theme, prefs.palette, root]);
+  // before the paint (task #926): leaving the dark landing page never shows the next page dark for a moment
+  useLayoutEffect(() => { root.dataset.theme = theme; applyPalette(prefs.palette, theme, root); }, [theme, prefs.palette, root]);
   useEffect(() => { if (prefs.density === "compact") root.dataset.density = "compact"; else delete root.dataset.density; write("finlit-density", prefs.density); }, [prefs.density, root]);
   useEffect(() => { root.dataset.plan = plan; if (DEMO) write("finlit-plan", plan); }, [plan, root]);
 
@@ -77,7 +79,7 @@ export function UIProvider({ children }: { children: ReactNode }) {
     nav(`/account/plan?want=${tier}&from=${next}`);
   }, [auth.user, loc.pathname, loc.search, nav, toast]);
   const value = useMemo<UI>(() => ({
-    theme, toggleTheme: () => setTheme((t) => { const next = t === "dark" ? "light" : "dark"; write(THEME_STORAGE_KEY, next); return next; }),
+    theme, toggleTheme: () => { const next = theme === "dark" ? "light" : "dark"; write(THEME_STORAGE_KEY, next); setChosen(next); },
     plan, has: (tier) => passes(tier, plan, DEMO || !auth.planKey ? keyForTier(plan) : auth.planKey, !DEMO && auth.seesAll),
     setPlan: DEMO ? setPreview : () => undefined, upgrade, toast,
   }), [theme, plan, toast, upgrade, auth.planKey, auth.seesAll]);

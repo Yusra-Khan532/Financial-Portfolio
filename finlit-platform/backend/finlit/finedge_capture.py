@@ -205,6 +205,17 @@ FINAL_PRICES_FROM = datetime(2027, 1, 19, 20, 0, tzinfo=IST)
 FINAL_PRICES = ("daily-quotes", "daily-price-ratios", "quote")
 # Requests the operator asked for again (finedge_ask_again.py, 23 Dec 2026 for #899): meta `reask` while waiting, asked before everything else
 REASK_LANE = -2
+# 24 Dec 2026 (for #899, the coordinator at 21:17 UTC): of the 63,573 pending requests that night, 61,143 were the final pass's second look at
+# answers already held (recheck) and only 2,430 had never been captured (corporate actions, a few quotes, ratios, metrics, peers, profiles,
+# dividends). In the old order (lane, tier, rank) a never-captured request in a later tier or lane waited behind thousands of re-checks; if the
+# hours run out, what cannot be got anywhere else must already be in. mark_verification now puts a pending re-check of lane 1 (the companies of
+# the verification index or that members follow) in RECHECK_LANE_FOLLOWED and of lane 2 in RECHECK_LANE, after every never-captured request.
+# The ask-again lane (-2), the at-risk lane and the last prices' re-checks (-1) and the verification lane (0) keep their places; inside each
+# group the old tier and rank order holds. The claim query and its index are unchanged; nothing is skipped or dropped; the retry rules are the
+# same (a failing request waits for its next_try_at, so it never holds the head); an answered re-check goes back to its own lane at the next
+# marking.
+RECHECK_LANE_FOLLOWED = 3
+RECHECK_LANE = 4
 # 23 Dec 2026 (for #899; the coordinator, after A12b's read of Store.prune): the 21 Dec prune ran before the no-copy guard (#2206) and dropped
 # companies' stored reports and daily prices without checking for a capture copy, and FinEdge's renewal is provisional. The pending statement,
 # shareholding and daily-price requests of every company FinLit no longer holds a report for (a page-facts row kept at the drop, seo_facts, and
@@ -681,11 +692,31 @@ class KeyRefused(Exception):
         self.status = status
 
 
+# 24 Dec 2026 (for #899; the coordinator, after the owner's renewal note: "fetch all the data ... run the jobs now"): the exchange's trading holidays
+# this capture paces at the night pace (its own window only: the site's visitor lane, site_first, and every other job's market hours are unchanged).
+# Only days held from a source; more can be given without a code change in FINEDGE_CAPTURE_HOLIDAYS (comma-separated YYYY-MM-DD; a value that is not
+# a date is ignored). NSE's holiday page refuses automated clients, so the list was not fetched; a day is added here only from a source.
+EXCHANGE_HOLIDAYS = frozenset({date(2026, 12, 25)})
+EXCHANGE_HOLIDAYS_SOURCE = ("Christmas (25 Dec) is an NSE trading holiday every year (NSE's annual holiday circular); the list was not fetched (NSE "
+                            "refuses automated clients); further dates go in FINEDGE_CAPTURE_HOLIDAYS")
+
+
+def exchange_holidays() -> frozenset:
+    """EXCHANGE_HOLIDAYS plus any valid date in FINEDGE_CAPTURE_HOLIDAYS. Pure apart from the environment: tested."""
+    extra = set()
+    for part in (os.getenv("FINEDGE_CAPTURE_HOLIDAYS") or "").split(","):
+        try:
+            extra.add(date.fromisoformat(part.strip()))
+        except ValueError:
+            continue
+    return EXCHANGE_HOLIDAYS | frozenset(extra)
+
+
 def market_hours(now: Optional[datetime] = None) -> bool:
-    """09:00-16:00 IST on weekdays. NSE trading holidays are not known in advance anywhere in this code (the other jobs learn a holiday only from a
-    session's missing data), so a weekday holiday is paced as a market day: slower, never faster."""
+    """09:00-16:00 IST on weekdays that are not an exchange holiday (exchange_holidays). A holiday not in the list is paced as a market day: slower,
+    never faster."""
     t = (now or datetime.now(IST)).astimezone(IST)
-    return t.weekday() < 5 and MARKET_FROM <= (t.hour, t.minute) < MARKET_TO
+    return t.weekday() < 5 and t.date() not in exchange_holidays() and MARKET_FROM <= (t.hour, t.minute) < MARKET_TO
 
 
 def pace(now: Optional[datetime] = None, throttled: bool = False, recent: int = 0) -> float:
@@ -713,7 +744,7 @@ def run_minutes(now: Optional[datetime] = None, day: float = DAY_MINUTES, night:
     t = (now or datetime.now(IST)).astimezone(IST)
     if market_hours(t):
         return day
-    if t.weekday() < 5 and (t.hour, t.minute) < MARKET_FROM:
+    if t.weekday() < 5 and t.date() not in exchange_holidays() and (t.hour, t.minute) < MARKET_FROM:
         to_open = (MARKET_FROM[0] * 60 + MARKET_FROM[1]) - (t.hour * 60 + t.minute)
         return max(1.0, min(night, to_open - 1))
     return night
@@ -878,9 +909,11 @@ async def mark_verification(conn, now: Optional[datetime] = None) -> Dict[str, i
         "WHEN p.state = 'pending' AND p.symbol IN (SELECT s FROM gone) AND p.endpoint LIKE ANY($8::text[]) THEN $7::int WHEN $4 AND p.state = 'pending' AND p.recheck AND p.meta ? 'final' AND p.endpoint = ANY($5::text[]) THEN -1 "
         "WHEN p.symbol IN (SELECT s FROM n) AND (p.endpoint = ANY($2::text[]) OR "
         "(p.endpoint LIKE 'financials:%' AND p.symbol = ANY($3::text[]))) THEN 0 "
-        "WHEN p.symbol IN (SELECT s FROM n) OR p.symbol IN (SELECT upper(symbol) FROM user_companies) THEN 1 ELSE 2 END AS lane FROM finedge_plan p) "
+        "WHEN p.symbol IN (SELECT s FROM n) OR p.symbol IN (SELECT upper(symbol) FROM user_companies) THEN (CASE WHEN p.state = 'pending' AND p.recheck THEN $9::int ELSE 1 END) "
+        "ELSE (CASE WHEN p.state = 'pending' AND p.recheck THEN $10::int ELSE 2 END) END AS lane FROM finedge_plan p) "
         "UPDATE finedge_plan p SET lane = w.lane FROM want w WHERE w.req_key = p.req_key AND p.lane IS DISTINCT FROM w.lane",
-        VERIFY_INDEX, list(VERIFY_ENDPOINTS), [r["s"] for r in banks], prices, list(FINAL_PRICES), REASK_LANE, AT_RISK_LANE, list(AT_RISK_ENDPOINTS))
+        VERIFY_INDEX, list(VERIFY_ENDPOINTS), [r["s"] for r in banks], prices, list(FINAL_PRICES), REASK_LANE, AT_RISK_LANE, list(AT_RISK_ENDPOINTS),
+        RECHECK_LANE_FOLLOWED, RECHECK_LANE)
     r = await conn.fetchrow("SELECT count(*) AS planned, count(*) FILTER (WHERE state = 'pending') AS pending, "
                             "count(*) FILTER (WHERE state IN ('ok', 'empty')) AS done FROM finedge_plan WHERE lane = 0")
     return {"planned": int(r["planned"]), "pending": int(r["pending"]), "done": int(r["done"])}
@@ -2247,11 +2280,20 @@ async def _export(store, out_dir: str, max_minutes: Optional[float], clock, disk
             manifest = await _tier_manifest(conn, tier, t, stamp)
             left = t["counts"]
             interim = left["toCapture"] > 0
+            ended = interim and force is None and await capture_over(conn)
+            if ended:                                         # #899: nothing more can be asked; this is the tier's export, and it says what it lacks
+                interim = False
+                manifest.update(finished=False, notCaptured=left["toCapture"],
+                                note=(f"The capture has ended (FinEdge can no longer be asked): {left['toCapture']} requests of tier {tier} were never captured "
+                                      "(planFiles gives each one, state pending). It holds every answer of the tier stored, with matching counts."))
             if interim:
+                still = (await tiers_left(conn)).get(tier, {}).get("open", 0) if force is None else 0
                 manifest.update(finished=False, partial=True, pendingAtExport=left["pending"], leftToCapture=left["toCapture"],
                                 note=(f"INTERIM: {left['toCapture']} requests of tier {tier} were still to be captured when this was written, and {left['refreshing']} "
                                       "answers already held were waiting to be refreshed. It holds every answer of the tier stored at that moment, with matching "
                                       "counts; planFiles gives each request's state. A complete export follows once nothing is left to capture."))
+                if still:
+                    manifest.update(stillOpen=still, note=manifest["note"] + f" Still open: {still} (a window that is not over yet; asked again once it is).")
             if t.get("kind") == "final":
                 manifest["final"] = True
             mname = f"manifest_tier{tier}_{stamp}.json"
@@ -2262,9 +2304,11 @@ async def _export(store, out_dir: str, max_minutes: Optional[float], clock, disk
                      "countsMatch": manifest["countsMatch"], "max_id": t["max_id"], "files": [x["file"] for x in manifest["files"]],
                      "planFiles": [x["file"] for x in manifest["planFiles"]], "finedge_mode_left_at": manifest["finedge_mode_left_at"]}
             if interim:                                       # never counted as the tier's export: that one is still due (_due_tiers reads `tiers`)
-                summary.setdefault("interim", {})[key] = {**entry, "partial": True, "pendingAtExport": left["pending"], "leftToCapture": left["toCapture"]}
+                summary.setdefault("interim", {})[key] = {**entry, "partial": True, "pendingAtExport": left["pending"], "leftToCapture": left["toCapture"],
+                                                          **({"stillOpen": manifest["stillOpen"]} if manifest.get("stillOpen") else {})}
             else:
-                summary.setdefault("tiers", {})[key] = {**entry, **({"final": True} if manifest.get("final") else {})}
+                summary.setdefault("tiers", {})[key] = {**entry, **({"final": True} if manifest.get("final") else {}),
+                                                        **({"notCaptured": manifest["notCaptured"]} if manifest.get("notCaptured") else {})}
                 summary.get("interim", {}).pop(key, None)
                 summary.update(created_at=manifest["created_at"], countsMatch=all(v["countsMatch"] for v in summary["tiers"].values()))
             await set_meta(conn, META_EXPORT, summary)
@@ -2370,20 +2414,65 @@ async def partial_due(store, now: Optional[datetime] = None) -> List[int]:
     return sorted(due)
 
 
-async def _due_tiers(conn, summary: Dict[str, Any]) -> List[int]:
-    """Ready tiers never exported, or holding answers newer than their last export that is at least a day old."""
+async def _due_tiers(conn, summary: Dict[str, Any], now: Optional[datetime] = None) -> List[int]:
+    """Ready tiers never exported, or holding answers newer than their last export that is at least a day old. Also (for #899) a tier
+    that still has requests to capture but can no longer be finished by waiting: the capture can no longer ask (capture_over), or every request left
+    has a window that is not over yet (the market-wide weekly windows: a new one each week, so such a tier may never read 0; not a PARTIAL_TIERS
+    tier, which has its own partial export). Those are written on
+    the same day rule, as an interim export that says so (_export)."""
+    now = now or datetime.now(timezone.utc)
     out = []
     for tier in await tiers_ready(conn):
         last = (summary.get("tiers") or {}).get(str(tier))
         if not last:
             out.append(tier)
             continue
-        if datetime.now(timezone.utc) - datetime.fromisoformat(last["created_at"]) < timedelta(days=1):
+        if now - datetime.fromisoformat(last["created_at"]) < timedelta(days=1):
             continue
-        if await conn.fetchval("SELECT EXISTS (SELECT 1 FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key WHERE p.tier = $1 AND r.id > $2)",
-                               tier, int(last.get("max_id") or 0)):
+        if await _newer_answers(conn, tier, last):
             out.append(tier)
-    return out
+    over = await capture_over(conn, now)
+    for tier, left in (await tiers_left(conn, now)).items():
+        if tier in out or left["toCapture"] == 0 or not (over or (left["open"] == left["toCapture"] and tier not in PARTIAL_TIERS)):
+            continue                                      # a PARTIAL_TIERS tier still open has its own partial export (partial_due)
+        if not await conn.fetchval("SELECT EXISTS (SELECT 1 FROM finedge_raw w JOIN finedge_plan p ON p.req_key = w.req_key WHERE p.tier = $1)", tier):
+            continue
+        entries = [e for e in ((summary.get("tiers") or {}).get(str(tier)), (summary.get("interim") or {}).get(str(tier))) if e]
+        last = max(entries, key=lambda e: e["created_at"]) if entries else None
+        if last and (now - datetime.fromisoformat(last["created_at"]) < timedelta(days=1) or not await _newer_answers(conn, tier, last)):
+            continue
+        out.append(tier)
+    return sorted(out)
+
+
+async def _newer_answers(conn, tier: int, last: Dict[str, Any]) -> bool:
+    return bool(await conn.fetchval("SELECT EXISTS (SELECT 1 FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key WHERE p.tier = $1 AND r.id > $2)",
+                                    tier, int(last.get("max_id") or 0)))
+
+
+async def tiers_left(conn, now: Optional[datetime] = None) -> Dict[int, Dict[str, int]]:
+    """Per tier: the requests still to capture (pending, not a re-check, not a dataset in platform mode, as tiers_ready counts them) and how many of
+    them have a window that is not over yet (its to-date, or to-year, is today or later in IST)."""
+    today = (now or datetime.now(timezone.utc)).astimezone(IST).date()
+    skip = await _skipped_prefixes(conn)
+    rows = await conn.fetch(
+        "SELECT p.tier, count(*) AS left, count(*) FILTER (WHERE p.meta ? 'to_key' AND ("
+        "((p.meta->>'fmt') = 'date' AND (p.params->>(p.meta->>'to_key'))::text >= $2) OR "
+        "((p.meta->>'fmt') = 'year' AND (p.params->>(p.meta->>'to_key'))::text >= $3))) AS open "
+        "FROM finedge_plan p WHERE p.state = 'pending' AND NOT p.recheck AND NOT (p.path LIKE ANY($1::text[])) GROUP BY p.tier",
+        skip, today.isoformat(), str(today.year))
+    return {int(r["tier"]): {"toCapture": int(r["left"]), "open": int(r["open"])} for r in rows}
+
+
+async def capture_over(conn, now: Optional[datetime] = None) -> bool:
+    """True once the capture can no longer ask: past its own last request time (CAPTURE_STOPS_AT less STOP_MARGIN_S), or its latest run met
+    FinEdge's plan-ended refusal (META_LAST)."""
+    from .flows import get_meta
+    now = now or datetime.now(timezone.utc)
+    if (CAPTURE_STOPS_AT - now).total_seconds() <= STOP_MARGIN_S:
+        return True
+    last = await get_meta(conn, META_LAST) or {}
+    return PLAN_ENDED_NOTE in str(last.get("stop") or "") or bool((last.get("run") or {}).get("key_refused"))
 
 
 async def export_due(store) -> bool:

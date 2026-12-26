@@ -217,13 +217,18 @@ async def _refresh_records(store) -> None:
         _records["task"] = None
 
 
-async def crawler_record(store, ig_id: int) -> Optional[Dict[str, Any]]:
-    """One IPO's record for its crawler page, None when there is no such IPO. Read from the copy of every IPO's record (built once, then rebuilt in the
-    background); an id the copy does not hold is looked up on its own, so a new issue has its page before the next rebuild."""
-    if _records["rows"] is None:
+async def held_rows(store, wait: bool = True) -> Optional[Dict[int, Dict[str, Any]]]:
+    """Every IPO's stored row by its id, from the copy in memory (built once, then rebuilt in the background). None when there is no copy: the build
+    failed, or `wait` is False and the build has only been started (task #921: the list of years on /ipo never keeps the page waiting)."""
+    if _records["rows"] is None and not wait:
+        if not _records.get("task"):
+            _records["task"] = asyncio.create_task(_refresh_records(store))
+    elif _records["rows"] is None:
         if _records["lock"] is None:
             _records["lock"] = asyncio.Lock()
         async with _records["lock"]:            # many crawler requests at once after a restart: one build
+            if _records["rows"] is None and _records.get("task"):      # one is already running, started for the list of years on /ipo
+                await _records["task"]
             if _records["rows"] is None:
                 try:
                     rows, more = await _build_records(store)
@@ -232,7 +237,13 @@ async def crawler_record(store, ig_id: int) -> Optional[Dict[str, Any]]:
                     log.warning("IPO records for the crawler pages not built; this page is looked up on its own", exc_info=True)
     elif time.monotonic() - _records["t"] >= RECORDS_TTL_S and not _records.get("task"):
         _records["task"] = asyncio.create_task(_refresh_records(store))
-    rows = _records["rows"]
+    return _records["rows"]
+
+
+async def crawler_record(store, ig_id: int) -> Optional[Dict[str, Any]]:
+    """One IPO's record for its crawler page, None when there is no such IPO. Read from the copy of every IPO's record (held_rows); an id the copy does
+    not hold is looked up on its own, so a new issue has its page before the next rebuild."""
+    rows = await held_rows(store)
     if rows is not None and ig_id in rows:
         return page_record(rows[ig_id], (_records["more"] or {}).get(ig_id), _today())
     async with store.pool.acquire() as conn:
@@ -277,7 +288,7 @@ async def record(request: Request, ig_id: int = Path(..., ge=1, le=10_000_000)) 
 # details. Each calendar row is matched to its IPO record (NSE symbol or BSE code, else the same name with bidding opening within a week), and only what the
 # calendar row lacks is filled in. The record id is added, so the calendar can open the IPO report.
 CAL_RECORDS_SQL = """SELECT ig_id, name, nse, bse, board, sector, issue_price, listing_price, listing_date, subscription, issue_size_cr, gmp, gmp_pct, listed,
-    open_date, close_date, day1_open, day1_close, detail, nse_book FROM ipo_gmp WHERE open_date IS NULL OR open_date > current_date - 400"""
+    history -> -1 ->> 't' AS gmp_at, open_date, close_date, day1_open, day1_close, detail, nse_book FROM ipo_gmp WHERE open_date IS NULL OR open_date > current_date - 400"""
 
 
 def _norm(name: Optional[str]) -> str:
@@ -308,7 +319,9 @@ def complete(cal: Dict[str, Any], r: Dict[str, Any], today: date) -> Dict[str, A
     out["recordId"] = r["ig_id"]
     out["sector"] = cal.get("sector") or r.get("sector") or (det.get("company") or {}).get("sector")
     out["lotSize"] = cal.get("lotSize") or (int(iss["lotSize"]) if iss.get("lotSize") else None)
-    out["issueSizeCr"] = cal.get("issueSizeCr") or iss.get("totalCr") or f(r.get("issue_size_cr"))
+    # The whole issue, as the offer document counts it, comes first: the calendar feed's size leaves out the anchor (and market maker) portion
+    # (Carlsberg India: 2,570.96 there against 3,672.80; Conceptia Technologies: 15.11 against 26,01,600 shares at Rs 81 = 21.07)
+    out["issueSizeCr"] = iss.get("totalCr") or f(r.get("issue_size_cr")) or cal.get("issueSizeCr")
     out["priceLow"] = cal.get("priceLow") or iss.get("priceLow")
     out["priceHigh"] = cal.get("priceHigh") or iss.get("priceHigh")
     if r.get("listed"):
@@ -343,7 +356,7 @@ def complete(cal: Dict[str, Any], r: Dict[str, Any], today: date) -> Dict[str, A
     if dd:
         d["docs"] = dd
     if r.get("gmp") is not None and r.get("gmp_pct") is not None:
-        d["gmp"] = {"rupees": f(r["gmp"]), "pct": f(r["gmp_pct"]), "source": SOURCE_NAME}
+        d["gmp"] = {"rupees": f(r["gmp"]), "pct": f(r["gmp_pct"]), "source": SOURCE_NAME, **({"asOf": r["gmp_at"]} if r.get("gmp_at") else {})}
     out["details"] = d
     return out
 

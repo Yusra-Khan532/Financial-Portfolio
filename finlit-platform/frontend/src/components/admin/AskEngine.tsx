@@ -21,7 +21,8 @@ export type EngineState = { mode: Mode; share: number; fallback: boolean; openai
   shares?: Record<EngineId, number>; routes?: Record<string, EngineId>; order?: EngineId[]; budgets?: Partial<Record<EngineId, number>>;
   updatedBy?: string | null; updatedAt?: string | null; keys: Partial<Record<EngineId, boolean>>; claudeModel: string; claudeDefault: string; claudeModels: string[];
   openaiModels: string[]; openaiDefault: string; openaiModelInUse: string; perplexityModels?: string[]; perplexityDefault?: string; perplexityModelInUse?: string;
-  prices: Record<string, Price>; webPrices?: Partial<Record<EngineId, number>>; routeTypes?: string[]; usable?: EngineId[]; today: Partial<Record<EngineId, Day>> };
+  prices: Record<string, Price>; webPrices?: Partial<Record<EngineId, number>>; routeTypes?: string[]; usable?: EngineId[];
+  blocked?: Partial<Record<EngineId, "no_budget" | "spend_unknown" | "budget">>; today: Partial<Record<EngineId, Day>> };
 export type Form = { mode: Mode; share: number; fallback: boolean; openaiModel: string; claudeSelected: string; perplexityModel: string;
   shares: Record<EngineId, number>; routes: Record<string, EngineId>; order: EngineId[]; budgets: Partial<Record<EngineId, number>> };
 
@@ -89,8 +90,10 @@ export function sayMode(f: Pick<Form, "mode" | "share" | "fallback" | "openaiMod
   const order = (f.order ?? ENGINES).map((e) => NAME[e]).join(", then ");
   const back = f.fallback ? (f.order ? ` If an engine fails before it writes anything, the next one answers instead (${order}).` : " If one engine fails before it writes anything, the other answers instead.")
     : " No stand-in: an engine that fails shows the usual error.";
-  const caps = Object.entries(f.budgets ?? {}).filter(([, v]) => (v ?? 0) > 0).map(([e, v]) => `${NAME[e as EngineId]} $${v}`);
-  const cap = caps.length ? ` Daily budgets: ${caps.join(", ")}; at its budget an engine rests until midnight (India time).` : "";
+  const caps = ENGINES.filter((e) => (f.budgets?.[e] ?? 0) > 0).map((e) => `${NAME[e]} $${f.budgets![e]}`);
+  const total = (f.budgets as Record<string, number> | undefined)?.total;
+  const cap = caps.length ? ` Daily budgets: ${caps.join(", ")}; at its budget an engine rests until midnight (India time).`
+    + (total ? ` All engines together stop at $${total} a day.` : "") : " No daily budget is set, so no engine answers: set a daily budget first.";
   if (f.mode === "claude" || f.mode === "openai" || f.mode === "perplexity") return `Every member's question is answered by ${who[f.mode]}.` + back + cap;
   if (f.mode === "both") return `About ${f.share}% of members get ${who.openai} and ${100 - f.share}% get ${who.claude}; a member always gets the same one.` + back + cap;
   if (f.mode === "split") {
@@ -207,14 +210,23 @@ export function AskEngine() {
       </fieldset>
 
       <fieldset className="aeng-box"><legend>Daily budget per engine (US dollars, India time)</legend>
-        <p className="muted aeng-p">At its budget an engine rests until midnight and the next one in the order answers; leave empty for no cap. If every engine is at
-          its budget, the first in the order still answers, so members are never left without an answer.</p>
+        <p className="muted aeng-p">At its budget an engine rests until midnight and the next one in the order answers. An engine with no budget (empty or $0) does
+          not answer at all: set a daily budget first. If no engine with a key may answer, members' answers come from FinLit's own data, without a
+          model: the budget is a hard cap, and members are still never left without an answer. Each engine has its own budget, and all engines
+          together stop at the daily total (empty: the sum of the budgets).</p>
         <div className="aeng-budgets">
+          <label className="aeng-row">All engines together
+            <input type="number" inputMode="decimal" min={0} max={10000} step={0.5} placeholder="Sum of the budgets"
+              value={(f.budgets as Record<string, number>).total ?? ""} aria-label="Daily total for all engines in dollars"
+              onChange={(ev) => { const b = { ...f.budgets } as Record<string, number>; const v = Number(ev.target.value); if (!ev.target.value || !(v > 0)) delete b.total; else b.total = v; set({ budgets: b as Form["budgets"] }); }} />
+            <span className="muted">spent today {usd(ENGINES.reduce((n, e) => n + (s.today[e]?.cost ?? 0), 0))}{(f.budgets as Record<string, number>).total ? ` of $${(f.budgets as Record<string, number>).total}` : ""}</span></label>
           {ENGINES.map((e) => { const spent = s.today[e]?.cost ?? 0, cap = f.budgets[e];
             return <label key={e} className="aeng-row">{NAME[e]}
-              <input type="number" inputMode="decimal" min={0} max={10000} step={0.5} placeholder="No cap" value={cap ?? ""} aria-label={`Daily budget for ${NAME[e]} in dollars`}
+              <input type="number" inputMode="decimal" min={0} max={10000} step={0.5} placeholder="Not set" value={cap ?? ""} aria-label={`Daily budget for ${NAME[e]} in dollars`}
                 onChange={(ev) => { const b = { ...f.budgets }; const v = Number(ev.target.value); if (!ev.target.value || !(v > 0)) delete b[e]; else b[e] = v; set({ budgets: b }); }} />
-              <span className={"muted" + (cap && spent >= cap ? " aeng-bad" : "")}>spent today {usd(spent)}{cap ? ` of $${cap}${spent >= cap ? " (resting)" : ""}` : ""}</span></label>; })}
+              <span className={"muted" + ((cap && spent >= cap) || (s.keys[e] && !cap) ? " aeng-bad" : "")}>spent today {usd(spent)}{cap ? ` of $${cap}${spent >= cap ? " (resting)" : ""}` : ""}
+                {s.keys[e] && !cap ? " · Set a daily budget first: with none, this engine does not answer." : ""}
+                {s.blocked?.[e] === "spend_unknown" ? " · Today's spend cannot be read, so it does not answer." : ""}</span></label>; })}
         </div>
       </fieldset>
 

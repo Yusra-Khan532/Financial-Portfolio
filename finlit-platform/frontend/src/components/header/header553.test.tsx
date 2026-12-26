@@ -100,7 +100,8 @@ describe("the bar: logo, widths, theme, labels (points 1, 6 to 12)", () => {
     for (const b of document.querySelectorAll(".flh-mb")) expect(b.textContent).not.toMatch(/^(?:Pricing|Funds)$/);   // no old "Pricing" link or "Funds" menu
     const right = document.querySelector(".flh-right")!;
     const parts = [...right.children].map((c) => (c.getAttribute("aria-label") ?? c.textContent)!.replace(/^Word of the Day.*/, "Word of the Day") || c.className);
-    expect(parts).toEqual(["Ask FinLit AI", "Word of the Day", "flh-div", "Switch to dark theme", "Sign in", "Start free"]);
+    expect(parts).toEqual(["Ask FinLit AI", "Word of the Day", "flh-div", "Switch to dark theme", "Pricing", "Sign in", "Start free"]);
+    expect(screen.getByRole("link", { name: "Pricing" }).getAttribute("href")).toBe("/#pricing");   // task #926: the redesigned landing page's own button; no other page has it
     expect(screen.getByRole("link", { name: "Sign in" }).getAttribute("href")).toBe("/login");
     expect(screen.getByRole("link", { name: "Start free" }).getAttribute("href")).toBe("/login?mode=signup");
     expect(screen.getByRole("button", { name: /^Search companies, funds, indices.*(Ctrl K|⌘K)$/ })).toBeTruthy();
@@ -295,14 +296,15 @@ describe("Plans (points 18 to 21, 61)", () => {
     fireEvent.click(within(screen.getByRole("dialog", { name: "Menu" })).getByRole("button", { name: "Plans" }));
     expect([...document.querySelectorAll(".flh-pm .is-mine")].map((a) => a.textContent)).toEqual(["GoldYOUR PLAN"]);
   });
-  it("'Plans', never 'Pricing': the header, the phone menu and the footers", () => {
-    show("/");
+  it("'Plans', never 'Pricing': the header, the phone menu and the footers (but for the landing page's one button, task #926)", () => {
+    show("/plans");
     expect(screen.getByRole("button", { name: "Plans" })).toBeTruthy();
     expect(document.body.textContent).not.toContain("Pricing");
     const layout = readFileSync(join(__dirname, "..", "Layout.tsx"), "utf8"), mobile = readFileSync(join(__dirname, "..", "mobile", "MobileApp.tsx"), "utf8");
-    expect(layout.match(/<Link to="\/plans">Plans<\/Link>/g)).toHaveLength(2);
+    expect(layout.match(/<Link to="\/plans">Plans<\/Link>/g)).toHaveLength(1);   // the full footer; the landing page's opens its own plans view (LandingFootLinks)
     expect(mobile).toMatch(/<Link to="\/plans">Plans<\/Link>/);
     expect(layout + mobile).not.toMatch(/>Pricing</);
+    expect(readFileSync(join(__dirname, "SiteHeader.tsx"), "utf8").match(/>Pricing</g)).toHaveLength(1);
   });
 });
 

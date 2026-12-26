@@ -1,0 +1,26 @@
+{
+ "captured_from": "main 965d898ba, ASK_EXPLAIN unset",
+ "cases": {
+  "have": {
+   "q": "What is the implied volatility of Infosys options before results?",
+   "rung": "have",
+   "text": "FinLit does not hold a figure that answers this directly on \"What is the implied volatility of Infosys options before results?\": it may not be in the filings and data FinLit keeps, or FinLit could not read it just now. Nothing is guessed. The nearest figures FinLit has are on these pages:\n- FinLit Learn (sector, industry and economy documents): finlitventures.com/learn\nAsk about one company, one figure or one period, and FinLit answers from the figures it holds."
+  },
+  "have_meaning": {
+   "q": "What is implied volatility?",
+   "rung": "have",
+   "text": "FinLit does not hold a figure that answers this directly on \"What is implied volatility?\": it may not be in the filings and data FinLit keeps, or FinLit could not read it just now. Nothing is guessed. The nearest figures FinLit has are on these pages:\n- FinLit Learn (sector, industry and economy documents): finlitventures.com/learn\nAsk about one company, one figure or one period, and FinLit answers from the figures it holds."
+  },
+  "data": {
+   "q": "How is cement demand doing?",
+   "rung": "data",
+   "text": "Here is what FinLit's own data shows on this, each with its source (answered from FinLit's data, without a written answer):\n\nFrom FinLit Learn:\n- 41 listed cement companies are worth ₹4,21,000 Cr; cement demand grew 6% in the quarter. (FinLit Learn: Cement & Cement Products › Key highlights · 18 Dec 2026, finlitventures.com/learn/sectors/construction-materials/cement-cement-products?view=full#key)"
+  }
+ },
+ "bare_card": {
+  "q": "How is TCS doing?",
+  "rung": "data",
+  "text": "Here is what FinLit's own data shows on this, each with its source (answered from FinLit's data, without a written answer):\n\n**Tata Consultancy Services** (TCS), Information Technology · IT - Software\n- Price: ₹4,124 (-0.42% on the day), as of 2026-12-17 (FinLit's TCS company page, finlitventures.com/stocks/TCS)\n- 52-week range: ₹3,311 to ₹4,592 (FinLit's TCS company page, finlitventures.com/stocks/TCS)\n- Key figures: P/E 29.4x (TTM); ROE 51.2% (FY2026) (FinLit's TCS company page, finlitventures.com/stocks/TCS)\n- Price returns: 1Y +8.3% (FinLit's TCS company page, finlitventures.com/stocks/TCS)\n- FinLit Prism: 81 of 100 (Strong) (FinLit's TCS company page, finlitventures.com/stocks/TCS)\nSource: FinLit's TCS company page (finlitventures.com/stocks/TCS), as of 2026-12-17.",
+  "captured": "main 6cb245d56, 26 Dec 2026 (B7, before the one-company default)"
+ }
+}

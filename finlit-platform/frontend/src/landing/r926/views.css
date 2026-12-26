@@ -1,0 +1,118 @@
+/* Task #926: the few styles of the redesigned landing page that the pack's scripts wrote on the elements themselves (behaviour.js gives them classes
+   instead). Everything else is in landing.css, which is generated from the pack. Works only while one of the three views is open. */
+:where(html.lp926) .rd-kdot.l9-q, :where(html.lp926) .rd-arcsvg .l9-q {
+  --l926-pillar: #2E8A5F;
+}
+:where(html.lp926) .rd-kdot.l9-l, :where(html.lp926) .rd-arcsvg .l9-l {
+  --l926-pillar: #1F8A78;
+}
+:where(html.lp926) .rd-kdot.l9-u, :where(html.lp926) .rd-arcsvg .l9-u {
+  --l926-pillar: #3E9C6E;
+}
+:where(html.lp926) .rd-kdot.l9-a, :where(html.lp926) .rd-arcsvg .l9-a {
+  --l926-pillar: #C9A24E;
+}
+:where(html.lp926) .rd-kdot.l9-h, :where(html.lp926) .rd-arcsvg .l9-h {
+  --l926-pillar: #6B7A90;
+}
+html:where(.lp926) body .fx .l9-kgrid .rd-kdot:is(.l9-q, .l9-l, .l9-u, .l9-a, .l9-h) { background: var(--l926-pillar); }
+:where(html.lp926) .rd-arcsvg :is(.l9-cn, .l9-nd, .l9-pr) { stroke: var(--l926-pillar); }
+html:where(.lp926)[data-theme="light"] .rd-arcsvg {
+  --l926-arc1: rgba(31, 107, 73, .42);
+  --l926-arc2: rgba(184, 137, 43, .55);
+}
+html:where(.lp926)[data-theme="dark"] .rd-arcsvg {
+  --l926-arc1: rgba(143, 217, 181, .45);
+  --l926-arc2: rgba(232, 196, 106, .6);
+}
+:where(html.lp926) .rd-arcsvg .l9-g1 { stop-color: var(--l926-arc1); }
+:where(html.lp926) .rd-arcsvg .l9-g2 { stop-color: var(--l926-arc2); }
+/* The example tables in the pictures are plain: the site's own table look (a sticky, filled first column, centred cells, a rule under each row) is for
+   its data tables, and the pack's preview did not have it. */
+html.lp926[data-theme] main .fx .cc-t :is(th, td) { position: static; z-index: auto; background: none; letter-spacing: normal; text-align: right !important; border-bottom-width: 0; }
+html.lp926[data-theme] main .fx .cc-t :is(th, td):first-child { text-align: left !important; }
+/* The pack's preview had none of the site's general rules inside its new sections (".fx"). Where one of them reaches a picture there, it is put back:
+   figures as wide as the pack sets them (the site makes every figure the same width), and the "down" lists, which the site's report styles lay out as a grid. */
+html:where(.lp926) body :where(.fx *) { font-variant-numeric: var(--l926-num, lining-nums tabular-nums) !important; }
+html:where(.lp926) body .l9-wqs3.dn { display: block; }
+html:where(.lp926) body .l9-wqs3.dn > em { display: inline; }
+/* In the pack these site rules win over its own, so the approved page shows them */
+html.lp926 main #platform:not(.fx *) { padding-top: 64px !important; }
+@media (min-width: 1100px) { html.lp926 main #platform:not(.fx *) { padding-top: 36px !important; } }
+@media (max-width: 760px) { html.lp926 main #platform:not(.fx *) { padding-top: 40px !important; } }
+html.lp926 main :is(#platform, #scores) .xt-head > p.xt-pill { margin-bottom: 0 !important; }
+html:where(.lp926) main .fx-back { color: inherit; }
+html:where(.lp926) main button.fx-biz-b { font: inherit; color: inherit; }
+@media (max-width: 860px) { html.lp926 .ma-foot a.fx-cmpbtn { font-weight: var(--ui-fw-medium); line-height: 1; } }
+/* Nothing in the pack may keep moving for a reader who asked for less motion */
+@media (prefers-reduced-motion: reduce) { html.lp926 body main .fx .l9-kgrid.l9-kgrid .l9-kin.l9-kin, html.lp926 body main .w_nt.w_nt { animation: none !important; } }
+/* Places where the pack's own page falls short of the task's written rules; the rule is quoted */
+/* 4.3 "a pause button stops every loop in the panel": the badge's rings and mark too */
+html.lp926 body main .l9-rl.l9-paused :is(*, *::before, *::after) { animation-play-state: paused !important; }
+/* 4.4 "makes its connector and spoke solid" */
+html:where(.lp926) .rd-arcsvg[data-on="q"] .l9-sp.l9-q, html:where(.lp926) .rd-arcsvg[data-on="l"] .l9-sp.l9-l, html:where(.lp926) .rd-arcsvg[data-on="u"] .l9-sp.l9-u, html:where(.lp926) .rd-arcsvg[data-on="a"] .l9-sp.l9-a, html:where(.lp926) .rd-arcsvg[data-on="h"] .l9-sp.l9-h { stroke-dasharray: none !important; }
+/* 4.7 "a small 3 px nudge moves through them every 2 s": the third one in its turn, not together with the first */
+html.lp926 body main .fx .w_nt.w_pr { animation-delay: 4s !important; }
+/* 4.7 "chart labels are at least 11.5 px" on phones: behaviour.js works the size out from how small the chart is drawn,
+   and the longer labels may use the chart's own margin */
+@media (max-width: 760px) {
+  html.lp926 body main #watch svg text { font-size: var(--ui-fs-l926-label, 11.5px) !important; }
+  html:where(.lp926) .l9-mch .l9-grid text { transform: translateY(calc((11.5px - var(--ui-fs-l926-label, 11.5px)) * .7)); }
+  html:where(.lp926) .l9-mch .l9-xl text { transform: translateY(calc((var(--ui-fs-l926-label, 11.5px) - 11.5px) * .4)); }
+  html.lp926 body main #watch svg:is(.l9-mch, .l9-mcb2) { overflow: visible; }
+}
+/* 4.9 "On touch screens, the tag's hit area is 44 px tall" */
+@media (pointer: coarse) { html.lp926 body main .rd-dsc.rd-dsc::after { inset: 50% 0 auto !important; height: 44px; transform: translateY(-50%); } }
+/* 3 "Every tap target is at least 44 px tall on touch screens": the look stays, the area that answers a finger grows */
+@media (pointer: coarse) {
+  html.lp926 :is(.flh-bar > :is(a, button), .nx-more, .fx-crumb a, .fx-back, .ch-rd, .fx-biz-e) { position: relative; }
+  html.lp926 :is(.flh-bar > :is(a, button), .nx-more, .fx-crumb a, .fx-back, .ch-rd, .fx-biz-e)::after { content: ""; position: absolute; inset: 50% 0 auto; height: 44px; transform: translateY(-50%); }
+  html.lp926 body footer :is(.ma-foot > :is(a, button), .fsoc.fsoc-ph .fsoc-b) { height: auto !important; min-height: 44px !important; }
+}
+/* 3 "Keyboard focus shows a 2 px mint ring", everywhere on the three views (the search box shows it around the whole box); on the light page the pack's
+   own darker green, which can be seen on cream */
+html.lp926 main .hh { --l926-ring: var(--rd-mint); }
+html.lp926[data-theme="light"] main .hh { --l926-ring: var(--gain); }
+html.lp926 body main .hh.hh.hh :is(a, button, summary, input, select, textarea, [tabindex]):focus-visible, html.lp926 body main :is(#prism, #mf-score).hpz .hpz-feat.hpz-feat:focus-visible { outline: 2px solid var(--l926-ring) !important; outline-offset: 2px; }
+html.lp926 body main .hh.hh.hh .lp-co-box input:focus-visible { outline: none !important; }
+html.lp926 body main .hh .lp-co-box:has(input:focus-visible) { outline: 2px solid var(--l926-ring); outline-offset: 2px; }
+/* Speed: a section far below the screen is not worked out until the reader comes near it (the page has 4,500 elements, four times the old one's). The
+   heights hold its place until then, so the scroll bar and links to a section stay right; they are the sections' measured heights at each width. */
+html.lp926 main :is(#problem, #scores, #ai, #watch, #platform, #start) { content-visibility: auto; contain-intrinsic-height: auto var(--l926-tall); }
+html.lp926 main #problem { --l926-tall: 1870px; } html.lp926 main #scores { --l926-tall: 3230px; } html.lp926 main #ai { --l926-tall: 2230px; } html.lp926 main #watch { --l926-tall: 4120px; } html.lp926 main #platform { --l926-tall: 1610px; } html.lp926 main #start { --l926-tall: 690px; }
+@media (min-width: 381px) { html.lp926 main #problem { --l926-tall: 1790px; } html.lp926 main #scores { --l926-tall: 3060px; } html.lp926 main #ai { --l926-tall: 2010px; } html.lp926 main #watch { --l926-tall: 3960px; } html.lp926 main #platform { --l926-tall: 1430px; } html.lp926 main #start { --l926-tall: 655px; } }
+@media (min-width: 480px) { html.lp926 main #problem { --l926-tall: 1620px; } html.lp926 main #scores { --l926-tall: 2690px; } html.lp926 main #ai { --l926-tall: 1650px; } html.lp926 main #watch { --l926-tall: 3820px; } html.lp926 main #platform { --l926-tall: 1290px; } html.lp926 main #start { --l926-tall: 640px; } }
+@media (min-width: 761px) { html.lp926 main #problem { --l926-tall: 1450px; } html.lp926 main #scores { --l926-tall: 2980px; } html.lp926 main #ai { --l926-tall: 1170px; } html.lp926 main #watch { --l926-tall: 3410px; } html.lp926 main #platform { --l926-tall: 1750px; } html.lp926 main #start { --l926-tall: 525px; } }
+@media (min-width: 1000px) { html.lp926 main #problem { --l926-tall: 1580px; } html.lp926 main #scores { --l926-tall: 2680px; } html.lp926 main #ai { --l926-tall: 1120px; } html.lp926 main #watch { --l926-tall: 3400px; } html.lp926 main #platform { --l926-tall: 1290px; } html.lp926 main #start { --l926-tall: 580px; } }
+@media (min-width: 1090px) { html.lp926 main #problem { --l926-tall: 1562px; } html.lp926 main #scores { --l926-tall: 2008px; } html.lp926 main #ai { --l926-tall: 1164px; } html.lp926 main #watch { --l926-tall: 3296px; } html.lp926 main #platform { --l926-tall: 1206px; } html.lp926 main #start { --l926-tall: 544px; } }
+@media (min-width: 1200px) { html.lp926 main #problem { --l926-tall: 1610px; } html.lp926 main #scores { --l926-tall: 1860px; } html.lp926 main #ai { --l926-tall: 1110px; } html.lp926 main #watch { --l926-tall: 2035px; } html.lp926 main #platform { --l926-tall: 1010px; } html.lp926 main #start { --l926-tall: 570px; } }
+@media print { html.lp926 main :is(#problem, #scores, #ai, #watch, #platform, #start) { content-visibility: visible; } }
+/* The fade-in delay belongs to the part itself. Inherited, every change of it restyled all that is inside, 1,100 lines of the documents wall among it. */
+@property --sxd { syntax: "<time>"; inherits: false; initial-value: 0ms; }
+/* The wall's rows (1,100 elements) are worked out one per frame after the first view, not all with it (behaviour.js, "the wall"). Their frames have their
+   own heights, so nothing moves when a row comes. */
+html.lp926 #problem :is(.rr-mv, .rc-mv):not([data-drawn]) { content-visibility: hidden; contain-intrinsic-height: 58px; }
+html.lp926 #problem .rc-mv:not([data-drawn]) { contain-intrinsic-height: 458px; }
+@media print { html.lp926 #problem :is(.rr-mv, .rc-mv):not([data-drawn]) { content-visibility: visible; } }
+/* The Feedback tab: the site keeps 36 px clear for it on every page from 861 px (styles/pagefeedback.css). From 1300 px these views end before the tab
+   anyway (12 px of air at 1300, 82 at 1440), so there they keep the pack's own, even gutters. */
+@media (min-width: 1300px) {
+  html.lp926 body:has(.pf-tab) #main#main .wrap:not(.wrap .wrap) { padding-right: 20px; }
+  html.lp926 body:has(.pf-tab) #main#main :is(#prism, #mf-score) > .wrap:not(.wrap .wrap) { padding-right: 26px; }
+}
+/* The buttons that play a tool's video from the keyboard cannot be seen; their one-line names must not make the tool column wider than the pack's */
+html.lp926 .lp-ex-t > button.lp-vk { contain: inline-size; }
+/* 320 to 342 px: the site's phone header is 342 px wide at its smallest, so the page moved sideways. Closer together, it fits from 320 px. */
+@media (max-width: 345px) {
+  html.lp926 body .top.flh.is-phone > .flh-bar { padding-inline: 4px; column-gap: 2px; }
+  html.lp926 body .top.flh.is-phone :is(.flh-btn.flh-free, .flh-ai) { padding-inline: 6px; }
+}
+/* Small words that can be read (WCAG AA, 4.5 to 1; e2e/axe_audit.mjs guards it): the approved colours gave 2.9 for the tag on a light picture, 4.0 for one
+   green figure on a light card and 4.3 for the FinLit chips of the Compare page. Each is only as much stronger as it has to be. */
+html.lp926 {
+  --l926-chip: #2B8259;
+  --l926-up: #1A6C4A;
+}
+html.lp926[data-theme="light"] body main .rd-dsc:not(.rd-bar, .rd-in) { opacity: 1; }
+html.lp926[data-theme="dark"] body main b[data-rx="c33"] { color: var(--l926-up) !important; -webkit-text-fill-color: var(--l926-up) !important; }
+html.lp926[data-theme="dark"] body #cmphub#cmphub :is(.ch-th .ch-fl, .ch-vs b) { background: var(--l926-chip); }

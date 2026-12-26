@@ -218,20 +218,24 @@ WEB_COMMAND_TIMEOUT_S = 10.0
 JOB_COMMAND_TIMEOUT_S = 120.0
 WEB_CONNECT_TIMEOUT_S = 15.0
 JOB_CONNECT_TIMEOUT_S = 60.0
+# A command an operator runs by hand (docker exec, no FINLIT_JOB_NAME) got the website's 10 s: finedge-ask-again's dry run ended on a TimeoutError on the
+# live server (23 Dec 2026, for #899). The worker commands that read the whole FinEdge capture ask for this instead (worker.BY_HAND_LONG).
+BY_HAND_COMMAND_TIMEOUT_S = 300.0
 
 
 def is_job_process() -> bool:
     return bool(os.getenv("FINLIT_JOB_NAME", "").strip())
 
 
-def command_timeout() -> float:
+def command_timeout(by_hand: Optional[float] = None) -> float:
+    """`by_hand`: the limit of a command run by hand (not by the job runner). The setting overrides it, and a job process keeps its own."""
     raw = os.getenv("FINLIT_DB_COMMAND_TIMEOUT", "").strip()
     try:
         if raw and float(raw) > 0:
             return float(raw)
     except ValueError:
         pass
-    return JOB_COMMAND_TIMEOUT_S if is_job_process() else WEB_COMMAND_TIMEOUT_S
+    return JOB_COMMAND_TIMEOUT_S if is_job_process() else by_hand or WEB_COMMAND_TIMEOUT_S
 
 
 def connect_timeout() -> float:
@@ -384,6 +388,36 @@ def code_version() -> str:
     return os.getenv("APP_VERSION") or "unknown"
 
 
+def own_nse_codes(records: List[tuple], isins: Dict[str, set]) -> Dict[str, str]:
+    """Task #936: {symbol: the NSE code the provider gave it} for the rows whose code is another share's. The provider gives GATECHDVR, a second share
+    with its own ISIN, the code of GATECH; prices, end-of-day files, ISINs and holdings are matched by that code, so GATECHDVR showed GATECH's price.
+    Only when the exchange's list says so: the symbol itself trades on NSE today, and with another ISIN than the code's. So a renamed company's old row
+    (its symbol no longer trades), a BSE-only row, and every row when the list is empty or lacks an ISIN keep the code they were given. Pure."""
+    out = {}
+    for sym, _name, nse, *_ in records:
+        code = str(nse or "").upper()
+        mine, theirs = isins.get(sym), isins.get(code)
+        if code and code != sym and mine and theirs and not mine & theirs:
+            out[sym] = str(nse)
+    return out
+
+
+async def _with_own_nse_codes(conn, records: List[tuple]) -> List[tuple]:
+    """The import's (symbol, name, nse, bse, consolidated) rows, each second share with its own symbol as its NSE code (own_nse_codes)."""
+    from .dhan import EQUITY_SERIES
+    asked = {x for r in records if r[2] and str(r[2]).upper() != r[0] for x in (r[0], str(r[2]).upper())}
+    if not asked:
+        return records
+    isins: Dict[str, set] = {}
+    for r in await conn.fetch("SELECT symbol, isin FROM dhan_instruments WHERE exch = 'NSE' AND symbol = ANY($1::text[]) AND series = ANY($2::text[]) "
+                              "AND isin <> ''", sorted(asked), list(EQUITY_SERIES)):
+        isins.setdefault(r["symbol"], set()).add(r["isin"])
+    given = own_nse_codes(records, isins)
+    for sym, old in sorted(given.items()):
+        log.info("companies: %s trades on NSE as a share of its own; the provider's NSE code for it, %s, is not used", sym, old)
+    return [(r[0], r[1], r[0], *r[3:]) if r[0] in given else r for r in records]
+
+
 # Each company's ISIN, the same way the search list finds it: Dhan's NSE instrument (the EQ series first), else its BSE instrument, else the fund
 # disclosure files' ISIN -> symbol list.
 COMPANY_ISIN_SQL = """
@@ -412,16 +446,17 @@ class Store:
 
     @classmethod
     async def connect(cls, settings: Optional[Settings] = None, migrate: bool = False, acquire_timeout: Optional[float] = None, idle_seconds: float = IDLE_CONNECTION_SECONDS,
-                      patient: bool = False) -> "Store":
+                      patient: bool = False, by_hand_timeout: Optional[float] = None) -> "Store":
         """`acquire_timeout`: the API passes a few seconds so a stalled database answers 503 instead of hanging; jobs wait as long as needed.
-        `patient`: the website's pool, which tries once more before a 503 (see WEB_ACQUIRE_RETRY_S)."""
+        `patient`: the website's pool, which tries once more before a 503 (see WEB_ACQUIRE_RETRY_S).
+        `by_hand_timeout`: the statement limit of a long command run by hand (see command_timeout)."""
         settings = settings or get_settings()
         dsn, extra = prepare_dsn(settings.database_url)
         # min_size=0 and a 30 s idle lifetime: asyncpg never closes the last "floor" connection of a pool (min_size>=1), so a web server or a job pool with
         # min_size=1 kept one connection open for ever and a serverless database (Neon) could not suspend. Now the pool holds no connection while nothing runs,
         # and nothing connects at start-up (the first query does).
         pool = _Pool(dsn, connection_class=asyncpg.Connection, record_class=asyncpg.Record, init_size=None, min_size=0, max_size=pool_size(), max_queries=50000,
-                     loop=None, connect=None, setup=None, init=None, reset=None, max_inactive_connection_lifetime=idle_seconds, command_timeout=command_timeout(), timeout=connect_timeout(),
+                     loop=None, connect=None, setup=None, init=None, reset=None, max_inactive_connection_lifetime=idle_seconds, command_timeout=command_timeout(by_hand_timeout), timeout=connect_timeout(),
                      server_settings={**SERVER_SETTINGS, **extra.pop("server_settings", {}), "application_name": connection_label()}, **extra)
         pool.acquire_timeout = acquire_timeout
         pool.patient = patient
@@ -1017,6 +1052,7 @@ class Store:
         records = [(str(r["symbol"]).upper(), r.get("name") or r["symbol"], r.get("nse_code"), r.get("bse_code"),
                     bool(r.get("consolidated_ind", True))) for r in rows if r.get("symbol")]
         async with self.pool.acquire() as conn:
+            records = await _with_own_nse_codes(conn, records)
             full = await company_names.full_names(conn, [(s, n, nse, bse) for s, n, nse, bse, _c in records])
             await conn.executemany(
                 """INSERT INTO companies(symbol, name, nse_code, bse_code, has_consolidated, provider_name) VALUES($1, $2, $3, $4, $5, $6)
@@ -1678,6 +1714,14 @@ class Store:
             hit = own_guard(bytes(hit[0]), hit[1])
         if section in ("financials", "ratios", "summary"):
             hit = await Store._lender_restated(self, symbol, statement, section, hit)   # called on the class: test doubles of the store keep working
+        if section in ("ratios", "summary"):      # task #935: the few companies whose share count was settled from a filing (a dictionary lookup for every other)
+            from . import settled_shares
+            if settled_shares.covers(symbol):
+                try:
+                    summ = await self._section_stored(symbol, statement, "summary") if section == "ratios" else None
+                    hit = settled_shares.guard_body(section, bytes(hit[0]), hit[1], symbol, bytes(summ[0]) if summ else None)
+                except Exception:   # never fail a read over this
+                    log.exception("settled share count skipped for %s", _loggable(symbol))
         return hit
 
     _LENDER_SEEN: Dict[tuple, bool] = {}

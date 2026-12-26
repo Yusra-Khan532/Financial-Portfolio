@@ -434,6 +434,7 @@ FUNDS_GATE = Gate("FUND_LOADS_ENABLED", "ETF and fund loads are switched off: se
 #   database   works on tables already held, no provider calls
 #   measured   no hard bound known: the typical run is far below the limit, and the early warning (status.near_limit) tells the admin before it nears it
 LIMIT_POLICY: Dict[str, str] = {
+    "filing-intake": "fixed: at most ten small platform requests a run (today, the three days before on the day's first run, 19 to 24 Dec once), each bounded by the platform client's own timeout, then a few database writes; no file is read; a run cut short loses nothing, the next run asks the same days again (limit 8)",
     "forecast-calibrate": "database: stored financials and the screener table only, no provider calls; measured 2.9 s of testing for 1,149 companies on a local copy (limit 15), one transaction at the end",
     "learn-docs": "database: the Learn docs written again from the package's own files and FinLit's tables (one transaction, no provider calls); measured in seconds (limit 10)",
     "promise-tracker": "deadline: starts no new company after --max-minutes 10 (limit 20) and records what it checked; database reads and one transaction per company",
@@ -515,7 +516,7 @@ LIMIT_POLICY: Dict[str, str] = {
     "universe": "fixed: one provider list, Sundays only",
     "indices": "fixed: one membership list per index; measured about 6 s",
     "integrity": "fixed: a sample of at most 40 companies, one provider call each; measured about 25 s",
-    "data-checks": "deadline: no new company after --max-minutes 6 (limit 12); 20 companies, 20 funds and at most 20 corporate actions, a few stored rows each and at most 3 Upstox calls a company when a token is set; read-only",
+    "data-checks": "deadline: no new company after --max-minutes 6 (limit 12); 20 companies, 20 funds and at most 20 corporate actions, a few stored rows each and at most 3 Upstox calls a company when a token is set; then every company's share count (task #935), 100 at a time for at most 3 of those minutes; read-only",
     "logos": "measured: about 132 s against a 30-minute limit; the early warning watches it",
     "macro": "measured: about 50 s against a 20-minute limit; the early warning watches it",
     "macro-outlook": "database: scores 35 sectors from tables already held, no provider calls; measured about 5 s",
@@ -576,7 +577,9 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         # ---------------------------------------------------------------- prices and alerts
         Job("quotes", ("refresh-quotes", "--max-minutes", "7"), priority=4, max_runtime_min=10, weight_mb=210, honours_pause=False, stall_min=10,
             interval_min=qe, interval_idle_min=15, interval_market=True, visitor_gate="visitor_or_alerts", owns=("quotes",),
-            catchup=False, what="live prices into stored summaries: every minute while a visitor is on the site, every 15 minutes when only member alerts need them"),
+            # 24 Dec 2026: the last run was at 14:03 and none came before 15:45, so every company page kept the 14:03 price after the close (listing writes
+            # another table). One run a weekday after the session, visitors or not, is owed until it succeeds: the closing prices.
+            daily_at=(15, 47), day_rule=_weekdays, catchup=False, what="live prices into stored summaries: every minute while a visitor is on the site, every 15 minutes when only member alerts need them, and once after the close"),
         Job("scores-live", ("refresh-scores-live", "--max-minutes", "10"), priority=7, max_runtime_min=15, weight_mb=420, honours_pause=False, stall_min=10, probe="scores-live", min_gap_min=3,
             windows=(W("MORNING", 6),), catchup=False, owns=("score_lag",),
             what="real-time scores: the FinLit Prism rating of every company whose results were just stored, recalculated within minutes, one at a time (docs/REALTIME-SCORES.md)"),
@@ -867,7 +870,10 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="FinLit's own vectors (task #759, docs/finlit-ai/PLAN.md B1): every FinLit Learn piece (task #760: the sections cut at their sub-"
                  "headings, at most half of a run while passages wait) and every kept filing passage embedded on our own server by the small open "
                  "model already in the image (bge-small-en-v1.5, int8), the retrieval test's pages first; night shift "
-                 "only, stops when the server's free memory is low; the weekly retrieval test compares them with Perplexity's"),
+                 "only, stops when the server's free memory is low; the weekly retrieval test compares them with Perplexity's. Task #899: the "
+                 "free Learn pieces are also made on GitHub's free machines (the offload own-embed-learn, the same model and code); while those "
+                 "results are inside their 30-hour promise and at most one offload run (8,000 pieces) waits, this job leaves the free pieces out "
+                 "(passages and paid pieces as before); with more waiting it reads every piece from the other end of its order"),
         # task #767 (FinLit AI plan B3): the answer cards of the 500 questions asked most, built from the Glossary and the Learn docs for both Learn
         # tiers and kept in Redis until after the next night, so they answer at once. Light: database reads and Redis writes only, no model, no
         # provider (measured 18 Dec 2026 on a copy of the full library, 383 docs: 161 MB peak, the same as the job process doing nothing, so the
@@ -941,6 +947,18 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "source with when it was first seen; counts, companies and delay from the exchange's time per day and source, what one source "
                  "has that the other has not, and the verdict on switching Announcements (the team switches it in Console > Data source); "
                  "every hour 16:00 to 02:00 IST and at 08:00 (/api/jobs/filing-feed)"),
+        # for #899 (the coordinator's decision of 21 Dec 2026): Announcements is on FinLit Data since 21 Dec 00:43 IST, but nothing wrote the
+        # day's filings into the feed in market hours (the check and filing-day keep out of them), so at 10:46 IST the feed had none of 21 Dec.
+        # Light: one small request to the platform and the database, no file read; lower priority than quotes. weight_mb 130: the whole worker
+        # process peaked at 116 MB on a local copy (101 MB of it imports and the database pool) in the heaviest run there is, six days of 3,000
+        # filings each (the day's first run with the backfill), plus 10%; below the 168 MB the container has free with no job running, so it
+        # never runs alone, and inside market hours stale quotes go before it (tests/test_filing_intake_899.py).
+        Job("filing-intake", ("filing-intake",), cls="light", priority=30, max_runtime_min=8, weight_mb=130, stall_min=6, interval_min=30,
+            interval_market=True, day_rule=_weekdays, sla=Sla("none"), catchup=False, max_attempts=3,
+            what="The day's filings in market hours (for #899): every 30 minutes the FinLit Data platform's announcement list of the day, and each "
+                 "filing of a company FinLit lists that the feed lacks written to it (company, time, category, words and exchange link; no file is "
+                 "read: the words inside stay with filing-text and filing-day after hours); the day's first run also asks the three days before "
+                 "(evening and weekend filings), and 19 to 24 Dec once (the store missed them)"),
         # FinLit AI plan F3 (local modes): each kept document's article from its own sentences by rules, no outside model, compared with the
         # model's article of the same document; database and regular expressions only; at most 40 documents a run in market hours
         # weight_mb 150 (was 200): measured weight with margin (for #899, 22 Dec 2026): p95 109 MB over 4 runs x 1.3; a heavier run raises it again by itself
@@ -1003,7 +1021,9 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "for the EPS the company printed (basic and diluted, consolidated or standalone, with its page), kept only when the filing's own "
                  "profit and share figures bear it out, beside the provider's figure, never over it; then the stored financials section of each "
                  "company read gets its epsReported block afresh; newest first, 20 documents at a time; database only; resumable"),
-        Job("results-reader", ("results-reader", "--max-minutes", "8", "--limit", "120", "--batch", "10"), cls="light", priority=63,
+        # --limit 600 (26 Dec 2026, task #923): 120 filings took 16 s and 9.7 s on the server (24 and 26 Dec), the time went on waiting for a turn; one
+        # filing's pages are in memory at a time, so the peak (86 MB measured) does not grow with the limit; --max-minutes 8 still ends a slow run
+        Job("results-reader", ("results-reader", "--max-minutes", "8", "--limit", "600", "--batch", "10"), cls="light", priority=63,
             max_runtime_min=12, weight_mb=170, stall_min=10, interval_min=60, sla=Sla("hours", 24), resumable=True, catchup=True, max_attempts=5,
             probe="results-reader", min_gap_min=30,
             what="Results reader (task #923, docs/finlit-ai/RESULTS-READER.md): each kept results filing read by rules, no model, for its "
@@ -1013,9 +1033,13 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "column differs (logged in filing_statement_changes); newest first, 10 documents at a time; database only; resumable"),
         Job("news-sentiment", ("score-sentiment", "--max-minutes", "30", "--limit", "40000"), cls="bulk", priority=44, max_runtime_min=40, weight_mb=550,
             stall_min=20, windows=(W("NIGHT", 20), W("MORNING", 14)), interval_min=180, sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=5,
+            probe="news-sentiment",
             what="News sentiment (task #365): scores every news item and exchange filing not scored yet with the financial-news language model "
                  "(finlit/sentiment.py: an int8 ONNX DistilRoBERTa, one thread, about 300 MB), newest first, up to 40,000 a run; the score is "
-                 "P(positive) - P(negative) from -1 to +1. Database only; continues where it stopped"),
+                 "P(positive) - P(negative) from -1 to +1. Database only; continues where it stopped. Task #899: the fallback of the offload "
+                 "news-sentiment (GitHub's free machines, the same model): while those results are inside this job's 30-hour promise and at "
+                 "most one offload run (12,000 items) waits, it scores nothing and finishes at once, and its every-3-hours runs are held by its "
+                 "probe; with more waiting it scores too, oldest first (the offload reads newest first)"),
         Job("market-mood", ("refresh-market-mood",), priority=30, max_runtime_min=10, weight_mb=520, stall_min=10,
             interval_min=30, active_hours=(6, 23), sla=Sla("active", 2.0), catchup=False,
             what="Trading Lab Market mood: world headlines from Google News for eight topics that move Indian markets (the Fed, crude, the rupee, "
@@ -1171,7 +1195,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="the company report PDFs an administrator asked for in Console > Data source: FinEdge, the FinLit Data platform and the comparison (report_job.py)"),
         # Launch pipeline L9 (task #675): three read-only data checks, once a night after the integrity audit's lane opens (finlit/datachecks.py).
         Job("data-checks", ("audit-data-checks", "--max-minutes", "6"), cls="audit", priority=64, max_runtime_min=12, weight_mb=80, windows=(W("NIGHT", 20),),
-            sla=Sla("hours", 30), what="L9 data checks: 20 companies against a second source, splits and bonuses end to end, last-updated dates (Console > Data health)"),
+            sla=Sla("hours", 30), what="L9 data checks: 20 companies against a second source, splits and bonuses end to end, last-updated dates, every company's market value against the share count held (Console > Data health)"),
         Job("integrity", ("audit-integrity",), cls="audit", priority=63, max_runtime_min=25, weight_mb=190, ok_exit=(0, 1), windows=night_morning, sla=Sla("hours", 30),
             what="nightly data integrity sample"),
         Job("logos", ("refresh-logos",), priority=80, max_runtime_min=30, weight_mb=170, windows=(W("NIGHT", 20),), sla=Sla("hours", 60), what="company and fund-house logos"),

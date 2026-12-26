@@ -24,7 +24,8 @@ export function CompaniesPage() {
   const kept = useKeptText(idx, "these companies");   // task #922: the server's own list until the data is in
   const groups = useMemo(() => {
     const g: Record<string, { symbol: string; name: string; sector: string }[]> = Object.fromEntries(KEYS.map((k) => [k, []]));
-    (idx.data?.rows ?? []).forEach((r, i) => { const s = idx.data?.sec?.[i] ?? -1; g[letterOf(r[1])].push({ symbol: r[0], name: r[1], sector: s >= 0 ? idx.data?.sectors?.[s] ?? "" : "" }); });
+    (idx.data?.rows ?? []).forEach((r, i) => { if (/-RE\d*$/i.test(r[0])) return;   // task #917: a rights entitlement is not a company (screener/trading.py)
+      const s = idx.data?.sec?.[i] ?? -1; g[letterOf(r[1])].push({ symbol: r[0], name: r[1], sector: s >= 0 ? idx.data?.sectors?.[s] ?? "" : "" }); });
     KEYS.forEach((k) => g[k].sort((a, b) => a.name.localeCompare(b.name)));
     return g;
   }, [idx.data]);
