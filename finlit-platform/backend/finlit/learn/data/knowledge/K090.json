@@ -1,0 +1,3527 @@
+{
+ "schema": 1,
+ "doc_id": "K090",
+ "path": "/learn/knowledge/ipo-and-capital-raising/ipo-price-band-and-cut-off-price",
+ "title": "IPO Price Band and Cut-off Price",
+ "category": "IPO, Primary Markets & Capital Raising",
+ "sub": "How an IPO's floor and cap are set, and what a bid at cut-off, at the cap, at a lower price or at several prices does to a retail applicant's money.",
+ "as_of": "2026-12-24",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "India's main board rules put the top of an IPO's price band between 105% and 120% of the bottom; a retail bid at cut-off has the top price blocked and is charged the final price.",
+   "body_html": "\n<p>A share sold in a book-built IPO reaches the public with two prices attached instead of one. The lower is the floor price and the upper is the cap price. Together they are the <b>price band</b>. Bids come in between the two, and one final price is fixed after bidding ends. Two questions follow: how were those numbers set, and what does each choice between them do to the applicant's money?</p>\n<p>The first question has a short legal answer. The issuer announces the band at least two working days before the issue opens. The cap can be at most 120% of the floor. On the main board it has to be at least 105% of it, a rule that started on 14 January 2022. Neither the floor nor the final price can be below the face value of the share. The rules read for this document contain no formula for the level of the band. They ask instead for facts beside it, such as the price-earnings ratio at both ends and the average price in certain earlier deals.</p>\n<p>The second question turns on one box. On the main board, a retail individual investor, someone bidding for not more than ₹2 lakh, may tick <b>cut-off</b> in place of writing a price. That is an agreement to take the shares at whatever final price is fixed. The amount blocked is worked out at the cap. If the final price is lower, the difference is unblocked. A bidder who writes a price instead has a bid that counts only if the final price is at or below it.</p>\n<p>Carlsberg India's issue of December 2026 gives the figures used throughout. Its band was ₹404 to ₹425 and its lot 35 shares. One lot at cut-off blocked ₹14,875. The price was fixed at ₹425, so nothing was left to release. A bid for the same lot at ₹404 would have tied up ₹14,140 and won no shares, since it was below the final price.</p>\n<p>How the bids are added up into a price is the subject of <a href=\"/learn/knowledge/ipo-and-capital-raising/book-building-and-price-discovery\">book building and price discovery</a>. This document stays with the band and the choices inside it. Bands of issues that are open now are on FinLit's <a href=\"/learn/tools/ipo\">IPO tool</a>, which shows each issue's price band, size and subscription.</p>\n"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "A price band is a floor and a cap announced before an IPO opens, such as Jio Platforms' ₹1,065 to ₹1,119 in October 2026; the cut-off price is the final price that a retail bidder agrees to accept in advance.",
+   "body_html": "\n<h3>The words on the form</h3>\n<ul>\n<li><b>Floor price.</b> The lowest price at which a bid can be made. No bid below it is taken.</li>\n<li><b>Cap price.</b> The highest price in the band. It is also the price used to work out how much money a cut-off bid blocks.</li>\n<li><b>Price band.</b> The range from floor to cap. Its <b>width</b> in this document is the cap less the floor, as a percentage of the floor. Jio Platforms' width was 5.07%.</li>\n<li><b>Final price</b> (also called the issue price or offer price). The one price fixed after bidding, printed in the prospectus. The regulations allow the prospectus only one price.</li>\n<li><b>Cut-off price.</b> The final price, seen from the side of a bidder who has agreed to it before knowing it.</li>\n<li><b>Bid lot.</b> The smallest number of shares that can be bid for. Larger bids are in multiples of it.</li>\n<li><b>Bid amount.</b> The money blocked in the applicant's bank account when the bid is made. For a retail bid at cut-off, it is the cap price times the number of shares, less any retail discount. For several prices on one form, it is the option with the highest value.</li></ul>\n\n<h3>Cut-off is an answer, not a number</h3>\n<p>When someone ticks the box, there is no cut-off price yet. There is only a promise to accept it. The prospectus of Hindustan Aeronautics, from 2018, puts it in those terms: a bid at cut-off shows agreement to take the shares at the price determined at the end of the book building process.</p>\n<p>The phrase is also used for something else in Reserve Bank of India auctions, where government and state bonds are sold and the cut-off is a yield. That is a different instrument with its own bidding rules, explained in the page on <a href=\"/learn/economy/state-development-loans-and-rbi-retail-direct\">state development loans and RBI Retail Direct</a>.</p>\n<h3>Who may use it</h3>\n<p>On the main board, the option belongs to retail individual investors. In an SME issue it belongs to individual investors who apply for the minimum size, as the India section explains. The application form that SEBI prescribes carries a tick box for it, with a note that only retail individual investors can bid at cut-off. Offer documents extend it to people bidding in small reserved portions. Hindustan Aeronautics allowed eligible employees to use it. Jio Platforms in October 2026 also allowed shareholders of Reliance Industries bidding in the portion reserved for them, up to ₹2 lakh.</p>\n<p>Institutions and non-institutional investors have to name a price. According to the Hindustan Aeronautics document, a cut-off bid from either is prohibited and may be rejected. Which applicant falls in which group, and what share of the issue each group has, is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-subscription-qib-nii-and-retail\">IPO subscription: QIB, NII and retail</a>.</p>\n<h3>How the band and the box came about</h3>\n<p>Neither is as old as book building itself. Under the text of SEBI's guidelines dating from 29 November 2001, the red herring prospectus, the version of the offer document issued before the price is known, gave only a floor price. It was not to mention a maximum or even an indicative band. The retail cut-off bid came first, through a SEBI circular of 6 March 2002. The band followed on 14 August 2003, when another circular allowed “a movable price band or a fixed floor price” and limited the cap to 120% of the floor.</p>\n<p>The order matters. Once a cap existed, a cut-off bid had a known worst case.</p>\n<p>The present rules are in the SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, called the ICDR Regulations here. They began on 10 November 2018 by FinLit's count and kept the 120% limit with no minimum width.</p>\n<p>An issue can also skip the band altogether and state one price from the start. That route is described in <a href=\"/learn/knowledge/ipo-and-capital-raising/fixed-price-ipos\">fixed-price IPOs</a>. What an IPO is, from first filing to listing, is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-introduction\">the introduction to initial public offerings</a>.</p>\n"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "In Carlsberg India's band of ₹404 to ₹425, one 35-share lot blocked ₹14,875 at cut-off or at the cap and ₹14,140 at the floor; at the final price of ₹425, only the first two stood.",
+   "body_html": "\n<h3>Part one: how the band is set</h3>\n<p><b>Step 1: a draft with no price.</b> The draft red herring prospectus does not contain the price.</p>\n<p><b>Step 2: a floor and a cap inside the limits.</b> Before opening, the issuer settles two numbers. The law gives a frame. Take a floor of ₹100: the cap can be anything from ₹105 to ₹120. Where in the frame to stand, and at what floor, is a commercial choice. The methods used to put a value on the business are in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-valuation\">IPO valuation</a>.</p>\n<p><b>Step 3: a check by independent directors.</b> A committee of the company's independent directors states that the band is justified. The recommendation rests on the quantitative factors and performance measures disclosed in the “basis for issue price” section, set against the weighted average cost of acquisition, called WACA: the average price in certain earlier deals in the company's shares. In the issue of BLS Polymers, the committee's resolution is dated 16 October 2026.</p>\n<p><b>Step 4: the announcement.</b> The band is published at least two working days before the issue opens, in the same newspapers as the earlier public announcement. Since 8 March 2025 this is one combined “pre-issue and price band advertisement” in a fixed format. BLS Polymers' was dated 17 October and appeared on 19 October 2026. Bidding opened on 27 October and closed on 29 October, so readers had more than the minimum notice.</p>\n<p><b>Step 5: the band reaches the form.</b> The band and its ratios go on the stock exchanges' websites and are filled in beforehand on the application forms available there.</p>\n<h3>What the advertisement shows</h3>\n<p>It gives:</p>\n<ul>\n<li>the band, and the floor and cap as multiples of the face value;</li>\n<li>the price-earnings ratio at the floor and at the cap;</li>\n<li>the bid lot, and the date on which anchor investors bid;</li>\n<li>the floor and cap as multiples of the average cost in earlier deals, with the independent directors' recommendation;</li>\n<li>the holdings of the promoters, the promoter group and the ten largest other shareholders after the issue, worked out at both ends of the band;</li>\n<li>what each selling shareholder paid on average.</li></ul>\n\n<p>The format also controls the balance of the page. Risk factors take at least 33% of the space, and the lead managers' details at most 10%.</p>\n<h3>From band to lot</h3>\n<p>The band and the lot are settled together, because a main board application has to be worth between ₹10,000 and ₹15,000 at its smallest. That value is measured on the issue price. Carlsberg India's 35 shares came to ₹14,140 at the floor and ₹14,875 at the cap, so the lot fitted the range wherever the price landed. BLS Polymers' lot of 100 shares was exactly ₹15,000 at its cap of ₹150.</p>\n<h3>Part two: what each choice does</h3>\n<p>The table takes one real band and one lot and follows the money through three endings. The price of ₹425 is what happened. The endings at ₹410 and ₹404 are assumptions chosen by FinLit to show how the same bids would have behaved. “Charged” assumes that the whole lot is allotted. In a heavily bid issue, a bid that stands can still receive nothing.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Choice on the form</th><th>Blocked</th><th>If the price is ₹425 (the real one)</th><th>If it were ₹410 (assumed)</th><th>If it were ₹404 (assumed)</th></tr></thead><tbody><tr><td>Cut-off, 35 shares</td><td>₹14,875</td><td>Stands. Charged ₹14,875; nothing released</td><td>Stands. Charged ₹14,350; ₹525 released</td><td>Stands. Charged ₹14,140; ₹735 released</td></tr><tr><td>₹425 (the cap), 35 shares</td><td>₹14,875</td><td>Stands. Charged ₹14,875; nothing released</td><td>Stands. Charged ₹14,350; ₹525 released</td><td>Stands. Charged ₹14,140; ₹735 released</td></tr><tr><td>₹410, 35 shares</td><td>₹14,350</td><td>Fails. All ₹14,350 released</td><td>Stands. Charged ₹14,350; nothing released</td><td>Stands. Charged ₹14,140; ₹210 released</td></tr><tr><td>₹404 (the floor), 35 shares</td><td>₹14,140</td><td>Fails. All ₹14,140 released</td><td>Fails. All ₹14,140 released</td><td>Stands. Charged ₹14,140; nothing released</td></tr></tbody></table></div>\n<p><b>A bid at cut-off.</b> The bank blocks the cap price for every share. The bid stands at any final price in the band. The applicant pays the final price and the rest is unblocked. What the bidder gives up is a say on price: the same tick accepts ₹404 and ₹425.</p>\n<p><b>A bid at the cap.</b> With the band as announced, the money moves exactly as it does at cut-off. The bid is at the top of the band, so no final price can be above it. The two can part if the band is raised while bidding is open, which is covered below.</p>\n<p><b>A bid at a lower price.</b> Less is blocked, and the applicant is protected from paying more than the price written. In return the bid has a condition. At a final price of ₹425, the bid at ₹410 is not considered at all, and the full ₹14,350 is released. The saving on the amount blocked was ₹525, or 3.53% of the cut-off amount. A bidder who names a price below the cap and is right about the outcome pays the same as everyone else: at a final price of ₹404, the bids at ₹410 and at cut-off are both charged ₹14,140.</p>\n<h3>Several prices on one form</h3>\n<p>One form can hold up to three bids at different prices. They do not count as multiple bids, and they are not added together. When the final price is known, the bids at or above it are looked at, and the one with the highest quantity is considered. A second form from the same person is another matter: that is a multiple bid, liable to be rejected.</p>\n<p>Suppose, as an assumption for this example, that a Carlsberg India applicant wrote 35 shares at ₹425, 70 shares at ₹415 and 105 shares at ₹405.</p>\n<p>Carlsberg India's prospectus defines the Bid Amount as “the highest value of optional Bids indicated in the Bid cum Application Form”; for retail bidders at cut-off, it is the cap price times the shares bid for. The definition mentions no discount. The three lines on this form are worth ₹14,875 (35 × ₹425), ₹29,050 (70 × ₹415) and ₹42,525 (105 × ₹405). The highest is ₹42,525, so that is the amount blocked, once and not three times over. In this example it comes from the lowest price, because that line asks for the most shares.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Final price</th><th>Options at or above it</th><th>Considered</th><th>Charged if allotted in full</th><th>Released</th></tr></thead><tbody><tr><td>₹425 (the real one)</td><td>₹425</td><td>35 shares</td><td>₹14,875</td><td>₹27,650</td></tr><tr><td>₹410 (assumed)</td><td>₹425 and ₹415</td><td>70 shares</td><td>₹28,700</td><td>₹13,825</td></tr><tr><td>₹404 (assumed)</td><td>All three</td><td>105 shares</td><td>₹42,420</td><td>₹105</td></tr></tbody></table></div>\n<p>At the real price of ₹425, only the first line counted, as if the applicant had bid for one lot at the cap. But ₹42,525 had been blocked instead of ₹14,875, and ₹27,650 of it would have been released.</p>\n<h3>Until the close, a retail bid can move</h3>\n<p>Retail investors may revise or withdraw a bid until the issue closes. BLS Polymers' notice shows the clock: on the closing day, retail bidders could raise, lower or cancel a bid from 10 am to 5 pm. Institutions and non-institutional bidders could only raise theirs, and only until 4 pm. When a retail bid is revised upwards, the bank blocks only the extra amount.</p>\n<h3>After the close: charge and release</h3>\n<p>Once the price and the allotment are settled, the final price is charged for the shares allotted. Everything else is unblocked by the close of banking on T+2, two working days after the issue closes. This covers bids that received nothing, bids that received part, and those cancelled or withdrawn. If it takes longer, SEBI's Master Circular makes the bank pay ₹100 a day or 15% a year of the application amount, whichever is higher. The count starts on T+3 for bids that received nothing or part, and on the date of the request for bids cancelled or withdrawn. It ends when the money is unblocked. BLS Polymers' notice prints the same rate.</p>\n<p>For retail amounts the first figure is always the larger. A year's interest at 15% on a bid of ₹2 lakh comes to ₹30,000, or ₹82.19 a day, which is less than ₹100. How shares are shared out when there are too many bids is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-allotment-and-basis-of-allotment\">IPO allotment and basis of allotment</a>, and the steps of placing a bid from a bank account are on FinLit's page on <a href=\"/learn/economy/ipo-open-offer-delisting-qip-bonus\">shareholder events</a>.</p>\n"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "Four main board issues of late 2026 had bands between 5.07% and 8.33% wide, and in each the cap was the lowest whole-rupee price that meets the 105% rule.",
+   "body_html": "\n<h3>By how wide the band is</h3>\n<p><b>At the minimum.</b> Bids are made in whole rupees. So a cap in whole rupees has a lowest legal value for any floor. FinLit worked out whether a cap one rupee lower would have passed the 105% test in four recent issues.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Issue</th><th>Band</th><th>Width</th><th>Width with the cap ₹1 lower</th><th>Final price</th></tr></thead><tbody><tr><td>Jio Platforms, October 2026</td><td>₹1,065 to ₹1,119</td><td>5.07%</td><td>4.98%</td><td>₹1,119, the cap</td></tr><tr><td>BLS Polymers, October 2026</td><td>₹142 to ₹150</td><td>5.63%</td><td>4.93%</td><td>₹150, the cap</td></tr><tr><td>Oravel Stays, December 2026</td><td>₹12 to ₹13</td><td>8.33%</td><td>No band left</td><td>₹13, the cap</td></tr><tr><td>Carlsberg India, December 2026</td><td>₹404 to ₹425</td><td>5.20%</td><td>4.95%</td><td>₹425, the cap</td></tr></tbody></table></div>\n<p>In every case one rupee less would have fallen short of 5%. All four used the narrowest band the rule allows, in whole rupees. Oravel Stays' looks wide at 8.33% only because one rupee is a large step for a ₹12 share. These four issues are not a sample, and do not show what is usual.</p>\n<p><b>Between the limits.</b> Nothing stops an issuer from using more of the room. Prabhat Dairy's revised band in 2015, ₹115 to ₹126, was 9.57% wide. At the far end, a floor of ₹100 with a cap of ₹120 is the widest the law permits.</p>\n<p><b>Below today's minimum.</b> Older issues had bands that could not be used on the main board now. Hindustan Aeronautics in 2018 had ₹1,215 to ₹1,240, which is 2.06%. Antony Waste Handling Cell in December 2020 had ₹313 to ₹315, which is 0.64%.</p>\n<h3>By where the final price lands</h3>\n<ul>\n<li><b>At the cap.</b> A cut-off bid has nothing to release. Any bid at a lower price fails. All four issues in the table ended here.</li>\n<li><b>At the floor.</b> Every bid in the band stands, since none can be lower. The release for a cut-off bid is the largest possible. MSTC in 2019, Prabhat Dairy in 2015 and Hindustan Aeronautics in 2018 ended here.</li>\n<li><b>In between.</b> Bids below the final price fail and the others are charged that price. The assumed ending at ₹410 in the example above is of this kind.</li></ul>\n\n<p>SEBI's annual report for 2025-26 and its October 2021 paper on price bands give no figure for how often issues are priced at the cap. The examples here cannot stand in for it.</p>\n<h3>By whether the band moves</h3>\n<p>A band can stay as announced or be revised while bidding is open. In a revision the floor may move up or down by at most 20% of the floor first disclosed, and the cap then follows the width rule. For a first floor of ₹100, the new floor could be anywhere from ₹80 to ₹120. Bidding is extended by at least three working days, with ten working days as the most an issue can stay open.</p>\n<h3>By what a small bidder pays</h3>\n<p>Some issues set a discount in rupees, of at most 10%, for retail bidders or employees. It gives one issue two or more prices, all tied to the same final price, and lowers the amount blocked as well as the amount charged.</p>\n<h3>By board</h3>\n<p>The small and medium enterprise (SME) platforms have their own chapter of the regulations. The 120% limit is the same there; the minimum width and the lots differ, as the India section explains. The wider framework is in <a href=\"/learn/knowledge/ipo-and-capital-raising/sme-ipos\">SME IPOs</a>.</p>\n"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "At the narrowest legal band, a cut-off bid can have at most 4.76% of its blocked amount released; at the widest, 16.67%; Carlsberg India's band put the most at 4.94%.",
+   "body_html": "\n<h3>1. Width of the band</h3>\n<p>Width = (cap − floor) ÷ floor. For Carlsberg India, (₹425 − ₹404) ÷ ₹404 = 5.20%. The floor is the base because the rule is written on the floor. The main board limits, as widths, are 5% and 20%.</p>\n<h3>2. Cost of one lot at each end</h3>\n<p>Lot cost = shares in the lot × price. Oravel Stays' lot was 1,153 shares, a number that looks odd until it is multiplied out: ₹13,836 at ₹12 and ₹14,989 at ₹13. Both are inside ₹10,000 to ₹15,000, and the second is as close to the top as whole shares allow. One more share would have added ₹13 and crossed it.</p>\n<p>SEBI's own illustration in the regulations uses a price of ₹900. The lot can then be from 12 shares, or ₹10,800, to 16 shares, or ₹14,400.</p>\n<h3>3. Amount released on a cut-off bid</h3>\n<p>Release = shares × (cap − final price). The cap is taken net of discount if there is one, and so is the final price, so the discount drops out. For one Carlsberg India lot at an assumed final price of ₹410, it is 35 × ₹15 = ₹525. At the floor it is ₹735.</p>\n<p>The largest share of the blocked money that can come back, with the whole lot allotted, is (cap − floor) ÷ cap. It depends only on the band. A band at the 105% minimum gives 4.76%. One at the 120% limit gives 16.67%. A discount makes the share a little larger, because the amount blocked is smaller.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Issue</th><th>Blocked for one retail lot at cut-off</th><th>Charged at the final price</th><th>Released</th><th>Released, % of blocked</th></tr></thead><tbody><tr><td>Hindustan Aeronautics, 2018</td><td>₹14,580</td><td>₹14,280</td><td>₹300</td><td>2.06%</td></tr><tr><td>MSTC, 2019 (revised band)</td><td>₹11,025</td><td>₹10,305</td><td>₹720</td><td>6.53%</td></tr><tr><td>Prabhat Dairy, 2015 (revised band)</td><td>₹12,342</td><td>₹11,220</td><td>₹1,122</td><td>9.09%</td></tr><tr><td>Life Insurance Corporation, 2022</td><td>₹13,560</td><td>₹13,560</td><td>Nil</td><td>Nil</td></tr><tr><td>Carlsberg India, 2026</td><td>₹14,875</td><td>₹14,875</td><td>Nil</td><td>Nil</td></tr></tbody></table></div>\n<p>The first four rows are net of each issue's retail discount. The Carlsberg India row has no discount in it.</p>\n<h3>4. How many lots fit in ₹2 lakh</h3>\n<p>Lots = ₹2,00,000 ÷ (price × lot size), rounded down. The price used matters here. For Carlsberg India at the cap, the answer is 13 lots, or 455 shares and ₹1,93,375. A fourteenth lot takes the bid to ₹2,08,250, past the retail limit. At the floor, 14 lots, which is 490 shares, come to ₹1,97,960 and fit. So a cut-off bid, valued at the cap, can reach the limit one lot sooner than a bid at a lower price.</p>\n<p>A discount works the other way, because the ₹2 lakh limit is tested on the amount after discount. MSTC's lot was 90 shares, the cap ₹128 and the discount ₹5.50. Without the discount, 17 lots fit. At ₹122.50 net, 18 lots do, for ₹1,98,450.</p>\n<h3>5. The discount as a percentage</h3>\n<p>Discount % = discount in rupees ÷ final price. Jio Platforms gave employees ₹54 off ₹1,119, or 4.83%, and Oravel Stays gave them ₹1 off ₹13, or 7.69%. Both are inside the 10% limit. In both, the discount equalled the whole width of the band, so a Jio Platforms employee paid ₹1,065, the floor price, although the issue was priced at the cap.</p>\n<h3>6. The band against face value</h3>\n<p>Multiple = price ÷ face value. Jio Platforms' shares have a face value of ₹10, so its band was 106.50 times to 111.90 times face value. Oravel Stays' have a face value of ₹1, so ₹12 and ₹13 are 12 and 13 times. The multiple mostly reflects the size in which the company has divided its capital.</p>\n<h3>7. The band against profit</h3>\n<p>The price-earnings ratio at each end turns the band into a range of value. BLS Polymers' was 23.71 at the floor and 25.04 at the cap. The gap between the two is the width of the band again, since the profit per share is the same: 5.61% against 5.63%, the small difference being rounding.  What a ratio of that size means against other companies is a matter for <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-valuation\">IPO valuation</a>.</p>\n<h3>8. The band against the price of earlier deals</h3>\n<p>Multiple of WACA = price ÷ weighted average cost in the earlier deals that the rule counts. The India section says which those are. The cost and the price have to be per share of the same kind. If the company has since given bonus shares, the old cost is spread over more shares.</p>\n<p>BLS Polymers' table shows this done. Two sales in January 2025 were at ₹70 a share. The table then adds the bonus shares that came with them later, and the average falls to ₹14.93. The floor was 9.51 times and the cap 10.05 times that cost.</p>\n<h3>A printed ratio that leaves out two bonus issues</h3>\n<p>Oravel Stays' prospectus prints an average of ₹29.28, with the floor at 0.41 times and the cap at 0.44 times it. Its heading says that prices are adjusted for bonus issues. The figures under it are not. They are five transfers made between 19 March and 4 July 2025, before two bonus issues: one share for each share held on 9 October 2025, and one for every 19 held on 22 December 2025. FinLit found no adjusted figure for these five transfers in the document and worked it out:</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Step</th><th>Working</th><th>Result</th></tr></thead><tbody><tr><td>Average as printed</td><td>₹431.93 million ÷ 14,753,639 shares</td><td>₹29.28</td></tr><tr><td>After the 1-for-1 bonus</td><td>14,753,639 × 2</td><td>29,507,278 shares</td></tr><tr><td>Shares added by the 1-for-19 bonus</td><td>29,507,278 ÷ 19</td><td>1,553,015 shares</td></tr><tr><td>Shares after both</td><td>29,507,278 + 1,553,015</td><td>31,060,293 shares</td></tr><tr><td>Adjusted average</td><td>₹431.93 million ÷ 31,060,293 shares</td><td>₹13.91</td></tr><tr><td>Floor against it</td><td>₹12 ÷ ₹13.91</td><td>0.86 times</td></tr><tr><td>Cap against it</td><td>₹13 ÷ ₹13.91</td><td>0.93 times</td></tr></tbody></table></div>\n<p>So the band was a little below the cost in those deals, not less than half of it. The ratio shows the direction and the size of a change. It does not say which of the two prices was right.</p>\n"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "Regulation 29 of SEBI's ICDR Regulations caps the band at 120% of the floor, sets a 105% main board minimum since 14 January 2022 and asks for at least two working days' notice; the SME chapter prints no such minimum.",
+   "body_html": "\n<p>The rules come from the ICDR Regulations as last amended on 21 March 2026, and from SEBI's Master Circular of 9 February 2026, which holds the forms and the duties of banks. Where a rule has stood unchanged since the regulations began, the table below dates it 10 November 2018, which is FinLit's count of the sixtieth day from publication.</p>\n<h3>The band itself: Regulation 29</h3>\n<p>Regulation 29(1) lets a book-built issue go to the public with a floor price or a price band and fix the price later. The prospectus then carries only one price. Regulation 29(2) sets the 120% limit, and its proviso the 105% minimum. Regulation 29(3) bars a floor or a final price below face value. Regulation 27 has the face value shown next to the band, in the same size of type.</p>\n<p>Regulation 29(4) sets the notice of at least two working days and, since 8 March 2025, sends the band into the combined advertisement. Regulation 29(5) requires the financial ratios at both ends, with a pointer to the “basis of issue price” section.</p>\n<h3>What stands behind the band: disclosure since November 2022</h3>\n<p>SEBI's paper of February 2022 explained why more was needed. Many issuers without a profit record were new age technology companies, which stay loss-making for longer because they choose scale over profit. The board approved the change on 30 September 2022, and it took effect on 21 November 2022.</p>\n<p>Three duties followed.</p>\n<p><b>Performance measures.</b> Those that the company shared with investors in the past three years are disclosed, certified and approved by the audit committee, and compared with listed peers. The company then reports them at least once a year until the later of two points: one year after listing (or a period that SEBI specifies), and the full use of the issue money as the prospectus set out.</p>\n<p><b>The band against WACA.</b> The floor and cap are shown as multiples of the average price in earlier deals. The next heading says which deals count.</p>\n<p><b>A recommendation.</b> The independent directors' committee states that the band is justified, on the quantitative factors and performance measures set against WACA.</p>\n<p>The older items stay: earnings per share for three years, the price-earnings ratio, return on net worth and net asset value.</p>\n<h3>Whose earlier deals count in WACA</h3>\n<ul>\n<li><b>New issues of shares</b>, leaving out employee stock options and bonus shares.</li>\n<li><b>Secondary sales and purchases</b>, only where one side is a promoter, the promoter group, a shareholder selling in the IPO, or a shareholder with the right to nominate a director. Gifts are left out.</li></ul>\n\n<p>Either kind counts when it comes to 5% or more of the fully diluted capital before the deal, in one transaction or several within 30 days, during the 18 months before the offer document is filed. If there were none, the last five deals of the past three years are used, whatever their size, with the same test on who the parties were. Prices are adjusted for splits, bonus issues and similar changes. A sale between two ordinary shareholders therefore never enters the average.</p>\n<h3>Lots and the retail limit</h3>\n<p>Regulation 47 puts the minimum application on the main board between ₹10,000 and ₹15,000, and applications go up in multiples of it. A retail individual investor is an individual who bids for a value of not more than ₹2 lakh. With a 12-share lot at ₹900, SEBI's illustration, 18 lots cost ₹1,94,400, inside the limit.</p>\n<h3>Cut-off, revision and withdrawal: Schedule XIII</h3>\n<p>Schedule XIII, Part A holds the working rules of a book-built issue. Paragraph (12) lets retail individual investors bid at cut-off in place of a specific price. It also lets them withdraw or revise until the close, and bars institutions and non-institutional investors from withdrawing or lowering a bid at any stage. Paragraph (13) says that all bids at and above the final price are considered for allotment.</p>\n<h3>Discounts: Regulation 30</h3>\n<p>Retail individual investors, retail individual shareholders and eligible employees may be offered a price up to 10% below that for other categories. The price for anchor investors cannot be lower than the price offered to other applicants. The Master Circular adds how it works in practice. Investors entitled to a discount may pay net of it when they bid. Banks block the net amount. And the ₹2 lakh limit is tested on the net amount. SEBI first issued these points on 16 May 2011.</p>\n<p>Employees have their own ceiling. One can be allotted up to ₹2 lakh in the reserved portion, and up to ₹5 lakh if that portion is undersubscribed. In Jio Platforms' issue, an employee bidding at cut-off had the cap price less the discount blocked.</p>\n<h3>When the band is revised while bidding is open</h3>\n<p>Under Regulation 46 an issue stays open for at least three and at most ten working days. A revision adds at least three working days, within the ten. The change is told to the stock exchanges and shown by public notice, on the website and on the bidding terminals. If a lower band would leave a project short of money, the red herring prospectus or the public notice has to say how the gap would be met, and shares are not allotted unless that finance is tied up. A longer bidding period for another reason, such as a banking strike, needs at least one extra working day since 18 May 2024; it was three before.</p>\n<p>What happens to a bid already made is spelled out in offer documents. The prospectus of Hindustan Aeronautics, from March 2018, gives the fullest version read for this document:</p>\n<ul>\n<li><b>Band raised, bid at cut-off.</b> The bidder can revise the bid or have more money blocked. For a bidder who does neither, the number of shares is adjusted down if the final price is above the old cap, so that no more money is needed. If the final price is at or below the old cap, that adjustment does not arise.</li>\n<li><b>Band lowered, bid at cut-off.</b> The bidder can revise. Otherwise the excess is unblocked after allotment.</li>\n<li><b>Revision that takes the value over ₹2 lakh.</b> The bid may be treated as non-institutional and lose the discount. It may then be rejected if it is at cut-off, because that group has to name a price.</li></ul>\n\n<p>Two revision notices went further. Both MSTC, in 2019, and Prabhat Dairy, in 2015, said that a bid at any price in the old band would be treated as a bid at the new cap unless the bidder revised it. BLS Polymers' notice of 2026 adds that the lot stays the same if the band is revised.</p>\n<h3>Anchor investors and the band</h3>\n<p>Anchor investors, large institutions that bid one day before the issue opens, are the one group for which the final price works in one direction only. If it is above the price they were allotted at, they pay the difference. If it is below, they get no refund. Carlsberg India's anchor price was ₹425, the same as its final price. More is in <a href=\"/learn/knowledge/ipo-and-capital-raising/anchor-investors-and-institutional-demand\">anchor investors and institutional demand</a>.</p>\n<h3>SME issues: is there a minimum width?</h3>\n<p>Two texts point in different directions. Regulation 250(2), the SME price band rule, says that the cap is at most 120% of the floor and stops there. The proviso on 105% that sits under the main board's Regulation 29(2) is not repeated in it. Schedule XIII, Part A, which describes the book-building process, has a proviso in general words: “the cap of the price band shall be at least one hundred and five per cent of the floor price”. It does not limit this to the main board, and its opening note adapts the Schedule for SME issues.</p>\n<p>SEBI has given its own reading. Its consultation paper of 14 October 2026 says that the SME framework caps the band at 120% but “does not specifically prescribe a minimum cap” of 105%. The same row of the paper says that adding the minimum would be “aligning the SME framework with Schedule XIII”. FinLit reports both texts and SEBI's reading, and does not decide between them.</p>\n<p>Other SME rules match the main board. The band is announced at least two working days before opening, and a revision extends bidding by at least three working days. The discount of up to 10% may go to individual investors who apply for the minimum size, retail individual shareholders and employees with a reserved portion.</p>\n<p>Lots do not follow the ₹10,000 to ₹15,000 range. A SEBI circular of 21 February 2012 fixes them by price, from 10,000 shares for a price up to ₹14 down to 100 shares for a price above ₹1,000. Where a band crosses two rows, the higher price decides. SEBI's example is a band of ₹24 to ₹28, for which the lot is 4,000 shares. At ₹28 that is ₹1,12,000. Since 8 March 2025, an SME application has to be for at least two lots and above ₹2 lakh, so the smallest bid there would be ₹2,24,000.</p>\n<h3>Who can bid at cut-off in an SME issue</h3>\n<p>A bid above ₹2 lakh is outside the definition of a retail individual investor, so the main board wording would not reach an individual bidding in an SME issue. A note at the head of Schedule XIII deals with this. For SME issues, since 8 March 2025, the words “retail individual investors” in the Schedule are read as individual investors who apply for the minimum application size. Such an applicant can therefore bid at cut-off, and can revise or withdraw until the close. An individual who applies for more than the minimum is not covered by those words.</p>\n<p>The name of this group may change. SEBI's October 2026 paper proposed calling it “Retail Individual Investors”, as on the main board, and the release of 22 December uses that term for the allotment of a minimum lot. Neither mentions bids at cut-off. FinLit's reading, which is an inference, is that if the note were changed to match, cut-off and withdrawal in an SME issue would follow the ₹2 lakh retail definition. The notified wording will settle it.</p>\n<h3>What SEBI has announced</h3>\n<p>On 22 December 2026, SEBI's board decided to align the SME price band and discount rules with the main board, which would bring in the 105% minimum. It also cut the SME minimum application from above ₹2 lakh to ₹1 lakh; what makes up that amount, and the other main terms of the SME decision, are on <a href=\"/learn/economy/sebi-board-meeting-decisions\">SEBI board meeting decisions</a>. The stage of each change is in the table “Changes announced, not yet in force” below. SEBI's list of regulations, read on 24 December 2026, still gave 21 March 2026 as the last amendment of the ICDR Regulations, so the final wording and the start date are open.</p>\n<p>The cap price would get a new use. A company's market value after the issue would decide whether it lists on the SME platform, on the main board, or may choose. In a book-built issue that value would be tested again at the red herring prospectus stage on the cap price. The thresholds are on the board decisions page linked above.</p>\n<p>The lot changes as well. The board cut the minimum trading lot on SME platforms to one share, for existing and new listings, from a date that a separate circular will give. The October 2026 paper had proposed withdrawing the 2012 table, which sets the IPO lot and the trading lot together. The release does not name that table.</p>\n<p>One item is at an earlier stage. On 16 November 2026, SEBI announced a sub-group of its Primary Market Advisory Committee that will review, among other things, how the price, the price band and the floor price are determined and disclosed. The first pages of SEBI's lists of consultation papers and reports (11 August to 24 December 2026) and press releases (5 October to 22 December 2026) show no proposal from it. The place of these rules in the whole rulebook is shown in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-regulatory-framework\">the IPO regulatory framework</a>.</p>\n"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "Other markets also show a range before the price, but limit it differently: a US price can move outside its range within a 20% test, and a UK offer can give investors at least two working days to withdraw.",
+   "body_html": "\n<h3>United States: an honest estimate, then room to move</h3>\n<p>A company offering shares for the first time puts a range in its preliminary prospectus. Regulation S-K asks for a “bona fide estimate” of the range of the maximum offering price, and of the number of securities. The rule gives no percentage. FinLit could not open the SEC staff's guidance on how wide a range may be, so it states no US limit on width.</p>\n<p>The final price does not have to fall inside the range. Under Rule 430A, once the registration has taken effect, a price outside it can simply go into the final prospectus. The condition is that the changes in price and in volume, taken together, are no more than 20% of the maximum total offering price in the filing's fee table. In India the issuer has to revise the band in public first, while bidding is open.</p>\n<h3>United Kingdom: a maximum, a method or a way out</h3>\n<p>The Financial Conduct Authority's rules, in effect since 19 January 2026, start from the investor's position. When the final price is not in the prospectus, the document has to do one of two things. It can give a maximum price, or the method by which the price will be set. Or it can let investors withdraw their acceptance for at least two working days after the price is filed.</p>\n<p>The older evidence on width comes from a review for the UK government in December 2014. It put the usual price range in UK offers at about 20%. Royal Mail's range in 2013, 260p to 330p, was 27% wide. The same review said that a range changed in mid-offer needs a public statement and a right for investors, retail included, to withdraw their orders. These widths describe practice as it was in 2014.</p>\n<h3>Hong Kong: a proposal not taken up</h3>\n<p>In August 2025 the Hong Kong exchange published its conclusions on how IPO prices are found. It decided not to adopt a proposed mechanism that would have given issuers flexibility to price upwards. The reason given was practical challenges raised by those who responded.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Point</th><th>India, main board</th><th>United States</th><th>United Kingdom</th></tr></thead><tbody><tr><td>Limit on the width of the range</td><td>Cap from 105% to 120% of the floor</td><td>A bona fide estimate; no percentage in the rule read</td><td>None in the rule read; about 20% was usual in 2014</td></tr><tr><td>Final price outside the range</td><td>Needs a revised band during bidding</td><td>Allowed within the 20% test</td><td>Depends on the maximum price or method stated, or on withdrawal rights</td></tr><tr><td>What protects the small bidder</td><td>A known cap, and withdrawal until the close</td><td>Not covered in the rules read</td><td>A stated maximum or method, or at least two working days to withdraw</td></tr><tr><td>Retail bid with no price named</td><td>Yes, the cut-off option</td><td>Not covered in the rules read</td><td>Not covered in the rules read</td></tr></tbody></table></div>\n"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Five Indian issues show the band at work: three priced at the floor, one withdrawn and brought back, and one with three prices; one retail lot at cut-off got back from ₹300 to ₹1,122 where the price was the floor.",
+   "body_html": "\n<p>Four of the five came before the 105% minimum of January 2022, so their bands are read by the rules of their day. The offer documents and notices read for this document give no reason for any of the revisions. </p>\n<h3>MSTC, March 2019: one rupee lower, and the price followed</h3>\n<p><b>What happened.</b> The issue opened on 13 March 2019 with a band of ₹121 to ₹128. While bidding was open, the floor was lowered by one rupee, to make ₹120 to ₹128. The closing date moved from 15 to 20 March, three working days. The lot stayed at 90 shares. The final price was ₹120, the new floor, in an issue of ₹2,110.38 million made up only of existing shares. The 17,670,400 shares at ₹120 would come to ₹2,120.45 million; a note in the prospectus says that the offer price “includes Retail Discount and Employee Discount”.</p>\n<p><b>What it did to a bid.</b> The notice said that a bid at any price in the first band, cut-off included, would be treated as a bid at ₹128 unless revised. Retail bidders and employees had ₹5.50 off. One lot at cut-off, net of that, was ₹11,025. At the final price it was ₹10,305, so ₹720 was the excess. Someone who had written ₹121 was in the same position as someone who had ticked cut-off, without having asked for it.</p>\n<p><b>Why it matters.</b> The final price lay outside the first band, so without the revision ₹120 could not have been the price. The issue ran under the 2018 regulations, which then set no minimum width. The revised band, at 6.67%, would meet today's.</p>\n<h3>Prabhat Dairy, September 2015: the whole band moved down</h3>\n<p><b>What happened.</b> The first band was ₹140 to ₹147. It was cut to ₹115 to ₹126, and the close moved from 1 to 4 September 2015. The lot stayed at 102 shares and the retail discount at ₹5. The final price was ₹115, the new floor, in an issue of ₹3,625.69 million. The 31,739,442 shares at ₹115 would come to ₹3,650.04 million. The pages read do not explain the difference.</p>\n<p><b>What it did to a bid.</b> The floor fell by 17.86%, inside the 20% that a revision allows. The new cap was below the old floor, so no price in the old band existed in the new one. Every earlier bid was treated as a bid at ₹126 unless revised. One retail lot, net of discount, was ₹14,484 at the first cap, ₹12,342 at the new cap and ₹11,220 at the final price. Measured from the new cap, ₹1,122 was released; from the first, ₹3,264.</p>\n<p><b>Why it matters.</b> It shows how far a band can travel: this change used most of the 20% limit. It took place under the regulations that came before those of 2018.</p>\n<h3>Hindustan Aeronautics, March 2018: the floor of a 2% band</h3>\n<p><b>What happened.</b> The band was ₹1,215 to ₹1,240, with a lot of 12 shares. The price was fixed at ₹1,215. Retail bidders and employees had ₹25 off and paid ₹1,190. In all, 34,107,525 shares were offered for ₹41,131.33 million. At ₹1,215 each they would come to ₹41,440.64 million; the prospectus says that its total is net of the two discounts.</p>\n<p><b>What it did to a bid.</b> The discount was as large as the whole band, ₹25. A retail bidder at cut-off had ₹14,580 blocked for one lot, which is the floor price for 12 shares, and was charged ₹14,280. The release was ₹300, or 2.06%. The price-earnings ratio was 16.64 at the floor and 16.99 at the cap, so the range told a reader very little about how uncertain the value was.</p>\n<p><b>Why it matters.</b> No minimum width existed in March 2018, and SEBI's figures put that year's average band at 1.77%. In a band this narrow, naming a price instead of ticking cut-off could change the amount by only about two rupees in a hundred.</p>\n<h3>Antony Waste Handling Cell, 2020: revised, withdrawn, returned</h3>\n<p><b>What happened.</b> The first issue opened on 4 March 2020 at ₹295 to ₹300. The floor was lowered to ₹294, and the closing date moved from 6 to 16 March, five working days where the rule asks for three. The lot was 50 shares. On 16 March the issue was withdrawn, “owing to prevailed market conditions” in the prospectus's words. The company came back on 21 to 23 December 2020 with a band of ₹313 to ₹315 and a lot of 47 shares. The final price was ₹315, the cap.</p>\n<p><b>What it did to a bid.</b> A withdrawn issue has no final price, so nothing was charged on any bid, at cut-off or otherwise. In the second issue, one lot at the cap was ₹14,805. The band was two rupees wide, so the most a cut-off bid for one lot could have had released was ₹94.</p>\n<p><b>Why it matters.</b> The second band, 0.64% wide, came close to a fixed price in book-built form, which is the practice SEBI described ten months later. A main board issue could not use it today.</p>\n<h3>Life Insurance Corporation, May 2022: three prices from one band</h3>\n<p><b>What happened.</b> The band was ₹902 to ₹949, 5.21% wide, under the 105% rule that had started that January. The final price was ₹949. Retail bidders and employees had ₹45 off and paid ₹904. Eligible policyholders had ₹60 off and paid ₹889.</p>\n<p><b>What it did to a bid.</b> For 15 shares, the lot, the three prices came to ₹14,235, ₹13,560 and ₹13,335. The discounts were 4.74% and 6.32% of the final price, both under 10%. A retail bidder at cut-off had ₹13,560 blocked and was charged the same, since the price was the cap. The amount paid was close to the floor price of ₹902 all the same, because of the discount.</p>\n<p><b>Why it matters.</b> The regulation names retail investors, retail shareholders and employees as the groups that may be given a discount. It does not name policyholders, and FinLit has not verified the basis on which their discount was allowed. The full story of the issue, including who sold and how the shares listed, is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-introduction\">the introduction to initial public offerings</a>.</p>\n<h3>The five side by side</h3>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Issue</th><th>Band at the end</th><th>Width</th><th>Final price</th><th>Rule on minimum width then</th></tr></thead><tbody><tr><td>Prabhat Dairy, 2015</td><td>₹115 to ₹126 (first ₹140 to ₹147)</td><td>9.57%</td><td>₹115, floor</td><td>None</td></tr><tr><td>Hindustan Aeronautics, 2018</td><td>₹1,215 to ₹1,240</td><td>2.06%</td><td>₹1,215, floor</td><td>None</td></tr><tr><td>MSTC, 2019</td><td>₹120 to ₹128 (first ₹121 to ₹128)</td><td>6.67%</td><td>₹120, floor</td><td>None</td></tr><tr><td>Antony Waste, December 2020</td><td>₹313 to ₹315</td><td>0.64%</td><td>₹315, cap</td><td>None</td></tr><tr><td>Life Insurance Corporation, 2022</td><td>₹902 to ₹949</td><td>5.21%</td><td>₹949, cap</td><td>105% of the floor</td></tr></tbody></table></div>\n"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "SEBI's figures show the average main board band shrinking from 8.42% in 2010 to 1.48% in 2020 and 1.75% in 2021, up to 16 November; the 105% minimum of January 2022 followed, and SEBI's 2025-26 annual report gives no newer average.",
+   "body_html": "\n<h3>How narrow bands had become</h3>\n<p>The table is from a SEBI board paper published in January 2022. It covers 305 main board issues, of which 301 were book-built, and stops at 16 November 2021. SEBI's consultation paper of 4 October 2021 has the same figures up to 2020, and 1.53% for 36 issues in 2021 up to 3 September.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Year</th><th>Book-built issues</th><th>Average band width</th></tr></thead><tbody><tr><td>2010</td><td>62</td><td>8.42%</td></tr><tr><td>2011</td><td>36</td><td>9.84%</td></tr><tr><td>2012</td><td>11</td><td>9.50%</td></tr><tr><td>2013</td><td>3</td><td>10.01%</td></tr><tr><td>2014</td><td>5</td><td>7.03%</td></tr><tr><td>2015</td><td>21</td><td>5.78%</td></tr><tr><td>2016</td><td>26</td><td>5.09%</td></tr><tr><td>2017</td><td>35</td><td>2.36%</td></tr><tr><td>2018</td><td>24</td><td>1.77%</td></tr><tr><td>2019</td><td>16</td><td>2.90%</td></tr><tr><td>2020</td><td>15</td><td>1.48%</td></tr><tr><td>2021, to 16 November</td><td>47</td><td>1.75%</td></tr></tbody></table></div>\n<p>Some years have very few issues, so a single band can move the average. SEBI wrote that bands had become “extremely narrow, sometimes as small as Rs 1, Rs 2 or Rs. 3”. SEBI's annual report for 2025-26 has no figure that shows the effect of the minimum.</p>\n<h3>Why a regulator would care</h3>\n<p>SEBI's concern was with the method of sale. A narrow band, it said, lets an issuer “camouflage a fixed price issue as book built issue”. A fixed price issue has its own conditions on how shares are divided, and a book-built issue does not have to meet them. The Primary Market Advisory Committee recommended a minimum of 5%, comments were invited until 30 October 2021, and the board approved it on 28 December 2021. It applied to issues opening on or after the notification of 14 January 2022.</p>\n<h3>For a retail applicant</h3>\n<p>The wider the band, the more a cut-off bid leaves open, and the more a named price can differ from the cap. On one lot, the whole range was ₹300 in Hindustan Aeronautics' band and ₹735 in Carlsberg India's.</p>\n<p>Money blocked at the cap stays in the bank account but cannot be used until it is released. For one lot it is at most ₹15,000 on the main board, before any discount.</p>\n<h3>For the issuer and the sellers</h3>\n<p>A floor that is too high for the demand leads to a choice between a revision and a withdrawal. Antony Waste's first issue in 2020 went through both. How the money raised is split between the company and its sellers is in <a href=\"/learn/knowledge/ipo-and-capital-raising/fresh-issue-vs-offer-for-sale\">fresh issue vs offer for sale</a>.</p>\n"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "A cut-off bid accepts any price up to the cap, and a bid below the cap can fail outright: at Carlsberg India's ₹425, a bid at any price from ₹404 to ₹424 did not count.",
+   "body_html": "\n<h3>What each choice leaves open</h3>\n<ul>\n<li><b>Cut-off: the price is unknown when the promise is made.</b> The band limits it, but the bidder has given no view on value. In the four 2026 issues read here, the final price was the cap: a cut-off bid was charged the highest price in the band, and a bid at any lower price failed.</li>\n<li><b>Cut-off: a raised band.</b> If the floor and cap go up during bidding, an unrevised cut-off bid is cut to fewer shares where the final price is above the old cap, on the terms in the Hindustan Aeronautics document. That document dates from 2018, and each new one has its own wording.</li>\n<li><b>A named price: missing by one rupee.</b> A bid one rupee under the final price receives nothing. The regulation says that only bids at and above the price are considered.</li>\n<li><b>A named price: carried to the new cap.</b> The MSTC and Prabhat Dairy notices treated old bids at any price as bids at the new cap. An applicant who does not follow the notice can end up with a bid that was never written.</li>\n<li><b>Several prices: the largest quantity is what counts.</b> At a low final price, the option with the most shares is the one considered, not the first. The highest-value option is also what is blocked from the start.</li></ul>\n\n<h3>What the band does not say</h3>\n<ul>\n<li><b>It is not a range of value.</b> It is a range of asking prices, chosen by the seller inside legal limits. Shares can trade below the floor once they are listed.</li>\n<li><b>A price at the cap is not a verdict.</b> With a band only 5% wide, it says that the price is at most 5% above the lowest one on offer.</li>\n<li><b>Independent directors' support is not independent valuation.</b> The committee belongs to the company that is selling. Its recommendation rests on the company's own performance measures set against the price of earlier deals, both printed so that others can test them.</li>\n<li><b>WACA can mislead.</b> Where there were no large deals in 18 months, the last five in three years are used, however small, as at BLS Polymers and Oravel Stays. And a printed ratio may leave out a later bonus issue: Oravel Stays' prints the cap at 0.44 times the cost, and FinLit's adjusted figure is 0.93 times.</li></ul>\n\n<h3>Errors in the documents themselves</h3>\n<p>Printed ratios are worth a second look. One sentence in Oravel Stays' prospectus says that the price is “12 times the Floor Price and 13 times the Cap Price”. That cannot be right for a band of ₹12 to ₹13. The definitions show what was meant: 12 and 13 times the face value of ₹1.</p>\n<h3>Prices from outside the band</h3>\n<p>While an issue is open, figures for a “grey market premium” circulate. SEBI's advisory of 23 November 2026 calls these figures “unofficial, unverified, and unregulated”, and says that they follow no formal process of price discovery. More is in <a href=\"/learn/knowledge/ipo-and-capital-raising/grey-market-premium-gmp\">grey market premium</a>.</p>\n<h3>Limits of this document</h3>\n<p>The two central gaps are in the official data. The SEBI documents read, among them the October 2021 paper, the board paper of January 2022 and the 2025-26 annual report, do not say how often issues are priced at the cap, or how wide bands have been since 16 November 2021. The rules on revised cut-off bids are taken from one prospectus of 2018 and two notices, not from a current one.</p>\n"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "Four things carry dates: the band advertisement, due at least two working days before opening; any revision, which adds at least three; the notification of SEBI's 22 December 2026 decisions; and the sub-group's review of pricing.",
+   "body_html": "\n<ul>\n<li><b>The price band advertisement of an issue.</b> It prints the band, the lot, the ratios at both ends and the comparison with earlier deals, on one page. The <a href=\"/learn/tools/ipo\">IPO tool</a> lists open and coming issues with their bands and lots.</li>\n<li><b>A notice of revision while bidding is open.</b> It gives the new band, the new closing date and, most important for a bid already made, how old bids will be treated. The wording has differed between issues.</li>\n<li><b>The final price in the prospectus.</b> Dated after the issue closes, the prospectus shows whether the price was the cap, the floor or something between.</li>\n<li><b>The release of blocked money.</b> The date to compare is T+2, two working days after closing.</li>\n<li><b>Notification of the December 2026 decisions.</b> It would settle the question of a 105% minimum for SME issues. Its stage is in this document's table “Changes announced, not yet in force”, in the India section.</li>\n<li><b>The circular on SME lots.</b> It would give the start date of the one-share trading lot approved on 22 December 2026, and may say what becomes of the 2012 table. Today the lot for an SME issue still follows from its price.</li>\n<li><b>The review by SEBI's sub-group.</b> Its terms cover how the price, the band and the floor are determined and disclosed. A consultation paper would be the next step to look for.</li>\n<li><b>New figures on bands from SEBI.</b> A table that continues the one ending in November 2021 would show what the minimum has done.</li></ul>\n\n"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "A cut-off bid is a retail bidder's agreement to take the final price; the cap is blocked, the final price is charged, and the rest is released within two working days of the close.",
+   "body_html": "\n<details class=\"kd-dd\"><summary>What is the difference between bidding at cut-off and bidding at the cap price?</summary><div>\n<p>The money moves in the same way while the band stays as announced. In Carlsberg India's issue, both blocked ₹14,875 for one lot of 35 shares, and both would have been charged the final price. The difference lies in what is agreed. A cut-off bid accepts whatever final price comes out. A bid at the cap names one number, and that number can stop being the top of the band if the band is raised.</p></div></details>\n<details class=\"kd-dd\"><summary>Does a lower bid get the shares more cheaply?</summary><div>\n<p>No. Bidders in a category pay the final price, less any discount for that category. A bid at ₹410 and a bid at cut-off would both have been charged ₹14,140 for one Carlsberg India lot at an assumed final price of ₹404. A lower number on the form limits what the bidder can be made to pay, and it also decides whether the bid counts.</p></div></details>\n<details class=\"kd-dd\"><summary>Who can bid at the cut-off price?</summary><div>\n<p>On the main board, retail individual investors, meaning individuals who bid for not more than ₹2 lakh. In an SME issue, since 8 March 2025, individual investors who apply for the minimum size. Offer documents also allow it for eligible employees bidding in their reserved portion, and Jio Platforms allowed it for the reserved portion for Reliance Industries shareholders. Institutions and non-institutional investors have to name a price.</p></div></details>\n<details class=\"kd-dd\"><summary>Who chooses the floor and the cap, and within what limits?</summary><div>\n<p>The issuer sets a floor and a cap and announces them at least two working days before opening. The rules fix the frame: the cap is between 105% and 120% of the floor on the main board, and nothing can be below face value. They contain no formula for the level. They require the band to be shown against profit, face value and the price of certain earlier deals, with a recommendation from independent directors.</p></div></details>\n<details class=\"kd-dd\"><summary>Why must the cap be at least 5% above the floor?</summary><div>\n<p>SEBI found that bands had shrunk, sometimes to a rupee or two. The average was 1.48% in 2020, against 8.42% in 2010, according to its paper of October 2021. It said that a very narrow band let an issuer present a fixed price issue as a book-built one. The minimum has applied to main board issues since 14 January 2022.</p></div></details>\n<details class=\"kd-dd\"><summary>Can a retail bid be changed or withdrawn?</summary><div>\n<p>Yes, until the issue closes. A retail investor can raise, lower or cancel a bid, and so can an individual who applies for the minimum size in an SME issue. In BLS Polymers' issue of October 2026 this was possible until 5 pm on the closing day. Institutions and non-institutional investors cannot withdraw or lower a bid at any stage.</p></div></details>\n<details class=\"kd-dd\"><summary>What does a revised price band do to a bid already made?</summary><div>\n<p>It depends on the notice. MSTC in 2019 and Prabhat Dairy in 2015 treated all earlier bids, at any price, as bids at the new cap unless the bidder revised them. The Hindustan Aeronautics prospectus says that after a rise, a cut-off bid left alone is reduced to fewer shares only if the final price is above the old cap. It adds that a bid taken over ₹2 lakh by the revision may be treated as non-institutional, and rejected if it is at cut-off. After a cut, the excess is unblocked. Bidding is extended by at least three working days in any case.</p></div></details>\n<details class=\"kd-dd\"><summary>Can one form carry more than one price?</summary><div>\n<p>Yes, up to three. They are alternatives and are not added together. The option with the highest value is what is blocked. Of the bids at or above the final price, the one with the highest quantity is considered. A second form from the same person is a multiple bid and is liable to be rejected.</p></div></details>\n<details class=\"kd-dd\"><summary>How often are IPOs priced at the top of the band?</summary><div>\n<p>SEBI's annual report for 2025-26 and its October 2021 paper on price bands do not say. The four main board issues of late 2026 read for this document were all priced at the cap, and three of the older cases at the floor. They were chosen as examples, so they give no rate.</p></div></details>\n<details class=\"kd-dd\"><summary>Is the lot size the same in every IPO?</summary><div>\n<p>No. On the main board it is sized so that the smallest application is worth between ₹10,000 and ₹15,000. That gave 12 shares at Jio Platforms, with a cap of ₹1,119, and 1,153 shares at Oravel Stays, with a cap of ₹13. In SME issues the lot follows a table of prices that SEBI fixed in 2012.</p></div></details>\n<h3>Glossary</h3><ul>\n<li><b>Price band</b>: the range from the floor price to the cap price within which bids are made in a book-built issue.</li>\n<li><b>Floor price</b>: the lowest price at which a bid can be made; it cannot be below the face value of the share.</li>\n<li><b>Cap price</b>: the highest price in the band; on the main board, from 105% to 120% of the floor.</li>\n<li><b>Cut-off price</b>: the final price of the issue, which a retail bidder, or a minimum-size individual bidder in an SME issue, can agree to accept before it is known.</li>\n<li><b>Bid lot</b>: the smallest number of shares that can be bid for; larger bids are in multiples of it.</li>\n<li><b>Bid amount</b>: the money blocked when a bid is made; for a retail bid at cut-off, the cap price times the shares, less any discount.</li>\n<li><b>Band width</b>: the cap less the floor, as a percentage of the floor.</li>\n<li><b>Band revision</b>: a change of the floor and cap while bidding is open; it adds at least three working days.</li>\n<li><b>Differential pricing</b>: a lower price for retail bidders or employees, at most 10% below the price for others.</li>\n<li><b>WACA</b>: weighted average cost of acquisition: the average price in earlier share issues, and in secondary deals involving promoters, selling shareholders or holders who can nominate a director, adjusted for splits and bonus issues.</li>\n<li><b>Face value</b>: the amount into which a company's share capital is divided per share, printed next to the band.</li></ul>\n"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "The document rests on SEBI's regulations, circulars, papers and releases, on offer documents of nine companies, and on rules or papers from the US, the UK and Hong Kong, read on 24 and 26 December 2026.",
+   "body_html": "\n<p>Only primary sources were used. The rules come from the consolidated ICDR text as amended to 21 March 2026, with start dates from its amendment notes and from the regulations as first notified in 2018. Rules taken from the Master Circular are dated by that text where the date of the original circular was not read. The history comes from SEBI's circular of 14 August 2003 and its guidelines as updated to 19 September 2005.</p>\n<p>Company figures are what each prospectus or notice states. The MSTC notice is an image and was read by eye; its band, lot and closing date match the prospectus. Lot costs, releases, widths and percentages were computed in code from the printed figures. Oravel Stays' cost adjusted for bonus issues is FinLit's calculation, not the company's. The final prices of ₹410 and ₹404 for Carlsberg India, the bid at ₹410 and the form with three prices are assumptions made by FinLit for the examples. The real price was ₹425.</p>\n<p>The sources listed here do not give the reasons for the three band revisions, an example of a revision under today's rules, or any US limit on the width of a range. What had not been published by 24 December 2026 is judged from the first page of each SEBI list, which for circulars starts on 27 October 2026; earlier pages were not read.</p>\n"
+  }
+ ],
+ "sources": [
+  {
+   "id": "icdr",
+   "publisher": "SEBI",
+   "document": "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, last amended 21 March 2026",
+   "section": "Regs 2, 27-35, 43, 46-49, 250-251, 266-267; Schedules VI, X, XIII, XIV",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774592300989.pdf",
+   "published": "2026-03-21",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "icdr18",
+   "publisher": "SEBI",
+   "document": "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, as first notified",
+   "section": "Regs 1(2), 29, 30, 46, 47",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2018/1537157692085.pdf",
+   "published": "2018-09-11",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "mc",
+   "publisher": "SEBI",
+   "document": "Master Circular for Issue of Capital and Disclosure Requirements",
+   "section": "Chapter 16 (differential pricing); UPI and ASBA chapters; application and revision form formats",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/1770636136785.pdf",
+   "published": "2026-02-09",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "cp21",
+   "publisher": "SEBI",
+   "document": "Consultation Paper on Review of Price Band and Book Building Framework for Public Issues",
+   "section": "Paras 3.1-3.3, 4.1",
+   "url": "https://www.sebi.gov.in/reports-and-statistics/reports/oct-2021/consultation-paper-on-review-of-price-band-and-book-building-framework-for-public-issues-_53100.html",
+   "published": "2021-10-04",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "bd21",
+   "publisher": "SEBI",
+   "document": "SEBI Board Meeting, press release PR 38/2021",
+   "section": "Item 2, price band",
+   "url": "https://www.sebi.gov.in/media/press-releases/dec-2021/sebi-board-meeting_55018.html",
+   "published": "2021-12-28",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "bp22",
+   "publisher": "SEBI",
+   "document": "SEBI Board memorandum: Review of book building framework for public issues",
+   "section": "Paras 3.2(c), 3.4(b) and 3.5",
+   "url": "https://www.sebi.gov.in/sebi_data/meetingfiles/jan-2022/1642414722087_1.pdf",
+   "published": "2022-01",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "cp22",
+   "publisher": "SEBI",
+   "document": "Consultation Paper on Disclosures for Basis of Issue Price section in offer document",
+   "section": "Background and proposals",
+   "url": "https://www.sebi.gov.in/reports-and-statistics/reports/feb-2022/consultation-paper-on-disclosures-for-basis-of-issue-price-section-in-offer-document-under-sebi-issue-of-capital-and-disclosure-requirements-regulations-2018_56218.html",
+   "published": "2022-02-18",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "bd22",
+   "publisher": "SEBI",
+   "document": "SEBI Board Meeting, press release PR 29/2022",
+   "section": "Disclosures for basis of issue price",
+   "url": "https://www.sebi.gov.in/media/press-releases/sep-2022/sebi-board-meeting_63565.html",
+   "published": "2022-09-30",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "cpsme",
+   "publisher": "SEBI",
+   "document": "Consultation paper on the review of ICDR provisions for initial public offers by small and medium enterprises",
+   "section": "Price band, differential pricing, lot size",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791972839578.pdf",
+   "published": "2026-10-14",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "pr73",
+   "publisher": "SEBI",
+   "document": "Press release PR 73/2026: sub-group of the Primary Market Advisory Committee to review the ICDR Regulations",
+   "section": "Terms of reference 3 and 5",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1794829566875.pdf",
+   "published": "2026-11-16",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "bd26",
+   "publisher": "SEBI",
+   "document": "Key decisions of the SEBI Board meeting of 22 December 2026, press release PR 85/2026",
+   "section": "Para 1.2 (SME framework)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798102768606.pdf",
+   "published": "2026-12-22",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "dip03",
+   "publisher": "SEBI",
+   "document": "Circular No. 11: Amendments to the SEBI (Disclosure and Investor Protection) Guidelines, 2000",
+   "section": "Section B; Annexure, clause 11.3.1",
+   "url": "https://www.sebi.gov.in/legal/circulars/aug-2003/amendments-to-the-sebi-disclosure-and-investor-protection-guidelines-2000_15942.html",
+   "published": "2003-08-14",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "dip05",
+   "publisher": "SEBI",
+   "document": "SEBI (Disclosure and Investor Protection) Guidelines, 2000, updated to 19 September 2005",
+   "section": "Clause 11.3.1 with footnotes 172-179, pp. 131-133",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/guid_p.pdf",
+   "published": "2005-09-19",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "lot12",
+   "publisher": "SEBI",
+   "document": "Circular CIR/MRD/DSA/06/2012: Standardized lot size for SME Exchange/Platform",
+   "section": "Paras 2-6",
+   "url": "https://www.sebi.gov.in/legal/circulars/feb-2012/standardized-lot-size-for-sme-exchange-platform_22185.html",
+   "published": "2012-02-21",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "gmp1",
+   "publisher": "SEBI",
+   "document": "Press release PR 75/2026: advisory on grey market premium for upcoming IPOs",
+   "section": "Whole release",
+   "url": "https://www.sebi.gov.in/media-and-notifications/press-releases/nov-2026/advisory-regarding-unregulated-pre-listing-premium-often-called-as-grey-market-premium-gmp-for-upcoming-initial-public-offers-ipos-_105942.html",
+   "published": "2026-11-23",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "mstcad",
+   "publisher": "SEBI (offer document filed with it)",
+   "document": "MSTC Limited: price band revision advertisement",
+   "section": "Whole advertisement",
+   "url": "https://www.sebi.gov.in/filings/public-issues/mar-2019/mstc-ltd-price-band-revision-advertiement_42383.html",
+   "published": "2019-03-15",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "mstc",
+   "publisher": "SEBI (offer document filed with it)",
+   "document": "MSTC Limited: prospectus",
+   "section": "Cover page; definitions; the offer",
+   "url": "https://www.sebi.gov.in/filings/public-issues/apr-2019/mstc-limited_42612.html",
+   "published": "2019-03-22",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "prabad",
+   "publisher": "SEBI (offer document filed with it)",
+   "document": "Prabhat Dairy Limited: price band revision advertisement",
+   "section": "Whole advertisement",
+   "url": "https://www.sebi.gov.in/filings/public-issues/sep-2015/prabhat-dairy-limited-price-band-revision-advertisement_30614.html",
+   "published": "2015-09-01",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "prab",
+   "publisher": "SEBI (offer document filed with it)",
+   "document": "Prabhat Dairy Limited: prospectus",
+   "section": "Cover page; definitions",
+   "url": "https://www.sebi.gov.in/filings/public-issues/sep-2015/prabhat-dairy-limited_30698.html",
+   "published": "2015-09-10",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "antad",
+   "publisher": "SEBI (offer document filed with it)",
+   "document": "Antony Waste Handling Cell Limited: revision of price band and extension of bidding period",
+   "section": "Whole advertisement",
+   "url": "https://www.sebi.gov.in/filings/public-issues/mar-2020/antony-waste-handling-cell-ltd-revision-of-price-band-and-extension-of-bidding-period_46260.html",
+   "published": "2020-03-06",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "ant",
+   "publisher": "SEBI (offer document filed with it)",
+   "document": "Antony Waste Handling Cell Limited: prospectus",
+   "section": "Definitions; note 56 to the financial statements; basis for issue price",
+   "url": "https://www.sebi.gov.in/filings/public-issues/dec-2020/antony-waste-handling-cell-limited_48586.html",
+   "published": "2020-12-26",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "hal",
+   "publisher": "SEBI (offer document filed with it)",
+   "document": "Hindustan Aeronautics Limited: prospectus",
+   "section": "Cover page; definitions; offer procedure",
+   "url": "https://www.sebi.gov.in/filings/public-issues/apr-2018/hindustan-aeronautics-limited_38504.html",
+   "published": "2018-03-21",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "lic",
+   "publisher": "SEBI (offer document filed with it)",
+   "document": "Life Insurance Corporation of India: prospectus",
+   "section": "Cover page; definitions",
+   "url": "https://www.sebi.gov.in/filings/public-issues/may-2022/life-insurance-corporation-of-india-prospectus_58904.html",
+   "published": "2022-05-12",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "blsad",
+   "publisher": "SEBI (offer document filed with it)",
+   "document": "BLS Polymers Limited: addendum to the red herring prospectus and price band advertisement",
+   "section": "Price band, WACA, bid timing",
+   "url": "https://www.sebi.gov.in/filings/public-issues/oct-2026/bls-polymers-limited-addendum-to-rhp-and-price-band_105419.html",
+   "published": "2026-10-23",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "bls",
+   "publisher": "SEBI (offer document filed with it)",
+   "document": "BLS Polymers Limited: prospectus",
+   "section": "Cover page; definitions; basis for issue price, para 7",
+   "url": "https://www.sebi.gov.in/filings/public-issues/oct-2026/bls-polymers-limited-prospectus_105357.html",
+   "published": "2026-10-29",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "carl",
+   "publisher": "SEBI (offer document filed with it)",
+   "document": "Carlsberg India Limited: prospectus",
+   "section": "Definitions; offer procedure",
+   "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/carlsberg-india-limited-prospectus_106410.html",
+   "published": "2026-12-21",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "jio",
+   "publisher": "SEBI (offer document filed with it)",
+   "document": "Jio Platforms Limited: prospectus",
+   "section": "Cover page; definitions; basis for issue price",
+   "url": "https://www.sebi.gov.in/filings/public-issues/oct-2026/jio-platforms-ltd-prospectus_105427.html",
+   "published": "2026-10-24",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "oyo",
+   "publisher": "SEBI (offer document filed with it)",
+   "document": "Oravel Stays Limited: prospectus",
+   "section": "Cover page; definitions; capital structure; basis for issue price, paras 10-13",
+   "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/oravel-stays-limited-prospectus_106310.html",
+   "published": "2026-12-15",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "us501",
+   "publisher": "US Securities and Exchange Commission rules, US Government Publishing Office",
+   "document": "17 CFR 229.501 (Regulation S-K, Item 501), 2025 edition",
+   "section": "Paragraph (b)(3) and its instructions",
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol3/xml/CFR-2025-title17-vol3-sec229-501.xml",
+   "published": "2025-04-01",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "us430",
+   "publisher": "US Securities and Exchange Commission rules, US Government Publishing Office",
+   "document": "17 CFR 230.430A (Rule 430A), 2025 edition",
+   "section": "Paragraph (a) and its instruction",
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol3/xml/CFR-2025-title17-vol3-sec230-430A.xml",
+   "published": "2025-04-01",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "fca",
+   "publisher": "UK Financial Conduct Authority",
+   "document": "PS25/9: New rules for the public offers and admissions to trading regime",
+   "section": "PRM 2.4.1R",
+   "url": "https://www.fca.org.uk/publication/policy/ps25-9.pdf",
+   "published": "2025-07-15",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "myn",
+   "publisher": "UK Department for Business, Innovation and Skills",
+   "document": "IPOs and Bookbuilding in Future HM Government Primary Share Disposals: an independent review",
+   "section": "Sections 3.7 and 3.9",
+   "url": "https://assets.publishing.service.gov.uk/media/5a7d77bfe5274a676d5323f2/bis-14-1300-myners-independent-review-for-secretary-of-state-for-business-ipos-and-bookbuilding-in-future-hm-government-primary-share-disposals.pdf",
+   "published": "2014-12-16",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "hk",
+   "publisher": "Hong Kong Exchanges and Clearing Limited",
+   "document": "Conclusions on IPO price discovery and open market requirements",
+   "section": "Key changes: IPO offering and pricing mechanisms",
+   "url": "https://www.hkex.com.hk/News/Regulatory-Announcements/2025/2508012news?sc_lang=en",
+   "published": "2025-08-01",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "ar26",
+   "publisher": "SEBI",
+   "document": "Annual Report 2025-26",
+   "section": "Searched for figures on price bands and pricing at the cap; it prints none",
+   "url": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "published": "2026-08-06",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "own",
+   "publisher": "FinLit",
+   "document": "This document's own worked-example assumptions (chosen by FinLit for the examples; not taken from any outside source)",
+   "section": "How it works, types and metrics sections",
+   "url": "https://finlitventures.com/learn/knowledge/ipo-and-capital-raising/ipo-price-band-and-cut-off-price",
+   "published": "2026-12-24",
+   "read": "2026-12-24"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The cap can be at most 120% of the floor.",
+   "value": 120,
+   "unit": "% of floor",
+   "source": "icdr",
+   "locator": "Reg 29(2)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f2",
+   "text": "The cap must be at least 105% of the floor. The proviso took effect on 14 January 2022.",
+   "value": 105,
+   "unit": "% of floor",
+   "source": "icdr",
+   "locator": "Reg 29(2) proviso, footnote 92",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f3",
+   "text": "The 2018 regulations as first notified set only the upper limit of 120%, with no minimum width.",
+   "value": 120,
+   "unit": "% of floor",
+   "source": "icdr18",
+   "locator": "Reg 29(2)",
+   "as_of": "2018-09-11"
+  },
+  {
+   "id": "f4",
+   "text": "A floor of ₹100 allows a cap from ₹105 to ₹120 (computed from the two limits).",
+   "value": 120,
+   "unit": "₹ highest cap",
+   "source": "icdr",
+   "locator": "Reg 29(2), computed",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f5",
+   "text": "SEBI said in October 2021 that main board bands had become \"extremely narrow, sometimes as small as Rs 1, Rs 2 or Rs. 3\".",
+   "value": 1,
+   "unit": "₹ width",
+   "source": "cp21",
+   "locator": "Para 3.1, p. 4",
+   "as_of": "2021-10-04"
+  },
+  {
+   "id": "f6",
+   "text": "2010: the average band range was 8.42% across 62 book-built main board issues.",
+   "value": 8.42,
+   "unit": "% average band range",
+   "source": "cp21",
+   "locator": "Para 3.1, table, p. 4",
+   "as_of": "2010-12-31"
+  },
+  {
+   "id": "f7",
+   "text": "2011: the average band range was 9.84% across 36 book-built main board issues.",
+   "value": 9.84,
+   "unit": "% average band range",
+   "source": "cp21",
+   "locator": "Para 3.1, table, p. 4",
+   "as_of": "2011-12-31"
+  },
+  {
+   "id": "f8",
+   "text": "2012: the average band range was 9.50% across 11 book-built main board issues.",
+   "value": 9.5,
+   "unit": "% average band range",
+   "source": "cp21",
+   "locator": "Para 3.1, table, p. 4",
+   "as_of": "2012-12-31"
+  },
+  {
+   "id": "f9",
+   "text": "2013: the average band range was 10.01% across 3 book-built main board issues.",
+   "value": 10.01,
+   "unit": "% average band range",
+   "source": "cp21",
+   "locator": "Para 3.1, table, p. 4",
+   "as_of": "2013-12-31"
+  },
+  {
+   "id": "f10",
+   "text": "2014: the average band range was 7.03% across 5 book-built main board issues.",
+   "value": 7.03,
+   "unit": "% average band range",
+   "source": "cp21",
+   "locator": "Para 3.1, table, p. 4",
+   "as_of": "2014-12-31"
+  },
+  {
+   "id": "f11",
+   "text": "2015: the average band range was 5.78% across 21 book-built main board issues.",
+   "value": 5.78,
+   "unit": "% average band range",
+   "source": "cp21",
+   "locator": "Para 3.1, table, p. 4",
+   "as_of": "2015-12-31"
+  },
+  {
+   "id": "f12",
+   "text": "2016: the average band range was 5.09% across 26 book-built main board issues.",
+   "value": 5.09,
+   "unit": "% average band range",
+   "source": "cp21",
+   "locator": "Para 3.1, table, p. 4",
+   "as_of": "2016-12-31"
+  },
+  {
+   "id": "f13",
+   "text": "2017: the average band range was 2.36% across 35 book-built main board issues.",
+   "value": 2.36,
+   "unit": "% average band range",
+   "source": "cp21",
+   "locator": "Para 3.1, table, p. 4",
+   "as_of": "2017-12-31"
+  },
+  {
+   "id": "f14",
+   "text": "2018: the average band range was 1.77% across 24 book-built main board issues.",
+   "value": 1.77,
+   "unit": "% average band range",
+   "source": "cp21",
+   "locator": "Para 3.1, table, p. 4",
+   "as_of": "2018-12-31"
+  },
+  {
+   "id": "f15",
+   "text": "2019: the average band range was 2.90% across 16 book-built main board issues.",
+   "value": 2.9,
+   "unit": "% average band range",
+   "source": "cp21",
+   "locator": "Para 3.1, table, p. 4",
+   "as_of": "2019-12-31"
+  },
+  {
+   "id": "f16",
+   "text": "2020: the average band range was 1.48% across 15 book-built main board issues.",
+   "value": 1.48,
+   "unit": "% average band range",
+   "source": "cp21",
+   "locator": "Para 3.1, table, p. 4",
+   "as_of": "2020-12-31"
+  },
+  {
+   "id": "f17",
+   "text": "2021, up to 3 September: the average band range was 1.53% across 36 book-built main board issues.",
+   "value": 1.53,
+   "unit": "% average band range",
+   "source": "cp21",
+   "locator": "Para 3.1, table, p. 4",
+   "as_of": "2021-09-03"
+  },
+  {
+   "id": "f18",
+   "text": "The table covers 294 issues from 2010 to 3 September 2021: 290 book-built and 4 fixed price.",
+   "value": 290,
+   "unit": "book-built issues",
+   "source": "cp21",
+   "locator": "Para 3.1, table, p. 4",
+   "as_of": "2021-09-03"
+  },
+  {
+   "id": "f156",
+   "text": "2021, up to 16 November: the average band range was 1.75% across 47 book-built main board issues.",
+   "value": 1.75,
+   "unit": "% average band range",
+   "source": "bp22",
+   "locator": "Para 3.2(c), table, pp. 3-4",
+   "as_of": "2021-11-16"
+  },
+  {
+   "id": "f157",
+   "text": "The later table covers 305 issues from 2010 to 16 November 2021: 301 book-built and 4 fixed price.",
+   "value": 301,
+   "unit": "book-built issues",
+   "source": "bp22",
+   "locator": "Para 3.2(c), table, pp. 3-4",
+   "as_of": "2021-11-16"
+  },
+  {
+   "id": "f19",
+   "text": "SEBI said a narrow band lets an issuer \"camouflage a fixed price issue as book built issue\" and so avoid the allocation conditions of the fixed price method.",
+   "value": null,
+   "unit": "",
+   "source": "cp21",
+   "locator": "Para 3.3, p. 5",
+   "as_of": "2021-10-04"
+  },
+  {
+   "id": "f20",
+   "text": "SEBI's Primary Market Advisory Committee recommended a minimum band of 5% in the October 2021 paper; comments were open to 30 October 2021.",
+   "value": 5,
+   "unit": "% minimum width",
+   "source": "cp21",
+   "locator": "Para 4.1",
+   "as_of": "2021-10-04"
+  },
+  {
+   "id": "f21",
+   "text": "On 28 December 2021 the SEBI Board approved a minimum cap of 105% of the floor for issues opening on or after the gazette notification.",
+   "value": 105,
+   "unit": "% of floor",
+   "source": "bd21",
+   "locator": "Item 2, p. 3",
+   "as_of": "2021-12-28"
+  },
+  {
+   "id": "f22",
+   "text": "Before 14 August 2003 a red herring prospectus gave only the floor price and was not to mention the maximum price or an indicative band; that text dated from 29 November 2001.",
+   "value": null,
+   "unit": "",
+   "source": "dip05",
+   "locator": "Clause 11.3.1(viii)(a), footnote 173, p. 131",
+   "as_of": "2005-09-19"
+  },
+  {
+   "id": "f23",
+   "text": "SEBI allowed \"a movable price band or a fixed floor price\" in the red herring prospectus by its circular of 14 August 2003.",
+   "value": null,
+   "unit": "",
+   "source": "dip03",
+   "locator": "Section B",
+   "as_of": "2003-08-14"
+  },
+  {
+   "id": "f24",
+   "text": "The 120% cap on the band dates from the same circular of 14 August 2003.",
+   "value": 120,
+   "unit": "% of floor",
+   "source": "dip03",
+   "locator": "Annexure, clause 11.3.1(viii-b)(a)",
+   "as_of": "2003-08-14"
+  },
+  {
+   "id": "f25",
+   "text": "The 2003 circular extended bidding by three days on a revision, up to a total of 13 days.",
+   "value": 13,
+   "unit": "days maximum",
+   "source": "dip03",
+   "locator": "Annexure, clause 11.3.1(viii-b)(d)",
+   "as_of": "2003-08-14"
+  },
+  {
+   "id": "f26",
+   "text": "The retail \"cut off\" bid was added by a SEBI circular of 6 March 2002.",
+   "value": null,
+   "unit": "",
+   "source": "dip05",
+   "locator": "Clause 11.3.1(xiv)(a), footnote 179, p. 133",
+   "as_of": "2002-03-06"
+  },
+  {
+   "id": "f27",
+   "text": "The band is announced at least two working days before an IPO opens.",
+   "value": 2,
+   "unit": "working days",
+   "source": "icdr",
+   "locator": "Reg 29(4)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f28",
+   "text": "Since 8 March 2025 the band goes into one combined \"pre-issue and price band\" advertisement, in a set format.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Regs 29(4), 43; Schedule X, Part A",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f29",
+   "text": "The advertisement gives the band, the floor and cap as multiples of face value, the price-earnings ratio at each end, the lot, the anchor date and the independent directors' recommendation.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule X, Part A",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f30",
+   "text": "Risk factors take at least 33% of the advertisement's space; the lead managers' details take at most 10%.",
+   "value": 33,
+   "unit": "% of space",
+   "source": "icdr",
+   "locator": "Schedule X, Part A",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f31",
+   "text": "The advertisement also shows the holdings after the issue of the promoters, the promoter group and the ten largest other shareholders, at the floor and at the cap, and what each selling shareholder paid on average.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule X, Part A, p. 364",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f32",
+   "text": "WACA counts new issues (leaving out employee stock options and bonus shares) and secondary deals (leaving out gifts) in which a promoter, the promoter group, a shareholder selling in the offer or a shareholder with the right to nominate directors is a party. Each counts if it is 5% or more of the fully diluted capital before the deal, singly or added over 30 days, in the 18 months before filing. Prices are adjusted for splits, bonus issues and other corporate actions.",
+   "value": 18,
+   "unit": "months",
+   "source": "icdr",
+   "locator": "Schedule VI, Part A, para (9)(K)(4)(a), (b) and Note 2, pp. 286-287",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f33",
+   "text": "If there were no such deals, the last five new issues or secondary deals of the past three years are used, whatever their size; the same parties have to be involved in a secondary deal.",
+   "value": 5,
+   "unit": "deals",
+   "source": "icdr",
+   "locator": "Schedule VI, Part A, para (9)(K)(4), Note 1, p. 286",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f34",
+   "text": "Key performance indicators shared with investors in the past three years are disclosed, certified and approved by the audit committee. They are then reported at least once a year until the later of one year after listing (or a period specified by SEBI) and the full use of the issue proceeds.",
+   "value": 3,
+   "unit": "years",
+   "source": "icdr",
+   "locator": "Schedule VI, Part A, para (9)(K)(3), pp. 284-286",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f35",
+   "text": "The section also carries earnings per share for three years, the price-earnings ratio, return on net worth, net asset value and listed peers.",
+   "value": 3,
+   "unit": "years of EPS",
+   "source": "icdr",
+   "locator": "Schedule VI, Part A, para (9)(K)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f36",
+   "text": "SEBI's February 2022 paper said many issuers without a profit record are new age technology companies, which stay loss-making longer because they choose scale over profit.",
+   "value": null,
+   "unit": "",
+   "source": "cp22",
+   "locator": "Background, p. 2",
+   "as_of": "2022-02-18"
+  },
+  {
+   "id": "f37",
+   "text": "The SEBI Board approved these disclosures on 30 September 2022, including floor and cap as a multiple of WACA.",
+   "value": null,
+   "unit": "",
+   "source": "bd22",
+   "locator": "p. 2",
+   "as_of": "2022-09-30"
+  },
+  {
+   "id": "f38",
+   "text": "A main board application is worth between ₹10,000 and ₹15,000 at its minimum.",
+   "value": 15000,
+   "unit": "₹ maximum",
+   "source": "icdr",
+   "locator": "Reg 47(2)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f39",
+   "text": "SEBI's own illustration: at an issue price of ₹900, the lot can be 12 to 16 shares.",
+   "value": 12,
+   "unit": "shares, smallest lot",
+   "source": "icdr",
+   "locator": "Schedule XIV, Part B",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f40",
+   "text": "In that illustration 12 shares cost ₹10,800 and 16 shares cost ₹14,400.",
+   "value": 14400,
+   "unit": "₹",
+   "source": "icdr",
+   "locator": "Schedule XIV, Part B",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f41",
+   "text": "With a 12-share lot at ₹900, 18 lots cost ₹1,94,400, inside the ₹2 lakh retail limit.",
+   "value": 194400,
+   "unit": "₹",
+   "source": "icdr",
+   "locator": "Schedule XIV, Part B",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f42",
+   "text": "Carlsberg India (December 2026): band ₹404 to ₹425, a width of 5.20% of the floor (width computed).",
+   "value": 5.2,
+   "unit": "% of floor",
+   "source": "carl",
+   "locator": "Definitions: Price Band, Bid Lot, p. 9",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f43",
+   "text": "Carlsberg India (December 2026): a lot was 35 shares, so one lot came to ₹14,875 at the cap and ₹14,140 at the floor (amounts computed).",
+   "value": 14875,
+   "unit": "₹ at the cap",
+   "source": "carl",
+   "locator": "Definitions: Price Band, Bid Lot, p. 9",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f44",
+   "text": "Carlsberg India (December 2026): the final price was ₹425, the cap.",
+   "value": 425,
+   "unit": "₹ per share",
+   "source": "carl",
+   "locator": "Cover page",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f45",
+   "text": "Jio Platforms (October 2026): band ₹1,065 to ₹1,119, a width of 5.07% of the floor (width computed).",
+   "value": 5.07,
+   "unit": "% of floor",
+   "source": "jio",
+   "locator": "Definitions: Price Band, Bid Lot",
+   "as_of": "2026-10-24"
+  },
+  {
+   "id": "f46",
+   "text": "Jio Platforms (October 2026): a lot was 12 shares, so one lot came to ₹13,428 at the cap and ₹12,780 at the floor (amounts computed).",
+   "value": 13428,
+   "unit": "₹ at the cap",
+   "source": "jio",
+   "locator": "Definitions: Price Band, Bid Lot",
+   "as_of": "2026-10-24"
+  },
+  {
+   "id": "f47",
+   "text": "Jio Platforms (October 2026): the final price was ₹1,119, the cap.",
+   "value": 1119,
+   "unit": "₹ per share",
+   "source": "jio",
+   "locator": "Cover page",
+   "as_of": "2026-10-24"
+  },
+  {
+   "id": "f48",
+   "text": "Oravel Stays (December 2026): band ₹12 to ₹13, a width of 8.33% of the floor (width computed).",
+   "value": 8.33,
+   "unit": "% of floor",
+   "source": "oyo",
+   "locator": "Definitions: Price Band, Bid Lot, p. 13",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f49",
+   "text": "Oravel Stays (December 2026): a lot was 1,153 shares, so one lot came to ₹14,989 at the cap and ₹13,836 at the floor (amounts computed).",
+   "value": 14989,
+   "unit": "₹ at the cap",
+   "source": "oyo",
+   "locator": "Definitions: Price Band, Bid Lot, p. 13",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f50",
+   "text": "Oravel Stays (December 2026): the final price was ₹13, the cap.",
+   "value": 13,
+   "unit": "₹ per share",
+   "source": "oyo",
+   "locator": "Cover page",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f51",
+   "text": "BLS Polymers (October 2026): band ₹142 to ₹150, a width of 5.63% of the floor (width computed).",
+   "value": 5.63,
+   "unit": "% of floor",
+   "source": "bls",
+   "locator": "Definitions: Price Band, Bid Lot, p. 10",
+   "as_of": "2026-10-29"
+  },
+  {
+   "id": "f52",
+   "text": "BLS Polymers (October 2026): a lot was 100 shares, so one lot came to ₹15,000 at the cap and ₹14,200 at the floor (amounts computed).",
+   "value": 15000,
+   "unit": "₹ at the cap",
+   "source": "bls",
+   "locator": "Definitions: Price Band, Bid Lot, p. 10",
+   "as_of": "2026-10-29"
+  },
+  {
+   "id": "f53",
+   "text": "BLS Polymers (October 2026): the final price was ₹150, the cap.",
+   "value": 150,
+   "unit": "₹ per share",
+   "source": "bls",
+   "locator": "Cover page",
+   "as_of": "2026-10-29"
+  },
+  {
+   "id": "f54",
+   "text": "Oravel Stays had a face value of ₹1, so its floor was 12 times and its cap 13 times face value.",
+   "value": 13,
+   "unit": "times face value",
+   "source": "oyo",
+   "locator": "Definitions, Floor Price; basis for issue price, para 13",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f55",
+   "text": "Jio Platforms had a face value of ₹10; its floor was 106.50 times and its cap 111.90 times face value.",
+   "value": 111.9,
+   "unit": "times face value",
+   "source": "jio",
+   "locator": "Basis for issue price, p. 129",
+   "as_of": "2026-10-24"
+  },
+  {
+   "id": "f56",
+   "text": "One sentence in the Oravel Stays prospectus says the price is \"12 times the Floor Price and 13 times the Cap Price\"; its definitions and para 13 give these as multiples of the ₹1 face value.",
+   "value": null,
+   "unit": "",
+   "source": "oyo",
+   "locator": "Basis for issue price, opening paragraph, against para 13",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f57",
+   "text": "BLS Polymers: earlier secondary deals averaged ₹14.93 a share; the floor was 9.51 times and the cap 10.05 times that cost.",
+   "value": 10.05,
+   "unit": "times WACA at the cap",
+   "source": "blsad",
+   "locator": "WACA table (last five deals, three years)",
+   "as_of": "2026-10-23"
+  },
+  {
+   "id": "f58",
+   "text": "BLS Polymers: the price-earnings ratio was 23.71 at the floor and 25.04 at the cap.",
+   "value": 25.04,
+   "unit": "times",
+   "source": "blsad",
+   "locator": "Ratios at floor and cap",
+   "as_of": "2026-10-23"
+  },
+  {
+   "id": "f59",
+   "text": "BLS Polymers: the independent directors' committee resolution on the band is dated 16 October 2026.",
+   "value": null,
+   "unit": "",
+   "source": "blsad",
+   "locator": "Recommendation of the committee of independent directors",
+   "as_of": "2026-10-16"
+  },
+  {
+   "id": "f60",
+   "text": "BLS Polymers: the band advertisement was dated 17 October and published on 19 October 2026; the issue opened on 27 October and closed on 29 October.",
+   "value": null,
+   "unit": "",
+   "source": "blsad",
+   "locator": "Header and programme",
+   "as_of": "2026-10-23"
+  },
+  {
+   "id": "f61",
+   "text": "Oravel Stays' prospectus prints an average of ₹29.28 a share for earlier secondary deals, with the floor at 0.41 times and the cap at 0.44 times it. The heading says prices are adjusted for bonus issues; the prices used are those paid before the two bonus issues of October and December 2025.",
+   "value": 0.44,
+   "unit": "times WACA at the cap",
+   "source": "oyo",
+   "locator": "Basis for issue price, paras 10(b) and 11, printed pp. 341, 349-350",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f62",
+   "text": "Retail individual investors may bid at the cut-off price instead of naming a price. In an SME issue these words are read as individual investors who apply for the minimum application size.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule XIII, opening note (footnote 787), p. 434; Part A, para (12)(o)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f63",
+   "text": "The application form has a cut-off tick box and a note that only retail individual investors can bid at cut-off.",
+   "value": null,
+   "unit": "",
+   "source": "mc",
+   "locator": "Application form format, p. 97",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f64",
+   "text": "A cut-off bid means agreeing to buy at whatever price is fixed at the end of book building. Such bids from institutional and non-institutional bidders are prohibited and may be rejected.",
+   "value": null,
+   "unit": "",
+   "source": "hal",
+   "locator": "General information document, bid at cut-off, p. 729",
+   "as_of": "2018-03-21"
+  },
+  {
+   "id": "f65",
+   "text": "For a retail bidder at cut-off, the amount blocked is the cap price times the number of shares.",
+   "value": null,
+   "unit": "",
+   "source": "carl",
+   "locator": "Definitions: Bid Amount, p. 9",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f66",
+   "text": "Eligible employees at cut-off have the cap price less the employee discount blocked.",
+   "value": 500000,
+   "unit": "₹ maximum bid by an employee",
+   "source": "jio",
+   "locator": "Definitions: Bid Amount, pp. 9-10",
+   "as_of": "2026-10-24"
+  },
+  {
+   "id": "f67",
+   "text": "In Jio Platforms' issue, holders in the reserved portion for Reliance Industries shareholders could also bid at cut-off, up to ₹2 lakh.",
+   "value": 200000,
+   "unit": "₹",
+   "source": "jio",
+   "locator": "Issue structure and definitions",
+   "as_of": "2026-10-24"
+  },
+  {
+   "id": "f68",
+   "text": "Only the bids at or above the final price are considered; a bid named below the final price gets no shares.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule XIII, Part A, para (13)(b)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f69",
+   "text": "If the final price is lower than the amount blocked, the excess is unblocked.",
+   "value": null,
+   "unit": "",
+   "source": "hal",
+   "locator": "Offer procedure, printed p. 712 (PDF p. 714)",
+   "as_of": "2018-03-21"
+  },
+  {
+   "id": "f70",
+   "text": "Banks complete unblocking by the close of T+2, two working days after the issue closes.",
+   "value": 2,
+   "unit": "working days after closing",
+   "source": "mc",
+   "locator": "Para 13.10.3",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f71",
+   "text": "For Carlsberg India, the lot of 35 blocked ₹14,875 at cut-off; a price of ₹404 would have released ₹735 (computed from the ₹404 to ₹425 band).",
+   "value": 735,
+   "unit": "₹",
+   "source": "carl",
+   "locator": "Computed from the definitions, p. 9",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f72",
+   "text": "Eligible employees bidding in a reserved employee portion may also bid at cut-off.",
+   "value": null,
+   "unit": "",
+   "source": "hal",
+   "locator": "Definitions: Cut-off Price, p. 5",
+   "as_of": "2018-03-21"
+  },
+  {
+   "id": "f73",
+   "text": "If unblocking is late, the bank pays ₹100 a day or 15% a year of the application amount, whichever is higher, until the money is unblocked: from T+3 for bids not allotted or partly allotted, and from the date of the request for bids cancelled or withdrawn.",
+   "value": 100,
+   "unit": "₹ per day",
+   "source": "mc",
+   "locator": "Annexure XXI, p. 136; paras 13.12-13.13, p. 36",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f74",
+   "text": "The unblocking rule covers applications not allotted, partly allotted, cancelled or withdrawn.",
+   "value": null,
+   "unit": "",
+   "source": "mc",
+   "locator": "Paras 13.10.2-13.10.3",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f75",
+   "text": "One application form can carry up to three bids at different prices; these do not count as multiple bids.",
+   "value": 3,
+   "unit": "bids",
+   "source": "carl",
+   "locator": "Offer procedure, p. 483",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f76",
+   "text": "Of the three options, the highest quantity at or above the final price is the one considered.",
+   "value": null,
+   "unit": "",
+   "source": "hal",
+   "locator": "General information document, para 4.1.4.1(i), printed p. 728 (PDF p. 730)",
+   "as_of": "2018-03-21"
+  },
+  {
+   "id": "f77",
+   "text": "A second application form from the same bidder is a multiple bid and is liable to be rejected.",
+   "value": null,
+   "unit": "",
+   "source": "hal",
+   "locator": "General information document, para 4.1.4.2, printed p. 728 (PDF p. 730)",
+   "as_of": "2018-03-21"
+  },
+  {
+   "id": "f78",
+   "text": "Prices are bid in whole rupees and shares in multiples of the lot.",
+   "value": 1,
+   "unit": "₹ step",
+   "source": "mc",
+   "locator": "Application form format, p. 97",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f79",
+   "text": "BLS Polymers let retail bidders raise, lower or cancel a bid from 10 am to 5 pm on the closing day; institutional and non-institutional bidders could only raise theirs, until 4 pm.",
+   "value": null,
+   "unit": "",
+   "source": "blsad",
+   "locator": "Bid timing table",
+   "as_of": "2026-10-23"
+  },
+  {
+   "id": "f80",
+   "text": "If the band is raised and a cut-off bidder neither revises the bid nor pays more, the number of shares is adjusted down where the offer price is higher than the cap before the revision, so that no additional payment is needed.",
+   "value": null,
+   "unit": "",
+   "source": "hal",
+   "locator": "Offer procedure, printed p. 712 (PDF p. 714)",
+   "as_of": "2018-03-21"
+  },
+  {
+   "id": "f81",
+   "text": "If the band is lowered, a cut-off bidder may revise; otherwise the excess is unblocked after allotment.",
+   "value": null,
+   "unit": "",
+   "source": "hal",
+   "locator": "Offer procedure, printed p. 712 (PDF p. 714)",
+   "as_of": "2018-03-21"
+  },
+  {
+   "id": "f82",
+   "text": "If a revision or any other reason takes a retail bid over ₹2 lakh, the bid may be treated as non-institutional, without the discount, and may then be rejected if it is at the cut-off price.",
+   "value": 200000,
+   "unit": "₹",
+   "source": "hal",
+   "locator": "Offer procedure, printed p. 712 (PDF p. 714); also printed p. 727",
+   "as_of": "2018-03-21"
+  },
+  {
+   "id": "f83",
+   "text": "A revision extends bidding by at least three working days, within a maximum of ten.",
+   "value": 3,
+   "unit": "working days",
+   "source": "icdr",
+   "locator": "Reg 46(1)-(2)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f84",
+   "text": "The floor can move by up to 20% of the first floor, up or down, while bidding is open.",
+   "value": 20,
+   "unit": "% of first floor",
+   "source": "icdr",
+   "locator": "Schedule XIII, Part A, para (7)(b)(ii)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f85",
+   "text": "BLS Polymers stated that the bid lot stays the same if the band is revised.",
+   "value": 100,
+   "unit": "shares",
+   "source": "blsad",
+   "locator": "Notes to the price band",
+   "as_of": "2026-10-23"
+  },
+  {
+   "id": "f86",
+   "text": "For a first floor of ₹100, the revised floor could be anywhere from ₹80 to ₹120 (computed).",
+   "value": 80,
+   "unit": "₹ lowest revised floor",
+   "source": "icdr",
+   "locator": "Schedule XIII, Part A, para (7)(b)(ii), computed",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f87",
+   "text": "A retail or employee discount can be at most 10% of the price paid by other categories.",
+   "value": 10,
+   "unit": "% of price",
+   "source": "icdr",
+   "locator": "Reg 30(1)(a)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f88",
+   "text": "Jio Platforms gave eligible employees ₹54 off, or 4.83% of the price (percentage computed), so they paid ₹1,065.",
+   "value": 54,
+   "unit": "₹ per share",
+   "source": "jio",
+   "locator": "Cover page, p. 3",
+   "as_of": "2026-10-24"
+  },
+  {
+   "id": "f89",
+   "text": "Oravel Stays gave eligible employees ₹1 off, or 7.69% of the ₹13 price.",
+   "value": 7.69,
+   "unit": "% of price",
+   "source": "oyo",
+   "locator": "Definitions: Employee Discount, p. 15",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f90",
+   "text": "An employee can be allotted up to ₹2 lakh in the reserved portion, and up to ₹5 lakh if it is undersubscribed.",
+   "value": 500000,
+   "unit": "₹",
+   "source": "icdr",
+   "locator": "Reg 33(2)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f91",
+   "text": "Anchor investors bid one day before the issue opens.",
+   "value": 1,
+   "unit": "day before opening",
+   "source": "icdr",
+   "locator": "Schedule XIII, Part A, para (10)(e)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f92",
+   "text": "If the final price is lower than the anchor price, anchor investors get no refund; if it is higher, they pay the difference.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule XIII, Part A, para (10)(h)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f93",
+   "text": "Carlsberg India's anchor price was ₹425, the same as its final price.",
+   "value": 425,
+   "unit": "₹ per share",
+   "source": "carl",
+   "locator": "Definitions: Anchor Investor Allocation Price, p. 8",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f94",
+   "text": "SEBI's October 2026 paper says the SME framework caps the band at 120% but \"does not specifically prescribe a minimum cap\" of 105%.",
+   "value": 105,
+   "unit": "% of floor",
+   "source": "cpsme",
+   "locator": "Annexure table, Reg 250(2), p. 65",
+   "as_of": "2026-10-14"
+  },
+  {
+   "id": "f95",
+   "text": "On 22 December 2026 the SEBI Board aligned the SME price band and differential pricing rules with the main board.",
+   "value": null,
+   "unit": "",
+   "source": "bd26",
+   "locator": "Para 1.2.7.7, p. 4",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f96",
+   "text": "The Board also moved the SME minimum application from ₹2 lakh to ₹1 lakh. SEBI's list of regulations, read on 24 December 2026, gave 21 March 2026 as the last amendment of the ICDR Regulations.",
+   "value": 100000,
+   "unit": "₹",
+   "source": "bd26",
+   "locator": "Para 1.2.3.1, p. 2",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f97",
+   "text": "The SME lot table runs from 10,000 shares for a price up to ₹14 to 100 shares for a price above ₹1,000.",
+   "value": 10000,
+   "unit": "shares, largest lot",
+   "source": "lot12",
+   "locator": "Para 2",
+   "as_of": "2012-02-21"
+  },
+  {
+   "id": "f98",
+   "text": "For a band of ₹24 to ₹28, the SME lot is 4,000 shares, because the higher price decides the row.",
+   "value": 4000,
+   "unit": "shares",
+   "source": "lot12",
+   "locator": "Para 4",
+   "as_of": "2012-02-21"
+  },
+  {
+   "id": "f99",
+   "text": "A 4,000-share lot at ₹28 is worth ₹1,12,000, and today's two-lot minimum ₹2,24,000 (computed).",
+   "value": 224000,
+   "unit": "₹",
+   "source": "lot12",
+   "locator": "Para 4, computed with Reg 267(2)",
+   "as_of": "2012-02-21"
+  },
+  {
+   "id": "f100",
+   "text": "In an SME issue a discount of up to 10% may be given to individual investors who apply for the minimum size, retail individual shareholders and employees with a reserved portion.",
+   "value": 10,
+   "unit": "% of price",
+   "source": "icdr",
+   "locator": "Reg 251(1)(a)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f101",
+   "text": "SEBI's October 2026 paper proposed withdrawing the 2012 SME lot table, which sets both the IPO lot and the trading lot.",
+   "value": null,
+   "unit": "",
+   "source": "cpsme",
+   "locator": "Paras 5.5.3.1 and 5.5.3.6, PDF pp. 40-41",
+   "as_of": "2026-10-14"
+  },
+  {
+   "id": "f102",
+   "text": "SEBI warned on 23 November 2026 that grey market premium figures are \"unofficial, unverified, and unregulated\" and follow no formal price-discovery process.",
+   "value": null,
+   "unit": "",
+   "source": "gmp1",
+   "locator": "p. 1",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f103",
+   "text": "A SEBI committee sub-group announced on 16 November 2026 will review how the price, price band and floor price are determined and disclosed.",
+   "value": null,
+   "unit": "",
+   "source": "pr73",
+   "locator": "Terms of reference, item 5, p. 2",
+   "as_of": "2026-11-16"
+  },
+  {
+   "id": "f104",
+   "text": "United States: a first-time issuer's preliminary prospectus gives a bona fide estimate of the range of the maximum offering price and the number of securities.",
+   "value": null,
+   "unit": "",
+   "source": "us501",
+   "locator": "Instruction 1 to paragraph 501(b)(3)",
+   "as_of": "2025-04-01"
+  },
+  {
+   "id": "f105",
+   "text": "United States: after the registration takes effect, a final price outside the range can simply go into the final prospectus if price and volume changes together are no more than 20% of the maximum aggregate offering price in the fee table.",
+   "value": 20,
+   "unit": "% of maximum aggregate offering price",
+   "source": "us430",
+   "locator": "Instruction to paragraph (a)",
+   "as_of": "2025-04-01"
+  },
+  {
+   "id": "f106",
+   "text": "United Kingdom: when the final price is not in the prospectus, it either gives a maximum price or the method for setting the price, or lets investors withdraw for at least two working days after the price is filed.",
+   "value": 2,
+   "unit": "working days",
+   "source": "fca",
+   "locator": "PRM 2.4.1R",
+   "as_of": "2025-07-15"
+  },
+  {
+   "id": "f107",
+   "text": "These UK rules took effect on 19 January 2026.",
+   "value": null,
+   "unit": "",
+   "source": "fca",
+   "locator": "Para 1.50",
+   "as_of": "2026-01-19"
+  },
+  {
+   "id": "f108",
+   "text": "A 2014 review for the UK government put the usual price range in UK offers at about 20% wide.",
+   "value": 20,
+   "unit": "% width",
+   "source": "myn",
+   "locator": "Para 3.7.5, p. 19",
+   "as_of": "2014-12-16"
+  },
+  {
+   "id": "f109",
+   "text": "Royal Mail's 2013 range was 260p to 330p, a width of 27%.",
+   "value": 27,
+   "unit": "% width",
+   "source": "myn",
+   "locator": "Para 3.7.6",
+   "as_of": "2014-12-16"
+  },
+  {
+   "id": "f110",
+   "text": "That review says a UK range changed mid-offer needs a public statement and a right for institutions and retail investors to withdraw their orders.",
+   "value": null,
+   "unit": "",
+   "source": "myn",
+   "locator": "Para 3.9.1, p. 25",
+   "as_of": "2014-12-16"
+  },
+  {
+   "id": "f111",
+   "text": "Hong Kong's exchange decided in August 2025 not to adopt a proposed mechanism for upward pricing flexibility, citing practical challenges raised by respondents.",
+   "value": null,
+   "unit": "",
+   "source": "hk",
+   "locator": "Key changes: IPO offering and pricing mechanisms",
+   "as_of": "2025-08-01"
+  },
+  {
+   "id": "f112",
+   "text": "MSTC: the first band was ₹121 to ₹128, revised to ₹120 to ₹128 while bidding was open.",
+   "value": 120,
+   "unit": "₹ revised floor",
+   "source": "mstcad",
+   "locator": "Revised price band",
+   "as_of": "2019-03-15"
+  },
+  {
+   "id": "f113",
+   "text": "MSTC: bidding opened on 13 March 2019; the closing date moved from 15 to 20 March, three working days.",
+   "value": 3,
+   "unit": "working days",
+   "source": "mstcad",
+   "locator": "Revised bid/offer programme",
+   "as_of": "2019-03-15"
+  },
+  {
+   "id": "f114",
+   "text": "MSTC: the lot stayed at 90 shares.",
+   "value": 90,
+   "unit": "shares",
+   "source": "mstcad",
+   "locator": "Bid lot",
+   "as_of": "2019-03-15"
+  },
+  {
+   "id": "f115",
+   "text": "MSTC: bids at any price in the first band, cut-off included, were treated as bids at ₹128 unless revised.",
+   "value": 128,
+   "unit": "₹",
+   "source": "mstcad",
+   "locator": "Note on existing bids",
+   "as_of": "2019-03-15"
+  },
+  {
+   "id": "f116",
+   "text": "MSTC: the final price was ₹120, the revised floor, in an issue of 17,670,400 existing shares for ₹2,110.38 million. A note says that the offer price \"includes Retail Discount and Employee Discount\".",
+   "value": 120,
+   "unit": "₹ per share",
+   "source": "mstc",
+   "locator": "Cover page; size of the offer, printed p. 21",
+   "as_of": "2019-03-22"
+  },
+  {
+   "id": "f117",
+   "text": "MSTC: retail and employee bidders got ₹5.50 off, so they paid ₹114.50.",
+   "value": 5.5,
+   "unit": "₹ per share",
+   "source": "mstc",
+   "locator": "Cover page",
+   "as_of": "2019-03-22"
+  },
+  {
+   "id": "f118",
+   "text": "MSTC: one lot at cut-off net of discount was ₹11,025 at the cap and ₹10,305 at the final price, a difference of ₹720 (computed).",
+   "value": 720,
+   "unit": "₹",
+   "source": "mstc",
+   "locator": "Computed from band, lot, discount and price",
+   "as_of": "2019-03-22"
+  },
+  {
+   "id": "f119",
+   "text": "Prabhat Dairy: the band was cut from ₹140 to ₹147 to ₹115 to ₹126.",
+   "value": 115,
+   "unit": "₹ revised floor",
+   "source": "prabad",
+   "locator": "Revised price band",
+   "as_of": "2015-09-01"
+  },
+  {
+   "id": "f120",
+   "text": "Prabhat Dairy: the floor fell 17.86%, inside the 20% limit on a revision (computed).",
+   "value": 17.86,
+   "unit": "% fall in floor",
+   "source": "prabad",
+   "locator": "Computed from the two bands",
+   "as_of": "2015-09-01"
+  },
+  {
+   "id": "f121",
+   "text": "Prabhat Dairy: the closing date moved from 1 to 4 September 2015; the lot stayed at 102 shares.",
+   "value": 102,
+   "unit": "shares",
+   "source": "prabad",
+   "locator": "Revised bid/issue programme",
+   "as_of": "2015-09-01"
+  },
+  {
+   "id": "f122",
+   "text": "Prabhat Dairy: the retail discount was ₹5 a share, and earlier bids were treated as bids at the new cap of ₹126.",
+   "value": 5,
+   "unit": "₹ per share",
+   "source": "prabad",
+   "locator": "Notes on discount and existing bids",
+   "as_of": "2015-09-01"
+  },
+  {
+   "id": "f123",
+   "text": "Prabhat Dairy: the final price was ₹115, the floor, in an issue of 31,739,442 shares for ₹3,625.69 million.",
+   "value": 115,
+   "unit": "₹ per share",
+   "source": "prab",
+   "locator": "Cover page",
+   "as_of": "2015-09-10"
+  },
+  {
+   "id": "f124",
+   "text": "Prabhat Dairy: one retail lot net of discount was ₹12,342 at the cap and ₹11,220 at the final price, a difference of ₹1,122 (computed).",
+   "value": 1122,
+   "unit": "₹",
+   "source": "prab",
+   "locator": "Computed from band, lot, discount and price",
+   "as_of": "2015-09-10"
+  },
+  {
+   "id": "f125",
+   "text": "Hindustan Aeronautics: the band was ₹1,215 to ₹1,240, a width of 2.06% (computed), before the 5% minimum existed.",
+   "value": 2.06,
+   "unit": "% of floor",
+   "source": "hal",
+   "locator": "Definitions: Price Band",
+   "as_of": "2018-03-21"
+  },
+  {
+   "id": "f126",
+   "text": "Hindustan Aeronautics: the final price was ₹1,215, the floor.",
+   "value": 1215,
+   "unit": "₹ per share",
+   "source": "hal",
+   "locator": "Cover page",
+   "as_of": "2018-03-21"
+  },
+  {
+   "id": "f127",
+   "text": "Hindustan Aeronautics: retail bidders and eligible employees got ₹25 off, so they paid ₹1,190.",
+   "value": 25,
+   "unit": "₹ per share",
+   "source": "hal",
+   "locator": "Cover page",
+   "as_of": "2018-03-21"
+  },
+  {
+   "id": "f128",
+   "text": "Hindustan Aeronautics: a lot was 12 shares.",
+   "value": 12,
+   "unit": "shares",
+   "source": "hal",
+   "locator": "Definitions: Bid Lot, p. 4",
+   "as_of": "2018-03-21"
+  },
+  {
+   "id": "f129",
+   "text": "Hindustan Aeronautics: one retail lot at cut-off, net of discount, was ₹14,580 at the cap and ₹14,280 at the final price, a difference of ₹300 (computed).",
+   "value": 300,
+   "unit": "₹",
+   "source": "hal",
+   "locator": "Computed from band, lot, discount and price",
+   "as_of": "2018-03-21"
+  },
+  {
+   "id": "f130",
+   "text": "Hindustan Aeronautics: the price-earnings ratio was 16.64 at the floor and 16.99 at the cap.",
+   "value": 16.99,
+   "unit": "times",
+   "source": "hal",
+   "locator": "Basis for offer price",
+   "as_of": "2018-03-21"
+  },
+  {
+   "id": "f131",
+   "text": "Hindustan Aeronautics: 34,107,525 shares were offered for ₹41,131.33 million, a total stated to be net of the retail and employee discounts.",
+   "value": 41131.33,
+   "unit": "₹ million",
+   "source": "hal",
+   "locator": "Cover page; printed p. 96",
+   "as_of": "2018-03-21"
+  },
+  {
+   "id": "f132",
+   "text": "Antony Waste: the first issue opened on 4 March 2020 with a band of ₹295 to ₹300, revised to ₹294 to ₹300.",
+   "value": 294,
+   "unit": "₹ revised floor",
+   "source": "ant",
+   "locator": "Note 56 to the financial statements, printed p. 269",
+   "as_of": "2020-03-16"
+  },
+  {
+   "id": "f133",
+   "text": "Antony Waste: the closing date moved from 6 to 16 March 2020, five working days; the lot stayed at 50 shares.",
+   "value": 50,
+   "unit": "shares",
+   "source": "antad",
+   "locator": "Revised bid/issue programme",
+   "as_of": "2020-03-06"
+  },
+  {
+   "id": "f134",
+   "text": "Antony Waste: the issue was withdrawn on 16 March 2020 \"owing to prevailed market conditions\".",
+   "value": null,
+   "unit": "",
+   "source": "ant",
+   "locator": "Note 56 to the financial statements, printed p. 269",
+   "as_of": "2020-03-16"
+  },
+  {
+   "id": "f135",
+   "text": "Antony Waste: it returned on 21 to 23 December 2020 with a band of ₹313 to ₹315, a width of 0.64% (computed).",
+   "value": 0.64,
+   "unit": "% of floor",
+   "source": "ant",
+   "locator": "Definitions: Floor Price, Cap Price, pp. 8-9",
+   "as_of": "2020-12-26"
+  },
+  {
+   "id": "f136",
+   "text": "Antony Waste: the final price was ₹315, the cap, with a lot of 47 shares or ₹14,805 (amount computed).",
+   "value": 14805,
+   "unit": "₹",
+   "source": "ant",
+   "locator": "Cover page; definitions",
+   "as_of": "2020-12-26"
+  },
+  {
+   "id": "f137",
+   "text": "Life Insurance Corporation: the band was ₹902 to ₹949, a width of 5.21% (computed), after the 5% minimum began.",
+   "value": 5.21,
+   "unit": "% of floor",
+   "source": "lic",
+   "locator": "Definitions: Price Band, p. 11",
+   "as_of": "2022-05-12"
+  },
+  {
+   "id": "f138",
+   "text": "Life Insurance Corporation: the final price was ₹949, the cap.",
+   "value": 949,
+   "unit": "₹ per share",
+   "source": "lic",
+   "locator": "Cover page, p. 1",
+   "as_of": "2022-05-12"
+  },
+  {
+   "id": "f139",
+   "text": "Life Insurance Corporation: retail bidders and employees got ₹45 off, or 4.74% of the price, and paid ₹904.",
+   "value": 45,
+   "unit": "₹ per share",
+   "source": "lic",
+   "locator": "Cover pages, pp. 1 and 3",
+   "as_of": "2022-05-12"
+  },
+  {
+   "id": "f140",
+   "text": "Life Insurance Corporation: eligible policyholders got ₹60 off and paid ₹889.",
+   "value": 60,
+   "unit": "₹ per share",
+   "source": "lic",
+   "locator": "Cover page, p. 1",
+   "as_of": "2022-05-12"
+  },
+  {
+   "id": "f141",
+   "text": "Life Insurance Corporation: a lot was 15 shares, which came to ₹14,235 at the cap and ₹13,560 for a retail bidder after the discount (amounts computed).",
+   "value": 13560,
+   "unit": "₹",
+   "source": "lic",
+   "locator": "Definitions: Bid Lot; computed",
+   "as_of": "2022-05-12"
+  },
+  {
+   "id": "f146",
+   "text": "Carlsberg India's prospectus defines the Bid Amount as \"The highest value of optional Bids indicated in the Bid cum Application Form and, in the case of RIBs Bidding at the Cut-off Price, the Cap Price multiplied by the number of Equity Shares Bid for by such RIBs\", paid by the bidder or blocked in the ASBA account when the bid is submitted. It mentions no discount.",
+   "value": null,
+   "unit": "",
+   "source": "carl",
+   "locator": "Definitions: Bid Amount, printed p. 4 (PDF p. 9)",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f147",
+   "text": "Oravel Stays: the ₹29.28 comes from five transfers to one member of the promoter group between 19 March and 4 July 2025, four at ₹29 and one at ₹36: 14,753,639 shares for ₹431.93 million.",
+   "value": 431.93,
+   "unit": "₹ million",
+   "source": "oyo",
+   "locator": "Printed pp. 281-282 and 349",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f148",
+   "text": "Oravel Stays then made two bonus issues: one share for every one held on 9 October 2025, and one for every 19 held on 22 December 2025.",
+   "value": null,
+   "unit": "",
+   "source": "oyo",
+   "locator": "Capital structure, printed pp. 170 and 172",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f149",
+   "text": "BLS Polymers: two secondary sales in January 2025 at ₹70 a share, 15,31,834 shares for ₹1,072.28 lakh, are averaged over 71,84,301 shares after adding 56,52,467 later bonus shares, which gives ₹14.93.",
+   "value": 14.93,
+   "unit": "₹ a share",
+   "source": "bls",
+   "locator": "Basis for issue price, para 7, printed p. 149",
+   "as_of": "2026-10-29"
+  },
+  {
+   "id": "f150",
+   "text": "BLS Polymers' notice prints compensation for late unblocking of ₹100 a day or 15% a year of the bid amount, whichever is higher.",
+   "value": 100,
+   "unit": "₹ per day",
+   "source": "blsad",
+   "locator": "Note on delay in unblocking",
+   "as_of": "2026-10-23"
+  },
+  {
+   "id": "f151",
+   "text": "SEBI's October 2026 paper proposed replacing the reference to individual investors who apply for the minimum size with \"Retail Individual Investors\", in line with the main board.",
+   "value": null,
+   "unit": "",
+   "source": "cpsme",
+   "locator": "Para 5.5.1.3.2, PDF p. 31; table row 5, p. 65",
+   "as_of": "2026-10-14"
+  },
+  {
+   "id": "f152",
+   "text": "The SEBI board release of 22 December 2026 speaks of allotting at least one minimum lot to each \"Retail Individual Investor\" in an SME issue. It does not mention bids at cut-off.",
+   "value": null,
+   "unit": "",
+   "source": "bd26",
+   "locator": "Para 1.2.3.2, p. 2",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f153",
+   "text": "Under the 22 December 2026 decision, market capitalisation after the issue decides access to the SME platform and the main board. It is assessed at the draft stage and again at the red herring prospectus or prospectus stage, on the cap price in a book-built issue.",
+   "value": null,
+   "unit": "",
+   "source": "bd26",
+   "locator": "Paras 1.2.1.1-1.2.1.3, pp. 1-2",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f154",
+   "text": "The SEBI board on 22 December 2026 reduced the minimum trading lot on the SME platform to one share, for existing and newly listed securities, from a date to be given in a separate circular. The release does not name the 2012 circular.",
+   "value": 1,
+   "unit": "share",
+   "source": "bd26",
+   "locator": "Paras 1.2.4.1-1.2.4.2, p. 3; para 5, p. 5",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f155",
+   "text": "SEBI's October 2026 paper says that adding a 105% minimum to Regulation 250(2) would be \"aligning the SME framework with Schedule XIII\".",
+   "value": 105,
+   "unit": "% of floor",
+   "source": "cpsme",
+   "locator": "Annexure table, row 4, p. 65",
+   "as_of": "2026-10-14"
+  },
+  {
+   "id": "f142",
+   "text": "Assumption chosen for the example, not a real outcome: Carlsberg India priced at ₹410, or at ₹404, with a bid for one lot at ₹410. The real final price was ₹425.",
+   "value": 410,
+   "unit": "₹ a share (assumed)",
+   "source": "own",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f143",
+   "text": "Assumption chosen for the example, not a real bidder: one form with 35 shares at ₹425, 70 shares at ₹415 and 105 shares at ₹405.",
+   "value": 105,
+   "unit": "shares (assumed)",
+   "source": "own",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f144",
+   "text": "FinLit's calculation: 13 lots of 35 shares are 455 shares and 14 lots are 490 shares; at an assumed price of ₹410 the gap to the ₹425 cap is ₹15 a share; every price from ₹404 to ₹424 is below ₹425.",
+   "value": 490,
+   "unit": "shares",
+   "source": "own",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-24"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "c1",
+   "fn": "amount_for",
+   "args": {
+    "units": 35,
+    "per_unit": 425
+   },
+   "key": "",
+   "result": 14875.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹14,875"
+  },
+  {
+   "id": "c2",
+   "fn": "amount_for",
+   "args": {
+    "units": 35,
+    "per_unit": 410
+   },
+   "key": "",
+   "result": 14350.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹14,350"
+  },
+  {
+   "id": "c3",
+   "fn": "amount_for",
+   "args": {
+    "units": 35,
+    "per_unit": 404
+   },
+   "key": "",
+   "result": 14140.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹14,140"
+  },
+  {
+   "id": "c4",
+   "fn": "less",
+   "args": {
+    "amount": 14875,
+    "minus": 14350
+   },
+   "key": "",
+   "result": 525.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹525"
+  },
+  {
+   "id": "c5",
+   "fn": "less",
+   "args": {
+    "amount": 14875,
+    "minus": 14140
+   },
+   "key": "",
+   "result": 735.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹735"
+  },
+  {
+   "id": "c6",
+   "fn": "less",
+   "args": {
+    "amount": 14350,
+    "minus": 14140
+   },
+   "key": "",
+   "result": 210.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹210"
+  },
+  {
+   "id": "c7",
+   "fn": "amount_for",
+   "args": {
+    "units": 70,
+    "per_unit": 410
+   },
+   "key": "",
+   "result": 28700.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹28,700"
+  },
+  {
+   "id": "c8",
+   "fn": "amount_for",
+   "args": {
+    "units": 105,
+    "per_unit": 404
+   },
+   "key": "",
+   "result": 42420.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹42,420"
+  },
+  {
+   "id": "c9",
+   "fn": "amount_for",
+   "args": {
+    "units": 70,
+    "per_unit": 415
+   },
+   "key": "",
+   "result": 29050.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹29,050"
+  },
+  {
+   "id": "c10",
+   "fn": "amount_for",
+   "args": {
+    "units": 105,
+    "per_unit": 405
+   },
+   "key": "",
+   "result": 42525.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹42,525"
+  },
+  {
+   "id": "c11",
+   "fn": "less",
+   "args": {
+    "amount": 42525,
+    "minus": 14875
+   },
+   "key": "",
+   "result": 27650.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹27,650"
+  },
+  {
+   "id": "c12",
+   "fn": "less",
+   "args": {
+    "amount": 42525,
+    "minus": 28700
+   },
+   "key": "",
+   "result": 13825.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹13,825"
+  },
+  {
+   "id": "c13",
+   "fn": "less",
+   "args": {
+    "amount": 42525,
+    "minus": 42420
+   },
+   "key": "",
+   "result": 105.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹105"
+  },
+  {
+   "id": "c14",
+   "fn": "ratio",
+   "args": {
+    "part": 525,
+    "whole": 14875
+   },
+   "key": "",
+   "result": 0.035294,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "3.53%"
+  },
+  {
+   "id": "c15",
+   "fn": "amount_for",
+   "args": {
+    "units": 200000,
+    "per_unit": 0.15
+   },
+   "key": "",
+   "result": 30000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹30,000"
+  },
+  {
+   "id": "c16",
+   "fn": "ratio",
+   "args": {
+    "part": 30000,
+    "whole": 365
+   },
+   "key": "",
+   "result": 82.191781,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹82.19"
+  },
+  {
+   "id": "c17",
+   "fn": "absolute_return",
+   "args": {
+    "start": 1065,
+    "end": 1119
+   },
+   "key": "",
+   "result": 0.050704,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "5.07%"
+  },
+  {
+   "id": "c18",
+   "fn": "absolute_return",
+   "args": {
+    "start": 1065,
+    "end": 1118
+   },
+   "key": "",
+   "result": 0.049765,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "4.98%"
+  },
+  {
+   "id": "c19",
+   "fn": "absolute_return",
+   "args": {
+    "start": 142,
+    "end": 150
+   },
+   "key": "",
+   "result": 0.056338,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "5.63%"
+  },
+  {
+   "id": "c20",
+   "fn": "absolute_return",
+   "args": {
+    "start": 142,
+    "end": 149
+   },
+   "key": "",
+   "result": 0.049296,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "4.93%"
+  },
+  {
+   "id": "c21",
+   "fn": "absolute_return",
+   "args": {
+    "start": 12,
+    "end": 13
+   },
+   "key": "",
+   "result": 0.083333,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "8.33%"
+  },
+  {
+   "id": "c22",
+   "fn": "absolute_return",
+   "args": {
+    "start": 404,
+    "end": 425
+   },
+   "key": "",
+   "result": 0.05198,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "5.20%"
+  },
+  {
+   "id": "c23",
+   "fn": "absolute_return",
+   "args": {
+    "start": 404,
+    "end": 424
+   },
+   "key": "",
+   "result": 0.049505,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "4.95%"
+  },
+  {
+   "id": "c24",
+   "fn": "absolute_return",
+   "args": {
+    "start": 115,
+    "end": 126
+   },
+   "key": "",
+   "result": 0.095652,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "9.57%"
+  },
+  {
+   "id": "c25",
+   "fn": "ratio",
+   "args": {
+    "part": 5,
+    "whole": 105
+   },
+   "key": "",
+   "result": 0.047619,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "4.76%"
+  },
+  {
+   "id": "c26",
+   "fn": "ratio",
+   "args": {
+    "part": 20,
+    "whole": 120
+   },
+   "key": "",
+   "result": 0.166667,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "16.67%"
+  },
+  {
+   "id": "c27",
+   "fn": "ratio",
+   "args": {
+    "part": 735,
+    "whole": 14875
+   },
+   "key": "",
+   "result": 0.049412,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "4.94%"
+  },
+  {
+   "id": "c28",
+   "fn": "amount_for",
+   "args": {
+    "units": 1153,
+    "per_unit": 12
+   },
+   "key": "",
+   "result": 13836.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹13,836"
+  },
+  {
+   "id": "c29",
+   "fn": "amount_for",
+   "args": {
+    "units": 1153,
+    "per_unit": 13
+   },
+   "key": "",
+   "result": 14989.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹14,989"
+  },
+  {
+   "id": "c30",
+   "fn": "amount_for",
+   "args": {
+    "units": 12,
+    "per_unit": 900
+   },
+   "key": "",
+   "result": 10800.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹10,800"
+  },
+  {
+   "id": "c31",
+   "fn": "amount_for",
+   "args": {
+    "units": 16,
+    "per_unit": 900
+   },
+   "key": "",
+   "result": 14400.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹14,400"
+  },
+  {
+   "id": "c32",
+   "fn": "amount_for",
+   "args": {
+    "units": 12,
+    "per_unit": 1215
+   },
+   "key": "",
+   "result": 14580.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹14,580"
+  },
+  {
+   "id": "c33",
+   "fn": "amount_for",
+   "args": {
+    "units": 12,
+    "per_unit": 1190
+   },
+   "key": "",
+   "result": 14280.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹14,280"
+  },
+  {
+   "id": "c34",
+   "fn": "less",
+   "args": {
+    "amount": 14580,
+    "minus": 14280
+   },
+   "key": "",
+   "result": 300.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹300"
+  },
+  {
+   "id": "c35",
+   "fn": "ratio",
+   "args": {
+    "part": 300,
+    "whole": 14580
+   },
+   "key": "",
+   "result": 0.020576,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "2.06%"
+  },
+  {
+   "id": "c36",
+   "fn": "amount_for",
+   "args": {
+    "units": 90,
+    "per_unit": 122.5
+   },
+   "key": "",
+   "result": 11025.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹11,025"
+  },
+  {
+   "id": "c37",
+   "fn": "amount_for",
+   "args": {
+    "units": 90,
+    "per_unit": 114.5
+   },
+   "key": "",
+   "result": 10305.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹10,305"
+  },
+  {
+   "id": "c38",
+   "fn": "less",
+   "args": {
+    "amount": 11025,
+    "minus": 10305
+   },
+   "key": "",
+   "result": 720.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹720"
+  },
+  {
+   "id": "c39",
+   "fn": "ratio",
+   "args": {
+    "part": 720,
+    "whole": 11025
+   },
+   "key": "",
+   "result": 0.065306,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "6.53%"
+  },
+  {
+   "id": "c40",
+   "fn": "amount_for",
+   "args": {
+    "units": 102,
+    "per_unit": 121
+   },
+   "key": "",
+   "result": 12342.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹12,342"
+  },
+  {
+   "id": "c41",
+   "fn": "amount_for",
+   "args": {
+    "units": 102,
+    "per_unit": 110
+   },
+   "key": "",
+   "result": 11220.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹11,220"
+  },
+  {
+   "id": "c42",
+   "fn": "less",
+   "args": {
+    "amount": 12342,
+    "minus": 11220
+   },
+   "key": "",
+   "result": 1122.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,122"
+  },
+  {
+   "id": "c43",
+   "fn": "ratio",
+   "args": {
+    "part": 1122,
+    "whole": 12342
+   },
+   "key": "",
+   "result": 0.090909,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "9.09%"
+  },
+  {
+   "id": "c44",
+   "fn": "amount_for",
+   "args": {
+    "units": 15,
+    "per_unit": 904
+   },
+   "key": "",
+   "result": 13560.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹13,560"
+  },
+  {
+   "id": "c45",
+   "fn": "lots_for",
+   "args": {
+    "amount": 200000,
+    "price": 425,
+    "lot": 35
+   },
+   "key": "",
+   "result": 13.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "13"
+  },
+  {
+   "id": "c46",
+   "fn": "amount_for",
+   "args": {
+    "units": 455,
+    "per_unit": 425
+   },
+   "key": "",
+   "result": 193375.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,93,375"
+  },
+  {
+   "id": "c47",
+   "fn": "amount_for",
+   "args": {
+    "units": 490,
+    "per_unit": 425
+   },
+   "key": "",
+   "result": 208250.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,08,250"
+  },
+  {
+   "id": "c48",
+   "fn": "amount_for",
+   "args": {
+    "units": 490,
+    "per_unit": 404
+   },
+   "key": "",
+   "result": 197960.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,97,960"
+  },
+  {
+   "id": "c49",
+   "fn": "lots_for",
+   "args": {
+    "amount": 200000,
+    "price": 128,
+    "lot": 90
+   },
+   "key": "",
+   "result": 17.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "17"
+  },
+  {
+   "id": "c50",
+   "fn": "lots_for",
+   "args": {
+    "amount": 200000,
+    "price": 122.5,
+    "lot": 90
+   },
+   "key": "",
+   "result": 18.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "18"
+  },
+  {
+   "id": "c51",
+   "fn": "amount_for",
+   "args": {
+    "units": 1620,
+    "per_unit": 122.5
+   },
+   "key": "",
+   "result": 198450.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,98,450"
+  },
+  {
+   "id": "c52",
+   "fn": "ratio",
+   "args": {
+    "part": 54,
+    "whole": 1119
+   },
+   "key": "",
+   "result": 0.048257,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "4.83%"
+  },
+  {
+   "id": "c53",
+   "fn": "ratio",
+   "args": {
+    "part": 1,
+    "whole": 13
+   },
+   "key": "",
+   "result": 0.076923,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "7.69%"
+  },
+  {
+   "id": "c54",
+   "fn": "ratio",
+   "args": {
+    "part": 1065,
+    "whole": 10
+   },
+   "key": "",
+   "result": 106.5,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "106.50 times"
+  },
+  {
+   "id": "c55",
+   "fn": "ratio",
+   "args": {
+    "part": 1119,
+    "whole": 10
+   },
+   "key": "",
+   "result": 111.9,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "111.90 times"
+  },
+  {
+   "id": "c56",
+   "fn": "absolute_return",
+   "args": {
+    "start": 23.71,
+    "end": 25.04
+   },
+   "key": "",
+   "result": 0.056094,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "5.61%"
+  },
+  {
+   "id": "c57",
+   "fn": "ratio",
+   "args": {
+    "part": 142,
+    "whole": 14.93
+   },
+   "key": "",
+   "result": 9.511052,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "9.51 times"
+  },
+  {
+   "id": "c58",
+   "fn": "ratio",
+   "args": {
+    "part": 150,
+    "whole": 14.93
+   },
+   "key": "",
+   "result": 10.046885,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "10.05 times"
+  },
+  {
+   "id": "c59",
+   "fn": "ratio",
+   "args": {
+    "part": 12,
+    "whole": 29.28
+   },
+   "key": "",
+   "result": 0.409836,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.41 times"
+  },
+  {
+   "id": "c60",
+   "fn": "ratio",
+   "args": {
+    "part": 13,
+    "whole": 29.28
+   },
+   "key": "",
+   "result": 0.443989,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.44 times"
+  },
+  {
+   "id": "c61",
+   "fn": "ratio",
+   "args": {
+    "part": 431930000,
+    "whole": 14753639
+   },
+   "key": "",
+   "result": 29.276167,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹29.28"
+  },
+  {
+   "id": "c62",
+   "fn": "amount_for",
+   "args": {
+    "units": 14753639,
+    "per_unit": 2
+   },
+   "key": "",
+   "result": 29507278.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "29,507,278 shares"
+  },
+  {
+   "id": "c63",
+   "fn": "ratio",
+   "args": {
+    "part": 29507278,
+    "whole": 19
+   },
+   "key": "",
+   "result": 1553014.6316,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "1,553,015 shares"
+  },
+  {
+   "id": "c64",
+   "fn": "total",
+   "args": {
+    "values": [
+     29507278,
+     1553015
+    ]
+   },
+   "key": "",
+   "result": 31060293.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "31,060,293 shares"
+  },
+  {
+   "id": "c65",
+   "fn": "ratio",
+   "args": {
+    "part": 431930000,
+    "whole": 31060293
+   },
+   "key": "",
+   "result": 13.906179,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹13.91"
+  },
+  {
+   "id": "c66",
+   "fn": "ratio",
+   "args": {
+    "part": 12,
+    "whole": 13.91
+   },
+   "key": "",
+   "result": 0.862689,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.86 times"
+  },
+  {
+   "id": "c67",
+   "fn": "ratio",
+   "args": {
+    "part": 13,
+    "whole": 13.91
+   },
+   "key": "",
+   "result": 0.934579,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.93 times"
+  },
+  {
+   "id": "c68",
+   "fn": "amount_for",
+   "args": {
+    "units": 216,
+    "per_unit": 900
+   },
+   "key": "",
+   "result": 194400.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,94,400"
+  },
+  {
+   "id": "c69",
+   "fn": "amount_for",
+   "args": {
+    "units": 4000,
+    "per_unit": 28
+   },
+   "key": "",
+   "result": 112000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,12,000"
+  },
+  {
+   "id": "c70",
+   "fn": "amount_for",
+   "args": {
+    "units": 8000,
+    "per_unit": 28
+   },
+   "key": "",
+   "result": 224000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,24,000"
+  },
+  {
+   "id": "c71",
+   "fn": "amount_for",
+   "args": {
+    "units": 17.6704,
+    "per_unit": 120
+   },
+   "key": "",
+   "result": 2120.448,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹2,120.45 million"
+  },
+  {
+   "id": "c72",
+   "fn": "absolute_return",
+   "args": {
+    "start": 120,
+    "end": 128
+   },
+   "key": "",
+   "result": 0.066667,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "6.67%"
+  },
+  {
+   "id": "c73",
+   "fn": "amount_for",
+   "args": {
+    "units": 31.739442,
+    "per_unit": 115
+   },
+   "key": "",
+   "result": 3650.03583,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹3,650.04 million"
+  },
+  {
+   "id": "c74",
+   "fn": "ratio",
+   "args": {
+    "part": 25,
+    "whole": 140
+   },
+   "key": "",
+   "result": 0.178571,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "17.86%"
+  },
+  {
+   "id": "c75",
+   "fn": "amount_for",
+   "args": {
+    "units": 102,
+    "per_unit": 142
+   },
+   "key": "",
+   "result": 14484.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹14,484"
+  },
+  {
+   "id": "c76",
+   "fn": "less",
+   "args": {
+    "amount": 14484,
+    "minus": 11220
+   },
+   "key": "",
+   "result": 3264.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹3,264"
+  },
+  {
+   "id": "c77",
+   "fn": "amount_for",
+   "args": {
+    "units": 34.107525,
+    "per_unit": 1215
+   },
+   "key": "",
+   "result": 41440.642875,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹41,440.64 million"
+  },
+  {
+   "id": "c78",
+   "fn": "amount_for",
+   "args": {
+    "units": 47,
+    "per_unit": 315
+   },
+   "key": "",
+   "result": 14805.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹14,805"
+  },
+  {
+   "id": "c79",
+   "fn": "amount_for",
+   "args": {
+    "units": 47,
+    "per_unit": 2
+   },
+   "key": "",
+   "result": 94.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹94"
+  },
+  {
+   "id": "c80",
+   "fn": "absolute_return",
+   "args": {
+    "start": 902,
+    "end": 949
+   },
+   "key": "",
+   "result": 0.052106,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "5.21%"
+  },
+  {
+   "id": "c81",
+   "fn": "amount_for",
+   "args": {
+    "units": 15,
+    "per_unit": 949
+   },
+   "key": "",
+   "result": 14235.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹14,235"
+  },
+  {
+   "id": "c82",
+   "fn": "amount_for",
+   "args": {
+    "units": 15,
+    "per_unit": 889
+   },
+   "key": "",
+   "result": 13335.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹13,335"
+  },
+  {
+   "id": "c83",
+   "fn": "ratio",
+   "args": {
+    "part": 45,
+    "whole": 949
+   },
+   "key": "",
+   "result": 0.047418,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "4.74%"
+  },
+  {
+   "id": "c84",
+   "fn": "ratio",
+   "args": {
+    "part": 60,
+    "whole": 949
+   },
+   "key": "",
+   "result": 0.063224,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "6.32%"
+  },
+  {
+   "id": "c85",
+   "fn": "absolute_return",
+   "args": {
+    "start": 1215,
+    "end": 1240
+   },
+   "key": "",
+   "result": 0.020576,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "2.06%"
+  },
+  {
+   "id": "c86",
+   "fn": "absolute_return",
+   "args": {
+    "start": 313,
+    "end": 315
+   },
+   "key": "",
+   "result": 0.00639,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.64%"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "In a book-built issue the red herring prospectus or advertisement gives a floor price or price band; the price is fixed later and the prospectus carries only one price.",
+   "instrument": "ICDR Regulations 2018, Reg 29(1)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "count"
+  },
+  {
+   "id": "r2",
+   "rule": "The cap of the band is at most 120% of the floor price.",
+   "instrument": "ICDR Regulations 2018, Reg 29(2)",
+   "effective": "2018-11-10",
+   "source": "icdr18",
+   "effective_basis": "count"
+  },
+  {
+   "id": "r3",
+   "rule": "The cap of the band is at least 105% of the floor price (main board).",
+   "instrument": "ICDR Regulations 2018, Reg 29(2), proviso",
+   "effective": "2022-01-14",
+   "source": "icdr"
+  },
+  {
+   "id": "r4",
+   "rule": "Neither the floor price nor the final price may be below the face value of the share.",
+   "instrument": "ICDR Regulations 2018, Reg 29(3)",
+   "effective": "2018-11-10",
+   "source": "icdr18",
+   "effective_basis": "count"
+  },
+  {
+   "id": "r5",
+   "rule": "The floor price or band is announced at least two working days before the issue opens, in the pre-issue and price band advertisement, in the same newspapers as the earlier public announcement.",
+   "instrument": "ICDR Regulations 2018, Reg 29(4)",
+   "effective": "2025-03-08",
+   "source": "icdr"
+  },
+  {
+   "id": "r6",
+   "rule": "The announcement gives the financial ratios at both ends of the band and points to the \"basis of issue price\" section.",
+   "instrument": "ICDR Regulations 2018, Reg 29(5)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "count"
+  },
+  {
+   "id": "r7",
+   "rule": "The band and its ratios appear on the stock exchange websites and are pre-filled in the application forms there.",
+   "instrument": "ICDR Regulations 2018, Reg 29(6)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "count"
+  },
+  {
+   "id": "r8",
+   "rule": "The face value is shown next to the band or issue price in the same font size.",
+   "instrument": "ICDR Regulations 2018, Reg 27",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "count"
+  },
+  {
+   "id": "r9",
+   "rule": "Retail individual investors, retail individual shareholders and eligible employees may be offered a price up to 10% below the price for other categories, anchor investors excepted. The discount is stated in rupees.",
+   "instrument": "ICDR Regulations 2018, Reg 30(1)(a), 30(2)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "count"
+  },
+  {
+   "id": "r10",
+   "rule": "The price for anchor investors cannot be lower than the price offered to other applicants.",
+   "instrument": "ICDR Regulations 2018, Reg 30(1)(b)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "count"
+  },
+  {
+   "id": "r11",
+   "rule": "A retail individual investor is an individual who bids for a value of not more than ₹2 lakh.",
+   "instrument": "ICDR Regulations 2018, Reg 2(1)(vv)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "count"
+  },
+  {
+   "id": "r12",
+   "rule": "The minimum application value is between ₹10,000 and ₹15,000 for a main board issue, measured on the issue price; applications are in multiples of it.",
+   "instrument": "ICDR Regulations 2018, Reg 47(2), 47(3) and Explanation",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "count"
+  },
+  {
+   "id": "r13",
+   "rule": "A public issue stays open for at least three and at most ten working days.",
+   "instrument": "ICDR Regulations 2018, Reg 46(1)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "count"
+  },
+  {
+   "id": "r14",
+   "rule": "If the band is revised, bidding is extended by at least three working days, within the ten-working-day maximum.",
+   "instrument": "ICDR Regulations 2018, Reg 46(2)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "count"
+  },
+  {
+   "id": "r15",
+   "rule": "For force majeure, a banking strike or a similar event, the bidding period may be extended by at least one working day (three before this change).",
+   "instrument": "ICDR Regulations 2018, Reg 46(3)",
+   "effective": "2024-05-18",
+   "source": "icdr"
+  },
+  {
+   "id": "r16",
+   "rule": "The floor may move up or down by up to 20% of the floor first disclosed when the band is revised; the new cap follows the band-width rule.",
+   "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, para (7)(b)(ii)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "count"
+  },
+  {
+   "id": "r17",
+   "rule": "A revision of the band is told to the stock exchanges and shown by public notice, on the website and on the syndicate terminals.",
+   "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, para (7)(b)(iii)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "count"
+  },
+  {
+   "id": "r18",
+   "rule": "The red herring prospectus or the public notice states how a shortfall in project finance caused by a lower band would be met, and shares are not allotted unless the finance is tied up.",
+   "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, para (7)(b)(v)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "count"
+  },
+  {
+   "id": "r19",
+   "rule": "Retail individual investors may bid at the \"cut off\" price instead of a specific price.",
+   "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, para (12)(o)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "count"
+  },
+  {
+   "id": "r20",
+   "rule": "Retail individual investors may withdraw or revise bids until the issue closes; institutional and non-institutional bidders may not withdraw or lower the size of a bid at any stage.",
+   "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, para (12)(h)-(i)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "count"
+  },
+  {
+   "id": "r21",
+   "rule": "All bids at and above the final price are considered for allotment.",
+   "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, para (13)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "count"
+  },
+  {
+   "id": "r22",
+   "rule": "If the final price is above the anchor price, anchor investors pay the difference; if it is below, they get no refund and are allotted at the anchor price.",
+   "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, para (10)(h)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "count"
+  },
+  {
+   "id": "r23",
+   "rule": "The draft red herring prospectus does not contain the price.",
+   "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, para (6)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "count"
+  },
+  {
+   "id": "r24",
+   "rule": "The basis-for-price section and the price band advertisement compare the floor and cap with the weighted average cost of acquisition (WACA). It counts new issues other than employee options and bonus shares, and secondary deals other than gifts in which a promoter, the promoter group, a selling shareholder or a holder with the right to nominate directors is a party, of 5% or more of the fully diluted capital in the last 18 months; if none, the last five deals in three years. Prices are adjusted for splits and bonus issues.",
+   "instrument": "ICDR Regulations 2018, Schedule VI, Part A, para (9)(K)(4)",
+   "effective": "2022-11-21",
+   "source": "icdr"
+  },
+  {
+   "id": "r25",
+   "rule": "Key performance indicators shared with investors in the last three years are disclosed after audit committee approval and certification, compared with listed peers, and reported at least once a year until the later of one year after listing (or a period specified by SEBI) and the full use of the issue proceeds.",
+   "instrument": "ICDR Regulations 2018, Schedule VI, Part A, para (9)(K)(3)",
+   "effective": "2022-11-21",
+   "source": "icdr"
+  },
+  {
+   "id": "r26",
+   "rule": "A committee of independent directors recommends that the price band is justified, on the quantitative factors and key performance indicators disclosed, set against the WACA of new issues and secondary deals.",
+   "instrument": "ICDR Regulations 2018, Schedule VI, Part A, para (9)(K)(4)",
+   "effective": "2022-11-21",
+   "source": "icdr"
+  },
+  {
+   "id": "r27",
+   "rule": "The pre-issue and price band advertisement follows one format: at least 33% of its space for risk factors and at most 10% for the lead managers.",
+   "instrument": "ICDR Regulations 2018, Reg 43(2); Schedule X, Part A",
+   "effective": "2025-03-08",
+   "source": "icdr"
+  },
+  {
+   "id": "r28",
+   "rule": "Investors entitled to a discount may pay the price net of the discount when they bid.",
+   "instrument": "ICDR Master Circular, Chapter 16, para 2 (first issued 16 May 2011)",
+   "effective": "2026-02-09",
+   "source": "mc",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r29",
+   "rule": "The ₹2 lakh retail limit is tested on the amount net of discount.",
+   "instrument": "ICDR Master Circular, Chapter 16, para 2 (first issued 16 May 2011)",
+   "effective": "2026-02-09",
+   "source": "mc",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r30",
+   "rule": "Banks block the application amount net of any discount.",
+   "instrument": "ICDR Master Circular, duties of self-certified syndicate banks",
+   "effective": "2026-02-09",
+   "source": "mc",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r31",
+   "rule": "When a bid is revised, only the excess amount is blocked.",
+   "instrument": "ICDR Master Circular, bid revision form format",
+   "effective": "2026-02-09",
+   "source": "mc",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r32",
+   "rule": "Banks complete unblocking for applications not allotted or partly allotted by the close of the bank day on T+2, where T is the day the issue closes.",
+   "instrument": "ICDR Master Circular, Chapter on UPI in ASBA, para 13.10.3",
+   "effective": "2026-02-09",
+   "source": "mc",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r33",
+   "rule": "An SME issue has a band cap of at most 120% of the floor; the SME regulation prints no 105% minimum.",
+   "instrument": "ICDR Regulations 2018, Reg 250(2)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "count"
+  },
+  {
+   "id": "r34",
+   "rule": "An SME issue announces its band at least two working days before opening, in the price band advertisement.",
+   "instrument": "ICDR Regulations 2018, Reg 250(4)",
+   "effective": "2025-03-08",
+   "source": "icdr"
+  },
+  {
+   "id": "r35",
+   "rule": "An SME application is for at least two lots and above ₹2 lakh.",
+   "instrument": "ICDR Regulations 2018, Reg 267(2)",
+   "effective": "2025-03-08",
+   "source": "icdr"
+  },
+  {
+   "id": "r38",
+   "rule": "For a public issue on an SME exchange, the words “retail individual investors” in Schedule XIII are read as individual investors who apply for the minimum application size. The cut-off option and the right to revise or withdraw until the close therefore go to them.",
+   "instrument": "ICDR Regulations 2018, Schedule XIII, opening note (inserted by the 2025 amendment)",
+   "effective": "2025-03-08",
+   "source": "icdr"
+  },
+  {
+   "id": "r36",
+   "rule": "If an SME price band is revised, bidding is extended by at least three working days.",
+   "instrument": "ICDR Regulations 2018, Reg 266(2)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "count"
+  },
+  {
+   "id": "r37",
+   "rule": "The lot for an SME issue follows a price table; where the band crosses two rows, the row of the higher price applies.",
+   "instrument": "Circular CIR/MRD/DSA/06/2012, paras 2 and 4",
+   "effective": "2012-02-21",
+   "source": "lot12"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "The SME price band and differential pricing rules would be aligned with the main board, which would bring in the 105% minimum width.",
+   "stage": "approved by the SEBI Board; Gazette notification awaited, with a 90-day transition",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "bd26"
+  },
+  {
+   "id": "a2",
+   "change": "The SME minimum application would go down from above ₹2 lakh to ₹1 lakh.",
+   "stage": "approved by the SEBI Board; Gazette notification awaited, with a 90-day transition",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "bd26"
+  },
+  {
+   "id": "a3",
+   "change": "The minimum trading lot on SME platforms would go down to one share, for existing and new listings. The 2012 lot table (CIR/MRD/DSA/06/2012), which sets the lot today, was proposed for withdrawal on 14 October 2026; the board release does not name it.",
+   "stage": "one-share trading lot approved by the SEBI Board; separate circular with the start date awaited",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "bd26"
+  },
+  {
+   "id": "a4",
+   "change": "Review of how the price, price band and floor price are determined and disclosed under the ICDR Regulations.",
+   "stage": "committee sub-group at work; no proposal on the first page of SEBI's lists read on 24 December 2026",
+   "announced": "2026-11-16",
+   "expected": "not announced",
+   "source": "pr73"
+  },
+  {
+   "id": "a5",
+   "change": "A company's market value after the issue would decide between the SME platform and the main board. In a book-built issue it would be tested again at the red herring prospectus stage on the cap price.",
+   "stage": "approved by the SEBI Board; Gazette notification awaited, with a 90-day transition",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "bd26"
+  }
+ ],
+ "questions": [
+  {
+   "q": "What is the difference between bidding at cut-off and bidding at the cap price?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does a lower bid get the shares more cheaply?",
+   "bank_ids": []
+  },
+  {
+   "q": "Who can bid at the cut-off price?",
+   "bank_ids": []
+  },
+  {
+   "q": "Who chooses the floor and the cap, and within what limits?",
+   "bank_ids": []
+  },
+  {
+   "q": "Why must the cap be at least 5% above the floor?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can a retail bid be changed or withdrawn?",
+   "bank_ids": []
+  },
+  {
+   "q": "What does a revised price band do to a bid already made?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can one form carry more than one price?",
+   "bank_ids": []
+  },
+  {
+   "q": "How often are IPOs priced at the top of the band?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is the lot size the same in every IPO?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/tools/ipo",
+   "/learn/economy/state-development-loans-and-rbi-retail-direct",
+   "/learn/economy/sebi-board-meeting-decisions"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "Cut-off is an answer, not a number"
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "Part two: what each choice does"
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "By how wide the band is"
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Release = shares × (cap − final price)"
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "Regulation 29(2) sets the 120% limit"
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "What SEBI has announced"
+  },
+  "tax": {
+   "status": "not_applicable",
+   "reason": "A price band and a bid are not taxed. Tax arises only when allotted shares are sold, which is covered in the document on taxing investments."
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "United States: an honest estimate, then room to move"
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "MSTC, March 2019: one rupee lower, and the price followed"
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "How narrow bands had become"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "What each choice leaves open"
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "A notice of revision while bidding is open"
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "lists open and coming issues with their bands and lots"
+  }
+ },
+ "refresh": {
+  "rule": "Re-read Regulations 29, 30, 46, 47 and 250 and Schedule XIII of the ICDR Regulations each quarter, with SEBI's board releases; move the 22 December 2026 SME decisions to the rules once notified; add any new SEBI figure on band widths or on pricing at the cap.",
+  "every": "quarter",
+  "next_review": "2027-03-31",
+  "watch": [
+   "SEBI ICDR Regulations (consolidated text)",
+   "SEBI ICDR Master Circular",
+   "Notification of the December 2026 SME decisions",
+   "Circular on the one-share SME trading lot, and withdrawal of CIR/MRD/DSA/06/2012",
+   "Primary Market Advisory Committee sub-group on pricing",
+   "A main board band revision filed under the current rules"
+  ]
+ },
+ "glossary": {
+  "Price band": "The range from the floor price to the cap price within which bids are made in a book-built issue.",
+  "Floor price": "The lowest price at which a bid can be made; it cannot be below the face value of the share.",
+  "Cap price": "The highest price in the band; on the main board, from 105% to 120% of the floor.",
+  "Cut-off price": "The final price of the issue, which a retail bidder, or a minimum-size individual bidder in an SME issue, can agree to accept before it is known.",
+  "Bid lot": "The smallest number of shares that can be bid for; larger bids are in multiples of it.",
+  "Bid amount": "The money blocked when a bid is made; for a retail bid at cut-off, the cap price times the shares, less any discount.",
+  "Band width": "The cap less the floor, as a percentage of the floor.",
+  "Band revision": "A change of the floor and cap while bidding is open; it adds at least three working days.",
+  "Differential pricing": "A lower price for retail bidders or employees, at most 10% below the price for others.",
+  "WACA": "Weighted average cost of acquisition: the average price in earlier share issues, and in secondary deals involving promoters, selling shareholders or holders who can nominate a director, adjusted for splits and bonus issues.",
+  "Face value": "The amount into which a company's share capital is divided per share, printed next to the band."
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-26",
+  "sources_reread": 34,
+  "calcs_recomputed": 86,
+  "findings": 18,
+  "fixed": 18,
+  "notes": 10,
+  "notes_open": [
+   "SEBI's listings were checked by single pages on 24 December 2026: circulars from 27 October, orders of the Chairperson and Members from 25 August, adjudication orders from 30 September, press releases from 5 October, consultation papers from 11 August; earlier months are not covered",
+   "fact f18, the count to 3 September 2021 from SEBI's October 2021 paper, is true but the text now uses the later count (optional)"
+  ]
+ }
+}
