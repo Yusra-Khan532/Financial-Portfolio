@@ -8,22 +8,63 @@ from finlit.ask import companyexplain as X
 from test_company_default import GW, ROUTES, three  # noqa: F401  (three: the fixture)
 
 
+# The coordinator (26 Dec 2026): decided by what is ASKED FOR, never by a word that is present. Their money questions and more of their kind:
+# a figure, a money measure or how the company is doing is the explainer's whatever else it mentions.
+COORD_MONEY = ["What net profit has Freshfield Power filed for Q2?", "How has Freshfield Power done recently?", "How much did Freshfield Power earn lately?",
+               "Has Freshfield Power's margin improved recently?", "In case sales fall, can Freshfield Power pay its debt?",
+               "Is Freshfield Power's cash management good?", "How well does Freshfield Power's management use shareholders' money?",
+               "How much cash is stuck with Freshfield Power's customers?", "Why did Freshfield Power's profit fall after the acquisition?",
+               "Did Freshfield Power's new plant raise its debt?", "Is Freshfield Power able to pay dividends from its cash?",
+               "What does Freshfield Power's balance sheet say about debt?",
+               "What revenue did Freshfield Power disclose this week?", "Did Freshfield Power's board approve a debt raise?",
+               "How did Freshfield Power's earnings look today?", "Has Freshfield Power's management cut costs lately?",
+               "What did Freshfield Power's results say about its margin?", "Is Freshfield Power's profit in line with its index peers?",
+               "In case of a slowdown, how much cash does Freshfield Power have?", "How has the board's capex plan changed Freshfield Power's debt?",
+               "What interest cost did Freshfield Power file recently?", "Has Freshfield Power's working capital improved after the merger?",
+               "Did Freshfield Power's customers delay payments, raising receivables?"]
+# B7's 25 (the people / news / document / date questions): the thing asked is one the explainer has no line for; the tax rate is a money ask
+B7_25 = [("what did management say about demand on the last call at Freshfield Power?", False), ("why did Freshfield Power's auditor resign?", False),
+         ("who is the CEO of Freshfield Power?", False), ("who are the independent directors of Freshfield Power?", False),
+         ("any news on Freshfield Power today?", False), ("what did Freshfield Power announce this week?", False),
+         ("has Freshfield Power won any big orders lately?", False), ("what is Freshfield Power's credit rating?", False),
+         ("which subsidiaries does Freshfield Power have?", False), ("is Freshfield Power in any court case?", False),
+         ("when is Freshfield Power's AGM?", False), ("what is Freshfield Power's guidance for next year?", False),
+         ("has Freshfield Power issued a bonus before?", False), ("is Freshfield Power in the Nifty 50?", False),
+         ("which mutual funds hold Freshfield Power?", False), ("did Freshfield Power's promoters sell?", False),
+         ("how many employees does Freshfield Power have?", False), ("what are Freshfield Power's plants and capacity?", False),
+         ("what does Freshfield Power's annual report say about risks?", False), ("who are Freshfield Power's customers?", False),
+         ("Freshfield Power ka management kaisa hai?", False), ("summarise Freshfield Power's latest investor presentation", False),
+         ("when was Freshfield Power listed?", False), ("what is Freshfield Power's ISIN?", False), ("why is Freshfield Power's tax rate so low?", True)]
+# B7's 20 more money questions, each with one of the words that must never decide alone
+B7_MONEY_20 = ["Freshfield Power profit today, as filed?", "How has Freshfield Power's revenue moved recently?", "Has Freshfield Power earned more lately?",
+               "What sales did Freshfield Power report this week?", "What EPS has Freshfield Power filed?", "Does Freshfield Power's annual EPS say growth?",
+               "What profit was disclosed by Freshfield Power?", "In case of losses, is Freshfield Power's equity enough?",
+               "Is Freshfield Power's debt above the index average?", "Has Freshfield Power's management grown profit?",
+               "Is the board's dividend covered by Freshfield Power's earnings?", "What margin did Freshfield Power post this quarter?",
+               "Freshfield Power ka munafa recently kaisa raha?", "Is Freshfield Power's operating profit up this week's filing?",
+               "How much debt did Freshfield Power add after the acquisition?", "Is Freshfield Power's cash enough to pay its customers' refunds?",
+               "Did Freshfield Power's new plant lift its revenue?", "What does Freshfield Power's cash flow say about its profit?",
+               "How has Freshfield Power performed lately?", "What was Freshfield Power's net income in the latest results?"]
+
+
+@pytest.mark.parametrize("q", COORD_MONEY + B7_MONEY_20)
+def test_a_money_question_stays_the_explainers_whatever_else_it_mentions(three, q):
+    assert X.owns(q) is True and X.asked_no_line(q) is None, (q, X.asked_no_line(q))
+
+
+@pytest.mark.parametrize("q,owned", B7_25)
+def test_the_25_go_to_the_ladder_when_the_thing_asked_has_no_explainer_line(three, q, owned):
+    assert X.owns(q) is owned, (q, X.asked_no_line(q))
+
+
+def test_the_lists_are_as_long_as_asked():
+    assert len(COORD_MONEY) >= 20 and len(B7_25) == 25 and len(B7_MONEY_20) == 20
+
+
 @pytest.mark.parametrize("q,owned", [
     ("Is Freshfield Power earning enough these days?", True),
-    ("Freshfield Power dividend date", False),                    # the ladder's events read answers a date (the coordinator's 25)
+    ("Freshfield Power dividend date", False),                    # a date asked: the ladder's events
     ("Freshfield Power P/E", True),                               # a one-figure ask no card answered: the explainer, not the price card
-    ("who is the CEO of Freshfield Power?", False),               # people, news, documents, ratings, legal, holders, dates: the ladder's evidence
-    ("any news on Freshfield Power today?", False),
-    ("what did management say about demand on the last call at Freshfield Power?", False),
-    ("what is Freshfield Power's credit rating?", False),
-    ("is Freshfield Power in any court case?", False),
-    ("which mutual funds hold Freshfield Power?", False),
-    ("when is Freshfield Power's AGM?", False),
-    ("is Freshfield Power in the Nifty 50?", False),
-    ("Freshfield Power ka management kaisa hai?", False),
-    ("Freshfield Power profit fell today?", True),                # a claim is still checked by the explainer
-    ("How is Freshfield Power's credit cost moving?", True),      # a registry measure is not a rating
-    ("How big is Freshfield Power's order book?", True),          # nor an order win
     ("mujhe Freshfield Power ke baare mein simple bhasha mein samjhao", True),
     ("Freshfield Power share price", False),                      # the price card is right for it
     ("Freshfield Power stock fell today, why?", True),            # a claim about the day's move: the claim check answers it with the session
@@ -32,6 +73,10 @@ from test_company_default import GW, ROUTES, three  # noqa: F401  (three: the fi
     ("Freshfield Power vs Freshfield Logistics", False),          # the comparison path
     ("What does EBITDA mean? Freshfield Power uses it a lot", False),   # a definition: the ladder's meaning-first
     ("should I buy Freshfield Power", False),                     # advice: answered before
+    ("Freshfield Power profit fell today?", True),                # a claim is still checked by the explainer
+    ("How is Freshfield Power's credit cost moving?", True),      # a registry measure is not a rating
+    ("How big is Freshfield Power's order book?", True),          # nor an order win
+    ("How many stores does Freshfield Power have?", True),        # stores, branches: registry measures of their industries, not a count
 ])
 def test_who_owns_a_one_company_question(three, q, owned):
     assert X.owns(q) is owned, q
@@ -84,6 +129,7 @@ def test_an_unfiled_registry_line_opens_only_for_the_measure_asked():
     assert X._unfiled_never_opens("is now a good time to buy Vega Motors", {"text": other})["text"].startswith("In the Sep 2026 quarter")
     header = ("FinLit's KPI registry holds no filed Credit cost for Sahyadri Bank Ltd yet. [FinLit KPI registry]\n\n1. What it means\n- a\n\n2. Context\n"
               "- In the Sep 2026 quarter, Sahyadri Bank Ltd's net profit was ₹640 Cr. [cite]")
+    assert not X._definition_shares("EBITDA margin", "Has Freshfield Power's working capital improved after the merger?")   # not "Worked out"
     cheap = "FinLit's KPI registry holds no filed CASA ratio for Sindhu Bank Ltd: the filing prints it [Results filing, filed 24 Oct 2026].\n- x"
     assert X._unfiled_never_opens("Is Sindhu Bank getting cheap deposits?", {"text": cheap}, measure_led=True)["text"] == cheap
     got = X._unfiled_never_opens("how does Sahyadri Bank stack up", {"text": header})["text"]
@@ -114,9 +160,9 @@ def test_a_no_line_question_is_named_in_finlits_words_and_never_opened_by_the_le
     card = "**Dhruv Engineering Ltd** (DHRUVENG), Capital Goods\n- Price: ₹300 (-0.60% on the day)\n- 52-week range: ₹240 to ₹360"
     intro = ladder.DATA_INTRO_NO_MODEL
     got = X.face("how many employees does Dhruv Engineering have?", "DHRUVENG", card, intro)
-    assert got.startswith("This answer doesn't include its number of employees for Dhruv Engineering Ltd") and got.endswith(card)
+    assert got.startswith("This answer doesn't include counts of its employees or plants for Dhruv Engineering Ltd") and got.endswith(card)
     led = X.face("did Dhruv Engineering's promoters sell?", "DHRUVENG", intro + "\n\n" + card, intro)
-    assert not led.startswith(intro) and led.startswith("This answer doesn't include what its promoters did")
+    assert not led.startswith(intro) and led.startswith("This answer doesn't include what its promoters and insiders traded")
     found = intro + "\n\n" + card + "\n- 18 Nov 2026: Rakesh Mehta (Promoter) sold 2,50,000 shares [Form C, filed 20 Nov 2026]"
     got = X.face("did Dhruv Engineering's promoters sell?", "DHRUVENG", found, intro)
     assert got.startswith("**Dhruv") and "doesn't include" not in got          # evidence found: the lead-in only goes
