@@ -60,10 +60,15 @@ def label_of(name: Optional[str]) -> Optional[str]:
     return DISPLAY.get(t, t) if t else None
 
 
+def slug_of(name: str) -> str:
+    """A name as an address part, as the page builds it (discovery/model.ts slug())."""
+    return re.sub(r"^-|-$", "", re.sub(r"[^a-z0-9]+", "-", name.lower().replace("&", "and")))
+
+
 def theme_slug(name: Optional[str]) -> Optional[str]:
     """The theme page's address part, as the page builds it (discovery/model.ts slug()): /discover/themes/<slug>."""
     t = theme_of(name)
-    return re.sub(r"^-|-$", "", re.sub(r"[^a-z0-9]+", "-", t.lower().replace("&", "and"))) if t else None
+    return slug_of(t) if t else None
 
 
 def clean_title(t: Optional[str], cut: int = 78) -> str:
@@ -254,8 +259,41 @@ def theme_pages(b: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
                           "companies": sorted(((r["n"], r["s"]) for r in rows), key=lambda x: (x[0].lower(), x[1]))}
     for t in b.get("themes") or []:
         for name in t["merged"]:
-            slug = re.sub(r"^-|-$", "", re.sub(r"[^a-z0-9]+", "-", name.lower().replace("&", "and")))
-            out.setdefault(slug, {"moved": t["slug"]})
+            out.setdefault(slug_of(name), {"moved": t["slug"]})
+    return out
+
+
+def sector_pages(b: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
+    """The same for the sector pages (seo.render_sector_page): {"sectors/<macro>", "sectors/<macro>/<sector>", "industries/<industry>": the level's
+    name and kind, its companies A to Z, their main themes and stages, and the days of their presentations}. `up` holds the levels above it, `down` the
+    ones right below. `same` is the highest level above with exactly these companies (Healthcare is a macro sector with one sector), so one list has one
+    page in search; a level that repeats this page is not in `down`, the levels below it are."""
+    rows_of: Dict[str, List[Dict[str, Any]]] = {}
+    out: Dict[str, Dict[str, Any]] = {}
+    for r in sorted(b.get("rows") or [], key=lambda r: (r["n"].lower(), r["s"])):
+        up: List[str] = []
+        mac, sc, ind = r.get("mac"), r.get("sc"), r.get("ind")
+        for kind, name, path in (("macro sector", mac, f"sectors/{slug_of(mac or '')}"), ("sector", mac and sc, f"sectors/{slug_of(mac or '')}/{slug_of(sc or '')}"),
+                                 ("industry", ind, f"industries/{slug_of(ind or '')}")):
+            if not name:
+                continue
+            out.setdefault(path, {"kind": kind, "name": name, "up": list(up), "down": [], "same": None})
+            rows_of.setdefault(path, []).append(r)
+            up.append(path)
+    label = {t["name"]: (t["label"], t["slug"]) for t in b.get("themes") or []}
+    for path, p in out.items():
+        rows = rows_of[path]
+        stages, themes = Counter(r["st"] for r in rows), Counter(r["th"] for r in rows if r["th"] in label)
+        days = sorted(r["dd"] for r in rows if r.get("dd"))
+        p.update(n=len(rows), companies=[(r["n"], r["s"]) for r in rows], stages=[(s, stages[s]) for s in (*K.STAGE_LABEL.values(), "Not stated") if stages[s]],
+                 themes=[(*label[t], k) for t, k in sorted(themes.items(), key=lambda x: (-x[1], label[x[0]][0]))],
+                 same=next((u for u in p["up"] if rows_of[u] == rows), None), **{"from": days[0] if days else None, "to": days[-1] if days else None})
+    for path, p in out.items():
+        above = next((u for u in reversed(p["up"]) if not out[u]["same"]), None)
+        if above and not p["same"]:
+            out[above]["down"].append(path)
+    for p in out.values():
+        p["down"].sort(key=lambda x: out[x]["name"].lower())
     return out
 
 
