@@ -53,8 +53,8 @@
    "key": "global",
    "title": "Global context",
    "access": "paid",
-   "lead": "IPO valuation disclosures differ by country: United States rules ask an unlisted company to describe the factors behind its price, United Kingdom rules allow a maximum price or a method, and studies of peers reach different results.",
-   "body_html": "<h3>United States: factors, dilution and projections</h3>\n<p>Under 17 CFR 229.505, a company whose shares have no established public market describes the factors considered in setting the offer price. The rule prints no list of ratios.</p>\n<p>17 CFR 229.506 covers dilution. It applies where insiders paid much less than the public will pay, for shares acquired in the past five years, and to companies with losses in each of the last three years, when the public's stake is materially diluted. The document then gives net tangible book value per share before and after the offer, and the immediate dilution that buyers absorb. For the made-up lender above, treating all its net worth as tangible, a buyer pays ₹200 for a share backed by ₹120 of net worth. The immediate dilution is ₹80. India asks for net asset value after the issue beside the issue price, which lets a reader do the same subtraction.</p>\n<p>On forecasts, the two texts differ. SEBI's consultation paper of 18 February 2022 said that IPOs globally prohibit projections for marketing an issue. The United States rule at 17 CFR 229.10(b) is about filings, and it encourages management's projections there when they have a reasonable basis and a suitable format.</p>\n<h3>United Kingdom: a cap or a method</h3>\n<p>Under rules in force since 19 January 2026, a prospectus that cannot state the final price has two routes. It lets investors withdraw for at least two working days after the price is filed. Or it states a maximum price, or the valuation methods and criteria by which the price will be set, with an explanation. Some exempt offers are outside the rule. How this compares with India's band is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-price-band-and-cut-off-price\">IPO price band and cut-off price</a>.</p>\n<h3>What studies measured: prices against peers</h3>\n<p>The results below describe samples, not any single issue. They come from particular markets and years, and they do not all point one way.</p>\n<ul>\n<li><b>United States, 1980 to 1997.</b> A 2004 paper covered more than 2,000 IPOs. Its abstract says that the median issue was priced above values based on the multiples of industry peers, by 14% to 50% depending on how peers were matched. FinLit read the abstract only. The abstract names no country; a 2012 paper listed in the sources describes the issues as American.</li>\n<li><b>Peers chosen by underwriters.</b> A 2014 paper compared peers printed in prospectuses with peers chosen by matching rules or by analysts. Its abstract says that the printed ones had multiples 13% to 38% higher on average. It also says that underwriters left out candidates that would have made the issue look highly priced. The abstract does not name the market, period or sample size.</li>\n<li><b>The same bank, before and after.</b> A 2015 paper found that, on average, three of seven peers had changed when the bank that ran the IPO later wrote research on the company. The peers printed in the prospectus had the higher valuations. The abstract says that this tilt was smaller for banks that came back to the IPO market often, and larger for banks with more market power and for banks based in the United States. It gives no market, period or sample size.</li>\n</ul>\n<p>The first range shows the main lesson. The authors' own choice of matching rule moved their result from 14% to 50%, with the same issues in the sample.</p>\n<h3>What studies measured: methods and growth</h3>\n<ul>\n<li><b>France, 1990 to 1999.</b> Two papers by one author use underwriters' reports on 228 IPOs in Paris. Where peer multiples were used, they carried an average weight of 50.3% in the estimate of value. Where DCF was used, it carried 36.8%. Underwriters then set the preliminary price 18.2% below their own estimate, on average. The second paper found that the estimates ran 8% above later market value on average, and that no method was clearly more accurate than another on the same companies.</li>\n<li><b>France, Germany and Italy, 1995 to 2001.</b> A 2010 working paper turned a DCF round for 184 IPOs. The prices assumed cash flow growth of 33.8% a year for five years on average, and 21.5% at the median. The growth later recorded had a median of 1.8%. The authors had full valuation inputs for 68 issues and estimated them for 116, and they treat 1999 to 2001 as an internet bubble.</li>\n<li><b>Listed United States companies.</b> A 2002 study of 8,621 companies, on 1998 accounts, found that forecast earnings gave better estimates than past earnings, and that accuracy varied widely with size, profit and intangible value. These were not IPOs.</li>\n</ul>\n<p>The finding on forecast earnings matters for India by inference only, and the inference is FinLit's: an Indian offer document offers past earnings, so a reader works with the less informative of the two.</p>\n"
+   "lead": "IPO valuation disclosures differ by country: United States rules ask an unlisted company to describe the factors behind its price, United Kingdom rules allow a maximum price or a method, and the few studies read in full describe older European and American samples.",
+   "body_html": "<h3>United States: factors, dilution and projections</h3>\n<p>Under 17 CFR 229.505, a company whose shares have no established public market describes the factors considered in setting the offer price. The rule prints no list of ratios.</p>\n<p>17 CFR 229.506 covers dilution. It applies where insiders paid much less than the public will pay, for shares acquired in the past five years, and to companies with losses in each of the last three years, when the public's stake is materially diluted. The document then gives net tangible book value per share before and after the offer, and the immediate dilution that buyers absorb. For the made-up lender above, treating all its net worth as tangible, a buyer pays ₹200 for a share backed by ₹120 of net worth. The immediate dilution is ₹80. India asks for net asset value after the issue beside the issue price, which lets a reader do the same subtraction.</p>\n<p>On forecasts, the two texts differ. SEBI's consultation paper of 18 February 2022 said that IPOs globally prohibit projections for marketing an issue. The United States rule at 17 CFR 229.10(b) is about filings, and it encourages management's projections there when they have a reasonable basis and a suitable format.</p>\n<h3>United Kingdom: a cap or a method</h3>\n<p>Under rules in force since 19 January 2026, a prospectus that cannot state the final price has two routes. It lets investors withdraw for at least two working days after the price is filed. Or it states a maximum price, or the valuation methods and criteria by which the price will be set, with an explanation. Some exempt offers are outside the rule. How this compares with India's band is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-price-band-and-cut-off-price\">IPO price band and cut-off price</a>.</p>\n<h3>What studies measured: methods and growth</h3>\n<p>Little research was found that could be read in full: four papers, none of them on India. Each result below is one study of its own sample. None describes a single issue, and none shows how IPOs are priced today.</p>\n<ul>\n<li><b>France, 1990 to 1999.</b> Two papers by one author use underwriters' reports on 228 IPOs in Paris. The first found that peer multiples, where used, carried an average weight of 50.3% in the estimate of value, and DCF, where used, 36.8%. Underwriters then set the preliminary price 18.2% below their own estimate, on average. It covers that early stage, not the final offer price. The second found that the estimates ran 8% above later market value on average, before that cut, and that no method was clearly more accurate than another on the same companies. Its author warns that some methods suit certain companies better, and that such comparisons rest on smaller samples.</li>\n<li><b>France, Germany and Italy, 1995 to 2001.</b> One working paper of 2010 turned a DCF round for 184 IPOs. By its method, the prices assumed cash flow growth of 33.8% a year for five years on average, and 21.5% at the median. The growth later recorded had a median of 1.8%. The authors had full valuation inputs for 68 issues and estimated them for 116, and they treat 1999 to 2001 as an internet bubble. They say it is difficult to tell how much of the gap comes from the expectations of underwriters and how much from noise in the estimated discount rates.</li>\n<li><b>Listed United States companies.</b> One study of 2002, on the 1998 accounts of 8,621 companies, found that forecast earnings gave better estimates than past earnings, and that accuracy varied widely with size, profit and intangible value. Its authors accept that a year-end price may not capture all of that year's results, though they believe the market can estimate them fairly well. These were not IPOs.</li>\n</ul>\n<p>The finding on forecast earnings matters for India by inference only, and the inference is FinLit's: an Indian offer document offers past earnings, so a reader works with the kind that was less informative in that sample.</p>\n"
   },
   {
    "key": "cases",
@@ -67,15 +67,15 @@
    "key": "impact",
    "title": "Impact on investors and markets",
    "access": "paid",
-   "lead": "IPO valuation affects each side differently: the price divides value between old and new shareholders, and an Indian study of 292 issues found, in its abstract, that peer and industry P/Es do explain the P/Es at which IPOs are priced.",
-   "body_html": "<h3>For a person who applies</h3>\n<p>The price fixes how much of the company an amount of money obtains. A person who studies the price section knows three things that a subscription figure or a talked-about premium does not reveal: which profit the price rests on, which companies it is being compared with, and what earlier buyers paid. Demand during the issue is a separate subject, covered in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-subscription-qib-nii-and-retail\">IPO subscription: QIB, NII and retail</a>. Unofficial figures are covered in <a href=\"/learn/knowledge/ipo-and-capital-raising/grey-market-premium-gmp\">grey market premium</a>.</p>\n<h3>For the company and its old owners</h3>\n<p>In a fresh issue, a higher price means fewer new shares for the same money, so the old owners keep a larger part. In an offer for sale, a higher price means more money for the sellers and none for the company. Either way, those who propose the price gain when it is higher. That is FinLit's own reading of the arithmetic, not an accusation. It explains why the reasons and the peers have to be printed for others to test.</p>\n<h3>What the Indian evidence says</h3>\n<p>One study of Indian issues was found, published in 2017 and read as an abstract. It covers 292 IPOs listed from 2004 to 2013 and compares the P/E at the offer price with industry and peer P/Es, using the benchmarks printed in the prospectus. It reports three things.</p>\n<ul>\n<li>Industry and peer valuations do explain the valuation of the issues.</li>\n<li>Issues stood on both sides of their peers, some above and some below.</li>\n<li>A first-day rise is not evidence about the comparison with peers: an issue may be priced above its industry and still rise on the first day.</li>\n</ul>\n<p>The abstract gives no figure for how many issues stood on each side. The period ended before today's rules on performance indicators. And because the study used the peers that the prospectus printed, it could not test whether they were the right ones. That last point is FinLit's own inference.</p>\n<h3>First-day gains are a different question</h3>\n<p>People often read a jump on listing day as proof that the price was low. The Indian abstract treats the two as separate questions, though not unrelated ones: it adds that issues valued below their peers can have larger first-day rises. A first-day rise compares the issue price with one day's trading. A valuation compares it with the business and its peers. How the first price is formed is in <a href=\"/learn/knowledge/ipo-and-capital-raising/book-building-and-price-discovery\">book building and price discovery</a>.</p>\n<h3>For the market as a whole</h3>\n<p>Peer multiples carry the mood of the day. The course notes say so directly: valuing by comparison reflects market perceptions more than a DCF does, and this can be an advantage when the aim is to obtain that price today, as in an IPO. If every listed company in an industry is priced generously, a new issue can match its peers exactly and still rest on the same optimism. The general level of prices on any date is on <a href=\"/learn/economy/market-state\">Market state</a>.</p>\n"
+   "lead": "IPO valuation affects each side differently, because the price divides value between old and new shareholders: a higher price in a fresh issue means fewer new shares for the same money, and in an offer for sale it means more money for the sellers.",
+   "body_html": "<h3>For a person who applies</h3>\n<p>The price fixes how much of the company an amount of money obtains. A person who studies the price section knows three things that a subscription figure or a talked-about premium does not reveal: which profit the price rests on, which companies it is being compared with, and what earlier buyers paid. Demand during the issue is a separate subject, covered in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-subscription-qib-nii-and-retail\">IPO subscription: QIB, NII and retail</a>. Unofficial figures are covered in <a href=\"/learn/knowledge/ipo-and-capital-raising/grey-market-premium-gmp\">grey market premium</a>.</p>\n<h3>For the company and its old owners</h3>\n<p>In a fresh issue, a higher price means fewer new shares for the same money, so the old owners keep a larger part. In an offer for sale, a higher price means more money for the sellers and none for the company. Either way, those who propose the price gain when it is higher. That is FinLit's own reading of the arithmetic, not an accusation. It explains why the reasons and the peers have to be printed for others to test.</p>\n<h3>What is not known for India</h3>\n<p>FinLit found no study of how Indian IPOs were priced against their peers that it could read in full. So this page gives no count of how many stood above or below their peers, and no result on whether peers explain the prices. The papers described in the global section cover other markets and older years. They do not fill that gap.</p>\n<p>What India does have is disclosure. Each offer document prints its own peers and ratios, so the comparison can be made one issue at a time, by the steps set out above.</p>\n<h3>First-day gains are a different question</h3>\n<p>People often read a jump on listing day as proof that the price was low. The two are separate questions. A first-day rise compares the issue price with one day's trading. A valuation compares it with the business and its peers. How the first price is formed is in <a href=\"/learn/knowledge/ipo-and-capital-raising/book-building-and-price-discovery\">book building and price discovery</a>.</p>\n<h3>For the market as a whole</h3>\n<p>Peer multiples carry the mood of the day. The course notes say so directly: valuing by comparison reflects market perceptions more than a DCF does, and this can be an advantage when the aim is to obtain that price today, as in an IPO. If every listed company in an industry is priced generously, a new issue can match its peers exactly and still rest on the same optimism. The general level of prices on any date is on <a href=\"/learn/economy/market-state\">Market state</a>.</p>\n"
   },
   {
    "key": "risks",
    "title": "Risks and limitations",
    "access": "paid",
    "lead": "IPO valuation can mislead even when every figure is correct, because a peer comparison answers only “against these peers”, and in the made-up example above a change of peers alone moved the average from 22 to 35.",
-   "body_html": "<h3>Being right against the wrong yardstick</h3>\n<p>The course notes state the limit plainly. A comparison concludes only that a share is priced above or below its comparable group. The comparison can be right while the whole group is mispriced. A peer table therefore cannot say what a business is worth. It can say how the market prices others that resemble it.</p>\n<h3>The peers are picked by an interested side</h3>\n<p>The rules limit the choice by size, industry and, for indicators, business model. Within those limits judgment remains. The 2014 abstract quoted above reports a tilt towards peers with higher multiples in its sample. It does not name its market, so it is no evidence about India. It is a reason to look at who was left out. FinLit found no SEBI order on how a company chose its peers, by web search only, and draws nothing from that.</p>\n<h3>An average hides its parts</h3>\n<p>Three peers are few. One unusual company can set the average, as Peer C did above. ICAI's exposure drafts of November 2026, which are not in force, make two points to valuers. An average or median multiple is not to be applied mechanically without checking how comparable the companies are. And outliers are to be investigated, not automatically discarded. A peer with a very high multiple may be a poor match, or it may be the only one with similar growth.</p>\n<h3>Accounts that do not line up</h3>\n<p>Two companies can measure profit differently. The course notes ask that accounting rules be applied in the same way across a peer group. Foreign peers add currency, and often a different year-end. The same ratio can also be defined in several ways by different users, so the formula under the table is part of the figure.</p>\n<h3>Growth that nobody has forecast</h3>\n<p>Expected growth is one reason that a multiple can stand above the peers. The Indian document cannot print a forecast to support it. The reader is left with past growth, the plans for the money, and an assumption. Three cautions follow.</p>\n<ul>\n<li>Fast growth from a small base is hard to repeat. This is FinLit's own caution.</li>\n<li>Growth costs money. The ICAI exposure draft on business valuation asks valuers to check that projected growth is matched by the investment it needs.</li>\n<li>In a DCF, small changes in long-run growth have large effects, as the table in Example 7 shows. The 2002 study describes the method as sensitive to a host of assumptions.</li>\n</ul>\n<h3>Two methods, two answers</h3>\n<p>A DCF and a peer comparison often disagree. The other ICAI exposure draft, on methods, says that a valuer shall not merely average diverging results without investigating why they differ. The disagreement is information: the peers may be priced for a growth rate that the DCF does not assume. In the French sample, on the same companies, neither method was clearly more accurate.</p>\n<h3>What the ratios leave out</h3>\n<p>No multiple shows a lawsuit, a customer who brings most of the sales, or a promoter's dealings with the company. Those are in the risk factors, explained in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-risk-factors-and-governance-red-flags\">IPO risk factors and governance red flags</a>. A ratio that looks modest may simply reflect a risk described there.</p>\n<h3>Limits of this page</h3>\n<p>Four studies were read only as abstracts. Research on SME issues and on how Indian issuers choose peers was not found. FinLit did not find an Indian official source on which ratio suits a cyclical company. The ICAI exposure draft speaks only of how such a company's cash flow is forecast and valued. This page does not cover tax, and it does not test any real issue.</p>\n"
+   "body_html": "<h3>Being right against the wrong yardstick</h3>\n<p>The course notes state the limit plainly. A comparison concludes only that a share is priced above or below its comparable group. The comparison can be right while the whole group is mispriced. A peer table therefore cannot say what a business is worth. It can say how the market prices others that resemble it.</p>\n<h3>The peers are picked by an interested side</h3>\n<p>The rules limit the choice by size, industry and, for indicators, business model. Within those limits judgment remains. The side that proposes the price also picks the companies it is compared with. That is a reason to look at who was left out, not evidence that anyone was. FinLit found no SEBI order on how a company chose its peers, by web search only, and draws nothing from that.</p>\n<h3>An average hides its parts</h3>\n<p>Three peers are few. One unusual company can set the average, as Peer C did above. ICAI's exposure drafts of November 2026, which are not in force, make two points to valuers. An average or median multiple is not to be applied mechanically without checking how comparable the companies are. And outliers are to be investigated, not automatically discarded. A peer with a very high multiple may be a poor match, or it may be the only one with similar growth.</p>\n<h3>Accounts that do not line up</h3>\n<p>Two companies can measure profit differently. The course notes ask that accounting rules be applied in the same way across a peer group. Foreign peers add currency, and often a different year-end. The same ratio can also be defined in several ways by different users, so the formula under the table is part of the figure.</p>\n<h3>Growth that nobody has forecast</h3>\n<p>Expected growth is one reason that a multiple can stand above the peers. The Indian document cannot print a forecast to support it. The reader is left with past growth, the plans for the money, and an assumption. Three cautions follow.</p>\n<ul>\n<li>Fast growth from a small base is hard to repeat. This is FinLit's own caution.</li>\n<li>Growth costs money. The ICAI exposure draft on business valuation asks valuers to check that projected growth is matched by the investment it needs.</li>\n<li>In a DCF, small changes in long-run growth have large effects, as the table in Example 7 shows. The authors of the 2002 study call the method sensitive to a host of assumptions.</li>\n</ul>\n<h3>Two methods, two answers</h3>\n<p>A DCF and a peer comparison often disagree. The other ICAI exposure draft, on methods, says that a valuer shall not merely average diverging results without investigating why they differ. The disagreement is information: the peers may be priced for a growth rate that the DCF does not assume. In the French sample of 1990 to 1999, on the same companies, neither method was clearly more accurate.</p>\n<h3>What the ratios leave out</h3>\n<p>No multiple shows a lawsuit, a customer who brings most of the sales, or a promoter's dealings with the company. Those are in the risk factors, explained in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-risk-factors-and-governance-red-flags\">IPO risk factors and governance red flags</a>. A ratio that looks modest may simply reflect a risk described there.</p>\n<h3>Limits of this page</h3>\n<p>Little full-text research was found, and none on Indian issues, on SME issues or on how Indian issuers choose peers. FinLit did not find an Indian official source on which ratio suits a cyclical company. The ICAI exposure draft speaks only of how such a company's cash flow is forecast and valued. This page does not cover tax, and it does not test any real issue.</p>\n"
   },
   {
    "key": "monitor",
@@ -89,14 +89,14 @@
    "title": "FAQs and glossary",
    "access": "free",
    "lead": "IPO valuation questions come back to one point: the ratios in an offer document are disclosures to be tested, not a verdict, and in India neither SEBI nor this page says whether a price is high or low.",
-   "body_html": "<details class=\"kd-dd\"><summary>Is the IPO priced high compared with listed peers?</summary><div>\n<p>Whether an IPO is priced high compared with listed peers depends on which peers, which year's profit and how many shares are used, and this page gives no verdict on any issue. The method is as follows. Open the red herring prospectus at “Basis for Issue Price” or “Basis for Offer Price”, in the version updated with the price band. Find the ratio table and the table of peers. Set the company's P/E at the top of the band beside each peer's, their average and the middle one.</p>\n<p>Then test five things. Are the peers alike in size and business, and is a similar one missing? Is the P/E based on an unusually good or bad year? What is the P/E on the shares that will exist after the issue? Will the money repay debt, which lowers interest? Does the profit include a one-off item? Put the peers on the same basis each time. In this page's made-up example, a price of ₹250 is 25 times earnings before the issue and 31.25 after it, while the peer average is 22 or 35 depending on the three companies chosen. The answer moves because the question has several correct forms.</p></div></details>\n<details class=\"kd-dd\"><summary>Where in the offer document is the peer comparison?</summary><div>\n<p>The peer comparison in an IPO is in the section called “Basis for Issue Price” or “Basis for Offer Price”. It appears twice: once for ratios such as P/E and net asset value, and once for key performance indicators. The price band advertisement repeats the main ratios for the company and its peers for the latest full year, and carries a QR code that leads to the updated section.</p></div></details>\n<details class=\"kd-dd\"><summary>Does SEBI judge the valuation in an offer document?</summary><div>\n<p>No, SEBI does not judge an IPO's valuation. Its FAQ says that it does not play any role in price fixation, and its Board memorandum of 2022 says that it cannot dictate IPO pricing. The rules make the company show its ratios, its peers and the prices earlier buyers paid. They set no acceptable level for any of them.</p></div></details>\n<details class=\"kd-dd\"><summary>Why is the P/E in the advertisement different from the one a reader works out?</summary><div>\n<p>The P/E in an IPO advertisement uses the latest full year's diluted earnings per share, counted on the shares before the issue. A reader who adds the new shares gets a higher figure on the same profit. In the made-up example, 25 becomes 31.25. A different year, a weighted average or the removal of a one-off gain changes it again.</p></div></details>\n<details class=\"kd-dd\"><summary>How can a loss-making company be valued in an IPO?</summary><div>\n<p>A loss-making company in an IPO has no meaningful P/E, so its price is compared with sales or with performance indicators such as users or orders. Price to sales gives a number as long as there are sales, but it can mislead when debt or cash is large, and it does not show when a profit will come. One 2025 prospectus says in so many words that its P/E is not ascertainable.</p></div></details>\n<details class=\"kd-dd\"><summary>Which ratio suits a bank or finance company in an IPO?</summary><div>\n<p>For a bank or finance company's IPO, price to book can be read with return on net worth, the pair that the course notes use to compare banks. Two cautions apply. The issue itself raises net worth, so the ratio before and after differs: in the made-up example, 2.0 becomes 1.67. And a lender that earns more on its net worth tends to have a higher price to book, so one figure without the other says little.</p></div></details>\n<details class=\"kd-dd\"><summary>Why does net asset value per share rise after a fresh issue?</summary><div>\n<p>Net asset value per share rises after an IPO's fresh issue when new shares are priced above the existing net asset value per share. The buyers' money lifts the average. In the made-up lender's case it goes from ₹100 to ₹120 at an issue price of ₹200. The company did not earn the increase. The new shareholders brought it.</p></div></details>\n<details class=\"kd-dd\"><summary>Can an Indian IPO document include a profit forecast?</summary><div>\n<p>An Indian IPO document describes the company's strategy without any forecast of its financial performance, and the industry standard keeps projections out of the performance indicators. United States policy differs: it encourages projections in filings when they have a reasonable basis. A growth rate used to judge an Indian issue is therefore the reader's own assumption.</p></div></details>\n<details class=\"kd-dd\"><summary>Does repaying loans with IPO money change the valuation?</summary><div>\n<p>Repaying loans with IPO money can change one valuation ratio and leave another alone. In the made-up example, EV/EBITDA stays at 10 times, because shares replace debt of equal value, while the P/E goes from 19.0 to 17.5 as interest falls. Using the new share count with the old debt counts the same money twice.</p></div></details>\n<details class=\"kd-dd\"><summary>Can a DCF be done for a company that is not yet listed?</summary><div>\n<p>A DCF can be done for a company before its IPO, but every forecast in it has to come from the person doing it. The result moves widely. For one made-up cash flow, discount rates of 10% to 14% and growth of 2% to 6% give values from ₹833 crore to ₹2,500 crore. A range with its assumptions beside it says more than a single figure.</p></div></details>\n<details class=\"kd-dd\"><summary>Is a P/E below the peer average enough to settle the question?</summary><div>\n<p>A P/E below the peer average does not settle an IPO's valuation. One unusual peer can lift the average, as in the made-up example where the average is 28 and the middle peer stands at 24. A lower figure can also reflect slower growth, more risk or an unusually good year. It is where the questions start.</p></div></details>\n<details class=\"kd-dd\"><summary>Does a first-day gain show how an IPO was priced against its peers?</summary><div>\n<p>A first-day gain does not show how an IPO was priced against its peers. The abstract of an Indian study of 292 IPOs, listed from 2004 to 2013, says that an issue may be priced above its industry and still rise on the first day. The gain compares the issue price with one day's trading, not with other companies.</p></div></details>\n<h3>Glossary</h3>\n<ul>\n<li><b>Peer group</b>: In the ratio table of an Indian offer document: companies of comparable size in the same industry.</li>\n<li><b>Pre-issue P/E</b>: The issue price divided by earnings per share, counted on the shares that exist before the IPO.</li>\n<li><b>Post-issue P/E</b>: The same price and profit counted on the shares that will exist after the IPO. In India it is the reader's own sum.</li>\n<li><b>Price to book</b>: The price of a share divided by net worth per share.</li>\n<li><b>Price to sales</b>: The market value of the shares divided by yearly sales.</li>\n<li><b>Return on net worth</b>: A year's profit as a share of the shareholders' funds.</li>\n<li><b>Embedded value</b>: For a life insurer: a measure of shareholders' interest in the business already written, without future new business.</li>\n<li><b>Stub period</b>: The part of a year, after the last full financial year, for which accounts are included in an offer document.</li>\n<li><b>Implied growth</b>: The growth rate at which a given price would equal the value worked out by a formula.</li>\n<li><b>Outlier</b>: A value far from the others in a group, which can pull their average.</li></ul>\n"
+   "body_html": "<details class=\"kd-dd\"><summary>Is the IPO priced high compared with listed peers?</summary><div>\n<p>Whether an IPO is priced high compared with listed peers depends on which peers, which year's profit and how many shares are used, and this page gives no verdict on any issue. The method is as follows. Open the red herring prospectus at “Basis for Issue Price” or “Basis for Offer Price”, in the version updated with the price band. Find the ratio table and the table of peers. Set the company's P/E at the top of the band beside each peer's, their average and the middle one.</p>\n<p>Then test five things. Are the peers alike in size and business, and is a similar one missing? Is the P/E based on an unusually good or bad year? What is the P/E on the shares that will exist after the issue? Will the money repay debt, which lowers interest? Does the profit include a one-off item? Put the peers on the same basis each time. In this page's made-up example, a price of ₹250 is 25 times earnings before the issue and 31.25 after it, while the peer average is 22 or 35 depending on the three companies chosen. The answer moves because the question has several correct forms.</p></div></details>\n<details class=\"kd-dd\"><summary>Where in the offer document is the peer comparison?</summary><div>\n<p>The peer comparison in an IPO is in the section called “Basis for Issue Price” or “Basis for Offer Price”. It appears twice: once for ratios such as P/E and net asset value, and once for key performance indicators. The price band advertisement repeats the main ratios for the company and its peers for the latest full year, and carries a QR code that leads to the updated section.</p></div></details>\n<details class=\"kd-dd\"><summary>Does SEBI judge the valuation in an offer document?</summary><div>\n<p>No, SEBI does not judge an IPO's valuation. Its FAQ says that it does not play any role in price fixation, and its Board memorandum of 2022 says that it cannot dictate IPO pricing. The rules make the company show its ratios, its peers and the prices earlier buyers paid. They set no acceptable level for any of them.</p></div></details>\n<details class=\"kd-dd\"><summary>Why is the P/E in the advertisement different from the one a reader works out?</summary><div>\n<p>The P/E in an IPO advertisement uses the latest full year's diluted earnings per share, counted on the shares before the issue. A reader who adds the new shares gets a higher figure on the same profit. In the made-up example, 25 becomes 31.25. A different year, a weighted average or the removal of a one-off gain changes it again.</p></div></details>\n<details class=\"kd-dd\"><summary>How can a loss-making company be valued in an IPO?</summary><div>\n<p>A loss-making company in an IPO has no meaningful P/E, so its price is compared with sales or with performance indicators such as users or orders. Price to sales gives a number as long as there are sales, but it can mislead when debt or cash is large, and it does not show when a profit will come. One 2025 prospectus says in so many words that its P/E is not ascertainable.</p></div></details>\n<details class=\"kd-dd\"><summary>Which ratio suits a bank or finance company in an IPO?</summary><div>\n<p>For a bank or finance company's IPO, price to book can be read with return on net worth, the pair that the course notes use to compare banks. Two cautions apply. The issue itself raises net worth, so the ratio before and after differs: in the made-up example, 2.0 becomes 1.67. And a lender that earns more on its net worth tends to have a higher price to book, so one figure without the other says little.</p></div></details>\n<details class=\"kd-dd\"><summary>Why does net asset value per share rise after a fresh issue?</summary><div>\n<p>Net asset value per share rises after an IPO's fresh issue when new shares are priced above the existing net asset value per share. The buyers' money lifts the average. In the made-up lender's case it goes from ₹100 to ₹120 at an issue price of ₹200. The company did not earn the increase. The new shareholders brought it.</p></div></details>\n<details class=\"kd-dd\"><summary>Can an Indian IPO document include a profit forecast?</summary><div>\n<p>An Indian IPO document describes the company's strategy without any forecast of its financial performance, and the industry standard keeps projections out of the performance indicators. United States policy differs: it encourages projections in filings when they have a reasonable basis. A growth rate used to judge an Indian issue is therefore the reader's own assumption.</p></div></details>\n<details class=\"kd-dd\"><summary>Does repaying loans with IPO money change the valuation?</summary><div>\n<p>Repaying loans with IPO money can change one valuation ratio and leave another alone. In the made-up example, EV/EBITDA stays at 10 times, because shares replace debt of equal value, while the P/E goes from 19.0 to 17.5 as interest falls. Using the new share count with the old debt counts the same money twice.</p></div></details>\n<details class=\"kd-dd\"><summary>Can a DCF be done for a company that is not yet listed?</summary><div>\n<p>A DCF can be done for a company before its IPO, but every forecast in it has to come from the person doing it. The result moves widely. For one made-up cash flow, discount rates of 10% to 14% and growth of 2% to 6% give values from ₹833 crore to ₹2,500 crore. A range with its assumptions beside it says more than a single figure.</p></div></details>\n<details class=\"kd-dd\"><summary>Is a P/E below the peer average enough to settle the question?</summary><div>\n<p>A P/E below the peer average does not settle an IPO's valuation. One unusual peer can lift the average, as in the made-up example where the average is 28 and the middle peer stands at 24. A lower figure can also reflect slower growth, more risk or an unusually good year. It is where the questions start.</p></div></details>\n<details class=\"kd-dd\"><summary>Does a first-day gain show how an IPO was priced against its peers?</summary><div>\n<p>A first-day gain does not show how an IPO was priced against its peers. The gain compares the issue price with one day's trading, not with other companies. Whether the price stood above or below the peers is answered by the ratio table, on the bases tested above.</p></div></details>\n<h3>Glossary</h3>\n<ul>\n<li><b>Peer group</b>: In the ratio table of an Indian offer document: companies of comparable size in the same industry.</li>\n<li><b>Pre-issue P/E</b>: The issue price divided by earnings per share, counted on the shares that exist before the IPO.</li>\n<li><b>Post-issue P/E</b>: The same price and profit counted on the shares that will exist after the IPO. In India it is the reader's own sum.</li>\n<li><b>Price to book</b>: The price of a share divided by net worth per share.</li>\n<li><b>Price to sales</b>: The market value of the shares divided by yearly sales.</li>\n<li><b>Return on net worth</b>: A year's profit as a share of the shareholders' funds.</li>\n<li><b>Embedded value</b>: For a life insurer: a measure of shareholders' interest in the business already written, without future new business.</li>\n<li><b>Stub period</b>: The part of a year, after the last full financial year, for which accounts are included in an offer document.</li>\n<li><b>Implied growth</b>: The growth rate at which a given price would equal the value worked out by a formula.</li>\n<li><b>Outlier</b>: A value far from the others in a group, which can pull their average.</li></ul>\n"
   },
   {
    "key": "sources",
    "title": "Sources and methodology",
    "access": "free",
-   "lead": "IPO valuation is described here from SEBI's regulations and papers, one tribunal order, three prospectuses read for wording only, foreign rules, valuation notes and eight research papers, all read by 26 December 2026.",
-   "body_html": "<p><b>What was left out on purpose.</b> The page gives no price, earnings, multiple or peer table of any real company, and no opinion on any issue. Seven examples use made-up companies or a made-up cash flow with round numbers. Their inputs, including every rate, were chosen by FinLit.</p>\n<p><b>How the numbers were made.</b> The results of the examples, including totals, averages and multiples, were worked out in code. Figures from studies are as printed by their authors.</p>\n<p><b>Dates of rules.</b> Where the text of a rule carries its own start, that date is shown. Several duties on ratios and peers also stood in older SEBI texts. For them the table gives the date of the text read and says that the start is not verified. The industry standard prints no date and is dated by the SEBI circular that adopts it. The Board memorandum of 2022 is undated and is dated by the meeting that its subject matches.</p>\n<p><b>Drafts and abstracts.</b> ICAI's two papers are exposure drafts of November 2026 and are not rules. Four of the eight research papers were read as abstracts only. For the other four the full text was open, and the parts named in the source list were read.</p>\n<p><b>FinLit's own inferences.</b> Eight statements are FinLit's own and are marked where they stand: the order of the nine steps; that a single year's P/E tells little about a life insurer; that a reader in India works with the less informative kind of earnings; that the absence of a peer moves weight to other evidence; that those who propose a price gain when it is higher; that a study using printed peers could not test the choice of them; that fast growth from a small base is hard to repeat; that the full offer document is the safer place to read the ratios.</p>\n<p><b>What was not read.</b> ICAI's Valuation Standards, 2018, the later version of the actuarial standard, and current insurance regulations. Singapore's rules could not be read: one page refused the request and another was out of service. A guide for Hong Kong prints no date and was left out.</p>\n"
+   "lead": "IPO valuation is described here from SEBI's regulations and papers, one tribunal order, three prospectuses read for wording only, foreign rules, valuation notes and four research papers, all read by 26 December 2026.",
+   "body_html": "<p><b>What was left out on purpose.</b> The page gives no price, earnings, multiple or peer table of any real company, and no opinion on any issue. Seven examples use made-up companies or a made-up cash flow with round numbers. Their inputs, including every rate, were chosen by FinLit.</p>\n<p><b>How the numbers were made.</b> The results of the examples, including totals, averages and multiples, were worked out in code. Figures from studies are as printed by their authors.</p>\n<p><b>Dates of rules.</b> Where the text of a rule carries its own start, that date is shown. Several duties on ratios and peers also stood in older SEBI texts. For them the table gives the date of the text read and says that the start is not verified. The industry standard prints no date and is dated by the SEBI circular that adopts it. The Board memorandum of 2022 is undated and is dated by the meeting that its subject matches.</p>\n<p><b>Drafts and studies.</b> ICAI's two papers are exposure drafts of November 2026 and are not rules. The four research papers were open in full text on university sites, and the parts named in the source list were read. Each is told as one study of its own sample, and none is used for a rule.</p>\n<p><b>FinLit's own inferences.</b> Seven statements are FinLit's own and are marked where they stand: the order of the nine steps; that a single year's P/E tells little about a life insurer; that a reader in India works with the less informative kind of earnings; that the absence of a peer moves weight to other evidence; that those who propose a price gain when it is higher; that fast growth from a small base is hard to repeat; that the full offer document is the safer place to read the ratios.</p>\n<p><b>What was not read.</b> ICAI's Valuation Standards, 2018, the later version of the actuarial standard, and current insurance regulations. Singapore's rules could not be read: one page refused the request and another was out of service. A guide for Hong Kong prints no date and was left out.</p>\n"
   }
  ],
  "sources": [
@@ -290,46 +290,10 @@
    "read": "2026-12-26"
   },
   {
-   "id": "ps",
-   "publisher": "Review of Financial Studies 17(3), abstract on IDEAS/RePEc",
-   "document": "Purnanandam and Swaminathan, Are IPOs Really Underpriced?, pp. 811-848 (ABSTRACT ONLY)",
-   "section": "Abstract",
-   "url": "https://ideas.repec.org/a/oup/rfinst/v17y2004i3p811-848.html",
-   "published": "2004",
-   "read": "2026-12-26"
-  },
-  {
-   "id": "psv",
-   "publisher": "Financial Management 43(4), abstract on IDEAS/RePEc",
-   "document": "Paleari, Signori and Vismara, How Do Underwriters Select Peers When Valuing IPOs?, pp. 731-755 (ABSTRACT ONLY)",
-   "section": "Abstract",
-   "url": "https://ideas.repec.org/a/bla/finmgt/v43y2014i4p731-755.html",
-   "published": "2014",
-   "read": "2026-12-26"
-  },
-  {
-   "id": "vsp",
-   "publisher": "Journal of Corporate Finance 34, abstract on EconPapers",
-   "document": "Vismara, Signori and Paleari, Changes in underwriters' selection of comparable firms pre- and post-IPO, pp. 235-250 (ABSTRACT ONLY)",
-   "section": "Abstract",
-   "url": "https://econpapers.repec.org/article/eeecorfin/v_3a34_3ay_3a2015_3ai_3ac_3ap_3a235-250.htm",
-   "published": "2015",
-   "read": "2026-12-26"
-  },
-  {
-   "id": "gs",
-   "publisher": "Vision 21(4), abstract on IDEAS/RePEc",
-   "document": "Gupta and Suri, Valuation and Pricing of Indian IPOs, pp. 375-384 (ABSTRACT ONLY)",
-   "section": "Abstract",
-   "url": "https://ideas.repec.org/a/sae/vision/v21y2017i4p375-384.html",
-   "published": "2017",
-   "read": "2026-12-26"
-  },
-  {
    "id": "cpv",
    "publisher": "University of Bergamo",
    "document": "Cogliati, Paleari and Vismara, IPO pricing: growth rates implied in offer prices, working paper 02/2010 (FULL TEXT)",
-   "section": "Sections 1, 3-5 and conclusion",
+   "section": "Sections 1, 3-5 and conclusion; note 10 on p. 13 of the PDF",
    "url": "https://aisberg.unibg.it/bitstream/10446/600/1/WPIngGe02(2010).pdf",
    "published": "2010",
    "read": "2026-12-26"
@@ -338,7 +302,7 @@
    "id": "roos07",
    "publisher": "Contemporary Accounting Research 24(4), on Erasmus University repository",
    "document": "Roosenboom, How Do Underwriters Value Initial Public Offerings? An Empirical Analysis of the French IPO Market (FULL TEXT)",
-   "section": "pp. 1217-1243",
+   "section": "pp. 1217-1243, including note 2",
    "url": "https://repub.eur.nl/pub/68790/Roosenboom-2007-Contemporary_Accounting_Research.pdf",
    "published": "2007",
    "read": "2026-12-26"
@@ -356,7 +320,7 @@
    "id": "lie",
    "publisher": "Financial Analysts Journal, on University of Iowa site",
    "document": "Lie and Lie, Multiples Used to Estimate Corporate Value, March/April 2002 (FULL TEXT)",
-   "section": "pp. 1-2",
+   "section": "pp. 1-2 and note 3 (p. 11 of the PDF)",
    "url": "https://www.biz.uiowa.edu/faculty/elie/ValByMult.pdf",
    "published": "2002-03",
    "read": "2026-12-26"
@@ -1237,89 +1201,8 @@
    "as_of": "2026-01-13"
   },
   {
-   "id": "f112",
-   "text": "A 2004 study of more than 2,000 IPOs from 1980 to 1997 found the median issue priced above values based on industry peer multiples. Abstract only; that the issues are United States ones is taken from a later paper that describes the study.",
-   "value": null,
-   "unit": "",
-   "source": "ps",
-   "locator": "Abstract",
-   "as_of": "2026-12-26"
-  },
-  {
-   "id": "f113",
-   "text": "The gap ran from 14% to 50%, depending on how peers were matched.",
-   "value": "14 to 50",
-   "unit": "%",
-   "source": "ps",
-   "locator": "Abstract",
-   "as_of": "2026-12-26"
-  },
-  {
-   "id": "f114",
-   "text": "A later study found that peers printed in prospectuses had multiples 13% to 38% higher than peers picked by matching rules or by analysts. Abstract only; the abstract does not name the market or period.",
-   "value": "13 to 38",
-   "unit": "%",
-   "source": "psv",
-   "locator": "Abstract",
-   "as_of": "2026-12-26"
-  },
-  {
-   "id": "f115",
-   "text": "It says underwriters left out peers that would make the issue look highly priced.",
-   "value": null,
-   "unit": "",
-   "source": "psv",
-   "locator": "Abstract",
-   "as_of": "2026-12-26"
-  },
-  {
-   "id": "f116",
-   "text": "When the same bank later wrote research on the company, on average three of seven peers had changed. Abstract only.",
-   "value": 3,
-   "unit": "of 7 peers",
-   "source": "vsp",
-   "locator": "Abstract",
-   "as_of": "2026-12-26"
-  },
-  {
-   "id": "f117",
-   "text": "The peer bias was lower for banks that returned to the IPO market often, higher for banks with more market power, and the gap was larger for banks based in the United States.",
-   "value": null,
-   "unit": "",
-   "source": "vsp",
-   "locator": "Abstract",
-   "as_of": "2026-12-26"
-  },
-  {
-   "id": "f118",
-   "text": "An Indian study of 292 IPOs from 2004 to 2013 found that peer and industry P/Es do explain IPO P/Es. Abstract only.",
-   "value": 292,
-   "unit": "IPOs",
-   "source": "gs",
-   "locator": "Abstract",
-   "as_of": "2026-12-26"
-  },
-  {
-   "id": "f119",
-   "text": "It found Indian issues on both sides of their peers, some above and some below.",
-   "value": null,
-   "unit": "",
-   "source": "gs",
-   "locator": "Abstract",
-   "as_of": "2026-12-26"
-  },
-  {
-   "id": "f120",
-   "text": "It also found that a first-day rise does not show that the price was low against peers.",
-   "value": null,
-   "unit": "",
-   "source": "gs",
-   "locator": "Abstract",
-   "as_of": "2026-12-26"
-  },
-  {
    "id": "f121",
-   "text": "A European working paper worked backwards from the prices of 184 IPOs (France, Germany and Italy, 1995 to 2001) to the cash flow growth they assumed: 33.8% a year on average for five years, 21.5% at the median.",
+   "text": "One European working paper worked backwards from the prices of 184 IPOs (France, Germany and Italy, 1995 to 2001) to the cash flow growth they assumed: 33.8% a year on average for five years, 21.5% at the median.",
    "value": 33.8,
    "unit": "% a year",
    "source": "cpv",
@@ -1651,15 +1534,6 @@
    "as_of": "2026-12-26"
   },
   {
-   "id": "g18",
-   "text": "The Indian study used the industry and peer benchmarks printed in the prospectus.",
-   "value": null,
-   "unit": "",
-   "source": "gs",
-   "locator": "Abstract",
-   "as_of": "2026-12-26"
-  },
-  {
    "id": "g19",
    "text": "Reports by underwriters were read for 228 IPOs on the Paris exchange in 1990 to 1999.",
    "value": 228,
@@ -1714,15 +1588,6 @@
    "as_of": "2026-12-26"
   },
   {
-   "id": "g27",
-   "text": "The Indian abstract adds that issues valued below comparable peers can have higher first-day returns.",
-   "value": null,
-   "unit": "",
-   "source": "gs",
-   "locator": "Abstract",
-   "as_of": "2026-12-26"
-  },
-  {
    "id": "g22",
    "text": "The advertisement is published at least two working days before the issue opens.",
    "value": null,
@@ -1747,6 +1612,42 @@
    "unit": null,
    "source": "dam",
    "locator": "Slides 64-66",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "g30",
+   "text": "The authors say that it is difficult to tell how much of the gap comes from the expectations of underwriters and how much from noise in the estimated discount rates.",
+   "value": null,
+   "unit": "",
+   "source": "cpv",
+   "locator": "Note 10, pdf p. 13",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "g31",
+   "text": "The author says that the first paper covers the early stage of valuation before the issue, not the later stage at which the offer price is set.",
+   "value": null,
+   "unit": "",
+   "source": "roos07",
+   "locator": "Note 2, pdf p. 24",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "g32",
+   "text": "The author warns that some valuation methods suit certain companies better than others, and that comparing methods on the same companies makes the samples smaller.",
+   "value": null,
+   "unit": "",
+   "source": "roos12",
+   "locator": "Section 4.1.1, pdf p. 15",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "g33",
+   "text": "The authors accept that a year-end price may not fully capture that year's results, but believe that the market can estimate them fairly accurately.",
+   "value": null,
+   "unit": "",
+   "source": "lie",
+   "locator": "Note 3, pdf p. 11",
    "as_of": "2026-12-26"
   }
  ],
@@ -3118,7 +3019,7 @@
   "global": {
    "status": "covered",
    "section": "global",
-   "evidence": "What studies measured: prices against peers"
+   "evidence": "What studies measured: methods and growth"
   },
   "cases": {
    "status": "covered",
@@ -3128,7 +3029,7 @@
   "impact": {
    "status": "covered",
    "section": "impact",
-   "evidence": "What the Indian evidence says"
+   "evidence": "What is not known for India"
   },
   "risks": {
    "status": "covered",
@@ -3180,8 +3081,7 @@
   "fixed": 19,
   "notes": 10,
   "notes_open": [
-   "the industry standard lets a company leave out some performance indicators that it once showed to investors, if the reasons are recorded for its audit committee; this page does not cover that",
-   "the four studies read as abstracts only (United States 1980 to 1997, the 2014 and 2015 peer-choice papers, and the Indian study) could not be checked beyond their abstracts"
+   "the industry standard lets a company leave out some performance indicators that it once showed to investors, if the reasons are recorded for its audit committee; this page does not cover that"
   ]
  }
 }
