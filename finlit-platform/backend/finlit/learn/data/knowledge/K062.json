@@ -2242,10 +2242,11 @@
    "id": "r6",
    "rule": "Small ticket 'Choti SIP' of ₹250: first-time MF investors, max three (one each in up to 3 AMCs) at intermediary concessional rates, Growth option, not in debt/sectoral/thematic/small-cap/mid-cap schemes, NACH or UPI AutoPay only, 60-instalment commitment with free exit (normal exit load), ₹500 distributor incentive after 24 instalments. (Note: framework issued; AMFI to issue guidelines; AMC roll-out dates vary, e.g. 2025-09-02 at one AMC.)",
    "instrument": "SEBI letter SEBI/HO/IMD/PoD-1/OW/P/2025/5586/1 and SEBI circular SEBI/HO/IMD/PoD1/P/CIR/2025/21, both dated 20 Feb 2025",
-   "effective": "2025-02-20",
+   "effective": "2026-03-20",
    "source": "s2",
    "other_dates": "2 September 2025 is one AMC's roll-out date, given as an example, not the rule's start",
-   "applies_to": "first-time mutual fund investors using a ₹250 SIP, and AMCs offering it"
+   "applies_to": "first-time mutual fund investors using a ₹250 SIP, and AMCs offering it",
+   "effective_basis": "consolidated"
   },
   {
    "id": "r7",
