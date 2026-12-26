@@ -636,8 +636,29 @@ def test_a_plain_word_keeps_the_trees_docs_ahead_of_the_knowledge_centre(monkeyp
     comp = {"kind": "company", "symbol": "BANKX", "name": "Bank X", "title": "Bank X", "to": "/learn/sectors/financial-services/banks/private-sector-bank",
             "sub": "Opens its doc: Private Sector Bank"}
     titles = [r["title"] for r in learn_api.rank_docs("bank", [comp])]
-    assert set(titles[:2]) == {"Banks", "Bank credit and deposits"}
+    assert set(titles[:2]) == {"Banks", "Bank credit and deposits"} and titles[2] == "Bank X"     # the three places test_learn_640 holds today
     assert titles.index("Bankruptcy and Insolvency") > titles.index("Banks")
+    assert titles.index("Bank for International Settlements (BIS)") > titles.index("Bank X")
+
+
+def _companies(word, n):
+    return [{"kind": "company", "symbol": f"{word.upper()}{i}", "name": f"{word.title()}{'abcdefgh'[i]}x Industries", "title": f"{word.title()}{'abcdefgh'[i]}x Industries",
+             "to": "/learn/x", "sub": "Opens its doc: X"} for i in range(n)]
+
+
+def test_a_knowledge_page_named_for_the_word_is_not_buried_by_companies(monkeypatch):
+    """The coordinator, 26 Dec 2026: with all 199 titles written and companies sharing the word (the live query returns at most 8), "sip", "nav"
+    and "mutual fund" still show their K page in the first five: a K title that opens with exactly the query, up to its first ':' or ',', counts
+    as exact. "ipo" opens no K title (the IPO page is a tree page), so its K pages come by synonym after the companies: third with up to 2
+    companies named Ipo..., later beyond that."""
+    from finlit.learn import api as learn_api, tree
+    _all_k_published(monkeypatch)
+    k_titles = {d["name"] for d in tree.knowledge_docs()}
+    for q, n in (("sip", 8), ("nav", 8), ("mutual fund", 8), ("ipo", 0), ("ipo", 2)):
+        titles = [r["title"] for r in learn_api.rank_docs(q, _companies(q.split()[0], n))]
+        assert k_titles & set(titles[:5]), (q, n, titles[:5])
+    assert learn_api.rank_docs("sip", _companies("sip", 8))[0]["title"] == "SIP, Lumpsum and Step-up SIP"
+    assert learn_api.rank_docs("nav", _companies("nav", 8))[0]["title"] == "NAV, AUM and Expense Ratio"
 
 
 def test_an_exact_name_or_synonym_still_opens_the_knowledge_centre_page(monkeypatch):
@@ -665,3 +686,52 @@ def test_a_source_cited_without_its_address_never_shows_the_address():
     d["sources"][0]["no_link"] = "FinLit follows SEBI's advisory of December 2026 on grey market premium material"
     d["sections"][1]["body_html"] += f'<p>See {url}.</p>'
     assert any(e.startswith("no_link") and "elsewhere" in e for e in run(d)[0])
+
+
+def test_a_rule_on_a_replaced_or_withdrawn_instrument_fails_unless_told_as_history():
+    """The instrument register (the coordinator, 26 Dec 2026): each instrument is checked once; a rule resting on one marked replaced or
+    withdrawn fails unless it is told as history; one not in the register, or not yet checked, is a warning."""
+    from finlit.learn import knowledge as k
+    d = good()
+    url = d["sources"][0]["url"]
+    rule = dict(d["rules"][0], source=d["sources"][0]["id"])
+    d["rules"] = [rule]
+    reg = {k.instrument_key(url): {"url": url, "status": "withdrawn", "now_carried_by": "Cir/IMD/DF/6/2012, Part C para 2"}}
+    err, warn = k.instrument_faults(d, reg)
+    assert err and "withdrawn" in err[0] and "Cir/IMD/DF/6/2012" in err[0]
+    rule["history"] = True
+    assert k.instrument_faults(d, reg) == ([], [])
+    rule.pop("history")
+    # consolidated (the coordinator, 26 Dec 2026): fine only if the rule names what carries it now; otherwise it fails like replaced
+    reg[k.instrument_key(url)].update(status="consolidated", now_carried_by="SEBI (ICDR) Regulations, 2018", now_cite="ICDR Regulations, 2018|Regulations 2018")
+    rule["instrument"] = "Old guideline, now ICDR Regulations, 2018, reg 32"
+    assert k.instrument_faults(d, reg) == ([], [])
+    rule["instrument"] = "Old guideline of 2009"
+    rule["rule"] = "A rule that says nothing of what carries it now."
+    err, _ = k.instrument_faults(d, reg)
+    assert err and "consolidated" in err[0]
+    reg[k.instrument_key(url)]["now_carried_by"] = ""
+    assert k.instrument_faults(d, reg)[0]
+    reg[k.instrument_key(url)]["status"] = ""
+    err, warn = k.instrument_faults(d, reg)
+    assert not err and "not yet checked" in warn[0]
+    err, warn = k.instrument_faults(d, {})
+    assert not err and "not in the instrument register" in warn[0]
+    reg[k.instrument_key(url)]["status"] = "gone"
+    assert "not one of" in k.instrument_faults(d, reg)[0][0]
+
+
+def test_the_instrument_register_is_well_formed():
+    from finlit.learn import knowledge as k
+    reg = k.instruments()
+    assert reg, "data/knowledge_instruments.csv is missing"
+    for key, r in reg.items():
+        assert key == k.instrument_key(r["url"]) and r["owner"] in ("KC-PLAN", "KC-1", "KC-2", "KC-3"), key
+        st = (r.get("status") or "").strip()
+        assert not st or st in k.INSTRUMENT_STATUS, (key, st)
+        if st:
+            assert r.get("evidence") and r.get("checked_by") and r.get("checked_on"), f"{key}: a status needs its evidence, checker and date"
+        if st in ("amended", "consolidated", "replaced"):
+            assert r.get("now_carried_by"), f"{key}: {st} names what carries it now"
+        if st == "cant_tell":
+            assert r.get("tried"), f"{key}: can't tell says what was tried"

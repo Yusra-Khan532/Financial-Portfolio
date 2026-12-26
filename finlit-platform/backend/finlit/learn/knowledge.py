@@ -41,6 +41,13 @@ from . import checks, kcalc
 DATA = Path(__file__).resolve().parent / "data"
 KDIR = DATA / "knowledge"
 LIST = DATA / "knowledge_docs.csv"
+# The instrument register (the coordinator, 26 Dec 2026): every circular, regulation, act or notification a written document's rules rest on,
+# one row per source address, checked ONCE from primary sources: in force, amended (which text is quoted), consolidated into a later text
+# that carries it on, replaced (by what), withdrawn, or can't tell (with what was tried). Built and refreshed by
+# scripts/knowledge_instruments.py; the audit fails a rule resting on a replaced or withdrawn instrument unless the rule is told as history.
+INSTRUMENTS = DATA / "knowledge_instruments.csv"
+INSTRUMENT_STATUS = ("in_force", "amended", "consolidated", "replaced", "withdrawn", "cant_tell")
+INSTRUMENT_DEAD = ("replaced", "withdrawn")
 PREFIX = "/learn/knowledge/"
 SCHEMA = 1
 
@@ -116,6 +123,61 @@ NAMED = re.compile(r"\b(?:T\s?\+\s?\d|Tier[- ]\d|Category[- ](?:I{1,3}|\d)|Basel
 
 
 # ------------------------------------------------------------------------------------------------ the list
+def instrument_key(url: str) -> str:
+    """A source address as the instrument register keys it: no fragment, no trailing slash."""
+    return (url or "").split("#")[0].strip().rstrip("/")
+
+
+def instruments(path: Optional[Path] = None) -> Dict[str, Dict[str, str]]:
+    """The instrument register (data/knowledge_instruments.csv), keyed by instrument_key(url). An empty status means not yet checked."""
+    p = path or INSTRUMENTS
+    if not p.exists():
+        return {}
+    with p.open(newline="", encoding="utf-8") as fh:
+        return {instrument_key(r["url"]): r for r in csv.DictReader(fh)}
+
+
+def _cites_now(r: Dict[str, Any], row: Dict[str, str]) -> bool:
+    """Whether a rule names what carries its consolidated instrument now: one of the register's now_cite forms ('|'-separated; default the
+    now_carried_by text itself) appears in the rule or its instrument, case and spacing aside."""
+    if not (row.get("now_carried_by") or "").strip():
+        return False
+    norm = lambda t: re.sub(r"\s+", " ", (t or "").lower()).strip()
+    text = norm((r.get("rule") or "") + " " + (r.get("instrument") or ""))
+    forms = [norm(f) for f in (row.get("now_cite") or row.get("now_carried_by") or "").split("|") if f.strip()]
+    return any(f in text for f in forms)
+
+
+def instrument_faults(doc: Dict[str, Any], register: Dict[str, Dict[str, str]]) -> Tuple[List[str], List[str]]:
+    """(errors, warnings) for the rules of one document against the instrument register: a rule whose source is marked replaced or withdrawn
+    fails unless the rule is told as history ('history': true, and its text says so); a source not in the register, or not yet checked, is
+    a warning, so each new document only checks what it adds."""
+    err: List[str] = []
+    warn: List[str] = []
+    srcs = {s.get("id"): s for s in doc.get("sources") or [] if isinstance(s, dict)}
+    for r in doc.get("rules") or []:
+        s = srcs.get(r.get("source")) or {}
+        row = register.get(instrument_key(s.get("url", "")))
+        if row is None:
+            warn.append(f"instrument: {r.get('id')} rests on {r.get('source')}, which is not in the instrument register: run"
+                        f" scripts/knowledge_instruments.py and check it once (in force, amended, consolidated, replaced, withdrawn or can't tell)")
+            continue
+        status = (row.get("status") or "").strip()
+        if not status:
+            warn.append(f"instrument: {r.get('id')} rests on {r.get('source')}, which the instrument register has not yet checked")
+        elif status == "consolidated" and not r.get("history") and not _cites_now(r, row):
+            # the coordinator (26 Dec 2026): a rule on a consolidated circular also names what carries it now, or it fails like "replaced"
+            err.append(f"instrument: {r.get('id')} rests on {r.get('source')}, which the register marks consolidated into"
+                       f" {row.get('now_carried_by') or '(not named)'}: the rule's text or instrument must name that text too")
+        elif status in INSTRUMENT_DEAD and not r.get("history"):
+            now = (row.get("now_carried_by") or "").strip()
+            err.append(f"instrument: {r.get('id')} rests on {r.get('source')}, which the instrument register marks {status}"
+                       + (f" (now: {now})" if now else "") + ": cite what carries the duty now, or tell the rule as history ('history': true)")
+        elif status not in INSTRUMENT_STATUS:
+            err.append(f"instrument: the register's status for {r.get('source')} is '{status}', not one of {', '.join(INSTRUMENT_STATUS)}")
+    return err, warn
+
+
 @lru_cache(maxsize=1)
 def registry() -> Tuple[Dict[str, str], ...]:
     """The K document list (data/knowledge_docs.csv): doc_id, category_no, category, category_slug, slug, path, title, wave, bank_primary,
@@ -583,7 +645,7 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
           require_reviewed: bool = True) -> Tuple[List[str], List[str], Dict[str, Any]]:
     """The P5 audit of one K document. Returns (errors, warnings, stats); the document passes with no error. Each error names its rule:
     section, depth, figure, source_date, fact_source, calc, advice, provider, other_site, closed_site, link, must_link, duplicate, as_of, rules, changes,
-    questions, aspects, reviewed, refresh, schema, rule_date, rule_scope."""
+    questions, aspects, reviewed, refresh, schema, rule_date, rule_scope, instrument."""
     err: List[str] = []
     warn: List[str] = []
     today = today or date.today()
@@ -794,6 +856,9 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
         if r.get("effective_basis", "start") not in RULE_BASIS:
             err.append(f"rules: {r.get('id')} effective_basis is 'start' (the day it took effect), 'consolidated' (the date of the text carrying"
                        f" it), 'issue' (the circular's date; it prints no separate start) or 'count' (FinLit's count of a period the instrument sets)")
+    ierr, iwarn = instrument_faults(doc, instruments())
+    err += ierr
+    warn += iwarn
     if "announced_changes" not in doc:
         err.append("changes: 'announced_changes' is required (an empty list states none is announced)")
     for c in doc.get("announced_changes") or []:

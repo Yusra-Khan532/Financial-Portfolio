@@ -622,10 +622,10 @@ def _syn() -> Dict[str, List[str]]:
     return out
 
 
-# the Knowledge Centre ranks with the sectors, after the sub-industry, industry and economy docs, for a plain word ("bank" keeps Banks and Bank
-# credit and deposits first once "Bank for International Settlements" is written); an exact name or synonym still comes first through `exact`
-# (the coordinator, 26 Dec 2026, from KC-PLAN's 199-document check)
-GROUP_RANK = {"sub": 0, "industry": 0, "economy": 0, "knowledge": 1, "sector": 1, "company": 2, "index": 3, "macro": 3, "tool": 3}
+# the Knowledge Centre ranks after the companies and before the index, macro and tool pages for a plain word ("bank" keeps Banks, Bank credit
+# and deposits, then the company Bank X, once "Bank for International Settlements" is written); an exact name or synonym, or a title that
+# opens with exactly the query, still comes first through `exact` (the coordinator, 26 Dec 2026, from KC-PLAN's 199-document check)
+GROUP_RANK = {"sub": 0, "industry": 0, "economy": 0, "knowledge": 2.5, "sector": 1, "company": 2, "index": 3, "macro": 3, "tool": 3}
 
 
 def rank_docs(q: str, companies: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
@@ -652,6 +652,11 @@ def rank_docs(q: str, companies: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         # task #723: among title matches, a doc whose name or one of its search words is exactly the query comes first ("gst council" opens GST rates
         # and the GST Council, not GST collections, whose word "gst" is only part of the query)
         exact = 0 if (ql == name or ql in lw) else 1
+        # a Knowledge Centre page whose title opens with exactly the query, up to its first ':' or ',' ("NAV, AUM and Expense Ratio" for "nav",
+        # "Mutual Funds: Complete Introduction" for "mutual fund"), counts as exact, so the companies sharing the word do not bury it; "Bank for
+        # International Settlements" does not open with just "bank" and stays after the companies (the coordinator, 26 Dec 2026)
+        if d["level"] == "knowledge" and exact and any(h in (ql, ql + "s") for h in (x.strip() for x in re.split(r"[:,]", name))):
+            exact = 0
         hits.append((tm, exact, GROUP_RANK[d["level"]], d["name"], {"kind": "doc", "level": d["level"], "title": d["name"], "to": _hub_to(d),
                                                                    "sub": content.eyebrow(d, "quick"), "coming": _coming(d)}))
     for c in companies:
