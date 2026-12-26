@@ -33,8 +33,9 @@ both.
 - The first sentence of every section lead and every FAQ answer carries the topic's own words and does not open with a figure (₹, a
   digit or a date): FinLit AI drops a piece whose first sentence opens with a number (the coordinator, 26 Dec 2026). It opens in plain words
   with the topic's own words, never with a figure, ₹ or a date; a figure may follow later in the same sentence (the coordinator, 26 Dec
-  2026). A lane may reword a finished document's openings that do not name their topic, moving no figure, date, rule or source, with the
-  checker reading each changed sentence and the full guard run repeated (the coordinator to KC-3, 26 Dec 2026).
+  2026). Finished documents are not reworded for it: their topic words are only counted and listed. The one exception is KC-3's K085 to
+  K094, whose rewording was under way: one pass, no figure, date, rule or source moved, the checker reading each changed sentence, and one
+  guard run (the coordinator, 26 Dec 2026).
 - No heading directly above another heading or a run of folded FAQ questions with no text of its own between them: its words are lost
   from the search pieces and test_learn_760_pieces fails (KC-2's K072, 26 Dec 2026). Put a sentence under it, or drop it.
 - body_html: <p>, <h3>, <ul>/<li>, <table class="kd-t"> inside <div class="kd-tw">, <details class="kd-dd"><summary>Q</summary><div><p>A</p></div></details> for FAQs.
