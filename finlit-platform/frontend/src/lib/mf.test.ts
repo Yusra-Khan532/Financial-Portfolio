@@ -180,7 +180,7 @@ describe("category map", () => {
   it("the six cards: categories, tabs and the owner's descriptor lines", () => {
     expect(CARDS.map((c) => [c.key, c.tab])).toEqual([["elss", "equity"], ["large-cap", "equity"], ["flexi-cap", "equity"], ["small-cap", "equity"], ["money-market", "debt"], ["corporate-bond", "debt"]]);
     const elss = CARDS[0];
-    expect(elss.lines).toEqual(["Lock-in for three years.", "Tax savings of up to ₹46,800 under 80C"]);
+    expect(elss.lines).toEqual(["Lock-in for three years.", "Tax savings of up to ₹46,800 under section 123 (earlier 80C)"]);
     expect(elss.note).toMatch(/old tax regime/);
     expect(Math.round(150000 * 0.3 * 1.04)).toBe(46800);   // ₹1.5 lakh at the 30% slab plus 4% cess
     // task #130 C-2: the three lines that promised returns now describe the risk
@@ -188,7 +188,7 @@ describe("category map", () => {
     expect(CARDS.find((c) => c.key === "large-cap")!.lines[1]).toBe("Usually swing less than smaller companies.");
     expect(CARDS.find((c) => c.key === "small-cap")!.lines[0]).toBe("Bigger ups and downs than large caps.");
     for (const c of CARDS) expect(c.lines.join(" ")).not.toMatch(/consistent returns|growth potential|return than FD/i);
-    expect(ELSS_FOOTNOTE).toBe("* Old tax regime: 30% tax plus 4% cess on the ₹1.5 lakh 80C limit. The new regime has no 80C deduction.");
+    expect(ELSS_FOOTNOTE).toBe("* Old tax regime: 30% tax plus 4% cess on the ₹1.5 lakh limit of section 123 of the Income-tax Act, 2025 (earlier 80C). The new regime has no such deduction.");
     for (const c of CARDS) expect(REAL.some(([, tab, key]) => tab === c.tab && key === c.key)).toBe(true);   // a card always matches real AMFI names
   });
   it("the heading names the chosen categories", () => {

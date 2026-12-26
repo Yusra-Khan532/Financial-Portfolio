@@ -6260,8 +6260,8 @@
   {
    "term": "ELSS (equity-linked savings scheme)",
    "topic": "Mutual funds, ETFs, bonds and derivatives",
-   "meaning": "An equity mutual fund with a three-year lock-in that qualifies for a tax deduction of up to ₹1.5 lakh a year under Section 80C in the old income tax regime.",
-   "why": "It has the shortest lock-in among the Section 80C options.",
+   "meaning": "An equity mutual fund with a three-year lock-in that qualifies for a tax deduction of up to ₹1.5 lakh a year under section 123 of the Income-tax Act, 2025 (earlier Section 80C) in the old income tax regime.",
+   "why": "It has the shortest lock-in among the investments that count toward that deduction (Section 80C until 31 Mar 2026).",
    "how": "The deduction is not available in the new tax regime. Each SIP instalment is locked for three years from its own date.",
    "formula": "",
    "id": "elss-equity-linked-savings-scheme",
@@ -18788,7 +18788,7 @@
   {
    "term": "Tax deduction",
    "topic": "Loans, tax and planning",
-   "meaning": "An amount you can subtract from income before tax is calculated, such as Section 80C investments under the old tax regime.",
+   "meaning": "An amount you can subtract from income before tax is calculated, such as investments under section 123 of the Income-tax Act, 2025 (earlier Section 80C) in the old tax regime.",
    "why": "Deductions reduce taxable income and therefore tax.",
    "how": "Compare the old and new tax regimes each year; the new one offers fewer deductions but lower rates.",
    "formula": "Taxable income = Gross income − Deductions",
