@@ -95,8 +95,8 @@
    "key": "sources",
    "title": "Sources and methodology",
    "access": "free",
-   "lead": "FinLit built this document on 24 December 2026 from 58 outside sources, led by SEBI, AMFI and the tax statute, and computed every worked example in code.",
-   "body_html": "<p>Rules come from SEBI's regulations, circulars, letters and board releases and from AMFI's circular for distributors. Expense ratios and NAVs come from AMFI's own files, read scheme by scheme. The medians, the growth rates, the additions of the commission lists and the illustrations are FinLit's calculations. The assumed returns, amounts and fees are FinLit's choices for the examples and are labelled so. The growth rates count 13.974 years between 2 January 2013 and 24 December 2026.</p><p>Three sources are undated memoranda to SEBI's board. Each is used only because a dated SEBI press release names the same agenda item, and each carries that meeting's date. They are cited for what was proposed and for the data in them; the decisions are cited to the press releases and circulars. AMFI's commission lists print only the financial year, so each carries its closing year. AMFI's expense-ratio page is dated by its data. The FINRA rule is dated by the latest amendment printed on its page.</p><p>The tax sections were read in the Income-tax Bill, 2025 as passed by both Houses, not in the Gazette copy of the Act. Two later documents, an offer document of 19 November 2026 and a Statement of Additional Information of 10 December 2026, print the same rates under the new Act, so they are in use today. The stamp duty was read in fund houses' offer documents, not in the Stamp Act. Where a rule was read only in a consolidated text, the table in the India section says that its start date is not verified. Where a circular took effect at once, the table gives the circular's own date and says so.</p><p>Not covered, and why: how a running SIP is moved between plans (no official source found); the fees advisers actually charge (no official data found); the commission list for 2025-26 (not published on the day of reading); the US securities regulator's own fee rule and Australia's later amendments (not read). Nothing here says which plan or scheme a reader ought to choose.</p>"
+   "lead": "FinLit built this document on 24 December 2026 from 59 outside sources, led by SEBI, AMFI and the tax statute, and computed every worked example in code.",
+   "body_html": "<p>Rules come from SEBI's regulations, circulars, letters and board releases, from AMFI's circular for distributors and, for the start of one fee cap, from a SEBI order. Expense ratios and NAVs come from AMFI's own files, read scheme by scheme. The medians, the growth rates, the additions of the commission lists and the illustrations are FinLit's calculations. The assumed returns, amounts and fees are FinLit's choices for the examples and are labelled so. The growth rates count 13.974 years between 2 January 2013 and 24 December 2026.</p><p>Three sources are undated memoranda to SEBI's board. Each is used only because a dated SEBI press release names the same agenda item, and each carries that meeting's date. They are cited for what was proposed and for the data in them; the decisions are cited to the press releases and circulars. AMFI's commission lists print only the financial year, so each carries its closing year. AMFI's expense-ratio page is dated by its data. The FINRA rule is dated by the latest amendment printed on its page.</p><p>The tax sections were read in the Income-tax Bill, 2025 as passed by both Houses, not in the Gazette copy of the Act. Two later documents, an offer document of 19 November 2026 and a Statement of Additional Information of 10 December 2026, print the same rates under the new Act, so they are in use today. The stamp duty was read in fund houses' offer documents, not in the Stamp Act. Where a rule was read only in a consolidated text, the table in the India section says that its start date is not verified. Where a circular took effect at once, the table gives the circular's own date and says so.</p><p>Not covered, and why: how a running SIP is moved between plans (no official source found); the fees advisers actually charge (no official data found); the commission list for 2025-26 (not published on the day of reading); the US securities regulator's own fee rule and Australia's later amendments (not read). Nothing here says which plan or scheme a reader ought to choose.</p>"
   }
  ],
  "sources": [
@@ -629,6 +629,15 @@
    "section": "ss 21, 29 and 31",
    "url": "https://indiacode.gov.in/server/api/core/bitstreams/556bf6b5-ea49-42db-a2e5-4f1a4c3c6b35/content",
    "published": "2024-08-16",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s81",
+   "publisher": "SEBI",
+   "document": "Adjudication Order Order/JS/YK/2026-27/32423, thematic inspection of an investment adviser",
+   "section": "para 5(a), page 3",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2026/ORDER_1779864043.pdf",
+   "published": "2026-05-27",
    "read": "2026-12-24"
   }
  ],
@@ -3772,7 +3781,7 @@
    "rule": "Adviser fee cap for the same clients when the fee is fixed: ₹1,51,000 a year per family, before statutory charges (₹1,25,000 earlier). Clients an adviser already had on 8 January 2025 kept their old limit until their agreement ended or 30 June 2025, whichever came first.",
    "instrument": "SEBI circular SEBI/HO/MIRSD/MIRSD-PoD-1/P/CIR/2025/003 of 8 January 2025; now Master Circular for Investment Advisers, 6 Feb 2026, Chapter I, (iii)(b)",
    "effective": "2025-01-08",
-   "source": "s25",
+   "source": "s81",
    "other_dates": "clients an adviser already had on 8 January 2025 kept their old limit until their agreement ended or 30 June 2025, whichever came first",
    "applies_to": "investment advisers, for the fees they charge clients who are individuals or Hindu undivided families; non-individual clients and accredited investors are left out"
   },
@@ -3971,10 +3980,10 @@
  "reviewed": {
   "by": "checker",
   "date": "2026-12-26",
-  "sources_reread": 58,
+  "sources_reread": 59,
   "calcs_recomputed": 102,
-  "findings": 51,
-  "fixed": 51,
+  "findings": 53,
+  "fixed": 53,
   "notes": 17,
   "notes_open": [
    "Some linked Knowledge Centre pages are not published yet.",
