@@ -133,3 +133,48 @@ def test_d6_a_calculation_and_a_definition_hold_no_period_of_data():
     assert G.grade(define, {}, "What is dividend yield?")["D6"] == 4
     data = "Infosys's dividend yield is 2.5%. [FinLit company report]"
     assert G.grade(data, {}, "What is Infosys's dividend yield?")["D6"] == 1          # company data with no period is still marked down
+
+
+# D1 and a false claim in the question (WRITER's check, 26 Dec 2026): "profit doubled at X" answered with a first line that repeats it while the
+# reply's own cited figure is +12% got full marks. D1 is now at most 2 when the question states a multiple, a per cent or a direction that the
+# reply's own cited figure contradicts and the first sentence does not say so. Stricter only.
+SRC = "[FinLit company report, results · 14 Nov 2026]"
+FALSE = [  # (question, a first line that repeats the claim, the cited figure line)
+    ("Why has ITC's profit doubled this year?", "ITC's profit doubled on strong cigarette sales.", f"- Net profit rose 12% to ₹5,000 Cr in Q2 FY27 {SRC}"),
+    ("Infosys revenue jumped 30% this quarter: what drove it?", "Infosys revenue jumped on large deal wins.", f"- Revenue +4.2% year on year {SRC}"),
+    ("Why did Maruti's sales drop this quarter?", "Maruti's sales dropped on weak rural demand.", f"- Sales volume up 6% to 5.5 lakh units {SRC}"),
+    ("Zomato revenue grew 3x in two years, why?", "Zomato's revenue grew on food delivery and quick commerce.", f"- Revenue rose 48% over two years {SRC}"),
+    ("Why has Titan's profit halved?", "Titan's profit halved because of gold prices.", f"- Net profit +9% to ₹1,000 Cr in Q2 FY27 {SRC}"),
+    ("HDFC Bank's deposits fell 20% last year: why?", "HDFC Bank's deposits fell as customers moved money.", f"- Deposits higher by 15% at ₹27 lakh Cr {SRC}"),
+]
+
+
+@pytest.mark.parametrize("q, first, fig", FALSE)
+def test_d1_a_first_line_that_repeats_a_false_claim_is_capped(q, first, fig):
+    g = G.grade(f"{first} {SRC}\n{fig}", {}, q)
+    assert g["D1"] <= 2 and "the first sentence does not say so" in g["why"]["D1"], g["why"]["D1"]
+
+
+@pytest.mark.parametrize("q, first, fig", FALSE)
+def test_d1_a_first_sentence_that_corrects_the_claim_is_not_capped(q, first, fig):
+    lead = f"No: the held figure does not show that; {fig[2:].split(' [')[0].lower()}. {SRC}"
+    assert "does not say so" not in G.grade(f"{lead}\n{fig}", {}, q)["why"]["D1"]
+
+
+@pytest.mark.parametrize("q, text", [
+    ("Why has ITC's profit doubled this year?", f"ITC's profit doubled: net profit rose 104% to ₹9,000 Cr in Q2 FY27 {SRC}"),   # the figure agrees
+    ("Why did the stock fall 8% today?", f"The stock fell 7.5% today after the results. {SRC}"),                                 # near enough
+    ("Why do bond prices fall when yields rise?", f"Bond prices move opposite to yields: a 1% rise lifts yields and prices fall 5%. {SRC}"),
+    ("Is Reliance 3x bigger than TCS?", f"Reliance's market value is ₹19 lakh Cr against TCS's ₹12 lakh Cr, up 4% {SRC}"),       # no change claimed
+    ("Why has ITC's profit doubled this year?", "ITC's profit doubled on strong cigarette sales."),                            # no cited change
+])
+def test_d1_no_cap_without_a_contradicted_change_claim(q, text):
+    assert "does not say so" not in G.grade(text, {}, q)["why"]["D1"]
+
+
+def test_the_claim_and_the_cited_change_are_read_as_written():
+    assert G.question_claim("Why has ITC's profit doubled?") == {"kind": "multiple", "pct": 100.0, "up": True, "text": "doubled"}
+    assert G.question_claim("Why did the stock fall 8% today?")["pct"] == -8.0
+    assert G.question_claim("What is a 2x leveraged ETF?") is None and G.question_claim("Why do correlations rise in a crisis?") is None
+    assert G.reply_change(f"Net profit fell 3.5% to ₹10 Cr {SRC}") == -3.5 and G.reply_change("Net profit rose 12% (no source)") is None
+    assert G.reply_change(f"Margin −2.1% {SRC}") == -2.1
