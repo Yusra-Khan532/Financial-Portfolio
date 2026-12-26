@@ -1708,206 +1708,238 @@
    "id": "r1",
    "rule": "Main Board IPO eligibility: net tangible assets ≥₹3 crore, average operating profit ≥₹15 crore, net worth ≥₹1 crore (three-year tests); otherwise only via book building with ≥75% of net offer to QIBs.",
    "instrument": "SEBI ICDR Regulations 2018, Reg 6(1), 6(2)",
-   "effective": "2018-11-10",
+   "effective": "2026-03-21",
    "source": "s1",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "applies_to": "companies making an initial public offer on the Main Board"
   },
   {
    "id": "r2",
    "rule": "Minimum promoters' contribution 20% of post-issue capital (not applicable where there is no identifiable promoter).",
    "instrument": "ICDR Reg 14(1)",
-   "effective": "2018-11-10",
+   "effective": "2026-03-21",
    "source": "s1",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "applies_to": "promoters of companies making an initial public offer, where there is an identifiable promoter"
   },
   {
    "id": "r2b",
    "rule": "Promoters' minimum contribution locked in 18 months (3 years if most fresh proceeds fund capex); excess promoter holding 6 months (1 year if capex).",
    "instrument": "ICDR Reg 16(1), as amended by the ICDR (Third Amendment) Regulations, 2021",
    "effective": "2021-08-13",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "promoters of companies making an initial public offer"
   },
   {
    "id": "r3",
    "rule": "Pre-issue capital held by persons other than promoters locked in for 6 months from allotment.",
    "instrument": "ICDR Reg 17(1), as amended by the ICDR (Third Amendment) Regulations, 2021",
    "effective": "2021-08-13",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "holders of pre-issue capital other than promoters, in an initial public offer"
   },
   {
    "id": "r3b",
    "rule": "Specified securities on which lock-in cannot be created (e.g. pledged shares) recorded as non-transferable by depositories for the lock-in period; operated through SEBI's circular of 8 Apr 2026.",
    "instrument": "ICDR Reg 17(2), inserted by the ICDR (Amendment) Regulations, 2026; circular HO/49/(17)2026-CFD-POD2/I/8965/2026",
    "effective": "2026-03-21",
-   "source": "s1"
+   "source": "s1",
+   "other_dates": "8 April 2026 is the date of the SEBI circular that operates the rule",
+   "applies_to": "specified securities subject to lock-in that cannot be locked in (for example pledged shares), depositories and issuers"
   },
   {
    "id": "r4",
    "rule": "Cap of the price band ≤120% of the floor price.",
    "instrument": "ICDR Reg 29(2)",
-   "effective": "2018-11-10",
+   "effective": "2026-03-21",
    "source": "s1",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "applies_to": "book-built public issues with a price band"
   },
   {
    "id": "r4b",
    "rule": "Cap of the price band ≥105% of the floor price.",
    "instrument": "ICDR Reg 29(2) proviso, inserted by the ICDR (Amendment) Regulations, 2022",
    "effective": "2022-01-14",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "book-built public issues with a price band"
   },
   {
    "id": "r4c",
    "rule": "Floor price or price band announced ≥2 working days before opening in the pre-issue and price band advertisement.",
    "instrument": "ICDR Reg 29(4), substituted by the ICDR (Amendment) Regulations, 2025",
    "effective": "2025-03-08",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "book-built public issues, their issuers and lead managers"
   },
   {
    "id": "r5",
    "rule": "Allocation: Reg 6(1) issues ≥35% retail, ≥15% NII, ≤50% QIB (5% of QIB to MFs); Reg 6(2) issues ≤10% retail, ≤15% NII, ≥75% QIB; up to 60% of QIB portion to anchors.",
    "instrument": "ICDR Reg 32(1)-(3)",
-   "effective": "2018-11-10",
+   "effective": "2026-03-21",
    "source": "s1",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "applies_to": "Main Board initial public offers, by eligibility route (Reg 6(1) or Reg 6(2))"
   },
   {
    "id": "r6",
    "rule": "NII split: 1/3 for ₹2-10 lakh applicants, 2/3 for above ₹10 lakh; each NII allotted at least the minimum application size subject to availability (from 1 Jul 2022 for issues of ₹10,000 crore or more).",
    "instrument": "ICDR Reg 32(3A), 49(4A)",
    "effective": "2022-04-01",
-   "source": "s1"
+   "source": "s1",
+   "other_dates": "1 July 2022 is the later date the rule gives for issues of ₹10,000 crore or more (a phased start stated in the rule)",
+   "applies_to": "non-institutional investors in Main Board public issues"
   },
   {
    "id": "r7",
    "rule": "Anchor investor: a QIB applying for at least ₹10 crore in a Main Board book-built issue (₹2 crore on the SME exchange).",
    "instrument": "ICDR Schedule XIII para (10)(a)",
-   "effective": "2018-11-10",
+   "effective": "2026-03-21",
    "source": "s1",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "applies_to": "qualified institutional buyers applying as anchor investors in book-built issues, Main Board or SME"
   },
   {
    "id": "r7b",
    "rule": "Anchor numbers and reservation: 2-15 anchors up to ₹250 crore allocation (min ₹5 crore each), +15 per extra ₹250 crore; 40% of anchor portion reserved (33.33% MFs, 6.67% life insurers and pension funds).",
    "instrument": "ICDR Schedule XIII para (10)(c)(I), (10)(d)",
    "effective": "2025-12-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "anchor investors in Main Board book-built issues, and issuers allocating to them"
   },
   {
    "id": "r7c",
    "rule": "Anchor lock-in: 90 days on 50% of shares allotted and 30 days on the rest (issues opening on or after 1 Apr 2022).",
    "instrument": "ICDR Schedule XIII para (10)(j)",
    "effective": "2022-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "shares allotted to anchor investors in issues opening on or after 1 April 2022"
   },
   {
    "id": "r8",
    "rule": "Main Board minimum application value ₹10,000-15,000; retail individual investor = bids up to ₹2 lakh.",
    "instrument": "ICDR Reg 47(2), Reg 2(1)(vv)",
-   "effective": "2018-11-10",
+   "effective": "2026-03-21",
    "source": "s1",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "applies_to": "applicants in Main Board public issues"
   },
   {
    "id": "r8b",
    "rule": "SME minimum application two lots per application and above ₹2 lakh.",
    "instrument": "ICDR Reg 267(2) and proviso, as amended by the ICDR (Amendment) Regulations, 2025",
    "effective": "2025-03-08",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "applicants in SME public issues"
   },
   {
    "id": "r8c",
    "rule": "SME IPO: no allotment if allottees are fewer than 200.",
    "instrument": "ICDR Reg 268(1), as amended by the ICDR (Amendment) Regulations, 2025",
    "effective": "2025-03-08",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "SME initial public offers"
   },
   {
    "id": "r9",
    "rule": "Issue open 3-10 working days; minimum 1,000 allottees; minimum subscription 90% (except OFS); 15% p.a. interest for late allotment, refund or unblocking.",
    "instrument": "ICDR Reg 45(1), 46(1), 49(1), 50(3)",
-   "effective": "2018-11-10",
+   "effective": "2026-03-21",
    "source": "s1",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "applies_to": "Main Board public issues and their issuers"
   },
   {
    "id": "r9b",
    "rule": "Refund within four days of closure if minimum subscription is not received (earlier fifteen days).",
    "instrument": "ICDR Reg 45(2), as amended by the ICDR (Amendment) Regulations, 2022",
    "effective": "2022-01-14",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "issuers whose public issue does not receive the minimum subscription"
   },
   {
    "id": "r10",
    "rule": "All bids other than anchor bids accepted only through ASBA.",
    "instrument": "ICDR Reg 35",
-   "effective": "2018-11-10",
+   "effective": "2026-03-21",
    "source": "s1",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "applies_to": "bidders in public issues other than anchor investors"
   },
   {
    "id": "r10b",
    "rule": "Individual investors applying for up to ₹5 lakh use UPI to block funds, for public issues opening on or after 1 May 2022 (now in the ICDR Master Circular, Chapter 10).",
    "instrument": "SEBI circular SEBI/HO/CFD/DIL2/CIR/P/2022/45 dated 5 Apr 2022, para 5",
    "effective": "2022-05-01",
-   "source": "s24"
+   "source": "s24",
+   "applies_to": "individual investors applying for up to ₹5 lakh in public issues opening on or after 1 May 2022"
   },
   {
    "id": "r11",
    "rule": "Listing within T+3 working days of issue close; mandatory for issues opening on or after 1 Dec 2023.",
    "instrument": "SEBI circular SEBI/HO/CFD/TPD1/CIR/P/2023/140 dated 9 Aug 2023; now Master Circular Chapter 11 and Annexure XXIII",
    "effective": "2023-12-01",
-   "source": "s3"
+   "source": "s3",
+   "applies_to": "public issues opening on or after 1 December 2023, their issuers and exchanges"
   },
   {
    "id": "r12",
    "rule": "Draft offer document filed with SEBI and exchanges through lead managers; public comments for at least 21 days; issue to open within 12 months of SEBI's observations.",
    "instrument": "ICDR Reg 25(1), 26(1), 44(1)",
-   "effective": "2018-11-10",
+   "effective": "2026-03-21",
    "source": "s1",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "applies_to": "issuers filing a draft offer document for a public issue, and their lead managers"
   },
   {
    "id": "r12b",
    "rule": "Draft abridged prospectus filed with the draft offer document and hosted with it for comments.",
    "instrument": "ICDR Reg 25(2)(d), 26(1), inserted by the ICDR (Amendment) Regulations, 2026",
    "effective": "2026-03-21",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "issuers filing a draft offer document for a public issue"
   },
   {
    "id": "r13",
    "rule": "Use of proceeds monitored by a SEBI-registered credit rating agency when the issue excluding OFS exceeds ₹100 crore (the threshold dates from 2018; the credit rating agency requirement from this date; a change was approved on 22 Dec 2026).",
    "instrument": "ICDR Reg 41(1), as amended by the ICDR (Amendment) Regulations, 2022",
    "effective": "2022-01-14",
-   "source": "s1"
+   "source": "s1",
+   "other_dates": "22 December 2026 is the date a change to the rule was approved",
+   "applies_to": "issuers whose issue size, leaving out any offer for sale, exceeds ₹100 crore"
   },
   {
    "id": "r14",
    "rule": "Minimum public offer by post-issue market capitalisation (six tiers: ≤₹1,600 cr 25%; ₹1,600-4,000 cr ₹400 cr; ₹4,000-50,000 cr 10%; ₹50,000 cr-₹1 lakh cr ₹1,000 cr & 8%; ₹1-5 lakh cr ₹6,250 cr & 2.75%; >₹5 lakh cr ₹15,000 cr & 1%, min 2.5%), with timelines to reach 25%.",
    "instrument": "Securities Contracts (Regulation) Rules 1957, Rule 19(2)(b), as substituted by the SCR (Amendment) Rules, 2026",
    "effective": "2026-03-13",
-   "source": "s4"
+   "source": "s4",
+   "applies_to": "companies making an initial public offer, by post-issue market capitalisation"
   },
   {
    "id": "r15",
    "rule": "Listed companies must maintain at least 25% public shareholding; restore within 12 months if it falls below.",
    "instrument": "SCRR Rule 19A, inserted by the SCR (Amendment) Rules, 2010",
    "effective": "2010-06-04",
-   "source": "s4"
+   "source": "s4",
+   "applies_to": "listed companies"
   },
   {
    "id": "r16",
    "rule": "SME IPO eligibility: post-issue paid-up capital up to ₹25 crore; EBITDA ≥₹1 crore in 2 of 3 years.",
    "instrument": "ICDR Reg 229(1), (2), (6), as amended by the ICDR (Amendment) Regulations, 2025",
    "effective": "2025-03-08",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "companies making an initial public offer on the SME exchange"
   },
   {
    "id": "r17",
    "rule": "Market infrastructure institutions, SEBI-registered intermediaries and other SEBI-regulated entities (and their agents and employees) are advised not to publish or disseminate grey market premium (GMP) information in any manner, not to associate with any website or platform that does, and to keep internal checks so that no investor material presents GMP as an indicator of the listing price; it follows SEBI's press release of 23 November 2026.",
    "instrument": "SEBI advisory HO/49/14/17(50)2026-CFD-POD1/I/28018/2026 dated December 16, 2026, para 5 (issued under SEBI Act s.11(1) read with s.11(2)(a), (b), (ba) and (f), the SECC Regulations, 2018 and the Intermediaries Regulations, 2008; para 4 cites SECC Reg 44B and Intermediaries Regs 16 and 16A); PR No. 75/2026 dated November 23, 2026",
    "effective": "2026-12-16",
-   "source": "s25"
+   "source": "s25",
+   "other_dates": "23 November 2026 is the date of the press release the advisory follows",
+   "applies_to": "market infrastructure institutions, SEBI-registered intermediaries and other SEBI-regulated entities, their agents and employees"
   }
  ],
  "announced_changes": [
