@@ -11,8 +11,8 @@
    "key": "summary",
    "title": "Executive summary",
    "access": "free",
-   "lead": "In a 2025 IPO, 15,78,208 valid retail applications competed for 1,91,743 whole lots, so about one applicant in eight received shares, and a bid for 13 lots had the same chance as a bid for one.",
-   "body_html": "\n<p>When an IPO gets more applications than it has shares, someone has to decide who receives them. In India that decision is not left to the company. It follows a published method, and the result is a document called the <b>basis of allotment</b>. The registrar prepares it, and the stock exchange approves it before any bank is told to release or take money.</p>\n<p>The method depends on the group. A <b>retail</b> applicant gets at least one minimum lot while shares last, and when they do not last, a draw of lots picks the winners. Large individual and corporate bidders, the <b>non-institutional</b> group, have worked in much the same way on the main board since 2022. <b>Institutions</b> are not drawn. Each receives a fixed fraction of its bid. <b>Anchor investors</b> are the exception: the company chooses them.</p>\n<p>Three points are often missed. The chance depends on how many people applied, more than on how many times the issue was subscribed. In the retail draw the size of the bid makes no difference once applicants outnumber lots. And unfilled shares move between groups before the draw, so the number of winners can rise at the last step.</p>\n<p>An allotment is a result, not a judgement on the company or on the applicant. It says nothing about what the shares are worth.</p>\n<p>This document explains the method group by group, works through three real notices, and covers rejected applications, the release of blocked money, compensation for delay and complaints. How the groups are defined and how demand is counted is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-subscription-qib-nii-and-retail\">IPO subscription: QIB, NII and retail</a>. How to apply is in FinLit's guide to <a href=\"/learn/economy/ipo-open-offer-delisting-qip-bonus\">IPOs and other company events</a>. Dates of current issues are on the <a href=\"/learn/tools/ipo\">IPO tool</a>.</p>\n"
+   "lead": "When investors ask for more shares than an IPO has, published rules decide who receives them, usually by a draw of lots for individuals and companies and by an equal fraction of each bid for institutions. In one 2025 IPO, the allotment notice shows 15,78,208 valid retail applications for 1,91,743 whole lots, about one in eight.",
+   "body_html": "\n<p>Someone has to decide who gets shares when there are not enough for everyone. In India that decision is not left to the company. It follows a published method, and the result is a document called the <b>basis of allotment</b>. The registrar prepares it, and the stock exchange approves it before any bank is told to release or take money.</p>\n<p>The method depends on the group. A <b>retail</b> applicant gets at least one minimum lot while shares last, and when they do not last, a draw of lots picks the winners. Large individual and corporate bidders, the <b>non-institutional</b> group, have worked in much the same way on the main board since 2022. <b>Institutions</b> are not drawn. Each receives a fixed fraction of its bid. <b>Anchor investors</b> are the exception: the company chooses them.</p>\n<p>Three points are often missed. The chance depends on how many people applied, more than on how many times the issue was subscribed. In the retail draw the size of the bid makes no difference once applicants outnumber lots: in that 2025 issue a bid for 13 lots had the same chance as a bid for one. And unfilled shares move between groups before the draw, so the number of winners can rise at the last step.</p>\n<p>An allotment is a result, not a judgement on the company or on the applicant. It says nothing about what the shares are worth.</p>\n<p>This document explains the method group by group, works through three real notices, and covers rejected applications, the release of blocked money, compensation for delay and complaints. How the groups are defined and how demand is counted is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-subscription-qib-nii-and-retail\">IPO subscription: QIB, NII and retail</a>. How to apply is in FinLit's guide to <a href=\"/learn/economy/ipo-open-offer-delisting-qip-bonus\">IPOs and other company events</a>. Dates of current issues are on the <a href=\"/learn/tools/ipo\">IPO tool</a>.</p>\n"
   },
   {
    "key": "definition",
@@ -33,7 +33,7 @@
    "title": "Types and classifications",
    "access": "paid",
    "lead": "Four methods run side by side in one main board issue: a draw for retail, a draw for two groups of large bidders, a fixed fraction for institutions and employees, and free choice for up to 60% of the institutional part.",
-   "body_html": "\n<h3>Retail investors: one lot each, or a draw</h3>\n<p>The minimum-lot rule applies to individuals who bid for up to ₹2 lakh on the main board. Its aim, in SEBI's words of August 2012, was that the system “will satisfy more number of smaller applicants in the oversubscribed issues”. When lots outnumber applicants, SEBI's example shows how the balance is shared. There are 35,00,000 shares, a lot of 20, and 1,00,000 applicants who asked for 1,40,00,000 shares.</p>\n<ul>\n<li>One lot each uses 20,00,000 shares and leaves 15,00,000.</li>\n<li>The applicants still want 1,20,00,000 shares, so each extra share asked for earns 0.125 of a share.</li>\n<li>A bid for 320 gets 20, plus 37.5 rounded to 38: 58 shares.</li>\n<li>A bid for 60 gets 20 plus 5: 25 shares.</li>\n<li>A bid for 20 gets 20.</li></ul>\n\n<p>So the size of a bid matters only when every applicant can have a lot. SEBI's second example, where there are more applicants than lots, is worked through in <a href=\"/learn/economy/ipo-open-offer-delisting-qip-bonus\">the guide to company events</a> and in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-subscription-qib-nii-and-retail\">the subscription document</a>.</p>\n<h3>Non-institutional investors: two groups, one method</h3>\n<p>One third of this part is for bids above ₹2 lakh and up to ₹10 lakh. Two thirds is for larger bids. Each group has its own shares and its own draw. If one is not full, its balance may go to the other. SEBI's example has 5,00,000 shares and a smallest application of 340 shares. That makes room for 1,470.6 bidders, which SEBI rounds to 1,471. With 50,000 bidders the chance is 2.94%.</p>\n<p>Before April 2022 this part was shared in proportion to the size of the bid. SEBI's board paper of January 2022 said that very large bids could crowd out smaller ones. <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-subscription-qib-nii-and-retail\">The subscription document</a> gives its figures.</p>\n<h3>Institutions and mutual funds: a fixed fraction, in two rounds</h3>\n<p>Mutual funds are served twice. They share 5% of the institutional part among themselves. Whatever they still want then competes with everyone else's bids for the other 95%.</p>\n<p>SEBI's example has 40 crore shares and ten bids for 500 crore. Mutual funds asked for 200 crore of it and first share 2 crore. The other 38 crore are divided over the 498 crore still wanted, a fraction of 7.63%. An ordinary bid for 50 crore gets 3.82 crore. A mutual fund that asked for 40 crore gets 0.40 crore in the first round and 3.02 crore in the second, 3.42 crore in all.</p>\n<h3>Anchor investors: chosen, within limits</h3>\n<p>Anchors are institutions that commit before the issue opens. No draw or fraction applies. A 2026 prospectus says the company chose its anchors “in its absolute discretion”, after consulting its lead managers. The rules set the edges: how many anchors, the smallest allotment to each, and 40% kept for domestic mutual funds, life insurers and pension funds. The number of shares and the price are sent to the exchanges for publication before the issue opens. For an anchor part of up to ₹250 crore, two to 15 investors are allowed, each with at least ₹5 crore. More are allowed above that. Lead managers and people related to the promoters cannot be anchors. More is in <a href=\"/learn/knowledge/ipo-and-capital-raising/anchor-investors-and-institutional-demand\">anchor investors and institutional demand</a>.</p>\n<h3>Employees and shareholders: still in proportion</h3>\n<p>Reserved parts use the older method: a fraction of the bid, with the minimum application as the floor. Seshaasai kept 52,219 shares for employees. In the first round 717 valid applications asked for 1,02,480 shares, 1.96 times, so each could have 50.96% of what it asked for.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Shares asked for</th><th>Fraction of the bid (FinLit's sum)</th><th>Shares given</th></tr></thead><tbody><tr><td>35</td><td>17.8</td><td>35, to 103 of 203 by draw</td></tr><tr><td>70</td><td>35.7</td><td>36 to each</td></tr><tr><td>105</td><td>53.5</td><td>54 to each</td></tr><tr><td>140</td><td>71.3</td><td>71 to each</td></tr></tbody></table></div>\n\n<p>Only the smallest bids needed a draw. Their fraction was below the minimum of 35, so 50.7% of them got a full lot and the others got none. Employees who bid for more than ₹2 lakh got no second helping, because the reserved part was already full.</p>\n<h3>Fixed price issues: the same draw, a different split</h3>\n<p>An issue can also be sold at one stated price without bidding on price. On the main board at least 50% of the net offer is then for retail investors, and the rest is for all others together. The minimum-lot rule for retail investors is not limited to book-built issues, so the same one-lot-or-draw method applies. <a href=\"/learn/knowledge/ipo-and-capital-raising/fixed-price-ipos\">Fixed price IPOs</a> covers these issues.</p>\n<h3>SME issues: larger minimums and whole lots</h3>\n<p>A small-company issue on an SME exchange follows the same outline with different numbers. The smallest application is two lots and must be above ₹2 lakh. Shares are allotted in whole lots only. SEBI's example for the larger SME bidders has a lot of 6,000, a minimum of 18,000 and enough shares to meet half of what is asked for above that.</p>\n<ul>\n<li>A bid for 24,000 earns 3,000 more. That is less than one lot, so it adds nothing, and the bidder gets 18,000.</li>\n<li>A bid for 48,000 earns 15,000 more. This is cut to 12,000, two whole lots, and the bidder gets 30,000.</li></ul>\n\n<p>The regulations do not repeat the main board's minimum-lot clause for small SME applicants in the same words. SEBI's worked example, however, has since 8 March 2025 said that its retail part is to be read for them too. How these issues differ in general is in <a href=\"/learn/knowledge/ipo-and-capital-raising/sme-ipos\">SME IPOs</a>.</p>\n"
+   "body_html": "\n<h3>Retail investors: one lot each, or a draw</h3>\n<p>The minimum-lot rule applies to individuals who bid for up to ₹2 lakh on the main board. Its aim, in SEBI's words of August 2012, was that the system “will satisfy more number of smaller applicants in the oversubscribed issues”. When lots outnumber applicants, SEBI's example shows how the balance is shared. There are 35,00,000 shares, a lot of 20, and 1,00,000 applicants who asked for 1,40,00,000 shares.</p>\n<ul>\n<li>One lot each uses 20,00,000 shares and leaves 15,00,000.</li>\n<li>The applicants still want 1,20,00,000 shares, so each extra share asked for earns 0.125 of a share.</li>\n<li>A bid for 320 gets 20, plus 37.5 rounded to 38: 58 shares.</li>\n<li>A bid for 60 gets 20 plus 5: 25 shares.</li>\n<li>A bid for 20 gets 20.</li></ul>\n\n<p>So the size of a bid matters only when every applicant can have a lot. SEBI's second example, where there are more applicants than lots, is worked through in <a href=\"/learn/economy/ipo-open-offer-delisting-qip-bonus\">the guide to company events</a> and in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-subscription-qib-nii-and-retail\">the subscription document</a>.</p>\n<h3>Non-institutional investors: two groups, one method</h3>\n<p>One third of this part is for bids above ₹2 lakh and up to ₹10 lakh. Two thirds is for larger bids. Each group has its own shares and its own draw. If one is not full, its balance may go to the other. SEBI's example has 5,00,000 shares and a smallest application of 340 shares. That makes room for 1,470.6 bidders, which SEBI rounds to 1,471. With 50,000 bidders the chance is 2.94%.</p>\n<p>Before April 2022 this part was shared in proportion to the size of the bid. SEBI's board paper of January 2022 said that very large bids could crowd out smaller ones. <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-subscription-qib-nii-and-retail\">The subscription document</a> gives its figures.</p>\n<h3>Institutions and mutual funds: a fixed fraction, in two rounds</h3>\n<p>Mutual funds are served twice. They share 5% of the institutional part among themselves. Whatever they still want then competes with everyone else's bids for the other 95%.</p>\n<p>SEBI's example has 40 crore shares and ten bids for 500 crore. Mutual funds asked for 200 crore of it and first share 2 crore. The other 38 crore are divided over the 498 crore still wanted, a fraction of 7.63%. An ordinary bid for 50 crore gets 3.82 crore. A mutual fund that asked for 40 crore gets 0.40 crore in the first round and 3.02 crore in the second, 3.42 crore in all.</p>\n<h3>Anchor investors: chosen, within limits</h3>\n<p>Anchors are institutions that commit before the issue opens. No draw or fraction applies. A 2026 prospectus says the company chose its anchors “in its absolute discretion”, after consulting its lead managers. The rules set the edges: how many anchors, the smallest allotment to each, and 40% kept for domestic mutual funds, life insurers and pension funds. The number of shares and the price are sent to the exchanges for publication before the issue opens. For an anchor part of up to ₹250 crore, two to 15 investors are allowed, each with at least ₹5 crore. More are allowed above that. Lead managers, and people related to them or to the promoters, cannot be anchors. Mutual funds, insurers, pension funds and some other funds linked to a lead manager are excepted. More is in <a href=\"/learn/knowledge/ipo-and-capital-raising/anchor-investors-and-institutional-demand\">anchor investors and institutional demand</a>.</p>\n<h3>Employees and shareholders: still in proportion</h3>\n<p>Reserved parts use the older method: a fraction of the bid, with the minimum application as the floor. Seshaasai kept 52,219 shares for employees. In the first round 717 valid applications asked for 1,02,480 shares, 1.96 times, so each could have 50.96% of what it asked for. The table shows four of the sizes.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Shares asked for</th><th>Fraction of the bid (FinLit's sum)</th><th>Shares given</th></tr></thead><tbody><tr><td>35</td><td>17.8</td><td>35, to 103 of 203 by draw</td></tr><tr><td>70</td><td>35.7</td><td>36 to each</td></tr><tr><td>105</td><td>53.5</td><td>54 to each</td></tr><tr><td>140</td><td>71.3</td><td>71 to each</td></tr></tbody></table></div>\n\n<p>Only the smallest bids needed a draw. Their fraction was below the minimum of 35, so 50.7% of them got a full lot and the others got none. Employees who bid for more than ₹2 lakh got no second helping, because the reserved part was already full.</p>\n<h3>Fixed price issues: the same draw, a different split</h3>\n<p>An issue can also be sold at one stated price without bidding on price. On the main board at least 50% of the net offer is then for retail investors, and the rest is for all others together. The minimum-lot rule for retail investors is not limited to book-built issues, so the same one-lot-or-draw method applies. <a href=\"/learn/knowledge/ipo-and-capital-raising/fixed-price-ipos\">Fixed price IPOs</a> covers these issues.</p>\n<h3>SME issues: larger minimums and whole lots</h3>\n<p>A small-company issue on an SME exchange follows the same outline with different numbers. The smallest application is two lots and must be above ₹2 lakh. Shares are allotted in whole lots only. SEBI's example for the larger SME bidders has a lot of 6,000, a minimum of 18,000 and enough shares to meet half of what is asked for above that.</p>\n<ul>\n<li>A bid for 24,000 earns 3,000 more. That is less than one lot, so it adds nothing, and the bidder gets 18,000.</li>\n<li>A bid for 48,000 earns 15,000 more. This is cut to 12,000, two whole lots, and the bidder gets 30,000.</li></ul>\n\n<p>The regulations do not repeat the main board's minimum-lot clause for small SME applicants in the same words. SEBI's worked example, however, has since 8 March 2025 said that its retail part is to be read for them too. How these issues differ in general is in <a href=\"/learn/knowledge/ipo-and-capital-raising/sme-ipos\">SME IPOs</a>.</p>\n"
   },
   {
    "key": "metrics",
@@ -47,7 +47,7 @@
    "title": "India-specific framework",
    "access": "paid",
    "lead": "Two rules carry most of the weight in India: at least one lot for each retail investor while shares last, since 12 October 2012, and the same idea for non-institutional investors on the main board, since 1 April 2022.",
-   "body_html": "\n<h3>Who answers for the basis of allotment</h3>\n<p>SEBI's Issue of Capital and Disclosure Requirements Regulations, the ICDR Regulations, set the method and give worked examples in Schedule XIV. The exchange's authorised employees, the lead managers and the registrar “shall ensure” that the procedure is followed. The approval itself is the exchange's. In the 2005 guidelines the exchange's executive or managing director signed the basis, and any draw took place before a public representative on the exchange's board. The current text names the exchange's authorised employees instead.</p>\n<h3>How the method reached its present form</h3>\n<ul>\n<li><b>Before May 2004.</b> A fraction of the bid, settled in blocks. If the fraction came to less than 100 shares, applicants were drawn for blocks of 100.</li>\n<li><b>28 May 2004.</b> SEBI changed this by circular to a fraction rounded to the nearest share, with the smallest application as the floor.</li>\n<li><b>19 September 2005.</b> Institutions moved from selection by the lead managers to a fixed fraction, for drafts filed on or after that date. Mutual funds got their 5%.</li>\n<li><b>9 July 2009.</b> Anchor investors were introduced by circular. They kept the element of choice.</li>\n<li><b>12 October 2012.</b> Retail investors were given a minimum of one lot, subject to availability.</li>\n<li><b>1 April 2022.</b> The non-institutional part was split in two, with a minimum allotment in each. For issues of ₹10,000 crore or more the change applied from 1 July 2022.</li>\n<li><b>8 March 2025.</b> SME issues got their own version of the 2022 change and a higher minimum number of allottees.</li></ul>\n\n<h3>How unfilled shares move</h3>\n<p>Reserved parts come first. Unfilled employee or shareholder shares can go to another reserved group, and what is left joins the net offer. Inside the net offer the answer depends on the company's route to the market. A company that meets SEBI's profit test may move unfilled retail or non-institutional shares to any other group. On the route where at least 75% goes to institutions, unfilled institutional shares cannot be passed to others. A table by route is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-subscription-qib-nii-and-retail\">the subscription document</a>.</p>\n<h3>Minimum subscription and minimum allottees</h3>\n<p>Two tests can stop an allotment altogether.</p>\n<ul>\n<li><b>Money.</b> On the main board at least 90% of the offer has to be subscribed, except in a pure offer for sale. If it is not, the application money goes back within four days of closing.</li>\n<li><b>People.</b> There can be no allotment on the main board if fewer than 1,000 applicants would receive shares. For SME issues the number is 200.</li></ul>\n\n<p>There is one small margin. An oversubscribed main board issue may allot up to 1% of the net offer extra, to complete minimum lots. For an SME issue the margin is 10%, because its lots are far larger. The 2009 regulations allowed 10% for the main board as well.</p>\n<h3>Why applications are rejected</h3>\n<p>Rejection takes place before the draw, so a rejected applicant has no chance at all. SEBI's circulars name two grounds that concern identity: an application paid from someone else's bank account, and a PAN that does not match between the demat account and the bank account. Public issues that opened from 1 September 2022 also take a bid into the exchange's book only with confirmation that the money is blocked.</p>\n<p>Offer documents add their own lists. The Mahanadi Coalfields prospectus of November 2026 names, among others:</p>\n<ul>\n<li>a bid sent without an instruction to block the full amount;</li>\n<li>a retail bid of more than ₹2 lakh;</li>\n<li>a bid through another person's bank account or UPI ID.</li></ul>\n\n<p>The same prospectus tells bidders not to submit a second form after a first one, and says that forms which break its instructions are liable to be rejected. It makes exceptions for reserved groups. An eligible employee can bid in the employee part and in the public part without the two being treated as multiple bids.</p>\n<h3>Applying in several names is an offence</h3>\n<p>Applying in a made-up name, or several times in different names, is an offence under section 38 of the Companies Act. The punishment is that for fraud. As the same prospectus sets out, for a fraud of at least ₹10 lakh or 1% of turnover, whichever is lower, it is six months to ten years in prison and a fine of up to three times the amount. The case studies below show why the law is strict on this.</p>\n<h3>When the money is released late</h3>\n<p>Money is blocked and not paid. After allotment, the part that is not needed is released. SEBI's timetable has this done by 4 pm on the second working day after closing for bank applications. If it is late, two payments can be due for issues that opened on or after 1 May 2021:</p>\n<ul>\n<li><b>From the bank:</b> ₹100 a day or 15% a year on the application amount, whichever is higher, until the money is released.</li>\n<li><b>From the lead manager:</b> the same again, for each day after a complaint is received that it stays unresolved.</li></ul>\n\n<p>For public issues opening from 1 December 2023 the bank's payment is counted from the third working day after closing. SEBI's example takes an application of ₹15,000 under an earlier timetable. The bank is late from 5 to 30 November, 26 days, and the lead manager from 26 to 30 November, 5 days. SEBI prints the dates and the rates. FinLit's sum is ₹2,600 from the bank and ₹500 from the lead manager, ₹3,100 in all.</p>\n<p>Offer documents can describe the first day differently. The Mahanadi Coalfields prospectus counts from the working day after the basis is finalised. Separately, the issuer undertakes to pay 15% a year if shares are not allotted or money not returned in time.</p>\n<h3>When the bank's mistake keeps an application out</h3>\n<p>A circular of 15 February 2018 covers a different loss: the money was blocked, but the bank failed to send the bid or sent it badly. The minimum payment is the listing gain on one lot, multiplied by the chance of allotment. The listing price is the highest opening price on any exchange that day.</p>\n<p>In SEBI's example the price is ₹300, the listing price ₹325, the lot 20 and the chance 7 in 8, which gives ₹437.50. FinLit's own illustration uses Seshaasai's lot and chance with an invented listing price of ₹450. The gain is ₹27 a share, or ₹945 on 35 shares, and 12.15% of that is ₹114.82. The payment is small because it values a chance and not a certain allotment. Nothing is due if the shares list below the issue price.</p>\n<p>The applicant has three months from listing to complain to the bank, and the bank has 15 days to settle. After that it owes interest at 15% a year.</p>\n<h3>Checking the result and complaining</h3>\n<p>SEBI's circular asks the exchanges to let investors see the status of an application on their websites and to send application and allotment details by SMS and e-mail. The notice itself goes on the websites of the company, the lead manager and the registrar.</p>\n<p>The registrar is the first point for complaints about an application. Offer documents ask for the application number, the PAN, the demat details, the amount and the bank account or UPI ID used. If the answer does not settle the matter, SEBI's online system, SCORES, is the next stage. A complaint goes there after the company or intermediary has been approached, and within one year of the event. The company or intermediary has 21 calendar days to report. A first review can be asked for within 15 calendar days of that report, and a second, by SEBI, within 15 days of the next.</p>\n<h3>What the published advertisement has to contain</h3>\n<p>The lead manager must see that an advertisement appears in an English, a Hindi and a regional newspaper. It gives the subscription, the basis of allotment, and the number, value and percentage of all applications and of the successful ones. It also gives the date on which banks were told to release money, the date shares were credited and the date the listing application was filed. The same details go on the exchanges' websites.</p>\n<h3>What SEBI has announced for SME allotment</h3>\n<p>On 22 December 2026 SEBI's Board approved changes to SME allotment that are not yet in force; they are set out in <a href=\"/learn/economy/sebi-board-meeting-decisions\">FinLit's page on SEBI's Board decisions</a>, and the table of announced changes below gives the stage of each. Main board allotment is also under review by a sub-group formed in November 2026, which had published no proposal in the lists read on 24 December 2026.</p>\n"
+   "body_html": "\n<h3>Who answers for the basis of allotment</h3>\n<p>SEBI's Issue of Capital and Disclosure Requirements Regulations, the ICDR Regulations, set the method and give worked examples in Schedule XIV. The exchange's authorised employees, the lead managers and the registrar “shall ensure” that the procedure is followed. The approval itself is the exchange's. In the 2005 guidelines the exchange's executive or managing director signed the basis, and any draw took place before a public representative on the exchange's board. The current text names the exchange's authorised employees instead.</p>\n<h3>How the method reached its present form</h3>\n<ul>\n<li><b>Before May 2004.</b> A fraction of the bid, settled in blocks. If the fraction came to less than 100 shares, applicants were drawn for blocks of 100.</li>\n<li><b>28 May 2004.</b> SEBI changed this by circular to a fraction rounded to the nearest share, with the smallest application as the floor.</li>\n<li><b>19 September 2005.</b> Institutions moved from selection by the company and its lead managers to a fixed fraction, for drafts filed on or after that date. Mutual funds got their 5%.</li>\n<li><b>9 July 2009.</b> Anchor investors were introduced by circular. They kept the element of choice.</li>\n<li><b>12 October 2012.</b> Retail investors were given a minimum of one lot, subject to availability.</li>\n<li><b>1 April 2022.</b> The non-institutional part was split in two, with a minimum allotment in each. For issues of ₹10,000 crore or more the change applied from 1 July 2022.</li>\n<li><b>8 March 2025.</b> SME issues got their own version of the 2022 change and a higher minimum number of allottees.</li></ul>\n\n<h3>How unfilled shares move</h3>\n<p>Reserved parts come first. Unfilled employee or shareholder shares can go to another reserved group, and what is left joins the net offer. Inside the net offer the answer depends on the company's route to the market. A company that meets SEBI's profit test may move unfilled retail or non-institutional shares to any other group. On the route where at least 75% goes to institutions, unfilled institutional shares cannot be passed to others. A table by route is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-subscription-qib-nii-and-retail\">the subscription document</a>.</p>\n<h3>Minimum subscription and minimum allottees</h3>\n<p>Two tests can stop an allotment altogether.</p>\n<ul>\n<li><b>Money.</b> On the main board at least 90% of the offer has to be subscribed, except in a pure offer for sale. If it is not, the application money goes back within four days of closing.</li>\n<li><b>People.</b> There can be no allotment on the main board if fewer than 1,000 applicants would receive shares. For SME issues the number is 200.</li></ul>\n\n<p>There is one small margin. An oversubscribed main board issue may allot up to 1% of the net offer extra, to complete minimum lots. For an SME issue the margin is 10%, because its lots are far larger. The 2009 regulations allowed 10% for the main board as well.</p>\n<h3>Why applications are rejected</h3>\n<p>Rejection takes place before the draw, so a rejected applicant has no chance at all. SEBI's circulars name two grounds that concern identity: an application paid from someone else's bank account, and a PAN that does not match between the demat account and the bank account. Public issues that opened from 1 September 2022 also take a bid into the exchange's book only with confirmation that the money is blocked.</p>\n<p>Offer documents add their own lists. The Mahanadi Coalfields prospectus of November 2026 names, among others:</p>\n<ul>\n<li>a bid sent without an instruction to block the full amount;</li>\n<li>a retail bid of more than ₹2 lakh;</li>\n<li>a bid through another person's bank account or UPI ID.</li></ul>\n\n<p>The same prospectus tells bidders not to submit a second form after a first one, and says that forms which break its instructions are liable to be rejected. It makes exceptions for reserved groups. An eligible employee can bid in the employee part and in the public part without the two being treated as multiple bids.</p>\n<h3>Applying in several names is an offence</h3>\n<p>Applying in a made-up name, or several times in different names, is an offence under section 38 of the Companies Act, which the same prospectus reproduces. The punishment is that for fraud. As the prospectus sets it out, for a fraud of at least ₹10 lakh or 1% of turnover, whichever is lower, it is six months to ten years in prison and a fine of one to three times the amount. For a smaller sum, where no public interest is involved, it is up to five years in prison, a fine of up to ₹50 lakh, or both. The case studies below show why the law is strict on this.</p>\n<h3>When the money is released late</h3>\n<p>Money is blocked and not paid. After allotment, the part that is not needed is released. SEBI's timetable has this done by 4 pm on the second working day after closing for bank applications. If it is late, two payments can be due. The rule began with bids made through UPI in issues that opened on or after 1 May 2021, and has covered every application with blocked money since 20 April 2022:</p>\n<ul>\n<li><b>From the bank:</b> ₹100 a day or 15% a year on the application amount, whichever is higher, until the money is released.</li>\n<li><b>From the lead manager:</b> the same again, for each day after a complaint is received that it stays unresolved.</li></ul>\n\n<p>For public issues opening from 1 December 2023 the bank's payment is counted from the third working day after closing. SEBI's example uses dates in November 2020 and an application of ₹15,000. ₹100 a day is then the higher of the two rates. The bank is late from 5 to 30 November, 26 days, and the lead manager from 26 to 30 November, 5 days. SEBI prints the dates and the rates. FinLit's sum is ₹2,600 from the bank and ₹500 from the lead manager, ₹3,100 in all.</p>\n<p>Offer documents can describe the first day differently. The Mahanadi Coalfields prospectus counts from the working day after the basis is finalised. Separately, the issuer undertakes to pay 15% a year if shares are not allotted or money not returned in time.</p>\n<h3>When the bank's mistake keeps an application out</h3>\n<p>A circular of 15 February 2018 covers a different loss: the money was blocked, but the bank failed to send the bid or sent it badly. The minimum payment is the listing gain on one lot, multiplied by the chance of allotment. The listing price is the highest opening price on any exchange that day.</p>\n<p>In SEBI's example the price is ₹300, the listing price ₹325, the lot 20 and the chance 7 in 8, which gives ₹437.50. FinLit's own illustration uses Seshaasai's lot and chance with an invented listing price of ₹450. The gain is ₹27 a share, or ₹945 on 35 shares, and 12.15% of that is ₹114.82. The payment is small because it values a chance and not a certain allotment. Nothing is due if the shares list below the issue price.</p>\n<p>The applicant has three months from listing to complain to the bank, and the bank has 15 days to settle. After that it owes interest at 15% a year.</p>\n<h3>Checking the result and complaining</h3>\n<p>SEBI's circular asks the exchanges to let investors see the status of an application on their websites and to send application and allotment details by SMS and e-mail. The notice itself goes on the websites of the company, the lead manager and the registrar.</p>\n<p>The registrar is the first point for complaints about an application. Offer documents ask for the application number, the PAN, the demat details, the amount and the bank account or UPI ID used. If the answer does not settle the matter, SEBI's online system, SCORES, is the next stage. A complaint goes there after the company or intermediary has been approached, and within one year of the event. The company or intermediary has 21 calendar days to report. A first review can be asked for within 15 calendar days of that report, and a second, by SEBI, within 15 days of the next. The two reviews have applied since 1 April 2024.</p>\n<h3>What the published advertisement has to contain</h3>\n<p>The lead manager must see that an advertisement appears in an English, a Hindi and a regional newspaper. It gives the subscription, the basis of allotment, and the number, value and percentage of all applications and of the successful ones. It also gives the date on which banks were told to release money, the date shares were credited and the date the listing application was filed. The same details go on the exchanges' websites.</p>\n<h3>What SEBI has announced for SME allotment</h3>\n<p>On 22 December 2026 SEBI's Board approved changes to SME allotment that are not yet in force; they are set out in <a href=\"/learn/economy/sebi-board-meeting-decisions\">FinLit's page on SEBI's Board decisions</a>, and the table of announced changes below gives the stage of each. Main board allotment is also under review by a sub-group formed in November 2026, which had published no proposal in the lists read on 24 December 2026.</p>\n"
   },
   {
    "key": "global",
@@ -61,14 +61,14 @@
    "title": "Real-world case studies",
    "access": "paid",
    "lead": "Seven cases, from 1,91,743 retail winners drawn in 2025 to 4,64,34,810 shares credited by mistake in 2004, show the method working, the older method, and what has gone wrong.",
-   "body_html": "\n<h3>Seshaasai Technologies, September 2025: the ordinary case</h3>\n<p>This main board issue closed on 25 September 2025 at ₹423 a share, and its notice is dated 29 September. Demand was strong in every group. The retail part drew 9.24 times its shares after rejections. As the sections above show, 1,91,743 applicants received 35 shares and eight of them one more. The other 13,86,465 valid retail applicants received nothing, for no reason except the draw.</p>\n<p>The notice also shows what waiting costs in money. At the issue price, one lot blocked ₹14,805. All the valid retail bids together came to about ₹2,624 crore at that price, and only about ₹284 crore of it bought shares. The rest was released. These sums are FinLit's.</p>\n<h3>Sahajanand Medical Technologies, October 2026: how spill-over adds winners</h3>\n<p>This main board issue at ₹344 a share kept 2,50,000 shares for employees. After rejections, employees had asked for 24,682. All 147 of them received what they asked for, and 2,25,318 shares were left.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Group that received the unfilled shares</th><th>Extra shares</th><th>Share of the balance</th></tr></thead><tbody><tr><td>Institutions other than anchors</td><td>1,12,658</td><td>50%</td></tr><tr><td>Non-institutional investors</td><td>33,798</td><td>15%</td></tr><tr><td>Retail investors</td><td>78,862</td><td>35%</td></tr><tr><td>Total</td><td>2,25,318</td><td>100%</td></tr></tbody></table></div>\n\n<p>The balance was divided in the proportions of the net offer: half to institutions, 15% to non-institutional and 35% to retail. Mutual funds received 5,633 of the institutional share.</p>\n<p>For retail investors the 78,862 shares were worth about 1,834 more lots of 43. The retail part grew from 47,50,241 to 48,29,103 shares, and 38.2% of 2,93,875 valid applicants received a lot. Without the extra shares FinLit's sum gives about 37.6%.</p>\n<p>The ratios were 167:437 for one lot and 81:212 for 13 lots. They look different and are nearly the same: 38.2% and 38.2%. Among bids above ₹10 lakh, 2,291 of 7,391 got shares, or 31.0%. Among those from ₹2 lakh to ₹10 lakh it was 1,145 of 12,262, or 9.34%. Winners in both groups received at least 602 shares, worth ₹2,07,088.</p>\n<h3>Vinyas Innovative Technologies, October 2023: an SME notice under the older method</h3>\n<p>This notice comes from an SME issue that closed on 3 October 2023, before the SME rules of 8 March 2025. It shows how things were then, not how they are now. The price was ₹165 and the lot 800 shares.</p>\n<p>A retail application was then for one lot. There were 28,927 valid ones for 11,01,600 shares, or 1,377 lots. The chance was 4.76%, and since everyone had asked for the same amount, it equalled 1 divided by 21.01 times.</p>\n<p>The non-institutional part was still shared in proportion. That made size count. A bid for 1,600 shares had a ratio of 3:140, or 2.14%. A bid for 8,000 had 5:48, or 10.42%. In all, 258 of 1,908 bidders received shares, in a part bid 94.06 times. Today's rules give every winner in a group the same minimum first. The market maker, a broker that agrees to quote prices in the shares, took its own reserved 1,66,400 shares.</p>\n<h3>The IPOs of 2003 to 2005: many accounts, few hands</h3>\n<p><b>What SEBI alleged.</b> An interim order of 27 April 2006 said that certain entities had “cornered” retail shares through thousands of fictitious or benami applicants. It was a first-stage order. For Suzlon Energy it counted 21,692 linked accounts, which had received 3.74% of the shares allotted to retail investors. For NTPC the figure was 1.30%, through 12,853 accounts. It barred 24 key operators and 82 financiers from the market until further directions.</p>\n<p><b>Why it was possible.</b> In a draw, or any system with a minimum per person, each extra name is an extra chance. FinLit's reading is that the method is only as fair as the check that one name is one person.</p>\n<p><b>What was set aside.</b> In November 2006 SEBI ordered repayment, from the two depositories among others. The Securities Appellate Tribunal set the order aside on 22 November 2007, on NSDL's appeal. In January 2009 it also set aside penalties of ₹5 crore on NSDL and ₹3 crore on CDSL, and in August 2013 a further direction to NSDL. The 2013 decision notes that SEBI had not challenged the earlier ones and that they were final. So the 2006 orders do not stand as a finding of fault by NSDL or CDSL. The interim order's observations were first-stage ones, and it cannot be read as a final finding against anyone it names.</p>\n<p><b>What reached investors.</b> A committee under Justice D. P. Wadhwa worked out who had lost shares. SEBI paid ₹23.28 crore to 12.75 lakh investors in April 2010. A second round of ₹18.06 crore was announced for 18 December 2015, for 4,63,294 investors, of whom 2,02,763 were to be paid in full. The two rounds come to ₹41.34 crore. The present rules on PAN and on matching bank and demat accounts now stand between one person and many applications.</p>\n<h3>Opee Stock-Link and Jet Airways: three readings of the same facts</h3>\n<p><b>Allegation.</b> SEBI's notice said the firm had cornered 12,053 Jet Airways shares through 553 benami or fictitious accounts in the 2005 IPO.</p>\n<p><b>Reply.</b> The firm said it had bought the shares from the allottees after allotment, off the exchange, with its own money.</p>\n<p><b>Findings.</b> SEBI's order of 31 December 2008 told the firm to give up ₹12,02,302 with interest. As the tribunal noted, that same order had found no material to show that the accounts were benami, but had called their holders name lenders. The tribunal cleared the firm on 30 December 2009. On 11 July 2016 the Supreme Court set aside the tribunal's order and restored SEBI's. A review petition was rejected in November 2016, and a further petition was disposed of in August 2017.</p>\n<p><b>Later.</b> In August 2018 a SEBI officer fined the firm ₹2 lakh for not paying the interest; it had paid the ₹12,02,302. The Supreme Court's orders were not opened for this document. They are reported here from SEBI's 2018 order.</p>\n<h3>ONGC, 2004: the wrong file</h3>\n<p>Allotment can also fail through plain error. In the ONGC sale of March 2004 the registrar, MCS, sent the wrong file to the depositories. Non-institutional applicants were first credited with 4,64,34,810 shares too many. The error was reversed except for 4,40,765 shares that had already been sold.</p>\n<p>SEBI's adjudicating officer also found 11,593 multiple applications that had received shares when they should have been rejected. MCS accepted the error. It pointed to heavy volumes and a shortened timetable, and said it had warned about its capacity. The officer gave weight to that and fined it ₹2 lakh in January 2006. By MCS's own account, the bankers, the lead managers and MCS together paid investors ₹1.09 crore of interest.</p>\n<h3>Link Intime, February 2012: shares sent to the wrong people</h3>\n<p>SEBI's inspection said that this registrar had, in some issues, credited shares to people who had not applied and allotted more than once. The registrar accepted that some shares had been credited wrongly. It blamed human error under large volumes and tight timelines, and said it had corrected the cases, at times by buying shares in the market. The adjudicating officer fined it ₹3 lakh in all, for this and for its share transfer work. No later order was looked for beyond the documents listed at the end, so none is reported for this case or for MCS.</p>\n"
+   "body_html": "\n<h3>Seshaasai Technologies, September 2025: the ordinary case</h3>\n<p>This main board issue closed on 25 September 2025 at ₹423 a share, and its notice is dated 29 September. Demand was strong in every group. The retail part drew 9.24 times its shares after rejections. As the sections above show, 1,91,743 applicants received 35 shares and eight of them one more. The other 13,86,465 valid retail applicants received nothing, for no reason except the draw.</p>\n<p>The notice also shows what waiting costs in money. At the issue price, one lot blocked ₹14,805. All the valid retail bids together came to about ₹2,624 crore at that price, and only about ₹284 crore of it bought shares. The rest was released. These sums are FinLit's.</p>\n<h3>Sahajanand Medical Technologies, October 2026: how spill-over adds winners</h3>\n<p>This main board issue at ₹344 a share kept 2,50,000 shares for employees. After rejections, employees had asked for 24,682. All 147 of them received what they asked for, and 2,25,318 shares were left.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Group that received the unfilled shares</th><th>Extra shares</th><th>Share of the balance</th></tr></thead><tbody><tr><td>Institutions other than anchors</td><td>1,12,658</td><td>50%</td></tr><tr><td>Non-institutional investors</td><td>33,798</td><td>15%</td></tr><tr><td>Retail investors</td><td>78,862</td><td>35%</td></tr><tr><td>Total</td><td>2,25,318</td><td>100%</td></tr></tbody></table></div>\n\n<p>The balance was divided in the proportions of the net offer: half to institutions, 15% to non-institutional and 35% to retail. Mutual funds received 5,633 of the institutional share.</p>\n<p>For retail investors the 78,862 shares were worth about 1,834 more lots of 43. The retail part grew from 47,50,241 to 48,29,103 shares, and 38.2% of 2,93,875 valid applicants received a lot. Without the extra shares FinLit's sum gives about 37.6%.</p>\n<p>The ratios were 167:437 for one lot and 81:212 for 13 lots. They look different and are nearly the same: 38.2% and 38.2%. Among bids above ₹10 lakh, 2,291 of 7,391 got shares, or 31.0%. Among those from ₹2 lakh to ₹10 lakh it was 1,145 of 12,262, or 9.34%. Winners in both groups received at least 602 shares, worth ₹2,07,088.</p>\n<h3>Vinyas Innovative Technologies, October 2023: an SME notice under the older method</h3>\n<p>This notice comes from an SME issue that closed on 3 October 2023, before the SME rules of 8 March 2025. It shows how things were then, not how they are now. The price was ₹165 and the lot 800 shares.</p>\n<p>A retail application was then for one lot. There were 28,927 valid ones for 11,01,600 shares, or 1,377 lots. The chance was 4.76%, and since everyone had asked for the same amount, it equalled 1 divided by 21.01 times.</p>\n<p>The non-institutional part was still shared in proportion. That made size count. A bid for 1,600 shares had a ratio of 3:140, or 2.14%. A bid for 8,000 had 5:48, or 10.42%. In all, 258 of 1,908 bidders received shares, in a part bid 94.06 times. Today's rules give every winner in a group the same minimum first. The market maker, a broker that agrees to quote prices in the shares, took its own reserved 1,66,400 shares.</p>\n<h3>The IPOs of 2003 to 2005: many accounts, few hands</h3>\n<p><b>What SEBI alleged.</b> An interim order of 27 April 2006 said that certain entities had “cornered” retail shares through thousands of fictitious or benami applicants. It was a first-stage order. For Suzlon Energy it counted 21,692 linked accounts, which had received 3.74% of the shares allotted to retail investors. For NTPC the figure was 1.30%, through 12,853 accounts. It barred 24 key operators and 82 financiers from the market until further directions.</p>\n<p><b>Why it was possible.</b> In a draw, or any system with a minimum per person, each extra name is an extra chance. FinLit's reading is that the method is only as fair as the check that one name is one person.</p>\n<p><b>What was set aside.</b> In November 2006 SEBI ordered repayment, from the two depositories among others. The Securities Appellate Tribunal set the order aside on 22 November 2007, on NSDL's appeal. In January 2009 it also set aside penalties of ₹5 crore on NSDL and ₹3 crore on CDSL, and in August 2013 a further direction to NSDL. The 2013 decision notes that SEBI had not challenged the earlier ones and that they were final. So the 2006 orders do not stand as a finding of fault by NSDL or CDSL. The interim order's observations were first-stage ones, and it cannot be read as a final finding against anyone it names.</p>\n<p><b>What reached investors.</b> A committee under Justice D. P. Wadhwa worked out who had lost shares. SEBI paid ₹23.28 crore to 12.75 lakh investors in April 2010. A second round of ₹18.06 crore was announced for 18 December 2015, for 4,63,294 investors, of whom 2,02,763 were to be paid in full. The two rounds come to ₹41.34 crore. The present rules on PAN and on matching bank and demat accounts now stand between one person and many applications.</p>\n<h3>Opee Stock-Link and Jet Airways: three readings of the same facts</h3>\n<p><b>Allegation.</b> SEBI's notice said the firm had cornered 12,053 Jet Airways shares through 553 benami or fictitious accounts in the 2005 IPO.</p>\n<p><b>Reply.</b> The firm denied cornering any shares. It said it had bought them from the allottees after allotment, off the exchange, and that no law forbade this.</p>\n<p><b>Findings.</b> SEBI's order of 31 December 2008 told the firm to give up ₹12,02,302 with interest and barred it from the market for a further year. As the tribunal noted, that same order had found no material to show that the accounts were benami, but had called their holders name lenders. The tribunal cleared the firm on 30 December 2009. It found that the allottees were genuine and had applied with their own funds. On 11 July 2016 the Supreme Court set aside the tribunal's order and restored SEBI's. A review petition was rejected in November 2016, and a further petition was disposed of in August 2017.</p>\n<p><b>Later.</b> In August 2018 a SEBI officer fined the firm ₹2 lakh for not paying the interest; it had paid the ₹12,02,302. The Supreme Court's orders were not opened for this document. They are reported here from SEBI's 2018 order.</p>\n<h3>ONGC, 2004: the wrong file</h3>\n<p>Allotment can also fail through plain error. In the ONGC sale of March 2004 the registrar, MCS, sent the wrong file to the depositories. Non-institutional applicants were first credited with 4,64,34,810 shares too many. The error was reversed except for 4,40,765 shares that had already been sold.</p>\n<p>SEBI's adjudicating officer also found 11,593 multiple applications that had received shares when they should have been rejected. MCS accepted that errors were made and denied the charges. It pointed to heavy volumes and a shortened timetable, and said it had warned about its capacity. The officer gave weight to that and fined it ₹2 lakh in January 2006. By MCS's own account, the bankers, the lead managers and MCS together paid investors ₹1.09 crore of interest.</p>\n<h3>Link Intime, February 2012: shares sent to the wrong people</h3>\n<p>SEBI's inspection said that this registrar had, in some issues, credited shares to people who had not applied and allotted more than once. The registrar accepted that some shares had been credited wrongly. It blamed human error under large volumes and tight timelines, and said it had corrected the cases, at times by buying shares in the market. The adjudicating officer fined it ₹3 lakh in all, for this and for its share transfer work. No later order was looked for beyond the documents listed at the end, so none is reported for this case or for MCS.</p>\n"
   },
   {
    "key": "impact",
    "title": "Impact on investors and markets",
    "access": "paid",
    "lead": "A minimum per person spreads an issue over more holders: in Seshaasai's retail part 1,91,743 people got 35 shares each, where a pure fraction would have given a 13-lot bid about 49.2 shares.",
-   "body_html": "\n<h3>Small applicants: many small wins</h3>\n<p>The retail rule trades size for spread. A one-lot applicant to Seshaasai would have been due 3.8 shares under a pure fraction, below the minimum, so a draw would have been needed either way. A 13-lot applicant would have been due about 49.2 shares for certain. Under the present rule that applicant has a 12.15% chance of 35. The shares that large retail bids gave up are what allows more people to win. These figures are FinLit's and leave out rounding.</p>\n<p>In practice most people already apply for one lot. In Seshaasai 95.99% of valid retail applications did. The extra money in larger retail bids stayed blocked for the same days without changing the ratio.</p>\n<h3>Large bidders: the end of “more in, more out”</h3>\n<p>Under the older method an applicant with more money received more shares. Since 2022 a non-institutional winner on the main board usually gets the minimum, about ₹2 lakh, whether the bid was for ₹3 lakh or ₹3 crore. A larger bid brings more only when shares are left after everyone has the minimum.</p>\n<h3>The company: a wide register of holders</h3>\n<p>The minimum number of allottees and the one-lot rule leave a listed company with many small holders on its first day. Institutions hold larger blocks, and anchors are chosen by the company itself. The mix of the two shapes who can sell in the first weeks. Anchor shares are locked in for a time, as <a href=\"/learn/knowledge/ipo-and-capital-raising/anchor-investors-and-institutional-demand\">the anchor document</a> explains.</p>\n<h3>SME issues: fewer winners, larger holdings</h3>\n<p>In an SME issue the smallest holding after allotment is worth more than ₹2 lakh at the issue price, because an application starts at two lots above that value. Fewer people can therefore win for the same amount of money. SEBI's working group reported that SME issues from January 2025 to March 2026 still had more than 1,000 allottees on average, well above the minimum of 200.</p>\n<h3>The first days of trading after a draw</h3>\n<p>The draw leaves many people who wanted shares without any. Some may buy when trading starts and others may not, so unmet demand is not a forecast. SEBI had its figures on IPO investors studied in 2024; <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-subscription-qib-nii-and-retail\">the subscription document</a> reports what they show about selling after allotment.</p>\n<h3>Fairness between the groups</h3>\n<p>Because each group has its own draw, two people who applied for the same IPO on the same day can face very different odds. In Seshaasai the figures ran from 2.26% to 12.15% among individuals who bid, and every institution got something. This follows from the group sizes set by the rules and from how many people applied in each. It is not a sign of unequal treatment inside a group.</p>\n<h3>Blocked money that waits</h3>\n<p>Application money sits blocked for the days of bidding and until release. For most applicants to a popular issue that is the only effect: the money comes free again and no shares arrive. An applicant who borrowed to bid still owes interest for those days, whatever the draw decides.</p>\n"
+   "body_html": "\n<h3>Small applicants: many small wins</h3>\n<p>The retail rule trades size for spread. A one-lot applicant to Seshaasai would have been due 3.8 shares under a pure fraction, below the minimum, so a draw would have been needed either way. A 13-lot applicant would have been due about 49.2 shares for certain. Under the present rule that applicant has a 12.15% chance of 35. The shares that large retail bids gave up are what allows more people to win. These figures are FinLit's and leave out rounding.</p>\n<p>In practice most people already apply for one lot. In Seshaasai 95.99% of valid retail applications did. The extra money in larger retail bids stayed blocked for the same days without changing the ratio.</p>\n<h3>Large bidders: the end of “more in, more out”</h3>\n<p>Under the older method an applicant with more money received more shares. Since 2022 a non-institutional winner on the main board usually gets the minimum, about ₹2 lakh, whether the bid was for ₹3 lakh or ₹3 crore. A larger bid brings more only when shares are left after everyone has the minimum.</p>\n<h3>The company: a wide register of holders</h3>\n<p>The minimum number of allottees and the one-lot rule leave a listed company with many small holders on its first day. Institutions hold larger blocks, and anchors are chosen by the company itself. The mix of the two shapes who can sell in the first weeks. Anchor shares are locked in for a time, as <a href=\"/learn/knowledge/ipo-and-capital-raising/anchor-investors-and-institutional-demand\">the anchor document</a> explains.</p>\n<h3>SME issues: fewer winners, larger holdings</h3>\n<p>In an SME issue the smallest holding after allotment is worth more than ₹2 lakh at the issue price, because an application starts at two lots above that value. Fewer people can therefore win for the same amount of money. SEBI's working group reported that SME issues from January 2025 to March 2026 still had more than 1,000 allottees on average, well above the minimum of 200.</p>\n<h3>The first days of trading after a draw</h3>\n<p>The draw leaves many people who wanted shares without any. Some may buy when trading starts and others may not, so unmet demand is not a forecast. SEBI had its figures on IPO investors studied in 2024; <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-subscription-qib-nii-and-retail\">the subscription document</a> reports what they show about selling after allotment.</p>\n<h3>Fairness between the groups</h3>\n<p>Because each group has its own draw, two people who applied for the same IPO on the same day can face very different odds. In Seshaasai the figures ran from 2.26% to 12.15% across the retail and the two non-institutional groups, and every institution got something. This follows from the group sizes set by the rules and from how many people applied in each. It is not a sign of unequal treatment inside a group.</p>\n<h3>Blocked money that waits</h3>\n<p>Application money sits blocked for the days of bidding and until release. For most applicants to a popular issue that is the only effect: the money comes free again and no shares arrive. An applicant who borrowed to bid still owes interest for those days, whatever the draw decides.</p>\n"
   },
   {
    "key": "risks",
@@ -89,14 +89,14 @@
    "title": "FAQs and glossary",
    "access": "free",
    "lead": "An IPO draw treats every valid retail application in the same way, whatever its size or time, and the answers below cover the result, the money, repeated forms and complaints.",
-   "body_html": "\n<details class=\"kd-dd\"><summary>What does a basis of allotment show?</summary><div>\n<p>It shows how the shares of an IPO were shared out. For each group, and for each size of bid, it lists the number of valid applications, the shares asked for, the shares given and the ratio of winners to applicants. The registrar prepares it, the designated stock exchange approves it, and it is then published.</p></div></details>\n<details class=\"kd-dd\"><summary>Is IPO allotment first come, first served?</summary><div>\n<p>No. Nothing in the procedure read for this document gives weight to when a bid was placed. A valid retail bid from the first morning and one from the last afternoon go into the same draw. What matters is that the bid is valid and was in the system when the issue closed.</p></div></details>\n<details class=\"kd-dd\"><summary>Does a retail bid for several lots have a better chance than a bid for one?</summary><div>\n<p>Not when applicants outnumber lots. In the Seshaasai issue of 2025, bids for one lot and for 13 lots had the same ratio of 13:107, and every winner got 35 shares. When there are enough lots for everyone, a larger bid receives a larger part of what is left over.</p></div></details>\n<details class=\"kd-dd\"><summary>Why did two people with the same bid get different results?</summary><div>\n<p>Because a draw decides between them. If there is room for 1,91,743 winners and 15,78,208 valid applicants, most must receive nothing, and the rules do not rank one applicant above another. The same can happen inside a family or an office.</p></div></details>\n<details class=\"kd-dd\"><summary>When can an applicant see the allotment result?</summary><div>\n<p>After the exchange approves the basis, which SEBI's timetable puts before 9 pm on the first working day after closing. The notice goes on the websites of the company, lead manager and registrar by 9 pm on the second. SEBI also asks the exchanges to send allotment details by SMS and e-mail.</p></div></details>\n<details class=\"kd-dd\"><summary>Is money taken when no shares are allotted?</summary><div>\n<p>No. The money is blocked in the bank account, and the block is removed. SEBI's timetable has this done by 4 pm on the second working day after closing for bank applications. If release is late, the bank owes ₹100 a day or 15% a year on the amount, whichever is higher.</p></div></details>\n<details class=\"kd-dd\"><summary>Can two forms from the same person both count?</summary><div>\n<p>As a rule, no. The Mahanadi Coalfields prospectus of 2026 tells bidders not to submit another form after the first, and says forms that break its instructions may be rejected. Reserved groups are treated differently: an eligible employee may bid in the employee part and also in the public part.</p></div></details>\n<details class=\"kd-dd\"><summary>How are shares given to bids above ₹2 lakh?</summary><div>\n<p>On the main board, by a draw for a fixed minimum when there are more bidders than minimum lots. One third of the shares is for bids up to ₹10 lakh and two thirds for larger ones. A winner in the second group receives the same minimum, about ₹2 lakh of shares, plus a part of anything left over.</p></div></details>\n<details class=\"kd-dd\"><summary>Why do institutions always seem to get something?</summary><div>\n<p>Institutions other than anchors are not drawn. Each valid bid gets the same fraction. When bids are 189.15 times the shares, as in one 2025 issue, the fraction is tiny, but a large bid still brings some shares. Anchor investors are chosen by the company before the issue opens.</p></div></details>\n<details class=\"kd-dd\"><summary>Is SME allotment decided in the same way?</summary><div>\n<p>The outline is the same and the numbers are larger. The smallest application is two lots and above ₹2 lakh, shares are given in whole lots, and at least 200 people must receive shares. SEBI has approved changes that are not yet in force.</p></div></details>\n<details class=\"kd-dd\"><summary>Who should be asked about missing shares or money?</summary><div>\n<p>The registrar to the issue is the first contact, and the offer document names it. The bank is responsible for releasing blocked money. If the reply does not settle the matter, a complaint can go to SEBI's SCORES system within one year. The company or intermediary then has 21 calendar days to report.</p></div></details>\n<h3>Glossary</h3>\n<ul>\n<li><b>Allotment</b>: The giving of shares to applicants after an issue closes.</li>\n<li><b>Allottee</b>: An applicant who receives shares.</li>\n<li><b>Allotment ratio</b>: Winners compared with applicants for one size of bid, such as 13:107.</li>\n<li><b>Basis of allotment</b>: The approved record of how the shares of each group were shared among valid applications.</li>\n<li><b>Designated stock exchange</b>: The exchange named in the offer document that approves the basis of allotment.</li>\n<li><b>Draw of lots</b>: A random selection of applicants, each of whom then receives the same fixed number of shares.</li>\n<li><b>Minimum bid lot</b>: The smallest number of shares for which an application can be made.</li>\n<li><b>Proportionate allotment</b>: Giving every bid in a group the same fraction of what it asked for.</li>\n<li><b>Registrar to the issue</b>: The firm that checks applications, prepares the basis of allotment and handles complaints about it.</li>\n<li><b>Technical rejection</b>: Removal of an application for a fault in the form, the identity details or the payment, before any draw.</li>\n<li><b>Unblocking</b>: Release by the bank of application money that is not needed for shares.</li></ul>\n"
+   "body_html": "\n<details class=\"kd-dd\"><summary>What does a basis of allotment show?</summary><div>\n<p>It shows how the shares of an IPO were shared out. For each group, and for each size of bid, it lists the number of valid applications, the shares asked for, the shares given and the ratio of winners to applicants. The registrar prepares it, the designated stock exchange approves it, and it is then published.</p></div></details>\n<details class=\"kd-dd\"><summary>Is IPO allotment first come, first served?</summary><div>\n<p>No. Nothing in the procedure read for this document gives weight to when a bid was placed. A valid retail bid from the first morning and one from the last afternoon go into the same draw. What matters is that the bid is valid and was in the system when the issue closed.</p></div></details>\n<details class=\"kd-dd\"><summary>Does a retail bid for several lots have a better chance than a bid for one?</summary><div>\n<p>Not when applicants outnumber lots. In the Seshaasai issue of 2025, bids for one lot and for 13 lots had the same ratio of 13:107, and a winner got 35 shares, apart from eight who got one more. When there are enough lots for everyone, a larger bid receives a larger part of what is left over.</p></div></details>\n<details class=\"kd-dd\"><summary>Why did two people with the same bid get different results?</summary><div>\n<p>Because a draw decides between them. If there is room for 1,91,743 winners and 15,78,208 valid applicants, most must receive nothing, and the rules do not rank one applicant above another. The same can happen inside a family or an office.</p></div></details>\n<details class=\"kd-dd\"><summary>When can an applicant see the allotment result?</summary><div>\n<p>After the exchange approves the basis, which SEBI's timetable puts before 9 pm on the first working day after closing. The notice goes on the websites of the company, lead manager and registrar by 9 pm on the second. SEBI also asks the exchanges to send allotment details by SMS and e-mail.</p></div></details>\n<details class=\"kd-dd\"><summary>Is money taken when no shares are allotted?</summary><div>\n<p>No. The money is blocked in the bank account, and the block is removed. SEBI's timetable has this done by 4 pm on the second working day after closing for bank applications. If release is late, the bank owes ₹100 a day or 15% a year on the amount, whichever is higher.</p></div></details>\n<details class=\"kd-dd\"><summary>Can two forms from the same person both count?</summary><div>\n<p>As a rule, no. The Mahanadi Coalfields prospectus of 2026 tells bidders not to submit another form after the first, and says forms that break its instructions may be rejected. Reserved groups are treated differently: an eligible employee may bid in the employee part and also in the public part.</p></div></details>\n<details class=\"kd-dd\"><summary>How are shares given to bids above ₹2 lakh?</summary><div>\n<p>On the main board, by a draw for a fixed minimum when there are more bidders than minimum lots. One third of the shares is for bids up to ₹10 lakh and two thirds for larger ones. A winner in the second group receives the same minimum, about ₹2 lakh of shares, plus a part of anything left over.</p></div></details>\n<details class=\"kd-dd\"><summary>Why do institutions always seem to get something?</summary><div>\n<p>Institutions other than anchors are not drawn. Each valid bid gets the same fraction. When bids are 189.15 times the shares, as in one 2025 issue, the fraction is tiny, but a large bid still brings some shares. Anchor investors are chosen by the company before the issue opens.</p></div></details>\n<details class=\"kd-dd\"><summary>Is SME allotment decided in the same way?</summary><div>\n<p>The outline is the same and the numbers are larger. The smallest application is two lots and above ₹2 lakh, shares are given in whole lots, and at least 200 people must receive shares. SEBI has approved changes that are not yet in force.</p></div></details>\n<details class=\"kd-dd\"><summary>Who should be asked about missing shares or money?</summary><div>\n<p>The registrar to the issue is the first contact, and the offer document names it. The bank is responsible for releasing blocked money. If the reply does not settle the matter, a complaint can go to SEBI's SCORES system within one year. The company or intermediary then has 21 calendar days to report.</p></div></details>\n<h3>Glossary</h3>\n<ul>\n<li><b>Allotment</b>: The giving of shares to applicants after an issue closes.</li>\n<li><b>Allottee</b>: An applicant who receives shares.</li>\n<li><b>Allotment ratio</b>: Winners compared with applicants for one size of bid, such as 13:107.</li>\n<li><b>Basis of allotment</b>: The approved record of how the shares of each group were shared among valid applications.</li>\n<li><b>Designated stock exchange</b>: The exchange named in the offer document that approves the basis of allotment.</li>\n<li><b>Draw of lots</b>: A random selection of applicants, each of whom then receives the same fixed number of shares.</li>\n<li><b>Minimum bid lot</b>: The smallest number of shares for which an application can be made.</li>\n<li><b>Proportionate allotment</b>: Giving every bid in a group the same fraction of what it asked for.</li>\n<li><b>Registrar to the issue</b>: The firm that checks applications, prepares the basis of allotment and handles complaints about it.</li>\n<li><b>Technical rejection</b>: Removal of an application for a fault in the form, the identity details or the payment, before any draw.</li>\n<li><b>Unblocking</b>: Release by the bank of application money that is not needed for shares.</li></ul>\n"
   },
   {
    "key": "sources",
    "title": "Sources and methodology",
    "access": "free",
    "lead": "The document rests on SEBI's regulations and circulars from 2003 to 2026, three published notices, one prospectus, orders of SEBI and the appellate tribunal, and texts from the UK, the US and Hong Kong, read on 26 December 2026.",
-   "body_html": "\n<p>Only primary sources were used. The three notices were read on the sites of a lead manager and two registrars. The method comes from Regulations 49 and 268 and the illustrations in Schedule XIV. Start dates come from the amendment notes in the regulations and from the circulars themselves. Where a circular says it takes effect at once, or prints no start, the table gives the circular's own date and says so. A rule dated by a consolidated text carries that text's date, and no start is claimed for it.</p>\n<p>Four rules are dated 10 November 2018, FinLit's count of the sixtieth day after the 2018 regulations were published. For each of them the 2009 regulations show a different rule or none.</p>\n<h3>What FinLit worked out</h3>\n<p>Chances, averages, leftover shares, the money blocked and the comparison with a pure fraction were computed from printed figures. The listing price of ₹450 is invented. The formula that links a multiple to a chance is FinLit's rearrangement.</p>\n<h3>Slips in the printed sources</h3>\n<p>Two totals in SEBI's own illustrations do not fit their tables. One gives a multiple of 89.17 where 4,48,50,000 shares over 5,00,000 is 89.70. The method is quoted here and those totals are not used. The slips in the Vinyas notice are noted under risks.</p>\n<h3>What could not be found or opened</h3>\n<ul>\n<li>A basis of allotment for an SME issue under the rules of 8 March 2025, on a site open to FinLit.</li>\n<li>The Supreme Court's order of 11 July 2016 in the Opee Stock-Link matter. SEBI's order of 21 August 2018 is the source for it.</li>\n<li>The circular that first barred applications from another person's bank account. The master circular prints no note for it, so its own date is given.</li>\n<li>Status pages of the exchanges and registrars. SEBI's master circular is the source that they exist.</li>\n<li>US rules were read on FINRA's site. The page of Rule 5131 lists one version from 23 July 2025 and another from 5 November 2026.</li></ul>\n<p>The orders in the case studies were read as published. Appeals or later orders beyond those listed were not searched for case by case, so their absence here proves nothing.</p>\n"
+   "body_html": "\n<p>Only primary sources were used. The three notices were read on the sites of a lead manager and two registrars. The method comes from Regulations 49 and 268 and the illustrations in Schedule XIV. Start dates come from the amendment notes in the regulations and from the circulars themselves. Where a circular says it takes effect at once, or prints no start, the table gives the circular's own date and says so. A rule dated by a consolidated text carries that text's date, and no start is claimed for it.</p>\n<p>Four rules are dated 10 November 2018, FinLit's count of the sixtieth day after the 2018 regulations were published. For each of them the 2009 regulations show a different rule or none.</p>\n<h3>What FinLit worked out</h3>\n<p>Chances, averages, leftover shares, the money blocked and the comparison with a pure fraction were computed from printed figures. The listing price of ₹450 is invented. The formula that links a multiple to a chance is FinLit's rearrangement.</p>\n<h3>Slips in the printed sources</h3>\n<p>Two totals in SEBI's own illustrations do not fit their tables. One gives a multiple of 89.17 where 4,48,50,000 shares over 5,00,000 is 89.70. The other prints 1,471 for a column that adds up to 1,470. The method is quoted here and those totals are not used. The slips in the Vinyas notice are noted under risks.</p>\n<h3>What could not be found or opened</h3>\n<ul>\n<li>A basis of allotment for an SME issue under the rules of 8 March 2025, on a site open to FinLit.</li>\n<li>The Supreme Court's order of 11 July 2016 in the Opee Stock-Link matter. SEBI's order of 21 August 2018 is the source for it.</li>\n<li>Status pages of the exchanges and registrars. SEBI's master circular is the source that they exist.</li>\n<li>US rules were read on FINRA's site in the text of 23 July 2025. A change in force since 5 November 2026 exempts certain collective trust funds and does not alter what is said here.</li></ul>\n<p>The orders in the case studies were read as published. Appeals or later orders beyond those listed were not searched for case by case, so their absence here proves nothing.</p>\n"
   }
  ],
  "sources": [
@@ -176,7 +176,7 @@
    "id": "pr77",
    "publisher": "SEBI",
    "document": "PR No. 77/2012: SEBI Board Meeting",
-   "section": "Part I, item 3",
+   "section": "Part B, section I, item 3",
    "url": "https://www.sebi.gov.in/media/press-releases/aug-2012/sebi-board-meeting_23255.html",
    "published": "2012-08-16",
    "read": "2026-12-26"
@@ -365,7 +365,7 @@
    "id": "f5131",
    "publisher": "FINRA (United States)",
    "document": "Rule 5131: New Issue Allocations and Distributions",
-   "section": "Paras (a), (b), (d); last amendment note 23 July 2025; the page's list also shows a version from 5 November 2026",
+   "section": "Paras (a), (b), (d), text of 23 July 2025; Regulatory Notice 26-23 describes the change in force since 5 November 2026",
    "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/5131",
    "published": "2025-07-23",
    "read": "2026-12-26"
@@ -449,6 +449,33 @@
    "section": "Para 5; Annexure I, paras 1-3; Annexure II, para 3",
    "url": "https://www.sebi.gov.in/legal/circulars/sep-2023/redressal-of-investor-grievances-through-the-sebi-complaint-redressal-scores-platform-and-linking-it-to-online-dispute-resolution-platform_77159.html",
    "published": "2023-09-20",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c23x",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/OIAE/IGRD/CIR/P/2023/183: more time to put the SCORES circular of 20 September 2023 into effect",
+   "section": "Paras 1, 3 and 5",
+   "url": "https://www.sebi.gov.in/legal/circulars/dec-2023/extension-of-timeline-for-implementation-of-provisions-of-circular-sebi-ho-oiae-igrd-cir-p-2023-156-dated-september-20-2023-on-redressal-of-investor-grievances-through-the-sebi-complaint-redressal-s-_79499.html",
+   "published": "2023-12-01",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c138",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/CFD/DIL2/CIR/P/2018/138: streamlining the process of public issue of equity shares and convertibles (UPI introduced)",
+   "section": "Paras 10 and 14",
+   "url": "https://www.sebi.gov.in/legal/circulars/nov-2018/streamlining-the-process-of-public-issue-of-equity-shares-and-convertibles_40923.html",
+   "published": "2018-11-01",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "rn26",
+   "publisher": "FINRA (United States)",
+   "document": "Regulatory Notice 26-23: exemption of specified collective trust funds from Rules 5130 and 5131",
+   "section": "Summary",
+   "url": "https://www.finra.org/rules-guidance/notices/26-23",
+   "published": "2026-11-05",
    "read": "2026-12-26"
   },
   {
@@ -770,7 +797,7 @@
   },
   {
    "id": "f41",
-   "text": "For fraud of at least ₹10 lakh or 1% of turnover, whichever is lower, the prospectus gives six months to ten years in prison and a fine of up to three times the amount involved.",
+   "text": "For fraud of at least ₹10 lakh or 1% of turnover, whichever is lower, the prospectus gives six months to ten years in prison and a fine of one to three times the amount involved. Below that, without public interest, it gives up to five years, a fine of up to ₹50 lakh, or both.",
    "value": 10,
    "unit": "years, maximum",
    "source": "mcl",
@@ -1247,7 +1274,7 @@
   },
   {
    "id": "f97",
-   "text": "Opee Stock-Link: the tribunal cleared the firm in 2009. It found genuine accounts, own money, and an ordinary purchase after allotment.",
+   "text": "Opee Stock-Link: the tribunal cleared the firm in 2009. It found genuine accounts, applicants who had used their own funds, and an ordinary purchase after allotment.",
    "value": null,
    "unit": "",
    "source": "opsat",
@@ -1562,7 +1589,7 @@
   },
   {
    "id": "g20",
-   "text": "Banks pay ₹100 a day or 15% a year of the application amount, whichever is higher, for late unblocking; the lead manager pays the same for each day a complaint stays unresolved.",
+   "text": "For bids made through UPI, banks pay ₹100 a day or 15% a year of the application amount, whichever is higher, for late unblocking; the lead manager pays the same for each day a complaint stays unresolved.",
    "value": 100,
    "unit": "₹",
    "source": "c21",
@@ -1589,6 +1616,24 @@
   },
   {
    "id": "g23",
+   "text": "The review stages of SCORES, first due to start on 4 December 2023, were put back to 1 April 2024. The 21-day report was left in place.",
+   "value": "2024-04-01",
+   "unit": "",
+   "source": "c23x",
+   "locator": "Paras 1, 3 and 5",
+   "as_of": "2023-12-01"
+  },
+  {
+   "id": "g24",
+   "text": "United States: since 5 November 2026 certain collective trust funds are exempt from Rule 5130 and from paragraph (b) of Rule 5131.",
+   "value": null,
+   "unit": "",
+   "source": "rn26",
+   "locator": "Summary",
+   "as_of": "2026-11-05"
+  },
+  {
+   "id": "g25",
    "text": "The company or intermediary reports on a SCORES complaint within 21 calendar days.",
    "value": 21,
    "unit": "days",
@@ -1597,7 +1642,7 @@
    "as_of": "2023-09-20"
   },
   {
-   "id": "g24",
+   "id": "g26",
    "text": "SEBI's officer noted that the wrongly credited ONGC shares were sorted out except for 4,40,765 that had been sold.",
    "value": 440765,
    "unit": "shares",
@@ -1606,7 +1651,7 @@
    "as_of": "2006-01-24"
   },
   {
-   "id": "g25",
+   "id": "g27",
    "text": "Opee Stock-Link: a review petition was rejected on 8 November 2016 and a curative petition was disposed of on 10 August 2017, as the firm told SEBI.",
    "value": null,
    "unit": "",
@@ -1615,7 +1660,7 @@
    "as_of": "2018-08-21"
   },
   {
-   "id": "g26",
+   "id": "g28",
    "text": "Royal Mail: 94.6% of retail applicants placed orders of £10,000 or less, and more than 700 institutions bid.",
    "value": 94.6,
    "unit": "%",
@@ -1624,7 +1669,7 @@
    "as_of": "2014-12-16"
   },
   {
-   "id": "g27",
+   "id": "g29",
    "text": "The tribunal's order of August 2013 says SEBI had not challenged the 2007 and 2009 orders and that they had attained finality. It quashed SEBI's direction of 4 December 2008 to NSDL.",
    "value": null,
    "unit": "",
@@ -1633,7 +1678,7 @@
    "as_of": "2013-08-06"
   },
   {
-   "id": "g28",
+   "id": "g30",
    "text": "Link Intime said errors came from volumes and tight timelines, and that it had at times bought shares in the market to put them right.",
    "value": null,
    "unit": "",
@@ -1642,7 +1687,16 @@
    "as_of": "2012-02-22"
   },
   {
-   "id": "g29",
+   "id": "g31",
+   "text": "Opee Stock-Link: SEBI's order of 31 December 2008 also barred the firm from the market for one year beyond the interim bar.",
+   "value": null,
+   "unit": "",
+   "source": "opsat",
+   "locator": "Para 2, pp. 5-6",
+   "as_of": "2009-12-30"
+  },
+  {
+   "id": "g32",
    "text": "SEBI said in December 2008 that Opee Stock-Link had to give up ₹12,02,302 with interest at 10% a year.",
    "value": 1202302,
    "unit": "₹",
@@ -1651,7 +1705,7 @@
    "as_of": "2008-12-31"
   },
   {
-   "id": "g30",
+   "id": "g33",
    "text": "FinLit's own illustration: a listing price of ₹450 for a share issued at ₹423, and a bid for 1,00,000 shares by an institution.",
    "value": 450,
    "unit": "₹",
@@ -1660,7 +1714,7 @@
    "as_of": "2026-12-26"
   },
   {
-   "id": "g31",
+   "id": "g34",
    "text": "Rejection grounds in the 2026 prospectus list a retail bid of more than ₹0.20 million, which is ₹2 lakh.",
    "value": null,
    "unit": "",
@@ -1669,7 +1723,7 @@
    "as_of": "2026-11-23"
   },
   {
-   "id": "g32",
+   "id": "g35",
    "text": "On the institutional route at least 75% of the net offer goes to institutions.",
    "value": 75,
    "unit": "%",
@@ -1678,7 +1732,7 @@
    "as_of": "2026-03-21"
   },
   {
-   "id": "g33",
+   "id": "g36",
    "text": "In a main board fixed price issue at least 50% of the net offer is for retail individual investors.",
    "value": 50,
    "unit": "%",
@@ -1687,7 +1741,7 @@
    "as_of": "2026-03-21"
   },
   {
-   "id": "g34",
+   "id": "g37",
    "text": "Seshaasai's board took the approved basis on record and allotted the shares on 26 September 2025.",
    "value": null,
    "unit": "",
@@ -1696,7 +1750,7 @@
    "as_of": "2025-09-26"
   },
   {
-   "id": "g35",
+   "id": "g38",
    "text": "The registrar sends each bank the shares per valid application, the amount and date of transfer, and details of rejected and unsuccessful applications with reasons.",
    "value": null,
    "unit": "",
@@ -1705,7 +1759,7 @@
    "as_of": "2026-02-09"
   },
   {
-   "id": "g36",
+   "id": "g39",
    "text": "The post-issue advertisement gives subscription, basis of allotment, number, value and percentage of all and of successful applications, and the dates of bank instructions, credit and listing application, in English, Hindi and regional newspapers.",
    "value": null,
    "unit": "",
@@ -1714,7 +1768,7 @@
    "as_of": "2026-03-21"
   },
   {
-   "id": "g37",
+   "id": "g40",
    "text": "The announced sub-group review and the lists read cover issues up to 24 December 2026.",
    "value": null,
    "unit": "",
@@ -2598,6 +2652,20 @@
    "id": "c62",
    "fn": "ratio",
    "args": {
+    "part": 44850000,
+    "whole": 500000
+   },
+   "key": "",
+   "result": 89.7,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "89.70"
+  },
+  {
+   "id": "c63",
+   "fn": "ratio",
+   "args": {
     "part": 38,
     "whole": 498
    },
@@ -2609,7 +2677,7 @@
    "text": "7.63%"
   },
   {
-   "id": "c63",
+   "id": "c64",
    "fn": "share_of",
    "args": {
     "amount": 50,
@@ -2623,7 +2691,7 @@
    "text": "3.82"
   },
   {
-   "id": "c64",
+   "id": "c65",
    "fn": "share_of",
    "args": {
     "amount": 39.6,
@@ -2637,7 +2705,7 @@
    "text": "3.02"
   },
   {
-   "id": "c65",
+   "id": "c66",
    "fn": "total",
    "args": {
     "values": [
@@ -2653,7 +2721,7 @@
    "text": "3.42"
   },
   {
-   "id": "c66",
+   "id": "c67",
    "fn": "share_of",
    "args": {
     "amount": 6000,
@@ -2667,7 +2735,7 @@
    "text": "3,000"
   },
   {
-   "id": "c67",
+   "id": "c68",
    "fn": "share_of",
    "args": {
     "amount": 30000,
@@ -2681,7 +2749,7 @@
    "text": "15,000"
   },
   {
-   "id": "c68",
+   "id": "c69",
    "fn": "total",
    "args": {
     "values": [
@@ -2697,7 +2765,7 @@
    "text": "30,000"
   },
   {
-   "id": "c69",
+   "id": "c70",
    "fn": "less",
    "args": {
     "amount": 450,
@@ -2711,7 +2779,7 @@
    "text": "₹27"
   },
   {
-   "id": "c70",
+   "id": "c71",
    "fn": "amount_for",
    "args": {
     "units": 35,
@@ -2725,7 +2793,7 @@
    "text": "₹945"
   },
   {
-   "id": "c71",
+   "id": "c72",
    "fn": "share_of",
    "args": {
     "amount": 945,
@@ -2739,7 +2807,7 @@
    "text": "₹114.82"
   },
   {
-   "id": "c72",
+   "id": "c73",
    "fn": "amount_for",
    "args": {
     "units": 26,
@@ -2753,7 +2821,7 @@
    "text": "₹2,600"
   },
   {
-   "id": "c73",
+   "id": "c74",
    "fn": "amount_for",
    "args": {
     "units": 5,
@@ -2767,7 +2835,7 @@
    "text": "₹500"
   },
   {
-   "id": "c74",
+   "id": "c75",
    "fn": "total",
    "args": {
     "values": [
@@ -2783,7 +2851,7 @@
    "text": "₹3,100"
   },
   {
-   "id": "c75",
+   "id": "c76",
    "fn": "amount_for",
    "args": {
     "units": 35,
@@ -2797,7 +2865,7 @@
    "text": "₹14,805"
   },
   {
-   "id": "c76",
+   "id": "c77",
    "fn": "amount_for",
    "args": {
     "units": 6.2035925,
@@ -2811,7 +2879,7 @@
    "text": "₹2,624 crore"
   },
   {
-   "id": "c77",
+   "id": "c78",
    "fn": "amount_for",
    "args": {
     "units": 0.6711005,
@@ -2825,7 +2893,7 @@
    "text": "₹284 crore"
   },
   {
-   "id": "c78",
+   "id": "c79",
    "fn": "ratio",
    "args": {
     "part": 455,
@@ -2839,7 +2907,7 @@
    "text": "49.2"
   },
   {
-   "id": "c79",
+   "id": "c80",
    "fn": "ratio",
    "args": {
     "part": 35,
@@ -2853,7 +2921,7 @@
    "text": "3.8"
   },
   {
-   "id": "c80",
+   "id": "c81",
    "fn": "total",
    "args": {
     "values": [
@@ -2869,7 +2937,7 @@
    "text": "₹41.34 crore"
   },
   {
-   "id": "c81",
+   "id": "c82",
    "fn": "total",
    "args": {
     "values": [
@@ -2885,7 +2953,7 @@
    "text": "4,63,294"
   },
   {
-   "id": "c82",
+   "id": "c83",
    "fn": "ratio",
    "args": {
     "part": 1,
@@ -2899,7 +2967,7 @@
    "text": "2.2%"
   },
   {
-   "id": "c83",
+   "id": "c84",
    "fn": "ratio",
    "args": {
     "part": 1,
@@ -2913,7 +2981,7 @@
    "text": "1.8%"
   },
   {
-   "id": "c84",
+   "id": "c85",
    "fn": "ratio",
    "args": {
     "part": 1,
@@ -2998,7 +3066,7 @@
    "effective": "2005-09-19",
    "source": "c0509",
    "effective_basis": "issue",
-   "applies_to": "mutual funds, out of the portion available to qualified institutional buyers in a book-built issue"
+   "applies_to": "mutual funds, out of the portion available to qualified institutional buyers in a book-built issue whose draft offer document was filed with SEBI on or after the date of the circular"
   },
   {
    "id": "r9",
@@ -3020,12 +3088,12 @@
   },
   {
    "id": "r11",
-   "rule": "No person related to the lead managers or the promoters can apply as an anchor investor. Funds and insurers linked to a lead manager are now excepted.",
+   "rule": "Neither the lead managers nor anyone related to them or to the promoters can apply as an anchor investor. Today mutual funds, insurers, alternative investment funds, pension funds and some foreign portfolio investors linked to a lead manager are excepted.",
    "instrument": "Circular SEBI/CFD/DIL/DIP/36/2009/09/07, clause 11.3.5(iib)(j); now ICDR 2018, Schedule XIII, Part A, para 10(k)",
    "effective": "2009-07-09",
    "source": "c09",
    "effective_basis": "issue",
-   "applies_to": "persons related to the book running lead managers, promoters or promoter group of a book-built public issue"
+   "applies_to": "the book running lead managers of a book-built public issue, and persons related to them, to the promoters or to the promoter group"
   },
   {
    "id": "r12",
@@ -3047,7 +3115,7 @@
   },
   {
    "id": "r14",
-   "rule": "Main board: anchor allocation above ₹250 crore needs at least 5 investors, with up to 15 more allowed for each further ₹250 crore or part of it.",
+   "rule": "Main board: anchor allocation above ₹250 crore needs at least 5 investors, with up to 15 more allowed for each further ₹250 crore or part of it, and at least ₹5 crore each.",
    "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, para 10(c)(I)(ii)",
    "effective": "2025-12-01",
    "source": "icdr",
@@ -3238,7 +3306,7 @@
   },
   {
    "id": "r35",
-   "rule": "Main board: if shares are not allotted, or money not refunded or unblocked, in time, the issuer pays interest at 15% a year. Before this the rate was left to the offer document.",
+   "rule": "Main board: if shares are not allotted, or money not refunded or unblocked, in time, the issuer pays interest at 15% a year. The 2009 regulations left the rate to the offer document.",
    "instrument": "ICDR Regulations 2018, Reg 50(3)",
    "effective": "2018-11-10",
    "source": "icdr18",
@@ -3248,20 +3316,20 @@
   {
    "id": "r36",
    "rule": "Public issues: a bank that unblocks money late pays ₹100 a day or 15% a year of the application amount, whichever is higher.",
-   "instrument": "Circular SEBI/HO/CFD/DIL2/CIR/P/2021/2480/1/M, para 14 and Annexure V; now ICDR Master Circular, Annexure XXI",
+   "instrument": "Circular SEBI/HO/CFD/DIL2/CIR/P/2021/2480/1/M, paras 14 and 17 and Annexure V; now ICDR Master Circular, Annexure XXI",
    "effective": "2021-05-01",
    "source": "c21",
    "effective_basis": "start",
-   "applies_to": "self-certified syndicate banks, for IPOs opening on or after 1 May 2021"
+   "applies_to": "self-certified syndicate banks, for applications made through UPI in IPOs opening on or after 1 May 2021; extended to all ASBA applications by Circular SEBI/HO/CFD/DIL2/CIR/P/2022/51, para 6"
   },
   {
    "id": "r37",
    "rule": "Public issues: for each day a complaint about blocked money stays unresolved, the lead manager pays the same amount again.",
-   "instrument": "Circular SEBI/HO/CFD/DIL2/CIR/P/2021/2480/1/M, para 15 and Annexure VI; now ICDR Master Circular, Annexure XXII",
+   "instrument": "Circular SEBI/HO/CFD/DIL2/CIR/P/2021/2480/1/M, paras 15 and 17 and Annexure VI; now ICDR Master Circular, Annexure XXII",
    "effective": "2021-05-01",
    "source": "c21",
    "effective_basis": "start",
-   "applies_to": "post-issue lead managers, for IPOs opening on or after 1 May 2021"
+   "applies_to": "post-issue lead managers, for applications made through UPI in IPOs opening on or after 1 May 2021; extended to all ASBA applications by Circular SEBI/HO/CFD/DIL2/CIR/P/2022/51, para 6"
   },
   {
    "id": "r38",
@@ -3303,29 +3371,38 @@
   {
    "id": "r42",
    "rule": "Public issues: the registrar rejects applications paid from a third party's bank account.",
-   "instrument": "ICDR Master Circular, Chapter 10, para 8; the circular that first set it is not named there",
-   "effective": "2026-02-09",
-   "source": "mc",
-   "effective_basis": "consolidated",
-   "applies_to": "applications made using a third party bank account or a third party linked bank account UPI ID"
+   "instrument": "Circular SEBI/HO/CFD/DIL2/CIR/P/2018/138, paras 10 and 14; now ICDR Master Circular, Chapter 10, para 8",
+   "effective": "2019-01-01",
+   "source": "c138",
+   "effective_basis": "start",
+   "applies_to": "applications in public issues opening on or after 1 January 2019 made from a third party bank account or a third party linked bank account UPI ID"
   },
   {
    "id": "r43",
-   "rule": "Public issues: applications whose PAN on the bank account does not match the demat account are left out of the basis of allotment as invalid. The circular says they “continue” to be so treated.",
-   "instrument": "Circular SEBI/HO/CFD/TPD1/CIR/P/2023/140, para 6; now ICDR Master Circular, Chapter 11, para 6",
-   "effective": "2023-12-01",
-   "source": "t3",
-   "effective_basis": "start",
-   "applies_to": "applications in public issues opening on or after 1 December 2023, where the PAN in the demat account and in the bank account differ"
+   "rule": "Public issues: applications whose PAN on the bank account does not match the demat account are left out of the basis of allotment as invalid.",
+   "instrument": "ICDR Master Circular, Chapter 11, para 6; also Circular SEBI/HO/CFD/TPD1/CIR/P/2023/140, para 6, which says that such applications “continue” to be invalid",
+   "effective": "2026-02-09",
+   "source": "mc",
+   "effective_basis": "consolidated",
+   "applies_to": "applications in public issues where the PAN in the demat account and in the bank account differ"
   },
   {
    "id": "r44",
-   "rule": "SCORES: the entity complained against reports within 21 calendar days, and the investor can ask for a first review within 15 calendar days of the report.",
-   "instrument": "Circular SEBI/HO/OIAE/IGRD/CIR/P/2023/156, Annexure I, paras 1 to 3",
-   "effective": "2023-12-04",
+   "rule": "SCORES: the entity complained against reports within 21 calendar days of receiving the complaint.",
+   "instrument": "Circular SEBI/HO/OIAE/IGRD/CIR/P/2023/156, para 5.1 and Annexure I, para 1.3",
+   "effective": "2023-09-20",
    "source": "c23s",
+   "effective_basis": "issue",
+   "applies_to": "listed companies, registered intermediaries and other entities that receive a complaint through SCORES"
+  },
+  {
+   "id": "r45",
+   "rule": "SCORES: an investor who is not satisfied can ask for a first review within 15 calendar days of the report, and for a second, by SEBI, within 15 calendar days of the next.",
+   "instrument": "Circular SEBI/HO/OIAE/IGRD/CIR/P/2023/156, Annexure I, paras 2.1 and 3.1, with the start put back by Circular SEBI/HO/OIAE/IGRD/CIR/P/2023/183, para 3",
+   "effective": "2024-04-01",
+   "source": "c23x",
    "effective_basis": "start",
-   "applies_to": "complaints of investors received through SCORES against listed companies and registered intermediaries"
+   "applies_to": "investors whose complaint on SCORES has been answered by the entity or reviewed by a designated body"
   }
  ],
  "announced_changes": [
@@ -3340,6 +3417,14 @@
   {
    "id": "a2",
    "change": "SME issues would need at least 500 allottees, up from 200.",
+   "stage": "approved by the SEBI Board; Gazette notification awaited; a 90-day transition follows it, with a choice between old and new rules",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "pr85"
+  },
+  {
+   "id": "a5",
+   "change": "The smallest application in an SME issue would fall from ₹2 lakh to ₹1 lakh, made up of four lots of ₹25,000 each.",
    "stage": "approved by the SEBI Board; Gazette notification awaited; a 90-day transition follows it, with a choice between old and new rules",
    "announced": "2026-12-22",
    "expected": "not announced",
@@ -3508,5 +3593,18 @@
   "Technical rejection": "Removal of an application for a fault in the form, the identity details or the payment, before any draw.",
   "Unblocking": "Release by the bank of application money that is not needed for shares."
  },
- "reviewed": {}
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-26",
+  "sources_reread": 42,
+  "calcs_recomputed": 85,
+  "findings": 14,
+  "fixed": 14,
+  "notes": 10,
+  "notes_open": [
+   "no basis of allotment for an SME issue under the rules in force since 8 March 2025 was found on a site we may use; the document says so",
+   "the Supreme Court order of 11 July 2016 in the Opee matter was not opened; it is reported from SEBI's order of August 2018",
+   "later orders were looked for only in SEBI's listings as read on 24 December 2026; earlier months are not covered"
+  ]
+ }
 }
