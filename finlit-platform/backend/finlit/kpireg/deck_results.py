@@ -424,7 +424,8 @@ def labels(specs: Sequence[Spec]) -> Tuple[Tuple[str, Pattern[str], float, float
     return tuple((s.kpi, s.label, s.lo, s.hi) for s in specs)
 
 
-IT_READER, PHARMA_READER, CEMENT_READER = "it-deck-2", "pharma-deck-2", "cement-deck-2"   # v2 (23 Dec): vertical_bfsi, cost_per_tonne; a unit before the periods is not a column
+IT_READER, PHARMA_READER, CEMENT_READER = "it-deck-3", "pharma-deck-3", "cement-deck-2"   # 3 (26 Dec): a vague sentence or a bps change never kept (their v2 held withdrawn figures)
+#   # v2 (23 Dec): vertical_bfsi, cost_per_tonne; a unit before the periods is not a column
 IT_LABELS, PHARMA_LABELS, CEMENT_LABELS = labels(IT_SPECS), labels(PHARMA_SPECS), labels(CEMENT_SPECS)
 
 
