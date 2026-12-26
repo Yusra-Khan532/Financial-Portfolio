@@ -423,9 +423,51 @@ def _full_day(m: "re.Match") -> Optional[date]:
         return None
 
 
-def mark_passed(text: str, today: date) -> str:
-    """`text` with PASSED_NOTE after each full date that has passed and that a look-ahead cue ("comes out", "is due", "next release" ...) governs in
-    its own clause; unchanged otherwise. "Around <date>" passes five days on, as in the meta line."""
+_NO_YEAR = re.compile(r"(?<![\w-])(\d{1,2})\s+" + _MON + r"\b(?!\.?,?\s+\d{4}\b)"
+                      r"(?:(?:,\s*|\s+at\s+)(?:\d{1,2}(?:[:.]\d{2})?\s*(?:am|pm)|\d{1,2}\s+noon|noon|midnight)\b)?", re.I)
+_WEEKDAY = re.compile(r"\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\.?,?\s*$", re.I)
+_NEXT_COLON = re.compile(r"\bNext(?:\s+(?:release|meeting|print|bulletin|data|reading|policy decision))?\s*$", re.I)
+NO_YEAR_DAYS = 60     # a date without a year is read as the first such day on or after the piece's as-of date, at most this many days later
+
+
+def _clause(before: str) -> str:
+    """The clause a date stands in: the text after the last ";", "(", ")" or ":" before it, where a colon straight after a "next ..." cue
+    ("Next:", "Next release:", "Next meeting:") does not end the clause."""
+    cut = 0
+    for m in re.finditer(r"[;():]", before):
+        if m.group(0) == ":" and _NEXT_COLON.search(before[:m.start()]):
+            continue
+        cut = m.end()
+    return before[cut:]
+
+
+def _no_year_day(m: "re.Match", before: str, as_of: Optional[date]) -> Optional[date]:
+    """A date written without a year, placed by the piece's as-of date (the coordinator, 26 Dec 2026): the first such day on or after it, at
+    most NO_YEAR_DAYS later; a weekday written before it must be that day's. None when any condition fails."""
+    if as_of is None:
+        return None
+    mon, dd = _month(m.group(2)), int(m.group(1))
+    for y in (as_of.year, as_of.year + 1):
+        try:
+            day = date(y, mon, dd)
+        except ValueError:
+            continue
+        if day >= as_of:
+            break
+    else:
+        return None
+    if (day - as_of).days > NO_YEAR_DAYS:
+        return None
+    wd = _WEEKDAY.search(before)
+    if wd and day.strftime("%a").lower() != wd.group(1)[:3].lower():
+        return None
+    return day
+
+
+def mark_passed(text: str, today: date, as_of: Optional[date] = None) -> str:
+    """`text` with a note after each date that has passed and that a look-ahead cue ("comes out", "is due", "next release" ...) governs in its own
+    clause; unchanged otherwise. A full date gets PASSED_NOTE; a date without a year, placed by `as_of` (the piece's own date, _no_year_day), gets
+    the note with the year it was read as. "Around <date>" passes five days on, as in the meta line."""
     if not text or not _AHEAD.search(text):
         return text
     out = []
@@ -434,30 +476,48 @@ def mark_passed(text: str, today: date) -> str:
         if not part or not _AHEAD.search(part):
             out.append(part)
             continue
+        found = [(m, _full_day(m), None) for m in _FULL_DAY.finditer(part)]
+        found += [(m, _no_year_day(m, part[:m.start()], as_of), "y") for m in _NO_YEAR.finditer(part)]
         bits, at = [], 0
-        for m in _FULL_DAY.finditer(part):
-            day = _full_day(m)
-            if day is None:
+        for m, day, placed in sorted(found, key=lambda x: x[0].start()):
+            if day is None or m.start() < at:
                 continue
+            shown = day
             if re.search(r"\b(?:around|about|approx(?:imately)?\.?)\s*(?:\w{3}\s+)?$", part[:m.start()], re.I):
                 day = date.fromordinal(day.toordinal() + AROUND_DAYS)
-            clause = re.split(r"[;()]|(?<!Next):", part[:m.start()])[-1]
+            clause = _clause(part[:m.start()])
             cues = list(_AHEAD.finditer(clause))
             if not cues or _PAST.search(clause[cues[-1].end():]) or re.search(r"\b(?:was|were|had been)\s+$", clause[:cues[-1].start()], re.I):
                 continue
             if re.search(r"\b(?:of|since|after|from)\s+(?:[A-Z][a-z]{2,8}\s+)?$", clause):   # "the excise duty of 1 Feb 2026": a reference date
                 continue
-            if day < today and not part[m.end():].startswith(PASSED_NOTE):
-                bits += [part[at:m.end()], PASSED_NOTE]
+            if re.search(r"\bbetween\b", clause) or re.search(r"\d\s*(?:and|to|–|-)\s*$", clause):      # a range ("between 20 and 22 Dec", "3–5 Feb"): left as written
+                continue
+            note = PASSED_NOTE if not placed else f" (written before that date, {shown.day} {shown.strftime('%b %Y')}; it has now passed)"
+            if day < today and not part[m.end():].startswith(" (written before that date"):
+                bits += [part[at:m.end()], note]
                 at = m.end()
         out.append("".join(bits) + part[at:])
     return "".join(out)
 
 
 def mark_passed_pieces(pieces: List[Dict[str, Any]], today: Optional[date] = None) -> List[Dict[str, Any]]:
-    """FinLit AI's search results with mark_passed applied to each piece's text (its table rows are not sentences and are left as they are)."""
+    """FinLit AI's search results with mark_passed applied to each piece's text, a date without a year placed by the day the doc's text was written
+    (written_on); its table rows are not sentences and are left as they are."""
     today = today or today_ist()
     for p in pieces or []:
         if isinstance(p.get("text"), str):
-            p["text"] = mark_passed(p["text"], today)
+            p["text"] = mark_passed(p["text"], today, written_on(p.get("doc_id"), p.get("view")))
     return pieces
+
+
+def written_on(doc_id: Optional[str], view: Optional[str]) -> Optional[date]:
+    """The day a doc's text was written: its pack view's own as-of date. Not the piece's stored as_of, which is the nightly data date the loader
+    stamps on every write (loader.stamp_of) and so moves forward each night; a date without a year is placed by the text's own day."""
+    if not doc_id:
+        return None
+    raw = (head(doc_id, view or "quick") or {}).get("as_of")
+    try:
+        return date.fromisoformat(str(raw)[:10]) if raw else None
+    except ValueError:
+        return None
