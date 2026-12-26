@@ -138,6 +138,22 @@ async def test_the_card_chain_answers_each_wording_with_it(monkeypatch, q, expla
 def test_a_negative_operating_cash_flow_shows_its_sign_and_is_said():
     fin = {**FIN, "yearly": {**FIN["yearly"], "cf": {"periods": ["FY25", "FY26"], "rows": {"dividends_paid": [-355.0, -976.0], "operating": [-724.0, 5590.0]}}}}
     lines = D.dividend_lines("Titan Company Ltd", "TITAN", fin, RAT, EV, False)
-    assert "| FY25 | ₹13.75 | 85.9% | ₹355 Cr | -₹724 Cr |" in lines
+    assert "| FY25 | ₹13.75 | 85.9% | ₹355 Cr | −₹724 Cr |" in lines          # the minus sign the other cards print
     assert any(l.startswith("- Cash cover: the cash paid in dividends was above operating cash flow in 1 of the 2 years held (FY25); operating "
                             "cash flow was negative in FY25") for l in lines)
+
+
+def test_a_loss_year_payout_reads_not_meaningful():
+    fin = {**FIN, "yearly": {**FIN["yearly"], "pl": {"periods": ["FY25", "FY26"], "rows": {"net_profit": [-500.0, 21000.0], "eps": [-4.1, 16.8]}}}}
+    lines = D.dividend_lines("ITC Ltd", "ITC", fin, RAT, EV, False)
+    assert any(l.startswith("| FY25 | ₹13.75 | not meaningful (a loss) |") for l in lines)
+
+
+async def test_a_bank_gets_no_operating_cash_flow_or_cash_cover_and_one_line_why():
+    gw = _gw()
+    gw.answers["/api/taxonomy/company/ITC"] = {"industry": "Banks", "basic_industry": "Private Sector Bank"}
+    lines = (await D.dividend_card(gw, "What is ITC's dividend history?"))["text"].splitlines()
+    assert "Operating cash flow" not in next(l for l in lines if l.startswith("| Year"))
+    assert not any(l.startswith("- Cash cover: the cash paid") for l in lines)
+    assert any(l.startswith("- Cash cover: not shown for a bank: its operating cash flow moves with its lending and deposits") for l in lines)
+    assert any(l.startswith("| FY26 | ₹14.35 | 85.4% | ₹17,900 Cr |") and l.count("|") == 5 for l in lines)

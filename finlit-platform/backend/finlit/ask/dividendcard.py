@@ -25,6 +25,9 @@ RECORD = re.compile(r"\b(?:history|histories|record|track record|over the (?:las
 NOT_THIS = re.compile(r"\b(?:next|when|date|record date|ex[- ]date|which|highest|top|best|will|forecast\w*|expect\w*|raise|cut|what is a|"
                       r"what is dividend|what does dividend|meaning|define|mean)\b", re.I)
 VIEW = re.compile(r"\b(?:good|achha|accha|acha|safe|reliable|great|worth)\b", re.I)
+# Banks, NBFCs and insurers (NSE's industries): their operating cash flow moves with lending and deposits, so it does not show whether a dividend
+# is covered; the card leaves that column and the cash cover out for them, with one line saying why (the coordinator, 26 Dec 2026).
+LENDERS = {"Banks", "Finance", "Insurance"}
 YEARS = 6                     # six complete financial years, as the company report's dividends section keeps them, then the year still running
 
 
@@ -35,7 +38,7 @@ def asks_dividends(question: str) -> bool:
 
 
 def _cr(v: float) -> str:
-    return f"₹{v:,.0f} Cr" if v >= 0 else f"-₹{-v:,.0f} Cr"
+    return f"₹{v:,.0f} Cr" if v >= 0 else f"−₹{-v:,.0f} Cr"
 
 
 def _rs(v: float) -> str:
@@ -56,7 +59,7 @@ def _row(view: Dict[str, Any], key: str) -> Dict[str, Any]:
 
 
 def dividend_lines(name: str, sym: str, fin: Any, ratios: Any, events: Any, view: bool,
-                   gloss: Optional[Dict[str, Dict[str, Any]]] = None) -> Optional[List[str]]:
+                   gloss: Optional[Dict[str, Dict[str, Any]]] = None, industry: Optional[str] = None) -> Optional[List[str]]:
     """The card's lines, or None when FinLit holds neither the dividends declared nor any year's dividends paid. Pure: tested.
 
     Line 1 is the answer (the latest complete year's dividend per share against the first year in the row, and how many years had one); a view
@@ -101,7 +104,8 @@ def dividend_lines(name: str, sym: str, fin: Any, ratios: Any, events: Any, view
     lines = [lead]
     if view:
         lines.append("- Whether it is a good dividend stock is a judgement FinLit does not make; below is the company's own record. [FinLit company report]")
-    with_ops = any(isinstance(ops.get(p), (int, float)) for p in years)
+    lender = (industry or "") in LENDERS
+    with_ops = not lender and any(isinstance(ops.get(p), (int, float)) for p in years)
     lines += ["| Year | Dividend per share | Payout (declared ÷ EPS) | Dividends paid in the year (cash) |" + (" Operating cash flow |" if with_ops else ""),
               "|---|---|---|---|" + ("---|" if with_ops else "")]
     above, neg = [], []
@@ -114,8 +118,8 @@ def dividend_lines(name: str, sym: str, fin: Any, ratios: Any, events: Any, view
         elif so_far:
             po = "year not over"
         else:
-            v = _payout(evd, pl, p)
-            po = f"{v:.1f}%" if v is not None else "not worked out (a loss or no EPS held)"
+            v, e = _payout(evd, pl, p), eps.get(p)
+            po = (f"{v:.1f}%" if v is not None else "not meaningful (a loss)" if isinstance(e, (int, float)) and e <= 0 else "not worked out (no EPS held)")
         c, o = paid.get(p), ops.get(p)
         cash = (_cr(abs(float(c))) if c else "none") if isinstance(c, (int, float)) else "not held"
         lines.append(f"| {p + (' (so far)' if so_far else '')} | {per} | {po} | {cash} |" + ((f" {_cr(float(o))} |" if isinstance(o, (int, float)) else " not held |") if with_ops else ""))
@@ -138,7 +142,11 @@ def dividend_lines(name: str, sym: str, fin: Any, ratios: Any, events: Any, view
         lines.append("- Payout: " + (f"{term.get('meaning')} [FinLit Glossary: {term.get('term')}] " if term else "")
                      + (f"The latest is {fmt_unit(float(po['value']), po.get('unit') or '%')} ({po.get('period') or 'latest'}), the dividend declared per "
                         "share for the year ÷ that year's EPS. [FinLit company report, ratios]" if isinstance(po.get("value"), (int, float)) else ""))
-    counted = [p for p in years if isinstance(ops.get(p), (int, float)) and isinstance(paid.get(p), (int, float))]
+    counted = [p for p in years if isinstance(ops.get(p), (int, float)) and isinstance(paid.get(p), (int, float))] if not lender else []
+    if lender:
+        lines.append(f"- Cash cover: not shown for a {'bank' if industry == 'Banks' else 'insurer' if industry == 'Insurance' else 'lender (NBFC)'}: its "
+                     "operating cash flow moves with its lending and deposits, so it does not show whether the dividend is covered. "
+                     "[FinLit company report; NSE classification]")
     if counted:
         sus = gloss.get("payoutsustainability")
         lines.append(f"- Cash cover: the cash paid in dividends was above operating cash flow in {len(above)} of the {len(counted)} years held"
@@ -180,8 +188,13 @@ async def dividend_card(gw: Any, question: str, page_symbol: Optional[str] = Non
     except ToolError:
         stock = None
     name = ((stock or {}).get("profile") or {}).get("name") or sym
+    try:
+        tax = await gw.json(f"/api/taxonomy/company/{sym}", subject="The classification")
+    except ToolError:
+        tax = None
     from .cards import glossary_index
-    lines = dividend_lines(name, sym, fin, ratios, events, bool(VIEW.search(question)), glossary_index())
+    lines = dividend_lines(name, sym, fin, ratios, events, bool(VIEW.search(question)), glossary_index(),
+                           (tax or {}).get("industry") if isinstance(tax, dict) else None)
     if not lines:
         return None
     return {"kind": "dividends", "text": "\n".join(lines), "pages": [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}],
