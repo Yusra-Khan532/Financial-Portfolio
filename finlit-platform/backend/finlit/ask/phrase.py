@@ -20,8 +20,6 @@ MINE = re.compile(r"\b(?:my|mine|i hold|i own|i have|i bought|i sold|did i (?:ge
                   r"me paid|our portfolio)\b", re.I)
 ABROAD = re.compile(r"\b(?:us|u\.s\.|usa|american|america|uk|british|britain|china|chinese|japan(?:ese)?|europe(?:an)?|german(?:y)?|global|world|"
                     r"wall street|s&p(?: ?500)?|nasdaq|dow(?: jones)?|ftse|nikkei|hang seng)\b", re.I)
-# "US" in capitals or "the US"/"in the US": "us" the pronoun ("tell us") is not a country
-_US_PRONOUN = re.compile(r"\b(?:tell|show|give|help|let|for|to|with)\s+us\b", re.I)
 FUND = re.compile(r"\b(?:mutual funds?|funds?|etfs?|schemes?|index funds?|sips?|nfos?)\b", re.I)
 FILLER = {"why", "how", "have", "has", "had", "did", "do", "does", "which", "what", "the", "all", "listed", "indian", "india's", "indias", "nse",
           "of", "in", "were", "are", "is", "about", "top", "best", "worst", "much", "many", "so", "far", "among", "from", "for", "our", "these",
@@ -58,12 +56,11 @@ def mine(question: str) -> bool:
 
 
 def abroad(question: str) -> bool:
-    """Another country's market or companies; "us" the pronoun is not the US. Pure: tested."""
+    """Another country's market or companies. Capital "US" (or "U.S.", "USA") is the country; lower-case "us" is only ever the pronoun ("tell
+    us", "show us"), the coordinator's ruling of 26 Dec 2026. Pure: tested."""
     q = question or ""
     for m in ABROAD.finditer(q):
-        word = m.group(0)
-        if word.lower() == "us" and (word != "US" and not re.search(r"\b(?:the|in|of)\s+us\b", q[max(0, m.start() - 4):m.end()], re.I)
-                                     or _US_PRONOUN.search(q[max(0, m.start() - 6):m.end()])):
+        if m.group(0).lower() == "us" and m.group(0) != "US":
             continue
         return True
     return False
