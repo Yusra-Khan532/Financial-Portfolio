@@ -138,15 +138,13 @@ def _topic_names(name: str) -> List[str]:
 def synonym_faults(docs: List[Dict[str, Any]]) -> List[str]:
     """The synonyms column's rules over the whole doc list (tree.doc_list()): a written K document lists 4 to 8, each 1 to 60 characters; no
     synonym of a K document is listed on 3 or more pages (FinLit AI ignores it then); and none names another page's topic (its name, or a part
-    of its name on either side of ':' or a dash); nor is a short form under 4 letters found inside another word of any page's name. Returns the
-    faults, empty when sound."""
+    of its name on either side of ':' or a dash). Returns the faults, empty when sound."""
     out: List[str] = []
     written = set(files())
     pages: Dict[str, set] = {}
     for d in docs:
         for w in d.get("synonyms") or []:
             pages.setdefault(w.casefold(), set()).add(d["doc_id"])
-    name_words = {w for d in docs for w in re.findall(r"[a-z]+", (d.get("name") or "").casefold())}
     names: Dict[str, set] = {}
     for d in docs:
         for n in _topic_names(d.get("name") or ""):
@@ -162,11 +160,6 @@ def synonym_faults(docs: List[Dict[str, Any]]) -> List[str]:
                 out.append(f"{d['doc_id']}: synonym {w!r} is not 1 to 60 characters")
             if len(pages.get(w.casefold(), ())) > SYNONYM_PAGES_MAX:
                 out.append(f"{d['doc_id']}: synonym {w!r} is listed on {len(pages[w.casefold()])} pages ({', '.join(sorted(pages[w.casefold()]))}); FinLit AI ignores it")
-            # learn_api.rank_docs matches a synonym as a substring of the query: a short form inside an ordinary word ("TER" in "enterprise",
-            # "SID" in "insider") would pull this page into unrelated searches (KC-PLAN, 26 Dec 2026, until the coordinator decides on rank_docs)
-            inside = sorted(x for x in name_words if len(w) < 4 and w.casefold() in x and x != w.casefold())
-            if inside:
-                out.append(f"{d['doc_id']}: short synonym {w!r} sits inside other words ({', '.join(inside[:3])}); use the full phrase")
             other = names.get(w.casefold(), set()) - {d["doc_id"]}
             if other:
                 out.append(f"{d['doc_id']}: synonym {w!r} names another page's topic ({', '.join(sorted(other))})")

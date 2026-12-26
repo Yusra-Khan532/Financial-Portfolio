@@ -622,7 +622,10 @@ def _syn() -> Dict[str, List[str]]:
     return out
 
 
-GROUP_RANK = {"sub": 0, "industry": 0, "economy": 0, "knowledge": 0, "sector": 1, "company": 2, "index": 3, "macro": 3, "tool": 3}
+# the Knowledge Centre ranks with the sectors, after the sub-industry, industry and economy docs, for a plain word ("bank" keeps Banks and Bank
+# credit and deposits first once "Bank for International Settlements" is written); an exact name or synonym still comes first through `exact`
+# (the coordinator, 26 Dec 2026, from KC-PLAN's 199-document check)
+GROUP_RANK = {"sub": 0, "industry": 0, "economy": 0, "knowledge": 1, "sector": 1, "company": 2, "index": 3, "macro": 3, "tool": 3}
 
 
 def rank_docs(q: str, companies: List[Dict[str, Any]]) -> List[Dict[str, Any]]:

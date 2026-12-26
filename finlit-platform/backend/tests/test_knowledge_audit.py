@@ -613,5 +613,37 @@ def test_a_synonym_on_three_pages_or_naming_another_topic_is_a_fault():
     assert any("names another page's topic (X1)" in f for f in knowledge.synonym_faults(other))
     other[0]["synonyms"] = ["Dividends"]
     assert any("(X2)" in f for f in knowledge.synonym_faults(other))
-    other[0]["synonyms"] = ["OND"]                              # inside "bond"
-    assert any("short synonym 'OND'" in f for f in knowledge.synonym_faults(other))
+
+
+def _all_k_published(monkeypatch, synonyms=None):
+    """The page finder as it will be with all 199 K documents written (phase 1), optionally with synonyms for some."""
+    from finlit.learn import tree
+    base = list(tree.phase1())
+    ks = []
+    for d in tree.knowledge_docs():
+        d = dict(d, phase=1)
+        if synonyms and d["doc_id"] in synonyms:
+            d["synonyms"] = synonyms[d["doc_id"]]
+        ks.append(d)
+    monkeypatch.setattr(tree, "phase1", lambda: tuple(base + ks))
+
+
+def test_a_plain_word_keeps_the_trees_docs_ahead_of_the_knowledge_centre(monkeypatch):
+    from finlit.learn import api as learn_api
+    _all_k_published(monkeypatch)
+    comp = {"kind": "company", "symbol": "BANKX", "name": "Bank X", "title": "Bank X", "to": "/learn/sectors/financial-services/banks/private-sector-bank",
+            "sub": "Opens its doc: Private Sector Bank"}
+    titles = [r["title"] for r in learn_api.rank_docs("bank", [comp])]
+    assert set(titles[:2]) == {"Banks", "Bank credit and deposits"}
+    assert titles.index("Bankruptcy and Insolvency") > titles.index("Banks")
+
+
+def test_an_exact_name_or_synonym_still_opens_the_knowledge_centre_page(monkeypatch):
+    from finlit.learn import api as learn_api
+    _all_k_published(monkeypatch, {"K093": ["GMP", "grey market premium"]})
+    assert learn_api.rank_docs("bankruptcy and insolvency", [])[0]["title"] == "Bankruptcy and Insolvency"
+    assert learn_api.rank_docs("ipo allotment and basis of allotment", [])[0]["title"] == "IPO Allotment and Basis of Allotment"
+    assert learn_api.rank_docs("grey market premium", [])[0]["title"] == "Grey Market Premium (GMP)"
+    # a synonym B93 (an economy-level concept page) also lists goes to B93 first, the K page next: "ipo allotment"
+    titles = [r["title"] for r in learn_api.rank_docs("ipo allotment", [])]
+    assert titles[0].startswith("Shareholder events") and titles[1] == "IPO Allotment and Basis of Allotment"
