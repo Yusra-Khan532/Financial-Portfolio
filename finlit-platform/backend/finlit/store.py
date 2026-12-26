@@ -388,6 +388,36 @@ def code_version() -> str:
     return os.getenv("APP_VERSION") or "unknown"
 
 
+def own_nse_codes(records: List[tuple], isins: Dict[str, set]) -> Dict[str, str]:
+    """Task #936: {symbol: the NSE code the provider gave it} for the rows whose code is another share's. The provider gives GATECHDVR, a second share
+    with its own ISIN, the code of GATECH; prices, end-of-day files, ISINs and holdings are matched by that code, so GATECHDVR showed GATECH's price.
+    Only when the exchange's list says so: the symbol itself trades on NSE today, and with another ISIN than the code's. So a renamed company's old row
+    (its symbol no longer trades), a BSE-only row, and every row when the list is empty or lacks an ISIN keep the code they were given. Pure."""
+    out = {}
+    for sym, _name, nse, *_ in records:
+        code = str(nse or "").upper()
+        mine, theirs = isins.get(sym), isins.get(code)
+        if code and code != sym and mine and theirs and not mine & theirs:
+            out[sym] = str(nse)
+    return out
+
+
+async def _with_own_nse_codes(conn, records: List[tuple]) -> List[tuple]:
+    """The import's (symbol, name, nse, bse, consolidated) rows, each second share with its own symbol as its NSE code (own_nse_codes)."""
+    from .dhan import EQUITY_SERIES
+    asked = {x for r in records if r[2] and str(r[2]).upper() != r[0] for x in (r[0], str(r[2]).upper())}
+    if not asked:
+        return records
+    isins: Dict[str, set] = {}
+    for r in await conn.fetch("SELECT symbol, isin FROM dhan_instruments WHERE exch = 'NSE' AND symbol = ANY($1::text[]) AND series = ANY($2::text[]) "
+                              "AND isin <> ''", sorted(asked), list(EQUITY_SERIES)):
+        isins.setdefault(r["symbol"], set()).add(r["isin"])
+    given = own_nse_codes(records, isins)
+    for sym, old in sorted(given.items()):
+        log.info("companies: %s trades on NSE as a share of its own; the provider's NSE code for it, %s, is not used", sym, old)
+    return [(r[0], r[1], r[0], *r[3:]) if r[0] in given else r for r in records]
+
+
 # Each company's ISIN, the same way the search list finds it: Dhan's NSE instrument (the EQ series first), else its BSE instrument, else the fund
 # disclosure files' ISIN -> symbol list.
 COMPANY_ISIN_SQL = """
@@ -1022,6 +1052,7 @@ class Store:
         records = [(str(r["symbol"]).upper(), r.get("name") or r["symbol"], r.get("nse_code"), r.get("bse_code"),
                     bool(r.get("consolidated_ind", True))) for r in rows if r.get("symbol")]
         async with self.pool.acquire() as conn:
+            records = await _with_own_nse_codes(conn, records)
             full = await company_names.full_names(conn, [(s, n, nse, bse) for s, n, nse, bse, _c in records])
             await conn.executemany(
                 """INSERT INTO companies(symbol, name, nse_code, bse_code, has_consolidated, provider_name) VALUES($1, $2, $3, $4, $5, $6)
@@ -1683,6 +1714,14 @@ class Store:
             hit = own_guard(bytes(hit[0]), hit[1])
         if section in ("financials", "ratios", "summary"):
             hit = await Store._lender_restated(self, symbol, statement, section, hit)   # called on the class: test doubles of the store keep working
+        if section in ("ratios", "summary"):      # task #935: the few companies whose share count was settled from a filing (a dictionary lookup for every other)
+            from . import settled_shares
+            if settled_shares.covers(symbol):
+                try:
+                    summ = await self._section_stored(symbol, statement, "summary") if section == "ratios" else None
+                    hit = settled_shares.guard_body(section, bytes(hit[0]), hit[1], symbol, bytes(summ[0]) if summ else None)
+                except Exception:   # never fail a read over this
+                    log.exception("settled share count skipped for %s", _loggable(symbol))
         return hit
 
     _LENDER_SEEN: Dict[tuple, bool] = {}
