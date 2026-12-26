@@ -11,10 +11,13 @@ THE RULE. The value is held back ("not available, being checked") from the first
     price by 9% only and would pass unseen;
 and until a provider's count of that day or later
   - has changed, and makes the value continuous with the last good one (within the same 30%): the new shares are in; or
-  - is still what it was WAIT_DAYS later: then it was a real fall, or an action that never took place, and the value is shown again.
+  - is still what it was: after WAIT_DAYS when the company has a notice of a bonus, a split or a scheme around that day (its new shares can take a
+    week), after WAIT_SESSIONS trading days when it has none (a real fall is exactly when people look at a company; the coordinator, 26 Dec 2026). Each
+    build reads the notices (`noticed`); until one has, the longer wait holds.
 Nothing is worked out from the size of the jump or from the announced ratio: a person or the provider gives the count.
 
-What a quote carries: `sharesDay` (normalize/market.newest_count), `actionDays`, and while held back `capHold` {since, cap, shares, why} with no market value.
+What a quote carries: `sharesDay` (normalize/market.newest_count), `actionDays`, and while held back `capHold` {since, cap, shares, why, notice} with no market value.
+The words on the page are neutral: that it is being checked and since when, never a reason.
 Pure functions; every place that moves a market value with a price uses `moved`.
 """
 from __future__ import annotations
@@ -27,11 +30,13 @@ IST = timezone(timedelta(hours=5, minutes=30))
 JUMP = 0.7               # price / the price before it: at or under this, or at or over 1 / this
 CHANGED = 0.03           # a count this far from the old one has changed (a 1:20 bonus adds 5%)
 WAIT_DAYS = 10
+WAIT_SESSIONS = 3
+NOTICE_BEFORE, NOTICE_AFTER = 60, 10      # days around the first price in which a notice counts
 GAP_DAYS = 7             # two prices further apart than this (a report nobody refreshed, a halt) may differ this much with no action at all
 CAP_KEYS = ("marketCapCr", "sharesDay", "capHold", "actionDays")
-WORDS = {"jump": "the share price moved as it does after a bonus or a split", "action": "a bonus or split took effect"}
 MONTHS = {m: i for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), 1)}
 _ACTION = re.compile(r"\bbonus\b|\bstock split\b|\bsub-?\s?division\b|\bsplit\b", re.I)
+_NOTICE = re.compile(_ACTION.pattern + r"|\bconsolidation of (?:equity )?shares\b|\bscheme of (?:arrangement|amalgamation)\b|\bamalgamation\b|\b(?:de)?-?merger\b", re.I)
 _RECORD = re.compile(r"\brecord date\b.{0,160}?\b(\d{1,2})(?:st|nd|rd|th)?[-\s]+([A-Za-z]{3})[a-z]*[-,\s]+(20\d\d)\b", re.I | re.S)
 
 
@@ -72,6 +77,38 @@ def action_days(announcements: Iterable[Any], today: date) -> List[str]:
     return sorted(out)
 
 
+def noticed(announcements: Any, since: Any) -> Optional[bool]:
+    """Has the company a notice of a bonus, split, consolidation or scheme around the day `since`? None when its notices could not be read. Pure."""
+    d0 = _iso(since)
+    if d0 is None or not isinstance(announcements, list) or not announcements:
+        return None
+    for a in announcements:
+        d = _iso(a.get("date")) if isinstance(a, dict) else None
+        if d and d0 - timedelta(days=NOTICE_BEFORE) <= d <= d0 + timedelta(days=NOTICE_AFTER) and _NOTICE.search(str(a.get("description") or "")):
+            return True
+    return False
+
+
+def with_notice(quote: Optional[Dict[str, Any]], announcements: Any) -> Optional[Dict[str, Any]]:
+    """The quote with its hold marked by what the notices say; a notice once seen stays seen. Pure."""
+    hold = (quote or {}).get("capHold")
+    if not hold or hold.get("notice") or hold.get("why") == "action":
+        return quote
+    got = noticed(announcements, hold.get("since"))
+    return quote if got is None else {**quote, "capHold": {**hold, "notice": got}}      # type: ignore[dict-item]
+
+
+def sessions_after(since: date, day: date) -> int:
+    """Trading days after `since` up to and with `day`: weekdays that are not a listed exchange holiday. Pure apart from the list."""
+    from .finedge_capture import exchange_holidays
+    closed = exchange_holidays()
+    n, d = 0, since
+    while d < day and n < WAIT_SESSIONS:
+        d += timedelta(days=1)
+        n += d.weekday() < 5 and d not in closed
+    return n
+
+
 def crossed(held: Dict[str, Any], at: Any) -> bool:
     """Is a new price the first one on or after an announced record date? Pure."""
     a, b = _day(held.get("asOf")), _day(at)
@@ -98,7 +135,7 @@ def ends(hold: Dict[str, Any], count: float, day: Any, price: float) -> bool:
     since, d = _iso(hold.get("since")), _iso(day)
     if not since or not d or d < since:
         return False
-    if d >= since + timedelta(days=WAIT_DAYS):
+    if d >= since + timedelta(days=WAIT_DAYS) or (hold.get("notice") is False and abs(count / hold["shares"] - 1) < CHANGED and sessions_after(since, d) >= WAIT_SESSIONS):
         return True
     return abs(count / hold["shares"] - 1) >= CHANGED and not jumped(hold["cap"], count * price)
 
@@ -126,8 +163,7 @@ def lay(quote: Dict[str, Any], fields: Dict[str, Any]) -> Dict[str, Any]:
 
 def note(hold: Dict[str, Any]) -> str:
     since = _iso(hold.get("since"))
-    when = f" on {since.day} {since.strftime('%b %Y')}" if since else ""
-    return f"Not available, being checked: {WORDS.get(str(hold.get('why')), WORDS['jump'])}{when}, and the new number of shares is not confirmed yet."
+    return "Not available, being checked" + (f" since {since.day} {since.strftime('%b %Y')}." if since else ".")
 
 
 def on_profile(profile: Dict[str, Any], hold: Dict[str, Any]) -> None:

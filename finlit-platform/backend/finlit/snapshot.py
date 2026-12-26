@@ -108,14 +108,17 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     prof = market.profile(bundle.get("profile"), bundle.get("symbol_row"))
     history = market.price_history(bundle.get("daily_quotes"))
     # task #923, B2: never an older price than the stored report holds, nor one older than the last official candle (market.newest_quote)
-    live, quote_from = market.newest_quote(market.quote(bundle.get("quote"), symbol), bundle.get("heldQuote"), history)
+    notices = events.announcements(bundle.get("announcements"))
+    held_quote = capmove.with_notice(bundle.get("heldQuote"), notices)       # task #935: how long a market value stays held back depends on the company's notices
+    live, quote_from = market.newest_quote(market.quote(bundle.get("quote"), symbol), held_quote, history)
+    live = capmove.with_notice(live, notices)
     if quote_from:
         logging.getLogger("finlit.snapshot").info("%s: the quote is the %s one (the provider's was older or had no time)", symbol, "stored report's" if quote_from == "held" else "last candle's")
     # task #935: a share count settled from the company's filing replaces the provider's, in the held quote too; the profile's figure rests on the same count
     settled = settled_shares.covers(symbol)
     if settled:
         live, prof["marketCapCr"] = settled_shares.on_quote(live, symbol), None
-    ahead = capmove.action_days(events.announcements(bundle.get("announcements")), date.today())
+    ahead = capmove.action_days(notices, date.today())
     if live.get("price"):               # task #935: the record dates of a bonus or split still to come (and of the last days)
         live = {**{k: v for k, v in live.items() if k != "actionDays"}, **({"actionDays": ahead} if ahead else {})}
     hold = None if settled else live.get("capHold")

@@ -50,7 +50,7 @@ def test_a_small_bonus_is_held_from_its_announced_day_only():
     assert CM.moved(held, 990.0, "2026-12-15T15:59:30+05:30")["marketCapCr"] == 99000.0
     got = CM.moved(held, 909.0, "2026-12-16T09:16:00+05:30")
     assert "marketCapCr" not in got and got["capHold"] == {"since": "2026-12-16", "cap": 100000.0, "shares": 100.0, "why": "action"}
-    assert "a bonus or split took effect on 16 Dec 2026" in CM.note(got["capHold"])
+    assert CM.note(got["capHold"]) == "Not available, being checked since 16 Dec 2026."          # never a hint at a reason
 
 
 @pytest.mark.parametrize("count,day,price,ended", [
@@ -63,6 +63,40 @@ def test_a_small_bonus_is_held_from_its_announced_day_only():
 ])
 def test_when_the_hold_ends(count, day, price, ended):
     assert CM.ends({"since": "2026-12-16", "cap": 100000.0, "shares": 100.0, "why": "jump"}, count, day, price) is ended
+
+
+HOLD = {"since": "2026-12-16", "cap": 100000.0, "shares": 100.0, "why": "jump"}
+
+
+@pytest.mark.parametrize("notice,count,day,ended", [
+    (False, 100, "2026-12-18", False),        # Wednesday the 16th: two sessions
+    (False, 100, "2026-12-20", False),        # a Sunday adds none
+    (False, 100, "2026-12-21", True),         # the third session, Monday: a real fall
+    (False, 110, "2026-12-21", False),        # the count did change: something is going on after all
+    (True, 100, "2026-12-21", False), (True, 100, "2026-12-26", True),
+    (None, 100, "2026-12-21", False),         # the notices were not read yet: the longer wait
+])
+def test_without_a_notice_three_sessions_are_enough(notice, count, day, ended):
+    assert CM.ends({**HOLD, "notice": notice}, count, day, 505.0) is ended
+
+
+def test_a_listed_exchange_holiday_is_not_a_session():
+    assert CM.sessions_after(date(2026, 12, 23), date(2026, 12, 28)) == 2                 # the 24th and the 28th; Christmas and the weekend are none
+
+
+def test_which_notices_count():
+    def got(text, day="2026-12-09"):
+        return CM.noticed([{"date": day, "description": text}], "2026-12-16")
+    for text in (NOTICE["description"], "Board approved bonus at the ratio of 1 : 1", "Sub-division of equity shares", "Scheme of Arrangement approved by NCLT", "Demerger of the retail business"):
+        assert got(text) is True, text
+    for text in ("Investors call", "Allotment of shares under ESOP", "Record date for the purpose of Dividend"):
+        assert got(text) is False, text
+    assert got(NOTICE["description"], "2026-09-01") is False and CM.noticed([], "2026-12-16") is None and CM.noticed(None, "2026-12-16") is None
+    q1 = {"price": 500.0, "capHold": HOLD}
+    assert CM.with_notice(q1, [{"date": "2026-12-15", "description": "Investors call"}])["capHold"]["notice"] is False
+    assert CM.with_notice(q1, None) is q1 and "notice" not in HOLD
+    seen = CM.with_notice(q1, [NOTICE])
+    assert seen["capHold"]["notice"] is True and CM.with_notice(seen, [{"date": "2026-12-20", "description": "Investors call"}]) is seen
 
 
 # ------------------------------------------------------------------ the places that move a value with a price

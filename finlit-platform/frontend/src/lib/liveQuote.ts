@@ -31,7 +31,7 @@ export function isNewer(live: LiveQuote | null | undefined, base: Partial<Quote>
 
 /** A price this far from the one before it is a bonus, a split or a consolidation: 30% down, or 43% up. */
 export const capJump = (ratio: number) => ratio <= 0.7 || ratio >= 1 / 0.7;
-const CAP_WAIT = "Not available, being checked: the share price moved as it does after a bonus or a split, and the new number of shares is not confirmed yet.";
+const CAP_WAIT = "Not available, being checked.";
 
 /** `base` with the latest quote laid over it (market cap moves with the price; the 52-week range widens; an older price band is dropped), or `base`. */
 export function withLatest(base: Quote, live: LiveQuote | null | undefined): Quote {
