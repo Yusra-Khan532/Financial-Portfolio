@@ -156,9 +156,10 @@ def test_nothing_answers_with_it_yet():
     import pathlib
     root = pathlib.Path(A.__file__).resolve().parent
     users = sorted(f.name for f in root.rglob("*.py") if f.name != "answershape.py" and "answershape" in f.read_text(encoding="utf-8"))
-    assert users == ["cards.py", "check.py", "companyexplain.py", "explain.py", "explainsgrade.py", "groupresults.py", "ipocards.py", "kpicards.py",
-                     "pledgecard.py", "pricemoves.py", "resultscard.py", "sectorcard.py", "shapedcards.py", "smoke.py"]       # companyexplain.py (B7, 25 Dec 2026): the company explainer card renders in the house shape
+    assert users == ["cards.py", "check.py", "companyexplain.py", "debtcard.py", "explain.py", "explainsgrade.py", "groupresults.py", "ipocards.py",
+                     "kpicards.py", "pledgecard.py", "pricemoves.py", "resultscard.py", "sectorcard.py", "shapedcards.py", "smoke.py"]       # companyexplain.py (B7, 25 Dec 2026): the company explainer card renders in the house shape
     # sectorcard.py (B3, 26 Dec 2026): the sector card renders in the house shape with ASK_EXPLAIN on, and in the plain card form with it off
     # pricemoves.py (B3, 26 Dec 2026, #2708): the price-moves card renders in the house shape with the switch on AND off (an exception to the
     # docstring, put to the coordinator: nothing answered these questions before, so it has no older form to keep)
     # pledgecard.py (B3, 26 Dec 2026, #2701): renders in the house shape with the switch on and off, as pricemoves.py
+    # debtcard.py (B3, 26 Dec 2026, #2704): renders in the house shape with the switch on and off, as pricemoves.py
