@@ -42,6 +42,18 @@ async def test_the_ladder_hands_the_question_over_before_it_gathers(three, monke
     assert not got["text"].startswith(("Here is what FinLit's own data shows", "**Freshfield"))
 
 
+async def test_when_the_explainer_declines_the_ladder_answers_as_today(three, monkeypatch):
+    # OWN-AI's ask: both orders tested. The explainer leads (above); here it declines, and the ladder gathers and answers as it does today
+    async def declines(*a, **k):
+        return None
+    monkeypatch.setattr(X, "default_card", declines)
+    seen = []
+    real = ladder.facts_of
+    monkeypatch.setattr(ladder, "facts_of", lambda reads, q: (seen.append("gathered"), real(reads, q))[1])
+    got = await ladder.no_model(GW(ROUTES), "Is Freshfield Power earning enough these days?", named=["FRPOWER"], reads=[], read_more=False)
+    assert seen == ["gathered"] and got["rung"] in ("data", "have") and got["text"]
+
+
 async def test_switch_off_the_ladder_is_as_before(three, monkeypatch):
     explainswitch._request.set(False)
     calls = []

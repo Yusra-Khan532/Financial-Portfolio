@@ -1270,7 +1270,7 @@ def ist_today():
 
 def _led_by(resp: Any, symbol: str, refusal_text: str, refusal_done: Dict[str, Any],
             settle: Optional[Callable[[bool], Awaitable[Dict[str, Any]]]] = None) -> Any:
-    """The facts answer to an advice question, with one not-advice line after its first figure (ask/nearest.with_not_advice), in its text and
+    """The facts answer to an advice question, with the one not-advice line first (ask/nearest.with_not_advice), in its text and
     in every "replace" event (a fallback or a figure check rewrites the whole bubble: B7's review, point 1). When the facts could not be read (a
     have reply: FinLit holds no figure on it, or an error) the fixed refusal is given instead, as before this change, with the refusal's own
     done.check. `settle(refused)` gives back a question the inner answer took and returns the quota for the meta event.

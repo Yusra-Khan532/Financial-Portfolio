@@ -219,18 +219,11 @@ def not_advice_line(symbol: str) -> str:
     return NOT_ADVICE.format(sym=symbol)
 
 
-_FIGURE_LINE = re.compile(r"^- .*\d")
-
-
 def with_not_advice(text: str, symbol: str) -> str:
-    """The facts answer with the one not-advice line placed after its first figure (the coordinator, 24 Dec 2026: it must not read as a
-    refusal), or first when no line holds a figure. Idempotent (B7's review of #2615): a text that already carries the line is returned as it
-    is, so a replace built from a text that has it never shows it twice. Pure: tested."""
+    """The facts answer to an advice question with the one not-advice line FIRST, then the held facts (the coordinator's ruling, 26 Dec 2026:
+    line 1 is the rule that FinLit describes and does not advise; it used to follow the first figure). Idempotent (B7's review of #2615): a
+    text that already carries the line is returned as it is, so a replace built from a text that has it never shows it twice. Pure: tested."""
     line = not_advice_line(symbol)
     if line in (text or "").split("\n"):
         return text
-    rows = (text or "").split("\n")
-    for i, r in enumerate(rows):
-        if _FIGURE_LINE.match(r):
-            return "\n".join(rows[:i + 1] + [line] + rows[i + 1:])
-    return line + "\n\n" + (text or "")
+    return line + "\n\n" + (text or "").lstrip("\n")
