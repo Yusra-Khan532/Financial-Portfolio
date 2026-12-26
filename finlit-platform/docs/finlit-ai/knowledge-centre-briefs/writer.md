@@ -13,6 +13,13 @@ Copy sources, facts, rules and announced_changes from the pack into the document
 (the category name from that CSV), sub, as_of (the latest date among the facts you use, never later than today), questions, links
 (must_link from the overlap row), aspects, refresh, glossary ({term: definition}), and leave "reviewed": {} (the checker fills it).
 
+Synonyms (required; the coordinator, 26 Dec 2026): 4 to 8 phrases a member would type for this page, English and Hinglish ("tax saving
+mutual fund", "ELSS lock-in", "tax bachane wala fund"), short forms exactly as written (NAV, IPO, GMP: FinLit AI matches those only in
+capitals). They live in the "synonyms" column of knowledge_docs.csv (';'-separated), which KC-PLAN keeps on #2575 so three lanes never
+edit one file: put yours in the commit message and the hand-over to KC-PLAN. None may name another page's topic (another page's title, or
+a part of it either side of ':' or a dash), and none may be on 3 or more pages (FinLit AI ignores it then); test_knowledge_audit fails
+both.
+
 ## The 13 sections (keys and order fixed): summary, definition, how, types, metrics, india, global, cases, impact, risks, monitor, faq, sources
 - Each section: {"key","title","access" (as SECTIONS),"lead","body_html"}. The lead is ONE sentence (≤45 words) that answers with a
   fact and contains a figure where possible — never "This section explains...".
@@ -23,6 +30,9 @@ Copy sources, facts, rules and announced_changes from the pack into the document
   the SECOND sentence; dates, rules and cases after. The summary lead may be two sentences, but stays within 45 words together (the
   site-wide check, learn/checks.py and test_learn_640_checks, holds every one-line answer to 45). Every other section's lead keeps the
   one-sentence rule above.
+- The first sentence of every section lead and every FAQ answer carries the topic's own words and does not open with a figure (₹, a
+  digit or a date): FinLit AI drops a piece whose first sentence opens with a number (the coordinator, 26 Dec 2026). Whether a figure
+  anywhere in that first sentence is also a fault is the coordinator's decision, pending.
 - body_html: <p>, <h3>, <ul>/<li>, <table class="kd-t"> inside <div class="kd-tw">, <details class="kd-dd"><summary>Q</summary><div><p>A</p></div></details> for FAQs.
 - Depth: total ≥ 5,000 words of prose (tables don't count), minimums per section in MIN_SECTION_WORDS. No padding: every sentence
   carries a fact, a mechanism or an example. Explain mechanisms step by step; define every term at first use.
