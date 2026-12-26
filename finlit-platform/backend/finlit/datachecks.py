@@ -1,4 +1,4 @@
-"""Launch pipeline L9 (task #675): three daily data checks, each with its result in Console > Data health, beside the canary and the integrity audit.
+"""Launch pipeline L9 (task #675): daily data checks, each with its result in Console > Data health, beside the canary and the integrity audit.
 
 Why: the canary compares a few fixed large companies with the provider they came from (FinEdge against FinEdge), corporate actions were covered by unit
 tests only, and nobody checked that the dates a page shows agree with the stored data's own dates. These checks only READ: they never change a stored
@@ -31,6 +31,8 @@ figure, they report.
      fund page     its NAV date (mf_schemes.nav_date) agrees with the end of the stored NAV history (mf_history.d1), the previous NAV is older, and the
                    returns' date is not after the NAV date.
 
+4. The market value of EVERY company against the newest share count held (task #935, 26 Dec 2026): finlit/sharecheck.py, amber only.
+
 Levels: green (nothing found), amber (a difference to look at, or a check that could not run), red (a figure or date that is wrong). A red result is
 also raised as an admin alert by the supervisor (jobs/cli.py). The run is small: about 60 companies and funds, a few rows each, at most 2 Upstox calls a
 company, a time limit, once a night (jobs/registry.py "data-checks").
@@ -55,6 +57,7 @@ ACTION_YEARS = 3
 LASTMOD_STALE_DAYS = 7
 NAV_GAP_DAYS = 4         # the page's NAV date may lead the stored history by a weekend and a holiday, no more
 LEVELS = ("green", "amber", "red")
+SHARE_BUDGET_S = 180.0    # check 4 starts no new batch of companies after this long, nor after the run's own limit
 LABELS = {"sources": "Twenty companies against a second source", "actions": "Splits and bonuses end to end", "dates": "Last-updated dates agree"}
 IST = timezone(timedelta(hours=5, minutes=30))
 
@@ -389,7 +392,7 @@ async def upstox_quarter(client: Any, sym: str, name: Optional[str], isin: Optio
 # ---------------------------------------------------------------- the run
 
 async def run(store: Any, upstox: Any = None, day: Optional[date] = None, budget_s: float = 360.0) -> Dict[str, Any]:
-    """All three checks; stored in mf_meta (META_LAST) for Console > Data health. `upstox` is an UpstoxClient with a token, or None."""
+    """All four checks; stored in mf_meta (META_LAST) for Console > Data health. `upstox` is an UpstoxClient with a token, or None."""
     t0 = time.monotonic()
     now = datetime.now(timezone.utc)
     today = day or now.astimezone(IST).date()
@@ -440,6 +443,7 @@ async def run(store: Any, upstox: Any = None, day: Optional[date] = None, budget
                 else:
                     act_n += 1
     checks = [summarise("sources", src_n, src_find, src_skip), summarise("actions", act_n, act_find, act_skip), summarise("dates", date_n, date_find, [])]
+    checks.append(await _share_counts(store, today, min(SHARE_BUDGET_S, max(0.0, budget_s - (time.monotonic() - t0)))))
     result = {"at": now.isoformat(), "date": seed, "level": overall(checks), "checks": checks, "stoppedAtLimit": stopped,
               "secondSource": "Upstox quarterly results" if upstox is not None and getattr(upstox, "enabled", False) else None,
               "seconds": round(time.monotonic() - t0, 1), "readOnly": True}
@@ -447,6 +451,19 @@ async def run(store: Any, upstox: Any = None, day: Optional[date] = None, budget
         await conn.execute("INSERT INTO mf_meta (key, value) VALUES ($1, $2::jsonb) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()",
                            META_LAST, json.dumps(result, default=str))
     return result
+
+
+async def _share_counts(store: Any, today: date, budget_s: float) -> Dict[str, Any]:
+    """Check 4 (task #935). It never takes the other checks' results with it: a failure is its own amber line, and keeps what was known before."""
+    from . import sharecheck
+    prev = next((c for c in ((await last_result(store.pool)) or {}).get("checks") or [] if c.get("key") == sharecheck.KEY), None)
+    try:
+        async with store.pool.acquire() as conn:
+            return await sharecheck.run(conn, today, prev, budget_s)
+    except Exception as exc:
+        log.exception("the share count check did not run")
+        return {**(prev or {"findings": [], "checked": 0, "bad": 0, "examples": []}), "key": sharecheck.KEY, "label": sharecheck.LABEL, "level": "amber",
+                "message": f"could not run tonight ({type(exc).__name__}); what is listed is from the last run", "notChecked": []}
 
 
 async def last_result(pool) -> Optional[dict]:
