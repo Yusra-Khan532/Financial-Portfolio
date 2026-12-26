@@ -316,3 +316,18 @@ async def test_switch_off_detailed_with_history_gets_no_card_as_on_main(app, mon
     r, ev = await ask(m, "What is TCS's P/E?", depth="deep", history=_hist((C1[0], "Dixon makes electronics.")))
     assert seen == [] and _done(ev).get("engine") != "card"
     await m.aclose()
+
+
+@pytest.mark.integration
+async def test_detailed_a_second_question_with_the_writer_able_gets_the_written_answer(app, monkeypatch):  # noqa: F811
+    """The other half of B3's depth gate with history: under Detailed, when the written answer can run, no card is looked up."""
+    from test_ask import FakeClient, enable
+    seen = _cards(monkeypatch)
+    monkeypatch.setattr(C, "load", lambda gw: _index())
+    monkeypatch.setenv(explain.ENV, "on")
+    enable(app, FakeClient([{"text": ["TCS's P/E was 29.4x on 18 Dec 2026, against 31.0x a year earlier [ratios]."]}]))
+    m = await signed_in(app, "carry12@example.com", plan="gold")
+    r, ev = await ask(m, "What is TCS's P/E?", depth="deep", history=_hist(("What is ROE?", "ROE is profit over shareholders' equity.")))
+    assert seen == [] and _done(ev).get("engine") not in ("card", "finlit-data", "clarify")
+    assert "29.4x" in "".join(d.get("text", "") for e, d in ev if e in ("text", "replace"))
+    await m.aclose()
