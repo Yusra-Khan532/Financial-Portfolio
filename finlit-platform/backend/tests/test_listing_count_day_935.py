@@ -1,4 +1,4 @@
-"""Task #935, steps C2 and C4: the listing row remembers the day of its share count (migration 346), a company the provider's list gives no market value
+"""Task #935, steps C2 and C4: the listing row remembers the day of its share count (migration 348), a company the provider's list gives no market value
 for keeps its last count with its day in words, a bonus or split holds the row's value back, and shares allotted since an old count are reported.
 Made-up companies: 100 crore shares at Rs 1,000."""
 import json
