@@ -573,7 +573,8 @@ def faq_answers(question: str, lines: Sequence[str]) -> bool:
 
 # OWN-AI (B7's set 4, Q10, 26 Dec 2026): a measure FinLit does not hold whose home is known is said with where a member finds it
 WHERE_PRINTED: Dict[str, str] = {
-    "face value": "it is printed in the company's annual report and on the stock exchange's company page",
+    "face value": "every quarterly results filing prints it beside the paid-up equity share capital, as do the company's annual report and the "
+                  "stock exchange's company page",
 }
 UNHELD_MEANING = "{term}, as FinLit's Glossary defines it: {meaning} [FinLit Glossary: {term}]"
 _TERM_LEAD = re.compile(r"(?:what(?:'s|\s+is|\s+are)|explain|define)(?:\s+(?:an?|the))?(?:\s+(?:term|meaning\s+of|concept\s+of))?", re.I)
@@ -606,11 +607,44 @@ def _glossary_of(label: str) -> Optional[Dict[str, Any]]:
     return t if t and str(t.get("meaning") or "").strip() else None
 
 
-def unheld(question: str, lines: Sequence[str]) -> Optional[str]:
+_FACE_TO = re.compile(r"(?:to|into)\s+(?:rs\.?|₹|inr)\s*(\d+(?:\.\d+)?)", re.I)
+
+
+def _face_day(iso: Any) -> str:
+    try:
+        return _dt.date.fromisoformat(str(iso)[:10]).strftime("%-d %b %Y")
+    except Exception:  # noqa: BLE001
+        return str(iso or "")
+
+
+def _face_money(v: Any) -> str:
+    f = float(v)
+    return f"₹{f:g}"
+
+
+def face_line(face: Dict[str, Any]) -> str:
+    """The face value FinLit read from the company's latest results filing (resultsread: filing_statement_rows.row["faceValue"]), with the
+    filing's date, page and link; a split recorded after that filing is said, and a new face value only when the split's own row gives it
+    (never worked out). Nothing about value or price. Pure: tested."""
+    sym = str(face.get("symbol") or "The company").upper()
+    cite = ", ".join(x for x in (f"results filing, {_face_day(face.get('filed') or face.get('periodEnd'))}",
+                                 f"page {face['page']}" if face.get("page") else "", str(face.get("link") or "")) if x)
+    line = f"{sym}'s shares have a face value of {_face_money(face['value'])} each [{cite}]."
+    splits = list(face.get("splits") or [])
+    if splits:
+        sp = splits[0]
+        line += f" Its corporate actions record a stock split dated {_face_day(sp.get('date'))}, after that filing, so this figure is from before the split"
+        got = _FACE_TO.search(f"{sp.get('ratio') or ''} {sp.get('title') or ''}")
+        line += f"; the split's record gives the new face value as {_face_money(got.group(1))}." if got else "."
+    return line
+
+
+def unheld(question: str, lines: Sequence[str], face: Optional[Dict[str, Any]] = None) -> Optional[str]:
     """The line said first when the question names a measure (SUBJECTS) that no line shown carries; None when every measure named is there.
     OWN-AI (B7's set 4, 26 Dec 2026): a question about what one measure means ("What is a net interest margin, X's report keeps using it")
     asks no figure, so it is never told FinLit "holds nothing on" it when the Glossary explains the term: the Glossary's meaning leads instead
-    (Q9). A measure with a known home (WHERE_PRINTED: face value) says where it is printed, and its Glossary meaning follows (Q10).
+    (Q9). Face value (Q10): the figure from the company's latest results filing when `face` carries it (face_value_of, read only when the
+    question names face value and one company), else not held with where it is printed (WHERE_PRINTED); its Glossary meaning follows.
     Pure over the Glossary file: tested."""
     body = "\n".join(lines)
     missing = [label for label, rx in SUBJECTS if rx.search(question or "") and not rx.search(body)]
@@ -618,6 +652,8 @@ def unheld(question: str, lines: Sequence[str]) -> Optional[str]:
         return None
     if len(missing) == 1:
         t = _glossary_of(missing[0])
+        if missing[0] == "face value" and face and face.get("value"):          # held in the company's results filing (the coordinator, 26 Dec)
+            return face_line(face) + (" " + UNHELD_MEANING.format(term=t["term"], meaning=str(t["meaning"]).strip()) if t else "")
         if t and asks_meaning(question, missing[0]):
             return UNHELD_MEANING.format(term=t["term"], meaning=str(t["meaning"]).strip()) + " The nearest facts FinLit has follow."
         if missing[0] in WHERE_PRINTED:
@@ -3433,6 +3469,49 @@ def engine_of(rung: str) -> str:
     return "finlit-own" if rung == "own" else "finlit-data"
 
 
+_FACE_RX = dict(SUBJECTS)["face value"]
+
+
+async def face_value_of(gw: Any, who: Sequence[str], until: float) -> Optional[Dict[str, Any]]:
+    """The face value FinLit read for the one company named, from its newest current results-filing row (filing_statement_rows, superseded_at
+    IS NULL), with the stock splits its corporate actions record after that filing; None when not exactly one company is named, no row holds
+    it, or it cannot be read in time. Read only when the question names face value; never raises."""
+    syms = list(dict.fromkeys(str(x).upper() for x in who if x))
+    if len(syms) != 1:
+        return None
+    try:
+        store = getattr(getattr(getattr(gw, "app", None), "state", None), "store", None)
+        if store is None:
+            return None
+
+        async def read() -> Optional[Dict[str, Any]]:
+            async with store.pool.acquire() as conn:
+                r = await conn.fetchrow(
+                    "SELECT row->'faceValue' AS fv, source_link, filed, page, period_end FROM filing_statement_rows "
+                    "WHERE symbol = $1 AND superseded_at IS NULL AND jsonb_typeof(row->'faceValue') = 'number' "
+                    "ORDER BY period_end DESC, filed DESC NULLS LAST LIMIT 1", syms[0])
+            if r is None:
+                return None
+            fv = float(json.loads(r["fv"]) if isinstance(r["fv"], str) else r["fv"])
+            if fv <= 0:
+                return None
+            since = r["filed"] or r["period_end"]
+            splits: List[Dict[str, Any]] = []
+            try:
+                ev = await gw.json(f"/api/stocks/{syms[0]}/events", {})
+                acts = ((ev or {}).get("data") or ev or {}).get("actions") or []
+                splits = sorted([a for a in acts if isinstance(a, dict) and a.get("type") == "split" and str(a.get("date") or "") > since.isoformat()],
+                                key=lambda a: str(a.get("date")))
+            except Exception:  # noqa: BLE001  (no corporate actions read: the filing's figure with its date, which says when it holds)
+                splits = []
+            return {"symbol": syms[0], "value": fv, "link": r["source_link"], "filed": (r["filed"] or r["period_end"]).isoformat(),
+                    "page": r["page"], "periodEnd": r["period_end"].isoformat(), "splits": splits}
+        return await asyncio.wait_for(read(), timeout=max(0.5, min(3.0, until - time.monotonic())))
+    except Exception:  # noqa: BLE001
+        log.warning("ask ladder: the face value could not be read", exc_info=True)
+        return None
+
+
 async def _own_answer(gw: Any, question: str, until: float) -> Optional[Dict[str, Any]]:
     """Task #814 part 2 (NO-API.md F6): our own writer's kept answer to exactly this question (ask/ownwriter.answer_for), only once its gate is
     open (14 straight days scored at least equal to outside mode). Written from FinLit's data as the Free plan sees it, so the same for every
@@ -3607,7 +3686,8 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             if quick:              # only Learn was searched here, never the filings: no "documents" link
                 links = [x for x in links if x.get("to") != "/documents"]
             written = faq_answers(question, lines)        # a Learn FAQ written for this question is shown: FinLit holds the answer (M6-28)
-            gap = None if written else unheld(question, lines)
+            face = await face_value_of(gw, who, until) if not written and _FACE_RX.search(question or "") else None
+            gap = None if written else unheld(question, lines, face)
             kept = None if written else not_kept(question)
             if kept and not gap:
                 gap = kept.replace("; nothing is guessed.", "; the nearest facts it has follow.")
