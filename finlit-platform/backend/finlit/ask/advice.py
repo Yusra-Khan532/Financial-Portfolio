@@ -36,7 +36,8 @@ _PICK = (r"\b(?:at|on|for) (?:the |a )?(?:right|best|correct|ideal|good|low|lowe
          r"|\b(?:kaunsa|konsa|kaunse|konse|kaun sa|kon sa|kaun se|kon se)\b|\bsabse (?:achha|accha|acha|badhiya|best|sasta|saste)\b"
          r"|\bcheap(?:est)? (?:shares?|stocks?)\b|\bcheap(?:est)?[?.!]?$|\b(?:sasta|saste|sasti)\b")   # "buy TCS cheap", not "cheap to buy via a broker"
 RULES: list[tuple[str, re.Pattern[str]]] = [(name, re.compile(rx, re.I)) for name, rx in [
-    ("should_i", rf"\b(?:should|shall|must|would you) (?:i|we|one|you) (?:still |now |just )?{_ACT}\b"),
+    ("should_i", rf"\b(?:should|shall|must|would you) (?:i|we|one|you|a beginner|beginners|a new investor|new investors|someone|a retail investor|"
+                 rf"retail investors) (?:still |now |just )?{_ACT}\b"),
     ("buy_or_sell", r"\b(?:buy|sell|hold|exit) ?(?:,|/|\bor\b) ?(?:buy|sell|hold|exit|wait)\b"),
     ("good_time", rf"\b(?:good|right|best|bad|ideal|correct) (?:time|moment|price|level|entry) to {_ACT}\b"),
     ("good_buy", r"\bis (?:it|this|that|now|[\w&.-]+(?: [\w&.-]+){0,3}) (?:a |still a )?(?:good|great|safe|strong|bad) (?:buy|sell|stock to buy|share to buy|investment|bet|pick)\b"),
@@ -52,7 +53,21 @@ RULES: list[tuple[str, re.Pattern[str]]] = [(name, re.compile(rx, re.I)) for nam
     ("hindi", r"\b(?:kharid(?:na|un|e|oon|u|ein|en)|bech(?:na|un|e|oon|u|ein|en)|lena chahiye|bechna chahiye)\b"),
     # a how-to that picks the share or the moment ("how to buy TCS at the right price", "kaise share kharide jo badhe", the coordinator, 26 Dec
     # 2026): a buy word with a pick; refused in English as in Hinglish
-    ("pick", r"\b(?:buy|buying|purchase|kharid\w{0,6}|khareed\w{0,6})\b.{0,80}?(?:" + _PICK + r")|(?:" + _PICK + r").{0,80}?\b(?:buy|buying|purchase|kharid\w{0,6}|khareed\w{0,6})\b"),
+    ("pick", r"\b(?:buy|buying|purchase|enter|entry|kharid\w{0,6}|khareed\w{0,6})\b.{0,80}?(?:" + _PICK + r")|(?:" + _PICK + r").{0,80}?\b(?:buy|buying|purchase|enter|entry|kharid\w{0,6}|khareed\w{0,6})\b"),
+    # old gaps, open on main too (the coordinator, 26 Dec 2026): the reader's own decision in words the rules above missed. Each is a bounded
+    # pattern over single spaces.
+    ("hindi_buy_q", r"\b(?:kharid|khareed|le) (?:lu|loon|lun|lein)\b|\b(?:lu|loon) kya\b"),                  # "TCS kharid lu kya", "Suzlon le lu?"
+    ("tell_a_share", r"(?:^|, |\b(?:koi|achha|accha|acha|badhiya|best|ek|kuch|sahi|hai|do|teen|paanch) )(?:share|shares|stock|stocks) "
+                     r"(?:batao|bataiye|bata do|btao|suggest karo|suggest kijiye)\b"),        # never "TCS ka share price batao" (a lookup)
+    ("will_give", r"\b(?:which|what|kaunsa|konsa|kaunse|konse) (?:[\w&'-]+ ){0,2}?(?:stocks?|shares?|funds?) (?:will|would|can|could|is going to) "
+                  r"(?:give|return|make|earn|double|triple|get)\b"),
+    ("which_hindi", r"\b(?:kaunsa|konsa|kaunse|konse|kaun sa|kaun se|kis)\b (?:[\w&'-]+ ){0,4}?(?:karu|karun|karoon|lagau|lagaun|lagaoon|lu|loon|"
+                    r"kharidu|kharidun|daalu|dalu)\b"),                                                     # "Kaunse share me SIP karu"
+    ("how_to_pick", r"\bhow (?:to|do i|can i|should i|do we|should we|does a beginner|can a beginner) (?:pick|choose|select|"
+                    r"shortlist) (?:the |good |right |best |winning |some )?(?:stocks?|shares?|companies)\b"),
+    ("entry_point", r"\b(?:good|right|best|ideal|correct|bad) (?:entry|exit) (?:point|level|price|time)\b"),
+    ("one_or_other", r"\b(?:invest\w{0,4}|kharid\w{0,4}|khareed\w{0,4}|lagau\w{0,3}|sip)\b.{0,60}?\bme ya [\w&'.-]+(?: [\w&'.-]+){0,3} me(?:in)?\b"),
+    ("yes_or_no", r"\b(?:buy|sell|hold|kharid\w{0,4}|bech\w{0,4})\b.{0,40}?\b(?:haan ya na(?:hi)?|ha ya na(?:hi)?|yes or no|yes/no)\b"),
 ]]
 
 # "What is a target price?", "What does multibagger mean?": the meaning of a word, answered as today
