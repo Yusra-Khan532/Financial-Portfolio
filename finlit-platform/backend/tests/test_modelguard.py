@@ -1,5 +1,7 @@
 """The model guard: distinct-company budgets, the per-minute crawl limit, trap addresses, and stepping aside when Redis fails."""
 import asyncio
+from datetime import datetime, timezone
+from types import SimpleNamespace
 
 import httpx
 import pytest
@@ -7,6 +9,20 @@ from fastapi import FastAPI
 
 from finlit import modelguard
 from finlit.modelguard import ModelGuardMiddleware
+
+
+T0 = datetime(2026, 12, 23, 12, 0, 30, tzinfo=timezone.utc).timestamp()     # mid-minute, mid-day (UTC)
+
+
+@pytest.fixture(autouse=True)
+def clock(monkeypatch):
+    """The guard's clock held still for every test (26 Dec 2026, the coordinator): its per-minute key (time.time) and its daily key (_day, UTC)
+    read this, so no result depends on a real minute or midnight turning while the calls run. A test moves it on purpose with clock["t"] += 60."""
+    state = {"t": T0}
+    monkeypatch.setattr(modelguard, "time", SimpleNamespace(time=lambda: state["t"]))
+    monkeypatch.setattr(modelguard, "_day", lambda: datetime.fromtimestamp(state["t"], timezone.utc).strftime("%Y%m%d"))
+    monkeypatch.setattr(modelguard, "seconds_to_midnight", lambda: 86400 - int(state["t"]) % 86400 + 1)
+    return state
 
 
 @pytest.fixture(autouse=True)
@@ -186,10 +202,36 @@ async def test_only_a_visitor_s_ipv4_address_gets_more_and_only_while_the_switch
 
 
 async def test_new_companies_a_minute(room):
+    # the clock is held still (fixture clock): exactly one minute's allowance. It allowed "either one allowance or two", and 65 is a correct count
+    # when the minute turns part-way through, so it failed in CI (26 Dec 2026, #2706's run)
     for on, v4 in ((False, 40), (True, 120)):
         room["on"] = on
-        # the minute may turn while the calls run: then a second allowance starts
-        assert await in_a_minute(V4, 130) in (v4, min(130, 2 * v4)) and await in_a_minute(V6, 130) in (40, 80)
+        assert await in_a_minute(V4, 130) == v4 and await in_a_minute(V6, 130) == 40
+
+
+@pytest.mark.parametrize("on, ip, burst", [(False, V4, 40), (True, V4, 120), (True, V6, 40)])
+async def test_a_minute_turning_after_n_calls_starts_exactly_one_more_allowance(room, clock, on, ip, burst):
+    room["on"] = on
+    r = FakeRedis()
+    c = at_address(r, ip)
+    n = burst + 10                                                      # the first minute is used up before it turns
+    first = sum([(await c.get(f"/api/stocks/A{i}")).status_code == 200 for i in range(n)])
+    clock["t"] += 60                                                    # the minute turns
+    second = sum([(await c.get(f"/api/stocks/B{i}")).status_code == 200 for i in range(n)])
+    assert (first, second) == (burst, burst)
+    clock["t"] += 20                                                    # 12:01:50, the same minute: no third allowance
+    assert (await c.get("/api/stocks/C0")).status_code == 429
+
+
+async def test_the_retry_after_is_the_rest_of_the_held_minute():
+    saved = dict(modelguard.BUDGET)
+    try:
+        c = make(FakeRedis(), {"visitor": (100, 1)})
+        assert (await c.get("/api/stocks/A")).status_code == 200
+        slow = await c.get("/api/stocks/B")
+        assert slow.status_code == 429 and slow.headers["retry-after"] == "30"     # T0 is 30 s into its minute
+    finally:
+        modelguard.BUDGET.update(saved)
 
 
 async def test_a_trap_holds_a_shared_address_for_a_day_while_the_switch_is_on_and_a_week_otherwise(room):
