@@ -1826,6 +1826,13 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
         card = passes_guard(regime_card(question))
     if card is None:
         card = await glossary_answer(gw, question)
+    if card is None:                          # B3 (26 Dec 2026, M9 Q16): what promoter pledges and sales tell, with the latest cases filed
+        try:
+            from .pledgecard import pledge_card
+            card = passes_guard(await pledge_card(gw, question, page_symbol))
+        except Exception as e:
+            log.warning("ask cards: the pledge card was not read (%s)", type(e).__name__)
+            card = None
     if card is None and page_symbol:          # B3 (22 Dec 2026): figures FinLit holds only for a company, for the page's company (ask/pagecards.py)
         card = await page_card(gw, question, page_symbol, store)
     if card is None:                          # B3 (23 Dec 2026): institutions' holding of one named company, no page needed
