@@ -2492,10 +2492,12 @@
   {
    "id": "r6",
    "rule": "ODR timelines and fees: MII review 21 days; conciliation 21(+10) days; award 30(+30) days; no registration fee; conciliation fee borne by market participant; 100% admissible claim deposit by market participant. Text as updated to December 2023; the master circular does not say which paragraph changed on which update.",
-   "instrument": "Master Circular SEBI/HO/OIAE/OIAE_IAD-3/P/CIR/2023/195 dated July 31, 2023 (as updated August 04, December 20 and December 28, 2023)",
-   "effective": "2023-07-31",
+   "instrument": "Master Circular SEBI/HO/OIAE/OIAE_IAD-3/P/CIR/2023/195 dated July 31, 2023 (as updated August 04, December 20 and December 28, 2023); dated here by the consolidated text that carries it",
+   "effective": "2023-12-28",
    "source": "s2",
-   "applies_to": "parties to ODR disputes, MIIs, conciliators and arbitrators"
+   "applies_to": "parties to ODR disputes, MIIs, conciliators and arbitrators",
+   "effective_basis": "consolidated",
+   "other_dates": "the ODR master circular first issued 31 July 2023, as updated: the date of the circular, given in the instrument, not a verified start"
   },
   {
    "id": "r7",
@@ -2618,10 +2620,12 @@
   {
    "id": "r19",
    "rule": "IA deposit slabs (₹1 lakh to ₹10 lakhs by client count) lien-marked to IAASB.",
-   "instrument": "Circular dated August 12, 2025 (consolidated in IA master circular para 1(iv))",
-   "effective": "2025-08-12",
+   "instrument": "Circular dated August 12, 2025 (consolidated in IA master circular para 1(iv)); dated here by the consolidated text that carries it",
+   "effective": "2026-02-06",
    "source": "s4",
-   "applies_to": "investment advisers"
+   "applies_to": "investment advisers",
+   "effective_basis": "consolidated",
+   "other_dates": "the circular dated 12 August 2025, as footnoted in the IA master circular: the date of the circular, given in the instrument, not a verified start"
   },
   {
    "id": "r20",
@@ -2660,10 +2664,12 @@
   {
    "id": "r24",
    "rule": "Execution Only Platforms for direct plans of mutual funds: Category 1 (AMFI-registered, agent of AMCs) and Category 2 (stock broker in EOP segment, agent of investor).",
-   "instrument": "Circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2023/86 (Master Circular for Mutual Funds Chapter 19)",
-   "effective": "2023-06-13",
+   "instrument": "Circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2023/86 dated 13 June 2023 (Master Circular for Mutual Funds Chapter 19); dated here by the consolidated text that carries it",
+   "effective": "2026-03-20",
    "source": "s40",
-   "applies_to": "Execution Only Platforms for direct plans of mutual funds"
+   "applies_to": "Execution Only Platforms for direct plans of mutual funds",
+   "effective_basis": "consolidated",
+   "other_dates": "circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2023/86 dated 13 June 2023, as footnoted in the Master Circular for Mutual Funds: the date of the circular, given in the instrument, not a verified start"
   },
   {
    "id": "r25",
