@@ -215,9 +215,8 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
     out["ret_1y_total"] = _n((rets.get("1Y") or {}).get("total"))
 
     # ---------------- valuation
-    if held_back or profile.get("marketCapSource") == "filing":    # a report built before the count was settled still holds the provider's multiples
-        latest = {k: v for k, v in latest.items() if k not in settled_shares.MULTIPLES
-                  or (not held_back and ((ratios.get("latest") or {}).get(k) or {}).get("rule") != "finedge")}
+    if held_back or (settled_shares.covers(profile.get("symbol")) and not settled_shares.built(profile, profile.get("symbol"))):
+        latest = {k: v for k, v in latest.items() if k not in settled_shares.MULTIPLES}      # multiples of a report built before the count was settled
     pe, pb, ps = latest.get("pe"), latest.get("pb"), latest.get("ps")
     out.update(pe=pe, pb=pb, ps=ps, pfcf=latest.get("pfcf"), ev_ebitda=latest.get("ev_ebitda"), dividend_yield=latest.get("dividend_yield"),
                dividend_payout=latest.get("dividend_payout"))

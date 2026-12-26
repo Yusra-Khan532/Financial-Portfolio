@@ -17,12 +17,15 @@ To end a row, delete it: the provider's figure is used again from the next quote
 """
 from __future__ import annotations
 
+import hashlib
+import json
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, Optional, Tuple
 
 IST = timezone(timedelta(hours=5, minutes=30))
 PRICE_LOW, PRICE_HIGH = 0.6, 1.7      # a 1:1 bonus halves the price; a real move of this size is worth a look as well
+REWORK = "Being worked out again on the share count from the company's filing."
 CHECKING = "Not available, being checked: the share count behind this company's market value could not be settled from its filings yet."
 MULTIPLES = ("pe", "pb", "ps", "pfcf", "ev_ebitda")
 
@@ -70,6 +73,13 @@ def value(symbol: Any, price: Any, today: Optional[date] = None) -> Optional[Tup
     return round(p * r.full / 1e7, 2), "filing", words + (f"; without {_lakh(r.partly)} partly paid rights shares." if r.partly else ".")
 
 
+def built(profile: Any, symbol: Any) -> bool:
+    """Was this stored report BUILT on the row's count (snapshot.build notes it in the profile)? A report whose price alone was refreshed since was not:
+    every multiple in it, the provider's and FinLit's own, still rests on the count that was set aside. Pure."""
+    r = ROWS.get(str(symbol or "").upper())
+    return bool(r and r.full and isinstance(profile, dict) and profile.get("marketCapShares") == r.full)
+
+
 def on_quote(quote: Dict[str, Any], symbol: Any, today: Optional[date] = None) -> Dict[str, Any]:
     """The quote with its settled market value (None while it is being checked); the same object for every other company. Pure."""
     if not quote or not covers(symbol):
@@ -111,3 +121,36 @@ def on_ratios(view: Dict[str, Any], symbol: Any, price: Any, today: Optional[dat
     for k in ("market_cap", *MULTIPLES):
         latest.pop(k, None)
         blanks[k] = words
+
+
+def guard_body(section: str, body: bytes, etag: str, symbol: Any, summary: Optional[bytes] = None, today: Optional[date] = None) -> Tuple[bytes, str]:
+    """A stored summary or ratios section as served (store.get_section): a report stored before the row, or before the row turned into "checking", follows
+    it at once, not only at the next price change or rebuild. The stored row stays as it is; the etag changes only when the body did. Every multiple in a
+    report not built on the settled count (built) is blank with REWORK until the rebuild. `summary`: the stored summary, for the price. Pure."""
+    if not covers(symbol) or section not in ("summary", "ratios"):
+        return body, etag
+    old = json.loads(bytes(body))
+    new = json.loads(bytes(body))
+    if section == "summary":
+        on_summary(new, symbol, today)
+        checking = (new.get("profile") or {}).get("marketCapSource") == "checking"
+        for m in new.get("keyMetrics") or []:
+            if isinstance(m, dict) and m.get("key") in MULTIPLES and (checking or not built(old.get("profile"), symbol)):
+                m["value"] = None
+    else:
+        summ = json.loads(bytes(summary)) if summary else {}
+        price = (summ.get("quote") or {}).get("price")
+        latest = new.setdefault("latest", {})
+        cap, source, words = value(symbol, price, today)        # type: ignore[misc]
+        if source == "filing" and not built(summ.get("profile"), symbol):
+            for k in MULTIPLES:
+                if latest.pop(k, None) is not None:
+                    new.setdefault("blanks", {})[k] = REWORK
+            if isinstance(latest.get("market_cap"), dict):
+                latest["market_cap"].update(value=cap, rule="filing", note=words)
+        elif source == "checking":
+            on_ratios(new, symbol, price, today)
+    if new == old:
+        return body, etag
+    out = json.dumps(new, ensure_ascii=False, separators=(",", ":")).encode()
+    return out, f"{etag}-{hashlib.sha1(out).hexdigest()[:8]}"      # nosec B324 - cache validator, not security

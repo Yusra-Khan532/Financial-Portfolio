@@ -111,7 +111,7 @@ def test_a_report_stored_before_the_row_follows_at_the_next_price(rows, reliance
         assert s["summary"]["quote"]["marketCapCr"] == s["summary"]["profile"]["marketCapCr"] == cap and s["summary"]["profile"]["marketCapSource"] == source
         assert next(x for x in s["summary"]["keyMetrics"] if x["key"] == "market_cap")["value"] == cap
         m = screener_compute.compute(s)
-        assert m.get("market_cap") == cap and m.get("pb") is None and m.get("ps") is None    # the provider's multiples wait, blank, for the rebuild
+        assert m.get("market_cap") == cap and not any(m.get(k) for k in SS.MULTIPLES)    # the provider's multiples wait, blank, for the rebuild
         live = livequote.overlay(s["summary"]["quote"], {"price": 210.0, "previousClose": 200.0, "asOf": "2999-01-01T10:00:00+05:30"})
         assert live["marketCapCr"] == (2100.0 if cap else None)                # the header between two runs
 
@@ -120,3 +120,60 @@ def test_a_row_that_ended_leaves_no_words_behind():
     s = {"quote": {"price": 10.0, "marketCapCr": 50.0}, "profile": {"symbol": "ZZOLD", "marketCapCr": 40.0, "marketCapSource": "filing", "marketCapNote": "old"}}
     worker.one_market_cap(s)
     assert s["profile"] == {"symbol": "ZZOLD", "marketCapCr": 50.0, "marketCapSource": "quote"}
+
+
+def _raw(x):
+    return json.dumps(x, default=str).encode()
+
+
+@pytest.mark.parametrize("sym,cap,source", [("ZZSET", 2000.0, "filing"), ("ZZCHK", None, "checking")])
+def test_a_stored_report_follows_the_row_the_moment_it_is_read(rows, reliance_bundle, sym, cap, source):
+    """The first read after the deploy, and the morning a settled row turns into "checking": no price has changed and nothing was rebuilt yet."""
+    s = _page(reliance_bundle, "ZZPLAIN")
+    s["summary"]["profile"]["symbol"] = sym
+    s["summary"]["quote"].update(price=200.0, previousClose=199.0, marketCapCr=6372.0)
+    raw = _raw(s["summary"])
+    body, etag = SS.guard_body("summary", raw, "e1", sym)
+    got = json.loads(body)
+    assert got["quote"]["marketCapCr"] == got["profile"]["marketCapCr"] == cap and got["profile"]["marketCapSource"] == source and etag != "e1"
+    assert all(m["value"] is None for m in got["keyMetrics"] if m["key"] in SS.MULTIPLES)      # the provider's and FinLit's own: both on the old count
+    live = livequote.overlay(got["quote"], {"price": 210.0, "previousClose": 200.0, "asOf": "2999-01-01T10:00:00+05:30"})
+    assert live["marketCapCr"] == (2100.0 if cap else None)                                   # the header's live price
+    view = json.loads(SS.guard_body("ratios", _raw(s["ratios"]), "e1", sym, raw)[0])
+    assert view["latest"].get("market_cap", {}).get("value") == cap and not set(SS.MULTIPLES) & set(view["latest"])
+    assert {k: view["blanks"][k] for k in ("pe", "pb", "ev_ebitda")} == dict.fromkeys(("pe", "pb", "ev_ebitda"), SS.REWORK if cap else SS.CHECKING)
+    # the quote job has priced it since, but nothing was rebuilt: the multiples stay blank
+    s["summary"]["profile"].update(marketCapSource="filing", marketCapCr=2000.0)
+    later = json.loads(SS.guard_body("ratios", _raw(s["ratios"]), "e1", sym, _raw(s["summary"]))[0])
+    assert not set(SS.MULTIPLES) & set(later["latest"])
+    # a second read of the same gives the same, and a rebuilt report is served as it was built
+    assert SS.guard_body("summary", raw, "e1", sym) == (body, etag)
+    built = _page(reliance_bundle, sym)
+    for sec in ("summary", "ratios"):
+        b = _raw(built[sec])
+        assert json.loads(SS.guard_body(sec, b, "e2", sym, _raw(built["summary"]))[0]) == json.loads(b), sec
+
+
+def test_no_other_company_or_section_is_read_or_changed(rows):
+    assert SS.guard_body("summary", b"not json", "e", "RELIANCE") == (b"not json", "e")
+    assert SS.guard_body("financials", b"not json", "e", "ZZSET") == (b"not json", "e")
+
+
+@pytest.mark.asyncio
+async def test_the_store_and_the_portfolio_serve_it(rows, reliance_bundle):
+    from finlit import portfolio_overview
+    from finlit.store import Store
+    s = _page(reliance_bundle, "ZZPLAIN")
+    s["summary"]["profile"]["symbol"] = "ZZSET"
+    s["summary"]["quote"].update(price=200.0, marketCapCr=6372.0)
+
+    class Fake:
+        async def _section_stored(self, symbol, statement, section):
+            return (_raw(s[section]), "e")
+    got = {sec: json.loads((await Store.get_section(Fake(), "ZZSET", "standalone", sec))[0]) for sec in ("summary", "ratios")}
+    assert got["summary"]["profile"]["marketCapCr"] == got["ratios"]["latest"]["market_cap"]["value"] == 2000.0
+    parts = {"summary": {"quote": s["summary"]["quote"], "profile": s["summary"]["profile"]}}
+    assert portfolio_overview.holding("ZZSET", parts, None, False)["marketCapCr"] == 2000.0
+    parts["summary"]["profile"] = {**s["summary"]["profile"], "symbol": "ZZCHK"}
+    assert portfolio_overview.holding("ZZCHK", parts, None, False)["marketCapCr"] is None
+    assert parts["summary"]["quote"]["marketCapCr"] == 6372.0                                  # the caller's own copy is untouched
