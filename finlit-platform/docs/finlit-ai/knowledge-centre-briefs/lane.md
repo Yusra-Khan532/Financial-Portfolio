@@ -52,3 +52,10 @@ LESSONS FROM THE CHECKS OF K085-K087 (KC-3, 24 Dec 2026)
 - Run the retrieval guards with the finished pilots loaded beside your documents (fresh copies from their branches), not alone only: K039
   and K085 each passed alone but together tipped MFD-17 in test_learn_pieces_gold_873, through K085's heading "Fresh money and exit money".
   A heading with "exit", "load", "direct", "regular", "growth" or "IDCW" is worth that run (KC-3, 26 Dec 2026).
+- Three faults KC-1's checkers found most often across K040 to K045 (26 Dec 2026), for every lane:
+  1. One start date per rule: a rule that joins two duties begun on different dates is split (the ETF exemption from the 10% company
+     limit began 5 March 2021, not 1999; redemption limits applied from 31 May 2016 to new schemes and 1 July 2016 to existing ones).
+  2. A rule carries its scope: who it applies to and who is left out (the two-tier benchmark from 1 December 2021 is for growth and
+     equity oriented schemes; passive-breach timelines leave out index funds, ETFs and overnight funds).
+  3. A date is cited only to a source that prints it (26 August 2026 is printed only in Master Circular para 3.8.9).
+  Also: every printed total or average a reader sees has its calc; never write that every figure was run in kcalc unless it was.
