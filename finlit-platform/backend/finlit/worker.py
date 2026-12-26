@@ -707,6 +707,7 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
                 # but older price; it is never written over the price held (stale with its own time is right, an older price is wrong)
                 log.warning("quote fallback for %s is not newer than the price held (%s vs %s); kept", symbol, live.get("asOf"), old.get("asOf"))
                 return
+            live = market.newest_count(live, live, old)      # task #935: a fallback without a market value moves the held one, never leaves it beside a new price
         if not live.get("price"):
             return
         nonlocal priced_n
