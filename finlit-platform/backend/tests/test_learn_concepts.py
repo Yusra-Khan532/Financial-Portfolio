@@ -158,7 +158,24 @@ FEWER_PLACES = {"How can someone in India invest in US stocks, and what are the 
                 "How do I apply for an IPO through UPI, and how is allotment decided?": 3,
                 # B94's own FAQ answer and payoffs section first and second; B61 (volatility spikes and option sellers) is on the same subject and
                 # takes the next three places
-                "What do delta, gamma, theta and vega tell me about an option?": 3}
+                "What do delta, gamma, theta and vega tell me about an option?": 3,
+                # The beginners' batch (26 Dec 2026), measured on a fresh seed: each new FAQ's own answer is first (BEGINNER_FIRST below), and
+                # the other places go to held docs on the same subject, so the doc holds two of six. B98: a share, NSE and BSE, and a first share
+                # share their words with the capital-markets industry docs (exchanges, brokers, depositories), which take the next four places
+                "What is a share, and what do I own when I buy one?": 2,
+                "What is the difference between NSE and BSE?": 2,
+                "How do I buy my first share: demat, trading account and broker?": 2,
+                # B99's diversification answer and its explainer first and second; the Diversified industry docs (retail, commercial services,
+                # FMCG) share "diversify", a rare word once stemmed, and take the rest
+                "Why should I diversify, and how does it lower risk?": 2,
+                # B90's inflation answer and its real-return answer first and second; B99 (saving, risk and return) is on the same subject
+                "What is inflation, and why does it eat into savings?": 2,
+                # B91's deposit answer and its mutual fund answer first and second; B99, B88 (deposit insurance), B49 and the Banks FAQ follow
+                "What is a fixed deposit, and how is it different from a debt fund?": 2,
+                # B91's SIP answer and its SIP-or-lump-sum answer first and second; D08, D20 and B25 (SIP flows) share "SIP", a rare word
+                "What is a SIP?": 2}
+# The beginners' batch: a member's first questions; each one's own answer must come FIRST in Learn search, not only in the first three
+BEGINNER_FIRST = {q for asked in ASKED.values() for k, q in asked.items() if k.startswith("BEG-")}
 # Dated meeting schedules a doc lists ("Meeting calendar"): every date is written in the doc; once all have passed, the year's schedule is spent
 CALENDARS = {
     "B42": {"FOMC 2027": [(1, 27), (3, 17), (4, 28), (6, 9), (7, 28), (9, 15), (10, 27), (11, 17)],
@@ -218,6 +235,7 @@ def test_the_members_questions_are_asked_word_for_word_and_answered(doc_id):
 
 @pg
 async def test_each_question_finds_its_own_answer_first_in_learn_search(store):  # noqa: F811
+    assert len(BEGINNER_FIRST) == 13
     got = await _seed(store)
     assert got["held"] == 0
     async with store.pool.acquire() as conn:
@@ -231,6 +249,8 @@ async def test_each_question_finds_its_own_answer_first_in_learn_search(store): 
                 # the heading as a reader sees it: the index keeps "F&amp;O" as the page writes it (B94's REG-01; reported for a search fix)
                 assert any(p["doc_id"] == doc_id and html.unescape(p["heading"]) == q for p in top[:3]), (q, [p["piece"] for p in top])
                 assert sum(p["doc_id"] == doc_id for p in top) >= FEWER_PLACES.get(q, 4), (q, [p["piece"] for p in top])
+                if q in BEGINNER_FIRST:
+                    assert top[0]["doc_id"] == doc_id and html.unescape(top[0]["heading"]) == q, (q, [p["piece"] for p in top])
 
 
 def test_no_concept_doc_serves_figures_past_their_next_release():
