@@ -7,6 +7,7 @@ price, the last close since, the symbols, the offer document's timetable, face v
 price to earnings at the issue price, what the money is for, the lead managers and registrar, links to the offer documents and the company report,
 and the glossary entries of the words used. Never the grey market premium or a verdict (the record carries both for other screens). Made-up data."""
 import html
+import json
 import re
 from collections import Counter
 
@@ -114,3 +115,11 @@ async def test_the_ipo_route_still_answers_when_the_record_has_no_details(site):
     r = await site.get("/ipo/1913")
     assert r.status_code == 200 and "<h1>Example Containers IPO</h1>" in r.text and "GMP" not in r.text
     assert "Shares are bid for in lots" not in r.text or "lots of" in r.text
+
+
+def test_no_grey_market_figure_anywhere_in_the_page_sent_to_crawlers():
+    """Task #931: new issues keep their GMP in the record for the app; the server's text, its title, description and structured data never carry it."""
+    for r in (UPCOMING, LISTED, {**UPCOMING, "gmp": 987.65, "gmpPct": 43.21, "status": "open"}):
+        p = seo.render_ipo(BASE, r["id"], r)
+        sent = json.dumps({k: str(v) for k, v in vars(p).items()}) if hasattr(p, "__dict__") else str(p)
+        assert not re.search(r"grey market|\bGMP\b|987\.65|43\.21", sent, re.I)
