@@ -43,8 +43,8 @@ describe("outside AI on: the legal pages' warning, and a confirmation before swi
     api.body = body(true);
     render(<QueryClientProvider client={new QueryClient()}><AiModes /></QueryClientProvider>);
     expect((await screen.findByRole("alert")).textContent).toBe(AI_OUTSIDE_WARNING);
-    expect(AI_OUTSIDE_WARNING).toBe("The Privacy and Disclosures pages say FinLit AI's answers are built from FinLit's own data and handled on FinLit's own server. "
-      + "Switch outside AI off, or change those pages first.");
+    expect(AI_OUTSIDE_WARNING).toBe("The Privacy page says that questions in the FinLit AI chat and on the Global Desk may be sent to an outside AI service, and that account data is never sent. "
+      + "Every other feature must stay on Local. Set a daily budget first.");
     cleanup();
     api.body = body(false);
     render(<QueryClientProvider client={new QueryClient()}><AiModes /></QueryClientProvider>);
