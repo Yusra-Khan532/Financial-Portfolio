@@ -59,3 +59,10 @@ LESSONS FROM THE CHECKS OF K085-K087 (KC-3, 24 Dec 2026)
      equity oriented schemes; passive-breach timelines leave out index funds, ETFs and overnight funds).
   3. A date is cited only to a source that prints it (26 August 2026 is printed only in Master Circular para 3.8.9).
   Also: every printed total or average a reader sees has its calc; never write that every figure was run in kcalc unless it was.
+- Rule dates the audit cannot see (26 Dec 2026), for every checker:
+  1. A master circular's footnote ("Inserted vide circular ... dated X") gives the circular's issue date, not the rule's start. Open the
+     circular for its own start (KC-3: CIR/CFD/DIL/2/2011 of 16 May 2011 applies to prospectuses filed on or after 15 June 2011). If it
+     is not read, date the rule "consolidated" by the text held and keep the circular's date in the instrument.
+  2. "With immediate effect", "implement immediately" or no start at all: basis "issue", dated by the circular cited as the source.
+  3. other_dates is not printed: any older start goes in the rule or its instrument (the audit now checks full dates).
+  4. Every rule has applies_to, in the words of its source; a changed date is re-read and recorded (old, new, page, quote).
