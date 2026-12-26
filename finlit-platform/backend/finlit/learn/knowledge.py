@@ -668,6 +668,17 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
         if want and want not in all_text:
             err.append(f"calc: {c.get('id')}: its result {want!r} is not quoted in the text")
 
+    # the summary's lead answers the title's question first, in plain words; the key figure second (the coordinator, 26 Dec 2026). A figure, a
+    # date or a year in the first sentence is listed for the checker, who reads every lead anyway: a lead with no digit is not thereby a pass
+    summ = next((s for s in secs if s.get("key") == "summary"), None)
+    if summ and summ.get("lead"):
+        first = re.split(r"(?<=[.!?])\s+(?=[A-Z₹\"'‘“])", summ["lead"].strip(), maxsplit=1)[0]
+        if re.search(r"\d", first):
+            warn.append(f"lead_first: the summary's first sentence carries a figure or date ({first[:90]}...): answer the title's question in"
+                        f" plain words first, the key figure second")
+        if len(summ["lead"].split()) > 60:
+            warn.append("lead_first: the summary's lead is longer than 60 words")
+
     # figures: every figure in the text is a fact, a calc input or result
     known = _known_numbers(doc)
     for s in secs:
