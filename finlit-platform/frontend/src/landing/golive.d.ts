@@ -10,6 +10,8 @@ export type GoLiveOptions = {
   /** task #411: true keeps the plan table at five columns with the combined plan as a separate card under it (/plans); the landing page shows the
    *  combined plan as the table's sixth column */
   combinedCard?: boolean;
+  /** task #926: the redesigned landing page and plans view (landing/r926); /plans leaves it out and stays as it was */
+  redesign?: boolean;
   /** task #542 (item 15): a signed-in member's start buttons read "Go to dashboard" and go there instead of to sign-up */
   signedIn?: boolean;
   /** task #631 H11: signed in, a plan's Notify me calls this with the plan's key (lib/account notifyPlan) and the button then reads "We'll email you

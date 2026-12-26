@@ -78,7 +78,7 @@ Not touched: desktop layouts (everything new sits under 860 px or in new phone-o
 Opening the site on a phone showed Markets today, and a member's Home tab opened the dashboard. The owner: "first the person should go on the
 landing page. After that, from there should be option to go on dashboard". Now `/` is the landing page at every width and the Home tab opens it
 for everyone; on a phone the landing starts with its doors: "Continue to your dashboard" (members), then Markets today, Find a company and
-Screener. Markets today stays at `/markets`, the Markets tab. The installed app's launch screen has the logo animation's own cream background.
+Screener. Markets today stays at `/markets`, the Markets tab. Since task #926 the doors are part of the page's own markup (`landing/r926/page.html`). The installed app's launch screen has the logo animation's own cream background.
 
 ## Change of 25 Nov 2026: faults from the phone audit, and an honest free account
 

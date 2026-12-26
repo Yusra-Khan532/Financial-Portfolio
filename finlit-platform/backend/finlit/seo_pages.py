@@ -47,18 +47,37 @@ PATH_LINKS: Tuple[Tuple[str, str, str], ...] = tuple(
     for x in json.loads((Path(__file__).with_name("data") / "learning_paths.json").read_text(encoding="utf-8"))["paths"])
 
 
+# Task #667: the place of the second copy of the database backups, as the privacy notice names it. None: there is no such copy and the text names none.
+# The same line is in frontend/src/content/secondBackup.ts; tests/test_privacy_hosting_700.py keeps the two equal.
+# >>> FILL IN with that one, for example: {"by": "Provider Ltd", "where": "City, Country", "days": 35}
+SECOND_COPY = None
+
+
+def second_copy_text(c) -> Tuple[str, str]:
+    """What it adds to "Who sees it" and to "Where it is stored"."""
+    return ("", "") if not c else (f" {c['by']} also keeps a copy of the database backups.",
+                                   f" Once a day one backup copy is also sent, over an encrypted connection, to storage run by {c['by']} in {c['where']}, and deleted there after {c['days']} days.")
+
+
 TEXT: Dict[str, PageText] = {
     "": PageText(
         "The FinLit home page is the front door to the site's research on Indian stocks and mutual funds. A visitor can look up a company they own, watch a short tour of the live site, see example readings from FinLit Prism and Mutual Fund Score, browse the tools area by area and compare the plans.",
         (
             ("Check a company you own", ("A search box takes a company's name, with quick picks for Reliance, HDFC Bank, Infosys and ITC.", "Beside it: Start free, See a sample company report and Watch FinLit in 40 seconds, a tour of the live site.", "The line under it reads: Updated after every market close · Information only · Not investment advice.",)),
+            ("Your research lives in ten places. The answer lives in none.", ("Six everyday research problems, such as scattered tools, funds that are hard to compare and filings that get buried, each next to what FinLit gives instead.",)),
+            ("Every company and fund, scored and explained.", (
+                "FinLit Prism: a company score on 4 Fundamental Areas (Growth, Valuation, Quality, Risk), with 2 Technical Views kept apart, shown on an example of Reliance Industries.",
+                "Mutual Fund Score: one fund score from Performance, Risk, Cost and Quality against similar funds, shown on an example fund; it describes the past, not a forecast.")),
+            ("A score you can trust explains itself.", ("A table sets an AI chatbot rating and a typical platform score beside FinLit Prism and Mutual Fund Score: the method, the sector context, the years of data and how much of the working is shown.",)),
+            ("Your money deserves an answer you can check.", ("FinLit AI beside standard AI chatbots: the documents and data functions its answers come from, and the check of each figure against its source. It describes and does not advise.",)),
+            ("Life gets busy. FinLit watches what you can’t.", ("Example screens of the Advanced stock screener, All my investments, Alerts, Chart builder, Results, News sentiments, Sector Rotation and the Dashboard. The portfolios and the screener's scores on them are examples.",)),
             ("The platform", ("Tools in six areas: Discover, Company 360, Quant Lab, Track & manage, Follow the market, and Learn & connect; pick one to see its tools and their plans.",)),
-            ("FinLit Prism", ("A company score on 4 Fundamental Areas (Growth, Valuation, Quality, Risk), with 2 Technical Views kept apart, shown on an example of Reliance Industries.",)),
-            ("Mutual Fund Score", ("One fund score from Performance, Risk, Cost and Quality against similar funds, shown on an example fund; it describes the past, not a forecast.",)),
-            ("Where would you like to begin?", ("Four starting points, from Small & mid portfolios to Active stock investor, each opening the plan that fits.",)),
-            ("Start free. Add Prism when you need it.", ("A plan table marking each tool as in the plan, in the plan with a limit, not in the plan, or an Add-on.",)),
+            ("Where would you like to begin?", ("Let’s start opens three starting points: Mutual Funds, Equities and Investment Intelligence, each with the tools it leads to.",)),
+            ("Indian stock research tools, compared.", ("On the Compare page: dated side-by-side articles on the kinds of tools Indian investors use, such as stock screeners, broker apps, fund sites and AI chatbots.",)),
         ),
-        (("See a sample company report", "/stocks/RELIANCE"), ("Open FinLit Prism", "/prism/RELIANCE"), ("Open Mutual Fund Score", "/funds/122639"),)),
+        (("See a sample company report", "/stocks/RELIANCE"), ("Open FinLit Prism", "/prism/RELIANCE"), ("Open Mutual Fund Score", "/funds/122639"),),
+        (("Start free. Add Prism when you need it.", (
+            ("Plans and pricing", "/plans", "on the plans view, four starting points, from Small & mid portfolios to Businesses & teams, and a table that marks each tool as included, with a limit, not included or an add-on."),)),)),
     "companies": PageText(
         "The Companies page on FinLit is an A to Z index of the companies listed on India's exchanges. A visitor picks a letter, sees that letter's companies with their symbol and sector, and opens any name to read its full company report. It also links to the company report search, the stock screener and the glossary.",
         (
@@ -568,8 +587,8 @@ TEXT: Dict[str, PageText] = {
             ("Google Analytics, only if you accept", ("Google Analytics loads only if you choose Accept on the cookie banner, then sets two cookies and receives page, device and approximate location details, never your name, email or account number; Decline or no choice loads nothing from Google, and Cookie settings changes it at any time.",)),
             ("Sign-in", ("You sign in with an email address and a password; only a salted, one-way hash of the password is kept, and administrators also use an authenticator app.",)),
             ("AI assistant", ("FinLit AI's answers, and Global Desk answers, are built from FinLit's own data, filings and reports, with sources; a question, with what it needs from your account to answer it, is handled on FinLit's own server; the notice asks you not to type personal details or account numbers.",)),
-            ("Who sees it", ("The service providers that help run the site (Amazon Web Services and Cloudflare for hosting, MongoDB Atlas for blog content and form messages, Resend and Amazon Web Services for email, and Google for accepted analytics) process data on FinLit's behalf under their standard terms; personal data is not sold.",)),
-            ("Where it is stored", ("FinLit's server and its databases run on Amazon Web Services in Sydney, Australia, so account data is stored outside India; visits pass through Cloudflare's network, blog content and form messages are kept in MongoDB Atlas, and backups are copied over an encrypted connection to a second FinLit server in Sydney.",)),
+            ("Who sees it", ("The service providers that help run the site (Amazon Web Services and Cloudflare for hosting, MongoDB Atlas for blog content and form messages, Resend and Amazon Web Services for email, and Google for accepted analytics) process data on FinLit's behalf under their standard terms; personal data is not sold." + second_copy_text(SECOND_COPY)[0],)),
+            ("Where it is stored", ("FinLit's server and its databases run on Amazon Web Services in Sydney, Australia, so account data is stored outside India; visits pass through Cloudflare's network, blog content and form messages are kept in MongoDB Atlas, and backups are copied over an encrypted connection to a second FinLit server in Sydney." + second_copy_text(SECOND_COPY)[1],)),
             ("Your rights", ("You can ask to access, correct, export or delete your data, or withdraw consent, by writing to contact@finlitventures.com.",)),
             ("Retention", ("Data is kept only as long as the stated purposes or the law require.",)),
         ),

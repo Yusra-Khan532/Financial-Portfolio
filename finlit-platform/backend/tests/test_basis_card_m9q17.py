@@ -45,7 +45,14 @@ def _gw(std=True, con=True):
     return gw
 
 
-@pytest.mark.parametrize("q", [Q17, "Tata Steel standalone vs consolidated results", "What is the difference between Tata Steel's consolidated and standalone profit?"])
+OTHER_WORDINGS = ["Tata Steel standalone vs consolidated results",
+                  "What is the difference between Tata Steel's consolidated and standalone profit?",
+                  "How do Tata Steel's standalone numbers compare with its consolidated numbers?",
+                  "Tata Steel: consolidated versus standalone revenue in the latest quarter",
+                  "Why is Tata Steel's consolidated profit different from its standalone profit?"]
+
+
+@pytest.mark.parametrize("q", [Q17] + OTHER_WORDINGS)
 def test_the_ask(q):
     assert B.asks_basis(q)
 
@@ -78,6 +85,14 @@ async def test_q17_the_meaning_then_the_latest_quarter_side_by_side_with_the_gap
     assert not re.search(r"\b(?:buy|sell|should|better to)\b", c["text"], re.I)
 
 
+@pytest.mark.parametrize("q", OTHER_WORDINGS)
+async def test_the_other_wordings_get_the_same_table(q):
+    C._cache.update(at=0.0, names=[], symbols=set())
+    c = await B.basis_card(_gw(), q)
+    C._cache.update(at=0.0, names=[], symbols=set())
+    assert c is not None and "| Revenue | ₹32,800 Cr | ₹54,000 Cr | ₹21,200 Cr more consolidated |" in c["text"]
+
+
 async def test_one_basis_not_held_gives_no_card():
     C._cache.update(at=0.0, names=[], symbols=set())
     assert await B.basis_card(_gw(std=False), Q17) is None                # never half a table: the written answer
@@ -102,3 +117,8 @@ async def test_the_card_chain_answers_q17_with_this_card(monkeypatch):
     got = await cards.card_for(Store(), _gw(), Q17, ["free"])
     C._cache.update(at=0.0, names=[], symbols=set())
     assert got is not None and got["kind"] == "basis"           # not the Glossary's definition alone, not one basis's results card
+
+
+async def test_with_the_switch_on_the_explainer_never_takes_q17(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    await test_the_card_chain_answers_q17_with_this_card(monkeypatch)
