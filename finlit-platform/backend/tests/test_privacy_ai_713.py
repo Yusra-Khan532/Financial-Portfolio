@@ -9,7 +9,11 @@ default is switched off; a value set by hand is kept; a missing row, and the sta
 to that switch, and the switch's default.
 
 Before 22 Dec the notice named Anthropic (Claude), OpenAI (ChatGPT), Perplexity and Groq as the services that wrote the answers (task #713, which
-had replaced an older claim about Google's Gemini)."""
+had replaced an older claim about Google's Gemini).
+
+26 Dec 2026: the owner approved the wording that says an outside AI service may write the chat's answers, and that the member's name, email,
+phone, watchlist, portfolio, alerts and remembered facts are never sent with it (WRITER W1b, live 25 Dec: ask/owndata.py). The switch tests below
+still pin its default (off): while it is off, no answer goes outside at all."""
 import re
 from pathlib import Path
 
@@ -27,6 +31,19 @@ DISCLOSURES = LEGAL[LEGAL.index("disclosures: {"):]
 PROVIDERS = re.compile(r"\b(Anthropic|OpenAI|Perplexity|Groq|Grok|Gemini|Claude|ChatGPT|GPT-?\d|Llama|Mistral|DeepSeek|SambaNova|OpenRouter|Copilot)\b"
                        r"|generative AI model|outside AI|Google if you use", re.I)
 OWN = "built from FinLit's own data, filings and reports, with sources"
+# The owner approved this wording on 26 Dec 2026 (W1b live: account data never goes to the outside writer). "outside AI" may appear on the two
+# pages only in these two places; every other mention, and every provider or model name, is still refused (PROVIDERS, on the rest of the text).
+APPROVED = ("If you use the FinLit AI chat, its answers are built from FinLit's own data, filings and reports, with sources. Your question, the recent "
+            "messages in that chat and the FinLit data needed to answer it may be sent to an outside AI service, which writes the answer for us. Your "
+            "name, email, phone number, watchlist, portfolio, alerts and the facts you asked FinLit AI to remember are not sent with it; questions about "
+            "them are answered on FinLit's own server. The same applies to questions you ask on the Global Desk. Do not type personal details or "
+            "account numbers into the chat.")
+APPROVED_WHO = "an outside AI service, for the FinLit AI chat as described above"
+
+
+def unapproved(text: str) -> str:
+    """The text without the approved wording, which alone may say "outside AI"."""
+    return text.replace(APPROVED, "").replace(APPROVED_WHO, "")
 
 
 def section(doc: str, heading: str) -> str:
@@ -39,16 +56,15 @@ AI, WHO, SCORES = section(PRIVACY, "AI assistant"), section(PRIVACY, "Who sees i
 
 
 def test_the_notice_says_answers_come_from_finlits_own_data_and_names_no_ai_service():
-    assert AI == ("If you use the FinLit AI chat, its answers are built from FinLit's own data, filings and reports, with sources. Your question, and "
-                  "what it needs from your account to answer it (for example your watchlist or portfolio when you ask about them), is handled on "
-                  "FinLit's own server. The same applies to questions you ask on the Global Desk. Do not type personal details or account numbers "
-                  "into the chat.")                                    # the owner's wording, 22 Dec 2026
+    assert AI == APPROVED                                     # the owner's wording, approved 26 Dec 2026 (was 22 Dec: "is handled on FinLit's own server")
     assert SCORES.endswith("The FinLit AI chat is separate: its answers are built from FinLit's own data, filings and reports, with sources, and can "
                            "also make mistakes.")
+    assert WHO.count(APPROVED_WHO) == 1
     for text in (AI, WHO, SCORES):
-        assert not PROVIDERS.search(text), text
+        assert not PROVIDERS.search(unapproved(text)), text
     assert "Amazon Web Services" in WHO and "Google Analytics if you accept analytics cookies" in WHO     # the other providers are unchanged
-    assert not PROVIDERS.search(PRIVACY + DISCLOSURES), PROVIDERS.search(PRIVACY + DISCLOSURES)          # nowhere on the two pages, the connector line too
+    rest = unapproved(PRIVACY + DISCLOSURES)
+    assert not PROVIDERS.search(rest), PROVIDERS.search(rest)          # nowhere else on the two pages, the connector line too
 
 
 def test_with_the_switch_off_no_feature_may_call_an_outside_model_and_ai_hosts_are_refused():
@@ -140,5 +156,5 @@ def test_gemini_is_not_named_for_the_chat():
 def test_the_crawler_text_says_the_same():
     from finlit.seo_pages import TEXT
     text = " ".join(s for _, ss in TEXT["legal/privacy"].sections for s in ss) + " ".join(s for _, ss in TEXT["legal/disclosures"].sections for s in ss)
-    assert not PROVIDERS.search(text), PROVIDERS.search(text)
-    assert OWN in text and "handled on FinLit's own server" in text
+    assert not PROVIDERS.search(unapproved(text)), PROVIDERS.search(unapproved(text))
+    assert APPROVED in text and APPROVED_WHO in text and OWN in text      # the same approved wording as the page (was "handled on FinLit's own server")
