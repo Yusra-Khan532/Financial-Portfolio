@@ -489,55 +489,76 @@ def default_opens(question: str) -> bool:
     return True
 
 
-# The coordinator (26 Dec 2026): the explainer has no line for people, news, announcements, documents and calls, ratings, legal matters, holders,
-# dates, index membership, identifiers and the like; those stay with the ladder's own evidence (documents, news, filings, events, holders).
-_NO_LINE = re.compile(
-    r"\b(?:ceo|cfo|md|chairman|chairperson|founder|directors?|board|management|managing|promoters?|auditors?|leadership)\b|"
-    r"\b(?:news|announce\w*|announcements?|filings?|filed|disclos\w*|press release|today|this week|lately|recently)\b|"
-    r"\b(?:call|calls|concall|con-call|transcript|guidance|commentary|outlook|said|say|says|annual report|presentation|document\w*|report say)\b|"
-    r"\b(?:rating|rated|credit rating|court|case|cases|legal|litigation|nclt|lawsuit|penalt\w*|sebi order|fraud|probe)\b|"
-    r"\b(?:mutual funds?|funds hold|holders?|holding pattern|shareholding|fii|dii|stake|pledge\w*)\b|"
-    r"\b(?:agm|egm|record date|ex-date|ex date|book closure|listed|listing|ipo|isin|face value|lot size|bse code|nse code|scrip)\b|"
-    r"\b(?:nifty|sensex|index|indices|f&o)\b|"
-    r"\b(?:subsidiar\w*|joint ventures?|associates?|customers?|clients?|orders?(?! book| inflow)|contracts?|plants?|factor(?:y|ies)|employees?|"
-    r"tax rate|dividends?|bonus|split|buyback|rights issue|merger|acquisition\w*|demerger)\b", re.I)
-
-
-_NO_LINE_SAID = (   # what was asked, in FinLit's own plain words (never the member's words quoted back), for the honest first line
-    (r"\b(?:ceo|cfo|md|chairman|chairperson|founder|directors?|board|management|managing|leadership)\b", "who runs it (its management and board)"),
+# The coordinator (26 Dec 2026): decided by what is ASKED FOR, never by a word that is present. A question asking for a figure, a money
+# measure or how the company is doing is the explainer's whatever else it mentions; the ladder's own evidence answers only when the thing
+# asked is one the explainer has no line for. today, recently, lately, this week, filed, say, disclosed, in case, index, management and
+# board never decide alone. CodeQL care: literal alternations with word edges, bounded gaps ({0,40}) between literals, nothing unbounded.
+_MONEY = re.compile(
+    r"\b(?:revenues?|sales|turnover|top ?line|profits?|profitab\w*|earn\w*|income|loss(?:es)?|margins?|ebitda|ebit|cash|debt|borrow\w*|"
+    r"liabilit\w*|assets?|equity|eps|dividends?|valuations?|valued|pe ratio|roe|roce|roa|nim|npas?|bad loans?|capital|interest|costs?|"
+    r"expenses?|spend\w*|growth|grew|grow\w*|perform\w*|results?|numbers|figures?|quarter\w*|balance sheet|working capital|capex|"
+    r"inventor\w*|receivables?|payables?|tax|munafa|kamai|bikri|karz|order book|order inflow|book value|net worth|fcf|ratios?)\b|"
+    r"\bp ?/ ?e\b|\bhow (?:has|have|did|is|are|was) .{0,40}?\b(?:done|doing|do|fared|performed|performing)\b", re.I)
+# asked for, and never the explainer's whatever else is said: (pattern, what was asked in FinLit's own words)
+_ASKED_ALWAYS = (
+    (r"\bwhen (?:is|was|will|does|did) .{0,40}?\b(?:agm|egm|annual general meeting|record date|ex-date|ex date|book closure|listed|listing|ipo|"
+     r"board meeting|results? date)\b|\b(?:agm|egm|record date|ex-date|book closure) (?:date|kab)\b|\bdividend (?:date|record date|payment date|kab)\b|"
+     r"\bex-dividend\b|\bwhen is (?:the |its )?(?:agm|egm)\b|\b(?:agm|egm)\b", "its meeting, record and listing dates"),
+    (r"\bwho (?:runs|heads|leads|manages|founded|owns the company)\b|\bwho (?:is|are|was|were) (?:the |its )?(?:ceo|cfo|md|chairman|chairperson|"
+     r"founders?|promoters?|independent directors?|directors?|board|management|key managerial)\b|\b(?:name|names) of (?:the|its) (?:ceo|cfo|"
+     r"md|chairman|chairperson|directors?|founders?)\b", "who runs it (its management and board)"),
+    (r"\b(?:isin|face value|lot size|bse code|nse code|scrip code)\b", "its identifiers (ISIN, codes, face value)"),
+    (r"\bcredit ratings?\b|\brating agenc\w*\b|\b(?:its|the) rating\b|\brated by\b", "its credit rating"),
+    (r"\b(?:court|nclt|lawsuits?|litigation|legal cases?|cases? against|sebi order|penalt(?:y|ies) (?:on|from|by))\b", "legal cases"),
+    (r"\bin (?:the )?(?:nifty|sensex)\b|\bnifty ?50\b|\bindex (?:member\w*|constituent\w*|inclusion)\b", "index membership"),
+    (r"\b(?:mutual funds?|which funds|fiis?|diis?|institutions?) (?:hold|own|holding|bought|sold)\b|\bwho (?:holds|owns)\b|"
+     r"\bshareholding( pattern)?\b|\bpromoter (?:holding|stake)\b|\bpledg\w*\b", "who holds its shares"),
+    (r"\bpromoters? (?:sell|sold|selling|buy|bought|buying)\b|\binsiders? (?:sell|sold|buy|bought)\b", "what its promoters and insiders traded"),
+    (r"\bhow many (?:employees|people work|staff|plants|factories)\b", "counts of its employees or plants"),
+    (r"\b(?:annual report|presentation|transcript|filing)\b.{0,40}?\b(?:say|said|says|mention\w*|talk\w*)\b", "the text of its reports and presentations"),
+    (r"\b(?:management|ceo|cfo|md|chairman|chairperson|promoters?|the call|concall|con-call|earnings call)\b"
+     r".{0,40}?\b(?:say|said|says|guided|commented|talk\w*)\b|\bguidance\b|\boutlook\b|\bcommentary\b", "what its management said in calls or guidance"),
+    (r"\b(?:any|latest|recent) news\b|\bnews (?:on|about|of|from)\b|\bpress releases?\b|\bannouncements?\b", "its latest news and announcements"),
     (r"\bauditors?\b", "its auditors"),
-    (r"\b(?:annual report|presentation|document\w*|report say)\b", "the text of its reports and presentations"),
-    (r"\b(?:call|calls|concall|con-call|transcript|guidance|commentary|outlook|said|say|says)\b", "what its management said in calls or guidance"),
-    (r"\b(?:news|announce\w*|announcements?|filings?|filed|disclos\w*|press release|today|this week|lately|recently)\b", "its latest news and announcements"),
-    (r"\b(?:rating|rated|credit rating)\b", "its credit rating"),
-    (r"\b(?:court|case|cases|legal|litigation|nclt|lawsuit|penalt\w*|sebi order|fraud|probe)\b", "legal cases"),
-    (r"\b(?:promoters?)\b", "what its promoters did"),
-    (r"\b(?:mutual funds?|funds hold|holders?|holding pattern|shareholding|fii|dii|stake|pledge\w*)\b", "who holds its shares"),
-    (r"\b(?:agm|egm|record date|ex-date|ex date|book closure)\b", "its meeting and record dates"),
-    (r"\b(?:listed|listing|ipo)\b", "its listing"),
-    (r"\b(?:isin|face value|lot size|bse code|nse code|scrip)\b", "its identifiers (ISIN, codes, face value)"),
-    (r"\b(?:nifty|sensex|index|indices|f&o)\b", "index membership"),
+)
+# asked for when the question asks for no figure or money measure at all
+_ASKED_IF_NO_MONEY = (
+    (r"\b(?:news|announce\w*)\b", "its latest news and announcements"),
+    (r"\b(?:annual report|investor presentation|presentation|transcript)\b", "the text of its reports and presentations"),
+    (r"\bconcalls?\b|\bcon-calls?\b|\bearnings calls?\b|\bthe call\b", "what its management said in calls or guidance"),
+    (r"\b(?:management|board)\b.{0,20}?\b(?:kaisa|kaisi|kaise|good|bad|quality|trustworthy|honest|capable)\b|"
+     r"\bhow (?:is|good is) (?:the|its) (?:management|board)\b", "who runs it (its management and board)"),
     (r"\b(?:subsidiar\w*|joint ventures?|associates?)\b", "its subsidiaries and associates"),
-    (r"\b(?:customers?|clients?)\b", "its customers"),
-    (r"\b(?:orders?(?! book| inflow)|contracts?)\b", "its order wins"),
-    (r"\b(?:plants?|factor(?:y|ies))\b", "its plants and capacity"),
-    (r"\bemployees?\b", "its number of employees"),
-    (r"\btax rate\b", "its tax rate"),
-    (r"\b(?:dividends?|bonus|split|buyback|rights issue|merger|acquisition\w*|demerger)\b", "its dividends and corporate actions"),
+    (r"\b(?:who|which) (?:are|is)\b.{0,40}?\b(?:customers|clients|customer|client)\b|\b(?:main|biggest|top|key) (?:customers|clients)\b", "its customers"),
+    (r"\b(?:won|win|wins|bagged|secured) .{0,20}?\borders?\b|\border wins?\b|\bnew orders?\b|\bcontracts? (?:won|bagged)\b", "its order wins"),
+    (r"\b(?:plants?|factor(?:y|ies)|employees)\b", "its plants and employees"),
+    (r"\b(?:bonus|split|buyback|rights issue|merger|demerger)\b", "its corporate actions"),
 )
 
 
-def no_line_said(question: str, name: str) -> Optional[str]:
-    """The honest first line for a question the explainer has no line for: what was asked, in FinLit's own words, then that what follows is
-    what FinLit's figures show. It says what this answer covers, never that FinLit holds nothing (a filing may hold it). None for any other
-    question. Pure: tested."""
-    q = own_part(question) or ""
-    if claim_of(q) is not None:
+def asked_no_line(question: str) -> Optional[str]:
+    """What was asked, in FinLit's own words, when it is something the explainer has no line for; None when the question asks for a figure,
+    a money measure or how the company is doing (or makes a claim), or asks for nothing of the kind. Pure: tested."""
+    q = " ".join((own_part(question) or "").lower().replace("’", "'").split())
+    if not q or len(q) > 300:
         return None
-    for rx, said in _NO_LINE_SAID:
-        if re.search(rx, q, re.I):
-            return f"This answer doesn't include {said} for {name}; what FinLit's figures show follows."
+    for rx, said in _ASKED_ALWAYS:
+        if re.search(rx, q):
+            return said
+    if claim_of(q) is not None or _MONEY.search(q):
+        return None
+    for rx, said in _ASKED_IF_NO_MONEY:
+        if re.search(rx, q):
+            return said
     return None
+
+
+def no_line_said(question: str, name: str) -> Optional[str]:
+    """The honest first line for a question the explainer has no line for (the same reading as owns(), so it never contradicts the figures
+    under it): what was asked, in FinLit's own words, then that what follows is what FinLit's figures show. It says what this answer covers,
+    never that FinLit holds nothing (a filing may hold it). None for any other question. Pure: tested."""
+    said = asked_no_line(question)
+    return f"This answer doesn't include {said} for {name}; what FinLit's figures show follows." if said else None
 
 
 def face(question: str, sym: str, text: str, intro: str) -> str:
@@ -564,9 +585,9 @@ def owns(question: str) -> bool:
     the guard, the advice rule and a card that matched the whole question have had their turn; the ladder's gathering never opens the reply.
     Not owned: the price or a share move (the price card is right for it), the member's own holding, a comparison (the comparison path), a
     definition (the ladder's meaning-first, OWN-AI's), a general topic naming a company only as an example, and advice (answered before).
-    Nor what the explainer has no line for (_NO_LINE: people, news, announcements, documents and calls, ratings, legal matters, holders,
-    dates, index membership, identifiers, subsidiaries, customers, orders, plants, employees, tax, dividends and corporate actions): the
-    ladder's own evidence answers those. A one-figure lookup IS owned now. The company count is checked by the caller. Pure: tested."""
+    Nor a question whose thing ASKED FOR is one the explainer has no line for (asked_no_line: who, what news, what someone said, when an
+    event is, who holds, counts of employees or plants, index membership, a rating, a case or an identifier); a question asking for a
+    figure, a money measure or how the company is doing stays owned whatever else it mentions. A one-figure lookup IS owned now. The company count is checked by the caller. Pure: tested."""
     from . import answershape
     from .advice import advice_intent
     from .blueprints import is_comparison
@@ -578,7 +599,7 @@ def owns(question: str) -> bool:
         return False
     if _MINE.search(q) or _EXAMPLE.search(q) or is_comparison(q) or advice_intent(q) or define_term(q) or concept_term(q):
         return False
-    if _NO_LINE.search(q) and claim_of(q) is None:     # people, news, documents, dates, holders...: the ladder's own evidence answers
+    if asked_no_line(q):                                # people, news, what was said, dates, holders...: the ladder's own evidence answers
         return False
     return not (_PRICE.search(q) and claim_of(q) is None)
 
@@ -2547,6 +2568,8 @@ def _definition_shares(name: str, question: str) -> bool:
     def content(text: str) -> set:
         return {w for w in tokens(text) if w not in _GENERIC and w not in _STOP and len(w) > 3}
     ask = content(question)
+    # the definition's own words only: "Worked out by FinLit from the results filing's own lines (...):" says how, not what
+    defs = [df.split("):", 1)[1] if df.startswith("Worked out by FinLit") and "):" in df else df for df in defs]
     return any(any(_same(w, d) for w in ask for d in content(df)) for df in defs)
 
 
