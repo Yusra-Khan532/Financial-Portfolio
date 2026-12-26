@@ -223,6 +223,37 @@ def _ai_outside_on_as_the_tests_were_written():
     ai_modes.reset()
 
 
+TEST_BUDGETS = {"claude": 1000.0, "openai": 1000.0, "perplexity": 1000.0}
+TEST_BUDGET = {"on": True}
+
+
+@pytest.fixture(autouse=True)
+def _a_daily_budget_set_as_the_live_server_will_have():
+    """The daily cap fails closed since 24 Dec 2026 (ask/engine.py: an engine with no budget does not answer). The writer-path tests script the
+    engines with fakes and were written before, with no budget in the switch; in each test the ask route now reads a switch with no budget as
+    one with a budget set for every engine, far above anything a test spends, as the owner sets one before switching on (ANSWER-PIPELINE.md
+    section 7, step 2). A switch that sets budgets keeps its own. The cap itself is tested in tests/test_writer_cap.py, which turns this off
+    (TEST_BUDGET["on"] = False) to see "no budget" stop the writer."""
+    from finlit.ask import engine as engines
+    real = engines.setting
+
+    async def with_budget(pool):
+        v = await real(pool)
+        if TEST_BUDGET["on"] and not v.get("budgets"):
+            v["budgets"] = dict(TEST_BUDGETS)
+        return v
+
+    TEST_BUDGET["on"] = True
+    engines.setting = with_budget            # set by hand, not with monkeypatch: some tests call monkeypatch.undo() for their own patches
+    engines._spent.update(value={}, at=0.0, day="")
+    try:
+        yield
+    finally:
+        engines.setting = real
+        TEST_BUDGET["on"] = True
+        engines._spent.update(value={}, at=0.0, day="")
+
+
 class rows_set_aside:
     """async with rows_set_aside(pool, "company_classification"): the table's rows are copied, the table is emptied for the block, and afterwards
     it holds exactly the copied rows again (whatever the block wrote is gone). For a test whose answer depends on a whole table that other tests
