@@ -285,8 +285,9 @@ def test_the_whole_phrase_probe_takes(q, code):
 
 
 def test_subject_phrases_and_resolve():
-    assert P.subject_phrases("How have IT and pharma stocks done?") == ["it and pharma"]
-    assert P.subject_phrases("How did bank stocks do compared with IT stocks?") == ["bank", "it"]
+    from finlit.ask import phrase as F
+    assert F.subject_phrases("How have IT and pharma stocks done?") == ["it and pharma"]
+    assert F.subject_phrases("How did bank stocks do compared with IT stocks?") == ["bank", "it"]
     assert P.resolve("tata steel") is None and P.resolve("small cap it") is None and P.resolve("it")["code"] == "NIFTYIT"
 
 

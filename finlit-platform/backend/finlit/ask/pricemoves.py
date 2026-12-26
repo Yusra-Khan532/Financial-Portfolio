@@ -25,6 +25,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from ..report_format import day_text
 from . import answershape as A
+from . import phrase as F
 
 log = logging.getLogger("finlit.ask.pricemoves")
 
@@ -143,35 +144,9 @@ def _taxonomy_names() -> List[Tuple[str, str, re.Pattern]]:
     return sorted(out, key=lambda x: (-len(x[1]), x[0] != "industry"))
 
 
-FILLER = {"why", "how", "have", "has", "had", "did", "do", "does", "which", "what", "the", "all", "listed", "indian", "india's", "indias", "nse", "of",
-          "in", "were", "are", "is", "about", "top", "best", "worst", "much", "many", "so", "far", "among", "from", "for", "our", "these", "those",
-          "most", "main", "major", "big", "largest", "leading", "key", "india", "done", "doing", "performed", "moved"}
-STOP = {"with", "than", "versus", "vs", "compared", "against", "or"}
-NOUN = re.compile(r"\b(?:stocks|shares|companies|names|scrips|counters)\b", re.I)
 POSSESSED = re.compile(r"\b(?:stocks|shares|companies|names)'s?\s+([a-z]+)", re.I)
 PRICE_WORDS = {"share", "shares", "stock", "price", "prices"}
-NOT_PRICE = re.compile(r"\b(?:my|mine|deposits?|employees?|headcount|exports?|imports?|sales|margins?|orders?|earnings|loans?|advances|staff|"
-                       r"hiring|capex|production|output|volumes?)\b", re.I)
-
-
-def subject_phrases(question: str) -> List[str]:
-    """The words before each stocks / shares / companies in the question, back to a stop or a punctuation mark, filler left out, lower case.
-    Pure: tested."""
-    q = " ".join((question or "").split())
-    out = []
-    for m in NOUN.finditer(q):
-        before = re.split(r"[,:;?!.()]", q[:m.start()])[-1]
-        words = re.findall(r"[A-Za-z0-9&'-]+", before)
-        keep: List[str] = []
-        for w in reversed(words[-7:]):
-            lw = w.lower().strip("'")
-            if lw in STOP:
-                break
-            keep.insert(0, lw)
-        while keep and keep[0] in FILLER:
-            keep.pop(0)
-        out.append(" ".join(w for w in keep if w not in ("the",)))
-    return out
+NOT_PRICE = re.compile(r"\b(?:deposits?|employees?|headcount|exports?|imports?|orders?|staff|hiring|capex|production|output|volumes?)\b", re.I)
 
 
 def _words_of(text: str) -> List[str]:
@@ -213,14 +188,16 @@ def asks_price_moves(question: str) -> Optional[Dict[str, Any]]:
     two groups, "my", a company's other measure ("companies' deposits"), a forecast or advice. A company named is checked by the card itself
     (companies.find needs FinLit's list). Pure: tested."""
     q = " ".join((question or "")[:300].split())
-    if not q or not NOUN.search(q) or not MOVE.search(q) or NOT_THIS.search(q) or NOT_PRICE.search(q):
+    if not q or not F.NOUN.search(q) or not MOVE.search(q) or NOT_THIS.search(q) or NOT_PRICE.search(q):
         return None
+    if F.mine(q) or F.abroad(q) or F.fund(q) or F.other_measures(q, ["price"]):
+        return None                          # the member's own, another country, a fund, or another measure (the shared reader, ask/phrase.py)
     if any(w.lower() not in PRICE_WORDS for w in POSSESSED.findall(q)):
         return None
     period = period_of(q)
     if not period:
         return None
-    phrases = [x for x in subject_phrases(q) if x]
+    phrases = [x for x in F.subject_phrases(q) if x]
     if not phrases:
         return None
     got = [resolve(x) for x in phrases]
