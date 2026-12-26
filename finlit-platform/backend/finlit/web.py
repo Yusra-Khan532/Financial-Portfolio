@@ -300,6 +300,15 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             if story is None:
                 return seo.not_found(base)
             return seo.render_data_story(base, story, *got) if got else seo.render_story_waiting(base, story)    # no stored figures yet: its name, and that
+        if seo.THEME_PAGE.match(p):     # a theme of Discover, from the board the page itself reads
+            from .discovery.api import theme_pages
+            pages, slug = await theme_pages(request.app), p.rsplit("/", 1)[1]
+            if pages is None:
+                return None             # no company placed yet: the page says so itself
+            t = pages.get(slug)
+            if t is None:
+                return seo.not_found(base)
+            return seo.moved(f"/discover/themes/{t['moved']}") if t.get("moved") else seo.render_theme(base, slug, t)
         if seo.LEARN_DOC.match(p):      # task #640: a Learn doc, only while it is published (and the learn_docs switch is on)
             from .learn.site import seo_page
             return await seo_page(request, base, p)
@@ -407,6 +416,10 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             from .learn import site
             return await site.sitemap_paths(store)
 
+        async def read_themes():                  # the themes of Discover that may be indexed, from the board its page reads
+            from .discovery.api import theme_pages
+            return tuple((s, seo._day(t["to"])) for s, t in (await theme_pages(request.app) or {}).items() if seo.theme_indexed(t))
+
         async def read_houses():                  # task #921: the fund houses' pages, from the list those pages read
             from . import fundhouses
             return tuple(await fundhouses.held(request.app))
@@ -445,10 +458,11 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         years = await part("years of IPOs", read_years, lambda: tuple(y for y, _ in sitemapdays.under(last, "ipo/year/")))
         stories = await part("data stories", read_stories, kept_stories)
         learn = await part("learn", read_learn, kept_learn)
+        themes = await part("themes", read_themes, lambda: tuple(sitemapdays.under(last, "discover/themes/")))
         from . import content_dates
         base = base_of(request)
         return json.dumps(seo.sitemap_set(base, seo.sitemap_rows(base, companies, datetime.now(timezone.utc).date(), letters, funds, journal, learn, etfs,
-                                                                 ipos, stories, content_dates.dated(), houses, years))), missed
+                                                                 ipos, stories, content_dates.dated(), houses, years, themes))), missed
 
     async def sitemap_new(request: Request, last: Optional[str], days_try_s: float) -> str:
         """Build the sitemap and keep it: an hour when it is whole, SITEMAP_AGAIN_S when a page type could not be read. The last good copy is replaced by
