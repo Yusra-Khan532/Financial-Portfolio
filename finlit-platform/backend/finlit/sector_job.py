@@ -166,6 +166,13 @@ def folder_problem(nse: Path) -> Optional[str]:
 
 
 # ------------------------------------------------------------------------------------------------ step 1: fetch
+def listed_holidays() -> str:
+    """The listed exchange holidays (finedge_capture.exchange_holidays, the one list) for fetch-nse (FINLIT_NSE_HOLIDAYS): a recent holiday's 404 is then
+    no session, not "could not be fetched" (for #881/#899, 26 Dec 2026: the fetch step read partial for Christmas, while the run itself was done)."""
+    from .finedge_capture import exchange_holidays
+    return ",".join(sorted(d.isoformat() for d in exchange_holidays()))
+
+
 async def run_fetch(nse: Path, timeout_min: float, env: Optional[Dict[str, str]] = None) -> Dict[str, Any]:
     """Run `fetch-nse` in a child process. Returns {"status": ok|partial|refused|failed|timeout, "message": plain words}. Never raises."""
     refused = await asyncio.to_thread(quick_probe)
@@ -173,6 +180,7 @@ async def run_fetch(nse: Path, timeout_min: float, env: Optional[Dict[str, str]]
         return {"status": "refused", "message": refused}
     cmd = [sys.executable, "-m", "finlit_technicals", "fetch-nse", "--dir", str(nse)]
     lines: List[str] = []
+    env = {"FINLIT_NSE_HOLIDAYS": listed_holidays(), **(env or {})}
     try:
         proc = await asyncio.create_subprocess_exec(*cmd, cwd=str(BACKEND_DIR), stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT,
                                                     env={**os.environ, **(env or {}), "PYTHONPATH": str(BACKEND_DIR), "PYTHONUNBUFFERED": "1"})
