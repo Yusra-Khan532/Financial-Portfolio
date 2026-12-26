@@ -33,7 +33,17 @@ export function LandingMarkup({ tour, member = null }: { tour: { src: string; po
   const page = useRef<HTMLDivElement>(null);
   // drawn once: what the page's scripts add stays in place when React draws again
   const [html] = useState(() => ({ __html: landingHtml(tour) }));
-  const inner = useMemo(() => <div className="hh" data-text-asis="" ref={page} dangerouslySetInnerHTML={html} />, [html]);
+  // LAB: the server already sent this markup (body > .fv-page): the same elements are moved in, before anything is painted, never parsed again
+  const [kept] = useState(() => [...document.querySelectorAll<HTMLElement>(".fv-page .hh")]);
+  const inner = useMemo(() => kept.length ? <div className="hh" data-text-asis="" ref={page} /> : <div className="hh" data-text-asis="" ref={page} dangerouslySetInnerHTML={html} />, [html, kept]);
+  useLayoutEffect(() => {
+    if (!kept.length || !page.current) return;
+    const y = window.scrollY, t = performance.now();
+    for (const k of kept) page.current.append(...k.childNodes);
+    document.querySelectorAll(".fv-page").forEach((e) => e.remove());
+    window.scrollTo(0, y);
+    (window as unknown as { __adopt?: unknown }).__adopt = { at: Math.round(t), ms: Math.round(performance.now() - t), y };
+  }, [kept]);
 
   // a member's start button and first door (task #542 item 15; the owner, 25 Nov 2026)
   useLayoutEffect(() => {

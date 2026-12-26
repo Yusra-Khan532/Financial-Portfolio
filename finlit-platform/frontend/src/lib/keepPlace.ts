@@ -34,6 +34,8 @@ export function useRouteTop(): void {
   useEffect(() => {
     const keep = takeKeepPlace(pathname); if (keep) { keep(); return; }
     if (how === "POP" && restorePlace(pathname, key)) return;
+    const w = window as unknown as { __adopt?: { used?: boolean } };
+    if (w.__adopt && !w.__adopt.used) { w.__adopt.used = true; return; }   // LAB: the reader may have scrolled the server's own page already
     if (!hash) window.scrollTo({ top: 0 });
   }, [pathname, hash]);   // eslint-disable-line react-hooks/exhaustive-deps -- the place is set once per new address, as before
 }
