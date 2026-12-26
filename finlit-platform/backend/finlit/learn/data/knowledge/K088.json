@@ -515,6 +515,24 @@
    "read": "2026-12-26"
   },
   {
+   "id": "s49",
+   "publisher": "SEBI",
+   "document": "Circular No. 11: Amendments to the SEBI (Disclosure and Investor Protection) Guidelines, 2000",
+   "section": "Annexure, clause 11.3.1(viii-b)",
+   "url": "https://www.sebi.gov.in/legal/circulars/aug-2003/amendments-to-the-sebi-disclosure-and-investor-protection-guidelines-2000_15942.html",
+   "published": "2003-08-14",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "s50",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/CFD/DIL/DIP/15/2005/29/3, amendments to the DIP Guidelines",
+   "section": "Paras 2.5 and 3.2; Annexure, clause 11.3.4.1(xii)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1292824818460.pdf",
+   "published": "2005-03-29",
+   "read": "2026-12-26"
+  },
+  {
    "id": "own",
    "publisher": "FinLit",
    "document": "This document's own worked-example assumptions (chosen by FinLit for the examples; not taken from any outside source)",
@@ -2904,7 +2922,8 @@
    "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, cl. 7; first set by Circular No. 11 of 14 August 2003, DIP Guidelines 2000, cl. 11.3.1",
    "applies_to": "an issuer that has set a price band in a book built issue (Schedule XIII)",
    "effective": "2003-08-14",
-   "source": "s21"
+   "source": "s49",
+   "effective_basis": "issue"
   },
   {
    "id": "r12",
@@ -2950,11 +2969,12 @@
   },
   {
    "id": "r16",
-   "rule": "Book data stays on the exchanges' websites for at least three days after closing.",
-   "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, cl. 12(p); first set by the circular of 29 March 2005 (the date is the circular's own), DIP Guidelines 2000, cl. 11.3.4.1(xii)",
+   "rule": "Book data stays on the exchanges' websites for at least three days after closing. The circular gave the exchanges up to 90 days to comply.",
+   "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, cl. 12(p); first set by the circular of 29 March 2005, DIP Guidelines 2000, cl. 11.3.4.1(xii)",
    "applies_to": "stock exchanges displaying book building data",
    "effective": "2005-03-29",
-   "source": "s21"
+   "source": "s50",
+   "effective_basis": "issue"
   },
   {
    "id": "r17",
@@ -3291,10 +3311,10 @@
  "reviewed": {
   "by": "checker",
   "date": "2026-12-26",
-  "sources_reread": 46,
+  "sources_reread": 48,
   "calcs_recomputed": 59,
-  "findings": 22,
-  "fixed": 22,
+  "findings": 24,
+  "fixed": 24,
   "notes": 11,
   "notes_open": [
    "the order that restrained the broker in the Vaswani matter was not read; its outcome comes from a SEBI order of 29 November 2024, and its date is given two ways",
