@@ -48,6 +48,7 @@ from ..auth.entitlements import AI_QUESTIONS_BY_PLAN, sees_all
 from ..auth.routes import admin_ctx, fail, ip_of, limit, secure_ctx
 from ..auth.service import VIEW_AS_HEADER, Ctx, cookie_name, current
 from . import companies, pages, quota, routing, service, tools
+from . import writercheck
 from .gateway import MemberGateway
 from . import nodata   # 21 Dec 2026: FinLit keeps no analysts' estimates (the fixed reply)
 from . import memory   # task #349 PR 2: question memory (stores what was asked; changes no answer)
@@ -1173,6 +1174,15 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         fc = await figure_check(store, result, done_, checking)
         if fc and fc.get("replaced"):
             yield sse("replace", {"text": result["text"]})
+        # WRITER PR 2 (the coordinator, 26 Dec 2026): the outside writer's answer checked against its evidence, always (ask/writercheck.py); after the
+        # figure check, which measures the writer's own figures before anything is cut
+        if result.get("text") and result.get("stop") not in ("withdrawn", "withheld", "refusal"):
+            before = result["text"]
+            if writer_checked(result, done_, question, kind, checking):
+                if result["text"].startswith(before):          # only added to (the general label): the member sees it added, not rewritten
+                    yield sse("text", {"text": result["text"][len(before):]})
+                else:
+                    yield sse("replace", {"text": result["text"]})
         # Task #840 part 2 (D7): with the Console switch "ask_trace" on, what this answer read is kept so it can be replayed on the same data
         trace = None
         if not checking and result.get("text") and kind == "question":
@@ -1185,7 +1195,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                                "engine": result.get("engine") or eng,
                                "check": {"style": "v2" if v2 else "v1", "engine": result.get("engine") or eng, "model": result.get("model"), "kind": shape_kind, "level": level, "measures": m, "problems": shape.problems(m, shape_kind, level),
                                          "usage": result.get("usage"), "stop": result.get("stop"), "bank": done_.get("bank"),
-                                         **({"figureCheck": figcheck.public(fc)} if fc else {})}})
+                                         **({"figureCheck": figcheck.public(fc)} if fc else {}),
+                                         **({"writerCheck": done_["writerCheck"]} if done_.get("writerCheck") else {})}})
             return
         await record(store, result, ctx=ctx, kind=kind, qtypes=done_.get("kinds"), seconds=time.monotonic() - started, first_seconds=first)
         await served(store, "fresh", figures=m["figures"], cited=m["citedFigures"])
@@ -1644,6 +1655,72 @@ def _page_of(name: str, args: Dict[str, Any]) -> Optional[Dict[str, str]]:
     """The FinLit page of one read (the first "Read on FinLit" link it gives), for a figure found in it."""
     got = pages.page_links([(name, args or {})])
     return got[0] if got else None
+
+
+def writer_checked(result: Dict[str, Any], done_: Dict[str, Any], question: str, kind: str, checking: bool = False) -> bool:
+    """WRITER PR 2 (the coordinator, 26 Dec 2026), always on for the outside writer (every engine of engines.answer is one):
+    - the GENERAL path (a question with no company and nothing read from FinLit's data): the answer passes writercheck.general (no company, date,
+      rule, person, forecast or advice; figures only in a worked example) and carries its label, or the Glossary entry or the honest line answers;
+    - otherwise every sentence stating a figure, date, rule or named person the evidence does not hold, or an unquoted forecast, is cut whole;
+      when the lead is cut the written answer is not kept, and FinLit's own composer answers from what was read (the ladder's facts), or the
+      honest line.
+    Returns True when the text changed. Fails closed: a fault inside the check never lets the unchecked text through; FinLit's own composer
+    (or the honest line) answers, and it is logged.
+    An administrator's test question (`checking`), as the figure check (task #762): the text is shown as written and never cut; what the check
+    would do goes in done_["writerCheck"] for the check run's record."""
+    reads: List[Any] = []
+    if checking:
+        original = result["text"]
+        try:
+            changed = writer_checked(result, done_, question, kind)
+            done_["writerCheck"] = {"changed": changed, "composed": bool(result.pop("composed", False)),
+                                    "text": result["text"] if changed else None}
+        finally:
+            result["text"] = original
+        return False
+    tail = ""                                        # the figure check's "could not check" line stays the answer's last line
+    if result["text"].rstrip().endswith(figcheck.NOT_CHECKED):
+        body = result["text"].rstrip()[:-len(figcheck.NOT_CHECKED)].rstrip()
+        tail, result["text"] = "\n\n" + figcheck.NOT_CHECKED, body
+        changed = writer_checked(result, done_, question, kind)
+        result["text"] += tail
+        return changed
+    try:
+        reads = memory.tool_results_of(done_.get("messages") or [], done_.get("cards") or [])
+        evidence = reads + writercheck.conversation(done_.get("messages") or [])     # a follow-up's carried figures, the card, the notes
+        named = list(done_.get("want") or done_.get("named") or [])
+        names, symbols = companies._cache.get("names") or [], companies._cache.get("symbols") or set()
+        if kind == "question" and names and writercheck.is_general(named, [n for n, _, _ in reads]):
+            g = writercheck.general(result["text"], bool(companies.find(result["text"], names, symbols, 1)))
+            if g["ok"]:
+                text = g["text"]
+            else:
+                from .nearest import glossary_term
+                text = writercheck.refused_reply(glossary_term(question))
+                log.info("ask: the general answer was refused (%s); %s instead", g["why"], "the Glossary entry" if text != writercheck.HONEST else "the honest line")
+            changed, result["text"] = text != result["text"], text
+            return changed
+        wc = writercheck.check(result["text"], evidence)
+        if not wc["cut"]:
+            return False
+        log.info("ask: the writer check cut %d sentence(s)%s: %s", len(wc["cut"]), ", the lead among them" if wc["leadCut"] else "",
+                 "; ".join(",".join(c["faults"][:2]) for c in wc["cut"][:6]))
+        if wc["leadCut"]:
+            lines = ladder.describe_only(ladder.facts_of(reads)[0])
+            result["text"] = "\n".join([writercheck.COMPOSED, ""] + lines) if lines else writercheck.HONEST
+            result["composed"] = True
+        else:
+            result["text"] = wc["text"]
+        return True
+    except Exception:
+        log.warning("ask: the writer check could not be done; FinLit's own composer answers", exc_info=True)
+        try:
+            lines = ladder.describe_only(ladder.facts_of(reads)[0])
+        except Exception:
+            lines = []
+        result["text"] = "\n".join([writercheck.COMPOSED, ""] + lines) if lines else writercheck.HONEST
+        result["composed"] = True
+        return True
 
 
 async def figure_check(store, result: Dict[str, Any], done_: Dict[str, Any], checking: bool) -> Optional[Dict[str, Any]]:

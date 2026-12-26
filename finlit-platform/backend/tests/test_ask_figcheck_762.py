@@ -216,7 +216,8 @@ async def test_an_answer_carries_its_figure_check_and_is_counted(app):
     assert got["85.4"] is True and got["90"] is True and got["84"] is True and got["37.5%"] is False
     assert fc["figures"] == 4 and fc["found"] == 3 and fc["line"] == "3 of 4 figures found in the data FinLit read for this answer"
     assert all(i["source"]["label"] for i in fc["items"] if i["found"])
-    assert not [d for e, d in ev if e == "replace" and "left out" in d["text"]]      # the switch is off: nothing is cut
+    # the switch is off: the figure check cuts nothing (WRITER PR 2: the writer check, always on and after it, leaves the unfound point out)
+    assert not [d for e, d in ev if e == "replace" and "could not be found in what FinLit read" in d["text"]] and "37.5%" not in [d["text"] for e, d in ev if e == "replace"][-1]
     c = await counts(app)
     assert c["answers"] == 1 and c["figures"] == 4 and c["found"] == 3 and c["notFound"] == 1 and "cut" not in c
     # the same question again comes from the cache, with the same check, and is not counted again
@@ -361,7 +362,8 @@ async def test_with_the_switch_on_a_check_that_cannot_run_says_so_and_never_show
         assert r.status_code == 200 and ev[-1][0] == "done" and "figureCheck" not in ev[-1][1]
         rep = [d["text"] for e, d in ev if e == "replace"]
         assert rep and rep[-1].endswith(figcheck.NOT_CHECKED) and rep[-1].count(figcheck.NOT_CHECKED) == 1
-        assert "left out" not in rep[-1] and "figures found" not in rep[-1]          # never a "found" line for figures not checked
+        assert "could not be found in what FinLit read" not in rep[-1] and "figures found" not in rep[-1]   # never a "found" line for figures not checked
+        # (WRITER PR 2: the writer check still runs and leaves the unfound point out, with its own line; the "could not check" line stays last)
     finally:
         await switch(app, False)
 

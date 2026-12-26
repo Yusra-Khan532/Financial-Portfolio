@@ -52,7 +52,9 @@ def definitions() -> List[Dict[str, Any]]:
     """FinLit's tools as function tools (the same names, descriptions and argument schemas as for Claude and ChatGPT), then Perplexity's web
     search, Indian results first."""
     out = [d for d in OE.definitions() if d.get("type") == "function"]
-    out.append({"type": "web_search", "user_location": {"country": "IN"}, "max_results": WEB_RESULTS})
+    from . import tools as T
+    if T.WEB_ON:                               # WRITER PR 2: off (tools.WEB_ON)
+        out.append({"type": "web_search", "user_location": {"country": "IN"}, "max_results": WEB_RESULTS})
     return out
 
 

@@ -26,6 +26,7 @@ import pytest
 
 from finlit import config
 from finlit.ask import api as ask_api, routing, service, tools as T
+from finlit.ask.writercheck import GENERAL_LABEL
 from test_ask import RATIOS, FakeClient, FakeGateway, FakeStream, ask, collect, enable, pg
 from test_auth import app, signed_in  # noqa: F401
 from test_integration import ingested, make_settings, store  # noqa: F401
@@ -245,7 +246,7 @@ async def test_E_a_question_gets_keep_alive_pings_and_a_slow_read_before_the_mod
     r, ev = await asyncio.wait_for(ask(m, "What does a high P/E tell us about a company?"), HANG_GUARD)
     never.set()
     assert ev[-1][0] == "done" and ("ping", {}) in ev
-    assert texts(ev) == "P/E is price over earnings."
+    assert texts(ev) == "P/E is price over earnings.\n\n" + GENERAL_LABEL      # WRITER PR 2: the general answer's label
 
 
 # ------------------------------------------------------------------------------------------------ G. a paused web search is not a round
@@ -278,13 +279,15 @@ class Refusing(FakeClient):
         return super().stream(**params)
 
 
-async def test_H_a_refusal_that_names_the_web_search_is_asked_again_without_it():
+async def test_H_a_refusal_that_names_the_web_search_is_asked_again_without_it(monkeypatch):
+    monkeypatch.setattr(T, "WEB_ON", True)       # WRITER PR 2: the web is off; the refusal path is kept for when it is turned back on
     c = Refusing("tools.43.web_search: this tool is not available for this request", [{"text": ["P/E is price over earnings."]}])
     res, _ = await collect(c, FakeGateway({}), "What is P/E?")
     assert res["text"].startswith("P/E") and len(c.tries) == 2 and not any(t.get("name") == "web_search" for t in c.tries[1]["tools"])
 
 
-async def test_H_any_other_400_is_not_retried_and_reaches_the_caller_with_its_message(caplog):
+async def test_H_any_other_400_is_not_retried_and_reaches_the_caller_with_its_message(caplog, monkeypatch):
+    monkeypatch.setattr(T, "WEB_ON", True)       # WRITER PR 2: this scripted provider refuses a request that offers the web search
     c = Refusing("messages.2.content.0: text content blocks must be non-empty")
     with pytest.raises(anthropic.BadRequestError):
         await collect(c, FakeGateway({}))

@@ -421,12 +421,12 @@ def page_note(path: Optional[str], question: str) -> Tuple[str, Optional[Tuple[s
     for p in pages_for(question):
         if here and p.key == here[0].key:
             continue
-        lines.append(f"FinLit's {p.title} page shows {p.shows.split(':')[0].split(';')[0]}: read it with read_finlit_page(page=\"{p.key}\") before the web.")
+        lines.append(f"FinLit's {p.title} page shows {p.shows.split(':')[0].split(';')[0]}: read it with read_finlit_page(page=\"{p.key}\") first.")
     return "\n".join(lines), first
 
 
 def tool_description() -> str:
-    lines = ["Reads any page of the FinLit website as this member sees it (their plan decides what comes back), with its link. Use it before the web "
+    lines = ["Reads any page of the FinLit website as this member sees it (their plan decides what comes back), with its link. Use it "
              "for anything one of these pages shows. Pages (page: what it shows):"]
     for p in PAGES:
         need = []

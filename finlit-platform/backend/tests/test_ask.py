@@ -161,7 +161,7 @@ def test_descriptive_sentences_are_not_taken_for_advice(text):
 
 def test_the_instructions_keep_the_founders_rules():
     s = service.SYSTEM
-    for must in ("must come from a tool result or a web search result", "never advise", "Silver or Gold", "Never guess", "Do not add a disclaimer"):
+    for must in ("must come from a tool result, a company card or a FinLit figures block", "never advise", "Silver or Gold", "Never guess", "Do not add a disclaimer"):
         assert must in s
     assert service.DISCLAIMER == "Describes the company's financial health from its filings and prices; not a recommendation. Information only, not investment advice."
 
@@ -389,7 +389,8 @@ async def test_a_repeated_first_question_comes_from_the_cache_at_once_and_uses_n
     _, ev1 = await ask(m, "What is P/E?")
     _, ev2 = await ask(m, "  what is   p/e? ")
     assert ev1[0][1]["cached"] is False and ev2[0][1]["cached"] is True and len(client.calls) == 1
-    assert [d["text"] for e, d in ev2 if e == "text"] == ["P/E is price over earnings per share."]
+    # WRITER PR 2: an answer with no company and nothing read from FinLit's data carries the general label, kept with the cached answer
+    assert [d["text"] for e, d in ev2 if e == "text"] == ["P/E is price over earnings per share.\n\nGeneral explanation, not from a FinLit source."]
     assert (await m.get("/api/ask/quota")).json()["used"] == 1
 
 
@@ -544,7 +545,11 @@ async def test_a_company_named_in_the_question_is_read_first_even_off_its_page(a
 # Founder: "what is future prospect of reliance" was answered "not available" while Claude itself answered from the web. Now FinLit's data comes first,
 # the web for the rest, in a few simple lines; analysts' ratings and targets from the web are never passed on.
 
-def test_the_web_is_one_of_the_tools_last_with_two_searches_at_most_and_india_first():
+def test_the_web_is_one_of_the_tools_last_with_two_searches_at_most_and_india_first(monkeypatch):
+    # WRITER PR 2: the web search is off for the outside writer (tests/test_writer_safety.py proves it is never offered); its settings, for
+    # when it is turned back on, are still checked here
+    assert T.definitions()[-1]["name"] != "web_search"
+    monkeypatch.setattr(T, "WEB_ON", True)
     d = T.definitions()
     assert d[-1] == {"type": "web_search_20250305", "name": "web_search", "max_uses": 2,
                      "user_location": {"type": "approximate", "country": "IN", "timezone": "Asia/Kolkata"},
@@ -554,8 +559,8 @@ def test_the_web_is_one_of_the_tools_last_with_two_searches_at_most_and_india_fi
 
 def test_the_instructions_answer_every_question_shortly_and_never_pass_on_ratings():
     s = service.SYSTEM
-    for must in ("Always give a real answer", "Never reply only that something is \"not available\"", "find it on the web",
-                 "future prospects", "Then numbered sections", "ends with its source in square brackets", "Sources: ", "never pass on analysts'",
+    for must in ("Always give a real answer", "Never reply only that something is \"not available\"", "say what FinLit does hold",
+                 "management commentary come from its own presentation", "Then numbered sections", "ends with its source in square brackets", "Sources: ", "never pass on analysts'",
                  "target prices"):
         assert must in s, must
     assert "say briefly that FinLit AI answers questions about those" not in s                  # no more turning questions away

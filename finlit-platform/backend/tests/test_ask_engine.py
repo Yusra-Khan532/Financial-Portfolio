@@ -18,6 +18,7 @@ import openai
 import pytest
 
 from finlit.ask import api as ask_api, engine as engines, openai_engine as OE, service, tools as T
+from finlit.ask.writercheck import GENERAL_LABEL
 from test_ask import RATIOS, FakeClient, FakeGateway, ask, events_of  # noqa: F401
 from test_ask_answer_v2 import admin_with_mfa
 from test_auth import anon, app, signed_in  # noqa: F401
@@ -98,7 +99,9 @@ async def oa_collect(client, gw, question="What is TCS's ROE?", **kw):
 
 # ------------------------------------------------------------------------------------------------------------------ the ChatGPT engine (no database)
 
-def test_chatgpt_gets_finlits_own_tools_and_openais_web_search_indian_results_first():
+def test_chatgpt_gets_finlits_own_tools_and_openais_web_search_indian_results_first(monkeypatch):
+    assert not any(d["type"] == "web_search" for d in OE.definitions())     # WRITER PR 2: no web search; its settings, for when it is back on:
+    monkeypatch.setattr(T, "WEB_ON", True)
     defs = OE.definitions()
     names = [d["name"] for d in defs if d["type"] == "function"]
     assert names == [d["name"] for d in T.definitions(account=False) if "input_schema" in d]   # W1b: never the account tools
@@ -127,7 +130,7 @@ async def test_chatgpt_reads_a_tool_as_the_member_then_streams_the_answer_with_t
     assert ("status", {"text": "Reading the ratios (TCS)"}) in events and ("replace", {"text": ""}) in events      # the lead-in is cleared
     p = client.calls[0]
     assert p["model"] == "gpt-6-luna" and p["instructions"] == service.SYSTEM and p["store"] is False and p["prompt_cache_key"] == OE.CACHE_KEY
-    assert p["reasoning"] == {"effort": "low"} and p["max_output_tokens"] == service.MAX_TOKENS and p["max_tool_calls"] == OE.WEB_SEARCHES
+    assert p["reasoning"] == {"effort": "low"} and p["max_output_tokens"] == service.MAX_TOKENS and "max_tool_calls" not in p   # WRITER PR 2: no web search to bound
     assert "tool_choice" not in p
     second = client.calls[1]["input"]
     assert second[-2] == {"type": "function_call", "call_id": "call_0", "name": "get_ratios", "arguments": '{"symbol": "tcs"}'}
@@ -157,7 +160,8 @@ async def test_a_cut_answer_ends_with_the_plain_marker():
     assert res["text"].endswith(service.CUT_SHORT) and res["stop"] == "max_tokens"
 
 
-async def test_a_model_that_refuses_the_reasoning_setting_or_the_web_search_is_asked_again_without_it():
+async def test_a_model_that_refuses_the_reasoning_setting_or_the_web_search_is_asked_again_without_it(monkeypatch):
+    monkeypatch.setattr(T, "WEB_ON", True)       # WRITER PR 2: the web is off; the refusal path is kept for when it is turned back on
     client = OAClient([bad_request("Unsupported parameter: 'reasoning.effort' is not supported with this model."),
                        bad_request("Tool 'web_search' is not supported with this model."), {"text": ["P/E is price over earnings."]}])
     res, _, _ = await oa_collect(client, FakeGateway({}), "What is P/E?")
@@ -325,7 +329,7 @@ async def test_chatgpt_answers_when_switched_on_and_the_counters_and_cache_say_s
     enable_both(app, claude, oa)
     m = await signed_in(app, "e2@example.com", plan="silver")
     r, ev = await ask(m, "What is P/E ratio exactly?")
-    assert r.status_code == 200 and "".join(d["text"] for e, d in ev if e == "text") == "P/E is price divided by earnings per share."
+    assert r.status_code == 200 and "".join(d["text"] for e, d in ev if e == "text") == "P/E is price divided by earnings per share.\n\n" + GENERAL_LABEL   # WRITER PR 2: labelled
     assert ev[-1][1]["engine"] == "openai" and claude.calls == [] and len(oa.calls) == 1
     from datetime import datetime
     day = datetime.now(service.IST).date().isoformat()

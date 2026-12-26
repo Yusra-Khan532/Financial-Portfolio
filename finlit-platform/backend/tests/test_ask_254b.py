@@ -217,11 +217,11 @@ def test_every_question_is_read_for_its_type(q, named, page, kinds):
 def test_the_note_and_the_instructions_name_the_order_and_the_prose_rule():
     note = routing.note(["company"])
     assert note.index("investor presentation") < note.index("results") < note.index("earnings calls") < note.index("news") < note.index("company report")
-    assert "Moneycontrol" in note and "Search only these sites: put site: and one of them in the query" in note   # task #349: guidance, not allowed_domains
+    assert "Moneycontrol" not in note and "Search only these sites" not in note       # WRITER PR 2: no web search, so no sites to keep to
     assert routing.web_domains(["company", "financials"]) == routing.COMPANY_SITES          # still one kind: the company
     assert routing.web_domains(["company", "economy"]) is None                              # two kinds: an open search
     s = service.SYSTEM
-    for must in ("(1) the company's investor presentation, (2) its results", "(3) its earnings calls", "(4) news and the web pages",
+    for must in ("(1) the company's investor presentation, (2) its results", "(3) its earnings calls", "(4) the filings and news FinLit keeps",
                  "(5) FinLit's company report", "(6) any other FinLit page", "Then numbered sections", "ends with its source in square brackets",
                  "Every point that carries a figure ends with its source", "Never send the member to \"go and check\"", "only a covering letter"):
         assert must in s, must
@@ -271,10 +271,11 @@ async def test_the_pricol_failure_the_search_never_carries_a_kept_to_site_list_a
     c = PickyClient("domains")
     res, _ = await run(c)
     assert res["text"].startswith("Pricol's Q2 FY27 presentation") and res["stop"] == "end_turn" and len(c.calls) == 1
-    assert not c.calls[0]["tools"][-1].get("allowed_domains") and "Search only these sites" in c.calls[0]["messages"][0]["content"]
+    assert not any(t.get("allowed_domains") for t in c.calls[0]["tools"]) and "Search only these sites" not in c.calls[0]["messages"][0]["content"]
 
 
-async def test_a_refused_web_search_is_dropped_and_the_answer_written_from_what_was_read():
+async def test_a_refused_web_search_is_dropped_and_the_answer_written_from_what_was_read(monkeypatch):
+    monkeypatch.setattr(T, "WEB_ON", True)       # WRITER PR 2: the web is off; the refusal path is kept for when it is turned back on
     c = PickyClient("web")
     res, _ = await run(c)
     assert res["text"] and len(c.calls) == 2 and not any(t.get("name") == "web_search" for t in c.calls[1]["tools"])

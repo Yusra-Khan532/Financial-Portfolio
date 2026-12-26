@@ -45,7 +45,7 @@ def test_every_page_of_the_task_has_a_tool_and_they_stay_in_one_fixed_order():
               "get_india_economy", "get_fii_dii_flows", "get_results_calendar", "lookup_glossary", "get_insights_and_blogs", "get_news_and_filings",
               "read_company_document"):
         assert n in names, n
-    assert names == [d["name"] for d in T.definitions()] and names[-1] == "web_search"     # the cached prefix stays the same
+    assert names == [d["name"] for d in T.definitions()] and "web_search" not in names     # the cached prefix stays the same; WRITER PR 2: no web
     for t in P.TOOLS:
         assert t.name in T.DOING and T.label(t.name, {}) != "Reading FinLit data"
 
@@ -53,7 +53,7 @@ def test_every_page_of_the_task_has_a_tool_and_they_stay_in_one_fixed_order():
 def test_the_instructions_send_each_page_question_to_its_tool_before_the_web():
     s = service.SYSTEM
     for words in ("Superinvestor portfolios", "India economy", "Glossary", "Insights & blog", "Documents", "investor presentation", "read_company_document",
-                  "Advanced stock screener", "Use FinLit's page before the web"):
+                  "Advanced stock screener", "Use FinLit's page for anything"):   # WRITER PR 2: no web to come before
         assert words in s, words
     assert "Basic stock screener" not in s          # task #283 PR C: retired with the FinLit IQ
 
