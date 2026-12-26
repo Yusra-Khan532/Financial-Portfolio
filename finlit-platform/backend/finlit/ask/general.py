@@ -65,11 +65,11 @@ _RISKS = re.compile(r"^\s*(?:what\s+are\s+(?:the\s+)?(?:main\s+|biggest\s+|key\s
                     r"what\s+can\s+go\s+wrong\b|risks?\s+(?:of|in)\b)|\b(?:risks?|khatre|jokhim)\s+(?:kya|hain|hai)\b", re.I)
 _WHY = re.compile(r"^\s*why\s+(?:do|does|is|are|did|would|can|should)\b|^\s*what\s+makes\b|" + _HI_WHY, re.I)
 _HOW = re.compile(r"^\s*(?:how\s+(?:does|do|can|is|are)\s+(?:an?\s+|the\s+)?[^?]{2,80}?\s+(?:work|works|affect|affects|move|moves|matter|set|"
-                  r"decided|calculated|worked\s+out|taxed|regulated|used|reach|feed|differ|happen|make\s+money|earn)\b|"
+                  r"decided|calculated|worked\s+out|taxed|priced|regulated|used|reach|feed|differ|happen|make\s+money|earn)\b|"
                   r"how\s+(?:does|do)\s+(?:an?\s+|the\s+)?[^?]{2,60}?\s+work\b|explain\b|walk\s+me\s+through\b|"
                   r"what\s+happens\s+(?:to|when|if)\b|what\s+does\s+[^?]{2,60}?\s+mean\s+for\b|tell\s+me\s+(?:about|how)\b)|" + _HI_HOW, re.I)
 _WHAT = re.compile(r"^\s*(?:what(?:'s|s|\s+is|\s+are)\s+(?:an?\s+|the\s+)?(?!difference|risks?\s+(?:of|for|in|to|with)\b|best|top|price|level|rate\b|yield\b|current|latest|"
-                   r"outlook|forecast|probability)[a-z]|what\s+does\s+[^?]{2,60}?\s+(?:mean|stand\s+for)\b|define\b|meaning\s+of\b)|" + _HI_WHAT, re.I)
+                   r"outlook|forecast|probability)[a-z]|what\s+do\s+i\s+(?:own|get)\s+when\s+i\s+buy\b|what\s+does\s+[^?]{2,60}?\s+(?:mean|stand\s+for)\b|define\b|meaning\s+of\b)|" + _HI_WHAT, re.I)
 
 # what makes it NOT general: the member's own money, a count or a list of companies, a forecast; for "what" and "why", a figure or a day's move
 _MINE = re.compile(r"\b(?:my|mine|i\s+(?:own|hold|bought|invested)|i\s+have\s+(?:a|an|some|\d|₹|rs|shares?|stocks?|units|money|invested)|our\s+portfolio)\b|\bmera\b|\bmeri\b|\bmere\b", re.I)
@@ -83,7 +83,7 @@ _THIS = re.compile(r"\b(?:the|this|that)\s+(?:company|stock|share|fund|etf|bank|
 _YESNO = re.compile(r"^\s*(?:is|are|has|have|does|do|did|was|were|can|could|will|would|should|shall)\s", re.I)
 # 27 Dec 2026 (the coordinator): any "how does/do/is/are X <verb>" with no company, figure, date or day's move ("How do banks react when the RBI
 # changes rates?"); the old closing-verb list above stays as it was
-_HOW_WIDE = re.compile(r"^\s*how\s+(?:does|do|is|are|can)\s+(?:an?\s+|the\s+)?[a-z][^?]{2,90}?\s+[a-z]{3,}", re.I)
+_HOW_WIDE = re.compile(r"^\s*how\s+(?:does|do|can)\s+(?:an?\s+|the\s+)?[a-z][^?]{2,90}?\s+[a-z]{3,}", re.I)
 _CAPS_OK = {"India", "Indian", "Indians", "I"}
 # a decision asked ("why should I buy ...", "lena chahiye"): the advice gate's, never an explanation
 _ADVICE = re.compile(r"\b(?:should|shall)\s+(?:i|we)\s+(?:\w+\s+){0,2}?(?:buy|sell|hold|exit|invest|switch|add|book|avoid|accumulate|keep)\b|"
@@ -92,6 +92,9 @@ _ADVICE = re.compile(r"\b(?:should|shall)\s+(?:i|we)\s+(?:\w+\s+){0,2}?(?:buy|se
 _MOVE = re.compile(r"\b(?:falling|rising|trending|positioned|positioning|projected|crashing|surging|slumping|rallying|tanking|fell|rose|jumped|dropped|tanked|crashed|look(?:s|ing)?|"
                    r"perform(?:s|ing)?|gir\s+(?:raha|rahe|rahi)|gira|badh\s+(?:raha|rahe|rahi)|chadh\s+(?:raha|rahe|rahi))\b", re.I)
 # a first-person "I"/"my" that is anyone's, not the member's own money: "what do I own when I buy one", "my first share", "my loan rates"
+# FinLit's own service: a plan, an account, the site itself is never a general money subject
+_SELF = re.compile(r"\bfinlit\b|\b(?:platinum|gold|silver)\s+(?:plan|member(?:ship)?|tier)\b|\bupgrade\s+to\b|\bmy\s+(?:account|plan|subscription)\b|"
+                   r"\b(?:subscription|membership)\b|\bto\s+platinum\b", re.I)
 _ANYONE = re.compile(r"\bwhat\s+do\s+i\s+(?:own|get)\s+when\s+i\s+buy\b|\bmy\s+first\b|\bmy\s+(?:home\s+)?loans?(?:\s+and\s+(?:fd|deposit)s?)?\s+rates?\b", re.I)
 _EVENT = re.compile(r"^\s*why\s+did\b", re.I)          # one event's reason ("why did India restrict rice exports"): not a general mechanism
 _ENTITY = re.compile(r"\b[A-Z][\w&.-]*(?:'s|s')(?=\s)|\b(?:of|for)\s+(?:the\s+)?[A-Z][a-z]", 0)
@@ -108,7 +111,7 @@ def _plain(question: str) -> str:
 def kind_of(question: str) -> Optional[str]:
     """The kind of general question, or None. Pure: tested."""
     q = _plain(question)
-    if len(q) < 6 or _MINE.search(_ANYONE.sub(" ", q)) or _ADVICE.search(q) or _LISTING.search(q) or _FORECAST.search(q) or _THIS.search(q) or _EVENT.search(q):
+    if len(q) < 6 or _SELF.search(q) or _MINE.search(_ANYONE.sub(" ", q)) or _ADVICE.search(q) or _LISTING.search(q) or _FORECAST.search(q) or _THIS.search(q) or _EVENT.search(q):
         return None
     if _CHOICE.search(q):
         return "choice"
@@ -509,6 +512,11 @@ def _first_sentence(text: str) -> str:
 _CONCEPT_IDS: Dict[str, Any] = {}
 
 
+def _unhyphen(text: str) -> str:
+    """Hyphens between words read as spaces ("price-return" is "price return"), for the last guard only: the grader itself is untouched."""
+    return re.sub(r"(?<=\w)-(?=\w)", " ", text or "")
+
+
 def _concept_ids() -> frozenset:
     """The concept docs (data/concept_docs.csv: B42 onwards, written to explain); B01-B41 are the economy's data pages. Read once."""
     if "ids" not in _CONCEPT_IDS:
@@ -776,7 +784,7 @@ async def answer(gw: Any, question: str, who: Sequence[str] = (), until: Optiona
             return None
         out = shaped(question, kind, page, pieces, terms, out, sides)
         from .ontopic import ON_TOPIC, on_topic as topic
-        if topic(question, str(out.get("text") or "")) < ON_TOPIC:
+        if topic(_unhyphen(question), _unhyphen(str(out.get("text") or ""))) < ON_TOPIC:
             return None                   # the reply as shown is not about the question (a heading the house shape left off): today's reply stays
         return {**out, "kind": kind, "page": (page or {}).get("doc_id"),
                 "calls": [("search_documents", {"query": question[:200], "page": (page or {}).get("slug")})] if pieces else []}

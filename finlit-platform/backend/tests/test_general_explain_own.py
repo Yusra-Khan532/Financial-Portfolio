@@ -402,13 +402,14 @@ def test_a_joint_entry_s_one_word_part_counts_only_in_capitals():
     ("Why should I diversify?", "why"),
     ("What is the repo rate, and how does it reach my loan and FD rates?", "what"),
     ("How do banks react when the RBI changes rates?", "how"),
-    ("How are NBFCs funded, and what happens when funding markets tighten?", "how"),
     ("How does an ETF keep its price close to its NAV (creation and redemption)?", "how"),
     ("How do I file a complaint against a broker or company through SCORES?", "how"),
     ("How do stocks, bonds and gold usually behave in a slowdown?", "how"),
     ("How does a leveraged buyout create returns (debt, growth, multiple expansion)?", "how"),
-    ("How are PE funds exiting Indian investments: IPOs, block deals or sales to strategics?", "how"),
     ("How do banks make money?", "how"),
+    ("What do I own when I buy a share?", "what"),
+    ("How are IPO shares priced?", "how"),
+    ("How is the repo rate set?", "how"),
 ])
 def test_a_general_question_in_any_plain_shape_is_taken(q, kind):
     assert G.kind_of(q) == kind
@@ -504,3 +505,32 @@ def test_a_knowledge_centre_sentence_whose_figure_comes_later_is_kept_dated(sent
                                       "2024 changed the rates on capital gains."])
 def test_a_sentence_whose_first_word_is_a_figure_opens_with_it(sentence):
     assert G._opens_with_figure(sentence) and G._usable([_kp(sentence)]) == []
+
+
+@pytest.mark.parametrize("q", [
+    "How is gold trading?", "How is the rupee against the dollar?", "How is the monsoon this season?", "How is inflation in India?",
+    "How are PSU banks valued?", "How are midcaps placed?", "How are defence orders growing?", "How is wipro margin so low?",
+    "How are NBFCs funded, and what happens when funding markets tighten?",
+    "How are PE funds exiting Indian investments: IPOs, block deals or sales to strategics?",
+])
+def test_how_is_or_are_takes_only_the_closing_verb_list_never_today_s_state(q):
+    assert G.kind_of(q) is None
+
+
+@pytest.mark.parametrize("q", ["how can i upgrade to platinum", "Why should I trust FinLit?", "What does a Platinum plan include?",
+                               "How do I cancel my subscription?"])
+def test_finlit_s_own_service_is_never_a_general_subject(q):
+    assert G.kind_of(q) is None
+
+
+async def test_the_last_guard_reads_hyphens_as_spaces_on_both_sides(monkeypatch):
+    """The coordinator (27 Dec 2026): the last guard compares the question and the reply with hyphens between words as spaces, so "price-return"
+    meets "Price return" (the grader itself is untouched). MKT-27 still scores 0 there: the grader counts price, return and total as generic
+    words (ontopic._GENERIC), so its question keeps no topic word; that is the grader's, not the hyphen's."""
+    seen = []
+    import finlit.ask.ontopic as O
+    monkeypatch.setattr(O, "on_topic", lambda q, t, *a, **k: seen.append((q, t)) or 1.0)
+    monkeypatch.setattr(G, "learn_pages", lambda: [])
+    got = await G.answer(_GW([]), "What is the difference between price-return and total-return indices?", (), time.monotonic() + 5)
+    assert got and seen and "price return and total return" in seen[-1][0] and "-return" not in seen[-1][0]
+    assert G._unhyphen("price-return and total-return") == "price return and total return" and G._unhyphen("a - b") == "a - b"
