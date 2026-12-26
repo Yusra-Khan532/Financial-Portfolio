@@ -489,6 +489,26 @@ def default_opens(question: str) -> bool:
     return True
 
 
+def owns(question: str) -> bool:
+    """The hand-off (the coordinator's ruling, 26 Dec 2026): with the switch on, the explainer owns every question that names one company once
+    the guard, the advice rule and a card that matched the whole question have had their turn; the ladder's gathering never opens the reply.
+    Not owned: the price or a share move (the price card is right for it), the member's own holding, a comparison (the comparison path), a
+    definition (the ladder's meaning-first, OWN-AI's), a general topic naming a company only as an example, and advice (answered before).
+    A one-figure lookup IS owned now. The company count is checked by the caller. Pure: tested."""
+    from . import answershape
+    from .advice import advice_intent
+    from .blueprints import is_comparison
+    from .cards import define_term
+    if not answershape.enabled():
+        return False
+    q = " ".join((question or "").split())
+    if not q or len(q) > 300:
+        return False
+    if _MINE.search(q) or _EXAMPLE.search(q) or is_comparison(q) or advice_intent(q) or define_term(q) or concept_term(q):
+        return False
+    return not (_PRICE.search(q) and claim_of(q) is None)
+
+
 # the coordinator's (b), 26 Dec 2026: a measure asked ("bad loans going up or down") is read from the Industry KPI registry's served row for
 # the company; "before reading its annual report" gets the sector's reading points from FinLit Learn, tied to the company's held figures
 _BAD_LOANS = re.compile(r"\bbad loans?\b|\bnpas?\b|\bnon[- ]performing\b|\basset quality\b|\bstressed (?:loans?|assets?)\b", re.I)
@@ -2400,7 +2420,64 @@ def finish(question: str, card: Optional[Dict[str, Any]], sym: str, kind_: Optio
     held = card.pop("registry_line", None)
     if pre:
         card["text"] = pre + ("\n\n" + held if held and not pre.startswith("FinLit gives no view") else "") + "\n\n" + card["text"]
-    return card
+    return _unfiled_never_opens(question, card, measure_led=kind_ == "measure")
+
+
+_UNFILED = "FinLit's KPI registry holds no filed "
+
+
+def _definition_shares(name: str, question: str) -> bool:
+    """Whether the registry definition of the measure called `name` shares a content word with the question ("cheap deposits" and the CASA
+    ratio's "...savings account deposits as a share of total deposits"). Pure apart from the registry module."""
+    from ..kpireg import registry as R
+    want = re.sub(r"\s*\([^)]*\)", "", name or "").strip().lower()
+    defs = [k.definition for v in vars(R).values() if type(v).__name__ == "Industry" for k in v.kpis
+            if re.sub(r"\s*\([^)]*\)", "", k.name).strip().lower() == want]
+    def content(text: str) -> set:
+        return {w for w in tokens(text) if w not in _GENERIC and w not in _STOP and len(w) > 3}
+    ask = content(question)
+    return any(any(_same(w, d) for w in ask for d in content(df)) for df in defs)
+
+
+def _unfiled_never_opens(question: str, card: Dict[str, Any], measure_led: bool = False) -> Optional[Dict[str, Any]]:
+    """The coordinator's ruling (26 Dec 2026): a line saying a registry measure is not filed never opens a reply, unless it is the measure the
+    question asks for: its name's words, or its bracketed form, in the question; or, when the explainer led with the measure it judged meant,
+    that one when its registry definition shares a word with the question ("cheap deposits": the CASA ratio) or by the stated lender rule (a
+    lender's margin or profitability is its net interest margin). Every other such sentence is taken out of
+    the first line; when nothing is left of it, the next line leads; when nothing is left at all, None (the caller's other answer). Pure:
+    tested."""
+    rows = card["text"].split("\n")
+    i = next((k for k, x in enumerate(rows) if x.strip()), None)
+    if i is None or "FinLit's KPI registry holds no filed" not in rows[i]:
+        return card
+    asked = set(tokens(question))
+
+    def wanted(name: str) -> bool:
+        bare = re.sub(r"\s*\([^)]*\)", "", name)
+        inner = (re.search(r"\(([^)]*)\)", name) or [None, ""])[1]
+        return any(ws and all(any(_same(w, a) for a in asked) for w in ws) for ws in (tokens(bare), tokens(inner)))
+    # CodeQL care: cut into sentences at "] " (each registry sentence ends with its source in brackets), no pattern over the line
+    parts = re.split(r"(?<=\]) ", rows[i])
+    keep = [not p.startswith(_UNFILED) or wanted(p[len(_UNFILED):].split(" for ", 1)[0]) for p in parts]
+    unfiled = [k for k, p in enumerate(parts) if p.startswith(_UNFILED)]
+    if measure_led and unfiled and not any(keep[k] for k in unfiled):
+        first_name = parts[unfiled[0]][len(_UNFILED):].split(" for ", 1)[0]
+        lender_rule = "margin" in measure_parts(question) and first_name == "net interest margin"
+        if lender_rule or _definition_shares(first_name, question):
+            keep[unfiled[0]] = True                      # the measure the explainer judged meant, by its definition or the lender rule
+    kept = " ".join(p for p, k in zip(parts, keep) if k)
+    rows[i] = kept
+    rows = [r for r in "\n".join(rows).split("\n")]
+    while rows and not rows[0].strip():
+        rows.pop(0)
+    if rows and re.match(r"^(?:\d+\. |- |\|)", rows[0]):  # a section header, a point or a table would open it: the quarter's line leads
+        k = next((j for j, r in enumerate(rows) if r.startswith("- In the ") and " quarter" in r), None)
+        if k is None:
+            return None
+        lead = rows.pop(k)[2:]
+        rows = [lead, ""] + rows
+    text = "\n".join(rows).strip()
+    return dict(card, text=text) if text else None
 
 
 def _name_in(card: Dict[str, Any], sym: str) -> str:
@@ -2409,17 +2486,21 @@ def _name_in(card: Dict[str, Any], sym: str) -> str:
     return m.group(1).strip() if m else sym
 
 
-async def default_card(gw: Any, question: str, sym: str) -> Optional[Dict[str, Any]]:
+async def default_card(gw: Any, question: str, sym: str, own: bool = False) -> Optional[Dict[str, Any]]:
     """The one-company default (the ladder calls it where it would give the bare price card for `sym`): None when the switch is off (no read at
     all), when a must-not rule holds (default_opens), or when the question does not name exactly this one company; else the explainer, led as
     the question's shape asks (lead_of)."""
     from . import answershape, companies as C
     if not answershape.enabled():
         return None
-    if not default_opens(question):
+    if not (owns(question) if own else default_opens(question)):     # own: the ladder hands the question over before it gathers (the ruling)
         return None
     names, symbols = await C.load(gw)
-    if asks_about_company(question, names, symbols) != sym:   # two companies, another one, or none named: never a guess (A1, #2621)
+    if own:                                      # the ladder named this one company; the question must not name another, or two
+        found = C.find(own_part(question), names, symbols, limit=2)
+        if len(found) > 1 or (found and found[0] != sym):
+            return None
+    elif asks_about_company(question, names, symbols) != sym:   # two companies, another one, or none named: never a guess (A1, #2621)
         return None
     kind_ = lead_of(question)
     card = await _explain(gw, question, sym, kind_, short=asks_short(question))

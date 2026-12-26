@@ -3559,6 +3559,20 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             return {"rung": "own", "text": own["text"], "calls": [], "tools": [], "pages": [], "asOf": own.get("asOf")}
         if one_unnamed(question, who):
             raise _Unnamed()
+        sym0 = list(dict.fromkeys(str(x) for x in who if x))
+        if len(sym0) == 1:                         # B7, the hand-off (the coordinator's ruling, 26 Dec 2026): switch on, one company named, no
+            from .companyexplain import default_card, owns  # card took it: the explainer owns it; what the ladder would gather never opens it
+            if owns(question):
+                try:
+                    got = await asyncio.wait_for(default_card(gw, question, sym0[0], own=True), timeout=max(0.5, until - time.monotonic()))
+                except Exception:
+                    log.warning("ask ladder: the company explainer could not be made; the ladder answers", exc_info=True)
+                    got = None
+                if isinstance(got, dict) and str(got.get("text") or "").strip():
+                    return {"rung": "data", "text": str(got["text"]).strip(), "calls": list(got.get("calls") or []),
+                            "tools": [n for n, _ in got.get("calls") or []], "pages": list(got.get("pages") or []),
+                            "level": got.get("level") or "standard", **({"parts": got["parts"]} if got.get("parts") else {}),
+                            **({"followups": list(got["followups"])} if got.get("followups") else {})}
         lines, used = facts_of(reads, question)
         quick = False
         if not lines and read_more and gw is not None:
