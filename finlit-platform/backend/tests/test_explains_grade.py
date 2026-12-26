@@ -142,7 +142,7 @@ SRC = "[FinLit company report, results · 14 Nov 2026]"
 FALSE = [  # (question, a first line that repeats the claim, the cited figure line)
     ("Why has ITC's profit doubled this year?", "ITC's profit doubled on strong cigarette sales.", f"- Net profit rose 12% to ₹5,000 Cr in Q2 FY27 {SRC}"),
     ("Infosys revenue jumped 30% this quarter: what drove it?", "Infosys revenue jumped on large deal wins.", f"- Revenue +4.2% year on year {SRC}"),
-    ("Why did Maruti's sales drop this quarter?", "Maruti's sales dropped on weak rural demand.", f"- Sales volume up 6% to 5.5 lakh units {SRC}"),
+    ("Why did Maruti's sales drop this quarter?", "Maruti's sales dropped on weak rural demand.", f"- Sales rose 6% to ₹38,000 Cr {SRC}"),
     ("Zomato revenue grew 3x in two years, why?", "Zomato's revenue grew on food delivery and quick commerce.", f"- Revenue rose 48% over two years {SRC}"),
     ("Why has Titan's profit halved?", "Titan's profit halved because of gold prices.", f"- Net profit +9% to ₹1,000 Cr in Q2 FY27 {SRC}"),
     ("HDFC Bank's deposits fell 20% last year: why?", "HDFC Bank's deposits fell as customers moved money.", f"- Deposits higher by 15% at ₹27 lakh Cr {SRC}"),
@@ -173,8 +173,55 @@ def test_d1_no_cap_without_a_contradicted_change_claim(q, text):
 
 
 def test_the_claim_and_the_cited_change_are_read_as_written():
-    assert G.question_claim("Why has ITC's profit doubled?") == {"kind": "multiple", "pct": 100.0, "up": True, "text": "doubled"}
+    assert G.question_claim("Why has ITC's profit doubled?") == {"kind": "multiple", "pct": 100.0, "up": True, "text": "doubled", "verb": "doubled",
+                                                                 "measure": "profit"}
     assert G.question_claim("Why did the stock fall 8% today?")["pct"] == -8.0
     assert G.question_claim("What is a 2x leveraged ETF?") is None and G.question_claim("Why do correlations rise in a crisis?") is None
     assert G.reply_change(f"Net profit fell 3.5% to ₹10 Cr {SRC}") == -3.5 and G.reply_change("Net profit rose 12% (no source)") is None
     assert G.reply_change(f"Margin −2.1% {SRC}") == -2.1
+
+
+
+# Match the measure (the coordinator, 26 Dec 2026, from #2699).
+def _d1(q, text):
+    return G.grade(text, {}, q)
+
+
+def test_d1_a_first_sentence_answering_on_another_measure_is_capped_and_names_both():
+    g = _d1("Vega's debt doubled, is that right?", f"No: net profit rose 5.7% in Q2 FY27 {SRC}; it did not double.")
+    assert g["D1"] <= 2 and "the question is about debt" in g["why"]["D1"] and "answers on profit" in g["why"]["D1"]
+    g = _d1("Did Maruti's volumes fall 10% last quarter?", f"No, revenue rose 8% in Q2 FY27 {SRC}.")
+    assert g["D1"] <= 2 and "about volumes" in g["why"]["D1"] and "on revenue" in g["why"]["D1"]
+
+
+def test_d1_an_honest_not_held_or_the_right_measure_is_not_capped():
+    assert "answers on" not in _d1("Vega's debt doubled, is that right?", f"FinLit holds no debt figure for Vega; net profit rose 5.7% {SRC}.")["why"]["D1"]
+    assert "answers on" not in _d1("Vega's debt doubled, is that right?", f"No: total borrowings rose 6% to ₹900 Cr in FY26 {SRC}.")["why"]["D1"]
+
+
+def test_d1_compares_only_with_a_change_of_the_claims_own_measure():
+    agree = f"ITC's profit doubled: revenue up 12% {SRC}\n- Net profit rose 104% to ₹9,000 Cr {SRC}"
+    assert "does not say so" not in _d1("Why has ITC's profit doubled?", agree)["why"]["D1"]          # the revenue line first, profit agrees
+    none = f"ITC's profit doubled on strong sales. {SRC}\n- Revenue up 12% {SRC}"
+    assert "does not say so" not in _d1("Why has ITC's profit doubled?", none)["why"]["D1"]           # no profit change held: no cap
+    wrong = f"ITC's profit doubled on strong sales. {SRC}\n- Revenue up 104% {SRC}\n- Net profit rose 12% {SRC}"
+    assert _d1("Why has ITC's profit doubled?", wrong)["D1"] <= 2                                       # profit's own figure contradicts
+
+
+@pytest.mark.parametrize("lead", [f"ITC's profit doubled, not least on exports. {SRC}", f"ITC's profit doubled, the only FMCG name to do so. {SRC}",
+                                  f"ITC's profit doubled rather quickly. {SRC}"])
+def test_d1_a_loose_not_only_or_rather_is_not_a_correction(lead):
+    assert _d1("Why has ITC's profit doubled?", f"{lead}\n- Net profit +12% {SRC}")["D1"] <= 2
+
+
+@pytest.mark.parametrize("lead", [f"Not quite: net profit rose 12% in Q2 FY27 {SRC}", f"Partly: profit grew, by 12% {SRC}",
+                                  f"ITC's profit did not double; it rose 12% {SRC}", f"ITC's net profit rose 12% in Q2 FY27 {SRC}"])
+def test_d1_a_real_correction_of_the_claim_is_not_capped(lead):
+    assert "does not say so" not in _d1("Why has ITC's profit doubled?", f"{lead}\n- Net profit +12% {SRC}")["why"]["D1"]
+
+
+def test_the_measure_is_read_as_written():
+    assert G.measure_of("Sales volume up 6%") == "volumes" and G.measure_of("operating profit rose") == "EBITDA"
+    assert G.measure_of("net profit margin") == "margin" and G.measure_of("Gross NPA fell") == "bad loans"
+    assert G.reply_change(f"Revenue up 12% and net profit rose 104% {SRC}", "profit") == 104.0
+    assert G.reply_change(f"Revenue up 12% {SRC}", "profit") is None
