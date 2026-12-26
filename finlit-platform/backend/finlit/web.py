@@ -79,7 +79,8 @@ async def fund_row(pool, code: int) -> Optional[dict]:
     option of the same plan (mf.growth_siblings), so the page says what is stored about the scheme instead of two lines."""
     async with pool.acquire() as conn:
         rec = await conn.fetchrow(f"SELECT {LIST_COLS}, isin, family, (SELECT h.d0 FROM mf_history h WHERE h.code = s.code) AS hist_from, "
-                                  f"({ETF_OF_SCHEME}) AS etf FROM mf_schemes s WHERE code = $1", code)  # nosec B608 - fixed columns and sub-queries; the code is a bound parameter
+                                  "(SELECT count(*) FROM mf_schemes t WHERE t.family = s.family AND t.name = s.name AND t.plan = s.plan AND t.option_class = s.option_class "
+                                  f"AND t.active AND t.code <> s.code) AS twins, ({ETF_OF_SCHEME}) AS etf FROM mf_schemes s WHERE code = $1", code)  # nosec B608 - fixed columns and sub-queries; the code is a bound parameter
         if not rec:
             return None
         row = dict(rec)
