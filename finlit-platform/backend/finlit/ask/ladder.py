@@ -275,6 +275,18 @@ def on_topic(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, 
     return sorted([p for p in pieces if isinstance(p, dict)], key=lambda p: -hits(p))
 
 
+def shown_pages(links: Sequence[Dict[str, str]], lines: Sequence[str]) -> List[Dict[str, str]]:
+    """The "Read on FinLit" links without a Learn page the answer shows no line from (the owner's member run M9 Q6, 25 Dec 2026: "Why have
+    Indian IT stocks moved ...?" was answered from the IT - Software doc and linked to Footwear, the open search's top piece, never shown). A
+    Learn link stays when its page (address without view or anchor) is cited in a shown line. Other pages are kept as they are. Pure: tested."""
+    shown = " ".join(str(x) for x in lines or [])
+    def base(to: str) -> str:
+        return re.split(r"[?#]", to or "", maxsplit=1)[0].rstrip("/")
+    def cited(to: str) -> bool:             # the whole address: what follows it ends it (a page whose address only begins the same is not cited)
+        return bool(re.search(re.escape(f"finlitventures.com{base(to)}") + r"""(?:$|[\s"')\]?#,;]|/(?:$|[\s"')\]?#,;]))""", shown))
+    return [x for x in links if not str(x.get("to") or "").startswith("/learn/") or cited(str(x["to"]))]
+
+
 def relevant(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, Any]]:
     """OWN-AI (docs/finlit-ai/NO-KEY-READINESS.md W1, measured 22 Dec 2026: 330 of 549 no-model piece lists held no piece on the question's
     own words): the pieces carrying at least half of the question's own words (the same rule the drill measures, drill.on_topic), in their
@@ -699,6 +711,12 @@ SECTION_TOPICS: Tuple[Tuple[Tuple[str, ...], re.Pattern], ...] = tuple((keys, re
     (("peer", "cos"), r"\bmarket shares?\b|\bgained or lost\b|\b(?:which|what) companies\b|\bfastest\b|\bleaders?\b|\blead it\b"),
     (("val",), r"\bvaluations?\b|\bp/?e\b|\bprice[- ]to[- ]\w+"),
     (("bs",), r"\bbalance sheets?\b|\bnpas?\b|\bbad loans\b|\bnet debt\b|\bleverage\b"),
+    # OWN-AI (the owner's member run M9, 25 Dec 2026, Q6 "Why have Indian IT stocks moved the way they have over the last three months?"):
+    # how an industry's shares moved is told by its doc's "At a glance" lead (Sector Pulse, Sector Rotation) and what drove it, never by one
+    # company's row
+    (("glance", "drivers"), r"\b(?:stocks?|shares?|sector|industry)\b[^?.]{0,40}\b(?:moved?|moving|fallen|fall|fell|risen|rise|rose|rall(?:y|ied)|"
+                            r"slumped|lagged|(?:under|out)perform\w*|performed|performance)\b|\bhow (?:have|has) [^?.]{0,40}\b(?:stocks?|shares?) "
+                            r"(?:done|fared)\b"),
 ))
 # a word the lead of any section may carry where no topic names it (exports in Specialty Chemicals' policy section)
 _SECTION_WORDS = re.compile(r"\b(?:exports?|imports?(?! alerts?)|electric|capacity|realisation|kiln|fuel)\b", re.I)
@@ -3522,6 +3540,13 @@ def one_unnamed(question: str, who: Sequence[str]) -> bool:
     return not who and bool(_ONE_UNNAMED.search(question or ""))
 
 
+def _only_company_card(used: Sequence[Tuple[str, Dict[str, Any]]]) -> Optional[str]:
+    """The symbol when the reply would be one company's card and nothing else (the bare price card), else None. Pure: tested."""
+    if len(used) != 1 or used[0][0] != "get_company_card":
+        return None
+    return str((used[0][1] or {}).get("symbol") or "") or None
+
+
 async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol: Optional[str] = None,
                    reads: Sequence[Tuple[str, Dict[str, Any], Any]] = (), intro: str = DATA_INTRO, seconds: float = FALLBACK_SECONDS,
                    read_more: bool = True) -> Dict[str, Any]:
@@ -3552,6 +3577,19 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             quick = True
         lines = describe_only(lines)
         lines, used = off_topic_search(lines, used, more if quick else reads, question, " ".join(who))
+        sym1 = _only_company_card(used)
+        if sym1:                                   # B7 (the coordinator's ruling, 25 Dec 2026): the one-company default, switch on only
+            from .companyexplain import default_card
+            try:
+                got = await asyncio.wait_for(default_card(gw, question, sym1), timeout=max(0.5, until - time.monotonic()))
+            except Exception:
+                log.warning("ask ladder: the company explainer could not be made; the company card follows", exc_info=True)
+                got = None
+            if isinstance(got, dict) and str(got.get("text") or "").strip():
+                calls = list(got.get("calls") or used)
+                return {"rung": "data", "text": str(got["text"]).strip(), "calls": calls, "tools": [n for n, _ in calls],
+                        "pages": list(got.get("pages") or []), "level": got.get("level") or "standard",
+                        **({"parts": got["parts"]} if got.get("parts") else {}), **({"followups": list(got["followups"])} if got.get("followups") else {})}
         facts = [x for x in lines if x.startswith("- ")]
         if facts and all(_NOT_HELD_LINE.match(x) for x in facts):
             raise _OnlyNotHeld(facts)
@@ -3590,7 +3628,7 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
                         text = shown
                         if shaped:
                             shaped = {**shaped, "parts": _drop_in_parts(question, shaped["parts"])}
-                return {"rung": "data", "text": text, "calls": used, "tools": [n for n, _ in used], "pages": links,
+                return {"rung": "data", "text": text, "calls": used, "tools": [n for n, _ in used], "pages": shown_pages(links, lines),
                         **({"onTopic": round(score, 3)} if score is not None else {}),
                         **({"parts": shaped["parts"], "followups": shaped["followups"]} if shaped else {})}
             hidden = {"score": round(score, 3), "pages": learn_pages(lines) + links, "gap": gap}      # no line on the question's subject and topic: the honest reply instead
