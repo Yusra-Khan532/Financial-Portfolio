@@ -1,0 +1,688 @@
+K039	summary.lead	-	A mutual fund is a trust that pools many investors' money and invests it through an asset management company, under SEBI's rules.
+K039	definition.lead	F	SEBI's 2026 Regulations define a unit as one undivided share in a scheme's assets, require a mutual fund to be a trust, and call a scheme equity orien
+K039	how.lead	F	An investor rupee reaches a scheme only when the application and the money are both in by the 3:00 pm cut-off; units are allotted within 5 working day
+K039	types.lead	F	Schemes are classified by structure (open-ended or close-ended), by asset (equity oriented means at least 65% in equity), by plan (direct or regular) 
+K039	metrics.lead	F	NAV is net assets divided by units outstanding: a scheme with ₹10,25,50,000 of assets, ₹25,50,000 of liabilities and 80,00,000 units has a NAV of ₹12.
+K039	india.lead	F	The SEBI (Mutual Funds) Regulations, 2026, notified on 15 January 2026 and in force from 1 April 2026, replaced the 1996 Regulations; with the Master 
+K039	global.lead	F	In the United States the Investment Company Act of 1940 lets a fund be a company whose board may be at most 60% interested persons; India requires a t
+K039	cases.lead	F	Four dated episodes tested the structure: US-64's six-month freeze in 2001, RBI's ₹20,000 crore special repo in 2008, the Franklin Templeton wind-up o
+K039	impact.lead	F	For investors the 2026 rules mean lower caps, with the first-slab equity rate down from 2.25% to 2.10%, and daily TER and NAV disclosure; for markets,
+K039	risks.lead	F	Every scheme carries market risk, which is why advertisements must carry SEBI's warning; redemptions can be restricted for up to 10 working days in an
+K039	monitor.lead	F	The dates to watch are fixed: the PMS Regulations 2026, PRIM and net settlement start on 1 April 2027, the Common Advertisement Code on 8 April 2027, 
+K039	faq.lead	F	A mutual fund unit is one undivided share of a scheme's assets; NAV applies from the 3:00 pm cut-off, redemption money arrives within 3 working days, 
+K039	faq:What is a mutual fund, and how is it dif	-	A mutual fund is a trust that pools many investors' money into a scheme, and each investor holds units, each an undivided share of the scheme's assets
+K039	faq:Who keeps my money safe in a mutual fund	-	No single party.
+K039	faq:How big is the Indian mutual fund indust	F	Per AMFI's history page, assets crossed ₹10 trillion in May 2014, ₹20 trillion in August 2017 and ₹30 trillion in November 2020.
+K039	faq:Which mutual fund should I invest in?	-	FinLit does not name funds for anyone.
+K039	faq:Which mutual funds hold the most of a gi	-	Funds publish their portfolios, and the holdings of a stock can be added up from those disclosures.
+K039	faq:Which day's NAV does a purchase get?	F	For schemes other than liquid and overnight funds, the closing NAV of the day the money is available to the scheme, with a 3:00 pm cut-off for the fun
+K039	faq:How fast must redemption money arrive?	F	Within 3 working days of the request, or 5 working days for schemes with at least 80% overseas.
+K039	faq:Can a fund stop redemptions?	F	Only in a systemic crisis, for at most 10 working days in any 90 calendar days, with AMC and trustee board approval, and never for requests up to ₹2 l
+K039	faq:What is the most a scheme may charge?	F	The Base Expense Ratio in Regulation 66: 2.10% of daily net assets on the first ₹500 crore of an open-ended equity scheme, falling in slabs to 0.95% o
+K039	faq:How is a mutual fund different from PMS?	F	A portfolio manager needs at least ₹50 lakh from a client, except an accredited investor, and runs a separate account for each; a mutual fund pools ev
+K039	sources.lead	F	Built from 27 primary sources read on 24 December 2026, SEBI's 2026 Regulations, Master Circular, circulars, consultation papers, orders and board rel
+K040	summary.lead	-	Mutual fund categories are the groups into which India's market regulator, SEBI, sorts funds, mostly by what they have to keep in their portfolios.
+K040	definition.lead	F	A scheme category is a SEBI-defined type of open-ended fund with a set portfolio rule; the 2017 circular created 36 of them in five groups, and only o
+K040	how.lead	F	The system runs in a loop: SEBI defines the category, AMFI ranks companies every six months, funds rebalance within one month, and where an exit optio
+K040	types.lead	F	The framework introduced on 26 February 2026 has five groups, equity, debt, hybrid, life cycle and other schemes; children's and retirement funds sit 
+K040	metrics.lead	F	Scheme overlap adds up the smaller weight of each shared holding, and SEBI's own example comes to 45%; on AMFI's size list the large cap cut-off rose 
+K040	india.lead	F	The rules now sit in SEBI's Master Circular of 20 March 2026, in force from 1 April 2026, which replaced the February 2026 circular and changed it in 
+K040	global.lead	F	The United States polices fund names rather than fixing categories: a fund whose name suggests a focus has to keep at least 80% of its assets in it, a
+K040	cases.lead	F	Four dated episodes show the rules at work: the 2017 sorting into 36 categories, the 25 multi cap funds that became flexi cap in early 2021, the 2026 
+K040	impact.lead	F	For investors the categories make like-for-like comparison possible, and the February 2026 rules add a monthly overlap disclosure; for fund houses the
+K040	risks.lead	F	A category label limits what a fund may hold, not what it may lose; a SEBI check of April 2019 to March 2023 found 12 focused funds, limited by name t
+K040	monitor.lead	F	The next AMFI size list, on data to 31 December 2026, is due within 5 calendar days of the half year's end; after it come the advertising code on 8 Ap
+K040	faq.lead	-	SEBI allows one scheme per category at each fund house, with exceptions, AMFI re-ranks companies twice a year, and an equity fund's label can rest on 
+K040	faq:What are SEBI's fund categories: large c	-	SEBI's fund categories are the types of scheme a fund house may run, in five groups: equity, debt, hybrid, life cycle and other schemes.
+K040	faq:Why did SEBI create mutual fund categori	-	To make schemes distinct inside a fund house and alike across fund houses.
+K040	faq:Can a fund house run two schemes in the 	-	As a rule, no: one scheme per category.
+K040	faq:How does AMFI decide which companies are	F	It ranks companies and REITs by their average full market value over six months, using the average across exchanges for one listed on more than one, a
+K040	faq:What does true to label mean for a mutua	-	That the portfolio matches the name.
+K040	faq:What is style drift, and which rules lim	-	Style drift is a fund moving away from the kind of investing its name describes.
+K040	faq:Why did so many multi cap funds become f	-	Because the multi cap rule was tightened first.
+K040	faq:Are children's and retirement mutual fun	-	They can be, if the fund house chose to continue them.
+K040	faq:How does a life cycle fund work?	-	It has an end date, and its share of equity falls as that date nears.
+K040	faq:How is a Specialised Investment Fund dif	-	A SIF is a separate line that a mutual fund may offer beside its ordinary schemes, with seven permitted long-short strategies.
+K040	faq:What is Mutual Fund Lite?	F	A lighter set of registration and disclosure rules for fund houses that run only passive schemes, in force since 16 March 2025.
+K040	faq:Did the 2017 rules reduce the number of 	-	The counts do not show it.
+K040	sources.lead	F	Built from 56 outside sources read on 24 and 26 December 2026, from SEBI, AMFI, one fund house filing, the US SEC and Federal Register, ESMA, the Euro
+K041	summary.lead	-	A large-cap fund is a mutual fund that keeps most of its money in shares of India’s biggest listed companies.
+K041	definition.lead	F	Large cap is a rank and not a rupee size: in AMFI’s June 2026 list the 100th company averaged ₹1,06,346.15 crore.
+K041	how.lead	F	Every rupee of a large-cap fund’s extra return comes from where its weights differ from the index, and in the Nifty 100 the first five weights alone w
+K041	types.lead	F	SEBI allows one Large Cap Fund per fund house, yet the 35 schemes can be told apart by benchmark, by how far they differ from it, and by where they us
+K041	metrics.lead	F	Active share is 100% less the portfolio’s overlap with its index: in FinLit’s illustration one fund scores 6% and another 56% against the same index, 
+K041	india.lead	F	Since 1 February 2018 a large-cap fund has had to be compared with a total return index, and existing large-cap schemes had until 26 August 2026 to me
+K041	global.lead	F	The same difficulty is documented abroad: ESMA found 5% to 15% of 1,251 European equity funds might be closet indexers, and 48% of US equity fund asse
+K041	cases.lead	F	Five dated episodes show what moves a large-cap fund’s result: the 2017 definition, the 2018 total return rule, the 2020 fall and recovery, Europe’s c
+K041	impact.lead	F	Large-cap funds’ share of SIP assets fell from 16.0% in March 2021 to 10.0% in March 2026, even though the rupee amount more than doubled to ₹1,50,925
+K041	risks.lead	F	A large-cap fund can fall as the whole market does: the Nifty 100 TRI lost 3.87% in 2025-26, and India VIX reached 83.6% on 24 March 2020.
+K041	monitor.lead	F	The next AMFI list, for the six months to 31 December 2026, is due within 5 calendar days of that date and will replace the ₹1,06,346.15 crore cut-off
+K041	faq.lead	F	In the ten scheme documents FinLit read, large-cap funds are compared with the Nifty 100 or BSE 100 total return index, and SEBI’s limit on one compan
+K041	faq:Why is the Nifty 100 TRI hard for a larg	-	Because the fund and the index draw on nearly the same companies, and only the fund has costs.
+K041	faq:What does active share tell an investor 	-	It tells how much of the portfolio differs from the benchmark.
+K041	faq:How can a closet index fund be recognise	-	By three signs together: a low active share, a small tracking error, and a return that trails the total return index by roughly the fund’s cost.
+K041	faq:Does SEBI set a minimum active share?	F	FinLit found no rule or threshold on active share or closet indexing in the 2026 Regulations, the master circular of 20 March 2026 or the other SEBI a
+K041	faq:How many large-cap funds in India beat t	-	None of the documents named in the sources section gives a figure for large-cap funds alone.
+K041	faq:What size does a company need to be a la	F	It has to rank in the first 100 by average full market capitalisation over six months.
+K041	faq:Can a large-cap fund hold mid-cap or sma	-	Yes, within the part SEBI lets the fund keep outside large caps; the mutual fund categories page gives the limit.
+K041	faq:How much can a large-cap fund put in a s	F	Not more than 10% of its net asset value.
+K041	faq:Is there a sector limit on large-cap fun	F	SEBI’s table of limits shows no numeric sector limit for a diversified equity scheme; the 20% sector limit in it is for debt schemes.
+K041	faq:Why can a stock be in the Nifty 100 but 	-	The two lists use different rules and dates.
+K041	faq:Why do regular and direct plans of one l	-	They hold the same portfolio at different costs.
+K041	sources.lead	F	This document rests on 71 primary sources read on 24 December 2026, chiefly SEBI’s circulars and 2026 Regulations, AMFI’s monthly reports and market c
+K042	summary.lead	-	A mid-cap fund is a mutual fund that keeps most of its money in shares of India's middle-sized listed companies.
+K042	definition.lead	F	Mid cap is a rank and not a rupee size: on AMFI's June 2026 list the class ran from ₹1,06,278.23 crore at the top to ₹33,664.21 crore at the bottom.
+K042	how.lead	F	A holding of ₹450 crore in a share that normally trades ₹50 crore a day needs 30 trading days to be sold on AMFI's test assumptions: a tenth of volume
+K042	types.lead	F	The ten largest mid cap schemes held between 65.47% and 69.28% in mid caps in November 2026, but their large cap share ran from 11% to 26% and their s
+K042	metrics.lead	F	The largest mid cap scheme needed 41 days to sell half its portfolio in November 2026 on AMFI's assumptions, down from 57 in February 2026, although i
+K042	india.lead	F	Fund houses publish stress results for their mid cap schemes for every month from February 2024, and since 1 April 2025 the regulations themselves hav
+K042	global.lead	F	The Russell Midcap Index takes companies ranked 201 to 1,000 in the US market, 800 of them, while India's mid cap class has 150 companies.
+K042	cases.lead	F	Mid cap scheme NAVs fell 37.2% in six weeks in 2020 and 21.3% in five months in 2024-25; in both, the published record shows what flows, sizes and val
+K042	impact.lead	F	Mid cap funds' total assets equalled about 5.4% of the value of the 150 mid cap companies in June 2026, against about 3.4% in June 2019, a rough sign 
+K042	risks.lead	F	The main risks are thin trading, crowding, stretched valuation and long recoveries: the five schemes that fell 60.8% to 78.6% in 2008-09 regained thei
+K042	monitor.lead	F	AMFI's next size list, for the six months to 31 December 2026, is due within 5 calendar days of the period end and will replace the ₹33,664.21 crore l
+K042	faq.lead	F	A mid cap fund's stress figure averaged 15.5 days for half the portfolio among the ten largest schemes in November 2026, while redemption money must n
+K042	faq:How liquid are mid cap funds, and what d	-	The days are each fund house's estimate of how long it would take to sell half, or a quarter, of the portfolio.
+K042	faq:Why does the size of a mid cap fund matt	-	A larger scheme owns more of each company, so it needs more days to buy or sell without moving the price, and it reaches ownership limits sooner.
+K042	faq:What is impact cost?	-	It is how far an order pushes the price against the person placing it.
+K042	faq:How much have mid cap funds fallen in th	F	On NAVs published by AMFI, the five schemes FinLit followed fell between 60.8% and 78.6% in 2008-09, and between 16.9% and 21.5% in 2024-25.
+K042	faq:How long did mid cap funds take to recov	-	It varied from months to years.
+K042	faq:Can mid cap stocks fall while the Nifty 	-	Yes.
+K042	faq:Why do some mid cap funds limit lump sum	F	SEBI's February 2024 email named moderating inflows as one way to protect investors already in a scheme.
+K042	faq:Do mid cap funds hold only mid cap compa	-	No.
+K042	faq:When a company outgrows the mid cap list	-	Not all of them.
+K042	faq:Can a mid cap fund stop redemptions if i	-	Not for that reason alone.
+K042	sources.lead	F	Built from 85 primary sources read between 24 and 26 December 2026: SEBI, AMFI and RBI documents, fund house notices and the texts of US, UK and EU re
+K043	summary.lead	-	A small-cap fund is a mutual fund that keeps most of its money in listed companies smaller than India's large and middle-sized ones.
+K043	definition.lead	F	The small cap class starts at the 251st company by market value and has no lower end: on the June 2026 list it held 5,177 companies, from ₹33,441.94 c
+K043	how.lead	F	A fund house's schemes together may own at most 10% of a company's voting capital, which is ₹3,344.19 crore at rank 251 but only ₹284.03 crore at rank
+K043	types.lead	F	The five largest small cap schemes had between 67.33% and 80.49% of their money in small caps in November 2026, and cash of between 2.12% and 9.82%, u
+K043	metrics.lead	F	The five largest small cap schemes averaged 42.0 days to sell half their portfolios in November 2026, while half of all 37 schemes needed 5 days or fe
+K043	india.lead	F	SEBI set the small cap category in October 2017.
+K043	global.lead	F	The Russell 2000, a US small cap index, takes companies ranked 1,001 to 3,000 by market value, while India's class starts at rank 251 and runs to the 
+K043	cases.lead	F	Ten of today's small cap schemes fell between 41.8% and 58.5% from January 2018 to March 2020; two fund houses whose announcements FinLit read reopene
+K043	impact.lead	F	In nine groups of falls since 2006, today's small cap schemes took from 0.5 to 6.4 years to climb back to an earlier high, and eight had not regained 
+K043	risks.lead	F	A stress figure of 32.0 days leaves out the least liquid 20% of each portfolio and assumes three times normal trading, so a real sale in a crisis coul
+K043	monitor.lead	F	AMFI's size list for the six months to 31 December 2026 is due within 5 calendar days of the period's end, and will replace the ₹33,441.94 crore line 
+K043	faq.lead	F	A small cap fund that has stopped lump sums can still take instalments: SBI's document of 30 November 2026 shuts out lump sums but allows new SIPs and
+K043	faq:Why do small cap funds stop taking lump 	F	Because small companies can absorb only so much money at a time, and a fund house may own at most 10% of a company's voting capital across its schemes
+K043	faq:Which kinds of purchase stay open when a	-	New SIPs and STPs, usually with a cap.
+K043	faq:How many days would small cap funds need	F	In November 2026 the ten largest schemes averaged 32.0 days and the five largest 42.0.
+K043	faq:Does a long stress test figure delay an 	-	No.
+K043	faq:How long have small cap funds taken to r	F	Among today's schemes, from half a year to 6.4 years, counted from the high to the first day back at it.
+K043	faq:How deep have small cap fund falls been?	F	Six of today's schemes fell 58.8% to 74.7% from highs of January 2008, before the present category existed.
+K043	faq:Does a limit on new money mean small cap	-	The record does not support that reading.
+K043	faq:Is a larger small cap fund always slower	-	Not always.
+K043	faq:Is there a smallest size for a small cap	-	Not in SEBI's rule.
+K043	faq:Can the ₹250 small-ticket SIP be used fo	-	No.
+K043	faq:Why do two small cap funds print differe	-	Because they use different benchmarks.
+K043	sources.lead	F	Built from 75 sources: SEBI, AMFI and RBI documents, fund house notices, US, UK and EU regulators, one index provider and FinLit's own method note, al
+K044	summary.lead	-	Flexi-cap and multi-cap funds can both own companies of all sizes: a flexi-cap manager chooses the mix, while a multi-cap fund keeps a minimum in each
+K044	definition.lead	F	At the end of November 2026 there were 47 flexi cap and 33 multi cap schemes, two categories told apart by who decides how much goes into large, mid a
+K044	how.lead	F	If small caps fall 20% while everything else stands still, a multi cap fund with 27% in them drops to 22.8% and has to add to them; a flexi cap fund i
+K044	types.lead	F	The two categories are set by rule, but funds inside them differ widely: in November 2026 the small cap share of four flexi cap funds ran from 5.4% to
+K044	metrics.lead	F	Six sums describe these funds: the size split, the room above the 25% floor, portfolio turnover, the return against a named index, the index's quarter
+K044	india.lead	F	SEBI set the multi cap floors in September 2020 and the flexi cap category in November 2020; the February 2026 rewrite of the category rules kept both
+K044	global.lead	F	In the United States a fund whose name points to a kind of investment has to keep 80% of its assets in it, and gets up to 90 days to return after drif
+K044	cases.lead	F	When SEBI set the 25% floors in September 2020, 25 of the 35 multi cap funds then on offer had changed category by the end of February 2021.
+K044	impact.lead	F	If every multi cap fund meets its floor, the 33 schemes together hold at least ₹67,420 crore of small caps, whatever their managers think of small cap
+K044	risks.lead	F	A size rule controls how a fund is labelled, not how far it can fall: from their 2024 highs the median drop was 18.5% in flexi cap funds and 19.9% i
+K045	summary.lead	-	An ELSS fund is a mutual fund that invests mainly in shares, locks each investment in for a set time and can bring a tax deduction.
+K045	definition.lead	F	An ELSS is a mutual fund plan run under a government scheme notified on 3 November 2005, which fixes a lock-in of three years from allotment, at least
+K045	how.lead	F	The lock-in belongs to each lot of units: a ₹12,500 monthly plan begun on 5 April 2023 opens in twelve steps, the first on 5 April 2026 and the last o
+K045	types.lead	F	AMFI counts 39 open-ended and 12 close-ended ELSS schemes, and three index-based ones appear in its price file; as a tax route ELSS shares one ₹1.5 la
+K045	metrics.lead	F	A full ₹1.5 lakh deduction is worth ₹46,800 at the 30% slab, ₹31,200 at 20% and nothing in the new regime, with 4% cess and no surcharge; across ten E
+K045	india.lead	F	Section 123 of the Income-tax Act, 2025 (earlier section 80C), in force since 1 April 2026, allows up to ₹1,50,000 a year for ELSS and other listed pa
+K045	global.lead	F	Other countries give tax relief for share investing on different terms: the United Kingdom exempts gains inside an account that takes £20,000 a year, 
+K045	cases.lead	F	Five dated episodes, from a ₹3 lakh penalty upheld in 2001 to 15 straight months of outflow ending November 2026, show disclosure, fund closure, namin
+K045	impact.lead	F	ELSS brings a deduction worth up to ₹46,800 to an old-regime filer with room under the limit, and none to filers in the new regime, which held 72% of 
+K045	risks.lead	F	A lock-in limits access and not loss: four ELSS funds fell between 59.9% and 67.9% in 2008-09, and one of them took until March 2017 to regain its old
+K045	monitor.lead	F	The Budget for 2027-28 and the January to March 2027 small savings rates were not in hand on 26 December 2026; after them, AMFI's March 2027 sales fig
+K045	faq.lead	F	Every ELSS instalment opens three years after its own allotment, a full ₹1.5 lakh is worth up to ₹46,800 of tax in the old regime and nothing in the n
+K045	faq:Is the ELSS lock-in counted from the fir	-	From each instalment.
+K045	faq:Does ELSS give any deduction under the n	-	No.
+K045	faq:Which section covers ELSS in the Income-	F	Section 123 of the Income-tax Act, 2025 (earlier section 80C), read with paragraph 1(m) of Schedule XV, from 1 April 2026.
+K045	faq:What is the full deduction worth at the 	F	With 4% cess and no surcharge, ₹46,800 at the 30% slab and ₹31,200 at the 20% slab, if the whole ₹1.5 lakh falls in that slab.
+K045	faq:Is ELSS money above ₹1.5 lakh in a year 	-	Yes, in FinLit's reading.
+K045	faq:Can locked ELSS units be switched, pledg	-	No.
+K045	faq:When can a nominee withdraw ELSS units a	-	After one year from the date the units were allotted to the holder, or any time after that.
+K045	faq:Can an ELSS be worth less than the amoun	-	Yes.
+K045	faq:Is an index-based ELSS locked and taxed 	-	No.
+K045	faq:Has money been leaving ELSS funds?	-	Yes.
+K045	faq:Why does ELSS accept only multiples of ₹	F	Because the 2005 scheme says so: multiples of ₹500, with a minimum of ₹500.
+K045	sources.lead	F	Built from primary sources read on 24 and 26 December 2026: the Income-tax Act, 2025, the 2005 ELSS notification as reproduced in a filed scheme docum
+K062	summary.lead	-	A SIP invests a fixed sum at regular intervals, a lumpsum invests it all at once, and a step-up SIP raises the regular sum over time.
+K062	definition.lead	F	SEBI describes a SIP as regular investing, "invest as you earn", that averages the cost of units; AMFI's SIP page says an instalment can be as small a
+K062	how.lead	F	Every SIP instalment is a purchase at the closing NAV of the day the money is credited to the scheme and usable before the 3:00 pm cut-off, whatever t
+K062	types.lead	F	SIPs differ by frequency (daily to quarterly), by amount (fixed, step-up, ₹250 Chhoti SIP, PAN-exempt Micro SIP up to ₹50,000 a year), by channel and 
+K062	metrics.lead	F	Rupee-cost averaging makes the average cost the harmonic mean of the NAVs: in FinLit's four assumed five-month paths the SIP's average cost is always 
+K062	india.lead	F	Indian SIPs run under SEBI's Mutual Funds Regulations, 2026 and Master Circular of 20 March 2026, SEBI letters on cancellation (T+2 days, required by 
+K062	global.lead	F	Outside India the same method is called dollar-cost averaging; a 1979 paper by George Constantinides in the Journal of Financial and Quantitative Anal
+K062	cases.lead	F	AMFI's data show SIP contributions kept coming through the March 2020 fall, then eased for months; FY2020-21's ₹96,080 crore was 4.00% below the previ
+K062	impact.lead	F	SIP gross inflows grew from ₹43,921 crore in FY2016-17 to ₹3,49,589 crore in FY2025-26, 25.92% a year on FinLit's calculation, with 998.92 lakh contri
+K062	risks.lead	F	A SIP lowers the average cost, not the risk of loss: on FinLit's assumed falling path a SIP still lost 46.25%, and on a rising path it gained 18.33% p
+K062	monitor.lead	F	AMFI's SIP page reports each month's contributions, new and discontinued SIPs and contributing accounts (998.92 lakh in November 2026); SEBI's adverti
+K062	faq.lead	F	A ₹10,000 monthly SIP for 15 years grows to ₹49,95,802 at an assumed 12% a year, from ₹18,00,000 paid in; the questions below answer the rest in short
+K062	faq:Does rupee-cost averaging guarantee a pr	-	No.
+K062	faq:How much will a ₹10,000 monthly SIP grow	O	₹49,95,802 from ₹18,00,000 invested, assuming 12% every year (1% a month, paid at each month's end), which is an illustration and not a forecast; paid
+K062	faq:How much has to be saved each month to r	F	At an assumed 12% a year, a flat SIP of ₹20,250, paid at each month's end, reaches ₹2,00,32,421.
+K062	faq:Which NAV does a SIP instalment get?	F	The closing NAV of the day the money is credited to the scheme and usable before the 3:00 pm cut-off, for all schemes other than liquid and overnight 
+K062	faq:What happens when SIP debits fail?	-	The investor is told after the first failure.
+K062	faq:How quickly is a SIP cancelled on reques	F	Within T+2 days, a timeline required by 1 December 2024, down from 10 calendar days.
+K062	faq:How is each SIP instalment taxed?	-	Each instalment is a separate purchase with its own cost and date.
+K062	faq:What is a Chhoti SIP?	F	A ₹250 SIP for first-time mutual fund investors under SEBI's framework of 20 February 2025, in Growth options of eligible schemes, paid by NACH or UPI
+K062	faq:How many SIP accounts are active?	F	AMFI counted 1,079.21 lakh outstanding SIP accounts and 998.92 lakh contributing accounts in November 2026, when 49.62 lakh new SIPs were registered.
+K062	sources.lead	F	FinLit built this document on 24 December 2026 from 20 primary sources (SEBI, AMFI, RBI, the Gazette of India, fund house filings and one journal) plu
+K063	summary.lead	F	An SWP pays cash by redeeming fund units on set dates and an STP moves money between two schemes the same way; on one index fund's real NAVs, ₹8,000 a
+K063	definition.lead	-	SEBI describes an SWP as withdrawing a specified sum each month, quarter, half-year or year, and an STP as a standing instruction that redeems from on
+K063	how.lead	F	On each SWP date the fund house divides the rupee amount by the day's NAV and redeems that many units: ₹5,000 took 148.78 units of one index fund in F
+K063	types.lead	F	SWPs are fixed-amount, fixed-unit, appreciation-only or step-up; STPs are fixed, appreciation, flex, swing or valuation-linked, with minimum transfers
+K063	metrics.lead	F	With the same ten-year growth of 72.33%, a pot of ₹10,00,000 paying ₹5,000 a month ended at ₹6,26,045 in the actual order of returns and at ₹11,04,521
+K063	india.lead	F	SEBI's Master Circular of 20 March 2026 governs NAVs, loads and payouts for both plans; a circular of 17 July 2026 extends them to demat units by 31 J
+K063	global.lead	F	In the UK, £70,876 million was withdrawn from pension pots in 2024/25, up 35.9% in a year, and its regulator names sequencing risk as a threat to how 
+K063	cases.lead	F	The same ₹5,000 monthly withdrawal from ₹10,00,000 had ₹7,59,439 left on 1 December 2026 when begun in January 2008 and ₹73,20,476 when begun fourteen
+K063	impact.lead	F	For an investor, an SWP turns market timing into a cost paid in units: ₹5,000 took 65.06 units of one index fund in February 2020 and 92.31 two paymen
+K063	risks.lead	F	An SWP can exhaust the holding: on real NAVs, ₹8,000 a month from ₹10,00,000 begun in January 2008 ended at the 117th payment although the fund's NAV 
+K063	monitor.lead	O	31 January 2027 and 30 April 2027 are the dates by which the depositories have to deliver unit-based and amount-based plans for demat units; the adver
+K063	faq.lead	-	An SWP is taxed only on the gain in each payment, an STP at every transfer.
+K063	faq:Is an SWP payment income or my own money	-	Both, in a mix that changes.
+K063	faq:How is an SWP taxed?	-	As a redemption.
+K063	faq:Does an STP create a tax bill although n	-	It can.
+K063	faq:Is TDS deducted from SWP payments?	-	Not for a resident: the deduction on mutual fund income does not apply to income of the nature of capital gain.
+K063	faq:Can an SWP run out?	-	Yes.
+K063	faq:Is there an official safe withdrawal rat	-	FinLit found none from SEBI, AMFI or any other official source it could open, and gives none.
+K063	faq:Can units in a demat account use an SWP 	F	Not yet, as of 24 December 2026.
+K063	faq:Which NAV applies to each leg of an STP?	-	The redemption leg gets the source scheme's applicable NAV for the date it is processed.
+K063	faq:How did an STP end next to a single purc	-	It went both ways, because the result follows the path of prices, which is not known beforehand.
+K063	faq:How much notice does it take to stop a p	-	It varies by fund house and by plan.
+K063	faq:Does the scheme's load apply to SWP and 	-	Yes, on any units still inside the scheme's load period.
+K063	sources.lead	F	FinLit built this document on 24 December 2026 from SEBI, AMFI, Parliament, Gazette and Supreme Court texts, fund house filings, foreign official page
+K064	summary.lead	F	SEBI has required a separate, commission-free direct plan in mutual fund schemes since 1 January 2013; across 518 equity schemes on 23 December 2026 t
+K064	definition.lead	F	SEBI's circular of 13 September 2012 defines a direct plan as a separate plan for "investments not routed through a distributor", with a lower expense
+K064	how.lead	F	A scheme with two plans has two NAVs struck from one portfolio each day; in one offer document's example, a 1.00% distribution expense plus levies lef
+K064	types.lead	-	An investor reaches a mutual fund by one of four routes: a distributor (regular plan, commission), a fund house (direct plan), an execution-only platf
+K064	metrics.lead	F	At an assumed 10% a year, the 1.20-point median equity gap leaves ₹1,00,000 lower by 10.4% after 10 years and 19.7% after 20; in actual NAVs since Jan
+K064	india.lead	F	SEBI caps the base expense ratio at 2.10% on the first ₹500 crore of an equity scheme, commission included, bars exit load on a switch between one sch
+K064	global.lead	F	The United Kingdom banned product commission on retail investment advice from December 2012 and Australia barred conflicted remuneration from July 201
+K064	cases.lead	F	Five dated episodes, from the 2008 waiver to the 2026 expense rules, trace how distribution cost was separated from fund cost; in one fund the direct 
+K064	impact.lead	F	In March 2026 regular plans still held ₹40.46 lakh crore, 54.9% of industry assets, against ₹33.28 lakh crore in direct plans; corporates kept 72.2% o
+K064	risks.lead	F	The 1.20-point gap is a median, not every scheme's cost; it was 0.10 in one Nifty 50 index fund and 1.26 in one mid cap fund, and a lower charge does 
+K064	monitor.lead	F	AMFI publishes both plans' expense ratios every day, and the portfolio managers' direct-plan route takes effect on 1 April 2027; those two, with the h
+K064	faq.lead	F	A direct plan pays no commission and a regular plan does, a median difference of 1.20 percentage points a year in equity schemes on 23 December 2026; 
+K064	faq:Do the two plans of a scheme hold differ	-	No, the portfolio is one.
+K064	faq:How big is the yearly cost gap?	-	It depends on the category.
+K064	faq:How does a gap of 1.20 points add up?	F	At an assumed 10% a year, ₹1,00,000 becomes ₹6,72,750 in 20 years without the gap and ₹5,40,229 with it, which is 19.7% lower.
+K064	faq:How are existing units switched from a r	-	The investor gives the fund house a switch request that names the folio, the scheme and both plans; the old distributor's consent is not needed.
+K064	faq:Does the higher NAV of a direct plan mea	-	Fewer units, the same value.
+K064	faq:Is changing the distributor the same as 	-	No.
+K064	faq:Can one firm advise a client and also ea	-	No, except where an adviser serves only institutional clients and accredited investors who sign a waiver.
+K064	faq:Where does an investor see what the dist	-	In the half-yearly consolidated account statement, which shows the commission in rupees for each scheme.
+K064	faq:Which plan is allotted if the form does 	-	With no distributor code on the form, the direct plan.
+K064	faq:Do advisers charge for direct plans?	-	A registered adviser charges the client for advice, not for the plan.
+K064	faq:Is there a direct plan in index funds an	-	Yes.
+K064	faq:Is PRIM a way to hold direct plans today	-	Not yet.
+K064	sources.lead	F	FinLit built this document on 24 December 2026 from 59 outside sources, led by SEBI, AMFI and the tax statute, and computed every worked example in co
+K065	summary.lead	F	On 25 September 2026 one equity scheme's IDCW option declared ₹1.10 a unit; its NAV went from ₹23.1933 to ₹21.8212 on the next NAV date, a market fall
+K065	definition.lead	F	Since 1 April 2021 SEBI has required the old dividend option to carry one of 3 names built on "Income Distribution cum capital withdrawal", because pa
+K065	how.lead	F	A payout moves through 5 dated steps, from the trustees' decision to the credit within 7 working days, and the lower NAV appears in the record date's 
+K065	types.lead	F	IDCW comes in 3 forms, payout, reinvestment and transfer, and at frequencies from daily to annual; in all five scheme and fund-house documents read fo
+K065	metrics.lead	F	The NAV after a payout equals the last NAV that included it, moved by the Growth option's change, less the payout: for the September 2026 example, ₹22
+K065	india.lead	F	IDCW is governed by regulations 45 and 46 of the SEBI (Mutual Funds) Regulations, 2026 and Chapter 12 of the Master Circular of 20 March 2026; it is t
+K065	global.lead	F	The United States taxes fund payouts and, through a 90% payout test, all but requires them; the United Kingdom taxes a non-paying unit as if it had pa
+K065	cases.lead	F	Six dated cases, from a 2010 rule on reserves to December 2026 NAVs, show one pattern: the payout leaves the NAV, and the rules keep being rewritten t
+K065	impact.lead	F	For an investor taxed at an assumed 30%, an ₹11,000 payout leaves ₹7,700 and a NAV lower by ₹1.10 a unit; across the industry, FinLit's sum of AMFI's 
+K065	risks.lead	F	The commonest error is reading a payout as income on top of the NAV: a 4.74% payout rate in September 2026 came from a scheme whose Growth option had 
+K065	monitor.lead	F	A payout can be checked with 5 numbers, the notice's rupee amount and the NAVs of both options on either side of the drop; the next dated rule changes
+K065	faq.lead	O	₹1,00,000 in either option of the dividend yield scheme in September 2024 was worth about ₹90,571 in December 2026 once payouts were put back; the ans
+K065	faq:Is an IDCW extra income on top of the NA	-	No.
+K065	faq:Why does the Growth NAV stand so much hi	-	Because nothing has ever been paid out of it.
+K065	faq:On which day does the NAV drop after an 	-	It depends on the scheme.
+K065	faq:How soon is the money paid, and what if 	F	Within 7 working days of the record date.
+K065	faq:How is an IDCW taxed?	-	As the holder's income of the year, at the holder's own slab rate, whether it is paid or reinvested.
+K065	faq:When is TDS deducted from an IDCW?	F	For a resident, 10% on the entire amount once the year's income from the payer's units passes ₹10,000.
+K065	faq:Does the reinvestment form give the same	F	Before tax and stamp duty, yes: 9.43% and 9.43% down in the five-payout case.
+K065	faq:Can a scheme pay an IDCW in a year when 	-	Yes.
+K065	faq:Does buying units just before the record	-	No.
+K065	faq:Is a withdrawal plan from Growth units t	-	Both turn part of a holding into cash.
+K065	faq:What is the default if the form names ne	-	Growth, in all five documents read for this page.
+K065	sources.lead	F	FinLit built this document on 24 December 2026 from SEBI circulars and regulations, tax Acts and budget memoranda, fund house notices and scheme docum
+K066	summary.lead	F	Two Nifty 50 index funds with NAVs of ₹249.8541 and ₹15.1705 on 23 December 2026 had returned 56.29% and 56.32% over five years: the size of a NAV say
+K066	definition.lead	F	Regulation 43 of the SEBI (Mutual Funds) Regulations, 2026 requires every scheme's NAV each day as net assets divided by units outstanding; AUM is tho
+K066	how.lead	F	On 31 March 2026 one equity scheme's units multiplied by its four published NAVs came to ₹1,49,065.58 lakh, within ₹1.31 lakh of the net assets in its
+K066	types.lead	F	NAVs come in unswung, swung and segregated forms, AUM as a closing or an average figure, and expense ratios as base or total, with base limits from 0.
+K066	metrics.lead	F	At 10% a year before costs, an assumed rate, ₹10,00,000 ends 20 years lower by 4.4% at a cost of 0.25% a year, by 16.7% at 1% and by 36.9% at 2.50%.
+K066	india.lead	F	Since 1 April 2026 the SEBI (Mutual Funds) Regulations, 2026 cap a base expense ratio, 2.10% on an equity scheme's first ₹500 crore, and keep brokerag
+K066	global.lead	F	US funds have to deal at the NAV next computed after an order arrives, the same forward-pricing idea as India's; swing pricing, allowed there up to 2%
+K066	cases.lead	F	Six dated episodes, from late trading in 2003 to the expense reset of April 2026, show a NAV or a ratio meeting real life; in one, a debt fund's NAV r
+K066	impact.lead	F	In 2021-22 the weighted average regular-plan cost, all charges included, was 2.78% in equity schemes up to ₹500 crore and 1.79% in those above ₹20,000
+K066	risks.lead	F	A NAV can mislead when holdings are hard to price: SEBI's 2021 order found four debt schemes with an artificially high NAV for more than five months.
+K066	monitor.lead	F	AMFI publishes every scheme's NAV each business day, mostly by 11 pm, and its expense ratios daily; the next dated changes, on 8 February and 1 April 
+K066	faq.lead	F	A 1% yearly cost takes about 16.7% of the no-cost value over 20 years at an assumed 10% growth; the answers below cover units, timing, the daily charg
+K066	faq:Does a purchase get the NAV of the day t	-	Only if the form and the money were both in by the cut-off.
+K066	faq:Why is a liquid fund unit priced at the 	-	Liquid and overnight funds have their own rule.
+K066	faq:Is the expense ratio billed separately o	-	It is taken from the NAV.
+K066	faq:What does one percentage point a year ta	F	About ₹11,23,089 on FinLit's assumptions: 10% growth a year before costs, a constant 1% charge, one sum and no tax.
+K066	faq:What does the base expense ratio leave o	F	Statutory levies, transaction cost and brokerage up to 0.06% of trade value in the cash market and 0.02% in derivatives.
+K066	faq:Why did printed totals rise in April 202	-	The sheet changed what it counts.
+K066	faq:Can a scheme's cost go up without a mess	-	Yes, when a change in the scheme's assets is the reason.
+K066	faq:Is quarterly average AUM the same as the	-	No.
+K066	faq:Does new money coming into a scheme lift	-	No.
+K066	faq:Is a larger scheme always charged less t	-	Its cap is lower if both are active schemes of the same kind, but a cap is only a ceiling.
+K066	faq:Who pays when a NAV was wrong?	F	If late recording put the NAV out by more than 1%, the scheme pays investors who lost by it, and the AMC pays the scheme where investors gained.
+K066	faq:Why do some schemes publish their NAV th	-	They wait for prices from elsewhere.
+K066	sources.lead	F	FinLit built this document on 24 December 2026 from SEBI, AMFI, court and foreign regulators' documents, and computed the worked examples in code.
+K067	summary.lead	F	An open-ended scheme in India may charge at most 3% of NAV on redemption, has to pay within 3 working days in most cases, and owes 15% a year for any 
+K067	definition.lead	F	Exit load is a charge taken when units are redeemed, capped at 3% of NAV; redemption is the fund taking back its units at the applicable NAV; settleme
+K067	how.lead	F	A redemption request received by 3:00 p.m. on a business day gets that day's closing NAV in most schemes, the load is worked out purchase by purchase,
+K067	types.lead	F	In the scheme documents read for this page, exit loads run from nil in overnight, index and ELSS schemes to 3% in the first year of a life cycle fund,
+K067	metrics.lead	F	A 1% load turns a NAV of ₹50 into a repurchase price of ₹49.50, needs a rise of 1.01% to be recovered, and on a fifteen-month SIP came to 0.74% of the
+K067	india.lead	F	Regulation 44 of the SEBI (Mutual Funds) Regulations, 2026 caps the load at 3% and gives it to the scheme; regulation 46 and SEBI's Master Circular se
+K067	global.lead	F	US law allows a fund up to seven days to pay a redemption and a redemption fee of up to 2%; the EU requires each UCITS fund to pick at least two liqui
+K067	cases.lead	F	Six Indian debt schemes that stopped redemptions in April 2020 with ₹25,648 crore had paid out ₹27,548 crore by 30 September 2026; the Supreme Court d
+K067	impact.lead	F	Redemptions and repurchases across Indian mutual funds came to ₹1,50,13,610 crore in 2025-26, and 92.6% of that was in open-ended debt-oriented scheme
+K067	risks.lead	F	The right to redeem has limits: up to 10 working days of restriction in any 90, a swing of at least 1% to 2% for riskier debt schemes in a declared di
+K067	monitor.lead	F	Three dates are already fixed: 31 January 2027 and 30 April 2027 for standing instructions on demat units, and 1 April 2027 for net settlement and the
+K067	faq.lead	F	The load ends for each purchase on its own date, and the longest load period in the documents read is three years; a payment later than 3 working days
+K067	faq:Does every mutual fund charge for leavin	-	No.
+K067	faq:How is the load counted on a SIP?	-	Instalment by instalment, with the oldest units leaving first.
+K067	faq:Who receives the exit load?	-	The scheme, and so the investors who remain.
+K067	faq:Can a fund house raise the load on units	-	No.
+K067	faq:How many days does the money take?	F	SEBI's limit is 3 working days, or 5 for schemes with at least 80% of assets in permitted overseas investments.
+K067	faq:Which NAV does a request made on a Sunda	-	For schemes other than liquid and overnight funds, the closing NAV of the next business day.
+K067	faq:Is the instant payout from a liquid fund	-	Not always.
+K067	faq:Can a fund refuse to pay?	F	It can delay part of the payment in a systemic crisis, with approval of both boards and notice to SEBI, for at most 10 working days in any 90 calendar
+K067	faq:Does moving to another scheme of the sam	-	Yes.
+K067	faq:How can a closed-end fund be left before	-	Only by selling the units on the stock exchange where they are listed, at the price another investor will pay.
+K067	faq:Is a payout that was never collected los	-	No.
+K067	sources.lead	F	FinLit built this document on 24 December 2026 from SEBI, RBI, AMFI, Parliament and Supreme Court texts, fund house documents and foreign official pag
+K068	summary.lead	F	In tax year 2026-27, equity-oriented fund gains are taxed at 20% within 12 months and 12.5% after, above ₹1,25,000 a year; gains on debt funds bought 
+K068	definition.lead	F	Tax on a fund unit is charged on the gain at transfer, not on the value held, and India sorts funds by two 65% tests: 65% in listed Indian shares, or 
+K068	how.lead	F	The tax on a redemption is worked out in six steps, from the fund's class to the 4% cess; on real prices, 250 units redeemed from three purchases spli
+K068	types.lead	F	SEBI's own category limits place most funds in a tax class at once: a conservative hybrid holds at least 75% debt, an arbitrage fund at least 65% equi
+K068	metrics.lead	F	For 1,000 index fund units bought at ₹75.1468 in April 2015, the 31 January 2018 rule cuts the taxable gain in December 2026 from ₹1,68,714.90 to ₹1,4
+K068	india.lead	F	The Income-tax Act, 2025, in force from 1 April 2026, taxes fund gains under sections 76, 196, 197 and 198; the Finance Act, 2026 left those four sect
+K068	global.lead	F	India taxes a fund investor at redemption, at a flat 12.5% or 20% for equity; the United States taxes gains inside the fund as they are passed on, and
+K068	cases.lead	F	Five dated changes since 2018 made today's rules: equity gains taxed from 1 April 2018, debt funds moved to slab rates from 1 April 2023, new rates fr
+K068	impact.lead	F	On a ₹1,00,000 long-held gain, a person in the 30% slab pays ₹30,000 in a debt fund bought after 1 April 2023 and ₹12,500 in a fund of the third class
+K068	risks.lead	F	A redemption one instalment too early can move a gain from 12.5% to 20%, a late return forfeits eight years of carry-forward, and this text rests on t
+K068	monitor.lead	F	The next Union Budget is the first event to watch, then 1 April 2027 for the depository declaration and 31 July for individual returns.
+K068	faq.lead	F	Equity-oriented fund gains bear 20% or 12.5%, new debt fund units bear the slab rate, and a switch is taxed like a redemption; the answers below are f
+K068	faq:At what rate is a gain on an equity-orie	F	At 20% if the units were held for up to 12 months.
+K068	faq:Is a debt fund still long-term after thr	F	Not if the units were bought on or after 1 April 2023 and the fund has more than 65% in debt and money market instruments.
+K068	faq:Which funds are neither equity nor debt 	F	Funds that meet neither 65% test.
+K068	faq:Does moving from one scheme to another c	-	Yes.
+K068	faq:Is there tax when a fund house merges tw	-	Not on the merger itself, if both schemes are equity-oriented or both are not.
+K068	faq:How is the holding period of a SIP count	-	Separately for each instalment, from its own allotment date.
+K068	faq:What is the 31 January 2018 value on a c	-	It is the unit's net asset value on that day, or the highest quoted price for a listed unit.
+K068	faq:Can a loss on a fund reduce tax on salar	-	No.
+K068	faq:Does the ₹12 lakh rebate make a small eq	F	The rebate does not cover tax at the flat rates of 20% and 12.5%.
+K068	faq:Why did the fund house deduct tax from a	-	Because the law makes the payer deduct tax from sums due to a non-resident, while a resident's capital gain is left out.
+K068	faq:Can the tax rules on funds change before	-	Yes, and the law on the day of transfer is the one that counts.
+K068	sources.lead	F	FinLit built this document on 24 December 2026 from Acts, Bills, rules, SEBI texts, AMFI price data, fund house documents and foreign tax authorities,
+K069	summary.lead	-	KYC proves who a mutual fund investor is, nomination names who receives the units on death, and account operations keep bank and contact details right
+K069	definition.lead	F	KYC is SEBI's procedure for identifying a client and verifying proof of identity and address; a folio is the numbered account at one fund house in whi
+K069	how.lead	F	An investor proves identity and address, the fund house verifies and uploads the record within three working days, the KRA verifies it within 2 days, 
+K069	types.lead	-	Fund accounts differ by holder (single, joint, minor, family, company or non-resident), by form (statement or demat) and by who operates them; one fun
+K069	metrics.lead	F	Fund account rules run on clocks: 3 working days to pay a redemption, 21 calendar days to settle a claim after a death, and 15% a year for lateness, w
+K069	india.lead	F	SEBI's KYC circular of 25 November 2026 took effect on 24 December 2026, its nomination circular on 1 September 2026 and its transmission framework on
+K069	global.lead	F	India stores one shared, verified KYC record for the whole securities market, whereas a US mutual fund identifies each customer under its own written 
+K069	cases.lead	F	Five dated episodes from 2021 to 2026 show duties announced, dates moved and rules simplified, as with nomination, where a limit of 10 nominees was an
+K069	impact.lead	F	The account rules touch 27,39,34,259 folios and 6,14,05,970 investors: they make payment routes safer and forgotten money easier to find, at the price
+K069	risks.lead	F	Rules protect a folio only as far as its details are current: unclaimed redemptions and dividends stood at ₹1,122 crore and ₹2,689 crore on 31 March 2
+K069	monitor.lead	F	Four dates and records tell an investor whether a folio is in order: the KYC status, the statement by the 12th of the month after a transaction, the h
+K069	faq.lead	F	Twelve short answers on fund accounts, from the ₹50,000 limit for investing without a PAN to the 21 days allowed for settling a claim after a death.
+K069	faq:Is KYC repeated for every fund house?	-	No, if the record at the KRA is validated: the next fund house fetches it.
+K069	faq:Does an investor have to give Aadhaar?	-	It is voluntary for an investor who has a PAN; a passport, driving licence or voter card can serve instead.
+K069	faq:Can someone without a PAN put money in a	F	Yes, up to ₹50,000 a financial year in each mutual fund, after KYC under a special reference number.
+K069	faq:How soon does redemption money arrive?	F	Within 3 working days for most schemes and 5 for mainly overseas ones.
+K069	faq:Can a parent or friend pay for the units	-	In general no: the money comes from the first-named investor's own account.
+K069	faq:How does a folio lock differ from a pled	-	The investor places and lifts a lock, and it stops units from leaving.
+K069	faq:Who can be a nominee, and how many are a	F	Up to 3 people can be named, each with a relationship to the investor.
+K069	faq:Does a nominee own the units?	-	Not by nomination alone.
+K069	faq:How long does a claim after a death take	F	The fund house has 21 calendar days from the day it has every paper.
+K069	faq:Which bank account suits Indian income, 	-	Rent, pension and other Indian dues usually go to an NRO account, whose balance leaves India within a yearly limit.
+K069	faq:Why does a non-resident receive less tha	F	Because tax on the gain is deducted first, at 12.5%, 20% or 30% by type of gain, plus surcharge and cess.
+K069	faq:Do fund houses accept investors living i	-	Some do not, and some accept them only for a request made while in India.
+K069	sources.lead	F	The document rests on SEBI, RBI, AMFI, tax and court texts read between 24 and 26 December 2026, and names the fund house wherever one house's paper i
+K070	summary.lead	-	The Scheme Information Document sets what a scheme may do with an investor's money, the Key Information Memorandum shortens it, and the Statement of A
+K070	definition.lead	F	The offer document of a mutual fund scheme is its SID and the fund house's SAI taken together, and 2,028 schemes stood on AMFI's count at 30 November 
+K070	how.lead	F	A draft SID goes to SEBI, stays public for at least 8 working days once SEBI has given its observations, and becomes final at least 2 working days bef
+K070	types.lead	F	Scheme documents differ in three ways: by document, by kind of scheme, where the band for the main asset runs from 95% to 100% in an index fund and 65
+K070	metrics.lead	F	A few sums turn a scheme document into something that can be compared: in one flexi cap SID the minimums add to 65%, so 35% of the portfolio is left t
+K070	india.lead	F	SEBI's 2026 Regulations, in force since 1 April 2026, and its Master Circular of 20 March 2026 set the content, the timing and the change process of a
+K070	global.lead	F	Other markets keep the short paper short, at most 3 pages in the European Union and an intended three or four in the United States, while India's KIM 
+K070	cases.lead	F	Five dated cases show the documents at work, from a 30-day exit window in October 2025 to a Supreme Court judgment of 13 July 2026 on plans that did n
+K070	impact.lead	F	Scheme documents work at scale: AMFI's eight monthly reports for April to November 2026 add up to 147 new schemes and ₹20,036 crore, leaving out domes
+K070	risks.lead	F	A scheme document limits what can be done with the money and promises no result: SEBI has not certified it, limits can be passed for 30 business days 
+K070	monitor.lead	F	The next round of updates falls due by 31 May 2027 for the SID and KIM and by 30 June 2027 for the SAI, by FinLit's count from the half-year and year 
+K070	faq.lead	F	Ten short answers on scheme documents, from who approves them to the 30-day exit window, followed by a glossary.
+K070	faq:Which of the three papers is read first?	-	The KIM gives the outline in the fewest pages.
+K070	faq:Does SEBI approve a mutual fund scheme?	-	It gives observations on the draft, and a launch needs its final observations.
+K070	faq:Where can the documents be found?	-	On the fund house's website and on AMFI's.
+K070	faq:How old can a SID be?	-	For an open-ended scheme the figures inside can be up to about eight months old: an update is due within two months of each half-year, and the next on
+K070	faq:What does “0% to 35%” in the asset table	F	The scheme may have none of that asset or as much as 35%, and stays within its terms either way.
+K070	faq:Can the fund house change the asset allo	-	Yes.
+K070	faq:What does not replying to the letter mea	-	The units stay in the scheme on the new terms.
+K070	faq:Is money taken out during the exit windo	-	No.
+K070	faq:Why does the SID show a higher expense f	-	The SID states a ceiling for the base expenses.
+K070	faq:Is a KIM needed for an online purchase?	-	The Regulations tie the KIM to a physical application form.
+K070	sources.lead	F	The page rests on SEBI, AMFI, fund house, court and foreign official texts read between 24 and 26 December 2026; every worked example was computed in 
+K084	summary.lead	-	An IPO, or initial public offering, is the first time a company's shares are offered to the public, after which they trade on a stock exchange.
+K084	definition.lead	F	An IPO is a company's first public offer of shares, made through an offer document filed with SEBI; the ICDR's Main Board route asks for net tangible 
+K084	how.lead	F	Under SEBI's T+3 timetable, mandatory for issues opening on or after 1 December 2023, shares are credited by 6 pm on T+2 and trade on T+3, where T is 
+K084	types.lead	F	India's 366 IPOs of 2025-26 split into 19 offers for sale only (₹50,849 crore), 214 fresh issues only (₹21,866 crore) and 133 mixed issues (₹1,15,901 
+K084	metrics.lead	F	LIC's band of ₹902 to ₹949 had a cap 5.21% above the floor, and its shares opened at ₹867.20 on listing day, 8.62% below the issue price.
+K084	india.lead	F	India's IPO rules sit in the ICDR Regulations as amended to 21 March 2026, the ICDR Master Circular of 9 February 2026, and Rule 19(2)(b) of the SCRR,
+K084	global.lead	F	SEBI's annual report places India first worldwide by number of IPOs and third by funds raised in 2025-26, with offers for sale often above half of iss
+K084	cases.lead	F	Five issues show the range: LIC's ₹205,572.31 million government sale in 2022, Paytm's ₹183,000 million Regulation 6(2) issue in 2021, Hyundai's ₹278,
+K084	impact.lead	F	Public equity fundraising through IPOs, FPOs and rights issues reached ₹2.3 lakh crore in 2025-26, up 11.7 per cent, and 78 issues above ₹500 crore ea
+K084	risks.lead	F	SEBI's 23 November 2026 advisory calls grey market premium figures unofficial, unverified and unregulated, with no settlement guarantee, and an issue 
+K084	monitor.lead	F	SEBI's next annual report (the 2025-26 edition, published in August 2026, counted 366 IPOs), its board meetings, and the Gazette notification of the 2
+K084	faq.lead	F	An IPO is a company's first sale of shares to the public; Main Board shares now trade on T+3, and retail applicants in Regulation 6(1) book-built issu
+K084	faq:Which IPOs are open this week, and what 	-	FinLit keeps this live on its IPO tool , which lists open, upcoming, closed and listed issues for the Main Board and SME platforms with each issue's b
+K084	faq:How have this year's IPOs done after lis	-	This document does not track current-year listings; the IPO tool shows listed issues, and IPO listing and post-listing performance explains how to rea
+K084	faq:What is an SME IPO, and how is it differ	F	An SME IPO is made under Chapter IX of the ICDR by a smaller company (post-issue paid-up capital up to ₹25 crore, with EBITDA of ₹1 crore in two of th
+K084	faq:What is the typical time from first fund	-	FinLit has not verified a typical figure from a primary source, so it does not give one.
+K084	faq:What is the difference between the prima	-	The primary market is where shares are issued and sold for the first time, so the money goes to the company or to selling shareholders.
+K084	faq:Does the company receive the money raise	-	Only the fresh-issue part.
+K084	faq:What happens to the money while the issu	-	It stays in the applicant's bank account, blocked under ASBA.
+K084	faq:Who are anchor investors?	F	QIBs that bid at least ₹10 crore in a Main Board book-built issue, one day before it opens.
+K084	faq:Is the grey market premium an official p	-	No.
+K084	sources.lead	F	This document rests on twenty-two primary sources, all read on 24 December 2026: SEBI's regulations, master circular, circulars, orders, board release
+K085	summary.lead	-	Companies go public to raise money, repay debt, let existing owners sell shares, and gain a market price.
+K085	definition.lead	F	Going public turns a company owned by a few into one whose shares anyone can trade; 366 Indian companies did so through IPOs in 2025-26, against 320 t
+K085	how.lead	F	The decision runs in six steps, from naming the purpose to living as a listed company; at Jio Platforms, one purpose, repaying a subsidiary's debt, to
+K085	types.lead	F	Four motives explain most listings: capital for growth, repayment of debt, exit for owners, and standing in the market; the 133 mixed IPOs of 2025-26 
+K085	metrics.lead	F	Selling shareholders took 57.57% of 2025-26 IPO money, against 61.29% a year earlier; the same handful of ratios shows who gains and what listing cost
+K085	india.lead	F	Indian rules decide how much must be offered (25% of the smallest companies, 2.5% as the floor for the largest), who may sell, how money may be used, 
+K085	global.lead	F	Across OECD countries, delistings have outnumbered new listings in almost every year since 2008, while Asia's share of global IPO money rose from 29% 
+K085	cases.lead	F	Seven companies show the motives in practice: two repaid debt, one was a promoter's sale, one mixed both, two came home from abroad first, and one, IC
+K085	impact.lead	F	For investors the motive decides where the money works: of ₹1,88,616 crore put into Indian IPOs in 2025-26, ₹80,032 crore entered company balance shee
+K085	risks.lead	F	Listing has costs that no prospectus read here puts a yearly figure on, and it is hard to reverse: a voluntary delisting needs the acquirer to reach 9
+K085	monitor.lead	F	SEBI's annual report gives the yearly split of IPO money; the last one, published on 6 August 2026, showed ₹80,032 crore of fresh capital for companie
+K085	faq.lead	F	Companies list for capital, debt relief, owners' exits and standing; comparable Indian issue costs in the sample ran from 1.56% to 6.98%, and startups
+K085	faq:Why do companies go public?	-	For four main reasons: to raise capital for growth, to repay debt, to let existing owners sell part of their holding, and to gain a public price, visi
+K085	faq:Why do so many startups "reverse flip" t	-	Because the company that lists in India is the Indian company, and investors who own a foreign parent do not directly hold its shares.
+K085	faq:Why would a company list if it receives 	-	Because its owners decide, and they gain.
+K085	faq:Does the founder or parent lose control 	-	Not usually at the start.
+K085	faq:How much does it cost a company to do an	F	In eight comparable prospectuses from October 2025 to December 2026, total expenses were estimated at 1.56% to 6.98% of the issue.
+K085	faq:What is the yearly cost of staying liste	-	FinLit has not found a rupee figure in any official document or prospectus it read.
+K085	faq:Can IPO money be used to repay loans?	-	Yes, if the offer document names it as an object of the fresh issue.
+K085	faq:Do companies grow faster after listing?	-	On average they invest more, in the studies available.
+K085	faq:Can a listed company go back to being pr	-	Yes, but the bar is high.
+K085	sources.lead	F	This document rests on 39 primary sources, read on 24 and 26 December 2026: SEBI's regulations and reports, Government rules, RBI regulations, Parliam
+K086	summary.lead	-	A fresh issue creates new shares and pays the company; an offer for sale sells existing shares and pays their owners.
+K086	definition.lead	F	A fresh issue adds new shares and pays the company; an offer for sale moves existing shares and pays their holders: Jio Platforms added 27 crore share
+K086	how.lead	F	Seven parts of an offer document answer who is paid, whose count rises and who is leaving: in Zetwerk's of October 2026, 18.75 crore new shares paid t
+K086	types.lead	F	In 2025-26, 214 of India's 366 IPOs were fresh issues only, 19 were offers for sale only and 133 had both parts; the 19 pure sales alone brought in ₹5
+K086	metrics.lead	F	Zetwerk's offer of ₹5,012.33 crore put ₹2,693.84 crore into the company, 53.74% of the headline; its new shares were 11.07% of the enlarged paid-up ca
+K086	india.lead	F	On the Main Board the ICDR Regulations treat the two parts differently: 90% minimum subscription and monitoring above ₹100 crore apply to money the co
+K086	global.lead	F	SEBI's comparison, on Bloomberg data, puts the offer for sale at 6% to 29% of IPO money in the US, 7% to 49% in South Korea and 0% to 4% in China and 
+K086	cases.lead	F	Five offers, from ₹44.87 crore to ₹30,187.6 crore, show the split at work: only new shares at Jio Platforms, only existing ones at Mahanadi Coalfields
+K086	impact.lead	F	Fresh money raised through Indian IPOs grew from ₹2,997 crore in 2019-20 to ₹80,032 crore in 2025-26, 26.7 times, while the offer-for-sale share of th
+K086	risks.lead	F	A split answers who is paid, not whether the price is fair: Zetwerk's sellers had costs from below ₹0.01 to ₹182.10 a share against one offer price of
+K086	monitor.lead	F	The next dated markers are the notification of SEBI's 22 December 2026 decisions, which had no start date when announced, and SEBI's next annual repor
+K086	faq.lead	F	A fresh issue pays the company and an offer for sale pays the holders; the offer document prints both amounts on its cover, as Zetwerk's did with ₹2,8
+K086	faq:How can a reader find how much of an IPO	-	The cover page of the offer document prints both amounts, and the table called “The Offer” or “The Issue” prints both share counts.
+K086	faq:Does the company get any of the money fr	-	No.
+K086	faq:Why does a promoter's stake fall when th	-	Because the total grew.
+K086	faq:Is an offer for sale a sign that insider	-	Not by itself.
+K086	faq:Who can sell shares in an IPO, and is th	-	On the Main Board, any shareholder with fully paid-up shares held for at least one year before the draft is filed, with a few exemptions.
+K086	faq:Why is there a 90% minimum for a fresh i	F	The fresh money is for a plan that may not work with much less of it, so on the Main Board, below 90%, if underwriters do not make good the shortfall,
+K086	faq:Who pays the expenses of an IPO that has	-	They are shared.
+K086	faq:Can a company change what it does with I	F	Zetwerk's prospectus says that this needs a special resolution of shareholders, and cites sections 13(8) and 27 of the Companies Act, 2013.
+K086	faq:Is an offer for sale in an IPO the same 	-	No.
+K086	faq:How is a seller in an IPO taxed?	F	The Income-tax Act, 2025 taxes long-term gains at 12.5%, under section 198 or section 197 depending on whether securities transaction tax was paid.
+K086	sources.lead	F	The document rests on SEBI's regulations, releases, orders and annual reports, six prospectuses, three Indian tax statutes and two US rules, read on 2
+K087	summary.lead	-	An Indian IPO runs from a draft offer document, through official checks, to bidding, allotment and the first day of trading.
+K087	definition.lead	F	The IPO process is the legal sequence that turns a private company's shares into traded ones: a reviewed draft, a red herring prospectus, an offer of 
+K087	how.lead	F	The process has twenty-two steps, from appointing a lead manager to releasing the money; the last stretch, T to T+3, is printed by SEBI hour by hour, 
+K087	types.lead	F	There are two filing routes: the ordinary one, where the draft is public from the start and lasts 12 months after observations, and the pre-filing one
+K087	metrics.lead	F	Four numbers describe how an issue moved: days to observations (median 118.5 in 2025-26), share of SEBI's 12-month window used, the filing fee of 0.1%
+K087	india.lead	F	T+3 rests on SEBI's circular of 9 August 2023, compulsory for issues opening on or after 1 December 2023; the steps before it rest on the ICDR Regulat
+K087	global.lead	F	The United States starts a 20-day statutory clock on filing, the UK regulator decides on a first-time issuer's prospectus in up to 20 working days, an
+K087	cases.lead	F	Five sets of dates show the range: Oravel listed 353 days after pre-filing, Sillverton opened 537 days after its draft, Innovision opened two days ins
+K087	impact.lead	F	Moving from six working days to three means an applicant's money is blocked for less time and trading starts sooner, while the 21-day comment window a
+K087	risks.lead	F	An issue can fail at every stage: FinLit counted 18 withdrawn or returned rows among 239 in SEBI's 2025-26 archive, and an exchange can still decline 
+K087	monitor.lead	F	SEBI's weekly processing report is the live view of the queue: on 24 December 2026 it showed 92 drafts awaiting observations and 4 observation letters
+K087	faq.lead	-	From draft to first trade, the issues traced here took between about four months and a year and a half; the only fixed stretch is the last one, three 
+K087	faq:How long does an Indian IPO take from th	-	There is no fixed total.
+K087	faq:Does an observation letter mean that SEB	-	No.
+K087	faq:How long do SEBI's observations stay val	-	Twelve months from the date of the letter in the ordinary route and eighteen months in the pre-filing route.
+K087	faq:What is the difference between a public 	F	A public draft is open to everyone from the start, with at least 21 days for comments while SEBI reviews it.
+K087	faq:Can a company change the size of its iss	-	Yes, within limits.
+K087	faq:Which days count between closing and lis	-	Trading days of the exchanges, leaving out Sundays and bank holidays.
+K087	faq:Can the closing date of an issue be move	-	Yes.
+K087	faq:When does blocked money come back, and w	F	For an application that gets no shares, the money is unblocked before 4 pm on the second working day after closing.
+K087	faq:Can a bid be withdrawn once it is made?	-	A retail applicant may change or withdraw it until the issue closes.
+K087	faq:What does it mean when SEBI returns a dr	-	SEBI has sent the document back without giving observations.
+K087	faq:Can an IPO be stopped after shares have 	-	Yes.
+K087	sources.lead	F	This document rests on thirty-four primary sources read on 24 and 26 December 2026: SEBI's regulations, circulars, reports, archives and orders, six c
+K088	summary.lead	-	Book building finds an IPO's price by asking investors how many shares they want and at what price.
+K088	definition.lead	F	SEBI's issue regulations define book building as a process to elicit demand and assess the price of securities; bids are gathered while the issue is o
+K088	how.lead	F	With 3,000 shares on offer and bids from ₹24 down to ₹20, cumulative demand runs 500, 1,500, 3,000, 5,000 and 7,500 shares, and the book cuts off at ₹
+K088	types.lead	F	Selling the 3,000 shares of Illustration A at one price of ₹22 raises ₹66,000; if each winner paid its own bid, the same book would raise ₹68,000, and
+K088	metrics.lead	F	Coverage is demand divided by shares offered: in Illustration A it is 1.00 times at ₹22 and 2.50 times at ₹20, so the headline multiple of a book is l
+K088	india.lead	F	A band revision adds at least 3 working days of bidding within a total of 10, demand is published every hour, and institutions may not withdraw a bid 
+K088	global.lead	F	Royal Mail's 2013 book in the United Kingdom was covered 33.0 times at 260p and still 27.6 times at 330p, the top of its range, so the review that fol
+K088	cases.lead	F	Five offers show five outcomes: ₹525 in mid-band at DLF, ₹490 at the floor at Godrej Properties, ₹519 after a cut at Innovision, a withdrawal at Emaar
+K088	impact.lead	F	Among 11 IPOs of ₹5,000 crore or more that SEBI listed in July 2025, 9 closed the first day above the issue price and 2 below, and coverage did not li
+K088	risks.lead	F	A book is evidence of demand inside a band and nothing more: Royal Mail's, covered 27.6 times at the top of its range in 2013, never showed the price 
+K088	monitor.lead	F	While an issue is open, total demand is updated on the exchanges' websites every 1 hour and kept there for at least 3 days after closing; the rules th
+K088	faq.lead	F	The issue price in book building is read from cumulative bids: in the 3,000-share example it is ₹22, the highest price at which the offer is covered, 
+K088	faq:How is the price of a book-built issue w	-	Bids are sorted from the highest price down and added up.
+K088	faq:Can the issuer choose a price below the 	-	Yes.
+K088	faq:Does a bidder who offered more than the 	-	No, not in an IPO.
+K088	faq:Why can a book be covered many times and	-	Because bids are not accepted above the cap.
+K088	faq:Does SEBI approve the price at which sha	-	No.
+K088	faq:Can bids be taken back once they are in 	-	In a main board issue, retail individual investors can revise or withdraw until the issue closes.
+K088	faq:What does lowering the band do to the bi	-	It extends it by at least three working days, within the overall limit of ten.
+K088	faq:Is the subscription figure shown during 	-	No.
+K088	faq:How does an equity book differ from an a	-	A bond auction applies a rule to bids on yield and the result follows.
+K088	faq:Why does a share open at a different pri	-	The two come from different processes.
+K088	sources.lead	F	The document rests on SEBI's regulations, circulars, and papers, three orders and two Tribunal decisions that bear on one case, the offer documents of
+K089	summary.lead	-	In a fixed-price IPO the company prints one price in advance, and demand cannot move it.
+K089	definition.lead	F	A fixed-price issue is an offer in which the prospectus states a single price before applications open; India's regulations define book building but d
+K089	how.lead	F	The price is settled before the prospectus is filed, the offer opens at least three working days later and stays open for three to ten, and shares lis
+K089	types.lead	F	Fixed-price issues differ by platform: a Main Board one asks for ₹10,000 to ₹15,000 as the smallest application and may leave weak demand uncovered, w
+K089	metrics.lead	F	With one price, a reader can work out every rupee before applying: ₹2,80,000 for the smallest Aureate Tradde application, 24.73 times its 2024-25 earn
+K089	india.lead	F	Regulation 32(4) gives at least 50% of a Main Board fixed-price net offer to retail investors, Regulation 29(1) allows the filed prospectus only one p
+K089	global.lead	F	In Hong Kong most new listings used fixed-price offers until 1993; papers dated from 1997 to 2024 show Hong Kong, the United Kingdom, Australia and Sp
+K089	cases.lead	F	Five fixed-price issues, at ₹30 in 2006, ₹237 in 2023, ₹150 in 2024, ₹75 in 2025 and ₹70 in 2026, show how the price is argued, how shares are shared,
+K089	impact.lead	F	On the Main Board, 301 of 305 IPOs from 2010 to 16 November 2021 were book-built, so the 50% retail share attached to a fixed price reached the invest
+K089	risks.lead	F	A fixed price is one party's estimate and cannot respond to demand: it stood for 13 days before planned trading in two recent SME issues, and weak dem
+K089	monitor.lead	F	The items to watch are the notification of SEBI's SME decisions of 22 December 2026, any proposal on pricing from the sub-group formed on 16 November 
+K089	faq.lead	F	A fixed-price issue has one price from the day it opens and sets aside at least 50% of its net offer for small investors; demand changes how the share
+K089	faq:Who sets the price of a fixed-price issu	-	The company does, in consultation with its lead manager.
+K089	faq:Can a fixed-price issue show a price ban	-	Only at the draft stage.
+K089	faq:Which companies cannot use a fixed price	F	A Main Board company that does not meet the three-year tests: net tangible assets of ₹3 crore, average operating profit of ₹15 crore and net worth of 
+K089	faq:How much of a fixed-price issue is kept 	F	At least 50% of the net offer.
+K089	faq:Does strong demand raise the price of a 	-	No.
+K089	faq:Is a cut-off option available in a fixed	-	There is nothing for it to do.
+K089	faq:Why have so few Main Board IPOs used a f	F	SEBI's count records the fact, 4 out of 305 from 2010 to 16 November 2021, and does not give the reasons.
+K089	faq:Are fixed-price IPOs still being made?	-	Yes, on the SME platforms.
+K089	faq:Do unsold shares get a lower price?	-	No.
+K089	faq:Does full underwriting mean that an issu	-	No.
+K089	faq:Is a fixed-price issue cheaper than a bo	-	The method does not decide that.
+K089	sources.lead	F	The document rests on SEBI's regulations, circulars, papers, reports and orders, four offer documents, and five official papers from Hong Kong, the Un
+K090	summary.lead	-	An IPO's price band is the lowest and highest price investors may bid; a cut-off bid accepts the final price.
+K090	definition.lead	F	A price band is a floor and a cap announced before an IPO opens, such as Jio Platforms' ₹1,065 to ₹1,119 in October 2026; the cut-off price is the fin
+K090	how.lead	F	In Carlsberg India's band of ₹404 to ₹425, one 35-share lot blocked ₹14,875 at cut-off or at the cap and ₹14,140 at the floor; at the final price of ₹
+K090	types.lead	F	Four main board issues of late 2026 had bands between 5.07% and 8.33% wide, and in each the cap was the lowest whole-rupee price that meets the 105% r
+K090	metrics.lead	F	At the narrowest legal band, a cut-off bid can have at most 4.76% of its blocked amount released; at the widest, 16.67%; Carlsberg India's band put th
+K090	india.lead	F	Regulation 29 of SEBI's ICDR Regulations caps the band at 120% of the floor, sets a 105% main board minimum since 14 January 2022 and asks for at leas
+K090	global.lead	F	Other markets also show a range before the price, but limit it differently: a US price can move outside its range within a 20% test, and a UK offer ca
+K090	cases.lead	F	Five Indian issues show the band at work: three priced at the floor, one withdrawn and brought back, and one with three prices; one retail lot at cut-
+K090	impact.lead	F	SEBI's figures show the average main board band shrinking from 8.42% in 2010 to 1.48% in 2020 and 1.75% in 2021, up to 16 November; the 105% minimum o
+K090	risks.lead	F	A cut-off bid accepts any price up to the cap, and a bid below the cap can fail outright: at Carlsberg India's ₹425, a bid at any price from ₹404 to ₹
+K090	monitor.lead	F	Four things carry dates: the band advertisement, due at least two working days before opening; any revision, which adds at least three; the notificati
+K090	faq.lead	-	A cut-off bid is a retail bidder's agreement to take the final price; the cap is blocked, the final price is charged, and the rest is released within 
+K090	faq:What is the difference between bidding a	-	The money moves in the same way while the band stays as announced.
+K090	faq:Does a lower bid get the shares more che	-	No.
+K090	faq:Who can bid at the cut-off price?	F	On the main board, retail individual investors, meaning individuals who bid for not more than ₹2 lakh.
+K090	faq:Who chooses the floor and the cap, and w	-	The issuer sets a floor and a cap and announces them at least two working days before opening.
+K090	faq:Why must the cap be at least 5% above th	-	SEBI found that bands had shrunk, sometimes to a rupee or two.
+K090	faq:Can a retail bid be changed or withdrawn	-	Yes, until the issue closes.
+K090	faq:What does a revised price band do to a b	-	It depends on the notice.
+K090	faq:Can one form carry more than one price?	-	Yes, up to three.
+K090	faq:How often are IPOs priced at the top of 	F	SEBI's annual report for 2025-26 and its October 2021 paper on price bands do not say.
+K090	faq:Is the lot size the same in every IPO?	-	No.
+K090	sources.lead	F	The document rests on SEBI's regulations, circulars, papers and releases, on offer documents of nine companies, and on rules or papers from the US, th
+K091	summary.lead	-	An IPO's shares are split between investor groups; subscription compares each group's bids with shares set aside for it.
+K091	definition.lead	F	IPO subscription is demand measured against supply: a category offered 35 lakh shares that receives bids for 70 lakh is subscribed 2 times, and one th
+K091	how.lead	F	In a worked issue of 110 lakh shares, category multiples of 0.60, 2, 5 and 20 combine into 5.95 times overall, and the same bids become 4.60 times onc
+K091	types.lead	F	Main board shares divide in three ways: 35/15/50 for issuers that meet the profit test, 10/15/75 for those that do not, and at least 50% to retail in 
+K091	metrics.lead	F	The base decides the number: SEBI's illustration of institutional bidding works out to 12.5 times with anchor shares left out, and 5 times when the sa
+K091	india.lead	F	SEBI's ICDR Regulations fix who may bid in each line, how much each line gets and where unfilled shares go; the 35/15/50 split of main board book-buil
+K091	global.lead	F	Hong Kong changes the public's share when demand is high: under one option it starts at 5% and rises to 15%, 25% or 35% as public demand reaches 15, 5
+K091	cases.lead	F	Eight Indian issues show what a multiple hides: Mahanadi Coalfields was covered 1.52 times overall, yet its retail part was only 44.6% filled and inst
+K091	impact.lead	F	SEBI's study of 144 main board IPOs found a median listing-day return of 82% for those subscribed over 100 times and −2% for those subscribed 1 to 5 t
+K091	risks.lead	F	A subscription figure can mislead in at least eight ways; without one issue subscribed 242 times, the link between multiples and listing gains in Nove
+K091	monitor.lead	F	Four things change the reading of a multiple: the closing hour, 4 pm for institutions and NIIs and 5 pm for retail; the bids of the last day; the basi
+K091	faq.lead	F	A subscription of 2 times means bids for twice the shares offered to that group; it is not the chance of getting shares, and it does not say whether t
+K091	faq:What do QIB, NII and RII mean in an IPO?	-	They are the three main groups of bidders.
+K091	faq:How is the subscription of an IPO calcul	-	Shares bid for are divided by shares offered, for each group.
+K091	faq:If retail is subscribed 9 times, does on	-	Not usually.
+K091	faq:Can an IPO be fully subscribed when the 	-	Yes.
+K091	faq:What share of an IPO is kept for retail 	F	At least 35% of the net offer in a main board book-built issue by a company that meets the profit test, and at most 10% if it does not.
+K091	faq:Is an application of ₹3 lakh retail or n	-	Non-institutional, on the main board.
+K091	faq:Are anchor investors counted in the subs	-	Not in the exchanges' table for the open issue.
+K091	faq:What happens to shares that institutions	-	It depends on the route.
+K091	faq:Does heavy oversubscription mean that th	-	No.
+K091	faq:Why is the NII figure often larger than 	F	Partly because its base is smaller: 15% of the net offer against 35% on the profit route.
+K091	faq:What does a subscription of 0.00 times m	-	That bids were tiny next to the shares offered, not always that there were none.
+K091	faq:Can one person bid in two categories?	-	Within limits, yes, if the person belongs to a reserved group.
+K091	sources.lead	F	The document rests on SEBI's regulations, circulars, orders, papers and bulletins, three offer documents, two Reserve Bank texts and rules from Hong K
+K092	summary.lead	-	When investors want more shares than an IPO has, published rules decide who gets them, usually by a draw of lots or in proportion to bids.
+K092	definition.lead	F	Allotment is the step after bidding that turns 15,78,208 valid applications, in one 2025 example, into 1,91,743 shareholders, and the basis of allotme
+K092	how.lead	F	In the Seshaasai Technologies IPO of September 2025 the retail part held 1,91,743 whole lots for 15,78,208 valid applicants, a chance of 12.15% whatev
+K092	types.lead	F	Four methods run side by side in one main board issue: a draw for retail, a draw for two groups of large bidders, a fixed fraction for institutions an
+K092	metrics.lead	F	The chance in a draw is lots divided by valid applicants, 12.15% in Seshaasai's retail part, while dividing 1 by the 9.24 times multiple gives only 10
+K092	india.lead	F	Two rules carry most of the weight in India: at least one lot for each retail investor while shares last, since 12 October 2012, and the same idea for
+K092	global.lead	F	In the Royal Mail sale of 2013 every retail order up to £10,000 was given the same £750 of shares, and 488 institutions got nothing although they had 
+K092	cases.lead	F	Seven cases, from 1,91,743 retail winners drawn in 2025 to 4,64,34,810 shares credited by mistake in 2004, show the method working, the older method, 
+K092	impact.lead	F	A minimum per person spreads an issue over more holders: in Seshaasai's retail part 1,91,743 people got 35 shares each, where a pure fraction would ha
+K092	risks.lead	F	Most valid applicants to a popular issue get nothing, 13,86,465 of 15,78,208 in one retail part, and the smaller risks are a rejected form, a late rel
+K092	monitor.lead	F	After an issue closes, four things tell the story in order: approval by 9 pm on the first working day, then on the second the release of money by 4 pm
+K092	faq.lead	-	An IPO draw treats every valid retail application in the same way, whatever its size or time, and the answers below cover the result, the money, repea
+K092	faq:What does a basis of allotment show?	-	It shows how the shares of an IPO were shared out.
+K092	faq:Is IPO allotment first come, first serve	-	No.
+K092	faq:Does a retail bid for several lots have 	-	Not when applicants outnumber lots.
+K092	faq:Why did two people with the same bid get	-	Because a draw decides between them.
+K092	faq:When can an applicant see the allotment 	F	After the exchange approves the basis, which SEBI's timetable puts before 9 pm on the first working day after closing.
+K092	faq:Is money taken when no shares are allott	-	No.
+K092	faq:Can two forms from the same person both 	-	As a rule, no.
+K092	faq:How are shares given to bids above ₹2 la	-	On the main board, by a draw for a fixed minimum when there are more bidders than minimum lots.
+K092	faq:Why do institutions always seem to get s	-	Institutions other than anchors are not drawn.
+K092	faq:Is SME allotment decided in the same way	-	The outline is the same and the numbers are larger.
+K092	faq:Who should be asked about missing shares	-	The registrar to the issue is the first contact, and the offer document names it.
+K092	sources.lead	F	The document rests on SEBI's regulations and circulars from 2003 to 2026, three published notices, one prospectus, orders of SEBI and the appellate tr
+K093	summary.lead	-	The grey market premium is an unofficial figure for how much more than the issue price people say they would pay for IPO shares before listing.
+K093	definition.lead	F	SEBI's advisory of 16 December 2026 describes the “IPO Grey Market” as an unofficial market operating in connection with initial public offerings, and
+K093	how.lead	F	A premium starts as one person's quoted price: in an invented case with a band top of ₹100, a quote of ₹130 becomes a “premium” of ₹30, or 30%, with n
+K093	types.lead	-	Academic work on Indian IPOs describes two kinds of grey market deal, one for the application and one for the shares, and neither is the same as the r
+K093	metrics.lead	F	The premium itself is one subtraction, and the measure that matters more is the error, the listing price compared with the grey price: an invented quo
+K093	india.lead	F	SEBI issued two texts in 2026, a press release on 23 November and an advisory on 16 December, both of which advise, and no order read by FinLit decide
+K093	global.lead	F	Several markets allow trading before listing under rules, and Germany's version was accurate to 0.6% on average between 1998 and 2001 while single iss
+K093	cases.lead	F	Four cases from 1995 to 2026 show the grey market used to sell a weak issue, to create a picture of demand, to dispose of shares wrongly allotted, and
+K093	impact.lead	F	Listing results vary far more than a single quoted figure suggests: in SEBI's study of 144 main board IPOs from April 2021 to December 2023, 75% rose 
+K093	risks.lead	F	The largest single risk is treating a claim as a price: SEBI's release of 23 November 2026 says the figures are unverified, and no source read by FinL
+K093	monitor.lead	F	The two texts of 2026 are advisories, so the things to watch are any circular, regulation or order that turns advice into a rule, and any paper on reg
+K093	faq.lead	-	The grey market premium is an unofficial figure that SEBI advises investors not to treat as an indicator of the listing price, and the answers below c
+K093	faq:What is the grey market premium, and how	-	The grey market premium (GMP) is the amount above an IPO's issue price that people in an unofficial market say they would pay for the shares before li
+K093	faq:Is the grey market for IPO shares legal 	-	No order read by FinLit decides this.
+K093	faq:Who decides the GMP figure?	-	Nobody with an official role.
+K093	faq:What did SEBI ask brokers to do about GM	F	The advisory of 16 December 2026 advises exchanges, registered intermediaries and other regulated entities not to publish or spread the premium, not t
+K093	faq:Can the grey market premium be negative?	-	Yes.
+K093	faq:Does a high GMP mean the company is wort	-	No.
+K093	faq:Do academic studies support using GMP?	-	They support a narrow statement: on average, across many issues, grey market prices were related to first-day prices.
+K093	faq:Does heavy subscription push the premium	F	Often, according to the 2010 study, which found subscription to be a major driver.
+K093	faq:What protection is there if a grey marke	-	SEBI says there is no settlement guarantee, no investor protection benefit, no exchange grievance system and no access to the online dispute resolutio
+K093	faq:How is GMP different from the listing ga	-	The premium is a claim made before listing.
+K093	faq:Will India have a regulated market for s	-	It is not known.
+K093	faq:Why does FinLit not show GMP figures?	-	Because they cannot be verified, and because SEBI has asked the entities it regulates not to publish them or link to those who do.
+K093	sources.lead	F	The document rests on SEBI's texts and orders from 1998 to 2026, the 1956 Act, one Supreme Court judgment, two tribunal decisions, six academic papers
+K190	summary.lead	-	A demat account holds shares as electronic entries kept by NSDL or CDSL, India's two depositories, and a trade settles when those entries move from se
+K190	definition.lead	F	A demat account holds securities in electronic form with NSDL or CDSL through a depository participant, and since 1 April 2019 a listed share can be t
+K190	how.lead	F	Under T+1, obligations are downloaded by 9:00 AM on the day after the trade, shares and money are paid in by 11:00 AM, funds are paid out by 1:30 PM a
+K190	types.lead	F	India has two depositories, a regular demat account and a Basic Services Demat Account for holdings up to ₹10 lakh, and two equity settlement cycles: 
+K190	metrics.lead	F	On FinLit's illustration of ₹1 lakh traded intraday, stamp duty and SEBI's fee come to ₹3.20, before STT on the sale, brokerage, GST and the exchange'
+K190	india.lead	F	India's settlement rules sit in the Depositories Act, 1996, the D&P Regulations, 2018 and three SEBI master circulars; T+1 for all stocks has applied 
+K190	global.lead	F	The United States moved from T+2 to T+1 under an SEC rule that took effect on 5 May 2023, with compliance required from 28 May 2024, more than a year 
+K190	cases.lead	F	Karvy Stock Broking pledged clients' securities without authority, and under SEBI's orders of 22 and 29 November 2019 NSDL moved shares to 82,559 full
+K190	impact.lead	F	Since 14 October 2024 a buyer's shares go straight into the buyer's own demat account on T+1, and around 93% of demat accounts are linked to at least 
+K190	risks.lead	F	Around 11% of demat accounts had no transactions and zero balance for more than seven years on 31 August 2026, and the rules leave real gaps: running-
+K190	monitor.lead	F	The dates to watch are the close of comments on SEBI's dormant-account paper on 4 January 2027, net settlement of funds for FPIs by 31 December 2026 a
+K190	faq.lead	F	All Indian stocks settle on T+1, with pay-out of shares by 3:30 PM on the next working day, and a BSDA carries no annual maintenance charge on holding
+K190	faq:What is the difference between a stock e	-	A stock exchange is the market where buy and sell orders meet and trades are made.
+K190	faq:What is T+1 settlement, and how does it 	F	T+1 means a trade settles on the next working day after the trade day.
+K190	faq:What do brokerage, STT and exchange char	F	On FinLit's illustration of ₹1,00,000 bought and sold intraday, stamp duty at 0.003% on the purchase is ₹3.00 and SEBI's fee of ₹10 per crore on each 
+K190	faq:Do I need both a demat account and a tra	-	To place orders on an exchange, yes: the trading account, opened with a broker, carries the orders, and the demat account, opened with a DP, holds the
+K190	faq:Who owns the shares in my demat account:	-	The account holder.
+K190	faq:What is a Basic Services Demat Account?	F	A lower-cost demat account for an individual with only one demat account and holdings of no more than ₹10 lakh.
+K190	faq:What does it cost to open or close a dem	-	SEBI's rules allow no charge for opening (except statutory charges), for crediting securities or for closing the account.
+K190	faq:What is DDPI and does a broker require i	-	The Demat Debit and Pledge Instruction lets a broker move a client's shares only for settlement through that broker, pledge them for margin, process e
+K190	faq:How are shares bought without full payme	-	The shares are still credited to the buyer's demat account at pay-out, but with an automatic 'unpaid' pledge in the broker's favour.
+K190	faq:When does a demat account become dormant	F	Under the current rule, after 12 continuous months with no transaction; bonus or split credits do not count as transactions, purchases do.
+K190	faq:Can I still hold shares as paper certifi	F	Yes, but they cannot be transferred until they are dematerialised: since 1 April 2019 listed shares move only in demat form, except on transmission af
+K190	sources.lead	F	This document was built only from primary sources read on 24 and 26 December 2026: the Depositories Act, the Indian Stamp Act and Finance Acts on Indi
+K194	summary.lead	-	A complaint against a SEBI-regulated firm goes first to the firm, then to SEBI's SCORES platform, and at any stage to SMART ODR conciliation; paid inv
+K194	definition.lead	F	Investor grievance redress is the set of routes, fixed by SEBI, the RBI, IRDAI and PFRDA, through which a complaint against a regulated entity is answ
+K194	how.lead	F	On SCORES 2.0 the entity files an action taken report within 21 calendar days, the investor may seek a first review within 15 days, the supervising bo
+K194	types.lead	F	Stock brokers drew 20,756 of SCORES' 61,788 complaints in 2025-26, listed companies' equity issues 12,316 and registrars 11,519; the routes split by w
+K194	metrics.lead	F	SCORES escalated 10,660 of 61,788 complaints to SEBI in 2025-26, or 17.25 per cent by FinLit's calculation (SEBI prints 17.2), and an adviser's 2.5 pe
+K194	india.lead	F	SEBI's SCORES workflow has been in force since 1 April 2024, SMART ODR since 16 August 2023 for brokers, the bar on dealing with unregistered advisers
+K194	global.lead	F	The UK's Financial Ombudsman Service can award up to £455,000 for conduct on or after 1 April 2019 in complaints referred from 1 April 2026, and £205,
+K194	cases.lead	F	Four SEBI orders from December 2024 to October 2026 show the line between education and unregistered advice: the Avadhut Sathe final order directed a 
+K194	impact.lead	F	SCORES took 61,788 complaints and SEBI's helplines 62,298 calls in 2025-26, while brokers covering over 90 per cent of investors had adopted @valid UP
+K194	risks.lead	-	A SCORES complaint filed more than one year after its cause may be rejected, IPF claims exclude speculative trades and stop at each exchange's per-inv
+K194	monitor.lead	F	SEBI publishes SCORES status monthly (the 30 November 2026 figures, 5,976 pending, came out on 11 December 2026); the advertisement code starts on 8 A
+K194	faq.lead	F	A securities complaint goes to the entity first, then SCORES within one year of its cause, then SMART ODR, where filing is free; advisers and analysts
+K194	faq:How do I file a complaint against a brok	-	SCORES expects the investor to have complained to the broker or company first.
+K194	faq:What are the rules on finfluencers and u	-	SEBI's rules reach finfluencers through four channels.
+K194	faq:What is the difference between a SEBI-re	-	An investment adviser gives personalised advice for a fee: advice on investing in, buying, selling or dealing in securities and on a portfolio, includ
+K194	faq:What is SMART ODR, and how long does a d	-	SMART ODR is the common online portal of the stock exchanges and depositories for conciliation and arbitration of disputes with any SEBI-regulated mar
+K194	faq:How can an investor check that an advise	-	Three checks follow from the rules in this document.
+K194	faq:What happens to an investor's money if a	-	When a stock exchange declares a trading member a defaulter, it invites claims from the member's clients for a period of at least one year.
+K194	faq:How much can a SEBI-registered investmen	F	For individual and HUF clients who are not accredited investors, an investment adviser may charge either up to 2.5 per cent of assets under advice a y
+K194	faq:Where does a complaint about a bank, an 	-	Not to SCORES, which does not handle matters under the RBI, IRDAI or PFRDA.
+K194	faq:Do stock exchanges still have an investo	F	SEBI's master circular for stock exchanges records that the exchanges' Grievance Redressal Committee was discontinued under the SCR (Stock Exchanges a
+K194	faq:Does SEBI registration mean an adviser's	-	No.
+K194	sources.lead	F	FinLit built this document from primary sources (SEBI, the RBI, IRDAI, PFRDA and the UK's Financial Ombudsman Service), read on 24 and 26 December 202
+K196	summary.lead	-	Gains on investments are taxed as capital gains, at rates set by how long they were held; dividends and interest are taxed at slab rates.
+K196	definition.lead	F	Investment income in India is taxed under two heads: 'Capital gains' for profit on transferring an asset, and 'Income from other sources' for dividend
+K196	how.lead	F	Tax on an investment is worked out in five steps: sort the income by head, sort gains by holding period, compute each gain, set off losses, then apply
+K196	types.lead	F	Investment income falls into five tax treatments: 20% on STT-paid short-term equity gains, 12.5% on long-term gains (above ₹1,25,000 for listed equity
+K196	metrics.lead	F	For listed shares bought before 1 February 2018, cost is the higher of actual cost and the lower of the 31 January 2018 top price and the sale value: 
+K196	india.lead	F	The Income-tax Act, 2025 (No. 30 of 2025, assented 21 August 2025) has been in force since 1 April 2026; the Finance Act, 2026 sets the year's rates a
+K196	global.lead	F	The United States draws its short-term line at one year against India's 12 months for listed equity, taxes most long-term gains at no more than 15%, a
+K196	cases.lead	F	Five dated changes shaped the rules in force: the 1 April 2023 debt-fund change, the 23 July 2024 rate reset, the 1 October 2024 buyback shift, the 1 
+K196	impact.lead	F	The 2026 changes raised STT on a ₹10,00,000 futures sale from ₹200 to ₹500, 2.5 times; ended the interest deduction against dividends; and brought buy
+K196	risks.lead	F	The main risks are rules that differ by date and asset: an asset sold a day inside 12 months is short-term at 20%, and a capital loss not reported in 
+K196	monitor.lead	F	Watch the Union Budget for 2027-2028 and its Finance Bill, the depository declaration route due on 1 April 2027, and the ITR forms for tax year 2026-2
+K196	faq.lead	F	Listed shares held over 12 months are taxed at 12.5% on gains above ₹1,25,000 a year, capital losses carry forward for eight tax years, and dividends 
+K196	faq:What are the current short-term and long	F	For listed shares sold through the exchange with STT: held for 12 months or less, the gain is short-term and taxed at 20% (section 196 of the Income-t
+K196	faq:How are dividends, interest and F&O prof	-	Dividends and interest are added to income under 'Income from other sources' and taxed at the slab rate.
+K196	faq:How do I calculate tax on selling shares	F	Shares bought on a recognised stock exchange before 1 February 2018 with STT paid on the purchase, and sold through the exchange with STT, use a speci
+K196	faq:Can I set off capital losses against gai	-	Yes, but only inside the capital gains head.
+K196	faq:What is tax-loss harvesting, and is it a	-	Tax-loss harvesting means selling an investment that stands at a loss to book a capital loss that offsets gains under the set-off rules.
+K196	faq:What are tax-free bonds and capital-gain	-	Tax-free bonds are bonds whose interest is excluded from total income.
+K196	faq:Rent or buy: how does tax change the cos	-	This document covers only the tax side of that comparison.
+K196	faq:How are REIT distributions taxed (intere	-	A REIT or InvIT distribution keeps the character it had in the trust.
+K196	faq:Is a Sovereign Gold Bond still tax-free 	-	Only for an individual who subscribed at the original issue and held the bond continuously until it matured.
+K196	faq:How are buybacks taxed now?	F	For buybacks from 1 April 2026, the money received is no longer a dividend.
+K196	sources.lead	F	This document rests on eleven primary sources read on 24 December 2026: the Income-tax Act, 2025 as passed by Parliament, three Finance Acts, the Fina
+K044	monitor.lead	F	AMFI's next size list, on data to the end of December 2026, is due within five calendar days, and every multi cap fund then has one month to rebalance
+K044	faq.lead	F	From their 2024 highs the middle fund fell 18.5% among 38 flexi cap funds and 19.9% among 24 multi cap funds; the answers below cover size, lists, ind
+K044	faq:Can a flexi cap fund hold no small caps 	-	Yes.
+K044	faq:Has a multi cap fund broken the rule if 	-	Not by itself.
+K044	faq:Why did so many multi cap funds become f	F	The September 2020 rule asked for a quarter of the fund in small caps, and two months later SEBI offered a category with no such floor.
+K044	faq:Which index is a flexi cap fund compared	F	A broad index of 500 companies.
+K044	faq:Why does a fund look better against one 	-	The indexes hold different mixes.
+K044	faq:Do multi cap funds fall more than flexi 	F	In the fall that began in 2024 the middle multi cap fund dropped 19.88% and the middle flexi cap fund 18.52%, so the gap was small.
+K044	faq:How much can AMFI's list change a multi 	F	In 16 tests on two funds the result ran from almost nothing to more than eight points in one size group.
+K044	faq:Does the 25% floor make a multi cap fund	-	The printed figures do not settle it.
+K044	faq:Can turnover ratios from two fund houses	-	Only after checking the definition, the unit and the period.
+K044	faq:Does a multi cap fund have to match the 	-	No.
+K044	faq:Are stress test results published for th	F	Not on AMFI's page of stress results, which was headed for mid cap and small cap funds when opened on 26 December 2026.
+K044	sources.lead	F	Built from 82 primary sources read on 24 and 26 December 2026: SEBI, AMFI and fund house documents, the texts of US and EU regulators and one index pr
