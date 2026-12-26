@@ -14,6 +14,7 @@ Pure helpers tested in tests/test_dividend_card_m9q11.py.
 from __future__ import annotations
 
 import re
+from datetime import date
 from typing import Any, Dict, List, Optional
 
 from ..report_format import fmt_unit
@@ -59,7 +60,8 @@ def _row(view: Dict[str, Any], key: str) -> Dict[str, Any]:
 
 
 def dividend_lines(name: str, sym: str, fin: Any, ratios: Any, events: Any, view: bool,
-                   gloss: Optional[Dict[str, Dict[str, Any]]] = None, industry: Optional[str] = None) -> Optional[List[str]]:
+                   gloss: Optional[Dict[str, Dict[str, Any]]] = None, industry: Optional[str] = None,
+                   listed: Optional[date] = None) -> Optional[List[str]]:
     """The card's lines, or None when FinLit holds neither the dividends declared nor any year's dividends paid. Pure: tested.
 
     Line 1 is the answer (the latest complete year's dividend per share against the first year in the row, and how many years had one); a view
@@ -83,24 +85,44 @@ def dividend_lines(name: str, sym: str, fin: Any, ratios: Any, events: Any, view
     running = [p for p in part if (_num(p) or 0) > ended][-1:]
     basis = ((fin or {}).get("meta") or {}).get("statement") or ""
     got = [p for p in years if dps.get(p, 0) > 0]
-    n = len(years)
+    # Years FinLit cannot speak for (the coordinator, 26 Dec 2026): the exchange's dividend records start at listing while the statements go back
+    # further, so a year that ended before the listing date is "not held", not "none"; and a year with no declared dividend but cash dividends
+    # paid in it, where the year before had none either, is "not held" too (cash paid can include last year's final, but not when there was none).
+    before = [p for p in years if listed and date(2000 + (_num(p) or 0), 3, 31) < listed and p not in got] if known else []
+
+    def cash_in(p: str) -> bool:
+        return isinstance(paid.get(p), (int, float)) and bool(paid[p])
+    unrecorded = [p for p in years if known and p not in got and p not in before and cash_in(p)
+                  and dps.get(_fy((_num(p) or 0) - 1), 0) <= 0]
+    gap = set(before) | set(unrecorded)
+    counted = [p for p in years if p not in gap]
+    n = len(counted)
     who = f"{name} ({sym})"
+    notes = ""
+    if before:
+        notes += f"; the years before its listing in {listed.year} are not held"
+    if unrecorded:
+        notes += (f"; {', '.join(unrecorded)} {'is' if len(unrecorded) == 1 else 'are'} not held (dividends were paid in cash, but no declared "
+                  "dividend is in FinLit's record)")
     if not known:
         cash = [p for p in years if isinstance(paid.get(p), (int, float)) and paid[p]]
         lead = (f"{who} paid dividends in cash in {len(cash)} of the {n} financial year{'s' if n != 1 else ''} held, {years[0]} to {years[-1]}; "
                 "the dividend per share is not held. [FinLit company report, cash flow]")
+    elif not got and not (running and dps.get(running[0], 0) > 0) and not any(cash_in(p) for p in years) and counted:
+        lead = (f"{who} declared no dividend in any of the {n} financial year{'s' if n != 1 else ''} in FinLit's record, {counted[0]} to {counted[-1]}"
+                f"{notes}. [FinLit company report, dividends]")
     elif not got and not (running and dps.get(running[0], 0) > 0):
-        lead = (f"{who} declared no dividend in any of the {n} financial year{'s' if n != 1 else ''} in FinLit's record, {years[0]} to {years[-1]}. "
-                "[FinLit company report, dividends]")
+        lead = (f"{who}: no declared dividend per share is in FinLit's record for {years[0]} to {years[-1]}{notes}. "
+                "[FinLit company report, dividends and cash flow]")
     else:
-        last, one = years[-1], years[0]
+        last, one = counted[-1], counted[0]
         now = f"declared {_rs(dps[last])} a share for {last}" if dps.get(last, 0) > 0 else f"declared no dividend for {last}"
         then = (f", against {_rs(dps[one])} for {one}" if dps.get(one, 0) > 0 else f", against none for {one}") if n > 1 else ""
-        none = [p for p in years if p not in got]
-        count = (f"it declared one in each of the {n} financial years held" if not none
+        none = [p for p in counted if p not in got]
+        count = (f"it declared one in each of the {n} financial year{'s' if n != 1 else ''} held" if not none
                  else f"it declared one in {len(got)} of the {n} financial years held (none for {', '.join(none)})")
         sofar = f"; {_rs(dps[running[0]])} so far for {running[0]}" if running and dps.get(running[0], 0) > 0 else ""
-        lead = f"{who} {now}{then}; {count}{sofar}. [FinLit company report, dividends]"
+        lead = f"{who} {now}{then}; {count}{notes}{sofar}. [FinLit company report, dividends]"
     lines = [lead]
     if view:
         lines.append("- Whether it is a good dividend stock is a judgement FinLit does not make; below is the company's own record. [FinLit company report]")
@@ -112,8 +134,10 @@ def dividend_lines(name: str, sym: str, fin: Any, ratios: Any, events: Any, view
     for p in years + running:
         so_far = p in running
         d = dps.get(p, 0)
-        per = ("not held" if not known else _rs(d) + (" so far" if so_far else "") if d > 0 else "none" + (" so far" if so_far else ""))
-        if not known or d <= 0:
+        per = ("not held" if not known or p in gap else _rs(d) + (" so far" if so_far else "") if d > 0 else "none" + (" so far" if so_far else ""))
+        if p in gap:
+            po = "not held"
+        elif not known or d <= 0:
             po = "none" if known and d <= 0 else "not held"
         elif so_far:
             po = "year not over"
@@ -131,6 +155,8 @@ def dividend_lines(name: str, sym: str, fin: Any, ratios: Any, events: Any, view
     lines.append(f"Source: FinLit company report, dividends, cash flow and profit and loss{f' · {basis}' if basis else ''}, {years[0]} to {(years + running)[-1]}")
     lines.append("- How the figures are worked out: the dividend per share is the dividend declared for each financial year, adjusted for later splits "
                  "and bonuses (a year with none in FinLit's record shows \"none\""
+                 + ("; a year before the company's listing, or one with cash dividends paid but no declared dividend in the record, shows "
+                    "\"not held\"" if gap else "")
                  + (f"; {running[0]} is not over, so it shows what was declared so far" if running else "") + "). The payout is the dividend declared "
                  "per share for the year ÷ that year's EPS. Dividends paid in the year are the cash paid out in the cash-flow statement, which can "
                  "include the previous year's final dividend. [FinLit company report]")
@@ -188,13 +214,18 @@ async def dividend_card(gw: Any, question: str, page_symbol: Optional[str] = Non
     except ToolError:
         stock = None
     name = ((stock or {}).get("profile") or {}).get("name") or sym
+    since = next((r.get("from") for r in ((stock or {}).get("returns") or []) if isinstance(r, dict) and r.get("period") == "Since listing"), None)
+    try:
+        listed = date.fromisoformat(str(since)[:10]) if since else None
+    except ValueError:
+        listed = None
     try:
         tax = await gw.json(f"/api/taxonomy/company/{sym}", subject="The classification")
     except ToolError:
         tax = None
     from .cards import glossary_index
     lines = dividend_lines(name, sym, fin, ratios, events, bool(VIEW.search(question)), glossary_index(),
-                           (tax or {}).get("industry") if isinstance(tax, dict) else None)
+                           (tax or {}).get("industry") if isinstance(tax, dict) else None, listed)
     if not lines:
         return None
     return {"kind": "dividends", "text": "\n".join(lines), "pages": [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}],

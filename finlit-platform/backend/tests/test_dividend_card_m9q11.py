@@ -86,16 +86,50 @@ async def test_the_answer_first_then_every_year_per_share_with_none_and_so_far(q
 
 
 async def test_no_dividend_in_any_year_is_said_in_line_one_not_left_without_a_card():
-    c = await D.dividend_card(_gw(ev={"dividendsByFY": {"periods": [], "dps": [], "partial": [], "endedFY": "FY26"}}), "What is ITC's dividend history?")
+    nocash = {**FIN, "yearly": {**FIN["yearly"], "cf": {"periods": ["FY22", "FY23", "FY24", "FY25", "FY26"],
+                                                       "rows": {"dividends_paid": [0.0] * 5, "operating": [16000.0, 18800.0, 19000.0, 17200.0, 18500.0]}}}}
+    c = await D.dividend_card(_gw(nocash, ev={"dividendsByFY": {"periods": [], "dps": [], "partial": [], "endedFY": "FY26"}}),
+                              "What is ITC's dividend history?")
     lines = c["text"].splitlines()
     assert lines[0] == ("ITC Ltd (ITC) declared no dividend in any of the 6 financial years in FinLit's record, FY21 to FY26. "
                         "[FinLit company report, dividends]")
     assert sum(1 for l in lines if l.startswith("| FY")) == 6 and all("| none | none |" in l for l in lines if l.startswith("| FY"))
 
 
+async def test_cash_paid_but_nothing_declared_is_never_no_dividend():
+    c = await D.dividend_card(_gw(ev={"dividendsByFY": {"periods": [], "dps": [], "partial": [], "endedFY": "FY26"}}), "What is ITC's dividend history?")
+    first = c["text"].splitlines()[0]
+    assert "declared no dividend in any" not in first
+    assert first == ("ITC Ltd (ITC): no declared dividend per share is in FinLit's record for FY21 to FY26; FY22, FY23, FY24, FY25, FY26 are not "
+                     "held (dividends were paid in cash, but no declared dividend is in FinLit's record). [FinLit company report, dividends and cash flow]")
+
+
+async def test_years_before_listing_are_not_held_not_none():
+    ev = {"dividendsByFY": {"periods": ["FY24", "FY25", "FY26"], "dps": [2.0, 2.5, 3.0], "partial": [], "endedFY": "FY26"}}
+    gw = _gw(ev=ev)
+    gw.answers["/api/stocks/ITC"] = {"profile": {"name": "ITC Ltd"}, "returns": [{"period": "Since listing", "from": "2023-09-15", "price": 40.0}]}
+    lines = (await D.dividend_card(gw, "What is ITC's dividend history?"))["text"].splitlines()
+    assert lines[0] == ("ITC Ltd (ITC) declared ₹3.00 a share for FY26, against ₹2.00 for FY24; it declared one in each of the 3 financial years "
+                        "held; the years before its listing in 2023 are not held. [FinLit company report, dividends]")
+    assert any(l.startswith("| FY22 | not held | not held | ₹13,000 Cr |") for l in lines)
+    assert any(l.startswith("| FY23 | not held | not held |") for l in lines)
+    assert any('shows "not held"' in l for l in lines)
+
+
+async def test_cash_paid_with_no_declared_dividend_that_year_or_the_one_before_is_not_held():
+    ev = {"dividendsByFY": {"periods": ["FY24", "FY25", "FY26"], "dps": [2.0, 2.5, 3.0], "partial": [], "endedFY": "FY26"}}
+    lines = (await D.dividend_card(_gw(ev=ev), "What is ITC's dividend history?"))["text"].splitlines()
+    assert lines[0] == ("ITC Ltd (ITC) declared ₹3.00 a share for FY26, against none for FY21; it declared one in 3 of the 4 financial years held "
+                        "(none for FY21); FY22, FY23 are not held (dividends were paid in cash, but no declared dividend is in FinLit's record). "
+                        "[FinLit company report, dividends]")
+    assert any(l.startswith("| FY21 | none | none |") for l in lines) and any(l.startswith("| FY22 | not held | not held |") for l in lines)
+
+
 async def test_the_latest_year_with_none_says_so_against_the_first():
     ev = {"dividendsByFY": {"periods": ["FY21", "FY22", "FY23", "FY24"], "dps": [2.0, 2.5, 3.0, 3.0], "partial": [], "endedFY": "FY26"}}
-    c = await D.dividend_card(_gw(ev=ev), "What is ITC's dividend history?")
+    fin = {**FIN, "yearly": {**FIN["yearly"], "cf": {"periods": ["FY22", "FY23", "FY24", "FY25", "FY26"],          # no cash paid once none declared
+                                                   "rows": {"dividends_paid": [-13000.0, -14500.0, -19500.0, -17000.0, 0.0]}}}}
+    c = await D.dividend_card(_gw(fin, ev=ev), "What is ITC's dividend history?")
     assert c["text"].splitlines()[0] == ("ITC Ltd (ITC) declared no dividend for FY26, against ₹2.00 for FY21; it declared one in 4 of the 6 "
                                          "financial years held (none for FY25, FY26). [FinLit company report, dividends]")
 
