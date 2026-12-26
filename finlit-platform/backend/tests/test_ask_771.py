@@ -45,9 +45,27 @@ def texts(ev):
     return out
 
 
+_DAY0 = {"day": None}
+
+
+@pytest.fixture(autouse=True)
+def _day_at_start():
+    """The India day when each test starts: a failure counted just before India's midnight is filed under that day (the coordinator,
+    26 Dec 2026: no test may depend on midnight not falling while it runs)."""
+    _DAY0["day"] = datetime.now(IST).date().isoformat()
+    yield
+
+
 async def failed_today(app):
-    h = await app.state.store.redis.hgetall(ladder.FAILED_KEY.format(day=datetime.now(IST).date().isoformat()))
-    return {(k.decode() if isinstance(k, bytes) else k): int(v) for k, v in h.items()}
+    """Today's failure counts, India day; if India's midnight fell during the test, the start day's counts and today's, added: every count
+    the test caused, never one from an earlier day."""
+    out: dict = {}
+    for day in dict.fromkeys([_DAY0["day"] or datetime.now(IST).date().isoformat(), datetime.now(IST).date().isoformat()]):
+        h = await app.state.store.redis.hgetall(ladder.FAILED_KEY.format(day=day))
+        for k, v in h.items():
+            key = k.decode() if isinstance(k, bytes) else k
+            out[key] = out.get(key, 0) + int(v)
+    return out
 
 
 CARD = {"tool": "get_company_card", "asOf": "2026-12-17T10:00:00", "data": {
@@ -338,10 +356,15 @@ async def test_the_drill_answers_every_question_with_every_engine_off(app):
     await make_admin(app, "drill-771@example.com")
     st = __import__("dataclasses").replace(app.state.settings, anthropic_api_key="sk-must-not-be-used")
     ask_api._clients["sk-must-not-be-used"] = FakeClient([], fail=AssertionError("the drill called a model"))
-    res = await drill.run(st, app.state.store, n=6, gap=0.0)
+    # one fixed moment for run and has_work: India's midnight falling while the test runs can't change the day compared (train 35, shard 3)
+    from datetime import datetime, timedelta
+    from finlit.ask.service import IST
+    now = datetime.now(IST)
+    res = await drill.run(st, app.state.store, n=6, gap=0.0, now=now)
     assert res["asked"] == 6 and res["byRung"].get("none", 0) == 0 and res["answered"] == 6, res
     assert sum(res["byRung"].values()) == 6 and res["peakMb"] > 0
-    assert (await drill.last(app.state.store.redis))["asked"] == 6 and not await drill.has_work(app.state.store)
+    assert (await drill.last(app.state.store.redis))["asked"] == 6 and not await drill.has_work(app.state.store, now=now)
+    assert await drill.has_work(app.state.store, now=now + timedelta(days=1))      # the next India day has work again
     assert await failed_today(app) == {}                                            # the drill's test questions are not counted as failures
 
 
