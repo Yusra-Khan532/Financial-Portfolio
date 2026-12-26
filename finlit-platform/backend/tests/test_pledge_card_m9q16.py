@@ -217,3 +217,11 @@ def test_the_unknown_values_are_named_from_the_query_itself_never_from_an_except
     import inspect
     src = inspect.getsource(IA.latest)
     assert not re.search(r"^ +except\b", src, re.M) and "str(e)" not in src and "{e}" not in src     # no except clause feeds the reply
+
+
+def test_the_400_reply_keeps_each_unknown_value_short_and_lists_a_few():
+    # the coordinator (26 Dec 2026): only the values the visitor sent, each cut short in the reply
+    long = "x" * 150
+    assert IA._bad_text([long]) == "x" * IA.BAD_CUT + "…"
+    assert IA._bad_text(["a", "b", "c", "d", "e", "f", "g"]) == "a, b, c, d, e and 2 more"
+    assert IA._bad_text(["nonsense", "teleport"]) == "nonsense, teleport"
