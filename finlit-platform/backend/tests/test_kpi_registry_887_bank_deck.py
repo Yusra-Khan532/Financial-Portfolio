@@ -51,7 +51,7 @@ def test_the_bank_labels_are_the_registrys_deck_only_kpis():
     for s in BD.SPECS:
         k = R.BANKS.kpis[R.BANKS.kpi_ids.index(s.kpi)]
         assert s.unit == k.unit == "%" and R.DECK in k.filed, s.kpi
-    assert BD.READER == "bank-deck-2" and [x[0] for x in BD.LABELS] == [s.kpi for s in BD.SPECS]      # 2: read again with A14's head fixes
+    assert BD.READER == "bank-deck-3" and [x[0] for x in BD.LABELS] == [s.kpi for s in BD.SPECS]      # 3: RoE never from "ROA" (26 Dec)
 
 
 def test_a_presentations_table_gives_casa_nim_roe_credit_cost_and_pcr_for_three_quarters():
