@@ -69,6 +69,16 @@ def _unknown(text: Optional[str], allowed: Sequence[str]) -> List[str]:
     return [w.strip() for w in (text or "").split(",") if w.strip() and w.strip().lower() not in known]
 
 
+BAD_CUT = 40                 # each unknown value is cut to this many characters in the 400 reply, and at most BAD_SHOWN are listed
+BAD_SHOWN = 5
+
+
+def _bad_text(bad: Sequence[str]) -> str:
+    """The unknown values for the 400 reply: each cut short, a few listed, the rest counted. Pure: tested."""
+    cut = [w if len(w) <= BAD_CUT else w[:BAD_CUT] + "…" for w in bad[:BAD_SHOWN]]
+    return ", ".join(cut) + (f" and {len(bad) - BAD_SHOWN} more" if len(bad) > BAD_SHOWN else "")
+
+
 def _list(text: Optional[str], allowed: Sequence[str]) -> Optional[List[str]]:
     """A comma list of known values, or None for no filter; an unknown value is refused (HTTP 400), never ignored. Pure: tested."""
     if text is None or not text.strip():
@@ -98,7 +108,7 @@ async def latest(request: Request, limit: int = Query(50, ge=1, le=200), promote
     from .job import summary
     bad = _unknown(how, HOWS) + _unknown(not_mode, MODES)
     if bad:                                  # named from the query itself, never from an exception's text (CodeQL py/stack-trace-exposure)
-        return JSONResponse({"error": "unknown value: " + ", ".join(bad)}, status_code=400)
+        return JSONResponse({"error": "unknown value: " + _bad_text(bad)}, status_code=400)
     hows, modes = _list(how, HOWS), _list(not_mode, MODES)
     pool = request.app.state.store.pool
     async with pool.acquire() as conn:
