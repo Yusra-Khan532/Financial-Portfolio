@@ -368,6 +368,16 @@ async def build(store: Any, redis: Any, now: Optional[datetime] = None, env: Opt
     # 2,500 had gone (a prune keeping only 500) while every job stayed green
     from .. import stored_coverage
     out["storedCoverage"] = stored_coverage.judge(await stored_coverage.load(store), env, now)
+    # 26 Dec 2026 (task #923, the coordinator): how far the results reader has got through the kept results filings, from its last run's record
+    # (mf_meta "run:results-reader", worker.record_run), numbers only, so its progress needs no query on the server
+    try:
+        from ..resultsread import store as rstore
+        async with store.pool.acquire() as conn:
+            raw = await conn.fetchval("SELECT value FROM mf_meta WHERE key = 'run:results-reader'")
+        out["resultsReader"] = rstore.public_progress(json.loads(raw) if isinstance(raw, str) else (dict(raw) if raw else None))
+    except Exception:   # noqa: BLE001 - a count for the status page never breaks the status page
+        log.warning("results reader progress not read", exc_info=True)
+        out["resultsReader"] = {"at": None, "note": "the results reader's last run could not be read"}
     covered = out["storedCoverage"]["ok"] is not False
     out["healthy"] = bool(alive and db_ok and not overdue and not cred and out["canary"].get("ok") is not False and out["data"].get("dataFresh") is not False
                           and covered)
