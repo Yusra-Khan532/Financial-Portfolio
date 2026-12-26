@@ -363,9 +363,16 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     eng = engines.choose(st, cfg, ctx.user_id, body.engine if is_admin else None, qtypes=qtypes, spent=spent) or "claude"
     # W1 (docs/finlit-ai/ANSWER-PIPELINE.md section 4): the daily budget is a hard cap. Every engine with a key at its cap: FinLit's own data
     # answers until midnight, without a model (an administrator who asks one engine on purpose is not capped, as choose() allows)
-    # The cap fails closed (24 Dec 2026): no budget set, or the spend unreadable, stops the writer too (engines.cap_reason)
-    cap_why = None if (is_admin and body.engine) else engines.cap_reason(st, cfg, spent)
-    over_cap = cap_why is not None
+    # The cap fails closed (26 Dec 2026): no budget set (0 or empty), the spend unreadable, or the engine's budget or the all-engines total used
+    # up stops the writer too (engines.cap_reason). Decided here, before the answer cards (B3's depth gate reads over_cap), and with the answers
+    # already running and one more answer's worst cost counted, read fresh (engines.headroom), so a budget that is full a moment before the writer
+    # would start opens the card gate instead of failing at the reservation.
+    over_cap = not (is_admin and body.engine) and engines.capped(st, cfg, spent)
+    cap_why = (engines.cap_reason(st, cfg, spent) or "budget") if over_cap else None
+    if not over_cap and not (is_admin and body.engine) and engines.keys(st).get(eng):
+        cap_why = await engines.headroom(store.redis, cfg, eng, engines.reserve_usd(engines.model_of(eng, st, cfg), service.HEAVY_ROUNDS,
+                                                                                    depth.max_tokens("deep", st)))
+        over_cap = cap_why is not None
     if checking:
         body = body.model_copy(update={"fresh": True})          # a test question: the full answer, never "since you last asked"
     # Task #781 (D18): "remember that ...", "forget ...", "what do you remember about me?" keep, delete or list the member's own facts, at once,
@@ -1062,6 +1069,34 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 why = "working_note"
                 log.warning("ask: %s for %s ended as a working note only (stop=%s, %s words)", kind, body.symbol, result.get("stop"),
                             len((result.get("text") or "").split()))
+        if err is not None and why in engines.CAP_REASONS and kind == "question" and wn is None and not body.history:
+            # The daily cap (26 Dec 2026, the coordinator): the budget passed the check above but the reservation was refused when the writer
+            # would start (answers running at once filled it, or the spend became unreadable). The member gets the answer card the card gate
+            # would have given, never the bare figures line; with no card, the no-model answer below. Not counted (given back), like it.
+            try:
+                cd_late = await card_lookup(request, st, store, ctx, body, question)
+            except Exception:
+                log.warning("ask: the answer card after the daily cap could not be read", exc_info=True)
+                cd_late = None
+            if cd_late is not None:
+                await gw.aclose()
+                await ladder.count(store.redis, why, "card", checking=checking)
+                await served(store, "computed", checking, card=1, card_ms=int((time.monotonic() - started) * 1000))
+                if took:
+                    await give_back_safe(store, ctx.user_id, month, kind, owed)
+                    state["returned"] = True
+                state["delivered"] = True
+                yield sse("replace", {"text": cd_late["text"]})
+                yield sse("done", {"disclaimer": service.disclaimer_for("company" if cd_late["kind"] in ("figures", "compare") else
+                                                                        (cd_late.get("subject") or {}).get("kind")),
+                                   "sources": cd_late.get("sources") or [], "pages": cd_late.get("pages") or [], "engine": cards.ENGINE,
+                                   "label": cards.LABEL, "card": cd_late["kind"], "level": cd_late.get("level") or shapedcards.level_of(cd_late),
+                                   "reason": why, "counted": False,
+                                   **({"followups": list(cd_late["followups"])} if cd_late.get("followups") else {}),
+                                   **({"parts": cd_late["parts"]} if cd_late.get("parts") else {}),
+                                   **({"check": {"style": "v2" if v2 else "v1", "engine": cards.ENGINE, "model": None, "kind": None,
+                                                 "card": cd_late["kind"], "stop": "card", "usage": {}, "reason": why}} if checking else {})})
+                return
         if err is not None or why in ("unfit", "declined", "slow", "empty", "working_note"):
             reads = memory.tool_results_of(pre.get("messages") or [], pre.get("cards") or [])
             who = list(pre.get("want") or early_want())

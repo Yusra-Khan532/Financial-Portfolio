@@ -76,6 +76,10 @@ def test_one_daily_total_for_every_engine_together():
     assert engines.usable(both, {"budgets": cfg["budgets"]}, {**full, "claude": 2.0, "openai": 0.2}) == ["openai"]   # Claude at its $2: ChatGPT answers
     assert engines.capped(both, cfg, {**full, "claude": 2.0, "openai": 1.0})
     assert engines.blocked(cfg, "openai", {"claude": 1.0, "openai": 0.1}) == "spend_unknown"   # another engine's spend unreadable: the total is unknown
+    # the coordinator's check: an empty total with empty engine budgets is never "no limit"
+    for empty in ({}, {"budgets": {}}, {"budgets": {"total": 5.0}}):
+        assert engines.daily_total(empty) == (5.0 if empty.get("budgets", {}).get("total") else 0.0)
+        assert engines.capped(both, empty, full) and engines.cap_reason(both, empty, full) == "no_budget"
     assert engines.cap_reason(both, {"budgets": {"claude": 2.0}}, {**full, "claude": 0.5}) is None   # Claude may; ChatGPT, unbudgeted, never
     assert engines.blocked({"budgets": {"claude": 2.0}}, "openai", full) == "no_budget"
 
@@ -184,8 +188,9 @@ async def test_a_spend_that_cannot_be_read_spends_nothing(w1, monkeypatch):  # n
 
 @pg
 async def test_the_reservation_stops_an_answer_the_slow_spend_figure_would_let_through(w1):  # noqa: F811
-    """spent_today() is read at most every 30 s; the reservation reads the spend fresh. Here the 30-second figure says $0 while $1.99 has been
-    spent: the reservation refuses, no writer is called, and FinLit's own data answers with the reason "budget"."""
+    """spent_today() is read at most every 30 s; the check before the answer cards reads the spend fresh (engines.headroom), with one answer's
+    worst cost. Here the 30-second figure says $0 while $1.99 has been spent: the writer is off from that check on (over_cap, so the card gate
+    opens), no writer is called, and FinLit's own data answers with the reason "budget"."""
     client = FakeClient([{"text": ["P/E is the share price divided by the earnings per share."]}])
     enable(w1, client)
     r, day = w1.state.store.redis, engines.today_ist()
@@ -212,3 +217,50 @@ async def test_the_console_says_why_an_engine_does_not_answer(w1):  # noqa: F811
     a = await admin_with_mfa(w1, "cap-admin@example.com")
     s = (await a.get("/api/admin/ask-engine")).json()
     assert s["blocked"].get("claude") == "no_budget" and "claude" not in s["usable"]
+
+
+@pg
+async def test_over_cap_is_decided_before_the_answer_cards_for_the_total_too(w1, monkeypatch):  # noqa: F811
+    """B3's depth gate (#2679) reads over_cap to let a card answer under Detailed: so the all-engines total used up must make over_cap true at
+    that point, not only later at the reservation (which is never reached here)."""
+    client = FakeClient([{"text": ["x"]}])
+    enable(w1, client)
+    r, day = w1.state.store.redis, engines.today_ist()
+
+    async def never(*a, **k):
+        raise AssertionError("the reservation is not reached: the writer was off before the answer cards")
+    monkeypatch.setattr(engines, "reserve", never)
+    engines._cfg.update(value={**engines.DEFAULT, "mode": "claude", "budgets": {"claude": 2.0, "openai": 2.0, "total": 2.0}}, at=1e12)
+    engines._spent.update(value={"claude": 0.0, "openai": 0.0, "perplexity": 0.0}, at=time.monotonic(), day=day)
+    await r.delete(f"ask:reserved:{day}:claude", f"ask:reserved:{day}:total")
+    await r.hset(f"ask:usage:{day}:claude", "spent_micro", 1_000_000)
+    await r.hset(f"ask:usage:{day}:openai", "spent_micro", 990_000)                # $1.99 of the $2 total, Claude alone at half its budget
+    try:
+        m = await signed_in(w1, "cap-gate@example.com", plan="gold")
+        _, ev = await ask(m, "How is Reliance doing?", symbol="RELIANCE")
+        assert client.calls == [] and ev[-1][1]["reason"] == "budget" and ev[-1][1]["engine"] == "finlit-data"
+    finally:
+        await r.delete(f"ask:usage:{day}:claude", f"ask:usage:{day}:openai")
+
+
+@pg
+async def test_a_reservation_refused_after_the_check_still_gives_the_answer_card(w1, monkeypatch):  # noqa: F811
+    """Two members at once: the check before the answer cards passed, then the other answer took the last of the budget, so the reservation is
+    refused when the writer would start. The member gets the answer card (here under Detailed, which skips the card gate while the writer can
+    answer), never the bare figures line; not counted."""
+    monkeypatch.setenv("ASK_CARDS", "on")
+    client = FakeClient([{"text": ["x"]}])
+    enable(w1, client)
+
+    async def room(*a, **k):
+        return None
+
+    async def full(*a, **k):
+        return "budget", None
+    monkeypatch.setattr(engines, "headroom", room)
+    monkeypatch.setattr(engines, "reserve", full)
+    m = await signed_in(w1, "cap-race@example.com", plan="gold")
+    _, ev = await ask(m, "What is ROE?", depth="deep")
+    done = ev[-1][1]
+    assert client.calls == [] and done["engine"] == "card" and done["reason"] == "budget" and done["counted"] is False
+    assert (await failed_today(w1)).get("reason:budget") == 1

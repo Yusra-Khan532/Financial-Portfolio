@@ -322,6 +322,25 @@ async def reserve(redis, cfg: Dict[str, Any], engine: str, usd: float) -> Tuple[
     return None, keys_
 
 
+async def headroom(redis, cfg: Dict[str, Any], engine: str, usd: float) -> Optional[str]:
+    """Why `engine` may not start an answer costing up to `usd` now, read fresh (the spend of every engine and the reservations running), or
+    None. Reserves nothing: the reservation itself is made when the attempt starts (reserve()). Any Redis failure: "spend_unknown"."""
+    day = today_ist()
+    try:
+        async with redis.pipeline(transaction=False) as p:
+            for e in ENGINES:
+                p.hget(f"ask:usage:{day}:{e}", "spent_micro")
+            p.get(f"ask:reserved:{day}:{engine}")
+            p.get(f"ask:reserved:{day}:{TOTAL}")
+            got = await p.execute()
+    except Exception:
+        log.warning("ask engine: the budget could not be checked, so no outside answer starts", exc_info=True)
+        return "spend_unknown"
+    spent = {e: int(v or 0) / 1e6 for e, v in zip(ENGINES, got)}
+    mine, every = int(got[3] or 0) / 1e6, int(got[4] or 0) / 1e6
+    return blocked(cfg, engine, spent, reserved=mine, one=usd) or ("budget" if sum(spent.values()) + every + usd >= daily_total(cfg) else None)
+
+
 async def settle(redis, engine: str, usd: float) -> None:
     """Adds the cost of an attempt that was thrown away to the engine's spend for the day (the budget reads it)."""
     try:
