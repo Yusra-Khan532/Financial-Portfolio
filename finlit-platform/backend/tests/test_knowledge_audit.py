@@ -636,8 +636,29 @@ def test_a_plain_word_keeps_the_trees_docs_ahead_of_the_knowledge_centre(monkeyp
     comp = {"kind": "company", "symbol": "BANKX", "name": "Bank X", "title": "Bank X", "to": "/learn/sectors/financial-services/banks/private-sector-bank",
             "sub": "Opens its doc: Private Sector Bank"}
     titles = [r["title"] for r in learn_api.rank_docs("bank", [comp])]
-    assert set(titles[:2]) == {"Banks", "Bank credit and deposits"}
+    assert set(titles[:2]) == {"Banks", "Bank credit and deposits"} and titles[2] == "Bank X"     # the three places test_learn_640 holds today
     assert titles.index("Bankruptcy and Insolvency") > titles.index("Banks")
+    assert titles.index("Bank for International Settlements (BIS)") > titles.index("Bank X")
+
+
+def _companies(word, n):
+    return [{"kind": "company", "symbol": f"{word.upper()}{i}", "name": f"{word.title()}{'abcdefgh'[i]}x Industries", "title": f"{word.title()}{'abcdefgh'[i]}x Industries",
+             "to": "/learn/x", "sub": "Opens its doc: X"} for i in range(n)]
+
+
+def test_a_knowledge_page_named_for_the_word_is_not_buried_by_companies(monkeypatch):
+    """The coordinator, 26 Dec 2026: with all 199 titles written and companies sharing the word (the live query returns at most 8), "sip", "nav"
+    and "mutual fund" still show their K page in the first five: a K title that opens with exactly the query, up to its first ':' or ',', counts
+    as exact. "ipo" opens no K title (the IPO page is a tree page), so its K pages come by synonym after the companies: third with up to 2
+    companies named Ipo..., later beyond that."""
+    from finlit.learn import api as learn_api, tree
+    _all_k_published(monkeypatch)
+    k_titles = {d["name"] for d in tree.knowledge_docs()}
+    for q, n in (("sip", 8), ("nav", 8), ("mutual fund", 8), ("ipo", 0), ("ipo", 2)):
+        titles = [r["title"] for r in learn_api.rank_docs(q, _companies(q.split()[0], n))]
+        assert k_titles & set(titles[:5]), (q, n, titles[:5])
+    assert learn_api.rank_docs("sip", _companies("sip", 8))[0]["title"] == "SIP, Lumpsum and Step-up SIP"
+    assert learn_api.rank_docs("nav", _companies("nav", 8))[0]["title"] == "NAV, AUM and Expense Ratio"
 
 
 def test_an_exact_name_or_synonym_still_opens_the_knowledge_centre_page(monkeypatch):
