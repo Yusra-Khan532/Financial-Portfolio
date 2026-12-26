@@ -121,6 +121,7 @@ Reply with the audit's last lines (stats and PASS/FAIL), the word count, and the
   Earlier orders that a read order records are told as "the order of <date> records ...", with a line that they were not opened. Name no
   person who is not in an order that was read, and treat no allegation as proved. This holds in every section and the stored facts, not
   only the cases section (lead, risks, FAQ, facts).
+- **Rules still in force:** Is each rule's instrument still in force today, or was it withdrawn, repealed or replaced? What carries the duty now? A withdrawn circular is history, never a rule. The audit cannot see this: the date and source are both right (KC-2, 26 Dec 2026; SEBI's Cir/IMD/DF/6/2012, Part C para 2, withdrew six advertisement circulars of 2000-2010).
 - **Orders table, filled in while writing (the coordinator, 26 Dec 2026, from K046 on):** before the checker, the writer hands over a
   table of every order, ruling, penalty, settlement or judgment about a named firm or person the document tells: section or fact id, the
   order and its date and stage, "read itself / through another / not read", and the page or paragraph it rests on. For every matter still
