@@ -10,6 +10,13 @@ import pytest
 
 from finlit.ask import cards, ipocards as IC
 
+
+@pytest.fixture(autouse=True)
+def _explain_off(monkeypatch):
+    """These tests pin today's unshaped card text: the explain switch is held off here, whatever the environment says (B7's finding, 24 Dec
+    2026: with ASK_EXPLAIN=on set, 11 of them read the shaped text). The shaped forms are pinned in tests/test_shaped_cards.py."""
+    monkeypatch.setenv("ASK_EXPLAIN", "off")
+
 M6_25 = "Which recent IPOs in capital goods listed in 2026, and how have they performed since listing?"
 NAMES = {"Industrials", "Capital Goods", "Electrical Equipment", "Heavy Electrical Equipment", "Financial Services", "Banks", "Information Technology",
          "IT - Software", "Construction", "Industrial Products"}
