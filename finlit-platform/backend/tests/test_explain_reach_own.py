@@ -30,3 +30,10 @@ def test_the_list_file_runs_whole_and_counts_every_row(capsys):
     assert R.main([]) == 0
     tail = capsys.readouterr().out.strip().splitlines()[-1]
     assert tail.endswith("of 161") and sum(int(x.split()[-1]) for x in tail.split(" · ")[:-1]) == 161
+
+
+def test_a_wider_shape_never_turns_nothing_held_into_a_loose_page():
+    for q in ("How do I file a complaint against a broker or company through SCORES?",          # its page (K194) is not written yet
+              "How do banks react when the RBI changes rates?", "How do I buy my first share: demat, trading account and broker?"):
+        assert R.reach(q)["verdict"] == "NOTHING", q
+    assert R.reach("How do Gulf economies' sovereign wealth funds invest in India and abroad?")["verdict"] in ("NOTHING", "-")

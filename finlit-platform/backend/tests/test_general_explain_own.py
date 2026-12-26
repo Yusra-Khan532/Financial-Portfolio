@@ -391,3 +391,93 @@ def test_two_sides_one_joint_entry_lists_are_held_by_it_and_given_once(a, b, ter
 
 def test_a_joint_entry_s_one_word_part_counts_only_in_capitals():
     assert G.side_meanings(("call", "put")) == (None, None) and G.exact_entry("large") is None
+
+
+# ------------------------------------------------------------------------------------------------ wider shapes (the coordinator, 27 Dec 2026)
+@pytest.mark.parametrize("q,kind", [
+    ("What is a share, and what do I own when I buy one?", "what"),
+    ("What is the stock market, and how does a share price move?", "what"),
+    ("What is risk, and why does a higher return come with more risk?", "what"),
+    ("How do I buy my first share: demat, trading account and broker?", "how"),
+    ("Why should I diversify?", "why"),
+    ("What is the repo rate, and how does it reach my loan and FD rates?", "what"),
+    ("How do banks react when the RBI changes rates?", "how"),
+    ("How are NBFCs funded, and what happens when funding markets tighten?", "how"),
+    ("How does an ETF keep its price close to its NAV (creation and redemption)?", "how"),
+    ("How do I file a complaint against a broker or company through SCORES?", "how"),
+    ("How do stocks, bonds and gold usually behave in a slowdown?", "how"),
+    ("How does a leveraged buyout create returns (debt, growth, multiple expansion)?", "how"),
+    ("How are PE funds exiting Indian investments: IPOs, block deals or sales to strategics?", "how"),
+    ("How do banks make money?", "how"),
+])
+def test_a_general_question_in_any_plain_shape_is_taken(q, kind):
+    assert G.kind_of(q) == kind
+
+
+@pytest.mark.parametrize("q", [
+    "How does Reliance make money?", "How did my SIP do?", "Why should I buy HDFC Bank?", "How do I sell my shares today?",
+    "How is the market today?", "How are IT stocks doing?", "Why is TCS falling?", "How much tax do I owe on my shares?",
+    "How do banks look this quarter?", "Should I diversify into gold now?", "Why is Infosys rising today?", "How is HDFC Bank doing this quarter?",
+    "How are my mutual funds performing?", "How does Tata Motors earn money?", "Why are bank stocks falling?", "How do I exit my SIP?",
+    "Why should we hold cash now?", "How is Nifty looking?", "How are FIIs positioned this week?", "How did the market close today?",
+    "How does the Sensex look right now?", "How do Gulf economies' sovereign wealth funds invest in India and abroad?",
+    "Why is this ETF trading at a 5% premium to its NAV?", "How is the People's Bank of China easing policy, and what tools does it use?",
+    "How do I calculate tax on selling shares I bought in 2015 (grandfathering)?",
+    "Reliance paise kaise kamata hai?", "Mera SIP kaisa chal raha hai?", "HDFC Bank kyun khareedna chahiye?", "Aaj market kaisa hai?",
+    "IT stocks kaise chal rahe hain abhi?", "TCS kyun gir raha hai?", "Mujhe kitna tax dena hoga mere shares par?",
+    "Kya abhi gold mein diversify karna chahiye?",
+])
+def test_a_company_a_holding_a_decision_or_a_day_s_move_is_never_general(q):
+    assert G.kind_of(q) is None
+
+
+def test_an_entry_s_own_short_form_comes_before_a_joint_entry_s_part():
+    a, b = G.side_meanings(("FII", "DII"))
+    assert a["term"].startswith("Foreign institutional investors") and b["term"].startswith("Domestic institutional investors")
+    assert G.side_meanings(("CPI", "WPI"))[0]["term"].startswith("CPI and WPI")          # no own entry: the joint one, as before
+
+
+# ------------------------------------------------------------------------------------------------ explainer pages' figures (the coordinator, 27 Dec 2026)
+def _kp(text, doc_id="K196", as_of="2026-12-20", heading="Gains on listed shares", section="Capital gains"):
+    return {"doc_id": doc_id, "doc": "Taxing your investments", "section": section, "heading": heading, "as_of": as_of, "text": text,
+            "cite": "FinLit Learn: Taxing your investments › Capital gains › Gains on listed shares · 20 Dec 2026", "link": "/learn/knowledge/x"}
+
+
+TAX = "Gains on listed shares held over a year are taxed at 12.5% on the part above ₹1.25 lakh in a year. Shorter holdings are taxed at 20%."
+
+
+def test_an_explainer_page_keeps_a_dated_part_that_carries_a_rate_and_drops_one_that_opens_with_it():
+    assert G._usable([_kp(TAX)]) == [_kp(TAX)]                                                    # K, dated: kept
+    assert G._usable([_kp(TAX, doc_id="B90")]) == [_kp(TAX, doc_id="B90")]                       # a concept doc: kept too
+    assert G._usable([_kp(TAX, as_of=None)]) == []                                                # undated: its figure cannot be shown
+    assert G._usable([_kp("12.5% is the rate on long-term gains from listed shares.")]) == []      # opens with the figure
+    assert G._usable([_kp("In 2024 the rate on long-term gains rose.")]) == []
+    assert G._usable([_kp(TAX, doc_id="A12")]) == []                                              # any other page: as before
+    assert G._usable([_kp(TAX, doc_id="B24")]) == []                                              # an economy data page (B01-B41) too
+
+
+def test_a_kept_explainer_part_is_shown_beside_its_source_and_as_of_date():
+    p = G._usable([_kp(TAX)])[0]
+    assert G._cite(p).endswith("· 20 Dec 2026, finlitventures.com/learn/knowledge/x)")
+
+
+def test_the_on_topic_check_reads_a_part_s_faq_question_and_shows_it_with_the_part():
+    q = "How are capital gains on shares taxed?"
+    bare = _kp("Holdings sold after a year pay a lower rate than those sold sooner, on the part above a yearly exemption.",
+               heading="How are capital gains on shares taxed?")
+    got = G.on_topic(q, [bare])
+    assert got and got[0]["_head"] == "How are capital gains on shares taxed?"
+    assert G._shown(got[0], 20).startswith("How are capital gains on shares taxed: Holdings sold after a year")
+    off = _kp("Holdings sold after a year pay a lower rate than those sold sooner.", heading="Stamp duty on transfers")
+    assert G.on_topic(q, [off]) == []                                                            # a heading off the question lets nothing in
+    assert G.on_topic(q, [dict(bare, doc_id="B24")]) == []                                       # a data page's heading counts for nothing
+
+
+async def test_answer_never_replaces_with_a_reply_whose_shown_text_is_off_the_question(monkeypatch):
+    """CUR-18 on the 623 bank (27 Dec 2026): a part let in by its FAQ question was shown without it by the house shape and read as off the
+    question; the reply as shown is judged once more, and today's reply stays when it fails."""
+    monkeypatch.setattr(G, "learn_pages", lambda: PAGES)
+    q = "How does an iron condor work, and what is its maximum loss?"
+    assert await G.answer(_GW([PIECE]), q, (), time.monotonic() + 5) is not None
+    monkeypatch.setattr(G, "shaped", lambda *a, **k: {"text": "- Taiwan's export orders rose in November. (FinLit Learn: Taiwan › Orders)"})
+    assert await G.answer(_GW([PIECE]), q, (), time.monotonic() + 5) is None
