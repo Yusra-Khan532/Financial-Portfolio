@@ -7,12 +7,16 @@ back. In every one of those cases the previous results stay in place, and the ru
 """
 from __future__ import annotations
 
+import gzip
+import json
 import logging
+import os
 import re
+import time
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
-from .tasks import TASKS, OffloadTask, Rejected
+from .tasks import TASKS, OffloadTask, Rejected, ist_today
 
 log = logging.getLogger("finlit.world.offload")
 OUTCOMES = ("ok", "failed", "rejected", "expired", "not-sent")
@@ -50,6 +54,66 @@ def _clock(now: Optional[datetime]) -> datetime:
     """Every time the ledger writes comes from one clock, the caller's (the job passes its own `now`), never the database's now(): the
     decisions in dispatch.decide compare these times with that same `now`."""
     return now or datetime.now(timezone.utc)
+
+
+async def export_meta(conn: Any, spec: OffloadTask, run_id: str) -> Dict[str, Any]:
+    """What every export carries about the task's last good results (the runner's --skip-if-fresh-hours reads it)."""
+    last = (await facts(conn, spec))["lastOk"]
+    return {"runId": run_id, "lastOkAt": last["finished_at"].isoformat(timespec="seconds") if last else None,
+            "lastOkScope": last["scope"] if last else None,
+            "lastOkAgeHours": round((datetime.now(timezone.utc) - last["finished_at"]).total_seconds() / 3600, 2) if last else None}
+
+
+def _stored_key(task: str, run_id: str) -> str:
+    return f"offload:export:{task}:{run_id}"
+
+
+async def precompute_export(store: Any, spec: OffloadTask, run_id: str, now: Optional[datetime] = None) -> Dict[str, Any]:
+    """For a task with `precompute` (for #899, 26 Dec 2026): the export is built here, by the job that dispatches the run (a job process, with the
+    job's own statement limit), and kept in Redis under the run id until the run's deadline; the export route then serves that file and builds
+    nothing. analog-stats' export took 14.6 s in the web route (the repeat of Actions run 51842284023, 117 kB) and the failed runs broke off at
+    14 to 15 s. The file is one value, a header line (inputs, builtAt, builtOn: the IST day, asOf: the export's last session) then the gzip
+    file, written under a temporary key and renamed, so the route never reads half of one. Never raises: a file that could not be built or kept
+    leaves the route to build the export itself, as before."""
+    t0 = time.monotonic()
+    now = now or datetime.now(timezone.utc)
+    try:
+        async with store.pool.acquire() as conn:
+            meta = await export_meta(conn, spec, run_id)
+            raw, counts = await spec.export(conn, meta=meta, **({"store": store} if spec.needs_store else {}))
+        try:
+            as_of = json.loads(gzip.decompress(raw)).get("asOf")
+        except (OSError, ValueError):
+            as_of = None
+        head = {"inputs": int(counts["symbols"]), "builtAt": now.isoformat(timespec="seconds"), "builtOn": ist_today(now).isoformat(), "asOf": as_of}
+        key, tmp = _stored_key(spec.name, run_id), f"{_stored_key(spec.name, run_id)}:tmp:{os.getpid()}"
+        await store.redis.set(tmp, json.dumps(head).encode() + b"\n" + raw, ex=max(60, spec.deadline_min * 60))
+        await store.redis.rename(tmp, key)
+        return {"stored": True, "bytes": len(raw), "asOf": as_of, "seconds": round(time.monotonic() - t0, 2)}
+    except Exception as e:   # noqa: BLE001 - the route builds the export itself, as before
+        log.warning("offload %s: the export could not be built ahead (%s); the route builds it", spec.name, type(e).__name__)
+        return {"stored": False, "why": type(e).__name__, "seconds": round(time.monotonic() - t0, 2)}
+
+
+async def stored_export(redis: Any, task: str, run_id: str, now: Optional[datetime] = None) -> Tuple[Optional[Tuple[bytes, int]], Optional[str]]:
+    """(the file precompute_export kept for this run and its inputs count, why it was not used). A file is used only when it was built today (IST):
+    one built on an earlier day is never served as today's, the route builds the export afresh and says why. Redis not answering, no file or an
+    unreadable one: the route builds it, as before."""
+    try:
+        val = await redis.get(_stored_key(task, run_id))
+    except Exception:   # noqa: BLE001 - Redis not answering: the route builds the export itself
+        return None, "the kept file could not be read"
+    if not val:
+        return None, None
+    try:
+        line, raw = val.split(b"\n", 1)
+        head = json.loads(line)
+    except ValueError:
+        return None, "the kept file could not be read"
+    today = ist_today(now).isoformat()
+    if head.get("builtOn") != today:
+        return None, f"the kept file was built on {head.get('builtOn')}, not today ({today})"
+    return (raw, int(head["inputs"])), None
 
 
 async def record_export(conn: Any, spec: OffloadTask, run_id: str, inputs_n: int, now: Optional[datetime] = None) -> Optional[str]:
@@ -132,6 +196,11 @@ def no_key(run: Any) -> bool:
     return run["status"] == "not-sent" and str(run["error"] or "").startswith("no-key")
 
 
+def overdue(run: Any, now: datetime) -> bool:
+    """An open run past its deadline: it counts as failed (no results by the deadline) before a dispatch pass marks it expired."""
+    return run["status"] in OPEN and run["deadline_at"] is not None and run["deadline_at"] < now
+
+
 def job_row(spec: OffloadTask, f: Dict[str, Any], now: datetime, public_view: bool = False) -> Dict[str, Any]:
     """The task as a row of /api/jobs/status, with the same fields and the same late / overdue rules as every registry job (its SLA is fresh_h)."""
     from ...jobs.due import JobState, sla_status
@@ -144,6 +213,9 @@ def job_row(spec: OffloadTask, f: Dict[str, Any], now: datetime, public_view: bo
     where = RUNNER_LABEL.get(spec.runner, spec.runner)
     if newest is None:
         state, reason = "idle", f"waiting for its first run: the {spec.job} job sends it to {where} in the NIGHT window (from 23:00 IST)"
+    elif newest["status"] in OPEN and newest["deadline_at"] is not None and newest["deadline_at"] < now:
+        # past its deadline and not yet expired by a dispatch pass (for #899): failed now, never "running ... results due by" a time gone by
+        state, reason = "failed", f"{STATUS_TEXT['expired']} (due by {_when(newest['deadline_at'])}); the previous results stay in place"
     elif newest["status"] in OPEN:
         state, reason = "running", f"on {RUNNER_LABEL.get(newest['runner'], newest['runner'])}: {STATUS_TEXT[newest['status']]}, results due by {_when(newest['deadline_at'])}"
     elif newest["status"] == "ok" and newest["scope"] == "reduced":
@@ -157,7 +229,7 @@ def job_row(spec: OffloadTask, f: Dict[str, Any], now: datetime, public_view: bo
     for r in f["runs"]:
         if r["status"] == "ok" and r["scope"] == "full":
             break
-        if r["status"] in FAILED and r["runner"] != "server" and not no_key(r):
+        if (r["status"] in FAILED or overdue(r, now)) and r["runner"] != "server" and not no_key(r):
             fails += 1
     return {"name": spec.name, "class": "offload", "runner": spec.runner, "workflow": spec.workflow, "offloaded": True,
             "description": f"{spec.title}: {spec.what}. Offloaded to {where}; results come back through the guarded upload route",
