@@ -12,6 +12,12 @@ import pytest
 
 from finlit.ask import cards, sectorcard as SC
 
+
+@pytest.fixture(autouse=True)
+def _shape_on(monkeypatch):
+    """The card renders in the house shape with ASK_EXPLAIN on (the tests below read its parts); the plain form with it off is tested apart."""
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+
 O2 = "Explain the aerospace and defence sector in India and the companies in it"
 Q7 = "Explain India's defence and aerospace sector: the listed companies, what drives their orders, and the main risks."
 AD = cards.Doc("AD", "Aerospace & Defense", "Aerospace & Defense", "/learn/sectors/capital-goods/aerospace-defense", "industry",
@@ -199,3 +205,15 @@ async def test_the_card_takes_the_strictest_access_of_every_section_it_quotes():
 def test_strictest():
     assert SC.strictest([{"access": "free"}, None, {"access": "paid"}]) == "paid"
     assert SC.strictest([{"access": "free"}]) == "free"
+
+
+
+async def test_with_the_switch_off_the_card_is_the_plain_card_form(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "off")
+    c = await SC.sector_card(Conn(), ["overview", "cos", "drivers", "risk"], AD, ["free"])
+    lines = c["text"].splitlines()
+    assert lines[0].startswith("India's aerospace and defence makers build aircraft") and all(l.startswith("- ") for l in lines[1:])
+    assert not any(l[:2] in ("1.", "2.") for l in lines) and "parts" not in c and "followups" not in c
+    assert any(l.startswith("- Growth driver (The capital budget):") for l in lines) and any(l.startswith("- Risk (") for l in lines)
+    off = await SC.sector_card(Conn(), ["overview", "cos", "money"], AD, ["free"])
+    assert any(l.startswith("- No notes on how its companies make money are held") for l in off["text"].splitlines())
