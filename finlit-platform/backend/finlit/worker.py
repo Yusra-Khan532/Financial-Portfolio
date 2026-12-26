@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import contextlib
 import itertools
 import json
 import logging
@@ -1429,11 +1430,25 @@ async def audit_coverage(client: FinEdgeClient, symbols: List[str], deadline: Op
     `deadline` (a time.monotonic() value) stops it from starting new companies: what was checked by then is returned (and recorded by the caller),
     so a slow provider gives a smaller sample, never a job that is killed at its time limit with nothing saved. One company that hangs is given up
     after `per_company_s` seconds and listed as an error; it cannot hold the rest back."""
-    sem = asyncio.Semaphore(3)
+    from .finedge import PACE_MAX_BOUNDED
+    if hasattr(client, "pace_max"):       # a time-bounded job (as refresh-results): a company is 23 to 36 calls, and 8 s apart they cannot fit its limit
+        client.pace_max = min(client.pace_max, PACE_MAX_BOUNDED)
+    sem, alone = asyncio.Semaphore(3), asyncio.Lock()
     out = {"checked": 0, "byState": {}, "mismatches": [], "providerEmpty": [], "errors": [], "skipped": 0, "all": {}}
 
-    async def one(sym: str):
+    @contextlib.asynccontextmanager
+    async def place():
+        """Three companies at a time; one at a time while the provider asks us to slow down, so each company's calls get the whole pace and it
+        finishes inside its limit, instead of three sharing it and all three running out of time."""
         async with sem:
+            if getattr(client, "pace", 0):
+                async with alone:
+                    yield
+            else:
+                yield
+
+    async def one(sym: str):
+        async with place():
             if deadline is not None and time.monotonic() >= deadline:
                 out["skipped"] += 1   # not started: the time limit was reached
                 return
@@ -1457,6 +1472,20 @@ async def audit_coverage(client: FinEdgeClient, symbols: List[str], deadline: Op
 
     await asyncio.gather(*(one(s) for s in symbols))
     return out
+
+
+def audit_failure(res: dict, throttled: int = 0) -> str:
+    """Why a coverage run checked nothing, in one line for the job's record (25 Dec 2026: "the provider did not answer" hid that it had asked us to
+    slow down). The reasons by how often they came, how many companies were never started, and the provider's slow-down answers."""
+    why: Dict[str, int] = {}
+    for _, reason in res["errors"]:
+        why[reason] = why.get(reason, 0) + 1
+    parts = [f"{n} x {reason}" for reason, n in sorted(why.items(), key=lambda x: -x[1])[:3]]
+    if res["skipped"]:
+        parts.append(f"{res['skipped']} not started before the time limit")
+    if throttled:
+        parts.append(f"the provider asked us to slow down {throttled} times")
+    return "; ".join(parts) or "no reason recorded"
 
 
 async def probe(client: FinEdgeClient, symbol: str = "RELIANCE", statement: str = "consolidated") -> List[Tuple[str, str, float]]:
@@ -2085,7 +2114,7 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
         for sym, why in res["errors"][:15]:
             print("not checked:", sym, why)
         if picks and not res["checked"]:
-            print("FAILED: not one company could be checked (the provider did not answer)")
+            print("FAILED: not one company could be checked (the provider did not answer): " + audit_failure(res, getattr(client, "throttled", 0)))
             return 2
         return 1 if res["mismatches"] else 0
     looping = args.cmd in ("drain-queue", "refresh-commodities") and getattr(args, "loop", False)
@@ -2944,7 +2973,15 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
         if args.cmd == "score-sentiment":
             from . import sentiment as sentiment_mod
             from .mf import record_run
-            res = await sentiment_mod.score_pending(store, limit=args.limit, max_minutes=args.max_minutes)
+            from .world.offload.sentiment_tasks import server_job_plan
+            # task #899: the offload (GitHub's free machines) scores first; this job is the fallback and skips only while those results are
+            # inside its 30-hour promise and at most one offload run's items wait; with more waiting it scores too, oldest first
+            plan = await server_job_plan(store)
+            if plan["action"] == "skip":
+                await record_run(store, args.cmd, plan["result"])
+                print(json.dumps(plan["result"], default=str)[:3000])
+                return 0
+            res = await sentiment_mod.score_pending(store, limit=args.limit, max_minutes=args.max_minutes, oldest_first=plan["oldestFirst"])
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
             if res.get("status") == "partial":     # the scores are stored; most of a kind read neutral: shown as degraded with the reason, never a failure
@@ -3118,7 +3155,11 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from .ask import ownvec
             from .mf import record_run
             try:
-                res = await ownvec.run(store, max_minutes=args.max_minutes, limit=args.limit)
+                # task #899: the free Learn pieces are made on GitHub's free machines too; this job leaves them out only while those results
+                # are inside their promise and at most one offload run's pieces wait (embed_tasks.server_job_plan); passages always here
+                from .world.offload.embed_tasks import server_job_plan
+                plan = await server_job_plan(store)
+                res = await ownvec.run(store, max_minutes=args.max_minutes, limit=args.limit, learn_mode=plan["learnMode"])
             except Exception as e:     # recorded so /api/mf/status shows why, then failed
                 await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
                 raise

@@ -387,8 +387,12 @@ def test_golden_build_messages_and_cache_key_are_unchanged(monkeypatch):
     msgs = service.build_messages([{"role": "user", "content": "How is TCS doing?"}, {"role": "assistant", "content": "TCS reads as steady."}],
                                   "and its margins?", "TCS", "silver", '{"tool":"get_company_card","data":{"symbol":"TCS"}}', "[Sources: test]",
                                   page_is_subject=True)
+    # WRITER W1b (24 Dec 2026, the coordinator): the member's plan is no longer named to the outside writer (the tools apply it on FinLit's
+    # server), so the context line lost "The member's plan: Silver." and the golden moved; everything else in the messages is as before.
+    # Was 7c39b4fcc2dcb4b603ca83bed8b527d069c750c2d45a346055083aa9de13901f.
+    assert msgs[-1]["content"].startswith("[Today is 23 Nov 2026 (India). The member is on the page of TCS.]\n[Sources: test]\n\n<company_card ")
     assert hashlib.sha256(json.dumps(msgs, sort_keys=True, ensure_ascii=False).encode()).hexdigest() == \
-        "7c39b4fcc2dcb4b603ca83bed8b527d069c750c2d45a346055083aa9de13901f"
+        "0fb187e460c2a542965a302245a646d16b3d3993d21186edcd629ee52f30d338"
     assert ask_api.cache_key("m1", Ctx(user_id="u", plan="gold"), ask_api.AskIn(question="What is TCS's ROE?", symbol="tcs")) == \
         "ask:answer:m1:gold:2026-11-23:ab28c738ad90ce1f008706a4f3ac690b"
     assert ask_api.cache_key("m1", Ctx(user_id="u", plan="silver"), ask_api.AskIn(kind="summary", symbol="RELIANCE")) == \

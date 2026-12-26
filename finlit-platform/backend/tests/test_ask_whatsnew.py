@@ -74,6 +74,12 @@ def note_of(client, i: int = 0) -> str:
     return sent(client, i)
 
 
+def answer_of(ev) -> str:
+    """WRITER W1b (24 Dec 2026): account data stays home, so "what's new" is answered on FinLit's own server from the same rows the writer's note
+    carried (whatsnew.answer); the tests read those rows from the answer itself."""
+    return "".join(d["text"] for e, d in ev if e == "text")
+
+
 # ------------------------------------------------------------------------------------------------------------------ 1. the intent
 
 @pytest.mark.parametrize("q", ["anything new in my holdings?", "what changed in my portfolio this week", "kya naya hai mere stocks mein",
@@ -111,7 +117,7 @@ async def test_every_company_the_portfolio_by_weight_first_then_the_watchlists(a
 # ------------------------------------------------------------------------------------------------------------------ 3. the whole answer
 
 @pg
-async def test_the_note_carries_each_companys_diff_with_dates_the_biggest_first(app):
+async def test_the_answer_carries_each_companys_diff_with_dates_the_biggest_first(app):
     m, uid = await member(app, "wn-2@example.com")
     await prices(app, {"RELIANCE": [(d(9), 2800), (d(1), 2950)], "TCS": [(d(9), 3000), (d(1), 3150)]})
     await put_state(app, uid, [h("RELIANCE", 40, 2400, owned=True)], lists=[{"id": "a", "name": "IT", "symbols": ["TCS"]}])
@@ -123,9 +129,8 @@ async def test_the_note_carries_each_companys_diff_with_dates_the_biggest_first(
     client = FakeClient([{"text": ["TCS rose 5% and filed results; Reliance rose 2.4%."]}])
     enable(app, client)
     r, ev = await asked(m, "anything new in my holdings?", symbol="RELIANCE")
-    assert r.status_code == 200 and ev[-1][0] == "done" and len(client.calls) == 1
-    text = note_of(client)
-    block = text[text.index("<whats_new_for_you>"):text.index("</whats_new_for_you>")]
+    assert r.status_code == 200 and ev[-1][0] == "done" and client.calls == [] and ev[-1][1]["reason"] == "own_data"   # never the writer (W1b)
+    text = block = answer_of(ev)
     assert block.index("- TCS (") < block.index("- RELIANCE (")                                       # +5% and results lead +2.4% and a filing
     assert f"- TCS (on your watchlist 'IT'), last 7 days, since {label(d(7))}:" in block
     assert f"  - Price ₹3,000 → ₹3,150, +₹150 (+5%) ({label(d(9))} → {label(d(1))})" in block
@@ -133,10 +138,10 @@ async def test_the_note_carries_each_companys_diff_with_dates_the_biggest_first(
     assert f"- RELIANCE (you hold 40 shares; 100.0% of your Equity portfolio by value, close {label(d(1))}), since your question of " in block
     assert f"  - Price ₹2,880 → ₹2,950, +₹70 (+2.4%) ({label(d(3))} → {label(d(1))})" in block
     assert f"  - New filing: Outcome of board meeting ({label(TODAY)})" in block
-    assert whatsnew.INSTRUCTION in text and text.endswith("anything new in my holdings?")
+    assert block.startswith("Compared all 2 of your companies") and whatsnew.INSTRUCTION not in text and "<whats_new_for_you>" not in text
     assert "<member_relation" not in text and "<since_last_asked" not in text and "<company_card" not in text   # none of the company paths
     assert "page of RELIANCE" not in text                                   # asked on Reliance's page, about all of them: the page is not named
-    assert client.calls[0]["system"][0]["text"] == service.SYSTEM
+    assert ev[0][1]["subject"]["kind"] == "mine" and dict(ev)["done"]["disclaimer"] == service.disclaimer_for("mine")
     assert [e for e, _ in ev if e in ("since", "relation")] == []
     assert dict(ev)["done"]["pages"][0] == {"to": "/holdings", "label": "Your Equity portfolio"}
     assert not [k for k in await app.state.store.redis.keys("ask:answer:*")]                          # the member's own answer: never cached
@@ -150,8 +155,9 @@ async def test_the_note_carries_each_companys_diff_with_dates_the_biggest_first(
         await c.execute("UPDATE ai_question_memory SET asked_at = now() - interval '3 hours' WHERE user_id = $1", uid)
     client2 = FakeClient([{"text": ["No change."]}])
     enable(app, client2)
-    await asked(m, "what changed in my portfolio this week")
-    block2 = note_of(client2)
+    _, ev2 = await asked(m, "what changed in my portfolio this week")
+    block2 = answer_of(ev2)
+    assert client2.calls == []
     assert "since your question of" in block2.split("- TCS (")[1].split("\n")[0] and "₹3,000 → ₹3,150" not in block2
     assert f"Price unchanged at ₹3,150 ({label(d(1))} → {label(d(1))})" in block2
 
@@ -164,8 +170,8 @@ async def test_hinglish_and_a_watchlist_only_member(app):
     client = FakeClient([{"text": ["ITC 5% kam hua."]}])
     enable(app, client)
     _, ev = await asked(m, "kya naya hai mere stocks mein")
-    assert ev[-1][0] == "done"
-    assert f"  - Price ₹400 → ₹380, −₹20 (−5%) ({label(d(10))} → {label(d(1))})" in note_of(client)
+    assert ev[-1][0] == "done" and client.calls == []
+    assert f"  - Price ₹400 → ₹380, −₹20 (−5%) ({label(d(10))} → {label(d(1))})" in answer_of(ev)
 
 
 # ------------------------------------------------------------------------------------------------------------------ 4. FinLit Prism and the plan
@@ -181,12 +187,12 @@ async def test_prism_is_compared_only_with_an_earlier_score_and_follows_the_plan
         await row(app, uid, "TCS", timedelta(days=3), {"prism": {"score": 68.0, "label": "Healthy", "asOf": d(4).isoformat()}})
     c1 = FakeClient([{"text": ["Prism rose."]}])
     enable(app, c1)
-    await asked(gold, "anything new in my holdings?")
-    assert "  - FinLit Prism 68 → 71 (+3) (" in note_of(c1) and "Prism label Healthy → Strong" in note_of(c1)
+    _, ev1 = await asked(gold, "anything new in my holdings?")
+    assert "  - FinLit Prism 68 → 71 (+3) (" in answer_of(ev1) and "Prism label Healthy → Strong" in answer_of(ev1) and c1.calls == []
     c2 = FakeClient([{"text": ["Prism is a Gold figure."]}])
     enable(app, c2)
-    await asked(silver, "anything new in my holdings?")
-    assert "  - FinLit Prism: not included in your plan now" in note_of(c2) and "68 → 71" not in note_of(c2)   # never a change, never the score
+    _, ev2 = await asked(silver, "anything new in my holdings?")
+    assert "  - FinLit Prism: not included in your plan now" in answer_of(ev2) and "68 → 71" not in answer_of(ev2)   # never a change, never the score
 
 
 # ------------------------------------------------------------------------------------------------------------------ 5. nothing kept, Basic, remembering off
@@ -226,8 +232,8 @@ async def test_with_remembering_off_every_company_is_read_over_the_last_7_days(a
     await row(app, uid, "TCS", timedelta(days=2), {"price": {"value": 3100.0, "asOf": d(3).isoformat()}})
     client = FakeClient([{"text": ["TCS rose."]}])
     enable(app, client)
-    await asked(m, "anything new in my holdings?")
-    assert f"- TCS (on your watchlist 'IT'), last 7 days, since {label(d(7))}:" in note_of(client) and "₹3,000 → ₹3,150" in note_of(client)
+    _, ev = await asked(m, "anything new in my holdings?")
+    assert f"- TCS (on your watchlist 'IT'), last 7 days, since {label(d(7))}:" in answer_of(ev) and "₹3,000 → ₹3,150" in answer_of(ev)
     assert len(await rows_of(app, uid)) == 1                                                          # and nothing more is kept
 
 
@@ -238,9 +244,14 @@ async def test_advice_about_the_members_holdings_is_still_withdrawn(app):
     m, uid = await member(app, "wn-8@example.com")
     await prices(app, {"TCS": [(d(9), 3000), (d(1), 3150)]})
     await put_state(app, uid, [h("TCS", 10, 3000, owned=True)])
-    enable(app, FakeClient([{"text": ["TCS rose 5%, so you could add more shares now."]}]))
+    # WRITER W1b (24 Dec 2026): the answer is FinLit's own rows now, never the writer's words; the advice check still runs over every answer
+    # elsewhere (tests/test_ask_holdings.py), and these rows carry none: a writer that would advise is never asked.
+    client = FakeClient([{"text": ["TCS rose 5%, so you could add more shares now."]}])
+    enable(app, client)
     _, ev = await asked(m, "anything new in my holdings?")
-    assert ("replace", {"text": service.WITHDRAWN}) in ev and ev[-1][0] == "done"
+    words = answer_of(ev)
+    assert client.calls == [] and ev[-1][0] == "done" and "add more shares" not in words and "₹3,000 → ₹3,150" in words
+    assert not service.ADVICE.search(words) and service.WITHDRAWN not in words
 
 
 def test_no_stored_price_is_said_with_its_reason():
@@ -286,10 +297,9 @@ async def test_45_holdings_are_all_compared_with_the_latest_close_the_biggest_mo
     client = FakeClient([{"text": ["ZQH44 rose 10.7%."]}])
     enable(app, client)
     r, ev = await asked(m, "What's new in my holdings?")
-    assert r.status_code == 200 and ev[-1][0] == "done"
-    text = note_of(client)
-    block = text[text.index("<whats_new_for_you>"):text.index("</whats_new_for_you>")]
-    lines = block.split("\n")
+    assert r.status_code == 200 and ev[-1][0] == "done" and client.calls == []
+    block = answer_of(ev)
+    lines = [""] + block.split("\n")                                                       # the answer's rows, numbered as the note's were
     assert lines[1].startswith("Compared all 45 of your companies (45 on your Equity portfolio, 0 on watchlists only), the biggest price move first")
     assert lines[2] == f"- ZQH44 (on your Equity portfolio, no quantity saved), last 7 days, since {label(d(7))}:"
     assert lines[3].startswith("  - Price ₹100 → ₹110.69, +₹10.69 (+10.7%)") and f"({label(d(12))} → {label(d(1))})" in lines[3]

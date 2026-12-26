@@ -13,7 +13,9 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 const flag = vi.hoisted(() => ({ on: false }));
 vi.mock("../lib/config", () => ({ get SHOW_PRICES() { return flag.on; } }));
 
-import { GoLiveCompare, GoLiveMarkup } from "./GoLiveMarkup";
+import { GoLiveCompare } from "./GoLiveMarkup";
+import { LandingMarkup } from "./r926/Landing926";
+import { startParts } from "./__fixtures__/parts926";
 import { initGoLive } from "./golive";
 import { AREAS, CLIPS, PLANS, TOOL_COUNT, inPlan, roundedCount } from "./goliveData";
 import { offerPriceText, planOffers, rupees } from "../lib/planOffer";
@@ -50,9 +52,9 @@ const once = (f: () => void) => { let done = false; const g = () => { if (!done)
 
 function landing(width = 1440, opts: Record<string, unknown> = {}) {
   setWidth(width);
-  const { container } = render(<main><GoLiveMarkup tour={TOUR} signedIn={!!opts.signedIn} /></main>);
+  const { container } = render(<main><LandingMarkup tour={TOUR} member={!!opts.signedIn ? "" : null} /></main>);
   let stop = () => {};
-  act(() => { stop = initGoLive({ ...noop, ...opts }); });
+  act(() => { stop = initGoLive({ redesign: true, ...noop, ...opts }); });
   return { container, stop: once(() => stop()) };
 }
 function plansPage(width = 1440) {
@@ -126,9 +128,13 @@ describe("task #553 points 51-55, 75: one price switch, SHOW_PRICES", () => {
       const { container, stop } = page();
       act(() => { (container.querySelector("[data-cq=groups]") as HTMLElement).click(); });
       const n = container.querySelector(".lq-notes") as HTMLDetailsElement; n.open = true;
-      expect(paidRupees(container), name).toEqual([]);
+      const plans = name === "/plans" ? container : container.querySelector("#compare")!;
+      expect(paidRupees(plans), name).toEqual([]);
+      // task #926: the landing page's pictures show rupee figures of labelled examples; none of them is a plan's price
+      const priced = new Set(planOffers().filter((o) => o.yearly).flatMap((o) => [rupees(o.yearly), rupees(o.monthly)]));
+      expect(paidRupees(container).filter((x) => priced.has(x)), name).toEqual([]);
       expect(container.textContent, name).toContain("₹0");
-      expect(container.textContent, name).not.toMatch(/\/month|billed yearly|\+ GST/);
+      expect(plans.textContent, name).not.toMatch(/\/month|billed yearly|\+ GST/);
       stop(); cleanup();
     }
   });
@@ -160,8 +166,9 @@ describe("task #553 points 51-55, 75: one price switch, SHOW_PRICES", () => {
   it("on, today's prices and notes come back unchanged: the landing table, add-ons, notes, persona cards, phone card and /plans match the page before task #553", () => {
     flag.on = true;
     const before = JSON.parse(read("src/landing/__fixtures__/prices553-before.json")) as Record<string, string>;
-    const now = priceText(initGoLive as never, GoLiveMarkup, GoLiveCompare);
+    const now = priceText(initGoLive as never, LandingMarkup, GoLiveCompare);
     expect(Object.keys(before).length).toBeGreaterThan(30);
+    delete before["landing persona 2 price"];   // task #926: three persona cards; Equity Portfolio's price stays in the table
     expect(now).toEqual(before);
     // and the pages' own lines
     expect(plansDescription()).toBe(`FinLit plans: Free to start. ${planOffers().filter((o) => o.yearly).map((o) => `${o.name} ${rupees(o.yearly)} a year`).join(", ")}. Prices before GST. Payments are not live yet. Information only, not investment advice.`);
@@ -173,7 +180,7 @@ describe("task #553 points 51-55, 75: one price switch, SHOW_PRICES", () => {
     flag.on = true;
     const { container, stop } = landing();
     expect(container.querySelector(".lq-ls")!.textContent).toBe("Yearly plans, shown per month. Prices before GST.");
-    expect([...container.querySelectorAll("[data-goplan] .lp-go-p em")].map((e) => e.textContent)).toEqual(["₹458/month", "₹833/month", "₹142/month", "₹275/month"]);
+    expect([...container.querySelectorAll("[data-goplan] .lp-go-p em")].map((e) => e.textContent)).toEqual(["₹458/month", "₹833/month", "₹142/month"]);
     stop();
   });
 });
@@ -204,7 +211,7 @@ describe("task #553 points 43-45: News Journal is a tool (44 in the pack; 45 wit
     const { container, stop } = landing();
     const n = PLANS.n, c = PLANS.cnt;
     expect([...container.querySelectorAll(".lq-head .lq-p small")].map((s) => s.textContent)).toEqual([c[0], c[3], c[4], c[1], c[2], CMB_N].map((x) => `${x} of ${n} tools`));
-    expect(container.querySelector("#xt-title")!.textContent).toBe(`Six areas. ${roundedCount(n)} tools. One score underneath.`);   // task #596: 40+
+    expect(container.querySelector("#xt-title")!.textContent).toBe(`Six areas. ${roundedCount(n)} tools. One scoring model underneath.`);   // task #596: 40+
     expect(container.querySelector(".lq-band-l")!.textContent).toBe(`Compare plans${n} tools in 6 areas`);
     act(() => { (container.querySelector('.lp-ex-a [data-area="4"]') as HTMLElement).click(); });
     expect(container.querySelector(".lp-ex-k")!.textContent).toMatch(/^Follow the market · 10 tools/);
@@ -243,14 +250,14 @@ describe("task #553 points 43-45: News Journal is a tool (44 in the pack; 45 wit
     expect([roundedCount(9), roundedCount(10), roundedCount(45), roundedCount(49), roundedCount(50), roundedCount(61)]).toEqual(["9", "10+", "40+", "40+", "50+", "60+"]);
     expect(TOOL_COUNT).toBeGreaterThanOrEqual(40);
     const { container, stop } = landing();
-    expect(container.querySelector("#xt-title")!.textContent).toBe(`Six areas. ${roundedCount(TOOL_COUNT)} tools. One score underneath.`);
-    if (TOOL_COUNT < 50) expect(container.querySelector("#xt-title")!.textContent).toBe("Six areas. 40+ tools. One score underneath.");
+    expect(container.querySelector("#xt-title")!.textContent).toBe(`Six areas. ${roundedCount(TOOL_COUNT)} tools. One scoring model underneath.`);
+    if (TOOL_COUNT < 50) expect(container.querySelector("#xt-title")!.textContent).toBe("Six areas. 40+ tools. One scoring model underneath.");
     expect(container.querySelector(".lq-band-l")!.textContent).toBe(`Compare plans${PLANS.n} tools in 6 areas`);
     stop();
   });
   it("'43' no longer appears in the site's copy (the heading is counted from the data)", () => {
-    expect(read("src/landing/GoLiveMarkup.tsx")).toContain("{countWord(AREA_COUNT)} areas. {roundedCount(TOOL_COUNT)} tools.");
-    for (const p of ["src/landing/GoLiveMarkup.tsx", "src/pages/Home.tsx", "public/llms.txt"]) expect(read(p), p).not.toMatch(/\b43 tools\b/);
+    expect(read("src/landing/r926/page.html")).toContain("{{AREAS}} areas. {{TOOLS_ROUND}} tools.");
+    for (const p of ["src/landing/r926/page.html", "src/pages/Home.tsx", "public/llms.txt"]) expect(read(p), p).not.toMatch(/\b43 tools\b/);
   });
 });
 
@@ -326,9 +333,9 @@ describe("task #553 points 46, 66-69, 78: a video for every tool, and the player
     act(() => { (container.querySelector('[data-rec="Advanced stock screener"]') as HTMLElement).click(); });
     const vm = document.querySelector(".fl-vm")!;
     expect(vm.querySelector(".fl-vm-k")!.textContent).toBe("From the FinLit tour");
-    expect([vm.querySelector(".fl-vm-go")!.textContent, vm.querySelector(".fl-vm-go")!.getAttribute("href")]).toEqual(["See what Gold includes →", "/plans"]);
+    expect([vm.querySelector(".fl-vm-go")!.textContent, vm.querySelector(".fl-vm-go")!.getAttribute("href")]).toEqual(["See what Gold includes →", "/#pricing"]);   // task #926: the plans view of this page
     const v = vm.querySelector("video")!;
-    expect([v.getAttribute("src"), v.hasAttribute("loop"), v.hasAttribute("controls")]).toEqual(["/landing/finlit-tour-light-720p.mp4?v=849c", false, true]);
+    expect([v.getAttribute("src"), v.hasAttribute("loop"), v.hasAttribute("controls")]).toEqual(["/landing/finlit-tour-dark-720p.mp4?v=849c", false, true]);   // the page is light here: the dark recording, as the hero's tour (task #926)
     act(() => { v.dispatchEvent(new Event("loadedmetadata")); });
     expect(v.currentTime).toBeCloseTo(0.9);   // the segment's start, past the tour's first fade
     stop();
@@ -358,32 +365,30 @@ describe("task #553 points 46, 66-69, 78: a video for every tool, and the player
 });
 
 describe("task #553 points 39-40, 74: the hero fills the first screen; Scroll to explore", () => {
-  it("the cue is the pack's button, at the end of the hero's .wrap; a click scrolls smoothly to #platform", () => {
+  it("the cue is the pack's button, at the end of the hero's .wrap; a click scrolls smoothly to the next section (#problem since task #926)", () => {
     const { container, stop } = landing();
     const wrap = container.querySelector(".hh-top > .wrap")!;
     const cue = wrap.lastElementChild as HTMLButtonElement;
     // task #626 (icons v2): the arrow is the shared set's chevronDown at 16 px (lib/icons), hidden from screen readers
     expect(cue.outerHTML).toBe('<button type="button" class="fl-cue"><span>Scroll to explore</span><svg class="ico flic flic-16" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + ICONS.chevronDown.replace(/\/>/g, "></path>") + '</svg></button>');
     act(() => { cue.click(); });
-    expect(scrolled).toEqual([["platform", { behavior: "smooth", block: "start" }]]);
+    expect(scrolled).toEqual([["problem", { behavior: "smooth", block: "start" }]]);
     stop();
   });
-  it("task #595: after a short scroll the cue fades out by itself, and it comes back at the top (no motion with reduce)", () => {
+  it("task #595: after a short scroll the cue fades out by itself; since task #926 it stays away", async () => {
     const { container, stop } = landing();
     const cue = container.querySelector<HTMLElement>(".hh-top .fl-cue")!;
-    const at = (y: number) => { Object.defineProperty(window, "scrollY", { value: y, configurable: true }); act(() => { window.dispatchEvent(new Event("scroll")); }); return cue.classList.contains("fl-cue-off"); };
+    const parts = await startParts();
+    const at = (y: number) => { Object.defineProperty(window, "scrollY", { value: y, configurable: true }); act(() => { window.dispatchEvent(new Event("scroll")); }); return cue.classList.contains("rd-gone"); };
     try {
-      expect(cue.classList.contains("fl-cue-off")).toBe(false);   // at the top it shows
-      expect([at(10), at(24), at(25), at(400), at(0)]).toEqual([false, false, true, true, false]);
-    } finally { Object.defineProperty(window, "scrollY", { value: 0, configurable: true }); stop(); }
-    const css = readFileSync(join(__dirname, "landing-overrides.css"), "utf8");
-    expect(css).toContain(".hh-top .fl-cue.fl-cue-off{opacity:0;visibility:hidden;pointer-events:none}");
-    expect(css).toContain("@media (prefers-reduced-motion:reduce){.hh-top .fl-cue{transition:none}}");
+      expect(cue.classList.contains("rd-gone")).toBe(false);   // at the top it shows
+      expect([at(4), at(9), at(400), at(0)]).toEqual([false, true, true, true]);
+    } finally { Object.defineProperty(window, "scrollY", { value: 0, configurable: true }); parts.stop(); stop(); }
   });
-  it("from 761px the hero is one screen under the header (--hero-h from the header's height); on a phone it keeps its natural height", () => {
+  it("the hero gets the space under the header (--hero-h from the header's height); its own sheet uses it from 761px, and a phone keeps the natural height (task #926)", () => {
     const hdr = document.createElement("header"); hdr.className = "top"; Object.defineProperty(hdr, "offsetHeight", { value: 65 }); document.body.prepend(hdr);
     try {
-      for (const [w, on] of [[1440, true], [1100, true], [761, true], [760, false], [390, false]] as [number, boolean][]) {
+      for (const [w, on] of [[1440, true], [1100, true], [761, true], [760, true], [390, true]] as [number, boolean][]) {
         const { container, stop } = landing(w);
         const hero = container.querySelector<HTMLElement>(".hh-top")!;
         expect([hero.classList.contains("lp-fill"), hero.style.getPropertyValue("--hero-h")], String(w)).toEqual(on ? [true, "calc(100svh - 65px)"] : [false, ""]);
@@ -468,14 +473,13 @@ describe("task #553 point 42: the explorer's hover timings", () => {
 });
 
 describe("task #553 points 47-49, 76: Where to begin", () => {
-  it("the cards run Gold, Platinum, Mutual Fund + ETF, Equity Portfolio, in the plan colours, each with its hover label", () => {
+  it("the cards run Gold, Platinum, Mutual Fund + ETF (three since task #926), in the plan colours, each with its hover label", () => {
     const { container, stop } = landing();
     const cards = [...container.querySelectorAll<HTMLElement>("#begin [data-goplan]")];
     expect(cards.map((b) => [b.querySelector("b")!.textContent, b.querySelector(".lp-go-p span")!.textContent, b.style.getPropertyValue("--pc"), b.querySelector(".lp-go-q")!.textContent, b.title])).toEqual([
       ["Small & mid portfolios", "Gold", "#b8892b", "See the Gold plan", "See the Gold plan"],
       ["Researchers, institutions & large portfolios", "Platinum", "#3e4a5c", "See the Platinum plan", "See the Platinum plan"],
       ["Mutual funds, ETFs & SIPs", "Mutual Fund + ETF", "#1f7a6b", "See the MF + ETF plan", "See the MF + ETF plan"],
-      ["Active stock investor", "Equity Portfolio", "#6b43b0", "See the Equity Portfolio plan", "See the Equity Portfolio plan"],
     ]);
     stop();
   });
@@ -563,12 +567,12 @@ describe("task #660 (37-g1): the home page never sends a phone visitor to a lapt
 });
 
 describe("task #553 points 60-61: members, and the landing's own words", () => {
-  it("a member's hero, Free column, phone plan card and closing read Go to dashboard; a visitor's Start free", () => {
+  it("a member's hero, Free column and phone plan card read Go to dashboard; a visitor's Start free", () => {
     for (const signedIn of [true, false]) {
       const { container, stop } = landing(1440, { signedIn });
       const want = signedIn ? ["Go to dashboard", "/dashboard"] : ["Start free", "/login?mode=signup"];
       const go = [...container.querySelectorAll<HTMLAnchorElement>("a.hh-go")].filter((a) => !a.closest(".lp-co"));
-      expect(go.length).toBe(3);   // hero, the Free column's button, the closing section
+      expect(go.length).toBe(2);   // hero, the Free column's button (task #926: the closing button opens the ways to start)
       for (const a of go) expect([a.textContent!.trim(), a.getAttribute("href")]).toEqual(want);
       stop(); cleanup();
       const ph = landing(390, { signedIn });
@@ -576,10 +580,11 @@ describe("task #553 points 60-61: members, and the landing's own words", () => {
       ph.stop(); cleanup();
     }
   });
-  it("no 'Pricing' in the landing page's or the plans table's words", () => {
+  it("no 'Pricing' in the landing page's or the plans table's words, but where the approved redesign says it (task #926)", () => {
     const { container, stop } = landing();
     act(() => { (container.querySelector("[data-cq=groups]") as HTMLElement).click(); });
-    expect(container.textContent).not.toMatch(/pricing/i);
+    // its own words: "Plans and pricing" (the way to the view, its title and its place in the page path) and "Custom pricing" (Business & Enterprise)
+    expect(container.textContent!.match(/plans and pricing|custom pricing|pricing/gi)!.map((x) => x.toLowerCase())).toEqual(["plans and pricing", "plans and pricing", "plans and pricing", "custom pricing", "custom pricing"]);
     stop();
   });
 });

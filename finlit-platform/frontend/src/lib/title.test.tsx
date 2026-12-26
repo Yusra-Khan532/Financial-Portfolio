@@ -52,3 +52,44 @@ describe("the canonical address", () => {
     expect(["//stocks//tcs", "/stocks/bse:1/", "///", "/learn/fno-academy/delta/"].map(oneAddress)).toEqual(["/stocks/TCS", "/stocks/BSE:1", "/", "/learn/fno-academy/delta"]);
   });
 });
+
+/** The page as the server sends it with its own text, as Google first reads it. */
+async function loadServed(bar: string, sent: string | null = bar) {
+  document.head.innerHTML = `<title>Words for search | FinLit</title><meta name="description" content="Served words">` + (sent ? `<link rel="canonical" href="${HOST}${sent}">` : "");
+  document.body.innerHTML = '<div id="root"><main data-seo="1"><h1>x</h1></main></div>';
+  window.history.replaceState(null, "", bar);
+  vi.resetModules();
+  const lib = await import("./title");
+  document.body.innerHTML = '<div id="root"></div>';      // the app replaces the server's copy on start
+  return { ...lib, Page: ({ title, words }: { title: string; words?: string }) => { lib.useDocTitle(title, words); return null; } };
+}
+const words = () => document.querySelector<HTMLMetaElement>('meta[name="description"]')?.content;
+
+describe("the title and description the server sent", () => {
+  afterEach(() => { document.body.innerHTML = ""; });
+
+  it.each([["/", "/"], ["/stocks/tcs", "/stocks/TCS"], ["/stocks/M&M", "/stocks/M&M"], ["/stocks/M%26M", "/stocks/M&M"], ["/stocks/TCS?tab=peers", "/stocks/TCS"]])("%s keeps them, also once its figures are in", async (bar, sent) => {
+    const { Page, pageTitle } = await loadServed(bar, sent);
+    const { rerender } = render(<Page title="One" words="App words" />);
+    expect([document.title, words(), pageTitle()]).toEqual(["Words for search | FinLit", "Served words", "One · FinLit"]);
+    rerender(<Page title="Two" words="More app words" />);
+    expect([document.title, words(), pageTitle()]).toEqual(["Words for search | FinLit", "Served words", "Two · FinLit"]);
+  });
+
+  it("gives the next page its own, and the first page the server's again", async () => {
+    const { Page, pageTitle } = await loadServed("/stocks/TCS");
+    const { rerender } = render(<Page title="TCS" words="App words" />);
+    window.history.pushState(null, "", "/stocks/INFY");
+    rerender(<Page title="INFY" words="Infosys words" />);
+    expect([document.title, words(), pageTitle()]).toEqual(["INFY · FinLit", "Infosys words", "INFY · FinLit"]);
+    window.history.pushState(null, "", "/stocks/TCS");
+    rerender(<Page title="TCS" words="App words" />);
+    expect([document.title, words()]).toEqual(["Words for search | FinLit", "Served words"]);
+  });
+
+  it.each([["another address's page (offline)", "/stocks/TCS"], ["a page sent without a canonical address", null]])("never keeps %s", async (_what, sent) => {
+    const { Page, servedTitle } = await loadServed("/funds/119551", sent);
+    render(<Page title="A fund" words="Fund words" />);
+    expect([document.title, words(), servedTitle()]).toEqual(["A fund · FinLit", "Fund words", null]);
+  });
+});

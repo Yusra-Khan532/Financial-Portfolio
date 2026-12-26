@@ -36,7 +36,7 @@ import logging
 import re
 import time
 from datetime import datetime
-from typing import Any, AsyncIterator, Awaitable, Dict, List, Literal, Optional, Tuple
+from typing import Any, AsyncIterator, Awaitable, Callable, Dict, List, Literal, Optional, Tuple
 
 anthropic = lazy("anthropic")   # loaded on first use, not at the website's start (finlit/lazymod.py, 18 Dec 2026)
 openai = lazy("openai")   # loaded on first use, not at the website's start (finlit/lazymod.py, 18 Dec 2026)
@@ -54,6 +54,7 @@ from . import memory   # task #349 PR 2: question memory (stores what was asked;
 from . import ownwriter   # task #814 (F6): the most-asked questions (bank ids only)
 from . import shapedcards   # the qualitative shape (24 Dec 2026): a shaped card reports its own answer level
 from . import mine     # task #349 PR 4: how the member is linked to the company (holdings, funds, ETFs, watchlists, alerts)
+from . import owndata   # WRITER W1b: account data stays home
 from . import whatsnew  # task #349 PR 5: "what's new for me" in the member's own companies
 from . import ownreports  # task #868: answers use FinLit's own deep reports and KPI facts first
 from ..learn import tree as learn_tree
@@ -78,7 +79,6 @@ from . import world as world_ai    # Global Desk Part 20 (task #649): the desk's
 TOOL_TITLES = {n: t.title for n, t in tools.BY_NAME.items() if getattr(t, "title", None)}   # task #867: written instead of a tool's internal name
 from . import ladder               # task #771 (FinLit AI B7): never a dead end: the fallback ladder, failures counted
 from . import repeat               # task #875: a cut answer asked again, or a question sent twice at once, is not counted twice
-from .. import p1_flags            # task #621: the phase 1 switches (Console > Features)
 from ..report_format import day_text   # task #542: the house date, "4 Dec 2026"
 
 log = logging.getLogger("finlit.ask")
@@ -426,10 +426,37 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
 
     # Task #621, pack 07: a question asking FinLit AI to advise (buy, sell, hold or exit; a price target; where a price will go) gets the fixed
     # reply at once, without the model: not counted, not cached, not kept in the question memory; the question and the rule are logged for tuning.
+    # OWN-AI (the coordinator, 24 Dec 2026, from B7's finding): the no-advice rule is a safety rule, so it runs for every caller whatever the
+    # p1_ai_card switch says. That switch staged task #621's pack 07 for release (administrators first); it still releases the pack's other parts.
     rule = advice.advice_intent(question) if kind == "question" else None
-    if rule and (is_admin or await advice_on(request)):
-        n_a = await used_safe(store.pool, ctx.user_id, month, kind)
+    if rule:
         sym = await advice_company(request, st, ctx, question, body.symbol)
+        # OWN-AI (the coordinator's decision, 24 Dec 2026): behind ASK_EXPLAIN, an advice question on one company is answered with the facts a
+        # member weighs, asked again in describing words through the same path as any question (so every figure is FinLit's and the output
+        # advice guard runs on it), with one line above saying it is not advice. No company, or the switch off: the fixed refusal, as before.
+        from . import explain, nearest
+        facts_q = nearest.advice_facts_question(sym) if sym and explain.on() and re.fullmatch(r"[A-Za-z0-9&.-]{1,20}", sym) else None
+        if facts_q and not advice.advice_intent(facts_q):
+            await advice_log(store.pool, question, rule, ctx.plan, sym, body.page)
+            n_before = await used_safe(store.pool, ctx.user_id, month, kind)
+            answered = await ask(request, body.model_copy(update={"question": facts_q, "symbol": sym.upper()}), ctx)
+            fixed = advice.reply_for(sym)
+            refusal_done = {"disclaimer": service.disclaimer_for(None), "sources": [], "pages": fixed["pages"], "engine": "refusal", "refusal": True,
+                            "note": fixed["note"], "fixed": fixed["fixed"], "counted": False,
+                            **({"check": {"style": "v2" if v2 else "v1", "engine": "refusal", "model": None, "kind": None, "stop": "refusal",
+                                          "usage": {}, "rule": rule, "bank": qbank.classify(question).as_dict()}} if checking else {})}
+
+            async def settle(refused: bool) -> Dict[str, Any]:
+                """Never one of the month's questions, as the refusal never was (B7's review, point 4): a question the inner answer took is
+                given back; the quota as it then stands, for the meta event; the refusal served as the old path served it."""
+                n_now = await used_safe(store.pool, ctx.user_id, month, kind)
+                for _ in range(max(0, n_now - n_before)):
+                    await give_back_safe(store, ctx.user_id, month, kind)
+                if refused:
+                    await served(store, "refusal", checking)
+                return quota.status(cap, await used_safe(store.pool, ctx.user_id, month, kind), month)
+            return _led_by(answered, sym.upper(), fixed["text"], refusal_done, settle)
+        n_a = await used_safe(store.pool, ctx.user_id, month, kind)
         fixed = advice.reply_for(sym)
         await advice_log(store.pool, question, rule, ctx.plan, sym, body.page)
         await served(store, "refusal", checking)
@@ -513,12 +540,16 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         return StreamingResponse(card_answer(), media_type="text/event-stream", headers={**STREAM_HEADERS})
     # Task #771: no engine key, local mode (#1818, ai_modes) or the Free plan: the answer from FinLit's own data, without a model, not counted (the
     # guard and the advice reply above still come first). Task #767: after the answer card, so a question a card answers gets the card first, with no key or on the Free plan too.
-    if no_key or local or over_cap or cap <= 0:
+    # WRITER W1b (24 Dec 2026): account data stays home. A question about the member's own data (their lists, alerts, past chats, saved facts,
+    # account), or a chat that carries one, is answered here from FinLit's own data; it never goes to the outside writer (ask/owndata.py).
+    own = kind == "question" and owndata.asks(question, body.history, wn)
+    if no_key or local or over_cap or own or cap <= 0:
         n_f = await used_safe(store.pool, ctx.user_id, month, kind) if cap > 0 else 0
         # Task #875: on a plan with questions (no key, or local mode), FinLit's data answer is one of them when delivered; Free keeps it uncounted
         return data_answer(request, st, ctx, body, question, kind, cap, n_f, month,
-                           "free_plan" if cap <= 0 else "local_mode" if local else "no_key" if no_key else "budget",
-                           ladder.FREE_NOTE if cap <= 0 else "", checking=checking, upgrade=cap <= 0, count=cap > 0)
+                           "free_plan" if cap <= 0 else "local_mode" if local else "no_key" if no_key else "own_data" if own else "budget",
+                           ladder.FREE_NOTE if cap <= 0 else "", checking=checking, upgrade=cap <= 0, count=cap > 0,
+                           whats_new=wn if wn and wn.get("companies") and cap > 0 else None)
     early = await since_lookup(request, st, store, ctx, body, question) if kind == "question" and wn is None else None
     since_on = bool(early and early.get("prev"))
     # Task #349 PR 4: how the member is linked to the companies the question is about (their shares, funds, ETFs, watchlists, alerts). Only for a
@@ -876,10 +907,11 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 await emit("status", {"text": tools.label("read_company_document", d)})
             asked = [("read_company_document", d) for d in doc_reads] + extra
             # Task #614: a question about the page the member asked from ("these results", "what does this page show") reads that page first.
-            pnote, here = site_pages.page_note(body.page, question) if kind == "question" else ("", None)
+            public_page = owndata.public_page(body.page)   # W1b: an account page (/portfolio, /watchlist ...) is never named to the writer
+            pnote, here = site_pages.page_note(public_page, question) if kind == "question" else ("", None)
             # Global Desk Part 20 (D121): a question about a desk story, driver, heat map, brief or a page's global links reads that desk
             # tool first (at most two), in place of the whole desk page.
-            wreads = world_ai.preread(question, body.page, named) if world_open else []
+            wreads = world_ai.preread(question, public_page, named) if world_open else []
             if wreads and here and here[0].startswith("world"):
                 here = None
             if here:
@@ -898,17 +930,14 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             reads = [(r, x) for r, x in zip(asked, res) if x is not None]          # a read not finished in time is left out
             if len(reads) < len(asked):
                 log.warning("ask: %d of %d reads before the model were not finished in %ss", len(asked) - len(reads), len(asked), int(PREREAD_SECONDS))
-            note = routing.note(kinds) + ("\n" + service.stance_note(question) if kind == "question" and service.stance_note(question) else "")   # task #270
-            if pnote:                         # task #614: the page the member is on, and the FinLit pages the question points to
-                note = (note + "\n" if note else "") + pnote
-            if own:                           # task #868: FinLit's own report first
-                note = (note + "\n" if note else "") + own[1]
-            dnote = companies.demerger_note(question) if kind == "question" else ""
-            if dnote:                         # task #867: a name that is two listed companies since a demerger (Tata Motors)
-                note = (note + "\n" if note else "") + dnote
-            wnote = world_ai.note(question, body.page) if world_open else ""
-            if wnote:                         # Part 20: the desk's tools, its citations and its wording, after the cached prefix
-                note = (note + "\n" if note else "") + wnote
+            # WRITER W1b (24 Dec 2026): the note is built from named blocks; only those on owndata.OUTSIDE_BLOCKS go to the outside writer.
+            blocks = owndata.Blocks()
+            blocks.add("route", routing.note(kinds))
+            blocks.add("stance", service.stance_note(question) if kind == "question" else "")   # task #270
+            blocks.add("page", pnote)         # task #614: the page the member is on, and the FinLit pages the question points to
+            blocks.add("own_report", own[1] if own else "")   # task #868: FinLit's own report first
+            blocks.add("demerger", companies.demerger_note(question) if kind == "question" else "")   # task #867: two listed companies since a demerger
+            blocks.add("world", world_ai.note(question, public_page) if world_open else "")   # Part 20: the desk's tools, citations and wording
             shape_kind = blueprints.kind_of(question, kinds, bank=lens != question) if kind == "question" and wn is None else None
             # Task #538: the team's question bank. The question is labelled like the bank's 596 (bucket, intent, data code, user type, refusal) and
             # the note says what that label needs: the intent's must and must-not, the freshness rule, the depth, the bucket's sources, an example.
@@ -923,11 +952,11 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                     await ownwriter.count_hit(store.redis, label, datetime.now(service.IST).date())
                 if prior:
                     label.refusal = qbank.refusal_of(question)          # a refusal is read from the new words only
-                note = (note + "\n" if note else "") + qbank.note(label, kinds, question, level=level or "standard")
+                blocks.add("qbank", qbank.note(label, kinds, question, level=level or "standard"))
             if v2 and shape_kind:            # answer style v2: the shape of the answer for this kind of question (ask/blueprints.py)
-                note = (note + "\n" if note else "") + blueprints.blueprint(shape_kind, level or "standard")
+                blocks.add("blueprint", blueprints.blueprint(shape_kind, level or "standard"))
             if level:                        # the level's shape and reading plan, after the cached prefix (ask/depth.py)
-                note = (note + "\n" if note else "") + depth.note(level)
+                blocks.add("depth", depth.note(level))
             extra_reads = [("get_news_and_filings", feed_args, feed)] if feed and not feed.get("error") else []
             if prev:
                 # Task #349 PR 3: what changed since the earlier answer, worked out without a model from what was read just now (the cards, the
@@ -937,21 +966,21 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 facts = memory.diff(prev["figures"], memory.extract_figures(now), asked_at=prev["askedAt"], subject=subj,
                                     prev_plan=prev["plan"], now_plan=plan_key(ctx), locked=memory.locked_of(now))
                 items = memory.new_items(feed["text"], prev["askedAt"]) if extra_reads else []
-                await emit("since", memory.since_payload(prev, facts, items, subj))
-                note = (note + "\n" if note else "") + memory.since_note(prev, facts, items)
-            if rel_on:                       # task #349 PR 4: the member's own link to the company, in the note with the question
-                note = (note + "\n" if note else "") + mine.note(rel["rel"])
-            if facts_on:                     # task #781 (D18): the member's own facts, in their words, after the cached prefix
-                note = (note + "\n" if note else "") + member_facts.note(kept_facts)
-            if carried:                      # task #349 PR 5: the figures the earlier answers of this chat read, with their dates
-                note = (note + "\n" if note else "") + carried
+                await emit("since", memory.since_payload(prev, facts, items, subj))   # shown to the member, from FinLit's server
+                blocks.add("since", memory.since_note(prev, facts, items))   # W1b: an earlier chat; never on the outside list
+            # WRITER W1b (24 Dec 2026): the member's own link to the company (task #349 PR 4, mine.note) and their saved facts (task #781,
+            # member_facts.note) are never added to a request for the writer: account data stays home. The tags on the answer stay (below).
+            blocks.add("followup", carried)  # task #349 PR 5: the figures the earlier answers of this chat read, with their dates
             wn_figures = None
             if wn is not None:               # task #349 PR 5: what is new in the member's own companies, worked out without a model
                 await emit("status", {"text": "Reading what is new in your companies"})
                 wn_asked = whatsnew.reads(wn)
                 got_wn = await within([tools.run(gw, n, a) for n, a in wn_asked], until)
                 entries, wn_figures = whatsnew.build(wn, [(n, a, x) for (n, a), x in zip(wn_asked, got_wn)], plan_key(ctx))
-                note = (note + "\n" if note else "") + whatsnew.note(entries)
+                blocks.add("whatsnew", whatsnew.note(entries))   # W1b: such a question stays home; never on the outside list
+            note = blocks.text()
+            if blocks.dropped:
+                log.info("ask: blocks kept from the outside writer: %s", ",".join(blocks.dropped))
             # task #349 PR 5: "what's new" is about all the member's companies, the page's company among them: the page is not named
             messages = service.build_messages([t.model_dump() for t in body.history], question, body.symbol if wn is None else None, plan_key(ctx), card, note,
                                               page_is_subject=bool(page) or kind != "question")
@@ -1239,6 +1268,65 @@ def ist_today():
     return datetime.now(quota.IST).date()
 
 
+def _led_by(resp: Any, symbol: str, refusal_text: str, refusal_done: Dict[str, Any],
+            settle: Optional[Callable[[bool], Awaitable[Dict[str, Any]]]] = None) -> Any:
+    """The facts answer to an advice question, with one not-advice line after its first figure (ask/nearest.with_not_advice), in its text and
+    in every "replace" event (a fallback or a figure check rewrites the whole bubble: B7's review, point 1). When the facts could not be read (a
+    have reply: FinLit holds no figure on it, or an error) the fixed refusal is given instead, as before this change, with the refusal's own
+    done.check. `settle(refused)` gives back a question the inner answer took and returns the quota for the meta event.
+    The answer is read whole before anything is sent: a no-model answer comes in one piece anyway; a written answer (the writer, W1) to an
+    advice question is shown when complete, not streamed, which is accepted for this one path (B7's review, point 5). Any other response as
+    it is."""
+    if not isinstance(resp, StreamingResponse):
+        return resp
+    inner = resp.body_iterator
+
+    async def led() -> AsyncIterator[bytes]:
+        from .nearest import with_not_advice
+        chunks: List[bytes] = []
+        async for chunk in inner:
+            chunks.append(chunk if isinstance(chunk, (bytes, bytearray)) else str(chunk).encode())
+        events = events_in(b"".join(chunks))
+        meta = next((d for e, d in events if e == "meta"), None) or {}
+        done = next((d for e, d in events if e == "done"), {})
+        refused = bool(done.get("fallback") == "have" or done.get("error") or not any(e == "text" for e, _ in events))
+        status = (await settle(refused)) if settle else {}
+        if refused:
+            yield sse("meta", {**meta, **status, "cached": False})
+            yield sse("text", {"text": refusal_text})
+            yield sse("done", refusal_done)
+            return
+        whole = with_not_advice("".join(str(d.get("text") or "") for e, d in events if e == "text"), symbol)
+        said = False
+        for e, d in events:                       # the events in order, the text given once, where it first came
+            if e == "meta":
+                yield sse(e, {**d, **status})
+            elif e == "text":
+                if not said:
+                    yield sse("text", {**d, "text": whole})
+                    said = True
+            elif e == "replace" and isinstance(d.get("text"), str):
+                yield sse(e, {**d, "text": with_not_advice(d["text"], symbol)})
+            elif e == "done":
+                yield sse(e, {**d, "counted": False})
+            else:
+                yield sse(e, d)
+    return StreamingResponse(led(), media_type="text/event-stream", headers={**STREAM_HEADERS})
+
+
+def events_in(body: bytes) -> List[Tuple[str, Dict[str, Any]]]:
+    """The server-sent events of a stream's body, as (event, data). Pure."""
+    out: List[Tuple[str, Dict[str, Any]]] = []
+    for block in body.decode("utf-8", "replace").split("\n\n"):
+        head = dict(x.split(": ", 1) for x in block.split("\n") if ": " in x)
+        if "event" in head and "data" in head:
+            try:
+                out.append((head["event"], json.loads(head["data"])))
+            except ValueError:
+                continue
+    return out
+
+
 async def count_delivered(store, ctx: Ctx, question: str, body: "AskIn", cap: int, month, kind: str = "question",
                           checking: bool = False) -> Tuple[Optional[int], bool]:
     """Task #875 (22 Dec 2026, the coordinator for the owner): one of the month's questions for an answer delivered now without the written-answer
@@ -1282,15 +1370,6 @@ async def used_safe(pool, user_id: str, month, kind: str) -> int:
         return 0
 
 
-async def advice_on(request: Request) -> bool:
-    """Task #621's switch for the advice reply. Task #771: when it cannot be read (Postgres down), ON: an advice question then gets the fixed reply,
-    the safe side of the no-advice rule, never an error."""
-    try:
-        return bool((await p1_flags.switched_on(request)).get("p1_ai_card"))
-    except Exception:
-        return True
-
-
 def gateway_of(request: Request, st, ctx: Ctx) -> MemberGateway:
     return MemberGateway(request.app, request.headers.get("host", "localhost"), ip_of(request), cookie_name=cookie_name(st),
                          cookie=request.cookies.get(cookie_name(st), ""), csrf=ctx.csrf or "",
@@ -1302,21 +1381,31 @@ DATA_NAMED_SECONDS = 3.0      # task #771: finding the companies a question name
 
 
 def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, kind: str, cap: int, n_used: int, month, reason: str, note: str,
-                checking: bool = False, upgrade: bool = False, count: bool = False) -> StreamingResponse:
+                checking: bool = False, upgrade: bool = False, count: bool = False, whats_new: Optional[Dict[str, Any]] = None) -> StreamingResponse:
     """Task #771 (FinLit AI B7, ask/ladder.py rungs 3 and 4): an answer from FinLit's own data, without any model, for a member who cannot have a
     written answer now (no engine key, the Free plan, the month's questions used, both stores down). Read as the member (their plan, as on the
     website); `note` (why, and when the questions renew) comes first; not cached, not kept in the question memory.
     Counted (task #875, the coordinator for the owner, 22 Dec 2026) only with `count` (a plan with questions, answered without a key or in local
     mode) and only when it carries FinLit's figures (rung "data"): the links-only "what FinLit has" (rung "have") is never counted; a used-up month
-    still gets the answer, with the renew note, uncounted."""
+    still gets the answer, with the renew note, uncounted.
+    WRITER W1b: `whats_new` (whatsnew.lookup's plan, with companies) answers "anything new in my holdings?" from the member's own companies, worked
+    out here without a model (whatsnew.build, whatsnew.answer), as the writer used to be told: account data stays home. It is kept in the
+    question memory as before, so the next one starts from it."""
     store = request.app.state.store
 
     async def gen() -> AsyncIterator[bytes]:
-        yield sse("meta", {**quota.status(cap, n_used, month), "cached": False})
-        yield sse("status", {"text": "Reading FinLit's data"})
+        wn_figures: Dict[str, Any] = {}
+        yield sse("meta", {**quota.status(cap, n_used, month), "cached": False, **({"subject": dict(MINE)} if whats_new else {})})
+        yield sse("status", {"text": "Reading what is new in your companies" if whats_new else "Reading FinLit's data"})
         gw = gateway_of(request, st, ctx)
         try:
-            if kind == "summary":
+            if whats_new:
+                named = []
+                wn_asked = whatsnew.reads(whats_new)
+                got_wn = await within([tools.run(gw, n, a) for n, a in wn_asked], time.monotonic() + PREREAD_SECONDS)
+                entries, wn_figures = whatsnew.build(whats_new, [(n, a, x) for (n, a), x in zip(wn_asked, got_wn)], plan_key(ctx))
+                fb = {"rung": "data", "text": whatsnew.answer(entries), "tools": [n for n, _ in wn_asked], "pages": whatsnew.NOTHING_PAGES}
+            elif kind == "summary":
                 named = [body.symbol] if body.symbol else []
             else:
                 try:
@@ -1326,8 +1415,10 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
                     named = []
                 if not named and body.symbol and not routing.off_company(question):
                     named = [body.symbol]
-            phrase = clarify.unanchored(question, named, body.symbol) if kind == "question" and not body.history else None
-            if phrase:      # COM-31: "this stock" with no company named and no company's page: ask which, never guess (no model, not counted)
+            phrase = clarify.unanchored(question, named, body.symbol) if kind == "question" and not body.history and not whats_new else None
+            if whats_new:
+                pass        # answered above, from the member's own companies
+            elif phrase:    # COM-31: "this stock" with no company named and no company's page: ask which, never guess (no model, not counted)
                 fb = {"rung": "clarify", **clarify.which_one(phrase), "tools": []}
             else:
                 fb = await ladder.no_model(gw, question, named=named, intro=ladder.DATA_INTRO_NO_MODEL)
@@ -1346,7 +1437,10 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
                 lead = used_up_note(ctx, cap, kind, month) + " This answer did not use one."
         # nothing waits between the count and the text: once counted, the next step hands the text out (delivered)
         yield sse("text", {"text": (lead + "\n\n" if lead else "") + fb["text"]})
-        yield sse("done", {"disclaimer": service.disclaimer_for("company" if named else "general"), "sources": sorted(set(fb["tools"])),
+        if whats_new and not checking:   # task #349 PR 5: the figures compared are kept, so the next "what's new" starts from them (as before W1b)
+            memory.after_answer(store.pool, ctx, kind="question", question=question, result={"text": fb["text"], "stop": "end_turn"}, named=[],
+                                page=None, kinds=[], messages=[], figures=wn_figures)
+        yield sse("done", {"disclaimer": service.disclaimer_for("mine" if whats_new else "company" if named else "general"), "sources": sorted(set(fb["tools"])),
                            "pages": fb["pages"], "engine": "clarify" if fb["rung"] == "clarify" else ladder.engine_of(fb["rung"]),
                            "fallback": fb["rung"], "reason": reason, "counted": counted,
                            **shaped_done(fb),

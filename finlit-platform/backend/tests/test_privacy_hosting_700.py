@@ -6,6 +6,7 @@ it true, so a move that makes the notice untrue fails here first (and the notice
 Measured on 13 Dec 2026: the live server (54.253.190.17, it answers the site directly) and the backup server (54.66.237.222, docs/STORAGE.md) are
 both in AWS's published EC2 ranges for ap-southeast-2 (Sydney); every response carries Cloudflare's server header; /api/content answers 200, which
 the site backend does only with MongoDB connected (without it, 503)."""
+import json
 import re
 from pathlib import Path
 
@@ -70,3 +71,23 @@ def test_the_backups_claim_is_what_the_backup_scripts_do():
     assert re.search(r'^\s+ssh -i "\$KEY"', offsite, re.M)                            # every copy goes over SSH
     storage = read("docs/STORAGE.md")
     assert "the FinData server, like the live server, is an EC2 server in Sydney (ap-southeast-2)" in storage
+
+
+def test_the_second_backup_copy_is_named_alike_on_the_page_and_for_crawlers():
+    """Task #667: one line to fill in on each side (content/secondBackup.ts, seo_pages.SECOND_COPY). Filled in on one side only, this fails."""
+    from finlit import seo_pages as sp
+    line = re.search(r"^export const SECOND_COPY: SecondCopy \| null = (.+);$", read("frontend/src/content/secondBackup.ts"), re.M).group(1)
+    page = None if line == "null" else json.loads(re.sub(r"(\w+):(?= )", r'"\1":', line))
+    assert page == sp.SECOND_COPY
+    assert "+ COPY.who]" in PRIVACY and "+ COPY.where]" in PRIVACY
+    text = {h: " ".join(t) for h, t in sp.TEXT["legal/privacy"].sections}
+    for heading, said in zip(("Who sees it", "Where it is stored"), sp.second_copy_text(sp.SECOND_COPY)):
+        assert text[heading].endswith(said)
+    assert sp.SECOND_COPY or "backup copy is also sent" not in str(text)
+
+
+def test_what_the_second_copy_line_says_once_it_is_filled_in():
+    from finlit import seo_pages as sp
+    assert sp.second_copy_text(None) == ("", "")
+    who, where = sp.second_copy_text({"by": "Provider Ltd", "where": "City, Country", "days": 35})
+    assert "Provider Ltd" in who and "Provider Ltd in City, Country" in where and "after 35 days" in where
