@@ -1,0 +1,84 @@
+"""The answer document's contract (ask/answerdoc.py): one formatter, a check in words, plain text that reads well."""
+import copy
+
+import pytest
+
+from finlit.ask import answerdoc as D
+
+SRC = {"id": "s1", "name": "Quarterly results", "date": "2026-10-20", "link": "/stocks/X"}
+
+
+def doc():
+    cells = {"rev.now": D.cell(97000.4, "inr_cr", "Sep 2026", "s1", "consolidated"),
+             "rev.chg": D.change(97000.4, 100000.0, "Sep 2026 against Sep 2025", "s1", "consolidated"),
+             "np.now": D.cell(-5975.0, "inr_cr", "Sep 2026", "s1", "consolidated", loss=True)}
+    return {"v": 1, "type": "results", "subject": {"kind": "company", "id": "X", "name": "X Ltd"}, "cells": cells, "blocks": [
+        {"kind": "verdict", "text": "Revenue was {rev.now}, and the quarter ended in a {np.now}."},
+        {"kind": "scope", "text": "X Ltd, quarter ended 30 Sep 2026, consolidated."},
+        {"kind": "keyfigures", "items": [{"name": "Revenue", "cell": "rev.now", "change": "rev.chg"}, {"name": "Net profit", "cell": "np.now"}]},
+        {"kind": "sources", "items": [SRC]}]}
+
+
+@pytest.mark.parametrize("args,want", [
+    ((1234567.8, "inr_cr"), "\u20b912,34,568 crore"), ((45.25, "inr_cr"), "\u20b945.2 crore"), ((-5975, "inr_cr"), "\u2212\u20b95,975 crore"),
+    ((-5975, "inr_cr", False, True), "loss of \u20b95,975 crore"), ((5.6, "pct", True), "+5.6%"), ((-26.4, "pct", True), "\u221226.4%"),
+    ((3.1, "pct"), "3.1%"), ((0.0, "pct", True), "0.0%"), ((-0.01, "pct", True), "0.0%"), ((13.43, "inr"), "\u20b913.43"), ((22.4, "x"), "22.4 times"),
+    ((1200, "count"), "1,200")])
+def test_one_formatter(args, want):
+    assert D.show(*args) == want
+
+
+def test_a_percent_only_between_two_positive_figures():
+    ch = lambda a, b: D.change(a, b, "p", "s1")                # noqa: E731
+    assert ch(110, 100)["display"] == "+10.0%"
+    assert ch(-5975, -5524.2)["display"] == "loss wider by \u20b9451 crore"
+    assert ch(-3754, -6608.1)["display"].startswith("loss narrower by")
+    assert ch(-10, 20)["display"] == "loss, from a profit" and ch(20, -10)["display"] == "profit, from a loss"
+    assert ch(None, 1) is None and ch(5, 0)["display"] == "nil a year earlier"
+    assert all("%" not in ch(a, b)["display"] for a in (-5, 0, 5) for b in (-5, 0, 5) if not (a > 0 and b > 0))
+
+
+def test_a_sound_document_has_no_problems_and_reads_well():
+    assert D.validate(doc()) == []
+    text = D.to_text(doc())
+    assert text.startswith("Revenue was \u20b997,000 crore, and the quarter ended in a loss of \u20b95,975 crore.")
+    assert "- Revenue: \u20b997,000 crore (\u22123.0%)" in text and "1. Quarterly results, 20 Oct 2026" in text and "{" not in text
+
+
+def _broken(change):
+    d = copy.deepcopy(doc())
+    change(d)
+    return " | ".join(D.validate(d))
+
+
+@pytest.mark.parametrize("change,word", [
+    (lambda d: d.update(v=2), "version"),
+    (lambda d: d["blocks"].reverse(), "verdict is not first"),
+    (lambda d: d["blocks"].insert(1, {"kind": "poem"}), "unknown block"),
+    (lambda d: d["blocks"][0].update(text="Revenue was 97,000 crore."), "typed, not a cell"),
+    (lambda d: d["blocks"][0].update(text="Revenue was {rev.gone}."), "does not exist"),
+    (lambda d: d["blocks"][0].update(text="word " * 46), "at most 45"),
+    (lambda d: d["blocks"].pop(1), "no scope"),
+    (lambda d: d["cells"]["rev.now"].update(display="\u20b998,000 crore"), "not what the formatter makes"),
+    (lambda d: d["cells"]["rev.now"].update(period=""), "no period"),
+    (lambda d: d["cells"]["rev.now"].update(source="s9"), "no source"),
+    (lambda d: d["blocks"][2]["items"].pop(), "wants 2 to 4"),
+    (lambda d: d["blocks"].insert(2, {"kind": "twosides", "left": {"title": "Went well", "points": []}, "right": {"title": "Did not", "points": ["a", "b"]}}),
+     "no reason why"),
+    (lambda d: d["blocks"].insert(2, {"kind": "chart", "title": "t", "form": "bar", "unit": "inr_cr", "x": ["a", "b"], "source": "s1",
+                                      "series": [{"name": "R", "values": [1, 2]}]}), "fewer than 3"),
+    (lambda d: d["blocks"].insert(2, {"kind": "points", "title": "What fell", "items": [{"claim": "{rev.now}"}, {"claim": "Sales fell this quarter"}]}), "only a figure")])
+def test_each_fault_is_said_in_words(change, word):
+    assert word in _broken(change)
+
+
+def test_periods_are_no_typed_figures():
+    for t in ("In Q2 FY27 it rose", "since Sep 2025", "on 30 Sep 2026", "its 5-year median", "the 52-week high", "in 2026", "{np.now} in FY26"):
+        assert D.typed_figure(t) is None, t
+    assert D.typed_figure("rose 12%") == "12%" and D.typed_figure("about 40 stores") == "40"
+
+
+def test_the_schema_names_every_block_and_type():
+    s = D.schema()
+    assert sorted(b["properties"]["kind"]["const"] for b in s["properties"]["blocks"]["items"]["oneOf"]) == sorted(D.BLOCKS) == sorted(D.CHECKS)
+    assert s["properties"]["type"]["enum"] == list(D.TYPES)

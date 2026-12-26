@@ -1,0 +1,404 @@
+"""The answer document (docs/finlit-ai/ANSWER-PRESENTATION.md, sections 2, 3 and 5.1): an answer is a list of typed blocks. Code fills every
+figure, table and chart; whoever writes the words writes only words and names a figure by its cell, "{np.now}", never by typing it.
+
+    doc    {v, type, subject, cells: {id: cell}, blocks: [block]}
+    cell   {value, unit, period, basis, source, display}     display is made by show() alone, and validate() makes it again to compare
+    words  a string in which "{cell id}" stands for that cell's display text
+
+`validate(doc)` returns what is wrong in words (empty: the document may be sent), `to_text(doc)` is the plain text for copy, share, history,
+memory, the graders and older pages, `schema()` is the JSON schema the page checks against. Pure: tested (tests/test_answer_doc.py)."""
+from __future__ import annotations
+
+import re
+from datetime import date
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+
+VERSION = 1
+TYPES = ("results", "overview", "change", "comparison", "valuation", "sector", "concept", "move", "lately", "ranking", "measure",
+         "management", "advice", "howto", "figure")
+BLOCKS = ("verdict", "scope", "keyfigures", "table", "chart", "points", "twosides", "definition", "timeline", "quote", "howtoread", "watch",
+          "nothold", "sources", "followups")
+UNITS = ("inr_cr", "inr", "pct", "pp", "x", "count", "days", "text")
+COLUMN_TYPES = ("text", "money", "percent", "multiple", "number", "date")
+BASES = ("consolidated", "standalone")
+REF = re.compile(r"\{([a-z][a-z0-9_.]*)\}")
+CELL_ID = re.compile(r"^[a-z][a-z0-9_.]*$")
+MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+MINUS = "\u2212"
+RUPEE = "\u20b9"
+# a figure typed into the words: a digit that is no part of a period (Q2 FY27, Sep 2026, 30 Sep 2026, 2026) or of a name (52-week, 5-year)
+_PERIOD = re.compile(r"\bQ[1-4](?:\s?FY\s?\d{2,4})?\b|\bFY\s?\d{2,4}(?:-\d{2,4})?\b|\b(?:\d{1,2}\s+)?(?:" + "|".join(MONTHS)
+                     + r")[a-z]*\s+(?:19|20)\d{2}\b|\b(?:19|20)\d{2}\b|\b\d{1,2}[- ](?:year|quarter|month|week|day)s?\b|\bNifty \d+\b", re.I)
+
+
+# ------------------------------------------------------------------------------------------------ the one formatter
+def grouped(v: float, places: int) -> str:
+    """The size of a number in Indian grouping: 1234567.8 -> '12,34,567.8'. No sign."""
+    whole, _, frac = f"{abs(v):.{places}f}".partition(".")
+    if len(whole) > 3:
+        whole = re.sub(r"(\d)(?=(\d\d)+$)", r"\1,", whole[:-3]) + "," + whole[-3:]
+    return whole + ("." + frac if frac else "")
+
+
+def show(value: Any, unit: str, signed: bool = False, loss: bool = False) -> str:
+    """A cell's display text; the only place in an answer document where a number becomes text. `signed`: a change, "+5.6%". `loss`: a profit
+    line, where below zero reads "loss of", never a bare minus."""
+    if unit == "text":
+        return " ".join(str(value).split())
+    v = float(value)
+    places = {"inr_cr": 0 if abs(v) >= 100 else 1, "inr": 2, "pct": 1, "pp": 1, "x": 1, "count": 0, "days": 0}[unit]
+    if unit == "count" and v != int(v):
+        places = 1
+    n = grouped(v, places)
+    zero = not re.search(r"[1-9]", n)
+    body = {"inr_cr": f"{RUPEE}{n} crore", "inr": f"{RUPEE}{n}", "pct": f"{n}%", "pp": f"{n} percentage points", "x": f"{n} times",
+            "count": n, "days": f"{n} days"}[unit]
+    if zero:
+        return body
+    if loss and v < 0:
+        return f"loss of {body}"
+    return (MINUS if v < 0 else "+" if signed else "") + body
+
+
+def cell(value: Any, unit: str, period: str, source: str, basis: Optional[str] = None, signed: bool = False, loss: bool = False) -> Dict[str, Any]:
+    out: Dict[str, Any] = {"value": value, "unit": unit, "period": period, "basis": basis, "source": source}
+    if signed:
+        out["signed"] = True
+    if loss:
+        out["loss"] = True
+    return {**out, "display": show(value, unit, signed, loss)}
+
+
+def change(now: Optional[float], then: Optional[float], period: str, source: str, basis: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    """The change between two figures in Rs crore. A percent only between two positive figures; with a loss on either side, what happened in
+    words, with its size in rupees where both are losses. None when either is not held."""
+    if now is None or then is None:
+        return None
+    if now > 0 and then > 0:
+        return cell(round((now / then - 1) * 100, 1), "pct", period, source, basis, signed=True)
+    if now < 0 and then < 0:
+        gap = abs(now) - abs(then)
+        said = "loss unchanged" if not gap else f"loss {'wider' if gap > 0 else 'narrower'} by {show(abs(gap), 'inr_cr')}"
+    elif now < 0:
+        said = "loss, from a profit" if then > 0 else "loss, from nil"
+    elif then < 0:
+        said = "profit, from a loss" if now > 0 else "nil, from a loss"
+    else:
+        said = "no change" if now == then else "nil a year earlier" if then == 0 else "now nil"
+    return cell(said, "text", period, source, basis)
+
+
+def day(iso: Any) -> str:
+    """'22 Oct 2026' from '2026-10-22'; '' when it is not a date."""
+    try:
+        d = date.fromisoformat(str(iso)[:10])
+    except ValueError:
+        return ""
+    return f"{d.day} {MONTHS[d.month - 1]} {d.year}"
+
+
+# ------------------------------------------------------------------------------------------------ words
+def refs(text: Any) -> List[str]:
+    return REF.findall(str(text or ""))
+
+
+def said(text: Any, cells: Dict[str, Any]) -> str:
+    """The words with each "{cell id}" replaced by its display text."""
+    return REF.sub(lambda m: str((cells.get(m.group(1)) or {}).get("display", m.group(0))), str(text or ""))
+
+
+def typed_figure(text: Any) -> Optional[str]:
+    """The first figure typed into the words instead of named by its cell, or None. Periods and dates are no figures."""
+    left = _PERIOD.sub(" ", REF.sub(" ", str(text or "")))
+    m = re.search(r"[" + RUPEE + r"]?\d[\d,.]*\s?%?", left)
+    return m.group(0).strip() if m else None
+
+
+def words_in(text: Any, cells: Dict[str, Any]) -> int:
+    return len(said(text, cells).split())
+
+
+# ------------------------------------------------------------------------------------------------ the check
+def _texts(b: Dict[str, Any]) -> List[Tuple[str, str]]:
+    """(where, words) for every string of a block in which a cell may be named."""
+    k, out = b.get("kind"), []
+    for f in ("title", "text", "note", "term", "formula", "example", "emptyWhy", "claim"):
+        if isinstance(b.get(f), str):
+            out.append((f, b[f]))
+    for i, x in enumerate(b.get("items") or []):
+        if k in ("sources", "followups", "quote") or not isinstance(x, dict):
+            continue
+        out += [(f"items.{i}.{f}", x[f]) for f in ("claim", "meaning", "says", "what", "why", "measure") if isinstance(x.get(f), str)]
+    for s in ("left", "right"):
+        side = b.get(s)
+        if isinstance(side, dict):
+            out += [(f"{s}.{f}", side[f]) for f in ("title", "emptyWhy") if isinstance(side.get(f), str)]
+            out += [(f"{s}.{i}", x) for i, x in enumerate(side.get("points") or []) if isinstance(x, str)]
+    for i, r in enumerate(b.get("rows") or []):
+        out += [(f"rows.{i}.{c}", v["text"]) for c, v in (r.get("cells") or {}).items() if isinstance(v, dict) and isinstance(v.get("text"), str)]
+    return out
+
+
+def _cell_ids(b: Dict[str, Any]) -> List[str]:
+    """Every cell a block shows: in its tiles and table by id, in its words by reference."""
+    out = [r for _, t in _texts(b) for r in refs(t)]
+    for x in b.get("items") or []:
+        if isinstance(x, dict):
+            out += [x[f] for f in ("cell", "change") if isinstance(x.get(f), str)]
+    for r in b.get("rows") or []:
+        out += [v["cell"] for v in (r.get("cells") or {}).values() if isinstance(v, dict) and isinstance(v.get("cell"), str)]
+    return out
+
+
+def _between(n: int, lo: int, hi: int, what: str) -> List[str]:
+    return [] if lo <= n <= hi else [f"{what}: {n}, wants {lo} to {hi}"]
+
+
+def _check_table(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[str]:
+    cols, rows = b.get("columns") or [], b.get("rows") or []
+    p = _between(len(rows), 2, 10, "table rows") + _between(len(cols), 2, 5, "table columns")
+    keys = [c.get("key") for c in cols]
+    if len(set(keys)) != len(keys):
+        p.append("table: two columns share a key")
+    for c in cols:
+        if c.get("type") not in COLUMN_TYPES:
+            p.append(f"table column {c.get('key')}: unknown type {c.get('type')}")
+        if not isinstance(c.get("priority"), int):
+            p.append(f"table column {c.get('key')}: no priority")
+    for i, r in enumerate(rows):
+        got = r.get("cells") or {}
+        if set(got) - set(keys):
+            p.append(f"table row {i + 1}: a cell with no column")
+        for k in keys:
+            v = got.get(k)
+            if not isinstance(v, dict) or not (v.get("cell") or v.get("text") or v.get("blank")):
+                p.append(f"table row {i + 1}, {k}: empty with no reason")
+    return p
+
+
+def _check_chart(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[str]:
+    x, series = b.get("x") or [], b.get("series") or []
+    p = _between(len(series), 1, 3, "chart series")
+    if b.get("form") not in ("bar", "line"):
+        p.append(f"chart: unknown form {b.get('form')}")
+    if b.get("unit") not in UNITS:
+        p.append("chart: no unit")
+    if b.get("source") not in src:
+        p.append("chart: no source")
+    for s in series:
+        vals = s.get("values") or []
+        if len(vals) != len(x):
+            p.append(f"chart {s.get('name')}: {len(vals)} values for {len(x)} periods")
+        if sum(v is not None for v in vals) < 3:
+            p.append(f"chart {s.get('name')}: fewer than 3 points")
+    return p
+
+
+def _check_sides(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[str]:
+    p: List[str] = []
+    filled = 0
+    for s in ("left", "right"):
+        side = b.get(s) or {}
+        n = len(side.get("points") or [])
+        filled += bool(n)
+        if not side.get("title"):
+            p.append(f"twosides {s}: no title")
+        if n > 4:
+            p.append(f"twosides {s}: {n} points, at most 4")
+        if n < 2 and not side.get("emptyWhy"):
+            p.append(f"twosides {s}: {n} points and no reason why there are no more")
+    return p if filled else p + ["twosides: both sides empty"]
+
+
+def _items(lo: int, hi: int, needs: Sequence[str]) -> Callable[..., List[str]]:
+    def check(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[str]:
+        items = b.get("items") or []
+        p = _between(len(items), lo, hi, b["kind"])
+        for i, x in enumerate(items):
+            p += [f"{b['kind']} {i + 1}: no {f}" for f in needs if not (isinstance(x, dict) and x.get(f))]
+            if isinstance(x, dict) and "source" in x and x["source"] not in src:
+                p.append(f"{b['kind']} {i + 1}: source {x['source']} is not listed")
+        return p
+    return check
+
+
+def _check_points(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[str]:
+    p = _items(2, 5, ("claim",))(b, cells, src)
+    if not b.get("title"):
+        p.append("points: no heading")
+    for i, x in enumerate(b.get("items") or []):
+        if len(re.findall(r"[A-Za-z]{2,}", REF.sub(" ", str(x.get("claim") or "")))) < 3:
+            p.append(f"points {i + 1}: only a figure, no claim")
+    return p
+
+
+def _text_block(most: int, fields: Sequence[str] = ("text",)) -> Callable[..., List[str]]:
+    def check(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[str]:
+        n = sum(words_in(b.get(f), cells) for f in fields)
+        return ([] if str(b.get("text") or "").strip() else [f"{b['kind']}: empty"]) + ([f"{b['kind']}: {n} words, at most {most}"] if n > most else [])
+    return check
+
+
+CHECKS: Dict[str, Callable[..., List[str]]] = {
+    "verdict": _text_block(45), "scope": _text_block(45), "howtoread": _text_block(110), "nothold": _text_block(60),
+    "definition": _text_block(120, ("text", "formula", "example")),
+    "keyfigures": _items(2, 4, ("name", "cell")), "table": _check_table, "chart": _check_chart, "points": _check_points,
+    "twosides": _check_sides, "timeline": _items(2, 6, ("date", "what", "source")), "quote": _items(1, 3, ("text", "speaker", "source")),
+    "watch": _items(1, 3, ("measure",)), "sources": _items(1, 30, ("id", "name")), "followups": _items(2, 3, ("text",)),
+}
+
+
+def validate(doc: Any) -> List[str]:
+    """What is wrong with a document, in words; [] when it may be sent."""
+    if not isinstance(doc, dict):
+        return ["not a document"]
+    p: List[str] = []
+    if doc.get("v") != VERSION:
+        p.append(f"version {doc.get('v')}, this is {VERSION}")
+    if doc.get("type") not in TYPES:
+        p.append(f"unknown type {doc.get('type')}")
+    cells, blocks = doc.get("cells") or {}, doc.get("blocks") or []
+    kinds = [b.get("kind") if isinstance(b, dict) else None for b in blocks]
+    if any(k not in BLOCKS for k in kinds):
+        return p + [f"unknown block {k}" for k in kinds if k not in BLOCKS]
+    if not kinds or kinds[0] != "verdict":
+        p.append("the verdict is not first")
+    for k in ("verdict", "scope", "sources", "followups"):
+        if kinds.count(k) > 1:
+            p.append(f"more than one {k}")
+    listed = [x.get("id") for b in blocks if b["kind"] == "sources" for x in b.get("items") or [] if isinstance(x, dict)]
+    src = set(listed)
+    if len(src) != len(listed):
+        p.append("a source is listed twice")
+    for cid, c in cells.items():
+        if not CELL_ID.match(cid):
+            p.append(f"cell {cid}: not a cell name")
+        if not isinstance(c, dict) or c.get("unit") not in UNITS:
+            p.append(f"cell {cid}: no unit")
+            continue
+        if not c.get("period"):
+            p.append(f"cell {cid}: no period")
+        if c.get("source") not in src:
+            p.append(f"cell {cid}: no source")
+        if c.get("basis") not in (None, *BASES):
+            p.append(f"cell {cid}: unknown basis {c.get('basis')}")
+        try:
+            made = show(c.get("value"), c["unit"], bool(c.get("signed")), bool(c.get("loss")))
+        except (TypeError, ValueError):
+            made = None
+        if made is None or made != c.get("display"):
+            p.append(f"cell {cid}: display {c.get('display')!r} is not what the formatter makes ({made!r})")
+    shown = [i for b in blocks for i in _cell_ids(b)]
+    p += [f"cell {i} is named and does not exist" for i in dict.fromkeys(shown) if i not in cells]
+    if shown and "scope" not in kinds and doc.get("type") != "figure":
+        p.append("figures and no scope")
+    for b in blocks:
+        p += CHECKS[b["kind"]](b, cells, src)
+        for where, text in _texts(b):
+            fig = typed_figure(text) if not (b["kind"] == "definition" and where == "example") else None
+            if fig:
+                p.append(f"{b['kind']} {where}: the figure {fig} is typed, not a cell")
+            if re.search(r"https?://|www\.|\u2026|\.\.\.", text):
+                p.append(f"{b['kind']} {where}: a web address or cut-off text")
+    return p
+
+
+# ------------------------------------------------------------------------------------------------ as plain text
+def _table_text(b: Dict[str, Any], cells: Dict[str, Any]) -> List[str]:
+    cols = b["columns"]
+
+    def one(v: Dict[str, Any]) -> str:
+        return said("{" + v["cell"] + "}", cells) if v.get("cell") else said(v.get("text") or v.get("blank"), cells)
+    return ["| " + " | ".join(c["label"] for c in cols) + " |", "|" + "---|" * len(cols)] + \
+           ["| " + " | ".join(one(r["cells"][c["key"]]).replace("|", "/") for c in cols) + " |" for r in b["rows"]]
+
+
+def _block_text(b: Dict[str, Any], cells: Dict[str, Any]) -> List[str]:
+    k, s = b["kind"], lambda t: said(t, cells)       # noqa: E731
+    head = [s(b["title"])] if b.get("title") else []
+    if k in ("verdict", "scope", "howtoread", "nothold"):
+        return head + [s(b["text"])]
+    if k == "keyfigures":
+        return head + ["- " + x["name"] + ": " + s("{" + x["cell"] + "}") + (f" ({s('{' + x['change'] + '}')})" if x.get("change") else "")
+                       + (f". {s(x['says'])}" if x.get("says") else "") for x in b["items"]]
+    if k == "table":
+        return head + _table_text(b, cells) + ([s(b["note"])] if b.get("note") else [])
+    if k == "chart":       # the drawing has no plain form: its finding, then its first and last points
+        x = b["x"]
+        out = []
+        for r in b["series"]:
+            held = [(q, v) for q, v in zip(x, r["values"]) if v is not None]
+            out.append(f"- {r['name']}: " + " to ".join(f"{show(v, b['unit'], loss=bool(r.get('loss')))} ({q})" for q, v in (held[0], held[-1])))
+        return head + out
+    if k == "points":
+        return head + ["- " + s(x["claim"]) + (" " + s(x["meaning"]) if x.get("meaning") else "") for x in b["items"]]
+    if k == "twosides":
+        out = []
+        for side in (b["left"], b["right"]):
+            out += [s(side["title"])] + ["- " + s(x) for x in side.get("points") or []] + (["- " + s(side["emptyWhy"])] if side.get("emptyWhy") else [])
+        return head + out
+    if k == "definition":
+        return head + [s(b["text"])] + ([f"How it is worked out: {s(b['formula'])}"] if b.get("formula") else []) \
+            + ([f"Example (made-up figures): {s(b['example'])}"] if b.get("example") else [])
+    if k == "timeline":
+        return head + [f"- {day(x['date']) or x['date']}: {s(x['what'])}" + (f" {s(x['why'])}" if x.get("why") else "") for x in b["items"]]
+    if k == "quote":
+        return head + [f"- \u201c{x['text']}\u201d ({x['speaker']})" for x in b["items"]]
+    if k == "watch":
+        return head + ["- " + s(x["measure"]) + (f" {s(x['why'])}" if x.get("why") else "") + (f" Next: {day(x['date'])}." if x.get("date") else "")
+                       for x in b["items"]]
+    if k == "sources":
+        return [head[0] if head else "Sources"] + [f"{i}. " + ", ".join(str(v) for v in (x["name"], day(x.get("date")), f"p.{x['page']}" if x.get("page") else "") if v)
+                                                   for i, x in enumerate(b["items"], 1)]
+    return []              # followups are chips, never part of the answer's text
+
+
+def to_text(doc: Dict[str, Any]) -> str:
+    """The document as plain text that reads well by itself. Follow-up questions are left out: they are chips, not the answer."""
+    parts = [_block_text(b, doc.get("cells") or {}) for b in doc.get("blocks") or []]
+    return "\n\n".join("\n".join(x) for x in parts if x)
+
+
+# ------------------------------------------------------------------------------------------------ the schema for the page
+def schema() -> Dict[str, Any]:
+    """The JSON schema (draft 2020-12) of a document. What a schema cannot say (a cell named but missing, a typed figure) is validate()'s."""
+    text = {"type": "string", "minLength": 1}
+
+    def obj(req: Sequence[str], **props: Any) -> Dict[str, Any]:
+        return {"type": "object", "additionalProperties": False, "required": list(req), "properties": props}
+
+    def arr(items: Any, lo: int, hi: int) -> Dict[str, Any]:
+        return {"type": "array", "minItems": lo, "maxItems": hi, "items": items}
+
+    def block(kind: str, req: Sequence[str], **props: Any) -> Dict[str, Any]:
+        return obj(["kind", *req], kind={"const": kind}, **props)
+    ref = {"type": "string", "pattern": CELL_ID.pattern}
+    side = obj(["title", "points"], title=text, points=arr(text, 0, 4), emptyWhy=text)
+    value = {"oneOf": [obj(["cell"], cell=ref), obj(["text"], text=text), obj(["blank"], blank=text)]}
+    column = obj(["key", "label", "type", "priority"], key=text, label=text, type={"enum": list(COLUMN_TYPES)}, unit=text,
+                 priority={"type": "integer", "minimum": 1})
+    series = obj(["name", "values"], name=text, values={"type": "array", "items": {"type": ["number", "null"]}}, loss={"type": "boolean"})
+    blocks = [
+        block("verdict", ["text"], text=text), block("scope", ["text"], text=text), block("nothold", ["text"], text=text),
+        block("howtoread", ["text"], text=text, title=text, source=text),
+        block("keyfigures", ["items"], items=arr(obj(["name", "cell"], name=text, cell=ref, change=ref, says=text), 2, 4)),
+        block("table", ["columns", "rows"], title=text, note=text, columns=arr(column, 2, 5),
+              rows=arr(obj(["cells"], cells={"type": "object", "additionalProperties": value}), 2, 10)),
+        block("chart", ["title", "form", "unit", "x", "series", "source"], title=text, form={"enum": ["bar", "line"]}, unit={"enum": list(UNITS)},
+              x={"type": "array", "minItems": 3, "items": text}, series=arr(series, 1, 3), source=text),
+        block("points", ["title", "items"], title=text, items=arr(obj(["claim"], claim=text, meaning=text), 2, 5)),
+        block("twosides", ["left", "right"], title=text, left=side, right=side),
+        block("definition", ["text"], term=text, text=text, formula=text, example=text, source=text),
+        block("timeline", ["items"], title=text, items=arr(obj(["date", "what", "source"], date=text, what=text, why=text, source=text), 2, 6)),
+        block("quote", ["items"], items=arr(obj(["text", "speaker", "source"], text=text, speaker=text, source=text), 1, 3)),
+        block("watch", ["items"], title=text, items=arr(obj(["measure"], measure=text, why=text, date=text), 1, 3)),
+        block("sources", ["items"], items=arr(obj(["id", "name"], id=text, name=text, date=text, page={"type": "integer"}, link=text), 1, 30)),
+        block("followups", ["items"], items=arr(obj(["text"], text=text), 2, 3)),
+    ]
+    one = obj(["value", "unit", "period", "basis", "source", "display"], value={"type": ["number", "string"]}, unit={"enum": list(UNITS)}, period=text,
+              basis={"enum": [None, *BASES]}, source=text, display=text, signed={"type": "boolean"}, loss={"type": "boolean"})
+    return {"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "FinLit answer document",
+            **obj(["v", "type", "subject", "cells", "blocks"], v={"const": VERSION}, type={"enum": list(TYPES)},
+                  subject=obj(["kind"], kind={"enum": ["company", "companies", "sector", "concept", "market", "general"]}, id=text, name=text),
+                  cells={"type": "object", "propertyNames": {"pattern": CELL_ID.pattern}, "additionalProperties": one},
+                  blocks={"type": "array", "minItems": 1, "items": {"oneOf": blocks}})}
