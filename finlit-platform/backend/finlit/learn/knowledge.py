@@ -578,6 +578,8 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
                 err.append(f"{i.rule}: {i.where}: {i.what}")
             elif i.rule == "official_source":
                 warn.append(f"{i.where}: {i.what}")
+            elif i.rule == "lead_length" and k == "summary" and len(re.sub(r"<[^>]+>", "", s.get("lead") or "").split()) <= 60:
+                continue    # the summary lead may be two sentences, 60 words (the coordinator, 26 Dec 2026); over 60 is lead_first's warning
             elif i.level == "error":
                 err.append(f"{i.rule}: {i.where}: {i.what}")
             else:
