@@ -310,6 +310,16 @@ operations, other income and the non-controlling interests, and, since version 3
 depreciation, purchases of stock-in-trade and changes in inventories. A line not printed stays absent. A stored quarter that gains such a
 0.0 is stored again (its old row superseded), with the figures it held unchanged.
 
+## A status line under a block's dates (26 Dec 2026, reader version results-pl-4)
+
+Some filings give the labels with the first columns and then each further block of columns on its own (`stitch_blocks`, the Reliance layout), with a status line under each block's dates: `30.09.2025 30.09.2026` then `Unaudited Unaudited` (a scan may print `Un audited`). Until now the block's figure loop stopped at that line, so the block was left out and the statement was not read. Now up to two lines of status words only (audited, unaudited, reviewed) are passed over under a block's dates. Any other word on the line still ends the block, and the block's line count must still match the rows exactly.
+
+Sun Pharma's Sep 2026 filing (standalone, page 3) has this layout, but a second cause stays: a row with one blank cell prints one figure and no dash (Exceptional items `315.3`, a scan's `(79 3)`), so the block has fewer lines than the rows and is not paired. Which column is blank can't be known from the text, so the reader never guesses. Its statement stays unread and the member sees the last held quarter with its date.
+
+Measured: on the 21 local proof filings the reads are identical before and after (none of them has a status line under blocks without a blank cell). The number of server filings it opens comes from script 1's category 7 (table not recognised), compared with this shape. The version moves to results-pl-4, so kept filings are read again (`store.PENDING` compares the job reader).
+
+Not changed with it: `bs.DEFINITIONS["borrowings"]` still begins "from 26 Dec 2026", the end date FinEdge had before. That definition is set on the balance-sheet table in memory and is neither stored nor shown to members (what the report bundle carries is `statements.DEFINITION`, statements.py:136, with no date). It is corrected when the balance-sheet reader version next moves for a reason of its own (the coordinator, 26 Dec 2026).
+
 ## The check against the exchange's XBRL: `backend/finlit/resultsread/xbrlcmp.py` (23 Dec 2026)
 
 The coordinator asked for a read-only check of the reader against the XBRL that companies file with their Reg 33 results. The XBRL is on the

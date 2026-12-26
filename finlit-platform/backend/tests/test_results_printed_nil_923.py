@@ -60,4 +60,4 @@ def test_a_nil_whose_column_does_not_tie_is_not_kept():
 
 
 def test_the_reader_version_moved():
-    assert pl.READER == "results-pl-3"
+    assert pl.READER == "results-pl-4"   # 3: this change; 4: the block status line (test_results_block_status_923)

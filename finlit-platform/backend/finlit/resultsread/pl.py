@@ -42,7 +42,8 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 from ..kpireg import bank_results as BR
 
-READER = "results-pl-3"        # 2: SME half-year tables (half_columns), stored as pl_halfyear (migration 342); 3: NIL_KEPT widened
+READER = "results-pl-4"        # 2: SME half-year tables (half_columns), stored as pl_halfyear (migration 342); 3: NIL_KEPT widened;
+# 4: a status line under a block's dates passed over (stitch_blocks, Sun Pharma's layout)
 # a line the filing prints as nil ("-", "NIL") whose column ties is kept as 0.0, a printed nil; a line it does not print stays absent, a gap
 # (the coordinator's rule, 24 Dec 2026; FinEdge's rows hold 0 there too). The expense lines A13's derived KPIs read joined with version 3.
 NIL_KEPT = ("exceptional", "associates", "discontinued", "other_income", "nci", "finance", "depreciation", "purchases", "inventories")
@@ -357,6 +358,11 @@ def _fig_run(line: str, n: int) -> Optional[Tuple[str, List[str]]]:
     return " ".join(parts[:i] + parts[i + n:]), parts[i:i + n]
 
 
+# a line of status words only, as a block of columns prints under its dates ("Unaudited Unaudited", a scan's "Un audited"): passed over, never
+# read as figures; any other word on the line ends the block as before
+_STATUS_LINE = re.compile(r"\s*(?:(?:(?:un\s?)?audited|reviewed)\s*)+", re.I)
+
+
 def stitch_blocks(text: str, want: Optional[Sequence[date]] = None) -> Optional[Tuple[str, List[date]]]:
     """A statement whose PDF text gives the labels with the first columns and then each further block of columns apart ("30th Seo'25
     30th Sep'26" then one line of figures a row), as Reliance's text layer does: the blocks put back beside the rows, but only a block whose line
@@ -384,6 +390,8 @@ def stitch_blocks(text: str, want: Optional[Sequence[date]] = None) -> Optional[
         if ds:
             figs: List[List[str]] = []
             j = k + 1
+            while j < len(lines) and j <= k + 2 and _STATUS_LINE.fullmatch(lines[j]):
+                j += 1
             while j < len(lines):
                 toks = lines[j].split()
                 if len(toks) == len(ds) and all(_FIGTOK.fullmatch(x) and x.startswith("(") == x.endswith(")") for x in toks):
