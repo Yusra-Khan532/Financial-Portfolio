@@ -222,3 +222,18 @@ def test_a_buy_ask_is_the_no_advice_reply_not_this_card(q):
 
 def test_good_alone_keeps_the_card():
     assert D.asks_dividends(Q11) and D.asks_dividends("Is ITC a good dividend stock?")
+
+
+# The coordinator's probe (26 Dec 2026): "how is it calculated" and the payout ratio alone are the Glossary's or the ratio answer's; a record ask
+# that also names the payout ratio keeps the card (its Payout line), as the owner's wording list does
+@pytest.mark.parametrize("q", ["How is ITC's dividend payout ratio calculated?", "What is ITC's dividend payout ratio?", "ITC payout ratio",
+                               "How is ITC's dividend worked out?", "How are ITC's dividends per share calculated each year?",
+                               "What is the formula for ITC's dividend payout?", "ITC ka dividend kaise nikalte hain?"])
+def test_a_calculation_or_the_payout_ratio_alone_is_not_this_card(q):
+    assert not D.asks_dividends(q)
+
+
+@pytest.mark.parametrize("q", ["ITC dividend track record and payout ratio", "ITC's dividend history with its payout ratio",
+                               "What has ITC paid in dividends each year?"])
+def test_a_record_ask_with_the_payout_ratio_keeps_the_card(q):
+    assert D.asks_dividends(q)
