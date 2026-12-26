@@ -553,3 +553,14 @@ def test_every_rule_says_whom_it_covers():
     assert errors_with(d, "rule_scope")
     d["rules"][0]["applies_to"] = "Main Board issuers"
     assert not errors_with(d, "rule_scope")
+
+
+def test_an_older_start_is_never_hidden_in_other_dates():
+    """KC-2 (26 Dec 2026): 'other_dates' is not printed, so a date it gives must also be in the rule or its instrument, where the reader sees it."""
+    d = good()
+    d["rules"][0]["effective"] = "2026-04-01"
+    d["rules"][0]["rule"] = "Long-term gains on equity fund units are taxed at 12.5% above 1.25 lakh a year."
+    d["rules"][0]["other_dates"] = "23 July 2024 is when the rate began under the 1961 Act"
+    assert errors_with(d, "rule_date")
+    d["rules"][0]["instrument"] = "Income-tax Act, 2025, s.198; earlier 1961 Act s.112A, the rate from 23 July 2024"
+    assert not errors_with(d, "rule_date")
