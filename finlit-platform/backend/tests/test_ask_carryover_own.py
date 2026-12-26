@@ -265,3 +265,32 @@ async def test_a_question_back_goes_out_before_any_card(app, monkeypatch):  # no
     r, ev = await ask(m, "Why is its margin higher?", history=_hist(("Compare Dixon Technologies with Amber Enterprises", "Both make goods.")))
     assert seen == [] and _done(ev)["engine"] == "clarify"
     await m.aclose()
+
+
+@pytest.mark.integration
+async def test_a_question_back_is_served_alike_on_the_engine_failure_path_and_without_a_key(app, monkeypatch):  # noqa: F811
+    """B7's review: on the engine-failure path an ask-back was counted as a failed fallback (engine "finlit-data", stop "fallback",
+    served "fallback"); now it is served as in data_answer: engine "clarify", stop "clarify", served "clarify", never in ask:failed."""
+    from test_ask import FakeClient, enable
+    from finlit.ask import api as A
+    kinds = []
+    real = A.served
+
+    async def served(store, path, checking=False, **counts):
+        kinds.append(path)
+        return await real(store, path, checking, **counts)
+    monkeypatch.setattr(A, "served", served)
+    monkeypatch.setattr(C, "load", lambda gw: _index())
+    monkeypatch.setenv(explain.ENV, "on")
+    hist = _hist(("Compare Dixon Technologies with Amber Enterprises", "Both make goods."))
+    q = "Why is its margin higher?"
+    m = await signed_in(app, "carry9@example.com", plan="gold")
+    _, no_key = await ask(m, q, history=hist)                        # no client: the no-key data answer
+    no_key_kinds = list(kinds)
+    enable(app, FakeClient([{"text": [""]}]))                        # the engine answers nothing: the failure path
+    kinds.clear()
+    _, failed = await ask(m, q + " ", history=hist)
+    a, b = _done(no_key), _done(failed)
+    assert a["engine"] == b["engine"] == "clarify" and b["fallback"] == "clarify" and b["counted"] is False
+    assert no_key_kinds == kinds == ["clarify"]                      # served as a question back on both paths, never "fallback"
+    await m.aclose()

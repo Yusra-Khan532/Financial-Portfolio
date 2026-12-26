@@ -507,9 +507,14 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     # answers outright (define, compare, a documented question, a doc's section, a company's figures) is answered from them at once, every line
     # with its source; no model, no question of the month used. A follow-up, a "Go deeper" (depth deep) or a test question goes to the written answer.
     # The coordinator's decision (22 Dec 2026): the finlit-own head-to-head asks with `cards`, so it measures what a member receives (card first).
+    # The depth gate (B3's A1 finding; the coordinator's decision (B), 26 Dec 2026): under Detailed (depth "deep") the written answer is wanted, so
+    # a card answers only when the written answer cannot run (no key, outside AI off for answers, the daily cap reached, no written answers on
+    # the plan). The owner's M9 run was on Detailed with no writer: every question skipped the cards and got the bare data rung.
+    no_writer = no_key or local or over_cap or cap <= 0
     # OWN-AI (the coordinator's decision, 24 Dec 2026; behind ASK_EXPLAIN): a chat's later questions are looked up like a first one, with the
     # subject a follow-up borrows (carryover, resolved once here and reused by the no-model answers); a question back goes out before any card,
-    # a card that repeats the previous answer or opens the company explainer only on a borrowed subject is not served.
+    # a card that repeats the previous answer (a "Go deeper" asks the same question again) or opens the company explainer only on a borrowed
+    # subject is not served. Switch off: a follow-up never gets a card, as before.
     carried_q, carried_back = question, None
     if kind == "question" and wn is None and body.history and explainswitch.on():
         cgw = gateway_of(request, st, ctx)
@@ -518,7 +523,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         finally:
             await cgw.aclose()
     cd = await card_lookup(request, st, store, ctx, body, carried_q) if kind == "question" and wn is None \
-        and (not body.history or (explainswitch.on() and not carried_back)) and (not checking or body.cards) and body.depth != "deep" else None
+        and (not body.history or (explainswitch.on() and not carried_back)) and (not checking or body.cards) \
+        and (body.depth != "deep" or no_writer) else None
     if cd is not None and body.history:
         cd = carryover.card_fits(cd, question, carried_q, body.history)
     if cd is not None:
@@ -1084,18 +1090,26 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             finally:
                 await gw.aclose()
             rung = fb["rung"]
-            await ladder.count(store.redis, why or "failed", rung, checking=checking)
-            await ladder.count_topic(store.redis, fb, checking=checking)
-            await served(store, "fallback", checking)
+            # B7's review of #2640: a question back is no failed answer, here as in data_answer (served "clarify", engine "clarify", never in
+            # ask:failed, #873's clarify rule); given back like every other answer without written words
+            asked_back = rung == "clarify"
+            if asked_back:
+                await served(store, "clarify", checking)
+            else:
+                await ladder.count(store.redis, why or "failed", rung, checking=checking)
+                await ladder.count_topic(store.redis, fb, checking=checking)
+                await served(store, "fallback", checking)
+            fb_engine = "clarify" if asked_back else ladder.engine_of(rung)
             if took:
                 await give_back_safe(store, ctx.user_id, month, kind, owed)
                 state["returned"] = True
             state["delivered"] = True
             yield sse("replace", {"text": fb["text"]})
             yield sse("done", {"disclaimer": service.disclaimer_for((subject or {}).get("kind")), "sources": sorted(set(fb["tools"])), "pages": fb["pages"],
-                               "engine": ladder.engine_of(rung), "fallback": rung, "reason": why or "failed", "counted": False,
+                               "engine": fb_engine, "fallback": rung, "reason": why or "failed", "counted": False,
                                **shaped_done(fb),
-                               **({"check": {"style": "v2" if v2 else "v1", "engine": ladder.engine_of(rung), "model": None, "kind": None, "stop": "fallback",
+                               **({"check": {"style": "v2" if v2 else "v1", "engine": fb_engine, "model": None, "kind": None,
+                                             "stop": "clarify" if asked_back else "fallback",
                                              "usage": {}, "fallback": rung, "reason": why, **shaped_check(fb)}} if checking else {})})
             return
         await gw.aclose()
