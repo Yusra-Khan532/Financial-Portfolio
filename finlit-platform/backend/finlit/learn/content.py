@@ -145,6 +145,10 @@ RETIRED_LINES: Dict[Tuple[str, str], str] = {
     # replace them." SEBI's Master Circular of 20 Mar 2026 (in force 1 Apr 2026, Annexure 1B, life cycle funds para 5) replaced that rule; the
     # pack's line now gives both rules with their dates (coordinator and KC-1, 24 Dec 2026)
     ("B41", "f9a855343971837eb0f2"): "replaced by the 20 Mar 2026 master circular's rule on children's and retirement funds",
+    # B25: "Gold ETFs drew ... the industry overall saw a net outflow of ₹4,093 Cr." AMFI's November 2026 report prints a Grand Total of -4,178.72
+    # crore; the pack's figure left out the close-ended ELSS row (net -86.01). The pack's line now says ₹4,179 Cr (data/pack_errata.json;
+    # coordinator and KC-1, 24 Dec 2026)
+    ("B25", "6e265f8f45d04e4407dd"): "replaced by AMFI's Grand Total for November 2026, a net outflow of Rs 4,179 Cr (the close-ended ELSS row was left out)",
 }
 
 
