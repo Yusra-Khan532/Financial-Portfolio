@@ -721,9 +721,12 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 syms.append(sym.strip().upper())
         fin = tools.BY_NAME["get_financials"].handler
 
+        seen_: List[Tuple[str, Dict[str, Any], str]] = []          # WRITER PR 2: what this check read counts as read for the writer check
+
         async def one(sym: str) -> Tuple[str, Dict[str, Dict[int, float]]]:
             try:
                 got = await asyncio.wait_for(fin(gw, {"symbol": sym, "period": "annual", "limit": 12}), timeout=8)
+                seen_.append(("get_financials", {"symbol": sym, "period": "annual"}, json.dumps(got.data, default=str)))
                 return sym, growth.series(got.data)
             except Exception:       # a figure that cannot be read is not checked; the answer stands as written
                 return sym, {}
@@ -732,6 +735,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         wrong = growth.problems(found, {k: v for k, v in read if v})
         if not wrong:
             return result
+        result = {**result, "extraReads": list(result.get("extraReads") or []) + seen_}
         if time.monotonic() - started + service.DEADLINE + service.WRITE_RESERVE > REWRITE_BY:
             # task #558: after a long (heavy) answer there is no time for a rewrite inside the panel's 120 s: the checked figure goes under the answer
             log.warning("ask: a growth rate did not match the financials (%s); no time to rewrite, the checked figure is added",
@@ -758,7 +762,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             await emit("replace", {"text": fixed})
             return {**result, "text": fixed, "usage": usage}
         merged = {**r2, "tools": list(result.get("tools") or []) + list(r2.get("tools") or []), "calls": list(result.get("calls") or []) + list(r2.get("calls") or []),
-                  "usage": usage}
+                  "usage": usage, "extraReads": result["extraReads"]}
         still = growth.problems(growth.claims(r2["text"], question), {k: v for k, v in read if v})
         final = r2["text"] + (growth.correction(still) if still else "")
         await emit("replace", {"text": final})
@@ -785,6 +789,9 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         hits = disclosed.found([(k, d) for k, d in ((k, disclosed.parse(r["text"])) for k, r in got) if d])
         if not hits:
             return result
+        # WRITER PR 2: the documents this check read count as read for the writer check (the pointer and a rewrite quote them)
+        result = {**result, "extraReads": list(result.get("extraReads") or []) +
+                  [("read_company_document", {"symbol": sym, "document": k}, r["text"]) for k, r in got]}
         kinds_hit = {k for k, _ in hits}
         log.warning("ask: an answer said a figure was not disclosed; %s name the question's key terms", ", ".join(sorted(kinds_hit)))
         if time.monotonic() - started + service.DEADLINE + service.WRITE_RESERVE > REWRITE_BY:
@@ -811,7 +818,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             return {**result, "text": fixed, "usage": usage, "calls": list(result.get("calls") or []) + extra}
         await emit("replace", {"text": r2["text"]})
         return {**r2, "tools": list(result.get("tools") or []) + list(r2.get("tools") or []),
-                "calls": list(result.get("calls") or []) + extra + list(r2.get("calls") or []), "usage": usage}
+                "calls": list(result.get("calls") or []) + extra + list(r2.get("calls") or []), "usage": usage, "extraReads": result["extraReads"]}
 
     pre: Dict[str, Any] = {}               # task #771: what was read before the model, for the no-model rungs
     fails: List[str] = []                  # task #771: each engine failure's reason, in order (ask/engine.py on_failure)
@@ -1686,7 +1693,7 @@ def writer_checked(result: Dict[str, Any], done_: Dict[str, Any], question: str,
         result["text"] += tail
         return changed
     try:
-        reads = memory.tool_results_of(done_.get("messages") or [], done_.get("cards") or [])
+        reads = memory.tool_results_of(done_.get("messages") or [], done_.get("cards") or []) + list(result.get("extraReads") or [])
         evidence = reads + writercheck.conversation(done_.get("messages") or [])     # a follow-up's carried figures, the card, the notes
         named = list(done_.get("want") or done_.get("named") or [])
         names, symbols = companies._cache.get("names") or [], companies._cache.get("symbols") or set()
