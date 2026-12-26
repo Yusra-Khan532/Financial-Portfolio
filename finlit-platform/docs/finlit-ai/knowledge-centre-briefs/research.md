@@ -12,6 +12,11 @@ only from your pack, and a separate CHECKER will re-read every source you cite. 
   Institute) for global fund statistics, IOSCO.
 - Filings: offer documents (DRHP/RHP), SIDs, KIMs, SAI, factsheets, index methodology documents, annual reports.
 NOT allowed as sources: news sites, blogs, brokers, other investing websites (never copy any outside site's text).
+Academic papers (KC-PLAN, 26 Dec 2026; after KC-2's K072 and KC-3's K093): allowed only when (1) the full text is read from the authors'
+institution, the journal or the conference that presented it, never from an abstract or a third-party index; (2) it is told as "one study
+found", with its period, its sample and the authors' own caution; (3) it is never used for a rule, a rate or an official count, and no fund,
+firm or person is named beside it. A paper that names sites FinLit does not link (grey-market premiums) is cited with the source field
+"no_link" and a neutral reason.
 Never fetch nseindia.com / nsearchives.nseindia.com (closed to us from 24 Dec 2026, even where a page loads), bse.com / bseindia.com, crisil.com,
 niti.gov.in. Exchange figures come from SEBI, the Finance Act or the Gazette instead; an exchange's own charge no other primary source prints is a gap. Never work around a site's refusal (no mirrors, caches, other user agents);
 never disable TLS checks. If a primary page is refused, use another primary source or record the gap.
