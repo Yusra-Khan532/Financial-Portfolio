@@ -699,6 +699,12 @@ SECTION_TOPICS: Tuple[Tuple[Tuple[str, ...], re.Pattern], ...] = tuple((keys, re
     (("peer", "cos"), r"\bmarket shares?\b|\bgained or lost\b|\b(?:which|what) companies\b|\bfastest\b|\bleaders?\b|\blead it\b"),
     (("val",), r"\bvaluations?\b|\bp/?e\b|\bprice[- ]to[- ]\w+"),
     (("bs",), r"\bbalance sheets?\b|\bnpas?\b|\bbad loans\b|\bnet debt\b|\bleverage\b"),
+    # OWN-AI (the owner's member run M9, 25 Dec 2026, Q6 "Why have Indian IT stocks moved the way they have over the last three months?"):
+    # how an industry's shares moved is told by its doc's "At a glance" lead (Sector Pulse, Sector Rotation) and what drove it, never by one
+    # company's row
+    (("glance", "drivers"), r"\b(?:stocks?|shares?|sector|industry)\b[^?.]{0,40}\b(?:moved?|moving|fallen|fall|fell|risen|rise|rose|rall(?:y|ied)|"
+                            r"slumped|lagged|(?:under|out)perform\w*|performed|performance)\b|\bhow (?:have|has) [^?.]{0,40}\b(?:stocks?|shares?) "
+                            r"(?:done|fared)\b"),
 ))
 # a word the lead of any section may carry where no topic names it (exports in Specialty Chemicals' policy section)
 _SECTION_WORDS = re.compile(r"\b(?:exports?|imports?(?! alerts?)|electric|capacity|realisation|kiln|fuel)\b", re.I)
