@@ -2063,7 +2063,8 @@
    "instrument": "SEBI/HO/CFD/CMD/CIR/P/2020/242",
    "effective": "2020-12-09",
    "source": "s16",
-   "applies_to": "individual shareholders holding securities in demat form, listed companies, depositories and participants"
+   "applies_to": "individual shareholders holding securities in demat form, listed companies, depositories and participants",
+   "effective_basis": "issue"
   },
   {
    "id": "r35",
