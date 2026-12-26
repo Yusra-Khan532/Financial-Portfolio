@@ -2590,7 +2590,8 @@
    "effective": "2025-01-08",
    "source": "s45",
    "other_dates": "30 June 2025 was the deadline for existing clients' fee terms (a transition)",
-   "applies_to": "investment advisers' individual and HUF clients who are not accredited investors"
+   "applies_to": "investment advisers' individual and HUF clients who are not accredited investors",
+   "start_read": "para viii: 'For new clients, the fee related provisions under this clause shall be effective from the date of this circular'; para 3"
   },
   {
    "id": "r17",
@@ -2599,7 +2600,8 @@
    "effective": "2025-01-08",
    "source": "s46",
    "other_dates": "30 June 2025 was the deadline for bringing existing clients into compliance (a transition)",
-   "applies_to": "research analysts' individual and HUF clients who are not accredited investors"
+   "applies_to": "research analysts' individual and HUF clients who are not accredited investors",
+   "start_read": "para ix(i): 'For new clients, the requirements under this clause shall be effective from the date of this circular'; para 3"
   },
   {
    "id": "r18",
@@ -2607,7 +2609,8 @@
    "instrument": "Circular SEBI/HO/MIRSD/MIRSD-PoD-1/P/CIR/2025/004 dated January 08, 2025, para ix(g)",
    "effective": "2025-01-08",
    "source": "s46",
-   "applies_to": "research analysts and their clients"
+   "applies_to": "research analysts and their clients",
+   "start_read": "para ix(i) and para 3: 'The provisions of this circular shall come into effect on the date of this circular unless otherwise mentioned'"
   },
   {
    "id": "r30",
@@ -2615,7 +2618,8 @@
    "instrument": "Circular SEBI/HO/MIRSD/MIRSD-PoD/P/CIR/2025/48 dated April 02, 2025",
    "effective": "2025-04-02",
    "source": "s47",
-   "applies_to": "investment advisers, research analysts and their clients"
+   "applies_to": "investment advisers, research analysts and their clients",
+   "start_read": "para 4: 'The provisions of this circular shall come into effect from the date of issuance of this circular.'"
   },
   {
    "id": "r19",
