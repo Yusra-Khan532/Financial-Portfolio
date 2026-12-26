@@ -34,7 +34,8 @@ def test_a_newer_held_quote_wins_over_the_frozen_26_dec_quote():
 def test_a_quote_with_no_time_never_replaces_a_held_one_and_a_newer_one_does():
     assert market.newest_quote({"price": 1400.0}, HELD, HISTORY)[0]["price"] == 1515.5
     newer = {"price": 1530.0, "asOf": "2027-01-01T10:00:00+05:30"}
-    assert market.newest_quote(newer, HELD, HISTORY) == (newer, None)
+    # task #935: the newer quote sends no market value, so the share count held gives it at the new price
+    assert market.newest_quote(newer, HELD, HISTORY) == ({**newer, "marketCapCr": round(2_056_000.0 * 1530 / 1515.5, 2)}, None)
 
 
 def test_a_quote_older_than_the_last_candle_gives_way_to_its_close():
@@ -44,7 +45,7 @@ def test_a_quote_older_than_the_last_candle_gives_way_to_its_close():
     same_day = {"price": 1511.0, "asOf": "2026-12-30T12:00:00+05:30"}
     assert market.newest_quote(same_day, None, HISTORY) == (same_day, None)      # the same day as the candle: the quote stands
     assert market.newest_quote({}, None, HISTORY)[0]["price"] == 1512.0          # no quote at all: the close, as before
-    assert market.newest_quote(FROZEN, None, {"t": [], "c": []}) == (FROZEN, None)
+    assert market.newest_quote(FROZEN, None, {"t": [], "c": []}) == ({**FROZEN, "sharesDay": "2026-12-26"}, None)      # task #935: with the day of its share count
 
 
 def _bundle(trade, held=None):
