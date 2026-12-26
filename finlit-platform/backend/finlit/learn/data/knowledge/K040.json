@@ -26,7 +26,7 @@
    "title": "How it works",
    "access": "paid",
    "lead": "The system runs in a loop: SEBI defines the category, AMFI ranks companies every six months, funds rebalance within one month, and where an exit option is required, holders get at least 30 calendar days to leave.",
-   "body_html": "<h3>Step 1: the category sets a floor, not a full portfolio</h3><p>Most category rules are minimums. A flexi cap fund, for example, has a minimum in equity and equity related instruments, and nothing is said about company size. A multi cap fund has a higher minimum and a floor for each size as well. What lies above the floor is the fund manager's choice. So a category narrows the range of possible portfolios without fixing one, and two funds in the same category can still perform very differently.</p><h3>Step 2: one list decides which company is large, mid or small</h3><p>Size rules need a common ruler. AMFI prepares a list that ranks listed companies, and since the REIT change described in the India section also REITs (listed trusts that own rented property), by full market capitalisation, the market value of all of a company's shares. Under para 3.9 of SEBI's Master Circular of 20 March 2026, the 1st to 100th are large cap, the 101st to 250th mid cap, and the 251st onwards small cap. On the June 2026 list Embassy Office Parks REIT, at rank 220, is a mid cap. Five features matter:</p><ul><li><b>Ranks, not rupees.</b> No rupee value is written into the rule. The cut-off is whatever the 100th and 250th entries happen to be worth, so it moves with the market.</li><li><b>A six-month average.</b> The value used is the average over the previous six months. This came in through the circular of 4 December 2017, after AMFI made a representation; the October 2017 text had spoken only of full market capitalisation, on data as on the end of June and December.</li><li><b>An average across exchanges.</b> A share listed on more than one recognised exchange is counted at the average of its values on each.</li><li><b>A fixed calendar.</b> The list is updated on June and December data and posted on AMFI's website within 5 calendar days of the half year's end.</li><li><b>A monthly list for newcomers.</b> Since March 2022 AMFI has also prepared a monthly list between the half-yearly ones, so that funds can place newly listed shares, shares created by a demerger or similar scheme and now also REITs.</li></ul><p>Why does averaging matter? Take an assumed company worth ₹90,000 crore in five months of a half year and ₹1,20,000 crore in the sixth. On the last month alone it would rank among large caps, because the 100th entry on the June 2026 list averaged ₹1,06,346.15 crore. Its six-month average is only ₹95,000 crore, so it stays mid cap. One strong month does not move the label; a lasting rise does.</p><h3>Step 3: funds rebalance to the new list</h3><p>When the list changes, a fund does not have to act on every company that moves. It has to make sure its portfolio still meets the category rule under the new labels, and it has one month to do so. If a holding slips from rank 100 to rank 101, it no longer counts towards a large cap minimum. A fund well above its minimum may keep the share within the part of the portfolio its rule leaves free; a fund close to the minimum has to shift money.</p><h3>Step 4: the one-scheme rule keeps the shelf short</h3><p>Only one scheme per category is permitted at each fund house. That is the rule against near-copies: a house cannot answer a weak large cap fund by opening another large cap fund beside it. Para 3.10.1 states three exceptions, which apply where a second scheme would really be different: index funds and ETFs that track different indices, funds of funds with different underlying schemes, and sectoral or thematic funds in different sectors or themes.</p><p>Other rules set their own numbers. A fund house may have up to 6 life cycle funds open. It may run an active ELSS or a passive one that copies an index, but not both. And funds of funds are not free of limits: under a framework of 30 June 2025, now Annexure 1C of the Master Circular, a house may launch, for example, 2 diversified equity funds of funds in each of three forms (active, passive, or a mix of the two), and one for each sector, theme or country.</p><h3>Step 5: the name and the overlap checks</h3><p>A scheme's name has to be the same as its category's name. SEBI first said so in general words in the flexi cap circular of November 2020, and the Master Circular of June 2024 already printed it for every category. The 2017 circular had also barred return-selling names, but only for credit risk funds, giving Credit Opportunities, High Yield and Credit Advantage as examples. On names and overlap, three things were new on 26 February 2026. Words that stress return alone are barred from every scheme's name. The order to bring existing schemes into line, by 26 August 2026, now covers their names. And there is a check on contents: a limit on how much certain schemes of one house may share, set out in the India section. Every fund house also publishes category-wise overlap on its website each month.</p><h3>Step 6: changing a scheme has a process</h3><p>Three things make up a scheme's fundamental attributes: the type of scheme, its investment objective and asset allocation pattern, and its terms of issue. Regulation 22(9)(c) of the SEBI (Mutual Funds) Regulations, 2026 covers a change in any of them, a change in fees and expenses, and any other change that would modify the scheme and affect the interest of unit holders. Each holder has to be told in writing, details go on the website, and holders get an option to leave at the prevailing NAV (net asset value, the price of a unit) without exit load. Written notice and a load-free exit have been required since 22 May 2000; the website took the place of newspaper advertisements on 1 April 2026. For fundamental attributes the trustees also have to seek SEBI's comments first. The Master Circular gives at least 30 calendar days wherever an exit option is required. The option does not cancel a lock-in: SEBI's standard letter to holders says that in ELSS and solution oriented schemes it is subject to the lock-in being complete.</p><p>Since June 2003 a merger has counted as a change in fundamental attributes of the schemes involved. Since October 2010 the surviving scheme is let off if its own attributes do not change and the fund house can show that its holders are not adversely affected.</p><p>The 2026 realignment was treated differently. Para 3.8.9 of the Master Circular, which carries clause 2.6.7 of the circular of 26 February 2026, told fund houses to modify the name, objective, strategy, benchmark and other parameters of existing schemes where needed to fit the new categories, and said that such changes are not to be considered a fundamental attribute change. The clause covers only changes that bring a scheme in line with the categories. It does not mention mergers. It also does not say whether the wider words of the regulation, about changes that affect holders' interest, could still apply to a realignment. FinLit searched SEBI's collection of policy letters up to 20 March 2026 for an answer. Three items, of April 2024, September 2024 and March 2025, treat changes made to follow a SEBI instruction or circular as outside fundamental attributes, but none takes up those wider words. NAV and exit load have their own documents: <a href=\"/learn/knowledge/mutual-funds/nav-aum-and-expense-ratio\">NAV, AUM and Expense Ratio</a> and <a href=\"/learn/knowledge/mutual-funds/exit-load-redemption-and-settlement\">Exit Load, Redemption and Settlement</a>.</p><h3>What each control does about drift</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Control</th><th>The drift it limits</th><th>What it leaves open</th></tr></thead><tbody><tr><td>Minimum holding for each category</td><td>A fund holding little of what its name promises</td><td>Everything above the minimum</td></tr><tr><td>Common AMFI size list</td><td>Each fund house using its own meaning of mid or small cap</td><td>Companies close to a cut-off, which change label twice a year</td></tr><tr><td>One scheme per category</td><td>Several near-copies at one house</td><td>The kinds of fund covered by the exceptions</td></tr><tr><td>Name equal to category</td><td>Names that sell a return or hide the type</td><td>Funds in different categories that hold the same shares</td></tr><tr><td>Overlap limit</td><td>Sector and theme funds that repeat the house's other equity funds; value and contra funds that repeat each other</td><td>Pairs outside the limit, and existing sector and theme funds until February 2029</td></tr><tr><td>Notice and exit on a change to the scheme</td><td>A fund changing its nature under its holders</td><td>Changes made to fit the 2026 categories, which are not fundamental attribute changes; holders still in a lock-in</td></tr></tbody></table></div>"
+   "body_html": "<h3>Step 1: the category sets a floor, not a full portfolio</h3><p>Most category rules are minimums. A flexi cap fund, for example, has a minimum in equity and equity related instruments, and nothing is said about company size. A multi cap fund has a higher minimum and a floor for each size as well. What lies above the floor is the fund manager's choice. So a category narrows the range of possible portfolios without fixing one, and two funds in the same category can still perform very differently.</p><h3>Step 2: one list decides which company is large, mid or small</h3><p>Size rules need a common ruler. AMFI prepares a list that ranks listed companies, and since the REIT change described in the India section also REITs (listed trusts that own rented property), by full market capitalisation, the market value of all of a company's shares. Under para 3.9 of SEBI's Master Circular of 20 March 2026, the 1st to 100th are large cap, the 101st to 250th mid cap, and the 251st onwards small cap. On the June 2026 list Embassy Office Parks REIT, at rank 220, is a mid cap. Five features matter:</p><ul><li><b>Ranks, not rupees.</b> No rupee value is written into the rule. The cut-off is whatever the 100th and 250th entries happen to be worth, so it moves with the market.</li><li><b>A six-month average.</b> The value used is the average over the previous six months. This came in through the circular of 4 December 2017, after AMFI made a representation; the October 2017 text had spoken only of full market capitalisation, on data as on the end of June and December.</li><li><b>An average across exchanges.</b> A share listed on more than one recognised exchange is counted at the average of its values on each.</li><li><b>A fixed calendar.</b> The list is updated on June and December data and posted on AMFI's website within 5 calendar days of the half year's end.</li><li><b>A monthly list for newcomers.</b> Since March 2022 AMFI has also prepared a monthly list between the half-yearly ones, so that funds can place newly listed shares, shares created by a demerger or similar scheme and now also REITs.</li></ul><p>Why does averaging matter? Take an assumed company worth ₹90,000 crore in five months of a half year and ₹1,20,000 crore in the sixth. On the last month alone it would rank among large caps, because the 100th entry on the June 2026 list averaged ₹1,06,346.15 crore. Its six-month average is only ₹95,000 crore, so it stays mid cap. One strong month does not move the label; a lasting rise does.</p><h3>Step 3: funds rebalance to the new list</h3><p>When the list changes, a fund does not have to act on every company that moves. It has to make sure its portfolio still meets the category rule under the new labels, and it has one month to do so. If a holding slips from rank 100 to rank 101, it no longer counts towards a large cap minimum. A fund well above its minimum may keep the share within the part of the portfolio its rule leaves free; a fund close to the minimum has to shift money.</p><h3>Step 4: the one-scheme rule keeps the shelf short</h3><p>Only one scheme per category is permitted at each fund house. That is the rule against near-copies: a house cannot answer a weak large cap fund by opening another large cap fund beside it. Para 3.10.1 states three exceptions, which apply where a second scheme would really be different: index funds and ETFs that track different indices, funds of funds with different underlying schemes, and sectoral or thematic funds in different sectors or themes.</p><p>Other rules set their own numbers. A fund house may have up to 6 life cycle funds open. It may have an active ELSS or a passive one that copies an index open for new money, but not both. And funds of funds are not free of limits: under a framework of 30 June 2025, now Annexure 1C of the Master Circular, a house may launch, for example, 2 diversified equity funds of funds in each of three forms (active, passive, or a mix of the two), and one for each sector, theme or country.</p><h3>Step 5: the name and the overlap checks</h3><p>A scheme's name has to be the same as its category's name. SEBI first said so in general words in the flexi cap circular of November 2020, and the Master Circular of June 2024 already printed it for every category. The 2017 circular had also barred return-selling names, but only for credit risk funds, giving Credit Opportunities, High Yield and Credit Advantage as examples. On names and overlap, three things were new on 26 February 2026. Words that stress return alone are barred from every scheme's name. The order to bring existing schemes into line, by 26 August 2026, now covers their names. And there is a check on contents: a limit on how much certain schemes of one house may share, set out in the India section. Every fund house also publishes category-wise overlap on its website each month.</p><h3>Step 6: changing a scheme has a process</h3><p>Three things make up a scheme's fundamental attributes: the type of scheme, its investment objective and asset allocation pattern, and its terms of issue. Regulation 22(9)(c) of the SEBI (Mutual Funds) Regulations, 2026 covers a change in any of them, a change in fees and expenses, and any other change that would modify the scheme and affect the interest of unit holders. Each holder has to be told in writing, details go on the website, and holders get an option to leave at the prevailing NAV (net asset value, the price of a unit) without exit load. Written notice and a load-free exit have been required since 22 May 2000; the website took the place of newspaper advertisements on 1 April 2026. For fundamental attributes the trustees also have to seek SEBI's comments first. The Master Circular gives at least 30 calendar days wherever an exit option is required. The option does not cancel a lock-in: SEBI's standard letter to holders says that in ELSS and solution oriented schemes it is subject to the lock-in being complete.</p><p>Since June 2003 a merger has counted as a change in fundamental attributes of the schemes involved. Since October 2010 the surviving scheme is let off if its own attributes do not change and the fund house can show that its holders are not adversely affected.</p><p>The 2026 realignment was treated differently. Para 3.8.9 of the Master Circular, which carries clause 2.6.7 of the circular of 26 February 2026, told fund houses to modify the name, objective, strategy, benchmark and other parameters of existing schemes where needed to fit the new categories, and said that such changes are not to be considered a fundamental attribute change. The clause covers only changes that bring a scheme in line with the categories. It does not mention mergers. It also does not say whether the wider words of the regulation, about changes that affect holders' interest, could still apply to a realignment. FinLit searched SEBI's collection of policy letters up to 20 March 2026 for an answer. Three items, of April 2024, September 2024 and March 2025, treat changes made to follow a SEBI instruction or circular as outside fundamental attributes, but none takes up those wider words. NAV and exit load have their own documents: <a href=\"/learn/knowledge/mutual-funds/nav-aum-and-expense-ratio\">NAV, AUM and Expense Ratio</a> and <a href=\"/learn/knowledge/mutual-funds/exit-load-redemption-and-settlement\">Exit Load, Redemption and Settlement</a>.</p><h3>What each control does about drift</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Control</th><th>The drift it limits</th><th>What it leaves open</th></tr></thead><tbody><tr><td>Minimum holding for each category</td><td>A fund holding little of what its name promises</td><td>Everything above the minimum</td></tr><tr><td>Common AMFI size list</td><td>Each fund house using its own meaning of mid or small cap</td><td>Companies close to a cut-off, which change label twice a year</td></tr><tr><td>One scheme per category</td><td>Several near-copies at one house</td><td>The kinds of fund covered by the exceptions</td></tr><tr><td>Name equal to category</td><td>Names that sell a return or hide the type</td><td>Funds in different categories that hold the same shares</td></tr><tr><td>Overlap limit</td><td>Sector and theme funds that repeat the house's other equity funds; value and contra funds that repeat each other</td><td>Pairs outside the limit, and existing sector and theme funds until February 2029</td></tr><tr><td>Notice and exit on a change to the scheme</td><td>A fund changing its nature under its holders</td><td>Changes made to fit the 2026 categories, which are not fundamental attribute changes; holders still in a lock-in</td></tr></tbody></table></div>"
   },
   {
    "key": "types",
@@ -89,7 +89,7 @@
    "title": "FAQs and glossary",
    "access": "free",
    "lead": "SEBI allows one scheme per category at each fund house, with exceptions, AMFI re-ranks companies twice a year, and an equity fund's label can rest on size, style, sector or tax law; twelve common questions are answered here.",
-   "body_html": "<details class=\"kd-dd\"><summary>What are SEBI's fund categories: large cap, flexi cap, mid cap and so on?</summary><div><p>SEBI's fund categories are the types of scheme a fund house may run, in five groups: equity, debt, hybrid, life cycle and other schemes. Among equity funds, some categories are set by company size. A large cap fund invests mainly in the 100 biggest companies on AMFI's list, a mid cap fund mainly in those ranked 101 to 250, and a small cap fund mainly in those from 251 down. A multi cap fund has a floor in each of the three sizes, and a flexi cap fund may hold any size. Other equity categories go by style (value, contra, dividend yield, focused), by sector or theme, or by tax law (ELSS). Debt funds are sorted by how long they lend and to whom, and hybrid funds by their mix of shares and bonds. Index funds, ETFs and funds of funds are the other schemes. FinLit's <a href=\"/learn/economy/mutual-fund-categories\">mutual fund categories page</a> gives the main limits for equity, debt and hybrid funds.</p></div></details><details class=\"kd-dd\"><summary>Why did SEBI create mutual fund categories in 2017?</summary><div><p>To make schemes distinct inside a fund house and alike across fund houses. The circular of 6 October 2017 said that schemes launched by one mutual fund ought to differ clearly in asset allocation and strategy, and that similar schemes of different funds needed uniform features, so that an investor could evaluate the options before deciding.</p></div></details><details class=\"kd-dd\"><summary>Can a fund house run two schemes in the same category?</summary><div><p>As a rule, no: one scheme per category. A second scheme is possible where it is really different: another index, other underlying funds, or another sector or theme. A fund house may also have up to 6 life cycle funds open, while an ELSS has to be either active or passive, not both. A value fund and a contra fund are separate categories, and since February 2026 one house may run both within SEBI's overlap limit.</p></div></details><details class=\"kd-dd\"><summary>How does AMFI decide which companies are large, mid and small cap?</summary><div><p>It ranks companies and REITs by their average full market value over six months, using the average across exchanges for one listed on more than one, and cuts the ranking after the 100th and the 250th. The list is redone on June and December data, with a monthly list in between for new listings. On the June 2026 list it had 5,427 entries, of which 5,177 were small cap.</p></div></details><details class=\"kd-dd\"><summary>What does true to label mean for a mutual fund?</summary><div><p>That the portfolio matches the name. SEBI used the phrase for the multi cap change of September 2020 and again in February 2026, in the rule on names. A scheme's name has to be the same as its category's name, a rule in force since November 2020; since February 2026 it may not use words that stress return alone.</p></div></details><details class=\"kd-dd\"><summary>What is style drift, and which rules limit it?</summary><div><p>Style drift is a fund moving away from the kind of investing its name describes. In India it is limited by the minimum holdings of each category, the common AMFI size list with one month to rebalance, the naming rule, the overlap limit for certain funds, and the notice and exit option that go with a change in a scheme's fundamental attributes. Movement inside a category's rule is still allowed.</p></div></details><details class=\"kd-dd\"><summary>Why did so many multi cap funds become flexi cap funds?</summary><div><p>Because the multi cap rule was tightened first. From September 2020 a multi cap fund had to meet a floor in each company size. Flexi cap, created in November 2020, has no such floor. By the end of February 2021, 25 of the 35 multi cap funds had moved.</p></div></details><details class=\"kd-dd\"><summary>Are children's and retirement mutual funds still open?</summary><div><p>They can be, if the fund house chose to continue them. SEBI's circular of 26 February 2026 ended the category and told existing schemes to stop subscriptions and merge. The Master Circular in force since 1 April 2026 replaced that order with a choice. A house may keep either fund or both, giving up the matching life cycle fund, or stop subscriptions in both and merge them as SEBI approves. AMFI counted 40 such schemes at the end of November 2026. Which houses chose what is not covered here; a scheme's own notices state its position.</p></div></details><details class=\"kd-dd\"><summary>How does a life cycle fund work?</summary><div><p>It has an end date, and its share of equity falls as that date nears. Terms run from 5 to 30 years in multiples of 5. A 30-year fund goes from 65% to 95% in equity while 15 to 30 years remain to 5% to 20% in its last year. Early exits cost 3%, 2% or 1% in the first, second and third year.</p></div></details><details class=\"kd-dd\"><summary>How is a Specialised Investment Fund different from a mutual fund category?</summary><div><p>A SIF is a separate line that a mutual fund may offer beside its ordinary schemes, with seven permitted long-short strategies. It needs at least ₹10 lakh per investor across one SIF's strategies, except for accredited investors and the investments a fund company has to make for its designated employees, and may take short exposure through derivatives of up to 25%. <a href=\"/learn/knowledge/alternative-investments/portfolio-management-services\">Portfolio Management Services</a> compares it with portfolio management services and alternative investment funds.</p></div></details><details class=\"kd-dd\"><summary>What is Mutual Fund Lite?</summary><div><p>A lighter set of registration and disclosure rules for fund houses that run only passive schemes, in force since 16 March 2025. Its stated aims include easier entry: the first route asks for a net worth of at least ₹35 crore. It is a rule for fund houses, not a category of scheme.</p></div></details><details class=\"kd-dd\"><summary>Did the 2017 rules reduce the number of mutual fund schemes?</summary><div><p>The counts do not show it. The rules apply to open-ended schemes. SEBI's annual report counts 840 of them on 31 March 2018 and 894 a year later, and AMFI counted 1,983 on 30 November 2026. Industry totals are not a fair test, because they also include close-ended schemes: 1,127 in March 2018 against 43 in November 2026. Index, sector and theme funds can multiply under the exceptions, and new launches go on. How many schemes were merged because of the 2017 circular is not covered here.</p></div></details><h3>Glossary</h3><ul><li><b>Scheme category:</b> a type of open-ended scheme that SEBI defines by its portfolio rule, name and one-line description.</li><li><b>Categorisation and rationalisation:</b> sorting schemes into defined types, and then merging, changing or winding up those beyond what the rules permit.</li><li><b>Style drift:</b> a fund moving away from the kind of investing its name describes; a market term that SEBI's Master Circular uses without defining.</li><li><b>True to label:</b> SEBI's phrase for a scheme whose portfolio and name match its category.</li><li><b>Full market capitalisation:</b> the market value of all of a company's shares.</li><li><b>AMFI size list:</b> the half-yearly ranking of companies by six-month average market value that sets large, mid and small cap.</li><li><b>Fundamental attributes:</b> a scheme's type, its objective and asset allocation pattern, and its terms of issue.</li><li><b>Life cycle fund:</b> a scheme with an end date whose equity share falls along a set path as the date nears.</li><li><b>Solution oriented scheme:</b> a children's or retirement fund; a group of its own under the 2017 rules, and since 1 April 2026 a fund that a house may choose to continue.</li><li><b>Glide path:</b> a planned step-by-step change: of a life cycle fund's mix, or of excess overlap over three years.</li><li><b>Specialised Investment Fund (SIF):</b> a separate line of long-short strategies that a mutual fund may offer, with a ₹10 lakh minimum per investor.</li><li><b>Mutual Fund Lite (MF Lite):</b> a lighter rulebook for fund houses that run only passive schemes.</li></ul>"
+   "body_html": "<details class=\"kd-dd\"><summary>What are SEBI's fund categories: large cap, flexi cap, mid cap and so on?</summary><div><p>SEBI's fund categories are the types of scheme a fund house may run, in five groups: equity, debt, hybrid, life cycle and other schemes. Among equity funds, some categories are set by company size. A large cap fund invests mainly in the 100 biggest companies on AMFI's list, a mid cap fund mainly in those ranked 101 to 250, and a small cap fund mainly in those from 251 down. A multi cap fund has a floor in each of the three sizes, and a flexi cap fund may hold any size. Other equity categories go by style (value, contra, dividend yield, focused), by sector or theme, or by tax law (ELSS). Debt funds are sorted by how long they lend and to whom, and hybrid funds by their mix of shares and bonds. Index funds, ETFs and funds of funds are the other schemes. FinLit's <a href=\"/learn/economy/mutual-fund-categories\">mutual fund categories page</a> gives the main limits for equity, debt and hybrid funds.</p></div></details><details class=\"kd-dd\"><summary>Why did SEBI create mutual fund categories in 2017?</summary><div><p>To make schemes distinct inside a fund house and alike across fund houses. The circular of 6 October 2017 said that schemes launched by one mutual fund ought to differ clearly in asset allocation and strategy, and that similar schemes of different funds needed uniform features, so that an investor could evaluate the options before deciding.</p></div></details><details class=\"kd-dd\"><summary>Can a fund house run two schemes in the same category?</summary><div><p>As a rule, no: one scheme per category. A second scheme is possible where it is really different: another index, other underlying funds, or another sector or theme. A fund house may also have up to 6 life cycle funds open, while only one ELSS, active or passive, may be open for new money. A value fund and a contra fund are separate categories, and since February 2026 one house may run both within SEBI's overlap limit.</p></div></details><details class=\"kd-dd\"><summary>How does AMFI decide which companies are large, mid and small cap?</summary><div><p>It ranks companies and REITs by their average full market value over six months, using the average across exchanges for one listed on more than one, and cuts the ranking after the 100th and the 250th. The list is redone on June and December data, with a monthly list in between for new listings. On the June 2026 list it had 5,427 entries, of which 5,177 were small cap.</p></div></details><details class=\"kd-dd\"><summary>What does true to label mean for a mutual fund?</summary><div><p>That the portfolio matches the name. SEBI used the phrase for the multi cap change of September 2020 and again in February 2026, in the rule on names. A scheme's name has to be the same as its category's name, a rule in force since November 2020; since February 2026 it may not use words that stress return alone.</p></div></details><details class=\"kd-dd\"><summary>What is style drift, and which rules limit it?</summary><div><p>Style drift is a fund moving away from the kind of investing its name describes. In India it is limited by the minimum holdings of each category, the common AMFI size list with one month to rebalance, the naming rule, the overlap limit for certain funds, and the notice and exit option that go with a change in a scheme's fundamental attributes. Movement inside a category's rule is still allowed.</p></div></details><details class=\"kd-dd\"><summary>Why did so many multi cap funds become flexi cap funds?</summary><div><p>Because the multi cap rule was tightened first. From September 2020 a multi cap fund had to meet a floor in each company size. Flexi cap, created in November 2020, has no such floor. By the end of February 2021, 25 of the 35 multi cap funds had moved.</p></div></details><details class=\"kd-dd\"><summary>Are children's and retirement mutual funds still open?</summary><div><p>They can be, if the fund house chose to continue them. SEBI's circular of 26 February 2026 ended the category and told existing schemes to stop subscriptions and merge. The Master Circular in force since 1 April 2026 replaced that order with a choice. A house may keep either fund or both, giving up the matching life cycle fund, or stop subscriptions in both and merge them as SEBI approves. AMFI counted 40 such schemes at the end of November 2026. Which houses chose what is not covered here; a scheme's own notices state its position.</p></div></details><details class=\"kd-dd\"><summary>How does a life cycle fund work?</summary><div><p>It has an end date, and its share of equity falls as that date nears. Terms run from 5 to 30 years in multiples of 5. A 30-year fund goes from 65% to 95% in equity while 15 to 30 years remain to 5% to 20% in its last year. Early exits cost 3%, 2% or 1% in the first, second and third year.</p></div></details><details class=\"kd-dd\"><summary>How is a Specialised Investment Fund different from a mutual fund category?</summary><div><p>A SIF is a separate line that a mutual fund may offer beside its ordinary schemes, with seven permitted long-short strategies. It needs at least ₹10 lakh per investor across one SIF's strategies, except for accredited investors and the investments a fund company has to make for its designated employees, and may take short exposure through derivatives of up to 25%. <a href=\"/learn/knowledge/alternative-investments/portfolio-management-services\">Portfolio Management Services</a> compares it with portfolio management services and alternative investment funds.</p></div></details><details class=\"kd-dd\"><summary>What is Mutual Fund Lite?</summary><div><p>A lighter set of registration and disclosure rules for fund houses that run only passive schemes, in force since 16 March 2025. Its stated aims include easier entry: the first route asks for a net worth of at least ₹35 crore. It is a rule for fund houses, not a category of scheme.</p></div></details><details class=\"kd-dd\"><summary>Did the 2017 rules reduce the number of mutual fund schemes?</summary><div><p>The counts do not show it. The rules apply to open-ended schemes. SEBI's annual report counts 840 of them on 31 March 2018 and 894 a year later, and AMFI counted 1,983 on 30 November 2026. Industry totals are not a fair test, because they also include close-ended schemes: 1,127 in March 2018 against 43 in November 2026. Index, sector and theme funds can multiply under the exceptions, and new launches go on. How many schemes were merged because of the 2017 circular is not covered here.</p></div></details><h3>Glossary</h3><ul><li><b>Scheme category:</b> a type of open-ended scheme that SEBI defines by its portfolio rule, name and one-line description.</li><li><b>Categorisation and rationalisation:</b> sorting schemes into defined types, and then merging, changing or winding up those beyond what the rules permit.</li><li><b>Style drift:</b> a fund moving away from the kind of investing its name describes; a market term that SEBI's Master Circular uses without defining.</li><li><b>True to label:</b> SEBI's phrase for a scheme whose portfolio and name match its category.</li><li><b>Full market capitalisation:</b> the market value of all of a company's shares.</li><li><b>AMFI size list:</b> the half-yearly ranking of companies by six-month average market value that sets large, mid and small cap.</li><li><b>Fundamental attributes:</b> a scheme's type, its objective and asset allocation pattern, and its terms of issue.</li><li><b>Life cycle fund:</b> a scheme with an end date whose equity share falls along a set path as the date nears.</li><li><b>Solution oriented scheme:</b> a children's or retirement fund; a group of its own under the 2017 rules, and since 1 April 2026 a fund that a house may choose to continue.</li><li><b>Glide path:</b> a planned step-by-step change: of a life cycle fund's mix, or of excess overlap over three years.</li><li><b>Specialised Investment Fund (SIF):</b> a separate line of long-short strategies that a mutual fund may offer, with a ₹10 lakh minimum per investor.</li><li><b>Mutual Fund Lite (MF Lite):</b> a lighter rulebook for fund houses that run only passive schemes.</li></ul>"
   },
   {
    "key": "sources",
@@ -2719,54 +2719,61 @@
    "rule": "Open-ended schemes fall in equity, debt, hybrid, life cycle and other groups.",
    "instrument": "now Master Circular of 20 March 2026 (in force from 1 April 2026), paras 3.7 and 3.8; from circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026",
    "effective": "2026-02-26",
-   "source": "s11"
+   "source": "s10",
+   "applies_to": "mutual fund schemes, sorted by what they mainly invest in"
   },
   {
    "id": "r2",
    "rule": "Only one scheme per category is permitted, except index funds and ETFs on different indices, funds of funds with different underlying schemes, and sectoral or thematic funds in different sectors or themes.",
    "instrument": "now Master Circular of 20 March 2026 (in force from 1 April 2026), para 3.10.1; from circular SEBI/HO/IMD/DF3/CIR/P/2017/114",
    "effective": "2017-10-06",
-   "source": "s11",
-   "effective_basis": "issue"
+   "source": "s1",
+   "effective_basis": "issue",
+   "applies_to": "open-ended schemes, except index funds and ETFs on different indices, funds of funds with different underlying schemes, and sectoral or thematic funds in different sectors or themes; Life Cycle Funds, a category added in 2026, have their own limit of six open for subscription at a time"
   },
   {
    "id": "r3",
-   "rule": "Large cap is the 1st to 100th entity by full market capitalisation, mid cap the 101st to 250th and small cap the 251st onwards.",
-   "instrument": "now Master Circular of 20 March 2026 (in force from 1 April 2026), para 3.9.1; from circular SEBI/HO/IMD/DF3/CIR/P/2017/114",
+   "rule": "Large cap is the 1st to 100th company by full market capitalisation, mid cap the 101st to 250th and small cap the 251st onwards.",
+   "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2017/114; now Master Circular of 20 March 2026 (in force from 1 April 2026), para 3.9.1, which says entities instead of companies",
    "effective": "2017-10-06",
-   "source": "s11",
-   "effective_basis": "issue"
+   "source": "s1",
+   "effective_basis": "issue",
+   "applies_to": "companies ranked by full market capitalisation, for the investment universe of equity schemes"
   },
   {
    "id": "r4",
    "rule": "AMFI prepares the list, averages across exchanges where a stock is listed on more than one, updates it on June and December data, and posts it within 5 calendar days of the half year's end.",
-   "instrument": "now Master Circular of 20 March 2026, para 3.9.2(a) to (c)",
+   "instrument": "now Master Circular of 20 March 2026, para 3.9.2(a) to (c); from circular SEBI/HO/IMD/DF3/CIR/P/2017/114, para 8",
    "effective": "2017-10-06",
-   "source": "s11",
-   "effective_basis": "issue"
+   "source": "s1",
+   "effective_basis": "issue",
+   "applies_to": "AMFI, when it prepares the size list"
   },
   {
    "id": "r5",
    "rule": "The list uses average full market capitalisation of the previous six months.",
    "instrument": "now Master Circular of 20 March 2026, para 3.9.2(d); from circular SEBI/HO/IMD/DF3/CIR/P/2017/126",
    "effective": "2017-12-04",
-   "source": "s11",
-   "effective_basis": "issue"
+   "source": "s2",
+   "effective_basis": "issue",
+   "applies_to": "AMFI, when it prepares the single consolidated list of stocks"
   },
   {
    "id": "r6",
    "rule": "Funds rebalance to an updated list within one month.",
    "instrument": "now Master Circular of 20 March 2026, para 3.9.3; from the October 2017 circular",
    "effective": "2017-10-06",
-   "source": "s11",
-   "effective_basis": "issue"
+   "source": "s1",
+   "effective_basis": "issue",
+   "applies_to": "mutual funds whose portfolios need rebalancing after the AMFI size list is updated"
   },
   {
    "id": "r7",
    "rule": "REITs count as equity related instruments for mutual fund investment; InvITs stay hybrid instruments.",
    "instrument": "now Master Circular of 20 March 2026 (in force from 1 April 2026), para 13.13; from circular HO/24/13/12(1)2025-IMD-POD-2/I/157/2025, para 1(a)",
    "effective": "2026-01-01",
-   "source": "s9"
+   "source": "s9",
+   "applies_to": "investments in REITs and InvITs by mutual funds and Specialized Investment Funds; REITs that debt schemes of mutual funds and investment strategies of SIFs held on December 31, 2025 are grandfathered"
   },
   {
    "id": "r33",
@@ -2774,7 +2781,8 @@
    "instrument": "Circular HO/24/13/12(1)2025-IMD-POD-2/I/157/2025 of 28 November 2025, para 1(c); now Master Circular of 20 March 2026, para 3.9.2",
    "effective": "2025-11-28",
    "effective_basis": "issue",
-   "source": "s9"
+   "source": "s9",
+   "applies_to": "AMFI, when it classifies scrips by market capitalisation"
   },
   {
    "id": "r8",
@@ -2782,106 +2790,121 @@
    "instrument": "now Master Circular of 20 March 2026, para 3.8.1; from circular SEBI/HO/IMD/DF3/CIR/P/2020/172, existing schemes given until 31 January 2021",
    "effective": "2020-09-11",
    "source": "s5",
-   "effective_basis": "issue"
+   "effective_basis": "issue",
+   "applies_to": "Multi Cap Funds, existing ones included"
   },
   {
    "id": "r9",
    "rule": "A flexi cap fund holds at least 65% in equity with no size-wise floor.",
    "instrument": "now Master Circular of 20 March 2026, para 3.8.1; from circular SEBI/HO/IMD/DF3/CIR/P/2020/228",
    "effective": "2020-11-06",
-   "source": "s7"
+   "source": "s7",
+   "applies_to": "open-ended equity schemes in the Flexi Cap Fund category"
   },
   {
    "id": "r10",
    "rule": "Value and contra funds may both be offered by one house if their overlap is not more than 50%.",
    "instrument": "now Master Circular of 20 March 2026 (in force from 1 April 2026), para 3.8.1(d); from circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026",
    "effective": "2026-02-26",
-   "source": "s11"
+   "source": "s10",
+   "applies_to": "mutual funds that offer both a Value fund and a Contra fund"
   },
   {
    "id": "r11",
-   "rule": "A sectoral or thematic scheme may not overlap by more than 50% with the house's other sectoral or thematic schemes or its other equity schemes, large cap excepted; existing schemes have 3 years, then merge.",
+   "rule": "A sectoral or thematic scheme may not overlap by more than 50% with the house's other sectoral or thematic schemes or its other equity schemes, large cap excepted; existing schemes have 3 years to comply, and those that cannot are merged.",
    "instrument": "now Master Circular of 20 March 2026 (in force from 1 April 2026), para 3.8.1(e) to (h); from circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026",
    "effective": "2026-02-26",
-   "source": "s11"
+   "source": "s10",
+   "applies_to": "sectoral and thematic equity schemes, existing ones included, compared with the other equity schemes of the mutual fund except its large cap scheme"
   },
   {
    "id": "r12",
    "rule": "A fund house may continue a children's fund (then no 20-year life cycle fund), a retirement fund (then no 30-year one) or both; or it discontinues both, stops subscriptions and merges them as SEBI approves.",
    "instrument": "Master Circular of 20 March 2026, Annexure 1B, para 5; replaces clause 2.6.3.16 of the February 2026 circular, which had ended the category",
    "effective": "2026-04-01",
-   "source": "s11"
+   "source": "s11",
+   "applies_to": "AMCs that have a Children's Fund, a Retirement Fund or both"
   },
   {
    "id": "r13",
    "rule": "The scheme name is the same as the category name.",
    "instrument": "now Master Circular of 20 March 2026, para 3.8.7; from circular SEBI/HO/IMD/DF3/CIR/P/2020/228, para 4; printed for every category in the Master Circular of 27 June 2024, para 2.6.5",
    "effective": "2020-11-06",
-   "source": "s11",
-   "effective_basis": "issue"
+   "source": "s7",
+   "effective_basis": "issue",
+   "applies_to": "schemes in each of SEBI's scheme categories, across mutual funds"
   },
   {
    "id": "r29",
    "rule": "Words that stress only return may not be used in any scheme's name.",
    "instrument": "now Master Circular of 20 March 2026, para 3.8.7; from circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026, clause 2.6.5; the October 2017 circular had it for credit risk funds only",
    "effective": "2026-02-26",
-   "source": "s11"
+   "source": "s10",
+   "applies_to": "names of schemes in SEBI's scheme categories, across mutual funds, existing schemes included"
   },
   {
    "id": "r14",
    "rule": "Fund houses disclose category-wise portfolio overlap on their websites every month.",
    "instrument": "now Master Circular of 20 March 2026, para 3.8.10; from clause 2.6.8 of the February 2026 circular",
    "effective": "2026-02-26",
-   "source": "s11"
+   "source": "s10",
+   "applies_to": "mutual funds, for their equity, debt and hybrid schemes, each compared with the others of its own kind"
   },
   {
    "id": "r15",
    "rule": "A change in fundamental attributes, in fees and expenses, or any other change that would modify the scheme and affect unit holders' interest needs written notice to each holder and an option to exit at the prevailing NAV without exit load.",
    "instrument": "SEBI (Mutual Funds) (Second Amendment) Regulations, 2000, which inserted regulation 18(15A) in the 1996 Regulations, in force on publication in the Gazette of 22 May 2000; now SEBI (Mutual Funds) Regulations, 2026, regulation 22(9)(c)",
    "effective": "2000-05-22",
-   "source": "s57"
+   "source": "s57",
+   "applies_to": "asset management companies since 1 April 2026, and trustees under the 2000 text, when a change alters the fundamental attributes or fees of any scheme or affects the interest of its unitholders"
   },
   {
    "id": "r32",
    "rule": "Details of such a change are displayed on the fund company's website.",
    "instrument": "SEBI (Mutual Funds) Regulations, 2026, regulation 22(9)(c); the 1996 Regulations asked for newspaper advertisements",
    "effective": "2026-04-01",
-   "source": "s12"
+   "source": "s12",
+   "applies_to": "asset management companies making such a change to any scheme"
   },
   {
    "id": "r16",
    "rule": "The exit load of an open-ended scheme may not exceed 3% of NAV.",
    "instrument": "now SEBI (Mutual Funds) Regulations, 2026, regulation 44(4); from the SEBI (Mutual Funds) (Second Amendment) Regulations, 2025 (No. SEBI/LAD-NRO/GN/2025/272), which raised the repurchase price floor in regulation 49(3) of the 1996 Regulations from 95% to 97% of NAV. In force on publication in the Gazette: the issue is dated 31 October 2025 and its publication number carries 1 November 2025, the date used here",
    "effective": "2025-11-01",
-   "source": "s12"
+   "source": "s12",
+   "applies_to": "open-ended mutual fund schemes"
   },
   {
    "id": "r17",
    "rule": "A SIF needs a minimum investment of ₹10 lakh per investor at PAN level; accredited investors are exempt.",
    "instrument": "Circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2025/26, paras 4.1 and 4.1.1; now Master Circular of 20 March 2026, para 21.4.1, and regulation 49 of the 2026 Regulations",
    "effective": "2025-04-01",
-   "source": "s16"
+   "source": "s16",
+   "applies_to": "investors in a Specialized Investment Fund, other than accredited investors and an AMC's mandatory investments for its designated employees"
   },
   {
    "id": "r30",
    "rule": "The SIF minimum does not apply to the investments a fund company has to make for its designated employees.",
    "instrument": "Circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2025/53 of 9 April 2025, paras 2.2 and 3; now Master Circular of 20 March 2026, para 21.4.1, proviso",
    "effective": "2025-04-09",
-   "source": "s56"
+   "source": "s56",
+   "applies_to": "mandatory investments made by AMCs for designated employees"
   },
   {
    "id": "r18",
    "rule": "A SIF may offer only the seven listed strategies, one of each category; short exposure through unhedged derivatives is capped at 25% in each.",
    "instrument": "now Master Circular of 20 March 2026 (in force from 1 April 2026), paras 21.3.1 and 21.3.2; from circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2025/26",
    "effective": "2025-04-01",
-   "source": "s11"
+   "source": "s16",
+   "applies_to": "investment strategies launched under a Specialized Investment Fund"
   },
   {
    "id": "r19",
    "rule": "MF Lite registration covers passive schemes only: in phase 1, equity and debt schemes on eligible indices, gold and silver ETFs, and funds of funds on a single index.",
    "instrument": "Circular SEBI/HO/IMD/PoD2/P/CIR/2024/183, para 9; now Master Circular chapter 20 and regulations 56 to 58 of the 2026 Regulations",
    "effective": "2025-03-16",
-   "source": "s17"
+   "source": "s17",
+   "applies_to": "passive mutual fund schemes on eligible indices or gold and silver ETFs; funds of funds on more than one index are left out in phase 1"
   },
   {
    "id": "r20",
@@ -2889,7 +2912,9 @@
    "instrument": "Circular HO/24/13/17(1)2026-IMD-POD-1/I/16895/2026, modifying para 21.10 of the Master Circular",
    "effective": "2026-07-21",
    "source": "s19",
-   "effective_basis": "issue"
+   "effective_basis": "issue",
+   "other_dates": "21 September 2026 is the last day for obtaining a Series XIII certificate that may still be used, not a second start",
+   "applies_to": "persons employed or engaged, or to be employed or engaged, in selling or distributing SIF products"
   },
   {
    "id": "r21",
@@ -2897,36 +2922,41 @@
    "instrument": "Circular HO/19/34/11(6)2026-AFD-POD1/I/25244/2026, paras 3, 4 and 10.1",
    "effective": "2026-11-05",
    "source": "s20",
-   "effective_basis": "issue"
+   "effective_basis": "issue",
+   "applies_to": "the asset management company of a Specialized Investment Fund, except where the investor furnishes a valid certificate from an Accreditation Agency"
   },
   {
    "id": "r22",
    "rule": "Changes to an existing scheme's name, objective, strategy, benchmark and other parameters made to bring it in line with the 2026 categories are not considered a fundamental attribute change.",
    "instrument": "now Master Circular of 20 March 2026 (in force from 1 April 2026), para 3.8.9; from circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026, clause 2.6.7",
    "effective": "2026-02-26",
-   "source": "s11"
+   "source": "s10",
+   "applies_to": "existing schemes modified to bring them in line with the revised scheme categories"
   },
   {
    "id": "r23",
    "rule": "A fund house may have at most 6 life cycle funds open for subscription, with terms of 5 to 30 years in multiples of 5.",
    "instrument": "now Master Circular of 20 March 2026 (in force from 1 April 2026), Annexure 1B, para 1; from circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026",
    "effective": "2026-02-26",
-   "source": "s11"
+   "source": "s10",
+   "applies_to": "mutual funds that launch Life Cycle Funds; those that keep a Children's or Retirement Fund may launch fewer"
   },
   {
    "id": "r24",
-   "rule": "A fund house may launch either an active ELSS or a passive ELSS, not both.",
-   "instrument": "now Master Circular of 20 March 2026, para 3.10.2; from circular SEBI/HO/IMD/DOF2/P/CIR/2022/69 of 23 May 2022, in force from 1 July 2022",
+   "rule": "A fund house may have either an active ELSS or a passive ELSS open for new money, not both.",
+   "instrument": "now Master Circular of 20 March 2026, para 3.10.2; from circular SEBI/HO/IMD/DOF2/P/CIR/2022/69 of 23 May 2022, in force from 1 July 2022; SEBI's letter of 10 January 2023 (policy letters, item 100) lets a fund house launch a passive ELSS after it stops new money into its active one",
    "effective": "2022-07-01",
-   "source": "s11"
+   "source": "s54",
+   "applies_to": "mutual funds launching an open-ended Equity Linked Saving Scheme (ELSS)"
   },
   {
    "id": "r25",
    "rule": "Funds of funds with several underlying funds follow set types and number limits.",
    "instrument": "SEBI's communication to AMFI of 30 June 2025, printed as Annexure 1C of the Master Circular of 20 March 2026 and cited in its para 3.8.6",
-   "effective": "2025-06-30",
+   "effective": "2026-03-20",
    "source": "s11",
-   "effective_basis": "issue"
+   "effective_basis": "consolidated",
+   "applies_to": "fund of fund schemes that have more than one underlying fund"
   },
   {
    "id": "r26",
@@ -2934,7 +2964,8 @@
    "instrument": "Circular SEBI/MFD/CIR No. 05/12031/03 of 23 June 2003; now Master Circular of 20 March 2026, para 3.2.1",
    "effective": "2003-06-23",
    "source": "s58",
-   "effective_basis": "issue"
+   "effective_basis": "issue",
+   "applies_to": "mutual fund schemes that are merged or consolidated; a later circular lets off a surviving scheme that meets its conditions"
   },
   {
    "id": "r31",
@@ -2942,7 +2973,8 @@
    "instrument": "Circular Cir/IMD/DF/15/2010 of 22 October 2010; now Master Circular of 20 March 2026, para 3.2.3",
    "effective": "2010-10-22",
    "source": "s55",
-   "effective_basis": "issue"
+   "effective_basis": "issue",
+   "applies_to": "the surviving scheme, meaning the scheme that remains in existence after the merger"
   },
   {
    "id": "r27",
@@ -2950,14 +2982,16 @@
    "instrument": "Master Circular of 20 March 2026, para 1.9.2; from circular SEBI/HO/IMD/DF2/CIR/P/2021/024 of 4 March 2021",
    "effective": "2026-03-20",
    "source": "s11",
-   "effective_basis": "consolidated"
+   "effective_basis": "consolidated",
+   "applies_to": "trustees, before changing the fundamental attributes of any scheme"
   },
   {
    "id": "r28",
    "rule": "AMFI classifies newly listed stocks, including those listed through a demerger or similar scheme, every month between the half-yearly size lists.",
    "instrument": "SEBI's letter to AMFI of 2 February 2022 (policy letters, item 71); now Master Circular of 20 March 2026, para 3.9.4",
    "effective": "2022-03-01",
-   "source": "s14"
+   "source": "s14",
+   "applies_to": "AMFI, for newly listed stocks and listings arising from schemes of arrangement such as demergers"
   }
  ],
  "announced_changes": [
