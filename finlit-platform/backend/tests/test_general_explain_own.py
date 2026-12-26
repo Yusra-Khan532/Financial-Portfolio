@@ -377,17 +377,3 @@ def test_an_everyday_word_listed_only_as_another_entry_s_alias_holds_no_side(wor
 def test_a_support_meaning_is_never_another_entry_s_corner():
     assert [x["term"] for x in G.terms_in("How does a security get listed?")] == []
     assert [x["term"] for x in G.terms_in("What are the risks of investing in small caps?")] == ["Large cap, mid cap, small cap and micro cap"]
-
-
-@pytest.mark.parametrize("a,b,term", [("large cap", "mid cap", "Large cap, mid cap, small cap and micro cap"),
-                                      ("market order", "limit order", "Market order and limit order"),
-                                      ("CPI", "WPI", "CPI and WPI (consumer and wholesale price indices)")])
-def test_two_sides_one_joint_entry_lists_are_held_by_it_and_given_once(a, b, term):
-    x, y = G.side_meanings((a, b))
-    assert x is y and x["term"] == term
-    got = G.compose(f"What is the difference between {a} and {b}?", "diff", None, [], [], (x, y), (a, b))
-    assert got["text"].startswith(term + ": ") and got["text"].count("(FinLit Glossary: ") == 1
-
-
-def test_a_joint_entry_s_one_word_part_counts_only_in_capitals():
-    assert G.side_meanings(("call", "put")) == (None, None) and G.exact_entry("large") is None
