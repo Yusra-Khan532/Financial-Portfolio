@@ -1830,6 +1830,15 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
         card = await page_card(gw, question, page_symbol, store)
     if card is None:                          # B3 (23 Dec 2026): institutions' holding of one named company, no page needed
         card = await holders_card(gw, question)
+    if card is None:                          # B3 (26 Dec 2026, Q15): whose borrowings fell or rose the most across an index (ask/debtcard.py)
+        try:
+            from .debtcard import asks_debt_change, debt_card
+            if asks_debt_change(question):
+                async with store.pool.acquire() as conn:
+                    card = passes_guard(await debt_card(conn, question))
+        except Exception as e:
+            log.warning("ask cards: the debt comparison card was not read (%s)", type(e).__name__)
+            card = None
     if card is None:
         card = await live_card(gw, question, store, sector_ok)
     if card is None and page_symbol:          # B3 (23 Dec 2026): a figure asked of the page's company ("What is the bank's debt to equity?")
