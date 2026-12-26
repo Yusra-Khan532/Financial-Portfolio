@@ -97,10 +97,9 @@ def test_zero_price_is_rejected(clean):
 
 
 # 26 Dec 2026 (task #938, the coordinator: 241 of the top 2,500 unbuilt; RBL Bank answered "build_rejected" every time): market_cap_consistent
-# compared price x the LAST YEAR's diluted share count with the market cap. After a large allotment since the last annual accounts (RBL Bank's
-# preferential issue to Emirates NBD took its shares from about 61 crore to about 157 crore) the year's count is stale while the market cap is
-# right, and a gap over 60% refused the whole report. The newest count the report holds (the latest quarter's) is used first; a unit slip still
-# refuses, and a count no newer figure explains still refuses.
+# compared price x the LAST YEAR's diluted share count with the market cap, so a large allotment since the last annual accounts (probably RBL
+# Bank's case; not confirmed from FinLit's data) refused the whole report. The counts the statements state are read newest period end first;
+# critical only when no held count explains the gap. The figures below are made up.
 def _allotted(clean, factor):
     broken = copy.deepcopy(clean)
     q = broken["financials"]["quarterly"]["pl"]["rows"]["diluted_shares_cr"]
@@ -109,39 +108,62 @@ def _allotted(clean, factor):
     return broken
 
 
+def _issue(result):
+    return next((i for i in result["issues"] if i["key"] == "market_cap_consistent"), None)
+
+
 def test_a_large_allotment_since_the_last_annual_accounts_is_read_from_the_latest_quarter(clean):
-    result = quality.run(_allotted(clean, 2.57), today=NOW.date())
-    assert "market_cap_consistent" not in keys(result) and result["status"] != "rejected"
+    result = quality.run(_allotted(clean, 2.5), today=NOW.date())
+    issue = _issue(result)
+    assert result["status"] != "rejected" and issue["severity"] == "warning"      # shown, with the data note saying what explains the gap
+    assert issue["message"].endswith("The latest quarter's share count explains it.") and issue["value"] == 0.0
 
 
-def test_a_unit_slip_is_still_refused_when_the_quarter_has_a_share_count(clean):
+def test_a_bad_quarter_cell_never_refuses_a_company_the_years_count_passes(clean):
     broken = copy.deepcopy(clean)
-    broken["summary"]["quote"]["marketCapCr"] *= 100
-    result = quality.run(broken, today=NOW.date())
-    assert result["status"] == "rejected" and "market_cap_consistent" in keys(result, "critical")
+    broken["financials"]["quarterly"]["pl"]["rows"]["diluted_shares_cr"][-1] *= 3   # a bad quarterly cell; the year's count still agrees
+    issue = _issue(quality.run(broken, today=NOW.date()))
+    assert issue["severity"] == "warning"                                           # shown, as today, with both counts named
+    assert [c["sharesPeriod"] for c in issue["counts"]] == ["Jun 2026", "FY26"] and "Jun 2026 count" in issue["message"] and "FY26 count" in issue["message"]
 
 
-def test_a_gap_no_share_count_explains_is_still_refused(clean):
-    broken = _allotted(clean, 2.57)
+def test_a_unit_slip_is_refused_against_both_counts(clean):
+    for factor in (10, 100):
+        broken = copy.deepcopy(clean)
+        broken["summary"]["quote"]["marketCapCr"] *= factor
+        result = quality.run(broken, today=NOW.date())
+        assert result["status"] == "rejected" and _issue(result)["severity"] == "critical", factor
+        assert all(c["gap"] > 60 for c in _issue(result)["counts"]) and len(_issue(result)["counts"]) == 2
+
+
+def test_a_gap_no_held_count_explains_is_still_refused(clean):
+    broken = _allotted(clean, 2.5)
     broken["financials"]["quarterly"]["pl"]["rows"]["diluted_shares_cr"][-1] = clean["financials"]["quarterly"]["pl"]["rows"]["diluted_shares_cr"][-1]
     result = quality.run(broken, today=NOW.date())                            # the quarter's count is the old one too: nothing explains the gap
-    assert result["status"] == "rejected" and "market_cap_consistent" in keys(result, "critical")
+    assert result["status"] == "rejected" and _issue(result)["severity"] == "critical"
 
 
-def test_the_check_says_which_share_count_it_used(clean):
-    broken = copy.deepcopy(clean)
-    broken["summary"]["quote"]["marketCapCr"] *= 1.4                          # a 29% gap: a warning, with the count and its period named
-    issue = [i for i in quality.run(broken, today=NOW.date())["issues"] if i["key"] == "market_cap_consistent"][0]
-    assert issue["severity"] == "warning" and issue["sharesPeriod"] == "Jun 2026" and issue["sharesCr"] == 1353.25
-    assert issue["sharesSource"] == "the latest quarter's results (diluted shares)"      # a figure FinLit holds, never one worked back from the cap
-    broken["financials"]["quarterly"]["pl"]["rows"]["diluted_shares_cr"] = [None] * len(broken["financials"]["quarterly"]["pl"]["rows"]["diluted_shares_cr"])
-    issue = [i for i in quality.run(broken, today=NOW.date())["issues"] if i["key"] == "market_cap_consistent"][0]
-    assert (issue["sharesPeriod"], issue["sharesSource"]) == ("FY26", "the latest annual accounts (diluted shares)")   # no quarter: the year's
+def test_a_quarter_older_than_the_last_year_never_wins(clean):
+    broken = _allotted(clean, 2.5)
+    qpl = broken["financials"]["quarterly"]["pl"]
+    qpl["periodEnds"] = ["2025-12-31"] * len(qpl["periodEnds"])              # every quarter ends before the year (FY26 ends 31 Mar 2026)
+    issue = _issue(quality.run(broken, today=NOW.date()))
+    assert [c["sharesPeriod"] for c in issue["counts"]] == ["FY26"] and issue["severity"] == "critical"
 
 
-def test_a_quarter_count_a_power_of_ten_off_never_explains_a_market_cap_off_by_the_same(clean):
+def test_a_quarter_count_a_power_of_ten_off_the_years_is_never_used(clean):
     broken = copy.deepcopy(clean)
     broken["financials"]["quarterly"]["pl"]["rows"]["diluted_shares_cr"][-1] *= 100     # the quarter's count read in the wrong unit
     broken["summary"]["quote"]["marketCapCr"] *= 100                                    # and the cap with the same slip
     result = quality.run(broken, today=NOW.date())
-    assert result["status"] == "rejected" and "market_cap_consistent" in keys(result, "critical")
+    assert result["status"] == "rejected" and [c["sharesPeriod"] for c in _issue(result)["counts"]] == ["FY26"]
+
+
+def test_the_check_names_each_count_with_its_period_end_and_source(clean):
+    broken = copy.deepcopy(clean)
+    broken["summary"]["quote"]["marketCapCr"] *= 1.4                          # a 29% gap against both: a warning
+    issue = _issue(quality.run(broken, today=NOW.date()))
+    assert issue["severity"] == "warning" and (issue["sharesPeriod"], issue["sharesCr"]) == ("Jun 2026", 1353.25)
+    assert issue["counts"][0] == {"sharesPeriod": "Jun 2026", "sharesEnd": "2026-06-30", "sharesCr": 1353.25,
+                                  "sharesSource": "the latest quarter's results (diluted shares)", "gap": issue["value"]}
+    assert issue["counts"][1]["sharesSource"] == "the latest annual accounts (diluted shares)" and issue["counts"][1]["sharesEnd"] == "2026-03-31"

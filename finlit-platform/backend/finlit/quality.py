@@ -23,22 +23,36 @@ def _latest(table: dict, key: str) -> Optional[float]:
     return values[-1] if values else None
 
 
-def _latest_with_period(table: dict, key: str):
-    """(period, value) of the latest period with a value for `key`; (None, None) when there is none."""
-    periods = (table or {}).get("periods") or []
-    values = (table or {}).get("rows", {}).get(key) or []
-    for i in range(min(len(periods), len(values)) - 1, -1, -1):
-        if values[i] is not None:
-            return periods[i], values[i]
-    return None, None
-
-
 def _unit_apart(a: float, b: float) -> bool:
     """True when two counts differ by about a power of ten (10x, 100x, 1000x, within 20%): a crore/lakh/rupee slip, never a share issue. Pure."""
     if not a or not b:
         return False
     ratio = max(abs(a), abs(b)) / min(abs(a), abs(b))
     return any(abs(ratio / 10 ** k - 1) <= 0.2 for k in (1, 2, 3, 5, 7))
+
+
+def _latest_with_end(table: dict, key: str):
+    """(period, period end ISO or None, value) of the latest period with a value for `key`; None when there is none."""
+    periods = (table or {}).get("periods") or []
+    ends = (table or {}).get("periodEnds") or []
+    values = (table or {}).get("rows", {}).get(key) or []
+    for i in range(min(len(periods), len(values)) - 1, -1, -1):
+        if values[i] is not None and values[i] > 0:
+            return periods[i], (str(ends[i])[:10] if i < len(ends) and ends[i] else None), values[i]
+    return None
+
+
+def _share_counts(yearly_pl: dict, quarterly_pl: dict) -> List[dict]:
+    """The diluted share counts the statements state, newest period end first: the latest quarter's (only when it ends on or after the latest
+    year's end, and is not a power of ten off the year's: a unit slip) and the latest year's. Pure: tested."""
+    y = _latest_with_end(yearly_pl, "diluted_shares_cr")
+    q = _latest_with_end(quarterly_pl, "diluted_shares_cr")
+    out: List[dict] = []
+    if q and (not y or (q[1] and y[1] and q[1] >= y[1])) and not (y and _unit_apart(q[2], y[2])):
+        out.append({"sharesPeriod": q[0], "sharesEnd": q[1], "sharesCr": q[2], "sharesSource": "the latest quarter's results (diluted shares)"})
+    if y:
+        out.append({"sharesPeriod": y[0], "sharesEnd": y[1], "sharesCr": y[2], "sharesSource": "the latest annual accounts (diluted shares)"})
+    return out
 
 
 def _aligned_latest(table: dict, *keys: str):
@@ -123,22 +137,30 @@ def run(sections: Dict[str, dict], today: Optional[date] = None) -> dict:
         check("eps_matches_profit", gap <= 15, WARNING,
               f"{period}: EPS × shares differs from net profit by {gap:.1f}%.", value=round(gap, 2), period=period)
 
-    # The newest share count the report holds: the latest quarter's, else the latest year's (26 Dec 2026, task #938: after a large allotment since
-    # the last annual accounts, RBL Bank's to Emirates NBD, the year's count is stale while the market cap is right, and the whole report was
-    # refused). A unit slip (10x, 100x) is as far off against either count, so it is still refused.
-    q_period, q_shares = _latest_with_period((sections.get("financials", {}).get("quarterly", {}) or {}).get("pl", {}), "diluted_shares_cr")
-    y_period, y_shares = _latest_with_period(pl, "diluted_shares_cr")
-    if q_shares and y_shares and _unit_apart(q_shares, y_shares):
-        q_shares = None          # the quarter's count is a power of ten off the year's: a unit slip there can never explain a market cap
-    shares_period, shares, shares_source = ((q_period, q_shares, "the latest quarter's results (diluted shares)") if q_shares
-                                            else (y_period, y_shares, "the latest annual accounts (diluted shares)"))
+    # 26 Dec 2026 (task #938): the share counts the report holds, newest period end first: the latest quarter's diluted shares when that quarter
+    # ends on or after the latest year's end, and the latest year's. After a large allotment since the last annual accounts the year's count is
+    # stale while the market cap is right (probably RBL Bank's case; not confirmed from FinLit's data), and the whole report was refused. Never a
+    # count worked back from the market cap (it would always agree). The verdict:
+    #   - fine when every held count agrees within 25%;
+    #   - a WARNING naming the counts otherwise, while any held count agrees within 60%: the latest quarter's count explaining a stale year's
+    #     (the report is shown with the data note, as task #935's ex-day branch also does), or a quarterly cell that disagrees while the year's
+    #     agrees (a quarterly cell is less reliable than the year's, so a company the year's count passes is never refused because of its quarter);
+    #   - CRITICAL only when no held count explains the gap, which a unit slip (10x, 100x) never does against either count.
+    counts = _share_counts(pl, (sections.get("financials", {}).get("quarterly", {}) or {}).get("pl", {}))
     market_cap = quote.get("marketCapCr")
-    if price and shares and market_cap:
-        gap = _gap(price * shares, market_cap)
+    if price and counts and market_cap:
+        gaps = [(_gap(price * c["sharesCr"], market_cap), c) for c in counts]
+        newest_gap, newest = gaps[0]
+        best_gap = min(g for g, _ in gaps)
+        named = "; ".join(f"{c['sharesPeriod']} count ({c['sharesSource']}): {g:.1f}%" for g, c in gaps)
+        severity = CRITICAL if best_gap > 60 else WARNING
         # A 10x or 100x gap means a crore/lakh/rupee unit slip somewhere.
-        check("market_cap_consistent", gap <= 25, CRITICAL if gap > 60 else WARNING,
-              f"Price × shares ({shares_period} count) differs from market cap by {gap:.1f}%.", value=round(gap, 2), sharesPeriod=shares_period,
-              sharesCr=shares, sharesSource=shares_source)
+        explains = newest_gap <= 25 < max(g for g, _ in gaps)
+        check("market_cap_consistent", max(g for g, _ in gaps) <= 25, severity,
+              f"Price × shares differs from market cap ({named})." + (" The latest quarter's share count explains it." if explains else ""),
+              value=round(newest_gap, 2), sharesPeriod=newest["sharesPeriod"],
+              sharesCr=newest["sharesCr"], sharesSource=newest["sharesSource"],
+              counts=[{**c, "gap": round(g, 2)} for g, c in gaps])
 
     # ---- statements present and plausible
     revenue = _latest(pl, "revenue")
