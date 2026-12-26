@@ -4788,10 +4788,10 @@
   },
   {
    "id": "l8i",
-   "fn": "charge_at",
+   "fn": "share_of",
    "args": {
     "amount": 1000000,
-    "rate": 0.0066666667
+    "share": 0.0066666667
    },
    "result": 6667.0,
    "places": 0,
