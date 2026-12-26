@@ -209,3 +209,18 @@ def test_short_forms_ask_the_short_level(question, short):
 async def test_no_empty_section_and_no_reason_filler_reaches_the_member(three):
     card = await X.default_card(GW(ROUTES), "Tell me about Freshfield Power.", "FRPOWER")
     assert "No earlier period, peer or driver is held" not in card["text"] and "No plain-words reading" not in card["text"]
+
+
+def test_the_claim_and_name_matches_stay_linear_on_long_inputs():
+    # CodeQL care on #2699's patterns: a long run of helper verbs, spaces or tabs finishes at once
+    import time
+    t0 = time.monotonic()
+    X.claim_of("did " * 5000 + "it fell")
+    X.claim_of("has" + " " * 20000 + "x rose")
+    X.concept_term("What is " + "\t" * 20000 + "x")
+    X._name_in({"text": "A" + "a " * 10000}, "SYM")
+    X.asked_words("x " * 5000, "Testco Ltd", "TESTCO")
+    assert time.monotonic() - t0 < 1.0
+    assert X.claim_of("X's sales fell") == {"kind": "direction", "down": True}
+    assert X.claim_of("Why did X's sales fall? They fell.") == {"kind": "direction", "down": True}   # a statement after the question
+    assert X.claim_of("Did X's sales fall?") is None

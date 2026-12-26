@@ -241,9 +241,10 @@ def pack(question: str, name: str, sym: str, fin: Dict[str, Any], lender: bool, 
 def _fit(line: str, most: int = 40) -> str:
     """A Glossary meaning kept to its sentences that fit in `most` words (a point over 45 words reads as a wall, D7), its cite kept; the first
     sentence always stays. Removes words only. Pure: tested."""
-    m = re.search(r"\s*\((?:FinLit Glossary:[^()]*)\)\s*$", line or "")
-    cite = m.group(0).strip() if m else ""
-    body = (line or "")[:m.start()] if m else (line or "")
+    line = (line or "").rstrip()                     # CodeQL: no \s* at either end of the cite match (quadratic on a run of spaces)
+    m = re.search(r"\((?:FinLit Glossary:[^()]*)\)$", line)
+    cite = m.group(0) if m else ""
+    body = line[:m.start()] if m else line
     out: List[str] = []
     for sent in re.split(r"(?<=[.!?])\s+", body.strip()):
         if out and len(" ".join(out + [sent]).split()) > most:
@@ -589,7 +590,7 @@ def honesty_line(question: str, name: str, sym: str, first_line: str, lead_kind:
 def _measure_text(k: Dict[str, Any]) -> str:
     from .cards import term_of
     name = str(k.get("name") or "")
-    t = term_of(re.sub(r"\s*\([^)]*\)", "", name)) or term_of(name)
+    t = term_of(re.sub(r" ?\([^)]*\)", "", name)) or term_of(name)
     return f"{name} {k.get('definition') or ''} {(t or {}).get('meaning') or ''}"
 
 
@@ -708,7 +709,10 @@ def claim_of(question: str) -> Optional[Dict[str, Any]]:
         down = bool(re.search(r"\b(?:down|fell|dropped|declined|decreased)\b", m.group(0), re.I))
         return {"kind": "pct", "pct": float(m.group(1)) * (-1 if down else 1)}
     m = _DIRCLAIM.search(q)
-    if m and not re.search(r"\b(?:did|does|has|have|will)\b[^.?]*\b" + m.group(1), q, re.I):
+    # CodeQL care: the direction word is found first, then a helper verb is looked for in the text before it, back to the last . or ?
+    # (a pattern restarting at every "did" would be quadratic)
+    before = re.split(r"[.?]", q[:m.start()])[-1] if m else ""
+    if m and not re.search(r"\b(?:did|does|has|have|will)\b", before, re.I):
         return {"kind": "direction", "down": m.group(1).lower() in ("fell", "dropped", "declined", "slumped", "crashed", "plunged", "tanked", "shrank")}
     return None
 
@@ -1272,25 +1276,30 @@ def why_lines(name: str, rows: Sequence[Dict[str, Any]], question: str) -> Optio
 
 # OWN-AI's carry-over (#2640, ask/carryover.carry) answers a follow-up with no subject of its own as "<question> (about <company>)": the
 # bracket is borrowed, not asked, so it never counts as the question naming the company itself (no full explainer for "and its margin?").
-_CARRIED = re.compile(r"\s*\(about [^()]+\)\s*$")
+# CodeQL (train 35, 26 Dec 2026): no \s* at either end, which made the match quadratic on a long run of spaces; the text is stripped instead
+_CARRIED = re.compile(r"\(about [^()]+\)$")
 
 
 def own_part(question: str) -> str:
     """The member's own words of a question the carry-over completed (its trailing "(about ...)" taken off). Pure: tested."""
-    return _CARRIED.sub("", question or "")
+    q = (question or "").rstrip()
+    m = _CARRIED.search(q)
+    return (q[:m.start()] if m else q).rstrip()
 
 
 # the coordinator's (a), 26 Dec 2026: a definition question that names a company only as where the member met the term ("What does operating
 # leverage mean? I saw it in X's report") is a concept question, for any term, in the glossary or not
-_DEFINE_FORM = re.compile(r"^\s*(?:what\s+(?:does|do)\s+(?P<a>.+?)\s+(?:mean|stand for)\b|what\s+is\s+meant\s+by\s+(?P<b>[^?.!,;]+)|"
-                          r"(?:define|meaning\s+of|explain\s+the\s+(?:term|concept|idea)(?:\s+of)?)\s+(?P<c>[^?.!,;]+)|"
-                          r"what\s+(?:is|are)\s+(?:an?\s+|the\s+)?(?P<d>[^?.!,;]+?)\s*(?:[?,;]|$))", re.I)
+# CodeQL care (26 Dec 2026): matched on the question with its whitespace collapsed to single spaces, so the pattern uses single literal spaces
+# and no part of it can match the same run of spaces as the next (no \s+ beside a lazy group: linear)
+_DEFINE_FORM = re.compile(r"^(?:what (?:does|do) (?P<a>[^?]+?) (?:mean|stand for)\b|what is meant by (?P<b>[^?.!,;]+)|"
+                          r"(?:define|meaning of|explain the (?:term|concept|idea)(?: of)?) (?P<c>[^?.!,;]+)|"
+                          r"what (?:is|are) (?:an? |the )?(?P<d>[^?.!,;]+?) ?(?:[?,;]|$))", re.I)
 
 
 def concept_term(question: str) -> Optional[str]:
     """The term of a definition-shaped first sentence ("What does X mean", "What is meant by X", "Define X", "What is X?"), else None. The
     caller decides whether the term itself names the company. Pure: tested."""
-    m = _DEFINE_FORM.match(question or "")
+    m = _DEFINE_FORM.match(" ".join((question or "").split()))
     if not m:
         return None
     return next((g for g in m.groups() if g), None)
@@ -1332,7 +1341,7 @@ def finish(question: str, card: Optional[Dict[str, Any]], sym: str, kind_: Optio
 
 def _name_in(card: Dict[str, Any], sym: str) -> str:
     """The company's name as the card says it (its first "<Name>'s" or "<Name> is"), else the symbol. Pure."""
-    m = re.search(r"(?:^|, |quarter, )([A-Z][\w&.\- ]+?(?: Ltd| Limited)?)(?:'s| is )", card.get("text") or "")
+    m = re.search(r"(?:^|, |quarter, )([A-Z][\w&.\- ]{0,80}?(?: Ltd| Limited)?)(?:'s| is )", (card.get("text") or "")[:400])   # bounded
     return m.group(1).strip() if m else sym
 
 

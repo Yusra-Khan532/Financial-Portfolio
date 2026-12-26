@@ -488,3 +488,26 @@ async def test_the_default_goes_through_the_cards_advice_guard(three, monkeypatc
     import finlit.ask.cards as cards
     monkeypatch.setattr(cards, "passes_guard", lambda card: None)                  # a text the guard refuses is never returned
     assert await X.default_card(GW(ROUTES), "Tell me about Freshfield Power.", "FRPOWER") is None
+
+
+def test_the_carried_suffix_match_stays_linear_on_a_long_run_of_spaces():
+    # CodeQL's polynomial-regex alert on #2681: 20,000 tabs (with and without a bracket) finish at once, and the output is as before
+    import time
+    t0 = time.monotonic()
+    for q in ("x" + "\t" * 20000 + "y", "x" + "\t" * 20000, "(about " + "\t" * 20000, "Why? " + "\t" * 20000 + "(about Freshfield Power Ltd)"):
+        X.own_part(q)
+    assert time.monotonic() - t0 < 0.5
+    assert X.own_part("Why is its margin so low? (about Freshfield Power Ltd)  ") == "Why is its margin so low?"
+    assert X.own_part("Tell me about Freshfield Power (the generator).") == "Tell me about Freshfield Power (the generator)."
+
+
+def test_the_definition_and_cite_matches_stay_linear_on_long_runs_of_spaces():
+    import time
+    t0 = time.monotonic()
+    for q in ("What does " + " " * 20000 + "x", "What is " + "a " * 10000 + "?", "What does x" + "\t" * 20000 + "mean"):
+        X.concept_term(q)
+    X._fit("A meaning." + " " * 20000 + "(FinLit Glossary: X)")
+    X._fit("A meaning. (FinLit Glossary:" + " " * 20000)
+    assert time.monotonic() - t0 < 0.5
+    assert X.concept_term("What   does   operating leverage mean?  I saw it") == "operating leverage"
+    assert X._fit("A meaning. (FinLit Glossary: Net income, finlitventures.com/glossary#net-income)  ").endswith("(FinLit Glossary: Net income, finlitventures.com/glossary#net-income)")
