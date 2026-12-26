@@ -291,7 +291,7 @@ export function GraphStudio() {
     if (changed) set({ ...view, cells });
   };
   const removeCompany = (s: string) => { const left = companies.filter((x) => x !== s); setCompanies(left); set({ ...view, cells: view.cells.map((c) => ({ ...c, series: c.series.filter((x) => x.s !== s) })) }); };
-  const searchRows = useMemo(() => (sf.on ? (sf.rows as unknown as [string, string][]) : rows), [sf.on, sf.rows, rows]);   // with a filter on, indices (no sector or size) drop out
+  const searchRows = useMemo(() => (sf.on ? (sf.rows as unknown as [string, string][]) : idx.data?.was ? rows.filter((r) => !idx.data!.was![r[0]]) : rows), [sf.on, sf.rows, rows, idx.data]);   // with a filter on, indices (no sector or size) drop out
   const hits = useMemo(() => { const n = cq.trim().toLowerCase(); if (n.length < 1) return sf.on ? searchRows.slice(0, 8) : []; const f = searchRows.filter((r) => r[0].toLowerCase().startsWith(n) || r[1].toLowerCase().includes(n)), ixs = f.filter((r) => isIndexSym(r[0])).slice(0, 3); return [...f.filter((r) => !isIndexSym(r[0])).slice(0, 8 - ixs.length), ...ixs]; }, [cq, searchRows, sf.on]);
   /** "×" on a chart removes it: the charts after it move up, and the layout steps down when one with exactly one chart fewer exists (otherwise the grid keeps its shape and ends with an empty chart). The only chart left is cleared, not removed. */
   const removeCell = (i: number) => {

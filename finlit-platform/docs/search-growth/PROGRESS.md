@@ -631,6 +631,10 @@
   - Learn docs open with their answer and keep their tables, questions and source links (`learn/crawlhtml.py`); they were one paragraph a section, cut at 1,500 characters.
   - Glossary terms have the card's headings and link six terms of their topic; fund, ETF and IPO pages have named parts; fixed pages have WebPage data; every page names its Markdown copy.
   - The glossary no longer offers a public MCP connection (administrators only since 21 Dec, task #905); browser prompt P6 is on hold. The MCP Registry entry is still active: the owner decides.
+- **26 Dec 2026, task #932 (one address for a company stored under an old symbol too):** measured on the live lists: 17 companies were stored twice, with two pages in the sitemap, the A to Z and search. Seven had come from BSE to NSE (543931, now VEEFIN), ten had a new NSE symbol (NOVARTIND, now EVONILE).
+  - One rule, `backend/finlit/renames.py`, says which symbol is old and where its company is now, from NSE's lists of symbol and name changes, the exchanges' instrument lists and the ISINs. On that day's lists it gives exactly those 17. Any doubt means no move and a line in the log: two shares of one company (GATECH and GATECHDVR), a merger into another company, a symbol another company took later, two candidates, a circle, a current symbol without a report.
+  - `/stocks/<old>` and every page under it, its Markdown copy and its share picture answer one 301 to the current company, with the query. The sitemap, the A to Z and search hold each company once; typing the old symbol still finds it. The company page says "Formerly NOVARTIND".
+  - Nothing stored is changed or removed. A saved old symbol opens the current company. The screener's own rule follows in task #933; moving saved symbols (task #934) waits for the owner.
 
 ## Next step
 1. S3 (task #663) is done, 23 Dec 2026. What is next, in order, stands in `QUEUE.md` (the drafts from 26 Dec); then the first unchecked stage of the pipeline at the top of this file, as its own task and pull request. P5 and its resume are recorded (13 Dec 2026); the X, YouTube and Crunchbase profiles go into `sameAs` (task #690).

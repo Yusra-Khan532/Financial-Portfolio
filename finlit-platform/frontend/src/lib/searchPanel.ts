@@ -54,6 +54,7 @@ export type StockE = {
   price: number | null; chg: number | null; date: string | null; held: boolean; ready: boolean; logo: string | null;
   /** Prism (Gold): the fundamental score 0-100 and its word, its four parts, the two technical scores (-100..+100) */
   prism: number | null; label: string | null; parts: (number | null)[] | null; st: number | null; lt: number | null; score: ScoreState;
+  /** task #932: its old symbols and BSE code, so a search for one finds the company */ olds?: string[];
   _n: string; _w: string[]; _sym: string; _acr: string; _acr2: string;
 };
 export type FundE = {
@@ -108,7 +109,7 @@ export type StockExtra = {
   price?: number | null; chg?: number | null; date?: string | null; logo?: string | null; mc?: number | null;
   prism?: number | null; label?: string | null; parts?: (number | null)[] | null; st?: number | null; lt?: number | null;
 };
-type IndexLike = { rows: readonly (readonly [string, string, string | null, number, string?, string?])[]; sectors?: string[]; sec?: number[]; mc?: number[]; industries?: string[]; ind?: number[] };
+type IndexLike = { rows: readonly (readonly [string, string, string | null, number, string?, string?])[]; sectors?: string[]; sec?: number[]; mc?: number[]; industries?: string[]; ind?: number[]; was?: Record<string, string> };
 /**
  * Every listed company from the search list (/api/stocks/search-index), largest first, ranked by market value, joined to `extra` by symbol.
  * A row whose symbol is all digits is listed on BSE only (its BSE code). Index rows ("^NSEI") are not companies.
@@ -116,9 +117,12 @@ type IndexLike = { rows: readonly (readonly [string, string, string | null, numb
 export function stocksFromIndex(idx: IndexLike | undefined, extra: (sym: string) => StockExtra | undefined, held: ReadonlySet<string>): StockE[] {
   if (!idx?.rows?.length) return [];
   const out: StockE[] = [];
+  const olds = new Map<string, string[]>();
+  for (const [old, now] of Object.entries(idx.was ?? {})) olds.set(now, [...(olds.get(now) ?? []), old]);
   idx.rows.forEach((r, i) => {
     const sym = r[0];
-    if (!sym || sym.startsWith("^")) return;
+    if (!sym || sym.startsWith("^") || idx.was?.[sym]) return;   // task #932: an old symbol's row is the same company once more
+    const mine = olds.get(sym);
     const x = extra(sym) || {};
     const bse = /^\d+$/.test(sym);
     const sector = idx.sectors && idx.sec && idx.sec[i] >= 0 ? idx.sectors[idx.sec[i]] ?? "" : "";
@@ -126,9 +130,9 @@ export function stocksFromIndex(idx: IndexLike | undefined, extra: (sym: string)
     const mc = idx.mc?.[i] || x.mc || 0;
     out.push({
       k: "stock", id: "s:" + sym, sym, name: r[1] || sym, bse, bseCode: r[2] || null, sector, industry, mc, rank: 0,
-      price: x.price ?? null, chg: x.chg ?? null, date: x.date ?? null, held: held.has(sym), ready: !!r[3], logo: x.logo ?? null,
+      price: x.price ?? null, chg: x.chg ?? null, date: x.date ?? null, held: held.has(sym) || !!mine?.some((o) => held.has(o)), ready: !!r[3], logo: x.logo ?? null,
       prism: x.prism ?? null, label: x.label ?? null, parts: x.parts ?? null, st: x.st ?? null, lt: x.lt ?? null, score: x.score ?? "wait",
-      ...prepStock(r[1] || sym, sym, bse),
+      ...prepStock(r[1] || sym, sym, bse), ...(mine ? { olds: mine } : {}),
     });
   });
   out.sort((a, b) => b.mc - a.mc);
@@ -144,13 +148,14 @@ export function countBy(stocks: readonly StockE[], key: "sector" | "industry"): 
 
 /* ---------------------------------------------------------------- scores */
 
-export function scoreStock(s: Pick<StockE, "_n" | "_w" | "_sym" | "_acr" | "_acr2" | "bse" | "sym" | "bseCode" | "mc" | "held">, q: string, toks: readonly string[]): number {
+export function scoreStock(s: Pick<StockE, "_n" | "_w" | "_sym" | "_acr" | "_acr2" | "bse" | "sym" | "bseCode" | "mc" | "held" | "olds">, q: string, toks: readonly string[]): number {
   if (!toks.length) return 0;
   let sc = 0;
   const qc = q.replace(/ /g, "");
   // initials typed with "&" ("l&t" -> "l and t"): the letters, without the "and", are the short form of a name that has an "&" ("lt": Larsen & Toubro)
   const amp = toks.length >= 3 && toks.every((t) => t.length === 1 || t === "and") ? toks.filter((t) => t !== "and").join("") : "";
   if ((s._sym && s._sym === qc) || (s.bse && s.sym === qc) || (!!s.bseCode && s.bseCode === qc)) sc = 1000;
+  else if (s.olds?.some((o) => norm(o).replace(/ /g, "") === qc)) sc = 990;
   else if (s._n === q) sc = 950;
   else if ((qc.length >= 3 && (s._acr === qc || s._acr2 === qc)) || (amp.length >= 2 && s._n.includes(" and ") && (s._acr === amp || s._acr2 === amp))) sc = 900;
   else if (s._sym && qc.length >= 2 && s._sym.startsWith(qc)) sc = 640;

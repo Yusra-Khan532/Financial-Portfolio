@@ -28,7 +28,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from . import botlane, scorelive   # botlane (#899): a crawler's builds go to the low queue
-from . import alertapi, commodities, feedback, indices, intraday, leadership_api, notify, ownership_insights, premium, prism, provider_end
+from . import alertapi, commodities, feedback, indices, intraday, leadership_api, notify, ownership_insights, premium, prism, provider_end, renames
 from .aliases import SYMBOL_ALIASES
 from . import results as results_api
 from . import prism_screen
@@ -569,11 +569,17 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
 
     @app.middleware("http")
     async def retired_symbols(request: Request, call_next):
-        """/api/stocks/TATAMOTORS is answered from TMPV: old links, bookmarks and saved lists keep working after a demerger or a rename."""
+        """/api/stocks/TATAMOTORS is answered from TMPV: old links, bookmarks and saved lists keep working after a demerger or a rename. Task #932: so is
+        every other old symbol, from the lists finlit/renames.py goes by (the copy at hand: no request waits for it)."""
         parts = request.scope.get("path", "").split("/")
-        if len(parts) > 3 and parts[1] == "api" and parts[2] == "stocks" and parts[3].upper() in SYMBOL_ALIASES:
-            parts[3] = SYMBOL_ALIASES[parts[3].upper()]
-            request.scope["path"] = "/".join(parts)
+        at = 3 if parts[1:3] == ["api", "stocks"] else 4 if parts[1:4] == ["api", "batch", "stocks"] else 0
+        if at and len(parts) > at:
+            sym = parts[at].upper()
+            move = renames.at_hand(app).get(sym)
+            now = SYMBOL_ALIASES.get(sym) or (move.now if move else None)
+            if now:
+                parts[at] = now
+                request.scope["path"] = "/".join(parts)
         return await call_next(request)
 
     @app.exception_handler(Exception)
@@ -985,21 +991,25 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
 
     async def with_isin(sym: str, hit):
         """The summary with meta.isin added (the company's current share ISIN from the exchanges' lists), or as it was when none is known.
-        Task #657: and with the company's full name where the stored report still has the provider's 35-character cut (company_names)."""
+        Task #657: and with the company's full name where the stored report still has the provider's 35-character cut (company_names).
+        Task #932: and with the symbols it had before (meta.formerly), so the page can say so and an old address can move to the current one."""
         code = (await isin_mod.symbol_isins(app)).get(sym)
         full = (await company_names.completed(app)).get(sym)
-        if not code and not full:
+        olds = renames.formerly(renames.at_hand(app), sym)
+        if not code and not full and not olds:
             return hit
         try:
             body = jsonx.loads(hit[0])
             if code:
                 body.setdefault("meta", {})["isin"] = code
+            if olds:
+                body.setdefault("meta", {})["formerly"] = olds
             named = company_names.with_full_name(body, full)
         except Exception:
             return hit
-        if not code and not named:
+        if not code and not named and not olds:
             return hit
-        tag = f"{hit[1]}|{code}" + (f"|{full}" if named else "")
+        tag = f"{hit[1]}|{code}" + (f"|{full}" if named else "") + (f"|{olds}" if olds else "")
         return jsonx.dumps(body), '"' + hashlib.sha1(tag.encode()).hexdigest()[:20] + '"'  # nosec B324 - cache validator
 
     @app.get("/api/stocks/{symbol}")
