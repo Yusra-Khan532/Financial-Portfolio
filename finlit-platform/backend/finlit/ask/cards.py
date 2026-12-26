@@ -168,6 +168,8 @@ _DEFINE = [re.compile(p, re.I) for p in (
     r"^(?:what|wat|wht)(?:'s|\s+is|\s+are)\s+(?:an?\s+|the\s+)?(?:meaning\s+of\s+|term\s+|concept\s+of\s+)?(?P<t>[^?]{2,60}?)"
     r"(?:\s*,?\s*(?:and\s+)?(?:how\s+(?:is\s+it|are\s+they|is\s+this)\s+(?:calculated|measured|computed|worked\s+out|read)|how\s+does\s+it\s+work|"
     r"why\s+(?:does\s+it|do\s+they|is\s+it)\s+(?:matter|important)|explained\s+(?:simply|in\s+plain\s+words)|in\s+plain\s+words|"
+    # M9 Q5 (train-36 queue): "..., and how should I read it for an Indian bank versus an IT company?" (the part after "for" is said, not answered)
+    r"how\s+(?:should|do|can|would|to)\s+(?:i\s+|you\s+|we\s+|one\s+)?(?:read|use|interpret|look\s+at)\s+(?:it|them)(?:\s+for\s+[^?]{2,80})?|"
     r"(?:explained\s+)?with\s+an?\s+(?:simple\s+|investing\s+|real\s+|everyday\s+)?example))?\s*\??$",
     r"^what\s+does\s+(?:an?\s+|the\s+)?(?P<t>[^?]{2,60}?)\s+(?:mean|stand\s+for)\s*\??$",
     # the qualitative shape's follow-up (24 Dec 2026): "How is P/E worked out?" is the entry's formula, read on its definition card
@@ -220,8 +222,23 @@ def term_written_otherwise(t: str) -> Optional[Dict[str, Any]]:
     return term_of(m.group("x")) if m else None
 
 
+# M9 Q5: a sentence before the question that only says who is asking ("I am new to investing.", "As a beginner,") is not part of the term
+_WHO_ASKS = re.compile(r"^(?:(?:i\s*am|i'm|im)\s+(?:new\s+to\s+(?:investing|investment|the\s+(?:stock\s+)?market|stocks|markets)|a\s+(?:complete\s+)?"
+                       r"(?:beginner|new\s+investor|first[- ]time\s+investor|student))|as\s+a\s+(?:complete\s+)?(?:beginner|new\s+investor|"
+                       r"first[- ]time\s+investor|student))\s*[.,:;!]?\s+", re.I)
+_READ_FOR = re.compile(r"\bhow\s+(?:should|do|can|would|to)\s+(?:i\s+|you\s+|we\s+|one\s+)?(?:read|use|interpret|look\s+at)\s+(?:it|them)\s+for\s+"
+                       r"(?P<f>[^?]{2,80}?)\s*\??$", re.I)
+
+
+def read_for(question: str) -> Optional[str]:
+    """The part a definition question asks the reading 'for' ("an Indian bank versus an IT company"), which the Glossary entry does not answer
+    (M9 Q5). Pure: tested."""
+    m = _READ_FOR.search(" ".join((question or "").split()))
+    return m.group("f").strip() if m else None
+
+
 def define_term(question: str) -> Optional[Dict[str, Any]]:
-    q = " ".join((question or "").split())
+    q = _WHO_ASKS.sub("", " ".join((question or "").split()), count=1)
     bare = _no_brackets(q)                         # examples in brackets ("factor ETFs (momentum, low volatility, quality)")
     for text in dict.fromkeys((q, bare)):
         for rx in _DEFINE:
@@ -253,13 +270,16 @@ def _gloss_link(t: Dict[str, Any]) -> Dict[str, str]:
     return {"to": f"/glossary#{t.get('id')}", "label": f"Glossary: {str(t.get('term'))[:48]}"}
 
 
-def define_card(t: Dict[str, Any]) -> Dict[str, Any]:
+def define_card(t: Dict[str, Any], read_for_: Optional[str] = None) -> Dict[str, Any]:
     src = f"[{GLOSSARY_SOURCE}: {t.get('term')}]"
     lines = [f"{t.get('term')}: {t.get('meaning')} {src}"]
     if t.get("why"):
         lines.append(f"- Why it matters: {t['why']} {src}")
     if t.get("how"):
         lines.append(f"- How to read it: {t['how']} {src}")
+    if read_for_:              # M9 Q5: the part asked "for" is said plainly, never answered from nothing
+        lines.append(f"- For {read_for_}: FinLit's Glossary entry does not say how the reading differs; it is read the same way, against the "
+                     f"company's own history and its industry. {src}")
     if t.get("formula"):
         lines.append(f"- Formula: {t['formula']} {src}")
     ex = t.get("example")
@@ -1473,7 +1493,7 @@ def passes_guard(card: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     return card
 
 
-def define_guard(t: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+def define_guard(t: Dict[str, Any], read_for_: Optional[str] = None) -> Optional[Dict[str, Any]]:
     """A Glossary definition card through the advice guard. A term the guard holds by name (service.DEFINE_ONLY: "target price", AI-CONTENT's
     EST-11 entry) is judged as that term's definition (service.reads_like_advice with glossary_term), and without its worked example (a
     company's target is a target, whatever explains it); every other term goes through passes_guard as always. Pure over the data file apart
@@ -1481,8 +1501,8 @@ def define_guard(t: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     from .service import DEFINE_ONLY, reads_like_advice
     term = str(t.get("term") or "").strip()
     if term.lower() not in DEFINE_ONLY:
-        return passes_guard(define_card(t))
-    card = define_card(dict(t, example=None))
+        return passes_guard(define_card(t, read_for_))
+    card = define_card(dict(t, example=None), read_for_)
     return None if reads_like_advice(card["text"], glossary_term=term) else card
 
 
@@ -1503,7 +1523,7 @@ def glossary_card(question: str) -> Optional[Dict[str, Any]]:
     """A card from the Glossary alone (the same for every member): define or terms. Pure over the data file: tested."""
     t = define_term(question)
     if t:
-        return define_guard(t)
+        return define_guard(t, read_for(question))
     pair = two_terms(question)
     if pair:
         return passes_guard(define_card(pair[0]) if pair[0].get("id") == pair[1].get("id") else terms_card(*pair))
