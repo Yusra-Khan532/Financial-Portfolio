@@ -125,7 +125,9 @@ def knowledge_docs() -> List[Dict[str, Any]]:
         out.append({"doc_id": r["doc_id"], "family": "K", "template": "T-K", "level": "knowledge", "code": r["doc_id"], "name": r["title"],
                     "slug": r["path"], "parent_id": None, "full_report": False, "canonical": None, "order_driven": False,
                     "refresh": None, "publisher": None, "phase": None, "group": r["category"], "category_slug": r["category_slug"],
-                    "wave": int(r["wave"]) if (r.get("wave") or "").isdigit() else None, "synonyms": []})
+                    "wave": int(r["wave"]) if (r.get("wave") or "").isdigit() else None,
+                    # the words members type for the page, English and Hinglish, ';'-separated (FinLit AI's explanation path finds a page by them)
+                    "synonyms": [x.strip() for x in (r.get("synonyms") or "").split(";") if x.strip()]})
     return out
 
 
