@@ -33,6 +33,8 @@ both.
 - The first sentence of every section lead and every FAQ answer carries the topic's own words and does not open with a figure (₹, a
   digit or a date): FinLit AI drops a piece whose first sentence opens with a number (the coordinator, 26 Dec 2026). Whether a figure
   anywhere in that first sentence is also a fault is the coordinator's decision, pending.
+- No heading directly above another heading or a run of folded FAQ questions with no text of its own between them: its words are lost
+  from the search pieces and test_learn_760_pieces fails (KC-2's K072, 26 Dec 2026). Put a sentence under it, or drop it.
 - body_html: <p>, <h3>, <ul>/<li>, <table class="kd-t"> inside <div class="kd-tw">, <details class="kd-dd"><summary>Q</summary><div><p>A</p></div></details> for FAQs.
 - Depth: total ≥ 5,000 words of prose (tables don't count), minimums per section in MIN_SECTION_WORDS. No padding: every sentence
   carries a fact, a mechanism or an example. Explain mechanisms step by step; define every term at first use.
