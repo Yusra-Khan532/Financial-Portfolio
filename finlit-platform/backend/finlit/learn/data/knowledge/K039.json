@@ -11,7 +11,7 @@
    "key": "summary",
    "title": "Executive summary",
    "access": "free",
-   "lead": "A mutual fund in India is a SEBI-registered trust that pools money into schemes run by an asset management company, under the SEBI (Mutual Funds) Regulations, 2026 in force since 1 April 2026, with equity scheme expenses capped at 2.10% on the first ₹500 crore.",
+   "lead": "A mutual fund is a trust that pools many investors' money and invests it through an asset management company, under SEBI's rules. Open-ended equity schemes may charge up to 2.10% of daily net assets, before brokerage and levies, on their first ₹500 crore.",
    "body_html": "<p>A mutual fund collects money from many investors into a scheme, invests it in securities under a stated policy, and gives each investor units. A unit is the investor's interest in the scheme: one undivided share of everything the scheme owns. Its price, the net asset value (NAV), is worked out every business day by dividing the scheme's net assets by the units outstanding, so every investor in the same plan gains or loses in the same proportion.</p><p>The legal shape is fixed by law and is the core of this document. A sponsor sets up the fund as a trust through a registered deed. A trustee company holds the scheme property for unit holders and supervises. An asset management company (AMC), appointed by the trustee with SEBI's approval, runs the money. A custodian keeps the securities, and a registrar and transfer agent runs the unit register, as FinLit's <a href=\"/learn/sectors/financial-services/capital-markets/depositories-clearing-houses-and-other-intermediaries\">intermediaries page</a> explains. No single party both decides the investments and holds the assets.</p><p>The SEBI (Mutual Funds) Regulations, 2026 replaced the 1996 Regulations on 1 April 2026, and a new Master Circular of 20 March 2026 carries the operating detail. Expense ceilings now sit in Regulations 66 and 67 as a Base Expense Ratio: an open-ended equity scheme may charge up to 2.10% of daily net assets on its first ₹500 crore, and index funds and ETFs up to 0.90%, with brokerage and statutory levies counted separately.</p><p>The industry began with the Unit Trust of India in 1963. AMFI's history page records assets crossing ₹10 trillion in May 2014, ₹20 trillion in August 2017 and ₹30 trillion in November 2020, and folios, the count of investor accounts, rising from 11.70 crore in November 2021 to 28.96 crore in AMFI data as on 30 Nov 2026. The monthly series is on FinLit's <a href=\"/learn/economy/mutual-fund-and-sip-flows\">mutual fund and SIP flows page</a>. Three dated episodes show where the structure was tested: the US-64 freeze of 2001, the Franklin Templeton wind-up of 2020 and the front running of Axis Mutual Fund orders, which SEBI's final order of 24 July 2026 punished. Tax is not covered here; <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a> holds it.</p>"
   },
   {
@@ -106,7 +106,7 @@
    "document": "Securities and Exchange Board of India (Mutual Funds) Regulations, 2026 (amended up to October 10, 2026)",
    "section": "full text; Note on page 88",
    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792659909505.pdf",
-   "published": "2026-01-15",
+   "published": "2026-10-10",
    "read": "2026-12-24"
   },
   {
@@ -2072,10 +2072,11 @@
    "id": "r2",
    "rule": "Master Circular for Mutual Funds consolidates operational rules (offer documents, NAV, cut-off, valuation, expenses, investor rights, SIF, MF Lite).",
    "instrument": "Master Circular HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026 dated March 20, 2026 (replaces Master Circular of June 27, 2024)",
-   "effective": "2026-03-20",
+   "effective": "2026-04-01",
    "source": "s2",
-   "effective_basis": "consolidated",
-   "applies_to": "mutual funds and their AMCs and trustees"
+   "applies_to": "mutual funds and their AMCs and trustees",
+   "start_read": "covering para 8: 'This Master Circular shall come into force with effect from April 01, 2026.'",
+   "other_dates": "20 March 2026 is the Master Circular's date, not its start"
   },
   {
    "id": "r3",
@@ -2313,7 +2314,8 @@
    "instrument": "SEBI (Portfolio Managers) Regulations, 2020 (text as amended up to Sep 3, 2025), Reg 23(2)",
    "effective": "2025-09-03",
    "source": "s18",
-   "applies_to": "clients of portfolio managers"
+   "applies_to": "clients of portfolio managers",
+   "effective_basis": "consolidated"
   },
   {
    "id": "r30",
@@ -2321,11 +2323,12 @@
    "instrument": "SEBI (AIF) Regulations, 2012, Reg 10(c)",
    "effective": "2026-10-15",
    "source": "s17",
-   "applies_to": "investors in alternative investment funds"
+   "applies_to": "investors in alternative investment funds",
+   "effective_basis": "consolidated"
   },
   {
    "id": "r34",
-   "rule": "AMFI standards on claiming units or proceeds on a unit holder's death, simplified at SEBI's advice (address and name/signature mismatches); took effect on 16 July 2026 per AMFI, as reported in SEBI PR 41/2026 of 17 July 2026.",
+   "rule": "AMFI standards on claiming units or proceeds on a unit holder's death, simplified at SEBI's advice (address and name/signature mismatches); in force immediately per AMFI's release of 16 July 2026, as reported in SEBI PR 41/2026 of 17 July 2026. The updated procedure itself is not held here, only AMFI's release about it.",
    "instrument": "AMFI 'Procedure to Claim Units / Proceeds upon death of a Unit holder' (modified; AMFI release of July 16, 2026); SEBI press release PR No. 41/2026 dated July 17, 2026",
    "effective": "2026-07-16",
    "source": "s30",
