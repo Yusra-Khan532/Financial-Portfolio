@@ -18,7 +18,8 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .deck_results import Spec, _p, labels, read_deck
 
-READER = "bank-deck-3"   # 3 (26 Dec): RoE read from "RoE" / "RoAE" only; "roae?" had matched "ROA" and missed "ROE" (found live)
+READER = "bank-deck-4"   # 4 (26 Dec): also gross and net NPA, CRAR, CET1 and RoA, kept only as a fallback to the results filing (#887)
+#        bank-deck-3   # 3 (26 Dec): RoE read from "RoE" / "RoAE" only; "roae?" had matched "ROA" and missed "ROE" (found live)
 #        bank-deck-2   # 2 (23 Dec): A14's head reader reads a head that starts with a unit ("(%) Q2FY26 Q1FY27 Q2FY27") and keeps
 #                         "(% of total deposits)" with its label, so the decks read by bank-deck-1 are read again
 _AHEAD = r"guidance|outlook|target|expect|aspir|going\s+forward"
@@ -32,6 +33,17 @@ SPECS: Tuple[Spec, ...] = (
     Spec("pcr", _p(r"(?:provision(?:ing)?\s+coverage(?:\s+ratio)?|\bpcr\b)" + _Q), "%", 20.0, 100.0,
          skip=_p(r"\bexcl|excluding|without|w/o|" + _AHEAD)),
     Spec("credit_cost", _p(r"credit\s+costs?(?:\s+ratio)?" + _Q), "%", -2.0, 10.0, skip=_p(_AHEAD)),
+    # the ratios SEBI's format puts in the results filing (bank_results.py); read here only as a fallback: service.pick keeps the results
+    # filing's figure for a quarter whenever it has one. Each pair kept apart: gross / net NPA, CRAR / CET1 / tier 1, RoA / RoE.
+    Spec("gnpa", _p(r"(?:\bg\s*-?\s*npa\b|gross\s+(?:npas?|non[\s-]+performing\s+(?:assets|advances|loans))\b)" + _Q), "%", 0.0, 30.0,
+         skip=_p(r"slippage|addition|recover|upgrad|reduction|\bcrore\b|\bamount\b|" + _AHEAD)),
+    Spec("nnpa", _p(r"(?:\bn\s*-?\s*npa\b|net\s+(?:npas?|non[\s-]+performing\s+(?:assets|advances|loans))\b)" + _Q), "%", 0.0, 20.0,
+         skip=_p(r"\bcrore\b|\bamount\b|" + _AHEAD)),
+    Spec("car", _p(r"(?:\bcrar\b|\bcar\b|capital\s+(?:to\s+risk[\s-]+(?:weighted\s+)?assets\s+ratio|adequacy(?:\s+ratio)?))" + _Q), "%",
+         5.0, 40.0, skip=_p(r"\bcet\s*-?\s*1\b|common\s+equity|\btier\b|minimum|requirement|" + _AHEAD)),
+    Spec("cet1", _p(r"(?:\bcet\s*-?\s*1\b|common\s+equity\s+tier\s*-?\s*(?:1|i)\b)" + _Q), "%", 4.0, 35.0,
+         skip=_p(r"minimum|requirement|" + _AHEAD)),
+    Spec("roa", _p(r"(?:return\s+on\s+(?:average\s+)?(?:total\s+)?assets|\broaa?\b)" + _Q), "%", -5.0, 5.0, skip=_p(_AHEAD)),
     Spec("roe", _p(r"(?:return\s+on\s+(?:average\s+)?equity|\bro(?:a)?e\b)" + _Q), "%", -40.0, 45.0, skip=_p(r"tangible|\brotce\b|" + _AHEAD)),
 )
 LABELS = labels(SPECS)

@@ -31,7 +31,7 @@ def test_return_on_equity_is_read_under_each_of_its_names(label):
 
 def test_both_lines_on_one_page_give_roe_from_the_roe_line_only():
     got = _kpis(H + "ROA (%) 1.10 1.12 1.15\nROE (%) 15.0 15.5 16.2\n")
-    assert got.get(("roe", "Q2 FY27")) == 16.2 and BD.READER == "bank-deck-3"
+    assert got.get(("roe", "Q2 FY27")) == 16.2 and BD.READER == "bank-deck-4"
 
 
 # ---------------------------------------------------------------------------------------------------- the wrong rows, never shown (read time)

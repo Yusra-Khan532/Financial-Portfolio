@@ -47,11 +47,14 @@ def _by(vals):
 
 def test_the_bank_labels_are_the_registrys_deck_only_kpis():
     deck_only = {k.id for k in R.BANKS.kpis if R.RESULTS not in k.filed}
-    assert {s.kpi for s in BD.SPECS} == {"casa", "nim", "pcr", "credit_cost", "roe"} == deck_only
+    fallback = {"gnpa", "nnpa", "car", "cet1", "roa"}   # 4 (26 Dec): also read from the presentation, the results filing always first
+    assert {"casa", "nim", "pcr", "credit_cost", "roe"} == deck_only
+    assert {s.kpi for s in BD.SPECS} == deck_only | fallback
+    assert all(R.BANKS.kpis[R.BANKS.kpi_ids.index(k)].filed[0] == R.RESULTS for k in fallback)
     for s in BD.SPECS:
         k = R.BANKS.kpis[R.BANKS.kpi_ids.index(s.kpi)]
         assert s.unit == k.unit == "%" and R.DECK in k.filed, s.kpi
-    assert BD.READER == "bank-deck-3" and [x[0] for x in BD.LABELS] == [s.kpi for s in BD.SPECS]      # 3: RoE never from "ROA" (26 Dec)
+    assert BD.READER == "bank-deck-4" and [x[0] for x in BD.LABELS] == [s.kpi for s in BD.SPECS]      # 3: RoE never from "ROA"; 4: fallback
 
 
 def test_a_presentations_table_gives_casa_nim_roe_credit_cost_and_pcr_for_three_quarters():

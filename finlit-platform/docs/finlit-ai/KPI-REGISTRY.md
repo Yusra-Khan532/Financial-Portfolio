@@ -296,3 +296,10 @@ outcome and call intimations, and on those "no geography heading" or "not a row"
   Jul–Sep 2026).
 - A tile page ("9.7 MTPA / Grinding capacity / 6.1 MTPA / Clinker capacity", Star Cement's and NCL's presentations) stays unread: a figure
   sits above and below the label, and the text alone does not say which is its own. Reading tiles needs the page's layout, not its text.
+
+## Banks: the presentation as a fallback, and the latest season's largest banks first (26 Dec 2026, #887, train 36)
+
+From the live bank count of 26 Dec (19 of 41 banks blank for Q2 FY27, the largest among them):
+
+1. **The presentation as a fallback.** `kpireg/bank_deck.py` (reader `bank-deck-4`) also reads gross NPA, net NPA, CRAR, CET1 and RoA from the investor presentation, each with its page and line, ranges checked (gross NPA 0-30 %, net NPA 0-20 %, CRAR 5-40 %, CET1 4-35 %, RoA -5 to 5 %). Each pair is kept apart (gross / net NPA, CRAR / CET1 / tier 1, RoA / RoE). The results filing always wins: `service.pick` ranks a results filing before a presentation for the same quarter, so a presentation figure shows only where the results filing gave none (an unreadable scan, or a filing not read yet). The registry already lists the presentation after the results filing for these five.
+2. **The reading order.** Each reader's documents: results filings first, then within each kind the latest season (filed in the last 120 days) first, largest company first by market value (`listing_quotes`; a company with no quote after those with one), then newest; older filings after, newest first. The SQL that picks each reader's documents uses the same order (as `mix.py` does), and the readers still take turns. Measured in the test (160 bank results filings in season, about 6 a run for a reader): the four largest banks are read in run 1, against 27 runs with the old newest-first order.
