@@ -271,3 +271,18 @@ async def test_one_company_named_is_not_this_card():
     assert D.asks_debt_change(q) is not None
     assert await D.debt_card(Conn([dict(r, bs=json.dumps(r["bs"])) for r in ROWS]), q, gw) is None
     C._cache.update(at=0.0, names=[], symbols=set())
+
+
+# The coordinator's read (26 Dec 2026): a period other than 1 to 5 full years is never answered with three; bad debts, debt news and debt funds
+# are not borrowings; a price move after news is a price question; a negation is not this card. With no period, line 1 says the three years.
+@pytest.mark.parametrize("q", ["Which Nifty 50 companies cut debt the most this year?", "Which Nifty 50 companies cut debt the most in 10 years?",
+                               "Which Nifty 50 companies cut debt the most since 2020?", "Which Nifty 50 companies cut bad debts the most?",
+                               "Which Nifty 50 stocks fell most after debt news?", "Which Nifty 50 companies did not cut debt?",
+                               "Which Nifty 50 debt funds cut the most?", "Which Nifty 50 companies cut debt the most in the last 6 months?"])
+def test_the_second_reads_near_misses_are_declined(q):
+    assert D.asks_debt_change(q) is None
+
+
+def test_with_no_period_line_one_says_the_three_years():
+    assert D.asks_debt_change("Which Nifty 50 companies cut debt the most?")[2] == 3
+    assert "over 3 years, FY23 to FY26" in _parts().lead

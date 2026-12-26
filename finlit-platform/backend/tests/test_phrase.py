@@ -52,12 +52,14 @@ def test_subject_phrases(q, phrases):
 
 
 @pytest.mark.parametrize("q", ["How did US tech stocks do?", "Which S&P 500 companies cut debt?", "How have Chinese tech stocks moved?",
-                               "Is Apple in the US expensive?", "How have Japanese auto stocks done this year?", "What do Nasdaq stocks tell us?"])
+                               "Is Apple in the US expensive?", "How have Japanese auto stocks done this year?", "What do Nasdaq stocks tell us?",
+                               "Dividend history for US companies", "Which companies are listed with US exchanges?", "What do promoters do to US firms?"])
 def test_another_country(q):
     assert F.abroad(q)
 
 
-@pytest.mark.parametrize("q", ["Tell us about ITC's dividends", "Show us the IT stocks", "Can you help us read P/E?", "Which Nifty 50 companies cut debt?"])
+@pytest.mark.parametrize("q", ["Tell us about ITC's dividends", "Show us the IT stocks", "Can you help us read P/E?", "Which Nifty 50 companies cut debt?",
+                               "Give us ITC's dividend record", "What does this mean for us as investors?"])
 def test_us_the_pronoun_and_india_are_not_another_country(q):
     assert not F.abroad(q)
 

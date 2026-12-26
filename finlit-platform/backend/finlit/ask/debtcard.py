@@ -39,6 +39,12 @@ FELL = re.compile(r"\b(?:cut|cuts|cutting|reduced?|reduces|reducing|reduction|lo
                   r"repaid|deleverag\w*|decreas\w*|brought down|shed|shrank|slashed|kam (?:kiya|kiye|kar\w*|hua|hue))\b", re.I)
 ROSE = re.compile(r"\b(?:rose|rise|risen|rises|rising|increas\w*|added|raised|took on|taken on|grew|grown|piled up|jumped|went up)\b", re.I)
 MOST = re.compile(r"\b(?:most|biggest|largest|highest|top|maximum|which|whose|who|sabse|kis|kaun)\b", re.I)
+# The coordinator's read (26 Dec 2026): bad debts, debt news and debt funds are not borrowings; a price move after news is a price question;
+# a negation ("did not cut") is not this card; a period other than 1 to 5 full years ("this year", "in 10 years") is never answered with 3.
+NOT_DEBT = re.compile(r"\bbad debts?\b|\bdebt (?:news|funds?|mutual funds?|markets?|recovery|collection)\b|\b(?:stocks?|shares?|prices?)\s+"
+                      r"(?:fell|rose|dropped|gained|jumped|slid|crashed)\b|\b(?:not|never|didn't|did not|haven't|have not|hasn't|has not|failed to)\b", re.I)
+PERIODISH = re.compile(r"\b(?:this|last|past|previous|in|over|within)\s+(?:the\s+)?(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|a|few)?\s*"
+                       r"(?:years?|months?|quarters?|decades?)\b|\bthis year\b|\bytd\b|\bsince\s+\w+|\bdecade\b", re.I)
 NOT_THIS = re.compile(r"\b(?:should|buy|sell|will|forecast\w*|next year|target|my portfolio|ratio|to equity|per share)\b", re.I)
 # A lender's loans are the other side of its balance sheet (the coordinator, 26 Dec 2026): "Which Nifty 500 banks' loans grew the most?" asks a
 # loan book, not borrowings, and is not this card.
@@ -73,7 +79,7 @@ def asks_debt_change(question: str) -> Optional[Tuple[str, str, int, str]]:
     from .ladder import _index_names
     from ..screener.catalog import INDEX_LISTS
     q = " ".join((question or "")[:300].split())
-    if not q or not DEBT.search(q) or not MOST.search(q) or NOT_THIS.search(q):
+    if not q or not DEBT.search(q) or not MOST.search(q) or NOT_THIS.search(q) or NOT_DEBT.search(q):
         return None
     if LENDING.search(re.sub(r"\bnifty\s+(?:bank|private bank|psu bank|financial services)\b|\bbank\s+nifty\b", " ", q, flags=re.I)):
         return None
@@ -89,6 +95,8 @@ def asks_debt_change(question: str) -> Optional[Tuple[str, str, int, str]]:
         return None                          # no index, or two ("Nifty 50 and Nifty Next 50"): never one of them silently
     code = codes[0]
     m = SPAN.search(q)
+    if not m and PERIODISH.search(q):
+        return None                          # a period it cannot read as 1 to 5 full years: never silently three
     years = DEFAULT_YEARS
     if m:
         w = next(g for g in m.groups() if g)
