@@ -1,0 +1,2895 @@
+{
+ "schema": 1,
+ "doc_id": "K089",
+ "path": "/learn/knowledge/ipo-and-capital-raising/fixed-price-ipos",
+ "title": "Fixed-Price IPOs",
+ "category": "IPO, Primary Markets & Capital Raising",
+ "sub": "What it means to sell shares at one price printed in advance: who may do it, how the price is defended, how the shares are divided, and why the method became rare on the Main Board.",
+ "as_of": "2026-12-24",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "SEBI counted 305 Main Board IPOs from 2010 to 16 November 2021, and only 4 were sold at a fixed price: one figure, printed in advance, with at least half the net offer set aside for small applicants.",
+   "body_html": "\n<p>In a fixed-price IPO the company prints one price in its prospectus, and that is what everyone pays. There is no range to choose from and no final figure to wait for. Demand settles whether the offer succeeds and how the shares are shared out. It does not move the price.</p>\n<p>That one difference changes the position of both sides. The company and its lead manager do all the work of judging value before the offer opens, and print their reasons. If the price is too high, shares are left over. If it is too low, the seller receives less than applicants would have paid, and nothing in the process corrects it. The applicant gets certainty about cost. In Aureate Tradde's small-company issue of May 2026, the smallest application was 4,000 shares at ₹70, which is ₹2,80,000, and that figure could not change.</p>\n<p>The method is open to a company that passes the three-year asset, profit and net worth tests for the Main Board, and to one listing on an SME platform. It is closed to a Main Board company that fails those tests, which has to build a book.</p>\n<p>It also divides the shares differently. At least 50% of the net offer goes to retail investors on the Main Board. An ordinary book-built issue there gives them at least 35%. Institutions have no portion of their own and no anchor round.</p>\n<p>These terms help to explain why the method faded on the Main Board. The Securities and Exchange Board of India (SEBI) counted 301 book-built issues against the 4 at a fixed price. Those figures end on 16 November 2021, and FinLit found no later split by method in the SEBI documents it read. The issues of recent years that are read here come from the SME platforms.</p>\n<p>Five issues from 2006 to 2026 serve as examples. The basics of a public offer are in the <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-introduction\">introduction to initial public offerings</a>, and the other method has its own document, <a href=\"/learn/knowledge/ipo-and-capital-raising/book-building-and-price-discovery\">book building and price discovery</a>.</p>\n"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "A fixed-price issue is an offer in which the prospectus states a single price before applications open; India's regulations define book building but describe this method only as an issue made in some other way, and allow the prospectus 1 price.",
+   "body_html": "\n<h3>One price, printed first</h3>\n<p>Every share sale to the public has to answer a question: at what price? A <b>fixed-price issue</b> answers it before the first application arrives. The issuer (the company whose shares are offered) settles a figure with its lead manager, prints it, and then opens the offer. An applicant decides on one thing only, which is how many shares to ask for. Asking for more shares does not signal a willingness to pay more, because there is no place on the form to say so.</p>\n<p>The order of events is what defines the method. Price comes first, demand second. In a book-built issue the order is reversed: demand is collected at different prices, and the price follows.</p>\n<h3>What the regulations say, and what they leave out</h3>\n<p>The rules are in SEBI's Issue of Capital and Disclosure Requirements (ICDR) Regulations, 2018. They define book building as a process to elicit demand and assess the price. The list of definitions has no matching entry for a fixed-price issue. The text speaks instead of an issue made “other than through the book building process”. The expression “fixed price” does appear where the two kinds have to be told apart. The front inside cover page of an offer document has to state the type of issuance: book built or fixed price. That line is the quickest way for a reader to tell.</p>\n<p>The word “fixed” needs one qualification. A company using this method may put either a price or a price band in its draft offer document, and settle the figure later. The deadline is the filing of the prospectus with the Registrar of Companies, and the prospectus so filed may carry only one price. So the price is fixed for applicants, not from the first draft. A consultation paper that SEBI issued in October 2021 says the single price should be disclosed in the red herring prospectus. The regulations place it in the prospectus, and this document follows the regulations.</p>\n<h3>Whose judgement it is</h3>\n<p>The issuer determines the price in consultation with the lead manager. SEBI prescribes the sentence that has to say so. In a fixed-price issue it states that the price was determined by the issuer with the lead manager, and that both justify it on the basis of the information given. In a book-built issue the sentence says that the price was determined on the basis of book building.</p>\n<p>One sentence points to bids. The other points to an argument made by the company that is selling and the firm paid to help it.</p>\n<h3>Limits on the figure</h3>\n<p>The price may not be below the <b>face value</b>, the nominal amount printed on each share, which is ₹10 in Aureate Tradde's case. Beyond that floor the regulations set no level and no formula. One exception to the single price exists. Retail investors or employees may be offered a lower price, and the gap may not exceed 10%.</p>\n<h3>How companies came to set their own prices</h3>\n<p>Before 1992 a company needed the prior consent of the Central Government to raise capital, under the Capital Issues (Control) Act, 1947. SEBI's annual report for 1992-93 says that the Act was repealed in May 1992 and that companies could then price their issues freely. SEBI followed with guidelines on disclosure and investor protection on 11 June 1992. For a time the old system lingered as a yardstick: a company charging a premium over face value had to show, beside its own price, the price that the former Controller of Capital Issues' formula would have given. In 1992-93 there were 430 public issues, which raised ₹5,738 crore.</p>\n<p>Freedom to price did not yet mean a method for finding the price. From March 1994 a company could set the figure close to the date of filing. The document sent to SEBI could carry a band of 20%, and the final one had a single price. SEBI's release of 13 October 1995 then referred to a detailed book-building procedure for public issues.</p>\n<p>The following years showed what free but fixed prices could do. SEBI's report for 1997-98 linked weak subscriptions to issues that had been priced too high after free pricing, and to falling prices. The report for 1998-99 says that many issues sold at high premiums fell below the issue price on listing, some companies could not be traced, and investors stayed away. Book building was widened over the same period. In 1997-98 it was extended from 75% of an issue to the whole of it, for issues of ₹100 crore or more, and in 1999-2000 five IPOs used it, the first to do so.</p>\n<p>In 2000-01 the choice stopped being free for some. A company without the stipulated net worth or record of profits was required to use book building, with 60% of the offer going to institutional buyers. That principle, with a higher percentage, is still in the rules. The ICDR Regulations of 2009, which came between the older guidelines and the 2018 text, could not be opened for this document, so nothing is said here about what they changed.</p>\n"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "The price is settled before the prospectus is filed, the offer opens at least three working days later and stays open for three to ten, and shares list on the third working day after it closes, all at 1 unchanged price.",
+   "body_html": "\n<h3>Step 1: the method is chosen</h3>\n<p>The first question is whether the company may use a fixed price at all. A Main Board company passes if it had net tangible assets of at least ₹3 crore and net worth of at least ₹1 crore in each of three years, and an average operating profit of at least ₹15 crore over three years with a profit in each. Two further conditions limit cash-heavy companies and those that changed their name in the last year. Having passed, it may choose either method. Having failed, it may come to the Main Board only by book building, with at least 75% of the net offer going to qualified institutional buyers.</p>\n<p>The logic runs through the past accounts. A price announced by the seller has to be checked by applicants from what is printed. Where the record is thin, the rules want large institutions to test the price first. A small company that lists on an SME platform comes under a separate chapter with its own entry conditions, covered in <a href=\"/learn/knowledge/ipo-and-capital-raising/sme-ipos\">SME IPOs</a>, and may use either method today.</p>\n<h3>Step 2: a figure is argued for</h3>\n<p>No bids exist, so the issuer builds its case from the accounts. The section of the offer document called <b>basis for issue price</b> has to show earnings per share, the ratio of price to earnings, the return on net worth and the net asset value per share. It has to compare them with listed companies of similar size in the same industry. SEBI prints a specimen of the table, with an issue price of ₹520 against a net asset value of ₹46.40 a share before the issue and ₹94.29 after it. Those figures are illustrative.</p>\n<p>Since 21 November 2022 the section also has to give key performance indicators, approved by the audit committee and certified, and to disclose what was paid for the company's shares in recent deals. The start of that rule is worded for issues with a red herring prospectus; the two recent fixed-price prospectuses read here follow it. A book-built issue shows the same material beside its bids. Here it is the whole case. The ways of judging such numbers are in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-valuation\">IPO valuation</a>.</p>\n<h3>Step 3: someone agrees to take what is left</h3>\n<p>Because the price will not fall to meet weak demand, the risk of unsold shares is larger and is often passed to an <b>underwriter</b>, a firm that promises to subscribe for shares the public does not take. On the Main Board there are two separate promises, and they are easily confused.</p>\n<ul>\n<li><b>Cover for too few applications</b> is the issuer's choice. If it wants this cover, it signs the agreement before the prospectus is filed.</li>\n<li><b>Cover for rejected applications</b> is not a choice. The issuer signs an agreement for shares that fall short because applications turn out to be invalid.</li></ul>\n\n<p>In both cases the underwriter pays at least the issue price, and the prospectus discloses the agreement. On an SME platform the whole issue has to be underwritten at present, with the lead manager taking at least 15% on its own account. If another underwriter fails, the lead manager has to make good the shortfall. How the promise is priced, and who gives it, is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-underwriting-and-merchant-bankers\">IPO underwriting and merchant bankers</a>.</p>\n<h3>Step 4: the price becomes final</h3>\n<p>The prospectus is filed with the Registrar of Companies, carrying one price. An advertisement follows. The issue may open only after at least three working days have passed. That interval is the applicant's reading time. In a book-built issue the document filed at this stage, the red herring prospectus, may state a floor or a band and leaves the final price open. Here nothing about the price remains to be known.</p>\n<h3>Step 5: applications arrive at one price</h3>\n<p>The money is blocked in the applicant's own bank account and taken only if shares are given. How that is done in practice is on FinLit's page on <a href=\"/learn/economy/ipo-open-offer-delisting-qip-bonus\">shareholder events</a>. The amount is simple to work out: shares wanted, multiplied by the price. The options of a book-built form, to name a price, to name several or to accept the cut-off, have no use here. Those are explained in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-price-band-and-cut-off-price\">IPO price band and cut-off price</a>.</p>\n<p>The offer stays open for at least three working days and at most ten.</p>\n<h3>Step 6: demand is counted, and what the count can do</h3>\n<p>In a book, a count of bids produces the price. Here a count can only answer two questions. Is there enough demand for the offer to stand? And how far will each application be scaled down?</p>\n<p>During the offer the company may not advertise the count. While an issue is open, no advertisement may give the impression that it is fully subscribed or oversubscribed, or indicate how investors have responded. A running figure can still exist. SEBI's order on Synoptics Technologies sets out the subscription level on each of the four days of a fixed-price issue in 2023. FinLit has not verified which rule governs the daily display of demand in a fixed-price issue. The final position is known only after closing, when invalid applications have been removed. What a multiple means, and the figures for current issues, are on FinLit's <a href=\"/learn/tools/ipo\">IPO tool</a>.</p>\n<h3>Step 7: the shares are divided</h3>\n<p>The net offer (the issue less any portion reserved for particular groups) has two parts. At least half is for retail investors on the Main Board, or for individual investors who apply for the minimum application size on an SME platform. The rest is for everyone else. If demand from the first group is more than half of all demand, that group's part grows.</p>\n<h3>Step 8: money, credit and trading</h3>\n<p>The timetable after closing does not depend on the pricing method. Counting the closing day as T, the stock exchange approves the basis of allotment before 9 pm on T+1. On T+2 shares are credited, and unused money is unblocked before 4 pm. Trading begins on T+3. The full sequence is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-process-end-to-end\">the IPO process from end to end</a>.</p>\n<h3>Where the two methods part</h3>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Point</th><th>Fixed price</th><th>Book building (Main Board, ordinary route)</th></tr></thead><tbody><tr><td>What is known on opening day</td><td>The price</td><td>A floor and a cap, or a floor</td></tr><tr><td>What demand decides</td><td>Whether the offer stands, and how shares are divided</td><td>The price as well</td></tr><tr><td>Prescribed statement</td><td>Price determined with the lead manager and justified on the information given</td><td>Price determined on the basis of book building</td></tr><tr><td>Retail share of the net offer</td><td>At least 50%</td><td>At least 35%</td></tr><tr><td>Institutions</td><td>No separate portion; they share the remaining half</td><td>At most 50%</td></tr><tr><td>Anchor investors</td><td>None</td><td>Allowed</td></tr><tr><td>Filed before opening</td><td>Prospectus with one price</td><td>Red herring prospectus, which may leave the price open</td></tr><tr><td>Open to a company that fails the three-year tests</td><td>No</td><td>Yes, on the route with at least 75% to institutions</td></tr></tbody></table></div>\n<p>The categories in the table are explained in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-subscription-qib-nii-and-retail\">IPO subscription: QIB, NII and retail</a>, and the anchor round in <a href=\"/learn/knowledge/ipo-and-capital-raising/anchor-investors-and-institutional-demand\">anchor investors and institutional demand</a>.</p>\n"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "Fixed-price issues differ by platform: a Main Board one asks for ₹10,000 to ₹15,000 as the smallest application and may leave weak demand uncovered, while an SME one asks for more than ₹2 lakh and is 100% underwritten.",
+   "body_html": "\n<h3>By platform: Main Board or SME</h3>\n<p>The price is fixed in the same way on both, but the offer around it is not. The Main Board version is built for many small applications. The SME version is built for fewer, larger ones, with a firm standing behind the shares before and after listing.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Point</th><th>Main Board</th><th>SME platform (rules in force on 24 December 2026)</th></tr></thead><tbody><tr><td>First half of the net offer</td><td>Retail investors</td><td>Individual investors who apply for the minimum application size</td></tr><tr><td>Smallest application</td><td>Worth ₹10,000 to ₹15,000</td><td>Two lots, above ₹2 lakh</td></tr><tr><td>Cover for too few applications</td><td>Optional</td><td>100% of the issue</td></tr><tr><td>Lead manager's own share of that cover</td><td>None set in Regulation 40(1) or 40(2), nor since 3 January 2026 in the Merchant Bankers Regulations</td><td>At least 15%</td></tr><tr><td>Minimum number of allottees</td><td>1,000</td><td>200</td></tr><tr><td>Minimum subscription</td><td>90% of the offer, except in an offer for sale</td><td>The whole issue is underwritten</td></tr><tr><td>Market maker</td><td>None required</td><td>At least three years from listing</td></tr></tbody></table></div>\n<p>A <b>market maker</b> is a broker that undertakes to quote prices for the shares after listing, so that a holder can find a counterparty. In an SME issue part of the offer is reserved for it at the issue price. In the two recent issues read here that was 1,96,000 shares at Aureate Tradde and 1,92,000 at Gurunanak Agriculture India, about 5% of each. The reservation comes out before the net offer is divided. The platforms are compared in <a href=\"/learn/knowledge/ipo-and-capital-raising/mainboard-vs-sme-ipos\">Main Board versus SME IPOs</a>.</p>\n<h3>By who receives the money</h3>\n<p>A fixed price can be put on new shares, on shares sold by existing holders, or on both. Aureate Tradde and Gurunanak Agriculture India offered only new shares. Synoptics Technologies in 2023 combined new shares worth ₹35.08 crore with ₹18.96 crore sold by two promoters, all at ₹237. The pricing method says nothing about who is paid, so the two facts have to be read separately. The split is the subject of <a href=\"/learn/knowledge/ipo-and-capital-raising/fresh-issue-vs-offer-for-sale\">fresh issue versus offer for sale</a>.</p>\n<p>The split does affect what has to be paid with the application. For new shares at least 25% of the issue price is payable on application. For an offer for sale it is the full price.</p>\n<h3>By whether everyone pays the same</h3>\n<p>Most of the issues read for this document charge one price to all. The rules allow a second, lower price for retail investors or employees, no more than 10% below the other. Portions can also be reserved: for employees, up to 5% of the capital after the issue, and for shareholders of a listed subsidiary or listed promoter company, up to 10% of the issue. A reserved portion shrinks the net offer, so “at least 50%” applies to a smaller base.</p>\n<h3>By when the price is fixed</h3>\n<p>Two designs fit inside the same rule. In one, the draft already names the price. In the other, the draft shows a band and the single price arrives with the prospectus. The second should not be confused with a book-built band. Nobody bids inside it, and it has disappeared by the time an application can be made.</p>\n<h3>The look-alike: a very narrow band</h3>\n<p>There is a further type in practice, though not in law. SEBI's paper of October 2021 observed that a book-built issue with a very narrow band can camouflage a fixed-price issue, and so avoid the fixed-price allocation. If the lowest and highest bids allowed are almost the same, bidders can say little beyond yes or no. The difference that remains is who gets the shares: at least 50% for retail investors under one label, at least 35% under the other. A minimum width was later set for Main Board bands, as the document on the <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-price-band-and-cut-off-price\">price band and cut-off price</a> explains.</p>\n<h3>By how the price compares with face value</h3>\n<p>An issue price can equal the face value (“at par”) or exceed it (“at a premium”). The distinction still marks the legal floor. SEBI's older guidelines, as they stood in February 2009, allowed a face value below ₹10, though not below ₹1, only if the issue price was ₹500 or more. Aureate Tradde's price was 7 times its face value, a figure that says as much about the ₹10 as about the ₹70.</p>\n"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "With one price, a reader can work out every rupee before applying: ₹2,80,000 for the smallest Aureate Tradde application, 24.73 times its 2024-25 earnings, and ₹38,98,000 more or less for the company with each ₹1 of price.",
+   "body_html": "\n<p>Every input below is printed in an offer document or a SEBI text, except where an assumption is marked. The results are computed in code. The ratios describe a price. They do not say whether it was right.</p>\n<h3>1. Cost of an application</h3>\n<p><b>Application amount = shares applied for × issue price.</b></p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Issue</th><th>Smallest application</th><th>Price</th><th>Amount</th></tr></thead><tbody><tr><td>Aureate Tradde, May 2026 (SME)</td><td>4,000 shares</td><td>₹70</td><td>₹2,80,000</td></tr><tr><td>Gurunanak Agriculture India, September 2025 (SME)</td><td>3,200 shares</td><td>₹75</td><td>₹2,40,000</td></tr><tr><td>Malu Paper Mills, March 2006 (BSE and NSE)</td><td>200 shares</td><td>₹30</td><td>₹6,000</td></tr></tbody></table></div>\n<p>The two SME amounts follow from a table that SEBI fixed in 2012, in which the lot falls as the price rises. A price above ₹50 and up to ₹70 carries a lot of 2,000 shares; above ₹70 and up to ₹90 it is 1,600. The table runs from 10,000 shares at prices up to ₹14 to 100 shares above ₹1,000. Two lots are the minimum, so a price of ₹70 means 4,000 shares and a price of ₹75 means 3,200. One rupee more at the boundary changes the lot. With a band that straddles a boundary, the higher price decides.</p>\n<h3>2. What one rupee of price is worth</h3>\n<p><b>Money raised = shares offered × issue price.</b> Aureate Tradde offered 38,98,000 shares at ₹70, or ₹27,28,60,000. Gurunanak Agriculture India offered 38,40,000 at ₹75, or ₹28,80,00,000. Malu Paper Mills offered 66,67,000 at ₹30, or ₹20,00,10,000.</p>\n<p>In the first case a price one rupee higher or lower would have changed the total by ₹38,98,000. In a book, bids show whether that rupee is available; at a fixed price the company decides without them. The figure is arithmetic, not a finding that any price was wrong.</p>\n<h3>3. Price against earnings and assets</h3>\n<p><b>Price to earnings = issue price ÷ earnings per share.</b> Aureate Tradde states earnings of ₹2.83 a share for 2024-25, so ₹70 is 24.73 times earnings. Gurunanak Agriculture India states ₹7.42 for the same year, so ₹75 is 10.11 times. The choice of year matters as much as the price. Malu Paper Mills in 2006 used nine months of earnings scaled up to a year and arrived at 6.58, against an industry average that it gave as 10.60.</p>\n<p><b>Price to net asset value = issue price ÷ net assets per share.</b> For Gurunanak Agriculture India the answer depends on the moment. Net asset value was ₹15.04 a share before the issue and ₹34.23 after it, so the price was 4.99 times the first figure and 2.19 times the second. The rise has a plain cause. New shares came in at ₹75 each, well above ₹15.04, and lifted the average for everyone. The gap that remains between ₹75 and ₹34.23 is what an applicant paid for expected future business, not for assets already there. For Aureate Tradde, ₹70 was 3.69 times the net asset value of ₹18.98 a share on 31 December 2025, before the issue, and 2.04 times the ₹34.29 it states for after the issue. That second multiple is the one to set beside Gurunanak's.</p>\n<h3>4. The age of the price</h3>\n<p><b>Age of the price = days from the date of the prospectus to the first trade.</b> A fixed price cannot react to news. The longer it stands before the shares can trade, the more can happen to it.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Issue</th><th>Price printed on</th><th>Offer closed</th><th>First trade</th><th>Age</th></tr></thead><tbody><tr><td>Gurunanak Agriculture India</td><td>18 September 2025</td><td>26 September 2025</td><td>1 October 2025 (planned)</td><td>13 days</td></tr><tr><td>Aureate Tradde</td><td>23 May 2026</td><td>2 June 2026</td><td>5 June 2026 (planned)</td><td>13 days</td></tr><tr><td>Synoptics Technologies</td><td>22 June 2023</td><td>5 July 2023</td><td>13 July 2023</td><td>21 days</td></tr><tr><td>Malu Paper Mills</td><td>16 February 2006</td><td>10 March 2006</td><td>Not known; up to 30 days were allowed for allotment alone</td><td>At least 22 days to closing, and up to 52 to allotment</td></tr></tbody></table></div>\n<p>The days are FinLit's count from the printed dates. A book-built price is settled after bidding, so it is younger on the day of listing even under the same calendar.</p>\n<h3>5. Coverage and the 90% test</h3>\n<p><b>Coverage = shares applied for ÷ shares offered.</b> On the Main Board an issue that is not an offer for sale needs at least 90%. Take an offer assumed for this example: 50,00,000 new shares at ₹100, with valid applications for 44,00,000. Coverage is 0.88 times. That is short of the 45,00,000 shares needed. Without cover, the offer fails, and all ₹44,00,00,000 is released within four days of closing. The seller cannot rescue it by accepting ₹95. If an underwriter had agreed to take the missing 6,00,000 shares, it would take them at ₹100.</p>\n<h3>6. How a retail share can grow beyond half</h3>\n<p>The prospectus of Malu Paper Mills prints an illustration of allotment under the guidelines of its day, and the part that enlarges the retail share works in the same way under the present rule. The net offer is 56,67,000 shares, and 28,33,500 of them, half, are first set aside for retail investors. The document supposes these applications:</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Step</th><th>Retail</th><th>Others</th><th>Total</th></tr></thead><tbody><tr><td>Shares applied for</td><td>4,16,52,450</td><td>2,07,97,890</td><td>6,24,50,340</td></tr><tr><td>Coverage if split half and half</td><td>14.70 times</td><td>7.34 times</td><td>11.02 times</td></tr><tr><td>Share of all demand</td><td>66.70%</td><td>33.30%</td><td>100%</td></tr><tr><td>Shares after the adjustment</td><td>37,79,714</td><td>18,87,286</td><td>56,67,000</td></tr><tr><td>Coverage after the adjustment</td><td>11.02 times</td><td>11.02 times</td><td>11.02 times</td></tr></tbody></table></div>\n<p>If the split had stayed at half and half, a retail applicant would have competed with 14.70 times the shares available, and the others with only 7.34 times. The rule removes that disadvantage. Retail demand is 66.70% of the total, more than 50%, so retail investors receive that proportion. The pool rises by 9,46,214 shares, and both groups face the same 11.02 times. The 50% is therefore a minimum.</p>\n<p>The same page follows three applicants. One who asked for 3,200 shares is entitled to 3,200 ÷ 11.02 = 290.38, rounded to 290. One who asked for 2,200 is entitled to 199.64, rounded up to 200, the smallest allotment. One who asked for 600 is entitled to 54.45, below the smallest allotment, and depends on a draw of lots.</p>\n<p>Today's rule treats that last person differently. Every retail applicant gets at least the minimum lot, subject to availability, and only the rest is proportionate. In SEBI's own example, 35 lakh retail shares and a lot of 20 can serve 1,75,000 applicants. If 2 lakh apply, 25,000 get nothing, and lots decide who they are. The wider subject is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-allotment-and-basis-of-allotment\">IPO allotment and basis of allotment</a>.</p>\n<h3>7. How few applications fill an SME half</h3>\n<p><b>Applications needed = shares in the first half ÷ smallest application.</b> At Aureate Tradde, 18,52,000 shares, or 50.03% of the net issue, were for individual investors applying for 4,000 each. That makes 463 applications. At Gurunanak Agriculture India 18,24,000 shares at 3,200 each make 570. A small number of extra applicants therefore moves the subscription multiple of an SME issue a long way.</p>\n<h3>8. Cost of raising the money</h3>\n<p><b>Cost share = issue expenses ÷ issue size.</b> Aureate Tradde estimated ₹3.272 crore on ₹27.286 crore, or 11.99%. Gurunanak Agriculture India estimated ₹2.964 crore on ₹28.80 crore, or 10.29%. Malu Paper Mills estimated ₹2.002 crore on ₹20.001 crore, or 10.01%. These three were chosen because their documents could be read, and no average can be drawn from them.</p>\n"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "Regulation 32(4) gives at least 50% of a Main Board fixed-price net offer to retail investors, Regulation 29(1) allows the filed prospectus only one price, and most of these rules stand in regulations that began on 10 November 2018 by FinLit's count.",
+   "body_html": "\n<p>The ICDR Regulations, 2018 were notified on 11 September 2018 and came into force on the sixtieth day after publication, which is 10 November 2018 by FinLit's count. FinLit read the text as amended up to 21 March 2026. Unless another date is given, a rule in this section stands in these regulations without a noted later start. Several are older: the 50% retail half and the single price were already in SEBI's earlier guidelines.</p>\n<h3>Who may use a fixed price</h3>\n<p>Regulation 6(1) holds the three-year tests of assets, profit and net worth. A Main Board company that meets them may use either method. Regulation 6(2) covers a company that does not. It may proceed only through book building, and at least 75% of the net offer has to go to qualified institutional buyers. FinLit found no size limit on the fixed-price route in these rules. A large company that meets the tests could use it, so the scarcity of such issues reflects choice.</p>\n<h3>How the price is stated</h3>\n<p>Regulation 29(1) lets the issuer mention a price or a band in the offer document and settle the price before the prospectus is filed. Its proviso allows the filed prospectus only one price. The word “filed” replaced “registered” from 1 January 2020. Regulation 250(1) repeats the rule for SME issues. The final price may not be below face value.</p>\n<p>After the prospectus is filed, the issuer publishes a pre-issue advertisement. The present form of that rule dates from 8 March 2025. The issue opens at least three working days after the filing.</p>\n<h3>How the shares are divided</h3>\n<p>On the Main Board, Regulation 32(4) gives at least 50% of the net offer to retail investors. The rest goes to other individual applicants and to companies and institutions, whatever number of shares they apply for. An explanation to the rule says that if retail investors are entitled to more than 50% on a proportionate basis, they receive that higher share.</p>\n<p>The SME version arrived later. Regulation 253(3) was inserted from 31 December 2018, with half for small individual applicants. Since 8 March 2025 that half has been for individual investors who apply for the minimum application size, and the minimum itself was set on the same day at two lots, above ₹2 lakh. The printed rule then lists the same minimum-size applicants again in the second half, beside companies and institutions. In the tables of the two recent SME prospectuses read here, the second half is for all other applicants.</p>\n<p>What happens to shares that one group does not take? In an SME issue the text is plain: unsubscribed shares in either half may go to applicants in the other. The Main Board text has a similar sentence, but the clause letters it uses now belong to the two groups inside the second half. They have done so only since those groups were re-lettered on 14 January 2022. SEBI's paper of October 2021 says that shares not taken by retail or non-institutional investors can go to applicants in any other category, and the guidelines in force in 2006 let either half pass its unsold shares to the other. FinLit reads the present sentence the same way, but the printed letters do not say so.</p>\n<h3>When demand falls short</h3>\n<p>A Main Board issue has to receive at least 90% of the offer, with an offer for sale excepted. If it does not, the money is refunded within four days of closing, a limit in force since 14 January 2022. It also needs at least 1,000 allottees.</p>\n<p>The two underwriting rules described earlier, for too few applications and for rejected ones, are in Regulation 40(1) and 40(2), in a version substituted from 23 May 2023. If shares do pass to the underwriters, the lead manager sees to it that the notice telling them so goes out within ten days of closing. Until 2 January 2026 a separate rule also made the lead manager take at least 5% of the underwriting or ₹25 lakh, whichever was less, or arrange for another merchant banker on the issue to take it. The text that replaced it sets no such minimum.</p>\n<p>An SME issue takes the other route to the same end. It is 100% underwritten, the lead manager takes at least 15%, and it needs at least 200 allottees, a number set from 8 March 2025. A market maker is compulsory for at least three years from listing. On the date of allotment its stock has to be at least 5% of the securities to be listed. Firms that do this work, and how they earn from it, are described on FinLit's page on <a href=\"/learn/sectors/financial-services/capital-markets/other-capital-market-related-services\">other capital market services</a>.</p>\n<h3>What may be said while the issue is open</h3>\n<p>Regulations 43(4) and 264(4) bar any advertisement, during the issue, that indicates investors' response. This applies to both pricing methods.</p>\n<p>The draft of an SME offer document has been open for public comment for 21 days since 8 March 2025. If the draft already shows the price, outsiders can question the reasoning in that window, before the figure is final.</p>\n<h3>Time, money and lots</h3>\n<p>An issue is open for three to ten working days. If a disruption such as a banking strike occurs, the period can be extended by at least one working day; before 18 May 2024 the minimum was three. The Main Board minimum application is worth ₹10,000 to ₹15,000. SME lots follow the circular of 21 February 2012.</p>\n<p>Applications are made only through ASBA, the blocking facility. The payment routes and their limits are the same for both pricing methods and are left to the page on <a href=\"/learn/economy/ipo-open-offer-delisting-qip-bonus\">shareholder events</a>. Shares list within three working days of closing in every issue opening on or after 1 December 2023.</p>\n<h3>Watching the money afterwards</h3>\n<p>A monitoring agency, which reports on how the money is used, is needed when the issue, leaving out any offer for sale, is above ₹100 crore on the Main Board and, since 8 March 2025, above ₹50 crore for an SME issue. Issues by banks, public financial institutions and insurance companies are outside the rule. Aureate Tradde's ₹27.286 crore and Gurunanak Agriculture India's ₹28.80 crore are both below the second line.</p>\n<h3>What SEBI has announced</h3>\n<p>On 22 December 2026 SEBI's board approved SME changes that would judge a company's size at the issue price when the price is fixed, end compulsory market making, replace compulsory underwriting with a 90% minimum subscription, and open a new eligibility route to book-built issues only; the new size limits and other main terms are on the page about <a href=\"/learn/economy/sebi-board-meeting-decisions\">the board meeting of that date</a>. None of this is in force, and the stage of each change is in the table below headed “Changes announced, not yet in force”. Separately, a sub-group of SEBI's Primary Market Advisory Committee, set up on 16 November 2026, is to review pricing, price discovery, allocation and allotment. The SME chapter is not in its list.</p>\n<h3>What was not read, and tax</h3>\n<p>The Companies Act, 2013 also governs a prospectus. Its sections could not be opened for this document, so none is quoted. The wider map of laws is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-regulatory-framework\">the IPO regulatory framework</a>. The way a price was set makes no difference to tax. A gain or loss arises when allotted shares are sold, and that is covered in <a href=\"/learn/knowledge/market-concepts/taxing-your-investments\">taxing your investments</a>.</p>\n"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "In Hong Kong most new listings used fixed-price offers until 1993; papers dated from 1997 to 2024 show Hong Kong, the United Kingdom, Australia and Spain each moving towards mixed or book-built offers.",
+   "body_html": "\n<p>The sources in this section were written at different times, and each statement is only as recent as its paper. None gives a current count of fixed-price offers.</p>\n<h3>Hong Kong: priced and underwritten before the public applies</h3>\n<p>A consultation paper of 25 June 1997 from Hong Kong's Securities and Futures Commission and its stock exchange describes the classic form. The shares are priced and underwritten before the subscription period begins. Applicants pay in full. Underwriters buy what the public does not take.</p>\n<p>The same paper draws a contrast in how shares are given out. In a fixed-price public offer, the allocation takes no account of who the investor is. In book building, the lead manager has full discretion.</p>\n<p>A later paper by Hong Kong Exchanges and Clearing, from December 2024, supplies the history. Until 1993 most new listings used fixed-price offers by subscription. From July 1993, large offers combined a public tranche with an international placing, and that mix became the common structure.</p>\n<h3>United Kingdom: the bank that buys the whole issue</h3>\n<p>A discussion paper by the Financial Conduct Authority, dated April 2016, describes the older “firm commitment” model. The bank buys all the shares from the company and resells them to investors at a stated price. The price risk sits with the bank from the start. The paper says that this way of working has largely been replaced by book building.</p>\n<p>India's full underwriting of SME issues is a cousin of that model, not a copy. The underwriter in India takes only what applicants leave.</p>\n<h3>Australia: a book first, then a fixed price for the public</h3>\n<p>A report by the Australian Securities and Investments Commission, published in August 2017, describes a combination. Many offers set the price through an institutional book two to three days before the prospectus is lodged. The retail offer then opens at a known price.</p>\n<p>Institutions supply the evidence about demand, and small investors get the certainty of one figure. A retail investor in a book-built issue can accept the final price in advance, but does not know it when applying.</p>\n<h3>Spain: the switch by decree</h3>\n<p>A working paper published by the European Central Bank in January 2005 covers Spain. Early IPOs there were sold at a price set before the offer began and printed in the prospectus. After a decree of 27 March 1992, offers moved to a hybrid form of book building. In May of the same year India was only just letting companies set their own prices.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Market</th><th>Fixed-price practice described</th><th>What followed</th><th>Date of the source</th></tr></thead><tbody><tr><td>Hong Kong</td><td>Priced and underwritten before subscription; most listings until 1993</td><td>Public tranche with an international placing</td><td>June 1997 and December 2024</td></tr><tr><td>United Kingdom</td><td>Bank buys all the shares and resells at a stated price</td><td>Largely replaced by book building</td><td>April 2016</td></tr><tr><td>Australia</td><td>Retail offer at a price known on opening</td><td>Price taken from an institutional book held days earlier</td><td>August 2017</td></tr><tr><td>Spain</td><td>Price set before the offer and printed in the prospectus</td><td>Hybrid book building after March 1992</td><td>January 2005</td></tr><tr><td>India</td><td>One price in the prospectus</td><td>301 of 305 Main Board IPOs book-built, 2010 to 16 November 2021</td><td>January 2022</td></tr></tbody></table></div>\n<h3>What the comparison shows</h3>\n<p>In these accounts the fixed price gives way where institutions help to set the figure, and survives where the public applies at a known one, as in the Australian retail offer. India followed the same direction on its Main Board, with a feature of its own: a larger retail share is attached to the fixed-price route. FinLit has not verified practice in other markets.</p>\n"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Five fixed-price issues, at ₹30 in 2006, ₹237 in 2023, ₹150 in 2024, ₹75 in 2025 and ₹70 in 2026, show how the price is argued, how shares are shared, and what a single price leaves unanswered.",
+   "body_html": "\n<p>What each prospectus says is reported as its own statement. For the two most recent issues, no official page read gives the subscription or the price on listing, so neither is stated.</p>\n<h3>Malu Paper Mills, 2006: a Main Board price under the older guidelines</h3>\n<p><b>What happened.</b> The company offered 66,67,000 shares at ₹30, for listing on BSE and NSE. The prospectus is dated 16 February 2006, and the issue was open from 6 to 10 March. It was worth ₹20.001 crore. The money was for a newsprint and paper project at Nagpur costing ₹70.002 crore, for which ₹45 crore was to come from term loans.</p>\n<p><b>How the shares were divided.</b> 10,00,000 shares were reserved: half for non-resident Indians and foreign institutions, and half for mutual funds, development institutions and banks. That left a net offer of 56,67,000, of which at least 28,33,500 were for retail investors. The smallest application was 200 shares, or ₹6,000, all payable at once.</p>\n<p><b>Who carried the risk.</b> One underwriter, Microsec Capital, covered the entire ₹20.001 crore under an agreement of 8 February 2006, signed eight days before the prospectus.</p>\n<p><b>What differs now.</b> The issue came under SEBI's Disclosure and Investor Protection Guidelines, 2000. The 50% minimum for retail investors is the same. Allotment was allowed 30 days from closing; today shares trade within three working days. The reservation for institutions has gone too: a fixed-price issue now has none, and institutions share the remaining half with everyone else. The names of the four Main Board issues in SEBI's later count were not found, which is why the Main Board example is this old. FinLit has not verified the subscription or the listing price.</p>\n<h3>Gurunanak Agriculture India, September 2025: new money lifts the assets behind each share</h3>\n<p><b>What happened.</b> The company offered up to 38,40,000 new shares at ₹75 on NSE EMERGE, a total of ₹28.80 crore. The issue was open from 24 to 26 September 2025, with trading planned for 1 October. The market maker, Anant Securities, had 1,92,000 shares reserved. The remaining 36,48,000 were split into two equal halves.</p>\n<p><b>Why.</b> The document lists ₹17.0671 crore for a harvester plant, ₹6.7689 crore for working capital, ₹2 crore for general purposes and ₹2.964 crore for the expenses of the issue.</p>\n<p><b>How the price was argued.</b> The stated ratio was 10.11 times earnings of ₹7.42 a share for 2024-25. The net asset value was shown on both sides of the issue, ₹15.04 and ₹34.23.</p>\n<p><b>What it shows.</b> A single firm, Finshore Management Services, was both lead manager and underwriter of the whole issue. The rule asks the lead manager to underwrite at least 15%, and here it took 100%. The firm that helped to set the price would have had to take unsold shares at that price. That can restrain an ambitious figure. It also concentrates the outcome in one firm.</p>\n<h3>Aureate Tradde, May 2026: the current SME rules in one document</h3>\n<p><b>What happened.</b> The prospectus of 23 May 2026 offered up to 38,98,000 new shares at ₹70 on BSE SME, worth ₹27.286 crore. The issue was to be open from 29 May to 2 June, with allotment on 3 June and trading on 5 June.</p>\n<p><b>How it was divided.</b> Giriraj Stock Broking, the market maker, had 1,96,000 shares reserved, or 5.03%. Of the net issue of 37,02,000, 18,52,000 were for individuals applying for the minimum size and 18,50,000 for all others. The minimum was two lots of 2,000 shares. At ₹70 it cost ₹2.80 lakh, well above the ₹2 lakh line, because lots come in fixed sizes.</p>\n<p><b>Why.</b> The document lists ₹10 crore for working capital, ₹9.9275 crore to repay loans and ₹4.0865 crore for general purposes.</p>\n<p><b>What it shows.</b> Placing a small issue is costly. Expenses were put at ₹3.272 crore. Underwriting commission, brokerage and selling commission made up ₹2.6726 crore of that, or 81.68%. The issue was fully underwritten, and the lead manager, Corporate Makers Capital, took 15.03%, just over the minimum.</p>\n<h3>Synoptics Technologies, 2023: a count of demand that later shrank</h3>\n<p><b>What happened.</b> The company sold 22,80,000 shares at ₹237 on NSE EMERGE and raised ₹54.04 crore. The lot was 600 shares, and 1,14,000 shares were set aside for the market maker. SEBI's interim order of 6 May 2025 traces how demand built up. The retail portion stood at 0.20, 0.51 and 0.78 times on the first three days, and at 2.54 times on the fourth.</p>\n<p><b>What SEBI's order says.</b> On the third day large bids came in from entities that had bid in both categories. They were later cancelled. The order says that the rise appeared to create an impression of heightened investor interest. It does not say who arranged those bids. The final figures it records are 2.24 times for retail and 0.88 for other investors.</p>\n<p><b>Where it stands.</b> The interim order restrained the company and three promoters, Jatin Shah, Jagmohan Manilal Shah and Janvi Jatin Shah, from the securities market, and barred the lead manager, First Overseas Capital, from new merchant banking work. It alleged, as a first finding, that the lead manager, acting together with the company, had diverted a large part of the issue money. They appealed. The Securities Appellate Tribunal stayed the order as to the company and promoters on 18 June 2025, after they undertook to abide by the restraint, and as to the lead manager on 31 July 2025, after recording that it would take no new assignment.</p>\n<p>The company and promoters deny any fraudulent or manipulative practice. The lead manager says that it had the money transferred only on the company's written instructions. The company has questioned two of the documents behind that claim. SEBI confirmed the directions on 3 October 2025, finding that they had not satisfactorily rebutted its first findings. It called its observations tentative, pending a detailed investigation. SEBI's lists, read on 24 December 2026, show no final order on Synoptics from 25 August 2026 (Chairperson and Members) or from 24 July 2026 (quasi-judicial authorities). FinLit has not read those lists for the earlier months. Neither order is about the choice of a fixed price. The order's other subject, money that left the escrow account before listing, is told in <a href=\"/learn/knowledge/ipo-and-capital-raising/fresh-issue-vs-offer-for-sale\">fresh issue versus offer for sale</a>.</p>\n<p><b>What the case shows about the method.</b> The price stayed at ₹237 from the first day to the last, whatever the count. The changing count could affect a decision to apply, but not the figure to be paid.</p>\n<h3>Varyaa Creations, 2024: directions made, then vacated</h3>\n<p><b>What happened.</b> The company sold 13,40,000 shares at ₹150 on BSE SME and raised ₹20.10 crore. The issue was open from 22 to 25 April 2024 and listed on 30 April. It was subscribed 3.45 times by retail investors, 3.47 times by others and 3.33 times overall. The stated uses were ₹10 crore of inventory, ₹5.50 crore for a showroom, ₹4 crore for general purposes and ₹0.60 crore of expenses.</p>\n<p><b>What SEBI's orders say.</b> ₹14 crore went from escrow straight to three entities, and the company later received all of it back, according to SEBI's second order. The sum was 69.65% of the ₹20.10 crore raised, by FinLit's calculation. The company says that the payments were advances for gold and jewellery, and came back because it cancelled the orders over quality. The company and the lead manager say that calling them issue expenses was the lead manager's mistake. An interim order of 14 May 2025 had questioned whether the payments matched the stated uses.</p>\n<p><b>Where it stands.</b> On 29 December 2025 SEBI vacated the interim directions. The order says the company showed, with bank statements that SEBI checked with the bank, that it had received the entire ₹14 crore back. The larger part came back before the interim order. It had therefore rebutted the first finding that the money was diverted. SEBI kept some questions open, among them the purpose of the payments and the lead manager's role. It called its observations tentative, and a detailed investigation was in progress on that date. SEBI's lists, read on 24 December 2026, show no later order on Varyaa from 25 August 2026 (Chairperson and Members), from 24 July 2026 (quasi-judicial authorities) or from 30 September 2026 (adjudicating officers). FinLit has not read those lists for the earlier months. The orders do not concern the choice of a fixed price.</p>\n<p><b>What the case shows about the method.</b> The two halves were covered almost equally, so the split did not favour either group. A healthy count at a fixed price said that enough people accepted ₹150. It could not say how the money would be handled after closing, which is a separate question for any issue. How to read disclosures on that point is the subject of <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-risk-factors-and-governance-red-flags\">IPO risk factors and governance red flags</a>.</p>\n"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "On the Main Board, 301 of 305 IPOs from 2010 to 16 November 2021 were book-built, so the 50% retail share attached to a fixed price reached the investors of only 4 issues.",
+   "body_html": "\n<h3>For companies: why the method became rare on the Main Board</h3>\n<p>SEBI's count, by calendar year, is short enough to print in full.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Year</th><th>Main Board IPOs</th><th>Book-built</th><th>Fixed price</th></tr></thead><tbody><tr><td>2010</td><td>64</td><td>62</td><td>2</td></tr><tr><td>2011</td><td>37</td><td>36</td><td>1</td></tr><tr><td>2017</td><td>36</td><td>35</td><td>1</td></tr><tr><td>2012 to 2016, and 2018 to 16 November 2021</td><td>168</td><td>168</td><td>0</td></tr><tr><td>Total, 2010 to 16 November 2021</td><td>305</td><td>301</td><td>4</td></tr></tbody></table></div>\n<p>That is 1.31%. In October 2021 SEBI asked for ideas on reforming the fixed-price route, because very few issuers had chosen it. Two replies asked for its allocation to be brought into line with book building. SEBI's board paper, published in January 2022, answered that it might not be prudent to alter the allocation, and that SEBI may revisit these requirements at a future date.</p>\n<p>Neither paper lists the companies' reasons. FinLit's reading of the rules suggests four, offered as an explanation and not as a SEBI finding.</p>\n<ul>\n<li><b>Price risk.</b> The issuer commits itself before it sees any demand. A book lets it wait.</li>\n<li><b>Allocation.</b> Half the net offer goes to retail investors at least, and institutions have no portion of their own. A large offer that depends on a few big buyers fits badly.</li>\n<li><b>No early signal.</b> Without an anchor round, there is no commitment from institutions to show before the offer opens.</li>\n<li><b>A substitute grew.</b> The average width of a price band was 8.42% in 2010 and still 5.09% in 2016, then 2.36% in 2017 and 1.75% in 2021, up to 16 November. A book that narrow came close to one price while keeping the book-built allocation. It cannot explain 2012 to 2016, when bands were wider and no company used a fixed price.</li></ul>\n\n<p>An SME company feels these less. Its offer is small, and its underwriting is compulsory under either method.</p>\n<h3>For applicants</h3>\n<p>The benefits are certainty and a larger reserved share. The amount blocked is the amount that will be charged if all the shares applied for are allotted, with nothing extra tied up on account of the price.</p>\n<p>The cost is information. An applicant in a book-built issue can see where other bids lie, for what that is worth. In a fixed-price issue the only opinion about price on offer is the seller's.</p>\n<h3>For the market</h3>\n<p>The SEBI Bulletin for December 2026 shows how small this corner is likely to be in money terms. In November 2026, 17 IPOs raised ₹12,612 crore. Ten were SME issues, with an average of ₹58 crore, and seven were on the Main Board, with an average of ₹1,719 crore that one very large issue pulled up. The Bulletin does not split them by pricing method. Nor do SEBI's recent annual reports or its handbook of statistics, so FinLit has no official figure for the number of SME issues sold at a fixed price, or for the money raised that way.</p>\n<p>SEBI's paper of 14 October 2026 found that underwriting fees averaged 38.41% of issue expenses in SME IPOs on NSE in 2025-26, down from 49.52% the year before, and 33.99% on BSE, up from 32.20%. Market-making fees averaged 1.58% on NSE. Those averages cover both pricing methods.</p>\n<h3>Then and now</h3>\n<p>In 1992-93, the first year of free pricing, 430 public issues raised an average of ₹13.34 crore each by FinLit's calculation, with underwriting compulsory for the full public issue and 90% to be collected within 120 days. The fixed-price issues of 2025 and 2026 read here, at about ₹27 crore and ₹29 crore, are fully underwritten too.</p>\n"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "A fixed price is one party's estimate and cannot respond to demand: it stood for 13 days before planned trading in two recent SME issues, and weak demand is met by an underwriter or a refund, never a lower figure.",
+   "body_html": "\n<h3>Risks that come from the method</h3>\n<ul>\n<li><b>The price can be wrong in either direction, and nothing inside the offer corrects it.</b> SEBI's reports of the late 1990s linked prices set too high with poor subscriptions, and recorded prices below issue on listing. On the low side the loss falls on the company or the selling holders, and applicants gain.</li>\n<li><b>The price can go stale.</b> It is printed at least three working days before opening. If markets fall in that time, applicants still face the old figure, and the issuer cannot trim it to rescue the offer.</li>\n<li><b>The seller argues its own case.</b> The prescribed statement says that the issuer and lead manager justify the price. Peers, base years and adjustments are theirs to choose. Malu Paper Mills compared its price with nine months of earnings scaled to a year, which assumes that the remaining months resemble the rest.</li>\n<li><b>Demand is hard to interpret.</b> A high multiple can mean the price was low, or that a small offer drew a few hundred extra applications. A low one can mean the price was high, or that few people heard of the offer.</li></ul>\n\n<h3>Risks that come with small issues</h3>\n<p>Many of the recent examples are SME issues, and some of what looks like a fixed-price risk belongs to size.</p>\n<ul>\n<li><b>A large minimum.</b> More than ₹2 lakh goes into one company. For the two SME issues above it was ₹2.40 lakh and ₹2.80 lakh.</li>\n<li><b>Dependence on the underwriter.</b> A fully underwritten issue can close with weak public demand and still go ahead.</li>\n<li><b>Trading after listing.</b> A market maker is compulsory for three years at present. That gives a holder someone to deal with, at a price the market maker quotes.</li>\n<li><b>Less outside checking of the money.</b> An SME issue of ₹50 crore or less does not need a monitoring agency under the rules in force. SEBI's board decided on 22 December 2026 to require one for every issue, leaving out any offer for sale.</li></ul>\n\n<h3>Misreadings</h3>\n<p><b>“Fixed” does not mean fair.</b> It means decided in advance. No authority approves the level. SEBI's role is to require the reasoning and to see that the prescribed statement appears.</p>\n<p><b>A price at or near face value is not cheap for that reason.</b> Face value is a bookkeeping amount.</p>\n<p><b>The 50% is not a promise of shares.</b> It is a portion for a group. In SEBI's own example some retail applicants still receive nothing.</p>\n<p><b>An order about an issue is not a verdict on its pricing method.</b> The two SEBI matters above concern bidding and the use of money. None of the four orders read for this document is about the choice or the level of a fixed price.</p>\n<h3>Limits of the evidence</h3>\n<p>The official count of fixed-price Main Board issues that FinLit found stops on 16 November 2021. No official record was found of how fixed-price issues in India have performed after listing, so none of the statements above is a claim about returns. Performance after listing in general is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-listing-and-post-listing-performance\">IPO listing and post-listing performance</a>.</p>\n"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "The items to watch are the notification of SEBI's SME decisions of 22 December 2026, any proposal on pricing from the sub-group formed on 16 November 2026, and any new count by method after the one that ended on 16 November 2021.",
+   "body_html": "\n<h3>In an offer document</h3>\n<ul>\n<li><b>The type of issuance</b> on the front inside cover page: book built or fixed price.</li>\n<li><b>The date of the prospectus</b> against the opening and listing dates, which gives the age of the price.</li>\n<li><b>The basis for issue price:</b> which year's earnings are used, which companies are chosen as peers, and what was paid for the shares in earlier deals.</li>\n<li><b>The underwriting table:</b> who has agreed to take unsold shares, and how much of the cover is the lead manager's own.</li>\n<li><b>The objects and the expenses,</b> read together, so that the money left for the business is clear.</li></ul>\n\n<h3>After closing</h3>\n<ul>\n<li><b>The basis of allotment,</b> approved on T+1, which shows how far each group was scaled down and whether the first half grew beyond 50%.</li>\n<li><b>Issues open now or coming,</b> with their prices, sizes and subscription, on FinLit's <a href=\"/learn/tools/ipo\">IPO tool</a>.</li></ul>\n\n<h3>From SEBI</h3>\n<ul>\n<li><b>The Gazette notification of the SME decisions</b> of 22 December 2026, which starts a 90-day transition, and the separate circular that will end compulsory market making.</li>\n<li><b>The Primary Market Advisory Committee sub-group,</b> whose terms include how the price is determined and disclosed. SEBI's lists of press releases and consultation papers, read on 24 December 2026, show no proposal from it.</li>\n<li><b>The monthly SEBI Bulletin and the annual report.</b> Neither splits IPOs by pricing method today. A table that did would replace the count to 16 November 2021 used here.</li>\n<li><b>The consolidated ICDR text.</b> Regulations 29, 32(4), 40 and 253(3) are the four to compare with the version of 21 March 2026.</li></ul>\n\n"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "A fixed-price issue has one price from the day it opens and sets aside at least 50% of its net offer for small investors; demand changes how the shares are shared out, never what they cost.",
+   "body_html": "\n<details class=\"kd-dd\"><summary>Who sets the price of a fixed-price issue?</summary><div><p>The company does, in consultation with its lead manager. SEBI does not set or approve it. The offer document has to state that the two determined the price and justify it on the information given, and that information includes earnings, net asset value and a comparison with listed peers.</p></div></details>\n<details class=\"kd-dd\"><summary>Can a fixed-price issue show a price band?</summary><div><p>Only at the draft stage. The rules let the issuer put a price or a band in its draft and settle the figure later. The prospectus filed with the Registrar of Companies carries one price, and applications are made only at that price.</p></div></details>\n<details class=\"kd-dd\"><summary>Which companies cannot use a fixed price?</summary><div><p>A Main Board company that does not meet the three-year tests: net tangible assets of ₹3 crore, average operating profit of ₹15 crore and net worth of ₹1 crore. It has to use book building, with at least 75% of the net offer going to qualified institutional buyers.</p></div></details>\n<details class=\"kd-dd\"><summary>How much of a fixed-price issue is kept for small investors?</summary><div><p>At least 50% of the net offer. On the Main Board that half is for retail investors. On an SME platform it is for individual investors who apply for the minimum application size. The share can be larger if they make up more than half of all demand, as in the Malu Paper Mills illustration, where it reached 66.70%.</p></div></details>\n<details class=\"kd-dd\"><summary>Does strong demand raise the price of a fixed-price issue?</summary><div><p>No. The price is the same whether the offer is just covered or covered many times. Strong demand changes how many shares each applicant receives. Synoptics Technologies stayed at ₹237 while its retail portion went from 0.20 to 2.54 times in four days.</p></div></details>\n<details class=\"kd-dd\"><summary>Is a cut-off option available in a fixed-price issue?</summary><div><p>There is nothing for it to do. Cut-off means agreeing in advance to a final price that is not yet known. In a fixed-price issue the price is known when the form is filled in, and the money blocked is that price times the shares applied for.</p></div></details>\n<details class=\"kd-dd\"><summary>Why have so few Main Board IPOs used a fixed price?</summary><div><p>SEBI's count records the fact, 4 out of 305 from 2010 to 16 November 2021, and does not give the reasons. The rules suggest some: the company takes the whole risk of misjudging the price, half the net offer goes to retail investors, institutions have no portion of their own and there is no anchor round.</p></div></details>\n<details class=\"kd-dd\"><summary>Are fixed-price IPOs still being made?</summary><div><p>Yes, on the SME platforms. Gurunanak Agriculture India used the method in September 2025 at ₹75, and Aureate Tradde in May 2026 at ₹70. The SEBI reports read for this document give no count of them, so FinLit gives none.</p></div></details>\n<details class=\"kd-dd\"><summary>Do unsold shares get a lower price?</summary><div><p>No. If applications fall short, an underwriter who has agreed to cover the gap takes the shares at no less than the issue price. On the Main Board, without such cover, an issue that receives less than 90% of the offer fails, and the money is refunded within four days of closing. An offer for sale is outside that 90% test.</p></div></details>\n<details class=\"kd-dd\"><summary>Does full underwriting mean that an issue is safe?</summary><div><p>No. It means that a firm has promised to take unsold shares, so the company gets its money. The promise is made to the company. It does not protect an applicant against a fall in the share price, and it is compulsory in every SME issue under the rules in force, so it does not mark one issue out from another.</p></div></details>\n<details class=\"kd-dd\"><summary>Is a fixed-price issue cheaper than a book-built one?</summary><div><p>The method does not decide that. A company can set a fixed price high or low. FinLit found no official Indian comparison of the two on listing results, and the prospectus ratios describe a price without judging it.</p></div></details>\n<h3>Glossary</h3><ul>\n<li><b>At par</b>: at a price equal to the face value of the share.</li>\n<li><b>Basis for issue price</b>: the section of an offer document that sets out the ratios and comparisons used to support the price.</li>\n<li><b>Controller of Capital Issues</b>: the former Central Government office whose formula was used in pricing share issues before the control Act was repealed in May 1992.</li>\n<li><b>Devolvement</b>: the passing of unsold shares to the underwriters after an issue closes.</li>\n<li><b>Face value</b>: the nominal amount of a share, below which an issue price may not be set.</li>\n<li><b>Firm commitment</b>: an arrangement in which a bank buys the whole issue and resells it at a stated price.</li>\n<li><b>Fixed-price issue</b>: a public offer in which the prospectus states a single price before applications open.</li>\n<li><b>Free pricing</b>: the right of a company to set its own issue price without government consent, given in India in May 1992.</li>\n<li><b>Net offer</b>: the shares left for the general public after any reserved portions are taken out.</li>\n<li><b>Offer by subscription</b>: the Hong Kong term for a public offer in which applicants apply and pay in full at a price already set.</li>\n<li><b>Premium</b>: the part of an issue price above face value.</li></ul>\n"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "The document rests on SEBI's regulations, circulars, papers, reports and orders, four offer documents, and five official papers from Hong Kong, the United Kingdom, Australia and the euro area, all read on 24 or 26 December 2026.",
+   "body_html": "\n<p>Only primary sources were used. The rules come from the ICDR Regulations as amended up to 21 March 2026, with start dates from the amendment notes in that text. The date of 10 November 2018 is FinLit's count from the period that the regulations set. The history comes from SEBI's annual reports for 1992-93 to 2000-01 and its press releases of 1994 and 1995. The 1992-93 report gives two different days for the repeal of the Capital Issues (Control) Act, so the text says only May 1992.</p>\n<p>Company figures are what each prospectus states. Costs, ratios, percentages and the steps of the Malu Paper Mills illustration were computed in code from printed figures. The offer of 50,00,000 shares at ₹100 is an assumption made by FinLit for the example. The reasons suggested for the rarity of the method on the Main Board are FinLit's reading of the rules.</p>\n<p>The count of 305 Main Board IPOs covers 2010 to 16 November 2021 and comes from a SEBI board paper published in January 2022; the consultation paper of October 2021 has the same table to 3 September 2021. SEBI's annual reports for 2024-25 and 2025-26, its Bulletin of December 2026 and its Handbook of 2025-26 were checked for a later split by pricing method, and none prints one. No SEBI page read gives the amount raised by method.</p>\n<p>Not covered, because it could not be read: sections 26, 32, 39 and 40 of the Companies Act, 2013, as the official pages refused or came back empty; the ICDR Regulations, 2009; and subscription or listing results for Aureate Tradde and Gurunanak Agriculture India, which were not found on SEBI's site, while the stock exchanges' own pages were not used. SEBI's observations on Synoptics Technologies and Varyaa Creations are tentative, and nothing here goes beyond its orders.</p>\n<p>On 24 December 2026 SEBI's page of regulations still gave 21 March 2026 as the last amendment of the ICDR Regulations, so the SME decisions of 22 December had not been written into them. SEBI's list of circulars was read only from 27 October to 23 December 2026; FinLit has not checked the earlier months.</p>\n"
+  }
+ ],
+ "sources": [
+  {
+   "id": "icdr",
+   "publisher": "SEBI",
+   "document": "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, consolidated text amended up to 21 March 2026",
+   "section": "Regs 2, 6, 27-52, 57, 229-269; Schedules VI and XIV",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774592300989.pdf",
+   "published": "2026-03-21",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "icdr18",
+   "publisher": "SEBI",
+   "document": "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, as first notified",
+   "section": "Chapters II and IX; Reg 1(2)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2018/1537157692085.pdf",
+   "published": "2018-09-11",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "mc",
+   "publisher": "SEBI",
+   "document": "Master Circular for the ICDR Regulations, 2018",
+   "section": "Chapters 10 and 11, Annexure XXIII",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/1770636136785.pdf",
+   "published": "2026-02-09",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "mb",
+   "publisher": "SEBI",
+   "document": "SEBI (Merchant Bankers) Regulations, 1992, as amended up to 5 December 2025",
+   "section": "Reg 22 and footnote 81",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1785910555405.pdf",
+   "published": "2025-12-05",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "board",
+   "publisher": "SEBI",
+   "document": "PR No. 85/2026: Key decisions taken in the SEBI Board Meeting dated 22nd December, 2026",
+   "section": "SME framework; monitoring agency",
+   "url": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/key-decisions-taken-in-the-sebi-board-meeting-dated-22nd-december-2026_106422.html",
+   "published": "2026-12-22",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "smecp",
+   "publisher": "SEBI",
+   "document": "Consultation Paper on review of ICDR provisions related to IPO by SMEs",
+   "section": "Underwriting, market making, data tables",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791972839578.pdf",
+   "published": "2026-10-14",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "cp21",
+   "publisher": "SEBI",
+   "document": "Consultation Paper on Review of Price Band and Book Building Framework for public issues",
+   "section": "Paras 2.1-4.1.3",
+   "url": "https://www.sebi.gov.in/reports-and-statistics/reports/oct-2021/consultation-paper-on-review-of-price-band-and-book-building-framework-for-public-issues-_53100.html",
+   "published": "2021-10-04",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "memo22",
+   "publisher": "SEBI",
+   "document": "Board memorandum: Review of book building framework for public issues",
+   "section": "Paras 3.1-3.5; table at para 3.2(c)",
+   "url": "https://www.sebi.gov.in/sebi_data/meetingfiles/jan-2022/1642414722087_1.pdf",
+   "published": "2022-01",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "bul",
+   "publisher": "SEBI",
+   "document": "SEBI Bulletin, December 2026",
+   "section": "Primary market review and Table 11",
+   "url": "https://www.sebi.gov.in/reports-and-statistics/publications/dec-2026/sebi-bulletin-december-2026_106440.html",
+   "published": "2026-12-23",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "ar93",
+   "publisher": "SEBI",
+   "document": "SEBI Annual Report 1992-93 (scanned)",
+   "section": "pp. 3-9; the date is the one SEBI prints on the page, though the report itself mentions a notification of April 1994",
+   "url": "https://www.sebi.gov.in/reports/annual-reports/mar-1993/annual-report-1992-1993_21050.html",
+   "published": "1993-03-31",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "pr94",
+   "publisher": "SEBI",
+   "document": "Press release: Guidelines for disclosure and investor protection, flexibility in pricing of issues (scanned)",
+   "section": "whole",
+   "url": "https://www.sebi.gov.in/media/press-releases/mar-1994/guidlines-for-disclosure-and-investor-protection-flexibility-in-pricing-of-issues_21239.html",
+   "published": "1994-03-31",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "pr95",
+   "publisher": "SEBI",
+   "document": "Press release: Guidelines for disclosure and investor protection (scanned)",
+   "section": "whole",
+   "url": "https://www.sebi.gov.in/media/press-releases/oct-1995/guidelines-for-disclosure-and-investor-protection_21432.html",
+   "published": "1995-10-13",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "ecb",
+   "publisher": "European Central Bank",
+   "document": "Working Paper 428: Who benefits from IPO underpricing? Evidence from hybrid bookbuilding offerings",
+   "section": "Spain, institutional background",
+   "url": "https://www.ecb.europa.eu/pub/pdf/scpwps/ecbwp428.pdf",
+   "published": "2005-01",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "ar98",
+   "publisher": "SEBI",
+   "document": "SEBI Annual Report 1997-98",
+   "section": "Primary market",
+   "url": "https://www.sebi.gov.in/reports/annual-reports/mar-1998/annual-report-1997-1998_19452.html",
+   "published": "1998-03-31",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "ar99",
+   "publisher": "SEBI",
+   "document": "SEBI Annual Report 1998-99",
+   "section": "Primary market",
+   "url": "https://www.sebi.gov.in/reports/annual-reports/mar-1999/annual-report-1998-1999_18760.html",
+   "published": "1999-03-31",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "ar00",
+   "publisher": "SEBI",
+   "document": "SEBI Annual Report 1999-2000",
+   "section": "Primary market; book building",
+   "url": "https://www.sebi.gov.in/reports/annual-reports/mar-2000/annual-report-1999-2000_17310.html",
+   "published": "2000-03-31",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "ar01",
+   "publisher": "SEBI",
+   "document": "SEBI Annual Report 2000-01",
+   "section": "Primary market policy",
+   "url": "https://www.sebi.gov.in/reports/annual-reports/mar-2001/annual-report-2000-2001_17719.html",
+   "published": "2001-03-31",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "dip",
+   "publisher": "SEBI",
+   "document": "Disclosure and Investor Protection Guidelines, 2000 (updated up to 24 February 2009)",
+   "section": "Clauses 3.2.1, 3.5.1, 3.5.6, 3.7.1, 7.6.1.2.1; Chapter XI",
+   "url": "https://www.sebi.gov.in/legal/guidelines/feb-2009/-disclosure-and-investor-protection-guidelines-2000-updated-upto-feb-24-2009-_5434.html",
+   "published": "2009-02-24",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "fca",
+   "publisher": "UK Financial Conduct Authority",
+   "document": "DP16/3 Availability of information in the UK Equity IPO process",
+   "section": "para 2.12",
+   "url": "https://www.fca.org.uk/publication/discussion/dp16-3.pdf",
+   "published": "2016-04",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "lot",
+   "publisher": "SEBI",
+   "document": "Circular CIR/MRD/DSA/06/2012: Standardized lot size for SME Exchange / Platform",
+   "section": "paras 2-6",
+   "url": "https://www.sebi.gov.in/legal/circulars/feb-2012/standardized-lot-size-for-sme-exchange-platform_22185.html",
+   "published": "2012-02-21",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "t3",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/CFD/TPD1/CIR/P/2023/140: listing timeline cut from T+6 to T+3 days",
+   "section": "para 1",
+   "url": "https://www.sebi.gov.in/legal/circulars/aug-2023/reduction-of-timeline-for-listing-of-shares-in-public-issue-from-existing-t-6-days-to-t-3-days_75122.html",
+   "published": "2023-08-09",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "asic",
+   "publisher": "Australian Securities and Investments Commission",
+   "document": "Report 540: Investors in initial public offerings",
+   "section": "paras 90-93",
+   "url": "https://download.asic.gov.au/media/4431775/rep540-published-31-august-2017.pdf",
+   "published": "2017-08",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "pmac",
+   "publisher": "SEBI",
+   "document": "PR No. 73/2026: Sub-Group of PMAC to review specified provisions of the ICDR Regulations",
+   "section": "Terms of reference 1-9",
+   "url": "https://www.sebi.gov.in/media-and-notifications/press-releases/nov-2026/sebi-constitutes-a-sub-group-of-pmac-to-review-specified-provisions-of-the-sebi-icdr-regulations-2018_105790.html",
+   "published": "2026-11-16",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "aur",
+   "publisher": "Aureate Tradde Limited (offer document filed with SEBI)",
+   "document": "Prospectus dated May 23, 2026",
+   "section": "The Issue; Objects; Basis for Issue Price; Issue Structure",
+   "url": "https://www.sebi.gov.in/filings/public-issues/may-2026/aureate-tradde-limited-prospectus_101602.html",
+   "published": "2026-05-25",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "gur",
+   "publisher": "Gurunanak Agriculture India Limited (offer document filed with SEBI)",
+   "document": "Prospectus dated September 18, 2025",
+   "section": "Cover; The Issue; Objects; Basis for Issue Price; Issue Structure",
+   "url": "https://www.sebi.gov.in/filings/public-issues/sep-2025/gurunanak-agriculture-india-limited-prospectus_96740.html",
+   "published": "2025-09-19",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "malu",
+   "publisher": "Malu Paper Mills Limited (offer document filed with SEBI)",
+   "document": "Prospectus dated 16 February 2006",
+   "section": "Cover; The Issue; Underwriting; Objects; illustration on pages 33-34; Basis for Issue Price",
+   "url": "https://www.sebi.gov.in/filings/public-issues/feb-2006/malu-paper-mills-ltd_10883.html",
+   "published": "2006-02-27",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "syp",
+   "publisher": "Synoptics Technologies Limited (offer document filed with SEBI)",
+   "document": "SME Prospectus dated June 22, 2023",
+   "section": "Definitions; The Offer; Terms of the Issue",
+   "url": "https://www.sebi.gov.in/filings/public-issues/jun-2023/synoptics-technologies-limited-sme-prospectus_73123.html",
+   "published": "2023-06-22",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "syn1",
+   "publisher": "SEBI",
+   "document": "Interim Order in the matter of Synoptics Technologies Limited",
+   "section": "paras 3-19, 47-49",
+   "url": "https://www.sebi.gov.in/enforcement/orders/may-2025/interim-order-in-the-matter-of-synoptics-technologies-limited_93822.html",
+   "published": "2025-05-06",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "syn2",
+   "publisher": "SEBI",
+   "document": "Confirmatory Order in the matter of Synoptics Technologies Limited",
+   "section": "paras 2, 32-41, 61-66",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2025/confirmatory_order_synoptics.pdf",
+   "published": "2025-10-03",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "var1",
+   "publisher": "SEBI",
+   "document": "Interim Order in the matter of Varyaa Creations Limited (WTM/AB/CFD/CFD-SEC-4/31401/2025-26)",
+   "section": "paras 3-16 and directions",
+   "url": "https://www.sebi.gov.in/enforcement/orders/may-2025/interim-order-in-the-matter-of-varyaa-creations-limited_93924.html",
+   "published": "2025-05-14",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "var2",
+   "publisher": "SEBI",
+   "document": "Revocation Order in the matter of Varyaa Creations Limited (WTM/KV/CFD/CFD-SEC-4/31938/2025-26)",
+   "section": "paras 4-48",
+   "url": "https://www.sebi.gov.in/enforcement/orders/dec-2025/revocation-order-in-the-matter-of-varyaa-creations-limited_98714.html",
+   "published": "2025-12-29",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "sfc",
+   "publisher": "Securities and Futures Commission and Stock Exchange of Hong Kong",
+   "document": "Consultation Paper on Offering Mechanisms",
+   "section": "Background paras 1-3; Appendix 4 paras 9-15",
+   "url": "https://apps.sfc.hk/edistributionWeb/api/consultation/list-content?refNo=97CP4&lang=EN",
+   "published": "1997-06-25",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "hkex",
+   "publisher": "Hong Kong Exchanges and Clearing",
+   "document": "Consultation Paper: Proposals to Optimise IPO Price Discovery and Open Market Requirements",
+   "section": "Box 2, p. 61-62",
+   "url": "https://www.hkex.com.hk/-/media/HKEX-Market/News/Market-Consultations/2016-Present/December-2024-Optimise-IPO-Price/Consultation-Paper/cp202412.pdf",
+   "published": "2024-12",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "own",
+   "publisher": "FinLit",
+   "document": "This document's own worked-example assumptions and day counts (chosen or computed by FinLit; not taken from any outside source)",
+   "section": "Metrics section",
+   "url": "https://finlitventures.com/learn/knowledge/ipo-and-capital-raising/fixed-price-ipos",
+   "published": "2026-12-24",
+   "read": "2026-12-24"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "text": "A fixed-price issuer may print a price or a price band in the draft or offer document and settle the price later, before the prospectus is filed with the Registrar of Companies.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Reg 29(1); Reg 250(1) for SME",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f2",
+   "text": "The prospectus filed with the Registrar of Companies must carry only one price.",
+   "value": 1,
+   "unit": "price",
+   "source": "icdr",
+   "locator": "Reg 29(1); Reg 250(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f3",
+   "text": "The issuer sets the price either in consultation with the lead manager or through book building.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Reg 28(1); Reg 249(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f4",
+   "text": "Book building is defined as a process to elicit demand and assess the price. The definitions list has no separate definition of a fixed-price issue; the Regulations call it an issue made other than through book building.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Reg 2(1)(g); Regs 32(4), 40(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f5",
+   "text": "The front inside cover page must state the type of issuance: book built or fixed price.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A, cover page item (2)(c)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f6",
+   "text": "A Main Board issuer choosing either method must meet Reg 6(1), which asks for net tangible assets of at least ₹3 crore in each of three years.",
+   "value": 3,
+   "unit": "₹ crore",
+   "source": "icdr",
+   "locator": "Reg 6(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f7",
+   "text": "Reg 6(1) also asks for average operating profit of at least ₹15 crore over three years, with a profit in each year.",
+   "value": 15,
+   "unit": "₹ crore",
+   "source": "icdr",
+   "locator": "Reg 6(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f8",
+   "text": "Reg 6(1) also asks for net worth of at least ₹1 crore in each of three years.",
+   "value": 1,
+   "unit": "₹ crore",
+   "source": "icdr",
+   "locator": "Reg 6(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f9",
+   "text": "An issuer that misses Reg 6(1) can come to the Main Board only through book building, with at least 75% of the net offer going to qualified institutional buyers. A fixed price is not open to it.",
+   "value": 75,
+   "unit": "% of net offer",
+   "source": "icdr",
+   "locator": "Reg 6(2)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f10",
+   "text": "In a fixed-price issue the net offer has two parts: at least 50% for retail investors, and the rest for other applicants, institutions included.",
+   "value": 50,
+   "unit": "% of net offer",
+   "source": "icdr",
+   "locator": "Reg 32(4)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f11",
+   "text": "In a Main Board book-built issue under Reg 6(1) retail investors get at least 35% of the net offer.",
+   "value": 35,
+   "unit": "% of net offer",
+   "source": "icdr",
+   "locator": "Reg 32(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f12",
+   "text": "In a Main Board book-built issue under Reg 6(1) institutions get at most 50%.",
+   "value": 50,
+   "unit": "% of net offer",
+   "source": "icdr",
+   "locator": "Reg 32(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f13",
+   "text": "A fixed-price issue has no separate institutional quota. Institutions apply in the remaining half with companies and larger individual applicants.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Reg 32(4)(ii); Reg 253(3)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f14",
+   "text": "If retail applicants are entitled to more than 50% on a proportionate basis, they receive that higher share.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Reg 32(4) Explanation; Reg 253(3) Explanation",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f15",
+   "text": "In an SME fixed-price issue, unsubscribed shares in either half of the net offer may go to applicants in the other. The Main Board proviso refers to clauses (a) and (b), which since the re-lettering of 14 January 2022 are the two groups inside the remaining half.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Reg 253(3) proviso; Reg 32(4) proviso and footnotes 95-96",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f16",
+   "text": "The anchor investor portion exists only in a book-built issue.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Reg 32(3)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f17",
+   "text": "In an SME fixed-price issue at least 50% of the net offer goes to individual investors who apply for the minimum application size.",
+   "value": 50,
+   "unit": "% of net offer",
+   "source": "icdr",
+   "locator": "Reg 253(3)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f18",
+   "text": "The Regulations were notified on 11 September 2018 and came into force on the sixtieth day after publication in the Gazette.",
+   "value": 60,
+   "unit": "days",
+   "source": "icdr18",
+   "locator": "Reg 1(2)",
+   "as_of": "2018-09-11"
+  },
+  {
+   "id": "f19",
+   "text": "The issue price cannot be below the face value of the share.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Reg 29(3); Reg 250(3)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f20",
+   "text": "A lower price may be offered to retail investors or employees, but the gap cannot exceed 10%.",
+   "value": 10,
+   "unit": "%",
+   "source": "icdr",
+   "locator": "Reg 30; Reg 251",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f21",
+   "text": "Employees may be reserved up to 5% of post-issue capital.",
+   "value": 5,
+   "unit": "% of post-issue capital",
+   "source": "icdr",
+   "locator": "Reg 33; Reg 254",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f22",
+   "text": "Shareholders of a listed subsidiary or listed promoter company may be reserved up to 10% of the issue.",
+   "value": 10,
+   "unit": "% of issue",
+   "source": "icdr",
+   "locator": "Reg 33; Reg 254",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f23",
+   "text": "Schedule VI requires a fixed-price issuer to state that the price was determined by the issuer with the lead manager, and justified by them on the basis of the information given.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A, Basis for Issue Price, item (j)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f24",
+   "text": "A book-built issuer must instead state that the price was determined on the basis of book building.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A, Basis for Issue Price, item (i)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f25",
+   "text": "The basis for issue price must show earnings per share, price to earnings, return on net worth and net asset value, with a comparison against listed peers of similar size.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A, Basis for Issue Price, items (a)-(g)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f26",
+   "text": "SEBI's own specimen of that table shows an issue price of ₹520 against a net asset value of ₹46.40 before and ₹94.29 after the issue. The figures are illustrative.",
+   "value": 520,
+   "unit": "₹ per share",
+   "source": "icdr",
+   "locator": "Schedule VI Part A, specimen table",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f27",
+   "text": "While an issue is open, no advertisement may give the impression that it is fully or over-subscribed, or indicate how investors have responded.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Reg 43(4); Reg 264(4)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f28",
+   "text": "The issue must open at least three working days after the prospectus is filed in a fixed-price issue.",
+   "value": 3,
+   "unit": "working days",
+   "source": "icdr",
+   "locator": "Reg 44(2); Reg 265",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f29",
+   "text": "An issue stays open for at least three working days.",
+   "value": 3,
+   "unit": "working days",
+   "source": "icdr",
+   "locator": "Reg 46; Reg 266",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f30",
+   "text": "An issue stays open for at most ten working days.",
+   "value": 10,
+   "unit": "working days",
+   "source": "icdr",
+   "locator": "Reg 46; Reg 266",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f31",
+   "text": "A Main Board issue needs a minimum subscription of 90% of the offer; an offer for sale is excepted.",
+   "value": 90,
+   "unit": "% of offer",
+   "source": "icdr",
+   "locator": "Reg 45(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f32",
+   "text": "If the minimum subscription is not received, the money is refunded within four days of closure.",
+   "value": 4,
+   "unit": "days",
+   "source": "icdr",
+   "locator": "Reg 45(2)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f33",
+   "text": "A Main Board issue needs at least 1,000 allottees.",
+   "value": 1000,
+   "unit": "allottees",
+   "source": "icdr",
+   "locator": "Reg 49(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f34",
+   "text": "An SME issue needs at least 200 allottees at present.",
+   "value": 200,
+   "unit": "allottees",
+   "source": "icdr",
+   "locator": "Reg 268(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f35",
+   "text": "The Main Board minimum application is worth ₹10,000 to ₹15,000.",
+   "value": 10000,
+   "unit": "₹ (lower end; upper end 15,000)",
+   "source": "icdr",
+   "locator": "Reg 47(2)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f36",
+   "text": "On application at least 25% of the issue price must be payable; for an offer for sale the full price is payable.",
+   "value": 25,
+   "unit": "% of issue price",
+   "source": "icdr",
+   "locator": "Reg 47(4)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f37",
+   "text": "The SME minimum application is two lots and must be above ₹2 lakh, under the rule in force on 24 December 2026.",
+   "value": 2,
+   "unit": "lots",
+   "source": "icdr",
+   "locator": "Reg 267(2)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f38",
+   "text": "Applications are accepted only through ASBA, which blocks the money in the bank account.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Reg 35; Reg 256",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f39",
+   "text": "In a Main Board fixed-price issue, underwriting against too few applications is the issuer's choice (Reg 40(1)); an agreement covering shares that fall short because applications are rejected is required (Reg 40(2)). Both are signed before the prospectus is filed.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Reg 40(1)-(2)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f40",
+   "text": "An SME issue must be 100% underwritten under the rule in force.",
+   "value": 100,
+   "unit": "% of offer",
+   "source": "icdr",
+   "locator": "Reg 260(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f41",
+   "text": "The lead manager must underwrite at least 15% of an SME issue on its own account.",
+   "value": 15,
+   "unit": "% of issue",
+   "source": "icdr",
+   "locator": "Reg 260(2)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f42",
+   "text": "An SME issue needs compulsory market making for at least three years from listing.",
+   "value": 3,
+   "unit": "years",
+   "source": "icdr",
+   "locator": "Reg 261(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f43",
+   "text": "The market maker's inventory on the date of allotment is at least 5% of the securities proposed to be listed.",
+   "value": 5,
+   "unit": "% of securities",
+   "source": "icdr",
+   "locator": "Reg 261(4) proviso",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f44",
+   "text": "If shares devolve on underwriters, the lead manager must see that the notice goes out within ten days of closure.",
+   "value": 10,
+   "unit": "days",
+   "source": "icdr",
+   "locator": "Reg 52(6); Reg 271(5) for SME",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f45",
+   "text": "Every retail applicant gets at least the minimum lot, subject to availability; the rest is proportionate.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Reg 49(4); Schedule XIV Part A",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f46",
+   "text": "In SEBI's Example B, 35 lakh retail shares and a 20-share lot can serve 1,75,000 applicants. With 2 lakh applicants, 25,000 get nothing, chosen by lottery.",
+   "value": 175000,
+   "unit": "applicants",
+   "source": "icdr",
+   "locator": "Schedule XIV Part A, Example B (recomputed: 35,00,000/20)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f47",
+   "text": "A monitoring agency is needed on the Main Board when the issue, leaving out any offer for sale, is above ₹100 crore; issues by banks, public financial institutions and insurance companies are outside the rule.",
+   "value": 100,
+   "unit": "₹ crore",
+   "source": "icdr",
+   "locator": "Reg 41(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f48",
+   "text": "A monitoring agency is needed for an SME issue above ₹50 crore, leaving out any offer for sale, with the same exceptions; the figure dates from 8 March 2025.",
+   "value": 50,
+   "unit": "₹ crore",
+   "source": "icdr",
+   "locator": "Reg 262(1) and its footnote",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f49",
+   "text": "Shares list within three working days after the issue closes (T+3).",
+   "value": 3,
+   "unit": "working days",
+   "source": "mc",
+   "locator": "Chapter 11 para 1",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f50",
+   "text": "The basis of allotment is approved by the stock exchange before 9 pm on T+1.",
+   "value": 1,
+   "unit": "working day after closing",
+   "source": "mc",
+   "locator": "Annexure XXIII",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f51",
+   "text": "Money is unblocked and shares are credited on T+2; unblocking is to finish before 4 pm.",
+   "value": 2,
+   "unit": "working days after closing",
+   "source": "mc",
+   "locator": "Annexure XXIII",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f54",
+   "text": "SME lot size falls as price rises: a price above ₹50 up to ₹70 has a 2,000-share lot.",
+   "value": 2000,
+   "unit": "shares",
+   "source": "lot",
+   "locator": "para 2 table",
+   "as_of": "2012-02-21"
+  },
+  {
+   "id": "f55",
+   "text": "A price above ₹70 up to ₹90 has a 1,600-share lot.",
+   "value": 1600,
+   "unit": "shares",
+   "source": "lot",
+   "locator": "para 2 table",
+   "as_of": "2012-02-21"
+  },
+  {
+   "id": "f56",
+   "text": "The SME lot table runs from 10,000 shares at prices up to ₹14 to 100 shares above ₹1,000.",
+   "value": 10000,
+   "unit": "shares (lowest price tier)",
+   "source": "lot",
+   "locator": "para 2 table",
+   "as_of": "2012-02-21"
+  },
+  {
+   "id": "f57",
+   "text": "For a price band that falls in two tiers the higher price decides the lot. A single price raises no such question.",
+   "value": null,
+   "unit": null,
+   "source": "lot",
+   "locator": "para 4",
+   "as_of": "2012-02-21"
+  },
+  {
+   "id": "f58",
+   "text": "From 2010 to 16 November 2021, 305 companies made Main Board IPOs.",
+   "value": 305,
+   "unit": "IPOs",
+   "source": "memo22",
+   "locator": "Table at para 3.2(c)",
+   "as_of": "2021-11-16"
+  },
+  {
+   "id": "f59",
+   "text": "301 of those 305 used book building.",
+   "value": 301,
+   "unit": "IPOs",
+   "source": "memo22",
+   "locator": "Table at para 3.2(c)",
+   "as_of": "2021-11-16"
+  },
+  {
+   "id": "f60",
+   "text": "Only 4 of those 305 used a fixed price.",
+   "value": 4,
+   "unit": "IPOs",
+   "source": "memo22",
+   "locator": "Table at para 3.2(c)",
+   "as_of": "2021-11-16"
+  },
+  {
+   "id": "f61",
+   "text": "That is 1.31% of Main Board IPOs in the period.",
+   "value": 1.31,
+   "unit": "%",
+   "source": "memo22",
+   "locator": "Computed: 4/305",
+   "as_of": "2021-11-16"
+  },
+  {
+   "id": "f62",
+   "text": "In 2010, 64 Main Board IPOs: 62 book-built and 2 fixed-price.",
+   "value": 2,
+   "unit": "fixed-price IPOs",
+   "source": "cp21",
+   "locator": "Table at para 3.1",
+   "as_of": "2010-12-31"
+  },
+  {
+   "id": "f63",
+   "text": "In 2011, 37 Main Board IPOs: 36 book-built and 1 fixed-price.",
+   "value": 1,
+   "unit": "fixed-price IPOs",
+   "source": "cp21",
+   "locator": "Table at para 3.1",
+   "as_of": "2011-12-31"
+  },
+  {
+   "id": "f64",
+   "text": "In 2017, 36 Main Board IPOs: 35 book-built and 1 fixed-price.",
+   "value": 1,
+   "unit": "fixed-price IPOs",
+   "source": "cp21",
+   "locator": "Table at para 3.1",
+   "as_of": "2017-12-31"
+  },
+  {
+   "id": "f65",
+   "text": "SEBI counts no fixed-price Main Board IPO in 2012 to 2016 or in 2018 to 16 November 2021.",
+   "value": 0,
+   "unit": "fixed-price IPOs",
+   "source": "memo22",
+   "locator": "Table at para 3.2(c)",
+   "as_of": "2021-11-16"
+  },
+  {
+   "id": "f66",
+   "text": "The average width of the price band in book-built Main Board IPOs was 8.42% in 2010, 5.09% in 2016, 2.36% in 2017 and 1.75% in 2021 to 16 November; from 2012 to 2016 it was never below 5.09%.",
+   "value": 1.75,
+   "unit": "% (2021, from 8.42 in 2010)",
+   "source": "memo22",
+   "locator": "Table at para 3.2(c)",
+   "as_of": "2021-11-16"
+  },
+  {
+   "id": "f67",
+   "text": "SEBI's paper said a very narrow band can camouflage a fixed-price issue as book-built, which avoids the fixed-price allocation.",
+   "value": null,
+   "unit": null,
+   "source": "cp21",
+   "locator": "para 3.3",
+   "as_of": "2021-10-04"
+  },
+  {
+   "id": "f68",
+   "text": "The paper asked for reform ideas on the fixed-price route because very few issuers had chosen it on the Main Board.",
+   "value": null,
+   "unit": null,
+   "source": "cp21",
+   "locator": "para 4.1.3",
+   "as_of": "2021-10-04"
+  },
+  {
+   "id": "f69",
+   "text": "The 2021 paper says the single price should be disclosed in the red herring prospectus; the Regulations place it in the prospectus filed with the Registrar.",
+   "value": null,
+   "unit": null,
+   "source": "cp21",
+   "locator": "para 2.4, compared with Reg 29(1)",
+   "as_of": "2021-10-04"
+  },
+  {
+   "id": "f70",
+   "text": "In November 2026, 17 IPOs raised ₹12,612 crore.",
+   "value": 12612,
+   "unit": "₹ crore",
+   "source": "bul",
+   "locator": "Primary market review",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f71",
+   "text": "Ten of the November 2026 IPOs were SME issues and seven were Main Board.",
+   "value": 10,
+   "unit": "SME IPOs",
+   "source": "bul",
+   "locator": "Primary market review",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f72",
+   "text": "The average SME IPO in November 2026 raised ₹58 crore, against ₹1,719 crore on the Main Board.",
+   "value": 58,
+   "unit": "₹ crore",
+   "source": "bul",
+   "locator": "Primary market review",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f73",
+   "text": "Underwriting fees averaged 38.41% of issue expenses for NSE SME IPOs in 2025-26, down from 49.52% in 2024-25.",
+   "value": 38.41,
+   "unit": "% of issue expenses",
+   "source": "smecp",
+   "locator": "Underwriting data table",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f74",
+   "text": "Market-making fees averaged 1.58% of issue expenses for NSE SME IPOs in 2025-26.",
+   "value": 1.58,
+   "unit": "% of issue expenses",
+   "source": "smecp",
+   "locator": "Market making data table",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f75",
+   "text": "SEBI's SME decisions of 22 December 2026 assess market capitalisation on the issue price in a fixed-price issue and on the cap price in a book-built one.",
+   "value": null,
+   "unit": null,
+   "source": "board",
+   "locator": "SME framework",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f76",
+   "text": "Before 1992 a company needed the prior consent of the Central Government to raise capital, under the Capital Issues (Control) Act, 1947. SEBI's report says the Act was repealed in May 1992 and companies could then price freely.",
+   "value": null,
+   "unit": null,
+   "source": "ar93",
+   "locator": "p. 3",
+   "as_of": "1993-03-31"
+  },
+  {
+   "id": "f77",
+   "text": "SEBI issued its guidelines for disclosure and investor protection on 11 June 1992.",
+   "value": null,
+   "unit": null,
+   "source": "ar93",
+   "locator": "Primary market section",
+   "as_of": "1993-03-31"
+  },
+  {
+   "id": "f78",
+   "text": "A company charging a premium had to show the price given by the former Controller of Capital Issues formula beside its own.",
+   "value": null,
+   "unit": null,
+   "source": "ar93",
+   "locator": "p. 9",
+   "as_of": "1993-03-31"
+  },
+  {
+   "id": "f79",
+   "text": "In 1992-93 there were 430 public issues that raised ₹5,738 crore.",
+   "value": 5738,
+   "unit": "₹ crore",
+   "source": "ar93",
+   "locator": "Primary market section",
+   "as_of": "1993-03-31"
+  },
+  {
+   "id": "f80",
+   "text": "In 1992-93 underwriting was compulsory for the full public issue, and 90% had to be collected within 120 days.",
+   "value": 90,
+   "unit": "% of issue",
+   "source": "ar93",
+   "locator": "p. 8",
+   "as_of": "1993-03-31"
+  },
+  {
+   "id": "f81",
+   "text": "From March 1994 a company could set the price close to filing with the Registrar. The document sent to SEBI could carry a 20% band; the final document had one price.",
+   "value": 20,
+   "unit": "% band",
+   "source": "pr94",
+   "locator": "whole",
+   "as_of": "1994-03-31"
+  },
+  {
+   "id": "f82",
+   "text": "SEBI's release of 13 October 1995 refers to guidelines of 29 September and 12 October 1995, with a detailed book-building procedure for public issues.",
+   "value": null,
+   "unit": null,
+   "source": "pr95",
+   "locator": "whole",
+   "as_of": "1995-10-13"
+  },
+  {
+   "id": "f83",
+   "text": "In 1997-98 book building was extended from 75% of an issue to the entire issue, for issues of ₹100 crore and above.",
+   "value": 100,
+   "unit": "% of issue",
+   "source": "ar98",
+   "locator": "Primary market policy",
+   "as_of": "1998-03-31"
+  },
+  {
+   "id": "f84",
+   "text": "SEBI's 1997-98 report linked weak subscriptions to over-pricing of issues after free pricing, and to falling prices.",
+   "value": null,
+   "unit": null,
+   "source": "ar98",
+   "locator": "Primary market",
+   "as_of": "1998-03-31"
+  },
+  {
+   "id": "f85",
+   "text": "SEBI's 1998-99 report says many issues sold at high premiums fell below the issue price on listing, some companies could not be traced, and investors stayed away.",
+   "value": null,
+   "unit": null,
+   "source": "ar99",
+   "locator": "Primary market",
+   "as_of": "1999-03-31"
+  },
+  {
+   "id": "f86",
+   "text": "Five IPOs used book building in 1999-2000, the first public issues to do so.",
+   "value": 5,
+   "unit": "IPOs",
+   "source": "ar00",
+   "locator": "Book building",
+   "as_of": "2000-03-31"
+  },
+  {
+   "id": "f87",
+   "text": "In 2000-01 companies without the stipulated net worth or record of distributable profits had to use book building, with 60% to qualified institutional buyers.",
+   "value": 60,
+   "unit": "% to QIBs",
+   "source": "ar01",
+   "locator": "Primary market policy",
+   "as_of": "2001-03-31"
+  },
+  {
+   "id": "f88",
+   "text": "In 2000-01 the time for allotment in book-built issues was cut from 30 days to 15.",
+   "value": 15,
+   "unit": "days",
+   "source": "ar01",
+   "locator": "Primary market policy",
+   "as_of": "2001-03-31"
+  },
+  {
+   "id": "f89",
+   "text": "Under the 2009 text of the older guidelines a price of ₹500 or more allowed a face value below ₹10, but not below ₹1; below ₹500 the face value had to be ₹10.",
+   "value": 500,
+   "unit": "₹ per share",
+   "source": "dip",
+   "locator": "cl 3.7.1",
+   "as_of": "2009-02-24"
+  },
+  {
+   "id": "f90",
+   "text": "Aureate Tradde offered up to 38,98,000 new shares at a fixed ₹70 each on BSE SME.",
+   "value": 70,
+   "unit": "₹ per share",
+   "source": "aur",
+   "locator": "The Issue",
+   "as_of": "2026-05-23"
+  },
+  {
+   "id": "f91",
+   "text": "The issue was worth ₹27.286 crore.",
+   "value": 27.286,
+   "unit": "₹ crore",
+   "source": "aur",
+   "locator": "The Issue (38,98,000 x 70, recomputed)",
+   "as_of": "2026-05-23"
+  },
+  {
+   "id": "f92",
+   "text": "The price was 7 times the ₹10 face value.",
+   "value": 7,
+   "unit": "times face value",
+   "source": "aur",
+   "locator": "Basis for Issue Price",
+   "as_of": "2026-05-23"
+  },
+  {
+   "id": "f93",
+   "text": "The market maker, Giriraj Stock Broking, had 1,96,000 shares reserved, 5.03% of the issue.",
+   "value": 196000,
+   "unit": "shares",
+   "source": "aur",
+   "locator": "Issue Structure",
+   "as_of": "2026-05-23"
+  },
+  {
+   "id": "f94",
+   "text": "Of the net issue of 37,02,000 shares, 18,52,000 were for individuals applying for the minimum size.",
+   "value": 1852000,
+   "unit": "shares",
+   "source": "aur",
+   "locator": "The Issue",
+   "as_of": "2026-05-23"
+  },
+  {
+   "id": "f95",
+   "text": "The other 18,50,000 shares were for all other applicants.",
+   "value": 1850000,
+   "unit": "shares",
+   "source": "aur",
+   "locator": "The Issue",
+   "as_of": "2026-05-23"
+  },
+  {
+   "id": "f96",
+   "text": "The minimum application was 4,000 shares, two lots of 2,000.",
+   "value": 4000,
+   "unit": "shares",
+   "source": "aur",
+   "locator": "Issue Structure",
+   "as_of": "2026-05-23"
+  },
+  {
+   "id": "f97",
+   "text": "At ₹70 that minimum cost ₹2.80 lakh.",
+   "value": 2.8,
+   "unit": "₹ lakh",
+   "source": "aur",
+   "locator": "Computed: 4,000 x 70",
+   "as_of": "2026-05-23"
+  },
+  {
+   "id": "f98",
+   "text": "The document states P/E of 24.73 on 2024-25 earnings per share of ₹2.83.",
+   "value": 24.73,
+   "unit": "times",
+   "source": "aur",
+   "locator": "Basis for Issue Price, items 1-2",
+   "as_of": "2026-05-23"
+  },
+  {
+   "id": "f99",
+   "text": "Net asset value was ₹18.98 a share on 31 December 2025.",
+   "value": 18.98,
+   "unit": "₹ per share",
+   "source": "aur",
+   "locator": "Basis for Issue Price, item 5",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f100",
+   "text": "Objects: ₹10 crore for working capital, ₹9.9275 crore to repay loans and ₹4.0865 crore for general purposes.",
+   "value": 24.014,
+   "unit": "₹ crore (net proceeds)",
+   "source": "aur",
+   "locator": "Objects of the Issue (sum recomputed)",
+   "as_of": "2026-05-23"
+  },
+  {
+   "id": "f101",
+   "text": "Issue expenses were estimated at ₹3.272 crore, 11.99% of the issue.",
+   "value": 11.99,
+   "unit": "% of issue",
+   "source": "aur",
+   "locator": "Public Issue Expenses",
+   "as_of": "2026-05-23"
+  },
+  {
+   "id": "f102",
+   "text": "Underwriting commission, brokerage and selling commission made up ₹2.6726 crore, 81.68% of the expenses.",
+   "value": 81.68,
+   "unit": "% of issue expenses",
+   "source": "aur",
+   "locator": "Public Issue Expenses",
+   "as_of": "2026-05-23"
+  },
+  {
+   "id": "f103",
+   "text": "The issue was 100% underwritten. The lead manager, Corporate Makers Capital, took 15.03%.",
+   "value": 15.03,
+   "unit": "% of issue",
+   "source": "aur",
+   "locator": "Underwriting table",
+   "as_of": "2026-05-23"
+  },
+  {
+   "id": "f104",
+   "text": "The timetable ran from opening on 29 May 2026 to closing on 2 June, allotment on 3 June and trading on 5 June.",
+   "value": 3,
+   "unit": "working days from closing to trading",
+   "source": "aur",
+   "locator": "Issue Programme",
+   "as_of": "2026-05-23"
+  },
+  {
+   "id": "f105",
+   "text": "Gurunanak Agriculture India offered up to 38,40,000 new shares at a fixed ₹75 each on NSE EMERGE.",
+   "value": 75,
+   "unit": "₹ per share",
+   "source": "gur",
+   "locator": "Cover; The Issue",
+   "as_of": "2025-09-18"
+  },
+  {
+   "id": "f106",
+   "text": "The issue was worth ₹28.80 crore.",
+   "value": 28.8,
+   "unit": "₹ crore",
+   "source": "gur",
+   "locator": "The Issue (38,40,000 x 75, recomputed)",
+   "as_of": "2025-09-18"
+  },
+  {
+   "id": "f107",
+   "text": "The market maker, Anant Securities, had 1,92,000 shares reserved, 5% of the issue.",
+   "value": 192000,
+   "unit": "shares",
+   "source": "gur",
+   "locator": "The Issue; Issue Structure",
+   "as_of": "2025-09-18"
+  },
+  {
+   "id": "f108",
+   "text": "The net issue of 36,48,000 shares was split equally: 18,24,000 for minimum-size individuals and 18,24,000 for others.",
+   "value": 1824000,
+   "unit": "shares each",
+   "source": "gur",
+   "locator": "The Issue",
+   "as_of": "2025-09-18"
+  },
+  {
+   "id": "f109",
+   "text": "The minimum application was 3,200 shares, two lots of 1,600.",
+   "value": 3200,
+   "unit": "shares",
+   "source": "gur",
+   "locator": "Issue Structure",
+   "as_of": "2025-09-18"
+  },
+  {
+   "id": "f110",
+   "text": "At ₹75 that minimum cost ₹2.40 lakh.",
+   "value": 2.4,
+   "unit": "₹ lakh",
+   "source": "gur",
+   "locator": "Computed: 3,200 x 75",
+   "as_of": "2025-09-18"
+  },
+  {
+   "id": "f111",
+   "text": "Objects: ₹17.0671 crore for a harvester plant, ₹6.7689 crore working capital, ₹2.964 crore issue expenses and ₹2 crore general purposes.",
+   "value": 28.8,
+   "unit": "₹ crore (total)",
+   "source": "gur",
+   "locator": "Schedule of estimated utilisation (sum recomputed)",
+   "as_of": "2025-09-18"
+  },
+  {
+   "id": "f112",
+   "text": "Issue expenses were 10.29% of the issue.",
+   "value": 10.29,
+   "unit": "% of issue",
+   "source": "gur",
+   "locator": "Objects of the Issue",
+   "as_of": "2025-09-18"
+  },
+  {
+   "id": "f113",
+   "text": "Finshore Management Services was lead manager and underwrote the whole issue.",
+   "value": 100,
+   "unit": "% of issue",
+   "source": "gur",
+   "locator": "Underwriter table",
+   "as_of": "2025-09-18"
+  },
+  {
+   "id": "f114",
+   "text": "The document states P/E of 10.11 on 2024-25 earnings per share of ₹7.42.",
+   "value": 10.11,
+   "unit": "times",
+   "source": "gur",
+   "locator": "Basis for Issue Price, items 1-2",
+   "as_of": "2025-09-18"
+  },
+  {
+   "id": "f115",
+   "text": "Net asset value was ₹15.04 a share before the issue and ₹34.23 after it.",
+   "value": 34.23,
+   "unit": "₹ per share (after issue)",
+   "source": "gur",
+   "locator": "Basis for Issue Price, item 4",
+   "as_of": "2025-09-18"
+  },
+  {
+   "id": "f116",
+   "text": "The issue ran from 24 to 26 September 2025, with trading planned for 1 October.",
+   "value": null,
+   "unit": null,
+   "source": "gur",
+   "locator": "Issue Programme",
+   "as_of": "2025-09-18"
+  },
+  {
+   "id": "f117",
+   "text": "Malu Paper Mills offered 66,67,000 shares at a fixed ₹30 each, for listing on BSE and NSE.",
+   "value": 30,
+   "unit": "₹ per share",
+   "source": "malu",
+   "locator": "Cover",
+   "as_of": "2006-02-16"
+  },
+  {
+   "id": "f118",
+   "text": "The issue was worth ₹20.001 crore.",
+   "value": 20.001,
+   "unit": "₹ crore",
+   "source": "malu",
+   "locator": "Cover (recomputed)",
+   "as_of": "2006-02-16"
+  },
+  {
+   "id": "f119",
+   "text": "10,00,000 shares were reserved: 5,00,000 for NRIs and foreign institutions and 5,00,000 for mutual funds, development institutions and banks.",
+   "value": 1000000,
+   "unit": "shares",
+   "source": "malu",
+   "locator": "The Issue",
+   "as_of": "2006-02-16"
+  },
+  {
+   "id": "f120",
+   "text": "Of the net offer of 56,67,000 shares at least 28,33,500 were for retail investors.",
+   "value": 2833500,
+   "unit": "shares",
+   "source": "malu",
+   "locator": "The Issue",
+   "as_of": "2006-02-16"
+  },
+  {
+   "id": "f121",
+   "text": "The minimum application was 200 shares, or ₹6,000, all payable on application.",
+   "value": 200,
+   "unit": "shares",
+   "source": "malu",
+   "locator": "Terms of the Issue (₹6,000 computed: 200 x 30)",
+   "as_of": "2006-02-16"
+  },
+  {
+   "id": "f122",
+   "text": "One underwriter, Microsec Capital, covered the full ₹20.001 crore under an agreement of 8 February 2006.",
+   "value": 20.001,
+   "unit": "₹ crore",
+   "source": "malu",
+   "locator": "Underwriting Agreement",
+   "as_of": "2006-02-16"
+  },
+  {
+   "id": "f123",
+   "text": "The money was for a ₹70.002 crore newsprint and paper project at Nagpur; ₹45 crore was to come from term loans.",
+   "value": 70.002,
+   "unit": "₹ crore",
+   "source": "malu",
+   "locator": "Objects of the Issue; Means of Finance",
+   "as_of": "2006-02-16"
+  },
+  {
+   "id": "f124",
+   "text": "Issue expenses were estimated at ₹2.002 crore, about 10% of the issue.",
+   "value": 2.002,
+   "unit": "₹ crore",
+   "source": "malu",
+   "locator": "Objects of the Issue (share computed)",
+   "as_of": "2006-02-16"
+  },
+  {
+   "id": "f125",
+   "text": "The document states P/E of 6.58 on annualised nine-month earnings, against an industry average of 10.60.",
+   "value": 6.58,
+   "unit": "times",
+   "source": "malu",
+   "locator": "Basis for Issue Price",
+   "as_of": "2006-02-16"
+  },
+  {
+   "id": "f126",
+   "text": "Its worked example shows retail demand of 4,16,52,450 shares out of 6,24,50,340. Retail then gets 66.70% of the net offer, or 37,79,714 shares, more than the 50% floor.",
+   "value": 66.7,
+   "unit": "% of net offer",
+   "source": "malu",
+   "locator": "Basis of Allotment, illustration (recomputed)",
+   "as_of": "2006-02-16"
+  },
+  {
+   "id": "f127",
+   "text": "The issue opened on 6 March 2006 and closed on 10 March. Allotment was to be made within 30 days of closing.",
+   "value": 30,
+   "unit": "days",
+   "source": "malu",
+   "locator": "Cover; Terms of the Issue",
+   "as_of": "2006-02-16"
+  },
+  {
+   "id": "f128",
+   "text": "Synoptics Technologies sold 22,80,000 shares at a fixed ₹237 on NSE EMERGE and raised ₹54.04 crore.",
+   "value": 54.04,
+   "unit": "₹ crore",
+   "source": "syn1",
+   "locator": "para 4 table (recomputed)",
+   "as_of": "2023-07-05"
+  },
+  {
+   "id": "f129",
+   "text": "₹35.08 crore was new shares and ₹18.96 crore was a sale by two promoters.",
+   "value": 35.08,
+   "unit": "₹ crore fresh issue",
+   "source": "syn1",
+   "locator": "para 4",
+   "as_of": "2023-07-05"
+  },
+  {
+   "id": "f130",
+   "text": "Its lot was 600 shares.",
+   "value": 600,
+   "unit": "shares",
+   "source": "syp",
+   "locator": "Definitions, Lot Size",
+   "as_of": "2023-06-22"
+  },
+  {
+   "id": "f131",
+   "text": "Its market maker had 1,14,000 shares reserved.",
+   "value": 114000,
+   "unit": "shares",
+   "source": "syp",
+   "locator": "Definitions, Market Maker Reservation Portion",
+   "as_of": "2023-06-22"
+  },
+  {
+   "id": "f132",
+   "text": "Retail demand was 0.20, 0.51 and 0.78 times on the first three days and 2.54 times on the fourth.",
+   "value": 2.54,
+   "unit": "times (fourth day)",
+   "source": "syn1",
+   "locator": "paras 6-7",
+   "as_of": "2023-07-05"
+  },
+  {
+   "id": "f134",
+   "text": "Large third-day bids came from entities that had bid in both categories, and were later cancelled. SEBI said they appeared to create an impression of heightened interest.",
+   "value": null,
+   "unit": null,
+   "source": "syn1",
+   "locator": "paras 6-7",
+   "as_of": "2025-05-06"
+  },
+  {
+   "id": "f136",
+   "text": "SEBI confirmed its interim directions on 3 October 2025. It called its observations tentative, pending a detailed investigation.",
+   "value": null,
+   "unit": null,
+   "source": "syn2",
+   "locator": "paras 63-65",
+   "as_of": "2025-10-03"
+  },
+  {
+   "id": "f137",
+   "text": "Varyaa Creations sold 13,40,000 shares at a fixed ₹150 on BSE SME and raised ₹20.10 crore.",
+   "value": 20.1,
+   "unit": "₹ crore",
+   "source": "var1",
+   "locator": "para 3 table (recomputed)",
+   "as_of": "2024-04-25"
+  },
+  {
+   "id": "f138",
+   "text": "It was subscribed 3.45 times by retail, 3.47 times by non-retail, once by the market maker and 3.33 times overall.",
+   "value": 3.33,
+   "unit": "times (overall)",
+   "source": "var1",
+   "locator": "para 3 table",
+   "as_of": "2024-04-25"
+  },
+  {
+   "id": "f139",
+   "text": "The issue was open from 22 to 25 April 2024 and listed on 30 April 2024.",
+   "value": null,
+   "unit": null,
+   "source": "var1",
+   "locator": "para 3 table",
+   "as_of": "2024-04-30"
+  },
+  {
+   "id": "f140",
+   "text": "Objects: ₹5.50 crore for a showroom, ₹10 crore inventory, ₹4 crore general purposes and ₹0.60 crore expenses.",
+   "value": 20.1,
+   "unit": "₹ crore (total)",
+   "source": "var1",
+   "locator": "Objects table (sum recomputed)",
+   "as_of": "2024-04-25"
+  },
+  {
+   "id": "f141",
+   "text": "₹14 crore went from escrow straight to three entities. The order describes it in one place as more than 70% and in another as close to 75% of the proceeds; ₹14 crore of ₹20.10 crore is 69.65% (FinLit's calculation). The order also records that the company received the whole ₹14 crore back.",
+   "value": 14,
+   "unit": "₹ crore",
+   "source": "var2",
+   "locator": "paras 6 and 14; 35-37",
+   "as_of": "2024-04-30"
+  },
+  {
+   "id": "f142",
+   "text": "On 29 December 2025 SEBI vacated the interim directions. The order says the company showed that it had received the entire ₹14 crore back, the larger part before the interim order, and had rebutted the prima facie finding of diversion. Some questions were kept open; its observations are tentative and a detailed investigation was in progress on that date.",
+   "value": null,
+   "unit": null,
+   "source": "var2",
+   "locator": "paras 34-48",
+   "as_of": "2025-12-29"
+  },
+  {
+   "id": "f143",
+   "text": "Hong Kong: until 1993 most new listings used fixed-price offers by subscription.",
+   "value": null,
+   "unit": null,
+   "source": "hkex",
+   "locator": "Box 2, p. 61",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f144",
+   "text": "Hong Kong: in a fixed-price public offer the shares are priced and underwritten before the subscription period, and applicants pay in full. Underwriters buy what the public does not take.",
+   "value": null,
+   "unit": null,
+   "source": "sfc",
+   "locator": "Background para 2; Appendix 4 para 15",
+   "as_of": "1997-06-25"
+  },
+  {
+   "id": "f145",
+   "text": "Hong Kong: from July 1993 large offers combined a public tranche with an international placing. That mix became the common structure.",
+   "value": null,
+   "unit": null,
+   "source": "hkex",
+   "locator": "Box 2, p. 62",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f146",
+   "text": "Hong Kong: allocation in a fixed-price public offer takes no account of who the investor is; in book building the lead manager has full discretion.",
+   "value": null,
+   "unit": null,
+   "source": "sfc",
+   "locator": "Appendix 4 para 13",
+   "as_of": "1997-06-25"
+  },
+  {
+   "id": "f147",
+   "text": "United Kingdom: the older firm commitment model, where the bank buys all the shares and resells them at a stated price, has largely been replaced by book building.",
+   "value": null,
+   "unit": null,
+   "source": "fca",
+   "locator": "para 2.12",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f148",
+   "text": "Australia: many offers set the price through an institutional bookbuild two to three days before the prospectus is lodged, so the retail offer opens at a known price.",
+   "value": null,
+   "unit": null,
+   "source": "asic",
+   "locator": "para 90",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f149",
+   "text": "Spain: early IPOs were sold at a price set before the offer began and printed in the prospectus. After a decree of 27 March 1992 offers moved to hybrid book building.",
+   "value": null,
+   "unit": null,
+   "source": "ecb",
+   "locator": "Institutional background",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f150",
+   "text": "Malu illustration: retail investors apply for 4,16,52,450 shares and others for 2,07,97,890, in all 6,24,50,340; the categories are covered 14.70 and 7.34 times and the whole 11.02 times; others are 33.30% of demand and get 18,87,286 shares.",
+   "value": 11.02,
+   "unit": "times",
+   "source": "malu",
+   "locator": "Basis of Allotment, illustration, page 33",
+   "as_of": "2006-02-16"
+  },
+  {
+   "id": "f151",
+   "text": "Malu illustration: applicants for 3,200, 2,200 and 600 shares are entitled to 290.38 (rounded to 290), 199.64 (rounded to 200) and 54.45 shares (below the minimum of 200, so by draw of lots).",
+   "value": 290,
+   "unit": "shares",
+   "source": "malu",
+   "locator": "Basis of Allotment, illustration, page 34",
+   "as_of": "2006-02-16"
+  },
+  {
+   "id": "f152",
+   "text": "Final subscription in Synoptics Technologies was 2.24 times for retail and 0.88 times for non-retail investors.",
+   "value": 2.24,
+   "unit": "times",
+   "source": "syn1",
+   "locator": "para 4, table",
+   "as_of": "2023-07-05"
+  },
+  {
+   "id": "f153",
+   "text": "FinLit's calculation: 305 less the 64, 37 and 36 IPOs of 2010, 2011 and 2017 leaves 168 Main Board IPOs in 2012 to 2016 and 2018 to 16 November 2021, all book-built.",
+   "value": 168,
+   "unit": "IPOs",
+   "source": "memo22",
+   "locator": "Table at para 3.2(c)",
+   "as_of": "2021-11-16"
+  },
+  {
+   "id": "f154",
+   "text": "FinLit's count: from the prospectus of 23 May 2026 to planned trading on 5 June 2026 is 13 days (Aureate Tradde).",
+   "value": 13,
+   "unit": "days",
+   "source": "aur",
+   "locator": "Cover; issue timetable",
+   "as_of": "2026-05-23"
+  },
+  {
+   "id": "f155",
+   "text": "FinLit's count: from the prospectus of 18 September 2025 to planned trading on 1 October 2025 is 13 days (Gurunanak Agriculture India).",
+   "value": 13,
+   "unit": "days",
+   "source": "gur",
+   "locator": "Cover; issue timetable",
+   "as_of": "2025-09-18"
+  },
+  {
+   "id": "f156",
+   "text": "FinLit's count: from the prospectus of 22 June 2023 to trading on 13 July 2023 is 21 days (Synoptics Technologies; issue open 30 June to 5 July 2023).",
+   "value": 21,
+   "unit": "days",
+   "source": "syn1",
+   "locator": "para 4, table",
+   "as_of": "2023-07-13"
+  },
+  {
+   "id": "f157",
+   "text": "FinLit's count: from the prospectus of 16 February 2006 to closing on 10 March 2006 is 22 days, and 30 more days for allotment make 52 (Malu Paper Mills).",
+   "value": 52,
+   "unit": "days",
+   "source": "malu",
+   "locator": "Cover; issue programme",
+   "as_of": "2006-02-16"
+  },
+  {
+   "id": "f158",
+   "text": "Assumption chosen for the example, not a real issue: a Main Board offer of 50,00,000 new shares at ₹100, with valid applications for 44,00,000; 90% of the offer is 45,00,000 shares; an alternative price of ₹95 is mentioned.",
+   "value": 5000000,
+   "unit": "shares (assumed)",
+   "source": "own",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f159",
+   "text": "FinLit's rounding: the 2025 and 2026 issues read here were about ₹29 crore and ₹27 crore.",
+   "value": 27,
+   "unit": "₹ crore",
+   "source": "aur",
+   "locator": "rounded from ₹28.80 crore and ₹27.286 crore",
+   "as_of": "2026-05-23"
+  },
+  {
+   "id": "f160",
+   "text": "Two public replies asked for the fixed-price allocation to be brought into line with book building. SEBI's board paper said it may not be prudent to alter it, and that SEBI may revisit these requirements at a future date.",
+   "value": 2,
+   "unit": "replies",
+   "source": "memo22",
+   "locator": "para 3.4(a)(iii) and (b)(ii)-(iii)",
+   "as_of": "2022-01-17"
+  },
+  {
+   "id": "f161",
+   "text": "SEBI's paper of October 2021 says that the unsubscribed portion of the retail or non-institutional group can be allocated to applicants in any other category.",
+   "value": null,
+   "unit": "",
+   "source": "cp21",
+   "locator": "para 2.10",
+   "as_of": "2021-10-04"
+  },
+  {
+   "id": "f162",
+   "text": "The guidelines that preceded the regulations allowed one price in the final offer document, set aside a minimum of 50% of the net offer for retail investors, and let either half's unsubscribed portion go to the other.",
+   "value": 50,
+   "unit": "%",
+   "source": "dip",
+   "locator": "Clauses 3.5.6 and 7.6.1.2.1",
+   "as_of": "2009-02-24"
+  },
+  {
+   "id": "f163",
+   "text": "Since 21 November 2022 the basis for issue price also has to give key performance indicators, approved by the audit committee and certified, and the price per share in earlier issues and sales of the company's shares (start worded for issues with a red herring prospectus).",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Schedule VI Part A, Basis for Issue Price, items (3)-(4), footnote 678",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f164",
+   "text": "If an underwriter or nominated investor of an SME issue fails, the lead manager fulfils the underwriting obligations.",
+   "value": null,
+   "unit": "",
+   "source": "icdr",
+   "locator": "Reg 260(5)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f165",
+   "text": "Until 2 January 2026 the lead merchant banker had to accept at least 5% of the underwriting or ₹25 lakh, whichever was less, or arrange for an associated merchant banker to take it. The regulation substituted from 3 January 2026 has no such minimum.",
+   "value": 5,
+   "unit": "%",
+   "source": "mb",
+   "locator": "Reg 22 and footnote 81",
+   "as_of": "2026-01-03"
+  },
+  {
+   "id": "f166",
+   "text": "The interim order (para 49) restrained Synoptics Technologies, Jatin Shah, Jagmohan Manilal Shah and Janvi Jatin Shah from the securities market and barred First Overseas Capital from new merchant banking assignments. The Securities Appellate Tribunal stayed it as to the company and promoters on 18 June 2025, on their undertaking, and as to the lead manager on 31 July 2025.",
+   "value": null,
+   "unit": "",
+   "source": "syn2",
+   "locator": "paras 2, 32-33",
+   "as_of": "2025-10-03"
+  },
+  {
+   "id": "f167",
+   "text": "The company and promoters of Synoptics Technologies deny any fraudulent and manipulative practice; First Overseas Capital says it acted only on the company's written instructions. SEBI found that they had failed to satisfactorily rebut its prima facie findings.",
+   "value": null,
+   "unit": "",
+   "source": "syn2",
+   "locator": "paras 38(a), 41(c), 61",
+   "as_of": "2025-10-03"
+  },
+  {
+   "id": "f168",
+   "text": "Varyaa Creations says that the payments were advances for gold and jewellery, returned because it cancelled the orders over quality. It and the lead manager say that the label of issue expenses was the lead manager's error.",
+   "value": null,
+   "unit": "",
+   "source": "var2",
+   "locator": "paras 20(c)-(e), 22(e)-(f)",
+   "as_of": "2025-12-29"
+  },
+  {
+   "id": "f169",
+   "text": "Underwriting fees averaged 33.99% of issue expenses for BSE SME IPOs in 2025-26, up from 32.20% in 2024-25.",
+   "value": 33.99,
+   "unit": "%",
+   "source": "smecp",
+   "locator": "Underwriting, cost analysis",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f170",
+   "text": "Net asset value after the issue is stated as ₹34.29 a share.",
+   "value": 34.29,
+   "unit": "₹",
+   "source": "aur",
+   "locator": "Basis for Issue Price, item 5",
+   "as_of": "2026-05-23"
+  },
+  {
+   "id": "f171",
+   "text": "Synoptics Technologies: SEBI's first finding was that the lead manager, acting in concert with the company, siphoned off a substantial portion of the issue proceeds.",
+   "value": null,
+   "unit": "",
+   "source": "syn1",
+   "locator": "Para 47",
+   "as_of": "2025-05-06"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "c1",
+   "fn": "amount_for",
+   "args": {
+    "units": 4000,
+    "per_unit": 70
+   },
+   "key": "",
+   "result": 280000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,80,000"
+  },
+  {
+   "id": "c2",
+   "fn": "amount_for",
+   "args": {
+    "units": 3200,
+    "per_unit": 75
+   },
+   "key": "",
+   "result": 240000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,40,000"
+  },
+  {
+   "id": "c3",
+   "fn": "amount_for",
+   "args": {
+    "units": 200,
+    "per_unit": 30
+   },
+   "key": "",
+   "result": 6000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹6,000"
+  },
+  {
+   "id": "c4",
+   "fn": "amount_for",
+   "args": {
+    "units": 3898000,
+    "per_unit": 70
+   },
+   "key": "",
+   "result": 272860000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹27,28,60,000"
+  },
+  {
+   "id": "c5",
+   "fn": "amount_for",
+   "args": {
+    "units": 3840000,
+    "per_unit": 75
+   },
+   "key": "",
+   "result": 288000000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹28,80,00,000"
+  },
+  {
+   "id": "c6",
+   "fn": "amount_for",
+   "args": {
+    "units": 6667000,
+    "per_unit": 30
+   },
+   "key": "",
+   "result": 200010000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹20,00,10,000"
+  },
+  {
+   "id": "c7",
+   "fn": "amount_for",
+   "args": {
+    "units": 3898000,
+    "per_unit": 1
+   },
+   "key": "",
+   "result": 3898000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹38,98,000"
+  },
+  {
+   "id": "c8",
+   "fn": "pe",
+   "args": {
+    "price": 70,
+    "eps": 2.83
+   },
+   "key": "",
+   "result": 24.734982,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "24.73 times"
+  },
+  {
+   "id": "c9",
+   "fn": "pe",
+   "args": {
+    "price": 75,
+    "eps": 7.42
+   },
+   "key": "",
+   "result": 10.107817,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "10.11 times"
+  },
+  {
+   "id": "c10",
+   "fn": "ratio",
+   "args": {
+    "part": 70,
+    "whole": 18.98
+   },
+   "key": "",
+   "result": 3.688093,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "3.69 times"
+  },
+  {
+   "id": "c11",
+   "fn": "ratio",
+   "args": {
+    "part": 75,
+    "whole": 15.04
+   },
+   "key": "",
+   "result": 4.986702,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "4.99 times"
+  },
+  {
+   "id": "c12",
+   "fn": "ratio",
+   "args": {
+    "part": 75,
+    "whole": 34.23
+   },
+   "key": "",
+   "result": 2.19106,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "2.19 times"
+  },
+  {
+   "id": "c13",
+   "fn": "ratio",
+   "args": {
+    "part": 3.272,
+    "whole": 27.286
+   },
+   "key": "",
+   "result": 0.119915,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "11.99%"
+  },
+  {
+   "id": "c14",
+   "fn": "ratio",
+   "args": {
+    "part": 2.964,
+    "whole": 28.8
+   },
+   "key": "",
+   "result": 0.102917,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "10.29%"
+  },
+  {
+   "id": "c15",
+   "fn": "ratio",
+   "args": {
+    "part": 2.002,
+    "whole": 20.001
+   },
+   "key": "",
+   "result": 0.100095,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "10.01%"
+  },
+  {
+   "id": "c16",
+   "fn": "ratio",
+   "args": {
+    "part": 1852000,
+    "whole": 3702000
+   },
+   "key": "",
+   "result": 0.50027,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "50.03%"
+  },
+  {
+   "id": "c17",
+   "fn": "ratio",
+   "args": {
+    "part": 1852000,
+    "whole": 4000
+   },
+   "key": "",
+   "result": 463.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "463"
+  },
+  {
+   "id": "c18",
+   "fn": "ratio",
+   "args": {
+    "part": 1824000,
+    "whole": 3200
+   },
+   "key": "",
+   "result": 570.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "570"
+  },
+  {
+   "id": "c19",
+   "fn": "ratio",
+   "args": {
+    "part": 4,
+    "whole": 305
+   },
+   "key": "",
+   "result": 0.013115,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "1.31%"
+  },
+  {
+   "id": "c20",
+   "fn": "ratio",
+   "args": {
+    "part": 70,
+    "whole": 34.29
+   },
+   "key": "",
+   "result": 2.041411,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "2.04 times"
+  },
+  {
+   "id": "c21",
+   "fn": "subscription_times",
+   "args": {
+    "bid_shares": 41652450,
+    "offered_shares": 2833500
+   },
+   "key": "",
+   "result": 14.7,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "14.70 times"
+  },
+  {
+   "id": "c22",
+   "fn": "less",
+   "args": {
+    "amount": 62450340,
+    "minus": 41652450
+   },
+   "key": "",
+   "result": 20797890.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "2,07,97,890"
+  },
+  {
+   "id": "c23",
+   "fn": "subscription_times",
+   "args": {
+    "bid_shares": 20797890,
+    "offered_shares": 2833500
+   },
+   "key": "",
+   "result": 7.34,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "7.34 times"
+  },
+  {
+   "id": "c24",
+   "fn": "subscription_times",
+   "args": {
+    "bid_shares": 62450340,
+    "offered_shares": 5667000
+   },
+   "key": "",
+   "result": 11.02,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "11.02 times"
+  },
+  {
+   "id": "c25",
+   "fn": "ratio",
+   "args": {
+    "part": 41652450,
+    "whole": 62450340
+   },
+   "key": "",
+   "result": 0.666969,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "66.70%"
+  },
+  {
+   "id": "c26",
+   "fn": "ratio",
+   "args": {
+    "part": 41652450,
+    "whole": 11.02
+   },
+   "key": "",
+   "result": 3779714.1561,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "37,79,714"
+  },
+  {
+   "id": "c27",
+   "fn": "less",
+   "args": {
+    "amount": 5667000,
+    "minus": 3779714
+   },
+   "key": "",
+   "result": 1887286.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "18,87,286"
+  },
+  {
+   "id": "c28",
+   "fn": "ratio",
+   "args": {
+    "part": 3200,
+    "whole": 11.02
+   },
+   "key": "",
+   "result": 290.381125,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "290.38"
+  },
+  {
+   "id": "c29",
+   "fn": "ratio",
+   "args": {
+    "part": 2200,
+    "whole": 11.02
+   },
+   "key": "",
+   "result": 199.637024,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "199.64"
+  },
+  {
+   "id": "c30",
+   "fn": "ratio",
+   "args": {
+    "part": 600,
+    "whole": 11.02
+   },
+   "key": "",
+   "result": 54.446461,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "54.45"
+  },
+  {
+   "id": "c31",
+   "fn": "less",
+   "args": {
+    "amount": 3779714,
+    "minus": 2833500
+   },
+   "key": "",
+   "result": 946214.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "9,46,214"
+  },
+  {
+   "id": "c32",
+   "fn": "subscription_times",
+   "args": {
+    "bid_shares": 4400000,
+    "offered_shares": 5000000
+   },
+   "key": "",
+   "result": 0.88,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.88 times"
+  },
+  {
+   "id": "c33",
+   "fn": "amount_for",
+   "args": {
+    "units": 4400000,
+    "per_unit": 100
+   },
+   "key": "",
+   "result": 440000000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹44,00,00,000"
+  },
+  {
+   "id": "c34",
+   "fn": "less",
+   "args": {
+    "amount": 5000000,
+    "minus": 4400000
+   },
+   "key": "",
+   "result": 600000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "6,00,000"
+  },
+  {
+   "id": "c35",
+   "fn": "ratio",
+   "args": {
+    "part": 3500000,
+    "whole": 20
+   },
+   "key": "",
+   "result": 175000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,75,000"
+  },
+  {
+   "id": "c36",
+   "fn": "less",
+   "args": {
+    "amount": 200000,
+    "minus": 175000
+   },
+   "key": "",
+   "result": 25000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "25,000"
+  },
+  {
+   "id": "c37",
+   "fn": "ratio",
+   "args": {
+    "part": 14,
+    "whole": 20.1
+   },
+   "key": "",
+   "result": 0.696517,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "69.65%"
+  },
+  {
+   "id": "c38",
+   "fn": "ratio",
+   "args": {
+    "part": 5738,
+    "whole": 430
+   },
+   "key": "",
+   "result": 13.344186,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹13.34 crore"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "A company can go to the Main Board at a fixed price only if it meets the three-year asset, profit and net worth tests.",
+   "instrument": "ICDR Reg 6(1)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r2",
+   "rule": "A company that misses those tests must use book building, with at least 75% to institutions.",
+   "instrument": "ICDR Reg 6(2)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r3",
+   "rule": "A fixed-price issuer may settle the price after the draft but before the prospectus goes to the Registrar.",
+   "instrument": "ICDR Reg 29(1), 250(1)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r4",
+   "rule": "The prospectus filed with the Registrar carries one price only.",
+   "instrument": "ICDR Reg 29(1), 250(1)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r5",
+   "rule": "The final price cannot be below face value.",
+   "instrument": "ICDR Reg 29(3), 250(3)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r6",
+   "rule": "In a Main Board fixed-price issue at least half the net offer goes to retail investors.",
+   "instrument": "ICDR Reg 32(4)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r7",
+   "rule": "In an SME fixed-price issue at least half the net offer goes to small individual applicants.",
+   "instrument": "ICDR Reg 253(3), inserted by amendment",
+   "effective": "2018-12-31",
+   "source": "icdr"
+  },
+  {
+   "id": "r8",
+   "rule": "For SME issues that half is now for individual investors who apply for the minimum application size.",
+   "instrument": "ICDR Reg 253(3), as amended",
+   "effective": "2025-03-08",
+   "source": "icdr"
+  },
+  {
+   "id": "r9",
+   "rule": "Applications are made only through ASBA.",
+   "instrument": "ICDR Reg 35, 256",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r10",
+   "rule": "A Main Board fixed-price issuer that wants cover for too few applications signs an underwriting agreement before filing the prospectus.",
+   "instrument": "ICDR Reg 40(1), as substituted",
+   "effective": "2023-05-23",
+   "source": "icdr"
+  },
+  {
+   "id": "r11",
+   "rule": "A Main Board fixed-price issuer signs an underwriting agreement for shares that fall short because applications are rejected, at not less than the issue price, and discloses it in the prospectus.",
+   "instrument": "ICDR Reg 40(2), as substituted",
+   "effective": "2023-05-23",
+   "source": "icdr"
+  },
+  {
+   "id": "r12",
+   "rule": "An SME issue is 100% underwritten, with the lead manager taking at least 15%.",
+   "instrument": "ICDR Reg 260(1)-(2)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r13",
+   "rule": "An SME issue has compulsory market making for at least three years from listing.",
+   "instrument": "ICDR Reg 261",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r14",
+   "rule": "The issue opens at least three working days after the prospectus is filed.",
+   "instrument": "ICDR Reg 44(2), 265",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r15",
+   "rule": "A pre-issue advertisement is published after the prospectus is filed in a fixed-price issue.",
+   "instrument": "ICDR Reg 43(1), 264(1), as amended",
+   "effective": "2025-03-08",
+   "source": "icdr"
+  },
+  {
+   "id": "r16",
+   "rule": "No advertisement during the issue may indicate investor response.",
+   "instrument": "ICDR Reg 43(4), 264(4)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r17",
+   "rule": "A Main Board issue, other than an offer for sale, must receive at least 90% of the offer.",
+   "instrument": "ICDR Reg 45(1)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r18",
+   "rule": "If it does not, money is refunded within four days of closing.",
+   "instrument": "ICDR Reg 45(2), as amended",
+   "effective": "2022-01-14",
+   "source": "icdr"
+  },
+  {
+   "id": "r19",
+   "rule": "An issue stays open for three to ten working days.",
+   "instrument": "ICDR Reg 46, 266",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r20",
+   "rule": "In a disruption the period can be extended by at least one working day (earlier three).",
+   "instrument": "ICDR Reg 46, 266, as amended",
+   "effective": "2024-05-18",
+   "source": "icdr"
+  },
+  {
+   "id": "r21",
+   "rule": "The Main Board minimum application is worth ₹10,000 to ₹15,000.",
+   "instrument": "ICDR Reg 47(2)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r22",
+   "rule": "The SME minimum application is two lots, above ₹2 lakh.",
+   "instrument": "ICDR Reg 267(2), as amended",
+   "effective": "2025-03-08",
+   "source": "icdr"
+  },
+  {
+   "id": "r23",
+   "rule": "An SME issue needs at least 200 allottees.",
+   "instrument": "ICDR Reg 268(1), as amended",
+   "effective": "2025-03-08",
+   "source": "icdr"
+  },
+  {
+   "id": "r24",
+   "rule": "A Main Board issue needs at least 1,000 allottees.",
+   "instrument": "ICDR Reg 49(1)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r25",
+   "rule": "SME draft offer documents are open for public comment for 21 days.",
+   "instrument": "ICDR Reg 247, as amended",
+   "effective": "2025-03-08",
+   "source": "icdr"
+  },
+  {
+   "id": "r26",
+   "rule": "SME shares are sold in standard lots that depend on price.",
+   "instrument": "SEBI circular CIR/MRD/DSA/06/2012",
+   "effective": "2012-02-21",
+   "source": "lot"
+  },
+  {
+   "id": "r28",
+   "rule": "Shares list within three working days of closing, for issues opening on or after 1 December 2023.",
+   "instrument": "SEBI circular SEBI/HO/CFD/TPD1/CIR/P/2023/140",
+   "effective": "2023-12-01",
+   "source": "t3"
+  },
+  {
+   "id": "r29",
+   "rule": "A monitoring agency is needed for a Main Board issue above ₹100 crore, leaving out any offer for sale.",
+   "instrument": "ICDR Reg 41(1)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r30",
+   "rule": "A monitoring agency is needed for an SME issue above ₹50 crore, leaving out any offer for sale.",
+   "instrument": "ICDR Reg 262(1), as amended",
+   "effective": "2025-03-08",
+   "source": "icdr"
+  },
+  {
+   "id": "r31",
+   "rule": "The basis for issue price also gives key performance indicators and the prices of earlier deals in the shares (start worded for issues with a red herring prospectus).",
+   "instrument": "ICDR Schedule VI Part A, Basis for Issue Price, items (3)-(4)",
+   "effective": "2022-11-21",
+   "source": "icdr"
+  },
+  {
+   "id": "r32",
+   "rule": "If an underwriter or nominated investor of an SME issue fails, the lead manager fulfils the obligation.",
+   "instrument": "ICDR Reg 260(5)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "consolidated"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "Whether a company belongs on the SME platform would be judged on market capitalisation: at the issue price in a fixed-price issue and at the cap price in a book-built one.",
+   "stage": "SEBI board decision, not yet notified; a 90-day transition would follow notification",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "board"
+  },
+  {
+   "id": "a2",
+   "change": "Compulsory 100% underwriting and the lead manager's 15% share would end for SME issues; a 90% minimum subscription would come in.",
+   "stage": "SEBI board decision, not yet notified; a 90-day transition would follow notification",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "board"
+  },
+  {
+   "id": "a3",
+   "change": "Compulsory market making for SME issues would end.",
+   "stage": "SEBI board decision; a separate SEBI circular is to give the date, for shares already listed as well as new ones",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "board"
+  },
+  {
+   "id": "a4",
+   "change": "Companies using the alternative SME eligibility route would have to use book building with at least 75% to institutions, so a fixed price would not be open to them.",
+   "stage": "SEBI board decision, not yet notified; a 90-day transition would follow notification",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "board"
+  },
+  {
+   "id": "a7",
+   "change": "A sub-group of SEBI's Primary Market Advisory Committee will review pricing, price discovery, allocation and allotment. Chapter IX (SME) is not in its list of chapters.",
+   "stage": "Committee review",
+   "announced": "2026-11-16",
+   "expected": "not announced",
+   "source": "pmac"
+  },
+  {
+   "id": "a8",
+   "change": "A monitoring agency would be needed for every issue whatever its size, leaving out any offer for sale, and would report straight to the stock exchanges.",
+   "stage": "SEBI board decision, not yet notified",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "board"
+  }
+ ],
+ "questions": [
+  {
+   "q": "Who sets the price of a fixed-price issue?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can a fixed-price issue show a price band?",
+   "bank_ids": []
+  },
+  {
+   "q": "Which companies cannot use a fixed price?",
+   "bank_ids": []
+  },
+  {
+   "q": "How much of a fixed-price issue is kept for small investors?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does strong demand raise the price of a fixed-price issue?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is a cut-off option available in a fixed-price issue?",
+   "bank_ids": []
+  },
+  {
+   "q": "Why have so few Main Board IPOs used a fixed price?",
+   "bank_ids": []
+  },
+  {
+   "q": "Are fixed-price IPOs still being made?",
+   "bank_ids": []
+  },
+  {
+   "q": "Do unsold shares get a lower price?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does full underwriting mean that an issue is safe?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is a fixed-price issue cheaper than a book-built one?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/tools/ipo",
+   "/learn/economy/sebi-board-meeting-decisions",
+   "/learn/sectors/financial-services/capital-markets/other-capital-market-related-services"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "The order of events is what defines the method"
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "Step 4: the price becomes final"
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "By platform: Main Board or SME"
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Application amount = shares applied for × issue price."
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "Regulation 32(4) gives at least 50% of the net offer to retail investors"
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "What SEBI has announced"
+  },
+  "tax": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "The way a price was set makes no difference to tax"
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "Hong Kong: priced and underwritten before the public applies"
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "Malu Paper Mills, 2006: a Main Board price under the older guidelines"
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "why the method became rare on the Main Board"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "The price can go stale"
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "The Gazette notification of the SME decisions"
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "with their prices, sizes and subscription"
+  }
+ },
+ "refresh": {
+  "rule": "Re-read Regulations 6, 29, 32(4), 40, 250, 253(3), 260 and 261 of the ICDR consolidated text each quarter; move the 22 December 2026 SME decisions to the rules once notified; replace the 2010 to 16 November 2021 count if SEBI publishes a later split by pricing method; check the Synoptics and Varyaa matters for final orders.",
+  "every": "quarter",
+  "next_review": "2027-03-31",
+  "watch": [
+   "SEBI ICDR Regulations (consolidated text)",
+   "Notification of the SME decisions of 22 December 2026",
+   "Primary Market Advisory Committee sub-group on pricing and allocation",
+   "SEBI Bulletin and Annual Report (any split by pricing method)",
+   "SEBI orders on Synoptics Technologies and Varyaa Creations"
+  ]
+ },
+ "glossary": {
+  "At par": "At a price equal to the face value of the share.",
+  "Basis for issue price": "The section of an offer document that sets out the ratios and comparisons used to support the price.",
+  "Controller of Capital Issues": "The former Central Government office whose formula was used in pricing share issues before the control Act was repealed in May 1992.",
+  "Devolvement": "The passing of unsold shares to the underwriters after an issue closes.",
+  "Face value": "The nominal amount of a share, below which an issue price may not be set.",
+  "Firm commitment": "An arrangement in which a bank buys the whole issue and resells it at a stated price.",
+  "Fixed-price issue": "A public offer in which the prospectus states a single price before applications open.",
+  "Free pricing": "The right of a company to set its own issue price without government consent, given in India in May 1992.",
+  "Net offer": "The shares left for the general public after any reserved portions are taken out.",
+  "Offer by subscription": "The Hong Kong term for a public offer in which applicants apply and pay in full at a price already set.",
+  "Premium": "The part of an issue price above face value."
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-26",
+  "sources_reread": 33,
+  "calcs_recomputed": 38,
+  "findings": 20,
+  "fixed": 20,
+  "notes": 9,
+  "notes_open": [
+   "facts f143, f145, f147, f148 and f149 carry the reading date, because their papers print a month and no day (optional)",
+   "the 1998-99 cut in the book-building size limit is told in K088 and not here (optional)",
+   "SEBI's listings were checked by single pages on 24 December 2026: circulars from 27 October, orders of the Chairperson and Members from 25 August, orders of the quasi-judicial authorities from 24 July, adjudication orders from 30 September, press releases from 5 October, consultation papers from 11 August; earlier months are not covered",
+   "the Securities Appellate Tribunal's own site answered 503 on 24 December 2026 on the one retry allowed; the checker then sent a second request, against the rules, which hung and was stopped. Nothing rests on it: the Tribunal's orders are cited from SEBI's own orders"
+  ]
+ }
+}
