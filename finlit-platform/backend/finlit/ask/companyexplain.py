@@ -753,8 +753,8 @@ def match_measures(question: str, block: Dict[str, Any], name: str = "", sym: st
         named = []
         for k in defs:
             nm = str(k.get("name") or "").lower()
-            bare = " ".join(re.findall(r"[a-z0-9]+", re.sub(r"\([^)]*\)", "", nm)))
-            abbr = " ".join(re.findall(r"[a-z0-9]+", (re.search(r"\(([^)]*)\)", nm) or [None, ""])[1]))
+            bare = " ".join(re.findall(r"[a-z0-9]+", re.sub(r"\([^()]*\)", " ", nm)))
+            abbr = " ".join(re.findall(r"[a-z0-9]+", (re.search(r"\(([^()]*)\)", nm) or [None, ""])[1]))
             words = bare.split()
             forms = [f for f in (bare, abbr, "".join(w[0] for w in words) if len(words) >= 2 else "") if f]
             hit = max((len(f) for f in forms if f" {f} " in q or f" {f}s " in q), default=0)
