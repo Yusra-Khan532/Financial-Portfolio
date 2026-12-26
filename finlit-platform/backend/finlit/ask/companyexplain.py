@@ -587,8 +587,8 @@ def face(question: str, sym: str, text: str, intro: str) -> str:
 
 # The coordinator (26 Dec 2026, 77 questions on b7cc2904): a question is owned only on a POSITIVE sign that it asks about the business or its
 # money; a question with no such sign is the ladder's (held filings, events, insider trades: OWN-AI's rung), whatever it is. The signs: a
-# money word or measure (_MONEY), a measure of the Industry KPI registry by name, a claim about the business, how the company is doing, or
-# what the business is (what it does, an overview, an explain verb). Literal alternations with word edges and bounded gaps only (CodeQL).
+# money word or measure (_MONEY), a measure of the Industry KPI registry by name or by meaning (meaningmatch, #2718), a claim about the
+# business, how the company is doing, or what the business is (what it does, an overview, an explain verb). Literal alternations with word edges and bounded gaps only (CodeQL).
 _BUSINESS = re.compile(
     r"\bwhat (?:does|do) .{0,40}?\b(?:do|make|sell|offer|manufacture)\b|\bwhat is .{0,40}?\bbusiness\b|\bhow does .{0,40}?\b(?:make|earn) money\b|"
     r"\bbusiness\w*\b|\bsegments?\b|\bproducts?\b|\boverview\b|\bsummar\w*\b|\bexplain\w*\b|\bwalk me through\b|\btell me about\b|"
@@ -625,7 +625,12 @@ def _measure_named(q: str) -> bool:
 def own_sign(question: str) -> bool:
     """The positive sign that a one-company question asks about the business or its money (see _BUSINESS above). Pure: tested."""
     q = " ".join((question or "").replace("’", "'").split())
-    return bool(q) and bool(_MONEY.search(q) or _BUSINESS.search(q) or claim_of(q) is not None or _measure_named(q))
+    if not q:
+        return False
+    if _MONEY.search(q) or _BUSINESS.search(q) or claim_of(q) is not None or _measure_named(q):
+        return True
+    from . import meaningmatch as MM                    # a registry measure or results line meant in other words (#2718)
+    return any(MM.match(q, ind)["id"] for ind in MM.written())
 
 
 def owns(question: str) -> bool:

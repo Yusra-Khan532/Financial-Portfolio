@@ -115,6 +115,13 @@ def entries(industry: str) -> Tuple[Dict[str, Any], ...]:
                  + [dict(m, kind="none") for m in none.get("measures") or [] if not m.get("for") or industry in m["for"]])
 
 
+@lru_cache(maxsize=1)
+def written() -> Tuple[str, ...]:
+    """The registry industries that have a meaning file so far (banks first, then telecom, then the rest). Pure apart from the files."""
+    from ..kpireg import registry as R
+    return tuple(i.name for i in R.INDUSTRIES if (DATA / f"{_slug(i.name)}.json").exists())
+
+
 def held_out(mid: str, phrase: str) -> bool:
     """A third of each measure's phrasings, fixed by a hash (never chosen by hand), kept out of tuning. Pure."""
     return int(hashlib.sha1(f"{mid}|{phrase}".encode(), usedforsecurity=False).hexdigest(), 16) % 3 == 0

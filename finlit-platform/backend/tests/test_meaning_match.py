@@ -135,3 +135,12 @@ def test_short_typed_forms_own_money_and_income_left_both_ways():
         assert got["id"] is None and got["why"] == "the member's own money", q
     assert M.match("what is left of income after running costs", "Banks")["id"] == "operating_profit"
     assert M.match("out of every 100 rupees of income how much is left after costs", "Banks")["id"] == "operating_profit"
+
+
+def test_a_measure_meant_in_other_words_is_a_positive_sign_for_the_explainer():
+    # the coordinator (26 Dec 2026): the hand-off owns a question only on a positive sign; #2718's meaning match is one of them
+    from finlit.ask import companyexplain as X
+    assert "Banks" in M.written()
+    assert X.own_sign("is Sahyadri Bank earning enough on its loans after paying depositors")
+    assert X.own_sign("Sahyadri Bank bad loans %")
+    assert not X.own_sign("Who is Sahyadri Bank's new CFO?") and not X.own_sign("Sahyadri Bank ka malik kaun hai")
