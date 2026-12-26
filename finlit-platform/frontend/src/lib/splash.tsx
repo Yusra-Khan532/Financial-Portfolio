@@ -33,6 +33,11 @@ export function finishSplash(now: number = typeof performance !== "undefined" ? 
   const boot = typeof document !== "undefined" ? document.getElementById("ll-boot") : null;
   if (!boot || boot.dataset.leaving) return;
   boot.dataset.leaving = "1";
+  if (document.documentElement.hasAttribute("data-fv")) { try { sessionStorage.setItem("finlit-splash", "1"); } catch { /* private mode */ } boot.remove();
+    // a button tapped before the app was here is pressed now (theme-init remembered it)
+    const t = (window as unknown as { __fvTap?: string }).__fvTap;
+    if (t) requestAnimationFrame(() => { [...document.querySelectorAll<HTMLElement>("#root button")].find((b) => (b.getAttribute("aria-label") || b.textContent || "").trim() === t && b.getClientRects().length)?.click(); });
+    return; }
   let reduced = false;
   try { reduced = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { /* no matchMedia: play it */ }
   const seen = document.documentElement.getAttribute("data-splash") === "seen";

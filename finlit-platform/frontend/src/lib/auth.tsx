@@ -69,7 +69,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     queryKey: ["me"], enabled: !DEMO, staleTime: 5 * 60_000, retry: 1, refetchOnWindowFocus: true,
     // The CSRF token is stored here, the moment the session arrives: a page's own effect (child effects run before this provider's) may
     // send a request in the very render that flips "ready", and without the token the server answers bad_csrf.
-    queryFn: async () => { const m = await apiGet<Me>("/api/auth/me"); setCsrf(m.csrf); sessionReading(false); return m; },
+    queryFn: async () => { const m = await apiGet<Me>("/api/auth/me"); setCsrf(m.csrf); sessionReading(false); try { if (m.user) localStorage.setItem("finlit-member", "1"); else localStorage.removeItem("finlit-member"); } catch { /* private mode */ } return m; },
   });
   const me = DEMO ? VISITOR : q.data ?? VISITOR;
   // Task #616 rework 2: marked in render, before any page effect can send a POST; released when the session is known (or could not be read).
