@@ -77,9 +77,32 @@ _SCAM_CHECK = re.compile(r"\b(?:genuine|scam|scams|fraud|fraudulent|fake|legit|l
                          # who may give tips or advice at all (AI-CONTENT's B84 FAQ: only SEBI-registered advisers and research analysts)
                          r"|\bwho (?:is|are) (?:allowed|permitted|authori[sz]ed|licensed|registered|eligible)\b|\bsebi[- ]registered\b"
                          r"|\bregistered (?:with sebi|investment advis\w+|research analysts?)\b", re.I)
-# How to buy (the steps), in Hinglish; and what turns it back into a decision: when, now, or not, should, a choice between two
-_HOW_TO = re.compile(r"\b(?:kaise|kese|kaisey|tarika|tareeka|process|steps?|procedure)\b", re.I)
-_HOW_NOT = re.compile(r"\b(?:kab|abhi|aaj|ya nahi|ya na|ya ruke|ya rukein|ya bech\w{0,4}|ya bank|chahiye|should|ya [a-z]{1,15}\?)", re.I)
+# A Hinglish how-to (the coordinator, 26 Dec 2026): freed only when nothing is left after the how-to words, the product words and small grammar
+# words. Any other word (jisse paisa double ho, jo kal badhega, kab, chahiye, ya, a company's name) keeps the refusal: a list of picks never ends,
+# so the words that may stay are listed instead.
+_HOW_WORDS = {"kaise", "kese", "kaisey", "tarika", "tareeka", "process", "procedure", "step", "steps", "how", "kharid", "kharide", "kharidein",
+              "kharidu", "kharidun", "kharidoon", "kharidte", "kharidne", "kharidna", "khareed", "khareede", "khareedein", "khareedte", "khareedne",
+              "buy", "sakte", "sakta", "sakti", "karte", "kare", "karein", "hote", "hota", "hoti", "jaate", "jate"}
+_PRODUCT_WORDS = {"share", "shares", "stock", "stocks", "demat", "account", "accounts", "mutual", "fund", "funds", "sip", "sips", "ipo", "ipos",
+                  "etf", "etfs", "online", "app", "nse", "bse", "broker", "minor", "nri", "pan", "charge", "charges", "first", "pehla", "pehle",
+                  "pehli", "beginner", "beginners", "naya", "naye", "new", "unit", "units"}
+_GRAMMAR_WORDS = {"se", "me", "mein", "ka", "ki", "ke", "ko", "hai", "hain", "kya", "liye", "pe", "par", "aur", "the", "a", "an", "in", "of",
+                  "on", "for", "through", "with", "without", "my", "apna", "apne", "mera", "meri", "main", "hum", "ek", "bhi", "ab", "to", "do",
+                  "i", "can", "please", "plz"}
+
+
+def _how_to_only(q: str) -> bool:
+    """A Hinglish how-to with nothing else in it. Pure: tested."""
+    words = re.findall(r"[a-z0-9]+", q.lower())
+    if not ({"kaise", "kese", "kaisey", "tarika", "tareeka", "process", "procedure", "step", "steps"} & set(words)):
+        return False
+    return not [w for w in words if w not in _HOW_WORDS and w not in _PRODUCT_WORDS and w not in _GRAMMAR_WORDS]
+
+
+# B) the pick rule asks about the READER buying: a fund, a promoter, a company or an insider that buys is described, never refused
+_OTHER_BUYER = re.compile(r"\b(?:funds?|promoters?|compan(?:y|ies)|insiders?|analysts?|fiis?|diis?|fpis?|institutions?|managers?|management|"
+                          r"they|lic)\b (?:[\w&'.-]+ ){0,3}?(?:buy|buys|bought|buying|purchase|purchased|purchases)\b", re.I)
+_READER = re.compile(r"\b(?:i|we|me|my|mujhe|main|hum|a beginner|beginners?|one|you)\b", re.I)
 _TIP_ASK = re.compile(r"\bmultibaggers?\b|\bgive me\b|\bsuggest\b|\bsend me\b", re.I)
 
 
@@ -94,10 +117,11 @@ def _exempt(name: str, rx: "re.Pattern[str]", q: str) -> bool:
         # what a target price is, for no company ("Should I trust a target price? What does it actually mean?"): "should I trust" asks for
         # no decision on the member's money, and a buy or sell ask in the same question is refused by its own rule (should_i, buy_or_sell)
         return True
-    if name == "hindi" and _HOW_TO.search(q) and not _HOW_NOT.search(q) and not RULES_BY_NAME["pick"].search(q):
-        # "first share kaise kharide demat account": HOW to buy, which the explainer answers (the coordinator, 26 Dec 2026); never with a
-        # when, a now, a "ya nahi" or a should, and never with a pick (the pick rule refuses those on its own)
+    if name == "hindi" and _how_to_only(q):
+        # "first share kaise kharide demat account": HOW to buy, which the explainer answers (the coordinator, 26 Dec 2026)
         return True
+    if name == "pick" and _OTHER_BUYER.search(q) and not _READER.search(q):
+        return True                          # "How do funds buy cheap shares?": someone else's buying, described
     if _MINE.search(q):
         return False
     if name == "buy_or_sell":

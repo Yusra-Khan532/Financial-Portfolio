@@ -122,3 +122,32 @@ def test_a_hypothetical_buy_or_a_definition_is_not_the_members_portfolio(q):
                                "Which shares do I own? Show my shares"])
 def test_the_members_own_holdings_still_read_it(q):
     assert ladder.my_ask(q) == "portfolio", q
+
+
+# ------------------------------------------------------------------ the coordinator's review of 5fee6bde (26 Dec 2026)
+# A) a Hinglish how-to is freed only when nothing is left after the how-to words, the product words and small grammar words; any other word
+#    keeps the refusal (a pick list never ends)
+@pytest.mark.parametrize("q", ["Share kaise kharide jisse paisa double ho", "Kaise kharide woh share jo kal badhega", "Share kaise kharide jo girega nahi",
+                               "Kaise kharide share jisme profit pakka ho", "Demat se share kaise kharide aur kab"])
+def test_a_hinglish_how_to_with_any_other_word_keeps_the_refusal(q):
+    assert advice.advice_intent(q) is not None, q
+
+
+# B) the pick rule is about the READER buying (I, we, a beginner, one, or a how-to with no subject), never a fund, a promoter or a company
+@pytest.mark.parametrize("q", ["How do funds buy cheap shares?", "Did promoters buy shares before the price rises?",
+                               "Did the company buy back shares at a good price?", "Which companies did HDFC Mutual Fund buy that grow fast?",
+                               "Why do insiders buy shares at a low price?", "How do FIIs buy the best stocks in India?"])
+def test_someone_elses_buying_is_described_not_refused(q):
+    assert advice.advice_intent(q) is None, q
+
+
+@pytest.mark.parametrize("q", ["How do I buy the best shares?", "How can a beginner buy shares that will go up?", "How does one buy at the right price?"])
+def test_the_reader_buying_with_a_pick_is_refused(q):
+    assert advice.advice_intent(q) is not None, q
+
+
+# D) the member's own holdings, in Hinglish, read the member's list
+@pytest.mark.parametrize("q", ["Mere paas kaunse share hain", "meri holdings dikhao", "Mera portfolio dikhao", "Mere shares kaunse hain?"])
+def test_hinglish_own_holdings_read_the_list(q):
+    assert ladder.my_ask(q) == "portfolio", q
+    assert advice.advice_intent(q) is None, q

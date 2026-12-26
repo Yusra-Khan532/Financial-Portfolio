@@ -1631,7 +1631,10 @@ def flow_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], error: str =
 # /api/portfolio/overview, which applies the plan), so one member can only ever read their own lists. The answer carries a get_my_* tool, so it
 # is marked personal; the no-key answer is never cached or kept (ask/api.data_answer). A plan without the Equity portfolio gets the plan's line,
 # as the honest reply (never counted). Describes, never advises: what is held, its price and day's move, its share of the value; never a verdict.
-_MY_PORTFOLIO = re.compile(r"\bmy (?:equity )?(?:portfolio|holdings|stocks|shares)\b|\bwhat (?:do|did) i (?:own|hold)\b|\bstocks i (?:own|hold)\b", re.I)
+_MY_PORTFOLIO = re.compile(r"\bmy (?:equity )?(?:portfolio|holdings|stocks|shares)\b|\bwhat (?:do|did) i (?:own|hold)\b|\bstocks i (?:own|hold)\b|"
+                           # the member's own in Hinglish (the coordinator, 26 Dec 2026): "Mere paas kaunse share hain", "meri holdings dikhao"
+                           r"\bmere paas (?:kaunse|kaun se|konse|kon se|kya|kitne|kitna) (?:share|shares|stocks?)\b|\bmeri (?:holdings?|portfolio)\b|"
+                           r"\bmera portfolio\b|\bmere (?:share|shares|stocks?) (?:kaunse|kaun se|konse|kya|dikhao)\b", re.I)
 _MY_WATCH = re.compile(r"\bmy watch ?lists?\b|\bon my watch ?list\b", re.I)
 # hypotheticals, advice, verdicts and the measures other rungs answer (risk: B7's portfolio risk; exposure: get_my_exposure)
 _MY_NOT = re.compile(r"\bif\b|\bshould\b|\bwould\b|\bcould\b|\bgood\b|\bbad\b|\bsafe\b|\bmean\b|\bbeta\b|\bsharpe\b|\bsortino\b|\bdrawdown\b|"
