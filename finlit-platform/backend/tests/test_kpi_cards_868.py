@@ -10,6 +10,13 @@ from finlit.ask import kpicards as KC
 from finlit.kpireg import registry as R
 from test_integration import ingested, make_settings, store  # noqa: F401
 
+
+@pytest.fixture(autouse=True)
+def _explain_off(monkeypatch):
+    """These tests pin today's unshaped card text: the explain switch is held off here, whatever the environment says (B7's finding, 24 Dec
+    2026: with ASK_EXPLAIN=on set, 11 of them read the shaped text). The shaped forms are pinned in tests/test_shaped_cards.py."""
+    monkeypatch.setenv("ASK_EXPLAIN", "off")
+
 BANK_IDS = R.find("banks")[0].kpi_ids
 CEMENT_IDS = R.find("cement")[0].kpi_ids
 AUTO_IDS = R.find("automobiles")[0].kpi_ids
