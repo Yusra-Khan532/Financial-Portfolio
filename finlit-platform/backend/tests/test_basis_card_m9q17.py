@@ -124,3 +124,13 @@ async def test_the_card_chain_answers_q17_with_this_card(monkeypatch):
 async def test_with_the_switch_on_the_explainer_never_takes_q17(monkeypatch):
     monkeypatch.setenv("ASK_EXPLAIN", "on")
     await test_the_card_chain_answers_q17_with_this_card(monkeypatch)
+
+
+# The whole-phrase probe (26 Dec 2026): the card shows revenue and net profit, so another measure named is not this card; nor are the member's
+# own, a fund or another country.
+@pytest.mark.parametrize("q", ["Why does ITC's consolidated debt differ from its standalone debt?", "ITC standalone vs consolidated dividend",
+                               "What is the difference between my standalone and consolidated portfolio?",
+                               "What is standalone vs consolidated for a mutual fund?", "Standalone vs consolidated: which does a US company report?",
+                               "ITC standalone vs consolidated EPS"])
+def test_the_probes_near_misses_are_declined(q):
+    assert not B.asks_basis(q)

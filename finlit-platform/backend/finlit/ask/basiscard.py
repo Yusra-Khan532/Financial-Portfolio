@@ -15,10 +15,12 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from ..report_format import day_text
 from . import companies as C
+from . import phrase as F
 
 BASIS = re.compile(r"\bstandalone\b[\s\S]*\bconsolidated\b|\bconsolidated\b[\s\S]*\bstandalone\b", re.I)
 OTHER = re.compile(r"\b(?:should|buy|sell|better|worth|forecast|predict\w*|will|target|invest\w*)\b", re.I)
 TERM = "consolidatedandstandaloneresults"
+OWN = ("revenue", "profit")               # the measures the card shows; another one named (debt, dividend, EPS ...) is not answered here
 SRC = "FinLit company report, quarterly results"
 MEASURES = (("revenue", "Revenue"), ("net_profit", "Net profit"))
 
@@ -26,6 +28,8 @@ MEASURES = (("revenue", "Revenue"), ("net_profit", "Net profit"))
 def asks_basis(question: str) -> bool:
     """Both bases named, and nothing beyond the figures (no view, no advice). Pure: tested."""
     q = question or ""
+    if F.mine(q) or F.fund(q) or F.abroad(q) or F.other_measures(q, OWN):
+        return False                         # the member's own, a fund, another country, or a measure the card does not show (ask/phrase.py)
     return len(q) <= 220 and bool(BASIS.search(q)) and not OTHER.search(q)
 
 
