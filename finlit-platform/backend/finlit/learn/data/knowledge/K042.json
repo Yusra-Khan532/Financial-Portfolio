@@ -5595,7 +5595,7 @@
    "instrument": "Circular SEBI/HO/IMD/DF2/CIR/P/2016/57, para 4 (applicable immediately); now Master Circular para 5.3",
    "effective": "2016-05-31",
    "source": "s11",
-   "effective_basis": "start",
+   "effective_basis": "issue",
    "applies_to": "schemes launched on or after 31 May 2016"
   },
   {
