@@ -12,7 +12,18 @@ import re
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 QUOTE_SOURCES = {"get_stock_quote", "get_batch_quotes"}
-PRICE_ASK = re.compile(r"\b(?:share price|stock price|price|trading at|quote|market cap(?:itali[sz]ation)?|kitna|bhav|52[- ]week)\b", re.I)
+# a price question: "price" but never "price to earnings / book / sales" (a ratio); "kitna" (how much) only when no other measure is named
+PRICE_ASK = re.compile(r"\b(?:share price|stock price|price(?![- ]to\b)|trading at|quote|market cap(?:itali[sz]ation)?|bhav|52[- ]week)\b", re.I)
+KITNA = re.compile(r"\b(?:kitna|kitni|kitne)\b", re.I)
+OTHER_MEASURE = re.compile(r"\b(?:profit|profits|revenue|sales|income|margin|margins|ebitda|eps|roe|roce|debt|dividend|dividends|npa|nim|casa|"
+                           r"loan|loans|deposits?|growth|cash|assets?|equity|ratio|p/?e|p/?b|book value|order book|capex|tax|turnover|munafa|"
+                           r"kamai|karz|udhaar)\b", re.I)
+
+
+def price_ask(question: str) -> bool:
+    """Whether the question asks for the share price itself. Pure: tested."""
+    q = question or ""
+    return bool(PRICE_ASK.search(q)) or (bool(KITNA.search(q)) and not OTHER_MEASURE.search(q))
 EMPTY_OPEN = re.compile(r"^\W*(?:finlit (?:does not|doesn't|did not|didn't) (?:hold|find|have)|not shown|not read|no figure|no data|"
                         r"(?:we|i) (?:could not|couldn't|did not|didn't) find|nothing (?:held|found)|.{0,80}\bhas no figure\b)", re.I)
 THEME_KINDS = {"sectors", "financials", "news", "risk", "economy", "regulation"}
@@ -32,7 +43,7 @@ def answers(card: Optional[Dict[str, Any]], question: str) -> bool:
     if EMPTY_OPEN.search(_first_line(str(card["text"]))):
         return False
     sources = set(card.get("sources") or [])
-    if sources and sources <= QUOTE_SOURCES and not PRICE_ASK.search(question or ""):
+    if sources and sources <= QUOTE_SOURCES and not price_ask(question):
         return False
     parts = card.get("parts")
     if card.get("kind") == "company" and isinstance(parts, dict) and not (parts.get("meaning") or parts.get("context")):
