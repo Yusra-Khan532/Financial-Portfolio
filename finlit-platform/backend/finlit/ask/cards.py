@@ -638,6 +638,7 @@ _RATIO_LABELS = {"pe": "P/E", "pb": "P/B", "roe": "ROE", "roce": "ROCE", "net_ma
 
 
 GROWTH_HELD = {"revenue_cagr_5y": "sales_cagr", "profit_cagr_5y": "profit_cagr"}     # the growth a company holds over its own years (ratios)
+DEMERGED_SYMBOLS = {s for n in C.DEMERGED for s in C.alias_symbols(C.ALIASES.get(n))}
 
 
 def _label_of(key: str) -> str:
@@ -842,8 +843,10 @@ async def company_figures(gw: Any, sym: str, wanted: Sequence[str]) -> Optional[
                 # M9 Q4 (26 Dec 2026): a company listed for fewer than five years (TMCV since the Tata Motors demerger) shows the growth it holds,
                 # its period stated, never a blank that costs the comparison its growth row
                 yrs = str(held["period"]).rstrip("Y")
-                out[k] = (_label_of(k), f"{fmt_unit(float(held['value']), held.get('unit'))} ({yrs} year{'' if yrs == '1' else 's'} held; "
-                          f"no 5-year figure yet)", str(held["period"]), src)
+                # the coordinator (26 Dec 2026): a demerged company's first year may be the demerger itself, not growth: said beside it
+                since = (" since the demerger" if sym in DEMERGED_SYMBOLS else "")
+                when = (f"first year{since}" if yrs == "1" and since else f"{yrs} year{'' if yrs == '1' else 's'} held{since}")
+                out[k] = (_label_of(k), f"{fmt_unit(float(held['value']), held.get('unit'))} ({when}; no 5-year figure yet)", str(held["period"]), src)
                 continue
             if k in LENDER_LINES:
                 if lender is None:

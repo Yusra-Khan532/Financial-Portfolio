@@ -80,10 +80,11 @@ async def test_a_new_listing_shows_the_growth_it_holds_with_its_period():
     a = cards.figures_ask(q, NAMES, SYMBOLS)
     rows = [await cards.company_figures(_gw(), s, a.metrics) for s in a.symbols]
     tmcv = next(r for r in rows if r["symbol"] == "TMCV")
-    assert "revenue_cagr_5y" not in tmcv["missing"] and tmcv["figures"]["revenue_cagr_5y"][1] == "41.90% (1 year held; no 5-year figure yet)"
+    assert "revenue_cagr_5y" not in tmcv["missing"]
+    assert tmcv["figures"]["revenue_cagr_5y"][1] == "41.90% (first year since the demerger; no 5-year figure yet)"   # may be the demerger, not growth
     c = cards.figures_card(list(rows), cards.settle(a, rows))
     row = next(l for l in c["text"].splitlines() if l.startswith("| 5Y sales CAGR"))
-    assert "41.90% (1 year held; no 5-year figure yet)" in row and "21.10%" in row
+    assert "41.90% (first year since the demerger; no 5-year figure yet)" in row and "21.10%" in row
 
 
 async def test_tata_motors_results_never_answer_for_tmcv_alone():
@@ -97,3 +98,23 @@ async def test_tata_motors_results_never_answer_for_tmcv_alone():
 def test_a_list_without_both_companies_keeps_the_one_it_has(rows, want):
     names, syms = C.index_from(rows)
     assert C.find("How is Tata Motors doing?", names, syms, limit=3) == want
+
+
+@pytest.mark.parametrize("q, picked", WORDINGS)
+async def test_no_line_of_the_comparison_ever_compares_the_two_growth_figures(q, picked):
+    import re
+    a = cards.figures_ask(q, NAMES, SYMBOLS)
+    rows = [await cards.company_figures(_gw(), s, a.metrics) for s in a.symbols]
+    c = cards.figures_card(list(rows), cards.settle(a, rows))
+    assert "parts" not in c and "followups" not in c                      # never shaped: no "What it means" to rank them
+    prose = [l for l in c["text"].splitlines() if not l.startswith("|")]
+    judged = re.compile(r"\b(?:higher|lower|faster|slower|more|less|better|worse|ahead|behind|beat\w*|rank\w*|outgr\w*|grew|growth)\b", re.I)
+    assert not [l for l in prose if judged.search(l)], prose
+
+
+def test_a_company_that_was_not_demerged_says_years_held():
+    import asyncio
+    gw = _gw()
+    gw.answers["/api/stocks/HYUNDAI/ratios"] = _ratios("TMCV")             # a new listing that is not a demerger: one year held, no demerger said
+    r = asyncio.run(cards.company_figures(gw, "HYUNDAI", ["revenue_cagr_5y"]))
+    assert r["figures"]["revenue_cagr_5y"][1] == "41.90% (1 year held; no 5-year figure yet)"
