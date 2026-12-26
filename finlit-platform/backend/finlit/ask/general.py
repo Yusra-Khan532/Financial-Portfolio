@@ -363,8 +363,30 @@ def _heads() -> Dict[str, Dict[str, Any]]:
             key = " ".join(re.sub(r"(?<=[a-z]{3})s$", "", re.sub(r"(?<=[a-z]{3})ies$", "y", w)) for w in _words_of(name))
             if key:
                 idx.setdefault(key, e)
+        parts: Dict[str, Any] = {}
+        for e in glossary_terms():
+            term = str(e.get("term") or "")
+            for piece in [re.sub(r"\s*\([^)]*\)", " ", term), *re.findall(r"\(([^)]*)\)", term)]:
+                names = [x for x in re.split(r",\s*|\s+and\s+", piece.strip()) if x.strip()]
+                if len(names) < 2:
+                    continue
+                for n in names:
+                    k = " ".join(_sing(w) for w in _words_of(n))
+                    if k and k not in idx:
+                        parts.setdefault(k, []).append(e)
+        # one listed part of a joint entry: "mid cap" of "Large cap, mid cap, small cap and micro cap", "put" of "Option (call and put)"
+        _HEADS["parts"] = {k: v[0] for k, v in parts.items() if len({str(x.get("term")) for x in v}) == 1}
         _HEADS["idx"] = idx
     return _HEADS["idx"]
+
+
+def _sing(w: str) -> str:
+    return re.sub(r"(?<=[a-z]{3})s$", "", re.sub(r"(?<=[a-z]{3})ies$", "y", w))
+
+
+def _part_of(asked: List[str]) -> Optional[Dict[str, Any]]:
+    _heads()
+    return _HEADS["parts"].get(" ".join(_sing(w) for w in asked))
 
 
 def exact_entry(side: str) -> Optional[Dict[str, Any]]:
@@ -376,6 +398,9 @@ def exact_entry(side: str) -> Optional[Dict[str, Any]]:
     head = _heads().get(" ".join(re.sub(r"(?<=[a-z]{3})ie$", "y", w) for w in asked)) or _heads().get(" ".join(asked))
     if head:
         return head                        # an entry named so ("Stock (share)") beats one that only lists the word ("Inventory (stock)")
+    part = _part_of(asked)
+    if part and len(asked) > 1 or part and side.strip().isupper():
+        return part                        # a joint entry's own listed part, of two words or more, or in capitals (CPI)
     t = meaning_of(side)
     if not t:
         return None
