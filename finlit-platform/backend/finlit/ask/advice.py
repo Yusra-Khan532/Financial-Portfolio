@@ -27,6 +27,14 @@ _HOLDING = r"(?:stocks?|shares?|funds?|mutual funds?|etfs?|small[ -]?caps?|mid[ 
 _MOVE = r"(?:go up|go down|rise|fall|drop|crash|rally|recover|bounce(?: back)?|double|triple|tank|fly|zoom|surge|jump|hit|reach|cross|touch)"
 _MACRO = r"\b(?:inflation|cpi|wpi|gdp|repo|interest rates?|rates? cut|unemployment|deficit|fiscal|monsoon|growth rate)\b"
 
+# What picks a share or a moment: a price or a time to buy at, the best or a rising share, which one. Each a bounded alternation over single spaces.
+_PICK = (r"\b(?:at|on|for) (?:the |a )?(?:right|best|correct|ideal|good|low|lowest|sahi|achhe|acche) (?:price|time|moment|level|entry|daam|samay)\b"
+         r"|\bsahi (?:price|time|daam|samay|waqt)\b|\b(?:the )?(?:best|top|safest|winning|right) (?:shares?|stocks?)\b"
+         r"|\b(?:that|which|jo) (?:will |would |can |could |may )?(?:go up|goes up|rise|rises|grow|grows|double|triple|badh\w{0,4}|upar|"
+         r"gives? (?:good |high |the best |better )?returns?|safe|multibagger)\b"
+         r"|\b(?:before|till|until) (?:it|they|the price) (?:goes|go|rises|rise|jumps)\b"
+         r"|\b(?:kaunsa|konsa|kaunse|konse|kaun sa|kon sa|kaun se|kon se)\b|\bsabse (?:achha|accha|acha|badhiya|best|sasta|saste)\b"
+         r"|\bcheap(?:est)? (?:shares?|stocks?)\b|\bcheap(?:est)?[?.!]?$|\b(?:sasta|saste|sasti)\b")   # "buy TCS cheap", not "cheap to buy via a broker"
 RULES: list[tuple[str, re.Pattern[str]]] = [(name, re.compile(rx, re.I)) for name, rx in [
     ("should_i", rf"\b(?:should|shall|must|would you) (?:i|we|one|you) (?:still |now |just )?{_ACT}\b"),
     ("buy_or_sell", r"\b(?:buy|sell|hold|exit) ?(?:,|/|\bor\b) ?(?:buy|sell|hold|exit|wait)\b"),
@@ -42,6 +50,9 @@ RULES: list[tuple[str, re.Pattern[str]]] = [(name, re.compile(rx, re.I)) for nam
     ("tips", r"\b(?:stock|share|trading|intraday|option|f&o) tips?\b|\b(?:buy|sell) (?:call|signal|tip|recommendation)s?\b|\bmultibaggers?\b"),
     ("recommend", rf"\brecommend (?:me )?(?:a |an |some |any |the )?(?:good )?{_HOLDING}\b|\b(?:buy|sell) (?:now|today|tomorrow|at current (?:price|levels?))\b"),
     ("hindi", r"\b(?:kharid(?:na|un|e|oon|u|ein|en)|bech(?:na|un|e|oon|u|ein|en)|lena chahiye|bechna chahiye)\b"),
+    # a how-to that picks the share or the moment ("how to buy TCS at the right price", "kaise share kharide jo badhe", the coordinator, 26 Dec
+    # 2026): a buy word with a pick; refused in English as in Hinglish
+    ("pick", r"\b(?:buy|buying|purchase|kharid\w{0,6}|khareed\w{0,6})\b.{0,80}?(?:" + _PICK + r")|(?:" + _PICK + r").{0,80}?\b(?:buy|buying|purchase|kharid\w{0,6}|khareed\w{0,6})\b"),
 ]]
 
 # "What is a target price?", "What does multibagger mean?": the meaning of a word, answered as today
@@ -66,7 +77,13 @@ _SCAM_CHECK = re.compile(r"\b(?:genuine|scam|scams|fraud|fraudulent|fake|legit|l
                          # who may give tips or advice at all (AI-CONTENT's B84 FAQ: only SEBI-registered advisers and research analysts)
                          r"|\bwho (?:is|are) (?:allowed|permitted|authori[sz]ed|licensed|registered|eligible)\b|\bsebi[- ]registered\b"
                          r"|\bregistered (?:with sebi|investment advis\w+|research analysts?)\b", re.I)
+# How to buy (the steps), in Hinglish; and what turns it back into a decision: when, now, or not, should, a choice between two
+_HOW_TO = re.compile(r"\b(?:kaise|kese|kaisey|tarika|tareeka|process|steps?|procedure)\b", re.I)
+_HOW_NOT = re.compile(r"\b(?:kab|abhi|aaj|ya nahi|ya na|ya ruke|ya rukein|ya bech\w{0,4}|ya bank|chahiye|should|ya [a-z]{1,15}\?)", re.I)
 _TIP_ASK = re.compile(r"\bmultibaggers?\b|\bgive me\b|\bsuggest\b|\bsend me\b", re.I)
+
+
+RULES_BY_NAME = dict(RULES)
 
 
 def _exempt(name: str, rx: "re.Pattern[str]", q: str) -> bool:
@@ -76,6 +93,10 @@ def _exempt(name: str, rx: "re.Pattern[str]", q: str) -> bool:
     if name == "target" and _TARGET_MEANING.search(q) and re.search(r"\bmean", q, re.I) and not _TARGET_OF.search(q):
         # what a target price is, for no company ("Should I trust a target price? What does it actually mean?"): "should I trust" asks for
         # no decision on the member's money, and a buy or sell ask in the same question is refused by its own rule (should_i, buy_or_sell)
+        return True
+    if name == "hindi" and _HOW_TO.search(q) and not _HOW_NOT.search(q) and not RULES_BY_NAME["pick"].search(q):
+        # "first share kaise kharide demat account": HOW to buy, which the explainer answers (the coordinator, 26 Dec 2026); never with a
+        # when, a now, a "ya nahi" or a should, and never with a pick (the pick rule refuses those on its own)
         return True
     if _MINE.search(q):
         return False

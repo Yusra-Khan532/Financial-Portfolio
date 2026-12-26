@@ -1617,7 +1617,11 @@ _MY_PORTFOLIO = re.compile(r"\bmy (?:equity )?(?:portfolio|holdings|stocks|share
 _MY_WATCH = re.compile(r"\bmy watch ?lists?\b|\bon my watch ?list\b", re.I)
 # hypotheticals, advice, verdicts and the measures other rungs answer (risk: B7's portfolio risk; exposure: get_my_exposure)
 _MY_NOT = re.compile(r"\bif\b|\bshould\b|\bwould\b|\bcould\b|\bgood\b|\bbad\b|\bsafe\b|\bmean\b|\bbeta\b|\bsharpe\b|\bsortino\b|\bdrawdown\b|"
-                     r"\bvolatil\w*|\brisk\w*|\bxirr\b|\bfactor\b|\bexposed\b|\bexposure\b|\bdepend\w*|\bprofit\w*|\bsales\b|\brevenue\b|\b(?:19|20)\d\d\b",
+                     r"\bvolatil\w*|\brisk\w*|\bxirr\b|\bfactor\b|\bexposed\b|\bexposure\b|\bdepend\w*|\bprofit\w*|\bsales\b|\brevenue\b|\b(?:19|20)\d\d\b|"
+                     # a buy that has not happened, or a definition in the same question ("What is a share, and what do I own when I buy one?",
+                     # AI-CONTENT's find, 26 Dec 2026): what a share is, not the member's list. The question's spaces are collapsed first (my_ask).
+                     r"\b(?:when|once|after|before) (?:i|you|we|one) (?:buy|buys|bought|purchase|invest|get)\b|\bby (?:buying|purchasing)\b|"
+                     r"\bwhat (?:is|are) (?:a|an)\b",
                      re.I)
 MY_SHOWN = 15
 # the plans that open "the shares you own" (auth.entitlements.AREAS "eq": the Equity portfolio and watchlists), in the gate's own words
