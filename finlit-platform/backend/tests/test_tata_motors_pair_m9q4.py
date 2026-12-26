@@ -118,3 +118,19 @@ def test_a_company_that_was_not_demerged_says_years_held():
     gw.answers["/api/stocks/HYUNDAI/ratios"] = _ratios("TMCV")             # a new listing that is not a demerger: one year held, no demerger said
     r = asyncio.run(cards.company_figures(gw, "HYUNDAI", ["revenue_cagr_5y"]))
     assert r["figures"]["revenue_cagr_5y"][1] == "41.90% (1 year held; no 5-year figure yet)"
+
+
+# The whole-phrase probe (26 Dec 2026): with a second company both Tata Motors companies are kept (shown apart by the compare card), and the
+# pair never takes the other company's place; "Tata Motors Finance" is a subsidiary FinLit does not list: no company (the honest "not held").
+@pytest.mark.parametrize("q, want", [("Compare Tata Power and Tata Motors", ["TATAPOWER", "TMPV", "TMCV"]),
+                                     ("Maruti vs Tata Motors", ["TMPV", "TMCV", "MARUTI"]),
+                                     ("Tata Motors vs Mahindra & Mahindra", ["M&M", "TMPV", "TMCV"])])
+def test_with_a_second_company_both_tata_motors_are_kept_and_the_other_too(q, want):
+    rows = ROWS + [["TATAPOWER", "Tata Power Company Ltd"]]
+    names, symbols = C.index_from(rows)
+    assert sorted(C.find(q, names, symbols, limit=2)) == sorted(want)
+
+
+@pytest.mark.parametrize("q", ["What is Tata Motors Finance's loan book?", "Tata Motors Finance NPA", "Tata Motors Capital results"])
+def test_a_subsidiary_finlit_does_not_list_is_not_the_pair(q):
+    assert C.find(q, NAMES, SYMBOLS, limit=2) == []

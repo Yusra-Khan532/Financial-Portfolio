@@ -251,6 +251,10 @@ def meant(question: str, key: str, short: bool, loose: bool = False) -> bool:
     return False
 
 
+# Words after a demerged name that make it another company of the group, one FinLit does not list (the coordinator, 26 Dec 2026)
+SUBSIDIARY = r"finance|financial services|housing finance|capital|insurance|leasing"
+
+
 def find(question: str, names: List[Tuple[str, str, bool]], symbols: set, limit: int = 2) -> List[str]:
     q = norm(question)
     words = q.split()
@@ -284,10 +288,15 @@ def find(question: str, names: List[Tuple[str, str, bool]], symbols: set, limit:
         #                                                       the company; a two-word name ("HCL Tech on growth") is never the English word
         if english or not (f" {alias} " in exact or f" {alias} " in plural) or any(alias in t for t in taken):
             continue
+        if alias in DEMERGED and re.search(r"\b" + re.escape(alias) + r"\s+(?:" + SUBSIDIARY + r")\b", q):
+            continue                             # "Tata Motors Finance": a subsidiary FinLit does not list, not the two companies (not held)
         pick = demerged_pick(alias, question) if alias in DEMERGED else None
+        pair = alias in DEMERGED and not pick    # both companies of a demerged name, shown apart even past the limit (never one silently)
         for sym in ((pick,) if pick else alias_symbols(val)):  # task #867: a demerged name gives each of its companies (M9 Q4: or the one named by its business)
-            if len(found) < limit and sym in symbols and sym not in found:
+            if (len(found) < limit or pair) and sym in symbols and sym not in found:
                 found.append(sym)
+                if pair and sym != alias_symbols(val)[0]:
+                    limit += 1                   # the pair's second company takes no other company's place ("Maruti vs Tata Motors")
                 if alias not in taken:
                     taken.append(alias)
     for tok in re.findall(r"[A-Za-z0-9&]+", question or ""):
