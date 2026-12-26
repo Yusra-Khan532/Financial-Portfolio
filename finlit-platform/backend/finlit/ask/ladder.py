@@ -415,7 +415,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
-        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings", "get_world_driver", "get_world_brief", "get_world_markets", "get_shareholding", "get_results_calendar", "get_official_monthly_data", "get_index_levels", "get_week_events", "get_sector_moves", "get_policy_meetings", "get_release") and data.get("lines"):
+        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "get_my_past_chats", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings", "get_world_driver", "get_world_brief", "get_world_markets", "get_shareholding", "get_results_calendar", "get_official_monthly_data", "get_index_levels", "get_week_events", "get_sector_moves", "get_policy_meetings", "get_release") and data.get("lines"):
             # the shareholding screen's figures for the index and holders asked, with what it could not check: first, as read
             lines += ([""] if lines else []) + [str(x) for x in data["lines"]]
             used.append((name, args))
@@ -1603,6 +1603,83 @@ def my_ask(question: str) -> Optional[str]:
 
 def _inr(x: float) -> str:
     return f"₹{x:,.2f}" if abs(x) < 1e7 else f"₹{x / 1e7:,.2f} Cr"
+
+
+# OWN-AI (the coordinator, 24 Dec 2026, after WRITER's #2628 kept questions about the member's past chats on FinLit's own server): "what did I
+# ask about Dixon last week?" is answered from the member's own Chat History (tools.get_my_past_chats, GET /api/ask/history, read as the member:
+# the route is scoped to the signed-in member, so never another member's), with when each was asked; an honest line when nothing matches, when
+# memory is off, or when the member is not signed in.
+_CHATS = re.compile(r"\b(?:what|which)\b[^?]{0,30}\b(?:did|have) i (?:ask|asked|search|searched)\b|"
+                    r"\bmy (?:past|previous|old|earlier|recent|last) (?:chats?|questions?|conversations?)\b|"
+                    r"\b(?:have|did) i (?:ever |already )?(?:ask|asked)\b|\bchat history\b|\bwhen did i (?:last )?ask\b", re.I)
+_CHATS_WHEN: Tuple[Tuple[re.Pattern, int, str], ...] = tuple((re.compile(p, re.I), d, said) for p, d, said in (
+    (r"\btoday\b", 0, "today"), (r"\byesterday\b", 1, "yesterday"), (r"\b(?:last|past|this) week\b", 7, "in the last week"),
+    (r"\b(?:last|past|this) month\b", 31, "in the last month")))
+_CHATS_ABOUT = re.compile(r"\babout (.+?)(?:\s+(?:last|this|past|yesterday|today|before|ago|earlier|recently)\b|[?.!]|$)", re.I)
+CHATS_SHOWN = 8
+
+
+def chats_ask(question: str) -> Optional[Dict[str, Any]]:
+    """{"query": the words to find (empty: the latest), "days": the window or None, "when": how the window is said} for a question about the
+    member's own past FinLit AI questions; None otherwise. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if not _CHATS.search(q):
+        return None
+    m = _CHATS_ABOUT.search(q)
+    about = " ".join(m.group(1).split()).strip(" ,;:'\"") if m else ""
+    about = re.sub(r"^(?:the|a|an)\s+", "", about, flags=re.I)[:100]
+    days, when = next(((d, said) for rx, d, said in _CHATS_WHEN if rx.search(q)), (None, ""))
+    return {"query": about, "days": days, "when": when}
+
+
+def _day_of(iso: Any) -> Optional[datetime]:
+    try:
+        return datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+
+
+def chat_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], error: str = "", today: Optional[_dt.date] = None) -> List[str]:
+    """The member's past questions that match, newest first, each with the day it was asked (and the answer's key line that matched); or
+    why there are none: not signed in, memory off, nothing kept, nothing matching. Pure: tested."""
+    from .service import IST
+    today = today or datetime.now(IST).date()
+    about = f" about {ask['query']}" if ask.get("query") else ""
+    when = f" {ask['when']}" if ask.get("when") else ""
+    if data is None:
+        if "401" in (error or "") or "sign" in (error or "").lower():
+            return ["- FinLit AI reads your past questions only when you are signed in: your Chat History is kept with your account; nothing is guessed."]
+        return ["- FinLit could not read your Chat History right now, so nothing from it is given; nothing is guessed. Ask again in a few minutes."]
+    rows = [r for r in data.get("chats") or [] if isinstance(r, dict) and str(r.get("question") or "").strip()]
+    if ask.get("days") is not None:
+        def inside(r: Dict[str, Any]) -> bool:
+            d = _day_of(r.get("askedAt"))
+            if d is None:
+                return False
+            day = d.astimezone(IST).date() if d.tzinfo else d.date()
+            return day == today - _dt.timedelta(days=1) if ask["days"] == 1 else 0 <= (today - day).days <= ask["days"]
+        rows = [r for r in rows if inside(r)]
+    notes = " ".join(str(n) for n in data.get("notes") or [])
+    off = "memory off" in notes or data.get("remember") is False
+    if not rows:
+        why = (" FinLit AI memory is off for your account (Account > FinLit AI, finlitventures.com/account/ai), so new questions are not kept."
+               if off else "")
+        kept = data.get("kept")
+        if not about and not when and not kept:
+            return [f"- You have no FinLit AI questions kept in your Chat History; nothing is guessed.{why}"]
+        return [f"- None of your kept FinLit AI questions{about}{when} was found in your Chat History; nothing is guessed.{why}"]
+    out = [f"- Your past FinLit AI questions{about}{when}, newest first, from your own Chat History (only yours):"]
+    for r in rows[:CHATS_SHOWN]:
+        d = _day_of(r.get("askedAt"))
+        local = (d.astimezone(IST) if d.tzinfo else d) if d else None
+        day = f"{local.day} {local.strftime('%b %Y')}" if local else "a day not recorded"
+        key = " ".join(str(r.get("keyLine") or "").split())
+        out.append(f"- {day}: \"{' '.join(str(r['question']).split())[:200]}\"" + (f" (the answer said: {key[:160]})" if key else ""))
+    if len(rows) > CHATS_SHOWN:
+        out.append(f"- and {len(rows) - CHATS_SHOWN} more in your Chat History.")
+    if off:
+        out.append("- FinLit AI memory is off for your account now (Account > FinLit AI), so questions from here on are not kept.")
+    return out
 
 
 def my_lines(kind: str, data: Optional[Dict[str, Any]], error: str = "", plan: str = "", admin: bool = False) -> List[str]:
@@ -3217,6 +3294,26 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
         return {"text": json.dumps({"tool": tool, "data": {"lines": lines}}), "error": False}
     if mine:
         jobs.insert(0, ("get_my_portfolio" if mine == "portfolio" else "get_my_watchlists", {}, my_job()))
+    chats = chats_ask(question) if hasattr(gw, "json") and not mine else None
+
+    async def chats_job() -> Dict[str, Any]:
+        try:                                                 # read as the member: /api/ask/history is scoped to the signed-in member
+            got = await T.run(gw, "get_my_past_chats", {"query": chats["query"], "limit": 20})     # type: ignore[index]
+        except Exception as e:
+            got = {"error": True, "text": str(e)}
+        data, err = None, ""
+        if isinstance(got, dict) and not got.get("error"):
+            try:
+                body = json.loads(got["text"])
+                data = {**(body.get("data") or {}), "notes": body.get("notes") or []}
+            except (ValueError, TypeError):
+                data = None
+        else:
+            err = str(got.get("text") if isinstance(got, dict) else got)
+        lines = chat_lines(chats, data, err)                 # type: ignore[arg-type]
+        return {"text": json.dumps({"tool": "get_my_past_chats", "data": {"lines": lines}}), "error": False}
+    if chats:
+        jobs.insert(0, ("get_my_past_chats", {"query": chats["query"]}, chats_job()))
     flowy = flow_ask(question) if hasattr(gw, "json") and not named else None
 
     async def flow_job() -> Dict[str, Any]:
@@ -3319,7 +3416,7 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
     # by that read alone: the open
     # search's nearest pieces (the Equity portfolio's plan table, an ETF tool) are not about it, and beside a "not open to this account" line
     # they made the honest reply read as a data answer (and counted it)
-    if len(question.strip()) >= 2 and hasattr(gw, "json") and not flowy and not mine:
+    if len(question.strip()) >= 2 and hasattr(gw, "json") and not flowy and not mine and not chats:
         if docs:         # first: facts_of shows the sections' leads before (and, when they answer, in place of) the open search's pieces
             jobs.append(("search_documents", {"query": question[:200], "industry_doc": docs[0], "sections": len(docs)}, sections()))
         jobs.append(("search_documents", search_args, pieces()))
