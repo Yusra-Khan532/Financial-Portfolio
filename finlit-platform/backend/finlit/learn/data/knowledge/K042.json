@@ -12,21 +12,21 @@
    "title": "Executive summary",
    "access": "free",
    "lead": "Mid cap funds held ₹5,53,045 crore in 34 schemes in November 2026, and the ten largest reported an average of 15.5 days to sell half their portfolios under AMFI's test assumptions.",
-   "body_html": "<p>A mid cap fund is an equity scheme that keeps most of its money in India's middle-sized listed companies, those ranked just below the hundred largest by market value. The groups that SEBI sorts all schemes into are listed on FinLit's <a href=\"/learn/economy/mutual-fund-categories\">mutual fund categories page</a>. This document takes up what follows from the mid cap rule: how easily the shares can be traded, how large a scheme can grow before its own orders move prices, how far valuations swing, and how deep the falls have been.</p><p>Liquidity is the first difference from a large cap fund. SEBI's own risk scoring gives a mid cap holding 7 points for size, against 5 for a large cap and 9 for a small cap. For every month from February 2024 fund houses have published how many days they would need to sell half and a quarter of each mid cap scheme. In November 2026 the ten largest mid cap schemes averaged 15.5 days for half and the ten largest small cap schemes 32.0 days. These are the fund houses' estimates under fixed assumptions, not a promise about how fast an investor would be paid.</p><p>Size is the second. Five schemes hold 56.8% of the money in the category, and the largest, HDFC Mid Cap Fund, had ₹1,09,851.42 crore. In June 2026 its assets were larger than the average market value of 140 of the 150 companies on the mid cap list. Some smaller schemes limit how much new money they accept in a day, and two such limits printed in the November 2026 documents are set out below.</p><p>Valuations and falls are the third. RBI put the price-to-earnings ratio of the Nifty Midcap 150 at about 43.7 in mid-December 2024, against a long-term average of 34.8. An index fund on that index fell 21.3% between September 2024 and February 2025, and 37.2% in about six weeks in early 2020. In 2008-09 the five schemes FinLit followed fell between 60.8% and 78.6%. The latest fall, of 10.3% to 13.5% between August and October 2026, had not been made good by 24 December 2026. All of these are falls in scheme net asset values (NAVs), calculated by FinLit from the NAVs that AMFI publishes; none is an index figure.</p>"
+   "body_html": "<p>A mid cap fund is an equity scheme that keeps most of its money in India's middle-sized listed companies; the size ranks and the groups that SEBI sorts all schemes into are on FinLit's <a href=\"/learn/economy/mutual-fund-categories\">mutual fund categories page</a>. This document takes up what follows from the mid cap rule: how easily the shares can be traded, how large a scheme can grow before its own orders move prices, how far valuations swing, and how deep the falls have been.</p><p>Liquidity is the first difference from a large cap fund. SEBI's own risk scoring gives a mid cap holding 7 points for size, against 5 for a large cap and 9 for a small cap. For every month from February 2024 fund houses have published how many days they would need to sell half and a quarter of each mid cap scheme. In November 2026 the ten largest mid cap schemes averaged 15.5 days for half and the ten largest small cap schemes 32.0 days. These are the fund houses' estimates under fixed assumptions, not a promise about how fast an investor would be paid.</p><p>Size is the second. Five schemes hold 56.8% of the money in the category, and the largest, HDFC Mid Cap Fund, had ₹1,09,851.42 crore. In June 2026 its assets were larger than the average market value of 140 of the 150 companies on the mid cap list. Some smaller schemes limit how much new money they accept in a day, and two such limits printed in the November 2026 documents are set out below.</p><p>Valuations and falls are the third. RBI put the price-to-earnings ratio of the Nifty Midcap 150 at about 43.7 in mid-December 2024, against a long-term average of 34.8. An index fund on that index fell 21.3% between September 2024 and February 2025, and 37.2% in about six weeks in early 2020. In 2008-09 the five schemes FinLit followed fell between 60.8% and 78.6%. The latest fall, of 10.3% to 13.5% between August and October 2026, had not been made good by 24 December 2026. All of these are falls in scheme net asset values (NAVs), calculated by FinLit from the NAVs that AMFI publishes; none is an index figure.</p>"
   },
   {
    "key": "definition",
    "title": "Definition and context",
    "access": "free",
-   "lead": "The mid cap class is the 150 companies just below India's hundred largest by market value; on the June 2026 list they ran from ₹1,06,278.23 crore down to ₹33,664.21 crore.",
-   "body_html": "<p><b>Mid cap fund.</b> A mid cap fund is an equity scheme in SEBI's Mid Cap Fund category, which must keep at least 65% of its total assets in the shares and share-related instruments of mid cap companies, those ranked 101st to 250th by full market capitalisation. The floor is printed in the equity table of SEBI's Master Circular for Mutual Funds of 20 March 2026. FinLit's <a href=\"/learn/economy/mutual-fund-categories\">mutual fund categories page</a> gives the groups of categories and the three size ranks; <a href=\"/learn/knowledge/mutual-funds/mutual-fund-categories-in-india\">Mutual Fund Categories in India</a> covers the full table of categories.</p><p><b>Mid cap company.</b> The size class is a rank, not a rupee amount. Full market capitalisation is the share price multiplied by all the shares, and SEBI's Master Circular orders listed entities by it. There are 150 mid caps at each review, whatever the market has done. The value used is not one day's price but an average over the previous six months, taken across the exchanges where the share is listed. How market capitalisation itself is measured is the subject of <a href=\"/learn/knowledge/market-concepts/market-capitalisation-and-free-float\">Market Capitalisation and Free Float</a>.</p><p><b>The band in rupees.</b> AMFI's list for the six months ended 30 June 2026 covers 5,427 companies. Rank 101, Bosch, had an average market capitalisation of ₹1,06,278.23 crore. Rank 250, Godrej Industries, had ₹33,664.21 crore. The company just above the band, GAIL at rank 100, stood at ₹1,06,346.15 crore, and the one just below, Navin Fluorine at rank 251, at ₹33,441.94 crore. The gaps at both edges are small, so a modest change in price can carry a company across a line. These cut-offs belong to that half-year only; the next list, for the six months to 31 December 2026, will set new ones.</p><p><b>How big the segment is.</b> The 150 mid caps on that list had a combined average value of ₹93,67,992 crore. The 100 large caps had ₹2,75,19,817 crore and all the small caps together ₹93,48,381 crore. Mid caps were therefore 20.3% of the total value on the list (FinLit's calculation). A hundred companies carry most of the market's value, and the next 150 carry about a fifth.</p><p><b>How big the category is.</b> AMFI's monthly report shows 34 mid cap schemes with ₹5,53,045.23 crore of net assets and 2,71,23,328 folios at the end of November 2026. A folio is an account with a fund house, so one person can have several. The category was 13.5% of all growth and equity-oriented scheme assets, larger than large cap funds at ₹4,39,498.49 crore and small cap funds at ₹4,76,963.63 crore, and smaller than flexi cap funds at ₹6,59,069.18 crore.</p><p><b>Why the term matters.</b> The word \"mid cap\" is used of an index, a list of companies and a kind of fund, and the three are not identical. The AMFI list decides which companies count towards the scheme's floor. The <a href=\"/learn/indices/nifty-midcap-150\">Nifty Midcap 150 page</a> shows the index's valuation and its one-year and five-year returns, and says how its companies are chosen. The fund's actual portfolio is a third thing: the floor leaves room for large caps, small caps and cash, and schemes use that room very differently, as the section on types shows.</p>"
+   "lead": "Mid cap is a rank and not a rupee size: on AMFI's June 2026 list the class ran from ₹1,06,278.23 crore at the top to ₹33,664.21 crore at the bottom.",
+   "body_html": "<p><b>Mid cap fund.</b> A mid cap fund is an equity scheme in SEBI's <a href=\"/learn/economy/mutual-fund-categories\">Mid Cap Fund category</a>, which must keep at least 65% of its total assets in the shares and share-related instruments of mid cap companies, those ranked 101st to 250th by full market capitalisation. The floor is printed in the equity table of SEBI's Master Circular for Mutual Funds of 20 March 2026. <a href=\"/learn/knowledge/mutual-funds/mutual-fund-categories-in-india\">Mutual Fund Categories in India</a> covers the full table of categories.</p><p><b>Mid cap company.</b> The size class is a rank, not a rupee amount. Full market capitalisation is the share price multiplied by all the shares, and SEBI's Master Circular orders listed entities by it. There are 150 mid caps at each review, whatever the market has done. The value used is not one day's price but an average over the previous six months, taken across the exchanges where the share is listed. How market capitalisation itself is measured is the subject of <a href=\"/learn/knowledge/market-concepts/market-capitalisation-and-free-float\">Market Capitalisation and Free Float</a>.</p><p><b>The band in rupees.</b> AMFI's list for the six months ended 30 June 2026 covers 5,427 companies. Rank 101, Bosch, had an average market capitalisation of ₹1,06,278.23 crore. Rank 250, Godrej Industries, had ₹33,664.21 crore. The company just above the band, GAIL at rank 100, stood at ₹1,06,346.15 crore, and the one just below, Navin Fluorine at rank 251, at ₹33,441.94 crore. The gaps at both edges are small, so a modest change in price can carry a company across a line. These cut-offs belong to that half-year only; the next list, for the six months to 31 December 2026, will set new ones.</p><p><b>How big the segment is.</b> The 150 mid caps on that list had a combined average value of ₹93,67,992 crore. The 100 large caps had ₹2,75,19,817 crore and all the small caps together ₹93,48,381 crore. Mid caps were therefore 20.3% of the ₹4,62,36,190 crore total on the list (FinLit's calculation). A hundred companies carry most of the market's value, and the next 150 carry about a fifth.</p><p><b>How big the category is.</b> AMFI's monthly report shows 34 mid cap schemes with ₹5,53,045.23 crore of net assets and 2,71,23,328 folios at the end of November 2026. A folio is an account with a fund house, so one person can have several. The category was 13.5% of all growth and equity-oriented scheme assets, larger than large cap funds at ₹4,39,498.49 crore and small cap funds at ₹4,76,963.63 crore, and smaller than flexi cap funds at ₹6,59,069.18 crore. The scheme figures on AMFI's stress test page add up to a slightly different ₹5,53,266 crore, of which the five largest schemes held ₹3,14,461 crore, or 56.8% (FinLit's sums).</p><p><b>Why the term matters.</b> The word \"mid cap\" is used of an index, a list of companies and a kind of fund, and the three are not identical. The AMFI list decides which companies count towards the scheme's floor. The <a href=\"/learn/indices/nifty-midcap-150\">Nifty Midcap 150 page</a> shows the index's valuation and its one-year and five-year returns, and says how its companies are chosen. The fund's actual portfolio is a third thing: the floor leaves room for large caps, small caps and cash, and schemes use that room very differently, as the section on types shows.</p>"
   },
   {
    "key": "how",
    "title": "How it works",
    "access": "paid",
    "lead": "A holding of ₹450 crore in a share that normally trades ₹50 crore a day needs 30 trading days to be sold on AMFI's test assumptions: a tenth of volume, with volume at three times normal.",
-   "body_html": "<h3>Step 1: the list fixes what counts as mid cap</h3><p>SEBI's Master Circular says AMFI's new size list is to be available within 5 calendar days of the end of the period it covers. Each scheme then has one month to bring its portfolio into line. A newly listed company does not wait for the next review: it is placed each month against the rank-100 and rank-250 cut-offs of the last list. Between reviews, then, the mid cap group can contain more than 150 companies.</p><h3>Step 2: money comes in and has to be placed</h3><p>When investors add money, the manager buys shares in proportion to the amount. Mid cap funds took in ₹8,716.38 crore in November 2026 and paid out ₹4,915.40 crore, a net inflow of ₹3,800.97 crore for one month. The category's floor points most of that money at one list of 150 companies, the same list every other mid cap scheme is buying from.</p><h3>Step 3: an order moves the price</h3><p>A share has a queue of buyers and a queue of sellers. SEBI calls the price movement that an order causes its impact cost. The regulator's measure takes the average of the best bid and the best offer as the fair starting point, works out the average price at which an order of ₹1 lakh would actually be filled, and states the difference as a percentage. A thin queue means the order eats through several price levels and the percentage is higher. The figure is measured for both the buy side and the sell side.</p><p>The ₹1 lakh order size matters when reading the number for a fund. It describes the cost of a small trade. A scheme with thousands of crores to place or withdraw is trading in sizes many times that, and the published impact cost does not say what such an order would cost. The stress test takes a different route and counts days.</p><h3>Step 4: size turns into days</h3><p>If a fund limits itself to a share of each day's trading, so as not to push the price against itself, the number of days a sale takes depends on three things: how much it owns, how much of the share trades in a day, and what part of that trading it is willing to be. The AMFI disclosure fixes the last two. It assumes the fund is 10% of the volume and that volume is three times normal, measured on three-month average daily volumes on NSE and BSE. Cash in the portfolio is assumed to be used in proportion as well.</p><p><b>Worked example (illustrative; the share and the holding are assumptions).</b> A share normally trades ₹50 crore a day. Three times normal is ₹150 crore, and a tenth of that is ₹15 crore a day. A holding of ₹450 crore takes 30 days to sell. A scheme twice the size with the same share of its money in the stock owns ₹900 crore and takes 60 days. If volume stayed at its normal level instead of tripling, the fund could sell only ₹5 crore a day, and the first holding would take 90 days. The answer moves in step with size, and just as strongly with the assumption about volume.</p><h3>Step 5: ownership limits start to bind</h3><p>Two limits apply to every active mid cap scheme. A scheme may not put more than 10% of its NAV, meaning here its net assets, into the shares of one company. And a mutual fund, adding up all its schemes, may not own more than 10% of a company's voting capital. For a small scheme in a small fund house the first limit is the one that matters. As a scheme, or the fund house around it, grows, the second takes over, and it falls hardest on smaller companies, because a tenth of a smaller company is a smaller sum of money. The metrics section works this out for the two ends of the mid cap list.</p><h3>Step 6: companies move between size classes</h3><p>A company that does well enough can rise to rank 100 and stop being a mid cap; one that falls can drop below rank 250. When AMFI's new list shows this, the scheme has one month to rebalance. SEBI treats this as separate from a passive breach, a departure from the scheme's limits that the fund house did not cause, for example through price moves or large redemptions. For that, a scheme other than an index fund or ETF has 30 business days, and its investment committee can extend that by up to 60 business days. If the scheme is still out of line after that, the fund house may not launch a new scheme and may not charge an exit load to investors leaving the scheme until it is put right.</p><h3>Step 7: investors leave</h3><p>Redemption money has to be transferred within 3 working days, except in the exceptional circumstances on a list AMFI publishes, which sets its own time frames for them. The scheme can draw on its cash, on the new money arriving that month and on sales of shares. Mid cap schemes held 3.7% of assets in cash in April 2026 on RBI's figures. A scheme may also borrow, up to 20% of its net assets and for no more than six months, to meet needs such as redemptions.</p><p>The gap between 3 working days for payment and a figure such as 15.5 days for selling half the portfolio is not a contradiction, because investors do not normally ask for half the portfolio in one go. In November 2026 the whole category's redemptions were 1.0% of its assets at the end of October. In March 2020, during the pandemic fall, they were 2.6% of the assets at the end of February (FinLit's calculations from AMFI's monthly reports). The stress test asks about something far more severe than either month.</p><h3>Step 8: who bears the cost of selling</h3><p>Those who redeem first may leave with an advantage over those who stay. If a manager raised money by selling only the most liquid shares, the investors who stayed would own a portfolio with a larger part in shares that are hard to sell. SEBI's February 2024 email to AMFI asked for protection against this first-mover advantage. The AMFI test is calculated on pro rata selling, a slice of every holding in proportion, though AMFI's notes say this is an assumption for equal treatment and not a requirement on how a fund must actually sell.</p>"
+   "body_html": "<h3>Step 1: the list fixes what counts as mid cap</h3><p>SEBI's Master Circular says AMFI's new size list is to be available within 5 calendar days of the end of the period it covers. Each scheme then has one month to bring its portfolio into line. A newly listed company does not wait for the next review: it is placed each month against the rank-100 and rank-250 cut-offs of the last list. Between reviews, then, the mid cap group can contain more than 150 companies.</p><h3>Step 2: money comes in and has to be placed</h3><p>When investors add money, the manager buys shares in proportion to the amount. Mid cap funds took in ₹8,716.38 crore in November 2026 and paid out ₹4,915.40 crore, a net inflow of ₹3,800.97 crore for one month. The category's floor points most of that money at one list of 150 companies, the same list every other mid cap scheme is buying from.</p><h3>Step 3: an order moves the price</h3><p>A share has a queue of buyers and a queue of sellers. SEBI calls the price movement that an order causes its impact cost. The regulator's measure takes the average of the best bid and the best offer as the fair starting point, works out the average price at which an order of ₹1 lakh would actually be filled, and states the difference as a percentage. A thin queue means the order eats through several price levels and the percentage is higher. The figure is measured for both the buy side and the sell side.</p><p>The ₹1 lakh order size matters when reading the number for a fund. It describes the cost of a small trade. A scheme with thousands of crores to place or withdraw is trading in sizes many times that, and the published impact cost does not say what such an order would cost. The stress test takes a different route and counts days.</p><h3>Step 4: size turns into days</h3><p>If a fund limits itself to a share of each day's trading, so as not to push the price against itself, the number of days a sale takes depends on three things: how much it owns, how much of the share trades in a day, and what part of that trading it is willing to be. The AMFI disclosure fixes the last two. It assumes the fund is 10% of the volume and that volume is three times normal, measured on three-month average daily volumes on NSE and BSE. Cash in the portfolio is assumed to be used in proportion as well.</p><p><b>Worked example (illustrative; the share and the holding are assumptions).</b> A share normally trades ₹50 crore a day. Three times normal is ₹150 crore, and a tenth of that is ₹15 crore a day. A holding of ₹450 crore takes 30 days to sell. A scheme twice the size with the same share of its money in the stock owns ₹900 crore and takes 60 days. If volume stayed at its normal level instead of tripling, the fund could sell only ₹5 crore a day, and the first holding would take 90 days. The answer moves in step with size, and just as strongly with the assumption about volume.</p><h3>Step 5: ownership limits start to bind</h3><p>Two limits apply to every active mid cap scheme. A scheme may not put more than 10% of its NAV, meaning here its net assets, into the shares of one company. And a mutual fund, adding up all its schemes, may not own more than 10% of a company's voting capital. For a small scheme in a small fund house the first limit is the one that matters. As a scheme, or the fund house around it, grows, the second takes over, and it falls hardest on smaller companies, because a tenth of a smaller company is a smaller sum of money. The metrics section works this out for the two ends of the mid cap list.</p><h3>Step 6: companies move between size classes</h3><p>A company that does well enough can rise to rank 100 and stop being a mid cap; one that falls can drop below rank 250. When AMFI's new list shows this, the scheme has one month to rebalance. SEBI treats this as separate from a passive breach, a departure from the scheme's limits that the fund house did not cause, for example through price moves or large redemptions. For that, a scheme other than an index fund, ETF or overnight fund has 30 business days, and its investment committee can extend that by up to 60 business days. If the scheme is still out of line after that, the fund house may not launch a new scheme and may not charge an exit load to investors leaving the scheme until it is put right.</p><h3>Step 7: investors leave</h3><p>Redemption money has to be transferred within 3 working days, except in the exceptional circumstances on a list AMFI publishes, which sets its own time frames for them. The scheme can draw on its cash, on the new money arriving that month and on sales of shares. Mid cap schemes held 3.7% of assets in cash in April 2026 on RBI's figures. A scheme may also borrow, up to 20% of its net assets and for no more than six months, to meet needs such as redemptions.</p><p>The gap between 3 working days for payment and a figure such as 15.5 days for selling half the portfolio is not a contradiction, because investors do not normally ask for half the portfolio in one go. In November 2026 the whole category's redemptions were 1.0% of its assets at the end of October. In March 2020, during the pandemic fall, they were 2.6% of the assets at the end of February (FinLit's calculations from AMFI's monthly reports). The stress test asks about something far more severe than either month.</p><h3>Step 8: who bears the cost of selling</h3><p>Those who redeem first may leave with an advantage over those who stay. If a manager raised money by selling only the most liquid shares, the investors who stayed would own a portfolio with a larger part in shares that are hard to sell. SEBI's February 2024 email to AMFI asked for protection against this first-mover advantage. The AMFI test is calculated on pro rata selling, a slice of every holding in proportion, though AMFI's notes say this is an assumption for equal treatment and not a requirement on how a fund must actually sell.</p>"
   },
   {
    "key": "types",
@@ -47,28 +47,28 @@
    "title": "India-specific framework",
    "access": "paid",
    "lead": "Fund houses publish stress results for their mid cap schemes for every month from February 2024, and since 1 April 2025 the regulations themselves have required testing and disclosure for the schemes SEBI specifies.",
-   "body_html": "<h3>The category rule</h3><p>SEBI's circular of 26 February 2026 restated the categories and is now part of the Master Circular for Mutual Funds of 20 March 2026. Existing schemes had until 26 August 2026 to comply, and the changes were not treated as a change in a scheme's fundamental attributes. The floor for mid cap holdings did not move: it dates from the circular of 6 October 2017. A mutual fund may run one scheme in each category, with exceptions such as index funds and ETFs, funds of funds and sectoral or thematic funds. A fund house with a large mid cap scheme therefore cannot open a second active one to spread the money. The <a href=\"/learn/economy/mutual-fund-categories\">mutual fund categories page</a> lists the groups of categories set by that circular.</p><h3>The size list</h3><p>The average of six months' full market capitalisation has been the basis of the ranking since the circular of 4 December 2017. The monthly placing of newly listed companies began on 1 March 2022, under a SEBI letter of 2 February 2022. From 1 January 2026 units of real estate investment trusts (REITs) count as equity related instruments. The same circular, of 28 November 2025, tells AMFI to include REITs in its size list and lets equity indices include them from 1 July 2026. A REIT can therefore hold one of the 150 mid cap places.</p><h3>Stress tests and the investor protection policy</h3><p>The duty to publish began with an email. On 27 February 2024 SEBI wrote to AMFI about a \"build-up of froth in the small and mid-cap segments of the markets\", to which strong flows had partly contributed. It told fund houses to publish stress test results for their small and mid cap schemes every month. It also asked trustees and unitholder protection committees for a policy to protect all investors, with steps such as moderating inflows and rebalancing the portfolio, and with protection from the first-mover advantage of investors who redeem early. The policy was to be on each fund house's website within 21 days.</p><p>AMFI's page collects the results. Beside the days, it shows for each scheme the share held by its ten largest investors, the split between large, mid and small caps and cash, the standard deviation, the beta, the trailing P/E and the portfolio turnover. The first month with data is February 2024.</p><p>Testing is older than publishing. Since 1 April 2022 SEBI's risk management framework has required a stress test of every scheme, except close-ended and interval schemes, at least once a month. The results may be placed before the trustees each quarter, and the framework does not ask for them to be published. What came on 1 April 2025, by an amendment to the 1996 Regulations, is a duty in the Regulations themselves to test the schemes that SEBI specifies and to disclose the results in the form and manner SEBI specifies. The 2026 Regulations carry it on.</p><h3>When a scheme drifts out of line</h3><p>The 30 business days for correcting a passive breach have applied to asset allocation since 1 July 2022. A circular of 26 June 2025 extended the same timelines to every passive breach in an actively managed scheme, including limits on one issuer, a group and a sector. For a mid cap scheme this covers a share whose rise takes it past 10% of net assets. A change of size class on AMFI's list is separate: it has its own one-month limit.</p><h3>Redemptions, borrowing and the last resort</h3><p>A scheme can restrict redemptions only in circumstances that lead to a systemic crisis, or to an event that severely constricts market liquidity or the efficient functioning of markets. SEBI names three kinds. The first is a market that becomes illiquid for almost all securities. The second is market failures and exchange closures, when unexpected events, including political, economic, military or monetary emergencies, disrupt exchanges or normal trading. The third is operational problems such as a blackout, if they could not reasonably be predicted and happen despite proper safeguards. A restriction cannot be used as an ordinary way to manage a scheme's liquidity. The limit is 10 working days in any 90 calendar days, both boards must approve, and SEBI must be told immediately. Even then the first ₹2 lakh of any request is paid without restriction. A fund cannot close the door because one of its own shares turned illiquid through a poor investment decision. The rule applied to schemes already in existence from 1 July 2016. Borrowing is allowed only for temporary liquidity needs, such as redemptions or payouts to unitholders, and is capped at 20% of net assets for six months. From 1 September 2026 new conditions, in place of earlier ones, govern borrowing within a day: it has to be repaid by the end of the day, and the fund house, not the scheme, bears the cost.</p><p>The limits are older than the 2026 Regulations. The borrowing limit and the limit on voting capital date from 9 December 1996, and the 10% limit on one company from 8 December 1999. The 2026 Regulations added one more purpose: equity index funds and ETFs may borrow to settle trades when their sell orders were not fully executed. The Master Circular allows this only for taking part in the stock exchanges' closing auction session, which began on 3 August 2026.</p><p>The path a redemption takes is in <a href=\"/learn/knowledge/mutual-funds/exit-load-redemption-and-settlement\">Exit Load, Redemption and Settlement</a>.</p><h3>Benchmarks and small SIPs</h3><p>Schemes use a first-tier benchmark that reflects their category, chosen from AMFI's list; the framework came into force on 1 December 2021. The largest mid cap scheme uses the total return version of the Nifty Midcap 150, which counts dividends. Mid cap schemes are left out of the ₹250 small-ticket SIP, together with small cap, sectoral, thematic and debt schemes.</p><h3>Changes announced, not yet in force: what each would do</h3><p><b>Net settlement of funds.</b> From 1 April 2027 a scheme may settle the money for its outright cash market trades on a net basis, while the shares still settle one by one. A scheme that sells one mid cap and buys another on the same day could then settle the difference in cash rather than both full amounts.</p><p><b>Stress results for every scheme.</b> SEBI's board decided on 18 December 2024 that stress test results should be published for all mutual fund schemes. FinLit found no circular that puts this into effect for all equity schemes: none in the Master Circular of 20 March 2026, nor among the titles in SEBI's circular listing from 27 October to 23 December 2026; the listing from 20 March to 27 October 2026 was not read in full. AMFI's page is still a disclosure for mid cap and small cap funds. No date is announced.</p><p><b>Where the impact cost rule sits.</b> A consultation paper of 6 August 2026 proposes moving the rules on calculating mean impact cost from the clearing chapter to the trading chapter of the stock exchanges' master circular. It is a change of place and responsibility; FinLit read no new definition in it. Comments closed on 27 August 2026.</p><p>FinLit found no proposal to change the mid cap definition or the floor in the consultation papers and board releases of September and December 2026 that it read, nor among the titles in SEBI's circular listing from 27 October to 23 December 2026. Not every paper was read in full. Tax was not researched for this document; <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a> is its home.</p>"
+   "body_html": "<h3>The category rule</h3><p>SEBI's circular of 26 February 2026 restated the categories and is now part of the Master Circular for Mutual Funds of 20 March 2026. Existing mid cap schemes had until 26 August 2026 to comply, and the changes were not treated as a change in a scheme's fundamental attributes. The floor for mid cap holdings did not move: it dates from the circular of 6 October 2017. A mutual fund may run one scheme in each category, with exceptions such as index funds and ETFs, funds of funds and sectoral or thematic funds. A fund house with a large mid cap scheme therefore cannot open a second active one to spread the money. The <a href=\"/learn/economy/mutual-fund-categories\">mutual fund categories page</a> lists the groups of categories set by that circular.</p><h3>The size list</h3><p>The average of six months' full market capitalisation has been the basis of the ranking since the circular of 4 December 2017. The monthly placing of newly listed companies began on 1 March 2022, under a SEBI letter of 2 February 2022. From 1 January 2026 units of real estate investment trusts (REITs) count as equity related instruments. The same circular, of 28 November 2025, tells AMFI to include REITs in its size list and lets equity indices include them from 1 July 2026. A REIT can therefore hold one of the 150 mid cap places.</p><h3>Stress tests and the investor protection policy</h3><p>The duty to publish began with an email. On 27 February 2024 SEBI wrote to AMFI about a \"build-up of froth in the small and mid-cap segments of the markets\", to which strong flows had partly contributed. It told fund houses to publish stress test results for their small and mid cap schemes every month. It also asked trustees and unitholder protection committees for a policy to protect all investors, with steps such as moderating inflows and rebalancing the portfolio, and with protection from the first-mover advantage of investors who redeem early. The policy was to be on each fund house's website within 21 days.</p><p>AMFI's page collects the results. Beside the days, it shows for each scheme the share held by its ten largest investors, the split between large, mid and small caps and cash, the standard deviation, the beta, the trailing P/E and the portfolio turnover. The first month with data is February 2024.</p><p>Testing is older than publishing. Since 1 April 2022 SEBI's risk management framework has required a stress test of every scheme, except close-ended and interval schemes, at least once a month. The results may be placed before the trustees each quarter, and the framework does not ask for them to be published. What came on 1 April 2025, by an amendment to the 1996 Regulations, is a duty in the Regulations themselves to test the schemes that SEBI specifies and to disclose the results in the form and manner SEBI specifies. The 2026 Regulations carry it on.</p><h3>When a scheme drifts out of line</h3><p>The 30 business days for correcting a passive breach have applied to asset allocation since 1 July 2022. A circular of 26 June 2025 extended the same timelines to every passive breach in an actively managed scheme, including limits on one issuer, a group and a sector. For a mid cap scheme this covers a share whose rise takes it past 10% of net assets. A change of size class on AMFI's list is separate: it has its own one-month limit.</p><h3>Redemptions, borrowing and the last resort</h3><p>A scheme can restrict redemptions only in circumstances that lead to a systemic crisis, or to an event that severely constricts market liquidity or the efficient functioning of markets. SEBI names three kinds. The first is a market that becomes illiquid for almost all securities. The second is market failures and exchange closures, when unexpected events, including political, economic, military or monetary emergencies, disrupt exchanges or normal trading. The third is operational problems such as a blackout, if they could not reasonably be predicted and happen despite proper safeguards. A restriction cannot be used as an ordinary way to manage a scheme's liquidity. The limit is 10 working days in any 90 calendar days, both boards must approve, and SEBI must be told immediately. Even then the first ₹2 lakh of any request is paid without restriction. A fund cannot close the door because one of its own shares turned illiquid through a poor investment decision. The rule applied to schemes launched from 31 May 2016 at once, and to schemes already in existence from 1 July 2016. Borrowing is allowed only for temporary liquidity needs, such as redemptions or payouts to unitholders, and is capped at 20% of net assets for six months. From 1 September 2026 new conditions, in place of earlier ones, govern borrowing within a day: the fund house has to see that it is repaid by the end of the day, or that anything carried overnight is within the borrowing limit, and the fund house, not the scheme, bears the cost.</p><p>The limits are older than the 2026 Regulations. The borrowing limit and the limit on voting capital date from 9 December 1996, and the 10% limit on one company from 8 December 1999. The 2026 Regulations added one more purpose: equity index funds and ETFs may borrow to settle trades when their sell orders were not fully executed. The Master Circular allows this only for taking part in the stock exchanges' closing auction session, which began on 3 August 2026.</p><p>The path a redemption takes is in <a href=\"/learn/knowledge/mutual-funds/exit-load-redemption-and-settlement\">Exit Load, Redemption and Settlement</a>.</p><h3>Benchmarks and small SIPs</h3><p>Equity schemes use a first-tier benchmark that reflects their category, chosen from AMFI's list; for them the framework came into force on 1 December 2021. The largest mid cap scheme uses the total return version of the Nifty Midcap 150, which counts dividends. Mid cap schemes are left out of the ₹250 small-ticket SIP, together with small cap, sectoral, thematic and debt schemes.</p><h3>Changes announced, not yet in force: what each would do</h3><p><b>Net settlement of funds.</b> From 1 April 2027 a scheme may settle the money for its outright cash market trades on a net basis, while the shares still settle one by one. A scheme that sells one mid cap and buys another on the same day could then settle the difference in cash rather than both full amounts.</p><p><b>Stress results for every scheme.</b> SEBI's board decided on 18 December 2024 that stress test results should be published for all mutual fund schemes. FinLit found no circular that puts this into effect for all equity schemes: none in the Master Circular of 20 March 2026, nor among the titles in SEBI's circular listing from 27 October to 23 December 2026; the listing from 20 March to 27 October 2026 was not read in full. AMFI's page is still a disclosure for mid cap and small cap funds. SEBI's press release of 18 December 2024 gives no date for the extension to all schemes.</p><p><b>Where the impact cost rule sits.</b> A consultation paper of 6 August 2026 proposes moving the rules on calculating mean impact cost from the clearing chapter to the trading chapter of the stock exchanges' master circular. It is a change of place and responsibility; FinLit read no new definition in it. Comments closed on 27 August 2026.</p><p>FinLit found no proposal to change the mid cap definition or the floor among the titles on the first page of three SEBI lists: circulars of 27 October to 23 December 2026, consultation papers of 11 August to 24 December 2026 and press releases of 5 October to 22 December 2026, nor in the press release on the board meeting of 22 December 2026. Earlier months were not checked as a list. Tax was not researched for this document; <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a> is its home.</p>"
   },
   {
    "key": "global",
    "title": "Global context",
    "access": "paid",
    "lead": "The Russell Midcap Index takes companies ranked 201 to 1,000 in the US market, 800 of them, while India's mid cap class has 150 companies.",
-   "body_html": "<h3>What \"mid cap\" means elsewhere</h3><p>There is no single world definition. In the United States the Russell Midcap Index holds the companies ranked 201 to 1,000 by total market capitalisation. The Russell 1000 is everything from rank 1 to 1,000, so the mid cap index sits inside the large one, and the Russell 2000 takes ranks 1,001 to 3,000. India's classes do not overlap: each company is in one class only. A comparison of \"mid cap\" returns or valuations between the two countries is therefore a comparison of different things. The American class starts further down its list and is more than five times as long. FinLit has not verified how other index providers draw the line, because their pages refused access.</p><h3>How others handle funds with hard-to-sell shares</h3><p><b>United States.</b> The securities regulator's rule 22e-4 works through a ceiling. An open-end fund may not buy an illiquid investment if more than 15% of its net assets would then be in illiquid investments. An investment is illiquid if it cannot be sold in current market conditions in seven calendar days or less without the sale significantly changing its market value. If a fund goes over the ceiling, its board must be told within one business day. The seven-day test is applied to each investment. India's published measure asks a different question: how long a large slice of the whole portfolio would take to sell.</p><p><b>United Kingdom.</b> The Financial Conduct Authority made new liquidity rules on 30 July 2026, which take effect on 1 February 2027. They expect liquidity stress tests at least quarterly, where Indian mid cap schemes publish theirs monthly. The guidance also says a manager should not assume that a portfolio can be sold at the full average daily traded volume of an asset unless evidence supports it. India's test handles the same question by fixing the assumption for everyone: a tenth of volume, but of a volume three times normal. On those two numbers a fund is assumed to trade 30% of a normal day's volume.</p><p><b>European Union.</b> The law requires managers of UCITS funds and of open-ended alternative funds to choose at least two liquidity management tools. The European regulator's guidelines describe the menu, which includes redemption gates, notice periods, redemption fees and swing pricing, an adjustment of the fund's price for the cost of dealing. FinLit has not verified the calendar date from which those guidelines apply, so none is given.</p><p>Set beside these, the Indian approach leans on disclosure. A saver can read a days-to-sell figure for each scheme on one public page and can compare it from month to month. India's rules also allow a restriction on redemptions, but only in exceptional circumstances: a market-wide shortage of liquidity, a market failure or exchange closure, or an unpredictable operational breakdown. The first ₹2 lakh is always paid.</p>"
+   "body_html": "<h3>What \"mid cap\" means elsewhere</h3><p>Mid cap is defined differently from market to market. In the United States the Russell Midcap Index holds the companies ranked 201 to 1,000 by total market capitalisation. The Russell 1000 is everything from rank 1 to 1,000, so the mid cap index sits inside the large one, and the Russell 2000 takes ranks 1,001 to 3,000. India's classes do not overlap: each company is in one class only. A comparison of \"mid cap\" returns or valuations between the two countries is therefore a comparison of different things. The American class starts further down its list and is 5.3 times as long, 800 companies against 150. FinLit has not verified how other index providers draw the line, because their pages refused access.</p><h3>How others handle funds with hard-to-sell shares</h3><p><b>United States.</b> The securities regulator's rule 22e-4 works through a ceiling. An open-end fund may not buy an illiquid investment if more than 15% of its net assets would then be in illiquid investments. An investment is illiquid if it cannot be sold in current market conditions in seven calendar days or less without the sale significantly changing its market value. If a fund goes over the ceiling, its board must be told within one business day. The seven-day test is applied to each investment. India's published measure asks a different question: how long a large slice of the whole portfolio would take to sell.</p><p><b>United Kingdom.</b> The Financial Conduct Authority made new liquidity rules on 30 July 2026, which take effect on 1 February 2027. They expect liquidity stress tests at least quarterly, where Indian mid cap schemes publish theirs monthly. The guidance also says a manager should not assume that a portfolio can be sold at the full average daily traded volume of an asset unless evidence supports it. India's test handles the same question by fixing the assumption for everyone: a tenth of volume, but of a volume three times normal. On those two numbers a fund is assumed to trade 30% of a normal day's volume.</p><p><b>European Union.</b> The law requires managers of UCITS funds and of open-ended alternative funds to choose at least two liquidity management tools. The European regulator's guidelines describe the menu, which includes redemption gates, notice periods, redemption fees and swing pricing, an adjustment of the fund's price for the cost of dealing. FinLit has not verified the calendar date from which those guidelines apply, so none is given.</p><p>Set beside these, the Indian approach leans on disclosure. A saver can read a days-to-sell figure for each scheme on one public page and can compare it from month to month. India's rules also allow a restriction on redemptions, but only in exceptional circumstances: a market-wide shortage of liquidity, a market failure or exchange closure, or an unpredictable operational breakdown. The first ₹2 lakh is always paid.</p>"
   },
   {
    "key": "cases",
    "title": "Real-world case studies",
    "access": "paid",
    "lead": "Mid cap scheme NAVs fell 37.2% in six weeks in 2020 and 21.3% in five months in 2024-25; in both, the published record shows what flows, sizes and valuations did around the fall.",
-   "body_html": "<h3>2018 to 2020: mid cap schemes stand still while the Nifty 50 rises, then fall again</h3><p><b>What happened.</b> The five mid cap schemes FinLit measured reached a high in January 2018. By 9 October 2018 they were between 21.0% and 28.2% below those highs. Over the financial year 2018-19 as a whole the Nifty 50 rose 14.9% and the broader Nifty 500 rose 8.4%, while the five schemes' NAVs ranged from a fall of 5.5% to a rise of 3.4%. The weakness went on into the next year. In July 2019 alone the Nifty Midcap 100 fell 9.8% and the Nifty Midcap 50 10.6%. The rupee line at the bottom of the mid cap class moved too, from ₹9,984.35 crore on the June 2018 list to ₹8,857.71 crore a year later.</p><p><b>Why.</b> The primary sources FinLit read record this fall and give no cause for it. None is offered here.</p><p><b>What changed after.</b> The Kotak, DSP and Nippon India schemes were back above their January 2018 highs only in January and February 2020, about two years later. The HDFC and SBI schemes did not get there before the pandemic. Measured from January 2018 to March 2020 their falls were 40.7% and 44.2%, and they passed the old highs on 27 November and 7 December 2020. Two separate market falls thus became one long one for those who had invested at the January 2018 level.</p><h3>March 2020: a 37% fall in six weeks, with money still coming in</h3><p><b>What happened.</b> An index fund on the Nifty Midcap 150 fell 37.2% between 7 February and 23 March 2020 and the five schemes fell between 32.8% and 36.8% from their February highs, to lows between 23 March and 3 April. For the HDFC and SBI schemes, still below their January 2018 highs, this was the last part of a longer fall. The category's assets went from ₹89,022.80 crore at the end of February to ₹65,804.85 crore at the end of March, a drop of ₹23,217.95 crore. Yet investors put in ₹1,233.17 crore more than they took out that month. Take the inflow away and the fall in the value of the holdings was about ₹24,451.12 crore, or 27.5% of the February assets (FinLit's calculation).</p><p><b>Why.</b> SEBI's annual report ties the market's fall to Covid-19: the World Health Organization declared a pandemic on 11 March 2020, and the Nifty 50 reached its low for the year, 7,511, on 24 March. The index ended 2019-20 down 26.0%, the lowest annual return since 2008-09.</p><p><b>What changed after.</b> The index fund was back above its February high on 16 September 2020. Flows ran the other way to prices. Investors as a group added money in March, and as prices recovered they took it out: the category had net outflows in each of the eight months from July 2020 to February 2021. The December 2020 outflow of ₹1,635.80 crore was 1.6% of that month's closing assets. Net money returned in March 2021, with ₹1,502.53 crore.</p><h3>February and March 2024: SEBI's froth warning and the first stress results</h3><p><b>What happened.</b> SEBI's email of 27 February 2024 spoke of froth in small and mid caps and asked for monthly stress results and an investor protection policy. In the first results, for February 2024, the ten largest mid cap schemes averaged 13.7 days for half the portfolio and the five largest 20.0 days. ICICI Prudential stopped fresh lump sums and switches into its midcap fund from 14 March 2024 and capped new systematic registrations at ₹2 lakh per PAN a month. Its smallcap fund carried the same note.</p><p><b>Why.</b> SEBI pointed to strong flows into the two segments, and to the advantage that early redeemers can have over those who stay. In June 2024 RBI said the forward P/E of the Nifty Midcap 100 was one standard deviation above its average since 2019 and referred to \"concerns about froth in some pockets\". A forward P/E uses expected earnings. RBI said the rise in these shares' prices and valuations was driven by a sharp increase in net inflows to mid cap and small cap schemes.</p><p><b>What changed after.</b> The disclosure has continued every month. The ₹2 lakh monthly cap on new systematic registrations was still printed in the June 2025 factsheet, while the stop on lump sums was not; FinLit has not established when lump sums reopened. In December 2024 SEBI's board approved stress disclosure for all schemes, for which FinLit found no implementing circular: none in the Master Circular of 20 March 2026, nor among the titles in SEBI's circular listing from 27 October to 23 December 2026; the listing from 20 March to 27 October 2026 was not read in full. Monthly testing inside fund houses had been required since 1 April 2022; since 1 April 2025 the regulations themselves also require testing and disclosure for the schemes SEBI specifies.</p><h3>September 2024 to February 2025: a stretched valuation, then a 21% fall</h3><p><b>What happened.</b> The Nifty Midcap 150 index fund fell 21.3% between 24 September 2024 and 28 February 2025. The five schemes fell between 16.9% and 21.5%, from highs reached between 24 September and 16 December 2024 to lows on 28 February or 4 March 2025. The category's assets went from ₹3,97,009.72 crore in September 2024 to ₹3,40,656.70 crore in February 2025, down 14.2%, although both months recorded net inflows, of ₹3,130.42 crore and ₹3,406.95 crore.</p><p><b>Why.</b> RBI's Financial Stability Report of 30 December 2024 put the correction in Indian shares from late September down to slower growth in company earnings and concerns about valuation. It was writing about the market as a whole, and said that stretched valuations were more prominent in mid and small caps. It put the Nifty Midcap 150 P/E at about 43.7, against a long-term average of 34.8, and noted that the benchmark P/E had risen from 34 in March 2024 to 42 in November. The report came out about three months after the September peak, and the schemes' lows came two months after the report.</p><p><b>What changed after.</b> Recovery times differed widely. The HDFC scheme passed its old high on 30 June 2025, the Kotak scheme on 20 August and the Nippon India scheme on 29 October. The index fund did so on 7 May 2026, about 19 months after its peak, having fallen 14.1% on the way between 7 January and 31 March 2026. The DSP scheme followed on 22 June 2026. The SBI scheme, which fell 18.2%, had not regained its high of ₹251.0105 by 24 December 2026; the nearest it came was ₹246.0863 on 3 August.</p><p>By then another fall had begun. From highs in August 2026 to 23 October 2026 the index fund lost 12.6% and the five schemes between 10.3% and 13.5%. On 24 December 2026 all six NAVs were still below those highs. For the SBI scheme this drop is part of the fall that began in September 2024. FinLit has not researched a cause for this fall.</p><h3>2024 to 2026: the largest scheme, and the schemes that limit new money</h3><p><b>What happened.</b> The days that HDFC Mid Cap Fund reported for selling half its portfolio, beside its assets:</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Month</th><th>Assets</th><th>Days for 50%</th><th>Days for 25%</th></tr></thead><tbody><tr><td>February 2024</td><td>₹60,194.32 crore</td><td>23</td><td>12</td></tr><tr><td>December 2024</td><td>₹77,985.37 crore</td><td>44</td><td>22</td></tr><tr><td>June 2025</td><td>₹84,082.98 crore</td><td>32</td><td>16</td></tr><tr><td>February 2026 (highest)</td><td>₹94,262.82 crore</td><td>57</td><td>28</td></tr><tr><td>June 2026</td><td>₹1,00,888.93 crore</td><td>34</td><td>17</td></tr><tr><td>November 2026</td><td>₹1,09,851.42 crore</td><td>41</td><td>20</td></tr></tbody></table></div><p>In September and October 2026 two smaller schemes put limits on new lump sums. WhiteOak Capital Mid Cap Fund has accepted lump sums and switches only up to ₹2 lakh a day per PAN since 24 September 2026, until further notice. ICICI Prudential's mid cap fund has allowed up to ₹10 lakh a day per PAN since 8 October 2026.</p><p><b>Why.</b> Assets explain only part of the first table. From December 2024 to June 2025 the scheme grew and its days fell from 44 to 32. From February to June 2026 it grew again and its days fell from 57 to 34. The calculation also depends on which shares are held and how much they trade. For the two limits, the documents FinLit read give no reason. ICICI Prudential's follows an earlier full stop, so it may be a relaxation; its document says only that subscriptions are allowed up to the limit.</p><p><b>What changed after.</b> Both limits were still in the November 2026 documents. The list is not complete: FinLit read seven scheme information documents, not all of them.</p>"
+   "body_html": "<h3>2018 to 2020: mid cap schemes stand still while the Nifty 50 rises, then fall again</h3><p><b>What happened.</b> The five mid cap schemes FinLit measured reached a high in January 2018. By 9 October 2018 they were between 21.0% and 28.2% below those highs. Over the financial year 2018-19 as a whole the Nifty 50 rose 14.9% and the broader Nifty 500 rose 8.4%, while the five schemes' NAVs ranged from a fall of 5.5% to a rise of 3.4%. The weakness went on into the next year. In July 2019 alone the Nifty Midcap 100 fell 9.8% and the Nifty Midcap 50 10.6%. The rupee line at the bottom of the mid cap class moved too, from ₹9,984.35 crore on the June 2018 list to ₹8,857.71 crore a year later.</p><p><b>Why.</b> SEBI's Bulletin of August 2019 records the July 2019 fall in the two mid cap indices and gives no cause for it. SEBI's Annual Report for 2018-19 does not discuss mid cap shares; it says that a liquidity crisis at non-bank lenders, trade war fears, higher crude prices and a weaker rupee made equities volatile that year. FinLit does not tie the mid cap fall to these.</p><p><b>What changed after.</b> The Kotak, DSP and Nippon India schemes were back above their January 2018 highs only in January and February 2020, about two years later. The HDFC and SBI schemes did not get there before the pandemic. Measured from January 2018 to March 2020 their falls were 40.7% and 44.2%, and they passed the old highs on 27 November and 7 December 2020. Two separate market falls thus became one long one for those who had invested at the January 2018 level.</p><h3>March 2020: a 37% fall in six weeks, with money still coming in</h3><p><b>What happened.</b> An index fund on the Nifty Midcap 150 fell 37.2% between 7 February and 23 March 2020 and the five schemes fell between 32.8% and 36.8% from their February highs, to lows between 23 March and 3 April. For the HDFC and SBI schemes, still below their January 2018 highs, this was the last part of a longer fall. The category's assets went from ₹89,022.80 crore at the end of February to ₹65,804.85 crore at the end of March, a drop of ₹23,217.95 crore. Yet investors put in ₹1,233.17 crore more than they took out that month. Take the inflow away and the fall in the value of the holdings was about ₹24,451.12 crore, or 27.5% of the February assets (FinLit's calculation).</p><p><b>Why.</b> SEBI's annual report ties the market's fall to Covid-19: the World Health Organization declared a pandemic on 11 March 2020, and the Nifty 50 reached its low for the year, 7,511, on 24 March. The index ended 2019-20 down 26.0%, the lowest annual return since 2008-09.</p><p><b>What changed after.</b> The index fund was back above its February high on 16 September 2020. Flows ran the other way to prices. Investors as a group added money in March, and as prices recovered they took it out: the category had net outflows in each of the eight months from July 2020 to February 2021. The December 2020 outflow of ₹1,635.80 crore was 1.6% of that month's closing assets. Net money returned in March 2021, with ₹1,502.53 crore.</p><h3>February and March 2024: SEBI's froth warning and the first stress results</h3><p><b>What happened.</b> SEBI's email of 27 February 2024 spoke of froth in small and mid caps and asked for monthly stress results and an investor protection policy. In the first results, for February 2024, the ten largest mid cap schemes averaged 13.7 days for half the portfolio and the five largest 20.0 days. ICICI Prudential stopped fresh lump sums and switches into its midcap fund from 14 March 2024 and capped new systematic registrations at ₹2 lakh per PAN a month. Its smallcap fund carried the same note.</p><p><b>Why.</b> SEBI pointed to strong flows into the two segments, and to the advantage that early redeemers can have over those who stay. In June 2024 RBI said the forward P/E of the Nifty Midcap 100 was one standard deviation above its average since 2019 and referred to \"concerns about froth in some pockets\". A forward P/E uses expected earnings. RBI said the rise in these shares' prices and valuations was driven by a sharp increase in net inflows to mid cap and small cap schemes.</p><p><b>What changed after.</b> The disclosure has continued every month. The ₹2 lakh monthly cap on new systematic registrations was still printed in the June 2025 factsheet, while the stop on lump sums was not; FinLit has not established when lump sums reopened. In December 2024 SEBI's board approved stress disclosure for all schemes, for which FinLit found no implementing circular: none in the Master Circular of 20 March 2026, nor among the titles in SEBI's circular listing from 27 October to 23 December 2026; the listing from 20 March to 27 October 2026 was not read in full. Monthly testing inside fund houses had been required since 1 April 2022; since 1 April 2025 the regulations themselves also require testing and disclosure for the schemes SEBI specifies.</p><h3>September 2024 to February 2025: a stretched valuation, then a 21% fall</h3><p><b>What happened.</b> The Nifty Midcap 150 index fund fell 21.3% between 24 September 2024 and 28 February 2025. The five schemes fell between 16.9% and 21.5%, from highs reached between 24 September and 16 December 2024 to lows on 28 February or 4 March 2025. The category's assets went from ₹3,97,009.72 crore in September 2024 to ₹3,40,656.70 crore in February 2025, down 14.2%, although both months recorded net inflows, of ₹3,130.42 crore and ₹3,406.95 crore.</p><p><b>Why.</b> RBI's Financial Stability Report of 30 December 2024 put the correction in Indian shares from late September down to slower growth in company earnings and concerns about valuation. It was writing about the market as a whole, and said that stretched valuations were more prominent in mid and small caps. It put the Nifty Midcap 150 P/E at about 43.7, against a long-term average of 34.8, and noted that the benchmark P/E had risen from 34 in March 2024 to 42 in November. The report came out about three months after the September peak, and the schemes' lows came two months after the report.</p><p><b>What changed after.</b> Recovery times differed widely. The HDFC scheme passed its old high on 30 June 2025, the Kotak scheme on 20 August and the Nippon India scheme on 29 October. The index fund did so on 7 May 2026, about 19 months after its peak, having fallen 14.1% on the way between 7 January and 31 March 2026. The DSP scheme followed on 22 June 2026. The SBI scheme, which fell 18.2%, had not regained its high of ₹251.0105 by 24 December 2026; the nearest it came was ₹246.0863 on 3 August.</p><p>By then another fall had begun. From highs in August 2026 to 23 October 2026 the index fund lost 12.6% and the five schemes between 10.3% and 13.5%. On 24 December 2026 all six NAVs were still below those highs. For the SBI scheme this drop is part of the fall that began in September 2024. FinLit has not researched a cause for this fall.</p><h3>2024 to 2026: the largest scheme, and the schemes that limit new money</h3><p><b>What happened.</b> The days that HDFC Mid Cap Fund reported for selling half its portfolio, beside its assets:</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Month</th><th>Assets</th><th>Days for 50%</th><th>Days for 25%</th></tr></thead><tbody><tr><td>February 2024</td><td>₹60,194.32 crore</td><td>23</td><td>12</td></tr><tr><td>December 2024</td><td>₹77,985.37 crore</td><td>44</td><td>22</td></tr><tr><td>June 2025</td><td>₹84,082.98 crore</td><td>32</td><td>16</td></tr><tr><td>February 2026 (highest)</td><td>₹94,262.82 crore</td><td>57</td><td>28</td></tr><tr><td>June 2026</td><td>₹1,00,888.93 crore</td><td>34</td><td>17</td></tr><tr><td>November 2026</td><td>₹1,09,851.42 crore</td><td>41</td><td>20</td></tr></tbody></table></div><p>In September and October 2026 two smaller schemes put limits on new lump sums. WhiteOak Capital Mid Cap Fund has accepted lump sums and switches only up to ₹2 lakh a day per PAN since 24 September 2026, until further notice. ICICI Prudential's mid cap fund has allowed up to ₹10 lakh a day per PAN since 8 October 2026.</p><p><b>Why.</b> Assets explain only part of the first table. From December 2024 to June 2025 the scheme grew and its days fell from 44 to 32. From February to June 2026 it grew again and its days fell from 57 to 34. The calculation also depends on which shares are held and how much they trade. For the two limits, WhiteOak Capital's scheme document of 30 November 2026, ICICI Prudential's of 16 November 2026 and its factsheet for November 2026 give no reason; WhiteOak's refers to an addendum of 21 September 2026 that FinLit did not read. ICICI Prudential's follows an earlier full stop, so it may be a relaxation; its document says only that subscriptions are allowed up to the limit.</p><p><b>What changed after.</b> Both limits were still in the November 2026 documents. The list is not complete: it covers only the scheme documents named in the sources section.</p>"
   },
   {
    "key": "impact",
    "title": "Impact on investors and markets",
    "access": "paid",
    "lead": "Mid cap funds' total assets equalled about 5.4% of the value of the 150 mid cap companies in June 2026, against about 3.4% in June 2019, a rough sign that fund flows count for more in the segment.",
-   "body_html": "<h3>For investors</h3><p>The clearest effect is on the size of the falls. The table follows five schemes (HDFC, Kotak, SBI, DSP and Nippon India) and, from its launch in 2019, Motilal Oswal's Nifty Midcap 150 index fund. A fall runs from a NAV's all-time high to its lowest point before that high is regained, and is listed when any of the six NAVs lost 20% or more. Falls that reached their lows within a month of each other share a row, which counts every NAV in such a fall, whatever it lost. The last row is below the 20% line and is shown only because it is still open.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>From a high in</th><th>To a low in</th><th>NAVs measured</th><th>Smallest and largest fall</th><th>Back above the high</th></tr></thead><tbody><tr><td>May 2006</td><td>June 2006</td><td>2</td><td>34.3% to 37.8%</td><td>November to December 2006</td></tr><tr><td>January 2008</td><td>March 2009</td><td>5</td><td>60.8% to 78.6%</td><td>April 2010 to June 2014</td></tr><tr><td>November 2010</td><td>December 2011</td><td>3</td><td>24.5% to 34.9%</td><td>September 2012 to May 2014</td></tr><tr><td>August 2015</td><td>February 2016</td><td>5</td><td>16.4% to 23.3%</td><td>May to August 2016</td></tr><tr><td>January 2018</td><td>October 2018</td><td>3</td><td>21.4% to 21.8%</td><td>January to February 2020</td></tr><tr><td>January 2018 and February 2020</td><td>March to April 2020</td><td>6</td><td>32.8% to 44.2%</td><td>August to December 2020</td></tr><tr><td>October 2021 to January 2022</td><td>June 2022</td><td>6</td><td>16.8% to 23.0%</td><td>August 2022 to July 2023</td></tr><tr><td>September to December 2024</td><td>February to March 2025</td><td>6</td><td>16.9% to 21.5%</td><td>June 2025 to June 2026; one not by 24 December 2026</td></tr><tr><td>August 2026 (open fall, under 20%)</td><td>October 2026</td><td>5</td><td>10.3% to 13.5%</td><td>None by 24 December 2026</td></tr></tbody></table></div><p>These are FinLit's calculations from AMFI's NAV history, regular plan, growth option; an all-time high here means the highest NAV since April 2006 or the scheme's first NAV. Where the NAV did come back, the time from the high to a new high ran from about six months to more than six years. The HDFC and SBI schemes are missing from the October 2018 row because they had not regained their January 2018 highs when the pandemic struck: they have one fall each, to March 2020, of 40.7% and 44.2%.</p><p>Falls inside a stretch where the old high had not been regained are part of that longer fall and have no row of their own. Three examples, not a full list: June to July 2009, when the five schemes lost 7.7% to 21.3%; November 2010 to December 2011 for the SBI and Kotak schemes, 32.7% and 35.0%; and January to August 2013 for four schemes, 20.7% to 31.2%. In 2013 only the HDFC scheme fell from an all-time high, and its 18.8% is under the 20% line. The rows before 2018 need extra care. The funds ran under other names and mandates before the 2017 category rules, and only funds that survived can be measured. How often the Nifty 50 fell by a tenth or more in the last five years is on FinLit's page on <a href=\"/learn/economy/how-often-the-market-falls-10-percent\">how often the market falls 10%</a>, and the <a href=\"/learn/indices/nifty-50\">Nifty 50 page</a> and <a href=\"/learn/indices/nifty-500\">Nifty 500 page</a> give the valuation and the one-year and five-year returns of the large cap and broad market indices.</p><p>The second effect is on access. A scheme that limits lump sums is still open to small amounts, but a larger sum has to be spread over days or placed elsewhere. Limits can last for years: a suspension of lump sums in a large and mid cap fund run by Mirae Asset ran from 25 October 2016 until it was withdrawn on 1 August 2024.</p><h3>For the market in mid cap shares</h3><p>The category has grown faster than the number of accounts in it. From April 2019 to November 2026 its assets grew to 7.4 times their starting level of ₹75,058.47 crore, and its folios to 4.4 times their starting count of 61,28,989. Assets grew 109.3% in the three years to November 2026.</p><p>Set against the companies, the whole category's assets at the end of June 2026 were about 5.4% of the combined value of the 150 mid caps on that half-year's list. The same sum for June 2019 gives 3.4%. The figure is a rough guide: the company values are six-month averages, and the funds keep only part of their money in mid caps. It leaves out the mid cap shares owned by other categories. The direction suggests that a larger part of the segment now sits in mid cap funds.</p><p>Regular instalments are a large part of the money. SIP assets in mid cap funds were ₹1,96,599 crore in March 2026, 13.0% of all SIP assets and the largest of any category; five years earlier the category ranked third, with 12.1%. In 2025-26 mid cap funds drew net inflows of ₹51,197 crore, close to the ₹51,872 crore of small cap funds and behind the ₹89,213 crore of flexi cap funds. The latest month's industry-wide flows are on the <a href=\"/learn/economy/mutual-fund-and-sip-flows\">mutual fund and SIP flows page</a>.</p><h3>For fund houses</h3><p>Growth raises a practical question for the manager of a large scheme. The voting limit means that even a full position in the smallest mid caps is a small part of a very large scheme, as the capacity example shows. The rules leave some routes: more companies, more of the larger mid caps, or a larger part in large caps, up to what the floor allows. Limiting new money is another, and SEBI's 2024 email named moderating inflows as one of the steps a protection policy could contain.</p>"
+   "body_html": "<h3>For investors</h3><p>The clearest effect is on the size of the falls. The table follows five schemes (HDFC, Kotak, SBI, DSP and Nippon India) and, from its launch in 2019, Motilal Oswal's Nifty Midcap 150 index fund. A fall runs from a NAV's all-time high to its lowest point before that high is regained, and is listed when any of the six NAVs lost 20% or more. Falls that reached their lows within a month of each other share a row, which counts every NAV in such a fall, whatever it lost. The last row is below the 20% line and is shown only because it is still open.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>From a high in</th><th>To a low in</th><th>NAVs measured</th><th>Smallest and largest fall</th><th>Back above the high</th></tr></thead><tbody><tr><td>May 2006</td><td>June 2006</td><td>2</td><td>34.3% to 37.8%</td><td>November to December 2006</td></tr><tr><td>January 2008</td><td>March 2009</td><td>5</td><td>60.8% to 78.6%</td><td>April 2010 to June 2014</td></tr><tr><td>November 2010</td><td>December 2011</td><td>3</td><td>24.5% to 34.9%</td><td>September 2012 to May 2014</td></tr><tr><td>August 2015</td><td>February 2016</td><td>5</td><td>16.4% to 23.3%</td><td>May to August 2016</td></tr><tr><td>January 2018</td><td>October 2018</td><td>3</td><td>21.4% to 21.8%</td><td>January to February 2020</td></tr><tr><td>January 2018 and February 2020</td><td>March to April 2020</td><td>6</td><td>32.8% to 44.2%</td><td>August to December 2020</td></tr><tr><td>October 2021 to January 2022</td><td>June 2022</td><td>6</td><td>16.8% to 23.0%</td><td>August 2022 to July 2023</td></tr><tr><td>September to December 2024</td><td>February to March 2025</td><td>6</td><td>16.9% to 21.5%</td><td>June 2025 to June 2026; one not by 24 December 2026</td></tr><tr><td>August 2026 (open fall, under 20%)</td><td>October 2026</td><td>5</td><td>10.3% to 13.5%</td><td>None by 24 December 2026</td></tr></tbody></table></div><p>These are FinLit's calculations from AMFI's NAV history, regular plan, growth option; an all-time high here means the highest NAV since April 2006 or the scheme's first NAV. Where the NAV did come back, the time from the high to a new high ran from about six months to more than six years. The HDFC and SBI schemes are missing from the October 2018 row because they had not regained their January 2018 highs when the pandemic struck: they have one fall each, to March 2020, of 40.7% and 44.2%.</p><p>Falls inside a stretch where the old high had not been regained are part of that longer fall and have no row of their own. Three examples, not a full list: June to July 2009, when the five schemes lost 7.7% to 21.3%; November 2010 to December 2011 for the SBI and Kotak schemes, 32.7% and 35.0%; and January to August 2013 for four schemes, 20.7% to 31.2%. In 2013 only the HDFC scheme fell from an all-time high, and its 18.8% is under the 20% line. The rows before 2018 need extra care. The funds ran under other names and mandates before the 2017 category rules, and only funds that survived can be measured. How often the Nifty 50 fell by a tenth or more in the last five years is on FinLit's page on <a href=\"/learn/economy/how-often-the-market-falls-10-percent\">how often the market falls 10%</a>, and the <a href=\"/learn/indices/nifty-50\">Nifty 50 page</a> and <a href=\"/learn/indices/nifty-500\">Nifty 500 page</a> give the valuation and the one-year and five-year returns of the large cap and broad market indices.</p><p>The second effect is on access. A scheme that limits lump sums is still open to small amounts, but a larger sum has to be spread over days or placed elsewhere. Limits can last for years: a suspension of lump sums in a large and mid cap fund run by Mirae Asset ran from 25 October 2016 until it was withdrawn on 1 August 2024.</p><h3>For the market in mid cap shares</h3><p>The category has grown faster than the number of accounts in it. From April 2019 to November 2026 its assets grew to 7.4 times their starting level of ₹75,058.47 crore, and its folios to 4.4 times their starting count of 61,28,989. Assets grew 109.3% in the three years to November 2026.</p><p>Set against the companies, the whole category's assets at the end of June 2026 were about 5.4% of the combined value of the 150 mid caps on that half-year's list. The same sum for June 2019, ₹77,614.70 crore against ₹23,05,492 crore, gives 3.4%. The figure is a rough guide: the company values are six-month averages, and the funds keep only part of their money in mid caps. It leaves out the mid cap shares owned by other categories. The direction suggests that a larger part of the segment now sits in mid cap funds.</p><p>Regular instalments are a large part of the money. SIP assets in mid cap funds were ₹1,96,599 crore in March 2026, 13.0% of all SIP assets and the largest of any category; five years earlier the category ranked third, with 12.1%. In 2025-26 mid cap funds drew net inflows of ₹51,197 crore, close to the ₹51,872 crore of small cap funds and behind the ₹89,213 crore of flexi cap funds. The latest month's industry-wide flows are on the <a href=\"/learn/economy/mutual-fund-and-sip-flows\">mutual fund and SIP flows page</a>.</p><h3>For fund houses</h3><p>Growth raises a practical question for the manager of a large scheme. The voting limit means that even a full position in the smallest mid caps is a small part of a very large scheme, as the capacity example shows. The rules leave some routes: more companies, more of the larger mid caps, or a larger part in large caps, up to what the floor allows. Limiting new money is another, and SEBI's 2024 email named moderating inflows as one of the steps a protection policy could contain.</p>"
   },
   {
    "key": "risks",
@@ -95,8 +95,8 @@
    "key": "sources",
    "title": "Sources and methodology",
    "access": "free",
-   "lead": "Built from 81 primary sources read on 24 December 2026: SEBI, AMFI and RBI documents, fund house notices and the texts of US, UK and EU regulators and one index provider.",
-   "body_html": "<p>Method. Every fact comes from a listed primary source, read on 24 December 2026 and dated as the page prints it. Where a statistics page prints no release date, its data date is used and the entry says so. The falls in NAV are FinLit's calculations from AMFI's NAV history: daily NAVs of the regular plan's growth option, the lowest NAV after a high divided by that high, less one. The table of falls was produced by one rule applied to all six NAV series, as stated above it. The history was read from April 2006 to 24 December 2026. Averages of stress days are simple averages of the schemes in AMFI's tables, with repeated rows counted once. The worked examples marked illustrative use made-up shares, holdings and prices, chosen by FinLit and labelled as assumptions. Every calculated figure was run in FinLit's calculation functions.</p><p>Not covered, and why. Index-level falls and the index provider's methodology: its site refused the request. The cause of the 2018-19 mid cap fall: no primary source read gives one. The reasons for the 2026 limits on lump sums: not printed in the documents read. The list of limits covers only the fund houses whose documents were read. Tax and expense ratios: they have their own documents, <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a> and <a href=\"/learn/knowledge/mutual-funds/nav-aum-and-expense-ratio\">NAV, AUM and Expense Ratio</a>. The US investor glossary and another US index provider's mid cap range: both sites refused access.</p>"
+   "lead": "Built from 85 primary sources read between 24 and 26 December 2026: SEBI, AMFI and RBI documents, fund house notices and the texts of US, UK and EU regulators and one index provider.",
+   "body_html": "<p>Method. Every fact comes from a listed primary source, read between 24 and 26 December 2026 and dated as the page prints it. Where a statistics page prints no release date, its data date is used and the entry says so. The falls in NAV are FinLit's calculations from AMFI's NAV history: daily NAVs of the regular plan's growth option, the lowest NAV after a high divided by that high, less one. The table of falls was produced by one rule applied to all six NAV series, as stated above it. The history was read from April 2006 to 24 December 2026. Averages of stress days are simple averages of the schemes in AMFI's tables, with repeated rows counted once. The worked examples marked illustrative use made-up shares, holdings and prices, chosen by FinLit and labelled as assumptions. Every calculated figure was run in FinLit's calculation functions, except the combined value of the small caps, which FinLit added up from the 5,177 small cap rows of AMFI's list.</p><p>Not covered, and why. Index-level falls and the index provider's methodology: its site refused the request. The cause of the 2018-19 mid cap fall: SEBI's Annual Report 2018-19 and its Bulletin of August 2019 give none for mid cap shares. The reasons for the 2026 limits on lump sums: not printed in the WhiteOak Capital and ICICI Prudential documents named below. The list of limits covers only the fund houses whose documents were read. Tax and expense ratios: they have their own documents, <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a> and <a href=\"/learn/knowledge/mutual-funds/nav-aum-and-expense-ratio\">NAV, AUM and Expense Ratio</a>. The US investor glossary and another US index provider's mid cap range: both sites refused access.</p>"
   }
  ],
  "sources": [
@@ -140,7 +140,7 @@
    "id": "s5",
    "publisher": "SEBI",
    "document": "Categorization and Rationalization of Mutual Fund Schemes, circular SEBI/HO/IMD/DF3/CIR/P/2017/114",
-   "section": "equity table and size definitions",
+   "section": "equity table and size definitions, para 9 (rebalancing)",
    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2017/1509103633344.pdf",
    "published": "2017-10-06",
    "read": "2026-12-24"
@@ -230,7 +230,7 @@
    "id": "s15",
    "publisher": "SEBI",
    "document": "Master Circular for Stock Exchanges and Clearing Corporations, Chapter 4: Comprehensive Risk Management for Cash Market and Debt Segment",
-   "section": "paras 1.1.4-1.1.7",
+   "section": "paras 1.1.4-1.1.7; the chapter file prints no date, so the date of the Master Circular it belongs to (30 December 2024) is used",
    "url": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2024/RE_Chapter%204%20-%20Comprehensive%20Risk%20Management%20for%20Cash%20Market%20and%20Debt%20SegmeFINAL_p.pdf",
    "published": "2024-12-30",
    "read": "2026-12-24"
@@ -257,7 +257,7 @@
    "id": "s18",
    "publisher": "SEBI",
    "document": "Annual Report 2025-26",
-   "section": "Chapter 4 (market review) and Chapter 5 (mutual funds)",
+   "section": "Chapter 4 (market review) and Chapter 5 (mutual funds); the cover prints only the report year",
    "url": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
    "published": "2026",
    "read": "2026-12-24"
@@ -266,7 +266,7 @@
    "id": "s19",
    "publisher": "SEBI",
    "document": "Annual Report 2019-20",
-   "section": "equity market review and mutual fund category table",
+   "section": "equity market review and mutual fund category table; the cover prints only the report year",
    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2021/1612940539512.pdf",
    "published": "2020",
    "read": "2026-12-24"
@@ -275,7 +275,7 @@
    "id": "s20",
    "publisher": "SEBI",
    "document": "Annual Report 2018-19",
-   "section": "equity market review",
+   "section": "equity market review, pp 61-62; primary market review, PDF p 88; the cover prints only the report year",
    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2019/1564030786797.pdf",
    "published": "2019",
    "read": "2026-12-24"
@@ -284,7 +284,7 @@
    "id": "s21",
    "publisher": "SEBI",
    "document": "SEBI Bulletin, August 2019",
-   "section": "capital market review, July 2019",
+   "section": "capital market review, July 2019; month and year printed, no day",
    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2019/1566473695532.pdf",
    "published": "2019-08",
    "read": "2026-12-24"
@@ -311,7 +311,7 @@
    "id": "s24",
    "publisher": "AMFI",
    "document": "Categorisation of stocks: half-yearly average market capitalisation files, June 2018 to June 2026",
-   "section": "ranks 100, 101, 250 and 251 in each file; page prints no release date",
+   "section": "ranks 100, 101, 250 and 251 in each file; page prints no release date; dated by the latest list",
    "url": "https://www.amfiindia.com/otherdata/categorisation-of-stocks",
    "published": "2026-06-30",
    "read": "2026-12-24"
@@ -329,7 +329,7 @@
    "id": "s26",
    "publisher": "AMFI",
    "document": "AMFI Factbook 2026",
-   "section": "SIP category table, PDF page 40",
+   "section": "SIP category table, PDF page 40; only the year is printed",
    "url": "https://www.amfiindia.com/uploads/AMFI_Factbook2026_14b34a6447.pdf",
    "published": "2026",
    "read": "2026-12-24"
@@ -599,7 +599,7 @@
    "id": "s56",
    "publisher": "WhiteOak Capital Mutual Fund",
    "document": "Scheme Information Document, WhiteOak Capital Mid Cap Fund",
-   "section": "page 4, minimum application amount",
+   "section": "page 4, minimum application amount; refers to an addendum of 21 September 2026, not read",
    "url": "https://portal.amfiindia.com/spages/13138.pdf",
    "published": "2026-11-30",
    "read": "2026-12-24"
@@ -680,7 +680,7 @@
    "id": "s65",
    "publisher": "FTSE Russell",
    "document": "Russell US Equity Indexes Construction and Methodology, v7.4",
-   "section": "index membership table, PDF page 18",
+   "section": "index membership table, PDF page 18; month and year printed, no day",
    "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/russell-us-indexes-construction-and-methodology.pdf",
    "published": "2026-11",
    "read": "2026-12-24"
@@ -837,6 +837,42 @@
    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768576287344.pdf",
    "published": "2026-01-16",
    "read": "2026-12-24"
+  },
+  {
+   "id": "s83",
+   "publisher": "SEBI",
+   "document": "Review of certain aspects of the Closing Auction Session, market timings and settlement methodology for derivatives contracts, circular HO/47/11/11(3)2025-MRD-POD2/I/23843/2026",
+   "section": "para 2",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792079571420.pdf",
+   "published": "2026-10-15",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s84",
+   "publisher": "SEBI",
+   "document": "Consultation papers listing, latest 25 entries (11 August to 24 December 2026)",
+   "section": "titles and dates only",
+   "published": "2026-12-24",
+   "url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=4&ssid=38&smid=35",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "s85",
+   "publisher": "SEBI",
+   "document": "Press releases listing, latest 25 entries (5 October to 22 December 2026)",
+   "section": "titles and dates only",
+   "published": "2026-12-22",
+   "url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=6&ssid=23&smid=0",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "s86",
+   "publisher": "SEBI",
+   "document": "Press release PR No. 85/2026, SEBI Board Meeting of 22 December 2026",
+   "section": "whole release",
+   "published": "2026-12-22",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798102768606.pdf",
+   "read": "2026-12-26"
   }
  ],
  "facts": [
@@ -878,11 +914,11 @@
   },
   {
    "id": "f5",
-   "text": "Existing schemes had to comply with the 2026 categorisation rules by 26 August 2026; the changes are not treated as a fundamental attribute change.",
+   "text": "Existing schemes had to comply with the 2026 categorisation rules by 26 August 2026, except that existing sectoral and thematic schemes have three years from the date of the circular that set it (26 February 2026) for the 50% portfolio overlap limit; the changes are not treated as a fundamental attribute change.",
    "value": null,
    "unit": "",
    "source": "s2",
-   "locator": "para 3.8.9, p 40",
+   "locator": "para 3.8.9, p 40; sectoral and thematic overlap, item (g) of the conditions; first set in s1, para 2.6.3.7",
    "as_of": "2026-03-20"
   },
   {
@@ -914,7 +950,7 @@
   },
   {
    "id": "f9",
-   "text": "For a passive breach (not caused by the AMC), a scheme other than an index fund or ETF has 30 business days to rebalance; the investment committee may extend this by up to 60 business days more.",
+   "text": "For a passive breach (not caused by the AMC), a scheme other than an index fund, ETF or overnight fund has 30 business days to rebalance; the investment committee may extend this by up to 60 business days more.",
    "value": 30,
    "unit": "business days",
    "source": "s2",
@@ -1040,7 +1076,7 @@
   },
   {
    "id": "f23",
-   "text": "The SEBI (Mutual Funds) Regulations, 2026, in force from 1 April 2026, carry on the AMC's duty to conduct stress testing for the schemes SEBI specifies and to disclose the results in the form and manner SEBI specifies; the Regulations have carried this duty since 1 April 2025.",
+   "text": "The SEBI (Mutual Funds) Regulations, 2026, in force from 1 April 2026, carry on the AMC's duty to conduct stress testing for the schemes SEBI specifies and to disclose the results in the form and manner SEBI specifies.",
    "value": null,
    "unit": "",
    "source": "s3",
@@ -1058,11 +1094,11 @@
   },
   {
    "id": "f25",
-   "text": "Newly listed companies are placed in a size class each month against the rank-100 and rank-250 cut-offs of the last half-yearly list, so the groups can hold more than 100 and 150 companies between reviews.",
+   "text": "Newly listed companies, including those listed through a demerger or similar scheme, are placed in a size class each month against the rank-100 and rank-250 cut-offs of the last half-yearly list, so the groups can hold more than 100 and 150 companies between reviews.",
    "value": null,
    "unit": "",
    "source": "s4",
-   "locator": "item 71, letter of 2 February 2022, pp 69-70",
+   "locator": "item 71, letter of 2 February 2022, para 71.3, pp 69-70",
    "as_of": "2022-02-02"
   },
   {
@@ -1278,7 +1314,7 @@
    "value": 56.8,
    "unit": "%",
    "source": "s22",
-   "locator": "calculated from the mid cap table, November 2026",
+   "locator": "calculated from the mid cap table, November 2026: sums of the 5 largest and of all 34 rows",
    "as_of": "2026-11-30"
   },
   {
@@ -1485,7 +1521,7 @@
    "value": 9367992,
    "unit": "Rs crore",
    "source": "s23",
-   "locator": "sum of ranks 101-250",
+   "locator": "sums of ranks 1-100, 101-250 and 251-5,427",
    "as_of": "2026-06-30"
   },
   {
@@ -2219,7 +2255,7 @@
   },
   {
    "id": "f154",
-   "text": "From 1 September 2026 intraday borrowing by schemes is subject to new conditions, which replace those in the Master Circular (para 5.9.1) and a circular of 25 March 2026: use, limit, repayment by the end of the day, cost borne by the AMC, policy on the website.",
+   "text": "From 1 September 2026 intraday borrowing by schemes is subject to new conditions, which replace those in the Master Circular (para 5.9.1) and a circular of 25 March 2026: use, limit, repayment by the end of the day or, for anything carried overnight, compliance with the limits and purposes of regulation 42(1), cost borne by the AMC, policy on the website.",
    "value": null,
    "unit": null,
    "source": "s13",
@@ -2228,7 +2264,7 @@
   },
   {
    "id": "f155",
-   "text": "The first-tier benchmark framework, reflecting the category and chosen from AMFI's list, came into force on 1 December 2021. The circular draws no line between new and existing schemes; the second-tier benchmark is optional.",
+   "text": "For growth and equity oriented schemes the first-tier benchmark framework, reflecting the category and chosen from AMFI's list, came into force on 1 December 2021. The circular draws no line between new and existing schemes; the second-tier benchmark is optional.",
    "value": null,
    "unit": null,
    "source": "s9",
@@ -2246,12 +2282,12 @@
   },
   {
    "id": "f157",
-   "text": "The redemption restriction rule applied to schemes existing in 2016 from 1 July 2016.",
+   "text": "The redemption restriction rule applied immediately to schemes launched on or after 31 May 2016, and to existing schemes from 1 July 2016.",
    "value": null,
    "unit": null,
    "source": "s11",
-   "locator": "commencement paragraph",
-   "as_of": "2016-07-01"
+   "locator": "para 4",
+   "as_of": "2016-05-31"
   },
   {
    "id": "f158",
@@ -3020,7 +3056,7 @@
   },
   {
    "id": "f243",
-   "text": "Borrowing by equity-oriented index funds and ETFs on account of under-executed sell trades, under regulation 42(1) of the 2026 Regulations (in force from 1 April 2026), is permissible only for taking part in the closing auction session in the equity cash segment, from 3 August 2026, when that session began.",
+   "text": "Borrowing by equity-oriented index funds and ETFs on account of under-executed sell trades, under regulation 42(1) of the 2026 Regulations, is permissible only for taking part in the closing auction session in the equity cash segment, from the date SEBI's circular of 16 January 2026 on that session applies.",
    "value": null,
    "unit": null,
    "source": "s2",
@@ -3071,6 +3107,60 @@
    "source": "s4",
    "locator": "item 84.2, pp 92-93",
    "as_of": "2022-06-29"
+  },
+  {
+   "id": "f249",
+   "text": "SEBI's circular of 15 October 2026 refers to the closing auction session framework as already implemented.",
+   "value": null,
+   "unit": null,
+   "source": "s83",
+   "locator": "para 2",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f250",
+   "text": "SEBI's Annual Report 2018-19 says the liquidity crisis at NBFCs, escalating trade war fears, higher crude prices, a weaker rupee and several macro-economic factors led to volatility in equities in 2018-19.",
+   "value": null,
+   "unit": null,
+   "source": "s20",
+   "locator": "PDF p 88",
+   "as_of": "2019-03-31"
+  },
+  {
+   "id": "f251",
+   "text": "The 25 latest titles in SEBI's consultation paper listing, 11 August to 24 December 2026, name no change to the mid cap definition or floor. Titles only were read; earlier months were not checked as a list.",
+   "value": null,
+   "unit": null,
+   "source": "s84",
+   "locator": "listing, entries 1 to 25",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f252",
+   "text": "The 25 latest titles in SEBI's press release listing, 5 October to 22 December 2026, name no change to the mid cap definition or floor. Titles only were read; earlier months were not checked as a list.",
+   "value": null,
+   "unit": null,
+   "source": "s85",
+   "locator": "listing, entries 1 to 25",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f253",
+   "text": "SEBI's press release on its board meeting of 22 December 2026 lists eight decisions; none concerns the mid cap definition, the floor or stress results.",
+   "value": null,
+   "unit": null,
+   "source": "s86",
+   "locator": "items A to H",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f254",
+   "text": "WhiteOak Capital's scheme document sends the reader to an addendum of 21 September 2026 for other details of the ₹2 lakh limit; the document itself gives no reason for it.",
+   "value": null,
+   "unit": null,
+   "source": "s56",
+   "locator": "p 4",
+   "as_of": "2026-11-30"
   }
  ],
  "calcs": [
@@ -3621,6 +3711,298 @@
    "text": "1.7%"
   },
   {
+   "id": "lc26",
+   "fn": "total",
+   "args": {
+    "values": [
+     1873286.78,
+     1286453.23,
+     1116490.61,
+     975713.59,
+     948443.53,
+     934781.75,
+     580333.46,
+     546374.69,
+     536257.83,
+     529072.74,
+     519009.81,
+     440748.87,
+     421556.63,
+     406922.61,
+     405167.74,
+     394000.87,
+     386419.1,
+     373566.29,
+     371546.26,
+     360545.68,
+     360359.34,
+     348419.69,
+     346677.1,
+     338167.71,
+     313322.55,
+     300885.96,
+     295681.67,
+     287077.06,
+     283580.75,
+     274226.65,
+     272660.71,
+     271274.97,
+     264697.66,
+     256387.95,
+     252528.13,
+     250562.63,
+     247378.98,
+     240479.16,
+     221152.7,
+     219093.66,
+     215441.2,
+     204051.52,
+     199680.77,
+     194967.33,
+     192367.62,
+     184601.23,
+     180909.3,
+     178593.79,
+     170886.13,
+     169324.59,
+     163324.23,
+     161045.52,
+     159487.43,
+     157503.29,
+     152775.07,
+     149059.19,
+     147107.29,
+     146181.93,
+     145630.37,
+     144052.64,
+     143557.29,
+     141518.11,
+     140982.83,
+     140951.67,
+     139786.96,
+     138927.28,
+     138915.2,
+     137600.91,
+     136808.15,
+     136762.06,
+     136329.2,
+     135864.45,
+     135237.42,
+     134291.28,
+     133704.45,
+     133314.16,
+     133108.66,
+     131611.2,
+     131044.05,
+     127341.1,
+     126046.23,
+     123520.03,
+     123358.48,
+     122260.19,
+     121537.76,
+     120256.23,
+     119287.7,
+     118912.96,
+     118258.61,
+     116085.72,
+     116073.21,
+     113369.05,
+     112832.09,
+     112651.8,
+     112112.84,
+     111796.95,
+     110663.01,
+     109928.78,
+     108564.9,
+     106346.15
+    ]
+   },
+   "result": 27519817.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "2,75,19,817"
+  },
+  {
+   "id": "mc26",
+   "fn": "total",
+   "args": {
+    "values": [
+     106278.23,
+     106264.58,
+     106193.12,
+     105965.15,
+     103590.38,
+     103220.5,
+     102984.95,
+     102832.57,
+     102438.37,
+     101409.73,
+     99174.22,
+     98569.23,
+     96381.58,
+     95654.97,
+     94198.53,
+     94172.32,
+     92824.16,
+     92580.44,
+     91894.84,
+     91553.65,
+     91439.61,
+     91284.53,
+     90641.1,
+     86083.82,
+     85726.23,
+     85446.13,
+     84934.97,
+     83329.44,
+     83249.34,
+     82887.81,
+     82152.54,
+     80757.49,
+     80242.49,
+     79697.83,
+     78615.8,
+     78568.07,
+     78261.33,
+     76934.28,
+     76013.33,
+     75874.34,
+     75121.38,
+     74365.59,
+     73808.81,
+     73571.12,
+     73397.69,
+     72425.29,
+     72345.53,
+     71002.82,
+     70807.66,
+     70657.94,
+     70532.48,
+     69581.45,
+     69466.99,
+     69213.63,
+     68756.36,
+     68481.5,
+     68025.58,
+     67854.14,
+     67374.08,
+     66849.24,
+     66640.05,
+     66601.01,
+     66335.1,
+     65711.38,
+     65555.88,
+     65405.51,
+     63345.5,
+     62397.06,
+     62294.06,
+     62024.14,
+     61936.89,
+     61855.6,
+     61355.7,
+     61035.16,
+     60903.0,
+     60775.22,
+     60262.57,
+     58326.96,
+     58172.43,
+     57325.32,
+     57207.32,
+     56780.5,
+     56740.84,
+     56662.02,
+     56477.58,
+     56079.61,
+     56054.64,
+     55880.7,
+     55796.21,
+     55066.96,
+     54490.25,
+     54179.15,
+     52954.54,
+     52824.11,
+     52761.13,
+     52518.08,
+     52391.77,
+     48905.33,
+     48128.5,
+     47791.08,
+     47437.82,
+     46514.27,
+     45963.42,
+     45610.52,
+     45536.63,
+     45444.65,
+     45248.67,
+     45234.7,
+     44442.63,
+     44251.52,
+     44225.63,
+     44153.48,
+     42651.67,
+     42156.51,
+     42151.67,
+     41949.96,
+     41608.34,
+     41393.09,
+     41306.82,
+     40930.26,
+     40593.39,
+     40559.86,
+     39990.05,
+     39894.26,
+     39568.6,
+     39495.37,
+     39467.46,
+     39197.33,
+     38654.57,
+     37942.14,
+     37673.28,
+     37603.84,
+     37379.24,
+     37253.07,
+     37113.93,
+     36652.46,
+     36222.18,
+     36171.15,
+     36054.76,
+     35718.03,
+     35562.55,
+     35145.91,
+     35050.11,
+     34942.73,
+     34846.52,
+     34227.9,
+     33813.29,
+     33742.43,
+     33668.54,
+     33664.21
+    ]
+   },
+   "result": 9367992.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "93,67,992"
+  },
+  {
+   "id": "segall",
+   "fn": "total",
+   "args": {
+    "values": [
+     27519817,
+     9367992,
+     9348381
+    ]
+   },
+   "result": 46236190.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "4,62,36,190"
+  },
+  {
    "id": "seg",
    "fn": "ratio",
    "args": {
@@ -3635,10 +4017,10 @@
   },
   {
    "id": "vote250",
-   "fn": "charge_at",
+   "fn": "share_of",
    "args": {
     "amount": 33664.21,
-    "rate": 0.1
+    "share": 0.1
    },
    "result": 3366.42,
    "places": 2,
@@ -3648,10 +4030,10 @@
   },
   {
    "id": "vote101",
-   "fn": "charge_at",
+   "fn": "share_of",
    "args": {
     "amount": 106278.23,
-    "rate": 0.1
+    "share": 0.1
    },
    "result": 10627.82,
    "places": 2,
@@ -3686,6 +4068,169 @@
    "text": "5.4%"
   },
   {
+   "id": "mc19",
+   "fn": "total",
+   "args": {
+    "values": [
+     27454.32,
+     26670.81,
+     26670.7,
+     25970.27,
+     25642.8,
+     25559.25,
+     25480.22,
+     25357.58,
+     25164.23,
+     24803.84,
+     24588.79,
+     24140.26,
+     24098.16,
+     23872.1,
+     23346.32,
+     23264.47,
+     23054.49,
+     22744.19,
+     22663.16,
+     22473.53,
+     22471.73,
+     22457.45,
+     22338.13,
+     22332.31,
+     22211.86,
+     21748.19,
+     21377.33,
+     21218.95,
+     21127.53,
+     20934.31,
+     20838.31,
+     20799.57,
+     20407.13,
+     20158.15,
+     20065.77,
+     19517.42,
+     19204.16,
+     18783.21,
+     18775.12,
+     18757.08,
+     18713.32,
+     18705.78,
+     18557.37,
+     18491.01,
+     18405.96,
+     18302.15,
+     18254.95,
+     18116.47,
+     17403.96,
+     17383.59,
+     17347.44,
+     17258.18,
+     17239.2,
+     17093.33,
+     16984.1,
+     16915.58,
+     16881.8,
+     16768.49,
+     16684.51,
+     16671.18,
+     16648.95,
+     16456.85,
+     16441.79,
+     16204.89,
+     15717.15,
+     15678.4,
+     15580.19,
+     15514.99,
+     15425.29,
+     15337.05,
+     15323.71,
+     15215.74,
+     14498.8,
+     14260.03,
+     14201.14,
+     14128.29,
+     14086.31,
+     14076.5,
+     14070.9,
+     13780.01,
+     13713.63,
+     13672.73,
+     13628.45,
+     13526.34,
+     13429.8,
+     13316.7,
+     12940.55,
+     12237.9,
+     12135.76,
+     12102.24,
+     12063.4,
+     12042.13,
+     12007.78,
+     11918.21,
+     11887.67,
+     11877.09,
+     11791.61,
+     11485.96,
+     11389.01,
+     11301.39,
+     11206.94,
+     11090.98,
+     10915.94,
+     10801.68,
+     10771.1,
+     10770.58,
+     10690.34,
+     10673.43,
+     10644.18,
+     10619.33,
+     10563.9,
+     10559.29,
+     10351.91,
+     10306.95,
+     10266.58,
+     10245.21,
+     10243.54,
+     10177.95,
+     10175.07,
+     10083.07,
+     9981.96,
+     9960.95,
+     9932.49,
+     9909.77,
+     9874.96,
+     9862.93,
+     9855.63,
+     9749.57,
+     9710.94,
+     9704.08,
+     9703.64,
+     9617.43,
+     9615.99,
+     9459.59,
+     9447.44,
+     9391.37,
+     9182.27,
+     9178.77,
+     9169.67,
+     9130.02,
+     9119.08,
+     9094.68,
+     9079.3,
+     9043.82,
+     9027.98,
+     9025.14,
+     8971.25,
+     8957.43,
+     8881.69,
+     8857.71
+    ]
+   },
+   "result": 2305492.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "23,05,492"
+  },
+  {
    "id": "mshare19",
    "fn": "ratio",
    "args": {
@@ -3702,7 +4247,7 @@
    "id": "voteshare",
    "fn": "ratio",
    "args": {
-    "part": 3366.421,
+    "part": 3366.42,
     "whole": 100888.93
    },
    "result": 0.033,
@@ -3713,10 +4258,10 @@
   },
   {
    "id": "navcap",
-   "fn": "charge_at",
+   "fn": "share_of",
    "args": {
     "amount": 100888.93,
-    "rate": 0.1
+    "share": 0.1
    },
    "result": 10088.89,
    "places": 2,
@@ -3726,10 +4271,10 @@
   },
   {
    "id": "hy_day",
-   "fn": "charge_at",
+   "fn": "share_of",
    "args": {
     "amount": 150,
-    "rate": 0.1
+    "share": 0.1
    },
    "result": 15.0,
    "places": 0,
@@ -3764,6 +4309,19 @@
    "text": "60"
   },
   {
+   "id": "hy_norm_day",
+   "fn": "share_of",
+   "args": {
+    "amount": 50,
+    "share": 0.1
+   },
+   "result": 5.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "5"
+  },
+  {
    "id": "hy_norm",
    "fn": "ratio",
    "args": {
@@ -3791,10 +4349,10 @@
   },
   {
    "id": "imprs",
-   "fn": "charge_at",
+   "fn": "share_of",
    "args": {
     "amount": 100000,
-    "rate": 0.005
+    "share": 0.005
    },
    "result": 500.0,
    "places": 0,
@@ -3888,10 +4446,12 @@
   },
   {
    "id": "m20mkt",
-   "fn": "less",
+   "fn": "total",
    "args": {
-    "amount": 23217.95,
-    "minus": -1233.17
+    "values": [
+     23217.95,
+     1233.17
+    ]
    },
    "result": 24451.12,
    "places": 2,
@@ -3976,6 +4536,71 @@
    "pct": true,
    "indian": false,
    "text": "20.4%"
+  },
+  {
+   "id": "top5sum",
+   "fn": "total",
+   "args": {
+    "values": [
+     109851.42,
+     70650.4,
+     53842.0075,
+     44175.3691,
+     35942.22
+    ]
+   },
+   "result": 314461.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "3,14,461"
+  },
+  {
+   "id": "catsum",
+   "fn": "total",
+   "args": {
+    "values": [
+     109851.42,
+     70650.4,
+     53842.0075,
+     44175.3691,
+     35942.22,
+     23969.67,
+     20769.073,
+     20615.43,
+     20379.69,
+     18844.76,
+     18536.48,
+     14614.9,
+     12729.65,
+     12507.98,
+     11111.06,
+     8773.0,
+     8458.04,
+     7657.93,
+     6888.32,
+     6334.198505,
+     5390.464275,
+     5370.47,
+     2807.3,
+     2767.54,
+     2662.07,
+     2036.59,
+     1509.23,
+     1370.1,
+     877.4,
+     780.71,
+     395.0,
+     306.11,
+     194.44,
+     146.58
+    ]
+   },
+   "result": 553266.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "5,53,266"
   },
   {
    "id": "top5",
@@ -4290,6 +4915,478 @@
    "indian": false,
    "text": "13.5%",
    "key": "drawdown"
+  },
+  {
+   "id": "m10_feb24",
+   "fn": "mean",
+   "args": {
+    "values": [
+     23,
+     34,
+     12,
+     7,
+     24,
+     17,
+     8,
+     4,
+     4,
+     4.22
+    ]
+   },
+   "result": 13.7,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "13.7"
+  },
+  {
+   "id": "m5_feb24",
+   "fn": "mean",
+   "args": {
+    "values": [
+     23,
+     34,
+     12,
+     7,
+     24
+    ]
+   },
+   "result": 20.0,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "20.0"
+  },
+  {
+   "id": "m10_jun24",
+   "fn": "mean",
+   "args": {
+    "values": [
+     27,
+     22,
+     6,
+     9,
+     16,
+     8,
+     7,
+     7,
+     4,
+     4
+    ]
+   },
+   "result": 11.0,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "11.0"
+  },
+  {
+   "id": "m5_jun24",
+   "fn": "mean",
+   "args": {
+    "values": [
+     27,
+     22,
+     6,
+     9,
+     16
+    ]
+   },
+   "result": 16.0,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "16.0"
+  },
+  {
+   "id": "m10_jul24",
+   "fn": "mean",
+   "args": {
+    "values": [
+     27,
+     21,
+     7,
+     9,
+     15,
+     9,
+     6,
+     8,
+     4,
+     4
+    ]
+   },
+   "result": 11.0,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "11.0"
+  },
+  {
+   "id": "m5_jul24",
+   "fn": "mean",
+   "args": {
+    "values": [
+     27,
+     21,
+     7,
+     9,
+     15
+    ]
+   },
+   "result": 15.8,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "15.8"
+  },
+  {
+   "id": "m10_dec24",
+   "fn": "mean",
+   "args": {
+    "values": [
+     44,
+     28,
+     10,
+     9,
+     11,
+     28,
+     13,
+     8,
+     5,
+     5
+    ]
+   },
+   "result": 16.1,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "16.1"
+  },
+  {
+   "id": "m5_dec24",
+   "fn": "mean",
+   "args": {
+    "values": [
+     44,
+     28,
+     10,
+     9,
+     11
+    ]
+   },
+   "result": 20.4,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "20.4"
+  },
+  {
+   "id": "m10_jun25",
+   "fn": "mean",
+   "args": {
+    "values": [
+     32,
+     24,
+     10,
+     13,
+     8,
+     28,
+     9,
+     6,
+     4,
+     4
+    ]
+   },
+   "result": 13.8,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "13.8"
+  },
+  {
+   "id": "m5_jun25",
+   "fn": "mean",
+   "args": {
+    "values": [
+     32,
+     24,
+     10,
+     13,
+     8
+    ]
+   },
+   "result": 17.4,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "17.4"
+  },
+  {
+   "id": "m10_dec25",
+   "fn": "mean",
+   "args": {
+    "values": [
+     43,
+     29,
+     12,
+     22,
+     9,
+     27,
+     9,
+     8,
+     4,
+     5
+    ]
+   },
+   "result": 16.8,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "16.8"
+  },
+  {
+   "id": "m5_dec25",
+   "fn": "mean",
+   "args": {
+    "values": [
+     43,
+     29,
+     12,
+     22,
+     9
+    ]
+   },
+   "result": 23.0,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "23.0"
+  },
+  {
+   "id": "m10_jan26",
+   "fn": "mean",
+   "args": {
+    "values": [
+     53,
+     31,
+     13,
+     23,
+     9,
+     27,
+     9,
+     10,
+     4,
+     5
+    ]
+   },
+   "result": 18.4,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "18.4"
+  },
+  {
+   "id": "m5_jan26",
+   "fn": "mean",
+   "args": {
+    "values": [
+     53,
+     31,
+     13,
+     23,
+     9
+    ]
+   },
+   "result": 25.8,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "25.8"
+  },
+  {
+   "id": "m10_mar26",
+   "fn": "mean",
+   "args": {
+    "values": [
+     50,
+     26,
+     12,
+     17,
+     9,
+     28,
+     9,
+     9,
+     4,
+     5
+    ]
+   },
+   "result": 16.9,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "16.9"
+  },
+  {
+   "id": "m5_mar26",
+   "fn": "mean",
+   "args": {
+    "values": [
+     50,
+     26,
+     12,
+     17,
+     9
+    ]
+   },
+   "result": 22.8,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "22.8"
+  },
+  {
+   "id": "m10_jun26",
+   "fn": "mean",
+   "args": {
+    "values": [
+     34,
+     27,
+     10,
+     14,
+     7,
+     13,
+     7,
+     7,
+     4,
+     4
+    ]
+   },
+   "result": 12.7,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "12.7"
+  },
+  {
+   "id": "m5_jun26",
+   "fn": "mean",
+   "args": {
+    "values": [
+     34,
+     27,
+     10,
+     14,
+     7
+    ]
+   },
+   "result": 18.4,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "18.4"
+  },
+  {
+   "id": "m10_nov26",
+   "fn": "mean",
+   "args": {
+    "values": [
+     41,
+     30,
+     13,
+     12,
+     8,
+     18,
+     5,
+     8,
+     7,
+     13
+    ]
+   },
+   "result": 15.5,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "15.5"
+  },
+  {
+   "id": "m5_nov26",
+   "fn": "mean",
+   "args": {
+    "values": [
+     41,
+     30,
+     13,
+     12,
+     8
+    ]
+   },
+   "result": 20.8,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "20.8"
+  },
+  {
+   "id": "s10_nov26",
+   "fn": "mean",
+   "args": {
+    "values": [
+     29,
+     59,
+     54,
+     25,
+     43,
+     16,
+     33,
+     15,
+     37,
+     9
+    ]
+   },
+   "result": 32.0,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "32.0"
+  },
+  {
+   "id": "vol30",
+   "fn": "share_of",
+   "args": {
+    "amount": 3,
+    "share": 0.1
+   },
+   "result": 0.3,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "30%"
+  },
+  {
+   "id": "russell",
+   "fn": "less",
+   "args": {
+    "amount": 1000,
+    "minus": 200
+   },
+   "result": 800.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "800"
+  },
+  {
+   "id": "russellx",
+   "fn": "ratio",
+   "args": {
+    "part": 800,
+    "whole": 150
+   },
+   "result": 5.333333,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "5.3"
   }
  ],
  "rules": [
@@ -4311,31 +5408,39 @@
   },
   {
    "id": "r4",
-   "rule": "Newly listed companies are classified monthly against the last list's cut-offs.",
+   "rule": "AMFI classifies newly listed companies, including those listed through a demerger or similar scheme, every month against the last list's cut-offs.",
    "instrument": "SEBI letter of 2 February 2022 (item 71); now Master Circular para 3.9.4",
    "effective": "2022-03-01",
    "source": "s4"
   },
   {
    "id": "r5",
-   "rule": "Existing schemes had to meet the 2026 categorisation rules by this date.",
-   "instrument": "Circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026, para 2.6.7 (six months from its date); now Master Circular para 3.8.9, which prints the date",
+   "rule": "Existing schemes had to comply with the 2026 categorisation rules by this date, except that existing sectoral and thematic schemes have three years for the 50% portfolio overlap limit.",
+   "instrument": "Circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026, paras 2.6.3.7 and 2.6.7 (six months from its date); now Master Circular para 3.8.9, which prints the date",
    "effective": "2026-08-26",
    "source": "s2"
   },
   {
    "id": "r6",
    "rule": "Monthly website disclosure of category-wise portfolio overlap; existing schemes had until 26 August 2026.",
-   "instrument": "Circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026, para 2.6.8; Master Circular para 3.8.10",
+   "instrument": "Circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026, paras 2.6.8 and 3; now Master Circular para 3.8.10, and para 3.8.9 (date for existing schemes)",
    "effective": "2026-02-26",
    "source": "s1"
   },
   {
    "id": "r7",
-   "rule": "30 business days to correct a passive breach of asset allocation, extendable by up to 60 business days; rebalancing to an updated AMFI size list is separate, with its own limit of one month.",
+   "rule": "In schemes other than index funds, ETFs and overnight funds, a passive breach of the asset allocation is corrected within 30 business days, extendable by the investment committee by up to 60 business days.",
    "instrument": "Circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2022/39; now Master Circular para 3.11",
    "effective": "2022-07-01",
    "source": "s7"
+  },
+  {
+   "id": "r22",
+   "rule": "After AMFI updates its size list, a scheme rebalances to it within one month. This limit is separate from the one for passive breaches.",
+   "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2017/114, para 9; now Master Circular para 3.9.3; kept separate by SEBI's letter of 29 June 2022 (policy letters, item 84.2)",
+   "effective": "2017-10-06",
+   "effective_basis": "issue",
+   "source": "s5"
   },
   {
    "id": "r8",
@@ -4347,9 +5452,17 @@
   },
   {
    "id": "r9",
-   "rule": "A scheme may not hold more than 10% of its NAV in the equity shares and equity related instruments of one company; in the text now in force, index funds, ETFs and sector or thematic schemes are exempt.",
+   "rule": "A scheme may not hold more than 10% of its NAV in the equity shares and equity related instruments of one company; index funds and sector or industry specific (now sector or thematic) schemes are exempt.",
    "instrument": "SEBI (Mutual Funds) Regulations, 1996, Seventh Schedule clause 10; now SEBI (Mutual Funds) Regulations, 2026, regulation 41 and Sixth Schedule clause 9, with Master Circular para 13.1, item 1",
    "effective": "1999-12-08",
+   "effective_basis": "start",
+   "source": "s78"
+  },
+  {
+   "id": "r23",
+   "rule": "Exchange traded funds are also exempt from the limit of 10% of NAV in one company.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, Seventh Schedule clause 10, proviso; now SEBI (Mutual Funds) Regulations, 2026, Sixth Schedule clause 9, with Master Circular para 13.1, item 1",
+   "effective": "2021-03-05",
    "effective_basis": "start",
    "source": "s78"
   },
@@ -4371,15 +5484,23 @@
   },
   {
    "id": "r20",
-   "rule": "Added to the borrowing rule: equity index funds and ETFs may also borrow to settle trades when their sell trades were under-executed, within the same limits; permitted only for taking part in the exchanges' closing auction session.",
-   "instrument": "SEBI (Mutual Funds) Regulations, 2026, regulation 42(1), in force from 1 April 2026; Master Circular para 5.9.2(b); closing auction session circular HO/47/11/11(3)2025-MRD-POD2/I/2765/2026 of 16 January 2026, para 6.1",
+   "rule": "Equity oriented index funds and ETFs may also borrow to settle trades when their sell trades were under-executed, within the same limits of 20% of net assets and six months.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, regulations 1(2) and 42(1)",
+   "effective": "2026-04-01",
+   "effective_basis": "start",
+   "source": "s3"
+  },
+  {
+   "id": "r25",
+   "rule": "Borrowing by equity oriented index funds and ETFs for under-executed sell trades is permitted only for taking part in the exchanges' closing auction session.",
+   "instrument": "Master Circular para 5.9.2(b), from the date the closing auction session circular HO/47/11/11(3)2025-MRD-POD2/I/2765/2026 of 16 January 2026 applies (para 6.1)",
    "effective": "2026-08-03",
    "effective_basis": "start",
    "source": "s82"
   },
   {
    "id": "r11",
-   "rule": "New conditions for intraday borrowing, replacing earlier ones: use, limit, repayment by the end of the day, cost borne by the AMC, policy on the website.",
+   "rule": "New conditions for intraday borrowing, replacing earlier ones: use, limit, repayment by the end of the day or, for anything carried overnight, compliance with the borrowing limit, cost borne by the AMC, policy on the website.",
    "instrument": "Circular HO/(92)2026-IMD-POD-2/I/16006/2026",
    "effective": "2026-09-01",
    "source": "s13"
@@ -4410,8 +5531,8 @@
   },
   {
    "id": "r14",
-   "rule": "Schemes use a first-tier benchmark reflecting the category, chosen from AMFI's list.",
-   "instrument": "Circular SEBI/HO/IMD/IMD-II DF3/P/CIR/2021/652; now Master Circular para 7.22",
+   "rule": "Growth and equity oriented schemes use a first-tier benchmark that reflects the category, chosen from AMFI's list.",
+   "instrument": "Circular SEBI/HO/IMD/IMD-II DF3/P/CIR/2021/652, paras 2(ii), 3(a) and 5; now Master Circular para 7.22",
    "effective": "2021-12-01",
    "source": "s9"
   },
@@ -4424,24 +5545,33 @@
   },
   {
    "id": "r16",
-   "rule": "REIT units count as equity related instruments (the same circular tells AMFI to include REITs in its size list, without a separate date).",
-   "instrument": "SEBI circular of 28 November 2025, paras 1(a) and 1(c)",
+   "rule": "REIT units count as equity related instruments.",
+   "instrument": "Circular HO/24/13/12(1)2025-IMD-POD-2/I/157/2025 of 28 November 2025, para 1(a)",
    "effective": "2026-01-01",
+   "source": "s12"
+  },
+  {
+   "id": "r24",
+   "rule": "AMFI includes REITs in its size list.",
+   "instrument": "Circular HO/24/13/12(1)2025-IMD-POD-2/I/157/2025 of 28 November 2025, para 1(c); now Master Circular para 3.9.2",
+   "effective": "2025-11-28",
+   "effective_basis": "issue",
    "source": "s12"
   },
   {
    "id": "r17",
    "rule": "Equity indices may include REITs from this date.",
-   "instrument": "SEBI circular of 28 November 2025, para 1(e)",
+   "instrument": "Circular HO/24/13/12(1)2025-IMD-POD-2/I/157/2025 of 28 November 2025, para 1(e)",
    "effective": "2026-07-01",
    "source": "s12"
   },
   {
    "id": "r18",
-   "rule": "Redemption may be restricted only in circumstances leading to a systemic crisis or event that severely constricts market liquidity or the efficient functioning of markets (market-wide illiquidity; market failures and exchange closures, including from political, economic, military, monetary or other emergencies; unpredictable operational issues), for at most 10 working days in 90 calendar days, with the first ₹2 lakh always payable (date is for schemes existing in 2016).",
-   "instrument": "Circular SEBI/HO/IMD/DF2/CIR/P/2016/57; now Master Circular para 5.3",
-   "effective": "2016-07-01",
-   "source": "s11"
+   "rule": "Redemption may be restricted only in circumstances leading to a systemic crisis or event that severely constricts market liquidity or the efficient functioning of markets (market-wide illiquidity; market failures and exchange closures, including from political, economic, military, monetary or other emergencies; unpredictable operational issues), for at most 10 working days in 90 calendar days, with the first ₹2 lakh always payable (existing schemes had until 1 July 2016).",
+   "instrument": "Circular SEBI/HO/IMD/DF2/CIR/P/2016/57, para 4 (applicable immediately); now Master Circular para 5.3",
+   "effective": "2016-05-31",
+   "source": "s11",
+   "effective_basis": "issue"
   }
  ],
  "announced_changes": [
@@ -4620,12 +5750,12 @@
  },
  "reviewed": {
   "by": "checker",
-  "date": "2026-12-24",
-  "sources_reread": 81,
-  "calcs_recomputed": 83,
-  "findings": 29,
-  "fixed": 29,
-  "notes": 16,
+  "date": "2026-12-26",
+  "sources_reread": 85,
+  "calcs_recomputed": 114,
+  "findings": 44,
+  "fixed": 44,
+  "notes": 23,
   "notes_open": []
  }
 }
