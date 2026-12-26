@@ -2330,7 +2330,8 @@
    "effective": "2026-07-16",
    "source": "s30",
    "other_dates": "17 July 2026 is the date of SEBI's press release reporting the change, not a start",
-   "applies_to": "claimants of units or redemption proceeds on a unit holder's death, and AMCs"
+   "applies_to": "claimants of units or redemption proceeds on a unit holder's death, and AMCs",
+   "effective_basis": "issue"
   },
   {
    "id": "r31",
@@ -2338,7 +2339,8 @@
    "instrument": "Circular HO/24/13/15(6)2026-IMD-POD-1 I/27906/2026 dated December 15, 2026",
    "effective": "2026-12-15",
    "source": "s23",
-   "applies_to": "asset management companies of mutual funds"
+   "applies_to": "asset management companies of mutual funds",
+   "start_read": "the circular, closing para: 'This circular shall come into effect from the date of issuance of this circular.'"
   },
   {
    "id": "r32",
@@ -2346,7 +2348,8 @@
    "instrument": "Circular HO/19/34/11(6)2026-AFD-POD1/I/25244/2026 dated November 5, 2026",
    "effective": "2026-11-05",
    "source": "s24",
-   "applies_to": "AMCs offering Specialized Investment Funds, AIF managers and portfolio managers"
+   "applies_to": "AMCs offering Specialized Investment Funds, AIF managers and portfolio managers",
+   "effective_basis": "issue"
   },
   {
    "id": "r33",
@@ -2354,7 +2357,8 @@
    "instrument": "Circular HO/24/13/17(1)2026-IMD-POD-1/I/16895/2026 dated July 21, 2026",
    "effective": "2026-07-21",
    "source": "s25",
-   "applies_to": "distributors of Specialized Investment Funds"
+   "applies_to": "distributors of Specialized Investment Funds",
+   "effective_basis": "issue"
   },
   {
    "id": "r35",
