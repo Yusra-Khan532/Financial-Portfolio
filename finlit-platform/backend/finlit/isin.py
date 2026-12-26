@@ -337,10 +337,14 @@ async def resolve_route(body: ResolveIn, request: Request):
 # ------------------------------------------------------------------------------------------------------------------- symbol -> ISIN (task #183)
 # Every listed company's current share ISIN, from the exchanges' instrument lists loaded every night (NSE first, then BSE). Kept in this process for
 # an hour: the list changes once a day. A company the lists do not carry has no ISIN here, and the answers say nothing rather than guess.
+# Task #933: the row's own symbol comes before its NSE code. The provider gives GATECHDVR the NSE code GATECH, so a second share (INE224E01036) had the
+# first one's ISIN and the screener took the two for one.
 SYMBOL_ISIN_SQL = """
 SELECT DISTINCT ON (c.symbol) c.symbol, x.isin FROM companies c
 JOIN LATERAL (
-    SELECT n.isin, 1 AS pri FROM dhan_instruments n WHERE n.exch = 'NSE' AND c.nse_code <> '' AND n.symbol = c.nse_code AND n.isin LIKE 'IN%'
+    SELECT o.isin, 0 AS pri FROM dhan_instruments o WHERE o.exch = 'NSE' AND o.symbol = c.symbol AND o.isin LIKE 'IN%'
+    UNION ALL
+    SELECT n.isin, 1 FROM dhan_instruments n WHERE n.exch = 'NSE' AND c.nse_code <> '' AND n.symbol = c.nse_code AND n.isin LIKE 'IN%'
     UNION ALL
     SELECT b.isin, 2 FROM dhan_instruments b WHERE b.exch = 'BSE' AND c.bse_code <> '' AND b.security_id = c.bse_code AND b.isin LIKE 'IN%'
 ) x ON true

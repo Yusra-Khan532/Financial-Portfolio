@@ -1286,7 +1286,7 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
     if len(desc) > DESC_MAX_COMPANY:
         desc = desc[:DESC_MAX_COMPANY - 3].rsplit(" ", 1)[0] + "..."
     corp: Dict[str, Any] = {"@type": "Corporation", "name": short, "legalName": f.get("legal") or name, "tickerSymbol": f"NSE:{f.get('nse') or sym}"}
-    alt_names = [x for x in dict.fromkeys((name, f.get("legal"), sym)) if x and x != short]
+    alt_names = [x for x in dict.fromkeys((name, f.get("legal"), sym, *(f.get("formerly") or ()))) if x and x != short]
     if alt_names:
         corp["alternateName"] = alt_names
     if f.get("isin"):
@@ -1305,6 +1305,8 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
     intro += (f" Below are {possessive(short)} key figures, each with its date, from its filings and exchange prices." if f.get("ratiosAsOf") else
               f" Below are {possessive(short)} share price, key financials, latest results, five-year growth, owners and peers, from its filings and exchange prices.") if lead else \
              " FinLit describes its financial health from its filings and prices: statements, ratios, growth, peers, ownership and filings."
+    if f.get("formerly"):
+        intro += f" It formerly traded as {' and '.join(f['formerly'])}."
     if missing:
         intro += f" No figures are shown for {short} yet: {missing}"
     body = _body(f"{short} share price, financials and results" if lead else f"{name} ({sym}) share analysis", [intro] if lead else [intro, DISCLAIMER], NAV, f"stocks/{sym}",

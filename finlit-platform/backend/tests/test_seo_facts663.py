@@ -156,13 +156,17 @@ def kept_only(tmp_path):
 
 
 def no_identity(monkeypatch, isins=None, names=None):
-    from finlit import company_names, isin as isin_mod
+    from finlit import company_names, isin as isin_mod, renames
+
+    async def moves_of(app):
+        return {}
 
     async def isins_of(app):
         return isins or {}
 
     async def names_of(app):
         return names or {}
+    monkeypatch.setattr(renames, "held", moves_of)         # task #932: the old symbols, read once an hour per process like the two lists
     monkeypatch.setattr(isin_mod, "symbol_isins", isins_of)
     monkeypatch.setattr(company_names, "completed", names_of)
 
