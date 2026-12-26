@@ -18581,13 +18581,17 @@
    "term": "Stop-loss order",
    "topic": "Market basics",
    "meaning": "An order that sells automatically if the price falls to a level you choose.",
-   "why": "It limits how much you can lose on a trade if you cannot watch the screen.",
-   "how": "Set it below normal day-to-day swings, or ordinary noise will trigger it.",
+   "why": "It sets in advance the price at which a holding is sold, so the sale does not depend on watching the screen.",
+   "how": "Once the price reaches the chosen level the order goes to the exchange. In a fast fall, or a gap at the open, the sale can happen below that level, or, if the order also carries a limit price, not at all.",
    "formula": "",
    "id": "stop-loss-order",
    "letter": "S",
    "finlit": "",
-   "aliases": []
+   "aliases": [
+    "Stop-loss",
+    "Stop loss"
+   ],
+   "change": "updated"
   },
   {
    "term": "Straight-line depreciation",

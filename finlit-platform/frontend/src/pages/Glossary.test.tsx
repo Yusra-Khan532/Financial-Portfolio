@@ -26,7 +26,7 @@ describe("Glossary, as the pack draws it", () => {
     expect(screen.getByPlaceholderText('Search 1,287 terms, for example "P/E", "Below trend" or "Company size"')).toBeTruthy();
     expect(screen.getByText("Ctrl K")).toBeTruthy();
     const tile = (k: string) => screen.getByText(k, { selector: ".gp-tile > span" }).parentElement!.textContent;
-    expect([tile("Terms"), tile("Topics"), tile("New this update"), tile("Rewritten this update")]).toEqual(["Terms1,287from A to Z", "Topics20pick one on the left", "New this update846including the team's 1,000-term glossary", "Rewritten this update54renamed or rewritten"]);
+    expect([tile("Terms"), tile("Topics"), tile("New this update"), tile("Rewritten this update")]).toEqual(["Terms1,287from A to Z", "Topics20pick one on the left", "New this update846including the team's 1,000-term glossary", "Rewritten this update55renamed or rewritten"]);
     expect(screen.getByText("For education only; not investment, tax or legal advice.")).toBeTruthy();
     expect(screen.getByText("Definitions are for education only. FinLit Ventures is a technology company and is not registered with SEBI as an investment adviser or research analyst.")).toBeTruthy();
     expect(screen.getByRole("region", { name: "Questions about this page" })).toBeTruthy();
@@ -70,7 +70,7 @@ describe("Glossary, as the pack draws it", () => {
     fireEvent.click(within(screen.getByRole("group", { name: "Views" })).getByRole("button", { name: /^FinLit words/ }));
     expect(screen.getByText("35 terms · Select a term to open it")).toBeTruthy();
     fireEvent.click(within(screen.getByRole("group", { name: "Views" })).getByRole("button", { name: /^New and updated/ }));
-    expect(screen.getByText("900 terms · Select a term to open it")).toBeTruthy();   // task #381: 812 new and 20 updated join board 03's 7 and 34; task #843: 12 new; 2 and 20 (22 Dec 2026); Target price (23 Dec 2026); 11 for beginners' pairs (26 Dec 2026)
+    expect(screen.getByText("901 terms · Select a term to open it")).toBeTruthy();   // task #381: 812 new and 20 updated join board 03's 7 and 34; task #843: 12 new; 2 and 20 (22 Dec 2026); Target price (23 Dec 2026); 11 for beginners' pairs (26 Dec 2026)
     const names = screen.getAllByRole("listitem").filter((li) => li.classList.contains("gp-row")).map((li) => li.querySelector(".gp-badge")?.textContent);
     expect(names).toHaveLength(50);   // task #660 (35-d4): 50 at a time (all 874 drew an 83,448 px page)
     expect(names.every((b) => b === undefined)).toBe(true);   // task #542 item 17: no New tag on a row; this view lists them, new ones first
@@ -79,9 +79,9 @@ describe("Glossary, as the pack draws it", () => {
     open();
     fireEvent.click(within(screen.getByRole("group", { name: "Views" })).getByRole("button", { name: /^New and updated/ }));
     const count = () => document.querySelectorAll(".gp-list > li").length;
-    expect(count()).toBe(50); expect(screen.getByText("Showing 50 of 900")).toBeTruthy();
+    expect(count()).toBe(50); expect(screen.getByText("Showing 50 of 901")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Show 50 more" }));
-    expect(count()).toBe(100); expect(screen.getByText("Showing 100 of 900")).toBeTruthy();
+    expect(count()).toBe(100); expect(screen.getByText("Showing 100 of 901")).toBeTruthy();
     // the letter bar: one letter's new and updated terms, again 50 at a time
     const bar = screen.getByRole("group", { name: "Jump to a letter in New and updated" });
     fireEvent.click(within(bar).getByRole("button", { name: "B" }));

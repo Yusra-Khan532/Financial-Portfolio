@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pytest
 
-from finlit.ask import cards
+from finlit.ask import cards, service
 from finlit.normalize.glossary import describe
 from finlit.learn.checks import CALLS
 
@@ -102,3 +102,14 @@ def test_returns_one_worked_line_is_marked_as_made_up():
 def test_bank_opens_only_for_the_word_itself(question, opens):
     t = cards.define_term(question)
     assert (t and t["term"]) == opens, (question, t and t["term"])
+
+
+@pytest.mark.parametrize("question", ["What is a stop-loss?", "What is stop loss?", "stop loss kya hai", "stop-loss meaning", "What is a stop-loss order?"])
+def test_a_stop_loss_opens_its_entry_which_gives_the_meaning_only(question):
+    """R025 (the coordinator, 26 Dec 2026): the entry existed but no alias reached it, and its 'how' told the reader where to set one. Now it
+    says what the order does, nothing on where to put it; checked like Target price (the advice judge) and with the Learn pack's call words."""
+    t = cards.define_term(question)
+    assert t and t["term"] == "Stop-loss order", question
+    assert not service.reads_like_advice(cards.define_card(t)["text"])
+    assert not [why for pat, why in CALLS if re.search(pat, " ".join((t["meaning"], t["why"], t["how"])), re.I)]
+    assert not re.search(r"\bset it\b|\bbelow normal\b|\byou should\b", t["how"], re.I)
