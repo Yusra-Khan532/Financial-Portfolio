@@ -49,3 +49,6 @@ LESSONS FROM THE CHECKS OF K085-K087 (KC-3, 24 Dec 2026)
   more than 480 words (a long paragraph between two headings). Split the text under a sub-heading; never change the test (KC-1, 24 Dec 2026).
 - For every SEBI or court order a document tells, the checker looks for what followed (appeal, settlement, later order) on SEBI's own pages
   and the court's site: K084's Trafiksol case had left out the tribunal's dismissal of the appeal and the lead manager's settlement (KC-3).
+- Run the retrieval guards with the finished pilots loaded beside your documents (fresh copies from their branches), not alone only: K039
+  and K085 each passed alone but together tipped MFD-17 in test_learn_pieces_gold_873, through K085's heading "Fresh money and exit money".
+  A heading with "exit", "load", "direct", "regular", "growth" or "IDCW" is worth that run (KC-3, 26 Dec 2026).
