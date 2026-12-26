@@ -3262,12 +3262,14 @@
   },
   {
    "id": "r2",
-   "rule": "The retail limit rose from ₹50,000 to ₹1 lakh for draft offer documents filed on or after this date (since replaced).",
+   "history": true,
+   "rule": "The retail limit rose from ₹50,000 to ₹1 lakh for draft offer documents filed on or after this date. It has been ₹2 lakh since 12 November 2010.",
    "instrument": "Circular SEBI/CFD/DIL/DIP/15/2005/29/3",
    "effective": "2005-04-04",
    "source": "c05",
    "effective_basis": "start",
-   "applies_to": "retail individual investors in public issues whose draft offer documents were filed with SEBI on or after 4 April 2005"
+   "applies_to": "retail individual investors in public issues whose draft offer documents were filed with SEBI on or after 4 April 2005",
+   "other_dates": "12 November 2010 is when the limit became ₹2 lakh (rule r3)."
   },
   {
    "id": "r3",
@@ -3318,12 +3320,14 @@
   },
   {
    "id": "r8",
-   "rule": "Anchor investors were first allowed in book-built issues, with up to 30% of the institutional portion.",
+   "history": true,
+   "rule": "Anchor investors were first allowed in book-built issues, with up to 30% of the institutional portion. The ceiling was raised to 60% on 25 August 2014.",
    "instrument": "Circular SEBI/CFD/DIL/DIP/36/2009/09/07",
    "effective": "2009-07-09",
    "source": "c09",
    "effective_basis": "issue",
-   "applies_to": "qualified institutional buyers applying for at least ₹10 crore as anchor investors"
+   "applies_to": "qualified institutional buyers applying for at least ₹10 crore as anchor investors",
+   "other_dates": "25 August 2014 is when the ceiling became 60% (rule r9)."
   },
   {
    "id": "r9",
@@ -3759,13 +3763,14 @@
   "date": "2026-12-26",
   "sources_reread": 37,
   "calcs_recomputed": 78,
-  "findings": 30,
-  "fixed": 30,
-  "notes": 15,
+  "findings": 32,
+  "fixed": 32,
+  "notes": 16,
   "notes_open": [
    "The 2022 order in the Vaswani matter also refers to an order of 13 March 2015 on the broker, which was not read; the text gives no date for it.",
    "The 2009 regulations behind rule r21 are held only as amended to 15 February 2017; no later change is claimed.",
-   "SEBI's settlement order of 4 December 2026 with the lead manager and three other people in the Trafiksol matter, made without admitting or denying the findings, is not told on this page (optional)"
+   "SEBI's settlement order of 4 December 2026 with the lead manager and three other people in the Trafiksol matter, made without admitting or denying the findings, is not told on this page (optional)",
+   "Hong Kong: the Listing Rules of today were not opened; row r29 rests on the conclusions of 1 August 2025"
   ]
  }
 }

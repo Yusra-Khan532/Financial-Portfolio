@@ -3658,11 +3658,12 @@
   "calcs_recomputed": 89,
   "findings": 35,
   "fixed": 35,
-  "notes": 15,
+  "notes": 16,
   "notes_open": [
    "SEBI's listings were checked by single pages on 24 December 2026: circulars from 27 October, orders of the Chairperson and Members from 25 August, adjudication orders from 30 September, press releases from 5 October, consultation papers from 11 August; earlier months are not covered",
    "fact f18, the count to 3 September 2021 from SEBI's October 2021 paper, is true but the text now uses the later count (optional)",
-   "the circular of 6 March 2002 that inserted the cut-off bid was not found, so rule r19 is dated by the guidelines as updated to 19 September 2005"
+   "the circular of 6 March 2002 that inserted the cut-off bid was not found, so rule r19 is dated by the guidelines as updated to 19 September 2005",
+   "the SME lot circular of 2012 stands until SEBI issues the separate circular that its board announced on 22 December 2026"
   ]
  }
 }

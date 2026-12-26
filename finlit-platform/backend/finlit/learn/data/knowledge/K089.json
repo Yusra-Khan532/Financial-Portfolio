@@ -2563,7 +2563,7 @@
   {
    "id": "r1",
    "rule": "A company can go to the Main Board at a fixed price only if it meets the three-year asset, profit and net worth tests.",
-   "instrument": "ICDR Reg 6(1)",
+   "instrument": "ICDR Regulations 2018, Reg 6(1)",
    "applies_to": "an issuer making an initial public offer on the main board (ICDR Chapter II)",
    "effective": "2026-03-21",
    "source": "icdr",
@@ -2572,7 +2572,7 @@
   {
    "id": "r2",
    "rule": "A Main Board company that misses those tests must use book building, with at least 75% to institutions.",
-   "instrument": "ICDR Reg 6(2); first set by the Fourth Amendment of 2012 to the ICDR Regulations 2009, Reg 26(2)",
+   "instrument": "ICDR Regulations 2018, Reg 6(2); first set by the Fourth Amendment of 2012 to the ICDR Regulations 2009, Reg 26(2)",
    "applies_to": "an issuer that does not satisfy the conditions in Reg 6(1)",
    "effective": "2012-10-12",
    "source": "icdr09"
@@ -2580,7 +2580,7 @@
   {
    "id": "r3",
    "rule": "A fixed-price issuer may settle the price after the draft but before the prospectus goes to the Registrar.",
-   "instrument": "ICDR Reg 29(1), 250(1)",
+   "instrument": "ICDR Regulations 2018, Reg 29(1), 250(1)",
    "applies_to": "an issuer making a fixed price issue, on the main board or the SME exchange",
    "effective": "2026-03-21",
    "source": "icdr",
@@ -2589,7 +2589,7 @@
   {
    "id": "r4",
    "rule": "The prospectus filed with the Registrar carries one price only.",
-   "instrument": "ICDR Reg 29(1), 250(1)",
+   "instrument": "ICDR Regulations 2018, Reg 29(1), 250(1)",
    "applies_to": "an issuer filing a prospectus, on the main board or the SME exchange",
    "effective": "2026-03-21",
    "source": "icdr",
@@ -2598,7 +2598,7 @@
   {
    "id": "r5",
    "rule": "The final price cannot be below face value.",
-   "instrument": "ICDR Reg 29(3), 250(3)",
+   "instrument": "ICDR Regulations 2018, Reg 29(3), 250(3)",
    "applies_to": "an issuer making an initial public offer, on the main board or the SME exchange",
    "effective": "2026-03-21",
    "source": "icdr",
@@ -2607,7 +2607,7 @@
   {
    "id": "r6",
    "rule": "In a Main Board fixed-price issue at least half the net offer goes to retail investors.",
-   "instrument": "ICDR Reg 32(4)",
+   "instrument": "ICDR Regulations 2018, Reg 32(4)",
    "applies_to": "an issue on the main board made other than through the book building process",
    "effective": "2026-03-21",
    "source": "icdr",
@@ -2616,7 +2616,7 @@
   {
    "id": "r7",
    "rule": "In an SME fixed-price issue at least half the net offer goes to small individual applicants.",
-   "instrument": "ICDR Reg 253(3), inserted by amendment",
+   "instrument": "ICDR Regulations 2018, Reg 253(3), inserted by amendment",
    "applies_to": "an issue on the SME exchange made other than through the book building process",
    "effective": "2018-12-31",
    "source": "icdr"
@@ -2624,7 +2624,7 @@
   {
    "id": "r8",
    "rule": "For SME issues that half is now for individual investors who apply for the minimum application size.",
-   "instrument": "ICDR Reg 253(3), as amended",
+   "instrument": "ICDR Regulations 2018, Reg 253(3), as amended",
    "applies_to": "an issue on the SME exchange made other than through the book building process",
    "effective": "2025-03-08",
    "source": "icdr"
@@ -2632,7 +2632,7 @@
   {
    "id": "r9",
    "rule": "Applications are made only through ASBA.",
-   "instrument": "ICDR Reg 35, 256; first set by the Fifth Amendment of 2015 to the ICDR Regulations 2009, Reg 58(5)",
+   "instrument": "ICDR Regulations 2018, Reg 35, 256; first set by the Fifth Amendment of 2015 to the ICDR Regulations 2009, Reg 58(5)",
    "applies_to": "an issuer accepting bids in a public issue, on the main board or the SME exchange",
    "effective": "2016-01-01",
    "source": "icdr09"
@@ -2640,7 +2640,7 @@
   {
    "id": "r10",
    "rule": "A Main Board fixed-price issuer that wants cover for too few applications signs an underwriting agreement before filing the prospectus.",
-   "instrument": "ICDR Reg 40(1), as substituted",
+   "instrument": "ICDR Regulations 2018, Reg 40(1), as substituted",
    "applies_to": "an issuer making a main board initial public offer, other than through the book building process, that desires underwriting for under-subscription",
    "effective": "2023-05-23",
    "source": "icdr"
@@ -2648,7 +2648,7 @@
   {
    "id": "r11",
    "rule": "A Main Board fixed-price issuer signs an underwriting agreement for shares that fall short because applications are rejected, at not less than the issue price, and discloses it in the prospectus.",
-   "instrument": "ICDR Reg 40(2), as substituted",
+   "instrument": "ICDR Regulations 2018, Reg 40(2), as substituted",
    "applies_to": "an issuer making a main board initial public offer, other than through the book building process",
    "effective": "2023-05-23",
    "source": "icdr"
@@ -2656,7 +2656,7 @@
   {
    "id": "r12",
    "rule": "An SME issue is 100% underwritten, with the lead manager taking at least 15%.",
-   "instrument": "ICDR Reg 260(1)-(2)",
+   "instrument": "ICDR Regulations 2018, Reg 260(1)-(2)",
    "applies_to": "the issuer and lead managers of an initial public offer on the SME exchange",
    "effective": "2026-03-21",
    "source": "icdr",
@@ -2665,7 +2665,7 @@
   {
    "id": "r13",
    "rule": "An SME issue has compulsory market making for at least three years from listing.",
-   "instrument": "ICDR Reg 261",
+   "instrument": "ICDR Regulations 2018, Reg 261",
    "applies_to": "the lead managers of an initial public offer on the SME exchange",
    "effective": "2026-03-21",
    "source": "icdr",
@@ -2674,7 +2674,7 @@
   {
    "id": "r14",
    "rule": "The issue opens at least three working days after the prospectus is filed.",
-   "instrument": "ICDR Reg 44(2), 265",
+   "instrument": "ICDR Regulations 2018, Reg 44(2), 265",
    "applies_to": "an issuer making a public issue, on the main board or the SME exchange",
    "effective": "2026-03-21",
    "source": "icdr",
@@ -2683,7 +2683,7 @@
   {
    "id": "r15",
    "rule": "A pre-issue advertisement is published after the prospectus is filed in a fixed-price issue.",
-   "instrument": "ICDR Reg 43(1), 264(1)",
+   "instrument": "ICDR Regulations 2018, Reg 43(1), 264(1)",
    "applies_to": "an issuer making a public issue, on the main board or the SME exchange",
    "effective": "2026-03-21",
    "effective_basis": "consolidated",
@@ -2692,7 +2692,7 @@
   {
    "id": "r16",
    "rule": "No advertisement during the issue may indicate investor response.",
-   "instrument": "ICDR Reg 43(4), 264(4)",
+   "instrument": "ICDR Regulations 2018, Reg 43(4), 264(4)",
    "applies_to": "an issue open for subscription, on the main board or the SME exchange",
    "effective": "2026-03-21",
    "source": "icdr",
@@ -2701,7 +2701,7 @@
   {
    "id": "r17",
    "rule": "A Main Board issue, other than an offer for sale, must receive at least 90% of the offer.",
-   "instrument": "ICDR Reg 45(1)",
+   "instrument": "ICDR Regulations 2018, Reg 45(1)",
    "applies_to": "an initial public offer on the main board, except an offer for sale of specified securities",
    "effective": "2026-03-21",
    "source": "icdr",
@@ -2710,7 +2710,7 @@
   {
    "id": "r18",
    "rule": "If a Main Board issue, other than an offer for sale, falls short of the 90%, money is refunded within four days of closing.",
-   "instrument": "ICDR Reg 45(2), as amended",
+   "instrument": "ICDR Regulations 2018, Reg 45(2), as amended",
    "applies_to": "an initial public offer on the main board that does not receive the minimum subscription",
    "effective": "2022-01-14",
    "source": "icdr"
@@ -2718,7 +2718,7 @@
   {
    "id": "r19",
    "rule": "An issue stays open for three to ten working days.",
-   "instrument": "ICDR Reg 46, 266",
+   "instrument": "ICDR Regulations 2018, Reg 46, 266",
    "applies_to": "an issuer making a public issue, on the main board or the SME exchange",
    "effective": "2026-03-21",
    "source": "icdr",
@@ -2727,7 +2727,7 @@
   {
    "id": "r20",
    "rule": "In a disruption the period can be extended by at least one working day (earlier three).",
-   "instrument": "ICDR Reg 46, 266, as amended",
+   "instrument": "ICDR Regulations 2018, Reg 46, 266, as amended",
    "applies_to": "an issuer making a public issue, on the main board or the SME exchange",
    "effective": "2024-05-18",
    "source": "icdr"
@@ -2735,7 +2735,7 @@
   {
    "id": "r21",
    "rule": "The Main Board minimum application is worth ₹10,000 to ₹15,000.",
-   "instrument": "ICDR Reg 47(2); first set by the Fourth Amendment of 2012 to the ICDR Regulations 2009, Reg 49(1)",
+   "instrument": "ICDR Regulations 2018, Reg 47(2); first set by the Fourth Amendment of 2012 to the ICDR Regulations 2009, Reg 49(1)",
    "applies_to": "an issuer making an initial public offer on the main board (ICDR Chapter II)",
    "effective": "2012-10-12",
    "source": "icdr09"
@@ -2743,7 +2743,7 @@
   {
    "id": "r22",
    "rule": "The SME minimum application is two lots, above ₹2 lakh.",
-   "instrument": "ICDR Reg 267(2), as amended",
+   "instrument": "ICDR Regulations 2018, Reg 267(2), as amended",
    "applies_to": "an issuer making an initial public offer on the SME exchange (ICDR Chapter IX)",
    "effective": "2025-03-08",
    "source": "icdr"
@@ -2751,7 +2751,7 @@
   {
    "id": "r23",
    "rule": "An SME issue needs at least 200 allottees.",
-   "instrument": "ICDR Reg 268(1), as amended",
+   "instrument": "ICDR Regulations 2018, Reg 268(1), as amended",
    "applies_to": "an issuer making an initial public offer on the SME exchange (ICDR Chapter IX)",
    "effective": "2025-03-08",
    "source": "icdr"
@@ -2759,7 +2759,7 @@
   {
    "id": "r24",
    "rule": "A Main Board issue needs at least 1,000 allottees.",
-   "instrument": "ICDR Reg 49(1); first set by Circular No. 11 of 14 August 2003, DIP Guidelines 2000, cl. 2.2.2A",
+   "instrument": "ICDR Regulations 2018, Reg 49(1); first set by Circular No. 11 of 14 August 2003, DIP Guidelines 2000, cl. 2.2.2A",
    "applies_to": "an issuer making a public issue on the main board",
    "effective": "2003-08-14",
    "source": "dip03",
@@ -2768,7 +2768,7 @@
   {
    "id": "r25",
    "rule": "SME draft offer documents are open for public comment for 21 days.",
-   "instrument": "ICDR Reg 247, as amended",
+   "instrument": "ICDR Regulations 2018, Reg 247, as amended",
    "applies_to": "a draft offer document filed with the SME exchange",
    "effective": "2025-03-08",
    "source": "icdr"
@@ -2785,7 +2785,7 @@
   {
    "id": "r28",
    "rule": "Shares list within three working days of closing, for issues opening on or after 1 December 2023.",
-   "instrument": "SEBI circular SEBI/HO/CFD/TPD1/CIR/P/2023/140",
+   "instrument": "SEBI circular SEBI/HO/CFD/TPD1/CIR/P/2023/140; now ICDR Master Circular, Chapter 11, paras 1 to 3 and Annexure XXIII",
    "applies_to": "public issues opening on or after 1 December 2023",
    "effective": "2023-12-01",
    "source": "t3"
@@ -2793,7 +2793,7 @@
   {
    "id": "r29",
    "rule": "A monitoring agency is needed for a Main Board issue above ₹100 crore, leaving out any offer for sale. Banks, public financial institutions and insurance companies are exempt.",
-   "instrument": "ICDR Reg 41(1)",
+   "instrument": "ICDR Regulations 2018, Reg 41(1)",
    "applies_to": "an issuer whose main board issue, leaving out the offer for sale, exceeds ₹100 crore; not a bank, public financial institution or insurance company",
    "effective": "2026-03-21",
    "source": "icdr",
@@ -2802,7 +2802,7 @@
   {
    "id": "r30",
    "rule": "A monitoring agency is needed for an SME issue above ₹50 crore, leaving out any offer for sale. Banks, public financial institutions and insurance companies are exempt.",
-   "instrument": "ICDR Reg 262(1), as amended",
+   "instrument": "ICDR Regulations 2018, Reg 262(1), as amended",
    "applies_to": "an issuer whose SME issue, leaving out the offer for sale, exceeds ₹50 crore; not a bank, public financial institution or insurance company",
    "effective": "2025-03-08",
    "source": "icdr"
@@ -2810,7 +2810,7 @@
   {
    "id": "r31",
    "rule": "The basis for issue price also gives key performance indicators and the prices of earlier deals in the shares (start worded for issues with a red herring prospectus).",
-   "instrument": "ICDR Schedule VI Part A, Basis for Issue Price, items (3)-(4)",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A, Basis for Issue Price, items (3)-(4)",
    "applies_to": "issues whose red herring prospectus is filed with the Registrar of Companies on or after 21 November 2022",
    "effective": "2022-11-21",
    "source": "icdr"
@@ -2818,7 +2818,7 @@
   {
    "id": "r32",
    "rule": "If an underwriter or nominated investor of an SME issue fails, the lead manager fulfils the obligation.",
-   "instrument": "ICDR Reg 260(5)",
+   "instrument": "ICDR Regulations 2018, Reg 260(5)",
    "applies_to": "the lead managers of an initial public offer on the SME exchange",
    "effective": "2026-03-21",
    "source": "icdr",
@@ -3025,16 +3025,17 @@
   "date": "2026-12-26",
   "sources_reread": 34,
   "calcs_recomputed": 41,
-  "findings": 38,
-  "fixed": 38,
-  "notes": 12,
+  "findings": 40,
+  "fixed": 40,
+  "notes": 13,
   "notes_open": [
    "facts f143, f145, f147, f148 and f149 carry the reading date, because their papers print a month and no day (optional)",
    "the 1998-99 cut in the book-building size limit is told in K088 and not here (optional)",
    "SEBI's listings were checked by single pages on 24 December 2026: circulars from 27 October, orders of the Chairperson and Members from 25 August, orders of the quasi-judicial authorities from 24 July, adjudication orders from 30 September, press releases from 5 October, consultation papers from 11 August; earlier months are not covered",
    "the Securities Appellate Tribunal's own site answered 503 on 24 December 2026 on the one retry allowed; the checker then sent a second request, against the rules, which hung and was stopped. Nothing rests on it: the Tribunal's orders are cited from SEBI's own orders",
    "SEBI's order of 29 December 2025 on Varyaa Creations also records that on 19 December 2025 the Securities Appellate Tribunal told SEBI to pass its order by 16 January 2026; the page does not mention it (optional)",
-   "the page does not say what the Varyaa interim directions were: a freeze on certain holders' shares, a bar on the company and no new work for the lead manager (optional)"
+   "the page does not say what the Varyaa interim directions were: a freeze on certain holders' shares, a bar on the company and no new work for the lead manager (optional)",
+   "the SME lot circular of 2012 stands until SEBI issues the separate circular that its board announced on 22 December 2026"
   ]
  }
 }

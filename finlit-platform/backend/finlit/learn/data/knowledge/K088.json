@@ -3101,7 +3101,7 @@
   {
    "id": "r30",
    "rule": "The listing-day call auction closes at a random moment in the last ten minutes of the 45-minute order window.",
-   "instrument": "Circular SEBI/HO/MRD/MRD-PoD-3/P/CIR/2024/85",
+   "instrument": "Circular SEBI/HO/MRD/MRD-PoD-3/P/CIR/2024/85; now Stock Exchanges and Clearing Corporations Master Circular of 30 December 2024, Chapter 1, para 17.2.1.2",
    "applies_to": "IPO scrips and relisted scrips in the call auction in the pre-open session",
    "effective": "2024-09-18",
    "source": "s10",
@@ -3110,7 +3110,7 @@
   {
    "id": "r31",
    "rule": "If the exchanges' auction prices differ by more than the band, a common volume-weighted price is set.",
-   "instrument": "Circular SEBI/HO/MRD-TPD1/CIR/P/2023/55",
+   "instrument": "Circular SEBI/HO/MRD-TPD1/CIR/P/2023/55; now Stock Exchanges and Clearing Corporations Master Circular of 30 December 2024, Chapter 1, para 2.6.2.3",
    "applies_to": "stock exchanges, on the first day of trading after an IPO or re-listing, leaving out scrips with derivative contracts",
    "effective": "2023-06-10",
    "source": "s7",
@@ -3119,7 +3119,7 @@
   {
    "id": "r32",
    "rule": "First-day trading bands are 5% for issues up to ₹250 crore and 20% above that, around the auction price or, failing one, the issue price.",
-   "instrument": "Circular CIR/MRD/DP/02/2012",
+   "instrument": "Circular CIR/MRD/DP/02/2012; now Stock Exchanges and Clearing Corporations Master Circular of 30 December 2024, Chapter 1, para 2.6.2.1.1",
    "applies_to": "IPO scrips on their first day of trading in the normal session",
    "effective": "2012-01-20",
    "source": "s9",
@@ -3313,8 +3313,8 @@
   "date": "2026-12-26",
   "sources_reread": 48,
   "calcs_recomputed": 59,
-  "findings": 28,
-  "fixed": 28,
+  "findings": 31,
+  "fixed": 31,
   "notes": 13,
   "notes_open": [
    "the order that restrained the broker in the Vaswani matter was not read; its outcome comes from a SEBI order of 29 November 2024, and its date is given two ways",
