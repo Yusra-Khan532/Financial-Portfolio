@@ -16,5 +16,47 @@
   "old": "<td><b>All funds</b></td><td class=\"kd-r\"><b>−₹4,093 Cr</b></td></tr></tbody></table></div><p class=\"kd-xs kd-mut\" style=\"margin-top:6px\">Source: <a class=\"kd-lk2\" href=\"https://www.amfiindia.com\" target=\"_blank\" rel=\"noopener\">AMFI</a> monthly data, 10 Dec 2026.</p>",
   "new": "<td><b>All funds</b></td><td class=\"kd-r\"><b>−₹4,179 Cr</b></td></tr></tbody></table></div><p class=\"kd-xs kd-mut\" style=\"margin-top:6px\">Source: <a class=\"kd-lk2\" href=\"https://www.amfiindia.com\" target=\"_blank\" rel=\"noopener\">AMFI</a> monthly data, 10 Dec 2026. The rows are a selection: debt funds other than liquid funds, index funds, ETFs other than gold, overseas fund of funds, solution-oriented and close-ended schemes are not listed, so the rows do not add up to the total for all funds.</p>",
   "why": "AMFI's November 2026 report prints a Grand Total net of -4,178.72 crore (portal.amfiindia.com/spages/amnov2026repo.xls); the pack's -4,093 left out the close-ended ELSS row (net -86.01). FinLit's stored series already held AMFI's figure. The table's rows are a selection, so a line now says which categories are not listed."
+ },
+ {
+  "doc": "C01|quick",
+  "old": "<thead><tr><th>Total return</th><th class=\"kd-r\">To 30 Nov 2026</th>",
+  "new": "<thead><tr><th>Nifty 50</th><th class=\"kd-r\">To 30 Nov 2026</th>",
+  "why": "The returns table of this index's Quick view has two date columns (to 30 Nov and to 31 Oct 2026) for the index itself, under a first header cell 'Total return' above rows that include volatility and beta; a careful reader took the second column for another index (AI-CONTENT on C06, 26 Dec 2026). The cell now names the index. No figure changes."
+ },
+ {
+  "doc": "C03|quick",
+  "old": "<thead><tr><th>Total return</th><th class=\"kd-r\">To 30 Nov 2026</th>",
+  "new": "<thead><tr><th>Nifty Next 50</th><th class=\"kd-r\">To 30 Nov 2026</th>",
+  "why": "The returns table of this index's Quick view has two date columns (to 30 Nov and to 31 Oct 2026) for the index itself, under a first header cell 'Total return' above rows that include volatility and beta; a careful reader took the second column for another index (AI-CONTENT on C06, 26 Dec 2026). The cell now names the index. No figure changes."
+ },
+ {
+  "doc": "C04|quick",
+  "old": "<thead><tr><th>Total return</th><th class=\"kd-r\">To 30 Nov 2026</th>",
+  "new": "<thead><tr><th>Nifty Bank</th><th class=\"kd-r\">To 30 Nov 2026</th>",
+  "why": "The returns table of this index's Quick view has two date columns (to 30 Nov and to 31 Oct 2026) for the index itself, under a first header cell 'Total return' above rows that include volatility and beta; a careful reader took the second column for another index (AI-CONTENT on C06, 26 Dec 2026). The cell now names the index. No figure changes."
+ },
+ {
+  "doc": "C05|quick",
+  "old": "<thead><tr><th>Total return</th><th class=\"kd-r\">To 30 Nov 2026</th>",
+  "new": "<thead><tr><th>Nifty Midcap 150</th><th class=\"kd-r\">To 30 Nov 2026</th>",
+  "why": "The returns table of this index's Quick view has two date columns (to 30 Nov and to 31 Oct 2026) for the index itself, under a first header cell 'Total return' above rows that include volatility and beta; a careful reader took the second column for another index (AI-CONTENT on C06, 26 Dec 2026). The cell now names the index. No figure changes."
+ },
+ {
+  "doc": "C06|quick",
+  "old": "<thead><tr><th>Total return</th><th class=\"kd-r\">To 30 Nov 2026</th>",
+  "new": "<thead><tr><th>Nifty Smallcap 250</th><th class=\"kd-r\">To 30 Nov 2026</th>",
+  "why": "The returns table of this index's Quick view has two date columns (to 30 Nov and to 31 Oct 2026) for the index itself, under a first header cell 'Total return' above rows that include volatility and beta; a careful reader took the second column for another index (AI-CONTENT on C06, 26 Dec 2026). The cell now names the index. No figure changes."
+ },
+ {
+  "doc": "C07|quick",
+  "old": "<thead><tr><th>Total return</th><th class=\"kd-r\">To 30 Nov 2026</th>",
+  "new": "<thead><tr><th>Nifty 500</th><th class=\"kd-r\">To 30 Nov 2026</th>",
+  "why": "The returns table of this index's Quick view has two date columns (to 30 Nov and to 31 Oct 2026) for the index itself, under a first header cell 'Total return' above rows that include volatility and beta; a careful reader took the second column for another index (AI-CONTENT on C06, 26 Dec 2026). The cell now names the index. No figure changes."
+ },
+ {
+  "doc": "C06|quick",
+  "old": "One-year volatility was 18.25% against 14.88% for the Nifty 50.",
+  "new": "One-year volatility was 18.25% against 14.88% for the Nifty 50 (both to 30 Nov 2026).",
+  "why": "The two figures are of different indices on one date (C01's table gives the Nifty 50's 14.88% to 30 Nov 2026); the answer now says the date, so it is not read against the table's 31 Oct column (AI-CONTENT, 26 Dec 2026). No figure changes."
  }
 ]

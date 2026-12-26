@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -103,3 +104,26 @@ async def test_a_sync_holds_the_old_b25_line_already_in_the_database(store):  # 
     assert len(old) == 1 and old[0]["held"]                                          # kept for the record, never shown
     shown = [r["text_html"] for r in rows if not r["held"]]
     assert any("a net outflow of ₹4,179 Cr" in t for t in shown) and not any("4,093" in t for t in shown)
+
+
+INDEX_TABLES = {"C01": "Nifty 50", "C03": "Nifty Next 50", "C04": "Nifty Bank", "C05": "Nifty Midcap 150", "C06": "Nifty Smallcap 250",
+                "C07": "Nifty 500"}
+
+
+def _doc(doc_id: str) -> dict:
+    return json.loads(next(ln for ln in errata.read_lines() if ln.startswith(f"{doc_id}|quick\t")).split("\t", 1)[1])
+
+
+@pytest.mark.parametrize("doc_id,name", sorted(INDEX_TABLES.items()))
+def test_an_index_returns_table_names_its_index_above_its_date_columns(doc_id, name):
+    """Two date columns of one index under "Total return", above volatility and beta rows, were read as two indices (AI-CONTENT, C06)."""
+    ret = next(s for s in _doc(doc_id)["sections"] if s["key"] == "ret")["body_html"]
+    assert f'<thead><tr><th>{name}</th><th class="kd-r">To 30 Nov 2026</th><th class="kd-r">To 31 Oct 2026</th>' in ret
+    assert "<th>Total return</th>" not in ret and "Volatility, 1 year" in ret
+
+
+def test_c06s_volatility_answer_dates_both_figures_and_c01_holds_the_nifty_50s():
+    faq = next(s for s in _doc("C06")["sections"] if s["key"] == "faq")["body_html"]
+    assert "One-year volatility was 18.25% against 14.88% for the Nifty 50 (both to 30 Nov 2026)." in faq
+    c01 = re.sub(r"<[^>]+>", " ", next(s for s in _doc("C01")["sections"] if s["key"] == "ret")["body_html"])
+    assert re.search(r"Volatility, 1 year\s+14\.88%\s+13\.90%", c01)                   # the Nifty 50's own table, to 30 Nov and to 31 Oct
