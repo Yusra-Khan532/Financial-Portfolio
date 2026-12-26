@@ -196,6 +196,7 @@ function Header({ r, go }: { r: Report; go: (k: string) => void }) {
   const total = max && max.v.length > 1 ? (max.v[max.v.length - 1] / max.v[0] - 1) * 100 : null;
   const ch = d.change;
   const shown = !!s && !s.locked && s.final != null;
+  const lockRoom = !s && r.scoreLoading && auth?.plan !== "gold";   // task #666: the Gold mark's room, so the buttons do not wrap again when the score's answer comes
   const med = s?.categoryMedian?.final ?? null;
   // task #660 part S (31-i3 to 31-i5): a figure's name may carry the shared i (tap, focus or hover; the hover-only data-tip stays for a missing figure's reason)
   const cell = (l: string, v: ReactNode, sub: ReactNode, cls = "", why?: string | null, g?: Glossary) => (
@@ -223,7 +224,8 @@ function Header({ r, go }: { r: Report; go: (k: string) => void }) {
             {/* task #660 (31-g1): opens Mutual fund compare with this fund in slot 1 (it used to scroll to "AMC and Non-AMC" far down the page) */}
             <Link className="msr-btn primary" to={`/funds/compare?ids=${d.code}`} onClick={() => rememberName(d.code, displayName(d.name))}>Compare mutual funds</Link>
             {shown ? <ScoreAlertButton code={s?.inherited?.code ?? d.code} name={displayName(d.name)} />
-              : <button type="button" className="msr-btn" onClick={() => (s?.locked ? upgrade("gold", "Following the Mutual Fund Score is part of Gold.") : toast("This fund has no Mutual Fund Score to follow yet."))}>Follow score{s?.locked && <span className="msr-lock"><LockIcon />Gold</span>}</button>}
+              : <button type="button" className="msr-btn" onClick={() => (s?.locked ? upgrade("gold", "Following the Mutual Fund Score is part of Gold.") : toast("This fund has no Mutual Fund Score to follow yet."))}>Follow score{s?.locked ? <span className="msr-lock"><LockIcon />Gold</span>
+                : lockRoom && <span className="msr-lock room-kept" aria-hidden="true"><LockIcon />Gold</span>}</button>}
             <button type="button" className="msr-btn" aria-pressed={wish.has(d.code)} onClick={() => {
               const res = wish.toggle(d.code);
               toast(res === "added" ? "In your wishlist: see it under Mutual funds, Wishlist." : res === "removed" ? "Out of your wishlist." : res === "full" ? `Your wishlist keeps up to ${WISH_MAX} schemes. Remove one to add another.` : auth?.user ? "Could not change the wishlist right now." : "Sign in to keep a wishlist: it is free, and it follows you to every device.");
