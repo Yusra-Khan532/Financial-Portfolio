@@ -72,8 +72,20 @@ INDUSTRY.update({"Power": "power", "Telecom - Services": "telecom", "Ferrous Met
 # NSE basic industries read on their own (an airline is one basic industry of Transport Services, a hotel one of Leisure Services): a company's
 # set is its basic industry's when it has one here, else its industry's
 BASIC = {"Airline": "airlines", "Hotels & Resorts": "hotels"}
+# task #887 (A13, 23 Dec 2026): six more NSE industries in the registry
+INDUSTRY.update({"Oil": "oil", "Petroleum Products": "petroleum", "Gas": "gas", "Consumable Fuels": "coal", "Healthcare Services": "hospitals",
+                 "Transport Infrastructure": "transport_infra"})
+INDUSTRY.update({"Construction": "construction", "Capital Markets": "capmarkets", "Fertilizers & Agrochemicals": "fertilizers",
+                 "Minerals & Mining": "minerals"})
+BASIC.update({"Logistics Solution Provider": "logistics", "Film Production, Distribution & Exhibition": "cinemas", "Restaurants": "restaurants"})
+# and five more (A13, 23 Dec 2026)
+INDUSTRY.update({"Consumer Durables": "durables", "Financial Technology (Fintech)": "fintech"})
+BASIC.update({"Shipping": "shipping", "Paper & Paper Products": "paper", "IT Enabled Services": "ites"})
 INDUSTRY_NAME = {v: k for k, v in INDUSTRY.items()}
 INDUSTRY_NAME.update({"fmcg": "Fast Moving Consumer Goods", "capgoods": "Capital Goods", "airlines": "Airline", "hotels": "Hotels & Resorts"})
+INDUSTRY_NAME.update({"logistics": "Logistics Solution Provider", "cinemas": "Film Production, Distribution & Exhibition",
+                      "restaurants": "Restaurants"})
+INDUSTRY_NAME.update({"shipping": "Shipping", "paper": "Paper & Paper Products", "ites": "IT Enabled Services"})
 
 
 def key_of(industry: Optional[str], basic_industry: Optional[str] = None) -> Optional[str]:
@@ -110,6 +122,9 @@ MEASURES: Dict[str, Tuple[Measure, ...]] = {
         Measure("capacity", "Installed capacity", "mtpa", "installed cement grinding capacity"),
         Measure("ebitda_per_tonne", "EBITDA per tonne", "rs_t", "EBITDA per tonne sold"),
         Measure("realisation", "Realisation per tonne", "rs_t", "net sales realisation per tonne"),
+        Measure("cost_per_tonne", "Cost per tonne", "rs_t", "total operating cost per tonne sold, as printed"),
+        Measure("ebitda_margin", "EBITDA margin", "%",
+                "revenue from operations less total expenses, with finance costs and depreciation added back, as a % of revenue"),
     ),
     "it": (
         Measure("cc_growth", "Revenue growth in constant currency", "%", "revenue growth in constant currency (on the quarter or the year, as printed)"),
@@ -120,6 +135,8 @@ MEASURES: Dict[str, Tuple[Measure, ...]] = {
         Measure("geo_north_america", "Revenue share: North America", "%", "share of revenue from North America (or the Americas, or the US)"),
         Measure("geo_europe", "Revenue share: Europe", "%", "share of revenue from Europe (with the UK when printed together)"),
         Measure("geo_india", "Revenue share: India", "%", "share of revenue from India"),
+        Measure("vertical_bfsi", "Revenue share: BFSI", "%", "share of revenue from banking, financial services and insurance (BFSI) clients"),
+        Measure("employee_cost_pct", "Employee cost, % of revenue", "%", "employee benefits expense as a % of revenue from operations"),
     ),
     "pharma": (
         Measure("us_revenue", "US revenue", "cr", "revenue from the US or North America formulations"),
@@ -128,6 +145,10 @@ MEASURES: Dict[str, Tuple[Measure, ...]] = {
         Measure("rnd_pct", "R&D spend, % of revenue", "%", "research and development expense as a % of revenue"),
         Measure("anda_filed", "ANDAs filed", "count", "abbreviated new drug applications filed (cumulative or in the period, as printed)"),
         Measure("anda_pending", "ANDAs pending approval", "count", "ANDAs pending approval with the US FDA"),
+        Measure("gross_margin", "Gross margin", "%",
+                "revenue from operations less the cost of materials, purchases of stock-in-trade and changes in inventories, as a % of revenue"),
+        Measure("ebitda_margin", "EBITDA margin", "%",
+                "revenue from operations less total expenses, with finance costs and depreciation added back, as a % of revenue"),
     ),
     "autos": (
         Measure("vol_total", "Vehicles sold", "units", "total vehicles sold in the period"),
@@ -139,6 +160,8 @@ MEASURES: Dict[str, Tuple[Measure, ...]] = {
         Measure("vol_export", "Vehicles exported", "units", "vehicles exported"),
         Measure("asp", "Average selling price", "rs", "average selling price or realisation per vehicle"),
         Measure("ev_share", "Electric vehicles, share of volume", "%", "electric vehicles as a % of volumes sold"),
+        Measure("material_cost_pct", "Material cost, % of revenue", "%",
+                "cost of materials, purchases of stock-in-trade and changes in inventories as a % of revenue from operations"),
     ),
     # task #887 (the Industry KPI registry): the other ten industries' measures, read the same way (each value with its quote on its page)
     "power": (
@@ -146,23 +169,31 @@ MEASURES: Dict[str, Tuple[Measure, ...]] = {
         Measure("plf", "Plant load factor", "%", "plant load factor (PLF) of the thermal fleet, or of the company's plants as printed"),
         Measure("generation_mu", "Electricity generated", "mu", "electricity generated in the period, in million units (MU) or billion units (BU)"),
         Measure("renewable_share", "Renewable share of capacity", "%", "renewable (solar, wind, hydro) capacity as a % of total capacity"),
+        Measure("ebitda_margin", "EBITDA margin", "%",
+                "revenue from operations less total expenses, with finance costs and depreciation added back, as a % of revenue"),
     ),
     "telecom": (
         Measure("subscribers", "Subscribers", "count", "total subscribers or customers at the end of the period"),
         Measure("arpu", "ARPU", "rs", "average revenue per user (ARPU) per month, in rupees"),
         Measure("churn", "Monthly churn", "%", "monthly churn (customers leaving), as a %"),
         Measure("towers", "Towers", "count", "towers (sites) at the end of the period, for a tower company"),
+        Measure("ebitda_margin", "EBITDA margin", "%",
+                "revenue from operations less total expenses, with finance costs and depreciation added back, as a % of revenue"),
     ),
     "steel": (
         Measure("steel_sales", "Steel sales volume", "mt", "steel sold in the period (million tonnes)"),
         Measure("steel_production", "Crude steel production", "mt", "crude steel produced in the period (million tonnes)"),
         Measure("steel_ebitda_t", "EBITDA per tonne", "rs_t", "EBITDA per tonne of steel sold"),
         Measure("steel_capacity", "Steel capacity", "mtpa", "installed crude steel capacity"),
+        Measure("ebitda_margin", "EBITDA margin", "%",
+                "revenue from operations less total expenses, with finance costs and depreciation added back, as a % of revenue"),
     ),
     "nonferrous": (
         Measure("metal_production", "Metal production", "kt", "metal produced in the period (aluminium, copper, zinc, silver: thousand tonnes)"),
         Measure("metal_sales", "Metal sales volume", "kt", "metal sold in the period (thousand tonnes)"),
         Measure("nf_ebitda_t", "EBITDA per tonne", "rs_t", "EBITDA per tonne of metal sold"),
+        Measure("ebitda_margin", "EBITDA margin", "%",
+                "revenue from operations less total expenses, with finance costs and depreciation added back, as a % of revenue"),
     ),
     "fmcg": (
         Measure("volume_growth", "Underlying volume growth", "%", "underlying volume growth over the same quarter a year ago"),
@@ -182,6 +213,8 @@ MEASURES: Dict[str, Tuple[Measure, ...]] = {
         Measure("order_book", "Order book", "cr", "order book (orders in hand) at the end of the period"),
         Measure("order_inflow", "Order inflow", "cr", "new orders received in the period"),
         Measure("book_to_bill", "Book-to-bill", "x", "order book as a multiple of the last twelve months' revenue, as printed"),
+        Measure("ebitda_margin", "EBITDA margin", "%",
+                "revenue from operations less total expenses, with finance costs and depreciation added back, as a % of revenue"),
     ),
     "airlines": (
         Measure("passengers", "Passengers flown", "count", "passengers carried in the period"),
@@ -198,6 +231,86 @@ MEASURES: Dict[str, Tuple[Measure, ...]] = {
         Measure("stores", "Stores", "count", "stores at the end of the period"),
         Measure("retail_area", "Retail area", "msf", "retail area, million square feet"),
         Measure("ssg", "Same-store sales growth", "%", "same-store (like-for-like) sales growth over a year ago"),
+    ),
+    # task #887 (A13, 23 Dec 2026): six more industries in the KPI registry, read by rules first (kpireg/deck_more.py)
+    "oil": (
+        Measure("crude_mt", "Crude oil production", "mt", "crude oil production in the period, million tonnes"),
+        Measure("gas_bcm", "Natural gas production", "bcm", "natural gas production in the period, billion cubic metres"),
+        Measure("oil_realisation", "Crude oil price realised", "usd_bbl", "crude oil price realised, US$ per barrel"),
+    ),
+    "petroleum": (
+        Measure("throughput_mt", "Crude throughput", "mt", "crude oil processed by the refineries in the period, million tonnes"),
+        Measure("grm", "Gross refining margin", "usd_bbl", "gross refining margin, US$ per barrel"),
+        Measure("sales_mt", "Product sales volume", "mt", "petroleum products sold in the period, million tonnes"),
+    ),
+    "gas": (
+        Measure("transmission_mmscmd", "Gas transmission volume", "mmscmd", "gas transmitted through the pipelines, million standard cubic metres a day"),
+        Measure("gas_sales_mmscmd", "Gas sales volume", "mmscmd", "gas sold, million standard cubic metres a day"),
+    ),
+    "coal": (
+        Measure("coal_mt", "Coal production", "mt", "coal produced in the period, million tonnes"),
+        Measure("coal_offtake_mt", "Coal offtake", "mt", "coal dispatched to customers in the period, million tonnes"),
+    ),
+    "hospitals": (
+        Measure("arpob", "ARPOB", "rs", "average revenue per occupied bed per day, in rupees"),
+        Measure("occupancy_beds", "Bed occupancy", "%", "occupied beds as a % of operational beds"),
+        Measure("beds", "Operational beds", "count", "operational beds at the end of the period"),
+    ),
+    "transport_infra": (
+        Measure("cargo_mt", "Cargo handled", "mt", "cargo handled at the ports in the period, million tonnes"),
+        Measure("airport_pax", "Airport passengers", "count", "passengers handled at the airports in the period"),
+    ),
+    "construction": (
+        Measure("order_book", "Order book", "cr", "order book (orders in hand) at the end of the period"),
+        Measure("order_inflow", "Order inflow", "cr", "new orders received in the period"),
+        Measure("book_to_bill", "Book-to-bill", "x", "order book as a multiple of the last twelve months' revenue, as printed"),
+        Measure("ebitda_margin", "EBITDA margin", "%",
+                "revenue from operations less total expenses, with finance costs and depreciation added back, as a % of revenue"),
+    ),
+    "capmarkets": (
+        Measure("amc_aum", "Assets under management", "cr", "an asset manager's quarterly average assets under management (QAAUM)"),
+        Measure("active_clients", "Active clients", "count", "a broker's active clients (on the exchange's count when printed)"),
+        Measure("demat_accounts", "Demat accounts", "count", "demat accounts held with the depository at the end of the period"),
+    ),
+    "fertilizers": (
+        Measure("fert_sales_mt", "Fertiliser sales volume", "mt", "fertiliser sold in the period, million tonnes"),
+        Measure("fert_production_mt", "Fertiliser production", "mt", "fertiliser produced in the period, million tonnes"),
+    ),
+    "logistics": (
+        Measure("teu", "Container volume (TEUs)", "count", "containers handled in the period, twenty-foot equivalent units"),
+        Measure("shipments", "Shipments", "count", "shipments or parcels handled in the period"),
+    ),
+    "cinemas": (
+        Measure("screens", "Screens", "count", "cinema screens at the end of the period"),
+        Measure("footfalls", "Footfalls", "count", "cinema admissions in the period"),
+        Measure("atp", "Average ticket price", "rs", "average ticket price, in rupees"),
+        Measure("sph", "Spend per head", "rs", "food and beverage spend per head, in rupees"),
+    ),
+    "restaurants": (
+        Measure("stores", "Stores", "count", "restaurants at the end of the period"),
+        Measure("ssg", "Same-store sales growth", "%", "same-store (like-for-like) sales growth over a year ago"),
+    ),
+    "minerals": (
+        Measure("ore_production_mt", "Ore production", "mt", "iron, manganese or other ore produced in the period, million tonnes"),
+        Measure("ore_sales_mt", "Ore sales", "mt", "ore sold in the period, million tonnes"),
+    ),
+    "durables": (
+        Measure("stores", "Stores", "count", "a jeweller's or footwear chain's stores at the end of the period"),
+        Measure("volume_growth", "Volume growth", "%", "a paint maker's volume growth over a year ago, as the company defines it"),
+    ),
+    "shipping": (
+        Measure("vessels", "Vessels in the fleet", "count", "vessels owned or operated at the end of the period"),
+    ),
+    "paper": (
+        Measure("paper_sales_mt", "Paper sales volume", "mt", "paper and board sold in the period, million tonnes"),
+        Measure("paper_production_mt", "Paper production", "mt", "paper and board produced in the period, million tonnes"),
+    ),
+    "fintech": (
+        Measure("gmv", "Gross merchandise value", "cr", "value of payments processed in the period (GMV), as the company defines it"),
+        Measure("mtu", "Monthly transacting users", "count", "monthly transacting users, as the company defines them"),
+    ),
+    "ites": (
+        Measure("headcount", "Employees", "count", "total employees (headcount) at the end of the period"),
     ),
     "all": (
         Measure("cfo", "Cash flow from operations", "cr", "net cash generated from operating activities"),
@@ -228,14 +341,16 @@ def measures_for(industry: str) -> Tuple[Measure, ...]:
 UNITS: Dict[str, Dict[str, float]] = {
     "cr": {"cr": 1, "crore": 1, "crores": 1, "rs cr": 1, "rs crore": 1, "inr cr": 1, "inr crore": 1, "lakh": 0.01, "lakhs": 0.01, "lac": 0.01,
            "rs lakh": 0.01, "mn": 0.1, "million": 0.1, "rs mn": 0.1, "inr mn": 0.1, "rs million": 0.1, "inr million": 0.1, "bn": 100, "billion": 100,
-           "rs bn": 100, "inr bn": 100, "rs billion": 100, "inr billion": 100, "lakh crore": 1e5, "lakh cr": 1e5},
+           "rs bn": 100, "inr bn": 100, "rs billion": 100, "inr billion": 100, "lakh crore": 1e5, "lakh cr": 1e5,
+           "rs lakh crore": 1e5, "rs lakh cr": 1e5, "inr lakh crore": 1e5, "inr lakh cr": 1e5},   # "₹ lakh crore": a payment platform's GMV
     "usd_mn": {"usd mn": 1, "us$ mn": 1, "$ mn": 1, "usd million": 1, "us$ million": 1, "$ million": 1, "mn usd": 1, "usd bn": 1000,
                "us$ bn": 1000, "$ bn": 1000, "usd billion": 1000, "us$ billion": 1000, "$ billion": 1000, "bn usd": 1000},
     "%": {"%": 1, "per cent": 1, "percent": 1, "pct": 1, "bps": 0.01, "basis points": 0.01},
-    "mt": {"mt": 1, "mn t": 1, "mnt": 1, "mn tonnes": 1, "million tonnes": 1, "million tons": 1, "mtpa": 1, "lakh tonnes": 0.1, "lakh t": 0.1,
+    "mt": {"mt": 1, "mmt": 1, "lmt": 0.1, "mn t": 1, "mnt": 1, "mn tonnes": 1, "million tonnes": 1, "million tons": 1, "mtpa": 1, "lakh tonnes": 0.1, "lakh t": 0.1,
            "tonnes": 1e-6, "tons": 1e-6, "t": 1e-6, "'000 tonnes": 1e-3, "000 tonnes": 1e-3, "thousand tonnes": 1e-3},
     "mtpa": {"mtpa": 1, "mt": 1, "mn t": 1, "million tonnes": 1, "million tonnes per annum": 1, "mnt": 1, "lakh tonnes": 0.1, "lakh tpa": 0.1},
-    "rs_t": {"rs/t": 1, "rs/tonne": 1, "rs per tonne": 1, "rs/ton": 1, "inr/t": 1, "inr/tonne": 1, "inr per tonne": 1, "per tonne": 1, "/t": 1},
+    "rs_t": {"rs": 1, "inr": 1, "rs/t": 1,   # a bare ₹ on a per-tonne line ("EBITDA/t (₹)"): the label says per tonne
+             "rs/tonne": 1, "rs per tonne": 1, "rs/ton": 1, "inr/t": 1, "inr/tonne": 1, "inr per tonne": 1, "per tonne": 1, "/t": 1},
     "rs": {"rs": 1, "inr": 1, "rs lakh": 1e5, "lakh": 1e5, "lakhs": 1e5, "rs per vehicle": 1, "per vehicle": 1, "per unit": 1, "rs/unit": 1},
     "units": {"units": 1, "unit": 1, "nos": 1, "vehicles": 1, "numbers": 1, "": 1, "lakh units": 1e5, "lakh": 1e5, "'000 units": 1e3, "000 units": 1e3,
               "thousand units": 1e3, "k": 1e3, "mn units": 1e6, "million units": 1e6},
@@ -244,6 +359,11 @@ UNITS: Dict[str, Dict[str, float]] = {
               "passengers": 1, "aircraft": 1, "rooms": 1, "keys": 1, "stores": 1, "towers": 1, "sites": 1},
     # task #887: the other ten industries' units
     "mw": {"mw": 1, "megawatt": 1, "megawatts": 1, "gw": 1000, "gigawatt": 1000, "gigawatts": 1000},
+    # task #887 (A13, 23 Dec 2026): oil, refining and gas
+    "usd_bbl": {"us$/bbl": 1, "$/bbl": 1, "usd/bbl": 1, "us$ per barrel": 1, "$ per barrel": 1, "usd per barrel": 1, "us$/barrel": 1,
+                "$/barrel": 1, "usd/barrel": 1, "us$/bl": 1, "$/bl": 1},
+    "mmscmd": {"mmscmd": 1, "mmscm/d": 1, "mmscm/day": 1, "mmscm per day": 1, "million scmd": 1},
+    "bcm": {"bcm": 1, "billion cubic metres": 1, "billion cubic meters": 1, "mmscm": 0.001, "million cubic metres": 0.001},
     "mu": {"mu": 1, "million units": 1, "mn units": 1, "bu": 1000, "billion units": 1000, "bn units": 1000},
     "kt": {"kt": 1, "kmt": 1, "'000 tonnes": 1, "000 tonnes": 1, "thousand tonnes": 1, "lakh tonnes": 100, "mn tonnes": 1000, "million tonnes": 1000},
     "msf": {"msf": 1, "mn sq ft": 1, "mn sq. ft": 1, "million sq ft": 1, "million square feet": 1, "lakh sq ft": 0.1, "lakh square feet": 0.1},

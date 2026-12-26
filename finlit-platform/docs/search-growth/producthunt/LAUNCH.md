@@ -2,15 +2,15 @@
 
 *Why: the P5-D report (18 Dec 2026) found FinLit missing from Product Hunt. A listing there is free, but it must be posted by a person's own account (company accounts cannot post). It needs a 240×240 logo and at least one 1270×760 gallery image. This folder holds both, the texts to paste, and the browser prompt P5-I for the founder.*
 
-The texts use only the owner's facts (P5-D and P5-E, checked on the live site on 18 Dec 2026). They are:
+The texts use only the owner's facts (P5-D and P5-E), brought up to date on 25 Dec 2026. They are:
 - 5,800+ companies;
 - 1,700+ funds;
-- 45 tools;
-- 1,261 glossary terms;
+- 40+ tools (the site's own list holds 44);
+- 1,200+ glossary terms (the glossary holds 1,274);
 - free to start;
 - "Information only, not investment advice. FinLit Ventures is not registered with SEBI or AMFI."
 
-The facts come from `PROFILE-CHECKLIST-FILLED.md` section 7, brought up to date. They describe and never advise. The guard `backend/tests/test_producthunt_pack_788.py` checks:
+The facts come from `PROFILE-CHECKLIST-FILLED.md` section 7, brought up to date. They describe and never advise. The two rounded figures are the ones the site itself shows, so they stay true when a tool or a term is added; the guard counts them from the site's own files. The guard `backend/tests/test_producthunt_pack_788.py` checks:
 - the limits;
 - the facts;
 - the advice words;
@@ -37,13 +37,15 @@ The facts come from `PROFILE-CHECKLIST-FILLED.md` section 7, brought up to date.
 
 **To make them again** (for example after a redesign): run the same script once per page, never in a loop (the live server is short of memory). Then run the guard test.
 
+**Before the launch, look at each page again:** the pictures are of 18 Dec 2026. On 25 Dec the home page still had the same headline as picture 01. Picture 05 shows the glossary's count of that day (1,261), which has grown since.
+
 **Gallery order:** 01 to 05 as numbered. Product Hunt shows the first image as the cover, and the home page says what FinLit is at a glance.
 
 ## 2. The texts (paste exactly)
 
-**Name** (6 characters)
+**Name** (15 of 40 characters)
 ```
-FinLit
+FinLit Ventures
 ```
 
 **Tagline** (53 of 60 characters)
@@ -51,9 +53,9 @@ FinLit
 Plain-English research on every listed Indian company
 ```
 
-**Description** (252 of 260 characters)
+**Description** (254 of 500 characters)
 ```
-FinLit explains 5,800+ listed Indian companies and 1,700+ mutual funds from their filings, in plain English. 45 tools and 1,261 glossary terms. Free to start. Information only, not investment advice. FinLit Ventures is not registered with SEBI or AMFI.
+FinLit explains 5,800+ listed Indian companies and 1,700+ mutual funds from their filings, in plain English. 40+ tools and 1,200+ glossary terms. Free to start. Information only, not investment advice. FinLit Ventures is not registered with SEBI or AMFI.
 ```
 
 **Links**
@@ -68,16 +70,14 @@ FinLit explains 5,800+ listed Indian companies and 1,700+ mutual funds from thei
 - Promo or discount code: none.
 - Video: none. The home page tour is on the site, not on YouTube.
 
-**Topics** (Product Hunt offers its own list; choose the closest names, in this order, as many as the form allows)
+**Topics** (Product Hunt offers its own list; choose the closest names, in this order; it takes one to three)
 1. Fintech
 2. Investing
 3. Personal Finance
-4. Education
-5. Data & Analytics
 
 **First comment** (the maker, posted right after the launch goes live)
 ```
-Hi Product Hunt! I'm Nishant Jain, founder of FinLit.
+Hi Product Hunt! I'm Nishant Jain, founder of FinLit Ventures.
 
 Company filings in India are public, but reading them takes hours, and most stock apps are built around trading. I wanted the opposite: one page per company that explains its financial health in plain English, with the working shown for every number and a reason given for every blank.
 
@@ -87,7 +87,7 @@ What's live today:
 • FinLit Prism, a 0 to 100 financial health score that shows how it is calculated
 • 1,700+ mutual funds with the Mutual Fund Score
 • Sector Pulse, the results calendar, earnings call transcripts, IPOs, FII/DII flows and macro data
-• DCF, SIP and other calculators (45 tools in all) and a glossary of 1,261 terms
+• DCF, SIP and other calculators (40+ tools in all) and a glossary of 1,200+ terms
 
 It's free to start. It describes companies and funds; it never tells you what to do with your money.
 
@@ -121,20 +121,20 @@ RULES (follow all of them):
 9. Keep a numbered log. End with the FINAL REPORT.
 
 THE TEXTS (paste exactly):
-- Name: FinLit
+- Name: FinLit Ventures
 - Tagline (60 characters max): Plain-English research on every listed Indian company
-- Description (260 characters max): FinLit explains 5,800+ listed Indian companies and 1,700+ mutual funds from their filings, in plain English. 45 tools and 1,261 glossary terms. Free to start. Information only, not investment advice. FinLit Ventures is not registered with SEBI or AMFI.
+- Description (500 characters max): FinLit explains 5,800+ listed Indian companies and 1,700+ mutual funds from their filings, in plain English. 40+ tools and 1,200+ glossary terms. Free to start. Information only, not investment advice. FinLit Ventures is not registered with SEBI or AMFI.
 - Website: https://finlitventures.com
 - X account: @FinLitVentures
 - Pricing: Free options (if the form uses other words, choose the one meaning "free, with paid plans")
 - Open source: No
-- Topics (choose the closest names Product Hunt offers, in this order, as many as allowed): Fintech, Investing, Personal Finance, Education, Data & Analytics
+- Topics (choose the closest names Product Hunt offers, in this order, three at most): Fintech, Investing, Personal Finance
 - Makers: me only. Do not add or invite anyone.
 - Promo code, video, interactive demo: leave empty.
 - Thumbnail (logo): finlit-logo-240x240.png
 - Gallery, in this order: 01-home-1270x760.png, 02-company-report-tcs-1270x760.png, 03-screener-1270x760.png, 04-fund-page-1270x760.png, 05-glossary-1270x760.png
 - First comment (for the maker comment field if the form has one; otherwise I post it myself on launch day):
-Hi Product Hunt! I'm Nishant Jain, founder of FinLit.
+Hi Product Hunt! I'm Nishant Jain, founder of FinLit Ventures.
 
 Company filings in India are public, but reading them takes hours, and most stock apps are built around trading. I wanted the opposite: one page per company that explains its financial health in plain English, with the working shown for every number and a reason given for every blank.
 
@@ -144,7 +144,7 @@ What's live today:
 • FinLit Prism, a 0 to 100 financial health score that shows how it is calculated
 • 1,700+ mutual funds with the Mutual Fund Score
 • Sector Pulse, the results calendar, earnings call transcripts, IPOs, FII/DII flows and macro data
-• DCF, SIP and other calculators (45 tools in all) and a glossary of 1,261 terms
+• DCF, SIP and other calculators (40+ tools in all) and a glossary of 1,200+ terms
 
 It's free to start. It describes companies and funds; it never tells you what to do with your money.
 

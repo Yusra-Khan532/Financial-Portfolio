@@ -39,7 +39,7 @@ export type Ready = {
   ratios: Record<"pe" | "pb" | "roe" | "dividend_yield" | "debt_to_equity", Fig>;
   financials: { year: StatementCol; quarter: StatementCol };
   finlit?: FinlitBlock; prism?: PrismBlock;
-  provider?: ProviderMark;   // task #923: results due and missing after 26 Dec 2026 (portfolio_overview.holding)
+  provider?: ProviderMark;   // task #923: results due and missing after the feed ended (portfolio_overview.holding)
 };
 export type Waiting = { symbol: string; status: "preparing" | "unknown"; reason: string };
 export type OverviewHolding = Ready | Waiting;

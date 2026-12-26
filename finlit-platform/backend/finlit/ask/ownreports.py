@@ -104,7 +104,9 @@ SUM = re.compile(r"\b(?:combined|total|together|aggregate|overall|collective(?:l
 # The measures the Key highlights bullets state, by the bullet's own label (its bold first words) and the words a question uses for them.
 MEASURES: Tuple[Tuple[str, re.Pattern], ...] = tuple((label, re.compile(p, re.I)) for label, p in (
     ("profit", r"\b(?:net )?profits?\b|\bearn(?:ed|ings|s)?\b|\bpat\b|\bbottom line\b"),
-    ("income", r"\brevenues?\b|\bincome\b|\bsales\b|\bturnover\b|\binterest earned\b|\bnii\b|\btop line\b"),
+    ("income", r"\brevenues?\b|(?<!net interest )\bincome\b|\bsales\b|\bturnover\b|\binterest earned\b|\btop line\b"),
+    # M6-07 (B3, 23 Dec 2026): a bank's net interest income is not its income line (interest earned, total income): its own measure
+    ("nii", r"\bnet interest income\b|\bnii\b"),
     ("size", r"\bmarket (?:value|cap(?:itali[sz]ation)?)\b|\bworth\b|\bhow (?:big|large)\b|\bsize\b"),
     ("loans", r"\bloans?\b|\bcredit\b|\bdeposits?\b|\badvances\b"),
     ("npa", r"\bnpas?\b|\bnon[- ]performing\b|\basset quality\b|\bbad loans\b"),
@@ -117,7 +119,12 @@ STATES: Dict[str, re.Pattern] = {k: re.compile(p, re.I) for k, p in {
     "size": r"\bworth\b|\bmarket value\b",
     "loans": r"\bcredit\b|\bdeposits?\b|\bloans?\b",
     "npa": r"\bnpas?\b|\bnon[- ]performing\b",
+    "nii": r"\bnet interest income\b|\bnii\b",
 }.items()}
+# A measure asked that the Key highlights do not state, said plainly beside what they do state (M6-07).
+NOT_HELD = {"profit": "Combined net profit", "income": "Combined income", "size": "Combined market value", "loans": "Combined loans and deposits",
+            "npa": "Combined NPAs", "nii": "Combined net interest income"}
+NOT_HELD_WHY = {"nii": "; the report states the banks' interest earned and total income, which are not net interest income"}
 FIGURE = re.compile(r"₹\s?[\d,]+(?:\.\d+)?\s?(?:lakh )?Cr\b")
 
 # A peer table or a KPI row of the industry: the read before the model (part 2).
@@ -268,15 +275,18 @@ async def sums_card(conn: Any, question: str, levels: Sequence[str]) -> Optional
         "AND s.access = ANY($2::text[]) AND d.status = 'live' LIMIT 1", doc_id, list(levels))
     if row is None:
         return None
-    lines = pick(bullets(row["body_html"] or ""), measures)
+    rows = bullets(row["body_html"] or "")
+    lines = pick(rows, measures)
     if not lines:
         return None
+    missing = [m for m in measures if not pick(rows, [m])]
     c = cite(row["name"] or name, row["title"], row["as_of"])
     text = [f"{row['title']}: {row['name'] or name} (FinLit Learn, Full report)"]
     lead = _plain(row["answer_line"] or "")
     if lead:
         text.append(f"{lead} [{c}]")
     text += [f"- {x} [{c}]" for x in lines]
+    text += [f"- {NOT_HELD.get(m, m)}: not held in the {row['name'] or name} report's Key highlights{NOT_HELD_WHY.get(m, '')}. [{c}]" for m in missing]
     link = {"to": f"{row['slug']}?view=full#key", "label": f"Learn: {row['name'] or name}"[:60]}
     return {"kind": "sums", "text": "\n".join(text), "pages": [link], "sources": ["read_finlit_page"], "shared": True, "access": row["access"],
             "subject": {"kind": "sector", "id": re.sub(r"[^a-z0-9-]+", "-", (row["name"] or name).lower()).strip("-")[:80]}}

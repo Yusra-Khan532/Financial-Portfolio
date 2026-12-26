@@ -12,7 +12,7 @@ import httpx
 import pytest
 from fastapi import FastAPI
 
-from finlit import datastory, etf, p2a_flags, seo, seo_lists
+from finlit import datastory, etf, fundhouses, ipoyears, p2a_flags, seo, seo_lists
 from finlit.learn import pack, tree
 from finlit.learn.api import related
 from finlit.web import mount_frontend
@@ -20,7 +20,7 @@ from test_seo import BASE, INDEX
 
 FRONT = Path(__file__).resolve().parents[2] / "frontend" / "src"
 # Page types no server page links to yet, with the part of task #921 that adds the links. Take a type off this list with its pull request.
-KNOWN_GAPS = {"funds": "task #921 PR B: pages by fund house", "ipo": "task #921 PR C: pages by year"}
+KNOWN_GAPS: dict = {}
 
 
 def rows(n=369):
@@ -127,8 +127,23 @@ async def test_no_doc_is_listed_while_the_learn_switch_is_off(monkeypatch):
     assert await seo_lists.of(app_of(), "learn") == ""
 
 
-# /learn lists the pack's 372 published pages and every repo concept doc (learn/data/concepts/, B42 onwards)
-LEARN_LISTED = 372 + len(pack.concept_files())
+def learn_expected() -> set:
+    """Every address /learn must link, from the doc list itself (no count kept here to go stale): each doc the loader writes live (phase 1),
+    the pack's pages and the repo's concept docs (learn/data/concepts/, B42 onwards), at the address the hub serves it at (a single-child
+    sub-industry is its industry's page, so the two share one address). A draft (D45, Connect AI assistants, unpublished 21 Dec 2026) is not."""
+    from finlit.learn.api import _hub_to
+    return {_hub_to(d) for d in tree.phase1()}
+
+
+def test_every_live_doc_has_a_hub_address_and_every_concept_doc_its_own_and_a_draft_none():
+    from finlit.learn.api import _hub_to
+    assert all(_hub_to(d) for d in tree.phase1())
+    assert all(not _hub_to(d) for d in tree.doc_list() if d not in tree.phase1())
+    concepts = [tree.by_id()[i] for i in pack.concept_files()]
+    assert concepts and len({_hub_to(d) for d in concepts}) == len(concepts)
+
+
+LEARN_LISTED = len(learn_expected())
 
 
 async def test_the_pages_are_served_with_their_lists_and_without_them_when_not_at_hand(tmp_path):
@@ -143,12 +158,17 @@ async def test_the_pages_are_served_with_their_lists_and_without_them_when_not_a
             assert r.status_code == 200 and a in r.text, path
             kinds = [x for x in links(r.text) if (tree.by_slug().get(x) if path == "/learn" else x.startswith(path + "/"))]
             assert len(set(kinds)) == n, (path, len(set(kinds)))
+            if path == "/learn":          # strict both ways: every doc the loader writes is linked, and nothing else is
+                assert set(kinds) == learn_expected(), (sorted(learn_expected() - set(kinds))[:5], sorted(set(kinds) - learn_expected())[:5])
         app.state.store.redis.raw, app.state.seo_lists = None, None
         r = await c.get("/etfs")
         assert r.status_code == 200 and "<h1>" in r.text and "/etfs/ZETF004" not in r.text
 
 
 # ---------------------------------------------------------------- the walk: every page type of the sitemap from "/"
+THEMES = {"solar-technology": {"label": "Solar Technology", "broad": False, "n": 20}, "nuclear-energy": {"label": "Nuclear Energy", "broad": False, "n": 1}}
+HOUSES = fundhouses.houses_of([{"code": 119551, "name": "EXAMPLE BANKING AND PSU DEBT FUND", "amc": "Example Mutual Fund", "category": "Debt Scheme - Banking and PSU Fund"}])
+YEARS = ipoyears.years_of([{"id": 1913, "name": "Example Pumps", "board": "sme", "status": "listed", "openDate": "2025-11-03", "closeDate": "2025-11-05", "listingDate": "2025-11-10"}])
 COMPANIES = [("TCS", "Tata Consultancy Services Ltd", "IT"), ("500001", "Example Ltd", None)]
 
 
@@ -160,9 +180,13 @@ def rendered(path: str):
         return seo.render_directory(BASE, value or None, seo.bucket(COMPANIES))
     if p == seo.DATA_STORIES:
         return seo.render_data_stories(BASE, {s.slug: date(2026, 12, 21) for s in datastory.STORIES})
+    if p.startswith("funds/house/"):
+        return seo.render_fund_house(BASE, HOUSES[p.rsplit("/", 1)[1]])
+    if p.startswith("ipo/year/"):
+        return seo.render_ipo_year(BASE, value.split("/")[1], YEARS)
     if p in seo.PUBLIC:
-        lists = {"etfs": lambda: seo_lists.etfs_html(rows(3)), "superinvestors": seo_lists.investors_html, "learn": seo_lists.learn_html,
-                 "learn/fno-academy": seo_lists.fno_html, "glossary": seo_lists.glossary_html}
+        lists = {"ipo": lambda: seo_lists.years_html(YEARS), "funds": lambda: seo_lists.houses_html(fundhouses.brief(HOUSES)), "etfs": lambda: seo_lists.etfs_html(rows(3)), "superinvestors": seo_lists.investors_html, "learn": seo_lists.learn_html,
+                 "learn/fno-academy": seo_lists.fno_html, "glossary": seo_lists.glossary_html, "discover": lambda: seo_lists.themes_html(THEMES)}
         return seo.render_static(BASE, p, lists[p]() if p in lists else "")
     if head == "stocks":
         return seo.render_company(BASE, value, value, None)
@@ -195,6 +219,10 @@ def walk() -> set:
 
 def kind(path: str) -> str:
     parts = path.strip("/").split("/")
+    if path.startswith("/funds/house/"):
+        return "funds/house"
+    if path.startswith("/ipo/year/"):
+        return "ipo/year"
     return parts[0] if len(parts) > 1 and parts[0] in ("stocks", "funds", "etfs", "ipo", "superinvestors", "glossary", "companies", "blog") else "/".join(parts[:2])
 
 
@@ -206,7 +234,7 @@ def test_every_page_type_of_the_sitemap_is_reached_by_links_from_the_home_page()
     dated = "written" in inspect.signature(getattr(seo, "sitemap_rows", seo.sitemap_xml)).parameters      # task #664 part 2 dates funds and docs
     xml = seo.sitemap_xml(BASE, [(s, day) for s, _, _ in COMPANIES], day, letters, funds=((119551, day),) if dated else (119551,),
                           learn=tuple((x, day) for x in learn) if dated else learn, etfs=tuple((r["symbol"], day) for r in rows(3)), ipos=((1913, day),),
-                          stories={s.slug: day for s in datastory.STORIES})
+                          stories={s.slug: day for s in datastory.STORIES}, themes=tuple((s, day) for s, t in THEMES.items() if seo.theme_indexed(t)))
     listed = [html.unescape(u).removeprefix(BASE) or "/" for u in re.findall(r"<loc>([^<]+)</loc>", xml)]
     assert len(listed) > 1500 and any(x.startswith("/funds/") for x in listed) and any(x.startswith("/ipo/") for x in listed)
     seen = walk()

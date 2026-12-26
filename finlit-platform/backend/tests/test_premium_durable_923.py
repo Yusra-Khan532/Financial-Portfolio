@@ -1,5 +1,5 @@
 """Task #923, B5 (22 Dec 2026): the Gold pages' last good answers are also kept in Postgres (migration 336, premium_kept), because Redis keeps
-nothing across a restart and after FinEdge ends (26 Dec 2026) a restart would otherwise turn every kept page into an error. Redis stays the fast
+nothing across a restart and after FinEdge ends a restart would otherwise turn every kept page into an error. Redis stays the fast
 layer; the database is read only when Redis has none; it is written only when the answer changed (or a day later), and bounded by rows and
 bytes, the oldest pruned first. These run against the real database (tests/test_integration.py's store)."""
 import json

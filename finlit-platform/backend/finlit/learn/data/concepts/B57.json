@@ -1,0 +1,203 @@
+{
+ "doc_id": "B57",
+ "path": "/learn/economy/taiwan-exports-tsmc-and-the-central-bank",
+ "title": "Taiwan: exports, TSMC and the central bank",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · World",
+ "sub": "How fast Taiwan's exports are growing and what drives them, how much of its stock market is TSMC, and what its central bank is doing.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>Central bank decision</b>, 17 Dec 2026</span><span>Next release <b>Trade for December, 8 Jan 2027</b></span><span>Source: Ministry of Finance, Taiwan Stock Exchange, central bank</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "World",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-22",
+ "reviewed": "2026-12-22",
+ "glossary": {
+  "Discount rate": "The rate at which Taiwan's central bank lends to banks; it is the bank's main policy rate.",
+  "Market capitalisation": "The number of a company's shares multiplied by their price; a market's total is the sum for all listed companies.",
+  "Second-round effect": "When a first rise in prices, such as energy, feeds into wages and other prices and keeps inflation up.",
+  "Foreign exchange reserves": "Foreign currency and assets a central bank holds; it can use them to steady its currency."
+ },
+ "questions": [
+  "How much of Taiwan's stock market is TSMC?",
+  "How fast are Taiwan's exports growing, and how much is driven by AI servers and chips?",
+  "What is Taiwan's central bank doing on rates and the Taiwan dollar?",
+  "How would a conflict over Taiwan affect chip supply and markets?"
+ ],
+ "ai_answers": [
+  {
+   "q": "How much of Taiwan's stock market is TSMC?",
+   "a": "TSMC was 42.6% of the Taiwan Stock Exchange's market value at end-2025; the ten largest companies were 58.1%.",
+   "src": "From Taiwan › TSMC's weight · TWSE"
+  },
+  {
+   "q": "How fast are Taiwan's exports growing, and how much is driven by AI servers and chips?",
+   "a": "Exports grew 44.8% in Nov 2026 to US$92.73 bn; computer and electronic products (with servers) and electronic parts were 81% of them.",
+   "src": "From Taiwan › Exports · Ministry of Finance"
+  },
+  {
+   "q": "What is Taiwan's central bank doing on rates and the Taiwan dollar?",
+   "a": "It raised its discount rate to 2.125% from 18 Dec 2026 against broadening inflation; reserves were US$589.64 bn in Nov.",
+   "src": "From Taiwan › The central bank · CBC"
+  },
+  {
+   "q": "How would a conflict over Taiwan affect chip supply and markets?",
+   "a": "FinLit does not forecast it; chips were 36.1% of Taiwan's exports in Nov 2026 and TSMC 42.6% of its stock market at end-2025.",
+   "src": "From Taiwan › Exports · Ministry of Finance, TWSE"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Taiwan's exports grew 44.8% in November 2026, TSMC was 42.6% of the stock market at end-2025, and the central bank raised its rate to 2.125%.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Exports, Nov 2026</small><b>+44.8%</b><span>US$92.73 bn · MOF</span></div><div class=\"kd-tile\"><small>Exports, Jan–Nov</small><b>+47.4%</b><span>US$851.02 bn · MOF</span></div><div class=\"kd-tile\"><small>TSMC share of market</small><b>42.6%</b><span>End-2025 · TWSE</span></div><div class=\"kd-tile\"><small>Discount rate</small><b>2.125%</b><span>From 18 Dec 2026 · CBC</span></div><div class=\"kd-tile\"><small>GDP, Jan–Sep 2026</small><b>14.36%</b><span>On a year · CBC</span></div><div class=\"kd-tile\"><small>FX reserves</small><b>US$589.6 bn</b><span>End-Nov 2026 · CBC</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 49
+  },
+  {
+   "no": 2,
+   "key": "changed",
+   "title": "What changed",
+   "short": null,
+   "access": "free",
+   "layer": "event",
+   "lead": "The central bank raised its rates by 0.125 points on 17 Dec 2026, and November's exports grew 44.8%, led by electronic parts.",
+   "body_html": "<ul class=\"kd-chg\"><li><time>17 Dec 2026</time><span>Central bank: discount rate raised to 2.125% from 2%, unanimously, effective 18 Dec. <a class=\"kd-lk2\" href=\"https://www.cbc.gov.tw/en/cp-448-197377-c4caa-2.html\" target=\"_blank\" rel=\"noopener\">CBC</a></span></li><li><time>9 Dec 2026</time><span>Ministry of Finance: exports +44.8% to US$92.73 bn in November; imports +59.9%. <a class=\"kd-lk2\" href=\"https://service.mof.gov.tw/public/Data/statistic/trade/news/11511/11511_%E8%8B%B1%E6%96%87%E6%96%B0%E8%81%9E%E7%A8%BF.pdf\" target=\"_blank\" rel=\"noopener\">MOF</a></span></li><li><time>4 Dec 2026</time><span>FX reserves US$589.64 bn at end-November, down US$6.80 bn. <a class=\"kd-lk2\" href=\"https://www.cbc.gov.tw/en/cp-448-195284-b016b-2.html\" target=\"_blank\" rel=\"noopener\">CBC</a></span></li></ul>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 46
+  },
+  {
+   "no": 3,
+   "key": "what",
+   "title": "Exports",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Computer, communication and electronic products and electronic parts made up 81% of Taiwan's exports in November 2026; the US took 35.6%.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Exports (Nov 2026)</th><th>US$ mn</th><th>Share</th><th>On a year</th></tr></thead><tbody><tr><td>Information, communication and audio-video products (includes servers)</td><td>41,804</td><td>45.1%</td><td>+47.4%</td></tr><tr><td>Parts of electronic products (mostly chips)</td><td>33,490</td><td>36.1%</td><td>+54.8%</td></tr><tr><td>Machinery</td><td>3,148</td><td>3.4%</td><td>+31.9%</td></tr><tr><td>To the US</td><td>33,007</td><td>35.6%</td><td>+35.2%</td></tr><tr><td>To mainland China and Hong Kong</td><td>19,906</td><td>21.5%</td><td>+22.8%</td></tr><tr><td>To ASEAN</td><td>16,903</td><td>18.2%</td><td>+69.8%</td></tr><tr><td>All exports</td><td>92,732</td><td>100%</td><td>+44.8%</td></tr></tbody></table></div><p>Source: <a class=\"kd-lk2\" href=\"https://service.mof.gov.tw/public/Data/statistic/trade/news/11511/11511_%E8%8B%B1%E6%96%87%E6%96%B0%E8%81%9E%E7%A8%BF.pdf\" target=\"_blank\" rel=\"noopener\">Ministry of Finance</a>, Trade Figures for Nov. 2026, 9 Dec 2026. The ministry groups goods by type; it does not publish AI servers separately.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 83
+  },
+  {
+   "no": 4,
+   "key": "tsmc",
+   "title": "TSMC's weight in the market",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "TSMC alone was 42.6% of the Taiwan Stock Exchange's market value at the end of 2025, and the ten largest companies 58.1%.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th><span class=\"kd-term\">Market capitalisation</span><button type=\"button\" class=\"kd-i\" data-g=\"Market capitalisation\" aria-label=\"What is Market capitalisation?\">i</button>, end-2025</th><th>NT$ mn</th><th>Share of all listed</th></tr></thead><tbody><tr><td>TSMC</td><td>40,195,412</td><td>42.6%</td></tr><tr><td>Hon Hai Precision</td><td>3,218,753</td><td>3.4%</td></tr><tr><td>Delta Electronics</td><td>2,501,434</td><td>2.7%</td></tr><tr><td>MediaTek</td><td>2,293,594</td><td>2.4%</td></tr><tr><td>Ten largest together</td><td>54,827,880</td><td>58.1%</td></tr><tr><td>Thirty largest together</td><td>65,513,636</td><td>69.4%</td></tr><tr><td>All listed companies</td><td>94,358,927</td><td>100%</td></tr></tbody></table></div><p>Source: <a class=\"kd-lk2\" href=\"https://www.twse.com.tw/downloads/zh/about/company/factbook/2026/1.04.html\" target=\"_blank\" rel=\"noopener\">Taiwan Stock Exchange</a>, Fact Book 2026, Top 30 Companies by Market Capitalization in 2025; shares other than the top 30 and the totals are FinLit's arithmetic on those figures. A stock index weighted by market value moves largely with TSMC.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 83
+  },
+  {
+   "no": 5,
+   "key": "cbc",
+   "title": "The central bank",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Taiwan's central bank raised its rates by 0.125 points on 17 Dec 2026 as inflation broadened, and forecast growth of 7.08% for 2027.",
+   "body_html": "<p>The bank said domestic inflationary pressures increased and spread to more goods and services, and it raised rates to prevent a <span class=\"kd-term\">Second-round effect</span><button type=\"button\" class=\"kd-i\" data-g=\"Second-round effect\" aria-label=\"What is Second-round effect?\">i</button> from broadening costs and rising inflation expectations. It noted that short- and long-term market rates rose with domestic funding needs and a net foreign capital outflow. Its <span class=\"kd-term\">Foreign exchange reserves</span><button type=\"button\" class=\"kd-i\" data-g=\"Foreign exchange reserves\" aria-label=\"What is Foreign exchange reserves?\">i</button> were US$589.64 billion at end-November; foreign investors' Taiwanese shares and deposits were worth 263% of them.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>CBC (17 Dec 2026)</th><th>Figure</th></tr></thead><tbody><tr><td><span class=\"kd-term\">Discount rate</span><button type=\"button\" class=\"kd-i\" data-g=\"Discount rate\" aria-label=\"What is Discount rate?\">i</button></td><td>2.125% (from 2%), from 18 Dec 2026</td></tr><tr><td>Rate on refinancing of secured loans</td><td>2.5% (from 2.375%)</td></tr><tr><td>Rate on temporary accommodations</td><td>4.375% (from 4.25%)</td></tr><tr><td>CPI inflation, Jan–Nov 2026 average</td><td>2.04% (core 2.18%)</td></tr><tr><td>Forecasts: GDP 2026 / 2027</td><td>13.50% / 7.08%</td></tr><tr><td>Forecasts: CPI 2026 / 2027</td><td>2.07% / 2.02%</td></tr></tbody></table></div><p>FinLit does not hold the Taiwan dollar's exchange rate.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 135
+  },
+  {
+   "no": 6,
+   "key": "read",
+   "title": "How to read it",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Read Taiwan's exports by product and destination together, and its stock index in the light of TSMC's weight.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>What it tells you</th></tr></thead><tbody><tr><td>Electronic parts exports</td><td>Chip demand, much of it from AI</td></tr><tr><td>ICT product exports</td><td>Server and computer demand</td></tr><tr><td>Exports to the US</td><td>Where the AI build-out is</td></tr><tr><td>TSMC's weight</td><td>How far one company moves the market</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 40
+  },
+  {
+   "no": 7,
+   "key": "sec",
+   "title": "What it means for India",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Taiwan's exports are a gauge of global chip and server demand, which matters to Indian electronics makers and to IT services.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Where</th><th>Why it matters</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/learn/sectors/information-technology/it-hardware\">IT hardware</a></td><td>Taiwan's server and computer exports show the hardware cycle</td></tr><tr><td>Electronics manufacturing</td><td>Taiwanese contract makers assemble in India</td></tr><tr><td>IT services</td><td>AI spending shapes technology budgets</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 30
+  },
+  {
+   "no": 8,
+   "key": "next",
+   "title": "What to watch next",
+   "short": null,
+   "access": "paid",
+   "layer": "event",
+   "lead": "Taiwan's December trade figures come on 8 Jan 2027, and the central bank meets next on 18 Mar 2027.",
+   "body_html": "<ul class=\"kd-chg kd-cal\"><li><time>8 Jan 2027</time><span>Trade figures for December 2026 <a class=\"kd-lk2\" href=\"https://service.mof.gov.tw/public/Data/statistic/trade/news/11511/11511_%E8%8B%B1%E6%96%87%E6%96%B0%E8%81%9E%E7%A8%BF.pdf\" target=\"_blank\" rel=\"noopener\">MOF</a></span></li><li><time>6 Jan 2027</time><span>FX reserves at end-December <a class=\"kd-lk2\" href=\"https://www.cbc.gov.tw/en/cp-448-195284-b016b-2.html\" target=\"_blank\" rel=\"noopener\">CBC</a></span></li><li><time>18 Mar 2027</time><span>Central bank meeting; then 17 Jun, 23 Sep, 16 Dec <a class=\"kd-lk2\" href=\"https://www.cbc.gov.tw/en/cp-448-197356-7c510-2.html\" target=\"_blank\" rel=\"noopener\">CBC</a></span></li></ul>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 31
+  },
+  {
+   "no": 9,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers to what investors ask about Taiwan's exports, TSMC and the central bank.",
+   "body_html": "<details class=\"kd-dd\" open><summary>How much of Taiwan's stock market is TSMC?</summary><div><p>TSMC made up 42.6% of the market value of all companies listed on the Taiwan Stock Exchange at the end of 2025: NT$40.20 trillion of NT$94.36 trillion, more than twelve times the next largest, Hon Hai (TWSE Fact Book 2026). The ten largest companies made up 58.1% and the thirty largest 69.4%; FinLit does not hold Taiwanese share prices, so it has no figure for later dates.</p></div></details><details class=\"kd-dd\"><summary>How fast are Taiwan's exports growing, and how much is driven by AI servers and chips?</summary><div><p>Taiwan's exports grew 44.8% in November 2026 from a year earlier, to US$92.73 billion, and 47.4% in January–November, to US$851.02 billion (Ministry of Finance, 9 Dec 2026). Information, communication and audio-video products, the category that holds servers, were 45.1% of November's exports and grew 47.4%, and electronic parts, mostly chips, were 36.1% and grew 54.8%; the ministry does not split out AI servers.</p></div></details><details class=\"kd-dd\"><summary>What is Taiwan's central bank doing on rates and the Taiwan dollar?</summary><div><p>Taiwan's central bank raised its discount rate by 0.125 points to 2.125% from 18 Dec 2026, by a unanimous vote, to prevent second-round inflation as price pressures broadened; it put CPI inflation at 2.07% for 2026 and 2.02% for 2027 (CBC, 17 Dec 2026). Foreign exchange reserves were US$589.64 billion at end-November 2026, down US$6.80 billion in the month, partly because the bank stepped in to smooth volatile capital flows.</p></div></details><details class=\"kd-dd\"><summary>How would a conflict over Taiwan affect chip supply and markets?</summary><div><p>FinLit does not forecast a conflict or its effects. What the figures show is how much depends on Taiwan: electronic parts, mostly chips, were 36.1% of Taiwan's exports in November 2026 (US$33.49 billion), and information, communication and audio-video products, which hold servers, another 45.1%; the US took 35.6% of the exports and mainland China and Hong Kong 21.5% (Ministry of Finance, 9 Dec 2026). TSMC alone was 42.6% of the Taiwan Stock Exchange's market value at end-2025 (TWSE Fact Book 2026). These are the chip supplies and the market weight a disruption to Taiwan would fall on.</p></div></details><details class=\"kd-dd\"><summary>How fast is Taiwan's economy growing?</summary><div><p>Taiwan's economy grew 14.36% a year in the first three quarters of 2026, and Taiwan's central bank forecast 13.50% for 2026 and 7.08% for 2027, the slower pace reflecting a higher base (CBC, 17 Dec 2026).</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 386
+  },
+  {
+   "no": 10,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Trade is the Ministry of Finance's, market values the Taiwan Stock Exchange's, and rates, reserves and forecasts the central bank's, each dated.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://service.mof.gov.tw/public/Data/statistic/trade/news/11511/11511_%E8%8B%B1%E6%96%87%E6%96%B0%E8%81%9E%E7%A8%BF.pdf\" target=\"_blank\" rel=\"noopener\">Ministry of Finance</a>: Trade Figures for Nov. 2026, 9 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.twse.com.tw/downloads/zh/about/company/factbook/2026/1.04.html\" target=\"_blank\" rel=\"noopener\">Taiwan Stock Exchange</a>: Fact Book 2026, Top 30 Companies by Market Capitalization, at the end of December 2025</li><li><a class=\"kd-lk2\" href=\"https://www.cbc.gov.tw/en/cp-448-197377-c4caa-2.html\" target=\"_blank\" rel=\"noopener\">Central Bank of the Republic of China (Taiwan)</a>: Monetary Policy Decision of the Board Meeting (2026 Q4), 17 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.cbc.gov.tw/en/cp-448-197356-7c510-2.html\" target=\"_blank\" rel=\"noopener\">Central Bank of the Republic of China (Taiwan)</a>: Provisional Schedule of Monetary Policy Meetings for 2027, 17 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.cbc.gov.tw/en/cp-448-195284-b016b-2.html\" target=\"_blank\" rel=\"noopener\">Central Bank of the Republic of China (Taiwan)</a>: Foreign Exchange Reserves as of the End of November 2026, 4 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 94
+  }
+ ]
+}

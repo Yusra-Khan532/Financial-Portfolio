@@ -1,0 +1,162 @@
+{
+ "doc_id": "B52",
+ "path": "/learn/economy/stablecoins-and-their-regulation",
+ "title": "Stablecoins and how they are regulated",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Rules for investors",
+ "sub": "What stablecoins are, the US rules under the GENIUS Act of 2025, and the RBI's stated stance on them.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>RBI Deputy Governor's speech</b>, 12 Dec 2025</span><span>Next release <b>When the rules change</b></span><span>Source: White House, RBI</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Rules for investors",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-22",
+ "reviewed": "2026-12-22",
+ "glossary": {
+  "Stablecoin": "A crypto token whose issuer holds reserves meant to keep its value fixed against a currency or asset, usually the US dollar.",
+  "Central bank digital currency": "Digital money issued by a central bank, a liability of the central bank like cash; India's is the e-rupee.",
+  "Singleness of money": "The principle that every form of a currency, cash or bank deposit, is always worth the same, one for one."
+ },
+ "questions": [
+  "What are stablecoins, and how are they regulated in the US and India?",
+  "What does the GENIUS Act require of stablecoin issuers?"
+ ],
+ "ai_answers": [
+  {
+   "q": "What are stablecoins, and how are they regulated in the US and India?",
+   "a": "Crypto tokens pegged to a currency by reserves; the US GENIUS Act (18 Jul 2025) requires 100% liquid reserves and monthly disclosure; the RBI's stance is caution.",
+   "src": "From Stablecoins and how they are regulated › The US rules; India: the RBI's stance · White House, RBI"
+  },
+  {
+   "q": "What does the GENIUS Act require of stablecoin issuers?",
+   "a": "100% liquid reserves, monthly reserve disclosure, no false claims of government backing, AML duties, holders first in insolvency.",
+   "src": "From Stablecoins and how they are regulated › The US rules · White House"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The US has had federal stablecoin rules since 18 Jul 2025, with 100% liquid reserves; the RBI said on 12 Dec 2025 that India's approach must be guided by caution.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>US law</small><b>GENIUS Act</b><span>Signed 18 Jul 2025 · White House</span></div><div class=\"kd-tile\"><small>US reserve rule</small><b>100%</b><span>Liquid assets · White House</span></div><div class=\"kd-tile\"><small>US disclosure</small><b>Monthly</b><span>Reserve composition · White House</span></div><div class=\"kd-tile\"><small>RBI stance</small><b>Caution</b><span>12 Dec 2025 · RBI</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 36
+  },
+  {
+   "no": 2,
+   "key": "changed",
+   "title": "What changed",
+   "short": null,
+   "access": "free",
+   "layer": "event",
+   "lead": "On 12 Dec 2025 the RBI's Deputy Governor set out why India should be cautious; on 18 Jul 2025 the GENIUS Act became US law.",
+   "body_html": "<ul class=\"kd-chg\"><li><time>12 Dec 2025</time><span>RBI Deputy Governor T Rabi Sankar: stablecoins' risks are extremely serious; India's approach must be guided by caution. <a class=\"kd-lk2\" href=\"https://rbi.org.in/Scripts/BS_SpeechesView.aspx?Id=1538\" target=\"_blank\" rel=\"noopener\">RBI</a></span></li><li><time>18 Jul 2025</time><span>GENIUS Act signed: the first federal US rules for stablecoin issuers. <a class=\"kd-lk2\" href=\"https://www.whitehouse.gov/fact-sheets/2025/07/fact-sheet-president-donald-j-trump-signs-genius-act-into-law/\" target=\"_blank\" rel=\"noopener\">White House</a></span></li></ul>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 38
+  },
+  {
+   "no": 3,
+   "key": "what",
+   "title": "What stablecoins are",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "A stablecoin is a crypto token whose issuer holds reserves to keep it at a fixed value, usually one US dollar; unlike unbacked crypto, it represents some value.",
+   "body_html": "<p>A <span class=\"kd-term\">Stablecoin</span><button type=\"button\" class=\"kd-i\" data-g=\"Stablecoin\" aria-label=\"What is Stablecoin?\">i</button> is pegged to a currency and backed by financial or other assets the issuer holds. Supporters say it makes cross-border payments faster and cheaper. The RBI's Deputy Governor argued on 12 Dec 2025 that stablecoins are mostly used for trading within crypto markets, that it is unclear whether issuers promise to pay par value, and that as private money they break the <span class=\"kd-term\">Singleness of money</span><button type=\"button\" class=\"kd-i\" data-g=\"Singleness of money\" aria-label=\"What is Singleness of money?\">i</button>.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 70
+  },
+  {
+   "no": 4,
+   "key": "us",
+   "title": "The US rules",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "The GENIUS Act requires 100% backing with liquid assets, monthly public reserve reports, honest marketing and anti-money-laundering duties.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Rule</th><th>GENIUS Act (White House fact sheet, 18 Jul 2025)</th></tr></thead><tbody><tr><td>Reserves</td><td>100% backing with liquid assets such as US dollars or short-term Treasuries</td></tr><tr><td>Disclosure</td><td>Monthly public disclosure of what the reserves hold</td></tr><tr><td>Marketing</td><td>No claims of US government backing, federal insurance or legal-tender status</td></tr><tr><td>Insolvency</td><td>Holders' claims come before all other creditors</td></tr><tr><td>Financial crime</td><td>Subject to the Bank Secrecy Act; able to seize, freeze or burn coins on lawful order</td></tr><tr><td>State and federal</td><td>State and federal frameworks aligned</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 78
+  },
+  {
+   "no": 5,
+   "key": "india",
+   "title": "India: the RBI's stance",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "The RBI's stated approach is caution: it sees serious risks to money, banks and capital controls, and prefers a central bank digital currency.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Risk named by the RBI (12 Dec 2025)</th><th>What it means</th></tr></thead><tbody><tr><td>Currency substitution</td><td>Payments and savings move into a foreign-currency token</td></tr><tr><td>Singleness of money</td><td>Many private monies that may not trade at par</td></tr><tr><td>Runs</td><td>Holders rush to redeem; issuers sell reserves fast</td></tr><tr><td>Bank deposits</td><td>Money leaves banks, reducing lending</td></tr><tr><td>Capital controls and crime</td><td>Used to move money across borders outside the rules, or for illicit payments</td></tr></tbody></table></div><p>The speech named the RBI's preferred tools as a <span class=\"kd-term\">Central bank digital currency</span><button type=\"button\" class=\"kd-i\" data-g=\"Central bank digital currency\" aria-label=\"What is Central bank digital currency?\">i</button> built to work like cash, interoperable CBDC links abroad, and interlinked fast payment systems such as UPI.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 97
+  },
+  {
+   "no": 6,
+   "key": "read",
+   "title": "How to read it",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Read a stablecoin's safety in its reserves and its rights: what backs it, how often that is shown, and who is paid first if the issuer fails.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>Why it matters</th></tr></thead><tbody><tr><td>Reserve assets</td><td>Cash and short Treasuries can be sold fast; other assets may not</td></tr><tr><td>Disclosure</td><td>Monthly reports show what backs the coin</td></tr><tr><td>Claim on the issuer</td><td>Whether the issuer promises to pay par value</td></tr><tr><td>Where it is regulated</td><td>Rules differ by country</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 46
+  },
+  {
+   "no": 7,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers to what investors ask about stablecoins and their regulation.",
+   "body_html": "<details class=\"kd-dd\" open><summary>What are stablecoins, and how are they regulated in the US and India?</summary><div><p>Stablecoins are crypto tokens whose issuer holds reserves to keep their value pegged to a currency, usually the US dollar. In the US the GENIUS Act, signed on 18 Jul 2025, created the first federal rules: 100% backing with liquid assets such as dollars or short-term Treasuries, monthly public disclosure of reserves, holders paid first if an issuer fails, and anti-money-laundering duties. In India the RBI's stated approach is caution: its Deputy Governor said on 12 Dec 2025 that stablecoins pose extremely serious risks to monetary and financial stability and that a central bank digital currency can serve the same purposes better.</p></div></details><details class=\"kd-dd\"><summary>What does the GENIUS Act require of stablecoin issuers?</summary><div><p>Reserves of 100% in liquid assets such as US dollars or short-term Treasuries; monthly public disclosure of what the reserves hold; no claims that a stablecoin is backed by the US government, federally insured or legal tender; anti-money-laundering and sanctions programmes; and the technical ability to freeze or burn coins on lawful order. Holders' claims come first if an issuer fails (White House fact sheet, 18 Jul 2025).</p></div></details><details class=\"kd-dd\"><summary>Why is the RBI wary of stablecoins?</summary><div><p>The RBI's Deputy Governor named currency substitution, risks to the singleness of money and to monetary sovereignty, runs on issuers, bank deposits moving out of the banking system, and use to get around capital controls or for illicit payments (speech of 12 Dec 2025).</p></div></details><details class=\"kd-dd\"><summary>Are stablecoins money?</summary><div><p>The RBI's Deputy Governor argued they are not: it is unclear whether issuers promise to pay par value, and as private money they fail the tests of fiat money and the singleness of money (12 Dec 2025).</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 283
+  },
+  {
+   "no": 8,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The US rules are from the White House fact sheet on the GENIUS Act; India's stance is from the RBI Deputy Governor's speech of 12 Dec 2025.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.whitehouse.gov/fact-sheets/2025/07/fact-sheet-president-donald-j-trump-signs-genius-act-into-law/\" target=\"_blank\" rel=\"noopener\">White House</a>: Fact sheet on the signing of the GENIUS Act, 18 Jul 2025</li><li><a class=\"kd-lk2\" href=\"https://rbi.org.in/Scripts/BS_SpeechesView.aspx?Id=1538\" target=\"_blank\" rel=\"noopener\">RBI</a>: Stablecoins – Do They Have a Role in the Financial System, keynote by Deputy Governor T Rabi Sankar, 12 Dec 2025</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 38
+  }
+ ]
+}

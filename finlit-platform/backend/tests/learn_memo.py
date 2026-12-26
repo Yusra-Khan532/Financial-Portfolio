@@ -1,4 +1,5 @@
-"""CI speed (22 Dec 2026): the test suite keeps the answers of two pure functions the Learn loader calls thousands of times per run.
+"""CI speed (22 Dec 2026, two more on 23 Dec): the test suite keeps the answers of pure functions the Learn loader calls thousands of times per run
+(checks.check_words and chunker.pieces; since 23 Dec also chunker.chunks and checks.run_doc, see the fixture).
 
 A forced Learn loader sync (learn/loader.py sync(force=True)) is called by about 40 tests directly and by about 40 more through
 test_learn_640._seed; each one spends about 26 s of CPU in two functions whose answer depends only on their arguments and on a few module settings:
@@ -75,6 +76,25 @@ def _learn_memo():
     pieces = Memo("chunker.pieces", chunker.pieces,
                   lambda: (tuple(chunker.ITEM_SECTIONS), chunker.MAX_WORDS, chunker.PART_WORDS, chunker.MIN_WORDS, chunker.TABLE_ROWS,
                            chunker.TABLE_ROW_LIMIT), verify, key=pieces_key, finish=pieces_finish)
-    checks.check_words, chunker.pieces = words, pieces
+    # chunks(doc, as_of, sources_by_section): the same treatment as pieces (as_of only copied into each chunk). Measured 23 Dec 2026: 3.6 s of a
+    # warm forced sync's 30.9 s
+    def chunks_key(args, kwargs):
+        a = dict(zip(("doc", "as_of", "sources_by_section"), args), **kwargs)
+        return a["doc"], a.get("sources_by_section")
+
+    def chunks_finish(out, args, kwargs):
+        as_of = dict(zip(("doc", "as_of", "sources_by_section"), args), **kwargs)["as_of"]
+        for c in out:
+            c["as_of"] = as_of
+        return out
+    chunks = Memo("chunker.chunks", chunker.chunks, lambda: (id(chunker._text), id(chunker._plain)), verify, key=chunks_key, finish=chunks_finish)
+    # run_doc(doc, allow): every check a doc gets before it publishes, 2.7 s of a warm forced sync. Its answer depends on the doc and on what the
+    # checks module holds: the identity of each check function (a test that swaps one gets a fresh answer) and the lists and patterns they read
+    run_doc = Memo("checks.run_doc", checks.run_doc,
+                   lambda: (tuple(id(getattr(checks, f)) for f in ("check_lead", "check_words", "check_links", "check_samples", "check_words_limit",
+                                                                    "run_section", "run_block", "sample_marks")),
+                            id(checks.CALLS), len(checks.CALLS), checks.OFFICIAL, checks.REGULATED_DISCLOSURE, checks.BROKERS,
+                            sorted(checks.NAV_SECTIONS), checks.NON_ANSWER.pattern), verify)
+    checks.check_words, chunker.pieces, chunker.chunks, checks.run_doc = words, pieces, chunks, run_doc
     yield
-    checks.check_words, chunker.pieces = words.original, pieces.original
+    checks.check_words, chunker.pieces, chunker.chunks, checks.run_doc = words.original, pieces.original, chunks.original, run_doc.original

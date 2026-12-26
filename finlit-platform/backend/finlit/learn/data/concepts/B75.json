@@ -1,0 +1,149 @@
+{
+ "doc_id": "B75",
+ "path": "/learn/economy/purchasing-power-parity",
+ "title": "Purchasing power parity: what it measures and whether it has predicted the rupee",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · World",
+ "sub": "What purchasing power parity is, India's PPP rate against the rupee's market rate from 2015 to 2025, and what the two have and have not done together.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>World Bank, World Development Indicators</b>, 16 Dec 2026</span><span>Next release <b>World Development Indicators update, about Jul 2027</b></span><span>Source: World Bank, IMF</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "World",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-23",
+ "reviewed": "2026-12-23",
+ "glossary": {
+  "Purchasing power parity": "The exchange rate at which one currency would purchase the same amount of goods and services as another; it compares price levels, not market prices of currencies.",
+  "International dollar": "A unit with the purchasing power of one US dollar in the United States, used to state PPP figures.",
+  "Market exchange rate": "The rate at which a currency trades against another in the foreign exchange market.",
+  "Nontraded goods": "Goods and services that are not traded across borders, such as haircuts or rent; their prices differ most between countries."
+ },
+ "questions": [
+  "What is purchasing power parity, and does it predict exchange rates?",
+  "Why is India's economy so much bigger at PPP?"
+ ],
+ "ai_answers": [
+  {
+   "q": "What is purchasing power parity, and does it predict exchange rates?",
+   "a": "The rate at which currencies purchase the same goods: ₹19.95 per international dollar for India in 2025, against ₹87.16 per US dollar at market (World Bank). It has not predicted the rupee: the gap widened from 3.36x in 2015 to 4.37x in 2025.",
+   "src": "From Purchasing power parity › The rupee against its PPP rate · World Bank, IMF"
+  },
+  {
+   "q": "Why is India's economy so much bigger at PPP?",
+   "a": "Prices are lower in India: GDP was $3.909 trillion at market rates and $17.311 trillion at PPP in 2025 (World Bank).",
+   "src": "From Purchasing power parity › What PPP is · World Bank"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "India's PPP rate was ₹19.95 per international dollar in 2025 and the market rate ₹87.16 per US dollar; from 2015 the gap widened, so PPP has not predicted the rupee.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>PPP rate, 2025</small><b>₹19.95</b><span>Per international dollar · World Bank</span></div><div class=\"kd-tile\"><small>Market rate, 2025</small><b>₹87.16</b><span>Per US dollar, year average · World Bank</span></div><div class=\"kd-tile\"><small>Market ÷ PPP, 2025</small><b>4.37×</b><span>3.36× in 2015</span></div><div class=\"kd-tile\"><small>Market rate, 2015–25</small><b>+35.9%</b><span>Rupees per dollar · World Bank</span></div><div class=\"kd-tile\"><small>PPP rate, 2015–25</small><b>+4.4%</b><span>Rupees per international dollar · World Bank</span></div><div class=\"kd-tile\"><small>India's GDP at PPP, 2025</small><b>$17.311 tn</b><span>$3.909 tn at market rates · World Bank</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 66
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "What PPP is",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "<span class=\"kd-term\">Purchasing power parity</span><button type=\"button\" class=\"kd-i\" data-g=\"Purchasing power parity\" aria-label=\"What is Purchasing power parity?\">i</button> is the exchange rate at which one currency would purchase the same goods and services as another; it compares what money buys, not what currencies trade at.",
+   "body_html": "<p>The IMF defines the PPP exchange rate as the rate at which one country's currency would have to be converted into another's to purchase the same amount of goods and services in each country. The World Bank works the rates out in its International Comparison Program, by pricing the same products across countries, and states them per <span class=\"kd-term\">International dollar</span><button type=\"button\" class=\"kd-i\" data-g=\"International dollar\" aria-label=\"What is International dollar?\">i</button>.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Worked example, 2025</th><th>Rupees</th></tr></thead><tbody><tr><td>What $100 buys in the United States costs in India, at the PPP rate</td><td>₹1,995</td></tr><tr><td>$100 changed at the market rate</td><td>₹8,716</td></tr><tr><td>So $100 changed at market buys, in India</td><td>about 4.4 times what it buys in the United States</td></tr></tbody></table></div><p>The gap is widest for <span class=\"kd-term\">Nontraded goods</span><button type=\"button\" class=\"kd-i\" data-g=\"Nontraded goods\" aria-label=\"What is Nontraded goods?\">i</button> such as haircuts and rent, which cost less in lower-income countries. That is why economies are compared at PPP: India's GDP in 2025 was $3.909 trillion at market rates, 12.7% of the US economy, and $17.311 trillion at PPP, 56.3%.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>GDP 2025, US$ trillion</th><th>At market exchange rates</th><th>At PPP</th></tr></thead><tbody><tr><td>India</td><td>3.91</td><td>17.31</td></tr><tr><td>China</td><td>19.50</td><td>41.26</td></tr><tr><td>United States</td><td>30.77</td><td>30.77</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 173
+  },
+  {
+   "no": 3,
+   "key": "rupee",
+   "title": "The rupee against its PPP rate",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "From 2015 to 2025 the rupee's market rate rose 35.9%, from ₹64.15 to ₹87.16 per dollar, while its PPP rate moved 4.4%; the market rate drifted further from PPP, not towards it.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Year</th><th>PPP rate (₹ per international $)</th><th><span class=\"kd-term\">Market exchange rate</span><button type=\"button\" class=\"kd-i\" data-g=\"Market exchange rate\" aria-label=\"What is Market exchange rate?\">i</button> (₹ per US$, year average)</th><th>Market ÷ PPP</th></tr></thead><tbody><tr><td>2015</td><td>19.11</td><td>64.15</td><td>3.36</td></tr><tr><td>2017</td><td>20.46</td><td>65.12</td><td>3.18</td></tr><tr><td>2019</td><td>20.24</td><td>70.42</td><td>3.48</td></tr><tr><td>2021</td><td>20.73</td><td>73.92</td><td>3.57</td></tr><tr><td>2023</td><td>20.45</td><td>82.60</td><td>4.04</td></tr><tr><td>2025</td><td>19.95</td><td>87.16</td><td>4.37</td></tr></tbody></table></div><p>Source: <a class=\"kd-lk2\" href=\"https://data.worldbank.org/indicator/PA.NUS.PPP?locations=IN\" target=\"_blank\" rel=\"noopener\">World Bank</a> (PPP conversion factor for GDP) and <a class=\"kd-lk2\" href=\"https://data.worldbank.org/indicator/PA.NUS.FCRF?locations=IN\" target=\"_blank\" rel=\"noopener\">World Bank</a> (official exchange rate), World Bank, World Development Indicators, updated 16 Dec 2026. FinLit's own daily rupee figures are in <a class=\"kd-lk2\" href=\"/learn/economy/rupee-and-forex-reserves\">FinLit: The rupee and forex reserves</a>.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 80
+  },
+  {
+   "no": 4,
+   "key": "predict",
+   "title": "Does it predict exchange rates?",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Not over these ten years: the rupee's market rate moved far more than its PPP rate. The IMF notes PPP rates are relatively stable while market rates are more volatile.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>What the figures show</th><th>Detail</th></tr></thead><tbody><tr><td>The gap did not close</td><td>The market rate ÷ PPP rate went from 3.36 in 2015 to 4.37 in 2025 (World Bank)</td></tr><tr><td>PPP moves slowly</td><td>India's PPP rate stayed between ₹19.1 and ₹20.7 per international dollar in 2015–25 (World Bank)</td></tr><tr><td>Market rates move more</td><td>The IMF notes PPP rates are relatively stable over time and market rates more volatile</td></tr><tr><td>PPP is not a forecast</td><td>It compares price levels at a point in time; FinLit makes no exchange-rate forecast</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 83
+  },
+  {
+   "no": 5,
+   "key": "read",
+   "title": "How to read it",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Use PPP to compare what incomes and economies buy; use market rates for anything paid across borders, such as imports, fees or overseas investments.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Question</th><th>Rate to use</th><th>Why</th></tr></thead><tbody><tr><td>How big is an economy, or how well-off are its people?</td><td>PPP</td><td>It removes price-level differences</td></tr><tr><td>What does an import or a foreign fee cost?</td><td>Market</td><td>It is paid at the market rate</td></tr><tr><td>What is an overseas holding worth in rupees?</td><td>Market</td><td>It is converted at the market rate</td></tr><tr><td>Is a currency cheap or dear against prices?</td><td>Market ÷ PPP</td><td>A ratio above 1 means prices are lower at home than the market rate implies</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 80
+  },
+  {
+   "no": 6,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on purchasing power parity and the rupee.",
+   "body_html": "<details class=\"kd-dd\" open><summary>What is purchasing power parity, and does it predict exchange rates?</summary><div><p>Purchasing power parity (PPP) is the exchange rate at which one currency would purchase the same goods and services as another (IMF). The World Bank puts India's at ₹19.95 per international dollar for 2025, against a market rate of ₹87.16 per US dollar, 4.37 times as many rupees. It has not predicted the rupee: from 2015 to 2025 the market rate rose 35.9% while the PPP rate moved 4.4%, so the gap widened from 3.36 times to 4.37 times (World Bank, World Development Indicators, updated 16 Dec 2026). The IMF notes that PPP rates are relatively stable while market rates are more volatile. PPP compares price levels; it is not a forecast, and FinLit makes none.</p></div></details><details class=\"kd-dd\"><summary>Why is India's economy so much bigger at PPP?</summary><div><p>Because many goods and services cost less in India than in the United States, a rupee buys more at home than its market exchange rate suggests. In 2025 India's GDP was $3.909 trillion at market exchange rates and $17.311 trillion at PPP, 12.7% and 56.3% of the US economy (World Bank, World Development Indicators, updated 16 Dec 2026).</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 194
+  },
+  {
+   "no": 7,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "PPP and market rates and GDP are from the World Bank's World Development Indicators, updated 16 Dec 2026; the definition is the IMF's.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://data.worldbank.org/indicator/PA.NUS.PPP?locations=IN\" target=\"_blank\" rel=\"noopener\">World Bank</a>: PPP conversion factor, GDP (rupees per international dollar), India, 2015–2025, World Development Indicators, updated 16 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://data.worldbank.org/indicator/PA.NUS.FCRF?locations=IN\" target=\"_blank\" rel=\"noopener\">World Bank</a>: Official exchange rate (rupees per US dollar, period average), India, 2015–2025, updated 16 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.CD?locations=IN-US-CN\" target=\"_blank\" rel=\"noopener\">World Bank</a>: GDP at market exchange rates and at PPP (current US dollars), India, China and the United States, 2025, updated 16 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.imf.org/en/publications/fandd/issues/series/back-to-basics/purchasing-power-parity-ppp\" target=\"_blank\" rel=\"noopener\">IMF</a>: Finance and Development, Back to Basics, “Purchasing Power Parity: Weights Matter”, Tim Callen, published 15 Jun 2018</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 82
+  }
+ ]
+}

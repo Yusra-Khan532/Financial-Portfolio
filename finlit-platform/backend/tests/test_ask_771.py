@@ -70,6 +70,16 @@ def test_a_card_becomes_sourced_lines_with_finlits_own_figures_only():
     assert ladder.card_lines({"symbol": "X"}) == []                           # nothing to say: no lines, never an empty card
 
 
+def test_every_card_line_with_a_figure_names_its_source_as_learn_lines_do():
+    # A12b's #873 analysis (22 Dec 2026): the card's figures named no source beside them, only the closing line did, so a reader or grader
+    # saw an unsourced figure. Each line with a figure now carries "(FinLit's <SYM> company page, finlitventures.com/stocks/<SYM>)".
+    lines = ladder.card_lines(CARD["data"], CARD["asOf"])
+    figures = [x for x in lines if x.startswith("- ")]
+    assert len(figures) == 5
+    assert all(x.endswith("(FinLit's TCS company page, finlitventures.com/stocks/TCS)") for x in figures), figures
+    assert not lines[0].endswith(")") or "finlitventures.com" not in lines[0]       # the name line holds no figure: no source on it
+
+
 def test_the_facts_of_what_an_answer_read_for_any_subject():
     learn = {"tool": "search_documents", "data": {"learn": [{"text": "Cement demand follows housing and roads. " * 3, "cite": "Cement (FinLit Learn, 2026-12-01)",
                                                             "link": "/learn/cement"}]}}

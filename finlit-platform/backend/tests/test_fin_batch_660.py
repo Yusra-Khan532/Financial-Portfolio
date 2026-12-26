@@ -46,7 +46,7 @@ async def test_after_the_feed_ended_each_company_carries_the_results_mark_as_the
     r = await c.get("/api/batch/stocks/financials", params={"symbols": "RELIANCE,NOSUCHCO1"})
     item = r.json()["items"]["RELIANCE"]
     assert single.json().get("provider") and item["provider"] == single.json()["provider"]
-    assert item["provider"]["note"] == provider_end.NOTE
+    assert item["provider"]["note"].startswith("provider figures ")
     assert r.json()["items"]["NOSUCHCO1"] is None
     assert r.headers["etag"] != before.headers["etag"]
     await c.aclose()

@@ -26,7 +26,10 @@ def test_the_tool_is_listed_with_the_members_own_tools_and_the_instructions_name
     t = T.BY_NAME["get_my_past_chats"]
     names = [x.name for x in T.TOOLS]
     assert names.index("get_my_past_chats") == names.index("get_my_watchlists") + 1 and t.title == "My past chats"
-    assert "get_my_past_chats" in service.SYSTEM and "Never say you cannot see or search past chats" in service.SYSTEM
+    # WRITER W1b (24 Dec 2026): account data stays home. The outside writer no longer has the member's own tools (tools.definitions(account=False));
+    # a past-chats question is answered on FinLit's own server (ask/owndata.py), and the instructions say so: never "cannot search past chats".
+    assert "get_my_past_chats" not in service.SYSTEM and "past FinLit AI questions are never read here: FinLit answers questions about them on its own server" in service.SYSTEM
+    assert "Chat History" in service.SYSTEM and "never guess them" in service.SYSTEM
     assert T.DOING["get_my_past_chats"] == "Searching your past chats"
     assert "get_my_past_chats" in next(f for f in coverage.FAMILIES if f.key == "member").tools
 

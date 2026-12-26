@@ -206,7 +206,7 @@ def test_the_job_runs_after_the_candle_jobs_inside_its_own_deadline():
     assert j.max_runtime_min - minutes >= 3 and limit_policy(j).startswith("deadline: ") and "lab-scanner" in LIMIT_POLICY
     jobs = by_name(ENV)
     assert jobs["candles"].priority < jobs["price-sections"].priority < j.priority < jobs["ingest"].priority    # right after the candles and charts
-    assert j.weight_mb <= 300 and j.probe == "lab-scanner" and j.day_rule(date(*WED)) and not j.day_rule(date(2026, 11, 28))
+    assert j.weight_mb == 380 and j.probe == "lab-scanner" and j.day_rule(date(*WED)) and not j.day_rule(date(2026, 11, 28))   # #899: declared at the gate's measured figure (tests/fixtures/jobs_weights_899.json)
     assert [(w.window, w.not_before) for w in j.windows] == [("AFTER_CLOSE", (19, 40)), ("MORNING", None)] and j.sla.kind == "session"
     from finlit import worker
     worker.build_parser().parse_args(list(j.args))

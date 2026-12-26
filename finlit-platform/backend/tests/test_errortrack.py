@@ -8,7 +8,7 @@ from datetime import date, timedelta
 
 import httpx
 import pytest
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 
 from finlit import errortrack as E
@@ -76,6 +76,13 @@ def make_app(store):  # noqa: F811
     async def slow():
         raise TimeoutError("waited 30 s")
 
+    @a.get("/api/planned")
+    async def planned(request: Request, boom: int = 0):
+        request.scope[E.SCOPE_PLANNED] = True
+        if boom:
+            raise ValueError("a fault is always counted")
+        return JSONResponse({"ready": False}, status_code=503)
+
     @a.exception_handler(Exception)
     async def unhandled(request, exc):
         return JSONResponse({"status": "error"}, status_code=500)
@@ -116,6 +123,31 @@ async def test_server_faults_and_5xx_are_counted_by_route_with_nothing_personal_
         assert secret not in raw, secret
     assert 0 < await store.redis.ttl(E.KEY_COUNT + day) <= E.DAYS_KEPT * 86400
     await clear(store.redis, day)
+
+
+async def test_the_readiness_checks_own_503_is_not_an_error_and_every_other_503_is(store, tmp_path, monkeypatch):  # noqa: F811
+    """23 Dec 2026: 444 of the day's 492 "errors" were /api/ping?ready=1 saying "not yet" or "leaving", by design, and hid the real ones."""
+    from finlit import ready
+    from finlit.api import create_app
+    from test_integration import make_settings
+    day = E.day_of()
+    await clear(store.redis, day)
+    a = make_app(store)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=a, raise_app_exceptions=False), base_url="https://finlitventures.com") as c:
+        assert (await c.get("/api/planned")).status_code == 503 and (await c.get("/api/busy")).status_code == 503
+        assert (await c.get("/api/planned?boom=1")).status_code == 500
+    assert {(x["route"], x["count"], x["status"]) for x in await E.read_day(store.redis, day)} == {("GET /api/busy", 1, 503), ("GET /api/planned", 1, 500)}
+    await clear(store.redis, day)
+    real = create_app(make_settings(), store=store)
+    async with real.router.lifespan_context(real):
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=real), base_url="http://test") as c:
+            real.state.readiness = ready.Readiness(max_s=60)                              # warming up
+            assert (await c.get("/api/ping?ready=1")).status_code == 503
+            mark = tmp_path / "draining"
+            mark.write_text("")
+            monkeypatch.setattr(ready, "DRAIN_FILE", str(mark))                           # leaving
+            assert (await c.get("/api/ping?ready=1")).json()["draining"] is True
+    assert await E.read_day(store.redis, day) == []
 
 
 async def test_browser_reports_are_counted_through_the_existing_endpoint(store):  # noqa: F811

@@ -34,7 +34,7 @@
     "fund",
     "new"
    ],
-   "words": 271
+   "words": 268
   },
   {
    "no": 2,
@@ -52,7 +52,7 @@
     "analyst",
     "fund"
    ],
-   "words": 708
+   "words": 707
   },
   {
    "no": 3,
@@ -96,7 +96,7 @@
    "access": "paid",
    "layer": "quarterly",
    "lead": "The sub-industry's one listed company earned ₹11,816 Cr of revenue in Jul–Sep 2026, 3.0% more than a year earlier and 2.8% more than in Apr–Jun; net profit rose 8.4% to ₹3,866 Cr.",
-   "body_html": "<p>With one listed company in FinLit's data of 21 Dec 2026, the sub-industry's quarter is Power Grid's quarter. Its revenue from operations was ₹11,816 Cr in Jul–Sep 2026, up 3.0% on Jul–Sep 2025 (₹11,476 Cr) and 2.8% on Apr–Jun 2026 (₹11,497 Cr). Operating profit rose 6.7% to ₹9,720 Cr, and the operating margin was 82.3% against 79.4% a year earlier. Net profit attributable to shareholders rose 8.4% to ₹3,866 Cr on a year earlier and 7.4% on the quarter before. Profit grew at 1 of 1 company and no company was in a loss.</p><p><b>What explains it, as reported.</b> Revenue grew slowly while profit grew faster. Power Grid's own release of 1 Nov 2026 reported profit before tax of ₹4,568 Cr, up 17.8%, and total income of ₹12,055 Cr. The fact file does not split the gap between the 3.0% rise in revenue and the 8.4% rise in profit into its parts (lower costs, interest, depreciation or tax), so this report does not name a cause.</p><p><b>Seasonality.</b> Transmission charges do not follow the seasons the way power use does, and the five quarters show it. Revenue ran between ₹11,476 Cr and ₹12,395 Cr; the highest quarter was Oct–Dec 2025, when operating profit was also highest at ₹10,653 Cr and the margin 85.9%. Jan–Mar 2026 had the lowest margin, 77.7%, but the highest net profit, ₹4,546 Cr. Quarters move with the commissioning of new assets, one-off items and regulatory true-ups more than with the weather.</p><p><b>Who grew and who fell.</b> With one company there is no spread to show among listed peers. The unlisted state companies report only yearly: GETCO's total operating income rose from ₹5,799 Cr in FY24 to ₹6,504 Cr in FY25 and its profit after tax from ₹1,556 Cr to ₹1,687 Cr; MSETCL's income rose from ₹4,918.70 Cr in FY23 to ₹6,570.43 Cr in FY24 and KPTCL's from ₹4,932.28 Cr to ₹5,590.72 Cr (CARE). Resonia, a developer still building most of its projects, reported total operating income of ₹2,641 Cr and a loss of ₹100 Cr in Apr–Dec 2025, unaudited.</p><p><b>Management's own words.</b> Power Grid's results of 1 Nov 2026, as carried in FinLit's report of 11 Dec 2026, reported capital spending of ₹16,864 Cr in Apr–Sep 2026, system availability of 99.81% over the same months, six projects won through competitive bidding in the quarter, and an interim dividend of ₹3 a share. Its board approved selling the company's whole stake in Central Transmission Utility of India (CTUIL) to Grid Controller of India the same day.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Power Grid, five quarters (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Other income</th><th class=\"kd-r\">Total income</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Operating margin</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">11,476</td><td class=\"kd-r\">9,114</td><td class=\"kd-r\">194</td><td class=\"kd-r\">11,670</td><td class=\"kd-r\">3,566</td><td class=\"kd-r\">79.4%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">12,395</td><td class=\"kd-r\">10,653</td><td class=\"kd-r\">204</td><td class=\"kd-r\">12,599</td><td class=\"kd-r\">4,185</td><td class=\"kd-r\">85.9%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">11,666</td><td class=\"kd-r\">9,066</td><td class=\"kd-r\">305</td><td class=\"kd-r\">11,971</td><td class=\"kd-r\">4,546</td><td class=\"kd-r\">77.7%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">11,497</td><td class=\"kd-r\">9,536</td><td class=\"kd-r\">200</td><td class=\"kd-r\">11,697</td><td class=\"kd-r\">3,598</td><td class=\"kd-r\">82.9%</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">11,816</td><td class=\"kd-r\">9,720</td><td class=\"kd-r\">239</td><td class=\"kd-r\">12,055</td><td class=\"kd-r\">3,866</td><td class=\"kd-r\">82.3%</td></tr></tbody></table></div>",
+   "body_html": "<p>With one listed company in FinLit's data of 21 Dec 2026, the sub-industry's quarter is Power Grid's quarter. Its revenue from operations was ₹11,816 Cr in Jul–Sep 2026, up 3.0% on Jul–Sep 2025 (₹11,476 Cr) and 2.8% on Apr–Jun 2026 (₹11,497 Cr). Operating profit rose 6.7% to ₹9,720 Cr, and the operating margin was 82.3% against 79.4% a year earlier. Net profit attributable to shareholders rose 8.4% to ₹3,866 Cr on a year earlier and 7.4% on the quarter before. In FinLit's data of 21 Dec 2026, profit grew at 1 of 1 company and no company was in a loss.</p><p><b>What explains it, as reported.</b> Revenue grew slowly while profit grew faster. Power Grid's own release of 1 Nov 2026 reported profit before tax of ₹4,568 Cr, up 17.8%, and total income of ₹12,055 Cr. The fact file does not split the gap between the 3.0% rise in revenue and the 8.4% rise in profit into its parts (lower costs, interest, depreciation or tax), so this report does not name a cause.</p><p><b>Seasonality.</b> Transmission charges do not follow the seasons the way power use does, and the five quarters show it. Revenue ran between ₹11,476 Cr and ₹12,395 Cr; the highest quarter was Oct–Dec 2025, when operating profit was also highest at ₹10,653 Cr and the margin 85.9%. Jan–Mar 2026 had the lowest margin, 77.7%, but the highest net profit, ₹4,546 Cr. Quarters move with the commissioning of new assets, one-off items and regulatory true-ups more than with the weather.</p><p><b>Who grew and who fell.</b> With one company there is no spread to show among listed peers. The unlisted state companies report only yearly: GETCO's total operating income rose from ₹5,799 Cr in FY24 to ₹6,504 Cr in FY25 and its profit after tax from ₹1,556 Cr to ₹1,687 Cr; MSETCL's income rose from ₹4,918.70 Cr in FY23 to ₹6,570.43 Cr in FY24 and KPTCL's from ₹4,932.28 Cr to ₹5,590.72 Cr (CARE). Resonia, a developer still building most of its projects, reported total operating income of ₹2,641 Cr and a loss of ₹100 Cr in Apr–Dec 2025, unaudited.</p><p><b>Management's own words.</b> Power Grid's results of 1 Nov 2026, as carried in FinLit's report of 11 Dec 2026, reported capital spending of ₹16,864 Cr in Apr–Sep 2026, system availability of 99.81% over the same months, six projects won through competitive bidding in the quarter, and an interim dividend of ₹3 a share. Its board approved selling the company's whole stake in Central Transmission Utility of India (CTUIL) to Grid Controller of India the same day.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Power Grid, five quarters (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Other income</th><th class=\"kd-r\">Total income</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Operating margin</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">11,476</td><td class=\"kd-r\">9,114</td><td class=\"kd-r\">194</td><td class=\"kd-r\">11,670</td><td class=\"kd-r\">3,566</td><td class=\"kd-r\">79.4%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">12,395</td><td class=\"kd-r\">10,653</td><td class=\"kd-r\">204</td><td class=\"kd-r\">12,599</td><td class=\"kd-r\">4,185</td><td class=\"kd-r\">85.9%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">11,666</td><td class=\"kd-r\">9,066</td><td class=\"kd-r\">305</td><td class=\"kd-r\">11,971</td><td class=\"kd-r\">4,546</td><td class=\"kd-r\">77.7%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">11,497</td><td class=\"kd-r\">9,536</td><td class=\"kd-r\">200</td><td class=\"kd-r\">11,697</td><td class=\"kd-r\">3,598</td><td class=\"kd-r\">82.9%</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">11,816</td><td class=\"kd-r\">9,720</td><td class=\"kd-r\">239</td><td class=\"kd-r\">12,055</td><td class=\"kd-r\">3,866</td><td class=\"kd-r\">82.3%</td></tr></tbody></table></div>",
    "blocks": [],
    "lenses": [
     "active",
@@ -104,7 +104,7 @@
     "fund",
     "long"
    ],
-   "words": 418
+   "words": 425
   },
   {
    "no": 6,
@@ -206,7 +206,7 @@
     "fund",
     "analyst"
    ],
-   "words": 313
+   "words": 307
   },
   {
    "no": 12,
@@ -259,7 +259,7 @@
     "analyst",
     "active"
    ],
-   "words": 1004
+   "words": 1000
   },
   {
    "no": 15,
@@ -276,7 +276,7 @@
     "all",
     "long"
    ],
-   "words": 425
+   "words": 423
   },
   {
    "no": 16,
