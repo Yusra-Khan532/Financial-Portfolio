@@ -2,9 +2,10 @@
 series for borrowings (finlit/resultsread/statements.py)."""
 import asyncio
 import json
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
+from finlit import finedge_end as FE
 from finlit.normalize import statements as ST
 from finlit.resultsread import bs, cf
 from finlit.resultsread import statements as YS
@@ -148,9 +149,9 @@ def test_supplement_fills_the_bundle_and_marks_the_provider_years_after_the_end(
     assert [r["period_end"] for r in bundle["bs_annual"]["financials"]] == [20250331, 20260331]
     assert bundle["_filingYears"]["bs"]["filled"] == ["2026-03-31"] and "providerYears" not in bundle["_filingYears"]["bs"]
     after = {"statement": "consolidated", "bs_annual": {"financials": [_provider_year(20250331, 2100.0)]}, "cf_annual": {"financials": []}}
-    asyncio.run(YS.supplement(_Store(c), "TECHM", after, today=date(2026, 12, 27)))
+    asyncio.run(YS.supplement(_Store(c), "TECHM", after, today=FE.LAST_DAY + timedelta(days=1)))
     assert after["_filingYears"]["bs"]["providerYears"] == ["2025-03-31"]
-    assert after["_filingYears"]["bs"]["providerNote"] == "provider figures as of 26 Dec 2026"
+    assert after["_filingYears"]["bs"]["providerNote"] == f"provider figures as of {FE.LAST_DAY_TEXT}"
     broken = {"statement": "consolidated"}
     asyncio.run(YS.supplement(object(), "TECHM", broken))                                    # no pool: logged, the bundle as it was
     assert broken == {"statement": "consolidated"}
