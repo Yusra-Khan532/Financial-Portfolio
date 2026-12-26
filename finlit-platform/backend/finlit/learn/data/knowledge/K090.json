@@ -3487,7 +3487,7 @@
   },
   {
    "id": "a3",
-   "change": "The minimum trading lot on SME platforms would go down to one share, for existing and new listings. The 2012 lot table (CIR/MRD/DSA/06/2012), which sets the lot today, was proposed for withdrawal on 14 October 2026; the board release does not name it.",
+   "change": "The minimum trading lot on SME platforms would go down to one share, for existing and new listings. The 2012 lot table (first in CIR/MRD/DSA/06/2012, now in SEBI's master circular for stock exchanges), which sets the lot today, was proposed for withdrawal on 14 October 2026; the board release does not name it.",
    "stage": "one-share trading lot approved by the SEBI Board; separate circular with the start date awaited",
    "announced": "2026-12-22",
    "expected": "not announced",
@@ -3633,7 +3633,7 @@
    "SEBI ICDR Regulations (consolidated text)",
    "SEBI ICDR Master Circular",
    "Notification of the December 2026 SME decisions",
-   "Circular on the one-share SME trading lot, and withdrawal of CIR/MRD/DSA/06/2012",
+   "Circular on the one-share SME trading lot, and any withdrawal of the 2012 lot table",
    "Primary Market Advisory Committee sub-group on pricing",
    "A main board band revision filed under the current rules"
   ]
@@ -3656,14 +3656,14 @@
   "date": "2026-12-26",
   "sources_reread": 36,
   "calcs_recomputed": 89,
-  "findings": 37,
-  "fixed": 37,
+  "findings": 39,
+  "fixed": 39,
   "notes": 16,
   "notes_open": [
    "SEBI's listings were checked by single pages on 24 December 2026: circulars from 27 October, orders of the Chairperson and Members from 25 August, adjudication orders from 30 September, press releases from 5 October, consultation papers from 11 August; earlier months are not covered",
    "fact f18, the count to 3 September 2021 from SEBI's October 2021 paper, is true but the text now uses the later count (optional)",
    "the circular of 6 March 2002 that inserted the cut-off bid was not found, so rule r19 is dated by the guidelines as updated to 19 September 2005",
-   "the SME lot table of 2012, now in Chapter 6 of SEBI's master circular for stock exchanges of 30 December 2024, stands until SEBI issues the separate circular that its board announced on 22 December 2026"
+   "the SME lot table of 2012, now in Chapter 6 of SEBI's master circular for stock exchanges of 30 December 2024, stands at least until SEBI issues the separate circular that its board announced on 22 December 2026"
   ]
  }
 }
