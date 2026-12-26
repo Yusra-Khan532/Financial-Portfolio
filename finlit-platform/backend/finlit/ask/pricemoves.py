@@ -235,6 +235,8 @@ def asks_price_moves(question: str) -> Optional[Dict[str, Any]]:
         return None
     if F.mine(q) or F.abroad(q) or F.fund(q) or F.other_measures(q, ["price"]):
         return None                          # the member's own, another country, a fund, or another measure (the shared reader, ask/phrase.py)
+    if F.reversed_rank(q) or F.how_calculated(q):
+        return None                          # "fell the least" is never answered with the moves ranked; "how is it calculated" is the Glossary's
     if any(w.lower() not in PRICE_WORDS for w in POSSESSED.findall(q)):
         return None
     period = period_of(q)
