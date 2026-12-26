@@ -192,7 +192,8 @@ def test_c_not_yet_stored_lines_are_left_out_and_the_reason_is_said_once(on):
     got = explain.compose("How much GST did the government collect last month?", GST)
     text = "\n".join(got["lines"])
     assert "holds no figure yet" not in text and "From the official monthly releases" not in text
-    assert text.count("No earlier period, peer or driver is held") == 1
+    assert "No earlier period, peer or driver is held" not in text                 # an empty section is left out (sealed set 4, F)
+    assert got["parts"]["missing"]["context"].startswith("No earlier period, peer or driver is held")
 
 
 def test_d_a_cut_piece_ends_at_a_sentence(on):
