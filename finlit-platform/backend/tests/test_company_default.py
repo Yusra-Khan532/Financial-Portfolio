@@ -162,10 +162,13 @@ async def test_the_default_never_guesses_and_reads_nothing_when_it_does_not_open
     assert await X.default_card(gw, "Tell me about Freshfield Power.", "FRPOWER") is None and gw.asked == []          # off: no read at all
 
 
-def test_only_a_lone_company_card_is_the_bare_price_card():
-    assert ladder._only_company_card([("get_company_card", {"symbol": "TCS"})]) == "TCS"
-    assert ladder._only_company_card([("get_company_card", {"symbol": "TCS"}), ("get_kpis", {})]) is None
-    assert ladder._only_company_card([("search_documents", {})]) is None and ladder._only_company_card([]) is None
+def test_the_bare_price_card_is_judged_on_what_is_shown_with_one_company_named():
+    lines = ladder.card_lines(CARD["data"], CARD["asOf"])
+    read = ("get_company_card", {"symbol": "TCS"}, json.dumps(CARD))
+    assert ladder._bare_card(lines, [read, ("search_documents", {"query": "q"}, "{}")], ["TCS"]) == "TCS"     # a dropped search stays in used
+    assert ladder._bare_card(lines + ["- A Learn line that survived (FinLit Learn: X)"], [read], ["TCS"]) is None
+    assert ladder._bare_card(lines, [read], ["TCS", "INFY"]) is None                                         # two companies named
+    assert ladder._bare_card(lines, [], ["TCS"]) is None and ladder._bare_card([], [read], ["TCS"]) is None
 
 
 TCS_READ = ("get_company_card", {"symbol": "TCS"}, json.dumps(CARD))
@@ -188,7 +191,7 @@ async def test_the_ladder_gives_the_explainer_for_the_bare_price_card_when_on(th
 async def test_off_or_not_opened_or_faulty_the_ladder_answer_is_byte_identical(three, monkeypatch):
     explainswitch._request.set(False)
     before = await ladder.no_model(None, "How is TCS doing?", named=["TCS"], reads=[TCS_READ], read_more=False)
-    monkeypatch.setattr(ladder, "_only_company_card", lambda used: None)          # the ladder as it was before the hook
+    monkeypatch.setattr(ladder, "_bare_card", lambda lines, reads, who: None)          # the ladder as it was before the hook
     assert await ladder.no_model(None, "How is TCS doing?", named=["TCS"], reads=[TCS_READ], read_more=False) == before
     assert "level" not in before and before["text"].startswith(ladder.DATA_INTRO)
     monkeypatch.undo()
@@ -196,7 +199,7 @@ async def test_off_or_not_opened_or_faulty_the_ladder_answer_is_byte_identical(t
     explainswitch._request.set(True)
     q = "What is TCS's share price?"            # on, but the price asked: the hook changes nothing (the composer's own shaping, #2578, stays)
     with_hook = await ladder.no_model(None, q, named=["TCS"], reads=[TCS_READ], read_more=False)
-    monkeypatch.setattr(ladder, "_only_company_card", lambda used: None)
+    monkeypatch.setattr(ladder, "_bare_card", lambda lines, reads, who: None)
     assert await ladder.no_model(None, q, named=["TCS"], reads=[TCS_READ], read_more=False) == with_hook
     monkeypatch.undo()
     monkeypatch.delenv("ASK_EXPLAIN", raising=False)
@@ -367,3 +370,60 @@ def test_a_measure_in_a_filing_not_yet_read_names_that_filing_as_the_live_regist
     lead = X.measure_items("Sahyog Bank Ltd", block, "Is Sahyog Bank's gross NPA going up?", False)[0]["text"]
     assert lead == ("FinLit's KPI registry holds no filed Gross NPA for Sahyog Bank Ltd: the results filing for Q2 FY27 prints it, and FinLit has "
                     "not read the line from it yet [Results filing, filed 17 Oct 2026].")
+
+
+# ------------------------------------------------------------------ a measure or part of the business named leads (the coordinator, 26 Dec 2026)
+# Not tuned to the owner's four (valuation against peers, asset quality, the US business, the order book): ten other measures.
+FULL = dict(FELL, yearly={
+    "pl": {"periods": ["FY24", "FY25", "FY26"], "rows": {"revenue": [8000, 9000, 9600], "operating_profit": [2400, 2520, 2496]}},
+    "bs": {"periods": ["FY24", "FY25", "FY26"], "rows": {"borrowings": [3000, 3600, 4200], "cash": [500, 450, 400],
+                                                        "inventories": [900, 1000, 1150], "receivables": [700, 820, 990]}},
+    "cf": {"periods": ["FY24", "FY25", "FY26"], "rows": {"operating": [1800, 1900, 1700], "free_cash_flow": [600, 500, 200],
+                                                        "capex": [1200, 1400, 1500]}}})
+RATIOS = {"latest": {"pe": {"value": 18.0, "period": "TTM"}, "debt_to_equity": {"value": 0.8, "period": "FY26"}},
+          "valuationHistory": {"periods": ["FY24", "FY25", "FY26"], "rows": {"pe": [14.0, 16.0, 15.0]}}}
+MROUTES = {"/api/stocks/FRPOWER": SUMMARY, "/api/stocks/FRPOWER/financials": FULL, "/api/stocks/FRPOWER/ratios": RATIOS}
+
+
+@pytest.mark.parametrize("question,starts", [
+    ("How have Freshfield Power's margins moved?", "Freshfield Power Ltd's operating margin was 24.4% in the Sep 2026 quarter (operating profit ₹610 Cr on revenue ₹2,500 Cr), against 29.2% in the Sep 2025 quarter"),
+    ("Is Freshfield Power's debt going up?", "Freshfield Power Ltd's debt, from FinLit's company report: Borrowings: ₹4,200 Cr (FY26 balance sheet); ₹3,600 Cr a year earlier (FY25)"),
+    ("How is Freshfield Power's cash flow?", "Freshfield Power Ltd's cash from operations: ₹1,700 Cr in FY26, against ₹1,900 Cr in FY25 [FinLit company report, cash flow statement · consolidated]."),
+    ("What is Freshfield Power spending on capex?", "Freshfield Power Ltd's capital expenditure: ₹1,500 Cr in FY26, against ₹1,400 Cr in FY25"),
+    ("How has Freshfield Power's working capital changed?", "Freshfield Power Ltd's inventories: ₹1,150 Cr in FY26, against ₹1,000 Cr in FY25 [FinLit company report, balance sheet · consolidated]."),
+    ("Tell me about Freshfield Power's segments.", "FinLit's company report holds no segment figures for Freshfield Power Ltd; its annual report's segment note and its investor presentation print them."),
+    ("How are Freshfield Power's exports doing?", "FinLit's company report holds no segment figures for Freshfield Power Ltd; its annual report's segment note"),
+    ("Why did Freshfield Power's profitability fall?", "Freshfield Power Ltd's operating margin was 24.4% in the Sep 2026 quarter"),
+    ("How is Freshfield Power valued against its history?", "Freshfield Power Ltd's valuation, from FinLit's company report: P/E now: 18.00× (TTM)"),
+    ("Has Freshfield Power's free cash flow improved?", "Freshfield Power Ltd's cash from operations: ₹1,700 Cr in FY26"),
+])
+async def test_a_measure_named_leads_with_that_measure_from_held_data_or_says_first_where_it_is(three, question, starts):
+    card = await X.default_card(GW(MROUTES), question, "FRPOWER")
+    assert card is not None and card["text"].startswith(starts), card and card["text"][:300]
+    if question.startswith("Why"):
+        assert "FinLit holds no reason stated by Freshfield Power Ltd for the change." in card["text"].split("\n")[0]
+
+
+async def test_a_lenders_margin_is_its_registry_nim_or_a_first_line_naming_the_filing(three, monkeypatch):
+    names, symbols = companies.index_from([["SBANK", "Sahyog Bank Ltd"]])
+
+    async def load(gw):
+        return names, symbols
+    monkeypatch.setattr(companies, "load", load)
+    gw = GW({"/api/stocks/SBANK": {"profile": {"name": "Sahyog Bank Ltd"}}, "/api/stocks/SBANK/financials": FELL,
+             "/api/kpi-registry/company/SBANK": BANK_BLOCK, "/api/taxonomy/company/SBANK": {"industry": "Banks"}})
+    card = await X.default_card(gw, "How has Sahyog Bank's profitability moved?", "SBANK")
+    assert card["text"].startswith("FinLit's KPI registry holds no filed net interest margin for Sahyog Bank Ltd; its quarterly results filing and "
+                                   "investor presentation print it.")
+
+
+async def test_a_measure_word_with_nothing_held_and_no_place_named_does_not_open(three):
+    gw = GW(MROUTES)
+    assert await X.default_card(gw, "How has Freshfield Power's attrition moved?", "FRPOWER") is None     # an IT measure, not this company's
+    assert X.measure_parts("Is Titan Company expensive?") == ["valuation"] and X.measure_parts("Tell me about Titan Company.") == []
+
+
+@pytest.mark.parametrize("question", ["How has Titan Company's margin moved over the years?", "Is Titan Company's debt rising?",
+                                      "How is Titan Company valued against its history?"])
+def test_a_measure_over_time_is_not_a_one_figure_lookup(question):
+    assert X.default_opens(question)
