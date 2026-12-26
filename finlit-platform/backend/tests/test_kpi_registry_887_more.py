@@ -32,7 +32,8 @@ def test_every_spec_is_a_registry_kpi_with_its_unit_and_every_kpi_of_the_twelve_
         # every KPI has a presentation spec, or a formula over the results filing's lines (results_derived, 24 Dec 2026), never neither
         units = {k.id: k.unit for k in ind.kpis}
         spec_units = {s.kpi: s.unit for s in specs}
-        assert all(units.get(k) == u for k, u in spec_units.items()) and rid.endswith("-deck-1")
+        # 2 (26 Dec): the three readers whose v1 held a withdrawn figure read their documents again under the fixed rules
+        assert all(units.get(k) == u for k, u in spec_units.items()) and rid.endswith("-deck-2" if key in ("capgoods", "airlines", "cinemas") else "-deck-1")
         assert set(units) == set(spec_units) | {k for k in units if (key, k) in RDV.FORMULAS}
     assert {r for _, r, _, _ in S.READERS} >= set(M.READER.values())
 
@@ -147,7 +148,7 @@ async def test_the_job_reads_a_sector_level_and_a_basic_industry_company_by_rule
     async with store.pool.acquire() as c:
         rows = await c.fetch("SELECT symbol, kpi, kind, reader FROM kpi_rule_values WHERE symbol = ANY($1::text[])", list(ZZ))
     by = {(r["symbol"], r["kpi"]): (r["kind"], r["reader"]) for r in rows}
-    assert by[("ZZFMCGA", "gross_margin")] == (R.DECK, "fmcg-deck-1") and by[("ZZAIRA", "load_factor")] == (R.DECK, "airlines-deck-1")
+    assert by[("ZZFMCGA", "gross_margin")] == (R.DECK, "fmcg-deck-1") and by[("ZZAIRA", "load_factor")] == (R.DECK, "airlines-deck-2")
     assert by[("ZZAUTOA", "vol_total")] == (R.CALL, "autos-deck-1")
     async with store.pool.acquire() as c:
         assert set(await S._symbols(c, "sector:Fast Moving Consumer Goods")) >= {"ZZFMCGA"}
