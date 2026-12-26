@@ -39,10 +39,10 @@ async def test_one_query_over_five_hundred_members_on_compressed_chunks(store): 
             await conn.execute(f"SELECT compress_chunk('{c}', if_not_compressed => true)")
         await conn.execute("ANALYZE price_daily")
         compressed = await conn.fetchval("SELECT count(*) FROM timescaledb_information.chunks WHERE hypertable_name = 'price_daily' AND is_compressed")
-        ask = {"code": "NIFTY500", "months": 3, "names": None}
+        ask = {"code": "NIFTY500", "names": None, "period": {"months": 3, "days": 0, "since": None}}
         runs = {}
         for months in (3, 12):
-            ask["months"] = months
+            ask["period"] = {"months": months, "days": 0, "since": None}
             took = []
             for _ in range(3):
                 t = time.perf_counter()

@@ -67,18 +67,20 @@ def _parts(rows=ROWS, hist=HIST):
 
 def test_line_one_is_the_group_with_the_index_never_a_winner():
     p = _parts()
-    assert p.lead == ("Over the last 3 months (24 Sep 2026 to 24 Dec 2026), the NIFTY IT index moved −4.0% (from 35,500.00 on 24 Sep 2026 to "
-                      "34,080.00 on 24 Dec 2026) [FinLit index history]; of its 12 members FinLit compared 10: 5 rose and 5 fell, the median "
-                      "change −0.8%. [FinLit daily prices, to 24 Dec 2026]")          # the middle of −5.0% and +3.3%
+    assert p.lead == ("Over the last 3 months (24 Sep 2026 to 24 Dec 2026), the NIFTY IT index moved −4.0% (from 35,500.00 to 34,080.00 on the "
+                      "same two sessions) [FinLit index history]; of its 12 members FinLit compared 10 (2 left out: Newly Listed Ltd (first close "
+                      "20 Nov 2026); No Prices Ltd (no prices held)): 5 rose and 5 fell, the median change −0.8%. "
+                      "[FinLit daily prices, to 24 Dec 2026]")          # the median: the middle of −5.0% and +3.3%
     for w in ("Persistent", "Coforge", "best", "top gainer", "should", "buy"):
         assert w.lower() not in p.lead.lower()
 
 
 def test_the_list_used_past_only_and_no_dividends_are_said():
     p = _parts()
-    assert p.lead_points[0] == "The list: the NIFTY IT index's members today (FinLit's list for this sector)."
+    assert p.lead_points[0] == ("The list: the NIFTY IT index's members today, FinLit's list for this sector (companies that left it in the period are "
+                                "not counted).")
     assert p.lead_points[1].startswith("These are past price changes only, adjusted for splits and bonuses; dividends are not included")
-    assert "Not compared, prices start late: Newly Listed Ltd (prices from 20 Nov 2026)." in p.lead_points
+    assert "Not compared, not the same two sessions: Newly Listed Ltd (first close 20 Nov 2026)." in p.lead_points
     assert "Not compared, no prices held for the period: No Prices Ltd." in p.lead_points
 
 
@@ -98,12 +100,13 @@ def test_a_sector_with_no_index_says_which_list_and_holds_no_index_line():
     ask = P.asks_price_moves("How have cement stocks done over the last 3 months?")
     p = P.card_parts(ask, P.compare(ROWS[:3]), None)
     assert p.lead.startswith("Over the last 3 months (24 Sep 2026 to 24 Dec 2026), of its 3 members FinLit compared 3:")
+    assert "the NIFTY" not in p.lead
     assert p.lead_points[0] == "The list: the NIFTY 500 members in NSE's industry Cement & Cement Products (no sector index is kept for it)."
 
 
 def test_index_levels_not_held_are_said():
     p = _parts(hist={"rows": []})
-    assert "the NIFTY IT index's levels for these dates are not held;" in p.lead
+    assert "the NIFTY IT index's levels for these two sessions are not held;" in p.lead
 
 
 def test_no_tip_words_and_the_shape_passes():
@@ -155,8 +158,9 @@ class GW:
 async def test_one_query_under_a_time_limit_and_the_honest_line_when_it_runs_over():
     conn = Conn(ROWS)
     c = await P.price_moves_card(GW(), conn, Q6)
-    assert conn.sql[0] == "SET LOCAL statement_timeout = 4000" and conn.sql[2][0] == P.SQL and conn.sql[2][1] == ("NIFTYIT", 3, None)
+    assert conn.sql[0] == "SET LOCAL statement_timeout = 4000" and conn.sql[2][0] == P.SQL
     assert c["kind"] == "pricemoves" and c["text"].startswith("Over the last 3 months (24 Sep 2026 to 24 Dec 2026), the NIFTY IT index moved −4.0%")
+    assert conn.sql[2][1] == ("NIFTYIT", 3, None, 0, None)
     import asyncio
     slow = await P.price_moves_card(GW(), Conn(fail=asyncio.TimeoutError()), Q6)
     assert slow["text"].startswith("FinLit could not compare the prices of the NIFTY IT index's members today")
@@ -196,3 +200,39 @@ async def test_the_card_chain_answers_each_wording_with_it(monkeypatch, q, expla
         redis, pool = _Redis(), _Pool(Conn(ROWS))
     got = await cards.card_for(S(), GW(), q, ["free"])
     assert got is not None and got["kind"] == "pricemoves", q
+
+
+
+def test_every_member_and_the_index_use_the_same_two_sessions():
+    rows = ROWS[:4] + [row("EARLY", "Early Close Ltd", 100.0, 90.0, d1=date(2026, 12, 23))]
+    got = P.compare(rows)
+    assert (got["g0"], got["g1"]) == (START, ASOF)
+    assert "Early Close Ltd (last close 23 Dec 2026)" in got["late"] and not any(m["name"] == "Early Close Ltd" for m in got["moved"])
+    assert P.index_change({"rows": [{"d": "2026-09-23", "c": 1.0}, {"d": "2026-12-24", "c": 2.0}]}, START, ASOF) is None   # not the same session
+
+
+def test_the_index_and_the_median_disagreeing_in_sign_are_both_said_plainly():
+    hist = {"rows": [{"d": "2026-09-24", "c": 100.0}, {"d": "2026-12-24", "c": 103.0}]}
+    p = _parts(hist=hist)
+    assert "the NIFTY IT index moved +3.0%" in p.lead and "the median change −0.8%" in p.lead
+    assert "mostly" not in p.lead.lower() and "broadly" not in p.lead.lower()
+
+
+@pytest.mark.parametrize("q, want", [
+    ("How have IT stocks done over the last 3 months?", {"months": 3, "days": 0, "since": None, "said": "the last 3 months"}),
+    ("How have IT stocks done since April?", {"months": 0, "days": 0, "since": date(2026, 4, 1), "said": "since 1 April 2026"}),
+    ("How have IT stocks done this year?", {"months": 0, "days": 0, "since": date(2026, 1, 1), "said": "this year (since 1 January 2026)"}),
+    ("How did IT stocks move last week?", {"months": 0, "days": 7, "since": None, "said": "the last week"}),
+    ("How did IT stocks move over the last two weeks?", {"months": 0, "days": 14, "since": None, "said": "the last 2 weeks"}),
+    ("How have IT stocks done since December 2025?", {"months": 0, "days": 0, "since": date(2025, 12, 1), "said": "since 1 December 2025"}),
+])
+def test_the_questions_own_period(q, want):
+    assert P.period_of(q, date(2026, 12, 26)) == want
+
+
+def test_a_period_the_store_does_not_cover_says_from_which_date_it_does():
+    rows = [dict(r, start=date(2025, 1, 1)) for r in ROWS[:4]]
+    ask = P.asks_price_moves(Q6)
+    p = P.card_parts(ask, P.compare(rows), None)
+    assert ("FinLit's daily prices for these companies start on 24 Sep 2026, after the period's start (1 Jan 2025), so the period shown starts "
+            "there.") in " ".join(p.lead_points)

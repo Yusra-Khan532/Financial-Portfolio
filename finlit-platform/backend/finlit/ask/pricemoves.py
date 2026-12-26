@@ -62,17 +62,48 @@ NOT_THIS = re.compile(r"\b(?:should|buy|sell|will|would|forecast\w*|predict\w*|e
                       r"p/?e|valuation|my portfolio)\b", re.I)
 MONTHS = re.compile(r"\b(?:(?:last|past|previous|over the)\s+)?(one|two|three|six|nine|twelve|1|2|3|6|9|12)\s+months?\b|\b(?:last|past|previous)\s+"
                     r"(month|quarter|year|12 months)\b|\b(?:over|in)\s+(?:the\s+)?(?:last|past)\s+(month|quarter|year)\b", re.I)
-WORDS = {"one": 1, "two": 2, "three": 3, "six": 6, "nine": 9, "twelve": 12, "month": 1, "quarter": 3, "year": 12, "12 months": 12}
+WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "six": 6, "nine": 9, "twelve": 12, "month": 1, "quarter": 3, "year": 12, "12 months": 12}
+SINCE = re.compile(r"\bsince\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?(?:\s+(20\d\d))?\b", re.I)
+THIS_YEAR = re.compile(r"\bthis year\b|\byear to date\b|\bytd\b|\bso far this year\b|\bsince the start of (?:the|this) year\b", re.I)
+WEEKS = re.compile(r"\b(?:last|past|previous|over the)\s+(?:(one|two|three|four|1|2|3|4)\s+)?weeks?\b", re.I)
+MON = {m: i for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), 1)}
+
+
+def period_of(question: str, today: Optional[date] = None) -> Optional[Dict[str, Any]]:
+    """The period a question names: {"months": n} | {"days": n} | {"since": date}, with "said" (the words the card repeats); None when it names
+    none. "since April" is 1 April of the latest year not after today; "this year" is 1 January. Pure: tested."""
+    today = today or date.today()
+    q = question or ""
+    m = SINCE.search(q)
+    if m:
+        mon = MON[m.group(1).lower()[:3]]
+        year = int(m.group(2)) if m.group(2) else (today.year if mon <= today.month else today.year - 1)
+        d = date(year, mon, 1)
+        return {"months": 0, "days": 0, "since": d, "said": f"since {d.day} {d:%B %Y}"}
+    if THIS_YEAR.search(q):
+        d = date(today.year, 1, 1)
+        return {"months": 0, "days": 0, "since": d, "said": f"this year (since 1 January {today.year})"}
+    m = WEEKS.search(q)
+    if m:
+        n = int(m.group(1)) if m.group(1) and m.group(1).isdigit() else WORDS.get((m.group(1) or "one").lower(), 1)
+        return {"months": 0, "days": 7 * n, "since": None, "said": f"the last {'week' if n == 1 else f'{n} weeks'}"}
+    m = MONTHS.search(q)
+    if m:
+        w = next(g for g in m.groups() if g).lower()
+        n = int(w) if w.isdigit() else WORDS[w]
+        return {"months": n, "days": 0, "since": None, "said": f"the last {n} month{'s' if n != 1 else ''}" if n != 12 else "the last 12 months"}
+    return None
 
 SQL = ("WITH mem AS (SELECT m.symbol FROM index_members m LEFT JOIN company_classification cc ON cc.symbol = m.symbol "
        "WHERE m.index_code = $1 AND ($3::text[] IS NULL OR cc.industry = ANY($3::text[]) OR cc.sector = ANY($3::text[]))), "
        "lastd AS (SELECT max(p.day) AS d1 FROM price_daily p JOIN mem ON mem.symbol = p.symbol WHERE p.day > CURRENT_DATE - 15) "
        "SELECT mem.symbol, c.name, z.d0, z.c0, z.d1, z.c1, z.step, (SELECT d1 FROM lastd) AS asof, "
-       "((SELECT d1 FROM lastd) - make_interval(months => $2))::date AS start FROM mem LEFT JOIN companies c ON c.symbol = mem.symbol "
+       "COALESCE($5::date, ((SELECT d1 FROM lastd) - make_interval(months => $2, days => $4))::date) AS start FROM mem LEFT JOIN companies c ON c.symbol = mem.symbol "
        "LEFT JOIN LATERAL (SELECT min(w.day) AS d0, max(w.day) AS d1, (array_agg(w.close ORDER BY w.day))[1] AS c0, "
        "(array_agg(w.close ORDER BY w.day DESC))[1] AS c1, max(abs(w.close / NULLIF(w.prev, 0) - 1)) AS step "
        "FROM (SELECT day, close, lag(close) OVER (ORDER BY day) AS prev FROM price_daily WHERE symbol = mem.symbol "
-       "AND day BETWEEN (SELECT d1 FROM lastd) - make_interval(months => $2) AND (SELECT d1 FROM lastd)) w) z ON true ORDER BY mem.symbol")
+       "AND day BETWEEN COALESCE($5::date, ((SELECT d1 FROM lastd) - make_interval(months => $2, days => $4))::date) AND (SELECT d1 FROM lastd)) w) z "
+       "ON true ORDER BY mem.symbol")
 
 
 ALIAS = {"Aerospace & Defense": r"defen[cs]e|aerospace", "Cement & Cement Products": r"cement", "Telecom - Services": r"telecoms?"}
@@ -110,25 +141,23 @@ def asks_price_moves(question: str) -> Optional[Dict[str, Any]]:
     q = " ".join((question or "")[:300].split())
     if not q or not GROUP.search(q) or not MOVE.search(q) or NOT_THIS.search(q):
         return None
-    m = MONTHS.search(q)
-    if not m:
+    months = period_of(q)
+    if not months:
         return None
-    w = next(g for g in m.groups() if g).lower()
-    months = int(w) if w.isdigit() else WORDS[w]
     code = next((c for rx, c in _index_names() if rx.search(q)), None)
     if code:
-        return {"code": code, "names": None, "label": f"the {INDEX_LISTS[code][0]} index's members today", "levels": LEVELS.get(code),
-                "index": INDEX_LISTS[code][0], "months": months}
+        return {"code": code, "names": None, "label": f"the {INDEX_LISTS[code][0]} index's members today (companies that left it in the period are not counted)", "levels": LEVELS.get(code),
+                "index": INDEX_LISTS[code][0], "period": months, "months": months["months"]}
     hits = [c for rx, c in SECTOR_INDEX if re.search(r"\b(?:" + rx + r")\b", q, re.I)]
     if IT.search(q):                         # capital IT only: "it" the pronoun is not IT
         hits.insert(0, "NIFTYIT")
     for c in hits[:1]:
-        return {"code": c, "names": None, "label": f"the {INDEX_LISTS[c][0]} index's members today (FinLit's list for this sector)",
-                "levels": LEVELS.get(c), "index": INDEX_LISTS[c][0], "months": months}
+        return {"code": c, "names": None, "label": f"the {INDEX_LISTS[c][0]} index's members today, FinLit's list for this sector (companies that left it in the period are not counted)",
+                "levels": LEVELS.get(c), "index": INDEX_LISTS[c][0], "period": months, "months": months["months"]}
     for lvl, name, rx in _taxonomy_names():
         if rx.search(q):
             return {"code": "NIFTY500", "names": [name], "label": f"the NIFTY 500 members in NSE's {lvl} {name} (no sector index is kept for it)",
-                    "levels": None, "index": None, "months": months}
+                    "levels": None, "index": None, "period": months, "months": months["months"]}
     return None
 
 
@@ -145,69 +174,84 @@ def _day(d: Any) -> str:
 
 
 def compare(rows: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
-    """Members sorted into compared (with their change and any mark) and left out (no price in the period, or prices that start late). Pure:
-    tested."""
+    """Members compared over the same two sessions (the group's first and last close: the most common first and last day held), and the rest
+    named apart (no prices in the period, a first close after the group's, a last close before it). Pure: tested."""
+    from collections import Counter
     start = next((r.get("start") for r in rows if r.get("start")), None)
     asof = next((r.get("asof") for r in rows if r.get("asof")), None)
+    held = [r for r in rows if isinstance(r.get("c0"), (int, float)) and isinstance(r.get("c1"), (int, float)) and r.get("c0")
+            and r.get("d0") is not None and r.get("d1") is not None and r.get("d0") != r.get("d1")]
+    g0 = Counter(r["d0"] for r in held).most_common(1)[0][0] if held else None
+    g1 = Counter(r["d1"] for r in held).most_common(1)[0][0] if held else None
     moved, none, late = [], [], []
     for r in rows:
         name = str(r.get("name") or r.get("symbol"))
-        c0, c1, d0, d1 = r.get("c0"), r.get("c1"), r.get("d0"), r.get("d1")
-        if not isinstance(c0, (int, float)) or not isinstance(c1, (int, float)) or not c0 or d0 is None or d1 is None or d0 == d1:
+        if r not in held:
             none.append(name)
             continue
-        if start and isinstance(d0, date) and (d0 - start).days > LATE_DAYS:
-            late.append(f"{name} (prices from {_day(d0)})")
+        if r["d0"] != g0:
+            late.append(f"{name} (first close {_day(r['d0'])})")
             continue
-        chg = _pct(float(c0), float(c1))
+        if r["d1"] != g1:
+            late.append(f"{name} (last close {_day(r['d1'])})")
+            continue
+        chg = _pct(float(r["c0"]), float(r["c1"]))
         step = float(r["step"]) if isinstance(r.get("step"), (int, float)) else 0.0
-        moved.append({"symbol": r.get("symbol"), "name": name, "c0": float(c0), "c1": float(c1), "d0": d0, "d1": d1, "chg": chg,
+        moved.append({"symbol": r.get("symbol"), "name": name, "c0": float(r["c0"]), "c1": float(r["c1"]), "d0": r["d0"], "d1": r["d1"], "chg": chg,
                       "mark": abs(chg) > BIG_MOVE or step > BIG_STEP})
-    return {"start": start, "asof": asof, "moved": moved, "none": none, "late": late}
+    short = bool(start and g0 and isinstance(g0, date) and (g0 - start).days > LATE_DAYS)
+    return {"start": start, "asof": asof, "g0": g0, "g1": g1, "short": short, "moved": moved, "none": none, "late": late}
 
 
-def index_change(hist: Any, start: Optional[date], end: Optional[date]) -> Optional[Tuple[str, float, str, float]]:
-    """(first day, its level, last day, its level) of the index from the last close on or before the start to the last on or before the end. Pure:
-    tested."""
-    rows = sorted((str(r["d"])[:10], float(r["c"])) for r in ((hist or {}).get("rows") or []) if isinstance(r, dict) and r.get("d")
-                  and isinstance(r.get("c"), (int, float)))
-    if not rows or not start or not end:
+def index_change(hist: Any, first: Optional[date], last: Optional[date]) -> Optional[Tuple[str, float, str, float]]:
+    """(first session, its level, last session, its level) of the index on exactly the group's two sessions, or None when either is not held.
+    Pure: tested."""
+    rows = {str(r["d"])[:10]: float(r["c"]) for r in ((hist or {}).get("rows") or []) if isinstance(r, dict) and r.get("d")
+            and isinstance(r.get("c"), (int, float))}
+    if not first or not last:
         return None
-    a = [x for x in rows if x[0] <= start.isoformat()]
-    b = [x for x in rows if x[0] <= end.isoformat()]
-    if not a or not b or a[-1][0] == b[-1][0]:
+    a, b = first.isoformat(), last.isoformat()
+    if a not in rows or b not in rows or a == b:
         return None
-    return a[-1][0], a[-1][1], b[-1][0], b[-1][1]
+    return a, rows[a], b, rows[b]
 
 
 def card_parts(ask: Dict[str, Any], got: Dict[str, Any], idx: Optional[Tuple[str, float, str, float]]) -> A.Parts:
     """The card's parts. Pure: tested."""
     moved = got["moved"]
-    months = ask["months"]
-    span = f"{months} month{'s' if months != 1 else ''}"
+    per = ask["period"]
+    said = per["said"]
+    g0, g1 = got.get("g0"), got.get("g1")
     start, asof = got["start"], got["asof"]
-    dates = f"{_day(start)} to {_day(asof)}" if start and asof else "the dates held"
+    dates = f"{_day(g0)} to {_day(g1)}" if g0 and g1 else (f"{_day(start)} to {_day(asof)}" if start and asof else "the dates held")
     total = len(moved) + len(got["none"]) + len(got["late"])
-    src = f"[FinLit daily prices, to {_day(asof)}]"
+    src = f"[FinLit daily prices, to {_day(g1 or asof)}]"
     up = sum(1 for m in moved if m["chg"] > 0)
     down = sum(1 for m in moved if m["chg"] < 0)
     med = median([m["chg"] for m in moved]) if moved else None
     idx_txt = ""
     if idx and ask.get("index"):
-        idx_txt = (f"the {ask['index']} index moved {_sign(_pct(idx[1], idx[3]))} (from {idx[1]:,.2f} on {_day(date.fromisoformat(idx[0]))} to "
-                   f"{idx[3]:,.2f} on {_day(date.fromisoformat(idx[2]))}) [FinLit index history]; ")
+        idx_txt = (f"the {ask['index']} index moved {_sign(_pct(idx[1], idx[3]))} (from {idx[1]:,.2f} to {idx[3]:,.2f} on the same two sessions) "
+                   "[FinLit index history]; ")
     elif ask.get("index"):
-        idx_txt = f"the {ask['index']} index's levels for these dates are not held; "
+        idx_txt = f"the {ask['index']} index's levels for these two sessions are not held; "
+    out = got["none"] + got["late"]
+    named = [x for x in got["late"]] + [f"{x} (no prices held)" for x in got["none"]]
+    left = (f" ({len(out)} left out: {'; '.join(named)})" if 0 < len(out) <= 3 else f" ({len(out)} left out, named below)" if out else "")
     if moved:
-        lead = (f"Over the last {span} ({dates}), {idx_txt}of its {total} members FinLit compared {len(moved)}: {up} rose and {down} fell, the "
+        lead = (f"Over {said} ({dates}), {idx_txt}of its {total} members FinLit compared {len(moved)}{left}: {up} rose and {down} fell, the "
                 f"median change {_sign(med)}. {src}")
     else:
-        lead = f"Over the last {span} ({dates}), {idx_txt}FinLit holds no prices to compare for its {total} members. {src}"
-    points = [f"The list: {ask['label']}.",
+        lead = f"Over {said} ({dates}), {idx_txt}FinLit holds no prices to compare for its {total} members. {src}"
+    points = [f"The list: {ask['label']}."]
+    if got.get("short"):
+        points.append(f"FinLit's daily prices for these companies start on {_day(g0)}, after the period's start ({_day(start)}), so the period "
+                      f"shown starts there. {src}")
+    points += [
               "These are past price changes only, adjusted for splits and bonuses; dividends are not included, and they say nothing about what "
               f"comes next. {src}"]
     if got["late"]:
-        points.append("Not compared, prices start late: " + ("; ".join(got["late"]) if len(got["late"]) <= NAMED else f"{len(got['late'])} companies") + ".")
+        points.append("Not compared, not the same two sessions: " + ("; ".join(got["late"]) if len(got["late"]) <= NAMED else f"{len(got['late'])} companies") + ".")
     if got["none"]:
         points.append("Not compared, no prices held for the period: " + (", ".join(got["none"]) if len(got["none"]) <= NAMED
                                                                           else f"{len(got['none'])} companies") + ".")
@@ -227,8 +271,9 @@ def card_parts(ask: Dict[str, Any], got: Dict[str, Any], idx: Optional[Tuple[str
     meaning = ["A price change over a period describes what happened between two closes; it leaves out dividends and says nothing about what "
                f"comes next. {src}",
                "The median is the middle member's change: half the members compared moved more than it, half less."]
-    context = [f"FinLit compares members over the same dates: the first close on or after {_day(start)} and the last on or before {_day(asof)}; "
-               f"a member whose prices start later is named apart. {src}"]
+    context = [f"Every member, and the index, is compared over the same two sessions, {dates}; a member whose first or last close falls on "
+               f"another day is named apart, not counted in the median. {src}"]
+    months = per.get("months") or 0
     return A.Parts(lead=lead, lead_points=points, table=table, meaning=meaning, context=context,
                    followups=[f"How did the same stocks move over the last {12 if months != 12 else 6} months?",
                               "Which sector moved the most over the same months?"])
@@ -239,7 +284,8 @@ async def read(conn: Any, ask: Dict[str, Any]) -> List[Dict[str, Any]]:
     async with conn.transaction():
         await conn.execute(f"SET LOCAL statement_timeout = {int(TIMEOUT_MS)}")
         await conn.execute("SET LOCAL plan_cache_mode = force_custom_plan")   # each company's compressed days found by its own segment (store.py)
-        rs = await conn.fetch(SQL, ask["code"], int(ask["months"]), ask.get("names"))
+        per = ask["period"]
+        rs = await conn.fetch(SQL, ask["code"], int(per.get("months") or 0), ask.get("names"), int(per.get("days") or 0), per.get("since"))
     return [dict(r) for r in rs]
 
 
@@ -261,8 +307,8 @@ async def price_moves_card(gw: Any, conn: Any, question: str) -> Optional[Dict[s
     if ask.get("levels"):
         from .tools import ToolError
         try:
-            idx = index_change(await gw.json(f"/api/indices/{ask['levels']}/history", {"years": 1}, subject="FinLit's index history"),
-                               got["start"], got["asof"])
+            idx = index_change(await gw.json(f"/api/indices/{ask['levels']}/history", {"years": 2}, subject="FinLit's index history"),
+                               got["g0"], got["g1"])
         except ToolError:
             idx = None
     parts = card_parts(ask, got, idx)
