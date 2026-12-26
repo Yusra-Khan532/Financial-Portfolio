@@ -19,7 +19,12 @@ from . import phrase as F
 
 STANDALONE = re.compile(r"\bstandalone\b", re.I)          # both words named, in either order: two plain checks, no pattern spanning the question
 CONSOLIDATED = re.compile(r"\bconsolidated\b", re.I)
-OTHER = re.compile(r"\b(?:should|buy|sell|better|worth|forecast|predict\w*|will|target|invest\w*)\b", re.I)
+OTHER = re.compile(r"\b(?:should|buy\w*|sell\w*|purchas\w*|better|worth|forecast|predict\w*|will|target|invest\w*)\b", re.I)
+# "Which should I look at, standalone or consolidated?" (the coordinator, 26 Dec 2026): how to read accounts, not what to buy. These reading
+# phrases are taken out before the advice words are checked; a buy, sell or invest word left anywhere still declines. The question's spaces
+# are collapsed first, so plain single spaces and no whitespace quantifiers.
+READING = re.compile(r"\b(?:should|do|must|shall) (?:i|we|one|you) (?:look at|read|check|follow|use|see|focus on|track|refer to|go by|trust)\b|"
+                     r"\b(?:better|best) to (?:read|look at|follow|use|check|track)\b", re.I)
 TERM = "consolidatedandstandaloneresults"
 OWN = ("revenue", "profit")
 # The words that may follow "standalone" / "consolidated" when the question is about the basis of results (the coordinator's read, 26 Dec 2026)
@@ -32,12 +37,12 @@ MEASURES = (("revenue", "Revenue"), ("net_profit", "Net profit"))
 
 def asks_basis(question: str) -> bool:
     """Both bases named, and nothing beyond the figures (no view, no advice). Pure: tested."""
-    q = question or ""
+    q = " ".join((question or "")[:400].split())
     if F.mine(q) or F.fund(q) or F.abroad(q) or F.other_measures(q, OWN):
         return False
-    if any(w.lower() not in BASIS_NEXT for w in re.findall(r"\b(?:standalone|consolidated)\s+([a-z]+)", q, re.I)):
+    if any(w.lower() not in BASIS_NEXT for w in re.findall(r"\b(?:standalone|consolidated) ([a-z]+)", q, re.I)):
         return False                         # "standalone health insurers": a kind of company, not the basis of one company's results                         # the member's own, a fund, another country, or a measure the card does not show (ask/phrase.py)
-    return len(q) <= 220 and bool(STANDALONE.search(q)) and bool(CONSOLIDATED.search(q)) and not OTHER.search(q)
+    return len(q) <= 220 and bool(STANDALONE.search(q)) and bool(CONSOLIDATED.search(q)) and not OTHER.search(READING.sub(" ", q))
 
 
 def latest(fin: Any) -> Optional[Tuple[str, str, Dict[str, Optional[float]]]]:
@@ -99,14 +104,17 @@ async def basis_card(gw: Any, question: str, page_symbol: Optional[str] = None) 
     """The card for one company's standalone against consolidated results, or None (another ask, not exactly one company, a basis not held)."""
     if not asks_basis(question):
         return None
+    from .cards import define_card, glossary_index
     names, symbols = await C.load(gw)
     found = C.find(question, names, symbols, limit=2)
     if not found and page_symbol:
         found = [page_symbol.upper()]
+    term = glossary_index().get(TERM)
+    if term and (not found or F.how_calculated(question)):
+        return define_card(term)             # no company, or "how is it calculated": the Glossary's card for the two bases, never one quarter's table
     if len(found) != 1:
         return None
     sym = found[0]
-    from .cards import glossary_index
     from .tools import ToolError
     try:
         con = await gw.json(f"/api/stocks/{sym}/financials", {"statement": "consolidated"}, subject="The consolidated financial statements")
@@ -118,4 +126,4 @@ async def basis_card(gw: Any, question: str, page_symbol: Optional[str] = None) 
     except ToolError:          # the name only: the symbol stands in
         stock = None
     name = ((stock or {}).get("profile") or {}).get("name") or sym
-    return card_of(name, sym, std, con, glossary_index().get(TERM))
+    return card_of(name, sym, std, con, term)

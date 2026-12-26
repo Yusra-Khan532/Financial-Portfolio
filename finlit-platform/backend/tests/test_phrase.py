@@ -77,3 +77,34 @@ def test_other_measures(q, own, others):
 def test_mine_and_fund():
     assert F.mine("How much dividend did I get from ITC?") and F.mine("How did my IT stocks do?") and not F.mine("How did IT stocks do?")
     assert F.fund("ITC mutual fund dividend") and F.fund("Nifty 50 ETF") and not F.fund("ITC dividend history")
+
+
+# The coordinator's probe of 26 Dec 2026: a reversed ranking ("cut debt the least") must never be answered with the ranking the card shows
+# (the most), and "how is it calculated" asks for the Glossary or ratio answer, not a card's figures
+@pytest.mark.parametrize("q", ["Which Nifty 50 companies cut debt the least?", "Which Nifty 500 companies had the smallest cut in debt?",
+                               "Which Nifty 50 companies were slowest to cut debt?", "Which Nifty 50 companies barely cut debt?",
+                               "Which Nifty 50 stocks rose the LOWEST?", "Which companies cut debt by at least 20%?", "Fewest falls in Nifty 50",
+                               "Which Nifty 50 stocks hardly moved?", "Nifty 50 ke kis company ne sabse kam debt chukaya?",
+                               "Minimum fall in Nifty Bank stocks", "The bottom ten Nifty 50 stocks this year"])
+def test_a_reversed_ranking(q):
+    assert F.reversed_rank(q)
+
+
+@pytest.mark.parametrize("q", ["Which Nifty 50 companies cut debt the most?", "Kis company ne sabse zyada debt kam kiya?",
+                               "Nifty 50 me kisne debt sabse kam kiya?", "Which stocks fell the most?", "Who lowered their debt?",
+                               "Which promoters pledged the most shares?", "Who are the biggest gainers?", "Bottomline of ITC's results", ""])
+def test_not_a_reversed_ranking(q):
+    assert not F.reversed_rank(q)
+
+
+@pytest.mark.parametrize("q", ["How is ITC's dividend payout ratio calculated?", "How is the dividend worked out?", "What is the formula for P/E?",
+                               "How do you compute dividend yield?", "How was the pledge percentage arrived at?", "How to calculate a stock's return?",
+                               "Dividend yield kaise nikalte hain?", "How are standalone and consolidated numbers CALCULATED?", "Calculation of debt to equity"])
+def test_how_it_is_calculated(q):
+    assert F.how_calculated(q)
+
+
+@pytest.mark.parametrize("q", ["What is ITC's dividend history?", "How did Nifty 50 stocks move this year?", "Which Nifty 50 companies cut debt the most?",
+                               "How much has Infosys's promoter pledged?", "Show TCS standalone and consolidated results", ""])
+def test_not_how_it_is_calculated(q):
+    assert not F.how_calculated(q)

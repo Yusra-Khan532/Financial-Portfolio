@@ -286,3 +286,22 @@ def test_the_second_reads_near_misses_are_declined(q):
 def test_with_no_period_line_one_says_the_three_years():
     assert D.asks_debt_change("Which Nifty 50 companies cut debt the most?")[2] == 3
     assert "over 3 years, FY23 to FY26" in _parts().lead
+
+
+# The coordinator's probe (26 Dec 2026): "Which Nifty 50 companies cut debt the least?" was taken and would have shown those that cut it the
+# MOST, a false answer. A reversed ranking (least, smallest, slowest, barely, lowest, "sabse kam" before a noun) and "how is it calculated" are
+# not this card; the same questions without the reversal, and "sabse ... kam kiya" (reduced the most), still read
+@pytest.mark.parametrize("q", ["Which Nifty 50 companies cut debt the least?", "Which Nifty 50 companies cut debt the least in the last three years?",
+                               "Which Nifty 500 companies had the smallest cut in debt?", "Which Nifty 50 companies were slowest to cut debt?",
+                               "Which Nifty 50 companies barely cut debt?", "Which Nifty 50 companies' debt fell the least in 3 years?",
+                               "Which Nifty 50 companies' debt rose the lowest?", "Which Nifty 50 companies cut debt by at least 20%?",
+                               "Which Nifty 50 companies hardly reduced borrowings?", "Nifty 50 me kis company ka sabse kam debt kam hua?",
+                               "How is the debt cut of Nifty 50 companies calculated?", "Which Nifty 50 companies cut debt the most, and how is it worked out?"])
+def test_a_reversed_ranking_or_a_calculation_is_not_this_card(q):
+    assert D.asks_debt_change(q) is None
+
+
+@pytest.mark.parametrize("q, way", [("Which Nifty 50 companies cut debt the most?", "fell"), ("Which Nifty 50 companies' debt rose the most?", "rose"),
+                                    ("Nifty 50 me kis company ne debt sabse kam kiya?", "fell")])
+def test_the_same_questions_without_the_reversal_still_read(q, way):
+    assert D.asks_debt_change(q)[3] == way

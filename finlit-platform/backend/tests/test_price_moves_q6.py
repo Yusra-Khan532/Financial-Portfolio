@@ -358,3 +358,18 @@ async def test_a_comparison_with_an_index_held_gets_one_line_over_the_same_sessi
     c = await P.price_moves_card(G(), Conn(ROWS), q)
     lines = c["text"].splitlines()
     assert "- Against the NIFTY 50 index: it moved +2.0% over the same two sessions (25,000.00 to 25,500.00). [FinLit index history]" in lines
+
+
+# The coordinator's probe (26 Dec 2026): a reversed ranking is never answered with the moves the card ranks, and "how is it calculated" is the
+# Glossary's; the same wordings without the reversal still read
+@pytest.mark.parametrize("q", ["Which Nifty 50 stocks fell the least this year?", "Which Nifty 50 stocks rose the least in 3 months?",
+                               "Which IT stocks moved the slowest over the last 3 months?", "Which Nifty 50 stocks barely moved this year?",
+                               "Smallest falls among Nifty 50 stocks this year", "How is the return of Nifty 50 stocks calculated over 3 months?",
+                               "How are IT stocks' moves over the last 3 months worked out?"])
+def test_a_reversed_ranking_or_a_calculation_is_not_this_card(q):
+    assert P.asks_price_moves(q) is None
+
+
+@pytest.mark.parametrize("q", ["Which Nifty 50 stocks fell the most this year?", "How have IT stocks done over the last 3 months?"])
+def test_the_same_wordings_without_the_reversal_still_read(q):
+    assert P.asks_price_moves(q)
