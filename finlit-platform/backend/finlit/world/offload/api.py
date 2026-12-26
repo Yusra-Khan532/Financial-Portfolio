@@ -11,6 +11,7 @@ Console > Data health > Offloaded work, administrators only (role, sign-in code,
 from __future__ import annotations
 
 import json
+import logging
 import time
 import zlib
 from datetime import datetime, timezone
@@ -22,6 +23,9 @@ from ...auth.routes import Ctx, admin_ctx, fail, ip_of
 from ...auth.service import audit
 from . import contract, dispatch, ledger
 from .tasks import TASKS, export_csv
+
+log = logging.getLogger("finlit.world.offload")
+SLOW_EXPORT_S = 5.0     # an export slower than this in the web route is logged (the website's statement limit is 10 s)
 
 router = APIRouter(prefix="/api/world")
 NO_STORE = {"Cache-Control": "no-store"}
@@ -51,18 +55,30 @@ async def export(task: str, request: Request, run: str = "", exp: str = "", sig:
     if fmt not in ("json", "csv"):
         return _no(400, "fmt must be json or csv")
     store = request.app.state.store
+    t0 = time.monotonic()
+    kept, not_used = await ledger.stored_export(store.redis, task, run) if spec.precompute else (None, None)
+    if not_used:
+        log.warning("offload export %s: %s; built here", spec.name, not_used)      # the registry's name, never the request's text
     async with store.pool.acquire() as conn:
-        last = (await ledger.facts(conn, spec))["lastOk"]
-        meta = {"runId": run, "lastOkAt": last["finished_at"].isoformat(timespec="seconds") if last else None,
-                "lastOkScope": last["scope"] if last else None,
-                "lastOkAgeHours": round((datetime.now(timezone.utc) - last["finished_at"]).total_seconds() / 3600, 2) if last else None}
-        raw, counts = await spec.export(conn, meta=meta, **({"store": store} if spec.needs_store else {}))
-        why = await ledger.record_export(conn, spec, run, counts["symbols"])
+        if kept is not None:                     # built ahead by the dispatching job (ledger.precompute_export, for #899): served as it is
+            raw, inputs = kept
+        else:
+            meta = await ledger.export_meta(conn, spec, run)
+            raw, counts = await spec.export(conn, meta=meta, **({"store": store} if spec.needs_store else {}))
+            inputs = counts["symbols"]
+        why = await ledger.record_export(conn, spec, run, inputs)
+    took = time.monotonic() - t0
+    if took > SLOW_EXPORT_S:
+        # for #899: the website's statement limit (10 s) is the export's too; one that comes near it is said, so it is made faster or built ahead
+        # (Task.precompute) before it fails
+        log.warning("offload export %s took %.1f s in the web route (%s)", spec.name, took, "built ahead" if kept is not None else "built here")
     if why:
         return _no(409, why)
     body = export_csv(raw) if fmt == "csv" else raw
     name = f"{task}-{run}.{fmt}.gz"
-    return Response(content=body, media_type="application/gzip", headers={**NO_STORE, "Content-Disposition": f'attachment; filename="{name}"'})
+    return Response(content=body, media_type="application/gzip", headers={**NO_STORE, "Content-Disposition": f'attachment; filename="{name}"',
+                                                                         "X-Export-Seconds": f"{took:.2f}",
+                                                                         "X-Export-Built": "ahead" if kept is not None else "here"})
 
 
 def _inflate(body: bytes) -> bytes:
