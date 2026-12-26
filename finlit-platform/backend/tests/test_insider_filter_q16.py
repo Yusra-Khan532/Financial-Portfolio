@@ -55,7 +55,8 @@ async def test_the_filter_is_applied_before_the_limit_and_timed(app, store):  # 
         s = (await c.get("/api/insider", params={"promoter": "true", "how": "sale", "not_mode": "off market,inter-se transfer,gift",
                                                  "limit": "6"})).json()
         assert [x["symbol"] for x in s["rows"]] == ["SAL1"]
-        assert (await c.get("/api/insider", params={"how": "pledge,nonsense"})).status_code == 400
+        bad = await c.get("/api/insider", params={"how": "pledge,nonsense", "not_mode": "gift,teleport"})
+        assert bad.status_code == 400 and bad.json() == {"error": "unknown value: nonsense, teleport"}
         plain = (await c.get("/api/insider", params={"limit": "5"})).json()
         assert len(plain["rows"]) == 5 and "filter" not in plain
     async with store.pool.acquire() as conn:
