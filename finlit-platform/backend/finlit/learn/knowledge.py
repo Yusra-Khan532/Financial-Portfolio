@@ -672,7 +672,7 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
     # date or a year in the first sentence is listed for the checker, who reads every lead anyway: a lead with no digit is not thereby a pass
     summ = next((s for s in secs if s.get("key") == "summary"), None)
     if summ and summ.get("lead"):
-        first = re.split(r"(?<=[.!?])\s+(?=[A-Z₹\"'‘“])", scrub(summ["lead"]).strip(), maxsplit=1)[0]
+        first = re.split(r"(?<=[.!?])\s+(?=[A-Z₹\"'‘“])", summ["lead"].strip(), maxsplit=1)[0]
         if re.search(r"\d", first):
             warn.append(f"lead_first: the summary's first sentence carries a figure or date ({first[:90]}...): answer the title's question in"
                         f" plain words first, the key figure second")
