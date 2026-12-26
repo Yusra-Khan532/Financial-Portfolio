@@ -82,6 +82,8 @@ def asks_debt_change(question: str) -> Optional[Tuple[str, str, int, str]]:
     q = " ".join((question or "")[:300].split())
     if not q or not DEBT.search(q) or not MOST.search(q) or NOT_THIS.search(q) or NOT_DEBT.search(q):
         return None
+    if F.reversed_rank(q) or F.how_calculated(q):
+        return None                          # "cut debt the least" is never answered with those that cut it the most (the coordinator, 26 Dec 2026)
     if LENDING.search(re.sub(r"\bnifty\s+(?:bank|private bank|psu bank|financial services)\b|\bbank\s+nifty\b", " ", q, flags=re.I)):
         return None
     fell, rose = FELL.search(q), ROSE.search(q)
