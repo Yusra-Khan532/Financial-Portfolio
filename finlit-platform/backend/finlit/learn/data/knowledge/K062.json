@@ -2199,119 +2199,148 @@
    "rule": "Purchases in all schemes other than liquid/overnight get the closing NAV of the day funds are realised and available to the scheme (cut-off for funds credit 3:00 pm), irrespective of amount or application time; applies to SIP instalments too. The cut-off rules do not apply to international schemes or to transactions on a stock exchange (para 9.4.3(c)). Payments must come from the investor's own bank account (para 17.4). (Original circular 2020-09-17; its first implementation date not verified.)",
    "instrument": "SEBI Master Circular for Mutual Funds dated 20 Mar 2026, para 9.4.2(e) and 9.4.3(a) row 4 (footnoted to SEBI/HO/IMD/DF2/CIR/2020/175 dated 17 Sep 2020)",
    "effective": "2026-03-20",
-   "source": "s1"
+   "source": "s1",
+   "effective_basis": "consolidated",
+   "other_dates": "17 September 2020 is the date of the original circular, whose first implementation date is not verified; the rule is dated by the Master Circular",
+   "applies_to": "purchases in mutual fund schemes other than liquid and overnight funds, including SIP instalments; not international schemes or stock exchange transactions"
   },
   {
    "id": "r2",
    "rule": "Liquid/overnight fund purchases: 1:30 pm cut-off with funds; NAV of the day immediately preceding the day of receipt (or of availability of funds).",
    "instrument": "SEBI Master Circular 2026, para 9.4.3(a) rows 1-3",
    "effective": "2026-03-20",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "purchases in liquid and overnight fund schemes",
+   "effective_basis": "consolidated"
   },
   {
    "id": "r3",
    "rule": "Redemptions (non-liquid): up to 3:00 pm same-day NAV; after 3 pm or on non-business day, next business day NAV.",
    "instrument": "SEBI Master Circular 2026, para 9.4.3(b)",
    "effective": "2026-03-20",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "redemptions in mutual fund schemes other than liquid and overnight funds",
+   "effective_basis": "consolidated"
   },
   {
    "id": "r4",
    "rule": "SIP auto-cancellation after 3 consecutive failed debits (daily/weekly/fortnightly/monthly) or 2 (bi-monthly/quarterly/longer), with investor intimation after the 1st failure and after cancellation; every SIP-registering platform and AMC/RTA websites must allow cancellation.",
    "instrument": "SEBI letter SEBI/HO/OW/IMD/IMD-SEC1/P/2024/270/1 dated 3 Jan 2024 (item 132 of compilation as on 20 Mar 2026)",
    "effective": "2024-04-01",
-   "source": "s2"
+   "source": "s2",
+   "applies_to": "SIPs registered with mutual funds, their investors and AMCs"
   },
   {
    "id": "r5",
    "rule": "Investor-initiated (active) SIP cancellation to be processed within T+2 days (previously T+10 / 10 calendar days).",
    "instrument": "SEBI letter dated 25 Oct 2024 to AMFI (item 166 of compilation)",
    "effective": "2024-12-01",
-   "source": "s2"
+   "source": "s2",
+   "applies_to": "investors cancelling a SIP, and AMCs and RTAs processing it"
   },
   {
    "id": "r6",
    "rule": "Small ticket 'Choti SIP' of ₹250: first-time MF investors, max three (one each in up to 3 AMCs) at intermediary concessional rates, Growth option, not in debt/sectoral/thematic/small-cap/mid-cap schemes, NACH or UPI AutoPay only, 60-instalment commitment with free exit (normal exit load), ₹500 distributor incentive after 24 instalments. (Note: framework issued; AMFI to issue guidelines; AMC roll-out dates vary, e.g. 2025-09-02 at one AMC.)",
    "instrument": "SEBI letter SEBI/HO/IMD/PoD-1/OW/P/2025/5586/1 and SEBI circular SEBI/HO/IMD/PoD1/P/CIR/2025/21, both dated 20 Feb 2025",
    "effective": "2025-02-20",
-   "source": "s2"
+   "source": "s2",
+   "other_dates": "2 September 2025 is one AMC's roll-out date, given as an example, not the rule's start",
+   "applies_to": "first-time mutual fund investors using a ₹250 SIP, and AMCs offering it"
   },
   {
    "id": "r7",
    "rule": "Upfronting of trail commission allowed only for SIP inflows from new-to-industry investors (PAN), up to 1% a year in advance for up to 3 years, subject to conditions (SIP up to Rs 3,000). Additional commission of 1% of the first year's SIP (up to ₹2,000) only for new PANs from B-30 cities and new women investors (para 11.6).",
    "instrument": "SEBI Master Circular 2026, para 11.5",
    "effective": "2026-03-20",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "SIP inflows from investors new to the mutual fund industry (by PAN) and, for the additional commission, new PANs from B-30 cities and new women investors; their distributors",
+   "effective_basis": "consolidated"
   },
   {
    "id": "r8",
    "rule": "Recurring e-mandates (cards/PPI/UPI incl. UPI AutoPay): registration and first debit need AFA; later debits for mutual fund subscriptions need no AFA up to ₹1,00,000 per transaction (₹15,000 general); pre-debit notice at least 24 hours ahead; opt-out available; no charge to customer. (Note: consolidation; ₹1 lakh MF limit effective 2023-12-12.)",
    "instrument": "RBI Digital Payments - E-mandate Framework, 2026 (RBI/DPSS/2026-27/396), paras 4-8, 10; it consolidates and repeals RBI circular S-882 dated 12 Dec 2023, which first set the ₹1 lakh limit for mutual fund subscriptions",
    "effective": "2026-04-21",
-   "source": "s8"
+   "source": "s8",
+   "other_dates": "12 December 2023 is when RBI's earlier circular first set the ₹1 lakh limit, which the 2026 framework consolidates and repeals",
+   "applies_to": "recurring e-mandates on cards, prepaid instruments and UPI, including mutual fund subscriptions"
   },
   {
    "id": "r9",
    "rule": "STCG on units of equity oriented funds (STT paid on sale), holding of 12 months or less: 20% (rate in force since 23 July 2024; in the Income-tax Act, 2025 from 1 April 2026).",
    "instrument": "Income-tax Act, 2025 s.196 read with s.2(101); earlier Income-tax Act 1961 s.111A as amended by Finance (No.2) Act 2024 s.29",
    "effective": "2026-04-01",
-   "source": "s9"
+   "source": "s9",
+   "other_dates": "23 July 2024 is when the same 20% rate began under the 1961 Act, which this section replaces; the 2025 Act carries it from 1 April 2026",
+   "applies_to": "resident and non-resident investors selling units of equity oriented funds held 12 months or less, with STT paid"
   },
   {
    "id": "r10",
    "rule": "LTCG on units of equity oriented funds (STT paid on transfer), holding more than 12 months: 12.5% on gains exceeding ₹1,25,000 a year, no indexation (rate in force since 23 July 2024; the ₹1.25 lakh limit applies to the year's aggregate; in the Income-tax Act, 2025 from 1 April 2026).",
    "instrument": "Income-tax Act, 2025 s.198; earlier 1961 Act s.112A as amended by Finance (No.2) Act 2024 s.31",
    "effective": "2026-04-01",
-   "source": "s9"
+   "source": "s9",
+   "other_dates": "23 July 2024 is when the same 12.5% rate and ₹1.25 lakh limit began under the 1961 Act, which this section replaces; the 2025 Act carries it from 1 April 2026",
+   "applies_to": "investors transferring units of equity oriented funds held more than 12 months, with STT paid"
   },
   {
    "id": "r11",
    "rule": "Each SIP instalment is a separate acquisition; for depository-held securities, cost and holding period are determined first-in-first-out; AMCs process redemptions FIFO (per SIDs), so exit load and short/long-term status are judged per instalment.",
    "instrument": "Income-tax Act, 2025 s.67(7)(c) and s.2(101); SID load structure (example s14)",
    "effective": "2026-04-01",
-   "source": "s9"
+   "source": "s9",
+   "applies_to": "investors redeeming units bought in several SIP instalments, and AMCs"
   },
   {
    "id": "r12",
    "rule": "Units of a Specified Mutual Fund (more than 65% in debt/money market) acquired on or after 1 Apr 2023: gains taxed as short-term at slab rates regardless of holding period.",
    "instrument": "Income-tax Act, 2025 s.76",
    "effective": "2026-04-01",
-   "source": "s9"
+   "source": "s9",
+   "other_dates": "1 April 2023 is the acquisition date that decides which units the rule covers (a condition), not a start",
+   "applies_to": "investors in units of a Specified Mutual Fund acquired on or after 1 April 2023"
   },
   {
    "id": "r13",
    "rule": "Stamp duty of 0.005% on issue of securities other than debentures, which applies to mutual fund unit allotments on purchases (lump sum, each SIP instalment, STP, switch-in, IDCW reinvestment); units allotted are reduced accordingly.",
    "instrument": "Indian Stamp Act 1899 Schedule I Article 56A(a), inserted by the Finance Act, 2019 (No. 7 of 2019), s.21; in force from 1 July 2020 per the Department of Revenue notifications S.O.1226(E)/G.S.R.226(E) of 30 Mar 2020 as cited in the fund house SAI (notification not read by FinLit)",
    "effective": "2020-07-01",
-   "source": "s12"
+   "source": "s12",
+   "applies_to": "allotments of mutual fund units on purchase, SIP instalment, STP, switch-in and IDCW reinvestment"
   },
   {
    "id": "r14",
    "rule": "Investments (including SIP) up to ₹50,000 per investor per mutual fund per financial year allowed without PAN (PEKRN/Micro SIP), KYC still mandatory. (Note: date given in SAI for micro investment exemption.)",
    "instrument": "Micro investment exemption as stated in the TRUST Mutual Fund SAI ('With effect from October 30, 2012') and in SEBI's letter on Choti SIP (item 174.7(b))",
    "effective": "2012-10-30",
-   "source": "s13"
+   "source": "s13",
+   "applies_to": "investors putting up to ₹50,000 a year into one mutual fund without a PAN, KYC still required"
   },
   {
    "id": "r15",
    "rule": "Maximum exit load on mutual fund schemes capped at 3% (reduced from 5%), credited back to the scheme.",
    "instrument": "SEBI (Mutual Funds) Regulations, 2026 (as described in SEBI Annual Report 2025-26)",
    "effective": "2026-04-01",
-   "source": "s6"
+   "source": "s6",
+   "applies_to": "mutual fund schemes and their AMCs"
   },
   {
    "id": "r16",
    "rule": "SEBI (Mutual Funds) Regulations, 2026 replace the 1996 Regulations; Master Circular dated 20 Mar 2026 is the current consolidated circular.",
    "instrument": "SEBI (Mutual Funds) Regulations, 2026; Master Circular HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "other_dates": "20 March 2026 is the Master Circular's date, named as the current consolidated circular",
+   "applies_to": "mutual funds, their AMCs and trustees"
   },
   {
    "id": "r17",
    "rule": "Standing instructions for SWP/STP on mutual fund units held in demat form: the circular is in force; depositories are the nodal facilitator and must implement unit-based SWP/STP (Phase I) by 31 January 2027 and amount-based SWP/STP (Phase II) by 30 April 2027. The circular set 31 October 2026 as the deadline for the depositories' joint standard framework; FinLit has not verified its publication from a depository's own page.",
    "instrument": "SEBI circular HO/47/14/13(2)2026-MRD-POD2/I/16590/2026 dated July 17, 2026, paras 4-7 (para 7: in force with immediate effect)",
    "effective": "2026-07-17",
-   "source": "s22"
+   "source": "s22",
+   "other_dates": "31 October 2026, 31 January 2027 and 30 April 2027 are implementation deadlines the circular sets; the circular is in force from its date",
+   "applies_to": "mutual fund units held in demat form, and depositories"
   }
  ],
  "announced_changes": [
