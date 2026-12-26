@@ -13,6 +13,7 @@ skipped, so the two never clash). Pure functions: no database, no network.
 """
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
@@ -26,6 +27,11 @@ _AHEAD = r"guidance|outlook|target|expect|aspir|going\s+forward"
 # a qualifier in brackets right after the label ("(%)", "(annualised, %)", "(% of total deposits)", "(incl. TWO)") is part of the label, so the
 # row check sees the figures only (read_deck's period pattern would otherwise take the "(%" and leave the words)
 _Q = r"(?:\s*\([^()\d]{0,40}\))?"
+# the only words allowed before a bank label (the coordinator, 26 Dec 2026): a bullet or a number, then the whole bank's own words. Any other word
+# makes it another measure ("Retail GNPA", "Industry GNPA", "Provision on Gross NPA", "AMC subsidiary RoA", "Yield on car"), and "Domestic" is
+# its own measure (SBI prints domestic and whole-bank NIM): never kept as the bank's.
+LEAD = _p(r"(?:[-–—•·▪►❖*>]|\(?(?:\d{1,2}|[a-h]|[ivx]{1,4})[.):])?\s*"
+          r"(?:(?:the\s+)?(?:our|bank(?:'s|’s)?|overall|total|reported|global|whole[\s-]+bank|consolidated|standalone)\b[\s:,–-]*){0,3}")
 SPECS: Tuple[Spec, ...] = (
     Spec("casa", _p(r"\bcasa\s*(?:ratio|share|mix|%)?" + _Q), "%", 5.0, 75.0,
          skip=_p(r"average|\bavg\b|grow|grew|\by-?o-?y\b|increase|addition|\bcasa\s+deposits?\b|\bcasa\s+(?:balance|book)|" + _AHEAD)),
@@ -39,13 +45,14 @@ SPECS: Tuple[Spec, ...] = (
          skip=_p(r"slippage|addition|recover|upgrad|reduction|\bcrore\b|\bamount\b|" + _AHEAD)),
     Spec("nnpa", _p(r"(?:\bn\s*-?\s*npa\b|net\s+(?:npas?|non[\s-]+performing\s+(?:assets|advances|loans))\b)" + _Q), "%", 0.0, 20.0,
          skip=_p(r"\bcrore\b|\bamount\b|" + _AHEAD)),
-    Spec("car", _p(r"(?:\bcrar\b|\bcar\b|capital\s+(?:to\s+risk[\s-]+(?:weighted\s+)?assets\s+ratio|adequacy(?:\s+ratio)?))" + _Q), "%",
+    Spec("car", _p(r"(?:\bcrar\b|(?-i:\bCAR\b)|capital\s+(?:to\s+risk[\s-]+(?:weighted\s+)?assets\s+ratio|adequacy(?:\s+ratio)?))" + _Q), "%",
          5.0, 40.0, skip=_p(r"\bcet\s*-?\s*1\b|common\s+equity|\btier\b|minimum|requirement|" + _AHEAD)),
     Spec("cet1", _p(r"(?:\bcet\s*-?\s*1\b|common\s+equity\s+tier\s*-?\s*(?:1|i)\b)" + _Q), "%", 4.0, 35.0,
          skip=_p(r"minimum|requirement|" + _AHEAD)),
     Spec("roa", _p(r"(?:return\s+on\s+(?:average\s+)?(?:total\s+)?assets|\broaa?\b)" + _Q), "%", -5.0, 5.0, skip=_p(_AHEAD)),
     Spec("roe", _p(r"(?:return\s+on\s+(?:average\s+)?equity|\bro(?:a)?e\b)" + _Q), "%", -40.0, 45.0, skip=_p(r"tangible|\brotce\b|" + _AHEAD)),
 )
+SPECS = tuple(replace(x, lead=LEAD) for x in SPECS)      # every bank label: the whole bank's own line only
 LABELS = labels(SPECS)
 
 

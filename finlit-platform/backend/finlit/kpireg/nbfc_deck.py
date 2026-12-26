@@ -14,10 +14,11 @@ A results filing's Stage 3 figures come before the presentation's (service.pick)
 """
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from .bank_deck import _AHEAD, _Q
+from .bank_deck import _AHEAD, _Q, LEAD
 from .deck_results import Spec, _p, labels, read_deck
 
 READER = "nbfc-deck-1"
@@ -37,6 +38,7 @@ SPECS: Tuple[Spec, ...] = (
     Spec("ecl_pct", _p(r"(?:total\s+)?\becl\b(?:\s+provisions?)?\s*(?:/|as\s+%\s+of|%\s+of|to)\s*(?:gross\s+)?(?:aum|loans?|advances|book|"
                        r"receivables)" + _Q + r"|\becl\s*%" + _Q), "%", 0.0, 15.0, skip=_p(_MONEY + r"|" + _AHEAD)),
 )
+SPECS = tuple(replace(x, lead=LEAD) for x in SPECS)      # the lender's own line only ("Retail GNPA" is a segment's), as for banks
 LABELS = labels(SPECS)
 
 
