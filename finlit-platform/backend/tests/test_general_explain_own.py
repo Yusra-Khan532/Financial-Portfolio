@@ -307,3 +307,45 @@ def test_what_keeps_the_meaning_first_even_with_the_house_shape_on(monkeypatch):
 
 def test_one_side_held_and_nothing_from_the_page_gives_nothing():
     assert G.compose("What is the difference between GDP and GVA?", "diff", PAGES[3], [], [], (NAV, None), ("GDP", "GVA")) is None
+
+
+# ------------------------------------------------------------------------------------------------ near pairs (the coordinator's probe, 26 Dec 2026)
+def test_growth_against_dividend_plans_is_the_growth_option_against_idcw_never_a_company_s_dividend():
+    a, b = G.side_meanings(G.sides_of("What is the difference between growth and dividend plans?"))
+    assert a["term"] == "Growth option" and b["term"].startswith("IDCW")
+
+
+def test_profit_against_cash_flow_holds_neither_side_and_gives_no_table():
+    assert G.side_meanings(G.sides_of("What is the difference between profit and cash flow?")) == (None, None)
+
+
+@pytest.mark.parametrize("side,not_term", [
+    ("cash flow", "Cash and cash equivalents"),         # cash flow is not cash
+    ("dividend plan", "Dividend"),                      # a fund's plan, not a company's dividend
+    ("bond fund", "Bond"),
+    ("index option", "Index"),
+    ("gold fund", "Gold"),
+    ("tax-saving fund", "Tax"),
+    ("market price", "Market capitalisation (market cap)"),
+    ("book building", "Book value"),
+    ("right share", "Rights issue"),
+    ("face value", "Fair value"),
+])
+def test_a_side_is_never_held_by_a_shorter_or_neighbouring_entry(side, not_term):
+    got = G.side_meanings((side, "x y"))[0]
+    assert got is None or got["term"] != not_term
+    assert G.side_meanings(("dividend plan", "x y"))[0]["term"].startswith("IDCW")      # a fund's dividend plan is its IDCW option
+
+
+@pytest.mark.parametrize("side,term", [("book value", "Book value"), ("face value", "Face value"), ("fair value", "Fair value"),
+                                       ("rights issue", "Rights issue"), ("market cap", "Market capitalisation (market cap)"),
+                                       ("FD", "Fixed deposit"), ("debt fund", "Debt fund"), ("growth plan", "Growth option")])
+def test_a_side_s_own_entry_is_held(side, term):
+    assert G.exact_entry(side)["term"] == term
+
+
+def test_a_last_word_is_dropped_only_where_its_loss_keeps_the_meaning():
+    a, b = G.side_meanings(("CPI", "WPI inflation"))
+    assert a is b and a["term"].startswith("CPI and WPI")             # one entry defines both
+    got = G.compose("What is the difference between CPI and WPI inflation?", "diff", None, [], [], (a, b), ("CPI", "WPI inflation"))
+    assert got["text"].startswith("CPI and WPI (consumer and wholesale price indices): ") and "holds no entry" not in got["text"]

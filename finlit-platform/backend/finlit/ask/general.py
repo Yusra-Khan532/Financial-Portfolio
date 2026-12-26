@@ -336,9 +336,43 @@ def pick_page(question: str, pages: Optional[Sequence[Dict[str, Any]]] = None, k
     return scored[0][1]
 
 
+_SAFE_TAIL = {"inflation", "ratio", "index", "indices", "account", "accounts", "rate", "rates"}   # a last word whose loss keeps the meaning
+_SWAP = {"plan": "option", "plans": "options"}                                                  # a fund's growth or dividend plan is its option
+
+
+def _words_of(text: str) -> List[str]:
+    return re.findall(r"[a-z0-9&]+", re.sub(r"\([^)]*\)", " ", (text or "").lower()))
+
+
+def exact_entry(side: str) -> Optional[Dict[str, Any]]:
+    """The Glossary entry that IS this side, or None. An entry found only through a shorter or neighbouring name does not count: "cash flow"
+    is not "Cash and cash equivalents", and "profit" is not the profit and loss statement, though "Profit" is one of its aliases (a one-name
+    alias that is only part of the entry's own name names a neighbour). Pure over the Glossary: tested."""
+    t = meaning_of(side)
+    if not t:
+        return None
+    asked = [w for w in _words_of(side) if w not in ("a", "an", "the")]
+    asked = [re.sub(r"(?<=[a-z]{3})s$", "", w) for w in asked]
+    term = [re.sub(r"(?<=[a-z]{3})s$", "", w) for w in _words_of(str(t.get("term")))]
+    if asked == term:
+        return t
+    short = re.search(r"\(([^)]{2,40})\)", str(t.get("term")))
+    if short and asked == [re.sub(r"(?<=[a-z]{3})s$", "", w) for w in _words_of(short.group(1).replace("(", "").replace(")", ""))] or \
+            short and " ".join(asked) == short.group(1).lower():
+        return t
+    for al in t.get("aliases") or []:
+        aw = [re.sub(r"(?<=[a-z]{3})s$", "", w) for w in re.findall(r"[a-z0-9&]+", str(al).lower())]
+        if aw == asked:
+            if len(aw) < len(term) and set(aw) <= set(term):
+                return None                # the alias is only part of the entry's own name: a neighbour ("Profit" of the P&L statement)
+            return t
+    return None
+
+
 def side_meanings(names: Optional[Tuple[str, str]]) -> Optional[Tuple[Optional[Dict[str, Any]], Optional[Dict[str, Any]]]]:
-    """Each side's Glossary entry: the side as written, then with the other side's last word ("direct" and "regular plans": "direct plans"),
-    then less its last word ("WPI inflation": "WPI"). Pure over the Glossary: tested."""
+    """Each side's own Glossary entry: the side as written; with the other side's last word ("direct" and "regular plans": "direct plans");
+    a fund's "plan" read as its "option"; less its last word only where that word's loss keeps the meaning (inflation, ratio, index, account,
+    rate: never plan, option, fund, bond, flow, market). A side found only as a shorter or neighbouring term is not held. Pure: tested."""
     if not names:
         return None
     a, b = names
@@ -347,10 +381,10 @@ def side_meanings(names: Optional[Tuple[str, str]]) -> Optional[Tuple[Optional[D
         cands = [x]
         if len(x.split()) == 1 and len(other.split()) > 1:
             cands.append(f"{x} {other.split()[-1]}")
-        if len(x.split()) > 1:
-            cands.append(" ".join(x.split()[:-1]))
+        cands += [" ".join(c.split()[:-1] + [_SWAP[c.split()[-1].lower()]]) for c in list(cands) if c.split()[-1].lower() in _SWAP]
+        cands += [" ".join(c.split()[:-1]) for c in list(cands) if len(c.split()) > 1 and c.split()[-1].lower() in _SAFE_TAIL]
         for c in cands:
-            t = meaning_of(c)
+            t = exact_entry(c)
             if t:
                 return t
         return None
@@ -452,6 +486,9 @@ def compose(question: str, kind: str, page: Optional[Dict[str, Any]], pieces: Se
                       f"| What it is | {_clip(str(a['meaning']), MEANING_WORDS)} | {_clip(str(b['meaning']), MEANING_WORDS)} |",
                       f"(FinLit Glossary: {a['term']}, {SITE}/glossary#{a.get('id')}; FinLit Glossary: {b['term']}, {SITE}/glossary#{b.get('id')})"]
             used_terms += [a["term"], b["term"]]
+        elif a and b:                     # one entry defines both ("CPI and WPI"): its meaning, once
+            lines.append(_meaning_line(a, bullet=False))
+            used_terms.append(a["term"])
         elif (a or b) and pieces:
             held, miss = (a, nb) if a else (b, na)
             lines.append(NOT_HELD_SIDE.format(miss=miss, held=held["term"]))
