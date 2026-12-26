@@ -7,13 +7,13 @@ import { join, resolve } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render } from "@testing-library/react";
 import { StrictMode, useInsertionEffect, useLayoutEffect } from "react";
-import { TOURS, leaveHome, placeTourEarly, tourFor } from "./Home";
+import { TOURS, leaveHome, tourFor } from "./Home";
 
 const ROOT = resolve(__dirname, "../..");
 const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
 const PUB = join(ROOT, "public");
 
-afterEach(() => { cleanup(); document.documentElement.classList.remove("lp-vph"); vi.unstubAllGlobals(); });
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 describe("S6 (task #666): the tour's poster", () => {
   it("is the recording's webp still, the dark recording on the light page and the light one on the dark (the pack's rule)", () => {
@@ -34,37 +34,18 @@ describe("S6 (task #666): the tour's poster", () => {
     for (const theme of ["light", "dark"] as const) expect(tourFor(theme).poster).toBe(`/landing/finlit-tour-${theme === "dark" ? "light" : "dark"}-poster.webp`);
   });
   it("is the same file when the theme is switched on the page (golive.js tourTheme reads the markup's data attributes)", () => {
-    const markup = read("src/landing/GoLiveMarkup.tsx");
+    const markup = read("src/landing/r926/page.html");
     expect(markup).toContain(`data-dark-poster="${TOURS.light.poster}"`);
     expect(markup).toContain(`data-light-poster="${TOURS.dark.poster}"`);
   });
 });
 
 describe("S6 (task #666): on a phone the tour is in place before the first paint", () => {
-  const page = () => render(<section className="hh-top"><div><p className="hh-lede">Lede</p><div className="cta-row">Start</div></div><figure id="lp-vid" /></section>);
-  const width = (phone: boolean, saveData = false) => {
-    vi.stubGlobal("matchMedia", (q: string) => ({ matches: phone && q === "(max-width:760px)", media: q, addEventListener() {}, removeEventListener() {} }));
-    vi.stubGlobal("navigator", { ...navigator, connection: { saveData } });
-  };
-  it("goes under the start buttons and marks the page lp-vph (which hides the phone's Watch button and its second poster)", () => {
-    width(true);
-    const { container } = page();
-    placeTourEarly();
-    expect(container.querySelector(".cta-row")!.nextElementSibling!.id).toBe("lp-vid");
-    expect(document.documentElement.classList.contains("lp-vph")).toBe(true);
-  });
-  it("stays where it is on a wide screen, and with Data Saver on (the Watch button stays, as before)", () => {
-    for (const [phone, saveData] of [[false, false], [true, true]] as const) {
-      width(phone, saveData);
-      const { container } = page();
-      placeTourEarly();
-      expect(container.querySelector(".cta-row")!.nextElementSibling).toBeNull();
-      expect(document.documentElement.classList.contains("lp-vph")).toBe(false);
-      cleanup();
-    }
-  });
-  it("theme-init.js marks the landing page lp-vph on a phone before the first paint, unless Data Saver is on", () => {
-    expect(read("public/theme-init.js")).toContain('if (matchMedia("(max-width:760px)").matches && !(navigator.connection && navigator.connection.saveData)) root.classList.add("lp-vph");');
+  // task #926: the page itself has the tour where it belongs at every width, so no script moves it and no second poster is ever drawn
+  it("the tour is in the page's own markup once, after the start buttons", () => {
+    const markup = read("src/landing/r926/page.html");
+    expect(markup.match(/id="lp-vid"/g)).toHaveLength(1);
+    expect(markup.indexOf('id="lp-vid"')).toBeGreaterThan(markup.indexOf('class="cta-row"'));
   });
 });
 
@@ -75,7 +56,7 @@ describe("S6 (task #666): leaving the landing page", () => {
     useLayoutEffect(() => () => { seen.push(document.querySelector<HTMLElement>(".hh")!.style.display); }, []);
     return <div className="hh">home</div>;
   };
-  it("hides it before its class goes, so the phone's Watch button never fetches its picture beside the next page's code", () => {
+  it("hides it before its class goes, so nothing of it is drawn or fetched beside the next page's code", () => {
     seen = [];
     const { rerender, container } = render(<Page />);
     expect(container.querySelector<HTMLElement>(".hh")!.style.display).toBe("");
@@ -83,7 +64,6 @@ describe("S6 (task #666): leaving the landing page", () => {
     expect(seen).toEqual(["none"]);
     const home = read("src/pages/Home.tsx");
     expect(home.indexOf("useInsertionEffect(() => leaveHome, []);")).toBeGreaterThan(0);
-    expect(home.indexOf("useInsertionEffect(() => leaveHome, []);")).toBeLessThan(home.indexOf("useLayoutEffect(() => { placeTourEarly();"));
   });
   it("shows when it is opened again, and when React runs its effects twice", () => {
     const { rerender, container } = render(<StrictMode><Page /></StrictMode>);
@@ -98,7 +78,9 @@ describe("S6 (task #666): what the first download leaves out", () => {
   it("the landing page's interactive script loads after the first paint, not with the page", () => {
     const home = read("src/pages/Home.tsx");
     expect(home).not.toMatch(/import \{[^}]*initGoLive[^}]*\} from "..\/landing\/golive"/);
-    expect(home).toContain('import("../landing/golive")');
+    expect(read("src/landing/r926/Landing926.tsx")).toContain('import("../golive")');
+    expect(home).toContain("lazy(loadLanding)");
+    expect(read("src/landing/r926/early.ts")).toContain('import("./Landing926").then(');   // task #926: the page is a file of its own, asked for in the page head
   });
   it("the layout's questions box is loaded on its own (the site's question sets are about 24 KB compressed)", () => {
     const layout = read("src/components/Layout.tsx");

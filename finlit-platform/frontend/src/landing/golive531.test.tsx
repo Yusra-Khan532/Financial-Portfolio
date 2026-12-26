@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { GoLiveMarkup } from "./GoLiveMarkup";
+import { LandingMarkup } from "./r926/Landing926";
 import { initGoLive } from "./golive";
 import { AREAS } from "./goliveData";
 
@@ -27,9 +27,9 @@ beforeAll(() => {
 afterEach(() => cleanup());
 
 function landing() {
-  const { container } = render(<main><GoLiveMarkup tour={TOUR} /></main>);
+  const { container } = render(<main><LandingMarkup tour={TOUR} /></main>);
   let stop = () => {};
-  act(() => { stop = initGoLive(noop); });
+  act(() => { stop = initGoLive({ redesign: true, ...noop }); });
   return { container, stop: () => stop() };
 }
 const rows = (c: HTMLElement) => [...c.querySelectorAll<HTMLButtonElement>("#lp-ex .lp-ex-t > button[data-tool]")];

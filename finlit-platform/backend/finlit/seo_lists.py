@@ -3,9 +3,12 @@
 Measured 22 Dec 2026: /etfs, /superinvestors and /learn drew their lists only in the browser, so no page's HTML linked to any ETF or tracked investor,
 nor to 370 of the 372 Learn docs. Each list here is the one on the page, under the same names and in the same groups:
   /etfs             every ETF of the page's table, under the table's Category (etf/List.tsx)
+  /funds            the fund houses, each a page that lists its funds (mf/FundHouses.tsx, fundhouses.py)
+  /ipo              the years of IPOs, each a page that lists its issues (ipoDashboard/IpoYears.tsx, ipoyears.py)
   /superinvestors   the investors FinLit's editors track, A to Z (superinvestors/TrackedNames.tsx)
   /glossary         its topics, each with its first terms (pages/Glossary.tsx); a term's page links the next terms of its topic (task #913)
   /learn/fno-academy   the lessons by module, and the practice tools (pages/FnoAcademy.tsx)
+  /discover         its themes, A to Z, each to its own page (only the ones that may be indexed: seo.theme_indexed)
   /learn            the economy docs by the question they answer, the industries, the indices and the tool guides (learn/LearnHub.tsx)
 A to Z inside a group, never by size or return: a list is not a ranking. A list that is not at hand is left out, and the page is served without it.
 """
@@ -20,7 +23,7 @@ from urllib.parse import quote
 log = logging.getLogger(__name__)
 
 KEEP_S = 600.0            # a finished list is kept this long in the process
-PAGES = ("etfs", "superinvestors", "learn", "learn/fno-academy", "glossary")
+PAGES = ("funds", "etfs", "ipo", "superinvestors", "learn", "learn/fno-academy", "glossary", "discover")
 TOPIC_TERMS = 5           # terms linked under each glossary topic: the hub stays short, and each term leads to the rest of its topic
 UNCLASSIFIED = "Not classified"                                        # the word the ETF filter uses for a name that does not say its category
 TRACKED_HEADING = "Tracked investors, A to Z"                         # the same words as superinvestors/trackedNames.ts (tests/test_internal_links_921.py)
@@ -49,6 +52,25 @@ def etfs_html(rows: List[Dict[str, Any]]) -> str:
         return ""
     labels = sorted(by, key=lambda x: (x == UNCLASSIFIED, x.lower()))
     return "<h2>ETFs listed, by category</h2>" + "".join(f"<h3>{_e(k)}</h3>" + _ul(sorted(by[k], key=lambda x: x[0].lower())) for k in labels)
+
+
+HOUSES_HEADING = "Fund houses, A to Z"                                # the same words as mf/FundHouses.tsx
+
+
+def houses_html(houses: List[Dict[str, Any]]) -> str:
+    return f"<h2>{_e(HOUSES_HEADING)}</h2><ul>" + "".join(
+        f'<li><a href="/funds/house/{_e(h["slug"])}">{_e(h["name"])}</a> ({h["count"]})</li>' for h in houses) + "</ul>" if houses else ""
+
+
+YEARS_HEADING = "IPO by year"                                         # the same words as ipoDashboard/IpoYears.tsx
+
+
+def years_html(years: Dict[str, List[Dict[str, Any]]]) -> str:
+    """The years with how many issues each has; an issue with no date yet has no year, so it is listed here itself."""
+    from . import ipoyears, seo
+    dated, undated = [y for y in years if y != ipoyears.NO_DAY], years.get(ipoyears.NO_DAY) or []
+    out = f"<h2>{_e(YEARS_HEADING)}</h2><ul>" + "".join(f'<li><a href="/ipo/year/{y}">IPO list {y}</a> ({len(years[y])})</li>' for y in dated) + "</ul>" if dated else ""
+    return out + ("<h3>Dates not announced yet</h3><ul>" + "".join(seo.ipo_item(r) for r in undated) + "</ul>" if undated else "")
 
 
 def investors_html() -> str:
@@ -113,9 +135,17 @@ def glossary_html() -> str:
                                        for k in sorted(topics, key=str.lower))
 
 
+def themes_html(pages: Dict[str, Dict[str, Any]]) -> str:
+    """Discover's themes, A to Z, with how many companies have each as their main theme."""
+    from . import seo
+    mine = sorted(((t["label"], slug, t["n"]) for slug, t in pages.items() if seo.theme_indexed(t)), key=lambda x: x[0].lower())
+    return "<h2>Themes, A to Z</h2><ul>" + "".join(f'<li><a href="/discover/themes/{_e(s)}">{_e(name)}</a> ({n} companies)</li>' for name, s, n in mine) + "</ul>" if mine else ""
+
+
 async def of(app: Any, page: str) -> str:
-    """The list of a hub page as HTML; "" for any other page, or when the list is not at hand. Never raises, never builds anything, and never asks the
-    database for a list: the ETFs come from the copy the ETF pages hold (etf.held_rows)."""
+    """The list of a hub page as HTML; "" for any other page, or when the list is not at hand. Never raises, never builds anything. The ETFs
+    come from the copy the ETF pages hold (etf.held_rows), the fund houses from their own (fundhouses.held: one read an hour), the IPO years from the copy
+    the IPO pages hold (ipoyears.held; none yet: its build is started and the page is not kept waiting)."""
     page = next((x for x in PAGES if x == page), "")      # this module's own word from here on, never the visitor's address (it is logged below)
     if not page:
         return ""
@@ -124,11 +154,20 @@ async def of(app: Any, page: str) -> str:
     if time.monotonic() - at < KEEP_S:
         return text
     try:
-        if page == "etfs":
+        if page == "funds":
+            from . import fundhouses
+            text = houses_html(fundhouses.brief(await fundhouses.held(app)))
+        elif page == "ipo":
+            from . import ipoyears
+            text = years_html(await ipoyears.held(app, wait=False) or {})
+        elif page == "etfs":
             from . import etf
             text = etfs_html(await etf.held_rows(app) or [])
         elif page == "superinvestors":
             text = investors_html()
+        elif page == "discover":
+            from .discovery.api import theme_pages
+            text = themes_html(await theme_pages(app, build=False) or {})
         elif page == "glossary":
             text = glossary_html()
         elif page == "learn/fno-academy":
