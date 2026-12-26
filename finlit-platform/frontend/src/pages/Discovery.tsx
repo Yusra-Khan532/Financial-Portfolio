@@ -3,11 +3,13 @@
 // All companies and Earnings calls in components/discover/v715b/. The data stays in discovery/model.ts (useDiscover) and discovery/ctx.tsx; the theme,
 // filing-group, sector, industry and call-topic pages (/discover/themes/<slug> …) keep their layout (discovery/Views.tsx, Sources.tsx).
 // Describes what companies say and file; never a pick. Information only, not investment advice.
+import { useMemo } from "react";
 import { Navigate, useLocation } from "react-router";
 import { useDocTitle } from "../lib/title";
 import { DiscoverProvider } from "../discovery/ctx";
 import { RotDate } from "../discovery/Info";
-import { BASE, fmtDate, legacyPath, useDiscover } from "../discovery/model";
+import { BASE, fmtDate, legacyPath, slug, useDiscover, type Board } from "../discovery/model";
+import { alsoWords } from "../discovery/words";
 import { DiscoverShell } from "../components/discover/v715/Shell";
 import "../styles/sectors-pack.css";
 import "../styles/screeners243.css";
@@ -19,9 +21,21 @@ export function DiscoveryRedirect() {
   return <Navigate to={legacyPath(hash) + search} replace />;
 }
 
+const ABOUT = "Companies grouped by what they are building: the themes their own investor presentations talk about (AI, defence, solar, batteries, data centres, EVs and more), with the stage, recent filings, NSE sectors and industries, Sector Rotation, Sector Pulse and FinLit's readings. Information only, not advice.";
+
+/** The title and description of the page at this address: a theme's page has its own, as the server sends them (seo.render_theme). */
+export function headOf(pathname: string, board: Board | undefined): [string, string] {
+  const at = pathname.match(/^\/discover\/themes\/([^/]+)\/*$/)?.[1], t = at ? board?.themes.find((x) => slug(x.name) === at) : undefined;
+  if (!t) return ["Discover", ABOUT];
+  const what = t.n ? `${t.n} listed Indian ${t.n === 1 ? "company has" : "companies have"} ${t.label} as ${t.n === 1 ? "its" : "their"} main theme${t.also ? `, and ${alsoWords(t.also)}` : ""}.`
+    : `No company on FinLit Discover has ${t.label} as its main theme now${t.also ? `; ${t.also} ${t.also === 1 ? "mentions" : "mention"} it` : ""}.`;
+  return [`${t.label}: Listed Indian Companies`, `${what} Placed by their own investor presentations. Information only.`];
+}
+
 export function DiscoveryPage() {
-  useDocTitle("Discover", "Companies grouped by what they are building: the themes their own investor presentations talk about (AI, defence, solar, batteries, data centres, EVs and more), with the stage, recent filings, NSE sectors and industries, Sector Rotation, Sector Pulse and FinLit's readings. Information only, not advice.");
-  const d = useDiscover();
+  const d = useDiscover(), { pathname } = useLocation();
+  const [title, about] = useMemo(() => headOf(pathname, d.board), [pathname, d.board]);
+  useDocTitle(title, about);
   return <DiscoverProvider d={d}><RotDate.Provider value={d.rotLabel ?? (fmtDate(d.rotDate) || "the latest week")}><DiscoverShell /></RotDate.Provider></DiscoverProvider>;
 }
 export { BASE };

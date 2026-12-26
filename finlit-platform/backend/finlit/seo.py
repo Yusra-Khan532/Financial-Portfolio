@@ -24,8 +24,9 @@ from typing import Any, Dict, List, Optional, Tuple
 from .screener.catalog import visitor_count
 from .normalize.glossary import TERMS
 from .report_format import day_text
-from . import datastory, seo_md, seo_pages
+from . import datastory, seo_md, seo_pages, share_pictures
 from .learn import crawlhtml
+from .screener import trading
 
 _SITE_ROOT = "https://finlitventures.com"
 BRAND = "FinLit"
@@ -219,16 +220,21 @@ LEARN_DOC = re.compile(r"^learn/(?:sectors|economy|indices|tools)/[a-z0-9]+(?:-[
 # Task #787: FinLit's monthly data stories (/research/data, /research/data/<slug>); only the slugs in finlit/datastory.py are pages.
 DATA_STORIES = "research/data"
 DATA_STORY = re.compile(r"^research/data/[a-z0-9]+(?:-[a-z0-9]+)*$")
+# A theme of Discover (/discover/themes/<slug>), answered only when the kept board has it (web.py); any other address under discover/themes/ is a 404.
+THEME_PAGE = re.compile(r"^discover/themes/[a-z0-9]+(?:-[a-z0-9]+)*$")
 # Task #662 (search pipeline S2): a value under these is answered only once web.py has looked it up the way its page does (an unknown value is a 404).
-LOOKUP_PREFIXES = ("etfs", "ipo", "sectors", "superinvestors", "superinvestors/name", "timeline", "prism", "blog")
+LOOKUP_PREFIXES = ("funds/house", "etfs", "ipo", "ipo/year", "sectors", "superinvestors", "superinvestors/name", "timeline", "prism", "blog")
 SYMBOL_VALUE = re.compile(r"^[A-Za-z0-9&_.\-]{1,24}$")       # an ETF or company symbol in any case (the pages upper-case it), or an ETF's ISIN
 IPO_ID = re.compile(r"^[1-9][0-9]{0,7}$")                     # an IPO record's number
+IPO_YEAR = re.compile(r"^20[0-9]{2}$")                       # task #921: a year of IPOs
 SLUG_VALUE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")       # a sector, an investor, a blog post: lower-case words and hyphens
 
 
 def _value_ok(head: str, value: str) -> bool:
     if head == "ipo":
         return bool(IPO_ID.match(value))
+    if head == "ipo/year":
+        return bool(IPO_YEAR.match(value))
     if head in ("etfs", "timeline", "prism"):
         return bool(SYMBOL_VALUE.match(value))
     return len(value) <= 120 and bool(SLUG_VALUE.match(value))
@@ -291,6 +297,33 @@ def clean(path: str) -> str:
     return "/".join(p for p in path.strip("/").split("/") if p)
 
 
+# Task #917 (second part): one address per page. The value under these is a symbol, written in capitals; under the next ones it is lower-case words or
+# a number. Any other address keeps its letters as they came (a filed name, a token, a story's id).
+SYMBOL_HEADS = ("stocks", "etfs", "prism", "timeline")
+LOWER_HEADS = ("glossary", "learn", "funds", "ipo", "sectors", "superinvestors", "blog", "legal", "companies", "news/journal", "research/data", "discover")
+NEVER_MOVED = ("api", "assets", "sitemaps", "internal", "mcp", ".well-known")
+
+
+def one_address(path: str) -> Optional[str]:
+    """The one way this page's address is written, when `path` writes it another way: no slash at the end, none doubled, pages in lower case and symbols
+    in capitals, all in one step. None when it is already so, and for an API route, a file or a name with a dot (never moved)."""
+    p = clean(path)
+    parts, low = p.split("/"), p.lower()
+    if parts[0].lower() in NEVER_MOVED or "." in parts[-1]:
+        return None
+    if low in PUBLIC or low in REDIRECTS or low in KEEP_QUERY or low in PRIVATE or low in PRIVATE_EXACT:
+        one = low
+    elif len(parts) == 2 and parts[0].lower() in SYMBOL_HEADS:
+        one = f"{parts[0].lower()}/{parts[1].upper()}"
+    elif low.startswith("superinvestors/name/"):
+        one = "superinvestors/name/" + p[len("superinvestors/name/"):]        # one filed name, as written
+    elif any(low.startswith(h + "/") for h in LOWER_HEADS):
+        one = low
+    else:
+        one = p
+    return one if one != path else None
+
+
 # Private at this exact address only: the pages under it are classified on their own. Task #591 (Global Desk Part 6): /world, the desk itself,
 # behind the world_desk switch until the desk opens, while /world/sources and /world/gauges stay public pages.
 PRIVATE_EXACT = ("world",)
@@ -320,6 +353,8 @@ def is_known(path: str) -> Optional[bool]:
         return None if p == DATA_STORIES or p.rsplit("/", 1)[1] in datastory.BY_SLUG else False
     if p.startswith("companies/"):
         return None if p.count("/") == 1 and p.split("/")[1] in DIR_LETTERS else False
+    if p.startswith("discover/themes/"):
+        return None if THEME_PAGE.match(p) else False
     if p.startswith("discover/") and 1 <= p.count("/") <= 3:     # task #260: /discover/themes/<slug>, /discover/sectors/<macro>/<sector> ...
         return True
     head, _, value = p.rpartition("/")
@@ -368,6 +403,30 @@ class Rendered:
     robots: str
     title: str
     location: Optional[str] = None   # task #542 (item 14): set on a 301; web.py answers with a redirect to it, the query string kept
+    card: Optional[share_pictures.Card] = None   # task #919: what this page's own share picture says (web.py /share/<page>.png)
+
+    def __post_init__(self) -> None:
+        """Task #921 (PR D): the page's breadcrumb, visible. It is read from the page's own BreadcrumbList data, here for every page, so what a reader
+        sees and what a search engine is told are one list. The home page and a page without that data have none."""
+        found = _TRAIL.search(self.head)
+        if found and self.body.startswith("<main") and TRAIL_NAV not in self.body:
+            trail = [(x["name"], x["item"]) for x in json.loads(found.group(1))["itemListElement"]]
+            at, shared = self.body.index(">") + 1, self.body.find('<nav aria-label="Main pages">')
+            nav, rest = trail_html(trail), self.body[shared:] if shared > 0 else ""
+            for href, _ in _links_in(nav):          # task #665's rule: the shared block repeats no address the page already links
+                rest = re.sub(rf'<li><a href="{re.escape(_e(href))}">[^<]*</a></li>', "", rest)
+            self.body = self.body[:at] + nav + (self.body[at:shared] + rest if shared > 0 else self.body[at:])
+
+
+_TRAIL = re.compile(r'<script type="application/ld\+json">(\{"@context": "https://schema\.org", "@type": "BreadcrumbList".*?)</script>')
+TRAIL_NAV = '<nav aria-label="Breadcrumb">'
+
+
+def trail_html(trail: List[Tuple[str, str]]) -> str:
+    """Home / Mutual funds / <the page itself, not a link>; the addresses as the site's own paths."""
+    path = lambda u: re.sub(r"^https?://[^/]+", "", u) or "/"   # noqa: E731
+    return (TRAIL_NAV + "".join(f'<a href="{_e(path(u))}">{_e(n)}</a> / ' for n, u in trail[:-1])
+            + f'<span aria-current="page">{_e(trail[-1][0])}</span></nav>')
 
 
 def moved(location: str) -> Rendered:
@@ -375,7 +434,8 @@ def moved(location: str) -> Rendered:
     return Rendered(301, "", "", "noindex", "", location)
 
 
-def _head(base: str, path: str, title: str, desc: str, index: bool, ld: List[Dict[str, Any]], og_type: str = "website", image: str = OG_IMAGE, extra: str = "") -> str:
+def _head(base: str, path: str, title: str, desc: str, index: bool, ld: List[Dict[str, Any]], og_type: str = "website", image: Optional[str] = OG_IMAGE, extra: str = "") -> str:
+    image = image or OG_IMAGE
     url = base + ("/" + path if path else "/")
     robots = "index, follow, max-image-preview:large, max-snippet:-1" if index else "noindex, nofollow"
     tags = [f"<title>{_e(title)}</title>", f'<meta name="description" content="{_e(desc)}">', f'<meta name="robots" content="{robots}">']
@@ -599,7 +659,7 @@ def letter_of(name: str) -> str:
 def bucket(rows: List[Tuple[str, str, Optional[str]]]) -> Dict[str, List[Tuple[str, str, Optional[str]]]]:
     out: Dict[str, List[Tuple[str, str, Optional[str]]]] = {k: [] for k in DIR_LETTERS}
     for sym, name, sector in rows:
-        if SYMBOL.match(sym):
+        if SYMBOL.match(sym) and not trading.is_entitlement(sym):       # task #917: a rights entitlement (NATCO-RE) is not a company
             out[letter_of(name)].append((sym, name, sector))
     for v in out.values():
         v.sort(key=lambda r: (r[1].lower(), r[0]))
@@ -801,11 +861,30 @@ def render_fund(base: str, code: int, row: Dict[str, Any]) -> Rendered:
     if len(desc) > 160:
         desc = desc[:157].rsplit(" ", 1)[0] + "..."
     facts, own, used = fund_facts(code, row)
-    ld = [_crumbs(base, [("Mutual funds", "/funds"), (name, f"/funds/{code}")]),
+    house = row.get("house")            # task #921 (PR D): {slug, name} of its fund house's page, when the house has one
+    ld = [_crumbs(base, [("Mutual funds", "/funds")] + ([(house["name"], f"/funds/house/{house['slug']}")] if house else []) + [(name, f"/funds/{code}")]),
           {"@context": "https://schema.org", "@type": "InvestmentFund", "name": name, "url": f"{base}/funds/{code}", "description": desc, "provider": {"@type": "Organization", "name": amc}}]
     ok = bool(row.get("active"))
-    return Rendered(200, _head(base, f"funds/{code}", title, desc, ok, ld, "article"),
-                    _body(name, facts, NAV, f"funds/{code}", lead=own + f"<p>{_e(MF_NOTE)}</p>", lead_links=used), "index" if ok else "noindex", title)
+    card = share_pictures.fund(code, row, " ".join(x for x in (row.get("plan"), row.get("option_class")) if x and x not in ("Unspecified", "Other")))
+    return Rendered(200, _head(base, f"funds/{code}", title, desc, ok, ld, "article", share_pictures.address(card)),
+                    _body(name, facts, NAV, f"funds/{code}", lead=own + f"<p>{_e(MF_NOTE)}</p>", lead_links=used), "index" if ok else "noindex", title, card=card)
+
+
+def render_fund_house(base: str, h: Dict[str, Any]) -> Rendered:
+    """/funds/house/<slug> (task #921, fundhouses.held): one fund house and its Direct plan Growth funds by type, A to Z, each a link. Names only."""
+    name, n, path = h["name"], h["count"], f"funds/house/{h['slug']}"
+    kinds = _and([f"{len(g['funds'])} {g['label'].lower() if g['label'] != 'Others' else 'other'}" for g in h["groups"]])
+    funds = "fund" if n == 1 else "funds"
+    title = _title(f"{name}: All {n} Direct Plan Funds | {BRAND}", f"{name} Funds | {BRAND}")
+    first = f"{name} has {n} {funds} on FinLit in the Direct plan with the Growth option: {kinds}."
+    desc = _fit(first, "Open any for its NAV, returns, risk and cost.", "Information only.")
+    lead = "".join(f"<h2>{_e(g['label'])} ({len(g['funds'])})</h2><ul>" + "".join(
+        f'<li><a href="/funds/{f["code"]}">{_e(f["name"])}</a> · {_e(f["category"])}</li>' for f in g["funds"]) + "</ul>" for g in h["groups"])
+    paras = [first, "Each name opens the fund's page: its NAV, past returns, risk, size and expense ratio, each with its date. The Regular plan and the payout options are linked from there.",
+             "The list is A to Z within each type, not a ranking."]
+    ld = [_crumbs(base, [("Mutual funds", "/funds"), (name, "/" + path)]),
+          {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "url": f"{base}/{path}", "description": desc}]
+    return Rendered(200, _head(base, path, title, desc, True, ld), _body(f"{name}: all funds", paras, NAV, path, lead=lead + f"<p>{_e(MF_NOTE)}</p>"), "index", title)
 
 
 # ---------------------------------------------------------------------------------------------------------------- company pages (search growth, Phase 1)
@@ -1196,7 +1275,8 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
         intro += f" No figures are shown for {short} yet: {missing}"
     body = _body(f"{short} share price, financials and results" if lead else f"{name} ({sym}) share analysis", [intro] if lead else [intro, DISCLAIMER], NAV, f"stocks/{sym}",
                  lead=lead, lead_links=tuple(links))
-    return Rendered(200, _head(base, f"stocks/{sym}", title, desc, True, ld, "article"), body, "index", title)
+    card = share_pictures.company(sym, short, codes.replace(", ", " · "), ind, f)
+    return Rendered(200, _head(base, f"stocks/{sym}", title, desc, True, ld, "article", share_pictures.address(card)), body, "index", title, card=card)
 
 
 NEAR_TERMS = 6
@@ -1237,8 +1317,9 @@ def render_term(base: str, term_id: str, examples: Optional[Dict[str, Any]] = No
     lead += f"<h2>More glossary terms: {_e(t['topic'])}</h2><ul>" + "".join(f'<li><a href="/glossary/{_e(n)}">{_e(TERMS[n]["term"])}</a></li>' for n in near) + "</ul>" if near else ""
     used = used + co_links + tuple(f"/glossary/{n}" for n in near)
     lead += f"<p>{_e(TERM_NOTE)}</p>"   # the note still ends the term's own text (task #687)
-    return Rendered(200, _head(base, f"glossary/{term_id}", title, desc, True, ld, "article"),
-                    _body(t["term"], paras, [("All glossary terms", "/glossary")] + NAV[:5], lead=lead, lead_links=used), "index", title)
+    card = share_pictures.term(term_id, t["term"], t["topic"], meaning)
+    return Rendered(200, _head(base, f"glossary/{term_id}", title, desc, True, ld, "article", share_pictures.address(card)),
+                    _body(t["term"], paras, [("All glossary terms", "/glossary")] + NAV[:5], lead=lead, lead_links=used), "index", title, card=card)
 
 
 TERM_EXAMPLE_NOTE = "Made-up round numbers, not a real company."   # the same words as the card (frontend/src/p1/gloss/GlossParts.tsx, EXAMPLE_NOTE)
@@ -1391,7 +1472,8 @@ def render_learn_doc(base: str, page: Dict[str, Any]) -> Rendered:
     dated = _learn_meta(page.get("meta") or "") or (f"Data as of {say_day(_day(page['as_of']))}" if page.get("as_of") else "")
     body = _body(name, [answer, " · ".join(x for x in (page.get("eb") or "", dated) if x)], NAV[:5], path, lead=lead,
                  lead_links=("/learn", "finlit learn"))
-    return Rendered(200, _head(base, path, title, desc, True, ld, "article"), body, "index", title)
+    card = share_pictures.learn(path, name, page.get("eb") or "", page.get("sub") or "")
+    return Rendered(200, _head(base, path, title, desc, True, ld, "article", share_pictures.address(card)), body, "index", title, card=card)
 
 
 # ---------------------------------------------------------------------------------------------------------------- the blog (task #594)
@@ -1464,6 +1546,14 @@ DATA_TERMS = (("debt-to-equity-ratio-d-e", "Debt-to-equity ratio (D/E)"), ("borr
 def _story_table(head: Tuple[str, ...], rows: List[Tuple[str, ...]]) -> str:
     return ("<table><thead><tr>" + "".join(f'<th scope="col">{_e(h)}</th>' for h in head) + "</tr></thead><tbody>"
             + "".join("<tr>" + "".join(f"<td>{_e(c)}</td>" for c in r) + "</tr>" for r in rows) + "</tbody></table>")
+
+
+def render_story_waiting(base: str, story: Any) -> Rendered:
+    """A data story whose figures have not been read yet (task #917): the page exists, so it answers 200 with its name, its question and that."""
+    title = f"{story.seo_title} | {BRAND}"
+    ld = [_crumbs(base, [("Research", "/research"), ("Data stories", "/" + DATA_STORIES), (story.title, "/" + story.path)])]
+    paras = [story.dek, "The figures of this story have not been read yet. FinLit reads them once from its stored filings and dates them here."]
+    return Rendered(200, _head(base, story.path, title, story.description, True, ld, "article"), _body(story.title, paras, NAV[:5], story.path), "index", title)
 
 
 def render_data_story(base: str, story: Any, fig: Dict[str, Any], read_on: date) -> Rendered:
@@ -1727,6 +1817,52 @@ SECTOR_ETFS = {"bank", "psu_bank", "pvt_bank", "financial", "ev", "auto", "healt
                "realty", "chemicals", "defence", "manufacturing", "theme"}
 
 
+# A theme page of Discover with fewer companies than this says too little of its own to be a search result; nor do the two broad groups, which
+# general words such as orders and capacity place, not a technology. Both stay open pages, kept out of search and of the sitemap.
+THEME_MIN = 5
+
+
+def theme_indexed(t: Dict[str, Any]) -> bool:
+    return not t.get("moved") and not t["broad"] and t["n"] >= THEME_MIN
+
+
+def render_theme(base: str, slug: str, t: Dict[str, Any]) -> Rendered:
+    """One theme of Discover (/discover/themes/<slug>): what its page shows from the stored board (discovery/board.theme_pages), and its companies A to
+    Z. Says what companies write about themselves; no company comes before another for any reason but its name."""
+    name, n, also, path = t["label"], t["n"], t["also"], f"discover/themes/{slug}"
+    title = _title(f"{name}: Listed Indian Companies | {BRAND}", f"{name}: Companies | {BRAND}")
+    if n:
+        what = (f"{n} listed Indian {'company has' if n == 1 else 'companies have'} {name} as {'its' if n == 1 else 'their'} main theme"
+                + (f", and {also} more {'mentions' if also == 1 else 'mention'} it" if also else "") + ".")
+    else:
+        what = f"No company on FinLit Discover has {name} as its main theme now" + (f"; {also} {'mentions' if also == 1 else 'mention'} it" if also else "") + "."
+    desc = _fit(what, "Placed by their own investor presentations.", "See each one's stage and filings.", "Information only.")
+    lines: List[str] = [what, "FinLit places a company in a theme by the words of its newest investor presentation filed with NSE."]
+    if t["from"]:
+        a, b = say_day(_day(t["from"])), say_day(_day(t["to"]))
+        lines.append(f"The {'presentation is' if n == 1 else 'presentations are'} dated {a}." if a == b else f"The presentations are dated {a} to {b}.")
+    if n:
+        said = [f"{k} {s if s.startswith('MoU') else s.lower()}" for s, k in t["stages"]]
+        lines += [Heading("How far along they are"), ("By the company's" if n == 1 else "By the companies'") + f" own sentences on the theme: {_and(said)}."]
+    if t["industries"]:
+        top, rest = t["industries"][:5], t["industries"][5:]
+        lines += [Heading("Where they sit on NSE's classification"), "By industry: " + _and([f"{i} ({k})" for i, k in top] + ([f"{len(rest)} more"] if rest else [])) + "."]
+    if t["filings"]:
+        lines += [Heading("Exchange filings"), f"{t['filings']:,} exchange {'filing' if t['filings'] == 1 else 'filings'} of the last {t['days']} days "
+                  f"{'names' if t['filings'] == 1 else 'name'} this theme."]
+    lead = ""
+    if t["verify"]:
+        lead += "<h2>What to check in this theme</h2><ul>" + "".join(f"<li>{_e(v)}</li>" for v in t["verify"]) + "</ul>"
+    lead += ("<p>A theme word or a filing alone is not proof of real business. Check the figures, orders and status in the company's own documents. "
+             "Information only, not a recommendation.</p>")
+    if t["companies"]:
+        lead += f"<h2>Companies in {_e(name)}, A to Z</h2><ul>" + "".join(f'<li><a href="/stocks/{_e(s)}">{_e(c)} ({_e(s)})</a></li>' for c, s in t["companies"]) + "</ul>"
+    ok = theme_indexed(t)
+    ld = [_crumbs(base, [("Discover", "/discover"), (name, "/" + path)]),
+          {"@context": "https://schema.org", "@type": "CollectionPage", "name": name, "url": f"{base}/{path}", "description": desc}]
+    return Rendered(200, _head(base, path, title, desc, ok, ld), _body(name, lines, NAV, path, lead=lead), "index" if ok else "noindex", title)
+
+
 def render_etf(base: str, r: Dict[str, Any]) -> Rendered:
     """One ETF (/etfs/<symbol>): its name, fund house, category and the latest price and returns the stored data holds, as its page shows them.
     Task #665 (part 7): the page's own words (etf_facts) say every stored figure of the ETF, so the page is more than the site's shared links."""
@@ -1743,8 +1879,9 @@ def render_etf(base: str, r: Dict[str, Any]) -> Rendered:
     facts, own, used = etf_facts(r)
     ld = [_crumbs(base, [("ETFs", "/etfs"), (name, "/" + path)]),
           {"@context": "https://schema.org", "@type": "InvestmentFund", "name": name, "url": f"{base}/{path}", "description": desc, **({"provider": {"@type": "Organization", "name": house}} if house else {})}]
-    return Rendered(200, _head(base, path, title, desc, True, ld, "article"),
-                    _body(name, [x for x in [what, price_txt] + facts if x], NAV, path, lead=own + f"<p>{_e(FUND_NOTE)}</p>", lead_links=used), "index", title)
+    card = share_pictures.etf(sym, name, cat, house, r.get("isin"), _num(r.get("ter")), _day(r.get("ter_date")))
+    return Rendered(200, _head(base, path, title, desc, True, ld, "article", share_pictures.address(card)),
+                    _body(name, [x for x in [what, price_txt] + facts if x], NAV, path, lead=own + f"<p>{_e(FUND_NOTE)}</p>", lead_links=used), "index", title, card=card)
 
 
 # Task #665 (part 8): the IPO page's own words, each a figure of THIS issue from the record its page reads (ipoapi.row), with its date. Never the grey
@@ -1897,9 +2034,52 @@ def render_ipo(base: str, ig_id: int, r: Dict[str, Any]) -> Rendered:
         said.append(more.pop(0))
     paras = [" ".join(said)] + more + [Heading("What the page shows"),
         "The page shows the timetable, the subscription of each investor category, the reservation, the listing and the offer documents, each with its source."]
-    ld = [_crumbs(base, [("IPOs", "/ipo"), (f"{name} IPO", "/" + path)])]
-    return Rendered(200, _head(base, path, title, desc, True, ld, "article"),
-                    _body(f"{name} IPO", paras, NAV, path, lead=own + f"<p>{_e(IPO_NOTE)}</p>", lead_links=used), "index", title)
+    year = str(r.get("openDate") or r.get("listingDate") or "")[:4]        # task #921 (PR D): its year's page, by the rule of ipoyears.years_of
+    ld = [_crumbs(base, [("IPO", "/ipo")] + ([(f"IPO list {year}", f"/ipo/year/{year}")] if IPO_YEAR.match(year) else []) + [(f"{name} IPO", "/" + path)])]
+    card = share_pictures.ipo(ig_id, name, r, *(_day(r.get(k)) for k in ("openDate", "closeDate", "listingDate")))
+    return Rendered(200, _head(base, path, title, desc, True, ld, "article", share_pictures.address(card)),
+                    _body(f"{name} IPO", paras, NAV, path, lead=own + f"<p>{_e(IPO_NOTE)}</p>", lead_links=used), "index", title, card=card)
+
+
+MONTH_NAMES = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
+
+
+def ipo_when(r: Dict[str, Any]) -> str:
+    """Where an issue of ipoyears stands, in a few words with its date: "listed 10 Nov 2026", "bidding 3 Nov 2026 to 5 Nov 2026", "withdrawn"."""
+    opened, closed, listed = (say_day(_day(r[k])) for k in ("open", "close", "listing"))
+    if r["status"] == "withdrawn":
+        return "withdrawn"
+    if r["status"] == "listed":
+        return f"listed {listed}" if listed else "listed"
+    return f"bidding {opened} to {closed}" if opened and closed else (f"bidding from {opened}" if opened else "dates not announced yet")
+
+
+def ipo_item(r: Dict[str, Any]) -> str:
+    return f'<li><a href="/ipo/{r["id"]}">{_e(r["name"])}</a> · {"SME" if r["sme"] else "Mainboard"}, {_e(ipo_when(r))}</li>'
+
+
+def render_ipo_year(base: str, year: str, years: Dict[str, List[Dict[str, Any]]]) -> Rendered:
+    """/ipo/year/<year> (task #921, ipoyears.held): every issue whose bidding opened that year, by month, newest first, each a link. No price or gain."""
+    rows, path = years[year], f"ipo/year/{year}"
+    n, sme = len(rows), sum(1 for r in rows if r["sme"])
+    kinds = _and([f"{k} {w}" for k, w in ((n - sme, "mainboard"), (sme, "SME")) if k])
+    title = _title(f"IPO List {year}: All {n} Mainboard and SME Issues | {BRAND}", f"IPO List {year} | {BRAND}")
+    first = f"FinLit's IPO record has {n} {'issue' if n == 1 else 'issues'} that opened for bids in {year}: {kinds}."
+    desc = _fit(first, "Open any for its dates, price band, subscription and listing.", "Information only.")
+    months: Dict[str, List[Dict[str, Any]]] = {}
+    for r in rows:
+        months.setdefault(r["day"][:7], []).append(r)
+    lead = "".join(f"<h2>{MONTH_NAMES[int(m[5:7]) - 1]} {year} ({len(v)})</h2><ul>" + "".join(ipo_item(r) for r in v) + "</ul>" for m, v in months.items())
+    known = [y for y in years if y]
+    others = [y for y in known if y != year]
+    lead += ("<h2>Other years</h2><ul>" + "".join(f'<li><a href="/ipo/year/{y}">IPO list {y}</a> ({len(years[y])})</li>' for y in others) + "</ul>") if others else ""
+    paras = [first, "Each name opens the issue's page: its timetable, price band, subscription by investor category, listing and offer documents, each with its source.",
+             "The months go by the day bidding opened, newest first. The list is not a ranking."]
+    if year == min(known):
+        paras.append(f"The record begins in {MONTH_NAMES[int(rows[-1]['day'][5:7]) - 1]} {year}, so earlier issues are not in it.")
+    ld = [_crumbs(base, [("IPO", "/ipo"), (f"IPO list {year}", "/" + path)]),
+          {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "url": f"{base}/{path}", "description": desc}]
+    return Rendered(200, _head(base, path, title, desc, True, ld), _body(f"IPO list {year}", paras, NAV, path, lead=lead + f"<p>{_e(IPO_NOTE)}</p>"), "index", title)
 
 
 def render_sector(base: str, slug: str, row: Dict[str, Any], kind: str) -> Rendered:
@@ -2040,7 +2220,9 @@ def render_superinvestor(base: str, key: str, name: str, tracked: bool, by_name:
              "The full portfolio, its sectors and the year's changes are for Gold members.", "Describes public filings; not a recommendation. Information only, not investment advice."]
     ld = [_crumbs(base, trail), {"@context": "https://schema.org", "@type": "ProfilePage", "url": f"{base}/{path}", "name": title, "mainEntity": {"@type": "Person", "name": name}}]
     own, used = superinvestor_names(name, f.get("names"), f.get("pricesAt"))
-    return Rendered(200, _head(base, path, title, desc, True, ld, "profile"), _body(f"{name}: portfolio", paras, NAV, path, lead=own, lead_links=used), "index", title)
+    card = share_pictures.investor(key, name, n if figures else None, f.get("asOf"))      # only what the page itself says
+    return Rendered(200, _head(base, path, title, desc, True, ld, "profile", share_pictures.address(card)),
+                    _body(f"{name}: portfolio", paras, NAV, path, lead=own, lead_links=used), "index", title, card=card)
 
 
 def timeline_moved(symbol: str) -> Rendered:
@@ -2235,11 +2417,12 @@ def inject(index_html: str, r: Rendered) -> str:
 # ---------------------------------------------------------------------------------------------------------------- sitemap
 
 # The sitemap web.py keeps in Redis for an hour (newsjournal drops it when a post changes); v2 since task #662 added ETFs, IPOs, tracked investors and the
-# F&O Academy, v3 since task #664 part 2 dated each page by its own last change, v4 since part 3 keeps the index and its parts together (JSON), so a
-# copy made before them is never served.
-SITEMAP_KEY = "seo:sitemap:v4"
+# F&O Academy, v3 since task #664 part 2 dated each page by its own last change, v4 since part 3 keeps the index and its parts together (JSON), v5
+# since task #917 left out the rights entitlements and added the fund houses and the IPO years, v6 since the themes of
+# Discover joined (task #913), so a copy made before them is never served.
+SITEMAP_KEY = "seo:sitemap:v6"
 SITEMAP_LAST_KEY, SITEMAP_LOCK_KEY = SITEMAP_KEY + ":last", SITEMAP_KEY + ":building"   # the last one built whole, and one build at a time (web.py sitemap_copy)
-SITEMAP_FLAT_LAST_KEY = "seo:sitemap:v3:last"   # the last good flat sitemap from before part 3: its rows stand in on the first start, until v4 has a last copy of its own
+SITEMAP_BEFORE_KEY = "seo:sitemap:v5:last"   # the last good copy of the version before: its rows stand in on the first start, until this one has a last copy of its own
 
 
 # Task #664 part 3: /sitemap.xml is an index of one sitemap per page type, so Search Console and Bing report indexing per type (the stage's plan:
@@ -2257,7 +2440,8 @@ def sitemap_rows(base: str, companies: List[Tuple[str, Optional[date]]], today: 
                  funds: Tuple[Tuple[int, Optional[date]], ...] = (), journal: Tuple[Tuple[str, Optional[date]], ...] = (),
                  learn: Tuple[Tuple[str, Optional[date]], ...] = (), etfs: Tuple[Tuple[str, Optional[date]], ...] = (),
                  ipos: Tuple[Tuple[int, Optional[date]], ...] = (), stories: Optional[Dict[str, date]] = None,
-                 written: Optional[Dict[str, Optional[date]]] = None) -> List[Tuple[str, str, Optional[date]]]:
+                 written: Optional[Dict[str, Optional[date]]] = None, houses: Tuple[str, ...] = (),
+                 ipo_years: Tuple[str, ...] = (), themes: Tuple[Tuple[str, Optional[date]], ...] = ()) -> List[Tuple[str, str, Optional[date]]]:
     """Every sitemap entry as (part, <url> element, lastmod), each address once.
     Task #664 part 2: each `lastmod` is a day the page's own content really changed, and a page whose day is not known has none (the protocol
     allows that; a made-up "today" teaches engines to ignore the field). `today` only keeps a day still to come (an IPO's coming listing) out of
@@ -2310,11 +2494,17 @@ def sitemap_rows(base: str, companies: List[Tuple[str, Optional[date]]], today: 
         add(f"learn/paths/{x['slug']}", None, "monthly", "0.7")
     for key in tracked_keys():                        # task #662: the investors FinLit's editors track, dated by their own entry (#664)
         add(f"superinvestors/{key}", written.get(f"superinvestors/{key}"), "monthly", "0.5")
+    for slug, day in themes:                          # each theme of Discover that may be indexed, dated by its companies' newest presentation
+        add(f"discover/themes/{slug}", day, "weekly", "0.6")
     for sym, day in etfs:                             # task #662: each active ETF, dated by its last price
         if SYMBOL.match(sym):
             add(f"etfs/{sym}", day, "weekly", "0.6")
     for ig_id, day in ipos:                           # task #662: each IPO record, dated by its listing (or bidding) day
         add(f"ipo/{ig_id}", day, "monthly", "0.5")
+    for slug in houses:                               # task #921: each fund house's page; when its list last changed is not recorded, so no date
+        add(f"funds/house/{slug}", None, "weekly", "0.6")
+    for year in ipo_years:                            # task #921: each year of IPOs, the same way
+        add(f"ipo/year/{year}", None, "weekly", "0.6")
     for code, day in funds:                           # #664: the fund's own dated facts (month-end net assets, expense ratio), not its daily NAV
         add(f"funds/{code}", day, "weekly", "0.5")
     for lt in letters:                                # #664: when a letter's list of companies last changed is not recorded, so no date
@@ -2323,7 +2513,7 @@ def sitemap_rows(base: str, companies: List[Tuple[str, Optional[date]]], today: 
         if f"glossary/{tid}" not in REDIRECTS:
             add(f"glossary/{tid}", written.get(f"glossary/{tid}"), "yearly", "0.5")   # #664: the day the term's own text last changed
     for sym, changed in companies:                    # #664: the day its own figures last changed (seofacts), else its latest results day
-        if SYMBOL.match(sym):
+        if SYMBOL.match(sym) and not trading.is_entitlement(sym):       # task #917: a rights entitlement is not a company
             add(f"stocks/{sym}", changed, "weekly", "0.6")
     return rows
 
