@@ -3603,7 +3603,10 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             kept = None if written else not_kept(question)
             if kept and not gap:
                 gap = kept.replace("; nothing is guessed.", "; the nearest facts it has follow.")
-            head = [intro, "", gap, ""] if gap else [intro, ""]
+            # the no-model intro speaks of how the answer was made, not of the question (the coordinator, 27 Dec 2026): it is no longer printed;
+            # the model-failed intro (DATA_INTRO) still says why the answer is not a written one
+            lead_in = [intro, ""] if intro != DATA_INTRO_NO_MODEL else []
+            head = lead_in + ([gap, ""] if gap else [])
             from . import explain             # the owner's ask (24 Dec 2026): explained, not only stated; off by default (ASK_EXPLAIN)
             shaped = explain.compose(question, lines)
             plain = "\n".join(head + lines).strip()

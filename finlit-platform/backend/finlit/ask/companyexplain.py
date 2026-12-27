@@ -140,13 +140,15 @@ def table(rows: Sequence[Dict[str, Any]]) -> List[str]:
     return out + [f"Source: {_cite(rows)[1:-1]}"]
 
 
-def well_and_not(rows: Sequence[Dict[str, Any]]) -> Dict[str, List[str]]:
+def well_and_not(rows: Sequence[Dict[str, Any]], table_shown: bool = False) -> Dict[str, List[str]]:
     """What rose and what fell, each with its figure, on a year earlier first and then on the quarter before (the run's Q2 headings). A sign is
-    a fact about the figure; nothing here judges the company. Pure: tested."""
+    a fact about the figure; nothing here judges the company. `table_shown`: the quarter's table (a year earlier, its change) is printed above,
+    so a point that only says a row again is left out and only the quarter-before comparison the table does not hold stays (the coordinator,
+    27 Dec 2026). Pure: tested."""
     up: List[str] = []
     down: List[str] = []
     for r in rows:
-        if r["yoy"] is not None:
+        if r["yoy"] is not None and not table_shown:
             (up if r["yoy"] >= 0 else down).append(
                 f"{r['short']} {'rose' if r['yoy'] >= 0 else 'fell'} {abs(r['yoy']):.1f}% on a year earlier, to {_shown(r['key'], r['now'])}. "
                 f"{_cite(rows)}")
@@ -201,7 +203,7 @@ def pack(question: str, name: str, sym: str, fin: Dict[str, Any], lender: bool, 
         if t:
             items.append({"part": "table", "text": "\n".join(t), "source": SRC, "date": end})
         if asks_well_and_not(question):
-            split = well_and_not(rows)
+            split = well_and_not(rows, table_shown=bool(t))
             items += [{"part": "well", "text": x, "source": SRC, "date": end} for x in split["well"]]
             items += [{"part": "not", "text": x, "source": SRC, "date": end} for x in split["not"]]
     items += [{"part": "growth", "text": x, "source": page, "date": as_of} for x in growth_lines(metrics, sym, as_of)]
@@ -273,15 +275,12 @@ def render(pack_: Dict[str, Any], question: str, lead_kind: Optional[str] = None
                               ("context", "Context", f"No earlier period, peer or driver is held beside {name}'s figures."),
                               ("watch", "What to watch", None)):
         items = parts[key]
-        if not items and reason is None:
+        if not items:                   # no heading with nothing under it; the reason stays in parts["missing"], never in the text (27 Dec 2026)
+            if reason is not None:
+                parts["missing"][key] = reason
             continue
         n += 1
-        lines += ["", f"{n}. {head}"]
-        if items:
-            lines += [f"- {x}" for x in items]
-        else:
-            parts["missing"][key] = reason
-            lines.append(reason)
+        lines += ["", f"{n}. {head}"] + [f"- {x}" for x in items]
     asks = [f"What were {name}'s latest quarterly results?" if not results_first else f"How has {name}'s business changed over five years?",
             f"How is {name} valued against its own history?", f"What are the main risks for {name}'s business?"]
     followups = [q for q in asks if not _JUDGE.search(q)][:3]
