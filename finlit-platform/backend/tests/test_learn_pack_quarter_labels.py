@@ -96,3 +96,11 @@ def test_the_guard_catches_an_apr_jun_row_printed_as_jul_sep():
     assert rows == [("LANDMARK", "Jul–Sep 2026", 1302.0, 0.5)]
     q = _stored()["LANDMARK"]                 # Jul-Sep 1,451.6 and Apr-Jun 1,302.4 in the stored quarters
     assert not _is(1302.0, 0.5, q["Sep 2026"]) and _is(1302.0, 0.5, q["Jun 2026"])
+
+
+def test_no_page_carries_our_bookkeeping_about_rows_that_held_another_quarter():
+    """Coordinator, 27 Dec 2026: a corrected row is simply right; no member's page explains which row held which quarter."""
+    for ln in errata.read_lines():
+        key, body = ln.split("\t", 1)
+        for words in ("row held", "not given here", "data had held"):
+            assert words not in body, (key, words)

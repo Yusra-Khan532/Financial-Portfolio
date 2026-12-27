@@ -57,7 +57,7 @@ def test_each_page_gives_jul_sep_and_the_old_figures_are_gone():
 
 
 def test_group_figures_follow_the_corrected_rows():
-    assert "revenue rose 30.1% and net profit rose 16.1%. Profit grew at 1 of 2; the median company's sales grew 31.0%." in _text(
+    assert "Profit grew at 1 of 2; the median company's sales grew 31.0%." in _text(
         "A-B-fast-moving-consumer-goods--food-products--meat-products-including-poultry", "quick")
     assert "the median company's sales grew 24.2%." in _text("A-B-consumer-services--leisure-services--tour-travel-related-services", "quick")
     assert "revenue rose 11.0% and net profit fell 58.1%." in _text("A-I-fast-moving-consumer-goods--household-products", "quick")
@@ -67,12 +67,24 @@ def test_group_figures_follow_the_corrected_rows():
 
 
 def test_no_full_view_compares_apr_jun_with_apr_jun_on_the_previous_quarter():
+    """The stored quarters do not reproduce these pages' printed change on the previous quarter, so the sentence is taken out."""
     for doc in PAGES:
-        if doc.endswith("meat-products-including-poultry"):
-            continue
         f = _text(doc, "full")
         assert "On the previous quarter (Apr–Jun 2026), revenue moved" not in f, doc
-        assert "is not given here" in f, doc
+
+
+def test_meat_products_names_whose_profit_growth_it_gives():
+    q = _text("A-B-fast-moving-consumer-goods--food-products--meat-products-including-poultry", "quick")
+    assert "net profit rose 16.1% at HMA Agro, the one in profit in both years" in q
+    assert "Venky's results of 13 Nov 2026: revenue ₹1,066 Cr and profit ₹14.6 Cr, against a ₹26.5 Cr loss a year earlier." in q
+
+
+def test_parent_pages_carry_the_corrected_sums_as_about_figures():
+    assert "net profit rose about 30%. Profit grew at 243 of 519;" in _text("A-S-services", "quick")
+    assert "net profit rose about 0.5%. Profit grew at 69 of 150;" in _text("A-M-fast-moving-consumer-goods", "quick")
+    assert "about +9.6% without tobacco" in _text("A-S-fast-moving-consumer-goods", "full")
+    assert "net profit rose about 5%. Profit grew at 18 of 41;" in _text("A-I-fast-moving-consumer-goods--food-products", "quick")
+    assert 'about <span class="kd-up">+35%</span>' in _text("A-I-services--commercial-services-supplies", "quick")
 
 
 def test_the_road_assets_page_gives_highway_infrastructures_jul_sep():
