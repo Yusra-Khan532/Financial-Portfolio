@@ -468,7 +468,7 @@ def _block_text(b: Dict[str, Any], cells: Dict[str, Any]) -> List[str]:
     if k == "timeline":
         return head + [f"- {day(x['date']) or x['date']}: {s(x['what'])}" + (f" {s(x['why'])}" if x.get("why") else "") for x in b["items"]]
     if k == "quote":
-        return head + [f"- \u201c{x['text']}\u201d ({x['speaker']})" for x in b["items"]]
+        return head + [f"- {'On the ' + x['about'] + ': ' if x.get('about') else ''}\u201c{x['text']}\u201d ({x['speaker']})" for x in b["items"]]
     if k == "watch":
         return head + ["- " + s(x["measure"]) + (f" {s(x['why'])}" if x.get("why") else "") + (f" Next: {day(x['date'])}." if x.get("date") else "")
                        for x in b["items"]]
@@ -516,7 +516,7 @@ def schema() -> Dict[str, Any]:
         block("twosides", ["left", "right"], title=text, left=side, right=side),
         block("definition", ["text"], term=text, text=text, formula=text, example=text, source=text),
         block("timeline", ["items"], title=text, items=arr(obj(["date", "what", "source"], date=text, what=text, why=text, source=text), 2, 6)),
-        block("quote", ["items"], items=arr(obj(["text", "speaker", "source"], text=text, speaker=text, source=text), 1, 3)),
+        block("quote", ["items"], items=arr(obj(["text", "speaker", "source"], text=text, speaker=text, source=text, about=text), 1, 3)),
         block("watch", ["items"], title=text, items=arr(obj(["measure"], measure=text, why=text, date=text), 1, 3)),
         block("sources", ["items"], items=arr(obj(["id", "name", "link"], id=text, name=text, date=text, page={"type": "integer"}, link=text), 1, 30)),
         block("followups", ["items"], items=arr(obj(["text"], text=text), 2, 3)),

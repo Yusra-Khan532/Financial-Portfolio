@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tests")]
 from test_writer_company_block import BANK_REG, FIN  # noqa: E402
 
-from finlit.ask import answerabout, answercompare, answerdoc, answerfill, answermove, answerwords  # noqa: E402
+from finlit.ask import answerabout, answeradvice, answercompare, answerdoc, answerfill, answermove, answerwords  # noqa: E402
 
 OUT = ROOT.parent / "docs" / "finlit-ai" / "answer-doc"
 NAMES = (("HDFCBANK", "HDFC Bank", "bank"), ("IDEA", "Vodafone Idea", False), ("ITC", "ITC", False), ("RELIANCE", "Reliance Industries", False),
@@ -37,6 +37,7 @@ def files() -> dict:
     for s, n, ln in (("TITAN", "Titan Company", False), ("DIXON", "Dixon Technologies", False), ("ETERNAL", "Eternal", False), ("RELIANCE", "Reliance Industries", False), ("HDFCBANK", "HDFC Bank", "bank")):
         w = {"symbol": s, "name": n, "lender": ln, **about[s]}
         docs[f"overview-{s.lower()}"], docs[f"change-{s.lower()}"], docs[f"lately-{s.lower()}"] = answerabout.overview(w), answerabout.change(w), answerabout.lately(w, "2026-12-27")
+        docs[f"advice-{s.lower()}"] = answeradvice.advice(w, "Should I buy it now?")
     who["TMCV"] = {"symbol": "TMCV", "name": "Tata Motors Commercial Vehicles", "short": "Tata Motors CV", "lender": False, "fin": held["TMCV"], "ratios": ratios["TMCV"], "industry": "Commercial Vehicles"}
     docs["comparison-maruti-tata-motors-four-things"] = answercompare.compare(
         [who["MARUTI"], who["TMPV"]], "Compare Maruti Suzuki and Tata Motors: business, growth, profitability and debt.",

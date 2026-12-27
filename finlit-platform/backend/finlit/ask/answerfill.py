@@ -18,6 +18,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from . import answerdoc as D
 from . import companyblock as B
 from .answerplan import BLOCKS
+from .reasons import agrees
 
 RESULTS_SRC = "FinLit company report, quarterly results"
 MATERIAL = 0.15                 # a one-off this large against net profit is named on the chart (normalize/statements.MATERIAL_DISCONTINUED)
@@ -546,12 +547,32 @@ REASON_TOPICS = ("operating profit", "sales", "costs", "other income", "bad loan
 TOPIC_OF = {"margin": ("operating profit", "sales", "costs"), "costs": ("costs",), "other income": ("other income",)}
 
 
-def own_words(reasons: Any, found: Sequence[Finding]) -> List[Dict[str, Any]]:
+LINE_OF = {"operating profit": "op", "sales": "rev", "costs": "exp", "other income": "oi", "bad loans": "gnpa"}      # a topic, and FinLit's own line for it
+
+
+def _went(x: _Lines, topic: Any, against: Any) -> Optional[str]:
+    """"up" or "down": which way FinLit's own figure for a topic went against that quarter; None when it is not held or did not move."""
+    key, when = LINE_OF.get(str(topic), ""), {"year": "then", "quarter": "prev"}.get(str(against), "")
+    if not key or not when:
+        return None
+    if key == "gnpa":                              # a filed ratio, not a line of the results: its own change, against the year only
+        c = x.d.cells.get("gnpa.chg") if when == "then" else None
+        d = c.get("value") if c else None
+        return None if not isinstance(d, (int, float)) or not d else "up" if d > 0 else "down"
+    if x.at[when] is None:
+        return None
+    a, b = x.v(key), x.v(key, when)
+    return None if a is None or b is None or a == b else "up" if a > b else "down"
+
+
+def own_words(reasons: Any, found: Sequence[Finding], x: _Lines, symbol: str = "") -> List[Dict[str, Any]]:
     """At most two of the company's own stated reasons for this quarter (ask/reasons.reasons: word for word, dated, with page and link), those on
-    the largest finding first."""
-    held = [w for w in reasons or [] if isinstance(w, dict) and w.get("text") and str(w.get("link") or "").startswith("https://") and D.day(w.get("filed"))]
+    the largest finding first. One that does not say which way, is set against another quarter than the answer, or that FinLit's own figure does not agree with, is never
+    shown."""
+    held = [w for w in reasons or [] if isinstance(w, dict) and w.get("text") and str(w.get("link") or "").startswith("https://") and D.day(w.get("filed")) and w.get("scope") and w.get("against") == {"then": "year", "prev": "quarter"}.get(x.main or "")          # the comparison the answer itself makes
+            and agrees(w, _went(x, w.get("topic"), w.get("against")), w.get("against"), symbol)]
     order = [t for f in found for t in TOPIC_OF.get(f.about, ())]
-    return sorted(held, key=lambda w: order.index(w.get("topic")) if w.get("topic") in order else len(order))[:2]
+    return sorted(held, key=lambda w: (order.index(w.get("topic")) if w.get("topic") in order else len(order), w["scope"] != "company"))[:2]
 
 
 # ------------------------------------------------------------------------------------------------ the table
@@ -880,15 +901,15 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
     moved = bridge(x)
     if moved:
         blocks["bridge"] = moved[0]
-    quotes = own_words(reasons, found)
+    quotes = own_words(reasons, found, x, sym)
     if quotes:
         blocks["quote"] = {"kind": "quote", "title": "What the company said about the quarter", "items": [
-            {"text": w["text"], "speaker": w.get("speaker") or f"{name}'s own document", "source": d.source(str(w.get("kind") or "Company filing"), date=str(w["filed"])[:10], page=w.get("page"), link=w["link"])}
+            {"text": w["text"], "speaker": w.get("speaker") or f"{name}'s own document", **({"about": w["scope"]} if w["scope"] != "company" else {}), "source": d.source(str(w.get("kind") or "Company filing"), date=str(w["filed"])[:10], page=w.get("page"), link=w["link"])}
             for w in quotes]}
     # the reason: the company's own words, else a volume it files, else plainly that the figures do not show it
     volume = next((m for m in measures if VOLUME.search(m["label"]) and (x.d.cells.get(f"{m['key']}.chg") or {}).get("unit") == "pct"), None)
     for f in found:
-        if any(w.get("topic") in TOPIC_OF.get(f.about, ()) for w in quotes):
+        if not f.late and any(w["scope"] == "company" and w.get("topic") in TOPIC_OF.get(f.about, ()) for w in quotes):
             f.text = f.text.replace(UNKNOWN, "the company's own words are below")
         elif volume and UNKNOWN in f.text:
             vid = f"{volume['key']}.by"

@@ -369,7 +369,7 @@ WORDS = "Our margins were lower this quarter due to higher steel prices and laun
 
 
 def reason(text=WORDS, topic="operating profit", link="https://example.com/call.pdf", filed="2026-10-30", **more):
-    return {"text": text, "topic": topic, "kind": "Call transcript", "filed": filed, "page": 2, "link": link, **more}
+    return {"text": text, "topic": topic, "kind": "Call transcript", "filed": filed, "page": 2, "link": link, "scope": "company", "direction": "down", "against": "year", **more}
 
 
 def test_the_company_s_own_reason_is_quoted_with_its_page_and_replaces_the_line_that_none_is_shown():
@@ -380,6 +380,20 @@ def test_the_company_s_own_reason_is_quoted_with_its_page_and_replaces_the_line_
     assert items[0]["text"].startswith("Other income was lower")                          # the largest part of the change is explained first
     assert (src["date"], src["page"], src["link"]) == ("2026-10-30", 2, "https://example.com/call.pdf")
     assert "own words are below" in D.to_text(doc) and "don't show why" not in D.to_text(doc)
+
+
+def test_a_reason_is_quoted_only_when_finlit_s_own_figure_agrees():
+    assert block(results("MARUTI", reasons=[reason()]), "quote")                                        # operating profit fell on the year: they agree
+    for w in (reason(direction="up"), reason(topic="sales"), reason(against="quarter", direction="up"), reason(against=None), reason(direction=None), reason(scope=None)):
+        doc = results("MARUTI", reasons=[w])
+        assert block(doc, "quote") is None and "don't show why" in D.to_text(doc), w                    # sales rose, so a reason for lower sales is dropped
+
+
+def test_a_segment_s_reason_is_told_as_the_segment_s_and_never_as_the_company_s():
+    doc = results("MARUTI", reasons=[reason(scope="Pipes segment")])
+    assert D.validate(doc) == [] and block(doc, "quote")["items"][0]["about"] == "Pipes segment"
+    text = D.to_text(doc)
+    assert "On the Pipes segment: \u201c" in text and "own words are below" not in text and "don't show why" in text
 
 
 def test_a_reason_about_something_else_does_not_claim_to_explain_the_margin():

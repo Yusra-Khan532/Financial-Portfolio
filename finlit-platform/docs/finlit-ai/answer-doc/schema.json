@@ -837,6 +837,10 @@
           "source": {
            "type": "string",
            "minLength": 1
+          },
+          "about": {
+           "type": "string",
+           "minLength": 1
           }
          }
         }

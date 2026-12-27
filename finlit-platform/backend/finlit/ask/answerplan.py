@@ -22,7 +22,7 @@ BLOCKS: Dict[str, Tuple[str, ...]] = {
     "ranking": ("table", "points"),
     "measure": ("table", "chart", "points"),
     "management": ("quote", "table", "points"),
-    "advice": ("table", "twosides", "watch"),
+    "advice": ("twosides", "table", "points", "watch"),
     "howto": ("points",),
     "figure": (),
 }

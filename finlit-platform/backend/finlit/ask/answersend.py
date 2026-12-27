@@ -14,10 +14,10 @@ from typing import Any, AsyncIterator, Awaitable, Callable, Dict, Optional
 
 from starlette.responses import StreamingResponse
 
-from . import answerabout, answercompare, answerdoc, answerfill, answermove, answerplan, companies, explainswitch, reasons, routing
+from . import answerabout, answeradvice, answercompare, answerdoc, answerfill, answerlenders, answermove, answerplan, companies, explainswitch, reasons, routing
 
 log = logging.getLogger("finlit.ask")
-FILLED = ("results", "comparison", "overview", "change", "lately", "move")
+FILLED = ("advice", "results", "comparison", "overview", "change", "lately", "move")
 # held (27 Dec 2026, the coordinator): "why did it move" waits until its Nifty line is proven on the stored index. Off, the text answers alone.
 MOVE_ON = False
 READ_SECONDS = 8.0         # the document's reads, from the start of the answer
@@ -29,9 +29,9 @@ NO_DOC = frozenset({"guard", "refusal", "fixed", "clarify", "facts"})
 KIND_OF = {"Banks": "bank", "Finance": "nbfc"}     # NSE industries whose results are read as a lender's (ask/cards.LENDER_INDUSTRIES)
 
 
-# The company's own words are not read yet (27 Dec 2026): on the coordinator's test ask/reasons.py let through an analyst's words, other
-# quarters' reasons and one segment's as the whole company's. Until its next version tells scope and direction, an answer quotes nobody.
-QUOTES_ON = False
+# The company's own words, on since the reader passed the coordinator's tests (27 Dec 2026): quoted only when FinLit's own figure went the same
+# way against the same quarter (answerfill.own_words).
+QUOTES_ON = True
 
 
 async def next_results(pool: Any, sym: str) -> Optional[str]:
@@ -76,9 +76,9 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         aside = next((w for w in who if w["symbol"] == "TMCV"), None) if split and len(who) > 2 else None
         who = [w for w in who if w is not aside]
         doc = answercompare.compare(who, question, {w["symbol"]: w["next"] for w in who if w["next"]}, split, aside)
-    elif len(syms) == 1 and plan["type"] in ("overview", "change", "lately"):
+    elif len(syms) == 1 and plan["type"] in ("overview", "change", "lately", "advice"):
         c = await _company(gw, syms[0], pool, ratios=True, more=plan["type"])
-        doc = answerabout.change(c) if plan["type"] == "change" else answerabout.overview(c, plan["sides"]) if plan["type"] == "overview" else \
+        doc = answeradvice.advice(c, question) if plan["type"] == "advice" else answerabout.change(c) if plan["type"] == "change" else answerabout.overview(c, plan["sides"]) if plan["type"] == "overview" else \
             answerabout.lately(c, _today().isoformat(), question, c["prices"])
     elif len(syms) == 1 and plan["type"] == "results":
         c = await _company(gw, syms[0], pool, quote=question)
@@ -145,7 +145,7 @@ async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Op
     short = name.replace("Passenger Vehicles", "PV").replace("Commercial Vehicles", "CV")
     if re.fullmatch(r"\w+ \w+ India", short):               # "Maruti Suzuki India" is known without its last word; "Coal India" is not
         short = short.removesuffix(" India")
-    return {"symbol": sym, "name": name, "short": short, "fin": fin, "registry": registry, "lender": KIND_OF.get(industry, False), "industry": industry, "next": nxt,
+    return {"symbol": sym, "name": name, "short": short, "fin": fin, "registry": answerlenders.checked(sym, registry) if industry in KIND_OF else registry, "lender": KIND_OF.get(industry, False), "industry": industry, "next": nxt,
             "ratios": rat, "said": said, "stock": stock, "ownership": own, "events": events, "prices": prices}
 
 

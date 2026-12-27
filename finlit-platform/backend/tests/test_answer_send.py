@@ -196,9 +196,9 @@ async def test_the_company_s_reason_is_read_for_the_quarter_answered_and_reaches
     async def held(pool, sym, end, topics):
         asked.append((sym, str(end)[:10], tuple(topics)))
         return [{"text": "Margins were lower due to higher leaf costs in the cigarettes business", "topic": "operating profit", "kind": "Call transcript",
-                 "filed": "2026-10-30", "page": 3, "link": "https://example.com/c.pdf"}]
+                 "filed": "2026-10-30", "page": 3, "link": "https://example.com/c.pdf", "scope": "company", "direction": "down", "against": "year"}]
     monkeypatch.setattr(S.reasons, "reasons", held)
-    assert S.QUOTES_ON is False                               # off until the reader tells a segment's words, and another quarter's, apart
+    monkeypatch.setattr(S, "QUOTES_ON", False)
 
     async def named(gw, q, limit=2):
         return ["ITC"]
@@ -260,7 +260,7 @@ async def test_tata_motors_is_two_listed_companies_and_both_are_answered(monkeyp
 
 
 @pytest.mark.parametrize("q,typ", [("Tell me about Titan.", "overview"), ("What does Titan do, and how has its business changed over the last five years?", "change"),
-                                   ("What happened with Titan in the last month: results, announcements and news?", "lately")])
+                                   ("What happened with Titan in the last month: results, announcements and news?", "lately"), ("Should I buy Titan now?", "advice")])
 async def test_a_company_over_time_goes_the_whole_way(monkeypatch, q, typ):
     from datetime import date
 
@@ -291,3 +291,21 @@ async def test_a_question_about_a_group_of_shares_is_never_answered_with_the_pag
         return []
     monkeypatch.setattr(S.companies, "named_in", none)
     assert await S.build(GW(), "Why have Indian IT stocks moved the way they have over the last three months?", "TCS") is None
+
+
+async def test_a_lender_s_filed_ratio_is_shown_only_when_it_was_read_by_eye(monkeypatch):
+    from test_answer_compare import FIVE
+    doc = {"kind": "Results filing", "filed": "2026-10-24", "page": 2, "link": "https://example.com/r.pdf"}
+    cells = [{"quarter": q, "periodEnd": e, "value": v, "valueText": f"{v}%", "status": "filed", "document": doc} for q, e, v in (("Q2 FY27", "2026-09-30", 1.2), ("Q2 FY26", "2025-09-30", 1.4))]
+    reg = {"kpis": [{"id": k, "name": n, "unit": "%"} for k, n in (("gnpa", "Gross NPA"), ("nim", "Net interest margin"))], "company": {"kpis": {"gnpa": cells, "nim": cells}}}
+
+    class Bank(GW):
+        async def json(self, path, params=None, **k):
+            return FIVE["HDFCBANK"] if path.endswith("/financials") else reg if "registry" in path else {"industry": "Banks"} if "taxonomy" in path else {"profile": {"name": "A Bank Limited"}}
+    for sym, shown in (("KOTAKBANK", True), ("HDFCBANK", False), ("NOTONLIST", False)):
+        async def named(gw, q, limit=2, sym=sym):
+            return [sym]
+        monkeypatch.setattr(S.companies, "named_in", named)
+        got = await S.build(Bank(), "How were the bank's latest quarterly results?")
+        assert got["type"] == "results" and ("gnpa.now" in got["cells"]) is shown and "nim.now" not in got["cells"]            # Kotak's NIM is not on the list
+    assert sum(len(q) for c in S.answerlenders._read().values() for q in c.values()) == 316
