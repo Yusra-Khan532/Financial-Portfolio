@@ -94,10 +94,11 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
     `tier`, `showcase`: the member's access tier and the companies open to everyone, for the line on what the plan leaves out (answergate); what the
     plan leaves out is already gone from every read."""
     seen: List[Dict[str, Any]] = []
+    whole = tier in ("gold", "all")                        # the access tier (auth/entitlements.TIER_OF), or "all" for an administrator who sees every plan's
 
     async def one(*a: Any, **k: Any) -> Dict[str, Any]:
         c = await _company(*a, **k)
-        c["shut"], c["more"] = tier != "gold" and c["symbol"] not in showcase, tier != "gold" and bool(c.get("more"))
+        c["shut"], c["more"] = not whole and c["symbol"] not in showcase, not whole and bool(c.get("more"))
         seen.append(c)
         return c
     named = [s.upper() for s in await companies.named_in(gw, question, answercompare.MOST + 1)]
@@ -136,7 +137,7 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         else:
             series = await _series(gw, answertopic.asked(question))
             doc = await asyncio.to_thread(answertopic.topic, question, tuple(levels), series)
-            if doc and tier != "gold" and "paid" not in levels:
+            if doc and not whole and "paid" not in levels:
                 doc = answergate.beside(doc, await asyncio.to_thread(answertopic.topic, question, ("free", "paid"), series))
         faults = answerdoc.validate(doc) if doc else []
         if faults:
@@ -144,7 +145,7 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         return answerdoc.with_sources(doc) if doc and not faults else None
     if not named and answersector.asked(question):         # "explain the defence sector": FinLit's own deep report on it
         doc = await asyncio.to_thread(answersector.sector, question, tuple(levels))
-        if doc and tier != "gold" and "paid" not in levels:
+        if doc and not whole and "paid" not in levels:
             doc = answergate.beside(doc, await asyncio.to_thread(answersector.sector, question, ("free", "paid")))
         faults = answerdoc.validate(doc) if doc else []
         if faults:

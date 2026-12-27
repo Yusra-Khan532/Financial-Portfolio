@@ -10,7 +10,7 @@ import pytest
 from finlit.ask import answerdoc as D
 from finlit.ask import answergate as G
 from finlit.ask import answersend as S
-from finlit.auth.entitlements import has, part_of, redact_section, tier_of
+from finlit.auth.entitlements import part_of, redact_section, tier_of
 from finlit.learn.access import DOC_PLAN
 from finlit.learn.search import access_levels
 
@@ -60,7 +60,7 @@ async def asked(q, plan, monkeypatch, showcase=()):
     async def names(gw, syms):
         return {s: ("", {"AAA": "Alpha Jewels", "BBB": "Beta Jewels", "CCC": "Gamma Jewels"}.get(s) or LISTED.get(s, s)) for s in syms}
     monkeypatch.setattr(S.companies, "names_of", names)
-    doc = await S.build(Site(plan, showcase), q, levels=access_levels(DOC_PLAN[plan]), tier="gold" if has(tier_of(plan), "gold") else "basic", showcase=showcase)
+    doc = await S.build(Site(plan, showcase), q, levels=access_levels(DOC_PLAN[plan]), tier=tier_of(plan), showcase=showcase)
     assert doc is not None and D.validate(doc) == [], (q, plan, doc and D.validate(doc))
     return doc
 
@@ -123,6 +123,6 @@ def test_the_line_names_its_plan_and_holds_no_figure():
 async def test_the_api_passes_the_member_s_own_tier(monkeypatch):
     src = (Path(S.__file__).parent / "api.py").read_text()
     call = src[src.index("await answersend.build("):][:400]
-    assert 'tier="gold" if has(ctx.plan, "gold")' in call and "showcase=" in call and "access_levels(doc_plan(ctx))" in call
+    assert 'tier="all" if sees_all(ctx) else ctx.plan' in call and "showcase=" in call and "access_levels(doc_plan(ctx))" in call
     key = src[src.index("def cache_key("):][:1400]
     assert "plan_key(ctx)" in key.split("kind =")[-1]          # the kept answer is one plan's
