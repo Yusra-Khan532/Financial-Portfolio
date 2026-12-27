@@ -102,3 +102,10 @@ and got a company filing; that never happens again), and never the owner's e-mai
 7. **Same organisation, same data, other door: not allowed.** After imf.org refused, its data service; after a BIS statistics page refused, its
    data portal. imf.org and data.imf.org are closed to new requests for every lane; what was read openly before any refusal, kept with its
    hash, may be used (the COFER brief of 21 December 2026, read 06:06 UTC on 27 December).
+   One refusal closes that document, not the site: other IMF documents served at the first request to our own client between the 403 of
+   06:13 and the closure of 06:45 on 27 December stand (K026, K035). From 06:45 the site is closed: no re-reading, not even to check those,
+   so checkers work from the held copies and their hashes.
+8. **A fund's filed scheme document from AMFI's or SEBI's own copy, after the fund house refused it: ALLOWED** when the document is one the
+   house must file and AMFI or SEBI publishes itself, their copy opened at the first request, the page cites it "as published by AMFI" (or
+   SEBI) with its date, and nothing else from the refusing house's site is used, linked as read, or asked again. Never for factsheets,
+   portfolios, notices or marketing pages: those stay closed.
