@@ -1,7 +1,7 @@
 # Fund answer: where it stands (D16, paused 27 Dec 2026, about 09:15 UTC)
 
 PR #2850 (draft, base claude/answer-format), branch claude/fund-answer. Code: backend/finlit/ask/answerfund.py, one hook in answersend.build,
-`page=body.page` in ask/api.py, spread.shares_of / pair_overlap; tests/test_answer_fund.py; 15 samples in docs/finlit-ai/answer-doc/fund-*.json
+`page=body.page` in ask/api.py, spread.shares_of / pair_overlap; tests/test_answer_fund.py; 15 samples in docs/finlit-ai/answer-doc/fund/fund-*.json
 and fund-samples.md.
 
 Done from the coordinator's review of efffb7348: points 1 to 14 (who-holds names the missing houses from the store and the company by name; falls

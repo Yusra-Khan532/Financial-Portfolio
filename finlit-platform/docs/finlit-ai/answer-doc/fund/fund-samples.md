@@ -1,6 +1,6 @@
 # Fund answer: sample documents (27 Dec 2026)
 
-Built by finlit/ask/answerfund.py from FinLit's own reads of 27 Dec 2026 (NAVs of 24 Dec 2026, portfolios of 30 Nov 2026). Each JSON beside this file is one document; below is its plain text (answerdoc.to_text). The two who-holds documents are filled from the 24 fund portfolios read that day, set out as mf_screen_hold rows, with the houses whose portfolios FinLit doesn't hold taken from the fund list of that day; the live answer reads both from the store.
+Built by finlit/ask/answerfund.py from FinLit's own reads of 27 Dec 2026 (NAVs of 24 Dec 2026, portfolios of 30 Nov 2026). Each JSON beside this file (docs/finlit-ai/answer-doc/fund/) is one document; below is its plain text (answerdoc.to_text). The two who-holds documents are filled from the 24 fund portfolios read that day, set out as mf_screen_hold rows, with the houses whose portfolios FinLit doesn't hold taken from the fund list of that day; the live answer reads both from the store.
 
 ## fund-ppfas-flexicap
 
