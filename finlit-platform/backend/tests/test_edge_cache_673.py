@@ -135,7 +135,8 @@ def test_the_page_code_reads_nothing_about_the_visitor():
     src = (ROOT / "backend/finlit/web.py").read_text()
     assert set(re.findall(r'request\.headers\.get\("([a-z-]+)"', src)) == {"user-agent", "accept-encoding"}
     assert src.count("request.headers") == len(re.findall(r'request\.headers\.get\("', src))
-    assert src.count("request.scope") == 1
+    # the second: "/" differs for someone signed in (task #666), whose answer is never a shared one (test_home_page_666.py)
+    assert re.findall(r"edgecache\.(\w+)\(request\.scope", src) == ["page_cache", "signed"] and src.count("request.scope") == 2
     learn = (ROOT / "backend/finlit/learn/site.py").read_text()
     assert set(re.findall(r"request\.(\w+)", learn)) == {"app"} and "Ctx(), record=False" in learn   # a Learn doc as a signed-out reader gets it
 

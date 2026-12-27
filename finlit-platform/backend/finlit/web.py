@@ -164,6 +164,19 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             shell["text"], shell["mtime"] = index.read_text(encoding="utf-8"), m
         return shell["text"]
 
+    home: dict = {"mtime": None, "piece": None}
+
+    def home_piece() -> Optional[dict]:
+        """Task #666: the landing page as the build wrote it, for visitors' "/"; None when the build has none, and "/" is served with its text as before."""
+        try:
+            f = index.parent / "home-page.json"
+            m = f.stat().st_mtime
+            if home["mtime"] != m:
+                home["piece"], home["mtime"] = json.loads(f.read_text(encoding="utf-8")), m
+            return home["piece"] if home["piece"]["css"] and home["piece"]["html"] else None
+        except (OSError, ValueError, KeyError, TypeError):
+            return None
+
     def base_of(request: Request) -> str:
         settings = getattr(request.app.state, "settings", None)
         return getattr(settings, "public_site_url", "") or ""
@@ -577,6 +590,9 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             return FileResponse(index, headers=headers)
         if r.robots == "noindex":
             headers["X-Robots-Tag"] = "noindex, nofollow"
+        if not seo.clean(path) and r.status == 200 and not edgecache.signed(request.scope):   # a member is never sent the visitors' page
+            piece = home_piece()
+            r = seo.home_page(r, piece) if piece else r
         return Response(seo.inject(shell_text(), r), status_code=r.status, media_type="text/html", headers=headers)
 
     async def share_picture(request: Request, p: str) -> Response:

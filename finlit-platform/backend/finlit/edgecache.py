@@ -76,6 +76,11 @@ def _signed(headers: Any) -> bool:
     return any((k == b"cookie" and SESSION_MARK in v) or k == b"authorization" for k, v in headers)
 
 
+def signed(scope: dict) -> bool:
+    """Someone who is (or was) signed in asks: the server must not send them what is for visitors only (task #666, the home page)."""
+    return _signed(scope.get("headers") or ())
+
+
 def page_cache(scope: dict, path: str, page: Any) -> str:
     """The Cache-Control of one page of the site. `page` is its seo.Rendered, or None when the lookup failed and the plain shell is sent."""
     ok = (page is not None and page.status == 200 and page.robots == "index" and shared_route(path)

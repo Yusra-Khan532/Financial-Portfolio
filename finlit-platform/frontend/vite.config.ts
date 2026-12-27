@@ -7,6 +7,9 @@ import { SHARDS, shardOf } from "./src/lib/glossaryShard";
 import { counts } from "./src/lib/glossaryPack";
 import type { Term } from "./src/lib/glossary";
 import { landingFiles, type BuiltFile } from "./src/landing/r926/files";
+import { homePiece } from "./src/landing/r926/homePage";
+import { withFigures } from "./src/landing/r926/figures";
+import { MEDIA_V } from "./src/landing/mediaVersion";
 
 // Build identity: APP_VERSION / GIT_COMMIT (set by the Docker build, which has no .git) -> git short sha -> timestamp.
 // It is compiled into the bundle (__APP_VERSION__) and written to dist/version.json, which the server sends with no-cache.
@@ -53,6 +56,23 @@ const themeInit = (): Plugin => {
   };
 };
 
+// Task #666: the landing page's markup and its style sheet's address, for the server to send with "/" (src/landing/r926/homePage.ts).
+const homePage = (): Plugin => {
+  let base = "/";
+  return {
+    name: "finlit-home-page",
+    configResolved(c) { base = c.base; },
+    generateBundle: {
+      order: "post",
+      handler(_o, bundle) {
+        const page = readFileSync(new URL("./src/landing/r926/page.html", import.meta.url), "utf8");
+        const html = withFigures(page, { TOUR_SRC: `/landing/finlit-tour-light-720p.mp4${MEDIA_V}`, TOUR_POSTER: "/landing/finlit-tour-light-poster.webp", V: MEDIA_V });
+        this.emitFile({ type: "asset", fileName: "home-page.json", source: JSON.stringify(homePiece(bundle as unknown as Record<string, BuiltFile>, base, html)) });
+      },
+    },
+  };
+};
+
 // One API for the browser, two backends behind it (matches the AWS application routing):
 //   research service  -> /api/stocks/*, /api/screener/*, /api/results/*, /api/health, /api/auth/*, /api/me/*, /api/admin/*   (finlit-platform/backend)
 //   site backend      -> everything else under /api, plus /api/stocks/admin/*   (site-api/backend)
@@ -91,7 +111,7 @@ const INLINE_SHARED_BYTES = 32 * 1024;
 
 export default defineConfig({
   base: process.env.VITE_BASE || "/",
-  plugins: [react(), versionFile(), themeInit(), glossaryParts()],
+  plugins: [react(), versionFile(), themeInit(), homePage(), glossaryParts()],
   define: { __APP_VERSION__: JSON.stringify(version), __BUILT_AT__: JSON.stringify(builtAt) },
   server: { port: 5173, proxy },
   preview: { port: 4173, proxy },

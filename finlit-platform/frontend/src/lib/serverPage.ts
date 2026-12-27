@@ -23,7 +23,7 @@ function ownText(doc: Document): boolean {
 /** Called once in main.tsx, before the app replaces #root. */
 export function keepServerPage(doc: Document = document): void {
   const main = doc.querySelector<HTMLElement>("#root > main[data-seo]");
-  kept = main && ownText(doc) ? { path: norm(doc.location.pathname), title: doc.title.replace(/\s*\|\s*FinLit\s*$/, "").trim(), node: main.cloneNode(true) as HTMLElement } : null;
+  kept = main && !main.hasAttribute("data-home") && ownText(doc) ? { path: norm(doc.location.pathname), title: doc.title.replace(/\s*\|\s*FinLit\s*$/, "").trim(), node: main.cloneNode(true) as HTMLElement } : null;
 }
 
 /** The server's copy of this address, if the visit started here; null on any other page. */

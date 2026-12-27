@@ -15,7 +15,7 @@ import json
 import re
 import time
 from urllib.parse import quote
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from html.parser import HTMLParser
 from datetime import date
 from functools import lru_cache
@@ -2506,6 +2506,19 @@ _ROOT = '<div id="root"></div>'
 EMAIL_OFF, EMAIL_ON = "<!--email_off-->", "<!--/email_off-->"
 
 
+def home_page(r: Rendered, piece: Dict[str, Any]) -> Rendered:
+    """Task #666, a trial (NOT IN USE: the owner chose on 27 Dec 2026 to keep the opening logo on the home page, for visitors too). The home page a visitor is sent is the landing page itself (the build's dist/home-page.json), on screen before the app has started, in place
+    of a text about it that nobody saw. The page has its own one H1. The links to the site's parts stay, visible under it until the footer is there: a
+    crawler that runs no scripts has them from nowhere else. The app takes the same elements over (frontend landing/r926/homePage.ts)."""
+    links = r.body[r.body.index('<nav aria-label="Main pages">'):].removesuffix("</main>")
+    # what FinLit Ventures is, in the site's own words (the ones the About page, the JSON-LD and llms.txt say): most of the landing page is about its tools
+    about = "".join(f"<p>{_e(x)}</p>" for x in (ABOUT_FIRST, DISAMBIGUATION, PUBLIC[""].description))
+    more = "".join(f'<li><a href="/{k}">{_e(PUBLIC[k].h1)}</a></li>' for k in ("about", "plans"))
+    links = f'<h2>What is FinLit Ventures?</h2>{about}<ul>{more}</ul>' + links.replace(f'<li><a href="/about">{_e(PUBLIC["about"].crumb)}</a></li>', "", 1)
+    css = "".join(f'<link rel="stylesheet" crossorigin href="{_e(str(u))}">' for u in piece["css"])
+    return replace(r, head=r.head + css, body=f'<main data-seo="1" data-home="1"><div class="hh" data-text-asis="">{piece["html"]}</div><div class="home-links">{links}</div></main>')
+
+
 def inject(index_html: str, r: Rendered) -> str:
     """The app shell with this page's head and content. Everything the shell already says about the page is replaced, so there is one title, one description, one set of tags."""
     page = _TITLE.sub("", index_html, count=1)
@@ -2513,6 +2526,8 @@ def inject(index_html: str, r: Rendered) -> str:
     page = page.replace("</head>", r.head + "\n</head>", 1)
     if r.body and _ROOT in page:
         page = page.replace(_ROOT, f'<div id="root">{EMAIL_OFF}{r.body}{EMAIL_ON}</div>', 1)
+        if 'data-home="1"' in r.body[:60]:   # the landing page's styles ask for this class; the app adds and removes it as it opens and leaves the page
+            page = page.replace("<html ", '<html class="lp926" ', 1)
     return page
 
 

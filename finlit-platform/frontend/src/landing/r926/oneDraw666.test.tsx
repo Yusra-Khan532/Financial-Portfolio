@@ -59,6 +59,6 @@ describe("the first draw", () => {
     expect(done).toHaveBeenCalledOnce();
   });
   it("only the landing page waits", () => {
-    expect(readFileSync(resolve(__dirname, "../../main.tsx"), "utf8")).toContain("if (onLanding()) void landingReady().then(draw); else draw();");
+    expect(readFileSync(resolve(__dirname, "../../main.tsx"), "utf8")).toContain("if (onLanding()) void (home ? landingReady(undefined, 60_000) : landingReady()).then(draw); else draw();");
   });
 });
