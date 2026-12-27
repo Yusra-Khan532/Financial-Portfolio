@@ -161,23 +161,40 @@ def test_nothing_read_is_no_document_and_asks_are_told_apart():
     assert AF.asked_words("Has the auditor resigned or qualified the accounts recently?") == "auditor"
 
 
-def _paints(n=4):
+def _paints(n=4, main=None, basis="consolidated"):
     rows = [("ASIANPAINT", "Asian Paints", 33000.0), ("BERGEPAINT", "Berger Paints", 11500.0), ("KANSAINER", "Kansai Nerolac", 7800.0),
             ("INDIGOPNTS", "Indigo Paints", 1300.0), ("SHALPAINTS", "Shalimar Paints", 600.0)][:n]
-    return {"symbol": "ASIANPAINT", "name": "Asian Paints", "short": "Asian Paints",
-            "group": {"name": "listed paint makers", "rows": [{"symbol": s, "name": nm, "revenue_cr": v, "period": "FY26"} for s, nm, v in rows]}}
+    return {"symbol": "ASIANPAINT", "name": "Asian Paints", "short": "Asian Paints", "main": main or {"held": False},
+            "group": {"industry": "Paints", "rows": [{"symbol": s, "name": nm, "revenue_cr": v, "period": "FY26",
+                                                      "basis": basis if s == "INDIGOPNTS" else "consolidated"} for s, nm, v in rows]}}
 
 
 def test_market_share_is_said_not_held_first_then_the_share_of_the_listed_group_named_so():
     doc = AF.market_share(_paints(), "What is Asian Paints' market share, and how has it changed?")
     assert D.validate(doc) == [], D.validate(doc)
-    v = doc["blocks"][0]["text"]
-    assert v.startswith("FinLit doesn't hold Asian Paints's market share") or v.startswith("FinLit doesn't hold Asian Paints' market share")
-    assert "Among FinLit's 4 listed paint makers" in D.to_text(doc) and "not of the whole market" in D.to_text(doc)
-    assert "whole revenue from operations" in D.to_text(doc) and "other businesses included" in D.to_text(doc)
-    assert "FinLit can't tell how much of each company's revenue comes from other businesses" in D.to_text(doc)
+    v, t = doc["blocks"][0]["text"], D.to_text(doc)
+    assert v.startswith("FinLit doesn't hold Asian Paints' market share")
+    assert "Among the 4 listed companies FinLit covers in Paints, Asian Paints had" in t and "not of the whole market" in t
+    assert "whole revenue from operations" in t and "other businesses included" in t
+    assert "FinLit holds no segment table for Asian Paints, so its whole revenue is counted" in t
     alone = AF.market_share(_paints(2), "market share?")
     assert D.validate(alone) == [] and [b["kind"] for b in alone["blocks"]] == ["verdict", "scope", "nothold", "sources", "followups"]
+
+
+def test_a_company_of_several_businesses_gets_no_group_share_and_its_own_accounts_are_named():
+    many = AF.market_share(_paints(main={"held": True, "share": 52.7, "segment": "Decorative", "label": "FY26"}), "market share?")
+    assert D.validate(many) == [] and "Among" not in D.to_text(many) and "has several businesses" in D.to_text(many)
+    assert many["blocks"][-1]["items"][0]["text"] == "What are Asian Paints' business segments and how much does each bring in?"
+    unknown = AF.market_share(_paints(main={"held": True, "share": None, "segment": None, "label": "FY26"}), "market share?")
+    assert "Among" not in D.to_text(unknown)
+    one = AF.market_share(_paints(main={"held": True, "share": 88.0, "segment": "Decorative", "label": "FY26"}, basis="standalone"), "market share?")
+    t = D.to_text(one)
+    assert D.validate(one) == [] and "Decorative brought in most of Asian Paints' segment revenue in FY26." in t
+    assert "FinLit holds Indigo Paints's own accounts only" in t or "FinLit holds Indigo Paints' own accounts only" in t
+    assert AF.main_part({"mix": {"business": {"years": ["FY26", "FY25"], "segments": [
+        {"segment": "A", "years": [{"revenueCr": 90.0, "basis": "consolidated"}, {"revenueCr": 80.0, "basis": "consolidated"}]},
+        {"segment": "B", "years": [{"revenueCr": 10.0, "basis": "consolidated"}, {"revenueCr": 9.0, "basis": "consolidated"}]}]}}})["share"] == 90.0
+    assert AF.main_part(None) == {"held": False}
 
 
 def test_pay_against_the_median_is_not_held_and_says_where_it_is_printed():
@@ -591,16 +608,18 @@ def test_the_listed_group_is_whole_on_one_year_and_one_basis_or_there_is_none(mo
     monkeypatch.setattr(S, "_read", read)
     monkeypatch.setattr(S, "_listed", listed)
     group = asyncio.run(S._peer_group(None, pool, "RELIANCE"))
-    assert group["name"] == "listed companies in Refineries & Marketing" and [r["symbol"] for r in group["rows"]] == ["RELIANCE", "IOC", "BPCL", "HINDPETRO"]
+    assert group["industry"] == "Refineries & Marketing" and [r["symbol"] for r in group["rows"]] == ["RELIANCE", "IOC", "BPCL", "HINDPETRO"]
     doc = AF.market_share({"symbol": "RELIANCE", "name": "Reliance Industries", "short": "Reliance", "group": group}, "What is Reliance's market share?")
-    assert D.validate(doc) == [] and "Among FinLit's 4 listed companies in Refineries & Marketing, Reliance had 36.5% of their revenue in FY26." in D.to_text(doc)
-    for broken in ({**fins, "BPCL": _fin(500000.0, basis="standalone")}, {**fins, "IOC": _fin(860000.0, period="FY25")}, {**fins, "HINDPETRO": None}):
+    assert D.validate(doc) == [] and "Among the 4 listed companies FinLit covers in Refineries & Marketing, Reliance had 36.5% of their revenue in FY26." in D.to_text(doc)
+    fins["BPCL"] = _fin(500000.0, basis="standalone")                                         # its own accounts only: counted, and named
+    assert [r["basis"] for r in asyncio.run(S._peer_group(None, pool, "RELIANCE"))["rows"]] == ["consolidated", "consolidated", "standalone", "consolidated"]
+    for broken in ({**fins, "IOC": _fin(860000.0, period="FY25")}, {**fins, "HINDPETRO": None}, {**fins, "BPCL": {"meta": {}, "yearly": {}}}):
         fins.clear()
         fins.update(broken)
         assert asyncio.run(S._peer_group(None, pool, "RELIANCE")) is None                     # one company short: no group, never a part of one
     assert asyncio.run(S._peer_group(None, _Pool(pool.rows[:3]), "RELIANCE")) is None          # under four
     part = {"symbol": "RELIANCE", "name": "Reliance Industries", "short": "Reliance",
-            "group": {"name": "x", "rows": [*group["rows"][:3], {**group["rows"][3], "period": "FY25"}]}}
+            "group": {"industry": "x", "rows": [*group["rows"][:3], {**group["rows"][3], "period": "FY25"}]}}
     assert "Among" not in AF.market_share(part)["blocks"][0]["text"]                         # the builder, too, never shares out a part
 
 
@@ -653,3 +672,43 @@ def test_on_a_page_the_send_path_answers_for_the_page_only_when_it_is_meant(monk
     assert asked == []
     asyncio.run(S.build(None, "How volatile is the stock?", page_symbol="DIXON"))
     assert asked == ["volatility"]
+
+
+def test_the_group_is_read_three_at_a_time_and_kept_a_day_by_industry(monkeypatch):
+    import asyncio
+    import json as js
+
+    from finlit.ask import answersend as S
+    pool = _Pool([{"symbol": s, "basic_industry": "Refineries & Marketing"} for s in ("RELIANCE", "IOC", "BPCL", "HINDPETRO", "MRPL")])
+    now, most, reads = [0], [0], []
+
+    async def read(_gw, path, *_):
+        reads.append(path)
+        now[0] += 1
+        most[0] = max(most[0], now[0])
+        await asyncio.sleep(0.01)
+        now[0] -= 1
+        return _fin(1000.0)
+
+    async def listed(_gw, s):
+        return s.title()
+
+    class Redis:
+        kept = {}
+
+        async def get(self, k):
+            return self.kept.get(k)
+
+        async def set(self, k, v, ex=None):
+            self.kept[k] = (v, ex)
+            return True
+    redis = Redis()
+    gw = type("G", (), {"app": type("A", (), {"state": type("St", (), {"store": type("So", (), {"redis": redis})()})()})()})()
+    monkeypatch.setattr(S, "_read", read)
+    monkeypatch.setattr(S, "_listed", listed)
+    group = asyncio.run(S._peer_group(gw, pool, "RELIANCE"))
+    assert most[0] <= 3 and len(reads) == 5
+    (k, (v, ex)), = redis.kept.items()
+    assert k == "ask:facts:group:v1:refineries-marketing" and ex == 86400 and js.loads(v) == group
+    redis.kept[k] = v
+    assert asyncio.run(S._peer_group(gw, pool, "RELIANCE")) == group and len(reads) == 5      # kept: no read again

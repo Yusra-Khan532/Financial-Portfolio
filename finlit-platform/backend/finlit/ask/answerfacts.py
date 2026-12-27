@@ -779,35 +779,61 @@ PAY = re.compile(r"\b(?:ceo|md|managing director|chief executive|chairman|direct
 PEERS_MIN = 4                                 # a share of the listed group only among four companies or more (the coordinator, 27 Dec 2026)
 
 
+MAIN_MIN = 75.0                              # a listed group's share only for a company whose largest segment is three-quarters of its revenue
+
+
+def main_part(body: Any) -> Dict[str, Any]:
+    """What the company's own newest segment table says of how much of it is one business: {"held": False} with no segment table read;
+    {"held": True, "share": percent of the segments' revenue in the largest, or None when a segment read before is blank now, "segment",
+    "label"}. Pure: tested."""
+    part = (((body or {}).get("mix") or {}).get("business") or {}) if isinstance(body, dict) else {}
+    ch = _choose(part)
+    if not ch:
+        return {"held": False}
+    key, i, label, basis = ch
+    got = _pick(part.get("segments") or [], key, i, basis if basis == "consolidated" else None)
+    before = _year_before(label, part.get(key) or [])
+    j = (part.get(key) or []).index(before) if before else None
+    was = {nm for nm, _ in _pick(part.get("segments") or [], key, j, None)} if j is not None else set()
+    if was - {nm for nm, _ in got}:                        # a segment read the year before is blank now: its share can't be told
+        return {"held": True, "share": None, "segment": None, "label": label}
+    total = sum(float(c["revenueCr"]) for _, c in got)
+    top = max(got, key=lambda g: g[1]["revenueCr"])
+    return {"held": True, "share": round(100.0 * float(top[1]["revenueCr"]) / total, 1) if total > 0 else None, "segment": top[0], "label": label}
+
+
 def market_share(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
-    """COM-05: market share is not held, said first; then the company's share of the revenue of the listed companies FinLit groups with it,
-    named exactly that and worked from the revenue cells shown, the same year for all. `who["group"]`: {"name" ("listed paint makers"),
-    "rows": [{symbol, name, revenue_cr, period, link, basis, main_share (the percent of its revenue from this business, when its segments say)}]}. Without a group of at least PEERS_MIN on one year, the not-held answer alone."""
+    """COM-05: market share is not held, said first; then the company's share of the revenue of the listed companies FinLit covers in its
+    industry, named exactly that and worked from the revenue cells shown, the same year for all. Only for a company that is mostly that one
+    business: its own newest segment table shows its largest segment at MAIN_MIN or more, or no segment table is held (then said); a company
+    of several businesses gets the not-held answer with its segments as the next question. `who["group"]`: {"industry", "rows": [{symbol, name,
+    revenue_cr, period, link, basis}]} (the group's accounts where filed, else the company's own); `who["main"]`: main_part() of its mix."""
     sym, name, short = who["symbol"], who["name"], who.get("short") or who["name"]
     group = who.get("group") if isinstance(who.get("group"), dict) else {}
+    main = who.get("main") if isinstance(who.get("main"), dict) else {"held": False}
     doc = F._Doc(sym)
-    gname = str(group.get("name") or "listed peers")                                                                    # type: ignore[union-attr]
+    industry = str(group.get("industry") or "its industry")                                                             # type: ignore[union-attr]
     every = list(group.get("rows") or [])                                                                                # type: ignore[union-attr]
-    rows = [r for r in every if _num(r.get("revenue_cr")) and r["revenue_cr"] > 0 and r.get("period")]
+    rows = [r for r in every if _num(r.get("revenue_cr")) and r["revenue_cr"] > 0 and r.get("period") and r.get("basis") in D.BASES]
     year = max((r["period"] for r in rows), default=None, key=lambda p: (len(str(p)), str(p)))
     rows = [r for r in rows if r["period"] == year]
-    # one basis for all: the group's (consolidated) where held, else every company's own
-    basis = "consolidated" if any(r.get("basis") == "consolidated" for r in rows) else (rows[0].get("basis") if rows else None)
-    rows = [r for r in rows if r.get("basis") == basis] if basis else rows
-    if len(rows) != len(every):                            # the whole group on one year and one basis, or no group: a part would be a wrong share
+    if len(rows) != len(every):                            # the whole group on one year, or no group: a part would be a wrong share
         rows = []
     mine = next((r for r in rows if r.get("symbol") == sym), None)
+    several = main.get("held") and (main.get("share") is None or main["share"] < MAIN_MIN)
     not_held = (f"FinLit doesn't hold {F.whose(short)} market share: that needs the whole market's figures, unlisted companies' included, and "
                 "FinLit holds only the listed companies'.")
-    if not mine or len(rows) < PEERS_MIN:
+    if not mine or len(rows) < PEERS_MIN or several:
         src = doc.source(f"FinLit company report, {name}", link=f"/stocks/{sym}")
-        return _finish("figure", sym, name, doc, not_held, f"About {name}.", [{"kind": "nothold", "text": "Some markets have an official "
-                       "count, kept by the body that collects it; FinLit doesn't hold those counts.", "source": src}],
-                       (f"How were {F.whose(short)} latest results?", f"Who are {F.whose(short)} peers?", f"How has {short} changed over the last five years?"))
+        follow = ((f"What are {F.whose(short)} business segments and how much does each bring in?",) if several else ()) + \
+            (f"How were {F.whose(short)} latest results?", f"Who are {F.whose(short)} peers?", f"How has {short} changed over the last five years?")
+        text = (f"{short} has several businesses, so its revenue beside a group's would not be a share of one market; its segments show how much "
+                "each brings in." if several else "Some markets have an official count, kept by the body that collects it; FinLit doesn't hold those counts.")
+        return _finish("figure", sym, name, doc, not_held, f"About {name}.", [{"kind": "nothold", "text": text, "source": src}], follow[:3])
     cids = []
     for i, r in enumerate(sorted(rows, key=lambda r: -r["revenue_cr"])):
         sid = doc.source(f"FinLit company report, yearly results, {r.get('name') or r['symbol']}", link=r.get("link") or f"/stocks/{r['symbol']}#financials")
-        cids.append((r, doc.put(f"r.{i}", D.cell(round(float(r["revenue_cr"]), 1), "inr_cr", year, sid, basis if basis in D.BASES else None))))
+        cids.append((r, doc.put(f"r.{i}", D.cell(round(float(r["revenue_cr"]), 1), "inr_cr", year, sid, r["basis"]))))
     doc.put("r.n", D.cell(len(rows), "count", year, doc.cells[cids[0][1]]["source"]))
     doc.put("r.total", D.derive("sum", "the group's revenue added up", [c for _, c in cids], doc.cells, "inr_cr", year))
     table_rows = []
@@ -817,20 +843,23 @@ def market_share(who: Mapping[str, Any], question: str = "") -> Optional[Dict[st
                                                      "share": {"cell": s} if doc.cells[s]["value"] >= UNDER else {"text": LITTLE}}})
         if r is mine:
             my_share = s
-    verdict = not_held + f" Among FinLit's {{r.n}} {gname}, {short} had {{{my_share}}} of their revenue in {year}."
-    table = {"kind": "table", "title": f"Share of the revenue of FinLit's {{r.n}} {gname}, {year}", "columns": [
+    verdict = not_held + f" Among the {{r.n}} listed companies FinLit covers in {industry}, {short} had {{{my_share}}} of their revenue in {year}."
+    table = {"kind": "table", "title": f"Share of the revenue of the {{r.n}} listed companies FinLit covers in {industry}, {year}", "columns": [
         {"key": "co", "label": "Company", "type": "text", "priority": 1}, {"key": "rev", "label": "Revenue", "type": "money", "priority": 1},
         {"key": "share", "label": "Share of the group", "type": "percent", "priority": 1}], "rows": table_rows[:ROWS]}
     if mine not in [r for r, _ in cids[:ROWS]]:
         table["rows"] = table_rows[:ROWS - 1] + [next(t for (r, _), t in zip(cids, table_rows) if r is mine)]
-    said = {"consolidated": "the whole group's, subsidiaries included", "standalone": "each company's own, without its subsidiaries"}.get(str(basis), "as each reported it")
-    other = [r.get("name") or r["symbol"] for r in rows if _num(r.get("main_share")) is not None and r["main_share"] < 50]
-    known = all(_num(r.get("main_share")) is not None for r in rows)
-    mix_line = (f" Most of {' and '.join(other)}'s revenue is from other businesses, which makes its share larger than its {gname[:-1] if gname.endswith('s') else gname} business." if other
-                else "" if known else " FinLit can't tell how much of each company's revenue comes from other businesses, so a company with a large other business looks bigger here than it is.")
+    own = [r.get("name") or r["symbol"] for r in rows if r["basis"] == "standalone"]
     scope = (f"A share of the listed companies' revenue, not of the whole market. Each company's whole revenue from operations for {year}, other "
-             f"businesses included, on one basis for all: {said}.")
-    return _finish("measure", sym, name, doc, verdict, scope, [table, {"kind": "howtoread", "text": ("Unlisted makers and imports are not in it." + mix_line).strip()},
+             "businesses included: the group's, subsidiaries included, where it files group accounts" + (", else the company's own." if own else "."))
+    notes = ["Unlisted makers and imports are not in it."]
+    if own:
+        notes.append(f"FinLit holds {F.whose(' and '.join(own))} own accounts only, so {'its' if len(own) == 1 else 'their'} revenue here is without any subsidiaries.")
+    if not main.get("held"):
+        notes.append(f"FinLit holds no segment table for {short}, so its whole revenue is counted; FinLit's industry classification is all it knows of its businesses.")
+    else:
+        notes.append(f"{main['segment']} brought in {about_part(main['share'])} of {F.whose(short)} segment revenue in {main['label']}.")
+    return _finish("measure", sym, name, doc, verdict, scope, [table, {"kind": "howtoread", "text": " ".join(notes)},
                                                                {"kind": "nothold", "text": "How the share moved over the years needs the same "
                    "group each year; a company that listed or merged changes the group, so FinLit sets out only the latest year."}],
                    (f"How were {F.whose(short)} latest results?", f"How has {short} changed over the last five years?", f"Who owns {short}?"))
