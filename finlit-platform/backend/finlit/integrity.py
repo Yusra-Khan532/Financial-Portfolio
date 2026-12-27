@@ -68,7 +68,13 @@ def check_basis(ours_latest: Any, provider_latest: Any, slack_days: int = 10) ->
 
 
 def check_identities(table: Dict[str, Any], lender: bool = False) -> List[str]:
-    """Problems in a profit-and-loss table ({'periods': [...], 'rows': {key: [...]}}), newest period first: the profit before tax, the operating profit
+    """The problems read_identities() finds in a profit-and-loss table, newest period first."""
+    return [x for y in read_identities(table, lender) for x in y["problems"]]
+
+
+def read_identities(table: Dict[str, Any], lender: bool = False) -> List[Dict[str, Any]]:
+    """Each period of a profit-and-loss table as {period, layout, problems, notChecked}: `notChecked` is the reason its sums could not be read (then it is
+    neither right nor wrong), else None. The table ({'periods': [...], 'rows': {key: [...]}}), newest period first: the profit before tax, the operating profit
     and the sign of the EPS. Corrected 27 Dec 2026 (task #675): the rule took revenue less expenses for the operating profit, but the expenses of a results
     statement include finance costs and depreciation and FinLit's operating profit is struck before them (normalize/statements.py), so every company with
     heavy interest or depreciation was reported.
@@ -80,9 +86,10 @@ def check_identities(table: Dict[str, Any], lender: bool = False) -> List[str]:
     Two statements have a line the stored table does not hold, so they are held to what can be said:
       a bank      (a lender without a depreciation line) operating profit is before provisions, which are in the expenses but not listed: it may not be
                   under total income - expenses (less WRITE_BACK), nor over total income - interest; profit before tax ties within BANK_TOLERANCE
-      an insurer  (total income is its revenue, no other income, no operating profit) the policyholders' surplus is not listed: only the EPS sign is read
-    Each sum must hold within the rounding of its lines."""
-    rows, periods, out = (table or {}).get("rows") or {}, (table or {}).get("periods") or [], []
+      an insurer  (total income is its revenue, no other income, no operating profit) the policyholders' surplus is not listed: not checked, but for the EPS sign
+    Each sum must hold within the rounding of its lines. A period without the lines a sum needs is not checked, with the reason."""
+    rows, periods = (table or {}).get("rows") or {}, (table or {}).get("periods") or []
+    years: List[Dict[str, Any]] = []
 
     def col(k: str, i: int) -> Optional[float]:
         a = rows.get(k) or []
@@ -93,7 +100,7 @@ def check_identities(table: Dict[str, Any], lender: bool = False) -> List[str]:
         return abs(a - b) <= ROUNDING + IDENTITY_TOLERANCE * abs(base)
 
     for i in range(len(periods) - 1, -1, -1):
-        per = periods[i]
+        per, out, sums = periods[i], [], 0
         rev, exp, op, eps, np_ = col("revenue", i), col("expenses", i), col("operating_profit", i), col("eps", i), col("net_profit", i)
         fin, dep, other, exc = (col(k, i) or 0.0 for k in ("finance_costs", "depreciation", "other_income", "exceptional_items"))
         income, pbt = col("total_income", i), col("profit_before_tax", i)
@@ -103,6 +110,7 @@ def check_identities(table: Dict[str, Any], lender: bool = False) -> List[str]:
             income = rev + other
         outside = False
         if None not in (income, exp, pbt) and not insurer:
+            sums += 1
             due = income - exp + exc
             if bank and abs(pbt - due) <= BANK_TOLERANCE * abs(income):
                 pass
@@ -111,6 +119,8 @@ def check_identities(table: Dict[str, Any], lender: bool = False) -> List[str]:
                 if not outside:
                     out.append(f"{per}: profit before tax {pbt:g} but total income {income:g} less expenses {exp:g} and exceptional items {exc:g} is {due:.2f}"
                                + (" (none are listed)" if col("exceptional_items", i) is None else ""))
+        if op is not None and exp is not None and (rev or bank):
+            sums += 1
         if bank and op is not None and not any(ties(op, (rev or 0.0) - exp + dep + x, rev or 0.0) for x in (fin, 0.0)):
             low, high = income - exp, income - fin
             if not (low - ROUNDING - WRITE_BACK * abs(income) <= op <= high + ROUNDING):
@@ -123,7 +133,22 @@ def check_identities(table: Dict[str, Any], lender: bool = False) -> List[str]:
                 out.append(f"{per}: operating profit {op:g} but revenue {rev:g} less expenses {exp:g}{parts} is {due:.2f}{twice}")
         if eps and np_ and (eps > 0) != (np_ > 0):
             out.append(f"{per}: EPS {eps:g} has the opposite sign to profit {np_:g}")
-    return out
+        why = None
+        if insurer:
+            why = "an insurer's statement: the policyholders' surplus is not stored"
+        elif not sums:
+            why = "no expenses are stored" if exp is None else "neither a profit before tax nor an operating profit is stored to compare"
+        layout = "insurer" if insurer else "bank" if bank else "not known" if why else "outside" if outside else "lender" if lender else "ordinary"
+        years.append({"period": per, "layout": layout, "problems": out, "notChecked": why})
+    return years
+
+
+def identities_line(years: List[Dict[str, Any]]) -> Tuple[Optional[str], Optional[str]]:
+    """(the problem of one company in one line, why some of its periods were not checked). A company with no period checked and no problem has the second only."""
+    found = [x for y in years for x in y["problems"]]
+    left = [y for y in years if y["notChecked"]]
+    return ((found[0] + (f" (and {len(found) - 1} more)" if len(found) > 1 else "")) if found else None,
+            (f"{len(left)} of {len(years)} years: {left[0]['notChecked']}" if left else None))
 
 
 def check_declared(declared_on: Optional[date], quarter_end: Optional[date], stored_latest: Any, today: date, grace: int = DECLARED_GRACE_DAYS) -> Optional[str]:
@@ -245,6 +270,7 @@ async def audit(store, client, sample: int = SAMPLE, today: Optional[date] = Non
         except Exception as exc:   # the declarations feed is optional for the rest of the audit
             log.warning("integrity: declared check skipped (%s)", type(exc).__name__)
         picks, cursor = await _next_sample(conn, sample)
+    unread: List[str] = []       # companies with periods the profit-and-loss check could not read, and why
     for sym, statement in picks:
         async with store.pool.acquire() as conn:
             fin = await conn.fetchval("SELECT body FROM snapshots WHERE symbol = $1 AND statement = $2 AND section = 'financials'", sym, statement)
@@ -262,10 +288,16 @@ async def audit(store, client, sample: int = SAMPLE, today: Optional[date] = Non
             if w:
                 res["risk"][1].append(f"{sym}: {w}")
         if ypl:
-            res["identities"][0] += 1
-            found = check_identities(ypl, lender=bank == "true")
-            if found:     # one line a company: the message counts companies
-                res["identities"][1].append(f"{sym} {found[0]}" + (f" (and {len(found) - 1} more)" if len(found) > 1 else ""))
+            years = read_identities(ypl, lender=bank == "true")
+            problem, left = identities_line(years)
+            if problem or any(not y["notChecked"] for y in years):     # a company none of whose years could be read is not "fine"
+                res["identities"][0] += 1
+            if problem:     # one line a company: the message counts companies
+                res["identities"][1].append(f"{sym} {problem}")
+            if left:
+                unread.append(f"{sym} {left}")
+        else:
+            unread.append(f"{sym}: no yearly profit and loss is stored")
         path, params, timeout = bundle_requests(sym, statement)["pl_quarterly"]
         try:
             theirs = latest_period_end(await client.get(path, params, timeout))
@@ -277,6 +309,9 @@ async def audit(store, client, sample: int = SAMPLE, today: Optional[date] = Non
         if w:
             res["basis"][1].append(f"{sym}: {w}")
     checks = [make_check(k, v[0], v[1]) for k, v in res.items()]
+    if unread:
+        c = next(c for c in checks if c["key"] == "identities")
+        c["notChecked"], c["message"] = unread, f"{c['message']} Not checked, in part or whole: {len(unread)} (for example {unread[0]})."
     out = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "level": overall(checks), "sampled": len(picks), "checks": checks}
     async with store.pool.acquire() as conn:
         await _meta_set(conn, META_LAST, out)

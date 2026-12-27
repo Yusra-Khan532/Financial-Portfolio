@@ -75,6 +75,19 @@ def test_a_wrong_insurer_is_caught_by_the_sign_of_its_eps_only():
     assert ig.check_identities(pl(**{**INSURER, "eps": -5.0})) and ig.check_identities(pl(**{**INSURER, "profit_before_tax": 10.0})) == []
 
 
+def test_a_period_that_cannot_be_read_is_not_checked_neither_right_nor_wrong():
+    ins = ig.read_identities(pl(**INSURER))[0]
+    assert (ins["layout"], ins["problems"]) == ("insurer", []) and "policyholders" in ins["notChecked"]
+    bare = ig.read_identities(pl(revenue=100.0, net_profit=9.0))[0]
+    assert (bare["layout"], bare["problems"], bare["notChecked"]) == ("not known", [], "no expenses are stored")
+    half = ig.read_identities(pl(revenue=100.0, expenses=80.0))[0]
+    assert half["notChecked"].startswith("neither a profit before tax nor an operating profit")
+    assert [ig.read_identities(pl(**x), lender=y)[0]["layout"] for x, y in ((INSIDE, False), (OUTSIDE, False), (LENDER, True), (BANK, True))] == ["ordinary", "outside", "lender", "bank"]
+    assert ig.identities_line([ins, bare]) == (None, "2 of 2 years: an insurer's statement: the policyholders' surplus is not stored")
+    two = ig.read_identities({"periods": ["FY25", "FY26"], "rows": {k: [v, v] for k, v in {**INSIDE, "operating_profit": 40.0}.items()}})
+    assert ig.identities_line(two)[0].endswith("(and 1 more)") and ig.identities_line(two)[1] is None
+
+
 def test_a_company_that_is_no_lender_may_not_leave_its_interest_out():
     out = ig.check_identities(pl(**LENDER))
     assert len(out) == 1 and "FY26: operating profit 38 but revenue 100 less expenses 80, with finance costs 12 and depreciation 18 added back, is 50.00" in out[0]
