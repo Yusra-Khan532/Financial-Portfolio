@@ -168,6 +168,33 @@ def sla_status(job: Job, st: JobState, now: datetime) -> SlaStatus:
     return SlaStatus(True, deadline, age, max(late, 0.0), late > 0, late > 0.5 * span)
 
 
+# The urgency rule a job that steps aside for others reads (dochistory.waiting_for_me; R1, #899): here, in the light jobs package, so the supervisor
+# reads the same rule without importing the job's module (fastapi and the rest stay out of the supervisor's own memory).
+URGENT_WITHIN_MIN = 30.0                # a waiting job whose promise ends within this is treated as late (dochistory.URGENT_WITHIN_MIN is this)
+
+
+def in_deadline_hours(job: Job, now: datetime) -> bool:
+    """A job that may START only in a few hours of the day and continues after them (the sector job: new builds 03:30 to 07:30 IST): inside them."""
+    tr = job.time_rule
+    return tr is not None and tr.continue_until is not None and tr.ok(ist(now))
+
+
+def urgent_waiting(job: Optional[Job], st: Optional[JobState], now: datetime) -> Optional[str]:
+    """Why the waiting `job` (with its JobState `st`) cannot wait through another job's run, or None when it has time to spare: past its promise,
+    within URGENT_WITHIN_MIN of it, or inside its own deadline hours. A job with no time promise, or with no job or state, is never urgent. Pure."""
+    if job is None or st is None:
+        return None
+    if in_deadline_hours(job, now):
+        return "inside its own deadline hours"
+    sla = sla_status(job, st, now)
+    if not sla.applicable or sla.deadline is None:
+        return None
+    if sla.breached:
+        return f"late by {sla.lateness_hours:.1f} h"
+    left = (sla.deadline - now).total_seconds() / 60
+    return f"its promise ends in {left:.0f} min" if left <= URGENT_WITHIN_MIN else None
+
+
 def _day_ok(job: Job, now: datetime) -> bool:
     return (job.day_rule is None or job.day_rule(ist(now).date())) and (job.time_rule is None or job.time_rule.ok(ist(now)))
 
