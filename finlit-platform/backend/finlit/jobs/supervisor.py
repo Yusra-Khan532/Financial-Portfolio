@@ -83,6 +83,9 @@ DUE_KEY_TTL_S = 2 * 86400
 STARVE_GRACE_H = 3.0
 # for #881 (21 Dec 2026): a starved job due this long that does not fit takes the run-alone turn itself (supervisor._blocker), so no job waits for ever
 STARVED_WAIT_S = 3600
+# R1 (27 Dec 2026, for #899, the coordinator): a job that steps aside for urgent waiting jobs (doc-history) lets the light jobs that would cut its run
+# short start first (plan.first_before), but never waits for that longer than this: then it starts anyway, and its run's two-file floor still holds
+FIRST_BEFORE_MAX_WAIT_S = 3600
 # The capture-first hours (Job.first_off_market; the coordinator's choice (A), 22 Dec 2026): 15:45 to 09:00 IST every day until the job's due_by.
 # 09:00-15:45 keeps the usual rules on every day, holidays and weekends included, so launch day's own jobs (world, Learn, docs, lists) run by day.
 CAPTURE_DAY_FROM, CAPTURE_DAY_TO = (9, 0), (15, 45)
@@ -273,6 +276,7 @@ class Supervisor:
         self.weights: Dict[str, Weight] = {}
         self.weights_at: Optional[datetime] = None
         self._weights_mono = -1e18
+        self._first_before_since: Dict[str, float] = {}   # R1: since when a stepping-aside job has been held back by plan.first_before
         self._idle_free: List[tuple] = []           # (time, free MB) read while no job of ours was running: the most this container can give
         self._idle_loaded = False                   # IDLE_KEY read back once after a start (#881)
         self._alone_since: Dict[str, float] = {}
@@ -609,18 +613,37 @@ class Supervisor:
         waited = (now - since).total_seconds() / 3600
         return waited if waited > NO_PROMISE_DUE_H else None
 
-    def _first_before(self, verdicts: Dict[str, Verdict], states: Dict[str, JobState], now: datetime) -> List[str]:
+    def _first_before(self, verdicts: Dict[str, Verdict], states: Dict[str, JobState], now: datetime,
+                      held_by_prereq: Optional[Callable[[Job], bool]] = None) -> List[str]:
         """R1 (#899): the due light jobs, not running, that a due job which steps aside for urgent waiting jobs (Job.steps_aside_for_urgent:
         doc-history) would have to step aside for before its run could end: urgent (due.urgent_waiting, which dochistory.urgent reads: late, within URGENT_WITHIN_MIN of the
-        promise, or in deadline hours) at the end of its max_runtime_min. They start first. Empty when no such job is due."""
+        promise, or in deadline hours) at the end of its max_runtime_min. They start first. Empty when no such job is due.
+        Only a job that could start now if it had the memory counts (the coordinator, 27 Dec): due by its verdict (so not one waiting for a quiet
+        moment, its window or hours, a retry time, a hold or a switch: their verdict is not due) and not held by a prerequisite. And once a job has
+        been held back for FIRST_BEFORE_MAX_WAIT_S it starts anyway (the run's two-file floor still holds); the clock restarts when it is not held."""
         yielders = [j for n, j in self.jobs.items() if j.steps_aside_for_urgent and n in verdicts and verdicts[n].due and n not in self.running]
+        for n in list(self._first_before_since):
+            if n in self.running or n not in verdicts or not verdicts[n].due:
+                self._first_before_since.pop(n, None)        # started (or no longer due): the next hold starts a fresh hour
         if not yielders:
             return []
-        from .due import urgent_waiting
+        waited = [n for n in (j.name for j in yielders) if now.timestamp() - self._first_before_since.get(n, now.timestamp()) >= FIRST_BEFORE_MAX_WAIT_S]
+        if waited and len(waited) == len(yielders):
+            return []                    # held back long enough: it starts anyway (the clock is reset when it starts or stops being held)
+        from .due import URGENT_WITHIN_MIN, urgent_waiting
         end = now + timedelta(minutes=max(float(j.max_runtime_min) for j in yielders))
-        return sorted(n for n, j in self.jobs.items()
-                      if j.cls == "light" and not j.steps_aside_for_urgent and n in verdicts and verdicts[n].due and n not in self.running
-                      and urgent_waiting(j, states.get(n), end))
+        # Only a job that starting early takes out of the way: its promise outlasts the run and the margin. A job with a shorter promise (the world
+        # jobs: 1 hour, against 35 minutes plus 30) is urgent again before the run could end however early it starts, so holding the run back for
+        # it would hold it back for ever (the 06:58Z replay); the run gives it the lane after its first files, as before.
+        horizon_h = (end - now).total_seconds() / 3600 + URGENT_WITHIN_MIN / 60
+        first = sorted(n for n, j in self.jobs.items()
+                       if j.cls == "light" and not j.steps_aside_for_urgent and n in verdicts and verdicts[n].due and n not in self.running
+                       and not (held_by_prereq is not None and held_by_prereq(j)) and j.sla.hours and j.sla.hours > horizon_h
+                       and urgent_waiting(j, states.get(n), end))
+        if first:
+            for j in yielders:           # the hour counts from the first tick it was held back; it restarts only once it has started or is not due
+                self._first_before_since.setdefault(j.name, now.timestamp())
+        return first
 
     @staticmethod
     def _in_deadline_hours(job: Job, now: datetime) -> bool:
@@ -913,7 +936,7 @@ class Supervisor:
         # (Job.steps_aside_for_urgent) starts, every due light job that would be urgent for it within its own run (late, near its promise or in its
         # deadline hours by the end of max_runtime_min: due.urgent_waiting, the rule dochistory reads) starts first, early rather than late, and may take the run-alone turn
         # itself. Only the order changes: no promise, limit, window, weight or schedule; both get more, not less.
-        plan.first_before = self._first_before(verdicts, states, now)
+        plan.first_before = self._first_before(verdicts, states, now, held_by_prereq)
         # 27 Dec 2026 (for #899, the coordinator): deep-auto's only start of the week (Saturday 23:00 to 01:00 IST) passed on 26 Dec with no attempt:
         # it was due, but waited for 150 MB to be free, which on the 2 GB server rarely happens at night, and none of the rules that take the turn
         # applied to it (not late, not starved, not raised). Inside such a window it takes the run-alone turn itself, unless a job past its
