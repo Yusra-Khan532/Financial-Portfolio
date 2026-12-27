@@ -843,8 +843,13 @@ def market_share(who: Mapping[str, Any], question: str = "") -> Optional[Dict[st
                                                      "share": {"cell": s} if doc.cells[s]["value"] >= UNDER else {"text": LITTLE}}})
         if r is mine:
             my_share = s
-    verdict = not_held + f" Among the {{r.n}} listed companies FinLit covers in {industry}, {short} had {{{my_share}}} of their revenue in {year}."
-    table = {"kind": "table", "title": f"Share of the revenue of the {{r.n}} listed companies FinLit covers in {industry}, {year}", "columns": [
+    largest, added = bool(group.get("largest")), bool(group.get("added"))                                               # type: ignore[union-attr]
+    who_in = f"the ten largest listed companies FinLit covers in {industry}" if largest else f"the {{r.n}} listed companies FinLit covers in {industry}"
+    if added:
+        verdict = not_held + f" {short} had {{{my_share}}} of the combined revenue of {who_in} and itself in {year}."
+    else:
+        verdict = not_held + f" Among {who_in}, {short} had {{{my_share}}} of their combined revenue in {year}."
+    table = {"kind": "table", "title": f"Share of the combined revenue of {who_in}" + (f" and {short}" if added else "") + f", {year}", "columns": [
         {"key": "co", "label": "Company", "type": "text", "priority": 1}, {"key": "rev", "label": "Revenue", "type": "money", "priority": 1},
         {"key": "share", "label": "Share of the group", "type": "percent", "priority": 1}], "rows": table_rows[:ROWS]}
     if mine not in [r for r, _ in cids[:ROWS]]:
@@ -853,6 +858,11 @@ def market_share(who: Mapping[str, Any], question: str = "") -> Optional[Dict[st
     scope = (f"A share of the listed companies' revenue, not of the whole market. Each company's whole revenue from operations for {year}, other "
              "businesses included: the group's, subsidiaries included, where it files group accounts" + (", else the company's own." if own else "."))
     notes = ["Unlisted makers and imports are not in it."]
+    if largest:
+        notes.append("The ten largest by market value, the latest FinLit holds" + (f", and {short} beside them." if added else "."))
+    left = [str(x) for x in group.get("left_out") or []]                                                               # type: ignore[union-attr]
+    if left:
+        notes.append(f"{' and '.join(left)} {'is' if len(left) == 1 else 'are'} left out: FinLit holds no revenue of {'it' if len(left) == 1 else 'theirs'} for {year}.")
     if own:
         notes.append(f"FinLit holds {F.whose(' and '.join(own))} own accounts only, so {'its' if len(own) == 1 else 'their'} revenue here is without any subsidiaries.")
     if not main.get("held"):

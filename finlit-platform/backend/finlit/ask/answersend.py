@@ -20,6 +20,7 @@ from typing import (
     List,
     Optional,
     Sequence,
+    Tuple,
 )
 
 from starlette.responses import StreamingResponse
@@ -355,10 +356,10 @@ async def _facts_store(pool: Any, sym: str, fact: str) -> Optional[Dict[str, Any
     return out
 
 
-GROUP_MOST = 12                                            # a listed group is read only up to twelve companies: one read each
+GROUP_TOP = 10                                             # the ten largest by market value in the basic industry (and the company asked about)
 GROUP_AT_ONCE = 3                                          # at most three of those reads at a time, on the 2 GB server
 GROUP_KEEP_S = 86400                                       # the group's figures are kept a day in the shared cache, by basic industry
-GROUP_KEY = "ask:facts:group:v1:"                         # public figures only: no person and no plan in it (the financials route is the same for every plan)
+GROUP_KEY = "ask:facts:group:v2:"                         # public figures only: no person and no plan in it (the financials route is the same for every plan)
 
 
 def _redis(gw: Any) -> Any:
@@ -366,54 +367,80 @@ def _redis(gw: Any) -> Any:
 
 
 async def _peer_group(gw: Any, pool: Any, sym: str) -> Optional[Dict[str, Any]]:
-    """The listed companies FinLit's own classification puts in the company's basic industry, each with its revenue from operations for its
-    newest financial year (its group accounts where it files them, else its own), largest first: {"industry", "rows"}. None (no group, never
-    a part of one) when the group is under four or over GROUP_MOST companies, or any of them has no revenue for the same year. Read three at
-    a time, and kept a day in the shared cache by basic industry."""
+    """The listed companies FinLit's own classification puts in the company's basic industry: the ten largest by market value (the latest
+    score's, the company page's own figure), and the company itself when it isn't among them; each with its revenue from operations for the
+    company's newest financial year (the group's accounts where it files them, else its own), largest first:
+    {"industry", "rows", "largest": more than ten in the industry, "added": the company itself added, "left_out": [names]}. A member without
+    that year is left out and named; None (no group) when the company itself lacks it or fewer than four are left. Read three at a time and
+    kept a day in the shared cache by basic industry (and the company added)."""
     if pool is None:
         return None
     try:
         async with pool.acquire() as conn:
-            got = await conn.fetch("SELECT symbol, basic_industry FROM company_classification WHERE basic_industry = "
-                                   "(SELECT basic_industry FROM company_classification WHERE symbol = $1 AND basic_industry IS NOT NULL LIMIT 1)", sym)
+            got = await conn.fetch(
+                """SELECT k.symbol, k.basic_industry, s.market_cap FROM company_classification k
+                   LEFT JOIN LATERAL (SELECT market_cap FROM scores WHERE symbol = k.symbol AND model = 'v1' ORDER BY updated_at DESC LIMIT 1) s ON true
+                   WHERE k.basic_industry = (SELECT basic_industry FROM company_classification WHERE symbol = $1 AND basic_industry IS NOT NULL LIMIT 1)""", sym)
     except Exception as e:                                 # noqa: BLE001 (the answer then says market share is not held, without a group)
         log.info("ask: the listed group of %s is not read (%s)", sym, type(e).__name__)
         return None
-    members = sorted({str(r["symbol"]).upper() for r in got})
-    if not answerfacts.PEERS_MIN <= len(members) <= GROUP_MOST or sym not in members:
+    caps: Dict[str, float] = {}
+    for r in got:
+        s_ = str(r["symbol"]).upper()
+        cap = r.get("market_cap") if hasattr(r, "get") else r["market_cap"]
+        caps[s_] = max(caps.get(s_, -1.0), float(cap) if cap is not None else -1.0)
+    if len(caps) < answerfacts.PEERS_MIN or sym not in caps:
         return None
+    ranked = sorted(caps, key=lambda s_: (-caps[s_], s_))
+    members = ranked[:GROUP_TOP]
+    added = sym not in members
+    if added:
+        members = members + [sym]
     industry = str(got[0]["basic_industry"])
-    redis, key = _redis(gw), GROUP_KEY + re.sub(r"[^a-z0-9]+", "-", industry.lower()).strip("-")
+    redis = _redis(gw)
+    key = GROUP_KEY + re.sub(r"[^a-z0-9]+", "-", industry.lower()).strip("-") + (f":{sym.lower()}" if added else "")
     if redis is not None:
         try:
             kept = await redis.get(key)
             if kept:
                 group = json.loads(kept)
-                return group if sorted(r["symbol"] for r in group.get("rows") or []) == members else None
+                if sorted(group.get("members") or []) == sorted(members):
+                    return group
         except Exception as e:                             # noqa: BLE001 (read afresh)
             log.info("ask: the kept group is not read (%s)", type(e).__name__)
     gate = asyncio.Semaphore(GROUP_AT_ONCE)
 
-    async def fin_of(s: str) -> Any:
+    async def fin_of(s_: str) -> Any:
         async with gate:
-            return await _read(gw, f"/api/stocks/{s}/financials", "The financial statements")
-    fins = await asyncio.gather(*(fin_of(s) for s in members))
-    rows = []
-    for s, fin in zip(members, fins):
-        meta = ((fin or {}).get("meta") or {}) if isinstance(fin, dict) else {}
-        pl = (((fin or {}).get("yearly") or {}).get("pl") or {}) if isinstance(fin, dict) else {}
+            return await _read(gw, f"/api/stocks/{s_}/financials", "The financial statements")
+    fins = dict(zip(members, await asyncio.gather(*(fin_of(s_) for s_ in members))))
+
+    def newest(fin: Any) -> Optional[Tuple[str, float, str]]:
+        """(year, revenue, basis) of the newest financial year, or None."""
+        if not isinstance(fin, dict):
+            return None
+        meta, pl = fin.get("meta") or {}, (fin.get("yearly") or {}).get("pl") or {}
         years = [(i, p) for i, p in enumerate(pl.get("periods") or []) if p and str(p).upper() != "TTM"]
         if meta.get("statement") not in ("consolidated", "standalone") or not years:
             return None
         i, period = years[-1]
         rev = answerfill._at(pl.get("rows") or {}, "revenue", i)
-        if rev is None or rev <= 0:
-            return None
-        rows.append({"symbol": s, "name": _name(None, s, await _listed(gw, s)), "revenue_cr": float(rev), "period": str(period), "basis": meta["statement"],
-                     "link": f"/stocks/{s}#financials"})
-    if len({r["period"] for r in rows}) != 1:
+        return (str(period), float(rev), meta["statement"]) if rev is not None and rev > 0 else None
+    own = newest(fins.get(sym))
+    if own is None:                                        # never a group without the company asked about
         return None
-    group = {"industry": industry, "rows": sorted(rows, key=lambda r: -r["revenue_cr"])}
+    rows, left = [], []
+    for s_ in members:
+        got_ = newest(fins.get(s_))
+        name = _name(None, s_, await _listed(gw, s_))
+        if got_ is None or got_[0] != own[0]:
+            left.append(name)
+            continue
+        rows.append({"symbol": s_, "name": name, "revenue_cr": got_[1], "period": got_[0], "basis": got_[2], "link": f"/stocks/{s_}#financials"})
+    if len(rows) < answerfacts.PEERS_MIN:
+        return None
+    group = {"industry": industry, "rows": sorted(rows, key=lambda r: -r["revenue_cr"]), "largest": len(caps) > GROUP_TOP, "added": added,
+             "left_out": left, "members": members}
     if redis is not None:
         try:
             await redis.set(key, json.dumps(group), ex=GROUP_KEEP_S)
