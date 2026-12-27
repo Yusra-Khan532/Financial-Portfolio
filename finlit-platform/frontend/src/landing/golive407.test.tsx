@@ -120,6 +120,28 @@ describe("task #407: the interactive parts on the site's data", () => {
     expect((container.querySelector("#lp-vid") as HTMLElement).hidden).toBe(true);
     stop();
   });
+  it("a fund's name in the company box: says it finds companies only and leads to the fund list with the words typed (task #720)", async () => {
+    const { container, navigate, stop } = start();
+    const box = container.querySelector<HTMLInputElement>("#lp-co-in")!, list = container.querySelector<HTMLElement>("#lp-co-list")!;
+    const type = (v: string) => act(async () => { fireEvent.focus(box); fireEvent.input(box, { target: { value: v } }); await new Promise((r) => setTimeout(r, 0)); });
+    await type("large cap fund");
+    expect(list.hidden).toBe(false); expect(list.textContent).toContain("This box finds companies only");
+    expect(list.getAttribute("role")).toBe("group"); expect(box.getAttribute("aria-expanded")).toBe("false");      // nothing to choose from
+    const a = list.querySelector("a")!;
+    expect(a.getAttribute("href")).toBe("/funds?q=large%20cap%20fund");
+    act(() => { a.click(); });
+    expect(navigate).toHaveBeenCalledWith("/funds?q=large%20cap%20fund");
+    await type("Infosys");
+    expect(list.getAttribute("role")).toBe("listbox"); expect(box.getAttribute("aria-expanded")).toBe("true"); expect(list.querySelector("a")).toBeNull();
+    stop();
+  });
+  it("the company box's list opens under the box, not over the words typed, on every width (task #720)", () => {
+    const tops = [...src("golive.css").matchAll(/\.lp-co-list \{([^}]*)\}/g)].map((m) => m[1].match(/[^-]top: ([^;]+)/)?.[1]).filter(Boolean);
+    expect(tops).toEqual(["calc(100% + 6px)"]);                                       // one rule for every width: lib/onScreen.ts can then flip it above the box
+    const { container, stop } = start();
+    expect(container.querySelector("#lp-co-list")!.hasAttribute("data-on-screen")).toBe(true);
+    stop();
+  });
   it("links to the site go through the app's router", () => {
     const { container, navigate, stop } = start();
     act(() => { (container.querySelector('a[href="/stocks/RELIANCE"]') as HTMLElement).click(); });

@@ -32,6 +32,7 @@ def test_only_public_features_are_kept_compressed_and_traced():
 
 @pytest.mark.integration
 async def test_pairs_are_written_once_counted_and_exported(store):  # noqa: F811
+    P._buf[:] = []                     # rows other tests' calls left in this process are not this test's
     L.use_pool(store.pool)
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM training_pairs WHERE feature LIKE 'doc-kpis' AND refs->>'t782' = '1'")
