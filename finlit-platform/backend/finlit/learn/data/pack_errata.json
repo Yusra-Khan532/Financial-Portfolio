@@ -928,5 +928,59 @@
   "old": "<b>₹3,307 Cr</b><span><span class=\"kd-up\">+6.0%</span> YoY</span></div><div class=\"kd-tile\"><small>Profit grew at</small><b>19 of 41</b>",
   "new": "<b>About ₹3,257 Cr</b><span>about <span class=\"kd-up\">+5%</span> YoY</span></div><div class=\"kd-tile\"><small>Profit grew at</small><b>18 of 41</b>",
   "why": "This page sums Venky's Jul-Sep 2026 row, which held its Apr-Jun quarter (corrected in its sub-industry page). With its Jul-Sep figures Venky's leaves the companies in profit in both years (a loss a year earlier): their sum falls by Rs 50 Cr to about Rs 3,257 Cr and its growth from +6.0% to between 4.85% and 5.01%, given as about +5%; profit grew at 18 of 41 and the companies in profit in both years are 29. Bounded from the printed totals and the row's difference; revenue moves under 0.1 point and stays."
+ },
+ {
+  "doc": "B41|quick",
+  "old": "A category fixes what a fund has to keep, so two funds with the same label can be compared; SEBI sets 13 equity, 17 debt and 7 hybrid categories.",
+  "new": "A category fixes the least a fund keeps in what its name says and, for duration-based debt funds, its duration range; the rest is open, so funds with one label can differ. SEBI sets 13 equity, 17 debt and 7 hybrid categories.",
+  "why": "A category does not make two funds comparable: SEBI's Master Circular for Mutual Funds of 20 Mar 2026 (para 3.8) sets for each category the least it keeps in what its name says and, for duration-based debt funds, the range of the portfolio's Macaulay duration; holdings, durations within the range and costs still differ. Wording agreed with the coordinator, 27 Dec 2026. The counts (13, 17, 7) are paras 3.8.1 to 3.8.3."
+ },
+ {
+  "doc": "B41|quick",
+  "old": "margin-top:6px\">Source: <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/legal/circulars/feb-2026/categorization-and-rationalization-of-mutual-fund-schemes_99983.html\" target=\"_blank\" rel=\"noopener\">SEBI circular, 26 Feb 2026</a>.</p>",
+  "new": "margin-top:6px\">Source: <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf\" target=\"_blank\" rel=\"noopener\">SEBI Master Circular for Mutual Funds, 20 Mar 2026</a>, para 3.8.1.</p>",
+  "why": "Equity table. SEBI's circular of 26 Feb 2026 was rescinded by its Master Circular for Mutual Funds of 20 Mar 2026, in force from 1 Apr 2026, which holds the categories now (para 3.8; the page's own sources already name it the rule in force). Every row of the table was checked against the Master Circular and matches it, so only the source changes."
+ },
+ {
+  "doc": "B41|quick",
+  "old": "<td>Dynamic Bond</td>",
+  "new": "<td>Dynamic Term</td>",
+  "why": "SEBI's Master Circular for Mutual Funds of 20 Mar 2026, para 3.8.2, row 10, names the category Dynamic Term Fund (investment across duration); Dynamic Bond was the earlier name."
+ },
+ {
+  "doc": "B41|quick",
+  "old": "Durations are Macaulay duration. Source: <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/legal/circulars/feb-2026/categorization-and-rationalization-of-mutual-fund-schemes_99983.html\" target=\"_blank\" rel=\"noopener\">SEBI circular, 26 Feb 2026</a>.</p>",
+  "new": "Durations are Macaulay duration. Source: <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf\" target=\"_blank\" rel=\"noopener\">SEBI Master Circular for Mutual Funds, 20 Mar 2026</a>, paras 3.8.2 and 3.8.3.</p>",
+  "why": "Debt and hybrid table. SEBI's circular of 26 Feb 2026 was rescinded by its Master Circular for Mutual Funds of 20 Mar 2026, in force from 1 Apr 2026, which holds the categories now (para 3.8; the page's own sources already name it the rule in force). Every row of the table was checked against the Master Circular and matches it, so only the source changes."
+ },
+ {
+  "doc": "B25|quick",
+  "old": "<summary>Did SIPs fall?</summary><div><p>No: ₹31,965 Cr, up 8.6% from a year earlier.</p></div>",
+  "new": "<summary>How much came into mutual funds through SIPs in November 2026?</summary><div><p>SIPs brought in ₹31,965 Cr in November 2026, up 8.6% from a year earlier (AMFI).</p></div>",
+  "why": "The coordinator, 27 Dec 2026: \"Did SIPs fall?\" read only beside the equity-fund question before it, so a member's question on SIP inflows (MKT-19) was answered with both glued together. Each FAQ now names its own subject and month; the figure is unchanged (AMFI, November 2026)."
+ },
+ {
+  "doc": "B39|quick",
+  "old": "<summary>How fast is China growing?</summary><div><p>4.5% a year in Jul–Sep 2026; 4.6% in the first nine months.</p></div>",
+  "new": "<summary>How fast did China's economy grow in Jul–Sep 2026?</summary><div><p>China's economy grew 4.5% from a year earlier in Jul–Sep 2026, and 4.6% in the first nine months of 2026 (NBS China).</p></div>",
+  "why": "The coordinator, 27 Dec 2026: \"How fast is China growing?\" was answered together with the world-growth question before it (ECO-04). The FAQ now names China's economy and the quarter, and its answer stands alone; the figures are unchanged (NBS China)."
+ },
+ {
+  "doc": "A-B-information-technology--it-software--computers-software-consulting|quick",
+  "old": "<summary>How big are India&#x27;s services exports?</summary><div><p>$37.5 billion in October 2026, up 6.7% (RBI).</p></div></details>",
+  "new": "<summary>How big are India&#x27;s services exports?</summary><div><p>$37.5 billion in October 2026, up 6.7% from a year earlier (RBI, 30 Nov 2026).</p></div></details><details class=\"kd-dd\"><summary>How did India&#x27;s services exports grow this year?</summary><div><p>India&#x27;s services exports grew 9.7% in April–October 2026 from a year earlier, to $256.8 billion, and 6.7% in October alone, to $37.5 billion, the RBI&#x27;s monthly data show (RBI, 30 Nov 2026). Services imports rose faster in October, by 18.7%. What to watch: the RBI&#x27;s monthly release on trade in services.</p></div></details>",
+  "why": "The coordinator, 27 Dec 2026 (XIM-02): the page's FAQ asks \"How big are ...\", so a member's \"How did India's services exports grow this year?\" found no row in its words. The new row answers it from figures the page already holds (demand table and the 30 Nov line: $256.8 billion in Apr-Oct, +9.7%; $37.5 billion in October, +6.7%; imports +18.7%), source RBI, monthly data on international trade in services, October 2026 (30 Nov 2026). The existing row's answer now names its comparison (from a year earlier) and date."
+ },
+ {
+  "doc": "A-B-information-technology--it-software--computers-software-consulting|full",
+  "old": "<summary>How big are India&#x27;s services exports?</summary><div><p>$37.5 billion in October 2026, up 6.7% (RBI).</p></div></details>",
+  "new": "<summary>How big are India&#x27;s services exports?</summary><div><p>$37.5 billion in October 2026, up 6.7% from a year earlier (RBI, 30 Nov 2026).</p></div></details><details class=\"kd-dd\"><summary>How did India&#x27;s services exports grow this year?</summary><div><p>India&#x27;s services exports grew 9.7% in April–October 2026 from a year earlier, to $256.8 billion, and 6.7% in October alone, to $37.5 billion, the RBI&#x27;s monthly data show (RBI, 30 Nov 2026). Services imports rose faster in October, by 18.7%. What to watch: the RBI&#x27;s monthly release on trade in services.</p></div></details>",
+  "why": "The coordinator, 27 Dec 2026 (XIM-02): the page's FAQ asks \"How big are ...\", so a member's \"How did India's services exports grow this year?\" found no row in its words. The new row answers it from figures the page already holds (demand table and the 30 Nov line: $256.8 billion in Apr-Oct, +9.7%; $37.5 billion in October, +6.7%; imports +18.7%), source RBI, monthly data on international trade in services, October 2026 (30 Nov 2026). The existing row's answer now names its comparison (from a year earlier) and date."
+ },
+ {
+  "doc": "B15|quick",
+  "old": "<summary>How fast is bank credit growing?</summary><div><p>20.3% in the year to 30 Nov 2026.</p></div>",
+  "new": "<summary>How fast are bank loans and deposits growing in India?</summary><div><p>Bank loans grew 20.3% and deposits 16.8% in the year to 30 Nov 2026, the RBI&#x27;s weekly statistical supplement of 11 Dec 2026 shows, so the credit-deposit ratio rose to 82.9% from 80.5% a year earlier. Among sectors, lending to services grew 24.3%, to industry 18.1% and personal loans 15.1% at end-October (RBI, Sectoral Deployment of Bank Credit, 30 Nov 2026). What to watch: the RBI&#x27;s weekly statistical supplement and its monthly sectoral data.</p></div>",
+  "why": "The coordinator, 27 Dec 2026 (BNK-01): the member asks about loans AND deposits; the first FAQ answered credit alone in a bare figure, and the answer composed around it carried \"led by\" beside figures and the page heading. The row now asks in the member's words and answers both from the page's own figures (glance, changed and breakdown sections; RBI Weekly Statistical Supplement, 11 Dec 2026; RBI Sectoral Deployment of Bank Credit - October 2026, 30 Nov 2026), first sentence 36 words."
  }
 ]
