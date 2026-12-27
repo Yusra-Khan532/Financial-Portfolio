@@ -1,4 +1,4 @@
-"""FAQ rows, batch 6 (the coordinator, 27 Dec 2026): twelve questions from the general list that explain themselves (a definition, a mechanism
+"""FAQ rows, batch 6 (the coordinator, 27 Dec 2026): eleven questions from the general list that explain themselves (a definition, a mechanism
 or arithmetic), each one FAQ row on an existing Learn page, each saying what FinLit doesn't hold. Worked examples are on assumed figures.
 Each is checked as a member meets it: the question once, a first sentence within 45 words with its subject, no advice words, its facts."""
 import html
@@ -21,9 +21,8 @@ ROWS = [
     ("VCS-19", "B70", "What returns do VC funds earn, and how skewed are they?", "Venture capital returns are highly skewed"),
     ("ALT-18", "B92", "What are invoice-discounting platforms, and what risks do they carry?", "Invoice-discounting platforms let investors"),
     ("CUR-13", "B87", "How do currency futures on NSE work?", "A currency future is"),
-    ("DEA-10", "B78", "What are the terms of this merger (swap ratio, valuation, approvals needed)?", "swap ratio"),
-    ("ECO-06", "B72", "Has the euro area entered a technical recession?", "A technical recession is"),
-    ("BND-24", "B42", "Do bond markets expect rates to fall over the next year?", "Bond prices carry an expectation of future rates"),
+    ("ECO-06", "B54", "Has the euro area entered a technical recession?", "No, not on the latest figures"),
+    ("BND-24", "B42", "Do bond markets expect rates to fall over the next year?", "Treasury bill yields rose with term"),
     ("ALT-11", "B87", "What is a central bank digital currency, and how does the e-rupee work?", "A central bank digital currency is"),
 ]
 FACTS = {
@@ -35,12 +34,12 @@ FACTS = {
     "VCS-19": ["gets back ₹235 crore", "FinLit holds no official figure"],
     "ALT-18": ["about 8.3% a year before fees", "FinLit holds no regulator's text"],
     "CUR-13": ["₹500 (1,000 × 0.50)", "FinLit has no copy of the exchange's contract terms"],
-    "DEA-10": ["(2 × 500 = 5 × 200)", "holds no text on the approvals"],
-    "ECO-06": ["two quarters in a row", "Eurostat's latest quarterly figures aren't on FinLit"],
-    "BND-24": ["about 5.6% (1.058² ÷ 1.06 − 1)", "This answer doesn't use today's yield curve"],
+    "ECO-06": ["grew 0.4% in Jul–Sep 2026 on the quarter before and 1.3% on a year earlier (Eurostat, 7 Dec 2026)", "two quarters in a row"],
+    "BND-24": ["from 6.11% for 91 days to 6.64% for 182 days and 6.75% for 364 days", "6.00% repo rate", "about 5.6% (1.058² ÷ 1.06 − 1)",
+               "7.34% the same day (FBIL)", "so this is a reading, not a measure"],
     "ALT-11": ["FinLit holds no RBI text on how"],
 }
-SOURCES = {}
+SOURCES = {"B42": ["Weekly Statistical Supplement, 11 Dec 2026 (Treasury bill yields and the FBIL 10-year par yield to 4 Dec 2026)"]}
 LINKS = {}
 ALL = REWRITES + ROWS
 

@@ -33,7 +33,7 @@ FACTS = {
     "ESG-09": ["one of six strategies", "XYZ ESG Exclusionary Strategy Fund", "At least 80%", "at least 65%", "paras 4.6.1 to 4.6.3"],
     "COM-39": ["at least 15%", "no more than ₹2 lakh", "regulations 2(1)(n), 6 and 9, as amended up to 6 Jul 2026", "7.5%", "about 4.7%",
                "FinLit doesn't forecast it"],
-    "CMD-13": ["This answer gives no copper price series"],
+    "CMD-13": ["FinLit's macro page charts copper's monthly average price"],
     "XIM-21": ["FinLit holds no official text on India's steps"],
 }
 SOURCES = {

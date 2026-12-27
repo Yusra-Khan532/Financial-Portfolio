@@ -32,7 +32,7 @@ FACTS = {
     "BND-16": ["100 years after issue", "more than 10% of such bonds from one issuer", "or 5% for one issuer", "Class III",
                "FinLit holds no official account of past write-downs"],
     "CBK-13": ["9 Dec 2026, effective 10 Dec", "roll over at auction all principal", "reinvest all principal from its agency securities into Treasury bills",
-               "up to 3 years", "FinLit doesn't show the size of the Fed's balance sheet"],
+               "up to 3 years", "The size of the Fed's balance sheet is in its weekly release, which FinLit's world calendar lists"],
     "PRT-18": ["the five-year rise of 50.2% shrinks to 11.3%"],
 }
 SOURCES = {

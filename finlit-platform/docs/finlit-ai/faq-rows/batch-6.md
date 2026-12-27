@@ -1,6 +1,6 @@
 # FAQ rows, batch 6 (AI-CONTENT, 27 Dec 2026)
 
-Five rewrites of an existing FAQ's first sentence (facts unchanged), then nine new rows. Each first sentence answers the question within 45 words. New rows explain a definition, a mechanism or arithmetic; held facts only where cited (SEBI's investor material for T+1, FinLit's repo-rate record); worked examples are on assumed figures.
+Eleven new rows. Each first sentence answers the question within 45 words. A row explains a definition, a mechanism or arithmetic, worked on assumed figures; where FinLit holds a figure (euro area GDP from Eurostat, Treasury bill yields from the RBI) the row uses it, and what FinLit doesn't have is said once.
 
 ## PRT-02: What is a 60/40 portfolio, and how has it performed over time?
 Page: B91, /learn/economy/mutual-fund-basics
@@ -42,20 +42,15 @@ Page: B87, /learn/economy/rupee-against-dollar-euro-yuan
 
 A currency future is an exchange-traded contract to exchange a set amount of a currency, such as dollars, at a price fixed today on a set date, settled in rupees for the difference. As a worked example on assumed figures, a contract for $1,000 traded at ₹90.50 that settles at ₹91.00 gains the holder of the purchase side ₹500 (1,000 × 0.50) and costs the other side the same, with margin collected each day as the price moves. FinLit has no copy of the exchange's contract terms, so FinLit can't give lot sizes or expiry days. What to watch: the margin called as the rate moves.
 
-## DEA-10: What are the terms of this merger (swap ratio, valuation, approvals needed)?
-Page: B78, /learn/economy/dupont-analysis-roe
-
-A merger's terms usually set a swap ratio, how many shares of the combined company each share of the merging company becomes, which comes from the two companies' valuations, and list the approvals the deal needs. As a worked example on assumed figures, if company A is valued at ₹500 a share and company B at ₹200, a ratio of 2 A shares for every 5 B shares matches the values (2 × 500 = 5 × 200). FinLit doesn't know which merger is meant and holds no text on the approvals; a listed company announces them to the stock exchange. What to watch: the ratio against the two share prices.
-
 ## ECO-06: Has the euro area entered a technical recession?
-Page: B72, /learn/economy/emerging-vs-developed-markets-outlook
+Page: B54, /learn/economy/euro-area-economy-growth-inflation-and-jobs
 
-A technical recession is usually taken to mean two quarters in a row in which real GDP falls from the quarter before; whether the euro area is in one now FinLit can't say, because Eurostat's latest quarterly figures aren't on FinLit. The label is a rule of thumb, not an official finding: two small falls count, while a sharp fall in one quarter does not. What to watch: Eurostat's quarterly GDP release and its later revisions.
+No, not on the latest figures: the euro area economy grew 0.4% in Jul–Sep 2026 on the quarter before and 1.3% on a year earlier (Eurostat, 7 Dec 2026). A technical recession is usually taken to mean two quarters in a row in which real GDP falls from the quarter before. The label is a rule of thumb, not an official finding: two small falls count, while a sharp fall in one quarter does not. What to watch: Eurostat's next quarterly GDP release and its revisions to earlier quarters.
 
 ## BND-24: Do bond markets expect rates to fall over the next year?
 Page: B42, /learn/economy/central-bank-meetings-and-neutral-rate
 
-Bond prices carry an expectation of future rates: when a 2-year government bond yields less than the 1-year rate, the market is pricing lower rates in the second year, and when it yields more, higher ones. As a worked example on assumed figures, a 1-year yield of 6.0% and a 2-year yield of 5.8% imply a 1-year rate a year ahead of about 5.6% (1.058² ÷ 1.06 − 1), before any term premium. This answer doesn't use today's yield curve, so it can't say what markets expect now. What to watch: the gap between short and longer yields.
+Not on FinLit's latest figures: on 4 Dec 2026 Treasury bill yields rose with term, from 6.11% for 91 days to 6.64% for 182 days and 6.75% for 364 days, all above the 6.00% repo rate (RBI weekly statistical supplement, 11 Dec 2026). A market expecting cuts within the year would usually price the longer bills below the shorter ones. Yields also carry a premium for lending longer, so this is a reading, not a measure. As a worked example on assumed figures, a 1-year yield of 6.0% and a 2-year yield of 5.8% imply a 1-year rate a year ahead of about 5.6% (1.058² ÷ 1.06 − 1). The 10-year government bond par yield was 7.34% the same day (FBIL). These rates are on FinLit's page on interest rates and bond yields. What to watch: the T-bill yields against the repo rate.
 
 ## ALT-11: What is a central bank digital currency, and how does the e-rupee work?
 Page: B87, /learn/economy/rupee-against-dollar-euro-yuan

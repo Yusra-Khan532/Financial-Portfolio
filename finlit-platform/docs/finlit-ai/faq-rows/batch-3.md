@@ -15,7 +15,7 @@ In a slowdown profits usually fall, so shares tend to weaken, most in cyclical i
 ## CMD-13: Why is copper called a barometer of the economy, and what is it signalling?
 Page: B85, /learn/economy/cyclical-industries-and-the-last-downturn
 
-Copper is called a barometer of the economy because it goes into buildings, power grids, cars and machines, so demand for it tends to rise and fall with industrial activity. Its price also moves with supply, such as mine outages, and with the dollar, so a move is not always about demand. This answer gives no copper price series, so it can't say what copper is signalling now. What to watch: copper alongside other measures of industrial activity, not on its own.
+Copper is called a barometer of the economy because it goes into buildings, power grids, cars and machines, so demand for it tends to rise and fall with industrial activity. Its price also moves with supply, such as mine outages, and with the dollar, so a move is not always about demand. FinLit's macro page charts copper's monthly average price; this answer reads no signal from it. What to watch: copper alongside other measures of industrial activity, not on its own.
 
 ## ETF-04: What are leveraged and inverse ETFs, and why do they lose value over time?
 Page: B79, /learn/economy/smart-beta-factor-etfs
