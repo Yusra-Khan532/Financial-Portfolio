@@ -223,6 +223,11 @@ def _cr(v: float) -> str:
     return "₹" + whole + (f".{frac}" if frac else "") + " crore"
 
 
+def crore_text(v: float) -> str:
+    """An amount as the page's lines write it: "₹1,435 crore", "₹50.54 crore", "₹9 lakh" (no sign). Pure."""
+    return _cr(v)
+
+
 def line(entry: Optional[Dict[str, Any]]) -> Optional[str]:
     """The one line beside the ratio, the same neutral opening for every case (coordinator's wording). Pure."""
     if not entry or entry.get("level") not in ("some", "most"):

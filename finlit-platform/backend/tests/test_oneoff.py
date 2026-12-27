@@ -222,7 +222,7 @@ def test_a_discontinued_profit_in_the_quarters_only_now_leaves_the_p_e():
     snapshot._adjust_for_discontinued(view, NO_YEARS, DBOL_Q, {}, mcap)
     assert view["latest"]["pe"]["value"] == round(mcap / (129.09 - 50.54), 2)                  # 16.2: continuing profit only
     assert view["latest"]["pe"]["note"] == ("FinLit used profit from continuing operations only: profit from a business it has sold or closed "
-                                            "(Rs 50.54 Cr in the four quarters to Sep 2026) is left out.")
+                                            "(₹50.54 crore in the four quarters to Sep 2026) is left out.")
     one = oneoff.with_lines(oneoff.one_off(None, DBOL_Q, None, view["latest"], mcap))
     assert one["pe"] is None and one["peLeftOut"] == {"kind": "profit", "amountCr": 50.54, "period": "the four quarters to Sep 2026",
                                                        "line": "Profit from a business it has sold or closed (₹50.54 crore in the four quarters to Sep 2026) is left out of this figure."}
@@ -233,7 +233,7 @@ def test_a_continuing_loss_removes_the_p_e_with_its_reason_and_a_discontinued_lo
     lossy = {**DBOL_Q, "rows": {**DBOL_Q["rows"], "discontinued_profit": [0.0, 0.0, 140.0, 0.0]}}
     view = _view(9.86)
     snapshot._adjust_for_discontinued(view, NO_YEARS, lossy, {}, 1272.83)
-    assert "pe" not in view["latest"] and view["notes"][-1].startswith("No P/E: without profit from a business it has sold or closed (Rs 140.00 Cr")
+    assert "pe" not in view["latest"] and view["notes"][-1] == ("No P/E: without profit from a business it has sold or closed (₹140 crore in the four quarters to Sep 2026), the last four quarters' profit is a loss of ₹10.91 crore.")
     loss_q = {**DBOL_Q, "rows": {**DBOL_Q["rows"], "discontinued_profit": [0.0, 0.0, -40.0, 0.0]}}
     mcap = round(10.0 * 129.09, 2)
     view = _view(10.0)

@@ -498,14 +498,14 @@ def _adjust_for_discontinued(ratio_view: dict, pl: dict, pl_q: dict, bs: dict, m
         d = sum(x or 0 for x in qd)
         ttm = sum(qn) - d
         if d and abs(d) >= MATERIAL_DISCONTINUED_PE * abs(sum(qn)):
-            what = (f"{'profit' if d > 0 else 'a loss'} from a business it has sold or closed (Rs {abs(d):,.2f} Cr in the four quarters to "
+            what = (f"{'profit' if d > 0 else 'a loss'} from a business it has sold or closed ({oneoff.crore_text(d)} in the four quarters to "
                     f"{qp[-1] if qp else 'the latest quarter'})")
             if ttm > 0:
                 latest["pe"].update(value=round(market_cap / ttm, 2), period="TTM", rule="override",
                                     note=f"FinLit used profit from continuing operations only: {what} is left out.")
             else:
                 latest.pop("pe", None)
-                pe_note = f"No P/E: without {what}, the last four quarters' profit is a loss (Rs {ttm:,.2f} Cr)."
+                pe_note = f"No P/E: without {what}, the last four quarters' profit is a loss of {oneoff.crore_text(ttm)}."
     if changed:
         ratio_view.setdefault("notes", []).append(
             f"Profit from discontinued operations is excluded from return on equity, return on assets, net margin and P/E for {', '.join(changed)} "
