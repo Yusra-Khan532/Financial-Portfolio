@@ -21,16 +21,16 @@ def test_one_bank_with_a_filed_gross_npa_still_gives_the_five_largest_with_the_b
     assert c is not None
     rows = [l for l in c["text"].splitlines() if l.startswith("| ") and not l.startswith("| Company")]
     assert [r.split(" | ")[0][2:] for r in rows] == ["HDFC Bank Ltd", "ICICI Bank Ltd", "Kotak Mahindra Bank Ltd", "Axis Bank Ltd", "Yes Bank Ltd"]
-    hdfc = rows[0].split(" | ")
-    assert hdfc[1] not in ("", "0", "0%", "0.00%") and not hdfc[1][0].isdigit()          # a reason, never a figure FinLit does not hold
-    assert hdfc[3] == "₹18,641 Cr" and hdfc[5] == "14.6%"                                  # the company report's measures stand
-    assert rows[2].split(" | ")[1] == "1.48%"                                               # Kotak's filed cell
+    hdfc = rows[0].strip("| ").split(" | ")                                                # Company | Net profit | Change on a year | ROE | Gross NPA
+    assert hdfc[4] not in ("", "0", "0%", "0.00%") and not hdfc[4][0].isdigit()          # a reason, never a figure FinLit does not hold
+    assert hdfc[1] == "₹18,641 Cr" and hdfc[3] == "14.6%"                                  # the company report's measures stand
+    assert rows[2].strip("| ").split(" | ")[4] == "1.48%"                                   # Kotak's filed cell
 
 
 def test_no_filed_gross_npa_at_all_keeps_the_measures_and_says_why_each_cell_is_blank():
     c = _card(set())
     rows = [l for l in c["text"].splitlines() if l.startswith("| ") and not l.startswith("| Company")]
-    assert len(rows) == 5 and all(not r.split(" | ")[1][0].isdigit() for r in rows)
+    assert len(rows) == 5 and all(not r.strip("| ").split(" | ")[4][0].isdigit() for r in rows)
 
 
 def test_without_the_company_measures_the_old_rule_holds():
@@ -128,3 +128,22 @@ async def test_the_card_chain_gives_it_for_an_industry_the_registry_does_not_cov
     c = await cards.kpi_card(gw, _Conn(PAINTS, PCAP, PSCORE), "Make a table of the three largest paint companies with their net profit and ROE")
     companies._cache.update(at=0.0, names=[], symbols=set(), codes={})
     assert c and c["kind"] == "largest" and c["text"].startswith("Net profit and ROE of the 3 largest paint companies")
+
+
+def test_unread_cells_say_not_read_yet_and_one_line_names_whose_filings_hold_the_figure():
+    def filed(v):
+        return {"quarter": "Q2 FY27", "kpi": "gnpa", "value": v, "valueText": f"{v:.2f}%", "unit": "%", "status": "filed",
+                "document": {"kind": "Results filing", "filed": "2026-10-24", "page": 15}}
+    block = {"kpis": [{"id": "gnpa", "name": "Gross NPA", "definition": "Gross non-performing assets as a % of gross advances."}],
+             "quarters": [{"quarter": "Q2 FY27"}, {"quarter": "Q1 FY27"}],
+             "companies": [{"symbol": s, "name": n, "kpis": {"gnpa": [UNREAD]}} for s, n in
+                           (("HDFCBANK", "HDFC Bank Ltd"), ("ICICIBANK", "ICICI Bank Ltd"), ("AXISBANK", "Axis Bank Ltd"))]
+                          + [{"symbol": "KOTAKBANK", "name": "Kotak Mahindra Bank Ltd", "kpis": {"gnpa": [filed(1.04)]}}]}
+    caps = {"HDFCBANK": 4.0, "ICICIBANK": 3.0, "KOTAKBANK": 2.0, "AXISBANK": 1.0}
+    c = KT.table_card(block, ["gnpa"], 1, ("size", 5), "private sector banks", caps, measures=MEASURES, mids=["net_profit", "roe"])
+    lines = c["text"].splitlines()
+    assert lines[3].endswith("| not read yet |") and lines[5].endswith("| 1.04% |")
+    assert ("HDFC Bank, ICICI Bank and Axis Bank's results filings of 17 Oct 2026 hold the Gross NPA; FinLit has not read them yet. "
+            "[FinLit KPI registry]") in lines
+    assert sum("17 Oct 2026" in l for l in lines) == 1 and "Gross NPA, Q2 FY27: copied from each company's results filing: Kotak Mahindra Bank " \
+        "(filed 24 Oct 2026, p.15). [FinLit KPI registry]" in lines

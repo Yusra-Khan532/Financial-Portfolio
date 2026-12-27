@@ -391,6 +391,12 @@ def table_card(block: Dict[str, Any], kpis: Sequence[str], n_quarters: int, orde
             return None
     names = " and ".join((defs.get(k) or {}).get("name") or k for k in kpis)
     span = qs[0] if len(qs) == 1 else f"{qs[0]} back to {qs[-1]}"
+    if mids and not side:                  # row 24 (the coordinator, 27 Dec 2026): the answer first, a light table, the sources under it
+        lines = light_table(rows, kpis, defs, qs, measures or {}, mids, label, how == "size" or (how == "named" and not named))
+        pages = [{"to": f"/stocks/{r['symbol']}", "label": f"{r['symbol']} company report"} for r in rows[:3]]
+        slug = re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
+        return {"kind": "kpi_table", "text": "\n".join(lines), "pages": pages, "sources": ["search_documents"], "shared": False,
+                "subject": {"kind": "sector", "id": slug[:80]}}
     if not side:
         every = [(defs.get(k) or {}).get("name") or k for k in kpis] + [{"net_profit": "net profit", "roe": "ROE"}[m] for m in mids]
         names = ", ".join(every[:-1]) + f" and {every[-1]}" if len(every) > 1 else every[0]
@@ -637,3 +643,137 @@ async def largest_card(conn: Any, question: str) -> Optional[Dict[str, Any]]:
     slug = re.sub(r"[^a-z0-9]+", "-", nse.lower()).strip("-")
     return {"kind": "largest", "text": "\n".join(lines), "pages": pages, "sources": ["get_ratios", "get_financials"], "shared": False,
             "subject": {"kind": "sector", "id": slug[:80]}}
+
+
+NUMBER_WORD = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
+
+
+def _month_quarter(d: Optional[date]) -> str:
+    return f"{d:%b %Y} quarter" if d else "latest quarter"
+
+
+def _and(items: Sequence[str]) -> str:
+    items = list(items)
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + f" and {items[-1]}"
+
+
+def first_line(rows: Sequence[Dict[str, Any]], measures: Dict[str, Dict[str, Any]], mids: Sequence[str], label: str, by_size: bool,
+               latest: Optional[date]) -> Optional[str]:
+    """The answer first (row 24, the coordinator's words): who earned the most, whose profit grew fastest, who earns the most on its
+    shareholders' money, each over the companies with a figure only ("of the four with a figure"), never over a blank. Pure: tested."""
+    n = len(rows)
+    head = f"Of the {NUMBER_WORD.get(n, n)} largest {label} by market value" if by_size else f"Of these {NUMBER_WORD.get(n, n)} {label}"
+    nm = lambda r: str(r.get("name") or r["symbol"]).replace(" Ltd", "").replace(" Limited", "")     # noqa: E731
+
+    def over(vals: Sequence[Any]) -> str:
+        k = len(vals)
+        return "" if k == n else f", of the {NUMBER_WORD.get(k, k)} with a figure"
+    clauses: List[str] = []
+    most_sym = None
+    if "net_profit" in mids:
+        got = [r for r in rows if (measures.get(r["symbol"]) or {}).get("net_profit") is not None
+               and (measures.get(r["symbol"]) or {}).get("period_end") == latest]
+        if len(got) >= 2:
+            top = max(got, key=lambda r: measures[r["symbol"]]["net_profit"])
+            most_sym = top["symbol"]
+            clauses.append(f"{nm(top)} earned the most in the {_month_quarter(latest)} "
+                           f"({_rupees_cr(measures[top['symbol']]['net_profit']).replace(' Cr', ' crore')}{over(got)})")
+        grew = [r for r in got if (measures.get(r["symbol"]) or {}).get("net_profit_yoy") is not None]
+        if len(grew) >= 2:
+            fast = max(grew, key=lambda r: measures[r["symbol"]]["net_profit_yoy"])
+            y = measures[fast["symbol"]]["net_profit_yoy"]
+            who = "its" if fast["symbol"] == most_sym else f"{nm(fast)}'s"         # never the same name twice in one sentence
+            clauses.append(f"{who} profit grew fastest ({y:.1f}%{over(grew)})" if y > 0 else f"{who} profit fell least ({y:.1f}%{over(grew)})")
+    roe_part = None
+    if "roe" in mids:
+        got = [r for r in rows if (measures.get(r["symbol"]) or {}).get("roe") is not None]
+        if len(got) >= 2:
+            top = max(got, key=lambda r: measures[r["symbol"]]["roe"])
+            roe_part = f"{nm(top)} earns the most on its shareholders' money (ROE {measures[top['symbol']]['roe']:.1f}%{over(got)})"
+    if not clauses and not roe_part:
+        return None
+    body = " and ".join(clauses)
+    return f"{head}, " + (f"{body}; {roe_part}" if body and roe_part else body or roe_part) + "."
+
+
+def light_table(rows: Sequence[Dict[str, Any]], kpis: Sequence[str], defs: Dict[str, Dict[str, Any]], qs: Sequence[str],
+                measures: Dict[str, Dict[str, Any]], mids: Sequence[str], label: str, by_size: bool) -> List[str]:
+    """Row 24's answer (the coordinator, 27 Dec 2026): the first line from the figures held, then a table with short heads (Company, Net
+    profit, Change on a year, ROE, then each KPI), sorted as chosen (by market value), the sources under it; a KPI cell FinLit could not read
+    says "not read yet" and ONE line below names whose filings hold the figure. Pure: tested."""
+    name = lambda k: (defs.get(k) or {}).get("name") or k            # noqa: E731
+    nm = lambda r: str(r.get("name") or r["symbol"])                 # noqa: E731
+    ends = {m.get("period_end") for m in measures.values() if m and m.get("period_end")}
+    latest = max(ends) if ends else None
+    out: List[str] = []
+    one = first_line(rows, measures, mids, label, by_size, latest)
+    if one:
+        out.append(one)
+    head = ["Company"] + [{"net_profit": "Net profit", "roe": "ROE"}[m] if m == "roe" else "Net profit" for m in mids if m in ("net_profit", "roe")]
+    if "net_profit" in mids:
+        head.insert(head.index("Net profit") + 1, "Change on a year")
+    head += [name(k) for k in kpis]
+    out += ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+    unread: Dict[Tuple[str, str], List[str]] = {}
+    other: List[str] = []
+    none_kept: List[str] = []
+    filed_from: List[str] = []
+    for r in rows:
+        m = measures.get(r["symbol"]) or {}
+        cells = [nm(r)]
+        for mid in mids:
+            if mid == "net_profit":
+                np_, yoy, end = m.get("net_profit"), m.get("net_profit_yoy"), m.get("period_end")
+                elsewhere = f" ({_month_quarter(end).replace(' quarter', '')})" if np_ is not None and end and latest and end != latest else ""
+                cells.append(_rupees_cr(np_) + elsewhere if np_ is not None else "not held")
+                cells.append((f"up {yoy:.1f}%" if yoy >= 0 else f"down {abs(yoy):.1f}%") if np_ is not None and yoy is not None else "not worked out")
+            elif mid == "roe":
+                cells.append(f"{m['roe']:.1f}%" if m.get("roe") is not None else "not held")
+        for k in kpis:
+            got = ((r.get("kpis") or {}).get(k) or [])
+            c = got[0] if got else None
+            if _filed(c):
+                cells.append(str(c["valueText"]))
+                filed_from.append((nm(r).replace(" Ltd", ""), c))
+            elif c and _in_filing(c):
+                cells.append("not read yet")
+                d = c.get("document") or {}
+                unread.setdefault((str(d.get("kind") or "filing").lower(), KC._when(d.get("filed")) or ""), []).append(nm(r).replace(" Ltd", ""))
+            else:
+                cells.append(_blank(c or {}))
+                if c and str(c.get("reason") or "") == "no_document":
+                    none_kept.append(nm(r).replace(" Ltd", ""))
+                elif c and c.get("why"):
+                    other.append(f"{nm(r)}: {' '.join(str(c['why']).split())}")
+        out.append("| " + " | ".join(cells) + " |")
+    if "net_profit" in mids or "roe" in mids:
+        parts = []
+        if "net_profit" in mids:
+            parts.append(f"Net profit: the {_month_quarter(latest)}, and its change on the same quarter a year earlier")
+        if "roe" in mids:
+            parts.append("ROE: return on equity")
+        out.append("; ".join(parts) + ". [FinLit company report, results and ratios]")
+    if filed_from:
+        kinds = {str((c.get("document") or {}).get("kind") or "filing") for _, c in filed_from}
+        one_kind = kinds.pop().lower() if len(kinds) == 1 else None
+
+        def where(c: Dict[str, Any]) -> str:
+            d = c.get("document") or {}
+            bits = ([] if one_kind else [str(d.get("kind") or "filing")]) + [f"filed {KC._when(d.get('filed'))}" if d.get("filed") else ""]
+            bits += [f"p.{d['page']}"] if d.get("page") else []
+            return ", ".join(b for b in bits if b)
+        out.append(f"{_and([name(k) for k in kpis])}, {qs[0]}: copied from each company's {one_kind or 'filing'}: "
+                   + "; ".join(f"{who} ({where(c)})" for who, c in filed_from) + ". [FinLit KPI registry]")
+    for (kind, when), who in unread.items():
+        whose = _and(who)
+        out.append(f"{whose}'s {kind}{'s' if len(who) > 1 else ''}" + (f" of {when}" if when else "")
+                   + f" hold{'' if len(who) > 1 else 's'} the {name(kpis[0])}; FinLit has not read {'them' if len(who) > 1 else 'it'} yet. "
+                   f"[FinLit KPI registry]")
+    if none_kept:
+        out.append(f"FinLit keeps no {qs[0]} filing for {_and(none_kept)} yet. [FinLit KPI registry]")
+    out += [f"- {x} [FinLit KPI registry]" for x in other]
+    for k in kpis:
+        d = (defs.get(k) or {}).get("definition")
+        if d:
+            out.append(f"- What {name(k)} measures: {d} [FinLit KPI registry]")
+    return out
