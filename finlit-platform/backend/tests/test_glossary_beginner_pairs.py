@@ -141,4 +141,4 @@ def test_the_income_tax_act_2025_wording_of_2717_survives_in_every_copy():
         if name in ("backend", "website"):        # the extension carries meanings only, not the "why" line
             assert "(Section 80C until 31 Mar 2026)" in text, name
     assert copies["download"] == copies["extension"]
-    assert len(json.loads(copies["extension"])["terms"] if isinstance(json.loads(copies["extension"]), dict) else json.loads(copies["extension"])) == 1297
+    assert len(json.loads(copies["extension"])["terms"] if isinstance(json.loads(copies["extension"]), dict) else json.loads(copies["extension"])) == 1296

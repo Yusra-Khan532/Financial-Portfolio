@@ -18344,24 +18344,6 @@
    "change": "new"
   },
   {
-   "term": "Sovereign Gold Bond (SGB)",
-   "topic": "Mutual funds, ETFs, bonds and derivatives",
-   "meaning": "A Government of India security, issued by the Reserve Bank of India on the Government's behalf, priced in grams of gold: it is bought and repaid in rupees at the price of gold, and pays a fixed interest on the amount first invested.",
-   "why": "It gives the price of gold without holding the metal, plus interest.",
-   "how": "These are the terms of the 2022-23 scheme, as the Ministry of Finance set them out (16 Jun 2022); FinLit has not read whether new bonds are being issued now. Under them each bond runs eight years, can be redeemed early after the fifth year on an interest date, pays 2.50% a year twice yearly on the issue value, and is repaid at the average closing price of 999 gold over the three working days before, published by the India Bullion and Jewellers Association. It can be traded on the exchanges and pledged for a loan.",
-   "formula": "",
-   "id": "sovereign-gold-bond-sgb",
-   "letter": "S",
-   "finlit": "",
-   "aliases": [
-    "SGB",
-    "SGBs",
-    "Sovereign gold bonds",
-    "Sovereign gold bond scheme"
-   ],
-   "change": "new"
-  },
-  {
    "term": "Special pre-open session",
    "topic": "IPO and new share issues",
    "meaning": "A price-discovery session on listing day, when orders are collected and a fair opening price is set before normal trading usually begins at 10 am.",

@@ -1,5 +1,6 @@
 """Glossary names and acronyms (the coordinator's list and OWN-AI's, 26-27 Dec 2026): ten new entries, the two Loan-to-value entries merged into
-one, the averaging line and the tracking-error entry. A new entry's short form never takes a short form another entry already answers for: the card
+one, the averaging line and the tracking-error entry. (Sovereign Gold Bond was taken out again on 27 Dec 2026: its only source was a PIB
+page read after PIB had refused FinLit's requests, so FinLit does not keep it.) A new entry's short form never takes a short form another entry already answers for: the card
 lookup's first entry wins a shared key, so "EV" stays Enterprise value, "CFO" Operating cash flow, "PCR" Put-call ratio and so on, measured on
 every key. Pure over the data files."""
 from __future__ import annotations
@@ -14,7 +15,7 @@ from finlit.ask import cards
 
 ROOT = Path(__file__).resolve().parents[2]
 COPIES = ("backend/finlit/normalize/glossary_data.json", "frontend/src/content/glossary.json", "extension/data/glossary.json")
-NEW = {"alpha-jensen-s-alpha": "Alpha (Jensen's alpha)", "sovereign-gold-bond-sgb": "Sovereign Gold Bond (SGB)", "cup-and-handle": "Cup and handle",
+NEW = {"alpha-jensen-s-alpha": "Alpha (Jensen's alpha)", "cup-and-handle": "Cup and handle",
        "electric-vehicle-ev": "Electric vehicle (EV)", "commercial-vehicle-cv": "Commercial vehicle (CV)",
        "passenger-vehicle-pv": "Passenger vehicle (PV)", "chartered-accountant-ca": "Chartered accountant (CA)",
        "chief-financial-officer-cfo": "Chief financial officer (CFO)", "initial-margin-im": "Initial margin (IM)",
@@ -32,12 +33,13 @@ def test_every_copy_has_the_new_entries_and_one_loan_to_value_entry():
         t = _terms(p)
         assert {i: t[i]["term"] for i in NEW} == NEW, p
         assert "loan-to-value-ratio-ltv" not in t, p
+        assert "sovereign-gold-bond-sgb" not in t, p          # removed: read from PIB after its refusal (coordinator, 27 Dec 2026)
+        assert not [x["id"] for x in t.values() if {"SGB", "SGBs"} & set(x.get("aliases", []))], p
         assert t["loan-to-value-ltv"]["aliases"] == ["LTV", "Loan-to-value", "LTV ratio", "Loan-to-value ratio", "Loan-to-value ratio (LTV)"], p
 
 
 @pytest.mark.parametrize("q,tid", [
     ("What is alpha?", "alpha-jensen-s-alpha"), ("What is Jensen's alpha?", "alpha-jensen-s-alpha"),
-    ("What is an SGB?", "sovereign-gold-bond-sgb"), ("What are sovereign gold bonds?", "sovereign-gold-bond-sgb"),
     ("What is a cup and handle pattern?", "cup-and-handle"), ("What is an electric vehicle?", "electric-vehicle-ev"),
     ("What is a commercial vehicle?", "commercial-vehicle-cv"), ("What are passenger vehicles?", "passenger-vehicle-pv"),
     ("What is a chartered accountant?", "chartered-accountant-ca"), ("What is a chief financial officer?", "chief-financial-officer-cfo"),
@@ -75,9 +77,6 @@ def test_the_new_entries_describe_and_do_not_advise():
 
 def test_the_held_sources_figures():
     t = _terms(COPIES[0])
-    sgb = t["sovereign-gold-bond-sgb"]["how"]          # Ministry of Finance, Sovereign Gold Bond Scheme 2022-23 (PIB, 16 Jun 2022), items 5, 12, 14
-    for words in ("the terms of the 2022-23 scheme", "FinLit has not read whether new bonds are being issued now", "(16 Jun 2022)", "eight years", "after the fifth year", "2.50% a year twice yearly", "999 gold over the three working days"):
-        assert words in sgb, words
     assert "99% value at risk over one day" in t["initial-margin-im"]["how"]       # SEBI master circular, chapter 4, 1.2.3.2(a)
     assert "certificate of practice" in t["chartered-accountant-ca"]["how"]        # Companies Act, 2013, s.2(17) and s.141(1)
     assert "key managerial personnel" in t["chief-financial-officer-cfo"]["meaning"]   # s.2(19) and s.2(51)
