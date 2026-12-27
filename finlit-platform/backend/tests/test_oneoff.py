@@ -153,3 +153,46 @@ def test_a_row_dropped_as_all_zero_is_nil_only_where_the_provider_sent_zero():
     pl = {"periods": ["FY26"], "rows": {"profit_before_tax": [400.0], "finance_costs": [100.0]}}
     _, bs = y(0.0, 0.0, 0.0, 2000.0, 500.0, assets=3000.0, cl=1000.0)
     assert oneoff.one_off(pl, None, bs, {"roce": {"value": 25.0}}, None, [{"period_end": "2026-03-31", "exceptionalItemsBeforeTax": 0}])["roce"] is None
+
+
+# Kotak Mahindra Bank's shape (FY25): its exceptional gain of Rs 3,803.40 Cr comes under the provider's bank field exceptionalItems, which the
+# statements don't read (task #941), while exceptionalItemsBeforeTax is 0; so our table holds no exceptional row at all
+KQ = ["Sep 2024", "Dec 2024", "Mar 2025", "Jun 2025"]
+KQ_ENDS = ["2024-09-30", "2024-12-31", "2025-03-31", "2025-06-30"]
+KOTAK_Q = {"periods": KQ, "periodEnds": KQ_ENDS, "rows": {"profit_before_tax": [5000.0, 4300.0, 4400.0, 4200.0], "net_profit": [3800.0, 3300.0, 3400.0, 3200.0]}}
+
+
+def _kraw(ex_at=None, ex=0, before=0, send_ex=True):
+    rows = []
+    for i, end in enumerate(KQ_ENDS):
+        r = {"period_end": end.replace("-", ""), "exceptionalItemsBeforeTax": before}
+        if send_ex:
+            r["exceptionalItems"] = ex if i == ex_at else 0
+        rows.append(r)
+    return rows
+
+
+def test_a_bank_gain_under_the_other_field_is_unknown_never_checked_nothing():
+    latest, mcap = {"pe": {"value": 20.0}}, 20.0 * 13700.0
+    got = oneoff.one_off(None, KOTAK_Q, None, latest, mcap, None, _kraw(ex_at=0, ex=3803.40 * 1e7))
+    assert got["pe"] == {"level": "unknown"}
+    assert oneoff.one_off(None, KOTAK_Q, None, latest, mcap, None, _kraw())["pe"] is None                    # both fields 0: nil, checked
+    assert oneoff.one_off(None, KOTAK_Q, None, latest, mcap, None, _kraw(send_ex=False))["pe"] is None       # the second field not sent
+    null_ex = [{**r, "exceptionalItems": None} for r in _kraw()]
+    assert oneoff.one_off(None, KOTAK_Q, None, latest, mcap, None, null_ex)["pe"] == {"level": "unknown"}    # sent as null: can't tell
+
+
+def test_a_table_row_that_does_not_hold_the_banks_figure_is_unknown():
+    latest, mcap = {"pe": {"value": 20.0}}, 20.0 * 13700.0
+    held = {**KOTAK_Q, "rows": {**KOTAK_Q["rows"], "exceptional_items": [100.0, 0.0, 0.0, 0.0]}}
+    assert oneoff.one_off(None, held, None, latest, mcap, None, _kraw(ex_at=0, ex=3803.40 * 1e7))["pe"] == {"level": "unknown"}
+    same = {**KOTAK_Q, "rows": {**KOTAK_Q["rows"], "exceptional_items": [3803.40, 0.0, 0.0, 0.0]}}
+    e = oneoff.one_off(None, same, None, latest, mcap, None, _kraw(ex_at=0, ex=3803.40 * 1e7, before=0))["pe"]
+    assert e["kind"] == "gain" and e["level"] == "some" and e["exceptionalCr"] == 3803.4                     # the row holds it: tested
+
+
+def test_amounts_under_a_crore_are_written_in_lakh():
+    e = {"kind": "gain", "level": "some", "exceptionalCr": 0.09, "period": "the four quarters to Sep 2026", "pbtWithoutCr": 0.5}
+    assert oneoff.line(e) == ("One-off items are inside this figure: a gain of ₹9 lakh in the four quarters to Sep 2026. "
+                              "Without it, profit before tax would have been ₹50 lakh.")
+    assert oneoff.line({**e, "exceptionalCr": 0.3, "pbtWithoutCr": -0.125}).endswith("a loss of ₹12.5 lakh.")

@@ -30,12 +30,15 @@ Pure: tested (tests/test_oneoff.py).
 """
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
+
+from .normalize.common import parse_date
 
 SOME = 0.15          # one-off items of at least 15% of the profit the figure uses: a line
 MOST = 0.5           # ... at least half of it (or a loss without them): "mostly one-off items" in answers
 REPRODUCE = 0.01     # the figure is ours only if our inputs give it within 1%
 ROUNDING = 0.01      # ... or within the rounding step of the figure as shown (two decimals)
+CRORE = 10_000_000   # rupees in a crore (the provider's raw rows are in rupees)
 
 
 def _rows(table: Optional[dict], key: str) -> List[Optional[float]]:
@@ -111,35 +114,67 @@ def roce_entry(pl: Optional[dict], bs: Optional[dict], roce: Optional[float]) ->
     return {"kind": found[0], "level": found[1], "exceptionalCr": round(abs(exc[-1]), 2), "period": periods[-1], "pbtWithoutCr": round(pbt[-1] - exc[-1], 2)}
 
 
-def _reported_nil(table: Optional[dict], raw_rows: Optional[list], n: int) -> Optional[dict]:
-    """The table, with an exceptional-items row of zeros where the statements dropped it as all zero.
+def _num(v: Any) -> Optional[float]:
+    return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
 
-    The normaliser drops a row that is entirely zero or empty, so a missing row is either "reported as nil" or "not reported". Only the raw
-    rows tell them apart: where each of the last n periods the provider sent carries exceptional items as a number, and that number is 0,
-    the items were reported as nil and the test can be made; otherwise the row stays missing ("unknown"). Pure."""
-    if not table or ((table.get("rows") or {}).get("exceptional_items")) or not raw_rows:
-        return table
+
+def _raw_checked(table: Optional[dict], raw_rows: Optional[list], n: int) -> Tuple[Optional[dict], bool]:
+    """(the table to test, unknown): the table's exceptional items read against the provider's raw rows for the last n periods.
+
+    - The normaliser drops a row that is entirely zero or empty, so a missing row is either "reported as nil" or "not reported". It is nil
+      only where each of the last n raw periods carries exceptionalItemsBeforeTax as 0 and exceptionalItems as 0 or not at all; then the
+      table gets a row of zeros. Otherwise the row stays missing (the test reads "unknown").
+    - Banks' exceptional items come under another field, exceptionalItems, which the statements don't read (task #941; Kotak FY25's gain of
+      Rs 3,803.40 Cr is missing from our table). Where it is a non-zero number that the table's row doesn't hold for that period, the test
+      can't be made: unknown, never "checked, nothing".
+    Without raw rows the table is tested as it is. Pure."""
+    if not table or not raw_rows:
+        return table, False
     keyed = {}
     for r in raw_rows:
-        if isinstance(r, dict) and r.get("period_end"):
-            keyed[str(r.get("period_end"))[:10]] = r
+        end = parse_date(r.get("period_end")) if isinstance(r, dict) else None
+        if end:
+            keyed[end] = r
     last = [keyed[k] for k in sorted(keyed)][-n:]
-    vals = [r.get("exceptionalItemsBeforeTax") for r in last]
-    if len(last) < n or not all(isinstance(v, (int, float)) and not isinstance(v, bool) and v == 0 for v in vals):
-        return table
-    periods = list(table.get("periods") or [])
-    return {**table, "rows": {**(table.get("rows") or {}), "exceptional_items": [0.0] * len(periods)}}
+    rows = table.get("rows") or {}
+    held_row = rows.get("exceptional_items")
+    held = {}
+    if held_row:
+        for end, v in zip(table.get("periodEnds") or [], held_row):
+            if parse_date(end):
+                held[parse_date(end)] = v
+    for r in last:
+        ex = _num(r.get("exceptionalItems"))
+        if ex:
+            mine, theirs = held.get(parse_date(r.get("period_end"))), ex / CRORE
+            if mine is None or abs(mine - theirs) > max(ROUNDING, REPRODUCE * abs(theirs)):
+                return table, True
+    if held_row or len(last) < n:
+        return table, False
+    if all(_num(r.get("exceptionalItemsBeforeTax")) == 0 and ("exceptionalItems" not in r or _num(r.get("exceptionalItems")) == 0) for r in last):
+        return {**table, "rows": {**rows, "exceptional_items": [0.0] * len(table.get("periods") or [])}}, False
+    return table, False
 
 
 def one_off(pl: Optional[dict], pl_q: Optional[dict], bs: Optional[dict], latest: Dict[str, Any], market_cap: Optional[float],
             pl_rows: Optional[list] = None, pl_q_rows: Optional[list] = None) -> Dict[str, Any]:
     """{"pe": entry or None, "roce": entry or None} for the ratios shown in `latest` (the page's ratio entries); pl_rows and pl_q_rows are
     the provider's raw rows, read only to tell exceptional items reported as nil from items not reported. Pure."""
-    return {"pe": pe_entry(_reported_nil(pl_q, pl_q_rows, 4), _value(latest, "pe"), market_cap),
-            "roce": roce_entry(_reported_nil(pl, pl_rows, 1), bs, _value(latest, "roce"))}
+    out = {}
+    for key, table, raw, n in (("pe", pl_q, pl_q_rows, 4), ("roce", pl, pl_rows, 1)):
+        table, unknown = _raw_checked(table, raw, n)
+        shown = _value(latest, key)
+        if unknown and shown is not None and (key != "pe" or shown > 0):
+            out[key] = {"level": "unknown"}
+        else:
+            out[key] = pe_entry(table, shown, market_cap) if key == "pe" else roce_entry(table, bs, shown)
+    return out
 
 
 def _cr(v: float) -> str:
+    if abs(v) < 1:                                         # under a crore, in lakh: Rs 0.09 crore is "₹9 lakh"
+        lakh = f"{abs(v) * 100:.1f}".rstrip("0").rstrip(".")
+        return "₹" + lakh + " lakh"
     s = f"{abs(v):,.0f}" if abs(v) >= 100 else f"{abs(v):,.2f}".rstrip("0").rstrip(".")
     whole, _, frac = s.partition(".")
     digits = whole.replace(",", "")
