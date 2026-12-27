@@ -18,7 +18,7 @@ BLOCKS: Dict[str, Tuple[str, ...]] = {
     "sector": ("definition", "table", "points", "twosides", "watch"),
     "concept": ("definition", "table", "quote", "howtoread"),
     "move": ("keyfigures", "chart", "timeline", "points", "nothold"),
-    "lately": ("timeline", "table", "watch"),
+    "lately": ("timeline", "table", "twosides", "watch"),
     "ranking": ("table", "points"),
     "measure": ("table", "chart", "quote", "points"),
     "management": ("quote", "table", "points"),
@@ -94,6 +94,22 @@ def measure_asked(question: str) -> Optional[str]:
     return "debt" if debt else "net margin" if _NET.search(q) else "margin"
 
 
+# what analysts expect, option prices and a share's own swings: FinLit holds none of it, and a results document beside such a question answers another one
+_NOT_HELD = re.compile(r"\b(?:implied volatility|put-?call|open interest|options? (?:chain|pric\w+|market|premiums?)|consensus|(?:beat|miss(?:ed)?|met) (?:or (?:beat|miss) )?(?:the )?(?:estimates?|expectations?|street)|"
+                       r"earnings (?:surprises?|estimates?)|(?:eps|analysts?'?|earnings|revenue) estimates?|estimate revisions?|target prices?|price targets?|analysts?)\b", re.I)
+
+
+def not_held(question: str) -> bool:
+    """A question on what FinLit does not hold about a company: it keeps its plain answer, which says so."""
+    return bool(_NOT_HELD.search(question or "")) and not advice_intent(question or "")
+
+
+def elsewhere(question: str) -> bool:
+    """The member's own holdings, or something said earlier in the chat: no company's document answers it."""
+    q = " ".join((question or "").split())
+    return bool(_I_HOLD.search(q) or _THAT.search(q) or blueprints.kind_of(q, ["company"], False) in ("greeting", "mine"))
+
+
 def plan(question: str, kinds: Sequence[str] = (), bank: bool = False, named: int = 0) -> Optional[Dict[str, Any]]:
     """{type, blocks, sides} for a question, or None when no kind fits it: it then keeps its plain answer. `kinds` holds "company" when one is
     named or is the page's; `named` is how many the question names. A one-figure question keeps its one line."""
@@ -129,6 +145,8 @@ def plan(question: str, kinds: Sequence[str] = (), bank: bool = False, named: in
         typ = None
     elif _LATELY.search(q):
         typ = "lately"
+    elif re.search(r"\bmarket share\b", q, re.I) and named < 2:
+        typ = "report"                                     # "what is its market share, and how has it changed": the share, not five years of accounts
     elif _CHANGED.search(q):
         typ = "change"
     elif kind in ("results", "bank_results"):

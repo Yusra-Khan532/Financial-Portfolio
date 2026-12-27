@@ -363,11 +363,11 @@ def test_an_earlier_quarter_bent_by_a_one_off_says_so():
     assert "in the Jun 2026 quarter, which held a one-off gain of \u20b91,611 crore" in said
 
 
-def test_a_chart_s_title_gives_the_range_when_the_latest_is_no_extreme():
+def test_a_chart_s_title_gives_the_direction_when_the_latest_is_no_extreme():
     doc = results("IDEA")
-    assert D.said(block(doc, "chart")["title"], doc["cells"]) == "Operating profit has stayed between \u20b94,612 crore and \u20b95,034 crore over eight quarters"
+    assert D.said(block(doc, "chart")["title"], doc["cells"]) == "Operating profit went up from \u20b94,712 crore to \u20b94,981 crore over eight quarters"
     doc = results("RELIANCE")
-    assert "ranged from \u20b916,971 crore to \u20b926,994 crore" in D.said(block(doc, "chart")["title"], doc["cells"])
+    assert D.said(block(doc, "chart")["title"], doc["cells"]) == "Net profit went up from \u20b918,540 crore to \u20b925,548 crore over eight quarters"
 
 
 # ------------------------------------------------------------------------------------------------ the company's own words

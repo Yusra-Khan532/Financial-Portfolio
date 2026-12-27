@@ -37,6 +37,10 @@ _ASKED: Tuple[Tuple[str, "re.Pattern[str]", "re.Pattern[str]"], ...] = (
 )
 
 
+# beside the topic's name, a question its page does not answer: small REITs and shared-ownership platforms, or what crude does to the country's own accounts
+_OTHER_PART = re.compile(r"\b(?:small and medium|SM) REITs?\b|\bfractional\b|\b(?:crude|oil)\b.*\b(?:import bill|inflation|fiscal|current account|rupee|GDP)\b", re.I)
+
+
 class _Gone(Exception):
     """A Learn page no longer holds a figure the answer needs."""
 
@@ -731,6 +735,8 @@ def asked(question: str) -> Optional[str]:
     """The one topic a question is about, or None."""
     q = question or ""
     hit = [k for k, names, wants in _ASKED if names.search(q) and wants.search(q)]
+    if _OTHER_PART.search(q):
+        return None
     return hit[0] if len(hit) == 1 and not (hit[0] == "gst" and re.search(r"\b(?:cement|steel|insurance|food|textiles?)\b", q, re.I)) and not re.search(r"\b(?:this company|its|my|i hold|i own|should i)\b", q, re.I) else None
 
 
