@@ -2511,6 +2511,10 @@ def home_page(r: Rendered, piece: Dict[str, Any]) -> Rendered:
     of a text about it that nobody saw. The page has its own one H1. The links to the site's parts stay, visible under it until the footer is there: a
     crawler that runs no scripts has them from nowhere else. The app takes the same elements over (frontend landing/r926/homePage.ts)."""
     links = r.body[r.body.index('<nav aria-label="Main pages">'):].removesuffix("</main>")
+    # what FinLit Ventures is, in the site's own words (the ones the About page, the JSON-LD and llms.txt say): most of the landing page is about its tools
+    about = "".join(f"<p>{_e(x)}</p>" for x in (ABOUT_FIRST, DISAMBIGUATION, PUBLIC[""].description))
+    more = "".join(f'<li><a href="/{k}">{_e(PUBLIC[k].h1)}</a></li>' for k in ("about", "plans"))
+    links = f'<h2>What is FinLit Ventures?</h2>{about}<ul>{more}</ul>' + links.replace(f'<li><a href="/about">{_e(PUBLIC["about"].crumb)}</a></li>', "", 1)
     css = "".join(f'<link rel="stylesheet" crossorigin href="{_e(str(u))}">' for u in piece["css"])
     return replace(r, head=r.head + css, body=f'<main data-seo="1" data-home="1"><div class="hh" data-text-asis="">{piece["html"]}</div><div class="home-links">{links}</div></main>')
 
