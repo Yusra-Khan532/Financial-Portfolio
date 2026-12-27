@@ -724,12 +724,80 @@ def _first_answers(question: str, piece: Dict[str, Any], than: int = 1) -> bool:
             and answers_asked(question, ss[0], piece))
 
 
+_BANKS = (("RBI", r"\bRBI\b|\bReserve Bank\b", r"RBI's (?:MPC|Monetary Policy Committee) meets on ([^;]+?) and announces (?:its decision )?on ([^;,.]+)"),
+          ("Fed", r"\bFed\b|\bFederal Reserve\b|\bFOMC\b", r"FOMC meets on ([^;]+?) and announces on ([^;,.]+)"),
+          ("ECB", r"\bECB\b", r"ECB's Governing Council meets on ([^;]+?) and announces on ([^;,.]+)"))
+_WILL = re.compile(r"^(?:will|is|are|would)\b[^?]{0,60}\b(?:cut|raise|hike|hold|change|lower|ease|tighten)\b", re.I)
+_EXPECT = re.compile(r"\b(?:markets?|traders?|investors?)\s(?:expect|price|see)\b", re.I)
+
+
+def _decision_day(meets: str, announces: str) -> str:
+    """ "26–27 Jan 2027", "27 Jan" -> "27 Jan 2027": the announcement takes its meeting's year; "the last day" is the meeting's last day."""
+    year = re.search(r"\b(20\d\d)\b", meets)
+    if re.search(r"last day", announces):
+        m = re.search(r"(\d{1,2}) ([A-Z][a-z]{2})\w* (20\d\d)$", meets.strip())
+        return f"{m.group(1)} {m.group(2)} {m.group(3)}" if m else ""
+    a = announces.strip()
+    if not re.fullmatch(r"\d{1,2} [A-Z][a-z]{2}\w*(?: 20\d\d)?", a):
+        return ""
+    return a if re.search(r"20\d\d", a) or not year else f"{a} {year.group(1)}"
+
+
+def forecast(question: str, pieces: Sequence[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """A forecast asked (the coordinator, 27 Dec 2026, 12:12, ruling 3): "Will the RBI cut rates at the next meeting?" is "FinLit doesn't
+    forecast the RBI's next decision; the next meeting's outcome is due on 5 Feb 2027."; "How many cuts do markets expect from the Fed,
+    ECB and RBI?" is "FinLit doesn't hold what markets expect from the Fed, the ECB and the RBI; the next decisions are due on ...". The
+    dates only from the held calendar among the pieces; None when no central bank is asked or no date is held."""
+    q = " ".join(str(question or "").split())
+    asked = [(name, rx) for _, name, rx in sorted((re.search(who, q).start(), name, rx) for name, who, rx in _BANKS if re.search(who, q))]
+    will, expect = _WILL.match(q), _EXPECT.search(q)
+    if not asked or not (will or expect):
+        return None
+    for p in pieces:
+        text = _plain(p) if isinstance(p, dict) else ""
+        days = []
+        for name, rx in asked:
+            m = re.search(rx, text)
+            day = _decision_day(m.group(1), m.group(2)) if m else ""
+            if day:
+                days.append((name, day))
+        if len(days) != len(asked):
+            continue
+        made = _Made()
+        made.question = question
+        sid = made.source(p)
+        if not sid:
+            continue
+        the = lambda n: "the " + n if n in ("Fed", "ECB", "RBI") else n          # noqa: E731
+        if will and len(days) == 1:
+            line = f"FinLit doesn't forecast {the(days[0][0])}'s next decision; the next meeting's outcome is due on {days[0][1]}."
+        else:
+            names = [the(n) for n, _ in days]
+            who = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+            when = [f"{d} ({n})" for n, d in days]
+            line = (f"FinLit doesn't hold what markets expect from {who}; the next decisions are due on "
+                    + (when[0] if len(when) == 1 else ", ".join(when[:-1]) + " and " + when[-1]) + ".")
+        date = str(p.get("date") or "")
+        blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": made.named(line, sid, date), "sources": [sid]}]
+        if made.cells:
+            blocks.append({"kind": "scope", "text": f"From FinLit's Learn pages, as of {date}." if date else "From FinLit's Learn pages."})
+        blocks.append({"kind": "sources", "items": made.sources})
+        doc = {"v": D.VERSION, "type": "concept", "subject": {"kind": "concept", "id": _slug(q), "name": q[:80]}, "private": False,
+               "cells": made.cells, "blocks": blocks}
+        if not D.validate(doc):
+            return doc
+    return None
+
+
 def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence[str] = (), other_company: bool = False,
             _second: bool = False) -> Optional[Dict[str, Any]]:
     """The answer document, or None: no lead piece, a lead with no sentence that answers within 45 words, a page with no link of its own, or a
     document the check refuses. The caller then keeps the composed text answer."""
     if one_company_unnamed(question):
         return None                                               # which company? FinLit asks; no document leads with another one
+    told = forecast(question, pieces or [])
+    if told is not None:
+        return told                                               # CBK-04, MAC-17: no forecast; the next decisions' dates, from the held calendar
     pieces = [_dated(_whole_qa({**p, "text": _whole(unframed(str(p.get("text") or "")))})) for p in pieces or [] if isinstance(p, dict)
               and _whole(unframed(str(p.get("text") or ""))).strip()]
     pieces = [{**p, "text": no_heading(p["text"], p)} if p.get("kind") == "fact" and p is not None else p for p in pieces]

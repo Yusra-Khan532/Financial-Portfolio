@@ -969,3 +969,17 @@ def test_a_reason_asked_and_not_given_is_said_not_held_even_with_blocks_below():
             "source": "FinLit Learn: Deals › What SEBI's rules say", "text": "An open offer is due at 25% of the voting rights."}
     doc = G.general(q, [lead, fact])
     assert "FinLit doesn't hold an answer on why companies use a QIP instead of a rights issue." in [b["text"] for b in doc["blocks"] if b["kind"] == "nothold"]
+
+
+def test_a_forecast_asked_says_finlit_doesnt_forecast_with_dates_from_the_held_calendar():
+    # the coordinator, 27 Dec 2026 (12:12, ruling 3): CBK-04 and MAC-17
+    cal = _faq("When is the next RBI MPC, FOMC and ECB meeting?",
+               "**When is the next RBI MPC, FOMC and ECB meeting?** The US Federal Reserve's FOMC meets on 26–27 Jan 2027 and announces on 27 Jan; "
+               "the ECB's Governing Council meets on 3–4 Feb 2027 and announces on 4 Feb; the RBI's MPC meets on 3–5 Feb 2027 and announces on 5 Feb.")
+    doc = G.general("Will the RBI cut rates at the next meeting?", [cal])
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == "FinLit doesn't forecast the RBI's next decision; the next meeting's outcome is due on 5 Feb 2027."
+    doc = G.general("How many rate cuts or hikes do markets expect from the Fed, ECB and RBI next year?", [cal])
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == ("FinLit doesn't hold what markets expect from the Fed, the ECB and the RBI; the next "
+                                                               "decisions are due on 27 Jan 2027 (Fed), 4 Feb 2027 (ECB) and 5 Feb 2027 (RBI).")
+    assert G.forecast("When is the next RBI MPC meeting?", [cal]) is None                     # a date asked, no forecast: the FAQ answers it
+    assert G.forecast("Will the RBI cut rates?", [_faq("Q?", "**Q?** Inflation was 5.4% in November 2026.")]) is None   # no date held, no line
