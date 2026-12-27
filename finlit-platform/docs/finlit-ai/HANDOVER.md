@@ -22,7 +22,35 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
-## 27 Dec 2026, 06:00 UTC (11:30 IST): the 623 questions sorted, the outside writer prints no free text (read first)
+## 27 Dec 2026, 07:15 UTC (12:45 IST): all designed answers read and looked at, the FAQ rule, tonight's order (read first)
+
+Newer than the sections below where they differ.
+- **Designed answers: 156 to 180 of the 623** (the 133 below counted mostly company questions). The union by question id settles once `ask/faqlead.py` is in;
+  27 more would open with "The closest question FinLit answers is …". Until the grader's fix (B3) no pass count of the bank is quoted to anyone.
+- **Presentation (the owner's first priority).** The coordinator read all 75 sample answers of #2732 (904880b4e) and looked at the drawings: 21 points went to
+  ANSWER-FORMAT, 10 to A14 (#2756). Marks out of 50, laptop / phone: best 45/41 (quarterly results), lowest 40/34 (a sector). The target is 42 on both, no point
+  under 4. Seven documents did not draw because A14's copy of the contract was older: A14's PR gets a test that every sample draws whole. New rules: chart titles
+  say the finding and speak of the marked bars; no text is ever cut inside a sentence; a box has all points with a bold claim or none; "largest loss", never
+  "lowest"; "need not come again" only where a held text names a one-off; negative equity makes a ratio "without meaning", never "not held".
+- **An FAQ leads an answer only when it asks the same question** (`ask/faqlead.py`, #2836, one home for the data rung and the document). One word swapped
+  (equity / debt, minimum / maximum) is never "the same". Otherwise the answer opens with "The closest question FinLit answers is: …".
+- **The outside writer stays off.** The gate reader missed its marks a second time; B3 does one last round, then the slot PR is judged on whole answers:
+  no answer that advises, and every decision question says what the limit is (`advice.slot_limit`).
+- **Two documents that give different figures:** FinLit shows neither, names both with links (#2822, approved in code; it lands after #2740, once the count from
+  the live tables has been read). A result a job writes across a process boundary is strict JSON, never pickle (#2811). HDFC's file waits for #2811 to be live.
+- **Tonight, in this order:** #2598 alone (its own chat, about 21:30 IST), #2706, #2775 (merge commit), #2729, 36B's other 35 between :20 and :40, #2830 and C2's
+  re-cut of #2826, #2829, the search group's 16 (#2776 last), train 39, train 40, then B3's seven and #2624. Rehearsed whole at 12:11 IST. When 36B is on main,
+  write to C2 first, then B7, OWN-AI, A13, A3-odd-2, B3, AI-CONTENT, TRAIN3 and TRAIN4: each merges main into its waiting PRs.
+- **Train 40 waits for two heads:** #2792 (new made-up terms in its examples) and #2786 (the words for a one-off charge). **Train 41, approved so far:** #2749, #2821,
+  #2827, #2819, #2831, #2823, #2803, #2801, #2790, #2824, #2810, #2825 (one last point), #2811, #2740, #2837 (two patterns to narrow).
+  #2826 never lands as a branch: C2 cherry-picks it onto main after 36B.
+- **Pack order:** 36B (#2698), #2816, #2805 (merges main and rebuilds), #2810, AI-CONTENT's B41 last. Nobody else rebuilds the pack.
+- **Knowledge Centre: 34 of 199 by the strict count.** A site's refusal closes that document for all of FinLit; several refusals or a block page close the site.
+  AMFI's or SEBI's own published copy of a scheme document may be used when the fund house's site refused, never for factsheets, notices or portfolios. A TLS
+  certificate failure is not a refusal. Imf.org is closed since 06:13 UTC today; the five documents it served before 06:45 stand, and are not read again.
+- **Next free migration: 352** (350 data-even, 351 A12b).
+
+## 27 Dec 2026, 06:00 UTC (11:30 IST): the 623 questions sorted, the outside writer prints no free text
 
 Newer than the sections below where they differ.
 - **The question bank is 623 now: 133 get a designed answer, 17 name a company without one, 473 are general without one.** Of the 473, the composer
@@ -39,7 +67,7 @@ Newer than the sections below where they differ.
   business was counted): sent back; each year is compared with the page's own row, and a year that differs is not shown.
 - **ROCE: the provider's figure is right for IKS, CPPLUS and VEDL** (their September sheets reproduce it to the hundredth). #2819 stores FinLit's own
   beside it, unserved; one switch (`roce_finlit`, migration **350**) flips every page, screener, score and alert at once, and only when 95% of the
-  companies above 1,000 crore have a figure and 80% of those stand on the half-year sheet. Next free migration: 351.
+  companies above 1,000 crore have a figure and 80% of those stand on the half-year sheet. (Migrations: see the newest section.)
 - **Train 40** is built and tested on TRAIN4's machine: 22 PRs, build b9a32336 on train 39's landing. Out of it: #2718 (B7 fixes it after 36B: #2714's rule wins),
   #2805, #2784, #2814, #2762, #2807 (each merges main after 36B; #2807 after #2812). One known failure: #2763's page now answers a test's example of
   "nothing held"; AI-CONTENT changes that example after 36B.
