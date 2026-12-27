@@ -112,3 +112,24 @@ def test_a_reason_is_answered_by_a_reason_never_by_a_date():
     later = G.later_part(q)
     assert G._why_unanswered(q, later, "The reforms apply since 31 Mar 2023.") == "FinLit doesn't hold an answer on why Japanese stocks rallied."
     assert G._why_unanswered(q, later, "Stocks rose on the back of the reforms.") == ""
+
+
+# ---- A2 after the bank run: the part not held is named when the first part asks a figure
+
+@pytest.mark.parametrize("question,named", [
+    ("What is the Nifty's P/E now, and how does it compare with its 10-year average?", "FinLit doesn't hold an answer on what the Nifty's P/E is now."),
+    ("How far is the Nifty from its all-time high?", "FinLit doesn't hold an answer on how far the Nifty is from its all-time high."),
+    ("How large are India's foreign exchange reserves now?", "FinLit doesn't hold an answer on how large India's foreign exchange reserves are now."),
+    ("What is the put-call ratio telling us about the Nifty?", ""),          # a reading asked: never turned into a broken sentence
+    ("What is inflation?", ""),                                             # the meaning asked
+    ("What is the real effective exchange rate (REER)?", ""),               # no figure word: the meaning shown is the answer
+])
+def test_a_figure_asked_of_a_held_term_is_named_as_not_held(question, named):
+    assert G._figure_asked(question, "x", G.later_part(question)) == named
+
+
+def test_the_honest_document_names_the_figure_after_the_meaning():
+    doc = G.honest("What is the RBI repo rate now, and when did it last change?", [])
+    assert doc is not None and D.validate(doc) == []
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]).startswith("Repo rate: ")
+    assert [b["text"] for b in doc["blocks"] if b["kind"] == "nothold"] == ["FinLit doesn't hold an answer on what the RBI repo rate is now."]

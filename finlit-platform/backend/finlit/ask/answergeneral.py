@@ -1280,6 +1280,33 @@ _RANKED = re.compile(r"^(?:which|what)\s{1,3}(?:are\s{1,3}the\s{1,3})?([a-z][\w 
                      r"pay|offer|charge)\b", re.I)
 
 
+_ON = "FinLit doesn't hold an answer on "
+_FIGURE_CUE = re.compile(r"\b(?:now|today(?:'s)?|current(?:ly)?|latest|last\s(?:month|quarter|year|week)|this\s(?:month|quarter|year|week)|"
+                         r"how\s(?:far|much|high|low|big|large))\b", re.I)
+
+
+def _figure_asked(question: str, term: str, later: str = "") -> str:
+    """A2's part not held, when the first part asks a figure rather than the meaning (the coordinator, 27 Dec 2026: "one sentence naming the
+    part not held"): "What is the Nifty's P/E now" -> "FinLit doesn't hold an answer on what the Nifty's P/E is now."; "" for a meaning asked,
+    or a part that does not turn plainly."""
+    at = question.lower().find(later.lower()[:20]) if later else -1
+    first = question[:at] if at > 0 else question
+    first = re.sub(r",?\s{0,2}(?:and|but)?\s{0,2}$", "", first.strip().rstrip("?").strip()) + "?"
+    if _asks_meaning(first, [term]) or not re.match(r"^\s{0,3}(?:what|how|when|where|which|who)\b", first, re.I):
+        return ""
+    m = re.match(r"^\s{0,3}((?i:what|how\s(?:far|much|high|low|big|large)|where)\s)(is|are|was|were)\s(the\s[^,?]{1,60}?|[A-Z][^,?\s]{1,30}(?:'s)?\s[^,?]{1,40}?)"
+                 r"(\s(?:from|in|at|on|against|compared|versus|now|today|currently|right now|this year)\b[^?]{0,60})?\?$", first)
+    if m and re.search(r"\b\w{3,}ing\b|\b(?:headed|going|likely|expected)\b", m.group(3), re.I):
+        return ""                                                 # "what is the put-call ratio telling us": a reading asked, not turned (MKT-23)
+    if not m or not _FIGURE_CUE.search(first):                  # only a figure asked is named: a meaning or a method stays general
+        return ""
+    wh, aux, what, tail = m.group(1).lower(), m.group(2), m.group(3), (m.group(4) or "")
+    now = re.search(r"\s(now|today|currently)\b", what)
+    if now:                                                     # "how large India's reserves now are" -> "how large India's reserves are now"
+        what, tail = (what[:now.start()] + what[now.end():]).strip(), f" {now.group(1)}{tail}"
+    return f"{_ON}{wh}{what} {aux}{tail}."                      # "what is the Nifty's P/E now" -> "what the Nifty's P/E is now"
+
+
 def ranking_line(question: str, term: str = "") -> str:
     """Line one for a ranking FinLit does not hold, naming its subject (the coordinator, 27 Dec 2026): "FinLit doesn't hold a ranking of
     private banks by CASA ratio." (M6-5); "FinLit doesn't hold a ranking of flexi-cap funds." (MFD-07); with no subject read, "FinLit
@@ -1635,7 +1662,11 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
         if D.words_in(line, {}) <= LINE_ONE:
             later = later_part(q)
             rest = part_line(later, q) if later else ""
-            if not rest or rest.endswith("the other part asked."):
+            rest = "" if rest.endswith("the other part asked.") else rest
+            asked = _figure_asked(q, str(b["term"]), later)          # MKT-07: "the Nifty's P/E now" is what isn't held, named
+            if asked:
+                rest = asked[:-1] + (", or on " + rest[len(_ON):] if rest.startswith(_ON) else ".")
+            if not rest:
                 rest = "Beyond this meaning, FinLit doesn't hold an answer to this question."
             more = _sentences(b["text"])[1:]
             blocks = [{"kind": "verdict", "text": line, "sources": [b["source"]]},
