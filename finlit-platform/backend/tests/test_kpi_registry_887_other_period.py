@@ -24,6 +24,11 @@ HEAD = "Particulars Q2FY26 Q3FY26 Q4FY26 Q1FY27 Q2FY27\n"
     ("2W volumes, YTD 1,200", "vol_2w"), ("Attrition H1 12.1%", "attrition"), ("LTM DEAL WINS, $ MILLION 3,168 3,518 3,794 4,063 4,270", "deal_wins"),
     ("Revenue for the full year FY26 1,200", "us_revenue"), ("FY26 order inflow 45,000", "order_inflow"), ("Credit cost (H1, annualised) 1.2%", "credit_cost"),
     ("a trailing 12-month average price of Rs 5,400", "realisation"), ("FY27 guidance order inflow 50,000", "order_inflow"),
+    # the coordinator's five of 27 Dec 04:05Z: a name of digit + letters (5G) read past, 1H/2H like H1/H2, a span of months longer than three,
+    # cumulative for a flow measure
+    ("5G order inflow YTD 1,300", "order_inflow"), ("TCV of deals won in 1H FY27 2,000", "deal_wins"), ("Deal wins 2H 2,000", "deal_wins"),
+    ("April-September order inflow 900", "order_inflow"), ("Apr-Sep 2026 inflow 900", "order_inflow"), ("April to December order inflow 900", "order_inflow"),
+    ("Cumulative order inflow 900", "order_inflow"),
 ])
 def test_a_line_naming_another_period_is_caught_through_its_label(line, kpi):
     assert other_period(label_of(line), kpi), (line, label_of(line))
@@ -35,6 +40,10 @@ def test_a_line_naming_another_period_is_caught_through_its_label(line, kpi):
     ("CET 1 ratio 13.1", "cet1"), ("in the first half of the quarter revenue 1,200", "us_revenue"), ("H1N1 vaccine sales 300", "us_revenue"),
     ("rolling stock orders 12,000", "order_inflow"), ("Return on Assets (not annualised for quarters/half year) (0.24%)", "roa"),
     ("Return on Assets (annualised) 1.02", "roa"), ("Book to bill (TTM revenue) 3.1", "book_to_bill"), ("Total contract value 2,600", "deal_wins"),
+    # one near miss for each of the five: a 5G figure of the quarter, a quarter's TCV, a quarter's span of months, a KPI the registry defines
+    # as cumulative or held at a date
+    ("5G order inflow 1,300", "order_inflow"), ("TCV of deals won in Q2 FY27 2,000", "deal_wins"), ("July-September order inflow 900", "order_inflow"),
+    ("Jul-Sep 2026 inflow 900", "order_inflow"), ("Cumulative ANDAs filed 520", "anda_filed"), ("Cumulative order book 4,10,000", "order_book"),
 ])
 def test_a_quarters_line_and_the_near_misses_are_not_caught(line, kpi):
     assert not other_period(label_of(line), kpi), (line, label_of(line), other_period(label_of(line), kpi))
@@ -82,3 +91,7 @@ def test_at_the_door_a_hidden_row_naming_another_period_is_never_shown_on_either
             return rows if "FROM company_kpis" in sql else []
     co = asyncio.run(K.for_company(Conn(), "TECHM"))
     assert [v["value"] for m in co["measures"] for v in m["values"] if m["measure"] == "deal_wins"] == [2350.0]
+
+
+def test_a_unit_after_a_digit_is_the_figure_never_a_name():
+    assert label_of("Revenue 5Cr") == "Revenue " and label_of("Volume 5M tonnes") == "Volume " and label_of("3PL revenue 400") == "3PL revenue "
