@@ -1,0 +1,133 @@
+"""Row 21 of the owner's 35 ("How are mutual funds and foreign investors positioned in Indian banks this year?"), the coordinator's decision of
+27 Dec 2026: an ordinary question a member asks. The holders view over an industry's largest companies: foreign and domestic institutions'
+share now against a year ago, one row a company, and one sentence on the direction, from each company's shareholding pattern. Mutual funds are
+part of the domestic institutions there, and the card says so rather than invent a mutual-fund figure. Made-up figures."""
+from __future__ import annotations
+
+from datetime import datetime
+
+import pytest
+
+from finlit.ask import groupholders as GH
+
+Q21 = "How are mutual funds and foreign investors positioned in Indian banks this year?"
+BANKS = [("HDFCBANK", "HDFC Bank Ltd"), ("ICICIBANK", "ICICI Bank Ltd"), ("KOTAKBANK", "Kotak Mahindra Bank Ltd"), ("AXISBANK", "Axis Bank Ltd"),
+         ("SBIN", "State Bank of India"), ("YESBANK", "Yes Bank Ltd")]
+CAPS = {"HDFCBANK": 1327849.0, "ICICIBANK": 1170315.0, "SBIN": 700000.0, "KOTAKBANK": 507540.0, "AXISBANK": 433954.0, "YESBANK": 60000.0}
+
+
+def _own(fii, fii_1y, dii, dii_1y, as_of="Sep 2026"):
+    return {"periods": ["Sep 2025", "Jun 2026", "Sep 2026"], "asOf": as_of, "comparedWith": "Sep 2025",
+            "series": {"fii": [fii - fii_1y, fii, fii], "dii": [dii - dii_1y, dii, dii]},
+            "latest": [{"key": "fii", "label": "Foreign institutions (FII)", "value": fii, "change1yPts": fii_1y},
+                       {"key": "dii", "label": "Domestic institutions (DII)", "value": dii, "change1yPts": dii_1y}]}
+
+
+OWN = {"HDFCBANK": _own(39.4, -8.99, 43.63, 7.37), "ICICIBANK": _own(44.1, -1.2, 46.0, 1.5), "SBIN": _own(9.9, -1.0, 27.0, 2.4),
+       "KOTAKBANK": _own(31.0, 0.0, 34.0, 0.6), "AXISBANK": _own(46.0, 0.8, 40.1, -0.4)}
+
+
+class Conn:
+    async def fetch(self, sql, *a):
+        if "FROM company_classification" in sql:
+            return [{"symbol": s, "name": n} for s, n in BANKS]
+        if "FROM listing_quotes" in sql:
+            return [{"symbol": s, "market_cap": c, "updated_at": datetime(2026, 12, 26, 18, 0)} for s, c in CAPS.items() if s in a[0]]
+        raise AssertionError(sql)
+
+
+def _gw(own=OWN):
+    from test_ask import FakeGateway
+    return FakeGateway({f"/api/stocks/{s}/ownership": o for s, o in own.items()})
+
+
+@pytest.mark.parametrize("q", [Q21, "How much do FIIs own in the five largest private banks?", "Are foreign investors selling IT companies?",
+                               "What share of the top 5 cement companies do mutual funds and FIIs hold?"])
+def test_the_ask_over_a_group(q):
+    assert GH.asks_group_holders(q)
+
+
+@pytest.mark.parametrize("q", ["How much do FIIs own in HDFC Bank?",                      # one company: the holders card
+                               "Which mutual funds hold HDFC Bank?", "Did FIIs buy or sell in November?",    # funds by name; a month's market flow
+                               "Should I buy banks that FIIs are selling?", "How are banks doing this year?"])
+def test_not_the_ask(q):
+    assert not GH.asks_group_holders(q)
+
+
+async def test_q21_the_five_largest_banks_one_row_each_and_one_sentence_on_the_direction():
+    c = await GH.group_holders_card(_gw(), Conn(), Q21)
+    lines = c["text"].splitlines()
+    assert lines[0] == ("Foreign and domestic institutions in the 5 largest banks (NSE industry: Banks) by market value (FinLit's nightly listing "
+                        "quotes, 26 Dec 2026), from each one's shareholding pattern:")
+    assert lines[1] == "| Company | Foreign institutions, Sep 2026 | Change since Sep 2025 | Domestic institutions, Sep 2026 | Change since Sep 2025 |"
+    assert [l.split(" | ")[0][2:] for l in lines[3:8]] == ["HDFC Bank Ltd", "ICICI Bank Ltd", "State Bank of India", "Kotak Mahindra Bank Ltd",
+                                                           "Axis Bank Ltd"]
+    assert lines[3] == "| HDFC Bank Ltd | 39.40% | down 8.99 pts | 43.63% | up 7.37 pts |"
+    assert lines[6].split(" | ")[2] == "unchanged"
+    direction = next(l for l in lines if l.startswith("- Over the year"))
+    assert direction == ("- Over the year to Sep 2026, foreign institutions' share fell in 3 of the 5 and rose in 1; domestic institutions' share "
+                         "rose in 4 and fell in 1. [FinLit shareholding pattern]")
+    mf = next(l for l in lines if "Mutual funds" in l)
+    assert mf.startswith("- Mutual funds are part of the domestic institutions") and "on their own" in mf
+    assert c["kind"] == "group_holders" and len(c["pages"]) == 3
+
+
+async def test_a_company_whose_pattern_is_not_read_is_named_and_the_rest_stand():
+    own = {k: v for k, v in OWN.items() if k != "SBIN"}
+    c = await GH.group_holders_card(_gw(own), Conn(), Q21)
+    assert "| State Bank of India |" not in c["text"] and "Not shown: State Bank of India (its shareholding pattern was not read)." in c["text"]
+
+
+async def test_fewer_than_two_patterns_is_no_card():
+    assert await GH.group_holders_card(_gw({"HDFCBANK": OWN["HDFCBANK"]}), Conn(), Q21) is None
+
+
+class _ChainConn(Conn):
+    """Conn for the whole card chain: the other steps' reads find nothing."""
+    async def fetch(self, sql, *a):
+        try:
+            return await Conn.fetch(self, sql, *a)
+        except AssertionError:
+            return []
+
+    async def fetchrow(self, sql, *a):
+        return None
+
+    async def fetchval(self, sql, *a):
+        return None
+
+
+class _Pool:
+    def acquire(self):
+        return self
+
+    async def __aenter__(self):
+        return _ChainConn()
+
+    async def __aexit__(self, *a):
+        return False
+
+
+class _Redis:
+    async def get(self, k):
+        return None
+
+    async def set(self, *a, **k):
+        return True
+
+
+class _Store:
+    redis, pool = _Redis(), _Pool()
+
+
+@pytest.mark.parametrize("explain", ["off", "on"])
+async def test_the_card_chain_answers_q21_with_it(monkeypatch, explain):
+    from finlit.ask import cards, companies
+    monkeypatch.setenv("ASK_CARDS", "on")
+    monkeypatch.setenv("ASK_EXPLAIN", explain)
+    companies._cache.update(at=0.0, names=[], symbols=set(), codes={})
+    gw = _gw()
+    gw.answers["/api/stocks/search-index"] = {"rows": [[s, n] for s, n in BANKS]}
+    got = await cards.card_for(_Store(), gw, Q21, ["free"])
+    companies._cache.update(at=0.0, names=[], symbols=set(), codes={})
+    assert got is not None and got["kind"] == "group_holders", got and got.get("kind")

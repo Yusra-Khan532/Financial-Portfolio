@@ -2010,6 +2010,9 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
                     card = await _step("ipo", lambda: ipo_card(gw, conn, question), share())   # M6-25 (B3, 23 Dec 2026): one sector's IPOs of a year
                 if card is None:
                     card = await _step("group growth", lambda: group_growth_card(gw, conn, question), share())   # M6-10 (B3, 23 Dec 2026): a group's revenue growth
+                if card is None:                  # row 21 (B3, 27 Dec 2026): institutions' holding across a group's largest companies
+                    from .groupholders import group_holders_card
+                    card = await _step("group holders", lambda: passes_guard_async(group_holders_card(gw, conn, question)), share())
                 if card is None:
                     card = await _step("library", lambda: library_card(conn, question, levels), share())
         except (asyncpg.exceptions.PostgresError, asyncpg.exceptions.InterfaceError, OSError) as e:   # the pool not reached: the written answer
