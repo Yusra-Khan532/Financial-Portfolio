@@ -15,6 +15,7 @@ import logging
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
+from .. import jsonx
 from ..normalize import market
 from . import trading
 
@@ -115,6 +116,40 @@ def keep_newest(records: List[dict], held: Dict[str, dict]) -> int:
     return n
 
 
+async def own_reports(store, mixed: Any) -> Dict[str, dict]:
+    """Task #936: {share: what its stored report says of it}: the 52-week range (the year of its own candles) and the quote with its market value, so its
+    page, the screener and the lists say the same; a share with no stored report has none. Only the few mixed shares are read."""
+    out: Dict[str, dict] = {}
+    for s in sorted(mixed):
+        for statement in ("consolidated", "standalone"):
+            try:
+                hit = await store.get_section(s, statement, "summary")
+                got = jsonx.loads(hit[0]) if hit else None
+            except Exception:
+                log.warning("the stored report of %s could not be read", s, exc_info=True)
+                got = None
+            if got:
+                out[s] = {"range": got.get("range52") or {}, "quote": got.get("quote") or {}}
+                break
+    return out
+
+
+def hold_mixed(records: List[dict], held: Dict[str, dict], mixed: Any, reports: Dict[str, dict]) -> int:
+    """Task #936: a share the provider calls by another share's code takes nothing from the list, which can be the other share's: its price (with its day
+    change, volume and time) is the one held, its 52-week range and its share count (value / price) are its stored report's. What neither has stays
+    empty until the exchange's own quote or the next report build. Runs before anything reads the list's own figures. Pure."""
+    n = 0
+    for r in records:
+        if r["symbol"] not in mixed:
+            continue
+        h, own = held.get(r["symbol"]) or {}, reports.get(r["symbol"]) or {}
+        q, span, price = own.get("quote") or {}, own.get("range") or {}, h.get("price")
+        cap = round(q["marketCapCr"] * price / q["price"], 2) if price and q.get("price") and q.get("marketCapCr") else None
+        r.update(price=price, change_pct=h.get("change_pct"), volume=h.get("volume"), traded_at=h.get("traded_at"), market_cap=cap, high52=span.get("high"), low52=span.get("low"))
+        n += 1
+    return n
+
+
 def _quote(r: Optional[dict]) -> dict:
     """A row in the shape of a stored report's quote (normalize/market, capmove)."""
     r = r or {}
@@ -181,7 +216,7 @@ def _older(as_of: Optional[str], r: dict) -> bool:
         return True
 
 
-async def dhan_overlay(records: List[dict], store, dhan_client) -> int:
+async def dhan_overlay(records: List[dict], store, dhan_client, mixed: Any = ()) -> int:
     """Where Dhan answers, its exchange quote replaces the provider's price, day change and volume (the day change is against the exchange's own previous
     close, which is what other sites show); market cap moves with the price. A company Dhan does not match or answers implausibly
     for (against the newest price held: fits), or whose quote is older than that price, keeps what it has."""
@@ -197,7 +232,7 @@ async def dhan_overlay(records: List[dict], store, dhan_client) -> int:
     n = 0
     for r in records:
         q = dhan.to_quote(raw.get(ids.get(r["symbol"])) or {}) if r["symbol"] in ids else {}
-        if not q or not q.get("price") or q.get("changePct") is None or _older(q.get("asOf"), r) or not fits(q, r):
+        if not q or not q.get("price") or q.get("changePct") is None or _older(q.get("asOf"), r) or (r["symbol"] not in mixed and not fits(q, r)):
             continue
         if r["market_cap"] and r["price"]:
             r["market_cap"] = round(r["market_cap"] * q["price"] / r["price"], 2)
@@ -231,10 +266,19 @@ async def refresh_listing(client, store, force: bool = False, dhan_client=None) 
     async with store.pool.acquire() as conn:
         held = {h["symbol"]: dict(h) for h in await conn.fetch(HELD_SQL)}
         notices = await _notices(conn, held)
+    from ..store import mixed_shares
+    mixed = await mixed_shares(store)
+    reports = await own_reports(store, mixed)
+    hold_mixed(records, held, mixed, reports)      # task #936, first: nothing after it sees the list's figures for these shares
     lists = {r["symbol"]: {k: r[k] for k in ("price", "market_cap", "traded_at")} for r in records}
     kept = keep_newest(records, held)
-    from_dhan = await dhan_overlay(records, store, dhan_client)
-    counts = settle_counts(records, lists, held, notices)
+    from_dhan = await dhan_overlay(records, store, dhan_client, mixed)
+    # a mixed share's count is its stored report's (hold_mixed): its row of the last run may rest on the other share's price, a step that is no bonus
+    counts = settle_counts(records, lists, {s: h for s, h in held.items() if s not in mixed}, notices)
+    for r in records:
+        if r["symbol"] in mixed:
+            day = ((reports.get(r["symbol"]) or {}).get("quote") or {}).get("sharesDay")
+            r["shares_day"] = date.fromisoformat(day) if day and r["market_cap"] else None
     rows = [(r["symbol"], r["price"], r["change_pct"], r["market_cap"], r["high52"], r["low52"], r["volume"], r["traded_at"], r["shares_day"],
              json.dumps(r["cap_hold"]) if r["cap_hold"] else None) for r in records]
     async with store.pool.acquire() as conn:

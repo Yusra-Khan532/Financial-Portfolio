@@ -109,8 +109,14 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     history = market.price_history(bundle.get("daily_quotes"))
     # task #923, B2: never an older price than the stored report holds, nor one older than the last official candle (market.newest_quote)
     notices = events.announcements(bundle.get("announcements"))
-    held_quote = capmove.with_notice(bundle.get("heldQuote"), notices)       # task #935: how long a market value stays held back depends on the company's notices
-    live, quote_from = market.newest_quote(market.quote(bundle.get("quote"), symbol), held_quote, history)
+    given, held = market.quote(bundle.get("quote"), symbol), bundle.get("heldQuote")
+    mixed = bool((bundle.get("symbol_row") or {}).get("provider_codes"))      # task #936: the provider's quote may be the company's other share's
+    if mixed:
+        given, held = market.own_share_quote(held, history)
+    held = capmove.with_notice(held, notices)       # task #935: how long a market value stays held back depends on the company's notices
+    live, quote_from = market.newest_quote(given, held, history)
+    if mixed and quote_from == "candle":
+        live = {**live, "ownShare": True}
     live = capmove.with_notice(live, notices)
     if quote_from:
         logging.getLogger("finlit.snapshot").info("%s: the quote is the %s one (the provider's was older or had no time)", symbol, "stored report's" if quote_from == "held" else "last candle's")
