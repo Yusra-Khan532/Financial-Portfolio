@@ -199,6 +199,9 @@ def redact_section(section: str, data: Dict[str, Any], plan: str) -> Dict[str, A
                 for key in group["keys"][2:]:
                     latest.pop(key, None)
                 group["keys"] = group["keys"][:2]
+        one = data.get("oneOff")
+        if isinstance(one, dict):   # the one-off line of a ratio this plan cannot see goes with the ratio (finlit/oneoff.py)
+            data["oneOff"] = {k: (v if k in latest else None) for k, v in one.items()}
     elif section == "stats":
         if not silver:  # the price-statistics charts are a Silver feature
             data.clear()
