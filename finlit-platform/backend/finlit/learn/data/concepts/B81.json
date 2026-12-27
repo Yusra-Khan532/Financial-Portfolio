@@ -31,7 +31,8 @@
  },
  "questions": [
   "Why do credit rating agencies care about a country's fiscal deficit?",
-  "How large a deficit keeps a country's debt from rising?"
+  "How large a deficit keeps a country's debt from rising?",
+  "What is the US debt ceiling, and what happens if it is not raised?"
  ],
  "ai_answers": [
   {
@@ -43,6 +44,11 @@
    "q": "How large a deficit keeps a country's debt from rising?",
    "a": "Deficit = debt ratio × nominal growth ÷ (1 + growth): about 7.7% of GDP for India's 84.3% debt at an assumed 10% growth.",
    "src": "From Why rating agencies watch a country's fiscal deficit › The debt arithmetic · FinLit"
+  },
+  {
+   "q": "What is the US debt ceiling, and what happens if it is not raised?",
+   "a": "The US debt ceiling is a limit set by Congress on how much the Treasury may borrow, separate from the laws that set spending and taxes.",
+   "src": "From Why rating agencies watch a country's fiscal deficit › Questions people ask · FinLit"
   }
  ],
  "sections": [
@@ -124,11 +130,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on deficits and ratings.",
-   "body_html": "<details class=\"kd-dd\" open><summary>Why do credit rating agencies care about a country's fiscal deficit?</summary><div><p>Because a sovereign rating judges whether a government can and will repay its debt on time, and the deficit is what it borrows each year. A deficit adds to debt, servicing the debt takes a share of revenue, and a high debt leaves less room to respond to a shock. So agencies look at the deficit's size, its trend and whether it is shrinking as promised. India's general government (Centre and states) deficit was 7.4% of GDP in 2025 and its debt 84.3%, against 2.9% and 40.9% for Indonesia (IMF, October 2026). The Centre aims at 4.3% of GDP in 2026-27 (Budget, 1 Feb 2026).</p></div></details><details class=\"kd-dd\"><summary>How large a deficit keeps a country's debt from rising?</summary><div><p>One that equals the debt ratio times nominal GDP growth, divided by one plus that growth. With debt at 84.3% of GDP and nominal growth assumed at 10% a year, a deficit of about 7.7% of GDP leaves the ratio where it began, before any change in borrowing costs. A smaller deficit, or faster growth, brings it down. The growth figure is an assumption for the example, not a forecast.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>Why do credit rating agencies care about a country's fiscal deficit?</summary><div><p>Because a sovereign rating judges whether a government can and will repay its debt on time, and the deficit is what it borrows each year. A deficit adds to debt, servicing the debt takes a share of revenue, and a high debt leaves less room to respond to a shock. So agencies look at the deficit's size, its trend and whether it is shrinking as promised. India's general government (Centre and states) deficit was 7.4% of GDP in 2025 and its debt 84.3%, against 2.9% and 40.9% for Indonesia (IMF, October 2026). The Centre aims at 4.3% of GDP in 2026-27 (Budget, 1 Feb 2026).</p></div></details><details class=\"kd-dd\"><summary>How large a deficit keeps a country's debt from rising?</summary><div><p>One that equals the debt ratio times nominal GDP growth, divided by one plus that growth. With debt at 84.3% of GDP and nominal growth assumed at 10% a year, a deficit of about 7.7% of GDP leaves the ratio where it began, before any change in borrowing costs. A smaller deficit, or faster growth, brings it down. The growth figure is an assumption for the example, not a forecast.</p></div></details><details class=\"kd-dd\"><summary>What is the US debt ceiling, and what happens if it is not raised?</summary><div><p>The US debt ceiling is a limit set by Congress on how much the Treasury may borrow, separate from the laws that set spending and taxes. So the limit can be reached even though the borrowing pays for spending Congress has already approved. When debt reaches the limit, the Treasury uses temporary accounting steps it calls extraordinary measures; if the limit is not raised or suspended before they run out, the Treasury could not pay all its bills on time. Rating agencies, which watch deficits as this page explains, also watch these stand-offs. What to watch: the date the Treasury gives for when its measures run out.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 196
+   "words": 317
   },
   {
    "no": 7,

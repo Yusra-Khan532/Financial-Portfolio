@@ -31,7 +31,8 @@
  },
  "questions": [
   "Do the IEA, OPEC and EIA expect a surplus or deficit in the oil market next year?",
-  "What does an oil surplus or deficit mean?"
+  "What does an oil surplus or deficit mean?",
+  "What is the difference between Brent and WTI, and why does the spread change?"
  ],
  "ai_answers": [
   {
@@ -43,6 +44,11 @@
    "q": "What does an oil surplus or deficit mean?",
    "a": "Production above consumption: stocks build (a surplus); below: stocks draw (a deficit), in million barrels a day.",
    "src": "From Oil market surplus or deficit next year › What it means · FinLit"
+  },
+  {
+   "q": "What is the difference between Brent and WTI, and why does the spread change?",
+   "a": "Brent is crude oil from the North Sea, the price benchmark for much of the oil traded worldwide; WTI (West Texas Intermediate) is US crude priced at Cushing, Oklahoma.",
+   "src": "From Oil market surplus or deficit next year › Questions people ask · FinLit"
   }
  ],
  "sections": [
@@ -124,11 +130,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on the oil market balance.",
-   "body_html": "<details class=\"kd-dd\" open><summary>Do the IEA, OPEC and EIA expect a surplus or deficit in the oil market next year?</summary><div><p>The US EIA projects a surplus in 2027: world production of 108.2 million barrels a day against consumption of 104.4 million, 3.8 million more, after a deficit of 0.6 million in 2026. It sees inventories building by 3.4 million barrels a day in the first half of 2027 and Brent averaging $85 a barrel (Short-Term Energy Outlook, 8 Dec 2026; next on 12 Jan 2027). The IEA's and OPEC's monthly reports are not on sites FinLit can read, so FinLit does not quote them. These are the EIA's projections, not FinLit's.</p></div></details><details class=\"kd-dd\"><summary>What does an oil surplus or deficit mean?</summary><div><p>A surplus means the world produces more oil than it uses over a period, so stocks held in tanks and at sea rise (a stock build); a deficit means it uses more than it produces, so stocks fall (a draw). Agencies give it in million barrels a day. Rising stocks tend to weigh on prices, falling stocks to support them.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>Do the IEA, OPEC and EIA expect a surplus or deficit in the oil market next year?</summary><div><p>The US EIA projects a surplus in 2027: world production of 108.2 million barrels a day against consumption of 104.4 million, 3.8 million more, after a deficit of 0.6 million in 2026. It sees inventories building by 3.4 million barrels a day in the first half of 2027 and Brent averaging $85 a barrel (Short-Term Energy Outlook, 8 Dec 2026; next on 12 Jan 2027). The IEA's and OPEC's monthly reports are not on sites FinLit can read, so FinLit does not quote them. These are the EIA's projections, not FinLit's.</p></div></details><details class=\"kd-dd\"><summary>What does an oil surplus or deficit mean?</summary><div><p>A surplus means the world produces more oil than it uses over a period, so stocks held in tanks and at sea rise (a stock build); a deficit means it uses more than it produces, so stocks fall (a draw). Agencies give it in million barrels a day. Rising stocks tend to weigh on prices, falling stocks to support them.</p></div></details><details class=\"kd-dd\"><summary>What is the difference between Brent and WTI, and why does the spread change?</summary><div><p>Brent is crude oil from the North Sea, the price benchmark for much of the oil traded worldwide; WTI (West Texas Intermediate) is US crude priced at Cushing, Oklahoma. The gap between them, the spread, changes with the cost of moving US oil to the coast and abroad, with how much the US produces and stores, and with events that hit one region's supply more than the other's. The EIA's projections above are for Brent. What to watch: US crude stocks and export volumes, which move WTI against Brent.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 176
+   "words": 279
   },
   {
    "no": 7,

@@ -30,13 +30,19 @@
   "Projection": "An institution's estimate of a future figure, made on stated assumptions."
  },
  "questions": [
-  "Are emerging markets expected to do better than developed markets next year?"
+  "Are emerging markets expected to do better than developed markets next year?",
+  "I keep hearing \"soft landing\". What does it mean, and are we getting one?"
  ],
  "ai_answers": [
   {
    "q": "Are emerging markets expected to do better than developed markets next year?",
    "a": "For growth, per the IMF (Oct 2026): 4.4% for emerging and developing economies in 2027 against 1.8% for advanced economies. Not a forecast of share prices; FinLit makes none.",
    "src": "From Emerging and developed economies next year › The IMF's projections · IMF"
+  },
+  {
+   "q": "I keep hearing \"soft landing\". What does it mean, and are we getting one?",
+   "a": "A soft landing is an economy slowing enough to bring inflation down without falling into recession; whether one is under way is a judgement, and FinLit doesn't forecast it.",
+   "src": "From Emerging and developed economies next year › Questions people ask · FinLit"
   }
  ],
  "sections": [
@@ -90,11 +96,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on emerging and developed economies next year.",
-   "body_html": "<details class=\"kd-dd\" open><summary>Are emerging markets expected to do better than developed markets next year?</summary><div><p>For economic growth, the IMF's October 2026 projections say yes: emerging market and developing economies are projected to grow 4.4% in 2027, against 1.8% for advanced economies, a gap of 2.6 percentage points (IMF, World Economic Outlook, October 2026, Table 1.1 (published 13 Oct 2026)). That is a projection of output, not of share prices: FinLit holds no forecast of market returns and makes none, and the IMF warns its own risk scenario would mean lower growth.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>Are emerging markets expected to do better than developed markets next year?</summary><div><p>For economic growth, the IMF's October 2026 projections say yes: emerging market and developing economies are projected to grow 4.4% in 2027, against 1.8% for advanced economies, a gap of 2.6 percentage points (IMF, World Economic Outlook, October 2026, Table 1.1 (published 13 Oct 2026)). That is a projection of output, not of share prices: FinLit holds no forecast of market returns and makes none, and the IMF warns its own risk scenario would mean lower growth.</p></div></details><details class=\"kd-dd\"><summary>I keep hearing \"soft landing\". What does it mean, and are we getting one?</summary><div><p>A soft landing is an economy slowing enough to bring inflation down without falling into recession; whether one is under way is a judgement, and FinLit doesn't forecast it. The signs usually looked for are inflation falling towards the central bank's target, unemployment staying low and growth slowing but staying positive. In the US, the Federal Reserve's statement of 9 Dec 2026 said economic activity is expanding at a strong pace and inflation remains elevated, and it raised its rate to 4–4¼%. The IMF's projections above give its own view of next year's growth. What to watch: inflation, unemployment and GDP growth together, quarter by quarter.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 89
+   "words": 209
   },
   {
    "no": 5,
@@ -104,11 +110,11 @@
    "access": "free",
    "layer": "live",
    "lead": "The projections are the IMF's, from its World Economic Outlook of October 2026, Table 1.1, published on 13 Oct 2026.",
-   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026\" target=\"_blank\" rel=\"noopener\">IMF</a>: World Economic Outlook, October 2026, Table 1.1 and its notes, published 13 Oct 2026</li></ol>",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026\" target=\"_blank\" rel=\"noopener\">IMF</a>: World Economic Outlook, October 2026, Table 1.1 and its notes, published 13 Oct 2026</li><li><a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve</a>: FOMC statement, 9 Dec 2026, read 27 Dec 2026</li></ol>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 16
+   "words": 28
   }
  ]
 }

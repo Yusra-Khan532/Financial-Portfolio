@@ -31,7 +31,8 @@
  },
  "questions": [
   "What are smart-beta or factor ETFs (momentum, low volatility, quality)?",
-  "Do factor ETFs cost more than a Nifty 50 ETF?"
+  "Do factor ETFs cost more than a Nifty 50 ETF?",
+  "What are leveraged and inverse ETFs, and why do they lose value over time?"
  ],
  "ai_answers": [
   {
@@ -43,6 +44,11 @@
    "q": "Do factor ETFs cost more than a Nifty 50 ETF?",
    "a": "Usually: median 0.70% a year for momentum ETFs and 0.34% for quality, against 0.04% for the largest Nifty 50 ETF (AMFI, Nov–Dec 2026).",
    "src": "From Smart-beta and factor ETFs › The factor ETFs in India · FinLit"
+  },
+  {
+   "q": "What are leveraged and inverse ETFs, and why do they lose value over time?",
+   "a": "Leveraged ETFs aim to give a multiple of an index's daily return, such as twice, and inverse ETFs its opposite; because they reset every day, their return over a longer period can differ from that multiple.",
+   "src": "From Smart-beta and factor ETFs › Questions people ask · FinLit"
   }
  ],
  "sections": [
@@ -124,11 +130,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on factor ETFs.",
-   "body_html": "<details class=\"kd-dd\" open><summary>What are smart-beta or factor ETFs (momentum, low volatility, quality)?</summary><div><p>ETFs that track an index which picks or weights shares by a trait, a factor, instead of by company size alone: momentum (prices that have risen most), low volatility (prices that have moved least), quality (high return on equity, low debt, steady earnings), value, alpha or equal weight. Rules are fixed and public, so it is still passive investing. FinLit's list held 57 factor ETFs of 369 on 22 Dec 2026; over the year to then their returns ran from -6.76% to +2.51% against −1.77% for a Nifty 50 ETF (AMFI NAVs). This describes; it is not advice.</p></div></details><details class=\"kd-dd\"><summary>Do factor ETFs cost more than a Nifty 50 ETF?</summary><div><p>Usually, yes. On FinLit's list the median expense ratio of a momentum ETF was 0.70% a year and of a quality ETF 0.34%, against 0.04% for the largest Nifty 50 ETF (expense ratios as filed with AMFI, Nov–Dec 2026; list of 22 Dec 2026). The index is rebalanced more often, so trading costs inside the fund are also higher.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>What are smart-beta or factor ETFs (momentum, low volatility, quality)?</summary><div><p>ETFs that track an index which picks or weights shares by a trait, a factor, instead of by company size alone: momentum (prices that have risen most), low volatility (prices that have moved least), quality (high return on equity, low debt, steady earnings), value, alpha or equal weight. Rules are fixed and public, so it is still passive investing. FinLit's list held 57 factor ETFs of 369 on 22 Dec 2026; over the year to then their returns ran from -6.76% to +2.51% against −1.77% for a Nifty 50 ETF (AMFI NAVs). This describes; it is not advice.</p></div></details><details class=\"kd-dd\"><summary>Do factor ETFs cost more than a Nifty 50 ETF?</summary><div><p>Usually, yes. On FinLit's list the median expense ratio of a momentum ETF was 0.70% a year and of a quality ETF 0.34%, against 0.04% for the largest Nifty 50 ETF (expense ratios as filed with AMFI, Nov–Dec 2026; list of 22 Dec 2026). The index is rebalanced more often, so trading costs inside the fund are also higher.</p></div></details><details class=\"kd-dd\"><summary>What are leveraged and inverse ETFs, and why do they lose value over time?</summary><div><p>Leveraged ETFs aim to give a multiple of an index's daily return, such as twice, and inverse ETFs its opposite; because they reset every day, their return over a longer period can differ from that multiple. As a worked example on assumed figures, an index at 100 rises 10% and then falls 10%, ending at 99, down 1%; a 2× leveraged ETF goes from 100 to 120 and then to 96, down 4%, not the 2% that twice the index's fall would suggest. The loss from swings grows with volatility and with time, before costs. What to watch: the fund's stated daily objective, and that the multiple holds for one day, not one year. This page doesn't say which such funds are offered in India.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 177
+   "words": 316
   },
   {
    "no": 7,

@@ -32,7 +32,8 @@
  },
  "questions": [
   "Why do two ESG rating agencies give the same company very different scores?",
-  "What is a Core ESG Rating?"
+  "What is a Core ESG Rating?",
+  "What is greenwashing, and how are regulators tackling it in fund names?"
  ],
  "ai_answers": [
   {
@@ -44,6 +45,11 @@
    "q": "What is a Core ESG Rating?",
    "a": "A rating based only on third-party assured data, drawing on the BRSR Core of India's 1,000 largest listed companies.",
    "src": "From ESG ratings › What SEBI sets · SEBI"
+  },
+  {
+   "q": "What is greenwashing, and how are regulators tackling it in fund names?",
+   "a": "Greenwashing is presenting an investment as greener than it is; for Indian mutual funds, SEBI ties an ESG fund's name to what it owns.",
+   "src": "From ESG ratings › Questions people ask · FinLit"
   }
  ],
  "sections": [
@@ -111,11 +117,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers to what investors ask about ESG ratings and why they differ.",
-   "body_html": "<details class=\"kd-dd\" open><summary>Why do two ESG rating agencies give the same company very different scores?</summary><div><p>Because each provider chooses what to measure, how much weight to give it and which data to trust, and no rule makes them choose alike. SEBI does not prescribe ESG rating methodologies, and it declined to set the weights of the factors when asked; it sets a minimum of India-specific parameters and asks for disclosure instead (SEBI board memorandum, Balanced Framework for ESG Disclosures, Ratings and Investing, Apr 2023, para 5.1.3.3). Providers can add their own parameters, use rule-based scores or judgement, and offer ratings on international frameworks alongside Indian ones (SEBI, FAQs on ESG Rating Providers, Jan 2025, Q5 and Q10). A score built on a company's own reported figures can also differ from one built on figures checked by a third party, which is what SEBI's Core ESG Rating uses (Q11).</p></div></details><details class=\"kd-dd\"><summary>What is a Core ESG Rating?</summary><div><p>A Core ESG Rating is one that SEBI-registered ESG rating providers base only on third-party assured data, drawing on the BRSR Core that India's 1,000 largest listed companies must have assured over a four-year glide path from FY 2023-24 (SEBI, FAQs on ESG Rating Providers, Jan 2025, Q11).</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>Why do two ESG rating agencies give the same company very different scores?</summary><div><p>Because each provider chooses what to measure, how much weight to give it and which data to trust, and no rule makes them choose alike. SEBI does not prescribe ESG rating methodologies, and it declined to set the weights of the factors when asked; it sets a minimum of India-specific parameters and asks for disclosure instead (SEBI board memorandum, Balanced Framework for ESG Disclosures, Ratings and Investing, Apr 2023, para 5.1.3.3). Providers can add their own parameters, use rule-based scores or judgement, and offer ratings on international frameworks alongside Indian ones (SEBI, FAQs on ESG Rating Providers, Jan 2025, Q5 and Q10). A score built on a company's own reported figures can also differ from one built on figures checked by a third party, which is what SEBI's Core ESG Rating uses (Q11).</p></div></details><details class=\"kd-dd\"><summary>What is a Core ESG Rating?</summary><div><p>A Core ESG Rating is one that SEBI-registered ESG rating providers base only on third-party assured data, drawing on the BRSR Core that India's 1,000 largest listed companies must have assured over a four-year glide path from FY 2023-24 (SEBI, FAQs on ESG Rating Providers, Jan 2025, Q11).</p></div></details><details class=\"kd-dd\"><summary>What is greenwashing, and how are regulators tackling it in fund names?</summary><div><p>Greenwashing is presenting an investment as greener than it is; for Indian mutual funds, SEBI ties an ESG fund's name to what it owns. An ESG scheme must follow one of six strategies (exclusion, integration, best-in-class and positive screening, impact investing, sustainable objectives, or transition) and put that strategy in its name, such as \"XYZ ESG Exclusionary Strategy Fund\". At least 80% of its assets must be in shares aligned with that strategy, with the rest not against it, and at least 65% in companies that report a comprehensive BRSR and have their BRSR Core disclosures assured. It must disclose its holdings' ESG scores monthly and get an independent assurance each year that its portfolio matches its strategy (Master Circular for Mutual Funds, 20 Mar 2026, paras 4.6.1 to 4.6.3). What to watch: the strategy named in the fund's name, and the assurance in its annual report.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 200
+   "words": 359
   },
   {
    "no": 6,
@@ -125,11 +131,11 @@
    "access": "free",
    "layer": "live",
    "lead": "The rules are SEBI's, from its FAQs on ESG rating providers and its 2023 board memorandum, each dated.",
-   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/faqfiles/jan-2025/1737114577492.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>: FAQs on ESG Rating Providers (ERPs), Jan 2025, read 23 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/meetingfiles/apr-2023/1681703013916_1.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>: Board memorandum, Balanced Framework for ESG Disclosures, Ratings and Investing, posted Apr 2023, read 23 Dec 2026</li></ol>",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/faqfiles/jan-2025/1737114577492.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>: FAQs on ESG Rating Providers (ERPs), Jan 2025, read 23 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/meetingfiles/apr-2023/1681703013916_1.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>: Board memorandum, Balanced Framework for ESG Disclosures, Ratings and Investing, posted Apr 2023, read 23 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>: Master Circular for Mutual Funds, 20 Mar 2026, paras 4.6.1 to 4.6.3 (ESG schemes), read 27 Dec 2026</li></ol>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 33
+   "words": 53
   }
  ]
 }
