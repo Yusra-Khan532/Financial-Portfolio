@@ -1,6 +1,7 @@
 """Questions about an idea (ask/answerconcept.py): the Glossary's own words, a made-up example told as one, and never a wrong kind of answer."""
 import copy
 import json
+from pathlib import Path
 
 import pytest
 from test_answer_about import HELD
@@ -180,3 +181,18 @@ def test_roe_against_roce_is_worked_with_and_without_borrowing_and_shown_on_real
     assert "| ROE: net profit for the owners' money | 15% | 24% |" in said and "| ROCE: profit before interest and tax for all the money | 20% | 20% |" in said and "made up" in said
     assert "| Infosys | 31.0% | 38.7% |" in said and "HDFC" not in said          # ROCE is not read for a bank
     assert D.validate(C.about("What is the difference between ROE and ROCE?")) == []
+
+
+@pytest.mark.parametrize("q, says", [("MFD-05", "the NAV falls by what it pays"), ("MFD-13", "covers one period, ending today"), ("CMD-22", "in backwardation, it costs less"),
+                                     ("PEQ-01", "a young, fast-growing one"), ("PFT-21", "an NRO account holds income earned in India")])
+def test_two_terms_too_long_for_line_one_are_still_told_apart_in_it(q, says):
+    bank = {x["id"]: x["question"] for x in json.loads((Path(C.__file__).parent / "qbank.json").read_text())["questions"]}
+    doc = C.about(bank[q])
+    lead = doc["blocks"][0]["text"]
+    assert D.validate(D.with_sources(doc)) == [] and says in lead and "different things" not in lead
+
+
+def test_every_idea_in_the_question_bank_that_is_answered_is_a_sound_document():
+    bank = json.loads((Path(C.__file__).parent / "qbank.json").read_text())["questions"]
+    made = {x["id"]: doc for x in bank if (doc := C.about(x["question"]))}
+    assert {"MFD-05", "MFD-13", "CMD-22", "PEQ-01", "PFT-21", "EDU-06"} <= set(made) and {i: f for i, doc in made.items() if (f := D.validate(D.with_sources(doc)))} == {}

@@ -88,7 +88,7 @@ def _sentences(text: Any) -> List[str]:
 
 def _plain(text: Any) -> str:
     """An entry's sentences that hold no figure, no example and no judgement of a price."""
-    return " ".join(s for s in _sentences(text) if not D.typed_figure(s) and not _EXAMPLE.match(s) and not _JUDGES.search(s))
+    return re.sub(r"\s*(?:\.\.\.|\u2026)(?=\))", " and so on", " ".join(s for s in _sentences(text) if not D.typed_figure(s) and not _EXAMPLE.match(s) and not _JUDGES.search(s)))
 
 
 def _worked(t: Dict[str, Any]) -> str:
@@ -232,6 +232,20 @@ def term(t: Dict[str, Any], question: str = "", real: Optional[Dict[str, Any]] =
                   [f"Show {short} over five years for a company", f"Which other measures are read with {short}?"] if held else [f"Show me an example of {short} from a listed company", f"Why does {short} matter to an investor?"])
 
 
+# Line one where the two meanings together are too long for it: what sets them apart, in the Glossary's own facts.
+LEADS = {
+    frozenset(("nre account", "nro account")): "Both are rupee accounts in India for people who live abroad. An NRE account holds money earned outside India; an NRO account holds income earned in India, such as rent or a pension.",
+    frozenset(("contango", "backwardation")): "Both compare a futures price with today's price. In contango, later delivery costs more than buying now; in backwardation, it costs less.",
+    frozenset(("private equity", "venture capital")): "Both put money into companies that are not listed. Private equity usually takes a large stake in a company and works to improve it; venture capital takes a share of a young, fast-growing one.",
+    frozenset(("growth option", "idcw")): "With the growth option a fund keeps its earnings invested, so its price (NAV) rises. With IDCW it pays part of its value out, and the NAV falls by what it pays.",
+    frozenset(("trailing return", "rolling returns")): "A trailing (point-to-point) return covers one period, ending today. Rolling returns cover every period of the same length, so they show the range and not one lucky or unlucky date.",
+}
+
+
+def _lead(names: Sequence[str]) -> str:
+    return LEADS.get(frozenset(re.sub(r"\s*\(.*", "", n).lower() for n in names), "")
+
+
 def difference(a: Dict[str, Any], b: Dict[str, Any], real: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
     """Two terms side by side, with a worked example of each that has one."""
     doc = F._Doc()
@@ -256,7 +270,7 @@ def difference(a: Dict[str, Any], b: Dict[str, Any], real: Optional[Dict[str, An
         return f"{names[n]}: {first[0].lower() + first[1:] if not first[:2].isupper() else first}."
     lead = f"{said(0)} {said(1)}"
     if D.words_in(lead, {}) > F.VERDICT_WORDS:
-        lead = f"{names[0]} and {names[1]} measure different things. The table sets out what each one counts and how it is read."
+        lead = _lead(names) or f"{names[0]} and {names[1]} are not the same thing. The table sets out what each one is and how it is read."
     rows = [("What it is", *means)]
     rows += [r for r in (("Worked out as", *(str((_definition(t, s, "x") or {}).get("formula") or "") for t, s in zip(pair, srcs, strict=True))),
                          ("Why it matters", *(_plain(t.get("why")) for t in pair)), ("How to read it", *(_plain(t.get("how")) for t in pair))) if all(r[1:])]

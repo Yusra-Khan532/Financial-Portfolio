@@ -172,3 +172,14 @@ def test_a_line_with_no_figure_still_names_the_report_it_came_from_and_a_report_
     d["blocks"][-1]["items"] = [SRC, kept, dropped]
     out = D.with_sources(d)
     assert out["blocks"][0]["sources"] == ["s1", "s2"] and [s["id"] for s in out["blocks"][-1]["items"]] == ["s1", "s2"] and D.validate(out) == []
+
+
+def test_a_learn_page_s_own_sentence_may_say_why_in_line_one_and_nothing_else_may():
+    def faults(kind="concept", subject="concept", link="/learn/bonds", text="A bond's price falls when yields rise because new bonds pay more.", cells=None):
+        doc = {"v": 1, "type": kind, "subject": {"kind": subject, "id": "x", "name": "X"}, "private": False, "cells": cells or {}, "blocks": [
+            {"kind": "verdict", "text": text, "sources": ["s1"]}, {"kind": "scope", "text": "From FinLit's Learn page.", "sources": ["s1"]}, {"kind": "sources", "items": [{"id": "s1", "name": "FinLit Learn", "link": link}]}]}
+        return [f for f in D.validate(doc) if "a cause" in f]
+    assert faults() == [] and faults(kind="howto") == []
+    assert faults(kind="results") and faults(subject="company") and faults(link="/stocks/ITC")
+    c = {"np.by": D.cell(5.0, "pct", "Sep 2026", "s1")}
+    assert faults(text="Profit fell {np.by} because sales fell.", cells=c) and faults(text="A yield is a return. It is {np.by} here. Prices fell because yields rose.", cells=c) == []

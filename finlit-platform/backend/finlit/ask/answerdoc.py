@@ -576,11 +576,21 @@ def validate(doc: Any) -> List[str]:
             if re.search(r"\b(?:19|20)\d{2}-\d{2}-\d{2}\b", text):
                 p.append(f"{b['kind']} {where}: a raw date")
             if b["kind"] in ("verdict", "twosides", "table", "keyfigures", "bridge"):
-                if CAUSAL.search(text):
+                if CAUSAL.search(text) and not (b["kind"] == "verdict" and _taught(doc, b, text)):
                     p.append(f"{b['kind']} {where}: a cause, which figures alone do not show")
                 if where not in ("title",) and any((cells.get(r) or {}).get("signed") for r in refs(text)):
                     p.append(f"{b['kind']} {where}: a signed change inside a sentence (name its size)")
     return p
+
+
+def _taught(doc: Dict[str, Any], b: Dict[str, Any], text: str) -> bool:
+    """Line one of an idea or a how-to may say why something is so when that is a Learn page's own sentence: each of its sources is such a page, the
+    subject is no company or market, and no figure stands in a sentence that gives a cause."""
+    held = {s.get("id"): s for x in doc.get("blocks") or [] if x.get("kind") == "sources" for s in x.get("items") or []}
+    pages = [held.get(i) or {} for i in b.get("sources") or held]          # with none named, every source the document lists
+    return (doc.get("type") in ("concept", "howto") and (doc.get("subject") or {}).get("kind") == "concept" and bool(pages)
+            and all(re.match(r"/(?:learn|glossary)\b", str(s.get("link") or "")) for s in pages)
+            and not any(CAUSAL.search(s) and refs(s) for s in re.split(r"(?<=[.!?])\s+", text)))
 
 
 # ------------------------------------------------------------------------------------------------ as plain text
