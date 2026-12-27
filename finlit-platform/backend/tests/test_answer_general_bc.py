@@ -241,3 +241,15 @@ def test_the_meanings_stand_in_for_a_reply_whose_lead_never_speaks_of_the_term()
     assert doc is not None and D.said(doc["blocks"][0]["text"], doc["cells"]).startswith("Basel III: ")
     assert G.meanings_instead(q, on) is None
     assert G.meanings_instead("What is the outlook for cement?", off) is None
+
+
+def test_run_five_faults_the_meaning_asked_leads_and_no_broken_reported_line():
+    # run 5 (27 Dec 2026): EDU-04 "What do the three ... show" asks the meaning; DEA-20 "What is a demerger, and ..." has its Glossary term;
+    # FIS-03 never "how much is the government spending"; DEA-03's verb "packs" is no "pack"
+    lead = lambda q: D.said(G.honest(q, [])["blocks"][0]["text"], {})            # noqa: E731
+    assert lead("What do the three financial statements show, and how do they link?").startswith("Financial statements: ")
+    assert lead("What is a demerger, and what happens to shareholders' cost of acquisition?").startswith("Demerger: ")
+    assert "how much is the government" not in G.reported_line("How much is the government spending on capital expenditure?")
+    doc = {"v": 1, "type": "concept", "subject": {"kind": "concept", "id": "x", "name": "x"}, "private": False, "cells": {},
+           "blocks": [{"kind": "verdict", "text": "A bottler makes, packs and distributes drinks under a brand owner's licence."}]}
+    assert G.no_pack(doc) == doc

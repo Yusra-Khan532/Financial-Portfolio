@@ -1310,7 +1310,8 @@ def _figure_asked(question: str, term: str, later: str = "") -> str:
 
 _NOT_SUBJECT_BEFORE = {"the", "a", "an", "is", "are", "was", "were", "what", "whats", "how", "of", "on", "in", "for", "and", "or", "does", "do",
                        "explain", "define", "about", "its", "their", "his", "her", "our", "my", "your", "this", "that", "these", "those", "to",
-                       "by", "with", "from", "current", "latest", "today's", "india's"}
+                       "by", "with", "from", "current", "latest", "today's", "india's", "two", "three", "four", "five", "both", "all", "main",
+                       "key", "each", "every"}
 
 
 def _is_the_subject(question: str, written: str) -> bool:
@@ -1349,7 +1350,8 @@ def _meaning_asked(question: str, term: str) -> bool:
         extra = _stems(m.group(1)) - _GENERAL - set().union(*(_stems(n) for n in names if n))
         if extra <= _stems("rule rules norms framework regime concept idea meaning requirements capital"):
             return True
-    m = re.match(r"^\s{0,3}how\s(?:does|do)\s(?:an?\s|the\s)?(.{2,60}?)\swork\b", question, re.I)
+    m = re.match(r"^\s{0,3}how\s(?:does|do)\s(?:an?\s|the\s)?(.{2,60}?)\swork\b", question, re.I) or \
+        re.match(r"^\s{0,3}what\s(?:does|do)\s(?:an?\s|the\s)?(?:three\s|two\s|four\s)?(.{2,60}?)\s(?:show|mean|measure|tell\sus)\b", question, re.I)   # EDU-04
     return bool(m) and (_stems(m.group(1)) - _GENERAL) <= set().union(*(_stems(n) for n in names if n))
 
 
@@ -1376,7 +1378,7 @@ def reported(clause: str) -> str:
                  r"(\s(?:from|in|at|on|for|of|against|compared|versus|now|today|currently|this year)\b[^?]{0,80})?$", c)
     if m and not re.search(r"\b\w{3,}ing\b|\b(?:headed|going|likely|expected)\b", m.group(3), re.I):
         return f"{m.group(1).lower()} {m.group(3)} {m.group(2)}{m.group(4) or ''}"
-    m = re.match(r"^((?i:how\s(?:much|many)\s[^?\s]{1,30}|which\s[^?]{1,40}?|what\s(?!" + _AUX + r"\b)[a-z]{3,}))\s(?!" + _AUX + r"\b)(\w+)\b(.*)$", c)
+    m = re.match(r"^((?i:how\s(?:much|many)\s(?!" + _AUX + r"\b)[^?\s]{1,30}|which\s[^?]{1,40}?|what\s(?!" + _AUX + r"\b)[a-z]{3,}))\s(?!" + _AUX + r"\b)(\w+)\b(.*)$", c)
     if m and not re.match(_AUX + r"$", m.group(2)) and not re.search(r"\s(?:did|do|does)\s", c):   # VCS-01: "how much X did Y raise" is not reported order
         return c[:1].lower() + c[1:]                               # already in reported order: "how much TDS is deducted ...", "which companies saw ..."
     if re.match(r"^(?i:how\s(?:much|many))\s\S+(?:\s\S+){0,3}?\s(?:is|are|was|were)\s\w+ed\b", c):
@@ -1454,7 +1456,7 @@ def card_gives_way(card: Optional[Dict[str, Any]], question: str) -> bool:
 
 _PACK_CLAUSE = re.compile(r",?\s(?:as\s)?(?:FinLit's|the team's|the)\spack\srecords(?:\sthem|\sit)?\b", re.I)
 _PACK_NAME = re.compile(r"\b(?:FinLit's|the team's)\spack\b", re.I)
-_PACK = re.compile(r"\bpacks?\b", re.I)
+_PACK = re.compile(r"\b(?:the|FinLit's|team's|data|our|its|a|this)\s(?:\w+\s)?pack\b(?!\s(?:of|and)\b)|\bpack\srecords\b", re.I)   # never the verb (DEA-03: "packs")
 
 
 def no_pack(doc: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
@@ -1801,6 +1803,9 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
         phrase = what                                               # B: the size asked or the measure compared is the subject, never a term in it
     else:
         term = glossary_term(q) if subject else None
+        if not subject and re.match(r"^(?:what|who)\s(?:is|are)\s(?:an?\s)?[^,?]{2,60}(?:,|\?|$)", q, re.I):
+            term = glossary_term(q)                                 # DEA-20: "What is a demerger, and ...": the Glossary's term is the subject
+            subject = str((term or {}).get("term") or "").strip() if term and _meaning_asked(q, str(term.get("term") or "")) else subject
         written0 = next((w for a, t, w in named if t is term), "") if term else ""
         if term and written0 and not _is_the_subject(q, written0):
             term, rejected = None, True                                            # CUR-09: "real effective exchange rate" asks REER, not the exchange rate
