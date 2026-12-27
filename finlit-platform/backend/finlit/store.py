@@ -34,6 +34,7 @@ LENDER_SECTORS_SQL = ", ".join("'" + s.replace("'", "''") + "'" for s in sorted(
 # (Store.LENDER_FLAGGED_KIND); until then only inside it and among the reports members use or opened
 LENDER_ALL_FROM = datetime(2026, 12, 26, 18, 30, tzinfo=timezone.utc)
 from .config import Settings, get_settings
+from .isin import SHARE_FIRST
 
 
 # Task #542: the house date is "4 Dec 2026". Company sections stored before it was fixed in snapshot.py say "As of 04 Dec 2026" (the
@@ -418,15 +419,15 @@ async def _with_own_nse_codes(conn, records: List[tuple]) -> List[tuple]:
     return [(r[0], r[1], r[0], *r[3:]) if r[0] in given else r for r in records]
 
 
-# Each company's ISIN, the same way the search list finds it: Dhan's NSE instrument (the EQ series first), else its BSE instrument, else the fund
+# Each company's ISIN, the same way the search list finds it: Dhan's NSE instrument (the share first, isin.SHARE_FIRST), else its BSE instrument, else the fund
 # disclosure files' ISIN -> symbol list.
 COMPANY_ISIN_SQL = """
     SELECT c.symbol,
            COALESCE((SELECT n.isin FROM dhan_instruments n WHERE n.exch = 'NSE' AND n.symbol = c.nse_code AND c.nse_code <> '' AND n.isin IS NOT NULL
-                      ORDER BY (n.series = 'EQ') DESC, n.series LIMIT 1),
+                      ORDER BY <share first> LIMIT 1),
                     (SELECT b.isin FROM dhan_instruments b WHERE b.exch = 'BSE' AND b.security_id = c.bse_code AND c.bse_code <> '' AND b.isin IS NOT NULL LIMIT 1),
                     (SELECT min(d.isin) FROM disclosure_isin d WHERE d.symbol = c.symbol)) AS isin
-    FROM companies c WHERE c.symbol = ANY($1::text[])"""
+    FROM companies c WHERE c.symbol = ANY($1::text[])""".replace("<share first>", SHARE_FIRST.format("n"))   # nosec B608 - constants only
 
 
 
@@ -1837,7 +1838,7 @@ class Store:
                           NULLIF(k.macro_sector, '') AS cls_macro, NULLIF(k.industry, '') AS cls_industry,
                           COALESCE(NULLIF(l.market_cap, 0), x.market_cap)::float8 AS mcap,
                           COALESCE((SELECT n.isin FROM dhan_instruments n WHERE n.exch = 'NSE' AND n.symbol IN (c.symbol, NULLIF(c.nse_code, '')) AND n.isin IS NOT NULL
-                                     ORDER BY (n.symbol = c.symbol) DESC, (n.series = 'EQ') DESC, n.series LIMIT 1),
+                                     ORDER BY (n.symbol = c.symbol) DESC, <share first> LIMIT 1),
                                    (SELECT b.isin FROM dhan_instruments b WHERE b.exch = 'BSE' AND b.security_id = c.bse_code AND c.bse_code <> '' AND b.isin IS NOT NULL LIMIT 1),
                                    (SELECT min(d.isin) FROM disclosure_isin d WHERE d.symbol = c.symbol)) AS isin,
                           (SELECT b.symbol FROM dhan_instruments b WHERE b.exch = 'BSE' AND b.security_id = c.bse_code AND c.bse_code <> ''
@@ -1848,7 +1849,7 @@ class Store:
                    LEFT JOIN LATERAL (SELECT market_cap FROM scores WHERE symbol = c.symbol AND market_cap > 0 ORDER BY updated_at DESC LIMIT 1) x ON true
                    LEFT JOIN LATERAL (SELECT macro_sector, sector FROM scores WHERE symbol = c.symbol AND model = 'v1'
                                       ORDER BY (statement = 'consolidated') DESC, updated_at DESC LIMIT 1) m ON true
-                   ORDER BY COALESCE(NULLIF(l.market_cap, 0), x.market_cap) DESC NULLS LAST, c.symbol""")  # biggest companies first: the order of the list is the ranking the search shows
+                   ORDER BY COALESCE(NULLIF(l.market_cap, 0), x.market_cap) DESC NULLS LAST, c.symbol""".replace("<share first>", SHARE_FIRST.format("n")))  # nosec B608 - constants only; biggest companies first: the order of the list is the ranking the search shows
         # 11 Dec 2026 (website-wide stalls): the list's shaping, its JSON and the level-9 gzip run in a worker thread, not on the event loop
         try:                # task #932: the old symbols and where each company is now
             from . import renames
