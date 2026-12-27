@@ -400,6 +400,20 @@ def cite_note(figures: List[str], sentences: List[str]) -> str:
     return "\n".join(parts)
 
 
+def slot_note(figures: List[str], blocks: List[str]) -> str:
+    """The note placed with a question when the writer answers by slots (the coordinator, 27 Dec 2026, frame B; ask/answerslots.listing gives the
+    two lists). The writer chooses and orders; FinLit prints every figure, reason and block. Empty when FinLit holds nothing to choose from."""
+    if not figures:
+        return ""
+    head = ("[How to answer this question: FinLit prints the answer; you choose. Write only slots, one per line, and nothing else. "
+            "Line 1: the one figure below that answers what was asked, as its slot, for example {f:np.short}; FinLit adds the reason it holds, "
+            "or says it holds none. Then the blocks a reader should see, most useful first, each as its slot, for example {b:table}; the first "
+            "is the one thing to look at. FinLit adds what lies behind the result, the scope and the sources itself. Any other word you write "
+            "is left out, and a slot not in these lists ends the answer.]")
+    return "\n".join([head, "Figures that may lead (slot, then what FinLit prints):\n" + "\n".join(figures)]
+                     + (["Blocks (slot, then what it shows):\n" + "\n".join(blocks)] if blocks else []))
+
+
 Emit = Callable[[str, Dict[str, Any]], Awaitable[None]]
 
 

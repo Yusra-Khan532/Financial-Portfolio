@@ -528,6 +528,8 @@ def compose(doc: Dict[str, Any], written: str, asked: Sequence[str] = (), names:
     (None, {"why": ...}) when the answer cannot be built: a slot that does not exist, no figure for line one, a line one that is not of what
     was asked (`asked`: the lines the question asks about, "np", ...), a part asked with nothing that answers it, or fewer than two slots left.
     A fact told twice is cut where it repeats (a table excepted). The caller then sends the composed answer."""
+    if D.is_private(doc):
+        return None, {"why": "a private document"}
     full, offered = offers(doc, names)
     menu = blocks_offered(full)
     cells = full["cells"]
@@ -606,3 +608,20 @@ def _without(b: Dict[str, Any], told: set, cells: Dict[str, Any]) -> Optional[Di
         return b
     ids = _own(cells, _block_cells(b))
     return None if ids and ids <= told else b
+
+
+def listing(doc: Dict[str, Any], names: Optional[Dict[str, str]] = None) -> Tuple[List[str], List[str]]:
+    """What the writer is shown to choose from: (each figure that may lead, as "{f:slot}  the phrase as printed", each block it may place, as
+    "{b:name}  its kind and heading"). Nothing for a private document: nothing of a member's goes to an outside writer."""
+    if D.is_private(doc):
+        return [], []
+    full, offered = offers(doc, names)
+    figs = [f"{{{o.slot}}}  {render(full, o)}" for o in offered.values() if o.kind == "short" and o.lead]
+    menu = []
+    for name, i in blocks_offered(full).items():
+        b = full["blocks"][i]
+        title = D.said(str(b.get("title") or ""), full["cells"]) or {"table": "a table of the figures", "keyfigures": "the key figures",
+                                                                      "bridge": "what moved the result", "quote": "the company's own words",
+                                                                      "timeline": "what happened when", "definition": "a definition"}.get(b["kind"], b["kind"])
+        menu.append(f"{{b:{name}}}  {b['kind']}: {title}")
+    return figs, menu

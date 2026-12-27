@@ -275,3 +275,22 @@ def test_a_fact_line_one_told_is_not_told_again():
         if b["kind"] == "keyfigures":
             for x in b["items"]:
                 assert not (D._own_figures([x["cell"]], got["cells"]) <= told), x
+
+
+def test_the_writer_is_shown_each_figure_that_may_lead_and_each_block_with_what_it_prints():
+    from finlit.ask import service
+    figs, blocks = S.listing(_titan())
+    assert "{f:np.short}  net profit rose 113.7% on the year to ₹2,393 crore in Q2 FY27" in figs
+    assert all("{f:" in f and ".short" in f for f in figs) and any(b.startswith("{b:table}") for b in blocks) and any(b.startswith("{b:why}") for b in blocks)
+    note = service.slot_note(figs, blocks)
+    assert note.startswith("[How to answer this question") and "{b:bridge}" in note
+    assert service.slot_note([], blocks) == ""
+    d = _titan()
+    d["private"] = True
+    assert S.listing(d) == ([], [])
+
+
+def test_a_private_document_is_never_composed_by_a_writer():
+    d = _titan()
+    d["private"] = True
+    assert S.compose(d, "{f:np.short}\n{b:table}") == (None, {"why": "a private document"})
