@@ -1,0 +1,2326 @@
+{
+ "schema": 1,
+ "doc_id": "K098",
+ "path": "/learn/knowledge/ipo-and-capital-raising/ipo-risk-factors-and-governance-red-flags",
+ "title": "IPO Risk Factors and Governance Red Flags",
+ "category": "IPO, Primary Markets & Capital Raising",
+ "sub": "The signs about people, money, checks and disputes in an IPO document: where each is printed, what SEBI's rules ask to be told, what it can and cannot mean, and what was held when one mattered.",
+ "as_of": "2026-12-27",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "IPO risk factors are the part of an offer document where a company lists what could go wrong, and governance red flags are signs in it about people, money, checks and disputes. A sign is a reason to read further, not a verdict.",
+   "body_html": "<p>The signs do not all stand in one chapter. A pledge of the promoter's shares may be in the capital structure, an auditor's exit in the general information, a conflict of interest in the pages on group companies. The risk factors gather some of them and leave others out. So this page takes one sign at a time: where it is printed, what the rules ask the company to tell, what it can mean and what it cannot.</p>\n<p>Four groups help to sort them. <b>People:</b> who runs the company, and whether any of them is barred, conflicted or in debt against the shares. <b>Money:</b> what is owed, what may fall due, who pays the bills and where the issue money goes. <b>Checks:</b> auditors, independent directors and the firms that vouch for the document. <b>Disputes:</b> court cases and regulators' actions.</p>\n<p>No official ranking of these signs was found, so none is given. No “safe level” is printed either, for customers, guarantees, pledges or related party dealings. Nothing official that FinLit read sets one.</p>\n<p>Eight matters decided by SEBI or a tribunal, two of them told in brief, show what happened when a sign was said to have been missed or hidden. In the first the charge failed, and in the last the case closed without a penalty. In others the result has changed on appeal or is still open, and for some a later step is not known. Five prospectuses of 2026 show where signs are printed. <b>They are examples, not a sample</b>, and nothing here is a view on any company or issue.</p>\n"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "A governance red flag is a fact in a company's papers that makes a careful reader stop and look at something else before going on.",
+   "body_html": "<h3>Risk factor and red flag are not the same thing</h3>\n<p>A <b>risk factor</b> is a formal item. SEBI's rules say which subjects have to appear, in what order and in what form. It is the company's own text.</p>\n<p>A <b>red flag</b> has no legal definition in the texts read for this page. It is a reader's word. A risk factor may contain one, or may be standard wording that fits any company. A red flag may also sit far from the risk factors, in a table or a footnote.</p>\n<p>Two examples show the difference. “Our business depends on the economy” is a risk factor and hardly a sign of anything. “The auditor's report was qualified” is both.</p>\n<h3>What governance means here</h3>\n<p>Governance is how a company is run and watched: who decides, who checks them, and what outsiders are told. In a new issue the offer document is the main place where outsiders are told.</p>\n<h3>What a sign can and cannot do</h3>\n<p>A sign can point to the next page to read. It can raise a question the document may answer elsewhere. It cannot show intent, and it cannot tell whether a share will do well or badly.</p>\n<p>A sign may also have an ordinary cause. A family business may have relatives on the board. A company that sells to electricity utilities may have few customers. An auditor may leave because of other work. The value of a sign lies in what the reader checks next.</p>\n<h3>How this page fits with the others</h3>\n<p>How to read a draft from cover to signature is in <a href=\"/learn/knowledge/ipo-and-capital-raising/drhp-analysis\">DRHP analysis</a>. The accounts are in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-financial-statement-analysis\">IPO financial statement analysis</a>, and what changes between one version and the next is in <a href=\"/learn/knowledge/ipo-and-capital-raising/rhp-and-final-offer-document-analysis\">RHP and final offer document analysis</a>. Signs of a fraud outside the document, such as a message that promises fixed profits, are in <a href=\"/learn/economy/stock-tips-and-guaranteed-returns\">how to check a stock tip</a>.</p>\n"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "Risk factors follow a set form in India, and knowing the form shows what the rules asked for and what the company added of its own.",
+   "body_html": "<h3>How a risk factor is built</h3>\n<p>SEBI's contents list puts risks into two classes: those inside the company or its project, and those outside its control. They run from the most to the least material. Which ones go in is a question of materiality. The company also has to weigh small risks that matter together, risks that cannot be put into numbers, and risks that may matter later.</p>\n<p>Each item shows the risk first. Then come the proposals to address it, if there are any. The likely effect is given in money where it can be measured. If it cannot be, the document has to say so.</p>\n<h3>The rule on softening words</h3>\n<p><b>A proposal to address a risk is allowed.</b> Two things are barred. The proposal may not guess at a good result in any matter or litigation, for example that a case will be won. And no proposal at all may be given for a matter still before a court or tribunal.</p>\n<p>So “we have added a second supplier” can stand beside a risk about supply. “We expect to win this case” cannot stand beside a risk about a court case. Separately, SEBI can return a draft whose risk factors play the risk down, or whose explanations are vague and can be read in more than one way.</p>\n<h3>Four questions for any sign</h3>\n<ul>\n<li><b>Where does it stand?</b> A figure in a late table can matter more than a heading at the front.</li>\n<li><b>What did the rules ask for?</b> If the subject is on the required list, its presence shows only that the rule was followed. What counts is the content.</li>\n<li><b>What does the company say about it?</b> The reply is often in the same paragraph, or in a note to the accounts.</li>\n<li><b>What would settle it?</b> A date, an amount, a contract, a later filing.</li></ul>\n<h3>One sign followed through: a pledge</h3>\n<p>Steamhouse India Limited's prospectus of 11 September 2026 shows why the place matters. In its risk factors the word “pledge” appears once, in a general line with no figure. The capital structure chapter has the figure: shares equal to 76.00% of the paid-up capital had been pledged by a promoter to two debenture trustees, as security for the company's debentures.</p>\n<p>The same page gives the rest. The trustees confirmed the release of the pledges on 20 and 25 August 2026, before the issue. At the date of the prospectus no promoter share was pledged. If the debt is not repaid within the agreed time, the shares have to be pledged again.</p>\n<p>So the sign is real, the present position is clean, and one condition is left open. A reader would next look at the objects of the issue and the debt tables, to see whether that debt is to be repaid. It says nothing on whether the issue is good or bad.</p>\n"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "Governance signs fall into four groups by what they show, people, money, checks and disputes, and each group sends the reader to a different part of the document.",
+   "body_html": "<h3>People: who runs the company</h3>\n<ul>\n<li><b>A bar or a default.</b> A SEBI bar on the company, a promoter or a director stops an IPO. So does being named a wilful defaulter. A bar that has already ended does not stop it. Next: the pages on eligibility and litigation.</li>\n<li><b>Promoters in the same business.</b> The conflict has to be a risk factor. H.R. Hygiene Products Limited, a small-company issue, says so in the last sentence of its risk factor 18: a promoter group firm is in the same line, and the company has an exclusive production agreement. TMC Transformers (India) Limited says a promoter group firm may do similar business, and points to a non-compete agreement of 12 June 2026. Mahanadi Coalfields Limited names six other coal companies under its promoter, Coal India. Next: the agreement, its length and who signed it.</li>\n<li><b>Family ties.</b> Ties among directors, and between directors and key managers, are told in the management chapter. A tie is not wrong in itself. Next: who sits on the audit committee.</li>\n<li><b>Exits.</b> Changes of directors in the last three years are listed with reasons. Next: whether several left together, and when.</li></ul>\n<h3>People: the promoter's shares and guarantees</h3>\n<p>A pledge means a lender can take the shares if a loan is not repaid. That can shift control for reasons that have nothing to do with the business. It may also be a routine term of a loan. The table of promoter holdings shows how many shares are pledged.</p>\n<p>Personal guarantees work the other way: the promoter stands behind the company's loans. TMC Transformers says some of its borrowings rest on such guarantees, and that it has guaranteed a subsidiary's loans itself. It says that, in the periods it covers, no guarantee of the promoter was called on in a way that led to a loan default, and that the subsidiary did not default. Next: what the loan papers say if a guarantee is withdrawn.</p>\n<h3>Money: what may fall due, and who pays</h3>\n<ul>\n<li><b>Contingent liabilities.</b> Sums that may or may not become payable. The make-up matters as much as the size. Next: the note to the accounts that splits them.</li>\n<li><b>A few large customers or suppliers.</b> Next: whether the names change, and how long the contracts run.</li>\n<li><b>Related party dealings.</b> Sales, loans or rent between the company and people or firms close to it. Next: the terms, and whether issue money goes the same way.</li>\n<li><b>Loans that can be called back at any time.</b> Unsecured loans of this kind have to be a risk factor. Next: who the lender is.</li>\n<li><b>Cheap shares before the issue.</b> Shares issued in the last twelve months below the issue price have to be a risk factor, bonus shares apart. Next: who got them, and why.</li>\n<li><b>Where the issue money goes.</b> Any part that will be paid to promoters, directors or managers has to be a risk factor. Next: the objects of the issue.</li></ul>\n<h3>Checks: who looks over the shoulder</h3>\n<p>Three kinds of people check a company before an issue: auditors, independent directors and lead managers. A sign here is a gap or a change in the checking.</p>\n<p><b>Auditors.</b> Changes in the last three years are listed with reasons. H.R. Hygiene's first risk factor is a new auditor since the draft. Its table shows three exits in three years. Two auditors, in July 2024 and April 2026, gave other work as the reason. The one that left in August 2023 gave another: “non co – operation on behalf of the Company”. The same document says the changes were not due to any qualification or adverse remark. Both statements are the company's own, and a reader can only set them side by side.</p>\n<p><b>What the auditor wrote.</b> Two kinds of remark are not the same. Crystal Crop Protection Limited's prospectus shows both in one table. A <b>qualified opinion</b> says the accounts are right except for a stated matter. The auditor may disagree with that matter, or may not have been able to check it. Here it disagreed: an insurance claim of ₹162.95 million should not have been shown as an asset. The company won the claim before the National Consumer Commission in December 2019, and the insurer has appealed to the Supreme Court. An <b>emphasis of matter</b> only points to a note, and leaves the opinion as it is. The auditor also reported a material weakness in internal controls for the year to March 2026, on how such claims were recognised.</p>\n<p><b>Independent directors.</b> Mahanadi Coalfields had none at the date of its prospectus, and says at least six were needed. Its reason is that it is a government company, whose directors the President of India appoints. SEBI, by a letter of 28 October 2026, exempted it until listing and no longer.</p>\n<h3>Disputes: cases and regulators</h3>\n<p>Criminal cases and regulators' actions are listed whatever their size. An open case is an allegation. What a reader can take from it is its subject, its amount and how far it has gone. Next: whether the company has set money aside, and what the auditor says on the same matter.</p>\n"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "Red flag sums are simple shares, and each one is only as useful as the figure it is divided by.",
+   "body_html": "<p>Three of them are worked out here for a made-up company, <b>Example Tiles Limited</b>. FinLit invented every number for it. The real figures that follow come from the five prospectuses.</p>\n<h3>Contingent liabilities against net worth</h3>\n<p><b>Share = contingent liabilities ÷ net worth.</b></p>\n<p>Example Tiles has net worth of ₹240 crore. It has given a bank guarantee of ₹40 crore and is fighting a tax demand of ₹20 crore. Together that is ₹60 crore, or 25% of net worth.</p>\n<p>The parts behave differently. If the tax case is lost, ₹20 crore has to be paid, 8.3% of net worth, and net worth would fall to about ₹220 crore before any tax effect. The guarantee costs nothing unless the job it covers goes wrong. The same 25% could be made entirely of either.</p>\n<p>Mahanadi Coalfields shows movement. Its contingent liabilities were 55.86% of net worth at 30 September 2026, against 39.80% at 31 March 2026. The largest line is income tax, ₹80,748.30 million against ₹49,957.40 million, a rise of ₹30,790.90 million.</p>\n<p>Steamhouse's ₹121.77 million is made of three parts: a bank guarantee of ₹75.33 million, stamp duty and penalty orders of ₹35.77 million, under appeal, and ₹10.67 million of goods and services tax. H.R. Hygiene's figure is ₹17.62 lakh, under a heading much like those used for far larger sums. The heading alone does not tell the size.</p>\n<h3>The largest customers' share</h3>\n<p><b>Share = sales to the largest customers ÷ total sales.</b></p>\n<p>Example Tiles sells ₹300 crore a year. Its ten largest customers buy ₹180 crore, or 60%. One of them alone buys ₹75 crore, or 25%. If that one leaves and is not replaced, sales fall to ₹225 crore. The single largest customer can tell more than the top ten.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Company</th><th>Ten largest customers, year to March 2026</th><th>Note</th></tr></thead><tbody><tr><td>Steamhouse</td><td>47.87% of revenue</td><td>Its ten largest suppliers gave 81.71% of purchases, against 75.35% and 76.53% in the two years before</td></tr><tr><td>Mahanadi Coalfields</td><td>55.94% of revenue</td><td>Power utilities are among its large customers</td></tr><tr><td>TMC Transformers</td><td>74.65% of revenue</td><td>96.71% in the three months to June 2026, which is a quarter and cannot be set against a year</td></tr></tbody></table></div>\n<p>These businesses differ, so the table is not a ranking. A high share may be usual in some trades.</p>\n<h3>Shares issued cheaply before the issue</h3>\n<p><b>Gap = (issue price − earlier price) ÷ issue price.</b></p>\n<p>Four months before its IPO, Example Tiles issued 10,00,000 shares to a fund at ₹80. The IPO price is ₹100. The gap is ₹20 a share, or 20% of the issue price. On all the shares it comes to ₹2,00,00,000.</p>\n<p>Steamhouse prints a real case. It placed shares with two funds at ₹73 on 24 June 2026, and the offer price was ₹81. The gap is ₹8, or 9.9% of the offer price, by FinLit's sum. A gap by itself does not show a favour, since an early buyer may be left without a listing. How early prices bear on value is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-valuation\">IPO valuation</a>.</p>\n<h3>Related party dealings: two different shares</h3>\n<p>The figure below the line changes the meaning. Crystal Crop puts its related party dealings at ₹1,024.36 million for the year to March 2026, which is 3.22% of <b>total income</b>. Steamhouse says 99.27% of its related party dealings were with <b>group companies</b>. The second is a share of the dealings themselves. It says who the other side was, not how large the dealings are. Setting 3.22% beside 99.27% would mean nothing.</p>\n"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "India's rules on risk factors and governance signs come in two sets: SEBI's issue rules govern the offer document, and its listing rules bind the company only once it is listed.",
+   "body_html": "<h3>Who may not bring an IPO</h3>\n<p>The ICDR Regulations 2018 stop an IPO in cases such as these four:</p>\n<ul>\n<li>SEBI has debarred the company, a promoter, a member of the promoter group, a director or a selling shareholder;</li>\n<li>a promoter or director is also a promoter or director of another company that SEBI has debarred;</li>\n<li>the company, a promoter or a director is a wilful defaulter or a fraudulent borrower;</li>\n<li>a promoter or director is a fugitive economic offender.</li></ul>\n<p>The same four apply to a small or medium enterprise (SME) issue.</p>\n<p>The first two fall away once the debarment has ended by the date the draft is filed. That relief does not extend to defaulters.</p>\n<p>SEBI does not decide who is a wilful defaulter. A bank, a financial institution or a group of them does, under the Reserve Bank's guidelines. The bar on wilful defaulters is not new: the older regulations carried it from 25 May 2016. What began on 14 January 2022 is the mention of fraudulent borrowers.</p>\n<h3>What the risk factors have to say</h3>\n<p>The general duty is that the draft and the offer document hold all material disclosures, true and adequate, so that a person can take an informed decision. The lead manager has to exercise due diligence on that. The subjects that have to be risk factors, where they apply, include these:</p>\n<ul>\n<li>dependence on one or a few customers. Suppliers are not named in that item; dependence on a few suppliers or customers has to be told in the management's discussion of results;</li>\n<li>shares issued below the issue price in the last twelve months, bonus issues left out;</li>\n<li>unsecured loans that can be recalled at any time;</li>\n<li>promoters or directors with ventures in the same line of business;</li>\n<li>any part of the issue money that will go to promoters, directors or managers;</li>\n<li>a table of outstanding cases, with amounts where they can be measured;</li>\n<li>where no monitoring agency is required, a statement that use of the money is entirely at the company's discretion;</li>\n<li>restated accounts certified by an accountant who is not the statutory auditor. Since 14 January 2022 this has to be among the top ten; who may sign such accounts is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-financial-statement-analysis\">the page on IPO accounts</a>.</li></ul>\n<p>Company wording can look alarming next to a rule like the one on discretion. TMC Transformers says use of the money is entirely at its management's discretion, and in the same risk factor that a monitoring agency will watch it. Both can be true. One is about deciding, the other about reporting. When an agency is needed is in <a href=\"/learn/knowledge/ipo-and-capital-raising/fresh-issue-vs-offer-for-sale\">fresh issue versus offer for sale</a>.</p>\n<h3>What is told in other chapters</h3>\n<ul>\n<li><b>Introduction.</b> Summaries of contingent liabilities and related party transactions stand here since 21 March 2026. The duty is older: a section removed that day had both.</li>\n<li><b>General information.</b> Changes of auditor in the last three years, with reasons.</li>\n<li><b>Capital structure.</b> Each promoter's shares, with the number and percentage pledged. Pledged shares do not count towards the promoters' minimum contribution. Locked-in shares may be pledged only for loans from certain lenders, such as banks, and on conditions.</li>\n<li><b>Objects.</b> Any bridge loan or similar arrangement that may be repaid from the issue. A real case is in <a href=\"/learn/knowledge/ipo-and-capital-raising/rhp-and-final-offer-document-analysis\">RHP and final offer document analysis</a>. An SME issue may not have as an object the repayment of a loan from the promoter, promoter group or a related party, directly or indirectly, since 8 March 2025.</li>\n<li><b>Management.</b> Changes of directors in three years with reasons, family ties, and a statement that the rules on the board and its committees have been met.</li>\n<li><b>Group companies.</b> If one is in the same business, the reasons and the conflict.</li>\n<li><b>Litigation.</b> Criminal cases and regulators' actions involving the company, its directors, promoters or subsidiaries, whatever the size. Penalties by SEBI or an exchange against promoters in the last five financial years. Since 8 March 2025, criminal cases and regulators' actions involving key managers and senior management too.</li></ul>\n<p>Most other cases are listed above a line. Since 8 March 2025 it is the lower of the company's own policy and a set test: 2% of turnover, 2% of net worth or 5% of average profit or loss after tax over three years, whichever is lowest. Before that the company's policy alone decided. A worked example is in <a href=\"/learn/knowledge/ipo-and-capital-raising/drhp-analysis\">DRHP analysis</a>. So “no material litigation” does not mean no cases.</p>\n<h3>After listing: related party votes</h3>\n<p><b>These rules bind a listed company, not one that has only filed an offer document.</b> Before listing, a reader has the disclosures and no vote.</p>\n<p>Under the listing regulations, dealings with related parties need the audit committee's approval first, with some exceptions. Since 1 January 2022 only its independent members decide. A <b>material</b> dealing also needs the shareholders' approval, and since 1 April 2022 it needs it in advance. No related party may vote to approve it, whether or not the dealing is with that party. Dealings between two public sector companies, and between a holding company and its wholly owned subsidiary, are among the exceptions.</p>\n<p>What counts as material depends on turnover. Since 19 December 2025 the line for a company with yearly consolidated turnover up to ₹20,000 crore is 10% of that turnover. Above that it is ₹2,000 crore plus 5% of the turnover over ₹20,000 crore. Above ₹40,000 crore it is ₹3,000 crore plus 2.5% of the turnover over ₹40,000 crore, and never more than ₹5,000 crore. For a company listed on an SME exchange the line since 1 April 2025 is ₹50 crore or 10% of turnover, whichever is lower.</p>\n<p>Small companies are treated differently. A listed company with paid-up capital up to ₹10 crore and net worth up to ₹25 crore is outside the rules on the board, its committees and related party dealings, subject to further conditions. A company listed on an SME exchange is outside the board and committee rules whatever its size. The related party rule alone applies to it, if either figure is above that level.</p>\n<h3>After listing: exits of auditors and directors</h3>\n<p>When an auditor of a listed company resigns, its detailed reasons go to the exchanges within 24 hours of the company receiving them. When an independent director resigns, the reasons follow within seven days, with a confirmation that there is no other material reason. Both duties began on 1 April 2019.</p>\n<p>An auditor who resigns within 45 days of the end of a quarter first issues the report for that quarter. One who leaves later also reports on the next. One that has signed the first three quarters also finishes the year. SEBI's master circular for listed companies says that leaving before the year's audit is complete, for reasons such as pre-occupation, may seriously hamper investor confidence. It speaks of listed companies and their material subsidiaries. How many independent directors a board needs is in <a href=\"/learn/economy/credit-ratings-and-independent-directors\">credit ratings and independent directors</a>, and who may trade on inside information is in <a href=\"/learn/economy/insider-trading-rules-and-trading-window\">insider trading rules</a>.</p>\n<h3>Decided on 22 December 2026, not yet notified</h3>\n<p>SEBI's board decided that every issue other than an offer for sale will have a monitoring agency, whatever its size, and that SME disclosures will be aligned with the main board. Neither is in force. The detail is in <a href=\"/learn/economy/sebi-board-meeting-decisions\">SEBI board meeting decisions</a>. A group formed on 16 November 2026 is reviewing what offer documents disclose; no proposal of it was found.</p>\n"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "Risk factors abroad are also required, but the United States and the United Kingdom press harder than India's text does against warnings that fit any company.",
+   "body_html": "<h3>United States</h3>\n<p>The federal rule discourages risks that could apply to any company or any offering. If a company gives them all the same, they go at the end of the section, under the heading “General Risk Factors”. That sorts the routine from the specific for the reader. India's list has no such heading. It separates internal risks from external ones and asks for an order of materiality.</p>\n<h3>United Kingdom</h3>\n<p>A prospectus there may carry only risks that are specific to the issuer or its securities, and material. How material a risk is depends on how likely it is and how large the harm would be. The company may mark each risk low, medium or high. India's rules ask for the likely effect in money where it can be measured. They do not ask how likely the risk is.</p>\n<h3>Side by side</h3>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th></th><th>India</th><th>United States</th><th>United Kingdom</th></tr></thead><tbody><tr><td>Risks that fit any company</td><td>No express bar in the texts read</td><td>Discouraged; placed last under their own heading</td><td>Not allowed: risks have to be specific</td></tr><tr><td>Order</td><td>Most to least material</td><td>General ones last</td><td>Judged by likelihood and size of harm</td></tr><tr><td>Likelihood</td><td>Not asked for</td><td>Not studied here</td><td>May be marked low, medium or high</td></tr><tr><td>Proposals to address a risk</td><td>Allowed, with two limits</td><td>Not studied here</td><td>Not studied here</td></tr></tbody></table></div>\n<h3>Does specific wording help? One study found</h3>\n<p>One study was found and read. It covers 1,750 IPOs in the United States from 1996 to 2005, and was published in 2010. It split the words of each prospectus into standard wording and wording specific to the firm. More specific wording went with a more accurate first price and a smaller jump on the first day.</p>\n<p>Its limits matter as much. The authors say the strongest link overall was with the management's discussion of results. Specific wording in the <b>risk factors</b>, about 18% of the words of the average prospectus, also went with a more accurate price and a smaller first-day jump. The authors also say that cause is hard to show, so wording and price moved together and no more is claimed. The issues are American, and the newest is more than twenty years old. The study measures wording, not whether readers understood it. No Indian study was read in full, so nothing is claimed for India.</p>\n"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Real cases show how SEBI and a tribunal judged signs that were said to be missing or wrong, beginning with one in which the charge failed.",
+   "body_html": "<p>Each matter below gives the charge, the reply, the finding and the result for each party. People are described by their role. SEBI's own lists of orders were read for recent months only. All the orders were opened on 27 December 2026; the sources section gives the pages read. A finding stands until a higher body changes it, and several here have been changed or are under appeal.</p>\n<h3>Appeal No. 56/2003: a case left out, and the lead manager cleared</h3>\n<p>This was a rights issue, not an IPO, and it was decided under older rules. The offer document was dated 24 September 2001, and the issue ran from 15 October to 15 November 2001. It did not mention a criminal case pending against the company's chairman.</p>\n<p><b>Charge.</b> SEBI said the lead manager had not taken enough care. On 10 April 2003 it told the firm not to act as an intermediary for 15 days.</p>\n<p><b>What happened.</b> A complaint reached SEBI on 17 October 2001 and was passed on the next day. The firm wrote to the chairman on 19 October and again on 29 October. He answered that the case existed and had been missed by oversight. Shareholders were sent letters with an exit option on 6 and 7 December, before shares were allotted.</p>\n<p><b>Reply.</b> The lead manager said it had not been told of the case, and had acted as soon as it was.</p>\n<p><b>Finding.</b> The Securities Appellate Tribunal, on 30 July 2004, found no fault with the lead manager. The standard is reasonable skill and care. It does not begin with suspicion, unless something in the information calls for it. SEBI's order and its enquiry officer's order were both set aside. If anyone was at fault, the tribunal said, it was the company and its chairman. No action had been taken against them, and it was not suggesting any, as the slip might have been an honest one.</p>\n<p><b>What it shows.</b> A fact can be missing from a document and still not be the lead manager's fault. A reader cannot count on the checkers to have caught it.</p>\n<p><b>What was read, and what may have followed.</b> The order was read in full. No later step was on the page that carries it; no separate search was made. FinLit could not search the Supreme Court's site, and a later order may exist.</p>\n<h3>Brooks Laboratories Limited: orders already placed</h3>\n<p>Brooks Laboratories raised ₹63 crore in an IPO in August 2011.</p>\n<p><b>Charge.</b> SEBI said the prospectus of 22 August 2011 hid contracts already made. The document said the company had made no definitive contract and placed no order. SEBI found a building contractor engaged on 1 June 2011 for ₹15.30 crore, all paid in advance, while the document gave a construction cost of ₹12.20 crore. A machinery supplier had been paid ₹13.97 crore between 21 July and 2 August 2011. SEBI also charged that short loans of ₹30.40 crore were hidden, and that about ₹8 crore of issue money was siphoned off.</p>\n<p><b>Reply.</b> The company said its lead manager had been kept informed, that the supplier list was only indicative, and that the contractor's work was wider than the first quotation. It denied siphoning and said more than ₹16 crore had been spent on the project. It called any breach technical and unintended. The five officers said the decisions were taken in good faith and that they had gained nothing.</p>\n<p><b>Finding.</b> SEBI's order of 10 September 2015 held the hiding of material information established, and held the siphoning established too.</p>\n<p><b>Result.</b> The company, its chairman, managing director, chief executive, finance head and company secretary were each barred for five years from raising capital and from dealing in securities. Time since an interim order of 28 December 2011 counted. The company was allowed to use the issue money held in escrow for the stated objects. Interim directions against three independent directors had been lifted earlier, one in October 2012 and two in July 2013.</p>\n<p><b>What it shows.</b> A statement on orders placed can be tested against dates and advances elsewhere in the papers. Loans repaid from an issue are the subject of a case in <a href=\"/learn/knowledge/ipo-and-capital-raising/rhp-and-final-offer-document-analysis\">RHP and final offer document analysis</a>.</p>\n<p><b>What was read, and what may have followed.</b> Parts of the order were read. One web search found no appeal. A February 2017 order on the lead manager is referred to elsewhere and was not read. FinLit could not search the Supreme Court's site, and a later order may exist.</p>\n<h3>Tarini International Limited: “working capital” that went to the group</h3>\n<p>Tarini International raised ₹16.31 crore in an SME IPO in 2014.</p>\n<p><b>Charge.</b> SEBI said ₹9.60 crore, shown as working capital, was lent to five companies of the promoter group. It also said that a loan of ₹5.50 crore was taken after the prospectus and repaid from the issue money without a public notice.</p>\n<p><b>Reply.</b> The company and its two directors asked SEBI to treat the group as one concern, whose needs the money was meant for. They said the loan had been told to the merchant banker by word of mouth and in press releases.</p>\n<p><b>Finding.</b> SEBI's officer, on 10 February 2020, held both of these charges, and more. By the order, about ₹11.72 crore in all went to group companies, ₹2.85 crore of other spending was not supported by evidence, and about ₹1.09 crore, passed on through group companies, paid for purchases of the company's own shares. The company said this last money was a loan and advances for used machinery, which the officer did not accept. The officer called the conduct a fraud on the investors. The company has appealed, as told below. None of the stated objects said the money was for group companies. The newspaper cuttings were not a public notice. One allegation was not held: that part of the loan was passed to the managing director. There was no concrete evidence for it, though the officer did not accept the explanation given for that payment.</p>\n<p><b>Result.</b> The order lists ₹5 crore on the company, ₹5 crore on the managing director and ₹2 crore on a whole-time director, and calls them “jointly and severally” liable. It adds ₹5 lakh on the company under its listing agreement. By this order's account, an earlier SEBI order of 29 March 2019 told the company to bring back the ₹11.72 crore. It also kept the company and the two directors out of the market until four years after that was done. That order was not opened.</p>\n<p><b>This is not final.</b> The company's results of 30 May 2025 say that its appeal has been admitted by the Supreme Court and awaits a final hearing. The auditor's report on them puts the penalty at ₹505 lakh, under a tribunal order of 2 May 2022.</p>\n<p><b>What it shows.</b> “Working capital” is a purpose that can hold many things. The related party notes of later years show who received it.</p>\n<p><b>What was read, and what may have followed.</b> Parts of the order were read. The tribunal's order was looked for by web search and not found on an official page. FinLit could not search the Supreme Court's site, and a later order may exist.</p>\n<h3>A distillery company that listed in December 2010: a promoter's bank default left out</h3>\n<p>The company is not named, because its name is that of a person. The order is dated 21 August 2020.</p>\n<p><b>Charge.</b> SEBI said the prospectus of 14 December 2010 was silent on bank loans taken by a promoter who was also its managing director. They had been classed as non-performing from December 2009, and the bank had sued to recover them. It said that loans of about ₹14.89 crore, 20.23% of the issue, were hidden behind a line that no bridge loan had been raised. It said that locked-in promoter shares were pledged to a lender that was not allowed to take them. And it said that ₹33.83 crore of the ₹73.60 crore raised was siphoned off.</p>\n<p><b>Reply.</b> On the money, each side blamed the other. The company said its managing director had handed over blank signed cheques, which the lead manager's chairman misused, and that it had asked for no bridge loan. The lead manager denied any part and said the company had taken the money itself. It said the loan had been described to it as an ordinary short-term one. On the bank loans, the company said it had given the details to the lead manager, who said it was never told of a default. The company also denied any pledge and called the papers fabricated by the lender and the lead manager's side. The lender had told an exchange in December 2011 that 51.77% of the shares were pledged with it. The person who signed for the lead manager said he was only an employee.</p>\n<h3>The distillery company: what was held, and why it is not final</h3>\n<p><b>Finding.</b> The officer held that the default and the loans were left out and that the lead manager had failed to make its own checks. A promoter's conduct is “of paramount importance” to investors, the order says. It did not accept that the promoters knew nothing of the pledge. It held that the company, the lead manager and others had together taken the ₹33.83 crore out of the issue, and that the company could not have been unaware.</p>\n<p>The person who signed for the lead manager was held responsible for the gaps in the document only. The officer said the evidence did not prove that he took part in the fraud.</p>\n<p><b>Result.</b> Penalties were set party by party.</p>\n<ul>\n<li><b>Company's side:</b> ₹2 crore on the company, ₹31 lakh on its managing director, ₹6 lakh on each of six other persons and ₹1 lakh on a promoter company.</li>\n<li><b>Lead manager's side:</b> ₹6 crore on the lead manager, ₹6 crore on its chairman, ₹1.20 crore on each of five other directors and ₹1 lakh on the person who signed for it.</li>\n<li><b>Others:</b> ₹1 crore on the lender and ₹5 lakh each on some others, the audit firm among them.</li></ul>\n<p>No total is given here, since the order's own total does not agree in words and figures.</p>\n<p>This order also tells what an earlier SEBI order of 12 March 2019 did. It barred the company and its seven directors from the market for three years. It barred seven people on the lead manager's side, the signatory among them, for five, and told them to return the ₹33.83 crore to the company with 12% yearly interest. The signatory said the tribunal had set that order aside for him in May 2019 and sent it back; his bar was changed to one year in February 2020.</p>\n<p><b>What it shows.</b> A promoter's private debts can be material to the company. The place to look is the litigation chapter, under the promoters.</p>\n<p><b>What was read, and what may have followed.</b> Parts of the order were read. The order of 12 March 2019 was not read. By the parties' accounts an appeal against it was pending in 2020; a web search found no result on an official page. The findings are not final. FinLit could not search the Supreme Court's site, and a later order may exist.</p>\n<h3>Inventure Growth and Securities Limited: the directors who signed</h3>\n<p><b>Charge.</b> SEBI said the July 2011 prospectus of this broker wrongly stated that no bridge loan had been raised. More than ₹20 crore had come from four entities in July 2011 and was repaid on 3 August 2011, once the issue money arrived. It also charged that deposits were not told and that money was used outside the objects.</p>\n<p><b>Reply.</b> The company said that three of the four were would-be clients whose trades did not take place, and that their money was returned on request. The fourth was a loan from a director's entity. It said the deposits were security deposits and a matter for the central government, not SEBI, and that the prospectus had not promised to lend only against shares. Independent directors said they answer only for what happened with their knowledge.</p>\n<p><b>Finding.</b> SEBI's order of 6 August 2018 read the duty widely: any arrangement repaid from the issue has to be told, not only one called a bridge loan. It held the loan and deposit charges, and misuse of one part of the money. It did not hold the charge on the part meant for working capital. SEBI held the independent directors liable because they had signed the certificate in the prospectus, a finding the tribunal later set aside for them, by the company's own account.</p>\n<p><b>Result.</b> SEBI barred the company and twelve others from the market for four years, and warned the finance head and the company secretary. It also barred the ten directors from posts in listed companies and registered intermediaries for four years from 1 January 2019. An addendum of 16 October 2018 said the bar did not stop the company's work as a registered broker. According to the company's annual report for 2023-24, the tribunal ruled on 10 October 2019. It gave full relief to the independent directors and a non-executive director, and cut the bar on the company and executive directors to three years. The tribunal had stayed the change of board while the appeal ran. Whether the cut covers the bar on posts too is not known from what was read. A separate penalty order of 30 August 2019, with ₹75 lakh on the company, was set aside on 26 February 2020 and sent back for a fresh decision.</p>\n<p><b>This is not final.</b> The same report says the company's own appeal was pending before the Supreme Court at 31 March 2024.</p>\n<p><b>What it shows.</b> A signature by an independent director is not proof that the statement above it was checked.</p>\n<p><b>What was read, and what may have followed.</b> Parts of the 2018 order were read. The tribunal's orders were looked for by web search and not found on an official page, so its reasons are not known here. FinLit could not search the Supreme Court's site, and a later order may exist.</p>\n<h3>Swaraj Shares and Securities Private Limited: sums that did not agree</h3>\n<p>This order is about a merchant banker. Micropro Software Solutions Limited and Shoora Designs Limited, the two companies whose IPOs it handled, were not parties, and nothing was held against them.</p>\n<p><b>Charge.</b> SEBI said the banker had not checked the working capital sums and other figures in the two prospectuses.</p>\n<p><b>Reply.</b> The banker said it had relied on restated accounts, bank statements and the company's own papers, and that the exchange had asked about the figures at the time. It called one wrong sign a typing error, gave a corrected figure of its own, and said it had improved its checks.</p>\n<p><b>Finding.</b> The officer, on 28 October 2026, held that the banker had passed on the companies' own estimates and could not show its own checks. In Micropro's prospectus the text said cash was left out of a sum, and the working had it in. In Shoora Designs' the stated need went from ₹15.52 crore in March 2023 to a projected ₹35.06 crore in March 2024. Its average return on net worth was printed as positive 19.24%, while its own figures gave negative 19.24%; the officer did not accept the banker's corrected figure. A line that more working capital would raise profit was held to be an unsupported forward-looking statement.</p>\n<p><b>Result.</b> One penalty of ₹10 lakh on the banker covers these points and others, on two open offers and on insider trading controls.</p>\n<p><b>What it shows.</b> These slips could be seen by comparing one page of the document with another.</p>\n<p><b>What was read, and what may have followed.</b> Parts of the order were read. SEBI's list of penalty orders to 22 December 2026 showed nothing later. Whether an appeal was filed is not known. FinLit could not search the Supreme Court's site, and a later order may exist.</p>\n<h3>Two more orders on merchant bankers, briefly</h3>\n<p>In an order of 10 December 2025, <b>Fast Track Finsec Private Limited</b> was faulted over the Trekkingtoes.com Limited IPO for taking the directors' stated experience on their word. It replied that relying on their declarations was normal practice. The order did not say the experience was false. Penalties of ₹5 lakh and ₹1 lakh covered this and other matters.</p>\n<p>In <b>Finshore Management Services Limited</b>, after a check of how it handled a sample of 12 IPOs, the officer called the charges too general to be tied to particular acts. The order of 30 September 2025 still saw lapses and closed without a money penalty, which is not a clearance.</p>\n<p><b>What was read, and what may have followed.</b> The first order was read in part and the second in full. No separate search for a later step was made for either. FinLit could not search the Supreme Court's site, and a later order may exist.</p>\n"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "Governance signs matter to different people at different times: to a bidder before the issue, to a shareholder after listing, and to the firms that sign the document throughout.",
+   "body_html": "<h3>For a person reading before the issue</h3>\n<p>The document is the main source, and there is no vote. A sign can change which pages a person reads closely, and which questions stay open when the reading is done. A sign may stand late in the file: in Steamhouse's prospectus the pledge figure is in the capital structure chapter, far from the risk factors.</p>\n<h3>For a shareholder after listing</h3>\n<p>Listing brings tools that a bidder does not have. Large dealings with related parties come to a vote. Exits of auditors and independent directors come with reasons. Yearly reports can show whether a contingent liability has become a real one, and where the issue money went. These rules differ for small and SME-listed companies, as the India section says.</p>\n<h3>For the company, its officers and its bankers</h3>\n<p>A signature carries weight. In the cases above, companies, managing directors, finance heads, company secretaries and lead managers were all named in directions or penalties. The results varied widely, from a warning to a bar of several years and an order to return money, and some were cut or set aside. Quick action can also protect: the lead manager in Appeal No. 56/2003 was cleared partly because it acted as soon as the complaint came.</p>\n<h3>For prices</h3>\n<p>No official Indian measure was found of how much a governance sign moves a price, at listing or later. The one study read is about wording in the United States. So no claim is made here that companies with fewer signs do better.</p>\n"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "Red flags have limits of their own: a sign can be read as more than it is, and its absence can be taken as good news.",
+   "body_html": "<h3>Absence proves little</h3>\n<p>A document shows what the company knew, and chose or was obliged to tell. In the matters above, SEBI's complaint was often about what was not printed. A reader has no way to see an omission from the document alone. Each offer document also carries a set notice that filing it with SEBI does not mean SEBI has cleared or approved it.</p>\n<h3>Presence proves little either</h3>\n<p>A case is an allegation until it is decided, and decisions can change. Appeal No. 56/2003 ended with SEBI's order set aside. In Inventure the independent directors were cleared after a finding against them, by the company's own account. A sign in a document is also often there because a rule asks for it.</p>\n<h3>Totals that do not mean what they seem to</h3>\n<ul>\n<li><b>By and against.</b> Crystal Crop's sixth risk factor gives ₹3,419.47 million of outstanding proceedings, 16.76% of net worth, by and against the company and others. Its table puts the cases against the company at ₹2,559.36 million, 11.77%. The table also lists cases the company brought itself. Its lines do not add up to the larger figure, and the document does not explain the gap.</li>\n<li><b>One matter, several places.</b> The company's first risk factor puts pending criminal and regulatory proceedings over export refunds at ₹755.31 million, 3.47% of net worth at 30 June 2026. These are allegations. The management's view, noted by the auditor, is that they are not likely to have a material effect. The three figures come from different lists and are not to be added.</li>\n<li><b>Amounts that cannot be measured.</b> Totals cover what can be counted. A case with no figure still counts as a case. Crystal Crop has one general sentence saying that unless a risk factor gives the effect, it cannot be measured.</li>\n<li><b>Quarter and year.</b> A share for three months may be far from the share for a year.</li></ul>\n<h3>Signs that may come with the business</h3>\n<p>Mahanadi Coalfields says the President of India appoints its directors, as it is a government company. A supplier to a few large buyers may show a high customer share. A family firm may deal with family firms. What the document says to explain it, and what limits it, is the next thing to read.</p>\n<h3>Limits of the examples</h3>\n<p>The cases are known because something went wrong or was said to have. They say nothing on how common such things are. The five prospectuses were chosen because each shows a sign clearly. No count was made across all issues, and no comparison between these companies is meant.</p>\n"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "The signs in an offer document can be followed after the reading is done, mostly through papers that are free to open.",
+   "body_html": "<ul>\n<li><b>Before the issue closes.</b> Offer documents of current and coming issues are linked from FinLit's <a href=\"/learn/tools/ipo\">IPO tool</a>. A later version may move a figure or add a case.</li>\n<li><b>Pledges.</b> A company's later filings are the place to look for whether released shares were pledged again.</li>\n<li><b>Auditor and director exits.</b> For listed companies the reasons are filed. <a href=\"/learn/tools/news-filings\">News and filings</a> carries company announcements.</li>\n<li><b>Related party dealings and contingent liabilities.</b> The notes in <a href=\"/learn/tools/annual-reports-presentations\">annual reports and presentations</a> show each year's figures, and a <a href=\"/learn/tools/company-report\">company report</a> brings a listed company's filings together.</li>\n<li><b>Votes.</b> A material dealing of a listed company with a related party comes to its shareholders before it is made, with exceptions.</li>\n<li><b>Open cases.</b> The Tarini and Inventure appeals were pending when last reported. An appeal can change a finding years later.</li>\n<li><b>The rules.</b> The decisions of 22 December 2026 on monitoring and SME disclosures await notification.</li></ul>\n<p>A short note of the open questions, made while reading the offer document, makes these later papers quicker to use. None of them says whether to buy or sell.</p>\n"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "Governance and risk factor questions mostly ask which signs count, what a pledge, an auditor's remark or a court case means, and who votes on dealings with insiders.",
+   "body_html": "<details class=\"kd-dd\"><summary>What governance red flags matter most for Indian companies?</summary><div>\n<p>Governance red flags for Indian companies have no official ranking that FinLit could find. They can be grouped by what they show. <b>People:</b> bars, defaults, pledged promoter shares, promoters in the same business. <b>Money:</b> dealings with related parties, large contingent liabilities, a few customers. <b>Checks:</b> auditors who leave or qualify their report, missing independent directors. <b>Disputes:</b> criminal cases and regulators' actions. Which matters most depends on the company.</p></div></details>\n<details class=\"kd-dd\"><summary>Do many risk factors mean a risky IPO?</summary><div>\n<p>The number of risk factors is not a score. SEBI's rules set subjects and an order, not a count. A long list may be careful, or padded with warnings that fit any company. The amounts and dates inside each item say more.</p></div></details>\n<details class=\"kd-dd\"><summary>Can a company say how it will deal with a risk?</summary><div>\n<p>A company may add a proposal to address a risk. It may not guess at a good result, and it may give no proposal on a matter still before a court or tribunal. So a line about a new supplier is allowed, and a forecast that a case will be won is not.</p></div></details>\n<details class=\"kd-dd\"><summary>How can I find out if the auditor resigned or qualified the accounts?</summary><div>\n<p>Auditor changes in the last three years are listed in an offer document, with reasons, in the general information chapter. Qualifications are in the auditor's report, and some companies also show them in a risk factor. Once a company is listed, an auditor's detailed reasons for resigning go to the exchanges within 24 hours of the company receiving them, and the audit report is in the annual report.</p></div></details>\n<details class=\"kd-dd\"><summary>Is an emphasis of matter the same as a qualified opinion?</summary><div>\n<p>An emphasis of matter is not a qualification. It draws attention to a note and leaves the auditor's opinion unchanged. A qualified opinion says the accounts are right except for a stated matter, which the auditor disagrees with or could not check. One prospectus used on this page shows both in the same table.</p></div></details>\n<details class=\"kd-dd\"><summary>Which related party deals need shareholder approval?</summary><div>\n<p>Related party dealings that are material need the shareholders' approval before they are made, once a company is listed. For yearly consolidated turnover up to ₹20,000 crore the line is 10% of turnover, and above that it rises more slowly, to ₹5,000 crore at most. On an SME exchange it is ₹50 crore or 10%, whichever is lower. No related party may vote in favour. Exceptions exist, and small companies are partly outside the rule.</p></div></details>\n<details class=\"kd-dd\"><summary>What does it mean when promoter shares are pledged?</summary><div>\n<p>Pledged promoter shares are security for a loan. If the loan is not repaid, the lender may take them over or have them sold, which may change who controls the company. A pledge can also be a routine loan term. The capital structure chapter gives the number, and it may be missing from the risk factors.</p></div></details>\n<details class=\"kd-dd\"><summary>Can someone SEBI once barred bring an IPO?</summary><div>\n<p>A person whose SEBI bar has ended by the date the draft is filed does not stop the IPO on that ground. A bar still running does, whether it is on the company, a promoter, a director or a selling shareholder. For wilful defaulters there is no such relief in that clause.</p></div></details>\n<details class=\"kd-dd\"><summary>Does a court case against the company prove wrongdoing?</summary><div>\n<p>A court case is an allegation until it is decided, and even a decision may change on appeal. An offer document lists criminal cases and regulators' actions of any size. Reading the subject, the amount and the stage is more useful than counting them.</p></div></details>\n<details class=\"kd-dd\"><summary>Is there a safe level for customer share or contingent liabilities?</summary><div>\n<p>No safe level is printed in any official Indian text FinLit read, for customers, contingent liabilities, pledges or related party dealings. A share that is ordinary in one trade may be unusual in another. The make-up of the figure and its change over time tell more than a fixed line would.</p></div></details>\n<h3>Glossary</h3>\n<ul>\n<li><b>Governance red flag:</b> A fact in a company's papers that gives a reader a reason to look further, not a finding against anyone.</li>\n<li><b>Pledge:</b> Shares given as security for a loan, which the lender may take over or have sold if it is not repaid.</li>\n<li><b>Wilful defaulter:</b> A borrower that a bank or financial institution has put in this class under the Reserve Bank's guidelines.</li>\n<li><b>Qualified opinion:</b> An auditor's view that the accounts are right except for a stated matter.</li>\n<li><b>Emphasis of matter:</b> An auditor's pointer to a note in the accounts that leaves the opinion unchanged.</li>\n<li><b>Material weakness:</b> A gap in a company's internal controls large enough that an important error could pass through.</li>\n<li><b>Customer concentration:</b> How much of a company's sales come from its largest customers.</li>\n<li><b>Audit committee:</b> A committee of the board that oversees the accounts, the auditor and related party dealings.</li></ul>\n"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "Offer documents, SEBI's rules and orders, one tribunal order, company filings and one study were read for this page, all by 27 December 2026.",
+   "body_html": "<p><b>The examples.</b> The five prospectuses were picked because each shows a sign clearly. They are not a sample. No view on any company is given.</p>\n<p><b>The numbers.</b> Differences and shares marked as FinLit's sums were worked out in code. Example Tiles Limited is made up. The single mention of a pledge in Steamhouse's risk factors comes from a search of the text by script.</p>\n<p><b>Orders.</b> For most orders the pages with the charges, replies, findings and directions were read, not the whole order. The pages are: Brooks 1 to 3, 11 to 14, 21 to 28, 34 to 37 and 40 to 42; Tarini 3 to 7, 12 to 23, 28 and 32 to 43; the distillery company 2, 10 to 29, 110 to 126 and 130 to 135; Inventure (2018) 3 to 14 and 20 to 34; Swaraj Shares 1 to 6, 15, 29 to 42, 50 and 51; Fast Track Finsec 1 to 4, 20 to 22, 26, 27, 41 and 42. The order in Appeal No. 56/2003 and the Finshore order were read in full. No individual is named. One company is described and not named, because its name is that of a person.</p>\n<p><b>What companies say about later steps.</b> The tribunal's rulings on Tarini and Inventure were not found on an official page. They are told as the companies' own papers tell them. Inventure's report dates its Supreme Court appeal in two ways, so no filing date is given.</p>\n<p><b>Lists searched.</b> SEBI's lists of orders were read for recent months only: members' orders from 25 August 2026 and penalty orders from 30 September 2026.</p>\n<p><b>SEBI's circulars.</b> SEBI's circulars of 21 March to 26 October 2026 were not all read.</p>\n<p><b>Not read.</b> The Companies Act, SEBI's takeover rules on pledges and the Reserve Bank's directions on defaulters were not read. They are mentioned only as SEBI's texts mention them. No time limit for telling the market about a pledge after listing is given for that reason.</p>\n<p><b>Dates of rules.</b> Where a text prints a start for the rule, it is shown. Where it prints one only for some words added later, the rule says which words and when. Where it prints none, the table gives the date of the text read and claims no start. Rules cited to a master circular restate older circulars.</p>\n<p><b>What was not found.</b> No official ranking of red flags, no official safe level for any of the figures, and no official count of how often risk factors turn out to be standard wording.</p>\n<p><b>FinLit's own reading.</b> The four groups, the four questions and the “next” steps are FinLit's way of sorting. They are not in any rule.</p>\n"
+  }
+ ],
+ "sources": [
+  {
+   "id": "icdr",
+   "publisher": "SEBI",
+   "document": "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, as amended to 21 March 2026",
+   "section": "Regs 5, 15, 21, 24, 228, 230, 242; Schedule VI Part A",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774592300989.pdf",
+   "published": "2026-03-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "icdr09",
+   "publisher": "SEBI",
+   "document": "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2009, consolidated",
+   "section": "Reg 4(5); Schedule VIII Part A item (IV)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2017/1492582355373.pdf",
+   "published": "2017-02-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "mc",
+   "publisher": "SEBI",
+   "document": "Master Circular for the ICDR Regulations, HO/49/14/14(2)2026-CFD-POD2/I/4518/2026",
+   "section": "Annexure IIIA",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/1770636136785.pdf",
+   "published": "2026-02-09",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "lodr",
+   "publisher": "SEBI",
+   "document": "SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, amended up to 15 October 2026",
+   "section": "Regs 15(2), 23; Schedule III; Schedule XII",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792664915776.pdf",
+   "published": "2026-10-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "lodrmc",
+   "publisher": "SEBI",
+   "document": "Master Circular for compliance with the LODR Regulations by listed entities, HO/49/14/14(7)2025-CFD-POD2/I/3762/2026",
+   "section": "Section V-D",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1769776024792.pdf",
+   "published": "2026-01-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pr85",
+   "publisher": "SEBI",
+   "document": "Press release 85/2026: key decisions of the board meeting of 22 December 2026",
+   "section": "Parts A and B",
+   "url": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/key-decisions-taken-in-the-sebi-board-meeting-dated-22nd-december-2026_106422.html",
+   "published": "2026-12-22",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pr73",
+   "publisher": "SEBI",
+   "document": "Press release 73/2026: sub-group to review specified ICDR provisions",
+   "section": "Terms of reference",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1794829566875.pdf",
+   "published": "2026-11-16",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "us105",
+   "publisher": "US Government Publishing Office (SEC rules)",
+   "document": "17 CFR 229.105 (Item 105), Risk factors",
+   "section": "Para (a)",
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol3/xml/CFR-2025-title17-vol3-sec229-105.xml",
+   "published": "2025-04-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "uk",
+   "publisher": "Financial Conduct Authority",
+   "document": "PS25/9, New rules for the public offers and admissions to trading regime (instrument FCA 2025/30)",
+   "section": "PRM 4.5",
+   "url": "https://www.fca.org.uk/publication/policy/ps25-9.pdf",
+   "published": "2025-07-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "hh10",
+   "publisher": "Review of Financial Studies",
+   "document": "The Information Content of IPO Prospectuses",
+   "section": "Whole paper; sample pp. 9-10, results section 4, tables 7 and 11",
+   "url": "https://business.lehigh.edu/sites/default/files/2019-08/3%20hanley_hoberg_rfs_2010.pdf",
+   "published": "2010-04-29",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "cry",
+   "publisher": "Crystal Crop Protection Limited",
+   "document": "Prospectus dated 20 November 2026",
+   "section": "Risk factors 1, 4, 6, 14",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795431548597.pdf",
+   "published": "2026-11-20",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ste",
+   "publisher": "Steamhouse India Limited",
+   "document": "Prospectus dated 11 September 2026",
+   "section": "Forward-looking statements; risk factors 17, 47, 51; capital structure",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1789450736463.pdf",
+   "published": "2026-09-11",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "hr",
+   "publisher": "H.R. Hygiene Products Limited (SME)",
+   "document": "Prospectus dated 31 July 2026",
+   "section": "Risk factors 1, 18, 19, 34",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1785843904451.pdf",
+   "published": "2026-07-31",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "mah",
+   "publisher": "Mahanadi Coalfields Limited",
+   "document": "Prospectus dated 23 November 2026",
+   "section": "Risk factors 4, 6, 23, 46; management",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795583808041.pdf",
+   "published": "2026-11-23",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "tmc",
+   "publisher": "TMC Transformers (India) Limited",
+   "document": "Prospectus dated 8 December 2026",
+   "section": "Forward-looking statements; risk factors 17, 20, 56, 72",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797245807314.pdf",
+   "published": "2026-12-08",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "imp",
+   "publisher": "SEBI (tribunal order)",
+   "document": "Securities Appellate Tribunal, Appeal No. 56/2003, order of 30 July 2004",
+   "section": "Paras 2-7, 18-24",
+   "url": "https://www.sebi.gov.in/satorders/imperial.html",
+   "published": "2004-07-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bro",
+   "publisher": "SEBI",
+   "document": "Order of the Whole Time Member in the matter of Brooks Laboratories Limited",
+   "section": "Paras 6, 19-28, 38-45, 54-55; reply pp. 11-14",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1441886433014.pdf",
+   "published": "2015-09-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "igs",
+   "publisher": "SEBI",
+   "document": "Order WTM/GM/EFD/48/2018-19 in the matter of Inventure Growth and Securities Limited",
+   "section": "Paras 11-14, 18, 25-33, 42-44",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2018/1533550946011.pdf",
+   "published": "2018-08-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "igsadd",
+   "publisher": "SEBI",
+   "document": "Addendum WTM/GM/EFD/48B/2018-19 in the same matter",
+   "section": "Whole",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2018/1539702955820.pdf",
+   "published": "2018-10-16",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "igar",
+   "publisher": "Inventure Growth and Securities Limited",
+   "document": "Annual Report 2023-24",
+   "section": "Secretarial audit report; note 39",
+   "url": "https://www.inventuregrowth.com/image/InvestorRelations/20240923113959_Annual%20Report%202023-2024.pdf",
+   "published": "2024-09-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dis",
+   "publisher": "SEBI",
+   "document": "Adjudication order of 21 August 2020 on a distillery company that listed in December 2010, and others",
+   "section": "Paras 1, 136-156, 172-175, 178; replies pp. 10-29; penalties pp. 132-134",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2020/1598023204637_1.pdf",
+   "published": "2020-08-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "tar",
+   "publisher": "SEBI",
+   "document": "Adjudication order in the matter of Tarini International Limited",
+   "section": "Paras 18, 36-59, 80-91, 116, 143-151, 159-160",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2020/1581395328160.pdf",
+   "published": "2020-02-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "tarfr",
+   "publisher": "Tarini International Limited",
+   "document": "Audited financial results for the year to March 2025",
+   "section": "Auditor's report para (c); note 9",
+   "url": "https://www.tariniinfra.com/wp-content/uploads/2025/11/AUDITED%20FINANCIAL%20REPORT%202025.pdf",
+   "published": "2025-05-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "swa",
+   "publisher": "SEBI",
+   "document": "Adjudication order in the matter of Swaraj Shares and Securities Private Limited",
+   "section": "Paras 22-28, 33-47, 65",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/ORDER_1793185263.pdf",
+   "published": "2026-10-28",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fin",
+   "publisher": "SEBI",
+   "document": "Adjudication order Order/BS/LS/2025-26/31698 in the matter of Finshore Management Services Limited",
+   "section": "Pages 11-14",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2025/1759238402752_1.pdf",
+   "published": "2025-09-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ftf",
+   "publisher": "SEBI",
+   "document": "Adjudication order Order/AK/RK/2025-26/31829 in the matter of Fast Track Finsec Private Limited",
+   "section": "Paras 23, 33.1, 39",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2025/Fast_Track_Finsec.pdf",
+   "published": "2025-12-10",
+   "read": "2026-12-27"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Crystal Crop's prospectus carries one general sentence for the duty to quantify or say it cannot.",
+   "value": null,
+   "unit": null,
+   "source": "cry",
+   "locator": "Risk factors, opening, pdf p. 34",
+   "as_of": "2026-11-20"
+  },
+  {
+   "id": "f2",
+   "text": "Its first risk factor puts pending criminal and regulatory proceedings over export refunds at ₹755.31 million, 3.47% of net worth at 30 June 2026. These are allegations, and pending.",
+   "value": 755.31,
+   "unit": "₹ million",
+   "source": "cry",
+   "locator": "Risk factor 1, pdf p. 34",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f3",
+   "text": "Its sixth risk factor states outstanding proceedings of ₹3,419.47 million, 16.76% of net worth, by and against the company and others.",
+   "value": 3419.47,
+   "unit": "₹ million",
+   "source": "cry",
+   "locator": "Risk factor 6, pdf p. 40",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f4",
+   "text": "Its table puts the cases against the company at ₹2,559.36 million, 11.77% of net worth. The table also lists cases the company brought itself. Its lines do not add up to the larger figure, and the document does not explain the gap.",
+   "value": 2559.36,
+   "unit": "₹ million",
+   "source": "cry",
+   "locator": "Risk factor 6 table, pdf p. 41",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f5",
+   "text": "Related party dealings came to ₹1,024.36 million in the year to March 2026, 3.22% of total income.",
+   "value": 1024.36,
+   "unit": "₹ million",
+   "source": "cry",
+   "locator": "Risk factor 4 and table, pdf p. 39",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f6",
+   "text": "The auditor qualified its report over a ₹162.95 million insurance claim shown as an asset, which it said should not have been recognised. The company won the claim, with interest, before the National Consumer Disputes Redressal Commission on 13 December 2019. The insurer's appeal is before the Supreme Court.",
+   "value": 162.95,
+   "unit": "₹ million",
+   "source": "cry",
+   "locator": "Risk factor 14 table, pdf pp. 50-51",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f7",
+   "text": "A different remark in the same table is an emphasis of matter. It draws attention to a note and leaves the opinion unchanged.",
+   "value": null,
+   "unit": null,
+   "source": "cry",
+   "locator": "Risk factor 14 table, pdf p. 51",
+   "as_of": "2026-11-20"
+  },
+  {
+   "id": "f8",
+   "text": "The auditor also reported a material weakness in internal controls for the year to March 2026.",
+   "value": null,
+   "unit": null,
+   "source": "cry",
+   "locator": "Risk factor 14 table, pdf p. 52",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f9",
+   "text": "Steamhouse: shares equal to 76.00% of paid-up capital had been pledged by a promoter to two debenture trustees.",
+   "value": 76.0,
+   "unit": "% of paid-up capital",
+   "source": "ste",
+   "locator": "Capital structure, pdf p. 116",
+   "as_of": "2026-09-11"
+  },
+  {
+   "id": "f10",
+   "text": "The trustees confirmed the release of the pledges by an e-mail of 20 August and a letter of 25 August 2026, before the issue. The shares must be pledged again if the debt is not repaid in the agreed time.",
+   "value": null,
+   "unit": null,
+   "source": "ste",
+   "locator": "Capital structure, pdf p. 116",
+   "as_of": "2026-09-11"
+  },
+  {
+   "id": "f11",
+   "text": "At the date of the prospectus no promoter share was pledged.",
+   "value": null,
+   "unit": null,
+   "source": "ste",
+   "locator": "Capital structure, pdf p. 116",
+   "as_of": "2026-09-11"
+  },
+  {
+   "id": "f12",
+   "text": "In the risk factors the word pledge appears once, in a general line that names no figure. The 76.00% is in the capital structure chapter.",
+   "value": null,
+   "unit": null,
+   "source": "ste",
+   "locator": "Risk factors; word search by script, pdf p. 81",
+   "as_of": "2026-09-11"
+  },
+  {
+   "id": "f13",
+   "text": "Steamhouse: the ten largest customers gave 47.87% of revenue in the year to March 2026.",
+   "value": 47.87,
+   "unit": "% of revenue",
+   "source": "ste",
+   "locator": "Forward-looking statements, item 2, pdf p. 23",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f14",
+   "text": "Its ten largest suppliers gave 81.71% of purchases, up from 75.35% and 76.53% in the two years before.",
+   "value": 81.71,
+   "unit": "% of purchases",
+   "source": "ste",
+   "locator": "Forward-looking statements, item 6, pdf p. 23",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f15",
+   "text": "99.27% of its related party dealings in that year were with group companies. This is a share of related party dealings, not of revenue.",
+   "value": 99.27,
+   "unit": "% of related party transactions",
+   "source": "ste",
+   "locator": "Forward-looking statements, item 4, pdf p. 23",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f16",
+   "text": "Its contingent liabilities were ₹121.77 million at 31 March 2026.",
+   "value": 121.77,
+   "unit": "₹ million",
+   "source": "ste",
+   "locator": "Risk factor 17, pdf p. 39",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f17",
+   "text": "It issued shares in a pre-IPO placement at ₹73 on 24 June 2026; the offer price was ₹81.",
+   "value": 73,
+   "unit": "₹ a share",
+   "source": "ste",
+   "locator": "Risk factor 47, pdf p. 60",
+   "as_of": "2026-06-24"
+  },
+  {
+   "id": "f18",
+   "text": "The offer price of ₹81 is printed on the cover pages.",
+   "value": 81,
+   "unit": "₹ a share",
+   "source": "ste",
+   "locator": "Cover, pdf p. 3",
+   "as_of": "2026-09-11"
+  },
+  {
+   "id": "f19",
+   "text": "It says the funding needs have not been appraised by a bank, and that management will have broad discretion.",
+   "value": null,
+   "unit": null,
+   "source": "ste",
+   "locator": "Risk factor 51, pdf p. 62",
+   "as_of": "2026-09-11"
+  },
+  {
+   "id": "f20",
+   "text": "H.R. Hygiene (SME): the first risk factor is a new auditor since the draft. The last one left from 21 April 2026, giving other work as the reason.",
+   "value": null,
+   "unit": null,
+   "source": "hr",
+   "locator": "Risk factor 1, pdf p. 26",
+   "as_of": "2026-04-21"
+  },
+  {
+   "id": "f21",
+   "text": "Its table of auditors shows three exits in three years: 17 August 2023, for “non co – operation on behalf of the Company”, and 31 July 2024 and 21 April 2026, both for other work.",
+   "value": null,
+   "unit": null,
+   "source": "hr",
+   "locator": "Risk factor 19 table, pdf p. 34",
+   "as_of": "2023-08-17"
+  },
+  {
+   "id": "f22",
+   "text": "The same document says the changes were not due to any qualification or adverse remark.",
+   "value": null,
+   "unit": null,
+   "source": "hr",
+   "locator": "Risk factor 19, pdf p. 34",
+   "as_of": "2026-07-31"
+  },
+  {
+   "id": "f23",
+   "text": "Its risk factor 18 is headed as a possible conflict. The last sentence says a promoter group firm is in the same business, and that the company has an exclusive production agreement.",
+   "value": null,
+   "unit": null,
+   "source": "hr",
+   "locator": "Risk factor 18, pdf p. 33",
+   "as_of": "2026-07-31"
+  },
+  {
+   "id": "f24",
+   "text": "H.R. Hygiene: ₹17.62 lakh at 31 March 2026. The heading is much like the one used by companies with large sums.",
+   "value": 17.62,
+   "unit": "₹ lakh",
+   "source": "hr",
+   "locator": "Risk factor 34, pdf p. 41",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f25",
+   "text": "Mahanadi Coalfields: contingent liabilities were 55.86% of net worth at 30 September 2026, against 39.80% at 31 March 2026.",
+   "value": 55.86,
+   "unit": "% of net worth",
+   "source": "mah",
+   "locator": "Risk factor 4, pdf p. 28",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f26",
+   "text": "Income tax is the largest line shown, ₹80,748.30 million at 30 September 2026, against ₹49,957.40 million six months before.",
+   "value": 80748.3,
+   "unit": "₹ million",
+   "source": "mah",
+   "locator": "Risk factor 4 table, pdf p. 28",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f27",
+   "text": "Its ten largest customers gave 55.94% of revenue in the year to March 2026.",
+   "value": 55.94,
+   "unit": "% of revenue",
+   "source": "mah",
+   "locator": "Risk factor 6, pdf p. 30",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f28",
+   "text": "At the date of the prospectus its board had no independent director; the document says at least six were needed.",
+   "value": null,
+   "unit": null,
+   "source": "mah",
+   "locator": "Risk factor 23, pdf p. 46",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f29",
+   "text": "SEBI, by a letter of 28 October 2026, exempted it from these requirements, but only until listing.",
+   "value": null,
+   "unit": null,
+   "source": "mah",
+   "locator": "Our Management, pdf p. 288",
+   "as_of": "2026-10-28"
+  },
+  {
+   "id": "f30",
+   "text": "The reason given: it is a government company, whose directors are appointed by the President of India.",
+   "value": null,
+   "unit": null,
+   "source": "mah",
+   "locator": "Risk factor 23, pdf p. 46",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f31",
+   "text": "It names six other subsidiaries of its promoter, Coal India, that also mine coal.",
+   "value": 6,
+   "unit": "companies",
+   "source": "mah",
+   "locator": "Risk factor 46, pdf p. 58",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f32",
+   "text": "TMC Transformers: the ten largest customers gave 74.65% of revenue in the year to March 2026, and 96.71% in the three months to June 2026. A quarter is not a year.",
+   "value": 74.65,
+   "unit": "% of revenue",
+   "source": "tmc",
+   "locator": "Forward-looking statements, item 2, pdf p. 24",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f33",
+   "text": "Some of its loans rest on personal guarantees from the promoter and promoter group, and it has itself guaranteed a subsidiary's loans.",
+   "value": null,
+   "unit": null,
+   "source": "tmc",
+   "locator": "Risk factor 17, pdf p. 47",
+   "as_of": "2026-12-08"
+  },
+  {
+   "id": "f34",
+   "text": "A promoter group firm may do similar business. The company points to a non-compete agreement of 12 June 2026.",
+   "value": null,
+   "unit": null,
+   "source": "tmc",
+   "locator": "Risk factor 20, pdf p. 48",
+   "as_of": "2026-06-12"
+  },
+  {
+   "id": "f35",
+   "text": "It says use of the money is entirely at management's discretion. The same risk factor says a monitoring agency will watch it. Both are true: one is about deciding, the other about reporting.",
+   "value": null,
+   "unit": null,
+   "source": "tmc",
+   "locator": "Risk factor 56, pdf p. 78",
+   "as_of": "2026-12-08"
+  },
+  {
+   "id": "f36",
+   "text": "It says shares issued in the last twelve months could have been priced below the issue price, and sends the reader to the capital structure for the figures.",
+   "value": null,
+   "unit": null,
+   "source": "tmc",
+   "locator": "Risk factor 72, pdf p. 84",
+   "as_of": "2026-12-08"
+  },
+  {
+   "id": "f37",
+   "text": "SEBI told the lead manager not to act as an intermediary for 15 days.",
+   "value": 15,
+   "unit": "days",
+   "source": "imp",
+   "locator": "Para 2",
+   "as_of": "2003-04-10"
+  },
+  {
+   "id": "f38",
+   "text": "The issue was a rights issue that ran from 15 October to 15 November 2001.",
+   "value": null,
+   "unit": null,
+   "source": "imp",
+   "locator": "Para 3",
+   "as_of": "2001-11-15"
+  },
+  {
+   "id": "f39",
+   "text": "The tribunal found no fault with the lead manager.",
+   "value": null,
+   "unit": null,
+   "source": "imp",
+   "locator": "Para 19",
+   "as_of": "2004-07-30"
+  },
+  {
+   "id": "f40",
+   "text": "It set the standard of care: reasonable skill, without starting from suspicion.",
+   "value": null,
+   "unit": null,
+   "source": "imp",
+   "locator": "Para 19",
+   "as_of": "2004-07-30"
+  },
+  {
+   "id": "f41",
+   "text": "It said that if anybody was at fault it was the company and its chairman. It noted that no action was taken against them, and said it was not asking for any, as the slip may have been honest.",
+   "value": null,
+   "unit": null,
+   "source": "imp",
+   "locator": "Paras 18-19",
+   "as_of": "2004-07-30"
+  },
+  {
+   "id": "f42",
+   "text": "Both the order and the enquiry officer's order were set aside.",
+   "value": null,
+   "unit": null,
+   "source": "imp",
+   "locator": "Para 23",
+   "as_of": "2004-07-30"
+  },
+  {
+   "id": "f43",
+   "text": "The prospectus said there was no bridge loan facility to be repaid from the issue.",
+   "value": null,
+   "unit": null,
+   "source": "bro",
+   "locator": "Para 19, pdf p. 21",
+   "as_of": "2011-08-22"
+  },
+  {
+   "id": "f44",
+   "text": "SEBI found it had borrowed ₹30.40 crore from 12 entities as short-term unsecured loans.",
+   "value": 30.4,
+   "unit": "₹ crore",
+   "source": "bro",
+   "locator": "Para 19, pdf p. 21",
+   "as_of": "2011-07-21"
+  },
+  {
+   "id": "f45",
+   "text": "The prospectus also said the company had not entered into any definitive contracts or placed any orders.",
+   "value": null,
+   "unit": null,
+   "source": "bro",
+   "locator": "Para 21, pdf p. 23",
+   "as_of": "2011-08-22"
+  },
+  {
+   "id": "f46",
+   "text": "SEBI held the charge of hiding material information established.",
+   "value": null,
+   "unit": null,
+   "source": "bro",
+   "locator": "Para 28, pdf p. 26",
+   "as_of": "2015-09-10"
+  },
+  {
+   "id": "f47",
+   "text": "The company's reply called the breaches technical and unintended.",
+   "value": null,
+   "unit": null,
+   "source": "bro",
+   "locator": "Reply, pdf p. 13",
+   "as_of": "2015-09-10"
+  },
+  {
+   "id": "f48",
+   "text": "The company and five officers may not raise capital or deal in securities for five years, counting time already served since 28 December 2011.",
+   "value": 5,
+   "unit": "years",
+   "source": "bro",
+   "locator": "Para 55, pdf p. 42",
+   "as_of": "2015-09-10"
+  },
+  {
+   "id": "f49",
+   "text": "Interim directions against one independent director were lifted on 16 October 2012 and against two others on 9 July 2013.",
+   "value": null,
+   "unit": null,
+   "source": "bro",
+   "locator": "Para 6, pdf p. 3",
+   "as_of": "2012-10-16"
+  },
+  {
+   "id": "f50",
+   "text": "The prospectus of July 2011 said no bridge loan had been raised, as SEBI's order quotes it.",
+   "value": null,
+   "unit": null,
+   "source": "igs",
+   "locator": "Para 11, pdf p. 5",
+   "as_of": "2018-08-06"
+  },
+  {
+   "id": "f51",
+   "text": "More than ₹20 crore came from four entities in July 2011 and was repaid on 3 August 2011, as soon as the issue money came.",
+   "value": null,
+   "unit": null,
+   "source": "igs",
+   "locator": "Para 30, pdf p. 24",
+   "as_of": "2011-08-03"
+  },
+  {
+   "id": "f52",
+   "text": "The company said three of the four were clients whose trades did not take place and whose money was returned on request, and that the fourth was a loan from a director's entity.",
+   "value": null,
+   "unit": null,
+   "source": "igs",
+   "locator": "Reply (vii), pdf p. 11",
+   "as_of": "2018-08-06"
+  },
+  {
+   "id": "f53",
+   "text": "SEBI read the duty widely: any arrangement repaid from the issue, not only a loan called a bridge loan.",
+   "value": null,
+   "unit": null,
+   "source": "igs",
+   "locator": "Para 31, pdf p. 26",
+   "as_of": "2018-08-06"
+  },
+  {
+   "id": "f54",
+   "text": "SEBI held the independent directors liable because they had signed the certificate in the prospectus; the tribunal set that aside for them on 10 October 2019, by the company's own account.",
+   "value": null,
+   "unit": null,
+   "source": "igs",
+   "locator": "Para 42, pdf p. 32",
+   "as_of": "2018-08-06"
+  },
+  {
+   "id": "f55",
+   "text": "SEBI barred the company and twelve others from the market for four years; on appeal this was set aside for some and cut to three years for others, by the company's own account.",
+   "value": 4,
+   "unit": "years",
+   "source": "igs",
+   "locator": "Para 44(i), pdf p. 33",
+   "as_of": "2018-08-06"
+  },
+  {
+   "id": "f56",
+   "text": "The tribunal, on 10 October 2019, gave full relief to the independent directors and a non-executive director, and part relief to the company and its executive directors, by the company's own account.",
+   "value": null,
+   "unit": null,
+   "source": "igar",
+   "locator": "Note 39, pdf p. 151",
+   "as_of": "2019-10-10"
+  },
+  {
+   "id": "f57",
+   "text": "The bar on the company and executive directors was cut from four years to three.",
+   "value": 3,
+   "unit": "years",
+   "source": "igar",
+   "locator": "Secretarial audit report, pdf p. 50",
+   "as_of": "2019-10-10"
+  },
+  {
+   "id": "f58",
+   "text": "A separate penalty order of 30 August 2019, with ₹75 lakh on the company, was set aside on 26 February 2020 and sent back for a fresh decision, by the company's own account.",
+   "value": 75,
+   "unit": "₹ lakh",
+   "source": "igar",
+   "locator": "Note 39, pdf p. 151",
+   "as_of": "2020-02-26"
+  },
+  {
+   "id": "f59",
+   "text": "The company's appeal was pending before the Supreme Court at 31 March 2024.",
+   "value": null,
+   "unit": null,
+   "source": "igar",
+   "locator": "Note 39, pdf p. 151",
+   "as_of": "2024-03-31"
+  },
+  {
+   "id": "f60",
+   "text": "SEBI's addendum of October 2018 says the bar did not stop its work as a registered broker.",
+   "value": null,
+   "unit": null,
+   "source": "igsadd",
+   "locator": "Whole, pdf p. 1",
+   "as_of": "2018-10-16"
+  },
+  {
+   "id": "f61",
+   "text": "The prospectus of 14 December 2010 said no bridge loan had been raised.",
+   "value": null,
+   "unit": null,
+   "source": "dis",
+   "locator": "Para 148, pdf p. 114",
+   "as_of": "2010-12-14"
+  },
+  {
+   "id": "f62",
+   "text": "The order put loans outstanding at about ₹14.89 crore, 20.23% of the issue.",
+   "value": 20.23,
+   "unit": "% of issue size",
+   "source": "dis",
+   "locator": "Para 150, pdf p. 114",
+   "as_of": "2020-08-21"
+  },
+  {
+   "id": "f63",
+   "text": "Bank loans of a promoter director had been classed as non-performing from December 2009, and the bank had sued to recover them. The prospectus did not say so.",
+   "value": null,
+   "unit": null,
+   "source": "dis",
+   "locator": "Para 154, pdf p. 117",
+   "as_of": "2010-12-14"
+  },
+  {
+   "id": "f64",
+   "text": "The order says why it matters.",
+   "value": null,
+   "unit": null,
+   "source": "dis",
+   "locator": "Para 155, pdf p. 117",
+   "as_of": "2020-08-21"
+  },
+  {
+   "id": "f65",
+   "text": "The lead manager replied that it was never told of the bank default.",
+   "value": null,
+   "unit": null,
+   "source": "dis",
+   "locator": "Reply (j), pdf p. 22",
+   "as_of": "2020-08-21"
+  },
+  {
+   "id": "f66",
+   "text": "A lender told the exchange in December 2011 that 51.77% of the shares were pledged with it. The company said none were and called the papers fabricated.",
+   "value": 51.77,
+   "unit": "% of shares",
+   "source": "dis",
+   "locator": "Para 172, pdf p. 125",
+   "as_of": "2011-12-05"
+  },
+  {
+   "id": "f67",
+   "text": "The order did not accept that the promoters knew nothing of the pledge.",
+   "value": null,
+   "unit": null,
+   "source": "dis",
+   "locator": "Para 174, pdf p. 126",
+   "as_of": "2020-08-21"
+  },
+  {
+   "id": "f68",
+   "text": "₹9.60 crore of issue money went to five promoter group entities as loans, under the head of working capital.",
+   "value": 9.6,
+   "unit": "₹ crore",
+   "source": "tar",
+   "locator": "Para 59, pdf p. 17",
+   "as_of": "2014-07-30"
+  },
+  {
+   "id": "f69",
+   "text": "None of the stated objects said the money was for group companies.",
+   "value": null,
+   "unit": null,
+   "source": "tar",
+   "locator": "Para 53, pdf p. 16",
+   "as_of": "2020-02-10"
+  },
+  {
+   "id": "f70",
+   "text": "The reply asked SEBI to treat the group as one concern.",
+   "value": null,
+   "unit": null,
+   "source": "tar",
+   "locator": "Reply; para 47, pdf p. 4",
+   "as_of": "2020-02-10"
+  },
+  {
+   "id": "f71",
+   "text": "One allegation was not held: that part of a loan had been passed to the managing director.",
+   "value": null,
+   "unit": null,
+   "source": "tar",
+   "locator": "Para 80, pdf p. 21",
+   "as_of": "2020-02-10"
+  },
+  {
+   "id": "f72",
+   "text": "A loan taken after the prospectus and repaid from the issue was not told to the public by a newspaper notice.",
+   "value": null,
+   "unit": null,
+   "source": "tar",
+   "locator": "Para 82, pdf p. 21",
+   "as_of": "2020-02-10"
+  },
+  {
+   "id": "f73",
+   "text": "Penalties listed: ₹5 crore on the company, ₹5 crore on the managing director and ₹2 crore on a whole-time director, called jointly and severally liable, and ₹5 lakh more on the company under its listing agreement.",
+   "value": null,
+   "unit": null,
+   "source": "tar",
+   "locator": "Paras 159-160, pdf p. 42",
+   "as_of": "2020-02-10"
+  },
+  {
+   "id": "f74",
+   "text": "The company says its appeal has been admitted by the Supreme Court and awaits a final hearing.",
+   "value": null,
+   "unit": null,
+   "source": "tarfr",
+   "locator": "Note 9, pdf p. 7",
+   "as_of": "2025-05-30"
+  },
+  {
+   "id": "f75",
+   "text": "The auditor's report on those results puts the penalty at ₹505 lakh under the tribunal's order of 2 May 2022.",
+   "value": 505,
+   "unit": "₹ lakh",
+   "source": "tarfr",
+   "locator": "Auditor's report, para (c), pdf p. 3",
+   "as_of": "2022-05-02"
+  },
+  {
+   "id": "f76",
+   "text": "In the Micropro issue the money was for working capital. The order says the banker passed on the company's own estimates without testing them, and it says much the same of the Shoora Designs issue (para 37).",
+   "value": null,
+   "unit": null,
+   "source": "swa",
+   "locator": "Para 24, pdf p. 32",
+   "as_of": "2026-10-28"
+  },
+  {
+   "id": "f77",
+   "text": "In the Micropro issue the prospectus said cash had been left out of the sum, and the working had it in.",
+   "value": null,
+   "unit": null,
+   "source": "swa",
+   "locator": "Para 25, pdf p. 32",
+   "as_of": "2026-10-28"
+  },
+  {
+   "id": "f78",
+   "text": "In the Shoora Designs issue the stated need rose from ₹15.52 crore in March 2023 to a projected ₹35.06 crore in March 2024.",
+   "value": 35.06,
+   "unit": "₹ crore",
+   "source": "swa",
+   "locator": "Paras 5 and 37, pdf p. 6",
+   "as_of": "2024-03-31"
+  },
+  {
+   "id": "f79",
+   "text": "The same prospectus printed average return on net worth as positive 19.24%; its own figures gave negative 19.24%.",
+   "value": -19.24,
+   "unit": "%",
+   "source": "swa",
+   "locator": "Paras 45-47, pdf p. 42",
+   "as_of": "2026-10-28"
+  },
+  {
+   "id": "f80",
+   "text": "The banker called this a typing error, said the right figure was positive 16.50%, and said it had improved its checks. The officer did not accept that figure.",
+   "value": null,
+   "unit": null,
+   "source": "swa",
+   "locator": "Paras 46-47, pdf p. 42",
+   "as_of": "2026-10-28"
+  },
+  {
+   "id": "f81",
+   "text": "A line saying that more working capital would raise profit was held to be an unsupported forward-looking statement.",
+   "value": null,
+   "unit": null,
+   "source": "swa",
+   "locator": "Para 42, pdf p. 41",
+   "as_of": "2026-10-28"
+  },
+  {
+   "id": "f82",
+   "text": "One penalty of ₹10 lakh on the merchant banker covered these findings and others on two open offers and insider trading controls.",
+   "value": 10,
+   "unit": "₹ lakh",
+   "source": "swa",
+   "locator": "Para 65, pdf p. 51",
+   "as_of": "2026-10-28"
+  },
+  {
+   "id": "f83",
+   "text": "SEBI inspected how Finshore handled a sample of 12 IPOs. The officer called the charges general, without a clear link to acts.",
+   "value": null,
+   "unit": null,
+   "source": "fin",
+   "locator": "Issue I, pdf p. 12",
+   "as_of": "2025-09-30"
+  },
+  {
+   "id": "f84",
+   "text": "The order still saw lapses, and closed without a money penalty. This is not a clearance.",
+   "value": null,
+   "unit": null,
+   "source": "fin",
+   "locator": "Order, pdf p. 14",
+   "as_of": "2025-09-30"
+  },
+  {
+   "id": "f85",
+   "text": "In the Trekkingtoes.com IPO, a merchant banker was faulted for taking the directors' stated experience on their word. The order did not say that the experience was false.",
+   "value": null,
+   "unit": null,
+   "source": "ftf",
+   "locator": "Para 33.1.2, pdf p. 27",
+   "as_of": "2025-12-10"
+  },
+  {
+   "id": "f86",
+   "text": "The banker was fined ₹5 lakh and ₹1 lakh for this and other matters.",
+   "value": 5,
+   "unit": "₹ lakh",
+   "source": "ftf",
+   "locator": "Para 39, pdf p. 41",
+   "as_of": "2025-12-10"
+  },
+  {
+   "id": "f88",
+   "text": "One study of 1,750 United States IPOs, from 1996 to 2005, split prospectus words into standard and firm-specific.",
+   "value": 1750,
+   "unit": "IPOs",
+   "source": "hh10",
+   "locator": "Section 2.1, pdf p. 10",
+   "as_of": "2005-10-31"
+  },
+  {
+   "id": "f89",
+   "text": "It found that more firm-specific wording went with a more accurate first price and a smaller first-day jump.",
+   "value": null,
+   "unit": null,
+   "source": "hh10",
+   "locator": "Abstract, pdf p. 1",
+   "as_of": "2010-04-29"
+  },
+  {
+   "id": "f90",
+   "text": "The authors say the strongest link overall was with the management's discussion of results. Specific wording in the risk factors also went with a more accurate price and a smaller first-day jump.",
+   "value": null,
+   "unit": null,
+   "source": "hh10",
+   "locator": "Introduction, pdf p. 3; Table 7, pdf p. 27",
+   "as_of": "2010-04-29"
+  },
+  {
+   "id": "f91",
+   "text": "The authors say cause is hard to show.",
+   "value": null,
+   "unit": null,
+   "source": "hh10",
+   "locator": "Section 4.2, pdf p. 28",
+   "as_of": "2010-04-29"
+  },
+  {
+   "id": "f92",
+   "text": "Risk factors took about 18% of the words of the average prospectus in that sample.",
+   "value": 18,
+   "unit": "% of words",
+   "source": "hh10",
+   "locator": "Section 3, pdf p. 14",
+   "as_of": "2005-10-31"
+  },
+  {
+   "id": "f93",
+   "text": "United States: risks that could apply to any company are discouraged. If given, they go last, under their own heading.",
+   "value": null,
+   "unit": null,
+   "source": "us105",
+   "locator": "Para (a)",
+   "as_of": "2025-04-01"
+  },
+  {
+   "id": "f94",
+   "text": "United Kingdom: a prospectus may carry only risks that are specific to the issuer or its securities, and material.",
+   "value": null,
+   "unit": null,
+   "source": "uk",
+   "locator": "PRM 4.5.1R, pdf p. 186",
+   "as_of": "2025-07-15"
+  },
+  {
+   "id": "f95",
+   "text": "United Kingdom: materiality is judged by how likely the risk is and how large the harm would be. A low, medium or high mark may be printed.",
+   "value": null,
+   "unit": null,
+   "source": "uk",
+   "locator": "PRM 4.5.3R, pdf p. 186",
+   "as_of": "2025-07-15"
+  },
+  {
+   "id": "f96",
+   "text": "The complaint about the missing case reached SEBI on 17 October 2001 and was passed on the next day; the lead manager wrote to the chairman on 19 and 29 October 2001, and letters with an exit option went to shareholders on 6 and 7 December 2001, before allotment.",
+   "value": null,
+   "unit": null,
+   "source": "imp",
+   "locator": "Paras 3-7",
+   "as_of": "2004-07-30"
+  },
+  {
+   "id": "f97",
+   "text": "The rights offer document was dated 24 September 2001.",
+   "value": null,
+   "unit": null,
+   "source": "imp",
+   "locator": "Para 2",
+   "as_of": "2004-07-30"
+  },
+  {
+   "id": "f98",
+   "text": "Brooks Laboratories raised ₹63 crore in its IPO of August 2011.",
+   "value": 63,
+   "unit": "₹ crore",
+   "source": "bro",
+   "locator": "Pdf pp. 1-3",
+   "as_of": "2015-09-10"
+  },
+  {
+   "id": "f99",
+   "text": "SEBI found a building contractor engaged on 1 June 2011 for ₹15.30 crore, all paid in advance, against a construction cost of ₹12.20 crore in the document.",
+   "value": 15.3,
+   "unit": "₹ crore",
+   "source": "bro",
+   "locator": "Paras 20-23, pdf pp. 21-23",
+   "as_of": "2015-09-10"
+  },
+  {
+   "id": "f100",
+   "text": "SEBI found a machinery supplier paid ₹13.97 crore between 21 July and 2 August 2011.",
+   "value": 13.97,
+   "unit": "₹ crore",
+   "source": "bro",
+   "locator": "Paras 24-27, pdf pp. 24-26",
+   "as_of": "2015-09-10"
+  },
+  {
+   "id": "f101",
+   "text": "SEBI held siphoning of issue money established, and called it fraudulent. The officers had replied that decisions were taken in good faith and that they made no gain.",
+   "value": null,
+   "unit": null,
+   "source": "bro",
+   "locator": "Paras 41-45, pdf pp. 36-37",
+   "as_of": "2015-09-10"
+  },
+  {
+   "id": "f102",
+   "text": "Tarini International's prospectus of 23 May 2014 was for an SME IPO of ₹16.31 crore.",
+   "value": 16.31,
+   "unit": "₹ crore",
+   "source": "tar",
+   "locator": "Pdf p. 3",
+   "as_of": "2020-02-10"
+  },
+  {
+   "id": "f103",
+   "text": "The loan taken after the prospectus and repaid from the issue money was ₹5.50 crore. The reply said the merchant banker was told by word of mouth and that press releases were issued.",
+   "value": 5.5,
+   "unit": "₹ crore",
+   "source": "tar",
+   "locator": "Paras 82-85, pdf pp. 21-22",
+   "as_of": "2020-02-10"
+  },
+  {
+   "id": "f104",
+   "text": "By the order of 10 February 2020, an earlier SEBI order of 29 March 2019 told Tarini to bring back ₹11,71,99,000 of issue money, and kept the company and two directors out of the market until four years after the money was recovered with interest.",
+   "value": 11.72,
+   "unit": "₹ crore",
+   "source": "tar",
+   "locator": "Para 151, pdf pp. 39-40",
+   "as_of": "2020-02-10"
+  },
+  {
+   "id": "f105",
+   "text": "Penalties by party: ₹2 crore on the company, ₹31 lakh on its managing director, ₹6 lakh on each of six other persons on its side, ₹1 lakh on a promoter company, ₹6 crore on the lead manager, ₹6 crore on its chairman, ₹1.20 crore on each of its five other directors, ₹1 lakh on its signatory, ₹1 crore on the lender and ₹5 lakh each on some others.",
+   "value": null,
+   "unit": null,
+   "source": "dis",
+   "locator": "Pdf pp. 132-134",
+   "as_of": "2020-08-21"
+  },
+  {
+   "id": "f106",
+   "text": "The order held that the lead manager failed to conduct independent due diligence, and that the company, the lead manager and others together took ₹33.83 crore out of the ₹73.60 crore issue.",
+   "value": null,
+   "unit": null,
+   "source": "dis",
+   "locator": "Paras 1, 141, 155 and 175, pdf pp. 2, 111-112, 117, 126",
+   "as_of": "2020-08-21"
+  },
+  {
+   "id": "f107",
+   "text": "By this order, an earlier order of 12 March 2019 barred the company and its seven directors for three years and seven persons on the lead manager's side for five, and told those seven to return ₹33.83 crore with 12% yearly interest. The signatory said the tribunal set the order aside for him on 31 May 2019 and sent it back; his bar was changed to one year on 14 February 2020. An appeal was pending in 2020 by the parties' accounts.",
+   "value": 33.83,
+   "unit": "₹ crore",
+   "source": "dis",
+   "locator": "Para 178; replies; pdf pp. 13, 18, 26, 130-131",
+   "as_of": "2020-08-21"
+  },
+  {
+   "id": "f108",
+   "text": "SEBI's order did not hold the charge that the ₹20 crore meant for working capital was misused. It held misuse of the part meant for a lending subsidiary.",
+   "value": 20,
+   "unit": "₹ crore",
+   "source": "igs",
+   "locator": "Paras 25-29, pdf pp. 20-24",
+   "as_of": "2018-08-06"
+  },
+  {
+   "id": "f109",
+   "text": "Steamhouse's contingent liabilities of ₹121.77 million were a bank guarantee of ₹75.33 million, two stamp duty and penalty orders of ₹35.77 million, under appeal, and ₹10.67 million of goods and services tax.",
+   "value": null,
+   "unit": null,
+   "source": "ste",
+   "locator": "Risk factor 17, pdf p. 39",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f110",
+   "text": "TMC Transformers says that in the three months to June 2026 and the three years before, no personal guarantee of its promoter was called on in a way that led to a loan default, and its subsidiary did not default.",
+   "value": null,
+   "unit": null,
+   "source": "tmc",
+   "locator": "Risk factor 17, pdf p. 47",
+   "as_of": "2026-12-08"
+  },
+  {
+   "id": "f111",
+   "text": "The management's view, as the auditor's note records it, is that the export refund matter is not likely to have a material effect on Crystal Crop.",
+   "value": null,
+   "unit": null,
+   "source": "cry",
+   "locator": "Risk factor 14 table, pdf p. 51",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f112",
+   "text": "Cases are listed above the lowest of 2% of turnover, 2% of net worth and 5% of average profit or loss after tax over three years, or the company's own policy if that is lower.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Sch VI Part A (12)(A)(1)(v), pdf pp. 318-319",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f113",
+   "text": "The line for a material related party dealing is 10% of turnover for a listed company with turnover up to ₹20,000 crore. Above that it is ₹2,000 crore plus 5% of the turnover over ₹20,000 crore. Above ₹40,000 crore it is ₹3,000 crore plus 2.5% of the turnover over ₹40,000 crore, with a limit of ₹5,000 crore.",
+   "value": null,
+   "unit": null,
+   "source": "lodr",
+   "locator": "Schedule XII, pdf p. 224",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f114",
+   "text": "On an SME exchange the line is ₹50 crore or 10% of turnover, whichever is lower.",
+   "value": null,
+   "unit": null,
+   "source": "lodr",
+   "locator": "Reg 23(1), pdf p. 40",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f115",
+   "text": "The size test in the listing regulations is paid-up capital of ₹10 crore and net worth of ₹25 crore.",
+   "value": null,
+   "unit": null,
+   "source": "lodr",
+   "locator": "Reg 15(2), pdf pp. 23-24",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f116",
+   "text": "An auditor's reasons for resigning go to the exchanges within 24 hours of receipt.",
+   "value": null,
+   "unit": null,
+   "source": "lodr",
+   "locator": "Sch III Part A Para A (7A), pdf p. 169",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f117",
+   "text": "SEBI's master circular says an auditor's resignation before the year's audit is complete, for reasons such as pre-occupation, may seriously hamper investor confidence. The first test is 45 days from the end of a quarter.",
+   "value": 45,
+   "unit": "days",
+   "source": "lodrmc",
+   "locator": "Section V-D paras 5-6, pdf p. 35",
+   "as_of": "2026-01-30"
+  },
+  {
+   "id": "f118",
+   "text": "Since 2022 a non-statutory accountant's certificate on restated accounts has to be among the top ten risk factors.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Sch VI Part A (5)(G)(32), pdf p. 265",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f119",
+   "text": "The study was published in the Review of Financial Studies in 2010.",
+   "value": null,
+   "unit": null,
+   "source": "hh10",
+   "locator": "Title page",
+   "as_of": "2010-04-29"
+  },
+  {
+   "id": "f120",
+   "text": "Each offer document carries a set notice that submitting it to SEBI does not mean SEBI has cleared or approved it.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Sch VI Part A (14)(G)(1), pdf p. 323",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f121",
+   "text": "In the distillery matter the company said blank signed cheques were misused by the lead manager's chairman, that it asked for no bridge loan and that it gave the lead manager the bank loan details. The lead manager denied any part, said the company took the money itself, and said the loan was described to it as an ordinary short-term one.",
+   "value": null,
+   "unit": null,
+   "source": "dis",
+   "locator": "Replies, pdf pp. 11-17, 19-23",
+   "as_of": "2020-08-21"
+  },
+  {
+   "id": "f122",
+   "text": "The order held the lead manager's signatory responsible for the gaps in the document only; the evidence did not prove that he took part in the fraud. He had said he was only an employee.",
+   "value": null,
+   "unit": null,
+   "source": "dis",
+   "locator": "Para 156, pdf p. 117; reply, pdf pp. 23-28",
+   "as_of": "2020-08-21"
+  },
+  {
+   "id": "f123",
+   "text": "SEBI's officer held that Tarini moved about ₹11.72 crore in all to group companies, that ₹2.85 crore of other spending was not supported by evidence, and that about ₹1.09 crore of issue money, passed on through group companies, went to buy its own shares. The order says the company and its two directors committed a fraud on the investors.",
+   "value": 11.72,
+   "unit": "₹ crore",
+   "source": "tar",
+   "locator": "Paras 116, 132-147, pdf pp. 28, 33-38",
+   "as_of": "2020-02-10"
+  },
+  {
+   "id": "f124",
+   "text": "SEBI put the siphoning in the Brooks matter at about ₹8 crore. The company denied it and said more than ₹16 crore had been spent on the project.",
+   "value": 8,
+   "unit": "₹ crore",
+   "source": "bro",
+   "locator": "Paras 38 and 41, pdf pp. 34-35; reply, pdf p. 11",
+   "as_of": "2015-09-10"
+  },
+  {
+   "id": "f125",
+   "text": "SEBI's 2018 order also barred ten Inventure directors from posts in listed companies, companies proposing to list and registered intermediaries for four years from 1 January 2019.",
+   "value": 4,
+   "unit": "years",
+   "source": "igs",
+   "locator": "Para 44(ii), pdf p. 33",
+   "as_of": "2018-08-06"
+  },
+  {
+   "id": "f126",
+   "text": "The company's annual report says the tribunal from time to time stayed the change of the board that SEBI's order had asked for.",
+   "value": null,
+   "unit": null,
+   "source": "igar",
+   "locator": "Secretarial audit report, pdf p. 50",
+   "as_of": "2024-03-31"
+  },
+  {
+   "id": "f127",
+   "text": "Inventure replied that the deposits were security deposits and a matter for the central government, not SEBI, and that the prospectus did not say money would be lent solely against shares.",
+   "value": null,
+   "unit": null,
+   "source": "igs",
+   "locator": "Reply (i) and (ix), pdf pp. 10, 12",
+   "as_of": "2018-08-06"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "c1",
+   "fn": "total",
+   "args": {
+    "values": [
+     40,
+     20
+    ]
+   },
+   "key": "",
+   "result": 60.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "₹60 crore"
+  },
+  {
+   "id": "c2",
+   "fn": "ratio",
+   "args": {
+    "part": 60,
+    "whole": 240
+   },
+   "key": "",
+   "result": 0.25,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "25%"
+  },
+  {
+   "id": "c3",
+   "fn": "ratio",
+   "args": {
+    "part": 20,
+    "whole": 240
+   },
+   "key": "",
+   "result": 0.08333,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "8.3%"
+  },
+  {
+   "id": "c4",
+   "fn": "less",
+   "args": {
+    "amount": 240,
+    "minus": 20
+   },
+   "key": "",
+   "result": 220.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "₹220 crore"
+  },
+  {
+   "id": "c5",
+   "fn": "ratio",
+   "args": {
+    "part": 180,
+    "whole": 300
+   },
+   "key": "",
+   "result": 0.6,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "60%"
+  },
+  {
+   "id": "c6",
+   "fn": "ratio",
+   "args": {
+    "part": 75,
+    "whole": 300
+   },
+   "key": "",
+   "result": 0.25,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "25%"
+  },
+  {
+   "id": "c7",
+   "fn": "less",
+   "args": {
+    "amount": 300,
+    "minus": 75
+   },
+   "key": "",
+   "result": 225.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "₹225 crore"
+  },
+  {
+   "id": "c8",
+   "fn": "less",
+   "args": {
+    "amount": 100,
+    "minus": 80
+   },
+   "key": "",
+   "result": 20.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "₹20"
+  },
+  {
+   "id": "c9",
+   "fn": "ratio",
+   "args": {
+    "part": 20,
+    "whole": 100
+   },
+   "key": "",
+   "result": 0.2,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "20%"
+  },
+  {
+   "id": "c10",
+   "fn": "amount_for",
+   "args": {
+    "units": 1000000,
+    "per_unit": 20
+   },
+   "key": "",
+   "result": 20000000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,00,00,000"
+  },
+  {
+   "id": "c11",
+   "fn": "less",
+   "args": {
+    "amount": 81,
+    "minus": 73
+   },
+   "key": "",
+   "result": 8.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "₹8"
+  },
+  {
+   "id": "c12",
+   "fn": "ratio",
+   "args": {
+    "part": 8,
+    "whole": 81
+   },
+   "key": "",
+   "result": 0.09877,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "9.9%"
+  },
+  {
+   "id": "c13",
+   "fn": "total",
+   "args": {
+    "values": [
+     10.67,
+     35.77,
+     75.33
+    ]
+   },
+   "key": "",
+   "result": 121.77,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹121.77 million"
+  },
+  {
+   "id": "c14",
+   "fn": "less",
+   "args": {
+    "amount": 80748.3,
+    "minus": 49957.4
+   },
+   "key": "",
+   "result": 30790.9,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹30,790.90 million"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "A company cannot make an IPO if it, a promoter, a member of the promoter group, a director or a selling shareholder is debarred by SEBI from accessing the capital market.",
+   "instrument": "ICDR Regulations 2018, reg 5(1)(a)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Main board IPOs under Chapter II"
+  },
+  {
+   "id": "r2",
+   "rule": "The bar also applies when a promoter or director holds the same place in another company that is debarred.",
+   "instrument": "ICDR Regulations 2018, reg 5(1)(b)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Main board IPOs under Chapter II"
+  },
+  {
+   "id": "r3",
+   "rule": "A company cannot make an IPO if it, a promoter or a director is a fraudulent borrower. The same clause bars wilful defaulters, which is an older rule.",
+   "instrument": "ICDR Regulations 2018, reg 5(1)(c)",
+   "effective": "2022-01-14",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "Main board IPOs under Chapter II"
+  },
+  {
+   "id": "r4",
+   "rule": "A company cannot make an IPO if a promoter or a director is a fugitive economic offender.",
+   "instrument": "ICDR Regulations 2018, reg 5(1)(d)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Main board IPOs under Chapter II"
+  },
+  {
+   "id": "r5",
+   "rule": "A past debarment that has ended by the date the draft is filed does not stop the IPO. This covers debarments, not wilful defaulters.",
+   "instrument": "ICDR Regulations 2018, reg 5(1), Explanation",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Main board IPOs under Chapter II"
+  },
+  {
+   "id": "r6",
+   "rule": "The same four bars apply to an SME IPO. The words on fraudulent borrowers were added in January 2022.",
+   "instrument": "ICDR Regulations 2018, reg 228",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "SME IPOs under Chapter IX"
+  },
+  {
+   "id": "r7",
+   "rule": "Who counts as a wilful defaulter or fraudulent borrower is decided by a bank, a financial institution or a group of them, under Reserve Bank guidelines. SEBI does not make the list. The words on fraudulent borrowers were added in January 2022.",
+   "instrument": "ICDR Regulations 2018, reg 2(1)(lll)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Issues under the ICDR Regulations"
+  },
+  {
+   "id": "r8",
+   "rule": "From 25 May 2016 the older regulations barred a public issue of shares if the company, a promoter or a director was a wilful defaulter.",
+   "instrument": "ICDR Regulations 2009, reg 4(5)(a)",
+   "effective": "2016-05-25",
+   "source": "icdr09",
+   "effective_basis": "start",
+   "applies_to": "Public issues under the 2009 regulations",
+   "history": true
+  },
+  {
+   "id": "r9",
+   "rule": "The draft and the offer document contain all material disclosures, true and adequate, for an informed decision.",
+   "instrument": "ICDR Regulations 2018, reg 24(1)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Main board IPOs under Chapter II"
+  },
+  {
+   "id": "r10",
+   "rule": "The lead manager must exercise due diligence on the truth and adequacy of what is disclosed.",
+   "instrument": "ICDR Regulations 2018, reg 24(3)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Main board IPOs under Chapter II"
+  },
+  {
+   "id": "r11",
+   "rule": "Risk factors are split into those internal to the issuer or project and those that are external.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A para (5)(B)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Offer documents whose contents follow Schedule VI Part A"
+  },
+  {
+   "id": "r12",
+   "rule": "Which risks go in is decided by materiality. Small risks that matter together, risks that cannot be put in numbers and risks that may matter later all have to be considered.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A para (5)(C)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Offer documents whose contents follow Schedule VI Part A"
+  },
+  {
+   "id": "r13",
+   "rule": "Each risk is shown first, then the proposals, if any, to address it. So a mitigating proposal is allowed.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A para (5)(D)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Offer documents whose contents follow Schedule VI Part A"
+  },
+  {
+   "id": "r14",
+   "rule": "A proposal may not guess at a good result in any matter or litigation, and none may be given for a matter still before a court or tribunal.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A para (5)(E)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Offer documents whose contents follow Schedule VI Part A"
+  },
+  {
+   "id": "r15",
+   "rule": "Risks run from most to least material. The likely effect, in money where it can be measured, must be told. If it cannot be measured, the document must say so.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A para (5)(F)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Offer documents whose contents follow Schedule VI Part A"
+  },
+  {
+   "id": "r16",
+   "rule": "Dependence on one or a few customers is on the list of subjects that must be told where they apply. Suppliers are not named in that item; dependence on a few suppliers or customers comes under the management discussion.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A para (5)(G)(8)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Offer documents whose contents follow Schedule VI Part A"
+  },
+  {
+   "id": "r17",
+   "rule": "The management discussion must tell any significant dependence on a single or few suppliers or customers.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A, management discussion",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Offer documents whose contents follow Schedule VI Part A"
+  },
+  {
+   "id": "r18",
+   "rule": "Shares issued in the last twelve months below the issue price must be a risk factor. Bonus issues are left out.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A para (5)(G)(3)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Offer documents whose contents follow Schedule VI Part A"
+  },
+  {
+   "id": "r19",
+   "rule": "Unsecured loans that a lender can call back at any time must be a risk factor.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A para (5)(G)(13)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Offer documents whose contents follow Schedule VI Part A"
+  },
+  {
+   "id": "r20",
+   "rule": "Promoters or directors with ventures in the same line of business must be a risk factor.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A para (5)(G)(15)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Offer documents whose contents follow Schedule VI Part A"
+  },
+  {
+   "id": "r21",
+   "rule": "Any part of the issue money that will go to the promoter, directors, key managers or senior management must be a risk factor. The words on senior management were added in January 2023.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A para (5)(G)(19)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Offer documents whose contents follow Schedule VI Part A"
+  },
+  {
+   "id": "r22",
+   "rule": "A table of all outstanding cases, with amounts where they can be measured, goes in the risk factors. Criminal, regulatory or tax matters with a material effect are highlighted separately.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A para (5)(G)(24)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Offer documents whose contents follow Schedule VI Part A"
+  },
+  {
+   "id": "r23",
+   "rule": "If no monitoring agency is needed, the document must say that use of the money is at the issuer's discretion.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A para (5)(G)(26)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Offer documents whose contents follow Schedule VI Part A"
+  },
+  {
+   "id": "r24",
+   "rule": "If the restated accounts were certified by a peer-reviewed accountant who is not the statutory auditor, that fact is a Top 10 risk factor.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A para (5)(G)(32)",
+   "effective": "2022-01-14",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "Offer documents whose contents follow Schedule VI Part A"
+  },
+  {
+   "id": "r25",
+   "rule": "The introduction carries a summary of contingent liabilities and one of related party transactions. A summary section removed the same day carried both before.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A para (6)(C), (D)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "Offer documents whose contents follow Schedule VI Part A"
+  },
+  {
+   "id": "r26",
+   "rule": "Every change of auditor in the last three years is listed, with reasons.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A para (7)(P)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Offer documents whose contents follow Schedule VI Part A"
+  },
+  {
+   "id": "r27",
+   "rule": "A table of each promoter's shares shows how many are pledged, and the percentage.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A para (8)(B)(h)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Offer documents whose contents follow Schedule VI Part A"
+  },
+  {
+   "id": "r28",
+   "rule": "Any bridge loan or other arrangement that may be repaid from the issue must be told.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A, objects, item (G)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Offer documents whose contents follow Schedule VI Part A"
+  },
+  {
+   "id": "r29",
+   "rule": "Changes of directors in the last three years are listed, with reasons.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A, management, item (e)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Offer documents whose contents follow Schedule VI Part A"
+  },
+  {
+   "id": "r30",
+   "rule": "The document must state that the company has met the rules on the make-up of its board and committees.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A, management, item (g)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Offer documents whose contents follow Schedule VI Part A"
+  },
+  {
+   "id": "r31",
+   "rule": "Family ties among directors, and between directors and key managers or senior management, must be told. The words on senior management were added in January 2023.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A, management",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Offer documents whose contents follow Schedule VI Part A"
+  },
+  {
+   "id": "r32",
+   "rule": "All criminal cases and all actions by regulatory and statutory authorities involving the issuer, its directors, promoters or subsidiaries are listed, whatever their size.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A para (12)(A)(1)(i)-(ii)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Offer documents whose contents follow Schedule VI Part A"
+  },
+  {
+   "id": "r33",
+   "rule": "Penalties and other disciplinary action by SEBI or an exchange against the promoters in the last five financial years are listed.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A para (12)(A)(1)(iii)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Offer documents whose contents follow Schedule VI Part A"
+  },
+  {
+   "id": "r34",
+   "rule": "Other cases are listed above the lower of the company's own policy and a set test: 2% of turnover, 2% of net worth or 5% of average profit or loss after tax over three years, whichever is lowest. Before this, the company's policy alone decided.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A para (12)(A)(1)(v)",
+   "effective": "2025-03-08",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "Offer documents whose contents follow Schedule VI Part A"
+  },
+  {
+   "id": "r35",
+   "rule": "Criminal cases and regulatory actions involving key managers and senior management are listed too.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A para (12)(A)(1A)",
+   "effective": "2025-03-08",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "Offer documents whose contents follow Schedule VI Part A"
+  },
+  {
+   "id": "r36",
+   "rule": "Group companies in the same business: the reasons and the conflict must be stated.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A para (13)(G)(i)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Offer documents whose contents follow Schedule VI Part A"
+  },
+  {
+   "id": "r37",
+   "rule": "An SME issue may not have repayment of a loan from the promoter, promoter group or a related party as an object, directly or indirectly.",
+   "instrument": "ICDR Regulations 2018, reg 230(1)(h)",
+   "effective": "2025-03-08",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "SME IPOs only"
+  },
+  {
+   "id": "r38",
+   "rule": "Pledged shares do not count towards the promoters' minimum contribution.",
+   "instrument": "ICDR Regulations 2018, reg 15(1)(d)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Main board IPOs under Chapter II"
+  },
+  {
+   "id": "r39",
+   "rule": "Promoter shares that are locked in may be pledged only for a loan from a bank, public financial institution, systemically important NBFC or housing finance company, and on conditions. The words leaving out shares with superior voting rights were added in July 2019.",
+   "instrument": "ICDR Regulations 2018, reg 21",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Main board IPOs under Chapter II"
+  },
+  {
+   "id": "r40",
+   "rule": "SEBI can return a draft with vague or many-sided wording.",
+   "instrument": "SEBI Master Circular for the ICDR Regulations, 9 February 2026, Annexure IIIA para 1.1(iii)(b)",
+   "effective": "2026-02-09",
+   "source": "mc",
+   "effective_basis": "consolidated",
+   "applies_to": "Draft offer documents filed with SEBI"
+  },
+  {
+   "id": "r41",
+   "rule": "Risk factors must bring out the risk to the investor and not play it down.",
+   "instrument": "SEBI Master Circular for the ICDR Regulations, 9 February 2026, Annexure IIIA para 1.1(iv)",
+   "effective": "2026-02-09",
+   "source": "mc",
+   "effective_basis": "consolidated",
+   "applies_to": "Draft offer documents filed with SEBI"
+  },
+  {
+   "id": "r42",
+   "rule": "A dealing with a related party is material above a turnover-based limit: 10% of yearly consolidated turnover for a company up to ₹20,000 crore, ₹2,000 crore plus 5% of the part over ₹20,000 crore up to ₹40,000 crore, then ₹3,000 crore plus 2.5% of the part over that, and ₹5,000 crore at most. It replaced ₹1,000 crore or 10% of turnover, whichever was lower.",
+   "instrument": "LODR Regulations 2015, reg 23(1) and Schedule XII",
+   "effective": "2025-12-19",
+   "source": "lodr",
+   "effective_basis": "start",
+   "applies_to": "Listed companies, after listing; SME-listed ones have their own limit"
+  },
+  {
+   "id": "r43",
+   "rule": "For a company listed on an SME exchange the limit is ₹50 crore or 10% of yearly consolidated turnover, whichever is lower.",
+   "instrument": "LODR Regulations 2015, reg 23(1), second proviso",
+   "effective": "2025-04-01",
+   "source": "lodr",
+   "effective_basis": "start",
+   "applies_to": "Companies listed on an SME exchange, after listing"
+  },
+  {
+   "id": "r44",
+   "rule": "Only the independent members of the audit committee approve related party dealings. That the committee approves them first is an older duty, with exceptions.",
+   "instrument": "LODR Regulations 2015, reg 23(2)",
+   "effective": "2022-01-01",
+   "source": "lodr",
+   "effective_basis": "start",
+   "applies_to": "Listed companies, after listing"
+  },
+  {
+   "id": "r45",
+   "rule": "Material related party dealings need the shareholders' approval in advance, with exceptions. That they need approval at all is older.",
+   "instrument": "LODR Regulations 2015, reg 23(4)",
+   "effective": "2022-04-01",
+   "source": "lodr",
+   "effective_basis": "start",
+   "applies_to": "Listed companies, after listing"
+  },
+  {
+   "id": "r46",
+   "rule": "When an auditor resigns, its detailed reasons go to the exchanges within 24 hours of being received.",
+   "instrument": "LODR Regulations 2015, Schedule III Part A Para A (7A)",
+   "effective": "2019-04-01",
+   "source": "lodr",
+   "effective_basis": "start",
+   "applies_to": "Listed companies, after listing"
+  },
+  {
+   "id": "r47",
+   "rule": "When an independent director resigns, the reasons go to the exchanges within seven days, with a confirmation that there is no other material reason.",
+   "instrument": "LODR Regulations 2015, Schedule III Part A Para A (7B)",
+   "effective": "2019-04-01",
+   "source": "lodr",
+   "effective_basis": "start",
+   "applies_to": "Listed companies, after listing"
+  },
+  {
+   "id": "r48",
+   "rule": "An auditor that resigns within 45 days of a quarter's end first issues the report for that quarter; one that leaves later also reports on the next. One that has signed the first three quarters also finishes the year.",
+   "instrument": "SEBI Master Circular for the LODR Regulations, 30 January 2026, Section V-D para 6.1",
+   "effective": "2026-01-30",
+   "source": "lodrmc",
+   "effective_basis": "consolidated",
+   "applies_to": "Listed companies and their material subsidiaries, after listing"
+  },
+  {
+   "id": "r49",
+   "rule": "A listed company with paid-up capital up to ₹10 crore and net worth up to ₹25 crore is outside the rules on the board, its committees and related party dealings, subject to further conditions. A company listed on an SME exchange is outside the board and committee rules whatever its size.",
+   "instrument": "LODR Regulations 2015, reg 15(2)(a), (b)",
+   "effective": "2026-10-15",
+   "source": "lodr",
+   "effective_basis": "consolidated",
+   "applies_to": "Listed companies, after listing"
+  },
+  {
+   "id": "r50",
+   "rule": "The related party regulation applies to a company listed on an SME exchange if its paid-up capital is above ₹10 crore or its net worth is above ₹25 crore.",
+   "instrument": "LODR Regulations 2015, reg 15(2)(b), first proviso",
+   "effective": "2025-04-01",
+   "source": "lodr",
+   "effective_basis": "start",
+   "applies_to": "Companies listed on an SME exchange, after listing"
+  },
+  {
+   "id": "r51",
+   "rule": "No related party may vote to approve a material related party dealing, whether or not the dealing is with it.",
+   "instrument": "LODR Regulations 2015, reg 23(4)",
+   "effective": "2026-10-15",
+   "source": "lodr",
+   "effective_basis": "consolidated",
+   "applies_to": "Listed companies, after listing"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "A monitoring agency for every issue, whatever its size, other than an offer for sale by existing holders.",
+   "stage": "Board decision of 22 December 2026, not yet notified",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "pr85"
+  },
+  {
+   "id": "a2",
+   "change": "SME offer document disclosures are to be aligned with the main board.",
+   "stage": "Board decision of 22 December 2026, not yet notified; 90 days of transition after notification",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "pr85"
+  },
+  {
+   "id": "a3",
+   "change": "A sub-group is to look at repeated disclosures in offer documents.",
+   "stage": "Sub-group formed 16 November 2026; no proposal found",
+   "announced": "2026-11-16",
+   "expected": "not announced",
+   "source": "pr73"
+  }
+ ],
+ "questions": [
+  {
+   "q": "What governance red flags matter most for Indian companies?",
+   "bank_ids": [
+    "ESG-05"
+   ]
+  },
+  {
+   "q": "Do many risk factors mean a risky IPO?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can a company say how it will deal with a risk?",
+   "bank_ids": []
+  },
+  {
+   "q": "How can I find out if the auditor resigned or qualified the accounts?",
+   "bank_ids": [
+    "COM-28"
+   ]
+  },
+  {
+   "q": "Is an emphasis of matter the same as a qualified opinion?",
+   "bank_ids": []
+  },
+  {
+   "q": "Which related party deals need shareholder approval?",
+   "bank_ids": [
+    "REG-09"
+   ]
+  },
+  {
+   "q": "What does it mean when promoter shares are pledged?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can someone SEBI once barred bring an IPO?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does a court case against the company prove wrongdoing?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is there a safe level for customer share or contingent liabilities?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/economy/credit-ratings-and-independent-directors",
+   "/learn/economy/insider-trading-rules-and-trading-window",
+   "/learn/economy/stock-tips-and-guaranteed-returns",
+   "/learn/economy/sebi-board-meeting-decisions",
+   "/learn/tools/company-report",
+   "/learn/tools/annual-reports-presentations"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "Risk factor and red flag are not the same thing"
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "How a risk factor is built"
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "Checks: who looks over the shoulder"
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Share = contingent liabilities ÷ net worth."
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "What the risk factors have to say"
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "Decided on 22 December 2026, not yet notified"
+  },
+  "tax": {
+   "status": "not_applicable",
+   "reason": "Reading a warning sign in an offer document has no tax effect for the reader; how sellers in an IPO are taxed is covered in the document on fresh issues and offers for sale."
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "the lead manager cleared"
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "Side by side"
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "For a shareholder after listing"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "Absence proves little"
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "Auditor and director exits."
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "Offer documents of current and coming issues are linked from"
+  }
+ },
+ "refresh": {
+  "rule": "Each quarter, check SEBI's ICDR text (regulation 5 and the risk factor list in Schedule VI) and the listing regulations (regulations 15 and 23) for changes, and whether the decisions of 22 December 2026 are notified; look for a later step in the Tarini, Inventure, distillery company and Swaraj Shares matters; keep the examples as dated ones, never add a ranking, a safe level or a view on a company.",
+  "every": "quarter",
+  "next_review": "2027-03-31",
+  "watch": [
+   "SEBI ICDR Regulations, regs 5, 15, 21, 24, 228 and 230; Schedule VI Part A",
+   "SEBI LODR Regulations, regs 15 and 23; Schedules III and XII",
+   "Notification of the SEBI Board decisions of 22 December 2026 on monitoring agencies and SME disclosures",
+   "SEBI sub-group on the ICDR Regulations: any paper",
+   "The Supreme Court appeals reported by Tarini International and Inventure"
+  ]
+ },
+ "glossary": {
+  "Governance red flag": "A fact in a company's papers that gives a reader a reason to look further, not a finding against anyone.",
+  "Pledge": "Shares given as security for a loan, which the lender may take over or have sold if it is not repaid.",
+  "Wilful defaulter": "A borrower that a bank or financial institution has put in this class under the Reserve Bank's guidelines.",
+  "Qualified opinion": "An auditor's view that the accounts are right except for a stated matter.",
+  "Emphasis of matter": "An auditor's pointer to a note in the accounts that leaves the opinion unchanged.",
+  "Material weakness": "A gap in a company's internal controls large enough that an important error could pass through.",
+  "Customer concentration": "How much of a company's sales come from its largest customers.",
+  "Audit committee": "A committee of the board that oversees the accounts, the auditor and related party dealings."
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-27",
+  "sources_reread": 26,
+  "calcs_recomputed": 14,
+  "findings": 37,
+  "fixed": 37,
+  "notes": 7,
+  "notes_open": [
+   "Later court orders in the matters told could not be searched on the Supreme Court's site",
+   "the tribunal's orders on Tarini and Inventure are not held; the page tells them only as the companies' own papers do",
+   "SEBI's 2019 orders on Tarini and on the distillery company, and its 2017 order on the lead manager of Brooks Laboratories, were not read",
+   "no result of the appeal in the distillery company's matter was found on an official page"
+  ]
+ }
+}
