@@ -32,11 +32,21 @@ function toBase64(f: File): Promise<string> {
  *  about that long); the row is asked for every 5 s until it says how the read ended, or that it stopped. */
 export const POLL = { ms: 5000 };
 const EMPTY = { portfolios: 0, stored: 0, keptExisting: 0, olderThanKept: 0, schemes: [], unmatched: [], rejected: [], errors: [] };
+/** A failed check (a moment's 503, a deploy, a lost connection) does not stop the waiting while the read goes on: up to six in a row (30 s) are let
+ *  pass; after that the card says it could not check, and that the file may still be being read. */
+export const MAX_FAILED_CHECKS = 6;
+export const NOT_CHECKED = "FinLit couldn't check on the file. It may still be being read: reload this page to see.";
 export async function untilRead(first: Result): Promise<Result> {
-  let r = first;
+  let r = first, failed = 0;
   while (r.status === "Being read") {
     await new Promise((res) => setTimeout(res, POLL.ms));
-    r = await apiGet<Result>(`/api/admin/fund-files/${r.id}`);
+    try {
+      r = await apiGet<Result>(`/api/admin/fund-files/${r.id}`);
+      failed = 0;
+    } catch {
+      failed += 1;
+      if (failed > MAX_FAILED_CHECKS) return { ...EMPTY, ...r, status: "not checked", why: NOT_CHECKED } as Result;
+    }
   }
   return { ...EMPTY, ...r } as Result;
 }
