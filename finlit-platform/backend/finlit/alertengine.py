@@ -13,7 +13,7 @@ from datetime import date
 from typing import Any, Dict, List, Optional, Tuple
 
 from .analytics.indicators import ema, rsi
-from . import mailpolicy, member_mail
+from . import corrected_alerts, mailpolicy, member_mail
 from .auth.mailer import Mailer
 from .feed import shown_title
 from .normalize.sanity import total_only_of, with_no_sales
@@ -211,8 +211,10 @@ async def load_values(conn, symbols: List[str], needed: set) -> Dict[str, Dict[s
                     out[r["symbol"]][col] = float(vals[-1]) if vals else None
                 if (qpl.get("periods") or [None])[-1] in total_only_of(qpl):     # its revenue is not known: never an older quarter's in its place
                     out[r["symbol"]]["q_revenue"] = None
+                out[r["symbol"]]["_wrong"] = corrected_alerts.wrong_values(qpl, quarter_gap)
                 g = quarter_gap(rows)
                 if g:
+                    g["table"] = qpl
                     g["period"] = (qpl.get("periods") or [None])[-1]
                     g["end"] = (qpl.get("periodEnds") or [None])[-1]
                 out[r["symbol"]]["rev_profit_gap"] = g["gap"] if g else None
@@ -311,6 +313,7 @@ async def auto_profit_gap(pool, mailer: Mailer, site_url: str, today: Optional[d
         if not symbols:
             return 0
         values = await load_values(conn, symbols, {"rev_profit_gap"})
+        notes = await corrected_alerts.filing_notes(conn, [s for s, v in values.items() if (v.get("_gap_detail") or {}).get("gap", 0) >= AUTO_GAP_LIMIT])
         for u in users:
             prefs = json.loads(u["prefs"]) if isinstance(u["prefs"], str) else (u["prefs"] or {})
             if prefs.get("profitGap") is False:
@@ -330,7 +333,7 @@ async def auto_profit_gap(pool, mailer: Mailer, site_url: str, today: Optional[d
                 try:
                     fresh = await conn.fetchval("INSERT INTO auto_alert_sent (user_id, symbol, kind, period) VALUES ($1, $2, 'profit_gap', $3) ON CONFLICT DO NOTHING RETURNING 1",
                                                 u["id"], sym, str(d["period"]))
-                    if not fresh:
+                    if not fresh or corrected_alerts.corrected({**(d.get("table") or {}), "period": "quarterly"}, notes.get(sym)):
                         continue
                     title, body = headline({"symbol": sym, "metric": "rev_profit_gap", "op": "above", "value": AUTO_GAP_LIMIT}, d["gap"], d)
                     await deliver(conn, mailer, site_url, {"id": u["id"], "email": u["email"], "prefs": u["prefs"]},
@@ -387,6 +390,11 @@ async def evaluate(pool, mailer: Mailer, site_url: str, kind: str = "all") -> in
                                        a["id"], top, 1 if hits else 0)
                     continue
                 v = values.get(a["symbol"], {}).get(a["metric"])
+                wrong = (values.get(a["symbol"], {}).get("_wrong") or {}).get(a["metric"]) or []
+                if corrected_alerts.was_wrong(a["last_value"], v, wrong):     # tasks #940, #944: FinLit's figure was corrected; nothing happened at the company
+                    side = None if v is None else (v >= float(a["value"]) if a["op"] == "above" else v <= float(a["value"]))
+                    await conn.execute("UPDATE alerts SET met = $2, last_value = $3, last_checked = now() WHERE id = $1", a["id"], side, v)
+                    continue
                 if v is None:
                     await conn.execute("UPDATE alerts SET last_checked = now() WHERE id = $1", a["id"])
                     continue
