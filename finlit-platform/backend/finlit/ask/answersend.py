@@ -7,6 +7,7 @@ WAIT_SECONDS, and a document that cannot be filled or has a fault is simply not 
 from __future__ import annotations
 
 import asyncio
+import copy
 import json
 import logging
 import re
@@ -133,13 +134,51 @@ async def _read(gw: Any, path: str, subject: str, params: Optional[Dict[str, Any
 MEANT = {"TMCV": "Tata Motors Commercial Vehicles"}
 
 
-def _name(stock: Any, sym: str) -> str:
+def _name(stock: Any, sym: str, listed: str = "") -> str:
+    """The company's name: its page's, else the company list's; its code only when neither is there."""
     if sym in MEANT:
         return MEANT[sym]
-    name = " ".join(str(((stock or {}).get("profile") or {}).get("name") or sym).split())
+    name = " ".join(str(((stock or {}).get("profile") or {}).get("name") or listed or sym).split())
     for end in (" Limited", " Ltd.", " Ltd", " (India)"):               # "Dixon Technologies (India) Limited" is known as Dixon Technologies
         name = name.removesuffix(end)
     return name
+
+
+async def _listed(gw: Any, sym: str) -> str:
+    """The company's name on FinLit's list; '' when it cannot be read."""
+    try:
+        return (await companies.names_of(gw, [sym])).get(sym, ("", ""))[1]
+    except Exception:                                      # noqa: BLE001
+        return ""
+
+
+def _industry(sector: Any, sym: str) -> str:
+    """The company's NSE industry: FinLit's classification, else NSE's own list by symbol."""
+    from ..taxonomy import quote_pages
+    return str((sector or {}).get("industry") or "") or quote_pages().get(sym, "")
+
+
+NOT_SALES = ("Insurance",)         # industries where "operating profit" and "sales" do not mean what they mean elsewhere
+_COMPANY_ONLY = ("operating_profit", "finance_costs", "other_income", "depreciation")
+
+
+def _framed(fin: Any, industry: str) -> Any:
+    """The statements as they may be read. An insurer, or a company of no known kind whose interest is above its operating profit (a lender's
+    shape), keeps its income and profit lines only: a margin, or interest as a share of operating profit, would be a false reading there."""
+    if not isinstance(fin, dict):
+        return fin
+    q = answerfill.quarter_of(fin, None) if not industry else None
+    op, paid = (answerfill._at(q["rows"], k, q["i"]) for k in ("operating_profit", "finance_costs")) if q else (None, None)
+    if industry not in NOT_SALES and not (paid is not None and paid > (op or 0)):
+        return fin
+    out = copy.deepcopy(fin)
+    for part in ("quarterly", "yearly"):
+        rows = ((out.get(part) or {}).get("pl") or {}).get("rows")
+        for k in _COMPANY_ONLY if isinstance(rows, dict) else ():
+            rows.pop(k, None)
+        (out.get(part) or {}).pop("bs", None)
+        (out.get(part) or {}).pop("cf", None)
+    return out
 
 
 async def _bases(gw: Any, sym: str, question: str) -> Optional[Dict[str, Any]]:
@@ -151,7 +190,7 @@ async def _bases(gw: Any, sym: str, question: str) -> Optional[Dict[str, Any]]:
     alone, whole, stock, sector = await asyncio.gather(
         _read(gw, f"/api/stocks/{sym}/financials", "The standalone statements", {"statement": "standalone"}), _read(gw, f"/api/stocks/{sym}/financials", "The financial statements"),
         _read(gw, f"/api/stocks/{sym}", f"The company {sym}"), _read(gw, f"/api/taxonomy/company/{sym}", "The classification"))
-    return answerconcept.bases(_name(stock, sym), sym, alone, whole, t, KIND_OF.get(str((sector or {}).get("industry") or ""), False))
+    return answerconcept.bases(_name(stock, sym), sym, alone, whole, t, KIND_OF.get(_industry(sector, sym), False))
 
 
 async def _idea(gw: Any, question: str) -> Optional[Dict[str, Any]]:
@@ -207,8 +246,9 @@ async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Op
     q = answerfill.quarter_of(fin, answerfill.asked_quarter(quote)) if quote is not None else None
     said = await reasons.reasons(pool, sym, q["ends"][q["i"]], answerfill.REASON_TOPICS) if q and QUOTES_ON else []          # never raises: [] when none is held
     words = await asyncio.to_thread(_words, sym, levels)
-    industry = str((sector or {}).get("industry") or "")
-    name = _name(stock, sym)
+    industry = _industry(sector, sym)
+    fin = _framed(fin, industry)
+    name = _name(stock, sym, "" if ((stock or {}).get("profile") or {}).get("name") else await _listed(gw, sym))
     short = name.replace("Passenger Vehicles", "PV").replace("Commercial Vehicles", "CV")
     if re.fullmatch(r"\w+ \w+ India", short):               # "Maruti Suzuki India" is known without its last word; "Coal India" is not
         short = short.removesuffix(" India")

@@ -292,15 +292,6 @@
     ]
    }
   },
-  "y.debt.now": {
-   "value": 11378.0,
-   "unit": "inr_cr",
-   "period": "FY26",
-   "basis": "consolidated",
-   "source": "s6",
-   "display": "₹11,378 crore",
-   "short": "11,378"
-  },
   "y.debt.then": {
    "value": 164.2,
    "unit": "inr_cr",
@@ -309,6 +300,15 @@
    "source": "s6",
    "display": "₹164 crore",
    "short": "164"
+  },
+  "y.debt.now": {
+   "value": 11378.0,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s6",
+   "display": "₹11,378 crore",
+   "short": "11,378"
   }
  },
  "blocks": [
@@ -335,7 +335,7 @@
     "points": [
      "{q.oi.now} of the Sep 2026 quarter's profit before tax, {q.ois.now}, came from other income and not from what it sells.",
      "Titan's operating margin went from {r01.0} in FY22 to {r01.1} in FY26 as revenue tripled.",
-     "Borrowings were {y.debt.now} in FY26, and {y.debt.then} in FY21."
+     "Borrowings grew faster than sales: from {y.debt.then} to {y.debt.now}, while sales grew to {y.rev.times} the FY21 figure."
     ]
    }
   },

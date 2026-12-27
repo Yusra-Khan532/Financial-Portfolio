@@ -128,6 +128,32 @@ class _Years:
         self.own.put(f"{key}.times", D.derive("times", f"the {self.last} figure divided by the {self.first} one", [f"{key}.now", f"{key}.then"], self.own.cells, "x", f"{self.last} against {self.first}"))
         return "{" + f"{key}.times" + "}"
 
+    def moved(self, key: str, span: bool = False) -> str:
+        """How a line went over the years, in the one form used everywhere: "were 4.0 times the FY21 figure" from twice up, the two amounts when
+        it began close to nothing, else "rose 43.2%". '' without a percent."""
+        p, t = self.x.pct(key), self.times(key)
+        if p is None:
+            return ""
+        when = f", {self.first} to {self.last}" if span else ""
+        return f"grew to {t} the {self.first} figure" if t else f"went from {self.x.c(key, 'then')} to {self.x.c(key)}{when}" if p >= 100 * (MANY - 1) else f"{F._moved(p)} {self.x.by(key)}{when}"
+
+    def peak(self) -> str:
+        """The operating margin's best year in the span, when the newest is two points or more under it: its period; the cell is opm.peak."""
+        x, at = self.x, range(self.x.q["j"], self.x.q["i"] + 1)
+        kept = {i: 100 * o / r for i in at for o, r in [(F._at(x.q["rows"], "operating_profit", i), F._at(x.q["rows"], "revenue", i))] if o is not None and r}
+        if x.kind != "company" or self.split or len(kept) < 3 or x.at["now"] not in kept or x.v("opm") is None:
+            return ""
+        best = max(kept, key=lambda i: kept[i])
+        if kept[best] - kept[x.at["now"]] < 2:
+            return ""
+        x.at["peak"] = best
+        return str(x.q["periods"][best])
+
+    def owes_faster(self) -> bool:
+        """Whether borrowings grew faster than sales over the years, by an amount that is not lost beside a year's sales."""
+        now, was, a, b = self.x.v("debt"), self.x.v("debt", "then"), self.x.v("rev"), self.x.v("rev", "then")
+        return self.x.kind == "company" and not self.split and None not in (now, was, a, b) and now > was and now >= 0.01 * a and (was <= 0 or b <= 0 or now / was > a / b)
+
     def close(self, doc: F._Doc) -> None:
         if self.joined and self.who["symbol"] in JOINED_SRC:
             name, day, link = JOINED_SRC[self.who["symbol"]]
@@ -163,6 +189,18 @@ def _both(y: _Years, one: str, two: str, name: str, other: str) -> str:
     return f"{name} was {a} the {y.first} figure, and {other} {'were' if other == 'sales' else 'was'} {b}." if a and b else ""
 
 
+NOTHING = "Nothing stood out here in the years and the quarter FinLit holds."
+
+
+def _slipped(y: _Years) -> bool:
+    """Whether any row of the years' table went the weaker way: then a reader is never told that nothing stood out."""
+    x = y.x
+    if x is None or y.split:
+        return True
+    down = [k for k in ("rev", "op", "opm", "np", "nii", "fcf") if (a := x.v(k)) is not None and (b := x.v(k, "then")) is not None and a < b]
+    return bool(down) or bool(x.kind == "company" and (y.peak() or y.owes_faster()))
+
+
 def _trend(y: _Years, table: bool = False) -> List[Tuple[bool, float, str]]:
     """What the years show, as (stronger, how much it matters, the point): each with its two figures. `table`: the years stand in a table beside
     them, so a point that would only read two of its rows aloud is left out."""
@@ -182,9 +220,9 @@ def _trend(y: _Years, table: bool = False) -> List[Tuple[bool, float, str]]:
             y.own.put("n.ups", D.cell(sum(ups), "count", span, x.src))
             y.own.put("n.steps", D.cell(len(ups), "count", span, x.src))
             out.append((a > 0, 5, f"{sales} {'grew' if a > 0 else 'fell'} from {y.first} to {y.last}. {'They' if sales == 'Sales' else 'It'} {'rose in every one of the {n.steps} years' if all(ups) else 'rose in {n.ups} of the {n.steps} years'}" +
-                        (f", to {t} the {y.first} figure." if t else f", {abs(a) and x.by(top)} {'more' if a > 0 else 'less'} in all.")))
+                        (f", to {t} the {y.first} figure." if t else f", from {x.c(top, 'then')} to {x.c(top)}." if a >= 100 * (MANY - 1) else f", {x.by(top)} {'more' if a > 0 else 'less'} in all.")))
     if not table and not y.split and not y.bent and a is not None and b is not None and abs(a - b) >= 10:
-        out.append((b > a, 4, f"Profit grew {'faster' if b > a else 'more slowly'} than {sales.lower()}. " + (_both(y, "np", top, "Net profit", sales.lower()) or f"Net profit {F._moved(b)} {x.by('np')} and {sales.lower()} {F._moved(a)} {x.by(top)}, {span}.")
+        out.append((b > a, 4, f"Profit grew {'faster' if b > a else 'more slowly'} than {sales.lower()}. " + (_both(y, "np", top, "Net profit", sales.lower()) or f"Net profit {y.moved('np')} and {sales.lower()} {y.moved(top, True)}.")
                     if a > 0 and b > 0 else f"Profit and {sales.lower()} moved apart. Net profit {F._moved(b)} {x.by('np')} while {sales.lower()} {F._moved(a)} {x.by(top)}, {span}."))
     elif (x.v("np") or 0) < 0:
         out.append((False, 6, f"It made a loss in {y.last}. The net loss was {x.size('np')}."))
@@ -193,12 +231,17 @@ def _trend(y: _Years, table: bool = False) -> List[Tuple[bool, float, str]]:
     if x.kind != "company":
         return out
     p, up = x.pct("op"), _kept(x)
+    peak = y.peak()                                        # a margin well under its best year always stands on the weaker side, and is not called higher beside it
+    if peak:
+        out.append((False, 4.6, f"Its operating margin is well under its best year. It was {x.c('opm')} in {y.last}, against {x.c('opm', 'peak')} in {peak}."))
+        up = min(up, 0)
     if up and p is not None and a is not None and not y.split and not table:
         out.append((up > 0, 4.5, f"Its operating margin is {'higher' if up > 0 else 'lower'}. It was {x.c('opm')} in {y.last}, against {x.c('opm', 'then')} in {y.first}."))
-    if not table and unsure_debt(y.who) and (x.v("debt") or 0) >= 2 * (x.v("debt", "then") or 0) > 0:          # gold on loan may stand outside it: the amounts, and nothing concluded
-        out.append((False, 1, f"Borrowings are larger. They were {x.c('debt')} in {y.last}, and {x.c('debt', 'then')} in {y.first}."))
+    faster = y.owes_faster()
+    if faster:                                             # always told, with both amounts, and nothing concluded from them
+        out.append((False, 5.2, f"Borrowings grew faster than sales. They went from {x.c('debt', 'then')} to {x.c('debt')}, while sales {y.moved('rev', True)}."))
     debt, was, eq = x.v("debt"), x.v("debt", "then"), x.v("op")
-    if debt is not None and was is not None and eq and not unsure_debt(y.who) and max(debt, was) >= eq and abs(debt - was) >= 0.25 * max(was, 1):
+    if not faster and debt is not None and was is not None and eq and not unsure_debt(y.who) and max(debt, was) >= eq and abs(debt - was) >= 0.25 * max(was, 1):
         out.append((debt < was, 5.5 if debt >= MANY * max(was, 1) else 3, f"It {'owes less' if debt < was else 'owes more'}. Borrowings were {x.c('debt')} in {y.last} and {x.c('debt', 'then')} in {y.first}, against an operating profit of {x.c('op')} in {y.last}."))
     rows = x.q["rows"].get("free_cash_flow") or []
     held = [(i, rows[i]) for i in range(x.q["j"], x.q["i"] + 1) if i < len(rows) and rows[i] is not None]
@@ -252,7 +295,7 @@ def _table(y: _Years) -> Optional[Dict[str, Any]]:
         name = "Sales" if k == "rev" and x.kind == "company" else x.names[k]
         rows.append({"good": "none" if bent or plain or k in ("rev", "oi", "exp", "fin") else "down" if k == "debt" else "up", "cells": {
             "name": {"text": name}, "now": {"cell": "y." + x.c(k)[1:-1]}, "then": {"cell": "y." + x.c(k, "then")[1:-1]},
-            "chg": ({"cell": "y." + t[1:-1]} if (t := y.times(k)) else {"blank": "see the amounts" if k == "debt" and unsure_debt(y.who) else "from a small base"}) if (x.pct(k) or 0) >= 200 and not (bent or plain) else {"blank": "not like for like" if bent else "from below zero" if (x.v(k, "then") or 0) <= 0 else "now below zero"} if bent or plain else {"cell": f"y.{x.chg(k)}"}, "means": {"text": note}}})
+            "chg": ({"cell": "y." + t[1:-1]} if (t := y.times(k)) else {"blank": "see the amounts"}) if (x.pct(k) or 0) >= 200 and not (bent or plain) else {"blank": "not like for like" if bent else "from below zero" if (x.v(k, "then") or 0) <= 0 else "now below zero"} if bent or plain else {"cell": f"y.{x.chg(k)}"}, "means": {"text": note}}})
     if len(rows) < 2:
         return None
     unit = {"unit": "\u20b9 crore"}
@@ -365,7 +408,7 @@ class _Base:
                 if f:
                     said_why = f.text.replace("; " + F.UNKNOWN, "")            # what is not known stands on neither side
                     pts.append(f"In the {self.s.x.period('now')} quarter: {self.s.words(C._low(said_why))}")
-            out[side] = {"title": title, "points": pts[:4], **({} if pts else {"emptyWhy": "Nothing stood out here in the years and the quarter FinLit holds."})}
+            out[side] = {"title": title, "points": pts[:4], **({} if pts else {"emptyWhy": NOTHING if good or not _slipped(self.y) else "No large fall. The table shows the lines that were lower."})}
         return out if out["left"]["points"] or out["right"]["points"] else None
 
     def finish(self, kind: str, verdict: str, scope: str, blocks: Dict[str, Any], follow: Sequence[str]) -> Dict[str, Any]:
@@ -406,7 +449,7 @@ def _story(b: _Base) -> str:
     if y.joined:                        # a rise with a merger in it is told as two amounts, never as growth
         return f"{F.whose(b.name)} {word} {'were' if word == 'sales' else 'was'} {x.c(top)} in {y.last} and {x.c(top, 'then')} in {y.first}. {y.joined}"
     lead = f"{F.whose(b.name)} {word} in {y.last} were {t} the {y.first} figure" if t and word == "sales" else f"{F.whose(b.name)} {word} in {y.last} was {t} the {y.first} figure" if t else \
-        f"{F.whose(b.name)} {word} {F._moved(p)} {x.by(top)} from {y.first} to {y.last}" if p is not None else f"{b.name} had {word} of {x.c(top)} in {y.last}"
+        (f"{F.whose(b.name)} {word} {y.moved(top, True)}" if p >= 100 * (MANY - 1) else f"{F.whose(b.name)} {word} {F._moved(p)} {x.by(top)} from {y.first} to {y.last}") if p is not None else f"{b.name} had {word} of {x.c(top)} in {y.last}"
     now, was = x.v("np") or 0, x.v("np", "then") or 0
     if y.bent:
         lead += f"; it made {y.profit()}" if abs(x.v("exc") or 0) >= F.MATERIAL * abs(x.v("pbt") or 1) else f"; it made {y.profit()}, but {y.first} held a large one-off item"
@@ -414,7 +457,7 @@ def _story(b: _Base) -> str:
         lead += f"; it {'lost' if now < 0 else 'made'} {x.size('np')} in {y.last}, after {'a loss' if was < 0 else 'a profit'} of {x.size('np', 'then')} in {y.first}"
     elif x.pct("np") is not None:
         tn = y.times("np")
-        lead += f", and its net profit {tn if tn else F._moved(x.pct('np') or 0) + ' ' + x.by('np')}"
+        lead += f", and its net profit {tn if tn else y.moved('np')}"
     m, w = x.v("opm"), x.v("opm", "then")
     if x.kind != "company" or m is None or w is None:
         return lead + "."

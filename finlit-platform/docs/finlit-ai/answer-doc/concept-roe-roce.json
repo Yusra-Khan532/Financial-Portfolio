@@ -19,7 +19,7 @@
    "columns": [
     {
      "key": "name",
-     "label": "",
+     "label": "Question",
      "type": "text",
      "priority": 1
     },

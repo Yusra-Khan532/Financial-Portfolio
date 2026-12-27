@@ -885,8 +885,8 @@
    "basis": "consolidated",
    "source": "s1",
    "signed": true,
-   "display": "−₹55.8 crore",
-   "short": "−55.8",
+   "display": "−₹56.0 crore",
+   "short": "−56.0",
    "derived": {
     "formula": "the other quarter less this quarter: a rise in a cost takes from profit",
     "op": "difference",
@@ -902,8 +902,8 @@
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s1",
-   "display": "₹55.8 crore",
-   "short": "55.8",
+   "display": "₹56.0 crore",
+   "short": "56.0",
    "derived": {
     "formula": "the size of the amount",
     "op": "size",
@@ -971,8 +971,8 @@
    "basis": "consolidated",
    "source": "s1",
    "signed": true,
-   "display": "−₹1,315 crore",
-   "short": "−1,315",
+   "display": "−₹1,314 crore",
+   "short": "−1,314",
    "derived": {
     "formula": "this quarter less the other quarter",
     "op": "difference",
@@ -988,8 +988,8 @@
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s1",
-   "display": "₹1,315 crore",
-   "short": "1,315",
+   "display": "₹1,314 crore",
+   "short": "1,314",
    "derived": {
     "formula": "the size of the amount",
     "op": "size",
@@ -997,6 +997,46 @@
      "pbt.eff"
     ]
    }
+  },
+  "say0.0": {
+   "value": "₹20,454 crore",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "₹20,454 crore"
+  },
+  "say0.1": {
+   "value": "+5.1%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "+5.1%"
+  },
+  "say0.2": {
+   "value": "27%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "27%"
+  },
+  "say1.0": {
+   "value": "30.4%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "30.4%"
+  },
+  "say1.1": {
+   "value": "18.5%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "18.5%"
   }
  },
  "blocks": [
@@ -1281,20 +1321,20 @@
    }
   },
   {
-   "kind": "quote",
+   "kind": "points",
+   "title": "What lies behind the quarter",
    "items": [
     {
-     "text": "ITC's revenue includes the cigarette excise from 1 Feb 2026: net revenue was ₹20,454 Cr (+5.1%) and cigarette segment profit fell 27%, the company said.",
-     "speaker": "FinLit's report on Fast Moving Consumer Goods, 20 Dec 2026",
+     "claim": "ITC's revenue includes the cigarette excise from 1 Feb 2026: net revenue was {say0.0} ({say0.1}) and cigarette segment profit fell {say0.2}, the company said.",
+     "about": "report",
      "source": "s2"
     },
     {
-     "text": "ITC's yearly margin was 30.4% in FY26, against 18.5% in Jul–Sep 2026: the excise year has not yet run a full financial year through its accounts.",
-     "speaker": "FinLit's report on Fast Moving Consumer Goods, 20 Dec 2026",
+     "claim": "ITC's yearly margin was {say1.0} in FY26, against {say1.1} in Jul–Sep 2026: the excise year has not yet run a full financial year through its accounts.",
+     "about": "report",
      "source": "s3"
     }
-   ],
-   "title": "What lies behind the quarter"
+   ]
   },
   {
    "kind": "chart",

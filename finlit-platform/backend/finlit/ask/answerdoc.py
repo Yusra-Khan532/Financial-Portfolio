@@ -81,13 +81,34 @@ OPS: Dict[str, Callable[..., Any]] = {
 CAUSAL = re.compile(r"\b(?:because|due to|owing to|thanks to|led by|driven by|as a result|caused by|on account of|resulted in)\b", re.I)
 
 
+def as_shown(v: Any, unit: str) -> Any:
+    """An amount as its display rounds it: a difference is worked out from the figures the reader sees."""
+    return round(v, 0 if abs(v) >= 100 else 1) if unit == "inr_cr" and isinstance(v, (int, float)) else v
+
+
+def _gap_shown(c: Dict[str, Any], cells: Dict[str, Any]) -> Optional[str]:
+    """How a gap between two amounts, or its size, is shown: worked out from the two as shown, so that a reader who takes one from the other gets
+    the same figure. Its value stays exact. None for every other cell."""
+    d = c.get("derived") or {}
+    held = [cells.get(i) for i in d.get("inputs") or []]
+    if c.get("unit") != "inr_cr" or not held or any(h is None or h["unit"] != "inr_cr" for h in held):
+        return None
+    if d.get("op") == "difference" and c.get("signed"):
+        return show(round(as_shown(held[0]["value"], "inr_cr") - as_shown(held[1]["value"], "inr_cr"), 1), "inr_cr", True)       # type: ignore[index]
+    if d.get("op") == "size" and _gap_shown(held[0], cells):                       # type: ignore[arg-type]
+        return str(held[0]["display"]).lstrip("+" + MINUS)                          # type: ignore[index]
+    return None
+
+
 def derive(op: str, formula: str, inputs: Sequence[str], cells: Dict[str, Any], unit: str, period: str, **kw: Any) -> Dict[str, Any]:
     """A cell worked out from other cells, with its formula in plain words; its source and basis are its first input's."""
     first = cells[inputs[0]]
     places = 1 if unit in ("pct", "pp", "x") else 2
     value = OPS[op](*(cells[i]["value"] for i in inputs))
     out = cell(value if isinstance(value, str) else round(value, places), unit, period, first["source"], first["basis"], **kw)
-    return {**out, "derived": {"formula": formula, "op": op, "inputs": list(inputs)}}
+    out = {**out, "derived": {"formula": formula, "op": op, "inputs": list(inputs)}}
+    seen = _gap_shown(out, cells)
+    return {**out, "display": seen, "short": short(seen)} if seen else out
 
 
 def _derived_faults(cid: str, c: Dict[str, Any], cells: Dict[str, Any]) -> List[str]:
@@ -216,6 +237,8 @@ def _check_table(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[str
     for c in cols:
         if c.get("type") not in COLUMN_TYPES:
             p.append(f"table column {c.get('key')}: unknown type {c.get('type')}")
+        if not str(c.get("key") or "").strip() or not str(c.get("label") or "").strip():
+            p.append(f"table column {c.get('key')}: no key or no label (the page leaves such a table out)")
         if not isinstance(c.get("priority"), int):
             p.append(f"table column {c.get('key')}: no priority")
     for i, r in enumerate(rows):
@@ -397,6 +420,7 @@ def validate(doc: Any) -> List[str]:
             made = None
         if c.get("short") is not None and c["short"] != short(str(c.get("display"))):
             p.append(f"cell {cid}: its short form is not its display's")
+        made = _gap_shown(c, cells) or made
         if made is None or made != c.get("display"):
             p.append(f"cell {cid}: display {c.get('display')!r} is not what the formatter makes ({made!r})")
         if "derived" in c:
@@ -512,7 +536,7 @@ def schema() -> Dict[str, Any]:
               rows=arr(obj(["cells"], group=text, best=text, good={"enum": list(GOOD)}, cells={"type": "object", "additionalProperties": value}), 2, 10)),
         block("chart", ["title", "form", "unit", "x", "series", "source"], title=text, form={"enum": ["bar", "line"]}, unit={"enum": list(UNITS)},
               x={"type": "array", "minItems": 3, "items": text}, series=arr(series, 1, 3), source=text, note=text, marks={"type": "array", "items": {"type": "integer", "minimum": 0}}),
-        block("points", ["title", "items"], title=text, items=arr(obj(["claim"], claim=text, meaning=text, about=text, row=text), 2, 5)),
+        block("points", ["title", "items"], title=text, items=arr(obj(["claim"], claim=text, meaning=text, about=text, row=text, source=text), 2, 5)),
         block("twosides", ["left", "right"], title=text, left=side, right=side),
         block("definition", ["text"], term=text, text=text, formula=text, example=text, source=text),
         block("timeline", ["items"], title=text, items=arr(obj(["date", "what", "source"], date=text, what=text, why=text, source=text), 2, 6)),

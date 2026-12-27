@@ -74,7 +74,7 @@ def _near(doc: Dict[str, Any], slot: str, kind: str, now: str) -> List[str]:
 
 
 _COMPANY = re.compile(r"^/stocks/([A-Za-z0-9&._-]+)")
-_WHEN = re.compile(r"\.(?:now|then|prev|chg|qchg|by|qby|times|ytimes|y\d?|sizenow|sizethen|sizeprev|eff|effby)$")
+_WHEN = re.compile(r"\.(?:now|then|prev|peak|chg|qchg|by|qby|times|ytimes|y\d?|sizenow|sizethen|sizeprev|eff|effby)$")
 
 
 def _measure(cid: str) -> str:

@@ -52,6 +52,7 @@ def files() -> dict:
         w = {"symbol": s, "name": n, "lender": ln, **about[s], "words": companywords.company_words(s, PAID)}
         docs[f"overview-{s.lower()}"], docs[f"change-{s.lower()}"], docs[f"lately-{s.lower()}"] = answerabout.overview(w), answerabout.change(w), answerabout.lately(w, "2026-12-27")
         docs[f"advice-{s.lower()}"] = answeradvice.advice(w, "Should I buy it now?")
+    docs["change-dixon-free"] = answerabout.change({"symbol": "DIXON", "name": "Dixon Technologies", "lender": False, **about["DIXON"], "words": companywords.company_words("DIXON", FREE)})
     dixon = {"symbol": "DIXON", "name": "Dixon Technologies", "lender": False, **about["DIXON"]}
     paid, free = ({**dixon, "words": companywords.company_words("DIXON", k)} for k in (PAID, FREE))
     docs["overview-dixon-free"], docs["advice-dixon-free"] = answerabout.overview(free), answeradvice.advice(free, "Should I buy it now?")

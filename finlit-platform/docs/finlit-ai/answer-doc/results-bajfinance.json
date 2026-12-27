@@ -744,8 +744,8 @@
    "basis": "consolidated",
    "source": "s1",
    "signed": true,
-   "display": "+₹27.6 crore",
-   "short": "+27.6",
+   "display": "+₹27.5 crore",
+   "short": "+27.5",
    "derived": {
     "formula": "this quarter less the other quarter",
     "op": "difference",
@@ -761,8 +761,8 @@
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s1",
-   "display": "₹27.6 crore",
-   "short": "27.6",
+   "display": "₹27.5 crore",
+   "short": "27.5",
    "derived": {
     "formula": "the size of the amount",
     "op": "size",
@@ -778,8 +778,8 @@
    "basis": "consolidated",
    "source": "s1",
    "signed": true,
-   "display": "+₹1,929 crore",
-   "short": "+1,929",
+   "display": "+₹1,928 crore",
+   "short": "+1,928",
    "derived": {
     "formula": "this quarter less the other quarter",
     "op": "difference",
@@ -795,8 +795,8 @@
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s1",
-   "display": "₹1,929 crore",
-   "short": "1,929",
+   "display": "₹1,928 crore",
+   "short": "1,928",
    "derived": {
     "formula": "the size of the amount",
     "op": "size",

@@ -655,8 +655,8 @@
    "basis": "consolidated",
    "source": "s1",
    "signed": true,
-   "display": "−₹533 crore",
-   "short": "−533",
+   "display": "−₹532 crore",
+   "short": "−532",
    "derived": {
     "formula": "this quarter less the other quarter",
     "op": "difference",
@@ -672,8 +672,8 @@
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s1",
-   "display": "₹533 crore",
-   "short": "533",
+   "display": "₹532 crore",
+   "short": "532",
    "derived": {
     "formula": "the size of the amount",
     "op": "size",
@@ -835,6 +835,22 @@
      "pbt.eff"
     ]
    }
+  },
+  "say0.0": {
+   "value": "6.97 lakh",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "6.97 lakh"
+  },
+  "say0.1": {
+   "value": "12.0%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "12.0%"
   }
  },
  "blocks": [
@@ -1075,15 +1091,10 @@
    }
   },
   {
-   "kind": "quote",
-   "items": [
-    {
-     "text": "Maruti Suzuki India sold a record 6.97 lakh vehicles in the quarter, but its operating margin fell from 12.0%; the company named commodity costs linked to the West Asia conflict and losses on its investments.",
-     "speaker": "FinLit's report on Passenger Cars & Utility Vehicles, 20 Dec 2026",
-     "source": "s2"
-    }
-   ],
-   "title": "What lies behind the quarter"
+   "kind": "howtoread",
+   "title": "What lies behind the quarter",
+   "text": "Maruti Suzuki India sold a record {say0.0} vehicles in the quarter, but its operating margin fell from {say0.1}; the company named commodity costs linked to the West Asia conflict and losses on its investments.",
+   "source": "s2"
   },
   {
    "kind": "chart",

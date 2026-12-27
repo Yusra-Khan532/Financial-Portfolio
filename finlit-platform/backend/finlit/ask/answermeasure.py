@@ -86,6 +86,10 @@ class _One:
             doc.cells[f"{self.letter}y.{cid}"] = c
 
 
+_LOSS = re.compile(r"\bloss\b", re.I)
+_REASON = re.compile(r"([A-Z][^.;:]{10,90}?\b(?:earn|keep|make)s? (?:only )?(?:a few|little|a small|thin)\b[^.;:,]*)")          # "Contract makers earn a few paise in the rupee"
+
+
 def _behind(who: Sequence[Dict[str, Any]], key: str, ends: Sequence[str], why: bool) -> List[Dict[str, Any]]:
     """What the industry reports say of this measure at these companies: sentences that go beyond the figure itself, none of an older quarter."""
     now = {W.quarter_name(e) for e in ends}
@@ -96,9 +100,10 @@ def _behind(who: Sequence[Dict[str, Any]], key: str, ends: Sequence[str], why: b
                 held.append(s)
     names = [w.get("short") or w["name"] for w in who]
 
-    def rank(s: Dict[str, Any]) -> Tuple[int, int, int]:
+    def rank(s: Dict[str, Any]) -> Tuple[Any, ...]:
         t = s["text"]
-        return -sum(n.split()[0] in t for n in names), -len(set(m.group(0).lower() for m in _LOWHIGH.finditer(t))), len(t)
+        both = -sum(n.split()[0] in t for n in names)          # a sentence about every company asked of comes first
+        return both, not _LOSS.search(t) if len(who) > 1 else False, -len(set(m.group(0).lower() for m in _LOWHIGH.finditer(t))), len(t)
     out: List[Dict[str, Any]] = []
     for s in sorted(held, key=rank):
         mine = set(re.findall(r"\b[A-Za-z]{5,}\b", s["text"].lower()))
@@ -237,6 +242,11 @@ def measure(who: Sequence[Dict[str, Any]], question: str) -> Optional[Dict[str, 
         each = "; ".join(f"{F.whose(o.short)} {'operating' if line == 'opm' else 'net profit'} margin was " + (f"{{{c['cell']}}}" if "cell" in c else "below zero") + (f", against {{{w['cell']}}} a year earlier" if "cell" in w else "")
                          for o, c in zip(ones, now) for w in [o.quarter("then", line)])
         lead = f"{head}. In the {x.period('now')} quarter {each}."
+    reason = next((m.group(1) for s in behind for m in [_REASON.match(s["text"])] if m), "") if _WHY.search(question) and not two else ""
+    if reason and not D.typed_figure(reason) and does and lead.startswith(does["text"]):          # "why": the reason stands in the first line
+        whole = f"{does['text']} {reason}. {lead[len(does['text']) + 1:]}"
+        short = f"{does['text']} {reason}. {lead[len(does['text']) + 1:].split('. It was between')[0].rstrip('.')}."
+        lead = next((t for t in (whole, short) if D.words_in(t, {}) <= F.VERDICT_WORDS), lead)
     if _WHY.search(question) and not behind:
         lead += " FinLit holds no stated reason for it."
     # what lies in the figures themselves
@@ -269,7 +279,8 @@ def measure(who: Sequence[Dict[str, Any]], question: str) -> Optional[Dict[str, 
     if picture:
         blocks.append(picture)
     if behind:
-        blocks.append({"kind": "quote", "title": f"What lies behind {'the margin' if key == 'margin' else 'the borrowings'}", "items": [{"text": s["text"], "speaker": f"FinLit's report on {s['report']}, {D.day(s['date'])}", "source": W.sourced(doc, s)} for s in behind]})
+        said = W.told(doc, f"What lies behind {'the margin' if key == 'margin' else 'the borrowings'}", [("", s) for s in behind])
+        blocks += [said] if said else []
     if points:
         blocks.append({"kind": "points", "title": "What to know", "items": points[:5]})
     used = {i for b in blocks for i in D._cell_ids(b)} | set(D.refs(lead))
@@ -279,7 +290,7 @@ def measure(who: Sequence[Dict[str, Any]], question: str) -> Optional[Dict[str, 
         used.update(new)
         todo += new
     cells = {k: v for k, v in doc.cells.items() if k in used}
-    texts = {i["text"] for b in blocks if b["kind"] == "quote" for i in b["items"]}
+    texts = {s["text"] for s in behind}
     told = {c["source"] for c in cells.values()} | {b.get("source") for b in blocks} | {i.get("source") for b in blocks for i in b.get("items") or [] if isinstance(i, dict)}
     told |= {W.sourced(doc, d) for o in ones for d in [(o.who.get("words") or {}).get("does")] if d and (d["text"] in lead or any(p["claim"] == d["text"] for p in points)) and d["text"] not in texts}
     ask = [f"What went well and what did not in {F.whose(one.name)} latest results?", f"How has {one.name} changed over the last five years?", "What is operating margin?" if key == "margin" else "What is debt to equity?"]

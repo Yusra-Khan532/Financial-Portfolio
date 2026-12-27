@@ -46,11 +46,11 @@ def test_two_terms_stand_side_by_side_and_nothing_is_told_twice():
     doc = C.about("What is the difference between ROE and ROCE?")
     assert D.validate(doc) == []
     t = block(doc, "table")
-    assert [c["label"] for c in t["columns"]] == ["", "ROE", "ROCE"] and all("text" in v for r in t["rows"] for v in r["cells"].values())
+    assert [c["label"] for c in t["columns"]] == ["Question", "ROE", "ROCE"] and all("text" in v for r in t["rows"] for v in r["cells"].values())
     # the wording and the table asked for on 27 Dec 2026, before this file was merged
     assert block(doc, "verdict")["text"].startswith("ROE asks how much profit the owners' own money makes") and [r["cells"]["name"]["text"] for r in t["rows"]][-2:] == ["For a bank", "For a factory"]
     turned = C.about("What is the difference between ROCE and ROE?")
-    assert [c["label"] for c in block(turned, "table")["columns"]] == ["", "ROCE", "ROE"] and block(turned, "table")["rows"][-2]["cells"]["a"] == {"text": "Not used."}
+    assert [c["label"] for c in block(turned, "table")["columns"]] == ["Question", "ROCE", "ROE"] and block(turned, "table")["rows"][-2]["cells"]["a"] == {"text": "Not used."}
 
 
 def test_two_terms_without_words_of_their_own_are_told_from_the_glossary():
@@ -72,8 +72,8 @@ def test_the_p_e_is_shown_on_companies_everyone_knows():
 def test_with_no_filings_held_a_real_cement_figure_comes_from_the_report():
     from finlit.ask import companywords as W
     doc = C.earns("cement", {}, W.company_words("ULTRACEMCO", ("free", "paid")))
-    quote = block(doc, "quote")
-    assert D.validate(doc) == [] and "\u20b9974" in quote["items"][0]["text"] and "Jul\u2013Sep 2026" in quote["items"][0]["speaker"] and "doesn't hold" not in D.to_text(doc)
+    case = block(doc, "howtoread")                          # our own report is told, never quoted
+    assert D.validate(doc) == [] and "\u20b9974" in D.said(case["text"], doc["cells"]) and "Jul\u2013Sep 2026" in case["title"] and "doesn't hold" not in D.to_text(doc)
 
 
 @pytest.mark.parametrize("q", ["What do promoter pledging and promoter selling tell an investor? Give recent Indian examples with dates.",

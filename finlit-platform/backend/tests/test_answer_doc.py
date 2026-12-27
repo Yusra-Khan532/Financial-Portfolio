@@ -115,3 +115,28 @@ def test_every_example_reads_with_no_mark_left_and_a_mark_naming_no_cell_is_refu
             assert D.validate(d) == [] and not [w for w in D._strings(d["blocks"]) if "{" in D.said(w, d["cells"])] and "{" not in D.to_text(d), f.name
             d["blocks"][-1]["items"][0]["text"] = "What is {no.such}?"
             assert any("names no cell" in p for p in D.validate(d))
+
+
+def test_a_table_column_without_a_label_is_refused_here_as_on_the_page():
+    doc = {"kind": "table", "columns": [{"key": "a", "label": " ", "type": "text", "priority": 1}, {"key": "b", "label": "B", "type": "text", "priority": 1}],
+           "rows": [{"cells": {"a": {"text": "x"}, "b": {"text": "y"}}}] * 2}
+    assert any("no label" in p for p in D._check_table(doc, {}, set()))
+
+
+def test_a_difference_agrees_with_the_figures_shown():
+    cells = {"a": D.cell(27825.4, "inr_cr", "Q", "s1"), "b": D.cell(25905.6, "inr_cr", "Q", "s1")}
+    made = D.derive("difference", "a less b", ["a", "b"], cells, "inr_cr", "Q", signed=True)
+    assert (cells["a"]["display"], cells["b"]["display"], made["display"]) == ("\u20b927,825 crore", "\u20b925,906 crore", "+\u20b91,919 crore") and D._derived_faults("c", made, cells) == []
+
+
+def test_every_example_passes_the_contract_and_the_schema():
+    import json
+    from pathlib import Path
+    jsonschema = pytest.importorskip("jsonschema")
+    root = Path(__file__).resolve().parents[2] / "docs" / "finlit-ai" / "answer-doc"
+    check = jsonschema.Draft202012Validator(D.schema())
+    for f in sorted(root.glob("*.json")):
+        doc = json.loads(f.read_text(encoding="utf-8"))
+        if f.stem != "schema" and isinstance(doc, dict) and "blocks" in doc:
+            assert D.validate(doc) == [], f.stem
+            check.validate(doc)

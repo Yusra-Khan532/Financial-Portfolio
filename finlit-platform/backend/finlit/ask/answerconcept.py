@@ -195,7 +195,7 @@ def difference(a: Dict[str, Any], b: Dict[str, Any]) -> Optional[Dict[str, Any]]
             for t in pair:
                 _source(doc, t)
             return _close(doc, f"{a['id']}-{b['id']}"[:80], f"{names[0]} and {names[1]}", [{"kind": "verdict", "text": lead},
-                          _table(f"{names[0]} and {names[1]}, side by side", (("name", ""), ("a", names[0]), ("b", names[1])), [(n, y, x) if flip else (n, x, y) for n, x, y in told])],
+                          _table(f"{names[0]} and {names[1]}, side by side", (("name", "Question"), ("a", names[0]), ("b", names[1])), [(n, y, x) if flip else (n, x, y) for n, x, y in told])],
                           [f"What is {names[0]}?", f"What is {names[1]}?"])
     means = [_plain(t.get("meaning")) for t in pair]
     if a.get("id") == b.get("id") or not all(means):
@@ -217,7 +217,7 @@ def difference(a: Dict[str, Any], b: Dict[str, Any]) -> Optional[Dict[str, Any]]
     shown = [{"kind": "definition", "term": t["term"], "text": f"{n}, worked through once.", "source": s, "example": _worked(t)}
              for t, s, n in zip(pair, srcs, names, strict=True) if _worked(t) and len(_worked(t).split()) <= 90]
     return _close(doc, f"{a['id']}-{b['id']}"[:80], f"{names[0]} and {names[1]}", [
-        {"kind": "verdict", "text": lead}, _table(f"{names[0]} and {names[1]}, side by side", (("name", ""), ("a", names[0]), ("b", names[1])), rows),
+        {"kind": "verdict", "text": lead}, _table(f"{names[0]} and {names[1]}, side by side", (("name", "Question"), ("a", names[0]), ("b", names[1])), rows),
         *shown], [f"What is {names[0]}?", f"What is {names[1]}?"])
 
 
@@ -323,8 +323,8 @@ def business(question: str) -> Optional[str]:
 def _example(doc: F._Doc, e: Dict[str, Any], words: Any) -> Optional[Dict[str, Any]]:
     """One company's own figure for it, from FinLit's report: the sentence that names its quarter."""
     held = next((s for s in (words or {}).get("said") or [] if e["real"].search(s["text"]) and s["quarters"] and s["section"] == "cos"), None)
-    text = held["text"] if held else ""
-    return {"kind": "quote", "title": f"A real case: {e['companies'][0][1]}", "items": [{"text": text, "speaker": f"FinLit's report on {held['report']}, for {held['quarters'][0]}", "source": W.sourced(doc, held)}]} if held else None
+    line = W.carried(doc, held, "real.") if held else ""
+    return {"kind": "howtoread", "title": f"A real case: {e['companies'][0][1]}, {held['quarters'][0]}", "text": line, "source": W.sourced(doc, held)} if held and line else None
 
 
 def earns(key: str, filed: Dict[str, Any], words: Any = None) -> Dict[str, Any]:
@@ -366,7 +366,7 @@ def earns(key: str, filed: Dict[str, Any], words: Any = None) -> Dict[str, Any]:
         doc.sources = [s for s in doc.sources if s["id"] == src or s["id"] in {c["source"] for c in doc.cells.values()}]
     real = _example(doc, e, words) if table is None else None
     return _close(doc, f"earns-{key}", e["name"], [
-        {"kind": "verdict", "text": e["lead"]}, {"kind": "scope", "text": "The newest quarter each company has filed; figures as each company prints them."} if table else None,
+        {"kind": "verdict", "text": e["lead"]}, {"kind": "scope", "text": "The newest quarter each company has filed; figures as each company prints them."} if table else {"kind": "scope", "text": f"The real case is {e['companies'][0][1]}'s newest quarter in FinLit's report."} if real else None,
         {"kind": "definition", "term": e["measures"][-1][1], "text": e["text"], "source": src, "formula": e["formula"], "example": e["example"]},
         _table("What moves each part", (("part", "Part"), ("is", "What it is"), ("moves", "What moves it")), e["parts"]), table, real,
         {"kind": "howtoread", "text": e["note"]} if table else None], e["follow"])

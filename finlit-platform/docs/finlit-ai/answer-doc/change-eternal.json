@@ -184,15 +184,6 @@
     ]
    }
   },
-  "y.rev.now": {
-   "value": 54364.0,
-   "unit": "inr_cr",
-   "period": "FY26",
-   "basis": "consolidated",
-   "source": "s3",
-   "display": "₹54,364 crore",
-   "short": "54,364"
-  },
   "y.rev.then": {
    "value": 4192.4,
    "unit": "inr_cr",
@@ -202,37 +193,14 @@
    "display": "₹4,192 crore",
    "short": "4,192"
   },
-  "y.rev.chg": {
-   "value": 1196.7,
-   "unit": "pct",
-   "period": "FY26 against FY22",
+  "y.rev.now": {
+   "value": 54364.0,
+   "unit": "inr_cr",
+   "period": "FY26",
    "basis": "consolidated",
    "source": "s3",
-   "signed": true,
-   "display": "+1,196.7%",
-   "derived": {
-    "formula": "the change in percent",
-    "op": "growth",
-    "inputs": [
-     "y.rev.now",
-     "y.rev.then"
-    ]
-   }
-  },
-  "y.rev.by": {
-   "value": 1196.7,
-   "unit": "pct",
-   "period": "FY26 against FY22",
-   "basis": "consolidated",
-   "source": "s3",
-   "display": "1,196.7%",
-   "derived": {
-    "formula": "the size of the change",
-    "op": "size",
-    "inputs": [
-     "y.rev.chg"
-    ]
-   }
+   "display": "₹54,364 crore",
+   "short": "54,364"
   },
   "y.np.now": {
    "value": 366.0,
@@ -578,7 +546,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Eternal runs Zomato, the food delivery app, and Blinkit, the largest listed quick commerce app. Its sales rose {y.rev.by} from FY22 to FY26; it made a net profit of {y.np.sizenow}, but FY22 held a large one-off item."
+   "text": "Eternal runs Zomato, the food delivery app, and Blinkit, the largest listed quick commerce app. Its sales went from {y.rev.then} to {y.rev.now}, FY22 to FY26; it made a net profit of {y.np.sizenow}, but FY22 held a large one-off item."
   },
   {
    "kind": "scope",
@@ -778,7 +746,7 @@
    "left": {
     "title": "What got stronger",
     "points": [
-     "Sales grew from FY22 to FY26. They rose in every one of the {y.n.steps} years, {y.rev.by} more in all."
+     "Sales grew from FY22 to FY26. They rose in every one of the {y.n.steps} years, from {y.rev.then} to {y.rev.now}."
     ]
    },
    "right": {

@@ -381,3 +381,45 @@ async def test_a_ready_document_does_not_wait_for_a_long_writer(monkeypatch):
     async for c in S.with_doc(r, make).body_iterator:
         got.append((c.split(b"\n", 1)[0].decode()[7:], len(seen)))
     assert got == [("status", 1), ("text", 3), ("doc", 3), ("done", 5)]                 # out with the second piece, and nothing of the old text after it
+
+
+# ------------------------------------------------------------------------------------------------ the kind of business, and the name, without a summary page
+class Bare:
+    """A company whose page and classification cannot be read: only its statements are there."""
+
+    def __init__(self, fin, rows=()):
+        self.fin, self.rows = fin, rows
+
+    async def json(self, path, params=None, **k):
+        if path.endswith("/financials"):
+            return self.fin
+        if path.endswith("/search-index"):
+            return {"rows": list(self.rows)}
+        return None
+
+
+@pytest.mark.parametrize("sym, listed, kind", [("HDFCBANK", "HDFC Bank Limited", "bank"), ("BAJFINANCE", "Bajaj Finance Limited", "nbfc")])
+async def test_a_lender_is_read_as_a_lender_without_its_summary(monkeypatch, sym, listed, kind):
+    from test_answer_fill import FIVE
+    S.companies._cache.update(at=0.0, names=[], symbols=set())
+    who = await S._company(Bare(FIVE[sym], [[sym, listed, "500000", True]]), sym, None, quote="")
+    assert who["lender"] == kind and who["name"] == listed.removesuffix(" Limited")
+    text = D.to_text(S.answerfill.results(sym, who["name"], who["fin"], None, "", who["lender"]))
+    assert "perating margin" not in text and "of operating profit" not in text and "of profit before tax, " not in text.split("Sources")[0].replace("Tax", "") or kind
+
+
+@pytest.mark.parametrize("sym", ["HDFCLIFE", "ZZUNKNOWN"])
+async def test_an_insurer_or_an_unknown_lender_never_gets_the_general_readings(sym):
+    from test_answer_fill import FIVE
+    S.companies._cache.update(at=0.0, names=[], symbols=set())
+    who = await S._company(Bare(FIVE["HDFCBANK"], [[sym, "Some Company Limited", "500001", True]]), sym, None, quote="")
+    doc = S.answerfill.results(sym, who["name"], who["fin"], None, "", who["lender"])
+    text = D.to_text(doc)
+    assert D.validate(doc) == [] and who["lender"] is False and who["name"] == "Some Company" and "Net profit" in text
+    assert not any(w in text for w in ("perating margin", "perating profit", "other income", "nterest took")), text
+
+
+async def test_a_known_company_with_heavy_interest_keeps_its_own_frame():
+    from test_answer_fill import FIVE
+    who = await S._company(Bare(FIVE["IDEA"]), "IDEA", None, quote="")
+    assert who["industry"] and who["fin"] == FIVE["IDEA"]

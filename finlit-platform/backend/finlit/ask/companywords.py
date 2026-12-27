@@ -309,6 +309,21 @@ def carried(doc: Any, w: Dict[str, Any], stem: str) -> str:
     return as_cells(doc, w["text"], (w["quarters"] or [f"report of {D.day(w['date'])}"])[0], sourced(doc, w), stem)
 
 
+def told(doc: Any, title: str, held: Sequence[Tuple[str, Dict[str, Any]]], stem: str = "say") -> Optional[Dict[str, Any]]:
+    """What FinLit's own reports say, as the answer's own words with their source: never in quotation marks, which are for a company's filing.
+    `held`: (a company's name to put first, or '', the sentence)."""
+    items = []
+    for n, (who, w) in enumerate(held):
+        line = carried(doc, w, f"{stem}{n}.")
+        if line:
+            items.append({"claim": f"{who}: {line}" if who and not w["text"].startswith(who.split()[0]) else line, "about": "report", "source": sourced(doc, w)})
+    if not items:
+        return None
+    if len(items) == 1:
+        return {"kind": "howtoread", "title": title, "text": items[0]["claim"], "source": items[0]["source"]}
+    return {"kind": "points", "title": title, "items": items}
+
+
 def as_cells(doc: Any, words: str, period: str, src: str, stem: str) -> str:
     """A sentence with each figure in it made a cell, as printed; '' when a figure is left over."""
     keep: List[str] = []

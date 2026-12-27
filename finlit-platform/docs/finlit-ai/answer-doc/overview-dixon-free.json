@@ -314,8 +314,8 @@
    "basis": "consolidated",
    "source": "s1",
    "signed": true,
-   "display": "−₹393 crore",
-   "short": "−393",
+   "display": "−₹392 crore",
+   "short": "−392",
    "derived": {
     "formula": "this quarter less the other quarter",
     "op": "difference",
@@ -331,8 +331,8 @@
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s1",
-   "display": "₹393 crore",
-   "short": "393",
+   "display": "₹392 crore",
+   "short": "392",
    "derived": {
     "formula": "the size of the amount",
     "op": "size",

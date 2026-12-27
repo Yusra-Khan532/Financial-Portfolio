@@ -549,6 +549,41 @@
    "basis": null,
    "source": "s5",
    "display": "5"
+  },
+  "y.op.peak": {
+   "value": 4879.0,
+   "unit": "inr_cr",
+   "period": "FY23",
+   "basis": "consolidated",
+   "source": "s5",
+   "loss": true,
+   "display": "₹4,879 crore",
+   "short": "4,879"
+  },
+  "y.rev.peak": {
+   "value": 40575.0,
+   "unit": "inr_cr",
+   "period": "FY23",
+   "basis": "consolidated",
+   "source": "s5",
+   "display": "₹40,575 crore",
+   "short": "40,575"
+  },
+  "y.opm.peak": {
+   "value": 12.0,
+   "unit": "pct",
+   "period": "FY23",
+   "basis": "consolidated",
+   "source": "s5",
+   "display": "12.0%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "y.op.peak",
+     "y.rev.peak"
+    ]
+   }
   }
  },
  "blocks": [
@@ -747,6 +782,8 @@
    "right": {
     "title": "Risks",
     "points": [
+     "Borrowings grew faster than sales. They went from {y.debt.then} to {y.debt.now}, while sales grew to {y.rev.times} the FY21 figure.",
+     "Its operating margin is well under its best year. It was {y.opm.now} in FY26, against {y.opm.peak} in FY23.",
      "In the Sep 2026 quarter: interest took more of operating profit. It was {q.fins.now}, against {q.fins.then} a year earlier."
     ]
    }

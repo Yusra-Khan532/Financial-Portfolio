@@ -435,38 +435,6 @@
    "display": "₹4,192 crore",
    "short": "4,192"
   },
-  "y.rev.chg": {
-   "value": 1196.7,
-   "unit": "pct",
-   "period": "FY26 against FY22",
-   "basis": "consolidated",
-   "source": "s4",
-   "signed": true,
-   "display": "+1,196.7%",
-   "derived": {
-    "formula": "the change in percent",
-    "op": "growth",
-    "inputs": [
-     "y.rev.now",
-     "y.rev.then"
-    ]
-   }
-  },
-  "y.rev.by": {
-   "value": 1196.7,
-   "unit": "pct",
-   "period": "FY26 against FY22",
-   "basis": "consolidated",
-   "source": "s4",
-   "display": "1,196.7%",
-   "derived": {
-    "formula": "the size of the change",
-    "op": "size",
-    "inputs": [
-     "y.rev.chg"
-    ]
-   }
-  },
   "y.op.now": {
    "value": 1208.0,
    "unit": "inr_cr",
@@ -604,7 +572,7 @@
    "title": "What to know first",
    "items": [
     {
-     "claim": "Eternal's sales rose {y.rev.by} from FY22 to FY26; it made a net profit of {y.np.sizenow}, but FY22 held a large one-off item.",
+     "claim": "Eternal's sales went from {y.rev.then} to {y.rev.now}, FY22 to FY26; it made a net profit of {y.np.sizenow}, but FY22 held a large one-off item.",
      "about": "years"
     },
     {
@@ -687,7 +655,7 @@
        "cell": "y.rev.then"
       },
       "chg": {
-       "blank": "from a small base"
+       "blank": "see the amounts"
       },
       "means": {
        "text": "What it sold in the year; businesses bought are counted."
@@ -781,7 +749,7 @@
    "left": {
     "title": "Strengths",
     "points": [
-     "Sales grew from FY22 to FY26. They rose in every one of the {y.n.steps} years, {y.rev.by} more in all.",
+     "Sales grew from FY22 to FY26. They rose in every one of the {y.n.steps} years, from {y.rev.then} to {y.rev.now}.",
      "In the Sep 2026 quarter: operating profit moved far more than sales. Sales were {q.rev.by} higher and operating profit {q.op.by} higher."
     ]
    },

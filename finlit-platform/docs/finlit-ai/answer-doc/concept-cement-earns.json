@@ -7,11 +7,64 @@
   "name": "Cement and cement products"
  },
  "private": false,
- "cells": {},
+ "cells": {
+  "real.0": {
+   "value": "13.8%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "13.8%"
+  },
+  "real.1": {
+   "value": "35.94 Mt",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "35.94 Mt"
+  },
+  "real.2": {
+   "value": "71%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "71%"
+  },
+  "real.3": {
+   "value": "66%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "66%"
+  },
+  "real.4": {
+   "value": "₹974",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "₹974"
+  },
+  "real.5": {
+   "value": "₹60",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "₹60"
+  }
+ },
  "blocks": [
   {
    "kind": "verdict",
    "text": "A cement company sells tonnes: what it earns on each one is the price it gets less what it costs to make and deliver. Fuel, power and freight are the large costs, so they decide most of it."
+  },
+  {
+   "kind": "scope",
+   "text": "The real case is UltraTech Cement's newest quarter in FinLit's report."
   },
   {
    "kind": "definition",
@@ -118,15 +171,10 @@
    ]
   },
   {
-   "kind": "quote",
-   "title": "A real case: UltraTech Cement",
-   "items": [
-    {
-     "text": "Domestic grey cement volumes rose 13.8% to 35.94 Mt, capacity use was 71% against 66%, and EBITDA per tonne ₹974 (+₹60).",
-     "speaker": "FinLit's report on Cement & Cement Products, for Jul–Sep 2026",
-     "source": "s2"
-    }
-   ]
+   "kind": "howtoread",
+   "title": "A real case: UltraTech Cement, Jul–Sep 2026",
+   "text": "Domestic grey cement volumes rose {real.0} to {real.1}, capacity use was {real.2} against {real.3}, and EBITDA per tonne {real.4} (+{real.5}).",
+   "source": "s2"
   },
   {
    "kind": "sources",

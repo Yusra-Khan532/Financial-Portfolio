@@ -59,7 +59,7 @@ def _years(b: A._Base) -> List[_Point]:
         got = [x.line(top, i) for i in range(x.at["then"], x.at["now"] + 1)]
         every = None not in got and len(got) >= 3 and all((v > u) == (p > 0) for u, v in zip(got, got[1:]))
         t, be = y.times(top), "were" if word == "sales" else "was"
-        said = f"{word} in {y.last} {be} {t} the {y.first} figure" if t else f"{word} {F._moved(p)} {x.by(top)} from {y.first} to {y.last}"
+        said = f"{word} in {y.last} {be} {t} the {y.first} figure" if t else f"{word} {y.moved(top, True)}"
         out.append(_Point(p > 0, 6 if t else 4, "sales", f"{said[0].upper() + said[1:]}{', and ' + ('grew' if p > 0 else 'fell') + ' every year' if every else ''}.", said))
     if x.kind != "company":
         return out
@@ -76,12 +76,11 @@ def _years(b: A._Base) -> List[_Point]:
             said = f"operating margin rose to {x.c('opm')} in {y.last}, from {x.c('opm', 'then')} in {y.first}"
             out.append(_Point(True, 3.8, "margin over the years", f"Its {said}.", said))
     debt, op = x.v("debt"), x.v("op")
-    if A.unsure_debt(b.who):                               # gold on loan may stand outside it: the amounts, and nothing concluded
-        if debt and x.v("debt", "then") and debt >= 2 * x.v("debt", "then"):
-            out.append(_Point(False, 2, "debt", f"Borrowings were {x.c('debt')} in {y.last}, and {x.c('debt', 'then')} in {y.first}."))
-    elif debt is not None and op and op > 0 and debt >= 3 * op:
+    if debt is not None and op and op > 0 and debt >= 3 * op and not A.unsure_debt(b.who):
         said = f"it owed {x.c('debt')} at the end of {y.last}, against an operating profit of {x.c('op')} in the year"
         out.append(_Point(False, 5.5, "debt", said[0].upper() + said[1:] + ".", said))
+    if y.owes_faster():
+        out.append(_Point(False, 3, "debt", f"Borrowings grew faster than sales: from {x.c('debt', 'then')} to {x.c('debt')}, while sales {y.moved('rev', True)}."))
     if (x.v("np") or 0) < 0:
         out.append(_Point(False, 8, "loss", f"It made a net loss of {x.size('np')} in {y.last}.", f"its net loss of {x.size('np')} in {y.last}"))
     return out
@@ -263,7 +262,7 @@ def advice(who: Dict[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
     tries = [" ".join(t for t in (f, p, a) if t) for p in dict.fromkeys((price, short_price)) for a in (against or [""]) for f in (fors or [""])]
     tries += [" ".join(t for t in (p, a) if t) for p in dict.fromkeys((price, short_price)) for a in (against or [""])] + fors + against
     verdict = next((f"{lead}{t}{last}" for t in tries if t and D.words_in(f"{lead}{t}{last}", room) <= F.VERDICT_WORDS), f"{lead}What stands for {name} and what stands against it are below.{last}")
-    sides = {"kind": "twosides", **{side: {"title": title, "points": [t for _, t in got], **({} if got else {"emptyWhy": "Nothing stood out here in the years and the quarter FinLit holds."})}
+    sides = {"kind": "twosides", **{side: {"title": title, "points": [t for _, t in got], **({} if got else {"emptyWhy": A.NOTHING})}
                                     for side, title, got in (("left", "What stands for it", left), ("right", "What stands against it", right))}}
     depends = _depends(b, [p for p, _ in right], pe, held)
     blocks = {"table": table, "twosides": sides, "points": {"kind": "points", "title": "What the decision depends on", "items": depends}, "watch": b.watch(who.get("next")),

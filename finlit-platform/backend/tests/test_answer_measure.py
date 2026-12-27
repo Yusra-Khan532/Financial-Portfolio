@@ -49,9 +49,13 @@ def test_every_company_gives_a_sound_document(sym, q):
 
 def test_the_answer_leads_with_the_measure_and_carries_the_reason_the_report_gives():
     doc = of(WHY, "DIXON")
-    assert first(doc) == ("Dixon makes smartphones, televisions, lighting and appliances for other brands. Its operating margin was 2.7% in the Sep 2026 quarter, against 3.8% a year earlier. "
-                          "It was between 3.5% and 4.4% in every year from FY21 to FY26.")
-    said = [i["text"] for i in block(doc, "quote")["items"]]
+    # a "why" is answered in line one, by the reason; our own reports are told, never quoted (both asked for on 27 Dec 2026, before this file was merged)
+    assert first(doc) == ("Dixon makes smartphones, televisions, lighting and appliances for other brands. Contract makers earn a few paise in the rupee. "
+                          "Its operating margin was 2.7% in the Sep 2026 quarter, against 3.8% a year earlier.")
+    assert block(doc, "quote") is None
+    told = next(b for b in doc["blocks"] if b.get("title") == "What lies behind the margin")
+    said = [D.said(i["claim"], doc["cells"]) for i in told["items"]]
+    assert all(i["source"] in {s["id"] for s in block(doc, "sources")["items"]} for i in told["items"])
     assert any("for other brands" in t and "thin" in t for t in said) and not any("Whirlpool" in t for t in said)
     assert [r["cells"]["when"]["text"] for r in block(doc, "table")["rows"]][-2:] == ["Sep 2025 quarter", "Sep 2026 quarter"]
 

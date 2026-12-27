@@ -911,9 +911,7 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
     # what FinLit's own industry report says lies behind this quarter, whole and dated, beside the company's own words
     behind = companywords.behind(words, q["ends"][q["i"]], most=2 if len(quotes) < 2 else 1)
     if behind:
-        blocks.setdefault("quote", {"kind": "quote", "items": []})
-        blocks["quote"]["title"] = "What lies behind the quarter"        # type: ignore[index]
-        blocks["quote"]["items"] += [{"text": w["text"], "speaker": f"FinLit's report on {w['report']}, {D.day(w['date'])}", "source": companywords.sourced(d, w)} for w in behind]        # type: ignore[index]
+        blocks["told"] = companywords.told(d, "What lies behind the quarter", [("", w) for w in behind])          # our own report: told, not quoted
     # the reason: the company's own words, else a volume it files, else plainly that the figures do not show it
     volume = next((m for m in measures if VOLUME.search(m["label"]) and (x.d.cells.get(f"{m['key']}.chg") or {}).get("unit") == "pct"), None)
     for f in found:
@@ -929,6 +927,8 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
     blocks["twosides"] = _sides(x, found, sides)
     blocks["chart"] = _chart(x)
     title, term, term_name, text = METHOD["loss" if kind == "company" and (x.v("np") or 0) < 0 else kind]
+    if kind == "company" and x.v("op") is None:            # no margin to read: an insurer, or a kind of business FinLit cannot name
+        title, term, term_name, text = "How to read this quarter", "net-profit", "Net profit", "Set the profit beside the same quarter a year earlier, then look at tax and at one-off items before trusting the change."
     blocks["howtoread"] = {"kind": "howtoread", "title": title, "text": text, "source": d.source(f"FinLit Glossary: {term_name}", link=f"/glossary/{term}")}
     look = {f.watch: f.why for f in reversed(found) if f.watch}                       # the strongest finding's reason stands
     order = list(dict.fromkeys([f.watch for f in found if f.watch and not f.good] + [f.watch for f in found if f.watch and f.good]))
@@ -943,7 +943,7 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
     asks = [f.ask for f in found if f.ask and not f.good] + [f.ask for f in found if f.ask]
     follow = list(dict.fromkeys(asks))[:1] + [f"How has {whose(name)} net profit changed over five years?", f"How is {name} valued against its own history?"]
     verdict = _verdict(name, x, found, moved[1] if moved and (moved[0]["total"] and x.d.cells["pbt.eff"]["value"] > 0) == ((x.v("np") or 0) > (x.v("np", str(x.main)) or 0)) else "")
-    body = [blocks[k] for k in BLOCKS["results"] if blocks.get(k)]
+    body = [blocks[k] for kind_ in BLOCKS["results"] for k in ((kind_, "told") if kind_ == "quote" else (kind_,)) if blocks.get(k)]
     return {"v": D.VERSION, "type": "results", "subject": {"kind": "company", "id": sym, "name": name}, "private": False, "cells": d.cells,
             "blocks": [{"kind": "verdict", "text": verdict}, {"kind": "scope", "text": text + "."}, *body, {"kind": "sources", "items": d.sources},
                        {"kind": "followups", "items": [{"text": t} for t in follow[:3]]}]}

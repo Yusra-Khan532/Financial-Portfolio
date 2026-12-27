@@ -1368,8 +1368,8 @@
    "basis": "consolidated",
    "source": "s4",
    "signed": true,
-   "display": "−₹55.8 crore",
-   "short": "−55.8",
+   "display": "−₹56.0 crore",
+   "short": "−56.0",
    "derived": {
     "formula": "the other quarter less this quarter: a rise in a cost takes from profit",
     "op": "difference",
@@ -1385,8 +1385,8 @@
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s4",
-   "display": "₹55.8 crore",
-   "short": "55.8",
+   "display": "₹56.0 crore",
+   "short": "56.0",
    "derived": {
     "formula": "the size of the amount",
     "op": "size",
@@ -1454,8 +1454,8 @@
    "basis": "consolidated",
    "source": "s4",
    "signed": true,
-   "display": "−₹1,315 crore",
-   "short": "−1,315",
+   "display": "−₹1,314 crore",
+   "short": "−1,314",
    "derived": {
     "formula": "this quarter less the other quarter",
     "op": "difference",
@@ -1471,8 +1471,8 @@
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s4",
-   "display": "₹1,315 crore",
-   "short": "1,315",
+   "display": "₹1,314 crore",
+   "short": "1,314",
    "derived": {
     "formula": "the size of the amount",
     "op": "size",
@@ -2196,8 +2196,8 @@
    "basis": "consolidated",
    "source": "s6",
    "signed": true,
-   "display": "+₹62.5 crore",
-   "short": "+62.5",
+   "display": "+₹63.0 crore",
+   "short": "+63.0",
    "derived": {
     "formula": "the other quarter less this quarter: a rise in a cost takes from profit",
     "op": "difference",
@@ -2213,8 +2213,8 @@
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s6",
-   "display": "₹62.5 crore",
-   "short": "62.5",
+   "display": "₹63.0 crore",
+   "short": "63.0",
    "derived": {
     "formula": "the size of the amount",
     "op": "size",
@@ -2256,6 +2256,30 @@
      "c.pbt.eff"
     ]
    }
+  },
+  "say0.0": {
+   "value": "₹20,454 crore",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s9",
+   "display": "₹20,454 crore"
+  },
+  "say0.1": {
+   "value": "+5.1%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s9",
+   "display": "+5.1%"
+  },
+  "say0.2": {
+   "value": "27%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s9",
+   "display": "27%"
   }
  },
  "blocks": [
@@ -2610,15 +2634,10 @@
    ]
   },
   {
-   "kind": "quote",
+   "kind": "howtoread",
    "title": "What lies behind the quarter",
-   "items": [
-    {
-     "text": "ITC's revenue includes the cigarette excise from 1 Feb 2026: net revenue was ₹20,454 Cr (+5.1%) and cigarette segment profit fell 27%, the company said.",
-     "speaker": "ITC: FinLit's report on Fast Moving Consumer Goods, 20 Dec 2026",
-     "source": "s9"
-    }
-   ]
+   "text": "ITC's revenue includes the cigarette excise from 1 Feb 2026: net revenue was {say0.0} ({say0.1}) and cigarette segment profit fell {say0.2}, the company said.",
+   "source": "s9"
   },
   {
    "kind": "howtoread",

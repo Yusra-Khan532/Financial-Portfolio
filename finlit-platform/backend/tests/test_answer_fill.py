@@ -326,7 +326,7 @@ def test_the_parts_add_up_to_the_change(sym):
 
 def test_the_largest_part_leads_the_verdict():
     m = verdict(results("MARUTI"))
-    assert "Lower other income took away the most: \u20b9533 crore of the \u20b91,122 crore fall in profit before tax." in m
+    assert "Lower other income took away the most: \u20b9532 crore of the \u20b91,122 crore fall in profit before tax." in m          # 946 less 414, the two as the table shows them
     assert m.count(". ") == 1 and points(results("MARUTI"), "right")[0].startswith("Sales rose but operating profit fell")      # two sentences; the third opens the points
     assert points(results("MARUTI"), "right")[1].startswith("Less came from other income")
     assert "more than the whole \u20b9434 crore rise in the loss before tax" in verdict(results("IDEA"))

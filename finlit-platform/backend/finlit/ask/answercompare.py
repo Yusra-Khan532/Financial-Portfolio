@@ -660,7 +660,7 @@ def compare(who: Sequence[Dict[str, Any]], question: str = "", next_dates: Optio
         blocks["chart"] = picture
     behind = [(s, w) for s in sides for w in W.behind(s.told, (s.q or {})["ends"][(s.q or {})["i"]], ("profit",), 1)][:3]
     if behind:                                            # what FinLit's own reports say lies behind each one's quarter
-        blocks["quote"] = {"kind": "quote", "title": "What lies behind the quarter", "items": [{"text": w["text"], "speaker": f"{s.short}: FinLit's report on {w['report']}, {D.day(w['date'])}", "source": W.sourced(doc, w)} for s, w in behind]}
+        blocks["told"] = W.told(doc, "What lies behind the quarter", [(s.short, w) for s, w in behind])          # our own report: told, not quoted
         for i in points:
             if any(i["claim"].startswith(s.short + ":") for s, _ in behind) and F.UNKNOWN in i.get("meaning", ""):
                 i["meaning"] = i["meaning"].replace(F.UNKNOWN, "what lies behind it is below")
@@ -669,5 +669,5 @@ def compare(who: Sequence[Dict[str, Any]], question: str = "", next_dates: Optio
     names = " and ".join(s.name for s in sides[:2])
     return {"v": D.VERSION, "type": "comparison", "private": False, "subject": {"kind": "companies", "id": ",".join(s.sym for s in sides), "name": names if len(sides) == 2 else
                                                                                ", ".join(s.name for s in sides)}, "cells": doc.cells,
-            "blocks": [{"kind": "verdict", "text": verdict}, {"kind": "scope", "text": scope}, *[blocks[k] for k in BLOCKS["comparison"] if k in blocks],
+            "blocks": [{"kind": "verdict", "text": verdict}, {"kind": "scope", "text": scope}, *[blocks[k] for kind_ in BLOCKS["comparison"] for k in ((kind_, "told") if kind_ == "quote" else (kind_,)) if blocks.get(k)],
                        {"kind": "sources", "items": doc.sources}, {"kind": "followups", "items": [{"text": t} for t in follow]}]}

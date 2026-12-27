@@ -53,10 +53,11 @@ def test_a_carried_sentence_has_every_figure_as_a_cell_with_the_report_as_its_so
 
 def test_the_results_carry_the_reason_the_report_holds():
     doc = F.results("ITC", "ITC", FIVE["ITC"], words=W.company_words("ITC", ALL))
-    assert D.validate(doc) == [] and "excise" in block(doc, "quote")["items"][0]["text"]
-    assert "FinLit's report on" in block(doc, "quote")["items"][0]["speaker"]
+    told = next(b for b in doc["blocks"] if b.get("title") == "What lies behind the quarter")          # told in the answer's words, not quoted (27 Dec 2026)
+    assert D.validate(doc) == [] and "excise" in str(told) and block(doc, "quote") is None and "\u201c" not in D.to_text(doc)
     assert "what lies behind it is below" in D.to_text(doc)
     assert block(F.results("ITC", "ITC", FIVE["ITC"], words=W.company_words("ITC")), "quote") is None
+    assert "excise" not in D.to_text(F.results("ITC", "ITC", FIVE["ITC"], words=W.company_words("ITC")))
 
 
 @pytest.mark.parametrize("make", [A.overview, A.change])
@@ -115,6 +116,7 @@ async def test_no_paid_sentence_reaches_a_free_answer_even_after_a_paid_one(monk
     words = W.company_words("DIXON", ALL)
     free = {w["text"] for w in [*W.company_words("DIXON")["said"], *W.company_words("DIXON")["beside"]]}
     paid = {w["text"] for w in [*words["said"], *words["beside"], words["does"]]} - free
+    paid |= {re.sub(r"\bCr\b", "crore", t) for t in paid}          # a report's sentence told in an answer writes its amounts out
     for q in ("Tell me about Dixon", "How were Dixon's latest results?", "How has Dixon changed over five years?", "Why has Dixon's margin been so low?", "Should I buy Dixon?"):
         full = D.to_text(await S.build(About(), q, levels=ALL))
         for levels in ({}, {"levels": ("free",)}):

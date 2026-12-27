@@ -1,6 +1,7 @@
 """One company over time (ask/answerabout.py): overview, change and lately, on the figures and filings the site served on 27 Dec 2026."""
 import copy
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -125,3 +126,32 @@ def test_no_document_without_years():
     assert A.overview(w) is None and A.change(w) is None and A.lately(w, TODAY) is not None
     w["fin"] = None
     assert A.lately(w, TODAY) is None
+
+
+# ------------------------------------------------------------------------------------------------ "nothing stood out" is never said of a table that says otherwise
+def test_borrowings_that_outgrew_sales_and_a_margin_under_its_best_year_are_always_told():
+    weaker = block(A.change(who("TITAN")), "twosides")["right"]
+    assert "emptyWhy" not in weaker
+    doc = A.change(who("TITAN"))
+    said = [D.said(p, doc["cells"]) for p in weaker["points"]]
+    assert said[0] == "Borrowings grew faster than sales. They went from \u20b9164 crore to \u20b911,378 crore, while sales grew to 4.0 times the FY21 figure."
+    assert said[1] == "Its operating margin is well under its best year. It was 9.5% in FY26, against 12.0% in FY23."
+    over = A.overview(who("TITAN"))
+    assert any("\u20b911,378 crore" in D.said(p, over["cells"]) for p in block(over, "twosides")["right"]["points"])
+
+
+@pytest.mark.parametrize("sym", NAMES)
+def test_nothing_stood_out_is_said_only_when_no_row_was_lower(sym):
+    for make in (A.change, A.overview):
+        doc = make(who(sym))
+        sides = block(doc, "twosides")
+        if sides and sides["right"].get("emptyWhy") == A.NOTHING:
+            assert not A._slipped(A._Years(who(sym)))
+
+
+def test_one_form_for_a_rise_everywhere():
+    for sym in ("TITAN", "DIXON", "ETERNAL"):
+        for make in (A.change, A.overview):
+            text = D.to_text(make(who(sym)))
+            assert not re.search(r"(?:rose|grew) (?:[2-9]\d\d|\d,\d{3})\.\d%[^.]*FY2\d to FY26", text) and "small base" not in text, sym
+    assert "went from \u20b94,192 crore to \u20b954,364 crore" in D.to_text(A.change(who("ETERNAL")))
