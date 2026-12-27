@@ -203,7 +203,7 @@ class _Maker:
 
     def add(self, slot: str, kind: str, text: str, cells: Sequence[str], base: str, lead: bool = True) -> None:
         m = _measure(base)
-        if kind == "short" and m in ONE_OFF:
+        if kind == "short" and (m in ONE_OFF or m in ("taxs", "ois", "fins", "cov")):     # a ratio of two lines does not lead
             return                                               # a short phrase is for line one, which a one-off line never leads
         self.out[slot] = Offer(slot, kind, text, list(cells), m, self.who.get(_company_key(base), ""), lead and m not in ONE_OFF)
 
@@ -215,7 +215,7 @@ class _Maker:
     def level(self, cid: str) -> None:
         base, w = _base(cid)
         c = self.cells[cid]
-        if (c.get("derived") or {}).get("op") not in (None, "sum") or c.get("unit") == "text" or not isinstance(c.get("value"), (int, float)):
+        if (c.get("derived") or {}).get("op") not in (None, "sum", "share") or c.get("unit") == "text" or not isinstance(c.get("value"), (int, float)):
             return
         at, who = when(c.get("period")), self.subject(base)
         if not at or not who:
@@ -239,7 +239,8 @@ class _Maker:
     def versus(self, base: str, early: str) -> None:
         now, then = f"{base}.now", f"{base}.{early}"
         a, b = self.cells.get(now), self.cells.get(then)
-        if not a or not b or a.get("derived") or b.get("derived") or a.get("unit") != b.get("unit") or a.get("basis") != b.get("basis"):
+        level = lambda c: (c.get("derived") or {}).get("op") in (None, "share")          # noqa: E731  (a margin is a level too)
+        if not a or not b or not level(a) or not level(b) or a.get("unit") != b.get("unit") or a.get("basis") != b.get("basis"):
             return
         x, y = a.get("value"), b.get("value")
         if not isinstance(x, (int, float)) or not isinstance(y, (int, float)):
@@ -625,3 +626,27 @@ def listing(doc: Dict[str, Any], names: Optional[Dict[str, str]] = None) -> Tupl
                                                                       "timeline": "what happened when", "definition": "a definition"}.get(b["kind"], b["kind"])
         menu.append(f"{{b:{name}}}  {b['kind']}: {title}")
     return figs, menu
+
+
+# what a question asks about, as the lines a document names (line one must be of one of them; every one must be answered)
+_ASKS = (("npm", r"\bnet (?:profit )?margins?\b"), ("opm", r"\b(?:operating |ebitda )?margins?\b"), ("np", r"\b(?:net )?profits?\b|\bearnings\b|\bpat\b"),
+         ("op", r"\boperating profit\b|\bebitda\b"), ("rev", r"\brevenues?\b|\bsales\b|\bturnover\b|\btop ?line\b"),
+         ("debt", r"\bdebt\b|\bborrow\w*\b"), ("oi", r"\bother income\b"), ("fin", r"\binterest (?:cost|paid|expense)s?\b"),
+         ("exp", r"\b(?:expenses|costs)\b"), ("tax", r"\btax\b"), ("eps", r"\beps\b|\bearnings per share\b"))
+
+
+def asked_lines(question: str) -> List[str]:
+    """The lines a question names ("why did Dixon's profit fall?" -> ["np"]); [] when it names none ("how did Titan do?"), and then any line may
+    lead. A margin named with "net" is the net margin, not also the operating one."""
+    q = " ".join(str(question or "").lower().split())
+    out: List[str] = []
+    for key, rx in _ASKS:
+        m = re.search(rx, q)
+        if not m:
+            continue
+        if key == "opm" and "npm" in out and not re.search(r"\b(?:operating|ebitda) margin", q):
+            continue
+        if key == "np" and re.search(r"\b(?:operating|gross) profit\b", q) and not re.search(r"\bnet profit\b|\bprofits? (?:rose|fell|grew)", q):
+            continue
+        out.append(key)
+    return out

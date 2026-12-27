@@ -51,7 +51,7 @@ from ..auth.routes import admin_ctx, fail, ip_of, limit, secure_ctx
 from ..auth.service import VIEW_AS_HEADER, Ctx, cookie_name, current
 from . import companies, pages, quota, routing, service, tools
 from . import answermeasure, answermix, answersend, answertopic, companyblock, evidence
-from . import chatdoc, linegate, writercheck
+from . import linegate, writercheck
 from .gateway import MemberGateway
 from . import nodata   # 21 Dec 2026: FinLit keeps no analysts' estimates (the fixed reply)
 from . import memory   # task #349 PR 2: question memory (stores what was asked; changes no answer)
@@ -340,6 +340,46 @@ async def advice_refusals(request: Request, days: int = 30, ctx: Ctx = Depends(a
                          "recent": [{**dict(r), "asked_at": r["asked_at"].isoformat()} for r in rows]}, headers=NO_STORE)
 
 
+async def slot_answer(request: Request, ctx: Ctx, gw: Any, question: str, doc: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """The outside writer chooses from the answer document and FinLit prints its choice (the coordinator's slot design, frame B, 27 Dec 2026;
+    ask/answerslots.py): line one's figure and the blocks, in its order. Any failure, a choice that cannot be built included, gives the document
+    as FinLit composed it. Only behind ASK_CITE, with the outside writer on (ai_outside) and a key; never for a private document."""
+    st = request.app.state.settings
+    if doc is None or not cite_on() or not any_key(st) or answerslots_private(doc):
+        return doc
+    from .. import ai_modes
+    store = request.app.state.store
+    await ai_modes.load(store.pool)
+    if not ai_modes.outside("ask"):
+        return doc
+    from . import answerslots
+    note = service.slot_note(*answerslots.listing(doc))
+    if not note:
+        return doc
+    cfg = await engines.setting(store.pool)
+    eng = engines.choose(st, cfg, ctx.user_id) or "claude"
+
+    async def quiet(event: str, data: Dict[str, Any]) -> None:   # nothing of the choice reaches the member: only the built answer does
+        return None
+    started = time.monotonic()
+    try:
+        result = await engines.answer(eng, st, cfg, gw, [{"role": "user", "content": f"{note}\n\nThe member's question: {question}"}], quiet, None,
+                                      st.ask_effort, client_for, allow_fallback=False, max_tokens=300)
+    except Exception:                                                # noqa: BLE001
+        log.warning("ask: the slot writer failed; the composed answer stands", exc_info=True)
+        await served(store, "slot_failed")
+        return doc
+    built, info = answerslots.compose(doc, str(result.get("text") or ""), answerslots.asked_lines(question))
+    log.info("ask: slot answer %s in %.1fs: %s", "built" if built else "not built", time.monotonic() - started, info)
+    await served(store, "slot_built" if built else "slot_composed")
+    return built or doc
+
+
+def answerslots_private(doc: Dict[str, Any]) -> bool:
+    from . import answerdoc
+    return answerdoc.is_private(doc)
+
+
 def with_document(handler):
     """The answer with its answer document beside the text when the new answers are on (ask/answersend.py); off, the handler's own response."""
     @functools.wraps(handler)
@@ -358,7 +398,8 @@ def with_document(handler):
                 asked, back = (asked, None) if asked != body.question.strip() else await carried(request, gw, asked, body)
                 asked = answermeasure.carried(asked, turns)       # "how does that compare with ...": on the measure asked before
                 asked = answermix.carried(asked, turns)           # "which sectors am I missing?": on the companies the member named before (B3)
-                return None if back else await answersend.build(gw, asked, body.symbol, request.app.state.store.pool, access_levels(doc_plan(ctx)))
+                doc = None if back else await answersend.build(gw, asked, body.symbol, request.app.state.store.pool, access_levels(doc_plan(ctx)))
+                return await slot_answer(request, ctx, gw, asked, doc)       # behind ASK_CITE: the outside writer chooses, FinLit prints
             finally:
                 await gw.aclose()
         return answersend.with_doc(resp, make)
@@ -957,12 +998,6 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 if not co_blocks:     # no company block: the Glossary meanings of the terms the question names, on their own
                     co_text.append(companyblock.render_terms(companyblock.terms_of(question)))
             card = "\n".join(cards + [t for t in co_text if t]) or None
-            # #2724 by id: the company blocks as a document of figures with ids and sentences with marks, listed with the question; the writer
-            # names figures by id, and each line is checked by them (ask/chatdoc, ask/citecheck). Only for the outside writer, behind ASK_CITE.
-            cdoc = chatdoc.build(co_blocks) if cite_on() and not local and kind == "question" and co_blocks else None
-            if cdoc is not None:
-                note = service.cite_note(*chatdoc.listing(cdoc))
-                card = "\n".join(x for x in (card, note) if x) or None
             # the block's figures count as read for the figure check (memory.tool_results_of), like the card they sit beside
             co_reads = [("get_company_block", {"symbol": b["symbol"]}, {"text": t, "error": False}) for b, t in zip(co_blocks, co_text)] + \
                 [("lookup_glossary", {}, {"text": t, "error": False}) for t in co_text[len(co_blocks):] if t]
@@ -1100,8 +1135,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             gate = None if checking else linegate.LineGate(
                 emit, lambda: memory.tool_results_of(messages, cards_now) + writercheck.conversation(messages, typed=[question]),
                 names=writer_names(memory.tool_results_of(messages, cards_now)), member=member_words(messages, question), fixed=FIXED_LINES,
-                general=lambda text: general_line_check(kind, list(want or named or []), memory.tool_results_of(messages, cards_now), text),
-                cite={"doc": cdoc, "names": writer_names(co_reads + memory.tool_results_of(messages, cards_now))} if cdoc is not None else None)
+                general=lambda text: general_line_check(kind, list(want or named or []), memory.tool_results_of(messages, cards_now), text))
             out_emit = gate or emit
             result = await engines.answer(eng, st, cfg, gw, messages, out_emit, prefetched, effort, client_for, budget=budget, spent=spent,
                                           max_tokens=room, on_failure=heard)
@@ -1171,11 +1205,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 why = "working_note"
                 log.warning("ask: %s for %s ended as a working note only (stop=%s, %s words)", kind, body.symbol, result.get("stop"),
                             len((result.get("text") or "").split()))
-        gate_ = done_.get("gate") if done_ else None
-        if err is None and why is None and gate_ is not None and getattr(gate_, "uncited", False):
-            why = "uncited"                   # #2724 by id: the writer's first lines could not be tied to FinLit's figures; nothing was shown
-            log.warning("ask: %s for %s: the writer's first lines were not tied to FinLit's figures (%s)", kind, body.symbol, gate_.summary())
-        if err is not None or why in ("unfit", "declined", "slow", "empty", "working_note", "uncited"):
+        if err is not None or why in ("unfit", "declined", "slow", "empty", "working_note"):
             reads = memory.tool_results_of(pre.get("messages") or [], pre.get("cards") or [])
             who = list(pre.get("want") or early_want())
             try:
@@ -1816,8 +1846,9 @@ FIXED_LINES = (service.INCOMPLETE, service.CUT_SHORT, service.WITHDRAWN)
 
 
 def cite_on() -> bool:
-    """The writer names FinLit's figures by id and each line is checked by them (the coordinator, 27 Dec 2026, #2724 by id). Off unless the
-    server's settings say ASK_CITE=on; it applies only when the outside writer answers (ai_outside on)."""
+    """The outside writer answers by slots: it chooses from FinLit's answer document and FinLit prints the choice (slot_answer; the
+    coordinator's slot design, 27 Dec 2026). Off unless the server's settings say ASK_CITE=on; it applies only when the outside writer may
+    answer (ai_outside on)."""
     return os.environ.get("ASK_CITE", "off").strip().lower() == "on"
 
 

@@ -379,27 +379,6 @@ def stance_note(question: str) -> str:
             "above show; it is never a call to buy, sell or hold, never a price forecast, and it uses no other words (no bullish, bearish, buy or avoid).]")
 
 
-def cite_note(figures: List[str], sentences: List[str]) -> str:
-    """The note placed with a question when the writer names figures by id (the coordinator, 27 Dec 2026, #2724 by id; ask/chatdoc.listing gives
-    the two lists). Empty when FinLit read nothing to cite. The ids never reach the member: each "{id}" becomes the figure as shown and each
-    "[eN]" is taken out before anything is shown (ask/citecheck.member_text)."""
-    if not figures and not sentences:
-        return ""
-    head = ("[How to name FinLit's figures in this answer: write every figure below as its id in braces, for example {abc.np.q2fy27}; it is "
-            "replaced by the figure exactly as shown here, so never type a figure that is in this list. Put the period and the direction in your own "
-            "words around it (\"fell {abc.np.growth.size} to {abc.np.q2fy27}\"): a change is named by its \"size\" figure, never by a signed one. "
-            "Rest every sentence that says what a company, a person or a filing said or did, every cause, and every meaning of a term on the "
-            "sentence it comes from, by writing its mark at the end, for example [e2]; say a cause only where that sentence states it as a cause. "
-            "A figure not in this list may be written only if you read it with a tool in this answer, with its source. A line that cannot be "
-            "tied to this list or to a tool is left out.]")
-    parts = [head]
-    if figures:
-        parts.append("Figures (id, as shown, period, basis):\n" + "\n".join(figures))
-    if sentences:
-        parts.append("Sentences:\n" + "\n".join(sentences))
-    return "\n".join(parts)
-
-
 def slot_note(figures: List[str], blocks: List[str]) -> str:
     """The note placed with a question when the writer answers by slots (the coordinator, 27 Dec 2026, frame B; ask/answerslots.listing gives the
     two lists). The writer chooses and orders; FinLit prints every figure, reason and block. Empty when FinLit holds nothing to choose from."""
