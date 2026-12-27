@@ -502,13 +502,16 @@ def mend(quote: str, vocab: Dict[str, int]) -> str:
     return " ".join(out)
 
 
-def _notes(subject: str, question: str, seen: Sequence[str], heading: str) -> str:
+def _notes(subject: str, question: str, seen: Sequence[str], heading: str, whole: str = "") -> str:
     """What the call did not give of what was asked, said first in line one: the figure (MISSING), the second part of a two-part question (how
-    the capex plan is funded), and guidance where guidance was asked and the management's words on the subject are of the quarter alone."""
+    the capex plan is funded), and guidance where guidance was asked and the management's words on the subject are of the quarter alone.
+    "Didn't say how it's funded" is said only when the whole call (`whole`, every speaker) holds no word of funding at all (debt, cash flow,
+    borrowing, equity, accruals, funding): a word of it anywhere may be the answer FinLit did not take, so the clause is then left out."""
     out = []
     no_figure = subject in MISSING and not MISSING[subject][0](seen)
     funded = any(_FUNDS.search(t) and on_subject("capex", t) for t in seen)
-    if subject == "capex" and _ASKS_FUNDING.search(question) and not funded:
+    unsaid = not funded and not _ANY_FUNDING.search(whole or " ".join(seen))
+    if subject == "capex" and _ASKS_FUNDING.search(question) and unsaid:
         out.append(MISSING["capex"][1] + ", and didn't say how it's funded" if no_figure else "didn't say how its capex plan is funded")
     elif no_figure:
         out.append(MISSING[subject][1])
@@ -518,6 +521,7 @@ def _notes(subject: str, question: str, seen: Sequence[str], heading: str) -> st
 
 
 _FUNDS = re.compile(r"\b(?:fund(?:ed|ing|s)?|financ\w+|accruals?|debt|borrow\w*|equity|internal cash|cash flows?|QIP|rais(?:e|ed|ing))\b", re.I)
+_ANY_FUNDING = re.compile(r"\b(?:debt|cash ?flows?|borrow\w*|equity|accruals?|fund(?:ed|ing)|QIP|loans?)\b", re.I)
 _ASKS_FUNDING = re.compile(r"\bfund\w*|\bfinanc\w*|\bpa(?:y|id) for\b", re.I)
 _ASKS_GUIDANCE = re.compile(r"\bguid\w*|\boutlook\b|\bexpect\w*|\bforecast\w*|\bgoing forward\b", re.I)
 _FORWARD = re.compile(r"\b(?:will|expect\w*|guid\w*|target\w*|going forward|outlook|next (?:year|quarter|few)|should|likely|anticipat\w*|aim\w*|"
@@ -717,7 +721,7 @@ def company(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
     vocab = vocabulary(call.speakers.text)
     spoken = [p["quote"] for p in call.search(words, role)] if subject != "general" else []
     if not found and spoken:                               # the management spoke of it, but no sentence of theirs answers it on its own
-        lead = f"On {call.when()}, {F.whose(short)} management {_notes(subject, question, spoken, _subject(subject)[2]) or 'gave no answer on ' + heading + ' that stands on its own'}."
+        lead = f"On {call.when()}, {F.whose(short)} management {_notes(subject, question, spoken, _subject(subject)[2], call.speakers.text) or 'gave no answer on ' + heading + ' that stands on its own'}."
         return _close(d, who, "management", [{"kind": "verdict", "text": lead},
                                              {"kind": "scope", "text": f"{name}: {call.when()}, the whole transcript."}], src, short)
     if not found and subject != "general" and call.search(words, None):   # spoken of, but no sentence is surely the management's
@@ -736,7 +740,7 @@ def company(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
         p["quote"] = mend(p["quote"], vocab)
     lead_by, _ = _who(found[0]["name"], role, short, bool(found[0].get("opening")))
     seen = [p["quote"] for p in found] + [t for t in spoken if usable({"quote": t})]      # what the management said on the subject itself
-    notes = _notes(subject, question, seen, heading)
+    notes = _notes(subject, question, seen, heading, call.speakers.text)
     asked_word = _asked_word(subject, question)
     # the question's own word first: a sentence that judges it ("the festive season has been encouraging" on demand) is the answer, and the
     # figures beside it are its evidence

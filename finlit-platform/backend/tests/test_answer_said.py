@@ -487,3 +487,12 @@ def test_a_second_quote_with_a_figure_adds_only_the_figure_the_subject_asks_for(
         doc = S.company(_call([own + " " + other], {"demand": [{"point": "Rural demand for its biscuits stayed strong", "page": 3, "quote": own[10:]},
                                                                {"point": "Its rural reach widened", "page": 3, "quote": other[10:]}]}), q)
         assert (other[10:] in [i["text"] for i in blocks(doc, "quote")[0]["items"]]) is kept
+
+
+def test_didnt_say_how_its_funded_only_when_the_whole_call_holds_no_word_of_funding():
+    q = "What is Kappa's capex plan and how is it funded?"
+    plan = "Vikram Sen: We are adding new capacity with a second packing line at the Pune plant this year."
+    assert "didn't say how it's funded" in blocks(S.company(_call([plan]), q), "verdict")[0]["text"]
+    for elsewhere in ("Analyst One: What is the net debt at the end of the half?", "Asha Rao: Our return on equity improved again this half."):
+        lead = blocks(S.company(_call([plan, elsewhere]), q), "verdict")[0]["text"]
+        assert "funded" not in lead and lead.startswith("On the call of 28 Oct 2026 (Q2 FY27), Kappa's management gave no figure for its capex plan")
