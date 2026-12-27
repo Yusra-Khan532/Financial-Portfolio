@@ -31,7 +31,8 @@
  },
  "questions": [
   "Old or new tax regime: which is better for my salary and deductions?",
-  "How do I compare the two tax regimes?"
+  "How do I compare the two tax regimes?",
+  "How are dividends, interest and F&O profits taxed?"
  ],
  "ai_answers": [
   {
@@ -43,6 +44,11 @@
    "q": "How do I compare the two tax regimes?",
    "a": "Work the tax both ways: salary − ₹75,000 on the new slabs; salary − ₹50,000 − deductions on the old; rebates, then 4% cess.",
    "src": "From Old or new tax regime › The method · FinLit"
+  },
+  {
+   "q": "How are dividends, interest and F&O profits taxed?",
+   "a": "Dividends and interest are added to your other income and taxed at your slab rate, FinLit's Income tax and capital gains tax page shows; that page doesn't say how F&O profits are classed, so FinLit gives no rate for them.",
+   "src": "From Old or new tax regime › Questions people ask · FinLit"
   }
  ],
  "sections": [
@@ -110,11 +116,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on choosing between the regimes.",
-   "body_html": "<details class=\"kd-dd\" open><summary>Old or new tax regime: which is better for my salary and deductions?</summary><div><p>It depends on how large your deductions are, so work out the tax both ways: new-regime taxable income = salary − ₹75,000, on lower slabs with nil tax up to ₹12 lakh; old-regime taxable income = salary − ₹50,000 − deductions (80C, HRA, home-loan interest), on higher slabs. For a ₹15 lakh salary the two give the same tax when old-regime deductions total about ₹5.44 lakh; at ₹20 lakh, about ₹7.08 lakh; from ₹25 lakh up, about ₹8 lakh. With fewer deductions the new regime's tax is lower (FinLit's worked figures on 2026-27 rates, below 60, no surcharge). This is arithmetic, not tax advice.</p></div></details><details class=\"kd-dd\"><summary>How do I compare the two tax regimes?</summary><div><p>Take your salary, subtract ₹75,000 and apply the new slabs; then subtract ₹50,000 and all your deductions and apply the old slabs. Take away each regime's rebate if your taxable income is within its limit (₹12 lakh new, ₹5 lakh old), add 4% cess to both, and compare.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>Old or new tax regime: which is better for my salary and deductions?</summary><div><p>It depends on how large your deductions are, so work out the tax both ways: new-regime taxable income = salary − ₹75,000, on lower slabs with nil tax up to ₹12 lakh; old-regime taxable income = salary − ₹50,000 − deductions (80C, HRA, home-loan interest), on higher slabs. For a ₹15 lakh salary the two give the same tax when old-regime deductions total about ₹5.44 lakh; at ₹20 lakh, about ₹7.08 lakh; from ₹25 lakh up, about ₹8 lakh. With fewer deductions the new regime's tax is lower (FinLit's worked figures on 2026-27 rates, below 60, no surcharge). This is arithmetic, not tax advice.</p></div></details><details class=\"kd-dd\"><summary>How do I compare the two tax regimes?</summary><div><p>Take your salary, subtract ₹75,000 and apply the new slabs; then subtract ₹50,000 and all your deductions and apply the old slabs. Take away each regime's rebate if your taxable income is within its limit (₹12 lakh new, ₹5 lakh old), add 4% cess to both, and compare.</p></div></details><details class=\"kd-dd\"><summary>How are dividends, interest and F&amp;O profits taxed?</summary><div><p>Dividends and interest are added to your other income and taxed at your slab rate, FinLit's Income tax and capital gains tax page shows; that page doesn't say how F&O profits are classed, so FinLit gives no rate for them. For 2026-27 the new regime's slabs run from nil up to ₹4 lakh to 30% above ₹24 lakh, plus 4% cess, and a rebate makes tax nil up to ₹12 lakh of taxable income; the rebate covers tax at slab rates only. As a worked example on assumed figures, someone in the 30% slab receiving ₹50,000 of dividends pays ₹15,000 plus cess, about ₹15,600. What F&O traders do see on that page is the securities transaction tax: from 1 Apr 2026 it is 0.05% on futures, 0.15% on option premium and 0.15% on exercised options. What to watch: the 2027-28 Budget on 1 Feb 2027.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 173
+   "words": 326
   },
   {
    "no": 6,

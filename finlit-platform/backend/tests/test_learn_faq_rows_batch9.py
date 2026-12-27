@@ -25,8 +25,20 @@ ROWS = [
     ("CUR-19", "B42", "How do interest-rate differences between India and the US affect the rupee?", "Interest-rate differences affect the rupee"),
     ("MAC-19", "B72", "What happens to emerging markets when US bond yields rise?", "When US bond yields rise, emerging markets"),
     ("MAC-21", "B42", "How would oil at $120 a barrel affect inflation and growth?", "Oil at $120 a barrel pushes up prices and slows growth"),
+    ("ALT-04", "B60", "What are small and medium REITs and fractional ownership platforms, and how are they regulated?", "Small and medium REITs (SM REITs) are SEBI-registered trusts"),
+    ("BNK-16", "B49", "Is my bank deposit insured, and up to how much?", "covered by the Deposit Insurance and Credit Guarantee Corporation (DICGC) up to ₹5 lakh"),
+    ("DEA-18", "B93", "How do tender-offer and open-market buybacks differ, and how are they taxed now?", "A tender-offer buyback takes shares from all holders in proportion"),
+    ("PFT-18", "B82", "How are dividends, interest and F&O profits taxed?", "Dividends and interest are added to your other income and taxed at your slab rate"),
+    ("REG-06", "B84", "What is the difference between a SEBI-registered investment adviser and a research analyst?", "A SEBI-registered investment adviser gives advice"),
 ]
 FACTS = {
+    "ALT-04": ["at least ₹50 crore and less than ₹500 crore", "as amended up to 15 Oct 2026", "at least ₹10 lakh", "at least 200 unitholders", "regulation 26N"],
+    "BNK-16": ["principal and interest together", "same right and capacity", "foreign banks' branches", "within 90 days", "97.4%", "39.7%",
+               "(DICGC Annual Report 2025-26)"],
+    "DEA-18": ["from 1 Apr 2025 to 31 Jul 2026", "from 1 Aug 2026", "less than 15% of the company's paid-up capital and free reserves",
+               "as amended up to 6 Jul 2026", "announced in the Budget of 1 Feb 2026", "about 30% in effect for non-corporate promoters"],
+    "PFT-18": ["that page doesn't say how F&O profits are classed, so FinLit gives no rate for them", "about ₹15,600", "0.05% on futures"],
+    "REG-06": ["as amended up to 25 Nov 2025", "trading calls are not investment advice", "as amended up to 10 Oct 2026", "1,119", "2,510"],
     "BND-05": ["FinLit has no estimate of it", "about 0.8 points", "but no term premium"],
     "BNK-11": ["(15 − 6) ÷ (12 − 6) = 1.5 times book", "(10 − 6) ÷ (12 − 6) = 0.67 times", "provision coverage ratio"],
     "EDU-08": ["about ₹5.66 lakh against ₹7.01 lakh", "about ₹1.36 lakh before tax"],
@@ -43,10 +55,15 @@ FACTS = {
 SOURCES = {
     "B72": ["Annual Report 2025-26, Chapter 6", "India's foreign exchange reserves, week to 4 Dec 2026 (RBI data)"],
     "B42": ["monthly crude prices and import data"],
+    "B49": ["FAQs for depositors"],
+    "B60": ["Real Estate Investment Trusts Regulations, 2014, as amended up to 15 Oct 2026"],
+    "B84": ["Investment Advisers Regulations, 2013, as amended up to 25 Nov 2025", "Research Analysts Regulations, 2014, as amended up to 10 Oct 2026"],
 }
 LINKS = {
     "B72": ["Chapter%2006.pdf", "newsonair.gov.in"],
     "B42": ["https://ppac.gov.in"],
+    "B49": ["https://www.dicgc.org.in/FAQs"],
+    "B84": ["1792127227860.pdf"],
 }
 ALL = REWRITES + ROWS
 
