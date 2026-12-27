@@ -174,6 +174,8 @@ def followups_for(question: str, shown: Sequence[str] = (), glossary_term: Optio
             return
         if _same_question(x, question) or any(_same_question(x, y) for y in out):
             return
+        if _LEANING.match(x):               # "How is it different from the Nifty 50?": its "it" points at nothing once it stands alone
+            return
         out.append(x)
     for rx, qs in FOLLOWUPS:
         if rx.search(question or ""):
@@ -182,6 +184,12 @@ def followups_for(question: str, shown: Sequence[str] = (), glossary_term: Optio
     for line in shown:
         for m in _FAQ_ASKED.finditer(line or ""):
             add(m.group(1))
+    for line in shown:                       # the page's other FAQ questions, as written there (FinLit answers each word for word)
+        if len(out) >= 3:
+            break
+        if _FAQ_ASKED.search(line or ""):
+            for x in faq_questions(_LINK.search(line).group(1) if _LINK.search(line) else ""):
+                add(x)
     if glossary_term:
         add(f"What is {re.sub(r'\s*\([^)]*\)', '', glossary_term).strip()}?")
     return out[:3]
@@ -491,6 +499,27 @@ _DETAILS = re.compile(r"<summary>(.{3,300}?)</summary>\s{0,20}<div>(.{1,8000}?)<
 
 def _plain_html(text: str) -> str:
     return " ".join(html_lib.unescape(re.sub(r"<[^>]{0,500}>", " ", str(text or ""))).split())
+
+
+_LEANING = re.compile(r"\S{1,20}(?: [a-z][\w'-]{0,20}){0,6}? (?:it|its|they|their|them|this|these|that|those|he|she)\b")
+
+
+def faq_questions(link: str) -> List[str]:
+    """The questions a Learn page's FAQ section answers, in the page's order, read off the section the link points at (its "<summary>" lines),
+    for follow-ups FinLit answers word for word; [] for no such section. Pure apart from the Learn pack: tested."""
+    if not link or "/learn/" not in link or "#" not in link:
+        return []
+    path = "/" + link.split("finlitventures.com/", 1)[-1].split("#")[0].split("?")[0].lstrip("/")
+    anchor = link.split("#", 1)[1]
+    try:
+        from ..learn import pack
+    except Exception:
+        return []
+    for did, v in sorted(_learn_paths().get(path, ()), key=lambda x: x[1] != ("full" if "view=full" in link else "quick")):
+        sec = next((x for x in (pack.doc(did, v) or {}).get("sections") or [] if x.get("key") == anchor), None)
+        if sec is not None:
+            return [_plain_html(q) for q, _ in _DETAILS.findall(str(sec.get("body_html") or ""))]
+    return []
 
 
 def faq_whole(link: str, text: str) -> Optional[str]:

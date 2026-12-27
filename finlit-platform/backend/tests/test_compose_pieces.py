@@ -97,7 +97,7 @@ PAGE = {"path": "/learn/economy/vega-rates", "sections": [
     {"key": "one", "title": "One row", "body_html": "<table><tr><td>Only</td><td>row</td></tr></table>"},
     {"key": "faq", "title": "Questions people ask", "body_html": '<details class="kd-dd" open><summary>What is the Vega rate?</summary><div><p>The'
      ' rate at which Vega Central Bank lends to banks overnight, 3.1% from 4 Dec 2026. It moved 0.25 points, the first move this year.</p></div>'
-     '</details><details class="kd-dd"><summary>Why does the Vega rate matter?</summary><div><p>The rate at which Vega Central Bank lends sets'
+     '</details><details class="kd-dd"><summary>When does Vega Central Bank meet next?</summary><div><p>The rate at which Vega Central Bank lends sets'
      ' what banks charge, so loans &amp; deposits follow it within weeks.</p></div></details>'}]}
 VEGA = "- The Vega rate is 3.1%. (FinLit Learn: Vega rates › Where each bank puts it · 24 Dec 2026, finlitventures.com/learn/economy/vega-rates#est)"
 
@@ -164,7 +164,7 @@ def test_a_cut_faq_line_carries_its_whole_answer_from_the_learn_pack(pack):
 
 @pytest.mark.parametrize("link, text", [
     (FAQ_LINK, WHOLE),                                                                          # not cut: kept as it is
-    (FAQ_LINK, "**Why does the Vega rate matter?** The rate at which Vega Central Bank lends to banks overnight, 3.1%…"),   # another question
+    (FAQ_LINK, "**When does Vega Central Bank meet next?** The rate at which Vega Central Bank lends to banks overnight, 3.1%…"),   # another question
     (FAQ_LINK, "**What is the Vega rate?** The rate at which Udaan Reserve lends to banks…"),                               # not its start
     (FAQ_LINK, "**What is the Vega rate?** The rate at…"),                                                                  # too little to tell
     ("finlitventures.com/learn/economy/vega-rates#est", CUT),                                   # another section
@@ -176,3 +176,22 @@ def test_no_whole_answer_unless_the_cut_text_is_its_start_under_the_same_questio
 def test_the_entities_of_the_pack_are_read_as_text_and_an_unbold_cut_line_is_matched_on_its_answer(pack):
     got = explain.faq_whole(FAQ_LINK, "The rate at which Vega Central Bank lends sets what banks charge, so loans & deposits…")
     assert got == "The rate at which Vega Central Bank lends sets what banks charge, so loans & deposits follow it within weeks."
+
+
+def test_a_learn_page_s_faq_questions_are_read_in_the_page_s_order(pack):
+    assert explain.faq_questions(FAQ_LINK) == ["What is the Vega rate?", "When does Vega Central Bank meet next?"]
+    assert explain.faq_questions("finlitventures.com/learn/economy/vega-rates#est") == []
+    assert explain.faq_questions("finlitventures.com/learn/economy/other#faq") == [] and explain.faq_questions("") == []
+
+
+def test_follow_ups_take_the_page_s_other_faq_questions_never_the_one_asked(pack):
+    line = "- " + CUT + " (FinLit Learn: Vega rates › Questions people ask › What is the Vega rate? · 24 Dec 2026, " + FAQ_LINK + ")"
+    got = explain.followups_for("Who sits on the Vega board?", [line])
+    assert got == ["What is the Vega rate?", "When does Vega Central Bank meet next?"]           # the cite's own question, then the page's next one
+    assert explain.followups_for("What is the Vega rate?", [line]) == ["When does Vega Central Bank meet next?"]   # never the one asked
+
+
+@pytest.mark.parametrize("q", ["How is it different from the Vega 50?", "Is it cheaper than the Vega 50?", "What does this mean for my holding?"])
+def test_a_follow_up_leaning_on_a_pronoun_is_never_offered(q):
+    assert explain.followups_for("Where did the Vega 50 close?", [f"- Closed at 100. (FinLit Learn: Vega › Questions people ask › {q} · 24 Dec "
+                                                                  "2026, finlitventures.com/learn/x#faq)"]) == []
