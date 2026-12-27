@@ -63,6 +63,8 @@ def on_topic(question: str, answer: str, named: str = "") -> float:
     scheme the page is about, for a question that says "the company" or "this fund" (the serve path knows it; the head-to-head asks without a
     page). Pure: tested."""
     question, answer, named = _plain(question), _plain(answer), _plain(named)
+    if comparison_unanswered(question, answer):
+        return 0.0            # a reply about one side of a comparison does not answer it (the comparisons follow-up)
     best = 0.0
     both = both_stand(question, answer)
     for line in _body(answer):
@@ -357,6 +359,8 @@ def direct_of(question: str, first: str) -> float:
     lead = _SENTENCE.split(first.strip(), maxsplit=1)[0]          # the lead is the first sentence: a paragraph matches words by chance
     if _NOT_LEAD.search(lead) or _NOT_LEAD.search(first.strip()) or len(_TABLE_RUN.findall(lead)) >= 2 or _assumes_a_name(question, lead):
         return 0.0
+    if comparison_unanswered(question, first):
+        return 0.0
     return _score(question, lead, both_compared=both_stand(question, first))
 
 
@@ -364,6 +368,42 @@ def both_stand(question: str, reply: str) -> bool:
     """Whether the reply names both things the question compares, each standing together (stands_together) somewhere in it. Pure: tested."""
     seqs = compared_seqs(question)
     return len(seqs) >= 2 and all(stands_together(seq, reply) for seq in seqs[:2])
+
+
+# The comparisons follow-up (the coordinator, 27 Dec 2026): a comparison is answered only by a reply where BOTH things stand, on every
+# comparison, not only on generic words ("bond and debenture" against a line on bond yields; "promoter holding and public holding" against one
+# company's promoter holding). A side that is a period ("this year and last year") or the peer group ("with its peers") is no second thing a
+# reply names; neither is checked.
+_PERIOD_SIDE = {"last", "previous", "prior", "earlier", "year", "quarter", "month", "week", "ago", "before", "today", "now", "then", "fy", "q1",
+                "q2", "q3", "q4", "h1", "h2"}
+_PEER_SIDE = {"peer", "rival", "competitor", "industry", "sector", "market", "index", "nifty", "sensex", "other", "average", "benchmark"}
+
+
+def _side_core(seq: list, left: bool) -> list:
+    """The words of one compared thing that a reply must name together: its last two for the first thing ("choose a fixed rate" → fixed rate),
+    its first two for the second ("floating rate loan" → floating rate; "Tata Motors on growth" → tata motor)."""
+    return seq[-2:] if left else seq[:2]
+
+
+def _side_stands(question: str, seq: list, reply: str, left: bool) -> bool:
+    core = _side_core(seq, left)
+    if stands_together(core, reply):
+        return True
+    names = {w.lower() for w in _NAME.findall(question or "")} - _NOT_NAME
+    named = [w for w in core if w in names and w not in _GENERIC_SUBJECT]
+    return bool(named) and any(w in _tokens(reply) for w in named)     # a company named by one of its words ("Maruti" for Maruti Suzuki)
+
+
+def comparison_unanswered(question: str, reply: str) -> bool:
+    """True when the question compares two things and the reply does not name both, each standing together (a company by a word of its
+    name); False when it compares nothing, or one side is a period or the peer group. Pure: tested."""
+    seqs = compared_seqs(question)
+    if len(seqs) < 2:
+        return False
+    a, b = seqs[0], seqs[1]
+    if any(set(x) <= _PERIOD_SIDE | {w for w in x if w.isdigit()} or set(x) <= _PEER_SIDE for x in (a, b)):
+        return False
+    return not (_side_stands(question, a, reply, True) and _side_stands(question, b, reply, False))
 
 
 def _score(question: str, text: str, named: str = "", context: str = "", both_compared: bool = False) -> float:
