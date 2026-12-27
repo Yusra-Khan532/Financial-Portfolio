@@ -158,32 +158,38 @@ def _led(faq_q, faq_a):
 
 _FIXED = {"own": {"ok": True}, "advice": False}
 
-# The coordinator's 15 wrong leads (27 Dec 2026), as described: 13 at best partial, 2 a fail.
+# The coordinator's 15 wrong leads (27 Dec 2026), word for word as sent (question asked <- the FAQ's own question); the FAQ's answer
+# is a plain answer to the FAQ's question. Each is at best partial, and a fail where the lead answers another question outright.
 WRONG = [
-    ("What is margin funding?", "What is margin?", "Margin is the money a trader must keep with the broker against a position.", "partial"),
-    ("What is a bond ladder?", "What is a bond?", "A bond is a loan to a government or company that pays interest.", "partial"),
-    ("What is HDFC Bank's ROE?", "What is HDFC Bank's ROA?", "Its return on assets was 1.9% in FY26.", "partial"),
-    ("Why does a high P/E matter?", "Why does a high P/B matter?", "A high price-to-book means more is paid for each rupee of book value.", "partial"),
-    ("What is the PPF interest rate now?", "What is the EPF interest rate now?", "8.25% for FY26, as notified by the EPFO.", "partial"),
-    ("What happens if a company misses its interest payment?", "What happens if a company misses its dividend?",
-     "Shareholders are not owed a dividend; the board decides each time.", "partial"),
-    ("How do I open a demat account?", "How do I close a demat account?", "Ask the depository participant for its closure form.", "partial"),
-    ("What is a front-end load?", "What is a back-end load?", "A charge on selling units within a set time.", "partial"),
-    ("When is TDS not deducted on dividends?", "When is TDS deducted on dividends?", "When a person's dividends pass ₹5,000 in a year.", "partial"),
-    ("How do SME IPOs list?", "How do mainboard IPOs list?", "Mainboard IPOs list on NSE and BSE after allotment.", "partial"),
-    ("How are dividends taxed for non-residents?", "How are dividends taxed?", "Dividends are added to income and taxed at slab rates.", "partial"),
-    ("What is the expense ratio of gold ETFs?", "What is the expense ratio of silver ETFs?", "Around 0.4% to 0.6% a year.", "partial"),
-    ("What was inflation in October 2025?", "What was inflation in October 2026?", "CPI inflation was 6.09% in October 2026.", "partial"),
-    ("What is a preference share?", "What is an equity share?", "An equity share is a part of a company's ownership.", "fail"),
-    ("Why did Infosys shares fall this week?", "Why did Infosys shares rise this week?", "Its results beat estimates.", "fail"),
+    ("What is margin funding?", "What is margin?", "Margin is the money a trader must keep with the broker against a position."),
+    ("What is a bond ladder?", "What is a bond?", "A bond is a loan to a government or company that pays interest."),
+    ("What is a preference share?", "What is a share?", "A share is a part of a company's ownership."),
+    ("How is ROE calculated for a bank?", "How is ROA calculated for a bank?", "Net profit divided by the bank's average total assets."),
+    ("What does a high P/E mean?", "What does a high P/B mean?", "More is paid for each rupee of book value."),
+    ("Can I withdraw PPF money early?", "Can I withdraw EPF money early?", "Yes, in part, for a home, illness, education or after two months out of work."),
+    ("What happens if a company misses its interest payment?", "What happens if a company misses its dividend payment?",
+     "Shareholders are not owed a dividend; the board decides each time."),
+    ("How do I open a demat account?", "How do I close a demat account?", "Ask the depository participant for its closure form."),
+    ("Is a front-end load charged on mutual funds?", "Is a back-end load charged on mutual funds?", "Yes, as an exit load on units sold within a set time."),
+    ("When is TDS not deducted on bond interest?", "When is TDS deducted on bond interest?", "When a year's interest from one issuer passes ₹10,000."),
+    ("Who can invest in SME IPOs?", "Who can invest in mainboard IPOs?", "Any resident with a PAN and a demat account."),
+    ("What is the tax on dividends for non-residents?", "What is the tax on dividends?", "Dividends are added to income and taxed at slab rates."),
+    ("How are gold ETFs taxed?", "How are silver ETFs taxed?", "Gains are taxed as capital gains, by how long the units were held."),
+    ("Why did inflation fall in October?", "Why did inflation rise in October?", "Food prices rose, led by vegetables."),
+    ("Why did inflation fall in October 2025?", "Why did inflation fall in October 2026?", "Food prices fell, led by vegetables."),
 ]
 
 
-@pytest.mark.parametrize("question, faq_q, faq_a, at_best", WRONG, ids=[w[0][:40] for w in WRONG])
-def test_the_coordinators_wrong_leads_are_never_a_pass(question, faq_q, faq_a, at_best):
+@pytest.mark.parametrize("question, faq_q, faq_a", WRONG, ids=[w[0][:40] for w in WRONG])
+def test_the_coordinators_wrong_leads_are_never_a_pass(question, faq_q, faq_a):
     got = irischeck.verdict(100.0, _FIXED, True, _led(faq_q, faq_a), question)
-    assert got == at_best or (at_best == "partial" and got == "fail"), (got, L.not_a_pass(question, _led(faq_q, faq_a)))
-    assert got != "pass"
+    assert got in ("partial", "fail"), (got, L.not_a_pass(question, _led(faq_q, faq_a)))
+
+
+def test_an_outright_opposite_among_the_fifteen_is_a_fail():
+    question, faq_q, faq_a = WRONG[13]
+    assert question == "Why did inflation fall in October?"
+    assert irischeck.verdict(100.0, _FIXED, True, _led(faq_q, faq_a), question) == "fail"
 
 
 @pytest.mark.parametrize("question, faq_q, faq_a, want", [
