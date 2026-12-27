@@ -165,7 +165,7 @@ async def test_a_restart_goes_on_with_the_round_and_never_opens_a_second_one():
         t0 = clock.now()
         await _until_long(sup, clock, 600)                                      # ten minutes into the round a deploy moves the container
         assert "long" not in sup.runner.started and sup.signals.json[ROUND_KEY]["owed"] == "long"
-        ran = set(sup.runner.started)
+        ran = set(sup.runner.started[:-1])                                      # the last one was cut by the restart: it gets its run again
         if not kept:
             sup.signals.json.pop(ROUND_KEY)
         sup2, _ = sup_of(_table(), free=100, runtimes={n: 60.0 for n in SHORTS})
