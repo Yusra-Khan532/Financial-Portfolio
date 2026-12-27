@@ -41,8 +41,12 @@ def test_geography_is_the_second_table():
     assert len(tables) == 2 and "geography" in tables[1]["title"] and "nothold" not in [b["kind"] for b in doc["blocks"]]
 
 
-def test_nothing_read_is_no_document():
-    assert AF.mix({"symbol": "X", "name": "X", "mix": {"mix": {}, "missing": {}}}, "segments?") is None
+def test_nothing_read_is_said_with_the_routes_reason():
+    none = AF.mix({"symbol": "X", "name": "X Ltd", "short": "X", "mix": {"mix": {}, "missing": {}}}, "segments?")
+    assert D.validate(none) == [] and none["blocks"][0]["text"] == "FinLit hasn't read X's revenue by segment yet." and not none["cells"]
+    one = AF.mix({"symbol": "X", "name": "X Ltd", "short": "X", "mix": {"mix": {}, "missing": {"business": {"reason": "not_printed", "document": {
+        "filed": "2026-11-10", "link": "https://example.invalid/r.pdf"}}}}}, "segments?")
+    assert D.validate(one) == [] and one["blocks"][0]["text"].startswith("FinLit found no segment table it could read in X's results filing of 10 Nov 2026.")
 
 
 from datetime import date  # noqa: E402
@@ -120,10 +124,12 @@ def test_risks_are_the_companys_own_words_checked_on_their_page_never_ranked():
 
 
 def test_the_auditors_kind_of_opinion_only_when_its_word_stands_in_the_sentence():
-    doc = AF.words(_co(annual=ANNUAL), "auditor", "Has the auditor resigned or qualified the accounts recently?")
+    doc = AF.words(_co(annual=ANNUAL, filings_since=date(2025, 1, 2)), "auditor", "Has the auditor resigned or qualified the accounts recently?")
     assert D.validate(doc) == [], D.validate(doc)
     v = doc["blocks"][0]["text"]
     assert "gives an unmodified opinion" in v and "No auditor's resignation or change" in v
+    held_none = AF.words(_co(annual=ANNUAL), "auditor", "Has the auditor resigned?")["blocks"][0]["text"]
+    assert held_none.endswith("FinLit holds none of its exchange filings yet, so it can't say whether its auditor changed.")
     bare = {**ANNUAL, "article": {"sections": {"auditor": [{"point": "x", "page": 3, "quote": "In our opinion, the accompanying standalone financial statements give a true and fair view"}]}}}
     v = AF.words(_co(annual=bare), "auditor", "auditor qualified?")["blocks"][0]["text"]
     assert "don't name the kind of opinion" in v and "clean" not in v
@@ -139,7 +145,9 @@ def test_management_changes_come_from_the_filings_with_the_rule_left_out_of_the_
 
 
 def test_nothing_read_is_no_document_and_asks_are_told_apart():
-    assert AF.words(_co(), "contingent", "contingent liabilities?") is None
+    none = AF.words(_co(), "contingent", "contingent liabilities?")
+    assert D.validate(none) == [] and none["blocks"][0]["text"] == "FinLit hasn't read what Dixon's newest annual report says on contingent liabilities, litigation and guarantees."
+    assert "notes to the accounts" in D.to_text(none) and len(none["cells"]) == 0
     assert AF.asked_words("What are the contingent liabilities, and are any of them material?") == "contingent"
     assert AF.asked_words("Are there related-party transactions worth knowing about?") == "related_parties"
     assert AF.asked_words("Has the auditor resigned or qualified the accounts recently?") == "auditor"
@@ -208,7 +216,7 @@ def test_each_plan_sees_what_the_company_page_shows_it_and_a_line_for_the_rest()
     assert D.validate(paid) == [] and "24.6%" in t and "38.2%" in t and "1.12" not in t and "Gold and Platinum" in t
     gold = AF.volatility(who, Q43, "gold")
     t = D.to_text(gold)
-    assert D.validate(gold) == [] and "1.12 times" in t and "Nifty 50" in t and "part of" not in t
+    assert D.validate(gold) == [] and "| Beta against the Nifty 50 | 1.12 |" in t and "part of" not in t
     assert AF.volatility(who, Q43, "all")["cells"]["beta"]["value"] == 1.12
     assert free["private"] is True and gold["private"] is True
 
@@ -393,7 +401,7 @@ def test_a_near_miss_never_reaches_line_one_and_a_results_filing_gives_a_conclus
     doc = AF.words(_co(results=res), "auditor", "Has the auditor qualified the accounts?")
     v = doc["blocks"][0]["text"]
     assert v.startswith("The auditor's limited review report in Dixon's results filing of 20 Oct 2026 gives an unmodified conclusion")
-    assert "opinion" not in v and v.endswith("exchange filings that FinLit holds.")
+    assert "opinion" not in v and v.endswith("so it can't say whether its auditor changed.")
 
 
 def test_a_segment_read_before_but_blank_now_stops_the_shares_and_is_named():

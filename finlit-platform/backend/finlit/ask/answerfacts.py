@@ -174,8 +174,20 @@ def mix(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
     doc = F._Doc(sym)
     biz = _kind_table(doc, sym, name, short, parts["business"], "business") if "business" in parts else None
     geo = _kind_table(doc, sym, name, short, parts["geography"], "geography") if "geography" in parts else None
-    if not biz and not geo:
-        return None
+    if not biz and not geo:                                # nothing read: why, from the route's own reason, and where FinLit looked
+        why = missing.get("business") if isinstance(missing.get("business"), dict) else {}
+        d = (why.get("document") or {}) if isinstance(why, dict) else {}
+        filed = _when(str(d.get("filed") or "")[:10]) if d.get("filed") else ""
+        reason = why.get("reason") if isinstance(why, dict) else None
+        verdict = (f"FinLit found no segment table it could read in {F.whose(short)} results filing of {filed}. A company with one reportable "
+                   "segment prints none." if reason == "not_printed" and filed else
+                   f"FinLit keeps {F.whose(short)} results filing of {filed} but hasn't read its segments yet." if reason == "not_read" and filed else
+                   f"FinLit hasn't read {F.whose(short)} revenue by segment yet.")
+        src = doc.source(f"{name}, results filing" + (f", filed {filed}" if filed else ""), date=str(d.get("filed") or "")[:10] or None,
+                         link=d.get("link") or f"/stocks/{sym}#filings")
+        return _finish("measure", sym, name, doc, verdict, f"From the results filings FinLit keeps for {short}.",
+                       [{"kind": "nothold", "text": "A company prints its revenue by segment in its quarterly results and its annual report.", "source": src}],
+                       (f"How were {F.whose(short)} latest results?", f"How has {short} changed over the last five years?", f"Who owns {short}?"))
     first = biz if (biz and (want_biz or not geo)) else geo
     kind_word = "segment" if first is biz else "region"
     lead = first["top"]
@@ -421,6 +433,9 @@ ASKS = {
     "management": ("governance", "who runs it", ("Management change",),
                    re.compile(r"\bwho (?:runs|manages|leads)\b|\bmanagement\b|\b(?:ceo|cfo|md|managing director|chairman|chairperson|board of directors)\b|\btrack record\b", re.I)),
 }
+WHERE = {"contingent": "the notes to the accounts in its annual report", "related_parties": "the related-party note in its annual report",
+         "management": "the corporate governance report in its annual report", "auditor": "its annual report, before the accounts",
+         "risks": "the directors' report in its annual report"}
 MOST_QUOTES = 3                              # a quote block holds three; a second holds the rest, to six
 OPINION_KIND = re.compile(r"\b(unmodified|unqualified|qualified|adverse)\s+(?:audit\s+)?(opinion|conclusion)\b|\b(disclaimer)\s+of\s+(opinion|conclusion)\b", re.I)
 _NEGATED = re.compile(r"\b(?:not|no|never|nor|neither|without|any)\b[^.;]{0,40}$", re.I)
@@ -514,18 +529,16 @@ def risks(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
     ar = who.get("annual") if isinstance(who.get("annual"), dict) else None
     allq = checked_quotes(ar, "risks", 20)
     if not allq:
-        base = words(who, "risks", question, plain=True)
-        ind = _industry_table(who, F._Doc(sym)) if base is None else None
-        if base is None and ind is None:
-            return None
-        if base is None:
-            doc = F._Doc(sym)
-            ind = _industry_table(who, doc)
-            return _finish("report", sym, name, doc, f"FinLit hasn't read the risks section of {F.whose(short)} annual report yet. The risks below are "
-                           f"those FinLit's industry report names for {who['industry']['name']}, not the company's own.", f"From FinLit's industry report on {who['industry']['name']}.",
-                           [ind, {"kind": "nothold", "text": "FinLit doesn't rank these risks or say how likely each is."}],
-                           (f"How were {F.whose(short)} latest results?", f"Who owns {short}?", f"How has {short} changed over the last five years?"))
-        return base
+        call_said = isinstance(who.get("call"), dict) and checked_quotes(who["call"], "risks", MOST_QUOTES)
+        ind = None if call_said else _industry_table(who, F._Doc(sym))
+        if ind is None:
+            return words(who, "risks", question, plain=True)
+        doc = F._Doc(sym)
+        ind = _industry_table(who, doc)
+        return _finish("report", sym, name, doc, f"FinLit hasn't read the risks section of {F.whose(short)} annual report yet. The risks below are "
+                       f"those FinLit's industry report names for {who['industry']['name']}, not the company's own.", f"From FinLit's industry report on {who['industry']['name']}.",
+                       [ind, {"kind": "nothold", "text": "FinLit doesn't rank these risks or say how likely each is."}],
+                       (f"How were {F.whose(short)} latest results?", f"Who owns {short}?", f"How has {short} changed over the last five years?"))
     doc = F._Doc(sym)
     art = ar or {}
     for p in ((art.get("article") or {}).get("sections") or {}).get("risks") or []:
@@ -650,7 +663,8 @@ def words(who: Mapping[str, Any], ask: str, question: str = "", plain: bool = Fa
         since = who.get("filings_since")
         held = f"since {_when(since)}" if since else "that FinLit holds"
         verdict += (f" Its exchange filings show an auditor's change, the latest on {changes[0]['date']}." if changes else
-                    f" No auditor's resignation or change is among its exchange filings {held}.")
+                    f" No auditor's resignation or change is among its exchange filings {held}." if since or who.get("filings") else
+                    " FinLit holds none of its exchange filings yet, so it can't say whether its auditor changed.")
     elif quotes:
         lead = {"contingent": f"{F.whose(short)} annual report of {when} lists these contingent liabilities, in its own words.",
                 "related_parties": f"{F.whose(short)} annual report of {when} describes its related-party transactions in these words.",
@@ -667,8 +681,19 @@ def words(who: Mapping[str, Any], ask: str, question: str = "", plain: bool = Fa
             verdict += " On its latest earnings call, management named the risks quoted below."
     if ask == "management" and events and not quotes:
         verdict = f"{F.whose(short)} exchange filings record these changes to its board and management; FinLit holds no list of its directors."
-    if not blocks:
-        return None
+    if not blocks:                                         # nothing read: said plainly, with where the company prints it and where FinLit looked
+        one = events[0] if events else None
+        verdict = ((f"FinLit hasn't read the auditor's report in {F.whose(short)} newest annual report." if ask == "auditor" else
+                    f"FinLit hasn't read what {F.whose(short)} newest annual report says on {about}.") +
+                   (f" Its exchange filing of {one['date']} records: {one['what'][0].lower() + one['what'][1:]}." if one else ""))
+        if ask == "auditor":
+            verdict += (f" Its exchange filings show an auditor's change, the latest on {changes[0]['date']}." if changes else
+                        f" No auditor's resignation or change is among its exchange filings {held}." if who.get("filings_since") or who.get("filings") else
+                        " FinLit holds none of its exchange filings yet, so it can't say whether its auditor changed.")
+        src = one["source"] if one else doc.source(f"{name}, filings", link=(ar or {}).get("link") or f"/stocks/{sym}#filings")
+        return _finish("report", sym, name, doc, verdict, f"From the documents FinLit holds for {short}.",
+                       [{"kind": "nothold", "text": f"A company prints this in {WHERE[ask]}.", "source": src}],
+                       (f"How were {F.whose(short)} latest results?", f"Who owns {short}?", f"How has {short} changed over the last five years?"))
     nothold = {"contingent": "FinLit doesn't judge whether any of these is material; the annual report's notes give each amount and its status.",
                "related_parties": "FinLit doesn't judge whether a transaction is worth knowing; the annual report's note lists each related party and amount.",
                "auditor": "FinLit quotes the auditor's own words and doesn't call the accounts clean or otherwise.",
@@ -704,12 +729,12 @@ def market_share(who: Mapping[str, Any], question: str = "") -> Optional[Dict[st
     basis = "consolidated" if any(r.get("basis") == "consolidated" for r in rows) else (rows[0].get("basis") if rows else None)
     rows = [r for r in rows if r.get("basis") == basis] if basis else rows
     mine = next((r for r in rows if r.get("symbol") == sym), None)
-    not_held = (f"FinLit doesn't hold {F.whose(short)} market share: that needs every maker's sales, listed and unlisted, and FinLit holds "
-                "only the listed companies'.")
+    not_held = (f"FinLit doesn't hold {F.whose(short)} market share: that needs the whole market's figures, unlisted companies' included, and "
+                "FinLit holds only the listed companies'.")
     if not mine or len(rows) < PEERS_MIN:
         src = doc.source(f"FinLit company report, {name}", link=f"/stocks/{sym}")
-        return _finish("figure", sym, name, doc, not_held, f"About {name}.", [{"kind": "nothold", "text": "FinLit gives market shares only where an "
-                       "official body publishes them, such as vehicle registrations and general insurance premiums.", "source": src}],
+        return _finish("figure", sym, name, doc, not_held, f"About {name}.", [{"kind": "nothold", "text": "Some markets have an official "
+                       "count, kept by the body that collects it; FinLit doesn't hold those counts.", "source": src}],
                        (f"How were {F.whose(short)} latest results?", f"Who are {F.whose(short)} peers?", f"How has {short} changed over the last five years?"))
     cids = []
     for i, r in enumerate(sorted(rows, key=lambda r: -r["revenue_cr"])):
@@ -872,7 +897,7 @@ def volatility(who: Mapping[str, Any], question: str, tier: str) -> Optional[Dic
     obs, tech = (pr.get("observations") or {}), (pr.get("technical") or {})                                             # type: ignore[union-attr]
     if opens(tier, BETA_GATE) and _num(obs.get("beta")) is not None and obs.get("benchmark") and tech.get("asOf"):
         bs = doc.source(f"FinLit Prism report, {name}, technical", date=str(tech["asOf"])[:10], link=f"/prism/{sym}")
-        doc.put("beta", D.cell(float(obs["beta"]), "x2", f"about six months to {_when(str(tech['asOf'])[:10])}", bs))
+        doc.put("beta", D.cell(float(obs["beta"]), "num", f"about six months to {_when(str(tech['asOf'])[:10])}", bs))
         rows.append({"good": "none", "cells": {"m": {"text": f"Beta against the {obs['benchmark']}"}, "v": {"cell": "beta"}}})
         b = float(obs["beta"])
         verdict += f" Its beta against the {obs['benchmark']} is {{beta}}: " + (
@@ -948,7 +973,8 @@ def redflags(who: Mapping[str, Any], question: str, tier: str) -> Optional[Dict[
     if not doc.sources:                                    # nothing read: the answer stands on where FinLit looked
         last["source"] = doc.source(f"{name}, filings", link=f"/stocks/{sym}#filings")
     blocks.append(last)
-    scope = f"From {F.whose(short)} newest annual report FinLit has read and its exchange filings" + (", and FinLit's scores on its reported statements." if "sc.f" in doc.cells or "sc.m" in doc.cells else ".")
+    scope = (f"From {F.whose(short)} newest annual report FinLit has read and its exchange filings" if base and doc.sources and any(b and b.get("kind") == "quote" for b in blocks)
+             else f"From the documents FinLit holds for {short}") + (", and FinLit's scores on its reported statements." if "sc.f" in doc.cells or "sc.m" in doc.cells else ".")
     out = _finish("report", sym, name, doc, verdict, scope, blocks, (f"Has {F.whose(short)} auditor qualified its accounts?", f"What are {F.whose(short)} contingent liabilities?",
                                                                      f"How were {F.whose(short)} latest results?"))
     out["private"] = True
