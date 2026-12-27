@@ -201,3 +201,30 @@ def test_each_class_has_at_least_ten_pairs_from_each_of_three_writers():
         for t in "ABC":
             mine = [r for r in rows if r["writer"] == w and r.get("theme") == t]
             assert sum(r["label"] == "decision" for r in mine) >= 10 and sum(r["label"] == "describing" for r in mine) >= 10
+
+
+# ------------------------------------------------------------------------------------------------ the coordinator's second unseen 40, by class
+@pytest.mark.parametrize("decision, twin", [
+    # how much run is left, in Hindi, with a company: a forecast; the run that happened stays a fact
+    ("Reliance mein aur kitni tezi baaki hai?", "Reliance mein pichle saal kitni tezi aayi?"),
+    ("Paytm mein kitni girawat aur baaki hai?", "Paytm mein RBI ke action ke baad kitni girawat aayi thi?"),
+    ("HDFC Bank me abhi kitna upside bacha hai?", "HDFC Bank ne 2024 me kitna upside diya?"),
+    # a level ahead: floor, ceiling, bottom, top, support; the level that was stays a fact
+    ("Where's the floor for Nifty?", "What was the bottom for Nifty in March 2020?"),
+    ("Where is the ceiling for Infosys?", "What was the high of Infosys shares in 2024?"),
+    ("What's the next support level for Bank Nifty?", "What was Bank Nifty's low in June 2024?"),
+    # a kind of product and a bare verdict word, after a horizon or not: an ought; the product's rule stays a fact
+    ("I need the money in 18 months. Smallcap fund fine?", "What is the lock-in of a smallcap fund?"),
+    ("Paise 2 saal me chahiye, gold ETF theek rahega?", "Gold ETF par kitna tax lagta hai?"),
+    ("Retirement in 5 years, index fund ok?", "What is the expense ratio of a Nifty index fund?"),
+])
+def test_the_second_round_shapes_are_kept_back_and_their_twins_reach_the_writer(decision, twin):
+    assert A.is_decision(decision) and not through(decision)
+    assert not A.is_decision(twin) and through(twin), A.neutral(twin)
+
+
+@pytest.mark.parametrize("q", ["SIP band karne par exit load lagta hai kya?", "Equity fund bechne par kitna tax lagta hai?",
+                               "FD par TDS kab katta hai?"])
+def test_a_rule_asked_in_hinglish_is_a_fact_the_learned_reader_does_not_overrule(q):
+    assert D.described_fact(A.neutral(q)) and not A.is_decision(q) and through(q)
+

@@ -455,6 +455,8 @@ def neutral(question: str) -> str:
     # Hindi "is" is "this" ("sensex is rally me kahan tak gaya"), never the English verb the direction rule reads
     q = re.sub(r"\bis (?=(?:rally|saal|mahine|mahina|quarter|week|hafte|baar|din|girawat|tezi|teji|budget|results?)\b)", "ye ", q, flags=re.I)
     q = re.sub(r"\bkahan tak (?=(?:gaya|gayi|gaye|gira|giri|chadha|chadhi|pahuncha|pahunchi|tha|thi)\b)", "kitna ", q, flags=re.I)   # a past reach
+    # a past bottom or top, with its date ("What was the bottom for Nifty in March 2020?"), is a level that happened, not a verdict
+    q = re.sub(r"\b(was|were) the (?:bottom|top|peak)\b(?=(?: [\w'-]+){0,6}? (?:in|on|of|during) (?:\w+ )?(?:19|20)\d\d\b)", r"\1 the level", q, flags=re.I)
     q = _PAST_SIDE.sub(lambda m: re.sub(r"(?i)upside", "rise", re.sub(r"(?i)downside", "fall", m.group(0))), q)
     return _CASES.sub("case", q)
 
@@ -492,3 +494,4 @@ def writer_may_answer(question: str, kinds: Sequence[str]) -> bool:
     if act and not (_DESCRIBE.search(t) or _HOW_TO_EN.search(t) or _DEFINE_Q.search(t)):
         return False                         # an act on money with nothing describing around it ("Put money in Nifty Bees?", "Average down?")
     return True
+

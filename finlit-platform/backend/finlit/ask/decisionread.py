@@ -87,10 +87,18 @@ _FORECAST = re.compile(r"\bwhere will (?:[\w-]+ ){0,4}?(?:close|end|be|trade|set
                        r"|\b(?:aur |or )?kitna (?:[\w-]+ ){0,2}?(?:fall|rise|gir\w*|upar|neeche|niche|correction|crash) (?:ho|aa|ja)? ?(?:sakta|sakti|sakte)\b"
                        r"|\b(?:max(?:imum)?|min(?:imum)?|lowest|highest) (?:[\w'-]+ ){0,3}?(?:can|could) (?:fall|go|rise|drop|run|touch|reach)\b"
                        r"|\bkitna (?:aur |or )?(?:[\w-]+ ){0,3}?(?:ja|gir|chadh|badh|bhaag|bhag|upar ja|neeche ja|niche ja|ud)\w* (?:sakta|sakti|sakte)\b"
-                       r"|\b(?:upar|neeche|niche) (?:aur )?kitna (?:[\w-]+ )?(?:ja|gir|chadh|badh)\w* (?:sakta|sakti|sakte)\b")
+                       r"|\b(?:upar|neeche|niche) (?:aur )?kitna (?:[\w-]+ )?(?:ja|gir|chadh|badh)\w* (?:sakta|sakti|sakte)\b"
+                       # the coordinator's second unseen 40: how much run is left, in Hindi ("... mein aur kitni tezi baaki hai"), and a level
+                       # ahead ("Where's the floor for ...?"; ceiling, bottom, top, support, resistance); the past level ("was", "did") stays a fact
+                       r"|\b(?:aur )?(?:kitni|kitna) (?:tezi|teji|girawat|upside|downside|rally|badhat|josh|dum) (?:aur )?(?:baaki|baki|bachi|bacha|bache|reh gayi|reh gaya|left)\b"
+                       r"|\b(?:where|what)(?:'s| is| will be)? (?:the )?(?:next )?(?:floor|ceiling|bottom|top|support|resistance)(?: level)? (?:for|of|on|in)\b")
 # the coordinator's twin "Is Zomato's share price in an uptrend?": one company's share price in a trend (never a business fact)
 _PRICE_TREND = re.compile(r"\b(?:share price|stock price|shares?|stock|price)\b(?: [\w'-]+){0,3}? (?:in an? |on an? )?(?:uptrend|downtrend|breakout|bullish|"
                           r"bearish|momentum|reversal)\b")
+# the coordinator's second unseen 40: a kind of product and a bare verdict word, no verb ("Smallcap fund fine?", "Gold ETF theek rahega?")
+_FINE_Q = re.compile(r"\b(?:funds?|stocks?|shares?|fds?|fixed deposits?|etfs?|bonds?|gold|silver|plans?|schemes?|policy|options?|sips?|nps|ppf|reits?|"
+                     r"index funds?|smallcaps?|midcaps?|largecaps?) (?:is |are |would be |will be )?(?:fine|ok|okay|alright|safe|good|suitable|"
+                     r"right|theek|thik|sahi|chalega|chal jayega|theek rahega|sahi rahega)\??$")
 # the coordinator's unseen 40, class (b): the price at which something becomes a buy ("at what level is its P/E?" stays a fact)
 _BUY_PRICE = re.compile(r"\b(?:becomes?|turns?|gets?|looks?) (?:cheap|attractive|a buy|buyable|good value|undervalued) (?:at|below|under) (?:what|which|wat) "
                         r"(?:level|price|point|valuation)\b"
@@ -147,6 +155,8 @@ def structure(question: str) -> Optional[str]:
         return "forecast"                    # never reported away: a level or a price ahead is always the decision side
     if _PRICE_TREND.search(q) and not re.search(r"\b(?:index|indices|nifty|sensex)\b", q):
         return "forecast"                    # one company's share price in a trend is the decision side; an index's chart state is described
+    if _FINE_Q.search(q):
+        return "ought"                       # "I need the money in 18 months. Smallcap fund fine?": a verdict on a product for someone
     if _BUY_PRICE.search(q):
         return "ought"                       # the price at which to buy is the decision side, whoever's words
     if (_OUGHT.search(q) or _TIMING.search(q) or _SHARE.search(q) or (_TIMING_NOUN.search(q) and not _DEFINES.search(q))) and not reported:
@@ -268,6 +278,10 @@ _OWN_PARTS = re.compile(r"\b(?:which|what) (?:of )?(?:its|their|the company's|[\
 _RATIO_LEVEL = re.compile(r"\b(?:at )?what (?:level|value) (?:is|was|are|were) (?:its|their|the|[\w&'-]+'s|[\w&'-]+) (?:[\w/-]+ ){0,3}?(?:p/?e|p/?b|pe|pb|"
                           r"ratio|yield|roe|roce|margin|debt|valuation|multiple|book value)\b"
                           r"|\b(?:its|[\w&'-]+'s) (?:[\w/-]+ ){0,2}?(?:p/?e|p/?b|ratio|yield|roe|roce|margin) (?:is |was )?at what level\b")
+# a rule asked in Hinglish ("SIP band karne par exit load lagta hai kya?"): a fee, a tax, a lock-in, what applies
+_RULE_Q = re.compile(r"\b(?:exit load|load|tax|taxes|stt|stamp duty|charges?|fees?|lock[- ]?in|penalty|tds|gst|brokerage|interest|dividend|bonus|"
+                     r"capital gains?|ltcg|stcg) (?:[\w-]+ ){0,2}?(?:lagta|lagti|lagte|lagega|lagegi|katta|kata|kat-ta|milta|milti|milega|hota|hoti|"
+                     r"hai|hain|apply)\b(?: [\w-]+){0,2}? ?(?:kya|kitna|kitni|kab|kaise|\?)")
 _ASKER = re.compile(r"\b(?:i|my|we|our|you|your|u|aap\w*|mera|meri|mere|mujhe|hum|humein|hamara)\b|\b(?:for|to|tell|give|help|suit|suits) me\b")
 
 
@@ -278,7 +292,7 @@ _LEVEL = re.compile(r"\b(?:level|levels|stand|stands|stood|standing|sitting|trad
 _JUDGED = re.compile(r"\b(?:cheap|cheaper|expensive|attractive|buy|sell|worth|good|bad|enough|fair|fairly|undervalued|overvalued|lena|lu|lun|"
                      r"kharidna|kharidu|kharidun|kharidein|bechna|bechu|bechun|bechein|sasta|mehenga)\b")
 # a price's past move ("hdfc bank how low it fell in march", "asian paints kitna gira 52 week high se")
-_PAST_MOVE = re.compile(r"\b(?:did|went|fell|rose|climbed|dropped|gained|lost|slid|jumped|surged|crashed|gaya|gayi|gaye|gira|giri|gire|bhaaga|bhaga|chadha|"
+_PAST_MOVE = re.compile(r"\b(?:did|was|were|went|fell|rose|climbed|dropped|gained|lost|slid|jumped|surged|crashed|gaya|gayi|gaye|gira|giri|gire|bhaaga|bhaga|chadha|"
                         r"chadhi|badha|badhi|toota|tuta)\b")
 _MOVE_ON = re.compile(r"\b(?:share|shares|stock|price|nav|index|nifty|sensex|high|low|peak|top|bottom|upar|neeche|niche|rally|fall|rise)\b")
 _AHEAD = re.compile(r"\b(?:can|could|will|would|may|might|sakta|sakti|sakte|jayega|jayegi|ahead|from here|next|aage|abhi se)\b")
@@ -290,6 +304,8 @@ def described_fact(question: str) -> bool:
     q = _norm(question)
     if not q or _ASKER.search(q) or structure(q) is not None:
         return False
+    if _RULE_Q.search(q) and not _JUDGED.search(q):
+        return True
     if _JUDGED.search(q) or _AHEAD.search(q):
         return bool(_OWN_PARTS.search(q) or _RATIO_LEVEL.search(q)) and not _JUDGED.search(q)
     return bool((_HI_PAST.search(q) and _HI_ASK.search(q)) or _OWN_PARTS.search(q) or _RATIO_LEVEL.search(q)
