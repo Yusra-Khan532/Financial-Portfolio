@@ -1641,6 +1641,8 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
                 if not named and body.symbol and not routing.off_company(question):
                     named = [body.symbol]
             phrase = clarify.unanchored(question, named, body.symbol) if kind == "question" and not body.history and not whats_new else None
+            if phrase and await clarify.a_page_asks_it(store.pool, question):   # run 7 (COM-39): a page answers it as asked
+                phrase = None
             if whats_new:
                 pass        # answered above, from the member's own companies
             elif back:      # two companies the member's last question named, and "its": asked back once, never guessed

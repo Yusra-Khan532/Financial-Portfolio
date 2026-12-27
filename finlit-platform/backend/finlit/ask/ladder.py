@@ -4517,7 +4517,7 @@ class _OnlyNotHeld(Exception):
     """Raised inside no_model when every line says a read found nothing or could not be read: the honest reply, with those lines first."""
 
 
-_FAQ_OF = re.compile(r"Questions people ask › ([^·()]{3,250}?\?)\s{0,3}(?:·|\))")
+_FAQ_OF = re.compile(r"Questions people ask › ([^·()]{3,250}?[?.])\s{0,3}(?:·|\))")   # BND-18 asks with a full stop
 
 
 def faq_question_of(line: str) -> Optional[str]:

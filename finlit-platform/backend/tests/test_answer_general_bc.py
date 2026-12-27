@@ -543,3 +543,67 @@ def test_member_words_keep_an_ellipsis():
     # test_company_default: "TCS ..." became "TCS.." with the explained answers on
     assert G.member_words("In the Sep 2026 quarter, TCS ...") == "In the Sep 2026 quarter, TCS ..."
     assert G.member_words("It rose . Done.. next") == "It rose. Done. next"
+
+
+def test_a_faq_asked_with_a_full_stop_is_read_as_a_faq():
+    # run 7 (BND-18): "Compare a bank fixed deposit, a corporate bond and a debt fund after tax." is the FAQ's own question
+    from finlit.ask import ladder
+    cite = ("- After tax the gap narrows. (FinLit Learn: Bond arithmetic › Questions people ask › Compare a bank fixed deposit, a corporate "
+            "bond and a debt fund after tax. · 27 Dec 2026, finlitventures.com/learn/economy/bond-arithmetic)")
+    assert ladder.faq_question_of(cite) == "Compare a bank fixed deposit, a corporate bond and a debt fund after tax."
+    assert ladder.faq_question_of(cite.replace("after tax.", "after tax?")).endswith("after tax?")
+    # near misses: a stop inside the question is no end, and a line with no FAQ cite is no FAQ
+    us = cite.replace("Compare a bank fixed deposit, a corporate bond and a debt fund after tax.", "Is the U.S. market dear?")
+    assert ladder.faq_question_of(us) == "Is the U.S. market dear?"
+    assert ladder.faq_question_of("- After tax the gap narrows. (FinLit Learn: Bond arithmetic › Sources · 27 Dec 2026, x)") is None
+
+
+def test_a_reply_led_by_the_faq_of_this_very_question_is_kept():
+    # run 7 (CUR-18): the rupee page's own FAQ led; the Japan page, picked as the question's page, put its yen FAQ in its place
+    from finlit.ask import general
+    q = "What is the carry trade, and why does it unwind suddenly?"
+    own = ("- **What is the carry trade, and why does it unwind suddenly?** A carry trade is borrowing in a low-interest currency ... "
+           "(FinLit Learn: The rupee › Questions people ask › What is the carry trade, and why does it unwind suddenly? · 27 Dec 2026, x)")
+    assert general.leads_with_its_faq(q, own)
+    cut = "- A carry trade is borrowing ... (FinLit Learn: The rupee › Questions people ask › What is the carry trade, and why does it unwind suddenly? · 27 Dec 2026, x)"
+    assert general.leads_with_its_faq(q, cut)                       # the bold question dropped (drop_asked): the cite still names it
+    # near misses: another FAQ's question, or a question that only shares words, is not this one
+    other = own.replace("What is the carry trade, and why does it unwind suddenly?", "What happens to global markets if the yen carry trade unwinds?")
+    assert not general.leads_with_its_faq(q, other)
+    assert not general.leads_with_its_faq("What is the carry trade?", own)
+    page = {"slug": "/learn/economy/japan-prices-boj-and-market-reforms", "doc_id": "B55"}
+    res = {"rung": "data", "text": own, "calls": [("search_documents", {"query": q})], "question": q}
+    assert not general.replaceable(res, page)
+    assert general.replaceable({**res, "text": other}, page)
+
+
+async def test_a_question_a_page_asks_as_asked_is_not_asked_back(monkeypatch):
+    # run 7 (COM-39): "How does the buyback work, ...?" was asked "Which buyback do you mean?" while B93's FAQ asks it as asked
+    from finlit.ask import cards, clarify
+
+    class P:
+        def __init__(self, q):
+            self.question = q
+
+    class Lib:
+        pairs = [P("How does the buyback work, and what is the acceptance ratio likely to be?")]
+
+    class Pool:
+        def acquire(self):
+            class C:
+                async def __aenter__(s):
+                    return object()
+
+                async def __aexit__(s, *a):
+                    return False
+            return C()
+
+    async def library(conn, fresh=False):
+        return Lib()
+    monkeypatch.setattr(cards, "library", library)
+    assert await clarify.a_page_asks_it(Pool(), "How does the buyback work, and what is the acceptance ratio likely to be?")
+    assert await clarify.a_page_asks_it(Pool(), "how does the buyback work and what is the acceptance ratio likely to be")
+    # near misses: the same "the buyback" in another question is still asked back; no pool, no answer
+    assert not await clarify.a_page_asks_it(Pool(), "How did the buyback go?")
+    assert not await clarify.a_page_asks_it(None, "How does the buyback work, and what is the acceptance ratio likely to be?")
+    assert clarify.unanchored("How did the buyback go?", [], None)

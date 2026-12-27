@@ -205,6 +205,27 @@ def unanchored(question: str, named: List[str], symbol: Optional[str]) -> Option
     return None
 
 
+def _words(text: str) -> str:
+    import html
+    return " ".join(re.findall(r"[a-z0-9]+", html.unescape(str(text or "")).lower()))
+
+
+async def a_page_asks_it(pool: Any, question: str) -> bool:
+    """Whether a Learn page's FAQ asks this very question, word for word (case and punctuation aside). Run 7 (COM-39): "How does the buyback
+    work, and what is the acceptance ratio likely to be?" was asked "Which buyback do you mean?", while B93's FAQ answers that question as
+    asked. A question a page answers as asked is never asked back. Never raises."""
+    asked = _words(question)
+    if not asked or pool is None:
+        return False
+    try:
+        from .cards import library
+        async with pool.acquire() as conn:
+            lib = await library(conn)
+        return any(_words(p.question) == asked for p in lib.pairs)
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def which_one(phrase: str, question: str = "") -> Dict[str, Any]:
     """The short question back for an unanchored question, with the page to ask from. With a definition part asked ("What is merger arbitrage,
     and ...", "..., and why does it matter?"), the Glossary's meaning leads (the coordinator, 27 Dec 2026: DEA-14, BNK-08). Pure: tested."""
