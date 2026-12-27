@@ -12,10 +12,12 @@
   if (d === "compact") root.setAttribute("data-density", d);
   // The opening logo animation plays once per browser session: a visitor who has already seen it this session goes straight in.
   try { if (sessionStorage.getItem("finlit-splash") === "1") root.setAttribute("data-splash", "seen"); } catch (e) {}
-  // Task #666: the page is shown once the style sheet is here (src/lib/logoFirst.ts); if it cannot be fetched, or takes over 10 s, the page shows without it
-  var bare = function () { root.setAttribute("data-no-sheet", ""); };
-  document.addEventListener("error", function (e) { if (e.target && e.target.rel === "stylesheet") bare(); }, true);
-  setTimeout(function () { if (!document.styleSheets.length || getComputedStyle(root).getPropertyValue("--bg") === "") bare(); }, 10000);
+  // Task #666: the page behind the logo waits, unseen, for the style sheet (src/lib/logoFirst.ts). Said here, by a running script, and nowhere in the page
+  // itself; the style sheet lifts it, and so does its failure, or 10 s without it.
+  root.setAttribute("data-sheet-wait", "");
+  var show = function () { root.removeAttribute("data-sheet-wait"); };
+  document.addEventListener("error", function (e) { if (e.target && e.target.rel === "stylesheet") show(); }, true);
+  setTimeout(show, 10000);
   // "Desktop site" chosen in the phone Menu (lib/mobileNav.ts): lay the page out 1180px wide before the first paint, so the desktop site shows
   try { if (localStorage.getItem("finlit-desktop-site") === "1") { var vp = document.querySelector('meta[name="viewport"]'); if (vp) vp.setAttribute("content", "width=1180"); } } catch (e) {}
   // Asks for script and style files as the page starts, exactly as the build's own loader asks for them (without crossOrigin the browser fetches a sheet twice).
