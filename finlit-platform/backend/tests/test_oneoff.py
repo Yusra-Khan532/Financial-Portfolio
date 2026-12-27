@@ -397,3 +397,15 @@ def test_a_one_off_in_one_ratio_keeps_its_own_line_and_a_plan_sees_only_its_rati
     out = redact_section("ratios", json.loads(json.dumps(data)), "free")
     named = " ".join(i["text"] for i in out["oneOff"]["items"])
     assert all(k in out["latest"] for i in out["oneOff"]["items"] for k in i["keys"]) and "EBIT margin" not in named
+
+
+def test_the_ratios_that_are_not_rated_share_one_item():
+    # coordinator, 27 Dec 2026: one item for every unrated ratio, not the same sentence once each; every key keeps its anchor
+    latest = {"roce": {"value": 38.47, "period": "FY26", "label": "ROCE"}, "roe": {"value": 25.0, "period": "TTM", "label": "ROE"},
+              "net_margin": {"value": 30.0, "period": "TTM", "label": "Net margin"}}
+    one = {"pe": None, "roce": {"kind": "gain", "level": "unproven", "line": oneoff.UNPROVEN_LINE},
+           "ratios": {"roe": {"kind": "gain", "level": "unproven", "line": oneoff.UNPROVEN_LINE},
+                      "net_margin": {"kind": "gain", "level": "unproven", "line": oneoff.UNPROVEN_LINE}}}
+    assert oneoff.period_items(one, latest) == [{"keys": ["roce", "roe", "net_margin"], "label": "ROCE, ROE and net margin", "text": (
+        "FinLit can't rebuild these figures from the statements it holds, and one-off items fell in their period, so they aren't rated.")}]
+    assert oneoff.period_items(one, {"roce": latest["roce"]}) == [{"keys": ["roce"], "label": "ROCE", "text": oneoff.UNPROVEN_LINE}]

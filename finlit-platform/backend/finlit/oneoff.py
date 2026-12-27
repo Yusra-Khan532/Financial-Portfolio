@@ -258,6 +258,7 @@ def crore_text(v: float) -> str:
 
 
 UNPROVEN_LINE = "FinLit can't rebuild this figure from the statements it holds, and one-off items fell in its period, so it isn't rated."
+UNPROVEN_LINES = "FinLit can't rebuild these figures from the statements it holds, and one-off items fell in their period, so they aren't rated."
 
 
 def line(entry: Optional[Dict[str, Any]]) -> Optional[str]:
@@ -476,8 +477,9 @@ def period_items(one: Optional[Dict[str, Any]], latest: Dict[str, Any]) -> List[
         out.append({"keys": keys, "label": None, "text": text})
     for line_text, keys in growth.items():
         out.append({"keys": keys, "label": _and([label(keys[0])] + [_mid(label(k)) for k in keys[1:]]), "text": line_text})
-    for k in unrated:
-        out.append({"keys": [k], "label": label(k), "text": UNPROVEN_LINE})
+    if unrated:   # one item for all the ratios that aren't rated; one ratio keeps "this figure"
+        out.append({"keys": unrated, "label": _and([label(unrated[0])] + [_mid(label(k)) for k in unrated[1:]]),
+                    "text": UNPROVEN_LINE if len(unrated) == 1 else UNPROVEN_LINES})
     left = one.get("peLeftOut")
     if isinstance(left, dict) and left.get("line") and isinstance(latest.get("pe"), dict):
         out.append({"keys": ["pe"], "label": label("pe"), "text": left["line"]})
