@@ -64,7 +64,7 @@ export function AnswerBars({ b }: { b: Chart }) {
   const gutter = line && !above ? Math.min(W * (named2 ? 0.46 : 0.3), endW) : line ? 6 : 0;
   const PW = W - gutter;
   // a marked bar below zero has its value under it, so the plot leaves a line of room above the periods
-  const lowMark = !line && b.series[0].values.some((v) => v != null && v < 0);
+  const lowMark = !line && b.series.some((s) => s.values.some((v) => v != null && v < 0));
   const H = narrow ? 172 : 204, TOP = line ? 12 : 22, BOT = lowMark ? 46 : 28, plotH = H - TOP - BOT;
   // stacked bars (the contract's `stacked`): one bar a period, its series standing on each other, the first at the base
   const stack = !line && !!b.stacked && b.series.length > 1;
@@ -90,7 +90,8 @@ export function AnswerBars({ b }: { b: Chart }) {
   // the marked bars: the chart's own marks; for a "how it changed" answer, which sets the first year against the latest, the first and the last
   const marks = new Set(line ? [] : b.marks?.length ? b.marks : cat ? (firstNamed != null ? [firstNamed] : []) : stack ? [0, last]
     : doc.type === "change" ? [b.series[0].values.findIndex((v) => v != null), last] : [last]);
-  const label = (i: number) => (narrow || n > 6 ? shortX(b.x[i]) : b.x[i]);
+  // the ends of a time axis keep their year ("24 Dec 2021" … "Dec 2026"); the marks between may be short ("Sep 25")
+  const label = (i: number) => (i === 0 || i === n - 1 ? b.x[i] : narrow || n > 6 ? shortX(b.x[i]) : b.x[i]);
   const room = Math.max(...b.x.map((_, i) => label(i).length)) * CH + 12;
   // a long line on a wide answer: a mark every year, or every two or three, where they fit (a monthly line: a whole number of years apart)
   const monthly = line && n > 24 && b.x.every((p) => /^[A-Z][a-z]{2} (?:19|20)\d\d$/.test(p));
@@ -99,12 +100,15 @@ export function AnswerBars({ b }: { b: Chart }) {
     : [...new Set([0, ...[...marks].sort((a, c) => a - c), n - 1])];
   // names that don't fit under their bars, or values wider than their slot: the bars lie on their side
   // a chart of names with values either side of zero: a gain carries its "+" as a fall its "−" (calc-prepay-or-invest)
-  const both = cat && b.series[0].values.some((v) => v != null && v < 0) && b.series[0].values.some((v) => v != null && v > 0);
+  const both = cat && b.series.some((s) => s.values.some((v) => v != null && v < 0)) && b.series.some((s) => s.values.some((v) => v != null && v > 0));
   const cv = (v: number | null) => (both && v != null && v > 0 ? "+" : "") + chartValue(v, b.unit, b.series[0].loss);
-  const lying = cat && (band < room || b.series[0].values.some((v) => chartValue(v, b.unit, b.series[0].loss).length * CHB > band - 4));
+  // two or three series of bars side by side (not stacked): grouped, each series its own tone and named (the coordinator, 27 Dec 2026)
+  const group = !line && !stack && b.series.length > 1, k = group ? b.series.length : 1;
+  const lying = cat && (band < room || b.series.some((s) => s.values.some((v) => cv(v).length * CHB > band / k - 4)));
   const named: number[] = [];
   for (const i of wanted) { if (named.length && cx(i) - cx(named[named.length - 1]) < room) { if (i === n - 1) named[named.length - 1] = i; continue; } named.push(i); }
-  const xAnchor = (i: number) => { const half = (label(i).length * CH) / 2; return cx(i) + half > PW ? ["end", PW] as const : cx(i) - half < LG ? ["start", LG] as const : ["middle", cx(i)] as const; };
+  // (a few pixels to spare: a label's width is estimated, and the end ones are the longest, "Sep 2025")
+  const xAnchor = (i: number) => { const half = (label(i).length * CH) / 2 + 4; return cx(i) + half > PW ? ["end", PW] as const : cx(i) - half < LG ? ["start", LG] as const : ["middle", cx(i)] as const; };
   const tip = (i: number) => b.series.map((s) => `${multi ? s.name + ", " : ""}${b.x[i]}: ${chartValue(s.values[i], b.unit, s.loss, true)}`).join("; ");
   const valueAt = (t: string, x: number) => { const half = (t.length * CH) / 2 + 1; return Math.min(PW - half, Math.max(LG + half, x)); };
   const bw = Math.min(56, band * 0.62);
@@ -131,7 +135,20 @@ export function AnswerBars({ b }: { b: Chart }) {
     {above && <div className="ans-ends" aria-hidden="true">{([["first", startT], ["last", endT]] as const).map(([k, vals]) =>
       <ul key={k} className={"ans-ends-" + k}>{vals.map((t, si) => t && <li key={si}>{multi && <svg width="16" height="8" className={"ans-line s" + si}><path d="M1,4H15" /></svg>}{t}</li>)}</ul>)}</div>}
     <ChartZoom label={b.title}><div ref={box} className="ans-chart-box">
-      {lying ? (() => { const vs = b.series[0].values;
+      {lying && group ? (() => {
+        // grouped, lying on their side: each name, then one line a series with its name, figure and bar (named at the bar, never by colour alone)
+        const vs = b.series.flatMap((s) => s.values);
+        const neg = Math.max(0, ...vs.map((v) => -(v ?? 0))), pos = Math.max(0, ...vs.map((v) => v ?? 0)), tot = neg + pos || 1, zero = (neg / tot) * 100;
+        return <ul className="ans-hbars ans-hbars-g" aria-label={b.title}>{b.x.map((x, i) => <li key={i} className="ans-hbg" title={tip(i)}>
+          <span className="ans-hbg-name">{x}</span>
+          <ul>{b.series.map((s, si) => { const v = s.values[i];
+            return <li key={si} className={"ans-hb s" + si}>
+              <span className="ans-hb-name">{s.name}</span>
+              <span className="ans-hb-v">{v == null ? "not held" : cv(v)}</span>
+              <span className={"ans-hb-track" + (neg > 0 && pos > 0 ? " two" : "")} aria-hidden="true" style={{ ["--z" as string]: `${zero}%` }}>{v != null && <i className={v < 0 ? "neg" : undefined}
+                style={v < 0 ? { right: `${100 - zero}%`, width: `max(3px, ${(-v / tot) * 100}%)` } : { left: `${zero}%`, width: `max(3px, ${(v / tot) * 100}%)` }} />}</span>
+            </li>; })}</ul></li>)}</ul>; })() :
+      lying ? (() => { const vs = b.series[0].values;
         // from a zero line: its place is the share of the track the falls take (at the left edge when nothing falls, at the right when all do)
         const neg = Math.max(0, ...vs.map((v) => -(v ?? 0))), pos = Math.max(0, ...vs.map((v) => v ?? 0)), tot = neg + pos || 1, zero = (neg / tot) * 100;
         return <ul className="ans-hbars" aria-label={b.title}>{b.x.map((x, i) => { const v = vs[i];
@@ -153,6 +170,14 @@ export function AnswerBars({ b }: { b: Chart }) {
             {marks.has(i) && <text className="ans-v" x={i === 0 ? Math.max(LG, x) : i === n - 1 ? Math.min(PW, x + bw) : cx(i)} y={Math.max(13, y(sums[i]) - 7)}
               textAnchor={i === 0 && t.length * CHB > band - 4 ? "start" : i === n - 1 && t.length * CHB > band - 4 ? "end" : "middle"}>{t}</text>}
           </g>;
+        }) : group ? b.x.map((_, i) => {
+          // side by side in each slot, a tone a series; every bar its figure where there are six bars or fewer
+          const gw = Math.min(band * 0.8, 44 * k), sw = gw / k, label = n * k <= 6;
+          return <g key={i} onMouseEnter={() => setPick(i)} onMouseLeave={() => setPick(null)} onClick={() => setPick((p) => (p === i ? null : i))}><title>{tip(i)}</title>
+            {b.series.map((s, si) => { const v = s.values[i]; if (v == null) return null;
+              const x = cx(i) - gw / 2 + si * sw + 1, top = Math.min(y(v), y(0)), h = Math.max(1, Math.abs(y(v) - y(0))), t = cv(v);
+              return <g key={si} className={"ans-bar s" + si + (v < 0 && s.loss ? " lossbar" : "")}><rect x={x} y={top} width={Math.max(2, sw - 2)} height={h} rx={2} />
+                {label && <text className="ans-v" x={valueAt(t, x + (sw - 2) / 2)} y={v < 0 ? y(v) + 15 : Math.max(13, top - 6)} textAnchor="middle">{t}</text>}</g>; })}</g>;
         }) : !line ? b.series[0].values.map((v, i) => {
           if (v == null) return null;                                       // a quarter not held: a gap, never a zero
           const s = b.series[0], x = cx(i) - bw / 2, top = Math.min(y(v), y(0)), h = Math.max(1, Math.abs(y(v) - y(0)));
@@ -200,7 +225,7 @@ export function AnswerBars({ b }: { b: Chart }) {
       </svg>}
     </div></ChartZoom>
     <p className="ans-tip" aria-live="polite">{pick != null ? tip(pick) : ""}</p>
-    {stack && <ul className="ans-legend">{b.series.map((s, si) => <li key={si}><svg width="14" height="10" aria-hidden="true" className={"ans-bar s" + si}><rect x="1" y="1" width="12" height="8" rx="2" /></svg>{s.name}</li>)}</ul>}
+    {(stack || (group && !lying)) && <ul className="ans-legend">{b.series.map((s, si) => <li key={si}><svg width="14" height="10" aria-hidden="true" className={"ans-bar s" + si}><rect x="1" y="1" width="12" height="8" rx="2" /></svg>{s.name}</li>)}</ul>}
     {line && !named2 && b.series.length > 1 && <ul className="ans-legend">{b.series.map((s, si) => <li key={si}><svg width="22" height="10" aria-hidden="true" className={"ans-line s" + si}><path d="M1,5H21" /></svg>{s.name}</li>)}</ul>}
     <ul className="ans-sr">{b.x.map((_, i) => <li key={i}>{tip(i)}</li>)}</ul>
     

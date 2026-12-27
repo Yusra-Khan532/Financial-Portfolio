@@ -79,8 +79,12 @@ try {
     // a chart of names (not periods): each name and each value must be drawn (the coordinator's point 6, ranking-made-up)
     const named = checked.doc.blocks.filter((b) => b.kind === "chart" && b.form === "bar" && !b.stacked && !b.x.every(periodLabel)).map((b) => ({ title: b.title, x: b.x }));
     // charts: the true places (`at`), five bars or fewer each with its figure, a line's point count
-    const charts = checked.doc.blocks.filter((b) => b.kind === "chart").map((b) => ({ title: b.title, n: b.x.length, at: b.at ?? null, line: b.form === "line", stacked: !!b.stacked }));
+    const charts = checked.doc.blocks.filter((b) => b.kind === "chart").map((b) => ({ title: b.title, n: b.x.length, at: b.at ?? null, line: b.form === "line", stacked: !!b.stacked,
+      years: /(?:19|20)\d\d/.test(b.x[0]) && /(?:19|20)\d\d/.test(b.x[b.x.length - 1]),
+      series: b.series.map((s) => ({ name: s.name, held: s.values.filter((v) => v != null).length })) }));
     const links = [...checked.doc.links.keys()];
+    // a points block whose points all wait for Detailed is not drawn on Auto: its title must not stand alone
+    const laterPoints = checked.doc.blocks.filter((b) => b.kind === "points" && b.items.every((i) => i.detail)).map((b) => b.title);
     current = { doc, checked: checked.doc };
     const question = asked || `Drawn check: ${name}`;
     for (const width of WIDTHS) for (const theme of ["light", "dark"]) {
@@ -109,7 +113,7 @@ try {
       // (a table whose every row waits for Detailed is not drawn on Auto)
       for (const t of (current.checked.blocks || []).filter((b) => b.kind === "table")) for (const r of capRows(t, t.rows.filter((r) => !r.detail && !inCards(t, r))))
         for (const c of t.columns.slice(1)) { const x = r.cells[c.key]; if (x && x.cell) { const cl = current.checked.cells[x.cell]; figs.push(cl.short || cl.display, cl.display); } }
-      const why = await p.evaluate(({ figs, caps, named, charts, links, type, narrowW }) => {
+      const why = await p.evaluate(({ figs, caps, named, charts, links, type, narrowW, laterPoints }) => {
         const out = [];
         const doc = [...document.querySelectorAll(".ans-doc")].pop();
         if (!doc) return ["no document drawn (missing verdict)"];
@@ -266,6 +270,7 @@ try {
           const br = b0.getBoundingClientRect();
           if (br.top >= last.bottom - 2) out.push(`a source badge on a line of its own: after "${host.textContent.replace(/\s+/g, " ").trim().slice(0, 40)}"`);
         }
+        for (const t of laterPoints) if ([...doc.querySelectorAll(".ans-points .ans-h")].some((h) => h.textContent.startsWith(t))) out.push(`a points block of Detailed-only points drawn on Auto: "${t}"`);
         // the coordinator's points of 27 Dec 2026 (07:09), each a rule:
         // results on a phone: why comes first, the table after what went well and what didn't (or after the bars, or the cards)
         if (narrowW && type === "results") {
@@ -280,8 +285,27 @@ try {
         }
         doc.querySelectorAll(".ans-chart").forEach((c) => {
           const cap = c.querySelector("figcaption")?.textContent || "", ch = charts.find((x) => cap.startsWith(x.title));
+          if (!ch) return;
+          // every series and every value the document holds is drawn: a bar, a point or a lying bar for each, and each series named where there
+          // are two or more (the coordinator, 27 Dec 2026: a second series drawn nowhere)
+          {
+            const box0 = c.querySelector(".ans-chart-box");
+            const marks = ch.series.map((s, si) => ch.line ? box0.querySelectorAll(`svg g.ans-line.s${si} circle`).length
+              : ch.stacked ? box0.querySelectorAll(`svg g.ans-stack g.ans-bar.s${si} rect`).length
+              : box0.querySelectorAll(`svg g.ans-bar.s${si} rect, .ans-hb.s${si}`).length
+                + (si === 0 ? box0.querySelectorAll(`svg g.ans-bar:not(.s0):not(.s1):not(.s2) rect, .ans-hb:not(.s0):not(.s1):not(.s2)`).length : 0));
+            ch.series.forEach((s, si) => { if (marks[si] < s.held) out.push(`a chart draws ${marks[si]} of ${s.held} values of "${s.name}": "${ch.title}"`); });
+            // (named in the drawing itself: a legend, a line's end, a bar's label; the title doesn't count)
+            if (ch.series.length > 1) { const txt = [...c.querySelectorAll(".ans-chart-box, .ans-legend, .ans-ends")].map((e) => e.textContent).join(" ").replace(/\s+/g, " ");
+              for (const s of ch.series) if (!txt.includes(s.name)) out.push(`a chart's series not named: "${s.name}" in "${ch.title}"`); }
+          }
+          // "60.4 times", never "×"
+          if (/×/.test(c.innerText)) out.push(`a chart writes "×": "${ch.title}"`);
           const svg = c.querySelector(".ans-chart-box > svg");
-          if (!ch || !svg) return;
+          if (!svg) return;
+          // a time axis keeps its year at both ends ("24 Dec 2021" … "24 Dec 2026", never "24 Dec" … "24 Dec")
+          if (ch.years) { const xs = [...svg.querySelectorAll("text.ans-x")].map((t) => t.textContent);
+            if (xs.length && (!/(?:19|20)\d\d/.test(xs[0]) || !/(?:19|20)\d\d/.test(xs[xs.length - 1]))) out.push(`a time axis without its year at an end: "${xs[0]}" … "${xs[xs.length - 1]}"`); }
           const box = svg.getBoundingClientRect();
           if (ch.line) {
             // a phone's line takes the width: no values standing in the plot's left or right margin
@@ -364,7 +388,7 @@ try {
         doc.querySelectorAll(".ans-chart").forEach((c) => {
           const want = named.find((x) => (c.querySelector("figcaption")?.textContent || "").startsWith(x.title));
           if (!want) return;
-          const texts = [...c.querySelectorAll(".ans-chart-box svg text, .ans-hb-name, .ans-hb-v")].filter(shown).map((e) => e.textContent.replace(/\s+/g, " ").trim());
+          const texts = [...c.querySelectorAll(".ans-chart-box svg text, .ans-hb-name, .ans-hbg-name, .ans-hb-v")].filter(shown).map((e) => e.textContent.replace(/\s+/g, " ").trim());
           for (const x of want.x) if (!texts.includes(x)) out.push(`a bar with no name: "${x}" in "${want.title}"`);
           const values = c.querySelectorAll(".ans-chart-box svg text.ans-v, .ans-hb-v");
           if ([...values].filter(shown).length < want.x.length) out.push(`a bar with no value in "${want.title}"`);
@@ -387,7 +411,7 @@ try {
         const norm = (t) => t.replace(/\s+/g, " ").trim();
         for (let k = 0; k < figs.length; k += 2) if (!seen.some((v) => v === norm(figs[k]) || v === norm(figs[k + 1]))) out.push(`a table figure not drawn: "${figs[k + 1]}"`);
         return [...new Set(out)];
-      }, { figs, caps, named, charts, links, type: current.checked.type, narrowW: width < 600 });
+      }, { figs, caps, named, charts, links, type: current.checked.type, narrowW: width < 600, laterPoints });
       // the question bubble's save star stands beside the question's last word, never alone on a line
       const starAlone = await p.evaluate(() => { const bub = [...document.querySelectorAll(".bub.me")].pop(), star = bub?.querySelector(".aif-save"); if (!bub || !star) return false;
         const tw = document.createTreeWalker(bub, NodeFilter.SHOW_TEXT); let last = null; for (let n = tw.nextNode(); n; n = tw.nextNode()) if (n.textContent.trim() && !star.contains(n)) last = n;

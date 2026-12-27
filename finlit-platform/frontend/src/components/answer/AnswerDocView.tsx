@@ -67,6 +67,7 @@ export function drawnOrder(doc: AnswerDoc, narrow: boolean, detailed = true): Bl
   // a block for "Detailed" only (a definition marked `detail`, a table whose every row is `detail`) is left out of the short answer
   // and a narrow results answer on Auto keeps "How to read a quarter" for Detailed: a method, not the answer (the coordinator, 27 Dec 2026)
   const later = (b: Block) => !detailed && ((b.kind === "definition" && !!b.detail) || (b.kind === "table" && b.rows.every((r) => r.detail))
+    || (b.kind === "points" && b.items.every((i) => i.detail))                     // a points block all of whose points wait for Detailed
     || (narrow && doc.type === "results" && b.kind === "howtoread"));
   const all = doc.blocks.filter((b) => b.kind !== "followups" && !later(b));
   if (!narrow) return all;

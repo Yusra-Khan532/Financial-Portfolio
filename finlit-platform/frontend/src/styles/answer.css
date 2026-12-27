@@ -278,3 +278,10 @@
      reads as a head over nothing) */
   .ans-doc .use-measures > table.ans-measures thead th:first-child, .ans-doc .use-measures > table.ans-measures tr:not(.ans-nrow):not(.ans-grp):not(.ans-mrow2) > td:first-child { text-align: left !important; }
 }
+/* grouped bars lying on their side: the name, then a line a series (its name, figure and bar), the second series in the second tone */
+.ans-doc .ans-hbars-g > li { display: grid; gap: 4px; }
+.ans-hbg-name { font-weight: 600; }
+.ans-doc .ans-hbars-g ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ans-hbars-g .ans-hb-name { color: var(--muted); }
+.ans-hb.s1 .ans-hb-track i:not(.neg) { background: var(--muted); }
+.ans-hb.s2 .ans-hb-track i:not(.neg) { background: var(--gold); }

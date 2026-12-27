@@ -17,7 +17,7 @@ import ROE from "../../lib/__fixtures__/answerDocs/concept-roe-roce.json";
 import DIXM from "../../lib/__fixtures__/answerDocs/measure-dixon-margin.json";
 import OWNERS from "../../lib/__fixtures__/answerDocs/measure-reliance-owners.json";
 import RANK from "../../lib/__fixtures__/answerDocs/ranking-made-up.json";
-import { checkDoc, lineText } from "../../lib/answerDoc";
+import { chartValue, checkDoc, lineText } from "../../lib/answerDoc";
 import { Assistant, OPEN_AI } from "../Assistant";
 import { AnswerDocView, drawnOrder } from "./AnswerDocView";
 import { firstSentences, linked, splitClaim } from "./Words";
@@ -460,6 +460,34 @@ describe("a table of one figure column (measure-sales-beside-peers)", () => {
     expect(t.querySelector(".fit-optional")).toBeNull();
     expect(t.querySelector(".ans-opt, .ans-drop")).toBeNull();
     expect(t.querySelector("thead th.n")?.classList.contains("long")).toBe(true);
+  });
+});
+
+describe("the coordinator's points of 27 Dec 2026, fund round", () => {
+  const twoSeries = () => { const d = structuredClone(CMP2) as unknown as { blocks: Record<string, unknown>[] };
+    d.blocks.splice(1, 0, { kind: "chart", form: "bar", title: "Returns side by side", unit: "pct", x: ["1 year", "3 years, a year", "5 years, a year"],
+      series: [{ name: "Fund A", values: [0.3, 11.1, 12.3] }, { name: "Fund B", values: [-2.5, 6.8, 9.3] }], source: (d.blocks.find((b) => b.kind === "sources") as { items: { id: string }[] }).items[0].id });
+    return d; };
+  it("a bar chart of two series draws both: every value, each series named, a gain's '+' beside a fall", () => {
+    const { container } = draw(twoSeries());
+    const c = [...container.querySelectorAll(".ans-chart")].find((x) => x.textContent!.includes("Returns side by side"))!;
+    const vals = [...c.querySelectorAll(".ans-hb-v, svg text.ans-v")].map((x) => x.textContent);
+    for (const v of ["+0.3%", "+11.1%", "+12.3%", "−2.5%", "+6.8%", "+9.3%"]) expect(vals).toContain(v);
+    expect(c.querySelectorAll(".ans-hb.s0, g.ans-bar.s0").length).toBe(3);
+    expect(c.querySelectorAll(".ans-hb.s1, g.ans-bar.s1").length).toBe(3);
+    const named = [...c.querySelectorAll(".ans-hb-name, .ans-legend li")].map((x) => x.textContent);
+    expect(named).toContain("Fund A"); expect(named).toContain("Fund B");
+  });
+  it("a multiple is written 'times', never '×', and the chart's caption says no loose 'times'", () => {
+    expect(chartValue(60.4, "x")).toBe("60.4\u00a0times");
+    expect(chartValue(1.64, "x2")).toBe("1.64\u00a0times");
+  });
+  it("a points block whose points all wait for Detailed is hidden whole on Auto", () => {
+    const d = structuredClone(BANK) as unknown as { blocks: Record<string, unknown>[] };
+    d.blocks.splice(1, 0, { kind: "points", title: "Other costs and its size", items: [{ claim: "One. It is so.", detail: true }, { claim: "Two. It is so.", detail: true }] });
+    const doc = checkDoc(d).doc!;
+    expect(drawnOrder(doc, false, false).some((b) => b.kind === "points" && b.title === "Other costs and its size")).toBe(false);
+    expect(drawnOrder(doc, false, true).some((b) => b.kind === "points" && b.title === "Other costs and its size")).toBe(true);
   });
 });
 

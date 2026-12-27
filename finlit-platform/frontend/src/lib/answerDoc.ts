@@ -132,10 +132,10 @@ export function chartValue(v: number | null, unit: Unit, loss = false, whole = f
   const n = unit === "inr_cr" ? grp(a, a < 100 ? 1 : 0) : unit === "inr" ? grp(a, 2) : unit === "pct" || unit === "pp" || unit === "x" ? grp(a, 1)
     : unit === "pct2" || unit === "pp2" || unit === "pts2" || unit === "x2" ? grp(a, 2) : unit === "num" || unit === "pctn" || unit === "ppn" ? asIs(a) : grp(a, 0);
   const body = unit === "inr_cr" ? (whole ? `₹${n}\u00a0crore` : n) : unit === "inr" || unit === "inr0" ? `₹${n}`
-    : n + (unit === "pct" || unit === "pct2" || unit === "pctn" ? "%" : unit === "pp" || unit === "pp2" || unit === "ppn" ? "\u00a0pp" : unit === "x" || unit === "x2" ? "×" : unit === "days" ? "\u00a0days" : "");
+    : n + (unit === "pct" || unit === "pct2" || unit === "pctn" ? "%" : unit === "pp" || unit === "pp2" || unit === "ppn" ? "\u00a0pp" : unit === "x" || unit === "x2" ? "\u00a0times" : unit === "days" ? "\u00a0days" : "");
   return v < 0 ? (loss ? `loss of ${body}` : `−${body}`) : body;
 }
-export const UNIT_CAPTION: Record<Unit, string> = { inr_cr: "₹ crore", inr: "", pct: "%", pct2: "%", pp: "percentage points", pp2: "percentage points", pts2: "points", inr0: "", num: "", pctn: "%", ppn: "percentage points", x: "times", x2: "times", count: "", days: "days", text: "" };
+export const UNIT_CAPTION: Record<Unit, string> = { inr_cr: "₹ crore", inr: "", pct: "%", pct2: "%", pp: "percentage points", pp2: "percentage points", pts2: "points", inr0: "", num: "", pctn: "%", ppn: "percentage points", x: "", x2: "", count: "", days: "days", text: "" };
 
 // ---- the check ----------------------------------------------------------------------------------------------------------------------------
 const UNITS: Unit[] = ["inr_cr", "inr", "pct", "pct2", "pp", "pp2", "pts2", "inr0", "num", "pctn", "ppn", "x", "x2", "count", "days", "text"];
