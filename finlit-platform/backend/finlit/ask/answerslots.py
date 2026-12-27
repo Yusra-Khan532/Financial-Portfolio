@@ -1,0 +1,337 @@
+"""The phrases an outside writer may place in an answer, by slot (the coordinator, 27 Dec 2026: "we change what the writer is ALLOWED to write, so
+that a wrong line can't be built"). The writer never names a measure, a period, a direction or a company itself: it writes a slot, "{f:q.np.vs}",
+and the code prints the whole phrase from the answer document's cells: "consolidated net profit fell 48.7% to ₹344 crore in the Sep 2026 quarter
+from ₹670 crore in the Sep 2025 quarter".
+
+    offers(doc, names)  {slot: Offer} for every phrase the document can print: a figure's level ("now", "then", ...), its change against the
+                        earlier figure ("vs", "change"), a share in words ("share"), a multiple ("times"), and, in a comparison, one measure
+                        at each company ("pair"). Each phrase carries its period and its basis.
+    render(doc, slot)   the phrase as the member reads it (its cells' displays), or None for a slot the document does not offer.
+
+The phrases are made from the cells alone, with the same words as the designed answers (answerfill: "rose"/"fell", a loss that "narrowed" or
+"widened", "turned to a loss"); cells a phrase needs and the document lacks (a change, the size of a loss) are worked out with answerdoc.derive,
+so validate() checks them like any other. Rulings that travel with the cells: a one-off line (exceptional items, profit without them) is never
+paired and never leads; a pair is only of the same measure, period, basis and unit at every company; no phrase says highest, fastest or first.
+Pure: tested over every example document (tests/test_answer_slots.py)."""
+from __future__ import annotations
+
+import copy
+import re
+from dataclasses import dataclass, field
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+from . import answerdoc as D
+
+# a line's name when the document's own table does not give one (answerfill._Lines.names, not a lender's)
+NAMES = {"rev": "Revenue", "oi": "Other income", "inc": "Total income", "exp": "Total expenses", "op": "Operating profit", "opm": "Operating margin",
+         "npm": "Net profit margin", "fin": "Interest paid", "nii": "Net interest income", "dep": "Depreciation", "oth": "All other costs",
+         "exc": "Exceptional items, before tax", "pbt": "Profit before tax", "pbx": "Profit before tax, without one-off items", "tax": "Tax",
+         "np": "Net profit", "npc": "Net profit without discontinued operations", "eps": "Earnings per share", "debt": "Borrowings",
+         "fcf": "Free cash flow", "taxs": "Tax as a share of profit before tax", "ois": "Other income as a share of profit before tax"}
+PROFITS = frozenset({"op", "nii", "pbt", "pbx", "np", "npc"})            # below zero these read as a loss (answerfill.PROFITS, without eps)
+LOSS = {"np": "net loss", "pbt": "loss before tax", "pbx": "loss before tax without one-off items", "op": "operating loss", "npc": "net loss without "
+        "discontinued operations", "nii": "loss after interest"}
+ONE_OFF = frozenset({"exc", "pbx", "disc", "npc"})                       # never paired, never the lead (the coordinator's rulings)
+LEVELS = re.compile(r"^(?:now|then|prev|peak|low|high|y\d*)$")
+_MON = "|".join(D.MONTHS)
+
+
+@dataclass
+class Offer:
+    slot: str
+    kind: str                              # level, vs, change, share, times, pair
+    text: str                              # the phrase with "{cell}" for each figure
+    cells: List[str] = field(default_factory=list)
+    measure: str = ""                      # the line it is about ("np")
+    company: str = ""                      # "" in a one-company document
+    lead: bool = True                      # may stand in line one
+
+
+# ------------------------------------------------------------------------------------------------ periods
+def when(period: str) -> Optional[str]:
+    """The period of a cell as words inside a phrase ("in the Sep 2026 quarter", "in FY26", "over the last 12 months"), or None for one the
+    phrases do not know: no phrase is offered for it."""
+    p = " ".join(str(period or "").split())
+    if re.fullmatch(rf"(?:{_MON}) (?:19|20)\d\d(?: quarter)?", p):
+        return f"in the {p.removesuffix(' quarter')} quarter"
+    if re.fullmatch(rf"(?:{_MON})[\u2013-](?:{_MON}) (?:19|20)\d\d", p):
+        return f"in the {p} quarter"
+    if re.fullmatch(r"FY\d{2}", p):
+        return f"in {p}"
+    if re.fullmatch(rf"(?:{_MON}) (?:19|20)\d\d to (?:{_MON}) (?:19|20)\d\d|FY\d{{2}} to FY\d{{2}}", p):
+        return f"from {p}"
+    if re.fullmatch(r"last \d+ months|over \d+ years", p):
+        return p if p.startswith("over") else f"over the {p}"
+    if re.fullmatch(rf"[Aa]s of \d{{1,2}} (?:{_MON}) (?:19|20)\d\d", p):
+        return "a" + p[1:]
+    if re.fullmatch(rf"the year to \d{{1,2}} (?:{_MON}) (?:19|20)\d\d", p):
+        return f"in {p}"
+    if re.fullmatch(rf"\d{{1,2}} (?:{_MON}) (?:19|20)\d\d", p):
+        return f"on {p}"
+    return None
+
+
+def _against(now: str, then: str) -> Optional[str]:
+    a, b = when(now), when(then)
+    if not a or not b:
+        return None
+    return f"{a}, against {b.removeprefix('in ').removeprefix('on ')}" if a != b else None
+
+
+# ------------------------------------------------------------------------------------------------ names
+def _base(cid: str) -> Tuple[str, str]:
+    """("q.np", "now") of "q.np.now"; ("rev", "now") of "rev.now"."""
+    base, _, w = cid.rpartition(".")
+    return base, w
+
+
+def _measure(base: str) -> str:
+    return re.sub(r"^(?:[a-cqy]|own)\.", "", base)
+
+
+def _company_key(base: str) -> str:
+    m = re.match(r"^([a-c])\.", base)
+    return m.group(1) if m else ""
+
+
+def _names(doc: Dict[str, Any]) -> Tuple[Dict[str, str], Dict[str, str]]:
+    """(measure base -> its name, company key -> its name), from the document's own tables, else the usual names."""
+    lines: Dict[str, str] = {}
+    who: Dict[str, str] = {}
+    for b in doc.get("blocks") or []:
+        if b.get("kind") != "table":
+            continue
+        for col in b.get("columns") or []:
+            if col.get("key") in ("a", "b", "c") and col.get("label"):
+                who[col["key"]] = str(col["label"])
+        for r in b.get("rows") or []:
+            cells = r.get("cells") or {}
+            name = str((cells.get("name") or {}).get("text") or "")
+            if not name or D.REF.search(name):
+                continue
+            name = re.sub(r",\s*[^,]*(?:\d|months|years|quarter)[^,]*$", "", name).strip()
+            for k, v in cells.items():
+                if isinstance(v, dict) and v.get("cell"):
+                    base = _base(v["cell"])[0]
+                    lines.setdefault(_measure(base), name)
+    return lines, who
+
+
+def _low(name: str) -> str:
+    """A name inside a sentence: "Net profit" -> "net profit"; "EBITDA" and "ROCE" stay."""
+    return name[0].lower() + name[1:] if len(name) > 1 and name[1].islower() else name
+
+
+def whose(name: str) -> str:
+    return name + ("'" if name.endswith("s") else "'s")
+
+
+# ------------------------------------------------------------------------------------------------ the phrases
+class _Maker:
+    def __init__(self, doc: Dict[str, Any], names: Optional[Dict[str, str]] = None):
+        self.doc = doc
+        self.cells: Dict[str, Any] = doc["cells"]
+        self.lines, self.who = _names(doc)
+        if names:
+            self.who.update({k: v for k, v in names.items() if v})
+        subj = doc.get("subject") or {}
+        self.one = subj.get("kind") == "company"
+        self.out: Dict[str, Offer] = {}
+
+    def name(self, base: str) -> Optional[str]:
+        m = _measure(base)
+        n = self.lines.get(m) or NAMES.get(m)
+        return _low(n) if n else None
+
+    def subject(self, base: str, loss: bool = False) -> Optional[str]:
+        """"consolidated net profit" / "Maruti Suzuki's standalone revenue" for a line's cells."""
+        n = LOSS.get(_measure(base)) if loss else self.name(base)
+        if not n:
+            return None
+        c = next((self.cells[f"{base}.{w}"] for w in ("now", "y", "then") if f"{base}.{w}" in self.cells), None)
+        basis = (c or {}).get("basis")
+        n = f"{basis} {n}" if basis in D.BASES else n
+        k = _company_key(base)
+        if k:
+            co = self.who.get(k)
+            if not co:
+                return None
+            n = f"{whose(co)} {n}"
+        return n
+
+    def add(self, slot: str, kind: str, text: str, cells: Sequence[str], base: str, lead: bool = True) -> None:
+        m = _measure(base)
+        self.out[slot] = Offer(slot, kind, text, list(cells), m, self.who.get(_company_key(base), ""), lead and m not in ONE_OFF)
+
+    def derive(self, cid: str, op: str, formula: str, inputs: Sequence[str], unit: str, period: str, **kw: Any) -> str:
+        if cid not in self.cells:
+            self.cells[cid] = D.derive(op, formula, list(inputs), self.cells, unit, period, **kw)
+        return cid
+
+    def level(self, cid: str) -> None:
+        base, w = _base(cid)
+        c = self.cells[cid]
+        if (c.get("derived") or {}).get("op") not in (None, "sum") or c.get("unit") == "text" or not isinstance(c.get("value"), (int, float)):
+            return
+        at, who = when(c.get("period")), self.subject(base)
+        if not at or not who:
+            return
+        v = c["value"]
+        if _measure(base) in PROFITS and v < 0 and c["unit"] == "inr_cr":
+            size = self.derive(f"{base}.size{w}", "size", "the size of the loss", [cid], "inr_cr", c["period"])
+            lw = self.subject(base, loss=True)
+            if lw:
+                self.add(f"f:{base}.{w}", "level", f"{lw} {_be(lw)} {{{size}}} {at}", [size], base)
+            return
+        self.add(f"f:{base}.{w}", "level", f"{who} {_be(who)} {{{cid}}} {at}", [cid], base)
+
+    def versus(self, base: str, early: str) -> None:
+        now, then = f"{base}.now", f"{base}.{early}"
+        a, b = self.cells.get(now), self.cells.get(then)
+        if not a or not b or a.get("derived") or b.get("derived") or a.get("unit") != b.get("unit") or a.get("basis") != b.get("basis"):
+            return
+        x, y = a.get("value"), b.get("value")
+        if not isinstance(x, (int, float)) or not isinstance(y, (int, float)):
+            return
+        span = _against(a["period"], b["period"])
+        who = self.subject(base)
+        if not span or not who:
+            return
+        unit, m = a["unit"], _measure(base)
+        q = "" if early == "then" else "q"
+        tag = "vs" if early == "then" else "vsprev"
+        period = f"{a['period']} against {b['period']}"
+        a_at, b_at = when(a["period"]), when(b["period"])
+        if m in PROFITS and unit == "inr_cr" and (x < 0 or y < 0):
+            sx = self.derive(f"{base}.sizenow", "size", "the size of the amount", [now], "inr_cr", a["period"])
+            sy = self.derive(f"{base}.size{early}", "size", "the size of the amount", [then], "inr_cr", b["period"])
+            lw = self.subject(base, loss=True)
+            if not lw:
+                return
+            if x < 0 and y < 0:
+                verb = "narrowed" if x > y else "widened" if x < y else "was unchanged"
+                text = f"{lw} {verb} to {{{sx}}} {a_at} from {{{sy}}} {b_at}" if x != y else f"{lw} {_be(lw)} unchanged at {{{sx}}} {a_at}"
+            elif x < 0:
+                text = f"{who} turned to a loss of {{{sx}}} {a_at} from a profit of {{{sy}}} {b_at}"
+            else:
+                text = f"{who} turned to a profit of {{{sx}}} {a_at} from a loss of {{{sy}}} {b_at}"
+            self.add(f"f:{base}.{tag}", "vs", text, [sx, sy], base)
+            return
+        if x == y:
+            self.add(f"f:{base}.{tag}", "vs", f"{who} {_be(who)} unchanged at {{{now}}} {a_at} against {b_at.removeprefix('in ').removeprefix('on ')}", [now], base)
+            return
+        verb = "rose" if x > y else "fell"
+        if unit in ("pct", "pct2"):
+            chg = self.derive(f"{base}.{q}chg", "difference", "the later share less the earlier one", [now, then], "pp2" if unit == "pct2" else "pp",
+                              period, signed=True)
+        elif unit in ("inr_cr", "inr", "count", "x", "days") and x > 0 and y > 0:
+            chg = self.derive(f"{base}.{q}chg", "growth", "the change in percent", [now, then], "pct", period, signed=True)
+        else:
+            return
+        if (self.cells[chg].get("derived") or {}).get("inputs") != [now, then]:
+            return                                               # the document's own cell of that name compares something else
+        by = self.derive(f"{base}.{q}by", "size", "the size of the change", [chg], self.cells[chg]["unit"], period)
+        self.add(f"f:{base}.{tag}", "vs", f"{who} {verb} {{{by}}} to {{{now}}} {a_at} from {{{then}}} {b_at}", [by, now, then], base)
+        self.add(f"f:{base}.change{'' if early == 'then' else 'prev'}", "change", f"{who} {verb} {{{by}}} {span}", [by], base)
+
+    def share(self, cid: str) -> None:
+        base, w = _base(cid)
+        c = self.cells[cid]
+        d = c.get("derived") or {}
+        if d.get("op") != "share" or len(d.get("inputs") or []) != 2:
+            return
+        top, bottom = (_base(i)[0] for i in d["inputs"])
+        tn, bn, at = self.subject(top), self.name(bottom), when(c.get("period"))
+        tv = (self.cells.get(d["inputs"][0]) or {}).get("value")
+        if not tn or not bn or not at or not isinstance(tv, (int, float)) or tv < 0:
+            return
+        self.add(f"f:{base}.{w}.share", "share", f"{tn} {_be(tn)} {{{cid}}} of {bn} {at}", [cid], base)
+
+    def times(self, cid: str) -> None:
+        base, w = _base(cid)
+        c = self.cells[cid]
+        d = c.get("derived") or {}
+        got = d.get("inputs") or []
+        if d.get("op") != "times" or len(got) != 2 or _base(got[0])[0] != base or _base(got[1])[0] != base:
+            return
+        a, b = (self.cells.get(i) or {} for i in got)
+        if not all(isinstance(x.get("value"), (int, float)) and x["value"] > 0 for x in (a, b)):
+            return
+        who, a_at, b_at = self.subject(base), when(a.get("period")), when(b.get("period"))
+        if not who or not a_at or not b_at:
+            return
+        self.add(f"f:{base}.{w}", "times", f"{who} {a_at} {_be(who)} {{{cid}}} its level {b_at}", [cid], base)
+
+    def pairs(self) -> None:
+        """One measure at every company of a comparison: same measure, period, basis and unit, every side held."""
+        groups: Dict[Tuple[str, str], Dict[str, str]] = {}
+        for cid in self.cells:
+            base, w = _base(cid)
+            k = _company_key(base)
+            if k:
+                groups.setdefault((_measure(base), w), {})[k] = cid
+        keys = sorted(self.who)
+        for (m, w), side in groups.items():
+            if m in ONE_OFF or len(keys) < 2 or set(side) != set(keys):
+                continue
+            cs = [self.cells[side[k]] for k in keys]
+            if len({(c.get("period"), c.get("basis"), c.get("unit")) for c in cs}) != 1 or cs[0].get("unit") == "text":
+                continue
+            if any(not isinstance(c.get("value"), (int, float)) for c in cs) or (m in PROFITS and any(c["value"] < 0 for c in cs)):
+                continue
+            n = self.name(m)
+            op = (cs[0].get("derived") or {}).get("op")
+            at = when(cs[0]["period"]) if op != "growth" else _against(*cs[0]["period"].split(" against ")) if " against " in cs[0]["period"] else None
+            if not n or not at or op in ("difference", "change", "rest", "sum", "times") and not LEVELS.match(w):
+                continue
+            basis = cs[0].get("basis")
+            n = f"{basis} {n}" if basis in D.BASES else n
+            if op == "growth" or (op == "size" and False):
+                parts = []
+                for k in keys:
+                    c = self.cells[side[k]]
+                    size = self.derive(f"{k}.{m}.{w}.size", "size", "the size of the change", [side[k]], c["unit"], c["period"])
+                    parts.append((f"{'rose' if c['value'] > 0 else 'fell' if c['value'] < 0 else 'was unchanged'}"
+                                  + (f" {{{size}}}" if c["value"] else ""), self.who[k], size))
+                text = f"{n} " + _join([f"{p} at {co}" for p, co, _ in parts]) + f" {at}"
+                self.add(f"f:pair.{m}.{w}", "pair", text, [s for _, _, s in parts], m)
+                continue
+            if op == "size" or not LEVELS.match(w) and op not in (None, "share"):
+                continue
+            text = f"{n} {_be(n)} " + _join([f"{{{side[k]}}} at {self.who[k]}" for k in keys]) + f" {at}"
+            self.add(f"f:pair.{m}.{w}", "pair", text, [side[k] for k in keys], m)
+
+
+def _be(subject: str) -> str:
+    """"was", or "were" after a plural name ("sales", "total expenses", "borrowings")."""
+    return "were" if re.search(r"(?:sales|expenses|borrowings|costs|items|earnings|holdings|deposits|advances|assets|liabilities)$", subject) else "was"
+
+
+def _join(parts: Sequence[str]) -> str:
+    return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+
+
+def offers(doc: Dict[str, Any], names: Optional[Dict[str, str]] = None) -> Tuple[Dict[str, Any], Dict[str, Offer]]:
+    """(the document with any cells the phrases need added, {slot: Offer}). Nothing for a private document."""
+    if D.is_private(doc):
+        return doc, {}
+    doc = copy.deepcopy(doc)
+    mk = _Maker(doc, names)
+    for cid in list(mk.cells):
+        base, w = _base(cid)
+        if not base:
+            continue
+        if LEVELS.match(w):
+            mk.level(cid)
+        mk.share(cid)
+        mk.times(cid)
+    for base in sorted({_base(c)[0] for c in list(mk.cells) if _base(c)[1] == "now"}):
+        mk.versus(base, "then")
+        mk.versus(base, "prev")
+    mk.pairs()
+    return doc, mk.out
+
+
+def render(doc: Dict[str, Any], offer: Offer) -> str:
+    """The phrase as the member reads it."""
+    return D.said(offer.text, doc["cells"])

@@ -1,0 +1,132 @@
+"""Every phrase an outside writer may place by slot is right by construction (ask/answerslots.py; the coordinator, 27 Dec 2026, measure (a)):
+over every example answer document, each offered phrase prints only its own cells' figures, its period and basis, the direction its figures
+show, and a pair only of the same measure, period, basis and unit; the cells it adds pass the document check."""
+import glob
+import json
+import os
+import re
+
+import pytest
+
+from finlit.ask import answerdoc as D
+from finlit.ask import answerslots as S
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+EXAMPLES = sorted(glob.glob(os.path.join(HERE, "..", "..", "docs", "finlit-ai", "answer-doc", "*.json")))
+RANK = re.compile(r"\b(?:highest|lowest|largest|biggest|smallest|fastest|slowest|best|worst|first|only|record)\b", re.I)
+
+
+def _docs():
+    out = []
+    for fn in EXAMPLES:
+        with open(fn, encoding="utf-8") as f:
+            d = json.load(f)
+        if isinstance(d, dict) and "cells" in d and "blocks" in d:
+            d["private"] = False
+            out.append((os.path.basename(fn), d))
+    return out
+
+
+DOCS = _docs()
+
+
+def test_there_are_example_documents_of_every_kind():
+    assert len(DOCS) >= 50
+    kinds = {o.kind for _, d in DOCS for o in S.offers(d)[1].values()}
+    assert kinds == {"level", "vs", "change", "share", "times", "pair"}
+
+
+@pytest.mark.parametrize("name,doc", DOCS, ids=[n for n, _ in DOCS])
+def test_every_phrase_of_an_example_document_is_right(name, doc):
+    before = len(D.validate(doc))
+    out, offers = S.offers(doc)
+    cells = out["cells"]
+    assert len(D.validate(out)) <= before, D.validate(out)[:3]          # the cells the phrases add are checked like any other
+    for slot, o in offers.items():
+        text = S.render(out, o)
+        assert "{" not in text and "None" not in text, (slot, text)
+        assert not RANK.search(text), (slot, text)
+        assert o.cells and all(c in cells for c in o.cells), slot
+        # no figure but its own cells' displays: take them and the periods out, and no digit is left
+        rest = text
+        for c in sorted(o.cells, key=lambda c: -len(cells[c]["display"])):
+            rest = rest.replace(cells[c]["display"], " ")
+        rest = re.sub(r"\b(?:in|on|from|over|as of|against)\b[^,]*$", " ", rest)
+        for c in o.cells:
+            for p in re.split(r" against | to ", str(cells[c]["period"])):
+                rest = rest.replace(p, " ")
+        assert not re.search(r"\d", re.sub(r"\b(?:FY\d{2}|(?:19|20)\d\d)\b", "", rest)), (slot, text, rest)
+        main = cells[o.cells[0]]
+        basis = main.get("basis") or next((cells[i].get("basis") for i in (main.get("derived") or {}).get("inputs") or [] if i in cells), None)
+        if basis in D.BASES:
+            assert basis in text, (slot, text)
+        got = S.when(str(main["period"]).split(" against ")[0])
+        if got and o.kind != "pair":
+            assert got.split(" ", 1)[1].split(",")[0] in text or o.kind in ("times",), (slot, text)
+        if o.kind in ("vs", "change"):
+            base = slot[2:].rsplit(".", 1)[0]
+            early = "prev" if slot.endswith("prev") else "then"
+            a, b = cells[f"{base}.now"]["value"], cells[f"{base}.{early}"]["value"]
+            if a > 0 and b > 0 or a < 0 and b < 0:
+                verb = re.search(r"\b(rose|fell|narrowed|widened|unchanged)\b", text).group(1)
+                assert verb == ("unchanged" if a == b else ("rose" if a > b else "fell") if a > 0 else "narrowed" if a > b else "widened"), (slot, text)
+            else:
+                assert ("turned to a loss" in text) == (a < 0), (slot, text)
+        if o.kind == "pair":
+            sides = [cells[c] for c in o.cells]
+            src = [cells[(cells[c].get("derived") or {}).get("inputs", [c])[0]] if (cells[c].get("derived") or {}).get("op") == "size" else cells[c] for c in o.cells]
+            assert len({(c.get("period"), c.get("basis"), c.get("unit")) for c in src}) == 1, (slot, text)
+            assert o.measure not in S.ONE_OFF and len(sides) >= 2
+            for c, s in zip(o.cells, src):
+                if (cells[c].get("derived") or {}).get("op") == "size":
+                    who = [k for k, v in S._Maker(out).who.items() if c.startswith(k + ".")][0]
+                    word = "rose" if s["value"] > 0 else "fell"
+                    assert f"{word} {cells[c]['display']} at {S._Maker(out).who[who]}" in text, (slot, text)
+        if o.measure in S.ONE_OFF:
+            assert not o.lead
+
+
+def _loss_doc(now, then):
+    cells = {"np.now": D.cell(now, "inr_cr", "Sep 2026", "s1", "standalone", loss=True),
+             "np.then": D.cell(then, "inr_cr", "Sep 2025", "s1", "standalone", loss=True)}
+    return {"v": 1, "type": "results", "subject": {"kind": "company", "id": "ABC", "name": "Abc"}, "private": False, "cells": cells,
+            "blocks": [{"kind": "sources", "items": [{"id": "s1", "name": "FinLit company report", "link": "/stocks/ABC"}]}]}
+
+
+@pytest.mark.parametrize("now,then,says", [
+    (-50.0, -80.0, "standalone net loss narrowed to ₹50 crore in the Sep 2026 quarter from ₹80 crore in the Sep 2025 quarter"),
+    (-80.0, -50.0, "standalone net loss widened to ₹80 crore in the Sep 2026 quarter from ₹50 crore in the Sep 2025 quarter"),
+    (-50.0, 80.0, "standalone net profit turned to a loss of ₹50 crore in the Sep 2026 quarter from a profit of ₹80 crore in the Sep 2025 quarter"),
+    (50.0, -80.0, "standalone net profit turned to a profit of ₹50 crore in the Sep 2026 quarter from a loss of ₹80 crore in the Sep 2025 quarter"),
+    (120.0, 100.0, "standalone net profit rose 20.0% to ₹120 crore in the Sep 2026 quarter from ₹100 crore in the Sep 2025 quarter"),
+])
+def test_a_loss_is_said_as_a_loss_and_a_profit_as_a_profit(now, then, says):
+    out, offers = S.offers(_loss_doc(now, then))
+    assert S.render(out, offers["f:np.vs"]) == says
+    assert (now < 0) == ("loss" in S.render(out, offers["f:np.now"]))
+    assert ("f:np.change" in offers) == (now > 0 and then > 0)
+
+
+def test_a_pair_needs_the_same_basis_and_every_company():
+    d = {"v": 1, "type": "comparison", "subject": {"kind": "companies", "id": "A,B"}, "private": False,
+         "cells": {"a.rev.now": D.cell(100.0, "inr_cr", "Sep 2026", "s1", "consolidated"), "b.rev.now": D.cell(90.0, "inr_cr", "Sep 2026", "s1", "standalone"),
+                   "a.np.now": D.cell(10.0, "inr_cr", "Sep 2026", "s1", "consolidated"), "b.np.now": D.cell(9.0, "inr_cr", "Sep 2026", "s1", "consolidated"),
+                   "a.exc.now": D.cell(4.0, "inr_cr", "Sep 2026", "s1", "consolidated"), "b.exc.now": D.cell(2.0, "inr_cr", "Sep 2026", "s1", "consolidated"),
+                   "a.op.now": D.cell(20.0, "inr_cr", "Sep 2026", "s1", "consolidated")},
+         "blocks": [{"kind": "table", "columns": [{"key": "a", "label": "Alpha"}, {"key": "b", "label": "Beta"}], "rows": []},
+                    {"kind": "sources", "items": [{"id": "s1", "name": "x", "link": "/stocks/A"}]}]}
+    out, offers = S.offers(d)
+    assert "f:pair.rev.now" not in offers and "f:pair.exc.now" not in offers and "f:pair.op.now" not in offers
+    assert S.render(out, offers["f:pair.np.now"]) == "consolidated net profit was ₹10 crore at Alpha and ₹9 crore at Beta in the Sep 2026 quarter"
+    assert S.render(out, offers["f:a.rev.now"]) == "Alpha's consolidated revenue was ₹100 crore in the Sep 2026 quarter"
+
+
+def test_periods_are_said_only_where_they_are_known():
+    assert S.when("Sep 2026") == "in the Sep 2026 quarter" and S.when("FY26") == "in FY26" and S.when("last 12 months") == "over the last 12 months"
+    assert S.when("Dec 2025 to Sep 2026") == "from Dec 2025 to Sep 2026" and S.when("a year before Jul\u2013Sep 2026") is None
+
+
+def test_a_private_document_offers_nothing():
+    d = _loss_doc(10.0, 5.0)
+    d["private"] = True
+    assert S.offers(d)[1] == {}
