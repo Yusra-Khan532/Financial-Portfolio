@@ -742,3 +742,38 @@ def test_point_6_a_line_to_the_member_names_what_is_theirs_in_the_question_s_wor
 def test_point_7_units_are_written_in_full():
     assert G.crore("India's current account deficit is $19.2 bn, 0.23 pts more; ₹5 Cr.") == \
         "India's current account deficit is $19.2 billion, 0.23 points more; ₹5 crore."
+
+
+@pytest.mark.parametrize("question,line,page,heading,ok", [
+    ("Is there an exit load, and when does it end?",                                                                              # MFD-17
+     "From 1 Apr 2026 SEBI's base expense ratio replaced the all-in expense ratio. SEBI also cut the maximum exit load from 5% to 3%.",
+     "Mutual fund costs", "Questions people ask", False),
+    ("How exposed is the world economy to a slowdown in China?",                                                                  # MAC-08
+     "China's industrial output grew 4.6% in the year to November 2026.", "China's economy", "Questions people ask", False),
+    ("What are the largest ETFs in the world by assets?", "FinLit's list held 57 factor ETFs on 22 Dec 2026.", "Factor ETFs", "At a glance",
+     False),                                                                                                                       # ETF-16
+    ("How did the IMF change its growth forecasts in the latest World Economic Outlook?",                                        # MAC-04
+     "Advanced economies grow about 2% in 2026; emerging economies slow to 3.7%.", "Global growth", "IMF forecasts", False),
+    ("How did the IMF change its growth forecasts in the latest World Economic Outlook?",
+     "The IMF raised its world growth forecast for 2026 to 3.1% from 2.9%.", "Global growth", "IMF forecasts", True),
+    ("What are the three categories of AIFs, and what does each do?",                                                             # ALT-15
+     "Commitments to India's alternative investment funds reached ₹17.53 lakh crore by June 2026.", "AIFs", "At a glance", False),
+    ("What are the three categories of AIFs, and what does each do?",
+     "SEBI sorts AIFs into three categories: Category I funds invest in start-ups and infrastructure.", "AIFs", "Categories", True),
+    ("How big is the Indian mutual fund industry, and how fast is it growing?",                                                   # MFD-27
+     "Mutual fund assets were ₹88.89 lakh crore in November 2026 (AMFI).", "Mutual funds", "At a glance", True),
+])
+def test_points_1_and_2_line_one_speaks_of_what_was_asked(question, line, page, heading, ok):
+    assert G.answers_asked(question, line, {"source": f"FinLit Learn: {page} › {heading}"}) is ok
+
+
+def test_mac_04_a_change_asked_and_no_change_said_is_refused():
+    assert not G.answers_asked("How did the IMF change its growth forecasts?", "Advanced economies grow about 2% in 2026.",
+                               {"source": "FinLit Learn: Global growth › IMF forecasts"})
+
+
+def test_the_parts_a_question_lists_that_the_document_lacks_are_named():
+    assert G.missing_parts("What are the FDI caps for insurance, defence and banking?",
+                           "Foreign ownership of insurers of up to 100% is allowed.") == "defence and banking"                # REG-12
+    assert G.missing_parts("What are the FDI caps for insurance, defence and banking?", "Nothing of them.") == ""          # none: not a part
+    assert G.missing_parts("What is the repo rate?", "6.00%") == ""

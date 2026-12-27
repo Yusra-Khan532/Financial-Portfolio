@@ -437,6 +437,56 @@ def one_company_unnamed(question: str) -> bool:
     return bool(_ONE_COMPANY.search(q)) or (bool(_OWN_MEASURE.search(q)) and not _MANY.search(q))
 
 
+_CHANGE_ASKED = re.compile(r"\b(?:how (?:did|has|have) [^?]{0,60}?\b(?:change|changed|revise|revised|move|moved)|what (?:has )?changed|"
+                           r"what (?:changes|revisions)|(?:raise|raised|cut|revised|lowered|upgraded|downgraded) its)\b", re.I)
+_CHANGE_SAID = re.compile(r"\b(?:from|raised|rais\w+|cut|cuts|revis\w+|lower\w*|upgrad\w+|downgrad\w+|chang\w+|ros[e]|fell|up|down|increas\w+|"
+                          r"decreas\w+|higher|lift\w*|trimm\w+|replac\w+|new|now|was|were|earlier|set|introduc\w+|tighten\w*|eas\w+|brought)\b", re.I)
+_KINDS_ASKED = re.compile(r"\b(?:categories|types|kinds|classes|forms) of\b", re.I)
+_KINDS_SAID = re.compile(r"\b(?:categor\w+|types?|kinds?|class(?:es)?|forms?|Category I)\b", re.I)
+
+
+def answers_asked(question: str, line: str, piece: Dict[str, Any]) -> bool:
+    """Line one speaks of what was asked, by rule (the coordinator, 27 Dec 2026, points 1 and 2): every Glossary term the question's first
+    clause names stands in it (an exit load is not the expense ratio: MFD-17); a place the question names (the world, a country abroad) stands
+    in it or its page (the largest ETFs in the world are not India's factor ETFs: ETF-16; the world's exposure is not China's output: MAC-08);
+    (India is every page's own place, so it is never asked for); a change asked is answered by a change said (how the IMF changed its forecasts, not the forecasts: MAC-04); kinds asked by kinds named
+    (the three categories of AIFs, not their commitments: ALT-15)."""
+    from .faqlead import _places, abroad, subject_terms
+    lead_sentence = (_SENT.split(line, maxsplit=1) or [line])[0]                # the term asked stands in line one's own first sentence
+    said = f"{lead_sentence} {_heading(piece.get('source') or '')}"
+    first = _FIRST_CLAUSE.split(question or "", maxsplit=1)[0]
+    low = said.lower()
+    for t in subject_terms(first):
+        words = _stems(t)
+        if words and not words <= _stems(said) and t.lower() not in low:
+            return False
+    if ("world" in _places(first) and "world" not in _places(f"{line} {said} {_page(piece)}")) or not abroad(first) <= abroad(f"{line} {said} {_page(piece)}"):
+        return False
+    if _CHANGE_ASKED.search(first) and not _CHANGE_SAID.search(line):
+        return False
+    if _KINDS_ASKED.search(first) and not _KINDS_SAID.search(line):
+        return False
+    return True
+
+
+_LISTED = re.compile(r"\b(?:for|of|in|on|across) ((?:[A-Za-z&'-]+ ){0,2}[A-Za-z&'-]+(?:, (?:[A-Za-z&'-]+ ){0,2}[A-Za-z&'-]+){1,4},? and "
+                     r"(?:[A-Za-z&'-]+ ){0,2}[A-Za-z&'-]+)\s{0,2}\?")
+
+
+def missing_parts(question: str, said: str) -> str:
+    """The things a question lists that the document does not speak of (the coordinator, 27 Dec 2026: "the FDI caps for insurance, defence and
+    banking" answered for insurance only names the two missing parts): "defence and banking", or "" when it speaks of all, or of none."""
+    m = _LISTED.search(" ".join(str(question or "").split()))
+    if not m:
+        return ""
+    items = [x.strip() for x in re.split(r",\s{0,2}(?:and\s)?|\sand\s", m.group(1)) if x.strip()]
+    held = _stems(said)
+    gone = [x for x in items if not (_stems(x) & held)]
+    if not gone or len(gone) == len(items):
+        return ""
+    return gone[0] if len(gone) == 1 else ", ".join(gone[:-1]) + " and " + gone[-1]
+
+
 def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence[str] = (), other_company: bool = False) -> Optional[Dict[str, Any]]:
     """The answer document, or None: no lead piece, a lead with no sentence that answers within 45 words, a page with no link of its own, or a
     document the check refuses. The caller then keeps the composed text answer."""
@@ -479,6 +529,8 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
             line = answer_line(line, held) if held.endswith("?") else line
             line = _with_period(line, held) if line else line
     line = yours(crore(line), question, str(lead.get("asked") or "")) if line else line   # "You still own them" -> "your shares"
+    if line and not lead.get("asked") and not answers_asked(question, line, lead):   # a straight FAQ asks the same question already
+        return closest(question, pieces) or not_held(question, pieces)   # another subject or another measure leads: never line one
     if not sid or not line:
         return None
     made.fresh([line])
@@ -541,6 +593,9 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
         blocks += [b] if b else []
     if not placed:
         blocks.append(table)
+    gone = missing_parts(question, " ".join([line, *rest, said_above]))
+    if gone:                                                     # REG-12: three sectors asked, one held; the two others named, never left silent
+        blocks.append({"kind": "nothold", "text": f"FinLit doesn't hold an answer for {gone}."})
     if made.cells:                                               # the figures' dates, said once: every document with figures has its scope
         dates = sorted({str(p.get("date")) for p in pieces if p.get("date")}, key=_day)
         learn = all(str(x["name"]).startswith("FinLit Learn:") for x in made.sources)
@@ -818,6 +873,7 @@ def neighbour(question: str, lead: Optional[Dict[str, Any]]) -> Optional[Dict[st
     said = unframed(pair["a"])
     line, rest = _line_one({**lead, "text": said}, question)
     line = crore(answer_line(_with_subject(line, pair["q"]), pair["q"])) if line else ""
+    line = line if line and answers_asked(question, line, lead) else ""     # MFD-17, MAC-08: another subject never leads
     line = _with_period(line, pair["q"]) if line else ""
     if not line:
         return None
