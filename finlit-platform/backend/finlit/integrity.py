@@ -7,7 +7,7 @@ latest quarterly results); the price check reuses the nightly market-wide quote 
 Checks (each gives checked / bad counts, a few examples and a plain-words message):
   price        our stored price is present and within 20% of the provider's latest quote
   basis        the latest quarter in our stored report is not older than the provider's latest quarter (a stale statement basis)
-  identities   profit and loss adds up (revenue less expenses is operating profit) and the EPS sign follows the profit
+  identities   profit and loss adds up (profit before tax and operating profit, in the statement's own layout) and the EPS sign follows the profit
   declared     results declared more than 3 days ago must not still read "report being updated"
   risk         price history exists, so the risk figures (volatility, worst fall) must exist
 
@@ -26,7 +26,8 @@ log = logging.getLogger("finlit.integrity")
 
 SAMPLE = 40                  # companies per night, one provider call each
 PRICE_TOLERANCE = 0.20       # stored price within 20% of the provider's quote
-IDENTITY_TOLERANCE = 0.15    # operating profit vs revenue less expenses, as a share of revenue
+IDENTITY_TOLERANCE = 0.001   # a sum of the profit and loss, as a share of revenue or income (351 stored years on 27 Dec 2026: all within it)
+ROUNDING = 0.05              # Rs crore: each line is rounded to 0.01, and a sum has up to five of them
 DECLARED_GRACE_DAYS = 3
 MIN_BARS_FOR_RISK = 250      # a year of daily prices
 META_LAST, META_CURSOR = "integrity:last", "integrity:cursor"
@@ -64,8 +65,17 @@ def check_basis(ours_latest: Any, provider_latest: Any, slack_days: int = 10) ->
     return None
 
 
-def check_identities(table: Dict[str, Any], tolerance: float = IDENTITY_TOLERANCE) -> List[str]:
-    """Problems in a profit-and-loss table ({'periods': [...], 'rows': {key: [...]}}): operating profit vs revenue less expenses, EPS sign vs profit."""
+def check_identities(table: Dict[str, Any], lender: bool = False) -> List[str]:
+    """Problems in a profit-and-loss table ({'periods': [...], 'rows': {key: [...]}}), newest period first: the profit before tax, the operating profit
+    and the sign of the EPS. Corrected 27 Dec 2026 (task #675): the rule took revenue less expenses for the operating profit, but the expenses of a results
+    statement include finance costs and depreciation and FinLit's operating profit is struck before them (normalize/statements.py), so every company with
+    heavy interest or depreciation was reported.
+
+    Which layout a period has is read from its own profit before tax, never guessed from the operating profit:
+      inside   total income - expenses + exceptional items = profit before tax (Ind AS results): operating profit = revenue - (expenses - finance costs - depreciation)
+      outside  the finance costs and depreciation come off as well: operating profit = revenue - expenses
+    A lender's operating profit is struck after its finance costs (task #789); that is accepted for a company FinLit treats as a lender only.
+    Each sum must hold within the rounding of its lines."""
     rows, periods, out = (table or {}).get("rows") or {}, (table or {}).get("periods") or [], []
 
     def col(k: str, i: int) -> Optional[float]:
@@ -73,10 +83,29 @@ def check_identities(table: Dict[str, Any], tolerance: float = IDENTITY_TOLERANC
         v = a[i] if i < len(a) else None
         return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
 
-    for i, per in enumerate(periods):
+    def ties(a: float, b: float, base: float) -> bool:
+        return abs(a - b) <= ROUNDING + IDENTITY_TOLERANCE * abs(base)
+
+    for i in range(len(periods) - 1, -1, -1):
+        per = periods[i]
         rev, exp, op, eps, np_ = col("revenue", i), col("expenses", i), col("operating_profit", i), col("eps", i), col("net_profit", i)
-        if rev and exp is not None and op is not None and abs(op - (rev - exp)) > tolerance * abs(rev):
-            out.append(f"{per}: operating profit {op:g} but revenue {rev:g} less expenses {exp:g} is {rev - exp:g}")
+        fin, dep, other, exc = (col(k, i) or 0.0 for k in ("finance_costs", "depreciation", "other_income", "exceptional_items"))
+        income, pbt = col("total_income", i), col("profit_before_tax", i)
+        if income is None and rev is not None:
+            income = rev + other
+        outside = False
+        if None not in (income, exp, pbt):
+            due = income - exp + exc
+            if not ties(pbt, due, income):
+                outside = ties(pbt, due - fin - dep, income)
+                if not outside:
+                    out.append(f"{per}: profit before tax {pbt:g} but total income {income:g} less expenses {exp:g} and exceptional items {exc:g} is {due:.2f}")
+        if rev and exp is not None and op is not None:
+            due = rev - exp + (0.0 if outside else fin + dep)
+            if not (ties(op, due, rev) or (lender and ties(op, due - (0.0 if outside else fin), rev))):
+                twice = " (its revenue is its other income shown again)" if other and ties(rev, other, rev) and ties(income or 0.0, other, rev) else ""
+                parts = "" if outside or not (fin or dep) else f", with finance costs {fin:g} and depreciation {dep:g} added back,"
+                out.append(f"{per}: operating profit {op:g} but revenue {rev:g} less expenses {exp:g}{parts} is {due:.2f}{twice}")
         if eps and np_ and (eps > 0) != (np_ > 0):
             out.append(f"{per}: EPS {eps:g} has the opposite sign to profit {np_:g}")
     return out
@@ -204,6 +233,8 @@ async def audit(store, client, sample: int = SAMPLE, today: Optional[date] = Non
     for sym, statement in picks:
         async with store.pool.acquire() as conn:
             fin = await conn.fetchval("SELECT body FROM snapshots WHERE symbol = $1 AND statement = $2 AND section = 'financials'", sym, statement)
+            bank = await conn.fetchval("SELECT body::jsonb -> 'dataQuality' ->> 'isBank' FROM snapshots WHERE symbol = $1 AND statement = $2 AND section = 'summary'",
+                                       sym, statement)
             met = await conn.fetchrow(
                 "SELECT metrics->>'volatility' AS v, metrics->>'max_drawdown' AS d, (SELECT count(*) FROM price_daily p WHERE p.symbol = $1) AS bars "
                 "FROM scores WHERE symbol = $1 AND statement = $2 AND model = 'v1' ORDER BY updated_at DESC LIMIT 1", sym, statement)
@@ -217,7 +248,9 @@ async def audit(store, client, sample: int = SAMPLE, today: Optional[date] = Non
                 res["risk"][1].append(f"{sym}: {w}")
         if ypl:
             res["identities"][0] += 1
-            res["identities"][1] += [f"{sym} {x}" for x in check_identities(ypl)[:2]]
+            found = check_identities(ypl, lender=bank == "true")
+            if found:     # one line a company: the message counts companies
+                res["identities"][1].append(f"{sym} {found[0]}" + (f" (and {len(found) - 1} more)" if len(found) > 1 else ""))
         path, params, timeout = bundle_requests(sym, statement)["pl_quarterly"]
         try:
             theirs = latest_period_end(await client.get(path, params, timeout))

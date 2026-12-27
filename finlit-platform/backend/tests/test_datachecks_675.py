@@ -48,15 +48,65 @@ def test_sources_close_market_cap_and_quarter():
 def test_split_or_bonus_adjusted_correctly_passes_and_unadjusted_is_red():
     good = {"raw_before": 1000.0, "raw_after": 200.0, "stored_before": 200.0, "stored_after": 201.0, "eps_per_profit_before": 0.1, "eps_per_profit_after": 0.1,
             "page_high52": 210.0, "history_high52": 205.0, "within_year": True}
-    assert DC.check_action("ZZS", {"date": "2026-10-19", "type": "split", "ratio": "10:2"}, good) == ([], None)
+    assert DC.check_action("ZZS", {"date": "2026-10-19", "type": "split", "ratio": "10:2"}, good) == ([], None, "5x from the stored ratio")
     bad = {"raw_before": 800.0, "raw_after": 400.0, "stored_before": 800.0, "stored_after": 400.0, "eps_per_profit_before": 2.0, "eps_per_profit_after": 1.0,
            "page_high52": 820.0, "history_high52": 410.0, "within_year": True}
-    f, why = DC.check_action("ZZU", {"date": "2026-10-19", "type": "bonus", "ratio": "1:1"}, bad)
+    f, why, _ = DC.check_action("ZZU", {"date": "2026-10-19", "type": "bonus", "ratio": "1:1"}, bad)
     assert why is None and [x["field"] for x in f] == ["priceHistory", "perShare", "page52wHigh"] and {x["level"] for x in f} == {"red"}
-    # the exchange's own closes do not show the action: reported as not checkable, never as a FinLit fault
-    f, why = DC.check_action("ZZX", {"date": "2026-10-19", "type": "split", "ratio": "1:5"}, {**good, "raw_before": 200.0})
-    assert f == [] and "the exchange's own closes moved 1.00x, not about 5.00x" in why
+    # the exchange's own closes jump by another size: reported as not checkable, never as a FinLit fault
+    f, why, how = DC.check_action("ZZX", {"date": "2026-10-19", "type": "split", "ratio": "1:5"}, {**good, "raw_before": 400.0})
+    assert f == [] and how is None and "the exchange's own closes moved 2.00x, neither 5x nor 1x" in why
+    # they do not jump at all: the exchange's history was loaded again, already adjusted, and FinLit's must be too
+    split = {"date": "2026-10-19", "type": "split", "ratio": "1:5"}
+    assert DC.check_action("ZZX", split, {**good, "raw_before": 200.0})[:2] == ([], None)
+    f, _, _ = DC.check_action("ZZX", split, {**good, "raw_before": 200.0, "stored_before": 1000.0})
+    assert [x["field"] for x in f] == ["priceHistory"]
+    # a fall of its size on another day near the recorded one is not hidden by the quiet recorded day
+    f, _, _ = DC.check_action("ZZX", split, {**good, "steepest_fall": {"day": "2026-10-22", "jump": 4.9}})
+    assert [x["field"] for x in f] == ["priceHistory"] and "4.90x on 2026-10-22" in f[0]["message"]
     assert "too small" in DC.check_action("ZZY", {"date": "2026-10-19", "type": "bonus", "ratio": "1:10"}, good)[1]
+
+
+BONUS = {"date": "2026-10-19", "type": "bonus", "ratio": None}      # as the provider sends it: without a ratio
+QUIET = {"raw_before": 201.0, "raw_after": 200.0, "stored_before": 201.0, "stored_after": 200.0, "eps_per_profit_before": 0.1, "eps_per_profit_after": 0.1}
+
+
+def test_an_action_without_a_ratio_says_how_its_size_is_known_or_is_not_checked():
+    # from the exchange's price jump; the unadjusted history is caught
+    f, why, how = DC.check_action("ZZU", BONUS, {**QUIET, "raw_before": 410.0, "stored_before": 410.0})
+    assert why is None and how == "2x from the exchange's price jump" and [x["field"] for x in f] == ["priceHistory"] and "(2x, from the exchange's price jump)" in f[0]["message"]
+    assert DC.check_action("ZZU", BONUS, {**QUIET, "raw_before": 410.0}) == ([], None, "2x from the exchange's price jump")
+    # from the share count, with the EPS still on the old count
+    f, _, how = DC.check_action("ZZU", BONUS, {**QUIET, "shares_jump": 2.01, "eps_per_profit_before": 0.2})
+    assert how == "2x from the share count" and [x["field"] for x in f] == ["perShare"]
+    # from the dividend the provider adjusted
+    assert DC.check_action("ZZU", BONUS, {**QUIET, "shares_jump": 1.0, "dividend_factor": 2.0}) == ([], None, "2x from the adjusted dividend before it")
+    # nothing shows it, or only an odd size (1.75 is near no usual split or bonus): not checked, with the reason, never "fine"
+    for v in ({}, {"shares_jump": 1.0, "dividend_factor": 1.0}, {"raw_before": 350.0}, {"shares_jump": 1.75}):
+        f, why, how = DC.check_action("ZZU", BONUS, {**QUIET, **v})
+        assert f == [] and how is None and "no ratio is stored, and neither" in why
+
+
+def test_the_size_from_dividends_and_shares():
+    div = lambda day, amount, adjusted: {"date": day, "type": "final_dividend", "amount": amount, "adjustedAmount": adjusted}
+    bonus = {"date": "2026-10-19", "type": "bonus", "ratio": None}
+    when = date(2026, 10, 19)
+    assert DC.dividend_factor({"actions": [bonus, div("2026-08-01", 10.0, 5.0)]}, when) == 2.0
+    assert DC.dividend_factor({"actions": [bonus, div("2026-11-01", 3.0, 3.0), div("2026-08-01", 10.0, 5.0)]}, when) == 2.0
+    later = {"date": "2026-12-01", "type": "split", "ratio": None}
+    assert DC.dividend_factor({"actions": [later, bonus, div("2026-08-01", 10.0, 1.0)]}, when) is None                      # both in one figure
+    assert DC.dividend_factor({"actions": [later, div("2026-11-01", 5.0, 1.0), bonus, div("2026-08-01", 10.0, 1.0)]}, when) == 2.0
+    earlier = {"date": "2026-09-01", "type": "split", "ratio": None}
+    assert DC.dividend_factor({"actions": [bonus, earlier, div("2026-08-01", 10.0, 1.0)]}, when) is None
+    assert DC.dividend_factor({"actions": [bonus]}, when) is None and DC.dividend_factor(None, when) is None
+    q = {"quarterly": {"pl": {"periodEnds": ["2026-09-30", "2026-12-31"], "rows": {"diluted_shares_cr": [10.0, 20.0]}}}}
+    assert DC.share_jump(q, when) == 2.0 and DC.share_jump({}, when) is None
+
+
+def test_a_bonus_and_a_split_on_one_day_are_one_action():
+    ev = lambda a, b: {"actions": [{"date": "2026-10-19", "type": "bonus", "ratio": a}, {"date": "2026-10-19", "type": "split", "ratio": b}]}
+    assert DC.recent_actions(ev("4:1", "2:1"), DAY) == [{"date": "2026-10-19", "type": "bonus and split", "ratio": None, "factor": 10.0}]
+    assert DC.recent_actions(ev(None, "2:1"), DAY)[0]["factor"] is None
 
 
 def test_dates_company_and_fund():
@@ -188,6 +238,7 @@ async def test_a_full_run_on_made_up_data_reports_and_changes_nothing(store, mon
         act = {(f["symbol"], f["field"]) for f in by["actions"]["findings"]}
         assert act == {("ZZU", "priceHistory"), ("ZZU", "perShare"), ("ZZS", "page52wHigh")} and by["actions"]["checked"] == 2
         assert by["actions"]["level"] == "red"
+        assert by["actions"]["message"] == "2 checked, 2 with a difference; sizes known from the stored ratio (2)" and len(by["actions"]["howKnown"]) == 2
 
         dates = {(f["symbol"], f["field"]): f["level"] for f in by["dates"]["findings"]}
         assert dates == {("ZZD", "priceAsOf"): "red", ("fund 9900002", "prevDate"): "red"}

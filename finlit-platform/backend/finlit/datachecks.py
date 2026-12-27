@@ -15,13 +15,16 @@ figure, they report.
                    "revenue" and "profit attributable to owners" slightly differently. Without a token the line says "not checked" and why.
 2. Splits and bonuses end to end (`check_action`). For up to ACTION_SAMPLE companies whose stored corporate actions hold a split or a bonus in the last
    ACTION_YEARS years (the same date-seeded order):
-     price history the exchange's raw close jumps by the action's factor f across the ex-date; FinLit's adjusted history must not (its ratio near 1).
-                   A stored jump close to f means the history before the date was not adjusted.
+     its size f    the stored ratio; without one (the provider sends none), the exchange's price jump, the share count or the adjusted dividend before
+                   it (`known_factor`). The result says which; where none shows it, the action is "not checked" with the reason.
+     price history FinLit's adjusted history must not jump across the ex-date (its ratio near 1), nor on a day near it. A stored jump close to f means
+                   the history before the date was not adjusted.
      per share     EPS per rupee of profit is 1 / shares. Across the action the quarter before and the quarter after must agree (adjusted EPS); a ratio
                    close to f means the older EPS was not restated.
      the page      the company page's 52-week high, when the action is within the year, against the stored adjusted history's highest close: a high
                    close to f times the history's means the page shows an unadjusted figure.
-   A date where the exchange's own closes show no jump of the action's size is reported as "not checkable" (the stored date or ratio may be wrong).
+   A date where the exchange's own closes jump by some other size is reported as "not checkable" (the stored date or ratio may be wrong). No jump at
+   all is what an exchange history loaded again after the action shows (candles.py), and is fine.
 3. "Last updated" consistency (`check_dates_company`, `check_dates_fund`), for the same twenty companies and twenty date-seeded funds:
      company page  its price date (dataQuality.priceAsOf) is a day FinLit holds a close for, never after the newest stored close, and the newest close
                    on or before the day the report was built; its fundamentals date matches the financials section; its build time matches the
@@ -43,6 +46,7 @@ import json
 import logging
 import re
 import time
+from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -53,6 +57,8 @@ SAMPLE, FUND_SAMPLE, ACTION_SAMPLE = 20, 20, 20
 CLOSE_TOL, MCAP_TOL, REV_TOL, NP_TOL = 0.005, 0.10, 0.02, 0.05
 ADJ_TOL = 0.15           # a ratio within 15% of 1 reads as "adjusted"; within 15% of f as "not adjusted"
 MIN_FACTOR = 1.4         # a split or bonus smaller than this (e.g. 1:10 bonus, 1.1) cannot be told apart from a market move: not checked
+FACTORS = (1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 11.0, 15.0, 20.0, 50.0, 100.0)   # the usual sizes, for an action stored without its ratio
+FALL_DAYS = 15           # days either side of the recorded date in which a fall of the action's size is taken for the action
 ACTION_YEARS = 3
 LASTMOD_STALE_DAYS = 7
 NAV_GAP_DAYS = 4         # the page's NAV date may lead the stored history by a weekend and a holiday, no more
@@ -171,30 +177,61 @@ def check_sources(sym: str, v: Dict[str, Any], upstox: Optional[Dict[str, Any]])
 
 # ---------------------------------------------------------------- check 2: splits and bonuses
 
-def check_action(sym: str, act: Dict[str, Any], prices: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], Optional[str]]:
-    """Findings, or the reason the action could not be checked. `act` is {date, type, ratio}; `prices` is action_view(): the stored and the exchange
-    closes either side of the ex-date, the EPS per profit of the quarters either side, the page's 52-week high and the history's highest close."""
-    f = action_factor(act.get("type") or "", act.get("ratio"))
+def simple_factor(x: Optional[float], tol: float) -> Optional[float]:
+    """The usual split or bonus size `x` stands for (1.5, 2, 2.5, 3, 4, 5, 6, 10, ...), or None when it is near none of them."""
+    if x is None or x < MIN_FACTOR:
+        return None
+    f = min(FACTORS, key=lambda k: abs(x / k - 1))
+    return f if abs(x / f - 1) <= tol else None
+
+
+def known_factor(act: Dict[str, Any], prices: Dict[str, Any]) -> Tuple[Optional[float], str]:
+    """(how many shares one became, how that is known), or (None, why it is not). The provider sends a split or bonus without its ratio (all six looked at
+    on 27 Dec 2026), so without one the size is taken from the first of these that shows it:
+      price jump   the exchange's own closes fall by a usual size across the date
+      share count  the diluted shares of the results on either side of the date
+      dividend     what the provider divided the last dividend before the date by. It comes from the source of the history itself, so it gives the size
+                   only; whether the history was adjusted is judged from the closes."""
+    f = act.get("factor") or action_factor(act.get("type") or "", act.get("ratio"))
+    if f is not None:
+        return f, "the stored ratio"
+    for key, tol, how in (("raw_jump", 0.08, "the exchange's price jump"), ("shares_jump", 0.05, "the share count"), ("dividend_factor", 0.02, "the adjusted dividend before it")):
+        f = simple_factor(prices.get(key), tol)
+        if f is not None:
+            return f, how
+    return None, "no ratio is stored, and neither the exchange's closes, the share count nor an earlier dividend shows its size"
+
+
+def check_action(sym: str, act: Dict[str, Any], prices: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], Optional[str], Optional[str]]:
+    """(findings, the reason the action could not be checked, how its size is known). `act` is {date, type, ratio}; `prices` is action_view(): the stored
+    and the exchange closes either side of the ex-date, the steepest one-day fall of the stored history near it, the EPS per profit and the share count
+    of the quarters either side, the page's 52-week high and the history's highest close."""
     when = act.get("date")
-    if f is None:
-        return [], f"{sym} {act.get('type')} on {when}: no readable ratio ({act.get('ratio')!r})"
-    if f < MIN_FACTOR:
-        return [], f"{sym} {act.get('type')} {act.get('ratio')} on {when}: a factor of {f:.2f} is too small to tell apart from a market move"
     raw_b, raw_a = prices.get("raw_before"), prices.get("raw_after")
     st_b, st_a = prices.get("stored_before"), prices.get("stored_after")
-    if None in (raw_b, raw_a):
-        return [], f"{sym} {act.get('type')} on {when}: the exchange's candles do not hold the days either side"
-    raw_jump = raw_b / raw_a if raw_a else None
-    if not near(raw_jump, f, 0.35):
-        return [], f"{sym} {act.get('type')} {act.get('ratio')} on {when}: the exchange's own closes moved {raw_jump:.2f}x, not about {f:.2f}x (the stored date or ratio may be wrong)"
+    raw_jump = raw_b / raw_a if raw_b and raw_a else None
+    f, how = known_factor(act, {**prices, "raw_jump": raw_jump})
+    if f is None:
+        return [], f"{sym} {act.get('type')} on {when}: {how}", None
+    if f < MIN_FACTOR:
+        return [], f"{sym} {act.get('type')} {act.get('ratio')} on {when}: a factor of {f:.2f} is too small to tell apart from a market move", None
+    label = f"{sym} {act.get('type')}" + (f" {act['ratio']}" if act.get("ratio") else "") + f" on {when} ({f:g}x, from {how})"
+    # the exchange's candles are loaded again, already adjusted, after an action (candles.py): then they show no fall, which is as good as the full one
+    if raw_jump is not None and not near(raw_jump, f, 0.35) and not near(raw_jump, 1.0, 0.35):
+        return [], f"{label}: the exchange's own closes moved {raw_jump:.2f}x, neither {f:g}x nor 1x (the stored date or ratio may be wrong)", None
+    if not st_b or not st_a:
+        return [], f"{label}: FinLit holds no close either side", None
     out: List[Dict[str, Any]] = []
-    label = f"{sym} {act.get('type')} {act.get('ratio')} on {when}"
-    if None in (st_b, st_a):
-        return [], f"{label}: FinLit holds no close either side"
-    st_jump = st_b / st_a if st_a else None
-    if near(st_jump, f) or (st_jump is not None and not near(st_jump, 1.0, 0.35)):
-        out.append(finding("actions", sym, "priceHistory", "red", f"{label}: FinLit's price history jumps {st_jump:.2f}x across the date (the exchange's "
-                           f"{raw_jump:.2f}x, near 1 when adjusted): the history before the date is not adjusted, or adjusted by another factor", round(st_jump, 3), round(f, 3)))
+    st_jump = st_b / st_a
+    shown = f"the exchange's {raw_jump:.2f}x, " if raw_jump is not None else ""
+    if near(st_jump, f) or not near(st_jump, 1.0, 0.35):
+        out.append(finding("actions", sym, "priceHistory", "red", f"{label}: FinLit's price history jumps {st_jump:.2f}x across the date ({shown}"
+                           f"near 1 when adjusted): the history before the date is not adjusted, or adjusted by another factor", round(st_jump, 3), round(f, 3)))
+    else:
+        fall = prices.get("steepest_fall") or {}
+        if near(fall.get("jump"), f):      # adjusted on another day than the recorded one, or not at all and the date is wrong
+            out.append(finding("actions", sym, "priceHistory", "red", f"{label}: FinLit's price history jumps {fall['jump']:.2f}x on {fall.get('day')}, near the "
+                               "recorded date: it is not adjusted for the action", round(fall["jump"], 3), round(f, 3)))
     eb, ea = prices.get("eps_per_profit_before"), prices.get("eps_per_profit_after")
     if eb and ea:
         r = eb / ea
@@ -207,7 +244,7 @@ def check_action(sym: str, act: Dict[str, Any], prices: Dict[str, Any]) -> Tuple
         if near(r, f):
             out.append(finding("actions", sym, "page52wHigh", "red", f"{label}: the company page's 52-week high ₹{hi:,.2f} is {r:.2f}x the adjusted "
                                f"history's highest close ₹{hist_hi:,.2f}: the page shows an unadjusted high", hi, hist_hi))
-    return out, None
+    return out, None, f"{f:g}x from {how}"
 
 
 # ---------------------------------------------------------------- check 3: dates
@@ -337,7 +374,46 @@ def recent_actions(events: Any, today: date) -> List[Dict[str, Any]]:
         d = _day(a.get("date")) if isinstance(a, dict) else None
         if d and a.get("type") in ("split", "bonus") and today - timedelta(days=365 * ACTION_YEARS) <= d <= today - timedelta(days=5):
             out.append({"date": d.isoformat(), "type": a["type"], "ratio": a.get("ratio")})
-    return sorted(out, key=lambda x: x["date"], reverse=True)
+    days: Dict[str, List[Dict[str, Any]]] = {}
+    for a in sorted(out, key=lambda x: x["date"], reverse=True):
+        days.setdefault(a["date"], []).append(a)
+    return [_one_day(v) for v in days.values()]
+
+
+def _one_day(acts: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """A bonus and a split on one day (Bajaj Finance, 16 Jun 2025) move the price once: one action, its factor the product when every ratio is stored."""
+    if len(acts) == 1:
+        return acts[0]
+    f: Optional[float] = 1.0
+    for a in acts:
+        x = action_factor(a["type"], a.get("ratio"))
+        f = f * x if f is not None and x is not None else None
+    return {"date": acts[0]["date"], "type": " and ".join(sorted({a["type"] for a in acts})), "ratio": None, "factor": f}
+
+
+def dividend_factor(events: Any, when: date) -> Optional[float]:
+    """What the provider divided the last dividend before `when` by, over what it divided the first one from `when` on by (later actions). None without
+    a dividend before `when`, and when a later split or bonus cannot be told apart from this one."""
+    acts = [(d, a) for a in (events or {}).get("actions") or [] if isinstance(a, dict) for d in [_day(a.get("date"))] if d]
+    divs = sorted((d, x / y) for d, a in acts if str(a.get("type") or "").endswith("dividend")
+                  for x, y in [(_f(a.get("amount")), _f(a.get("adjustedAmount")))] if x and y and x > 0 and y > 0)
+    before, after = [k for d, k in divs if d < when], [(d, k) for d, k in divs if d >= when]
+    changes = sorted(d for d, a in acts if a.get("type") in ("split", "bonus") and d != when)
+    last = max((d for d, _ in divs if d < when), default=None)
+    if last is None or any(last <= d < when for d in changes):        # another action lies between that dividend and this one
+        return None
+    if any(d > when and not (after and after[0][0] < d) for d in changes):
+        return None
+    return before[-1] / (after[0][1] if after else 1.0)
+
+
+def share_jump(fin: Dict[str, Any], when: date) -> Optional[float]:
+    """Diluted shares of the first quarter ending on or after `when` over those of the last quarter before it. Near 1 when the older counts are restated."""
+    pl = ((fin or {}).get("quarterly") or {}).get("pl") or {}
+    vals = [(d, _f(v)) for e, v in zip(pl.get("periodEnds") or [], (pl.get("rows") or {}).get("diluted_shares_cr") or []) for d in [_day(e)] if d]
+    before = next((v for d, v in reversed(vals) if d < when and v), None)
+    after = next((v for d, v in vals if d >= when and v), None)
+    return after / before if before and after else None
 
 
 def eps_per_profit(fin: Dict[str, Any], when: date) -> Tuple[Optional[float], Optional[float]]:
@@ -354,15 +430,25 @@ def eps_per_profit(fin: Dict[str, Any], when: date) -> Tuple[Optional[float], Op
     return before, after
 
 
-async def action_view(conn, sym: str, act: Dict[str, Any], fin: Dict[str, Any], summ: Dict[str, Any], today: date) -> Dict[str, Any]:
+def steepest_fall(closes: List[Tuple[date, float]]) -> Optional[Dict[str, Any]]:
+    """The largest close-to-close fall of a run of days, as {day, jump}: jump is the earlier close over the later one."""
+    falls = [{"day": b[0].isoformat(), "jump": a[1] / b[1]} for a, b in zip(closes, closes[1:]) if a[1] and b[1]]
+    return max(falls, key=lambda x: x["jump"], default=None)
+
+
+async def action_view(conn, sym: str, act: Dict[str, Any], fin: Dict[str, Any], summ: Dict[str, Any], today: date, events: Any = None) -> Dict[str, Any]:
     when = date.fromisoformat(act["date"])
     raw_b = await conn.fetchval("SELECT close FROM daily_candles WHERE symbol = $1 AND day < $2 ORDER BY day DESC LIMIT 1", sym, when)
     raw_a = await conn.fetchval("SELECT close FROM daily_candles WHERE symbol = $1 AND day >= $2 ORDER BY day LIMIT 1", sym, when)
     st_b = await conn.fetchval("SELECT close FROM price_daily WHERE symbol = $1 AND day < $2 ORDER BY day DESC LIMIT 1", sym, when)
     st_a = await conn.fetchval("SELECT close FROM price_daily WHERE symbol = $1 AND day >= $2 ORDER BY day LIMIT 1", sym, when)
     hist_hi = await conn.fetchval("SELECT max(close) FROM price_daily WHERE symbol = $1 AND day > $2", sym, today - timedelta(days=365))
+    around = await conn.fetch("SELECT day, close FROM price_daily WHERE symbol = $1 AND day BETWEEN $2 AND $3 ORDER BY day", sym,
+                              when - timedelta(days=FALL_DAYS), when + timedelta(days=FALL_DAYS))
     eb, ea = eps_per_profit(fin, when)
-    return {"raw_before": _f(raw_b), "raw_after": _f(raw_a), "stored_before": _f(st_b), "stored_after": _f(st_a),
+    return {"steepest_fall": steepest_fall([(r["day"], _f(r["close"]) or 0.0) for r in around]), "shares_jump": share_jump(fin, when),
+            "dividend_factor": dividend_factor(events, when),
+            "raw_before": _f(raw_b), "raw_after": _f(raw_a), "stored_before": _f(st_b), "stored_after": _f(st_a),
             "eps_per_profit_before": eb, "eps_per_profit_after": ea, "page_high52": _f(((summ or {}).get("range52") or {}).get("high")),
             "history_high52": _f(hist_hi), "within_year": when > today - timedelta(days=365)}
 
@@ -402,6 +488,7 @@ async def run(store: Any, upstox: Any = None, day: Optional[date] = None, budget
     date_find: List[Dict[str, Any]] = []
     act_find: List[Dict[str, Any]] = []
     act_skip: List[str] = []
+    act_how: List[str] = []
     src_n = date_n = act_n = 0
     stopped = False
     async with store.pool.acquire() as conn:
@@ -436,13 +523,18 @@ async def run(store: Any, upstox: Any = None, day: Optional[date] = None, budget
             fin, _ = await _section(conn, sym, "financials")
             summ, _ = await _section(conn, sym, "summary")
             for act in acts[:2]:
-                f, why = check_action(sym, act, await action_view(conn, sym, act, fin or {}, summ or {}, today))
+                f, why, how = check_action(sym, act, await action_view(conn, sym, act, fin or {}, summ or {}, today, events))
                 act_find += f
                 if why:
                     act_skip.append(why)
                 else:
                     act_n += 1
+                    act_how.append(f"{sym} {act['type']} on {act['date']}: {how}")
     checks = [summarise("sources", src_n, src_find, src_skip), summarise("actions", act_n, act_find, act_skip), summarise("dates", date_n, date_find, [])]
+    if act_how:
+        checks[1]["howKnown"] = act_how[:40]
+        kinds = Counter(x.rsplit("x from ", 1)[1] for x in act_how)
+        checks[1]["message"] += "; sizes known from " + ", ".join(f"{k} ({n})" for k, n in kinds.most_common())
     checks.append(await _share_counts(store, today, min(SHARE_BUDGET_S, max(0.0, budget_s - (time.monotonic() - t0)))))
     result = {"at": now.isoformat(), "date": seed, "level": overall(checks), "checks": checks, "stoppedAtLimit": stopped,
               "secondSource": "Upstox quarterly results" if upstox is not None and getattr(upstox, "enabled", False) else None,

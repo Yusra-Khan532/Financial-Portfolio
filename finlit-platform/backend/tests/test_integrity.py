@@ -28,6 +28,44 @@ def test_identities_catch_a_broken_sum_and_a_lost_eps_sign():
     assert len(out) == 2 and "operating profit" in out[0] and "opposite sign" in out[1]
 
 
+def pl(**rows):
+    return {"periods": ["FY26"], "rows": {k: [v] for k, v in rows.items()}}
+
+
+# one made-up company in each layout a results statement can have: revenue 100, other income 4, interest 12, depreciation 18, exceptional items -3
+INSIDE = dict(revenue=100.0, other_income=4.0, total_income=104.0, expenses=80.0, finance_costs=12.0, depreciation=18.0, exceptional_items=-3.0,
+              operating_profit=50.0, profit_before_tax=21.0)                                      # interest and depreciation are in the expenses (Ind AS)
+OUTSIDE = {**INSIDE, "expenses": 50.0}                                                          # they come off after them
+LENDER = {**INSIDE, "operating_profit": 38.0}                                                   # struck after interest, the cost of a lender's business
+
+
+def test_identities_accept_every_layout_of_a_right_statement():
+    assert ig.check_identities(pl(**INSIDE)) == [] and ig.check_identities(pl(**OUTSIDE)) == []
+    assert ig.check_identities(pl(**LENDER), lender=True) == [] and ig.check_identities(pl(**INSIDE), lender=True) == []
+    # rounding: each line to 0.01
+    assert ig.check_identities(pl(**{**INSIDE, "operating_profit": 50.03, "profit_before_tax": 20.98})) == []
+    # no profit before tax to read the layout from: the usual one
+    assert ig.check_identities(pl(revenue=100.0, expenses=80.0, finance_costs=12.0, depreciation=18.0, operating_profit=50.0)) == []
+
+
+@pytest.mark.parametrize("layout,lender", [(INSIDE, False), (OUTSIDE, False), (LENDER, True), (INSIDE, True)])
+@pytest.mark.parametrize("line", ["operating_profit", "profit_before_tax", "expenses", "revenue"])
+@pytest.mark.parametrize("off", [0.4, -0.4, 7.0])
+def test_a_made_up_wrong_company_is_caught_in_every_layout(layout, lender, line, off):
+    assert ig.check_identities(pl(**{**layout, line: layout[line] + off}), lender=lender)
+
+
+def test_a_company_that_is_no_lender_may_not_leave_its_interest_out():
+    out = ig.check_identities(pl(**LENDER))
+    assert len(out) == 1 and "FY26: operating profit 38 but revenue 100 less expenses 80, with finance costs 12 and depreciation 18 added back, is 50.00" in out[0]
+
+
+def test_other_income_shown_again_as_revenue_stays_visible():
+    # no sales: revenue is the other income once more, and the operating profit was struck on revenue of zero
+    out = ig.check_identities(pl(revenue=1.9, other_income=1.9, total_income=1.9, expenses=3.89, finance_costs=3.02, operating_profit=-0.86, profit_before_tax=-1.99))
+    assert len(out) == 1 and out[0].endswith("is 1.03 (its revenue is its other income shown again)")
+
+
 def test_declared_results_older_than_three_days_must_not_still_be_updating():
     today, q = date(2026, 10, 26), date(2026, 9, 30)
     assert ig.check_declared(date(2026, 10, 20), q, "2026-06-30", today) is not None
