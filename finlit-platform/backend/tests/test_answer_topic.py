@@ -231,3 +231,34 @@ def test_the_large_banks_stand_one_by_one_and_a_year_with_holders_put_under_othe
 
 def test_a_leap_that_goes_back_is_a_filing_under_another_head_and_a_steady_fall_is_not():
     assert T.refiled(MADE_BANKS["ICICIBANK"]) == "Mar 2026" and T.refiled(MADE_BANKS["HDFCBANK"]) == "" and T.refiled(None) == "" and T.refiled({"periods": QUARTERS, "series": {"fii": [1, None]}}) == ""
+
+
+PLEDGE = "What do promoter pledging and promoter selling tell an investor? Give recent Indian examples with dates."
+
+
+def _filed(sym, how, part, day, **more):
+    return {"symbol": sym, "company": f"{sym.title()} Limited", "promoter": True, "how": how, "direction": "disposed" if how == "sale" else None, "changePct": part, "tradeTo": day, "filed": day, "link": None, **more}
+
+
+def test_pledging_and_selling_are_told_apart_and_the_recent_cases_are_dated_from_filings():
+    rows = [_filed("ALPHA", "sale", 2.5, "2026-12-20", afterPct=48.0), _filed("ALPHA", "sale", 0.1, "2026-12-22", afterPct=47.9), _filed("BETA", "pledge", 1.25, "2026-12-18", link="https://nsearchives.nseindia.com/corporate/beta.pdf"),
+            _filed("GAMMA", "sale", 9.0, "2026-12-19", promoter=False), _filed("DELTA", "invocation", 0.75, "2026-12-01"), _filed("OLD", "pledge", 5.0, "2025-01-01"), _filed("NONE", "pledge", None, "2026-12-19")]
+    doc = T.topic(PLEDGE, ("free",), {"filed": rows})
+    text = D.to_text(doc)
+    assert D.validate(doc) == [], D.validate(doc)
+    assert first(doc).startswith("A pledge tells you the promoters have borrowed against their own shares. A sale tells you they own less")
+    assert "| 20 Dec 2026 | Alpha | Sold shares | 2.50% | 48.00% |" in text and "| 18 Dec 2026 | Beta | Pledged shares for a loan | 1.25% |" in text and "| 1 Dec 2026 | Delta | The lender took pledged shares | 0.75% |" in text
+    assert not any(n in text for n in ("Gamma", "Old", "None |")) and doc["links"]["Alpha"] == "/stocks/ALPHA"
+    assert "They don't give the reason." in text
+
+
+def test_a_pledge_answer_says_which_cases_it_does_not_hold():
+    assert "the cases are sales" in D.to_text(T.topic(PLEDGE, ("free",), {"filed": [_filed("ALPHA", "sale", 2.5, "2026-12-20", afterPct=48.0)]}))
+    for got, words in (({}, "could not read the promoters' filings"), ({"filed": []}, "has read no recent promoter pledge or sale")):
+        doc = T.topic(PLEDGE, ("free",), got)
+        assert D.validate(doc) == [] and words in D.to_text(doc) and not any(b["kind"] == "table" for b in doc["blocks"])
+
+
+@pytest.mark.parametrize("q,key", [(PLEDGE, "pledge"), ("What do pledges by promoters mean? Show me recent cases", "pledge"), ("What is a promoter pledge?", None), ("How much of my company's shares are pledged, with examples?", None)])
+def test_which_pledge_questions_the_filings_answer(q, key):
+    assert T.asked(q) == key

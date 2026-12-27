@@ -261,6 +261,8 @@ async def _series(gw: Any, key: Optional[str]) -> Dict[str, Any]:
     if key == "it":
         got = await _read(gw, "/api/indices/NIFIT/history", "FinLit's index history", {"years": 2})
         return {"it": (got or {}).get("rows")}
+    if key == "pledge":                                    # the newest promoter filings across companies, as filed
+        return {"filed": (await _read(gw, "/api/insider", "The insider trades", {"limit": "200"}) or {}).get("rows")}
     if key == "owners":                                    # the large banks one by one, from each one's own filings
         got = await asyncio.gather(*(_read(gw, f"/api/stocks/{s}/ownership", "The shareholding") for s, _ in answertopic.LARGE_BANKS))
         return {"banks": {s: b for (s, _), b in zip(answertopic.LARGE_BANKS, got, strict=True)}}

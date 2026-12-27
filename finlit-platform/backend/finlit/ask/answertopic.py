@@ -32,6 +32,7 @@ _ASKED: Tuple[Tuple[str, "re.Pattern[str]", "re.Pattern[str]"], ...] = (
     ("gst", re.compile(r"\bGST\b.*\b(?:cars?|two-?\s?wheelers?|bikes?|motorcycles?|vehicles?|autos?|automobiles?)\b", re.I), re.compile(r"\b(?:chang\w*|cuts?|affect\w*|impact\w*|effect)\b", re.I)),
     ("rural", re.compile(r"\brural\b", re.I), re.compile(r"\b(?:fmcg|household[- ]goods|consumer (?:goods )?companies)\b", re.I)),
     ("owners", re.compile(r"\bbanks\b|\bbank (?:stocks|shares)\b", re.I), re.compile(r"\b(?:foreign|fiis?|fpis?|mutual funds?)\b.*\b(?:position\w*|own\w*|hold\w*|stakes?)\b|\b(?:own\w*|hold\w*|stakes?)\b.*\b(?:foreign|fiis?|fpis?|mutual funds?)\b", re.I)),
+    ("pledge", re.compile(r"\bpledg\w*", re.I), re.compile(r"\bpromoters?\b.*\b(?:sell\w*|sale|sales|sold)\b|\b(?:recent|latest|examples?|cases?)\b", re.I)),
     ("reit", re.compile(r"\bREITs?\b", re.I), re.compile(r"\bwhat (?:is|are)\b|\bexplain\b|\bdeposits?\b|\bfds?\b|\bhow do\b", re.I)),
 )
 
@@ -635,7 +636,75 @@ def _owners(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dic
         ["Who owns HDFC Bank?", "What is a foreign institutional investor?"])
 
 
-MAKE: Dict[str, Callable[[str, Sequence[str], Dict[str, Any]], Dict[str, Any]]] = {"crude": _crude, "small": _small, "reit": _reit, "it": _it, "gst": _gst, "owners": _owners}
+# ------------------------------------------------------------------------------------------------ promoters pledging and selling
+_DEEDS = {"pledge": "Pledged shares for a loan", "invocation": "The lender took pledged shares", "pledge_release": "Got pledged shares back", "sale": "Sold shares"}
+CASES = (("invocation", 2), ("pledge", 2), ("pledge_release", 1), ("sale", 3))          # how many of each a table shows, the largest first
+RECENT_DAYS = 180
+
+
+def _cases(rows: Any) -> List[Dict[str, Any]]:
+    """The promoters' largest pledges, releases, takings and sales among the newest filings, one a company and kind, newest first."""
+    seen: Dict[Tuple[str, str], Dict[str, Any]] = {}
+    last = max((str(r.get("filed") or "") for r in rows or [] if isinstance(r, dict)), default="")
+    for r in rows or []:
+        if not isinstance(r, dict) or not r.get("promoter") or r.get("how") not in _DEEDS or not (r.get("company") and r.get("symbol")) or r["how"] == "sale" and r.get("direction") != "disposed":
+            continue
+        day = str(r.get("tradeTo") or r.get("tradeFrom") or r.get("filed") or "")[:10]
+        before, after = F.B._num(r.get("beforePct")), F.B._num(r.get("afterPct"))
+        part = F.B._num(r.get("changePct")) or (abs(before - after) if before is not None and after is not None else None)
+        try:
+            old = (date.fromisoformat(last[:10]) - date.fromisoformat(day)).days
+        except ValueError:
+            continue
+        if not part or round(part, 2) <= 0 or part > 100 or not 0 <= old <= RECENT_DAYS:
+            continue
+        one = {"sym": str(r["symbol"]), "name": str(r["company"]), "how": r["how"], "day": day, "part": round(part, 2), "left": after if r["how"] == "sale" else None, "filed": str(r.get("filed") or day)[:10], "link": r.get("link")}
+        k = (one["sym"], one["how"])
+        if k not in seen or seen[k]["part"] < one["part"]:
+            seen[k] = one
+    out = [c for how, n in CASES for c in sorted((c for c in seen.values() if c["how"] == how), key=lambda c: -c["part"])[:n]]
+    return sorted(out, key=lambda c: c["day"], reverse=True)
+
+
+def _short_company(name: str) -> str:
+    return re.sub(r",? (?:Limited|Ltd\.?)$", "", " ".join(name.split()), flags=re.I)
+
+
+def _pledge(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[str, Any]:
+    """What each tells an investor, in FinLit's Glossary's sense, and the newest cases from the filings FinLit has read."""
+    m, filed = _Made(), series.get("filed")
+    m.doc.source("FinLit Glossary: Promoter holding and promoter pledge", link="/glossary#promoter-holding-and-promoter-pledge")
+    cases, rows = _cases(filed), []
+    for n, c in enumerate(cases):
+        name = _short_company(c["name"])
+        src = m.doc.source(f"{name}: promoter filing with the exchange", date=c["filed"], link=c["link"] or f"/stocks/{c['sym']}")
+        m.links[name] = f"/stocks/{c['sym']}"
+        m.doc.put(f"c{n}.part", D.cell(c["part"], "pct2", D.day(c["day"]), src))
+        if c["left"] is not None:
+            m.doc.put(f"c{n}.left", D.cell(round(c["left"], 2), "pct2", D.day(c["day"]), src))
+        rows.append((D.day(c["day"]), name, _DEEDS[c["how"]], f"{{c{n}.part}}", f"{{c{n}.left}}" if c["left"] is not None else "\u2014"))
+    table = _table("Recent cases, from the filings", (("day", "Date"), ("name", "Company"), ("what", "What the promoter did"), ("part", "Part of the company"), ("left", "That holder's share after a sale")), rows,
+                   "The largest of each kind among the newest insider filings FinLit has read.") if rows else None
+    kinds = {c["how"] for c in cases}
+    missing = "FinLit could not read the promoters' filings just now, so no recent case is shown." if not isinstance(filed, list) else \
+        "FinLit has read no recent promoter pledge or sale whose size the filing gives." if not kinds else \
+        "None of the newest filings FinLit has read is a promoter's pledge, so the cases are sales." if kinds == {"sale"} else \
+        "FinLit has read no recent promoter sale whose size the filing gives." if "sale" not in kinds else \
+        "The filings give who, how much and when. They don't give the reason."
+    return m.close("promoter-pledges", "Promoter pledging and selling", [
+        {"kind": "verdict", "text": "A pledge tells you the promoters have borrowed against their own shares. A sale tells you they own less of the company than before. Neither tells you the reason: the size, and whether it keeps happening, say more."},
+        {"kind": "scope", "text": "The dates and sizes are as the promoters filed them with the exchange."} if rows else None,
+        {"kind": "points", "title": "What each one tells you", "items": [
+            {"claim": "A pledge adds a risk to the share price.", "meaning": "The promoters still own the shares. If the price falls far, the lender can sell them, which can push it down further."},
+            {"claim": "When a lender takes the shares, the loan has gone wrong.", "meaning": "This is called invocation. It usually follows a missed payment, and the promoters' share of the company falls."},
+            {"claim": "A sale cuts the promoters' own stake in the business.", "meaning": "A small sale by a promoter who still holds half the company is not the same as one who sells most of it."}]},
+        table,
+        {"kind": "howtoread", "title": "What to check in a company", "text": "Look at how much of the promoters' own shares is pledged, whether that part is rising or falling over the quarters, and how much of the company they still hold."},
+        {"kind": "nothold", "text": missing}],
+        ["What is promoter holding?", "What is a block deal?"])
+
+
+MAKE: Dict[str, Callable[[str, Sequence[str], Dict[str, Any]], Dict[str, Any]]] = {"crude": _crude, "small": _small, "reit": _reit, "it": _it, "gst": _gst, "owners": _owners, "pledge": _pledge}
 
 
 def asked(question: str) -> Optional[str]:
