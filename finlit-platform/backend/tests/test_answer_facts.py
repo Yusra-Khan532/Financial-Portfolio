@@ -75,7 +75,7 @@ def test_line_one_gives_the_date_from_the_companys_own_notice_and_names_it():
     assert D.validate(doc) == [], D.validate(doc)
     v = doc["blocks"][0]["text"]
     assert v.startswith("HDFC Bank's board meets on 16 Jan 2027 to consider its results, by its own notice to the exchange.")
-    assert "The last was on 18 Oct 2026." in v and "the last was 25 Jul 2026" in v
+    assert "Its last results came on 18 Oct 2026." in v and "the last was 25 Jul 2026" in v
     assert "Its notice of 22 Dec 2026" in D.to_text(doc)
 
 
@@ -86,7 +86,8 @@ def test_the_calendar_alone_is_named_as_the_calendar_and_nothing_announced_is_sa
     doc = AF.dates(_who(calendar_ended=True), Q37, TODAY)
     assert D.validate(doc) == [], D.validate(doc)
     v = doc["blocks"][0]["text"]
-    assert v.startswith("No board meeting for results has been announced yet.") and "the results calendar no longer comes" in v
+    assert v.startswith("FinLit has no date for the next results yet: no notice of a board meeting for them is among its filings.")
+    assert "calendar" not in v
     assert "No record date for the dividend is announced in its filings." in v
 
 
@@ -248,3 +249,98 @@ def test_each_of_the_thirteen_bank_questions_finds_its_answer():
     assert {k: AF.asked(bank[k]) for k in want} == want
     for q in ("Should I buy Reliance?", "What is market share?", "Why did the share price fall?", "What is a record date?"):
         assert AF.asked(q) is None, q
+
+
+def _two_bases(subs=None, with_cons=True):
+    """FY26 consolidated and FY25 consolidated; a newer quarter only standalone (the reader's own preference shown per period)."""
+    def c(v, p, basis):
+        return {**_cell(v, p), "basis": basis}
+    rows = [("Oil to Chemicals", 560000.0, 590000.0, 400000.0), ("Retail", 330000.0, 300000.0, 0.0), ("Digital Services", 150000.0, 132000.0, 0.0),
+            ("Oil and Gas", 22000.0, 25000.0, 21000.0)]
+    segs = []
+    for n, fy26, fy25, alone in rows:
+        q = [c(alone, "Q2 FY27", "standalone")] if alone else [{"share": None, "reason": "x"}]
+        y = [c(fy26, "FY26", "consolidated"), c(fy25, "FY25", "consolidated")] if with_cons else [{"share": None}, {"share": None}]
+        segs.append({"segment": n, "quarters": q, "years": y})
+    who = {"symbol": "RELIANCE", "name": "Reliance Industries", "short": "Reliance",
+           "mix": {"mix": {"business": {"quarters": ["Q2 FY27"], "years": ["FY26", "FY25"], "segments": segs}}, "missing": {}}}
+    if subs is not None:
+        who["subsidiaries"] = subs
+    return who
+
+
+def test_the_groups_table_comes_first_with_its_change_on_a_year():
+    doc = AF.mix(_two_bases(subs=True), "What are Reliance's business segments?")
+    assert D.validate(doc) == [], D.validate(doc)
+    t = D.to_text(doc)
+    assert "in FY26" in doc["blocks"][0]["text"] and "alone" not in doc["blocks"][0]["text"]
+    table = next(b for b in doc["blocks"] if b["kind"] == "table")
+    assert [c["label"] for c in table["columns"]][-1] == "Change on FY25" and "Digital Services grew the most on FY25" in t
+    assert any(c.get("derived", {}).get("op") == "growth" for c in doc["cells"].values())
+    assert all(c["basis"] == "consolidated" for k, c in doc["cells"].items() if k.startswith("b."))
+
+
+def test_a_group_with_only_its_own_split_read_says_so_and_keeps_that_table_in_the_detail():
+    doc = AF.mix(_two_bases(subs=True, with_cons=False), "What are Reliance's business segments?")
+    assert D.validate(doc) == [], D.validate(doc)
+    assert doc["blocks"][0]["text"].startswith("FinLit hasn't read Reliance's revenue by segment for the whole group")
+    table = next(b for b in doc["blocks"] if b["kind"] == "table")
+    assert all(r.get("detail") for r in table["rows"]) and "chart" not in [b["kind"] for b in doc["blocks"]]
+    plain = AF.mix(_two_bases(subs=None, with_cons=False), "What are Reliance's business segments?")
+    assert D.validate(plain) == [] and "of the company alone, without its subsidiaries" in plain["blocks"][0]["text"]
+
+
+EVENTS = {"actions": [{"date": "2026-07-25", "type": "Final dividend", "title": "Final dividend Rs 22", "amount": 22.0},
+                      {"date": "2025-07-20", "type": "Final dividend", "title": "Final dividend Rs 19.5", "amount": 19.5},
+                      {"date": "2024-09-01", "type": "Bonus", "title": "Bonus 1:1", "amount": None}]}
+
+
+def test_the_last_dividend_comes_with_its_amount_ex_date_and_record_date():
+    doc = AF.dates(_who(filings=[NOTICE, RECORD], events=EVENTS), Q37, TODAY)
+    assert D.validate(doc) == [], D.validate(doc)
+    v = doc["blocks"][0]["text"]
+    assert "Its last dividend was {div} a share, ex-date 25 Jul 2026, record date 25 Jul 2026." in v
+    assert doc["cells"]["div"]["value"] == 22.0 and "₹22.00" in D.to_text(doc)
+    plain = AF.dates(_who(events=EVENTS), "When are its next results?", TODAY)
+    assert D.validate(plain) == [] and "ex-date 25 Jul 2026." in plain["blocks"][0]["text"]
+
+
+FIGS = [{"match": "customers", "label": "Share of revenue from its largest customer", "value": 41.2, "unit": "pct", "period": "FY26",
+         "source": {"name": "Dixon Technologies, annual report, customer concentration", "link": "https://example.invalid/ar.pdf", "date": "2026-08-05"}}]
+INDUSTRY = {"name": "Electronics manufacturing services", "link": "/learn/industries/ems", "date": "2026-11-30",
+            "risks": [{"risk": "Thin margins on assembly work", "says": "Most of the value sits with the brand and the chip maker."},
+                      {"risk": "Dependence on government incentives", "says": "Production-linked incentives end on fixed dates."}]}
+
+
+def test_line_one_names_the_risks_whole_in_the_order_listed_with_a_held_figure_beside_one():
+    doc = AF.words(_co(annual=ANNUAL, risk_figures=FIGS, industry=INDUSTRY), "risks", "What are the main risks to Dixon's business?")
+    assert D.validate(doc) == [], D.validate(doc)
+    v = doc["blocks"][0]["text"]
+    assert v == ("Dixon's annual report of 5 Aug 2026 names {n} risks: competition from new entrants, dependence on a "
+                 "few large customers and shortage of semiconductor chips.")
+    assert doc["cells"]["n"]["value"] == 3
+    tables = [b for b in doc["blocks"] if b["kind"] == "table"]
+    assert len(tables) == 2 and "industry report" in tables[1]["title"] and "41.2%" in D.to_text(doc)
+    row = tables[0]["rows"][1]["cells"]
+    assert row["risk"]["text"] == "Dependence on a few large customers" and row["says"]["text"].startswith("may affect revenue")
+    assert AF.risk_name("Risks relating to the macro-economic environment in which the company and all of its many subsidiaries operate today") == ("", "")
+    none = AF.words(_co(industry=INDUSTRY), "risks", "What are the main risks to Dixon's business?")
+    assert D.validate(none) == [] and none["blocks"][0]["text"].startswith("FinLit hasn't read the risks section of Dixon's annual report yet.")
+
+
+def test_a_record_date_question_is_answered_in_line_one():
+    rec = {**RECORD, "lead": "The Company has fixed 27-Jun-2026 as the record date for the purpose of final dividend."}
+    ev = {"actions": [{"date": "2026-06-27", "type": "Final dividend", "amount": 22.0}]}
+    doc = AF.dates(_who(filings=[rec], events=ev), "What is HDFC Bank's record date for the dividend?", TODAY)
+    assert D.validate(doc) == [], D.validate(doc)
+    assert doc["blocks"][0]["text"] == "No record date for a dividend is announced; its last dividend was {div} a share, ex-date 27 Jun 2026, record date 27 Jun 2026."
+    rows = next(b for b in doc["blocks"] if b["kind"] == "table")["rows"]
+    assert [r["cells"]["what"]["text"] for r in rows] == ["Last results meeting", "Last dividend, ex-date and record date"]
+
+
+def test_what_grew_most_leaves_out_a_segment_too_small_to_count():
+    who = _two_bases(subs=True)
+    who["mix"]["mix"]["business"]["segments"].append({"segment": "Others", "quarters": [{"share": None}], "years": [
+        {**_cell(40.0, "FY26"), "basis": "consolidated"}, {**_cell(10.0, "FY25"), "basis": "consolidated"}]})
+    t = D.to_text(AF.mix(who, "What are Reliance's segments?"))
+    assert "Digital Services grew the most" in t and "Others grew" not in t
