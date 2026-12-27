@@ -222,7 +222,85 @@ def straight(asked: str, held: str, answer: str = "") -> bool:
     return bool(x) and bool(y) and len(x & y) >= 0.75 * len(y) or asks_same(asked, held) or strict_match(asked, held, answer)
 
 
-CLOSEST_QUESTION = 'The closest question FinLit answers is: "{ask}"'
+ANSWERED_AS = 'FinLit answers this as: "{ask}"'
+# The coordinator, 27 Dec 2026 (replacing the old frame): line one is never a frame. It is the FAQ's answer itself, with its subject
+# (answer_line); where the question asked differs from the FAQ's, the scope line says which question FinLit answers, in these words.
+CLOSEST_QUESTION = ANSWERED_AS             # the old name, kept for its importers: the frame's text lives here only
+_FRAMED = re.compile(r'^\s*(?:The closest question FinLit answers is|FinLit answers this as):\s*"[^"]{1,300}"\s*[.:]?\s*')
+
+
+def unframed(text: str) -> str:
+    """An FAQ answer with any frame it already carries taken off, so that it is never framed twice (REG-06, XIM-25)."""
+    return _FRAMED.sub("", str(text or ""), count=1)
+
+
+_PRONOUN = re.compile(r"^(They|It|This|These|Both|Its|Their|He|She|His|Her)\b\s*", re.I)
+_AUX = r"(?:did|do|does|has|have|had|is|are|was|were|will|can|could|should|would)"
+_VERB = set("buy buys sell sells rise rises fall falls grow grows do does report reports pay pays cost costs earn earns make makes lose loses "
+            "gain gains run runs change changes charge charges apply applies get gets hold holds own owns trade trades move moves cut cuts "
+            "raise raises hike hikes mean means work works show shows say says expect expects beat beats miss misses go goes "
+            "come comes add adds take takes give gives help helps hurt hurts affect affects allow allows need needs keep keeps stay stays "
+            "turn turns become becomes face faces lead leads lag lags drop drops jump jumps slow slows recover recovers pass passes".split())
+
+
+_DOING = set("growing rising falling slowing doing performing trading moving changing paying selling buying going coming working losing gaining "
+             "earning recovering improving shrinking expanding weakening strengthening".split())
+_COMPARE = set("cheaper costlier dearer higher lower bigger smaller larger safer riskier better worse faster slower stronger weaker "
+               "still finally".split())
+
+
+def subject_of(held: str) -> str:
+    """The subject of an FAQ's own question, by rule ("Did foreign investors buy or sell in November 2026?" -> "foreign investors"; "What
+    does the bonus issue or stock split mean for my holding?" -> "the bonus issue or stock split"; "What is India's current account deficit?"
+    -> "India's current account deficit"), or "" when no subject of at most eight words can be read."""
+    q = html.unescape(str(held or "")).strip().rstrip("?").strip()
+    m = re.match(r"^(?:(?:why|how(?:\s+(?:fast|much|many|big|large|high|low|long|often|well))?|what|when|where|which|who)\s+)?" + _AUX
+                 + r"\s+(.+)$", q, re.I)
+    if not m:
+        return ""
+    words = m.group(1).split()
+    out: List[str] = []
+    for w in words:
+        if (out and (w.lower() in _DOING or w.lower() in _COMPARE)) or w.lower().strip(",") in _VERB or w.lower() in ("in", "on", "for", "to", "at", "by", "from", "since", "after", "before", "now", "today",
+                                                          "so", "than", "more", "less", "still", "finally", "really"):
+            break
+        out.append(w)
+    else:
+        if re.match(r"^(?:what|which|who|when|where)\s+(?:is|are|was|were)\b", q, re.I):
+            out = words                                              # "What is X?": all of it
+        else:
+            return ""
+    text = " ".join(out).strip()
+    return text if text and len(out) <= 8 else ""
+
+
+_BARE_FIGURE = re.compile(r"^[₹$€£−-]?\s?\d")
+
+
+def answer_line(line: str, held: str) -> str:
+    """Line one with its subject (the coordinator, 27 Dec 2026): a sentence opening with They, It, This, Both, Its or Their takes the FAQ's
+    own subject ("They bought a net ₹1,35,912 Cr" -> "Foreign investors bought a net ₹1,35,912 Cr"); "" when that subject cannot be read, for
+    such a line never stands alone. Under "What is X?", a line opening with a figure becomes "X is <figure> ..."."""
+    what = re.match(r"^\s*(?:what|how much|how many)\s+(is|was|are|were)\b", html.unescape(str(held or "")), re.I)
+    if what and _BARE_FIGURE.match(line or ""):                     # "What is X?" answered "6.00%, from 4 Dec 2026" -> "X is 6.00%, ..."
+        subject = subject_of(held)
+        if subject and " and " not in subject:
+            return subject[:1].upper() + subject[1:] + " " + what.group(1).lower() + " " + line.strip()
+        return line
+    m = _PRONOUN.match(line or "")
+    if not m:
+        return line
+    subject = subject_of(held)
+    if not subject:
+        return ""
+    word = m.group(1).lower()
+    if word in ("its", "their", "his", "her"):
+        own = re.match(r"^(.+?(?:'s|s'))\s", subject)               # "Varun Beverages' profit": its owner is Varun Beverages'
+        subject = own.group(1) if own else subject + ("'" if subject.endswith("s") else "'s")
+    elif word == "both":
+        subject = "Both " + re.sub(r"^the\s+", "the ", subject).replace(" or ", " and ")
+    subject = subject[:1].upper() + subject[1:]
+    return subject + " " + line[m.end():]
 # The coordinator, 27 Dec 2026: an FAQ lead whose question is not the one asked opens with this sentence, true whether its answer is the
 # point asked in other words or another question: it says which question is answered and claims nothing about what is not held.
 
