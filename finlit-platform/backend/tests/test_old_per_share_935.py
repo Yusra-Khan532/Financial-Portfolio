@@ -48,12 +48,12 @@ def test_each_settled_company(reliance_bundle, sym):
     count, said = SEVEN[sym]
     s = report(reliance_bundle, sym, count)
     summ, fin, view = s["summary"], s["financials"], s["ratios"]
-    note = f"Earnings are per share as it was before the {said}; the new shares are not in it."
-    assert fin["perShareNote"] == note and note in summ["dataQuality"]["notes"]
+    note = f"Earnings per share are on the shares before the {said}; the new shares are not counted yet."
+    assert fin["perShareNote"] == note and fin["perShareOld"] is True and note in summ["dataQuality"]["notes"]
     assert [v for v in fin["yearly"]["pl"]["rows"]["eps"] if v] and summ["quote"]["marketCapCr"]                 # as reported, and the value stands
     assert summ["range52"]["high"] is summ["quote"]["high52"] is None and summ["range52"]["low"] is not None
-    assert summ["profile"]["perShareNote"] == f"The 52-week high is not shown: the company's stored figures are per share as it was before the {said}; the new shares are not in it."
-    assert "dividend_yield" not in view["latest"] and said in view["blanks"]["dividend_yield"] and "pe" in view["latest"]
+    assert summ["profile"]["perShareNote"] == f"The 52-week high is not shown: it is from before the {said}."
+    assert "dividend_yield" not in view["latest"] and view["blanks"]["dividend_yield"] == f"The dividend yield is not shown: the dividends were paid on the shares before the {said}." and "pe" in view["latest"]
     assert not any(m["key"] == "dividend_yield" and m["value"] is not None for m in summ["keyMetrics"])
     m = SC.compute(s)
     assert all(m.get(k) is None for k in SC.OLD_PER_SHARE) and m["pe"] and m["market_cap"] and m["low_52w"]
@@ -97,7 +97,7 @@ def test_a_report_stored_before_the_row_follows_at_once(reliance_bundle):
     page = got("summary")
     assert page["range52"]["high"] is page["quote"]["high52"] is None and page["quote"]["marketCapCr"] == 171667.3 and "23 Dec 2026" in page["profile"]["perShareNote"]
     assert "dividend_yield" not in got("ratios")["latest"] and "23 Dec 2026" in got("ratios")["blanks"]["dividend_yield"]
-    assert got("financials")["perShareNote"].startswith("Earnings are per share as it was before the split and bonus")
+    assert got("financials")["perShareNote"].startswith("Earnings per share are on the shares before the split and bonus")
     body = json.dumps(s["financials"]).encode()
     assert SS.guard_body("financials", body, "e", "RELIANCE", summ) == (body, "e")                                   # byte for byte
 
@@ -131,7 +131,74 @@ async def test_finlit_ai_is_told_what_the_earnings_are_per(monkeypatch):
     got = await tools.get_financials(None, {"symbol": "BOSCHLTD", "period": "annual", "limit": 5})
     assert got.data["perShareBasis"] == fin["perShareNote"] and any("never divide a price by it" in n for n in got.notes)
     assert not any("already adjusted for every later split" in n for n in got.notes)
+    got.data["perShareBasis"] = "Other words of the split and bonus, before the split and bonus of 23 Dec 2026."      # the field decides, never the words
     said = " ".join(ladder.growth_lines("BOSCHLTD", got.data, "eps", 25, 26))
     assert "before the split and bonus of 23 Dec 2026" in said and "today's share count" not in said
     said = " ".join(ladder.growth_lines("BOSCHLTD", plain.data, "eps", 25, 26))
     assert "today's share count" in said
+
+
+# ------------------------------------------------------------------ the readers past store.get_section
+
+def _old_report(base):
+    """Bosch's report as it was stored on 27 Dec, before any of this."""
+    s = json.loads(json.dumps(build(copy.deepcopy(base)), default=str))
+    s["summary"]["profile"].update(symbol="BOSCHLTD", marketCapCr=8583.37)
+    s["summary"]["quote"].update(price=2910.0, marketCapCr=8583.37, high52=8998.47, low52=2893.4)
+    s["summary"]["range52"] = {"high": 8998.47, "low": 2893.4}
+    s["summary"]["keyMetrics"] = [{"key": k, "value": v, "period": p} for k, v, p in (("market_cap", 8583.37, "Today"), ("pe", 3.24, "TTM"), ("pb", 1.12, "TTM"), ("dividend_yield", 9.28, "TTM"))]
+    s["ratios"]["latest"].update({"pe": {"value": 3.24, "rule": "override"}, "pb": {"value": 1.12, "rule": "finedge"}, "dividend_yield": {"value": 9.28, "rule": "fallback"}})
+    return s
+
+
+def test_the_portfolio_shows_no_figure_on_the_old_count(reliance_bundle):
+    from finlit import portfolio_overview as PO
+    s = _old_report(reliance_bundle)
+    pl = s["financials"]["yearly"]["pl"]
+    parts = {"summary": {"quote": s["summary"]["quote"], "profile": {k: s["summary"]["profile"].get(k) for k in ("name", "sector", "marketCapCr", "marketCapShares", "accountsShares")}},
+             "ratios": {"latest": {k: s["ratios"]["latest"].get(k) for k in PO.RATIO_KEYS}, "blanks": {}},
+             "financials": {"yearly": {"periods": pl["periods"], "ends": pl["periodEnds"], "rows": pl["rows"], "equity": []}, "quarterly": {}}}
+    was = copy.deepcopy(parts)
+    got = PO.holding("BOSCHLTD", parts, None, False)
+    assert got["marketCapCr"] == 171667.3 and got["ratios"]["pe"] == {"value": None, "why": SS.REWORK} and got["ratios"]["pb"]["value"] is None
+    assert got["ratios"]["dividend_yield"]["why"].endswith("the dividends were paid on the shares before the split and bonus of 23 Dec 2026.")
+    assert got["financials"]["year"]["eps"]["value"] is None and "23 Dec 2026" in got["financials"]["year"]["eps"]["why"] and got["financials"]["year"]["revenue"]["value"]
+    parts["summary"]["profile"].update(marketCapShares=589922000, accountsShares=2.95)                       # rebuilt on the settled count: its P/E is FinLit's own
+    parts["ratios"]["latest"]["pe"] = {"value": 61.9}
+    assert PO.holding("BOSCHLTD", parts, None, False)["ratios"]["pe"]["value"] == 61.9
+    other = PO.holding("RELIANCE", was, None, False)
+    assert other["ratios"]["pe"]["value"] == 3.24 and other["ratios"]["dividend_yield"]["value"] == 9.28 and other["financials"]["year"]["eps"]["value"]
+
+
+@pytest.mark.asyncio
+async def test_the_text_and_questions_search_engines_read(reliance_bundle):
+    from finlit import seo, seofacts
+    s = _old_report(reliance_bundle)
+
+    class Conn:
+        async def fetch(self, _sql, _sym, sections):
+            return [{"statement": "consolidated", "section": k, "body": json.dumps(s[k])} for k in sections if k in s]
+    text = {}
+    for sym in ("BOSCHLTD", "RELIANCE"):
+        facts, _ = await seofacts.company_facts(Conn(), sym, True)
+        text[sym] = json.dumps(facts) + json.dumps(seo.company_answers("The company", facts))
+    assert [x for x in ("9.28", "3.24", "8998.47", "8583.37") if x not in text["RELIANCE"]] == []
+    assert not any(x in text["BOSCHLTD"] for x in ("9.28", "3.24", "8998.47", "8583.37")) and "171667.3" in text["BOSCHLTD"]
+
+
+def test_a_company_with_no_stored_report():
+    facts = {"price": 2910.0, "high52": 8998.47, "low52": 2893.4, "metrics": {"pe": {"v": 3.24, "p": "x"}, "dividend_yield": {"v": 9.28, "p": "x"}, "roe": {"v": 34.55, "p": "x"}, "market_cap": {"v": 8583.37, "p": "x"}}}
+    assert SS.on_facts(facts, "BOSCHLTD", date(2026, 12, 28)) == {"price": 2910.0, "metrics": {"roe": {"v": 34.55, "p": "x"}, "market_cap": {"v": 171667.3, "p": "Today"}}}
+    assert SS.on_facts(facts, "RELIANCE") is facts
+
+
+@pytest.mark.asyncio
+async def test_the_alert_on_the_52_week_high():
+    from finlit import alertengine as AE
+    closes = [54735.0] * 30 + [3270.0, 2910.0]
+
+    class Conn:
+        async def fetch(self, _sql, symbols, *a):
+            return [{"symbol": s, "close": c, "high": c, "low": c, "volume": 10} for s in symbols for c in (closes if s != "SMOOTH" else [100.0] * 30 + [95.0])]
+    got = await AE.load_values(Conn(), ["BOSCHLTD", "SMOOTH"], {"from_high52"})
+    assert got["BOSCHLTD"]["from_high52"] is None and got["SMOOTH"]["from_high52"] == 5.0

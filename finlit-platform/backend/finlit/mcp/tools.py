@@ -223,7 +223,7 @@ async def get_financials(gw: Gateway, a: Dict[str, Any]) -> Out:
             continue
         out[label] = _statement(st, n)
     notes = ["Amounts are in the unit given (Cr = crore rupees; eps is rupees per share). null means the figure is not available for that period.", PER_SHARE]
-    if f.get("perShareNote"):       # task #935: a bonus or split the accounts do not have yet
+    if f.get("perShareOld"):       # task #935: a bonus or split the accounts do not have yet
         notes[1] = f["perShareNote"] + (" Say so beside any EPS, never divide a price by it or work a P/E or a yield from it, and never adjust it yourself: give the P/E "
                                        "of the company page.")
     if f.get("provider"):   # task #923: the feed has ended and results are due and missing: said first, never the last period as current
@@ -258,7 +258,7 @@ async def get_financials(gw: Gateway, a: Dict[str, Any]) -> Out:
         else:
             notes.append(f"These figures are {basis}; the {other} statements are not stored in FinLit.")
     return Out({"symbol": sym, "period": period, "unit": f.get("unit"), "statementBasis": basis,
-                "perShareBasis": f.get("perShareNote") or "adjusted for every later split, bonus and rights issue", **out, **eps_extra,
+                "perShareBasis": f.get("perShareNote") or "adjusted for every later split, bonus and rights issue", **out, **eps_extra, **({"perShareOld": True} if f.get("perShareOld") else {}),
                 **({"otherBasis": other_basis} if other_basis else {}), **({"provider": f["provider"]} if f.get("provider") else {})},
                as_of=last, routes=routes, notes=notes)
 

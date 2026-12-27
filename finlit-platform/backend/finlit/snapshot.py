@@ -304,7 +304,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
 
     if old_share:
         range52["high"], live["high52"] = None, None
-        prof["perShareNote"] = settled_shares.left_out("The 52-week high", old_share)
+        prof["perShareNote"] = settled_shares.HIGH_OUT.format(old_share)
 
     key_metrics = []
     for key in KEY_METRICS:
