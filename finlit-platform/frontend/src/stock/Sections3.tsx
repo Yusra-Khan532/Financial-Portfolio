@@ -204,7 +204,9 @@ export function RatiosSection({ r, lender = false, sector, industry, labels }: {
         { key: "today", label: "All ratios today", content: <>
       <div className="grid g3">
         {r.groups.filter((g) => g.keys.length).map((g) => {
-          const keys = g.keys.filter((k) => !(DUPES[k] && r.latest[DUPES[k]]));
+          // 27 Dec 2026: only ratios with a figure: a stored report's group could still list one a bound took out (a days figure over ten years),
+          // and its row read e.better of nothing, so the whole section failed (Vodafone Idea); the server now drops such keys too
+          const keys = g.keys.filter((k) => r.latest[k] && !(DUPES[k] && r.latest[DUPES[k]]));
           const gold = GOLD_GROUPS.has(g.id) && !has("gold");
           const rows = gold ? keys.slice(0, 2) : keys;
           return (

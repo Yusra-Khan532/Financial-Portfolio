@@ -19,7 +19,7 @@ import logging
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
-from . import candles, coverage, settled_shares
+from . import candles, capmove, coverage, settled_shares
 from . import quality as quality_checks
 from .analytics import derived, indicators, insights, pricestats, returns, scoring
 from .normalize import events, market, ownership, ratios, statements
@@ -108,13 +108,28 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     prof = market.profile(bundle.get("profile"), bundle.get("symbol_row"))
     history = market.price_history(bundle.get("daily_quotes"))
     # task #923, B2: never an older price than the stored report holds, nor one older than the last official candle (market.newest_quote)
-    live, quote_from = market.newest_quote(market.quote(bundle.get("quote"), symbol), bundle.get("heldQuote"), history)
+    notices = events.announcements(bundle.get("announcements"))
+    given, held = market.quote(bundle.get("quote"), symbol), bundle.get("heldQuote")
+    mixed = bool((bundle.get("symbol_row") or {}).get("provider_codes"))      # task #936: the provider's quote may be the company's other share's
+    if mixed:
+        given, held = market.own_share_quote(held, history)
+    held = capmove.with_notice(held, notices)       # task #935: how long a market value stays held back depends on the company's notices
+    live, quote_from = market.newest_quote(given, held, history)
+    if mixed and quote_from == "candle":
+        live = {**live, "ownShare": True}
+    live = capmove.with_notice(live, notices)
     if quote_from:
         logging.getLogger("finlit.snapshot").info("%s: the quote is the %s one (the provider's was older or had no time)", symbol, "stored report's" if quote_from == "held" else "last candle's")
     # task #935: a share count settled from the company's filing replaces the provider's, in the held quote too; the profile's figure rests on the same count
     settled = settled_shares.covers(symbol)
     if settled:
         live, prof["marketCapCr"] = settled_shares.on_quote(live, symbol), None
+    ahead = capmove.action_days(notices, date.today())
+    if live.get("price"):               # task #935: the record dates of a bonus or split still to come (and of the last days)
+        live = {**{k: v for k, v in live.items() if k != "actionDays"}, **({"actionDays": ahead} if ahead else {})}
+    hold = None if settled else live.get("capHold")
+    if hold:
+        prof["marketCapCr"] = None
     price = live.get("price") or market.latest_close(history)
     live_day = parse_date(live.get("asOf"))
     if live_day and live_day.year < 1990:  # FinEdge sends 0001-01-01 for quotes it has no date for
@@ -154,6 +169,10 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     if settled:
         _, prof["marketCapSource"], prof["marketCapNote"] = settled_shares.value(symbol, live.get("price"))
         prof["marketCapShares"] = settled_shares.ROWS[symbol.upper()].full      # this report is built on that count (settled_shares.built)
+    if hold:
+        capmove.on_profile(prof, hold)
+    elif not settled and cap_source == "quote" and capmove.count_note(live):
+        prof["marketCapNote"] = capmove.count_note(live)
     lender = statements.is_bank(pl_rows)
     computed = derived.compute(statements.calc_view(pl), bs, cf, first_pass["latest"], bundle.get("basic"), market_cap, dividend_yield, lender, statements.calc_view(pl_q))
     growth_from_quarter = computed.pop("growth_basis", None) == "quarter"
@@ -199,7 +218,11 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     _apply_applicability(ratio_view, lender, statements.latest(bs, "total_equity"))
     ratio_view["blanks"] = _valuation_blanks(ratio_view, provider_val, market_cap, lender, statements.latest(bs, "total_equity"))
     settled_shares.on_ratios(ratio_view, symbol, live.get("price"))     # task #935
-    if settled and not market_cap:
+    if hold:                          # the provider's own multiples may rest on the old count and the new price: blank as well
+        for k in ("market_cap", *settled_shares.MULTIPLES):
+            ratio_view["latest"].pop(k, None)
+            ratio_view["blanks"][k] = prof["marketCapNote"]
+    if (settled or hold) and not market_cap:
         computed.update({k: None for k in settled_shares.MULTIPLES})
     _de_checks(ratio_view, bs, symbol, pl_q)   # 22 Dec 2026: debt / equity against the company's own balance sheet (insurers, negative equity, a later balance sheet)
     _days_bound(ratio_view)   # 22 Dec 2026: a days figure over ten years (receivables of 1,620 Cr on revenue of 12 Cr) is not shown, with its reason
@@ -207,6 +230,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     ratio_view.pop("_pe_loss_year", None)
     sanity.blank_ratio_view(ratio_view, pl)   # task #789: margins and revenue growth of a negative-revenue year: "not meaningful with negative revenue"
     _history_ends(ratio_view, pl)              # #899: each ratio year's end date, so the page shows "year to Sep 2026" beside a non-March year
+    groups_follow_latest(ratio_view)           # 27 Dec 2026: a group lists only ratios with a figure, whatever took one out (days bound, insurer, loss)
 
     metrics: Dict[str, Optional[float]] = {k: v["value"] for k, v in ratio_view["latest"].items()}
     metrics.update({k: v for k, v in computed.items() if v is not None})
@@ -883,6 +907,18 @@ def _de_checks(ratio_view: dict, bs: dict, symbol: str, pl_q: Optional[dict] = N
 DAYS_KEYS = ("debtor_days", "inventory_days", "payable_days", "cash_conversion_cycle")
 DAYS_MAX = 3650
 DAYS_REASON = "{label} is not shown: over ten years ({v:,.0f} days), it describes no business cycle (revenue is very small against the balance sheet)."
+
+
+def groups_follow_latest(ratio_view: dict) -> None:
+    """Every ratio group lists only ratios the view still has a figure for. Several steps take a figure out of `latest` and leave its reason in
+    `blanks` (a days figure over ten years, debt/equity of an insurer or of negative equity, a P/E on a loss, ROE on negative equity); none
+    of them took the ratio out of its group, so the group listed a ratio without a figure and the page's "All ratios today" failed on it
+    (27 Dec 2026, Vodafone Idea: cash_conversion_cycle). The reason stays in `blanks`. Also run on every stored report as it is served
+    (auth/entitlements.strip_retired_score), so reports built before this are right before their next build. Pure: changes the view in place."""
+    latest = ratio_view.get("latest") or {}
+    for g in ratio_view.get("groups") or []:
+        if isinstance(g, dict) and isinstance(g.get("keys"), list):
+            g["keys"] = [k for k in g["keys"] if k in latest]
 
 
 def _days_bound(ratio_view: dict) -> None:

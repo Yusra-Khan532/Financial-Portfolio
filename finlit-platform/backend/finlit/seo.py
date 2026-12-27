@@ -286,6 +286,7 @@ REDIRECTS: Dict[str, str] = {
     # task #752 (News & filings pack, 17 Dec 2026): News sentiments is part of News & filings; /timeline/<SYMBOL> opens it for that company once the
     # company is found (web.py, timeline_moved), a made-up one is a 404
     "timeline": "/news",
+    "team": "/about",                        # task #784: the founder and the co-founders are on the About page; one full page, not two thin ones
 }
 
 
@@ -404,6 +405,17 @@ def _crumbs(base: str, trail: List[Tuple[str, str]]) -> Dict[str, Any]:
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": base + u} for i, (n, u) in enumerate([("Home", "/")] + trail)]}
 
 
+# Task #784: the co-founders, named publicly with their agreement (the owner, 27 Dec 2026); the About page shows the same names and titles
+# (frontend/src/content/site.ts COFOUNDERS; tests/test_team_784.py keeps the two equal). Nobody is added without their own yes.
+COFOUNDERS = (
+    ("Pranshu Mishra", "Co-founder and Chief Technology Officer (CTO)"),
+    ("Chinmay Jain", "Co-founder and Chief Operating Officer (COO)"),
+    ("Rochak Jain", "Co-founder and Chief Business Officer (CBO)"),
+    ("Vedant Borse", "Co-founder and Chief Marketing Officer (CMO)"),
+    ("Yusra Khan", "Co-founder, Product & Analytics"),
+)
+
+
 def organization(base: str, today: Optional[date] = None) -> List[Dict[str, Any]]:
     """Organization and WebSite JSON-LD for the home page (search growth M1: one clear identity, the same everywhere)."""
     org: Dict[str, Any] = {"@context": "https://schema.org", "@type": "Organization", "name": BRAND, "alternateName": list(ALT_NAMES), "url": base + "/", "logo": base + "/icon-512.png",
@@ -411,7 +423,8 @@ def organization(base: str, today: Optional[date] = None) -> List[Dict[str, Any]
                            "slogan": IDENTITY, "disambiguatingDescription": DISAMBIGUATION, "areaServed": {"@type": "Country", "name": "India"},
                            "foundingLocation": {"@type": "Place", "name": FOUNDED_IN},
                            "sameAs": list(PROFILES),
-                           "founder": {"@type": "Person", "name": "Nishant Jain", "sameAs": "https://www.linkedin.com/in/nishant-jain-1464071ab/"},
+                           "founder": [{"@type": "Person", "name": "Nishant Jain", "jobTitle": "Founder", "sameAs": "https://www.linkedin.com/in/nishant-jain-1464071ab/"}]
+                           + [{"@type": "Person", "name": n, "jobTitle": t} for n, t in COFOUNDERS],
                            "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": CONTACT_EMAIL, "areaServed": "IN", "availableLanguage": "English"}}
     # task #679 (S11): the editorial policy and the corrections policy (schema.org: publishingPrinciples and correctionsPolicy, both on Organization)
     org["publishingPrinciples"], org["correctionsPolicy"] = base + "/editorial-policy", base + "/corrections"
@@ -453,6 +466,11 @@ def trail_html(trail: List[Tuple[str, str]]) -> str:
     path = lambda u: re.sub(r"^https?://[^/]+", "", u) or "/"   # noqa: E731
     return (TRAIL_NAV + "".join(f'<a href="{_e(path(u))}">{_e(n)}</a> / ' for n, u in trail[:-1])
             + f'<span aria-current="page">{_e(trail[-1][0])}</span></nav>')
+
+
+def moved_for_now(location: str) -> Rendered:
+    """Task #921: this address leads to `location` today and may have its own page again tomorrow (a 302; web.py drops the query string)."""
+    return Rendered(302, "", "", "noindex", "", location)
 
 
 def moved(location: str) -> Rendered:
@@ -627,6 +645,9 @@ def render_static(base: str, path: str, listed: str = "") -> Rendered:
         return render_paths_hub(base)   # task #786
     pg = PUBLIC[p]
     ld = organization(base) if not p else [_crumbs(base, [(pg.crumb, "/" + p)])] + [web_application(base, p) if p in CALCULATORS else web_page(base, p)]
+    if p == "about":              # task #784: the questions at the foot of the page, as people see them
+        ld.append({"@context": "https://schema.org", "@type": "FAQPage", "url": f"{base}/about",
+                   "mainEntity": [{"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": x["a"]}} for x in seo_pages.ASKED]})
     own = seo_pages.TEXT.get(p)   # task #665: the page's opening answer and what is on it, before the site's shared links
     first = [own.answer] if own else []
     # task #686: About opens with what FinLit is (ABOUT_FIRST), then its own answer; every other page opens with its own answer
@@ -1314,7 +1335,7 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
     if len(desc) > DESC_MAX_COMPANY:
         desc = desc[:DESC_MAX_COMPANY - 3].rsplit(" ", 1)[0] + "..."
     corp: Dict[str, Any] = {"@type": "Corporation", "name": short, "legalName": f.get("legal") or name, "tickerSymbol": f"NSE:{f.get('nse') or sym}"}
-    alt_names = [x for x in dict.fromkeys((name, f.get("legal"), sym)) if x and x != short]
+    alt_names = [x for x in dict.fromkeys((name, f.get("legal"), sym, *(f.get("formerly") or ()))) if x and x != short]
     if alt_names:
         corp["alternateName"] = alt_names
     if f.get("isin"):
@@ -1333,6 +1354,8 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
     intro += (f" Below are {possessive(short)} key figures, each with its date, from its filings and exchange prices." if f.get("ratiosAsOf") else
               f" Below are {possessive(short)} share price, key financials, latest results, five-year growth, owners and peers, from its filings and exchange prices.") if lead else \
              " FinLit describes its financial health from its filings and prices: statements, ratios, growth, peers, ownership and filings."
+    if f.get("formerly"):
+        intro += f" It formerly traded as {' and '.join(f['formerly'])}."
     if missing:
         intro += f" No figures are shown for {short} yet: {missing}"
     body = _body(f"{short} share price, financials and results" if lead else f"{name} ({sym}) share analysis", [intro] if lead else [intro, DISCLAIMER], NAV, f"stocks/{sym}",
