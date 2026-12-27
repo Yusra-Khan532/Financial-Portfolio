@@ -27,6 +27,8 @@ log = logging.getLogger("finlit.integrity")
 SAMPLE = 40                  # companies per night, one provider call each
 PRICE_TOLERANCE = 0.20       # stored price within 20% of the provider's quote
 IDENTITY_TOLERANCE = 0.001   # a sum of the profit and loss, as a share of revenue or income (351 stored years on 27 Dec 2026: all within it)
+WRITE_BACK = 0.05            # provisions written back can lift a bank's profit over its operating profit, by at most this share of income
+BANK_TOLERANCE = 0.01        # a bank's profit before tax holds the associates' and minority shares, a line the stored table does not have: at most this share of income
 ROUNDING = 0.05              # Rs crore: each line is rounded to 0.01, and a sum has up to five of them
 DECLARED_GRACE_DAYS = 3
 MIN_BARS_FOR_RISK = 250      # a year of daily prices
@@ -75,6 +77,10 @@ def check_identities(table: Dict[str, Any], lender: bool = False) -> List[str]:
       inside   total income - expenses + exceptional items = profit before tax (Ind AS results): operating profit = revenue - (expenses - finance costs - depreciation)
       outside  the finance costs and depreciation come off as well: operating profit = revenue - expenses
     A lender's operating profit is struck after its finance costs (task #789); that is accepted for a company FinLit treats as a lender only.
+    Two statements have a line the stored table does not hold, so they are held to what can be said:
+      a bank      (a lender without a depreciation line) operating profit is before provisions, which are in the expenses but not listed: it may not be
+                  under total income - expenses (less WRITE_BACK), nor over total income - interest; profit before tax ties within BANK_TOLERANCE
+      an insurer  (total income is its revenue, no other income, no operating profit) the policyholders' surplus is not listed: only the EPS sign is read
     Each sum must hold within the rounding of its lines."""
     rows, periods, out = (table or {}).get("rows") or {}, (table or {}).get("periods") or [], []
 
@@ -91,16 +97,25 @@ def check_identities(table: Dict[str, Any], lender: bool = False) -> List[str]:
         rev, exp, op, eps, np_ = col("revenue", i), col("expenses", i), col("operating_profit", i), col("eps", i), col("net_profit", i)
         fin, dep, other, exc = (col(k, i) or 0.0 for k in ("finance_costs", "depreciation", "other_income", "exceptional_items"))
         income, pbt = col("total_income", i), col("profit_before_tax", i)
+        insurer = income is not None and rev is not None and ties(income, rev, rev) and col("other_income", i) is None and op is None
+        bank = lender and col("depreciation", i) is None and income is not None and exp is not None
         if income is None and rev is not None:
             income = rev + other
         outside = False
-        if None not in (income, exp, pbt):
+        if None not in (income, exp, pbt) and not insurer:
             due = income - exp + exc
-            if not ties(pbt, due, income):
+            if bank and abs(pbt - due) <= BANK_TOLERANCE * abs(income):
+                pass
+            elif not ties(pbt, due, income):
                 outside = ties(pbt, due - fin - dep, income)
                 if not outside:
-                    out.append(f"{per}: profit before tax {pbt:g} but total income {income:g} less expenses {exp:g} and exceptional items {exc:g} is {due:.2f}")
-        if rev and exp is not None and op is not None:
+                    out.append(f"{per}: profit before tax {pbt:g} but total income {income:g} less expenses {exp:g} and exceptional items {exc:g} is {due:.2f}"
+                               + (" (none are listed)" if col("exceptional_items", i) is None else ""))
+        if bank and op is not None and not any(ties(op, (rev or 0.0) - exp + dep + x, rev or 0.0) for x in (fin, 0.0)):
+            low, high = income - exp, income - fin
+            if not (low - ROUNDING - WRITE_BACK * abs(income) <= op <= high + ROUNDING):
+                out.append(f"{per}: operating profit {op:g} is not between total income less expenses ({low:.2f}) and total income less interest ({high:.2f})")
+        elif rev and exp is not None and op is not None:
             due = rev - exp + (0.0 if outside else fin + dep)
             if not (ties(op, due, rev) or (lender and ties(op, due - (0.0 if outside else fin), rev))):
                 twice = " (its revenue is its other income shown again)" if other and ties(rev, other, rev) and ties(income or 0.0, other, rev) else ""

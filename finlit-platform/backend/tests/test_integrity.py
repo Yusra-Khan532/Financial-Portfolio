@@ -55,6 +55,26 @@ def test_a_made_up_wrong_company_is_caught_in_every_layout(layout, lender, line,
     assert ig.check_identities(pl(**{**layout, line: layout[line] + off}), lender=lender)
 
 
+# a bank: interest 55 and provisions 6 are in the expenses, the provisions are not listed; 0.4 of its profit belongs to associates
+BANK = dict(revenue=80.0, other_income=20.0, total_income=100.0, expenses=77.0, finance_costs=55.0, operating_profit=29.0, profit_before_tax=23.4)
+INSURER = dict(revenue=900.0, total_income=900.0, expenses=850.0, profit_before_tax=46.0, net_profit=44.0, eps=5.0)      # 4 goes to the policyholders
+
+
+def test_a_bank_and_an_insurer_are_read_in_their_own_layout():
+    assert ig.check_identities(pl(**BANK), lender=True) == [] and ig.check_identities(pl(**INSURER)) == []
+    assert ig.check_identities(pl(**{**BANK, "operating_profit": 22.0}), lender=True) == []       # provisions written back
+
+
+@pytest.mark.parametrize("wrong", [{"profit_before_tax": 26.0}, {"expenses": 70.0}, {"total_income": 110.0}, {"operating_profit": 46.0}, {"operating_profit": 12.0},
+                                   {"operating_profit": 0.29}])
+def test_a_made_up_wrong_bank_is_caught(wrong):
+    assert ig.check_identities(pl(**{**BANK, **wrong}), lender=True)
+
+
+def test_a_wrong_insurer_is_caught_by_the_sign_of_its_eps_only():
+    assert ig.check_identities(pl(**{**INSURER, "eps": -5.0})) and ig.check_identities(pl(**{**INSURER, "profit_before_tax": 10.0})) == []
+
+
 def test_a_company_that_is_no_lender_may_not_leave_its_interest_out():
     out = ig.check_identities(pl(**LENDER))
     assert len(out) == 1 and "FY26: operating profit 38 but revenue 100 less expenses 80, with finance costs 12 and depreciation 18 added back, is 50.00" in out[0]
