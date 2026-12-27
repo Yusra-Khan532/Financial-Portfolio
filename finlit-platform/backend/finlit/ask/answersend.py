@@ -46,6 +46,7 @@ from . import (
     answerseries,
     answerreport,
     answerrsi,
+    answersaid,
     answersector,
     answersplit,
     answertopic,
@@ -58,7 +59,7 @@ from . import (
 )
 
 log = logging.getLogger("finlit.ask")
-FILLED = ("report", "measure", "advice", "concept", "results", "comparison", "overview", "change", "lately", "move", "valuation", "holders", "sector", "held", "peers")
+FILLED = ("report", "management", "measure", "advice", "concept", "results", "comparison", "overview", "change", "lately", "move", "valuation", "holders", "sector", "held", "peers")
 # held (27 Dec 2026, the coordinator): "why did it move" waits until its Nifty line is proven on the stored index. Off, the text answers alone.
 MOVE_ON = False
 READ_SECONDS = 8.0         # the document's reads, from the start of the answer
@@ -180,6 +181,10 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         behind = None
     if behind and not answerplan.elsewhere(question):      # what makes its ROE, how long customers take to pay, its cash, how it earns
         plan = {"type": "held", "blocks": (), "sides": ("", "")}
+    # what the management said (ask/answersaid.py, task #938): asked() widens the planner's "management" to capex funding, volume or price, share;
+    # a question the plan gives to results, overview, advice or measure stays theirs
+    if len(named) < 2 and (named or page_symbol) and (plan is None or plan["type"] == "management") and answersaid.asked(question):
+        plan = {"type": "management", "blocks": (), "sides": ("", "")}
     if plan is None or len(named) > answercompare.MOST or plan["type"] not in FILLED or (plan["type"] == "move" and not (MOVE_ON and named)):
         return None
     page = ""
@@ -200,6 +205,8 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
             if (answerreport.topic(question) or ("",))[0] == "us":          # the rupees a dollar brought: checked against the published rate
                 c["fx"] = ((await _read(gw, "/api/macro/usdinr/daily", "The rupee's daily rate", {"years": 2})) or {}).get("rows")
             doc = answerreport.company(c, question)
+    elif plan["type"] == "management":                     # what the management said (ask/answersaid.py, task #938)
+        doc = await answersaid.build(gw, pool, syms[0], question, levels, one) if len(syms) == 1 else None
     elif plan["type"] == "held":
         doc = answerheld.make(behind or "", await one(gw, syms[0], pool, ratios=True, levels=levels), levels, question) if len(syms) == 1 else None
     elif plan["type"] == "holders":
