@@ -225,6 +225,8 @@ def measure(metric: str, qs: Dict[Tuple[int, int], Dict[str, float]], span: Sequ
         return round(100 * op / rev, 2) if rev and op is not None else None
     key = "revenue" if metric == "revenue_growth" else "net_profit"
     now, before = _sum(qs, span, key), _sum(qs, [(fy - 1, q) for fy, q in span], key)
+    if key == "revenue" and now is not None and now <= 0:   # task #940: no growth to a zero revenue (no revenue from operations)
+        return None
     return round(100 * (now / before - 1), 2) if now is not None and before and before > 0 else None
 
 

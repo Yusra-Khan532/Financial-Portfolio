@@ -203,9 +203,29 @@ def _revenue(r: Row) -> Optional[float]:
     value = to_number(r.get("revenueFromOperations"))
     if not value:  # banks/NBFCs report interest earned instead
         value = sum_present(r.get("interestEarned"), r.get("feesAndCommissionIncome"), r.get("otherRevenueFromOperations"))
+    if not value and no_sales_row(r):   # task #940: other income is never Revenue: 0 when the results state it as zero, blank when they state none
+        return 0.0 if to_number(r.get("revenueFromOperations")) is not None else None
     if not value:  # insurers report their operating income (premiums earned plus investment income)
         value = to_number(r.get("operatingIncome")) or to_number(r.get("income")) or to_number(r.get("premiumEarned")) or to_number(r.get("netPremiumIncome")) or None   # life insurers: total income
     return crore(value)
+
+
+# the lines only an insurer's or a bank's results have: their income goes by other names than "revenue from operations"
+OTHER_FORMATS = ("operatingProfitOrLoss", "operatingIncome", "premiumEarned", "netPremiumIncome", "expenditureExcludingProvisions")
+
+
+def no_sales_row(r: Row) -> bool:
+    """Task #940 (normalize/sanity.py rule 2b): one year's or quarter's results that hold no revenue from operations: stated as zero, or not stated
+    while the whole income is the other income. Never an insurer's or a bank's, nor a row with no figures at all."""
+    stated = to_number(r.get("revenueFromOperations"))
+    if stated or sum_present(r.get("interestEarned"), r.get("feesAndCommissionIncome"), r.get("otherRevenueFromOperations")):
+        return False
+    if any(to_number(r.get(k)) for k in OTHER_FORMATS):
+        return False
+    income, other = to_number(r.get("income")), to_number(r.get("otherIncome"))
+    if stated is None:
+        return bool(income and income > 0 and other is not None and abs(income - other) <= 0.001 * income)
+    return bool(income or to_number(r.get("expenses")))
 
 
 def _first(r: Row, *keys: str):
@@ -330,6 +350,9 @@ def profit_and_loss(rows: List[Row], period: str = "yearly", limit: Optional[int
         table["epsSignRepaired"] = fixed
         log.warning("EPS sign taken from net profit for %s", ", ".join(fixed))
     from . import sanity
+    none = {str(parse_date(r.get("period_end"))): to_number(r.get("revenueFromOperations")) is not None for r in ordered if no_sales_row(r)}
+    gone = {str(b.get("periodEnd")) for b in table.get("blanked") or []}
+    table = sanity.set_no_sales(table, [(i, none[e]) for i, e in enumerate(table["periodEnds"]) if e in none and e not in gone])[0]   # task #940
     table = sanity.guard_pl(table)[0]   # task #789: a likely unit slip or a revenue below zero is shown blank with its reason (normalize/sanity.py)
     return table
 

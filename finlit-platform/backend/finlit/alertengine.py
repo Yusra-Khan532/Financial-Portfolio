@@ -121,12 +121,12 @@ GAP_TEXT = "The anticipated difference between revenue and profit is >= {limit} 
 
 def quarter_gap(rows: Dict[str, Any]) -> Optional[Dict[str, float]]:
     """Revenue growth against net-profit growth, latest quarter over the same quarter a year earlier (the newest result is the last entry).
-    Needs five quarters and a positive base for both, since a growth rate on a loss or zero is meaningless. gap is the absolute difference in points."""
+    Needs five quarters and a positive base for both and a revenue above zero, since a growth rate on a loss or zero is meaningless. gap is the absolute difference in points."""
     rev, prof = rows.get("revenue") or [], rows.get("net_profit") or []
     if len(rev) < 5 or len(prof) < 5:
         return None
     r1, r0, p1, p0 = rev[-1], rev[-5], prof[-1], prof[-5]
-    if None in (r1, r0, p1, p0) or r0 <= 0 or p0 <= 0:
+    if None in (r1, r0, p1, p0) or r0 <= 0 or p0 <= 0 or r1 <= 0:   # task #940: a quarter without revenue has no growth
         return None
     rg, pg = (r1 / r0 - 1) * 100, (p1 / p0 - 1) * 100
     return {"gap": round(abs(rg - pg), 2), "rev": round(rg, 1), "profit": round(pg, 1)}

@@ -10,6 +10,7 @@ from datetime import date, datetime, timedelta
 from typing import Any, Awaitable, Callable, Dict, List, Optional
 from zoneinfo import ZoneInfo
 
+from ..normalize import sanity
 from .gateway import Gateway, ToolError
 from .schema import SYMBOL_SCHEMA, clean_symbol
 
@@ -204,6 +205,11 @@ def sanity_notes(pl: Any, n: int) -> List[str]:
         out.append("Revenue for " + ", ".join(flags) + " is a negative revenue as reported by the company: give it as reported, with that note. Every "
                    "margin worked out from it and every growth rate whose current value or base it is (year on year, quarter on quarter, CAGR) is "
                    "not meaningful with negative revenue: never work one out, and say so if asked.")
+    none = [f"{e['period']} ({sanity.no_sales_text(e)})" for e in pl.get("flagged") or [] if isinstance(e, dict) and e.get("period") in shown and e.get("rule") == sanity.NO_SALES]
+    if none:   # task #940
+        out.append("These periods have no revenue from operations: " + "; ".join(none) + ". Say so whenever their revenue is asked about, never call "
+                   "other income or total income revenue, and never work out a margin, a price to sales or a revenue growth rate from or to them: it is "
+                   + sanity.NO_SALES_RATIOS + ".")
     stale = pl.get("stale")
     if isinstance(stale, dict) and stale.get("reason"):
         out.append(str(stale["reason"]) + " Name the quarter's date whenever its figures are used, and never call it the current or latest "
@@ -323,8 +329,12 @@ async def get_ratios(gw: Gateway, a: Dict[str, Any]) -> Out:
     notes.append("Only the ratios the website shows to a visitor without an account are included.")
     nm = r.get("notMeaningful") or {}   # task #789: ratios over a negative revenue (as reported by the company) are left out, with the reason
     if isinstance(nm, dict) and nm:
-        notes.append("Left out, " + "not meaningful with negative revenue (negative revenue as reported by the company): "
-                     + "; ".join(f"{k} ({', '.join(v.get('periods') or []) or 'latest'})" for k, v in sorted(nm.items()) if isinstance(v, dict)) + ".")
+        listed = lambda none: "; ".join(f"{k} ({', '.join(v.get('periods') or []) or 'latest'})" for k, v in sorted(nm.items())   # noqa: E731
+                                        if isinstance(v, dict) and (v.get("reason") == sanity.NO_SALES_RATIOS) == none)
+        if listed(False):
+            notes.append("Left out, not meaningful with negative revenue (negative revenue as reported by the company): " + listed(False) + ".")
+        if listed(True):   # task #940
+            notes.append(f"Left out, {sanity.NO_SALES_RATIOS} (the company's results for those years hold none): {listed(True)}.")
     periods = [v["period"] for v in latest.values() if v.get("period")]
     return Out({"symbol": sym, "latest": latest, "history": {"periods": _tail(hist.get("periods"), 8), "rows": {k: _tail(v, 8) for k, v in (hist.get("rows") or {}).items()}}},
                as_of=(r.get("meta") or {}).get("generatedAt"), routes=[f"/api/stocks/{sym}/ratios"], notes=notes + ([f"Periods covered include: {sorted(set(periods))[:6]}"] if periods else []))
