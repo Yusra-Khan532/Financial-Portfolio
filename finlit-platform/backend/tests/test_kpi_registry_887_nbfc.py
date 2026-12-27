@@ -61,7 +61,8 @@ def test_an_nbfcs_ratios_three_quarters_and_never_the_stage_3_amount():
 
 
 def test_net_stage_3_above_gross_drops_both():
-    page = HEAD + "Gross Stage 3 (%) 0.50% 2.21% 2.40% 2.15% 2.40% 2.30%\nNet Stage 3 (%) 0.98% 1.01% 1.10% 0.98% 1.10% 1.05%\n"
+    # the half-year columns repeat the quarter's end ratio, as a filing prints them (27 Dec: columns of one date must agree)
+    page = HEAD + "Gross Stage 3 (%) 0.50% 2.21% 2.40% 0.50% 2.40% 2.30%\nNet Stage 3 (%) 0.98% 1.01% 1.10% 0.98% 1.10% 1.05%\n"
     vals, checks = NR.read([page], date(2026, 10, 25))
     got = _by(vals)
     assert ("gnpa", "Q2 FY27") not in got and ("nnpa", "Q2 FY27") not in got and checks == {"nnpa above gnpa": 1}
@@ -83,7 +84,7 @@ def test_a_kpi_on_each_companys_own_base_is_never_compared_across_companies():
                    ("insurance", "vnb"), ("insurance", "vnb_margin"),
                    # IT, pharma and cement (A14, #887): the KPIs the registry's own words say each company prints on its own basis
                    ("it", "cc_growth"), ("it", "deal_wins"), ("it", "attrition"), ("it", "utilisation"), ("it", "geo_north_america"),
-                   ("it", "geo_europe"), ("pharma", "us_revenue"), ("pharma", "india_revenue"), ("pharma", "rnd_pct"), ("pharma", "anda_filed"),
+                   ("it", "geo_europe"), ("pharma", "us_revenue"), ("pharma", "na_revenue"), ("pharma", "india_revenue"), ("pharma", "rnd_pct"), ("pharma", "anda_filed"),
                    ("cement", "volume"), ("cement", "ebitda_per_tonne"), ("cement", "realisation"),
                    # the M6 gaps (the coordinator, 23 Dec): cost per tonne and the BFSI share, each company on its own basis
                    ("cement", "cost_per_tonne"), ("it", "vertical_bfsi"),

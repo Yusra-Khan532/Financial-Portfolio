@@ -184,15 +184,109 @@ def segment_values(ind: R.Industry, rows: Sequence[Dict[str, Any]]) -> List[Dict
     return out
 
 
+PAIR_GAP = 0.01        # task #938 (the coordinator, 27 Dec 2026): two documents more than 1% apart on one basis: neither is shown until read
+
+
+def _basis_key(basis: Optional[str]) -> Tuple[str, str]:
+    """The part of a basis that makes two figures one measure: the scope (consolidated, standalone or not stated) and gross or net sales."""
+    b = (basis or "").lower()
+    scope = "consolidated" if b.startswith("consolidated") else "standalone" if b.startswith("standalone") else ""
+    return scope, "gross" if "gross sales" in b else "net" if "net sales" in b else ""
+
+
+def disagree(values: Sequence[Dict[str, Any]]) -> Dict[Tuple[str, str, date], List[Dict[str, Any]]]:
+    """Task #938: the (symbol, kpi, period_end) blanked because two of the quarter's own documents give figures more than PAIR_GAP apart on
+    the basis of the figure that would be shown (`settle` over `pick`). Pure: tested."""
+    return settle(values, pick(values))[1]
+
+
+def _groups(values: Sequence[Dict[str, Any]]) -> Dict[Tuple[Any, ...], List[Dict[str, Any]]]:
+    groups: Dict[Tuple[Any, ...], List[Dict[str, Any]]] = {}
+    for v in values:
+        if v.get("source") == "derived" or v.get("value") is None:
+            continue
+        groups.setdefault((v["symbol"], v["kpi"], v["period_end"], *_basis_key(v.get("basis"))), []).append(v)
+    return groups
+
+
+def _own_quarter(v: Dict[str, Any]) -> bool:
+    """Whether the figure is its document's own quarter (a filing reports on one quarter), not a later filing's year-earlier column."""
+    filed, end = v.get("filed"), v.get("period_end")
+    return not (hasattr(filed, "toordinal") and hasattr(end, "toordinal")) or reports_on(filed) <= end
+
+
+def _apart(rows: Sequence[Dict[str, Any]]) -> bool:
+    """More than PAIR_GAP apart, and not merely one figure printed coarser ("1.2%" beside "1.24%"): each figure's decimals as printed in its
+    quote where the figure stands there (a stored 2.0 printed "2.0" has one decimal), else as stored (a converted unit). Pure."""
+    nums = [float(v["value"]) for v in rows]
+    hi, lo = max(nums), min(nums)
+    top = max(abs(hi), abs(lo))
+    if not top or (hi - lo) / top <= PAIR_GAP:
+        return False
+    d = min(_printed_decimals(v) for v in rows)
+    return len({round(x, d) for x in nums}) > 1
+
+
+_FIGURE = re.compile(r"\d[\d,]*(?:\.\d+)?")
+
+
+def _printed_decimals(v: Dict[str, Any]) -> int:
+    x = float(v["value"])
+    shown = [t for t in _FIGURE.findall(str(v.get("quote") or "")) if abs(float(t.replace(",", "")) - x) < 1e-9]
+    if shown:
+        return max(len(t.split(".")[1]) if "." in t else 0 for t in shown)
+    return _decimals(x)
+
+
+def restated(values: Sequence[Dict[str, Any]]) -> Dict[Tuple[str, str, date], Dict[str, Any]]:
+    """Task #938: the (symbol, kpi, period_end) where a later filing's figure stands over the quarter's own documents (`settle` over `pick`):
+    a restatement, or the confirmation of a disagreement. Pure: tested."""
+    return settle(values, pick(values))[2]
+
+
+def settle(values: Sequence[Dict[str, Any]], chosen: Dict[Tuple[str, str, date], Dict[str, Any]]
+           ) -> Tuple[Dict[Tuple[str, str, date], Dict[str, Any]], Dict[Tuple[str, str, date], List[Dict[str, Any]]],
+                      Dict[Tuple[str, str, date], Dict[str, Any]]]:
+    """Task #938 (the coordinator's review of 854c409db): what the documents say about each cell that `chosen` (the figure one basis and pick
+    would show) holds, on THAT figure's basis only (scope, and gross or net), so another basis never restates or blanks it.
+      * A later filing printing the quarter again (its year-earlier column) more than PAIR_GAP from the quarter's own documents, or after two
+        of them disagree: the newest such filing's figure stands (a restatement, or the confirmation).
+      * Otherwise two of the quarter's own documents more than PAIR_GAP apart (coarser rounding is the same figure): the cell is blank.
+    Returns (chosen with the standing figures, {key: the disagreeing own documents}, {key: the later figure that stands}). One function over
+    the chosen rows, so the one-basis rule before it and the hold after it (RESULTS-READER's) only call it. Pure: tested."""
+    out = dict(chosen)
+    split: Dict[Tuple[str, str, date], List[Dict[str, Any]]] = {}
+    newer: Dict[Tuple[str, str, date], Dict[str, Any]] = {}
+    groups = _groups(values)
+    for k, shown in chosen.items():
+        vs = groups.get((*k, *_basis_key(shown.get("basis"))), [])
+        own = [v for v in vs if _own_quarter(v)]
+        later = [v for v in vs if not _own_quarter(v)]
+        dispute = len({v.get("link") for v in own}) >= 2 and _apart(own)
+        if later and own:
+            last = max(later, key=lambda v: v["filed"])
+            if dispute or _apart([last] + own):
+                out[k] = newer[k] = last
+                continue
+        if dispute:
+            split[k] = own
+    return out, split, newer
+
+
+def _decimals(x: float) -> int:
+    t = f"{x:.4f}".rstrip("0")
+    return len(t.split(".")[1]) if "." in t else 0
+
+
 def pick(values: Sequence[Dict[str, Any]]) -> Dict[Tuple[str, str, date], Dict[str, Any]]:
     """One value per company, KPI and quarter: a printed figure before a worked-out one; a results filing before a presentation before a call;
     the rule reader before the model on the same document kind; then the newest filing. Pure."""
     out: Dict[Tuple[str, str, date], Dict[str, Any]] = {}
 
-    def rank(v: Dict[str, Any]) -> Tuple[int, int, int, int]:
+    def rank(v: Dict[str, Any]) -> Tuple[int, int, int, int, int]:
         # a figure the company prints always before one FinLit works out (derive_cost, results_derived), whatever the document
-        return (1 if v["source"] == "derived" else 0, KIND_RANK.get(v.get("kind") or "", 9), 0 if v["source"] == "rules" else 1,
-                -(v["filed"].toordinal() if v.get("filed") else 0))
+        return (1 if v["source"] == "derived" else 0, 0 if _own_quarter(v) else 1, KIND_RANK.get(v.get("kind") or "", 9),
+                0 if v["source"] == "rules" else 1, -(v["filed"].toordinal() if v.get("filed") else 0))
 
     for v in values:
         k = (v["symbol"], v["kpi"], v["period_end"])
@@ -269,12 +363,28 @@ def quote_has_label(quote: Optional[str]) -> bool:
     return len(re.findall(r"[A-Za-z]{3,}", quote or "")) >= 2
 
 
+NOT_STATED = "basis not stated on the page"   # task #938 (the coordinator): said beside a figure whose page names neither consolidated nor standalone
+
+
+SCOPED_UNITS = ("cr", "usd_mn", "%", "x", "rs", "rs_t")   # money and ratios: a group's or the company's own; a count (stores, ANDAs) has no scope
+_SCOPE_WORD = re.compile(r"\b(?:consolidated|standalone)\b", re.I)
+
+
+def basis_text(basis: Optional[str], unit: Optional[str] = None, source: Optional[str] = None) -> str:
+    """The basis as a cell shows it: the stored basis, led by NOT_STATED when it names neither consolidated nor standalone anywhere (A13's
+    review: "worked out by FinLit from the results filing's consolidated column" states its scope), and only for money and ratio KPIs. Pure."""
+    b = (basis or "").strip()
+    if _SCOPE_WORD.search(b) or source == "derived" or (unit is not None and unit not in SCOPED_UNITS):
+        return b
+    return "; ".join(x for x in (NOT_STATED, b) if x)
+
+
 def cell(v: Dict[str, Any], titles: Dict[str, str], label: str = "", name: str = "") -> Dict[str, Any]:
     """One filled cell. Every value kept is checked (a rule value is the line copied from its page; a model value passed task #763's check:
     its quote and figure are on the cited page), so `checked` is always true here; the fields B3's answer cards and A14's charts read."""
     return {"id": f"{v['source']}:{v['id']}" if v.get("id") is not None else None, "kpi": v["kpi"], "label": label, "value": v["value"],
             "valueText": value_text(v["value"], v["unit"]), "unit": v["unit"], "period": v["period"], "periodKind": "quarter",
-            "basis": v.get("basis"), "source": v["source"], "status": "filed", "checked": True,
+            "basis": basis_text(v.get("basis"), v.get("unit"), v.get("source")), "source": v["source"], "status": "filed", "checked": True,
             "updatedAt": v["made_at"].isoformat() if hasattr(v.get("made_at"), "isoformat") else v.get("made_at"),
             "document": {"kind": v["kind"], "filed": v["filed"].isoformat() if v.get("filed") else None, "page": v["page"], "link": v["link"],
                          **({"title": titles[v["link"]]} if titles.get(v["link"]) else {})},
@@ -285,8 +395,8 @@ def table(ind: R.Industry, companies: Sequence[Dict[str, Any]], values: Sequence
           read: Dict[str, str], today: date, titles: Optional[Dict[str, str]] = None) -> Dict[str, Any]:
     """The per-company KPI table and its coverage. Pure: tested."""
     titles = titles or {}
-    chosen = pick(values)
-    seen = [v["period_end"] for v in values] + [reports_on(d["filed"]) for d in docs if d.get("filed")]
+    chosen, split, newer = settle(values, pick(values))   # (RESULTS-READER's one_basis before pick, and their hold after, call around it)
+    seen = [v["period_end"] for v in values if not str(v.get("period") or "").startswith("as given")] + [reports_on(d["filed"]) for d in docs if d.get("filed")]
     qs = quarters(today, max(seen) if seen else None)
     by_doc: Dict[str, List[Dict[str, Any]]] = {}
     for d in docs:
@@ -309,10 +419,25 @@ def table(ind: R.Industry, companies: Sequence[Dict[str, Any]], values: Sequence
                                        f"{name} is {('a ' + c['basic_industry'].lower() + ' company') if c.get('basic_industry') else 'not one of them'}."})
                     continue
                 v = chosen.get((sym, k.id, end))
+                if v is not None and (sym, k.id, end) in split:
+                    by_reason["documents_disagree"] = by_reason.get("documents_disagree", 0) + 1
+                    lst.append({"quarter": quarter_label(end), "periodEnd": end.isoformat(), "kpi": k.id, "label": k.name, "value": None,
+                                "status": "not_filed", "reason": "documents_disagree",
+                                "why": "Two documents give different figures (" + " and ".join(dict.fromkeys(
+                                           value_text(d["value"], d.get("unit") or k.unit) for d in split[(sym, k.id, end)])) +
+                                       "), so FinLit shows neither until one is confirmed.",
+                                "documents": [{"value": d["value"], "unit": d.get("unit"), "basis": d.get("basis"), "kind": d.get("kind"),
+                                               "filed": d["filed"].isoformat() if hasattr(d.get("filed"), "isoformat") else d.get("filed"),
+                                               "page": d.get("page"), "link": d.get("link"), "quote": d.get("quote")}
+                                              for d in split[(sym, k.id, end)]]})
+                    continue
                 if v is not None:
                     filled += 1
                     per_kpi[k.id]["filled"] += 1
-                    lst.append({"quarter": quarter_label(end), "periodEnd": end.isoformat(), **cell(v, titles, k.name, name)})
+                    filled_cell = {"quarter": quarter_label(end), "periodEnd": end.isoformat(), **cell(v, titles, k.name, name)}
+                    if newer.get((sym, k.id, end)) is v and re.search(r"restat", f"{v.get('quote') or ''} {v.get('basis') or ''}", re.I):
+                        filled_cell["restated"] = True    # marked only where the filing says so
+                    lst.append(filled_cell)
                     continue
                 window = [d for d in by_doc.get(sym, []) if d.get("filed") and reports_on(d["filed"]) == end]
                 r = reason(k, name, end, today, window, read)
@@ -440,15 +565,52 @@ def _figure_withdrawn(r: Dict[str, Any]) -> bool:
         return False
     day = end.isoformat() if hasattr(end, "isoformat") else str(end)
     kpis = {r.get("kpi"), _KPI_OF_MEASURE.get(r.get("kpi") or "")}
+    # a quarter's cell whose own label names another period (LTM, 9M, H1, YTD, trailing twelve months) is never shown (kpireg/periods.py)
+    if re.match(r"Q[1-4] FY\d{2}$", str(r.get("period") or "")) and r.get("quote"):
+        from .periods import label_of, other_period
+        kid = _KPI_OF_MEASURE.get(r.get("kpi") or "", r.get("kpi") or "")
+        if other_period(label_of(str(r["quote"])), kid):
+            return True
     return any(k[0] == r.get("symbol") and k[1] in kpis and k[2] == day and abs(float(v) - k[3]) <= 1e-6 * max(1.0, abs(k[3]))
-               for k in (*WITHDRAWN_FIGURES, *WITHHELD_FIGURES))
+               for k in (*WITHDRAWN_FIGURES, *WITHHELD_FIGURES, *OTHER_READERS_FIGURES))
+
+
+# the second withdrawal (27 Dec 2026, the audits of the paths that read kpi_rule_values directly): a reader none of whose values may be shown
+# until it is rebuilt and 60 random values read by eye find none wrong; its rows stay stored and its job keeps running
+WITHHELD_READERS: Dict[str, str] = {
+    "ops-generic-1": "not yet checked against its line: the reader's audit of 27 Dec 2026 found 8 of its 10 live values wrong",
+    # task #938: order book and inflow from tables whose label sits mid-row; shown only after 60 random values are read by eye with none wrong
+    "pharma-deck-4": "new reader version (us_revenue the US alone, na_revenue apart), not yet audited against its lines",
+    "capgoods-deck-3": "new reader version (order book and inflow from mid-row tables), not yet audited against its lines",
+    "construction-deck-2": "new reader version (order book and inflow from mid-row tables), not yet audited against its lines",
+}
+# figures of the BRSR reader (brsr-1, annual reports) found wrong or unproven in the same audit: (symbol, kpi, year end, value) -> why
+OTHER_READERS_FIGURES: Dict[Tuple[str, str, str, float], str] = {
+    ("NTPCGREEN", "water_withdrawal_kl", "2026-03-31", 650.139): "the line prints 6,50,139 kilolitres (\"in Kilo-Litre\"): shown 1,000 times too small",
+    ("NTPCGREEN", "water_consumption_kl", "2026-03-31", 650.139): "the line prints 6,50,139 kilolitres (\"in Kilo-Litre\"): shown 1,000 times too small",
+    ("NATIONALUM", "fatalities_employees", "2026-03-31", 0.0): "the quote does not show which measure or quarter it is (\"Employees 0 0\", the "
+                                                            "same line as its LTIFR, with no fatalities label)",
+}
+
+
+def shown(rows: Sequence[Dict[str, Any]], reader: Optional[str] = None) -> List[Dict[str, Any]]:
+    """The one door every read of kpi_rule_values goes through before a member sees it (the registry's tables, the ops table, the ESG block):
+    a row of a withheld reader (WITHHELD_READERS), or a figure withdrawn or withheld (WITHDRAWN, WITHDRAWN_FIGURES, WITHHELD_FIGURES,
+    OTHER_READERS_FIGURES), is left out. `reader`: the rows' reader when the rows do not carry it. Pure: tested."""
+    out = []
+    for r in rows:
+        rid = r.get("reader") or reader
+        if rid in WITHHELD_READERS or (r.get("kpi"), rid) in WITHDRAWN or _figure_withdrawn(r):
+            continue
+        out.append(r)
+    return out
 
 
 def withdraw(rows: Sequence[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List[Tuple[str, str]]]:
     """The rows that may be shown, and (kpi, link) of each row withdrawn, so its document reads as not read yet for that KPI. Pure: tested."""
     keep, gone = [], []
     for r in rows:
-        if (r.get("kpi"), r.get("reader")) in WITHDRAWN or _figure_withdrawn(r):
+        if (r.get("kpi"), r.get("reader")) in WITHDRAWN or r.get("reader") in WITHHELD_READERS or _figure_withdrawn(r):
             gone.append((r["kpi"], r["link"]))
         else:
             keep.append(r)
@@ -539,6 +701,63 @@ async def company_table(conn: Any, symbol: str, today: Optional[date] = None) ->
             "kpis": body["kpis"], "company": row, "rule": body["rule"]}
 
 
+# ANSWER-FORMAT's bank results answers (session ANSWER-FORMAT, PR #2732, docs/finlit-ai/answer-doc/schema.json "cells"; the coordinator, 27 Dec
+# 2026): a lender's registry measures as that contract's cells. Only filled cells; a withdrawn or withheld figure never comes (company_table
+# leaves it blank); a figure whose line does not hold its label is left out too.
+LENDER_KPIS = {"banks": ("gnpa", "nnpa", "nim", "casa", "pcr", "credit_cost", "car", "cet1", "roa", "roe"),
+               "nbfc": ("gnpa", "nnpa", "car", "pcr", "lcr", "stage1_pct", "stage2_pct", "ecl_pct", "debt_equity")}
+
+
+def answer_cell(c: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """One registry cell as an answer-doc cell (value, unit, period, basis, source, display), or None when it is not a filled, labelled figure
+    with its document. Pure: tested."""
+    doc = c.get("document") or {}
+    if c.get("status") != "filed" or c.get("value") is None or not doc.get("link") or c.get("quoteHasLabel") is False:
+        return None
+    basis = str(c.get("basis") or "").lower()
+    unit = {"%": "pct2", "x": "x", "times": "x"}.get(str(c.get("unit") or ""), None)
+    if unit is None:
+        return None
+    return {"value": c["value"], "unit": unit, "period": c.get("period") or c.get("quarter"),
+            "basis": "consolidated" if basis.startswith("consolidated") else "standalone" if basis.startswith("standalone") else None,
+            "source": doc["link"] + (f"#page={doc['page']}" if doc.get("page") else ""),
+            "display": c.get("valueText") or f"{c['value']}{'%' if unit == 'pct2' else 'x'}"}
+
+
+def lender_answer_cells(block: Dict[str, Any]) -> Dict[str, Dict[str, Dict[str, Any]]]:
+    """{kpi_id: {quarter: cell}} for a lender's company_table block (banks or NBFCs; {} for any other company). Pure: tested."""
+    key = {"Banks": "banks"}.get(block.get("industry") or "", "nbfc" if str(block.get("industry") or "").startswith("Finance") else "")
+    out: Dict[str, Dict[str, Dict[str, Any]]] = {}
+    for kpi in LENDER_KPIS.get(key, ()):
+        for c in ((block.get("company") or {}).get("kpis") or {}).get(kpi) or []:
+            cell = answer_cell(c)
+            if cell:
+                out.setdefault(kpi, {})[cell["period"]] = cell
+    return out
+
+
+def lender_sources(block: Dict[str, Any], name: Optional[str] = None) -> Dict[str, Dict[str, Any]]:
+    """The answer doc's sources entries ({id, name, date, page, link, kind}) for a lender's cells, keyed by each cell's `source`, so a cell's
+    source can be replaced by its entry's id. Pure: tested."""
+    who = name or ((block.get("company") or {}).get("name")) or block.get("symbol") or ""
+    out: Dict[str, Dict[str, Any]] = {}
+    for kpi, by_q in lender_answer_cells(block).items():
+        for cell in by_q.values():
+            if cell["source"] in out:
+                continue
+            doc = next((c.get("document") or {} for c in ((block.get("company") or {}).get("kpis") or {}).get(kpi) or []
+                        if (c.get("period") or c.get("quarter")) == cell["period"]), {})
+            out[cell["source"]] = {"id": f"s{len(out) + 1}", "name": f"{who}, {(doc.get('kind') or 'filing').lower()}".strip(", "),
+                                   "date": doc.get("filed"), "page": doc.get("page"), "link": doc.get("link"), "kind": doc.get("kind")}
+    return out
+
+
+async def lender_cells(conn: Any, symbol: str, today: Optional[date] = None) -> Dict[str, Dict[str, Dict[str, Any]]]:
+    """A lender's registry measures as answer-doc cells, by KPI and quarter (the read is company_table's, withdrawals applied)."""
+    block = await company_table(conn, symbol, today)
+    return lender_answer_cells(block) if block else {}
+
+
 # ---------------------------------------------------------------------------------------------------- the job (rules, no model)
 # (NSE industry, reader id, reader, document kinds): each rule reader reads the kept documents of those kinds of the companies NSE classifies in
 # its industry. The banks', insurers' and NBFCs' ratios are in the results filing; IT, pharma and cement print their KPIs in the investor
@@ -569,7 +788,13 @@ async def _symbols(conn: Any, industry: str) -> List[str]:
     return [r["symbol"] for r in await conn.fetch(f"SELECT symbol FROM company_classification WHERE {col} = $1", name)]   # nosec B608 - col is one of three constants
 
 
-PENDING = ("FROM document_pages d LEFT JOIN kpi_rule_reads r ON r.link = d.link "
+# a filing of the latest season (filed in the last SEASON_DAYS) before an older one; within the season the largest company first (market value,
+# listing_quotes), so the banks members ask about are read in the first run, not after every smaller bank's later filing (#887, 26 Dec 2026)
+SEASON_DAYS = 120
+ORDER = (f"ORDER BY (d.filed >= current_date - {SEASON_DAYS}) DESC NULLS LAST, "
+         f"(CASE WHEN d.filed >= current_date - {SEASON_DAYS} THEN q.market_cap END) DESC NULLS LAST, (d.kind = '{R.RESULTS}') DESC, "
+         "d.filed DESC NULLS LAST, d.link")
+PENDING = ("FROM document_pages d LEFT JOIN kpi_rule_reads r ON r.link = d.link LEFT JOIN listing_quotes q ON q.symbol = d.symbol "
            "WHERE d.kind = ANY($1::text[]) AND d.symbol = ANY($2::text[]) AND (r.link IS NULL OR r.reader IS DISTINCT FROM $3)")
 
 
@@ -582,18 +807,36 @@ async def has_work(store: Any) -> bool:
     return False
 
 
-def order(todo: Sequence[Tuple[Any, str, Any]]) -> List[Tuple[Any, str, Any]]:
-    """The run's reading order. Each reader's own documents: results filings first (the ratios a regulator's format requires), then the
-    presentations and calls, each newest first, a document without a filing date last. The readers then take turns, one document each, in
+def _key(t: Any, since: date) -> Tuple[bool, bool, float, int]:
+    filed = t["filed"]
+    season = bool(filed and filed >= since)
+    cap = _get(t, "market_cap") if season else None
+    return (not season, -(float(cap) if cap is not None else -1.0), t["kind"] != R.RESULTS, -(filed or date.min).toordinal())
+
+
+def _get(t: Any, k: str) -> Any:
+    try:
+        return t[k]
+    except (KeyError, IndexError):
+        return None
+
+
+def order(todo: Sequence[Tuple[Any, str, Any]], today: Optional[date] = None) -> List[Tuple[Any, str, Any]]:
+    """The run's reading order. Each reader's own documents: the latest season (filed in the last SEASON_DAYS) first, largest company first
+    (market value; a company without one after those with one); a company's results filing before its presentation and call (the ratios a
+    regulator's format requires), then newest; an older filing after the season's, results first, newest first; no filing date last. So the
+    largest company's presentation is read before a small company's results filing (26 Dec: UltraTech's presentation waited behind every
+    cement results filing). The readers then take turns, one document each, in
     READERS' order (the banks', insurers' and lenders' formats first; a reader not listed after them), so one industry's newer filings never
     fill a run and leave another reader's older ones unread (23 Dec 2026: the banks' October results filings were not reached in two runs).
     Pure: tested."""
+    since = (today or date.today()) - timedelta(days=SEASON_DAYS)
     rank = {rid: i for i, (_, rid, _, _) in enumerate(READERS)}
     groups: Dict[str, List[Tuple[Any, str, Any]]] = {}
     for t in todo:
         groups.setdefault(t[1], []).append(t)
     for g in groups.values():
-        g.sort(key=lambda x: (x[0]["kind"] != R.RESULTS, -(x[0]["filed"] or date.min).toordinal()))
+        g.sort(key=lambda x: _key(x[0], since))
     turns = sorted(groups, key=lambda rid: (rank.get(rid, len(rank)), rid))
     out: List[Tuple[Any, str, Any]] = []
     for i in range(max((len(g) for g in groups.values()), default=0)):
@@ -614,7 +857,7 @@ async def run(store: Any, max_minutes: float = 10.0, limit: int = 200) -> Dict[s
             if not syms:
                 res["byIndustry"][industry] = "no companies classified"
                 continue
-            rows = await conn.fetch(f"SELECT d.link, d.symbol, d.filed, d.kind {PENDING} ORDER BY d.filed DESC NULLS LAST LIMIT $4",   # nosec B608
+            rows = await conn.fetch(f"SELECT d.link, d.symbol, d.filed, d.kind, q.market_cap {PENDING} {ORDER} LIMIT $4",   # nosec B608
                                     list(kinds), syms, reader, limit)
             todo += [(t, reader, fn) for t in rows]
             res["byIndustry"][industry] = len(rows)

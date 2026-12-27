@@ -48,7 +48,8 @@ WORDS: Dict[str, str] = {
     "vertical_bfsi": r"(?:revenue (?:share )?(?:from|of) )?(?:bfsi|banking,? financial services,? (?:and|&) insurance)(?: clients?| vertical| customers?)?"
                      r"(?: revenue)?(?: share)?",
     # pharma
-    "us_revenue": r"us (?:revenue|sales|business)|us formulations?|north america (?:revenue|sales)",
+    "us_revenue": r"us (?:revenue|sales|business)|us formulations?",
+    "na_revenue": r"north america(?:n)? (?:revenue|sales|business)",
     "india_revenue": r"india (?:revenue|sales|business)|domestic (?:formulations?|revenue|sales|business)|branded generics",
     "rnd_spend": r"r ?(?:&|and) ?d (?:spend|expense|expenditure|cost)s?|research (?:and|&) development (?:spend|expense|expenditure)s?",
     "rnd_pct": r"r ?(?:&|and) ?d (?:as a )?(?:%|percent|share) of (?:revenue|sales)|r ?(?:&|and) ?d intensity",

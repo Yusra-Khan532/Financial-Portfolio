@@ -206,6 +206,8 @@ async def esg(pool: Any, level: str, name: str) -> Tuple[int, Dict[str, Any]]:
         values = [dict(r) for r in await conn.fetch(
             "SELECT symbol, kpi, period, period_end, value, unit, link, filed, page, quote FROM kpi_rule_values "
             "WHERE reader = $1 AND symbol = ANY($2::text[])", B.READER, syms)]
+        from .kpireg import service as KS
+        values = KS.shown(values, B.READER)          # the one door: a withdrawn or withheld BRSR figure, or a withheld reader, never shown
         kept = {r["symbol"]: r["filed"] for r in await conn.fetch(
             "SELECT symbol, max(filed) AS filed FROM document_pages WHERE kind = $1 AND symbol = ANY($2::text[]) GROUP BY symbol", E.ANNUAL, syms)}
     return 200, {"level": col, "name": name, **E.summary(syms, names, values, kept), "source": "BRSR in each company's annual report",

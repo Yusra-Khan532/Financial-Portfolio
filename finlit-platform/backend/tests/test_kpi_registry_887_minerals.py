@@ -30,8 +30,8 @@ def test_minerals_and_mining_is_in_the_registry_with_one_vocabulary():
     assert R.MINERALS.kpi_ids == ("ore_production_mt", "ore_sales_mt")
     assert set(R.MINERALS.kpi_ids) == {m.key for m in K.MEASURES["minerals"]} and K.key_of("Minerals & Mining") == "minerals"
     assert all(k.unit == "mt" and k.comparable and not k.required for k in R.MINERALS.kpis)
-    assert M.READER["minerals"] == "minerals-deck-1" and "minerals-deck-1" in S.SAMPLE_LABELS
-    assert ("Minerals & Mining", "minerals-deck-1") in {(i, r) for i, r, _, _ in S.READERS}
+    assert M.READER["minerals"] == "minerals-deck-2" and "minerals-deck-2" in S.SAMPLE_LABELS
+    assert ("Minerals & Mining", "minerals-deck-2") in {(i, r) for i, r, _, _ in S.READERS}
 
 
 def test_ore_production_and_sales_for_three_quarters_in_million_tonnes():

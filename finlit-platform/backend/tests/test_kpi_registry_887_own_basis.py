@@ -7,7 +7,7 @@ from finlit.kpireg import registry as R
 from finlit.learn import charts
 
 OWN = {"it": {"cc_growth", "deal_wins", "attrition", "utilisation", "geo_north_america", "geo_europe", "vertical_bfsi"},   # BFSI: M6-11
-       "pharma": {"us_revenue", "india_revenue", "rnd_pct", "anda_filed"},
+       "pharma": {"us_revenue", "na_revenue", "india_revenue", "rnd_pct", "anda_filed"},   # na_revenue: #938
        "cement": {"volume", "ebitda_per_tonne", "realisation", "cost_per_tonne"}}                                    # cost per tonne: M6-04
 
 

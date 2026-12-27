@@ -46,7 +46,7 @@ figure not filed; never a figure worked out by FinLit. Describes the companies' 
 |---|---|---|---|
 | Banks | Banks; Private Sector Bank, Public Sector Bank, Other Bank | casa, nim, gnpa, nnpa, pcr, credit_cost, car, cet1, roa, roe | rules (results filing: car, cet1, gnpa, nnpa, roa); task #763 reader (the rest) |
 | IT - Software | IT - Software; Computers - Software & Consulting, Software Products | cc_growth, deal_wins, headcount, attrition, utilisation, geo_north_america, geo_europe, geo_india, vertical_bfsi | rules (`kpireg/deck_results.py`, reader `it-deck-2`: presentations, results releases, calls; vertical_bfsi from the revenue-by-vertical block, after the results filing's segment table); task #763 reader |
-| Pharmaceuticals & Biotechnology | the industry; Pharmaceuticals, Biotechnology | us_revenue, india_revenue, rnd_spend, rnd_pct, anda_filed, anda_pending | rules (`deck_results.py`, reader `pharma-deck-2`); task #763 reader |
+| Pharmaceuticals & Biotechnology | the industry; Pharmaceuticals, Biotechnology | us_revenue, na_revenue, india_revenue, rnd_spend, rnd_pct, anda_filed, anda_pending | rules (`deck_results.py`, reader `pharma-deck-4`, withheld until its audit); task #763 reader |
 | Cement & Cement Products | the industry and its one basic industry | volume, capacity, ebitda_per_tonne, realisation, cost_per_tonne | rules (`deck_results.py`, reader `cement-deck-2`; cost_per_tonne the printed total, never a component's, else derived in service.derive_cost); task #763 reader |
 | Insurance | Insurance; Life Insurance, General Insurance | life: solvency, expense_ratio, persistency_13m, persistency_61m, conservation; general: solvency, expense_ratio, combined_ratio, net_retention, net_commission, ronw (each KPI says which insurer it is for; others show `not_applicable`) | rules (IRDAI's results format, `kpireg/insurance_results.py`) |
 | Finance (NBFC and housing finance) | Finance; NBFC, Housing Finance Company, Microfinance Institutions | gnpa, nnpa, car, pcr, lcr, debt_equity (for lenders; holding and investment companies show `not_applicable`) | rules (Regulation 52(4) ratios with the results, `kpireg/nbfc_results.py`) |
@@ -68,7 +68,7 @@ Every industry of UPGRADE-PLAN.md L1a is in the registry (`registry.PLANNED` is 
 (`/api/kpi-registry/industry/<slug>` -> `coverage`) once the readers have run.
 
 Not comparable across companies (each prints it on its own basis; read against the company's own past, never ranked or charted across companies; a card may show them side by side for companies the member names, each with its own definition and basis):
-banks nim, pcr, credit_cost; IT cc_growth, deal_wins, attrition, utilisation, geo_north_america, geo_europe; pharma us_revenue, india_revenue,
+banks nim, pcr, credit_cost; IT cc_growth, deal_wins, attrition, utilisation, geo_north_america, geo_europe; pharma us_revenue, na_revenue, india_revenue,
 rnd_pct, anda_filed; cement volume, ebitda_per_tonne, realisation (task #887, A14, 22 Dec 2026). The deep report's KPI trend chart draws the
 first comparable one: IT headcount, pharma R&D spend, cement installed capacity.
 
@@ -296,3 +296,88 @@ outcome and call intimations, and on those "no geography heading" or "not a row"
   Jul–Sep 2026).
 - A tile page ("9.7 MTPA / Grinding capacity / 6.1 MTPA / Clinker capacity", Star Cement's and NCL's presentations) stays unread: a figure
   sits above and below the label, and the text alone does not say which is its own. Reading tiles needs the page's layout, not its text.
+
+## Banks: the presentation as a fallback, and the latest season's largest banks first (26 Dec 2026, #887, train 36)
+
+From the live bank count of 26 Dec (19 of 41 banks blank for Q2 FY27, the largest among them):
+
+1. **The presentation as a fallback.** `kpireg/bank_deck.py` (reader `bank-deck-4`) also reads gross NPA, net NPA, CRAR, CET1 and RoA from the investor presentation, each with its page and line, ranges checked (gross NPA 0-30 %, net NPA 0-20 %, CRAR 5-40 %, CET1 4-35 %, RoA -5 to 5 %). Each pair is kept apart (gross / net NPA, CRAR / CET1 / tier 1, RoA / RoE). The results filing always wins: `service.pick` ranks a results filing before a presentation for the same quarter, so a presentation figure shows only where the results filing gave none (an unreadable scan, or a filing not read yet). The registry already lists the presentation after the results filing for these five.
+2. **The reading order.** Each reader's documents: the latest season (filed in the last 120 days) first, largest company first by market value (`listing_quotes`; a company with no quote after those with one), and within one company its results filing before its presentation and call, then newest; older filings after, results first, newest first. So UltraTech's presentation no longer waits behind every smaller cement company's results filing. RoA is read from its own line only, and RoE from its own, tested both ways ("ROA", "RoAA", "return on average assets" against "ROE", "RoAE", "return on average equity"). The SQL that picks each reader's documents uses the same order (as `mix.py` does), and the readers still take turns. Measured in the test (160 bank results filings in season, about 6 a run for a reader): the four largest banks are read in run 1, against 27 runs with the old newest-first order.
+3. **A label must open its line** (the coordinator's trial, 26 Dec). In the bank and lender presentations only a bullet, a list number or the whole company's own words (Bank, Our, Overall, Total, Reported, Global, Whole bank, Consolidated, Standalone) may come before a label (`Spec.lead`). Any other word makes it another measure, dropped and counted as "other words before the label": "Agriculture GNPA", "Retail gross NPA", "Provision on Gross NPA", "AMC subsidiary RoA", "Domestic NIM". CAR counts only in capitals.
+4. **Every presentation reader:** a change column ("-17 bps") is taken out before the figures are matched to the head of periods, so it can never move a figure onto another quarter. A figure in a sentence is never kept as the quarter's own if the sentence makes it cumulative or to date (unless the measure is a running total, such as ANDAs filed), an average or monthly figure, a bound ("over", "above", "more than", "300+", "~"), a multiple ("3.5x"), a CAGR, guidance or an analyst's question. The label's own words don't count: "Average ticket price" is a measure in its own right.
+5. **The live audit of 26 Dec (16:07Z, version 6cb245d):** every one of the 77 values shown from a presentation or a call, in all 36 industries, was read against its quote. 15 were wrong. They are withdrawn at read time in `service.WITHDRAWN_FIGURES` (#2680): nothing is deleted, and the document reads as not read yet for that KPI.
+6. **Readers read again** (no model cost): every rules reader that held a withdrawn or withheld figure has a new version, so its documents are read again under the fixed rules and the right value can fill the cell: `bank-deck-4`, `nbfc-deck-2`, `it-deck-3`, `pharma-deck-3`, `capgoods-deck-2`, `airlines-deck-2` and `cinemas-deck-2`. From the live /readers count of 26 Dec, about 162 documents are read again: 18 bank, 18 lender, 15 IT, 15 pharma, 64 capital goods, 15 airline and 17 cinema. Each read takes milliseconds. The limit is runs: the readers take turns within each run's 200 documents, the latest season and the largest companies first, so the in-season documents of these readers are read within a few runs, and capital goods' 64 within about a dozen. The model's figures among those withheld (TMPV, CENTRALBK, ALLETEC, AKUMS, WANBURY, SUNPHARMA R&D %) stay withheld until their page proves them; no model reading is repeated.
+
+## The results-filing audit (27 Dec 2026)
+
+The audit of 26 Dec covered the values read from presentations and calls. The 439 values read from results filings were then checked the same way: every sentence-type quote, and every value from the industry readers. 28 were wrong and 1 isn't proven. They are withdrawn or withheld at read time by PR #2739 (data lines only, on main). In all, 49 live figures were wrong and 19 unproven. The readers are fixed and read again:
+
+- **Lender and insurer results readers** (`bank_results.read_table`; `nbfc-results-3`, `insurance-results-4`): a date's day and year are never a column's figure ("as of 30th September 2026, was at 20.62%"), and neither is an ordinal ("13th month"). A line with words after its first figure is a sentence, not a row, and is dropped as "a sentence, not a row" ("the 13th month and 61st month were 67.58% and 48.33%"). A label that runs on in words before its figures is still a row.
+- **Industry readers on results filings** (`deck_results.read_deck`):
+  - a list or note number opening the line is never the figure ("3. The Production ...", "47 Pearl Cargo ...");
+  - a duration is never the figure ("within 9 months");
+  - a sentence naming a company ("Inc.", "Private Limited") is never a count;
+  - a sentence dated another month than the quarter's end ("as on March") is another period;
+  - a bound is never the figure, in a row as in a sentence (">100k", "1,800+", "crossed").
+  - Shipping's vessel count skips impairment and market-value lines.
+  - In a sentence, a figure that appears only in brackets is a note, a total or a change, never the quarter's own ("OFFTAKE (546 Mill Te)").
+- Each of the 22 stored lines behind the 28 figures is a regression case, and near misses must still read: a true 30.0% ratio row, a real 3.0 MT row, a real count of 400 stores.
+- **Read again:** `nbfc-results-3`, `insurance-results-4`, and the autos, coal, minerals, shipping, telecom, retail, restaurants, hotels and transport-infra readers (version 2).
+
+## ANSWER-FORMAT's cells (27 Dec 2026)
+
+`service.lender_cells(conn, symbol)` returns a bank's or an NBFC's registry measures as the answer-doc contract's cells (`docs/finlit-ai/answer-doc/schema.json`), as `{kpi_id: {quarter: {value, unit, period, basis, source, display}}}`:
+
+- Only filled cells with their document, and whose line holds its label.
+- A withdrawn or withheld figure never comes, because the read is `company_table`'s.
+- `%` becomes `pct2`, times becomes `x`; the basis becomes consolidated, standalone or null; the source is the document's link with `#page=`.
+
+## The table-row audit (27 Dec 2026)
+
+All 380 bank, NBFC and insurer table-row values of the live read (182 distinct rows) were read by eye against their quoted rows: column position, label, unit, half-year columns, and agreement with the next filing. 11 were wrong (2.9%); their data lines follow #2739. The readers now catch each kind:
+
+- **Columns of one date must agree** (`bank_results.read_table`, for ratios at the end of a period): the half-year column repeats the quarter-end ratio, so a row like "3.1% 5.0% NA 3.1% 5.0% NA" (BANDHANBNK, whose second column was the year-earlier quarter's) is dropped as "columns of one date disagree".
+- **A garbled figure** glued to letters or with four decimals for a ratio ("17.0SU/u", "17.4411/") drops the row. A scan's "o/o" for "%" stays readable.
+- **A conservation or persistency line of one line of business** ("Participating Life- Individual & group") is never the insurer's ratio.
+- **A negative ratio in brackets keeps its sign.** The current reader already does this; NIVABUPA's 21 Dec rows read positive.
+- **Read again:** `bank-results-4` (and `nbfc-results-3`, `insurance-results-4` above).
+
+## BRSR reader fixes (27 Dec 2026, `brsr-2`)
+
+From the BRSR audit (45 of 48 right):
+- **"Kilo-Litre" is kilolitres.** The hyphenated unit had fallen through to "litres" and been divided by 1,000 (NTPCGREEN's water, "6,50,139").
+- **A safety row's quote holds its label line** ("No. of fatalities / Employees 1 0"), so the line proves which measure it is.
+- **A row under one label is never taken by another.** A fatalities label with no row of its own no longer takes the LTIFR table's row.
+
+The bracketed negative percentage ("(3.05%)") was already read with its sign. NIVABUPA's positive figures came from an older reader version, and `insurance-results-4` reads that filing again.
+
+## The second withdrawal: the readers that bypassed the check (27 Dec 2026)
+
+The paths that read `kpi_rule_values` directly were audited by eye, all their live values. **ops-generic-1** (operating figures for companies no registry reader covers) had 8 of its 10 live values wrong, so every value it reads is withheld by reader (`service.WITHHELD_READERS`) until it is rebuilt with the presentation readers' rules and 60 random values read by eye find none wrong. **BRSR** (brsr-1): 45 of 48 right. NTPCGREEN's two water figures are 1,000 times too small ("6,50,139" read under "in Kilo-Litre"), and NATIONALUM's fatalities line holds no fatalities label (`OTHER_READERS_FIGURES`). Annual-report geography holds no live value.
+
+One door for every read: `service.shown(rows, reader)`, used by the registry's tables (through `withdraw`), `ops_results.table` (the ops route, which the report fact builder calls) and `industry_facts.esg` (the ESG route, which the report fact builder calls). A guard test fails when new code selects values from `kpi_rule_values` without passing them through `shown` or `withdraw`. Nothing is deleted, and the jobs keep running. An ops table left empty shows nothing in a report: no table, no heading.
+
+## Order books, and the US apart from North America (27 Dec 2026, task #938)
+
+The capital goods and construction readers found an order book or inflow in 2 of 92 files, and the pharma reader counted North America as the US.
+- **A label in the middle of a row** (`Spec.mid_row`, order book and order inflow only). L&T's table prints the quarters' columns, then the label, then the half year's. The figures before the label are matched to the head's first columns. A "%" sits on an empty column (the change). The half year's figures are never read. A label-first row shorter than the head fills its first columns. Anything that does not line up exactly is dropped with its reason.
+- **A highlights card is not read.** A label on one line with its figure on the next (L&T's order cards, Dr Reddy's "North America" / "₹ 2,489 Cr") gives no period or basis by itself. A stacked chart is never read either.
+- **Year to date or approximate is never the quarter.** A row-shaped line with "YTD", "year to date", "~", "over", "about" or "nearly" is dropped, also under a slide title that reads as a one-column head (KEC's "YTD Order Intake of ~Rs. 1,200 Cr" was kept as the quarter's inflow before this).
+- **us_revenue is the US alone.** A line that also names Canada or North America is neither. **na_revenue** ("North America revenue") is its own KPI, not comparable across companies. Both keep the label's own words in the basis ("consolidated; usa").
+- **Gross or net, from the table itself.** An amount row read under a head of periods takes "gross sales" or "net sales" into its basis when its own head or total line says so ("Gross Sales 1,61,000 ..."), never by company. The block ends at the next head of periods. Sun's market rows are gross formulation sales.
+- **"basis not stated on the page"** is said beside every figure whose basis names neither consolidated nor standalone (`service.basis_text`, in `service.cell`: every reader's values, stored or new; the stored basis is unchanged).
+- **A count at a point in time with no date on its line** (ANDAs pending, cumulative ANDAs filed) is never a quarter's figure: its period is "as given in the document of 26 Nov 2026", dated by the document. It is kept, and no quarter cell shows it.
+- **Two documents that disagree show neither.** Where two documents give one company's measure for one quarter on one basis (scope, and gross or net) more than 1% apart, the cell is empty with reason `documents_disagree` until both are read by eye (`service.disagree`). If one is only rounded coarser ("1.2%" beside "1.24%"), they agree. A figure FinLit works out is not a document's.
+- **Versions:** `capgoods-deck-3`, `construction-deck-2` and `pharma-deck-4`, all in `service.WITHHELD_READERS` until 60 random values are read by eye with none wrong (A13's condition).
+
+## Another period never stands in a quarter's cell (27 Dec 2026)
+
+A withdrawal uncovered an AI-read "LTM DEAL WINS, $ MILLION … 4,270" shown as Tech Mahindra's Q2 FY27 deal wins. So `kpireg/periods.py` names the period words: LTM, TTM, last twelve months, trailing or rolling twelve months / four quarters, YTD, nine months, H1/H2, half year, six months.
+
+- **Where the words count:** in the figure's own label, or in its head of periods with the column labels removed (columns like "H1 FY27" are skipped as before), or in the table's title just above.
+- **Where the rule applies:** where the presentation and results readers keep a figure, and at the one door at read time (`service._figure_withdrawn`, used by `withdraw`, `shown` and `ask/kpis`). The door also covers AI-read rows hidden under a shown figure.
+- **Exceptions:**
+  - Attrition and book-to-bill are defined over the last twelve months, and their basis says "last twelve months".
+  - "Annualised" and "not annualised" only describe how a quarter's figure is written, for NIM, credit cost, RoA, RoE and RoNW. A half-year or trailing figure of those is still another period.
+- **Near misses that never trigger:** "the first half of the quarter", "H1N1", "FY27 guidance", "rolling stock".
+- **Measured:** no right figure lost over the 362 measurable live values.

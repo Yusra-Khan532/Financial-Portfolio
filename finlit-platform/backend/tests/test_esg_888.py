@@ -263,7 +263,8 @@ def test_waste_safety_and_value_chain_rows_are_read_for_both_years():
     assert g[("waste_t", "FY26")]["value"] == 2450 and g[("waste_t", "FY25")]["value"] == 2300 and g[("waste_t", "FY26")]["unit"] == "t"
     assert g[("ltifr_employees", "FY26")]["value"] == 0.12 and g[("ltifr_workers", "FY25")]["value"] == 0.36
     assert g[("fatalities_employees", "FY26")]["value"] == 0 and g[("fatalities_workers", "FY26")]["value"] == 1
-    assert g[("fatalities_workers", "FY26")]["quote"] == "Workers 1 2" and g[("ltifr_employees", "FY26")]["basis"] == "per one million person-hours"
+    assert g[("fatalities_workers", "FY26")]["quote"] == "No. of fatalities Employees 0 0 / Workers 1 2"   # its label line kept (27 Dec)
+    assert g[("ltifr_employees", "FY26")]["basis"] == "per one million person-hours"
     assert g[("msme_sourcing_pct", "FY26")]["value"] == 24.5 and g[("india_sourcing_pct", "FY25")]["value"] == 79
     assert not any(r["kpi"] == "waste_t" and r["value"] in (120, 15) for r in rows)          # the parts are never the total
 

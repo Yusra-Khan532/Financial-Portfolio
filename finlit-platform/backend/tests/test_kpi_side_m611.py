@@ -62,7 +62,7 @@ def test_the_card_lists_the_five_largest_each_on_its_own_basis():
                                "not ranked, the 5 largest by market value (FinLit's nightly listing quotes) (Q2 FY27):")
     firms = [l.split(",")[0][2:] for l in lines if l.startswith("- ") and ", Revenue share: North America:" in l]
     assert firms == ["Tata Consultancy Services Ltd", "Infosys Ltd", "HCL Technologies Ltd", "Wipro Ltd", "Tech Mahindra Ltd"]   # by size, never by share
-    assert "- Tata Consultancy Services Ltd, Revenue share: BFSI: Q2 FY27 31.2% (BFSI segment), “vertical_bfsi 31.2%” [Investor presentation, filed 18 Oct 2026, p.7]" in lines
+    assert "- Tata Consultancy Services Ltd, Revenue share: BFSI: Q2 FY27 31.2% (basis not stated on the page; BFSI segment), “vertical_bfsi 31.2%” [Investor presentation, filed 18 Oct 2026, p.7]" in lines
     assert any(l.startswith("- HCL Technologies Ltd, Revenue share: BFSI: ") and "[FinLit KPI registry]" in l for l in lines)    # not filed: its reason
     assert sum(1 for l in lines if l.startswith("- Not ranked: each company prints")) == 3
     assert "LTIMindtree" not in c["text"]
@@ -109,7 +109,7 @@ async def test_m6_11_from_the_database_the_three_largest_side_by_side(seeded_it)
         assert "each on its own basis, not ranked, the 3 largest by market value" in lines[0]
         firms = [l.split(",")[0][2:] for l in lines if ", Revenue share: Europe:" in l]
         assert firms == ["ZZ Alpha Infotech Ltd", "ZZ Beta Systems Ltd", "ZZ Gamma Digital Ltd"]            # by market value, never by share
-        assert "- ZZ Beta Systems Ltd, Revenue share: BFSI: Q2 FY27 33.3% (as the company groups it), “vertical_bfsi 33.3%” " \
+        assert "- ZZ Beta Systems Ltd, Revenue share: BFSI: Q2 FY27 33.3% (basis not stated on the page; as the company groups it), “vertical_bfsi 33.3%” " \
                "[Investor presentation, filed 20 Oct 2026, p.9]" in lines
         assert await KT.kpi_table_card(c, "Which IT companies have the highest BFSI share?", names, symbols, today=TODAY) is None
 

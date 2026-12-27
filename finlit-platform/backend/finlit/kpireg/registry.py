@@ -192,8 +192,13 @@ PHARMA = Industry(
     note=("Pharma companies print their market split and research figures in the presentation; the US filings (ANDAs) are counted by the "
           "company, cumulatively or in the period, as it says."),
     kpis=(
-        Kpi("us_revenue", "US revenue", "Revenue from the US (or North America) formulations in the quarter.", "cr", (DECK, CALL),
+        Kpi("us_revenue", "US revenue", "Revenue from the US formulations in the quarter: the US alone, never North America; the label's own "
+            "words are kept as the basis.", "cr", (DECK, CALL),
             "The size of the US generics business.", _OWN + " A company with no US business has none.", sources=("us_revenue",), comparable=False),
+        Kpi("na_revenue", "North America revenue", "Revenue from North America (the US with Canada, and any other country the company counts "
+            "in it) in the quarter, as the company prints it; never compared with another company's US revenue.", "cr", (DECK, CALL),
+            "The size of the North American business.", _OWN + " A company that prints only a US figure has none here.",
+            sources=("na_revenue",), comparable=False),
         Kpi("india_revenue", "India revenue", "Revenue from India (branded generics or domestic formulations) in the quarter.", "cr", (DECK, CALL),
             "The size of the India business.", _OWN, sources=("india_revenue",), comparable=False),
         Kpi("rnd_spend", "R&D spend", "Research and development expense in the quarter.", "cr", (DECK, CALL, RESULTS),

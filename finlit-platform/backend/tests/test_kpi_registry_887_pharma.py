@@ -32,9 +32,12 @@ def test_each_pharma_kpi_is_read_with_its_unit_period_and_line():
     assert [got[("us_revenue", q)]["value"] for q in ("Q2 FY26", "Q1 FY27", "Q2 FY27")] == [1210, 1305, 1350]   # the YoY column read past
     assert got[("india_revenue", "Q2 FY27")]["value"] == 2220 and got[("rnd_spend", "Q1 FY27")]["value"] == 432
     assert got[("rnd_pct", "Q2 FY27")]["value"] == 8.0                       # three figures for three quarters; the empty YoY column after them
-    assert got[("anda_filed", "Q2 FY27")]["value"] == 512 and "cumulative" in got[("anda_filed", "Q2 FY27")]["basis"]
-    assert got[("anda_pending", "Q2 FY27")]["value"] == 118 and got[("anda_pending", "Q2 FY27")]["unit"] == "count"
-    assert got[("us_revenue", "Q2 FY27")]["quote"].startswith("US formulations") and got[("us_revenue", "Q2 FY27")]["basis"] == "consolidated"
+    # counts at a point in time with no date on their line: as given in the document, never a quarter's (#938, the coordinator, 27 Dec 2026)
+    given = "as given in the document of 2 Nov 2026"
+    assert got[("anda_filed", given)]["value"] == 512 and "cumulative" in got[("anda_filed", given)]["basis"]
+    assert got[("anda_pending", given)]["value"] == 118 and got[("anda_pending", given)]["unit"] == "count"
+    assert not [k for k in got if k[0].startswith("anda_") and k[1].startswith("Q")]
+    assert got[("us_revenue", "Q2 FY27")]["quote"].startswith("US formulations") and got[("us_revenue", "Q2 FY27")]["basis"] == "consolidated; us formulations"   # the label's words (#938)
     assert all(v["unit"] == R.PHARMA.kpis[R.PHARMA.kpi_ids.index(v["kpi"])].unit for v in vals)
 
 
