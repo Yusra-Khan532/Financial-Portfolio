@@ -86,6 +86,7 @@ NO_SALES_NOTE = "no revenue from operations in the company's results"       # st
 NO_SALES_ABSENT = "the filing states no revenue from operations"            # not stated at all: shown blank
 NO_SALES_RATIOS = "not meaningful without revenue from operations"
 TOTAL_ONLY = "total_only"                                                   # rule 2c (task #944)
+REVENUE_STATED = "revenueStated"     # on a table built from rows that state a revenue and little else: its shape is not to be guessed from
 TOTAL_ONLY_NOTE = "the second source gives total income only; revenue from operations is not known"
 TOTAL_ONLY_RATIOS = "not worked out, because revenue from operations is not known"
 TINY_NOTE = "revenue below ₹0.01 crore"                                    # a real revenue under about 50,000 rupees is stored as 0.00: never "none"
@@ -324,7 +325,9 @@ ONLY_LINES = ("other_income", "total_income", "expenses", "operating_profit", "f
 
 def total_only_columns(table: Dict[str, Any]) -> List[int]:
     """The columns of a table STORED BEFORE rule 2c that came from the second source: revenue and net profit held, every other line absent (the main
-    provider and the filings never send so few). None for an insurer: at least one full year, each with revenue equal to total income."""
+    provider and the filings hardly ever send so few; a table built since says so with REVENUE_STATED). None for an insurer: at least one full year, each with revenue equal to total income."""
+    if (table or {}).get(REVENUE_STATED):
+        return []
     rows = (table or {}).get("rows") or {}
     n = len((table or {}).get("periods") or [])
     rev, np_, tot = _col(rows, "revenue", n), _col(rows, "net_profit", n), _col(rows, "total_income", n)

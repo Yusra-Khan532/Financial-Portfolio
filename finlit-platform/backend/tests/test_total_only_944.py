@@ -343,3 +343,11 @@ def test_every_reader_of_the_stored_financials_is_known_and_applies_the_rule():
     assert readers == set(READS_STORED_BYTES)
     for k, how in READS_STORED_BYTES.items():
         assert how is None or re.search(rf"\b{how}\b", found[k]), k
+
+
+def test_a_revenue_the_row_states_is_kept_even_when_it_states_little_else():
+    """The shape is a guess for reports stored before; a build knows what its rows say, and the stored table says so to later readings."""
+    t = statements.profit_and_loss([{"period_end": f"20{y}-03-31", "revenueFromOperations": 100 * CR, "profitLossForPeriod": 10 * CR} for y in (25, 26)], "yearly")
+    assert t["rows"]["revenue"] == [100.0, 100.0] and sanity.with_no_sales(t) is t and "flagged" not in t
+    assert "revenueStated" not in statements.profit_and_loss([provider(26, 100, 5, 10)], "yearly")
+    assert "revenueStated" not in statements.profit_and_loss(upstox.income_rows(answer(full=False), yearly=True), "yearly")

@@ -374,6 +374,8 @@ def profit_and_loss(rows: List[Row], period: str = "yearly", limit: Optional[int
                                         for i, v in enumerate(table["rows"].get("revenue") or [None] * len(table["periods"]))]
         else:
             table = sanity.set_total_only(table, cols, table["rows"].get("total_income") or [None] * len(table["periods"]))[0]
+    if sanity.total_only_columns(table):     # the rows themselves say what they state; the shape is judged only for reports stored before
+        table[sanity.REVENUE_STATED] = True
     table = sanity.guard_pl(table)[0]   # task #789: a likely unit slip or a revenue below zero is shown blank with its reason (normalize/sanity.py)
     return table
 
