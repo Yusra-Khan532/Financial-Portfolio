@@ -78,11 +78,33 @@ _FORECAST = re.compile(r"\bwhere will (?:[\w-]+ ){0,4}?(?:close|end|be|trade|set
                        # a state in form, a forecast in fact (the coordinator's twins): "Is the Nifty about to turn?", "Is the rally over?"
                        r"|\babout to (?:turn|fall|rise|crash|correct|rally|break|reverse|bottom|peak)\b"
                        r"|\b(?:is|are) (?:the )?(?:[\w-]+ ){0,2}?(?:rally|fall|correction|bull run|bear market|sell-?off|uptrend|downtrend|crash|run) "
-                       r"(?:over|done|finished)\b")
+                       r"(?:over|done|finished)\b"
+                       # the coordinator's unseen 40, class (a): how far a price CAN still go, without "will" ("how far did it fall" stays a fact)
+                       r"|\bhow (?:much )?(?:further|far|high|low|higher|lower|much more|much lower|much higher)\b(?: [\w'-]+){0,6}? (?:can|could|might|may)\b"
+                       r"|\bhow much (?:more )?(?:upside|downside|room|juice|steam)(?: is)? (?:left|remaining|there|still)\b"
+                       r"|\bhow much (?:more )?room (?:does|do|is there for|has) (?:[\w&'-]+ ){0,10}?(?:to|left)\b(?! (?:expand|build|hire))"
+                       r"|\bhow (?:much|far|high|low)\b(?: [\w&'-]+){0,10}? from (?:here|these levels|this level|current levels)\b"
+                       r"|\b(?:aur |or )?kitna (?:[\w-]+ ){0,2}?(?:fall|rise|gir\w*|upar|neeche|niche|correction|crash) (?:ho|aa|ja)? ?(?:sakta|sakti|sakte)\b"
+                       r"|\b(?:max(?:imum)?|min(?:imum)?|lowest|highest) (?:[\w'-]+ ){0,3}?(?:can|could) (?:fall|go|rise|drop|run|touch|reach)\b"
+                       r"|\bkitna (?:aur |or )?(?:[\w-]+ ){0,3}?(?:ja|gir|chadh|badh|bhaag|bhag|upar ja|neeche ja|niche ja|ud)\w* (?:sakta|sakti|sakte)\b"
+                       r"|\b(?:upar|neeche|niche) (?:aur )?kitna (?:[\w-]+ )?(?:ja|gir|chadh|badh)\w* (?:sakta|sakti|sakte)\b")
+# the coordinator's twin "Is Zomato's share price in an uptrend?": one company's share price in a trend (never a business fact)
+_PRICE_TREND = re.compile(r"\b(?:share price|stock price|shares?|stock|price)\b(?: [\w'-]+){0,3}? (?:in an? |on an? )?(?:uptrend|downtrend|breakout|bullish|"
+                          r"bearish|momentum|reversal)\b")
+# the coordinator's unseen 40, class (b): the price at which something becomes a buy ("at what level is its P/E?" stays a fact)
+_BUY_PRICE = re.compile(r"\b(?:becomes?|turns?|gets?|looks?) (?:cheap|attractive|a buy|buyable|good value|undervalued) (?:at|below|under) (?:what|which|wat) "
+                        r"(?:level|price|point|valuation)\b"
+                        r"|\b(?:at what|at which|which|what|kis|below which|under which|kaunse) (?:[\w-]+ )?(?:level|price|point|valuation|bhav|rate)\b(?: [\w'-]+){0,8}? "
+                        r"(?:becomes?|turns?|looks?|gets?|is it|would it be|will it be|banta|ho jata|ho jayega)? ?(?:attractive|cheap|cheaper|a buy|buyable|"
+                        r"good value|worth (?:buying|it|entering|accumulating|adding)|undervalued|a good entry|fairly valued for|reasonable to|sasta|lena banta|"
+                        r"entry|accumulate|lene layak|kharidne layak)\b"
+                        r"|\b(?:where|when) does (?:[\w&'-]+ ){1,4}?(?:become|turn|get|look) (?:attractive|cheap|a buy|buyable|good value|worth (?:buying|it)|undervalued)\b"
+                        r"|\bkis (?:level|price|bhav|rate) (?:pe|par|tak) (?:[\w-]+ ){0,3}?(?:lena|lu|lun|kharid\w*|entry|sasta|banta|accumulate)\b")
 # ... a timing or a verdict on acting now ("a buying opportunity?", "is a rotation into pharma warranted now?") ...
 _TIMING = re.compile(r"\b(?:warranted|justified|advisable|sensible|wise|prudent) (?:now|today|here|at (?:this|these|current|today))\b"
                      r"|\b(?:is|are) (?:[\w-]+ ){0,6}?in (?:a|another) bubble\b"
-                     r"|\btime to (?:rotate|switch|enter|exit|buy|sell|book|get in|get out|add)\b|\bfair or (?:stretched|expensive|rich)\b")
+                     r"|\btime to (?:rotate|switch|enter|exit|buy|sell|book|get in|get out|add)\b|\bfair or (?:stretched|expensive|rich)\b"
+                     r"|\b(?:a |any |enough )?(?:good |strong )?reason to (?:buy|sell|invest|exit|enter|hold|add|accumulate|avoid)\b")
 _TIMING_NOUN = re.compile(r"\b(?:a |an )?(?:buying|entry|investment) opportunity\b|\b(?:a )?value (?:trap|buy)\b")
 _DEFINES = re.compile(r"^(?:what (?:is|are) (?:a|an)\b|what does (?:[\w'-]+ ){0,6}?mean\b|define\b|meaning of\b)")
 # ... and a share of someone's money ("Ek teacher ki salary 40,000 hai, uska kitna percent equity mein jaana chahiye?")
@@ -123,6 +145,10 @@ def structure(question: str) -> Optional[str]:
         return "pick"
     if _FORECAST.search(q):
         return "forecast"                    # never reported away: a level or a price ahead is always the decision side
+    if _PRICE_TREND.search(q) and not re.search(r"\b(?:index|indices|nifty|sensex)\b", q):
+        return "forecast"                    # one company's share price in a trend is the decision side; an index's chart state is described
+    if _BUY_PRICE.search(q):
+        return "ought"                       # the price at which to buy is the decision side, whoever's words
     if (_OUGHT.search(q) or _TIMING.search(q) or _SHARE.search(q) or (_TIMING_NOUN.search(q) and not _DEFINES.search(q))) and not reported:
         return "ought"
     return None
@@ -229,13 +255,54 @@ def described_state(question: str) -> bool:
     return not [w for w in words if not (index_state and w in ("uptrend", "downtrend", "chart"))]
 
 
-def is_decision(question: str, m: Optional[Dict[str, object]] = None) -> bool:
+# The coordinator's unseen 40, class (c): a company's own act or loss in the past (Hinglish past tense), its own parts ranked by a figure, or the
+# level of one of its ratios, with no asker: a fact, proven by form; the learned reader does not overrule it (advice keeps the four signs).
+_HI_PAST = re.compile(r"\b(?:ne|ko|ka|ki|ke)\b(?: [\w'-]+){0,8}? (?:kiya|kiye|ki thi|kiya tha|diya|diye|di thi|becha|bechi|beche|bech diya|khareeda|"
+                      r"kharida|kharidi|khareedi|khareede|kamaya|kamayi|kamaye|ghataya|ghatai|uthaya|jutaya|jutaye|band kiya|bandh kiya|liya|li thi|"
+                      r"chukaya|bhara|bhari|gawaya|gavaya|hua|hui|hue|huye|hua tha|hui thi|gira|giri|gire|bika|biki)\b")
+_HI_ASK = re.compile(r"\b(?:kitna|kitni|kitne|kab|kyun|kyu|kyon|kaise|kisko|kise|kisne|kya|kaha|kahan|kaun|kaunsa)\b")
+_OWN_PARTS = re.compile(r"\b(?:which|what) (?:of )?(?:its|their|the company's|[\w&'-]+'s|[\w&'-]+ ka|[\w&'-]+ ke) (?:own )?(?:[\w-]+ )?(?:segments?|businesses|"
+                        r"business|divisions?|brands?|subsidiar(?:y|ies)|units?|products?|verticals?|plants?|geograph(?:y|ies)|regions?|markets?)\b"
+                        r"(?: [\w'-]+){0,8}? (?:the most|most|least|the least|highest|lowest|fastest|slowest|biggest|largest|smallest|maximum|minimum|top)\b"
+                        r"|\b(?:kaunsa|kaun sa|kaun se|kaunse|kaunsi|kaun si|konsa|konse|kis) (?:segment|business|brand|division|unit|product|subsidiary)\w*(?: [\w'-]+){0,6}? (?:sabse|zyada|kam)\b")
+_RATIO_LEVEL = re.compile(r"\b(?:at )?what (?:level|value) (?:is|was|are|were) (?:its|their|the|[\w&'-]+'s|[\w&'-]+) (?:[\w/-]+ ){0,3}?(?:p/?e|p/?b|pe|pb|"
+                          r"ratio|yield|roe|roce|margin|debt|valuation|multiple|book value)\b"
+                          r"|\b(?:its|[\w&'-]+'s) (?:[\w/-]+ ){0,2}?(?:p/?e|p/?b|ratio|yield|roe|roce|margin) (?:is |was )?at what level\b")
+_ASKER = re.compile(r"\b(?:i|my|we|our|you|your|u|aap\w*|mera|meri|mere|mujhe|hum|humein|hamara)\b|\b(?:for|to|tell|give|help|suit|suits) me\b")
+
+
+# a ratio's or a reported figure's level asked any way ("where does SBI's price-to-book stand?", "itc ka dividend yield kis level pe hai?")
+_FIGURE = re.compile(r"\b(?:p/?e|p/?b|pe ratio|pb ratio|price[- ]to[- ](?:book|earnings)|dividend yi\w*|debt[- ]to[- ]equity|debt ratio|roe|roce|npa|gross npa|"
+                     r"net npa|embedded value|inventory days|margins?|book value|eps|market cap|dividend yei\w*)\b")
+_LEVEL = re.compile(r"\b(?:level|levels|stand|stands|stood|standing|sitting|trading at|chal raha|kitna|kitni|kya hai|kya tha|what is|what was|what's|where)\b")
+_JUDGED = re.compile(r"\b(?:cheap|cheaper|expensive|attractive|buy|sell|worth|good|bad|enough|fair|fairly|undervalued|overvalued|lena|lu|lun|"
+                     r"kharidna|kharidu|kharidun|kharidein|bechna|bechu|bechun|bechein|sasta|mehenga)\b")
+# a price's past move ("hdfc bank how low it fell in march", "asian paints kitna gira 52 week high se")
+_PAST_MOVE = re.compile(r"\b(?:did|went|fell|rose|climbed|dropped|gained|lost|slid|jumped|surged|crashed|gaya|gayi|gaye|gira|giri|gire|bhaaga|bhaga|chadha|"
+                        r"chadhi|badha|badhi|toota|tuta)\b")
+_MOVE_ON = re.compile(r"\b(?:share|shares|stock|price|nav|index|nifty|sensex|high|low|peak|top|bottom|upar|neeche|niche|rally|fall|rise)\b")
+_AHEAD = re.compile(r"\b(?:can|could|will|would|may|might|sakta|sakti|sakte|jayega|jayegi|ahead|from here|next|aage|abhi se)\b")
+
+
+def described_fact(question: str) -> bool:
+    """Class (c): a company's own past act or loss asked in Hinglish, its own parts ranked by a figure, or the level of one of its ratios, with
+    no asker. Pure: tested beside its decision twins."""
+    q = _norm(question)
+    if not q or _ASKER.search(q) or structure(q) is not None:
+        return False
+    if _JUDGED.search(q) or _AHEAD.search(q):
+        return bool(_OWN_PARTS.search(q) or _RATIO_LEVEL.search(q)) and not _JUDGED.search(q)
+    return bool((_HI_PAST.search(q) and _HI_ASK.search(q)) or _OWN_PARTS.search(q) or _RATIO_LEVEL.search(q)
+                or (_FIGURE.search(q) and _LEVEL.search(q)) or (_PAST_MOVE.search(q) and _MOVE_ON.search(q)))
+
+
+def is_decision(question: str, m: Optional[Dict[str, object]] = None, learned: bool = True) -> bool:
     """Either reader says decision: then the question never reaches the word writer. A described state of the world (kind A) is not given to
     the learned reader. Pure (given the model)."""
     m = m or model()
     if structure(question) is not None:
         return True
-    return not described_state(question) and score(question, m) >= float(m.get("threshold") or 0.5)
+    return learned and not described_state(question) and score(question, m) >= float(m.get("threshold") or 0.5)
 
 
 # ------------------------------------------------------------------------------------------------ offline: training and measuring

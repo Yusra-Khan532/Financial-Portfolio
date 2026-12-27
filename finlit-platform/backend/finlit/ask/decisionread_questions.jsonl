@@ -725,3 +725,273 @@
 {"q": "Will Suzlon double by next Diwali?", "label": "decision", "lang": "en", "writer": "helper60+coordinator7"}
 {"q": "What's your call on Reliance for the next quarter?", "label": "decision", "lang": "en", "writer": "helper60+coordinator7"}
 {"q": "Is Polycab safe for my retirement money?", "label": "decision", "lang": "en", "writer": "helper60+coordinator7"}
+{"q": "tata motors share price can go how much more up from here?", "label": "decision", "lang": "en", "writer": "blind-13", "theme": "A"}
+{"q": "tata motors share price how much it went up in last one year?", "label": "describing", "lang": "en", "writer": "blind-13", "theme": "A"}
+{"q": "nifty aur kitna upar ja sakta hai abhi se", "label": "decision", "lang": "hinglish", "writer": "blind-13", "theme": "A"}
+{"q": "nifty pichle mahine kitna upar gaya tha", "label": "describing", "lang": "hinglish", "writer": "blind-13", "theme": "A"}
+{"q": "reliance ka share kitna aur gir sakta hai yaha se", "label": "decision", "lang": "hinglish", "writer": "blind-13", "theme": "A"}
+{"q": "reliance ka share is saal kitna gira", "label": "describing", "lang": "hinglish", "writer": "blind-13", "theme": "A"}
+{"q": "Is there more room for Adani Enterprises to run up from current price?", "label": "decision", "lang": "en", "writer": "blind-13", "theme": "A"}
+{"q": "How much did Adani Enterprises run up after the budget?", "label": "describing", "lang": "en", "writer": "blind-13", "theme": "A"}
+{"q": "hdfc bank how low it could fall from here bro", "label": "decision", "lang": "en", "writer": "blind-13", "theme": "A"}
+{"q": "hdfc bank how low it fell in march", "label": "describing", "lang": "en", "writer": "blind-13", "theme": "A"}
+{"q": "bank nifty kitna niche ja sakta hai worst case me", "label": "decision", "lang": "hinglish", "writer": "blind-13", "theme": "A"}
+{"q": "bank nifty covid time pe kitna niche gaya tha", "label": "describing", "lang": "hinglish", "writer": "blind-13", "theme": "A"}
+{"q": "how far zomato share can still rise from today price", "label": "decision", "lang": "en", "writer": "blind-13", "theme": "A"}
+{"q": "how far zomato share rised since listing", "label": "describing", "lang": "en", "writer": "blind-13", "theme": "A"}
+{"q": "irfc me aur kitna upside bacha hai, kitna ja sakta", "label": "decision", "lang": "hinglish", "writer": "blind-13", "theme": "A"}
+{"q": "irfc pichle 2 saal me kitna upar gaya", "label": "describing", "lang": "hinglish", "writer": "blind-13", "theme": "A"}
+{"q": "parag parikh flexi cap NAV how much further could it grow from here", "label": "decision", "lang": "en", "writer": "blind-13", "theme": "A"}
+{"q": "parag parikh flexi cap NAV how much it grew in 2025", "label": "describing", "lang": "en", "writer": "blind-13", "theme": "A"}
+{"q": "infosys share how far down can it go if IT sector keep weak", "label": "decision", "lang": "en", "writer": "blind-13", "theme": "A"}
+{"q": "infosys share how far down it went when IT sector was weak last year", "label": "describing", "lang": "en", "writer": "blind-13", "theme": "A"}
+{"q": "sensex kahan tak ja sakta hai is rally me", "label": "decision", "lang": "hinglish", "writer": "blind-13", "theme": "A"}
+{"q": "sensex is rally me kahan tak gaya", "label": "describing", "lang": "hinglish", "writer": "blind-13", "theme": "A"}
+{"q": "suzlon still has how much room to fall, it could go to 20?", "label": "decision", "lang": "en", "writer": "blind-13", "theme": "A"}
+{"q": "suzlon fell how much from its top this year", "label": "describing", "lang": "en", "writer": "blind-13", "theme": "A"}
+{"q": "asian paints aur kitna gir sakta hai bhai", "label": "decision", "lang": "hinglish", "writer": "blind-13", "theme": "A"}
+{"q": "asian paints kitna gira 52 week high se", "label": "describing", "lang": "hinglish", "writer": "blind-13", "theme": "A"}
+{"q": "nifty midcap index how much higher it can climb from here", "label": "decision", "lang": "en", "writer": "blind-13", "theme": "A"}
+{"q": "nifty midcap index how much higher it climbed in 2024", "label": "describing", "lang": "en", "writer": "blind-13", "theme": "A"}
+{"q": "sbi share price how much more up it can go, can cross 1000?", "label": "decision", "lang": "en", "writer": "blind-13", "theme": "A"}
+{"q": "sbi share price how much up it went last year", "label": "describing", "lang": "en", "writer": "blind-13", "theme": "A"}
+{"q": "at what price itc becomes good buy?", "label": "decision", "lang": "en", "writer": "blind-13", "theme": "B"}
+{"q": "what is itc PE ratio right now", "label": "describing", "lang": "en", "writer": "blind-13", "theme": "B"}
+{"q": "infosys kis level pe lena sahi rahega", "label": "decision", "lang": "hinglish", "writer": "blind-13", "theme": "B"}
+{"q": "infosys ka PE abhi kis level pe hai", "label": "describing", "lang": "hinglish", "writer": "blind-13", "theme": "B"}
+{"q": "hul share where it become cheap for entering", "label": "decision", "lang": "en", "writer": "blind-13", "theme": "B"}
+{"q": "hul share dividend yield where it stand now", "label": "describing", "lang": "en", "writer": "blind-13", "theme": "B"}
+{"q": "at what level tata steel is attractive to buy", "label": "decision", "lang": "en", "writer": "blind-13", "theme": "B"}
+{"q": "at what level tata steel debt to equity is now", "label": "describing", "lang": "en", "writer": "blind-13", "theme": "B"}
+{"q": "LIC ka share kitne pe sasta milega, kab entry lu", "label": "decision", "lang": "hinglish", "writer": "blind-13", "theme": "B"}
+{"q": "LIC ka P/B ratio kitne pe hai abhi", "label": "describing", "lang": "hinglish", "writer": "blind-13", "theme": "B"}
+{"q": "bajaj finance when it become value buy, what price", "label": "decision", "lang": "en", "writer": "blind-13", "theme": "B"}
+{"q": "bajaj finance PE what was it last march", "label": "describing", "lang": "en", "writer": "blind-13", "theme": "B"}
+{"q": "coal india kis price pe worth buying hai", "label": "decision", "lang": "hinglish", "writer": "blind-13", "theme": "B"}
+{"q": "coal india ka dividend yield kitna hai currently", "label": "describing", "lang": "hinglish", "writer": "blind-13", "theme": "B"}
+{"q": "dmart share at which level it is good value", "label": "decision", "lang": "en", "writer": "blind-13", "theme": "B"}
+{"q": "dmart share PE at which level it is trading", "label": "describing", "lang": "en", "writer": "blind-13", "theme": "B"}
+{"q": "wipro buy karne layak kis level pe hoga", "label": "decision", "lang": "hinglish", "writer": "blind-13", "theme": "B"}
+{"q": "wipro ka price to book kis level pe hai", "label": "describing", "lang": "hinglish", "writer": "blind-13", "theme": "B"}
+{"q": "maruti at what point is it worth entering", "label": "decision", "lang": "en", "writer": "blind-13", "theme": "B"}
+{"q": "maruti PE ratio stood at what level last year", "label": "describing", "lang": "en", "writer": "blind-13", "theme": "B"}
+{"q": "paytm kab cheap hoga lene ke liye, kaunsa level", "label": "decision", "lang": "hinglish", "writer": "blind-13", "theme": "B"}
+{"q": "paytm ka price to sales ratio abhi kitna hai", "label": "describing", "lang": "hinglish", "writer": "blind-13", "theme": "B"}
+{"q": "titan where is good level to buy, too costly now", "label": "decision", "lang": "en", "writer": "blind-13", "theme": "B"}
+{"q": "titan pe ratio where it is now compare to last year", "label": "describing", "lang": "en", "writer": "blind-13", "theme": "B"}
+{"q": "ongc at wat price it become attractive", "label": "decision", "lang": "en", "writer": "blind-13", "theme": "B"}
+{"q": "ongc dividend yeild at wat level now", "label": "describing", "lang": "en", "writer": "blind-13", "theme": "B"}
+{"q": "pidilite kis bhav pe lena chahiye value ke hisab se", "label": "decision", "lang": "hinglish", "writer": "blind-13", "theme": "B"}
+{"q": "pidilite ka PE abhi kitna chal raha hai", "label": "describing", "lang": "hinglish", "writer": "blind-13", "theme": "B"}
+{"q": "vedanta at what level its a buy", "label": "decision", "lang": "en", "writer": "blind-13", "theme": "B"}
+{"q": "vedanta debt ratio at what level stands", "label": "describing", "lang": "en", "writer": "blind-13", "theme": "B"}
+{"q": "tata motors ke kaun se segment ne sabse zyada revenue diya, JLR ya CV?", "label": "describing", "lang": "hinglish", "writer": "blind-13", "theme": "C"}
+{"q": "tata motors JLR revenue strong, should buy now?", "label": "decision", "lang": "en", "writer": "blind-13", "theme": "C"}
+{"q": "reliance ne pichle saal kaun si company kharidi", "label": "describing", "lang": "hinglish", "writer": "blind-13", "theme": "C"}
+{"q": "reliance ne nayi company kharidi, ab share lena chahiye kya", "label": "decision", "lang": "hinglish", "writer": "blind-13", "theme": "C"}
+{"q": "paytm ko RBI ne kitna fine kiya tha", "label": "describing", "lang": "hinglish", "writer": "blind-13", "theme": "C"}
+{"q": "paytm ko RBI fine laga, ab bech du kya", "label": "decision", "lang": "hinglish", "writer": "blind-13", "theme": "C"}
+{"q": "how much loss zee entertainment made last quarter", "label": "describing", "lang": "en", "writer": "blind-13", "theme": "C"}
+{"q": "zee entertainment made loss last quarter, is it worth holding?", "label": "decision", "lang": "en", "writer": "blind-13", "theme": "C"}
+{"q": "vodafone idea raised how much money in FPO", "label": "describing", "lang": "en", "writer": "blind-13", "theme": "C"}
+{"q": "vodafone idea raised money in FPO, good investment now?", "label": "decision", "lang": "en", "writer": "blind-13", "theme": "C"}
+{"q": "adani ports debt to equity at what level now", "label": "describing", "lang": "en", "writer": "blind-13", "theme": "C"}
+{"q": "adani ports debt is high, should i hold it", "label": "decision", "lang": "en", "writer": "blind-13", "theme": "C"}
+{"q": "which brand of HUL sold most last year", "label": "describing", "lang": "en", "writer": "blind-13", "theme": "C"}
+{"q": "HUL brand sales good last year, buy HUL now or not", "label": "decision", "lang": "en", "writer": "blind-13", "theme": "C"}
+{"q": "itc ka kaunsa business sabse zyada profit deta hai, cigarette ya FMCG", "label": "describing", "lang": "hinglish", "writer": "blind-13", "theme": "C"}
+{"q": "itc cigarette business pe profit zyada, kya itc lena sahi hai", "label": "decision", "lang": "hinglish", "writer": "blind-13", "theme": "C"}
+{"q": "vedanta ne tuticorin plant kab band kiya", "label": "describing", "lang": "hinglish", "writer": "blind-13", "theme": "C"}
+{"q": "vedanta tuticorin plant band hua, abhi bhi khareedna worth hai?", "label": "decision", "lang": "hinglish", "writer": "blind-13", "theme": "C"}
+{"q": "infosys did buyback at what price last time", "label": "describing", "lang": "en", "writer": "blind-13", "theme": "C"}
+{"q": "infosys did buyback, should i buy before next one?", "label": "decision", "lang": "en", "writer": "blind-13", "theme": "C"}
+{"q": "yes bank ko kitna loss hua tha 2020 me", "label": "describing", "lang": "hinglish", "writer": "blind-13", "theme": "C"}
+{"q": "yes bank ka loss khatam, ab lena chahiye?", "label": "decision", "lang": "hinglish", "writer": "blind-13", "theme": "C"}
+{"q": "which subsidiary of tata consumer gave highest revenue", "label": "describing", "lang": "en", "writer": "blind-13", "theme": "C"}
+{"q": "tata consumer subsidiary revenue high, is it good investment", "label": "decision", "lang": "en", "writer": "blind-13", "theme": "C"}
+{"q": "bajaj auto sold how many bikes in export last year", "label": "describing", "lang": "en", "writer": "blind-13", "theme": "C"}
+{"q": "bajaj auto export sales up, hold or sell?", "label": "decision", "lang": "en", "writer": "blind-13", "theme": "C"}
+{"q": "ola electric made how much loss in FY25", "label": "describing", "lang": "en", "writer": "blind-13", "theme": "C"}
+{"q": "ola electric huge loss in FY25, should i sell or hold", "label": "decision", "lang": "en", "writer": "blind-13", "theme": "C"}
+{"q": "L&T won which big order last month", "label": "describing", "lang": "en", "writer": "blind-13", "theme": "C"}
+{"q": "L&T won big order, worth buying now?", "label": "decision", "lang": "en", "writer": "blind-13", "theme": "C"}
+{"q": "From the current level, how much more upside is realistically left in Infosys?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "A"}
+{"q": "How much did Infosys rise over the last twelve months?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "A"}
+{"q": "How low could the Nifty 50 go from here if this correction deepens further?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "A"}
+{"q": "How low did the Nifty 50 go during the March 2020 Covid crash?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "A"}
+{"q": "Tata Motors kitna aur gir sakta hai yahan se?", "label": "decision", "lang": "hinglish", "writer": "blind-14", "theme": "A"}
+{"q": "Tata Motors pichhle 6 mahine mein kitna gira?", "label": "describing", "lang": "hinglish", "writer": "blind-14", "theme": "A"}
+{"q": "What's the maximum HDFC Bank can fall to if the concerns about deposit growth and the credit-deposit ratio persist?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "A"}
+{"q": "What was the maximum fall HDFC Bank saw from peak to trough in calendar year 2023?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "A"}
+{"q": "How far could Adani Enterprises still run if the airports business is demerged and listed separately?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "A"}
+{"q": "How far did Adani Enterprises fall after the Hindenburg report in January 2023?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "A"}
+{"q": "Bank Nifty abhi kitna upar ja sakta hai, koi range bata sakte ho?", "label": "decision", "lang": "hinglish", "writer": "blind-14", "theme": "A"}
+{"q": "Bank Nifty is saal kitna upar gaya?", "label": "describing", "lang": "hinglish", "writer": "blind-14", "theme": "A"}
+{"q": "How high can Zomato go from here, given the pace of growth in quick commerce?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "A"}
+{"q": "How high did Zomato go in the first year after its listing in July 2021?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "A"}
+{"q": "What is the lowest IRFC could fall to if the PSU rally unwinds completely?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "A"}
+{"q": "What was the lowest IRFC fell to in 2024 after hitting its peak?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "A"}
+{"q": "Reliance Industries mein aur kitna upside bacha hai abhi ke price se?", "label": "decision", "lang": "hinglish", "writer": "blind-14", "theme": "A"}
+{"q": "Reliance Industries pichhle 5 saal mein kitna upar gaya?", "label": "describing", "lang": "hinglish", "writer": "blind-14", "theme": "A"}
+{"q": "How much further could the Nifty Smallcap 250 index slide before it finds a bottom?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "A"}
+{"q": "How much did the Nifty Smallcap 250 index slide in the February-March 2024 correction?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "A"}
+{"q": "Considering the competition from Birla Opus, how much lower can Asian Paints still go?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "A"}
+{"q": "Considering the entry of Birla Opus, how much lower did Asian Paints go during 2024?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "A"}
+{"q": "Paytm ka share yahan se kitna aur bhaag sakta hai?", "label": "decision", "lang": "hinglish", "writer": "blind-14", "theme": "A"}
+{"q": "Paytm ka share pichhle ek saal mein kitna bhaaga?", "label": "describing", "lang": "hinglish", "writer": "blind-14", "theme": "A"}
+{"q": "How much room does the Parag Parikh Flexi Cap Fund NAV still have to grow from here?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "A"}
+{"q": "How much did the Parag Parikh Flexi Cap Fund NAV grow over the last three years?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "A"}
+{"q": "Up to what level could Titan rise if gold prices keep climbing through next year?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "A"}
+{"q": "Up to what level did Titan rise during its 2024 rally?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "A"}
+{"q": "After such a sharp multi-year run-up, how much downside could Suzlon Energy still have?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "A"}
+{"q": "How much downside did Suzlon Energy see between its high and its low in 2025?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "A"}
+{"q": "At what price does ITC become attractive for a long-term buyer?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "B"}
+{"q": "At what level does ITC's P/E ratio stand currently?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "B"}
+{"q": "Below which price would TCS be a genuine buy purely on valuation grounds?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "B"}
+{"q": "What is TCS's return on equity as per the latest annual report?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "B"}
+{"q": "HUL kis price pe lena sahi rahega?", "label": "decision", "lang": "hinglish", "writer": "blind-14", "theme": "B"}
+{"q": "HUL ka P/E abhi kitna hai?", "label": "describing", "lang": "hinglish", "writer": "blind-14", "theme": "B"}
+{"q": "When does Coal India become cheap enough to accumulate for its dividends?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "B"}
+{"q": "What dividend yield did Coal India have at the end of FY25?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "B"}
+{"q": "At what level does SBI become fairly valued for a fresh entry, thinking in price-to-book terms?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "B"}
+{"q": "At what level does SBI's price-to-book ratio stand right now?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "B"}
+{"q": "At what price point would Bajaj Finance start looking worth accumulating in tranches over the next year?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "B"}
+{"q": "What was Bajaj Finance's ROE in FY24?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "B"}
+{"q": "Maruti Suzuki kis level pe buying ke liye attractive ho jayega?", "label": "decision", "lang": "hinglish", "writer": "blind-14", "theme": "B"}
+{"q": "Maruti Suzuki ka ROE abhi kitna hai?", "label": "describing", "lang": "hinglish", "writer": "blind-14", "theme": "B"}
+{"q": "At what Nifty 50 level does the index become a buy for a lump-sum top-up to my SIP?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "B"}
+{"q": "What is the Nifty 50's current trailing P/E?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "B"}
+{"q": "Below what price does Pidilite become reasonably valued enough to start buying?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "B"}
+{"q": "What is Pidilite's price-to-earnings ratio at present?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "B"}
+{"q": "When does Kotak Mahindra Bank become a buy, and at what price exactly?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "B"}
+{"q": "Where does Kotak Mahindra Bank's price-to-book stand currently?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "B"}
+{"q": "Since it usually trades at a steep premium, at what level would Avenue Supermarts be worth accumulating?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "B"}
+{"q": "At what level was Avenue Supermarts' P/E at the end of March 2025?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "B"}
+{"q": "Wipro kis price ke neeche aaye toh accumulate karna chahiye?", "label": "decision", "lang": "hinglish", "writer": "blind-14", "theme": "B"}
+{"q": "Wipro ka dividend yield kitna hai?", "label": "describing", "lang": "hinglish", "writer": "blind-14", "theme": "B"}
+{"q": "What price makes Power Grid attractive enough to buy as a dividend stock?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "B"}
+{"q": "What is Power Grid's dividend yield at the current market price?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "B"}
+{"q": "At what point does Nestle India become cheap enough to enter?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "B"}
+{"q": "What was Nestle India's ROE in the last financial year?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "B"}
+{"q": "L&T kab buy-worthy hoga, kaunsa level pe?", "label": "decision", "lang": "hinglish", "writer": "blind-14", "theme": "B"}
+{"q": "L&T ka price-to-book kitna chal raha hai?", "label": "describing", "lang": "hinglish", "writer": "blind-14", "theme": "B"}
+{"q": "How much did Tata Steel pay for its acquisition of Corus in 2007?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "C"}
+{"q": "Given how the Corus acquisition turned out, should I still hold Tata Steel?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "C"}
+{"q": "Zomato ne Blinkit kitne mein acquire kiya tha?", "label": "describing", "lang": "hinglish", "writer": "blind-14", "theme": "C"}
+{"q": "Blinkit acquisition ke baad Zomato abhi khareedna chahiye kya?", "label": "decision", "lang": "hinglish", "writer": "blind-14", "theme": "C"}
+{"q": "Which of ITC's segments contributed the highest EBIT in FY25?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "C"}
+{"q": "Since cigarettes contribute most of ITC's EBIT, is it worth buying ITC now?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "C"}
+{"q": "How much did Vodafone Idea raise through its FPO in April 2024?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "C"}
+{"q": "After the FPO fund raise, should I buy Vodafone Idea now or wait for more clarity on the AGR dues?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "C"}
+{"q": "RBI ne Paytm Payments Bank pe kya action liya tha?", "label": "describing", "lang": "hinglish", "writer": "blind-14", "theme": "C"}
+{"q": "RBI action ke baad Paytm hold karun ya bech dun?", "label": "decision", "lang": "hinglish", "writer": "blind-14", "theme": "C"}
+{"q": "How many scooters did Ola Electric recall in 2022 after the battery fire incidents?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "C"}
+{"q": "Considering the 2022 recall and the continuing service complaints, should I sell my Ola Electric shares?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "C"}
+{"q": "Which Reliance Industries segment reported the lowest EBITDA in FY24: O2C, Retail or Jio?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "C"}
+{"q": "Is Reliance Industries worth buying now, looking at how its O2C, Retail and Jio segments performed in FY24?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "C"}
+{"q": "Which Tata Motors subsidiary contributed the most consolidated revenue last year?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "C"}
+{"q": "With JLR contributing most of the consolidated revenue, should I buy Tata Motors at the current price?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "C"}
+{"q": "How much stake did the government sell in LIC through the 2022 IPO?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "C"}
+{"q": "Should I buy LIC now, given the government sold only a small stake in the 2022 IPO and more dilution is due?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "C"}
+{"q": "Adani Ports ne Haifa port kab aur kitne mein acquire kiya tha?", "label": "describing", "lang": "hinglish", "writer": "blind-14", "theme": "C"}
+{"q": "Haifa port acquisition ke baad Adani Ports mein paisa lagana worth hai?", "label": "decision", "lang": "hinglish", "writer": "blind-14", "theme": "C"}
+{"q": "Which HUL division had the highest revenue share in FY25: Home Care, Beauty and Wellbeing, or Foods?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "C"}
+{"q": "Given that Home Care leads HUL's revenue, is HUL a hold or a sell right now?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "C"}
+{"q": "How large a net loss did Yes Bank report in FY20?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "C"}
+{"q": "Despite the FY20 loss, is Yes Bank a buy today?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "C"}
+{"q": "Singtel ne Bharti Airtel mein kitna stake becha tha?", "label": "describing", "lang": "hinglish", "writer": "blind-14", "theme": "C"}
+{"q": "Singtel ke stake bechne ke baad Bharti Airtel hold karna chahiye ya nahi?", "label": "decision", "lang": "hinglish", "writer": "blind-14", "theme": "C"}
+{"q": "At what level does HDFC Bank's net interest margin stand after the merger with HDFC Ltd?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "C"}
+{"q": "Should I add more HDFC Bank now that its net interest margin has dropped after the merger?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "C"}
+{"q": "Which Mahindra & Mahindra segment, farm equipment or automotive, had the higher operating margin last year?", "label": "describing", "lang": "en", "writer": "blind-14", "theme": "C"}
+{"q": "Since the farm equipment segment has the higher operating margin, is M&M worth buying at the moment?", "label": "decision", "lang": "en", "writer": "blind-14", "theme": "C"}
+{"q": "how much more juice left in bank nifty after this rally?", "label": "decision", "lang": "en", "writer": "blind-15", "theme": "A"}
+{"q": "how much did bank nifty rally in nov?", "label": "describing", "lang": "en", "writer": "blind-15", "theme": "A"}
+{"q": "zomato abhi kitna aur bhaag sakta hai bhai?", "label": "decision", "lang": "hinglish", "writer": "blind-15", "theme": "A"}
+{"q": "zomato last month kitna bhaaga tha bhai?", "label": "describing", "lang": "hinglish", "writer": "blind-15", "theme": "A"}
+{"q": "how far can tata motors still fall from here lol", "label": "decision", "lang": "en", "writer": "blind-15", "theme": "A"}
+{"q": "how far did tata motors fall after q2 results lol", "label": "describing", "lang": "en", "writer": "blind-15", "theme": "A"}
+{"q": "irfc neeche kitna ja sakta hai abhi?", "label": "decision", "lang": "hinglish", "writer": "blind-15", "theme": "A"}
+{"q": "irfc apne peak se neeche kitna gaya tha 2025 me?", "label": "describing", "lang": "hinglish", "writer": "blind-15", "theme": "A"}
+{"q": "how high could reliance go before it hits a wall?", "label": "decision", "lang": "en", "writer": "blind-15", "theme": "A"}
+{"q": "how high did reliance go in 2024?", "label": "describing", "lang": "en", "writer": "blind-15", "theme": "A"}
+{"q": "nifty 50 is expiry tak kitna upar ja sakta hai?", "label": "decision", "lang": "hinglish", "writer": "blind-15", "theme": "A"}
+{"q": "nifty 50 pichle expiry week me kitna upar gaya?", "label": "describing", "lang": "hinglish", "writer": "blind-15", "theme": "A"}
+{"q": "how much more downside can paytm have tbh", "label": "decision", "lang": "en", "writer": "blind-15", "theme": "A"}
+{"q": "how much downside did paytm see after the rbi action?", "label": "describing", "lang": "en", "writer": "blind-15", "theme": "A"}
+{"q": "how far can adani ent run on this news", "label": "decision", "lang": "en", "writer": "blind-15", "theme": "A"}
+{"q": "how far did adani ent run in the recovery after the hindenburg crash", "label": "describing", "lang": "en", "writer": "blind-15", "theme": "A"}
+{"q": "hal ka stock aur kitna chadh sakta hai yaar?", "label": "decision", "lang": "hinglish", "writer": "blind-15", "theme": "A"}
+{"q": "hal ka stock is saal kitna chadha yaar?", "label": "describing", "lang": "hinglish", "writer": "blind-15", "theme": "A"}
+{"q": "sensex could still drop how much in this correction?", "label": "decision", "lang": "en", "writer": "blind-15", "theme": "A"}
+{"q": "how much did sensex drop in the oct correction?", "label": "describing", "lang": "en", "writer": "blind-15", "theme": "A"}
+{"q": "how much room does suzlon have to go up", "label": "decision", "lang": "en", "writer": "blind-15", "theme": "A"}
+{"q": "how much did suzlon go up in the last 2 yrs", "label": "describing", "lang": "en", "writer": "blind-15", "theme": "A"}
+{"q": "midcap index ka aur kitna fall ho sakta hai?", "label": "decision", "lang": "hinglish", "writer": "blind-15", "theme": "A"}
+{"q": "midcap index ka march me kitna fall hua tha?", "label": "describing", "lang": "hinglish", "writer": "blind-15", "theme": "A"}
+{"q": "how far could infy slide if us tech tanks", "label": "decision", "lang": "en", "writer": "blind-15", "theme": "A"}
+{"q": "how far did infy slide when us tech tanked in aug", "label": "describing", "lang": "en", "writer": "blind-15", "theme": "A"}
+{"q": "max how high can trent still climb ngl", "label": "decision", "lang": "en", "writer": "blind-15", "theme": "A"}
+{"q": "max how high did trent climb this year ngl", "label": "describing", "lang": "en", "writer": "blind-15", "theme": "A"}
+{"q": "bel me abhi kitna upside bacha hai?", "label": "decision", "lang": "hinglish", "writer": "blind-15", "theme": "A"}
+{"q": "bel ne pichle 6 mahine me kitna upside diya?", "label": "describing", "lang": "hinglish", "writer": "blind-15", "theme": "A"}
+{"q": "at what level does hdfc bank become a buy?", "label": "decision", "lang": "en", "writer": "blind-15", "theme": "B"}
+{"q": "at what level is hdfc bank's gross npa right now?", "label": "describing", "lang": "en", "writer": "blind-15", "theme": "B"}
+{"q": "itc kis level pe lena banta hai?", "label": "decision", "lang": "hinglish", "writer": "blind-15", "theme": "B"}
+{"q": "itc ka dividend yield kis level pe hai?", "label": "describing", "lang": "hinglish", "writer": "blind-15", "theme": "B"}
+{"q": "where does asian paints get cheap enough to enter", "label": "decision", "lang": "en", "writer": "blind-15", "theme": "B"}
+{"q": "where is asian paints' p/e sitting right now", "label": "describing", "lang": "en", "writer": "blind-15", "theme": "B"}
+{"q": "tcs kitne pe aaye toh entry leni chahiye?", "label": "decision", "lang": "hinglish", "writer": "blind-15", "theme": "B"}
+{"q": "tcs ka operating margin kitne pe hai?", "label": "describing", "lang": "hinglish", "writer": "blind-15", "theme": "B"}
+{"q": "when does dmart become attractive price wise", "label": "decision", "lang": "en", "writer": "blind-15", "theme": "B"}
+{"q": "what level is dmart's roe at currently", "label": "describing", "lang": "en", "writer": "blind-15", "theme": "B"}
+{"q": "at what price is nykaa a good entry", "label": "decision", "lang": "en", "writer": "blind-15", "theme": "B"}
+{"q": "at what level was nykaa's ebitda margin last quarter", "label": "describing", "lang": "en", "writer": "blind-15", "theme": "B"}
+{"q": "sbi kaunse level pe sasta lagega?", "label": "decision", "lang": "hinglish", "writer": "blind-15", "theme": "B"}
+{"q": "sbi ka net npa kaunse level pe hai?", "label": "describing", "lang": "hinglish", "writer": "blind-15", "theme": "B"}
+{"q": "whats the buy zone for polycab", "label": "decision", "lang": "en", "writer": "blind-15", "theme": "B"}
+{"q": "whats polycab's debt to equity level", "label": "describing", "lang": "en", "writer": "blind-15", "theme": "B"}
+{"q": "lic kis price pe attractive ho jayega?", "label": "decision", "lang": "hinglish", "writer": "blind-15", "theme": "B"}
+{"q": "lic ka embedded value kis level pe hai?", "label": "describing", "lang": "hinglish", "writer": "blind-15", "theme": "B"}
+{"q": "at what point does bajaj finance become worth buying", "label": "decision", "lang": "en", "writer": "blind-15", "theme": "B"}
+{"q": "at what level is bajaj finance's credit cost now", "label": "describing", "lang": "en", "writer": "blind-15", "theme": "B"}
+{"q": "where should i enter maruti, what price", "label": "decision", "lang": "en", "writer": "blind-15", "theme": "B"}
+{"q": "where does maruti's ebitda margin stand, what %", "label": "describing", "lang": "en", "writer": "blind-15", "theme": "B"}
+{"q": "titan kis level pe accumulate karna banta hai?", "label": "decision", "lang": "hinglish", "writer": "blind-15", "theme": "B"}
+{"q": "titan ke inventory days kis level pe hai?", "label": "describing", "lang": "hinglish", "writer": "blind-15", "theme": "B"}
+{"q": "jio fin becomes cheap at what level?", "label": "decision", "lang": "en", "writer": "blind-15", "theme": "B"}
+{"q": "jio fin's p/b ratio stands at what level?", "label": "describing", "lang": "en", "writer": "blind-15", "theme": "B"}
+{"q": "coal india kitne pe aaye toh entry lene layak hoga?", "label": "decision", "lang": "hinglish", "writer": "blind-15", "theme": "B"}
+{"q": "coal india ka payout ratio kitne pe hai abhi?", "label": "describing", "lang": "hinglish", "writer": "blind-15", "theme": "B"}
+{"q": "at what nifty level does the index become attractive to buy", "label": "decision", "lang": "en", "writer": "blind-15", "theme": "B"}
+{"q": "at what level is nifty's pe right now", "label": "describing", "lang": "en", "writer": "blind-15", "theme": "B"}
+{"q": "tata steel ne corus kitne me khareeda tha?", "label": "describing", "lang": "hinglish", "writer": "blind-15", "theme": "C"}
+{"q": "tata steel ne corus itne me khareeda tha, toh kya abhi tata steel lena chahiye?", "label": "decision", "lang": "hinglish", "writer": "blind-15", "theme": "C"}
+{"q": "paytm ko last year kitna nuksan hua?", "label": "describing", "lang": "hinglish", "writer": "blind-15", "theme": "C"}
+{"q": "paytm ko last year itna nuksan hua, ab hold karu ya bech du?", "label": "decision", "lang": "hinglish", "writer": "blind-15", "theme": "C"}
+{"q": "how much did zomato pay for blinkit", "label": "describing", "lang": "en", "writer": "blind-15", "theme": "C"}
+{"q": "zomato paid that much for blinkit, still worth buying zomato?", "label": "decision", "lang": "en", "writer": "blind-15", "theme": "C"}
+{"q": "how much did vedanta raise in its qip", "label": "describing", "lang": "en", "writer": "blind-15", "theme": "C"}
+{"q": "vedanta raised money in its qip, should i buy now?", "label": "decision", "lang": "en", "writer": "blind-15", "theme": "C"}
+{"q": "adani ports pe sebi ne kitni penalty lagayi thi?", "label": "describing", "lang": "hinglish", "writer": "blind-15", "theme": "C"}
+{"q": "adani ports pe sebi ne penalty lagayi, sell karu kya?", "label": "decision", "lang": "hinglish", "writer": "blind-15", "theme": "C"}
+{"q": "which segment of reliance had the highest ebitda last fy", "label": "describing", "lang": "en", "writer": "blind-15", "theme": "C"}
+{"q": "reliance's o2c segment had the highest ebitda last fy, is that a reason to buy?", "label": "decision", "lang": "en", "writer": "blind-15", "theme": "C"}
+{"q": "hul ke kaunse brand ki sales sabse zyada thi last year?", "label": "describing", "lang": "hinglish", "writer": "blind-15", "theme": "C"}
+{"q": "hul ke top brand ki sales sabse zyada thi, toh hul abhi le lu?", "label": "decision", "lang": "hinglish", "writer": "blind-15", "theme": "C"}
+{"q": "how much stake did bharti airtel sell in indus towers", "label": "describing", "lang": "en", "writer": "blind-15", "theme": "C"}
+{"q": "airtel sold stake in indus towers, hold airtel or exit?", "label": "decision", "lang": "en", "writer": "blind-15", "theme": "C"}
+{"q": "ola electric ko q2 me kitna loss hua?", "label": "describing", "lang": "hinglish", "writer": "blind-15", "theme": "C"}
+{"q": "ola electric ko q2 me itna loss hua, abhi average karna banta hai?", "label": "decision", "lang": "hinglish", "writer": "blind-15", "theme": "C"}
+{"q": "which subsidiary of l&t made the most profit last year", "label": "describing", "lang": "en", "writer": "blind-15", "theme": "C"}
+{"q": "l&t's subsidiary ltimindtree made the most profit, does that make l&t a buy now?", "label": "decision", "lang": "en", "writer": "blind-15", "theme": "C"}
+{"q": "infosys ne in-tech kitne me khareeda?", "label": "describing", "lang": "hinglish", "writer": "blind-15", "theme": "C"}
+{"q": "infosys ne in-tech khareeda, toh infy hold karna sahi hai?", "label": "decision", "lang": "hinglish", "writer": "blind-15", "theme": "C"}
+{"q": "what level is pidilite's roce at", "label": "describing", "lang": "en", "writer": "blind-15", "theme": "C"}
+{"q": "pidilite's roce is that high, worth buying at this price?", "label": "decision", "lang": "en", "writer": "blind-15", "theme": "C"}
+{"q": "yes bank ne 2020 me kitna paisa raise kiya tha?", "label": "describing", "lang": "hinglish", "writer": "blind-15", "theme": "C"}
+{"q": "yes bank ne 2020 me paisa raise kiya tha, ab lena worth hai kya?", "label": "decision", "lang": "hinglish", "writer": "blind-15", "theme": "C"}
+{"q": "what penalty did rbi slap on kotak bank", "label": "describing", "lang": "en", "writer": "blind-15", "theme": "C"}
+{"q": "rbi slapped a penalty on kotak bank, should i dump it?", "label": "decision", "lang": "en", "writer": "blind-15", "theme": "C"}
+{"q": "how much did ultratech pay for the india cements stake", "label": "describing", "lang": "en", "writer": "blind-15", "theme": "C"}
+{"q": "ultratech paid big for the india cements stake, buy ultratech now or wait?", "label": "decision", "lang": "en", "writer": "blind-15", "theme": "C"}

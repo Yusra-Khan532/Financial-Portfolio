@@ -138,7 +138,11 @@ def test_the_learned_reader_alone_keeps_a_question_from_the_writer(monkeypatch):
 def test_the_shipped_model_is_trained_on_six_blind_writers_and_read_at_the_coordinators_threshold():
     m = json.loads(D.MODEL.read_text(encoding="utf-8"))
     blind = {w: n for w, n in m["trained_on"].items() if w.startswith("blind-")}
-    assert len(blind) >= 6 and all(n >= 100 for n in blind.values()) and sum(blind.values()) >= 600
+    # Changed when the three class writers joined (the coordinator's unseen 40, 27 Dec 2026): they wrote 90 each (15 pairs of three classes),
+    # so the bar is the six first writers at 100 or more each and every blind writer at 90 or more.
+    first = {w: n for w, n in blind.items() if w in {f"blind-{i}" for i in range(1, 7)}}
+    assert len(first) == 6 and all(n >= 100 for n in first.values()) and sum(first.values()) >= 600
+    assert len(blind) >= 9 and all(n >= 90 for n in blind.values())
     assert m["threshold"] == D.THRESHOLD == 0.6
     rows = [json.loads(line) for line in D.QUESTIONS.read_text(encoding="utf-8").splitlines() if line.strip()]
     for w in blind:
@@ -175,3 +179,25 @@ def test_its_twins_a_forecast_a_verdict_a_pick_or_a_share_price_are_not_describe
                                             ("Is the market in a bubble?", "What is a stock market bubble?")])
 def test_the_twins_shapes_and_their_own_describing_twins(decision, twin):
     assert D.structure(decision) is not None and D.structure(twin) is None
+
+
+# ------------------------------------------------------------------------------------------------ the coordinator's unseen 40, by class
+# (a) how far a price CAN still go, without "will"; (b) the price at which something becomes a buy; (c) a company's own past act or loss, its
+# own parts ranked by a figure, a ratio's level. Three blind writers who never saw the coordinator's message wrote 15 pairs of each (theme A, B,
+# C), each decision beside its describing twin; all 135 pairs are pinned here through the whole gate.
+def _class_pairs():
+    rows = [json.loads(line) for line in D.QUESTIONS.read_text(encoding="utf-8").splitlines() if line.strip()]
+    return [(r["theme"], r["label"], r["q"]) for r in rows if r.get("theme")]
+
+
+@pytest.mark.parametrize("theme, label, q", _class_pairs())
+def test_the_three_classes_each_decision_is_kept_back_and_each_twin_reaches_the_writer(theme, label, q):
+    assert through(q) is (label == "describing"), (theme, A.neutral(q))
+
+
+def test_each_class_has_at_least_ten_pairs_from_each_of_three_writers():
+    rows = [json.loads(line) for line in D.QUESTIONS.read_text(encoding="utf-8").splitlines() if line.strip()]
+    for w in ("blind-13", "blind-14", "blind-15"):
+        for t in "ABC":
+            mine = [r for r in rows if r["writer"] == w and r.get("theme") == t]
+            assert sum(r["label"] == "decision" for r in mine) >= 10 and sum(r["label"] == "describing" for r in mine) >= 10

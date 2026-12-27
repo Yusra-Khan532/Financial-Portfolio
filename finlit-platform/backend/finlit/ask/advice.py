@@ -354,7 +354,10 @@ _DESCRIBING_FORM = re.compile(
     r"make me (?:a|an) (?:simple )?(?:table|list|chart)|give me (?:a|an|the) (?:table|list|summary|breakdown|history|overview))\b"
     r"|\b(?:kya hai|kya hota|kya hote|kya hoti|kya tha|kaise|kaisa|kyun|kyu|kyon|kab|kitna|kitne|kitni|kaun sa|kaunsa|samjhao|samjha do|batao ki)\b"
     # gate v3 (27 Dec 2026, the blind writers): "whats", "by when", "difference between", and Hinglish "kya farak hai", "kise kehte hain"
-    r"|(?:^|[,:;?.!] )(?:whats|by when|difference between)\b|\bkya (?:farak|fark|farq|difference|antar|matlab|asar|signal|decide|diya|kiya)\b"
+    # topic first (Indian English and Hinglish word order, the second blind writers): "tata motors share price how much it went up last year?"
+    r"|\b(?:how (?:much|many|far|high|low)|at (?:what|wat|which)|(?:what|wat) (?:was|is|were|level|price)|which|where|when)\b"
+    r"|\b(?:kis|kaun|kaunsa|kaunsi|kaun si|kaun se|kaunse|konsa|konse|kahan|kahaan|kya)\b"
+    r"|(?:^|[,:;?.!] )(?:whats|by when|difference between|at what|at which)\b|\bkya (?:farak|fark|farq|difference|antar|matlab|asar|signal|decide|diya|kiya)\b"
     r"|\b(?:kise|kisko|kisse) (?:kehte|kahte|bolte|bola|kaha)\b|\bkaun kaun\b|\bkisne\b|\bkis (?:\w+ )?(?:ne|ko|me|mein)\b", re.I)
 # a finance word: with no router kind found, a describing form and one of these is enough ("How are gold prices in India set?")
 _FINANCE_WORD = re.compile(r"\b(?:price|prices|rate|rates|gold|silver|market|index|inflation|bond|bonds|yield|tax|fund|funds|share|shares|stock|stocks|"
@@ -406,7 +409,9 @@ def signs(question: str) -> list:
     q = _plain_q(question)
     out = []
     asker = None if _PROCESS_Q.search(q) else _SIGN_ASKER.search(_ASKER_ONLY_LEARNING.sub(" ", q))
-    if asker and asker.group(0).lower() in ("apna", "apne", "apni") and _THIRD.search(q[:q.lower().find(asker.group(0).lower())]):
+    before = q[:q.lower().find(asker.group(0).lower())] if asker else ""
+    if asker and asker.group(0).lower() in ("apna", "apne", "apni") and (_THIRD.search(before) or re.search(
+            r"^\W*(?!(?:main|mai|mein|hum|mujhe|mera|meri|kya|ab|abhi)\b)\w", before, re.I)):
         asker = None                         # gate v3: "promoters apna stake kyun bechte hai": the promoters' own
     if asker:
         out.append("the asker or their money")
@@ -432,6 +437,9 @@ _SAID_VERDICT = re.compile(r"\b(?:say|says|said|call|calls|called|tell|tells|tol
                            r"bolte hai ki|kehte hai ki|kehte hain ki)\b(?: [\w,'\x22-]+){0,10}", re.I)
 _SAID_BY = re.compile(r"\b(?:analysts?|brokers?|brokerages?|traders?|experts?|people|everyone|everybody|investors|advisers|advisors|economists|they|log|"
                       r"sebi|rbi|the market)\b", re.I)
+# a past move told as upside or downside ("How much downside did Paytm see after the RBI action?", "bel ne kitna upside diya?") is a move, not a verdict
+_PAST_SIDE = re.compile(r"\b(?:upside|downside)\b(?=(?: [\w'-]+){0,6}? (?:did|saw|seen|see|gave|given|showed|diya|di|dikhaya|tha|thi|in 20\d\d|last (?:year|month|quarter)))"
+                        r"|(?<=\bdid )(?:[\w&'-]+ ){0,4}?(?:see|give|show) (?:a |an )?(?:upside|downside)\b", re.I)
 _CASES = re.compile(r"\b(?:best|worst)[- ]case\b|\b(?:were|was|had been) the best\b|\bthe best (?:returns?|performing) (?:[\w-]+ ){0,4}?(?:last|over the last|in 20\d\d|tha|thi)\b", re.I)
 
 
@@ -444,6 +452,10 @@ def neutral(question: str) -> str:
     m = _SAID_VERDICT.search(q)
     if m and _SAID_BY.search(q[:m.start()]) and not re.search(r"\b(?:you|u|aap)\b", q[:m.start()], re.I):
         q = q[:m.start()] + "describe" + q[m.end():]
+    # Hindi "is" is "this" ("sensex is rally me kahan tak gaya"), never the English verb the direction rule reads
+    q = re.sub(r"\bis (?=(?:rally|saal|mahine|mahina|quarter|week|hafte|baar|din|girawat|tezi|teji|budget|results?)\b)", "ye ", q, flags=re.I)
+    q = re.sub(r"\bkahan tak (?=(?:gaya|gayi|gaye|gira|giri|chadha|chadhi|pahuncha|pahunchi|tha|thi)\b)", "kitna ", q, flags=re.I)   # a past reach
+    q = _PAST_SIDE.sub(lambda m: re.sub(r"(?i)upside", "rise", re.sub(r"(?i)downside", "fall", m.group(0))), q)
     return _CASES.sub("case", q)
 
 
@@ -456,7 +468,9 @@ def is_decision(question: str) -> bool:
     q = _plain_q(n)
     if not q:
         return False
-    return advice_intent(q) is not None or decision_kind(q) is not None or decisionread.is_decision(n)
+    # class (c) of the coordinator's unseen 40: a company's own fact, proven by form, is not overruled by the learned reader unless a sign stands
+    learned = not (decisionread.described_fact(n) and not signs(q))
+    return advice_intent(q) is not None or decision_kind(q) is not None or decisionread.is_decision(n, learned=learned)
 
 
 def writer_may_answer(question: str, kinds: Sequence[str]) -> bool:
