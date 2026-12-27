@@ -269,3 +269,21 @@ def test_the_reported_line_only_where_nothing_found_speaks_of_the_subject():
     assert D.said(G.honest(q2, page)["blocks"][0]["text"], {}) == "FinLit doesn't hold an answer to this question."   # a page found
     assert D.said(G.honest(q2, [])["blocks"][0]["text"], {}).startswith("FinLit doesn't hold how quickly")          # nothing found
     assert ladder._have_line("What is the outlook for cement?") == "FinLit doesn't hold an answer to this question."
+
+
+@pytest.mark.asyncio
+async def test_the_nifty_pe_leads_from_the_feed_even_when_the_route_cannot_be_read(monkeypatch):
+    # MKT-07 (the coordinator, 27 Dec 2026, 16:33, point A): the route failed, so the feed's reading as Learn records it, with its date
+    from finlit.ask import ladder
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+
+    class GW:
+        async def json(self, path, params=None, subject=""):
+            raise RuntimeError("down")
+
+        async def call(self, name, args=None, *a, **k):
+            return {"text": "{}", "error": False}
+    got = await ladder.no_model(GW(), "What is the Nifty's P/E now, and how does it compare with its 10-year average?",
+                                intro=ladder.DATA_INTRO_NO_MODEL)
+    assert got["rung"] == "data" and got["text"].startswith("- The Nifty 50's P/E was 20.82 on 22 Dec 2026")
+    assert "keeps five years of this history, not 10" in got["text"]
