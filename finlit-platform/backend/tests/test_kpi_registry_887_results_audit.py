@@ -237,3 +237,27 @@ def test_the_sources_entries_name_each_cells_document():
     src = S.lender_sources(block)
     assert src == {"https://x/r.pdf#page=15": {"id": "s1", "name": "ZZ Bank, results filing", "date": "2026-10-24", "page": 15,
                                                "link": "https://x/r.pdf", "kind": "Results filing"}}
+
+
+# ---------------------------------------------------------------------------------------------------- the BRSR audit (27 Dec 2026)
+def test_brsr_kilo_litre_is_kilolitres_and_a_safety_row_quotes_its_label():
+    from finlit.kpireg import brsr as B
+    page = ("BUSINESS RESPONSIBILITY AND SUSTAINABILITY REPORT\nParameter FY 2025-26 FY 2024-25\n"
+            "Total volume of water withdrawal (in Kilo-Litre) (i + ii + iii + iv + v) 4,20,500 3,10,000\n"
+            "Lost Time Injury Frequency Rate (LTIFR) (per one million-person hours worked)\nEmployees 0.12 0\n"
+            "No. of fatalities\nEmployees 1 0\n")
+    vals, _ = B.read([page], date(2026, 8, 5))
+    got = {(v["kpi"], v["period"]): v for v in vals}
+    assert got[("water_withdrawal_kl", "FY26")]["value"] == 420500.0                     # was 420.5: "Kilo-Litre" read as litres
+    assert got[("fatalities_employees", "FY26")]["quote"].startswith("No. of fatalities / Employees")
+    assert got[("ltifr_employees", "FY26")]["quote"].startswith("Lost Time Injury Frequency Rate")
+    assert B.READER == "brsr-2"
+
+
+def test_a_safety_row_under_one_label_is_never_taken_by_another():
+    from finlit.kpireg import brsr as B
+    # a fatalities label with no row of its own under it must not take the LTIFR table's row
+    page = ("BUSINESS RESPONSIBILITY AND SUSTAINABILITY REPORT\nSafety incident Category FY 2025-26 FY 2024-25\n"
+            "Lost Time Injury Frequency Rate (LTIFR) (per one million-person hours worked)\nEmployees 0 0\nNo. of fatalities\n")
+    vals, _ = B.read([page], date(2026, 8, 5))
+    assert not any(v["kpi"].startswith("fatalities") for v in vals), vals

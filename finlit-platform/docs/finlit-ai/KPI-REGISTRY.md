@@ -341,3 +341,12 @@ All 380 bank, NBFC and insurer table-row values of the live read (182 distinct r
 - **A conservation or persistency line of one line of business** ("Participating Life- Individual & group") is never the insurer's ratio.
 - **A negative ratio in brackets keeps its sign.** The current reader already does this; NIVABUPA's 21 Dec rows read positive.
 - **Read again:** `bank-results-4` (and `nbfc-results-3`, `insurance-results-4` above).
+
+## BRSR reader fixes (27 Dec 2026, `brsr-2`)
+
+From the BRSR audit (45 of 48 right):
+- **"Kilo-Litre" is kilolitres.** The hyphenated unit had fallen through to "litres" and been divided by 1,000 (NTPCGREEN's water, "6,50,139").
+- **A safety row's quote holds its label line** ("No. of fatalities / Employees 1 0"), so the line proves which measure it is.
+- **A row under one label is never taken by another.** A fatalities label with no row of its own no longer takes the LTIFR table's row.
+
+The bracketed negative percentage ("(3.05%)") was already read with its sign. NIVABUPA's positive figures came from an older reader version, and `insurance-results-4` reads that filing again.

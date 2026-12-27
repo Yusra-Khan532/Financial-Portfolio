@@ -35,7 +35,8 @@ from typing import Any, Dict, List, Optional, Pattern, Sequence, Tuple
 
 from .bank_results import _FIGURE_TOKEN, header_dates, tokens
 
-READER = "brsr-1"
+READER = "brsr-2"   # 2 (27 Dec): "Kilo-Litre" is kilolitres (was read as litres); a safety row's quote holds its label line, and a row
+#                     under one label is never taken by another (the BRSR audit)
 PAGES = r"brsr|business\s+responsibility|scope\s*[12]|energy\s+consumption|water\s+withdrawal|principle\s+6|employees\s+and\s+workers|lost\s+time\s+injury|fatalit|msmes?|waste\s+generated"   # the pages worth reading
 
 _FY_RANGE = re.compile(r"\b(?:fy\s*)?(20\d{2})\s*[-–/]\s*(\d{2}|20\d{2})\b", re.I)
@@ -81,8 +82,8 @@ _ENERGY = (("\\btj\\b", 1000.0), ("tera\\s*joules?", 1000.0), ("\\bgj\\b", 1.0),
            ("peta\\s*joules?", 1_000_000.0))
 _CARBON = (("million\\s+(?:metric\\s+)?tonnes?", 1_000_000.0), ("\\bmtco2e?q?\\b", 1_000_000.0), ("'?000\\s+(?:metric\\s+)?tonnes?", 1000.0),
            ("thousand\\s+(?:metric\\s+)?tonnes?", 1000.0), ("\\bktco2e?q?\\b", 1000.0), ("(?:metric\\s+)?tonnes?", 1.0), ("\\btco2e?q?\\b", 1.0))
-_WATER = (("mega\\s*litres?", 1000.0), ("megalitres?", 1000.0), ("\\bml\\b", 1000.0), ("million\\s+litres?", 1000.0), ("lakh\\s+kl", 100_000.0),
-          ("kilo\\s*litres?", 1.0), ("kilolitres?", 1.0), ("\\bkl\\b", 1.0), ("m3|m³|cubic\\s+met(?:re|er)s?", 1.0), ("\\blitres?\\b", 0.001))
+_WATER = (("mega[\\s-]*litres?", 1000.0), ("megalitres?", 1000.0), ("\\bml\\b", 1000.0), ("million\\s+litres?", 1000.0), ("lakh\\s+kl", 100_000.0),
+          ("kilo[\\s-]*litres?", 1.0), ("kilolitres?", 1.0), ("\\bkl\\b", 1.0), ("m3|m³|cubic\\s+met(?:re|er)s?", 1.0), ("\\blitres?\\b", 0.001))
 _MASS = (("million\\s+(?:metric\\s+)?tonnes?", 1_000_000.0), ("'?000\\s+(?:metric\\s+)?tonnes?", 1000.0), ("thousand\\s+(?:metric\\s+)?tonnes?", 1000.0),
          ("\\bkt\\b", 1000.0), ("(?:metric\\s+)?tonnes?", 1.0), ("\\bmt\\b", 1.0), ("\\bkgs?\\b|kilo\\s*grams?", 0.001))
 UNITS = {"energy": _ENERGY, "carbon": _CARBON, "water": _WATER, "mass": _MASS}
@@ -115,8 +116,8 @@ UNIT_OF = {"energy_gj": "GJ", "energy_re_gj": "GJ", "energy_intensity": "as prin
            "water_withdrawal_kl": "kL", "water_consumption_kl": "kL", "employees": "count", "employees_women_pct": "%", "waste_t": "t",
            "msme_sourcing_pct": "%", "india_sourcing_pct": "%", "ltifr_employees": "per million hours", "ltifr_workers": "per million hours",
            "fatalities_employees": "count", "fatalities_workers": "count"}
-_UNIT_WORDS = re.compile(r"metric\s+tonnes?\s+of\s+co2\s+equivalent|tonnes?\s+of\s+co2\s*(?:e|eq\.?|equivalent)?|t?co2e?q?\b|kilo\s*litres?|"
-                         r"\bkl\b|giga\s*joules?|\bgj\b|\btj\b|\bmwh\b|\bkwh\b|mega\s*litres?|cubic\s+met(?:re|er)s?|\bm3\b", re.I)
+_UNIT_WORDS = re.compile(r"metric\s+tonnes?\s+of\s+co2\s+equivalent|tonnes?\s+of\s+co2\s*(?:e|eq\.?|equivalent)?|t?co2e?q?\b|kilo[\s-]*litres?|"
+                         r"\bkl\b|giga\s*joules?|\bgj\b|\btj\b|\bmwh\b|\bkwh\b|mega[\s-]*litres?|cubic\s+met(?:re|er)s?|\bm3\b", re.I)
 _EMP = _p(r"^\s*(?:\d+\.?\s*)?total\s+(?:permanent\s+)?employees\s*\(\s*d\s*\+\s*e\s*\)")
 
 
@@ -189,6 +190,7 @@ def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[
         if not page.strip():
             continue
         lines = _lines(page)
+        used: set = set()                          # the safety rows already taken by a label on this page
         for i, ln in enumerate(lines):
             if len(ln) > _MAX_LINE:
                 continue
@@ -212,7 +214,9 @@ def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[
                 if ys is None:
                     drop(f"{k}: no year columns")
                     continue
-                rows = [ln[pat.search(ln).end():]] + [x for x in lines[i + 1:i + 3] if _WHO.match(x)]
+                follow = [(j, x) for j, x in enumerate(lines[i + 1:i + 3], i + 1) if _WHO.match(x) and j not in used]
+                used.update(j for j, _ in follow)          # a row under this label is never taken again by another measure's label
+                rows = [ln[pat.search(ln).end():]] + [x for _, x in follow]
                 for row in rows:
                     who = _WHO.search(row)
                     if not who:
@@ -227,7 +231,8 @@ def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[
                         if not (lo <= v <= hi) or (k == "fatalities" and not float(v).is_integer()):
                             drop(f"{k}_{who.group(1).lower()}: outside the plausible range")
                             continue
-                        keep(f"{k}_{who.group(1).lower()}", end, v, n, (ln if row is rows[0] else row), "per one million person-hours"
+                        keep(f"{k}_{who.group(1).lower()}", end, v, n, (ln if row is rows[0] else f"{ln.strip()[:120]} / {row.strip()}"),
+                             "per one million person-hours"
                              if k == "ltifr" else "")
                 continue
             for kpi, pat, family, lo, hi in SPECS:
