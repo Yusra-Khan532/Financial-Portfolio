@@ -1,0 +1,3860 @@
+{
+ "schema": 1,
+ "doc_id": "K052",
+ "path": "/learn/knowledge/mutual-funds/gilt-and-government-securities-funds",
+ "title": "Gilt and Government Securities Funds",
+ "category": "Mutual Funds, ETFs & Fund Investing",
+ "sub": "What gilt funds own, how a move in yields becomes a move in value, why \"10-year\" means about seven years of duration, how a fund compares with owning the bonds, and what each fall since 2008 looked like.",
+ "as_of": "2026-12-27",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "Gilt funds lend to the central and state governments, so default is close to no worry, but their value falls when bond yields rise. In 2009 eleven such funds lost 4.23% to 16.31% from high to low, by AMFI's NAVs.",
+   "body_html": "<p>The two halves of that answer belong together. Taking away the risk that a borrower fails leaves the risk that prices move, and in this category it is left almost whole. What the figures in this document show:</p>\n<ul><li>Funds with the same label are far apart. On 30 November 2026 the first-guess loss for a one-point rise in yields was 2.8% in one large gilt fund and 9.4% in another.</li>\n<li>Most falls before 2026 have been made up, though the wait has varied from weeks to more than three years. After the fall of 2009 one fund needed 1,226 days. By 24 December 2026, 17 of the 23 gilt funds and all five 10-year funds had not got back to their earlier high.</li>\n<li>About one in twenty of the one-year returns FinLit measured was below zero. None of the five-year returns was, and the weakest of those was only 1.01% a year.</li>\n<li>The RBI's repo rate is a poor guide by itself. In 2025-26 the yield on ten-year government bonds rose by 0.49 percentage points although policy was being eased.</li>\n<li>The \"10-year\" in a 10-year gilt fund describes the bonds it owns. The fund itself has no end date.</li>\n<li>Owning government bonds directly gives the holder an end date and no yearly fee. It also passes the reinvesting, the tax on each coupon and the search for a buyer to the holder.</li></ul>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "A gilt fund is an open ended debt fund whose money goes mainly into bonds and bills of the Government of India and the states, which the RBI says carry practically no risk of default.",
+   "body_html": "<p>\"Gilt\" is the old market word for a government bond. The RBI's primer still uses it: government securities carry practically no risk of default and so are called \"risk-free gilt-edged instruments\". The words \"risk-free\" there refer to payment. The same primer lists interest rates first among the risks of owning them.</p>\n<p>Three kinds of paper count as government securities:</p>\n<ul><li><b>Treasury bills</b> of the Centre, which run for 91, 182 or 364 days, pay no interest and are sold below face value. <a href=\"/learn/knowledge/financial-instruments/treasury-bills\">Treasury bills</a> have a page of their own.</li>\n<li><b>Dated securities</b> of the Centre, which pay a fixed or floating coupon every half-year. Lengths now reach 50 years: one bond matures in January 2076.</li>\n<li><b>State development loans</b>, the bonds of the states. <a href=\"/learn/economy/state-development-loans-and-rbi-retail-direct\">State development loans and RBI Retail Direct</a> explains why they pay more than the Centre's bonds and by how much.</li></ul>\n<h3>Two categories, not one</h3>\n<p>SEBI's list has two gilt categories, and the minimum share for both is on <a href=\"/learn/economy/mutual-fund-categories\">mutual fund categories</a>. They differ in what is said about time. For a plain gilt fund the text adds only \"across maturity\", so the manager may own bills of three months or bonds of 50 years. For the second kind the text asks that \"the Macaulay duration of the portfolio is equal to 10 years\", and its type line speaks of \"a constant maturity of 10 years\".</p>\n<p>Until this year the second kind was called \"Gilt Fund with 10 year constant duration\". SEBI's circular of 26 February 2026 renamed it \"10-year Constant Maturity Gilt Fund\", and existing schemes had until 26 August 2026 to fall in line.</p>\n<h3>Ten years of maturity, seven of duration</h3>\n<p>The two phrases in that text are different measures. Maturity is the time until the last payment. Macaulay duration is the average wait for all the payments, weighted by what each is worth today, so every coupon on the way pulls it down. A bond with half-yearly coupons and about nine and a half years left had a Macaulay duration of 7.02 years on 30 November 2026. For a coupon bond to have a duration of 10.0 years at a yield of 7.5%, it would need about 17 and a half years to run.</p>\n<p>The funds follow the maturity reading. On 30 November 2026 the three that print a Macaulay duration showed 6.96, 7.00 and 7.85 years, with average maturities of 9.36, 9.52 and 10.78 years. SBI's factsheet describes its fund as investing for \"constant maturity of around 10 years\". FinLit read no official paper that sets the two phrases side by side and explains them, so it draws no conclusion about any fund. For a reader the practical point is plain: a 10-year gilt fund has behaved like a holding with about seven years of duration.</p>\n<h3>How much money is in them</h3>\n<p>At the end of November 2026 there were 23 gilt schemes with ₹28,800.19 crore in 1,85,439 folios, and five 10-year schemes with ₹3,931.49 crore in 34,057 folios. Together that is under 2% of the money in open ended debt funds: 1.5% and 0.2%. What a debt fund is, and how the other categories differ, is told in <a href=\"/learn/knowledge/mutual-funds/debt-mutual-funds\">Debt Mutual Funds: Complete Guide</a>.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "Gilt funds earn the yield on government bonds day by day, and on top of it their value moves against yields, by roughly the fund's modified duration for each percentage point.",
+   "body_html": "<h3>Two sources of return, one of them in both directions</h3>\n<p>The first source is income. If a fund's bonds yield 7.44% and the fund charges 0.62% a year, about 6.82% a year is left when nothing else happens. It arrives a little each day and is always positive.</p>\n<p>The second is price. A bond's payments are fixed when it is issued. If new bonds start to pay more, the old one can only find a buyer at a lower price, and the reverse happens when yields fall. A fund values its holdings every working day, so the change shows in the NAV at once even if it sells nothing. SEBI asks for government securities, treasury bills included, to be valued at prices obtained from valuation agencies, however short their remaining life.</p>\n<h3>From a one-point rise to rupees</h3>\n<p>Modified duration turns a move in yields into a move in price. The RBI's own example is a 15-year bond with a duration of seven years: it falls about 7% if interest rates rise by one percentage point. The method is explained in full in <a href=\"/learn/knowledge/market-concepts/duration-and-convexity\">Duration and Convexity</a>. Applied to three funds as they stood on 30 November 2026, for ₹1,00,000 in each:</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fund</th><th>Modified duration</th><th>First-guess loss if yields rise one point</th></tr></thead><tbody>\n<tr><td>SBI Gilt</td><td>2.83 years</td><td>₹2,830</td></tr><tr><td>SBI 10-year</td><td>6.75 years</td><td>₹6,750</td></tr><tr><td>ICICI Prudential Gilt</td><td>9.39 years</td><td>₹9,390</td></tr></tbody></table></div>\n<p>The two plain gilt funds, in one and the same category, differ 3.3 times. A fall of one point in yields would bring gains of about the same size. These sums assume that all yields move by the same amount, which they seldom do, and leave out the interest earned meanwhile.</p>\n<h3>Why long bonds gain more than they lose</h3>\n<p>Duration is a straight line drawn through a curve. For big moves in long bonds the curve matters, and it helps the holder: the loss is smaller than duration says and the gain larger. This is convexity. FinLit worked out four government securities at their yields of 30 November 2026.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Security</th><th>Yield</th><th>Modified duration</th><th>Yield up one point</th><th>Yield down one point</th></tr></thead><tbody>\n<tr><td>182-day bill</td><td>6.54%</td><td>about half a year</td><td>-0.48%</td><td>+0.49%</td></tr>\n<tr><td>6.94% bond of May 2036</td><td>7.31%</td><td>6.78 years</td><td>-6.49%</td><td>+7.08%</td></tr>\n<tr><td>7.63% bond of September 2056</td><td>7.80%</td><td>11.36 years</td><td>-10.36%</td><td>+12.54%</td></tr>\n<tr><td>7.71% bond of May 2066</td><td>7.84%</td><td>12.13 years</td><td>-10.93%</td><td>+13.58%</td></tr></tbody></table></div>\n<p>Going from 30 years to 40 adds little: 0.77 years of duration. Money due in 40 years is worth so little today that its date hardly matters.</p>\n<h3>How long a rise takes to earn back</h3>\n<p>A rise in yields does two things. It cuts the price now and raises what the fund earns from then on. For SBI's 10-year fund on 30 November 2026, a one-point rise would cost about 6.75%, and the net yield would go from 6.82% to 7.82% a year. The higher rate is earned on a smaller sum, so the loss is made up in about 11.1 months, if yields then stay where they are.</p>\n<p>Earning back the loss is a lower bar than catching up with where the money would have been. The table takes a 10-year bond bought at 100 with a yield of 7.34%. In the second column yields jump one point on the first day and stay. In the third nothing moves.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>After</th><th>Yields jump one point</th><th>No move</th></tr></thead><tbody>\n<tr><td>First day</td><td>93.31</td><td>100.00</td></tr><tr><td>1 year</td><td>101.25</td><td>107.47</td></tr><tr><td>3 years</td><td>119.22</td><td>124.14</td></tr><tr><td>5 years</td><td>140.39</td><td>143.39</td></tr><tr><td>7 years</td><td>165.31</td><td>165.63</td></tr><tr><td>10 years</td><td>211.23</td><td>205.62</td></tr></tbody></table></div>\n<p>The two lines meet a little after seven years, which is close to the duration. Duration is therefore also a rough length of time over which a single move in yields stops mattering. A second move starts the clock again.</p>\n<h3>A bond grows shorter, a fund does not</h3>\n<p>A person who owns one bond holds something that ages. Each year it is closer to being repaid at face value, and its price reacts less. A 10-year fund swaps its bonds for newer ones to stay near ten years. FinLit compared the two after nine quiet years, using the bond of the table above, when yields rise a second time from 8.34% to 9.34%. The bond, now with a year left, loses 0.94%. The fund, still at ten years, loses 6.41%.</p>\n<p>A plain gilt fund adds the manager's choice. SBI's gilt fund held 31.23% of its assets in treasury bills and 19.35% in cash on 30 November 2026, which is how its duration came down to 2.83 years. A manager who shortens before yields rise protects the fund. One who shortens before they fall misses the gain.</p>\n<h3>What moves long yields</h3>\n<p>The repo rate is the price of money overnight, and a 10-year yield is the market's view of ten years. <a href=\"/learn/economy/rbi-monetary-policy\">RBI monetary policy</a> follows the first and <a href=\"/learn/economy/interest-rates-and-bond-yields\">interest rates and bond yields</a> the second. The link between them is real but loose. One RBI memo found that 15% of a change in the policy rate had reached the 10-year yield after twelve months, against 86% for paper of 15 to 91 days. Another RBI study, with daily data, put the effect of a one-point rise in the repo rate at 0.06 points on the 10-year yield, and found that borrowing, liquidity and inflation surprises count too. Both give their authors' views.</p>\n<p>History has cases both ways. From December 2014 to August 2017 the repo rate fell by 2 points and the 10-year yield by about 1.4. Over the next nine months the repo rate did not move, and the yield went back up by about 1.4 points.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "Gilt funds split into two official kinds, but the differences that matter to a holder run through both: how long the bonds are, how much is lent to states, and how much sits in one bond.",
+   "body_html": "<p>The table lists the funds whose own papers for 30 November 2026 opened to FinLit's request. It is not a selection by result, and several houses' papers were not opened.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fund</th><th>Size, ₹ crore</th><th>Modified duration, years</th><th>Average maturity, years</th><th>Yield</th><th>Base expense, regular and direct</th></tr></thead><tbody>\n<tr><td colspan=\"6\"><b>Gilt funds</b></td></tr>\n<tr><td>ICICI Prudential</td><td>9,517.79</td><td>9.39</td><td>21.93</td><td>7.97%</td><td>0.94%, 0.49%</td></tr>\n<tr><td>SBI</td><td>7,917.41</td><td>2.83</td><td>7.24</td><td>6.71%</td><td>0.81%, 0.40%</td></tr>\n<tr><td>Nippon India</td><td>1,373.30</td><td>not read</td><td>17.80</td><td>not read</td><td>not read</td></tr>\n<tr><td>Aditya Birla Sun Life</td><td>1,055.19</td><td>5.68</td><td>15.14</td><td>7.13%</td><td>0.97%, 0.42%</td></tr>\n<tr><td>DSP</td><td>978.92</td><td>9.45</td><td>32.70</td><td>7.63%</td><td>not read</td></tr>\n<tr><td>Tata</td><td>673.03</td><td>not printed</td><td>12.16</td><td>7.52%</td><td>not read</td></tr>\n<tr><td>UTI</td><td>401.46</td><td>not read</td><td>11.96</td><td>not read</td><td>not read</td></tr>\n<tr><td>Franklin India</td><td>141.64</td><td>not read</td><td>5.38</td><td>not read</td><td>not read</td></tr>\n<tr><td>Invesco India</td><td>96.39</td><td>7.87</td><td>17.16</td><td>7.40%</td><td>1.06%, 0.39%</td></tr>\n<tr><td>LIC MF</td><td>43.01</td><td>5.73</td><td>14.88</td><td>6.75%</td><td>0.97%, 0.59%</td></tr>\n<tr><td colspan=\"6\"><b>10-year funds</b></td></tr>\n<tr><td>ICICI Prudential</td><td>1,835.85</td><td>7.57</td><td>10.78</td><td>7.70%</td><td>0.37%, 0.24%</td></tr>\n<tr><td>SBI</td><td>1,422.14</td><td>6.75</td><td>9.52</td><td>7.44%</td><td>0.53%, 0.27%</td></tr>\n<tr><td>UTI</td><td>99.52</td><td>not read</td><td>10.17</td><td>not read</td><td>not read</td></tr>\n<tr><td>DSP</td><td>40.69</td><td>6.71</td><td>9.36</td><td>7.43%</td><td>not read</td></tr></tbody></table></div>\n<p>Average maturity alone can mislead. Aditya Birla Sun Life's gilt fund had an average maturity of 15.14 years and a modified duration of 5.68. It owned bonds due between 2056 and 2066 beside treasury bills and a floating rate bond. Years far ahead count in full in an average maturity and for little in a duration.</p>\n<h3>Bills, long bonds and what lies between</h3>\n<p>DSP's gilt fund stood at the long end, with 97.86% in government paper and a bond of 2076 as its second largest holding. SBI's stood at the short end. Both are \"across maturity\", as the category allows. By modified duration the first reacts 3.3 times as strongly to the same move in yields.</p>\n<h3>Lending to states</h3>\n<p>State loans are government securities, so they count towards the category's minimum. In the six funds whose state loans FinLit could count they ran from 3.9% of Tata's gilt fund to about 68% of Franklin India's, with 6.5% at SBI, 9.3% at UTI, 17.6% at DSP and 20.4% at Nippon India. A state loan pays more. In DSP's own valuation of 30 November 2026 two state loans yielded 8.06% and 8.07%, while the Centre's longer bonds were at 7.80% to 7.87%. The extra yield goes with thinner trading: state securities were about 5% of all trading in April to September 2026.</p>\n<h3>One bond, most of the fund</h3>\n<p>The 10-year funds are concentrated to a degree that SEBI's issuer limit would forbid for a company's bond. The 6.94% government bond of May 2036 was 93.07% of ICICI Prudential's, 96.83% of DSP's and 63.69% of UTI's on 30 November 2026. The limit on lending to one issuer leaves government securities out. The reason for the choice is the target: the newest 10-year bond is the one closest to ten years. It is also easy to trade: it had 21.1% of all trading in the Centre's bonds in April to June 2026.</p>\n<h3>Swaps</h3>\n<p>Some gilt funds shorten their duration without selling bonds. Franklin India's listed interest rate swaps with a notional amount of 49.4% of its net assets, in which it pays a fixed rate and receives a floating one. Nippon India's and DSP's portfolios list such swaps too. <a href=\"/learn/knowledge/financial-instruments/interest-rate-swaps\">Interest rate swaps</a> explains the contract.</p>\n<h3>Near relations</h3>\n<p>Index funds and ETFs that track government bonds sit in another SEBI group and follow a list instead of a manager's view; those of the target maturity type have an end date. The <a href=\"/learn/knowledge/mutual-funds/debt-mutual-funds\">debt funds guide</a> covers them, and <a href=\"/learn/knowledge/mutual-funds/corporate-bond-and-banking-and-psu-funds\">Corporate Bond and Banking &amp; PSU Funds</a> covers funds that lend to companies and public bodies.</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "Four numbers describe most of what a gilt fund will do: modified duration, yield to maturity, the expense ratio and the share of bills and cash.",
+   "body_html": "<h3>From Macaulay to modified duration</h3>\n<p><b>Modified duration = Macaulay duration ÷ (1 + yield ÷ 2)</b>, for bonds that pay twice a year. SBI's 10-year fund printed a Macaulay duration of 7.00 years and a yield of 7.44%: 7.00 ÷ 1.0372 = 6.75, which is the modified duration it prints. The first number is a length of time, the second a sensitivity. Only the second gives a loss in per cent.</p>\n<h3>Price change with the curve added</h3>\n<p><b>Change in price ≈ −modified duration × change in yield + ½ × convexity × change in yield²</b></p>\n<p>For the 30-year bond in the table above, modified duration is 11.36 and convexity 217.7. A rise of one point gives −11.36% from the first term and +1.09% from the second, together −10.27%. The true figure from repricing every payment is −10.36%. Duration alone would have overstated the loss by 1.00 point.</p>\n<h3>Breakeven: how much of a rise the yearly yield absorbs</h3>\n<p><b>Breakeven rise ≈ yield after cost ÷ modified duration</b></p>\n<p>SBI's 10-year fund, regular plan: 6.82% ÷ 6.75 gives 1.01 points. If yields rise by that much over a year, evenly or at the end, the income roughly cancels the loss and the year ends near zero. For ICICI Prudential's gilt fund the base expense of 0.94% leaves 7.03%, and 7.03% ÷ 9.39 gives 0.75 points. The longer fund earns more and can stand less.</p>\n<h3>Yield to maturity, before cost</h3>\n<p>A fund's printed yield is an average of its bonds' yields if each were kept to the end, before the fund's own charge. It is no promise: the fund does not keep bonds to the end, and yields move. <a href=\"/learn/knowledge/market-concepts/yield-to-maturity-and-yield-to-call\">Yield to Maturity and Yield to Call</a> shows how it is worked out. A higher yield inside this category nearly always means longer bonds or more state loans, not a weaker borrower.</p>\n<h3>Cost</h3>\n<p>Nearly every bond here is a government's, so managers have fewer ways to earn a higher yield than in other debt funds, and cost weighs more in the result. SBI's gilt fund charged 0.99% in the regular plan and 0.50% in the direct plan in total, and its 10-year fund 0.62% and 0.32%. On ₹1,00,000 in the gilt fund the gap between plans is about ₹490 a year. Over the year to 30 November 2026 the direct plan earned between 0.15 and 1.17 percentage points more than the regular plan of the same scheme, across 28 schemes. <a href=\"/learn/knowledge/mutual-funds/direct-vs-regular-plans\">Direct vs Regular Plans</a> explains the difference.</p>\n<h3>Risk labels</h3>\n<p>Two labels sit on every factsheet, and here they can puzzle. The Potential Risk Class of the SBI and ICICI Prudential funds, both kinds, is A-III: relatively high interest rate risk and relatively low credit risk. SEBI's scale for credit gives government securities, repo on them and cash a value of 13, one step above AAA at 12. The risk-o-meter of ICICI Prudential's gilt fund read \"Moderate\" on 30 November 2026, and that of its 10-year fund had moved that month from \"Moderate\" to \"Moderately High\", though the 10-year fund is the shorter of the two. The factsheet gives no reason. <a href=\"/learn/knowledge/mutual-funds/riskometer-and-scheme-risk-classification\">Riskometer and Scheme Risk Classification</a> explains how the needle is set.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "Gilt funds in India sit inside SEBI's general debt fund rules, but several of the safety nets built since 2020 around company bonds leave them out.",
+   "body_html": "<h3>What applies and what does not</h3>\n<p>The rules table below this section has dates and circulars. Read together, they draw a line around government paper.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Rule</th><th>Gilt and 10-year gilt funds</th></tr></thead><tbody>\n<tr><td>Risk class matrix, which prints the most interest rate and credit risk a scheme may take</td><td>Inside</td></tr>\n<tr><td>Stress tests for interest rate, credit and liquidity risk, at least monthly</td><td>Inside</td></tr>\n<tr><td>Full portfolio every fortnight, within five days</td><td>Inside</td></tr>\n<tr><td>At least 10% of net assets in liquid assets</td><td>Left out</td></tr>\n<tr><td>AMFI's further liquidity framework</td><td>Left out</td></tr>\n<tr><td>Swing pricing in a declared market dislocation</td><td>Left out</td></tr>\n<tr><td>Corporate Debt Market Development Fund, the backstop for corporate bonds</td><td>Left out</td></tr>\n<tr><td>Limit on the debt of one issuer</td><td>Government securities do not count</td></tr></tbody></table></div>\n<p>The exclusions matter when many holders leave at once. Then a gilt fund has no swing pricing to charge those who go first, and no required cushion. What it has instead is a deep market for its largest bonds. The five most traded government securities made up about 72% of trading over the twelve months before November 2026, while bonds of more than 15 years were only about 7% of trading in April to September. A fund of 40-year bonds and state loans is therefore not as easy to sell as the word \"government\" suggests. The debt funds guide explains swing pricing and the backstop fund in full.</p>\n<h3>What may be charged</h3>\n<p>From 1 April 2026 the base expense ratio of a scheme like these is capped by size, from 1.85% on the first ₹500 crore down to 0.70% on the last slab. Brokerage, transaction cost and levies come on top. The funds in the table charged well under the cap for small schemes: from 0.24% to 1.06%.</p>\n<h3>Tax: the fund</h3>\n<p>Units bought on or after 1 April 2023 fall under section 76 of the Income-tax Act, 2025 (earlier section 50AA of the 1961 Act). The gain is short-term however long the units are kept and is taxed at the investor's slab rate, in the year of sale. Units bought earlier are long-term after 24 months, taxed at 12.5% before cess with no indexation. <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a> has the detail.</p>\n<h3>Tax: the bond held directly</h3>\n<p>Interest on a government security is income of the year, taxed at the slab rate. No tax is deducted at source on it, apart from savings bonds of 2003, 2018 and 2020 and any other the government notifies. That is a rule about collection. The interest stays taxable, and the holder has to declare it.</p>\n<p>A gain on selling the bond is long-term after 12 months, and taxed at 12.5% before cess, if the bond is \"listed in a recognised stock exchange in India\". For a bond that is not listed two official texts differ. Section 76 of the Act treats the gain on \"an unlisted bond\" sold, redeemed or maturing on or after 23 July 2024 as short-term however long it was held, which means the slab rate. A government note of June 2026, written for foreign investors, prints 24 months for unlisted government securities. No official paper FinLit read says which of these fits a bond kept in a Retail Direct account.</p>\n<p>In 2026 Parliament exempted interest and gains on government securities for foreign institutional investors and the Bank for International Settlements. The exemption does not reach residents.</p>\n<h3>Fund or direct: the same things on both sides</h3>\n<p>The RBI's Retail Direct account opens to individuals the same auctions and the same market that gilt funds use. How to open it and the smallest amount are on <a href=\"/learn/economy/state-development-loans-and-rbi-retail-direct\">State development loans and RBI Retail Direct</a>. What each route gives and leaves to the holder:</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Point</th><th>Gilt fund</th><th>Government bond held directly</th></tr></thead><tbody>\n<tr><td>Risk that the borrower fails</td><td>Practically none on the bonds</td><td>Practically none</td></tr>\n<tr><td>Price risk</td><td>Stays, because the fund renews its bonds</td><td>Shrinks each year and ends at repayment; full if sold early</td></tr>\n<tr><td>End date</td><td>None</td><td>The bond's own</td></tr>\n<tr><td>Coupons</td><td>Stay inside the fund and are reinvested</td><td>Paid to the linked bank account; reinvesting is the holder's task</td></tr>\n<tr><td>Price paid</td><td>The day's NAV</td><td>In an auction, the weighted average price; the holder cannot name a yield</td></tr>\n<tr><td>Limits</td><td>The fund's own minimum amounts</td><td>₹2 crore of a central bond in one auction; 1% of the notified amount of a state loan</td></tr>\n<tr><td>Yearly cost</td><td>0.24% to 1.06% base expense in the funds read</td><td>No RBI fee; payment gateway charges are the investor's</td></tr>\n<tr><td>Leaving early</td><td>Redemption at the NAV; LIC's fund charges 0.25% within 30 days</td><td>A sale on the RBI's trading platform, at the price a buyer offers</td></tr>\n<tr><td>Tax</td><td>Slab rate, once, on sale</td><td>Slab rate on each coupon; gains at 12.5% or at the slab rate, by holding period and by whether the bond counts as listed</td></tr></tbody></table></div>\n<p>Tax timing works for the fund and cost works for the bond. FinLit put both on one footing: ₹1,00,000 for five years, a yield of 7.34% that never moves, a bond sold at its face value at the end, a 30% slab plus 4% cess, which makes 31.2%.</p>\n<ul><li><b>Bond.</b> Each year's interest is taxed and the rest reinvested at the same yield, which leaves 5.05% a year. The end sum is ₹1,27,932.</li>\n<li><b>Direct plan at a cost of 0.32%.</b> The money grows at 7.02% a year to ₹1,40,386. Tax on the gain is ₹12,601, and ₹1,27,786 is left.</li>\n<li><b>Regular plan at a cost of 0.62%.</b> It grows at 6.72% to ₹1,38,430. Tax is ₹11,990, and ₹1,26,440 is left.</li></ul>\n<p>The direct plan and the bond end within ₹146 of each other; each sum was rounded only at its end. The gap between fund and bond is small beside what a move in yields would do, and the sum ignores such moves, surcharge and rebates.</p>\n<h3>How many people use the direct route</h3>\n<p>The newest open statistics are of 12 August 2024. By then 1,62,036 accounts had been opened and held ₹2,201.82 crore between them, about ₹1,35,885 an account. The holdings include savings bonds and leave out gold bonds, which are counted by weight. Of the ₹5,108.16 crore bought when first issued, gold bonds and savings bonds included, 68.5% was treasury bills. In November 2026 the RBI said that primary dealers had traded ₹8,438 crore with these account holders since the start, called the amount modest, and saw \"considerable scope for improvement\" in the scheme's liquidity. The RBI has also switched on automatic bidding for treasury bills and a link for moving bonds between Retail Direct and demat accounts.</p>\n<h3>Changes on the way</h3>\n<p>The RBI's agenda for 2026-27, printed on 29 May 2026, plans to bring Retail Direct holdings into the account aggregator framework. It also lists a review of the schemes for non-competitive bidding, the kind retail bidders use. No date is given for either. SEBI's common advertisement code starts on 8 April 2027 and covers fund houses.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "Government bond funds in the United States and Europe run under rules that fix the name or the spread of holdings, and in 2022 they showed that a safe borrower does not make a steady price.",
+   "body_html": "<h3>United States: the name is the promise</h3>\n<p>Under the SEC's names rule a fund whose name points to one kind of investment needs a policy of keeping at least 80% of its assets in it, the same share SEBI uses. The rule also deals with a misunderstanding that is easy to make in India too. A fund's name may not suggest that the fund is guaranteed or approved by the government: words such as \"guaranteed\" or \"insured\" next to \"U.S. Government\" count as misleading. The bonds carry the state's promise. The fund's units do not. FinLit read the rule as amended in October 2023, and not any later change to its start dates.</p>\n<h3>Europe: at least six issues</h3>\n<p>The European directive on retail funds lets a fund be allowed to put up to 100% of its assets into one government's securities. It has to own at least six different issues, none above 30% of assets, and its prospectus has to say so in a prominent place. This is the text as it stood at the end of 2020.</p>\n<p>India's limit on one issuer leaves government securities out and sets no minimum number of issues in the paragraph FinLit read. That is how two Indian 10-year funds could have 93% and 97% of their money in one bond. The danger of that is not default, since six bonds of the same government would fail together. It is that the fund depends on the price and trading of one line.</p>\n<h3>The year 2022</h3>\n<p>The Federal Reserve's stability report of November 2022 states the general point for American funds: fixed-income mutual funds typically lose when interest rates rise, and for most of that year they had negative returns and sizable outflows. The duration of their holdings had reached its highest level since at least 2005, so they were more exposed than before. In Britain the same year brought a sharper episode, told under the cases below.</p>\n<p>Indian gilt funds came through 2022 with small gains. The lowest calendar-year return among 18 of them was 1.35% and the highest 4.23%. The yield they earned more than covered the fall in prices, which is what the breakeven sum above measures.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Gilt funds have fallen by several per cent more than once since 2008, and in each Indian case below the government went on paying while the price of its bonds moved.",
+   "body_html": "<p>Falls and returns in this section are FinLit's, from AMFI's NAVs of regular plans with the growth option. They cover every scheme that is in either category today and had NAVs from the start of the period, except one fund in 2008 and 2009, whose NAV hardly moved in those years; the sources section names it. Schemes since merged or closed are missing. The set is wider than the three fund houses in the debt funds guide, so its ranges are wider too.</p>\n<h3>2008 and 2009: the best year, then the worst</h3>\n<p><b>What happened.</b> On 29 September 2008 the 10-year yield was 8.66%. By 1 January 2009 it was 5.31%, a drop of 3.35 points in three months as the RBI cut its rates. Gilt funds had the best year in FinLit's record: eleven of them returned between 18.56% and 37.10% in 2008, with the middle fund at 27.65%. Most reached their high on 2 January 2009 and their low on 12 March. From high to low they fell between 4.23% and 16.31%, and eight of the eleven fell by more than 13%.</p>\n<p>The deepest of those falls turned ₹1,00,000 into ₹83,690. To get back, the money had to grow by 19.5%, not by 16.31%, because it was growing from a smaller sum.</p>\n<p><b>Why.</b> The RBI's report for that year says the cost of government borrowing rose after January 2009 because the Centre and the states borrowed more than expected. More bonds for sale at once means a lower price for all of them.</p>\n<p><b>What came after.</b> The wait to regain the high ran from 471 to 1,226 days, the longest being about 3.4 years.</p>\n<h3>July 2013: a rise meant to defend the rupee</h3>\n<p><b>What happened.</b> The 10-year yield rose from 7.12% on 24 May 2013 to 7.60% on 15 July as bonds sold off around the world. That day the RBI raised the rate of its emergency lending window to 10.25%, 3 percentage points above the repo rate, and limited what banks could borrow at the repo rate. Next day the yield closed at 8.13%, up 0.53 points, and 16 gilt funds lost between 1.30% and 3.94%. On 19 August it touched 9.27%.</p>\n<p><b>Why.</b> The RBI acted on short money to steady the exchange rate. The repo rate was not the one that moved. Long bonds fell because the money that pays for them had become dear.</p>\n<p><b>What came after.</b> From high to low the 16 funds lost 6.82% to 13.43%, and it took 150 to 414 days to regain the high. The calendar year hides the drop. Returns for 2013 ran from -0.88% to 6.43%, and in 2014 every one of the 16 returned between 14.97% and 20.35%.</p>\n<h3>November 2016 to February 2017: sixteen days up, two days down</h3>\n<p><b>What happened.</b> After the withdrawal of high-value notes on 8 November 2016 the banking system was left with surplus money. The 10-year yield went from 6.80% to 6.18% by 24 November, and 17 gilt funds gained 2.88% to 6.70% in those sixteen days. On 8 February 2017 the rate setters changed their stance from accommodative to neutral. Over that day and the next, 18 gilt funds lost 1.12% to 3.72%.</p>\n<p><b>Why.</b> The change on 8 February was one of words. An RBI paper says market participants had largely not expected it.</p>\n<p><b>What came after.</b> For the 17 funds with a full record the largest fall between November 2016 and September 2018 was 2.50% to 7.91%, and it took 42 to 391 days to make up. For nine months of that stretch the 10-year yield rose while the repo rate stood still.</p>\n<h3>September 2022, United Kingdom: when holders are forced to sell</h3>\n<p><b>What happened.</b> Between 23 and 28 September 2022 the yield on 30-year British government bonds rose by 1.3 percentage points in three trading days. The Bank of England stepped in on 28 September, and the 30-year yield fell by more than a full point that day. By 14 October it had bought £19.3 billion of gilts.</p>\n<p><b>Why.</b> Pension strategies that had borrowed against their gilts were asked for more collateral as prices fell, and had to sell gilts to raise it, which pushed prices lower still. One study at the Bank puts their net sales at more than £36 billion between 23 September and 14 October.</p>\n<p><b>What came after.</b> The Bank sold its purchases back by 12 January 2023. Payment of the bonds was not what drove the selling. The trouble was price and the lack of buyers, and it shows what forced sellers can do to long bonds whoever issues them.</p>\n<h3>June 2024: Indian bonds join a global index</h3>\n<p><b>What happened.</b> Indian government securities entered JP Morgan's emerging market bond index from June 2024 and Bloomberg's from January 2025. The 10-year yield went from 7.01% on 28 June 2024 to 6.75% on 30 September. In that quarter 21 gilt funds gained 2.54% to 3.70% and the five 10-year funds 3.37% to 3.60%.</p>\n<p><b>Why.</b> The Finance Ministry's report for the quarter gives the index as one of several reasons. It also names lower borrowing in the July Budget, the monsoon, hopes of rate cuts, oil prices and American yields. FinLit found no official estimate of how much of the fall in yields belongs to the index.</p>\n<p><b>What came after.</b> Foreign portfolio investors held 2.34% of the Centre's dated securities in June 2024 and 3.24% two years later. Yields did not stay down. On the last trading day of 2025-26 the 10-year yield crossed 7% for the first time since July 2024.</p>\n<h3>2025 and 2026: a slow rise</h3>\n<p><b>What happened.</b> The 10-year yield was 6.39% on 16 April 2025 and 7.41% at the end of October 2026. Between May 2025 and November 2026 the 22 gilt funds with a full record fell 2.48% to 6.86% from high to low, and the five 10-year funds 3.35% to 3.55%. There was no single bottom: of these 27 funds, the deepest fall ended between 26 August and 1 September 2025 for 11, on 2 April 2026 for nine, in May 2026 for one and in late October 2026 for six.</p>\n<p><b>Why.</b> For 2025-26 the RBI ties the rise in long yields to bond markets abroad and to geopolitical risk, while its own policy was being eased. For January to March 2026 it names borrowing plans in the Union Budget that were larger than expected, and a sharp rise in crude oil prices as conflict in the Middle East grew. In October 2026 it named crude oil and American yields first, and its own rate rise after them.</p>\n<p><b>What came after.</b> Twenty of the 22 gilt funds had made up their deepest fall at some point by 24 December 2026. For most funds a newer fall had begun in August 2026. By that day 17 of all 23 gilt funds and all five 10-year funds had not got back to the highest value they had reached before December. The two rate rises had opposite outcomes. In October 2026, when the first came, all five 10-year funds lost about 1%. After the second and larger one, on 4 December, all 28 funds stood higher three weeks later. No paper FinLit read gives the reason.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "Gilt funds matter to savers as a way to own government bonds in small amounts, yet they are small holders in the bond market and take its prices as given.",
+   "body_html": "<h3>For a holder: what a year has looked like</h3>\n<p>The table gives the lowest, middle and highest calendar-year return for each year, regular plans. The 10-year funds are shown from 2019, because they ran under other mandates before the category began.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Year</th><th>Gilt funds: lowest</th><th>Middle</th><th>Highest</th><th>Number</th><th>10-year funds: lowest to highest</th></tr></thead><tbody>\n<tr><td>2008</td><td>18.56%</td><td>27.65%</td><td>37.10%</td><td>11</td><td>not shown</td></tr>\n<tr><td>2009</td><td>-13.61%</td><td>-9.06%</td><td>1.50%</td><td>14</td><td>not shown</td></tr>\n<tr><td>2011</td><td>3.59%</td><td>5.90%</td><td>12.07%</td><td>15</td><td>not shown</td></tr>\n<tr><td>2012</td><td>7.13%</td><td>10.92%</td><td>14.63%</td><td>15</td><td>not shown</td></tr>\n<tr><td>2013</td><td>-0.88%</td><td>2.35%</td><td>6.43%</td><td>16</td><td>not shown</td></tr>\n<tr><td>2014</td><td>14.97%</td><td>17.39%</td><td>20.35%</td><td>16</td><td>not shown</td></tr>\n<tr><td>2015</td><td>4.25%</td><td>5.95%</td><td>7.35%</td><td>16</td><td>not shown</td></tr>\n<tr><td>2016</td><td>13.38%</td><td>15.97%</td><td>18.17%</td><td>16</td><td>not shown</td></tr>\n<tr><td>2017</td><td>0.09%</td><td>2.37%</td><td>4.45%</td><td>18</td><td>not shown</td></tr>\n<tr><td>2018</td><td>4.26%</td><td>6.25%</td><td>8.01%</td><td>18</td><td>not shown</td></tr>\n<tr><td>2019</td><td>8.00%</td><td>10.78%</td><td>13.26%</td><td>18</td><td>10.79% to 14.15%</td></tr>\n<tr><td>2020</td><td>8.24%</td><td>11.10%</td><td>13.68%</td><td>18</td><td>11.63% to 13.60%</td></tr>\n<tr><td>2021</td><td>0.67%</td><td>2.19%</td><td>4.13%</td><td>18</td><td>0.68% to 2.79%</td></tr>\n<tr><td>2022</td><td>1.35%</td><td>2.35%</td><td>4.23%</td><td>18</td><td>0.13% to 1.33%</td></tr>\n<tr><td>2023</td><td>5.53%</td><td>6.73%</td><td>8.26%</td><td>21</td><td>7.29% to 7.71%</td></tr>\n<tr><td>2024</td><td>7.35%</td><td>8.90%</td><td>10.60%</td><td>21</td><td>8.97% to 9.68%</td></tr>\n<tr><td>2025</td><td>2.33%</td><td>4.11%</td><td>6.76%</td><td>21</td><td>6.18% to 7.51%</td></tr></tbody></table></div>\n<p>In six of these years the middle fund returned more than 10%: 2008, 2012, 2014, 2016, 2019 and 2020. In five it returned less than 3%: 2009, 2013, 2017, 2021 and 2022. Four of those five came straight after one of the strong years. The year 2010 is left out, because two funds' NAVs jump in AMFI's record that year and no paper explains why. One fund whose NAV hardly moved in 2008 and 2009 is left out of those two years.</p>\n<h3>Longer periods</h3>\n<p>FinLit also took every month-end since 2007 and looked back from it. Of 3,511 one-year returns, 183 were below zero, or 5.2%, and the lowest was a loss of 13.61%. Of 3,039 three-year returns, five were below zero. Of 2,617 five-year returns none was, and they ranged from 1.01% to 12.85% a year. These periods overlap, so they are far fewer independent tests than the counts suggest. The 10-year funds lost money in 23 of 419 one-year periods ending from January 2019 on, 4.49% at worst.</p>\n<h3>For the market</h3>\n<p>Mutual funds of all kinds held 1.7% of the Centre's dated securities at the end of June 2026, down from 2.46% a year before. Banks held 32.95% and insurers 25.65%. In treasury bills funds matter more, with 17.65%. So when money leaves gilt funds, their sales add to a move that larger holders make.</p>\n<h3>Money comes late and leaves late</h3>\n<p>Flows follow returns and tax. In March 2023, the last month before gains on new units lost their long-term tax treatment, ₹4,430.57 crore came into gilt funds on balance. Their assets reached ₹41,449.72 crore in June 2025, after a year in which the 10-year yield had come down from 7.01% to below 6.5%. By November 2026 they were 30.5% lower, at ₹28,800.19 crore. Money was still leaving: ₹636.17 crore in October 2026, when 26 of the 28 funds in the two categories lost value, and ₹223.23 crore in November, when all 28 gained.</p>\n<h3>Two funds, more than half the category</h3>\n<p>ICICI Prudential's and SBI's gilt funds had ₹17,435 crore between them on 30 November 2026, 60.5% of the category. They stand at opposite ends of the duration table, so an average for \"gilt funds\" describes neither.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "The main risk of a gilt fund is a rise in yields while the money is in it, and the government name hides four smaller risks that come with it.",
+   "body_html": "<h3>Interest rate risk, in full</h3>\n<p>Nothing in the category limits it. A gilt fund may move from bills to 50-year bonds without changing its label, because the rule says \"across maturity\". The ceiling printed on the risk class matrix does not help either: A-III allows any duration. A holder who chose a fund for its past steadiness may find different bonds in it later.</p>\n<h3>Reinvestment risk</h3>\n<p>This one works the other way. When yields fall, coupons and maturing bills have to be put back at lower rates. A fund heavy in treasury bills has little price risk and a good deal of this one.</p>\n<h3>Liquidity risk</h3>\n<p>The RBI's primer warns that a bond that is easy to sell today may not be so for long: a 10-year bond can lose its buyers after about two years as newer ones take over. Trading is thin outside a handful of bonds. In April to June 2026 the three most traded made up 73.1% of all trading in the Centre's securities, and total trading was 21.3% lower than a year before. A gilt fund with many state loans and very long bonds would be selling into that.</p>\n<h3>Concentration</h3>\n<p>One bond can be nearly the whole of a 10-year fund, as the section on types shows. The bond's price is well known, but nothing else in the fund offsets a move in it.</p>\n<h3>Risk from the manager's call</h3>\n<p>A plain gilt fund's result depends on whether its bonds were long or short at the right time. In the year to 30 November 2026 SBI's gilt fund earned 3.59%, ICICI Prudential's 2.59% and Aditya Birla Sun Life's 1.67%, all in the regular plan and with the same kind of borrower. Over the calendar years since 2011 the gap between the highest and lowest fund was at least 2.7 points every year.</p>\n<h3>What is not a risk here, and what is only small</h3>\n<ul><li><b>Default.</b> The RBI speaks of practically no risk. No court or regulator's order on a gilt fund was met in the papers FinLit read.</li>\n<li><b>The other fifth.</b> The minimum share leaves room for other paper. In the seven gilt funds whose split of assets FinLit read, that part was cash, overnight lending, margins and dues.</li>\n<li><b>A guarantee.</b> There is none on the units. The government promises to pay the fund on its bonds; it promises the fund's holder nothing.</li></ul>\n<h3>Limits of this document's own record</h3>\n<p>Funds that were merged or closed are not in it, which may flatter the figures. The 10-year category has a clean record only from 2019. The recoveries it shows happened under the yields of their time, and nothing in them fixes how long the next one would take.</p>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "A few dated figures tell a reader whether a gilt fund has changed and what the bond market is doing to it.",
+   "body_html": "<ul><li><b>Modified duration in the monthly factsheet.</b> The single most telling number. A jump from 3 to 8 years changes the fund, though the name stays the same.</li>\n<li><b>The split between bills, central bonds and state loans.</b> Debt schemes print the whole portfolio every fortnight, with a yield for each line.</li>\n<li><b>The 10-year yield, and the 30-year beside it.</b> Between the end of March and the end of June 2026 the first went from 7.11% to 6.74% and the second from 7.72% to 7.33%. A long fund follows the second more than the first.</li>\n<li><b>The government's borrowing plan.</b> The Budget and the half-yearly calendar set how many bonds will be sold. After the Budget's borrowing plan of early 2021 the 10-year yield rose 0.45 points in one quarter.</li>\n<li><b>The stance as well as the rate.</b> February 2017 showed that words alone can move long bonds.</li>\n<li><b>Expense ratio, both plans.</b> Printed in the factsheet and on the fund house's site.</li></ul>\n<h3>Where to look</h3>\n<p><a href=\"/learn/economy/interest-rates-and-bond-yields\">Interest rates and bond yields</a> carries the latest 10-year yield, and <a href=\"/learn/economy/rbi-monetary-policy\">RBI monetary policy</a> the last decision and the next meeting. The Finance Ministry's quarterly report on public debt shows who owns the bonds and which are traded. AMFI's monthly report gives flows for both categories.</p>\n<p>The <a href=\"/learn/tools/mutual-fund-score\">Mutual Fund Score</a> compares a scheme with others in its own category and plan. Duration is not in the data behind it, so for gilt funds a high score after a year of falling yields may say little more than that the fund's bonds were long.</p>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "Gilt fund questions mostly come down to two things: why a fund of safe bonds can fall, and how it differs from owning the bonds.",
+   "body_html": "<p>Figures carry the date of the paper they come from.</p>\n<details class=\"kd-dd\"><summary>What is a gilt fund?</summary><div><p>A gilt fund is an open ended debt fund that keeps most of its money in government securities: treasury bills, bonds of the Centre and bonds of the states. The risk of default is close to nil. The value still moves every day with bond yields, and the longer the bonds, the more it moves.</p></div></details>\n<details class=\"kd-dd\"><summary>Gilt fund mein paisa doob sakta hai kya?</summary><div><p>Gilt fund ka paisa default se doobne ka khatra lagbhag nahin hai, kyunki udhaar sarkar ko diya jata hai. Lekin NAV gir sakti hai. In 2009 eleven gilt funds fell 4.23% to 16.31% from high to low. Of 3,511 one-year returns since 2007, about 5.2% were below zero, and none of the five-year returns was. Past record is not a promise.</p></div></details>\n<details class=\"kd-dd\"><summary>Why did my gilt fund fall when the government cannot default?</summary><div><p>A gilt fund falls because the price of its bonds falls, and that happens when newer bonds pay more. A 10-year government bond loses about 6.5% if its yield goes up by one percentage point, and a 30-year one about 10.4%. The bonds go on paying as before; the market is only willing to give less for them today.</p></div></details>\n<details class=\"kd-dd\"><summary>Repo rate badhne par gilt fund ka kya hota hai?</summary><div><p>Repo rate badhne par gilt fund gir sakta hai, but the size depends on what the market already expected. When the RBI raised the rate in October 2026, 10-year funds lost about 1% over the month. After the larger rise of 4 December 2026 all 28 funds in the two categories stood higher three weeks later.</p></div></details>\n<details class=\"kd-dd\"><summary>What is the difference between a gilt fund and a 10-year constant maturity gilt fund?</summary><div><p>A plain gilt fund may own government bonds of any length, so its sensitivity changes with the manager's view: from 2.83 to 9.45 years of modified duration in the funds read. A 10-year constant maturity fund stays near ten years of maturity, which has meant about seven years of duration. One rests on a judgement, the other on a fixed length.</p></div></details>\n<details class=\"kd-dd\"><summary>How long does a gilt fund take to recover from a fall?</summary><div><p>A gilt fund's wait has run from a few weeks to more than three years in India. After 2009 it was 471 to 1,226 days, after 2013 it was 150 to 414, and in 2020 it was 14 to 49. In arithmetic, a fund with a duration of about seven years needs close to seven years to catch up with where it would have been after a single rise in yields.</p></div></details>\n<details class=\"kd-dd\"><summary>Gilt fund ki maturity date hoti hai kya?</summary><div><p>Gilt fund ki apni koi maturity date nahin hoti. The bonds inside it mature, but the fund puts the money into new ones and goes on. The \"10-year\" in a fund's name describes its bonds, not a lock-in or an end date.</p></div></details>\n<details class=\"kd-dd\"><summary>Is a gilt fund the same as buying government bonds through RBI Retail Direct?</summary><div><p>A gilt fund and a bond bought through RBI Retail Direct lend to the same borrower in different ways. The bond has an end date, no yearly fee, and coupons that are paid out and taxed each year. The fund has no end date and charges a yearly cost, but it reinvests the coupons and its gain is taxed once, on sale.</p></div></details>\n<details class=\"kd-dd\"><summary>Is the interest on government bonds tax free?</summary><div><p>Interest on government bonds is taxable for a resident at the slab rate, in the year it is earned. What is missing is the deduction at source: no tax is held back on most government securities, so the holder has to declare it. The exemption passed in 2026 is for foreign institutional investors and the Bank for International Settlements.</p></div></details>\n<details class=\"kd-dd\"><summary>Gilt fund par tax kaise lagta hai?</summary><div><p>Gilt fund ka gain slab rate par tax hota hai agar units 1 April 2023 ko ya uske baad kharide gaye hain, however long they are kept. Units bought before that date are long-term after 24 months and are taxed at 12.5% before cess, with no indexation. Tax is due only when units are sold.</p></div></details>\n<details class=\"kd-dd\"><summary>Do gilt funds own state government bonds?</summary><div><p>Gilt funds do own them, since state bonds are government securities too. In the six funds whose state bonds FinLit could count, the share on 30 November 2026 ran from 3.9% in Tata's to about 68% in Franklin India's. They pay a little more than the Centre's bonds and trade less.</p></div></details>\n<details class=\"kd-dd\"><summary>How much do gilt funds cost?</summary><div><p>Gilt funds whose papers FinLit read charged a base expense of 0.81% to 1.06% a year in the regular plan and 0.39% to 0.59% in the direct plan on 30 November 2026. The 10-year funds of SBI and ICICI Prudential charged less: 0.53% and 0.37% regular, 0.27% and 0.24% direct. Brokerage and levies come on top.</p></div></details>\n<h3>Glossary</h3>\n<p>These are the terms this document leans on most.</p>\n<ul><li><b>Gilt:</b> an old market word for a government bond, used in Britain and India alike.</li><li><b>Government security (G-sec):</b> a tradeable debt of the Centre or a state.</li><li><b>Dated security:</b> a government bond with a first life of a year or more that pays interest every half-year.</li><li><b>Constant maturity:</b> keeping a portfolio near one length by replacing bonds as they age.</li><li><b>Average maturity:</b> the weighted time until a fund's bonds are repaid.</li><li><b>Coupon:</b> the fixed yearly interest of a bond, as a share of its face value.</li><li><b>Non-competitive bid:</b> a bid in a government auction for an amount only, filled at the weighted average price.</li><li><b>Primary dealer:</b> a firm that has undertaken to the RBI to bid in government auctions and to quote prices.</li><li><b>Percentage point:</b> the plain difference between two percentages; from 7% to 8% is one point.</li><li><b>Notional amount:</b> the sum on which a swap's payments are worked out; it does not change hands.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "This document rests on papers of SEBI, the RBI, the Finance Ministry, AMFI, fund houses and foreign authorities, read on 27 December 2026, and on FinLit's own sums from them.",
+   "body_html": "<h3>The fund record</h3>\n<p><b>Choice of schemes.</b> All 23 gilt schemes and all five 10-year schemes under AMFI's two headings on 24 December 2026, regular plan, growth option. None was picked or dropped by its result. A scheme counts in a period only if its NAVs cover the start of it. For the funds of SBI, ICICI Prudential, Aditya Birla Sun Life, Invesco, LIC, Nippon India, DSP and Franklin Templeton the NAV of 30 November 2026 was matched with the figure in the fund house's own paper.</p>\n<p><b>What is missing.</b> Schemes merged or closed before December 2026. The 10-year schemes ran under other mandates before SEBI's circular of 6 October 2017, so their earlier results are not used.</p>\n<p><b>What was left out.</b> Baroda BNP Paribas Gilt Fund's NAV rises 10.87% on 30 March 2010 in AMFI's data, and Invesco India Gilt Fund's rises 3.78% on 28 June and 4.08% on 5 July 2010. No paper read explains the jumps. Invesco's NAV is also a hundred times larger from 22 April 2013; FinLit put its earlier NAVs on the same scale. The Baroda BNP Paribas NAV was also almost still in 2008 and 2009, so that fund is left out of the figures for those two years. The year 2010 is not shown, and both funds are left out of the figures for periods of one, three and five years.</p>\n<p><b>Difference from the debt funds guide.</b> That page follows three fund houses. This one uses every scheme in the two categories, so its ranges are wider.</p>\n<p><b>Method.</b> A fall is the largest drop from a high to a later low inside the stated period. The wait is counted in calendar days from the low to the first NAV at or above the old high. Returns for one, three and five years are taken at month-ends.</p>\n<h3>The sums on bonds</h3>\n<p>Prices are the present value of each half-yearly payment at the stated yield, with a month counted as 30 days and a year as 360. Bond terms and yields are from DSP's portfolio of 30 November 2026 and the bill's yield from ICICI Prudential's factsheet. The 7.34% used in the examples is the 10-year yield on FinLit's page on interest rates and bond yields, taken as a starting point and not as a forecast. All the examples assume one move in yields, the same for every length, and leave out buying and selling costs.</p>\n<h3>Rules</h3>\n<p>The rules on gilt funds rest on SEBI's Master Circular of 20 March 2026 and the older circulars it brings together; those on buying bonds directly rest on RBI's own papers. For newer changes FinLit read SEBI's public lists: circulars from 27 October to 23 December 2026, consultation papers from 11 August to 24 December 2026, press releases from 5 October to 22 December 2026. SEBI's circulars of 21 March to 26 October 2026 were not all read. For tax, the Income-tax Act, 2025 was read with the Finance Act, 2026 and the Taxation and Other Laws (Amendment) Act, 2026.</p>\n<h3>What was not found or not opened</h3>\n<ul><li>Retail Direct statistics later than 12 August 2024. The RBI's Annual Report for 2025-26, the scheme's own site and the RBI's speech of 23 November 2026 were read for them.</li>\n<li>An official paper that says whether a government security in a Retail Direct account counts as listed for capital gains tax, or as an \"unlisted bond\" under section 76 of the Income-tax Act. The Income Tax Department's page refused the request.</li>\n<li>A reason for the one-day fall in gilt funds of 7 January 2009, when 14 funds lost between 0.68% and 6.63%. It is noted here and not explained.</li>\n<li>Papers of several fund houses with gilt funds, among them HDFC, Kotak, Bandhan, Axis and Edelweiss. Durations and shares of state loans are given only for the houses read.</li>\n<li>The RBI Bulletin of December 2026, whose file did not open.</li>\n<li>The European directive after 31 December 2020. The copy read is the one kept by the United Kingdom.</li></ul>\n<p>No order of a court, tribunal or regulator is told on this page.</p>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "mc26",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds, 20 March 2026",
+   "section": "paras 3.8.2 rows 14 and 15, 5.2.2, 5.7.1, 5.7.4, 5.8, 6.1, 6.18, 10.2.3, 10.5, 13.1, 18.2.2 and the risk-o-meter annexure; page of the file = printed page",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c17",
+   "publisher": "SEBI",
+   "document": "Categorization and Rationalization of Mutual Fund Schemes, SEBI/HO/IMD/DF3/CIR/P/2017/114",
+   "section": "annexure, table of debt schemes, rows 14 and 15, page 6",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2017/1509103633344.pdf",
+   "published": "2017-10-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c26",
+   "publisher": "SEBI",
+   "document": "Categorization and Rationalization of Mutual Fund Schemes, HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026",
+   "section": "debt scheme rows for gilt funds",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/1772079826878.pdf",
+   "published": "2026-02-26",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "regs26",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 2026 (amended up to 10 October 2026)",
+   "section": "regulations 36 to 38, 42 and 66",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792659909505.pdf",
+   "published": "2026-10-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "reg96",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 1996, consolidated text",
+   "section": "dated by the latest amendment printed in it, 1 November 2025; footnotes print the start of each change; replaced by the 2026 Regulations on 1 April 2026",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768571780322.pdf",
+   "published": "2025-11-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "prc",
+   "publisher": "SEBI",
+   "document": "Potential Risk Class Matrix for debt schemes based on Interest Rate Risk and Credit Risk, SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/573",
+   "section": "para 28",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2021/1623068571719.pdf",
+   "published": "2021-06-07",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "swingx",
+   "publisher": "SEBI",
+   "document": "Swing pricing framework for mutual fund schemes, Extension of timeline, SEBI/HO/IMD/IMD-II DOF3/P/CIR/2022/24",
+   "section": "whole circular",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2022/1645783179462.pdf",
+   "published": "2022-02-25",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "liq20",
+   "publisher": "SEBI",
+   "document": "Holding of liquid assets in open ended debt schemes and stress testing, SEBI/HO/IMD/DF3/CIR/P/2020/229",
+   "section": "paras 1, 2 and 4",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2020/1604665207954.pdf",
+   "published": "2020-11-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "lrm21",
+   "publisher": "SEBI",
+   "document": "Prudential norms for liquidity risk management for open ended debt schemes, SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/583",
+   "section": "paras 2 and 4",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2021/1624625715439.pdf",
+   "published": "2021-06-25",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "cdinv",
+   "publisher": "SEBI",
+   "document": "Investment by Mutual Fund Schemes and AMCs in units of Corporate Debt Market Development Fund, SEBI/HO/IMD/PoD2/P/CIR/2023/129",
+   "section": "whole circular",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2023/1690448149986.pdf",
+   "published": "2023-07-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rfq20",
+   "publisher": "SEBI",
+   "document": "Transaction in Corporate Bonds/Commercial Papers through RFQ platform and enhancing transparency pertaining to debt schemes, SEBI/HO/IMD/DF3/CIR/P/2020/130",
+   "section": "portfolio disclosure and date",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2020/1595419277590.pdf",
+   "published": "2020-07-22",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ita",
+   "publisher": "Government of India, Gazette of India",
+   "document": "The Income-tax Act, 2025 (No. 30 of 2025)",
+   "section": "sections 2(60), 2(101), 72, 76, 197, 393(1) and 393(4); Gazette dated by its cover",
+   "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf",
+   "published": "2025-08-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fa26",
+   "publisher": "Government of India, Gazette of India",
+   "document": "The Finance Act, 2026 (No. 4 of 2026)",
+   "section": "section 2 (cess, page 29), section 84 (page 56), First Schedule Part II (page 88); list of amended sections read; Gazette dated by its cover",
+   "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf",
+   "published": "2026-03-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "act21",
+   "publisher": "Ministry of Law and Justice, on India Code",
+   "document": "The Taxation and Other Laws (Amendment) Act, 2026 (No. 21 of 2026)",
+   "section": "section 4: Schedule IV of the Income-tax Act, 2025, entries 13D and 13E; section 7 repeals Ordinance No. 2 of 2026",
+   "url": "https://indiacode.gov.in/server/api/core/bitstreams/86723d62-11db-47af-ac08-46dd6a635dd1/content",
+   "published": "2026-08-17",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "navall",
+   "publisher": "AMFI",
+   "document": "Latest NAV of all schemes",
+   "section": "debt and index fund headings and scheme names; NAVs of 24 December 2026",
+   "url": "https://portal.amfiindia.com/spages/NAVAll.txt",
+   "published": "2026-12-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ar14",
+   "publisher": "RBI",
+   "document": "Annual Report 2013-14, chronology of policy measures",
+   "section": "paras III.10 to III.12 and chronology, entries of 15 to 24 July 2013",
+   "url": "https://www.rbi.org.in/Scripts/AnnualReportPublications.aspx?Id=1121",
+   "published": "2014-08-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "am26",
+   "publisher": "AMFI",
+   "document": "AMFI Monthly Report, November 2026",
+   "section": "open ended debt table, Gilt Fund and Gilt Fund with 10 year constant duration rows; data as on 30 November 2026, no release date printed",
+   "url": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "amser",
+   "publisher": "AMFI",
+   "document": "AMFI Monthly Reports, April 2019 to November 2026 (92 reports, same address pattern: am<mon><yyyy>repo.pdf)",
+   "section": "gilt fund and 10-year fund rows of the reports named in the text; dated by the latest report",
+   "url": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sbifs",
+   "publisher": "SBI Mutual Fund",
+   "document": "All schemes factsheet, November 2026",
+   "section": "pages of the file 92 and 120 to 123",
+   "url": "https://www.sbimf.com/docs/default-source/scheme-factsheets/all-sbimf-schemes-factsheet-november-2026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "icfs",
+   "publisher": "ICICI Prudential Mutual Fund",
+   "document": "Complete factsheet, November 2026",
+   "section": "pages 12 and 227 to 232",
+   "url": "https://www.icicipruamc.com/blob/downloads/Files/Factsheets/Factsheet%20November%202026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "abslfs",
+   "publisher": "Aditya Birla Sun Life Mutual Fund",
+   "document": "Factsheet with data of 30 November 2026",
+   "section": "pages 125 and 163",
+   "url": "https://mutualfund.adityabirlacapital.com/-/media/bsl/files/resources/factsheets/2026/absl-sebi-factsheet_december-2026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "invfs",
+   "publisher": "Invesco Mutual Fund",
+   "document": "Factsheet, November 2026",
+   "section": "page 89",
+   "url": "https://www.invescomutualfund.com/docs/default-source/factsheet/invesco-mf-factsheet-november-20262c0542c8-69b1-4ed5-a8a4-b7ca6a816a47.pdf?sfvrsn=73c13cd_1",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "licfs",
+   "publisher": "LIC Mutual Fund",
+   "document": "Factsheet, 30 November 2026",
+   "section": "page 72",
+   "url": "https://www.licmf.com/assets/downloads/monthly_fact_sheet/2026-2027/12/lic-mf-factsheet-30th-november-2026-111154910.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nippf",
+   "publisher": "Nippon India Mutual Fund",
+   "document": "Monthly portfolio, 30 November 2026 (workbook)",
+   "section": "sheet of Nippon India Gilt Fund",
+   "url": "https://mf.nipponindiaim.com/InvestorServices/FactsheetsDocuments/NIMF-MONTHLY-PORTFOLIO-30-Nov-26.xls",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dsppf",
+   "publisher": "DSP Mutual Fund",
+   "document": "Month-end portfolio, 30 November 2026 (workbook)",
+   "section": "sheets of DSP Gilt Fund and DSP 10 year Constant Maturity Gilt Fund; coupon, maturity and yield of each bond",
+   "url": "https://www.dspim.com/media/pages/mandatory-disclosures/portfolio-disclosures/4e32342e92-1797836058/dsp-monthend-portfolio-as-on-30-november-2026.zip",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ftpf",
+   "publisher": "Franklin Templeton Mutual Fund",
+   "document": "Monthly portfolio, 30 November 2026 (workbook)",
+   "section": "sheet of Franklin India Gilt Fund",
+   "url": "https://www.franklintempletonindia.com/download/en-in/monthly-portfolio-dsclr/ce1a9143-a09a-46d9-a52e-0bba5c892fa6/MF-Monthly-Portfolio-ISIN-30-Nov-2026.xls",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "utipf",
+   "publisher": "UTI Mutual Fund",
+   "document": "Scheme portfolios, 30 November 2026 (workbook)",
+   "section": "sections UTI Gilt Fund and UTI 10 year Constant Maturity Gilt Fund",
+   "url": "https://d3ce1o48hc5oli.cloudfront.net/s3fs-public/2026-12/fw_uti_mf_scheme_portfolios_30.11.2026.zip?VersionId=MvshFnhPL5RiDkUliidcHzL9lXPiZHKh",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rboct26",
+   "publisher": "RBI",
+   "document": "RBI Bulletin, October 2026: State of the Economy",
+   "section": "Government securities market, footnote 56",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=24516",
+   "published": "2026-10-23",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbnov26",
+   "publisher": "RBI",
+   "document": "RBI Bulletin, November 2026: State of the Economy",
+   "section": "footnote 48",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=24587",
+   "published": "2026-11-25",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "adcode",
+   "publisher": "SEBI",
+   "document": "Common Advertisement Code for Specified SEBI Regulated Entities, circular of 18 December 2026",
+   "section": "paras 2 and 15",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797592530615.pdf",
+   "published": "2026-12-18",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "primer",
+   "publisher": "RBI",
+   "document": "Government Securities Market in India: A Primer",
+   "section": "questions 1, 2, 24, 27, 28.3 and 29; the only date the page prints for its text is on its list of primary dealers, \"As on April 01, 2020\"",
+   "url": "https://www.rbi.org.in/Scripts/FS_FAQs.aspx?Id=79",
+   "published": "2020-04-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "faq",
+   "publisher": "RBI",
+   "document": "Retail Direct Scheme, Frequently Asked Questions",
+   "section": "limits as on 12 November 2021",
+   "url": "https://www.rbi.org.in/Scripts/FAQDisplay.aspx?Id=145",
+   "published": "2021-11-12",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rdpr",
+   "publisher": "RBI",
+   "document": "Press release: Retail Direct Scheme, allowing retail investors to open gilt accounts with RBI",
+   "section": "scheme text, parts I to VI",
+   "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=51883",
+   "published": "2021-07-12",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rdmm",
+   "publisher": "RBI",
+   "document": "Retail Direct Scheme, Market Making, RBI/2021-22/147",
+   "section": "annex, paras 1 to 3",
+   "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12216&Mode=0",
+   "published": "2022-01-04",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rdstat",
+   "publisher": "RBI Retail Direct portal",
+   "document": "RBI Retail Direct Statistics: cumulative data",
+   "section": "data as on 12 August 2024, as printed; no release date printed",
+   "url": "https://rbiretaildirect.org.in/stats/RD%20Statistics%2012082024.pdf",
+   "published": "2024-08-12",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pdspeech",
+   "publisher": "RBI",
+   "document": "Government Securities Market: Deepening Liquidity, Broadening Participation and Strengthening Resilience, address of 23 November 2026",
+   "section": "paras 6, 11 and 13, footnote 2",
+   "url": "https://www.rbi.org.in/scripts/BS_SpeechesView.aspx?id=1592",
+   "published": "2026-11-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ar26d",
+   "publisher": "RBI",
+   "document": "Annual Report 2025-26, chapter VII, Public Debt Management",
+   "section": "paras VII.5, VII.6, VII.10 and VII.27",
+   "url": "https://www.rbi.org.in/Scripts/AnnualReportPublications.aspx?Id=1467",
+   "published": "2026-05-29",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ar26f",
+   "publisher": "RBI",
+   "document": "Annual Report 2025-26, economic review: financial markets",
+   "section": "para II.5.12",
+   "url": "https://www.rbi.org.in/Scripts/AnnualReportPublications.aspx?Id=1462",
+   "published": "2026-05-29",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ar09",
+   "publisher": "RBI",
+   "document": "Annual Report 2008-09, chapter VII, Public Debt Management",
+   "section": "paras VII.4 and VII.18",
+   "url": "https://www.rbi.org.in/Scripts/AnnualReportPublications.aspx?Id=901",
+   "published": "2009-08-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ar21d",
+   "publisher": "RBI",
+   "document": "Annual Report 2020-21, chapter VII, Public Debt Management",
+   "section": "para VII.18",
+   "url": "https://www.rbi.org.in/Scripts/AnnualReportPublications.aspx?Id=1320",
+   "published": "2021-05-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pr09",
+   "publisher": "RBI",
+   "document": "Press release of 2 January 2009 on the policy rate cut",
+   "section": "sentence on the 10-year benchmark yield",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=19792",
+   "published": "2009-01-02",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bul13",
+   "publisher": "RBI",
+   "document": "RBI Bulletin, August 2013: financial markets chapter",
+   "section": "paras V.15 and V.16",
+   "url": "https://www.rbi.org.in/scripts/BS_ViewBulletin.aspx?Id=14344",
+   "published": "2013-08-12",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "wp15",
+   "publisher": "RBI",
+   "document": "Working Paper Series (DEPR) 02/2015: Public Debt Management in India and Related Issues",
+   "section": "passage on July and August 2013; views of the authors",
+   "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=16423",
+   "published": "2015-08-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dem17",
+   "publisher": "RBI",
+   "document": "Macroeconomic Impact of Demonetisation: A Preliminary Assessment",
+   "section": "section on the government securities market",
+   "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?Id=17447",
+   "published": "2017-03-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "msm16",
+   "publisher": "RBI",
+   "document": "Mint Street Memo No. 16: Monetary Policy and Yields on Government Securities",
+   "section": "introduction and results; views of the authors, not of RBI",
+   "url": "https://www.rbi.org.in/Scripts/MSM_Mintstreetmemos16.aspx",
+   "published": "2018-12-18",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bul23",
+   "publisher": "RBI",
+   "document": "RBI Bulletin, January 2023: study of what drives the 10-year yield",
+   "section": "Table 9 and the paragraph above it; views of the authors",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=21536",
+   "published": "2023-01-19",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bul25",
+   "publisher": "RBI",
+   "document": "RBI Bulletin, April 2025: State of the Economy",
+   "section": "section IV, G-sec yields",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=23326",
+   "published": "2025-04-22",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fsr24",
+   "publisher": "RBI",
+   "document": "Financial Stability Report, June 2024, chapter I",
+   "section": "paras 1.39, 1.59 and footnote 29",
+   "url": "https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?UrlPage=&ID=1269",
+   "published": "2024-06-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pdm26",
+   "publisher": "Ministry of Finance, Department of Economic Affairs",
+   "document": "Public Debt Management Quarterly Report, April-June 2026",
+   "section": "paras 4.2, 5.1 to 5.6, Tables 4.4 and 4.5; date from the list of reports",
+   "url": "https://dea.gov.in/files/public_debt_management_documents/Q.pdf",
+   "published": "2026-10-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pdm24",
+   "publisher": "Ministry of Finance, Department of Economic Affairs",
+   "document": "Public Debt Management Quarterly Report, July-September 2024",
+   "section": "para 5.1 and 5.3, Tables 4.4 and 5.3; date from the list of reports",
+   "url": "https://dea.gov.in/files/public_debt_management_documents/Quarterly%20Report%20on%20Public%20Debt%20Management%20for%20the%20quarter%20July-September%202024.pdf",
+   "published": "2025-01-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pib26",
+   "publisher": "Press Information Bureau",
+   "document": "Reforms to Expand Foreign Participation in G-Secs",
+   "section": "pages 1 to 4",
+   "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jun/doc202666885601.pdf",
+   "published": "2026-06-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "boelet",
+   "publisher": "Bank of England",
+   "document": "Letter to the Chair of the Treasury Committee, 5 October 2022",
+   "section": "pages 2 to 7",
+   "url": "https://www.bankofengland.co.uk/-/media/boe/files/letter/2022/october/letter-from-jon-cunliffe-ldi-5-october-2022",
+   "published": "2022-10-05",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "boeqb",
+   "publisher": "Bank of England",
+   "document": "Quarterly Bulletin 2023: Financial stability buy/sell tools, a gilt market case study",
+   "section": "context and outline of the intervention",
+   "url": "https://www.bankofengland.co.uk/quarterly-bulletin/2023/2023/financial-stability-buy-sell-tools-a-gilt-market-case-study",
+   "published": "2023-11-20",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "boewp",
+   "publisher": "Bank of England",
+   "document": "Staff Working Paper No. 1,019: An anatomy of the 2022 gilt market crisis",
+   "section": "abstract and introduction, pages 1 to 4; author's views",
+   "url": "https://www.bankofengland.co.uk/-/media/boe/files/working-paper/2023/an-anatomy-of-the-2022-gilt-market-crisis.pdf",
+   "published": "2023-03",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fed22",
+   "publisher": "Federal Reserve Board",
+   "document": "Financial Stability Report, November 2022",
+   "section": "page 57 of the file, text above figure 4.7",
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20221104.pdf",
+   "published": "2022-11",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "names23",
+   "publisher": "United States Securities and Exchange Commission, in the Federal Register",
+   "document": "Investment Company Names, final rule",
+   "section": "rule 35d-1(a)(1) and (a)(2)(i); effective date line",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-11/html/2023-20793.htm",
+   "published": "2023-10-11",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ucits54",
+   "publisher": "European Union directive 2009/65/EC, copy on legislation.gov.uk",
+   "document": "Article 54, funds that invest up to 100% in one government's securities",
+   "section": "paras 1 to 3; the copy carries no change after 31 December 2020",
+   "url": "https://www.legislation.gov.uk/eudr/2009/65/article/54",
+   "published": "2020-12-31",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "calc",
+   "publisher": "FinLit calculation from primary data",
+   "document": "FinLit counts for this document",
+   "section": "falls, waits and returns from AMFI's NAV history of 28 schemes to 24 December 2026; bond prices from terms and yields printed by DSP and ICICI Prudential; method in the Sources section",
+   "url": "https://www.amfiindia.com/net-asset-value/nav-history",
+   "published": "2026-12-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "val19",
+   "publisher": "SEBI",
+   "document": "Valuation of money market and debt securities, SEBI/HO/IMD/DF4/CIR/P/2019/102",
+   "section": "para 1.1.2.3, government securities; para 13.1, start",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2019/1569342616444.pdf",
+   "published": "2019-09-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "flm",
+   "publisher": "FinLit",
+   "document": "Gilt and Government Securities Funds",
+   "section": "terms, the mechanics of bonds, assumed amounts and the record of pages searched, in this document",
+   "url": "https://finlitventures.com/learn/knowledge/mutual-funds/gilt-and-government-securities-funds",
+   "published": "2026-12-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "page_y",
+   "publisher": "FinLit",
+   "document": "Interest rates and bond yields",
+   "section": "10-year yield of 4 December 2026",
+   "url": "https://finlitventures.com/learn/economy/interest-rates-and-bond-yields",
+   "published": "2026-12-11",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "page_s",
+   "publisher": "FinLit",
+   "document": "Mutual Fund Score: tool guide",
+   "section": "How to read it, row on debt funds",
+   "url": "https://finlitventures.com/learn/tools/mutual-fund-score",
+   "published": "2026-12-13",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "tatapf",
+   "publisher": "Tata Mutual Fund",
+   "document": "Monthly portfolio, 30 November 2026 (workbook)",
+   "section": "sheet of Tata Gilt Fund",
+   "url": "https://www.tatamutualfund.com/system/files/2026-12/Monthly%20Portfolio%20as%20on%2030th%20November%202026.xlsx",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f001",
+   "text": "Gilt fund: at least 80% of total assets in government securities, across maturity. Macaulay duration is not limited.",
+   "value": 80,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 3.8.2 row 14, page 34",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f002",
+   "text": "10-year fund: at least 80% in government securities \"such that the Macaulay duration of the portfolio is equal to 10 years\"; the type line speaks of \"a constant maturity of 10 years\".",
+   "value": 10,
+   "unit": "years",
+   "source": "mc26",
+   "locator": "para 3.8.2 row 15, page 35",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f003",
+   "text": "On 30 November 2026 the 10-year funds that print it had a Macaulay duration of 6.96 (DSP), 7.00 (SBI) and 7.85 (ICICI Prudential) years; their average maturities were 9.36, 9.52 and 10.78 years.",
+   "value": [
+    6.96,
+    7.0,
+    7.85,
+    9.36,
+    9.52,
+    10.78
+   ],
+   "unit": "years, Macaulay then average maturity",
+   "source": "sbifs",
+   "locator": "SBI file pages 120 and 121; DSP workbook; ICICI Prudential pages 230 to 232",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f004",
+   "text": "The 10% liquid assets rule for debt funds leaves out both gilt categories.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 5.7.1, page 79",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f005",
+   "text": "Stress testing covers all open ended debt schemes except overnight, so gilt funds are inside it; at least monthly.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 5.2.2, page 70",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f006",
+   "text": "AMFI's liquidity risk framework, swing pricing and the corporate bond backstop fund all leave out both gilt categories.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 5.7.4 page 80; 5.8.1 and 5.8.3 pages 80 and 81; 18.2.2 page 274",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f007",
+   "text": "SEBI's credit risk scale gives government securities, state loans, repo on them, TREPS and cash 13, one step above AAA at 12.",
+   "value": 13,
+   "unit": "credit risk value",
+   "source": "mc26",
+   "locator": "para 6.18, page 100",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f008",
+   "text": "Government securities, treasury bills included, are valued at security level prices obtained from valuation agencies, irrespective of residual maturity.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 10.5.1, page 180",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f009",
+   "text": "Issuer limits do not apply to government securities, treasury bills and triparty repo on them; a gilt fund may hold one bond above 90%.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 13.1 item 2, page 197",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f010",
+   "text": "A government security is a tradeable instrument issued by the Central Government or the State Governments; state loans (SDLs) are included.",
+   "value": null,
+   "unit": "",
+   "source": "primer",
+   "locator": "questions 1.2 and 1.7",
+   "as_of": "2020-04-01"
+  },
+  {
+   "id": "f011",
+   "text": "RBI: government securities carry practically no risk of default and are called risk-free gilt-edged instruments.",
+   "value": null,
+   "unit": "",
+   "source": "primer",
+   "locator": "question 1.2",
+   "as_of": "2020-04-01"
+  },
+  {
+   "id": "f012",
+   "text": "Treasury bills run 91, 182 or 364 days. Bonds of 50 years are issued now: one matures in January 2076.",
+   "value": [
+    91,
+    182,
+    364,
+    50
+   ],
+   "unit": "days",
+   "source": "primer",
+   "locator": "questions 1.3 and 2; 2076 bond: DSP workbook",
+   "as_of": "2020-04-01"
+  },
+  {
+   "id": "f013",
+   "text": "RBI names the risks of government securities: market (interest rate), reinvestment and liquidity risk. A liquid 10-year bond can become hard to sell after two years as newer bonds take over.",
+   "value": null,
+   "unit": "",
+   "source": "primer",
+   "locator": "question 29.1 to 29.3",
+   "as_of": "2020-04-01"
+  },
+  {
+   "id": "f014",
+   "text": "RBI's own example: a 15-year bond with a duration of 7 years falls about 7% if the interest rate rises by 1% a year; convexity is left out.",
+   "value": 7,
+   "unit": "%",
+   "source": "primer",
+   "locator": "question 27.2",
+   "as_of": "2020-04-01"
+  },
+  {
+   "id": "f015",
+   "text": "6.94% government bond of 11 May 2036, yield 7.3085% on 30 November 2026: modified duration 6.78 years. Yield up one point: price down 6.49%; down one point: up 7.08%.",
+   "value": [
+    6.78,
+    7.02,
+    58.4,
+    -6.49,
+    7.08,
+    7.31,
+    6.94
+   ],
+   "unit": "years; %",
+   "source": "calc",
+   "locator": "coupon, maturity and yield from the DSP workbook",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f016",
+   "text": "7.63% government bond of 15 September 2056 (30 years), yield 7.8032%: modified duration 11.36 years. Yield up one point: down 10.36%; down one point: up 12.54%.",
+   "value": [
+    11.36,
+    11.81,
+    217.7,
+    -10.36,
+    12.54,
+    7.8,
+    7.63
+   ],
+   "unit": "years; %",
+   "source": "calc",
+   "locator": "DSP workbook",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f017",
+   "text": "7.71% government bond of 18 May 2066 (40 years), yield 7.8435%: modified duration 12.13 years. Yield up one point: down 10.93%; down one point: up 13.58%.",
+   "value": [
+    12.13,
+    12.6,
+    263.3,
+    -10.93,
+    13.58,
+    7.84,
+    7.71
+   ],
+   "unit": "years; %",
+   "source": "calc",
+   "locator": "DSP workbook",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f018",
+   "text": "182-day treasury bill at 6.54%: price down 0.48% if its yield rises one point, up 0.49% if it falls one point.",
+   "value": [
+    -0.48,
+    0.49,
+    6.54
+   ],
+   "unit": "%",
+   "source": "calc",
+   "locator": "yield from the ICICI Prudential factsheet, page 12 (CCIL named there)",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f019",
+   "text": "Duration alone says 11.4% for the 30-year bond both ways; the true moves are 10.4% down and 12.5% up. Convexity explains the gap, and it grows with maturity.",
+   "value": [
+    11.36,
+    10.36,
+    12.54
+   ],
+   "unit": "%",
+   "source": "calc",
+   "locator": "worked by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f020",
+   "text": "A 40-year bond is hardly more sensitive than a 30-year one (12.1 against 11.4 years), because its extra coupons and far-off principal weigh little at today's yields.",
+   "value": [
+    11.36,
+    12.13
+   ],
+   "unit": "years",
+   "source": "calc",
+   "locator": "worked by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f021",
+   "text": "First-order effect of a one-point rise on the printed portfolios: SBI Gilt 2.8%, SBI 10-year 6.8%, ICICI Prudential Gilt 9.4%. Two gilt funds can differ more than three times.",
+   "value": [
+    2.83,
+    6.75,
+    9.39
+   ],
+   "unit": "% fall, before the interest earned",
+   "source": "calc",
+   "locator": "modified durations in the two factsheets, pages 92 and 227 to 229",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f022",
+   "text": "SBI 10-year fund: 6.75 years of modified duration against a yield of 7.44% less 0.62% cost, which a one-point rise would lift to 7.82% net, earned on the 93.25% of the value that is left, means about 11.1 months of net yield make up the rise, if yields then stay put.",
+   "value": 11.1,
+   "unit": "months",
+   "source": "calc",
+   "locator": "SBI factsheet page 92",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f023",
+   "text": "Illustration, 10-year at 7.34%, yields jump one point on day one and stay: ₹100 becomes 101.25 after 1 year, 119.22 after 3, 140.39 after 5 and 165.31 after 7, against 107.47, 124.14, 143.39 and 165.63 with no move. It catches up a little after 7 years, near the 7-year duration.",
+   "value": {
+    "1": [
+     101.25,
+     107.47
+    ],
+    "3": [
+     119.22,
+     124.14
+    ],
+    "5": [
+     140.39,
+     143.39
+    ],
+    "7": [
+     165.31,
+     165.63
+    ],
+    "10": [
+     211.23,
+     205.62
+    ]
+   },
+   "unit": "rupees, gross of cost and tax",
+   "source": "calc",
+   "locator": "half-yearly coupons reinvested at the new yield",
+   "as_of": "2026-12-04"
+  },
+  {
+   "id": "f024",
+   "text": "The same first rise hits a bond held and a rolling 10-year fund alike. Nine years later the bond has one year left: a second one-point rise costs it 0.94%, and costs the fund, which is again at 10 years, 6.41%.",
+   "value": {
+    "bond": -0.94,
+    "fund": -6.41
+   },
+   "unit": "%",
+   "source": "calc",
+   "locator": "yield 8.34% to 9.34%",
+   "as_of": "2026-12-04"
+  },
+  {
+   "id": "f025",
+   "text": "10-year yield 8.66% on 29 September 2008, 5.31% on 1 January 2009.",
+   "value": [
+    8.66,
+    5.31
+   ],
+   "unit": "%",
+   "source": "pr09",
+   "locator": "press release text",
+   "as_of": "2009-01-01"
+  },
+  {
+   "id": "f026",
+   "text": "The RBI: the cost of market borrowing fell up to January 2009; \"due to higher than expected borrowing programme by both the Central and the State Governments\" it rose moderately after that.",
+   "value": null,
+   "unit": "",
+   "source": "ar09",
+   "locator": "para VII.4",
+   "as_of": "2009-08-27"
+  },
+  {
+   "id": "f027",
+   "text": "10-year yield 7.12% on 24 May 2013, 7.60% on 15 July, 8.13% on 16 July after RBI's measures.",
+   "value": [
+    7.12,
+    7.6,
+    8.13
+   ],
+   "unit": "%",
+   "source": "bul13",
+   "locator": "paras V.15 and V.16",
+   "as_of": "2013-07-16"
+  },
+  {
+   "id": "f028",
+   "text": "It touched 9.27% on 19 August 2013, against 7.60% on 15 July.",
+   "value": 9.27,
+   "unit": "%",
+   "source": "wp15",
+   "locator": "passage on July 2013",
+   "as_of": "2013-08-19"
+  },
+  {
+   "id": "f030",
+   "text": "10-year yield 6.80% on 8 November 2016, as low as 6.18% on 24 November, 6.33% on 28 November after the incremental cash reserve ratio, then up 21 basis points after the 7 December pause.",
+   "value": [
+    6.8,
+    6.18,
+    6.33
+   ],
+   "unit": "%",
+   "source": "dem17",
+   "locator": "section on government securities",
+   "as_of": "2016-11-28"
+  },
+  {
+   "id": "f031",
+   "text": "Yields firmed up significantly over two days after the policy stance changed from accommodative to neutral on 8 February 2017, a change largely not expected by market participants.",
+   "value": null,
+   "unit": "",
+   "source": "dem17",
+   "locator": "same section; expectation: closing section",
+   "as_of": "2017-02-09"
+  },
+  {
+   "id": "f033",
+   "text": "One study found that 15% of a policy rate change had passed to the 10-year yield after 12 months, against 86% for paper of 15 to 91 days.",
+   "value": [
+    15,
+    86
+   ],
+   "unit": "%",
+   "source": "msm16",
+   "locator": "results on pass-through; authors' views",
+   "as_of": "2018-12-18"
+  },
+  {
+   "id": "f034",
+   "text": "Another study, with daily data, found that a rise of 100 basis points in the repo rate itself lifts the 10-year yield by 6; borrowing, liquidity and inflation surprises count as well.",
+   "value": 6,
+   "unit": "basis points",
+   "source": "bul23",
+   "locator": "Table 9 and text above; authors' views",
+   "as_of": "2023-01-19"
+  },
+  {
+   "id": "f038",
+   "text": "10-year yield 6.39% on 16 April 2025.",
+   "value": 6.39,
+   "unit": "%",
+   "source": "bul25",
+   "locator": "section IV",
+   "as_of": "2025-04-16"
+  },
+  {
+   "id": "f040",
+   "text": "In 2025-26 the 10-year yield rose 49 basis points (0.49 percentage points) although policy was eased.",
+   "value": [
+    49,
+    0.49
+   ],
+   "unit": "basis points",
+   "source": "ar26d",
+   "locator": "para VII.10",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f041",
+   "text": "On the last trading day of 2025-26 the 10-year yield crossed 7% for the first time since July 2024. The RBI names higher-than-expected borrowing in the Union Budget 2026-27 and a sharp rise in crude oil prices after the Middle East conflict escalated.",
+   "value": 7,
+   "unit": "%",
+   "source": "ar26f",
+   "locator": "para II.5.12",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f042",
+   "text": "Par yields at end-June 2026: 10-year 6.74% (7.11% at end-March), 30-year 7.33% (7.72%).",
+   "value": {
+    "10y": [
+     7.11,
+     6.74
+    ],
+    "30y": [
+     7.72,
+     7.33
+    ]
+   },
+   "unit": "%",
+   "source": "pdm26",
+   "locator": "para 5.1, page 12 (page 16 of the file)",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f045",
+   "text": "7.19% at end-September and 7.39% on 19 October 2026; RBI calls it a three-year high and names crude oil and US yields first, then its own rate rise.",
+   "value": [
+    7.19,
+    7.39
+   ],
+   "unit": "%",
+   "source": "rboct26",
+   "locator": "G-sec paragraph and footnote 56",
+   "as_of": "2026-10-19"
+  },
+  {
+   "id": "f046",
+   "text": "7.41% at end-October and 7.25% on 19 November 2026.",
+   "value": [
+    7.41,
+    7.25
+   ],
+   "unit": "%",
+   "source": "rbnov26",
+   "locator": "footnote 48",
+   "as_of": "2026-11-19"
+  },
+  {
+   "id": "f049",
+   "text": "2008 to 2009: 11 gilt funds with a full record from 2 January 2008 fell 4.23% to 16.31% from high to low; from the low it took 471 to 1,226 days to regain the high. 8 of the eleven fell more than 13%. Baroda BNP Paribas Gilt Fund is left out: its NAV was almost still in both years.",
+   "value": {
+    "fall": [
+     -16.31,
+     -4.23
+    ],
+    "days": [
+     471,
+     1226
+    ],
+    "schemes": 11,
+    "more_than_13": 8
+   },
+   "unit": "%; days",
+   "source": "calc",
+   "locator": "AMFI NAV history, regular growth plans",
+   "as_of": "2009-12-31"
+  },
+  {
+   "id": "f051",
+   "text": "2013: 16 gilt funds fell 6.82% to 13.43% (most from 27 May or early June to 19 August) and needed 150 to 414 days to regain the high.",
+   "value": {
+    "fall": [
+     -13.43,
+     -6.82
+    ],
+    "days": [
+     150,
+     414
+    ],
+    "schemes": 16
+   },
+   "unit": "%; days",
+   "source": "calc",
+   "locator": "AMFI NAV history, regular growth plans",
+   "as_of": "2014-04-30"
+  },
+  {
+   "id": "f052",
+   "text": "16 July 2013, one day: 16 gilt funds fell 1.30% to 3.94%.",
+   "value": [
+    -3.94,
+    -1.3
+   ],
+   "unit": "%",
+   "source": "calc",
+   "locator": "AMFI NAV history, regular growth plans",
+   "as_of": "2013-07-16"
+  },
+  {
+   "id": "f053",
+   "text": "8 to 24 November 2016: 17 gilt funds rose 2.88% to 6.70%.",
+   "value": [
+    2.88,
+    6.7
+   ],
+   "unit": "%",
+   "source": "calc",
+   "locator": "AMFI NAV history, regular growth plans",
+   "as_of": "2016-11-24"
+  },
+  {
+   "id": "f054",
+   "text": "8 and 9 February 2017, two days: 18 gilt funds fell 1.12% to 3.72%.",
+   "value": [
+    -3.72,
+    -1.12
+   ],
+   "unit": "%",
+   "source": "calc",
+   "locator": "AMFI NAV history, regular growth plans",
+   "as_of": "2017-02-09"
+  },
+  {
+   "id": "f055",
+   "text": "November 2016 to September 2018: 17 gilt funds had a largest fall of 2.50% to 7.91% and needed 42 to 391 days to regain the high.",
+   "value": {
+    "fall": [
+     -7.91,
+     -2.5
+    ],
+    "days": [
+     42,
+     391
+    ],
+    "schemes": 17
+   },
+   "unit": "%; days",
+   "source": "calc",
+   "locator": "AMFI NAV history, regular growth plans",
+   "as_of": "2018-09-30"
+  },
+  {
+   "id": "f056",
+   "text": "2020: 18 gilt funds fell 2.10% to 3.21% at most, 4 ten-year funds 2.71% to 2.99%, nearly all in the days from 9 March; 14 to 49 days to regain it.",
+   "value": {
+    "gilt": [
+     -3.21,
+     -2.1
+    ],
+    "ten": [
+     -2.99,
+     -2.71
+    ],
+    "days": [
+     14,
+     49
+    ]
+   },
+   "unit": "%; days",
+   "source": "calc",
+   "locator": "AMFI NAV history, regular growth plans",
+   "as_of": "2020-12-31"
+  },
+  {
+   "id": "f057",
+   "text": "January 2022 to June 2023: 18 gilt funds fell 0.83% to 3.50% at most; 4 ten-year funds 4.05% to 4.86%, regained in 78 to 171 days.",
+   "value": {
+    "gilt": [
+     -3.5,
+     -0.83
+    ],
+    "ten": [
+     -4.86,
+     -4.05
+    ],
+    "days_ten": [
+     78,
+     171
+    ],
+    "days_gilt": [
+     36,
+     206
+    ]
+   },
+   "unit": "%; days",
+   "source": "calc",
+   "locator": "AMFI NAV history, regular growth plans",
+   "as_of": "2023-06-30"
+  },
+  {
+   "id": "f058",
+   "text": "May 2025 to November 2026: 22 gilt funds with a full record fell 2.48% to 6.86% at most, and 20 of them had made it up at some point by 24 December 2026; 5 ten-year funds fell 3.35% to 3.55% from 14 August 2026 to late October. By 24 December 2026, 17 of all 23 gilt funds and all five ten-year funds had not got back to their highest NAV from before December 2026.",
+   "value": {
+    "gilt": [
+     -6.86,
+     -2.48
+    ],
+    "gilt_schemes": 22,
+    "ten": [
+     -3.55,
+     -3.35
+    ],
+    "gilt_made_up": 20,
+    "gilt_high_not_regained": 17,
+    "ten_high_not_regained": 5
+   },
+   "unit": "%",
+   "source": "calc",
+   "locator": "AMFI NAV history, regular growth plans",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f059",
+   "text": "The rate rise of 7 October 2026: that day and the next, ten-year funds moved about -0.2% and -0.3%. Over October they lost 0.96% to 1.10%; gilt funds moved from +0.24% to -1.38%.",
+   "value": {
+    "day": [
+     -0.24,
+     -0.19
+    ],
+    "next": [
+     -0.33,
+     -0.28
+    ],
+    "october_ten": [
+     -1.1,
+     -0.96
+    ],
+    "october_gilt": [
+     -1.38,
+     0.24
+    ]
+   },
+   "unit": "%",
+   "source": "calc",
+   "locator": "AMFI NAV history, regular growth plans",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f060",
+   "text": "The rate rise of 4 December 2026, twice as large: ten-year funds moved -0.03% to -0.05% that day, and all 28 funds stood higher on 24 December than on 3 December (0.34% to 1.01%).",
+   "value": {
+    "day_ten": [
+     -0.05,
+     -0.03
+    ],
+    "to_24dec": [
+     0.34,
+     1.01
+    ]
+   },
+   "unit": "%",
+   "source": "calc",
+   "locator": "AMFI NAV history, regular growth plans",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f067",
+   "text": "What the direct plan earned more than the regular plan, a year to 30 November 2026: 0.15 to 1.17 points over 1 year (28 schemes), 0.17 to 1.08 a year over 10 years (22 schemes).",
+   "value": {
+    "1": [
+     0.15,
+     0.61,
+     1.17,
+     28
+    ],
+    "5": [
+     0.16,
+     0.6,
+     1.08,
+     22
+    ],
+    "10": [
+     0.17,
+     0.64,
+     1.08,
+     22
+    ]
+   },
+   "unit": "percentage points: lowest, middle, highest, schemes",
+   "source": "calc",
+   "locator": "AMFI NAV history, regular growth plans",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f068",
+   "text": "Gilt funds at end-November 2026: 23 schemes, 1,85,439 folios, ₹28,800.19 crore.",
+   "value": {
+    "schemes": 23,
+    "folios": 185439,
+    "assets_crore": 28800.19
+   },
+   "unit": "",
+   "source": "am26",
+   "locator": "Gilt Fund row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f069",
+   "text": "10-year funds: 5 schemes, 34,057 folios, ₹3,931.49 crore.",
+   "value": {
+    "schemes": 5,
+    "folios": 34057,
+    "assets_crore": 3931.49
+   },
+   "unit": "",
+   "source": "am26",
+   "locator": "10 year constant duration row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f070",
+   "text": "Net flow in November 2026: gilt funds ₹223.23 crore out, 10-year funds ₹158.53 crore in.",
+   "value": [
+    -223.23,
+    158.53
+   ],
+   "unit": "₹ crore",
+   "source": "am26",
+   "locator": "same rows",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f071",
+   "text": "October 2026: gilt funds ₹636.17 crore out, 10-year funds ₹98.89 crore out.",
+   "value": [
+    -636.17,
+    -98.89
+   ],
+   "unit": "₹ crore",
+   "source": "amser",
+   "locator": "report of October 2026",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f073",
+   "text": "Gilt fund assets: ₹9,284.98 crore (March 2020), 21,458.10 (March 2023), 27,267.73 (March 2024), 41,449.72 (June 2025), 33,620.53 (March 2026), 28,800.19 (November 2026).",
+   "value": [
+    9284.98,
+    21458.1,
+    27267.73,
+    41449.72,
+    33620.53,
+    28800.19
+   ],
+   "unit": "₹ crore",
+   "source": "amser",
+   "locator": "reports of those months",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f074",
+   "text": "March 2023, the last month before the tax change: ₹4,430.57 crore into gilt funds and ₹1,935.72 crore into 10-year funds. March 2026: ₹3,078.40 crore out of gilt funds.",
+   "value": [
+    4430.57,
+    1935.72,
+    -3078.4
+   ],
+   "unit": "₹ crore",
+   "source": "amser",
+   "locator": "reports of March 2023 and March 2026",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f075",
+   "text": "SBI Gilt, 30 November 2026: ₹7,917.41 crore, modified duration 2.83 years, average maturity 7.24 years, yield 6.71%, base expense 0.81% regular and 0.4% direct; 43% central bonds, 31% treasury bills, 6.5% state loans, 19% cash.",
+   "value": {
+    "assets_crore": 7917.41,
+    "modified_duration": 2.83,
+    "average_maturity": 7.24,
+    "yield_pct": 6.71,
+    "base_expense_regular_direct": [
+     0.81,
+     0.4
+    ],
+    "return_1y_3y_5y_regular": [
+     3.59,
+     6.03,
+     5.8
+    ]
+   },
+   "unit": "mixed",
+   "source": "sbifs",
+   "locator": "pages 92, 122 and 123",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f076",
+   "text": "ICICI Prudential Gilt, 30 November 2026: ₹9,517.79 crore, modified duration 9.39 years, average maturity 21.93 years, yield 7.97%, base expense 0.94% regular and 0.49% direct; 97.9% government paper.",
+   "value": {
+    "assets_crore": 9517.79,
+    "modified_duration": 9.39,
+    "average_maturity": 21.93,
+    "yield_pct": 7.97,
+    "base_expense_regular_direct": [
+     0.94,
+     0.49
+    ],
+    "return_1y_3y_5y_regular": [
+     2.59,
+     5.89,
+     5.55
+    ]
+   },
+   "unit": "mixed",
+   "source": "icfs",
+   "locator": "pages 227 to 229",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f077",
+   "text": "Aditya Birla Sun Life Gilt, 30 November 2026: ₹1,055.19 crore, modified duration 5.68 years, average maturity 15.14 years, yield 7.13%, base expense 0.97% regular and 0.42% direct; bills, floating rate bonds and state loans among its ten largest holdings.",
+   "value": {
+    "assets_crore": 1055.19,
+    "modified_duration": 5.68,
+    "average_maturity": 15.14,
+    "yield_pct": 7.13,
+    "base_expense_regular_direct": [
+     0.97,
+     0.42
+    ],
+    "return_1y_3y_5y_regular": [
+     1.67,
+     null,
+     null
+    ]
+   },
+   "unit": "mixed",
+   "source": "abslfs",
+   "locator": "pages 125 and 163",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f078",
+   "text": "Invesco India Gilt, 30 November 2026: ₹96.39 crore, modified duration 7.87 years, average maturity 17.16 years, yield 7.4%, base expense 1.06% regular and 0.39% direct.",
+   "value": {
+    "assets_crore": 96.39,
+    "modified_duration": 7.87,
+    "average_maturity": 17.16,
+    "yield_pct": 7.4,
+    "base_expense_regular_direct": [
+     1.06,
+     0.39
+    ],
+    "return_1y_3y_5y_regular": [
+     1.55,
+     null,
+     null
+    ]
+   },
+   "unit": "mixed",
+   "source": "invfs",
+   "locator": "page 89",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f079",
+   "text": "LIC MF Gilt, 30 November 2026: ₹43.01 crore, modified duration 5.73 years, average maturity 14.88 years, yield 6.75%, base expense 0.97% regular and 0.59% direct; exit load 0.25% within 30 days.",
+   "value": {
+    "assets_crore": 43.01,
+    "modified_duration": 5.73,
+    "average_maturity": 14.88,
+    "yield_pct": 6.75,
+    "base_expense_regular_direct": [
+     0.97,
+     0.59
+    ],
+    "return_1y_3y_5y_regular": [
+     2.71,
+     null,
+     null
+    ]
+   },
+   "unit": "mixed",
+   "source": "licfs",
+   "locator": "page 72",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f080",
+   "text": "SBI 10-year, 30 November 2026: ₹1,422.14 crore, modified duration 6.75 years, average maturity 9.52 years, yield 7.44%, base expense 0.53% regular and 0.27% direct; 98.9% central bonds.",
+   "value": {
+    "assets_crore": 1422.14,
+    "modified_duration": 6.75,
+    "average_maturity": 9.52,
+    "yield_pct": 7.44,
+    "base_expense_regular_direct": [
+     0.53,
+     0.27
+    ],
+    "return_1y_3y_5y_regular": [
+     1.78,
+     6.26,
+     5.11
+    ]
+   },
+   "unit": "mixed",
+   "source": "sbifs",
+   "locator": "pages 92, 120 and 121",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f081",
+   "text": "ICICI Prudential 10-year, 30 November 2026: ₹1,835.85 crore, modified duration 7.57 years, average maturity 10.78 years, yield 7.7%, base expense 0.37% regular and 0.24% direct; one bond, 6.94% May 2036, is 93.07%.",
+   "value": {
+    "assets_crore": 1835.85,
+    "modified_duration": 7.57,
+    "average_maturity": 10.78,
+    "yield_pct": 7.7,
+    "base_expense_regular_direct": [
+     0.37,
+     0.24
+    ],
+    "return_1y_3y_5y_regular": [
+     2.46,
+     null,
+     null
+    ]
+   },
+   "unit": "mixed",
+   "source": "icfs",
+   "locator": "pages 230 to 232",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f082",
+   "text": "SBI total expense ratios, regular and direct: gilt fund 0.99% and 0.50%; 10-year fund 0.62% and 0.32%.",
+   "value": {
+    "gilt": [
+     0.99,
+     0.5
+    ],
+    "ten": [
+     0.62,
+     0.32
+    ]
+   },
+   "unit": "% a year",
+   "source": "sbifs",
+   "locator": "page 92 and pages 120 to 123",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f083",
+   "text": "DSP Gilt: ₹978.92 crore, 97.86% in government paper, modified duration 9.45 years, residual maturity 32.7 years, state loans 17.6%.",
+   "value": [
+    978.92,
+    97.86,
+    9.45,
+    32.7,
+    17.6,
+    7.63,
+    17.62
+   ],
+   "unit": "mixed",
+   "source": "dsppf",
+   "locator": "sheet GILT",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f084",
+   "text": "DSP 10-year: ₹40.69 crore, one bond (6.94% 2036) 96.83%, modified duration 6.71 years, residual maturity 9.36 years, yield 7.43%.",
+   "value": [
+    40.69,
+    96.83,
+    6.71,
+    9.36,
+    7.43
+   ],
+   "unit": "mixed",
+   "source": "dsppf",
+   "locator": "sheet CONSTANT MATURITY",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f085",
+   "text": "Nippon India Gilt: ₹1,373.3 crore, 83.06% government paper of which state loans 20.4 points, 13.67% overnight money, average maturity 17.8 years.",
+   "value": [
+    1373.3,
+    83.06,
+    20.4,
+    13.67,
+    17.8
+   ],
+   "unit": "mixed",
+   "source": "nippf",
+   "locator": "gilt sheet; state loans added up by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f086",
+   "text": "Franklin India Gilt: ₹141.64 crore, about 68% in state loans, 0.65% in a central bond, one bill 17.65%; interest rate swaps with a notional of 49.4%; average maturity 5.4 years.",
+   "value": {
+    "assets_crore": 141.64,
+    "sdl_pct": 67.95,
+    "goi_pct": 0.65,
+    "tbill_pct": 17.65,
+    "swap_notional_pct": 49.42,
+    "average_maturity": 5.38
+   },
+   "unit": "mixed",
+   "source": "ftpf",
+   "locator": "gilt sheet",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f087",
+   "text": "UTI Gilt: ₹401.46 crore, bills 33.6%, central bonds 40.8%, state loans 9.3%, cash 16.0%, average maturity 11.96 years.",
+   "value": {
+    "assets_crore": 401.46,
+    "sdl_pct": 9.34,
+    "tbill_pct": 33.63,
+    "goi_pct": 40.81,
+    "cash_pct": 15.96
+   },
+   "unit": "mixed",
+   "source": "utipf",
+   "locator": "UTI Gilt Fund section",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f088",
+   "text": "State loans in the six gilt funds where they could be counted run from 3.9% (Tata) to about 68% (Franklin); the label does not tell the share.",
+   "value": [
+    3.87,
+    67.95
+   ],
+   "unit": "%",
+   "source": "ftpf",
+   "locator": "SBI factsheet pages 122 and 123; Nippon, DSP, Tata, UTI and Franklin workbooks",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f089",
+   "text": "In the DSP workbook two state loans yield 8.06% and 8.07% against 7.80% to 7.87% for longer central bonds, on the same day.",
+   "value": [
+    8.0635,
+    8.0701,
+    7.8032,
+    7.865
+   ],
+   "unit": "%",
+   "source": "dsppf",
+   "locator": "sheet GILT",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f090",
+   "text": "Retail Direct: one gilt account a person with RBI, single or joint, opened online; no fee to open, keep it or bid. Payment gateway charges are the investor's.",
+   "value": 0,
+   "unit": "Rs",
+   "source": "rdpr",
+   "locator": "parts IV and VI",
+   "as_of": "2021-07-12"
+  },
+  {
+   "id": "f091",
+   "text": "Limits in an auction: ₹2 crore of face value per security; state loans 1% of the notified amount.",
+   "value": [
+    2,
+    1
+   ],
+   "unit": "₹ crore; %",
+   "source": "faq",
+   "locator": "question on the maximum",
+   "as_of": "2021-11-12"
+  },
+  {
+   "id": "f092",
+   "text": "Bids are non-competitive: the investor pays the weighted average price of the auction and cannot name a yield. The extra money taken with the bid comes back within two business days.",
+   "value": null,
+   "unit": "",
+   "source": "faq",
+   "locator": "questions on primary auctions and 37",
+   "as_of": "2021-11-12"
+  },
+  {
+   "id": "f093",
+   "text": "Before maturity the way out is a sale on NDS-OM (odd lot or request for quote). RBI: credit risk free, but there are market risks if you sell before maturity.",
+   "value": null,
+   "unit": "",
+   "source": "faq",
+   "locator": "questions 32 and on risk",
+   "as_of": "2021-11-12"
+  },
+  {
+   "id": "f094",
+   "text": "Coupons, sale proceeds and redemption are paid into the linked bank account; reinvesting is the holder's own task.",
+   "value": null,
+   "unit": "",
+   "source": "rdpr",
+   "locator": "scheme text, transactions and services",
+   "as_of": "2021-07-12"
+  },
+  {
+   "id": "f095",
+   "text": "An automatic bidding facility for treasury bills, for first purchase and reinvestment, has been enabled on Retail Direct.",
+   "value": null,
+   "unit": "",
+   "source": "ar26d",
+   "locator": "para VII.5",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f096",
+   "text": "Retail Direct on 12 August 2024: 1,62,036 accounts; ₹5,108.16 crore of primary subscriptions, of which bills 3,501.55, gold bonds 298.61 and floating rate savings bonds 253.64; ₹756.17 crore traded; ₹2,201.82 crore held, savings bonds included and gold bonds (shown in kilograms) left out.",
+   "value": {
+    "accounts": 162036,
+    "primary": 5108.16,
+    "tbills": 3501.55,
+    "secondary": 756.17,
+    "holdings": 2201.82
+   },
+   "unit": "₹ crore",
+   "source": "rdstat",
+   "locator": "whole page; data as on 12 August 2024, as printed",
+   "as_of": "2024-08-12"
+  },
+  {
+   "id": "f097",
+   "text": "Primary dealers' trades with Retail Direct holders came to ₹8,438 crore from November 2021 to October 2026; RBI calls it modest.",
+   "value": 8438,
+   "unit": "₹ crore",
+   "source": "pdspeech",
+   "locator": "para 6 and footnote 2",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f098",
+   "text": "RBI, November 2026: there \"remains considerable scope for improvement in the market liquidity\" of Retail Direct.",
+   "value": null,
+   "unit": "",
+   "source": "pdspeech",
+   "locator": "para 13",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f099",
+   "text": "The five most traded government securities made about 72% of trading over the last 12 months; bonds over 15 years about 7% and state securities about 5% of trading in April to September 2026.",
+   "value": [
+    72,
+    7,
+    5
+   ],
+   "unit": "%",
+   "source": "pdspeech",
+   "locator": "para 11",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f100",
+   "text": "Trading in the quarter April to June 2026: ₹43.34 lakh crore, down 21.3% on a year; the top three securities 73.1%.",
+   "value": [
+    43.34,
+    -21.3,
+    73.1
+   ],
+   "unit": "₹ lakh crore; %",
+   "source": "pdm26",
+   "locator": "paras 5.5 and 5.6",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f101",
+   "text": "Mutual funds held 1.7% of the Centre's dated securities at end-June 2026 (2.46% a year earlier) and 17.65% of treasury bills; banks 32.95% and insurers 25.65% of dated securities.",
+   "value": [
+    1.7,
+    2.46,
+    17.65,
+    32.95,
+    25.65
+   ],
+   "unit": "%",
+   "source": "pdm26",
+   "locator": "Tables 4.4 and 4.5",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f103",
+   "text": "Interest on a government security held directly is income of the year at slab rate; it is in the Act's definition of interest on securities.",
+   "value": null,
+   "unit": "",
+   "source": "ita",
+   "locator": "section 2(60) and section 92(2), item (e) on interest on securities, page 138",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f104",
+   "text": "No tax is deducted at source on interest from any security of the Central or a State Government, except the 8% 2003, 7.75% 2018 and Floating Rate 2020 savings bonds and any other the Government notifies. The interest stays taxable.",
+   "value": null,
+   "unit": "",
+   "source": "ita",
+   "locator": "section 393(4), table Sl. 6(a)(iii), page 411",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f105",
+   "text": "A gain on a security listed in a recognised stock exchange in India is long-term after 12 months; other securities after 24 months, unless section 76 makes the gain short-term, as it does for an unlisted bond transferred, redeemed or maturing on or after 23 July 2024.",
+   "value": [
+    12,
+    24
+   ],
+   "unit": "months",
+   "source": "ita",
+   "locator": "section 2(101), page 20; section 76(2)(b)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f106",
+   "text": "A government note of June 2026 states the same two periods for listed and unlisted government securities (in a text for foreign investors).",
+   "value": [
+    12,
+    24
+   ],
+   "unit": "months",
+   "source": "pib26",
+   "locator": "page 2, classification of capital gains",
+   "as_of": "2026-06-06"
+  },
+  {
+   "id": "f107",
+   "text": "The tax exemption of 2026 on interest and gains from government securities is for foreign institutional investors and the Bank for International Settlements, not for residents. It came by Ordinance No. 2 of 2026, which the Act repealed and replaced.",
+   "value": null,
+   "unit": "",
+   "source": "act21",
+   "locator": "section 4: Schedule IV, entries 13D and 13E; section 7: repeal of the Ordinance",
+   "as_of": "2026-08-17"
+  },
+  {
+   "id": "f108",
+   "text": "Illustration, ₹1,00,000 for five years at 30% slab plus cess, no change in yields: bond at 7.34% with coupons taxed each year and reinvested ₹1,27,932; ten-year fund at the same yield less 0.62% (regular) or 0.32% (direct), taxed once at sale, ₹1,26,440 or ₹1,27,786.",
+   "value": {
+    "bond": 127932,
+    "regular": 126440,
+    "direct": 127786
+   },
+   "unit": "rupees",
+   "source": "calc",
+   "locator": "costs from the SBI factsheet, 10-year fund",
+   "as_of": "2026-12-04"
+  },
+  {
+   "id": "f110",
+   "text": "The Bank of England bought £19.3 billion of gilts from 28 September to 14 October 2022 (12.1 conventional, 7.2 index-linked) and sold them back by 12 January 2023.",
+   "value": [
+    19.3,
+    12.1,
+    7.2
+   ],
+   "unit": "GBP billion",
+   "source": "boeqb",
+   "locator": "outline of the intervention",
+   "as_of": "2023-01-12"
+  },
+  {
+   "id": "f111",
+   "text": "On the day of the announcement the 30-year yield fell by more than 100 basis points.",
+   "value": 100,
+   "unit": "basis points",
+   "source": "boelet",
+   "locator": "page 4",
+   "as_of": "2022-09-28"
+  },
+  {
+   "id": "f112",
+   "text": "Pension strategies with borrowed money had to sell gilts to meet collateral calls; a study puts their net sales at over £36 billion from 23 September to 14 October.",
+   "value": 36,
+   "unit": "GBP billion",
+   "source": "boewp",
+   "locator": "introduction, first result; author's estimate",
+   "as_of": "2022-10-14"
+  },
+  {
+   "id": "f113",
+   "text": "Indian government securities entered the JP Morgan emerging market index from June 2024 and the Bloomberg one from January 2025.",
+   "value": null,
+   "unit": "",
+   "source": "fsr24",
+   "locator": "para 1.39 and footnote 29",
+   "as_of": "2024-06-27"
+  },
+  {
+   "id": "f114",
+   "text": "10-year yield 7.01% on 28 June 2024, 6.75% on 30 September 2024. The Finance Ministry names lower borrowing in the July Budget, the index inclusion, the monsoon, rate cut hopes, oil and American yields together.",
+   "value": [
+    7.01,
+    6.75
+   ],
+   "unit": "%",
+   "source": "pdm24",
+   "locator": "para 5.1, page 18 of the file",
+   "as_of": "2024-09-30"
+  },
+  {
+   "id": "f115",
+   "text": "Foreign portfolio investors held 2.34% of the Centre's dated securities in June 2024, 2.80% in September 2024 and 3.24% in June 2026.",
+   "value": [
+    2.34,
+    2.8,
+    3.24
+   ],
+   "unit": "%",
+   "source": "pdm24",
+   "locator": "Table 4.4; June 2026 in pdm26",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f116",
+   "text": "28 June to 30 September 2024: 21 gilt funds rose 2.54% to 3.70%, 5 ten-year funds 3.37% to 3.60%.",
+   "value": {
+    "gilt": [
+     2.54,
+     3.7
+    ],
+    "ten": [
+     3.37,
+     3.6
+    ]
+   },
+   "unit": "%",
+   "source": "calc",
+   "locator": "AMFI NAV history, regular growth plans",
+   "as_of": "2024-09-30"
+  },
+  {
+   "id": "f118",
+   "text": "United States: a fund name that points to an investment focus needs a policy of at least 80% of assets in it.",
+   "value": 80,
+   "unit": "%",
+   "source": "names23",
+   "locator": "rule 35d-1(a)(2)(i)",
+   "as_of": "2023-10-11"
+  },
+  {
+   "id": "f119",
+   "text": "United States: a fund name may not suggest a government guarantee, such as \"guaranteed\" or \"insured\" next to \"U.S. Government\".",
+   "value": null,
+   "unit": "",
+   "source": "names23",
+   "locator": "rule 35d-1(a)(1)",
+   "as_of": "2023-10-11"
+  },
+  {
+   "id": "f120",
+   "text": "Federal Reserve, November 2022: fixed-income mutual funds typically lose when rates rise and had negative returns and sizable outflows most of that year; the duration of their holdings was the highest since at least 2005.",
+   "value": null,
+   "unit": "",
+   "source": "fed22",
+   "locator": "page 57 of the file",
+   "as_of": "2022-11-30"
+  },
+  {
+   "id": "f121",
+   "text": "European directive as it stood at the end of 2020: a fund may be allowed up to 100% in one government's securities, with at least six issues and none above 30%; the prospectus has to say so prominently. In India two 10-year funds hold 93% and 97% in one bond.",
+   "value": [
+    100,
+    6,
+    30
+   ],
+   "unit": "%; issues; %",
+   "source": "ucits54",
+   "locator": "paras 1 and 3; Indian figures from icfs and dsppf",
+   "as_of": "2020-12-31"
+  },
+  {
+   "id": "n01",
+   "text": "One-year returns of gilt funds at every month-end from May 2007, or later where a fund's record begins later, to November 2026: 183 of 3,511 below zero (5.2%), the lowest -13.61% (to December 2009). Two of the 23 schemes are left out for NAV jumps of 2010 that no paper explains: Baroda BNP Paribas (10.87% on 30 March) and Invesco India (3.78% on 28 June, 4.08% on 5 July). Schemes merged or closed earlier are missing.",
+   "value": [
+    3511,
+    183,
+    5.2,
+    -13.61,
+    10.87,
+    3.78,
+    4.08
+   ],
+   "source": "calc",
+   "locator": "AMFI NAV history, regular growth plans, 21 schemes",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n02",
+   "text": "Calendar years 2008 to 2025, gilt funds, regular growth: lowest, middle and highest return and number of funds; 2010 left out, and Baroda BNP Paribas Gilt Fund left out of 2008 and 2009.",
+   "value": {
+    "2008": [
+     18.56,
+     27.65,
+     37.1,
+     11
+    ],
+    "2009": [
+     -13.61,
+     -9.06,
+     1.5,
+     14
+    ],
+    "2011": [
+     3.59,
+     5.9,
+     12.07,
+     15
+    ],
+    "2012": [
+     7.13,
+     10.92,
+     14.63,
+     15
+    ],
+    "2013": [
+     -0.88,
+     2.35,
+     6.43,
+     16
+    ],
+    "2014": [
+     14.97,
+     17.39,
+     20.35,
+     16
+    ],
+    "2015": [
+     4.25,
+     5.95,
+     7.35,
+     16
+    ],
+    "2016": [
+     13.38,
+     15.97,
+     18.17,
+     16
+    ],
+    "2017": [
+     0.09,
+     2.37,
+     4.45,
+     18
+    ],
+    "2018": [
+     4.26,
+     6.25,
+     8.01,
+     18
+    ],
+    "2019": [
+     8.0,
+     10.78,
+     13.26,
+     18
+    ],
+    "2020": [
+     8.24,
+     11.1,
+     13.68,
+     18
+    ],
+    "2021": [
+     0.67,
+     2.19,
+     4.13,
+     18
+    ],
+    "2022": [
+     1.35,
+     2.35,
+     4.23,
+     18
+    ],
+    "2023": [
+     5.53,
+     6.73,
+     8.26,
+     21
+    ],
+    "2024": [
+     7.35,
+     8.9,
+     10.6,
+     21
+    ],
+    "2025": [
+     2.33,
+     4.11,
+     6.76,
+     21
+    ]
+   },
+   "source": "calc",
+   "locator": "AMFI NAV history, regular growth plans",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "n03",
+   "text": "The same schemes: three-year returns, 5 of 3,039 below zero; five-year returns, none of 2,617 below zero, from 1.01% (to December 2013) to 12.85% a year (to November 2016).",
+   "value": [
+    3039,
+    5,
+    2617,
+    1.01,
+    12.85
+   ],
+   "source": "calc",
+   "locator": "AMFI NAV history, regular growth plans; 19 and 16 schemes",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n04",
+   "text": "Gilt fund, SEBI's text: \"Minimum investment in G secs- 80% of total assets (across maturity)\". The text gives no range of duration.",
+   "value": 80,
+   "source": "mc26",
+   "locator": "para 3.8.2 row 14, page 34",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n05",
+   "text": "The category was \"Gilt Fund with 10 year constant duration\" in 2017 and is \"10-year Constant Maturity Gilt Fund\" by the circular of 26 February 2026; existing schemes had until 26 August 2026.",
+   "value": null,
+   "source": "c26",
+   "locator": "row 15 of the debt table; last date in para 3.8.9 of the Master Circular of 20 March 2026, page 40",
+   "as_of": "2026-02-26"
+  },
+  {
+   "id": "n06",
+   "text": "SBI's 10-year fund: \"constant maturity of around 10 years\" in its type line.",
+   "value": null,
+   "source": "sbifs",
+   "locator": "file pages 120 and 121",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n07",
+   "text": "The two categories were 1.5% and 0.2% of the money in open ended debt funds (₹18,64,615.58 crore) at the end of November 2026.",
+   "value": [
+    1.5,
+    0.2,
+    1864615.58
+   ],
+   "source": "am26",
+   "locator": "worked from the table",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n08",
+   "text": "Yields used, rounded: 7.31% for the bond of May 2036, 7.80% for September 2056 and 7.84% for May 2066 (DSP's portfolio); 6.54% for a 182-day bill (ICICI Prudential factsheet).",
+   "value": [
+    7.31,
+    7.8,
+    7.84,
+    6.54
+   ],
+   "source": "dsppf",
+   "locator": "sheets of both funds; bill: ICICI Prudential factsheet page 12",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n09",
+   "text": "SBI Gilt Fund: treasury bills 31.23%, cash and other current assets 19.35% of assets on 30 November 2026.",
+   "value": [
+    31.23,
+    19.35
+   ],
+   "source": "sbifs",
+   "locator": "file pages 122 and 123",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n10",
+   "text": "An RBI Bulletin study with daily data: a rise of 100 basis points in the repo rate lifts the 10-year yield by 6 basis points (0.06 points); borrowing, liquidity and inflation surprises count as well.",
+   "value": [
+    100,
+    6,
+    0.06
+   ],
+   "source": "bul23",
+   "locator": "Table 9 and the text above it; authors' views",
+   "as_of": "2023-01-19"
+  },
+  {
+   "id": "n11",
+   "text": "December 2014 to August 2017: repo rate cut by 200 basis points (2 points), 10-year yield down about 140 (1.4 points). August 2017 to May 2018: repo rate unchanged, 10-year yield up about 140.",
+   "value": [
+    200,
+    140,
+    2,
+    1.4
+   ],
+   "source": "msm16",
+   "locator": "introduction; authors' views",
+   "as_of": "2018-12-18"
+  },
+  {
+   "id": "n12",
+   "text": "The funds in the table are those whose own paper for 30 November 2026 opened to an ordinary request: SBI, ICICI Prudential, Aditya Birla Sun Life, Invesco, LIC, Nippon India, DSP, Franklin Templeton, Tata and UTI. The others were not opened.",
+   "value": null,
+   "source": "flm",
+   "locator": "record of pages tried",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n13",
+   "text": "DSP Gilt Fund: annualised portfolio yield 7.63%, average residual maturity 32.70 years. UTI Gilt Fund: average maturity 11.96 years. UTI 10 year Constant Maturity Gilt Fund: ₹99.52 crore, average maturity 10.17 years, 63.69% in the 6.94% bond of May 2036.",
+   "value": [
+    7.63,
+    32.7,
+    11.96,
+    99.52,
+    10.17,
+    63.69
+   ],
+   "source": "dsppf",
+   "locator": "sheet of DSP Gilt Fund; UTI workbook",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n14",
+   "text": "Aditya Birla Sun Life Gilt Fund's largest holding is a government bond of 18 May 2066, 20.98% of net assets; bonds of 2056 and 2065 and two treasury bills and a floating rate bond are among its ten largest.",
+   "value": 20.98,
+   "source": "abslfs",
+   "locator": "page 163",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n15",
+   "text": "DSP Gilt Fund: 35.61% in the bond of September 2056 and 19.89% in the bond of January 2076, its second largest holding.",
+   "value": [
+    35.61,
+    19.89
+   ],
+   "source": "dsppf",
+   "locator": "sheet of DSP Gilt Fund",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n16",
+   "text": "Nippon India Gilt Fund and DSP Gilt Fund list interest rate swaps in which they pay a fixed rate and receive a floating one. Franklin India Gilt Fund's swaps have the same direction.",
+   "value": null,
+   "source": "nippf",
+   "locator": "gilt sheets of the three workbooks",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n17",
+   "text": "SBI 10-year fund: Macaulay duration 7.00 years, modified duration 6.75 years, yield to maturity 7.44%.",
+   "value": [
+    7.0,
+    6.75,
+    7.44,
+    1.0372
+   ],
+   "source": "sbifs",
+   "locator": "file page 121",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n18",
+   "text": "SBI and ICICI Prudential, both gilt kinds: \"relatively high interest rate risk and relatively low credit risk\", cell A-III. Row III has no ceiling on duration.",
+   "value": null,
+   "source": "icfs",
+   "locator": "pages 229 and 232; SBI file pages 120 to 123; matrix in para 6.18 of the Master Circular",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n19",
+   "text": "ICICI Prudential Gilt Fund: risk-o-meter \"Moderate\". ICICI Prudential 10-year fund: \"Moderate\" in the month before, \"Moderately High\" on 30 November 2026.",
+   "value": null,
+   "source": "icfs",
+   "locator": "pages 227, 230 and 231",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n20",
+   "text": "Risk class matrix: every debt scheme prints the most interest rate risk and the most credit risk it may take.",
+   "value": null,
+   "source": "mc26",
+   "locator": "para 6.18, pages 98 to 103",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n21",
+   "text": "Debt schemes publish their portfolio every fortnight within five days, with the yield of each instrument.",
+   "value": 5,
+   "source": "mc26",
+   "locator": "para 6.1, page 86",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n22",
+   "text": "Base expense ratio of an open ended scheme that is not equity oriented: at most 1.85% on the first ₹500 crore, down to 0.70% on the last slab. Brokerage, transaction cost and statutory levies come on top.",
+   "value": [
+    1.85,
+    500,
+    0.7
+   ],
+   "source": "regs26",
+   "locator": "regulation 66(7), pages 55 to 57",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "n23",
+   "text": "Gains on units of a specified mutual fund acquired on or after 1 April 2023 are short-term gains whatever the holding period and are taxed at the slab rate.",
+   "value": null,
+   "source": "ita",
+   "locator": "section 76",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "n24",
+   "text": "Units outside section 76, and other securities that are not listed and are also outside section 76, are long-term after 24 months; the long-term rate is 12.5% before cess, without indexation.",
+   "value": [
+    24,
+    12.5
+   ],
+   "source": "ita",
+   "locator": "sections 2(101), 72, 76 and 197",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "n25",
+   "text": "A programming link for moving government securities between Retail Direct accounts and demat accounts has been enabled.",
+   "value": null,
+   "source": "ar26d",
+   "locator": "para VII.6",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "n26",
+   "text": "Agenda for 2026-27: onboarding of Retail Direct holdings under the account aggregator framework; review of the schemes for non-competitive bidding in government securities, treasury bills and state securities. No date is printed.",
+   "value": null,
+   "source": "ar26d",
+   "locator": "para VII.27",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "n27",
+   "text": "The common advertisement code of 18 December 2026 starts on 8 April 2027.",
+   "value": null,
+   "source": "adcode",
+   "locator": "paras 2 and 15",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "n28",
+   "text": "Most of the eleven gilt funds had their high on 2 January 2009 and their low on 12 March 2009. The smallest fall was 4.23%.",
+   "value": 4.23,
+   "source": "calc",
+   "locator": "AMFI NAV history, regular growth plans",
+   "as_of": "2009-12-31"
+  },
+  {
+   "id": "n29",
+   "text": "15 July 2013: the marginal standing facility rate was set at 10.25%, 300 basis points (3 percentage points) above the repo rate, and borrowing at the repo rate was capped at 1% of bank liabilities, to steady the rupee.",
+   "value": [
+    10.25,
+    300,
+    3
+   ],
+   "source": "ar14",
+   "locator": "chronology, 15 July 2013; para III.10",
+   "as_of": "2013-07-15"
+  },
+  {
+   "id": "n30",
+   "text": "After 8 November 2016 surplus liquidity persisted in the banking system.",
+   "value": null,
+   "source": "dem17",
+   "locator": "sections III.1 and III.2",
+   "as_of": "2017-03-10"
+  },
+  {
+   "id": "n31",
+   "text": "23 to 28 September 2022: the 30-year British yield rose 130 basis points (1.3 percentage points) in three trading days.",
+   "value": [
+    130,
+    1.3
+   ],
+   "source": "boeqb",
+   "locator": "context section",
+   "as_of": "2022-09-28"
+  },
+  {
+   "id": "n32",
+   "text": "2025-26: medium and long yields rose \"tracking movement of sovereign yields in other countries amid intensification of geopolitical risks\", while short yields fell on policy easing.",
+   "value": null,
+   "source": "ar26d",
+   "locator": "para VII.10",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "n33",
+   "text": "Calendar years of the 10-year funds, 2019 to 2025: lowest, middle and highest return and number of funds. The category was created by the circular of 6 October 2017; earlier records ran under other mandates.",
+   "value": {
+    "2019": [
+     10.79,
+     12.32,
+     14.15,
+     4
+    ],
+    "2020": [
+     11.63,
+     12.51,
+     13.6,
+     4
+    ],
+    "2021": [
+     0.68,
+     2.09,
+     2.79,
+     4
+    ],
+    "2022": [
+     0.13,
+     0.97,
+     1.33,
+     4
+    ],
+    "2023": [
+     7.29,
+     7.49,
+     7.71,
+     5
+    ],
+    "2024": [
+     8.97,
+     9.14,
+     9.68,
+     5
+    ],
+    "2025": [
+     6.18,
+     6.7,
+     7.51,
+     5
+    ]
+   },
+   "source": "calc",
+   "locator": "AMFI NAV history, regular growth plans",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "n34",
+   "text": "10-year funds, one-year returns at month-ends from January 2019 to November 2026: 23 of 419 below zero, the lowest -4.49% (to May 2022).",
+   "value": [
+    419,
+    23,
+    -4.49
+   ],
+   "source": "calc",
+   "locator": "AMFI NAV history, regular growth plans, 5 schemes",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n35",
+   "text": "One-year returns to 30 November 2026, regular plan: SBI Gilt 3.59%, ICICI Prudential Gilt 2.59%, Aditya Birla Sun Life Gilt 1.67%.",
+   "value": [
+    3.59,
+    2.59,
+    1.67
+   ],
+   "source": "sbifs",
+   "locator": "file page 122; ICICI Prudential page 227; Aditya Birla Sun Life page 163",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n36",
+   "text": "Gap between the highest and lowest gilt fund in each calendar year from 2011 to 2025: 2.73 points (2023) to 8.48 points (2011).",
+   "value": [
+    2.7,
+    2.73,
+    8.48
+   ],
+   "source": "calc",
+   "locator": "AMFI NAV history, regular growth plans",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "n37",
+   "text": "Beside government securities the gilt funds of SBI, ICICI Prudential, Nippon India, DSP, Franklin India, Tata and UTI showed cash, overnight lending, swap margins and net dues on 30 November 2026.",
+   "value": null,
+   "source": "sbifs",
+   "locator": "file pages 122 and 123; ICICI Prudential page 228; portfolio workbooks of the other five",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n38",
+   "text": "January to March 2021: the 10-year yield rose 45 basis points (0.45 points) after the Budget's borrowing plan.",
+   "value": [
+    45,
+    0.45
+   ],
+   "source": "ar21d",
+   "locator": "para VII.18",
+   "as_of": "2021-03-31"
+  },
+  {
+   "id": "n39",
+   "text": "Of debt funds the guide to the Mutual Fund Score says that ratings, yield and duration are not in the data. The score compares a fund with funds of the same category and plan.",
+   "value": null,
+   "source": "page_s",
+   "locator": "How to read it",
+   "as_of": "2026-12-13"
+  },
+  {
+   "id": "n40",
+   "text": "The 6.94% government bond of 2036 had 21.1% of outright trading in central government securities in April to June 2026.",
+   "value": 21.1,
+   "source": "pdm26",
+   "locator": "para 5.6",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "g01",
+   "text": "When yields rise, prices of bonds already issued fall, and the other way round. Interest is earned day by day. A bond nearer to repayment reacts less. A fund renews its bonds, so its duration does not run down unless the manager lets it. A move the market expects is in the price before it is announced. A larger supply of bonds lowers their price. The government's promise is to the owner of the bond, which is the fund; it is not to the fund's holders.",
+   "value": null,
+   "source": "flm",
+   "locator": "terms and mechanics; the size of the effects is worked in the calculations",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "g02",
+   "text": "Terms used here: maturity is the time to the last payment; Macaulay duration is the average wait for all payments, weighted by their present value; modified duration is the change in price for one percentage point; convexity is the bend of the price curve; yield to maturity assumes a bond kept to its end; an account aggregator is the framework named by the RBI.",
+   "value": null,
+   "source": "flm",
+   "locator": "terms",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "g03",
+   "text": "FinLit's reading: a 10-year fund behaves like a holding with a duration of about seven years; inside this category a higher yield mostly means longer bonds or more state loans; duration, yield, cost and the share of bills and cash explain most of a gilt fund's result.",
+   "value": 7,
+   "source": "flm",
+   "locator": "reading of the figures in this document",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "g05",
+   "text": "Not found in the papers read: an official estimate of the index inclusion's share in the fall of yields in 2024; an order of a court, tribunal or regulator on a gilt fund.",
+   "value": null,
+   "source": "flm",
+   "locator": "record of pages searched",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "a01",
+   "text": "Assumptions of the worked figures: yields of all lengths move by the same amount and once; coupons are put back at the yield of the day; no buying or selling cost; in the comparison of fund and bond the bond is sold at face value; 7.34% as the starting yield, not a forecast; a yield of 7.5% for the bond of 17 and a half years; ₹1,00,000 for five years; a 30% slab and 4% cess, which make 31.2%; a yield of 7.44% taken twice a year is written 1.0372 in the sum; no surcharge or rebate.",
+   "value": [
+    7.34,
+    7.5,
+    17.5,
+    100000,
+    30,
+    4,
+    31.2,
+    8.34,
+    9.34,
+    100,
+    93.31
+   ],
+   "source": "flm",
+   "locator": "assumed for the examples",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "n41",
+   "text": "Health and education cess: 4% of income tax, for the tax year 2026-27.",
+   "value": 4,
+   "source": "fa26",
+   "locator": "section 2, page 29",
+   "as_of": "2026-03-30"
+  },
+  {
+   "id": "n42",
+   "text": "23 schemes stand under the gilt fund heading and 5 under the 10-year heading of AMFI's NAV list of 24 December 2026.",
+   "value": [
+    23,
+    5
+   ],
+   "source": "navall",
+   "locator": "the two headings",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "n43",
+   "text": "10-year yield on 4 December 2026: 7.34%, as shown on FinLit's page.",
+   "value": 7.34,
+   "source": "page_y",
+   "locator": "At a glance",
+   "as_of": "2026-12-04"
+  },
+  {
+   "id": "n44",
+   "text": "27 funds with a full record, May 2025 to November 2026: the largest fall ended between 26 August and 1 September 2025 for 11 funds, on 2 April 2026 for 9, on 18 May 2026 for 1 and between 23 and 27 October 2026 for 6. In October 2026 26 of all 28 lost value; in November 2026 all 28 gained (0.35% to 1.38%).",
+   "value": [
+    27,
+    11,
+    9,
+    1,
+    6,
+    28,
+    26,
+    0.35,
+    1.38
+   ],
+   "source": "calc",
+   "locator": "AMFI NAV history, regular growth plans",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n46",
+   "text": "Tata Gilt Fund: net assets ₹673.03 crore, annualised portfolio yield 7.52%, average maturity 12.16 years, Macaulay duration 7.33 years; state loans of Tamil Nadu 2.49% and Uttar Pradesh 1.38%, together 3.87%.",
+   "value": [
+    673.03,
+    7.52,
+    12.16,
+    7.33,
+    3.87
+   ],
+   "source": "tatapf",
+   "locator": "sheet of Tata Gilt Fund",
+   "as_of": "2026-11-30"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "c01",
+   "fn": "share_of",
+   "args": {
+    "amount": 100000,
+    "share": 0.0283
+   },
+   "result": 2830.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,830"
+  },
+  {
+   "id": "c02",
+   "fn": "share_of",
+   "args": {
+    "amount": 100000,
+    "share": 0.0675
+   },
+   "result": 6750.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹6,750"
+  },
+  {
+   "id": "c03",
+   "fn": "share_of",
+   "args": {
+    "amount": 100000,
+    "share": 0.0939
+   },
+   "result": 9390.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹9,390"
+  },
+  {
+   "id": "c04",
+   "fn": "ratio",
+   "args": {
+    "part": 9.39,
+    "whole": 2.83
+   },
+   "result": 3.3,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "3.3 times"
+  },
+  {
+   "id": "c04b",
+   "fn": "ratio",
+   "args": {
+    "part": 9.45,
+    "whole": 2.83
+   },
+   "result": 3.3,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "3.3 times"
+  },
+  {
+   "id": "c05",
+   "fn": "total",
+   "args": {
+    "values": [
+     3.523087,
+     3.382056,
+     3.246669,
+     3.116703,
+     2.991939,
+     2.87217,
+     2.757195,
+     2.646822,
+     2.540868,
+     2.439155,
+     2.341514,
+     2.247782,
+     2.157801,
+     2.071423,
+     1.988502,
+     1.908901,
+     1.832486,
+     1.759131,
+     1.688711,
+     45.793076
+    ]
+   },
+   "result": 93.31,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "93.31"
+  },
+  {
+   "id": "c07",
+   "fn": "absolute_return",
+   "args": {
+    "start": 96.841944,
+    "end": 96.376558
+   },
+   "result": -0.0048,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "-0.48%"
+  },
+  {
+   "id": "c08",
+   "fn": "absolute_return",
+   "args": {
+    "start": 96.841944,
+    "end": 97.311847
+   },
+   "result": 0.0049,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "+0.49%"
+  },
+  {
+   "id": "c10",
+   "fn": "absolute_return",
+   "args": {
+    "start": 97.877525,
+    "end": 91.522089
+   },
+   "result": -0.0649,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "-6.49%"
+  },
+  {
+   "id": "c11",
+   "fn": "absolute_return",
+   "args": {
+    "start": 97.877525,
+    "end": 104.80459
+   },
+   "result": 0.0708,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "+7.08%"
+  },
+  {
+   "id": "c12",
+   "fn": "absolute_return",
+   "args": {
+    "start": 99.579172,
+    "end": 89.26619
+   },
+   "result": -0.1036,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "-10.36%"
+  },
+  {
+   "id": "c13",
+   "fn": "absolute_return",
+   "args": {
+    "start": 99.579172,
+    "end": 112.071023
+   },
+   "result": 0.1254,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "+12.54%"
+  },
+  {
+   "id": "c14",
+   "fn": "absolute_return",
+   "args": {
+    "start": 98.632073,
+    "end": 87.855792
+   },
+   "result": -0.1093,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "-10.93%"
+  },
+  {
+   "id": "c15",
+   "fn": "absolute_return",
+   "args": {
+    "start": 98.632073,
+    "end": 112.025174
+   },
+   "result": 0.1358,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "+13.58%"
+  },
+  {
+   "id": "c18",
+   "fn": "less",
+   "args": {
+    "amount": 12.13,
+    "minus": 11.36
+   },
+   "result": 0.77,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.77 years"
+  },
+  {
+   "id": "c16",
+   "fn": "less",
+   "args": {
+    "amount": 7.44,
+    "minus": 0.62
+   },
+   "result": 6.82,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "6.82%"
+  },
+  {
+   "id": "c17",
+   "fn": "ratio",
+   "args": {
+    "part": 6.75,
+    "whole": 0.607679
+   },
+   "result": 11.1,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "11.1 months"
+  },
+  {
+   "id": "c20",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 93.305991,
+    "annual_rate": 0.08513889,
+    "years": 1
+   },
+   "result": 101.25,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "101.25"
+  },
+  {
+   "id": "c21",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100,
+    "annual_rate": 0.07474689,
+    "years": 1
+   },
+   "result": 107.47,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "107.47"
+  },
+  {
+   "id": "c22",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 93.305991,
+    "annual_rate": 0.08513889,
+    "years": 3
+   },
+   "result": 119.22,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "119.22"
+  },
+  {
+   "id": "c23",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100,
+    "annual_rate": 0.07474689,
+    "years": 3
+   },
+   "result": 124.14,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "124.14"
+  },
+  {
+   "id": "c24",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 93.305991,
+    "annual_rate": 0.08513889,
+    "years": 5
+   },
+   "result": 140.39,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "140.39"
+  },
+  {
+   "id": "c25",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100,
+    "annual_rate": 0.07474689,
+    "years": 5
+   },
+   "result": 143.39,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "143.39"
+  },
+  {
+   "id": "c26",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 93.305991,
+    "annual_rate": 0.08513889,
+    "years": 7
+   },
+   "result": 165.31,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "165.31"
+  },
+  {
+   "id": "c27",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100,
+    "annual_rate": 0.07474689,
+    "years": 7
+   },
+   "result": 165.63,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "165.63"
+  },
+  {
+   "id": "c28",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 93.305991,
+    "annual_rate": 0.08513889,
+    "years": 10
+   },
+   "result": 211.23,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "211.23"
+  },
+  {
+   "id": "c29",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100,
+    "annual_rate": 0.07474689,
+    "years": 10
+   },
+   "result": 205.62,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "205.62"
+  },
+  {
+   "id": "c30",
+   "fn": "absolute_return",
+   "args": {
+    "start": 99.059245,
+    "end": 98.131859
+   },
+   "result": -0.0094,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.94%"
+  },
+  {
+   "id": "c31",
+   "fn": "absolute_return",
+   "args": {
+    "start": 100,
+    "end": 93.59079
+   },
+   "result": -0.0641,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "6.41%"
+  },
+  {
+   "id": "c32",
+   "fn": "ratio",
+   "args": {
+    "part": 1001.966291,
+    "whole": 100
+   },
+   "result": 10.0,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "10.0 years"
+  },
+  {
+   "id": "c33",
+   "fn": "less",
+   "args": {
+    "amount": 100000,
+    "minus": 16310
+   },
+   "result": 83690,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹83,690"
+  },
+  {
+   "id": "c34",
+   "fn": "absolute_return",
+   "args": {
+    "start": 83690,
+    "end": 100000
+   },
+   "result": 0.195,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "19.5%"
+  },
+  {
+   "id": "c35",
+   "fn": "ratio",
+   "args": {
+    "part": 1226,
+    "whole": 365
+   },
+   "result": 3.4,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "3.4 years"
+  },
+  {
+   "id": "c36",
+   "fn": "total",
+   "args": {
+    "values": [
+     9517.79,
+     7917.41
+    ]
+   },
+   "result": 17435.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹17,435 crore"
+  },
+  {
+   "id": "c37",
+   "fn": "ratio",
+   "args": {
+    "part": 17435.2,
+    "whole": 28800.19
+   },
+   "result": 0.605,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "60.5%"
+  },
+  {
+   "id": "c39",
+   "fn": "ratio",
+   "args": {
+    "part": 12649.53,
+    "whole": 41449.72
+   },
+   "result": 0.305,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "30.5%"
+  },
+  {
+   "id": "c40",
+   "fn": "ratio",
+   "args": {
+    "part": 7.0,
+    "whole": 1.0372
+   },
+   "result": 6.75,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "6.75"
+  },
+  {
+   "id": "c41",
+   "fn": "share_of",
+   "args": {
+    "amount": 217.7,
+    "share": 0.005
+   },
+   "result": 1.09,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "+1.09%"
+  },
+  {
+   "id": "c42",
+   "fn": "total",
+   "args": {
+    "values": [
+     -11.36,
+     1.0885
+    ]
+   },
+   "result": -10.27,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "−10.27%"
+  },
+  {
+   "id": "c43",
+   "fn": "less",
+   "args": {
+    "amount": 11.36,
+    "minus": 10.36
+   },
+   "result": 1.0,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "1.00 point"
+  },
+  {
+   "id": "c44",
+   "fn": "ratio",
+   "args": {
+    "part": 6.82,
+    "whole": 6.75
+   },
+   "result": 1.01,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "1.01 points"
+  },
+  {
+   "id": "c45",
+   "fn": "less",
+   "args": {
+    "amount": 7.97,
+    "minus": 0.94
+   },
+   "result": 7.03,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "7.03%"
+  },
+  {
+   "id": "c46",
+   "fn": "ratio",
+   "args": {
+    "part": 7.03,
+    "whole": 9.39
+   },
+   "result": 0.75,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.75 points"
+  },
+  {
+   "id": "c47",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 0.0049
+   },
+   "result": 490.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹490"
+  },
+  {
+   "id": "c48",
+   "fn": "less",
+   "args": {
+    "amount": 7.34,
+    "minus": 0.32
+   },
+   "result": 7.02,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "7.02%"
+  },
+  {
+   "id": "c49",
+   "fn": "less",
+   "args": {
+    "amount": 7.34,
+    "minus": 0.62
+   },
+   "result": 6.72,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "6.72%"
+  },
+  {
+   "id": "c50",
+   "fn": "less",
+   "args": {
+    "amount": 7.34,
+    "minus": 2.29008
+   },
+   "result": 5.05,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "5.05%"
+  },
+  {
+   "id": "c51",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.0504992,
+    "years": 5
+   },
+   "result": 127932.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,27,932"
+  },
+  {
+   "id": "c52",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.0702,
+    "years": 5
+   },
+   "result": 140386.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,40,386"
+  },
+  {
+   "id": "c53",
+   "fn": "charge_at",
+   "args": {
+    "amount": 40386.3017,
+    "rate": 0.312
+   },
+   "result": 12601.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹12,601"
+  },
+  {
+   "id": "c54",
+   "fn": "less",
+   "args": {
+    "amount": 140386.3017,
+    "minus": 12600.5261
+   },
+   "result": 127786.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,27,786"
+  },
+  {
+   "id": "c55",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.0672,
+    "years": 5
+   },
+   "result": 138430.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,38,430"
+  },
+  {
+   "id": "c56",
+   "fn": "charge_at",
+   "args": {
+    "amount": 38429.6379,
+    "rate": 0.312
+   },
+   "result": 11990.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹11,990"
+  },
+  {
+   "id": "c57",
+   "fn": "less",
+   "args": {
+    "amount": 138429.6379,
+    "minus": 11990.047
+   },
+   "result": 126440.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,26,440"
+  },
+  {
+   "id": "c58",
+   "fn": "less",
+   "args": {
+    "amount": 127931.84,
+    "minus": 127785.78
+   },
+   "result": 146.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹146"
+  },
+  {
+   "id": "c60",
+   "fn": "ratio",
+   "args": {
+    "part": 22018200000,
+    "whole": 162036
+   },
+   "result": 135885.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,35,885"
+  },
+  {
+   "id": "c61",
+   "fn": "ratio",
+   "args": {
+    "part": 3501.55,
+    "whole": 5108.16
+   },
+   "result": 0.685,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "68.5%"
+  },
+  {
+   "id": "c62",
+   "fn": "less",
+   "args": {
+    "amount": 8.66,
+    "minus": 5.31
+   },
+   "result": 3.35,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "3.35 points"
+  },
+  {
+   "id": "c63",
+   "fn": "less",
+   "args": {
+    "amount": 8.13,
+    "minus": 7.6
+   },
+   "result": 0.53,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.53 points"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r01",
+   "rule": "A gilt fund holds at least 80% of total assets in government securities, across maturity.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF3/CIR/P/2017/114, annexure row 14; now Master Circular of 20 March 2026, para 3.8.2 row 14 (page 34)",
+   "effective": "2017-10-06",
+   "source": "c17",
+   "applies_to": "existing and new open ended schemes; the category Gilt Fund",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r02",
+   "rule": "A 10-year constant maturity gilt fund holds at least 80% in government securities such that the Macaulay duration of the portfolio is 10 years.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF3/CIR/P/2017/114, annexure row 15 (then \"Gilt Fund with 10 year constant duration\"); now Master Circular of 20 March 2026, para 3.8.2 row 15 (page 35)",
+   "effective": "2017-10-06",
+   "source": "c17",
+   "applies_to": "existing and new open ended schemes; the category 10 year Constant Maturity Gilt Fund",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r03",
+   "rule": "Each debt scheme sits in one of nine cells of the Potential Risk Class matrix: the most interest rate risk it may take (Macaulay duration up to 1 year, up to 3 years, any) against the most credit risk it may take (credit risk value of 12 or more, 10 or more, below 10). Moving to a riskier cell is a change of a fundamental attribute.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/573, para 28; now Master Circular of 20 March 2026, para 6.18 (pages 98 to 103)",
+   "effective": "2021-12-01",
+   "source": "prc",
+   "applies_to": "all the existing debt schemes and all the debt schemes to be launched",
+   "effective_basis": "start"
+  },
+  {
+   "id": "r04",
+   "rule": "A scheme may hold up to 10% of net assets in the debt of one issuer, or 12% with the approval of the trustees and the board.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, Seventh Schedule clause 1, as amended in 2016 and 2021; now Master Circular of 20 March 2026, para 13.1 item 2 (page 197)",
+   "effective": "2016-02-12",
+   "source": "reg96",
+   "applies_to": "mutual fund schemes, for debt instruments rated not below investment grade; government securities, treasury bills, triparty repo on them and debt exchange traded funds are outside",
+   "effective_basis": "start",
+   "start_read": "consolidated 1996 Regulations, Seventh Schedule clause 1, footnote 370, page 128: \"w.e.f. 12-02- 2016\""
+  },
+  {
+   "rule": "Government securities, treasury bills included, are valued at security level prices obtained from valuation agencies, whatever their residual maturity.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF4/CIR/P/2019/102, para 1.1.2.3; now Master Circular of 20 March 2026, para 10.5.1 (page 180)",
+   "effective": "2019-09-24",
+   "source": "val19",
+   "applies_to": "government securities (including treasury bills) owned by mutual fund schemes",
+   "effective_basis": "issue",
+   "id": "r05"
+  },
+  {
+   "id": "r06",
+   "rule": "Fund houses stress test open ended debt schemes for interest rate, credit and liquidity risk.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF3/CIR/P/2020/229, para 4; now Master Circular of 20 March 2026, para 5.2",
+   "effective": "2020-12-01",
+   "source": "liq20",
+   "applies_to": "all open ended debt schemes except overnight schemes",
+   "effective_basis": "start"
+  },
+  {
+   "id": "r07",
+   "rule": "Debt schemes publish their full portfolio every fortnight, within five days, with the yield of each instrument.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF3/CIR/P/2020/130; now Master Circular of 20 March 2026, para 6.1",
+   "effective": "2020-10-01",
+   "source": "rfq20",
+   "applies_to": "debt schemes",
+   "effective_basis": "start"
+  },
+  {
+   "id": "r08",
+   "rule": "Open ended debt schemes hold at least 10% of net assets in liquid assets.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF3/CIR/P/2020/229, para 4; now Master Circular of 20 March 2026, para 5.7",
+   "effective": "2021-02-01",
+   "source": "liq20",
+   "applies_to": "open ended debt schemes except overnight, liquid, gilt and 10-year gilt funds",
+   "effective_basis": "start"
+  },
+  {
+   "id": "r09",
+   "rule": "A further liquidity framework set by AMFI (redemption at risk and conditional redemption at risk) sizes liquid assets to the investors a scheme has.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/583, para 4; now Master Circular of 20 March 2026, para 5.7.4",
+   "effective": "2021-12-01",
+   "source": "lrm21",
+   "applies_to": "open ended debt schemes, existing on that date or launched later, except overnight, gilt and 10-year gilt funds",
+   "effective_basis": "start"
+  },
+  {
+   "id": "r10",
+   "rule": "Swing pricing: when SEBI declares a market dislocation, the NAV of high risk debt schemes in cells A-III, B-II, B-III, C-I, C-II and C-III is cut by at least 1% to 2%, so those who leave bear the cost of selling; those who enter get the same adjusted NAV. Redemptions up to ₹2 lakh per investor per scheme are exempt.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/631, which printed 1 March 2022; start moved to 1 May 2022 by circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2022/24 of 25 February 2022; now Master Circular of 20 March 2026, para 5.8 (pages 80 to 83)",
+   "effective": "2022-05-01",
+   "source": "swingx",
+   "applies_to": "open ended debt schemes except overnight funds, gilt funds and 10-year gilt funds; compulsory for those with high or very high risk in the cells named",
+   "effective_basis": "start",
+   "other_dates": "1 March 2022 was the first printed start; the circular of 25 February 2022 put it off"
+  },
+  {
+   "id": "r11",
+   "rule": "Specified debt schemes put 0.25% of their assets, and their fund houses 0.02% of those assets, in the Corporate Debt Market Development Fund, a backstop that in a market dislocation buys from them listed investment-grade corporate bonds with up to five years left, paying 90% in cash and 10% in its own units. The fund house pays its part once.",
+   "instrument": "SEBI circular SEBI/HO/IMD/PoD2/P/CIR/2023/129; now Master Circular of 20 March 2026, chapter 18 (pages 272 to 276)",
+   "effective": "2023-07-27",
+   "source": "cdinv",
+   "applies_to": "open ended debt oriented schemes and conservative hybrid funds, excluding overnight funds, gilt funds, index funds and ETFs, and their AMCs",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r12",
+   "rule": "The base expense ratio of an open ended scheme that is not equity oriented is capped by size, from 1.85% on the first ₹500 crore down to 0.70% on the last slab; index funds and ETFs 0.90%; close ended debt schemes 0.80%. Brokerage, transaction cost and levies come on top.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, regulation 66(7) (pages 55 to 57)",
+   "effective": "2026-04-01",
+   "source": "regs26",
+   "applies_to": "open ended schemes other than equity oriented schemes, index funds, ETFs, and close ended debt schemes",
+   "effective_basis": "start",
+   "start_read": "SEBI (Mutual Funds) Regulations, 2026, regulation 1: in force on 1 April 2026"
+  },
+  {
+   "id": "r13",
+   "rule": "Gains on a specified mutual fund bought on or after 1 April 2023 are short-term however long it is held, and are taxed at the investor's slab rate. The test: more than 65% of its proceeds in debt and money market instruments, as a yearly average of daily closing figures, or 65% or more in units of such a fund.",
+   "instrument": "Income-tax Act, 2025, section 76 (earlier section 50AA of the 1961 Act); the 65% test came with the Finance (No. 2) Act, 2024",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "units of a specified mutual fund acquired on or after 1 April 2023",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026",
+   "other_dates": "1 April 2023 is the purchase date in the section"
+  },
+  {
+   "id": "r14",
+   "rule": "Debt fund units bought before 1 April 2023 are long-term after 24 months, or after 12 months if listed on an exchange; listed bonds after 12 months. The long-term rate is 12.5% before cess, with no indexation.",
+   "instrument": "Income-tax Act, 2025, sections 2(101), 72 and 197 (earlier sections 2(42A), 48 and 112)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "capital assets not covered by section 76; listed securities",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026",
+   "other_dates": "1 April 2023 is the purchase date after which section 76 applies"
+  },
+  {
+   "id": "r15",
+   "rule": "No tax is deducted at source on interest from Central and State Government securities, savings bonds of 2003, 2018 and 2020 and notified ones apart.",
+   "instrument": "Income-tax Act, 2025, section 393(4), table Sl. 6(a)(iii) (earlier section 193 of the 1961 Act)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "interest payable on a security of the Central Government or a State Government",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  },
+  {
+   "id": "r16",
+   "rule": "Individuals may keep a gilt account with RBI, bid in auctions without naming a price and trade government securities; RBI charges no fee.",
+   "instrument": "RBI Retail Direct Scheme, press release of 12 July 2021; opened on 12 November 2021",
+   "effective": "2021-11-12",
+   "source": "rdmm",
+   "applies_to": "retail investors, meaning individuals (natural persons)",
+   "effective_basis": "start",
+   "start_read": "RBI/2021-22/147 of 4 January 2022: \"RBI Retail Direct Scheme has been launched on November 12, 2021\"",
+   "other_dates": "12 July 2021 is the date of the scheme text, which left the start open"
+  },
+  {
+   "id": "r17",
+   "rule": "An individual may buy up to ₹2 crore of a central bond, or 1% of the notified amount of a state loan, in one auction.",
+   "instrument": "RBI Retail Direct FAQ, limits as on 12 November 2021",
+   "effective": "2021-11-12",
+   "source": "faq",
+   "applies_to": "individual investors bidding through Retail Direct",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r18",
+   "rule": "Primary dealers stay on the trading platform through market hours and answer Retail Direct holders who want to buy or sell.",
+   "instrument": "RBI/2021-22/147, IDMD.PDRD.No.S1617/03.64.023/2021-22, annex: Retail Direct Scheme, Market Making",
+   "effective": "2022-01-04",
+   "source": "rdmm",
+   "applies_to": "all primary dealers",
+   "effective_basis": "issue"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "Retail Direct holdings are to be brought into the account aggregator framework.",
+   "stage": "planned in the RBI's agenda for 2026-27",
+   "announced": "2026-05-29",
+   "expected": "not announced",
+   "source": "ar26d"
+  },
+  {
+   "id": "a2",
+   "change": "Review of the schemes for non-competitive bidding in auctions of government securities, treasury bills and state securities, the kind of bid retail investors make.",
+   "stage": "planned in the RBI's agenda for 2026-27",
+   "announced": "2026-05-29",
+   "expected": "not announced",
+   "source": "ar26d"
+  },
+  {
+   "id": "a3",
+   "change": "One advertisement code for several SEBI regulated entities, fund houses included.",
+   "stage": "notified, effective later",
+   "announced": "2026-12-18",
+   "expected": "2027-04-08",
+   "source": "adcode"
+  }
+ ],
+ "questions": [
+  {
+   "q": "What is a gilt fund?",
+   "bank_ids": []
+  },
+  {
+   "q": "Gilt fund mein paisa doob sakta hai kya?",
+   "bank_ids": []
+  },
+  {
+   "q": "Why did my gilt fund fall when the government cannot default?",
+   "bank_ids": []
+  },
+  {
+   "q": "Repo rate badhne par gilt fund ka kya hota hai?",
+   "bank_ids": []
+  },
+  {
+   "q": "What is the difference between a gilt fund and a 10-year constant maturity gilt fund?",
+   "bank_ids": []
+  },
+  {
+   "q": "How long does a gilt fund take to recover from a fall?",
+   "bank_ids": []
+  },
+  {
+   "q": "Gilt fund ki maturity date hoti hai kya?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is a gilt fund the same as buying government bonds through RBI Retail Direct?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is the interest on government bonds tax free?",
+   "bank_ids": []
+  },
+  {
+   "q": "Gilt fund par tax kaise lagta hai?",
+   "bank_ids": []
+  },
+  {
+   "q": "Do gilt funds own state government bonds?",
+   "bank_ids": []
+  },
+  {
+   "q": "How much do gilt funds cost?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/economy/mutual-fund-categories",
+   "/learn/economy/state-development-loans-and-rbi-retail-direct",
+   "/learn/economy/interest-rates-and-bond-yields",
+   "/learn/economy/rbi-monetary-policy",
+   "/learn/tools/mutual-fund-score"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "Three kinds of paper count as government securities"
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "If new bonds start to pay more, the old one can only find a buyer at a lower price"
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "The 6.94% government bond of May 2036 was 93.07%"
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Modified duration = Macaulay duration ÷ (1 + yield ÷ 2)"
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "From 1 April 2026 the base expense ratio of a scheme like these is capped by size"
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "plans to bring Retail Direct holdings into the account aggregator framework"
+  },
+  "tax": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "fall under section 76 of the Income-tax Act, 2025"
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "It has to own at least six different issues"
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "On 29 September 2008 the 10-year yield was 8.66%."
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "Mutual funds of all kinds held 1.7%"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "A gilt fund may move from bills to 50-year bonds without changing its label"
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "The single most telling number."
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "carries the latest 10-year yield"
+  }
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-27",
+  "sources_reread": 56,
+  "calcs_recomputed": 59,
+  "findings": 20,
+  "fixed": 20,
+  "notes": 6
+ },
+ "refresh": {
+  "rule": "Re-read AMFI's monthly report, the houses' factsheets and the Finance Ministry's debt report each quarter; redo the NAV record twice a year; look again for newer Retail Direct statistics and for a ruling on whether bonds in that account are listed for tax; update on any notified change.",
+  "every": "quarter",
+  "next_review": "2027-03-27",
+  "watch": [
+   "RBI: newer Retail Direct statistics, and the review of non-competitive bidding",
+   "Any official paper on the holding period of government securities kept in a Retail Direct account",
+   "Any SEBI circular on the category text of 10-year gilt funds, or on liquidity rules for gilt funds",
+   "Finance Bill, 2027: sections 2(101), 76, 197 and 393 of the Income-tax Act, 2025",
+   "The Union Budget and the half-yearly borrowing calendar",
+   "Whether the 10-year funds regain their high of August 2026"
+  ]
+ },
+ "glossary": {
+  "Gilt": "an old market word for a government bond, used in Britain and India alike.",
+  "Government security (G-sec)": "a tradeable debt of the Centre or a state.",
+  "Dated security": "a government bond with a first life of a year or more that pays interest every half-year.",
+  "Constant maturity": "keeping a portfolio near one length by replacing bonds as they age.",
+  "Average maturity": "the weighted time until a fund's bonds are repaid.",
+  "Coupon": "the fixed yearly interest of a bond, as a share of its face value.",
+  "Non-competitive bid": "a bid in a government auction for an amount only, filled at the weighted average price.",
+  "Primary dealer": "a firm that has undertaken to the RBI to bid in government auctions and to quote prices.",
+  "Percentage point": "the plain difference between two percentages; from 7% to 8% is one point.",
+  "Notional amount": "the sum on which a swap's payments are worked out; it does not change hands."
+ }
+}
