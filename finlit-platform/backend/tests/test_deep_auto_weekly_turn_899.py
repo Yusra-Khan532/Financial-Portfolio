@@ -149,3 +149,73 @@ def test_only_saturday_night_has_the_flag_and_deep_auto_is_unchanged():
     assert dj.weight_mb == 150 and dj.interval_min == 7 * 24 * 60 and dj.sla == Sla("hours", 8 * 24) and not dj.catchup and dj.max_attempts == 3
     assert SATURDAY_NIGHT.continue_until is None and SATURDAY_NIGHT.catch_up_from is None       # not a deadline-hours rule: no continuation
     assert JobState(job="deep-auto").last_attempt_at is None
+
+
+# ------------------------------------------------------------------------------------------------ only a late job that could start now keeps the turn
+def _busy_night():
+    return [bulk("sectors-like", 10, weight_mb=20, max_runtime_min=60, interval_min=7 * 24 * 60),
+            bulk("prism-like", 12, weight_mb=20, max_runtime_min=120, interval_min=7 * 24 * 60),
+            light("s1", 40, weight_mb=30, interval_min=2, max_runtime_min=10), light("s2", 41, weight_mb=30, interval_min=2, max_runtime_min=10)]
+
+
+FINISH = {"sectors-like": 39, "prism-like": 95, "s1": 3, "s2": 4}
+
+
+@pytest.mark.asyncio
+async def test_a_late_job_that_cannot_start_does_not_keep_the_turn_all_window():
+    """The coordinator's case (lab-flow: held after 16 failures; any late job in its retry pause): late all window, but its verdict is not due,
+    so it cannot start now and does not keep deep-auto's turn: deep-auto starts inside its window."""
+    held = light("held-late", 30, weight_mb=150, interval_min=60, sla=Sla("hours", 2), max_attempts=3)
+
+    async def prep(sup, clock):
+        await _best_300(sup, clock)
+        s = (await sup.state.load_all())["held-late"]
+        s.last_success_at = clock.now() - timedelta(hours=6)                           # 4 hours past its promise
+        s.last_attempt_at = clock.now() - timedelta(minutes=5)
+        s.last_status, s.consecutive_failures = "failed", 16
+        s.retry_at = clock.now() + timedelta(hours=10)                                 # held until the morning
+        await sup.state.save(s)
+    sup, starts = await _night([_deep(), held, *_busy_night()], free=130, prep=prep, finish=FINISH)
+    got = [t for n, t in starts if n == "deep-auto"]
+    assert got and all(_in_window(t) for t in got) and "held-late" not in [n for n, _ in starts]
+
+
+@pytest.mark.asyncio
+async def test_a_late_job_held_by_its_prerequisite_does_not_keep_the_turn():
+    """A late job whose prerequisite is running cannot start now: deep-auto does not leave the turn to it (it claims the run-alone turn itself and
+    waits only for the running jobs to finish); a late job that could start keeps the turn, as test_never_ahead_of_a_late_job shows."""
+    pre = bulk("pre-long", 5, weight_mb=0, max_runtime_min=200, interval_min=7 * 24 * 60)
+    late = light("late-after-pre", 30, weight_mb=150, interval_min=60, sla=Sla("hours", 2), prerequisites=("pre-long",))
+    sup, clock = make([_deep(), pre, late], now=SAT_23.astimezone(timezone.utc) - timedelta(minutes=12), free=300)
+    clock.advance(seconds=600)                                                         # 22:58 IST: pre-long starts before the window
+    await sup.state.ensure(sup.jobs, clock.now())
+    s = (await sup.state.load_all())["late-after-pre"]
+    s.last_success_at = s.last_attempt_at = clock.now() - timedelta(minutes=10)
+    s.last_status = "ok"
+    await sup.state.save(s)
+    await sup.step()
+    assert sup.runner.started == ["pre-long"]
+    s = (await sup.state.load_all())["late-after-pre"]
+    s.last_success_at = clock.now() - timedelta(hours=6)                               # now 4 hours past its promise, behind its running prerequisite
+    await sup.state.save(s)
+    sup.resources.free_mb = 100
+    clock.advance(seconds=120)                                                         # 23:00 IST
+    await sup.step()
+    states = await sup.state.load_all()
+    assert "keeps the turn" not in states["deep-auto"].state_reason, states["deep-auto"].state_reason
+    assert "runs alone" in states["deep-auto"].state_reason                            # it holds the turn itself
+    assert "late-after-pre" not in sup.runner.started
+
+
+def test_inside_the_window_a_late_job_never_waits_for_a_quiet_moment():
+    """23:00 to 01:00 IST lies inside the NIGHT window, where a late job's breach is never a soft wait for a quiet moment (due.need): such a job is
+    due and can start, so it rightly keeps the turn (test_never_ahead_of_a_late_job); world-gold's quiet-moment wait happens only outside windows."""
+    from finlit.jobs.due import Ctx, evaluate
+    from finlit.jobs.schedule import open_windows
+    wg = by_name({})["world-gold"]
+    for minute in (0, 30, 59, 90, 119):
+        t = SAT_23 + timedelta(minutes=minute)
+        assert "NIGHT" in open_windows(t.astimezone(timezone.utc))
+        st = JobState(job="world-gold", first_seen_at=t - timedelta(days=5), last_success_at=t - timedelta(hours=wg.sla.hours + 1))
+        v = evaluate(wg, st, Ctx(now=t.astimezone(timezone.utc), pause=None, visitor_active=True, alerts_active=False, env={}, probes={}))
+        assert v.due and "quiet moment" not in v.reason

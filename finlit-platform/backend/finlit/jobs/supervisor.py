@@ -228,6 +228,7 @@ class Plan:
     close_owed: List[str] = field(default_factory=list)  # due live-price jobs that owe the day's closing prices (due.close_owed_since: listing)
     first_before: List[str] = field(default_factory=list)  # due light jobs that start before a job that steps aside for them (R1, #899)
     weekly: List[str] = field(default_factory=list)       # due jobs inside the only start window of their week (TimeRule.weekly_chance: deep-auto)
+    weekly_ahead: List[str] = field(default_factory=list)  # late or deadline-hours jobs that could start now: they keep the turn ahead of `weekly`
     behind: List[str] = field(default_factory=list)     # jobs whose behind_probe says they are behind their pace line (the capture, #899)
     has_work: Dict[str, Optional[bool]] = field(default_factory=dict)   # late jobs' work_probe answers (Job.work_probe; None = unknown)
 
@@ -483,7 +484,7 @@ class Supervisor:
             # 27 Dec 2026 (#899): its one weekly chance (TimeRule.weekly_chance), never ahead of a late job or one in its deadline hours
             weekly = job.name in plan.weekly and not raised
             if weekly:
-                ahead = [n for n in plan.late_due + plan.deadline if n != job.name and n not in self.running]
+                ahead = [n for n in plan.weekly_ahead if n != job.name and n not in self.running]
                 if ahead:
                     self._alone_since.pop(job.name, None)
                     return (f"waiting for memory: {int(avail)} MB free, needs about {need} MB; its weekly window is open, but {', '.join(ahead)} "
@@ -943,6 +944,10 @@ class Supervisor:
         # promise or one inside its own deadline hours is due and waiting: those keep their turn (TimeRule.weekly_chance).
         plan.weekly = sorted(n for n, j in self.jobs.items() if verdicts[n].due and n not in self.running and j.time_rule is not None
                              and j.time_rule.weekly_chance and j.time_rule.ok(ist(now)))
+        # the jobs that keep the turn ahead of it: late or in deadline hours AND able to start now if the memory were there. A late job waiting for a
+        # quiet moment, its own window, a retry time, a hold or a switch has a verdict that is not due, so it is not in late_due at all; one held by a
+        # prerequisite is left out here (the same rule as first_before, R1)
+        plan.weekly_ahead = [n for n in plan.late_due + plan.deadline if not held_by_prereq(self.jobs[n])] if plan.weekly else []
         market_late = {n for n in plan.late_due if self._market_facing(self.jobs[n])}
         if any(self._off_market_first(j, now) for j in self.jobs.values()):   # capture-first hours: members' daily data and data-shadow go before it
             market_late |= {n for n in plan.late_due if n in CAPTURE_YIELDS_TO}
