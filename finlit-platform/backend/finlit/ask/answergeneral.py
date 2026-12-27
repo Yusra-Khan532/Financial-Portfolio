@@ -1,0 +1,248 @@
+"""The general answer document (the coordinator, 27 Dec 2026): a question that names no company and that no other builder takes, answered from
+what FinLit's own pages hold, as an answer document in answerdoc's schema, with no writer.
+
+The composer (ask/explain.compose) picks what is said: its "pieces" (B7), each {role, kind, text, source, link, date, doc, rows?}. This module
+decides only how it looks, and adds no words of its own beyond headings:
+
+    line one     the lead piece's first sentence that answers (an FAQ's own answer, a definition's first sentence), at most 45 words
+    definition   a definition or formula piece that is not the lead, with its formula
+    the one thing to look at   a table piece (its rows), when the pieces hold one
+    how to read it   each other piece under its own page's heading: short sentences as points, a longer passage as one block
+    sources      each piece's page, once, by block
+    follow-ups   the composer's, else FinLit's own related questions
+
+No filler: one held sentence gives that sentence and its page, nothing more. A figure in a piece's words becomes a text cell of that page (the
+document names every figure by its cell), dated as the page is. Pure: tests/test_answer_general.py."""
+from __future__ import annotations
+
+import re
+from datetime import datetime
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+from . import answerdoc as D
+
+LINE_ONE = 45                                    # words, as every document's line one
+HOW_MOST = 110                                   # words in one "how to read it" block (answerdoc's limit)
+_SENT = re.compile(r"(?<=[.!?])\s+(?=[A-Z₹0-9\"'(])")
+_FIG = re.compile(r"[" + D.RUPEE + r"]?\d[\d,.]*\s?(?:%|crore|lakh|bn|billion|million|trillion)?(?![\w])")
+_HOST = re.compile(r"^(?:https?://)?(?:www\.)?finlitventures\.com", re.I)
+
+
+def _sentences(text: str) -> List[str]:
+    return [s.strip() for s in _SENT.split(" ".join(str(text or "").split())) if s.strip()]
+
+
+def _heading(source: str) -> str:
+    """"FinLit Learn: Bond arithmetic > Questions people ask > What is YTM?" -> "What is YTM?"; the Glossary's term; "" for none."""
+    tail = str(source or "").split(":", 1)[-1]
+    return tail.split(">")[-1].strip()
+
+
+_STOP = set("what which when where does about with from that this have will there their much many most more than into over under year years "
+            "today latest now last next india indian finlit learn the and for are how why who is it its of to in on a an do did can could would "
+            "should my me i you your our".split())
+_DIRECTION = [{"rise", "rises", "rising", "rose", "up", "increase", "increases", "gain", "gains", "higher", "hike", "hikes", "strong", "stronger",
+               "buy", "buying", "above", "more", "inflow", "inflows"},
+              {"fall", "falls", "falling", "fell", "down", "decrease", "decreases", "lose", "loses", "lower", "cut", "cuts", "weak", "weaker",
+               "sell", "selling", "below", "less", "outflow", "outflows"}]
+
+
+def _stems(text: str) -> set:
+    return {w.lower()[:5] for w in re.findall(r"[A-Za-z][A-Za-z0-9'-]{2,}", text or "") if w.lower() not in _STOP}
+
+
+def _ways(text: str) -> Tuple[bool, bool]:
+    words = set(re.findall(r"[a-z]+", str(text or "").lower()))
+    return bool(words & _DIRECTION[0]), bool(words & _DIRECTION[1])
+
+
+def asks_same(asked: str, held: str) -> bool:
+    """Whether the page's own question is the question asked (the coordinator, 27 Dec 2026: line one answers the question ASKED): the same
+    subject (three in four of the larger's content words shared), the same condition (the same figures named) and the same direction."""
+    x, y = _stems(asked), _stems(held)
+    if not x or not y or len(x & y) < 0.75 * max(len(x), len(y)):
+        return False
+    if set(re.findall(r"\d[\d.,]*", asked)) != set(re.findall(r"\d[\d.,]*", held)):
+        return False
+    return _ways(asked) == _ways(held)
+
+
+def _answers(question: str, lead: Dict[str, Any]) -> bool:
+    """A lead that answers the question asked: an FAQ whose own question is the one asked, or a definition of a term the question names."""
+    heading = _heading(lead.get("source") or "")
+    if lead.get("kind") == "faq":
+        return heading.endswith("?") and asks_same(question, heading)
+    if lead.get("kind") == "definition":
+        term = re.sub(r"\s*\([^)]*\)", "", heading).strip().lower()
+        return bool(term) and term not in ("the terms used here",) and term in question.lower()
+    return False
+
+
+def _path(link: str) -> str:
+    p = _HOST.sub("", str(link or "").strip())
+    return p if p.startswith("/") else ("/" + p if p else "")
+
+
+class _Made:
+    """The document being made: its sources (one per page) and the text cells of the figures its words carry."""
+
+    def __init__(self) -> None:
+        self.sources: List[Dict[str, str]] = []
+        self.cells: Dict[str, Dict[str, Any]] = {}
+        self.told: List[set] = []
+
+    def fresh(self, sentences: Sequence[str]) -> List[str]:
+        """The sentences that say something not said already (one point per fact: a sentence whose content words are, four in five, those of
+        one already told stands once), each then counted as told."""
+        out = []
+        for x in sentences:
+            w = _stems(x)
+            if w and any(len(w & t) >= 0.8 * min(len(w), len(t)) for t in self.told):
+                continue
+            self.told.append(w)
+            out.append(x)
+        return out
+
+    def source(self, piece: Dict[str, Any]) -> Optional[str]:
+        name, link = str(piece.get("source") or "").strip(), _path(piece.get("link") or "")
+        if not name or not link or link.rstrip("/") in ("/glossary", "/learn", "/stocks", ""):
+            return None
+        for s in self.sources:
+            if s["link"] == link:
+                return s["id"]
+        sid = f"s{len(self.sources) + 1}"
+        self.sources.append({"id": sid, "name": name, "link": link})
+        return sid
+
+    def named(self, text: str, sid: str, date: str) -> str:
+        """The words with each figure named by a text cell of its page, so that no figure stands typed."""
+        def cell(m: "re.Match[str]") -> str:
+            shown = m.group(0).strip()
+            if not re.search(r"\d", shown) or D._PERIOD.fullmatch(shown):
+                return m.group(0)
+            cid = f"held.{len(self.cells) + 1}"
+            self.cells[cid] = {"value": shown, "unit": "text", "period": f"as of {date}" if date else "as published", "basis": None,
+                               "source": sid, "display": D.show(shown, "text")}
+            return m.group(0).replace(shown, "{" + cid + "}")
+        out = []
+        for part in re.split(r"(\{[a-z][a-z0-9_.]*\})", text):        # never inside a mark already made
+            out.append(part if D.REF.fullmatch(part or "") else _FIG.sub(cell, D._PERIOD.sub(lambda m: m.group(0).replace(" ", "\u00a0"), part)))
+        return "".join(out).replace("\u00a0", " ")
+
+
+def _line_one(lead: Dict[str, Any]) -> Tuple[str, List[str]]:
+    """(line one, the lead's other sentences): its first sentence, joined by the next while within LINE_ONE words."""
+    ss = _sentences(lead.get("text") or "")
+    if not ss or len(ss[0].split()) > LINE_ONE:
+        return "", ss
+    line, rest = ss[0], ss[1:]
+    while rest and len((line + " " + rest[0]).split()) <= LINE_ONE and lead.get("kind") == "definition":
+        line, rest = line + " " + rest[0], rest[1:]
+    return line, rest
+
+
+def _table(piece: Dict[str, Any], made: _Made, sid: str) -> Optional[Dict[str, Any]]:
+    rows = [r for r in piece.get("rows") or [] if isinstance(r, (list, tuple)) and r]
+    if len(rows) < 3 or len({len(r) for r in rows}) != 1 or not 2 <= len(rows[0]) <= 5:
+        return None
+    head, body = rows[0], rows[1:11]
+    keys = ["name"] + [chr(ord("a") + i) for i in range(len(head) - 1)]
+    date = str(piece.get("date") or "")
+    return {"kind": "table", "title": _heading(piece.get("source") or "") or "As FinLit's page has it",
+            "columns": [{"key": k, "label": str(h).strip(), "type": "text", "priority": i + 1} for i, (k, h) in enumerate(zip(keys, head))],
+            "rows": [{"good": "none", "cells": {k: {"text": made.named(str(v), sid, date)} for k, v in zip(keys, r)}} for r in body],
+            "sources": [sid]}
+
+
+def _read(piece: Dict[str, Any], sentences: Sequence[str], made: _Made, sid: str, title: str = "") -> Optional[Dict[str, Any]]:
+    """A piece as "how to read it": its sentences as points when each is short and there are two to five, else one passage."""
+    date = str(piece.get("date") or "")
+    title = made.named(title or _heading(piece.get("source") or "") or "How to read it", sid, date)
+    ss = [s for s in sentences if s]
+    if not ss:
+        return None
+    if 2 <= len(ss) <= 5 and all(len(s) <= D.CLAIM for s in ss) and all(len(re.findall(r"[A-Za-z]{2,}", s)) >= 3 for s in ss):
+        return {"kind": "points", "title": title, "items": [{"claim": made.named(s, sid, date), "source": sid} for s in ss]}
+    text = " ".join(ss)
+    if len(text.split()) > HOW_MOST:
+        keep: List[str] = []
+        for s in ss:                                             # whole sentences only, never a cut-off one
+            if len(" ".join(keep + [s]).split()) > HOW_MOST:
+                break
+            keep.append(s)
+        text = " ".join(keep)
+    return {"kind": "howtoread", "title": title, "text": made.named(text, sid, date), "source": sid} if text else None
+
+
+def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence[str] = ()) -> Optional[Dict[str, Any]]:
+    """The answer document, or None: no lead piece, a lead with no sentence that answers within 45 words, a page with no link of its own, or a
+    document the check refuses. The caller then keeps the composed text answer."""
+    pieces = [p for p in pieces or [] if isinstance(p, dict) and str(p.get("text") or "").strip()]
+    lead = next((p for p in pieces if p.get("role") == "lead"), None)
+    if lead is None or not _answers(question, lead):
+        return None
+    made = _Made()
+    sid = made.source(lead)
+    line, rest = _line_one(lead)
+    if not sid or not line:
+        return None
+    made.fresh([line])
+    rest = made.fresh(rest)
+    blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": made.named(line, sid, str(lead.get("date") or "")), "sources": [sid]}]
+    others = [p for p in pieces if p is not lead]
+    look = next((p for p in others if p.get("kind") == "table" and made.source(p)), None)
+    defs = [p for p in others if p.get("kind") in ("definition", "formula") and p is not look]
+    if rest:                                                     # the lead's own further sentences: read first, under its heading
+        b = _read(lead, rest, made, sid, "What it means")
+        blocks += [b] if b else []
+    for p in defs[:1]:
+        s = made.source(p)
+        if not s:
+            continue
+        date = str(p.get("date") or "")
+        ss = made.fresh(_sentences(p["text"]))
+        if not ss:
+            continue
+        ff = [x for x in ss if re.search(r"\bdivided by\b|=|÷|×", x)] if p.get("kind") == "formula" else []
+        tt = [x for x in ss if x not in ff]
+        text, formula = (" ".join(tt), " ".join(ff)) if tt else (ff[0], " ".join(ff[1:])) if ff else (" ".join(ss), "")
+        block = {"kind": "definition", "term": made.named(_heading(p.get("source") or ""), s, date), "text": made.named(text, s, date), "source": s}
+        if formula:
+            block["formula"] = made.named(formula, s, date)
+        if D.words_in(block["text"], made.cells) + D.words_in(block.get("formula", ""), made.cells) <= 120:
+            blocks.append(block)
+    if look is not None:
+        t = _table(look, made, made.source(look) or "")
+        blocks += [t] if t else []
+    for p in others:
+        if p is look or p in defs[:1]:
+            continue
+        s = made.source(p)
+        b = _read(p, made.fresh(_sentences(p["text"])), made, s) if s else None
+        blocks += [b] if b else []
+    if made.cells:                                               # the figures' dates, said once: every document with figures has its scope
+        dates = sorted({str(p.get("date")) for p in pieces if p.get("date")}, key=_day)
+        learn = all(str(x["name"]).startswith("FinLit Learn:") for x in made.sources)
+        where = "From FinLit's Learn pages" if learn else "From FinLit's own pages"
+        blocks.insert(1, {"kind": "scope", "text": where + (f", as of {dates[-1]}." if len(dates) == 1 else
+                                                            f", dated {dates[0]} to {dates[-1]}." if dates else ".")})
+    if made.sources:
+        blocks.append({"kind": "sources", "items": made.sources})
+    asks = [{"text": q} for q in dict.fromkeys(str(x).strip() for x in followups or [] if str(x or "").strip()) if q.lower() != question.strip().lower()][:3]
+    if len(asks) >= 2:
+        blocks.append({"kind": "followups", "items": asks})
+    doc = {"v": D.VERSION, "type": "concept", "subject": {"kind": "concept", "id": _slug(_heading(lead.get("source") or "") or question),
+                                                          "name": _heading(lead.get("source") or "") or question.strip()},
+           "private": False, "cells": made.cells, "blocks": blocks}
+    return doc if not D.validate(doc) else None
+
+
+def _day(text: str) -> Tuple[int, str]:
+    try:
+        return datetime.strptime(text.strip(), "%d %b %Y").toordinal(), text
+    except ValueError:
+        return 0, text
+
+
+def _slug(text: str) -> str:
+    return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", str(text).lower())).strip("-")[:80] or "general"

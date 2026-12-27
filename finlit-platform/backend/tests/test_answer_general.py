@@ -1,0 +1,120 @@
+"""The general answer document (ask/answergeneral.py): the composer's pieces as an answer document, with no writer and no words of its own."""
+import re
+
+from finlit.ask import answerdoc as D
+from finlit.ask import answergeneral as G
+
+Q = "If yields fall 1%, how much does a bond with a duration of 7 years gain?"
+PAGE = "FinLit Learn: Bond arithmetic"
+
+
+def _p(role, kind, text, heading, anchor, **kw):
+    return {"role": role, "kind": kind, "text": text, "source": f"{PAGE} > {heading}", "link": f"finlitventures.com/learn/bond-arithmetic#{anchor}",
+            "date": "18 Dec 2026", **kw}
+
+
+LEAD = _p("lead", "faq", "If yields fall 1%, a bond with a duration of 7 years gains about 7%. Duration measures how much a bond's price moves "
+          "when yields move by one percentage point.", "Questions people ask > " + Q, "q-duration")
+FORMULA = _p("meaning", "formula", "Modified duration is Macaulay duration divided by one plus the yield. Price change = minus modified duration "
+             "× change in yield.", "The formulas", "formulas")
+GLANCE = _p("context", "fact", "Longer bonds move more. Higher coupons move less. Target maturity funds shed duration each year.", "At a glance", "glance")
+ASKS = ["What is yield to maturity?", "What are target maturity funds?"]
+
+
+def _kinds(doc):
+    return [b["kind"] for b in doc["blocks"]]
+
+
+def test_line_one_is_the_faq_s_own_answer_then_its_meaning_the_formula_and_the_page_s_points_each_with_its_page():
+    doc = G.general(Q, [LEAD, FORMULA, GLANCE], ASKS)
+    assert doc is not None and D.validate(doc) == []
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == "If yields fall 1%, a bond with a duration of 7 years gains about 7%."
+    assert _kinds(doc) == ["verdict", "scope", "howtoread", "definition", "points", "sources", "followups"]
+    d = next(b for b in doc["blocks"] if b["kind"] == "definition")
+    assert d["formula"].startswith("Price change = ") and "divided by" in d["text"]
+    assert [x["link"] for x in doc["blocks"][-2]["items"]] == ["/learn/bond-arithmetic#q-duration", "/learn/bond-arithmetic#formulas",
+                                                               "/learn/bond-arithmetic#glance"]
+    assert all(c["unit"] == "text" and c["source"] == "s1" and c["period"] == "as of 18 Dec 2026" for c in doc["cells"].values())
+
+
+def test_no_word_is_added_beyond_headings_and_the_scope():
+    doc = G.general(Q, [LEAD, FORMULA, GLANCE], ASKS)
+    held = " ".join(p["text"] for p in (LEAD, FORMULA, GLANCE))
+    for b in doc["blocks"]:
+        for f in ("text", "formula"):
+            if b["kind"] in ("verdict", "howtoread", "definition") and b.get(f):
+                assert D.said(b[f], doc["cells"]) in held, (b["kind"], f)
+        for x in b.get("items") or [] if b["kind"] == "points" else []:
+            assert D.said(x["claim"], doc["cells"]) in held
+
+
+def test_one_held_sentence_is_a_short_answer_and_its_page_nothing_made_to_look_bigger():
+    one = _p("lead", "faq", "A target maturity fund holds bonds that mature in one year and returns the money then.", "Questions people ask > "
+             "What are target maturity funds?", "q-tmf")
+    doc = G.general("What are target maturity funds?", [one], ["What is yield to maturity?", "How are debt funds taxed?"])
+    assert _kinds(doc) == ["verdict", "sources", "followups"] and D.validate(doc) == []
+
+
+def test_a_table_the_section_holds_is_the_one_thing_to_look_at():
+    table = _p("context", "table", "How much a 1% fall in yields adds.", "Duration in practice", "practice",
+               rows=[["Duration", "Gain if yields fall 1%"], ["2 years", "about 2%"], ["7 years", "about 7%"], ["15 years", "about 15%"]])
+    doc = G.general(Q, [LEAD, table, GLANCE], ASKS)
+    t = next(b for b in doc["blocks"] if b["kind"] == "table")
+    assert [c["label"] for c in t["columns"]] == ["Duration", "Gain if yields fall 1%"] and len(t["rows"]) == 3
+    assert D.validate(doc) == [] and not any(D.typed_figure(c["text"]) for r in t["rows"] for c in r["cells"].values())
+
+
+def test_no_figure_stands_typed_anywhere():
+    doc = G.general(Q, [LEAD, FORMULA, GLANCE], ASKS)
+    for b in doc["blocks"]:
+        for where, text in D._texts(b):
+            assert not D.typed_figure(text), (b["kind"], where, text)
+
+
+def test_what_cannot_be_made_into_a_document_keeps_the_composed_answer():
+    long_lead = dict(LEAD, text="Duration " + "is a measure of sensitivity " * 12 + "to yields.")
+    assert G.general(Q, [long_lead, GLANCE], ASKS) is None                       # no sentence that answers within 45 words
+    assert G.general(Q, [GLANCE, FORMULA], ASKS) is None                         # no lead
+    assert G.general(Q, [dict(LEAD, link="finlitventures.com/learn")], ASKS) is None   # a page with no place of its own
+
+
+def test_follow_ups_are_the_composer_s_and_never_the_question_itself():
+    doc = G.general(Q, [LEAD, GLANCE], [Q, *ASKS, "How are bonds taxed?"])
+    assert [x["text"] for x in doc["blocks"][-1]["items"]] == [*ASKS, "How are bonds taxed?"]
+    assert G.general(Q, [LEAD, GLANCE], ASKS[:1])["blocks"][-1]["kind"] == "sources"   # fewer than two: no follow-up block
+    assert re.fullmatch(r"[a-z0-9-]+", G.general(Q, [LEAD, GLANCE], ASKS)["subject"]["id"])
+
+
+def test_line_one_answers_the_question_asked_and_a_near_miss_keeps_the_plain_answer():
+    assert G.general(Q, [LEAD, GLANCE], ASKS) is not None
+    for near in ("If yields rise 1%, how much does a bond with a duration of 7 years lose?",       # the other direction
+                 "If yields fall 2%, how much does a bond with a duration of 7 years gain?",       # another condition
+                 "If yields fall 1%, how much does a bond with a duration of 3 years gain?",
+                 "How much does a gold ETF gain when the rupee falls 1%?"):                        # another subject
+        assert G.general(near, [LEAD, GLANCE], ASKS) is None, near
+    assert G.general("If yields fall 1%, how much would a bond with a 7 years duration gain?", [LEAD, GLANCE], ASKS) is not None   # reworded
+
+
+def test_a_lead_that_is_no_answer_to_the_question_keeps_the_plain_answer():
+    fact = dict(GLANCE, role="lead")
+    assert G.general(Q, [fact, LEAD], ASKS) is None                                          # a page's fact list answers no question
+    terms = _p("lead", "definition", "Duration is a bond's sensitivity to yields.", "The terms used here", "terms")
+    assert G.general("What is duration?", [terms], ASKS) is None                              # "The terms used here" names no term
+    term = _p("lead", "definition", "Duration is a bond's sensitivity to yields.", "Duration", "duration")
+    assert G.general("What is duration?", [term], ASKS) is not None
+
+
+def test_the_scope_says_where_and_when():
+    doc = G.general(Q, [LEAD, GLANCE], ASKS)
+    assert next(b for b in doc["blocks"] if b["kind"] == "scope")["text"] == "From FinLit's Learn pages, as of 18 Dec 2026."
+    later = dict(GLANCE, date="3 Jan 2027")
+    doc = G.general(Q, [LEAD, later], ASKS)
+    assert next(b for b in doc["blocks"] if b["kind"] == "scope")["text"] == "From FinLit's Learn pages, dated 18 Dec 2026 to 3 Jan 2027."
+
+
+def test_two_pieces_that_say_the_same_thing_stand_once_and_nothing_repeats_line_one():
+    echo = _p("context", "fact", "If yields fall 1%, a bond with a duration of 7 years gains about 7%. Longer bonds move more. Shorter bonds "
+              "move less.", "Duration in practice", "practice")
+    doc = G.general(Q, [LEAD, GLANCE, echo], ASKS)
+    text = D.to_text(doc)
+    assert text.count("gains about 7%") == 1 and text.count("Longer bonds move more") == 1 and "Shorter bonds move less" in text
