@@ -603,8 +603,9 @@ def test_with_nothing_on_the_subject_line_one_says_what_is_not_held_then_the_mea
                      "more puts than calls.", "date": "27 Dec 2026"}
     doc = G.general(q, [off, gloss], [])
     assert doc is not None and D.validate(doc) == []
-    assert _kinds(doc)[0] == "verdict" and doc["blocks"][0]["text"].startswith("FinLit doesn't hold")
-    assert any(b["kind"] == "definition" for b in doc["blocks"]) and "factor" not in D.to_text(doc).lower()   # nothing made of the other FAQ
+    # the coordinator's A2 (27 Dec 2026, 12:33): a held term is never "not held"; its meaning is line one, then the part not held
+    assert _kinds(doc)[0] == "verdict" and D.said(doc["blocks"][0]["text"], doc["cells"]).startswith("Put-call ratio (PCR): ")
+    assert _kinds(doc)[-2] == "nothold" and "factor" not in D.to_text(doc).lower()                     # nothing made of the other FAQ
     meaning = {**gloss, "source": "FinLit Glossary › Opportunity cost", "text": "The value of the best alternative you give up when you choose."}
     doc = G.general("What is opportunity cost, with an investing example?", [off, meaning], [])               # EDU-08: what it is, asked
     assert _kinds(doc) == ["verdict", "nothold", "sources"]
@@ -677,9 +678,11 @@ def _hon(q, links=()):
 
 def test_the_honest_document_names_what_is_not_held_by_its_subject_then_the_glossary_meaning():
     doc = _hon("What is the put-call ratio telling us about the Nifty?")                                        # MKT-23
-    assert _kinds(doc) == ["verdict", "definition", "sources"]
-    assert doc["blocks"][0]["text"] == "FinLit doesn't hold the put-call ratio (PCR)."
-    assert doc["blocks"][1]["term"] == "Put-call ratio (PCR)" and doc["blocks"][2]["items"][0]["link"].startswith("/glossary#")
+    # the coordinator's A2 (27 Dec 2026, 12:33): the Glossary line leads, then one sentence names the part not held
+    assert _kinds(doc)[0] == "verdict" and _kinds(doc)[-2:] == ["nothold", "sources"]
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]).startswith("Put-call ratio (PCR): ")
+    assert doc["blocks"][-2]["text"] == "Beyond this meaning, FinLit doesn't hold an answer to this question."
+    assert doc["blocks"][-1]["items"][0]["link"].startswith("/glossary#")
     assert "Nifty" not in doc["blocks"][0]["text"]                                     # never the question quoted back
 
 
@@ -712,7 +715,8 @@ def test_several_terms_asked_have_no_one_term_as_subject():
 
 
 def test_a_glossary_name_is_written_as_the_member_wrote_it_and_anti_dilution_is_not_dilution():
-    assert _hon("What are the Basel III capital rules in plain words?")["blocks"][0]["text"] == "FinLit doesn't hold Basel III."
+    doc = _hon("What are the Basel III capital rules in plain words?")                     # A2: never "FinLit doesn't hold Basel III."
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]).startswith("Basel III: ") and "doesn't hold Basel III" not in D.to_text(doc)
     terms = [b["term"] for b in _hon("What do liquidation preference, anti-dilution and pro-rata rights mean in a term sheet?")["blocks"]
              if b["kind"] == "definition"]
     assert "Dilution" not in terms and terms[:2] == ["Liquidation preference", "Pro-rata rights"]
@@ -1022,3 +1026,11 @@ def test_line_one_names_the_group_together_and_the_later_part_not_held():
         "Here is what FinLit holds on GST rates and the GST Council: rates on everyday items, as of 13 Dec 2026; FinLit doesn't hold what "
         "changed at the last GST council meeting.")
     assert G._and_not_held(held, "What are the GST rates on everyday items?", held) == held                   # one part: nothing added
+
+
+def test_a_held_term_leads_with_its_meaning_then_names_the_part_not_held():
+    # the coordinator's A2 (27 Dec 2026, 12:33): EDU-12, EDU-05
+    assert G.part_line("how do you estimate the cost of equity with CAPM?", "What is WACC, and how do you estimate the cost of equity with CAPM?") == \
+        "FinLit doesn't hold an answer on how you estimate the cost of equity with CAPM."
+    assert G.part_line("why does a little of it help the economy?", "What is inflation, and why does a little of it help the economy?") == \
+        "FinLit doesn't hold an answer to the other part asked."                        # never "why does a little of inflation help" quoted back

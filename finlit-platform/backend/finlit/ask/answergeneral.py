@@ -655,7 +655,8 @@ def part_line(part: str, question: str) -> str:
             p = f"{wh} {rest} {aux}"                                # "how reliable are the figures" -> "how reliable the figures are"
         else:
             p = ""
-    elif _PRONOUN.search(p) or re.search(r"\b(?:them|it|they)\b", p) or re.match(r"(?:does|do|did|is|are|was|were|can|will|has|have)\b", p):
+    elif _PRONOUN.search(p) or re.search(r"\b(?:them|it|they)\b", p) or re.match(r"(?:does|do|did|is|are|was|were|can|will|has|have)\b", p) \
+            or re.match(r"(?:why|how|what|when|where|which|who)\s(?:does|do|did|is|are|was|were|can|will|has|have)\b", p):
         p = ""                                                      # a yes-or-no part ("does a low NAV make a fund cheap") isn't turned
     return f"FinLit doesn't hold an answer on {p}." if p else "FinLit doesn't hold an answer to the other part asked."
 
@@ -1451,6 +1452,19 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = ()) -> Optional[Dict
         else:
             blocks = [{"kind": "verdict", "text": f"FinLit holds no text comparing {' and '.join(_short(b['term']) for b in defs)}; what each means follows."},
                       *defs]
+    if not between and not several and len(defs) == 1:          # the coordinator's A2 (27 Dec 2026): a held term is never "not held"
+        b = defs[0]
+        first = _sentences(b["text"])[0].rstrip(".")
+        line = f"{b['term']}: {first}."                         # the Glossary's own line: "Inflation: the rate at which prices ..."
+        if D.words_in(line, {}) <= LINE_ONE:
+            later = later_part(q)
+            rest = part_line(later, q) if later else ""
+            if not rest or rest.endswith("the other part asked."):
+                rest = "Beyond this meaning, FinLit doesn't hold an answer to this question."
+            more = _sentences(b["text"])[1:]
+            blocks = [{"kind": "verdict", "text": line, "sources": [b["source"]]},
+                      *([{**b, "text": " ".join(more)}] if more else []),
+                      {"kind": "nothold", "text": rest}]
     if made.sources:
         blocks.append({"kind": "sources", "items": made.sources})
     doc = {"v": D.VERSION, "type": kind, "subject": {"kind": "concept", "id": _slug(name or "not-held"), "name": name or q[:80]},
