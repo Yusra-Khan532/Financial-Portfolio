@@ -41,6 +41,9 @@ INDUSTRY = {"HDFCBANK": "Banks", "IDEA": "Telecom - Services", "ITC": "Diversifi
 def files() -> dict:
     held = json.loads((ROOT / "tests" / "fixtures" / "answer_doc" / "quarterly.json").read_text())
     docs = {f"results-{s.lower()}": answerfill.results(s, n, held[s], lender=ln, words=companywords.company_words(s, PAID)) for s, n, ln in NAMES}
+    about = json.loads((Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "answer_doc" / "about.json").read_text(encoding="utf-8"))
+    for s, n in (("TITAN", "Titan Company"), ("DIXON", "Dixon Technologies"), ("ETERNAL", "Eternal")):          # companies the filler was not built on
+        docs[f"results-{s.lower()}"] = answerfill.results(s, n, about[s]["fin"], words=companywords.company_words(s, PAID))
     docs["results-itc-free"] = answerfill.results("ITC", "ITC", held["ITC"], words=companywords.company_words("ITC", FREE))
     docs["results-made-up-bank-with-ratios"] = answerfill.results("SAHYBANK", "Sahyadri Bank", FIN, BANK_REG, lender="bank")
     short = copy.deepcopy(held["RELIANCE"])

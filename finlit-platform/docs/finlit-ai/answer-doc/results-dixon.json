@@ -1,0 +1,1267 @@
+{
+ "v": 1,
+ "type": "results",
+ "subject": {
+  "kind": "company",
+  "id": "DIXON",
+  "name": "Dixon Technologies"
+ },
+ "private": false,
+ "cells": {
+  "rev.now": {
+   "value": 21793.64,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹21,794 crore",
+   "short": "21,794"
+  },
+  "rev.then": {
+   "value": 14855.04,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹14,855 crore",
+   "short": "14,855"
+  },
+  "rev.chg": {
+   "value": 46.7,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+46.7%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "rev.now",
+     "rev.then"
+    ]
+   }
+  },
+  "op.now": {
+   "value": 596.82,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹597 crore",
+   "short": "597"
+  },
+  "op.then": {
+   "value": 561.33,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹561 crore",
+   "short": "561"
+  },
+  "op.chg": {
+   "value": 6.3,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+6.3%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "op.now",
+     "op.then"
+    ]
+   }
+  },
+  "opm.now": {
+   "value": 2.7,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "2.7%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "op.now",
+     "rev.now"
+    ]
+   }
+  },
+  "opm.then": {
+   "value": 3.8,
+   "unit": "pct",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "3.8%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "op.then",
+     "rev.then"
+    ]
+   }
+  },
+  "opm.chg": {
+   "value": -1.1,
+   "unit": "pp",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "−1.1 percentage points",
+   "derived": {
+    "formula": "this quarter's share less the other quarter's",
+    "op": "difference",
+    "inputs": [
+     "opm.now",
+     "opm.then"
+    ]
+   }
+  },
+  "pbt.now": {
+   "value": 529.54,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹530 crore",
+   "short": "530"
+  },
+  "pbt.then": {
+   "value": 922.44,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹922 crore",
+   "short": "922"
+  },
+  "pbt.chg": {
+   "value": -42.6,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "−42.6%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "pbt.now",
+     "pbt.then"
+    ]
+   }
+  },
+  "tax.now": {
+   "value": 121.48,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹121 crore",
+   "short": "121"
+  },
+  "tax.then": {
+   "value": 177.89,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹178 crore",
+   "short": "178"
+  },
+  "tax.chg": {
+   "value": -31.7,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "−31.7%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "tax.now",
+     "tax.then"
+    ]
+   }
+  },
+  "np.now": {
+   "value": 343.66,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹344 crore",
+   "short": "344"
+  },
+  "np.then": {
+   "value": 670.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹670 crore",
+   "short": "670"
+  },
+  "np.chg": {
+   "value": -48.7,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "−48.7%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "np.now",
+     "np.then"
+    ]
+   }
+  },
+  "rev.by": {
+   "value": 46.7,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "46.7%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "rev.chg"
+    ]
+   }
+  },
+  "op.by": {
+   "value": 6.3,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "6.3%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "op.chg"
+    ]
+   }
+  },
+  "taxs.now": {
+   "value": 22.9,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "22.9%",
+   "derived": {
+    "formula": "tax as a share of profit before tax",
+    "op": "share",
+    "inputs": [
+     "tax.now",
+     "pbt.now"
+    ]
+   }
+  },
+  "taxs.then": {
+   "value": 19.3,
+   "unit": "pct",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "19.3%",
+   "derived": {
+    "formula": "tax as a share of profit before tax",
+    "op": "share",
+    "inputs": [
+     "tax.then",
+     "pbt.then"
+    ]
+   }
+  },
+  "oi.now": {
+   "value": 68.73,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹68.7 crore",
+   "short": "68.7"
+  },
+  "oi.then": {
+   "value": 495.74,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹496 crore",
+   "short": "496"
+  },
+  "oi.chg": {
+   "value": -86.1,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "−86.1%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "oi.now",
+     "oi.then"
+    ]
+   }
+  },
+  "oi.by": {
+   "value": 86.1,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "86.1%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "oi.chg"
+    ]
+   }
+  },
+  "dep.now": {
+   "value": 110.06,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹110 crore",
+   "short": "110"
+  },
+  "dep.then": {
+   "value": 96.28,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹96.3 crore",
+   "short": "96.3"
+  },
+  "dep.chg": {
+   "value": 14.3,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+14.3%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "dep.now",
+     "dep.then"
+    ]
+   }
+  },
+  "dep.by": {
+   "value": 14.3,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "14.3%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "dep.chg"
+    ]
+   }
+  },
+  "ois.now": {
+   "value": 13.0,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "13.0%",
+   "derived": {
+    "formula": "other income as a share of profit before tax",
+    "op": "share",
+    "inputs": [
+     "oi.now",
+     "pbt.now"
+    ]
+   }
+  },
+  "np.by": {
+   "value": 48.7,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "48.7%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "np.chg"
+    ]
+   }
+  },
+  "np.prev": {
+   "value": 663.42,
+   "unit": "inr_cr",
+   "period": "Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹663 crore",
+   "short": "663"
+  },
+  "np.qchg": {
+   "value": -48.2,
+   "unit": "pct",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "−48.2%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "np.now",
+     "np.prev"
+    ]
+   }
+  },
+  "np.qby": {
+   "value": 48.2,
+   "unit": "pct",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "48.2%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "np.qchg"
+    ]
+   }
+  },
+  "op.prev": {
+   "value": 463.12,
+   "unit": "inr_cr",
+   "period": "Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹463 crore",
+   "short": "463"
+  },
+  "op.qchg": {
+   "value": 28.9,
+   "unit": "pct",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+28.9%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "op.now",
+     "op.prev"
+    ]
+   }
+  },
+  "op.qby": {
+   "value": 28.9,
+   "unit": "pct",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "28.9%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "op.qchg"
+    ]
+   }
+  },
+  "rev.prev": {
+   "value": 15547.66,
+   "unit": "inr_cr",
+   "period": "Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹15,548 crore",
+   "short": "15,548"
+  },
+  "rev.qchg": {
+   "value": 40.2,
+   "unit": "pct",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+40.2%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "rev.now",
+     "rev.prev"
+    ]
+   }
+  },
+  "rev.qby": {
+   "value": 40.2,
+   "unit": "pct",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "40.2%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "rev.qchg"
+    ]
+   }
+  },
+  "opm.prev": {
+   "value": 3.0,
+   "unit": "pct",
+   "period": "Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "3.0%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "op.prev",
+     "rev.prev"
+    ]
+   }
+  },
+  "tax.prev": {
+   "value": 151.15,
+   "unit": "inr_cr",
+   "period": "Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹151 crore",
+   "short": "151"
+  },
+  "pbt.prev": {
+   "value": 860.34,
+   "unit": "inr_cr",
+   "period": "Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹860 crore",
+   "short": "860"
+  },
+  "taxs.prev": {
+   "value": 17.6,
+   "unit": "pct",
+   "period": "Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "17.6%",
+   "derived": {
+    "formula": "tax as a share of profit before tax",
+    "op": "share",
+    "inputs": [
+     "tax.prev",
+     "pbt.prev"
+    ]
+   }
+  },
+  "oi.prev": {
+   "value": 528.29,
+   "unit": "inr_cr",
+   "period": "Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹528 crore",
+   "short": "528"
+  },
+  "oi.qchg": {
+   "value": -87.0,
+   "unit": "pct",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "−87.0%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "oi.now",
+     "oi.prev"
+    ]
+   }
+  },
+  "oi.qby": {
+   "value": 87.0,
+   "unit": "pct",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "87.0%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "oi.qchg"
+    ]
+   }
+  },
+  "op.eff": {
+   "value": 35.49,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+₹36 crore",
+   "short": "+36",
+   "derived": {
+    "formula": "this quarter less the other quarter",
+    "op": "difference",
+    "inputs": [
+     "op.now",
+     "op.then"
+    ]
+   }
+  },
+  "op.effby": {
+   "value": 35.49,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹36 crore",
+   "short": "36",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "op.eff"
+    ]
+   }
+  },
+  "oi.eff": {
+   "value": -427.01,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "−₹427 crore",
+   "short": "−427",
+   "derived": {
+    "formula": "this quarter less the other quarter",
+    "op": "difference",
+    "inputs": [
+     "oi.now",
+     "oi.then"
+    ]
+   }
+  },
+  "oi.effby": {
+   "value": 427.01,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹427 crore",
+   "short": "427",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "oi.eff"
+    ]
+   }
+  },
+  "dep.eff": {
+   "value": -13.78,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "−₹13.7 crore",
+   "short": "−13.7",
+   "derived": {
+    "formula": "the other quarter less this quarter: a rise in a cost takes from profit",
+    "op": "difference",
+    "inputs": [
+     "dep.then",
+     "dep.now"
+    ]
+   }
+  },
+  "dep.effby": {
+   "value": 13.78,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹13.7 crore",
+   "short": "13.7",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "dep.eff"
+    ]
+   }
+  },
+  "fin.now": {
+   "value": 25.95,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹25.9 crore",
+   "short": "25.9"
+  },
+  "fin.then": {
+   "value": 38.35,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹38.4 crore",
+   "short": "38.4"
+  },
+  "fin.eff": {
+   "value": 12.4,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+₹12.5 crore",
+   "short": "+12.5",
+   "derived": {
+    "formula": "the other quarter less this quarter: a rise in a cost takes from profit",
+    "op": "difference",
+    "inputs": [
+     "fin.then",
+     "fin.now"
+    ]
+   }
+  },
+  "fin.effby": {
+   "value": 12.4,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹12.5 crore",
+   "short": "12.5",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "fin.eff"
+    ]
+   }
+  },
+  "pbt.eff": {
+   "value": -392.9,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "−₹392 crore",
+   "short": "−392",
+   "derived": {
+    "formula": "this quarter less the other quarter",
+    "op": "difference",
+    "inputs": [
+     "pbt.now",
+     "pbt.then"
+    ]
+   }
+  },
+  "pbt.effby": {
+   "value": 392.9,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹392 crore",
+   "short": "392",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "pbt.eff"
+    ]
+   }
+  },
+  "say0.0": {
+   "value": "46.7%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "46.7%"
+  },
+  "say0.1": {
+   "value": "₹21,794 crore",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "₹21,794 crore"
+  },
+  "say0.2": {
+   "value": "₹597 crore",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "₹597 crore"
+  },
+  "say0.3": {
+   "value": "2.7%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "2.7%"
+  },
+  "say0.4": {
+   "value": "48.7%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "48.7%"
+  },
+  "say0.5": {
+   "value": "₹344 crore",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "₹344 crore"
+  },
+  "np.low": {
+   "value": 171.19,
+   "unit": "inr_cr",
+   "period": "Dec 2024",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹171 crore",
+   "short": "171"
+  },
+  "np.high": {
+   "value": 670.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹670 crore",
+   "short": "670"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Dixon Technologies' net profit fell {np.by} to {np.now} in the Sep 2026 quarter, after a smaller fair-value gain on its Aditya Infotech stake than a year earlier.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "Dixon Technologies, quarter ended 30 Sep 2026, against the quarter ended 30 Sep 2025 (a year earlier); consolidated."
+  },
+  {
+   "kind": "keyfigures",
+   "items": [
+    {
+     "name": "Net profit, Sep 2026",
+     "cell": "np.now",
+     "good": "up",
+     "change": "np.chg"
+    },
+    {
+     "name": "Revenue, Sep 2026",
+     "cell": "rev.now",
+     "good": "none",
+     "change": "rev.chg"
+    },
+    {
+     "name": "Operating profit, Sep 2026",
+     "cell": "op.now",
+     "good": "up",
+     "change": "op.chg",
+     "says": "{opm.now} of sales"
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "The Sep 2026 quarter against a year earlier",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Measure",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "now",
+     "label": "Sep 2026",
+     "type": "number",
+     "priority": 1,
+     "unit": "₹ crore"
+    },
+    {
+     "key": "then",
+     "label": "Sep 2025",
+     "type": "number",
+     "priority": 4,
+     "unit": "₹ crore"
+    },
+    {
+     "key": "chg",
+     "label": "Change",
+     "type": "number",
+     "priority": 2
+    },
+    {
+     "key": "means",
+     "label": "What it means",
+     "type": "text",
+     "priority": 3
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Revenue"
+      },
+      "now": {
+       "cell": "rev.now"
+      },
+      "then": {
+       "cell": "rev.then"
+      },
+      "chg": {
+       "cell": "rev.chg"
+      },
+      "means": {
+       "text": "What the company sold in the quarter, before any cost."
+      }
+     }
+    },
+    {
+     "good": "up",
+     "cells": {
+      "name": {
+       "text": "Operating profit"
+      },
+      "now": {
+       "cell": "op.now"
+      },
+      "then": {
+       "cell": "op.then"
+      },
+      "chg": {
+       "cell": "op.chg"
+      },
+      "means": {
+       "text": "What is left after running costs, before interest, depreciation and tax."
+      }
+     }
+    },
+    {
+     "good": "up",
+     "cells": {
+      "name": {
+       "text": "Operating margin"
+      },
+      "now": {
+       "cell": "opm.now"
+      },
+      "then": {
+       "cell": "opm.then"
+      },
+      "chg": {
+       "cell": "opm.chg"
+      },
+      "means": {
+       "text": "How much of each rupee of sales is left after running costs."
+      }
+     }
+    },
+    {
+     "good": "up",
+     "cells": {
+      "name": {
+       "text": "Profit before tax"
+      },
+      "now": {
+       "cell": "pbt.now"
+      },
+      "then": {
+       "cell": "pbt.then"
+      },
+      "chg": {
+       "cell": "pbt.chg"
+      },
+      "means": {
+       "text": "What is left before the tax bill."
+      }
+     }
+    },
+    {
+     "good": "none",
+     "detail": true,
+     "cells": {
+      "name": {
+       "text": "Tax"
+      },
+      "now": {
+       "cell": "tax.now"
+      },
+      "then": {
+       "cell": "tax.then"
+      },
+      "chg": {
+       "cell": "tax.chg"
+      },
+      "means": {
+       "text": "What goes to the government out of the profit."
+      }
+     }
+    },
+    {
+     "good": "up",
+     "cells": {
+      "name": {
+       "text": "Net profit"
+      },
+      "now": {
+       "cell": "np.now"
+      },
+      "then": {
+       "cell": "np.then"
+      },
+      "chg": {
+       "cell": "np.chg"
+      },
+      "means": {
+       "text": "What is left for shareholders. It is less than the profit after tax: usually a part belongs to other owners of group companies."
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "bridge",
+   "title": "What moved the profit before tax",
+   "items": [
+    {
+     "name": "Lower other income",
+     "cell": "oi.eff"
+    },
+    {
+     "name": "Higher operating profit",
+     "cell": "op.eff"
+    },
+    {
+     "name": "Higher depreciation",
+     "cell": "dep.eff"
+    },
+    {
+     "name": "Lower interest cost",
+     "cell": "fin.eff"
+    }
+   ],
+   "total": {
+    "name": "Change in profit before tax",
+    "cell": "pbt.eff"
+   },
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "twosides",
+   "left": {
+    "title": "What went well",
+    "points": [
+     "Sales and operating profit both grew. Operating profit was {op.effby} more than a year earlier."
+    ]
+   },
+   "right": {
+    "title": "What did not",
+    "points": [
+     "Less came from other income. It was {oi.now}, {oi.by} less than a year earlier.",
+     "Operating profit grew far more slowly than sales. Sales were {rev.by} higher and operating profit {op.by} higher.",
+     "Tax took more. It was {taxs.now} of profit before tax, against {taxs.then} a year earlier."
+    ]
+   },
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "chart",
+   "title": "Net profit has ranged from {np.low} to {np.high} over eight quarters",
+   "form": "bar",
+   "unit": "inr_cr",
+   "x": [
+    "Dec 2024",
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "series": [
+    {
+     "name": "Net profit",
+     "values": [
+      171.19,
+      400.82,
+      224.97,
+      670.0,
+      287.26,
+      256.41,
+      663.42,
+      343.66
+     ],
+     "loss": true
+    }
+   ],
+   "source": "s1",
+   "marks": [
+    3,
+    7
+   ],
+   "note": "Not like for like: a large one-off gain is inside Mar 2025.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "howtoread",
+   "title": "How to read a quarter",
+   "text": "Sales show size, not strength, so see how much of them is kept as operating profit. Interest, depreciation and tax come out after that. Before trusting the last line, check whether a one-off item has bent it.",
+   "source": "s3",
+   "sources": [
+    "s3"
+   ]
+  },
+  {
+   "kind": "watch",
+   "title": "What to watch next",
+   "items": [
+    {
+     "measure": "Whether other income recovers.",
+     "why": "It made up {ois.now} of profit before tax this quarter."
+    },
+    {
+     "measure": "Whether the operating margin recovers.",
+     "why": "The operating margin was {opm.now}, against {opm.then} a year earlier."
+    },
+    {
+     "measure": "Tax as a share of profit before tax.",
+     "why": "Tax took {taxs.now} of the profit this quarter."
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit company report, quarterly results, quarter ended 30 Sep 2026",
+     "link": "/stocks/DIXON#financials"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit Learn: Consumer Electronics, company snapshots",
+     "date": "2026-12-21",
+     "link": "/learn/sectors/consumer-durables/consumer-durables/consumer-electronics?view=full"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit Glossary: Operating profit",
+     "link": "/glossary/operating-profit"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What is other income?"
+    },
+    {
+     "text": "How has Dixon Technologies' net profit changed over five years?"
+    },
+    {
+     "text": "How is Dixon Technologies valued against its own history?"
+    }
+   ]
+  }
+ ]
+}
