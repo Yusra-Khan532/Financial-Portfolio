@@ -33,17 +33,21 @@ _GENERIC_TERMS = {"peers", "trend", "account", "return", "returns", "growth", "m
                   "capital", "income", "equity", "fund", "funds", "stock", "share", "market", "index", "price", "rate", "yield", "tax", "cost"}
 _STOP = set("what which when where does about with from that this have will there their much many most more than into over under the and for "
             "are how why who is it its of to in on a an do did can could would should my me i you your our between explain explained example "
-            "simple tell give list compare some top item items way ways kind kinds use uses used".split())
+            "simple tell give list compare some top item items way ways kind kinds use uses used or nor according sudden suddenly often usually really "
+            "actually currently recently mostly typically generally exactly also still ever just even so".split())
 _WORD = re.compile(r"[A-Za-z][A-Za-z0-9&'/-]{1,}")
 
 
 def stem(word: str) -> str:
     w = word.lower().strip("'")
+    if len(w) > 4 and w.endswith("ies"):                 # "duties" is "duty", "economies" "economy"
+        w = w[:-3] + "y"
     return w[:5] if len(w) > 4 else w
 
 
 def words(text: str) -> List[str]:
-    return [w for w in (m.group(0) for m in _WORD.finditer(text or "")) if w.lower() not in _STOP]
+    out = (re.sub(r"['’]s$", "", m.group(0)) for m in _WORD.finditer((text or "").replace("’", "'")))       # "RBI's" is "RBI"
+    return [w for w in out if len(w) > 1 and w.lower() not in _STOP]
 
 
 @lru_cache(maxsize=1)
@@ -97,6 +101,14 @@ def _glossary_term(question: str) -> Tuple[str, ...]:
     return min(found, key=lambda t: (min(freq.get(stem(w), 0) for w in t), len(t)))
 
 
+def _before(question: str, word: str, term: Tuple[str, ...]) -> bool:
+    """Whether a word stands in the question before the term's first word: the thing asked about first ("How does a rise in crude affect
+    the fiscal deficit?"), not a detail asked after the term ("What is inflation targeting, and what is the target band?")."""
+    low = [stem(w) for w in re.findall(r"[A-Za-z][A-Za-z0-9&'/-]*", (question or "").lower())]
+    at = [low.index(stem(t)) for t in term if stem(t) in low]
+    return stem(word) in low and (not at or low.index(stem(word)) < min(at))
+
+
 def subject(question: str) -> Subject:
     """The question's subject: its Glossary term's words (all must stand), else a name it gives, else its three rarest content words that are
     no general word (any one may stand); empty for none. Pure apart from the Glossary and the Learn pack: tested."""
@@ -105,22 +117,28 @@ def subject(question: str) -> Subject:
     rarest = min((w for w in words(question) if w.lower() not in GENERAL and len(w) > 2 and not w.isdigit()),
                  key=lambda w: (freq.get(stem(w), 0), -len(w)), default=None)
     if term and rarest is not None and stem(rarest) not in {stem(w) for w in term} and freq.get(stem(rarest), 0) < min(
-            freq.get(stem(w), 0) for w in term):          # the thing asked about is rarer than the term the sentence carries (CMD-04: crude)
-        term = ()
+            freq.get(stem(w), 0) for w in term) and _before(question, rarest, term):
+        term = ()                                         # the thing asked about first is rarer than the term the sentence carries (CMD-04: crude)
     if term:
         return Subject(tuple(stem(w) for w in term), False, SAME_AS.get(term[0].lower(), ()) if len(term) == 1 else ())
     try:                                                  # a name the question gives (China, Germany, Taiwan) before any other word
         from .ontopic import subject_of
-        names = [w for w in subject_of(question) if w not in GENERAL and len(w) > 2]
+        names = [w for w in subject_of(question) if w.lower() not in GENERAL and len(w) > 2]
     except Exception:  # noqa: BLE001
         names = []
     if names:
         return Subject((stem(min(names, key=lambda w: (freq.get(stem(w), 0), -len(w)))),), False)
-    cands = list(dict.fromkeys(w for w in words(question) if w.lower() not in GENERAL and len(w) > 2 and not w.isdigit()))
+    cands = list({stem(w): w for w in reversed([w for w in words(question) if w.lower() not in GENERAL and len(w) > 2 and not w.isdigit()])}.values())
     if not cands:
         return Subject(())
-    rare = sorted(cands, key=lambda w: (freq.get(stem(w), 0), -len(w)))[:3]
-    return Subject(tuple(stem(w) for w in rare), True)      # the rarest must stand, and one more of the next two when there are three
+    order = sorted(cands, key=lambda w: (freq.get(stem(w), 0), -len(w)))           # one stem once ("targeting", "target")
+    first = {stem(w) for w in words(_FIRST_CLAUSE.split(question or "", maxsplit=1)[0])}
+    lead = next((w for w in order if stem(w) in first), order[0])                     # the thing asked first must stand, not a detail asked after
+    rare = [lead] + [w for w in order if w != lead][:2]
+    return Subject(tuple(stem(w) for w in rare), True)
+
+
+_FIRST_CLAUSE = re.compile(r",? and (?=what|why|how|which|when|who|where|is|are|do|does|did|can)|[,;:?] (?=what|why|how|which|when|who|where)", re.I)      # the rarest must stand, and one more of the next two when there are three
 
 
 def speaks_of(text: str, subj: "Subject") -> bool:
