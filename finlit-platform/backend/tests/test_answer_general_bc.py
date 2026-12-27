@@ -230,3 +230,14 @@ async def test_this_year_or_last_year_is_never_asked_back_with_the_explained_ans
     for q in ("How has gold done this year?", "What was India's export growth last year?"):
         assert clarify.period(q, d) is not None                          # the choices themselves are unchanged (test_ask_actions_775)
         assert await clarify.ask_back(None, None, q, None, d) is None, q
+
+
+def test_the_meanings_stand_in_for_a_reply_whose_lead_never_speaks_of_the_term():
+    # the coordinator (27 Dec 2026, 15:36, point 5): BNK-19 opened on an Automobiles risk line for "Basel III"
+    q = "What are the Basel III capital rules in plain words?"
+    off = [{"role": "lead", "kind": "fact", "text": "Automobiles, risks: CAFE III fuel-use rules tighten from 1 Apr 2027."}]
+    on = [{"role": "lead", "kind": "fact", "text": "Basel III sets how much capital banks must hold against their risky loans."}]
+    doc = G.meanings_instead(q, off)
+    assert doc is not None and D.said(doc["blocks"][0]["text"], doc["cells"]).startswith("Basel III: ")
+    assert G.meanings_instead(q, on) is None
+    assert G.meanings_instead("What is the outlook for cement?", off) is None

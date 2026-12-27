@@ -1413,6 +1413,24 @@ def meanings_document(question: str) -> Optional[Dict[str, Any]]:
     return doc
 
 
+def meanings_instead(question: str, pieces: Sequence[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """The meanings document in place of a reply whose lead pieces never speak of the term asked (BNK-19: Basel III asked, an Automobiles
+    risk line led; EDU-02); None when a lead piece names the term (that reply stands) or the Glossary holds no meaning asked. Pure: tested."""
+    doc = meanings_document(question)
+    if doc is None:
+        return None
+    terms = [str(b.get("term") or "") for b in doc["blocks"] if b.get("kind") == "definition"]
+    terms += [str(b["text"]).split(":", 1)[0] for b in doc["blocks"][:1] if ":" in str(b.get("text") or "")]
+    lead = " ".join(str(p.get("text") or "") for p in pieces if p.get("role") == "lead" or p.get("kind") in ("faq", "definition")
+                    and p.get("role") == "lead")
+    said = _stems(lead)
+    for t in terms:
+        name = _stems(re.sub(r"\([^)]{0,300}\)", " ", t)) - _GENERAL
+        if name and name <= said:
+            return None                                             # the lead speaks of the term: the reply stands
+    return doc
+
+
 _CARD_HEADING = re.compile(r"^(?:key highlights|highlights|summary|overview)\b[^.]{0,80}:|\(FinLit Learn, Full report\)\s{0,2}$|"
                            r"\bside by side from the FinLit Glossary\b", re.I)
 

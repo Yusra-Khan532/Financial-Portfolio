@@ -416,10 +416,8 @@ def general_document(reply: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]
         question = str(reply.get("question") or "")
         pieces = pieces_for_document(question, list(reply["pieces"]))
         made = answergeneral.general(question, pieces, list(reply.get("followups") or [])) if pieces else None
-        lead = next((p for p in reply["pieces"] if p.get("role") == "lead"), None)
-        no_answer_piece = not any(p.get("kind") == "faq" for p in reply["pieces"]) and (lead or {}).get("kind") not in ("definition", "faq")
-        if made is None and no_answer_piece and getattr(answergeneral, "meanings_document", None):
-            made = answergeneral.meanings_document(question)        # a meaning asked that no piece answers: the Glossary's meanings
+        if made is None and getattr(answergeneral, "meanings_document", None):
+            made = answergeneral.meanings_instead(question, list(reply["pieces"]))   # a meaning asked that no lead piece speaks of (EDU-02, BNK-19)
         return answergeneral.no_pack(made)
     except Exception:  # noqa: BLE001
         log.warning("ask: the general answer document could not be made; the text stands", exc_info=True)
