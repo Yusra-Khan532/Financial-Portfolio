@@ -462,9 +462,8 @@ async def eq_inputs(app, user_id: str, goal: Dict[str, Any]) -> Dict[str, Any]:
             """SELECT cc.macro_sector AS sector,
                       percentile_cont(0.5) WITHIN GROUP (ORDER BY (s.metrics->>'roe_3y')::float8) AS roe,
                       percentile_cont(0.5) WITHIN GROUP (ORDER BY (CASE WHEN $2::boolean
-                          THEN (CASE WHEN (s.metrics->>'roce_finlit')::float8 = 1 THEN (s.metrics->>'roce_3y')::float8 END)
-                          ELSE COALESCE((s.metrics->>'roce_3y_provider')::float8, CASE WHEN (s.metrics->>'roce_finlit')::float8 = 1 THEN NULL
-                                        ELSE (s.metrics->>'roce_3y')::float8 END) END)) AS roce,
+                          THEN (CASE WHEN (s.metrics->>'roce_finlit')::float8 = 1 THEN (s.metrics->>'roce_3y_finlit')::float8 END)
+                          ELSE COALESCE((s.metrics->>'roce_3y_provider')::float8, (s.metrics->>'roce_3y')::float8) END)) AS roce,
                       percentile_cont(0.5) WITHIN GROUP (ORDER BY (s.metrics->>'ret_1y_total')::float8) AS ret1y,
                       count(*) AS n
                FROM scores s JOIN company_classification cc ON cc.symbol = s.symbol
@@ -535,10 +534,9 @@ async def eq_inputs(app, user_id: str, goal: Dict[str, Any]) -> Dict[str, Any]:
 
 def _roce3(m: Dict[str, Any], on_finlit: bool) -> Optional[float]:
     """The company's 3-year ROCE on the screener's one basis (27 Dec 2026): FinLit's own once the column has switched, the provider's before."""
-    fin = _f(m.get("roce_finlit")) == 1.0
     if on_finlit:
-        return _f(m.get("roce_3y")) if fin else None
-    return _f(m.get("roce_3y_provider")) if fin else _f(m.get("roce_3y"))
+        return _f(m.get("roce_3y_finlit")) if _f(m.get("roce_finlit")) == 1.0 else None
+    return _f(m.get("roce_3y_provider")) if m.get("roce_3y_provider") is not None else _f(m.get("roce_3y"))
 
 
 async def _roce_on_finlit(store) -> bool:

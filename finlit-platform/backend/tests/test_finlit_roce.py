@@ -25,8 +25,9 @@ def view(provider=7.29):
 SHEET = {"period_end": "2026-09-30", "assets": 2_100 * 1e7, "currentLiabilities": 600 * 1e7, "role": "current"}
 
 
-def run(v, pl, pl_q, bs, lender=False, symbol="TESTCO", today=TODAY, sheet=SHEET):
-    snapshot.finlit_roce(v, pl, pl_q, bs, lender, symbol, today, sheet)
+def run(v, pl, pl_q, bs, lender=False, symbol="TESTCO", today=TODAY, sheet=SHEET, serve=True):
+    """The rules as served once the switch is on (feature_flags "roce_finlit"); serve=False is the state as merged."""
+    snapshot.finlit_roce(v, pl, pl_q, bs, lender, symbol, today, sheet, serve=serve)
     return v
 
 
@@ -142,26 +143,41 @@ def _row(sym, cap, roce, finlit=None, provider=None, c=True):
     return {"symbol": sym, "name": sym, "metrics": json.dumps(m)}
 
 
-def test_the_screener_column_holds_one_basis_and_switches_at_95_percent_of_large_rows():
+def _row(sym, cap, provider, mine=None, c=True):
+    m = {"market_cap": cap, "roce": provider, "roce_3y": provider}
+    if mine is not None:
+        m.update(roce_finlit=1.0, roce_finlit_value=mine, roce_3y_finlit=mine, roce_c=1.0 if c else 0.0, roce_provider=provider, roce_3y_provider=provider)
+    return {"symbol": sym, "name": sym, "metrics": json.dumps(m)}
+
+
+def test_the_screener_column_holds_one_basis_and_moves_whole_at_the_switch(monkeypatch):
     import math
-    from finlit.screener.data import Table
-    # 1 of 2 large rows rebuilt: below 95%, so every row shows the provider's figure (the rebuilt one its kept provider figure)
-    t = Table([_row("A", 5000, 14.79, True, 51.73), _row("B", 5000, 20.0), _row("SMALL", 50, 9.0, True, 8.0)], {}, {})
-    assert t.roce_basis == "provider" and t.roce_share == 0.5
-    assert [t.cols["roce"][t.symbols.index(s)] for s in ("A", "B", "SMALL")] == [51.73, 20.0, 8.0]
-    # every large row rebuilt: FinLit's basis; a row not yet rebuilt shows none rather than the other basis
-    t = Table([_row("A", 5000, 14.79, True, 51.73), _row("B", 5000, 21.0, True, 20.0), _row("OLD", 500, 9.0)], {}, {})
-    assert t.roce_basis == "finlit"
-    assert t.cols["roce"][t.symbols.index("A")] == 14.79 and math.isnan(t.cols["roce"][t.symbols.index("OLD")])
-    # every large row on FinLit's own, but most on the labelled year (B), not on rule C: the provider's column still serves
-    t = Table([_row("A", 5000, 14.79, True, 51.73, c=False), _row("B", 5000, 21.0, True, 20.0, c=False), _row("C", 5000, 30.0, True, 31.0)], {}, {})
-    assert t.roce_share == 1.0 and t.roce_c_share == round(1 / 3, 4) and t.roce_basis == "provider" and t.cols["roce"][t.symbols.index("A")] == 51.73
+    from finlit.screener import data
+    rows = [_row("A", 5000, 51.73, 14.79), _row("B", 5000, 20.0, 21.0, c=False), _row("OLD", 500, 9.0)]
+    t = data.Table(rows, {}, {})                                           # the switch off (as merged): the provider's figure in every row
+    assert t.roce_basis == "provider" and [t.cols["roce"][t.symbols.index(s)] for s in ("A", "B", "OLD")] == [51.73, 20.0, 9.0]
+    assert t.roce_share == 1.0 and t.roce_c_share == 0.5                    # what the switch guard reads
+    monkeypatch.setitem(data.ROCE_SERVE, "on", True)
+    t = data.Table(rows, {}, {})                                           # on: FinLit's own in every row at once; a row without it shows none
+    assert t.roce_basis == "finlit" and t.cols["roce"][t.symbols.index("A")] == 14.79 and math.isnan(t.cols["roce"][t.symbols.index("OLD")])
+
+
+def test_merging_changes_nothing_served_the_switch_off():
+    v = view()
+    before = json.loads(json.dumps(v))
+    run(v, *tables(), serve=False)
+    mine = v.pop("roceFinlit")
+    assert v == before                                                      # latest, history, blanks, groups: the provider's, byte for byte
+    assert mine["latest"]["value"] == round(500 / 1500 * 100, 2) and mine["latest"]["roceBasis"] == "C" and mine["blank"] is None
+    lv = view()
+    run(lv, *tables(), lender=True, serve=False)
+    assert lv["latest"]["roce"]["value"] == 7.29 and lv["roceFinlit"]["blank"] == snapshot.ROCE_LENDER
 
 
 def test_the_providers_figure_is_kept_for_the_change_over_and_never_served():
     from finlit.auth.entitlements import redact_section
     v = run(view(), *tables())
-    assert v["roceProvider"] == {"value": 7.29, "period": "TTM", "history": [9.0, 7.29]}
+    assert v["roceProvider"] == {"value": 7.29, "period": "TTM", "history": [9.0, 7.29]}          # kept beside once the switch is on
     data = {**v, "valuationHistory": {"rows": {}, "periods": []}, "history": {"periods": ["FY25", "FY26"], "rows": dict(v["history"]["rows"])}}
     for plan in ("free", "gold"):
         assert "roceProvider" not in redact_section("ratios", json.loads(json.dumps(data)), plan)
@@ -176,3 +192,26 @@ def test_newest_sheet_takes_a_filed_half_year_newer_than_every_year_held():
     assert got == {"period_end": "2026-09-30", "assets": 6.7e11, "currentLiabilities": 2.9e11, "role": "current"}
     assert newest_sheet(rows, [{"period_end": 20270331}]) is None                                   # a newer year held: nothing
     assert newest_sheet([{**rows[0], "row": {"assets": 6.7e11}}], [{"period_end": 20260331}]) is None   # no current liabilities printed
+
+
+def test_a_rebuild_before_the_switch_serves_every_roce_exactly_as_before(reliance_bundle):
+    # the recorded Reliance bundle, built as merged (switch off): the page, the screener row, presets, SWOT and FinLit AI's card all read the
+    # provider's figure; FinLit's own is stored beside and never served
+    from finlit.auth.entitlements import redact_section
+    from finlit.screener import data as sdata
+    from finlit.snapshot import build
+    from finlit.swot.data import _roce3
+    s = build(reliance_bundle)
+    r = s["ratios"]
+    assert r["latest"]["roce"]["value"] == 7.29 and r["latest"]["roce"]["period"] == "FY26" and r["latest"]["roce"].get("rule") != "finlit"
+    assert r["roceFinlit"]["latest"]["value"] == round(57918 / 836029 * 100, 2) and "roceProvider" not in r
+    from finlit.screener.compute import compute
+    metrics = compute(s)
+    assert metrics["roce"] == 7.29 and metrics["roce_provider"] == 7.29 and metrics["roce_finlit_value"] == 6.93 and metrics.get("roce_basis") is None
+    t = sdata.Table([{"symbol": "RELIANCE", "name": "Reliance", "metrics": json.dumps(metrics)}], {}, {})
+    assert t.roce_basis == "provider" and t.cols["roce"][0] == 7.29                           # screener column, presets and medians
+    assert _roce3(metrics, False) == metrics["roce_3y"]                                       # SWOT
+    for plan in ("free", "gold"):                                                            # the page and FinLit AI's card read the served section
+        served = redact_section("ratios", json.loads(json.dumps(r)), plan)
+        assert "roceFinlit" not in served and "roceProvider" not in served
+        assert served["latest"].get("roce", {}).get("value") in (7.29, None)               # None: a plan that can't see ROCE

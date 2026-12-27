@@ -278,16 +278,21 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
             out[k] = None
     opm_series = [_div(o, r, 100) for o, r in zip(op, rev_r)]
     out["roe_3y"], out["roce_3y"] = _mean(hrow("roe")[-3:]), _mean(hrow("roce")[-3:])
-    # 27 Dec 2026: the ROCE's basis rides with the row. 1 = FinLit's own (snapshot.finlit_roce ran: a figure, or a blank with its reason), with
-    # the provider's figure beside it for the change-over; 0 = a report built before it (the provider's figure in roce itself)
-    prov = ratios.get("roceProvider")
-    out["roce_finlit"] = 1.0 if isinstance(prov, dict) else 0.0
-    rb = ((ratios.get("latest") or {}).get("roce") or {}).get("roceBasis") if isinstance(prov, dict) else None
-    out["roce_c"] = 1.0 if rb == "C" else 0.0              # four quarters over the newest half-year capital (rule C); else the labelled year (B)
-    # the basis word the alerts read beside the value (#796 note 7533: a changed basis is learnt again, nothing fires); none for the provider's
-    out["roce_basis"] = f"finlit-{rb}" if rb else None
-    out["roce_provider"] = _n(prov.get("value")) if isinstance(prov, dict) else None
-    out["roce_3y_provider"] = _mean([_n(x) for x in (prov.get("history") or [])][-3:]) if isinstance(prov, dict) else None
+    # 27 Dec 2026: FinLit's own ROCE rides with the row beside the served one (snapshot.finlit_roce "roceFinlit"), so the screener can count how
+    # many rows carry it and switch the whole column at once (screener/data.py); roce / roce_3y above are what the page serves
+    mine = ratios.get("roceFinlit") if isinstance(ratios.get("roceFinlit"), dict) else None
+    served = ((ratios.get("latest") or {}).get("roce") or {})
+    served_finlit = served.get("rule") == "finlit"
+    prov = ratios.get("roceProvider") if isinstance(ratios.get("roceProvider"), dict) else None
+    out["roce_finlit"] = 1.0 if mine is not None else 0.0
+    out["roce_finlit_value"] = _n(((mine or {}).get("latest") or {}).get("value"))
+    out["roce_3y_finlit"] = _mean([_n(x) for x in ((mine or {}).get("history") or [])][-3:]) if mine else None
+    out["roce_c"] = 1.0 if ((mine or {}).get("latest") or {}).get("roceBasis") == "C" else 0.0
+    # the provider's figure: the served one until the switch, then the one kept beside it
+    out["roce_provider"] = _n(prov.get("value")) if (served_finlit and prov) else out.get("roce")
+    out["roce_3y_provider"] = _mean([_n(x) for x in (prov.get("history") or [])][-3:]) if (served_finlit and prov) else out.get("roce_3y")
+    # the basis word the alerts read beside scores.roce (#796 note 7533): "finlit-C" / "finlit-B" once FinLit's figure is served, none before
+    out["roce_basis"] = f"finlit-{served.get('roceBasis')}" if served_finlit and served.get("roceBasis") else None
     out["opm_3y"] = _mean(opm_series[-3:])
     out["opm_change"] = _sub(_last(opm_series), _last(opm_series, 1))
 

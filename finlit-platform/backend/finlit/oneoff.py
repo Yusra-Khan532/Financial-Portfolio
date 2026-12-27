@@ -219,7 +219,8 @@ def one_off(pl: Optional[dict], pl_q: Optional[dict], bs: Optional[dict], latest
     """{"pe": entry or None, "roce": entry or None} for the ratios shown in `latest` (the page's ratio entries); pl_rows and pl_q_rows are
     the provider's raw rows, read only to tell exceptional items reported as nil from items not reported. Pure."""
     out = {}
-    ttm_roce = ((latest or {}).get("roce") or {}).get("period") == "TTM" if isinstance((latest or {}).get("roce"), dict) else False
+    served = (latest or {}).get("roce")   # FinLit's own ROCE (rule C: four quarters over the newest capital) is checked on its quarters; the
+    ttm_roce = isinstance(served, dict) and served.get("rule") == "finlit" and served.get("period") == "TTM"   # provider's on the year, as before
     for key, table, raw, n in (("pe", pl_q, pl_q_rows, 4), ("roce", pl_q if ttm_roce else pl, pl_q_rows if ttm_roce else pl_rows, 4 if ttm_roce else 1)):
         table, unknown = _raw_checked(table, raw, n)
         shown = _value(latest, key)

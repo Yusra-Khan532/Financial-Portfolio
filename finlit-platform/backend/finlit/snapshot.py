@@ -201,7 +201,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     _apply_applicability(ratio_view, lender, statements.latest(bs, "total_equity"))
     ratio_view["blanks"] = _valuation_blanks(ratio_view, provider_val, market_cap, lender, statements.latest(bs, "total_equity"))
     finlit_roce(ratio_view, pl, pl_q, bs, lender, symbol, (now or datetime.now(timezone.utc)).date(),   # 27 Dec 2026: FinLit's own ROCE, one basis
-                bundle.get("bs_newest_filed"))
+                bundle.get("bs_newest_filed"), serve=bool(bundle.get("roce_finlit_on")))       # served only once the switch is on
     settled_shares.on_ratios(ratio_view, symbol, live.get("price"))     # task #935
     if settled and not market_cap:
         computed.update({k: None for k in settled_shares.MULTIPLES})
@@ -485,10 +485,49 @@ def _quarters_incomplete(pl_q: dict) -> bool:
 
 
 def finlit_roce(ratio_view: dict, pl: dict, pl_q: dict, bs: dict, lender: bool, symbol: str, today: date,
-                newest_sheet: Optional[dict] = None) -> None:
-    """Replaces the provider's ROCE (latest and history row) with FinLit's own, or blanks it with its reason. Pure on its inputs."""
+                newest_sheet: Optional[dict] = None, serve: bool = False) -> None:
+    """FinLit's own ROCE, worked out at every build and stored beside the served one as ratio_view["roceFinlit"] = {"latest": entry or None,
+    "blank": reason or None, "history": row or None}. Nothing served changes (27 Dec 2026, coordinator: merging changes nothing for a member)
+    until the switch (feature_flags "roce_finlit", passed in as `serve`): then the latest entry, the history row and the blank reason are
+    FinLit's, and the provider's figure is kept beside as ratio_view["roceProvider"] (never served). Pure on its inputs."""
     if ROCE_BASIS == "provider":
         return
+    old = (ratio_view.get("latest") or {}).get("roce")
+    old_row = ((ratio_view.get("history") or {}).get("rows") or {}).get("roce")
+    work = {"latest": {"roce": dict(old)} if isinstance(old, dict) else {},
+            "history": {"periods": list((ratio_view.get("history") or {}).get("periods") or []), "rows": {"roce": list(old_row)} if old_row else {}},
+            "blanks": {}, "groups": [{"id": "returns", "keys": ["roce"]}]}
+    _finlit_roce_work(work, pl, pl_q, bs, lender, symbol, today, newest_sheet)
+    mine = {"latest": work["latest"].get("roce"), "blank": work["blanks"].get("roce"), "history": work["history"]["rows"].get("roce")}
+    ratio_view["roceFinlit"] = mine
+    if not serve:
+        return
+    latest, hrows = ratio_view.setdefault("latest", {}), ratio_view.setdefault("history", {}).setdefault("rows", {})
+    blanks = ratio_view.setdefault("blanks", {})
+    ratio_view["roceProvider"] = {"value": (old or {}).get("value"), "period": (old or {}).get("period"), "history": list(old_row or [])}
+    if mine["latest"]:
+        latest["roce"] = mine["latest"]
+        blanks.pop("roce", None)
+    else:
+        latest.pop("roce", None)
+        if mine["blank"]:
+            blanks["roce"] = mine["blank"]
+    if mine["history"]:
+        hrows["roce"] = mine["history"]
+    else:
+        hrows.pop("roce", None)
+    groups = ratio_view.setdefault("groups", [])
+    for g in groups:   # a group never lists a ratio the page has no figure for
+        g["keys"] = [k for k in g.get("keys") or [] if k != "roce" or mine["latest"]]
+    if mine["latest"] and not any("roce" in (g.get("keys") or []) for g in groups):
+        g = next((g for g in groups if g.get("id") == "returns"), None)
+        if g is not None:
+            g.setdefault("keys", []).append("roce")
+
+
+def _finlit_roce_work(ratio_view: dict, pl: dict, pl_q: dict, bs: dict, lender: bool, symbol: str, today: date,
+                      newest_sheet: Optional[dict] = None) -> None:
+    """The working of finlit_roce on a scratch copy (latest, history row, blank reason)."""
     latest, hist = ratio_view.setdefault("latest", {}), ratio_view.setdefault("history", {})
     hrows, periods = hist.setdefault("rows", {}), hist.get("periods") or []
     blanks = ratio_view.setdefault("blanks", {})

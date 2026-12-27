@@ -167,6 +167,8 @@ async def _build_sections(client: FinEdgeClient, store: Store, symbol: str, bund
     if failed_core:   # never store a half-loaded report (price 0, empty sections): keep the last good one and try again later
         raise FinEdgeError("bundle", None, "provider did not answer for " + ", ".join(failed_core))
     await _hold_quote(store, symbol, bundle)
+    from . import roce_switch   # 27 Dec 2026: FinLit's own ROCE is served only once its switch is on (off while its row does not exist)
+    bundle["roce_finlit_on"] = await roce_switch.is_on(store.pool)
     sections = snapshot.build(bundle)
     await _keep_if_thinner(store, symbol, bundle, sections)   # task #923: never overwrite a stored report with less
     checks = sections["summary"]["dataQuality"]["checks"]
