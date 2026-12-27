@@ -372,14 +372,15 @@ _BARE = re.compile(r"^[" + D.RUPEE + r"$€£−-]?\s?\d")
 _ASKS_WHAT = re.compile(r"^What (is|was|are|were) (the [^?,;]{3,60}?|[A-Z][^?,;]{2,60}?)(?: now| today| currently| at present)?\?$")
 
 
-def _with_subject(line: str, asked: str) -> str:
+def _with_subject(line: str, asked: str, question: str = "") -> str:
     """Line one is a sentence (the coordinator, 27 Dec 2026): an answer that opens with a bare figure ("$19.2 bn, 2.0% of GDP, …") takes its
     subject from the FAQ's own question when that is a plain "What is X?" ("What is India's current account deficit?" -> "India's current
     account deficit is $19.2 bn, …"); any other question leaves the line as it stands."""
     m = _ASKS_WHAT.match(str(asked or "").strip())
     if not _BARE.match(line or "") or not m or " and " in m.group(2):
         return line
-    subject = m.group(2)
+    from .faqlead import _subject_asked
+    subject = _subject_asked(question, asked) or m.group(2)    # B7: the FAQ asks a part of the question: what the member asked, more fully
     return subject[:1].upper() + subject[1:] + " " + m.group(1) + " " + line
 
 
@@ -468,8 +469,11 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
             rest = [x for x in rest if x != line]
     if line:
         held = str(lead.get("asked") or "") or _heading(lead.get("source") or "")
-        line = _with_subject(line, held)
-        line = answer_line(line, held) if held.endswith("?") else line    # They, It, Its ... take the FAQ's own subject, or no document
+        line = _with_subject(line, held, question)
+        line = answer_line(line, held, question) if held.endswith("?") else line    # They, It, Its ... take the FAQ's own subject, or no document
+        said = _sentences(line) if line else []
+        if len(line.split()) > LINE_ONE and len(said) > 1:      # B7: the subject put in front took a joined line past the check's 45 words
+            line, rest = said[0], said[1:] + list(rest)        # (CMD-12): the joined sentence goes back to the rest
         line = _with_period(line, held) if line else line
     if not sid or not line:
         return None

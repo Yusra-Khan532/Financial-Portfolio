@@ -228,7 +228,7 @@ def test_an_faq_asking_the_first_part_is_straight_and_the_part_not_held_is_said(
     # the coordinator, 27 Dec 2026 (09:02, 1a): ECO-04's FAQ asks its first part in other words: line one is that pair's answer with its
     # subject, no "FinLit answers this as" line, and the next line says which part is not held
     assert D.validate(doc) == [] and _kinds(doc) == ["verdict", "scope", "nothold", "sources"]
-    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == "China: 4.5% a year in Jul–Sep 2026."
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == "China's economy: 4.5% a year in Jul–Sep 2026."   # what was asked, more fully
     assert doc["blocks"][1]["text"] == "From FinLit's Learn pages, as of 24 Dec 2026."
     assert doc["blocks"][2]["text"] == 'FinLit does not hold the other part asked ("How reliable are the figures?").'
     assert "IMF expects" not in D.to_text(doc) and "closest question" not in D.to_text(doc) and "answers this as" not in D.to_text(doc)
