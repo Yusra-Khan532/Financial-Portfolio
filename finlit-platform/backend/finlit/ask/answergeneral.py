@@ -214,10 +214,19 @@ def _read(piece: Dict[str, Any], sentences: Sequence[str], made: _Made, sid: str
     return {"kind": "howtoread", "title": title, "text": made.named(text, sid, date), "source": sid} if text else None
 
 
+def _dated(piece: Dict[str, Any]) -> Dict[str, Any]:
+    """The piece with its date as the pages print it ("21 Dec 2026"); a raw "2026-12-21" is refused by the check."""
+    d = str(piece.get("date") or "").strip()
+    try:
+        return {**piece, "date": datetime.strptime(d, "%Y-%m-%d").strftime("%d %b %Y").lstrip("0")}
+    except ValueError:
+        return piece
+
+
 def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence[str] = ()) -> Optional[Dict[str, Any]]:
     """The answer document, or None: no lead piece, a lead with no sentence that answers within 45 words, a page with no link of its own, or a
     document the check refuses. The caller then keeps the composed text answer."""
-    pieces = [p for p in pieces or [] if isinstance(p, dict) and str(p.get("text") or "").strip()]
+    pieces = [_dated(p) for p in pieces or [] if isinstance(p, dict) and str(p.get("text") or "").strip()]
     lead = next((p for p in pieces if p.get("role") == "lead"), None)
     if lead is None or not _answers(question, lead):
         return None

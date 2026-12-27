@@ -159,3 +159,8 @@ def test_a_section_s_table_comes_first_and_its_words_follow_under_the_same_headi
     doc = G.general(Q, [LEAD, table, words], ASKS)
     i = _kinds(doc).index("table")
     assert doc["blocks"][i + 1]["kind"] in ("points", "howtoread") and doc["blocks"][i + 1].get("title") in (None, "Duration in practice")
+
+
+def test_a_raw_date_is_printed_as_the_pages_print_it():
+    doc = G.general(Q, [dict(LEAD, date="2026-12-08"), GLANCE], ASKS)
+    assert next(b for b in doc["blocks"] if b["kind"] == "scope")["text"] == "From FinLit's Learn pages, dated 8 Dec 2026 to 18 Dec 2026."
