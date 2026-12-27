@@ -134,3 +134,42 @@ async def test_the_explainer_leads_a_meant_question_with_the_closest_figure(thre
     assert "2.90% in Q2 FY27" in card["text"]
     worded = await X.default_card(gw, "Sahyog Bank net interest margin going up or down, and does it matter?", "SBANK")
     assert worded["text"].startswith("Sahyog Bank Ltd's Net interest margin (NIM) fell from 3.10%")   # its own name: answered as before
+
+
+# set E (the coordinator, 27 Dec 2026): two more kinds, each with its near miss
+@pytest.mark.parametrize("question", ["how much capital did yes bank raise this year", "did the government infuse capital into the bank",
+                                      "how much did it bring in through a qip", "it issued new shares to lift its capital"])
+def test_capital_raised_is_an_event_no_ratio_holds(question):
+    assert "an event" in (M.refused_kind(question, "car") or "")
+    assert M.match(question, "Banks", drop=["yes"])["id"] is None
+
+
+def test_capital_held_against_loans_is_no_event():
+    assert M.refused_kind("how much capital does yes bank hold against its loans", "car") is None
+    assert M.refused_kind("does it have enough capital to absorb losses", "car") is None
+    assert M.match("does it have enough capital to absorb losses", "Banks")["id"] == "car"
+
+
+@pytest.mark.parametrize("question", ["bank of baroda deposits per branch", "profit per employee at the bank", "loans for each customer"])
+def test_a_figure_per_branch_employee_or_customer_has_no_measure(question):
+    for mid in ("casa", "net_profit", "gnpa"):
+        assert "per branch" in (M.refused_kind(question, mid) or "")
+
+
+def test_a_share_of_deposits_is_no_figure_per_unit():
+    assert M.refused_kind("how much of its deposits sit in savings and current accounts", "casa") is None
+    assert M.refused_kind("net profit per share", "eps") is None
+
+
+async def test_gross_bad_loans_percent_is_answered_on_the_whole_path_as_exact(three, monkeypatch):  # noqa: F811
+    names, symbols = companies.index_from([["SBANK", "Sahyog Bank Ltd"]])
+
+    async def load(gw):
+        return names, symbols
+    monkeypatch.setattr(companies, "load", load)
+    gw = GW({"/api/stocks/SBANK": {"profile": {"name": "Sahyog Bank Ltd"}}, "/api/stocks/SBANK/financials": FELL,
+             "/api/kpi-registry/company/SBANK": NIM_BLOCK})
+    q = "Sahyog Bank gross bad loans percent"
+    assert M.match(q, "Banks", drop=["sahyog", "bank"])["id"] is None      # the meaning model gives none here
+    card = await X.default_card(gw, q, "SBANK")
+    assert card["text"].startswith("Sahyog Bank Ltd's Gross NPA fell from 2.30% in Q1 FY27 to 2.10% in Q2 FY27"), card["text"][:200]

@@ -305,6 +305,14 @@ _ADDED = re.compile(r"\b(?:new|fresh|additional|incremental|naye|nayi|naya)\b(?:
 _TWO = re.compile(r"\b(?:more|less|higher|lower|bigger|smaller|greater|fewer)\b (?:than|then)\b(?! (?:the |a |in |its |it was |it did )?"
                   r"(?:last|previous|prior|year|quarter|before|earlier|ago|q[1-4]|fy|\d))|\bexceeds?\b|\boutstrips?\b|\bzyada .{0,20}?\bse\b")
 
+# an event (capital raised, infused, issued, brought in): something done in the period, never a ratio's level ("how much capital does it hold
+# against its loans" stays)
+_EVENT = re.compile(r"\brais(?:e|es|ed|ing)\b|\binfus(?:e|es|ed|ing|ion)\b|\bissu(?:e|es|ed|ing) (?:of )?(?:new )?(?:shares|equity|bonds|capital|"
+                    r"debt|debentures|qips?|stock)\b|\bbr(?:ing|ings|inging|ought) in\b|\bqips?\b|\brights issue\b")
+# a figure per branch, employee or customer: none of the file's measures is per that thing
+_PER_UNIT = re.compile(r"\bper (?:branch|branches|employee|employees|staff|head|customer|customers|account|accounts|atm|atms|capita|person)\b|"
+                       r"\bfor (?:each|every) (?:branch|employee|customer|account)\b")
+
 
 def refused_kind(question: str, mid: str) -> Optional[str]:
     """Why a match by meaning can't stand for this measure, by the kind of a word in the question, else None. Pure: tested."""
@@ -316,6 +324,10 @@ def refused_kind(question: str, mid: str) -> Optional[str]:
         return "an addition in the period asked (new, fresh, slipped); no ratio of the file holds it"
     if _TWO.search(low):
         return "two things set against each other; no single measure answers it"
+    if ratio and _EVENT.search(low):
+        return "an event in the period asked (capital raised, infused, issued); no ratio holds it"
+    if _PER_UNIT.search(low):
+        return "a figure per branch, employee or customer asked; no measure of the file is per that thing"
     return None
 
 
