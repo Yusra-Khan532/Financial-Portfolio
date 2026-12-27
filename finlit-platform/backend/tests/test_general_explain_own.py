@@ -597,16 +597,32 @@ def test_a_reply_without_both_sides_names_is_not_kept_by_the_blind_rule():
 
 
 def _subject_terms(q):
-    return [t["term"] for t in G.terms_in(" ; ".join(G.subjects_of(q, G.kind_of(q))))]
+    return [t["term"] for t in G.terms_in(" ; ".join(G.subjects_of(q, G.kind_of(q))), asked=q)]
 
 
-def test_an_everyday_entry_gives_its_meaning_only_when_asked_about_never_beside_the_term_it_acts_on():
-    # the coordinator, 27 Dec 2026: "investing", "profit", "saving" (#2735) and the like are support words in "X in/into/from <entry>"
+@pytest.mark.parametrize("q,first", [
+    # the coordinator, 27 Dec 2026: "What is X in Y?" asks about X, whatever Y is
+    ("What is diversification in a mutual fund?", "Diversification"), ("What is volatility in small caps?", "Volatility"),
+    ("What is liquidity in an ETF?", "Liquidity"), ("What is rebalancing in a mutual fund?", "Rebalancing"),
+    ("What is leverage in futures and options?", "Leverage"), ("what is dilution in an IPO", "Dilution"),
+    ("Why is diversification important in a mutual fund?", "Diversification"),
+])
+def test_what_is_x_in_y_keeps_x_first(q, first):
+    assert _subject_terms(q)[:1] == [first]
+
+
+def test_an_everyday_activity_word_hanging_on_another_head_gives_no_meaning():
+    # pure, so it holds whichever Glossary is in the checkout
+    risks = "What are the risks of investing in small caps?"
+    found = [(0, {"term": "Investing"}), (13, {"term": "Large cap, mid cap, small cap and micro cap"})]
+    assert G._support_word("investing in small caps", 0, found[0][1], found, question=risks)
+    assert G._support_word("make profit from deposits", 5, {"term": "Profit"}, [(5, {"term": "Profit"}), (17, {"term": "Deposit"})],
+                           question="How do banks make profit from deposits?")
+    # asked about, it stays: after the asking words, as the meaning asked, as one of two sides, beside a purpose, or not an activity word
+    for q in ("What is investing in small caps?", "What is the meaning of investing in small caps?"):
+        assert not G._support_word("investing in small caps", 0, found[0][1], found, question=q)
+    assert not G._support_word("saving and investing", 0, {"term": "Saving"}, [(0, {"term": "Saving"}), (11, {"term": "Investing"})])
+    assert not G._support_word("hedging in commodities", 0, {"term": "Hedging"}, [(0, {"term": "Hedging"}), (11, {"term": "Commodities"})],
+                               question="What are the risks of hedging in commodities?")
     assert _subject_terms("What are the risks of investing in small caps?") == ["Large cap, mid cap, small cap and micro cap"]
-    assert _subject_terms("What are the risks of hedging in commodities?") == ["Commodities"]
-    # asked about, it stays: on its own, as one of two sides, as X of Y, and beside a purpose
     assert _subject_terms("What is hedging?") == ["Hedging"]
-    assert _subject_terms("What is the benefit of rebalancing?") == ["Rebalancing"]
-    assert _subject_terms("What are the risks of hedging in a bond fund?") == ["Hedging"]          # nothing held after "in"
-    assert G.side_meanings(G.sides_of("What is the difference between hedging and rebalancing?"))[0]["term"] == "Hedging"
-    assert not G._support_word("hedging and rebalancing", 0, {"term": "Hedging"}, [(0, {"term": "Hedging"}), (12, {"term": "Rebalancing"})])
