@@ -22,7 +22,25 @@ WAIT_SECONDS = 1.5         # the longest a finished answer waits for its documen
 NO_DOC = frozenset({"guard", "refusal", "fixed", "clarify", "facts"})
 
 
-async def build(gw: Any, question: str, page_symbol: Optional[str] = None) -> Optional[Dict[str, Any]]:
+KIND_OF = {"Banks": "bank", "Finance": "nbfc"}     # NSE industries whose results are read as a lender's (ask/cards.LENDER_INDUSTRIES)
+
+
+async def next_results(pool: Any, sym: str) -> Optional[str]:
+    """The company's next results date on the exchange's calendar, or None (none given yet, or not readable)."""
+    from ..calendars import SOURCE_RESULTS, today_ist
+    if pool is None:
+        return None
+    try:
+        async with pool.acquire() as conn:
+            d = await conn.fetchval("SELECT min(item_date) FROM feed_items WHERE kind = 'result' AND symbol = $1 AND source = $2 AND item_date >= $3",
+                                    sym, SOURCE_RESULTS, today_ist())
+        return d.isoformat() if d else None
+    except Exception as e:                                 # noqa: BLE001 (the date is an extra: the document stands without it)
+        log.info("ask: no next results date for %s (%s)", sym, type(e).__name__)
+        return None
+
+
+async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool: Any = None) -> Optional[Dict[str, Any]]:
     """The question's document, or None: its type has no filler yet, it is not about one company, or a read failed."""
     named = list(await companies.named_in(gw, question, 2))
     if len(named) > 1 or not (named or (page_symbol and not routing.off_company(question))):
@@ -31,18 +49,18 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None) -> Op
     plan = answerplan.plan(question, ["company"])
     if plan is None or plan["type"] != "results":
         return None
-    from .cards import _is_lender
 
     async def read(path: str, subject: str) -> Any:
         try:
             return await gw.json(path, subject=subject)
         except Exception:                                  # a part not read is left out; the quarter itself is needed below
             return None
-    fin, registry, stock, lender = await asyncio.gather(
+    fin, registry, stock, sector, nxt = await asyncio.gather(
         read(f"/api/stocks/{sym}/financials", "The financial statements"), read(f"/api/kpi-registry/company/{sym}", "The KPI registry"),
-        read(f"/api/stocks/{sym}", f"The company {sym}"), _is_lender(gw, sym))
+        read(f"/api/stocks/{sym}", f"The company {sym}"), read(f"/api/taxonomy/company/{sym}", "The classification"), next_results(pool, sym))
+    lender = KIND_OF.get(str((sector or {}).get("industry") or ""), False)
     name = str(((stock or {}).get("profile") or {}).get("name") or sym)
-    doc = answerfill.results(sym, name, fin, registry, question, lender, plan["sides"])
+    doc = answerfill.results(sym, name, fin, registry, question, lender, plan["sides"], nxt)
     faults = answerdoc.validate(doc) if doc else []
     if faults:
         log.warning("ask: the %s document for %s is not sent: %s", plan["type"], sym, "; ".join(faults[:3]))

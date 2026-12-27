@@ -116,6 +116,13 @@ from test_ask import FakeClient, ask, enable, pg  # noqa: E402
 from test_auth import app, signed_in  # noqa: E402,F401
 from test_integration import ingested, store  # noqa: E402,F401
 
+
+@pytest.fixture(autouse=True)
+def fresh_names(monkeypatch):
+    """The company list is kept in memory for an hour: another file's companies must not stand in for this one's."""
+    monkeypatch.setattr(S.companies, "_cache", {"at": 0.0, "names": [], "symbols": set(), "codes": {}})
+
+
 RESULTS_Q = "What were Reliance Industries' latest quarterly results?"
 
 
@@ -143,3 +150,33 @@ async def test_the_written_answer_carries_the_document_too(app, ingested, monkey
     r, ev = await ask(m, RESULTS_Q, depth="deep")
     names = [e for e, _ in ev]
     assert r.status_code == 200 and names[-2:] == ["doc", "done"] and ev[-1][1]["engine"] not in ("card", "finlit-data")
+
+
+async def test_the_lender_type_and_the_next_results_date_reach_the_document(monkeypatch):
+    class Gw:
+        def __init__(self, industry):
+            self.industry = industry
+
+        async def json(self, path, subject=""):
+            if path.endswith("/financials"):
+                return FIVE["HDFCBANK"]
+            if path.startswith("/api/taxonomy"):
+                return {"industry": self.industry}
+            if path.startswith("/api/stocks/"):
+                return {"profile": {"name": "HDFC Bank"}}
+            raise RuntimeError("not held")
+
+    async def named(gw, q, n):
+        return ["HDFCBANK"]
+
+    async def dated(pool, sym):
+        return "2027-01-16"
+    monkeypatch.setattr(S.companies, "named_in", named)
+    first = lambda d: next(b for b in d["blocks"] if b["kind"] == "table")["rows"][0]["cells"]["name"]["text"]      # noqa: E731
+    assert await S.next_results(None, "HDFCBANK") is None
+    monkeypatch.setattr(S, "next_results", dated)
+    q = "How were HDFC Bank's latest quarterly results?"
+    bank, nbfc, other = [await S.build(Gw(i), q) for i in ("Banks", "Finance", "Automobiles")]
+    assert (first(bank), first(nbfc), first(other)) == ("Net interest income", "Revenue", "Revenue")
+    assert next(b for b in bank["blocks"] if b["kind"] == "watch")["items"][0]["date"] == "2027-01-16"
+    assert "Interest paid" in D.to_text(nbfc) and "Operating margin" in D.to_text(other)

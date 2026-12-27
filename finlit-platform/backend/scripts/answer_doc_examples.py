@@ -12,15 +12,16 @@ from test_writer_company_block import BANK_REG, FIN  # noqa: E402
 from finlit.ask import answerdoc, answerfill, answerwords  # noqa: E402
 
 OUT = ROOT.parent / "docs" / "finlit-ai" / "answer-doc"
-NAMES = (("HDFCBANK", "HDFC Bank", True), ("IDEA", "Vodafone Idea", False), ("ITC", "ITC", False), ("RELIANCE", "Reliance Industries", False),
-         ("BAJFINANCE", "Bajaj Finance", True))
+NAMES = (("HDFCBANK", "HDFC Bank", "bank"), ("IDEA", "Vodafone Idea", False), ("ITC", "ITC", False), ("RELIANCE", "Reliance Industries", False),
+         ("BAJFINANCE", "Bajaj Finance", "nbfc"),
+         ("MARUTI", "Maruti Suzuki", False), ("TMPV", "Tata Motors Passenger Vehicles", False))
 
 
 def files() -> dict:
-    five = json.loads((ROOT / "tests" / "fixtures" / "answer_doc" / "quarterly_five.json").read_text())
-    docs = {f"results-{s.lower()}": answerfill.results(s, n, five[s], lender=ln) for s, n, ln in NAMES}
-    docs["results-made-up-bank-with-ratios"] = answerfill.results("SAHYBANK", "Sahyadri Bank", FIN, BANK_REG, lender=True)
-    short = copy.deepcopy(five["RELIANCE"])
+    held = json.loads((ROOT / "tests" / "fixtures" / "answer_doc" / "quarterly.json").read_text())
+    docs = {f"results-{s.lower()}": answerfill.results(s, n, held[s], lender=ln) for s, n, ln in NAMES}
+    docs["results-made-up-bank-with-ratios"] = answerfill.results("SAHYBANK", "Sahyadri Bank", FIN, BANK_REG, lender="bank")
+    short = copy.deepcopy(held["RELIANCE"])
     q = short["quarterly"]["pl"]
     q["periods"], q["periodEnds"], q["rows"] = q["periods"][-3:], q["periodEnds"][-3:], {k: v[-3:] for k, v in q["rows"].items()}
     docs["results-no-year-earlier-quarter"] = answerfill.results("RELIANCE", "Reliance Industries", short)

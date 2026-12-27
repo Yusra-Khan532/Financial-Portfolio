@@ -3,6 +3,8 @@ figure, table and chart; whoever writes the words writes only words and names a 
 
     doc    {v, type, subject, cells: {id: cell}, blocks: [block]}
     cell   {value, unit, period, basis, source, display}     display is made by show() alone, and validate() makes it again to compare
+           derived {formula, op, inputs}                      a figure FinLit worked out: its formula in plain words and its input cells;
+                                                              validate() works it out again
     words  a string in which "{cell id}" stands for that cell's display text
 
 `validate(doc)` returns what is wrong in words (empty: the document may be sent), `to_text(doc)` is the plain text for copy, share, history,
@@ -59,6 +61,35 @@ def show(value: Any, unit: str, signed: bool = False, loss: bool = False) -> str
     if loss and v < 0:
         return f"loss of {body}"
     return (MINUS if v < 0 else "+" if signed else "") + body
+
+
+# how a derived cell is worked out from its inputs' values, in order
+OPS: Dict[str, Callable[..., Any]] = {
+    "difference": lambda a, b: a - b, "sum": lambda *v: sum(v), "share": lambda a, b: a / b * 100, "growth": lambda a, b: (a / b - 1) * 100,
+    "size": abs, "change": lambda a, b: change(a, b, "-", "-")["value"]}       # type: ignore[index]
+CAUSAL = re.compile(r"\b(?:because|due to|owing to|thanks to|led by|driven by|as a result|caused by|on account of|resulted in)\b", re.I)
+
+
+def derive(op: str, formula: str, inputs: Sequence[str], cells: Dict[str, Any], unit: str, period: str, **kw: Any) -> Dict[str, Any]:
+    """A cell worked out from other cells, with its formula in plain words; its source and basis are its first input's."""
+    first = cells[inputs[0]]
+    places = 1 if unit in ("pct", "pp", "x") else 2
+    value = OPS[op](*(cells[i]["value"] for i in inputs))
+    out = cell(value if isinstance(value, str) else round(value, places), unit, period, first["source"], first["basis"], **kw)
+    return {**out, "derived": {"formula": formula, "op": op, "inputs": list(inputs)}}
+
+
+def _derived_faults(cid: str, c: Dict[str, Any], cells: Dict[str, Any]) -> List[str]:
+    d = c["derived"]
+    inputs = d.get("inputs") or []
+    if d.get("op") not in OPS or not d.get("formula") or not inputs or any(i not in cells or i == cid for i in inputs):
+        return [f"cell {cid}: worked out from cells or by a rule that is not there"]
+    try:
+        made = OPS[d["op"]](*(cells[i]["value"] for i in inputs))
+        same = made == c["value"] if isinstance(made, str) else abs(made - c["value"]) <= 0.0501 if c["unit"] in ("pct", "pp", "x") else abs(made - c["value"]) <= 0.00501
+    except (TypeError, ValueError, ZeroDivisionError):
+        same = False
+    return [] if same else [f"cell {cid}: its formula does not give {c.get('value')}"]
 
 
 def cell(value: Any, unit: str, period: str, source: str, basis: Optional[str] = None, signed: bool = False, loss: bool = False) -> Dict[str, Any]:
@@ -249,6 +280,28 @@ CHECKS: Dict[str, Callable[..., List[str]]] = {
 }
 
 
+def _own_figures(ids: Sequence[str], cells: Dict[str, Any]) -> set:
+    """The cells behind some shown ones: a change's size stands for the change."""
+    out = set()
+    for i in ids:
+        d = (cells.get(i) or {}).get("derived") or {}
+        out.add(d["inputs"][0] if d.get("op") == "size" and d.get("inputs") else i)
+    return out
+
+
+def _repeats(blocks: Sequence[Dict[str, Any]], cells: Dict[str, Any]) -> List[str]:
+    """A side's point whose figures all stand in one table row says nothing the table does not."""
+    rows = [_own_figures([v["cell"] for v in (r.get("cells") or {}).values() if isinstance(v, dict) and "cell" in v], cells) for b in blocks if b["kind"] == "table" for r in b.get("rows") or []]
+    out = []
+    for b in blocks:
+        for s in ("left", "right") if b["kind"] == "twosides" else ():
+            for i, t in enumerate((b.get(s) or {}).get("points") or []):
+                got = _own_figures(refs(t), cells)
+                if got and any(got <= r for r in rows):
+                    out.append(f"twosides {s} {i + 1}: only repeats a row of the table")
+    return out
+
+
 def validate(doc: Any) -> List[str]:
     """What is wrong with a document, in words; [] when it may be sent."""
     if not isinstance(doc, dict):
@@ -271,6 +324,10 @@ def validate(doc: Any) -> List[str]:
     src = set(listed)
     if len(src) != len(listed):
         p.append("a source is listed twice")
+    for b in blocks:
+        for x in (b.get("items") or []) if b["kind"] == "sources" else []:
+            if isinstance(x, dict) and (not x.get("link") or str(x["link"]).rstrip("/") in ("/glossary", "/learn", "/stocks")):
+                p.append(f"source {x.get('id')}: no link to its own place")
     for cid, c in cells.items():
         if not CELL_ID.match(cid):
             p.append(f"cell {cid}: not a cell name")
@@ -289,10 +346,13 @@ def validate(doc: Any) -> List[str]:
             made = None
         if made is None or made != c.get("display"):
             p.append(f"cell {cid}: display {c.get('display')!r} is not what the formatter makes ({made!r})")
+        if "derived" in c:
+            p += _derived_faults(cid, c, cells)
     shown = [i for b in blocks for i in _cell_ids(b)]
     p += [f"cell {i} is named and does not exist" for i in dict.fromkeys(shown) if i not in cells]
     if shown and "scope" not in kinds and doc.get("type") != "figure":
         p.append("figures and no scope")
+    p += _repeats(blocks, cells)
     for b in blocks:
         p += CHECKS[b["kind"]](b, cells, src)
         for where, text in _texts(b):
@@ -301,6 +361,13 @@ def validate(doc: Any) -> List[str]:
                 p.append(f"{b['kind']} {where}: the figure {fig} is typed, not a cell")
             if re.search(r"https?://|www\.|\u2026|\.\.\.", text):
                 p.append(f"{b['kind']} {where}: a web address or cut-off text")
+            if re.search(r"\b(?:19|20)\d{2}-\d{2}-\d{2}\b", text):
+                p.append(f"{b['kind']} {where}: a raw date")
+            if b["kind"] in ("verdict", "twosides", "table", "keyfigures"):
+                if CAUSAL.search(text):
+                    p.append(f"{b['kind']} {where}: a cause, which figures alone do not show")
+                if where not in ("title",) and any((cells.get(r) or {}).get("signed") for r in refs(text)):
+                    p.append(f"{b['kind']} {where}: a signed change inside a sentence (name its size)")
     return p
 
 
@@ -393,11 +460,11 @@ def schema() -> Dict[str, Any]:
         block("timeline", ["items"], title=text, items=arr(obj(["date", "what", "source"], date=text, what=text, why=text, source=text), 2, 6)),
         block("quote", ["items"], items=arr(obj(["text", "speaker", "source"], text=text, speaker=text, source=text), 1, 3)),
         block("watch", ["items"], title=text, items=arr(obj(["measure"], measure=text, why=text, date=text), 1, 3)),
-        block("sources", ["items"], items=arr(obj(["id", "name"], id=text, name=text, date=text, page={"type": "integer"}, link=text), 1, 30)),
+        block("sources", ["items"], items=arr(obj(["id", "name", "link"], id=text, name=text, date=text, page={"type": "integer"}, link=text), 1, 30)),
         block("followups", ["items"], items=arr(obj(["text"], text=text), 2, 3)),
     ]
     one = obj(["value", "unit", "period", "basis", "source", "display"], value={"type": ["number", "string"]}, unit={"enum": list(UNITS)}, period=text,
-              basis={"enum": [None, *BASES]}, source=text, display=text, signed={"type": "boolean"}, loss={"type": "boolean"})
+              basis={"enum": [None, *BASES]}, source=text, display=text, derived=obj(["formula", "op", "inputs"], formula=text, op={"enum": sorted(OPS)}, inputs=arr(ref, 1, 6)), signed={"type": "boolean"}, loss={"type": "boolean"})
     return {"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "FinLit answer document",
             **obj(["v", "type", "subject", "cells", "blocks"], v={"const": VERSION}, type={"enum": list(TYPES)},
                   subject=obj(["kind"], kind={"enum": ["company", "companies", "sector", "concept", "market", "general"]}, id=text, name=text),

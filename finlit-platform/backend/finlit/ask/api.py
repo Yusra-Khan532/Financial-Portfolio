@@ -348,7 +348,7 @@ async def ask_with_doc(request: Request, body: AskIn, ctx: Ctx = Depends(secure_
         gw = gateway_of(request, request.app.state.settings, ctx)
         try:
             asked, back = await carried(request, gw, body.question.strip(), body)
-            return None if back else await answersend.build(gw, asked, body.symbol)
+            return None if back else await answersend.build(gw, asked, body.symbol, request.app.state.store.pool)
         finally:
             await gw.aclose()
     return answersend.with_doc(resp, make)

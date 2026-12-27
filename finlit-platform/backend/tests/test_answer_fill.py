@@ -1,4 +1,4 @@
-"""The results document filled from real quarterly figures (five companies' public quarterly tables as served on 26 Dec 2026), the plan for a
+"""The results document filled from real quarterly figures (seven companies' public quarterly tables as served on 26 Dec 2026), the plan for a
 question, and the seam for words."""
 import copy
 import json
@@ -13,9 +13,9 @@ from finlit.ask import answerfill as F
 from finlit.ask import answerplan as P
 from finlit.ask import answerwords as W
 
-FIVE = json.loads((Path(__file__).parent / "fixtures" / "answer_doc" / "quarterly_five.json").read_text())
-NAMES = {"HDFCBANK": ("HDFC Bank", True), "IDEA": ("Vodafone Idea", False), "ITC": ("ITC", False), "RELIANCE": ("Reliance Industries", False),
-         "BAJFINANCE": ("Bajaj Finance", True)}
+FIVE = json.loads((Path(__file__).parent / "fixtures" / "answer_doc" / "quarterly.json").read_text())
+NAMES = {"HDFCBANK": ("HDFC Bank", "bank"), "IDEA": ("Vodafone Idea", False), "ITC": ("ITC", False), "RELIANCE": ("Reliance Industries", False),
+         "BAJFINANCE": ("Bajaj Finance", "nbfc"), "MARUTI": ("Maruti Suzuki", False), "TMPV": ("Tata Motors Passenger Vehicles", False)}
 
 
 def results(sym, fin=None, **kw):
@@ -50,9 +50,14 @@ def test_every_real_company_fills_a_sound_document_in_the_type_s_order(sym):
 @pytest.mark.parametrize("sym", NAMES)
 def test_every_figure_shown_is_the_stored_one(sym):
     doc, q = results(sym), FIVE[sym]["quarterly"]["pl"]
-    for cid, field in (("rev", "revenue"), ("op", "operating_profit"), ("np", "net_profit"), ("eps", "eps")):
-        assert doc["cells"][f"{cid}.now"]["value"] == q["rows"][field][-1] and doc["cells"][f"{cid}.then"]["value"] == q["rows"][field][-5]
-        assert doc["cells"][f"{cid}.then"]["period"] == "Sep 2025"
+    at, seen = {"now": -1, "prev": -2, "then": -5}, 0
+    for cid, c in doc["cells"].items():
+        key, _, when = cid.partition(".")
+        if key in dict(F.FIELDS) and when in at:
+            stored = q["rows"][dict(F.FIELDS)[key]][at[when]]
+            assert c["value"] == (stored or 0) and c["period"] == q["periods"][at[when]], cid
+            seen += 1
+    assert seen >= 10 and {"np.now", "np.then"} <= set(doc["cells"]) and {"np.prev", "npc.prev"} & set(doc["cells"])
 
 
 def test_a_loss_is_said_as_a_loss_and_never_given_a_percent():
@@ -93,7 +98,7 @@ def test_a_blank_newest_quarter_is_passed_over():
 
 
 def test_a_bank_s_ratios_carry_their_filing_and_only_this_quarter_s():
-    doc = F.results("SAHYBANK", "Sahyadri Bank", BANK_FIN, BANK_REG, lender=True)
+    doc = F.results("SAHYBANK", "Sahyadri Bank", BANK_FIN, BANK_REG, lender="bank")
     assert D.validate(doc) == []
     nim = doc["cells"]["nim.now"]
     assert nim["display"] == "3.10%" and doc["cells"]["nim.chg"]["display"] == "\u22120.32 percentage points"
@@ -101,7 +106,7 @@ def test_a_bank_s_ratios_carry_their_filing_and_only_this_quarter_s():
     assert (src["name"], src["date"], src["page"]) == ("Investor presentation", "2026-10-22", 8)
     old = copy.deepcopy(BANK_REG)
     old["company"]["kpis"]["nim"] = old["company"]["kpis"]["nim"][1:]        # nothing filed for the results quarter
-    assert "nim.now" not in F.results("SAHYBANK", "Sahyadri Bank", BANK_FIN, old, lender=True)["cells"]
+    assert "nim.now" not in F.results("SAHYBANK", "Sahyadri Bank", BANK_FIN, old, lender="bank")["cells"]
 
 
 def test_a_rise_in_bad_loans_is_a_weaker_line():
@@ -109,8 +114,9 @@ def test_a_rise_in_bad_loans_is_a_weaker_line():
     doc = {"kind": "Results filing", "filed": "2026-10-24", "page": 2}
     reg["company"]["kpis"]["gnpa"] = [{"quarter": q, "periodEnd": e, "value": v, "valueText": f"{v}%", "status": "filed", "document": doc}
                                       for q, e, v in (("Q2 FY27", "2026-09-30", 2.4), ("Q2 FY26", "2025-09-30", 2.1))]
-    d = F.results("SAHYBANK", "Sahyadri Bank", BANK_FIN, reg, lender=True)
-    assert any("{gnpa.now}" in p for p in block(d, "twosides")["right"]["points"]) and not any("{gnpa.now}" in p for p in block(d, "twosides")["left"]["points"])
+    d = F.results("SAHYBANK", "Sahyadri Bank", BANK_FIN, reg, lender="bank")
+    assert D.validate(d) == []
+    assert any("{gnpa.by}" in p for p in block(d, "twosides")["right"]["points"]) and not any("{gnpa.by}" in p for p in block(d, "twosides")["left"]["points"])
 
 
 # ------------------------------------------------------------------------------------------------ the plan
@@ -185,3 +191,97 @@ def test_a_quarter_missing_from_the_middle_is_a_gap_on_the_chart():
     ch = block(results("RELIANCE", cut("RELIANCE", keep)), "chart")
     assert ch["x"] == ["Dec 2024", "Mar 2025", "Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"]
     assert ch["series"][0]["values"][5] is None and "seven quarters" in ch["title"]
+
+
+# ------------------------------------------------------------------------------------------------ findings, not rows said again
+def points(doc, side):
+    return [D.said(p, doc["cells"]) for p in block(doc, "twosides")[side]["points"]]
+
+
+def verdict(doc):
+    return D.said(block(doc, "verdict")["text"], doc["cells"])
+
+
+def test_a_bank_s_result_names_its_core_income_first_and_what_went_against_it():
+    doc = results("HDFCBANK")
+    assert [r["cells"]["name"]["text"] for r in block(doc, "table")["rows"]][:2] == ["Net interest income", "Interest earned"]
+    assert doc["cells"]["nii.now"]["display"] == "\u20b944,464 crore" and doc["cells"]["nii.chg"]["display"] == "+10.5%"
+    assert doc["cells"]["nii.now"]["derived"]["inputs"] == ["rev.now", "fin.now"]
+    weak = " ".join(points(doc, "right"))
+    assert "Total expenses rose 9.6%, while total income rose 9.1%" in weak and "25.6% of profit before tax, against 24.3% a year earlier" in weak
+    assert "5.6% higher than a year earlier and 7.6% higher than in the Jun 2026 quarter" in " ".join(points(doc, "left"))
+    assert verdict(doc).endswith("The core lending income grew, but costs grew faster than income.")
+
+
+def test_a_finance_company_s_revenue_is_not_called_interest_earned():
+    names = [r["cells"]["name"]["text"] for r in block(results("BAJFINANCE"), "table")["rows"]]
+    assert "Revenue" in names and "Interest earned" not in names and "Net interest income" not in names
+    assert "Interest paid rose 22.7%, while revenue rose 21.6%" in points(results("BAJFINANCE"), "right")[0]
+
+
+@pytest.mark.parametrize("sym", NAMES)
+def test_the_verdict_never_says_two_opposite_things_and_no_comparison_is_told_twice(sym):
+    doc = results(sym)
+    said = verdict(doc)
+    assert "every main line" not in said and "+" not in said and len(said.split()) <= 45
+    assert not ("more of each rupee" in said.lower() and "less of each rupee" in said.lower())
+    assert not ("income grew faster than costs" in said.lower() and "costs grew faster than income" in said.lower())
+    heads = [p.split(". ")[0] for s in ("left", "right") for p in points(doc, s)]
+    assert len(heads) == len(set(heads))
+
+
+def test_sales_and_profit_far_apart_is_one_point_and_no_guess_at_the_reason():
+    for sym in ("ITC", "MARUTI"):
+        doc = results(sym)
+        assert points(doc, "right")[0].startswith("Sales moved far ahead of profit") and "don't show why" in points(doc, "right")[0]
+        assert sum("evenue rose" in p for p in points(doc, "right")) == 1
+        assert "results filing" in block(doc, "watch")["items"][0]["measure"]
+
+
+def test_a_fall_in_other_income_is_never_told_as_good():
+    assert any("Other income fell 56.3%" in p for p in points(results("MARUTI"), "right"))
+    assert not any("other income" in p for p in points(results("MARUTI"), "left"))
+
+
+def test_a_one_off_is_taken_out_before_tax_and_the_result_said_both_ways():
+    doc = results("TMPV")
+    c = doc["cells"]["pbx.now"]
+    assert c["value"] == round(doc["cells"]["pbt.now"]["value"] - doc["cells"]["exc.now"]["value"], 2) and c["display"] == "\u20b9374 crore"
+    assert any("loss of \u20b96,364 crore; without them it is a profit of \u20b9374 crore" in p for p in points(doc, "left"))
+    assert "\u20b982,616 crore from discontinued operations" in verdict(doc)                    # the year-earlier profit was not like for like
+    both = next(p for p in points(doc, "right") if "Jun 2026 quarter" in p)
+    assert "Without discontinued operations" in both and "loss of \u20b96,446 crore a year earlier" in both
+
+
+def test_a_tax_credit_is_not_called_a_loss():
+    rows = {r["cells"]["name"]["text"]: r["cells"] for r in block(results("TMPV"), "table")["rows"]}
+    assert rows["Tax"]["chg"] == {"blank": "not comparable"} and rows["Operating margin"]["then"] == {"blank": "none, a loss"}
+    assert "tax credit" in rows["Tax"]["means"]["text"]
+
+
+def test_one_quarter_that_would_flatten_the_chart_gives_way_to_operating_profit():
+    for sym, when in (("IDEA", "Mar 2026"), ("TMPV", "Sep 2025")):
+        ch = block(results(sym), "chart")
+        assert ch["series"][0]["name"] == "Operating profit" and when in ch["note"] and "more than five times" in ch["note"]
+    assert block(results("HDFCBANK"), "chart")["series"][0]["name"] == "Net profit"
+
+
+def test_a_phone_keeps_the_figure_its_change_and_its_meaning():
+    cols = {c["key"]: c["priority"] for c in block(results("ITC"), "table")["columns"]}
+    assert cols == {"name": 1, "now": 1, "chg": 2, "means": 3, "then": 4}
+
+
+def test_what_to_watch_comes_from_the_findings_with_the_next_results_date():
+    items = block(results("HDFCBANK", next_results="2027-01-16"), "watch")["items"]
+    assert 2 <= len(items) <= 3 and items[0]["date"] == "2027-01-16" and "expenses" in items[0]["measure"]
+    assert not any("date" in i for i in block(results("HDFCBANK"), "watch")["items"])
+
+
+def test_an_owner_s_name_ending_in_s_is_written_right():
+    assert "Industries' net profit" in verdict(results("RELIANCE"))
+
+
+def test_an_empty_side_names_only_the_lines_that_were_held():
+    bank = F.results("SAHYBANK", "Sahyadri Bank", BANK_FIN, BANK_REG, lender="bank")
+    assert block(bank, "twosides")["left"]["emptyWhy"].startswith("FinLit set income and profit against")
+    assert "sales, costs, tax and profit" in block(results("RELIANCE"), "twosides")["right"]["emptyWhy"]

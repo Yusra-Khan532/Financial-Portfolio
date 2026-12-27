@@ -4,7 +4,7 @@
   "block": "verdict",
   "ask": "The direct answer in one or two sentences, with the weaker side in the same breath.",
   "limit": 45,
-  "now": "ITC made a net profit of {np.now} in the Sep 2026 quarter, {np.chg} on a year earlier, even though revenue rose to {rev.now}.",
+  "now": "ITC's net profit fell {np.by} to {np.now} in the Sep 2026 quarter. Operating profit did not follow sales, but without the one-off items profit before tax rose {pbx.qby} on the quarter before.",
   "cells": [
    {
     "id": "rev.now",
@@ -62,6 +62,51 @@
     "display": "₹88.1 crore"
    },
    {
+    "id": "pbt.now",
+    "period": "Sep 2026",
+    "display": "₹5,598 crore"
+   },
+   {
+    "id": "pbt.then",
+    "period": "Sep 2025",
+    "display": "₹6,912 crore"
+   },
+   {
+    "id": "pbt.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−19.0%"
+   },
+   {
+    "id": "pbx.now",
+    "period": "Sep 2026",
+    "display": "₹5,623 crore"
+   },
+   {
+    "id": "pbx.then",
+    "period": "Sep 2025",
+    "display": "₹6,824 crore"
+   },
+   {
+    "id": "pbx.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−17.6%"
+   },
+   {
+    "id": "tax.now",
+    "period": "Sep 2026",
+    "display": "₹1,465 crore"
+   },
+   {
+    "id": "tax.then",
+    "period": "Sep 2025",
+    "display": "₹1,792 crore"
+   },
+   {
+    "id": "tax.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−18.2%"
+   },
+   {
     "id": "np.now",
     "period": "Sep 2026",
     "display": "₹4,168 crore"
@@ -77,19 +122,144 @@
     "display": "−18.7%"
    },
    {
-    "id": "eps.now",
-    "period": "Sep 2026",
-    "display": "₹3.33"
-   },
-   {
-    "id": "eps.then",
-    "period": "Sep 2025",
-    "display": "₹4.09"
-   },
-   {
-    "id": "eps.chg",
+    "id": "rev.by",
     "period": "Sep 2026 against Sep 2025",
-    "display": "−18.6%"
+    "display": "43.9%"
+   },
+   {
+    "id": "op.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "15.7%"
+   },
+   {
+    "id": "pbt.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "19.0%"
+   },
+   {
+    "id": "pbx.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "17.6%"
+   },
+   {
+    "id": "np.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "18.7%"
+   },
+   {
+    "id": "np.prev",
+    "period": "Jun 2026",
+    "display": "₹4,394 crore"
+   },
+   {
+    "id": "np.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−5.1%"
+   },
+   {
+    "id": "np.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "5.1%"
+   },
+   {
+    "id": "op.prev",
+    "period": "Jun 2026",
+    "display": "₹5,181 crore"
+   },
+   {
+    "id": "op.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+9.0%"
+   },
+   {
+    "id": "op.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "9.0%"
+   },
+   {
+    "id": "rev.prev",
+    "period": "Jun 2026",
+    "display": "₹29,523 crore"
+   },
+   {
+    "id": "rev.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+3.6%"
+   },
+   {
+    "id": "rev.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "3.6%"
+   },
+   {
+    "id": "taxs.now",
+    "period": "Sep 2026",
+    "display": "26.2%"
+   },
+   {
+    "id": "tax.prev",
+    "period": "Jun 2026",
+    "display": "₹1,352 crore"
+   },
+   {
+    "id": "pbt.prev",
+    "period": "Jun 2026",
+    "display": "₹5,775 crore"
+   },
+   {
+    "id": "taxs.prev",
+    "period": "Jun 2026",
+    "display": "23.4%"
+   },
+   {
+    "id": "oi.now",
+    "period": "Sep 2026",
+    "display": "₹507 crore"
+   },
+   {
+    "id": "oi.prev",
+    "period": "Jun 2026",
+    "display": "₹656 crore"
+   },
+   {
+    "id": "oi.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−22.6%"
+   },
+   {
+    "id": "oi.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "22.6%"
+   },
+   {
+    "id": "pbt.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−3.1%"
+   },
+   {
+    "id": "pbt.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "3.1%"
+   },
+   {
+    "id": "exc.prev",
+    "period": "Jun 2026",
+    "display": "₹406 crore"
+   },
+   {
+    "id": "pbx.prev",
+    "period": "Jun 2026",
+    "display": "₹5,369 crore"
+   },
+   {
+    "id": "pbx.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+4.7%"
+   },
+   {
+    "id": "pbx.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "4.7%"
    }
   ]
  },
@@ -98,55 +268,7 @@
   "block": "keyfigures",
   "ask": "A few words on what this figure says.",
   "limit": 14,
-  "now": "against {rev.then} a year earlier",
-  "cells": [
-   {
-    "id": "rev.now",
-    "period": "Sep 2026",
-    "display": "₹30,578 crore"
-   },
-   {
-    "id": "rev.then",
-    "period": "Sep 2025",
-    "display": "₹21,256 crore"
-   },
-   {
-    "id": "rev.chg",
-    "period": "Sep 2026 against Sep 2025",
-    "display": "+43.9%"
-   }
-  ]
- },
- {
-  "slot": "blocks.2.items.1.says",
-  "block": "keyfigures",
-  "ask": "A few words on what this figure says.",
-  "limit": 14,
-  "now": "against {op.then} a year earlier",
-  "cells": [
-   {
-    "id": "op.now",
-    "period": "Sep 2026",
-    "display": "₹5,645 crore"
-   },
-   {
-    "id": "op.then",
-    "period": "Sep 2025",
-    "display": "₹6,695 crore"
-   },
-   {
-    "id": "op.chg",
-    "period": "Sep 2026 against Sep 2025",
-    "display": "−15.7%"
-   }
-  ]
- },
- {
-  "slot": "blocks.2.items.2.says",
-  "block": "keyfigures",
-  "ask": "A few words on what this figure says.",
-  "limit": 14,
-  "now": "against {np.then} a year earlier",
+  "now": "the lowest in eight quarters",
   "cells": [
    {
     "id": "np.now",
@@ -162,39 +284,35 @@
     "id": "np.chg",
     "period": "Sep 2026 against Sep 2025",
     "display": "−18.7%"
-   }
-  ]
- },
- {
-  "slot": "blocks.3.rows.0.cells.means.text",
-  "block": "table",
-  "ask": "What this row means, in one plain sentence.",
-  "limit": 22,
-  "now": "The company sold more, in rupees, than a year earlier.",
-  "cells": [
-   {
-    "id": "rev.now",
-    "period": "Sep 2026",
-    "display": "₹30,578 crore"
    },
    {
-    "id": "rev.then",
-    "period": "Sep 2025",
-    "display": "₹21,256 crore"
-   },
-   {
-    "id": "rev.chg",
+    "id": "np.by",
     "period": "Sep 2026 against Sep 2025",
-    "display": "+43.9%"
+    "display": "18.7%"
+   },
+   {
+    "id": "np.prev",
+    "period": "Jun 2026",
+    "display": "₹4,394 crore"
+   },
+   {
+    "id": "np.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−5.1%"
+   },
+   {
+    "id": "np.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "5.1%"
    }
   ]
  },
  {
-  "slot": "blocks.3.rows.1.cells.means.text",
-  "block": "table",
-  "ask": "What this row means, in one plain sentence.",
-  "limit": 22,
-  "now": "It fell although revenue did not: running costs took a larger share.",
+  "slot": "blocks.2.items.2.says",
+  "block": "keyfigures",
+  "ask": "A few words on what this figure says.",
+  "limit": 14,
+  "now": "{opm.now} of sales",
   "cells": [
    {
     "id": "op.now",
@@ -210,6 +328,129 @@
     "id": "op.chg",
     "period": "Sep 2026 against Sep 2025",
     "display": "−15.7%"
+   },
+   {
+    "id": "opm.now",
+    "period": "Sep 2026",
+    "display": "18.5%"
+   },
+   {
+    "id": "opm.then",
+    "period": "Sep 2025",
+    "display": "31.5%"
+   },
+   {
+    "id": "opm.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−13.0 percentage points"
+   },
+   {
+    "id": "op.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "15.7%"
+   },
+   {
+    "id": "op.prev",
+    "period": "Jun 2026",
+    "display": "₹5,181 crore"
+   },
+   {
+    "id": "op.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+9.0%"
+   },
+   {
+    "id": "op.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "9.0%"
+   }
+  ]
+ },
+ {
+  "slot": "blocks.3.rows.0.cells.means.text",
+  "block": "table",
+  "ask": "What this row means, in one plain sentence.",
+  "limit": 22,
+  "now": "What the company sold in the quarter, before any cost.",
+  "cells": [
+   {
+    "id": "rev.now",
+    "period": "Sep 2026",
+    "display": "₹30,578 crore"
+   },
+   {
+    "id": "rev.then",
+    "period": "Sep 2025",
+    "display": "₹21,256 crore"
+   },
+   {
+    "id": "rev.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "+43.9%"
+   },
+   {
+    "id": "rev.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "43.9%"
+   },
+   {
+    "id": "rev.prev",
+    "period": "Jun 2026",
+    "display": "₹29,523 crore"
+   },
+   {
+    "id": "rev.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+3.6%"
+   },
+   {
+    "id": "rev.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "3.6%"
+   }
+  ]
+ },
+ {
+  "slot": "blocks.3.rows.1.cells.means.text",
+  "block": "table",
+  "ask": "What this row means, in one plain sentence.",
+  "limit": 22,
+  "now": "What is left after running costs, before interest, depreciation and tax.",
+  "cells": [
+   {
+    "id": "op.now",
+    "period": "Sep 2026",
+    "display": "₹5,645 crore"
+   },
+   {
+    "id": "op.then",
+    "period": "Sep 2025",
+    "display": "₹6,695 crore"
+   },
+   {
+    "id": "op.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−15.7%"
+   },
+   {
+    "id": "op.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "15.7%"
+   },
+   {
+    "id": "op.prev",
+    "period": "Jun 2026",
+    "display": "₹5,181 crore"
+   },
+   {
+    "id": "op.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+9.0%"
+   },
+   {
+    "id": "op.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "9.0%"
    }
   ]
  },
@@ -218,7 +459,7 @@
   "block": "table",
   "ask": "What this row means, in one plain sentence.",
   "limit": 22,
-  "now": "Less of each rupee of revenue was left after running costs.",
+  "now": "How much of each rupee of sales is left after running costs.",
   "cells": [
    {
     "id": "opm.now",
@@ -242,7 +483,7 @@
   "block": "table",
   "ask": "What this row means, in one plain sentence.",
   "limit": 22,
-  "now": "A one-off charge is inside this quarter's profit.",
+  "now": "A one-off charge is inside this quarter's result.",
   "cells": [
    {
     "id": "exc.now",
@@ -253,6 +494,11 @@
     "id": "exc.then",
     "period": "Sep 2025",
     "display": "₹88.1 crore"
+   },
+   {
+    "id": "exc.prev",
+    "period": "Jun 2026",
+    "display": "₹406 crore"
    }
   ]
  },
@@ -261,7 +507,124 @@
   "block": "table",
   "ask": "What this row means, in one plain sentence.",
   "limit": 22,
-  "now": "It fell faster than operating profit.",
+  "now": "What is left before the tax bill.",
+  "cells": [
+   {
+    "id": "pbt.now",
+    "period": "Sep 2026",
+    "display": "₹5,598 crore"
+   },
+   {
+    "id": "pbt.then",
+    "period": "Sep 2025",
+    "display": "₹6,912 crore"
+   },
+   {
+    "id": "pbt.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−19.0%"
+   },
+   {
+    "id": "pbt.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "19.0%"
+   },
+   {
+    "id": "pbt.prev",
+    "period": "Jun 2026",
+    "display": "₹5,775 crore"
+   },
+   {
+    "id": "pbt.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−3.1%"
+   },
+   {
+    "id": "pbt.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "3.1%"
+   }
+  ]
+ },
+ {
+  "slot": "blocks.3.rows.5.cells.means.text",
+  "block": "table",
+  "ask": "What this row means, in one plain sentence.",
+  "limit": 22,
+  "now": "What the result before tax would be with the one-off items left out.",
+  "cells": [
+   {
+    "id": "pbx.now",
+    "period": "Sep 2026",
+    "display": "₹5,623 crore"
+   },
+   {
+    "id": "pbx.then",
+    "period": "Sep 2025",
+    "display": "₹6,824 crore"
+   },
+   {
+    "id": "pbx.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−17.6%"
+   },
+   {
+    "id": "pbx.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "17.6%"
+   },
+   {
+    "id": "pbx.prev",
+    "period": "Jun 2026",
+    "display": "₹5,369 crore"
+   },
+   {
+    "id": "pbx.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+4.7%"
+   },
+   {
+    "id": "pbx.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "4.7%"
+   }
+  ]
+ },
+ {
+  "slot": "blocks.3.rows.6.cells.means.text",
+  "block": "table",
+  "ask": "What this row means, in one plain sentence.",
+  "limit": 22,
+  "now": "What goes to the government out of the profit.",
+  "cells": [
+   {
+    "id": "tax.now",
+    "period": "Sep 2026",
+    "display": "₹1,465 crore"
+   },
+   {
+    "id": "tax.then",
+    "period": "Sep 2025",
+    "display": "₹1,792 crore"
+   },
+   {
+    "id": "tax.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−18.2%"
+   },
+   {
+    "id": "tax.prev",
+    "period": "Jun 2026",
+    "display": "₹1,352 crore"
+   }
+  ]
+ },
+ {
+  "slot": "blocks.3.rows.7.cells.means.text",
+  "block": "table",
+  "ask": "What this row means, in one plain sentence.",
+  "limit": 22,
+  "now": "What is left for shareholders.",
   "cells": [
    {
     "id": "np.now",
@@ -277,30 +640,26 @@
     "id": "np.chg",
     "period": "Sep 2026 against Sep 2025",
     "display": "−18.7%"
-   }
-  ]
- },
- {
-  "slot": "blocks.3.rows.5.cells.means.text",
-  "block": "table",
-  "ask": "What this row means, in one plain sentence.",
-  "limit": 22,
-  "now": "The profit or loss for each share.",
-  "cells": [
-   {
-    "id": "eps.now",
-    "period": "Sep 2026",
-    "display": "₹3.33"
    },
    {
-    "id": "eps.then",
-    "period": "Sep 2025",
-    "display": "₹4.09"
-   },
-   {
-    "id": "eps.chg",
+    "id": "np.by",
     "period": "Sep 2026 against Sep 2025",
-    "display": "−18.6%"
+    "display": "18.7%"
+   },
+   {
+    "id": "np.prev",
+    "period": "Jun 2026",
+    "display": "₹4,394 crore"
+   },
+   {
+    "id": "np.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−5.1%"
+   },
+   {
+    "id": "np.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "5.1%"
    }
   ]
  },
@@ -309,7 +668,86 @@
   "block": "twosides",
   "ask": "One point for this side: the claim, its figure, what it means.",
   "limit": 28,
-  "now": "Revenue rose to {rev.now} from {rev.then} a year earlier ({rev.chg}).",
+  "now": "One-off items made the change look worse on the quarter before. Profit before tax fell {pbt.qby}; without them it rose {pbx.qby}.",
+  "cells": [
+   {
+    "id": "pbt.now",
+    "period": "Sep 2026",
+    "display": "₹5,598 crore"
+   },
+   {
+    "id": "pbt.then",
+    "period": "Sep 2025",
+    "display": "₹6,912 crore"
+   },
+   {
+    "id": "pbt.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−19.0%"
+   },
+   {
+    "id": "pbx.now",
+    "period": "Sep 2026",
+    "display": "₹5,623 crore"
+   },
+   {
+    "id": "pbx.then",
+    "period": "Sep 2025",
+    "display": "₹6,824 crore"
+   },
+   {
+    "id": "pbx.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−17.6%"
+   },
+   {
+    "id": "pbt.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "19.0%"
+   },
+   {
+    "id": "pbx.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "17.6%"
+   },
+   {
+    "id": "pbt.prev",
+    "period": "Jun 2026",
+    "display": "₹5,775 crore"
+   },
+   {
+    "id": "pbt.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−3.1%"
+   },
+   {
+    "id": "pbt.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "3.1%"
+   },
+   {
+    "id": "pbx.prev",
+    "period": "Jun 2026",
+    "display": "₹5,369 crore"
+   },
+   {
+    "id": "pbx.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+4.7%"
+   },
+   {
+    "id": "pbx.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "4.7%"
+   }
+  ]
+ },
+ {
+  "slot": "blocks.4.left.points.1",
+  "block": "twosides",
+  "ask": "One point for this side: the claim, its figure, what it means.",
+  "limit": 28,
+  "now": "More of each rupee of sales was kept than in the quarter before. Operating profit rose {op.qby}, while revenue rose {rev.qby}.",
   "cells": [
    {
     "id": "rev.now",
@@ -325,6 +763,61 @@
     "id": "rev.chg",
     "period": "Sep 2026 against Sep 2025",
     "display": "+43.9%"
+   },
+   {
+    "id": "op.now",
+    "period": "Sep 2026",
+    "display": "₹5,645 crore"
+   },
+   {
+    "id": "op.then",
+    "period": "Sep 2025",
+    "display": "₹6,695 crore"
+   },
+   {
+    "id": "op.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−15.7%"
+   },
+   {
+    "id": "rev.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "43.9%"
+   },
+   {
+    "id": "op.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "15.7%"
+   },
+   {
+    "id": "op.prev",
+    "period": "Jun 2026",
+    "display": "₹5,181 crore"
+   },
+   {
+    "id": "op.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+9.0%"
+   },
+   {
+    "id": "op.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "9.0%"
+   },
+   {
+    "id": "rev.prev",
+    "period": "Jun 2026",
+    "display": "₹29,523 crore"
+   },
+   {
+    "id": "rev.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+3.6%"
+   },
+   {
+    "id": "rev.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "3.6%"
    }
   ]
  },
@@ -333,7 +826,86 @@
   "block": "twosides",
   "ask": "One point for this side: the claim, its figure, what it means.",
   "limit": 28,
-  "now": "Net profit fell to {np.now} from {np.then} a year earlier ({np.chg}).",
+  "now": "Sales moved far ahead of profit. Revenue rose {rev.by}, while operating profit fell {op.by}; FinLit's figures don't show why.",
+  "cells": [
+   {
+    "id": "rev.now",
+    "period": "Sep 2026",
+    "display": "₹30,578 crore"
+   },
+   {
+    "id": "rev.then",
+    "period": "Sep 2025",
+    "display": "₹21,256 crore"
+   },
+   {
+    "id": "rev.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "+43.9%"
+   },
+   {
+    "id": "op.now",
+    "period": "Sep 2026",
+    "display": "₹5,645 crore"
+   },
+   {
+    "id": "op.then",
+    "period": "Sep 2025",
+    "display": "₹6,695 crore"
+   },
+   {
+    "id": "op.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−15.7%"
+   },
+   {
+    "id": "rev.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "43.9%"
+   },
+   {
+    "id": "op.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "15.7%"
+   },
+   {
+    "id": "op.prev",
+    "period": "Jun 2026",
+    "display": "₹5,181 crore"
+   },
+   {
+    "id": "op.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+9.0%"
+   },
+   {
+    "id": "op.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "9.0%"
+   },
+   {
+    "id": "rev.prev",
+    "period": "Jun 2026",
+    "display": "₹29,523 crore"
+   },
+   {
+    "id": "rev.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+3.6%"
+   },
+   {
+    "id": "rev.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "3.6%"
+   }
+  ]
+ },
+ {
+  "slot": "blocks.4.right.points.1",
+  "block": "twosides",
+  "ask": "One point for this side: the claim, its figure, what it means.",
+  "limit": 28,
+  "now": "Profit fell on both counts. It was {np.by} lower than a year earlier and {np.qby} lower than in the Jun 2026 quarter.",
   "cells": [
    {
     "id": "np.now",
@@ -349,30 +921,26 @@
     "id": "np.chg",
     "period": "Sep 2026 against Sep 2025",
     "display": "−18.7%"
-   }
-  ]
- },
- {
-  "slot": "blocks.4.right.points.1",
-  "block": "twosides",
-  "ask": "One point for this side: the claim, its figure, what it means.",
-  "limit": 28,
-  "now": "Operating profit fell to {op.now} from {op.then} a year earlier ({op.chg}).",
-  "cells": [
-   {
-    "id": "op.now",
-    "period": "Sep 2026",
-    "display": "₹5,645 crore"
    },
    {
-    "id": "op.then",
-    "period": "Sep 2025",
-    "display": "₹6,695 crore"
-   },
-   {
-    "id": "op.chg",
+    "id": "np.by",
     "period": "Sep 2026 against Sep 2025",
-    "display": "−15.7%"
+    "display": "18.7%"
+   },
+   {
+    "id": "np.prev",
+    "period": "Jun 2026",
+    "display": "₹4,394 crore"
+   },
+   {
+    "id": "np.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−5.1%"
+   },
+   {
+    "id": "np.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "5.1%"
    }
   ]
  },
@@ -381,22 +949,77 @@
   "block": "twosides",
   "ask": "One point for this side: the claim, its figure, what it means.",
   "limit": 28,
-  "now": "Operating margin fell to {opm.now} from {opm.then} a year earlier ({opm.chg}).",
+  "now": "One-off items made the change look worse. Profit before tax fell {pbt.by}; without them it fell {pbx.by}.",
   "cells": [
    {
-    "id": "opm.now",
+    "id": "pbt.now",
     "period": "Sep 2026",
-    "display": "18.5%"
+    "display": "₹5,598 crore"
    },
    {
-    "id": "opm.then",
+    "id": "pbt.then",
     "period": "Sep 2025",
-    "display": "31.5%"
+    "display": "₹6,912 crore"
    },
    {
-    "id": "opm.chg",
+    "id": "pbt.chg",
     "period": "Sep 2026 against Sep 2025",
-    "display": "−13.0 percentage points"
+    "display": "−19.0%"
+   },
+   {
+    "id": "pbx.now",
+    "period": "Sep 2026",
+    "display": "₹5,623 crore"
+   },
+   {
+    "id": "pbx.then",
+    "period": "Sep 2025",
+    "display": "₹6,824 crore"
+   },
+   {
+    "id": "pbx.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−17.6%"
+   },
+   {
+    "id": "pbt.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "19.0%"
+   },
+   {
+    "id": "pbx.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "17.6%"
+   },
+   {
+    "id": "pbt.prev",
+    "period": "Jun 2026",
+    "display": "₹5,775 crore"
+   },
+   {
+    "id": "pbt.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−3.1%"
+   },
+   {
+    "id": "pbt.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "3.1%"
+   },
+   {
+    "id": "pbx.prev",
+    "period": "Jun 2026",
+    "display": "₹5,369 crore"
+   },
+   {
+    "id": "pbx.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+4.7%"
+   },
+   {
+    "id": "pbx.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "4.7%"
    }
   ]
  },
@@ -463,6 +1086,51 @@
     "display": "₹88.1 crore"
    },
    {
+    "id": "pbt.now",
+    "period": "Sep 2026",
+    "display": "₹5,598 crore"
+   },
+   {
+    "id": "pbt.then",
+    "period": "Sep 2025",
+    "display": "₹6,912 crore"
+   },
+   {
+    "id": "pbt.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−19.0%"
+   },
+   {
+    "id": "pbx.now",
+    "period": "Sep 2026",
+    "display": "₹5,623 crore"
+   },
+   {
+    "id": "pbx.then",
+    "period": "Sep 2025",
+    "display": "₹6,824 crore"
+   },
+   {
+    "id": "pbx.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−17.6%"
+   },
+   {
+    "id": "tax.now",
+    "period": "Sep 2026",
+    "display": "₹1,465 crore"
+   },
+   {
+    "id": "tax.then",
+    "period": "Sep 2025",
+    "display": "₹1,792 crore"
+   },
+   {
+    "id": "tax.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−18.2%"
+   },
+   {
     "id": "np.now",
     "period": "Sep 2026",
     "display": "₹4,168 crore"
@@ -478,19 +1146,144 @@
     "display": "−18.7%"
    },
    {
-    "id": "eps.now",
-    "period": "Sep 2026",
-    "display": "₹3.33"
-   },
-   {
-    "id": "eps.then",
-    "period": "Sep 2025",
-    "display": "₹4.09"
-   },
-   {
-    "id": "eps.chg",
+    "id": "rev.by",
     "period": "Sep 2026 against Sep 2025",
-    "display": "−18.6%"
+    "display": "43.9%"
+   },
+   {
+    "id": "op.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "15.7%"
+   },
+   {
+    "id": "pbt.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "19.0%"
+   },
+   {
+    "id": "pbx.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "17.6%"
+   },
+   {
+    "id": "np.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "18.7%"
+   },
+   {
+    "id": "np.prev",
+    "period": "Jun 2026",
+    "display": "₹4,394 crore"
+   },
+   {
+    "id": "np.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−5.1%"
+   },
+   {
+    "id": "np.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "5.1%"
+   },
+   {
+    "id": "op.prev",
+    "period": "Jun 2026",
+    "display": "₹5,181 crore"
+   },
+   {
+    "id": "op.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+9.0%"
+   },
+   {
+    "id": "op.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "9.0%"
+   },
+   {
+    "id": "rev.prev",
+    "period": "Jun 2026",
+    "display": "₹29,523 crore"
+   },
+   {
+    "id": "rev.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+3.6%"
+   },
+   {
+    "id": "rev.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "3.6%"
+   },
+   {
+    "id": "taxs.now",
+    "period": "Sep 2026",
+    "display": "26.2%"
+   },
+   {
+    "id": "tax.prev",
+    "period": "Jun 2026",
+    "display": "₹1,352 crore"
+   },
+   {
+    "id": "pbt.prev",
+    "period": "Jun 2026",
+    "display": "₹5,775 crore"
+   },
+   {
+    "id": "taxs.prev",
+    "period": "Jun 2026",
+    "display": "23.4%"
+   },
+   {
+    "id": "oi.now",
+    "period": "Sep 2026",
+    "display": "₹507 crore"
+   },
+   {
+    "id": "oi.prev",
+    "period": "Jun 2026",
+    "display": "₹656 crore"
+   },
+   {
+    "id": "oi.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−22.6%"
+   },
+   {
+    "id": "oi.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "22.6%"
+   },
+   {
+    "id": "pbt.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−3.1%"
+   },
+   {
+    "id": "pbt.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "3.1%"
+   },
+   {
+    "id": "exc.prev",
+    "period": "Jun 2026",
+    "display": "₹406 crore"
+   },
+   {
+    "id": "pbx.prev",
+    "period": "Jun 2026",
+    "display": "₹5,369 crore"
+   },
+   {
+    "id": "pbx.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+4.7%"
+   },
+   {
+    "id": "pbx.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "4.7%"
    }
   ]
  },
@@ -499,7 +1292,7 @@
   "block": "howtoread",
   "ask": "The method behind the answer in two to four sentences, from the Glossary or FinLit Learn.",
   "limit": 110,
-  "now": "Operating profit: profit from the core business: revenue minus operating costs, before interest, depreciation, tax and other income. FinLit's P&L shows it this way, which is close to EBITDA. It shows how much the business itself earns, separate from how it is financed. Exceptional items: unusual, one-time gains or losses, such as selling a factory or paying a large fine. They distort comparisons between periods.",
+  "now": "Sales show size, not strength, so see how much of them is kept as operating profit. Interest, depreciation and tax come out after that. Before trusting the last line, check whether a one-off item has bent it.",
   "cells": [
    {
     "id": "rev.now",
@@ -557,98 +1350,49 @@
     "display": "₹88.1 crore"
    },
    {
-    "id": "np.now",
+    "id": "pbt.now",
     "period": "Sep 2026",
-    "display": "₹4,168 crore"
+    "display": "₹5,598 crore"
    },
    {
-    "id": "np.then",
+    "id": "pbt.then",
     "period": "Sep 2025",
-    "display": "₹5,126 crore"
+    "display": "₹6,912 crore"
    },
    {
-    "id": "np.chg",
+    "id": "pbt.chg",
     "period": "Sep 2026 against Sep 2025",
-    "display": "−18.7%"
+    "display": "−19.0%"
    },
    {
-    "id": "eps.now",
+    "id": "pbx.now",
     "period": "Sep 2026",
-    "display": "₹3.33"
+    "display": "₹5,623 crore"
    },
    {
-    "id": "eps.then",
+    "id": "pbx.then",
     "period": "Sep 2025",
-    "display": "₹4.09"
+    "display": "₹6,824 crore"
    },
    {
-    "id": "eps.chg",
+    "id": "pbx.chg",
     "period": "Sep 2026 against Sep 2025",
-    "display": "−18.6%"
-   }
-  ]
- },
- {
-  "slot": "blocks.7.items.0.why",
-  "block": "watch",
-  "ask": "Why this measure will show the next change.",
-  "limit": 24,
-  "now": "It was weaker than a year earlier, so the next figure shows whether that goes on.",
-  "cells": [
+    "display": "−17.6%"
+   },
    {
-    "id": "rev.now",
+    "id": "tax.now",
     "period": "Sep 2026",
-    "display": "₹30,578 crore"
+    "display": "₹1,465 crore"
    },
    {
-    "id": "rev.then",
+    "id": "tax.then",
     "period": "Sep 2025",
-    "display": "₹21,256 crore"
+    "display": "₹1,792 crore"
    },
    {
-    "id": "rev.chg",
+    "id": "tax.chg",
     "period": "Sep 2026 against Sep 2025",
-    "display": "+43.9%"
-   },
-   {
-    "id": "op.now",
-    "period": "Sep 2026",
-    "display": "₹5,645 crore"
-   },
-   {
-    "id": "op.then",
-    "period": "Sep 2025",
-    "display": "₹6,695 crore"
-   },
-   {
-    "id": "op.chg",
-    "period": "Sep 2026 against Sep 2025",
-    "display": "−15.7%"
-   },
-   {
-    "id": "opm.now",
-    "period": "Sep 2026",
-    "display": "18.5%"
-   },
-   {
-    "id": "opm.then",
-    "period": "Sep 2025",
-    "display": "31.5%"
-   },
-   {
-    "id": "opm.chg",
-    "period": "Sep 2026 against Sep 2025",
-    "display": "−13.0 percentage points"
-   },
-   {
-    "id": "exc.now",
-    "period": "Sep 2026",
-    "display": "−₹25.7 crore"
-   },
-   {
-    "id": "exc.then",
-    "period": "Sep 2025",
-    "display": "₹88.1 crore"
+    "display": "−18.2%"
    },
    {
     "id": "np.now",
@@ -666,19 +1410,144 @@
     "display": "−18.7%"
    },
    {
-    "id": "eps.now",
-    "period": "Sep 2026",
-    "display": "₹3.33"
-   },
-   {
-    "id": "eps.then",
-    "period": "Sep 2025",
-    "display": "₹4.09"
-   },
-   {
-    "id": "eps.chg",
+    "id": "rev.by",
     "period": "Sep 2026 against Sep 2025",
-    "display": "−18.6%"
+    "display": "43.9%"
+   },
+   {
+    "id": "op.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "15.7%"
+   },
+   {
+    "id": "pbt.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "19.0%"
+   },
+   {
+    "id": "pbx.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "17.6%"
+   },
+   {
+    "id": "np.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "18.7%"
+   },
+   {
+    "id": "np.prev",
+    "period": "Jun 2026",
+    "display": "₹4,394 crore"
+   },
+   {
+    "id": "np.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−5.1%"
+   },
+   {
+    "id": "np.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "5.1%"
+   },
+   {
+    "id": "op.prev",
+    "period": "Jun 2026",
+    "display": "₹5,181 crore"
+   },
+   {
+    "id": "op.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+9.0%"
+   },
+   {
+    "id": "op.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "9.0%"
+   },
+   {
+    "id": "rev.prev",
+    "period": "Jun 2026",
+    "display": "₹29,523 crore"
+   },
+   {
+    "id": "rev.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+3.6%"
+   },
+   {
+    "id": "rev.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "3.6%"
+   },
+   {
+    "id": "taxs.now",
+    "period": "Sep 2026",
+    "display": "26.2%"
+   },
+   {
+    "id": "tax.prev",
+    "period": "Jun 2026",
+    "display": "₹1,352 crore"
+   },
+   {
+    "id": "pbt.prev",
+    "period": "Jun 2026",
+    "display": "₹5,775 crore"
+   },
+   {
+    "id": "taxs.prev",
+    "period": "Jun 2026",
+    "display": "23.4%"
+   },
+   {
+    "id": "oi.now",
+    "period": "Sep 2026",
+    "display": "₹507 crore"
+   },
+   {
+    "id": "oi.prev",
+    "period": "Jun 2026",
+    "display": "₹656 crore"
+   },
+   {
+    "id": "oi.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−22.6%"
+   },
+   {
+    "id": "oi.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "22.6%"
+   },
+   {
+    "id": "pbt.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−3.1%"
+   },
+   {
+    "id": "pbt.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "3.1%"
+   },
+   {
+    "id": "exc.prev",
+    "period": "Jun 2026",
+    "display": "₹406 crore"
+   },
+   {
+    "id": "pbx.prev",
+    "period": "Jun 2026",
+    "display": "₹5,369 crore"
+   },
+   {
+    "id": "pbx.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+4.7%"
+   },
+   {
+    "id": "pbx.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "4.7%"
    }
   ]
  }
