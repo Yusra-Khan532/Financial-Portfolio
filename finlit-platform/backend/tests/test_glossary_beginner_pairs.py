@@ -113,3 +113,20 @@ def test_a_stop_loss_opens_its_entry_which_gives_the_meaning_only(question):
     assert not service.reads_like_advice(cards.define_card(t)["text"])
     assert not [why for pat, why in CALLS if re.search(pat, " ".join((t["meaning"], t["why"], t["how"])), re.I)]
     assert not re.search(r"\bset it\b|\bbelow normal\b|\byou should\b", t["how"], re.I)
+
+
+def test_the_income_tax_act_2025_wording_of_2717_survives_in_every_copy():
+    # #2717 names section 123 of the Income-tax Act, 2025 in two entries; this branch was rebuilt on it (27 Dec 2026), so none of its text is lost
+    import json, zipfile
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[2]
+    copies = {"backend": (root / "backend/finlit/normalize/glossary_data.json").read_text(encoding="utf-8"),
+              "website": (root / "frontend/src/content/glossary.json").read_text(encoding="utf-8"),
+              "extension": (root / "extension/data/glossary.json").read_text(encoding="utf-8"),
+              "download": zipfile.ZipFile(root / "frontend/public/extension/finlit-extension.zip").read("data/glossary.json").decode("utf-8")}
+    for name, text in copies.items():
+        assert text.count("section 123 of the Income-tax Act, 2025") == 2, name
+        if name in ("backend", "website"):        # the extension carries meanings only, not the "why" line
+            assert "(Section 80C until 31 Mar 2026)" in text, name
+    assert copies["download"] == copies["extension"]
+    assert len(json.loads(copies["extension"])["terms"] if isinstance(json.loads(copies["extension"]), dict) else json.loads(copies["extension"])) == 1287
