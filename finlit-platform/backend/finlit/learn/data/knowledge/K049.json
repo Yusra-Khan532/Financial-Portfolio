@@ -3364,7 +3364,7 @@
   {
    "id": "r43",
    "rule": "Debt index funds and ETFs track an index in which one issuer is at most 15% if AAA, 12.5% if AA and 10% if A or below, where at least 80% is corporate debt; in a mixed index 10%, 8% and 6%, or 15% for AAA securities of public sector undertakings and public financial institutions; no issuer limit in a government securities index. One group is at most 25%, public sector undertakings, public financial institutions and public sector banks apart. The fund itself holds at least eight issuers from a corporate bond index, and its duration stays within 10% of the index.",
-   "instrument": "SEBI circular SEBI/HO/IMD/DOF2/P/CIR/2022/69, para 3; now Master Circular of 20 March 2026, para 4.4 (pages 50 to 57)",
+   "instrument": "SEBI circular SEBI/HO/IMD/DOF2/P/CIR/2022/69, para 2, part I (start: para 3); now Master Circular of 20 March 2026, para 4.4 (pages 50 to 57)",
    "effective": "2022-07-01",
    "source": "pas22",
    "applies_to": "debt ETFs and index funds, existing ones included",
@@ -3373,7 +3373,7 @@
   {
    "id": "r44",
    "rule": "A target maturity index fund or ETF holds no bond that matures after the index's end date. Its duration may differ from the index by 6 months or 10%, whichever is higher, while more than five years are left, and by 3 months or 10% after that.",
-   "instrument": "SEBI circular SEBI/HO/IMD/DOF2/P/CIR/2022/69, para 3; now Master Circular of 20 March 2026, para 4.4",
+   "instrument": "SEBI circular SEBI/HO/IMD/DOF2/P/CIR/2022/69, para 2, part I (start: para 3); now Master Circular of 20 March 2026, para 4.4",
    "effective": "2022-07-01",
    "source": "pas22",
    "applies_to": "target maturity debt ETFs and index funds, existing ones included",
