@@ -91,8 +91,8 @@ def test_line_one_answers_the_question_asked_and_a_near_miss_keeps_the_plain_ans
                  "If yields fall 2%, how much does a bond with a duration of 7 years gain?",       # another condition
                  "If yields fall 1%, how much does a bond with a duration of 3 years gain?",
                  "How much does a gold ETF gain when the rupee falls 1%?"):                        # another subject
-        got = G.general(near, [LEAD, GLANCE], ASKS)                   # never the FAQ as its answer: plain, or shown as another question
-        assert got is None or D.said(got["blocks"][0]["text"], got["cells"]) == G.NEIGHBOUR.format(date="18 Dec 2026"), near
+        got = G.general(near, [LEAD, GLANCE], ASKS)                   # never the FAQ as its answer: plain, or shown as the closest question
+        assert got is None or D.said(got["blocks"][0]["text"], got["cells"]) == G.CLOSEST_QUESTION.format(ask=Q), near
     assert G.general("If yields fall 1%, how much would a bond with a 7 years duration gain?", [LEAD, GLANCE], ASKS) is not None   # reworded
 
 
@@ -173,8 +173,8 @@ def test_an_faq_of_several_pairs_answers_by_the_pair_asked_and_only_that_one():
                      {"q": "How fast is China growing?", "a": "4.5% a year in Jul–Sep 2026."}])
     doc = G.general("How fast is China growing?", [glued, GLANCE], ASKS)
     assert D.said(doc["blocks"][0]["text"], doc["cells"]) == "4.5% a year in Jul–Sep 2026." and "IMF expects" not in D.to_text(doc)
-    other = G.general("How fast is India growing?", [glued, GLANCE], ASKS)            # no pair asks it: shown as another question
-    assert D.said(other["blocks"][0]["text"], other["cells"]) == G.NEIGHBOUR.format(date="18 Dec 2026")
+    other = G.general("How fast is India growing?", [glued, GLANCE], ASKS)            # no pair asks it: shown as the closest question
+    assert D.said(other["blocks"][0]["text"], other["cells"]).startswith('The closest question FinLit answers is: "How fast is ')
 
 
 def _imf(**kw):
@@ -199,10 +199,12 @@ def test_no_answer_but_a_table_naming_the_subject_says_so_and_shows_only_that_ta
 def test_a_table_sharing_only_general_words_is_no_closest_answer():
     for q in ("Is the world economy growing faster than markets expect?",        # growth, world, market only
               "How exposed is the world economy to a slowdown in China?"):       # one word of three
-        assert G.general(q, [OFF, _imf()], []) is None, q
+        got = G.general(q, [OFF, _imf()], [])                                    # plain, or the FAQ as the closest question: never the table
+        assert got is None or D.said(got["blocks"][0]["text"], got["cells"]) == G.CLOSEST_QUESTION.format(ask="How is China's economy doing now?"), q
     bank = {**_imf(), "text": "Policy and regulation", "source": "FinLit Learn: Other Bank > Policy and regulation",
             "rows": [["Measure", "Date"], ["Repo rate raised", "4 Dec 2026"], ["Licence rules", "28 Nov 2025"]]}
-    assert G.general("How is the People's Bank of China easing policy, and what tools does it use?", [OFF, bank], []) is None
+    got = G.general("How is the People's Bank of China easing policy, and what tools does it use?", [OFF, bank], [])
+    assert got is None or ("Other Bank" not in D.to_text(got) and "doesn't hold" not in D.to_text(got))   # never the other bank's table
 
 
 def test_a_table_says_whose_it_is():
@@ -217,15 +219,75 @@ WORLD = {"role": "lead", "kind": "faq", "text": "The IMF expects 3.1% in 2026 an
          "link": "finlitventures.com/learn/economy/global-growth-and-china#faq", "date": "24 Dec 2026"}
 
 
-def test_an_faq_of_another_question_on_the_subject_is_shown_as_that_question_never_as_the_answer():
+def test_an_faq_of_another_question_opens_by_naming_the_closest_question_finlit_answers_then_its_answer():
     doc = G.general("How fast did China's economy grow, and how reliable are the figures?", [WORLD], [])
     assert D.validate(doc) == [] and _kinds(doc) == ["verdict", "scope", "howtoread", "sources"]
-    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == G.NEIGHBOUR.format(date="24 Dec 2026")
-    block = doc["blocks"][2]
-    assert block["title"] == "How fast is China growing?" and "IMF expects" not in D.to_text(doc)    # the nearest pair, made as B7 makes them
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == 'The closest question FinLit answers is: "How fast is China growing?"'
+    block = doc["blocks"][2]                                       # the nearest pair, made as B7 makes them, its answer's words unchanged
+    assert D.said(block["text"], doc["cells"]) == "4.5% a year in Jul–Sep 2026." and "IMF expects" not in D.to_text(doc)
+    assert "doesn't hold" not in D.to_text(doc)                    # no claim about what is not held: true for any label
 
 
-def test_no_neighbour_form_for_a_lead_off_the_subject_or_one_that_is_no_faq():
-    assert G.general("How do Chinese steel exports affect Indian steel prices?", [WORLD], []) is None
+def test_no_closest_question_for_an_faq_naming_what_the_member_did_not_or_a_lead_that_is_no_faq():
+    opala = {**WORLD, "text": "Promoters held 66.51% on 30 Sep 2026, with none pledged.",
+             "source": "FinLit Learn: Glass - Consumer > Questions people ask > Who owns La Opala, and are promoter shares pledged?"}
+    assert G.general("What is the promoter holding, and how much of it is pledged?", [opala], []) is None   # B7's rule 1: another company's FAQ
     fact = {**WORLD, "kind": "fact"}
     assert G.general("How fast did China's economy grow, and how reliable are the figures?", [fact], []) is None
+
+
+# The 40 that lead with the asked question's own FAQ (B7's rerun, the coordinator, 27 Dec 2026)
+
+def _faq(q, text, **kw):
+    return {"role": "lead", "kind": "faq", "text": text, "source": f"FinLit Learn: Central bank meetings > Questions people ask > {q}",
+            "link": "finlitventures.com/learn/central-banks#q", "date": "24 Dec 2026", **kw}
+
+
+LONG_CALENDAR = ("The US Federal Reserve's FOMC meets on 26–27 Jan 2027 and announces on 27 Jan; the ECB's Governing Council meets on 3–4 Feb 2027 "
+                 "and announces on 4 Feb; the RBI's Monetary Policy Committee meets on 3–5 Feb 2027 and announces its decision on the last day, "
+                 "with the minutes two weeks later.")
+
+
+def test_a_first_sentence_over_45_words_is_cut_at_a_clause_and_the_rest_is_read_next_never_inside_a_clause():
+    q = "When is the next RBI MPC, FOMC and ECB meeting?"
+    doc = G.general(q, [_faq(q, LONG_CALENDAR)])
+    assert doc is not None and D.validate(doc) == []
+    line = D.said(doc["blocks"][0]["text"], doc["cells"])
+    assert len(line.split()) <= G.LINE_ONE and line.endswith(".")
+    assert line[:-1] in LONG_CALENDAR and LONG_CALENDAR.startswith(line[:-1])      # whole clauses from the start, cut at a semicolon
+    rest = " ".join(D.said(x.get("text") or "", doc["cells"]) + " ".join(D.said(i["claim"], doc["cells"]) for i in x.get("items") or [])
+                    for x in doc["blocks"][1:] if x["kind"] in ("howtoread", "points"))
+    assert "the minutes two weeks later" in rest                                    # nothing of the answer is dropped
+
+
+def test_a_cut_never_leaves_a_claim_without_its_condition():
+    claim = ("Gains on listed shares are taxed at 12.5% above ₹1.25 lakh a year once held for over 12 months, and the rate applies to units of "
+             "equity funds and business trusts too, as set in the July 2024 budget and kept since")
+    cond = "except where the shares were bought before 31 Jan 2018, whose gains are measured from that day's price under the grandfathering rule."
+    assert G._cut(claim + "; " + cond) == ("", "")          # the only cut would leave the claim without its "except": 64 words, no line one
+    w, x, z = " ".join(["w"] * 30), " ".join(["x"] * 10), " ".join(["z"] * 20)
+    assert G._cut(f"{w}; {x} if y; {z}.") == (f"{w}; {x} if y.", f"{z.capitalize()}.")    # a clause keeps its own "if"
+    assert G._cut(f"{w}; but only {x}; {z}.")[0] != f"{w}."                               # never cut before "but only"
+
+
+def test_with_no_clean_cut_a_sentence_stands_whole_up_to_60_words_else_no_line_one():
+    s50 = " ".join(["word"] * 49) + " end."
+    assert G._cut(s50) == (s50, "")
+    assert G._cut(" ".join(["word"] * 70) + ".") == ("", "")
+
+
+def test_a_one_word_first_sentence_is_read_with_the_next():
+    q = "How concentrated is the cement industry?"
+    doc = G.general(q, [_faq(q, "Very. The top five companies hold most of the listed capacity in FinLit's data of 17 Dec 2026. Smaller ones "
+                                "sell in their own regions.")])
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]).startswith("Very. The top five companies hold")
+
+
+def test_a_formula_under_the_asked_question_s_own_heading_leads_and_an_escaped_source_reads_the_same():
+    q = "How is the price-to-earnings ratio worked out?"
+    f = {"role": "lead", "kind": "formula", "text": "The price-to-earnings ratio is the share price divided by the earnings per share.",
+         "source": f"FinLit Learn: Valuation basics &gt; Questions people ask &gt; {q}", "link": "finlitventures.com/learn/valuation#q-pe",
+         "date": "24 Dec 2026"}
+    assert G._heading(f["source"]) == q and G._page(f) == "Valuation basics"
+    doc = G.general(q, [f])
+    assert doc is not None and D.said(doc["blocks"][0]["text"], doc["cells"]).startswith("The price-to-earnings ratio is")

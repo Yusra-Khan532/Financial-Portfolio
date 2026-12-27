@@ -23,12 +23,16 @@ def sort_one(question, pieces):
     doc = G.general(question, pieces, [])
     if doc is not None:
         first = D.said(doc["blocks"][0]["text"], doc["cells"])
-        kind = "neighbour" if first == G.NEIGHBOUR.format(date=first.rsplit("as of ", 1)[-1].rstrip(".")) else \
+        kind = "closest-question" if first.startswith(G.CLOSEST_QUESTION.split("{")[0]) else \
             "closest" if first.startswith("FinLit doesn't hold a direct answer") else "document"
         return kind, _lead_of(pieces), doc
     lead = next((p for p in pieces if isinstance(p, dict) and p.get("role") == "lead"), None)
     if lead is None:
         return "plain-off", "no lead piece", None
+    how, _ = G.faq_lead(question, lead)
+    if how == "off":
+        return "faq-off", f"the FAQ names what the question does not: {', '.join(G.names_other(question, G._heading(lead.get('source') or '')))} " \
+                          f"[{_lead_of(pieces)}]", None
     on = G.on_subject(question, lead)
     head = G._heading(lead.get("source") or "") or "(no heading)"
     if on:
@@ -51,7 +55,7 @@ def main(argv):
         print(f"{qid} | {kind} | {v['question']} | {why}")
         if doc is not None and "--docs" in argv:
             print("    " + D.to_text(D.with_sources(doc)).replace("\n", "\n    "))
-    print(" ".join(f"{k} {counts[k]}" for k in ("document", "closest", "neighbour", "plain-on", "plain-off")), f"of {sum(counts.values())}")
+    print(" ".join(f"{k} {counts[k]}" for k in ("document", "closest", "closest-question", "faq-off", "plain-on", "plain-off")), f"of {sum(counts.values())}")
 
 
 if __name__ == "__main__":
