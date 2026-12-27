@@ -302,7 +302,7 @@ async def test_a_night_with_no_packs_is_recorded_as_skipped_never_as_empty_resul
 
 def test_the_client_reports_an_export_with_nothing_to_compute_as_skipped(monkeypatch, capsys):
     sent = []
-    monkeypatch.setattr(client, "fetch_export", lambda base, key, task, rid: {"task": "own-writer", "packs": [], "asOf": None, "nothing": "no packs to write"})
+    monkeypatch.setattr(client, "fetch_export", lambda base, key, task, rid, sleep=None: {"task": "own-writer", "packs": [], "asOf": None, "nothing": "no packs to write"})
     monkeypatch.setattr(client, "post", lambda base, key, task, rid, payload, sleep=None: sent.append(payload) or {"status": "recorded"})
     assert client.run("own-writer", "github", None, 20, env={"OFFLOAD_SECRET": KEY}) == 0
     assert [p["status"] for p in sent] == ["skipped"] and sent[0]["error"] == "no packs to write"
