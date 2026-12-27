@@ -316,6 +316,21 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             if levels is None:
                 return None
             return seo.render_sector_page(base, key, levels, await theme_pages(request.app) or {}) if key in levels else seo.not_found(base)
+        if p.startswith("discover/") and p[len("discover/"):] in seo.discover_looked_up():    # its lists, filing groups and call topics
+            from .discovery import api as discover
+            view, _, key = p[len("discover/"):].partition("/")
+            levels = await discover.sector_pages(request.app)
+            if view == "calls":
+                calls = await discover.topic_pages(request.app)
+                if not calls["companies"]:
+                    return None             # no call read yet: the page says so itself
+                return seo.render_topic(base, key, calls["topics"][key], levels or {}) if key else seo.render_calls(base, calls)
+            if levels is None:
+                return None
+            if view == "sectors":
+                return seo.render_sectors_view(base, levels)
+            groups = await discover.group_pages(request.app) or {}
+            return seo.render_group(base, key, groups[key], levels) if key else seo.render_changes(base, groups)
         if seo.LEARN_DOC.match(p):      # task #640: a Learn doc, only while it is published (and the learn_docs switch is on)
             from .learn.site import seo_page
             return await seo_page(request, base, p)
@@ -434,6 +449,19 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         def kept_sectors():
             return tuple((p[len("discover/"):], d) for p, d in last.items() if p.startswith(("discover/sectors/", "discover/industries/")))
 
+        async def read_views():                   # its other views, filing groups and call topics that may be indexed, each dated by its newest document
+            from .discovery import api as discover
+            levels, groups, calls = await discover.sector_pages(request.app) or {}, await discover.group_pages(request.app) or {}, await discover.topic_pages(request.app)
+            out = [(f"changes/{k}", seo._day(g["latest"][0][0]) if g["latest"] else None) for k, g in groups.items() if seo.group_indexed(g)]
+            out += [("changes", max((d for _, d in out if d), default=None))] if out else []
+            if levels:
+                out.append(("sectors", max((d for d in (seo._day(s["to"]) for s in levels.values()) if d), default=None)))
+            topics = [(f"calls/{k}", seo._day(t["to"])) for k, t in calls["topics"].items() if seo.group_indexed(t)]
+            return tuple(out + topics + ([("calls", seo._day(calls["newest"]))] if topics else []))
+
+        def kept_views():
+            return tuple((k, last[f"discover/{k}"]) for k in sorted(seo.discover_looked_up()) if f"discover/{k}" in last)
+
         async def read_houses():                  # task #921: the fund houses' pages, from the list those pages read
             from . import fundhouses
             return tuple(await fundhouses.held(request.app))
@@ -474,10 +502,11 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         learn = await part("learn", read_learn, kept_learn)
         themes = await part("themes", read_themes, lambda: tuple(sitemapdays.under(last, "discover/themes/")))
         sectors = await part("sectors", read_sectors, kept_sectors)
+        views = await part("discover views", read_views, kept_views)
         from . import content_dates
         base = base_of(request)
         return json.dumps(seo.sitemap_set(base, seo.sitemap_rows(base, companies, datetime.now(timezone.utc).date(), letters, funds, journal, learn, etfs,
-                                                                 ipos, stories, content_dates.dated(), houses, years, themes, sectors))), missed
+                                                                 ipos, stories, content_dates.dated(), houses, years, themes, sectors, views))), missed
 
     async def sitemap_new(request: Request, last: Optional[str], days_try_s: float) -> str:
         """Build the sitemap and keep it: an hour when it is whole, SITEMAP_AGAIN_S when a page type could not be read. The last good copy is replaced by
@@ -576,7 +605,7 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         if r is None:
             return FileResponse(index, headers=headers)
         if r.robots == "noindex":
-            headers["X-Robots-Tag"] = "noindex, nofollow"
+            headers["X-Robots-Tag"] = "noindex, follow" if r.follow else "noindex, nofollow"
         return Response(seo.inject(shell_text(), r), status_code=r.status, media_type="text/html", headers=headers)
 
     async def share_picture(request: Request, p: str) -> Response:

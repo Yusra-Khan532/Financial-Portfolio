@@ -73,20 +73,20 @@ async def _kept_board(app: Any) -> Tuple[bytes, bytes]:
 Pages = Dict[str, Dict[str, Any]]
 
 
-async def _page_figures(app: Any, build: bool) -> Tuple[Optional[Pages], Optional[Pages]]:
-    """(board.theme_pages, board.sector_pages) from the kept board, worked out once per built board. None when the board holds no company (its data is
+async def _page_figures(app: Any, build: bool) -> Tuple[Optional[Pages], Optional[Pages], Optional[Pages]]:
+    """(board.theme_pages, board.sector_pages, board.group_pages) from the kept board, worked out once per built board. None when the board holds no company (its data is
     not there: a page then has no figure to state). `build` False: never builds a board; the last ones this process worked out, or None."""
     from . import board
     from ..hotcache import CACHE
     last = getattr(app.state, "discover_pages", None)
     kept = (await _kept_board(app)) if build else CACHE.peek(await _board_key(app, "board"), stale=True)
     if not kept:
-        return last[1] if last else (None, None)
+        return last[1] if last else (None, None, None)
     body = kept[0]
     if last is None or last[0] is not body:
         def work():
             b = json.loads(body)
-            return (board.theme_pages(b), board.sector_pages(b)) if b.get("rows") else (None, None)
+            return (board.theme_pages(b), board.sector_pages(b), board.group_pages(b)) if b.get("rows") else (None, None, None)
         last = app.state.discover_pages = (body, await asyncio.to_thread(work))
     return last[1]
 
@@ -99,6 +99,18 @@ async def theme_pages(app: Any, build: bool = True) -> Optional[Pages]:
 async def sector_pages(app: Any, build: bool = True) -> Optional[Pages]:
     """The sector and industry pages' own figures (/discover/sectors/..., /discover/industries/<slug>)."""
     return (await _page_figures(app, build))[1]
+
+
+async def group_pages(app: Any) -> Optional[Pages]:
+    """The filing groups' own figures (/discover/changes/<key>)."""
+    return (await _page_figures(app, True))[2]
+
+
+async def topic_pages(app: Any) -> Dict[str, Any]:
+    """The Earnings calls view's and its topics' own figures (sources.topic_pages), read once per data version and kept like the board."""
+    from . import sources
+    from ..hotcache import CACHE
+    return await CACHE.get(await _board_key(app, "topics"), BOARD_TTL, lambda: sources.topic_pages(app.state.store), stale=BOARD_STALE)
 
 
 @router.get("/board")
