@@ -304,9 +304,11 @@ def test_a_document_must_claim_every_bank_question_whose_home_it_is(monkeypatch)
 
 def test_the_register_carries_the_288_primary_bank_questions_once_each():
     # 290 less DEA-06 and MFD-22, whose homes are the concept docs B93 and B91 on main, guarded by test_learn_concepts (coordinator,
-    # 24 Dec 2026): K092 links to B93 for application and allotment, K062 to B91 for SIP against lump sum
+    # 24 Dec 2026): K092 links to B93 for application and allotment, K062 to B91 for SIP against lump sum.
+    # ETF-15, MAC-15 and PRT-05 belong to AI-CONTENT's Learn pages (coordinator, 27 Dec 2026); K022 and K165 link to them. They are
+    # answered elsewhere, not dropped.
     homes = [b for r in knowledge.registry() for b in (r.get("bank_primary") or "").split()]
-    assert len(homes) == len(set(homes)) == 288 and not {"DEA-06", "MFD-22"} & set(homes)
+    assert len(homes) == len(set(homes)) == 285 and not {"DEA-06", "MFD-22", "ETF-15", "MAC-15", "PRT-05"} & set(homes)
     assert knowledge.primaries("K062") == ["MFD-21", "PFT-02"] and knowledge.primaries("K084") == []
 
 
