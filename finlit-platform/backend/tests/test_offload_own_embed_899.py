@@ -133,7 +133,7 @@ def test_the_client_log_holds_counts_only_never_a_piece(monkeypatch):
     export = {"task": ET.TASK, "asOf": "2026-12-22", "model": MODEL["version"], "modelSha256": SHA,
               "items": [{"id": "SECRETPIECE#x~1", "sha": "0" * 16, "c": "FinLit Learn: Banks", "t": "Deposits grew"}]}
     posted = []
-    monkeypatch.setattr(client, "fetch_export", lambda base, key, task, rid: export)
+    monkeypatch.setattr(client, "fetch_export", lambda base, key, task, rid, sleep=None: export)
     monkeypatch.setattr(client, "post", lambda base, key, task, rid, payload, sleep=None: posted.append(payload) or {"status": "stored", "rows": 1})
     monkeypatch.setitem(client.COMPUTE, ET.TASK, lambda e: R.compute(e, encoder=FakeEncoder()))
     buf = io.StringIO()

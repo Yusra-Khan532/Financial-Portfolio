@@ -51,6 +51,7 @@ from . import companies, pages, quota, routing, service, tools
 from .gateway import MemberGateway
 from . import nodata   # 21 Dec 2026: FinLit keeps no analysts' estimates (the fixed reply)
 from . import memory   # task #349 PR 2: question memory (stores what was asked; changes no answer)
+from . import carryover   # OWN-AI (M9/M10 C1 to C3): a follow-up takes the subject of the member's last question (behind ASK_EXPLAIN)
 from . import ownwriter   # task #814 (F6): the most-asked questions (bank ids only)
 from . import shapedcards   # the qualitative shape (24 Dec 2026): a shaped card reports its own answer level
 from . import mine     # task #349 PR 4: how the member is linked to the company (holdings, funds, ETFs, watchlists, alerts)
@@ -357,13 +358,31 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     v2 = (body.variant == "v2") if (body.variant and is_admin) else await variant.answer_v2_on(request.app.state.store.pool)
     # Which engine writes this answer (ask/engine.py): the Console's switch, a member kept on one engine; never one without its key.
     cfg = await engines.setting(store.pool)
-    spent = await engines.spent_today(store.redis) if cfg.get("budgets") else None     # a daily budget per engine (Console), at most every 30 s
+    spent = await engines.spent_today(store.redis, store.pool)      # today's spend per engine (Console budgets), at most every 30 s; None: unreadable
+    if spent is not None and not await engines.seed(store.redis, store.pool):
+        spent = None                    # the day's spend vanished from Redis and could not be restored from ask_cost_log: fails closed
+    cap_redis = None if (is_admin and body.engine) else store.redis     # an administrator's own engine check is not capped (W1)
+    holds: List[Tuple[Any, ...]] = []   # this answer's reservations (keys, held, cost, engine, model), given back once its cost is recorded
     # "route": the engine by the kind of question (ask/routing.py); a card summary is a company question
     qtypes = (["company"] if kind == "summary" else routing.classify(question, bool(body.symbol))) if cfg.get("mode") == "route" else None
     eng = engines.choose(st, cfg, ctx.user_id, body.engine if is_admin else None, qtypes=qtypes, spent=spent) or "claude"
     # W1 (docs/finlit-ai/ANSWER-PIPELINE.md section 4): the daily budget is a hard cap. Every engine with a key at its cap: FinLit's own data
     # answers until midnight, without a model (an administrator who asks one engine on purpose is not capped, as choose() allows)
+    # The cap fails closed (26 Dec 2026): no budget set (0 or empty), the spend unreadable, or the engine's budget or the all-engines total used
+    # up stops the writer too (engines.cap_reason). Decided here, before the answer cards (B3's depth gate reads over_cap), and with the answers
+    # already running and room for this question's first request counted, read fresh (engines.headroom), so a budget that is full a moment
+    # before the writer would start opens the card gate instead of failing at the reservation.
     over_cap = not (is_admin and body.engine) and engines.capped(st, cfg, spent)
+    cap_why = (engines.cap_reason(st, cfg, spent) or "budget") if over_cap else None
+    if not over_cap and not (is_admin and body.engine) and engines.keys(st).get(eng) and not engines.price_known(engines.model_of(eng, st, cfg)):
+        over_cap, cap_why = True, "no_price"     # the cap is only as right as the price table: a model with no price never answers
+    if not over_cap and not (is_admin and body.engine) and engines.keys(st).get(eng):
+        # room for this question's first request at its own level (the coordinator, 26 Dec 2026: not the heaviest answer; each later request
+        # is topped up before it is sent, ask/meter.py)
+        lvl = body.depth if body.depth in depth.LEVELS else "standard"
+        cap_why = await engines.headroom(store.redis, cfg, eng, engines.request_usd(engines.model_of(eng, st, cfg), engines.RESERVE_INPUT,
+                                                                                     depth.max_tokens(lvl, st)))
+        over_cap = cap_why is not None
     if checking:
         body = body.model_copy(update={"fresh": True})          # a test question: the full answer, never "since you last asked"
     # Task #781 (D18): "remember that ...", "forget ...", "what do you remember about me?" keep, delete or list the member's own facts, at once,
@@ -506,8 +525,26 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     # answers outright (define, compare, a documented question, a doc's section, a company's figures) is answered from them at once, every line
     # with its source; no model, no question of the month used. A follow-up, a "Go deeper" (depth deep) or a test question goes to the written answer.
     # The coordinator's decision (22 Dec 2026): the finlit-own head-to-head asks with `cards`, so it measures what a member receives (card first).
-    cd = await card_lookup(request, st, store, ctx, body, question) if kind == "question" and wn is None and not body.history \
-        and (not checking or body.cards) and body.depth != "deep" else None
+    # The depth gate (B3's A1 finding; the coordinator's decision (B), 26 Dec 2026): under Detailed (depth "deep") the written answer is wanted, so
+    # a card answers only when the written answer cannot run (no key, outside AI off for answers, the daily cap reached, no written answers on
+    # the plan). The owner's M9 run was on Detailed with no writer: every question skipped the cards and got the bare data rung.
+    no_writer = no_key or local or over_cap or cap <= 0
+    # OWN-AI (the coordinator's decision, 24 Dec 2026; behind ASK_EXPLAIN): a chat's later questions are looked up like a first one, with the
+    # subject a follow-up borrows (carryover, resolved once here and reused by the no-model answers); a question back goes out before any card,
+    # a card that repeats the previous answer (a "Go deeper" asks the same question again) or opens the company explainer only on a borrowed
+    # subject is not served. Switch off: a follow-up never gets a card, as before.
+    carried_q, carried_back = question, None
+    if kind == "question" and wn is None and body.history and explainswitch.on():
+        cgw = gateway_of(request, st, ctx)
+        try:
+            carried_q, carried_back = await carried(request, cgw, question, body)
+        finally:
+            await cgw.aclose()
+    cd = await card_lookup(request, st, store, ctx, body, carried_q) if kind == "question" and wn is None \
+        and (not body.history or (explainswitch.on() and not carried_back)) and (not checking or body.cards) \
+        and (body.depth != "deep" or no_writer) else None
+    if cd is not None and body.history:
+        cd = carryover.card_fits(cd, question, carried_q, body.history)
     if cd is not None:
         # Task #875 (22 Dec 2026, the coordinator for the owner): a delivered card is one of the month's questions on a plan that has them (Combined,
         # Gold, Platinum); Free and the one-area plans keep cards uncounted; a used-up month still gets the card, with the renew note, uncounted.
@@ -547,7 +584,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         n_f = await used_safe(store.pool, ctx.user_id, month, kind) if cap > 0 else 0
         # Task #875: on a plan with questions (no key, or local mode), FinLit's data answer is one of them when delivered; Free keeps it uncounted
         return data_answer(request, st, ctx, body, question, kind, cap, n_f, month,
-                           "free_plan" if cap <= 0 else "local_mode" if local else "no_key" if no_key else "own_data" if own else "budget",
+                           "free_plan" if cap <= 0 else "local_mode" if local else "no_key" if no_key else "own_data" if own else cap_why or "budget",
                            ladder.FREE_NOTE if cap <= 0 else "", checking=checking, upgrade=cap <= 0, count=cap > 0,
                            whats_new=wn if wn and wn.get("companies") and cap > 0 else None)
     early = await since_lookup(request, st, store, ctx, body, question) if kind == "question" and wn is None else None
@@ -690,7 +727,13 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 await emit(event, data)
 
         again = messages + [{"role": "assistant", "content": result["text"]}, {"role": "user", "content": service.stance_retry_note(problems) + notes.CLEAN_REWRITE}]
-        r2 = await engines.answer(result.get("engine") or eng, st, cfg, gw, again, quiet, None, st.ask_effort, client_for, allow_fallback=False)
+        try:
+            r2 = await engines.answer(result.get("engine") or eng, st, cfg, gw, again, quiet, None, st.ask_effort, client_for, allow_fallback=False,
+                                      redis=cap_redis, pool=store.pool, holds=holds)
+        except engines.Capped:              # the daily cap: the rewrite may not start; the first text was not a stance, as on a rewrite that is not one
+            log.warning("ask summary: the rewrite may not start (the daily cap)")
+            await emit("replace", {"text": ""})
+            return {**result, "text": "", "unfit": True}
         usage = {k: (result.get("usage") or {}).get(k, 0) + (r2.get("usage") or {}).get(k, 0) for k in set(result.get("usage") or {}) | set(r2.get("usage") or {})}
         merged = {**r2, "tools": list(result.get("tools") or []) + list(r2.get("tools") or []), "calls": list(result.get("calls") or []) + list(r2.get("calls") or []),
                   "usage": usage}
@@ -747,7 +790,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
 
         again = messages + [{"role": "assistant", "content": text}, {"role": "user", "content": growth.retry_note(wrong) + notes.CLEAN_REWRITE}]
         try:
-            r2 = await engines.answer(result.get("engine") or eng, st, cfg, gw, again, quiet, None, st.ask_effort, client_for, allow_fallback=False)
+            r2 = await engines.answer(result.get("engine") or eng, st, cfg, gw, again, quiet, None, st.ask_effort, client_for, allow_fallback=False,
+                                    redis=cap_redis, pool=store.pool, holds=holds)
         except Exception:
             log.exception("ask: the growth rewrite failed; the checked figure is added under the first answer")
             r2 = {"text": "", "stop": "failed"}
@@ -798,7 +842,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         note = disclosed.retry_note(hits, [r["text"] for k, r in got if k in kinds_hit])
         again = messages + [{"role": "assistant", "content": text}, {"role": "user", "content": note + notes.CLEAN_REWRITE}]
         try:
-            r2 = await engines.answer(result.get("engine") or eng, st, cfg, gw, again, quiet, None, st.ask_effort, client_for, allow_fallback=False)
+            r2 = await engines.answer(result.get("engine") or eng, st, cfg, gw, again, quiet, None, st.ask_effort, client_for, allow_fallback=False,
+                                    redis=cap_redis, pool=store.pool, holds=holds)
         except Exception:
             log.exception("ask: the not-disclosed rewrite failed; the pages that name the terms are added under the first answer")
             r2 = {"text": "", "stop": "failed"}
@@ -1000,7 +1045,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             pre.update(messages=copy.deepcopy(messages), cards=[(card_tool, {"symbol": s}, g) for s, g in zip(want[:READ_FIRST], got)] + extra_reads,
                        named=named, want=want, page=page)
             result = await engines.answer(eng, st, cfg, gw, messages, emit, prefetched, effort, client_for, budget=budget, spent=spent, max_tokens=room,
-                                          on_failure=heard)
+                                          on_failure=heard, redis=cap_redis, pool=store.pool, holds=holds)
             if kind == "summary":
                 result = await stance_checked(result, messages, gw, emit)
             else:
@@ -1032,6 +1077,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                         yield sse("ping", {})
             done_ = task.result()
             result, want = done_["result"], done_["want"]
+            state["result"] = result
         except Exception as e:                  # every engine failed (ask/engine.py tried the stand-ins): the no-model rungs answer below
             why = fails[0] if fails else ladder.reason_of(e)
             if ladder.reason_of(e) == "failed":
@@ -1060,26 +1106,65 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 why = "working_note"
                 log.warning("ask: %s for %s ended as a working note only (stop=%s, %s words)", kind, body.symbol, result.get("stop"),
                             len((result.get("text") or "").split()))
+        if err is not None and why in engines.CAP_REASONS and kind == "question" and wn is None and not body.history:
+            # The daily cap (26 Dec 2026, the coordinator): the budget passed the check above but the reservation was refused when the writer
+            # would start (answers running at once filled it, or the spend became unreadable). The member gets the answer card the card gate
+            # would have given, never the bare figures line; with no card, the no-model answer below. Not counted (given back), like it.
+            try:
+                cd_late = await card_lookup(request, st, store, ctx, body, question)
+            except Exception:
+                log.warning("ask: the answer card after the daily cap could not be read", exc_info=True)
+                cd_late = None
+            if cd_late is not None:
+                await gw.aclose()
+                await ladder.count(store.redis, why, "card", checking=checking)
+                await served(store, "computed", checking, card=1, card_ms=int((time.monotonic() - started) * 1000))
+                if took:
+                    await give_back_safe(store, ctx.user_id, month, kind, owed)
+                    state["returned"] = True
+                state["delivered"] = True
+                yield sse("replace", {"text": cd_late["text"]})
+                yield sse("done", {"disclaimer": service.disclaimer_for("company" if cd_late["kind"] in ("figures", "compare") else
+                                                                        (cd_late.get("subject") or {}).get("kind")),
+                                   "sources": cd_late.get("sources") or [], "pages": cd_late.get("pages") or [], "engine": cards.ENGINE,
+                                   "label": cards.LABEL, "card": cd_late["kind"], "level": cd_late.get("level") or shapedcards.level_of(cd_late),
+                                   "reason": why, "counted": False,
+                                   **({"followups": list(cd_late["followups"])} if cd_late.get("followups") else {}),
+                                   **({"parts": cd_late["parts"]} if cd_late.get("parts") else {}),
+                                   **({"check": {"style": "v2" if v2 else "v1", "engine": cards.ENGINE, "model": None, "kind": None,
+                                                 "card": cd_late["kind"], "stop": "card", "usage": {}, "reason": why}} if checking else {})})
+                return
         if err is not None or why in ("unfit", "declined", "slow", "empty", "working_note"):
             reads = memory.tool_results_of(pre.get("messages") or [], pre.get("cards") or [])
             who = list(pre.get("want") or early_want())
             try:
-                fb = await ladder.no_model(gw, question, named=who, reads=reads)
+                # OWN-AI (M9/M10 C1 to C3; behind ASK_EXPLAIN): a follow-up with no subject of its own takes the member's last one
+                asked, back = await carried(request, gw, question, body)
+                fb = ({"rung": "clarify", "text": back, "calls": [], "tools": [], "pages": []} if back
+                      else await ladder.no_model(gw, asked, named=who, reads=reads))
             finally:
                 await gw.aclose()
             rung = fb["rung"]
-            await ladder.count(store.redis, why or "failed", rung, checking=checking)
-            await ladder.count_topic(store.redis, fb, checking=checking)
-            await served(store, "fallback", checking)
+            # B7's review of #2640: a question back is no failed answer, here as in data_answer (served "clarify", engine "clarify", never in
+            # ask:failed, #873's clarify rule); given back like every other answer without written words
+            asked_back = rung == "clarify"
+            if asked_back:
+                await served(store, "clarify", checking)
+            else:
+                await ladder.count(store.redis, why or "failed", rung, checking=checking)
+                await ladder.count_topic(store.redis, fb, checking=checking)
+                await served(store, "fallback", checking)
+            fb_engine = "clarify" if asked_back else ladder.engine_of(rung)
             if took:
                 await give_back_safe(store, ctx.user_id, month, kind, owed)
                 state["returned"] = True
             state["delivered"] = True
             yield sse("replace", {"text": fb["text"]})
             yield sse("done", {"disclaimer": service.disclaimer_for((subject or {}).get("kind")), "sources": sorted(set(fb["tools"])), "pages": fb["pages"],
-                               "engine": ladder.engine_of(rung), "fallback": rung, "reason": why or "failed", "counted": False,
+                               "engine": fb_engine, "fallback": rung, "reason": why or "failed", "counted": False,
                                **shaped_done(fb),
-                               **({"check": {"style": "v2" if v2 else "v1", "engine": ladder.engine_of(rung), "model": None, "kind": None, "stop": "fallback",
+                               **({"check": {"style": "v2" if v2 else "v1", "engine": fb_engine, "model": None, "kind": None,
+                                             "stop": "clarify" if asked_back else "fallback",
                                              "usage": {}, "fallback": rung, "reason": why, **shaped_check(fb)}} if checking else {})})
             return
         await gw.aclose()
@@ -1188,6 +1273,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                                          **({"figureCheck": figcheck.public(fc)} if fc else {})}})
             return
         await record(store, result, ctx=ctx, kind=kind, qtypes=done_.get("kinds"), seconds=time.monotonic() - started, first_seconds=first)
+        state["recorded"] = True
+        await engines.release_holds(store.redis, holds)      # the cost is in the day's spend now: the reservations go
         await served(store, "fresh", figures=m["figures"], cited=m["citedFigures"])
         personal = any(t.startswith("get_my_") for t in result["tools"])
         # "aligned with the web pages" (task #218): the FinLit pages this answer read, as links under it; the companies read before the model started count first
@@ -1233,7 +1320,12 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                            **({"figureCheck": figcheck.public(fc)} if fc and fc.get("figures") else {}),
                            **({"trace": trace} if trace else {})})
 
-    state = {"delivered": False, "returned": False}
+    state: Dict[str, Any] = {"delivered": False, "returned": False, "recorded": False, "result": None}
+
+    async def close_holds() -> None:
+        """The daily cap: an answer whose cost record() did not write (not shown, a test question, the member left, an error) still cost
+        money: each finished attempt's cost added to the day's spend as "extra", then its reservations given back."""
+        await engines.release_holds(store.redis, holds, store.pool, unrecorded=not state["recorded"])
 
     async def guarded() -> AsyncIterator[bytes]:
         """Task #312: a summary the member did not receive is given back: the client left (Stop, a closed page) or the stream was cut (a deploy)
@@ -1250,6 +1342,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 asyncio.get_running_loop().create_task(repeat.finished(store.redis, rkey, state["delivered"] or state["returned"], rowner))
             if rkey and state["delivered"] and not state["returned"]:     # task #875: a same-day replay of this answer is free for this member
                 asyncio.get_running_loop().create_task(repeat.mark_paid(store.redis, rkey, ist_today()))
+            if holds:
+                asyncio.get_running_loop().create_task(close_holds())
 
     return StreamingResponse(guarded(), media_type="text/event-stream", headers={**STREAM_HEADERS})
 
@@ -1399,6 +1493,7 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
         yield sse("status", {"text": "Reading what is new in your companies" if whats_new else "Reading FinLit's data"})
         gw = gateway_of(request, st, ctx)
         try:
+            back = None
             if whats_new:
                 named = []
                 wn_asked = whatsnew.reads(whats_new)
@@ -1408,9 +1503,11 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
             elif kind == "summary":
                 named = [body.symbol] if body.symbol else []
             else:
+                # OWN-AI (M9/M10 C1 to C3; behind ASK_EXPLAIN): a follow-up with no subject of its own takes the member's last one, in brackets
+                asked, back = await carried(request, gw, question, body) if kind == "question" else (question, None)
                 try:
                     # every company named, up to the ladder's card reads (OWN-AI, #873 M6-04: 2 left the third of three out)
-                    named = list(await asyncio.wait_for(companies.named_in(gw, question, ladder.CARD_READS), DATA_NAMED_SECONDS))
+                    named = list(await asyncio.wait_for(companies.named_in(gw, asked, ladder.CARD_READS), DATA_NAMED_SECONDS))
                 except Exception:
                     named = []
                 if not named and body.symbol and not routing.off_company(question):
@@ -1418,10 +1515,12 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
             phrase = clarify.unanchored(question, named, body.symbol) if kind == "question" and not body.history and not whats_new else None
             if whats_new:
                 pass        # answered above, from the member's own companies
+            elif back:      # two companies the member's last question named, and "its": asked back once, never guessed
+                fb = {"rung": "clarify", "text": back, "pages": [], "tools": []}
             elif phrase:    # COM-31: "this stock" with no company named and no company's page: ask which, never guess (no model, not counted)
                 fb = {"rung": "clarify", **clarify.which_one(phrase), "tools": []}
             else:
-                fb = await ladder.no_model(gw, question, named=named, intro=ladder.DATA_INTRO_NO_MODEL)
+                fb = await ladder.no_model(gw, question if kind == "summary" else asked, named=named, intro=ladder.DATA_INTRO_NO_MODEL)
         finally:
             await gw.aclose()
         if fb["rung"] == "clarify":
@@ -1455,12 +1554,13 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
 def shaped_done(fb: Dict[str, Any]) -> Dict[str, Any]:
     """The explained shape's extras on a FinLit-data answer (ask/explain.py, ASK_EXPLAIN on): done.followups for the panel's chips (#2584) and
     done.parts for the panel and the graders, exactly as the card answers send them. Empty when the answer was not shaped. Pure: tested."""
-    return {**({"followups": list(fb["followups"])} if fb.get("followups") else {}), **({"parts": fb["parts"]} if fb.get("parts") else {})}
+    return {**({"followups": list(fb["followups"])} if fb.get("followups") else {}), **({"parts": fb["parts"]} if fb.get("parts") else {}),
+            **({"level": fb["level"]} if fb.get("level") else {})}      # the company explainer's own level (a full answer, judged as one)
 
 
 def shaped_check(fb: Dict[str, Any]) -> Dict[str, Any]:
     """done.check's copy of the follow-ups, which the graders' explains check reads (the shape library's followups_of). Pure: tested."""
-    return {"followups": list(fb["followups"])} if fb.get("followups") else {}
+    return {**({"followups": list(fb["followups"])} if fb.get("followups") else {}), **({"level": fb["level"]} if fb.get("level") else {})}
 
 
 def answer_subject(kind: str, question: str, early: Optional[Dict[str, Any]], symbol: Optional[str], wn: Optional[Dict[str, Any]]) -> Dict[str, str]:
@@ -1547,6 +1647,16 @@ async def local_summary(request: Request, st, store, ctx: Ctx, symbol: str, cap:
         yield sse("done", {"disclaimer": service.disclaimer_for("company"), "sources": ["get_finlit_prism"], "pages": [{"to": f"/prism/{symbol}", "label": f"FinLit Prism report: {symbol}"}],
                            "engine": prism_local.ENGINE, "label": prism_local.LABEL, "counted": False})
     return StreamingResponse(out(), media_type="text/event-stream", headers={**STREAM_HEADERS})
+
+
+async def carried(request: Request, gw: Any, question: str, body: "AskIn") -> Tuple[str, Optional[str]]:
+    """carryover.carry_in for this request, resolved once: the card lookup and the no-model answers reuse the same result."""
+    hit = getattr(request.state, "ownai_carried", None)
+    if hit is not None and hit[0] == question:
+        return hit[1]
+    got = await carryover.carry_in(gw, question, body.history)
+    request.state.ownai_carried = (question, got)
+    return got
 
 
 async def card_lookup(request: Request, st, store, ctx: Ctx, body: AskIn, question: str) -> Optional[Dict[str, Any]]:
@@ -1726,6 +1836,11 @@ async def record(store, result: Dict[str, Any], ctx: Any = None, kind: str = "qu
     """Daily totals for the Console (questions, tokens, dollars): the cost of FinLit AI can be watched without the providers' dashboards. Kept in
     all and per engine (ask:usage:<day>:claude / :openai / :perplexity, with the model that answered; spent_micro is the day's cost in millionths
     of a dollar, which the daily budgets read), and one row per answer in ask_cost_log (Console > FinLit AI > Cost)."""
+    # the daily cap (the coordinator, 26 Dec 2026): the durable row first, then the Redis counter, so a Redis restart between the two makes a
+    # restore from ask_cost_log (engines.seed) count this answer twice at most, never miss it
+    if ctx is not None and getattr(store, "pool", None) is not None:
+        await engines.log_cost(store.pool, result, str(ctx.user_id) if getattr(ctx, "user_id", None) else None, getattr(ctx, "plan", None), kind,
+                               qtypes, seconds, first_seconds)
     try:
         day = datetime.now(service.IST).date().isoformat()
         u = result["usage"]
@@ -1743,11 +1858,17 @@ async def record(store, result: Dict[str, Any], ctx: Any = None, kind: str = "qu
             if result.get("fellBack"):
                 p.hincrby(f"ask:usage:{day}:{eng}", "fell_back", 1)
             await p.execute()
+        counted = True
     except Exception:   # nosec B110 - a counter must never break an answer
-        pass
-    if ctx is not None and getattr(store, "pool", None) is not None:
-        await engines.log_cost(store.pool, result, str(ctx.user_id) if getattr(ctx, "user_id", None) else None, getattr(ctx, "plan", None), kind,
-                               qtypes, seconds, first_seconds)
+        counted = False
+    if not counted:
+        # the daily cap (26 Dec 2026): the day's spend in Redis missed this answer, so its marks go and the next check restores the spend from
+        # ask_cost_log (engines.seed); if Redis cannot even do this, the next check cannot read it either and nothing outside starts
+        try:
+            for k in (f"ask:usage:{day}:{e}" for e in engines.ENGINES):
+                await store.redis.hdel(k, engines.SEED_FIELD)
+        except Exception:   # nosec B110 - see above
+            log.warning("ask: today's spend could not be marked for a restore after a failed counter write")
 
 
 
