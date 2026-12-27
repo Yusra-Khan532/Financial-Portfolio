@@ -365,8 +365,7 @@ def _lead(subject: str, heading: str, call: _Call, said_by: str, top: Optional[D
 @D.finished
 def company(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
     """The document, or None when the question does not ask what the management said, or nothing at all is held for the company."""
-    from .answerplan import _SAID as PLANNED               # a question the planner gives this type is answered, its subject read or "general"
-    subject = asked(question) or ("general" if PLANNED.search(question or "") else None)
+    subject = asked(question)                              # a "management" plan that asked() does not take gives no document (ANSWER-FORMAT)
     if subject is None:
         return None
     sections, words, heading = _subject(subject)
@@ -424,7 +423,8 @@ def company(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
         claim = _first_sentence(p["point"], 14) if p["point"] else ""
         if claim and not D.typed_figure(claim) and claim not in {i["claim"] for i in items}:      # a figure of theirs stays inside a quote
             plain = D.words_in(p["quote"], {}) <= 80 and not D.typed_figure(p["quote"])
-            items.append({"claim": claim, "meaning": f"\u201c{p['quote']}\u201d" if plain else "Their words, with figures, are on the page given in the source.",
+            _, by = _who(p["name"], role, short, bool(p.get("opening")))
+            items.append({"claim": claim, "meaning": f"\u201c{p['quote']}\u201d ({by})" if plain else f"Their words, with figures, are on the page given in the source ({by}).",
                           "about": "said", "detail": True, "source": d.source(f"{name}: earnings call transcript", date=call.filed, page=p["page"], link=call.link)})
     fig = _figures(d, who)
     if fig:
@@ -481,8 +481,7 @@ async def build(gw: Any, pool: Any, sym: str, question: str, levels: Sequence[st
     article (answersend._calls), the Concall Monitor's cards (the results call and its quarter) and the promise tracker's claims; None when the
     question is not one of these or nothing is held. Validation and sources are added by answersend.build."""
     from . import answersend as A
-    from .answerplan import _SAID as PLANNED
-    if asked(question) is None and not PLANNED.search(question or ""):
+    if asked(question) is None:
         return None
     c = await A._company(gw, sym, pool, levels=levels)
     c["call"] = (await A._calls(pool, [sym])).get(sym)

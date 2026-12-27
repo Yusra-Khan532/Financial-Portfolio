@@ -140,6 +140,10 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         behind = None
     if behind and not answerplan.elsewhere(question):      # what makes its ROE, how long customers take to pay, its cash, how it earns
         plan = {"type": "held", "blocks": (), "sides": ("", "")}
+    # what the management said (ask/answersaid.py, task #938): asked() widens the planner's "management" to capex funding, volume or price, share;
+    # a question the plan gives to results, overview, advice or measure stays theirs
+    if len(named) < 2 and (named or page_symbol) and (plan is None or plan["type"] == "management") and answersaid.asked(question):
+        plan = {"type": "management", "blocks": (), "sides": ("", "")}
     if plan is None or len(named) > answercompare.MOST or plan["type"] not in FILLED or (plan["type"] == "move" and not (MOVE_ON and named)):
         return None
     page = ""

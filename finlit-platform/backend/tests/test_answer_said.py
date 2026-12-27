@@ -166,3 +166,14 @@ def test_a_transcript_is_listed_once_by_each_page_cited_never_again_without_a_pa
     doc = S.company(who(), "What did management say about demand on the last earnings call?")
     items = blocks(doc, "sources")[0]["items"]
     assert all(x.get("page") for x in items if x["link"] == LINK)
+
+
+def test_the_planner_hands_over_capex_volume_and_share_questions_and_keeps_its_own():
+    """ANSWER-FORMAT's hook: asked() widens a missing or "management" plan; a question the plan gives to another type stays there."""
+    from finlit.ask import answerplan
+    for q in ("What is Kappa's capex plan and how is it funded?", "Is Kappa's growth coming from volume or price?"):
+        p = answerplan.plan(q, ["company"], named=1)
+        assert (p is None or p["type"] == "management") and S.asked(q)
+    # market share is the planner's "report" (FinLit's own industry reports): it stays there
+    assert answerplan.plan("Is Kappa gaining or losing market share?", ["company"], named=1)["type"] == "report"
+    assert answerplan.plan("What went well and what did not in Kappa's latest results?", ["company"], named=1)["type"] != "management"
