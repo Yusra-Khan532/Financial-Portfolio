@@ -31,6 +31,7 @@ READ_PER_RUN = 160           # letters downloaded and read in one run at most
 MAX_TRIES = 3
 LETTER_PAGES = 3             # a schedule or recording letter is one or two pages; the call's date is on the first
 PPT_DAYS = 14                # task #432 rework: each company's newest presentation filed in the last two weeks has its text kept ahead of a summary
+RELABEL_PER_RUN = 30         # task #938: stored letters whose quarter label does not fit their date, read again per run at most
 PPT_PER_RUN = 25             # presentations downloaded and kept in one run at most (about 4 s each)
 SOURCE = "The company's own filings with NSE (Analysts / Institutional Investor Meet / Con. Call Updates, Investor Presentation)"
 
@@ -122,6 +123,38 @@ async def keep_presentation(store, row: Dict[str, Any], pages_of=_pages) -> Dict
     return {"pages": len(pages), "why": None}
 
 
+RELABEL_SQL = ("SELECT link, symbol, kind, title, filed, call_date, quarter FROM concall_docs "   # nosec B608 - fixed fragments; values bound
+               "WHERE status = 'read' AND quarter IS NOT NULL AND kind <> 'presentation' {only}ORDER BY filed DESC")
+
+
+async def _relabel(store, t0: float, max_minutes: float, symbols: Optional[Sequence[str]], pages_of) -> Tuple[int, int]:
+    """Task #938: the letters read before the quarter-fit rule whose stored label does not fit their date (`parse.fits`) are read again, a few
+    each run, newest first, and only their quarter is written: the one the rule now reads, or none. A letter the exchange does not give again
+    loses its label (a wrong quarter is never kept). Nothing else on the row changes; each change is logged with the old label, so it can be
+    undone. Returns (labels that do not fit, found before this run's reads; how many were written)."""
+    async with store.pool.acquire() as conn:
+        rows = [dict(r) for r in await conn.fetch(RELABEL_SQL.format(only="AND symbol = ANY($1::text[]) " if symbols else ""),
+                                                  *([list(symbols)] if symbols else []))]
+    misfits = [r for r in rows if not P.fits(r["quarter"], r["call_date"] or r["filed"], r["call_date"] is not None)]
+    if misfits:
+        log.info("concall: %d stored quarter labels do not fit their call's date; reading up to %d again", len(misfits), RELABEL_PER_RUN)
+    todo = misfits[:RELABEL_PER_RUN]
+    n = 0
+    for row in todo:
+        if time.monotonic() - t0 > max_minutes * 60:
+            break
+        v = await read_one(store, row, pages_of)
+        q = v.get("quarter") if v["status"] == "read" else None
+        if not P.fits(q, row["call_date"] or row["filed"], row["call_date"] is not None):
+            q = None
+        async with store.pool.acquire() as conn:
+            await conn.execute("UPDATE concall_docs SET quarter = $2 WHERE link = $1", row["link"], q)
+        log.info("concall: relabel %s %s call %s filed %s: quarter %s -> %s (%s)", row["symbol"], row["link"], row["call_date"], row["filed"],
+                 row["quarter"], q, v["status"])
+        n += 1
+    return len(misfits), n
+
+
 async def run(store, limit: int = READ_PER_RUN, max_minutes: float = 20.0, symbols: Optional[Sequence[str]] = None, pages_of=_pages) -> Dict[str, Any]:
     """The `concalls` job: new filings in, then the unread letters read (newest first), within the run's limits."""
     t0 = time.monotonic()
@@ -143,6 +176,7 @@ async def run(store, limit: int = READ_PER_RUN, max_minutes: float = 20.0, symbo
                 json.dumps(v.get("audio") or []), json.dumps(v.get("links") or []))
         done += v["status"] == "read"
         failed += v["status"] != "read"
+    misfits, relabelled = await _relabel(store, t0, max_minutes, symbols, pages_of)
     kept = not_kept = 0
     if time.monotonic() - t0 <= max_minutes * 60:
         async with store.pool.acquire() as conn:
@@ -159,7 +193,7 @@ async def run(store, limit: int = READ_PER_RUN, max_minutes: float = 20.0, symbo
             not_kept += v["pages"] is None
     async with store.pool.acquire() as conn:
         left = await conn.fetchval("SELECT count(*) FROM concall_docs WHERE status IN ('pending', 'failed') AND tries < $1", MAX_TRIES)
-    return {"status": "ok", "added": added, "read": done, "notRead": failed, "left": int(left or 0), "presentationsKept": kept,
+    return {"status": "ok", "added": added, "read": done, "quarterMisfits": misfits, "relabelled": relabelled, "notRead": failed, "left": int(left or 0), "presentationsKept": kept,
             "presentationsNotKept": not_kept, "minutes": round((time.monotonic() - t0) / 60, 1)}
 
 
@@ -180,7 +214,9 @@ class Call:
         if cur is None or d["filed"] > cur["filed"]:
             self.docs[k] = d
         self.time = self.time or d.get("call_time")
-        self.quarter = self.quarter or d.get("quarter")
+        ref = self.day or d.get("call_date")
+        if not self.quarter and P.fits(d.get("quarter"), ref or d["filed"], ref is not None):   # task #938: a label that does not fit is never shown
+            self.quarter = d.get("quarter")
         self.earnings = self.earnings or bool(d.get("earnings"))
 
 
