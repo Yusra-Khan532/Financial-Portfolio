@@ -491,7 +491,9 @@ def _names(text: str) -> set:
         w = m.group(0).removesuffix("'s").removesuffix("’s").strip("'-")
         if re.fullmatch(r"[A-Z][A-Z&]+s", w):
             w = w[:-1]                                              # NBFCs: the acronym NBFC
-        if not w or w.lower() in ("india", "indian", "i") or (w.lower() in _STOP and not w.isupper()) or w.lower()[:3] in _MONTHS_DAYS:
+        # a letter standing alone is no name (CTY-JP-03's typo "carry F trade"; "I" was the one case before); one closing "80C" or "80D" is
+        lone = len(w) < 2 and not (m.start() and text[m.start() - 1].isalnum())
+        if not w or lone or w.lower() in ("india", "indian") or (w.lower() in _STOP and not w.isupper()) or w.lower()[:3] in _MONTHS_DAYS:
             continue
         low = w.lower()
         out.add(_NAME_OF.get(low) or _NAME_OF.get(low.rstrip("s")) or low.rstrip("s") if w.isupper() else _NAME_OF.get(low) or low)

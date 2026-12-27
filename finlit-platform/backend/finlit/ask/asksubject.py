@@ -115,6 +115,7 @@ def _before(question: str, word: str, term: Tuple[str, ...]) -> bool:
 def subject(question: str) -> Subject:
     """The question's subject: its Glossary term's words (all must stand), else a name it gives, else its three rarest content words that are
     no general word (any one may stand); empty for none. Pure apart from the Glossary and the Learn pack: tested."""
+    question = _STRAIT.sub("Taiwan", question or "")      # CTY-TW-04: "cross-strait tensions" are Taiwan's, never the word "cross"
     term = _glossary_term(question)
     freq = _frequency()
     rarest = min((w for w in words(question) if w.lower() not in GENERAL and len(w) > 2 and not w.isdigit()),
@@ -179,7 +180,11 @@ def speaks_of_question(text: str, question: str, subj: "Subject") -> bool:
 def places(text: str) -> set:
     """The countries (or the world) a text names."""
     toks = re.findall(r"[A-Za-z]+", (text or "").replace("’", "'"))
-    return {PLACES[t.lower()] for t in toks if t.lower() in PLACES and (t.lower() != "us" or t == "US")}
+    got = {PLACES[t.lower()] for t in toks if t.lower() in PLACES and (t.lower() != "us" or t == "US")}
+    return got | ({"taiwan", "china"} if _STRAIT.search(text or "") else set())   # CTY-TW-04: "cross-strait" names Taiwan and China
+
+
+_STRAIT = re.compile(r"\bcross[- ]strait\b|\btaiwan strait\b", re.I)
 
 
 def place_clash(question: str, text: str) -> bool:
@@ -200,7 +205,8 @@ def a_part_for_the_whole(question: str, asked: str) -> bool:
         head, mod = qw[k], qw[k - 1]
         if not qraw[k - 1].islower():                     # a name or acronym before the noun ("VCB policy rate") is no part of it
             continue
-        if len(head) > 4 and head not in GENERAL and mod not in _STOP and mod not in GENERAL and len(mod) > 2 and head in aw:
+        # a stop word ("affect") is no head noun (CTY-TW-04: "tensions affect" is no part of "Taiwan affect")
+        if len(head) > 4 and head not in GENERAL and head not in _STOP and mod not in _STOP and mod not in GENERAL and len(mod) > 2 and head in aw:
             j = aw.index(head)
             if j and aw[j - 1].lower() != mod and aw[j - 1] not in _STOP and mod not in [x.lower() for x in aw]:
                 return True
