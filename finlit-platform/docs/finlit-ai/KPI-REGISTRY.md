@@ -350,3 +350,15 @@ From the BRSR audit (45 of 48 right):
 - **A row under one label is never taken by another.** A fatalities label with no row of its own no longer takes the LTIFR table's row.
 
 The bracketed negative percentage ("(3.05%)") was already read with its sign. NIVABUPA's positive figures came from an older reader version, and `insurance-results-4` reads that filing again.
+
+## Another period never stands in a quarter's cell (27 Dec 2026)
+
+A withdrawal uncovered an AI-read "LTM DEAL WINS, $ MILLION … 4,270" shown as Tech Mahindra's Q2 FY27 deal wins. So `kpireg/periods.py` names the period words: LTM, TTM, last twelve months, trailing or rolling twelve months / four quarters, YTD, nine months, H1/H2, half year, six months.
+
+- **Where the words count:** in the figure's own label, or in its head of periods with the column labels removed (columns like "H1 FY27" are skipped as before), or in the table's title just above.
+- **Where the rule applies:** where the presentation and results readers keep a figure, and at the one door at read time (`service._figure_withdrawn`, used by `withdraw`, `shown` and `ask/kpis`). The door also covers AI-read rows hidden under a shown figure.
+- **Exceptions:**
+  - Attrition and book-to-bill are defined over the last twelve months, and their basis says "last twelve months".
+  - "Annualised" and "not annualised" only describe how a quarter's figure is written, for NIM, credit cost, RoA, RoE and RoNW. A half-year or trailing figure of those is still another period.
+- **Near misses that never trigger:** "the first half of the quarter", "H1N1", "FY27 guidance", "rolling stock".
+- **Measured:** no right figure lost over the 362 measurable live values.

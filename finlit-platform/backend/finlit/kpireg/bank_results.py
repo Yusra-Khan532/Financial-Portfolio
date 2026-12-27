@@ -419,6 +419,10 @@ def read_table(pages: Sequence[Any], filed: Optional[date], labels: Sequence[Lab
                 m = pat.search(ln)
                 if not m or (skip and skip(kpi, ln, (m, mode))):
                     continue
+                from .periods import label_of, other_period
+                if (why := other_period(label_of(ln), kpi)):
+                    drop(f"{kpi}: another period ({why})")
+                    break
                 rest = _ORDINAL.sub(" ", _DATE_IN_LINE.sub(" ", _wordless(ln[m.end():])))
                 if _sentence(rest, len(cols)):
                     drop(f"{kpi}: a sentence, not a row")

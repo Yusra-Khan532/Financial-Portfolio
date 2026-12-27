@@ -926,7 +926,7 @@ def _shown(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     hidden here too, so the report pages, the answers and the member routes never show it (the model's TMPV monthly offtake). Pure."""
     from ..kpireg.service import _figure_withdrawn       # lazy: kpireg imports this module
     return [r for r in rows if not _figure_withdrawn({"symbol": r.get("symbol"), "kpi": r.get("measure"), "period_end": r.get("period_end"),
-                                                      "value": r.get("value_std")})]
+                                                      "value": r.get("value_std"), "period": r.get("period"), "quote": r.get("quote")})]
 
 
 async def for_company(conn: Any, symbol: str, periods: int = 6) -> Dict[str, Any]:
