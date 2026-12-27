@@ -1,0 +1,135 @@
+"""The WHAT MANAGEMENT SAID answer (ask/answersaid.py; task #938, the coordinator, 27 Dec 2026). Every transcript, card and figure here is made up
+(no filing text: the 24 Dec rule); the shapes follow the transcripts FinLit holds (a cover letter, a management list with roles, "Name:" turns)."""
+from __future__ import annotations
+
+from finlit.ask import answerdoc as D
+from finlit.ask import answersaid as S
+
+LINK = "https://nsearchives.nseindia.com/corporate/KAPPA_04112026_Transcript.pdf"
+PAGES = [
+    "Kappa Foods Limited. Sub: Transcript of the Earnings Call for the quarter ended 30th September, 2026.",
+    "Kappa Foods Limited Q2 FY27 Earnings Conference Call. MANAGEMENT: Ms. Asha Rao - Chief Executive Officer & Managing Director "
+    "Mr. Vikram Sen - Chief Financial Officer Moderator: Good evening and welcome.",
+    "Asha Rao: Thank you. Rural demand picked up again this quarter, helped by a good monsoon and higher crop prices. We see both urban and "
+    "rural markets growing at this moment. Our exports to the Middle East grew in double digits. Analyst One: Can you talk about pricing?",
+    "Vikram Sen: We took a price increase of about 3% in the quarter. Volumes grew 6% on a year earlier, so growth came mostly from volume. "
+    "On the capex front, the new plant of 500 crores will be funded entirely from internal accruals and should start in Q4 FY27.",
+]
+ARTICLE = {"sections": {
+    "demand": [{"point": "Rural demand picked up again, helped by a good monsoon and higher crop prices.", "page": 3,
+                "quote": "Rural demand picked up again this quarter, helped by a good monsoon and higher crop prices."},
+               {"point": "Exports to the Middle East grew in double digits.", "page": 3, "quote": "Our exports to the Middle East grew in double digits."}],
+    "margins": [{"point": "A price increase of about 3% was taken; volumes grew 6%.", "page": 4,
+                 "quote": "We took a price increase of about 3% in the quarter."}],
+    "capex": [{"point": "The new plant of Rs 500 crore is funded from internal accruals and should start in Q4 FY27.", "page": 4,
+               "quote": "On the capex front, the new plant of 500 crores will be funded entirely from internal accruals"}],
+}}
+CARD = {"date": "2026-10-28", "quarter": "Q2 FY27", "resultsCall": True, "transcript": {"doc": {"link": LINK, "filed": "2026-11-04", "pages": 4}}}
+FIN = {"meta": {"statement": "consolidated"}, "quarterly": {"pl": {"periods": ["Q2 FY26", "Q1 FY27", "Q2 FY27"],
+                                                                    "periodEnds": ["2025-09-30", "2026-06-30", "2026-09-30"],
+                                                                    "rows": {"revenue": [1000.0, 1050.0, 1090.0], "net_profit": [100.0, 104.0, 110.0]}}}}
+
+
+def who(call=True, cards=(CARD,), fin=FIN, claims=None):
+    return {"symbol": "KAPPA", "name": "Kappa Foods", "short": "Kappa", "fin": fin, "lender": False,
+            "call": {"link": LINK, "filed": "2026-11-04", "article": ARTICLE, "pages": PAGES} if call else None, "cards": list(cards), "claims": claims or []}
+
+
+def blocks(doc, kind):
+    return [b for b in doc["blocks"] if b["kind"] == kind]
+
+
+def test_which_questions_it_answers():
+    assert S.asked("What did management say about demand on the last earnings call?") == "demand"
+    assert S.asked("What is Kappa's capex plan and how is it funded?") == "capex"
+    assert S.asked("Is Kappa's growth coming from volume or price?") == "volprice"
+    assert S.asked("Is Kappa gaining or losing market share?") == "share"
+    assert S.asked("What did the CEO say on the call?") == "general"
+    assert S.asked("What is Kappa's revenue?") is None and S.asked("Is demand for steel rising?") is None
+
+
+def test_line_one_says_what_was_said_by_whom_when_and_why_then_whole_quotes_with_speaker_date_and_page():
+    doc = S.company(who(), "What did management say about demand on the last earnings call?")
+    assert D.validate(doc) == []
+    lead = blocks(doc, "verdict")[0]["text"]
+    assert lead.startswith("On the call of 28 Oct 2026 (Q2 FY27), Kappa's chief executive and managing director said that rural demand picked up again")
+    assert "monsoon" in lead and D.words_in(lead, {}) <= 45                     # the reason the call gives
+    q = blocks(doc, "quote")[0]["items"]
+    assert 1 <= len(q) <= 2 and q[0]["text"] == "Rural demand picked up again this quarter, helped by a good monsoon and higher crop prices."
+    assert q[0]["speaker"] == "Asha Rao, chief executive and managing director; the call of 28 Oct 2026 (Q2 FY27), page 3"
+    src = {s["id"]: s for s in blocks(doc, "sources")[0]["items"]}
+    assert src[q[0]["source"]]["page"] == 3 and src[q[0]["source"]]["link"] == LINK
+
+
+def test_the_companys_own_split_and_the_quarters_figures_sit_beside_what_was_said():
+    doc = S.company(who(), "What did management say about demand on the last earnings call?")
+    pts = blocks(doc, "points")[0]["items"]
+    assert any(p["about"] == "abroad" and "Exports" in p["claim"] for p in pts)  # India and abroad, as the company splits it
+    fig = next(p for p in pts if p["about"] == "figures")
+    assert fig["claim"].startswith("Revenue in Q2 FY27:") and "does not grade" in fig["meaning"]
+    assert doc["cells"]["rev.now"]["value"] == 1090.0
+
+
+def test_volume_or_price_says_the_split_when_given_and_says_none_when_not():
+    doc = S.company(who(), "Is Kappa's growth coming from volume or price?")
+    assert D.validate(doc) == []
+    assert "gave no split" not in blocks(doc, "verdict")[0]["text"]              # page 4 gives both: a 3% price rise, 6% volume growth
+    quiet = dict(ARTICLE["sections"])
+    quiet["margins"] = []
+    w = who()
+    w["call"] = {**w["call"], "article": {"sections": quiet}, "pages": PAGES[:3]}
+    doc = S.company(w, "Is Kappa's growth coming from volume or price?")
+    assert blocks(doc, "verdict")[0]["text"].startswith("On the call of 28 Oct 2026 (Q2 FY27), Kappa's") and "gave no split between volume and price" in blocks(doc, "verdict")[0]["text"]
+
+
+def test_capex_and_its_funding_quote_the_whole_sentence_never_a_cut_one():
+    doc = S.company(who(), "What is Kappa's capex plan and how is it funded?")
+    assert D.validate(doc) == []
+    q = blocks(doc, "quote")[0]["items"][0]
+    assert q["text"] == "On the capex front, the new plant of 500 crores will be funded entirely from internal accruals and should start in Q4 FY27."
+    assert q["speaker"].startswith("Vikram Sen, chief financial officer; ")
+
+
+def test_a_subject_the_whole_transcript_never_touches_is_said_so():
+    doc = S.company(who(), "What did management say about market share?")
+    assert D.validate(doc) == []
+    assert blocks(doc, "verdict")[0]["text"] == "The call of 28 Oct 2026 doesn't mention market share: FinLit searched the whole transcript it holds."
+
+
+def test_a_call_not_read_says_so_with_the_filing_and_what_is_held_instead():
+    card = {"date": "2026-11-05", "quarter": "Q2 FY27", "resultsCall": True, "transcript": {"doc": {"link": LINK, "filed": "2026-11-07", "pages": 1}}}
+    doc = S.company(who(call=False, cards=(card,)), "What did management say about demand?")
+    assert D.validate(doc) == []
+    assert blocks(doc, "verdict")[0]["text"] == ("FinLit hasn't read Kappa Foods' call of 5 Nov 2026: the filing holds only a cover letter pointing to the "
+                                                 "company's site.")
+    assert blocks(doc, "points")[0]["items"][0]["claim"].startswith("Revenue in Q2 FY27:")
+    assert S.company(who(call=False, cards=(), fin=None), "What did management say about demand?") is None
+
+
+def test_the_guidance_table_gives_by_when_with_a_year_and_what_was_reported_since():
+    claims = [{"link": LINK, "point": "Revenue growth of 10-12% for FY27", "quote": "we expect revenue growth of 10 to 12 percent", "metric": "revenue_growth",
+               "low": 10.0, "high": 12.0, "period": "FY27", "verdict": "not reported yet"},     # not about capex: left out of a capex answer
+              {"link": LINK, "point": "Capex of Rs 200 crore in FY27 for debottlenecking", "quote": "capex of about 200 crores this year", "metric": None,
+               "low": None, "high": None, "period": "FY27", "verdict": "not reported yet"},
+              {"link": LINK, "point": "Capex of Rs 500 crore for the new plant", "quote": "the new plant of 500 crores", "metric": None,
+               "low": None, "high": None, "period": "Q4 FY27", "verdict": "not measured"},
+              {"link": LINK, "point": "Margins to improve", "quote": "margins should improve", "metric": "opm", "low": None, "high": None,
+               "period": None, "verdict": "not measured"}]                          # no period with a year: left out
+    doc = S.company(who(claims=claims), "What is Kappa's capex plan and how is it funded?")
+    assert D.validate(doc) == []
+    t = blocks(doc, "table")
+    assert len(t) == 1 and [r["cells"]["when"]["text"] for r in t[0]["rows"]] == ["FY27", "Q4 FY27"]
+    # the company's figures are cells sourced to the transcript, never typed: "Capex of {m0_0} in FY27 ..." with m0_0 = Rs 200 crore
+    assert [r["cells"]["measure"]["text"] for r in t[0]["rows"]] == ["Capex of {m0_0} in FY27 for debottlenecking", "Capex of {m1_0} for the new plant"]
+    assert (doc["cells"]["m0_0"]["value"], doc["cells"]["m0_0"]["unit"], doc["cells"]["m1_0"]["value"]) == (200.0, "inr_cr", 500.0)
+    src = {x["id"]: x for x in blocks(doc, "sources")[0]["items"]}
+    assert src[doc["cells"]["m0_0"]["source"]]["link"] == LINK
+    assert [r["cells"]["since"]["text"] for r in t[0]["rows"]] == ["not reported yet", "not measured by FinLit's figures"]
+
+
+def test_the_companys_words_stay_its_own_and_follow_ups_are_ones_finlit_answers():
+    doc = S.company(who(), "What did management say about demand on the last earnings call?")
+    lead = blocks(doc, "verdict")[0]["text"]
+    assert "Kappa's chief executive and managing director said" in lead and "FinLit" not in lead
+    assert [f["text"] for f in blocks(doc, "followups")[0]["items"]] == [
+        "What went well and what did not in Kappa's latest results?", "What are Kappa's strengths and risks?", "How has Kappa changed over the last five years?"]

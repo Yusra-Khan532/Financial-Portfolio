@@ -1,0 +1,400 @@
+"""The WHAT MANAGEMENT SAID answer (task #938, the coordinator, 27 Dec 2026; ANSWER-PRESENTATION.md type "management": quote, table, points).
+
+"What did management say about demand on the last earnings call?", "the capex plan and how it is funded", "is growth from volume or price",
+"is it gaining or losing share": line one is what was said on the asked subject, by whom (the role) and on which date, with the reason where the
+call gives one; then at most two quotes, word for word and whole sentences, each with its speaker, call date and page; a table where figures were
+given (guidance: the measure, what was said, by when, and what was reported since); beside it what FinLit's own figures show for the same quarter
+(the statement stays the company's, the figure is the filing's; never a judgement of the claim); and what was not said, only after the whole
+transcript FinLit holds was searched.
+
+Where the words come from, in order: the checked article of the newest call transcript (pagecards.last_call: each point in management's words with
+its quote verified on its page), then the transcript's own pages for the whole sentence and the speaker, then the promise tracker's claims
+(promises.for_symbol) for what was reported since. A call FinLit hasn't read gives "FinLit hasn't read ..." with the filing's link and one line of what
+FinLit does hold. Nothing here reads a file or asks a model. Pure: tests/test_answer_said.py."""
+from __future__ import annotations
+
+import re
+from datetime import date
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+from . import answerdoc as D
+from . import answerfill as F
+
+# (key, how a question names the subject, the article's sections that speak of it, words a sentence on it holds, heading)
+SUBJECTS: Tuple[Tuple[str, "re.Pattern[str]", Tuple[str, ...], "re.Pattern[str]", str], ...] = (
+    ("volprice", re.compile(r"\bvolumes?\b.{0,40}\bprices?\b|\bprices?\b.{0,40}\bvolumes?\b|\b(?:organic|inorganic)\b|\bacquisitions?\b.{0,30}\bgrowth\b", re.I),
+     ("demand", "margins", "overview", "guidance"), re.compile(r"\bvolumes?\b|\bpric(?:e|es|ing)\b|\bacquisitions?\b|\binorganic\b", re.I), "volume and price"),
+    ("share", re.compile(r"\bmarket share\b|\b(?:gain\w*|los\w*|lost) (?:market )?share\b|\bshare (?:gain|loss)\b", re.I),
+     ("demand", "segments", "overview"), re.compile(r"\bmarket share\b|\bshare\b", re.I), "market share"),
+    ("capex", re.compile(r"\bcapex\b|\bcapital (?:expenditure|spending|spend)\b|\bexpansion\b|\bnew (?:plant|capacity)\b|\bcapacity\b|\bfund(?:ed|ing)\b", re.I),
+     ("capex", "guidance", "overview"), re.compile(r"\bcapex\b|\bcapital expenditure\b|\bcapacit(?:y|ies)\b|\bexpan\w+\b|\binvest\w*\b|\bfund\w*\b|\baccruals?\b|\bborrow\w*\b|\bdebt\b", re.I),
+     "capex and its funding"),
+    ("demand", re.compile(r"\bdemand\b|\brural\b|\burban\b|\bconsumption\b|\border (?:book|inflow|pipeline)s?\b|\bvolumes?\b", re.I),
+     ("demand", "overview", "guidance", "segments"), re.compile(r"\bdemand\b|\brural\b|\burban\b|\bconsumption\b|\border (?:book|inflow|pipeline)s?\b|\bvolumes?\b", re.I), "demand"),
+    ("margins", re.compile(r"\bmargins?\b|\bcosts?\b|\binflation\b", re.I), ("margins", "guidance"),
+     re.compile(r"\bmargins?\b|\bcosts?\b|\binflation\b|\bebitda\b", re.I), "margins and costs"),
+    ("guidance", re.compile(r"\bguidance\b|\boutlook\b|\bexpect\w*\b|\btarget\w*\b", re.I), ("guidance", "overview"),
+     re.compile(r"\bguid\w+\b|\boutlook\b|\bexpect\w*\b|\btarget\w*\b", re.I), "outlook"),
+)
+_SAID = re.compile(r"\b(?:management|ceo|cfo|chairman|md|con-?call|concall|earnings call|the call)\b.*\b(?:say|said|saying|guid\w*|comment\w*|talk\w*|told|spoke)\b|"
+                   r"\bwhat did .{1,60} (?:say|tell)\b|\bmanagement (?:commentary|guidance)\b", re.I)
+_ON_ITS_OWN = re.compile(r"\bhow (?:is|was|will) .{0,40}\b(?:capex|expansion)\b.{0,30}\bfund\w*\b|\bcapex plan\b|"
+                         r"\b(?:volume|price)\b.{0,20}\bor\b.{0,20}\b(?:price|volume|acquisitions?)\b|\b(?:gaining|losing) (?:market )?share\b", re.I)
+# the splits a company itself draws (the coordinator: a demand answer keeps the company's own split, urban and rural, India and abroad)
+SPLITS = (("rural", re.compile(r"\brural\b", re.I)), ("urban", re.compile(r"\burban\b", re.I)),
+          ("abroad", re.compile(r"\b(?:international|overseas|exports?|abroad|global)\b", re.I)), ("India", re.compile(r"\b(?:domestic|India)\b")))
+QUOTE_WORDS = 45                 # a quote on Auto: whole sentences, at most about this many words; a longer one goes to the detail
+QUOTES = 2
+MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+_ROLE_WORDS = (("chief executive", re.compile(r"\bchief executive\b|\bCEO\b", re.I)), ("managing director", re.compile(r"\bmanaging director\b|\bMD\b", re.I)),
+               ("chairman", re.compile(r"\bchair(?:man|person)\b", re.I)), ("chief financial officer", re.compile(r"\bchief financial\b|\bCFO\b|\bfinance director\b", re.I)),
+               ("chief operating officer", re.compile(r"\bchief operating\b|\bCOO\b", re.I)), ("executive director", re.compile(r"\bexecutive director\b", re.I)))
+_TURN = re.compile(r"(?<![@\w.])((?:M[rs]s?\.?\s+|Dr\.?\s+)?[A-Z][a-z]+(?:\s+[A-Z][a-z.]+){0,3}):\s")
+_NOT_PEOPLE = {"Moderator", "Operator", "Note", "Disclaimer", "Email", "Sub", "Subject", "Ref", "Encl", "Website", "Symbol"}
+_SENT = re.compile(r"(?<=[.?!])\s+(?=[A-Z\"“(])")
+
+
+def asked(question: str) -> Optional[str]:
+    """The subject when the question asks what the management said (or asks something only the call can answer: how capex is funded, volume or
+    price, gaining or losing share), else None."""
+    q = question or ""
+    if not (_SAID.search(q) or _ON_ITS_OWN.search(q)):
+        return None
+    return next((key for key, rx, *_ in SUBJECTS if rx.search(q)), "general")
+
+
+def _subject(key: str) -> Tuple[Tuple[str, ...], "re.Pattern[str]", str]:
+    for k, _, sections, words, heading in SUBJECTS:
+        if k == key:
+            return sections, words, heading
+    return ("overview", "guidance"), re.compile(r"."), "the quarter"
+
+
+_HEADER = re.compile(r"[^.?!]{0,140}?\bPage \d+ of \d+\b\s*", re.I)     # a running page header glued into the text ("... Limited Page 3 of 25")
+_BOILER = re.compile(r"\bsafe harbo(?:u)?r\b|\bforward[- ]looking\b|\bladies and gentlemen\b|\bwelcome to\b|\bthank you\b|\bnext question\b|"
+                     r"\bplease go ahead\b|\bline (?:is|has been) (?:open|unmuted)\b|\bjoin(?:ing)? us\b", re.I)
+
+
+def _flat(t: Any) -> str:
+    return _HEADER.sub(" ", " ".join(str(t or "").split())).strip()
+
+
+def day(iso: Any) -> str:
+    """'28 Oct 2026' from an ISO date; '' when it is not one."""
+    s = str(iso or "")[:10]
+    try:
+        d = date.fromisoformat(s)
+    except ValueError:
+        return ""
+    return f"{d.day} {MONTHS[d.month - 1]} {d.year}"
+
+
+def _sentences(page: str) -> List[Tuple[int, str]]:
+    """(start, sentence) of a page's flat text."""
+    out, at = [], 0
+    for part in _SENT.split(page):
+        i = page.find(part, at)
+        out.append((i, part))
+        at = i + len(part)
+    return out
+
+
+def whole(pages: Sequence[str], quote: str, page: int) -> Optional[str]:
+    """The whole sentence(s) of the page that hold a checked quote, cut only at a sentence's end; None when the quote is not on the page."""
+    from .articles import _norm
+    if not (0 < page <= len(pages)):
+        return None
+    text = _flat(pages[page - 1])
+    q = _norm(_flat(quote).strip(' "\u201c\u201d'))
+    if len(q.split()) < 5 or q not in _norm(text):
+        return None
+    sents = _sentences(text)
+    hit = [s for _, s in sents if _norm(s) and (_norm(s) in q or q[:60] in _norm(s) or q[-60:] in _norm(s))]
+    if not hit:
+        return None
+    first = next(i for i, (_, s) in enumerate(sents) if s == hit[0])
+    last = max(i for i, (_, s) in enumerate(sents) if s in hit)
+    return " ".join(s for _, s in sents[first:last + 1]).strip()
+
+
+def roles(pages: Sequence[str]) -> Dict[str, str]:
+    """The management list on a transcript's first pages: {name: role in plain words} ("Priya Nair - Chief Executive Officer & Managing Director")."""
+    head = _flat(" ".join(pages[:3]))
+    out: Dict[str, str] = {}
+    for m in re.finditer(r"(?:M[rs]s?\.?\s+|Dr\.?\s+)?([A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,3})\s*(?:[-\u2013,]|\u2014)\s*([^\u2013\-]{3,90}?)(?=\s+(?:M[rs]s?\.|Dr\.)\s|\s+Moderator|;|\s+and\s+M[rs]|$)", head):
+        found = sorted(((mm.start(), word) for word, rx in _ROLE_WORDS for mm in [rx.search(m.group(2))] if mm), key=lambda t: t[0])
+        role = " and ".join(dict.fromkeys(w for _, w in found[:2]))             # "Chairman and Managing Director" read whole
+        if role and m.group(1) not in out:
+            out[m.group(1)] = role
+    return out
+
+
+def speaker_at(pages: Sequence[str], page: int, sentence: str) -> str:
+    """The name of the person whose turn holds a sentence: the last "Name:" before it, on its page or the pages before."""
+    text = _flat(" ".join(pages[:page]))
+    at = text.rfind(_flat(sentence)[:50])
+    if at < 0:
+        return ""
+    names = [m.group(1) for m in _TURN.finditer(text[:at]) if m.group(1).split()[-1] not in _NOT_PEOPLE and m.group(1) not in _NOT_PEOPLE]
+    return re.sub(r"^(?:M[rs]s?\.?|Dr\.?)\s+", "", names[-1]) if names else ""
+
+
+def _who(name: str, role: Dict[str, str], company: str) -> Tuple[str, str]:
+    """(how line one names the speaker, how the quote's speaker reads)."""
+    r = role.get(name) or next((v for k, v in role.items() if name and (k.endswith(name) or name.endswith(k))), "")
+    if name and r:
+        return f"{F.whose(company)} {r}", f"{name}, {r}"
+    if name:
+        return f"{F.whose(company)} management", name
+    return f"{F.whose(company)} management", f"{company}'s management"
+
+
+class _Call:
+    """The call read: its date, quarter, pages and checked points."""
+
+    def __init__(self, call: Dict[str, Any], cards: Sequence[Dict[str, Any]]) -> None:
+        self.link = str(call.get("link") or "")
+        self.filed = str(call.get("filed") or "")[:10]
+        self.pages = [_flat(p) for p in call.get("pages") or []]
+        self.sections = ((call.get("article") or {}).get("sections") or {}) if isinstance(call.get("article"), dict) else {}
+        card = next((c for c in cards or [] if (((c.get("transcript") or {}).get("doc") or {}).get("link")) == self.link), None)
+        # the quarter and the call's day from the Concall Monitor's card (the results-call rule, #2824), else the filing's day
+        self.day = str((card or {}).get("date") or "")[:10]
+        self.quarter = str((card or {}).get("quarter") or "") if (card or {}).get("resultsCall", True) else ""
+        self.results = bool((card or {}).get("resultsCall"))
+
+    def when(self) -> str:
+        if day(self.day):
+            return f"the call of {day(self.day)}" + (f" ({self.quarter})" if self.quarter else "")
+        return f"the call whose transcript was filed on {day(self.filed)}" + (f" ({self.quarter})" if self.quarter else "")
+
+    def points(self, sections: Sequence[str]) -> List[Dict[str, Any]]:
+        """The article's points of these sections whose quote is on its page, in the sections' order."""
+        out = []
+        for sec in sections:
+            for x in self.sections.get(sec) or []:
+                if not isinstance(x, dict):
+                    continue
+                page = int(x["page"]) if str(x.get("page") or "").isdigit() else 0
+                full = whole(self.pages, str(x.get("quote") or ""), page)
+                if full:
+                    out.append({"point": _flat(x.get("point")), "quote": full, "page": page, "section": sec})
+        return out
+
+    def search(self, words: "re.Pattern[str]", role: Optional[Dict[str, str]] = None) -> List[Dict[str, Any]]:
+        """Every sentence of the whole transcript that speaks of the subject (the "doesn't mention" check reads all of it), management's own first:
+        a moderator's, an analyst's question and the opening formalities are never the company's words; the sentences that name the subject
+        most come first."""
+        out = []
+        for n, page in enumerate(self.pages, 1):
+            for _, s in _sentences(page):
+                if words.search(s) and 6 <= len(s.split()) <= 80 and not s.rstrip().endswith("?") and not _BOILER.search(s):
+                    who = speaker_at(self.pages, n, s)
+                    if role is not None and role and who not in role and not any(k.endswith(who) or who.endswith(k) for k in role if who):
+                        continue
+                    out.append({"point": "", "quote": s.strip(), "page": n, "section": "transcript", "hits": len(words.findall(s))})
+        return sorted(out, key=lambda p: -p["hits"])
+
+
+def _figures(d: F._Doc, who: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """One point of what FinLit's own figures show for the newest quarter: revenue and its change on a year earlier (results filing linked)."""
+    q = F.quarter_of(who.get("fin"), None)
+    if q is None:
+        return None
+    sym = who["symbol"]
+    x = F._Lines(d, q, who.get("lender") or "company", d.source(f"{F.RESULTS_SRC}, {who['name']}", link=f"/stocks/{sym}#financials"))
+    if x.v("rev") is None:
+        return None
+    chg = x.chg("rev", "then") if x.at.get("then") is not None else None
+    claim = f"{x.names['rev']} in {x.period('now')}: {x.c('rev')}" + (f", {{{chg}}} on a year earlier." if chg else ".")
+    return {"claim": claim, "meaning": "From the quarter's results filing, set beside what the management said; FinLit does not grade what was said.",
+            "about": "figures"}
+
+
+_SAID_FIGURE = re.compile(r"(?:Rs\.?\s*|INR\s*|\u20b9\s*)?(\d[\d,]*(?:\.\d+)?)\s*(%|percent|per cent|(?:lakh\s+)?crores?|cr\b)?", re.I)
+
+
+def carry(d: F._Doc, text: str, period: str, src: str, key: str) -> str:
+    """The management's own figures in a line, each made a cell sourced to its transcript ("Rs 200 crore" -> {key0}), so no figure is typed. Periods
+    ("FY27", "Q4 FY27") and years are left as words. Pure but for the cells it adds."""
+    n = [0]
+
+    def put(m: "re.Match[str]") -> str:
+        raw, unit = m.group(1).replace(",", ""), (m.group(2) or "").lower()
+        if D._PERIOD.fullmatch(m.group(0).strip()) or re.fullmatch(r"(?:19|20)\d{2}", raw):
+            return m.group(0)
+        v = float(raw) * (100000 if unit.startswith("lakh") else 1)
+        u = "pct" if unit in ("%", "percent", "per cent") else "inr_cr" if "cr" in unit else "num"
+        cid = f"{key}{n[0]}"
+        n[0] += 1
+        d.put(cid, D.cell(v, u, period, src))
+        return "{" + cid + "}" + (" " if m.group(0).endswith(" ") else "")
+    left = D._PERIOD.split(text)
+    hold = D._PERIOD.findall(text)
+    out = "".join(_SAID_FIGURE.sub(put, part) + (hold[i] if i < len(hold) else "") for i, part in enumerate(left))
+    return out
+
+
+def _claims_table(d: F._Doc, claims: Sequence[Dict[str, Any]], link: str, words: "re.Pattern[str]") -> Optional[Dict[str, Any]]:
+    """The guidance the call gave on the subject, from the promise tracker: measure, what was said, by when (a period with a year), what was
+    reported since. None under two rows."""
+    rows = []
+    for c in claims or []:
+        if c.get("link") != link or not re.search(r"\b(?:FY|H[12] FY|Q[1-4] FY)\s?\d{2}\b", str(c.get("period") or "")):
+            continue
+        point = _flat(c.get("point"))
+        if not words.search(point + " " + _flat(c.get("quote"))):
+            continue
+        lo, hi = c.get("low"), c.get("high")
+        tsrc = d.source(f"{c.get('symbol') or 'The company'}: earnings call transcript", date=str(c.get("filed") or "")[:10], page=c.get("page"), link=link)
+        k = f"g{len(rows)}_"
+        said = (carry(d, f"{lo:g}% to {hi:g}%", str(c["period"]), tsrc, k) if lo is not None and hi is not None and lo != hi else
+                carry(d, f"about {lo:g}%", str(c["period"]), tsrc, k) if lo is not None and hi == lo else
+                carry(d, f"at least {lo:g}%", str(c["period"]), tsrc, k) if lo is not None else "as in its words")
+        metric = {"revenue_growth": "Revenue growth", "opm": "Operating margin", "profit_growth": "Net profit growth"}.get(str(c.get("metric") or ""), "")
+        if not metric:
+            metric = carry(d, point.split(",")[0][:70], str(c["period"]), tsrc, f"m{len(rows)}_")
+        v = str(c.get("verdict") or "")
+        since = (f"reported for {c.get('actualPeriod')}: " + carry(d, f"{c['actual']:g}%", str(c.get("actualPeriod") or ""), d.source(F.RESULTS_SRC, link=f"/stocks/{c.get('symbol') or ''}#financials"), f"a{len(rows)}_") + f", {v}"
+                 if v in ("in line", "above", "below") and c.get("actual") is not None else
+                 "not reported yet" if v == "not reported yet" else "not measured by FinLit's figures")
+        src = d.source("Promise tracker: the call's guidance against what was reported", link=f"/stocks/{c.get('symbol') or ''}#promises") if v in ("in line", "above", "below") else None
+        rows.append({"cells": {"measure": {"text": metric}, "said": {"text": said}, "when": {"text": str(c["period"])},
+                               "since": {"text": since}}, **({"source": src} if src else {})})
+    if len(rows) < 2:
+        return None
+    return {"kind": "table", "title": "What was said, and what was reported since",
+            "columns": [{"key": "measure", "label": "Measure", "type": "text", "priority": 1}, {"key": "said", "label": "What was said", "type": "text", "priority": 1},
+                        {"key": "when", "label": "By when", "type": "text", "priority": 1}, {"key": "since", "label": "Since", "type": "text", "priority": 2}],
+            "rows": [{"cells": r["cells"]} for r in rows[:6]]}
+
+
+def _first_sentence(text: str, most: int) -> str:
+    s = _SENT.split(_flat(text))[0].strip()
+    return s if len(s.split()) <= most else ""
+
+
+def _lead(subject: str, heading: str, call: _Call, said_by: str, top: Optional[Dict[str, Any]], split_none: bool) -> str:
+    """Line one: what was said, by whom and when, with the reason where the point gives it; at most 45 words."""
+    when = call.when()
+    if split_none:
+        what = {"volprice": "gave no split between volume and price", "share": "gave no figure for its market share"}[subject]
+        lead = f"On {when}, {said_by} {what}."
+        if top:
+            tail = _first_sentence(top["point"] or top["quote"], 45 - D.words_in(lead, {}) - 3)
+            tail = "" if tail and (D.typed_figure(tail) or D.CAUSAL.search(tail)) else tail
+            lead += f" It said: {tail[0].lower() + tail[1:]}" if tail and top["point"] else ""
+        return lead if D.words_in(lead, {}) <= 45 else f"On {when}, {said_by} {what}."
+    if top and top["point"]:
+        room = 45 - D.words_in(f"On {when}, {said_by} said that", {})
+        point = _first_sentence(top["point"], room)
+        if point and (D.typed_figure(point) or D.CAUSAL.search(point)):     # a figure or a cause the company gives stays in its quote
+            point = ""
+        if point:
+            body = re.sub(r"^(?:The )?(?:management|company|it)\s+(?:said|says|noted|stated)\s+(?:that\s+)?", "", point, flags=re.I)
+            return f"On {when}, {said_by} said that {body[0].lower() + body[1:]}" if body else f"On {when}, {said_by} spoke of {heading}."
+    return f"On {when}, {said_by} spoke of {heading}; the words are below, with the page."
+
+
+@D.finished
+def company(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
+    """The document, or None when the question does not ask what the management said, or nothing at all is held for the company."""
+    subject = asked(question)
+    if subject is None:
+        return None
+    sections, words, heading = _subject(subject)
+    name, short, sym = who["name"], who.get("short") or who["name"], who["symbol"]
+    d = F._Doc(sym)
+    raw = who.get("call")
+    if not raw or not raw.get("pages"):
+        return _not_held(d, who, heading)
+    call = _Call(raw, who.get("cards") or [])
+    src = d.source(f"{name}: earnings call transcript", date=call.filed, link=call.link)
+    found = [p for p in call.points(sections) if words.search(p["point"] + " " + p["quote"])] if subject != "general" else call.points(sections)
+    role = roles(call.pages)
+    if not found:
+        found = call.search(words, role) if subject != "general" else []
+    if not found:                                         # the whole transcript searched: the subject is not in it
+        lead = f"The call of {day(call.day) or day(call.filed)} doesn't mention {heading}: FinLit searched the whole transcript it holds."
+        return _close(d, who, "management", [{"kind": "verdict", "text": lead},
+                                             {"kind": "scope", "text": f"{name}: {call.when()}, the whole transcript."}], src, short)
+    for p in found:
+        p["name"] = speaker_at(call.pages, p["page"], p["quote"])
+    lead_by, _ = _who(found[0]["name"], role, short)
+    seen = [p["quote"] for p in found] + [p["quote"] for p in call.search(words, role)]
+    split_none = (subject == "volprice" and not (any(re.search(r"\bvolumes?\b.{0,40}\d", t, re.I) for t in seen) and any(re.search(r"\bpric(?:e|es|ing)\b", t, re.I) for t in seen))) or \
+                 (subject == "share" and not any(re.search(r"\bmarket share\b.{0,60}\d|\d[\d.]*%.{0,30}\bmarket share\b", t, re.I) for t in seen))
+    blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": _lead(subject, heading, call, lead_by, found[0], split_none)},
+                                    {"kind": "scope", "text": f"{name}: {call.when()}; the company's own words, with the page."}]
+    quotes, rest = [], []
+    for p in found:
+        if len(quotes) < QUOTES and D.words_in(p["quote"], {}) <= QUOTE_WORDS and p["quote"] not in {q["text"] for q in quotes}:
+            _, by = _who(p["name"], role, short)
+            quotes.append({"text": p["quote"], "speaker": f"{by}; {call.when()}, page {p['page']}", "source": d.source(f"{name}: earnings call transcript", date=call.filed, page=p["page"], link=call.link)})
+        elif p["quote"] not in {q["text"] for q in quotes}:
+            rest.append(p)
+    if quotes:
+        blocks.append({"kind": "quote", "items": quotes})
+    table = _claims_table(d, who.get("claims") or [], call.link, words)
+    if table:
+        blocks.append(table)
+    items: List[Dict[str, Any]] = []
+    if subject == "demand":                                # the company's own split: each market it names in the subject's sections, once
+        pool = call.points(sections)
+        for label, rx in SPLITS:
+            hit = next((p for p in pool if rx.search(p["quote"]) and p["point"] and _first_sentence(p["point"], 14) not in {i["claim"] for i in items}), None)
+            if hit and len(items) < 3 and not D.typed_figure(_first_sentence(hit["point"], 14)):
+                items.append({"claim": _first_sentence(hit["point"], 14) or f"On {label} markets the management spoke too.", "meaning": "Said on the call; its page is in the source.",
+                              "about": label, "source": d.source(f"{name}: earnings call transcript", date=call.filed, page=hit["page"], link=call.link)})
+    for p in rest[:3]:
+        if len(items) >= 4:
+            break
+        claim = _first_sentence(p["point"], 14) if p["point"] else ""
+        if claim and not D.typed_figure(claim) and claim not in {i["claim"] for i in items}:      # a figure of theirs stays inside a quote
+            plain = D.words_in(p["quote"], {}) <= 80 and not D.typed_figure(p["quote"])
+            items.append({"claim": claim, "meaning": f"\u201c{p['quote']}\u201d" if plain else "Their words, with figures, are on the page given in the source.",
+                          "about": "said", "detail": True, "source": d.source(f"{name}: earnings call transcript", date=call.filed, page=p["page"], link=call.link)})
+    fig = _figures(d, who)
+    if fig:
+        items.append(fig)
+    if len(items) >= 2:
+        blocks.append({"kind": "points", "title": f"What else the call said, and what the figures show", "items": items[:5]})
+    return _close(d, who, "management", blocks, src, short)
+
+
+def _not_held(d: F._Doc, who: Dict[str, Any], heading: str) -> Optional[Dict[str, Any]]:
+    """No call transcript read: the newest call filed (its link), and one line of what FinLit does hold for the question."""
+    name, short = who["name"], who.get("short") or who["name"]
+    card = next((c for c in who.get("cards") or [] if ((c.get("transcript") or {}).get("doc") or {}).get("link")), None)
+    tr = ((card or {}).get("transcript") or {}).get("doc") or {}
+    if tr:
+        src = d.source(f"{name}: earnings call transcript (as filed)", date=str(tr.get("filed") or "")[:10], link=tr["link"])
+        why = " the filing holds only a cover letter pointing to the company's site" if (tr.get("pages") or 0) <= 1 else " its text isn't held yet"
+        lead = f"FinLit hasn't read {F.whose(name)} call of {day(card.get('date')) or day(tr.get('filed'))}:{why}."
+    else:
+        src = None
+        lead = f"FinLit hasn't read a call of {name}: no transcript of one is held."
+    fig = _figures(d, who)
+    blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": lead}]
+    if fig:
+        blocks.append({"kind": "scope", "text": f"What FinLit does hold for {name}: its latest quarterly results."})
+        blocks.append({"kind": "points", "title": "What FinLit holds instead", "items": [fig, {"claim": f"The management's words on {heading} are in the call itself.",
+                       "meaning": "The exchange filing linked below holds it, or points to where it is published.", "about": "where"}]})
+    if src is None and not fig:
+        return None
+    return _close(d, who, "management", blocks, src, short)
+
+
+def _close(d: F._Doc, who: Dict[str, Any], typ: str, blocks: List[Dict[str, Any]], src: Optional[str], short: str) -> Dict[str, Any]:
+    used = {i for b in blocks for i in D._cell_ids(b)} | {i for b in blocks for i in D.refs(b.get("text"))}
+    todo = list(used)
+    while todo:
+        new = [i for i in ((d.cells.get(todo.pop()) or {}).get("derived") or {}).get("inputs", []) if i not in used]
+        used.update(new)
+        todo += new
+    cells = {k: v for k, v in d.cells.items() if k in used}
+    told = {c["source"] for c in cells.values()} | {x.get("source") for b in blocks for x in b.get("items") or [] if isinstance(x, dict) and x.get("source")} | ({src} if src else set())
+    ask = [f"What went well and what did not in {F.whose(short)} latest results?", f"What are {F.whose(short)} strengths and risks?",
+           f"How has {short} changed over the last five years?"]
+    return {"v": D.VERSION, "type": typ, "subject": {"kind": "company", "id": who["symbol"], "name": who["name"]}, "private": False, "cells": cells,
+            "blocks": [*blocks, {"kind": "sources", "items": [s for s in d.sources if s["id"] in told]}, {"kind": "followups", "items": [{"text": x} for x in ask]}]}
