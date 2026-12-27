@@ -198,10 +198,14 @@ async def test_the_company_s_reason_is_read_for_the_quarter_answered_and_reaches
         return [{"text": "Margins were lower due to higher leaf costs in the cigarettes business", "topic": "operating profit", "kind": "Call transcript",
                  "filed": "2026-10-30", "page": 3, "link": "https://example.com/c.pdf"}]
     monkeypatch.setattr(S.reasons, "reasons", held)
+    assert S.QUOTES_ON is False                               # off until the reader tells a segment's words, and another quarter's, apart
 
     async def named(gw, q, limit=2):
         return ["ITC"]
     monkeypatch.setattr(S.companies, "named_in", named)
+    doc = await S.build(GW(), "What went well and what did not in ITC's latest results?")
+    assert asked == [] and not any(b["kind"] == "quote" for b in doc["blocks"]) and "don't show why" in D.to_text(doc)
+    monkeypatch.setattr(S, "QUOTES_ON", True)
     doc = await S.build(GW(), "What went well and what did not in ITC's latest results?")
     assert asked == [("ITC", "2026-09-30", S.answerfill.REASON_TOPICS)]
     assert next(b for b in doc["blocks"] if b["kind"] == "quote")["items"][0]["text"].startswith("Margins were lower")

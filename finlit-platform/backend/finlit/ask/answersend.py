@@ -25,6 +25,11 @@ NO_DOC = frozenset({"guard", "refusal", "fixed", "clarify", "facts"})
 KIND_OF = {"Banks": "bank", "Finance": "nbfc"}     # NSE industries whose results are read as a lender's (ask/cards.LENDER_INDUSTRIES)
 
 
+# The company's own words are not read yet (27 Dec 2026): on the coordinator's test ask/reasons.py let through an analyst's words, other
+# quarters' reasons and one segment's as the whole company's. Until its next version tells scope and direction, an answer quotes nobody.
+QUOTES_ON = False
+
+
 async def next_results(pool: Any, sym: str) -> Optional[str]:
     """The company's next results date on the exchange's calendar, or None (none given yet, or not readable)."""
     from ..calendars import SOURCE_RESULTS, today_ist
@@ -82,7 +87,7 @@ async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Op
         read(f"/api/stocks/{sym}", f"The company {sym}"), read(f"/api/taxonomy/company/{sym}", "The classification"), next_results(pool, sym),
         read(f"/api/stocks/{sym}/ratios", "The ratios") if ratios else nothing())
     q = answerfill.quarter_of(fin, answerfill.asked_quarter(quote)) if quote is not None else None
-    said = await reasons.reasons(pool, sym, q["ends"][q["i"]], answerfill.REASON_TOPICS) if q else []          # never raises: [] when none is held
+    said = await reasons.reasons(pool, sym, q["ends"][q["i"]], answerfill.REASON_TOPICS) if q and QUOTES_ON else []          # never raises: [] when none is held
     industry = str((sector or {}).get("industry") or "")
     name = " ".join(str(((stock or {}).get("profile") or {}).get("name") or sym).split())
     for end in (" Limited", " Ltd.", " Ltd"):

@@ -188,7 +188,7 @@ def pick(rows: Iterable[Dict[str, Any]], quarter_end: date, topics: Sequence[str
 
 
 SQL = ("SELECT link, kind, filed, page, part, text FROM doc_passages WHERE symbol = $1 AND filed > $2 AND filed <= $3 AND kind = ANY($4) "
-       "ORDER BY link, page, part LIMIT " + str(ROWS))
+       "ORDER BY link, page, part LIMIT $5")
 
 
 async def reasons(pool_or_store: Any, sym: str, quarter_end_iso: str, topics: Sequence[str]) -> List[Dict[str, Any]]:
@@ -199,7 +199,7 @@ async def reasons(pool_or_store: Any, sym: str, quarter_end_iso: str, topics: Se
         if pool is None or not sym or not topics:
             return []
         async with pool.acquire() as conn:
-            got = await conn.fetch(SQL, str(sym).upper(), qe, qe + timedelta(days=WINDOW_DAYS), list(KINDS))
+            got = await conn.fetch(SQL, str(sym).upper(), qe, qe + timedelta(days=WINDOW_DAYS), list(KINDS), ROWS)
         pages: Dict[Tuple[str, int], Dict[str, Any]] = {}
         for r in got:
             key = (r["link"], int(r["page"]))
