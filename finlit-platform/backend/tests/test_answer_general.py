@@ -91,7 +91,8 @@ def test_line_one_answers_the_question_asked_and_a_near_miss_keeps_the_plain_ans
                  "If yields fall 2%, how much does a bond with a duration of 7 years gain?",       # another condition
                  "If yields fall 1%, how much does a bond with a duration of 3 years gain?",
                  "How much does a gold ETF gain when the rupee falls 1%?"):                        # another subject
-        assert G.general(near, [LEAD, GLANCE], ASKS) is None, near
+        got = G.general(near, [LEAD, GLANCE], ASKS)                   # never the FAQ as its answer: plain, or shown as another question
+        assert got is None or D.said(got["blocks"][0]["text"], got["cells"]) == G.NEIGHBOUR.format(date="18 Dec 2026"), near
     assert G.general("If yields fall 1%, how much would a bond with a 7 years duration gain?", [LEAD, GLANCE], ASKS) is not None   # reworded
 
 
@@ -172,7 +173,8 @@ def test_an_faq_of_several_pairs_answers_by_the_pair_asked_and_only_that_one():
                      {"q": "How fast is China growing?", "a": "4.5% a year in Jul–Sep 2026."}])
     doc = G.general("How fast is China growing?", [glued, GLANCE], ASKS)
     assert D.said(doc["blocks"][0]["text"], doc["cells"]) == "4.5% a year in Jul–Sep 2026." and "IMF expects" not in D.to_text(doc)
-    assert G.general("How fast is India growing?", [glued, GLANCE], ASKS) is None
+    other = G.general("How fast is India growing?", [glued, GLANCE], ASKS)            # no pair asks it: shown as another question
+    assert D.said(other["blocks"][0]["text"], other["cells"]) == G.NEIGHBOUR.format(date="18 Dec 2026")
 
 
 def _imf(**kw):
@@ -208,3 +210,22 @@ def test_a_table_says_whose_it_is():
            "rows": [["Meeting", "New economic projections"], ["26–27 Jan", "No"], ["16–17 Mar", "Yes"]]}
     assert G._whose(cal) == "Central bank meetings and the neutral rate: meeting calendar"
     assert G._whose(_imf()) == "IMF forecasts by economy"                   # it names whose already
+
+
+WORLD = {"role": "lead", "kind": "faq", "text": "The IMF expects 3.1% in 2026 and 3.4% in 2027. How fast is China growing? 4.5% a year in Jul–Sep 2026.",
+         "source": "FinLit Learn: Global growth and China > Questions people ask > How fast is the world growing?",
+         "link": "finlitventures.com/learn/economy/global-growth-and-china#faq", "date": "24 Dec 2026"}
+
+
+def test_an_faq_of_another_question_on_the_subject_is_shown_as_that_question_never_as_the_answer():
+    doc = G.general("How fast did China's economy grow, and how reliable are the figures?", [WORLD], [])
+    assert D.validate(doc) == [] and _kinds(doc) == ["verdict", "scope", "howtoread", "sources"]
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == G.NEIGHBOUR.format(date="24 Dec 2026")
+    block = doc["blocks"][2]
+    assert block["title"] == "How fast is China growing?" and "IMF expects" not in D.to_text(doc)    # the nearest pair, made as B7 makes them
+
+
+def test_no_neighbour_form_for_a_lead_off_the_subject_or_one_that_is_no_faq():
+    assert G.general("How do Chinese steel exports affect Indian steel prices?", [WORLD], []) is None
+    fact = {**WORLD, "kind": "fact"}
+    assert G.general("How fast did China's economy grow, and how reliable are the figures?", [fact], []) is None

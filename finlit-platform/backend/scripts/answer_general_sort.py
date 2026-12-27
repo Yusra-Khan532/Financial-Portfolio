@@ -1,6 +1,7 @@
 """Sort the composer's pieces by what the general answer document makes of them (the coordinator, 27 Dec 2026): for each question, one of
   document      line one answers the question asked
   closest       no sentence answers; a table naming the question's subject is shown as the closest FinLit holds
+  neighbour     no sentence answers; the lead is an FAQ of another question on the subject, shown as that question
   plain-on      no document; the composer's lead speaks of what was asked (half the question's own words in its page, heading or words)
   plain-off     no document; the lead speaks of something else: the worst a member can meet
 Run from finlit-platform/backend:  python scripts/answer_general_sort.py pieces.json [--docs]
@@ -22,18 +23,23 @@ def sort_one(question, pieces):
     doc = G.general(question, pieces, [])
     if doc is not None:
         first = D.said(doc["blocks"][0]["text"], doc["cells"])
-        return ("closest" if first.startswith("FinLit doesn't hold a direct answer") else "document"), "", doc
+        kind = "neighbour" if first == G.NEIGHBOUR.format(date=first.rsplit("as of ", 1)[-1].rstrip(".")) else \
+            "closest" if first.startswith("FinLit doesn't hold a direct answer") else "document"
+        return kind, _lead_of(pieces), doc
     lead = next((p for p in pieces if isinstance(p, dict) and p.get("role") == "lead"), None)
     if lead is None:
         return "plain-off", "no lead piece", None
-    said = " ".join([G._heading(lead.get("source") or ""), G._page(lead), str(lead.get("text") or "")])
-    asked = G._stems(question) - G._GENERAL
-    on = bool(asked) and len(asked & G._stems(said)) >= max(1, len(asked) / 2)
+    on = G.on_subject(question, lead)
     head = G._heading(lead.get("source") or "") or "(no heading)"
     if on:
         why = "the lead is another question on the same subject" if head.endswith("?") else f"a {lead.get('kind')} lead, no sentence that answers"
-        return "plain-on", f"{why}: {head}", None
-    return "plain-off", f"lead off the question ({lead.get('kind')}): {G._page(lead)} > {head}", None
+        return "plain-on", f"{why}: {head} [{_lead_of(pieces)}]", None
+    return "plain-off", f"lead off the question ({lead.get('kind')}): {G._page(lead)} > {head} [{_lead_of(pieces)}]", None
+
+
+def _lead_of(pieces):
+    lead = next((p for p in pieces if isinstance(p, dict) and p.get("role") == "lead"), None) or {}
+    return f"lead: {lead.get('kind')}, {lead.get('source') or 'a non-Learn line'}" if lead else "no lead"
 
 
 def main(argv):
@@ -45,7 +51,7 @@ def main(argv):
         print(f"{qid} | {kind} | {v['question']} | {why}")
         if doc is not None and "--docs" in argv:
             print("    " + D.to_text(D.with_sources(doc)).replace("\n", "\n    "))
-    print(" ".join(f"{k} {counts[k]}" for k in ("document", "closest", "plain-on", "plain-off")), f"of {sum(counts.values())}")
+    print(" ".join(f"{k} {counts[k]}" for k in ("document", "closest", "neighbour", "plain-on", "plain-off")), f"of {sum(counts.values())}")
 
 
 if __name__ == "__main__":

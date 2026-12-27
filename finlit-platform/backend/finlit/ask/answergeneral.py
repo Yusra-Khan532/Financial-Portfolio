@@ -268,12 +268,13 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
     document the check refuses. The caller then keeps the composed text answer."""
     pieces = [_dated(p) for p in pieces or [] if isinstance(p, dict) and str(p.get("text") or "").strip()]
     lead = next((p for p in pieces if p.get("role") == "lead"), None)
+    first = lead
     if lead is not None and lead.get("kind") == "faq":
         asked = _asked_pair(question, lead)
         pieces = [asked if p is lead else p for p in pieces] if asked else pieces
         lead = asked
     if lead is None or not _answers(question, lead):
-        return closest(question, pieces)
+        return closest(question, pieces) or neighbour(question, first)
     made = _Made()
     sid = made.source(lead)
     line, rest = _line_one(lead)
@@ -369,6 +370,65 @@ def closest(question: str, pieces: Sequence[Dict[str, Any]]) -> Optional[Dict[st
         if not D.validate(doc):
             return doc
     return None
+
+
+def on_subject(question: str, piece: Dict[str, Any]) -> bool:
+    """A piece that speaks of what was asked: half the question's own words (general ones left aside) in its page, heading or words."""
+    said = " ".join([_heading(piece.get("source") or ""), _page(piece), str(piece.get("text") or "")])
+    asked = _stems(question) - _GENERAL
+    return bool(asked) and len(asked & _stems(said)) >= max(1, len(asked) / 2)
+
+
+NEIGHBOUR = "FinLit doesn't hold a direct answer to this. The closest it holds is its answer to another question, as of {date}."
+
+
+def _pairs(piece: Dict[str, Any]) -> List[Dict[str, str]]:
+    """An FAQ piece's question-and-answer pairs: B7's "qa" when given; else made as B7 makes them, words unchanged: the first question is the
+    page's heading, and each later sentence ending in "?" opens the next pair."""
+    given = [x for x in piece.get("qa") or [] if isinstance(x, dict) and str(x.get("q") or "").strip() and str(x.get("a") or "").strip()]
+    if given:
+        return given
+    out: List[Dict[str, str]] = []
+    ask, said = _heading(piece.get("source") or ""), []
+    for x in _sentences(_plain(piece)):
+        if x.endswith("?"):
+            if said:
+                out.append({"q": ask, "a": " ".join(said)})
+            ask, said = x, []
+        else:
+            said.append(x)
+    if said:
+        out.append({"q": ask, "a": " ".join(said)})
+    return [x for x in out if x["q"].endswith("?")]
+
+
+def neighbour(question: str, lead: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """The lead is an FAQ of another question on the same subject (the coordinator, 27 Dec 2026): the document says openly that FinLit holds
+    no direct answer, then shows that other question AS the heading and its answer under it, so that a member sees another question, not a
+    wrong answer. A fact or series lead, or a lead off the subject, makes none."""
+    if lead is None or lead.get("kind") != "faq" or not on_subject(question, lead):
+        return None
+    pairs = [(str(x["q"]).strip(), str(x["a"]).strip()) for x in _pairs(lead)]
+    if not pairs:
+        return None
+    want = _stems(question) - _GENERAL                              # the pair nearest the question, the first on a tie
+    ask, said = max(pairs, key=lambda qa: (len(want & _stems(qa[0] + " " + qa[1])), -pairs.index(qa)))
+    if not ask.endswith("?") or asks_same(question, ask):
+        return None
+    made = _Made()
+    sid, date = made.source(lead), str(lead.get("date") or "")
+    if not sid or not date:
+        return None
+    b = _read({**lead, "text": said}, _sentences(said), made, sid, ask)
+    if b is None:
+        return None
+    blocks = [{"kind": "verdict", "text": made.named(NEIGHBOUR.format(date=date), sid, date), "sources": [sid]}]
+    if made.cells:
+        blocks.append({"kind": "scope", "text": f"From FinLit's Learn pages, as of {date}." if str(lead.get("source") or "").startswith("FinLit Learn:")
+                       else f"From FinLit's own pages, as of {date}."})
+    doc = {"v": D.VERSION, "type": "concept", "subject": {"kind": "concept", "id": _slug(ask), "name": ask}, "private": False, "cells": made.cells,
+           "blocks": [*blocks, b, {"kind": "sources", "items": made.sources}]}
+    return doc if not D.validate(doc) else None
 
 
 def _slug(text: str) -> str:
