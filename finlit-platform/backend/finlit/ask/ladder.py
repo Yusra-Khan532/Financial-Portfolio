@@ -351,7 +351,23 @@ def relevant(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, 
         rows = [p for p in rows if not str(p.get("link") or "").startswith("/learn/sectors/") or written_for(p, question)]
     # a FAQ written for the question or one of its clauses (faq_reached) is on it, whatever words its answer repeats ("15% since 13 May 2026: a
     # 10% basic customs duty ..." answers "What is the import duty on gold, and how much gold does India import?")
-    return [p for p in rows if hits(p) >= need or named_in_title(p) or faq_reached(question, p.get("heading"), p.get("link"))]
+    return [p for p in rows if hits(p) >= need or named_in_title(p) or faq_reached(question, p.get("heading"), p.get("link"))
+            or asks_part_of(question, p)]
+
+
+def asks_part_of(question: str, p: Dict[str, Any]) -> bool:
+    """A Learn FAQ piece whose own question asks a part of the question in other words (part_not_held: "What is India's unemployment rate?"
+    for ECO-13's "... in the latest labour force survey?"), without a name the question lacks. Pure: tested."""
+    heading = " ".join(str(p.get("heading") or "").split())
+    if not heading.endswith("?") or names_lacking_q(question, heading):
+        return False
+    return part_not_held(question, {"q": heading, "a": str(p.get("text") or "")}) is not None
+
+
+def names_lacking_q(question: str, heading: str) -> bool:
+    """A name or acronym in the FAQ's question that the question asked does not carry (faqlead's names_lacking, the shared rule)."""
+    from .faqlead import names_lacking
+    return bool(names_lacking(question, heading))
 
 
 # OWN-AI (the coordinator, 24 Dec 2026, from B7's 623 run): PFT-01 "How big should my emergency fund be, and where should I keep it?" led with
@@ -4509,6 +4525,8 @@ def asks_a_part(question: str, pair: Dict[str, str]) -> bool:
     return part_not_held(question, pair) is not None
 
 
+_SOURCE_TAIL = re.compile(r"\s{1,3}(?:in|from|according to|per|by)\s{1,3}(?:the\s{1,3})?(?:latest\s{1,3}|last\s{1,3}|most recent\s{1,3})?"
+                          r"(?:[A-Za-z-]{1,20}\s{1,3}){0,3}(?:survey|report|data|figures|release|estimates?)\s{0,3}\??$", re.I)
 _GENERAL_VERBS = {"grow", "change", "happen", "show", "expect", "help", "open", "charge", "tell"}
 
 
@@ -4542,8 +4560,12 @@ def part_not_held(question: str, pair: Dict[str, str]) -> Optional[str]:
         asked = own(text)
         left = asked - held - said
         return held <= asked and len(left) <= 1 and inner(text, left)
+    from .asksubject import places
+    if places(question) != places(pair.get("q") or ""):
+        return None                                       # another country asked than the FAQ's ("in the US" against India's)
+    question = _SOURCE_TAIL.sub("?", question or "")       # where the figure comes from ("in the latest labour force survey") asks no other thing
     parts = _FIRST_CLAUSE.split(question or "", maxsplit=1)
-    if not part(question) and not (len(parts) == 2 and part(parts[0])):
+    if not part(question) and not (len(parts) == 2 and part(_SOURCE_TAIL.sub("?", parts[0]))):
         return None
     if len(parts) == 2:                                   # a later clause the pair does not speak of is the part not held
         later = parts[1].strip()

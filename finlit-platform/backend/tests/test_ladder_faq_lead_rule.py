@@ -251,3 +251,13 @@ def test_the_on_topic_guard_reads_a_closest_line_with_its_question_first():
     line = '- Vegaland\'s exports grew 44.8% in November 2026. FinLit answers this as: "How fast are Vegaland\'s exports growing?" (FinLit Learn: x)'
     assert ladder._framed_first(line) == ('- The closest question FinLit answers is: "How fast are Vegaland\'s exports growing?" '
                                           "Vegaland's exports grew 44.8% in November 2026. (FinLit Learn: x)")
+
+
+def test_a_source_phrase_asks_no_other_thing_and_the_faq_is_reached():
+    q = "What is Vegaland's unemployment rate in the latest labour force survey?"
+    faq = {"doc": "Jobs", "heading": "What is Vegaland's unemployment rate?", "section": "Questions people ask", "text": "4.9% in October 2026."}
+    assert ladder.part_not_held(q, {"q": faq["heading"], "a": faq["text"]}) == ""
+    assert ladder.relevant([faq], q) == [faq]                                    # ECO-13: the page's own FAQ reaches the answer
+    assert ladder.part_not_held("What is Vegaland's unemployment rate among women?", {"q": faq["heading"], "a": faq["text"]}) is None
+    india = {"q": "What is India's unemployment rate?", "a": "4.9%."}
+    assert ladder.part_not_held("What is India's unemployment rate in the US?", india) is None       # another country is another question
