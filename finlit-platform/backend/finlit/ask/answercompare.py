@@ -19,6 +19,7 @@ MOST = 3                                       # a name, three companies and wha
 LETTERS = "abc"
 SPAN_WORDS = {"last 12 months": "12 months", "over 5 years": "5 years", "over 3 years": "3 years"}
 LENT = "Lending income"                                  # after the interest paid on deposits and borrowings; the row says so
+BUSINESS = "What each does"
 GROUPS = ("Size and growth", "What it keeps", "Strength", "Price", "The latest quarter")
 # a table has at most ten rows: the ones that give way first
 GIVE_WAY = ("opm.then", "roa", "cover", "nii.chg", "nnpa", "casa", "pb", "np.chg")
@@ -202,7 +203,37 @@ def _times(sides: Sequence[_Side], cells: Sequence[Dict[str, Any]], what: str, p
     return f"{F.whose(top.short)} {what} {{{cid}}} {F.whose(low.short)}."
 
 
-def _table(sides: Sequence[_Side], kind: str, doc: F._Doc) -> List[Dict[str, Any]]:
+# what a comparison question can name, and the group that answers it
+TOPICS = ((re.compile(r"\bbusiness(?:es)?\b", re.I), BUSINESS), (re.compile(r"\b(?:growth|grow\w*|growing)\b", re.I), GROUPS[0]),
+          (re.compile(r"\b(?:profitab\w*|margins?|returns?)\b", re.I), GROUPS[1]), (re.compile(r"\b(?:debt|borrow\w*|leverage|asset quality|bad loans)\b", re.I), GROUPS[2]),
+          (re.compile(r"\b(?:valuations?|p/?e|expensive|cheap\w*|price)\b", re.I), GROUPS[3]))
+
+
+def asked_topics(question: str) -> List[str]:
+    """The groups a question names, in its own order."""
+    at = [(m.start(), g) for rx, g in TOPICS for m in [rx.search(question or "")] if m]
+    return [g for _, g in sorted(at)]
+
+
+def _aside(who: Dict[str, Any], asked: Any, doc: F._Doc) -> Optional[Dict[str, Any]]:
+    """One more company in one point: its size, what it keeps, its latest quarter."""
+    s = _Side(doc, "z", who, asked)
+    if s.q is None:
+        return None
+    s.open()
+    sales, keeps = s.year("rev"), s.part("opm.y", "share", "operating profit as a share of revenue over four quarters", ("op", "rev"), "pct")
+    now, was = s.x.v("np"), s.x.v("np", "then")
+    if not sales or now is None:
+        return None
+    result = f"made a net loss of {s.words(s.x.size('np'))}" if now < 0 else f"made a net profit of {s.ref('np')}" + \
+        (f", after a loss of {s.words(s.x.size('np', 'then'))} a year earlier" if was is not None and was < 0 else f", {'up' if (s.pct('np') or 0) > 0 else 'down'} {s.by('np')} on the year" if s.pct("np") else "")
+    out = {"claim": f"{s.short} had sales of {{{sales}}} over the last 12 months" + (f" and kept {{{keeps['cell']}}} of them as operating profit." if "cell" in keeps else "."),
+           "meaning": f"In the {s.x.period('now')} quarter it {result}.", "about": "aside"}
+    s.close()
+    return out
+
+
+def _table(sides: Sequence[_Side], kind: str, doc: F._Doc, topics: Sequence[str] = ()) -> List[Dict[str, Any]]:
     """The rows in their groups, each held for at least two companies (a loss counts as an answer for a P/E), at most ten."""
     lender, two = kind in ("bank", "nbfc"), len(sides) == 2
     er, est = ("er", "more") if two else ("est", "most")
@@ -272,8 +303,19 @@ def _table(sides: Sequence[_Side], kind: str, doc: F._Doc) -> List[Dict[str, Any
     was = next((s for s in sides if s.x.v("disc", "then")), None)       # a year-earlier profit that is not like for like is said where it is compared
     rows.append(_row("np.chg", 4, "Net profit, change", [s.chg("np") for s in sides], f"{F.whose(was.short)} year-earlier result held {was.ref('disc', 'then')} from discontinued operations."
                      if was else "Against the same quarter a year earlier.", "up"))
-    rows = [r for r in rows if sum("cell" in c or c.get("blank") == "none, a loss" for c in r["cells"]) >= 2 and any("cell" in c for c in r["cells"])]
+    if BUSINESS in topics and all(s.industry for s in sides):
+        rows.insert(0, {"key": "business", "group": BUSINESS, "label": "Industry", "cells": [{"text": s.industry} for s in sides], "means": "The industry the exchange lists each one under.", "good": "none"})
+    if GROUPS[0] in topics and kind == "company" and any(s.x.at["then"] is not None for s in sides):
+        rows.insert([r["group"] for r in rows].index(GROUPS[0]) + 1 if any(r["group"] == GROUPS[0] for r in rows) else 0,
+                    _row("rev.chg", 0, "Sales, latest quarter", [s.chg("rev") for s in sides], "Growth of the latest quarter's sales on the same quarter a year earlier.", "up"))
+    named = {"revenue_cagr_5y": GROUPS[0], "debt_to_equity": GROUPS[2]}                    # a thing the question names is answered, or said not to be held
+    rows = [r for r in rows if r["key"] == "business" or named.get(r["key"]) in topics or sum("cell" in c or c.get("blank") == "none, a loss" for c in r["cells"]) >= 2 and any("cell" in c for c in r["cells"])]
+    if topics:                                                 # the question's own order, then the rest
+        order = [*topics, *(g for g in (BUSINESS, *GROUPS) if g not in topics)]
+        rows.sort(key=lambda r: order.index(r["group"]))
     for key in GIVE_WAY:
+        if named.get(key) in topics:
+            continue
         if len(rows) > F.MOST_ROWS and not (key == "opm.then" and len(rows) <= F.MOST_ROWS):
             rows = [r for r in rows if r["key"] != key]
     return _titled(rows[:F.MOST_ROWS])
@@ -283,7 +325,7 @@ def _titled(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """The time a group's figures cover, once in the group's name when they share it; else short in each row's own name."""
     def span(r: Dict[str, Any]) -> str:
         return next((t for t in SPAN_WORDS if r["label"].endswith(", " + t)), "")
-    for g in GROUPS:
+    for g in (BUSINESS, *GROUPS):
         mine = [r for r in rows if r["group"] == g]
         got = {span(r) for r in mine}
         one = len(got) == 1 and got != {""}
@@ -498,9 +540,12 @@ def _next(sides: Sequence[_Side], rows: Sequence[Dict[str, Any]], kind: str) -> 
     return out[:3]
 
 
-def compare(who: Sequence[Dict[str, Any]], question: str = "", next_dates: Optional[Dict[str, str]] = None, note: str = "") -> Optional[Dict[str, Any]]:
+def compare(who: Sequence[Dict[str, Any]], question: str = "", next_dates: Optional[Dict[str, str]] = None, note: str = "",
+            aside: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
     """The document for two or three companies side by side. `who`: [{symbol, name, short?, fin, registry?, ratios?, lender}] in the question's
-    order. None when they do not share a held quarter (the answer then takes another road)."""
+    order. None when they do not share a held quarter (the answer then takes another road). `aside`: one more company, told in one point under
+    the table (the other half of a name that split in two)."""
+    topics = asked_topics(question)
     if not 2 <= len(who) <= MOST or len({w["symbol"] for w in who}) != len(who):
         return None
     asked = F.asked_quarter(question)
@@ -521,10 +566,13 @@ def compare(who: Sequence[Dict[str, Any]], question: str = "", next_dates: Optio
     if kind == "nbfc":                                 # a bank beside a finance company: one name for what both keep after interest
         for s in sides:
             s.x.names["nii"] = "Income after interest paid"
-    rows = _table(sides, kind, doc)
+    rows = _table(sides, kind, doc, topics)
     if len(rows) < 2:
         return None
     points = _points(sides, rows)
+    extra = _aside(aside, asked, doc) if aside else None
+    if extra:
+        points = points[:4] + [extra]
     watch: List[Dict[str, Any]] = []
     for s in sides:
         found = sorted(F.findings(s.x, s.x.main), key=lambda f: (f.good, -f.effect)) if s.x.main else []

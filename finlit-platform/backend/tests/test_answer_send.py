@@ -225,6 +225,8 @@ async def test_why_a_share_moved_is_answered_from_its_prices_filings_and_the_ind
     async def named(gw, q, limit=2):
         return ["ITC"]
     monkeypatch.setattr(S.companies, "named_in", named)
+    assert await S.build(Moves(), "Why did ITC fall last month?") is None                      # held until its index line is proven
+    monkeypatch.setattr(S, "MOVE_ON", True)
     doc = await S.build(Moves(), "Why did ITC fall last month?")
     assert D.validate(doc) == [] and doc["type"] == "move" and "while the Nifty 50 rose" in D.to_text(doc)
     assert ("/api/indices/NIF50/history", {"years": 2}) in asked and not any("financials" in p for p, _ in asked)
@@ -246,8 +248,46 @@ async def test_tata_motors_is_two_listed_companies_and_both_are_answered(monkeyp
     monkeypatch.setattr(S.companies, "load", load)
     doc = await S.build(Listed(), "Compare Maruti Suzuki and Tata Motors: business, growth, profitability and debt.")
     text = D.to_text(doc)
-    assert D.validate(doc) == [] and "| Measure | Maruti Suzuki | Tata Motors CV | Tata Motors PV |" in text and "two listed companies since its demerger" in text
-    assert text.startswith("These are ") and "margins don't rank" in text.split("\n")[0] and "Tata Motors CV swung to a profit" in text.split("\n")[0]
+    assert D.validate(doc) == [] and "| Measure | Maruti Suzuki | Tata Motors PV |" in text and "Tata Motors split in two: cars" in text
+    aside = [p for b in doc["blocks"] if b["kind"] == "points" for p in b["items"] if p.get("about") == "aside"]
+    assert len(aside) == 1 and aside[0]["claim"].startswith("Tata Motors CV had sales of ")                      # the truck maker in one part, under the table
+    groups = list(dict.fromkeys(r["group"].split(",")[0] for b in doc["blocks"] if b["kind"] == "table" for r in b["rows"]))
+    assert groups[:4] == ["What each does", "Size and growth", "What it keeps", "Strength"]                      # the four things the question names, in its order
+    assert "| Sales growth, 5 years | 21.1% | not like for like |" in text
     alone = await S.build(Listed(), "How were Tata Motors results?")
     assert alone["type"] == "comparison" and "Tata Motors CV" in D.to_text(alone)
     assert (await S.build(Listed(), "How were Tata Motors Passenger Vehicles results?"))["subject"]["id"] == "TMPV"
+
+
+@pytest.mark.parametrize("q,typ", [("Tell me about Titan.", "overview"), ("What does Titan do, and how has its business changed over the last five years?", "change"),
+                                   ("What happened with Titan in the last month: results, announcements and news?", "lately")])
+async def test_a_company_over_time_goes_the_whole_way(monkeypatch, q, typ):
+    from datetime import date
+
+    from test_answer_about import HELD
+
+    class About(GW):
+        async def json(self, path, params=None, **k):
+            if any(f in path for f in self.fail):
+                raise RuntimeError("down")
+            part = path.rsplit("/", 1)[1]
+            return HELD["TITAN"]["fin" if part == "financials" else part] if part in ("financials", "ratios", "ownership", "events") else None if "price" in path or "registry" in path else \
+                {"industry": "Consumer Durables"} if "taxonomy" in path else {"profile": {"name": "Titan Company Limited"}}
+
+    async def named(gw, q, limit=2):
+        return ["TITAN"]
+    monkeypatch.setattr(S.companies, "named_in", named)
+    monkeypatch.setattr(S, "_today", lambda: date(2026, 12, 27))
+    doc = await S.build(About(), q)
+    assert doc["type"] == typ and D.validate(doc) == [] and "Titan Company" in D.to_text(doc)
+    assert (await S.build(About(fail=("ownership", "events", "ratios")), q))["type"] == typ                     # a part not read is left out
+    assert await S.build(About(fail=("financials",)), q) is None
+
+
+async def test_a_question_about_a_group_of_shares_is_never_answered_with_the_page_s_company(monkeypatch):
+    monkeypatch.setattr(S, "MOVE_ON", True)
+
+    async def none(gw, q, limit=2):
+        return []
+    monkeypatch.setattr(S.companies, "named_in", none)
+    assert await S.build(GW(), "Why have Indian IT stocks moved the way they have over the last three months?", "TCS") is None

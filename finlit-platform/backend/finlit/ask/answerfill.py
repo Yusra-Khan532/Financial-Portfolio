@@ -118,7 +118,7 @@ class _Doc:
 # ------------------------------------------------------------------------------------------------ the lines of the quarter
 FIELDS = (("rev", "revenue"), ("oi", "other_income"), ("inc", "total_income"), ("exp", "expenses"), ("op", "operating_profit"), ("fin", "finance_costs"),
           ("dep", "depreciation"), ("exc", "exceptional_items"), ("disc", "discontinued_profit"), ("pbt", "profit_before_tax"), ("tax", "tax"),
-          ("np", "net_profit"), ("npc", "net_profit_continuing"), ("eps", "eps"))
+          ("np", "net_profit"), ("npc", "net_profit_continuing"), ("eps", "eps"), ("debt", "borrowings"), ("fcf", "free_cash_flow"))
 PROFITS = frozenset({"op", "nii", "pbt", "pbx", "np", "npc", "eps"})        # below zero these read as a loss
 WHEN = {"then": "a year earlier", "prev": "in the quarter before"}
 
@@ -132,16 +132,22 @@ class _Lines:
         self.at = {"now": q["i"], "then": q["j"] if q["against"] == "year" else None, "prev": q["before"]}
         self.main = "then" if q["against"] == "year" else "prev" if q["before"] is not None else None
         self.vs = WHEN.get(self.main or "", "")
+        self.span = "quarter"                                                     # or "year": answerabout.py reads years with the same lines
         lender = kind in ("bank", "nbfc")
         self.names = {"rev": "Interest earned" if kind == "bank" else "Revenue", "oi": "Other income", "inc": "Total income", "exp": "Total expenses",
                       "op": "Operating profit (after interest)" if lender else "Operating profit", "opm": "Operating margin", "fin": "Interest paid",
                       "nii": "Net interest income" if kind == "bank" else "Revenue less interest paid", "dep": "Depreciation", "oth": "All other costs", "exc": "Exceptional items, before tax",
                       "disc": "Discontinued operations, after tax", "pbt": "Profit before tax", "pbx": "Profit before tax, without one-off items", "tax": "Tax",
-                      "np": "Net profit", "npc": "Net profit without discontinued operations", "eps": "Earnings per share"}
+                      "np": "Net profit", "npc": "Net profit without discontinued operations", "eps": "Earnings per share", "debt": "Borrowings", "fcf": "Free cash flow"}
 
     def period(self, when: str) -> str:
         i = self.at[when]
         return self.q["periods"][i] if i is not None else ""
+
+    def line(self, key: str, i: int) -> Optional[float]:
+        """A line at one position of the series."""
+        a, b = (_at(self.q["rows"], f, i) for f in ("revenue", "finance_costs"))
+        return (a - b if a is not None and b is not None else None) if key == "nii" else _at(self.q["rows"], dict(FIELDS)[key], i)
 
     def v(self, key: str, when: str = "now") -> Optional[float]:
         i = self.at[when]
@@ -202,7 +208,7 @@ class _Lines:
             now, then = self.c(key)[1:-1], self.c(key, when)[1:-1]
             span = f"{self.period('now')} against {self.period(when)}"
             if key in ("opm", "taxs", "ois", "fins"):
-                self.d.cells[cid] = D.derive("difference", "this quarter's share less the other quarter's", [now, then], self.d.cells, "pp", span, signed=True)
+                self.d.cells[cid] = D.derive("difference", f"this {self.span}'s share less the other {self.span}'s", [now, then], self.d.cells, "pp", span, signed=True)
             elif self.pct(key, when) is not None:
                 self.d.cells[cid] = D.derive("growth", "the change in percent", [now, then], self.d.cells, "pct", span, signed=True)
             elif key == "eps":
@@ -210,7 +216,7 @@ class _Lines:
                 self.d.cells[cid] = D.cell("loss wider" if a < b < 0 else "loss narrower" if b < a < 0 else "loss, from a profit" if a < 0 < b else
                                            "profit, from a loss" if b < 0 < a else "no change", "text", span, self.src, self.basis)
             else:
-                self.d.cells[cid] = D.derive("change", "the change between the two quarters", [now, then], self.d.cells, "text", span)
+                self.d.cells[cid] = D.derive("change", f"the change between the two {self.span}s", [now, then], self.d.cells, "text", span)
         return cid
 
     def by(self, key: str, when: Optional[str] = None) -> str:

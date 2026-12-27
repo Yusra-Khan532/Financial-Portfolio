@@ -14,9 +14,12 @@ from typing import Any, AsyncIterator, Awaitable, Callable, Dict, Optional
 
 from starlette.responses import StreamingResponse
 
-from . import answercompare, answerdoc, answerfill, answermove, answerplan, companies, explainswitch, reasons, routing
+from . import answerabout, answercompare, answerdoc, answerfill, answermove, answerplan, companies, explainswitch, reasons, routing
 
 log = logging.getLogger("finlit.ask")
+FILLED = ("results", "comparison", "overview", "change", "lately", "move")
+# held (27 Dec 2026, the coordinator): "why did it move" waits until its Nifty line is proven on the stored index. Off, the text answers alone.
+MOVE_ON = False
 READ_SECONDS = 8.0         # the document's reads, from the start of the answer
 WAIT_SECONDS = 1.5         # the longest a finished answer waits for its document
 # answers that are no answer to the question: a question back, a fixed refusal, the guard's reply, facts about the member
@@ -54,9 +57,9 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         _, listed = await companies.load(gw)
         both = [s for name in companies.DEMERGED if f" {name} " in f" {companies.norm(question)} " for s in companies.alias_symbols(companies.ALIASES[name])]
         named += [s for s in both if s in listed and s not in named]
-        split = "Tata Motors is two listed companies since its demerger, so both are here: passenger vehicles (PV) and commercial vehicles (CV)."
+        split = "Tata Motors split in two: cars and Jaguar Land Rover (Tata Motors PV) and trucks (Tata Motors CV)."
     plan = answerplan.plan(question, ["company"] if named or page_symbol else [], named=len(named))
-    if plan is None or len(named) > answercompare.MOST or plan["type"] not in ("results", "comparison", "move"):
+    if plan is None or len(named) > answercompare.MOST or plan["type"] not in FILLED or (plan["type"] == "move" and not (MOVE_ON and named)):
         return None
     page = ""
     if page_symbol and not (named and plan["type"] != "comparison") and len(named) < 2 and not routing.off_company(question):
@@ -67,9 +70,16 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
     syms = [page] * bool(page and page not in named) + named
     if plan["type"] == "move":
         doc = await _moved(gw, syms[0], question) if len(syms) == 1 else None
-    elif len(syms) > 1:
+    elif len(syms) > 1 and (plan["type"] in ("results", "comparison") or split):
         who = await asyncio.gather(*(_company(gw, s, pool, ratios=True) for s in syms))
-        doc = answercompare.compare(who, question, {w["symbol"]: w["next"] for w in who if w["next"]}, split)
+        # beside another company, members mean the carmaker: the truck maker is told in one part under the table
+        aside = next((w for w in who if w["symbol"] == "TMCV"), None) if split and len(who) > 2 else None
+        who = [w for w in who if w is not aside]
+        doc = answercompare.compare(who, question, {w["symbol"]: w["next"] for w in who if w["next"]}, split, aside)
+    elif len(syms) == 1 and plan["type"] in ("overview", "change", "lately"):
+        c = await _company(gw, syms[0], pool, ratios=True, more=plan["type"])
+        doc = answerabout.change(c) if plan["type"] == "change" else answerabout.overview(c, plan["sides"]) if plan["type"] == "overview" else \
+            answerabout.lately(c, _today().isoformat(), question, c["prices"])
     elif len(syms) == 1 and plan["type"] == "results":
         c = await _company(gw, syms[0], pool, quote=question)
         doc = answerfill.results(c["symbol"], c["name"], c["fin"], c["registry"], question, c["lender"], plan["sides"], c["next"], c["said"])
@@ -79,6 +89,11 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
     if faults:
         log.warning("ask: the %s document for %s is not sent: %s", plan["type"], ", ".join(syms), "; ".join(faults[:3]))
     return doc if doc and not faults else None
+
+
+def _today() -> Any:
+    from ..calendars import today_ist
+    return today_ist()
 
 
 async def _read(gw: Any, path: str, subject: str, params: Optional[Dict[str, Any]] = None) -> Any:
@@ -97,7 +112,7 @@ def _name(stock: Any, sym: str) -> str:
     if sym in MEANT:
         return MEANT[sym]
     name = " ".join(str(((stock or {}).get("profile") or {}).get("name") or sym).split())
-    for end in (" Limited", " Ltd.", " Ltd"):
+    for end in (" Limited", " Ltd.", " Ltd", " (India)"):               # "Dixon Technologies (India) Limited" is known as Dixon Technologies
         name = name.removesuffix(end)
     return name
 
@@ -109,17 +124,20 @@ async def _moved(gw: Any, sym: str, question: str) -> Optional[Dict[str, Any]]:
     return answermove.move(sym, _name(stock, sym), prices, index, events, question)
 
 
-async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Optional[str] = None) -> Dict[str, Any]:
+async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Optional[str] = None, more: str = "") -> Dict[str, Any]:
     """What a filler needs about one company, read together; a part that cannot be read is None."""
     async def read(path: str, subject: str) -> Any:        # without the quarter itself there is no document
         return await _read(gw, path, subject)
 
     async def nothing() -> None:
         return None
-    fin, registry, stock, sector, nxt, rat = await asyncio.gather(
+    fin, registry, stock, sector, nxt, rat, own, events, prices = await asyncio.gather(
         read(f"/api/stocks/{sym}/financials", "The financial statements"), read(f"/api/kpi-registry/company/{sym}", "The KPI registry"),
         read(f"/api/stocks/{sym}", f"The company {sym}"), read(f"/api/taxonomy/company/{sym}", "The classification"), next_results(pool, sym),
-        read(f"/api/stocks/{sym}/ratios", "The ratios") if ratios else nothing())
+        read(f"/api/stocks/{sym}/ratios", "The ratios") if ratios else nothing(),
+        read(f"/api/stocks/{sym}/ownership", "The shareholding") if more in ("overview", "change") else nothing(),
+        read(f"/api/stocks/{sym}/events", "The filings") if more == "lately" else nothing(),
+        read(f"/api/stocks/{sym}/price-1Y", "The price history") if more == "lately" else nothing())
     q = answerfill.quarter_of(fin, answerfill.asked_quarter(quote)) if quote is not None else None
     said = await reasons.reasons(pool, sym, q["ends"][q["i"]], answerfill.REASON_TOPICS) if q and QUOTES_ON else []          # never raises: [] when none is held
     industry = str((sector or {}).get("industry") or "")
@@ -128,7 +146,7 @@ async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Op
     if re.fullmatch(r"\w+ \w+ India", short):               # "Maruti Suzuki India" is known without its last word; "Coal India" is not
         short = short.removesuffix(" India")
     return {"symbol": sym, "name": name, "short": short, "fin": fin, "registry": registry, "lender": KIND_OF.get(industry, False), "industry": industry, "next": nxt,
-            "ratios": rat, "said": said}
+            "ratios": rat, "said": said, "stock": stock, "ownership": own, "events": events, "prices": prices}
 
 
 def with_doc(resp: Any, make: Callable[[], Awaitable[Optional[Dict[str, Any]]]]) -> Any:

@@ -52,11 +52,12 @@ def headings(question: str, kind: str) -> Tuple[str, str]:
 
 
 # a wrong kind of answer is worse than a plain one: each kind is given only to a question that asks for it
+_EARNS = re.compile(r"\bhow (?:do|does) (?:an? )?[\w &-]{2,40}\b(?:company|companies|banks?|insurers?|business(?:es)?|makers?) (?:make|earn) money\b", re.I)
+_SEGMENT = re.compile(r"\b(?:business|segment|division|arm|unit)\b", re.I)          # "Sun Pharma's US business": one part of a company
 _CONCEPT = re.compile(r"\bdifference between\b|\bwhat (?:is|are|does|do) (?:an? |the meaning of )|\bmeaning of\b|\bwhat do(?:es)? .{1,80}\b(?:mean|tell|say about|signal)\b|"
                       r"\bhow (?:is|are) .{1,60}\b(?:calculated|worked out)\b", re.I)
 _DEFINE = re.compile(r"^(?:what(?:'s| is| are)|explain|define) (?!happening|the )(?!.*\brisks?\b)[\w/&' -]{2,60}\??$", re.I)
-_SECTOR = re.compile(r"\b(?:explain|tell me about|overview of|describe|understand|what drives|how is)\b.{0,80}\b(?:sector|industry)\b|"
-                     r"\bhow (?:do|does) (?:an? )?[\w &-]{2,40}\b(?:company|companies|banks?|insurers?|business(?:es)?|makers?) (?:make|earn) money\b", re.I)
+_SECTOR = re.compile(r"\b(?:explain|tell me about|overview of|describe|understand|what drives|how is)\b.{0,80}\b(?:sector|industry)\b", re.I)
 _GROUP_MOVED = re.compile(r"\bwhy (?:have|has|did|are|is) .{1,80}\bmov(?:ed|ing|e)\b", re.I)
 _WHICH = re.compile(r"\bwhich (?:[\w-]+ ){0,3}(?:companies|stocks|banks|funds|firms)\b.*\b(?:most|least|highest|lowest|largest|biggest|fastest|best|worst)\b", re.I)
 _NO_MEASURE = re.compile(r"\b(?:exposed|affected|benefit\w*|hit)\b", re.I)
@@ -82,7 +83,7 @@ def plan(question: str, kinds: Sequence[str] = (), bank: bool = False, named: in
         typ = "advice"
     elif _I_HOLD.search(q) or _THAT.search(q):
         return None
-    elif (_CONCEPT.search(q) and named < 2) or (not company and _DEFINE.search(q) and not _SECTOR.search(q)):
+    elif (_EARNS.search(q) and not named) or (_CONCEPT.search(q) and named < 2) or (not company and _DEFINE.search(q) and not _SECTOR.search(q)):
         typ = "concept"
     elif _SAID.search(q):
         typ = "management"
@@ -107,6 +108,8 @@ def plan(question: str, kinds: Sequence[str] = (), bank: bool = False, named: in
     elif kind in ("results", "bank_results"):
         typ = "results"
     elif _MEASURE.search(q) or _LINE_ASKED.search(q):
+        typ = "measure"
+    elif re.search(r"\bhow (?:did|does|is|has) .{2,40}(?:'s|s') .{2,30}", q, re.I) and _SEGMENT.search(q):
         typ = "measure"
     elif _RISKS.search(q) or _ABOUT.search(q) or len(q.split()) <= 3:
         typ = "overview"

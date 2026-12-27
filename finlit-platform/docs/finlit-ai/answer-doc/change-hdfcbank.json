@@ -1,0 +1,641 @@
+{
+ "v": 1,
+ "type": "change",
+ "subject": {
+  "kind": "company",
+  "id": "HDFCBANK",
+  "name": "HDFC Bank"
+ },
+ "private": false,
+ "cells": {
+  "own.dii": {
+   "value": 43.6,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "43.6%"
+  },
+  "own.fii.by": {
+   "value": 9.0,
+   "unit": "pp",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": null,
+   "source": "s1",
+   "display": "9.0 percentage points"
+  },
+  "q.np.now": {
+   "value": 20700.03,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "loss": true,
+   "display": "₹20,700 crore",
+   "short": "20,700"
+  },
+  "q.np.then": {
+   "value": 19610.67,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "loss": true,
+   "display": "₹19,611 crore",
+   "short": "19,611"
+  },
+  "q.np.chg": {
+   "value": 5.6,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "signed": true,
+   "display": "+5.6%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "q.np.now",
+     "q.np.then"
+    ]
+   }
+  },
+  "q.np.by": {
+   "value": 5.6,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "5.6%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "q.np.chg"
+    ]
+   }
+  },
+  "y.rev.now": {
+   "value": 348615.15,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹3,48,615 crore",
+   "short": "3,48,615"
+  },
+  "y.fin.now": {
+   "value": 185491.23,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹1,85,491 crore",
+   "short": "1,85,491"
+  },
+  "y.nii.now": {
+   "value": 163123.92,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s2",
+   "loss": true,
+   "display": "₹1,63,124 crore",
+   "short": "1,63,124",
+   "derived": {
+    "formula": "interest earned less interest paid",
+    "op": "difference",
+    "inputs": [
+     "y.rev.now",
+     "y.fin.now"
+    ]
+   }
+  },
+  "y.rev.then": {
+   "value": 128552.4,
+   "unit": "inr_cr",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹1,28,552 crore",
+   "short": "1,28,552"
+  },
+  "y.fin.then": {
+   "value": 59247.59,
+   "unit": "inr_cr",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹59,248 crore",
+   "short": "59,248"
+  },
+  "y.nii.then": {
+   "value": 69304.81,
+   "unit": "inr_cr",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "loss": true,
+   "display": "₹69,305 crore",
+   "short": "69,305",
+   "derived": {
+    "formula": "interest earned less interest paid",
+    "op": "difference",
+    "inputs": [
+     "y.rev.then",
+     "y.fin.then"
+    ]
+   }
+  },
+  "y.nii.times": {
+   "value": 2.4,
+   "unit": "x",
+   "period": "FY26 against FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "2.4 times",
+   "derived": {
+    "formula": "the FY26 figure divided by the FY21 one",
+    "op": "times",
+    "inputs": [
+     "y.nii.now",
+     "y.nii.then"
+    ]
+   }
+  },
+  "y.np.now": {
+   "value": 76025.97,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s2",
+   "loss": true,
+   "display": "₹76,026 crore",
+   "short": "76,026"
+  },
+  "y.np.then": {
+   "value": 31833.21,
+   "unit": "inr_cr",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "loss": true,
+   "display": "₹31,833 crore",
+   "short": "31,833"
+  },
+  "y.np.times": {
+   "value": 2.4,
+   "unit": "x",
+   "period": "FY26 against FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "2.4 times",
+   "derived": {
+    "formula": "the FY26 figure divided by the FY21 one",
+    "op": "times",
+    "inputs": [
+     "y.np.now",
+     "y.np.then"
+    ]
+   }
+  },
+  "y.best.then": {
+   "value": 45997.11,
+   "unit": "inr_cr",
+   "period": "FY23",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹45,997 crore",
+   "short": "45,997"
+  },
+  "y.best.now": {
+   "value": 64062.04,
+   "unit": "inr_cr",
+   "period": "FY24",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹64,062 crore",
+   "short": "64,062"
+  },
+  "y.best.chg": {
+   "value": 39.3,
+   "unit": "pct",
+   "period": "FY24 against FY23",
+   "basis": "consolidated",
+   "source": "s2",
+   "signed": true,
+   "display": "+39.3%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "y.best.now",
+     "y.best.then"
+    ]
+   }
+  },
+  "y.best.by": {
+   "value": 39.3,
+   "unit": "pct",
+   "period": "FY24",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "39.3%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "y.best.chg"
+    ]
+   }
+  },
+  "y.worst.then": {
+   "value": 70792.25,
+   "unit": "inr_cr",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹70,792 crore",
+   "short": "70,792"
+  },
+  "y.worst.now": {
+   "value": 76025.97,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹76,026 crore",
+   "short": "76,026"
+  },
+  "y.worst.chg": {
+   "value": 7.4,
+   "unit": "pct",
+   "period": "FY26 against FY25",
+   "basis": "consolidated",
+   "source": "s2",
+   "signed": true,
+   "display": "+7.4%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "y.worst.now",
+     "y.worst.then"
+    ]
+   }
+  },
+  "y.worst.by": {
+   "value": 7.4,
+   "unit": "pct",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "7.4%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "y.worst.chg"
+    ]
+   }
+  },
+  "y.nii.chg": {
+   "value": 135.4,
+   "unit": "pct",
+   "period": "FY26 against FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "signed": true,
+   "display": "+135.4%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "y.nii.now",
+     "y.nii.then"
+    ]
+   }
+  },
+  "y.oi.now": {
+   "value": 146847.66,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹1,46,848 crore",
+   "short": "1,46,848"
+  },
+  "y.oi.then": {
+   "value": 27332.88,
+   "unit": "inr_cr",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹27,333 crore",
+   "short": "27,333"
+  },
+  "y.oi.times": {
+   "value": 5.4,
+   "unit": "x",
+   "period": "FY26 against FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "5.4 times",
+   "derived": {
+    "formula": "the FY26 figure divided by the FY21 one",
+    "op": "times",
+    "inputs": [
+     "y.oi.now",
+     "y.oi.then"
+    ]
+   }
+  },
+  "y.exp.now": {
+   "value": 393321.36,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹3,93,321 crore",
+   "short": "3,93,321"
+  },
+  "y.exp.then": {
+   "value": 113089.14,
+   "unit": "inr_cr",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹1,13,089 crore",
+   "short": "1,13,089"
+  },
+  "y.exp.times": {
+   "value": 3.5,
+   "unit": "x",
+   "period": "FY26 against FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "3.5 times",
+   "derived": {
+    "formula": "the FY26 figure divided by the FY21 one",
+    "op": "times",
+    "inputs": [
+     "y.exp.now",
+     "y.exp.then"
+    ]
+   }
+  },
+  "y.np.chg": {
+   "value": 138.8,
+   "unit": "pct",
+   "period": "FY26 against FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "signed": true,
+   "display": "+138.8%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "y.np.now",
+     "y.np.then"
+    ]
+   }
+  },
+  "y.n.steps": {
+   "value": 5,
+   "unit": "count",
+   "period": "FY21 to FY26",
+   "basis": null,
+   "source": "s2",
+   "display": "5"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "HDFC Bank's net interest income in FY26 was {y.nii.times} the FY21 figure, and its net profit {y.np.times}."
+  },
+  {
+   "kind": "scope",
+   "text": "HDFC Bank, FY26 against FY21; consolidated."
+  },
+  {
+   "kind": "table",
+   "title": "FY26 against FY21",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Measure",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "now",
+     "label": "FY26",
+     "type": "number",
+     "priority": 1,
+     "unit": "₹ crore"
+    },
+    {
+     "key": "then",
+     "label": "FY21",
+     "type": "number",
+     "priority": 2,
+     "unit": "₹ crore"
+    },
+    {
+     "key": "chg",
+     "label": "Change",
+     "type": "number",
+     "priority": 2
+    },
+    {
+     "key": "means",
+     "label": "What it means",
+     "type": "text",
+     "priority": 3
+    }
+   ],
+   "rows": [
+    {
+     "good": "up",
+     "cells": {
+      "name": {
+       "text": "Net interest income"
+      },
+      "now": {
+       "cell": "y.nii.now"
+      },
+      "then": {
+       "cell": "y.nii.then"
+      },
+      "chg": {
+       "cell": "y.nii.chg"
+      },
+      "means": {
+       "text": "What it earns from lending after paying for its money; businesses bought are counted."
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Other income"
+      },
+      "now": {
+       "cell": "y.oi.now"
+      },
+      "then": {
+       "cell": "y.oi.then"
+      },
+      "chg": {
+       "cell": "y.oi.times"
+      },
+      "means": {
+       "text": "Fees, insurance and gains on investments."
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Total expenses"
+      },
+      "now": {
+       "cell": "y.exp.now"
+      },
+      "then": {
+       "cell": "y.exp.then"
+      },
+      "chg": {
+       "cell": "y.exp.times"
+      },
+      "means": {
+       "text": "Interest, running costs and money set aside for bad loans."
+      }
+     }
+    },
+    {
+     "good": "up",
+     "cells": {
+      "name": {
+       "text": "Net profit"
+      },
+      "now": {
+       "cell": "y.np.now"
+      },
+      "then": {
+       "cell": "y.np.then"
+      },
+      "chg": {
+       "cell": "y.np.chg"
+      },
+      "means": {
+       "text": "What is left for shareholders."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "chart",
+   "form": "bar",
+   "unit": "inr_cr",
+   "title": "HDFC Bank's net profit each year, FY21 to FY26",
+   "x": [
+    "FY21",
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "series": [
+    {
+     "name": "Net profit",
+     "values": [
+      31833.21,
+      38052.75,
+      45997.11,
+      64062.04,
+      70792.25,
+      76025.97
+     ],
+     "loss": true
+    }
+   ],
+   "source": "s2"
+  },
+  {
+   "kind": "points",
+   "title": "What to know about those years",
+   "items": [
+    {
+     "claim": "Net profit grew every year, fastest in FY24: {y.best.by}.",
+     "meaning": "The weakest year was FY26, when it grew {y.worst.by}.",
+     "about": "pace"
+    },
+    {
+     "claim": "Domestic institutions hold the largest part of the company, {own.dii}.",
+     "meaning": "Foreign institutions hold {own.fii.by} less than in Sep 2025.",
+     "about": "owners"
+    },
+    {
+     "claim": "In the Sep 2026 quarter its net profit rose {q.np.by} on a year earlier.",
+     "about": "quarter"
+    }
+   ]
+  },
+  {
+   "kind": "twosides",
+   "left": {
+    "title": "What got stronger",
+    "points": [
+     "Net interest income grew from FY21 to FY26. It rose in every one of the {y.n.steps} years, to {y.nii.times} the FY21 figure."
+    ]
+   },
+   "right": {
+    "title": "What got weaker",
+    "points": [],
+    "emptyWhy": "Nothing stood out here in the years and the quarter FinLit holds."
+   }
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit company report, shareholding, HDFC Bank",
+     "link": "/stocks/HDFCBANK#ownership"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit company report, yearly results, HDFC Bank, FY21 to FY26",
+     "link": "/stocks/HDFCBANK#financials"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit company report, quarterly results, HDFC Bank, quarter ended 30 Sep 2026",
+     "link": "/stocks/HDFCBANK#financials"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What went well and what did not in HDFC Bank's latest results?"
+    },
+    {
+     "text": "How is HDFC Bank valued against its own history?"
+    },
+    {
+     "text": "What are HDFC Bank's strengths and risks?"
+    }
+   ]
+  }
+ ]
+}
