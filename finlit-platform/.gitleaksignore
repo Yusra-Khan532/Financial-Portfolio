@@ -42,3 +42,6 @@ b3d4a6acdeb64936575a1ccb392cc6d44844a800:finlit-platform/frontend/src/lib/__fixt
 # (P2_COMPARE_KEYS, P2_CHECK_KEYS, YEARLY_KEYS = ("sales_fy", ...)), not credentials; the lines carry gitleaks:allow from the next commit on.
 0faa69159ecd34251f4d38cd15102d95d7d7ab6a:finlit-platform/backend/finlit/screener/qcompare.py:generic-api-key:14
 0faa69159ecd34251f4d38cd15102d95d7d7ab6a:finlit-platform/backend/finlit/screener/qcompare.py:generic-api-key:17
+# Reviewed false positive (27 Dec 2026, closed PR #2733, branch claude/glossary-beginner-pairs): ratio field names (profit_cagr_3y, profit_cagr_5y, EBITDA 5Y) in the
+# demo ratios file, public on main already; none is a credential. The work was redone without that file in #2735.
+3d5f0e241e832c45672463deaef861520eb2fc62:finlit-platform/frontend/public/demo/RELIANCE/ratios.json:generic-api-key:1
