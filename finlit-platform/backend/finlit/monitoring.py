@@ -22,12 +22,12 @@ import json
 import os
 import time
 from datetime import datetime, timezone
-from typing import Any, Dict, List, Literal, Optional, Tuple
+from typing import Annotated, Any, Dict, List, Literal, Optional, Tuple
 
 import httpx
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from .auth.routes import NO_STORE, Ctx, admin_ctx, ip_of
 
@@ -193,6 +193,18 @@ class OutsideIn(BaseModel):
     failsInARow: int = Field(0, ge=0, le=10_000)
 
 
+class K6PageIn(BaseModel):
+    """One page's figures in the nightly k6 report (27 Dec 2026): smoke.js tags each request with its page."""
+    model_config = ConfigDict(extra="forbid")
+    p95Ms: Optional[float] = Field(None, ge=0, le=600_000)
+    maxMs: Optional[float] = Field(None, ge=0, le=600_000)
+
+
+K6_PAGES_MAX = 20            # scripts/monitor_report.py sends at most this many
+K6_PAGE_NAME_MAX = 100       # and cuts a page name to this length
+K6PageName = Annotated[str, StringConstraints(min_length=1, max_length=K6_PAGE_NAME_MAX)]
+
+
 class K6In(BaseModel):
     model_config = ConfigDict(extra="forbid")
     run: Literal["smoke", "weekly", "manual"]
@@ -203,6 +215,7 @@ class K6In(BaseModel):
     errorPct: Optional[float] = Field(None, ge=0, le=100)
     vus: Optional[int] = Field(None, ge=0, le=10_000)
     runUrl: Optional[str] = Field(None, max_length=300, pattern=r"^https://github\.com/[\w.\-/]+$")
+    pages: Optional[Dict[K6PageName, K6PageIn]] = Field(None, max_length=K6_PAGES_MAX)   # each page's p95 and max, shown under the reading
 
 
 class IngestIn(BaseModel):

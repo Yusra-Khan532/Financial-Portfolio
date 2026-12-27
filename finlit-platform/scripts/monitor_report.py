@@ -13,24 +13,34 @@ import json
 import os
 import smtplib
 import sys
+import urllib.error
 import urllib.request
 from email.message import EmailMessage
 
 BASE = (os.environ.get("BASE_URL") or "https://finlitventures.com").rstrip("/")
 
 
-def post(body: dict) -> None:
+def post(body: dict) -> int | None:
+    """Sends one report; returns the site's HTTP status (None: not sent or no answer). A refusal is printed and marked as a warning on the run."""
     key = os.environ.get("MONITOR_INGEST_KEY") or ""
     if not key:
         print("MONITOR_INGEST_KEY is not set: the result is not sent to the console")
-        return
+        return None
     req = urllib.request.Request(BASE + "/api/monitor/ingest", data=json.dumps(body).encode(), method="POST",
                                  headers={"Content-Type": "application/json", "X-Monitor-Key": key, "User-Agent": "FinLit-monitor"})
     try:
         with urllib.request.urlopen(req, timeout=20) as r:   # nosec B310 - a fixed https address
             print("console:", r.status)
+            return r.status
+    except urllib.error.HTTPError as e:   # the site answered and refused (27 Dec 2026: shown on the run, not only in the step's log)
+        print(f"::warning::the console refused the {body.get('kind')} report: HTTP {e.code}")
+        return e.code
     except Exception as e:   # noqa: BLE001 - the site may be the thing that is down
         print("could not report to the console:", e)
+        return None
+
+
+PAGES_MAX, PAGE_NAME_MAX = 20, 100   # backend/finlit/monitoring.py K6In takes at most 20 pages, names of at most 100 characters
 
 
 def k6_body(run: str, summary: dict, code: int, vus: int) -> dict:
@@ -40,8 +50,11 @@ def k6_body(run: str, summary: dict, code: int, vus: int) -> dict:
     if failed is None:
         failed = (m.get("http_req_failed") or {}).get("rate")
     # 27 Dec 2026: each page's p95 and max (smoke.js tags every request with its page), so a red night shows which page was slow
-    pages = {k[len("http_req_duration{page:"):-1]: {"p95Ms": v.get("p(95)"), "maxMs": v.get("max")}
-             for k, v in m.items() if k.startswith("http_req_duration{page:") and k.endswith("}") and isinstance(v, dict)}
+    pages = {}
+    for k, v in m.items():
+        name = k[len("http_req_duration{page:"):-1][:PAGE_NAME_MAX]
+        if k.startswith("http_req_duration{page:") and k.endswith("}") and isinstance(v, dict) and name and len(pages) < PAGES_MAX:
+            pages[name] = {"p95Ms": v.get("p(95)"), "maxMs": v.get("max")}
     run_url = os.environ.get("RUN_URL") or None
     return {"kind": "k6", "k6": {"run": run, "passed": code == 0, "requests": int((m.get("http_reqs") or {}).get("count") or 0),
                                  "p95Ms": dur.get("p(95)"), "avgMs": dur.get("avg"),
@@ -82,7 +95,13 @@ def main(a: list) -> int:
             summary = json.load(open(a[2]))
         except Exception:   # noqa: BLE001 - k6 did not write a summary (it could not start)
             summary = {}
-        post(k6_body(a[1], summary, int(a[3]), int(a[4] or 0)))
+        body = k6_body(a[1], summary, int(a[3]), int(a[4] or 0))
+        if post(body) == 422 and "pages" in body["k6"]:
+            # 27 Dec 2026: the workflow runs from main as soon as a change merges, the site moves about 20 minutes later; a site that does not
+            # know the page figures yet must still get the night's reading
+            print("sending the report again without the page figures")
+            del body["k6"]["pages"]
+            post(body)
         return 0
     if a[:1] == ["email"]:
         return email(a[1], a[2])
