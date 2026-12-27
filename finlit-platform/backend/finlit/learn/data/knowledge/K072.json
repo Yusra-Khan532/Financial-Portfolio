@@ -54,7 +54,7 @@
    "title": "Global context",
    "access": "paid",
    "lead": "For most mutual funds, India shows investors more month-end portfolios than the United States does: US funds file every month, but only one month in three is made public, within 60 days of the end of the fiscal quarter.",
-   "body_html": "<h3>United States: what applies today</h3><p>Most US funds, money market funds aside, file their monthly holdings on Form N-PORT, all three months of a fiscal quarter within 60 days of its end. Only the third month is then made public. The US regulator has noted that a position started just after a quarter end may stay unseen for up to about 5 months.</p><p>Some US funds show more. An ETF that relies on the regulator's main ETF rule puts its full holdings on its website each business day before the market opens. US money market funds post theirs monthly, by the fifth business day of the next month.</p><h3>United States: adopted, but not in force</h3><p>In 2024 the regulator adopted amendments to make every month public, 60 days after the month end, with filing within 30 days. In April 2025 it put them off, to 17 November 2027 for fund groups of $1 billion or more and to 18 May 2028 for smaller ones. They do not apply today.</p><h3>United States: proposed</h3><p>On 23 February 2026 the regulator proposed a different path: filing within 45 days of the month end, and one month in three made public, as now. This is a proposal, and no final rule was found on 26 December 2026. Its reasons name two risks of frequent disclosure. Others may copy a strategy without paying for the research, or trade ahead of a fund that is still buying or selling.</p><h3>Europe and the United Kingdom</h3><p>The European directive for retail funds asks for an annual report within four months and a half-yearly report within two. Money market funds there tell investors, at least weekly, their 10 largest holdings among other details. That list follows its own rule: it can include overnight lending against securities, and then names the other party. FinLit read both texts as kept in UK law, which stops at 31 December 2020. EU changes after that date were not read.</p><p>In the UK the fund manager publishes the annual long report within four months and the half-yearly one within two. The report includes a portfolio statement.</p><h3>How India compares</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Place</th><th>Full list made public</th><th>How late</th></tr></thead><tbody><tr><td>India, most schemes</td><td>Monthly</td><td>10 calendar days</td></tr><tr><td>India, debt schemes</td><td>Fortnightly</td><td>5 calendar days</td></tr><tr><td>United States, most funds</td><td>One month in three</td><td>Within 60 days of the end of the fiscal quarter</td></tr><tr><td>United States, ETFs under the main ETF rule</td><td>Each business day</td><td>Before the market opens</td></tr><tr><td>United Kingdom</td><td>Half-yearly and yearly reports</td><td>Two and four months</td></tr></tbody></table></div><p>Faster is not better in every way. A short delay helps the reader. It also helps anyone who wants to trade against the fund. How long to wait is a balance between the two.</p>"
+   "body_html": "<h3>United States: what applies today</h3><p>Most US funds, money market funds aside, file their monthly holdings on Form N-PORT, all three months of a fiscal quarter within 60 days of its end. Only the third month is then made public. The US regulator has noted that a position started just after a quarter end may stay unseen for up to about 5 months.</p><p>Some US funds show more. An ETF that relies on the regulator's main ETF rule puts its full holdings on its website each business day before the market opens. US money market funds post theirs monthly, by the fifth business day of the next month.</p><h3>United States: adopted, but not in force</h3><p>In 2024 the regulator adopted amendments to make every month public, 60 days after the month end, with filing within 30 days. In April 2025 it put them off, to 17 November 2027 for fund groups of $1 billion or more and to 18 May 2028 for smaller ones. They do not apply today.</p><h3>United States: proposed</h3><p>On 23 February 2026 the regulator proposed a different path: filing within 45 days of the month end, and one month in three made public, as now. This is a proposal, and no final rule was found on 26 December 2026. Its reasons name two risks of frequent disclosure. Others may copy a strategy without paying for the research, or trade ahead of a fund that is still buying or selling.</p><h3>United Kingdom and European Union</h3><p>In the UK, a money market fund tells investors its 10 largest holdings, among other details, at least weekly. That list can include repurchase deals, which are loans backed by securities, and then names the other party. An Act of 2023 provides for the rule to be revoked, but the UK government's legislation site did not show that step as in force on 26 December 2026.</p><p>In the UK the fund manager publishes the annual long report within four months and the half-yearly one within two. The report includes a portfolio statement.</p><p>The European Union's rules are not told here, because FinLit could not open the official text of its law.</p><h3>How India compares</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Place</th><th>Full list made public</th><th>How late</th></tr></thead><tbody><tr><td>India, most schemes</td><td>Monthly</td><td>10 calendar days</td></tr><tr><td>India, debt schemes</td><td>Fortnightly</td><td>5 calendar days</td></tr><tr><td>United States, most funds</td><td>One month in three</td><td>Within 60 days of the end of the fiscal quarter</td></tr><tr><td>United States, ETFs under the main ETF rule</td><td>Each business day</td><td>Before the market opens</td></tr><tr><td>United Kingdom</td><td>Half-yearly and yearly reports</td><td>Two and four months</td></tr></tbody></table></div><p>Faster is not better in every way. A short delay helps the reader. It also helps anyone who wants to trade against the fund. How long to wait is a balance between the two.</p>"
   },
   {
    "key": "cases",
@@ -96,7 +96,7 @@
    "title": "Sources and methodology",
    "access": "free",
    "lead": "This page on mutual fund portfolios rests on SEBI and AMFI texts, fund houses' own files, foreign official rules and one Indian working paper, read between 24 and 26 December 2026; every sum was computed in code.",
-   "body_html": "<h3>How the page was built</h3><p>Each duty was traced back from SEBI's present texts, the 2026 Regulations and the Master Circular of 20 March 2026, to the circular, email or letter that first imposed it. The rules table gives the day a duty began if that day is printed. If it is not, the table shows the circular's own date or a day counted by FinLit, and says so.</p><p>The example fund's two statements were downloaded as spreadsheets from the fund house and matched by ISIN. The debt example uses a factsheet of 31 August 2026, and the default example a statement of 30 November 2026. The changes in value, value per share, split between trading and price, sector sums, counts of shares and ages of the lists are FinLit's calculations from those files and rules. The duration example uses an assumed amount and an assumed change in yield.</p><p>The funds were picked because their files opened and show the points clearly. They are not a sample of the market.</p><h3>What could not be confirmed or was not read</h3><ul><li>The outcome of the appeals against SEBI's orders of 7 and 14 June 2021 on Franklin Templeton, from an official copy. The order of 14 June 2021 was not read and is known here from the fund house's document.</li><li>Whether SEBI has measured how many fund houses miss the 10-day or 5-day limit.</li><li>The studies that the US regulator cites on window dressing. They are told through its text.</li><li>The circulars of 2000 that set the first portfolio format.</li><li>EU rules after 31 December 2020.</li><li>SEBI circulars between 21 March and 26 October 2026, and orders before 30 September 2026, which the listings read did not reach.</li><li>A live statement that shows a segregated portfolio.</li></ul><h3>What is left to other pages</h3><p>Costs, exit loads, riskometers, scheme documents, risk ratios, turnover, overlap and the analysis of a fund have pages of their own and are linked where they come up. The shareholding pattern that a company itself files was not part of this work.</p>"
+   "body_html": "<h3>How the page was built</h3><p>Each duty was traced back from SEBI's present texts, the 2026 Regulations and the Master Circular of 20 March 2026, to the circular, email or letter that first imposed it. The rules table gives the day a duty began if that day is printed. If it is not, the table shows the circular's own date or a day counted by FinLit, and says so.</p><p>The example fund's two statements were downloaded as spreadsheets from the fund house and matched by ISIN. The debt example uses a factsheet of 31 August 2026, and the default example a statement of 30 November 2026. The changes in value, value per share, split between trading and price, sector sums, counts of shares and ages of the lists are FinLit's calculations from those files and rules. The duration example uses an assumed amount and an assumed change in yield.</p><p>The funds were picked because their files opened and show the points clearly. They are not a sample of the market.</p><h3>What could not be confirmed or was not read</h3><ul><li>The outcome of the appeals against SEBI's orders of 7 and 14 June 2021 on Franklin Templeton, from an official copy. The order of 14 June 2021 was not read and is known here from the fund house's document.</li><li>Whether SEBI has measured how many fund houses miss the 10-day or 5-day limit.</li><li>The studies that the US regulator cites on window dressing. They are told through its text.</li><li>The circulars of 2000 that set the first portfolio format.</li><li>The European Union's rules. FinLit could not open the official text.</li><li>SEBI circulars between 21 March and 26 October 2026, and orders before 30 September 2026, which the listings read did not reach.</li><li>A live statement that shows a segregated portfolio.</li></ul><h3>What is left to other pages</h3><p>Costs, exit loads, riskometers, scheme documents, risk ratios, turnover, overlap and the analysis of a fund have pages of their own and are linked where they come up. The shareholding pattern that a company itself files was not part of this work.</p>"
   }
  ],
  "sources": [
@@ -542,19 +542,10 @@
    "read": "2026-12-26"
   },
   {
-   "id": "eu68",
-   "publisher": "UK Government (legislation.gov.uk copy of EU law)",
-   "document": "Directive 2009/65/EC (UCITS), Article 68",
-   "section": "text as at 31 December 2020, the last this copy carries",
-   "url": "https://www.legislation.gov.uk/eudr/2009/65/article/68",
-   "published": "2009-07-13",
-   "read": "2026-12-26"
-  },
-  {
    "id": "mmf",
    "publisher": "UK Government (legislation.gov.uk)",
-   "document": "Regulation (EU) 2017/1131 on money market funds, as kept in UK law, Article 36",
-   "section": "Article 36(2)",
+   "document": "UK law on money market funds (Regulation (EU) 2017/1131 as kept in UK law), Article 36",
+   "section": "Article 36(2); shown as up to date on 26 December 2026",
    "url": "https://www.legislation.gov.uk/eur/2017/1131/article/36",
    "published": "2017-06-14",
    "read": "2026-12-26"
@@ -1939,15 +1930,6 @@
    "as_of": "2026-12-01"
   },
   {
-   "id": "f160",
-   "text": "An EU retail fund (UCITS) publishes an annual report within four months and a half-yearly report within two months.",
-   "value": "4; 2",
-   "unit": "months",
-   "source": "eu68",
-   "locator": "Article 68(2)",
-   "as_of": "2020-12-31"
-  },
-  {
    "id": "f161",
    "text": "In the UK the fund manager publishes the annual long report within four months and the half-yearly long report within two months.",
    "value": "4; 2",
@@ -1967,7 +1949,7 @@
   },
   {
    "id": "f163",
-   "text": "Money market funds under the EU rule, as kept in UK law, give investors at least once a week details of the 10 largest holdings, naming the other party where a holding is a repo or reverse repo.",
+   "text": "In the UK, money market funds give investors at least once a week details of the 10 largest holdings, naming the other party where a holding is a repo or reverse repo.",
    "value": 10,
    "unit": "holdings",
    "source": "mmf",
@@ -2333,6 +2315,15 @@
    "source": "ppn",
    "locator": "certificate of deposit row 1",
    "as_of": "2026-11-30"
+  },
+  {
+   "id": "f204",
+   "text": "An Act of 2023 provides for the UK's rules on money market funds to be revoked. On 26 December 2026 the UK government's legislation site listed that step as not yet applied.",
+   "value": "2023 c. 29, Schedule 1, Part 1",
+   "unit": "Act",
+   "source": "mmf",
+   "locator": "Changes and effects yet to be applied to Article 36",
+   "as_of": "2026-12-26"
   }
  ],
  "calcs": [
@@ -3527,12 +3518,12 @@
   "date": "2026-12-26",
   "sources_reread": 59,
   "calcs_recomputed": 47,
-  "findings": 37,
-  "fixed": 37,
+  "findings": 40,
+  "fixed": 40,
   "notes": 8,
   "notes_open": [
    "The outcome of the appeals against SEBI's orders of 7 and 14 June 2021 on Franklin Templeton: the tribunal site was closed; the pending status is told from the fund house's document of 30 November 2026.",
-   "EU rules after 31 December 2020: EUR-Lex was closed.",
+   "The European Union's rules: EUR-Lex was closed, and the page says so.",
    "SEBI circulars from 21 March to 26 October 2026 and orders before 30 September 2026: the listings read do not reach them.",
    "SEBI circular of 15 March 2010 on votes: not opened; read through the Master Circular of 7 January 2011.",
    "The studies the US regulator cites: not opened, and the page says so.",

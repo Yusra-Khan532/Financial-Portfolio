@@ -53,8 +53,8 @@
    "key": "global",
    "title": "Global context",
    "access": "paid",
-   "lead": "The US also works out turnover from the lower of purchases and sales, while its test for concentration differs from the limits in the UK rulebook and in the older European text read here.",
-   "body_html": "<h3>United States: turnover</h3><p>A US mutual fund divides the lesser of its purchases or sales by the average value of the securities it owned. The average is taken over 13 month-end points of its financial year. Securities with one year or less to run when they were bought are left out. FinLit read this in the form printed in the US regulator's release of 25 November 2022.</p><p>India's sum differs in more than one way. It divides by the fund's average net assets, cash included, and SEBI's format takes the average from daily figures. AMFI's method also counts equity derivatives, while the US form leaves out options that run for a year or less. So the same trades can give a different ratio in the two countries.</p><p>Under rules published on 26 January 2009 a US fund prints the rate near its fees. A sentence beside it says that a higher rate may indicate higher transaction costs and higher taxes. Money market funds may leave the rate out. The same release calls turnover “an imperfect measure of portfolio transaction costs”.</p><p>The remark on taxes does not carry over to India as it stands. It speaks of fund shares held in a taxable account in the US. In India the fund's own income is exempt, as the India section explains.</p><h3>United States: concentration</h3><p>US law has a definition of a “diversified” fund company. For at least 75% of its assets, no single issuer may stand above 5% of the total assets or 10% of the issuer's voting securities. Cash and government securities count towards the 75%. The other 25% of the assets is free of this test. The Act calls a fund that does not meet it non-diversified. FinLit read the Act as amended to 9 December 2026.</p><p>A second US idea is about industries. The regulator's release of 23 March 1998 speaks of a fund that concentrates when it puts more than 25% of its net assets in one industry or group of industries. Such a fund tells investors so in its prospectus. It is a duty to tell, not a cap.</p><h3>European Union and United Kingdom</h3><p>FinLit read the European law for retail funds, called UCITS, only as it stood on 31 December 2020, in the copy kept by the UK's legislation website. That text started at 5% of assets in one issuer. A member state could raise this to 10%, as long as all holdings above 5% together stayed within 40% of the fund. For a fund that copied an index, it could allow 20% in one issuer. In exceptional market conditions it could be 35% for a single issuer. The European law in force today was not read, so these figures are not given as today's limits.</p><p>The UK rulebook, last updated in November 2026, has the same 5%, 10% and 40% for UCITS funds, and 20% for companies of one group. For funds that copy an index it has 20%, or 35% for one body in exceptional market conditions.</p><p>The 40% rule limits the large holdings as a set. India's 10% limits each one alone, and FinLit found no such set limit for the shares of an actively managed equity scheme. The nearest Indian rule is the 65% for the three largest shares of an index that an index fund or ETF follows.</p><h3>What one study of US funds found</h3><p>One study, dated May 2006, covered 2,339 actively managed US equity funds from 1984 to 2003. It left out sector funds, which keep to an industry by design. Before the funds' expenses, and after adjusting for risk and style, the tenth of funds most concentrated in a few industries did better on average than the most spread-out tenth. After expenses the gap was smaller, and the authors call it statistically insignificant. They add that the effect was clearer among smaller funds, and they saw no meaningful effect among the larger ones.</p><p>The most concentrated tenth had an average turnover of 103.37% a year, against 70% for the most spread-out tenth. The study prints the two figures side by side and does not test whether turnover made a difference to results.</p><p>This is an average of an old US sample. It does not say what any single fund will do, and it does not cover Indian funds.</p>"
+   "lead": "The US also works out turnover from the lower of purchases and sales, while its test for concentration differs from the limits in the UK rulebook.",
+   "body_html": "<h3>United States: turnover</h3><p>A US mutual fund divides the lesser of its purchases or sales by the average value of the securities it owned. The average is taken over 13 month-end points of its financial year. Securities with one year or less to run when they were bought are left out. FinLit read this in the form printed in the US regulator's release of 25 November 2022.</p><p>India's sum differs in more than one way. It divides by the fund's average net assets, cash included, and SEBI's format takes the average from daily figures. AMFI's method also counts equity derivatives, while the US form leaves out options that run for a year or less. So the same trades can give a different ratio in the two countries.</p><p>Under rules published on 26 January 2009 a US fund prints the rate near its fees. A sentence beside it says that a higher rate may indicate higher transaction costs and higher taxes. Money market funds may leave the rate out. The same release calls turnover “an imperfect measure of portfolio transaction costs”.</p><p>The remark on taxes does not carry over to India as it stands. It speaks of fund shares held in a taxable account in the US. In India the fund's own income is exempt, as the India section explains.</p><h3>United States: concentration</h3><p>US law has a definition of a “diversified” fund company. For at least 75% of its assets, no single issuer may stand above 5% of the total assets or 10% of the issuer's voting securities. Cash and government securities count towards the 75%. The other 25% of the assets is free of this test. The Act calls a fund that does not meet it non-diversified. FinLit read the Act as amended to 9 December 2026.</p><p>A second US idea is about industries. The regulator's release of 23 March 1998 speaks of a fund that concentrates when it puts more than 25% of its net assets in one industry or group of industries. Such a fund tells investors so in its prospectus. It is a duty to tell, not a cap.</p><h3>United Kingdom and European Union</h3><p>The UK rulebook, last updated in November 2026, starts at 5% of a UCITS fund (a type of fund that raises money from the public) in the shares, bonds and short-term debt of one issuer. This can go up to 10%, as long as such larger holdings together stay within 40% of the fund. Companies of one group count together, up to 20%. Government securities and covered bonds have rules of their own. A fund that copies an index may hold 20% in one issuer, or 35% in a single issuer in exceptional market conditions.</p><p>The 40% rule limits the large holdings as a set. India's 10% limits each one alone, and FinLit found no such set limit for the shares of an actively managed equity scheme. The nearest Indian rule is the 65% for the three largest shares of an index that an index fund or ETF follows.</p><p>The European Union's limits are not told here, because FinLit could not open the official text of its law.</p><h3>What one study of US funds found</h3><p>One study, dated May 2006, covered 2,339 actively managed US equity funds from 1984 to 2003. It left out sector funds, which keep to an industry by design. Before the funds' expenses, and after adjusting for risk and style, the tenth of funds most concentrated in a few industries did better on average than the most spread-out tenth. After expenses the gap was smaller, and the authors call it statistically insignificant. They add that the effect was clearer among smaller funds, and they saw no meaningful effect among the larger ones.</p><p>The most concentrated tenth had an average turnover of 103.37% a year, against 70% for the most spread-out tenth. The study prints the two figures side by side and does not test whether turnover made a difference to results.</p><p>This is an average of an old US sample. It does not say what any single fund will do, and it does not cover Indian funds.</p>"
   },
   {
    "key": "cases",
@@ -96,7 +96,7 @@
    "title": "Sources and methodology",
    "access": "free",
    "lead": "The figures on portfolio turnover and concentration come from fund houses' own files, SEBI and AMFI texts and Acts, read on 27 December 2026, with every sum worked out again by FinLit.",
-   "body_html": "<p><b>How the figures were made.</b> Weights, top tens, industries and effective numbers were worked out from the market values in the month-end portfolio files of DSP Mutual Fund and PPFAS Mutual Fund for 30 November 2026. The industry names are the houses' own. Turnover figures are those the houses printed. DSP's files print two figures, for purchases and for sales, without the period or the base; calling the lower one the turnover follows AMFI's method.</p><p><b>What the cost sum leaves out.</b> It counts securities transaction tax and stamp duty only. Brokerage, exchange charges, GST and the price effect are outside it, because no source read gives them for a single fund in a form that could be added. SEBI's fee on trades falls on the broker and is not in the sum. The exchanges' own websites were not opened.</p><p><b>What was searched and not found.</b> The Master Circular of 20 March 2026 was searched for “turnover” and “sector”, and so were the 2026 Regulations as amended to 10 October 2026, on 27 December 2026. Neither sets a level of turnover, and neither has a cap on one industry in an actively managed equity scheme. SEBI's circulars of 21 March to 26 October 2026 were not all read. For the rules on credit rating steps and on sector and group limits in debt schemes, the first date was not traced; the table shows the date of the text read.</p><p><b>Pages without a date.</b> Three houses' method sheets and one investor page print no date. They carry the day on which they were read. The European text is a copy that stops at 31 December 2020; the law in force today was not read.</p><p><b>Studies.</b> One is used, on US funds, and its full text was read. No study of Indian funds was read for this page.</p><p><b>Education only.</b> Funds are named because their printed figures are used. No fund, house or share is recommended or judged, and nothing here is advice.</p>"
+   "body_html": "<p><b>How the figures were made.</b> Weights, top tens, industries and effective numbers were worked out from the market values in the month-end portfolio files of DSP Mutual Fund and PPFAS Mutual Fund for 30 November 2026. The industry names are the houses' own. Turnover figures are those the houses printed. DSP's files print two figures, for purchases and for sales, without the period or the base; calling the lower one the turnover follows AMFI's method.</p><p><b>What the cost sum leaves out.</b> It counts securities transaction tax and stamp duty only. Brokerage, exchange charges, GST and the price effect are outside it, because no source read gives them for a single fund in a form that could be added. SEBI's fee on trades falls on the broker and is not in the sum. The exchanges' own websites were not opened.</p><p><b>What was searched and not found.</b> The Master Circular of 20 March 2026 was searched for “turnover” and “sector”, and so were the 2026 Regulations as amended to 10 October 2026, on 27 December 2026. Neither sets a level of turnover, and neither has a cap on one industry in an actively managed equity scheme. SEBI's circulars of 21 March to 26 October 2026 were not all read. For the rules on credit rating steps and on sector and group limits in debt schemes, the first date was not traced; the table shows the date of the text read.</p><p><b>Pages without a date.</b> Three houses' method sheets and one investor page print no date. They carry the day on which they were read.</p><p><b>What could not be opened.</b> FinLit could not open the official text of the European Union's law, so its limits are left out.</p><p><b>Studies.</b> One is used, on US funds, and its full text was read. No study of Indian funds was read for this page.</p><p><b>Education only.</b> Funds are named because their printed figures are used. No fund, house or share is recommended or judged, and nothing here is advice.</p>"
   }
  ],
  "sources": [
@@ -524,26 +524,6 @@
    "published": "2026-11",
    "read": "2026-12-27",
    "date_note": "prints \"last updated in November 2026\", no day"
-  },
-  {
-   "id": "eu52",
-   "publisher": "European Union, text kept by legislation.gov.uk",
-   "document": "Directive 2009/65/EC (UCITS), Article 52",
-   "section": "paragraphs 1, 2 and 5",
-   "url": "https://www.legislation.gov.uk/eudr/2009/65/article/52",
-   "published": "2009-07-13",
-   "read": "2026-12-27",
-   "date_note": "date of the Directive; this copy stops at 31 December 2020"
-  },
-  {
-   "id": "eu53",
-   "publisher": "European Union, text kept by legislation.gov.uk",
-   "document": "Directive 2009/65/EC (UCITS), Article 53",
-   "section": "whole",
-   "url": "https://www.legislation.gov.uk/eudr/2009/65/article/53",
-   "published": "2009-07-13",
-   "read": "2026-12-27",
-   "date_note": "date of the Directive; this copy stops at 31 December 2020"
   },
   {
    "id": "ksz",
@@ -1461,30 +1441,12 @@
    "as_of": "1998-03-23"
   },
   {
-   "id": "f125",
-   "text": "The European UCITS law, as it stood on 31 December 2020, started at 5% in one issuer. A country could raise it to 10%, if the holdings above 5% together stayed within 40% of the fund.",
-   "value": 40,
-   "unit": "% of assets",
-   "source": "eu52",
-   "locator": "Article 52(1) and (2)",
-   "as_of": "2020-12-31"
-  },
-  {
-   "id": "f126",
-   "text": "For a fund that copied an index, the law as it stood on 31 December 2020 let a country raise the limit to 20% in one issuer, and to 35% for one issuer in exceptional market conditions.",
-   "value": 20,
-   "unit": "% of assets",
-   "source": "eu53",
-   "locator": "Article 53",
-   "as_of": "2020-12-31"
-  },
-  {
    "id": "f127",
-   "text": "The UK rulebook keeps the same 5%, 10% and 40% limits, with 20% for one group.",
+   "text": "The UK rulebook limits a UCITS fund to 5% in one issuer, or 10% for holdings that together stay within 40%, with 20% for one group. Government securities and covered bonds have rules of their own.",
    "value": 40,
    "unit": "% of scheme property",
    "source": "coll",
-   "locator": "COLL 5.2.11R (4), (5) and (8), p. 102",
+   "locator": "COLL 5.2.11R (1), (4), (5), (5A) and (8), pp. 101-102",
    "as_of": "2026-12-27"
   },
   {
@@ -3783,14 +3745,15 @@
   "date": "2026-12-27",
   "sources_reread": 55,
   "calcs_recomputed": 68,
-  "findings": 23,
-  "fixed": 23,
-  "notes": 8,
+  "findings": 28,
+  "fixed": 28,
+  "notes": 9,
   "notes_open": [
    "The first dates of the debt rating steps, the debt sector and group limits and the turnover policy in scheme documents were not traced; the page says so.",
    "The adjudication order of 9 October 2000 was not opened; the page says that it is told through the Tribunal's order.",
    "SEBI's circulars of 21 March to 26 October 2026 were not all read; the page says so.",
-   "On 27 December 2026 the FinLit checker rechecked the page after a study of fund turnover and its two facts were taken out: the one study left was read whole and its sentences were corrected to match it."
+   "On 27 December 2026 the FinLit checker rechecked the page after a study of fund turnover and its two facts were taken out: the one study left was read whole and its sentences were corrected to match it.",
+   "The European Union's limits: EUR-Lex was closed, and the page says so."
   ]
  },
  "refresh": {
