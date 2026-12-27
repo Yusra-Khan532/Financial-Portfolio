@@ -62,3 +62,22 @@ describe("My mutual funds: \"together\" and \"underneath\" with no data read \"N
     expect(cards.find((c) => c.k === "Stocks underneath")).toMatchObject({ v: "–", text: "Not known: no fund's holdings are loaded yet." });
   });
 });
+
+describe("My mutual funds: a fund without ISINs, and Asset mix with a split not loaded", () => {
+  const R = (word: string, extra: object) => ({ word, ...extra });
+  const base = { count: 2, funds: [{ code: 1, short: "A Fund", name: "A Fund", category: "Flexi Cap", amc: "A" }, { code: 118955, short: "HDFC Flexi Cap", name: "HDFC Flexi Cap", category: "Flexi Cap", amc: "HDFC" }],
+    coverage: { funds: 2, disclosed: 2, missing: [], noIsin: [118955] }, together: { codes: [1, 118955], C: [[1, 0.9], [0.9, 1]] }, overlap: [] };
+  const sp = { ...base, readings: { together: R("Move as one", { independent: 1.1, of: 2, range: [0.9, 0.9] }), underneath: R("Widely spread", { stocks: 60, inTwoOrMore: 0, inTwoOrMoreShare: 0 }),
+    overlap: R("Not known", { top: null, notLoaded: 0, noIsin: [118955] }), theme: R("None", { theme: null, funds: [] }), houses: R("Spread", { top: "A", count: 1 }),
+    assets: R("Not known", { equityShare: null, notLoaded: 2 }) } };
+  it("the tiles say why, never a 0% or a default share", async () => {
+    const { readingTiles } = await import("../mf/pack/MfMix");
+    const t = Object.fromEntries(readingTiles(sp as never).map((x) => [x.k, x]));
+    expect([t.overlap.word, t.overlap.fig, t.overlap.line]).toEqual(["Not known", "–", "Not known. 1 fund lists holdings without ISINs, so FinLit can't match them yet: left out."]);
+    expect([t.assets.word, t.assets.fig, t.assets.line]).toEqual(["Not known", "–", "Not known. 2 funds' splits are not loaded yet: left out."]);
+  });
+  it("the pair read names the fund without ISINs instead of saying none are shared", async () => {
+    const { pairText } = await import("../mf/pack/MfMix");
+    expect(pairText(sp as never, 1, 118955)).toContain("Its holdings list has no ISINs, so FinLit can't match them yet. Shared stocks are not known.");
+  });
+});

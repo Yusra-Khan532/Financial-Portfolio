@@ -145,15 +145,20 @@ export function OwnSection({ sp, level, onLevel, readingOf, gold, mfOnly }: { sp
 const READS: [keyof MfSpread["readings"], string][] = [["together", "Mutual funds that move together"], ["underneath", "Stocks underneath"], ["overlap", "Overlap between funds"], ["theme", "Same theme"], ["houses", "Fund houses"], ["assets", "Asset mix"]];
 /** 27 Dec 2026 (the coordinator): a fund whose holdings are not loaded is left out of the overlap, and said so; it is never read as 0 overlap. */
 export const notLoadedLine = (n?: number) => (n ? ` Holdings of ${n} ${n === 1 ? "fund" : "funds"} not loaded yet: left out.` : "");
+/** 27 Dec 2026 (the coordinator): a fund whose holdings list has no ISINs (HDFC's factsheet) is left out of every overlap figure, and named. */
+export const NO_ISIN_WHY = "Its holdings list has no ISINs, so FinLit can't match them yet.";
+export const noIsinLine = (n?: number) => (n ? ` ${n} ${n === 1 ? "fund lists" : "funds list"} holdings without ISINs, so FinLit can't match them yet: left out.` : "");
+/** 27 Dec 2026: Asset mix counts only the funds whose split is loaded. */
+export const splitLine = (n?: number) => (n ? ` ${n === 1 ? "1 fund's split is" : `${n} funds' splits are`} not loaded yet: left out.` : "");
 export function readingTiles(sp: MfSpread) {
   const r = sp.readings, top = r.overlap.top;
   const fig: Record<string, string> = { together: r.together.of && r.together.word !== "Not known" ? `${r.together.independent.toFixed(1)} of ${r.together.of}` : "–", underneath: String(r.underneath.stocks || "–"), overlap: top ? `${Math.round(top.pct)}%` : "–",
-    theme: r.theme.theme || "–", houses: `${r.houses.count} of ${sp.count}`, assets: p0(r.assets.equityShare) };
+    theme: r.theme.theme || "–", houses: `${r.houses.count} of ${sp.count}`, assets: r.assets.equityShare == null ? "–" : p0(r.assets.equityShare) };
   const line: Record<string, string> = {
     together: r.together.range ? `Weekly NAV changes line up between ${r.together.range[0].toFixed(2)} and ${r.together.range[1].toFixed(2)}.` : "Needs two equity-type funds with a year of NAVs.",
-    underneath: r.underneath.stocks ? `${r.underneath.inTwoOrMore} are held through two or more funds.` : "Not known: no fund's holdings are loaded yet.", overlap: (top ? "What the two most alike funds hold in common." : r.overlap.notLoaded ? "Not known." : "Needs the holdings of two funds.") + notLoadedLine(r.overlap.notLoaded),
+    underneath: r.underneath.stocks ? `${r.underneath.inTwoOrMore} are held through two or more funds.` : "Not known: no fund's holdings are loaded yet.", overlap: (top ? "What the two most alike funds hold in common." : r.overlap.notLoaded || r.overlap.noIsin?.length ? "Not known." : "Needs the holdings of two funds.") + notLoadedLine(r.overlap.notLoaded) + noIsinLine(r.overlap.noIsin?.length),
     theme: r.theme.theme ? `${r.theme.funds.length === 2 ? "Two" : r.theme.funds.length} thematic funds follow it.` : "No two thematic funds share a theme.", houses: `${r.houses.top} runs ${r.houses.count} of your funds.`,
-    assets: "In shares, counting funds whose split is not loaded as shares." };
+    assets: (r.assets.equityShare == null ? "Not known." : "In shares, of the funds whose split is loaded.") + splitLine(r.assets.notLoaded) };
   return READS.map(([k, label]) => ({ k, label, word: (r[k] as { word: string }).word, fig: fig[k], line: line[k] }));
 }
 export function SpreadSection({ sp }: { sp: MfSpread }) {
@@ -235,7 +240,8 @@ export function pairRead(sp: MfSpread, a: number, b: number) {
   const fa = sp.funds.find((f) => f.code === a)!, fb = sp.funds.find((f) => f.code === b)!, v = sp.together.C[i][j];
   const ov = sp.overlap.find((o) => (o.a === a && o.b === b) || (o.a === b && o.b === a));
   const same = [fa.category === fb.category ? "the same category" : "different categories", fa.amc === fb.amc ? "the same fund house" : "different fund houses"];
-  const shared = !ov ? "One of them has no holdings loaded, so shared stocks are not known." : ov.n === 0 ? "They hold none of the same stocks."
+  const noIsin = (sp.coverage.noIsin ?? []).find((c) => c === a || c === b);
+  const shared = !ov && noIsin != null ? `${mixName(noIsin === a ? fa : fb)}: ${NO_ISIN_WHY} Shared stocks are not known.` : !ov ? "One of them has no holdings loaded, so shared stocks are not known." : ov.n === 0 ? "They hold none of the same stocks."
     : `They keep ${ov.pct > 0 && ov.pct < 0.5 ? "less than 1" : Math.round(ov.pct)}% of their money in the same ${countOf(ov.n, "stock")}.`;
   return { a: mixName(fa), b: mixName(fb), v, fig: corr2(v), words: pairWords(v), more: `${shared} ${cap1(same[0])}, ${same[1]}.` };
 }
@@ -290,6 +296,7 @@ export function SharedSection({ sp }: { sp: MfSpread }) {
       sub="One card per pair of funds whose holdings are loaded.">
       <div className="mfm-cards" id="mfm-pairs">{cap.shown.map((o) => <div key={`${o.a}-${o.b}`} className="mfm-card"><p className="mfm-pt">{nm(o.a)} · {capFirst(nm(o.b))}</p><p className="mfm-rw"><b>{pc(o.pct)}</b> <span>in {countOf(o.n, "stock")}</span></p></div>)}
         {sp.coverage.missing.map((c) => <div key={c} className="mfm-card dashed"><p className="mfm-pt">{nm(c)}</p><p className="mfm-rl">Its monthly holdings are not loaded yet, so the stocks it shares are not known.</p></div>)}
+        {(sp.coverage.noIsin ?? []).map((c) => <div key={`ni-${c}`} className="mfm-card dashed"><p className="mfm-pt">{nm(c)}</p><p className="mfm-rl">{NO_ISIN_WHY} So the stocks it shares are not known.</p></div>)}
         {th.theme && th.funds.length > 1 && <div className="mfm-card theme"><p className="mfm-pt">Same theme twice</p><p className="mfm-rw"><b>{th.theme}</b> <span>{th.funds.map(nm).map(afterDot).join(" · ")}</span></p>
           {corr(th.funds[0], th.funds[1]) != null && <p className="mfm-rl">They move together {corr2(corr(th.funds[0], th.funds[1])!)}.</p>}</div>}</div>
       {cap.capped && <ShowAll n={cards.length} noun="pair" open={all} onToggle={() => setAll(!all)} controls="mfm-pairs" className="mfm-showall" />}

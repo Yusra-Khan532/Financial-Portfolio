@@ -42,7 +42,7 @@ def test_one_known_fund_and_one_not_loaded_overlap_is_not_known_never_low_and_no
     and count in the overall word; now it is "Not known", without a level, and the fund is counted as not loaded."""
     out = spread([_f(1, [_h("INE040A01034", 10.0), _h("INE009A01021", 8.0)]), _f(120152, None)], lambda *_: None)
     ov = out["readings"]["overlap"]
-    assert ov == {"word": "Not known", "level": None, "top": None, "notLoaded": 1}
+    assert ov == {"word": "Not known", "level": None, "top": None, "notLoaded": 1, "noIsin": []}
     assert out["overlap"] == [] and out["coverage"]["missing"] == [120152]
     known = [r["level"] for k, r in out["readings"].items() if r["level"] is not None]
     assert "overlap" not in [k for k, r in out["readings"].items() if r["level"] is not None]
@@ -82,3 +82,26 @@ def test_the_overall_word_counts_known_readings_only_and_is_not_known_when_none_
     assert overall_word([2, None, None, 2, 1, None]) == "Widely spread"          # (2 + 2 + 1) / 3
     assert overall_word([0, 0, 1, None, None, None]) == "Concentrated"            # 1 / 3
     assert overall_word([2, 2, 2, 2, 1, 1]) == "Widely spread"
+
+
+def test_a_fund_whose_share_lines_have_no_isin_is_left_out_of_every_overlap_figure_and_named():
+    """HDFC's factsheet gives no ISINs. Such a fund is never paired as a 0% overlap: it is left out of the pairs and named (coverage.noIsin)."""
+    def noisin(name, pct):
+        return {"name": name, "isin": None, "pct": pct, "assetClass": "equity", "stockSymbol": None, "industry": "Banks"}
+    a, b = _f(1, [_h("INE040A01034", 10.0), _h("INE009A01021", 8.0)]), _f(2, [_h("INE040A01034", 20.0)])
+    hd = _f(118955, [noisin("HDFC Bank Limited", 9.0), noisin("Infosys Limited", 7.0)])
+    out = spread([a, b, hd], lambda *_: None)
+    assert [(o["a"], o["b"]) for o in out["overlap"]] == [(1, 2)]                    # no pair with the fund without ISINs, so no false 0%
+    assert out["coverage"]["noIsin"] == [118955] and out["readings"]["overlap"]["noIsin"] == [118955]
+    alone = spread([a, hd], lambda *_: None)["readings"]["overlap"]
+    assert alone["word"] == "Not known" and alone["level"] is None and alone["noIsin"] == [118955]
+
+
+def test_asset_mix_counts_only_funds_whose_split_is_loaded_and_is_not_known_with_none():
+    """A fund whose split is not loaded used to count as all shares ("Mostly equity" with no data). Now it is left out and counted."""
+    eq = {**_f(1, [_h("INE040A01034", 10.0)]), "assetSplit": {"equity": 40, "debt": 60}}
+    no_split = {**_f(2, [_h("INE009A01021", 8.0)]), "assetSplit": None}
+    r = spread([eq, no_split], lambda *_: None)["readings"]["assets"]
+    assert r["equityShare"] == 0.4 and r["word"] == "Balanced" and r["notLoaded"] == 1   # 40% of the fund whose split is known, not 70%
+    none = spread([no_split, {**_f(3, None), "assetSplit": None}], lambda *_: None)["readings"]["assets"]
+    assert none == {"word": "Not known", "level": None, "equityShare": None, "notLoaded": 2}

@@ -261,6 +261,10 @@ def spread(funds: List[Dict[str, Any]], size_of: Callable[[Optional[str], Option
 
     overlap: List[Dict[str, Any]] = []
     with_shares = [f for f in disclosed if any(h.get("assetClass") == "equity" for h in f["holdings"])]
+    # 27 Dec 2026 (the coordinator): a fund whose share lines carry no ISIN (HDFC's factsheet gives none) cannot be matched by the shared rule; it is
+    # left out of the pairs and every overlap figure and named, never paired as a 0% overlap
+    no_isin = [f["code"] for f in with_shares if eq_map(f) and all(k.startswith("noisin:") for k in eq_map(f))]
+    with_shares = [f for f in with_shares if f["code"] not in no_isin]
     for i in range(len(with_shares)):
         for j in range(i + 1, len(with_shares)):
             a, b = eq_map(with_shares[i]), eq_map(with_shares[j])
@@ -297,7 +301,11 @@ def spread(funds: List[Dict[str, Any]], size_of: Callable[[Optional[str], Option
         houses[f.get("amc") or ""] = houses.get(f.get("amc") or "", 0) + 1
     top_house = sorted(houses.items(), key=lambda x: -x[1])[0]
     top_overlap = max(overlap, key=lambda o: o["pct"]) if overlap else None
-    equity_share = mix["shares"] + mix["sharesUnknown"]
+    # 27 Dec 2026 (the coordinator): a fund whose asset split is not loaded is not counted as shares; the share is of the funds whose split is known,
+    # those left out are counted, and with none known the reading is "Not known"
+    split_known = 1.0 - mix["sharesUnknown"]
+    equity_share = mix["shares"] / split_known if split_known > 1e-9 else None
+    split_missing = sum(1 for f in funds if not f.get("assetSplit") or not sum((f["assetSplit"].get(c) or 0) for c in ("equity", "debt", "cash", "other")))
 
     # readings -> words (kept on the server)
     r = independent / len(moving) if moving else 1.0
@@ -316,19 +324,22 @@ def spread(funds: List[Dict[str, Any]], size_of: Callable[[Optional[str], Option
         "underneath": {"word": "Not known" if not stock_list else "Widely spread" if wide else "Concentrated", "level": None if not stock_list else 2 if wide else 0,
                        "stocks": len(stock_list), "inTwoOrMore": len(multi),
                        "inTwoOrMoreShare": sum(s["w"] for s in multi)},
-        "overlap": ({"word": "Not known", "level": None, "top": None, "notLoaded": not_loaded} if top_overlap is None else
+        "overlap": ({"word": "Not known", "level": None, "top": None, "notLoaded": not_loaded, "noIsin": no_isin} if top_overlap is None else
                     {"word": "Low" if low_ov else "Moderate" if top_overlap["pct"] < 30 else "High", "level": 2 if low_ov else 1 if top_overlap["pct"] < 30 else 0,
-                     "top": top_overlap, "notLoaded": not_loaded}),
+                     "top": top_overlap, "notLoaded": not_loaded, "noIsin": no_isin}),
         "theme": {"word": "Repeated" if theme else "None", "level": 0 if theme else 2, "theme": theme[0] if theme else None, "funds": theme[1] if theme else []},
         "houses": {"word": "Leans on one" if lean else "Spread", "level": 1 if lean else 2, "top": top_house[0], "count": top_house[1]},
-        "assets": {"word": "Mostly equity" if equity_share >= 0.65 else "Balanced", "level": 1 if equity_share >= 0.65 else 2, "equityShare": equity_share},
+        "assets": ({"word": "Not known", "level": None, "equityShare": None, "notLoaded": split_missing} if equity_share is None else
+                   {"word": "Mostly equity" if equity_share >= 0.65 else "Balanced", "level": 1 if equity_share >= 0.65 else 2, "equityShare": equity_share,
+                    "notLoaded": split_missing}),
     }
     overall = overall_word([x["level"] for x in readings.values()])
 
     return {
         "basis": "value" if valued else "equal", "basisWhy": None if valued else basis_why,
         "leftOut": left_out_view(left, every), "holdings": sum(f["holdingCount"] for f in funds), "_funds": funds,
-        "coverage": {"funds": len(funds), "disclosed": len(disclosed), "missing": [f["code"] for f in funds if not f.get("holdings")], "notMatched": not_matched},
+        "coverage": {"funds": len(funds), "disclosed": len(disclosed), "missing": [f["code"] for f in funds if not f.get("holdings")], "notMatched": not_matched,
+                     "noIsin": no_isin},
         "overall": overall, "readings": readings, "mix": mix, "knownShares": known,
         "size": {k: (v / known if known else 0.0) for k, v in size.items()},
         "industries": [{"name": s["name"], "share": s["w"] / known if known else 0.0} for s in sorted(industries.values(), key=lambda s: -s["w"])],
