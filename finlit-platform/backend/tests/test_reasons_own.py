@@ -20,7 +20,7 @@ RESULTS_PAGE = ("Kestrel Forge Ltd\nNotes to the results\n"
                 "Buy the stock now, target 900, as revenue grew due to strong orders from the railways this quarter.")
 CALL_PAGE_1 = "Kestrel Forge Ltd Q2 FY27 earnings call\nManagement\nAsha Rao - Managing Director\nVikram Iyer - Chief Financial Officer\nModerator: Ladies and gentlemen"
 CALL_PAGE_5 = ("Rohit Mehta - Alpha Securities: Your margins fell this quarter, was that due to higher steel costs in the September quarter?\n"
-               "Vikram Iyer: Yes. EBITDA margin fell 110 basis points in the quarter due to higher steel prices that we could not pass on in full.\n"
+               "Vikram Iyer: Yes. EBITDA margin fell 110 basis points in the quarter due to higher steel prices, which were only partly passed on.\n"
                "Moderator: The next question is from Neha Shah of Beta Capital.\n"
                "Neha Shah: Your revenue grew strongly due to export orders this quarter, which I think is because of the new European customer.\n"
                "Asha Rao - Managing Director: Export revenue doubled this quarter on the back of the first shipments to our European customer.")
@@ -51,7 +51,7 @@ def test_the_reasons_are_whole_sentences_word_for_word_with_their_source_best_fi
 def test_management_is_quoted_with_its_speaker_and_an_analyst_or_the_moderator_never():
     got = R.pick(rows(), QE, ["operating profit", "sales"], FIRSTS)
     spoken = {g["text"]: g.get("speaker") for g in got if g["kind"] == "Call transcript"}
-    assert spoken.get("EBITDA margin fell 110 basis points in the quarter due to higher steel prices that we could not pass on in full.") == "Vikram Iyer"
+    assert spoken.get("EBITDA margin fell 110 basis points in the quarter due to higher steel prices, which were only partly passed on.") == "Vikram Iyer"
     assert spoken.get("Export revenue doubled this quarter on the back of the first shipments to our European customer.") == "Asha Rao, Managing Director"
     alltext = " ".join(g["text"] for g in R.pick(rows(), QE, list(R.TOPICS), FIRSTS))
     assert "European customer, which I think" not in alltext and "Your revenue grew strongly" not in alltext and "steel costs in the September" not in alltext
@@ -122,3 +122,124 @@ def test_reasons_reads_one_company_s_quarter_and_never_raises():
 
     assert asyncio.run(R.reasons(Broken(), "KESTREL", "2026-09-30", ["sales"])) == []
     assert asyncio.run(R.reasons(None, "KESTREL", "2026-09-30", ["sales"])) == []
+
+
+# ---------------------------------------------------------------- the coordinator's review of 27 Dec 2026: fail closed, a pair for each rule
+# Layouts copied from public transcripts' first pages and notes to results, every name changed (Kestrel Forge, KESTREL).
+
+ONE_LINE_FIRST = ("Kestrel Forge Limited\nQ2 FY27 Earnings Conference Call\nNovember 08, 2026\n"
+                  "MANAGEMENT: MR. ASHOK RAO – CHIEF FINANCIAL OFFICER – KESTREL FORGE LIMITED\n"
+                  "MS. MEERA NAIR – HEAD, INVESTOR RELATIONS – KESTREL FORGE LIMITED\n"
+                  "MODERATOR: MR. KUNAL DESAI – UBC SECURITIES")
+TABLE_FIRST = ("Kestrel Forge Limited Q2 FY27 Earnings Conference Call\nManagement Participants:\nMr. Ashok Rao, Chief Financial Officer\n"
+               "Ms. Meera Nair, Head - Investor Relations\nAnalysts:\nMr. Rohit Mehta, Alpha Securities\nMs. Neha Shah, Beta Capital")
+
+
+def _call(page_text, first=ONE_LINE_FIRST, company="Kestrel Forge Ltd", topics=("sales", "costs", "operating profit", "bad loans")):
+    rows = [{"link": CALL, "kind": "Call transcript", "filed": "2026-11-08", "page": 6, "text": page_text}]
+    return R.pick(rows, QE, list(topics), {CALL: first}, company)
+
+
+def _res(sentence, company="Kestrel Forge Ltd", topics=("sales", "costs", "operating profit", "other income", "bad loans")):
+    rows = [{"link": RES, "kind": "Results filing", "filed": "2026-11-05", "page": 4, "text": sentence}]
+    return [g["text"] for g in R.pick(rows, QE, list(topics), {}, company)]
+
+
+REASON = "Revenue rose 12% year on year in the quarter, driven by higher axle volumes from the railways."
+
+
+def test_1_the_one_line_management_heading_keeps_its_first_name_and_titles_are_stripped_on_both_sides():
+    assert R.management(ONE_LINE_FIRST) == ["ashok rao", "meera nair"]
+    assert R.people(ONE_LINE_FIRST)[1] == ["kunal desai"]
+    assert R.people(TABLE_FIRST) == (["ashok rao", "meera nair"], ["rohit mehta", "neha shah"])
+    got = _call("Mr. Ashok Rao: " + REASON)                   # "Mr. A B:" as a label
+    assert [g["text"] for g in got] == [REASON] and got[0]["speaker"] == "Ashok Rao"
+    assert [g["text"] for g in _call("ASHOK RAO: " + REASON)] == [REASON]
+    assert [g["text"] for g in _call("Ashok Rao: " + REASON, first=TABLE_FIRST)] == [REASON]
+
+
+def test_2_a_designation_counts_only_without_a_list_and_without_another_firm():
+    assert _call("Kunal Desai - Director, UBC Securities: " + REASON) == []          # listed as moderator
+    assert _call("Rohit Mehta - Director, UBC Securities: " + REASON) == []          # not on the management list
+    assert _call("Rohit Mehta: " + REASON, first=TABLE_FIRST) == []                   # listed under Analysts
+    nolist = "Kestrel Forge Limited Q2 FY27 Earnings Conference Call"
+    assert _call("Rohit Mehta - Director, UBC Securities: " + REASON, first=nolist) == []
+    assert [g["text"] for g in _call("Ashok Rao - Chief Financial Officer: " + REASON, first=nolist)] == [REASON]
+    assert [g["text"] for g in _call("Ashok Rao - Chief Financial Officer, Kestrel Forge: " + REASON, first=nolist)] == [REASON]
+    assert _call("Ashok: " + REASON) != [] and _call("Kunal: " + REASON) == []       # a first name alone: only one listed manager's
+
+
+def test_3_this_quarter_means_this_quarter():
+    for wrong in ("In Q1, revenue rose 8% driven by higher axle volumes from the railways.",
+                  "Last quarter revenue rose 8%, driven by higher axle volumes from the railways.",
+                  "In the previous year revenue rose 8%, driven by higher axle volumes from the railways.",
+                  "For the half year ended September 30, 2026, revenue rose 8% driven by higher axle volumes.",
+                  "In H1 FY27 revenue rose 8%, driven by higher axle volumes from the railways and exports.",
+                  "For the nine months, revenue rose 8%, driven by higher axle volumes from the railways.",
+                  "For the full year FY26 revenue rose 8%, driven by higher axle volumes from the railways.",
+                  "EBITDA margin was under pressure in the second half due to higher steel prices and freight."):
+        assert _res(wrong) == [], wrong
+    for right in (REASON,
+                  "Revenue rose 12% over Q2 FY26, driven by higher axle volumes from the railways.",
+                  "In Q2 revenue rose 12%, driven by higher axle volumes from the railways and exports.",
+                  "Revenue rose 3% sequentially, driven by higher axle volumes from the railways this quarter."):
+        assert _res(right) == [right], right
+
+
+def test_4_the_industry_the_market_peers_or_another_firm_are_never_the_company_s_reason():
+    for wrong in ("The passenger vehicle industry's sales grew 9% in the quarter, driven by festive demand and new launches.",
+                  "Market demand for axles rose sharply in the quarter, driven by the overall market recovering from the monsoon.",
+                  "Peers saw margins fall in the quarter due to higher steel prices and weak export demand in Europe.",
+                  "Bharat Axles Ltd reported margin compression in the quarter due to higher steel prices and weak demand.",
+                  "Our subsidiary's revenue rose 20% in the quarter, driven by new export orders from Europe and the US."):
+        assert _res(wrong) == [], wrong
+    rows = [{"link": RES, "kind": "Results filing", "filed": "2026-11-05", "page": 4,
+             "text": "Revenue of the Rail Components segment rose 18% in the quarter, driven by higher wagon orders from the railways."}]
+    got = R.pick(rows, QE, ["sales"], {}, "Kestrel Forge Ltd")
+    assert len(got) == 1 and got[0]["scope"] == "Rail Components segment"
+    assert "scope" not in R.pick([dict(rows[0], text=REASON)], QE, ["sales"], {}, "Kestrel Forge Ltd")[0]
+    assert _res("Kestrel Forge's revenue rose 12% in the quarter, driven by higher axle volumes from the railways.") != []
+
+
+def test_5_policy_lines_negated_causes_and_conditions_are_not_reasons():
+    for wrong in ("Revenue from operations is recognised net of discounts due to the change in the contract terms with the railways.",
+                  "Figures of the previous quarter have been regrouped due to the merger of the Pune unit with the company.",
+                  "The rise in other expenses was not due to freight, but to a one-time repair at the Pune plant this quarter.",
+                  "If steel prices stay high, margins could fall due to the lag in passing on costs to customers.",
+                  "Margins may have fallen in the quarter due to higher steel prices that were only partly passed on.",
+                  "EBITDA margin was under pressure in the second half due to higher steel prices and freight costs."):
+        assert _res(wrong) == [], wrong
+    assert _res("Other expenses rose 9% in the quarter, mainly due to higher freight and power and fuel costs.") != []
+
+
+def test_6_the_direction_and_the_comparison_are_returned():
+    def one(s):
+        got = R.pick([{"link": RES, "kind": "Results filing", "filed": "2026-11-05", "page": 4, "text": s}], QE,
+                     ["sales", "operating profit", "costs"], {}, "Kestrel Forge Ltd")
+        return (got[0]["direction"], got[0]["against"]) if got else None
+    assert one(REASON) == ("up", "year")
+    assert one("EBITDA margin fell 110 basis points sequentially due to higher steel prices that were only partly passed on.") == ("down", "quarter")
+    assert one("EBITDA margin was 12.4% in the quarter, due to higher steel prices that were only partly passed on.") == ("not told", "not told")
+    assert one("Other expenses rose 9% in the quarter, mainly due to higher freight costs and lower plant utilisation.") == ("up", "not told")
+    assert one("Revenue fell 4% over Q2 FY26 due to lower export volumes to Europe after the plant shutdown.") == ("down", "year")
+
+
+def test_the_measure_named_first_is_the_topic_annual_as_a_word_is_no_period_and_a_named_quarter_is_compared_rightly():
+    def one(s):
+        got = R.pick([{"link": RES, "kind": "Results filing", "filed": "2026-11-05", "page": 4, "text": s}], QE, list(R.TOPICS), {},
+                     "Kestrel Forge Ltd")
+        return (got[0]["topic"], got[0]["direction"], got[0]["against"]) if got else None
+    assert one("Raw material costs fell as a share of sales due to softer steel prices during the quarter.") == ("costs", "down", "not told")
+    assert one("Employee benefit expenses rose 11% in the quarter due to annual wage increments effective July.") == ("costs", "up", "not told")
+    assert one("Provisions fell 20% from Q1 FY27 due to lower slippages in the agricultural book.") == ("bad loans", "down", "quarter")
+    assert one("Provisions fell 20% from Q2 FY26 due to lower slippages in the agricultural book.") == ("bad loans", "down", "year")
+
+
+def test_a_call_with_initials_and_a_shri_title_reads_its_managers_and_no_one_else():
+    first = ("KESTREL FORGE LIMITED\nMANAGEMENT: SHRI V. K. MENON – MANAGING DIRECTOR AND CEO – KESTREL FORGE LIMITED\n"
+             "MR. ASHOK RAO – GROUP CFO\nMODERATOR: MS. PRIYA DAS – ZETA CAPITAL MARKETS")
+    assert R.people(first) == (["v k menon", "ashok rao"], ["priya das"])
+    line = "Volumes grew 14% in the quarter, led by strong demand from the railways and metro projects."
+    assert [g.get("speaker") for g in _call("V. K. Menon: " + line, first=first)] == ["V. K. Menon"]
+    for other in ("Priya Das: ", "Moderator: ", "Sanjay Gupta: ", "Participant: ", "Ashok Rao: Sure.\nSanjay Gupta - Theta Research: "):
+        assert _call(other + line, first=first) == [], other
