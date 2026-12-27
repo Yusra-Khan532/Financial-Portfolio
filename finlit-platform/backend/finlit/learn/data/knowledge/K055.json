@@ -1,0 +1,3478 @@
+{
+ "schema": 1,
+ "doc_id": "K055",
+ "path": "/learn/knowledge/mutual-funds/balanced-advantage-and-dynamic-asset-allocation-funds",
+ "title": "Balanced Advantage and Dynamic Asset Allocation Funds",
+ "category": "Mutual Funds, ETFs & Fund Investing",
+ "sub": "How these funds move between shares and debt, what net equity shows that the share column hides, when the tax of a share fund applies, and how they did in four falls beside plain mixes.",
+ "as_of": "2026-12-27",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "A balanced advantage fund moves its money between shares and debt as its own model or its manager decides, because SEBI sets no fixed split. On 30 November 2026 nine such funds had between 16.41% and 79.73% of their money truly exposed to shares.",
+   "body_html": "<p>The name covers one idea and many ways of carrying it out. Two funds of this category can behave as differently as a debt fund and a share fund. What the papers and the NAV records read for this document show:</p>\n<ul><li><b>The share figure on the front page can mislead.</b> A fund may own shares worth 65% of its money and sell futures on a part of them. Only the part without futures, called net equity, rises and falls fully with the market.</li>\n<li><b>The models disagree by design.</b> A valuation model adds shares as prices fall. A trend model cuts them. In the falls of 2020 and 2025 each kind was late on the way back up.</li>\n<li><b>Falls were smaller than the Nifty 50's, and not small.</b> In the fall of 2020 the middle fund of 15 lost 22.27% from its high. An index fund on the Nifty 50 lost 38.43%, a mix with 65% in shares 25.49% and a half-and-half mix 19.69%.</li>\n<li><b>The long-run verdict depends on the yardstick.</b> Over three-year periods the middle fund was ahead of the half-and-half mix in 59 of 66 cases, of the 65/35 mix in 31 and of the index fund in 8. These periods overlap, so they are far fewer than 66 separate tests.</li>\n<li><b>Tax follows the holdings, not the label.</b> Many of these funds aim to be taxed like share funds by keeping 65% in listed shares. One fund read had 23.15%, hedged shares included.</li></ul>\n<p>AMFI counted 37 schemes with ₹3,36,360.08 crore on 30 November 2026, the largest of the hybrid categories by month-end assets. This document explains how the mix is decided, how to read net equity, what the tax law asks and what the record shows. It does not rank funds.</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "Balanced advantage and dynamic asset allocation are two names for one SEBI category: an open-ended fund that holds shares and debt and may change the mix at any time.",
+   "body_html": "<p>SEBI's Master Circular describes the category in one line: \"Investment in equity/ debt that is managed dynamically\". The label printed on every such scheme is \"An open ended dynamic asset allocation fund investing in debt and equity instruments only\". No smallest or largest share is given, and <a href=\"/learn/economy/mutual-fund-categories\">the page on fund categories</a> shows how other categories are fixed. The line itself has not changed since the circular of October 2017. The words \"investing in debt and equity instruments only\" are newer.</p>\n<p>The neighbour in SEBI's table shows what is missing. An equity savings fund has a printed band for its net long equity, 15% to 40% of total assets. A dynamic fund has none, so its limits are the ones its own scheme document sets.</p>\n<h3>Gross equity and net equity</h3>\n<p>Two figures describe the shares in such a fund.</p>\n<ul><li><b>Gross equity</b> is the value of all shares the fund owns, as a part of its assets.</li>\n<li><b>Net equity</b> is gross equity less the shares that are hedged, that is, covered by futures the fund has sold on them. Fund houses also call it unhedged equity.</li></ul>\n<p>A future is a contract to buy or sell a share at a fixed price on a later date. A fund that owns a share and sells a future on it gains on the future about as much as it loses on the share, and the other way round. What is left is the gap between the two prices. Earning that gap is called arbitrage, and it behaves more like interest than like a share.</p>\n<h3>One month, in rupees</h3>\n<p>Take ₹1,00,000 in a fund that has ₹70,000 in shares and ₹30,000 in debt, and has sold futures on ₹20,000 of the shares. Gross equity is 70% and net equity 50%. The figures below are FinLit's own example. They assume that the future is sold 0.5% above the share price and kept to its last day, that debt earns 0.5% in the month, that futures trades cost 0.05% in transaction tax and 0.02% in brokerage, and that there is no other cost.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Part</th><th>Shares fall 10%</th><th>Shares rise 10%</th></tr></thead><tbody><tr><td>Shares of ₹70,000</td><td>−₹7,000</td><td>+₹7,000</td></tr><tr><td>Futures sold on ₹20,000</td><td>+₹2,100</td><td>−₹1,900</td></tr><tr><td>Debt of ₹30,000</td><td>+₹150</td><td>+₹150</td></tr><tr><td>Tax and brokerage on the futures</td><td>−₹17.67</td><td>−₹18.47</td></tr><tr><td><b>Result</b></td><td><b>−₹4,767.67</b></td><td><b>+₹5,231.53</b></td></tr><tr><td>Same fund without the futures</td><td>−₹6,850</td><td>+₹7,150</td></tr><tr><td>Plain mix: ₹50,000 shares, ₹50,000 debt</td><td>−₹4,750</td><td>+₹5,250</td></tr></tbody></table></div>\n<p>The hedged fund with 70% in shares moved almost exactly like the plain mix with 50%. That is the whole point of the net figure. The sum rests on its assumptions: if the future had been 0.2% below the share price, the falling month would have ended at −₹4,907.57 and the rising month at +₹5,091.63.</p>\n<p>From here on, \"net\" always means after hedges and \"gross\" always means before them.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "The fund turns a signal into a wanted net equity level, then reaches it by trading shares or by selling and closing futures, usually within limits that its scheme document prints.",
+   "body_html": "<h3>From signal to share level</h3>\n<p>The work has four steps, though houses differ in how much of each they publish.</p>\n<ul><li><b>Read the signal.</b> It may be a valuation ratio such as price to earnings (P/E) or price to book (P/B), a price trend, the size of recent swings, or several of these.</li>\n<li><b>Turn it into a wanted level.</b> A formula, a table of bands or the manager says how much net equity goes with that reading.</li>\n<li><b>Check the limits.</b> The scheme document sets a floor and a ceiling, for example 30% to 80%.</li>\n<li><b>Trade.</b> The manager buys or sells shares, or leaves the shares alone and changes the futures.</li></ul>\n<h3>An example the house printed</h3>\n<p>ICICI Prudential's presentation of November 2025 shows how its P/B model works in steps. At a ratio of 3.82 the wanted level was 47.14%. The fund kept 65% in shares and sold derivatives for 17.86%, and 65 less 17.86 is 47.14. At a ratio of 2.71 the wanted level was 77%, and it sold none. The house says the model has been in use since March 2010 and keeps net equity between 30% and 80%. It does not print the formula.</p>\n<h3>Why futures are used</h3>\n<p>Cutting a share holding and building it up again takes two trades in the share itself. A future sold on it leaves the holding untouched. There is a second reason, and some houses state it openly: they count hedged shares towards the 65% in shares that the tax law asks of an equity oriented fund. UTI's paper of July 2023 gives the example of a fund with 45% net that adds 20% in arbitrage to reach 65%. Bandhan's scheme document of May 2025 says that keeping gross equity at 65% or more \"will provide the scheme with equity fund taxation\".</p>\n<h3>What the hedge costs</h3>\n<p>Every future has a last day, so a hedge that is to go on has to be sold again. In the example above, in a flat market, one round costs ₹18.07 in transaction tax and brokerage. Twelve rounds cost ₹216.84, or 0.22% of the fund a year when a fifth of it is hedged. The gap between the future and the share usually pays for this, as long as the future is the dearer of the two.</p>\n<p>The tax rate used is the present one. The Finance Act, 2026 raised the tax on selling a future to 0.05% of its price; the section names no start day and the Act's commencement clause does not list it, so FinLit reads it as in force from the President's assent on 30 March 2026. The Finance (No. 2) Act, 2024 had set 0.02% from 1 October 2024.</p>\n<h3>A good hedge is on the same share</h3>\n<p>A future on the Nifty 50 against a basket of other shares protects only as far as the two move together. UTI says that it prefers futures on single shares for this reason. ICICI Prudential's fund used both on 30 September 2024: it had sold index futures for 8.08% of its assets and futures on single shares for 20.34%, against shares of 67.92%. SEBI wrote in a published letter about focused funds that \"only perfect hedging may be considered as a hedge\" when exposure is counted.</p>\n<h3>Slow on purpose</h3>\n<p>Most models carry a brake. Without one, the fund would trade on every small move and pay for it.</p>\n<ul><li>Motilal Oswal and DSP, in their papers of 2023 and 2020, read the average of the last 30 days and not the latest day.</li>\n<li>UTI runs its model weekly but moves only if the gap is more than 7 points. With net equity at 62%, a signal of 67% changes nothing; one of 71% or 53% leads to a trade.</li>\n<li>Axis's paper of June 2026 describes a committee that reviews the mix each month.</li></ul>\n<p>A brake saves cost and gives up speed. The Nifty 50 index fund used in this document lost 37.24% in 33 days in early 2020, from 19 February to 23 March. A 30-day average takes in only part of such a move.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "Dynamic funds fall into four broad kinds, by what moves the mix: valuation, trend, a blend of several signals, or the manager's own judgment.",
+   "body_html": "<p>The table uses each house's own dated paper. Some papers are earlier editions, so limits may have changed since. The order is by kind of model and says nothing about quality.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>House and paper</th><th>What it reads</th><th>Limits on net equity in that paper</th></tr></thead><tbody><tr><td>ICICI Prudential, November 2025</td><td>Price to book</td><td>30% to 80%</td></tr><tr><td>Motilal Oswal, November 2023</td><td>An index built from the Nifty 50's P/E, P/B and dividend yield</td><td>Bands from 30% to 100%</td></tr><tr><td>UTI, July 2023</td><td>Forward P/E, trailing P/B, dividend yield, and earnings yield against the 10-year government bond yield</td><td>30% to 90%</td></tr><tr><td>LIC, November 2026</td><td>P/E, P/B, market value against GDP, interest rates</td><td>Not told in the page read</td></tr><tr><td>Sundaram, February 2020 (launch plan)</td><td>Trailing P/E</td><td>30% to 100%, in five bands</td></tr><tr><td>Samco, November 2025</td><td>Price trend, volatility, new highs and lows, credit spreads</td><td>0% to 100%</td></tr><tr><td>DSP, March 2025</td><td>P/E and P/B ranked against history, plus momentum; India VIX sets the speed</td><td>20% to 90%</td></tr><tr><td>Nippon India, June 2024</td><td>Trend with valuation</td><td>Ceiling of 85%</td></tr><tr><td>Tata, October 2023</td><td>Average of trailing and forward P/E, then an adjustment of up to 10% either way for global correlation, momentum and volatility</td><td>Not told in the leaflet</td></tr><tr><td>Bandhan, May 2025</td><td>Valuation, fundamental and technical measures</td><td>20% to 90%</td></tr><tr><td>Axis, June 2026</td><td>Valuation, earnings, trend, macro and global events</td><td>0% to 100% in the presentation</td></tr><tr><td>Edelweiss, November 2026</td><td>An in-house model; no input is named</td><td>Floor of 30%</td></tr><tr><td>Aditya Birla Sun Life, November 2024</td><td>No model is named in the strategy section</td><td>Ceiling of 90%</td></tr></tbody></table></div>\n<h3>Valuation models</h3>\n<p>These act against the crowd: fewer shares when the market looks costly by the chosen ratio, more when it looks cheap. Motilal Oswal's paper prints its whole table. When its valuation index is below 70 the fund may be 100% in shares. Between 90 and 100 the band is 60% to 75%, between 100 and 110 it is 50% to 60%, and at 120 or more 30% to 40%. Sundaram's launch plan did the same with one ratio: 30% to 45% above a P/E of 24, 60% to 75% at 18 to 21, and 90% to 100% below 15. The house marked it as illustrative and open to yearly review.</p>\n<h3>Trend models</h3>\n<p>Samco's scheme document describes the reverse. The fund has more shares in a clear upward trend with small swings and zero or near zero when the market breaks down. It names moving averages of 50, 100 and 200 days among the inputs, without their weights. Only at extremes does it turn to buying into a fall.</p>\n<h3>Blends and judgment</h3>\n<p>DSP's paper ranks two ratios against their own history with equal weight and then adds 10 points of shares when moving averages show momentum. The manager reviews the result. Axis describes a rule-based model on five groups of signals, and a committee reviews the allocation each month. None of the thirteen papers says that judgment alone decides; Aditya Birla Sun Life's names no model, which leaves the question open.</p>\n<p>Even a rule-based fund has a person behind it. Motilal Oswal's paper shows net equity of 69.4% and 69.7% in March and April 2023, outside its band, and calls this \"Discipline with Discretion\". UTI's scheme document of November 2026 gives its manager \"the final prerogative\" over the share level.</p>\n<h3>What is not disclosed</h3>\n<p>SEBI's format for a scheme document asks for the asset allocation table, the strategy in simple terms and the benchmark. It has no line for a model's inputs, its bands or its past signals. Of the thirteen houses above, only four print a band, a table or a rule that a reader could follow: Motilal Oswal, UTI, Sundaram and DSP. None of the papers read gives a full dated list of past signals beside what the fund then owned.</p>\n<h3>One category on one day</h3>\n<p>The table holds the nine funds, of 37 schemes in the category, whose papers FinLit opened and could read a net figure from. It is neither a full list nor a random sample: the other houses publish the same monthly file, and FinLit did not work through those.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fund, 30 November 2026</th><th>Gross equity</th><th>Hedged</th><th>Net equity</th></tr></thead><tbody><tr><td>PPFAS</td><td>23.15%</td><td>6.74%</td><td>16.41%</td></tr><tr><td>DSP</td><td>72.4%</td><td>17.5%</td><td>54.9%</td></tr><tr><td>ICICI Prudential</td><td>67.48%</td><td>8.83%, printed as derivatives</td><td>58.64%</td></tr><tr><td>Invesco</td><td>67.89%</td><td>7.69%</td><td>60.20%</td></tr><tr><td>UTI</td><td>72.39%</td><td>7.52%</td><td>64.88%</td></tr><tr><td>Nippon India</td><td>77.24%</td><td>10.70%, with a bought future of 0.16%</td><td>66.70%</td></tr><tr><td>Franklin Templeton</td><td>69.17%</td><td>2.30%</td><td>66.87%</td></tr><tr><td>Tata</td><td>72.49%</td><td>1.42%</td><td>71.07%</td></tr><tr><td>Aditya Birla Sun Life</td><td>80.16%</td><td>0.43%</td><td>79.73%</td></tr></tbody></table></div>\n<p>The gap between the two ends was 63.32 points. Without PPFAS it was 24.83 points. UTI, Nippon India, Franklin Templeton and Tata are FinLit's sums from the portfolio files; the others are printed by the houses. DSP's and Aditya Birla Sun Life's gross figures add the two printed parts. A house may also change what it counts: ICICI Prudential's net figure of November 2026 leaves equity options out, while its figures of September 2024 and March 2025 counted them. The sites of HDFC, Kotak and Edelweiss refused access, so their funds are missing here. HDFC's is one of the older funds in the category, and its absence narrows what the table can say.</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "Four numbers describe a dynamic fund: net equity, the fall from its high, its result against a plain mix, and its turnover counted in two ways.",
+   "body_html": "<h3>Net equity from a portfolio file</h3>\n<p><b>Net equity = (value of shares held − value of futures sold on them + value of futures bought) ÷ net assets × 100</b></p>\n<p>UTI's file for 30 November 2026 lists shares of ₹2,20,542.66 lakh, futures sold of ₹22,896.22 lakh and net assets of ₹3,04,654.39 lakh. Shares less futures is ₹1,97,646.44 lakh, and dividing by net assets gives 64.88%. The factsheet is not needed for this. Every scheme publishes the file each month.</p>\n<h3>Plain mixes as yardsticks</h3>\n<p>A dynamic fund charges for deciding the mix. The fair question is what a mix that nobody decides would have done. This document uses three yardsticks throughout:</p>\n<ul><li>the UTI Nifty 50 Index Fund, regular plan, growth option, for shares alone;</li>\n<li>a 65/35 mix of that fund and ICICI Prudential Liquid Fund, put back to 65/35 at each month-end;</li>\n<li>a 50/50 mix of the same two funds.</li></ul>\n<p>The mixes carry both funds' costs, but no cost or tax for the monthly switching, which flatters them. An index fund counts dividends. The index figure in the news does not, so its dates can differ: the page on <a href=\"/learn/economy/how-often-the-market-falls-10-percent\">how often the market falls 10%</a> follows the index without dividends. With values to 22 December 2026 it puts the low of 2026 on 8 October and shows no recovery yet, while the index fund had its low on 31 March and was back at its high on 30 November. That page also starts the fall of 2022 in January 2022, because its record begins only in December 2021; the fund's high was on 18 October 2021.</p>\n<h3>Size of falls</h3>\n<p><b>Fall = (lowest NAV after the high ÷ high − 1) × 100.</b> The middle fund is the one with as many funds above it as below.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fall of</th><th>Funds</th><th>Middle fund</th><th>Smallest and largest</th><th>Index fund</th><th>65/35 mix</th><th>50/50 mix</th></tr></thead><tbody><tr><td>2020</td><td>15</td><td>22.27%</td><td>14.84% and 33.34%</td><td>38.43%</td><td>25.49%</td><td>19.69%</td></tr><tr><td>2021 to 2022</td><td>19</td><td>8.51%</td><td>4.52% and 14.58%</td><td>16.62%</td><td>10.31%</td><td>7.55%</td></tr><tr><td>2024 to 2025</td><td>34</td><td>9.34%</td><td>1.32% and 27.00%</td><td>15.53%</td><td>9.35%</td><td>6.60%</td></tr><tr><td>2026</td><td>35</td><td>9.06%</td><td>0.14% and 18.10%</td><td>15.15%</td><td>9.52%</td><td>7.05%</td></tr></tbody></table></div>\n<p>In all four falls the middle fund lost less than the index fund and more than the half-and-half mix. Against the 65/35 mix it was a little better three times and level once.</p>\n<h3>Days back to the high</h3>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fall of</th><th>Funds back at their high by 24 December 2026</th><th>Middle fund, days</th><th>Index fund</th><th>65/35 mix</th><th>50/50 mix</th></tr></thead><tbody><tr><td>2020</td><td>15 of 15</td><td>180</td><td>300</td><td>269</td><td>227</td></tr><tr><td>2021 to 2022</td><td>19 of 19</td><td>297</td><td>389</td><td>303</td><td>211</td></tr><tr><td>2024 to 2025</td><td>29 of 34</td><td>252</td><td>396</td><td>273</td><td>231</td></tr><tr><td>2026</td><td>32 of 35</td><td>211.5</td><td>332</td><td>313</td><td>308</td></tr></tbody></table></div>\n<p>Days run on the calendar from the high to the first NAV at or above it, and the middle is taken among funds that did get back. In the 2026 row three of the 32, the funds of Motilal Oswal, NJ and Shriram, regained only a high of that range, still below their highs of September 2024. Getting back once does not mean staying there. On 24 December 2026 the index fund's NAV of 175.3211 was again below its high of 30 November 2026.</p>\n<h3>Returns against the yardsticks</h3>\n<p>FinLit took the return of every fund for every one-year and three-year period between month-ends, starting from June 2018. The one-year periods hold 11 funds at the start and 35 at the end, the three-year periods 11 and 29.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Periods where the middle fund was ahead of</th><th>One year, 90 periods</th><th>Three years, 66 periods</th></tr></thead><tbody><tr><td>Index fund</td><td>36</td><td>8</td></tr><tr><td>65/35 mix</td><td>43</td><td>31</td></tr><tr><td>50/50 mix</td><td>44</td><td>59</td></tr></tbody></table></div>\n<p>The three answers belong together. Against the index fund the middle fund mostly lost, against the 65/35 mix it was near even, and against the 50/50 mix it was mostly ahead over three years and near even over one. Neighbouring periods share most of their months. A stretch of good months therefore shows up in many of them, and 66 periods carry the information of only a few separate ones. The wins are bunched too: the middle fund beat the 65/35 mix in 1 of the 31 three-year periods that began by December 2020 and in 30 of the 35 that began later.</p>\n<h3>Turnover, two figures</h3>\n<p>Fund houses print turnover for share trades alone and again with derivatives. SBI's fund showed 0.14 and 2.56 on 30 November 2026, ICICI Prudential's 0.37 and 2.03, Invesco's 0.50 and 2.09. Hedges that are sold again every month swell the second figure, so it says little about how often the manager changes shares. The guide to <a href=\"/learn/knowledge/mutual-funds/portfolio-turnover-and-concentration\">turnover and concentration</a> explains the ratio.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "India's rules leave the mix to the fund house, but they limit total exposure, define what counts as a hedge, force monthly disclosure and tie the tax to listed shares held.",
+   "body_html": "<h3>What SEBI asks of the scheme</h3>\n<p>A fund house may run one scheme in this category. If a market move alone takes the scheme outside the limits in its own document, the rule on passive breaches gives it 30 business days to come back. The scheme has a single benchmark. For hybrid schemes with 40% to 60% in shares, SEBI's circular expects an index made half from shares and half from bonds. The houses read print one of two: CRISIL Hybrid 50+50 Moderate Index or NIFTY 50 Hybrid Composite Debt 50:50 Index.</p>\n<p>An old chart may cross two benchmarks. ICICI Prudential's fund was measured against an index with 65% in shares until 30 April 2018, when the half-and-half index replaced it.</p>\n<h3>How far futures may go</h3>\n<p>Shares, debt, derivatives and other permitted assets added together may not pass 100% of net assets, so futures cannot be used to have more than the fund owns. Premiums on options, paid and received, stop at 20%. A hedge with futures sold against shares is left out of the count when three conditions are met: it is on the same underlying security, it is no larger than the holding, and it is not set against another derivative. Covered calls and some interest rate hedges of bonds are left out under rules of their own. Cash and near-cash with less than 91 days to run is left out as well.</p>\n<h3>What the public can see</h3>\n<p>The month-end portfolio appears within 10 calendar days. SEBI's format has a table for hedges through futures, a line for the \"Total %age of existing assets hedged through futures\", and a separate table for positions that are not hedges. <a href=\"/learn/knowledge/mutual-funds/mutual-fund-portfolio-disclosure\">Portfolio disclosure</a> explains the file.</p>\n<p>The risk label works on the net position too. For the Risk-o-meter a share and the future sold on it are both left out of the score. A fund with 65% in shares and a large hedge can therefore carry a lower label than its share column suggests. Labels differ inside the category: on 30 November 2026 SBI's fund was shown as Very High and the PPFAS fund as Moderately High, with a benchmark at High in both cases.</p>\n<h3>The 65% line in tax law</h3>\n<p>The Income-tax Act, 2025 calls a fund equity oriented when at least 65% of its total proceeds is in shares of domestic companies listed on a recognised exchange (section 198(8), pages 222 and 223). The share is measured as \"the annual average of the monthly averages of the opening and closing figures\". One low month does not decide it.</p>\n<p>In figures: six months at 72% and six at 59% average 65.5%, which passes. Six months at 70% and six at 58% average 64%, which does not.</p>\n<p>The section speaks of shares held and does not mention futures sold on them. On that reading, which is FinLit's and also how the fund houses describe their funds, a fund can be 65% in shares for tax and 30% net in risk.</p>\n<h3>Which side of the line a fund is on</h3>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Type of fund</th><th>Gain counts as long-term</th><th>Long-term rate</th><th>Short-term rate</th></tr></thead><tbody><tr><td>Equity oriented</td><td>After 12 months</td><td>12.5% on the part above ₹1,25,000 a tax year (section 198)</td><td>20% (section 196)</td></tr><tr><td>Neither equity oriented nor specified</td><td>After 24 months</td><td>12.5%, without the ₹1,25,000 allowance (section 197)</td><td>The holder's slab rate</td></tr><tr><td>Specified mutual fund: more than 65% in debt and money market instruments</td><td>Never, for units bought on or after 1 April 2023 (section 76, pages 123 and 124)</td><td>Not used</td><td>The holder's slab rate</td></tr></tbody></table></div>\n<p>Cess, and surcharge where it applies, comes on top. The two equity rates also need securities transaction tax to be charged or paid. The holding periods are in section 2(101), page 20.</p>\n<p>The middle row matters in this category more than in most. A dynamic fund that lets its listed shares slip under 65% on average, without filling up with debt, lands there. The scheme documents of ICICI Prudential (2024) and Aditya Birla Sun Life (2024) keep gross equity at 65% or more, so debt stops at 35%. The PPFAS fund is built differently: on 30 November 2026 it had 23.15% in shares, 13.68% in REITs and InvITs, and 63.17% in bonds, bills, cash and a liquid fund. One day does not settle a yearly test, and FinLit did not read that scheme's tax note. The scheme document says which type a fund aims to be.</p>\n<h3>The same gain on two sides</h3>\n<p>Take a gain of ₹3,00,000 with no other gains and 4% cess. All units were bought after 1 April 2023.</p>\n<ul><li>Held over 24 months, equity oriented fund: ₹1,75,000 is taxed at 12.5%, and the bill with cess is ₹22,750.</li>\n<li>Held over 24 months, fund that missed the test but is not a specified fund: 12.5% on the whole gain, ₹39,000.</li>\n<li>Sold within 12 months by a person in the 30% slab: ₹62,400 for the equity oriented fund and ₹93,600 for the other.</li></ul>\n<p>Moves made inside the fund bring no tax bill to the holder, since a mutual fund's own income is exempt on conditions (Schedule VII). Someone who shifts money between a share fund and a debt fund pays on each gain. Income paid out by the fund is taxed at the slab rate. <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual fund taxation in India</a> has the full tables.</p>\n<h3>The same line in the fee rule</h3>\n<p>SEBI's regulations of 2026 use 65% for another purpose. A scheme with that much of its net assets in equity and equity related instruments may charge a base expense ratio of up to 2.10% on its first ₹500 crore. For other schemes the limit is 1.85%. Equity related instruments include equity derivatives here, so this test is not the tax test, though the number is the same.</p>\n<h3>Changes already announced</h3>\n<p>Two circulars touch these funds from April 2027. A common advertisement code will cover how they are promoted, and fund houses may settle a scheme's cash market trades on a net basis. Neither changes how the mix is decided. The dates are in the table of announced changes.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "Funds that change their share level by rule exist in other markets, where regulators look mainly at how much risk derivatives add; research on whether the timing pays points both ways.",
+   "body_html": "<h3>Limits on derivatives elsewhere</h3>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Place</th><th>What is limited</th></tr></thead><tbody><tr><td>United States, rule 18f-4</td><td>Value at risk (the loss not expected to be passed in most periods) stays within 200% of a reference portfolio's, or within 20% of net assets. A fund with derivatives of up to 10% of net assets is let off.</td></tr><tr><td>European Union, UCITS funds</td><td>Derivative exposure stays within 100% of net assets, or, for funds that use the absolute risk method, value at risk stays within 20% of net assets.</td></tr><tr><td>India</td><td>Shares, debt and derivatives together stay within 100% of net assets, with hedges that meet set conditions and short cash left out.</td></tr></tbody></table></div>\n<p>India counts positions and uses no risk model for this limit. The other two allow one. The American text was read in the 2025 edition of the federal code. The European limits come from guidelines of July 2010. The European regulator found in April 2025 that funds on the absolute method were at least 8% of the UCITS sector.</p>\n<h3>Studies of timing</h3>\n<p>Three studies were read. All of them cover the United States, and none covers an Indian fund.</p>\n<ul><li><b>Valuation against interest rates, 1970 to 2000.</b> A paper of the Federal Reserve Bank of Kansas City (May 2002) left shares whenever the earnings yield was very low compared with interest rates. One dollar grew to $101 when the yardstick was the yield on short bills and to $66 when it was the yield on ten-year notes, against $47 for the index left alone. After a cost of 1% a trade the two came to $75 and about $47, the second level with the index, though with smaller swings. Neither difference in average returns was statistically significant. The paper also found that the earnings yield by itself, which is the P/E turned upside down, \"is not a very useful tool for market timing\".</li>\n<li><b>Volatility, data from 1926 to 2015.</b> A working paper of October 2016 by two academics at Yale cut risk after months with large swings. For the US market this raised the Sharpe ratio, a measure of return for each unit of risk, by 25%.</li>\n<li><b>Volatility again, 103 US strategies, data to 2016.</b> A study in the Journal of Financial Economics (2020) found that the version that cut risk did better in 53 cases and worse in 50. Versions that a real investor could have run at the time generally did worse.</li></ul>\n<p>The third study answers the second, and both are about US factors and strategies, not about a hybrid fund with fees. They show how much a result can depend on the period and on whether the rule could have been followed at the time. No study of this Indian category by a journal, a central bank or a regulator was opened for this document.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Dated records show models of different kinds going through the same falls, a house that gave its manager more freedom, and money that came in and went out in very uneven months.",
+   "body_html": "<h3>Spring 2020: three funds that read valuations</h3>\n<p>Between 19 February and 23 March 2020 the Nifty 50 index fund lost 37.24%. Three funds whose models use valuation ratios went into it with different share levels.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fund</th><th>19 Feb to 23 Mar 2020</th><th>23 Mar to 30 Jun 2020</th><th>30 Jun 2020 to 31 Mar 2021</th></tr></thead><tbody><tr><td>Motilal Oswal</td><td>−22.27%</td><td>+21.09%</td><td>+15.16%</td></tr><tr><td>DSP</td><td>−19.42%</td><td>+19.51%</td><td>+15.36%</td></tr><tr><td>ICICI Prudential</td><td>−26.79%</td><td>+25.53%</td><td>+25.33%</td></tr><tr><td>Nifty 50 index fund</td><td>−37.24%</td><td>+35.42%</td><td>+43.53%</td></tr></tbody></table></div>\n<p><b>What the houses print about their share levels.</b> Motilal Oswal's paper gives net equity of 44% in February 2020, 72% in March and 84% in April, then 57% in July and 43% in September. DSP's note of July 2020 says that its model suggested 30% even before January 2020 and that the fund went to 80% as the market corrected; its presentation gives the model's month-end levels, 30% in December 2019, 40% in January, 50% in February and 70% from March to May 2020, and shows the fund at 29.39% on 31 December 2020. ICICI Prudential prints two charts. One starts at about 46% a few months before the fall. The other shows 73.7% at the month-end when the Sensex was 29,468, and the next low labelled on it, 30.5%, stands much later, beside a Sensex of 63,100.</p>\n<p><b>What the record shows.</b> All three raised their share level above where it stood before the fall. The higher figures of Motilal Oswal and ICICI Prudential are for the end of March 2020, after the low of 23 March; DSP's note gives no day for its 80%, and its model's month-end levels of 2020 do not go above 70%. That model asked for more shares while prices were still falling, but the papers do not show how much the three funds bought on the way down. All three fell less than the index fund. As prices rose, their ratios looked costly again and the models cut. From June 2020 to March 2021 the index fund gained 43.53% and the three funds between 15.16% and 25.33%. Over the whole stretch from 19 February 2020 to 31 March 2021, the index fund was up 21.99%, ICICI Prudential 15.18%, DSP 11.09% and Motilal Oswal 8.39%.</p>\n<p>A high share level near the low point was not enough to keep up, because it did not last. The holder's experience was still smoother: ICICI Prudential's fund was back at its high of 12 February 2020 after 198 days, against 300 for the index fund from its own high.</p>\n<h3>September 2024 to June 2025: a trend model and a valuation model</h3>\n<p>Samco's fund cuts shares when prices weaken. ICICI Prudential's cuts them when prices look costly. The market fell from late September 2024, and the index fund reached its low on 4 March 2025.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fund</th><th>27 Sep 2024 to 28 Feb 2025</th><th>28 Feb to 30 Jun 2025</th><th>Net equity printed</th></tr></thead><tbody><tr><td>Samco</td><td>−13.75%</td><td>+5.08%</td><td>15.63% on 28 February 2025, with 70.09% gross</td></tr><tr><td>ICICI Prudential</td><td>−6.64%</td><td>+10.66%</td><td>31.8% on 30 September 2024 and 40.9% on 31 March 2025</td></tr><tr><td>Nifty 50 index fund</td><td>−15.24%</td><td>+15.78%</td><td>Not relevant</td></tr></tbody></table></div>\n<p>The trend model had fallen nearly as much as the index fund by the time its net equity reached 15.63%, four days before the index fund's low. The rise that followed found it with few shares. The valuation model had gone in with 31.8% and had already raised its level by the end of March. In 2020 it was the valuation models that lagged in the rise. Neither kind was ahead every time.</p>\n<h3>DSP, September 2024: when the manager gets more freedom</h3>\n<p>DSP's presentation with data of December 2020 prints a table. With valuations in the cheapest fifth of their history the fund would have 90% in shares, and in the costliest fifth 20%. The signal was a 30-day average, which the house said was meant to reduce whipsaws. Its October 2026 presentation notes a change of fundamental attribute in September 2024 \"allowing more flexibility\" to the fund manager. The scheme document of 21 September 2024 leaves the final share level to the manager, who may use the output of several in-house models or not.</p>\n<p>The scheme name and the NAV history run on without a break. The older scheme document, in its edition of October 2022, fixed the share level by a printed table; the new one has no such table and names no valuation ratio. The house's presentations of March 2025 and October 2026 still show the same two ratios and limits of 20% and 90%, with a review by the manager. A ten-year return of such a fund therefore joins a stricter period to a freer one. The change took effect on 21 September 2024.</p>\n<h3>Money in August 2021 and November 2026</h3>\n<p>AMFI's monthly reports show how unevenly money reaches the category. The largest month was August 2021, with ₹16,570.97 crore coming in net. AMFI lists one new scheme that month, SBI Balanced Advantage Fund, which raised ₹14,551 crore. The Nifty 50 index fund reached the high before the next fall on 18 October 2021.</p>\n<p>November 2026 was the opposite: ₹2,554.00 crore came in, ₹4,391.45 crore went out, and the net figure of −₹1,837.44 crore is the lowest in 92 monthly reports. AMFI's reports give no reason, and none is suggested here.</p>\n<h3>Two different ends of the record</h3>\n<p>By 24 December 2026 five funds had not got back to their highs of September 2024: those of Motilal Oswal, quant, NJ, Samco and Shriram. Each was also below its latest high on that day, by 6.08% to 12.03%. In the same fall DSP's fund lost 4.91% and was back in 210 days, and Aditya Birla Sun Life's lost 9.14% and was back in 230.</p>\n<p>The model may not be the whole reason. A fund's own shares can do worse or better than the market whatever its share level. quant's factsheet of October 2026 lists 11.09%, 10.06%, 9.93% and 9.71% of assets in its four largest shares. For the other four, FinLit did not work out how much came from the share level and how much from the shares picked.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "For a holder the category replaces a decision about the mix with trust in a method, and for the market it adds a large pool that trades by rule.",
+   "body_html": "<h3>For the person who holds the fund</h3>\n<ul><li><b>Fewer decisions.</b> The fund changes the mix, so the holder does not have to choose a day. The page on <a href=\"/learn/economy/missing-the-markets-best-days\">missing the market's best days</a> shows why being out on a few days changes a result so much. A fund that cuts shares faces the same problem.</li>\n<li><b>No tax on each change.</b> Someone who does this alone with two funds pays tax whenever a gain is booked.</li>\n<li><b>Less certainty about what one owns.</b> A plain 50/50 mix is 50/50. This fund can be 30% net one year and 70% the next. Anyone who counts it as \"half shares\" in a wider plan is guessing, unless the net figure is read each month.</li>\n<li><b>A smaller part of a strong rise.</b> The model that softened the fall is often the one that has few shares when prices run up.</li></ul>\n<h3>What it costs</h3>\n<p>Base expense ratios on 30 November 2026, before brokerage and taxes on trades:</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fund</th><th>Regular plan</th><th>Direct plan</th></tr></thead><tbody><tr><td>ICICI Prudential</td><td>1.14%</td><td>0.70%</td></tr><tr><td>SBI</td><td>1.28%</td><td>0.64%</td></tr><tr><td>Aditya Birla Sun Life</td><td>1.49%</td><td>0.58%</td></tr><tr><td>Invesco</td><td>1.84%</td><td>0.76%</td></tr><tr><td>LIC</td><td>2.04%</td><td>0.77%</td></tr><tr><td>PPFAS, with far fewer shares</td><td>0.53%</td><td>0.23%</td></tr></tbody></table></div>\n<p>The base figure is not the whole bill. SBI prints both: with brokerage, trading costs and taxes its regular plan came to 1.66% against a base of 1.28%, and its direct plan to 0.91% against 0.64%. On ₹1,00,000 the gap between SBI's two plans was about ₹750 a year. Some schemes also keep back a charge from people who leave early; <a href=\"/learn/knowledge/mutual-funds/exit-load-redemption-and-settlement\">the guide to redemption</a> covers it.</p>\n<h3>For the market</h3>\n<p>The category had ₹92,832.57 crore in 20 schemes in April 2019 and ₹3,36,360.08 crore in 37 schemes in November 2026, or 27.65% of all hybrid scheme money. Folios went from 24,58,452 to 57,65,122.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Financial year</th><th>Net money in, ₹ crore</th></tr></thead><tbody><tr><td>2019-20</td><td>6,075.79</td></tr><tr><td>2020-21</td><td>418.79</td></tr><tr><td>2021-22</td><td>56,997.31</td></tr><tr><td>2022-23</td><td>4,453.94</td></tr><tr><td>2023-24</td><td>10,765.33</td></tr><tr><td>2024-25</td><td>18,558.61</td></tr><tr><td>2025-26</td><td>16,644.43</td></tr><tr><td>April to November 2026</td><td>−1,574.90</td></tr></tbody></table></div>\n<p>Money left in 24 of the 92 months. Valuation models tend to buy shares into falls and trend models tend to sell, so the pool does not push in one direction. How much of the daily trade in shares or futures comes from these funds is not published in the papers read.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "The main risks are that the model is late or wrong, that the label hides how many shares the fund has, and that the past record belongs to survivors and older methods.",
+   "body_html": "<ul><li><b>A smaller fall is still a fall.</b> The largest loss in 2020 was 33.34% (HDFC's fund), and the middle one 22.27%. Over one-year periods between June 2018 and November 2026, 14.0% of fund results were below zero, and the weakest was −25.28%. For the index fund 21.1% were below zero, for the 65/35 mix 11.1% and for the 50/50 mix 6.7%.</li>\n<li><b>The model can be late both ways.</b> Averages, bands and monthly meetings save trading cost and add delay. The cases above show it for both kinds of model.</li>\n<li><b>Cheap can get cheaper.</b> A valuation signal says that a price is low against earnings or book value. It does not say when that ends. The Nifty 50's own ratios are on <a href=\"/learn/indices/nifty-50\">its page</a>.</li>\n<li><b>Share choice.</b> Net equity tells how many shares, not which ones. In the fall of 2024 to 2025 two funds lost more than the index fund, although the category is meant to cut shares.</li>\n<li><b>The hedge may not match.</b> An index future may move apart from the fund's own shares. If futures trade below share prices, the hedge costs money.</li>\n<li><b>The debt part has its own risk.</b> Bond prices fall when yields rise, and a borrower can fail. <a href=\"/learn/knowledge/mutual-funds/debt-mutual-funds\">Debt mutual funds</a> explains both.</li>\n<li><b>The method can change.</b> The manager may overrule the model, and the house may give its manager more freedom to do so, as DSP's did in 2024.</li>\n<li><b>Tax type can shift.</b> It rests on a yearly average of shares held. The fund decides that average, not the holder.</li>\n<li><b>The label on the risk scale moves.</b> It is worked out each month on what is left after hedges, so a rise in net equity can raise it.</li></ul>\n<h3>Limits of the record itself</h3>\n<p>Only funds alive in December 2026 are counted. Those merged or closed are missing, which makes the middle look better than what all holders got. Many funds are young: 21 of them have a five-year return to 30 November 2026 and 29 a three-year one. The two smallest falls of 2026 come from funds that began in 2024 and 2025. A small fall with few shares is not proof of a better model.</p>\n<p>No three-year period in the count ended below zero; the lowest was 1.07% a year. That is a fact about June 2018 to November 2026, a stretch in which the index fund's own weakest three-year result was 5.7% a year. It is not a promise about the next three years.</p>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "A holder can follow a dynamic fund with a few figures from the monthly portfolio, the factsheet and the scheme document.",
+   "body_html": "<ul><li><b>Net equity, each month.</b> Shares less futures sold, from the portfolio file. The path over a year tells more about the model than its description.</li>\n<li><b>Gross equity near 65%.</b> For a fund that aims at equity taxation, this is the figure the yearly average is built from.</li>\n<li><b>Notices to holders.</b> A change of fundamental attribute, of benchmark or of the model can mean that the older record describes another method.</li>\n<li><b>The debt part.</b> Average maturity and ratings, printed in the factsheet.</li>\n<li><b>Expense ratio, base and total, in both plans.</b></li>\n<li><b>The largest holdings.</b> A fund with a tenth of its money in one share carries a risk that no share level shows.</li>\n<li><b>The Risk-o-meter,</b> reviewed each month.</li></ul>\n<h3>FinLit's live pages for this topic</h3>\n<p><a href=\"/learn/indices/nifty-50\">Nifty 50</a> carries the index level with its P/E, P/B and dividend yield, the raw material of several models. <a href=\"/learn/economy/how-often-the-market-falls-10-percent\">How often the market falls 10%</a> lists each fall and the way back. <a href=\"/learn/tools/mutual-fund-score\">The Mutual Fund Score</a> compares a fund with others of its category and plan. For dynamic funds that comparison mixes funds with very different net equity, so a gap in score may only reflect a gap in shares.</p>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "Short answers to what people ask most about balanced advantage funds, and the terms this document uses.",
+   "body_html": "<details class=\"kd-dd\"><summary>What is a balanced advantage fund?</summary><div><p>It is an open-ended mutual fund that holds shares and debt and changes the split by a model or by its manager's judgment. SEBI sets no fixed split, and the same category is also called dynamic asset allocation.</p></div></details>\n<details class=\"kd-dd\"><summary>What is the difference between gross and net equity?</summary><div><p>Gross equity is all the shares the fund owns. Net equity leaves out the part on which it has sold futures. A fund with 70% in shares and futures sold on 20% has 50% net, and it moves with the market much like a fund with 50% in shares.</p></div></details>\n<details class=\"kd-dd\"><summary>How does the fund decide how much to keep in shares?</summary><div><p>Each house has its own way. Some read ratios such as P/E or P/B and add shares when they are low. Some follow price trends and cut shares in a fall. Others blend signals or leave more to the manager's judgment.</p></div></details>\n<details class=\"kd-dd\"><summary>Why do many of these funds keep 65% in shares and then hedge?</summary><div><p>Tax is the usual reason, and some houses say so in their papers. A fund with a yearly average of at least 65% in listed Indian shares is taxed as equity oriented. The hedge lowers the risk without lowering the shares held.</p></div></details>\n<details class=\"kd-dd\"><summary>Is a balanced advantage fund safe in a fall?</summary><div><p>It can lose money, and has. In the fall of 2020 the middle fund of 15 lost 22.27% from its high, and in 2024 to 2025 the middle fund of 34 lost 9.34%. Both were less than the Nifty 50 index fund lost and more than a half-and-half mix lost.</p></div></details>\n<details class=\"kd-dd\"><summary>Why did my fund rise less than the Nifty 50?</summary><div><p>Most often because it had fewer shares during the rise. A valuation model cuts shares as prices go up, and a trend model waits for proof of an uptrend. The net equity in the monthly portfolio shows whether this was the case.</p></div></details>\n<details class=\"kd-dd\"><summary>Did these funds do better than a 50/50 mix?</summary><div><p>Over three-year periods the middle fund usually did, in 59 of 66. Over one-year periods it did so in 44 of 90. Against a 65/35 mix the counts were 31 of 66 and 43 of 90, and against the index fund 8 of 66 and 36 of 90. The periods overlap.</p></div></details>\n<details class=\"kd-dd\"><summary>Are all balanced advantage funds taxed like share funds?</summary><div><p>No. The type depends on what the fund has held on average over the year. Below 65% in listed Indian shares a fund is not equity oriented, and the long-term rate then starts after 24 months, without the yearly allowance. If it is mainly in debt, every gain on units bought since 1 April 2023 is short-term. The scheme document states the type it aims at.</p></div></details>\n<details class=\"kd-dd\"><summary>Does the P/E tell when a rise or a fall will come?</summary><div><p>It has not done so reliably by itself. The Kansas City Fed's study of US data from 1970 to 2000 called the earnings yield alone \"not a very useful tool for market timing\". It says how prices compare with earnings today.</p></div></details>\n<details class=\"kd-dd\"><summary>Where can I see the net equity of my fund?</summary><div><p>The monthly portfolio on the fund house's or AMFI's site lists the shares and the futures sold on them. Shares less futures, as a part of net assets, is the net figure. Some factsheets print it directly.</p></div></details>\n<h3>Glossary</h3><p>Each term is used in this sense throughout the document.</p><ul><li><b>Net equity (unhedged equity):</b> Shares owned less the shares covered by futures sold on them, as a part of net assets.</li><li><b>Gross equity:</b> All shares owned, hedged or not, as a part of net assets.</li><li><b>Hedge:</b> A position that gains when a holding loses, so that the two offset each other.</li><li><b>Future:</b> A contract to buy or sell a security at a fixed price on a set later date.</li><li><b>Arbitrage:</b> Earning the gap between the price of a share and the price of its future.</li><li><b>Dynamic asset allocation:</b> Changing the split between shares and debt over time by a rule or by judgment.</li><li><b>Earnings yield:</b> Earnings divided by price, which is the P/E ratio turned over.</li><li><b>India VIX:</b> An index of how much the market expects the Nifty 50 to swing, worked out from option prices.</li><li><b>Equity oriented fund:</b> In tax law, a fund with a yearly average of at least 65% of its proceeds in listed shares of domestic companies.</li><li><b>Specified mutual fund:</b> In tax law, a fund with more than 65% of its proceeds in debt and money market instruments, or one that puts at least 65% into units of such funds.</li><li><b>Fundamental attribute:</b> A basic feature of a scheme, such as its objective or allocation, that cannot be changed without notice to holders.</li><li><b>Whipsaw:</b> Selling after a fall and buying back after a rise, several times over, as signals flip.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "The facts come from SEBI, the Gazette, AMFI, the fund houses' own papers, foreign regulators and three studies, read up to 27 December 2026; the comparisons are FinLit's own sums.",
+   "body_html": "<h3>Which funds are in the NAV record</h3>\n<p>FinLit took every row that AMFI's NAV file of 24 December 2026 lists under this category's heading, regular plan and growth option. That choice was made before any result was seen. Two rows were then left out after a first run, for what they are and not for how they did. The UTI Unit Linked Insurance Plan is an insurance-linked plan. Axis's fund is counted only from October 2021, because it had another mandate until then. Of 38 rows, 13 were matched with a NAV printed by the house. The other 25 rest on AMFI's own plan name. Trust Mutual Fund's scheme had its first NAV only on 23 December 2026 and enters no figure.</p>\n<p>Return periods begin no earlier than 30 June 2018, since SEBI's categories date from October 2017 and many schemes had other mandates before. Schemes that merged or closed are absent. For older schemes other than Axis's, FinLit did not read when the present mandate began.</p>\n<h3>How a fall and the way back are measured</h3>\n<p>Each fall is the largest drop from a high in a set range of dates to a later low: highs of December 2019 to March 2020, September 2021 to April 2022, August 2024 to January 2025, and November 2025 to March 2026. A fund counts only if its NAV covers the range, give or take ten days at the start. Axis's fund is counted in the fall of 2021 to 2022, because its high came on 17 January 2022, under the present mandate. A higher NAV before the range is not used; for example, HDFC's fund fell 33.34% from its high inside the range of 2020 and 34.49% from its high of 4 July 2019. Lows were searched up to 30 June 2020, 31 July 2022, 30 April 2025 and 31 July 2026. \"Not back at its high\" was checked against the high of that fall and again against the fund's latest high.</p>\n<p>In Bank of India's fund the NAV fell 5.22% on 26 June 2019 and rose 11.51% on 31 March 2022, which were not market moves of that size. No paper read explains them, and the figures were left as AMFI has them.</p>\n<h3>Whose net equity could be read</h3>\n<p>The table of 30 November 2026 covers nine funds of the 37 schemes. HDFC, Kotak and Edelweiss refused access. SBI's and LIC's factsheets do not give a net figure, and their portfolio files, like those of most other houses, were not worked through. For ICICI Prudential's chart, months were read from the Sensex levels printed beside the bars.</p>\n<h3>Law and rules</h3>\n<p>The tax sections were read in the Gazette copy of the Income-tax Act, 2025, together with the Finance Act, 2026 and the amending ordinance and Act of 2026, in which no change to these sections was found. SEBI's exposure rules carry the date of its Master Circular, because the circular of August 2010 behind them was not opened. From SEBI's public lists FinLit saw circulars of 27 October to 23 December 2026, consultation papers of 11 August to 24 December 2026 and press releases of 5 October to 22 December 2026. SEBI's circulars of 21 March to 26 October 2026 were not all read.</p>\n<h3>Not found or not opened</h3>\n<ul><li>A study of Indian dynamic funds by a journal, a central bank or a regulator.</li>\n<li>Net equity of these funds in June 2022, and ICICI Prudential's factsheet for March 2020.</li>\n<li>The models of PPFAS and quant, and the tax note of the PPFAS scheme.</li>\n<li>Newer editions of several scheme documents. Those of ICICI Prudential, Aditya Birla Sun Life and Nippon India are of 2024 and Bandhan's is of 2025.</li>\n<li>A printed date on DSP's note of 2020. Its file was made on 20 July 2020.</li></ul>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "mc26",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds, 20 March 2026",
+   "section": "3.8.3, 3.10.1, 3.11, 6.1, 6.2, 6.16, 7.22, 13.15, 13.18, Annexure 10, formats 4C and SID; pages as cited",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c17",
+   "publisher": "SEBI",
+   "document": "Categorization and Rationalization of Mutual Fund Schemes, circular SEBI/HO/IMD/DF3/CIR/P/2017/114",
+   "section": "hybrid table, row 3, page 7",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2017/1509103633344.pdf",
+   "published": "2017-10-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c21",
+   "publisher": "SEBI",
+   "document": "Guiding Principles for bringing uniformity in Benchmarks of Mutual Fund Schemes, circular SEBI/HO/IMD/IMD-II DF3/P/CIR/2021/652",
+   "section": "table row iii and para 5",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2021/1635332770473.pdf",
+   "published": "2021-10-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c22",
+   "publisher": "SEBI",
+   "document": "Timelines for Rebalancing of Portfolios of Mutual Fund Schemes, circular of 30 March 2022",
+   "section": "paras 1(a), 1(b), 2",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2022/1648639233807.pdf",
+   "published": "2022-03-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "regs26",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 2026 (amended up to 10 October 2026)",
+   "section": "regulations 2(n), 2(o), 41(6), 66(7), 66(9); pages 3, 36, 55 to 57",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792659909505.pdf",
+   "published": "2026-10-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "letters",
+   "publisher": "SEBI",
+   "document": "Policy related letters and emails issued by SEBI, as on 20 March 2026",
+   "section": "item 121, pages 137 and 138",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/mar-2026/Policy%20related%20Letters%20and%20Emails%20issued%20by%20SEBI%20as%20on%20March%2020%202026_p.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "netset",
+   "publisher": "SEBI",
+   "document": "Framework for net settlement of funds for transactions undertaken by mutual fund schemes in cash market, circular HO/24/13/(1)2026-IMD-POD-2/I/25242/2026",
+   "section": "whole circular",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1793874209372.pdf",
+   "published": "2026-11-05",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "adcode",
+   "publisher": "SEBI",
+   "document": "Common Advertisement Code for Specified SEBI Regulated Entities, circular of 18 December 2026",
+   "section": "paras 2 and 15",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797592530615.pdf",
+   "published": "2026-12-18",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ita",
+   "publisher": "Government of India, Gazette of India",
+   "document": "The Income-tax Act, 2025 (No. 30 of 2025)",
+   "section": "sections 2(101), 76, 196, 197, 198, 393 and Schedule VII; pages 20, 124, 220 to 223, 400, 535; Gazette dated by its cover",
+   "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf",
+   "published": "2025-08-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fa26",
+   "publisher": "Government of India, Gazette of India",
+   "document": "The Finance Act, 2026 (No. 4 of 2026)",
+   "section": "sections 1(2) and 159, pages 1 and 78; Gazette dated by its cover",
+   "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf",
+   "published": "2026-03-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fa24",
+   "publisher": "Government of India, Gazette of India",
+   "document": "The Finance (No. 2) Act, 2024",
+   "section": "section 162, page 70",
+   "url": "https://egazette.gov.in/WriteReadData/2024/256436.pdf",
+   "published": "2024-08-16",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "am26",
+   "publisher": "AMFI",
+   "document": "AMFI Monthly Report, November 2026",
+   "section": "hybrid rows; data as on 30 November 2026, no release date printed",
+   "url": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "amaug21",
+   "publisher": "AMFI",
+   "document": "AMFI Monthly Report, August 2021",
+   "section": "hybrid row and new scheme table",
+   "url": "https://portal.amfiindia.com/spages/amaug2021repo.pdf",
+   "published": "2021-08-31",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "amser",
+   "publisher": "AMFI",
+   "document": "AMFI Monthly Reports, April 2019 to November 2026 (92 reports, address pattern am<mon><yyyy>repo.pdf)",
+   "section": "dynamic asset allocation row in every report; hybrid rows add up to the printed sub-total in all 92; dated by the latest report",
+   "url": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nav",
+   "publisher": "AMFI",
+   "document": "NAV history of each scheme",
+   "section": "one ordinary request per five-year span; Regular Plan, Growth",
+   "url": "https://www.amfiindia.com/net-asset-value/nav-history",
+   "published": "2026-12-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "navall",
+   "publisher": "AMFI",
+   "document": "NAVAll: latest NAV of all schemes, 24 December 2026",
+   "section": "rows under the dynamic asset allocation or balanced advantage heading",
+   "url": "https://portal.amfiindia.com/spages/NAVAll.txt",
+   "published": "2026-12-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "icdeck",
+   "publisher": "ICICI Prudential Mutual Fund",
+   "document": "ICICI Prudential Balanced Advantage Fund, presentation, November 2025",
+   "section": "pages 7 to 13; file made 25 November 2025, data to 31 October 2025",
+   "url": "https://www.icicipruamc.com/blob/sebi-repo/Advertisements/2025/November/Filing%20date%2028-11-2025/Release%20date%2025-11-2025/Advertisement/Annexure%204-%20Presentation%20on%20ICICI%20Prudential%20Balanced%20Advantage%20Fund.pdf",
+   "published": "2025-11-25",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "icsid",
+   "publisher": "ICICI Prudential Mutual Fund",
+   "document": "Scheme Information Document, ICICI Prudential Balanced Advantage Fund, June 2024 (on SEBI)",
+   "section": "pages 11 and 15; an earlier edition",
+   "url": "https://www.sebi.gov.in/sebi_data/mutualfundfile/jun-2024/1719480147021.pdf",
+   "published": "2024-06-25",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "icsep",
+   "publisher": "ICICI Prudential Mutual Fund",
+   "document": "Complete Factsheet, September 2024",
+   "section": "page 51",
+   "url": "https://www.icicipruamc.com/blob/downloads/Files/Historic%20Factsheets/2024-2025/Complete%20Factsheet%20September%202024.pdf",
+   "published": "2024-09-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "icmar",
+   "publisher": "ICICI Prudential Mutual Fund",
+   "document": "Complete Factsheet, March 2025",
+   "section": "page 54",
+   "url": "https://www.icicipruamc.com/blob/downloads/Files/Historic%20Factsheets/2024-2025/Complete%20Factsheet%20March%202025.pdf",
+   "published": "2025-03-31",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "icnov",
+   "publisher": "ICICI Prudential Mutual Fund",
+   "document": "Factsheet, November 2026",
+   "section": "pages 128 to 130 (scheme), 188 and 203 (liquid and short term funds)",
+   "url": "https://www.icicipruamc.com/blob/downloads/Files/Factsheets/Factsheet%20November%202026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "modeck",
+   "publisher": "Motilal Oswal Mutual Fund",
+   "document": "Motilal Oswal Balanced Advantage Fund, presentation, November 2023",
+   "section": "pages 12 to 20",
+   "url": "https://www.motilaloswalmf.com/CMS/assets/uploads/Documents/77c9b-motilal-oswal-balanced-advantage-fund-presentation-november-23.pdf",
+   "published": "2023-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "mofeb",
+   "publisher": "Motilal Oswal Mutual Fund",
+   "document": "Factsheet, February 2023",
+   "section": "page 11",
+   "url": "https://motilaloswalmf.com/CMS/assets/uploads/Documents/2e3b5-most-factsheet-february-2023.pdf",
+   "published": "2023-02-28",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nisid",
+   "publisher": "Nippon India Mutual Fund",
+   "document": "Scheme Information Document, Nippon India Balanced Advantage Fund, 30 June 2024 (on SEBI)",
+   "section": "pages 7 and 10; an earlier edition",
+   "url": "https://www.sebi.gov.in/sebi_data/mutualfundfile/jul-2024/1720765017547.pdf",
+   "published": "2024-06-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "utipf",
+   "publisher": "UTI Mutual Fund",
+   "document": "Scheme portfolios, 30 November 2026 (workbook)",
+   "section": "UTI Balanced Advantage Fund rows",
+   "url": "https://d3ce1o48hc5oli.cloudfront.net/s3fs-public/2026-12/fw_uti_mf_scheme_portfolios_30.11.2026.zip?VersionId=MvshFnhPL5RiDkUliidcHzL9lXPiZHKh",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "abnov",
+   "publisher": "Aditya Birla Sun Life Mutual Fund",
+   "document": "Factsheet with data of 30 November 2026",
+   "section": "pages 112 to 114",
+   "url": "https://mutualfund.adityabirlacapital.com/-/media/bsl/files/resources/factsheets/2026/absl-sebi-factsheet_december-2026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "innov",
+   "publisher": "Invesco Mutual Fund",
+   "document": "Factsheet, November 2026",
+   "section": "pages 61 to 63",
+   "url": "https://www.invescomutualfund.com/docs/default-source/factsheet/invesco-mf-factsheet-november-20262c0542c8-69b1-4ed5-a8a4-b7ca6a816a47.pdf?sfvrsn=73c13cd_1",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sbnov",
+   "publisher": "SBI Mutual Fund",
+   "document": "All schemes factsheet, November 2026",
+   "section": "pages 70 and 71 of the file",
+   "url": "https://www.sbimf.com/docs/default-source/scheme-factsheets/all-sbimf-schemes-factsheet-november-2026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "linov",
+   "publisher": "LIC Mutual Fund",
+   "document": "Factsheet, 30 November 2026",
+   "section": "page 44",
+   "url": "https://www.licmf.com/assets/downloads/monthly_fact_sheet/2026-2027/12/lic-mf-factsheet-30th-november-2026-111154910.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ppnov",
+   "publisher": "PPFAS Mutual Fund",
+   "document": "Factsheet, November 2026",
+   "section": "pages 13 and 14 of the file",
+   "url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-November-2026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "qunov",
+   "publisher": "quant Mutual Fund",
+   "document": "Monthly factsheet, November 2026 issue (data of 30 and 31 October 2026)",
+   "section": "pages 88 and 89 of the file",
+   "url": "https://quantmutual.com/Admin/Factsheet/quant_Factsheet_-_November_2026.pdf",
+   "published": "2026-10-31",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "lisid",
+   "publisher": "LIC Mutual Fund",
+   "document": "Scheme Information Document, LIC MF Balanced Advantage Fund, 27 November 2026 (on AMFI)",
+   "section": "page 14",
+   "url": "https://portal.amfiindia.com/spages/12319.pdf",
+   "published": "2026-11-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "absid",
+   "publisher": "Aditya Birla Sun Life Mutual Fund",
+   "document": "Scheme Information Document, Aditya Birla Sun Life Balanced Advantage Fund, 29 November 2024 (on SEBI)",
+   "section": "pages 8, 11 and 13; an earlier edition",
+   "url": "https://www.sebi.gov.in/sebi_data/mutualfundfile/dec-2024/1733121693331.pdf",
+   "published": "2024-11-29",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "basid",
+   "publisher": "Bandhan Mutual Fund",
+   "document": "Scheme Information Document, Bandhan Balanced Advantage Fund, 29 May 2025 (on SEBI)",
+   "section": "pages 10 to 13; an earlier edition",
+   "url": "https://www.sebi.gov.in/sebi_data/mutualfundfile/jun-2025/1750152238998.pdf",
+   "published": "2025-05-29",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "utfaq",
+   "publisher": "UTI Mutual Fund",
+   "document": "UTI Balanced Advantage Fund, Frequently Asked Questions, July 2023",
+   "section": "pages 1 to 3; month as printed, file made 13 July 2023",
+   "url": "https://doc.utimf.com/uticontainer/FAQs%20-%20UTI%20Balanced%20Advantage%20Fund20230720-114436.pdf",
+   "published": "2023-07",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "utsid",
+   "publisher": "UTI Mutual Fund",
+   "document": "Scheme Information Document, UTI Balanced Advantage Fund, 24 November 2026 (on AMFI)",
+   "section": "page 23",
+   "url": "https://portal.amfiindia.com/spages/13680.pdf",
+   "published": "2026-11-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "edsid",
+   "publisher": "Edelweiss Mutual Fund",
+   "document": "Scheme Information Document, Edelweiss Balanced Advantage Fund, 25 November 2026 (on AMFI)",
+   "section": "pages 9, 11 and 12",
+   "url": "https://portal.amfiindia.com/spages/4378.pdf",
+   "published": "2026-11-25",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sasid",
+   "publisher": "Samco Mutual Fund",
+   "document": "Scheme Information Document, Samco Dynamic Asset Allocation Fund, 28 November 2025",
+   "section": "pages 14 to 16",
+   "url": "https://www.samcomf.com/amc-document-download/SchemeInformationDocument_Dynamic_1764329043.pdf",
+   "published": "2025-11-28",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "safeb",
+   "publisher": "Samco Mutual Fund",
+   "document": "Factsheet, February 2025",
+   "section": "page 7",
+   "url": "https://www.samcomf.com/amc-document-download/SamcoMutualFundFactsheet-February2025_1740836650.pdf",
+   "published": "2025-02-28",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sundk",
+   "publisher": "Sundaram Mutual Fund",
+   "document": "Sundaram Balanced Advantage Fund, new fund offer presentation, February 2020",
+   "section": "model pages; file made 7 February 2020",
+   "url": "https://www.sundarammutual.com/pdf2/2020/NFO_Presentation/Balanced_Advantage_Fund.pdf",
+   "published": "2020-02-07",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "tabaf",
+   "publisher": "Tata Mutual Fund",
+   "document": "Tata Balanced Advantage Fund, leaflet with data of 31 October 2023",
+   "section": "pages 1 and 2",
+   "url": "https://www.tatamutualfund.com/system/files/2023-11/TATA%20Balanced%20Advantage%20Fund.pdf",
+   "published": "2023-10-31",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "axjun",
+   "publisher": "Axis Mutual Fund",
+   "document": "Axis Balanced Advantage Fund, presentation, June 2026",
+   "section": "data of 29 May 2026; process and performance pages",
+   "url": "https://www.axismf.com/1/5/1423/1484/1919/1922/20220822015_Axis_Balanced_Advantage_Fund_June_2026_DP.pdf",
+   "published": "2026-05-29",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dsdec",
+   "publisher": "DSP Mutual Fund",
+   "document": "DSP Dynamic Asset Allocation Fund, presentation with data of 31 December 2020",
+   "section": "model and portfolio pages",
+   "url": "https://www.dspim.com/assets/documents/dsp-dynamic-asset-allocation-fund.pdf",
+   "published": "2020-12-31",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dsnote",
+   "publisher": "DSP Mutual Fund",
+   "document": "Be dynamic with DSP Dynamic Asset Allocation Fund, note",
+   "section": "page 2; no date printed, file made 20 July 2020",
+   "url": "https://www.dspim.com/assets/documents/be-dynamic-with-dsp-daaf.pdf",
+   "published": "2020-07-20",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dsmar",
+   "publisher": "DSP Mutual Fund",
+   "document": "DSP Dynamic Asset Allocation Fund, presentation, March 2025",
+   "section": "pages 5 to 8 and 29; data of 28 February 2025",
+   "url": "https://www.dspim.com/downloads/dsp-dynamic-asset-allocation-fund-mar-2025.pdf",
+   "published": "2025-03-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dsoct",
+   "publisher": "DSP Mutual Fund",
+   "document": "DSP Dynamic Asset Allocation Fund, presentation, 22 October 2026",
+   "section": "pages 6 and 15 to 17",
+   "url": "https://www.dspim.com/media/pages/downloads/d1ff94a2dc-1792664809/dsp-dynamic-asset-allocation-fund-oct-2026.pdf",
+   "published": "2026-10-22",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dssid",
+   "publisher": "DSP Mutual Fund",
+   "document": "Scheme Information Document, DSP Dynamic Asset Allocation Fund, September 2024",
+   "section": "page 17",
+   "url": "https://www.dspim.com/media/pages/downloads/b6058244fd-1757771716/sid-dsp-dynamic-asset-allocation-fund-sept24.pdf",
+   "published": "2024-09",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "shen",
+   "publisher": "Federal Reserve Bank of Kansas City",
+   "document": "Market-Timing Strategies That Worked, Research Working Paper RWP 02-01",
+   "section": "abstract and pages 6 to 11; read in full",
+   "url": "https://www.kansascityfed.org/documents/5406/pdf-RWP02-01.pdf",
+   "published": "2002-05",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "mm",
+   "publisher": "Yale (workshop copy)",
+   "document": "Volatility Managed Portfolios, working paper version of 25 October 2016",
+   "section": "abstract and pages 1 to 3",
+   "url": "https://law.yale.edu/sites/default/files/area/workshop/leo/leo17_moreira.pdf",
+   "published": "2016-10-25",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "cowy",
+   "publisher": "Journal of Financial Economics 138 (author copy, Lehigh University)",
+   "document": "On the performance of volatility-managed portfolios",
+   "section": "abstract, pages 95 to 97, table 1",
+   "url": "https://www.lehigh.edu/~xuy219/research/COWY.pdf",
+   "published": "2020-05-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "cfr",
+   "publisher": "US Government Publishing Office",
+   "document": "Code of Federal Regulations, title 17, section 270.18f-4 (2025 edition)",
+   "section": "paragraphs (a), (c)(2), (c)(4)",
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol5/pdf/CFR-2025-title17-vol5-sec270-18f-4.pdf",
+   "published": "2025",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "cesr",
+   "publisher": "Committee of European Securities Regulators (now ESMA)",
+   "document": "Guidelines on Risk Measurement and the Calculation of Global Exposure and Counterparty Risk for UCITS, CESR/10-788",
+   "section": "pages 20 and 26",
+   "url": "https://www.esma.europa.eu/sites/default/files/library/2015/11/10_788.pdf",
+   "published": "2010-07-28",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "esma25",
+   "publisher": "ESMA",
+   "document": "Risks in UCITS using the absolute Value-at-Risk approach",
+   "section": "page 3",
+   "url": "https://www.esma.europa.eu/sites/default/files/2025-04/ESMA50-524821-3660_Risks_in_UCITS_investment_funds_using_the_absolute_Value-at-Risk_approach.pdf",
+   "published": "2025-04-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "calc",
+   "publisher": "FinLit",
+   "document": "Calculations from the sources named beside each fact",
+   "section": "falls, days, returns and mixes from AMFI's NAV history of 38 schemes, one index fund and one liquid fund to 24 December 2026; net equity from portfolio files; assumed sums; method in the Sources section",
+   "url": "https://finlitventures.com/learn/knowledge/mutual-funds/balanced-advantage-and-dynamic-asset-allocation-funds",
+   "published": "2026-12-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dspage",
+   "publisher": "DSP Mutual Fund",
+   "document": "Scheme page, DSP Dynamic Asset Allocation Fund",
+   "section": "portfolio of 30 November 2026; expense ratio of 24 December 2026",
+   "url": "https://www.dspim.com/invest/mutual-fund-schemes/hybrid-funds/dynamic-asset-allocation-fund/ddaaf-regular-growth",
+   "published": "2026-12-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nipf",
+   "publisher": "Nippon India Mutual Fund",
+   "document": "Monthly portfolio, 30 November 2026 (workbook)",
+   "section": "sheet NE",
+   "url": "https://mf.nipponindiaim.com/InvestorServices/FactsheetsDocuments/NIMF-MONTHLY-PORTFOLIO-30-Nov-26.xls",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ftpf",
+   "publisher": "Franklin Templeton Mutual Fund",
+   "document": "Monthly portfolio, 30 November 2026 (workbook)",
+   "section": "sheet FIBAF",
+   "url": "https://www.franklintempletonindia.com/download/en-in/monthly-portfolio-dsclr/ce1a9143-a09a-46d9-a52e-0bba5c892fa6/MF-Monthly-Portfolio-ISIN-30-Nov-2026.xls",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "tatapf",
+   "publisher": "Tata Mutual Fund",
+   "document": "Monthly portfolio, 30 November 2026 (workbook)",
+   "section": "sheet TBAF",
+   "url": "https://www.tatamutualfund.com/system/files/2026-12/Monthly%20Portfolio%20as%20on%2030th%20November%202026.xlsx",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nioct",
+   "publisher": "Nippon India Mutual Fund",
+   "document": "Factsheet, November 2026 issue (data of 31 October 2026)",
+   "section": "pages 111 to 113; read from the copy saved for K051",
+   "url": "https://mf.nipponindiaim.com/InvestorServices/FactSheetsDocuments/Nippon-FS-November-2026.pdf",
+   "published": "2026-10-31",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dssid22",
+   "publisher": "DSP Mutual Fund",
+   "document": "Scheme Information Document, DSP Dynamic Asset Allocation Fund, edition of 31 October 2022",
+   "section": "pages 29 and 30, the model and its table",
+   "url": "https://www.dspim.com/downloads/44.-sid-dsp-dynamic-asset-allocation-fund.pdf",
+   "published": "2022-10-31",
+   "read": "2026-12-27"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f001",
+   "text": "SEBI describes the category in one line: \"Investment in equity/ debt that is managed dynamically\". The type line is an open ended dynamic asset allocation fund investing in debt and equity instruments only. No minimum or maximum for shares is printed.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 3.8.3 row 4, page 37",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f002",
+   "text": "In October 2017 the row read the same, \"Investment in equity/ debt that is managed dynamically\", under the name Dynamic Asset Allocation or Balanced Advantage. The type line was then only \"An open ended dynamic asset allocation fund\".",
+   "value": null,
+   "unit": "",
+   "source": "c17",
+   "locator": "hybrid table, row 3, page 7",
+   "as_of": "2017-10-06"
+  },
+  {
+   "id": "f003",
+   "text": "What the 2026 text adds: the words \"investing in debt and equity instruments only\" in the type line, and a note that hybrid schemes may put the residual part in InvITs, exchange traded commodity derivatives, gold ETFs and silver ETFs within the ceilings. FinLit's comparison of the two texts.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 3.8.3 row 4 and note (a), pages 37 and 38",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f004",
+   "text": "By contrast the Equity Savings Fund, next to it in the table, has a set band for net long equity: 15% to 40% of total assets, with at least 65% in equity and equity related instruments. A dynamic fund has no such band.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 3.8.3 row 7, page 38",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f005",
+   "text": "A fund house may run only one scheme in this category; it is not among the listed exceptions.",
+   "value": 1,
+   "unit": "scheme",
+   "source": "mc26",
+   "locator": "para 3.10.1, page 41",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f006",
+   "text": "A hybrid scheme has one benchmark for the whole industry, not two tiers. SEBI adds that hybrid schemes with 40% to 60% in shares get a tailored index, half from an equity index and half from a bond index.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 7.22.5, pages 147 and 148",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f007",
+   "text": "Two 50/50 benchmarks are printed by the houses read: CRISIL Hybrid 50+50 Moderate Index (ICICI Prudential, Aditya Birla Sun Life, Nippon India, DSP) and NIFTY 50 Hybrid Composite Debt 50:50 Index (SBI, Invesco, LIC, Bandhan).",
+   "value": null,
+   "unit": "",
+   "source": "innov",
+   "locator": "page 61 for the NIFTY index; icnov, abnov, nioct, dspage, sbnov, linov, basid for the others",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f008",
+   "text": "ICICI Prudential changed the fund's benchmark from an index with 65% in shares to the 50/50 index from 30 April 2018, so an old \"beat the benchmark\" chart crosses two benchmarks.",
+   "value": null,
+   "unit": "",
+   "source": "icsep",
+   "locator": "page 51, note 7",
+   "as_of": "2024-09-30"
+  },
+  {
+   "id": "f009",
+   "text": "The scheme document must show the asset allocation table, the share of derivatives used for purposes other than hedging, the investment strategy in simple terms, the turnover policy and the benchmark with its reason. The format has no line for the model's inputs, its bands or its past signals. FinLit's reading of the format.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "SID format, pages 618 to 620; observation 20 on non-hedging derivatives",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f010",
+   "text": "The Risk-o-meter does not count a share and the futures sold on it: \"the XYZ cash market security and short futures position in XYZ security both shall not be considered\". So a hedged fund is scored on what is left. Fund houses assess it monthly.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "Annexure 10, equity derivatives, page 433",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f011",
+   "text": "SBI's fund was printed as Very High risk and its 50/50 benchmark as High on 30 November 2026.",
+   "value": null,
+   "unit": "",
+   "source": "sbnov",
+   "locator": "page 70",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f012",
+   "text": "On 30 November 2026 AMFI counted 37 schemes in the category with ₹3,36,360.08 crore and 57,65,122 folios. That is 27.65% of all hybrid scheme money, the largest hybrid category. The average for the month was ₹3,29,778.77 crore.",
+   "value": 336360.08,
+   "unit": "₹ crore",
+   "source": "am26",
+   "locator": "hybrid row iv; share is FinLit's sum",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f013",
+   "text": "In April 2019, the first month of the new categories in AMFI's report, it was 20 schemes with ₹92,832.57 crore and 24,58,452 folios.",
+   "value": 92832.57,
+   "unit": "₹ crore",
+   "source": "amser",
+   "locator": "April 2019, hybrid rows",
+   "as_of": "2019-04-30"
+  },
+  {
+   "id": "f015",
+   "text": "Net money in by financial year: 2019-20 ₹6,075.79 crore; 2020-21 ₹418.79 crore; 2021-22 ₹56,997.31 crore; 2022-23 ₹4,453.94 crore; 2023-24 ₹10,765.33 crore; 2024-25 ₹18,558.61 crore; 2025-26 ₹16,644.43 crore. FinLit's sums of AMFI's monthly rows.",
+   "value": null,
+   "unit": "₹ crore",
+   "source": "amser",
+   "locator": "April 2019 to March 2026; FinLit's calculation",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f016",
+   "text": "April to November 2026: net minus ₹1,574.90 crore, that is, money left. FinLit's sum.",
+   "value": -1574.9,
+   "unit": "₹ crore",
+   "source": "amser",
+   "locator": "April to November 2026; FinLit's calculation",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f017",
+   "text": "The biggest month was August 2021, net ₹16,570.97 crore. AMFI's report shows ₹14,551 crore of it was raised by one new scheme, SBI Balanced Advantage Fund.",
+   "value": 16570.97,
+   "unit": "₹ crore",
+   "source": "amaug21",
+   "locator": "hybrid row iii and new scheme table",
+   "as_of": "2021-08-31"
+  },
+  {
+   "id": "f018",
+   "text": "November 2026 had the largest net outflow of the 92 months: ₹1,837.44 crore (₹2,554.00 crore came in, ₹4,391.45 crore went out).",
+   "value": -1837.44,
+   "unit": "₹ crore",
+   "source": "am26",
+   "locator": "hybrid row iv; compared with all 92 reports",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f019",
+   "text": "Money left in 24 of the 92 months. FinLit's count.",
+   "value": 24,
+   "unit": "months",
+   "source": "amser",
+   "locator": "April 2019 to November 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f020",
+   "text": "AMFI's NAV file of 24 December 2026 has 39 regular growth rows under this heading: 37 schemes, the UTI Unit Linked Insurance Plan, which is an odd member, and Trust Mutual Fund's new scheme, whose first NAV is of 23 December 2026.",
+   "value": 39,
+   "unit": "rows",
+   "source": "navall",
+   "locator": "rows under the heading; FinLit's count",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f021",
+   "text": "Valuation, one input. ICICI Prudential: an in-house model on the price-to-book ratio, in use since March 2010, sets net equity between 30% and 80%.",
+   "value": null,
+   "unit": "",
+   "source": "icdeck",
+   "locator": "page 8",
+   "as_of": "2025-10-31"
+  },
+  {
+   "id": "f022",
+   "text": "ICICI Prudential's own illustration: at a price-to-book of 3.82 the wanted share level is 47.14%, so it holds 65% in shares and sells derivatives for 17.86%; at 2.71 it holds 77% and sells none. The formula itself is not printed.",
+   "value": null,
+   "unit": "",
+   "source": "icdeck",
+   "locator": "page 9, marked illustrative",
+   "as_of": "2025-10-31"
+  },
+  {
+   "id": "f023",
+   "text": "ICICI Prudential's scheme document names price to book, price to earnings, interest rates and global events as factors, without weights. It keeps gross equity between 65% and 100%.",
+   "value": null,
+   "unit": "",
+   "source": "icsid",
+   "locator": "pages 11 and 15",
+   "as_of": "2024-06-25"
+  },
+  {
+   "id": "f024",
+   "text": "Valuation, three inputs, bands printed. Motilal Oswal built an index from the Nifty 50's P/E, P/B and dividend yield and reads its 30-day average. Below 70 net equity is 100%; 70 to 80 gives 85% to 95%; 80 to 90 gives 75% to 85%; 90 to 100 gives 60% to 75%; 100 to 110 gives 50% to 60%; 110 to 120 gives 40% to 50%; 120 and above gives 30% to 40%.",
+   "value": null,
+   "unit": "",
+   "source": "modeck",
+   "locator": "page 13",
+   "as_of": "2023-11-30"
+  },
+  {
+   "id": "f025",
+   "text": "The same Motilal Oswal paper says the manager stepped outside the band in March and April 2023, at 69.4% and 69.7% net, which it calls \"Discipline with Discretion\". A model fund is not always run by the model alone.",
+   "value": null,
+   "unit": "",
+   "source": "modeck",
+   "locator": "page 20",
+   "as_of": "2023-11-30"
+  },
+  {
+   "id": "f026",
+   "text": "Valuation, four inputs. UTI uses one-year forward P/E, trailing P/B, dividend yield and the gap between earnings yield and the 10-year government bond yield. The model runs weekly, but the fund moves only if the gap is more than 7 points either way. Net equity runs from 30% to 90%.",
+   "value": null,
+   "unit": "",
+   "source": "utfaq",
+   "locator": "pages 1 and 2",
+   "as_of": "2023-07-13"
+  },
+  {
+   "id": "f027",
+   "text": "UTI's example: with net equity at 62%, a signal of 67% changes nothing; a signal of 71% or 53% makes the fund move. The house says the band balances reaction and trading cost.",
+   "value": null,
+   "unit": "",
+   "source": "utfaq",
+   "locator": "page 2",
+   "as_of": "2023-07-13"
+  },
+  {
+   "id": "f028",
+   "text": "UTI says it uses no technical factor such as momentum.",
+   "value": null,
+   "unit": "",
+   "source": "utfaq",
+   "locator": "page 3",
+   "as_of": "2023-07-13"
+  },
+  {
+   "id": "f029",
+   "text": "UTI's scheme document of November 2026 calls the model a broad indicator and gives the fund manager \"the final prerogative\" on the share, the timing and the approach.",
+   "value": null,
+   "unit": "",
+   "source": "utsid",
+   "locator": "page 23",
+   "as_of": "2026-11-24"
+  },
+  {
+   "id": "f030",
+   "text": "LIC's model reads P/E, P/B, market value to GDP and prevailing interest rates such as the 10-year government bond yield, on more than ten years of data.",
+   "value": null,
+   "unit": "",
+   "source": "lisid",
+   "locator": "page 14",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "f031",
+   "text": "Sundaram's 2020 plan used the trailing P/E alone: net equity 30% to 45% above a P/E of 24, 60% to 75% at 18 to 21, 90% to 100% below 15, checked monthly. The house marked it illustrative and open to yearly review.",
+   "value": null,
+   "unit": "",
+   "source": "sundk",
+   "locator": "model pages",
+   "as_of": "2020-02-07"
+  },
+  {
+   "id": "f032",
+   "text": "Trend. Samco's model does the opposite of the valuation type: more shares in clear uptrends with low volatility, zero or near zero when markets break down. Net equity can run from 0% to 100%, with rebalancing in real time. Only at extremes does it turn to buying falls.",
+   "value": null,
+   "unit": "",
+   "source": "sasid",
+   "locator": "pages 14 to 16",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f033",
+   "text": "Samco names moving averages of 50, 100 and 200 days, new 52-week highs and lows and credit spreads among its inputs, but not their weights.",
+   "value": null,
+   "unit": "",
+   "source": "sasid",
+   "locator": "page 15",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f034",
+   "text": "Mixed. DSP ranks the P/E and P/B of a broad market against history with equal weight, then adds 10 points of equity when moving averages show momentum. A high India VIX makes the change faster. Unhedged equity stays between 20% and 90%, and the manager reviews the result.",
+   "value": null,
+   "unit": "",
+   "source": "dsmar",
+   "locator": "pages 5 to 8",
+   "as_of": "2025-02-28"
+  },
+  {
+   "id": "f035",
+   "text": "DSP's earlier table: with valuation in the cheapest fifth of history, 90% in shares; in the costliest fifth, 20%. The signal was the average of the last 30 days, which the house says is meant to reduce whipsaws.",
+   "value": null,
+   "unit": "",
+   "source": "dsdec",
+   "locator": "model pages; the table in the older scheme document: dssid22 pages 29 and 30",
+   "as_of": "2020-12-31"
+  },
+  {
+   "id": "f036",
+   "text": "Since a change of fundamental attribute on 21 September 2024 DSP's manager has more freedom over the model; the scheme document no longer prints the table that fixed the share level. Its record joins a stricter period to a freer one; the two ratios and the 20% to 90% limits are still printed in the presentation of October 2026.",
+   "value": null,
+   "unit": "",
+   "source": "dsoct",
+   "locator": "page 15; ratios and limits page 6; day of the change: dsmar page 29; older table: dssid22 pages 29 and 30; no such table and no valuation ratio: dssid page 17 and a word search",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f037",
+   "text": "Nippon India uses trend following, such as moving averages, together with valuation, and caps unhedged equity at 85%.",
+   "value": 85,
+   "unit": "%",
+   "source": "nisid",
+   "locator": "pages 7 and 10",
+   "as_of": "2024-06-30"
+  },
+  {
+   "id": "f038",
+   "text": "Aditya Birla Sun Life's scheme document names no model in the strategy section (page 13). It keeps gross equity between 65% and 100%, debt between 0% and 35%, and unhedged equity at no more than 90% (page 11). The Equity Valuation Multiplier on page 8 belongs to a transfer facility, not to the fund's allocation.",
+   "value": null,
+   "unit": "%",
+   "source": "absid",
+   "locator": "page 11 (limits), page 13 (strategy), page 8 (the facility)",
+   "as_of": "2024-11-29"
+  },
+  {
+   "id": "f039",
+   "text": "Tata starts from an average of trailing and forward P/E and lets a model of global correlation, market momentum and volatility move the result by up to 10% either way.",
+   "value": 10,
+   "unit": "%",
+   "source": "tabaf",
+   "locator": "process page",
+   "as_of": "2023-10-31"
+  },
+  {
+   "id": "f040",
+   "text": "A blend with a review. Axis describes a rule-based model on five groups of signals, valuation, earnings, trend, macro and global events, and a committee reviews the mix every month. The presentation gives equity 0 to 100%.",
+   "value": null,
+   "unit": "",
+   "source": "axjun",
+   "locator": "process pages",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f041",
+   "text": "Bandhan sets net equity by a quantitative model between 20% and 90% and keeps gross equity at 65% or more, which it says \"will provide the scheme with equity fund taxation\".",
+   "value": null,
+   "unit": "",
+   "source": "basid",
+   "locator": "pages 10, 12 and 13",
+   "as_of": "2025-05-29"
+  },
+  {
+   "id": "f042",
+   "text": "Edelweiss says it uses an in-house quantitative model but does not name the inputs. Net equity may go down to 30%.",
+   "value": 30,
+   "unit": "%",
+   "source": "edsid",
+   "locator": "pages 9, 11 and 12",
+   "as_of": "2026-11-25"
+  },
+  {
+   "id": "f043",
+   "text": "Papers of thirteen houses were read. Ten name the inputs of the model; Bandhan names only kinds of measure (valuation, fundamental and technical); Edelweiss has an in-house model without naming inputs; Aditya Birla Sun Life names no model. Only four, Motilal Oswal, UTI (the 7-point rule), Sundaram and DSP, print a band, a table or a rule that a reader could follow. None gives a full dated list of past signals beside what the fund held. FinLit's reading of the papers named above.",
+   "value": null,
+   "unit": "",
+   "source": "calc",
+   "locator": "ICICI Prudential, Motilal Oswal, UTI, LIC, Sundaram, Samco, DSP, Nippon India, Aditya Birla Sun Life, Tata, Axis, Edelweiss; Bandhan also read",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f044",
+   "text": "Gross equity is the shares held. Net equity is that less the shares hedged by derivatives. ICICI Prudential prints it so: net equity is gross equity less the derivative position.",
+   "value": null,
+   "unit": "",
+   "source": "icdeck",
+   "locator": "page 8",
+   "as_of": "2025-10-31"
+  },
+  {
+   "id": "f045",
+   "text": "A hedge here means selling futures on shares the fund owns. If the shares fall, the futures gain about as much. What remains is the gap between the futures price and the share price, which is close to a short-term interest return. That part is called arbitrage.",
+   "value": null,
+   "unit": "",
+   "source": "utfaq",
+   "locator": "page 1, \"long stock, short futures\"; explained by FinLit",
+   "as_of": "2023-07-13"
+  },
+  {
+   "id": "f046",
+   "text": "UTI says it fills up to 65% gross equity with arbitrage, buying the stock and selling its future.",
+   "value": 65,
+   "unit": "%",
+   "source": "utfaq",
+   "locator": "page 1",
+   "as_of": "2023-07-13"
+  },
+  {
+   "id": "f047",
+   "text": "SEBI's limit: gross exposure through shares, debt, derivatives and other permitted assets together may not go beyond 100% of net assets. A fund may not borrow through futures to hold more than it has.",
+   "value": 100,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 13.18.1, page 226",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f048",
+   "text": "Exposure of a future, bought or sold, is the futures price times the lot size times the number of contracts. Option premium paid and received may not pass 20% of net assets.",
+   "value": 20,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "paras 13.18.2 and 13.18.3, page 226",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f049",
+   "text": "A hedge by futures on shares stays outside the 100% limit if it is on the same underlying security as the holding, not larger than the holding, and not taken against another derivative. Calls written under the covered call strategy, and imperfect hedges with interest rate futures up to 20% of net assets on set conditions, are exempt too.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 13.18.6(b) to (d), pages 227 and 228",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f050",
+   "text": "Cash and equivalents with less than 91 days to maturity also do not count as exposure.",
+   "value": 91,
+   "unit": "days",
+   "source": "mc26",
+   "locator": "para 13.18.6(a), page 227",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f051",
+   "text": "Index futures against a basket of shares are not a perfect hedge. In a letter on focused funds SEBI wrote that an imperfect hedge raises gross exposure for the part beyond the underlying securities, \"as only perfect hedging may be considered as a hedge\" for the count.",
+   "value": null,
+   "unit": "",
+   "source": "letters",
+   "locator": "item 121.3, letter of 19 October 2023, page 138",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f052",
+   "text": "ICICI Prudential's fund did use index futures: on 30 September 2024 it had sold Nifty 50 futures for 8.08% of net assets, besides futures on single shares for 20.34%. Shares held were 67.92%.",
+   "value": null,
+   "unit": "%",
+   "source": "icsep",
+   "locator": "page 51",
+   "as_of": "2024-09-30"
+  },
+  {
+   "id": "f053",
+   "text": "UTI prefers futures on single shares to Nifty futures, because an index future may not move with the fund's own shares.",
+   "value": null,
+   "unit": "",
+   "source": "utfaq",
+   "locator": "FAQ on hedging",
+   "as_of": "2023-07-13"
+  },
+  {
+   "id": "f054",
+   "text": "Derivatives must be shown in the month-end portfolio, which every scheme publishes within 10 calendar days: each hedge with its price and margin, the \"Total %age of existing assets hedged through futures\", and separately any position that is not a hedge.",
+   "value": 10,
+   "unit": "days",
+   "source": "mc26",
+   "locator": "paras 6.1.1 and 6.2.1, page 86; Format 4C, pages 586 to 588",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f055",
+   "text": "So a reader can work out net equity each month from the portfolio file, even where the factsheet does not print it: shares held, less futures sold.",
+   "value": null,
+   "unit": "",
+   "source": "calc",
+   "locator": "FinLit's reading of Format 4C",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f056",
+   "text": "Selling a future costs a transaction tax of 0.05% of its price since the Finance Act, 2026. The section prints no start day and section 1(2) does not list it; FinLit reads it as in force from assent, 30 March 2026.",
+   "value": 0.05,
+   "unit": "%",
+   "source": "fa26",
+   "locator": "section 1(2), page 1; section 159, page 78",
+   "as_of": "2026-03-30"
+  },
+  {
+   "id": "f057",
+   "text": "Before that the tax on a futures sale was 0.02% from 1 October 2024, and 0.0125% earlier.",
+   "value": 0.02,
+   "unit": "%",
+   "source": "fa24",
+   "locator": "section 162, page 70",
+   "as_of": "2024-08-16"
+  },
+  {
+   "id": "f058",
+   "text": "A fund may charge brokerage of up to 0.02% of a derivative trade on top of the base expense ratio, and up to 0.06% of a cash market trade.",
+   "value": 0.02,
+   "unit": "%",
+   "source": "regs26",
+   "locator": "regulation 66(9), page 57",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f059",
+   "text": "Worked sum, one month, FinLit's figures. ₹1,00,000 in a fund with ₹70,000 of shares and ₹30,000 of debt, futures sold on ₹20,000 of the shares. Shares fall 10%: shares lose ₹7,000, futures gain ₹2,100, debt earns ₹150, tax and brokerage on futures cost ₹17.67. The result is a loss of ₹4,767.67 (4.77%). Without the hedge it is ₹6,850 (6.85%).",
+   "value": -4.77,
+   "unit": "%",
+   "source": "calc",
+   "locator": "hedge.py; assumptions in a01",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f060",
+   "text": "The same fund when shares rise 10%: shares gain ₹7,000, futures lose ₹1,900, debt earns ₹150, costs are ₹18.47. The result is a gain of ₹5,231.53 (5.23%). Without the hedge it is ₹7,150 (7.15%).",
+   "value": 5.23,
+   "unit": "%",
+   "source": "calc",
+   "locator": "hedge.py; assumptions in a01",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f061",
+   "text": "A plain mix of ₹50,000 in shares and ₹50,000 in debt gives minus ₹4,750 and plus ₹5,250 in the same two months. Hedging 20 points of shares acts almost like holding 20 points less of them. In funds that aim at equity taxation the extra trades keep gross equity at 65% or more.",
+   "value": null,
+   "unit": "₹",
+   "source": "calc",
+   "locator": "hedge.py",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f062",
+   "text": "Rolling the hedge: futures expire, so they are sold again. In a flat market the assumed cost is ₹18.07 a month, ₹216.84 over twelve rolls, or about 0.22% of the fund a year when 20% of it is hedged.",
+   "value": 0.22,
+   "unit": "%",
+   "source": "calc",
+   "locator": "hedge.py; tax 0.05% on each sale and brokerage at the 0.02% ceiling",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f063",
+   "text": "If the future trades 0.2% below the share instead of 0.5% above it, the falling month ends at minus ₹4,907.57 and the rising month at ₹5,091.63. The hedge then costs money.",
+   "value": null,
+   "unit": "₹",
+   "source": "calc",
+   "locator": "hedge.py",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f064",
+   "text": "Assumption a01 of the worked sums: ₹1,00,000; shares 70%, debt 30%; futures on 20% of the fund at a premium of 0.5%, held to expiry on the same shares; debt earns 0.5% a month; transaction tax 0.05% on the sale; brokerage at the 0.02% ceiling on both trades; no other cost, no tax on the holder. Chosen for the example.",
+   "value": null,
+   "unit": "",
+   "source": "calc",
+   "locator": "hedge.py",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f065",
+   "text": "Choice of houses: nine of 37 schemes, those whose papers FinLit opened and could read a net figure from; the portfolio files of most other houses were not worked through. HDFC, Kotak and Edelweiss refused access; HDFC's is among the oldest funds in the category, so its absence matters. Not a choice by result.",
+   "value": null,
+   "unit": "",
+   "source": "calc",
+   "locator": "record of pages searched",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f066",
+   "text": "ICICI Prudential's chart labels: about 46% net equity a few months before the fall, 73.7% at the month-end when the Sensex was 29,468 (March 2020), and 30.5% as the next low labelled on page 10, much later, beside a Sensex of 63,100. Values are month-end labels on a chart; the month is read from the Sensex level.",
+   "value": null,
+   "unit": "%",
+   "source": "icdeck",
+   "locator": "pages 10 and 11; month read from the Sensex level",
+   "as_of": "2020-03-31"
+  },
+  {
+   "id": "f067",
+   "text": "ICICI Prudential, net equity printed by the house: 31.8% (30 September 2024), 40.9% (31 March 2025), 46.3% (31 October 2025), 58.64% (30 November 2026).",
+   "value": null,
+   "unit": "%",
+   "source": "icnov",
+   "locator": "page 128; earlier figures from the factsheets of September 2024 (page 51) and March 2025 (page 54) and the presentation of November 2025 (page 11)",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f068",
+   "text": "ICICI Prudential's average month-end net equity since March 2010 was 50.5%.",
+   "value": 50.5,
+   "unit": "%",
+   "source": "icdeck",
+   "locator": "page 12",
+   "as_of": "2025-10-31"
+  },
+  {
+   "id": "f069",
+   "text": "Motilal Oswal, net equity in 2020 (Nifty 50 in brackets): January 44% (11,962), February 44% (11,202), March 72% (8,598), April 84% (9,860), May 83% (9,580), June 73% (10,302), July 57% (11,073), August 56% (11,388), September 43% (11,248).",
+   "value": 84,
+   "unit": "%",
+   "source": "modeck",
+   "locator": "page 14",
+   "as_of": "2020-09-30"
+  },
+  {
+   "id": "f072",
+   "text": "DSP on 31 December 2020: unhedged shares 29.39%, arbitrage 37.50%, debt and cash 33.11%. The Nifty 50 index fund's NAV that day was within 0.01% of its highest so far. The model's own month-end levels: 30% in December 2019, then 40% in January 2020, 50% in February, 70% in March, April and May, 60% in June, 50% from July to September, 40% in October, and 30% in November and December.",
+   "value": 29.39,
+   "unit": "%",
+   "source": "dsdec",
+   "locator": "portfolio page; page 22 for the model's month-end levels; index fund NAV from AMFI",
+   "as_of": "2020-12-31"
+  },
+  {
+   "id": "f073",
+   "text": "DSP says its model suggested 30% even before January 2020 and that the fund raised its equity to 80% as the market corrected in early 2020.",
+   "value": 80,
+   "unit": "%",
+   "source": "dsnote",
+   "locator": "page 2; day and month of the 80% not printed",
+   "as_of": "2020-07-20"
+  },
+  {
+   "id": "f074",
+   "text": "Samco's trend model on 28 February 2025: 70.09% gross but only 15.63% net, the lowest of any house read. The index fund made its low four days later.",
+   "value": 15.63,
+   "unit": "%",
+   "source": "safeb",
+   "locator": "page 7; low from the NAV record",
+   "as_of": "2025-02-28"
+  },
+  {
+   "id": "f075",
+   "text": "On one day, 30 November 2026, net equity ran from 16.41% to 79.73% in the nine funds of 37 that FinLit worked through: PPFAS 16.41%, DSP 54.9%, ICICI Prudential 58.64%, Invesco 60.20%, UTI 64.88%, Nippon India 66.70%, Franklin Templeton 66.87%, Tata 71.07%, Aditya Birla Sun Life 79.73%. Same category, 63 points apart; 25 points without PPFAS.",
+   "value": 63.32,
+   "unit": "points",
+   "source": "calc",
+   "locator": "ppnov page 14; dspage; icnov page 128; innov page 63; abnov page 114; UTI, Nippon India, Franklin Templeton and Tata worked out by FinLit from their portfolio files (shares less futures sold)",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f076",
+   "text": "Not every fund in the category keeps 65% in shares. PPFAS's fund held 16.41% in shares without a hedge and 6.74% with one, 23.15% in all, on 30 November 2026. Another 13.68% was in REITs and InvITs and about 63.17% in bonds, bills, cash and a liquid fund. FinLit added the last figure.",
+   "value": 23.15,
+   "unit": "%",
+   "source": "ppnov",
+   "locator": "page 14; 38.92 + 19.53 + 0.20 + 2.45 + 2.07",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f077",
+   "text": "So a holder must check the tax type of the scheme and not go by the category name. On that one day the PPFAS fund was far from the 65% share level of the equity oriented test; the law looks at a yearly average, so one day does not settle its tax type. Its tax note was not read.",
+   "value": null,
+   "unit": "",
+   "source": "calc",
+   "locator": "ppnov page 14 against section 198(8) of the Income-tax Act, 2025",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f078",
+   "text": "How the four were worked out: UTI shares 72.39% less futures sold 7.52% (64.88% before rounding the parts); Nippon India 77.24% plus a small long future of 0.16% less 10.70%; Franklin Templeton 69.17% less 2.30%; Tata 72.49% less the 1.42% it prints as hedged.",
+   "value": null,
+   "unit": "%",
+   "source": "utipf",
+   "locator": "UTI rows; nipf sheet NE; ftpf sheet FIBAF; tatapf sheet TBAF; FinLit's calculation",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f079",
+   "text": "Invesco prints both parts: 60.20% unhedged and 7.69% hedged, 67.89% in shares. DSP held 54.9% in shares, 17.5% in arbitrage and 27.7% in debt.",
+   "value": null,
+   "unit": "%",
+   "source": "innov",
+   "locator": "page 63; dspage for DSP",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f080",
+   "text": "Aditya Birla Sun Life had almost no hedge on that day: 79.73% net and 0.43% arbitrage.",
+   "value": 0.43,
+   "unit": "%",
+   "source": "abnov",
+   "locator": "page 114",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f081",
+   "text": "SBI printed 70.41% in shares on 30 November 2026 and LIC's page for this fund printed no split. Neither gives net equity in the factsheet; gross alone does not tell a reader the risk.",
+   "value": null,
+   "unit": "%",
+   "source": "sbnov",
+   "locator": "page 71; linov pages 44 and 45",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f082",
+   "text": "Rule for the NAV record: every regular growth row under AMFI's heading on 24 December 2026. That choice of rows was made before any result was read. Two exclusions came after a first run, both for what the scheme is and not for its result: the UTI insurance-linked plan is worked out but not counted, and Axis is not counted before its mandate of October 2021. Comparisons: UTI Nifty 50 Index Fund, regular growth, and mixes of it with ICICI Prudential Liquid Fund, put back to 50/50 or 65/35 at each month end with no cost or tax.",
+   "value": 38,
+   "unit": "funds",
+   "source": "calc",
+   "locator": "cycles.py and record.py, heads",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f083",
+   "text": "Match with the house's own paper: the AMFI row equals the regular growth NAV printed by the house on 30 November 2026 for ICICI Prudential 82.32, Aditya Birla Sun Life 118.75, SBI 16.1999, Invesco 56.04, LIC 14.3674, Nippon India 191.0034, Tata 21.3796, Franklin Templeton 14.8741 and PPFAS 11.8296; on other dates for quant (15.64, 30 October 2026), DSP (28.594, 30 June 2026), Samco (10.04, 28 February 2025) and Motilal Oswal (15.0494, 28 February 2023).",
+   "value": 13,
+   "unit": "funds",
+   "source": "nav",
+   "locator": "compared with icnov, abnov, sbnov, innov, linov, nipf, tatapf, ftpf, the DSP factsheet of June 2026, safeb and mofeb",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f084",
+   "text": "The other 25 rows rest on AMFI's own row name, Regular Plan, Growth; the house papers were not opened or refused. The two ICICI Prudential comparison funds match page 188 (421.1087) and page 203 (64.6532) of the factsheet.",
+   "value": 25,
+   "unit": "funds",
+   "source": "navall",
+   "locator": "row names",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f085",
+   "text": "Old mandates: SEBI's categories date from October 2017, and many of these schemes are older. Return windows therefore open on 30 June 2018 or later. Axis is counted only from 1 October 2021: its paper says it was Axis Dynamic Equity Fund until then.",
+   "value": null,
+   "unit": "",
+   "source": "axjun",
+   "locator": "performance page, note",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f086",
+   "text": "NAV jumps outside market days: Bank of India's fund fell 5.22% on 26 June 2019 and rose 11.51% on 31 March 2022, which are not share market moves. The cause was not proved for this fund. No split or restated NAV was found in the 39 rows; other moves over 4% fall on the market's own big days.",
+   "value": 11.51,
+   "unit": "%",
+   "source": "nav",
+   "locator": "day by day check from April 2018; FinLit's calculation",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f087",
+   "text": "Fall of 2020, 15 funds with a NAV through the window: middle 22.27%, smallest 14.84% (Shriram), largest 33.34% (HDFC). The Nifty 50 index fund fell 38.43% (14 January 2020 to 23 March 2020), the 50/50 mix 19.69% and the 65/35 mix 25.49%.",
+   "value": 22.27,
+   "unit": "%",
+   "source": "calc",
+   "locator": "cycles.py; NAVs from AMFI",
+   "as_of": "2020-03-23"
+  },
+  {
+   "id": "f088",
+   "text": "Days to get back the high after the 2020 fall: 15 of 15 funds have done so, the middle one in 180 calendar days (range 138 to 323); index fund 300, 50/50 mix 227, 65/35 mix 269.",
+   "value": 180,
+   "unit": "days",
+   "source": "calc",
+   "locator": "cycles.py, from the high to the first NAV at or above it",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f089",
+   "text": "Fall of 2021 to 2022, 19 funds with a NAV through the window: middle 8.51%, smallest 4.52% (ICICI Prudential), largest 14.58% (Motilal Oswal). The Nifty 50 index fund fell 16.62% (18 October 2021 to 17 June 2022), the 50/50 mix 7.55% and the 65/35 mix 10.31%.",
+   "value": 8.51,
+   "unit": "%",
+   "source": "calc",
+   "locator": "cycles.py; NAVs from AMFI",
+   "as_of": "2022-06-17"
+  },
+  {
+   "id": "f090",
+   "text": "Days to get back the high after the 2021 to 2022 fall: 19 of 19 funds have done so, the middle one in 297 calendar days (range 77 to 620); index fund 389, 50/50 mix 211, 65/35 mix 303.",
+   "value": 297,
+   "unit": "days",
+   "source": "calc",
+   "locator": "cycles.py, from the high to the first NAV at or above it",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f091",
+   "text": "Fall of 2024 to 2025, 34 funds with a NAV through the window: middle 9.34%, smallest 1.32% (PPFAS), largest 27.00% (Motilal Oswal). The Nifty 50 index fund fell 15.53% (26 September 2024 to 4 March 2025), the 50/50 mix 6.60% and the 65/35 mix 9.35%.",
+   "value": 9.34,
+   "unit": "%",
+   "source": "calc",
+   "locator": "cycles.py; NAVs from AMFI",
+   "as_of": "2025-03-04"
+  },
+  {
+   "id": "f092",
+   "text": "Days to get back the high after the 2024 to 2025 fall: 29 of 34 funds have done so, the middle one in 252 calendar days (range 47 to 425); index fund 396, 50/50 mix 231, 65/35 mix 273.",
+   "value": 252,
+   "unit": "days",
+   "source": "calc",
+   "locator": "cycles.py, from the high to the first NAV at or above it",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f093",
+   "text": "Fall of 2026, 35 funds with a NAV through the window: middle 9.06%, smallest 0.14% (Unifi), largest 18.10% (Motilal Oswal). The Nifty 50 index fund fell 15.15% (2 January 2026 to 31 March 2026), the 50/50 mix 7.05% and the 65/35 mix 9.52%.",
+   "value": 9.06,
+   "unit": "%",
+   "source": "calc",
+   "locator": "cycles.py; NAVs from AMFI",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f094",
+   "text": "Days to get back the high after the 2026 fall: 32 of 35 funds have done so, the middle one in 211.5 calendar days (range 20 to 381); index fund 332, 50/50 mix 308, 65/35 mix 313.",
+   "value": 211.5,
+   "unit": "days",
+   "source": "calc",
+   "locator": "cycles.py, from the high to the first NAV at or above it",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f095",
+   "text": "By 24 December 2026, Motilal Oswal, quant, NJ, Samco and Shriram had not got back their highs of September 2024. Tested against each fund's latest high too: all five still stand below it.",
+   "value": 5,
+   "unit": "funds",
+   "source": "calc",
+   "locator": "cycles.py and record.py",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f096",
+   "text": "More than the plain mix: in 2020, 11 of 15 funds fell more than the 50/50 mix and 6 fell more than the 65/35 mix. In 2024 to 2025 it was 31 and 17 of 34, and two fell more than the index fund itself.",
+   "value": null,
+   "unit": "funds",
+   "source": "calc",
+   "locator": "cycles.py against record.py",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f097",
+   "text": "Two very small falls in 2026 come from young funds: Unifi 0.14% (first NAV 17 March 2025) and PPFAS 2.38% (first NAV 28 February 2024). PPFAS held 16.41% net in shares in November 2026; its level in the months of the falls and Unifi's were not read. A small fall with few shares is no proof of a better model.",
+   "value": null,
+   "unit": "%",
+   "source": "calc",
+   "locator": "cycles.py; first NAV dates",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f098",
+   "text": "One-year returns at month ends, windows opening June 2018 to November 2025, 35 funds, 2,052 windows: 14.0% below zero, lowest -25.28% (HDFC, March 2019 to March 2020), middle 7.65%, highest 60.15% (HDFC, September 2020 to September 2021).",
+   "value": 7.65,
+   "unit": "%",
+   "source": "calc",
+   "locator": "record.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f099",
+   "text": "One-year windows of the index fund over the same months: 21.1% below zero, lowest -25.4%, middle 9.42%, highest 72.12%. The 50/50 mix: 6.7%, -10.02%, 8.21%, 34.4%. The 65/35 mix: 11.1%, -14.73%, 8.56%, 44.94%.",
+   "value": null,
+   "unit": "%",
+   "source": "calc",
+   "locator": "record.py, 90 windows each",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f100",
+   "text": "Three-year returns a year, windows opening June 2018 to November 2023, 29 funds, 1,246 windows: none below zero, lowest 1.07% (ITI, from January 2020), middle 11.22%, highest 30.16% (HDFC, from September 2020). Index fund: lowest 5.7%, middle 14.75%. The 50/50 mix: 6.52% and 10.53%. The 65/35 mix: 6.33% and 11.79%.",
+   "value": 11.22,
+   "unit": "%",
+   "source": "calc",
+   "locator": "record.py; 66 windows for each comparison",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f101",
+   "text": "Month by month over three years, the middle fund was ahead of the index fund in 8 of 66 windows, ahead of the 50/50 mix in 59 of 66 and ahead of the 65/35 mix in 31 of 66. The answer depends on which plain mix is the yardstick. Windows overlap, so they are not independent.",
+   "value": null,
+   "unit": "windows",
+   "source": "calc",
+   "locator": "record.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f102",
+   "text": "Over one year the middle fund was ahead of the 50/50 mix in 44 of 90 windows and of the 65/35 mix in 43 of 90: about half.",
+   "value": null,
+   "unit": "windows",
+   "source": "calc",
+   "locator": "record.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f104",
+   "text": "Three years to 30 November 2026, 29 funds: lowest 2.29% a year (Motilal Oswal), middle 9.29%, highest 11.98% (Aditya Birla Sun Life). Index fund 9.99%, 50/50 mix 8.69%, 65/35 mix 9.15%.",
+   "value": 9.29,
+   "unit": "% a year",
+   "source": "calc",
+   "locator": "record.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f106",
+   "text": "Limits of the record: only funds alive in December 2026 are in it. Schemes merged or closed are missing, which makes the middle look better. The fund returns carry the regular plan's cost; the mixes carry the index and liquid funds' cost but no switching cost or tax.",
+   "value": null,
+   "unit": "",
+   "source": "calc",
+   "locator": "method",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f107",
+   "text": "How a valuation model lags. Motilal Oswal's net equity went from 84% in April 2020 to 43% in September as the Nifty 50 went from 9,860 to 11,248. From 30 June 2020 to 31 March 2021 its NAV rose 15.16%, against 43.53% for the index fund and 25.33% for ICICI Prudential's fund.",
+   "value": 15.16,
+   "unit": "%",
+   "source": "calc",
+   "locator": "NAVs from AMFI; net equity from modeck page 14",
+   "as_of": "2021-03-31"
+  },
+  {
+   "id": "f108",
+   "text": "On the way down the same fund had 44% in shares before the fall and lost 22.27% from 19 February to 23 March 2020; the index fund lost 37.24%. From the low to 30 June 2020 the fund gained 21.09% and the index fund 35.42%.",
+   "value": 22.27,
+   "unit": "%",
+   "source": "calc",
+   "locator": "NAVs from AMFI",
+   "as_of": "2020-06-30"
+  },
+  {
+   "id": "f109",
+   "text": "DSP: down 19.42% from 19 February to 23 March 2020, up 19.51% by 30 June, then up 15.36% to 31 March 2021 while the index fund rose 43.53%. It ended December 2020 with 29.39% in shares.",
+   "value": 15.36,
+   "unit": "%",
+   "source": "calc",
+   "locator": "NAVs from AMFI; dsdec",
+   "as_of": "2021-03-31"
+  },
+  {
+   "id": "f110",
+   "text": "How a trend model lags. Samco's fund fell 13.75% from 27 September 2024 to 28 February 2025, near the index fund's 15.24%, and by then held 15.63% net in shares. From that day to 30 June 2025 the index fund rose 15.78% and Samco's fund 5.08%.",
+   "value": 5.08,
+   "unit": "%",
+   "source": "calc",
+   "locator": "NAVs from AMFI; safeb page 7",
+   "as_of": "2025-06-30"
+  },
+  {
+   "id": "f111",
+   "text": "In the same months ICICI Prudential's fund, a valuation type at 31.8% net in September 2024, fell 6.64% and then rose 10.66%.",
+   "value": null,
+   "unit": "%",
+   "source": "calc",
+   "locator": "NAVs from AMFI; icsep page 51",
+   "as_of": "2025-06-30"
+  },
+  {
+   "id": "f113",
+   "text": "Holdings can be concentrated too. quant's fund had 11.09%, 10.06%, 9.93% and 9.71% of its assets in its four largest shares and a total turnover of 5.52 times a year in its factsheet of October 2026. The total expense there was 3.00% regular and 1.55% direct. Net equity is not printed.",
+   "value": 11.09,
+   "unit": "%",
+   "source": "qunov",
+   "locator": "pages 88 and 89 of the file",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f114",
+   "text": "Why the delay is built in: DSP and Motilal Oswal average 30 days of signals, UTI waits for a gap of 7 points and Axis's committee reviews the mix monthly. The index fund's fall of 37.24% in 2020 took 33 calendar days, from 19 February to 23 March.",
+   "value": 33,
+   "unit": "days",
+   "source": "calc",
+   "locator": "dsdec, modeck, utfaq, axjun; NAVs from AMFI",
+   "as_of": "2020-03-23"
+  },
+  {
+   "id": "f115",
+   "text": "Research for timing. One study from the Federal Reserve Bank of Kansas City, US data from 1970 to 2000: leaving shares when the earnings yield was very low against interest rates turned $1 into $101, against $47 for holding the index. With a cost of 1% a trade it was $75. That used short-term yields; with long-term yields the figures were $66 and, after cost, about $47. Neither gap in average returns was statistically significant.",
+   "value": 101,
+   "unit": "US dollars",
+   "source": "shen",
+   "locator": "pages 6 to 9 of the paper",
+   "as_of": "2002-05-01"
+  },
+  {
+   "id": "f116",
+   "text": "The same study found that the earnings yield on its own, which is the P/E turned over, \"is not a very useful tool for market timing\": a switch on that signal gave a lower return than the index, though with smaller swings. The gain came from the comparison with interest rates.",
+   "value": null,
+   "unit": "",
+   "source": "shen",
+   "locator": "page 10 of the paper (13 of the file)",
+   "as_of": "2002-05-01"
+  },
+  {
+   "id": "f117",
+   "text": "Research for volatility timing. One study of US factors back to 1926: taking less risk after volatile months raised the market's Sharpe ratio, a measure of return for risk, by 25%.",
+   "value": 25,
+   "unit": "%",
+   "source": "mm",
+   "locator": "page 1",
+   "as_of": "2016-10-25"
+  },
+  {
+   "id": "f118",
+   "text": "Research against. One study of 103 US equity strategies to 2016 found that volatility-managed versions beat the original in 53 and lost in 50, and that versions an investor could have run in real time generally did worse.",
+   "value": 53,
+   "unit": "of 103",
+   "source": "cowy",
+   "locator": "abstract, page 96 and table 1; samples start between 1926 and 1967 and end in December 2016",
+   "as_of": "2020-05-01"
+  },
+  {
+   "id": "f119",
+   "text": "These three are studies of US indexes and factors, not of Indian funds. No study by a journal, central bank or regulator on this Indian category was opened.",
+   "value": null,
+   "unit": "",
+   "source": "calc",
+   "locator": "searches of 27 December 2026",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f120",
+   "text": "An equity oriented fund has at least 65% of its proceeds in listed shares of domestic companies. The share is \"the annual average of the monthly averages of the opening and closing figures\". Section 198(8), pages 222 and 223.",
+   "value": 65,
+   "unit": "%",
+   "source": "ita",
+   "locator": "section 198(8)(ii), page 223",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f121",
+   "text": "The test counts shares held. It says nothing about taking off futures sold on them, so a fund can be 65% in shares for tax and 30% net in risk. FinLit's reading; fund houses describe their funds in the same way.",
+   "value": null,
+   "unit": "",
+   "source": "ita",
+   "locator": "section 198(8), page 223; icdeck page 9; basid page 10",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f122",
+   "text": "The averaging in figures: six months at 72% and six at 59% average 65.5%, which passes. Six months at 70% and six at 58% average 64%, which does not. FinLit's example.",
+   "value": null,
+   "unit": "%",
+   "source": "calc",
+   "locator": "hedge.py",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f123",
+   "text": "Units of an equity oriented fund: a gain within 12 months is short-term and taxed at 20%. After 12 months it is long-term, taxed at 12.5% on the part above ₹1,25,000 in a tax year. Securities transaction tax must have been charged. Cess comes on top.",
+   "value": null,
+   "unit": "%",
+   "source": "ita",
+   "locator": "sections 2(101), 196 and 198; pages 20, 220 and 222",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f124",
+   "text": "If a fund misses the 65% test, its units are not equity oriented. With no more than 65% in debt it is not a specified mutual fund either. Then a gain is long-term only after 24 months, at 12.5% without the ₹1,25,000 allowance, and short-term gains are taxed at the holder's slab rate.",
+   "value": null,
+   "unit": "",
+   "source": "ita",
+   "locator": "sections 2(101), 76(5), 197 and 198; pages 20, 124, 221 and 223; FinLit's reading",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f125",
+   "text": "If more than 65% were in debt and money market instruments, section 76 would treat every gain on units bought since 1 April 2023 as short-term. ICICI Prudential and Aditya Birla Sun Life cap debt at 35% in the scheme documents read; the PPFAS fund had about 63% in debt and cash on 30 November 2026. Section 76, pages 123 and 124.",
+   "value": 65,
+   "unit": "%",
+   "source": "ita",
+   "locator": "section 76(2) and (5), pages 123 and 124; icsid page 11, absid page 11",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f126",
+   "text": "Example: a gain of ₹3,00,000 held over 24 months, no other gains. Equity oriented fund: ₹22,750 with 4% cess. Fund that failed the test: ₹39,000. Within a year at a 30% slab: ₹62,400 against ₹93,600. FinLit's sums, no surcharge or rebate.",
+   "value": null,
+   "unit": "₹",
+   "source": "calc",
+   "locator": "hedge.py",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f127",
+   "text": "Changes inside the fund are not taxed in the holder's hands, and the mutual fund's own income is exempt. A person who moves money between a share fund and a debt fund pays tax on each gain.",
+   "value": null,
+   "unit": "",
+   "source": "ita",
+   "locator": "Schedule VII, table serial number 20, page 535; the rest is FinLit's reading; also stated in dsnote, page 2",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f129",
+   "text": "Base expense ratios on 30 November 2026, regular and direct: ICICI Prudential 1.14% and 0.70%.",
+   "value": null,
+   "unit": "%",
+   "source": "icnov",
+   "locator": "page 128; ppnov page 14; sbnov page 70; abnov page 112; innov page 61; linov page 44",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f130",
+   "text": "SBI also prints the total expense ratio, with brokerage, transaction cost and taxes: 1.66% regular and 0.91% direct, against base ratios of 1.28% and 0.64%.",
+   "value": 1.66,
+   "unit": "%",
+   "source": "sbnov",
+   "locator": "page 70",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f131",
+   "text": "Turnover in two ways, share trades alone and everything with derivatives: SBI 0.14 and 2.56; ICICI Prudential 0.37 and 2.03; Invesco 0.50 and 2.09; LIC 1.07 and 2.54; Aditya Birla Sun Life 1.38 and 1.56, all 30 November 2026; Nippon India 0.30 and 1.89, 31 October 2026. Rolling hedges makes most of the second figure.",
+   "value": null,
+   "unit": "times a year",
+   "source": "sbnov",
+   "locator": "page 70; icnov page 128; innov page 61; linov page 44; abnov page 112; nioct page 111",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f132",
+   "text": "The higher fee cap needs 65% in equity. The base expense ratio may start at 2.10% for an equity oriented scheme and at 1.85% for others, and ends at 0.95% and 0.70%. So the 65% line matters to the fund house as well as to the holder's tax.",
+   "value": null,
+   "unit": "%",
+   "source": "regs26",
+   "locator": "regulations 2(n) and 66(7)(c), pages 3, 56 and 57",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f133",
+   "text": "SEBI's own test for that cap is not the tax test: it is 65% of net assets in equity and equity related instruments, a term that includes equity derivatives.",
+   "value": 65,
+   "unit": "%",
+   "source": "regs26",
+   "locator": "regulation 2(n) and (o), page 3",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f134",
+   "text": "United States: under rule 18f-4 a fund that uses derivatives must keep its value at risk within 200% of a reference portfolio's, or within 20% of net assets on the absolute test. A fund with derivatives exposure up to 10% of net assets is let off the programme and the limit.",
+   "value": 200,
+   "unit": "%",
+   "source": "cfr",
+   "locator": "paragraphs (a), (c)(2) and (c)(4)",
+   "as_of": "2025-04-01"
+  },
+  {
+   "id": "f135",
+   "text": "European Union: a UCITS fund on the commitment approach keeps derivative exposure within 100% of its net assets; on the absolute value-at-risk approach the limit is 20% of net assets.",
+   "value": 100,
+   "unit": "%",
+   "source": "cesr",
+   "locator": "pages 20 and 26",
+   "as_of": "2010-07-28"
+  },
+  {
+   "id": "f136",
+   "text": "ESMA found that UCITS on the absolute value-at-risk approach were at least 8% of the sector.",
+   "value": 8,
+   "unit": "%",
+   "source": "esma25",
+   "locator": "page 3",
+   "as_of": "2025-04-24"
+  },
+  {
+   "id": "f137",
+   "text": "India is stricter in form: 100% of net assets counting shares, debt and derivatives together, with hedges that meet set conditions and short cash left out. FinLit's comparison.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 13.18, pages 226 to 228",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f139",
+   "text": "Number of funds with a five-year return to 30 November 2026: 21; with a three-year return: 29. The middle fund was ahead of the index fund in 36 of 90 one-year periods.",
+   "value": null,
+   "unit": "",
+   "source": "calc",
+   "locator": "scripts/record.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f140",
+   "text": "Distance below the September 2024 high on 24 December 2026: Motilal Oswal 10.17%, quant 12.03%, NJ 6.08%, Samco 10.14%, Shriram 7.20%. That high is also the latest high of each.",
+   "value": null,
+   "unit": "",
+   "source": "calc",
+   "locator": "AMFI NAV history of the five schemes",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f141",
+   "text": "In 2024 to 2025 DSP fell 4.91% and was back in 210 days; Aditya Birla Sun Life fell 9.14% and was back in 230. In 2020 ICICI Prudential was back at its high of 12 February 2020 after 198 days, on 28 August 2020.",
+   "value": null,
+   "unit": "",
+   "source": "calc",
+   "locator": "scripts/cycles.py",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f142",
+   "text": "NAV of UTI Nifty 50 Index Fund, regular growth: 181.3917 on 30 November 2026 and 175.3211 on 24 December 2026.",
+   "value": null,
+   "unit": "",
+   "source": "nav",
+   "locator": "scheme code 100822",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f143",
+   "text": "PPFAS fund: scheme Moderately High risk, benchmark High risk.",
+   "value": null,
+   "unit": "",
+   "source": "ppnov",
+   "locator": "pages 13 and 14 of the file",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f144",
+   "text": "AMFI, November 2026: all hybrid schemes ₹12,16,554.64 crore at the month-end. The arbitrage fund category had a higher average for the month, ₹3,66,621.44 crore, but a lower month-end figure, ₹3,07,671.32 crore.",
+   "value": null,
+   "unit": "",
+   "source": "am26",
+   "locator": "hybrid rows",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f145",
+   "text": "UTI Balanced Advantage Fund: shares ₹2,20,542.66 lakh, futures sold ₹22,896.22 lakh, net assets ₹3,04,654.39 lakh.",
+   "value": null,
+   "unit": "",
+   "source": "utipf",
+   "locator": "UTI Balanced Advantage Fund rows",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f146",
+   "text": "A change of the fundamental attribute of a scheme needs written communication to each unit holder.",
+   "value": null,
+   "unit": "",
+   "source": "regs26",
+   "locator": "provision on changes of fundamental attributes",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f147",
+   "text": "ICICI Prudential Balanced Advantage Fund: net equity 40.9%, which by the factsheet's note includes foreign shares, equity fund units, and futures and options at notional value.",
+   "value": null,
+   "unit": "",
+   "source": "icmar",
+   "locator": "page 54",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f148",
+   "text": "ICICI Prudential Balanced Advantage Fund: net equity 31.8%, which by the factsheet's note includes foreign shares, equity fund units, and futures and options at notional value.",
+   "value": null,
+   "unit": "",
+   "source": "icsep",
+   "locator": "page 51",
+   "as_of": "2024-09-30"
+  },
+  {
+   "id": "f149",
+   "text": "LIC MF Balanced Advantage Fund: base expense ratio 2.04% regular and 0.77% direct; NAV 14.3674, regular growth.",
+   "value": null,
+   "unit": "",
+   "source": "linov",
+   "locator": "page 44",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f150",
+   "text": "Motilal Oswal Balanced Advantage Fund: NAV 15.0494, regular growth, matched with AMFI.",
+   "value": null,
+   "unit": "",
+   "source": "mofeb",
+   "locator": "page 11",
+   "as_of": "2023-02-28"
+  },
+  {
+   "id": "f151",
+   "text": "Base expense ratios, regular and direct: SBI 1.28% and 0.64%.",
+   "value": null,
+   "unit": "",
+   "source": "sbnov",
+   "locator": "pages 70 and 71 of the file",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f152",
+   "text": "Base expense ratios, regular and direct: Aditya Birla Sun Life 1.49% and 0.58%.",
+   "value": null,
+   "unit": "",
+   "source": "abnov",
+   "locator": "pages 112 to 114",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f153",
+   "text": "Base expense ratios, regular and direct: Invesco 1.84% and 0.76%.",
+   "value": null,
+   "unit": "",
+   "source": "innov",
+   "locator": "pages 61 to 63",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f154",
+   "text": "Base expense ratios, regular and direct: PPFAS 0.53% and 0.23%.",
+   "value": null,
+   "unit": "",
+   "source": "ppnov",
+   "locator": "page 14 of the file",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f155",
+   "text": "DSP scheme document of 21 September 2024: the final equity allocation is decided by the fund manager, who can take inputs from several proprietary models at the manager's own choice.",
+   "value": null,
+   "unit": "",
+   "source": "dssid",
+   "locator": "section C, investment strategies",
+   "as_of": "2024-09-21"
+  },
+  {
+   "id": "f156",
+   "text": "ICICI Prudential Balanced Advantage Fund, 30 November 2026: equity 67.48% and derivatives 8.83% of net assets in the factsheet's asset table; the first less the second is 58.65%, against a printed net equity of 58.64%. The factsheet's note says equity options are left out of the net figure.",
+   "value": [
+    67.48,
+    8.83,
+    58.64
+   ],
+   "unit": "%",
+   "source": "icnov",
+   "locator": "page 128, net equity; page 129, asset table; page 130, note",
+   "as_of": "2026-11-30"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "c01",
+   "fn": "share_of",
+   "args": {
+    "amount": 70000,
+    "share": 0.1
+   },
+   "result": 7000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹7,000"
+  },
+  {
+   "id": "c02",
+   "fn": "less",
+   "args": {
+    "amount": 20100,
+    "minus": 18000
+   },
+   "result": 2100,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,100"
+  },
+  {
+   "id": "c03",
+   "fn": "less",
+   "args": {
+    "amount": 20100,
+    "minus": 22000
+   },
+   "result": -1900,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "−₹1,900"
+  },
+  {
+   "id": "c04",
+   "fn": "share_of",
+   "args": {
+    "amount": 30000,
+    "share": 0.005
+   },
+   "result": 150.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹150"
+  },
+  {
+   "id": "c05",
+   "fn": "total",
+   "args": {
+    "values": [
+     10.05,
+     7.62
+    ]
+   },
+   "result": 17.67,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹17.67"
+  },
+  {
+   "id": "c06",
+   "fn": "total",
+   "args": {
+    "values": [
+     10.05,
+     8.42
+    ]
+   },
+   "result": 18.47,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹18.47"
+  },
+  {
+   "id": "c07",
+   "fn": "total",
+   "args": {
+    "values": [
+     -7000,
+     2100,
+     150,
+     -17.67
+    ]
+   },
+   "result": -4767.67,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "−₹4,767.67"
+  },
+  {
+   "id": "c08",
+   "fn": "total",
+   "args": {
+    "values": [
+     7000,
+     -1900,
+     150,
+     -18.47
+    ]
+   },
+   "result": 5231.53,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹5,231.53"
+  },
+  {
+   "id": "c09",
+   "fn": "total",
+   "args": {
+    "values": [
+     -7000,
+     150
+    ]
+   },
+   "result": -6850.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "−₹6,850"
+  },
+  {
+   "id": "c10",
+   "fn": "total",
+   "args": {
+    "values": [
+     7000,
+     150
+    ]
+   },
+   "result": 7150.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹7,150"
+  },
+  {
+   "id": "c11",
+   "fn": "total",
+   "args": {
+    "values": [
+     -5000,
+     250
+    ]
+   },
+   "result": -4750.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "−₹4,750"
+  },
+  {
+   "id": "c12",
+   "fn": "total",
+   "args": {
+    "values": [
+     5000,
+     250
+    ]
+   },
+   "result": 5250.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹5,250"
+  },
+  {
+   "id": "c13",
+   "fn": "total",
+   "args": {
+    "values": [
+     -7000,
+     1960,
+     150,
+     -17.572
+    ]
+   },
+   "result": -4907.57,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹4,907.57"
+  },
+  {
+   "id": "c14",
+   "fn": "total",
+   "args": {
+    "values": [
+     7000,
+     -2040,
+     150,
+     -18.372
+    ]
+   },
+   "result": 5091.63,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹5,091.63"
+  },
+  {
+   "id": "c15",
+   "fn": "total",
+   "args": {
+    "values": [
+     10.05,
+     8.02
+    ]
+   },
+   "result": 18.07,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹18.07"
+  },
+  {
+   "id": "c16",
+   "fn": "amount_for",
+   "args": {
+    "units": 12,
+    "per_unit": 18.07
+   },
+   "result": 216.84,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹216.84"
+  },
+  {
+   "id": "c17",
+   "fn": "ratio",
+   "args": {
+    "part": 216.84,
+    "whole": 100000
+   },
+   "result": 0.0022,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.22%"
+  },
+  {
+   "id": "c18",
+   "fn": "less",
+   "args": {
+    "amount": 65,
+    "minus": 17.86
+   },
+   "result": 47.14,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "47.14"
+  },
+  {
+   "id": "c19",
+   "fn": "less",
+   "args": {
+    "amount": 220542.66,
+    "minus": 22896.22
+   },
+   "result": 197646.44,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "1,97,646.44"
+  },
+  {
+   "id": "c20",
+   "fn": "ratio",
+   "args": {
+    "part": 197646.44,
+    "whole": 304654.39
+   },
+   "result": 0.6488,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "64.88%"
+  },
+  {
+   "id": "c21",
+   "fn": "ratio",
+   "args": {
+    "part": 220542.66,
+    "whole": 304654.39
+   },
+   "result": 0.7239,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "72.39%"
+  },
+  {
+   "id": "c22",
+   "fn": "ratio",
+   "args": {
+    "part": 22896.22,
+    "whole": 304654.39
+   },
+   "result": 0.0752,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "7.52%"
+  },
+  {
+   "id": "c23",
+   "fn": "ratio",
+   "args": {
+    "part": 787108.21,
+    "whole": 1019047.3492498
+   },
+   "result": 0.7724,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "77.24%"
+  },
+  {
+   "id": "c24",
+   "fn": "ratio",
+   "args": {
+    "part": 109003.27,
+    "whole": 1019047.3492498
+   },
+   "result": 0.107,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "10.70%"
+  },
+  {
+   "id": "c25",
+   "fn": "ratio",
+   "args": {
+    "part": 1612.14,
+    "whole": 1019047.3492498
+   },
+   "result": 0.0016,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.16%"
+  },
+  {
+   "id": "c26",
+   "fn": "ratio",
+   "args": {
+    "part": 679717.08,
+    "whole": 1019047.3492498
+   },
+   "result": 0.667,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "66.70%"
+  },
+  {
+   "id": "c27",
+   "fn": "less",
+   "args": {
+    "amount": 69.1669029754065,
+    "minus": 2.29622437738979
+   },
+   "result": 66.87,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "66.87%"
+  },
+  {
+   "id": "c28",
+   "fn": "less",
+   "args": {
+    "amount": 72.49,
+    "minus": 1.42
+   },
+   "result": 71.07,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "71.07%"
+  },
+  {
+   "id": "c29",
+   "fn": "total",
+   "args": {
+    "values": [
+     54.9,
+     17.5
+    ]
+   },
+   "result": 72.4,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "72.4%"
+  },
+  {
+   "id": "c30",
+   "fn": "total",
+   "args": {
+    "values": [
+     79.73,
+     0.43
+    ]
+   },
+   "result": 80.16,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "80.16%"
+  },
+  {
+   "id": "c31",
+   "fn": "less",
+   "args": {
+    "amount": 79.73,
+    "minus": 16.41
+   },
+   "result": 63.32,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "63.32"
+  },
+  {
+   "id": "c32",
+   "fn": "less",
+   "args": {
+    "amount": 79.73,
+    "minus": 54.9
+   },
+   "result": 24.83,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "24.83"
+  },
+  {
+   "id": "c33",
+   "fn": "total",
+   "args": {
+    "values": [
+     100,
+     -23.15,
+     -13.68
+    ]
+   },
+   "result": 63.17,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "63.17%"
+  },
+  {
+   "id": "c34",
+   "fn": "mean",
+   "args": {
+    "values": [
+     72,
+     72,
+     72,
+     72,
+     72,
+     72,
+     59,
+     59,
+     59,
+     59,
+     59,
+     59
+    ]
+   },
+   "result": 65.5,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "65.5%"
+  },
+  {
+   "id": "c35",
+   "fn": "mean",
+   "args": {
+    "values": [
+     70,
+     70,
+     70,
+     70,
+     70,
+     70,
+     58,
+     58,
+     58,
+     58,
+     58,
+     58
+    ]
+   },
+   "result": 64.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "64%"
+  },
+  {
+   "id": "c36",
+   "fn": "less",
+   "args": {
+    "amount": 300000,
+    "minus": 125000
+   },
+   "result": 175000,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,75,000"
+  },
+  {
+   "id": "c37",
+   "fn": "total",
+   "args": {
+    "values": [
+     21875.0,
+     875.0
+    ]
+   },
+   "result": 22750.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹22,750"
+  },
+  {
+   "id": "c38",
+   "fn": "total",
+   "args": {
+    "values": [
+     37500.0,
+     1500.0
+    ]
+   },
+   "result": 39000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹39,000"
+  },
+  {
+   "id": "c39",
+   "fn": "total",
+   "args": {
+    "values": [
+     60000.0,
+     2400.0
+    ]
+   },
+   "result": 62400.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹62,400"
+  },
+  {
+   "id": "c40",
+   "fn": "total",
+   "args": {
+    "values": [
+     90000.0,
+     3600.0
+    ]
+   },
+   "result": 93600.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹93,600"
+  },
+  {
+   "id": "c41",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 0.0075
+   },
+   "result": 750.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹750"
+  },
+  {
+   "id": "c42",
+   "fn": "absolute_return",
+   "args": {
+    "start": 13.4932,
+    "end": 10.4886
+   },
+   "result": -0.2227,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "−22.27%"
+  },
+  {
+   "id": "c43",
+   "fn": "absolute_return",
+   "args": {
+    "start": 10.4886,
+    "end": 12.7004
+   },
+   "result": 0.2109,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "21.09%"
+  },
+  {
+   "id": "c44",
+   "fn": "absolute_return",
+   "args": {
+    "start": 12.7004,
+    "end": 14.6256
+   },
+   "result": 0.1516,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "15.16%"
+  },
+  {
+   "id": "c45",
+   "fn": "absolute_return",
+   "args": {
+    "start": 13.4932,
+    "end": 14.6256
+   },
+   "result": 0.0839,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "8.39%"
+  },
+  {
+   "id": "c46",
+   "fn": "absolute_return",
+   "args": {
+    "start": 16.641,
+    "end": 13.409
+   },
+   "result": -0.1942,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "−19.42%"
+  },
+  {
+   "id": "c47",
+   "fn": "absolute_return",
+   "args": {
+    "start": 13.409,
+    "end": 16.025
+   },
+   "result": 0.1951,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "19.51%"
+  },
+  {
+   "id": "c48",
+   "fn": "absolute_return",
+   "args": {
+    "start": 16.025,
+    "end": 18.486
+   },
+   "result": 0.1536,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "15.36%"
+  },
+  {
+   "id": "c49",
+   "fn": "absolute_return",
+   "args": {
+    "start": 16.641,
+    "end": 18.486
+   },
+   "result": 0.1109,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "11.09%"
+  },
+  {
+   "id": "c50",
+   "fn": "absolute_return",
+   "args": {
+    "start": 38.41,
+    "end": 28.12
+   },
+   "result": -0.2679,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "−26.79%"
+  },
+  {
+   "id": "c51",
+   "fn": "absolute_return",
+   "args": {
+    "start": 28.12,
+    "end": 35.3
+   },
+   "result": 0.2553,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "25.53%"
+  },
+  {
+   "id": "c52",
+   "fn": "absolute_return",
+   "args": {
+    "start": 35.3,
+    "end": 44.24
+   },
+   "result": 0.2533,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "25.33%"
+  },
+  {
+   "id": "c53",
+   "fn": "absolute_return",
+   "args": {
+    "start": 38.41,
+    "end": 44.24
+   },
+   "result": 0.1518,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "15.18%"
+  },
+  {
+   "id": "c54",
+   "fn": "absolute_return",
+   "args": {
+    "start": 79.6109,
+    "end": 49.9657
+   },
+   "result": -0.3724,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "−37.24%"
+  },
+  {
+   "id": "c55",
+   "fn": "absolute_return",
+   "args": {
+    "start": 49.9657,
+    "end": 67.6611
+   },
+   "result": 0.3542,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "35.42%"
+  },
+  {
+   "id": "c56",
+   "fn": "absolute_return",
+   "args": {
+    "start": 67.6611,
+    "end": 97.1142
+   },
+   "result": 0.4353,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "43.53%"
+  },
+  {
+   "id": "c57",
+   "fn": "absolute_return",
+   "args": {
+    "start": 79.6109,
+    "end": 97.1142
+   },
+   "result": 0.2199,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "21.99%"
+  },
+  {
+   "id": "c58",
+   "fn": "absolute_return",
+   "args": {
+    "start": 11.64,
+    "end": 10.04
+   },
+   "result": -0.1375,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "−13.75%"
+  },
+  {
+   "id": "c59",
+   "fn": "absolute_return",
+   "args": {
+    "start": 10.04,
+    "end": 10.55
+   },
+   "result": 0.0508,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "5.08%"
+  },
+  {
+   "id": "c60",
+   "fn": "absolute_return",
+   "args": {
+    "start": 71.85,
+    "end": 67.08
+   },
+   "result": -0.0664,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "−6.64%"
+  },
+  {
+   "id": "c61",
+   "fn": "absolute_return",
+   "args": {
+    "start": 67.08,
+    "end": 74.23
+   },
+   "result": 0.1066,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "10.66%"
+  },
+  {
+   "id": "c62",
+   "fn": "absolute_return",
+   "args": {
+    "start": 178.3874,
+    "end": 151.1936
+   },
+   "result": -0.1524,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "−15.24%"
+  },
+  {
+   "id": "c63",
+   "fn": "absolute_return",
+   "args": {
+    "start": 151.1936,
+    "end": 175.0517
+   },
+   "result": 0.1578,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "15.78%"
+  },
+  {
+   "id": "c64",
+   "fn": "absolute_return",
+   "args": {
+    "start": 26.818,
+    "end": 25.5
+   },
+   "result": -0.0491,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "4.91%"
+  },
+  {
+   "id": "c65",
+   "fn": "absolute_return",
+   "args": {
+    "start": 104.73,
+    "end": 95.16
+   },
+   "result": -0.0914,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "9.14%"
+  },
+  {
+   "id": "c66",
+   "fn": "max_drawdown",
+   "args": {
+    "levels": [
+     81.1476,
+     49.9657
+    ]
+   },
+   "result": -0.3843,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "38.43%",
+   "key": "drawdown"
+  },
+  {
+   "id": "c67",
+   "fn": "max_drawdown",
+   "args": {
+    "levels": [
+     122.8271,
+     102.4166
+    ]
+   },
+   "result": -0.1662,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "16.62%",
+   "key": "drawdown"
+  },
+  {
+   "id": "c68",
+   "fn": "max_drawdown",
+   "args": {
+    "levels": [
+     178.6525,
+     150.9014
+    ]
+   },
+   "result": -0.1553,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "15.53%",
+   "key": "drawdown"
+  },
+  {
+   "id": "c69",
+   "fn": "max_drawdown",
+   "args": {
+    "levels": [
+     181.285,
+     153.8204
+    ]
+   },
+   "result": -0.1515,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "15.15%",
+   "key": "drawdown"
+  },
+  {
+   "id": "c70",
+   "fn": "total",
+   "args": {
+    "values": [
+     154.65,
+     341.29,
+     476.36,
+     1323.88,
+     856.51,
+     110.7,
+     347.6,
+     247.23,
+     819.41,
+     1300.64,
+     354.66,
+     -257.14
+    ]
+   },
+   "result": 6075.79,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "6,075.79"
+  },
+  {
+   "id": "c71",
+   "fn": "total",
+   "args": {
+    "values": [
+     -463.85,
+     -401.45,
+     -941.41,
+     -760.57,
+     -375.14,
+     -243.83,
+     -490.41,
+     -733.65,
+     -546.11,
+     658.37,
+     2005.8,
+     2711.04
+    ]
+   },
+   "result": 418.79,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "418.79"
+  },
+  {
+   "id": "c72",
+   "fn": "total",
+   "args": {
+    "values": [
+     1700.32,
+     1362.95,
+     2056.88,
+     2453.59,
+     16570.97,
+     5233.5,
+     11219.25,
+     6094.03,
+     3705.65,
+     2762.95,
+     2117.99,
+     1719.23
+    ]
+   },
+   "result": 56997.31,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "56,997.31"
+  },
+  {
+   "id": "c73",
+   "fn": "total",
+   "args": {
+    "values": [
+     1543.0,
+     2247.87,
+     1799.41,
+     553.94,
+     850.91,
+     524.7,
+     -453.7,
+     -1594.45,
+     -413.35,
+     -217.83,
+     57.81,
+     -444.37
+    ]
+   },
+   "result": 4453.94,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "4,453.94"
+  },
+  {
+   "id": "c74",
+   "fn": "total",
+   "args": {
+    "values": [
+     -71.15,
+     -756.68,
+     -214.53,
+     419.04,
+     3616.01,
+     493.61,
+     960.44,
+     589.97,
+     1369.32,
+     1339.88,
+     1286.83,
+     1732.59
+    ]
+   },
+   "result": 10765.33,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "10,765.33"
+  },
+  {
+   "id": "c75",
+   "fn": "total",
+   "args": {
+    "values": [
+     1344.57,
+     1279.17,
+     644.16,
+     1797.56,
+     3215.06,
+     1703.55,
+     2456.18,
+     1569.65,
+     1596.12,
+     1512.06,
+     664.41,
+     776.12
+    ]
+   },
+   "result": 18558.61,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "18,558.61"
+  },
+  {
+   "id": "c76",
+   "fn": "total",
+   "args": {
+    "values": [
+     881.23,
+     1136.12,
+     1885.53,
+     2611.19,
+     2316.48,
+     1688.56,
+     539.65,
+     1410.0,
+     1097.2,
+     1839.41,
+     1521.57,
+     -282.51
+    ]
+   },
+   "result": 16644.43,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "16,644.43"
+  },
+  {
+   "id": "c77",
+   "fn": "total",
+   "args": {
+    "values": [
+     1773.07,
+     181.33,
+     553.4,
+     -252.23,
+     -227.9,
+     -912.43,
+     -852.7,
+     -1837.44
+    ]
+   },
+   "result": -1574.9,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "−1,574.90"
+  },
+  {
+   "id": "c78",
+   "fn": "ratio",
+   "args": {
+    "part": 336360.08,
+    "whole": 1216554.64
+   },
+   "result": 0.2765,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "27.65%"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r01",
+   "rule": "A Balanced Advantage Fund or Dynamic Asset Allocation Fund manages its investment in equity and debt dynamically. No minimum or maximum share is set.",
+   "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2017/114, hybrid table, row 3; now Master Circular of 20 March 2026, para 3.8.3",
+   "effective": "2017-10-06",
+   "source": "c17",
+   "applies_to": "schemes of the category Balanced Advantage Fund / Dynamic Asset Allocation Fund",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r02",
+   "rule": "A fund house may run only one scheme per category, with listed exceptions. The dynamic asset allocation or balanced advantage fund is not among them.",
+   "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2017/114, para III(a); now Master Circular of 20 March 2026, para 3.10.1",
+   "effective": "2017-10-06",
+   "source": "c17",
+   "applies_to": "open-ended schemes, except index funds and ETFs on different indices, funds of funds with different underlying schemes, and sectoral or thematic funds in different sectors or themes",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r03",
+   "rule": "A hybrid scheme has a single benchmark, a broad market one where available or one made for such schemes and used across the industry.",
+   "instrument": "Circular SEBI/HO/IMD/IMD-II DF3/P/CIR/2021/652, table row iii and para 5; now Master Circular of 20 March 2026, para 7.22.5",
+   "effective": "2021-12-01",
+   "source": "c21",
+   "applies_to": "hybrid schemes",
+   "effective_basis": "start",
+   "start_read": "circular of 27 October 2021, para 5: the framework \"shall come into force with effect from December 1, 2021\""
+  },
+  {
+   "id": "r04",
+   "rule": "Gross exposure through equity, debt, derivatives and other permitted assets together may not exceed 100% of the scheme's net assets.",
+   "instrument": "now Master Circular of 20 March 2026, para 13.18.1 (page 226)",
+   "effective": "2026-03-20",
+   "source": "mc26",
+   "applies_to": "mutual fund schemes",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r05",
+   "rule": "Exposure from a hedge is left out of the limit if the hedge has the same underlying security, is not larger than the holding and is not taken against another derivative.",
+   "instrument": "now Master Circular of 20 March 2026, para 13.18.6(b) (page 227)",
+   "effective": "2026-03-20",
+   "source": "mc26",
+   "applies_to": "hedging positions of mutual fund schemes",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r06",
+   "rule": "Exposure related to option premium paid and received may not exceed 20% of net assets.",
+   "instrument": "now Master Circular of 20 March 2026, para 13.18.3 (page 226)",
+   "effective": "2026-03-20",
+   "source": "mc26",
+   "applies_to": "mutual fund schemes",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r07",
+   "rule": "The portfolio on the last day of the month is published within 10 calendar days on the fund house's and AMFI's sites, with derivative positions in SEBI's format.",
+   "instrument": "now Master Circular of 20 March 2026, para 6.1.1 and 6.2.1 (page 86); Format 4C",
+   "effective": "2026-03-20",
+   "source": "mc26",
+   "applies_to": "all schemes of mutual funds; debt schemes have a shorter cycle",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r08",
+   "rule": "After a passive breach of its asset allocation, a scheme has 30 business days to rebalance; the investment committee may add up to 60 business days.",
+   "instrument": "Circular of 30 March 2022 on rebalancing timelines, paras 1(a), 1(b) and 2; now Master Circular of 20 March 2026, para 3.11",
+   "effective": "2022-07-01",
+   "source": "c22",
+   "applies_to": "schemes other than index funds, exchange traded funds and overnight funds",
+   "effective_basis": "start",
+   "start_read": "circular of 30 March 2022, para 2, page 2: \"shall be effective from July 01, 2022\""
+  },
+  {
+   "id": "r09",
+   "rule": "Base expense ratio limits for open ended equity oriented schemes run from 2.10% on the first ₹500 crore to 0.95% on assets above ₹50,000 crore; for others from 1.85% to 0.70%. Brokerage, transaction cost and statutory levies are on top.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, regulation 66(7) (pages 55 to 57)",
+   "effective": "2026-04-01",
+   "source": "regs26",
+   "applies_to": "open ended schemes other than index funds, ETFs and funds of funds",
+   "effective_basis": "start",
+   "start_read": "SEBI (Mutual Funds) Regulations, 2026, regulation 1: in force on 1 April 2026"
+  },
+  {
+   "id": "r10",
+   "rule": "Mutual funds may enter derivatives only on a recognised stock exchange and within SEBI's framework.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, regulation 41(6) (page 36)",
+   "effective": "2026-04-01",
+   "source": "regs26",
+   "applies_to": "mutual funds",
+   "effective_basis": "start",
+   "start_read": "SEBI (Mutual Funds) Regulations, 2026, regulation 1: in force on 1 April 2026"
+  },
+  {
+   "id": "r11",
+   "rule": "An equity oriented fund has at least 65% of its proceeds in listed shares of domestic companies, on the annual average of monthly averages.",
+   "instrument": "Income-tax Act, 2025, section 198(8) (earlier section 112A of the 1961 Act)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "a fund set up under a scheme of a mutual fund",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  },
+  {
+   "id": "r12",
+   "rule": "Short-term gains on units of an equity oriented fund, where securities transaction tax is charged, are taxed at 20%.",
+   "instrument": "Income-tax Act, 2025, section 196 (earlier section 111A of the 1961 Act)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "assessees with short-term capital gains on a unit of an equity oriented fund",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  },
+  {
+   "id": "r13",
+   "rule": "Long-term gains on units of an equity oriented fund, where securities transaction tax is paid on transfer, are taxed at 12.5% above ₹1,25,000 a tax year.",
+   "instrument": "Income-tax Act, 2025, section 198 (earlier section 112A of the 1961 Act)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "assessees with long-term capital gains on a unit of an equity oriented fund",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  },
+  {
+   "id": "r14",
+   "rule": "Gains on a specified mutual fund bought on or after 1 April 2023 are short-term however long it is held, and are taxed at the investor's slab rate. The test: more than 65% of its proceeds in debt and money market instruments, as a yearly average of daily closing figures, or 65% or more in units of such a fund.",
+   "instrument": "Income-tax Act, 2025, section 76 (earlier section 50AA of the 1961 Act); the 65% test came with the Finance (No. 2) Act, 2024",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "units of a specified mutual fund acquired on or after 1 April 2023",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026",
+   "other_dates": "1 April 2023 is the acquisition date that decides which units the rule covers (a condition)"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "One advertisement code for several SEBI regulated entities, fund houses included.",
+   "stage": "notified, effective later",
+   "announced": "2026-12-18",
+   "expected": "2027-04-08",
+   "source": "adcode"
+  },
+  {
+   "id": "a2",
+   "change": "Mutual fund schemes may settle funds for outright cash market trades on a net basis within one scheme; securities still settle gross.",
+   "stage": "notified, effective later",
+   "announced": "2026-11-05",
+   "expected": "2027-04-01",
+   "source": "netset"
+  }
+ ],
+ "questions": [
+  {
+   "q": "What is a balanced advantage fund?",
+   "bank_ids": []
+  },
+  {
+   "q": "What is the difference between gross and net equity?",
+   "bank_ids": []
+  },
+  {
+   "q": "How does the fund decide how much to keep in shares?",
+   "bank_ids": []
+  },
+  {
+   "q": "Why do many of these funds keep 65% in shares and then hedge?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is a balanced advantage fund safe in a fall?",
+   "bank_ids": []
+  },
+  {
+   "q": "Why did my fund rise less than the Nifty 50?",
+   "bank_ids": []
+  },
+  {
+   "q": "Did these funds do better than a 50/50 mix?",
+   "bank_ids": []
+  },
+  {
+   "q": "Are all balanced advantage funds taxed like share funds?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does the P/E tell when a rise or a fall will come?",
+   "bank_ids": []
+  },
+  {
+   "q": "Where can I see the net equity of my fund?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/economy/mutual-fund-categories",
+   "/learn/indices/nifty-50",
+   "/learn/economy/how-often-the-market-falls-10-percent",
+   "/learn/economy/missing-the-markets-best-days",
+   "/learn/tools/mutual-fund-score"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "SEBI's Master Circular describes the category in one line"
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "A formula, a table of bands or the manager says how much net equity goes with that reading."
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "These act against the crowd: fewer shares when the market looks costly by the chosen ratio, more when it looks cheap."
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Net equity = (value of shares held − value of futures sold on them + value of futures bought) ÷ net assets × 100"
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "A fund house may run one scheme in this category."
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "Two circulars touch these funds from April 2027."
+  },
+  "tax": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "calls a fund equity oriented when at least 65% of its total proceeds is in shares of domestic companies"
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "India counts positions and uses no risk model for this limit."
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "Between 19 February and 23 March 2020 the Nifty 50 index fund lost 37.24%."
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "Money left in 24 of the 92 months."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "A valuation signal says that a price is low against earnings or book value."
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "Shares less futures sold, from the portfolio file."
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "FinLit's live pages for this topic"
+  }
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-27",
+  "sources_reread": 56,
+  "calcs_recomputed": 78,
+  "findings": 29,
+  "fixed": 29,
+  "notes": 4
+ },
+ "refresh": {
+  "rule": "Re-read AMFI's monthly report and the houses' portfolio files each quarter; redo the net equity table, the falls and the returns twice a year; check the scheme documents once a year for a changed model or limit; update on any notified change.",
+  "every": "quarter",
+  "next_review": "2027-03-27",
+  "watch": [
+   "Any SEBI band for the share level of this category",
+   "Any change to the 65% test in section 198(8) or to section 76 of the Income-tax Act, 2025",
+   "Whether Motilal Oswal, quant, NJ, Samco and Shriram get back to their highs of September 2024",
+   "A changed model or fundamental attribute at any house in the types table"
+  ]
+ },
+ "glossary": {
+  "Net equity (unhedged equity)": "Shares owned less the shares covered by futures sold on them, as a part of net assets.",
+  "Gross equity": "All shares owned, hedged or not, as a part of net assets.",
+  "Hedge": "A position that gains when a holding loses, so that the two offset each other.",
+  "Future": "A contract to buy or sell a security at a fixed price on a set later date.",
+  "Arbitrage": "Earning the gap between the price of a share and the price of its future.",
+  "Dynamic asset allocation": "Changing the split between shares and debt over time by a rule or by judgment.",
+  "Earnings yield": "Earnings divided by price, which is the P/E ratio turned over.",
+  "India VIX": "An index of how much the market expects the Nifty 50 to swing, worked out from option prices.",
+  "Equity oriented fund": "In tax law, a fund with a yearly average of at least 65% of its proceeds in listed shares of domestic companies.",
+  "Specified mutual fund": "In tax law, a fund with more than 65% of its proceeds in debt and money market instruments, or one that puts at least 65% into units of such funds.",
+  "Fundamental attribute": "A basic feature of a scheme, such as its objective or allocation, that cannot be changed without notice to holders.",
+  "Whipsaw": "Selling after a fall and buying back after a rise, several times over, as signals flip."
+ }
+}
