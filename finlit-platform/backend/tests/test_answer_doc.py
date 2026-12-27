@@ -82,3 +82,25 @@ def test_the_schema_names_every_block_and_type():
     s = D.schema()
     assert sorted(b["properties"]["kind"]["const"] for b in s["properties"]["blocks"]["items"]["oneOf"]) == sorted(D.BLOCKS) == sorted(D.CHECKS)
     assert s["properties"]["type"]["enum"] == list(D.TYPES)
+
+
+# ------------------------------------------------------------------------------------------------ worked-out figures, links and findings
+def _held():
+    from test_answer_fill import results
+    return results("ITC")
+
+
+@pytest.mark.parametrize("change,why", [
+    (lambda d: d["cells"]["opm.now"].update(value=19.9, display="19.9%"), "opm.now"),
+    (lambda d: d["cells"]["pbx.now"]["derived"].update(inputs=["pbt.now", "gone.now"]), "pbx.now"),
+    (lambda d: next(b for b in d["blocks"] if b["kind"] == "sources")["items"][0].pop("link"), "link"),
+    (lambda d: next(b for b in d["blocks"] if b["kind"] == "sources")["items"][0].update(link="/glossary"), "link"),
+    (lambda d: d["blocks"][0].update(text="Net profit was {np.now} because costs rose."), "cause"),
+    (lambda d: d["blocks"][0].update(text="Net profit moved {np.chg}."), "signed"),
+    (lambda d: d["blocks"][1].update(text="Quarter ended 2026-09-30."), "raw date"),
+    (lambda d: next(b for b in d["blocks"] if b["kind"] == "twosides")["left"]["points"].__setitem__(0, "Revenue was {rev.now}, against {rev.then}."), "only repeats a row")])
+def test_the_contract_refuses(change, why):
+    d = _held()
+    assert D.validate(d) == []
+    change(d)
+    assert any(why in p for p in D.validate(d)), D.validate(d)

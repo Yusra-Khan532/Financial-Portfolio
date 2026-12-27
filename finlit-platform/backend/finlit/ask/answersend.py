@@ -1,0 +1,126 @@
+"""Sends the answer document beside the text (ANSWER-PRESENTATION.md, 5.7): one `doc` event just before `done`, on whichever path the answer
+took (the writer, an answer card, FinLit's own data, a same-day replay), because it is added to the stream and not to each path. Behind the
+switch of the new answers (ask/explainswitch.py): off, the response is handed back untouched, so every byte is as it was.
+
+The document is filled while the text is written, from the member's own reads (their plan applies). It never delays an answer by more than
+WAIT_SECONDS, and a document that cannot be filled or has a fault is simply not sent: the text stands alone, as today."""
+from __future__ import annotations
+
+import asyncio
+import json
+import logging
+from types import SimpleNamespace
+from typing import Any, AsyncIterator, Awaitable, Callable, Dict, Optional
+
+from starlette.responses import StreamingResponse
+
+from . import answerdoc, answerfill, answerplan, companies, explainswitch, routing
+
+log = logging.getLogger("finlit.ask")
+READ_SECONDS = 8.0         # the document's reads, from the start of the answer
+WAIT_SECONDS = 1.5         # the longest a finished answer waits for its document
+# answers that are no answer to the question: a question back, a fixed refusal, the guard's reply, facts about the member
+NO_DOC = frozenset({"guard", "refusal", "fixed", "clarify", "facts"})
+
+
+KIND_OF = {"Banks": "bank", "Finance": "nbfc"}     # NSE industries whose results are read as a lender's (ask/cards.LENDER_INDUSTRIES)
+
+
+async def next_results(pool: Any, sym: str) -> Optional[str]:
+    """The company's next results date on the exchange's calendar, or None (none given yet, or not readable)."""
+    from ..calendars import SOURCE_RESULTS, today_ist
+    if pool is None:
+        return None
+    try:
+        async with pool.acquire() as conn:
+            d = await conn.fetchval("SELECT min(item_date) FROM feed_items WHERE kind = 'result' AND symbol = $1 AND source = $2 AND item_date >= $3",
+                                    sym, SOURCE_RESULTS, today_ist())
+        return d.isoformat() if d else None
+    except Exception as e:                                 # noqa: BLE001 (the date is an extra: the document stands without it)
+        log.info("ask: no next results date for %s (%s)", sym, type(e).__name__)
+        return None
+
+
+async def last_call(pool: Any, sym: str) -> Any:
+    """The newest call transcript FinLit has a checked article of, with its pages' text (ask/pagecards.last_call), or None."""
+    from .pagecards import last_call as read
+    if pool is None:
+        return None
+    try:
+        return await read(SimpleNamespace(pool=pool), sym)
+    except Exception as e:                                 # noqa: BLE001 (a quote is an extra: the document stands without it)
+        log.info("ask: no call transcript for %s (%s)", sym, type(e).__name__)
+        return None
+
+
+async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool: Any = None) -> Optional[Dict[str, Any]]:
+    """The question's document, or None: its type has no filler yet, it is not about one company, or a read failed."""
+    named = list(await companies.named_in(gw, question, 2))
+    if len(named) > 1 or not (named or (page_symbol and not routing.off_company(question))):
+        return None
+    if named:
+        sym = named[0].upper()
+    else:                       # the page's company as FinLit's own list writes it: what the browser sent never becomes part of an address
+        _, known = await companies.load(gw)
+        page = str(page_symbol).upper()
+        sym = next((s for s in known if s.upper() == page), "")
+        if not sym:
+            return None
+    plan = answerplan.plan(question, ["company"])
+    if plan is None or plan["type"] != "results":
+        return None
+
+    async def read(path: str, subject: str) -> Any:
+        try:
+            return await gw.json(path, subject=subject)
+        except Exception:                                  # a part not read is left out; the quarter itself is needed below
+            return None
+    fin, registry, stock, sector, nxt, call = await asyncio.gather(
+        read(f"/api/stocks/{sym}/financials", "The financial statements"), read(f"/api/kpi-registry/company/{sym}", "The KPI registry"),
+        read(f"/api/stocks/{sym}", f"The company {sym}"), read(f"/api/taxonomy/company/{sym}", "The classification"), next_results(pool, sym), last_call(pool, sym))
+    lender = KIND_OF.get(str((sector or {}).get("industry") or ""), False)
+    name = str(((stock or {}).get("profile") or {}).get("name") or sym)
+    doc = answerfill.results(sym, name, fin, registry, question, lender, plan["sides"], nxt, call)
+    faults = answerdoc.validate(doc) if doc else []
+    if faults:
+        log.warning("ask: the %s document for %s is not sent: %s", plan["type"], sym, "; ".join(faults[:3]))
+    return doc if doc and not faults else None
+
+
+def with_doc(resp: Any, make: Callable[[], Awaitable[Optional[Dict[str, Any]]]]) -> Any:
+    """The answer's stream with its document before `done`. Any response that is no stream, and every response with the switch off, as it is."""
+    if not explainswitch.on() or not isinstance(resp, StreamingResponse) or resp.media_type != "text/event-stream":
+        return resp
+    inner = resp.body_iterator
+
+    async def stream() -> AsyncIterator[Any]:
+        async def filled() -> Optional[Dict[str, Any]]:
+            return await asyncio.wait_for(make(), READ_SECONDS)
+        task = asyncio.ensure_future(filled())
+        try:
+            async for chunk in inner:
+                raw = chunk if isinstance(chunk, (bytes, bytearray)) else str(chunk).encode()
+                if raw.startswith(b"event: done\n"):
+                    doc = await _ready(task, raw)
+                    if doc is not None:
+                        yield f"event: doc\ndata: {json.dumps(doc, ensure_ascii=False)}\n\n".encode()
+                yield chunk
+        finally:
+            task.cancel()
+            await asyncio.gather(task, return_exceptions=True)
+            close = getattr(inner, "aclose", None)
+            if close is not None:                          # the member left: the answer's own clean-up (a question given back) still runs
+                await close()
+    resp.body_iterator = stream()
+    return resp
+
+
+async def _ready(task: "asyncio.Future[Any]", done: bytes) -> Optional[Dict[str, Any]]:
+    try:
+        said = json.loads(done.split(b"data: ", 1)[1])
+        if said.get("engine") in NO_DOC or said.get("refusal") or said.get("error"):
+            return None
+        return await asyncio.wait_for(asyncio.shield(task), WAIT_SECONDS)
+    except Exception as e:                                 # noqa: BLE001 (late, unread or refused: the text stands alone)
+        log.info("ask: no document with this answer (%s)", type(e).__name__)
+        return None
