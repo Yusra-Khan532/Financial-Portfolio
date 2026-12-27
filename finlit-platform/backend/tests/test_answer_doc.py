@@ -109,8 +109,14 @@ def test_the_contract_refuses(change, why):
     assert any(why in p for p in D.validate(d)), D.validate(d)
 
 
+def _examples():
+    """Every committed example: the contract's own, and the fund answer's (fund/, built from that day's reads, not by the examples script)."""
+    root = Path(__file__).parents[2] / "docs" / "finlit-ai" / "answer-doc"
+    return [*root.glob("*.json"), *(root / "fund").glob("*.json")]
+
+
 def test_every_example_reads_with_no_mark_left_and_a_mark_naming_no_cell_is_refused():
-    for f in sorted((Path(__file__).parents[2] / "docs" / "finlit-ai" / "answer-doc").glob("*.json")):
+    for f in sorted(_examples()):
         d = json.loads(f.read_text())
         if "blocks" in d:
             assert D.validate(d) == [] and not [w for w in D._strings(d["blocks"]) if "{" in D.said(w, d["cells"])] and "{" not in D.to_text(d), f.name
@@ -178,7 +184,7 @@ def test_a_change_column_names_a_column_that_stands_beside_it():
 
 
 def test_every_source_an_example_lists_is_cited_by_a_block_and_every_figure_shown_has_its_own_beside_it():
-    for f in sorted((Path(__file__).parents[2] / "docs" / "finlit-ai" / "answer-doc").glob("*.json")):
+    for f in sorted(_examples()):
         d = json.loads(f.read_text())
         if "blocks" not in d:
             continue

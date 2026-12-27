@@ -1,0 +1,302 @@
+{
+ "v": 1,
+ "type": "fund",
+ "subject": {
+  "kind": "fund",
+  "id": "122639",
+  "name": "Parag Parikh Flexi Cap Fund"
+ },
+ "private": false,
+ "cells": {
+  "bench": {
+   "value": "Nifty 500 TRI",
+   "unit": "text",
+   "period": "benchmark",
+   "basis": null,
+   "source": "s3",
+   "display": "Nifty 500 TRI"
+  },
+  "risk": {
+   "value": "Very High",
+   "unit": "text",
+   "period": "risk-o-meter level",
+   "basis": null,
+   "source": "s3",
+   "display": "Very High"
+  },
+  "ter": {
+   "value": 0.68,
+   "unit": "pct2",
+   "period": "a year, as of 8 Nov 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "0.68%"
+  },
+  "mter": {
+   "value": 0.96,
+   "unit": "pct2",
+   "period": "a year, median of flexi cap funds, Direct plans",
+   "basis": null,
+   "source": "s2",
+   "display": "0.96%"
+  },
+  "lump": {
+   "value": 100000,
+   "unit": "inr0",
+   "period": "made-up sum",
+   "basis": null,
+   "source": "s2",
+   "display": "₹1,00,000"
+  },
+  "gross": {
+   "value": 10.0,
+   "unit": "pctn",
+   "period": "made-up return a year, before costs",
+   "basis": null,
+   "source": "s2",
+   "display": "10%"
+  },
+  "v0": {
+   "value": 672750,
+   "unit": "inr0",
+   "period": "after 20 years",
+   "basis": null,
+   "source": "s2",
+   "display": "₹6,72,750"
+  },
+  "vown": {
+   "value": 594282,
+   "unit": "inr0",
+   "period": "after 20 years",
+   "basis": null,
+   "source": "s2",
+   "display": "₹5,94,282"
+  },
+  "lown": {
+   "value": 78468,
+   "unit": "inr0",
+   "period": "after 20 years",
+   "basis": null,
+   "source": "s2",
+   "display": "₹78,468"
+  },
+  "vmed": {
+   "value": 564569,
+   "unit": "inr0",
+   "period": "after 20 years",
+   "basis": null,
+   "source": "s2",
+   "display": "₹5,64,569"
+  },
+  "lmed": {
+   "value": 108181,
+   "unit": "inr0",
+   "period": "after 20 years",
+   "basis": null,
+   "source": "s2",
+   "display": "₹1,08,181"
+  },
+  "exitpct": {
+   "value": 2.0,
+   "unit": "pctn",
+   "period": "exit load",
+   "basis": null,
+   "source": "s2",
+   "display": "2%"
+  },
+  "exitdays": {
+   "value": 730,
+   "unit": "days",
+   "period": "exit load",
+   "basis": null,
+   "source": "s2",
+   "display": "730 days"
+  },
+  "aum": {
+   "value": 147064.47,
+   "unit": "inr_cr",
+   "period": "quarterly average to 30 Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "₹1,47,064 crore",
+   "short": "1,47,064"
+  },
+  "aumof": {
+   "value": 40,
+   "unit": "count",
+   "period": "flexi cap funds, Direct plans",
+   "basis": null,
+   "source": "s2",
+   "display": "40"
+  },
+  "terreg": {
+   "value": 1.29,
+   "unit": "pct2",
+   "period": "a year, Regular plan, as of 8 Nov 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "1.29%"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Parag Parikh Flexi Cap Fund's Direct plan costs {ter} a year; the median flexi cap fund's Direct plan costs {mter}.",
+   "sources": [
+    "s2",
+    "s5"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "Direct plan, Growth option. Benchmark: {bench}. Risk level {risk}, by the fund house. The Regular plan returns less, because it costs more: {terreg} a year.",
+   "sources": [
+    "s3",
+    "s5"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "What costs take from {lump} in 20 years, at a made-up {gross} a year before costs",
+   "note": "Costs as of 8 Nov 2026, from AMFI's expense ratio file.",
+   "columns": [
+    {
+     "key": "what",
+     "label": "Fund",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "rate",
+     "label": "Cost a year",
+     "type": "percent",
+     "priority": 1
+    },
+    {
+     "key": "value",
+     "label": "Value after 20 years",
+     "type": "money",
+     "priority": 1
+    },
+    {
+     "key": "lost",
+     "label": "Lost to costs",
+     "type": "money",
+     "priority": 2
+    }
+   ],
+   "rows": [
+    {
+     "cells": {
+      "what": {
+       "text": "No cost, for comparison"
+      },
+      "rate": {
+       "text": "none"
+      },
+      "value": {
+       "cell": "v0"
+      },
+      "lost": {
+       "blank": "nothing"
+      }
+     }
+    },
+    {
+     "cells": {
+      "what": {
+       "text": "This fund, Direct plan"
+      },
+      "rate": {
+       "cell": "ter"
+      },
+      "value": {
+       "cell": "vown"
+      },
+      "lost": {
+       "cell": "lown"
+      }
+     }
+    },
+    {
+     "cells": {
+      "what": {
+       "text": "Median flexi cap fund"
+      },
+      "rate": {
+       "cell": "mter"
+      },
+      "value": {
+       "cell": "vmed"
+      },
+      "lost": {
+       "cell": "lmed"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s2",
+    "s5"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "Other costs and its size",
+   "items": [
+    {
+     "claim": "An exit load of up to {exitpct} if sold within {exitdays}.",
+     "meaning": "The fund house's terms set the steps; after that none is charged."
+    },
+    {
+     "claim": "It manages {aum}, the largest of {aumof} flexi cap funds.",
+     "meaning": "A quarterly average to 30 Sep 2026, all plans together."
+    }
+   ],
+   "sources": [
+    "s2"
+   ]
+  },
+  {
+   "kind": "nothold",
+   "text": "What it costs over the years asked depends on the money put in and on the fund's returns, which the question doesn't give, so no rupee sum is worked out. The expense ratio is taken from the fund's assets every year, so it compounds."
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s2",
+     "name": "FinLit fund list (AMFI NAVs, figures worked out by FinLit)",
+     "link": "/funds/122639",
+     "date": "2026-12-24"
+    },
+    {
+     "id": "s3",
+     "name": "AMFI fund performance (amfiindia.com/otherdata/fund-performance)",
+     "link": "https://www.amfiindia.com/otherdata/fund-performance",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "s5",
+     "name": "AMFI expense ratio (TER) file",
+     "link": "/funds/122639",
+     "date": "2026-11-08"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What are Parag Parikh Flexi Cap Fund's top 10 holdings?"
+    },
+    {
+     "text": "How did Parag Parikh Flexi Cap Fund do in market falls?"
+    },
+    {
+     "text": "What are Parag Parikh Flexi Cap Fund's 1, 3, 5 and 10-year returns?"
+    }
+   ]
+  }
+ ]
+}

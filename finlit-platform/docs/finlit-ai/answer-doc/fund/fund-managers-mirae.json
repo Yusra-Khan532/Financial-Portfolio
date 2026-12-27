@@ -1,0 +1,62 @@
+{
+ "v": 1,
+ "type": "fund",
+ "subject": {
+  "kind": "general",
+  "id": "118825",
+  "name": "Mirae Asset Large Cap Fund"
+ },
+ "private": false,
+ "cells": {
+  "mgr": {
+   "value": "Gaurav Misra, Neelesh Surana and Gaurav Khandelwal",
+   "unit": "text",
+   "period": "the fund house's page, read on 25 Nov 2026",
+   "basis": null,
+   "source": "s4",
+   "display": "Gaurav Misra, Neelesh Surana and Gaurav Khandelwal"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "{mgr} manage Mirae Asset Large Cap Fund, by the fund house's page read on 25 Nov 2026.",
+   "sources": [
+    "s4"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "Direct plan, Growth option. The managers as the fund house's scheme page names them."
+  },
+  {
+   "kind": "nothold",
+   "text": "FinLit doesn't hold when they took over, so it can't say whether that changed: it keeps one reading of the names, not their history."
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s4",
+     "name": "Mirae Asset Mutual Fund website, fund pages (miraeassetmf.co.in)",
+     "link": "https://www.miraeassetmf.co.in/mutual-fund-scheme/equity-fund/mirae-asset-large-cap-fund",
+     "date": "2026-11-25"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What are Mirae Asset Large Cap Fund's top 10 holdings?"
+    },
+    {
+     "text": "How did Mirae Asset Large Cap Fund do in market falls?"
+    },
+    {
+     "text": "What is the expense ratio of Mirae Asset Large Cap Fund?"
+    }
+   ]
+  }
+ ]
+}

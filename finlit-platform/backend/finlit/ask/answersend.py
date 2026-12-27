@@ -35,6 +35,7 @@ from . import (
     answerdoc,
     answerfacts,
     answerfill,
+    answerfund,
     answergate,
     answerheld,
     answerholders,
@@ -94,7 +95,7 @@ async def next_results(pool: Any, sym: str) -> Optional[str]:
 
 
 async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool: Any = None, levels: Sequence[str] = ("free",),
-                tier: str = "gold", showcase: Sequence[str] = ()) -> Optional[Dict[str, Any]]:
+                tier: str = "gold", showcase: Sequence[str] = (), page: Optional[str] = None) -> Optional[Dict[str, Any]]:
     """The question's document, or None: its type has no filler yet, it names no company on FinLit's list or more than three, or a read failed.
     `tier`, `showcase`: the member's access tier and the companies open to everyone, for the line on what the plan leaves out (answergate); what the
     plan leaves out is already gone from every read."""
@@ -118,6 +119,16 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
             doc = await build(gw, re.sub(r"\btata motors\b", MEANT["TMCV"], question, flags=re.I), page_symbol, pool, levels, tier, showcase)
             if doc:
                 return doc
+    # a fund, two funds' overlap, the funds that hold the page's stock, an ETF's price: before the company routes, which read "HDFC Flexi Cap"
+    # as HDFC Bank. No document from it: none at all, never a company's
+    # `page`: the page the member asks from, so "this fund" on /funds/<code> is that fund; "which funds hold Titan" is Titan's, named or the page's
+    ask = answerfund.asked(question, named[0] if len(named) == 1 else page_symbol, page)
+    if ask:
+        doc = await answerfund.build(gw, pool, ask, question, page_symbol, levels, page=page)
+        faults = answerdoc.validate(doc) if doc else []
+        if faults:
+            log.warning("ask: the fund document is not sent: %s", "; ".join(faults[:3]))
+        return answerdoc.with_sources(doc) if doc and not faults else None
     if not named:                                          # a sum, or a figure read again and again: no company is in it
         doc = await _worked(gw, question, page_symbol)
         if doc:
