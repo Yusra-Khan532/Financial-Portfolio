@@ -465,7 +465,11 @@ def _close(d: F._Doc, who: Dict[str, Any], typ: str, blocks: List[Dict[str, Any]
         used.update(new)
         todo += new
     cells = {k: v for k, v in d.cells.items() if k in used}
-    told = {c["source"] for c in cells.values()} | {x.get("source") for b in blocks for x in b.get("items") or [] if isinstance(x, dict) and x.get("source")} | ({src} if src else set())
+    told = {c["source"] for c in cells.values()} | {x.get("source") for b in blocks for x in b.get("items") or [] if isinstance(x, dict) and x.get("source")}
+    # the transcript without a page only when nothing cites one of its pages (never the same document twice)
+    link = next((x.get("link") for x in d.sources if src and x["id"] == src), None)
+    if src and not any(x.get("link") == link and x["id"] in told for x in d.sources):
+        told.add(src)
     ask = [f"What went well and what did not in {F.whose(short)} latest results?", f"What are {F.whose(short)} strengths and risks?",
            f"How has {short} changed over the last five years?"]
     return {"v": D.VERSION, "type": typ, "subject": {"kind": "company", "id": who["symbol"], "name": who["name"]}, "private": False, "cells": cells,

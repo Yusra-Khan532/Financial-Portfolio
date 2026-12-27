@@ -160,3 +160,9 @@ def test_the_planner_gives_these_questions_this_type_and_build_reads_the_call_ca
     assert D.validate(doc) == [] and doc["type"] == "management"
     assert ("read", "/api/concalls/company/KAPPA") in read and ("read", "/api/stocks/KAPPA/promises") in read and ("calls", ("KAPPA",)) in read
     assert asyncio.run(S.build(None, None, "KAPPA", "What is Kappa's revenue?")) is None
+
+
+def test_a_transcript_is_listed_once_by_each_page_cited_never_again_without_a_page():
+    doc = S.company(who(), "What did management say about demand on the last earnings call?")
+    items = blocks(doc, "sources")[0]["items"]
+    assert all(x.get("page") for x in items if x["link"] == LINK)
