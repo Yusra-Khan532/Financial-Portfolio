@@ -379,6 +379,35 @@ def test_results_carry_the_operating_margin_for_a_non_lender_and_never_for_a_ban
     assert shop["lender"] is False and "operating margin 31.0% against 36.0% (-5.0 percentage points)" in B.render(shop)
 
 
+def test_an_insurer_gets_no_operating_margin_and_a_rating_or_data_company_keeps_its_own():
+    # the coordinator (27 Dec 2026, #2726): matched on the lender and insurer industries themselves, never on a word such as "credit"
+    def margin(industry, basic=""):
+        b = B.build("X", {"profile": {"name": "X Ltd", "industry": industry, "basicIndustry": basic}}, FIN, None, None, None)
+        return any(x["key"] == "operating_margin" for x in b["results"]["rows"]), b
+    for ind, basic in (("Insurance", "Life Insurance"), ("Insurance", "General Insurance"), ("Insurance", "Reinsurance"), ("", "Life Insurance")):
+        has, b = margin(ind, basic)
+        assert not has and b["insurer"] is True and b["lender"] is False, (ind, basic)
+    for ind, basic in (("Capital Markets", "Ratings"), ("Financial Technology (Fintech)", "Financial Technology (Fintech)"),
+                       ("Capital Markets", "Credit Rating Agencies"), ("IT - Services", "Financial data and analytics")):
+        has, b = margin(ind, basic)
+        assert has and b["lender"] is False and b["insurer"] is False, (ind, basic)
+    for ind, basic in (("Finance", "Non Banking Financial Company (NBFC)"), ("Finance", "Housing Finance Company"), ("Banks", "Public Sector Bank")):
+        has, b = margin(ind, basic)
+        assert not has and b["lender"] is True, (ind, basic)
+    assert B.no_margin_kind(["Capital Markets", "Credit Rating Agencies"]) == "" and B.no_margin_kind(["finance"]) == "lender"
+
+
+def test_no_operating_margin_when_revenue_is_zero_or_below():
+    for rev in (0, -50):
+        fin = {"quarterly": {"pl": {"periods": ["Sep 2025", "Sep 2026"], "periodEnds": ["2025-09-30", "2026-09-30"],
+                                    "rows": {"revenue": [1000, rev], "operating_profit": [360, -20], "net_profit": [300, -40]}}}}
+        assert not any(x["key"] == "operating_margin" for x in B.results_of(fin)["rows"]), rev
+    fin = {"quarterly": {"pl": {"periods": ["Sep 2025", "Sep 2026"], "periodEnds": ["2025-09-30", "2026-09-30"],
+                                "rows": {"revenue": [0, 1000], "operating_profit": [-5, 300], "net_profit": [-5, 250]}}}}
+    om = next(x for x in B.results_of(fin)["rows"] if x["key"] == "operating_margin")
+    assert om["latest"] == 30.0 and om["prior"] is None and om["changePts"] is None      # the earlier quarter had no revenue: no earlier margin
+
+
 def test_results_say_their_periods_and_which_comparison_it_is():
     r = B.results_of(FIN)
     assert r["latestLabel"] == "Sep 2026 quarter" and r["priorLabel"] == "Sep 2025 quarter" and r["against"] == "year"

@@ -32,7 +32,22 @@ MAX_NOT_READ = 6          # names on the one "not read yet" line
 MAX_TERMS = 3
 RESULT_ROWS = (("revenue", "Revenue"), ("operating_profit", "Operating profit"), ("net_profit", "Net profit"))
 SOURCE_RESULTS = "FinLit company report, quarterly results"
-LENDER = re.compile(r"\b(?:bank|banks|banking|nbfc|non[- ]banking|financ\w*|lend\w*|microfinance|credit)\b", re.I)   # no operating margin
+# The coordinator (27 Dec 2026, #2726): no operating margin for a lender or an insurer, where it means nothing. Matched on the lender and insurer
+# industries themselves (NSE's industry and basic industry, FinLit's registry), never on a word: a credit-rating or financial-data company keeps
+# its margin.
+LENDER_INDUSTRIES = frozenset({
+    "banks", "bank", "banking", "private banks", "public banks", "private sector bank", "public sector bank", "other bank", "foreign bank",
+    "small finance bank", "finance", "non banking financial company (nbfc)", "nbfc", "housing finance company", "housing finance",
+    "microfinance institutions", "microfinance", "financial institution", "finance (nbfc and housing finance)"})
+INSURER = re.compile(r"\b(?:insurance|insurer|reinsurance|re-insurance|assurance)\b", re.I)
+
+
+def no_margin_kind(fields: Sequence[Any]) -> str:
+    """"lender", "insurer" or "" from a company's industry fields (industry, basic industry). Pure: tested."""
+    words = [" ".join(str(f or "").split()).lower() for f in fields if f]
+    if any(w in LENDER_INDUSTRIES for w in words):
+        return "lender"
+    return "insurer" if any(INSURER.search(w) for w in words) else ""
 SOURCE_REGISTRY = "FinLit KPI registry"
 SOURCE_GLOSSARY = "FinLit Glossary (finlitventures.com/glossary)"
 SOURCE_EVENTS = "FinLit company page, corporate actions"
@@ -126,9 +141,9 @@ def about_of(brief: Any) -> Optional[Dict[str, str]]:
     return None
 
 
-def results_of(fin: Any, lender: bool = False) -> Optional[Dict[str, Any]]:
+def results_of(fin: Any, lender: bool = False, insurer: bool = False) -> Optional[Dict[str, Any]]:
     """The newest quarter against the same quarter a year earlier (else the quarter before, said as such): revenue, operating profit, net
-    profit, in Rs crore, with the statement basis; for a company that is not a lender, the operating margin too (in %, its change in percentage
+    profit, in Rs crore, with the statement basis; for a company that is not a lender or an insurer, with revenue above zero, the operating margin too (in %, its change in percentage
     points). Each period has its display label ("Sep 2026 quarter") and `against` says which comparison it is ("year" or "quarter"). None when
     no quarter is held. Pure."""
     q = ((fin or {}).get("quarterly") or {}).get("pl") if isinstance(fin, dict) else None
@@ -163,10 +178,10 @@ def results_of(fin: Any, lender: bool = False) -> Optional[Dict[str, Any]]:
     if not out_rows:
         return None
     by = {r["key"]: r for r in out_rows}
-    if not lender and "revenue" in by and "operating_profit" in by and by["revenue"]["latest"]:
+    if not (lender or insurer) and "revenue" in by and "operating_profit" in by and (by["revenue"]["latest"] or 0) > 0:     # no margin on revenue of zero or less
         rv, op = by["revenue"], by["operating_profit"]
         m_now = round(op["latest"] / rv["latest"] * 100, 1)
-        m_then = round(op["prior"] / rv["prior"] * 100, 1) if rv.get("prior") and op.get("prior") is not None else None
+        m_then = round(op["prior"] / rv["prior"] * 100, 1) if (rv.get("prior") or 0) > 0 and op.get("prior") is not None else None
         out_rows.append({"key": "operating_margin", "label": "Operating margin", "unit": "%", "latest": m_now, "prior": m_then,
                          "changePts": round(m_now - m_then, 1) if m_then is not None else None})
     basis = str(((fin.get("meta") or {}).get("statement")) or "consolidated")
@@ -369,11 +384,10 @@ def build(sym: str, summary: Any, fin: Any, registry: Any, brief: Any, events: A
     prof = ((summary or {}).get("profile") or {}) if isinstance(summary, dict) else {}
     reg_co = (registry.get("company") or {}) if isinstance(registry, dict) and isinstance(registry.get("company"), dict) else {}
     name = str(prof.get("name") or reg_co.get("name") or ((brief or {}).get("name") if isinstance(brief, dict) else "") or "")
-    kind = " ".join(str(x or "") for x in ((registry or {}).get("industry") if isinstance(registry, dict) else "",
-                                            (registry or {}).get("basicIndustry") if isinstance(registry, dict) else "",
-                                            prof.get("industry"), prof.get("basicIndustry")))
-    lender = bool(LENDER.search(kind))
-    about, results = about_of(brief), results_of(fin, lender)
+    reg = registry if isinstance(registry, dict) else {}
+    kind = no_margin_kind((reg.get("industry"), reg.get("basicIndustry"), prof.get("industry"), prof.get("basicIndustry")))
+    lender = kind == "lender"
+    about, results = about_of(brief), results_of(fin, lender, kind == "insurer")
     measures, not_read = measures_of(registry, question, meant, limit, plain)
     dividend = dividend_of(events)
     asked = bool(DIVIDEND_ASK.search(question or ""))
@@ -383,7 +397,7 @@ def build(sym: str, summary: Any, fin: Any, registry: Any, brief: Any, events: A
         return None                  # a name alone is no evidence (its card already names it)
     return {"symbol": sym.upper(), "name": name or sym.upper(), "about": about, "results": results, "measures": measures, "notRead": not_read,
             "industry": str((registry or {}).get("industry") or "") if isinstance(registry, dict) else "", "dividend": dividend,
-            "dividendAsked": asked and "events" not in unread, "unread": unread, "lender": lender, "terms": glossary}
+            "dividendAsked": asked and "events" not in unread, "unread": unread, "lender": lender, "insurer": kind == "insurer", "terms": glossary}
 
 
 def _fig(v: Optional[float]) -> str:
