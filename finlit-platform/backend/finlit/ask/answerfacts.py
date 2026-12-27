@@ -31,8 +31,12 @@ def _finish(kind: str, sym: str, name: str, doc: Any, verdict: str, scope: str, 
     """The document: verdict, scope, the blocks held, the sources its figures and blocks use, the follow-ups."""
     held = [b for b in blocks if b]
     used = {i for b in held for i in D._cell_ids(b)} | set(D.refs(verdict)) | set(D.refs(scope))
-    for i in list(used):                                   # what a figure is worked out from stays with it
-        used.update((doc.cells[i].get("derived") or {}).get("inputs", []))
+    todo = list(used)                                      # what a figure is worked out from stays with it, all the way down
+    while todo:
+        for j in (doc.cells[todo.pop()].get("derived") or {}).get("inputs", []):
+            if j not in used:
+                used.add(j)
+                todo.append(j)
     cells = {k: c for k, c in doc.cells.items() if k in used}
     told = {c["source"] for c in cells.values()} | {b["source"] for b in held if b.get("source")} | {s for b in held for s in b.get("sources") or []} \
         | {x["source"] for b in held for x in b.get("items") or [] if isinstance(x, dict) and isinstance(x.get("source"), str)}
@@ -159,8 +163,21 @@ def _kind_table(doc: Any, sym: str, name: str, short: str, part: Dict[str, Any],
             r["cells"].pop("chg", None)
     big = [r for r in rows if "cell" in r["cells"].get("chg", {}) and "cell" in r["cells"].get("share", {}) and doc.cells[r["cells"]["share"]["cell"]]["value"] >= GREW_MIN]
     grew = max(big, key=lambda r: doc.cells[r["cells"]["chg"]["cell"]]["value"], default=None)
+    moved = None
+    if not unread and rows and all("cell" in r["cells"].get("chg", {}) for r in rows):   # every segment read both years: the rupees moved
+        was_ids = [f"{r['cells']['rev']['cell']}.was" for r in rows]
+        doc.put(f"{tag}.wastotal", D.derive("sum", f"the segments' revenue added up, {before}", was_ids, doc.cells, "inr_cr", before))
+        doc.put(f"{tag}.dtotal", D.derive("difference", f"the change in the segments' revenue on {before}", [f"{tag}.total", f"{tag}.wastotal"], doc.cells, "inr_cr", period))
+        doc.put(f"{tag}.dsize", D.derive("size", "the size of that change", [f"{tag}.dtotal"], doc.cells, "inr_cr", period))
+        for r in rows:
+            cid = r["cells"]["rev"]["cell"]
+            doc.put(f"{cid}.d", D.derive("difference", f"the segment's change on {before}", [cid, f"{cid}.was"], doc.cells, "inr_cr", period))
+        top = max(rows, key=lambda r: abs(doc.cells[f"{r['cells']['rev']['cell']}.d"]["value"]))
+        cid = top["cells"]["rev"]["cell"]
+        doc.put(f"{cid}.dsize", D.derive("size", "the size of the segment's change", [f"{cid}.d"], doc.cells, "inr_cr", period))
+        moved = top["cells"]
     return {"kind": "table", "title": title, "columns": cols, "rows": rows[:ROWS], "period": period, "basis": basis, "top": rows[0]["cells"],
-            "n": len(rows), "grew": grew["cells"] if grew else None, "before": before, "unread": unread}
+            "n": len(rows), "grew": grew["cells"] if grew else None, "before": before, "unread": unread, "moved": moved, "tag": tag}
 
 
 def mix(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
@@ -194,12 +211,11 @@ def mix(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
     alone = first["basis"] != "consolidated"
     group_unread = alone and who.get("subsidiaries") is True       # a group whose own (consolidated) split FinLit hasn't read
     if group_unread:
-        verdict = (f"FinLit hasn't read {F.whose(short)} revenue by {kind_word} for the whole group, its subsidiaries included. The split of the "
-                   "company alone, without them, is in the detail below.")
+        verdict = (f"FinLit hasn't read {F.whose(short)} revenue by {kind_word} for the whole group, its subsidiaries included. The split below is "
+                   "of the company alone.")
         for part in (biz, geo):
             if part and part["basis"] != "consolidated":
-                for r in part["rows"]:
-                    r["detail"] = True
+                part["title"] += ", of the company alone, without its subsidiaries"
     else:
         whose_ = f"{F.whose(short)} largest {kind_word}" + (" of the company alone, without its subsidiaries," if alone else "")
         verdict = (f"{lead['seg']['text']} was {whose_} in {first['period']}, with {{{lead['share']['cell']}}} of the revenue its {kind_word}s added "
@@ -229,7 +245,7 @@ def mix(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
         verdict += " FinLit hasn't read its split by geography."
     for part in (biz, geo):
         if part:
-            blocks.append({k: v for k, v in part.items() if k not in ("period", "basis", "top", "n", "grew", "before", "unread")})
+            blocks.append({k: v for k, v in part.items() if k not in ("period", "basis", "top", "n", "grew", "before", "unread", "moved", "tag")})
     if biz and biz.get("grew") and not group_unread:
         g = biz["grew"]
         blocks.extend(_grew_points(doc, who, biz, g))
@@ -256,12 +272,25 @@ def _grew_points(doc: Any, who: Mapping[str, Any], biz: Dict[str, Any], g: Dict[
     """What grew most on the year before, and what the company's own results filing or call says about that segment (a checked quote naming
     it), never an explanation of FinLit's own. None when no change was worked out."""
     seg = g["seg"]["text"]
-    items = [{"claim": f"{seg} grew the most on {biz['before']}: {{{g['chg']['cell']}}}.", "source": doc.cells[g["chg"]["cell"]]["source"]}]
+    items: List[Dict[str, Any]] = []
+    m, tag = biz.get("moved"), biz.get("tag")
+    if m and doc.cells[f"{tag}.dtotal"]["value"] != 0:      # first, the rupees: the segment that moved the most, as part of the total's change
+        cid = m["rev"]["cell"]
+        up, its_up = doc.cells[f"{tag}.dtotal"]["value"] > 0, doc.cells[f"{cid}.d"]["value"] > 0
+        mv = m["seg"]["text"]
+        if up == its_up:
+            claim, meaning = (f"{mv} brought {{{cid}.dsize}} of the {{{tag}.dsize}} {'rise' if up else 'fall'}.",
+                              f"Of the change in the segments' revenue on {biz['before']}, added up.")
+        else:
+            claim, meaning = (f"{mv} {'rose' if its_up else 'fell'} by {{{cid}.dsize}} on {biz['before']}.",
+                              f"The segments' revenue added up {'rose' if up else 'fell'} by {{{tag}.dsize}}.")
+        items.append({"claim": claim, "meaning": meaning, "source": doc.cells[cid]["source"]})
+    items.append({"claim": f"{seg} grew the fastest on {biz['before']}: {{{g['chg']['cell']}}}.", "source": doc.cells[g["chg"]["cell"]]["source"]})
     rows = [r["cells"] for r in biz["rows"] if "cell" in r["cells"].get("chg", {}) and r["cells"] is not g and "cell" in r["cells"].get("share", {})
             and doc.cells[r["cells"]["share"]["cell"]]["value"] >= GREW_MIN]
     if rows:
         low = min(rows, key=lambda c: doc.cells[c["chg"]["cell"]]["value"])
-        word = "grew the least" if doc.cells[low["chg"]["cell"]]["value"] >= 0 else "fell the most"
+        word = "grew the slowest" if doc.cells[low["chg"]["cell"]]["value"] >= 0 else "fell the most"
         items.append({"claim": f"{low['seg']['text']} {word} on {biz['before']}: {{{low['chg']['cell']}}}.", "source": doc.cells[low["chg"]["cell"]]["source"]})
     said: Optional[Dict[str, Any]] = None
     for what in ("results", "call"):
@@ -318,6 +347,11 @@ def _last_dividend(events: Any, today: Any) -> Optional[Dict[str, Any]]:
         return None
     a = max(divs, key=lambda x: str(x["date"]))
     return {"amount": round(float(a["amount"]), 2), "ex": str(a["date"])[:10]}
+
+
+def _rupees(v: float) -> str:
+    """The rupee unit that shows paise only when there are any: "₹22", "₹19,100", but "₹1,114.85"."""
+    return "inr0" if abs(round(v, 2) - round(v)) < 0.005 else "inr"
 
 
 def _when(d: Any) -> str:
@@ -388,7 +422,7 @@ def dates(who: Mapping[str, Any], question: str, today: Any) -> Optional[Dict[st
     said_div, rd = "", None
     if div:
         sid = doc.source(f"FinLit company page, corporate actions, {name}", date=div["ex"], link=f"/stocks/{sym}#events")
-        doc.put("div", D.cell(div["amount"], "inr", f"ex-date {_when(div['ex'])}", sid))
+        doc.put("div", D.cell(div["amount"], _rupees(div["amount"]), f"ex-date {_when(div['ex'])}", sid))
         rd = next((on for on, _f in found if on < today and abs((on - date.fromisoformat(div["ex"])).days) <= 7), None)
         if rd:                                             # the last record date is the dividend's own: said once, with it
             said_rd, rd_row = (said_rd if said_rd.startswith(" The ") else ""), (rd_row if said_rd.startswith(" The ") else None)
@@ -576,23 +610,27 @@ def risks(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
     if len(rows) >= 2:
         cols = [{"key": "risk", "label": "Risk, in its words", "type": "text", "priority": 1},
                 {"key": "says", "label": "What it says it could affect", "type": "text", "priority": 2}]
-        if any("fig" in r["cells"] for r in rows):
+        with_fig = [r for r in rows if "fig" in r["cells"]]
+        as_column = bool(with_fig) and len(with_fig) * 2 >= len(rows)      # a column only when at least half the rows have a figure
+        notes = [(r["cells"]["risk"]["text"], r["cells"].pop("what")["text"], r["cells"]["fig"]["cell"]) for r in with_fig]
+        if as_column:
             cols.insert(2, {"key": "fig", "label": "FinLit's figure", "type": "number", "priority": 2})
             for r in rows:
-                if "fig" not in r["cells"]:
-                    r["cells"]["fig"] = {"blank": "FinLit holds no figure for this risk."}
-                r["cells"].pop("what", None)
+                r["cells"].setdefault("fig", {"blank": "FinLit holds no figure for this risk."})
+        else:
+            for r in rows:
+                r["cells"].pop("fig", None)
         blocks.append({"kind": "table", "title": f"The risks {short} names, in the order it lists them", "columns": cols, "rows": rows, "sources": list(dict.fromkeys(pages))})
+    else:
+        notes = []
     quotes = [q for q, nm, affects in named if not (nm and affects)][:MOST_QUOTES]    # what the table can't give whole, in full
     if quotes:
         blocks.append({"kind": "quote", "items": [{"text": q["text"], "speaker": f"{short}, annual report, page {q['page']}",
                                                    "source": doc.source(f"{name}, annual report, filed {when}", date=str(art.get("filed"))[:10], page=q["page"],
                                                                         link=art.get("link") or f"/stocks/{sym}")} for q in quotes]})
-    held_figs = [(r["cells"]["risk"]["text"], f) for r in rows for f in figs if "fig" in r["cells"] and "cell" in r["cells"]["fig"]
-                 and re.search(rf"\b{re.escape(str(f.get('match') or '~'))}", r["cells"]["risk"]["text"] + " " + str(r["cells"]["says"].get("text", "")), re.I)]
-    if held_figs:
-        blocks.append({"kind": "howtoread", "text": "FinLit's figure beside a risk is " + "; ".join(f"{_lower(str(f.get('label') or '').rstrip('.'))}, for {_lower(nm)}" for nm, f in held_figs[:2]) +
-                       ". It shows where the risk would touch the accounts, not how likely it is."})
+    for nm, label, cid in notes[:2]:                       # the held figure, under the table, naming its risk
+        blocks.append({"kind": "howtoread", "text": f"For {_lower(nm)}: {_lower(label.rstrip('.'))} was {{{cid}}} in {doc.cells[cid]['period']}, by FinLit's figure. "
+                       "It shows where the risk would touch the accounts, not how likely it is.", "source": doc.cells[cid]["source"]})
     blocks.append(_industry_table(who, doc))
     blocks.append({"kind": "nothold", "text": "FinLit doesn't rank these risks or say how likely each is: they are the company's own list."})
     scope = (f"From the risks section of {F.whose(short)} annual report of {when}, as FinLit read it, each risk checked on its page" +
@@ -870,12 +908,12 @@ def volatility(who: Mapping[str, Any], question: str, tier: str) -> Optional[Dic
     on = _when(str(q.get("asOf") or "")[:10]) or "latest"
     doc = F._Doc(sym)
     qs = doc.source(f"FinLit quote, {name}", date=str(q.get("asOf") or "")[:10], link=f"/stocks/{sym}")
-    doc.put("hi", D.cell(round(hi, 2), "inr", f"52 weeks to {on}", qs))
-    doc.put("lo", D.cell(round(lo, 2), "inr", f"52 weeks to {on}", qs))
+    doc.put("hi", D.cell(round(hi, 2), _rupees(hi), f"52 weeks to {on}", qs))
+    doc.put("lo", D.cell(round(lo, 2), _rupees(lo), f"52 weeks to {on}", qs))
     rows = [{"good": "none", "cells": {"m": {"text": "52-week high"}, "v": {"cell": "hi"}}}, {"good": "none", "cells": {"m": {"text": "52-week low"}, "v": {"cell": "lo"}}}]
     verdict = f"{F.whose(short)} share price ranged from {{lo}} to {{hi}} over the 52 weeks to {on}"
     if px is not None:
-        doc.put("px", D.cell(round(px, 2), "inr", on, qs))
+        doc.put("px", D.cell(round(px, 2), _rupees(px), on, qs))
         verdict += ", and stood at {px}"
         rows.append({"good": "none", "cells": {"m": {"text": "Price"}, "v": {"cell": "px"}}})
     verdict += "."

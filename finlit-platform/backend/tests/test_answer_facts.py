@@ -288,8 +288,11 @@ def test_the_groups_table_comes_first_with_its_change_on_a_year():
     t = D.to_text(doc)
     assert "in FY26" in doc["blocks"][0]["text"] and "alone" not in doc["blocks"][0]["text"]
     table = next(b for b in doc["blocks"] if b["kind"] == "table")
-    assert [c["label"] for c in table["columns"]][-1] == "Change on FY25" and "Digital Services grew the most on FY25" in t
+    assert [c["label"] for c in table["columns"]][-1] == "Change on FY25" and "Digital Services grew the fastest on FY25" in t
     assert any(c.get("derived", {}).get("op") == "growth" for c in doc["cells"].values())
+    pts = next(b for b in doc["blocks"] if b["kind"] == "points")["items"]
+    assert pts[0]["claim"] == "Oil to Chemicals fell by {b.0.dsize} on FY25." and pts[0]["meaning"] == "The segments' revenue added up rose by {b.dsize}."
+    assert doc["cells"]["b.dsize"]["value"] == 15000.0 and doc["cells"]["b.0.dsize"]["value"] == 30000.0
     assert all(c["basis"] == "consolidated" for k, c in doc["cells"].items() if k.startswith("b."))
 
 
@@ -298,7 +301,9 @@ def test_a_group_with_only_its_own_split_read_says_so_and_keeps_that_table_in_th
     assert D.validate(doc) == [], D.validate(doc)
     assert doc["blocks"][0]["text"].startswith("FinLit hasn't read Reliance's revenue by segment for the whole group")
     table = next(b for b in doc["blocks"] if b["kind"] == "table")
-    assert all(r.get("detail") for r in table["rows"]) and "chart" not in [b["kind"] for b in doc["blocks"]]
+    assert doc["blocks"][0]["text"].endswith("The split below is of the company alone.") and not any(r.get("detail") for r in table["rows"])
+    assert table["title"].endswith(", of the company alone, without its subsidiaries")
+    assert "chart" not in [b["kind"] for b in doc["blocks"]] and "points" not in [b["kind"] for b in doc["blocks"]]
     plain = AF.mix(_two_bases(subs=None, with_cons=False), "What are Reliance's business segments?")
     assert D.validate(plain) == [] and "of the company alone, without its subsidiaries" in plain["blocks"][0]["text"]
 
@@ -313,7 +318,7 @@ def test_the_last_dividend_comes_with_its_amount_ex_date_and_record_date():
     assert D.validate(doc) == [], D.validate(doc)
     v = doc["blocks"][0]["text"]
     assert "Its last dividend was {div} a share, ex-date 25 Jul 2026, record date 25 Jul 2026." in v
-    assert doc["cells"]["div"]["value"] == 22.0 and "₹22.00" in D.to_text(doc)
+    assert doc["cells"]["div"]["value"] == 22.0 and "₹22 a share" in D.to_text(doc) and "₹22.00" not in D.to_text(doc)
     plain = AF.dates(_who(events=EVENTS), "When are its next results?", TODAY)
     assert D.validate(plain) == [] and "ex-date 25 Jul 2026." in plain["blocks"][0]["text"]
 
@@ -334,6 +339,9 @@ def test_line_one_names_the_risks_whole_in_the_order_listed_with_a_held_figure_b
     assert doc["cells"]["n"]["value"] == 3
     tables = [b for b in doc["blocks"] if b["kind"] == "table"]
     assert len(tables) == 2 and "industry report" in tables[1]["title"] and "41.2%" in D.to_text(doc)
+    assert [c["key"] for c in tables[0]["columns"]] == ["risk", "says"]          # one figure in three rows: a line, not a mostly blank column
+    note = next(b for b in doc["blocks"] if b["kind"] == "howtoread")["text"]
+    assert note.startswith("For dependence on a few large customers: share of revenue from its largest customer was {fig.1} in FY26")
     row = tables[0]["rows"][1]["cells"]
     assert row["risk"]["text"] == "Dependence on a few large customers" and row["says"]["text"].startswith("may affect revenue")
     assert AF.risk_name("Risks relating to the macro-economic environment in which the company and all of its many subsidiaries operate today") == ("", "")
@@ -356,7 +364,7 @@ def test_what_grew_most_leaves_out_a_segment_too_small_to_count():
     who["mix"]["mix"]["business"]["segments"].append({"segment": "Others", "quarters": [{"share": None}], "years": [
         {**_cell(40.0, "FY26"), "basis": "consolidated"}, {**_cell(10.0, "FY25"), "basis": "consolidated"}]})
     t = D.to_text(AF.mix(who, "What are Reliance's segments?"))
-    assert "Digital Services grew the most" in t and "Others grew" not in t
+    assert "Digital Services grew the fastest" in t and "Others grew" not in t
 
 
 NEAR_MISSES = [
