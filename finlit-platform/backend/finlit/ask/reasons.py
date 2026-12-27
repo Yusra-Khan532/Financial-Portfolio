@@ -59,16 +59,25 @@ NEGATED = re.compile(r"\b(?:not|never|neither|nor|no longer)\b(?: \w+){0,2} (?:d
                      r"|\brather than\b|\bnot because\b", re.I)
 GUIDANCE = re.compile(r"\b(?:will|would|shall|should|may|might|could|can|expects?|expected|expecting|anticipat\w*|guidance|outlook|going forward"
                       r"|targets?|aims?|plans? to|hopes?|likely|unless|if|whether|assuming)\b", re.I)
-POLICY = re.compile(r"\b(?:recogni[sz]ed|recogni[sz]es|regroup\w*|reclassif\w*|rearrang\w*|accounting polic\w*|in accordance with|ind ?as\b"
+POLICY = re.compile(r"\b(?:estimated|estimates?|estimation|draw attention|emphasis of matter|auditors?|recogni[sz]ed|recogni[sz]es|regroup\w*|reclassif\w*|rearrang\w*|accounting polic\w*|in accordance with|ind ?as\b"
                     r"|net of (?:gst|taxes|discounts)|presented as|disclosed as|figures? (?:of|for) the previous)\b", re.I)
 CALL = re.compile(r"\b(?:buy|sell|accumulate|book profits?)\b[^.;]{0,60}\b(?:now|target|stop[- ]?loss)\b|\btarget price\b|\bmulti-?bagger\b"
                   r"|\bstrong (?:buy|sell)\b", re.I)
 # the industry, the market, peers or another firm as the sentence's subject: never the company's own reason (rule 4)
 NOT_OURS = re.compile(r"\b(?:industry(?:'s)?|industries|sector(?:'s)?|peers?|competitors?|competition's|rivals?|the market(?:'s)?|market's"
                       r"|overall market|economy(?:'s)?|system[- ]wide|banking system)\b", re.I)
+# out even when the quarter is named (the coordinator's rule B): trailing or pro forma figures, many years, since a month, the whole country
+BROAD = re.compile(r"\b(?:trailing|ttm|pro[- ]?forma|(?:last|past|previous|over the last|over the past) (?:\d+|two|three|four|five|six|several|few) "
+                   r"(?:years|quarters)|since (?:january|february|march|april|may|june|july|august|september|october|november|december|inception"
+                   r"|launch|the start|the beginning)|in the country|across the country|nationwide|all[- ]india"
+                   r"|budget(?:ed)?|planned|consensus|street|acquired (?:entity|business|company|companies|unit)|acquisitions?|inorganic"
+                   r"|newly (?:acquired|consolidated)|consolidation of|merged entity)\b", re.I)
+_WHOLE_PRODUCT = re.compile(r"\b(?:demand|consumption|offtake|off-take)\b", re.I)
 _FIRM = re.compile(r"\b[A-Z][A-Za-z&.]+(?: [A-Z][A-Za-z&.]+){0,4} (?:Ltd|Limited|Inc|Corp|Corporation|Motors|Industries)\b|\b([A-Z][A-Za-z&]+)'s\b")
 _PART = re.compile(r"\b((?:[A-Za-z&-]+ ){1,4}?)(segment|division|business|subsidiary|vertical|arm|unit)s?\b", re.I)
 _PART_STOP = {"our", "the", "its", "this", "that", "of", "in", "from", "and", "a", "an", "for", "to", "by", "with", "at", "on"}
+_NAME_DROP = {"revenue", "revenues", "sales", "ebitda", "ebit", "margin", "margins", "volumes", "volume", "income", "profit", "operating", "gross",
+              "net", "total", "segmental", "segment", "growth", "costs", "cost", "expenses"}
 _WHOLE = {"overall", "entire", "total", "whole", "core", "consolidated", "standalone"}
 _SENT = re.compile(r"(?<!\bRs\.)(?<!\bNo\.)(?<!\bMr\.)(?<!\bMs\.)(?<!\bDr\.)(?<!\bvs\.)(?<!\bLtd\.)(?<!\bCo\.)(?<!\be\.g\.)(?<!\bi\.e\.)"
                    r"(?<!\b[A-Z]\.)(?<=[.!?])\s+(?=[A-Z\"'(₹])")
@@ -84,6 +93,9 @@ _CAL = re.compile(r"\b(20\d{2})\b")
 _VS = re.compile(r"\b(?:over|than|versus|vs\.?|compared (?:to|with)|as against|against|from)\s+(?:the\s+)?(?:same\s+(?:quarter|period)\s+(?:of\s+)?)?"
                  r"(?:(?:last|previous|preceding|prior)\s+(?:year|quarter|fiscal)|a\s+year\s+(?:ago|back)|(?:q[1-4]|[1-4]q)\s?fy\s?'?\d{2,4}"
                  r"|(?:q[1-4]|[1-4]q)|fy\s?'?\d{2,4}|20\d{2})\b|\bsame (?:quarter|period) (?:of )?(?:last|previous) year\b|\bquarter ago\b", re.I)
+_VS_AMOUNT = re.compile(r"\b(?:as against|against|compared (?:to|with)|versus|vs\.?|over|from) [^.;:]{0,40}? (?:in|of|during|for) (?:the )?"
+                        r"(?:same (?:quarter|period) (?:of )?(?:last|previous) year|(?:last|previous|preceding|prior) (?:year|quarter)"
+                        r"|corresponding (?:quarter|period) (?:of )?(?:last|previous) year|(?:q[1-4]|[1-4]q) ?fy ?'?\d{2,4})\b", re.I)
 _YOY = re.compile(r"\b(?:year[- ]on[- ]year|y-?o-?y|annually|over (?:the )?same (?:quarter|period)|same (?:quarter|period) (?:of )?(?:last|previous)"
                   r" year|(?:last|previous|prior|preceding) year|a year (?:ago|back))\b", re.I)
 _QOQ = re.compile(r"\b(?:quarter[- ]on[- ]quarter|q-?o-?q|sequential(?:ly)?|(?:last|previous|prior|preceding) quarter|quarter ago)\b", re.I)
@@ -96,8 +108,9 @@ _DOWN = re.compile(r"\b(?:fell|fall|falling|fallen|declined?|declining|decreased
 # transcripts (rule 2): the management list on the first pages, and the speaker labels on every page
 _TITLE = re.compile(r"\b(?:mr|ms|mrs|dr|shri|smt|prof|sri|capt|col)\b\.?\s*", re.I)
 _HEAD_MGMT = re.compile(r"^\s*(?:company\s+)?management(?:\s+participants?)?(?:\s+team)?\s*[:\-–]?\s*|^\s*(?:from|on behalf of)\s+the\s+management"
-                        r"\s*[:\-–]?\s*|^\s*company\s+(?:participants|speakers|representatives)\s*[:\-–]?\s*", re.I)
-_HEAD_OUT = re.compile(r"^\s*(?:moderators?|analysts?|participants?|investors?|operator|host|conference call (?:host|moderator)|call (?:host|moderator)"
+                        r"\s*[:\-–]?\s*|^\s*(?:company|corporate)\s+(?:participants|speakers|representatives|executives)\s*[:\-–]?\s*", re.I)
+_HEAD_OUT = re.compile(r"^\s*(?:moderators?|analysts?|participants?|investors?|operator|host|(?:conference )?call (?:host|moderator|participants)"
+                       r"|other participants|investor participants"
                        r"|disclaimer|note)\b\s*[:\-–]?\s*", re.I)
 _SEP = re.compile(r"\s+[-–—|]\s+|\s*,\s+|\s*[–—|]\s*")
 _SPEAKER = re.compile(r"^ {0,8}((?:(?:Mr|Ms|Mrs|Dr|Shri|Smt)\.? ?)?[A-Z][A-Za-z.' ]{1,40}?)(?: {0,3}[-–—,] {0,3}([A-Za-z &,./()'-]{2,80}?))? {0,3}: ")
@@ -135,7 +148,7 @@ def about_this_quarter(sentence: str, quarter_end: date) -> bool:
     quarter's number), no half, nine months, full year, "last"/"previous" period, and no other fiscal or calendar year. A sentence that
     names no period is the document's own quarter. Pure: tested."""
     fq, fy, cy = quarter_labels(quarter_end)
-    s = _CMP.sub(" ", _VS.sub(" ", sentence))
+    s = _CMP.sub(" ", _VS.sub(" ", _VS_AMOUNT.sub(" ", sentence)))
     if _OTHER.search(s):
         return False
     for m in _QTR.finditer(s):
@@ -165,6 +178,32 @@ def _named_vs(text: str, quarter_end: Optional[date]) -> Optional[str]:
     return None
 
 
+_MONTHS = ["", "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+_THIS_Q = re.compile(r"\bthis quarter\b|\b(?:in|during|for|of|over) the (?:current |reported |latest )?quarter\b(?! (?:ago|before|ended))", re.I)
+_ENDED = re.compile(r"\bquarter ended (?:on )?([^.;]{4,24})", re.I)
+
+
+def names_this_quarter(sentence: str, quarter_end: date) -> bool:
+    """The positive rule (the coordinator's A): the sentence names this quarter ("this quarter", "in/during/for the quarter", Q2 FY27, "quarter
+    ended 30 September 2026") or a comparison of it (year on year, sequentially, over the same quarter last year, over the quarter just
+    before). Pure: tested."""
+    fq, fy, cy = quarter_labels(quarter_end)
+    if _THIS_Q.search(sentence) or _CMP.search(sentence):
+        return True
+    for m in _QTR.finditer(sentence):
+        if m.group(3) and int(m.group(1) or m.group(2) or 0) == fq and _year(m.group(3)) == fy:
+            return True
+    for m in _ENDED.finditer(sentence):
+        t = m.group(1).lower()
+        if str(cy) in t and (_MONTHS[quarter_end.month] in t or "%02d" % quarter_end.month in re.findall(r"\d{2}", t)):
+            return True
+    for v in [m.group(0) for m in _VS_AMOUNT.finditer(sentence)] + [m.group(0) for m in _VS.finditer(sentence)]:
+        if _named_vs(v, quarter_end) or re.search(r"same (?:quarter|period)|corresponding (?:quarter|period)|(?:last|previous|preceding|prior) "
+                                                  r"(?:year|quarter)|a year (?:ago|back)", v, re.I):
+            return True
+    return False
+
+
 def direction(sentence: str, topic_rx: "re.Pattern[str]", quarter_end: Optional[date] = None) -> Tuple[str, str]:
     """(which way the measure moved: "up" | "down" | "not told", against what: "year" | "quarter" | "not told"), read from the words between
     the measure and the cause (the words after the cause are the cause's: "higher steel prices" is not the measure going up). Pure: tested."""
@@ -175,10 +214,10 @@ def direction(sentence: str, topic_rx: "re.Pattern[str]", quarter_end: Optional[
     up, down = bool(_UP.search(span)), bool(_DOWN.search(span))
     way = "up" if up and not down else "down" if down and not up else NOT_TOLD
     yoy, qoq = bool(_YOY.search(sentence)), bool(_QOQ.search(sentence))
-    vs = [m.group(0) for m in _VS.finditer(sentence)]
+    vs = [m.group(0) for m in _VS_AMOUNT.finditer(sentence)] + [m.group(0) for m in _VS.finditer(_VS_AMOUNT.sub(" ", sentence))]
     for v in vs:
         named = _named_vs(v, quarter_end)
-        if named == "year" or re.search(r"same (?:quarter|period)", v, re.I):
+        if named == "year" or re.search(r"same (?:quarter|period)|corresponding (?:quarter|period)", v, re.I):
             yoy = True
         elif named == "quarter":
             qoq = True
@@ -204,12 +243,20 @@ def whose(sentence: str, company_words: Sequence[str]) -> Optional[Tuple[bool, O
             return None
     scope = None
     for m in _PART.finditer(sentence):
-        words = [w for w in m.group(1).split() if w.lower() not in _PART_STOP]
-        if any(w.lower() in _WHOLE for w in words):
-            continue
-        if not words:
-            return None                     # "the segment", "our subsidiary": which one is not said
-        scope = " ".join(words + [m.group(2).lower()])
+        before = sentence[:m.start(2)].split()
+        if before and before[-1].lower() in _WHOLE:
+            continue                        # "our overall business": the whole company
+        name: List[str] = []
+        for w in reversed(before):
+            if re.fullmatch(r"[A-Z][A-Za-z&-]*|&|and", w):
+                name.insert(0, w)
+            else:
+                break
+        while name and (name[0].lower() in _PART_STOP or name[0].lower() in _NAME_DROP or name[0] in ("&", "and")):
+            name.pop(0)
+        if not name:
+            return None                     # "the segment", "our subsidiary", "the acquired business": which one is not cleanly named
+        scope = " ".join(name + [m.group(2).lower()])
     return True, scope
 
 
@@ -265,7 +312,8 @@ def people(first_pages: str) -> Tuple[List[str], List[str]]:
                     p = re.sub(r"^\s*\w+s?\s*[:\-–]\s*", "", p.strip())
             name, _ = _entry(p)
             n = norm_name(name)
-            if 2 <= len(n.split()) <= 5 and not DESIGNATION.fullmatch(n) and not _OUTSIDE_FIRM.fullmatch(n):
+            if 2 <= len(n.split()) <= 5 and not DESIGNATION.search(n) and not _OUTSIDE_FIRM.search(n) \
+                    and not re.search(r"\b(?:limited|ltd|relations|investor|participants|call|conference)\b", n):
                 where.append(n)
     return mgmt, rest
 
@@ -354,12 +402,16 @@ def pick(rows: Iterable[Dict[str, Any]], quarter_end: date, topics: Sequence[str
                 topic = min(at)[1] if at else None          # the measure the sentence names first is its subject
                 if not topic or not CAUSE.search(s) or NEGATED.search(s) or GUIDANCE.search(s) or POLICY.search(s) or CALL.search(s):
                     continue
-                if not about_this_quarter(s, quarter_end):
+                cause = CAUSE.search(s)
+                if not about_this_quarter(s, quarter_end) or not names_this_quarter(s, quarter_end) or BROAD.search(s) \
+                        or (cause and _WHOLE_PRODUCT.search(s[:cause.start()])):
                     continue
                 own = whose(s, company_words)
                 if own is None:
                     continue
                 way, against = direction(s, dict(want)[topic], quarter_end)
+                if way == NOT_TOLD:
+                    continue                        # the positive rule: a reason comes out only with the way the measure moved
                 seen.add(s)
                 figures = bool(re.search(r"\d", s))
                 score = (way == NOT_TOLD, own[1] is not None, -sum(1 for _, rx in want if rx.search(s)), not figures, KIND_RANK.get(kind, 3),

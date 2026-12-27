@@ -177,11 +177,11 @@ def test_3_this_quarter_means_this_quarter():
                   "In H1 FY27 revenue rose 8%, driven by higher axle volumes from the railways and exports.",
                   "For the nine months, revenue rose 8%, driven by higher axle volumes from the railways.",
                   "For the full year FY26 revenue rose 8%, driven by higher axle volumes from the railways.",
-                  "EBITDA margin was under pressure in the second half due to higher steel prices and freight."):
+                  "EBITDA margin was under pressure in the second half due to higher steel prices and freight.",
+                  "In Q2 revenue rose 12%, driven by higher axle volumes from the railways and exports."):   # Q2 with no year: not named
         assert _res(wrong) == [], wrong
     for right in (REASON,
                   "Revenue rose 12% over Q2 FY26, driven by higher axle volumes from the railways.",
-                  "In Q2 revenue rose 12%, driven by higher axle volumes from the railways and exports.",
                   "Revenue rose 3% sequentially, driven by higher axle volumes from the railways this quarter."):
         assert _res(right) == [right], right
 
@@ -219,11 +219,11 @@ def test_6_the_direction_and_the_comparison_are_returned():
         return (got[0].get("direction", "not told"), got[0].get("against", "not told")) if got else None
     assert one(REASON) == ("up", "year")
     assert one("EBITDA margin fell 110 basis points sequentially due to higher steel prices that were only partly passed on.") == ("down", "quarter")
-    assert one("EBITDA margin was 12.4% in the quarter, due to higher steel prices that were only partly passed on.") == ("not told", "not told")
+    assert one("EBITDA margin was 12.4% in the quarter, due to higher steel prices that were only partly passed on.") is None   # no direction
     plain = R.pick([{"link": RES, "kind": "Results filing", "filed": "2026-11-05", "page": 4,
-                     "text": "EBITDA margin was 12.4% in the quarter, due to higher steel prices that were only partly passed on."}], QE,
-                   ["operating profit"], {}, "Kestrel Forge Ltd")[0]
-    assert "direction" not in plain and "against" not in plain and plain["scope"] == "company"
+                     "text": "Other expenses rose 9% in the quarter, mainly due to higher freight costs and lower plant utilisation."}], QE,
+                   ["costs"], {}, "Kestrel Forge Ltd")[0]
+    assert plain["direction"] == "up" and "against" not in plain and plain["scope"] == "company"
     assert one("Other expenses rose 9% in the quarter, mainly due to higher freight costs and lower plant utilisation.") == ("up", "not told")
     assert one("Revenue fell 4% over Q2 FY26 due to lower export volumes to Europe after the plant shutdown.") == ("down", "year")
 
@@ -247,3 +247,52 @@ def test_a_call_with_initials_and_a_shri_title_reads_its_managers_and_no_one_els
     assert [g.get("speaker") for g in _call("V. K. Menon: " + line, first=first)] == ["V. K. Menon"]
     for other in ("Priya Das: ", "Moderator: ", "Sanjay Gupta: ", "Participant: ", "Ashok Rao: Sure.\nSanjay Gupta - Theta Research: "):
         assert _call(other + line, first=first) == [], other
+
+
+# ---------------------------------------------------------------- the coordinator's second review (27 Dec 2026): the positive rule
+
+def test_a_a_sentence_comes_out_only_naming_this_quarter_or_its_comparison_and_a_direction():
+    for wrong in ("Revenue rose 14% on a trailing twelve months basis, driven by higher axle volumes from the railways.",
+                  "Revenue rose 40% over the last three years, driven by higher axle volumes from the railways.",
+                  "Revenue has risen steadily since April, driven by higher axle volumes from the railways.",
+                  "On a pro forma basis revenue rose 14% in the quarter, driven by the merger with the Pune unit.",
+                  "The provision for warranty is estimated based on past claims and rose due to higher volumes this quarter.",
+                  "We draw attention to the note on provisions, which rose in the quarter due to a tax demand.",
+                  "Other expenses include ₹14 crore of one-time costs due to the closure of the Pune plant.",
+                  "Domestic passenger vehicle demand in the country rose 8% in the quarter, driven by festive buying.",
+                  "Tractor demand rose 12% in the quarter, driven by a good monsoon and higher crop prices."):
+        assert _res(wrong) == [], wrong
+    for right in ("Revenue rose 14% in the quarter ended September 30, 2026, driven by higher axle volumes from the railways.",
+                  "Revenue for Q2 FY27 rose 14%, driven by higher axle volumes from the railways and exports.",
+                  "Volumes grew 14% during the quarter, led by strong demand from the railways and metro projects."):
+        assert _res(right) == [right], right
+
+
+def test_as_against_an_amount_in_a_period_is_a_comparison():
+    s = "Revenue from operations increased to ₹1,240 crore as against ₹860 crore in Q2 FY26 mainly due to higher export volumes."
+    got = R.pick([{"link": RES, "kind": "Results filing", "filed": "2026-11-05", "page": 4, "text": s}], QE, ["sales"], {}, "Kestrel Forge Ltd")
+    assert [g["text"] for g in got] == [s] and got[0]["direction"] == "up" and got[0]["against"] == "year"
+
+
+def test_c_scope_is_the_segment_s_own_name_or_nothing_comes_out():
+    def scope(s):
+        got = R.pick([{"link": RES, "kind": "Results filing", "filed": "2026-11-05", "page": 4, "text": s}], QE, ["sales"], {}, "Kestrel Forge Ltd")
+        return got[0]["scope"] if got else None
+    assert scope("Revenue Pipes segment sales rose 11% in the quarter, driven by higher water infrastructure orders.") == "Pipes segment"
+    assert scope("Sales of the Consumer Care business rose 9% in the quarter, driven by higher rural volumes.") == "Consumer Care business"
+    assert scope("Revenue grew 22% in the quarter, led by the acquired business and higher volumes from the railways.") is None
+    assert scope("Revenue grew 9% in the quarter, driven by our overall business and higher volumes from the railways.") == "company"
+
+
+def test_a_participants_page_with_a_person_in_two_lines():
+    first = ("Kestrel Forge Limited\nQ2 FY27 Earnings Conference Call\nCORPORATE PARTICIPANTS\nAsha Rao\nManaging Director\nVikram Iyer\n"
+             "Chief Financial Officer\nCONFERENCE CALL PARTICIPANTS\nRohit Mehta\nAlpha Securities\nNeha Shah\nBeta Capital")
+    assert R.people(first) == (["asha rao", "vikram iyer"], ["rohit mehta", "neha shah"])
+    assert [g.get("speaker") for g in _call("Vikram Iyer: " + REASON, first=first)] == ["Vikram Iyer"]
+    assert _call("Rohit Mehta: " + REASON, first=first) == []
+
+
+def test_b_a_budget_or_an_unnamed_acquisition_is_not_a_reason_for_the_quarter():
+    assert _res("Revenue rose 9% versus the budget for the quarter, driven by higher volumes from the railways.") == []
+    assert _res("Revenue rose 12% in the quarter, driven by the acquired entity's volumes from the railways.") == []
+    assert _res("Revenue rose 9% in the quarter, driven by higher volumes from the railways and exports.") != []
