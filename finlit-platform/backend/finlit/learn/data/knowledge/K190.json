@@ -60,8 +60,8 @@
    "key": "cases",
    "title": "Real-world case studies",
    "access": "paid",
-   "lead": "Karvy Stock Broking pledged clients' securities without authority, and under SEBI's orders of 22 and 29 November 2019 NSDL moved shares to 82,559 fully paid clients; about ₹2,300 crore of 2.35 lakh investors' assets had been settled by November 2020.",
-   "body_html": "<h3>Karvy Stock Broking, 2019 to 2020: client shares pledged without authority</h3> <p><b>What happened.</b> On 22 November 2019 SEBI passed an ex parte interim order barring Karvy Stock Broking Limited (KSBL) from taking new clients and directing NSDL and CDSL not to act on instructions given by KSBL under its clients' powers of attorney. Under SEBI's orders of 22 and 29 November 2019, NSDL then transferred securities from KSBL's account to 82,559 clients who had paid in full, as its press release of 2 December 2019 recorded. On 17 November 2020 NSE told SEBI that funds and securities worth ₹2,300 crore belonging to about 2.35 lakh KSBL investors had been settled. A committee of NSE (the MCSGFC) expelled KSBL from membership by an order of 23 November 2020, and BSE expelled it on 24 November 2020. SEBI's final order of 28 April 2023 barred KSBL and its chairman Comandur Parthasarathy from the securities market for seven years, fined them ₹13 crore and ₹8 crore in all, and directed Karvy Realty and Karvy Capital to return the funds moved to them. SEBI cancelled KSBL's broker registration on 31 May 2023, and the last deadline SEBI announced for investors' claims to NSE was 31 March 2026.</p> <p><b>Why.</b> SEBI's confirmatory order of 24 November 2020 records that the interim order was passed because KSBL had pledged clients' securities without authority. SEBI's first step, in the interim order, was to stop NSDL and CDSL from acting on instructions KSBL gave under its clients' powers of attorney.</p> <p><b>What changed after.</b> A series of rules closed each route. From 1 June 2020 client securities could be given as margin only by a margin pledge that stays visible in the client's account, and title transfer to the broker was banned. The power of attorney was replaced by the narrower DDPI from 1 September 2022. The block mechanism for early pay-in became mandatory from 14 November 2022, so shares sold early stay in the client's account until settlement. From 25 November 2022 depositories began checking every pay-in against the clearing corporation's client-level obligation. From 14 October 2024 shares bought are paid out directly into the client's demat account. The circulars read for this document do not themselves name the Karvy case as their reason, so the link is the order of events, not a stated cause.</p> <h3>India completes T+1, 27 January 2023</h3> <p><b>What happened.</b> SEBI's circular of 7 September 2021 allowed exchanges to offer T+1 on any scrip from 1 January 2022. The exchanges, clearing corporations and depositories agreed a joint roadmap, announced on 8 November 2021, under which the bottom 100 stocks by market capitalisation moved to T+1 from 25 February 2022, followed by the rest in batches. The move was fully implemented on 27 January 2023.</p> <p><b>Why.</b> SEBI's circular of 7 September 2021, as consolidated in the master circular for depositories, records that SEBI had been receiving requests from various stakeholders to shorten the settlement cycle further; after discussions with the exchanges, clearing corporations and depositories it let exchanges offer either T+1 or T+2. The market institutions then agreed a joint roadmap to move stocks in batches.</p> <p><b>What changed after.</b> Pay-in and pay-out both now fall on T+1. The T+2 cycle was discontinued, and SEBI's consultation of 6 August 2026 proposes deleting the switching provisions that the transition needed. An optional T+0 cycle followed on 28 March 2024.</p> <h3>Optional T+0, March 2024 onward: a slow expansion</h3> <p><b>What happened.</b> T+0 began as a beta on 28 March 2024 for 25 scrips and a limited number of brokers, open only to clients without custodians. From 31 January 2025 it was extended to the top 500 scrips, added 100 at a time each month on top of the 25 beta scrips, and opened to all brokers. SEBI then required qualified stock brokers to build T+0 systems; that deadline moved to 1 November 2025 and, by a circular of 30 October 2025, was extended again with further guidance to come.</p> <p><b>Why.</b> SEBI cited cost and time efficiency, transparency of charges and stronger risk management at clearing corporations.</p> <p><b>What changed after.</b> T+0 remains optional, alongside T+1, with no netting between the two. No circular on instant settlement is confirmed: SEBI's circulars listing, read on 24 December 2026, shows none from 27 October to 23 December 2026, and FinLit has not checked earlier months that way.</p> <h3>Direct pay-out of securities, 14 October 2024</h3> <p><b>What happened.</b> Clearing corporations began crediting bought shares straight into each client's demat account. Securities pay-out moved from 1:30 PM to 3:30 PM so that clients receive shares on settlement day itself, instead of one working day after the broker received them.</p> <p><b>Why.</b> SEBI's circular of 5 June 2024 states the purpose as protecting clients' securities from misuse.</p> <p><b>What changed after.</b> Broker pool accounts no longer hold pay-out shares overnight. Shares not paid for still go to the client's account, under an \"unpaid\" pledge in the broker's favour, released on payment within five trading days or sold after notice.</p> <h3>The United States moves to T+1, 28 May 2024</h3> <p><b>What happened.</b> The SEC's rule of 15 February 2023, effective 5 May 2023, required compliance with T+1 from 28 May 2024. <b>Why.</b> The rule says a shorter cycle should reduce exposure to credit, market and liquidity risk. <b>What changed after.</b> The world's largest equity market now settles on the same cycle that India had completed more than a year earlier, after its own steps towards T+3, begun in 1993, and to T+2 in 2017.</p>"
+   "lead": "SEBI's confirmatory order of 24 November 2020 records that Karvy Stock Broking had pledged clients' securities without authority and that NSDL moved shares to 82,559 fully paid clients; about ₹2,300 crore of 2.35 lakh investors' assets had been settled by November 2020.",
+   "body_html": "<h3>Karvy Stock Broking, 2019 to 2020: client shares pledged without authority</h3> <p><b>What happened.</b> SEBI's confirmatory order of 24 November 2020 records that an ex parte ad interim order of 22 November 2019 barred Karvy Stock Broking Limited (KSBL) from taking new clients and directed NSDL and CDSL not to act on instructions given by KSBL under its clients' powers of attorney; FinLit has not opened the orders of 2019 that it records. The same order records that NSDL's press release of 2 December 2019 stated that, under SEBI's orders of 22 and 29 November 2019, NSDL had transferred securities from KSBL's account to 82,559 clients who had paid in full. On 17 November 2020 NSE told SEBI that funds and securities worth ₹2,300 crore belonging to about 2.35 lakh KSBL investors had been settled. SEBI's confirmatory order records that a committee of NSE (the MCSGFC) decided by an order of 23 November 2020 that KSBL be expelled from membership, and SEBI's order of 31 May 2023 records that BSE declared KSBL a defaulter and expelled it on 24 November 2020; FinLit has not opened the exchanges' own orders. SEBI's final order of 28 April 2023 barred KSBL and its promoter and managing director Comandur Parthasarathy from the securities market for seven years, fined them ₹13 crore and ₹8 crore in all, and directed Karvy Realty and Karvy Capital to return the funds moved to them. SEBI cancelled KSBL's broker registration on 31 May 2023, and the last deadline SEBI announced for investors' claims to NSE was 31 March 2026. The confirmatory order records that KSBL's appeal to the Securities Appellate Tribunal against the order of 29 November 2019 was dismissed as not pressed on 11 February 2020, and the final order records that KSBL did not appeal the confirmatory order. A corrigendum of 19 June 2023 to the final order explains that, if Karvy Realty and Karvy Capital do not return the funds, NSE is to take steps in accordance with law to recover the money from their assets. FinLit has not found whether the final order or the cancellation order was appealed. SEBI's listing for the matter, read on 24 December 2026, showed no appeal order against either, and the tribunal's site could not be read that day.</p> <p><b>Why.</b> SEBI's confirmatory order of 24 November 2020 records that the interim order was passed because KSBL had pledged clients' securities without authority. The confirmatory order records that the interim order, besides barring new clients, directed NSDL and CDSL not to act on instructions KSBL gave under its clients' powers of attorney, \"in order to prevent further misuse of clients' securities by KSBL\".</p> <p><b>What changed after.</b> A series of rules closed each route. From 1 June 2020 client securities could be given as margin only by a margin pledge that stays visible in the client's account, and title transfer to the broker was banned. The power of attorney was replaced by the narrower DDPI from 1 September 2022. The block mechanism for early pay-in became mandatory from 14 November 2022, so shares sold early stay in the client's account until settlement. From 25 November 2022 depositories began checking every pay-in against the clearing corporation's client-level obligation. From 14 October 2024 shares bought are paid out directly into the client's demat account. The circulars read for this document do not themselves name the Karvy case as their reason, so the link is the order of events, not a stated cause.</p> <h3>India completes T+1, 27 January 2023</h3> <p><b>What happened.</b> SEBI's circular of 7 September 2021 allowed exchanges to offer T+1 on any scrip from 1 January 2022. The exchanges, clearing corporations and depositories agreed a joint roadmap, announced on 8 November 2021, under which the bottom 100 stocks by market capitalisation moved to T+1 from 25 February 2022, followed by the rest in batches. The move was fully implemented on 27 January 2023.</p> <p><b>Why.</b> SEBI's circular of 7 September 2021, as consolidated in the master circular for depositories, records that SEBI had been receiving requests from various stakeholders to shorten the settlement cycle further; after discussions with the exchanges, clearing corporations and depositories it let exchanges offer either T+1 or T+2. The market institutions then agreed a joint roadmap to move stocks in batches.</p> <p><b>What changed after.</b> Pay-in and pay-out both now fall on T+1. The T+2 cycle was discontinued, and SEBI's consultation of 6 August 2026 proposes deleting the switching provisions that the transition needed. An optional T+0 cycle followed on 28 March 2024.</p> <h3>Optional T+0, March 2024 onward: a slow expansion</h3> <p><b>What happened.</b> T+0 began as a beta on 28 March 2024 for 25 scrips and a limited number of brokers, open only to clients without custodians. From 31 January 2025 it was extended to the top 500 scrips, added 100 at a time each month on top of the 25 beta scrips, and opened to all brokers. SEBI then required qualified stock brokers to build T+0 systems; that deadline moved to 1 November 2025 and, by a circular of 30 October 2025, was extended again with further guidance to come.</p> <p><b>Why.</b> SEBI cited cost and time efficiency, transparency of charges and stronger risk management at clearing corporations.</p> <p><b>What changed after.</b> T+0 remains optional, alongside T+1, with no netting between the two. No circular on instant settlement is confirmed: SEBI's circulars listing, read on 24 December 2026, shows none from 27 October to 23 December 2026, and FinLit has not checked earlier months that way.</p> <h3>Direct pay-out of securities, 14 October 2024</h3> <p><b>What happened.</b> Clearing corporations began crediting bought shares straight into each client's demat account. Securities pay-out moved from 1:30 PM to 3:30 PM so that clients receive shares on settlement day itself, instead of one working day after the broker received them.</p> <p><b>Why.</b> SEBI's circular of 5 June 2024 states the purpose as protecting clients' securities from misuse.</p> <p><b>What changed after.</b> Broker pool accounts no longer hold pay-out shares overnight. Shares not paid for still go to the client's account, under an \"unpaid\" pledge in the broker's favour, released on payment within five trading days or sold after notice.</p> <h3>The United States moves to T+1, 28 May 2024</h3> <p><b>What happened.</b> The SEC's rule of 15 February 2023, effective 5 May 2023, required compliance with T+1 from 28 May 2024. <b>Why.</b> The rule says a shorter cycle should reduce exposure to credit, market and liquidity risk. <b>What changed after.</b> The world's largest equity market now settles on the same cycle that India had completed more than a year earlier, after its own steps towards T+3, begun in 1993, and to T+2 in 2017.</p>"
   },
   {
    "key": "impact",
@@ -392,7 +392,7 @@
    "id": "s35",
    "publisher": "SEBI",
    "document": "Confirmatory order in the matter of Karvy Stock Broking Limited, WTM/AB/SEBI/MIRSD/HO/17/2020",
-   "section": "Paras 1, 3, 5, 26, 27, 28; 'Date: November 24, 2020'",
+   "section": "Paras 1, 3, 5, 9, 26, 27, 28, 29; 'Date: November 24, 2020'",
    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2020/1606225007513.pdf",
    "published": "2020-11-24",
    "read": "2026-12-24"
@@ -563,7 +563,7 @@
    "id": "s62",
    "publisher": "SEBI",
    "document": "Final Order WTM/SM/MIRSD/MIRSD-SEC-4/26042/2023-24 in the matter of Karvy Stock Broking Limited",
-   "section": "paras 135-138 (printed pp. 85-87)",
+   "section": "paras 8, 11, 135-138 (printed pp. 4, 8, 85-87)",
    "url": "https://www.sebi.gov.in/enforcement/orders/apr-2023/final-order-in-the-matter-of-karvy-stock-broking-limited_70734.html",
    "published": "2023-04-28",
    "read": "2026-12-26"
@@ -585,6 +585,15 @@
    "url": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2025/extension-of-deadline-for-filing-claims-in-the-matter-of-karvy-stock-broking-limited_98271.html",
    "published": "2025-12-09",
    "read": "2026-12-26"
+  },
+  {
+   "id": "s65",
+   "publisher": "SEBI",
+   "document": "Corrigendum WTM/SM/MIRSD/MIRSD-SEC-4/26042A/2023-24 to the final order dated April 28, 2023 in the matter of Karvy Stock Broking Limited",
+   "section": "paras 4-5; 'June 19, 2023'",
+   "url": "https://www.sebi.gov.in/enforcement/orders/jun-2023/corrigendum-to-final-order-in-the-matter-of-karvy-stock-broking-limited_72789.html",
+   "published": "2023-06-19",
+   "read": "2026-12-24"
   }
  ],
  "facts": [
@@ -1418,7 +1427,7 @@
   },
   {
    "id": "f100",
-   "text": "SEBI's ex parte ad interim order dated November 22, 2019 barred Karvy Stock Broking Limited from taking new clients and directed NSDL and CDSL not to act on instructions given by KSBL under clients' powers of attorney.",
+   "text": "SEBI's confirmatory order of November 24, 2020 records that its ex parte ad interim order dated November 22, 2019 barred Karvy Stock Broking Limited from taking new clients and directed NSDL and CDSL not to act on instructions given by KSBL under clients' powers of attorney (the 2019 order was not opened).",
    "value": null,
    "unit": null,
    "source": "s35",
@@ -1427,7 +1436,7 @@
   },
   {
    "id": "f101",
-   "text": "Pursuant to SEBI's orders dated November 22, 2019 and November 29, 2019, NSDL transferred securities from KSBL's account to 82,559 clients who had paid in full (NSDL press release of December 02, 2019, as recorded in the SEBI order).",
+   "text": "SEBI's confirmatory order of November 24, 2020 records that NSDL's press release of December 02, 2019 stated that, pursuant to SEBI's orders dated November 22, 2019 and November 29, 2019, NSDL transferred securities from KSBL's account to 82,559 clients who had paid in full (the 2019 orders and the release were not opened).",
    "value": 82559,
    "unit": "clients",
    "source": "s35",
@@ -1445,7 +1454,7 @@
   },
   {
    "id": "f103",
-   "text": "NSE's MCSGFC by order dated November 23, 2020 expelled KSBL from NSE membership; SEBI's November 24, 2020 order records that the ex parte order was passed because KSBL had unauthorisedly pledged clients' securities.",
+   "text": "SEBI's November 24, 2020 order records that NSE's MCSGFC by order dated November 23, 2020 decided that KSBL be expelled from NSE membership (the NSE order was not opened), and that the ex parte order was passed because KSBL had unauthorisedly pledged clients' securities.",
    "value": null,
    "unit": null,
    "source": "s35",
@@ -1661,7 +1670,7 @@
   },
   {
    "id": "f128",
-   "text": "SEBI cancelled the Certificate of Registration of Karvy Stock Broking Ltd. (INZ000172733) by order of May 31, 2023; the order records that KSBL was declared a defaulter and expelled by BSE on November 24, 2020, and by NSE on November 23, 2020.",
+   "text": "SEBI cancelled the Certificate of Registration of Karvy Stock Broking Ltd. (INZ000172733) by order of May 31, 2023; the order records that KSBL was declared a defaulter and expelled by BSE on November 24, 2020, and by NSE on November 23, 2020 (the exchanges' orders were not opened).",
    "value": null,
    "unit": null,
    "source": "s63",
@@ -1676,6 +1685,15 @@
    "source": "s64",
    "locator": "full text",
    "as_of": "2025-12-09"
+  },
+  {
+   "id": "f130",
+   "text": "A corrigendum of June 19, 2023 to SEBI's final order of April 28, 2023 in the matter of Karvy Stock Broking Limited states that, if Karvy Realty and Karvy Capital do not return the funds, NSE shall initiate necessary steps in accordance with law to recover the money from their assets.",
+   "value": null,
+   "unit": null,
+   "source": "s65",
+   "locator": "paras 4-5",
+   "as_of": "2023-06-19"
   }
  ],
  "calcs": [
@@ -1918,7 +1936,7 @@
   {
    "id": "r17",
    "rule": "T+1 rolling settlement applies to all scrips; the phased move is complete.",
-   "instrument": "Joint roadmap of the exchanges, clearing corporations and depositories under the circular of 7 September 2021",
+   "instrument": "Joint roadmap of the exchanges, clearing corporations and depositories under the circular of 7 September 2021; now SEBI Master Circular for Stock Exchanges and Clearing Corporations of 30 December 2024, Chapter 3 paras 1.2 and 1.4",
    "effective": "2023-01-27",
    "source": "s5",
    "applies_to": "stock exchanges, clearing corporations and investors trading in equity scrips"
@@ -1926,7 +1944,7 @@
   {
    "id": "r18",
    "rule": "Optional T+0 beta: a limited set of scrips and brokers, one session from 9:15 AM to 1:30 PM, a band around the T+1 price, no netting with T+1.",
-   "instrument": "SEBI/HO/MRD/MRD-PoD-3/P/CIR/2024/20",
+   "instrument": "SEBI/HO/MRD/MRD-PoD-3/P/CIR/2024/20; now SEBI Master Circular for Stock Exchanges and Clearing Corporations of 30 December 2024, Chapter 3 para 1.3 (as first set; extended by circular 2024/172)",
    "effective": "2024-03-28",
    "source": "s5",
    "applies_to": "scrips and stock brokers in the optional T+0 segment"
@@ -2061,7 +2079,7 @@
   {
    "id": "r34",
    "rule": "In force under SEBI's circular of 9 December 2020, phase 1 within six months of it: e-voting through a single login via the depository or DP for individual demat holders.",
-   "instrument": "SEBI/HO/CFD/CMD/CIR/P/2020/242",
+   "instrument": "SEBI/HO/CFD/CMD/CIR/P/2020/242; now LODR Master Circular of 30 January 2026 (3762/2026), Section VI-C",
    "effective": "2020-12-09",
    "source": "s16",
    "applies_to": "individual shareholders holding securities in demat form, listed companies, depositories and participants",
@@ -2094,7 +2112,7 @@
   {
    "id": "r38",
    "rule": "Charges of exchanges, clearing corporations and depositories are uniform and equal for all members instead of slab-wise, and are recovered from clients 'true to label': the amount charged to the client is the amount the institution receives.",
-   "instrument": "SEBI circular SEBI/HO/MRD/TPD-1/P/CIR/2024/92, paras 5 and 7",
+   "instrument": "SEBI circular SEBI/HO/MRD/TPD-1/P/CIR/2024/92, paras 5 and 7; now SEBI Master Circular for Stock Exchanges and Clearing Corporations of 30 December 2024, Chapter 1 (its Schedule I, Chapter 1, item 95 rescinds this circular)",
    "effective": "2024-10-01",
    "source": "s58",
    "applies_to": "stock exchanges, clearing corporations, depositories and their members and clients"
