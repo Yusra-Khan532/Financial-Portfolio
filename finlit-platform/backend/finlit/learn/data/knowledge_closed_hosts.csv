@@ -57,9 +57,10 @@ host,nber.org,2026-12-26,"403 on www.nber.org at 20:54 UTC on 26 Dec 2026; confe
 host,kotakmf.com,2026-12-26,403 at 20:45 UTC on 26 Dec 2026
 host,invescomutualfund.com,2026-12-27,403 at 05:52 UTC on 27 Dec 2026
 host,data.worldbank.org,2026-12-27,403 at 06:15 UTC on 27 Dec 2026
-host,api.worldbank.org,2026-12-27,"The same World Bank data as data.worldbank.org, which refused at 06:15 UTC on 27 Dec 2026: the same organisation's other door"
+host,api.worldbank.org,2026-12-27,"The same World Bank data as data.worldbank.org, which refused at 06:15 UTC on 27 Dec 2026: the same organisation's other door, closed after 06:15 (ruled 27 Dec 2026)"
 standing,https://vatseelabs-s3.kotakmf.com/FormsDownloads/Removal-of-subscription-limits-in-Kotak-Smallcap-Fund/,2026-12-27,"K043 s54: read on 24 Dec 2026, before kotakmf.com's first refusal (26 Dec, 20:45 UTC)"
 standing,https://www.kotakmf.com/mutual-funds/tax-saver-funds/kotak-elss-tax-saver-fund/dir-g,2026-12-27,"K045 s21: read at 21:58 UTC on 24 Dec 2026, before kotakmf.com's first refusal (26 Dec, 20:45 UTC)"
 standing,https://www.invescomutualfund.com/docs/default-source/presentations-pdf/invesco-india-small-cap-fund---april-2026.pdf,2026-12-27,"K043 s58: read on 24 Dec 2026, before invescomutualfund.com's first refusal (27 Dec, 05:52 UTC)"
 standing,https://www.invescomutualfund.com/docs/default-source/factsheet/invesco-mf-factsheet-november-2026,2026-12-27,"K047, K051 to K056: the factsheet read at 21:23 UTC on 26 Dec 2026, before invescomutualfund.com's first refusal (27 Dec, 05:52 UTC)"
 standing,https://www.invescomutualfund.com/docs/default-source/presentations-pdf/invesco-india-contra-fund---jul-26.pdf,2026-12-27,"K047 icp: read at 21:23 UTC on 26 Dec 2026, before invescomutualfund.com's first refusal (27 Dec, 05:52 UTC)"
+host,ccilindia.com,2026-12-27,403 on www.ccilindia.com at 08:43:53 UTC on 27 Dec 2026
