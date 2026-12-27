@@ -4400,7 +4400,7 @@
    "instrument": "Master Circular HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026, para 3.8.1 item 6; first set by SEBI/HO/IMD/DF3/CIR/P/2020/228",
    "effective": "2020-11-06",
    "source": "s6",
-   "effective_basis": "start",
+   "effective_basis": "issue",
    "applies_to": "open-ended equity schemes in the Flexi Cap Fund category",
    "start_read": "circular of 6 November 2020, para 6, page 2: 'Scheme under the aforesaid mentioned new category can be launched with effect from the date of this circular.'"
   },
@@ -4410,7 +4410,7 @@
    "instrument": "Master Circular HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026, paras 3.7.2 and 3.8.1 note (c); first set by HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026",
    "effective": "2026-02-26",
    "source": "s2",
-   "effective_basis": "start",
+   "effective_basis": "issue",
    "applies_to": "schemes in the equity category, for the part not invested in their core asset classes",
    "start_read": "circular of 26 February 2026, para 3, page 12; date on page 1: 'This circular shall come into force with effect from the date of this circular.'"
   },
@@ -4428,7 +4428,7 @@
    "instrument": "Master Circular HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026, para 3.8.9; first set by HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026",
    "effective": "2026-02-26",
    "source": "s2",
-   "effective_basis": "start",
+   "effective_basis": "issue",
    "applies_to": "existing schemes modified to bring them in line with the revised scheme categories",
    "start_read": "circular of 26 February 2026, para 3, page 12; date on page 1: 'This circular shall come into force with effect from the date of this circular.'"
   },
@@ -4447,7 +4447,7 @@
    "instrument": "Circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026; now Master Circular HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026, para 3.8.7",
    "effective": "2026-02-26",
    "source": "s2",
-   "effective_basis": "start",
+   "effective_basis": "issue",
    "applies_to": "names of schemes in SEBI's scheme categories, across mutual funds, existing schemes included",
    "start_read": "circular of 26 February 2026, para 3, page 12; date on page 1: 'This circular shall come into force with effect from the date of this circular.'"
   },
@@ -4472,7 +4472,7 @@
   {
    "id": "r18",
    "rule": "Newly listed companies are classed monthly by AMFI against the values at rank 100 and rank 250 of its last half-yearly list.",
-   "instrument": "SEBI letter SEBI/HO/OW/IMD-II/DOF3/P/2022/4419 of 2 February 2022 (policy letters, item 71); now Master Circular para 3.9.4",
+   "instrument": "SEBI letter SEBI/HO/OW/IMD-II/DOF3/P/2022/4419 of 2 February 2022 (policy letters, item 71); now Master Circular of 20 March 2026, para 3.9.4",
    "effective": "2022-03-01",
    "source": "s83",
    "effective_basis": "start",
@@ -4547,7 +4547,7 @@
    "instrument": "Master Circular HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026, para 3.8.10 and Annexure 1A, and para 3.8.9 (date for existing schemes); first set by HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026",
    "effective": "2026-02-26",
    "source": "s2",
-   "effective_basis": "start",
+   "effective_basis": "issue",
    "other_dates": "26 August 2026 is the deadline for existing schemes, not a second start",
    "applies_to": "mutual funds, for their equity, debt and hybrid schemes, each compared with the others of its own kind",
    "start_read": "circular of 26 February 2026, para 3, page 12; date on page 1: 'This circular shall come into force with effect from the date of this circular.'"
@@ -4555,7 +4555,7 @@
   {
    "id": "r14",
    "rule": "REIT units count as equity related instruments for mutual funds from 1 January 2026.",
-   "instrument": "Circular HO/24/13/12(1)2025-IMD-POD-2/I/157/2025 of 28 November 2025, para 1(a); now Master Circular para 13.13",
+   "instrument": "Circular HO/24/13/12(1)2025-IMD-POD-2/I/157/2025 of 28 November 2025, para 1(a); now Master Circular of 20 March 2026, para 13.13.1",
    "effective": "2026-01-01",
    "source": "s10",
    "effective_basis": "start",
@@ -4583,7 +4583,7 @@
   {
    "id": "r16",
    "rule": "Every scheme except close-ended and interval schemes is stress tested inside the fund house at least monthly; the results may be placed before the trustees every quarter.",
-   "instrument": "Circular SEBI/HO/IMD/IMD-1 DOF2/P/CIR/2021/630 of 27 September 2021, Annexure A; start moved to 1 April 2022 by circular SEBI/HO/IMD/DF2/CIR/P/2021/683 of 10 December 2021, para 3.2; now Master Circular Annexure 4, para 2.3.2.1(iii)",
+   "instrument": "Circular SEBI/HO/IMD/IMD-1 DOF2/P/CIR/2021/630 of 27 September 2021, Annexure A; start moved to 1 April 2022 by circular SEBI/HO/IMD/DF2/CIR/P/2021/683 of 10 December 2021, para 3.2; now Master Circular of 20 March 2026, Annexure 4, para 2.3.2.1(iii)",
    "effective": "2022-04-01",
    "source": "s86",
    "effective_basis": "start",
