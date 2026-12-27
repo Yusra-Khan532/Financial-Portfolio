@@ -217,11 +217,11 @@ def test_every_question_is_read_for_its_type(q, named, page, kinds):
 def test_the_note_and_the_instructions_name_the_order_and_the_prose_rule():
     note = routing.note(["company"])
     assert note.index("investor presentation") < note.index("results") < note.index("earnings calls") < note.index("news") < note.index("company report")
-    assert "Moneycontrol" in note and "Search only these sites: put site: and one of them in the query" in note   # task #349: guidance, not allowed_domains
+    assert "Moneycontrol" not in note and "Search only these sites" not in note       # WRITER PR 2: no web search, so no sites to keep to
     assert routing.web_domains(["company", "financials"]) == routing.COMPANY_SITES          # still one kind: the company
     assert routing.web_domains(["company", "economy"]) is None                              # two kinds: an open search
     s = service.SYSTEM
-    for must in ("(1) the company's investor presentation, (2) its results", "(3) its earnings calls", "(4) news and the web pages",
+    for must in ("(1) the company's investor presentation, (2) its results", "(3) its earnings calls", "(4) the filings and news FinLit keeps",
                  "(5) FinLit's company report", "(6) any other FinLit page", "Then numbered sections", "ends with its source in square brackets",
                  "Every point that carries a figure ends with its source", "Never send the member to \"go and check\"", "only a covering letter"):
         assert must in s, must
@@ -271,10 +271,11 @@ async def test_the_pricol_failure_the_search_never_carries_a_kept_to_site_list_a
     c = PickyClient("domains")
     res, _ = await run(c)
     assert res["text"].startswith("Pricol's Q2 FY27 presentation") and res["stop"] == "end_turn" and len(c.calls) == 1
-    assert not c.calls[0]["tools"][-1].get("allowed_domains") and "Search only these sites" in c.calls[0]["messages"][0]["content"]
+    assert not any(t.get("allowed_domains") for t in c.calls[0]["tools"]) and "Search only these sites" not in c.calls[0]["messages"][0]["content"]
 
 
-async def test_a_refused_web_search_is_dropped_and_the_answer_written_from_what_was_read():
+async def test_a_refused_web_search_is_dropped_and_the_answer_written_from_what_was_read(monkeypatch):
+    monkeypatch.setattr(T, "WEB_ON", True)       # WRITER PR 2: the web is off; the refusal path is kept for when it is turned back on
     c = PickyClient("web")
     res, _ = await run(c)
     assert res["text"] and len(c.calls) == 2 and not any(t.get("name") == "web_search" for t in c.calls[1]["tools"])
@@ -349,7 +350,9 @@ async def test_the_company_list_failing_never_fails_the_answer_and_an_unknown_co
 
 @pg
 async def test_the_pricol_question_end_to_end_answers_even_when_the_provider_refuses_the_kept_to_search(app):  # noqa: F811
-    client = PickyClient("domains", "Pricol's results (filed 5 Nov 2026) show ...")
+    # WRITER PR 2 (the coordinator, 27 Dec 2026): the writer check cuts a sentence nothing FinLit read holds, so the scripted reply states
+    # what this answer's reads hold (FinLit's note: no company documents for PRICOLLTD yet); the old reply's date is in no read (pinned below)
+    client = PickyClient("domains", "Pricol's results: FinLit holds no company documents for PRICOLLTD yet.")
     enable(app, client)
     m = await signed_in(app, "pricol254@example.com", plan="gold")
     r, ev = await ask(m, "what is issue with pricol")
@@ -436,3 +439,14 @@ async def test_an_empty_parse_is_not_written_by_the_read_either(exchange, monkey
     P._texts.clear()
     await read_results()
     assert kept == [RESULTS_LINK]
+
+
+@pg
+async def test_the_old_pricol_reply_with_a_date_nothing_read_holds_is_cut(app):  # noqa: F811
+    # WRITER PR 2: the reply the test above used before the writer check; its filing date is in none of this answer's reads
+    client = PickyClient("domains", "Pricol's results (filed 5 Nov 2026) show ...")
+    enable(app, client)
+    m = await signed_in(app, "pricol254b@example.com", plan="gold")
+    r, ev = await ask(m, "what is issue with pricol")
+    assert r.status_code == 200 and ev[-1][0] == "done"
+    assert not any(e in ("text", "replace") and "5 Nov 2026" in d["text"] for e, d in ev)

@@ -83,7 +83,7 @@ NOTES = {
                  "the question needs, usually 3 to 6, each with 2 to 5 points; a point may be one or two sentences when the reason behind a figure "
                  "matters. About 250 to 600 words. A table when you give the same figures for three or more periods or two or more companies."),
     "deep": ("Answer level: Detailed. " + _PLAN + " Read more than usual: the company card, the financials over several years and the latest "
-             "quarter, the latest results filing, presentation or call, and the web for what FinLit does not hold. Write: one lead line; then "
+             "quarter, the latest results filing, presentation or call; name what FinLit does not hold. Write: one lead line; then "
              "\"Key takeaways\" as 3 to 5 points; then numbered sections that cover everything a careful analyst would (for a company: the "
              "business and what drives it, growth over 3 to 5 years and the latest quarter, profitability and returns, balance sheet and cash "
              "flow, valuation against its own history and peers, what management said against what it delivered, risks, and what to watch next; "

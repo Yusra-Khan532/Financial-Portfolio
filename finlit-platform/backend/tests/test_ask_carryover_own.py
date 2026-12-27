@@ -4,9 +4,11 @@ The four chats word for word (B3's M9 set, ask/iris_h2h.json), and as many quest
 with no history, a question that stands alone, the member's saved lists. Two companies and "its": asked back once."""
 from __future__ import annotations
 
+import json
+
 import pytest
 
-from finlit.ask import carryover as K, companies as C, explain
+from finlit.ask import api as ask_api, carryover as K, companies as C, explain
 
 ROWS = [["DIXON", "Dixon Technologies (India) Ltd"], ["AMBER", "Amber Enterprises India Ltd"], ["HDFCBANK", "HDFC Bank Ltd"],
         ["INFY", "Infosys Ltd"], ["ITC", "ITC Ltd"], ["TCS", "Tata Consultancy Services Ltd"]]
@@ -325,7 +327,19 @@ async def test_detailed_a_second_question_with_the_writer_able_gets_the_written_
     seen = _cards(monkeypatch)
     monkeypatch.setattr(C, "load", lambda gw: _index())
     monkeypatch.setenv(explain.ENV, "on")
-    enable(app, FakeClient([{"text": ["TCS's P/E was 29.4x on 18 Dec 2026, against 31.0x a year earlier [ratios]."]}]))
+    # WRITER #2724 (the coordinator, 27 Dec 2026): the writer check passes no figure the evidence does not hold, so the scripted writer first
+    # reads the ratios that hold its P/E (29.4x, and 31.0x a year earlier), as a real answer would; every assertion below is as it was
+    real = ask_api.tools.run
+
+    async def run(gw, name, args):
+        if name != "get_ratios":
+            return await real(gw, name, args)
+        data = {"symbol": "TCS", "name": "Tata Consultancy Services", "pe": [{"date": "2026-12-18", "value": 29.4}, {"date": "2025-12-18", "value": 31.0}],
+                "text": "TCS: P/E 29.4x on 18 Dec 2026; P/E 31.0x on 18 Dec 2025."}
+        return {"text": json.dumps({"tool": name, "data": data}), "error": False}
+    monkeypatch.setattr(ask_api.tools, "run", run)
+    enable(app, FakeClient([{"tools": [("get_ratios", {"symbol": "TCS"})]},
+                            {"text": ["TCS's P/E was 29.4x on 18 Dec 2026, against 31.0x a year earlier [ratios]."]}]))
     m = await signed_in(app, "carry12@example.com", plan="gold")
     r, ev = await ask(m, "What is TCS's P/E?", depth="deep", history=_hist(("What is ROE?", "ROE is profit over shareholders' equity.")))
     assert seen == [] and _done(ev).get("engine") not in ("card", "finlit-data", "clarify")

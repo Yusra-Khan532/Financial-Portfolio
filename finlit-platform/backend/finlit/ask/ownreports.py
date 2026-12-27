@@ -141,9 +141,8 @@ COMPANY_HINT = re.compile(r"\b(?:ltd|limited|inc)\b", re.I)
 NOTE = ("FinLit's own report first (task #868): the question is about {name}. FinLit's Learn doc on it was read before you started (read_finlit_page, "
         "{slug}): its sections, the parts of its Full report that answer the question and its KPI table from the companies' filings. Take the "
         "industry's combined figures, its peer tables and its KPI rows from there, citing the doc, the section and the as-of date, and say which "
-        "companies a sum covers. For a figure or a reason, the companies' own filings and FinLit's results data come before press reports; search "
-        "the web only for what that doc and the filings do not hold, name each such source, and never write about what could not be checked in "
-        "the first person.")
+        "companies a sum covers. For a figure or a reason, the companies' own filings and FinLit's results data come before press reports; name what that doc and "
+        "the filings do not hold, and never write about what could not be checked in the first person.")
 
 
 def industry_of(question: str) -> Optional[Tuple[str, str]]:

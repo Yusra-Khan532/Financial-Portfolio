@@ -51,7 +51,8 @@ def definitions() -> List[Dict[str, Any]]:
     for d in T.definitions(account=False):     # WRITER W1b: no account tools for an outside writer
         if "input_schema" in d:
             out.append({"type": "function", "name": d["name"], "description": d["description"], "parameters": d["input_schema"], "strict": False})
-    out.append({"type": "web_search", "user_location": {"type": "approximate", "country": "IN", "timezone": "Asia/Kolkata"}})
+    if T.WEB_ON:                               # WRITER PR 2: off (tools.WEB_ON)
+        out.append({"type": "web_search", "user_location": {"type": "approximate", "country": "IN", "timezone": "Asia/Kolkata"}})
     return out
 
 

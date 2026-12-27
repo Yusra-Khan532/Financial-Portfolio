@@ -3,7 +3,7 @@ FinLit AI took FY21 EPS of Rs 36.33 (already bonus-adjusted in FinLit's annual f
 
 What should happen: the financials tool says per-share figures are already adjusted for splits and bonuses, the model never re-adjusts them, and
 any CAGR is recomputed from the tool's own numbers before the answer is sent (ask/growth.py, ask/api.growth_checked)."""
-from types import SimpleNamespace as NS
+import dataclasses
 
 from finlit.ask import notes, growth, service
 from finlit.ask import tools as T
@@ -80,7 +80,8 @@ def fake_financials(monkeypatch, seen):
     async def handler(gw, a):
         seen.append(a)
         return Out({"symbol": a["symbol"], **FIN})
-    monkeypatch.setitem(T.BY_NAME, "get_financials", NS(handler=handler))
+    # the real tool with its handler replaced (a bare namespace has no listing, so the tool failed and the answer never had the figures)
+    monkeypatch.setitem(T.BY_NAME, "get_financials", dataclasses.replace(T.BY_NAME["get_financials"], handler=handler))
 
 
 @pg

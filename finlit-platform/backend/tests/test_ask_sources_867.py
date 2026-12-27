@@ -49,7 +49,9 @@ def test_every_kind_of_competitor_credit_and_link_goes():
         assert shape.competitors(t) == t
 
 
-def test_the_web_search_never_reads_a_competitor_and_the_tool_list_stays_one_cache_entry():
+def test_the_web_search_never_reads_a_competitor_and_the_tool_list_stays_one_cache_entry(monkeypatch):
+    assert not any(d.get("name") == "web_search" for d in tools.definitions(world=False))    # WRITER PR 2: off; when turned back on it still blocks competitors
+    monkeypatch.setattr(tools, "WEB_ON", True)
     web = [d for d in tools.definitions(world=False) if d.get("name") == "web_search"][0]
     assert web["blocked_domains"] == tools.COMPETITOR_DOMAINS and "multibagg.ai" in web["blocked_domains"] and "allowed_domains" not in web
     assert tools.definitions(world=False) == tools.definitions(world=False)                   # byte for byte the same for every question

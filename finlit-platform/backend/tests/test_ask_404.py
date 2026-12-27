@@ -20,9 +20,14 @@ OLD = """1. Overall
 4. Weighs on it
 - **Valuation 49.9 (Weak)**: The share price looks high against its earnings and its own history."""
 
-STANCE = ("The business is on firm footing: borrowing is under control, interest is well covered and profits turn into cash. Growth is the soft "
-          "spot, with sales rising steadily quarter to quarter but slowly over five years. The share price already asks a lot of those earnings "
-          "against its own history, while the share itself has traded calmly. The longer price trend is down and recent weeks have only gone sideways.")
+# WRITER PR 2 (the coordinator, 27 Dec 2026): a summary of FinLit's own card adds no judgement the card does not make ("on firm footing",
+# "asks a lot"), so the stance is the card's own conclusions in plain words; the old one is pinned as cut below
+STANCE = ("Borrowing is under control, interest is well covered and profits are backed by cash. Sales and profit have grown steadily, with sound "
+          "margins. The share price looks modest against its earnings and its own history. The share price has moved calmly, with smaller falls, "
+          "ample trading and few pledged shares.")
+OLD_STANCE = ("The business is on firm footing: borrowing is under control, interest is well covered and profits turn into cash. Growth is the soft "
+              "spot, with sales rising steadily quarter to quarter but slowly over five years. The share price already asks a lot of those earnings "
+              "against its own history, while the share itself has traded calmly. The longer price trend is down and recent weeks have only gone sideways.")
 
 
 def test_the_teams_picture_is_refused_and_a_real_stance_passes():
@@ -96,3 +101,17 @@ async def test_a_member_who_had_the_old_form_today_gets_the_new_form_without_usi
     assert r.status_code == 200 and ev[-1][0] == "done" and len(client.calls) == 1
     assert (await m.get("/api/ask/quota")).json()["summary"]["used"] == 0
     assert quota.month_of()                                                                   # the month's count is untouched
+
+
+@pg
+async def test_a_summary_whose_every_line_adds_a_judgement_falls_back_to_the_card_s_own_text(app):
+    # WRITER PR 2 (the coordinator, 27 Dec 2026): the old stance adds judgements the card does not make; a summary that loses its lines is never
+    # shown empty or half: the card's own text (FinLit's composer, from what was read) answers
+    await store_prism(app)
+    enable(app, FakeClient([{"text": [OLD_STANCE]}, {"text": [OLD_STANCE]}]))
+    m = await signed_in(app, "st404c@example.com", plan="gold")
+    r, ev = await summary(m)
+    assert r.status_code == 200 and ev[-1][0] == "done"
+    shown = ([d["text"] for e, d in ev if e == "replace"] or ["".join(d["text"] for e, d in ev if e == "text")])[-1]
+    assert shown.strip() and "firm footing" not in shown and "asks a lot" not in shown
+    assert "85.4" in shown or "Strong" in shown or "FinLit Prism" in shown       # the card's own figures and words

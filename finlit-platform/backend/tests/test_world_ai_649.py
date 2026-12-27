@@ -129,8 +129,8 @@ def test_the_tool_list_has_the_desk_tools_only_while_the_desk_is_open():
     assert T.definitions() == closed                                     # no member answered yet: the desk's tools are not offered
     assert hashlib.sha256(json.dumps(closed, ensure_ascii=False, sort_keys=True).encode()).hexdigest() == TOOLS_SHA256   # byte for byte the old list
     names = [d["name"] for d in opened]
-    assert names[:len(closed) - 1] == [d["name"] for d in closed][:-1] and names[-1] == "web_search"
-    assert names[len(closed) - 1:-1] == [t.name for t in W.TOOLS] and len(W.TOOLS) == 7
+    assert names[:len(closed)] == [d["name"] for d in closed] and "web_search" not in names     # WRITER PR 2: no web search, so the desk's come last
+    assert names[len(closed):] == [t.name for t in W.TOOLS] and len(W.TOOLS) == 7
     assert not any(n in W.NAMES for n in (d["name"] for d in closed))
     token = W.OPEN.set(True)
     try:
@@ -144,7 +144,7 @@ def test_the_tool_list_has_the_desk_tools_only_while_the_desk_is_open():
     assert hashlib.sha256(json.dumps(opened, ensure_ascii=False, sort_keys=True).encode()).hexdigest() == OPEN_SHA256
 
 
-OPEN_SHA256 = "f09aada05269f4e0680fe76db6e14b2b7fb2aa3ec9a97e0cc2f4ab169d37694a"   # task #882 (23 Dec 2026, merged over main): get_earnings_calls after get_official_monthly_data, before screen_shareholding (a company's earnings calls, their filings and the stored call summary; plan A8; checked: the list without it hashes to f2853cd7…, main's); was f2853cd7…, from task #884 (23 Dec 2026, merged over main): get_trade_policy (DGFT's trade-policy notices; checked: the list without it hashes to ab7d00b1…, main's); was ab7d00b1…, from task #842 (21 Dec 2026): get_insider_trades and get_official_monthly_data, after get_unlisted_company (checked: the list without them hashes to db447c1c…); was db447c1c…, from task #806 (21 Dec 2026): get_unlisted_company (checked: the list without it hashes to af4d678e…); was af4d678e…, from task #867 point 7 (21 Dec 2026): get_my_past_chats after get_my_watchlists; was fbb5fd96…, from task #883 (21 Dec 2026): get_company_brief (was bbb772ed…); task #839 (D3, 20 Dec 2026): the company report's sections add "promises" (was 8be72fd7…); task #867 (20 Dec 2026): the web search never reads a competitor's site (blocked_domains); was 29f3b948…, from task #825 (plan A6, 18 Dec 2026): get_government_schemes before the risk tools (was 743073d6…); task #769 (18 Dec 2026): get_my_exposure after get_my_watchlists (was 6194d8ce…); task #760 (18 Dec 2026): read_finlit_page says the Learn docs answer a query with their parts too (was f1047d58…); before that, the owner (15 Dec 2026): the forecast tool says "(Platinum)", not "(Gold)" (was a7af4c40…); before that, task #719: the MCP tool descriptions say only what they return (was 391248…). Before that: the list with the desk's seven tools (task #649), on top of task #640's FinLit Learn docs in read_finlit_page (was e7966d4e…; main moved under it, 893091… → 391248…)
+OPEN_SHA256 = "e612b07c79b3223baa0f9a72645ba0f484843258345dd580e8757341dd0e6ef2"   # WRITER PR 2 (26 Dec 2026): no web search, so the desk's tools close the list (tests/test_ask_sectors.py says what else changed); was f09aada0…, from task #882 (23 Dec 2026, merged over main): get_earnings_calls after get_official_monthly_data, before screen_shareholding (a company's earnings calls, their filings and the stored call summary; plan A8; checked: the list without it hashes to f2853cd7…, main's); was f2853cd7…, from task #884 (23 Dec 2026, merged over main): get_trade_policy (DGFT's trade-policy notices; checked: the list without it hashes to ab7d00b1…, main's); was ab7d00b1…, from task #842 (21 Dec 2026): get_insider_trades and get_official_monthly_data, after get_unlisted_company (checked: the list without them hashes to db447c1c…); was db447c1c…, from task #806 (21 Dec 2026): get_unlisted_company (checked: the list without it hashes to af4d678e…); was af4d678e…, from task #867 point 7 (21 Dec 2026): get_my_past_chats after get_my_watchlists; was fbb5fd96…, from task #883 (21 Dec 2026): get_company_brief (was bbb772ed…); task #839 (D3, 20 Dec 2026): the company report's sections add "promises" (was 8be72fd7…); task #867 (20 Dec 2026): the web search never reads a competitor's site (blocked_domains); was 29f3b948…, from task #825 (plan A6, 18 Dec 2026): get_government_schemes before the risk tools (was 743073d6…); task #769 (18 Dec 2026): get_my_exposure after get_my_watchlists (was 6194d8ce…); task #760 (18 Dec 2026): read_finlit_page says the Learn docs answer a query with their parts too (was f1047d58…); before that, the owner (15 Dec 2026): the forecast tool says "(Platinum)", not "(Gold)" (was a7af4c40…); before that, task #719: the MCP tool descriptions say only what they return (was 391248…). Before that: the list with the desk's seven tools (task #649), on top of task #640's FinLit Learn docs in read_finlit_page (was e7966d4e…; main moved under it, 893091… → 391248…)
 
 
 # ------------------------------------------------------------------------------------------------ the tools, on planted routes
@@ -280,7 +280,7 @@ async def test_the_question_set_reads_the_right_desk_tools_and_answers_grounded(
         res = await service.answer(client, "test-model", gw, msgs, _quiet, prefetched=reads)
     finally:
         W.OPEN.reset(token)
-    assert [t["name"] for t in client.calls[0]["tools"]][-8:-1] == [t.name for t in W.TOOLS]       # the desk's tools were offered
+    assert [t["name"] for t in client.calls[0]["tools"]][-7:] == [t.name for t in W.TOOLS]         # the desk's tools were offered (last: no web search)
     assert any(isinstance(x["content"], str) and W.NOTE in x["content"] for x in client.calls[0]["messages"])   # and the desk's rules came with the question
     assert res["text"] == answer and W.used(res["tools"]) and W.check(res["text"]) == []            # passes the desk's wording check
     assert W.ungrounded(res["text"], [g["text"] for g in got]) == []                                  # every figure is one the desk gave
@@ -467,7 +467,7 @@ async def test_a_written_answer_that_read_the_desk_is_labelled_counted_and_check
         enable(app, client)
         r, ev = await ask(m, "Which sectors does this story reach?", page="/world/story/501")
         assert r.status_code == 200 and seen == [{"story_id": 501}]
-        assert [t["name"] for t in client.calls[0]["tools"]][-8:-1] == [t.name for t in W.TOOLS]
+        assert [t["name"] for t in client.calls[0]["tools"]][-7:] == [t.name for t in W.TOOLS]         # WRITER PR 2: last, no web search
         done = ev[-1]
         assert done[0] == "done" and done[1]["label"] == "AI-assisted · not reviewed" and {"to": "/world/story/501", "label": "Global Desk story"} in done[1]["pages"]
         assert ev[0][1]["used"] == 2

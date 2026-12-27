@@ -131,15 +131,15 @@ def test_the_other_kinds_name_their_finlit_tools_and_sites():
 def test_the_note_names_finlits_tools_first_and_the_sites_and_asks_for_site_and_date():
     n = R.note(["financials"])
     assert n.startswith("[Sources for this question") and "a company's financials: FinLit first (get_company_card, get_company_section, get_finlit_prism)" in n
-    assert "then on the web prefer Moneycontrol (moneycontrol.com)" in n and 'Search only these sites: put site: and one of them in the query (for example "site:moneycontrol.com")' in n
-    assert "Name the site and the date of every figure taken from the web." in n
+    # WRITER PR 2 (26 Dec 2026): no web search for the outside writer, so the note names FinLit's tools only: no sites, no site: scope
+    assert "on the web" not in n and "moneycontrol" not in n.lower() and "Search only these sites" not in n and "site:" not in n
     e = R.note(["economy"])
-    assert "the economy: FinLit first (get_india_economy)" in e and "Reserve Bank of India (RBI) (rbi.org.in)" in e
+    assert "the economy: FinLit first (get_india_economy)" in e and "rbi.org.in" not in e
     m = R.note(["economy", "news"])
-    assert "the economy:" in m and "daily news:" in m and "Search only these sites" not in m        # mixed: both routes, open search
+    assert "the economy:" in m and "daily news:" in m and "Search only these sites" not in m        # mixed: both routes
     s = R.note(["sector:auto"])
     # task #349 PR 5 (deliberate): a sector question reads Sector Pulse and Sector Rotation first, then the sector's own measures
-    assert "automobiles: FinLit first (get_sector_pulse, get_sector_rotation, get_sector_history, get_finance_framework)" in s   # #562: their history too and "Society of Indian Automobile Manufacturers (SIAM) (siam.in)" in s
+    assert "automobiles: FinLit first (get_sector_pulse, get_sector_rotation, get_sector_history, get_finance_framework)" in s and "siam.in" not in s   # #562: their history too
     assert R.note([]) == ""
 
 
@@ -150,8 +150,11 @@ def test_one_kind_limits_the_web_search_and_a_mix_or_none_keeps_it_open():
     assert R.web_domains(["economy", "news"]) is None and R.web_domains([]) is None
 
 
-def test_the_tool_list_is_one_list_for_every_kind_and_the_web_keeps_two_searches_india_first():
+def test_the_tool_list_is_one_list_for_every_kind_and_the_web_keeps_two_searches_india_first(monkeypatch):
     # task #349: the kind's sites are no longer the web search's allowed_domains (one cache entry per kind); they are named in the note
+    # WRITER PR 2: the web search is off (never offered: tests/test_writer_safety.py); its settings are checked for when it is turned back on
+    assert T.definitions()[-1]["name"] != "web_search"
+    monkeypatch.setattr(T, "WEB_ON", True)
     d = T.definitions()
     assert d[-1]["name"] == "web_search" and "allowed_domains" not in d[-1]
     assert d[-1]["max_uses"] == 2 and d[-1]["user_location"]["country"] == "IN"
@@ -202,8 +205,8 @@ async def test_the_note_goes_with_the_question_and_the_search_keeps_to_the_kinds
     sent = client.calls[0]
     user = sent["messages"][-1]["content"]
     assert "the economy: FinLit first (get_india_economy)" in user and user.endswith("repo rate kya hai")
-    assert 'Search only these sites: put site: and one of them in the query (for example "site:rbi.org.in")' in user   # task #349: in the note
-    assert sent["tools"] == T.definitions(account=False) and "allowed_domains" not in sent["tools"][-1]                              # the cached list is untouched
+    assert "Search only these sites" not in user and "site:" not in user             # WRITER PR 2: no web search, so no site list
+    assert sent["tools"] == T.definitions(account=False) and not any("allowed_domains" in t or "web" in str(t.get("type", "")) for t in sent["tools"])
     assert "Sources for this question" not in sent["system"][0]["text"]           # never in the cached system prompt
     assert res["text"].startswith("The repo rate")
 
@@ -220,7 +223,7 @@ async def test_a_mixed_question_searches_openly():
 
 
 def test_the_instructions_ask_for_the_site_and_date_of_web_figures_and_the_framework_lists_sources_by_kind():
-    assert "Say which site a web figure came from, with its date" in service.SYSTEM
+    assert "There is no web search" in service.SYSTEM and "Say which site a web figure came from" not in service.SYSTEM   # WRITER PR 2
     assert "By kind of question (the team's source directory)" in service.SYSTEM
     d = K.framework()
     assert d["sourcesByType"]["financials"]["finlitFirst"][0] == "get_company_card" and d["sourcesByType"]["financials"]["web"][0] == "Moneycontrol"

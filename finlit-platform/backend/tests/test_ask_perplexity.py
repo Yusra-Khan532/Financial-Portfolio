@@ -22,6 +22,7 @@ import openai
 import pytest
 
 from finlit.ask import api as ask_api, engine as engines, openai_engine as OE, perplexity_engine as PX, service, tools as T
+from finlit.ask.writercheck import GENERAL_LABEL
 from test_ask import RATIOS, FakeClient, FakeGateway, ask, events_of  # noqa: F401
 from test_ask_answer_v2 import admin_with_mfa
 from test_ask_engine import OAClient, bad_request, fresh_switch, oa_usage
@@ -89,7 +90,9 @@ async def px_collect(client, gw, question="What is TCS's ROE?", model="perplexit
 
 # ------------------------------------------------------------------------------------------------------------------ Perplexity under FinLit's rules
 
-def test_perplexity_gets_finlits_own_tools_then_its_web_search_indian_results_first():
+def test_perplexity_gets_finlits_own_tools_then_its_web_search_indian_results_first(monkeypatch):
+    assert not any(d["type"] == "web_search" for d in PX.definitions())     # WRITER PR 2: no web search; its settings, for when it is back on:
+    monkeypatch.setattr(T, "WEB_ON", True)
     defs = PX.definitions()
     assert [d["name"] for d in defs if d["type"] == "function"] == [d["name"] for d in T.definitions(account=False) if "input_schema" in d]   # W1b
     web = [d for d in defs if d["type"] == "web_search"]
@@ -106,7 +109,7 @@ async def test_perplexity_reads_a_tool_as_the_member_then_streams_the_answer_wit
     first = client.calls[0]
     assert first["instructions"] == service.SYSTEM and first["store"] is False and first["model"] == "perplexity/sonar"     # the same rules
     assert first["extra_body"] == {"max_steps": PX.MAX_STEPS}
-    assert {"type": "web_search", "user_location": {"country": "IN"}, "max_results": 8} in first["tools"]
+    assert not any(t["type"] == "web_search" for t in first["tools"])       # WRITER PR 2: no web search
     assert gw.paths == ["/api/stocks/TCS/ratios"]                                # FinLit's own tool, run as the member
     assert [e for e, _ in events].count("text") == 2
     assert res["usage"]["cost_micro"] == 2000 and engines.exact(res["usage"]) and engines.cost("perplexity/sonar", res["usage"]) == pytest.approx(0.002)
@@ -310,7 +313,7 @@ async def test_perplexity_answers_a_member_when_switched_on_and_the_cost_table_k
     m = await signed_in(app, "px1@example.com", plan="silver")
     r, ev = await ask(m, "What is a P/E ratio, in one line?")
     assert r.status_code == 200 and ev[-1][0] == "done" and ev[-1][1]["engine"] == "perplexity"
-    assert "".join(d["text"] for e, d in ev if e == "text") == "P/E is the price over the earnings per share."
+    assert "".join(d["text"] for e, d in ev if e == "text") == "P/E is the price over the earnings per share.\n\n" + GENERAL_LABEL   # WRITER PR 2
     assert px.calls[0]["instructions"] == service.SYSTEM                       # Perplexity answers under FinLit's own instructions
     async with app.state.store.pool.acquire() as conn:
         row = await conn.fetchrow("SELECT engine, model, cost_usd::float AS cost_usd, exact, kind, plan, user_id IS NOT NULL AS member FROM ask_cost_log")

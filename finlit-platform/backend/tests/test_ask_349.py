@@ -26,6 +26,7 @@ import pytest
 
 from finlit import config
 from finlit.ask import api as ask_api, routing, service, tools as T
+from finlit.ask.writercheck import GENERAL_LABEL
 from test_ask import RATIOS, FakeClient, FakeGateway, FakeStream, ask, collect, enable, pg
 from test_auth import app, signed_in  # noqa: F401
 from test_integration import ingested, make_settings, store  # noqa: F401
@@ -135,12 +136,16 @@ def test_C_an_earlier_turn_over_4000_characters_is_cut_not_refused():
 
 @pg
 async def test_C_a_follow_up_after_an_answer_over_4000_characters_is_answered(app):  # noqa: F811
-    client = FakeClient([{"text": ["TCS has no borrowings."]}])
+    # WRITER PR 2 (the coordinator, 27 Dec 2026): the writer check cuts a sentence nothing FinLit read holds, so the scripted reply states
+    # a general explanation: the follow-up names no company and nothing is read, so it is on the general path, which names no company and
+    # carries the general label (test E); the old reply, which names TCS and holds what nothing read holds, is pinned below as cut
+    said = "Debt is money a company has borrowed and must pay back, with interest."
+    client = FakeClient([{"text": [said]}])
     enable(app, client)
     m = await signed_in(app, "c349@example.com", plan="silver")
     history = [{"role": "user", "content": "How is TCS doing?"}, {"role": "assistant", "content": "- Sales rose 12%. " * 400}]
     r, ev = await ask(m, "And its debt?", history=history)
-    assert r.status_code == 200 and ev[-1][0] == "done" and texts(ev) == "TCS has no borrowings."
+    assert r.status_code == 200 and ev[-1][0] == "done" and texts(ev) == said + "\n\n" + GENERAL_LABEL
     assert len(client.calls[0]["messages"][1]["content"]) == ask_api.TURN_CHARS
 
 
@@ -245,7 +250,7 @@ async def test_E_a_question_gets_keep_alive_pings_and_a_slow_read_before_the_mod
     r, ev = await asyncio.wait_for(ask(m, "What does a high P/E tell us about a company?"), HANG_GUARD)
     never.set()
     assert ev[-1][0] == "done" and ("ping", {}) in ev
-    assert texts(ev) == "P/E is price over earnings."
+    assert texts(ev) == "P/E is price over earnings.\n\n" + GENERAL_LABEL      # WRITER PR 2: the general answer's label
 
 
 # ------------------------------------------------------------------------------------------------ G. a paused web search is not a round
@@ -278,13 +283,15 @@ class Refusing(FakeClient):
         return super().stream(**params)
 
 
-async def test_H_a_refusal_that_names_the_web_search_is_asked_again_without_it():
+async def test_H_a_refusal_that_names_the_web_search_is_asked_again_without_it(monkeypatch):
+    monkeypatch.setattr(T, "WEB_ON", True)       # WRITER PR 2: the web is off; the refusal path is kept for when it is turned back on
     c = Refusing("tools.43.web_search: this tool is not available for this request", [{"text": ["P/E is price over earnings."]}])
     res, _ = await collect(c, FakeGateway({}), "What is P/E?")
     assert res["text"].startswith("P/E") and len(c.tries) == 2 and not any(t.get("name") == "web_search" for t in c.tries[1]["tools"])
 
 
-async def test_H_any_other_400_is_not_retried_and_reaches_the_caller_with_its_message(caplog):
+async def test_H_any_other_400_is_not_retried_and_reaches_the_caller_with_its_message(caplog, monkeypatch):
+    monkeypatch.setattr(T, "WEB_ON", True)       # WRITER PR 2: this scripted provider refuses a request that offers the web search
     c = Refusing("messages.2.content.0: text content blocks must be non-empty")
     with pytest.raises(anthropic.BadRequestError):
         await collect(c, FakeGateway({}))
@@ -352,3 +359,13 @@ async def test_cache_the_tools_payload_is_byte_identical_for_every_kind_of_quest
 
 async def _quiet(e: str, d: Dict[str, Any]) -> None:
     return None
+
+
+@pg
+async def test_C_the_old_reply_that_nothing_read_holds_is_cut(app):  # noqa: F811
+    # WRITER PR 2: "TCS has no borrowings." with nothing read about TCS's debt is not shown
+    enable(app, FakeClient([{"text": ["TCS has no borrowings."]}]))
+    m = await signed_in(app, "c349b@example.com", plan="silver")
+    history = [{"role": "user", "content": "How is TCS doing?"}, {"role": "assistant", "content": "- Sales rose 12%. " * 400}]
+    r, ev = await ask(m, "And its debt?", history=history)
+    assert r.status_code == 200 and ev[-1][0] == "done" and "TCS has no borrowings." not in texts(ev)

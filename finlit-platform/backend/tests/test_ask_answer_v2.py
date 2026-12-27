@@ -117,7 +117,10 @@ def test_the_question_set_is_wide_unique_and_points_at_real_shapes():
 
 # ------------------------------------------------------------------------------------------------------------------ the endpoint (Postgres, Redis)
 
-UNTIDY = "Sure, here is the answer:\n**1. Growth**\n• Revenue up 7% in FY2026 [FinLit company page, FY2026]"
+# WRITER PR 2 (the coordinator, 27 Dec 2026): the point states what the company card this answer reads holds (its sales line); the old point,
+# "Revenue up 7% in FY2026", is in no read and is pinned as cut below
+UNTIDY = "Sure, here is the answer:\n**1. Growth**\n• Sales compounded at 14.6% a year over 5 years [FinLit company page]"
+OLD_UNTIDY = "Sure, here is the answer:\n**1. Growth**\n• Revenue up 7% in FY2026 [FinLit company page, FY2026]"
 
 
 async def admin_with_mfa(app, email):
@@ -169,7 +172,7 @@ async def test_with_the_switch_on_the_note_carries_the_blueprint_and_the_answer_
         assert r.status_code == 200 and "Answer shape:" in notes and "1. Growth" in notes
         assert client.calls[0]["output_config"]["effort"] == "medium"
         rep = [d["text"] for e, d in ev if e == "replace"]
-        assert rep and rep[-1].startswith("1. Growth") and "- Revenue up 7% in FY2026" in rep[-1] and "**" not in rep[-1]
+        assert rep and rep[-1].startswith("1. Growth") and "- Sales compounded at 14.6% a year over 5 years" in rep[-1] and "**" not in rep[-1]
     finally:
         await set_switch(app, False)
 
@@ -231,3 +234,14 @@ async def test_the_answer_check_runs_scores_keeps_and_can_be_stopped(app, monkey
     async with app.state.store.pool.acquire() as conn:
         assert await conn.fetchval("SELECT status FROM ask_check_runs WHERE id = $1", rid) == "stopped"
     ask_api._clients.pop("sk-test", None)
+
+
+@pg
+async def test_the_old_point_that_nothing_read_holds_is_cut(app):
+    # WRITER PR 2: "Revenue up 7% in FY2026" is in none of this answer's reads
+    enable(app, FakeClient([{"text": [OLD_UNTIDY]}]))
+    m = await signed_in(app, "v2old@example.com", plan="gold")
+    r, ev = await ask(m, "How is Reliance Industries doing?")
+    assert r.status_code == 200 and ev[-1][0] == "done"
+    shown = ([d["text"] for e, d in ev if e == "replace"] or ["".join(d["text"] for e, d in ev if e == "text")])[-1]
+    assert "7%" not in shown

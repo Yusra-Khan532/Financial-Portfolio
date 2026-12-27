@@ -48,6 +48,7 @@ from ..auth.entitlements import AI_QUESTIONS_BY_PLAN, sees_all
 from ..auth.routes import admin_ctx, fail, ip_of, limit, secure_ctx
 from ..auth.service import VIEW_AS_HEADER, Ctx, cookie_name, current
 from . import companies, pages, quota, routing, service, tools
+from . import linegate, writercheck
 from .gateway import MemberGateway
 from . import nodata   # 21 Dec 2026: FinLit keeps no analysts' estimates (the fixed reply)
 from . import memory   # task #349 PR 2: question memory (stores what was asked; changes no answer)
@@ -739,9 +740,12 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 syms.append(sym.strip().upper())
         fin = tools.BY_NAME["get_financials"].handler
 
+        seen_: List[Tuple[str, Dict[str, Any], str]] = []          # WRITER PR 2: what this check read counts as read for the writer check
+
         async def one(sym: str) -> Tuple[str, Dict[str, Dict[int, float]]]:
             try:
                 got = await asyncio.wait_for(fin(gw, {"symbol": sym, "period": "annual", "limit": 12}), timeout=8)
+                seen_.append(("get_financials", {"symbol": sym, "period": "annual"}, json.dumps(got.data, default=str)))
                 return sym, growth.series(got.data)
             except Exception:       # a figure that cannot be read is not checked; the answer stands as written
                 return sym, {}
@@ -750,6 +754,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         wrong = growth.problems(found, {k: v for k, v in read if v})
         if not wrong:
             return result
+        result = {**result, "extraReads": list(result.get("extraReads") or []) + seen_}
         if time.monotonic() - started + service.DEADLINE + service.WRITE_RESERVE > REWRITE_BY:
             # task #558: after a long (heavy) answer there is no time for a rewrite inside the panel's 120 s: the checked figure goes under the answer
             log.warning("ask: a growth rate did not match the financials (%s); no time to rewrite, the checked figure is added",
@@ -776,7 +781,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             await emit("replace", {"text": fixed})
             return {**result, "text": fixed, "usage": usage}
         merged = {**r2, "tools": list(result.get("tools") or []) + list(r2.get("tools") or []), "calls": list(result.get("calls") or []) + list(r2.get("calls") or []),
-                  "usage": usage}
+                  "usage": usage, "extraReads": result["extraReads"]}
         still = growth.problems(growth.claims(r2["text"], question), {k: v for k, v in read if v})
         final = r2["text"] + (growth.correction(still) if still else "")
         await emit("replace", {"text": final})
@@ -803,6 +808,9 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         hits = disclosed.found([(k, d) for k, d in ((k, disclosed.parse(r["text"])) for k, r in got) if d])
         if not hits:
             return result
+        # WRITER PR 2: the documents this check read count as read for the writer check (the pointer and a rewrite quote them)
+        result = {**result, "extraReads": list(result.get("extraReads") or []) +
+                  [("read_company_document", {"symbol": sym, "document": k}, r["text"]) for k, r in got]}
         kinds_hit = {k for k, _ in hits}
         log.warning("ask: an answer said a figure was not disclosed; %s name the question's key terms", ", ".join(sorted(kinds_hit)))
         if time.monotonic() - started + service.DEADLINE + service.WRITE_RESERVE > REWRITE_BY:
@@ -829,7 +837,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             return {**result, "text": fixed, "usage": usage, "calls": list(result.get("calls") or []) + extra}
         await emit("replace", {"text": r2["text"]})
         return {**r2, "tools": list(result.get("tools") or []) + list(r2.get("tools") or []),
-                "calls": list(result.get("calls") or []) + extra + list(r2.get("calls") or []), "usage": usage}
+                "calls": list(result.get("calls") or []) + extra + list(r2.get("calls") or []), "usage": usage, "extraReads": result["extraReads"]}
 
     pre: Dict[str, Any] = {}               # task #771: what was read before the model, for the no-model rungs
     fails: List[str] = []                  # task #771: each engine failure's reason, in order (ask/engine.py on_failure)
@@ -1018,14 +1026,24 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             # task #771: what was read before the model, kept for the no-model rungs if every engine fails
             pre.update(messages=copy.deepcopy(messages), cards=[(card_tool, {"symbol": s}, g) for s, g in zip(want[:READ_FIRST], got)] + extra_reads,
                        named=named, want=want, page=page)
-            result = await engines.answer(eng, st, cfg, gw, messages, emit, prefetched, effort, client_for, budget=budget, spent=spent, max_tokens=room,
-                                          on_failure=heard)
+            # WRITER PR 2 (the coordinator, 27 Dec 2026): each line is held until it has passed the writer check, then shown (ask/linegate.py)
+            cards_now = [(card_tool, {"symbol": s}, g) for s, g in zip(want[:READ_FIRST], got)] + extra_reads
+            gate = None if checking else linegate.LineGate(
+                emit, lambda: memory.tool_results_of(messages, cards_now) + writercheck.conversation(messages, typed=[question]),
+                names=writer_names(memory.tool_results_of(messages, cards_now)), member=member_words(messages, question), fixed=FIXED_LINES,
+                general=lambda text: general_line_check(kind, list(want or named or []), memory.tool_results_of(messages, cards_now), text))
+            out_emit = gate or emit
+            result = await engines.answer(eng, st, cfg, gw, messages, out_emit, prefetched, effort, client_for, budget=budget, spent=spent,
+                                          max_tokens=room, on_failure=heard)
+            if gate is not None:
+                await gate.flush()
             if kind == "summary":
-                result = await stance_checked(result, messages, gw, emit)
+                result = await stance_checked(result, messages, gw, out_emit)
+                result = summary_kept(result, messages, cards_now, question, checking)
             else:
-                result = await disclosed_checked(result, messages, gw, emit, question, want)
-                result = await growth_checked(result, messages, gw, emit, question, want)
-            return {"result": result, "want": want, "named": named, "page": page, "kinds": kinds, "messages": messages, "shapeKind": shape_kind, "level": level,
+                result = await disclosed_checked(result, messages, gw, out_emit, question, want)
+                result = await growth_checked(result, messages, gw, out_emit, question, want)
+            return {"result": result, "gate": gate, "want": want, "named": named, "page": page, "kinds": kinds, "messages": messages, "shapeKind": shape_kind, "level": level,
                     "bank": label.as_dict() if label else None,
                     "cards": [(card_tool, {"symbol": s}, g) for s, g in zip(want[:READ_FIRST], got)] + extra_reads, "wnFigures": wn_figures}
 
@@ -1035,6 +1053,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         result: Optional[Dict[str, Any]] = None
         want: List[str] = []
         done_: Dict[str, Any] = {}
+        written = ""
+        held = False                          # WRITER PR 2: the answer's lines were held until checked (ask/linegate.py)
         err: Optional[Dict[str, str]] = None
         why: Optional[str] = None             # task #771: the first failure's reason (ask/ladder.REASONS), when the first engine did not answer
         task = asyncio.create_task(prepare())
@@ -1051,6 +1071,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                         yield sse("ping", {})
             done_ = task.result()
             result, want = done_["result"], done_["want"]
+            held = done_.get("gate") is not None
+            written = (result or {}).get("text") or ""      # as written, before any check: a held answer only added to keeps its "text" event
         except Exception as e:                  # every engine failed (ask/engine.py tried the stand-ins): the no-model rungs answer below
             why = fails[0] if fails else ladder.reason_of(e)
             if ladder.reason_of(e) == "failed":
@@ -1190,19 +1212,49 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             tidied = shape.tidy(result["text"])
             if tidied != result["text"]:
                 result["text"] = tidied
-                yield sse("replace", {"text": tidied})
+                if not held:                 # held: what is shown is the checked text, sent after the writer check below
+                    yield sse("replace", {"text": tidied})
         if result["text"] and result["stop"] not in ("withdrawn", "withheld"):  # task #867: the member's equal-weighted portfolio said so, with no stance
             said = risk.equal_mix_said(result["text"], memory.tool_results_of(done_.get("messages") or [], done_.get("cards") or []))
             if said != result["text"]:
                 result["text"] = said
-                yield sse("replace", {"text": said})
+                if not held:
+                    yield sse("replace", {"text": said})
         m = shape.measure(result["text"] or "")
         log.info("ask shape: style=%s kind=%s words=%s sections=%s points=%s figures=%s cited=%s problems=%s", "v2" if v2 else "v1", shape_kind,
                  m["words"], m["sections"], m["points"], m["figures"], m["citedFigures"], "; ".join(shape.problems(m, shape_kind, level)) or "-")
         # Task #762 (B4): every figure checked against what this answer read; with the switch on, a point whose figure was not found is left out.
         fc = await figure_check(store, result, done_, checking)
-        if fc and fc.get("replaced"):
+        if fc and fc.get("replaced") and not held:
             yield sse("replace", {"text": result["text"]})
+        # WRITER PR 2 (the coordinator, 26 Dec 2026): the outside writer's answer checked against its evidence, always (ask/writercheck.py); after the
+        # figure check, which measures the writer's own figures before anything is cut
+        if result.get("text") and result.get("stop") not in ("withdrawn", "withheld", "refusal"):
+            before = result["text"]
+            # WRITER #2724 (the coordinator, 27 Dec 2026): the check's company list is loaded, never taken from whatever the cache holds, so
+            # a cold or expired cache never changes the check's path; when it cannot be loaded, the answer is not sent as written
+            try:
+                done_["companyNames"] = await asyncio.wait_for(check_names(gw), 5.0)
+            except Exception:
+                log.warning("ask: the company list could not be loaded for the writer check; FinLit's own composer answers", exc_info=True)
+                done_["companyNames"] = None
+            changed = writer_checked(result, done_, question, kind, checking)
+            if held:
+                pass                                           # sent below, once, if the screen differs from the checked answer
+            elif changed:
+                if result["text"].startswith(before):          # only added to (the general label): the member sees it added, not rewritten
+                    yield sse("text", {"text": result["text"][len(before):]})
+                else:
+                    yield sse("replace", {"text": result["text"]})
+        if held:
+            gate = done_["gate"]
+            final, shown = (result.get("text") or "").strip(), gate.shown.strip()
+            if final != shown:
+                if shown and final.startswith(gate.shown) and final.startswith(written.strip()):   # only added to (the general label): added
+                    yield sse("text", {"text": final[len(gate.shown):]})
+                else:
+                    yield sse("replace", {"text": result.get("text") or ""})
+            log.info("ask: lines held until checked: %s", gate.summary())
         # Task #840 part 2 (D7): with the Console switch "ask_trace" on, what this answer read is kept so it can be replayed on the same data
         trace = None
         if not checking and result.get("text") and kind == "question":
@@ -1215,7 +1267,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                                "engine": result.get("engine") or eng,
                                "check": {"style": "v2" if v2 else "v1", "engine": result.get("engine") or eng, "model": result.get("model"), "kind": shape_kind, "level": level, "measures": m, "problems": shape.problems(m, shape_kind, level),
                                          "usage": result.get("usage"), "stop": result.get("stop"), "bank": done_.get("bank"),
-                                         **({"figureCheck": figcheck.public(fc)} if fc else {})}})
+                                         **({"figureCheck": figcheck.public(fc)} if fc else {}),
+                                         **({"writerCheck": done_["writerCheck"]} if done_.get("writerCheck") else {})}})
             return
         await record(store, result, ctx=ctx, kind=kind, qtypes=done_.get("kinds"), seconds=time.monotonic() - started, first_seconds=first)
         await served(store, "fresh", figures=m["figures"], cited=m["citedFigures"])
@@ -1690,6 +1743,133 @@ def _page_of(name: str, args: Dict[str, Any]) -> Optional[Dict[str, str]]:
     """The FinLit page of one read (the first "Read on FinLit" link it gives), for a figure found in it."""
     got = pages.page_links([(name, args or {})])
     return got[0] if got else None
+
+
+FIXED_LINES = (service.INCOMPLETE, service.CUT_SHORT, service.WITHDRAWN)
+
+
+def writer_names(reads: List[Any]) -> Dict[str, List[str]]:
+    """The company names (FinLit's company list, held in memory) of the symbols this answer read, for the writer check. Pure on the cache."""
+    syms = {str((a or {}).get("symbol") or "").upper() for _, a, _ in reads if isinstance(a, dict) and a.get("symbol")}
+    out: Dict[str, List[str]] = {s: [] for s in syms if s}
+    for key, sym, loose in companies._cache.get("names") or []:
+        if sym in out and not loose:
+            out[sym].append(key)
+    return out
+
+
+def member_words(messages: List[Dict[str, Any]], question: str) -> str:
+    """What the member typed in this conversation: the question and the earlier questions (plain user messages without FinLit's notes)."""
+    said = [question]
+    for m in messages or []:
+        c = m.get("content") if isinstance(m, dict) and m.get("role") == "user" else None
+        if isinstance(c, str) and question not in c:
+            said.append(c)
+    return "\n".join(x for x in said if x)
+
+
+def summary_kept(result: Optional[Dict[str, Any]], messages: List[Any], cards: List[Any], question: str, checking: bool) -> Optional[Dict[str, Any]]:
+    """WRITER PR 2 (the coordinator, 27 Dec 2026): a summary of FinLit's own card whose opening the writer check cuts is never shown empty or half:
+    it is marked unfit, so the card's own figures from FinLit's data answer it (task #771's no-model rung) and it is not counted."""
+    if checking or not result or not (result.get("text") or "").strip() or result.get("unfit"):
+        return result
+    try:
+        reads = memory.tool_results_of(messages, cards)
+        wc = writercheck.check(result["text"], reads + writercheck.conversation(messages, typed=[question]), names=writer_names(reads),
+                               fixed=FIXED_LINES)
+    except Exception:
+        log.warning("ask: the summary's writer check could not be done; the card's own figures answer", exc_info=True)
+        return {**result, "text": "", "unfit": True}
+    if wc["leadCut"] or not wc["text"].strip():
+        log.info("ask: the summary lost its opening to the writer check (%s); the card's own figures answer",
+                 "; ".join(",".join(c["faults"][:2]) for c in wc["cut"][:4]))
+        return {**result, "text": "", "unfit": True}
+    return result
+
+
+def general_line_check(kind: str, named: List[str], reads: List[Any], text: str) -> Optional[bool]:
+    """For the line gate: None when the answer is not on writer_checked's general path, else whether `text` passes writercheck.general."""
+    if kind != "question" or not writercheck.is_general(named, [n for n, _, _ in reads]):
+        return None
+    names, symbols = companies._cache.get("names") or [], companies._cache.get("symbols") or set()
+    if not names:          # WRITER #2724: no company list in hand: the line is held (never passed unchecked); writer_checked settles it at the end
+        return False if text else True
+    return bool(writercheck.general(text, bool(companies.find(text, names, symbols, 1)))["ok"]) if text else True
+
+
+async def check_names(gw: Any) -> Tuple[List[Any], set]:
+    """The company list for the writer check (WRITER #2724): loaded through companies.load, so a cold or expired cache is read afresh."""
+    return await companies.load(gw)
+
+
+def writer_checked(result: Dict[str, Any], done_: Dict[str, Any], question: str, kind: str, checking: bool = False) -> bool:
+    """WRITER PR 2 (the coordinator, 26 Dec 2026), always on for the outside writer (every engine of engines.answer is one):
+    - the GENERAL path (a question with no company and nothing read from FinLit's data): the answer passes writercheck.general (no company, date,
+      rule, person, forecast or advice; figures only in a worked example) and carries its label, or the Glossary entry or the honest line answers;
+    - otherwise every sentence stating a figure, date, rule or named person the evidence does not hold, or an unquoted forecast, is cut whole;
+      when the lead is cut the written answer is not kept, and FinLit's own composer answers from what was read (the ladder's facts), or the
+      honest line.
+    Returns True when the text changed. Fails closed: a fault inside the check never lets the unchecked text through; FinLit's own composer
+    (or the honest line) answers, and it is logged.
+    An administrator's test question (`checking`), as the figure check (task #762): the text is shown as written and never cut; what the check
+    would do goes in done_["writerCheck"] for the check run's record."""
+    reads: List[Any] = []
+    if checking:
+        original = result["text"]
+        try:
+            changed = writer_checked(result, done_, question, kind)
+            done_["writerCheck"] = {"changed": changed, "composed": bool(result.pop("composed", False)),
+                                    "text": result["text"] if changed else None}
+        finally:
+            result["text"] = original
+        return False
+    tail = ""                                        # the figure check's "could not check" line stays the answer's last line
+    if result["text"].rstrip().endswith(figcheck.NOT_CHECKED):
+        body = result["text"].rstrip()[:-len(figcheck.NOT_CHECKED)].rstrip()
+        tail, result["text"] = "\n\n" + figcheck.NOT_CHECKED, body
+        changed = writer_checked(result, done_, question, kind)
+        result["text"] += tail
+        return changed
+    try:
+        reads = memory.tool_results_of(done_.get("messages") or [], done_.get("cards") or []) + list(result.get("extraReads") or [])
+        msgs = done_.get("messages") or []
+        evidence = reads + writercheck.conversation(msgs, typed=[question])   # FinLit's notes and carried figures; never what the member typed
+        named = list(done_.get("want") or done_.get("named") or [])
+        loaded = done_.get("companyNames", ())
+        if loaded is None or (loaded == () and not companies._cache.get("names")):
+            raise RuntimeError("no company list for the writer check")      # fails closed below: never the unchecked text
+        names, symbols = loaded if loaded else (companies._cache.get("names") or [], companies._cache.get("symbols") or set())
+        if kind == "question" and writercheck.is_general(named, [n for n, _, _ in reads]):
+            g = writercheck.general(result["text"], bool(companies.find(result["text"], names, symbols, 1)), held=reads)
+            if g["ok"]:
+                text = g["text"]
+            else:
+                from .nearest import glossary_term
+                text = writercheck.refused_reply(glossary_term(question))
+                log.info("ask: the general answer was refused (%s); %s instead", g["why"], "the Glossary entry" if text != writercheck.HONEST else "the honest line")
+            changed, result["text"] = text != result["text"], text
+            return changed
+        wc = writercheck.check(result["text"], evidence, names=writer_names(reads), member=member_words(msgs, question), fixed=FIXED_LINES)
+        if not wc["cut"]:
+            return False
+        log.info("ask: the writer check cut %d sentence(s)%s: %s", len(wc["cut"]), ", the lead among them" if wc["leadCut"] else "",
+                 "; ".join(",".join(c["faults"][:2]) + " (" + "; ".join(c.get("why") or [])[:160] + ")" for c in wc["cut"][:6]))
+        if wc["leadCut"]:
+            lines = ladder.describe_only(ladder.facts_of(reads)[0])
+            result["text"] = "\n".join([writercheck.COMPOSED, ""] + lines) if lines else writercheck.HONEST
+            result["composed"] = True
+        else:
+            result["text"] = wc["text"]
+        return True
+    except Exception:
+        log.warning("ask: the writer check could not be done; FinLit's own composer answers", exc_info=True)
+        try:
+            lines = ladder.describe_only(ladder.facts_of(reads)[0])
+        except Exception:
+            lines = []
+        result["text"] = "\n".join([writercheck.COMPOSED, ""] + lines) if lines else writercheck.HONEST
+        result["composed"] = True
+        return True
 
 
 async def figure_check(store, result: Dict[str, Any], done_: Dict[str, Any], checking: bool) -> Optional[Dict[str, Any]]:

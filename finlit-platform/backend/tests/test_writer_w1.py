@@ -19,6 +19,7 @@ import httpx
 import pytest
 
 from finlit import ai_modes
+from finlit.ask.writercheck import GENERAL_LABEL
 from finlit.ask import api as ask_api, guard, ladder, service
 from finlit.ask import engine as engines
 from conftest import rows_set_aside
@@ -249,7 +250,8 @@ async def test_c1_the_writer_answers_in_outside_mode_and_the_answer_is_counted(w
     _, ev = await ask(m, "What is P/E?")
     done = ev[-1][1]
     assert ev[-1][0] == "done" and done["engine"] == "claude" and "fallback" not in done and len(client.calls) == 1
-    assert texts(ev) == "P/E is the share price divided by the earnings per share." and (await m.get("/api/ask/quota")).json()["used"] == 1
+    assert texts(ev) == "P/E is the share price divided by the earnings per share.\n\n" + GENERAL_LABEL   # WRITER PR 2: the general answer's label
+    assert (await m.get("/api/ask/quota")).json()["used"] == 1
     assert ai_modes.blocked.get("ask", 0) == 0
 
 
@@ -262,7 +264,7 @@ async def test_c2_a_stand_in_answers_when_the_first_writer_refuses(w1):
     engines._cfg.update(value={**engines.DEFAULT, "mode": "claude", "fallback": True, "order": ["claude", "openai", "perplexity"]}, at=1e12)
     m = await signed_in(w1, "w1-c2@example.com", plan="gold")
     _, ev = await ask(m, "What is P/E?")
-    assert ev[-1][1]["engine"] == "openai" and ev[-1][1]["fallback"] == "standin" and texts(ev) == "P/E is the price over earnings per share."
+    assert ev[-1][1]["engine"] == "openai" and ev[-1][1]["fallback"] == "standin" and texts(ev) == "P/E is the price over earnings per share.\n\n" + GENERAL_LABEL
 
 
 @pg

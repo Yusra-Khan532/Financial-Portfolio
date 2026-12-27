@@ -23,6 +23,7 @@ import httpx
 import pytest
 
 from finlit.ask import api as ask_api, drill, ladder, quota, scorecard as SC, service
+from finlit.ask.writercheck import GENERAL_LABEL
 from finlit.ask import engine as engines
 from finlit.ask.service import IST
 from finlit.security import RateLimiter
@@ -230,7 +231,7 @@ async def test_gap3_the_stand_in_answers_a_refusal_of_the_first_engine(app):
         m = await signed_in(app, "g3b-771@example.com", plan="gold")
         _, ev = await ask(m, "What is P/E?")
         assert ev[-1][0] == "done" and ev[-1][1]["engine"] == "openai" and ev[-1][1]["fallback"] == "standin" and ev[-1][1]["reason"] == "declined"
-        assert texts(ev) == "P/E is the price over earnings per share."
+        assert texts(ev) == "P/E is the price over earnings per share.\n\n" + GENERAL_LABEL      # WRITER PR 2: the general answer's label
         assert (await m.get("/api/ask/quota")).json()["used"] == 1                 # a written answer: counted as always
     finally:
         engines._cfg.update(at=0.0)
@@ -247,7 +248,7 @@ async def test_gap4_redis_down_lets_the_question_through_the_per_minute_limiter(
     m = await signed_in(app, "g4-771@example.com", plan="gold")
     app.state.limiter = RateLimiter(DownRedis())                                    # every limiter call fails
     r, ev = await ask(m, "What is P/E?")
-    assert r.status_code == 200 and ev[-1][0] == "done" and texts(ev) == "P/E is price over earnings."
+    assert r.status_code == 200 and ev[-1][0] == "done" and texts(ev) == "P/E is price over earnings.\n\n" + GENERAL_LABEL   # WRITER PR 2: labelled
     allowed, _ = await app.state.limiter.hit("other", "k", 1, 60, fail_open=False)
     assert allowed is False                                                         # only ask:min opens; other costly paths still close
 
@@ -262,7 +263,7 @@ async def test_gap5_postgres_down_answers_and_settles_the_question_later(app, mo
         raise ConnectionError("postgres down")
     monkeypatch.setattr(quota, "take", down)
     r, ev = await ask(m, "What is P/E?")
-    assert r.status_code == 200 and texts(ev) == "First." and ev[-1][0] == "done"
+    assert r.status_code == 200 and texts(ev) == "First.\n\n" + GENERAL_LABEL and ev[-1][0] == "done"     # WRITER PR 2: labelled
     assert (await failed_today(app))["reason:db_down"] == 1
     monkeypatch.setattr(quota, "take", real_take)
     _, ev = await ask(m, "What is ROE?")

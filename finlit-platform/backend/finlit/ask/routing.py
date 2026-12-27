@@ -18,7 +18,7 @@ from __future__ import annotations
 import re
 from typing import Dict, List, Optional, Set
 
-from .knowledge import SECTOR_SOURCES, site_name
+from .knowledge import SECTOR_SOURCES
 
 # ------------------------------------------------------------------------------------------------ 1. what kind of question it is
 _ECONOMY = re.compile(
@@ -89,7 +89,7 @@ _FUND_ONLY = re.compile(r"\b(?:mfs?|mutual funds?)\s+(?:holdings?|ownership|stak
 TYPES = ("company", "economy", "financials", "news", "concept", "valuation", "regulation", "funds", "sectors", "holdings", "risk")
 # Task #254 rework (the owner, 19 Nov): the order a company question is answered from. The system prompt states it once; the note repeats it per question.
 COMPANY_ORDER = ["the company's investor presentation", "its results (the results filing, with FinLit's results figures)",
-                 "its earnings calls (the call transcript)", "news and the web pages of the team's directory (Moneycontrol first)",
+                 "its earnings calls (the call transcript)", "the filings and news FinLit keeps",
                  "FinLit's company report (the company card, its sections, FinLit Prism)", "any other FinLit page"]
 COMPANY_SITES = ["moneycontrol.com", "economictimes.indiatimes.com", "livemint.com", "business-standard.com", "screener.in", "trendlyne.com",
                  "tickertape.in", "nseindia.com", "bseindia.com"]
@@ -266,23 +266,18 @@ def web_domains(kinds: List[str]) -> Optional[List[str]]:
 
 
 def note(kinds: List[str]) -> str:
-    """The note placed with the question: for each kind, FinLit's own tools first, then the sites to prefer on the web. Empty when no kind is clear."""
+    """The note placed with the question: for each kind, FinLit's own tools to use first. Empty when no kind is clear. WRITER PR 2 (26 Dec 2026):
+    no web search, so no sites to prefer on it."""
     if not kinds:
         return ""
     parts = []
     for k in kinds:
         if "company" in kinds and k in ("financials", "news"):
             continue                                           # inside the company's order below
-        sites = ", ".join(f"{site_name(d)} ({d})" for d in _sites_of(k))
         if k == "company":
             order = "; ".join(f"({i}) {s}" for i, s in enumerate(COMPANY_ORDER, 1))
-            parts.append(f"a company: answer in this order of sources: {order}. The company's own documents already read are with the question; "
-                         f"on the web prefer {sites}")
+            parts.append(f"a company: answer in this order of sources: {order}. The company's own documents already read are with the question")
             continue
         tools = ", ".join(_tools_of(k))
-        parts.append(f"{_label_of(k)}: FinLit first ({tools}); then on the web prefer {sites}")
-    # Task #349: the sites are guidance here, with the question, not the web search's allowed_domains (that changed the cached tool list per type).
-    keep = web_domains(kinds)
-    scope = (f" Search only these sites: put site: and one of them in the query (for example \"site:{keep[0]}\")." if keep else "")
-    return ("[Sources for this question (the team's source directory). " + "; ".join(parts) + "." + scope
-            + " Name the site and the date of every figure taken from the web.]")
+        parts.append(f"{_label_of(k)}: FinLit first ({tools})")
+    return "[Sources for this question (the team's source directory). " + "; ".join(parts) + ".]"

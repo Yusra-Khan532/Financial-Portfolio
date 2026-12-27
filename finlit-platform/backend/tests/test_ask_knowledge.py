@@ -51,7 +51,7 @@ async def test_the_tool_answers_a_sector_and_a_topic_with_patterns_sources_and_c
 
 def test_the_tool_is_offered_in_the_fixed_order_and_named_while_it_runs():
     names = [d["name"] for d in T.definitions()]
-    assert "get_finance_framework" in names and names[-1] == "web_search"          # the cached prefix stays one fixed list
+    assert "get_finance_framework" in names and "web_search" not in names and names == [d["name"] for d in T.definitions()]   # one fixed list; WRITER PR 2: no web
     assert T.label("get_finance_framework", {}) == "Reading FinLit's finance reference"
     assert any(t.name == "get_finance_framework" for t in P.TOOLS)
 
@@ -59,7 +59,7 @@ def test_the_tool_is_offered_in_the_fixed_order_and_named_while_it_runs():
 def test_the_instructions_carry_the_references_rules():
     s = service.SYSTEM
     for words in ("get_finance_framework", "sector's own measures", "Never judge a valuation ratio alone", "Never mix standalone and consolidated",
-                  "Keep facts apart from estimates", "Never invent a filing", "primary (NSE, BSE, SEBI, RBI, MOSPI, AMFI, Nifty Indices"):
+                  "Keep facts apart from estimates", "Never invent a filing", "the company's own filings (results filing, investor presentation, call transcript, annual report)"):   # WRITER PR 2: the web sources' order is gone with the web search
         assert words in s, words
     assert "Describe, never advise" in s and "haiku" not in s.lower()                 # no model names in the instructions or code
 

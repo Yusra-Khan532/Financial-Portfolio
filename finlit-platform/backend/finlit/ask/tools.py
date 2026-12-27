@@ -290,6 +290,10 @@ DOING = {"search_documents": "Searching the company documents", "search_stocks":
 # byte for byte the same for every question), and shape.competitors() takes any competitor credit or link out of every answer, whichever engine
 # wrote it. Add a domain here (and its name to shape.COMPETITOR_NAMES) to keep another competitor out.
 COMPETITOR_DOMAINS = ["multibagg.ai", "multibagg.com", "multibagg.in"]
+# WRITER PR 2 (the coordinator, 26 Dec 2026): web search OFF for every outside writer. FinLit's Privacy notice tells the member that answers are
+# built from FinLit's own data, filings and reports; a web search would also send the member's question to a search provider. Off in all three
+# engines' tool lists (the other two engine modules); tests/test_writer_safety.py proves no web tool is ever offered.
+WEB_ON = False
 WEB_SEARCH = {"type": "web_search_20250305", "name": "web_search", "max_uses": 2,
               "user_location": {"type": "approximate", "country": "IN", "timezone": "Asia/Kolkata"}, "blocked_domains": COMPETITOR_DOMAINS}
 
@@ -314,7 +318,8 @@ def definitions(world: Optional[bool] = None, account: bool = True) -> List[Dict
         if not account and t.name in ACCOUNT_WORDS:
             words = words.replace(ACCOUNT_WORDS[t.name], "")
         out.append({"name": t.name, "description": words, "input_schema": schema})
-    out.append(dict(WEB_SEARCH))
+    if WEB_ON:
+        out.append(dict(WEB_SEARCH))
     return out
 
 
