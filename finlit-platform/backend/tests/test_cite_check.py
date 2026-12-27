@@ -86,7 +86,7 @@ WRONG = [
     ("Sales rose by {kalcab.rev.q2fy27}.", "said as a change"),
     ("Net profit fell because the board approved a new plant at Cuttack [e3].", "does not state as a cause"),
     ("Copper cost of {kalcab.copper.q2fy27} was about half of sales of {kalcab.rev.q2fy27}.", "not 0.50"),
-    ("Managing director Ravi Sahu said export orders were the highest ever [e1].", "does not say this"),
+    ("Managing director Ravi Sahu said export orders were the highest ever [e1].", "rank or comparison"),
     ("Sales were 2,500 crore in the quarter.", "no held figure fits"),
     ("Kalinga Cables won a large order from a railway company.", "a claim with no sentence cited"),
     ("Net profit was {kalcab.np.q3fy27}.", "no such figure"),
@@ -121,7 +121,14 @@ def test_one_cut_line_never_takes_the_others_with_it():
 
 def test_a_word_the_check_does_not_know_is_no_contradiction():
     assert faults("Wire volume was {kalcab.wirevol.q2fy27} thousand kilometres in Q2 FY27.") == []
-    assert faults("Same-store sales of {kalcab.copper.q2fy27} is a made-up measure the table does not know.") == []
+
+
+
+def test_a_finer_measure_named_that_the_figure_is_not_is_a_wrong_figure_under_a_right_number():
+    # the coordinator, 27 Dec 2026: "the most important" of the narrow fixes
+    assert any("same-store sales" in f for f in faults("Same-store sales of {kalcab.copper.q2fy27} in the quarter."))
+    assert any("export" in f for f in faults("Export revenue was {kalcab.rev.q2fy27} in Q2 FY27."))
+    assert faults("Export revenue was {kalcab.exportrev.q2fy27} in Q2 FY27.") == []
 
 
 def test_periods_read_in_their_usual_forms():
@@ -154,3 +161,38 @@ def test_a_figure_the_writer_read_with_a_tool_in_this_answer_is_left_to_the_figu
     line = "Free cash flow was 312 crore in FY26."
     assert C.check_lines(_doc(), [line], NAMES)[0].faults
     assert C.check_lines(_doc(), [line], NAMES, tool_text="Free cash flow, FY26: Rs 312 crore")[0].faults == []
+
+
+# the ruling of 27 Dec 2026: ordinary words are free; the hard content of a claim stands in what it cites
+def test_a_claim_in_other_everyday_words_passes():
+    assert faults("Margins were squeezed as copper got dearer faster than Kalinga could raise its prices [e1].") == []
+    assert faults("Ravi Sahu, the managing director, said utility orders hit a record in the company's history [e2].") == []
+
+
+def test_a_name_or_place_not_in_the_cited_sentence_is_cut():
+    assert any('"Bhubaneswar" is not in the source' in f for f in faults("The board approved a new plant at Bhubaneswar [e3]."))
+    assert any('"Anil"' in f for f in faults("Managing director Anil Sahu said utility orders were the highest in the company's history [e2]."))
+
+
+def test_a_plan_stays_a_plan():
+    assert any("said as done" in f for f in faults("Copper prices have settled, the CFO said [e4]."))
+    assert faults("The CFO expects copper prices to settle by the end of the year [e4].") == []
+
+
+def test_a_rank_the_source_does_not_give_is_cut():
+    assert any("rank or comparison" in f for f in faults("Kalinga Cables is the largest cable maker in Odisha [e3]."))
+
+
+def test_the_direction_of_a_cited_sentence_is_kept():
+    assert any("opposite" in f for f in faults("Kalinga Cables' export orders rose [e3]."))
+
+
+def test_a_sentence_about_something_else_is_cut():
+    assert any("about something else" in f for f in faults("Kalinga Cables cut its debt sharply [e4]."))
+
+
+def test_narrow_wording_read_as_it_is_meant():
+    assert faults("Net profit made up {kalcab.npm.q2fy27} of revenue in Q2 FY27.") == []
+    assert not any("worked out" in f for f in faults("The CFO expects copper prices to settle in the second half [e4]."))
+    assert faults("With that, on to what management said on the call.") == []
+    assert any("said as a level" in f for f in faults("Kalinga had {kalcab.np.growth.size} of net profit at the end of Q2 FY27."))

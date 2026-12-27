@@ -56,12 +56,12 @@ _FINER_AFTER = re.compile(r"^[ -](?:growth|volume|volumes|mix|per\b|realisation|
 _FINER_BEFORE = re.compile(r"(?:days of|months of|weeks of|times|% of|per ?cent of|share of|ratio of|multiple of|same[- ]store|like[- ]for[- ]like|segment|export|exports|domestic|retail|branded|volume|segmental|digital|online|"
                            r"[A-Z][a-z]+ (?:division|segment)|its \w+ business)[ -]$", re.I)
 
-UP = re.compile(r"\b(?:ros[e]|rises?|rising|risen|grew|grow(?:s|ing|n)?|increas\w*|up|higher|climb\w*|jump\w*|improv\w*|expand\w*|gain\w*|"
+UP = re.compile(r"\b(?:ros[e]|rises?|rising|risen|grew|grow(?:s|ing|n)?|increas\w*|(?<!made )(?<!make )(?<!makes )(?<!making )up(?! to\b)|higher|climb\w*|jump\w*|improv\w*|expand\w*|gain\w*|"
                 r"advanc\w*|surg\w*|doubl\w*|tripl\w*|went up|picked up|stronger|better|accelerat\w*)\b", re.I)
 DOWN = re.compile(r"\b(?:fell|fall(?:s|ing|en)?|drop\w*|declin\w*|decreas\w*|down|lower|slid\w*|shrank|shrunk|shrink\w*|contract\w*|dipp?\w*|"
                   r"slump\w*|plung\w*|eas(?:ed|ing)|went down|weaken\w*|worse\w*|deteriorat\w*|weaker|slow(?:ed|ing|s)?|decelerat\w*|halv\w*)\b", re.I)
 WIDEN, NARROW = re.compile(r"\bwiden\w*\b", re.I), re.compile(r"\bnarrow\w*\b", re.I)
-CAUSE_SAID = re.compile(r"\b(?:because|due to|owing to|thanks to|led by|driven by|as a result|caused by|on account of|resulted in|reasons?|"
+CAUSE_SAID = re.compile(r"\b(?:because|due to|led to|lead to|leads to|the main reason|explains? (?:most|much|all|part|half)|owing to|thanks to|led by|driven by|as a result|caused by|on account of|resulted in|reasons?|"
                         r"credit(?:s|ed)? \w+(?: \w+){0,6} (?:for|with)|attribut\w*|blam\w*|helped by|on the back of|boosted by|hurt by|"
                         r"weighed (?:on|down)|lifted by|pulled down|dragged|hit by|offset by|since)\b", re.I)
 _STANDALONE, _GROUP = re.compile(r"\bstand-?alone\b", re.I), re.compile(r"\b(?:consolidated|group|groupwide|group-wide)\b", re.I)
@@ -76,13 +76,24 @@ FRACTIONS = {"half": 0.5, "a half": 0.5, "one half": 0.5, "a third": 1 / 3, "one
              "a fifth": 0.2, "one fifth": 0.2, "one-fifth": 0.2, "a tenth": 0.1, "one tenth": 0.1, "one-tenth": 0.1, "two-fifths": 0.4}
 MULTIPLES = {"double": 2.0, "doubled": 2.0, "twice": 2.0, "two times": 2.0, "triple": 3.0, "tripled": 3.0, "three times": 3.0, "thrice": 3.0,
              "four times": 4.0, "quadrupled": 4.0, "halved": 0.5}
-_FRACTION = re.compile(r"\b(" + "|".join(sorted(map(re.escape, FRACTIONS), key=len, reverse=True)) + r")\b(?! percentage)", re.I)
+_FRACTION = re.compile(r"(?<!first )(?<!second )(?<!1st )(?<!2nd )(?<!the )\b(" + "|".join(sorted(map(re.escape, FRACTIONS), key=len, reverse=True))
+                       + r")\b(?! percentage)(?![- ](?:year|yearly|of (?:the )?(?:year|fy)))", re.I)
 _MULTIPLE = re.compile(r"\b(" + "|".join(sorted(map(re.escape, MULTIPLES), key=len, reverse=True)) + r")\b(?![- ](?:stack|digit|decker|edged|check))", re.I)
 NEGATION = re.compile(r"\b(?:not|no|never|neither|nor|without|n't|as against|rather than|instead of|unlike|other than|as opposed to)\b", re.I)
 # a line that defines a measure or says how to read one (the coordinator, 27 Dec 2026): it must cite its Glossary or Learn sentence
 DEFINES = re.compile(r"^(?!(?:here|there|this|that|it|these|those|what|which|who|so|now|below|above)\b)(?:an? |the )?[A-Za-z][\w /&+()'-]{1,60}? (?:is|are|means|measures|refers to|is defined as|is worked out as|"
                      r"is calculated as|is the share|tells|shows how)\b|\b(?:a higher|a lower|a rising|a falling|higher|lower)\b[^.;]{0,60}\b"
                      r"(?:means|signals|suggests|indicates|shows|tells)\b", re.I)
+# what a claim's cited sentence must hold, beyond ordinary words (the coordinator, 27 Dec 2026): a plan stays a plan; a rank or comparison
+# stands in the sentence
+PLAN = re.compile(r"\b(?:expect\w*|aim\w*|plan\w*|intend\w*|target\w*|hop(?:e|es|ed|ing)|propos\w*|will|would|shall|seek\w*|look(?:s|ing)? to|"
+                  r"guid\w*|outlook|likely|envisag\w*|anticipat\w*|forecast\w*|subject to|pending|to be)\b", re.I)
+RANK = re.compile(r"\b(?:largest|biggest|highest|lowest|smallest|fastest|slowest|strongest|weakest|best|worst|record|leading|top|"
+                  r"first(?! (?:half|quarter|nine|six|three)\b)|(?:the )?only (?:company|maker|player|firm|one|listed)|sole|unmatched|unique|"
+                  r"second-largest|second-biggest)\b", re.I)
+TITLES = set("""ceo cfo coo cto md cmd chairman chairperson chair director officer managing chief executive financial operating president founder
+promoter head vice whole-time wholetime joint group""".split())
+_PROPER = re.compile(r"(?<=[\w,;)%] )([A-Z][A-Za-z&'-]+)")
 SAID_BY = re.compile(r"\b(?:said|says|told|added|stated|noted|explained|according to)\b", re.I)
 EVENT = re.compile(r"\b(?:announc\w*|approv\w*|acquir\w*|launch\w*|sign\w*|won|commission\w*|appoint\w*|resign\w*|declar\w*|merg\w*|bought|sold|"
                    r"opened|closed|raised|issued|completed|filed|received|awarded|entered|exited|recommend\w*)\b", re.I)
@@ -408,7 +419,14 @@ class Checker:
         if not named:
             return
         k = named[-1][2]                                            # the name nearest before the figure
-        if not k or not mine or k == mine:
+        if not k:
+            span = lead if _measure_named(lead) else before
+            a, b = named[-1][0], named[-1][1]
+            finer = self._finer_not_held(cid, f, span[:a], span[a:b], span[b:])
+            if finer:
+                line.faults.append(f"{{{cid}}}: named as {finer}, which this figure is not")
+            return
+        if not mine or k == mine:
             return
         d = f.get("derived") or {}
         if d.get("op") == "share" and k in {measure_of(i, self.facts.get(i) or {}, self.facts) for i in d.get("inputs") or []}:
@@ -418,6 +436,32 @@ class Checker:
         if mine in ("opm", "npm") and k in ("op", "np") and re.search(r"margin", lead, re.I):
             return
         line.faults.append(f"{{{cid}}}: named as {MEASURE_WORDS[k][0]}, but it is {MEASURE_WORDS[mine][0]}")
+
+    def _finer_not_held(self, cid: str, f: Dict[str, Any], before: str, name: str, after: str) -> Optional[str]:
+        """A finer measure named beside a figure ("same-store sales growth", "export revenue") that the figure's id and measure do not carry: a
+        wrong figure under a right number (the coordinator, 27 Dec 2026). None when the figure is that measure, or the words are not a cut."""
+        toks = set(re.split(r"[._]", cid.lower())) | set(re.split(r"[\s._]+", str(f.get("measure") or "").lower()))
+        has = lambda w: any(t.startswith(w[:3]) for t in toks if t)              # noqa: E731
+        d = (f.get("derived") or {}).get("op")
+        m = _FINER_BEFORE.search(before)
+        if m:
+            mod = m.group(0).strip(" -").lower()
+            if re.match(r"(?:days|months|weeks) of|times|% of|per ?cent of|share of|ratio of|multiple of", mod):
+                return None                                         # "% of revenue": a ratio, checked by its unit and its parts
+            keys = {"same-store": ("ss", "same", "sto", "lfl"), "same store": ("ss", "same", "sto", "lfl"), "like-for-like": ("lfl", "lik", "ss"),
+                    "like for like": ("lfl", "lik", "ss")}.get(mod, (re.sub(r"[^a-z]", "", mod.split()[0])[:3],))
+            if not any(t.startswith(k) for t in toks if t for k in keys):
+                return f"{mod} {name.strip()}"
+            return None
+        m = _FINER_AFTER.match(after)
+        if m:
+            w = m.group(0).strip(" -").split()[0].lower()
+            if w == "growth" and is_change(f, cid) or w == "margin" and f.get("unit") in ("pct", "pct2") or \
+                    w == "share" and (d == "share" or f.get("unit") in ("pct", "pct2")) or w in ("of",) or has(w):
+                return None
+            if w in ("volume", "volumes", "realisation", "realization", "per", "mix", "yield"):
+                return f"{name.strip()} {w}"
+        return None
 
     def _names_another(self, cid: str, lead: str) -> Optional[str]:
         """Another held figure of the same company and period whose own id the words before this one name ("subscription revenue" is
@@ -484,7 +528,8 @@ class Checker:
         chg = is_change(f, cid)
         if re.search(r"\bby\s*(?:about |around |nearly |almost |some |roughly )?$", tail, re.I) and not chg and f.get("unit") not in ("count", "days"):
             line.faults.append(f"{{{cid}}}: said as a change (\"by\"), but it is a level")
-        elif re.search(r"\b(?:to|at|stood at|was|were|of)\s*(?:about |around |nearly |almost |some |roughly )?$", tail, re.I) and chg:
+        elif re.search(r"\b(?:to|at|stood at|was|were|of|had|has|have|reached|totalled|totaled|numbered|ended (?:the \w+ )?with)\s*"
+                       r"(?:about |around |nearly |almost |some |roughly )?$", tail, re.I) and chg:
             # "a rise of {size}", "growth was {growth}", "up {x} at {y}": the words name the change itself
             if re.search(r"\b(?:growth|rise|increase|fall|decline|drop|change|jump|gain|dip|improvement|expansion|contraction|widening|narrowing)"
                          r"\b[^{}]{0,30}$", tail, re.I) and not re.search(r"\bto\s*(?:about |around |nearly |almost |some |roughly )?$", tail, re.I):
@@ -583,14 +628,34 @@ class Checker:
                 line.faults.append("a cause with no sentence cited that states it")
             elif not any(CAUSE_SAID.search(c["text"]) for c in cited):
                 line.faults.append("a cause the cited sentence does not state as a cause")
+        if RANK.search(plain) and len(line.refs) < 2 and not any(RANK.search(c["text"]) for c in cited) and \
+                (cited or line.refs or self.companies_named(plain)):
+            line.faults.append(f"a rank or comparison (\"{RANK.search(plain).group(0)}\") that the source does not give")
+        if line.refs or cited:
+            self._hard_content(line, plain, cited)
         if cited:
-            mine = [w for w in words(plain) if w not in SOFT_STEMS and w not in self._name_stems()]
-            theirs = set(w for c in cited for w in words(c["text"] + " " + c.get("speaker", ""))) | self._cell_word_stems(line.refs) | self._name_stems()
-            missing = [w for w in dict.fromkeys(mine) if w not in theirs and not any(_near_stem(w, t) for t in theirs)]
-            if len(mine) and len(missing) > max(1, len(set(mine)) // 4):
-                line.faults.append(f"the cited sentence does not say this ({', '.join(missing[:4])})")
-            if bool(NEGATION.search(plain)) != bool(any(NEGATION.search(c["text"]) for c in cited)):
+            # ordinary words are free (the coordinator, 27 Dec 2026); the sentence must be about the same thing: two content words in common
+            mine = [w for w in dict.fromkeys(words(plain)) if w not in SOFT_STEMS and w not in self._name_stems() and w not in TITLES
+                    and not PLAN.fullmatch(w) and not SAID_BY.fullmatch(w)]
+            theirs = set(w for c in cited for w in words(c["text"] + " " + c.get("speaker", ""))) | self._cell_word_stems(line.refs)
+            shared = [w for w in mine if w in theirs or any(_near_stem(w, t) for t in theirs)]
+            if len(shared) < min(2, len(mine)):
+                line.faults.append("the cited sentence is about something else")
+            # a no or a not is read in the part of the sentence the line says (a line may say one clause of a two-clause sentence)
+            parts = [x for c in cited for x in re.split(r"[,;:]| and | but | while ", c["text"]) if x.strip()] or [c["text"] for c in cited]
+            best = max(parts, key=lambda x: len(set(mine) & set(words(x))))
+            neg = bool(NEGATION.search(plain))
+            if (neg and not any(NEGATION.search(c["text"]) for c in cited)) or (not neg and NEGATION.search(best)):
                 line.faults.append("says the opposite of the cited sentence (a not, no or never)")
+            if PLAN.search(plain) and not any(PLAN.search(c["text"]) for c in cited):
+                line.faults.append(f"a plan (\"{PLAN.search(plain).group(0)}\") that the cited sentence does not state")
+            for c in cited:                                 # a plan, hope or approval stays one: "expects" never becomes "has"
+                for clause in re.split(r"[,;:]| and | but ", c["text"]):
+                    if PLAN.search(clause) and not PLAN.search(plain):
+                        cw = {w for w in words(clause) if w not in SOFT_STEMS and w not in self._name_stems()}
+                        if len([w for w in mine if w in cw or any(_near_stem(w, t) for t in cw)]) >= 2:
+                            line.faults.append(f"a plan or hope (\"{PLAN.search(clause).group(0)}\") said as done")
+                            break
         elif not line.refs and not line.attached and not line.tool_figures and not is_heading(line.raw):
             if DEFINES.search(plain) and not self.companies_named(plain) and not SAID_BY.search(plain):
                 own = self.glossary_sentence(plain)
@@ -598,8 +663,81 @@ class Checker:
                     line.cites.append(own)          # the Glossary's own sentence, or it but for filler words: its badge, not a cut
                 else:
                     line.faults.append("a definition with no Glossary or Learn sentence cited")
-            elif self.companies_named(plain) or SAID_BY.search(plain) or EVENT.search(plain) or periods_in(plain):
+            elif not self.companies_named(plain) and self._about_glossary(plain):
+                line.faults.append("a definition with no Glossary or Learn sentence cited")
+            elif self.companies_named(plain) or EVENT.search(plain) or periods_in(plain) or (
+                    SAID_BY.search(plain) and (self._proper_nouns(plain) or NUMBER.search(plain))):
                 line.faults.append("a claim with no sentence cited")
+
+    def _proper_nouns(self, plain: str) -> List[str]:
+        """Names inside the line (not its first word): of a person, place, product or scheme; not a month, a period, a title or a held company."""
+        own = self._name_stems() | {n.lower() for ns in self.names.values() for x in ns for n in x.split()}
+        out = []
+        for m in _PROPER.finditer(plain):
+            w = m.group(1)
+            lw = re.sub(r"'s$", "", w.lower())
+            if lw in own or stem(lw) in own or lw in TITLES or lw[:3] in _MON or re.fullmatch(r"(?:FY|Q[1-4]|H[12])\w*", w) or \
+                    lw in ("finlit", "india", "indian", "rs", "inr", "crore", "lakh") or any(lw == x for p, _ in _PHRASES for x in p.split()):
+                continue
+            out.append(w)
+        return out
+
+    def _hard_content(self, line: Line, plain: str, cited: List[Dict[str, Any]]) -> None:
+        """What a line holds beyond ordinary words must stand in what it cites (the coordinator, 27 Dec 2026): a name, a period, a measure, a
+        direction. One missing: "not in the source"; one opposed: a contradiction. Numbers are the figure check's (attach)."""
+        src = " ".join(c["text"] + " " + c.get("speaker", "") + " " + str(c.get("company") or "") for c in cited)
+        src_words = set(words(src)) | self._cell_word_stems(line.refs)
+        src_low = src.lower()
+        src4 = {w[:4] for w in re.findall(r"[a-z]{4,}", src_low)}
+        initials = "".join(w[0] for w in re.findall(r"[a-z]+", src_low) if w not in ("of", "and", "the", "in", "for"))
+        cell_toks = {t for r in line.refs + line.attached for t in re.split(r"[._\s]+", (r + " " + str((self.facts.get(r) or {}).get("measure") or "")).lower()) if t}
+        all_toks = {t for r in self.facts for t in re.split(r"[._]", r.lower()) if t}
+        tokens = plain.split()
+        for w in self._proper_nouns(plain):
+            for part in [x for x in w.split("-") if x[:1].isupper()]:
+                lw = part.lower()
+                prev = tokens[tokens.index(w) - 1] if w in tokens and tokens.index(w) > 0 else ""
+                run = (prev[:1] + part[:1]).lower() if prev[:1].isupper() else ""
+                if stem(lw) in src_words or lw[:4] in src4 or re.search(r"(?<![a-z])" + re.escape(lw) + r"(?![a-z])", src_low) or \
+                        (part.isupper() and (lw in initials or any(lw in t for t in all_toks))) or \
+                        any(lw[:3] in t or (run and t.startswith(run)) for t in cell_toks):
+                    continue
+                line.faults.append(f"\"{w}\" is not in the source")
+                break
+        cells_measures = {measure_of(r, self.facts.get(r) or {}, self.facts) for r in line.refs + line.attached}
+        for a, b, k in _measure_named(D.REF.sub(lambda m: " " * len(m.group(0)), plain)):
+            if k and cited and k not in cells_measures and not set(words(plain[a:b])) <= src_words:
+                line.faults.append(f"\"{plain[a:b]}\" is not in the source")
+        if cited:
+            said = periods_in(src)
+            stated = periods_in(plain)
+            held = set().union(*(_cell_period(f, self.facts) for f in self.facts.values())) if self.facts else set()
+            if stated and said and not _period_fits(stated, said) and not line.refs:
+                line.faults.append(f"said for {self._period_words(stated)}, but the cited sentence is about {self._period_words(said)}")
+            elif stated and not said and not _period_fits(stated, held) and not line.refs:
+                line.faults.append(f"{self._period_words(stated)} is not in the source")
+            if not line.refs:
+                up, down = bool(UP.search(plain)), bool(DOWN.search(plain))
+                s_up, s_down = bool(UP.search(src)), bool(DOWN.search(src))
+                if (up and not down and s_down and not s_up) or (down and not up and s_up and not s_down):
+                    line.faults.append("the direction is the opposite of the cited sentence's")
+                elif (up or down) and not (s_up or s_down):
+                    line.faults.append("a direction that is not in the source")
+
+    def _about_glossary(self, plain: str) -> bool:
+        """An uncited line with no figure that says what FinLit's Glossary or Learn sentence is about, in other terms (three content words of it)."""
+        mine = {w for w in words(plain) if w not in SOFT_STEMS}
+        for e in self.evidence.values():
+            if e.get("kind") != "finlit":
+                continue
+            term = re.split(r" (?:is|are|means|measures|refers to)\b", e["text"], maxsplit=1)
+            theirs = {w for w in words(e["text"]) if w not in SOFT_STEMS}
+            tw = {w for w in words(term[0]) if w not in SOFT_STEMS} if len(term) > 1 else set()
+            if tw and tw <= mine and len(mine & theirs) >= 3:
+                return True                                 # names the term the sentence defines, and says something of it
+            if not tw and len(mine & theirs) >= max(5, len(theirs) // 2):
+                return True                                 # a sentence with no "is" or "means": most of it said again
+        return False
 
     def glossary_sentence(self, plain: str) -> Optional[str]:
         """The id of FinLit's own sentence (a Glossary or Learn line) that this uncited line is, but for filler words; None when there is none."""
