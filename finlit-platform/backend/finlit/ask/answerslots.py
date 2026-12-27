@@ -532,8 +532,7 @@ WHY_ASKED = re.compile(r"\bwhy\b|\breasons?\b|\bwhat (?:made|makes|drove|drives|
 
 
 def _largest_part(doc: Dict[str, Any], first: "Offer") -> str:
-    """The bridge's largest part in the direction the profit moved, as arithmetic: "Higher interest cost took away the most from the profit
-    before tax: {fin.effby}." Only for line one's own company (a single-company document) and a profit line; "" without a bridge."""
+    """The bridge's largest part in the direction the profit moved, as arithmetic: "Higher interest cost took away the most: {fin.effby}." Only for line one's own company (a single-company document) and a profit line; "" without a bridge."""
     if first.measure not in PROFITS or first.company and first.slot.startswith(("f:a.", "f:b.", "f:c.")):
         return ""
     cells = doc.get("cells") or {}
@@ -552,7 +551,7 @@ def _largest_part(doc: Dict[str, Any], first: "Offer") -> str:
         what = D.said(str(b.get("title") or ""), cells).lower().replace("what moved ", "")
         if not size or not name or not what.startswith("the "):
             return ""
-        return f"{name} {'added' if t > 0 else 'took away'} the most {'to' if t > 0 else 'from'} {what}: {{{size}}}."
+        return f"{name} {'added' if t > 0 else 'took away'} the most: {{{size}}}."
     return ""
 
 

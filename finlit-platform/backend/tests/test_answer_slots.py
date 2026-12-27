@@ -344,7 +344,7 @@ def test_a_one_off_that_turns_the_story_is_said_in_line_one_from_the_document_s_
     got, info = S.compose(doc, "{f:np.short}\n{b:table}", S.asked_lines(q), question=q)
     assert got is not None, info
     assert _verdict(got) == ("Net loss widened on the year to ₹5,975 crore in Q2 FY27. Without one-off items, the loss before tax narrowed to "
-                             "₹5,499 crore from ₹5,565 crore. Higher interest cost took away the most from the profit before tax: ₹567 crore.")
+                             "₹5,499 crore from ₹5,565 crore. Higher interest cost took away the most: ₹567 crore.")
     assert {"pbx.sizenow", "pbx.sizethen"} <= set(D.refs(got["blocks"][0]["text"]))
     got, _ = S.compose(_titan(), "{f:np.short}\n{b:table}")          # no one-off cells held: nothing added
     assert "one-off" not in _verdict(got)
@@ -367,10 +367,10 @@ def test_without_a_held_reason_line_one_gives_the_bridge_s_largest_part_as_arith
     doc["private"] = False
     q = "How did Vodafone Idea do last quarter?"
     got, _ = S.compose(doc, "{f:np.short}\n{b:table}", S.asked_lines(q), question=q)
-    assert _verdict(got).endswith("Higher interest cost took away the most from the profit before tax: ₹567 crore.")
+    assert _verdict(got).endswith("Higher interest cost took away the most: ₹567 crore.")
     assert S.NO_REASON not in _verdict(got) and "because" not in _verdict(got)
     got, _ = S.compose(_titan(reason=False), "{f:np.short}\n{b:table}", question="Why did Titan's profit rise?")
-    assert _verdict(got).endswith("Higher operating profit added the most to the profit before tax: ₹1,109 crore.")
+    assert _verdict(got).endswith("Higher operating profit added the most: ₹1,109 crore.")
     d = _titan(reason=False)
     d["blocks"] = [b for b in d["blocks"] if b["kind"] != "bridge"]
     got, _ = S.compose(d, "{f:np.short}\n{b:table}", question="Why did Titan's profit rise?")
