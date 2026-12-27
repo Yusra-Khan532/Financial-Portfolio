@@ -54,7 +54,7 @@
    "title": "Global context",
    "access": "paid",
    "lead": "SEBI's annual report places India first worldwide by number of IPOs and third by funds raised in 2025-26, with offers for sale often above half of issue size against 6-29 per cent in the US.",
-   "body_html": "<p>Every major market makes a company disclose before it sells shares to the public, but the mechanics differ. In the United States, the SEC describes going public as typically meaning an IPO. Under the Securities Act a company files a registration statement with the SEC before offering, and the registered securities may not be sold until SEC staff declares that statement effective. After that it reports under the Exchange Act.</p><p>The US registration statement has two parts. Part I is the prospectus given to investors: the business, financial condition and results, risk factors, management, and audited financial statements. Part II holds additional information and exhibits that are filed but not delivered to investors. Any company may use Form S-1; non-financial disclosure follows Regulation S-K and financial statements follow Regulation S-X. India's structure looks alike in outline: a draft reviewed by the regulator, then a final prospectus. Indian features that the two SEC pages read for this document do not describe include a public comment period of at least 21 days on the draft, fixed investor categories with a reserved share for retail investors, and a regulator-set timetable that lists shares on the third working day after close.</p><p>The biggest contrast SEBI itself draws is in who receives the money. In its study of IPOs to December 2025, the offer-for-sale share of India's IPOs often exceeded 50 per cent of issue size, against 0 to 4 per cent in China and Hong Kong and 6 to 29 per cent in the US, based on Bloomberg data cited by SEBI. Indian Main Board IPOs had an OFS share above 60 per cent from 2016, peaking at 87 per cent in 2020, while SME issues stayed mostly fresh issues with OFS between 0 and 27 per cent. The share of 'OFS-dominant' issues (above 70 per cent) fell from over half in 2017-2021 to about one-fourth recently.</p><p>Scale has also shifted. SEBI's chairman's message for 2025-26 places India first in the world by number of IPOs and third by funds raised. One further comparison is a listing venue inside India: on an exchange in an International Financial Services Centre, the 25 per cent minimum public offer for smaller companies reads as 10 per cent, whatever the post-issue capital. FinLit has not researched IPO processes outside India and the US for this document, so it does not compare other regulators.</p>"
+   "body_html": "<p>Every major market makes a company disclose before it sells shares to the public, but the mechanics differ. In the United States, a registration statement has two parts. Part I is the prospectus given to investors: the business, financial condition and results, risk factors, management, and audited financial statements. Part II holds additional information and exhibits that are filed but not delivered to investors. Any company may use Form S-1; non-financial disclosure follows Regulation S-K and financial statements follow Regulation S-X. India's structure looks alike in outline: a draft reviewed by the regulator, then a final prospectus. Indian features that the SEC page read for this document does not describe include a public comment period of at least 21 days on the draft, fixed investor categories with a reserved share for retail investors, and a regulator-set timetable that lists shares on the third working day after close.</p><p>The biggest contrast SEBI itself draws is in who receives the money. In its study of IPOs to December 2025, the offer-for-sale share of India's IPOs often exceeded 50 per cent of issue size, against 0 to 4 per cent in China and Hong Kong and 6 to 29 per cent in the US, based on Bloomberg data cited by SEBI. Indian Main Board IPOs had an OFS share above 60 per cent from 2016, peaking at 87 per cent in 2020, while SME issues stayed mostly fresh issues with OFS between 0 and 27 per cent. The share of 'OFS-dominant' issues (above 70 per cent) fell from over half in 2017-2021 to about one-fourth recently.</p><p>Scale has also shifted. SEBI's chairman's message for 2025-26 places India first in the world by number of IPOs and third by funds raised. One further comparison is a listing venue inside India: on an exchange in an International Financial Services Centre, the 25 per cent minimum public offer for smaller companies reads as 10 per cent, whatever the post-issue capital. FinLit has not researched IPO processes outside India and the US for this document, so it does not compare other regulators.</p>"
   },
   {
    "key": "cases",
@@ -95,8 +95,8 @@
    "key": "sources",
    "title": "Sources and methodology",
    "access": "free",
-   "lead": "This document rests on twenty-two primary sources, all read on 24 December 2026: SEBI's regulations, master circular, circulars, orders, board releases and annual report, four offer documents and two SEC pages.",
-   "body_html": "<p>FinLit built this document from primary sources only: the ICDR text as amended to 21 March 2026, the ICDR Master Circular of 9 February 2026, the T+3 circular, SEBI's consolidated copy of the SCRR (its SEBI page dated 13 March 2026), SEBI's 2025-26 annual report, SEBI press releases (including PR No. 85/2026 on the 22 December 2026 board meeting, read in its English PDF), SEBI's 8 April 2026 circular on pledged-share lock-in, the 2018 Gazette notification of the ICDR, the Trafiksol orders, the offer documents of LIC, Paytm, Hyundai Motor India and Reliance Power, and two SEC pages. All were read on 24 December 2026. Every worked example (band width, lots, listing-day change, OFS share, growth in listings) was computed in code from the offer-document and annual-report figures. SEBI's 2025-26 annual report is dated as SEBI's Annual Reports listing prints it. Not covered, because no primary source answered when read: NSE's own primary-market statistics, subscription multiples for LIC, Paytm, Hyundai and Reliance Power, the listing prices of Hyundai and Reliance Power, and IPO processes outside India and the US. Live issue data is left to the IPO tool.</p>"
+   "lead": "This document rests on twenty-four primary sources, all read on 24 December 2026: SEBI's regulations, master circular, circulars, orders, board releases and annual report, four offer documents and one SEC page.",
+   "body_html": "<p>FinLit built this document from primary sources only: the ICDR text as amended to 21 March 2026, the ICDR Master Circular of 9 February 2026, the T+3 circular, SEBI's consolidated copy of the SCRR (its SEBI page dated 13 March 2026), SEBI's 2025-26 annual report, SEBI press releases (including PR No. 85/2026 on the 22 December 2026 board meeting, read in its English PDF), SEBI's 8 April 2026 circular on pledged-share lock-in, the 2018 Gazette notification of the ICDR, the Trafiksol orders, the offer documents of LIC, Paytm, Hyundai Motor India and Reliance Power, and one SEC page. All were read on 24 December 2026. Every worked example (band width, lots, listing-day change, OFS share, growth in listings) was computed in code from the offer-document and annual-report figures. SEBI's 2025-26 annual report is dated as SEBI's Annual Reports listing prints it. Not covered, because no primary source answered when read: NSE's own primary-market statistics, subscription multiples for LIC, Paytm, Hyundai and Reliance Power, the listing prices of Hyundai and Reliance Power, and IPO processes outside India and the US. Live issue data is left to the IPO tool.</p>"
   }
  ],
  "sources": [
@@ -233,15 +233,6 @@
    "section": "paras 2-3, 11, 13, 109, 144",
    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/ORDER_1787913855.pdf",
    "published": "2026-08-28",
-   "read": "2026-12-24"
-  },
-  {
-   "id": "s18",
-   "publisher": "US SEC",
-   "document": "Going Public (resources for small businesses)",
-   "section": "page text",
-   "url": "https://www.sec.gov/resources-small-businesses/going-public",
-   "published": "2024-06-21",
    "read": "2026-12-24"
   },
   {
@@ -1136,15 +1127,6 @@
    "source": "s7",
    "locator": "whole",
    "as_of": "2026-11-23"
-  },
-  {
-   "id": "f91",
-   "text": "SEC: going public typically refers to a company's initial public offering; the Securities Act requires a registration statement filed with the SEC before offering, and registered securities cannot be sold until SEC staff declares the registration statement effective; the company then becomes subject to Exchange Act reporting.",
-   "value": null,
-   "unit": null,
-   "source": "s18",
-   "locator": "page text",
-   "as_of": "2024-09-03"
   },
   {
    "id": "f92",
