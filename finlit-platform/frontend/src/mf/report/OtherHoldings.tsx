@@ -14,9 +14,11 @@ import "../../styles/mfOtherHoldings635.css";
 /** The tip of one holding: its share of the fund, industry or type, value and size rank. */
 export const holdTip = (h: HRow, count: number, ...extra: (string | null)[]) => tip(h.name, `Share of the fund\t${nf(h.pct, 2)}%`,
   h.industry ? `Industry\t${h.industry}` : `Type\t${KIND_NAME[h.kind]}`, ...extra, h.valueLakh != null ? `Value\t₹${nf(h.valueLakh, 2)} lakh` : null,
-  `Size rank\t${h.rank} of ${count}`, h.raw && h.raw !== h.name ? `As published: ${h.raw}` : null);
+  h.kind === "cash" ? "Cash line\tnot counted among the holdings" : `Size rank\t${h.rank} of ${count}`, h.raw && h.raw !== h.name ? `As published: ${h.raw}` : null);
 
 const plural = (n: number, one: string, many = one + "s") => `${n} ${n === 1 ? one : many}`;
+/** "The other 52 holdings and 3 cash lines": a cash line is not a holding (27 Dec 2026, the coordinator's ruling), so it is counted on its own. */
+export const otherHead = (n: number, cash: number) => `The other ${plural(n, "holding")}${cash ? ` and ${plural(cash, "cash line")}` : ""}`;
 
 function Name({ h, count }: { h: HRow; count: number }) {
   return (<li {...holdTip(h, count)} tabIndex={h.symbol ? undefined : 0}>
@@ -61,10 +63,10 @@ export function OtherHoldings({ rest, count, asOf }: { rest: HRow[]; count: numb
 
   return (<div className="msr-oh">
     <div className="msr-oh-top">
-      <div><h3 className="msr-h3">The other {all.n} holdings</h3>
+      <div><h3 className="msr-h3">{otherHead(all.n - all.cash.length, all.cash.length)}</h3>
         <p className="msr-oh-sub">Together {nf(all.pct, 2)}% of the fund · grouped by type, largest first inside each group</p></div>
       <label className="msr-oh-q"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" /><path d="m20 20-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
-        <span className="msr-oh-sr">Search the other {all.n} holdings by name</span>
+        <span className="msr-oh-sr">Search {otherHead(all.n - all.cash.length, all.cash.length).replace(/^The/, "the")} by name</span>
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search a name, e.g. Kotak" autoComplete="off" spellCheck={false} /></label>
     </div>
     <div className="msr-oh-panel">
