@@ -61,7 +61,7 @@ def test_landmark_cars_row_is_jul_sep_and_the_group_totals_follow():
         assert "₹1,302 Cr" not in t and "+22.7%" not in t and "+110.6%" not in t and "2,08,285" not in t and "16,682" not in t
     assert '₹1,452 Cr</td><td class="kd-r"><span class="kd-up">+19.9%</span></td><td class="kd-r">–</td><td class="kd-r">5.7%' in q
     assert "₹2,08,434 Cr combined" in q and "₹16,686 Cr combined" in q and "sales grew 23.7%." in q
-    assert "revenue moved +7.7%" not in f and 'revenue ₹1,452 Cr (<span class="kd-up">+19.9%</span>), operating profit ₹83 Cr' in f
+    assert "revenue moved +7.8% and operating profit +6.9%." in f and 'revenue ₹1,452 Cr (<span class="kd-up">+19.9%</span>), operating profit ₹83 Cr' in f
 
 
 def test_the_old_lt_change_lines_are_retired_and_the_feed_says_63():
