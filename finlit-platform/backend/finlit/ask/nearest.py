@@ -222,6 +222,12 @@ def _match(question: str) -> Optional[Tuple[Dict[str, Any], int]]:
         end = stop.start() if stop else len(q)
         phrase = q[w.end():end]
         inside = [f for f in found if w.end() <= f[0] and f[3] <= end]
+        if not inside:
+            from . import senses
+            for pat, t, _ in _asked_index():
+                m = pat.search(phrase)
+                if m and m.group(0) in senses.SENSES:
+                    return _settle(q, t, w.end() + m.start(), m.group(0))   # "What is an ATM option?": an alias only the table may decide
         if inside:
             last = [f for f in inside if not q[f[3]:end].strip(" '\"")]
             if last:

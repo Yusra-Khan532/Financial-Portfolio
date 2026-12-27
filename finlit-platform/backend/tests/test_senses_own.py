@@ -41,3 +41,20 @@ def test_pick_and_its_table():
         for name, rx in rows:
             assert not rx.search(acronym), (acronym, name)               # the acronym is never a cue for itself
     assert nearest.glossary_term("What is EV/EBITDA?")["term"].startswith("Enterprise value to EBITDA")   # a longer name is untouched
+
+
+@pytest.mark.parametrize("q, want", [
+    # the coordinator's review of #2779: more cues, and an alias only the table may decide
+    ("What is LTV for a flat?", "Loan-to-value"),
+    ("What is PCR for traders?", "Put-call ratio"),
+    ("What is NII quota in a public issue?", "NII (non-institutional investor)"),
+    ("What is PV of a bond?", "Discount rate and present value"),
+    ("What is an ATM option?", "In the money, at the money"),
+])
+def test_the_second_set_of_cues_and_an_alias_only_the_table_decides(q, want):
+    assert nearest.glossary_term(q)["term"].startswith(want)
+
+
+def test_an_alias_the_table_holds_is_still_none_without_a_cue():
+    assert nearest.glossary_term("What is an ATM?") is None
+    assert nearest.glossary_term("What is the EV of ITC?") is None      # a company alone cues neither meaning
