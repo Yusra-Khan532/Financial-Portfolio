@@ -62,6 +62,50 @@ def by_isin(holdings: Optional[List[Dict[str, Any]]]) -> Tuple[Optional[List[Dic
     return out, unmatched
 
 
+def stock_key(h: Dict[str, Any], fund_code: Any) -> Optional[str]:
+    """27 Dec 2026 (the coordinator): one matching rule for overlap on both pages, the compare page's (frontend/src/lib/fundOverlap.ts stockKey; both
+    are tested on tests/fixtures/overlap_keys.json). A share line is matched by its issuer: an Indian ordinary or partly paid share (IN + E or 9 +
+    4-character issuer + 01) is keyed "IN:<issuer>", so Bharti Airtel's fully paid INE397D01024 and partly paid IN9397D01014 are one stock; a share
+    listed abroad by its own ISIN. A line with no usable ISIN is never matched by name: it stays the fund's own. A derivative line, a non-equity line
+    and an Indian ISIN that is not a share (bond, paper, preference, fund unit) are not stocks (None). Pure: tested."""
+    from ..disclosure_parsers.model import DERIVATIVE
+    if h.get("assetClass") != "equity" or DERIVATIVE.search(h.get("name") or ""):
+        return None
+    isin = (h.get("isin") or "").strip().upper()
+    if re.fullmatch(r"[A-Z]{2}[A-Z0-9]{9}\d", isin):
+        if isin.startswith("IN"):
+            return "IN:" + isin[3:7] if isin[2] in "E9" and isin[7:9] == "01" else None
+        return isin
+    return f"noisin:{fund_code}:{(h.get('name') or '').strip().lower()}"
+
+
+NO_ISIN_MAX = 0.05     # above this share of a fund's share part without a usable ISIN, the fund is left out of the overlap (the compare page: the same)
+
+
+def no_isin_weight(holdings: Optional[List[Dict[str, Any]]], fund_code: Any) -> float:
+    """The share (0 to 1) of a fund's share part whose lines carry no usable ISIN, by weight. Share lines are those stock_key keeps (a foreign ISIN is
+    usable; derivatives, debt and lines that are not shares do not enter the weight). 0.0 when the fund has no share line. Pure: tested."""
+    total = without = 0.0
+    for h in holdings or []:
+        k = stock_key(h, fund_code)
+        if k is None or not isinstance(h.get("pct"), (int, float)) or h["pct"] <= 0:
+            continue
+        total += h["pct"]
+        if k.startswith("noisin:"):
+            without += h["pct"]
+    return without / total if total > 0 else 0.0
+
+
+def overall_word(levels: Sequence[Optional[int]]) -> str:
+    """The overall word from the six readings' levels. A reading that is not known (level None) does not count; when none is known the word is
+    "Not known" (27 Dec 2026, the coordinator). Pure: tested."""
+    known = [x for x in levels if x is not None]
+    if not known:
+        return "Not known"
+    avg = mean(known)
+    return "Widely spread" if avg >= 1.5 else "Spread" if avg >= 1.0 else "Partly spread" if avg >= 0.5 else "Concentrated"
+
+
 def master_names(funds: List[Dict[str, Any]], names: Dict[str, str]) -> int:
     """Task #389 (fault 10): every holding line with an ISIN the listed-company master knows (disclosure_isin -> companies) takes the master's name
     ("EQ - BHARTI AIRTEL LTD." and "ITC LTD" arrive as the fund files wrote them, some cut short: "EQ - ADANI PORTS AND SPECIAL ECONO"); the fund file's
@@ -227,13 +271,21 @@ def spread(funds: List[Dict[str, Any]], size_of: Callable[[Optional[str], Option
     def eq_map(f):
         m: Dict[str, float] = {}
         for h in f["holdings"]:
-            if h.get("assetClass") == "equity":
-                k = h.get("isin") or h.get("name")
+            k = stock_key(h, f["code"])
+            if k is not None and isinstance(h.get("pct"), (int, float)) and h["pct"] > 0:   # a short leg or a negative line is not a holding
                 m[k] = m.get(k, 0.0) + h["pct"]
         return m
 
     overlap: List[Dict[str, Any]] = []
     with_shares = [f for f in disclosed if any(h.get("assetClass") == "equity" for h in f["holdings"])]
+    # 27 Dec 2026 (the coordinator): a fund whose share lines carry no ISIN (HDFC's factsheet gives none) cannot be matched by the shared rule; it is
+    # left out of the pairs and every overlap figure and named, never paired as a 0% overlap
+    # By weight (the coordinator, 27 Dec 2026): where the share lines without a usable ISIN weigh more than 5% of the fund's share part, the fund is left
+    # out and named with that weight; at 5% or less they stay the fund's own lines
+    no_isin_share = {f["code"]: no_isin_weight(f["holdings"], f["code"]) for f in with_shares}
+    no_isin = [c for c, w in no_isin_share.items() if w > NO_ISIN_MAX]
+    no_isin_pct = {str(c): round(no_isin_share[c] * 100) for c in no_isin}
+    with_shares = [f for f in with_shares if f["code"] not in no_isin]
     for i in range(len(with_shares)):
         for j in range(i + 1, len(with_shares)):
             a, b = eq_map(with_shares[i]), eq_map(with_shares[j])
@@ -270,30 +322,45 @@ def spread(funds: List[Dict[str, Any]], size_of: Callable[[Optional[str], Option
         houses[f.get("amc") or ""] = houses.get(f.get("amc") or "", 0) + 1
     top_house = sorted(houses.items(), key=lambda x: -x[1])[0]
     top_overlap = max(overlap, key=lambda o: o["pct"]) if overlap else None
-    equity_share = mix["shares"] + mix["sharesUnknown"]
+    # 27 Dec 2026 (the coordinator): a fund whose asset split is not loaded is not counted as shares; the share is of the funds whose split is known,
+    # those left out are counted, and with none known the reading is "Not known"
+    split_known = 1.0 - mix["sharesUnknown"]
+    equity_share = mix["shares"] / split_known if split_known > 1e-9 else None
+    split_missing = sum(1 for f in funds if not f.get("assetSplit") or not sum((f["assetSplit"].get(c) or 0) for c in ("equity", "debt", "cash", "other")))
 
     # readings -> words (kept on the server)
     r = independent / len(moving) if moving else 1.0
     wide = bool(stock_list) and stock_list[0]["w"] < 0.03
-    low_ov = top_overlap is None or top_overlap["pct"] < 15
+    # 27 Dec 2026 (the coordinator): a fund whose holdings are not loaded is left out of every overlap figure and named, never read as 0. With no
+    # known pair the overlap is "Not known" and has no level, so it does not count in the overall word (it used to read "Low" at the best level)
+    not_loaded = sum(1 for f in funds if not f.get("holdings"))
+    low_ov = top_overlap is not None and top_overlap["pct"] < 15
     lean = top_house[1] / len(funds) >= 0.4
     readings = {
-        "together": {"word": "Move as one" if r < 0.35 else "Move partly together" if r < 0.6 else "Move on their own", "level": 0 if r < 0.35 else 1 if r < 0.6 else 2,
+        # 27 Dec 2026 (the coordinator, as for the overlap): with no pair of funds that has NAVs to compare, or no stock known, the reading is
+        # "Not known" without a level, never a default word (it read "Move on their own" and "Concentrated")
+        "together": {"word": "Not known" if not pairs else "Move as one" if r < 0.35 else "Move partly together" if r < 0.6 else "Move on their own",
+                     "level": None if not pairs else 0 if r < 0.35 else 1 if r < 0.6 else 2,
                      "independent": independent, "of": len(moving), "range": [min(pairs), max(pairs)] if pairs else None},
-        "underneath": {"word": "Widely spread" if wide else "Concentrated", "level": 2 if wide else 0, "stocks": len(stock_list), "inTwoOrMore": len(multi),
+        "underneath": {"word": "Not known" if not stock_list else "Widely spread" if wide else "Concentrated", "level": None if not stock_list else 2 if wide else 0,
+                       "stocks": len(stock_list), "inTwoOrMore": len(multi),
                        "inTwoOrMoreShare": sum(s["w"] for s in multi)},
-        "overlap": {"word": "Low" if low_ov else "Moderate" if top_overlap["pct"] < 30 else "High", "level": 2 if low_ov else 1 if top_overlap["pct"] < 30 else 0, "top": top_overlap},
+        "overlap": ({"word": "Not known", "level": None, "top": None, "notLoaded": not_loaded, "noIsin": no_isin, "noIsinPct": no_isin_pct} if top_overlap is None else
+                    {"word": "Low" if low_ov else "Moderate" if top_overlap["pct"] < 30 else "High", "level": 2 if low_ov else 1 if top_overlap["pct"] < 30 else 0,
+                     "top": top_overlap, "notLoaded": not_loaded, "noIsin": no_isin, "noIsinPct": no_isin_pct}),
         "theme": {"word": "Repeated" if theme else "None", "level": 0 if theme else 2, "theme": theme[0] if theme else None, "funds": theme[1] if theme else []},
         "houses": {"word": "Leans on one" if lean else "Spread", "level": 1 if lean else 2, "top": top_house[0], "count": top_house[1]},
-        "assets": {"word": "Mostly equity" if equity_share >= 0.65 else "Balanced", "level": 1 if equity_share >= 0.65 else 2, "equityShare": equity_share},
+        "assets": ({"word": "Not known", "level": None, "equityShare": None, "notLoaded": split_missing} if equity_share is None else
+                   {"word": "Mostly equity" if equity_share >= 0.65 else "Balanced", "level": 1 if equity_share >= 0.65 else 2, "equityShare": equity_share,
+                    "notLoaded": split_missing}),
     }
-    avg = mean([x["level"] for x in readings.values()])
-    overall = "Widely spread" if avg >= 1.5 else "Spread" if avg >= 1.0 else "Partly spread" if avg >= 0.5 else "Concentrated"
+    overall = overall_word([x["level"] for x in readings.values()])
 
     return {
         "basis": "value" if valued else "equal", "basisWhy": None if valued else basis_why,
         "leftOut": left_out_view(left, every), "holdings": sum(f["holdingCount"] for f in funds), "_funds": funds,
-        "coverage": {"funds": len(funds), "disclosed": len(disclosed), "missing": [f["code"] for f in funds if not f.get("holdings")], "notMatched": not_matched},
+        "coverage": {"funds": len(funds), "disclosed": len(disclosed), "missing": [f["code"] for f in funds if not f.get("holdings")], "notMatched": not_matched,
+                     "noIsin": no_isin, "noIsinPct": no_isin_pct},
         "overall": overall, "readings": readings, "mix": mix, "knownShares": known,
         "size": {k: (v / known if known else 0.0) for k, v in size.items()},
         "industries": [{"name": s["name"], "share": s["w"] / known if known else 0.0} for s in sorted(industries.values(), key=lambda s: -s["w"])],
