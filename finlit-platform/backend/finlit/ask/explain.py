@@ -343,6 +343,34 @@ _AFTER_TERM = set("was were has had have been be fell rose grew stood stands at 
                   "since until per or but so if as with without mean means meaning tell tells say says".split())
 
 
+# The coordinator (27 Dec 2026, B3's run of the owner's 35): "What GST changes ... affected car and two-wheeler makers?" was given the meaning of
+# "Capital adequacy ratio (CAR)". An acronym that is also an everyday word or a company's word matches only when the question writes it in
+# capitals, or when the question is in the term's own field (a word of its name or of its Glossary topic). Two-letter acronyms are the same.
+PLAIN_ACRONYMS = frozenset("abs apr arc car cape ira mad pat pi re safe sam sip spa swift tam som sha sta cas mip mvp sd sr tb dd dp dr gl gp ic "
+                           "im iv lc lp oi pg pp pv ca cd cp cv ap".split())
+_FIELD_STOP = frozenset("and of the a an in on for to by with or its it as at".split())
+
+
+def _in_field(question_low: str, t: Dict[str, Any]) -> bool:
+    """Whether the question shares a word (5-letter stems) with the term's own name, its aliases or its Glossary topic."""
+    words = set()
+    for x in [t.get("term", ""), t.get("topic", ""), *(t.get("aliases") or [])]:
+        words |= {w[:5] for w in re.findall(r"[a-z]+", str(x).lower()) if len(w) >= 4 and w not in _FIELD_STOP}
+    asked = {w[:5] for w in re.findall(r"[a-z]+", question_low) if len(w) >= 4}
+    return bool(words & asked)
+
+
+def acronym_ok(key: str, question: str, t: Dict[str, Any]) -> bool:
+    """An acronym the question names may be read as that Glossary term: always, unless it is also an everyday word (PLAIN_ACRONYMS); then only
+    written in capitals, or in a question of the term's field. Pure: tested."""
+    if key not in PLAIN_ACRONYMS:
+        return True
+    if re.search(r"(?<![A-Za-z0-9])" + re.escape(key.upper()) + r"(?![a-z0-9])", question or ""):
+        return True
+    low = (question or "").lower()
+    return _in_field(re.sub(r"(?<![a-z0-9])" + re.escape(key) + r"(?![a-z0-9])", " ", low), t)
+
+
 def _gloss_phrases() -> List[Tuple[str, Dict[str, Any]]]:
     """FinLit's Glossary names and aliases as lower-case phrases of two words or more, or acronyms ("ROE", "P/E"), longest first, each with
     whether it is an acronym."""
@@ -377,6 +405,8 @@ def glossary_meaning(question: str, answer: str) -> Optional[str]:
         best: Optional[Tuple[int, int, Dict[str, Any]]] = None
         for k, t, acronym in _gloss_phrases():
             if " " not in k and not acronym:            # one generic word ("peers", "trend", "account") is no measure named
+                continue
+            if acronym and not acronym_ok(k, text, t):  # "car" is not CAR, "sip" of tea is not a SIP: capitals, or the term's own field
                 continue
             i = low.find(f" {k} ")
             while i >= 0:
