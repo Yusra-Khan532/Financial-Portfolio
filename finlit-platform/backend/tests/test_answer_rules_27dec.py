@@ -152,3 +152,10 @@ def test_every_row_can_carry_its_period_when_it_stands_alone_under_a_heading(sym
     for r in block(compare(*syms), "table")["rows"]:
         if ", " in r["group"]:
             assert r["when"] == r["group"].split(", ", 1)[1]
+
+
+@pytest.mark.parametrize("sym", ABOUT)
+def test_debt_that_rounds_to_nought_is_told_in_words(sym):
+    w = told(sym)
+    for doc in (A.overview(w), V.advice(w, "Should I buy it now?")):
+        assert D.validate(doc) == [] and not re.search(r"(?<![\d.])0\.0 times", D.to_text(doc))

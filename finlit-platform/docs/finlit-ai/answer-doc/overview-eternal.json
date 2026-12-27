@@ -333,12 +333,12 @@
    "display": "796.7 times"
   },
   "q.debt_to_equity.now": {
-   "value": 0.0,
-   "unit": "x",
+   "value": "no debt",
+   "unit": "text",
    "period": "last 12 months",
    "basis": null,
    "source": "s5",
-   "display": "0.0 times"
+   "display": "no debt"
   },
   "y.rev.now": {
    "value": 54364.0,
@@ -610,8 +610,7 @@
     {
      "name": "Debt against equity, last 12 months",
      "cell": "q.debt_to_equity.now",
-     "good": "none",
-     "says": "no debt"
+     "good": "none"
     }
    ],
    "sources": [

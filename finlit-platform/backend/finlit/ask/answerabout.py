@@ -664,8 +664,10 @@ def overview(who: Dict[str, Any], sides: Tuple[str, str] = ("Strengths", "Risks"
         for key, name in (("roce", "Return on capital (ROCE)") if x.kind == "company" else ("roe", "Return on equity (ROE)"), ("pe", "P/E"), ("debt_to_equity", "Debt against equity") if x.kind == "company" else ("pb", "P/B")):
             c = b.s.ratio(key)
             if "cell" in c:
+                level = b.s.own.cells[c["cell"][2:]]["value"]
+                in_words(b, c["cell"])
                 span = b.s.own.cells[c["cell"][2:]]["period"]
-                tiles.append({"name": f"{name}, {span[0].lower() + span[1:] if span.startswith('As of') else span}", "cell": c["cell"], "good": "none", **_said(key, b.s.own.cells[c["cell"][2:]]["value"])})
+                tiles.append({"name": f"{name}, {span[0].lower() + span[1:] if span.startswith('As of') else span}", "cell": c["cell"], "good": "none", **_said(key, level)})
     blocks = {"points": {"kind": "points", "title": "What to know first", "items": points[:5]} if len(points) >= 2 else None, "keyfigures": {"kind": "keyfigures", "items": tiles} if len(tiles) >= 2 else None,
               "table": _table(y), "chart": _picture(y, b.name, b.doc) or _quarters(b), "twosides": b.sides(sides, True), "watch": b.watch(who.get("next"))}
     ended = f"; latest quarter ended {D.day(b.s.q['ends'][b.s.q['i']])}" if b.s.q else ""
@@ -677,9 +679,15 @@ def _said(key: str, v: float) -> Dict[str, str]:
     """A ratio at either end of its range, in words beside its figure."""
     if key == "pe" and v > 100:
         return {"says": "profit is small beside the price"}
-    if key == "debt_to_equity" and v == 0:
-        return {"says": "no debt"}
-    return {"says": "almost no debt"} if key == "debt_to_equity" and abs(v) < 0.05 else {}
+    return {}
+
+
+def in_words(b: "_Base", ref: str) -> None:
+    """Debt that rounds to nought beside the owners' money is told as "no debt" (none on its balance sheet) or "almost no debt", never as "0.0 times"."""
+    c = b.s.own.cells.get(ref.partition(".")[2])
+    if ref.endswith("debt_to_equity.now") and c and isinstance(c["value"], (int, float)) and abs(c["value"]) < 0.05:
+        owes = b.y.x.v("debt") if b.y.x is not None else None
+        b.s.own.cells[ref.partition(".")[2]] = D.cell("no debt" if owes == 0 else "almost no debt", "text", c["period"], c["source"])
 
 
 _ROUTINE = re.compile(r"\b(?:investor (?:meet|conference)|analysts?|con\.? ?call|transcript|audio recording|registrar|newspaper|trading window|esop|esos|stock options?|loss of share|duplicate|"

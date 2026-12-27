@@ -386,12 +386,12 @@
    "display": "4.2%"
   },
   "q.debt_to_equity.now": {
-   "value": 0.0,
-   "unit": "x",
+   "value": "no debt",
+   "unit": "text",
    "period": "last 12 months",
    "basis": null,
    "source": "s10",
-   "display": "0.0 times"
+   "display": "no debt"
   }
  },
  "blocks": [

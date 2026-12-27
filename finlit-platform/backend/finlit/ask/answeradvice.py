@@ -271,13 +271,14 @@ def advice(who: Dict[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
             beside: Dict[str, Any] = {"blank": "not held"}
             mid = _peers(who, key)
             if mid:
-                doc.put(f"peer.{key}", D.cell(mid[0], "pct" if key == "roe" else "x", f"as of {D.day(mid[2])}", doc.source(f"FinLit company report, peers, {name}", link=f"/stocks/{who['symbol']}#peers")))
+                doc.put(f"peer.{key}", D.cell("almost no debt", "text", f"as of {D.day(mid[2])}", doc.source(f"FinLit company report, peers, {name}", link=f"/stocks/{who['symbol']}#peers")) if key == "debt_to_equity" and abs(mid[0]) < 0.05 else D.cell(mid[0], "pct" if key == "roe" else "x", f"as of {D.day(mid[2])}", doc.source(f"FinLit company report, peers, {name}", link=f"/stocks/{who['symbol']}#peers")))
                 beside = {"cell": f"peer.{key}"}
             if "cell" in c:
                 spans.add(b.s.own.cells[c["cell"][2:]]["period"])
                 v = float(b.s.own.cells[c["cell"][2:]]["value"])
                 if key == "pe":
                     pe = v
+                A.in_words(b, c["cell"])
             rows.append({"good": "none", "cells": {"name": {"text": label}, "now": c, "peers": beside, "means": {"text": means}}})
             if key == "pe" and held:
                 doc.put("pe.mid", D.cell(held[3], "x", held[2], doc.source(f"FinLit company report, ratios by year, {name}", link=f"/stocks/{who['symbol']}#ratios")))
