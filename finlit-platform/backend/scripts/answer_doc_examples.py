@@ -17,9 +17,13 @@ from finlit.ask import (  # noqa: E402
     answerdoc,
     answerfill,
     answermove,
+    answermeasure,
+    answerreport,
     answerwords,
+    companywords,
 )
 
+PAID, FREE = ("free", "paid"), ("free",)            # what a paying member may read of the reports, and a Free one
 OUT = ROOT.parent / "docs" / "finlit-ai" / "answer-doc"
 NAMES = (("HDFCBANK", "HDFC Bank", "bank"), ("IDEA", "Vodafone Idea", False), ("ITC", "ITC", False), ("RELIANCE", "Reliance Industries", False),
          ("BAJFINANCE", "Bajaj Finance", "nbfc"),
@@ -31,22 +35,30 @@ INDUSTRY = {"HDFCBANK": "Banks", "IDEA": "Telecom - Services", "ITC": "Diversifi
 
 def files() -> dict:
     held = json.loads((ROOT / "tests" / "fixtures" / "answer_doc" / "quarterly.json").read_text())
-    docs = {f"results-{s.lower()}": answerfill.results(s, n, held[s], lender=ln) for s, n, ln in NAMES}
+    docs = {f"results-{s.lower()}": answerfill.results(s, n, held[s], lender=ln, words=companywords.company_words(s, PAID)) for s, n, ln in NAMES}
+    docs["results-itc-free"] = answerfill.results("ITC", "ITC", held["ITC"], words=companywords.company_words("ITC", FREE))
     docs["results-made-up-bank-with-ratios"] = answerfill.results("SAHYBANK", "Sahyadri Bank", FIN, BANK_REG, lender="bank")
     short = copy.deepcopy(held["RELIANCE"])
     q = short["quarterly"]["pl"]
     q["periods"], q["periodEnds"], q["rows"] = q["periods"][-3:], q["periodEnds"][-3:], {k: v[-3:] for k, v in q["rows"].items()}
     docs["results-no-year-earlier-quarter"] = answerfill.results("RELIANCE", "Reliance Industries", short)
     ratios = json.loads((ROOT / "tests" / "fixtures" / "answer_doc" / "ratios.json").read_text())      # the seven companies' own, 24 Dec 2026
-    who = {s: {"symbol": s, "name": n, "lender": ln, "fin": held[s], "industry": INDUSTRY[s], "ratios": ratios[s],
+    who = {s: {"symbol": s, "name": n, "lender": ln, "fin": held[s], "industry": INDUSTRY[s], "ratios": ratios[s], "words": companywords.company_words(s, PAID),
                "short": n.replace("Passenger Vehicles", "PV")} for s, n, ln in NAMES}
     for pair in (("MARUTI", "TMPV"), ("HDFCBANK", "BAJFINANCE"), ("RELIANCE", "ITC", "IDEA"), ("HDFCBANK", "ITC")):
         docs["comparison-" + "-".join(s.lower() for s in pair)] = answercompare.compare([who[s] for s in pair])
     about = json.loads((ROOT / "tests" / "fixtures" / "answer_doc" / "about.json").read_text())        # as served on 27 Dec 2026
     for s, n, ln in (("TITAN", "Titan Company", False), ("DIXON", "Dixon Technologies", False), ("ETERNAL", "Eternal", False), ("RELIANCE", "Reliance Industries", False), ("HDFCBANK", "HDFC Bank", "bank")):
-        w = {"symbol": s, "name": n, "lender": ln, **about[s]}
+        w = {"symbol": s, "name": n, "lender": ln, **about[s], "words": companywords.company_words(s, PAID)}
         docs[f"overview-{s.lower()}"], docs[f"change-{s.lower()}"], docs[f"lately-{s.lower()}"] = answerabout.overview(w), answerabout.change(w), answerabout.lately(w, "2026-12-27")
         docs[f"advice-{s.lower()}"] = answeradvice.advice(w, "Should I buy it now?")
+    dixon = {"symbol": "DIXON", "name": "Dixon Technologies", "lender": False, **about["DIXON"]}
+    paid, free = ({**dixon, "words": companywords.company_words("DIXON", k)} for k in (PAID, FREE))
+    docs["overview-dixon-free"], docs["advice-dixon-free"] = answerabout.overview(free), answeradvice.advice(free, "Should I buy it now?")
+    docs["measure-dixon-margin"] = answermeasure.measure([paid], "Why has its profit margin been so low?")
+    for sym, name, q in (("SUNPHARMA", "Sun Pharmaceutical Industries", "How did Sun Pharma's US business do in the latest year, and why does it matter?"),
+                         ("LT", "Larsen & Toubro", "Summarise Larsen & Toubro's order book and what it says about the next two years.")):
+        docs[f"report-{sym.lower()}"] = answerreport.company({"symbol": sym, "name": name, "words": companywords.company_words(sym, PAID)}, q)
     who["TMCV"] = {"symbol": "TMCV", "name": "Tata Motors Commercial Vehicles", "short": "Tata Motors CV", "lender": False, "fin": held["TMCV"], "ratios": ratios["TMCV"], "industry": "Commercial Vehicles"}
     docs["comparison-maruti-tata-motors-four-things"] = answercompare.compare(
         [who["MARUTI"], who["TMPV"]], "Compare Maruti Suzuki and Tata Motors: business, growth, profitability and debt.",

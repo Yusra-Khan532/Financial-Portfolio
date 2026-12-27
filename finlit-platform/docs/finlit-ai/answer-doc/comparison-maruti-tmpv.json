@@ -1923,8 +1923,24 @@
     },
     {
      "claim": "Maruti Suzuki: sales rose but operating profit fell.",
-     "meaning": "Sales were {a.rev.by} higher and operating profit {a.op.by} lower; FinLit's figures don't show why.",
+     "meaning": "Sales were {a.rev.by} higher and operating profit {a.op.by} lower; what lies behind it is below.",
      "about": "margin"
+    }
+   ]
+  },
+  {
+   "kind": "quote",
+   "title": "What lies behind the quarter",
+   "items": [
+    {
+     "text": "Maruti Suzuki India sold a record 6.97 lakh vehicles in the quarter, but its operating margin fell from 12.0%; the company named commodity costs linked to the West Asia conflict and losses on its investments.",
+     "speaker": "Maruti Suzuki: FinLit's report on Passenger Cars & Utility Vehicles, 20 Dec 2026",
+     "source": "s7"
+    },
+    {
+     "text": "Tata Motors Passenger Vehicles made a loss after ₹6,738 Cr of exceptional charges at JLR; a year earlier its ₹76,170 Cr profit held a one-off demerger gain.",
+     "speaker": "Tata Motors PV: FinLit's report on Passenger Cars & Utility Vehicles, 20 Dec 2026",
+     "source": "s7"
     }
    ]
   },
@@ -1978,6 +1994,12 @@
      "id": "s6",
      "name": "FinLit Glossary: Operating profit",
      "link": "/glossary/operating-profit"
+    },
+    {
+     "id": "s7",
+     "name": "FinLit Learn: Passenger Cars & Utility Vehicles, company snapshots",
+     "date": "2026-12-20",
+     "link": "/learn/sectors/automobile-and-auto-components/automobiles/passenger-cars-utility-vehicles?view=full"
     }
    ]
   },

@@ -1961,7 +1961,7 @@
   "block": "twosides",
   "ask": "One point for this side: the claim, its figure, what it means.",
   "limit": 28,
-  "now": "Sales rose but operating profit fell. Sales were {rev.by} higher and operating profit {op.by} lower; FinLit's figures don't show why.",
+  "now": "Sales rose but operating profit fell. Sales were {rev.by} higher and operating profit {op.by} lower; what lies behind it is below.",
   "cells": [
    {
     "id": "rev.now",
@@ -2216,7 +2216,7 @@
   ]
  },
  {
-  "slot": "blocks.6.title",
+  "slot": "blocks.7.title",
   "block": "chart",
   "ask": "A heading that states the finding.",
   "limit": 14,
@@ -2966,7 +2966,7 @@
   ]
  },
  {
-  "slot": "blocks.7.text",
+  "slot": "blocks.8.text",
   "block": "howtoread",
   "ask": "The method behind the answer in two to four sentences, from the Glossary or FinLit Learn.",
   "limit": 110,
@@ -3716,7 +3716,7 @@
   ]
  },
  {
-  "slot": "blocks.8.items.0.why",
+  "slot": "blocks.9.items.0.why",
   "block": "watch",
   "ask": "Why this measure will show the next change.",
   "limit": 24,

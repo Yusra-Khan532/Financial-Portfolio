@@ -24,6 +24,7 @@ BLOCKS: Dict[str, Tuple[str, ...]] = {
     "management": ("quote", "table", "points"),
     "advice": ("twosides", "table", "points", "watch"),
     "howto": ("points",),
+    "report": ("points", "watch"),
     "figure": (),
 }
 OF_KIND = {"results": "results", "bank_results": "results", "company": "overview", "bank": "overview", "risks": "overview", "bank_risk": "overview",
@@ -66,6 +67,9 @@ _ABOUT = re.compile(r"\b(?:tell me (?:more )?about|overview|what does .{1,60} do
 _LINE_ASKED = re.compile(r"\b(?:asset quality|order ?book|(?:profit|operating|net|gross) margins?|debt|roe|roce|gross npa|net npa|nim|casa|market share)\b", re.I)
 _THAT = re.compile(r"\b(?:explain|simplify|say|tell me) (?:that|this|it)\b(?! company| stock| share| business)", re.I)      # about the last answer, not a kind of its own
 _I_HOLD = re.compile(r"\bi (?:hold|own)\b|\bam i missing\b|\bmore diversified\b", re.I)
+
+
+REPORTED = re.compile(r"\border ?(?:book|backlog|inflow|intake)s?\b|\b(?:US|USA|America\w*|United States|exports?|overseas|abroad|capacity|expansion|market share|guidance|outlook|asset quality|bad loans?|npas?|credit costs?)\b", re.I)
 
 
 def earns(question: str) -> bool:
@@ -138,6 +142,9 @@ def plan(question: str, kinds: Sequence[str] = (), bank: bool = False, named: in
     # a question on one measure of the companies named ("why is its margin so low", "Dixon against Amber on margin") gets that measure's answer
     if company and typ in (None, "results", "comparison", "change", "measure") and measure_asked(q):
         typ = "measure"
+    # one part of a company that FinLit's own reports speak of: its order book, its US business, its market share
+    if company and typ in (None, "measure") and not measure_asked(q) and REPORTED.search(q):
+        typ = "report"
     if typ is None:
         return None
     blocks = ("verdict", "sources") if typ == "figure" else ("verdict", "scope", *BLOCKS[typ], *_CLOSE)

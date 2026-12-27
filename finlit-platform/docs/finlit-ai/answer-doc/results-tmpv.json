@@ -1281,6 +1281,22 @@
    }
   },
   {
+   "kind": "quote",
+   "items": [
+    {
+     "text": "Tata Motors Passenger Vehicles made a loss after ₹6,738 Cr of exceptional charges at JLR; a year earlier its ₹76,170 Cr profit held a one-off demerger gain.",
+     "speaker": "FinLit's report on Passenger Cars & Utility Vehicles, 20 Dec 2026",
+     "source": "s2"
+    },
+    {
+     "text": "Jul–Sep 2026 revenue rose 34.0% to ₹96,920 Cr, but it reported a loss of ₹5,531 Cr after ₹6,738 Cr of exceptional charges for JLR job cuts and write-downs.",
+     "speaker": "FinLit's report on Automobiles, 17 Dec 2026",
+     "source": "s3"
+    }
+   ],
+   "title": "What lies behind the quarter"
+  },
+  {
    "kind": "chart",
    "title": "Operating profit: a loss in one of the eight quarters shown",
    "form": "bar",
@@ -1322,7 +1338,7 @@
    "kind": "howtoread",
    "title": "How to read a loss-making quarter",
    "text": "Start with operating profit: it shows whether the business itself earns money. Then see how much interest and depreciation take out of it. A one-off item can make a single quarter look much better or worse than that.",
-   "source": "s2"
+   "source": "s4"
   },
   {
    "kind": "watch",
@@ -1351,6 +1367,18 @@
     },
     {
      "id": "s2",
+     "name": "FinLit Learn: Passenger Cars & Utility Vehicles, company snapshots",
+     "date": "2026-12-20",
+     "link": "/learn/sectors/automobile-and-auto-components/automobiles/passenger-cars-utility-vehicles?view=full"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit Learn: Automobiles, company snapshots",
+     "date": "2026-12-17",
+     "link": "/learn/sectors/automobile-and-auto-components/automobiles?view=full"
+    },
+    {
+     "id": "s4",
      "name": "FinLit Glossary: Interest coverage ratio",
      "link": "/glossary/interest-coverage-ratio"
     }

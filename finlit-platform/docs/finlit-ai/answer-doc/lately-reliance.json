@@ -13,7 +13,7 @@
    "unit": "text",
    "period": "23 Dec 2026",
    "basis": null,
-   "source": "s1",
+   "source": "s2",
    "display": "18"
   },
   "f1.0": {
@@ -21,7 +21,7 @@
    "unit": "text",
    "period": "17 Dec 2026",
    "basis": null,
-   "source": "s2",
+   "source": "s3",
    "display": "1"
   },
   "q.op.now": {
@@ -29,7 +29,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "loss": true,
    "display": "₹56,616 crore",
    "short": "56,616"
@@ -39,7 +39,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "loss": true,
    "display": "₹45,885 crore",
    "short": "45,885"
@@ -49,7 +49,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "signed": true,
    "display": "+23.4%",
    "derived": {
@@ -66,7 +66,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "display": "₹3,32,861 crore",
    "short": "3,32,861"
   },
@@ -75,7 +75,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "display": "₹2,58,898 crore",
    "short": "2,58,898"
   },
@@ -84,7 +84,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "signed": true,
    "display": "+28.6%",
    "derived": {
@@ -101,7 +101,7 @@
    "unit": "pct",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "display": "17.0%",
    "derived": {
     "formula": "operating profit as a share of revenue",
@@ -117,7 +117,7 @@
    "unit": "pct",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "display": "17.7%",
    "derived": {
     "formula": "operating profit as a share of revenue",
@@ -133,7 +133,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "loss": true,
    "display": "₹25,548 crore",
    "short": "25,548"
@@ -143,7 +143,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "loss": true,
    "display": "₹18,165 crore",
    "short": "18,165"
@@ -153,7 +153,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "signed": true,
    "display": "+40.6%",
    "derived": {
@@ -170,7 +170,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "display": "40.6%",
    "derived": {
     "formula": "the size of the change",
@@ -185,7 +185,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "loss": true,
    "display": "₹38,613 crore",
    "short": "38,613"
@@ -195,7 +195,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "loss": true,
    "display": "₹29,124 crore",
    "short": "29,124"
@@ -205,7 +205,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "signed": true,
    "display": "+32.6%",
    "derived": {
@@ -234,17 +234,17 @@
     {
      "date": "2026-12-23",
      "what": "Network{f0.0} Media & Investments Limited has become a direct subsidiary of the Company",
-     "source": "s1"
+     "source": "s2"
     },
     {
      "date": "2026-12-17",
      "what": "Reliance in partnership with ONGC Videsh and Repsol signs agreement with PDVSA for Carabobo {f1.0} Centro Norte project",
-     "source": "s2"
+     "source": "s3"
     },
     {
      "date": "2026-12-11",
      "what": "Gas Migration Dispute Settlement Agreement with RIL restores Govt. with principal and interest at current exchange rate",
-     "source": "s3"
+     "source": "s4"
     }
    ]
   },
@@ -387,24 +387,30 @@
    "items": [
     {
      "id": "s1",
+     "name": "FinLit Learn: Oil, Gas & Consumable Fuels, company snapshots",
+     "date": "2026-12-20",
+     "link": "/learn/sectors/oil-gas-consumable-fuels?view=full"
+    },
+    {
+     "id": "s2",
      "name": "General Updates, filed with the exchange",
      "date": "2026-12-23",
      "link": "https://nsearchives.nseindia.com/corporate/kavinavora_23122026203937_SE_23122026.pdf"
     },
     {
-     "id": "s2",
+     "id": "s3",
      "name": "Updates, filed with the exchange",
      "date": "2026-12-17",
      "link": "https://nsearchives.nseindia.com/corporate/kavinavora_17122026081958_17122026.pdf"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "name": "Press Release, filed with the exchange",
      "date": "2026-12-11",
      "link": "https://nsearchives.nseindia.com/corporate/kavinavora_11122026120916_SE_11122026MR_signed.pdf"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "name": "FinLit company report, quarterly results, Reliance Industries, quarter ended 30 Sep 2026",
      "link": "/stocks/RELIANCE#financials"
     }

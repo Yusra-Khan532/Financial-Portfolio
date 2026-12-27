@@ -1275,10 +1275,26 @@
    "right": {
     "title": "What did not",
     "points": [
-     "Sales rose but operating profit fell. Sales were {rev.by} higher and operating profit {op.by} lower; FinLit's figures don't show why.",
+     "Sales rose but operating profit fell. Sales were {rev.by} higher and operating profit {op.by} lower; what lies behind it is below.",
      "Profit fell on the year and on the quarter. It was {np.by} lower than a year earlier and {np.qby} lower than in the Jun 2026 quarter."
     ]
    }
+  },
+  {
+   "kind": "quote",
+   "items": [
+    {
+     "text": "ITC's revenue includes the cigarette excise from 1 Feb 2026: net revenue was ₹20,454 Cr (+5.1%) and cigarette segment profit fell 27%, the company said.",
+     "speaker": "FinLit's report on Fast Moving Consumer Goods, 20 Dec 2026",
+     "source": "s2"
+    },
+    {
+     "text": "ITC's yearly margin was 30.4% in FY26, against 18.5% in Jul–Sep 2026: the excise year has not yet run a full financial year through its accounts.",
+     "speaker": "FinLit's report on Fast Moving Consumer Goods, 20 Dec 2026",
+     "source": "s3"
+    }
+   ],
+   "title": "What lies behind the quarter"
   },
   {
    "kind": "chart",
@@ -1322,7 +1338,7 @@
    "kind": "howtoread",
    "title": "How to read a quarter",
    "text": "Sales show size, not strength, so see how much of them is kept as operating profit. Interest, depreciation and tax come out after that. Before trusting the last line, check whether a one-off item has bent it.",
-   "source": "s2"
+   "source": "s4"
   },
   {
    "kind": "watch",
@@ -1344,6 +1360,18 @@
     },
     {
      "id": "s2",
+     "name": "FinLit Learn: Fast Moving Consumer Goods, company snapshots",
+     "date": "2026-12-20",
+     "link": "/learn/sectors/map/fast-moving-consumer-goods?view=full"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit Learn: Fast Moving Consumer Goods, profitability and margins",
+     "date": "2026-12-20",
+     "link": "/learn/sectors/map/fast-moving-consumer-goods?view=full"
+    },
+    {
+     "id": "s4",
      "name": "FinLit Glossary: Operating profit",
      "link": "/glossary/operating-profit"
     }

@@ -21,7 +21,7 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 VERSION = 1
 TYPES = ("results", "overview", "change", "comparison", "valuation", "sector", "concept", "move", "lately", "ranking", "measure",
-         "management", "advice", "howto", "figure")
+         "management", "advice", "howto", "figure", "report")
 BLOCKS = ("verdict", "scope", "keyfigures", "table", "bridge", "chart", "points", "twosides", "definition", "timeline", "quote", "howtoread", "watch",
           "nothold", "sources", "followups")
 UNITS = ("inr_cr", "inr", "pct", "pct2", "pp", "pp2", "x", "count", "days", "text")

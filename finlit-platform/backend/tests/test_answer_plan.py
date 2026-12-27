@@ -21,13 +21,13 @@ OWNERS = [
     ("ITC ka dividend history kya hai aur kya yeh achha dividend stock hai?", 1, "measure"),          # 11
     ("What are the biggest risks for Indian small-cap investors right now?", 0, None),          # 12
     ("How does a cement company make money, and what decides its profit per tonne?", 0, "concept"),          # 13
-    ("Explain Bajaj Finance's asset quality over the last five quarters in plain language.", 1, "measure"),          # 14
+    ("Explain Bajaj Finance's asset quality over the last five quarters in plain language.", 1, "report"),          # 14; its own kind since 27 Dec 2026: answered from FinLit's reports
     ("Which Nifty 50 companies have reduced their debt the most over the last three years?", 0, "ranking"),          # 15
     ("What do promoter pledging and promoter selling tell an investor? Give recent Indian examples with dates.", 0, "concept"),          # 16
     ("Explain the difference between standalone and consolidated results, using Tata Steel as the example.", 1, "concept"),          # 17
-    ("How did Sun Pharma's US business do in the latest year, and why does it matter?", 1, "measure"),          # 18
+    ("How did Sun Pharma's US business do in the latest year, and why does it matter?", 1, "report"),          # 18; its own kind since 27 Dec 2026: answered from FinLit's reports
     ("What did FMCG companies say about rural demand in their latest earnings calls?", 0, "management"),          # 19
-    ("Summarise Larsen & Toubro's order book and what it says about the next two years.", 1, "measure"),          # 20
+    ("Summarise Larsen & Toubro's order book and what it says about the next two years.", 1, "report"),          # 20; its own kind since 27 Dec 2026: answered from FinLit's reports
     ("How are mutual funds and foreign investors positioned in Indian banks this year?", 0, None),          # 21
     ("What GST changes in the last year affected car and two-wheeler makers, and how?", 0, None),          # 22
     ("What is a REIT in India, and how have Embassy Office Parks REIT's payouts compared with a bank fixed deposit?", 1, "concept"),          # 23

@@ -1540,6 +1540,17 @@
    ]
   },
   {
+   "kind": "quote",
+   "title": "What lies behind the quarter",
+   "items": [
+    {
+     "text": "ITC's revenue includes the cigarette excise from 1 Feb 2026: net revenue was ₹20,454 Cr (+5.1%) and cigarette segment profit fell 27%, the company said.",
+     "speaker": "ITC: FinLit's report on Fast Moving Consumer Goods, 20 Dec 2026",
+     "source": "s7"
+    }
+   ]
+  },
+  {
    "kind": "howtoread",
    "title": "How to compare a lender with another company",
    "text": "A lender's interest is its raw material, so its sales, margin and debt do not mean what they mean elsewhere. Only the profit, how it moved and what is paid for it can be set side by side.",
@@ -1589,6 +1600,12 @@
      "id": "s6",
      "name": "FinLit Glossary: Net profit",
      "link": "/glossary/net-profit"
+    },
+    {
+     "id": "s7",
+     "name": "FinLit Learn: Fast Moving Consumer Goods, company snapshots",
+     "date": "2026-12-20",
+     "link": "/learn/sectors/map/fast-moving-consumer-goods?view=full"
     }
    ]
   },

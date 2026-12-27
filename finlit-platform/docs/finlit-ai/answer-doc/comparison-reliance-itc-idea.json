@@ -2610,6 +2610,17 @@
    ]
   },
   {
+   "kind": "quote",
+   "title": "What lies behind the quarter",
+   "items": [
+    {
+     "text": "ITC's revenue includes the cigarette excise from 1 Feb 2026: net revenue was ₹20,454 Cr (+5.1%) and cigarette segment profit fell 27%, the company said.",
+     "speaker": "ITC: FinLit's report on Fast Moving Consumer Goods, 20 Dec 2026",
+     "source": "s9"
+    }
+   ]
+  },
+  {
    "kind": "howtoread",
    "title": "How to compare companies",
    "text": "Sales show size, not strength. Compare the operating margin first, then check whether a one-off item has bent the profit, in either direction. Margins compare well only between businesses of the same kind.",
@@ -2672,6 +2683,12 @@
      "id": "s8",
      "name": "FinLit Glossary: Operating profit",
      "link": "/glossary/operating-profit"
+    },
+    {
+     "id": "s9",
+     "name": "FinLit Learn: Fast Moving Consumer Goods, company snapshots",
+     "date": "2026-12-20",
+     "link": "/learn/sectors/map/fast-moving-consumer-goods?view=full"
     }
    ]
   },

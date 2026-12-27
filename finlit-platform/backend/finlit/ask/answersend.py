@@ -25,6 +25,7 @@ from . import (
     answermeasure,
     answermove,
     answerplan,
+    answerreport,
     companies,
     companywords,
     explainswitch,
@@ -33,7 +34,7 @@ from . import (
 )
 
 log = logging.getLogger("finlit.ask")
-FILLED = ("measure", "advice", "concept", "results", "comparison", "overview", "change", "lately", "move")
+FILLED = ("report", "measure", "advice", "concept", "results", "comparison", "overview", "change", "lately", "move")
 # held (27 Dec 2026, the coordinator): "why did it move" waits until its Nifty line is proven on the stored index. Off, the text answers alone.
 MOVE_ON = False
 READ_SECONDS = 8.0         # the document's reads, from the start of the answer
@@ -88,6 +89,8 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         doc = await _bases(gw, named[0], question) if len(named) == 1 else (await _earns(gw, question) if answerplan.earns(question) else answerconcept.about(question)) if not named else None
     elif plan["type"] == "move":
         doc = await _moved(gw, syms[0], question) if len(syms) == 1 else None
+    elif plan["type"] == "report":
+        doc = answerreport.company(await _company(gw, syms[0], pool, levels=levels), question) if len(syms) == 1 else None
     elif plan["type"] == "measure" and syms:
         who = await asyncio.gather(*(_company(gw, s, pool, ratios=True, levels=levels) for s in syms))
         # a lender's margin is another measure: two companies then get the whole comparison, one keeps its plain answer
