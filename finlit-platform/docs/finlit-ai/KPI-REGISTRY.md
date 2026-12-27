@@ -296,3 +296,9 @@ outcome and call intimations, and on those "no geography heading" or "not a row"
   Jul–Sep 2026).
 - A tile page ("9.7 MTPA / Grinding capacity / 6.1 MTPA / Clinker capacity", Star Cement's and NCL's presentations) stays unread: a figure
   sits above and below the label, and the text alone does not say which is its own. Reading tiles needs the page's layout, not its text.
+
+## The second withdrawal: the readers that bypassed the check (27 Dec 2026)
+
+The paths that read `kpi_rule_values` directly were audited by eye, all their live values. **ops-generic-1** (operating figures for companies no registry reader covers) had 8 of its 10 live values wrong, so every value it reads is withheld by reader (`service.WITHHELD_READERS`) until it is rebuilt with the presentation readers' rules and 60 random values read by eye find none wrong. **BRSR** (brsr-1): 45 of 48 right. NTPCGREEN's two water figures are 1,000 times too small ("6,50,139" read under "in Kilo-Litre"), and NATIONALUM's fatalities line holds no fatalities label (`OTHER_READERS_FIGURES`). Annual-report geography holds no live value.
+
+One door for every read: `service.shown(rows, reader)`, used by the registry's tables (through `withdraw`), `ops_results.table` (the ops route, which the report fact builder calls) and `industry_facts.esg` (the ESG route, which the report fact builder calls). A guard test fails when new code selects values from `kpi_rule_values` without passing them through `shown` or `withdraw`. Nothing is deleted, and the jobs keep running. An ops table left empty shows nothing in a report: no table, no heading.

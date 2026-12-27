@@ -427,6 +427,7 @@ async def table(conn: Any, symbols: Sequence[str], name_of: Optional[Dict[str, s
     from . import service as S
     rows = await conn.fetch("SELECT id, symbol, kpi, period, period_end, value, unit, basis, link, kind, filed, page, quote, made_at FROM kpi_rule_values "
                             "WHERE reader = $1 AND symbol = ANY($2::text[]) ORDER BY symbol, kpi, period_end DESC, filed DESC", READER, list(symbols))
+    rows = S.shown([dict(r) for r in rows], READER)      # the one door (kpireg/service.shown): this reader is withheld until it is rebuilt
     names = name_of or {}
     out: Dict[str, Dict[str, Any]] = {}
     seen: set = set()
