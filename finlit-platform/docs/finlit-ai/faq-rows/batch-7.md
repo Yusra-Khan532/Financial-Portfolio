@@ -1,6 +1,6 @@
 # FAQ rows, batch 7 (AI-CONTENT, 27 Dec 2026)
 
-Eighteen new rows. Each first sentence answers the question within 45 words. Four explain themselves (a definition, a mechanism or arithmetic on assumed figures); the rest answer from official text read on 27 Dec 2026 or from figures a FinLit page already shows, each figure with its source and date. Projections are named as the publisher's and dated.
+Seventeen new rows. Each first sentence answers the question within 45 words. Four explain themselves (a definition, a mechanism or arithmetic on assumed figures); the rest answer from official text read on 27 Dec 2026 or from figures a FinLit page already shows, each figure with its source and date. Projections are named as the publisher's and dated.
 
 ## ETF-02: How does an ETF keep its price close to its NAV (creation and redemption)?
 Page: B79, /learn/economy/smart-beta-factor-etfs
@@ -35,7 +35,7 @@ The FPI framework is SEBI's route for foreign investors to put money into Indian
 ## REG-14: What can a company do at GIFT City that it cannot do onshore?
 Page: B58, /learn/economy/investing-outside-india-routes-and-limits
 
-A company in GIFT City's International Financial Services Centre (IFSC) is treated as a non-resident under India's foreign exchange law, deals in foreign currencies rather than rupees, and gets tax concessions an onshore company doesn't, under one regulator, the International Financial Services Centres Authority (IFSCA). As IFSCA set them out in March 2024, units deal in 11 foreign currencies with the rupee not permitted; business income is tax-free for 10 of 15 years, minimum alternate tax is 9%, there is no securities or commodity transaction tax, GST or stamp duty on their deals, and withholding tax on interest on debt is 9%. IFSCA, set up under the IFSCA Act, 2019, regulates banking, funds, insurance and other financial services there. FinLit holds no later IFSCA text on these terms. What to watch: IFSCA's regulations and the Budget's tax changes for the IFSC.
+A company in GIFT City's International Financial Services Centre (IFSC) is treated as a non-resident under India's foreign exchange law and deals in foreign currencies rather than rupees, under one regulator, the International Financial Services Centres Authority (IFSCA), its March 2024 description says. In that description, units deal in 11 foreign currencies and the rupee is not permitted. IFSC units also get tax concessions of their own, set in the income tax law and changed by Union Budgets; FinLit doesn't give their rates or terms, which may have changed since. IFSCA, set up under the IFSCA Act, 2019, regulates banking, funds, insurance and other financial services there. What to watch: IFSCA's regulations and each Budget's tax changes for the IFSC.
 
 ## ESG-06: What are ESG mutual funds in India, and how do they pick stocks?
 Page: B62, /learn/economy/esg-ratings-why-providers-differ
@@ -76,11 +76,6 @@ Japanese government bond (JGB) yields matter abroad because higher yields at hom
 Page: B55, /learn/economy/japan-prices-boj-and-market-reforms
 
 The yen has been weighed down mainly by the gap between Japanese and US interest rates: the Bank of Japan's policy rate is around 1.5% from 21 Dec 2026, against 4.00–4.25% for the US federal funds target set on 9 Dec 2026. Money earns more in dollars, so investors borrow in yen and move it abroad. What could narrow the gap is further Bank of Japan rises, which it said on 18 Dec 2026 it will continue to make as the economy and prices develop, or US cuts; a rush out of carry trades, as in August 2024, can also lift the yen quickly. FinLit doesn't forecast the yen; the yen per dollar rate is on FinLit's world markets screen. What to watch: the two central banks' decisions on 22 and 27 Jan 2027.
-
-## REG-16: What is MiFID II, and how does it affect research and costs in Europe?
-Page: B73, /learn/economy/european-vs-us-share-valuations
-
-MiFID II, the EU's second Markets in Financial Instruments Directive, sets rules for investment firms; since 3 January 2018 it has made asset managers pay for research separately from trading, either themselves or by passing the charge to their clients. The aim was to stop research being bundled into dealing commissions, which could make managers pay more for trades than needed, and to curb research produced only to win trading business. ESMA's study of 17 Feb 2021 found no material evidence that research on smaller companies fell or worsened relative to larger ones after the change, though their bid-ask spreads widened relatively (ESMA Working Paper No. 3, 2021). FinLit holds no later EU text on these research rules. What to watch: EU changes to how research may be paid for.
 
 ## MAC-01: What is the global growth outlook for 2027?
 Page: B72, /learn/economy/emerging-vs-developed-markets-outlook

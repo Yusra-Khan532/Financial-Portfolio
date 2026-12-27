@@ -1,6 +1,6 @@
-"""FAQ rows, batch 7 (the coordinator, 27 Dec 2026): eighteen questions from the general list, each one FAQ row on an existing Learn page.
+"""FAQ rows, batch 7 (the coordinator, 27 Dec 2026): seventeen questions from the general list, each one FAQ row on an existing Learn page.
 Four explain themselves (a definition, a mechanism or arithmetic on assumed figures); the rest answer from official text read on 27 Dec 2026
-(SEBI, IFSCA, NISM, Equifax India, BLS, ONS, the Bank of England, Japan's Ministry of Finance, the European Commission, ESMA) or from figures a
+(SEBI, IFSCA, NISM, Equifax India, BLS, ONS, the Bank of England, Japan's Ministry of Finance, the European Commission) or from figures a
 FinLit page already shows (IMF on B72, Eurostat on B54, the Bank of Japan on B55, the Fed on B42), each with its source in the page's list.
 Each is checked as a member meets it: the question once, a first sentence within 45 words with its subject, no advice words, its facts."""
 import html
@@ -30,7 +30,6 @@ ROWS = [
     ("CTY-EU-04", "B54", "What is happening to UK inflation, gilts and the pound?", "rose 3.6% in the year to November 2026"),
     ("BND-06", "B55", "How do Japanese government bond yields affect global markets?", "2.774% on 24 Dec 2026"),
     ("CUR-05", "B55", "Why has the Japanese yen been so weak, and what could reverse it?", "gap between Japanese and US interest rates"),
-    ("REG-16", "B73", "What is MiFID II, and how does it affect research and costs in Europe?", "since 3 January 2018"),
     ("MAC-01", "B72", "What is the global growth outlook for 2027?", "The IMF projects world growth of 3.4% in 2027"),
     ("MAC-03", "B72", "Which major economies are growing fastest this year?", "India is projected to grow fastest in 2026, at 7.4%"),
 ]
@@ -43,7 +42,8 @@ FACTS = {
                "(SEBI, FAQs on SCORES, Oct 2024)", "smartodr.in"],
     "REG-13": ["SWAGAT-FI", "₹8,80,835 crore in 2025-26", "15.0% of it was used", "3,602", "40.7%",
                "FinLit holds no SEBI text on the limit for each investor"],
-    "REG-14": ["11 foreign currencies", "10 of 15 years", "minimum alternate tax is 9%", "IFSCA Act, 2019", "As IFSCA set them out in March 2024"],
+    "REG-14": ["11 foreign currencies", "its March 2024 description says", "set in the income tax law and changed by Union Budgets",
+               "IFSCA Act, 2019"],
     "ESG-06": ["At least 65%", "BRSR", "paras 4.6.1 to 4.6.3", "voted on a resolution for ESG reasons"],
     "ESG-11": ["launched in 2005", "about 40%", "62% below 2005 levels by 2030", "due in 2027"],
     "EDU-26": ["clearing, settlement and margins", "accounting and tax", "codes of conduct and investor protection"],
@@ -53,7 +53,6 @@ FACTS = {
                   "FinLit shows no gilt yield"],
     "BND-06": ["(Ministry of Finance)", "2.724% on 1 Dec", "1.892%", "4.023%", "around 1.5% from 21 Dec 2026"],
     "CUR-05": ["around 1.5% from 21 Dec 2026", "4.00–4.25%", "9 Dec 2026", "August 2024", "the yen per dollar rate is on FinLit's world markets screen"],
-    "REG-16": ["17 Feb 2021", "ESMA Working Paper No. 3, 2021", "FinLit holds no later EU text"],
     "MAC-01": ["3.1% in 2026", "4.4%", "1.8%", "7.0% for India in its fiscal year 2027/28", "These are the IMF's projections, not FinLit's"],
     "MAC-03": ["China at 4.5%", "the US is at 2.3%", "the euro area 1.1%", "Japan 0.7%", "not final figures"],
 }
@@ -62,7 +61,7 @@ SOURCES = {
     "B84": ["Frequently Asked Questions on SCORES"], "B62": ["About the EU ETS"], "B94": ["NISM-Series-VIII: Equity Derivatives Certification Examination"],
     "B46": ["Equifax India"], "B53": ["Real Earnings, November 2026", "Labour cost index, third quarter of 2026"],
     "B54": ["Consumer price inflation, UK: November 2026", "Monetary Policy Summary and minutes, December 2026"],
-    "B55": ["JGB interest rates, December 2026 (daily)", "FOMC statement"], "B73": ["Working Paper No. 3, 2021"],
+    "B55": ["JGB interest rates, December 2026 (daily)", "FOMC statement"],
 }
 LINKS = {
     "B84": ["https://www.sebi.gov.in/sebi_data/faqfiles/oct-2024/1730356475310.pdf"],
@@ -109,6 +108,12 @@ def test_the_short_answer_is_the_first_sentence_with_its_subject():
         if (rid, doc_id, q, subject) in ROWS:       # a rewrite keeps its own src, e.g. CTY-EU-02's "What the ECB says · ECB"
             assert a["src"].endswith("› Questions people ask · FinLit"), rid
             assert "What to watch:" in row, rid
+
+
+def test_reg14_gives_no_tax_rate_or_term_and_reg16_is_out():
+    row = _faq_rows(_doc("B58"))["What can a company do at GIFT City that it cannot do onshore?"]
+    assert not re.search(r"\d+ of \d+ years|\d+%|tax holiday|withholding|minimum alternate", row, re.I), row
+    assert "What is MiFID II, and how does it affect research and costs in Europe?" not in _faq_rows(_doc("B73"))
 
 
 def test_no_advice_words_in_the_rows():
