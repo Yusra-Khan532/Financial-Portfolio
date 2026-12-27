@@ -716,7 +716,7 @@ def fund_doc(f: _Fund) -> Optional[Dict[str, Any]]:
         if gap is not None:
             v += f", {compared(gap)} the median {f.cat} fund ({{m{long_k}}})"
         if gap1 is not None:
-            v += f", and about level with it over the last year ({{r1y}})" if abs(gap1) < LEVEL else f", and {compared(gap1)} it over the last year: {{r1y}} against {{m1y}}"
+            v += ", and about level with it over the last year ({r1y})" if abs(gap1) < LEVEL else f", and {compared(gap1)} it over the last year: {{r1y}} against {{m1y}}"
         v += "."
     scope = f"{f.plan} plan, Growth option. NAV {{nav}}. Compared with other {f.cat} funds, {f.plan} plans" + (", not with every index fund." if f.same_index else ".") + \
         f.facts_words() + f.regular_words()
@@ -986,7 +986,7 @@ def compare_doc(a: _Fund, b: _Fund) -> Optional[Dict[str, Any]]:
     if all(f"{x}.r{p}" in c for x in ("a", "b") for p in ("1y", "3y", "5y")):
         blocks.append({"kind": "chart", "title": "Returns side by side", "form": "bar", "unit": "pct", "x": ["1 year", "3 years, a year", "5 years, a year"],
                        "series": [{"name": f.name, "values": [c[f"{x}.r{p}"]["value"] for p in ("1y", "3y", "5y")]} for x, f in (("a", a), ("b", b))],
-                       "source": srcs["a"].get(a.nav_src, a.nav_src)})
+                       "source": srcs["a"].get(a.nav_src, a.nav_src), "sources": [srcs["a"].get(a.nav_src, a.nav_src), srcs["b"].get(b.nav_src, b.nav_src)]})
     blocks.append(risk)
     if not same:
         own = [{"claim": f"{f.name}: {{{x}.r5y}} a year over five years.",
@@ -995,7 +995,9 @@ def compare_doc(a: _Fund, b: _Fund) -> Optional[Dict[str, Any]]:
         if len(own) == 2:
             blocks.append({"kind": "points", "title": "Each against its own category", "items": own})
     ports = [(f.port or {}) for f in (a, b)]
-    if all(p.get("holdings") for p in ports) and all(no_isin_weight(p["holdings"], f.code) <= NO_ISIN_MAX for p, f in zip(ports, (a, b))):
+    if a.port is None or b.port is None:                   # a portfolio read that failed says nothing: no overlap line either way
+        pass
+    elif all(p.get("holdings") for p in ports) and all(no_isin_weight(p["holdings"], f.code) <= NO_ISIN_MAX for p, f in zip(ports, (a, b))):
         ha, hb = shares_of(ports[0]["holdings"], a.code), shares_of(ports[1]["holdings"], b.code)
         pct, n = pair_overlap(ha, hb)
         days = {D.day(p.get("asOf")) for p in ports}
@@ -1055,7 +1057,8 @@ def holders_from(symbol: str, name: str, rows: Sequence[Dict[str, Any]], funds: 
     table_rows = [{"cells": {"fund": {"text": tidy(r["name"])}, "pct": {"cell": d.put(f"w{i + 1}", D.cell(round(r["pct"], 2), "pct2", per, src))}}} for i, r in enumerate(rows)]
     gone, big_gone, months = missing
     lead = "Among the funds whose portfolios FinLit holds, " if big_gone else ""
-    v = f"{lead}{{nfunds}} funds hold {name} in their latest portfolios. {tidy(rows[0]['name'])} holds the most of its own fund, {{w1}}."
+    v = (f"{lead}{{nfunds}} funds hold {name} in their latest portfolios. {tidy(rows[0]['name'])} holds the most as a share of the fund's own money, "
+         "{w1}; FinLit doesn't hold the rupee amount each fund holds.")
     blocks: List[Optional[Dict[str, Any]]] = [
         {"kind": "verdict", "text": v[0].upper() + v[1:]},
         {"kind": "scope", "text": "Share of each fund's net assets, one row per fund (all its plans hold the same), from the latest monthly portfolios FinLit holds." +
@@ -1068,54 +1071,58 @@ def holders_from(symbol: str, name: str, rows: Sequence[Dict[str, Any]], funds: 
     if gone:
         d.put("gone", D.cell(named_list([h for h, _ in gone]), "text", f"fund houses with no portfolio held for {months}", src))
         blocks.append({"kind": "nothold", "text": f"Funds of the houses whose portfolios FinLit doesn't hold for {months} are not counted, largest first: {{gone}}. "
-                                                  "The rupee value each fund holds isn't shown."})
+                                                  "The funds are ranked by the stock's share of each fund, not by the money in it."})
     top = tidy(rows[0]["name"])
     return _doc(d, symbol, name, blocks, [f"What are {top}'s top 10 holdings?", f"How has {top} done?"])
 
 
-def etf_doc(d: _Doc, name: str, sym: str, etf: Dict[str, Any], what: str, question: str = "") -> Optional[Dict[str, Any]]:
-    """An ETF's price against its NAV (ETF-07) or how much it trades (ETF-09). The price and the NAV must be of the same day, or line one says they
-    aren't; within 0.25% the price is "about at NAV" (the coordinator, 9)."""
+def F_whose(name: str) -> str:
+    return name + ("'" if name.lower().endswith("s") else "'s")
+
+
+async def twin_of(gw: Any, etf: Dict[str, Any]) -> str:
+    """The largest index fund (Direct plan, by its money managed) that follows the same index as the ETF, by FinLit's own index tags; "" when none."""
+    tag = f"i_{etf.get('category')}" if etf.get("category") else ""
+    if tag not in INDEX_TAGS:
+        return ""
+    got = await _read(gw, "/api/mf", "Index funds", {"tags": tag, "plans": "Direct", "options": "Growth", "extra": "true", "size": 100})
+    rows = [r for r in (got or {}).get("items") or [] if index_of(r) == (tag, INDEX_TAGS[tag]) and isinstance(r.get("aum"), (int, float))
+            and not any(str(t).startswith("f_") for t in (r.get("x") or {}).get("tags") or [])]
+    return tidy(max(rows, key=lambda r: r["aum"])["name"]) if rows else ""
+
+
+def etf_doc(d: _Doc, name: str, sym: str, etf: Dict[str, Any], what: str, question: str = "", twin: str = "") -> Optional[Dict[str, Any]]:
+    """An ETF's price against its NAV (ETF-07) or how much it trades (ETF-09). The price FinLit stores is the day's last trade on NSE, from its
+    market-data feed (the broker's daily candle, or its quote after 15:45 when the candle isn't out yet: finlit/etf.py quote_candle,
+    merge_series), never NSE's official close, which is a weighted average of the last half hour; so no premium is worked out from it and line
+    one says so (the coordinator, 27 Dec). `twin`: the largest index fund on the same index, for the next question."""
     link = f"/etfs/{sym}"
     nav = etf.get("nav") or {}
-    price, pday = etf.get("price") if isinstance(etf.get("price"), (int, float)) else etf.get("close"), etf.get("priceDate") or etf.get("asOf")
-    nse = d.source("NSE closing prices, on FinLit's ETF page", link=link, date=pday)
+    price, pday = etf.get("price"), etf.get("priceDate") or etf.get("asOf")
+    nse = d.source("NSE prices and volumes, from FinLit's market-data feed, on FinLit's ETF page", link=link, date=pday)
     if what == "premium":
         if not isinstance(price, (int, float)) or not isinstance(nav.get("value"), (int, float)):
             return None
         amfi = d.source(NAV_SRC.replace("fund page", "ETF page"), link=link, date=nav.get("date"))
-        d.put("price", D.cell(round(price, 2), "inr", f"close, {D.day(pday)}", nse))
+        d.put("price", D.cell(round(price, 2), "inr", f"last trade, {D.day(pday)}", nse))
         d.put("enav", D.cell(round(nav["value"], 2), "inr", f"NAV, {D.day(nav.get('date'))}", amfi))
         same = str(pday)[:10] == str(nav.get("date"))[:10]
-        prem = nav.get("premium")
         blocks: List[Optional[Dict[str, Any]]] = []
         if nav.get("held"):
             v = f"{name}'s gap to its NAV is being checked before FinLit shows it: a gap of more than 10% is always checked first."
             v = v.replace("10%", "{chk}")
             d.put("chk", D.cell(10, "pctn", "the check's line", amfi))
-        elif not isinstance(prem, (int, float)):
-            return None
         else:
-            d.put("prem", D.cell(abs(round(prem, 2)), "pct2", "price against NAV" + ("" if same else ", different days"), amfi))
-            asked_word = "discount" if re.search(r"\bdiscount\b|\bbelow\b", question, re.I) else "premium" if re.search(r"\bpremium\b|\babove\b", question, re.I) else ""
-            at = "about at its NAV of {enav}" if abs(prem) < AT_NAV else f"{{prem}} {'above' if prem > 0 else 'below'} its NAV of {{enav}}"
-            held = abs(prem) >= AT_NAV and ((prem > 0) == (asked_word == "premium"))
-            when = D.day(pday) if same else f"{D.day(pday)} (its NAV is of {D.day(nav.get('date'))})"
-            if asked_word and not held:                     # the question takes a premium (or a discount) as given: line one answers it first
-                v = f"{name} wasn't at a {asked_word} on {when}: it closed at {{price}}, {at}."
-            elif asked_word:
-                v = f"{name} was at a {asked_word} on {when}: it closed at {{price}}, {at}."
-            else:
-                v = f"{name} closed at {{price}} on {when}, {at}."
-            if not same:
-                v += " The close and the NAV are not of the same day."
+            v = (f"FinLit doesn't hold {F_whose(name)} official NSE closing price, so it doesn't work out a premium or discount to its NAV. "
+                 f"Its last trade on {D.day(pday)} was at {{price}}; its NAV " + ("that day was {enav}." if same else f"of {D.day(nav.get('date'))} was {{enav}}."))
         blocks += [{"kind": "verdict", "text": v},
-                   {"kind": "scope", "text": "The NSE closing price and the NAV AMFI publishes" + (", of the same day." if same else ", of the days named.")},
+                   {"kind": "scope", "text": "The day's last trade on NSE, from FinLit's market-data feed, and the NAV AMFI publishes" + (", of the same day." if same else ", of the days named.")},
                    {"kind": "howtoread", "title": "Why an ETF's price and its NAV differ",
-                    "text": "An ETF's price is set by buyers and sellers on the exchange; its NAV is the value of what it holds. When the price runs above the NAV (a premium) or below "
-                            "it (a discount), large dealers can create or redeem units with the fund house, which usually pulls the two back together. A gap can stay wide when "
-                            "trading is thin, when the NAV is of another day than the close, or when the ETF holds shares traded abroad."}]
-        follow = [f"How liquid is {name}?", f"Is {name} trading at a discount to its NAV?"]
+                    "text": "NSE's official close is a weighted average of the last half hour's trades, so it can differ from the last trade. An ETF's price is set by buyers "
+                            "and sellers on the exchange; its NAV is the value of what it holds. When the price runs above the NAV (a premium) or below it (a discount), large "
+                            "dealers can create or redeem units with the fund house, which usually pulls the two back together. A gap can stay wide when trading is thin, "
+                            "when the NAV is of another day than the price, or when the ETF holds shares traded abroad."}]
+        follow = [f"How liquid is {name}?", f"How has {twin} done?" if twin else f"How much does {name} trade a day on NSE?"]
     else:
         turn = etf.get("avgTurnover")
         if not isinstance(turn, (int, float)):
@@ -1125,11 +1132,11 @@ def etf_doc(d: _Doc, name: str, sym: str, etf: Dict[str, Any], what: str, questi
         if isinstance(etf.get("volume"), (int, float)):
             items.append({"name": f"Units traded, {D.day(pday)}", "cell": d.put("vol", D.cell(etf["volume"], "count", f"units, {D.day(pday)}", nse))})
         if len(items) < 2 and isinstance(price, (int, float)):
-            items.append({"name": f"Closing price, {D.day(pday)}", "cell": d.put("price", D.cell(round(price, 2), "inr", f"close, {D.day(pday)}", nse))})
+            items.append({"name": f"Last trade, {D.day(pday)}", "cell": d.put("price", D.cell(round(price, 2), "inr", f"last trade, {D.day(pday)}", nse))})
         blocks = [{"kind": "verdict", "text": f"{name} traded {{turn}} a day on NSE on average over the twenty sessions to {D.day(pday)}."},
                   {"kind": "scope", "text": "NSE's daily traded value, averaged over twenty sessions."}, {"kind": "keyfigures", "items": items} if len(items) >= 2 else None,
                   {"kind": "nothold", "text": "FinLit doesn't hold bid-ask spreads or market makers' quotes. NSE shows them on the ETF's quote page."}]
-        follow = [f"Why is {name} trading at a premium to its NAV?", f"Is {name} trading at a discount to its NAV?"]
+        follow = [f"Why is {name} trading at a premium to its NAV?"] + ([f"How has {twin} done?"] if twin else [f"Is {name} trading at a discount to its NAV?"])
     return _doc(d, sym, name, blocks, follow)
 
 
@@ -1168,7 +1175,7 @@ async def build(gw: Any, pool: Any, ask: Dict[str, Any], question: str, page_sym
             m = _BEES.search(name)
             etf = await _read(gw, f"/api/etf/{m.group(1).upper()}BEES", "ETF") if m else None
             if isinstance(etf, dict) and etf.get("symbol"):
-                return etf_doc(_Doc(), tidy(etf.get("name") or etf["symbol"]), str(etf["symbol"]), etf, ask.get("what") or "premium", question)
+                return etf_doc(_Doc(), tidy(etf.get("name") or etf["symbol"]), str(etf["symbol"]), etf, ask.get("what") or "premium", question, await twin_of(gw, etf))
     found: List[Dict[str, Any]] = []
     for name in ask.get("names") or []:
         kind, got = await find(gw, name, ask.get("plan") or "Direct")
@@ -1186,7 +1193,8 @@ async def build(gw: Any, pool: Any, ask: Dict[str, Any], question: str, page_sym
         m = _PAGE_ETF.match(page)
         if m and shape == "etf":
             etf = await _read(gw, f"/api/etf/{m.group(1).upper()}", "ETF page")
-            return etf_doc(_Doc(), tidy(etf.get("name") or m.group(1).upper()), m.group(1).upper(), etf, ask.get("what") or "premium", question) if isinstance(etf, dict) else None
+            return etf_doc(_Doc(), tidy(etf.get("name") or m.group(1).upper()), m.group(1).upper(), etf, ask.get("what") or "premium", question,
+                           await twin_of(gw, etf)) if isinstance(etf, dict) else None
     if not found:
         return None
     d = _Doc()
@@ -1205,7 +1213,7 @@ async def build(gw: Any, pool: Any, ask: Dict[str, Any], question: str, page_sym
         det = await _read(gw, f"/api/mf/{v['code']}", f"Fund {v['code']}")
         sym = (det or {}).get("etfSymbol")
         etf = await _read(gw, f"/api/etf/{sym}", f"ETF {sym}") if sym else None
-        return etf_doc(d, v["fund"], sym, etf, ask.get("what") or "premium", question) if isinstance(etf, dict) else None
+        return etf_doc(d, v["fund"], sym, etf, ask.get("what") or "premium", question, await twin_of(gw, etf)) if isinstance(etf, dict) else None
     f = await _fund(gw, d, int(v["code"]), v["fund"], v.get("plan") or ask.get("plan") or "Direct")
     if f is None:
         return None

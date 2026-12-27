@@ -247,7 +247,7 @@ def test_who_holds_a_stock():
     assert D.validate(doc) == []
     text = D.to_text(doc)
     assert text.startswith("Among the funds whose portfolios FinLit holds, 4 funds hold HDFC Bank in their latest portfolios. "
-                           "UTI Nifty 50 Index Fund holds the most of its own fund, 11.09%.")
+                           "UTI Nifty 50 Index Fund holds the most as a share of the fund's own money, 11.09%; FinLit doesn't hold the rupee amount each fund holds.")
     assert "| UTI Large Cap Fund | 9.72% |" in text and "HDFCBANK" not in text and "famil" not in text
     assert "doesn't hold for November or October 2026 are not counted, largest first: HDFC and Kotak Mahindra." in text
     assert "arbitrage fund buys a stock and sells its future" in text
@@ -259,19 +259,23 @@ def test_who_holds_a_stock():
 
 
 def test_etf_price_against_nav():
+    """The price FinLit stores is the day's last trade, never NSE's official close: no premium is worked out from it (the coordinator, 27 Dec)."""
     doc, text = run("Why is Nifty BeES trading at a premium to its NAV?")
-    assert text.startswith("Nippon India ETF Nifty 50 BeES wasn't at a premium on 24 Dec 2026: it closed at ₹288.53, about at its NAV of ₹288.53.")
+    assert text.startswith("FinLit doesn't hold Nippon India ETF Nifty 50 BeES' official NSE closing price, so it doesn't work out a premium or discount to its NAV. "
+                           "Its last trade on 24 Dec 2026 was at ₹288.53; its NAV that day was ₹288.53.")
+    assert "premium" not in doc["cells"] and "weighted average of the last half hour" in text
+    follow = [i["text"] for b in doc["blocks"] if b["kind"] == "followups" for i in b["items"]]
+    assert follow == ["How liquid is Nippon India ETF Nifty 50 BeES?", "How has UTI Nifty 50 Index Fund done?"]     # never what was just answered
     fx = copy.deepcopy(FX)
     e = fx["etf"]["NIFTYBEES"]
     e["price"], e["nav"]["premium"], e["nav"]["date"] = 295.0, 2.24, "2026-12-23"
-    _, text = run("Why is Nifty BeES trading at a premium to its NAV?", gw=GW(fx))
-    assert text.startswith("Nippon India ETF Nifty 50 BeES was at a premium on 24 Dec 2026 (its NAV is of 23 Dec 2026): it closed at ₹295.00, 2.24% above its NAV of ₹288.53.")
-    assert "The close and the NAV are not of the same day." in text
     _, text = run("Is Nifty BeES trading at a discount to its NAV?", gw=GW(fx))
-    assert text.startswith("Nippon India ETF Nifty 50 BeES wasn't at a discount on 24 Dec 2026 (its NAV is of 23 Dec 2026)")
+    assert "Its last trade on 24 Dec 2026 was at ₹295.00; its NAV of 23 Dec 2026 was ₹288.53." in text and "2.24" not in text
     e["nav"]["held"] = True
     _, text = run("Why is Nifty BeES trading at a premium to its NAV?", gw=GW(fx))
     assert "being checked before FinLit shows it" in text
+    src = Path(F.__file__).read_text()
+    assert 'etf.get("close")' not in src                                                       # no field falls back in for the price
 
 
 def test_etf_liquidity():
@@ -451,9 +455,40 @@ def test_two_funds_both_held_show_their_overlap_by_the_one_rule():
     doc, text = run("Compare Parag Parikh Flexi Cap and UTI Nifty 50 Index Fund on returns, risk and cost.")
     ov = asyncio.run(F.build(GW(), None, F.asked("How much do Parag Parikh Flexi Cap and UTI Nifty 50 Index Fund overlap?"), "x"))
     assert doc["cells"]["ov"]["value"] == ov["cells"]["ov"]["value"] == 41.1 and doc["cells"]["shared"]["value"] == ov["cells"]["shared"]["value"] == 28
+    chart = next(b for b in doc["blocks"] if b["kind"] == "chart")
+    named = {s["id"]: s["name"] for b in doc["blocks"] if b["kind"] == "sources" for s in b["items"]}
+    assert [named[i].rsplit(", ", 1)[-1] for i in chart["sources"]] == ["Parag Parikh Flexi Cap Fund", "UTI Nifty 50 Index Fund"]    # both funds
     assert "an index fund: unlike funds" in text and "| UTI Nifty 50 Index Fund | −14.7% | not worked out for an index fund | 0.05 | 0.25% |" in text
     assert "How much do Parag Parikh Flexi Cap Fund and UTI Nifty 50 Index Fund overlap?" in [i["text"] for b in doc["blocks"] if b["kind"] == "followups" for i in b["items"]]
 
 
 def test_a_comparison_needs_two_different_funds_found():
     assert asyncio.run(F.build(_found(), None, F.asked("Compare HDFC Flexi Cap and HDFC Flexi Cap Fund"), "x")) is None
+
+
+def test_the_comparison_shows_every_overlap_figure_the_overlap_answer_knows():
+    """The coordinator, 27 Dec: both answers read holdings from the same route, so whenever the overlap answer knows a figure, the comparison
+    shows the same one; with a portfolio fed for Mirae and ICICI (the fixture holds neither) both pick it up."""
+    fx = copy.deepcopy(FX)
+    fx["portfolio"]["118825"] = copy.deepcopy(fx["portfolio"]["122639"])
+    fx["portfolio"]["120586"] = copy.deepcopy(fx["portfolio"]["120716"])
+    for pair in (("Parag Parikh Flexi Cap", "UTI Nifty 50 Index Fund"), ("Mirae Asset Large Cap", "ICICI Prudential Large Cap"),
+                 ("Parag Parikh Flexi Cap", "HDFC Flexi Cap"), ("Mirae Asset Large Cap", "HDFC Mid Cap")):
+        ov_q, cmp_q = f"How much do {pair[0]} and {pair[1]} overlap?", f"Compare {pair[0]} and {pair[1]} on returns, risk and cost."
+        ov = asyncio.run(F.build(_found(fx), None, F.asked(ov_q), ov_q))
+        cmp_ = asyncio.run(F.build(_found(fx), None, F.asked(cmp_q), cmp_q))
+        assert ("ov" in ov["cells"]) == ("ov" in cmp_["cells"]), pair
+        if "ov" in ov["cells"]:
+            assert (ov["cells"]["ov"]["value"], ov["cells"]["shared"]["value"]) == (cmp_["cells"]["ov"]["value"], cmp_["cells"]["shared"]["value"]), pair
+
+
+def test_a_portfolio_read_that_fails_says_nothing_about_overlap():
+    class Fails(GW):
+        async def json(self, path, params=None, subject=""):
+            if path.endswith("/portfolio") and "118825" in path:
+                raise RuntimeError("not read")
+            return await super().json(path, params, subject)
+    gw = _found()
+    q = "Compare Mirae Asset Large Cap and ICICI Prudential Large Cap on returns, risk and cost."
+    doc = asyncio.run(F.build(Fails(gw.fx), None, F.asked(q), q))
+    assert D.validate(doc) == [] and "overlap" not in D.to_text(doc).split("In falls:")[0].lower()

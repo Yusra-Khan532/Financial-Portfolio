@@ -108,7 +108,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Among the funds whose portfolios FinLit holds, {nfunds} funds hold HDFC Bank in their latest portfolios. UTI Nifty 50 Index Fund holds the most of its own fund, {w1}.",
+   "text": "Among the funds whose portfolios FinLit holds, {nfunds} funds hold HDFC Bank in their latest portfolios. UTI Nifty 50 Index Fund holds the most as a share of the fund's own money, {w1}; FinLit doesn't hold the rupee amount each fund holds.",
    "sources": [
     "s1"
    ]
@@ -249,7 +249,7 @@
   },
   {
    "kind": "nothold",
-   "text": "Funds of the houses whose portfolios FinLit doesn't hold for November or October 2026 are not counted, largest first: {gone}. The rupee value each fund holds isn't shown.",
+   "text": "Funds of the houses whose portfolios FinLit doesn't hold for November or October 2026 are not counted, largest first: {gone}. The funds are ranked by the stock's share of each fund, not by the money in it.",
    "sources": [
     "s1"
    ]

@@ -348,7 +348,7 @@ HDFC Flexi Cap Fund's holdings: the fund house's monthly portfolio disclosure is
 ```
 Q: Which mutual funds hold the most of this stock?
 
-Among the funds whose portfolios FinLit holds, 10 funds hold HDFC Bank in their latest portfolios. UTI Nifty 50 Index Fund holds the most of its own fund, 11.09%.
+Among the funds whose portfolios FinLit holds, 10 funds hold HDFC Bank in their latest portfolios. UTI Nifty 50 Index Fund holds the most as a share of the fund's own money, 11.09%; FinLit doesn't hold the rupee amount each fund holds.
 
 Share of each fund's net assets, one row per fund (all its plans hold the same), from the latest monthly portfolios FinLit holds.
 
@@ -368,7 +368,7 @@ The funds with the largest share in HDFC Bank
 
 An arbitrage fund buys a stock and sells its future at the same time, so the shares it holds don't make it gain or lose with the stock's price.
 
-Funds of the houses whose portfolios FinLit doesn't hold for November or October 2026 are not counted, largest first: HDFC, Kotak Mahindra, Edelweiss, Baroda BNP Paribas, Union, 360 ONE and 2 more. The rupee value each fund holds isn't shown.
+Funds of the houses whose portfolios FinLit doesn't hold for November or October 2026 are not counted, largest first: HDFC, Kotak Mahindra, Edelweiss, Baroda BNP Paribas, Union, 360 ONE and 2 more. The funds are ranked by the stock's share of each fund, not by the money in it.
 
 Sources
 1. FinLit's store of fund portfolios (the latest monthly disclosures), 30 Nov 2026
@@ -379,7 +379,7 @@ Sources
 ```
 Q: Which mutual funds hold the most of this stock?
 
-Among the funds whose portfolios FinLit holds, 9 funds hold Reliance Industries in their latest portfolios. UTI Nifty 50 Index Fund holds the most of its own fund, 7.66%.
+Among the funds whose portfolios FinLit holds, 9 funds hold Reliance Industries in their latest portfolios. UTI Nifty 50 Index Fund holds the most as a share of the fund's own money, 7.66%; FinLit doesn't hold the rupee amount each fund holds.
 
 Share of each fund's net assets, one row per fund (all its plans hold the same), from the latest monthly portfolios FinLit holds.
 
@@ -398,7 +398,7 @@ The funds with the largest share in Reliance Industries
 
 An arbitrage fund buys a stock and sells its future at the same time, so the shares it holds don't make it gain or lose with the stock's price.
 
-Funds of the houses whose portfolios FinLit doesn't hold for November or October 2026 are not counted, largest first: HDFC, Kotak Mahindra, Edelweiss, Baroda BNP Paribas, Union, 360 ONE and 2 more. The rupee value each fund holds isn't shown.
+Funds of the houses whose portfolios FinLit doesn't hold for November or October 2026 are not counted, largest first: HDFC, Kotak Mahindra, Edelweiss, Baroda BNP Paribas, Union, 360 ONE and 2 more. The funds are ranked by the stock's share of each fund, not by the money in it.
 
 Sources
 1. FinLit's store of fund portfolios (the latest monthly disclosures), 30 Nov 2026
@@ -484,18 +484,17 @@ Sources
 ```
 Q: Why is Nifty BeES trading at a premium to its NAV?
 
-Nippon India ETF Nifty 50 BeES wasn't at a premium on 24 Dec 2026: it closed at ₹288.53, about at its NAV of ₹288.53.
+FinLit doesn't hold Nippon India ETF Nifty 50 BeES' official NSE closing price, so it doesn't work out a premium or discount to its NAV. Its last trade on 24 Dec 2026 was at ₹288.53; its NAV that day was ₹288.53.
 
-The NSE closing price and the NAV AMFI publishes, of the same day.
+The day's last trade on NSE, from FinLit's market-data feed, and the NAV AMFI publishes, of the same day.
 
 Why an ETF's price and its NAV differ
-An ETF's price is set by buyers and sellers on the exchange; its NAV is the value of what it holds. When the price runs above the NAV (a premium) or below it (a discount), large dealers can create or redeem units with the fund house, which usually pulls the two back together. A gap can stay wide when trading is thin, when the NAV is of another day than the close, or when the ETF holds shares traded abroad.
+NSE's official close is a weighted average of the last half hour's trades, so it can differ from the last trade. An ETF's price is set by buyers and sellers on the exchange; its NAV is the value of what it holds. When the price runs above the NAV (a premium) or below it (a discount), large dealers can create or redeem units with the fund house, which usually pulls the two back together. A gap can stay wide when trading is thin, when the NAV is of another day than the price, or when the ETF holds shares traded abroad.
 
 Sources
-1. NSE closing prices, on FinLit's ETF page, 24 Dec 2026
+1. NSE prices and volumes, from FinLit's market-data feed, on FinLit's ETF page, 24 Dec 2026
 2. AMFI NAV file, on FinLit's ETF page, 24 Dec 2026
 ```
-
 ## fund-managers-ppfas
 
 ```
@@ -523,7 +522,7 @@ Sources
 
 ## Two funds compared (MFD-06)
 
-Built from the same reads of 27 Dec 2026. HDFC Flexi Cap, HDFC Mid Cap and ICICI Prudential Large Cap come from the fund list rows of that day; their portfolios are not held, so their overlap is said to be not known. Never a winner: the figures side by side, each against its category's median.
+Built from the same reads of 27 Dec 2026. HDFC Flexi Cap comes from the fund list row of that day; its portfolio was not loaded that day, so their overlap is said to be not known. Never a winner: the figures side by side, each against its category's median.
 
 ## fund-compare-ppfas-hdfc-flexicap
 
@@ -563,46 +562,6 @@ Sources
 4. AMFI NAV file, on FinLit's fund page, HDFC Flexi Cap Fund, 24 Dec 2026
 5. FinLit fund list (AMFI NAVs, figures worked out by FinLit), HDFC Flexi Cap Fund, 24 Dec 2026
 6. AMFI expense ratio (TER) file, HDFC Flexi Cap Fund, 4 Nov 2026
-```
-
-## fund-compare-mirae-icici-largecap
-
-```
-Q: Compare Mirae Asset Large Cap and ICICI Prudential Large Cap on returns, risk and cost.
-
-Mirae Asset Large Cap Fund and ICICI Prudential Large Cap Fund are both large cap funds. Over five years to 24 Dec 2026, Mirae Asset Large Cap Fund returned 9.7% a year and ICICI Prudential Large Cap Fund 12.5%.
-
-Direct plans, Growth option. Returns to 24 Dec 2026 from AMFI's NAVs; falls and the Sharpe ratio over three years, from month-end NAVs; costs from AMFI's file.
-
-Returns side by side to 24 Dec 2026
-| Fund | 1 year | 3 years, a year | 5 years, a year |
-|---|---|---|---|
-| Mirae Asset Large Cap Fund | −0.1% | 8.7% | 9.7% |
-| ICICI Prudential Large Cap Fund | −2.5% | 9.3% | 12.5% |
-| Median large cap fund | 1.3% | 9.3% | 11.1% |
-
-Returns side by side
-- Mirae Asset Large Cap Fund: −0.1% (1 year) to 9.7% (5 years, a year)
-- ICICI Prudential Large Cap Fund: −2.5% (1 year) to 12.5% (5 years, a year)
-
-Falls, swings and cost
-| Fund | Largest fall, 3 years | In falls, against its category's median | Sharpe ratio, 3 years | Cost a year |
-|---|---|---|---|---|
-| Mirae Asset Large Cap Fund | −15.3% | 101% | 0.17 | 0.75% |
-| ICICI Prudential Large Cap Fund | −14.0% | 96% | 0.22 | 1.00% |
-| Median large cap fund | −15.1% | the measure itself | not worked out | 1.05% |
-
-How much the two overlap is not known: FinLit doesn't hold Mirae Asset Large Cap Fund's monthly portfolio yet.
-
-In falls: in the months the median fund of its category fell, the fund's average fall as a share of the median's; below a hundred, it fell less. The Sharpe ratio is the return above a safe rate for each unit of ups and downs. Past figures say how each fund did, not which will do better.
-
-Sources
-1. AMFI NAV file, on FinLit's fund page, Mirae Asset Large Cap Fund, 24 Dec 2026
-2. FinLit fund list (AMFI NAVs, figures worked out by FinLit), Mirae Asset Large Cap Fund, 24 Dec 2026
-3. AMFI expense ratio (TER) file, Mirae Asset Large Cap Fund, 6 Nov 2026
-4. AMFI NAV file, on FinLit's fund page, ICICI Prudential Large Cap Fund, 24 Dec 2026
-5. FinLit fund list (AMFI NAVs, figures worked out by FinLit), ICICI Prudential Large Cap Fund, 24 Dec 2026
-6. AMFI expense ratio (TER) file, ICICI Prudential Large Cap Fund, 5 Nov 2026
 ```
 
 ## fund-compare-ppfas-uti-nifty50
