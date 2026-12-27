@@ -1164,7 +1164,7 @@
    "left": {
     "title": "What went well",
     "points": [
-     "The core business grew. Net interest income rose {nii.by}, while other income rose {oi.by}.",
+     "Lending income grew faster than other income. Net interest income rose {nii.by}, while other income rose {oi.by}.",
      "Profit rose on the year and on the quarter. It was {np.by} higher than a year earlier and {np.qby} higher than in the Jun 2026 quarter."
     ]
    },

@@ -25,9 +25,9 @@ export type HowToRead = { kind: "howtoread"; title?: string; text: Line; source?
 export type Good = "up" | "down" | "none";
 export type KeyFigures = { kind: "keyfigures"; items: { name: string; cell: string; change?: string; says?: Line; good?: Good }[] };
 export type Bridge = { kind: "bridge"; title: string; items: { name: string; cell: string }[]; total: { name: string; cell: string }; note?: Line };
-export type Row = { cells: Record<string, TCell>; group?: string; good?: Good; rank?: boolean };
-/** `ranks`: whether values may be ranked across the columns (companies of one kind); unset, nothing is ranked. */
-export type Table = { kind: "table"; title?: string; note?: Line; columns: Column[]; rows: Row[]; ranks?: boolean };
+/** `best`: the column of a comparison row to mark, named by the server only where the row can be ranked (one industry, up or down good, values differ). */
+export type Row = { cells: Record<string, TCell>; group?: string; good?: Good; best?: string };
+export type Table = { kind: "table"; title?: string; note?: Line; columns: Column[]; rows: Row[] };
 export type Chart = { kind: "chart"; title: string; form: "bar" | "line"; unit: Unit; x: string[]; series: { name: string; values: (number | null)[]; loss?: boolean }[];
   source: string; note?: Line; marks?: number[] };
 export type Points = { kind: "points"; title: string; items: { claim: Line; meaning?: Line }[] };
@@ -48,7 +48,7 @@ const WEB = /\b(?:https?:\/\/|www\.)\S+|\b(?:[a-z0-9-]+\.)+(?:com|in|org|net|gov
 const KEY = /^[a-z][a-z0-9_.]*$/;
 const PH = /\{([a-z][a-z0-9_.]*)\}/g;
 const str = (x: unknown, max = 1200): string => (typeof x === "string" ? x : "").slice(0, max);
-const keepUnit = (t: string) => t.replace(/(\d) (crore|Cr|lakh|pp|bn|percentage)\b/g, "$1\u00a0$2");
+const keepUnit = (t: string) => t.replace(/(\d) (crore|Cr|lakh|pp|bn|percentage)\b/g, "$1\u00a0$2").replace(/\bone-off\b/g, "one\u2011off").replace(/\bOne-off\b/g, "One\u2011off");   // "one-off" never breaks at its hyphen
 /** Words as drawn: one line, no web address (section 6), a figure kept with its unit at a line end. */
 export const tidy = (t: string): string => keepUnit(t.replace(WEB, "").replace(/\(\s*\)/g, "").replace(/\s+([,.;:])/g, "$1").replace(/\s+/g, " ").trim());
 export const wordCount = (t: string): number => (t.trim() ? t.trim().split(/\s+/).length : 0);
@@ -184,11 +184,13 @@ function checkBlock(raw: unknown, cells: Record<string, Cell>, sources: Map<stri
           const first = out[columns[0].key];
           if (!first || "blank" in first) return no("a row with no name");
           const rr = rec(r);
-          rows.push({ cells: out, ...(str(rr.group, 60).trim() ? { group: str(rr.group, 60).trim() } : {}), ...(goodOf(rr.good) ? { good: goodOf(rr.good) } : {}), ...(rr.rank === false ? { rank: false } : {}) });
+          const best = str(rr.best, 40);
+          rows.push({ cells: out, ...(str(rr.group, 80).trim() ? { group: TT(rr.group, 120) } : {}), ...(goodOf(rr.good) ? { good: goodOf(rr.good) } : {}),
+            ...(best && columns.some((c, j) => j > 0 && c.key === best) && out[best] && "cell" in out[best] ? { best } : {}) });
         }
         if (rows.length < 2 || rows.length > 10) return no("2 to 10 rows");
         if (badName) return no("a title or name names a figure the document doesn't hold");
-        return { kind, title: TT(b.title, 140) || undefined, note: opt(b.note, 300), columns, rows, ...(typeof b.ranks === "boolean" ? { ranks: b.ranks } : {}) };
+        return { kind, title: TT(b.title, 140) || undefined, note: opt(b.note, 300), columns, rows };
       }
       case "bridge": {
         const part = (x: unknown) => { const r = rec(x), name = TT(r.name, 100), cell = str(r.cell, 60); return name && cells[cell] && typeof cells[cell].value === "number" ? { name, cell } : null; };
@@ -220,10 +222,10 @@ function checkBlock(raw: unknown, cells: Record<string, Cell>, sources: Map<stri
           const points = arr(r.points).map((p) => L(p, 400)).filter((p): p is Line => !!p);
           const emptyWhy = opt(r.emptyWhy, 300);
           if (!title || points.length > 4 || points.length !== arr(r.points).length) return null;
-          return points.length >= 2 || emptyWhy ? { title, points, emptyWhy } : null;      // both filled, or the short one says why
+          return points.length >= 1 || emptyWhy ? { title, points, emptyWhy } : null;      // a side with points, or an empty side that says why (the contract: one point is enough)
         };
         const left = side(b.left), right = side(b.right);
-        return left && right && !badName ? { kind, title: TT(b.title, 140) || undefined, left, right } : no("each side needs 2 to 4 points, or says why it has fewer");
+        return left && right && !badName ? { kind, title: TT(b.title, 140) || undefined, left, right } : no("each side needs 1 to 4 points, or says why it has none");
       }
       case "definition": {
         const text = L(b.text, 900);
@@ -233,14 +235,14 @@ function checkBlock(raw: unknown, cells: Record<string, Cell>, sources: Map<stri
       }
       case "timeline": {
         const items = arr(b.items).map((i) => {
-          const r = rec(i), what = L(r.what, 300), source = src(r.source), date = str(r.date, 30).trim();
+          const r = rec(i), what = L(r.what, 300), source = src(r.source), date = TT(r.date, 40);
           return what && source && date ? { date: dateText(date), what, why: opt(r.why, 300), source } : null;
         }).filter((i): i is NonNullable<typeof i> => !!i);
         return items.length >= 2 && items.length <= 6 ? { kind, title: TT(b.title, 140) || undefined, items } : no("2 to 6 dated events, each with its source");
       }
       case "quote": {
-        const items = arr(b.items).map((i) => { const r = rec(i), source = src(r.source); return str(r.text, 600).trim() && str(r.speaker, 80).trim() && source
-          ? { text: str(r.text, 600).trim(), speaker: str(r.speaker, 80).trim(), source } : null; }).filter((i): i is NonNullable<typeof i> => !!i);
+        const items = arr(b.items).map((i) => { const r = rec(i), source = src(r.source), text = TT(r.text, 600), speaker = TT(r.speaker, 120); return text && speaker && source
+          ? { text, speaker, source } : null; }).filter((i): i is NonNullable<typeof i> => !!i);
         return items.length >= 1 && items.length <= 3 ? { kind, items } : no("a quote needs its words, speaker and source");
       }
       case "watch": {
@@ -251,7 +253,7 @@ function checkBlock(raw: unknown, cells: Record<string, Cell>, sources: Map<stri
       }
       case "sources": return sources.size ? { kind, items: [...sources.values()] } : no("no sources");
       case "followups": {
-        const items = [...new Set(arr(b.items).map((i) => tidy(str(rec(i).text, 200))).filter(Boolean))].slice(0, 3);
+        const items = [...new Set(arr(b.items).map((i) => TT(rec(i).text, 200)).filter(Boolean))].slice(0, 3);
         return items.length >= 2 ? { kind, items } : no("fewer than 2 questions");
       }
       default: return undefined;                                            // a kind this page doesn't know: drawn as nothing, by the contract
@@ -276,6 +278,10 @@ export function checkDoc(raw: unknown): Checked {
     sources.set(id, { id, n: sources.size + 1, name, date: str(r.date, 30).trim() || undefined, page: Number.isInteger(r.page) ? r.page as number : undefined, link });
   }
   const cells = checkCells(d.cells, sources, why);
+  // every "{cell id}" anywhere in the blocks must name a cell the document holds; one that doesn't, and the document is not drawn at all
+  const missing = [...new Set([...JSON.stringify(d.blocks).matchAll(PH)].map((m) => m[1]).filter((k) => !cells[k]))];
+  if (missing.length) return { doc: null, dropped: [...dropped, `words name figures the document doesn't hold: ${missing.slice(0, 5).join(", ")}`] };
+  for (const s of sources.values()) s.name = textOf(s.name, cells, 300) ?? s.name;
   const blocks: Block[] = [];
   for (const raw of d.blocks.slice(0, 24)) {
     const b = checkBlock(raw, cells, sources, why);
@@ -334,12 +340,5 @@ export function toneOf(c: Cell | undefined, good: Good | undefined): "good" | "b
   return (m[1] === "+") === (good === "up") ? "good" : "bad";
 }
 
-/** The best value of a comparison row: only where the table says its columns may be ranked, the row doesn't forbid it, and the row says which
- *  way is good; the highest for up, the lowest for down, by value (blanks and words skipped); none on a tie. */
-export function bestOf(t: Table, row: Row, cells: Record<string, Cell>): string | undefined {
-  if (t.ranks !== true || row.rank === false || (row.good !== "up" && row.good !== "down")) return undefined;
-  const vals = t.columns.slice(1).flatMap((c) => { const x = row.cells[c.key]; const v = x && "cell" in x ? cells[x.cell].value : undefined; return typeof v === "number" && c.type !== "text" ? [[c.key, v] as const] : []; });
-  if (vals.length < 2) return undefined;
-  const best = vals.reduce((a, b) => ((row.good === "up" ? b[1] > a[1] : b[1] < a[1]) ? b : a));
-  return vals.filter((v) => v[1] === best[1]).length === 1 ? best[0] : undefined;
-}
+/** The column of a comparison row to mark as best: the server names it (`best`) only where the row can be ranked; the page computes nothing. */
+export const bestOf = (row: Row): string | undefined => row.best;

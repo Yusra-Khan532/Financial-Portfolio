@@ -1,0 +1,452 @@
+{
+ "v": 1,
+ "type": "lately",
+ "subject": {
+  "kind": "company",
+  "id": "ETERNAL",
+  "name": "Eternal"
+ },
+ "private": false,
+ "cells": {
+  "q.rev.now": {
+   "value": 24138.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "₹24,138 crore",
+   "short": "24,138"
+  },
+  "q.rev.then": {
+   "value": 13590.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "₹13,590 crore",
+   "short": "13,590"
+  },
+  "q.rev.chg": {
+   "value": 77.6,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "signed": true,
+   "display": "+77.6%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "q.rev.now",
+     "q.rev.then"
+    ]
+   }
+  },
+  "q.op.now": {
+   "value": 752.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "loss": true,
+   "display": "₹752 crore",
+   "short": "752"
+  },
+  "q.op.then": {
+   "value": 239.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "loss": true,
+   "display": "₹239 crore",
+   "short": "239"
+  },
+  "q.op.chg": {
+   "value": 214.6,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "signed": true,
+   "display": "+214.6%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "q.op.now",
+     "q.op.then"
+    ]
+   }
+  },
+  "q.tax.now": {
+   "value": 198.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "₹198 crore",
+   "short": "198"
+  },
+  "q.pbt.now": {
+   "value": 323.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "loss": true,
+   "display": "₹323 crore",
+   "short": "323"
+  },
+  "q.taxs.now": {
+   "value": 61.3,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "61.3%",
+   "derived": {
+    "formula": "tax as a share of profit before tax",
+    "op": "share",
+    "inputs": [
+     "q.tax.now",
+     "q.pbt.now"
+    ]
+   }
+  },
+  "q.pbt.then": {
+   "value": 129.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "loss": true,
+   "display": "₹129 crore",
+   "short": "129"
+  },
+  "q.fin.now": {
+   "value": 155.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "₹155 crore",
+   "short": "155"
+  },
+  "q.dep.now": {
+   "value": 625.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "₹625 crore",
+   "short": "625"
+  },
+  "q.np.now": {
+   "value": 125.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "loss": true,
+   "display": "₹125 crore",
+   "short": "125"
+  },
+  "q.np.then": {
+   "value": 65.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "loss": true,
+   "display": "₹65.0 crore",
+   "short": "65.0"
+  },
+  "q.np.chg": {
+   "value": 92.3,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "signed": true,
+   "display": "+92.3%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "q.np.now",
+     "q.np.then"
+    ]
+   }
+  },
+  "q.np.by": {
+   "value": 92.3,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "92.3%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "q.np.chg"
+    ]
+   }
+  },
+  "q.below.now": {
+   "value": 780.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "₹780 crore",
+   "short": "780",
+   "derived": {
+    "formula": "interest plus depreciation",
+    "op": "sum",
+    "inputs": [
+     "q.fin.now",
+     "q.dep.now"
+    ]
+   }
+  },
+  "q.cov.now": {
+   "value": 96.4,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "96.4%",
+   "derived": {
+    "formula": "operating profit as a share of interest plus depreciation",
+    "op": "share",
+    "inputs": [
+     "q.op.now",
+     "q.below.now"
+    ]
+   }
+  },
+  "q.pbt.chg": {
+   "value": 150.4,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "signed": true,
+   "display": "+150.4%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "q.pbt.now",
+     "q.pbt.then"
+    ]
+   }
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Eternal's latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier. The newest filing of note is from 25 Dec 2026, below."
+  },
+  {
+   "kind": "scope",
+   "text": "Eternal, filings from 27 Nov 2026 to 27 Dec 2026; results for the quarter ended 30 Sep 2026, consolidated."
+  },
+  {
+   "kind": "timeline",
+   "title": "What the company filed, newest first",
+   "items": [
+    {
+     "date": "2026-12-25",
+     "what": "The order received from Deputy Commissioner of State Tax, Pune, Maharashtra",
+     "source": "s1"
+    },
+    {
+     "date": "2026-12-04",
+     "what": "Acquisition of shares of Vivish Technologies Private Limited and sale of shares of Adonmo Private Limited",
+     "source": "s2"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "The Sep 2026 quarter against a year earlier",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Measure",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "now",
+     "label": "Sep 2026",
+     "type": "number",
+     "priority": 1,
+     "unit": "₹ crore"
+    },
+    {
+     "key": "then",
+     "label": "Sep 2025",
+     "type": "number",
+     "priority": 4,
+     "unit": "₹ crore"
+    },
+    {
+     "key": "chg",
+     "label": "Change",
+     "type": "number",
+     "priority": 2
+    },
+    {
+     "key": "means",
+     "label": "What it means",
+     "type": "text",
+     "priority": 3
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Revenue"
+      },
+      "now": {
+       "cell": "q.rev.now"
+      },
+      "then": {
+       "cell": "q.rev.then"
+      },
+      "chg": {
+       "cell": "q.rev.chg"
+      },
+      "means": {
+       "text": "What the company sold in the quarter, before any cost."
+      }
+     }
+    },
+    {
+     "good": "up",
+     "cells": {
+      "name": {
+       "text": "Operating profit"
+      },
+      "now": {
+       "cell": "q.op.now"
+      },
+      "then": {
+       "cell": "q.op.then"
+      },
+      "chg": {
+       "cell": "q.op.chg"
+      },
+      "means": {
+       "text": "What is left after running costs, before interest, depreciation and tax."
+      }
+     }
+    },
+    {
+     "good": "up",
+     "cells": {
+      "name": {
+       "text": "Profit before tax"
+      },
+      "now": {
+       "cell": "q.pbt.now"
+      },
+      "then": {
+       "cell": "q.pbt.then"
+      },
+      "chg": {
+       "cell": "q.pbt.chg"
+      },
+      "means": {
+       "text": "What is left before the tax bill."
+      }
+     }
+    },
+    {
+     "good": "up",
+     "cells": {
+      "name": {
+       "text": "Net profit"
+      },
+      "now": {
+       "cell": "q.np.now"
+      },
+      "then": {
+       "cell": "q.np.then"
+      },
+      "chg": {
+       "cell": "q.np.chg"
+      },
+      "means": {
+       "text": "What is left for shareholders."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "watch",
+   "title": "What to watch next",
+   "items": [
+    {
+     "measure": "Tax as a share of profit before tax.",
+     "why": "Tax took {q.taxs.now} of the profit this quarter."
+    },
+    {
+     "measure": "Whether operating profit gets closer to covering interest and depreciation.",
+     "why": "It covered {q.cov.now} of them this quarter."
+    },
+    {
+     "measure": "The number of shares, and profit for each one."
+    }
+   ]
+  },
+  {
+   "kind": "nothold",
+   "text": "This is from the company's own filings and FinLit's figures. Press reports are not read, and routine notices are left out."
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "The order received from Deputy Commissioner of State Tax, Pune, Maharashtra, filed with the exchange",
+     "date": "2026-12-25",
+     "link": "https://nsearchives.nseindia.com/corporate/ZOMATO_25122026102247_EternaltaxDec2026signed.pdf"
+    },
+    {
+     "id": "s2",
+     "name": "Acquisition of shares of Vivish Technologies Private Limited and sale of shares of Adonmo Private Limited, filed with the exchange",
+     "date": "2026-12-04",
+     "link": "https://nsearchives.nseindia.com/corporate/ZOMATO_04122026120709_signedUpdateonAcquisitionandSale.pdf"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit company report, quarterly results, Eternal, quarter ended 30 Sep 2026",
+     "link": "/stocks/ETERNAL#financials"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What went well and what did not in Eternal's latest results?"
+    },
+    {
+     "text": "Why did Eternal move this month?"
+    },
+    {
+     "text": "Tell me about Eternal"
+    }
+   ]
+  }
+ ]
+}

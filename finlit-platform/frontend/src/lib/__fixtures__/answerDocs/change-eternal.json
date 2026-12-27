@@ -1,0 +1,608 @@
+{
+ "v": 1,
+ "type": "change",
+ "subject": {
+  "kind": "company",
+  "id": "ETERNAL",
+  "name": "Eternal"
+ },
+ "private": false,
+ "cells": {
+  "own.dii": {
+   "value": 36.2,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "36.2%"
+  },
+  "own.dii.by": {
+   "value": 6.1,
+   "unit": "pp",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": null,
+   "source": "s1",
+   "display": "6.1 percentage points"
+  },
+  "q.np.now": {
+   "value": 125.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "loss": true,
+   "display": "₹125 crore",
+   "short": "125"
+  },
+  "q.np.then": {
+   "value": 65.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "loss": true,
+   "display": "₹65.0 crore",
+   "short": "65.0"
+  },
+  "q.np.chg": {
+   "value": 92.3,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "signed": true,
+   "display": "+92.3%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "q.np.now",
+     "q.np.then"
+    ]
+   }
+  },
+  "q.np.by": {
+   "value": 92.3,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "92.3%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "q.np.chg"
+    ]
+   }
+  },
+  "y.rev.now": {
+   "value": 54364.0,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹54,364 crore",
+   "short": "54,364"
+  },
+  "y.rev.then": {
+   "value": 4192.4,
+   "unit": "inr_cr",
+   "period": "FY22",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹4,192 crore",
+   "short": "4,192"
+  },
+  "y.rev.times": {
+   "value": 13.0,
+   "unit": "x",
+   "period": "FY26 against FY22",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "13.0 times",
+   "derived": {
+    "formula": "the FY26 figure divided by the FY22 one",
+    "op": "times",
+    "inputs": [
+     "y.rev.now",
+     "y.rev.then"
+    ]
+   }
+  },
+  "y.np.now": {
+   "value": 366.0,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s2",
+   "loss": true,
+   "display": "₹366 crore",
+   "short": "366"
+  },
+  "y.np.sizenow": {
+   "value": 366.0,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹366 crore",
+   "short": "366",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "y.np.now"
+    ]
+   }
+  },
+  "y.best.then": {
+   "value": 20243.0,
+   "unit": "inr_cr",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹20,243 crore",
+   "short": "20,243"
+  },
+  "y.best.now": {
+   "value": 54364.0,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹54,364 crore",
+   "short": "54,364"
+  },
+  "y.best.chg": {
+   "value": 168.6,
+   "unit": "pct",
+   "period": "FY26 against FY25",
+   "basis": "consolidated",
+   "source": "s2",
+   "signed": true,
+   "display": "+168.6%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "y.best.now",
+     "y.best.then"
+    ]
+   }
+  },
+  "y.best.by": {
+   "value": 168.6,
+   "unit": "pct",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "168.6%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "y.best.chg"
+    ]
+   }
+  },
+  "y.worst.then": {
+   "value": 12114.0,
+   "unit": "inr_cr",
+   "period": "FY24",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹12,114 crore",
+   "short": "12,114"
+  },
+  "y.worst.now": {
+   "value": 20243.0,
+   "unit": "inr_cr",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹20,243 crore",
+   "short": "20,243"
+  },
+  "y.worst.chg": {
+   "value": 67.1,
+   "unit": "pct",
+   "period": "FY25 against FY24",
+   "basis": "consolidated",
+   "source": "s2",
+   "signed": true,
+   "display": "+67.1%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "y.worst.now",
+     "y.worst.then"
+    ]
+   }
+  },
+  "y.worst.by": {
+   "value": 67.1,
+   "unit": "pct",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "67.1%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "y.worst.chg"
+    ]
+   }
+  },
+  "y.op.now": {
+   "value": 1208.0,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s2",
+   "loss": true,
+   "display": "₹1,208 crore",
+   "short": "1,208"
+  },
+  "y.op.then": {
+   "value": -1850.8,
+   "unit": "inr_cr",
+   "period": "FY22",
+   "basis": "consolidated",
+   "source": "s2",
+   "loss": true,
+   "display": "loss of ₹1,851 crore",
+   "short": "loss of 1,851"
+  },
+  "y.op.chg": {
+   "value": "profit, from a loss",
+   "unit": "text",
+   "period": "FY26 against FY22",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "profit, from a loss",
+   "derived": {
+    "formula": "the change between the two years",
+    "op": "change",
+    "inputs": [
+     "y.op.now",
+     "y.op.then"
+    ]
+   }
+  },
+  "y.np.then": {
+   "value": -1208.7,
+   "unit": "inr_cr",
+   "period": "FY22",
+   "basis": "consolidated",
+   "source": "s2",
+   "loss": true,
+   "display": "loss of ₹1,209 crore",
+   "short": "loss of 1,209"
+  },
+  "y.debt.now": {
+   "value": 0.0,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "nil",
+   "short": "nil"
+  },
+  "y.debt.then": {
+   "value": 0.0,
+   "unit": "inr_cr",
+   "period": "FY22",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "nil",
+   "short": "nil"
+  },
+  "y.debt.chg": {
+   "value": "no change",
+   "unit": "text",
+   "period": "FY26 against FY22",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "no change",
+   "derived": {
+    "formula": "the change between the two years",
+    "op": "change",
+    "inputs": [
+     "y.debt.now",
+     "y.debt.then"
+    ]
+   }
+  },
+  "y.fcf.now": {
+   "value": -1119.0,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "−₹1,119 crore",
+   "short": "−1,119"
+  },
+  "y.fcf.then": {
+   "value": -752.0,
+   "unit": "inr_cr",
+   "period": "FY22",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "−₹752 crore",
+   "short": "−752"
+  },
+  "y.n.steps": {
+   "value": 4,
+   "unit": "count",
+   "period": "FY22 to FY26",
+   "basis": null,
+   "source": "s2",
+   "display": "4"
+  },
+  "y.n.years": {
+   "value": 5,
+   "unit": "count",
+   "period": "FY22 to FY26",
+   "basis": null,
+   "source": "s2",
+   "display": "5"
+  },
+  "y.n.below": {
+   "value": 4,
+   "unit": "count",
+   "period": "FY22 to FY26",
+   "basis": null,
+   "source": "s2",
+   "display": "4"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Eternal's sales in FY26 were {y.rev.times} the FY22 figure; it made a net profit of {y.np.sizenow}, but FY22 held a large one-off item."
+  },
+  {
+   "kind": "scope",
+   "text": "Eternal, FY26 against FY22; consolidated. FinLit's figures start in FY22."
+  },
+  {
+   "kind": "table",
+   "title": "FY26 against FY22",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Measure",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "now",
+     "label": "FY26",
+     "type": "number",
+     "priority": 1,
+     "unit": "₹ crore"
+    },
+    {
+     "key": "then",
+     "label": "FY22",
+     "type": "number",
+     "priority": 2,
+     "unit": "₹ crore"
+    },
+    {
+     "key": "chg",
+     "label": "Change",
+     "type": "number",
+     "priority": 2
+    },
+    {
+     "key": "means",
+     "label": "What it means",
+     "type": "text",
+     "priority": 3
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Sales"
+      },
+      "now": {
+       "cell": "y.rev.now"
+      },
+      "then": {
+       "cell": "y.rev.then"
+      },
+      "chg": {
+       "cell": "y.rev.times"
+      },
+      "means": {
+       "text": "What it sold in the year; businesses bought are counted."
+      }
+     }
+    },
+    {
+     "good": "up",
+     "cells": {
+      "name": {
+       "text": "Operating profit"
+      },
+      "now": {
+       "cell": "y.op.now"
+      },
+      "then": {
+       "cell": "y.op.then"
+      },
+      "chg": {
+       "cell": "y.op.chg"
+      },
+      "means": {
+       "text": "What is left after running costs."
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Net profit"
+      },
+      "now": {
+       "cell": "y.np.now"
+      },
+      "then": {
+       "cell": "y.np.then"
+      },
+      "chg": {
+       "blank": "not like for like"
+      },
+      "means": {
+       "text": "One of the two years holds a large one-off item or a business sold, so they are not like for like."
+      }
+     }
+    },
+    {
+     "good": "down",
+     "cells": {
+      "name": {
+       "text": "Borrowings"
+      },
+      "now": {
+       "cell": "y.debt.now"
+      },
+      "then": {
+       "cell": "y.debt.then"
+      },
+      "chg": {
+       "cell": "y.debt.chg"
+      },
+      "means": {
+       "text": "What it owes to lenders."
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Free cash flow"
+      },
+      "now": {
+       "cell": "y.fcf.now"
+      },
+      "then": {
+       "cell": "y.fcf.then"
+      },
+      "chg": {
+       "blank": "from below zero"
+      },
+      "means": {
+       "text": "Cash left after running costs and spending on new plant."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "chart",
+   "form": "bar",
+   "unit": "inr_cr",
+   "title": "Eternal's sales each year, FY22 to FY26",
+   "x": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "series": [
+    {
+     "name": "Sales",
+     "values": [
+      4192.4,
+      7079.4,
+      12114.0,
+      20243.0,
+      54364.0
+     ],
+     "loss": false
+    }
+   ],
+   "source": "s2"
+  },
+  {
+   "kind": "points",
+   "title": "What to know about those years",
+   "items": [
+    {
+     "claim": "Sales grew every year, fastest in FY26: {y.best.by}.",
+     "meaning": "The weakest year was FY25, when they grew {y.worst.by}.",
+     "about": "pace"
+    },
+    {
+     "claim": "Domestic institutions hold the largest part of the company, {own.dii}.",
+     "meaning": "Domestic institutions hold {own.dii.by} more than in Sep 2025.",
+     "about": "owners"
+    },
+    {
+     "claim": "In the Sep 2026 quarter its net profit rose {q.np.by} on a year earlier.",
+     "about": "quarter"
+    }
+   ]
+  },
+  {
+   "kind": "twosides",
+   "left": {
+    "title": "What got stronger",
+    "points": [
+     "Sales grew from FY22 to FY26. They rose in every one of the {y.n.steps} years, to {y.rev.times} the FY22 figure."
+    ]
+   },
+   "right": {
+    "title": "What got weaker",
+    "points": [
+     "More cash went out than came in, in {y.n.below} of {y.n.years} years. That is after running costs and spending on new plant."
+    ]
+   }
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit company report, shareholding, Eternal",
+     "link": "/stocks/ETERNAL#ownership"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit company report, yearly results, Eternal, FY22 to FY26",
+     "link": "/stocks/ETERNAL#financials"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit company report, quarterly results, Eternal, quarter ended 30 Sep 2026",
+     "link": "/stocks/ETERNAL#financials"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What went well and what did not in Eternal's latest results?"
+    },
+    {
+     "text": "How is Eternal valued against its own history?"
+    },
+    {
+     "text": "What are Eternal's strengths and risks?"
+    }
+   ]
+  }
+ ]
+}

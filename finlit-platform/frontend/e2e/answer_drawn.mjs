@@ -87,8 +87,8 @@ try {
         }
         if (/\w…|\.\.\.(?!\w)/.test(doc.innerText)) out.push("cut word: an ellipsis in the answer's text");
         if (/https?:\/\/|www\.|finlitventures\.com/i.test(doc.innerText)) out.push("a web address in the answer's text");
-        const raw = /\{[a-z][a-z0-9_.]*\}/.exec(doc.innerText);
-        if (raw) out.push(`a raw placeholder in the text: "${raw[0]}"`);
+        const raw = /.{0,20}[{}].{0,20}/.exec(doc.innerText);                    // any brace at all: a placeholder left unfilled
+        if (raw) out.push(`a brace in the drawn text (an unfilled placeholder?): "${raw[0]}"`);
         for (const b of doc.querySelectorAll(":scope > .ans-b")) if (!b.textContent.trim() && !b.querySelector("svg")) out.push(`empty block: ${b.className}`);
         const figures = doc.querySelectorAll(".ans-fig").length;
         const foot = doc.querySelector(".ans-src");

@@ -88,10 +88,11 @@
 .ans-line.s1 path { stroke: var(--gold); stroke-dasharray: 6 4; } .ans-line.s1 circle { fill: var(--gold); } .ans-line.s2 path { stroke: var(--muted); stroke-dasharray: 2 3; } .ans-line.s2 circle { fill: var(--muted); }   /* told apart by dash as well as colour */
 .ans-chart text { fill: var(--muted); font: 400 var(--fs-14)/1 var(--sans); }
 .ans-chart text.ans-v { fill: var(--text); font-weight: 600; }
-.ans-chart text.ans-end { fill: var(--text); font-weight: 600; }
+.ans-chart text.ans-end { fill: var(--text); } .ans-chart .ans-end .val, .ans-chart text.ans-end.val { font-weight: 600; } .ans-chart .ans-end .nm { fill: var(--muted); }
 .ans-base { stroke: var(--border-strong); }
 .ans-tip { color: var(--muted); font-size: var(--fs-14); } .ans-tip:empty { display: none; }
 .ans-doc .ans-legend { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); font-size: var(--fs-14); }
+.ans-chart .ans-legend svg { display: inline-block; margin-right: 6px; vertical-align: middle; } .ans-legend svg path { fill: none; stroke-width: 2.25; }
 .ans-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: var(--ui-r-mark); background: var(--gain); }
 .ans-legend i.s1 { background: var(--muted); } .ans-legend i.s2 { background: var(--gold); }
 

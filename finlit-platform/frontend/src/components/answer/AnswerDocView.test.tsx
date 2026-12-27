@@ -123,21 +123,30 @@ describe("the newer blocks", () => {
   });
   it("a comparison: group headings in order; three companies also drawn as measure headings for a phone", () => {
     const { container } = draw(CMP3);
-    expect([...container.querySelectorAll(".ans-tbl.has-measures tr.ans-grp th")].map((t) => t.textContent))
+    expect([...container.querySelectorAll(".ans-tbl.has-measures tr.ans-grp th")].map((t) => t.textContent!.split(",")[0]))
       .toEqual(["Size and growth", "What it keeps", "Strength", "Price", "The latest quarter"]);
     const m = container.querySelector("table.ans-measures")!;
     expect([...m.querySelectorAll("thead th")].map((t) => t.textContent)).toEqual(["Reliance Industries", "ITC", "Vodafone Idea"]);
-    expect(m.querySelector("tr.ans-nrow th")?.textContent).toBe("Sales, last 12 months");
+    expect(m.querySelector("tr.ans-nrow th")?.textContent).toMatch(/^Sales/);
     expect(container.textContent).not.toMatch(/\{[a-z][a-z0-9_.]*\}/);
   });
-  it("two companies: one line per measure, no best marked until the contract says they rank", () => {
+  it("two companies: the measure-heading drawing for a phone too; the best marked only where the server names it", () => {
     const { container } = draw(CMP2);
-    expect(container.querySelector("table.ans-measures")).toBeNull();
-    expect(container.querySelector(".is-best, .ans-best")).toBeNull();
+    expect(container.querySelector("table.ans-measures")).not.toBeNull();
+    const rows = (CMP2.blocks.find((b) => b.kind === "table") as { rows: { best?: string }[] }).rows;
+    expect(container.querySelectorAll(".ans-tbl.has-measures td.is-best").length).toBe(rows.filter((r) => r.best).length);
+    expect([...container.querySelectorAll(".ans-tbl.has-measures .ans-best")].every((w) => /^ (higher|lower)$/.test(w.textContent!))).toBe(true);
   });
-  it("a line chart names each series at its end, with its stroke as the key", () => {
+  it("a line chart: each line's first and last values at its ends; on a narrow answer the names in a legend with each line's stroke", () => {
     const { container } = draw(CMP2);
-    expect([...container.querySelectorAll(".ans-chart text.ans-end")].map((t) => [...t.querySelectorAll("tspan")].map((x) => x.textContent).join(" "))).toEqual(["Maruti Suzuki", "Tata Motors PV"]);
+    const c = CMP2.blocks.find((b) => b.kind === "chart") as { series: { name: string; values: (number | null)[] }[] };
+    const ends = [...container.querySelectorAll(".ans-chart text.ans-end")].map((t) => t.textContent);
+    for (const s of c.series) {
+      const vals = s.values.filter((v): v is number => v != null);
+      expect(ends).toContain(`${vals.at(-1)!.toFixed(1)}%`);
+      expect(ends).toContain(`${vals[0].toFixed(1)}%`);
+    }
+    expect([...container.querySelectorAll(".ans-chart .ans-legend li")].map((l) => l.textContent)).toEqual(c.series.map((s) => s.name));
   });
 });
 

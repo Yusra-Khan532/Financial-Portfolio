@@ -42,12 +42,13 @@ describe("a document is drawn only with its verdict first", () => {
     const c = checkDoc(doc(V, { kind: "banner", text: "x" }));
     expect(c.doc!.blocks.map((b) => b.kind)).toEqual(["verdict", "sources"]);
   });
-  it("a cell with no source the list holds is dropped, and words naming it are left out", () => {
+  it("a cell with no source the list holds is dropped, and a document whose words name it is not drawn", () => {
     const d = clone(doc(V, { kind: "scope", text: "{np.odd} is the one." }));
     (d.cells as Record<string, unknown>)["np.odd"] = { value: 1, unit: "pct", period: "Sep 2026", basis: null, source: "s9", display: "1.0%" };
     const c = checkDoc(d);
-    expect(c.doc!.blocks.map((b) => b.kind)).toEqual(["verdict", "sources"]);
+    expect(c.doc).toBeNull();                                                      // words name a figure the document doesn't hold: nothing drawn
     expect(c.dropped.join(" ")).toMatch(/cell np\.odd/);
+    expect(c.dropped.join(" ")).toMatch(/words name figures the document doesn't hold: np\.odd/);
   });
 });
 
@@ -159,7 +160,7 @@ describe("the newer parts of the contract", () => {
   });
   it("rows keep their group and which way is good", () => {
     const t = checkDoc(CMP3).doc!.blocks.find((b) => b.kind === "table") as Table;
-    expect([...new Set(t.rows.map((r) => r.group))]).toEqual(["Size and growth", "What it keeps", "Strength", "Price", "The latest quarter"]);
+    expect([...new Set(t.rows.map((r) => r.group))].map((g) => g!.split(",")[0])).toEqual(["Size and growth", "What it keeps", "Strength", "Price", "The latest quarter"]);
     expect(t.rows.find((r) => /Debt against equity/.test(lineText((r.cells.name as { text: never }).text, {})))!.good).toBe("down");
   });
   it("a change is coloured only with its sign, and only where up or down is good", () => {
@@ -170,26 +171,22 @@ describe("the newer parts of the contract", () => {
     expect(toneOf(c("+6.2%"), "none")).toBe("");
     expect(toneOf(c("loss wider by ₹451 crore"), "down")).toBe("");
   });
-  it("the best value is named only where the table may be ranked", () => {
+  it("the best value is the server's: read from the row, never computed", () => {
     const d = checkDoc(CMP2).doc!;
     const t = d.blocks.find((b) => b.kind === "table") as Table;
-    const margin = t.rows.find((r) => /^Operating margin, last 12/.test(lineText((r.cells.name as { text: never }).text, d.cells)))!;
-    const debt = t.rows.find((r) => /^Debt against equity/.test(lineText((r.cells.name as { text: never }).text, d.cells)))!;
-    expect(bestOf(t, margin, d.cells)).toBeUndefined();                              // the contract doesn't say yet that these rank
-    const ranked = { ...t, ranks: true };
-    expect(bestOf(ranked, margin, d.cells)).toBe("a");
-    expect(bestOf(ranked, debt, d.cells)).toBe("a");                                // lower is better for debt
-    expect(bestOf(ranked, { ...margin, rank: false }, d.cells)).toBeUndefined();
-    expect(bestOf(ranked, { ...margin, good: "none" }, d.cells)).toBeUndefined();
+    const named = t.rows.filter((r) => bestOf(r));
+    expect(named.every((r) => r.good === "up" || r.good === "down")).toBe(true);
+    expect(named.length).toBe((CMP2.blocks.find((b) => b.kind === "table") as { rows: { best?: string }[] }).rows.filter((r) => r.best).length);
   });
+
 });
 
 describe("a title may hold a figure", () => {
-  it("is filled in; naming a cell the document lacks leaves the block out", () => {
+  it("is filled in; naming a cell the document lacks, the document is not drawn", () => {
     const d = checkDoc(IDEA).doc!;
     const ch = d.blocks.find((b) => b.kind === "chart");
     expect(ch && ch.kind === "chart" && ch.title).toMatch(/^Operating profit has stayed between ₹[\d,]+\u00a0crore and ₹[\d,]+\u00a0crore/);
     const c = checkDoc(doc(V, { kind: "chart", title: "Between {np.gone} and more", form: "bar", unit: "inr_cr", x: ["a", "b", "c"], series: [{ name: "N", values: [1, 2, 3] }], source: "s1" }));
-    expect(c.doc!.blocks.map((b) => b.kind)).toEqual(["verdict", "sources"]);
+    expect(c.doc).toBeNull();
   });
 });

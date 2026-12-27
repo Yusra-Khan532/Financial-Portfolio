@@ -1,0 +1,359 @@
+{
+ "v": 1,
+ "type": "move",
+ "subject": {
+  "kind": "company",
+  "id": "RELIANCE",
+  "name": "Reliance Industries"
+ },
+ "private": false,
+ "cells": {
+  "px.then": {
+   "value": 1287.0,
+   "unit": "inr",
+   "period": "28 Aug 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "₹1,287.00"
+  },
+  "px.now": {
+   "value": 1198.5,
+   "unit": "inr",
+   "period": "28 Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "₹1,198.50"
+  },
+  "px.chg": {
+   "value": -6.9,
+   "unit": "pct",
+   "period": "28 Aug 2026 to 28 Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "signed": true,
+   "display": "−6.9%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "px.now",
+     "px.then"
+    ]
+   }
+  },
+  "px.by": {
+   "value": 6.9,
+   "unit": "pct",
+   "period": "28 Aug 2026 to 28 Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "6.9%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "px.chg"
+    ]
+   }
+  },
+  "day.then": {
+   "value": 1247.05,
+   "unit": "inr",
+   "period": "23 Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "₹1,247.05"
+  },
+  "day.now": {
+   "value": 1219.0,
+   "unit": "inr",
+   "period": "24 Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "₹1,219.00"
+  },
+  "day.chg": {
+   "value": -2.2,
+   "unit": "pct",
+   "period": "23 Sep 2026 to 24 Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "signed": true,
+   "display": "−2.2%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "day.now",
+     "day.then"
+    ]
+   }
+  },
+  "day.by": {
+   "value": 2.2,
+   "unit": "pct",
+   "period": "23 Sep 2026 to 24 Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "2.2%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "day.chg"
+    ]
+   }
+  },
+  "n.days": {
+   "value": 12,
+   "unit": "count",
+   "period": "28 Aug 2026 to 28 Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "12"
+  },
+  "n.all": {
+   "value": 20,
+   "unit": "count",
+   "period": "28 Aug 2026 to 28 Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "20"
+  },
+  "top.then": {
+   "value": 1592.3,
+   "unit": "inr",
+   "period": "2 Jan 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "₹1,592.30"
+  },
+  "top.now": {
+   "value": 1198.5,
+   "unit": "inr",
+   "period": "28 Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "₹1,198.50"
+  },
+  "top.chg": {
+   "value": -24.7,
+   "unit": "pct",
+   "period": "2 Jan 2026 to 28 Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "signed": true,
+   "display": "−24.7%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "top.now",
+     "top.then"
+    ]
+   }
+  },
+  "top.by": {
+   "value": 24.7,
+   "unit": "pct",
+   "period": "2 Jan 2026 to 28 Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "24.7%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "top.chg"
+    ]
+   }
+  },
+  "f1.then": {
+   "value": 1226.0,
+   "unit": "inr",
+   "period": "25 Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "₹1,226.00"
+  },
+  "f1.now": {
+   "value": 1198.5,
+   "unit": "inr",
+   "period": "28 Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "₹1,198.50"
+  },
+  "f1.chg": {
+   "value": -2.2,
+   "unit": "pct",
+   "period": "25 Sep 2026 to 28 Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "signed": true,
+   "display": "−2.2%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "f1.now",
+     "f1.then"
+    ]
+   }
+  },
+  "f1.by": {
+   "value": 2.2,
+   "unit": "pct",
+   "period": "25 Sep 2026 to 28 Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "2.2%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "f1.chg"
+    ]
+   }
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Reliance Industries' share price fell {px.by} in the month to 28 Sep 2026. No filing says why people bought or sold; what FinLit holds from that time is below."
+  },
+  {
+   "kind": "scope",
+   "text": "Closing prices, 28 Aug 2026 to 28 Sep 2026; the Nifty 50 for these sessions is not held; dividends are not included."
+  },
+  {
+   "kind": "keyfigures",
+   "items": [
+    {
+     "name": "Share price, 28 Sep 2026",
+     "cell": "px.now",
+     "change": "px.chg",
+     "good": "up"
+    },
+    {
+     "name": "Highest close of the past year",
+     "cell": "top.then",
+     "says": "on 2 Jan 2026",
+     "good": "none"
+    }
+   ]
+  },
+  {
+   "kind": "chart",
+   "form": "line",
+   "unit": "inr",
+   "x": [
+    "28 Aug 2026",
+    "31 Aug 2026",
+    "1 Sep 2026",
+    "2 Sep 2026",
+    "3 Sep 2026",
+    "4 Sep 2026",
+    "7 Sep 2026",
+    "8 Sep 2026",
+    "9 Sep 2026",
+    "10 Sep 2026",
+    "11 Sep 2026",
+    "15 Sep 2026",
+    "16 Sep 2026",
+    "17 Sep 2026",
+    "18 Sep 2026",
+    "21 Sep 2026",
+    "22 Sep 2026",
+    "23 Sep 2026",
+    "24 Sep 2026",
+    "25 Sep 2026",
+    "28 Sep 2026"
+   ],
+   "source": "s1",
+   "title": "Reliance Industries' closing price since 28 Aug 2026",
+   "series": [
+    {
+     "name": "Reliance Industries",
+     "values": [
+      1287.0,
+      1277.0,
+      1309.0,
+      1313.1,
+      1302.5,
+      1322.0,
+      1309.5,
+      1294.9,
+      1279.0,
+      1274.0,
+      1257.5,
+      1235.3,
+      1240.0,
+      1240.8,
+      1233.95,
+      1247.7,
+      1242.0,
+      1247.05,
+      1219.0,
+      1226.0,
+      1198.5
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "What the prices show",
+   "items": [
+    {
+     "claim": "The largest one-day fall was {day.by}, on 24 Sep 2026."
+    },
+    {
+     "claim": "It fell on {n.days} of the {n.all} trading days."
+    },
+    {
+     "claim": "It is {top.by} below its highest close of the past year.",
+     "meaning": "That close was {top.then}, on 2 Jan 2026."
+    },
+    {
+     "claim": "One filing that can bear on a price came in that time: credit rating, on 25 Sep 2026.",
+     "meaning": "The share fell {f1.by} on 28 Sep 2026, the first session after it was filed."
+    }
+   ]
+  },
+  {
+   "kind": "nothold",
+   "text": "A filing and a move on one day are shown side by side; that does not make one the cause of the other. Reasons given in the press or by brokers are not held."
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit daily closing prices, Reliance Industries",
+     "link": "/stocks/RELIANCE"
+    },
+    {
+     "id": "s2",
+     "name": "Credit Rating, filed with the exchange",
+     "date": "2026-09-25",
+     "link": "https://nsearchives.nseindia.com/corporate/PVIVINMA_25092026224843_SE.pdf"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What went well and what did not in Reliance Industries' latest results?"
+    },
+    {
+     "text": "How is Reliance Industries valued against its own history?"
+    },
+    {
+     "text": "What is Reliance Industries' next results date?"
+    }
+   ]
+  }
+ ]
+}

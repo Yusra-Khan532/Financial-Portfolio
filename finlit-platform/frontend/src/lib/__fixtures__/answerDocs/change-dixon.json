@@ -1,0 +1,722 @@
+{
+ "v": 1,
+ "type": "change",
+ "subject": {
+  "kind": "company",
+  "id": "DIXON",
+  "name": "Dixon Technologies"
+ },
+ "private": false,
+ "cells": {
+  "own.dii": {
+   "value": 28.7,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "28.7%"
+  },
+  "own.public.by": {
+   "value": 2.4,
+   "unit": "pp",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": null,
+   "source": "s1",
+   "display": "2.4 percentage points"
+  },
+  "q.np.now": {
+   "value": 343.66,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "loss": true,
+   "display": "₹344 crore",
+   "short": "344"
+  },
+  "q.np.then": {
+   "value": 670.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "loss": true,
+   "display": "₹670 crore",
+   "short": "670"
+  },
+  "q.np.chg": {
+   "value": -48.7,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "signed": true,
+   "display": "−48.7%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "q.np.now",
+     "q.np.then"
+    ]
+   }
+  },
+  "q.np.by": {
+   "value": 48.7,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "48.7%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "q.np.chg"
+    ]
+   }
+  },
+  "y.rev.now": {
+   "value": 48872.8,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹48,873 crore",
+   "short": "48,873"
+  },
+  "y.rev.then": {
+   "value": 6448.17,
+   "unit": "inr_cr",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹6,448 crore",
+   "short": "6,448"
+  },
+  "y.rev.times": {
+   "value": 7.6,
+   "unit": "x",
+   "period": "FY26 against FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "7.6 times",
+   "derived": {
+    "formula": "the FY26 figure divided by the FY21 one",
+    "op": "times",
+    "inputs": [
+     "y.rev.now",
+     "y.rev.then"
+    ]
+   }
+  },
+  "y.np.now": {
+   "value": 1438.64,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s2",
+   "loss": true,
+   "display": "₹1,439 crore",
+   "short": "1,439"
+  },
+  "y.np.then": {
+   "value": 159.8,
+   "unit": "inr_cr",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "loss": true,
+   "display": "₹160 crore",
+   "short": "160"
+  },
+  "y.np.times": {
+   "value": 9.0,
+   "unit": "x",
+   "period": "FY26 against FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "9.0 times",
+   "derived": {
+    "formula": "the FY26 figure divided by the FY21 one",
+    "op": "times",
+    "inputs": [
+     "y.np.now",
+     "y.np.then"
+    ]
+   }
+  },
+  "y.op.now": {
+   "value": 1866.52,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s2",
+   "loss": true,
+   "display": "₹1,867 crore",
+   "short": "1,867"
+  },
+  "y.opm.now": {
+   "value": 3.8,
+   "unit": "pct",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "3.8%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "y.op.now",
+     "y.rev.now"
+    ]
+   }
+  },
+  "y.op.then": {
+   "value": 286.59,
+   "unit": "inr_cr",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "loss": true,
+   "display": "₹287 crore",
+   "short": "287"
+  },
+  "y.opm.then": {
+   "value": 4.4,
+   "unit": "pct",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "4.4%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "y.op.then",
+     "y.rev.then"
+    ]
+   }
+  },
+  "y.best.then": {
+   "value": 17690.9,
+   "unit": "inr_cr",
+   "period": "FY24",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹17,691 crore",
+   "short": "17,691"
+  },
+  "y.best.now": {
+   "value": 38860.1,
+   "unit": "inr_cr",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹38,860 crore",
+   "short": "38,860"
+  },
+  "y.best.chg": {
+   "value": 119.7,
+   "unit": "pct",
+   "period": "FY25 against FY24",
+   "basis": "consolidated",
+   "source": "s2",
+   "signed": true,
+   "display": "+119.7%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "y.best.now",
+     "y.best.then"
+    ]
+   }
+  },
+  "y.best.by": {
+   "value": 119.7,
+   "unit": "pct",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "119.7%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "y.best.chg"
+    ]
+   }
+  },
+  "y.worst.then": {
+   "value": 10697.08,
+   "unit": "inr_cr",
+   "period": "FY22",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹10,697 crore",
+   "short": "10,697"
+  },
+  "y.worst.now": {
+   "value": 12192.01,
+   "unit": "inr_cr",
+   "period": "FY23",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹12,192 crore",
+   "short": "12,192"
+  },
+  "y.worst.chg": {
+   "value": 14.0,
+   "unit": "pct",
+   "period": "FY23 against FY22",
+   "basis": "consolidated",
+   "source": "s2",
+   "signed": true,
+   "display": "+14.0%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "y.worst.now",
+     "y.worst.then"
+    ]
+   }
+  },
+  "y.worst.by": {
+   "value": 14.0,
+   "unit": "pct",
+   "period": "FY23",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "14.0%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "y.worst.chg"
+    ]
+   }
+  },
+  "y.op.times": {
+   "value": 6.5,
+   "unit": "x",
+   "period": "FY26 against FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "6.5 times",
+   "derived": {
+    "formula": "the FY26 figure divided by the FY21 one",
+    "op": "times",
+    "inputs": [
+     "y.op.now",
+     "y.op.then"
+    ]
+   }
+  },
+  "y.opm.chg": {
+   "value": -0.6,
+   "unit": "pp",
+   "period": "FY26 against FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "signed": true,
+   "display": "−0.6 percentage points",
+   "derived": {
+    "formula": "this year's share less the other year's",
+    "op": "difference",
+    "inputs": [
+     "y.opm.now",
+     "y.opm.then"
+    ]
+   }
+  },
+  "y.debt.now": {
+   "value": 467.5,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹468 crore",
+   "short": "468"
+  },
+  "y.debt.then": {
+   "value": 151.3,
+   "unit": "inr_cr",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹151 crore",
+   "short": "151"
+  },
+  "y.debt.times": {
+   "value": 3.1,
+   "unit": "x",
+   "period": "FY26 against FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "3.1 times",
+   "derived": {
+    "formula": "the FY26 figure divided by the FY21 one",
+    "op": "times",
+    "inputs": [
+     "y.debt.now",
+     "y.debt.then"
+    ]
+   }
+  },
+  "y.n.steps": {
+   "value": 5,
+   "unit": "count",
+   "period": "FY21 to FY26",
+   "basis": null,
+   "source": "s2",
+   "display": "5"
+  },
+  "y.np.chg": {
+   "value": 800.3,
+   "unit": "pct",
+   "period": "FY26 against FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "signed": true,
+   "display": "+800.3%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "y.np.now",
+     "y.np.then"
+    ]
+   }
+  },
+  "y.np.by": {
+   "value": 800.3,
+   "unit": "pct",
+   "period": "FY26 against FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "800.3%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "y.np.chg"
+    ]
+   }
+  },
+  "y.rev.chg": {
+   "value": 657.9,
+   "unit": "pct",
+   "period": "FY26 against FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "signed": true,
+   "display": "+657.9%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "y.rev.now",
+     "y.rev.then"
+    ]
+   }
+  },
+  "y.rev.by": {
+   "value": 657.9,
+   "unit": "pct",
+   "period": "FY26 against FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "657.9%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "y.rev.chg"
+    ]
+   }
+  },
+  "y.op.chg": {
+   "value": 551.3,
+   "unit": "pct",
+   "period": "FY26 against FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "signed": true,
+   "display": "+551.3%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "y.op.now",
+     "y.op.then"
+    ]
+   }
+  },
+  "y.op.by": {
+   "value": 551.3,
+   "unit": "pct",
+   "period": "FY26 against FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "551.3%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "y.op.chg"
+    ]
+   }
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Dixon Technologies' sales in FY26 were {y.rev.times} the FY21 figure, and its net profit {y.np.times}. It keeps less of each rupee of sales: {y.opm.now}, against {y.opm.then}."
+  },
+  {
+   "kind": "scope",
+   "text": "Dixon Technologies, FY26 against FY21; consolidated."
+  },
+  {
+   "kind": "table",
+   "title": "FY26 against FY21",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Measure",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "now",
+     "label": "FY26",
+     "type": "number",
+     "priority": 1,
+     "unit": "₹ crore"
+    },
+    {
+     "key": "then",
+     "label": "FY21",
+     "type": "number",
+     "priority": 2,
+     "unit": "₹ crore"
+    },
+    {
+     "key": "chg",
+     "label": "Change",
+     "type": "number",
+     "priority": 2
+    },
+    {
+     "key": "means",
+     "label": "What it means",
+     "type": "text",
+     "priority": 3
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Sales"
+      },
+      "now": {
+       "cell": "y.rev.now"
+      },
+      "then": {
+       "cell": "y.rev.then"
+      },
+      "chg": {
+       "cell": "y.rev.times"
+      },
+      "means": {
+       "text": "What it sold in the year; businesses bought are counted."
+      }
+     }
+    },
+    {
+     "good": "up",
+     "cells": {
+      "name": {
+       "text": "Operating profit"
+      },
+      "now": {
+       "cell": "y.op.now"
+      },
+      "then": {
+       "cell": "y.op.then"
+      },
+      "chg": {
+       "cell": "y.op.times"
+      },
+      "means": {
+       "text": "What is left after running costs."
+      }
+     }
+    },
+    {
+     "good": "up",
+     "cells": {
+      "name": {
+       "text": "Operating margin"
+      },
+      "now": {
+       "cell": "y.opm.now"
+      },
+      "then": {
+       "cell": "y.opm.then"
+      },
+      "chg": {
+       "cell": "y.opm.chg"
+      },
+      "means": {
+       "text": "Operating profit as a share of sales."
+      }
+     }
+    },
+    {
+     "good": "up",
+     "cells": {
+      "name": {
+       "text": "Net profit"
+      },
+      "now": {
+       "cell": "y.np.now"
+      },
+      "then": {
+       "cell": "y.np.then"
+      },
+      "chg": {
+       "cell": "y.np.times"
+      },
+      "means": {
+       "text": "What is left for shareholders."
+      }
+     }
+    },
+    {
+     "good": "down",
+     "cells": {
+      "name": {
+       "text": "Borrowings"
+      },
+      "now": {
+       "cell": "y.debt.now"
+      },
+      "then": {
+       "cell": "y.debt.then"
+      },
+      "chg": {
+       "cell": "y.debt.times"
+      },
+      "means": {
+       "text": "What it owes to lenders."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "chart",
+   "form": "bar",
+   "unit": "inr_cr",
+   "title": "Dixon Technologies' sales each year, FY21 to FY26",
+   "x": [
+    "FY21",
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "series": [
+    {
+     "name": "Sales",
+     "values": [
+      6448.17,
+      10697.08,
+      12192.01,
+      17690.9,
+      38860.1,
+      48872.8
+     ],
+     "loss": false
+    }
+   ],
+   "source": "s2"
+  },
+  {
+   "kind": "points",
+   "title": "What to know about those years",
+   "items": [
+    {
+     "claim": "Sales grew every year, fastest in FY25: {y.best.by}.",
+     "meaning": "The weakest year was FY23, when they grew {y.worst.by}.",
+     "about": "pace"
+    },
+    {
+     "claim": "Domestic institutions hold the largest part of the company, {own.dii}.",
+     "meaning": "Retail and other holders hold {own.public.by} more than in Sep 2025.",
+     "about": "owners"
+    },
+    {
+     "claim": "In the Sep 2026 quarter its net profit fell {q.np.by} on a year earlier.",
+     "about": "quarter"
+    }
+   ]
+  },
+  {
+   "kind": "twosides",
+   "left": {
+    "title": "What got stronger",
+    "points": [
+     "Sales grew from FY21 to FY26. They rose in every one of the {y.n.steps} years, to {y.rev.times} the FY21 figure.",
+     "Profit grew faster than sales. Net profit rose {y.np.by} and sales rose {y.rev.by}, FY21 to FY26."
+    ]
+   },
+   "right": {
+    "title": "What got weaker",
+    "points": [
+     "It keeps less of each rupee of sales. Operating profit rose {y.op.by} while sales rose {y.rev.by}, FY21 to FY26."
+    ]
+   }
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit company report, shareholding, Dixon Technologies",
+     "link": "/stocks/DIXON#ownership"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit company report, yearly results, Dixon Technologies, FY21 to FY26",
+     "link": "/stocks/DIXON#financials"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit company report, quarterly results, Dixon Technologies, quarter ended 30 Sep 2026",
+     "link": "/stocks/DIXON#financials"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What went well and what did not in Dixon Technologies' latest results?"
+    },
+    {
+     "text": "How is Dixon Technologies valued against its own history?"
+    },
+    {
+     "text": "What are Dixon Technologies' strengths and risks?"
+    }
+   ]
+  }
+ ]
+}

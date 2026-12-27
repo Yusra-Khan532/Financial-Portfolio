@@ -2269,7 +2269,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "These are three different businesses, so their margins don't rank. In the Sep 2026 quarter, Reliance Industries' net profit rose {a.np.by}, ITC's net profit fell {b.np.by} and Vodafone Idea made a loss."
+   "text": "These are three different businesses, so their margins don't rank. In the Sep 2026 quarter, Reliance Industries' net profit rose {a.np.by}; ITC's net profit fell {b.np.by}; Vodafone Idea made a loss."
   },
   {
    "kind": "scope",
@@ -2319,7 +2319,7 @@
      "good": "none",
      "cells": {
       "name": {
-       "text": "Sales, last 12 months"
+       "text": "Sales, 12 months"
       },
       "a": {
        "cell": "a.rev.y"
@@ -2340,7 +2340,7 @@
      "good": "none",
      "cells": {
       "name": {
-       "text": "Sales growth a year, over 5 years"
+       "text": "Sales growth, 5 years"
       },
       "a": {
        "cell": "a.revenue_cagr_5y.now"
@@ -2357,11 +2357,11 @@
      }
     },
     {
-     "group": "What it keeps",
+     "group": "What it keeps, last 12 months",
      "good": "up",
      "cells": {
       "name": {
-       "text": "Operating margin, last 12 months"
+       "text": "Operating margin"
       },
       "a": {
        "cell": "a.opm.y"
@@ -2378,11 +2378,11 @@
      }
     },
     {
-     "group": "What it keeps",
+     "group": "What it keeps, last 12 months",
      "good": "up",
      "cells": {
       "name": {
-       "text": "Return on capital (ROCE), last 12 months"
+       "text": "Return on capital"
       },
       "a": {
        "cell": "a.roce.now"
@@ -2394,16 +2394,16 @@
        "blank": "bent by one-off items"
       },
       "means": {
-       "text": "The yearly profit made on the money put into the business."
+       "text": "ROCE: the yearly profit made on the money put into the business."
       }
      }
     },
     {
-     "group": "Strength",
+     "group": "Strength, last 12 months",
      "good": "down",
      "cells": {
       "name": {
-       "text": "Debt against equity, last 12 months"
+       "text": "Debt against equity"
       },
       "a": {
        "cell": "a.debt_to_equity.now"
@@ -2420,11 +2420,11 @@
      }
     },
     {
-     "group": "Strength",
+     "group": "Strength, last 12 months",
      "good": "up",
      "cells": {
       "name": {
-       "text": "Operating profit against interest, last 12 months"
+       "text": "Interest cover"
       },
       "a": {
        "cell": "a.cover.y"
@@ -2441,11 +2441,11 @@
      }
     },
     {
-     "group": "Price",
+     "group": "Price, last 12 months",
      "good": "none",
      "cells": {
       "name": {
-       "text": "P/E, last 12 months"
+       "text": "P/E"
       },
       "a": {
        "cell": "a.pe.now"
@@ -2508,7 +2508,7 @@
      "good": "up",
      "cells": {
       "name": {
-       "text": "Net profit, change on the year"
+       "text": "Net profit, change"
       },
       "a": {
        "cell": "a.np.chg"
@@ -2602,9 +2602,14 @@
      "about": "bridge"
     },
     {
-     "claim": "Vodafone Idea: operating profit did not cover interest and depreciation.",
-     "meaning": "It was {c.op.now}, against {c.fin.now} of interest and {c.dep.now} of depreciation.",
-     "about": "cover"
+     "claim": "Reliance Industries: less of each rupee of sales was kept.",
+     "meaning": "Operating profit rose {a.op.by}, while revenue rose {a.rev.by}.",
+     "about": "margin"
+    },
+    {
+     "claim": "ITC: before one-off items, profit before tax fell.",
+     "meaning": "Profit before tax fell {b.pbx.by} without them and fell {b.pbt.by} with them.",
+     "about": "one-off"
     }
    ]
   },

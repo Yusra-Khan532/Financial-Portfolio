@@ -31,7 +31,7 @@ export function AnswerTable({ b }: { b: Table }) {
   const money = figCols.filter((c) => c.unit);
   const shared = allShort && money.length && new Set(money.map((c) => c.unit)).size === 1 ? money[0].unit : undefined;
   const words = wordsOnly(b);
-  const measures = doc.type === "comparison" && figCols.length >= 3;          // three companies or more: a measure heading on a phone
+  const measures = doc.type === "comparison" && figCols.length >= 2;          // a comparison: on a phone, each measure a full-width heading, its values under it
   const isChange = (c: Column) => c.key === "chg" || /^change\b/i.test(c.label);
   const srcs = b.rows.flatMap((r) => Object.values(r.cells).flatMap((x) => ("cell" in x ? [doc.cells[x.cell].source] : [])));
   const cls = (c: Column) => [c.type !== "text" ? "n" : "", !words && under.includes(c) ? "m" : "", !measures && !keep.includes(c) && !under.includes(c) ? "wide-only" : "",
@@ -60,7 +60,7 @@ export function AnswerTable({ b }: { b: Table }) {
     <thead><tr>{b.columns.map((c, j) => <th key={c.key} scope="col" className={cls(c)}>{j === 0 && shared ? shared : c.label}</th>)}</tr></thead>
     <tbody>{b.rows.map((r, i) => {
       const means = !words ? under.map((c) => r.cells[c.key]).filter(Boolean) : [];
-      const best = bestOf(b, r, doc.cells);
+      const best = bestOf(r);
       return <Fragment key={i}>
         {groupRow(r, b.columns.length)}
         <tr className={means.length ? "has-m" : undefined}>{b.columns.map((c, j) => j === 0
@@ -75,7 +75,7 @@ export function AnswerTable({ b }: { b: Table }) {
   const narrow = measures ? <table className="ans-tbl ans-measures">
     <thead><tr>{cols.map((c) => <th key={c.key} scope="col" className="n">{c.label}</th>)}</tr></thead>
     <tbody>{b.rows.map((r, i) => {
-      const best = bestOf(b, r, doc.cells);
+      const best = bestOf(r);
       const means = under.map((c) => r.cells[c.key]).filter(Boolean);
       return <Fragment key={i}>
         {groupRow(r, cols.length)}

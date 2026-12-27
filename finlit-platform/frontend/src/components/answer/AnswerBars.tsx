@@ -26,8 +26,8 @@ function useWidth(): [React.RefObject<HTMLDivElement | null>, number] {
 
 const CH = 7.6;                                                        // a character of 14 px text, for room (labels are measured generously)
 const CHB = 8.6;                                                       // a character of the series' names (14 px, semibold)
-/** "Sep 2025" as "Sep 25" where room is short; other labels as written. */
-const shortX = (p: string) => p.replace(/^([A-Z][a-z]{2}) (?:19|20)(\d\d)$/, "$1 $2");
+/** "Sep 2025" as "Sep 25" and "28 Aug 2026" as "28 Aug" where room is short (the tooltip keeps the whole date); other labels as written. */
+const shortX = (p: string) => p.replace(/^([A-Z][a-z]{2}) (?:19|20)(\d\d)$/, "$1 $2").replace(/^(\d{1,2} [A-Z][a-z]{2}) (?:19|20)\d\d$/, "$1");   // "Sep 25"; a day, "28 Aug"
 /** A name in at most two lines that fit `room` px (a long name wraps at a space, never cut). */
 function wrap(name: string, room: number): string[] {
   if (name.length * CHB <= room || !name.includes(" ")) return [name];
@@ -45,9 +45,17 @@ export function AnswerBars({ b }: { b: Chart }) {
   const [pick, setPick] = useState<number | null>(null);
   const W = Math.max(240, width), narrow = W < 560, n = b.x.length, line = b.form === "line";
   const multi = b.series.length > 1;
-  // a line chart keeps a gutter at the right for its series' names
-  const names = line ? b.series.map((s) => wrap(s.name, Math.min(W * 0.4 - 30, 150))) : [];
-  const gutter = line ? Math.min(W * 0.42, Math.max(...names.flat().map((t) => t.length)) * CHB + 30) : 0;
+  // a line chart: each line's first value at its left end; its last value at its right end, with its name there on a wide answer (on a phone
+  // the names stand in a legend under the chart, so both values keep their room); long names wrap, never cut
+  const firstOf = (v: (number | null)[]) => v.findIndex((x) => x != null), lastOf = (v: (number | null)[]) => v.reduce<number>((m, x, i) => (x != null ? i : m), -1);
+  const vText = (si: number, i: number) => (i < 0 ? "" : chartValue(b.series[si].values[i], b.unit, b.series[si].loss));
+  const startT = line ? b.series.map((s, si) => vText(si, firstOf(s.values))) : [];
+  const endT = line ? b.series.map((s, si) => vText(si, lastOf(s.values))) : [];
+  const named2 = line && !narrow;
+  const names = line ? b.series.map((s) => (named2 ? wrap(s.name, Math.min(W * 0.3, 160)) : [])) : [];
+  const LG = line ? Math.max(...startT.map((t) => t.length)) * CHB + 10 : 0;
+  const endW = line ? Math.max(...b.series.map((_, si) => Math.max(endT[si].length * CHB, ...names[si].map((t) => t.length * CHB)))) + 26 : 0;
+  const gutter = line ? Math.min(W * (named2 ? 0.42 : 0.3), endW) : 0;
   const PW = W - gutter;
   const H = narrow ? 172 : 204, TOP = line ? 12 : 22, BOT = 28, plotH = H - TOP - BOT;
   const all = b.series.flatMap((s) => s.values.filter((v): v is number => v != null));
@@ -55,7 +63,7 @@ export function AnswerBars({ b }: { b: Chart }) {
   if (!line) { lo = Math.min(0, lo); hi = Math.max(0, hi); } else { const pad = (hi - lo) * 0.12 || Math.abs(hi) * 0.1 || 1; lo -= pad; hi += pad; }
   const span = hi - lo || 1;
   const y = (v: number) => TOP + ((hi - v) / span) * plotH;
-  const band = PW / n, cx = (i: number) => band * i + band / 2;
+  const band = (PW - LG) / n, cx = (i: number) => LG + band * i + band / 2;
   const last = b.series[0].values.reduce<number>((m, v, i) => (v != null ? i : m), n - 1);
   const marks = new Set(line ? [] : b.marks?.length ? b.marks : [last]);
   const label = (i: number) => (narrow || n > 6 ? shortX(b.x[i]) : b.x[i]);
@@ -63,23 +71,27 @@ export function AnswerBars({ b }: { b: Chart }) {
   const wanted = band >= room ? b.x.map((_, i) => i) : [...new Set([0, ...[...marks].sort((a, c) => a - c), n - 1])];
   const named: number[] = [];
   for (const i of wanted) { if (named.length && (i - named[named.length - 1]) * band < room) { if (i === n - 1) named[named.length - 1] = i; continue; } named.push(i); }
-  const xAnchor = (i: number) => { const half = (label(i).length * CH) / 2; return cx(i) + half > PW ? ["end", PW] as const : cx(i) - half < 0 ? ["start", 0] as const : ["middle", cx(i)] as const; };
+  const xAnchor = (i: number) => { const half = (label(i).length * CH) / 2; return cx(i) + half > PW ? ["end", PW] as const : cx(i) - half < LG ? ["start", LG] as const : ["middle", cx(i)] as const; };
   const tip = (i: number) => b.series.map((s) => `${multi ? s.name + ", " : ""}${b.x[i]}: ${chartValue(s.values[i], b.unit, s.loss, true)}`).join("; ");
-  const valueAt = (t: string, x: number) => { const half = (t.length * CH) / 2 + 1; return Math.min(PW - half, Math.max(half, x)); };
+  const valueAt = (t: string, x: number) => { const half = (t.length * CH) / 2 + 1; return Math.min(PW - half, Math.max(LG + half, x)); };
   const bw = Math.min(56, band * 0.62);
   // where each line's name sits: at its last value, pushed apart so two names never touch
-  const ends = line ? b.series.map((s, si) => {
-    const li = s.values.reduce<number>((m, v, i) => (v != null ? i : m), -1);
-    return { si, y: li >= 0 ? y(s.values[li] as number) : TOP, lines: names[si] };
-  }).sort((a, c) => a.y - c.y) : [];
-  for (let k = 1; k < ends.length; k++) { const need = ends[k - 1].lines.length * 16 + 2; if (ends[k].y - ends[k - 1].y < need) ends[k].y = ends[k - 1].y + need; }
-  const overflow = ends.length ? ends[ends.length - 1].y + ends[ends.length - 1].lines.length * 16 - (H - BOT) : 0;
-  if (overflow > 0) ends.forEach((e) => { e.y -= overflow; });
+  const place = (at: (si: number) => number, lines: (si: number) => string[]) => {
+    const list = line ? b.series.map((s, si) => { const i = at(si); return { si, y: i >= 0 ? y(s.values[i] as number) : TOP, lines: lines(si) }; }).sort((a, c) => a.y - c.y) : [];
+    for (let k = 1; k < list.length; k++) { const need = list[k - 1].lines.length * 16 + 2; if (list[k].y - list[k - 1].y < need) list[k].y = list[k - 1].y + need; }
+    const over = list.length ? list[list.length - 1].y + (list[list.length - 1].lines.length - 1) * 16 + 6 - (H - BOT) : 0;
+    if (over > 0) list.forEach((e) => { e.y -= over; });
+    const under = list.length ? TOP + 4 - list[0].y : 0;
+    if (under > 0) list.forEach((e) => { e.y += under; });
+    return list;
+  };
+  const ends = place((si) => lastOf(b.series[si].values), (si) => [endT[si], ...names[si]]);
+  const starts = place((si) => firstOf(b.series[si].values), (si) => [startT[si]]);
   return <figure className="ans-chart">
     <figcaption className="ans-h">{b.title}</figcaption>
     <div ref={box} className="ans-chart-box">
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={b.title}>
-        {(!line || (lo < 0 && hi > 0)) && <line className="ans-base" x1={0} x2={PW} y1={y(0)} y2={y(0)} />}
+        {(!line || (lo < 0 && hi > 0)) && <line className="ans-base" x1={LG} x2={PW} y1={y(0)} y2={y(0)} />}
         {!line ? b.series[0].values.map((v, i) => {
           if (v == null) return null;                                       // a quarter not held: a gap, never a zero
           const s = b.series[0], x = cx(i) - bw / 2, top = Math.min(y(v), y(0)), h = Math.max(1, Math.abs(y(v) - y(0)));
@@ -100,12 +112,13 @@ export function AnswerBars({ b }: { b: Chart }) {
             {pts.map((p, i) => p && <g key={i} onMouseEnter={() => setPick(i)} onMouseLeave={() => setPick(null)} onClick={() => setPick((q) => (q === i ? null : i))}>
               <title>{tip(i)}</title><circle cx={p[0]} cy={p[1]} r={i === n - 1 ? 3.5 : 2.5} /></g>)}</g>;
         })}
-        {ends.map((e) => <g key={e.si} className={"ans-line s" + e.si}><path d={`M${PW + 6},${e.y}H${PW + 20}`} />{/* the line's own stroke, as its key */}
-          <text className="ans-end" x={PW + 25} y={e.y + 5}>{e.lines.map((t, k) => <tspan key={k} x={PW + 25} dy={k ? 16 : 0}>{t}</tspan>)}</text></g>)}
+        {ends.map((e) => <text key={"e" + e.si} className="ans-end" x={PW + 8} y={e.y + 5}>{e.lines.map((t, k) => <tspan key={k} x={PW + 8} dy={k ? 16 : 0} className={k ? "nm" : "val"}>{t}</tspan>)}</text>)}
+        {starts.map((e) => <text key={"s" + e.si} className="ans-end val" x={LG - 6} y={e.y + 5} textAnchor="end">{e.lines[0]}</text>)}
         {named.map((i) => { const [anchor, x] = xAnchor(i); return <text key={i} className="ans-x" x={x} y={H - 8} textAnchor={anchor}>{label(i)}</text>; })}
       </svg>
     </div>
     <p className="ans-tip" aria-live="polite">{pick != null ? tip(pick) : ""}</p>
+    {line && !named2 && <ul className="ans-legend">{b.series.map((s, si) => <li key={si}><svg width="22" height="10" aria-hidden="true" className={"ans-line s" + si}><path d="M1,5H21" /></svg>{s.name}</li>)}</ul>}
     <ul className="ans-sr">{b.x.map((_, i) => <li key={i}>{tip(i)}</li>)}</ul>
     <p className="ans-cap">{UNIT_CAPTION[b.unit]}{UNIT_CAPTION[b.unit] ? " " : ""}<Cites ids={[b.source]} always /></p>
     {b.note && <p className="ans-cap"><Words l={b.note} /></p>}
