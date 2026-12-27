@@ -1,9 +1,9 @@
 {
  "doc_id": "A-B-capital-goods--industrial-manufacturing--railway-wagons",
  "industry": "Industrial Manufacturing",
- "path": null,
+ "path": "/learn/sectors/capital-goods/industrial-manufacturing/railway-wagons",
  "as_of": "2026-12-23",
- "fetched_at": "2026-12-23T20:49:29+00:00",
+ "fetched_at": "2026-12-27T05:50:45+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Companies in results_not_stored had no stored statements when the file was built: their results are left out of every sum and median and the report says so by name; they never count as companies with no results. Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank or another lender, lender_by says why: its revenue is its interest earned, its operating profit is after interest and its operating margin is over total income).",
  "group": {
@@ -319,7 +319,7 @@
  "macro": {
   "status": "ok",
   "source": "https://finlitventures.com/api/macro",
-  "as_of": "2026-12-22T21:51:25+00:00",
+  "as_of": "2026-12-26T14:29:42+00:00",
   "series": {
    "usdinr": {
     "label": "Rupee per US dollar",
@@ -327,14 +327,14 @@
     "source": "RBI / FBIL",
     "source_url": "https://www.fbil.org.in",
     "latest": {
-     "date": "2026-12-22",
-     "value": 92.6505
+     "date": "2026-12-24",
+     "value": 92.8311
     },
     "year_ago": {
      "date": "2025-12-31",
      "value": 90.0913
     },
-    "change_pct": 2.8
+    "change_pct": 3.0
    },
    "repo": {
     "label": "RBI repo rate",
@@ -342,7 +342,7 @@
     "source": "RBI",
     "source_url": "https://www.rbi.org.in",
     "latest": {
-     "date": "2026-12-23",
+     "date": "2026-12-26",
      "value": 6.0
     },
     "year_ago": {
@@ -372,14 +372,14 @@
     "source": "RBI",
     "source_url": "https://www.rbi.org.in",
     "latest": {
-     "date": "2026-12-11",
-     "value": 702.042
+     "date": "2026-12-18",
+     "value": 700.869
     },
     "year_ago": {
-     "date": "2025-12-12",
-     "value": 688.95
+     "date": "2025-12-19",
+     "value": 693.318
     },
-    "change_pct": 1.9
+    "change_pct": 1.1
    },
    "credit_yoy": {
     "label": "Bank credit growth",
@@ -387,8 +387,8 @@
     "source": "RBI",
     "source_url": "https://www.rbi.org.in",
     "latest": {
-     "date": "2026-11-30",
-     "value": 20.3
+     "date": "2026-12-15",
+     "value": 19.5
     },
     "year_ago": null
    }
@@ -415,27 +415,16 @@
   ],
   "rule": "An outlay or a period is quoted only with the release that states it (outlay_source, period_source)."
  },
- "results_not_stored": [
-  {
-   "symbol": "JWL",
-   "name": "Jupiter Wagons Ltd",
-   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
-  },
-  {
-   "symbol": "TITAGARH",
-   "name": "Titagarh Rail Systems Ltd",
-   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
-  }
- ],
+ "results_not_stored": [],
  "insider": {
   "status": "no insider or SAST trade read for these companies in the period",
   "source": "https://finlitventures.com/api/industry-facts/insider?level=sub&name=Railway%20Wagons&days=90",
   "level": "basic_industry",
   "name": "Railway Wagons",
-  "from": "2026-09-25",
-  "to": "2026-12-24",
+  "from": "2026-09-28",
+  "to": "2026-12-27",
   "days": 90,
-  "readerSince": "2026-12-03",
+  "readerSince": "2026-11-28",
   "forms": {
    "pit_form_c": "Insider trade (Form C)",
    "sast_29_1": "Holding crossed 5% (Regulation 29(1))",
@@ -461,10 +450,98 @@
  "esg": {
   "status": "not available: /api/industry-facts/esg answered 404"
  },
+ "guidance": {
+  "status": "not available: /api/industry-facts/guidance answered 404"
+ },
+ "mix": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/company-mix/<symbol>",
+  "companies": [
+   {
+    "symbol": "TITAGARH",
+    "name": "Titagarh Rail Systems Ltd",
+    "missing": {
+     "business": {
+      "reason": "not_printed",
+      "why": "The results filing of 10 Nov 2026 prints no segment revenue table FinLit could read by rules. A company with one reportable segment prints none.",
+      "document": {
+       "kind": "Results filing",
+       "filed": "2026-11-10",
+       "link": "https://nsearchives.nseindia.com/corporate/TWL_10112026204612_OutcomeofBM10112026.pdf",
+       "title": "TITAGARH RAIL SYSTEMS LIMITED has submitted to the Exchange, the financial results for the period ended September 30, 2026."
+      }
+     },
+     "geography": {
+      "reason": "not_printed",
+      "why": "The results filing of 10 Nov 2026 prints no segment revenue table FinLit could read by rules. A company with one reportable segment prints none.",
+      "document": {
+       "kind": "Results filing",
+       "filed": "2026-11-10",
+       "link": "https://nsearchives.nseindia.com/corporate/TWL_10112026204612_OutcomeofBM10112026.pdf",
+       "title": "TITAGARH RAIL SYSTEMS LIMITED has submitted to the Exchange, the financial results for the period ended September 30, 2026."
+      }
+     }
+    },
+    "business": null,
+    "geography": null
+   },
+   {
+    "symbol": "JWL",
+    "name": "Jupiter Wagons Ltd",
+    "missing": {
+     "business": {
+      "reason": "not_read",
+      "why": "The results filing of 14 Aug 2026 is kept but not read for its segments yet.",
+      "document": {
+       "kind": "Results filing",
+       "filed": "2026-08-14",
+       "link": "https://nsearchives.nseindia.com/corporate/CEBBCO_14082026183209_SEOUTCOME14082026.pdf",
+       "title": "Jupiter Wagons Limited has submitted to the Exchange, the financial results for the period ended Jun 30, 2026."
+      }
+     },
+     "geography": {
+      "reason": "not_read",
+      "why": "The results filing of 14 Aug 2026 is kept but not read for its segments yet.",
+      "document": {
+       "kind": "Results filing",
+       "filed": "2026-08-14",
+       "link": "https://nsearchives.nseindia.com/corporate/CEBBCO_14082026183209_SEOUTCOME14082026.pdf",
+       "title": "Jupiter Wagons Limited has submitted to the Exchange, the financial results for the period ended Jun 30, 2026."
+      }
+     }
+    },
+    "business": null,
+    "geography": null
+   },
+   {
+    "symbol": "ORIRAIL",
+    "name": "Oriental Rail Infrastructure Ltd",
+    "missing": {
+     "business": {
+      "reason": "no_document",
+      "why": "FinLit keeps no results filing of Oriental Rail Infrastructure Ltd for Q2 FY27."
+     },
+     "geography": {
+      "reason": "no_document",
+      "why": "FinLit keeps no results filing of Oriental Rail Infrastructure Ltd for Q2 FY27."
+     }
+    },
+    "business": null,
+    "geography": null
+   }
+  ],
+  "notFetched": [],
+  "rule": "Each share is the company's own, from the document and page given with it (its quarterly results' segment table, or for geography its annual report, a full year at a time); shares are of the sum of the company's segments. Quote a share with its period and document; a company with no figure keeps its reason."
+ },
  "unlisted": {
-  "status": "no unlisted file yet (docs/learn-deep/unlisted/A-B-capital-goods--industrial-manufacturing--railway-wagons.json)",
+  "doc_id": "A-B-capital-goods--industrial-manufacturing--railway-wagons",
+  "checked_on": "2026-12-23",
+  "note": "Not searched in this pass: the report was written by hand on 23 Dec 2026 from FinLit's stored data and the team's pack. The other wagon builders in this space (the railway's own production units and the public sector engineering companies that build wagons) have no figures here until a source FinLit may use (an annual report, a rating rationale, an offer document, a regulator's table) is checked; the report refers to them only in general terms and quotes no figure of theirs. Texmaco Rail & Engineering is listed but classified in industrial products (checked live on /api/taxonomy/companies on 23 Dec 2026), so it is named as outside the group and its figures stay out of the group's sums.",
   "companies": [],
-  "figures": []
+  "figures": [],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
  },
  "aggregate": {
   "listed_twice": [],
@@ -484,8 +561,8 @@
   "median_return_1y": -21.4,
   "median_dividend_yield": 0.1,
   "median_debt_to_equity": 0.5,
-  "median_pe_ttm": 14.4,
-  "with_pe_ttm": 1,
+  "median_pe_ttm": 43.5,
+  "with_pe_ttm": 3,
   "rose_1y": 0,
   "fell_1y": 3,
   "with_return_1y": 3,
@@ -500,48 +577,48 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 1,
+   "companies": 3,
    "revenue": [
-    133.4,
-    168.6,
-    153.5,
-    137.6,
-    172.5
+    1718.3,
+    1891.1,
+    1809.0,
+    1573.4,
+    1737.3
    ],
    "net_profit": [
-    10.7,
-    13.8,
-    11.9,
-    10.8,
-    15.3
+    94.3,
+    124.3,
+    94.2,
+    91.6,
+    126.4
    ],
    "revenue_text": [
-    "133",
-    "169",
-    "154",
-    "138",
-    "172"
+    "1,718",
+    "1,891",
+    "1,809",
+    "1,573",
+    "1,737"
    ],
    "net_profit_text": [
-    "11",
-    "14",
-    "12",
-    "11",
-    "15"
+    "94",
+    "124",
+    "94",
+    "92",
+    "126"
    ],
-   "revenue_yoy_pct": 29.3,
-   "revenue_qoq_pct": 25.4,
-   "net_profit_yoy_pct": 43.0,
-   "net_profit_qoq_pct": 41.7,
+   "revenue_yoy_pct": 1.1,
+   "revenue_qoq_pct": 10.4,
+   "net_profit_yoy_pct": 34.0,
+   "net_profit_qoq_pct": 38.0,
    "op_margin_pct": [
-    16.3,
-    15.1,
-    15.4,
-    15.2,
-    16.2
+    12.2,
+    12.3,
+    11.3,
+    11.5,
+    13.2
    ]
   },
-  "quarter_profit_grew": 1,
+  "quarter_profit_grew": 3,
   "quarter_profit_fell": 0,
   "quarter_in_loss": 0
  },
@@ -572,12 +649,17 @@
    "cls_industry": "Industrial Manufacturing",
    "nse_industry": "Industrial Manufacturing",
    "basic_industry": "Railway Wagons",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 217.43,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 43.55,
+   "pe_stored_vs_ttm_pct": 1.0,
    "pe_stored_differs": false,
-   "basis": null,
+   "basis": "consolidated",
    "share_of_value_pct": 50.5
   },
   {
@@ -606,12 +688,17 @@
    "cls_industry": "Industrial Manufacturing",
    "nse_industry": "Industrial Manufacturing",
    "basic_industry": "Railway Wagons",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 167.31,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 51.07,
+   "pe_stored_vs_ttm_pct": 0.1,
    "pe_stored_differs": false,
-   "basis": null,
+   "basis": "consolidated",
    "share_of_value_pct": 45.5
   },
   {
@@ -660,38 +747,850 @@
    "name": "Titagarh Rail Systems Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    799.0,
+    832.1,
+    875.4,
+    765.1,
+    792.6
+   ],
+   "operating_profit": [
+    83.6,
+    92.0,
+    97.2,
+    94.9,
+    106.9
+   ],
+   "net_profit": [
+    37.0,
+    48.1,
+    53.5,
+    52.6,
+    63.2
+   ],
+   "other_income": [
+    14.4,
+    10.8,
+    11.6,
+    6.6,
+    7.2
+   ],
+   "total_income": [
+    813.5,
+    842.8,
+    887.0,
+    771.7,
+    799.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -0.8,
+   "revenue_qoq_pct": 3.6,
+   "net_profit_yoy_pct": 70.8,
+   "op_margin_pct": [
+    10.5,
+    11.1,
+    11.1,
+    12.4,
+    13.5
+   ],
+   "revenue_text": [
+    "799",
+    "832",
+    "875",
+    "765",
+    "793"
+   ],
+   "net_profit_text": [
+    "37",
+    "48",
+    "54",
+    "53",
+    "63"
+   ],
+   "other_income_text": [
+    "14",
+    "11",
+    "12",
+    "7",
+    "7"
+   ],
+   "total_income_text": [
+    "813",
+    "843",
+    "887",
+    "772",
+    "800"
+   ],
+   "total_income_yoy_pct": -1.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1931,
+    2780,
+    3853,
+    3868,
+    3186
+   ],
+   "net_profit_yearly": [
+    0,
+    130,
+    286,
+    275,
+    123
+   ],
+   "operating_profit_yearly": [
+    133,
+    263,
+    452,
+    433,
+    348
+   ],
+   "op_margin_yearly_pct": [
+    6.9,
+    9.5,
+    11.7,
+    11.2,
+    10.9
+   ],
+   "revenue_cagr_4y_pct": 13.3,
+   "ttm_net_profit": 217.43,
+   "pe_ttm": 43.55,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       23.9,
+       23.9,
+       26.9,
+       26.9,
+       26.9
+      ],
+      "reserves": [
+       818.2,
+       939.6,
+       2204.1,
+       2456.0,
+       2428.8
+      ],
+      "total_equity": [
+       842.1,
+       963.5,
+       2231.1,
+       2483.0,
+       2455.7
+      ],
+      "minority_interest": [
+       0.1,
+       0.0,
+       0.0,
+       1.2,
+       1.0
+      ],
+      "borrowings": [
+       860.5,
+       249.3,
+       66.3,
+       529.3,
+       521.9
+      ],
+      "other_liabilities": [
+       976.1,
+       1035.2,
+       931.8,
+       748.8,
+       1060.6
+      ],
+      "total_liabilities": [
+       1836.6,
+       1284.5,
+       998.1,
+       1278.1,
+       1582.4
+      ],
+      "total_assets": [
+       2678.9,
+       2248.1,
+       3229.1,
+       3762.3,
+       4039.2
+      ],
+      "fixed_assets": [
+       879.0,
+       620.0,
+       647.6,
+       830.8,
+       1083.7
+      ],
+      "cwip": [
+       15.2,
+       12.3,
+       107.8,
+       39.6,
+       71.6
+      ],
+      "investments": [
+       30.1,
+       31.8,
+       49.7,
+       52.4,
+       54.6
+      ],
+      "inventories": [
+       503.9,
+       461.4,
+       523.7,
+       523.3,
+       588.2
+      ],
+      "receivables": [
+       659.1,
+       279.1,
+       532.5,
+       670.9,
+       629.8
+      ],
+      "cash": [
+       9.0,
+       55.4,
+       329.0,
+       25.3,
+       161.9
+      ],
+      "current_assets": [
+       1501.7,
+       1341.5,
+       1986.8,
+       2179.2,
+       2182.7
+      ],
+      "current_liabilities": [
+       1266.5,
+       1089.5,
+       730.0,
+       1097.6,
+       1204.6
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       54.6,
+       40.9,
+       85.8,
+       -97.4,
+       322.4
+      ],
+      "investing": [
+       -69.5,
+       -61.4,
+       -536.9,
+       -578.8,
+       -133.4
+      ],
+      "financing": [
+       -52.7,
+       66.5,
+       724.4,
+       372.4,
+       -51.7
+      ],
+      "net_cash_flow": [
+       -70.7,
+       46.5,
+       273.6,
+       -303.7,
+       136.6
+      ],
+      "capex": [
+       -102.2,
+       -36.7,
+       -163.5,
+       -236.0,
+       -7.3
+      ],
+      "free_cash_flow": [
+       -47.6,
+       4.2,
+       -77.7,
+       -333.4,
+       315.1
+      ],
+      "dividends_paid": [
+       -0.0,
+       -0.0,
+       -6.4,
+       -10.8,
+       -49.0
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      null,
+      31.4,
+      30.0,
+      -35.4,
+      262.5
+     ],
+     "finance_costs": [
+      93.4,
+      80.8,
+      73.5,
+      73.2,
+      70.8
+     ],
+     "effective_tax_rate_pct": [
+      102.3,
+      27.3,
+      25.8,
+      26.3,
+      33.9
+     ],
+     "capex_to_revenue_pct": [
+      5.3,
+      1.3,
+      4.2,
+      6.1,
+      0.2
+     ],
+     "net_debt_cash_only": [
+      851.5,
+      193.9,
+      -262.7,
+      504.0,
+      360.0
+     ],
+     "receivable_days": [
+      125,
+      37,
+      50,
+      63,
+      72
+     ],
+     "inventory_days": [
+      95,
+      61,
+      50,
+      49,
+      67
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "JWL",
    "name": "Jupiter Wagons Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    785.9,
+    890.4,
+    780.1,
+    670.7,
+    772.2
+   ],
+   "operating_profit": [
+    103.6,
+    115.9,
+    83.3,
+    64.9,
+    94.3
+   ],
+   "net_profit": [
+    46.6,
+    62.4,
+    28.8,
+    28.2,
+    47.9
+   ],
+   "other_income": [
+    10.3,
+    9.2,
+    9.3,
+    9.2,
+    10.1
+   ],
+   "total_income": [
+    796.1,
+    899.6,
+    789.5,
+    679.9,
+    782.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -1.7,
+   "revenue_qoq_pct": 15.1,
+   "net_profit_yoy_pct": 2.8,
+   "op_margin_pct": [
+    13.2,
+    13.0,
+    10.7,
+    9.7,
+    12.2
+   ],
+   "revenue_text": [
+    "786",
+    "890",
+    "780",
+    "671",
+    "772"
+   ],
+   "net_profit_text": [
+    "47",
+    "62",
+    "29",
+    "28",
+    "48"
+   ],
+   "other_income_text": [
+    "10",
+    "9",
+    "9",
+    "9",
+    "10"
+   ],
+   "total_income_text": [
+    "796",
+    "900",
+    "789",
+    "680",
+    "782"
+   ],
+   "total_income_yoy_pct": -1.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1178,
+    2068,
+    3644,
+    3963,
+    2916
+   ],
+   "net_profit_yearly": [
+    50,
+    121,
+    332,
+    382,
+    171
+   ],
+   "operating_profit_yearly": [
+    114,
+    252,
+    489,
+    578,
+    363
+   ],
+   "op_margin_yearly_pct": [
+    9.7,
+    12.2,
+    13.4,
+    14.6,
+    12.4
+   ],
+   "revenue_cagr_4y_pct": 25.4,
+   "ttm_net_profit": 167.31,
+   "pe_ttm": 51.07,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       387.4,
+       387.4,
+       412.3,
+       424.5,
+       427.4
+      ],
+      "reserves": [
+       295.2,
+       415.9,
+       1203.9,
+       2329.8,
+       2551.1
+      ],
+      "total_equity": [
+       682.7,
+       803.4,
+       1616.2,
+       2754.3,
+       2978.5
+      ],
+      "minority_interest": [
+       0.2,
+       0.1,
+       15.4,
+       13.3,
+       8.1
+      ],
+      "borrowings": [
+       138.8,
+       287.7,
+       337.7,
+       484.2,
+       937.6
+      ],
+      "other_liabilities": [
+       250.8,
+       542.9,
+       970.7,
+       747.3,
+       788.3
+      ],
+      "total_liabilities": [
+       389.5,
+       830.6,
+       1308.4,
+       1231.5,
+       1725.9
+      ],
+      "total_assets": [
+       1072.4,
+       1634.0,
+       2940.0,
+       3999.1,
+       4712.5
+      ],
+      "fixed_assets": [
+       396.2,
+       434.5,
+       618.6,
+       763.0,
+       808.9
+      ],
+      "cwip": [
+       22.2,
+       27.2,
+       53.4,
+       66.1,
+       266.1
+      ],
+      "investments": [
+       8.0,
+       11.3,
+       92.9,
+       163.9,
+       235.6
+      ],
+      "inventories": [
+       319.4,
+       491.2,
+       983.5,
+       769.4,
+       1078.6
+      ],
+      "receivables": [
+       71.0,
+       213.3,
+       490.8,
+       814.9,
+       756.7
+      ],
+      "cash": [
+       40.7,
+       117.1,
+       122.5,
+       440.7,
+       216.8
+      ],
+      "current_assets": [
+       569.0,
+       1083.2,
+       1963.1,
+       2557.9,
+       2709.0
+      ],
+      "current_liabilities": [
+       358.6,
+       776.9,
+       1254.6,
+       1160.6,
+       1354.6
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       59.5,
+       77.7,
+       -19.1,
+       104.2,
+       9.4
+      ],
+      "investing": [
+       -49.1,
+       -122.4,
+       -464.6,
+       -607.8,
+       -687.8
+      ],
+      "financing": [
+       -16.8,
+       121.2,
+       488.9,
+       821.8,
+       454.4
+      ],
+      "net_cash_flow": [
+       -6.3,
+       76.5,
+       5.2,
+       318.2,
+       -224.0
+      ],
+      "capex": [
+       -36.7,
+       -72.7,
+       -124.8,
+       null,
+       null
+      ],
+      "free_cash_flow": [
+       22.8,
+       5.0,
+       -143.9,
+       null,
+       null
+      ],
+      "dividends_paid": [
+       0.0,
+       0.0,
+       -32.3,
+       -55.1,
+       -42.4
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      119.8,
+      64.3,
+      -5.8,
+      27.3,
+      5.5
+     ],
+     "finance_costs": [
+      18.2,
+      28.9,
+      41.0,
+      60.4,
+      69.5
+     ],
+     "effective_tax_rate_pct": [
+      34.2,
+      39.3,
+      24.9,
+      22.8,
+      31.1
+     ],
+     "capex_to_revenue_pct": [
+      3.1,
+      3.5,
+      3.4,
+      null,
+      null
+     ],
+     "net_debt_cash_only": [
+      98.1,
+      170.6,
+      215.2,
+      43.5,
+      720.8
+     ],
+     "receivable_days": [
+      22,
+      38,
+      49,
+      75,
+      95
+     ],
+     "inventory_days": [
+      99,
+      87,
+      99,
+      71,
+      135
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY25",
+      "reason": "capex 2,488.2 is larger than the year-end fixed assets plus capital work in progress 829.1: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY25",
+      "reason": "free cash flow is worked from that capex: capex 2,488.2 is larger than the year-end fixed assets plus capital work in progress 829.1: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY26",
+      "reason": "capex 1,749.8 is larger than the year-end fixed assets plus capital work in progress 1,075.0: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY26",
+      "reason": "free cash flow is worked from that capex: capex 1,749.8 is larger than the year-end fixed assets plus capital work in progress 1,075.0: not the company's capex as stored"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "ORIRAIL",
@@ -1211,6 +2110,7 @@
   }
  },
  "refreshed": {
-  "ownership": "2026-12-24T07:58:12+00:00"
+  "ownership": "2026-12-24T07:58:12+00:00",
+  "results": "2026-12-27"
  }
 }
