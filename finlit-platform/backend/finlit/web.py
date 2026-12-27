@@ -182,6 +182,22 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         seo.remember("dir:all", groups, 3600.0)  # type: ignore[arg-type]
         return groups
 
+    async def small_sector(app: Any, board: Dict[str, Any], slug: str) -> Optional[seo.Rendered]:
+        """Task #921: a sector with too few counted stocks for a reading has no page of its own today, but had one, or gets one, on another day. Its address
+        moves for now to the same sector's page on Discover, when this process knows that page (nothing is built or read from the database for it).
+        The same sector by NSE's own tree (taxonomy.py), never by a likeness of names; None for any other address."""
+        from . import taxonomy
+        from .discovery.api import sector_pages
+        from .discovery.board import slug_of
+        few = next((g for g in board.get("too_few_stocks") or [] if isinstance(g, dict) and g.get("kind") == "sector" and g.get("slug") == slug), None)
+        at = taxonomy.tree()["by"]["sector"].get(taxonomy.key(few.get("name"))) if few else None
+        if at is None or any(isinstance(r, dict) and taxonomy.key(r.get("name")) == taxonomy.key(at["sector"]) for r in board.get("rows") or []):
+            return None                     # a stray second spelling of a sector that has its page is no sector of its own
+        path = f"sectors/{slug_of(at['macro_sector'])}/{slug_of(at['sector'])}"
+        there = (await sector_pages(app, build=False) or {}).get(path)
+        same = there and there["kind"] == "sector" and taxonomy.key(there["name"]) == taxonomy.key(at["sector"])
+        return seo.moved_for_now(f"/discover/{path}") if same else None
+
     async def looked_up(request: Request, base: str, head: str, value: str) -> Optional[seo.Rendered]:
         """Task #662 (search pipeline S2): one value of a page type, looked up the way its page looks it up. A value its page does not know is a 404; None when
         the data is not at hand in this process (the plain app is served, as before)."""
@@ -232,7 +248,7 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
                 row = next((r for r in rows if r.get("slug") == sd.resolve_slug(value, sd.board_slugs(board or {}))), None)
                 if row:
                     return seo.render_sector(base, value, row, kind)
-            return seo.not_found(base)
+            return await small_sector(app, board or {}, value) or seo.not_found(base)      # `board`: the sectors' own, read last
         if head in ("superinvestors", "superinvestors/name"):
             from . import superinvestors as si
             d = await si.held(app)              # this process's answer or the stored copy, never a build: a build takes seconds and a crawler is not kept waiting
@@ -566,6 +582,8 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         if one is not None and r is not None and r.status == 200:       # one 301, with the query; a page that does not exist is a 404 here, not after a move
             q = request.url.query
             return RedirectResponse("/" + quote(one, safe="/&") + (f"?{q}" if q else ""), status_code=301, headers={"Cache-Control": f"public, max-age=3600, s-maxage={edgecache.EDGE_SECONDS}", **SITE_HEADERS})
+        if r is not None and r.location and r.status == 302:   # task #921: for now only, so nobody keeps it, and without the query
+            return RedirectResponse(r.location, status_code=302, headers={"Cache-Control": edgecache.PRIVATE, **SITE_HEADERS})
         if r is not None and r.location:   # task #542 (item 14): an ETF's fund address opens its one page, /etfs/<symbol>, the query string kept
             q = request.url.query
             return RedirectResponse(r.location + ((("&" if "?" in r.location else "?") + q) if q else ""), status_code=301, headers={"Cache-Control": f"public, max-age=3600, s-maxage={edgecache.EDGE_SECONDS}", **SITE_HEADERS})

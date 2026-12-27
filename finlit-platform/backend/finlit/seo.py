@@ -447,6 +447,11 @@ def trail_html(trail: List[Tuple[str, str]]) -> str:
             + f'<span aria-current="page">{_e(trail[-1][0])}</span></nav>')
 
 
+def moved_for_now(location: str) -> Rendered:
+    """Task #921: this address leads to `location` today and may have its own page again tomorrow (a 302; web.py drops the query string)."""
+    return Rendered(302, "", "", "noindex", "", location)
+
+
 def moved(location: str) -> Rendered:
     """Task #542 (item 14): this address moved for good to `location` (a 301; the query string is kept by web.py)."""
     return Rendered(301, "", "", "noindex", "", location)
