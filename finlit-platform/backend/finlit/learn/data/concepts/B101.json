@@ -1,0 +1,124 @@
+{
+ "doc_id": "B101",
+ "path": "/learn/economy/small-cap-shares-risks",
+ "title": "Small-cap shares: what makes them riskier",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Whole market",
+ "sub": "What counts as a small cap in India, and four risks the figures show: deeper falls, thin trading, high valuations and the gap between one share and the index.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>FinLit index closes</b> to 24 Dec 2026; NSE Indices, 30 Nov 2026</span><span>Next release <b>Figures move; the falls are fixed history</b></span><span>Source: SEBI; NSE Indices; FinLit index closes</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Whole market",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-27",
+ "reviewed": "2026-12-27",
+ "glossary": {
+  "Full market value": "The share price times all of a company's shares, including those its promoters hold.",
+  "Fall from a peak": "How far a price or an index dropped from its highest close before the fall to its lowest close after.",
+  "Survivorship": "What an index's history leaves out: a company that leaves at a review, and whatever it gains or loses after it has left."
+ },
+ "questions": [
+  "What counts as a small cap in India?",
+  "Why do small-cap shares fall more?",
+  "What does thin trading mean for a small-cap share?",
+  "Are small caps expensive?",
+  "Can a single company's shares do worse than the small-cap index?"
+ ],
+ "ai_answers": [
+  {
+   "q": "What counts as a small cap in India?",
+   "a": "SEBI's circular of 6 October 2017 defines small caps as the 251st company onward by full market value; large caps are the first 100 and mid caps the 101st to 250th.",
+   "src": "From Small-cap shares › Questions people ask · FinLit"
+  },
+  {
+   "q": "Why do small-cap shares fall more?",
+   "a": "Two things the figures show can make a fall deeper: fewer of these shares are traded, so a rush to sell moves the price further, and they start from a higher price for each rupee of profit.",
+   "src": "From Small-cap shares › Questions people ask · FinLit"
+  },
+  {
+   "q": "What does thin trading mean for a small-cap share?",
+   "a": "Fewer shares change hands each day, so a large order to sell can move the price further and take longer to fill.",
+   "src": "From Small-cap shares › Questions people ask · FinLit"
+  },
+  {
+   "q": "Are small caps expensive?",
+   "a": "At end-November 2026 the Nifty Smallcap 250 traded at 32.54 times earnings, against 21.30 for the Nifty 50, the highest of the broad indices (NSE Indices).",
+   "src": "From Small-cap shares › Questions people ask · FinLit"
+  },
+  {
+   "q": "Can a single company's shares do worse than the small-cap index?",
+   "a": "Yes.",
+   "src": "From Small-cap shares › Questions people ask · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The Nifty Smallcap 250's two deepest falls in FinLit's six years of closes were 26.9% and 26.1%, against 17.2% and 15.8% for the Nifty 50.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Smallcap 250, deepest fall</small><b>−26.9%</b><span>17 Jan to 20 Jun 2022</span></div><div class=\"kd-tile\"><small>Nifty 50, deepest fall</small><b>−17.2%</b><span>18 Oct 2021 to 17 Jun 2022</span></div><div class=\"kd-tile\"><small>Smallcap 250 P/E</small><b>32.54</b><span>30 Nov 2026 · Nifty 50: 21.30</span></div><div class=\"kd-tile\"><small>Days to sell half, small-cap funds</small><b>38</b><span>Ten largest, Mar 2026 · mid-cap: 17</span></div><div class=\"kd-tile\"><small>Small caps</small><b>251st onward</b><span>By full market value</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 56
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "What a small cap is, and how the risks show",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Small caps are the 251st listed company onward by full market value; their index has fallen further than the Nifty 50, their shares trade more thinly and they cost more for each rupee of profit.",
+   "body_html": "<p>SEBI's circular of 6 October 2017 ranks listed companies by <span class=\"kd-term\">full market value</span><button type=\"button\" class=\"kd-i\" data-g=\"Full market value\" aria-label=\"What is Full market value?\">i</button>: the first 100 are large caps, the 101st to 250th mid caps, and the 251st onward small caps. AMFI publishes the ranked list every six months, from end-June and end-December data, and mutual funds use it.</p><h3>Deeper falls</h3><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Index</th><th>Fall</th><th>From</th><th>To</th><th>Back to that high</th></tr></thead><tbody><tr><td>Nifty Smallcap 250</td><td>−26.9%</td><td>17 Jan 2022, 10,471.85</td><td>20 Jun 2022, 7,657.25</td><td>19 Jun 2023</td></tr><tr><td>Nifty Smallcap 250</td><td>−26.1%</td><td>23 Sep 2024, 18,623.15</td><td>3 Mar 2025, 13,755.90</td><td>Not by 24 Dec 2026 (17,874.45, 4.0% below)</td></tr><tr><td>Nifty 50</td><td>−17.2%</td><td>18 Oct 2021, 18,477.05</td><td>17 Jun 2022, 15,293.50</td><td>24 Nov 2022</td></tr><tr><td>Nifty 50</td><td>−15.8%</td><td>26 Sep 2024, 26,216.05</td><td>4 Mar 2025, 22,082.65</td><td>2 Jan 2026</td></tr></tbody></table></div><p>Falls in the table are measured from FinLit's daily closes of each index, 23 Dec 2020 to 24 Dec 2026, each from its <span class=\"kd-term\">highest close before the fall to its lowest close after</span><button type=\"button\" class=\"kd-i\" data-g=\"Fall from a peak\" aria-label=\"What is Fall from a peak?\">i</button>.</p><h3>Thin trading</h3><p>SEBI's annual report for 2025-26 says that in March 2026 the ten largest small-cap funds by assets needed 38 days on average to sell half their portfolios in its stress test, against 17 days for the ten largest mid-cap funds.</p><h3>High valuations</h3><p>At end-November 2026 the Nifty Smallcap 250 traded at 32.54 times earnings, against 21.30 for the Nifty 50, the highest of the broad indices (NSE Indices).</p><h3>One share against the index</h3><p>A share that shrinks out of the ranks leaves at a review, so <span class=\"kd-term\">whatever it loses after that is not in the index's history</span><button type=\"button\" class=\"kd-i\" data-g=\"Survivorship\" aria-label=\"What is Survivorship?\">i</button>; companies that grow out of it leave too. One share you hold has no such replacement: it can fall further than the index and may never recover.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 287
+  },
+  {
+   "no": 3,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers about what makes small-cap shares riskier.",
+   "body_html": "<details class=\"kd-dd\" open><summary>What counts as a small cap in India?</summary><div><p>SEBI's circular of 6 October 2017 defines small caps as the 251st company onward by full market value; large caps are the first 100 and mid caps the 101st to 250th. AMFI publishes the ranked list every six months, from end-June and end-December data, and mutual funds use it.</p></div></details><details class=\"kd-dd\"><summary>Why do small-cap shares fall more?</summary><div><p>Two things the figures show can make a fall deeper: fewer of these shares are traded, so a rush to sell moves the price further, and they start from a higher price for each rupee of profit. FinLit's figures show how deep the falls were, not which cause was behind each one. On FinLit's daily closes from 23 Dec 2020 to 24 Dec 2026, the Nifty Smallcap 250's two deepest falls from a peak were 26.9% (17 Jan to 20 Jun 2022) and 26.1% (23 Sep 2024 to 3 Mar 2025); the Nifty 50's, in falls that overlapped them, were 17.2% and 15.8%. Its one-year volatility at end-November 2026 was 18.25%, against 14.88% for the Nifty 50 (NSE Indices). These figures describe the past, not future falls.</p></div></details><details class=\"kd-dd\"><summary>What does thin trading mean for a small-cap share?</summary><div><p>Fewer shares change hands each day, so a large order to sell can move the price further and take longer to fill. SEBI's annual report for 2025-26 says that in March 2026 the ten largest small-cap funds by assets needed 38 days on average to sell half their portfolios in its stress test, against 17 days for the ten largest mid-cap funds.</p></div></details><details class=\"kd-dd\"><summary>Are small caps expensive?</summary><div><p>At end-November 2026 the Nifty Smallcap 250 traded at 32.54 times earnings, against 21.30 for the Nifty 50, the highest of the broad indices (NSE Indices). A high price for each rupee of profit leaves the price more exposed when profits fall short of what buyers expected.</p></div></details><details class=\"kd-dd\"><summary>Can a single company's shares do worse than the small-cap index?</summary><div><p>Yes. The Nifty Smallcap 250 keeps 250 companies at a time and reviews them twice a year. A share that shrinks out of the ranks leaves at a review, so whatever it loses after that is not in the index's history; companies that grow out of it leave too. One share you hold has no such replacement: it can fall further than the index and may never recover.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 391
+  },
+  {
+   "no": 4,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The definition comes from SEBI's circular, the trading figure from SEBI's annual report, valuation from NSE Indices, and the falls from FinLit's own index closes.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/oct-2017/1509103633344.pdf\" target=\"_blank\" rel=\"noopener\">SEBI circular SEBI/HO/IMD/DF3/CIR/P/2017/114, 6 Oct 2017, paragraphs 7 and 8</a>: large, mid and small caps; AMFI's list</li><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2005.pdf\" target=\"_blank\" rel=\"noopener\">SEBI Annual Report 2025-26, chapter 5, part K</a>: mutual fund stress test, March 2026</li><li>FinLit: Nifty Smallcap 250 doc (C06), from NSE Indices' factsheet and dashboard of 30 Nov 2026; as of 13 Dec 2026</li><li>FinLit: daily closes of the Nifty Smallcap 250 and the Nifty 50, 23 Dec 2020 to 24 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 73
+  }
+ ]
+}
