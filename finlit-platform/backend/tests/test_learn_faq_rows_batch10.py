@@ -10,7 +10,7 @@ from finlit.learn import pack
 
 TEXTS = Path(__file__).resolve().parents[2] / "docs" / "finlit-ai" / "faq-rows" / "batch-10.md"
 ADVICE = re.compile(r"\b(buy|sell|hold|target price|best|multibagger|should invest|recommend)\b", re.I)
-POINTER = re.compile(r"\b(this page|here|above|below)\b", re.I)
+POINTER = re.compile(r"\b(this page|here)\b|\b(see|shown|listed|mentioned|as) (above|below)\b|\b(above|below)\.", re.I)   # "above ₹1.25 lakh" compares, it does not point
 
 REWRITES = []
 ROWS = [
@@ -29,6 +29,16 @@ ROWS = [
     ("MAC-22", "B56", "What happens to markets if US–China trade tensions escalate?", "higher tariffs raise costs for importers"),
     ("MAC-27", "B42", "How will ageing populations affect growth and interest rates in Japan, China and Europe?", "An ageing population tends to slow growth"),
     ("MAC-29", "B85", "What does the energy transition mean for commodity demand?", "The energy transition shifts demand from oil, gas and coal"),
+    # half B: rules and comparisons
+    ("ETF-08", "B58", "Compare gold ETFs, gold funds and sovereign gold bonds.", "A gold ETF is a mutual fund scheme that invests primarily in gold"),
+    ("ETF-13", "B58", "Why have some international funds stopped taking new money in India?", "SEBI caps Indian mutual funds' overseas investment"),
+    ("ETF-14", "B58", "How can an Indian investor buy US ETFs directly (LRS), and what does it cost?", "under the RBI's Liberalised Remittance Scheme"),
+    ("ALT-06", "B90", "Rent or buy: compare the cost of owning a home with renting over 10 years.", "owning beats renting only if"),
+    ("ALT-13", "B60", "Compare PMS and mutual funds on cost, tax, transparency and minimums.", "needs at least ₹50 lakh"),
+    ("ESG-05", "B46", "What governance red flags matter most for Indian companies?", "Governance red flags in Indian companies include"),
+    ("REG-09", "B46", "What do the related-party transaction rules require shareholders to approve?", "need shareholders' prior approval by resolution"),
+    ("REG-16", "B84", "What is MiFID II, and how does it affect research and costs in Europe?", "MiFID II is the EU's directive on markets in financial instruments"),
+    ("XIM-16", "B66", "What are anti-dumping duties, and which products does India apply them to?", "Anti-dumping duties are extra import duties"),
 ]
 FACTS = {
     "CMD-04": ["146.6 million tonnes of crude in April–October 2026 (PPAC)", "about $18.4 billion", "₹95.51 a dollar (PPAC)", "88.7%",
@@ -46,11 +56,28 @@ FACTS = {
     "CTY-US-04": ["FinLit holds no study of how markets moved around past elections"],
     "MAC-22": ["23.4% in yuan terms in the year to November 2026", "FinLit makes no forecast"],
     "MAC-27": ["FinLit holds no population projections"],
+    "ETF-08": ["as amended up to 10 Oct 2026, regulation 2", "FinLit holds no official terms for sovereign gold bonds", "as on 12 Nov 2021"],
+    "ETF-13": ["master circular of 27 Jun 2024, para 12.19", "12 Dec 2025", "US$300 million"],
+    "ETF-14": ["US$250,000", "updated 6 Apr 2023", "FinLit shows no table of the costs or of the 2026-27 TCS rates", "₹10,000 each way"],
+    "ALT-06": ["₹69,426", "about ₹6.74 lakh", "about 5.6%", "about ₹56 lakh", "₹1.63 crore", "₹1.34 crore"],
+    "ALT-13": ["regulation 23(2), as amended up to 3 Sep 2025", "from 1 Apr 2027", "regulations 66 and 43", "12.5% above ₹1.25 lakh"],
+    "ESG-05": ["regulation 23, as amended up to 15 Oct 2026", "no related party allowed to vote"],
+    "REG-09": ["in force since 19 Dec 2025", "₹2,000 crore plus 5%", "₹5,000 crore, whichever is lower", "₹2,500 crore", "above 5% of turnover"],
+    "REG-16": ["2014/65/EU", "8 Apr 2025", "EUR 1 billion", "14 Nov 2024"],
+    "XIM-16": ["$223.82–$415 a tonne", "27 Jan 2027", "rather than a complete list"],
     "MAC-29": ["$13,109 a tonne in November 2026", "$3,093", "FinLit holds no projection"],
 }
-SOURCES = {}
+SOURCES = {
+    "B58": ["Mutual Funds Regulations, 2026, as amended up to 10 Oct 2026"],
+    "B60": ["Mutual Funds Regulations, 2026, as amended up to 10 Oct 2026"],
+    "B46": ["Listing Obligations and Disclosure Requirements Regulations, 2015, as amended up to 15 Oct 2026"],
+    "B84": ["technical advice on the research provisions of the MiFID II Delegated Directive"],
+}
 LINKS = {
     "B42": ["https://ppac.gov.in"],
+    "B58": ["1792659909505.pdf"],
+    "B46": ["1792664915776.pdf"],
+    "B84": ["ESMA35-335435667-6290"],
 }
 ALL = REWRITES + ROWS
 
