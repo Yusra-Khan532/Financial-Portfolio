@@ -25,6 +25,10 @@ class PageText:
     lists: Tuple[Tuple[str, Tuple[Tuple[str, str, str], ...]], ...] = ()   # a hub's linked lists: (heading, ((name, address, line), ...))
 
 
+# Task #784: the questions at the foot of the About page; a byte-for-byte copy of frontend/src/content/aboutQuestions.json (tests/test_team_784.py)
+ASKED = json.loads((Path(__file__).resolve().parent / "about_questions.json").read_text(encoding="utf-8"))["questions"]
+
+
 def _e(s: str) -> str:
     return html.escape(s, quote=True)
 
@@ -507,6 +511,7 @@ TEXT: Dict[str, PageText] = {
             ("What we work on", ("Four cards: Research (how a company earns, how much debt it carries and whether the price asks too much), Portfolio thinking (how much sits in each name and what could go wrong together), Explaining, and Beyond India (options abroad, their costs and risks).",)),
             ("Three habits", ("Think for yourself, Keep it simple and Stay steady, each in one line, followed by a button, Why we started FinLit.",)),
             ("Our standards", ("Under How we publish, three cards open the Editorial policy (how figures and readings are made and checked), Corrections (how to report an error and how fixes are dated) and Data sources (every source and how often it is read).",)),   # task #679
+            *((x["q"], (x["a"],)) for x in ASKED),   # task #784: Questions about FinLit Ventures
         ),
         (("Why we started FinLit", "/why-we-exist"), ("Editorial policy", "/editorial-policy"), ("Data sources", "/data-sources"))),
     "why-we-exist": PageText(

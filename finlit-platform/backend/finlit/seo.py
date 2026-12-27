@@ -286,6 +286,7 @@ REDIRECTS: Dict[str, str] = {
     # task #752 (News & filings pack, 17 Dec 2026): News sentiments is part of News & filings; /timeline/<SYMBOL> opens it for that company once the
     # company is found (web.py, timeline_moved), a made-up one is a 404
     "timeline": "/news",
+    "team": "/about",                        # task #784: the founder and the co-founders are on the About page; one full page, not two thin ones
 }
 
 
@@ -644,6 +645,9 @@ def render_static(base: str, path: str, listed: str = "") -> Rendered:
         return render_paths_hub(base)   # task #786
     pg = PUBLIC[p]
     ld = organization(base) if not p else [_crumbs(base, [(pg.crumb, "/" + p)])] + [web_application(base, p) if p in CALCULATORS else web_page(base, p)]
+    if p == "about":              # task #784: the questions at the foot of the page, as people see them
+        ld.append({"@context": "https://schema.org", "@type": "FAQPage", "url": f"{base}/about",
+                   "mainEntity": [{"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": x["a"]}} for x in seo_pages.ASKED]})
     own = seo_pages.TEXT.get(p)   # task #665: the page's opening answer and what is on it, before the site's shared links
     first = [own.answer] if own else []
     # task #686: About opens with what FinLit is (ABOUT_FIRST), then its own answer; every other page opens with its own answer
