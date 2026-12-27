@@ -8,22 +8,22 @@ const C = counts(TERMS, TOPICS);
 const T = (name: string) => TERMS.find((t) => t.term === name)!;
 
 describe("the pack's figures", () => {
-  it("task #381: 1,274 terms, 20 topics, 833 new and 54 updated (the team's 1,000-term glossary added 812 and updated 20; task #843 added 12 the question bank asks for; FinLit AI added 2 and 20, 22 Dec 2026), 35 FinLit words", () => {
-    expect(C).toEqual({ terms: 1274, topics: 20, added: 833, updated: 54, finlit: 35 });
-    expect(tiles(C)).toEqual([{ k: "Terms", v: 1274, s: "from A to Z" }, { k: "Topics", v: 20, s: "pick one on the left" }, { k: "New this update", v: 833, s: "including the team's 1,000-term glossary" }, { k: "Rewritten this update", v: 54, s: "renamed or rewritten" }]);
-    expect(tabs(C).map((t) => [t.title, t.sub])).toEqual([["Browse A to Z", "All 1,274 terms, by letter or topic"], ["FinLit words", "35 terms behind the scores and labels"], ["New and updated", "887 terms added or changed"]]);
-    expect(DESC(1274)).toBe("1,274 investing terms in plain words: what each means, why it matters, how to use it, and its formula.");   // one line (founder, 22 Nov 2026)
-    expect(SEARCH_HINT(1274)).toBe('Search 1,274 terms, for example "P/E", "Below trend" or "Company size"');
+  it("task #381: 1,287 terms, 20 topics, 846 new and 55 updated (the team's 1,000-term glossary added 812 and updated 20; task #843 added 12 the question bank asks for; FinLit AI added 2 and 20, 22 Dec 2026, and Target price, 23 Dec 2026; 11 for beginners' pairs, 26 Dec 2026), 35 FinLit words", () => {
+    expect(C).toEqual({ terms: 1287, topics: 20, added: 846, updated: 55, finlit: 35 });
+    expect(tiles(C)).toEqual([{ k: "Terms", v: 1287, s: "from A to Z" }, { k: "Topics", v: 20, s: "pick one on the left" }, { k: "New this update", v: 846, s: "including the team's 1,000-term glossary" }, { k: "Rewritten this update", v: 55, s: "renamed or rewritten" }]);
+    expect(tabs(C).map((t) => [t.title, t.sub])).toEqual([["Browse A to Z", "All 1,287 terms, by letter or topic"], ["FinLit words", "35 terms behind the scores and labels"], ["New and updated", "901 terms added or changed"]]);
+    expect(DESC(1287)).toBe("1,287 investing terms in plain words: what each means, why it matters, how to use it, and its formula.");   // one line (founder, 22 Nov 2026)
+    expect(SEARCH_HINT(1275)).toBe('Search 1,275 terms, for example "P/E", "Below trend" or "Company size"');
   });
   it("letter A holds 66 terms (21 as drawn, plus the 1,000-term glossary of task #381), ATR among them marked Updated; the topic counts follow the data", () => {
     const n = letterCounts(TERMS, LETTERS, {});
     expect(n.A).toBe(66);                                              // task #381: the 1,000-term glossary added 45 terms under A
-    expect({ "0–9": n["0–9"], B: n.B, C: n.C, D: n.D, S: n.S, Z: n.Z }).toEqual({ "0–9": 3, B: 70, C: 140, D: 92, S: 120, Z: 3 });   // task #843: 50/30/20 budgeting rule, Backwardation, Contango; 22 Dec 2026: 2 and 20
+    expect({ "0–9": n["0–9"], B: n.B, C: n.C, D: n.D, S: n.S, Z: n.Z }).toEqual({ "0–9": 3, B: 71, C: 141, D: 93, S: 122, Z: 3 });   // task #843: 50/30/20 budgeting rule, Backwardation, Contango; 22 Dec 2026: 2 and 20
     expect(countLine(pick(TERMS, { letter: "A" }).length)).toBe("66 terms · Select a term to open it");
     expect(pick(TERMS, { letter: "A" })[0].term).toBe("Absolute and annualised return");
     expect(badge(T("Average true range (ATR)"))).toBe("Updated");
     const topic = (x: string) => TERMS.filter((t) => t.topic === x).length;
-    expect([topic("Banks and lenders"), topic("Mutual funds, ETFs, bonds and derivatives"), topic("FinLit words"), topic("Valuation")]).toEqual([88, 101, 35, 74]);   // task #843: REIT, InvIT, contango and backwardation joined funds and derivatives
+    expect([topic("Banks and lenders"), topic("Mutual funds, ETFs, bonds and derivatives"), topic("FinLit words"), topic("Valuation")]).toEqual([89, 105, 35, 74]);   // task #843: REIT, InvIT, contango and backwardation joined funds and derivatives
     expect(firstLetter({ "0–9": 0, A: 3 }, ["0–9", "A"])).toBe("A");
   });
 });

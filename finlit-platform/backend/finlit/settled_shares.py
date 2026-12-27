@@ -45,6 +45,38 @@ ROWS: Dict[str, Settled] = {
     # shares of Rs 5 each and 1,02,87,832 partly paid-up equity shares of Rs 5 each (with Rs 3.75 paid-up)"; Rs 215 a share is still to be called
     "EVONILE": Settled(full=24690797, partly=10287832, day=date(2026, 12, 4), until=date(2027, 3, 31), price=1473.8,
                        link="https://evonilepharma.com/pdfs/investors/ri/Outcome%20of%20the%20Rights%20Issue%20Committee%20Meeting%2004.12.2026.pdf"),
+    # 27 Dec 2026: bonuses and splits whose new shares the provider's count did not have days later. Each count is the one after the action, in the
+    # company's own filing to NSE; the price the page showed that day had already changed, so the market value was too low by the same factor
+    # "Paid-up Equity share capital (Post-bonus issue) 589,922,000", Rs 2 each: split Rs 10 to Rs 2, then 3:1 bonus, record date 23 Dec. Shown: 8,583 Cr on 2.95 crore
+    "BOSCHLTD": Settled(full=589922000, day=date(2026, 12, 24), until=date(2027, 3, 31), price=2910.0,
+                        link="https://nsearchives.nseindia.com/corporate/BOSCHLTD2024_24122026083757_Letter2SEintimationofallotment.pdf"),
+    # "Post Allotment ... divided into 44,65,67,624 Equity Shares of Rs. 10/- each": 1:1 bonus, record date 18 Dec, allotted 21 Dec. Shown: 8,144 Cr on 22.28 crore
+    "CHOICEIN": Settled(full=446567624, day=date(2026, 12, 21), until=date(2027, 3, 31), price=365.55,
+                        link="https://nsearchives.nseindia.com/corporate/CHOICE_21122026125232_upload.pdf"),
+    # "Post-Bonus paid-up share capital will be Rs. 34,56,25,200/- divided into 17,28,12,600 equity shares of Rs. 2/- each": 2:1 bonus, record date 24 Dec (the
+    # price is ex-bonus since that day; the allotment itself was not filed yet when this row was written). Shown: 2,259 Cr on 5.76 crore
+    "SBCL": Settled(full=172812600, day=date(2026, 11, 4), until=date(2027, 3, 31), price=392.1,
+                    link="https://nsearchives.nseindia.com/corporate/SBCL_04112026143830_Outcome_04112026.pdf"),
+    # "Issued, paid-up and subscribed Share Capital Rs.15,21,60,915 divided into 15,21,60,915 Equity Shares of face value of Rs. 1/-": split Rs 5 to Re 1, record
+    # date 10 Dec, new ISIN active that day (filing of 8 Dec). Shown: 365 Cr on 3.04 crore
+    "KAPSTON": Settled(full=152160915, day=date(2026, 10, 20), until=date(2027, 3, 31), price=120.1,
+                       link="https://nsearchives.nseindia.com/corporate/KAPSTON_20102026181029_KSLOUTCOME.pdf"),
+    # "Paid up capital ... Post Sub-division/Split 12,88,21,695", Rs 2 each: split Rs 5 to Rs 2, record date 27 Nov. Shown: 111 Cr on 5.15 crore
+    "VGL": Settled(full=128821695, day=date(2026, 12, 2), until=date(2027, 3, 31), price=21.56,
+                   link="https://nsearchives.nseindia.com/corporate/AARVEEDEN_02122026160830_Letter_of_Confirmation_signed.pdf"),
+    # "the allotment of 96840000 Equity Shares ... 5 new for every 1 existing": 1,93,68,000 before, 11,62,08,000 after; bonus, record date 8 Dec. The filing
+    # names the new shares only, the total is theirs and the ones they were given on. Shown in the lists: 408 Cr at 45.15
+    "CKKRETAIL": Settled(full=116208000, day=date(2026, 12, 9), until=date(2027, 3, 31), price=45.15,
+                         link="https://nsearchives.nseindia.com/corporate/CKKRETAIL_09122026125048_Outcome.pdf"),
+    # Sobhagya Mercantile (BSE only): "has approved the allotment of 10,39,90,000 Equity Shares ... 10 for every 1 existing", record date 18 Dec: 1,03,99,000
+    # before, 11,43,89,000 after. Read in a broker's copy of the filing of 21 Dec, not in the filing itself: BSE does not answer from here. Shown: 235 Cr
+    "512014": Settled(full=114389000, day=date(2026, 12, 21), until=date(2027, 3, 31), price=226.35,
+                      link="https://www.jmfinancialservices.in/market-news-and-insights/1755135"),
+    # Not settled, so nothing is shown. Mittal Life Style: 10 shares of Re 1 into 1 of Rs 10, record date 15 Dec, not traded since the 14th; its filing gives
+    # the count after it once as 4,40,00,000 and, by the capital in the same line, as 4,44,00,000. Shown: 395 Cr, about ten times too much
+    "MITTAL": Settled(full=None, day=date(2026, 7, 28), until=date(2027, 3, 31), link="https://nsearchives.nseindia.com/corporate/MITTAL_28072026170444_R_30_Outcome_Consolidation_signed.pdf"),
+    # JOJO (BSE only): split Rs 5 to Re 1, record date 11 Dec, after a 1:1 bonus in October; no notice with the count after both found. Shown in the lists: 716 Cr
+    "JOJO": Settled(full=None, day=date(2026, 11, 30), until=date(2027, 3, 31), link="https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=42f4409b-2024-4837-814f-887abb8e3ef8.pdf"),
 }
 
 

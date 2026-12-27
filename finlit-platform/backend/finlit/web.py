@@ -22,7 +22,7 @@ from urllib.parse import quote
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 
-from . import asset_archive, crawlers, edgecache, fundnames, newsjournal, sector_api, seo, seo_md, seofacts, share_pictures, sitemapdays
+from . import asset_archive, crawlers, edgecache, fundnames, newsjournal, renames, sector_api, seo, seo_md, seofacts, share_pictures, sitemapdays
 from .blog_articles import ARTICLES
 from .mf import ETF_OF_SCHEME, LIST_COLS, growth_siblings
 from .store import TRANSIENT_DB_ERRORS
@@ -178,9 +178,26 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             return value  # type: ignore[return-value]
         async with request.app.state.store.pool.acquire() as conn:
             rows = await conn.fetch("SELECT symbol, name, sector FROM companies ORDER BY lower(name)")
-        groups = seo.bucket([(r["symbol"], r["name"], r["sector"]) for r in rows])
+        old = await renames.held(request.app)          # task #932: a company under its current symbol only
+        groups = seo.bucket([(r["symbol"], r["name"], r["sector"]) for r in rows if r["symbol"] not in old])
         seo.remember("dir:all", groups, 3600.0)  # type: ignore[arg-type]
         return groups
+
+    async def small_sector(app: Any, board: Dict[str, Any], slug: str) -> Optional[seo.Rendered]:
+        """Task #921: a sector with too few counted stocks for a reading has no page of its own today, but had one, or gets one, on another day. Its address
+        moves for now to the same sector's page on Discover, when this process knows that page (nothing is built or read from the database for it).
+        The same sector by NSE's own tree (taxonomy.py), never by a likeness of names; None for any other address."""
+        from . import taxonomy
+        from .discovery.api import sector_pages
+        from .discovery.board import slug_of
+        few = next((g for g in board.get("too_few_stocks") or [] if isinstance(g, dict) and g.get("kind") == "sector" and g.get("slug") == slug), None)
+        at = taxonomy.tree()["by"]["sector"].get(taxonomy.key(few.get("name"))) if few else None
+        if at is None or any(isinstance(r, dict) and taxonomy.key(r.get("name")) == taxonomy.key(at["sector"]) for r in board.get("rows") or []):
+            return None                     # a stray second spelling of a sector that has its page is no sector of its own
+        path = f"sectors/{slug_of(at['macro_sector'])}/{slug_of(at['sector'])}"
+        there = (await sector_pages(app, build=False) or {}).get(path)
+        same = there and there["kind"] == "sector" and taxonomy.key(there["name"]) == taxonomy.key(at["sector"])
+        return seo.moved_for_now(f"/discover/{path}") if same else None
 
     async def looked_up(request: Request, base: str, head: str, value: str) -> Optional[seo.Rendered]:
         """Task #662 (search pipeline S2): one value of a page type, looked up the way its page looks it up. A value its page does not know is a 404; None when
@@ -232,7 +249,7 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
                 row = next((r for r in rows if r.get("slug") == sd.resolve_slug(value, sd.board_slugs(board or {}))), None)
                 if row:
                     return seo.render_sector(base, value, row, kind)
-            return seo.not_found(base)
+            return await small_sector(app, board or {}, value) or seo.not_found(base)      # `board`: the sectors' own, read last
         if head in ("superinvestors", "superinvestors/name"):
             from . import superinvestors as si
             d = await si.held(app)              # this process's answer or the stored copy, never a build: a build takes seconds and a crawler is not kept waiting
@@ -316,6 +333,21 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             if levels is None:
                 return None
             return seo.render_sector_page(base, key, levels, await theme_pages(request.app) or {}) if key in levels else seo.not_found(base)
+        if p.startswith("discover/") and p[len("discover/"):] in seo.discover_looked_up():    # its lists, filing groups and call topics
+            from .discovery import api as discover
+            view, _, key = p[len("discover/"):].partition("/")
+            levels = await discover.sector_pages(request.app)
+            if view == "calls":
+                calls = await discover.topic_pages(request.app)
+                if not calls["companies"]:
+                    return None             # no call read yet: the page says so itself
+                return seo.render_topic(base, key, calls["topics"][key], levels or {}) if key else seo.render_calls(base, calls)
+            if levels is None:
+                return None
+            if view == "sectors":
+                return seo.render_sectors_view(base, levels)
+            groups = await discover.group_pages(request.app) or {}
+            return seo.render_group(base, key, groups[key], levels) if key else seo.render_changes(base, groups)
         if seo.LEARN_DOC.match(p):      # task #640: a Learn doc, only while it is published (and the learn_docs switch is on)
             from .learn.site import seo_page
             return await seo_page(request, base, p)
@@ -434,6 +466,19 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         def kept_sectors():
             return tuple((p[len("discover/"):], d) for p, d in last.items() if p.startswith(("discover/sectors/", "discover/industries/")))
 
+        async def read_views():                   # its other views, filing groups and call topics that may be indexed, each dated by its newest document
+            from .discovery import api as discover
+            levels, groups, calls = await discover.sector_pages(request.app) or {}, await discover.group_pages(request.app) or {}, await discover.topic_pages(request.app)
+            out = [(f"changes/{k}", seo._day(g["latest"][0][0]) if g["latest"] else None) for k, g in groups.items() if seo.group_indexed(g)]
+            out += [("changes", max((d for _, d in out if d), default=None))] if out else []
+            if levels:
+                out.append(("sectors", max((d for d in (seo._day(s["to"]) for s in levels.values()) if d), default=None)))
+            topics = [(f"calls/{k}", seo._day(t["to"])) for k, t in calls["topics"].items() if seo.group_indexed(t)]
+            return tuple(out + topics + ([("calls", seo._day(calls["newest"]))] if topics else []))
+
+        def kept_views():
+            return tuple((k, last[f"discover/{k}"]) for k in sorted(seo.discover_looked_up()) if f"discover/{k}" in last)
+
         async def read_houses():                  # task #921: the fund houses' pages, from the list those pages read
             from . import fundhouses
             return tuple(await fundhouses.held(request.app))
@@ -474,10 +519,13 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         learn = await part("learn", read_learn, kept_learn)
         themes = await part("themes", read_themes, lambda: tuple(sitemapdays.under(last, "discover/themes/")))
         sectors = await part("sectors", read_sectors, kept_sectors)
+        views = await part("discover views", read_views, kept_views)
         from . import content_dates
         base = base_of(request)
+        old = await renames.held(request.app)          # task #932: an old symbol's address leads to the current one, so only that is listed
+        companies = [(sym, day) for sym, day in companies if sym not in old]
         return json.dumps(seo.sitemap_set(base, seo.sitemap_rows(base, companies, datetime.now(timezone.utc).date(), letters, funds, journal, learn, etfs,
-                                                                 ipos, stories, content_dates.dated(), houses, years, themes, sectors))), missed
+                                                                 ipos, stories, content_dates.dated(), houses, years, themes, sectors, views))), missed
 
     async def sitemap_new(request: Request, last: Optional[str], days_try_s: float) -> str:
         """Build the sitemap and keep it: an hour when it is whole, SITEMAP_AGAIN_S when a page type could not be read. The last good copy is replaced by
@@ -562,10 +610,15 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         """A page of the app: the shell with this address's head and crawler text in it (the plain shell when a lookup failed; for a crawler whose
         lookup found the database busy twice, a 503 that asks it to come back, task #708)."""
         one = seo.one_address(path)         # task #917: this page's one address, when it was asked for another way (/stocks/tcs/, //stocks//TCS)
+        current = await current_page(request, path if one is None else one)
+        if current is not None:
+            return current
         r = await rendered(request, path if one is None else one)
         if one is not None and r is not None and r.status == 200:       # one 301, with the query; a page that does not exist is a 404 here, not after a move
             q = request.url.query
             return RedirectResponse("/" + quote(one, safe="/&") + (f"?{q}" if q else ""), status_code=301, headers={"Cache-Control": f"public, max-age=3600, s-maxage={edgecache.EDGE_SECONDS}", **SITE_HEADERS})
+        if r is not None and r.location and r.status == 302:   # task #921: for now only, so nobody keeps it, and without the query
+            return RedirectResponse(r.location, status_code=302, headers={"Cache-Control": edgecache.PRIVATE, **SITE_HEADERS})
         if r is not None and r.location:   # task #542 (item 14): an ETF's fund address opens its one page, /etfs/<symbol>, the query string kept
             q = request.url.query
             return RedirectResponse(r.location + ((("&" if "?" in r.location else "?") + q) if q else ""), status_code=301, headers={"Cache-Control": f"public, max-age=3600, s-maxage={edgecache.EDGE_SECONDS}", **SITE_HEADERS})
@@ -576,14 +629,30 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         if r is None:
             return FileResponse(index, headers=headers)
         if r.robots == "noindex":
-            headers["X-Robots-Tag"] = "noindex, nofollow"
+            headers["X-Robots-Tag"] = "noindex, follow" if r.follow else "noindex, nofollow"
         return Response(seo.inject(shell_text(), r), status_code=r.status, media_type="text/html", headers=headers)
+
+    async def current_page(request: Request, p: str, before: str = "", after: str = "") -> Optional[Response]:
+        """Task #932: one 301 from a page of a company's old symbol to the same page of its current one (finlit/renames.py), the query kept; None for
+        every other page. `before` and `after`: what the address has around the page (/share/<page>.png, <page>.md)."""
+        p = seo.clean(p)
+        if not p.startswith(tuple(h + "/" for h in renames.PAGES)):
+            return None
+        to = renames.moved_path(await renames.held(request.app), p)
+        if to is None:
+            return None
+        q = request.url.query
+        return RedirectResponse(f"/{before}{quote(to, safe='/&')}{after}" + (f"?{q}" if q else ""), status_code=301,
+                                headers={"Cache-Control": f"public, max-age=3600, s-maxage={edgecache.EDGE_SECONDS}", **SITE_HEADERS})
 
     async def share_picture(request: Request, p: str) -> Response:
         """Task #919: a page's own share picture, /share/<page>.png (seo.py names it in the page's head). Drawn on request in a worker thread, one at a
         time (about 10 ms); nothing is kept here, Cloudflare keeps it. While the lookup is busy, a drawing fails or more than SHARE_QUEUE wait, the site's general
         picture goes out for a minute, so a link never shows without one. A page that has none (unknown, noindex, another kind) is a 404."""
         headers = {**SITE_HEADERS, "Cross-Origin-Resource-Policy": "cross-origin", "Access-Control-Allow-Origin": "*"}
+        current = await current_page(request, p, "share/", ".png")
+        if current is not None:
+            return current
         r = await rendered(request, p)
         if r is not None and (r.card is None or r.status != 200 or r.robots != "index" or r.location or r.card.path != seo.clean(p)):
             return Response("not found", status_code=404, media_type="text/plain", headers={"Cache-Control": "no-store", **SITE_HEADERS})
@@ -609,6 +678,9 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         missing = Response("not found", status_code=404, media_type="text/plain", headers=plain)
         if not seo_md.copied(seo.clean(p)):
             return missing
+        current = await current_page(request, p, after=".md")
+        if current is not None:
+            return current
         r = await rendered(request, p)
         if r is None:                       # a lookup failed: no shell to fall back on here, so a short busy answer the reader can try again
             return Response("FinLit is busy for a moment. Please try this page again in two minutes.", status_code=503, media_type="text/plain",

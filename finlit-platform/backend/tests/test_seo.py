@@ -271,7 +271,7 @@ def test_the_organization_names_its_founder_and_linkedin_and_never_a_made_up_pho
     org = seo.organization(BASE)[0]
     # task #549: the footer's Follow on LinkedIn and Follow on Instagram (frontend/src/content/site.ts COMPANY) are FinLit's profiles, so sameAs names them.
     # Task #690 (13 Dec 2026): sameAs also names the confirmed profiles that have no Follow button (X, YouTube, Crunchbase); it is seo.PROFILES, tested in test_seo_identity.py
-    assert org["sameAs"][:2] == ["https://www.linkedin.com/company/finlitventures/", "https://www.instagram.com/finlit.ventures/"] and org["founder"]["name"] == "Nishant Jain"
+    assert org["sameAs"][:2] == ["https://www.linkedin.com/company/finlitventures/", "https://www.instagram.com/finlit.ventures/"] and org["founder"][0]["name"] == "Nishant Jain"
     site = (Path(__file__).resolve().parents[2] / "frontend" / "src" / "content" / "site.ts").read_text(encoding="utf-8")
     company = site.split("export const COMPANY = {", 1)[1].split("};", 1)[0]                  # FinLit's own block, not the team's personal links
     footer = re.findall(r'(?:linkedin|instagram|x|twitter|youtube|facebook): "(https://[^"]+)"', company)

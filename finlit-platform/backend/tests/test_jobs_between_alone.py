@@ -15,7 +15,7 @@ def test_run_time_is_the_p95_of_good_runs_plus_ten_percent_and_never_a_guess():
 
 async def test_a_short_light_job_goes_in_the_gap_and_the_heavy_one_still_starts_on_time():
     sup, clock = make([light("heavy", 5, weight_mb=300), light("small", 10, weight_mb=100)], free=200)
-    sup.runtimes, sup._weights_mono = {"small": 50.0}, clock.now().timestamp()     # as if read from job_runs just now
+    sup.runtimes, sup._weights_mono = {"heavy": 90.0, "small": 10.0}, clock.now().timestamp()     # as if read from job_runs just now (inside ALONE_IDLE_START_S)
     await sup.step()
     assert sup.runner.started == ["small"]                                       # heavy (300 MB, never free) waits; small fits and is done in time
     st = await sup.state.load_all()
