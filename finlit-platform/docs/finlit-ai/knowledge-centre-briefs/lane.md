@@ -95,8 +95,9 @@ and got a company filing; that never happens again), and never the owner's e-mai
 4. **ibbi.gov.in: ALLOWED for insolvency orders.** IBBI is that law's regulator and publishes them itself, as SEBI does for its matters; the
    source says "as published by IBBI", and no private person is named. Orders outside insolvency law: the court's or tribunal's own site only
    (or SEBI's page on its own matters), or the agreed wording.
-5. **egazette.gov.in by the fetch tool after curl's certificate failure: allowed**, TLS checking never off. Anything read there after a real
-   refusal (403, a block page) comes out or is taken from India Code or Parliament.
+5. **egazette.gov.in by the fetch tool after curl's certificate failure: allowed**, TLS checking never off: a certificate failure is not a
+   refusal. egazette has never refused us (the "refusal" of 23 December was a TLS note, checked 27 Dec 2026); if it ever does (403, a block
+   page), what is read there afterwards comes out or is taken from India Code or Parliament.
 6. **PRS's copies** of Bills and committee reports: take them from sansad.in if it serves them, otherwise state the gap.
 7. **Same organisation, same data, other door: not allowed.** After imf.org refused, its data service; after a BIS statistics page refused, its
    data portal. imf.org and data.imf.org are closed to new requests for every lane; what was read openly before any refusal, kept with its
