@@ -386,7 +386,7 @@ back (`service.WITHHELD_READERS`) until 60 random values pass by eye.
 - **Held for the eye** (listed in checks): net above gross; a capital ratio under 10%; standalone and consolidated gross more than 3 points
   apart.
 - **Scope.** The 40 largest lenders by market value (NBFC, housing finance, financial institution, microfinance). Bajaj Finserv, Jio
-  Financial and Aditya Birla Capital are left out for now: they are holding companies whose own 52(4) tables are not a lender's.
+  Financial and Aditya Birla Capital are left out for now (the coordinator, 27 Dec 2026).
 - **The dry run.** `scripts/lender_52_4_dryrun.py` reads the 40 companies' stored results filings on the server: SELECT only on
   `document_pages`, in a read-only session with a 60 s statement timeout, one filing at a time (stops past 100 MB over its start or after
   5 minutes), with the reader carried inline. It prints one JSON line per value, one per filing with its gaps, and the kept documents of the
