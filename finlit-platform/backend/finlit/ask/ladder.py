@@ -4262,19 +4262,32 @@ async def company_faq_lead(gw: Any, lines: Sequence[str], question: str, until: 
 
 async def company_line_lead(gw: Any, lines: Sequence[str], question: str, until: float) -> Tuple[List[str], List[str]]:
     """A line about a company never leads a question that names none (the coordinator, 27 Dec 2026: "holiday" is not Wonderla Holidays): the
-    line that would lead goes while it names a listed company (companies.named_in, the finder's own rule: the full name or the symbol), up to
-    three times. An unreadable company list keeps the lines. Returns (lines, taken out)."""
+    line that would lead goes while it names a listed company (companies.named_in, the finder's own rule: the full name or the symbol) and
+    the question's subject stands in it only inside that company's name, up to three times. A FAQ pair is judged by closest_on_subject, never
+    here; an industry line naming its makers (ACC in a cement answer) or an agency sharing a symbol (the BLS) speaks of the subject without
+    the name and stands. An unreadable company list keeps the lines. Returns (lines, taken out)."""
     out = list(lines)
     gone: List[str] = []
     if gw is None:
         return out, gone
-    from .companies import named_in
+    from .asksubject import speaks_of, subject
+    subj = subject(question)
+    if not subj:
+        return out, gone
+    from .companies import load, named_in
     try:
         if await asyncio.wait_for(named_in(gw, question), timeout=max(0.5, until - time.monotonic())):
             return out, gone
         for _ in range(3):
-            lead = next((x for x in out if x.startswith("- ") and not x.rstrip().endswith(":")), None)
-            if lead is None or not await asyncio.wait_for(named_in(gw, lead[2:_cite_at(lead)]), timeout=max(0.5, until - time.monotonic())):
+            lead = next((x for x in out if x.startswith("- ") and not x.rstrip().endswith(":") and faq_question_of(x) is None), None)
+            if lead is None:
+                break
+            said = lead[2:_cite_at(lead)]
+            syms = await asyncio.wait_for(named_in(gw, said), timeout=max(0.5, until - time.monotonic()))
+            if not syms:
+                break
+            names, _ = await load(gw)
+            if speaks_of(without_names(said, [k for k, s, _ in names if s in syms] + list(syms)), subj):
                 break
             out.remove(lead)
             gone.append(lead)
@@ -4282,6 +4295,15 @@ async def company_line_lead(gw: Any, lines: Sequence[str], question: str, until:
         log.warning("ask ladder: the companies a line names could not be read; the lines stand", exc_info=True)
         return list(lines), []
     return out, gone
+
+
+def without_names(text: str, keys: Sequence[str]) -> str:
+    """The text with the given company names (name keys or symbols, as companies.norm writes them) taken out. Pure: tested."""
+    from .companies import norm
+    out = f" {norm(text)} "
+    for k in sorted({norm(x) for x in keys if x}, key=len, reverse=True):
+        out = out.replace(f" {k} ", " ")
+    return out.strip()
 
 
 class _Unnamed(Exception):
