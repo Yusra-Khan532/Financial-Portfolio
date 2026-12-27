@@ -138,6 +138,8 @@ site serves normally to our plain client may still be read (an OECD report PDF a
 generally (several pages, or a block page naming automated access), treat the whole site as refused for that document's work and say so.
 The owner's closed list (NSE, BSE, CRISIL, NITI Aayog) stays closed whatever a page does. egazette.gov.in, whose certificate curl cannot
 verify here, is read with the fetch tool with verification on; that is not a refusal.
+A refusal closes the data or text, not only the address (KC-1, 27 Dec 2026): after a refused page, the same figures through the site's data service or API, the same paper from an author's or another university's copy, or any mirror count as the same refused thing; state the gap. Never open a site's folder listing (SEBI's attachdocs month folders refuse it); open the document's own page or file.
+Search words match parts of words (KC-1, 27 Dec 2026): a synonym such as "inav" takes "nav" from another page. Check each synonym against other pages' search words, and before a full run, run the page alone with `pytest tests/test_learn_concepts.py -k finds_its_own_answer_first` (about two minutes, PostgreSQL and Redis); it catches most heading and paragraph clashes with the concept documents.
 
 ## Measuring funds from AMFI's NAV list (KC-1, 27 Dec 2026)
 
