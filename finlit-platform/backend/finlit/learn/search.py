@@ -9,6 +9,10 @@ filing search, ask/passages.py):
   3. meaning: FinLit's own vectors of the pieces (task #759, ask/ownvec.py), when a query vector is given.
 At most MAX_PER_SECTION pieces of one section, so one long section never fills the answer. Each piece comes with its doc, section, heading,
 as-of date, a citation and the link to the section.
+
+The Knowledge Centre documents (family K) are not in this shared ranking unless the docs given name them: go_deeper(question) lists them apart,
+under the answer, matched only on each page's own title, search words and FAQ questions, so no first place of today's pages ever changes (the
+coordinator, 27 Dec 2026, after KC-PLAN measured that no weighting of the shared ranking kept the concept docs' answers first).
 """
 from __future__ import annotations
 
@@ -20,6 +24,9 @@ RRF_K = 60
 CANDIDATES = 60
 MAX_PER_SECTION = 2
 TEXT_WORDS = 260
+# the shared ranking leaves out the Knowledge Centre documents unless the docs given name them ($2 is the docs given; NULL: every doc)
+NO_K = "AND ($2::text[] IS NOT NULL OR p.doc_id !~ '^K[0-9]{3}$') "
+GO_DEEPER_MAX = 3
 _STOP = {"what", "which", "who", "whom", "how", "why", "when", "where", "is", "are", "was", "were", "the", "a", "an", "of", "in", "on", "for", "to",
          "and", "or", "does", "do", "did", "it", "its", "this", "that", "these", "those", "with", "by", "about", "from", "as", "at", "be", "has", "have",
          "had", "much", "many", "me", "my", "i", "you", "your", "tell", "say", "says", "finlit", "learn", "doc", "docs", "there", "their", "they"}
@@ -282,7 +289,7 @@ async def search(conn: Any, question: str, plan: str, doc_ids: Optional[Sequence
             rows = await conn.fetch(
                 "SELECT p.piece_id, sum(t.w * ts_rank(p.tsv, t.q)) AS s FROM ai_piece p "
                 "JOIN (SELECT to_tsquery('english', x.term) AS q, x.w FROM unnest($3::text[], $4::float8[]) x(term, w)) t ON p.tsv @@ t.q "
-                "WHERE p.access = ANY($1::text[]) AND ($2::text[] IS NULL OR p.doc_id = ANY($2::text[])) "
+                "WHERE p.access = ANY($1::text[]) AND ($2::text[] IS NULL OR p.doc_id = ANY($2::text[])) " + NO_K +
                 "GROUP BY p.piece_id ORDER BY s DESC, p.piece_id LIMIT $5",
                 *args, [k[0] for k in kept], [k[1] for k in kept], CANDIDATES)
             lists.append([r["piece_id"] for r in rows])
@@ -296,7 +303,7 @@ async def search(conn: Any, question: str, plan: str, doc_ids: Optional[Sequence
     about: List[str] = []
     if named:
         rows = await conn.fetch(
-            "SELECT p.piece_id FROM ai_piece p WHERE p.access = ANY($1::text[]) AND ($2::text[] IS NULL OR p.doc_id = ANY($2::text[])) "
+            "SELECT p.piece_id FROM ai_piece p WHERE p.access = ANY($1::text[]) AND ($2::text[] IS NULL OR p.doc_id = ANY($2::text[])) " + NO_K +
             "AND p.symbols && $3::text[] ORDER BY cardinality(p.symbols), p.view DESC, p.piece_id LIMIT $4",
             *args, [s.upper() for s in named], CANDIDATES)
         about = [r["piece_id"] for r in rows]
@@ -304,7 +311,7 @@ async def search(conn: Any, question: str, plan: str, doc_ids: Optional[Sequence
     if qv is not None and model:
         from ..ask import ownvec
         allowed = [r["piece_id"] for r in await conn.fetch(
-            "SELECT p.piece_id FROM ai_piece p WHERE p.access = ANY($1::text[]) AND ($2::text[] IS NULL OR p.doc_id = ANY($2::text[]))", *args)]
+            "SELECT p.piece_id FROM ai_piece p WHERE p.access = ANY($1::text[]) AND ($2::text[] IS NULL OR p.doc_id = ANY($2::text[])) " + NO_K, *args)]
         if allowed:
             lists.append([ref for ref, _ in await ownvec.search(conn, "learn", qv, model, allowed, top=CANDIDATES)])
     fused = fuse(*lists)
@@ -352,3 +359,93 @@ async def search(conn: Any, question: str, plan: str, doc_ids: Optional[Sequence
                     "rows": list(r["table_rows"] or [])[:13], "symbols": list(r["symbols"] or []),
                     "cite": cite_of(r["title"], section, r["heading"], r["as_of"]), "link": link_of(r["slug"], r["view"], r["section_key"])})
     return out
+
+
+# ------------------------------------------------------------------------------------------------ "Go deeper": the Knowledge Centre, apart
+# The words a question asks with, never its subject: they never make a page match ("What does X mean?" is about X, not about meaning).
+QUESTION_WORDS = {
+    "mean", "means", "meaning", "happen", "happens", "happened", "reliable", "get", "gets", "getting", "good", "bad", "work", "works", "explain",
+    "explained", "simple", "example", "should", "can", "could", "would", "will", "now", "current", "currently", "latest", "really", "still",
+    "best", "better", "worse", "compare", "compared", "comparison", "difference", "different", "between", "same", "like", "use", "used", "make",
+    "makes", "need", "needs", "if", "we", "our", "us", "one", "keep", "hearing", "go", "going", "done", "doing", "changed", "change", "changes",
+    "new", "today", "way", "ways", "kind", "type", "types", "usually", "behave", "look", "see", "know", "take", "give", "matter", "matters",
+    "important", "so", "than", "then", "more", "most", "less", "out", "up", "into", "over", "after", "before", "all", "any", "some", "every",
+    "each", "only", "just", "not", "no", "also", "very", "far", "think", "read", "given", "affect", "affects", "impact", "worth", "right",
+    "wrong", "help", "helps", "real", "true", "kya", "hai", "ka", "ki", "ke", "se"}
+GO_DEEPER_ALIKE = 0.6     # a page's own FAQ question this alike to the one asked (FAQ_LEAD's measure) is the question asked
+GO_DEEPER_COVER = 0.6     # a page's title or search word, held whole in the question, covers at least this share of its subject words (0.5 let
+                          # "mutual funds" answer "Which mutual funds hold the most of this stock?"; KC-PLAN's reader, 27 Dec 2026)
+
+
+def subject_words(text: str) -> set:
+    """The words a question or a page's line is about: its search words less the question words, plural or not. Pure: tested."""
+    return {_stem(w) for w in words_of(text) if w not in QUESTION_WORDS}
+
+
+def deeper_match(question: str, title: str, synonyms: Sequence[str], faqs: Sequence[str]) -> Optional[Tuple[float, str]]:
+    """How one Knowledge Centre page answers a question on its own lines, or None. A FAQ question of the page matches when it is the question
+    asked (alike by GO_DEEPER_ALIKE) or holds every subject word of it (two at least); the title or a search word matches when all its subject
+    words are in the question and they cover GO_DEEPER_COVER of the question's. Returns (score, the page's line that matched): the FAQ
+    question itself, or '' for a title or search word. Nothing loose: "put-call ratio" never meets a page that only says "ratio". Pure: tested."""
+    qs = subject_words(question)
+    if not qs:
+        return None
+    best: Optional[Tuple[float, str]] = None
+    for f in faqs:
+        fs = subject_words(f)
+        a = asked_alike(question, f)
+        if fs and (a >= GO_DEEPER_ALIKE or (len(qs) >= 2 and qs <= fs)):
+            sc = max(a, len(qs & fs) / len(qs))
+            if best is None or sc > best[0]:
+                best = (sc, f)
+    for line in [title, *synonyms]:
+        ls = subject_words(line)
+        if ls and ls <= qs and len(ls) / len(qs) >= GO_DEEPER_COVER:
+            sc = len(ls) / len(qs)
+            if best is None or sc > best[0]:
+                best = (sc, "")
+    return best
+
+
+_LINES: Dict[Any, List[Dict[str, Any]]] = {}
+
+
+def _knowledge_lines() -> List[Dict[str, Any]]:
+    """The written Knowledge Centre documents' own lines: id, title, path, as-of date, search words and FAQ questions (no answer text). Read
+    again only when a file or the doc list changes (their names, sizes and times are the key)."""
+    from . import knowledge
+    files = knowledge.files()
+    key = tuple((k, p.stat().st_mtime_ns, p.stat().st_size) for k, p in files.items()) + (
+        (knowledge.LIST.stat().st_mtime_ns,) if knowledge.LIST.exists() else ())
+    if key in _LINES:
+        return _LINES[key]
+    reg = {r["doc_id"]: r for r in knowledge.registry()}
+    out = []
+    for doc_id in knowledge.files():
+        d = knowledge.load(doc_id) or {}
+        r = reg.get(doc_id) or {}
+        out.append({"doc_id": doc_id, "title": d.get("title") or r.get("title") or doc_id, "path": d.get("path") or r.get("path") or "",
+                    "as_of": d.get("as_of"), "synonyms": [x.strip() for x in (r.get("synonyms") or "").split(";") if x.strip()],
+                    "faqs": [q.get("q") or "" for q in d.get("questions") or [] if q.get("q")]})
+    _LINES.clear()
+    _LINES[key] = out
+    return out
+
+
+def go_deeper(question: str, shown: Iterable[str] = (), pages: Optional[Sequence[Dict[str, Any]]] = None,
+              limit: int = GO_DEEPER_MAX) -> List[Dict[str, Any]]:
+    """The "Go deeper" list under an answer: at most `limit` Knowledge Centre pages that answer the question on their own title, search words or
+    FAQ questions (deeper_match), best first, none already among the docs shown above (`shown`, doc ids). Each line holds the page's title, its
+    matching FAQ question when one matched, its as-of date and the link (the FAQ section when a question matched): never answer text, so a
+    plan that cannot open a page's locked sections reads nothing of them here. Pure given `pages`: tested."""
+    seen = set(shown)
+    hits = []
+    for p in (pages if pages is not None else _knowledge_lines()):
+        if p["doc_id"] in seen:
+            continue
+        m = deeper_match(question, p["title"], p.get("synonyms") or [], p.get("faqs") or [])
+        if m:
+            hits.append((-m[0], p["doc_id"], p, m[1]))
+    hits.sort(key=lambda h: (h[0], h[1]))
+    return [{"doc_id": p["doc_id"], "title": p["title"], "question": q or None, "as_of": p.get("as_of"),
+             "link": f"{p['path']}#{'faq' if q else 'summary'}"} for _, _, p, q in hits[:limit]]
