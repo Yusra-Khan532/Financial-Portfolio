@@ -38,7 +38,8 @@ def test_a_clarify_to_an_anchored_prompt_fails():
 
 def test_the_rule_is_the_serve_paths_on_the_whole_set():
     flagged = sorted(qid for qid, r in ROWS.items() if irischeck.clarify_is_right(r["question"], r["entities"]))
-    assert flagged == ["COM-31", "EST-03", "EST-10", "MFD-10", "NEW-17"]                  # B7's count on iris_h2h.json
+    # B7's count on iris_h2h.json; MFD-17 ("Is there an exit load, and when does it end?") joins by the coordinator's ruling of 27 Dec 2026
+    assert flagged == ["COM-31", "EST-03", "EST-10", "MFD-10", "MFD-17", "NEW-17"]
 
 
 def test_only_the_clarify_engine_is_judged_this_way():

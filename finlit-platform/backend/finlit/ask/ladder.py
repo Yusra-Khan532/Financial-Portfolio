@@ -337,8 +337,9 @@ def relevant(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, 
         return rows
     need = gate_need(words)
 
-    def hits(p: Dict[str, Any]) -> int:
-        body = f"{p.get('doc') or ''} {p.get('heading') or ''} {p.get('cite') or ''} {p.get('text') or ''}".lower()
+    def hits(p: Dict[str, Any]) -> int:                # a source list names who published, never what the line is about (CUR-08: "Sources: RBI")
+        text = re.split(r"\bSources?:\s", str(p.get("text") or ""), maxsplit=1)[0]
+        body = f"{p.get('doc') or ''} {p.get('heading') or ''} {p.get('cite') or ''} {text}".lower()
         return sum(1 for rx in words.values() if re.search(rx, body))
 
     def named_in_title(p: Dict[str, Any]) -> bool:     # the recall check: the question's name or acronym and two of its words in the title
@@ -4517,6 +4518,56 @@ def _framed_first(text: str) -> str:
     return _ANSWERED_AT.sub(lambda m: f'{m.group(1)}The closest question FinLit answers is: "{m.group(3)}" {m.group(2)}{m.group(4) or ""}', text or "")
 
 
+def _meaning_once(gap: Optional[str], lines: Sequence[str]) -> List[str]:
+    """The composed lines without a "What it means" part that only repeats the Glossary meaning the gap line already gives (the coordinator,
+    27 Dec 2026, EDU-05: the definition once, not before the gap and again under it); the later parts are numbered again. Pure: tested."""
+    m = re.match(r"^(.{2,80}?), as FinLit's Glossary defines it: ", gap or "")
+    out = list(lines)
+    if not m:
+        return out
+    from .explain import HEADINGS
+    head = HEADINGS[0].split(". ", 1)[1]
+    at = next((k for k, x in enumerate(out) if re.fullmatch(r"\d{1,2}\. " + re.escape(head), x.strip())), None)
+    if at is None:
+        return out
+    end = next((k for k in range(at + 1, len(out)) if re.fullmatch(r"\d{1,2}\. .{2,60}", out[k].strip())), len(out))
+    body = [x for x in out[at + 1:end] if x.strip()]
+    if not body or not all(x.startswith(f"- {m.group(1)}:") for x in body):
+        return out
+    out = out[:at] + out[end:]
+    while out and not out[-1].strip():
+        out.pop()
+    n = 0
+    for k, x in enumerate(out):                                  # the parts left numbered from 1 again
+        h = re.fullmatch(r"(\d{1,2})\. (.{2,60})", x.strip())
+        if h:
+            n += 1
+            out[k] = f"{n}. {h.group(2)}"
+    return [x for k, x in enumerate(out) if not (k > 0 and not x.strip() and not out[k - 1].strip())]
+
+
+def subject_lead(lines: Sequence[str], question: str) -> Tuple[List[str], List[str]]:
+    """The line that leads speaks of what was asked (the coordinator, 27 Dec 2026: no answer made of something else): while the first point is
+    a Learn line that is no FAQ and carries no word of the question's subject (asksubject, a later clause counting), it goes, up to three
+    times (CBK-14's cash reserve ratio was led by what banks said of loss provisions). A question with no readable subject keeps its lines. Pure: tested."""
+    from .asksubject import speaks_of_question, subject
+    out, gone = list(lines), []
+    subj = subject(question)
+    if not subj or subj.any:                              # only a Glossary term or a name: the rarest-words fallback can be a verb ("fall")
+        return out, gone
+    from .asksubject import speaks_of
+    for _ in range(3):
+        lead = next((x for x in out if x.startswith("- ") and not x.rstrip().endswith(":")), None)
+        if lead is None or "(FinLit Learn:" not in lead or faq_question_of(lead) is not None:
+            break
+        said = lead[2:_cite_at(lead)]
+        if speaks_of_question(said, question, subj) or any(speaks_of(said, type(subj)((w,), True)) for w in subj.words):
+            break                                         # one word of the subject in it is enough to stand; none at all, it goes
+        out.remove(lead)
+        gone.append(lead)
+    return out, gone
+
+
 def asks_a_part(question: str, pair: Dict[str, str]) -> bool:
     """Whether a FAQ's own question asks a part of the question asked, in other words (the coordinator, 27 Dec 2026: "What is the 10-year bond
     yield in India?" for "What is India's 10-year government bond yield today?"): every word of the FAQ's question stands in the question
@@ -4757,7 +4808,8 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
         not_asked = not_asked + faq_off
         if not who:                                                           # a company's line never leads a question naming none (NEW-14)
             lines, company_lines = await company_line_lead(gw, lines, question, until)
-            not_asked = not_asked + company_lines
+            lines, off_lead_lines = subject_lead(lines, question)              # nor a Learn line off the subject (CUR-08, CBK-14)
+            not_asked = not_asked + company_lines + off_lead_lines
         if not_asked and not any(x.startswith("- ") for x in lines):
             if len(set(who)) == 1 and gw is not None:  # a company's own figures answer what its statements hold (COM-15: its debt), never "not held"
                 from .valuecards import value_card
@@ -4808,7 +4860,7 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             shaped = explain.compose(question, lines)
             plain = "\n".join(head + lines).strip()
             # shaped, the answer comes first (the owner's D1): no fixed intro line before it; an honest "not held" gap line still leads
-            text = "\n".join(([gap, ""] if gap else []) + shaped["lines"]).strip() if shaped else plain
+            text = "\n".join(([gap, ""] if gap else []) + _meaning_once(gap, shaped["lines"])).strip() if shaped else plain
             # a company's figures are read for a company the question named, and the one industry doc the question names (task #866) for
             # that industry: both are built for the question, so only the open search's Learn lines go through the on-topic guard (train 18,
             # 22 Dec 2026: the guard hid the Fertilizers doc's excerpt from "Which fertilizer companies grew fastest?")
