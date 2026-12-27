@@ -51,7 +51,7 @@ def test_the_latest_quarter_table_says_it_for_hdfc_bank():
     c = KT.table_card(BLOCK, ["gnpa"], 1, ("named", None), "these companies", named=["HDFCBANK", "ICICIBANK", "KOTAKBANK"])
     row = next(l for l in c["text"].splitlines() if l.startswith("| HDFC Bank Ltd"))
     assert "not printed" not in row and "no filing kept" not in row
-    assert row == ("| HDFC Bank Ltd | in the results filing of 17 Oct 2026, not read by FinLit yet | not worked out (one quarter not filed) | "
+    assert row == ("| HDFC Bank Ltd | in the results filing of 17 Oct 2026, not read by FinLit yet | not worked out (one quarter not read yet) | "
                    "Results filing, filed 17 Oct 2026 (not read yet) |")
 
 
@@ -59,3 +59,15 @@ def test_the_several_quarters_table_says_it_too():
     c = KT.table_card(BLOCK, ["gnpa"], 2, ("named", None), "these companies", named=["HDFCBANK", "ICICIBANK", "KOTAKBANK"])
     row = next(l for l in c["text"].splitlines() if l.startswith("| HDFC Bank Ltd"))
     assert "not printed" not in row and row.endswith("| Results filing, filed 17 Oct 2026 (not read yet) |")
+    assert "not worked out (quarters not read yet)" in row and "filed)" not in row
+
+
+def test_the_change_says_whose_blank_it_is():
+    # the coordinator's read of #2771 (27 Dec 2026): "not filed" only when no filing is kept; a quarter FinLit has not read is "not read yet";
+    # a quarter the company does not print is "not printed"
+    filed = _filed(1.2)
+    assert KT.no_change(filed, UNREAD) == "not worked out (one quarter not read yet)"
+    assert KT.no_change(filed, dict(NOT_PRINTED, kpi="gnpa")) == "not worked out (one quarter not printed)"
+    assert KT.no_change(filed, {"reason": "no_document"}) == "not worked out (one quarter not filed)"
+    assert KT.no_change(filed, None) == "not worked out (one quarter not filed)"
+    assert KT.no_change(filed, {"reason": "not_read", "document": {"kind": "Investor presentation"}}) == "not worked out (one quarter not read yet)"
