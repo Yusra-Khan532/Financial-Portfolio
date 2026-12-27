@@ -54,8 +54,10 @@ TOPICS: Dict[str, "re.Pattern[str]"] = {
     "bad loans": re.compile(r"\b(?:npas?|gross npa|net npa|non[- ]performing|stage[- ]?(?:3|iii)(?: assets)?|slippages?|provisions?|credit costs?|stressed assets?|write[- ]?offs?)\b",
                             re.I),
 }
+# never a cause (the coordinator, 27 Dec 2026): "offset by", "despite" and "in spite of" name what worked AGAINST the move; a sentence with
+# another cause word and one of them may still come out whole ("driven by higher volumes, partly offset by lower prices")
 CAUSE = re.compile(r"\b(?:due to|driven by|on account of|because of|owing to|led by|attributable to|attributed to|as a result of|resulting from"
-                   r"|on the back of|supported by|aided by|offset by|impacted by|affected by|primarily from|mainly from|largely from|thanks to|reflecting|helped by|because(?! of\b))\b"
+                   r"|on the back of|supported by|aided by|impacted by|affected by|primarily from|mainly from|largely from|thanks to|reflecting|helped by|because(?! of\b))\b"
                    r"|\bon (?:the back of )?(?:better|higher|lower|softer|stronger|weaker|improved|reduced|increased|favourable|richer|healthier"
                    r"|tighter|leaner)\b"
                    r"|\b(?:quarter[- ]on[- ]quarter|year[- ]on[- ]year|q-?o-?q|y-?o-?y|sequentially) as (?!against\b|of\b|on\b|at\b|per\b|well\b"

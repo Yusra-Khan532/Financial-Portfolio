@@ -434,3 +434,11 @@ def test_a_price_a_rate_or_an_index_is_not_the_company_s_cost_and_three_more_rig
     assert _one("Other income was lower than in the previous quarter because of smaller treasury balances after the loan prepayment.") \
         == ("other income", "down", "quarter", "company")
     assert _one("Freight costs rose 7% year on year in the quarter due to higher diesel prices.") == ("costs", "up", "year", "company")
+
+
+def test_offset_by_despite_and_in_spite_of_are_never_the_cause():
+    assert _one("Revenue grew 8% year-on-year in the quarter, partly offset by weaker exports to Europe.") is None
+    assert _one("Revenue grew 8% year-on-year in the quarter despite weaker exports to Europe and a stronger rupee.") is None
+    assert _one("Revenue grew 8% year-on-year in the quarter in spite of weaker exports to Europe and a stronger rupee.") is None
+    assert _one("Revenue grew 8% year-on-year in the quarter, driven by higher volumes, partly offset by lower prices.") \
+        == ("sales", "up", "year", "company")
