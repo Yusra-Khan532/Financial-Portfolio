@@ -307,6 +307,19 @@ async def _read(gw: Any, path: str, subject: str, params: Optional[Dict[str, Any
 _STORE_ASKS = frozenset({"dates", "pay", "risks", "redflags", *answerfacts.ASKS})       # what needs FinLit's own documents and filings, not a route
 
 
+async def _kpi_block(pool: Any, sym: str) -> Optional[Dict[str, Any]]:
+    """The company's block of FinLit's KPI registry (kpireg.service.company_table), or None when it cannot be read: the plain path answers."""
+    from ..kpireg import service as KS
+    if pool is None:
+        return None
+    try:
+        async with pool.acquire() as conn:
+            return await KS.company_table(conn, sym)
+    except Exception:                                      # noqa: BLE001 (the plain path answers)
+        log.warning("ask: the KPI registry block of %s is not read", sym, exc_info=True)
+        return None
+
+
 async def _facts_store(pool: Any, sym: str, fact: str) -> Optional[Dict[str, Any]]:
     """The company's documents and filings an answer of answerfacts reads: its newest checked annual report, results filing and call (each
     with its pages' text), its exchange filings of the last two years, the first day FinLit holds a filing of it, the last day filings were
@@ -451,6 +464,10 @@ async def _facts(gw: Any, pool: Any, named: Sequence[str], page_symbol: Optional
             who["prism"] = await _read(gw, "/api/prism/reports/latest", f"FinLit Prism for {sym}", {"symbol": sym})
     elif fact == "redflags" and answerfacts.opens(tier, answerfacts.CHECKS_GATE):
         who["checks"] = await _read(gw, f"/api/stocks/{sym}/checks", "The accounting checks")
+    elif fact in answerfacts.BANK_KPIS:                    # a bank's own CASA, CRAR and CET1, from the KPI registry (public, the company page's figures)
+        who["kpi"] = await _kpi_block(pool, sym)
+        if not who["kpi"]:
+            return None
     doc = await asyncio.to_thread(answerfacts.answer, who, fact, question, tier, today_ist())
     doc = answersplit.told(doc, sym)                       # a company split from another says so in one line, as every answer does
     faults = answerdoc.validate(doc) if doc else []

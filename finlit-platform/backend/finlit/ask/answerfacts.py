@@ -1141,6 +1141,109 @@ def institutions(who: Mapping[str, Any], question: str = "") -> Optional[Dict[st
     return D.with_sources(doc)
 
 
+# ------------------------------------------------------------------------------------------------ BNK-08, BNK-09: a bank's CASA ratio and capital
+CASA = re.compile(r"\bcasa\b|\bcurrent (?:and|&) savings? accounts?\b", re.I)
+CAPITAL = re.compile(r"\bcrar\b|\bcet ?1\b|\bcapital adequacy\b|\bcommon equity tier\b|\bhow much capital\b|\btier ?(?:1|one) capital\b|\bcapital ratios?\b", re.I)
+BANK_KPIS = {"casa": ("casa",), "capital": ("car", "cet1")}
+KPI_QUARTERS = 5
+GLOSSARY_TERM = {"casa": "CASA ratio", "car": "Capital adequacy ratio", "cet1": "CET1"}
+GLOSSARY_MIN = re.compile(r"RBI requires most banks to hold at least about (\d+(?:\.\d+)?)% including buffers")    # the Glossary's words, as pagecards reads them
+_RANKS = re.compile(r"\b(?:highest|lowest|best|worst|top|rank\w*|most|least|largest|smallest|compar\w+|versus|vs|peers?|rivals?|which banks?|other banks|banks)\b", re.I)
+MIN_BANKS = ("Private Sector Bank", "Public Sector Bank")  # "most banks": a small finance or payments bank has a minimum of its own
+
+
+def _month_end(iso: Any) -> str:
+    try:
+        d = date.fromisoformat(str(iso)[:10])
+    except ValueError:
+        return ""
+    return f"{D.MONTHS[d.month - 1]} {d.year}"
+
+
+def bank_kpis(who: Mapping[str, Any], ask: str, question: str = "") -> Optional[Dict[str, Any]]:
+    """BNK-08 (CASA ratio and why it matters) and BNK-09 (capital above the minimum: CRAR, CET1) from FinLit's KPI registry (who["kpi"]: the
+    company block of kpireg.service.company_table): only figures copied from the bank's filings, each with its document, page and day; how a
+    figure is read in the FinLit Glossary's own words; the minimum only as the Glossary gives it, with the margin a plain subtraction. None for a
+    company that is not a bank in the registry. Pure: tested."""
+    from .cards import term_of
+    from .figcheck import filing_id
+    from .kpicards import _filed
+    block = who.get("kpi") or {}
+    row = block.get("company") or {}
+    if block.get("industry") != "Banks" or not row:
+        return None
+    sym, name = who["symbol"], who["name"]
+    short = who.get("short") or name
+    defs = {k["id"]: k for k in block.get("kpis") or []}
+    ids = BANK_KPIS[ask]
+    doc = F._Doc(sym)
+    filed = {k: _filed(row, k)[:KPI_QUARTERS] for k in ids}
+    ends = sorted({c["periodEnd"] for k in ids for c in filed[k] if c.get("periodEnd")}, reverse=True)[:KPI_QUARTERS]
+
+    def put(k: str, c: Mapping[str, Any]) -> str:
+        d = c.get("document") or {}
+        link = f"/filing/{filing_id(d['link'])}/{int(d['page'])}" if d.get("link") and d.get("page") else f"/stocks/{sym}"
+        src = doc.source(f"{name}, {d.get('kind') or 'company filing'}", link=link, date=d.get("filed"), page=int(d["page"]) if d.get("page") else None)
+        places = len(re.sub(r"[^\d.]", "", str(c.get("valueText") or "")).partition(".")[2])
+        cid = f"{k}.{ends.index(c['periodEnd'])}"
+        return doc.put(cid, D.cell(float(c["value"]), "pct2" if places >= 2 else "pct", f"end of the quarter to {_month_end(c['periodEnd'])}", src))  # type: ignore[return-value]
+    for k in ids:
+        for c in filed[k]:
+            if c.get("periodEnd") in ends:
+                put(k, c)
+    label = {k: (defs.get(k) or {}).get("name") or k for k in ids}
+    label = {k: (v[0].lower() + v[1:] if v[1:2].islower() else v) for k, v in label.items()}     # "capital adequacy ratio (CRAR)", "CASA ratio"
+    gloss = [t for t in (term_of(GLOSSARY_TERM[k]) for k in ids) if t]
+    how = None
+    if gloss:
+        src = doc.source(f"FinLit Glossary: {gloss[0]['term']}", link=f"/glossary#{gloss[0]['id']}")
+        how = {"kind": "howtoread", "text": " ".join(f"{t['term']}: {t['meaning']} {t['why']}" for t in gloss), "source": src}
+    first = ids[0]
+    follow = [f"How much capital does {short} hold above the minimum?" if ask == "casa" else f"What is {F.whose(short)} CASA ratio?",
+              f"What are {F.whose(short)} business segments?"]
+    scope = f"{F.whose(name)} own figures as printed in its filings, quarter by quarter, at each quarter's end; each figure links to its page."
+    if f"{first}.0" not in doc.cells:
+        where = " and ".join(str(x).lower() for x in (defs.get(first) or {}).get("filedIn") or []) or "its filings"
+        v = f"FinLit hasn't read {F.whose(short)} {label[first]} from its filings yet."
+        return _finish("measure", sym, name, doc, v, f"From FinLit's KPI registry for {name}.", [
+            {"kind": "nothold", "text": f"A bank prints its {label[first]} in its {where}."}, how], follow)
+    when = _month_end(ends[0])
+    year_ago = next((i for i, e in enumerate(ends) if e[:4] == str(int(ends[0][:4]) - 1) and e[5:] == ends[0][5:]), None)
+    rows = []
+    for i, e in enumerate(ends):
+        doc.put(f"q.{i}", D.cell(f"Quarter to {_month_end(e)}", "text", "quarter", doc.cells[next(f"{k}.{i}" for k in ids if f"{k}.{i}" in doc.cells)]["source"]))
+        rows.append({"cells": {"q": {"cell": f"q.{i}"}, **{k: ({"cell": f"{k}.{i}"} if f"{k}.{i}" in doc.cells else {"blank": "not read"}) for k in ids}}})
+    table = {"kind": "table", "title": f"{F.whose(short)} {' and '.join(label[k] for k in ids)}, quarter by quarter", "rows": rows,
+             "columns": [{"key": "q", "label": "Quarter", "type": "text", "priority": 1},
+                         *[{"key": k, "label": label[k], "type": "percent", "priority": 1} for k in ids]]}
+    blocks: List[Optional[Dict[str, Any]]] = [table]
+    if ask == "casa":
+        v = f"{F.whose(short)} CASA ratio was {{casa.0}} at the end of {when}" + (f", against {{casa.{year_ago}}} a year earlier." if year_ago is not None else ".")
+        blocks.append(how)
+    else:
+        v = f"{F.whose(short)} capital adequacy ratio (CRAR) was {{car.0}} at the end of {when}" + (", and its CET1 ratio {cet1.0}." if "cet1.0" in doc.cells else ".")
+        m = GLOSSARY_MIN.search(str((term_of(GLOSSARY_TERM["car"]) or {}).get("how") or ""))
+        if m and "car.0" in doc.cells and block.get("basicIndustry") in MIN_BANKS:
+            t = term_of(GLOSSARY_TERM["car"]) or {}
+            gsrc = doc.source(f"FinLit Glossary: {t.get('term')}", link=f"/glossary#{t.get('id')}")
+            doc.put("min.car", D.cell(float(m.group(1)), "pct", "RBI's minimum for most banks, buffers included, as the FinLit Glossary gives it", gsrc))
+            doc.cells["gap.car"] = D.derive("difference", "the CRAR less the minimum the Glossary gives, a plain subtraction", ["car.0", "min.car"], doc.cells, "pp",
+                                            f"end of the quarter to {when}")
+            items = [{"claim": "CRAR {car.0}: about {gap.car} above the minimum of about {min.car}.",
+                      "meaning": "RBI's minimum for most banks, buffers included, as the FinLit Glossary gives it; a plain subtraction."}]
+            if "cet1.0" in doc.cells:
+                items.append({"claim": "CET1 {cet1.0}: FinLit's Glossary holds no CET1 minimum.", "meaning": "So how far it is above its minimum is not worked out here."})
+                blocks.append({"kind": "points", "title": "Against the minimum", "items": items})
+            else:
+                blocks.append({"kind": "points", "title": "Against the minimum", "items": items + [{"claim": "CET1: not read from its filings for this quarter."}]})
+        else:
+            why = ("a small finance or payments bank has a minimum of its own, which FinLit doesn't hold" if block.get("basicIndustry") not in MIN_BANKS
+                   else "FinLit's Glossary doesn't hold it")
+            blocks.append({"kind": "nothold", "text": f"The minimum {short} must hold: {why}, so FinLit doesn't work out how far above it the bank is."})
+        blocks.append(how)
+    return _finish("measure", sym, name, doc, v, scope, blocks, follow)
+
+
 # ------------------------------------------------------------------------------------------------ which answer a question asks for
 _VIEW = re.compile(r"\bwhy\b|\bshould\b|\bbuy\b(?! back)|\bsell\b(?!ing)|\bgood\b|\bbad\b|\bsafe\b|\bworth (?:buying|it)\b|\bforecast\w*\b|\btarget\b|"
                    r"\bwhat (?:is|are) an?\b|\bmean(?:s|ing)?\b|\bdefin\w*\b", re.I)
@@ -1187,6 +1290,12 @@ def asked(question: str) -> Optional[str]:
         pass
     if _DEFINE.match(q) or _GENERAL.search(q) or _HOW_DONE.search(q):             # a term, a rule, a market or a fund: not one company's figure
         return None
+    if CASA.search(q) or CAPITAL.search(q):                # a bank's own ratio: "why does it matter" is how it is read (the Glossary answers it)
+        from .pagecards import KPI_WHY
+        rest = KPI_WHY.sub(" ", q.lower())
+        if _VIEW.search(rest) or _RANKS.search(rest):
+            return None
+        return "casa" if CASA.search(q) else "capital"
     if FLAGS.search(q):
         return "redflags"
     if INSIDERS.search(q) and not re.search(r"\bshould\b|\bwhy\b", q, re.I):          # "did the promoters buy": what was filed, not a view
@@ -1224,6 +1333,8 @@ def answer(who: Mapping[str, Any], ask: str, question: str, tier: str, today: An
         return redflags(who, question, tier)
     if ask == "risks":
         return risks(who, question)
+    if ask in BANK_KPIS:
+        return bank_kpis(who, ask, question)
     if ask in ASKS:
         return words(who, ask, question)
     return None

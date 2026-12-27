@@ -275,13 +275,13 @@ def test_institutions_say_mutual_funds_are_inside_the_indian_institutions():
     assert "Mutual funds" not in D.to_text(plain)
 
 
-def test_each_of_the_thirteen_bank_questions_finds_its_answer():
+def test_each_of_the_fifteen_bank_questions_finds_its_answer():
     import json
     import pathlib
     bank = {q["id"]: q["question"] for q in json.loads((pathlib.Path(AF.__file__).parent / "qbank.json").read_text())["questions"]}
     want = {"COM-02": "mix", "COM-05": "share", "COM-19": "contingent", "COM-25": "management", "COM-26": "pay", "COM-27": "related_parties",
             "COM-28": "auditor", "COM-31": "institutions", "COM-32": "insiders", "COM-37": "dates", "COM-41": "risks", "COM-43": "volatility",
-            "COM-44": "redflags"}
+            "COM-44": "redflags", "BNK-08": "casa", "BNK-09": "capital"}
     assert {k: AF.asked(bank[k]) for k in want} == want
     for q in ("Should I buy Reliance?", "What is market share?", "Why did the share price fall?", "What is a record date?"):
         assert AF.asked(q) is None, q
@@ -726,3 +726,93 @@ def test_its_risks_and_a_plan_line_for_every_paid_plan():
     free = AF.volatility(_co(stock=STOCK, stats=STATS, prism=PRISM), Q43, "basic")
     plans = {b["plan"]: b["text"] for b in free["blocks"] if b["kind"] == "plan"}
     assert D.validate(free) == [] and "every paid plan" in plans["silver"] and "Gold" in plans["gold"]
+
+
+# ------------------------------------------------------------------------------------------------ BNK-08, BNK-09: a bank's CASA ratio and capital
+def _kcell(kpi, end, v, text, kind="Investor presentation", filed="2026-10-18", page=12):
+    from finlit.kpireg import service as KS
+    from datetime import date as _d
+    return {"quarter": KS.quarter_label(_d.fromisoformat(end)), "periodEnd": end, "kpi": kpi, "status": "filed", "value": v, "valueText": text,
+            "document": {"kind": kind, "filed": filed, "page": page, "link": f"https://example.org/{kind[:7].lower()}-{end}.pdf"}}      # one filing, all its ratios
+
+
+def _kblock(kpis, basic="Private Sector Bank", industry="Banks"):
+    from finlit.kpireg import registry as R
+    return {"symbol": "HDFCBANK", "industry": industry, "basicIndustry": basic, "kpis": R.public(R.find("banks")[0])["kpis"],
+            "company": {"symbol": "HDFCBANK", "name": "HDFC Bank Ltd", "kpis": kpis}}
+
+
+CASA_CELLS = [_kcell("casa", "2026-09-30", 34.1, "34.1%"), _kcell("casa", "2026-06-30", 35.0, "35.0%", filed="2026-07-19", page=11),
+              {"quarter": "Q4 FY26", "periodEnd": "2026-03-31", "kpi": "casa", "status": "not_filed", "value": None, "reason": "no_document"},
+              _kcell("casa", "2025-12-31", 36.2, "36.2%", filed="2026-01-17", page=10), _kcell("casa", "2025-09-30", 37.0, "37.0%", filed="2025-10-18", page=9)]
+CAP = {"car": [_kcell("car", "2026-09-30", 19.62, "19.62%", kind="Results filing", page=7), _kcell("car", "2026-06-30", 19.88, "19.88%", kind="Results filing", filed="2026-07-19", page=7)],
+       "cet1": [_kcell("cet1", "2026-09-30", 17.37, "17.37%", kind="Results filing", page=7), _kcell("cet1", "2026-06-30", 17.12, "17.12%", kind="Results filing", filed="2026-07-19", page=7)]}
+
+
+def _bank(kpis, **kw):
+    return {"symbol": "HDFCBANK", "name": "HDFC Bank", "short": "HDFC Bank", "kpi": _kblock(kpis, **kw)}
+
+
+def test_bnk08_the_casa_ratio_from_its_own_filings_and_how_it_is_read():
+    from finlit.ask.figcheck import filing_id
+    doc = AF.answer(_bank({"casa": CASA_CELLS}), "casa", "What is the bank's CASA ratio, and why does it matter?", "basic", date(2026, 12, 27))
+    assert D.validate(doc) == []
+    text = D.to_text(doc)
+    assert text.startswith("HDFC Bank's CASA ratio was 34.1% at the end of Sep 2026, against 37.0% a year earlier.")
+    assert "| Quarter to Sep 2026 | 34.1% |" in text and "| Quarter to Dec 2025 | 36.2% |" in text and "Mar 2026" not in text   # a quarter not read is left out
+    assert "CASA ratio: Current-account and savings-account deposits as a share of a bank's total deposits. These deposits pay little interest" in text
+    src = {s["id"]: s for b in doc["blocks"] if b["kind"] == "sources" for s in b["items"]}
+    first = src[doc["cells"]["casa.0"]["source"]]
+    assert first["link"] == f"/filing/{filing_id('https://example.org/investo-2026-09-30.pdf')}/12" and first["page"] == 12 and first["name"] == "HDFC Bank, Investor presentation"
+    assert "How much capital does HDFC Bank hold above the minimum?" in [i["text"] for b in doc["blocks"] if b["kind"] == "followups" for i in b["items"]]
+
+
+def test_bnk09_capital_against_the_minimum_the_glossary_gives():
+    doc = AF.answer(_bank(CAP), "capital", "How much capital does the bank hold above the minimum (CRAR, CET1)?", "basic", date(2026, 12, 27))
+    assert D.validate(doc) == []
+    text = D.to_text(doc)
+    assert text.startswith("HDFC Bank's capital adequacy ratio (CRAR) was 19.62% at the end of Sep 2026, and its CET1 ratio 17.37%.")
+    assert "CRAR 19.62%: about 8.1 percentage points above the minimum of about 11.5%." in text           # never more exact than the Glossary
+    assert "CET1 17.37%: FinLit's Glossary holds no CET1 minimum." in text
+    assert doc["cells"]["gap.car"]["derived"]["inputs"] == ["car.0", "min.car"]
+    assert doc["cells"]["car.0"]["source"] == doc["cells"]["cet1.0"]["source"]                           # one filing, one source
+    assert "HDFC Bank's capital adequacy ratio (CRAR) and CET1 ratio, quarter by quarter" in text
+
+
+def test_bnk09_a_small_finance_bank_gets_no_borrowed_minimum():
+    text = D.to_text(AF.answer(_bank(CAP, basic="Other Bank"), "capital", "What is the bank's CRAR?", "basic", date(2026, 12, 27)))
+    assert "a small finance or payments bank has a minimum of its own, which FinLit doesn't hold, so FinLit doesn't work out how far above it" in text
+    assert "11.5" not in text
+
+
+def test_a_bank_ratio_not_read_says_so_and_a_company_not_a_bank_gets_no_document():
+    blank = [{"quarter": "Q2 FY27", "periodEnd": "2026-09-30", "kpi": "casa", "status": "not_filed", "value": None, "reason": "pending"}]
+    doc = AF.answer(_bank({"casa": blank}), "casa", "What is HDFC Bank's CASA ratio?", "basic", date(2026, 12, 27))
+    assert D.validate(doc) == [] and D.to_text(doc).startswith("FinLit hasn't read HDFC Bank's CASA ratio from its filings yet.")
+    assert AF.answer(_bank({"casa": CASA_CELLS}, industry="IT"), "casa", "What is its CASA ratio?", "basic", date(2026, 12, 27)) is None
+
+
+@pytest.mark.parametrize("q", ["What is a CASA ratio?", "Which bank has the highest CASA ratio?", "Compare HDFC Bank and ICICI Bank CASA",
+                               "Is HDFC Bank's CRAR safe?", "Which banks hold the most capital?"])
+def test_a_bank_ratio_ranked_defined_or_judged_is_not_one_banks_figure(q):
+    assert AF.asked(q) is None
+
+
+def test_the_send_path_reads_the_registry_block_and_falls_back_without_it(monkeypatch):
+    import asyncio
+
+    from finlit.ask import answersend as S
+    from finlit.kpireg import service as KS
+    seen = []
+
+    async def table(conn, sym, today=None):
+        seen.append(sym)
+        return _kblock(CAP)
+
+    async def one(_gw, sym, *_, **__):
+        return {"symbol": sym, "name": "HDFC Bank", "short": "HDFC Bank"}
+    monkeypatch.setattr(KS, "company_table", table)
+    q = "What is HDFC Bank's CET1 ratio?"
+    doc = asyncio.run(S._facts(None, _Pool([]), ["HDFCBANK"], None, q, "capital", ("free",), "basic", one))
+    assert seen == ["HDFCBANK"] and D.validate(doc) == [] and doc["cells"]["cet1.0"]["value"] == 17.37
+    assert asyncio.run(S._facts(None, None, ["HDFCBANK"], None, q, "capital", ("free",), "basic", one)) is None     # no store: the plain path answers
