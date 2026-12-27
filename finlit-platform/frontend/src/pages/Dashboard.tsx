@@ -61,7 +61,7 @@ import { WatchToday } from "../components/dashboard/Watch";
 import { DxProvider, PaneCtx, SegDd, XSlot, useDashUi } from "../components/dashboard/dx";
 import { useMfPortfolio } from "../lib/mfPortfolio";
 import { useEtfPortfolio } from "../lib/etfPortfolio";
-import { PLAN_FOR_PORTFOLIO } from "../lib/planGates";
+import { PLAN_FOR_PORTFOLIO, PLAN_FOR_WATCHLIST } from "../lib/planGates";
 import { SetupChip, useSetup } from "../components/dashboard/Setup";
 import { DashCardsProvider } from "../components/dashboard/DashCards";
 import { ShowingBar } from "../components/dashboard/ShowingBar";
@@ -137,7 +137,7 @@ export function Dashboard() {
   const oneYear = useMemo(() => new Map(rows.map((r) => [r.symbol, r.return_1y ?? null])), [rows]);   // task #135: the 1 year column
   const names = useMemo(() => new Map(rows.map((r) => [r.symbol, r.name])), [rows]);
   const symbols = useMemo(() => followed.map((f) => f.symbol), [followed]);
-  const setup = useSetup(followed.length, p.palette, plan);
+  const setup = useSetup(followed.length, p.palette, has(PLAN_FOR_WATCHLIST));
   const [ui, setUi] = useDashUi();
   // task #616 (pack 00): the member's layout (saved with the account), one section shown alone, and the first-visit tour
   const L = p.dashLayout;
