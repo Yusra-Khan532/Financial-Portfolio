@@ -21,7 +21,7 @@ B7, 27 Dec 2026, for WRITER and the coordinator. It gave the 623 run in `measure
 11. Train 39: `git fetch origin refs/pull/2210/head`, then merge its first parent, 85cde720b. That is the train 39 tree; 118007ca3 is #2210's head.
 12. `origin/claude/answer-general` at c6a910662 (WRITER's joined head; it already holds general-send 774914d60).
 
-Train 40 stays out: it is local to TRAIN4. `claude/learn-faq-rows-2` was not pushed at the time.
+Train 40 stays out: it is local to TRAIN4. `claude/learn-faq-rows-2` (#2864, head 1cdb61f89, stacked on faq-rows-1; ALT-12, BND-19, REG-08, BND-16, CBK-13, PRT-04, PRT-18) came after the run: in a rebuild merge it after step 6; not tried here, so any conflicts are unknown. Batch 3 follows on `claude/learn-faq-rows-3`.
 
 ## Conflict choices (made in this tree only)
 
