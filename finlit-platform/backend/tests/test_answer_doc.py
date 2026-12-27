@@ -140,3 +140,13 @@ def test_every_example_passes_the_contract_and_the_schema():
         if f.stem != "schema" and isinstance(doc, dict) and "blocks" in doc:
             assert D.validate(doc) == [], f.stem
             check.validate(doc)
+
+
+def test_a_change_column_names_a_column_that_stands_beside_it():
+    import json
+    from pathlib import Path
+    doc = json.loads((Path(__file__).parents[2] / "docs" / "finlit-ai" / "answer-doc" / "report-bank-owners.json").read_text())
+    cols = next(b for b in doc["blocks"] if b["kind"] == "table")["columns"]
+    assert [c.get("changeOf") for c in cols] == [None, None, "f", None, "d"] and D.validate(doc) == []
+    cols[2]["changeOf"] = "gone"
+    assert any("the change of a column that is not there" in p for p in D.validate(doc))

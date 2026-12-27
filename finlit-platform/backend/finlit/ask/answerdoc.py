@@ -15,6 +15,7 @@ figure, table and chart; whoever writes the words writes only words and names a 
 memory, the graders and older pages, `schema()` is the JSON schema the page checks against. Pure: tested (tests/test_answer_doc.py)."""
 from __future__ import annotations
 
+import functools
 import re
 from datetime import date
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
@@ -24,7 +25,7 @@ TYPES = ("results", "overview", "change", "comparison", "valuation", "sector", "
          "management", "advice", "howto", "figure", "report")
 BLOCKS = ("verdict", "scope", "keyfigures", "table", "bridge", "chart", "points", "twosides", "definition", "timeline", "quote", "howtoread", "watch",
           "nothold", "sources", "followups")
-UNITS = ("inr_cr", "inr", "pct", "pct2", "pp", "pp2", "x", "count", "days", "text")
+UNITS = ("inr_cr", "inr", "pct", "pct2", "pp", "pp2", "pts2", "x", "count", "days", "text")
 COLUMN_TYPES = ("text", "money", "percent", "multiple", "number", "date")
 BASES = ("consolidated", "standalone")
 GOOD = ("up", "down", "none")                 # which way is good for a measure; the page colours a change only for up or down
@@ -35,8 +36,8 @@ MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", 
 MINUS = "\u2212"
 RUPEE = "\u20b9"
 # a figure typed into the words: a digit that is no part of a period (Q2 FY27, Sep 2026, 30 Sep 2026, 2026) or of a name (52-week, 5-year)
-_PERIOD = re.compile(r"\bQ[1-4](?:\s?FY\s?\d{2,4})?\b|\bFY\s?\d{2,4}(?:-\d{2,4})?\b|\b(?:\d{1,2}\s+)?(?:" + "|".join(MONTHS)
-                     + r")[a-z]*\s+(?:19|20)\d{2}\b|\b(?:19|20)\d{2}\b|\b\d{1,2}[- ](?:year|quarter|month|week|day)s?\b|\bNifty (?:(?:Smallcap|Midcap|Next) )?\d+\b", re.I)
+_PERIOD = re.compile(r"\bQ[1-4](?:\s?FY\s?\d{2,4})?\b|\bFY\s?\d{2,4}(?:-\d{2,4})?\b|\b(?:\d{1,2}\s+)?(?:(?:" + "|".join(MONTHS) + r")[a-z]*[\u2013-])?(?:" + "|".join(MONTHS)
+                     + r")[a-z]*\s+(?:19|20)\d{2}\b|\b(?:19|20)\d{2}(?:[\u2013-]\d{2})?\b|\b\d{1,2}[- ](?:year|quarter|month|week|day)s?\b|\bNifty (?:(?:Smallcap|Midcap|Next) )?\d+\b", re.I)
 
 
 def is_private(doc: Any) -> bool:
@@ -56,18 +57,18 @@ def grouped(v: float, places: int) -> str:
 def show(value: Any, unit: str, signed: bool = False, loss: bool = False) -> str:
     """A cell's display text; the only place in an answer document where a number becomes text. `signed`: a change, "+5.6%". `loss`: a profit
     line, where below zero reads "loss of", never a bare minus. "pct2" is a ratio a filing prints to two decimals (net NPA 0.42%), where one
-    decimal would lose the change; every other percentage has one."""
+    decimal would lose the change; every other percentage has one. "pts2" is percentage points under a column head that says so."""
     if unit == "text":
         return " ".join(str(value).split())
     v = float(value)
-    places = {"inr_cr": 0 if abs(v) >= 100 else 1, "inr": 2, "pct": 1, "pct2": 2, "pp": 1, "pp2": 2, "x": 1, "count": 0, "days": 0}[unit]
+    places = {"inr_cr": 0 if abs(v) >= 100 else 1, "inr": 2, "pct": 1, "pct2": 2, "pp": 1, "pp2": 2, "pts2": 2, "x": 1, "count": 0, "days": 0}[unit]
     if unit == "count" and v != int(v):
         places = 1
     n = grouped(v, places)
     if unit == "inr_cr":                                   # "₹84 crore": a decimal only when it says something
         n = n.removesuffix(".0")
     zero = not re.search(r"[1-9]", n)
-    body = {"inr_cr": f"{RUPEE}{n} crore", "inr": f"{RUPEE}{n}", "pct": f"{n}%", "pct2": f"{n}%", "pp": f"{n} percentage points", "pp2": f"{n} percentage points", "x": f"{n} times",
+    body = {"inr_cr": f"{RUPEE}{n} crore", "inr": f"{RUPEE}{n}", "pct": f"{n}%", "pct2": f"{n}%", "pp": f"{n} percentage points", "pp2": f"{n} percentage points", "pts2": n, "x": f"{n} times",
             "count": n, "days": f"{n} days"}[unit]
     if zero:
         return "nil" if unit == "inr_cr" else body
@@ -181,6 +182,44 @@ def said(text: Any, cells: Dict[str, Any]) -> str:
     return REF.sub(lambda m: str((cells.get(m.group(1)) or {}).get("display", m.group(0))), str(text or ""))
 
 
+CLAIM = 90                                                  # the most characters a point's claim may have as shown: it is drawn bold, the rest is its meaning
+_BREAKS = (r"; ", r", but ", r", while ", r", so ", r", and (?=its |the |a |net |operating |sales |revenue |profit )", r": ", r", (?=although |though |after )", r" and (?=its )", r" while ")
+
+
+def claimed(text: str, cells: Dict[str, Any], lead: str = "How FinLit's report puts it") -> Dict[str, str]:
+    """A sentence as a point: {claim, meaning?}, the claim short enough to be drawn bold. A long one is parted where a new clause begins, words and
+    figures unchanged; one that cannot be parted stands whole as the meaning under `lead`."""
+    text = text.strip()
+    if len(said(text, cells)) <= CLAIM:
+        return {"claim": text}
+    for rx in _BREAKS:
+        for m in re.finditer(rx, text):
+            head, rest = text[:m.start()].rstrip(" ,;:"), text[m.end():].strip()
+            if 20 <= len(said(head, cells)) < CLAIM and len(rest.split()) >= 3 and head.count("(") == head.count(")") and not re.search(r"\b(?:In|From|After|When|While|If|As) [^,]*$", head):
+                return {"claim": head + ".", "meaning": ("So " + rest) if rx == r", so " else rest[0].upper() + rest[1:]}
+    return {"claim": lead + ".", "meaning": text}
+
+
+def short_claims(blocks: Sequence[Any], cells: Dict[str, Any]) -> None:
+    """Each point whose claim is too long to be drawn bold, parted in place; what it had as its meaning follows."""
+    for b in blocks:
+        for x in (b.get("items") or []) if isinstance(b, dict) and b.get("kind") == "points" else []:
+            if len(said(x.get("claim"), cells)) > CLAIM:
+                got = claimed(str(x["claim"]), cells, "What the figures say")
+                x["claim"], x["meaning"] = got["claim"], " ".join(t for t in (got.get("meaning"), x.get("meaning")) if t)
+
+
+def finished(make: Any) -> Any:
+    """A filler whose document leaves with every point's claim short enough to be drawn bold."""
+    @functools.wraps(make)
+    def made(*a: Any, **kw: Any) -> Any:
+        doc = make(*a, **kw)
+        if isinstance(doc, dict):
+            short_claims(doc.get("blocks") or [], doc.get("cells") or {})
+        return doc
+    return made
+
+
 def typed_figure(text: Any) -> Optional[str]:
     """The first figure typed into the words instead of named by its cell, or None. Periods and dates are no figures."""
     left = _PERIOD.sub(" ", REF.sub(" ", str(text or "")))
@@ -241,6 +280,8 @@ def _check_table(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[str
             p.append(f"table column {c.get('key')}: unknown type {c.get('type')}")
         if not str(c.get("key") or "").strip() or not str(c.get("label") or "").strip():
             p.append(f"table column {c.get('key')}: no key or no label (the page leaves such a table out)")
+        if c.get("changeOf") is not None and (c["changeOf"] not in keys or c["changeOf"] == c.get("key")):
+            p.append(f"table column {c.get('key')}: the change of a column that is not there")
         if not isinstance(c.get("priority"), int):
             p.append(f"table column {c.get('key')}: no priority")
     for i, r in enumerate(rows):
@@ -324,6 +365,8 @@ def _check_points(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[st
     for i, x in enumerate(b.get("items") or []):
         if len(re.findall(r"[A-Za-z]{2,}", REF.sub(" ", str(x.get("claim") or "")))) < 3:
             p.append(f"points {i + 1}: only a figure, no claim")
+        if len(said(x.get("claim"), cells)) > CLAIM:
+            p.append(f"points {i + 1}: a claim of {len(said(x.get('claim'), cells))} characters, at most {CLAIM}: the rest is its meaning")
     return p
 
 
@@ -395,12 +438,17 @@ def with_sources(doc: Any) -> Any:
     all of them. A block whose words are FinLit's own explanation and rest on no source has none."""
     if not isinstance(doc, dict):
         return doc
+    short_claims(doc.get("blocks") or [], doc.get("cells") or {})
     order = [x["id"] for b in doc.get("blocks") or [] if b.get("kind") == "sources" for x in b.get("items") or []]
     for b in doc.get("blocks") or []:
         if b.get("kind") not in ("sources", "followups"):
             held = {*_block_sources(b, doc.get("cells") or {}), *(b.get("sources") or [])}
             if held:
                 b["sources"] = [i for i in order if i in held]
+            if b.get("kind") not in ("howtoread", "definition", "chart"):          # one place for a block's sources
+                b.pop("source", None)
+            for x in b.get("items") or [] if b.get("kind") == "watch" else []:
+                x.pop("source", None)
     return doc
 
 
@@ -566,7 +614,7 @@ def schema() -> Dict[str, Any]:
     ref = {"type": "string", "pattern": CELL_ID.pattern}
     side = obj(["title", "points"], title=text, points=arr(text, 0, 4), emptyWhy=text)
     value = {"oneOf": [obj(["cell"], cell=ref), obj(["text"], text=text), obj(["blank"], blank=text)]}
-    column = obj(["key", "label", "type", "priority"], key=text, label=text, type={"enum": list(COLUMN_TYPES)}, unit=text,
+    column = obj(["key", "label", "type", "priority"], key=text, label=text, type={"enum": list(COLUMN_TYPES)}, unit=text, changeOf=text,
                  priority={"type": "integer", "minimum": 1})
     series = obj(["name", "values"], name=text, values={"type": "array", "items": {"type": ["number", "null"]}}, loss={"type": "boolean"})
     blocks = [

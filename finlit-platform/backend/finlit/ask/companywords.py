@@ -295,6 +295,22 @@ def behind(words: Any, end: Any, topics: Sequence[str] = ("profit", "sales"), mo
     return out[:most]
 
 
+_AFTER = (re.compile(r"\bnet profit\b(?:[^.;]|\.(?=\d))*?\b(rose|grew|jumped|fell|dropped|declined)\b(?:[^.;]|\.(?=\d))*?\b(after (?:[^.;,]|[.,](?=\d))+)", re.I), re.compile(r"\bmade a (loss) (after (?:[^.;,]|[.,](?=\d))+)", re.I))
+
+
+def cause(doc: Any, words: Any, end: Any, went: str, stem: str = "why") -> str:
+    """What a report says the quarter's net profit came after, as words that follow the result in the same sentence: "after a smaller fair-value
+    gain on its stake than a year earlier". `went`: "up", "down" or "loss", as FinLit's own figure has it; '' when no report says one that way."""
+    for w in behind(words, end, ("profit",), 3):
+        for rx in _AFTER:
+            m = rx.search(w["text"])
+            if m and {"rose": "up", "grew": "up", "jumped": "up", "loss": "loss"}.get(m[1].lower(), "down") == went and len(m[2].split()) <= 20:
+                told = carried(doc, {**w, "text": m[2]}, f"{stem}.")
+                if told:
+                    return told
+    return ""
+
+
 def risks(words: Any, most: int = 2) -> List[Dict[str, Any]]:
     """What the report's risk section says of this company by name, newest quarter's first."""
     held = [w for w in (words or {}).get("said") or [] if w["section"] == "risk" and not D.CAUSAL.search(w["text"]) and not re.search(r"\bmost exposed\b|\bnot exposed\b|\bless so\b|\bmoved less\b", w["text"]) and len(w["text"].split()) <= 34]
@@ -328,23 +344,48 @@ def told(doc: Any, title: str, held: Sequence[Tuple[str, Dict[str, Any]]], stem:
     for n, (who, w) in enumerate(held):
         line = carried(doc, w, f"{stem}{n}.")
         if line:
-            items.append({"claim": f"{who}: {line}" if who and not w["text"].startswith(who.split()[0]) else line, "about": "report", "source": sourced(doc, w)})
+            whole = f"{who}: {line}" if who and not w["text"].startswith(who.split()[0]) else line
+            items.append({"line": whole, **D.claimed(whole, doc.cells, f"{who}, in FinLit's report" if who else "How FinLit's report puts it"), "about": "report", "source": sourced(doc, w)})
     if not items:
         return None
     if len(items) == 1:
-        return {"kind": "howtoread", "title": title, "text": items[0]["claim"], "source": items[0]["source"]}
-    return {"kind": "points", "title": title, "items": items}
+        return {"kind": "howtoread", "title": title, "text": items[0]["line"], "source": items[0]["source"]}
+    if len({i["claim"] for i in items}) < len(items):      # the same lead twice says nothing
+        for n, i in enumerate(items):
+            if any(o["claim"] == i["claim"] for o in items[:n]):
+                i["claim"] = "The same report adds." if [o["source"] for o in items[:n]] == [i["source"]] * n else "Another of its reports adds."
+    return {"kind": "points", "title": title, "items": [{k: v for k, v in i.items() if k != "line"} for i in items]}
+
+
+_DATED = re.compile(r"\bFY\s?\d|\b(?:19|20)\d\d\b", re.I)
+
+
+def _when(words: str, a: int, z: int, period: str) -> str:
+    """The period the figure at words[a:z] belongs to: the one it is tied to ("22.0% in Jul-Sep 2026"), else the last one named before it, else the
+    sentence's own. A figure given only as the earlier one of a pair says so, and never carries the later one's date."""
+    dates = [m for m in D._PERIOD.finditer(words) if _DATED.search(m.group(0))]
+    own = next((m for m in dates if m.start() >= z and re.fullmatch(r"\)?,? (?:(?:in|for|at|on|by|of|during|at the end of) )?(?:the )?", words[z:m.start()])), None)
+    if own:
+        return own.group(0)
+    past = [m for m in dates if m.end() <= a and not re.match(r"\d{1,2}\s", m.group(0))]
+    base = past[-1].group(0) if past else period
+    if re.match(r"\)? (?:a year (?:earlier|before|ago)|the year before)\b", words[z:]):
+        return f"a year before {base}"
+    if re.search(r"\b(?:from|against|down from|up from) $", words[:a]):
+        return f"the earlier figure beside {base}"
+    return base
 
 
 def as_cells(doc: Any, words: str, period: str, src: str, stem: str) -> str:
-    """A sentence with each figure in it made a cell, as printed; '' when a figure is left over."""
+    """A sentence with each figure in it made a cell, as printed, on its own period; '' when a figure is left over."""
     keep: List[str] = []
     text = D._PERIOD.sub(lambda m: keep.append(m.group(0)) or f"\x00{chr(0xE000 + len(keep) - 1)}\x00", words)
     made: Dict[str, Any] = {}
+    spans = [m.span() for m in _FIGURE.finditer(D._PERIOD.sub(lambda m: "\x00" * len(m.group(0)), words))]          # the same figures, where they stand in the sentence
 
     def cell(m: "re.Match[str]") -> str:
         cid = f"{stem}{len(made)}"
-        made[cid] = D.cell(re.sub(r"\bCr\b", "crore", m.group(0)), "text", period, src)
+        made[cid] = D.cell(re.sub(r"\bCr\b", "crore", m.group(0)), "text", _when(words, *spans[len(made)], period), src)
         return "{" + cid + "}"
     text = _FIGURE.sub(cell, text)
     text = re.sub("\x00(.)\x00", lambda m: keep[ord(m.group(1)) - 0xE000], text)

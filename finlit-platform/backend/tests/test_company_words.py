@@ -73,7 +73,7 @@ def test_an_answer_with_the_reports_words_is_sound(sym, make):
 
 def test_the_overview_opens_with_what_it_does_and_closes_line_one_with_the_quarter_and_its_largest_part():
     doc = A.overview(who("DIXON", words=W.company_words("DIXON", ALL)))
-    assert first(doc).startswith("Dixon makes smartphones") and first(doc).endswith("fell 48.7% on a year earlier: lower other income took away \u20b9427 crore.")
+    assert first(doc).startswith("Dixon makes smartphones") and first(doc).endswith("fell 48.7% on a year earlier, after a smaller fair-value gain on its Aditya Infotech stake than a year earlier.")
     assert "hold the largest part" not in D.to_text(doc)
     risks = " ".join(D.said(p, doc["cells"]) for p in block(doc, "twosides")["right"]["points"])
     assert "Dixon's operating margin was 2.7%" in risks and "other income" not in risks
@@ -133,3 +133,26 @@ def test_every_sentence_given_to_a_free_member_stands_in_a_free_section(sym):
     got = W.company_words(sym)
     for w in [*got["said"], *got["beside"]] + ([got["does"]] if got["does"] else []):
         assert any(s["access"] == "free" and w["text"] in " ".join(W._split(W._flat(s["body_html"]))) for d in W.reports_of(sym) for s in W.pack.doc(d, "full")["sections"] if s["key"] == w["section"])
+
+
+@pytest.mark.parametrize("sym, went, said", [
+    ("DIXON", "down", "after a smaller fair-value gain on its Aditya Infotech stake than a year earlier"), ("DIXON", "up", ""), ("TMPV", "loss", "after {why.0} of exceptional charges at JLR"),
+    ("SUNPHARMA", "down", "after a {why.0} one-time loss"), ("MARUTI", "down", "")])
+def test_the_reason_a_report_gives_for_the_quarter_follows_the_result(sym, went, said):
+    from finlit.ask import answerfill, companywords
+    doc = answerfill._Doc(sym)
+    assert companywords.cause(doc, companywords.company_words(sym, ("free", "paid")), "2026-09-30", went) == said
+    assert companywords.cause(doc, companywords.company_words(sym, ("free", "paid")), "2026-06-30", went) == ""
+
+
+@pytest.mark.parametrize("words, want", [
+    ("Oct\u2013Dec 2026 results: margins after 22.0% in Jul\u2013Sep 2026; order books follow.", {"22.0%": "Jul\u2013Sep 2026"}),
+    ("Union Budget 2027-28: defence capital spending sets orders for years.", {}),
+    ("Revenue fell to \u20b91,559.9 Cr in FY26 from \u20b91,722.6 Cr.", {"\u20b91,559.9 crore": "FY26", "\u20b91,722.6 crore": "the earlier figure beside FY26"}),
+    ("In Jul\u2013Sep 2026 its margin was 25.7%, against 27.3% a year earlier.", {"25.7%": "Jul\u2013Sep 2026", "27.3%": "a year before Jul\u2013Sep 2026"}),
+    ("Growth ran between 0.6% and 2.8% among the four largest.", {"0.6%": "Q", "2.8%": "Q"})])
+def test_a_figure_carried_from_a_report_keeps_its_own_period_and_a_year_is_never_a_figure(words, want):
+    from finlit.ask import answerfill as F
+    doc = F._Doc("X")
+    said = W.as_cells(doc, words, "Q", doc.source("FinLit Learn"), "t.")
+    assert said and {c["display"]: c["period"] for c in doc.cells.values()} == want

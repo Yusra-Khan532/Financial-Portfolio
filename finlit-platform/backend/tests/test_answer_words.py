@@ -52,3 +52,18 @@ def test_the_evidence_is_the_sentences_the_document_holds_and_a_line_may_name_on
     assert refused == [] and out["blocks"][0]["text"] == "Net profit fell {np.by}."
     assert "evidence" in W.fill(doc, [{"slot": slot, "text": "Net profit fell {np.by} [e9]."}])[1][0]["why"]
     assert W.evidence({**doc, "private": True}) == [] and len(W.evidence(A.lately(who("ETERNAL"), "2026-12-27"))) == 2 and D.validate(doc) == []
+
+
+def test_a_writer_that_cites_by_id_gets_every_figure_every_sentence_and_their_sources():
+    """The form agreed with the writer's side (#2724): figures by cell id, sentences by evidence id, and the badges both lead to."""
+    from finlit.ask import answersector
+    doc = answersector.sector("Explain the banking sector", ("free", "paid"))
+    held = W.facts(doc)
+    assert set(held) == set(doc["cells"]) and all({"value", "display", "unit", "period", "basis", "source", "measure", "company"} <= set(f) for f in held.values())
+    lines = W.evidence(doc)
+    assert lines and [e["id"] for e in lines] == [f"e{i + 1}" for i in range(len(lines))] and {e["kind"] for e in lines} == {"finlit"} and not any("{" in e["text"] for e in lines)
+    cid = next(iter(held))
+    ids = [s["id"] for s in next(b for b in doc["blocks"] if b["kind"] == "sources")["items"]]
+    got = W.badges(doc, f"Loans grew {{{cid}}} [e1].")
+    assert set(got) == {held[cid]["source"], lines[0]["source"]} and got == [i for i in ids if i in got] and W.badges(doc, "No figure here.") == []
+    assert W.facts({**doc, "private": True}) == {} and W.evidence({**doc, "private": True}) == []

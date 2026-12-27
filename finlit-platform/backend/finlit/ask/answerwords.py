@@ -122,17 +122,45 @@ def _facts(doc: Dict[str, Any], cid: str, sources: Dict[str, Dict[str, Any]]) ->
     return out
 
 
-def evidence(doc: Dict[str, Any]) -> List[Dict[str, str]]:
-    """The sentences the document holds that a line may rest on; none for a private document."""
+def evidence(doc: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """The sentences the document holds that a line may rest on, each under its id ("e1", ...): a company's own words and its filings ("filing"),
+    then the sentences of FinLit's own reports ("finlit"), also where they are drawn as points or as a paragraph; `cells` are the figures inside
+    one, by id. None for a private document."""
     if D.is_private(doc):
         return []
     sources, out = _sources(doc), []
+    cells = doc.get("cells") or {}
+
+    def add(text: str, source: str, kind: str, about: Any = None) -> None:
+        ids = list(dict.fromkeys(D.refs(text)))
+        out.append({"id": f"e{len(out) + 1}", "text": D.said(text, cells), "source": source, "company": _company(doc, sources.get(source)), "kind": kind,
+                    **({"cells": ids} if ids else {}), **({"about": about} if about else {})})
     for b in doc["blocks"]:
         for x in b["items"] if b["kind"] in ("quote", "timeline") else []:
-            s = sources.get(x["source"])
-            said = x["text"] if b["kind"] == "quote" else x["what"]
-            out.append({"id": f"e{len(out) + 1}", "text": said, "source": x["source"], "company": _company(doc, s), **({"about": x["about"]} if x.get("about") else {})})
+            add(x["text"] if b["kind"] == "quote" else x["what"], x["source"], "filing", x.get("about"))
+    for b in doc["blocks"]:
+        for x in b["items"] if b["kind"] == "points" else [b] if b["kind"] in ("howtoread", "definition") else []:
+            if str((sources.get(x.get("source")) or {}).get("link") or "").startswith("/learn/"):
+                add(" ".join(str(x[k]) for k in ("claim", "text", "meaning") if x.get(k)), x["source"], "finlit")
     return out
+
+
+def facts(doc: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
+    """Every figure of the document by its cell id, for a writer that names figures by id: {value, display, unit, period, measure, company, basis,
+    source}, also those inside points and paragraphs. Nothing for a private document."""
+    if D.is_private(doc):
+        return {}
+    sources = _sources(doc)
+    return {cid: {**{k: c.get(k) for k in ("value", "display", "unit", "period", "basis", "source")}, "measure": _measure(cid), "company": _company(doc, sources.get(c.get("source"))),
+                  **({"derived": c["derived"]} if c.get("derived") else {})} for cid, c in (doc.get("cells") or {}).items()}
+
+
+def badges(doc: Dict[str, Any], text: str) -> List[str]:
+    """The ids of the sources a written line rests on, in the order of the document's list: those of its "{cell}" figures, of the figures they
+    were worked out from, and of the "[eN]" sentences it names."""
+    named = {e["id"]: e["source"] for e in evidence(doc)}
+    held = {*D._block_sources({"kind": "verdict", "text": text}, doc.get("cells") or {}), *(named[i] for i in re.findall(r"\[(e\d+)\]", text or "") if i in named)}
+    return [i for i in _sources(doc) if i in held]
 
 
 def requests(doc: Dict[str, Any], question: str = "") -> List[Dict[str, Any]]:
