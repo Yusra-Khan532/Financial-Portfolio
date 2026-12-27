@@ -19,7 +19,10 @@ export type Facets = { sectors: Facet[]; caps: CapFacet[]; industries: Facet[]; 
 /** What a filter needs to know about one company: its sector name, market value in rupees crore (null when unknown) and, where known, its NSE industry. */
 export type Sized = { sector: string | null; cap: number | null; industry?: string | null };
 
-const isCompany = (r: SearchRow) => !!r[0] && !r[0].startsWith("^");
+/** A company under its current symbol: an index entry ("^NSEI") is no company, and an old symbol's row is the same company once more (task #932). */
+const isCompany = (idx: SearchIndex | undefined, r: SearchRow) => !!r[0] && !r[0].startsWith("^") && !idx?.was?.[r[0]];
+/** The rows of a list people choose from: without the old symbols. The same array when there are none. */
+export const currentRows = (idx: SearchIndex | undefined): SearchRow[] => (idx?.was ? idx.rows.filter((r) => !idx.was![r[0]]) : idx?.rows ?? []);
 
 /** The size band of a market value in crore, or null when it is not known. */
 export const bandOf = (crore: number | null | undefined): CapBucket | null => (crore != null && crore > 0 ? capBucket(crore) : null);
@@ -73,19 +76,19 @@ const facetCache = new WeakMap<SearchIndex, Facets>();
 export function indexFacets(idx: SearchIndex | undefined): Facets {
   if (!idx) return facetsOf([]);
   let f = facetCache.get(idx);
-  if (!f) { f = facetsOf(idx.rows.flatMap((r, i) => (isCompany(r) ? [{ sector: sectorAt(idx, i), cap: idx.mc?.[i] ?? null, industry: industryAt(idx, i) }] : []))); facetCache.set(idx, f); }
+  if (!f) { f = facetsOf(idx.rows.flatMap((r, i) => (isCompany(idx, r) ? [{ sector: sectorAt(idx, i), cap: idx.mc?.[i] ?? null, industry: industryAt(idx, i) }] : []))); facetCache.set(idx, f); }
   return f;
 }
 
 /** Does index row i pass the filter? */
-export const passes = (idx: SearchIndex | undefined, i: number, f: StockFilter) => passesValues(sectorAt(idx, i), idx?.mc?.[i], f, industryAt(idx, i));
+export const passes = (idx: SearchIndex | undefined, i: number, f: StockFilter) => !idx?.was?.[idx.rows[i][0]] && passesValues(sectorAt(idx, i), idx?.mc?.[i], f, industryAt(idx, i));
 
 /** Index rows that pass the filter, largest market value first (rows when no filter is on: the index itself, untouched). Companies pickers rank on top of this. */
 export function filteredRows(idx: SearchIndex | undefined, f: StockFilter): SearchRow[] {
   const rows = idx?.rows || [];
-  if (!filterOn(f)) return rows;
+  if (!filterOn(f)) return currentRows(idx);
   const at: number[] = [];
-  rows.forEach((r, i) => { if (isCompany(r) && passes(idx, i, f)) at.push(i); });
+  rows.forEach((r, i) => { if (isCompany(idx, r) && passes(idx, i, f)) at.push(i); });
   at.sort((a, b) => (idx?.mc?.[b] || 0) - (idx?.mc?.[a] || 0) || a - b);
   return at.map((i) => rows[i]);
 }
