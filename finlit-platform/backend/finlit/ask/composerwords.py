@@ -1,13 +1,15 @@
 """Our own composer's words for an answer document, place by place (ANSWER-PRESENTATION.md 5.4: "Our composer writes the same fields when the
 writer is off or a line fails its check"). The filler (ask/answerfill.py) leaves a plain line from code in every place; this module replies only
-where it says more: the verdict leads with what the member asked and puts the other side in the same breath, a table row's "What it means"
-reads the measure's own move (for bad loans and costs, up is not stronger), a two-sides point gives the claim, its figure and what it means, and
-a watch item says which figure shows the next change.
+where it says more: the verdict leads with the measure the member asked (when it is not net profit, which the filler's verdict leads with) and
+puts the other side in the same breath, a table row's "What it means" reads an industry measure's own move (for bad loans and costs, up is not
+stronger), and the filler's finding on an industry measure is said with its figures and what the move means. The findings themselves, and every
+figure, are the filler's (ANSWER-FORMAT and B7, 27 Dec 2026: the filler computes, the composer words).
 
     replies(doc, question="") -> [{slot, text}]      slot as answerwords.requests gives it; a figure is "{cell id}", never typed
 
 Every line is checked here before it is offered (answerwords.fill checks it again): the cells it names are the place's own, it is within the
-place's word limit, it types no figure, its direction words agree with the cells beside them, and it carries no advice or judgement word. A line
+place's word limit, it types no figure, its direction words agree with the cells beside them (a quarter-on-quarter cell with the quarter
+before), it carries no signed change inside a sentence and no cause, and no advice or judgement word. A line
 that fails is not offered, so the filler's line stands. First type: the results of a quarter (bank, other company, loss). Pure: tested
 (tests/test_composer_words.py), on invented companies only."""
 from __future__ import annotations
@@ -35,7 +37,7 @@ MEANS: Dict[str, Tuple[str, str]] = {
     "cet1": ("Its core equity cushion against losses is thicker.", "Its core equity cushion against losses is thinner."),
     "roa": ("Each rupee of its assets earned more profit.", "Each rupee of its assets earned less profit."),
     "roe": ("The shareholders' money in it earned more.", "The shareholders' money in it earned less."),
-    "opm": ("More of each rupee of revenue was left after running costs.", "Less of each rupee of revenue was left after running costs."),
+    "opm": ("More of each rupee of sales was left after running costs.", "Less of each rupee of sales was left after running costs."),
 }
 # the measure a question asks for, when the meaning match (#2718) is not there to read it: (pattern, row key), the first that is held wins
 ASKED: Tuple[Tuple[str, str], ...] = (
@@ -125,14 +127,13 @@ def asked_key(d: _Doc, question: str) -> Optional[str]:
 
 
 # ------------------------------------------------------------------------------------------------ the phrases, from the figures
-def moved(d: _Doc, k: str, chg: bool = True) -> Optional[Tuple[str, str]]:
-    """How a row moved, in two parts so a period can go between them, its figures named by their cells: ("rose to {rev.now}", " from
-    {rev.then} a year earlier ({rev.chg})"); a loss: ("made a {np.now}", ", wider than the {np.then} a year earlier"). None when there is
-    nothing to set it against."""
+def moved(d: _Doc, k: str) -> Optional[Tuple[str, str]]:
+    """How a row moved, in two parts so a period can go between them, its figures named by their cells and never a signed change inside the
+    sentence (ANSWER-FORMAT, 27 Dec 2026): ("rose {rev.by} to {rev.now}", ", from {rev.then} a year earlier"); a loss: ("made a {np.now}",
+    ", wider than the {np.then} a year earlier"). None when there is nothing to set it against."""
     a, b = d.pair(k)
     if a is None or b is None:
         return None
-    c = f" ({{{k}.chg}})" if chg and f"{k}.chg" in d.cells and (d.cells[f"{k}.chg"].get("unit") != "text") else ""
     if k in MONEY and (a < 0 or b < 0):
         if k == "eps":
             return None
@@ -140,12 +141,13 @@ def moved(d: _Doc, k: str, chg: bool = True) -> Optional[Tuple[str, str]]:
         if a < 0 and b < 0:
             how = "wider than" if a < b else "narrower than" if a > b else "the same as"
             return (f"{made} {{{k}.now}}", f", {how} the {{{k}.then}} {d.vs}")
-        return (f"turned to {'an operating' if k == 'op' else 'a'} {{{k}.now}}", f" from a profit of {{{k}.then}} {d.vs}") if a < 0 else \
-            (f"turned to {'an operating' if k == 'op' else 'a'} profit of {{{k}.now}}", f" from a {{{k}.then}} {d.vs}")
+        return (f"turned to {'an operating' if k == 'op' else 'a'} {{{k}.now}}", f", from a profit of {{{k}.then}} {d.vs}") if a < 0 else \
+            (f"turned to {'an operating' if k == 'op' else 'a'} profit of {{{k}.now}}", f", from a {{{k}.then}} {d.vs}")
     if a == b:
         return (f"was {{{k}.now}}", f", as {d.vs}")
     verb = ("widened" if a > b else "narrowed") if k in MARGINS else ("rose" if a > b else "fell")
-    return (f"{verb} to {{{k}.now}}", f" from {{{k}.then}} {d.vs}{c}")
+    by = f" {{{k}.by}}" if f"{k}.by" in d.cells else ""
+    return (f"{verb}{by} to {{{k}.now}}", f", from {{{k}.then}} {d.vs}")
 
 
 def _pos(name: str) -> str:
@@ -162,33 +164,28 @@ def _subject(d: _Doc, k: str, own: bool = False, point: bool = False) -> str:
 
 
 def verdict(d: _Doc, question: str = "") -> Optional[str]:
-    """The answer to what was asked, then the other side in the same breath: the measure asked leads (else net profit), and the first line
-    moving the other way follows ("but" / "even though"; after an industry measure, net profit first); when every line moved the same way, a
-    lender's own measure follows with "and"."""
-    lead = asked_key(d, question) or ("np" if d.pair("np")[1] is not None else "rev" if d.pair("rev")[1] is not None else None)
-    if lead is None or not d.period:
+    """The answer to what was asked when the question asks for a measure other than net profit (the filler's verdict leads with net profit
+    and stands otherwise): that measure leads, and net profit, or the first line moving the other way, follows in the same breath."""
+    lead = asked_key(d, question)
+    if lead is None or lead == "np" or not d.period:
         return None
     how = moved(d, lead)
     if how is None:
         return None
-    sep = "," if how[1].startswith(" from") else ""
-    first = f"{_subject(d, lead, own=True)} {how[0]} in the {d.period} quarter{sep}{how[1]}"
+    first = f"{_subject(d, lead, own=True)} {how[0]} in the {d.period} quarter{how[1]}"
     good = d.stronger(lead)
     held = {r["key"] for r in d.rows}
     industry = [r["key"] for r in d.rows if r["key"] not in MONEY and r["key"] != "opm"]
     money = [k for k in ("np", "rev", "op", "opm") if k in held]
-    order = industry + money if lead in MONEY or lead == "opm" else money[:1] + industry + money[1:]
-    order = [k for k in order if k != lead and k not in ("npc", "eps", "exc", "disc")]
+    order = [k for k in money[:1] + industry + money[1:] if k != lead and k not in ("npc", "eps", "exc", "disc")]
     other = next((k for k in order if good is not None and d.stronger(k) is not None and d.stronger(k) != good), None)
-    if other is not None:
-        link = ", but " if good else ", even though "
-    else:
-        other = next((k for k in order if good is not None and d.stronger(k) == good and k not in MONEY), None) if d.lender else None
-        link = ", and "
-    tail = moved(d, other, chg=False) if other is not None else None
+    link = (", but " if good else ", even though ") if other is not None else ", and "
+    if other is None:
+        other = "np" if "np" in held and lead != "np" and d.stronger("np") is not None else None
+    tail = moved(d, other) if other is not None else None
     if tail is None:
         return first + "."
-    return first + link + f"{_subject(d, other)} {tail[0]}{tail[1]}."
+    return first + link + f"{_subject(d, other)} {tail[0]}."
 
 
 def means(d: _Doc, k: str) -> Optional[str]:
@@ -199,22 +196,21 @@ def means(d: _Doc, k: str) -> Optional[str]:
     return MEANS[k][0 if up else 1]
 
 
-def point(d: _Doc, k: str) -> Optional[str]:
-    """A two-sides point: the claim with its figure, then what it means."""
-    how = moved(d, k, chg=False)
-    if how is None:
-        return None
-    m = means(d, k)
-    claim = f"{_subject(d, k, point=True)} {how[0]}{how[1]}"
-    return f"{claim}: {m[:1].lower()}{m[1:]}" if m else f"{claim}."
+_FINDING = re.compile(r"^[^.]{1,80}\. It moved (?:up|down) by \{(?P<k>[a-z0-9_]+)\.by\}, while (?P<rest>.{1,120})\.$")
 
 
-def watch_why(d: _Doc, k: str) -> Optional[str]:
-    """Why this figure shows the next change: its own move, then what the next results settle."""
-    s = d.stronger(k)
-    if s is None or f"{k}.chg" not in d.cells:
+def point(d: _Doc, now: str) -> Optional[str]:
+    """The filler's finding on an industry measure ("Gross NPA weakened. It moved up by {gnpa.by}, while interest earned rose {rev.by}.") said
+    with its figures and what the move means: "Gross NPA rose {gnpa.by} to {gnpa.now}, while interest earned rose {rev.by}: a larger share of
+    its loans has stopped being repaid." The pairing is the filler's; any other finding keeps the filler's words."""
+    m = _FINDING.match(" ".join((now or "").split()))
+    if not m or m.group("k") not in MEANS:
         return None
-    return f"It moved {{{k}.chg}} against {d.vs}; the next quarterly results show whether that move goes on."
+    k = m.group("k")
+    how, meaning = moved(d, k), means(d, k)
+    if how is None or meaning is None:
+        return None
+    return f"{_subject(d, k, point=True)} {how[0]}, while {m.group('rest')}: {meaning[:1].lower()}{meaning[1:]}"
 
 
 # ------------------------------------------------------------------------------------------------ the checks on each line
@@ -232,12 +228,12 @@ def agrees(text: str, d: _Doc, own: Optional[str] = None) -> bool:
     marked = D.REF.sub(lambda m: f" cellref{named.index(m.group(1))} ", text)          # a cell's id has dots: mark it before splitting
     for clause in re.split(r"[;:,.]|\bbut\b|\beven though\b|\band\b", marked):
         ws = [w for w in re.findall(r"[a-z]+", clause.lower()) if not w.startswith("cellref")]
-        stems = [named[int(n)].split(".")[0] for n in re.findall(r"cellref(\d+)", clause)] or ([own] if own else [])
-        if not stems:
+        ids = [named[int(n)] for n in re.findall(r"cellref(\d+)", clause)] or ([f"{own}.now"] if own else [])
+        if not ids:
             continue
-        k = stems[0]
-        up = d.up(k)
-        a, b = d.pair(k)
+        k, quarter = ids[0].split(".")[0], ids[0].split(".")[-1] in ("prev", "qby", "qchg")
+        a, b = d.num(f"{k}.now"), d.num(f"{k}.prev" if quarter else f"{k}.then")
+        up = None if a is None or b is None or a == b else a > b
         loss = k in MONEY and a is not None and b is not None and a < 0 and b < 0      # wider / narrower then speak of the loss
         ups, downs = ((_UP - _LOSS_DOWN) | _LOSS_UP, (_DOWN - _LOSS_UP) | _LOSS_DOWN) if loss else (_UP, _DOWN)
         says_up, says_down = any(w in ups for w in ws), any(w in downs for w in ws)
@@ -252,8 +248,9 @@ def _sound(text: Optional[str], ask: Dict[str, Any], d: _Doc, own: Optional[str]
     if not text or text == ask.get("now"):
         return False
     allowed = {c["id"] for c in ask.get("cells") or []}
+    signed = any((d.cells.get(r) or {}).get("signed") for r in D.refs(text))
     return (D.words_in(text, d.cells) <= ask["limit"] and set(D.refs(text)) <= allowed and not D.typed_figure(D.REF.sub(" ", text))
-            and agrees(text, d, own) and not _judged(text))
+            and not signed and not D.CAUSAL.search(text) and agrees(text, d, own) and not _judged(text))
 
 
 # ------------------------------------------------------------------------------------------------ the replies
@@ -279,7 +276,7 @@ def replies(doc: Dict[str, Any], question: str = "") -> List[Dict[str, str]]:
         return []
     d = _Doc(doc)
     out: List[Dict[str, str]] = []
-    for ask in W.requests(doc):
+    for ask in W.requests(doc, question):
         slot, kind = ask["slot"], ask["block"]
         text, own = None, None
         if kind == "verdict":
@@ -289,10 +286,7 @@ def replies(doc: Dict[str, Any], question: str = "") -> List[Dict[str, str]]:
             text = means(d, own) if own else None
         elif kind == "twosides":
             own = _row_of(doc, slot)
-            text = point(d, own) if own else None
-        elif kind == "watch" and slot.endswith(".why"):
-            own = _row_of(doc, slot)
-            text = watch_why(d, own) if own else None
+            text = point(d, ask["now"])
         if _sound(text, ask, d, own):
             out.append({"slot": slot, "text": str(text)})
     return out

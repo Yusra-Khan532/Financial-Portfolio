@@ -60,75 +60,53 @@ def by_slot(doc, q=""):
     return {r["slot"]: r["text"] for r in C.replies(doc, q)}
 
 
-def test_a_profit_fall_on_higher_revenue_says_both_in_one_breath():
-    doc = doc_of("MADHUBAN", "Madhuban Foods", MADHUBAN)
-    v = by_slot(doc)["blocks.0.text"]
-    assert v.startswith("Madhuban Foods' net profit fell to {np.now} in the Sep 2026 quarter, from {np.then} a year earlier ({np.chg})"), v
-    assert ", even though its revenue rose to {rev.now} from {rev.then} a year earlier." in v
+def test_the_filler_s_net_profit_verdict_stands_when_no_other_measure_is_asked():
+    for args in (("MADHUBAN", "Madhuban Foods", MADHUBAN), ("TARANG", "Tarang Telecom", TARANG), ("INDCOAST", "Indus Coastal Bank", ICB, ICB_REG, "bank")):
+        doc = doc_of(*args)
+        assert "blocks.0.text" not in by_slot(doc) and "blocks.0.text" not in by_slot(doc, f"How did {args[1]} do?")
 
 
-def test_the_measure_asked_leads_the_verdict():
-    doc = doc_of("MADHUBAN", "Madhuban Foods", MADHUBAN, q="How are Madhuban Foods' margins?")
-    v = by_slot(doc, "How are Madhuban Foods' margins?")["blocks.0.text"]
-    assert v.startswith("Madhuban Foods' operating margin narrowed to {opm.now} in the Sep 2026 quarter, from {opm.then}"), v
-    assert ", even though its revenue rose" in v
-    doc = doc_of("MADHUBAN", "Madhuban Foods", MADHUBAN, q="What were Madhuban Foods' sales?")
-    assert by_slot(doc, "What were Madhuban Foods' sales?")["blocks.0.text"].startswith("Madhuban Foods' revenue rose to {rev.now}")
+def test_the_measure_asked_leads_the_verdict_with_the_other_side_in_the_same_breath():
+    q = "How are Madhuban Foods' margins?"
+    v = by_slot(doc_of("MADHUBAN", "Madhuban Foods", MADHUBAN, q=q), q)["blocks.0.text"]
+    assert v == ("Madhuban Foods' operating margin narrowed to {opm.now} in the Sep 2026 quarter, from {opm.then} a year earlier, "
+                 "even though its revenue rose {rev.by} to {rev.now}."), v
+    q = "What were Madhuban Foods' sales?"
+    v = by_slot(doc_of("MADHUBAN", "Madhuban Foods", MADHUBAN, q=q), q)["blocks.0.text"]
+    assert v.startswith("Madhuban Foods' revenue rose {rev.by} to {rev.now} in the Sep 2026 quarter, from {rev.then} a year earlier, but its"), v
 
 
-def test_a_wider_loss_is_said_as_a_loss_with_the_stronger_side_beside_it():
-    doc = doc_of("TARANG", "Tarang Telecom", TARANG)
-    v = by_slot(doc)["blocks.0.text"]
-    assert v.startswith("Tarang Telecom made a {np.now} in the Sep 2026 quarter, wider than the {np.then} a year earlier"), v
-    assert "even though its revenue rose" in v and "%" not in v
+def test_a_bank_measure_asked_leads_with_net_profit_beside_it():
+    q = "Are bad loans rising at Indus Coastal Bank?"
+    v = by_slot(doc_of("INDCOAST", "Indus Coastal Bank", ICB, ICB_REG, lender="bank", q=q), q)["blocks.0.text"]
+    assert v == ("Indus Coastal Bank's gross NPA rose {gnpa.by} to {gnpa.now} in the Sep 2026 quarter, from {gnpa.then} a year earlier, "
+                 "even though its net profit rose {np.by} to {np.now}."), v
 
 
-def test_a_profit_after_a_loss_turns():
-    doc = doc_of("KESAR", "Kesar Paints", KESAR)
-    v = by_slot(doc)["blocks.0.text"]
-    assert v.startswith("Kesar Paints turned to a profit of {np.now} in the Sep 2026 quarter, from a {np.then}"), v
-
-
-def test_a_bank_s_profit_rise_has_its_bad_loans_beside_it_and_up_is_not_stronger_for_bad_loans():
-    doc = doc_of("INDCOAST", "Indus Coastal Bank", ICB, ICB_REG, lender=True)
+def test_a_bank_measure_s_meaning_reads_its_own_move_and_up_is_not_stronger_for_bad_loans():
+    doc = doc_of("INDCOAST", "Indus Coastal Bank", ICB, ICB_REG, lender="bank")
     got = by_slot(doc)
-    v = got["blocks.0.text"]
-    assert v.startswith("Indus Coastal Bank's net profit rose to {np.now} in the Sep 2026 quarter"), v
-    assert ", but its " in v and ("Net interest margin narrowed" in v or "net interest margin narrowed" in v or "Gross NPA rose" in v), v
     table = block(doc, "table")
     keys = [r["cells"]["now"]["cell"].split(".")[0] for r in table["rows"]]
     means = {keys[int(s.split(".")[3])]: t for s, t in got.items() if s.endswith(".means.text")}
     assert means["gnpa"] == "A larger share of its loans has stopped being repaid."
     assert means["nim"] == "The bank kept less from each rupee lent after paying for its deposits."
     assert means["casa"] == "A larger share of deposits came from low-cost current and savings accounts."
-    sides = block(doc, "twosides")
-    left, right = " ".join(sides["left"]["points"]), " ".join(sides["right"]["points"])
-    assert "{gnpa.now}" in right and "{gnpa.now}" not in left
+    assert "np" not in means and "rev" not in means                     # the filler's lines stand for the money rows
 
 
-def test_a_measure_led_verdict_sets_net_profit_beside_it():
-    doc = doc_of("INDCOAST", "Indus Coastal Bank", ICB, ICB_REG, lender=True)
-    q = "Are bad loans rising at Indus Coastal Bank?"
-    v = by_slot(doc, q)["blocks.0.text"]
-    assert v.startswith("Indus Coastal Bank's gross NPA rose to {gnpa.now} in the Sep 2026 quarter, from {gnpa.then} a year earlier"), v
-    assert v.endswith(", even though its net profit rose to {np.now} from {np.then} a year earlier."), v
-
-
-def test_a_point_on_a_loss_names_the_company():
-    pts = [t for s, t in by_slot(doc_of("KESAR", "Kesar Paints", KESAR)).items() if ".points." in s]
-    assert "The company turned to a profit of {np.now} from a {np.then} a year earlier." in pts, pts
-
-
-def test_a_point_gives_the_claim_its_figure_and_what_it_means():
-    doc = doc_of("INDCOAST", "Indus Coastal Bank", ICB, ICB_REG, lender=True)
+def test_the_filler_s_finding_on_a_bank_measure_is_said_with_its_figures_and_meaning():
+    doc = doc_of("INDCOAST", "Indus Coastal Bank", ICB, ICB_REG, lender="bank")
     pts = [t for s, t in by_slot(doc).items() if ".points." in s]
-    gn = next(t for t in pts if "{gnpa.now}" in t)
-    assert gn == "Gross NPA rose to {gnpa.now} from {gnpa.then} a year earlier: a larger share of its loans has stopped being repaid.", gn
+    assert "Gross NPA rose {gnpa.by} to {gnpa.now}, while interest earned rose {rev.by}: a larger share of its loans has stopped being repaid." in pts, pts
+    assert ("Net interest margin narrowed {nim.by} to {nim.now}, while interest earned rose {rev.by}: the bank kept less from each rupee lent "
+            "after paying for its deposits.") in pts, pts
+    assert not any("Profit rose on both counts" in t or t.startswith("Profit") for t in pts)       # a money finding keeps the filler's words
 
 
 def test_every_reply_is_taken_by_fill_and_the_document_stays_sound():
     for args in (("MADHUBAN", "Madhuban Foods", MADHUBAN), ("TARANG", "Tarang Telecom", TARANG), ("VEGA", "Vega Motors", VEGA),
-                 ("KESAR", "Kesar Paints", KESAR), ("INDCOAST", "Indus Coastal Bank", ICB, ICB_REG, True)):
+                 ("KESAR", "Kesar Paints", KESAR), ("INDCOAST", "Indus Coastal Bank", ICB, ICB_REG, "bank")):
         doc = doc_of(*args)
         out, refused = C.compose(doc)
         assert refused == [] and not D.validate(out), (args[0], refused, D.validate(out))
@@ -174,10 +152,3 @@ def test_no_reply_for_another_type_or_where_the_filler_s_line_is_already_ours():
     assert C.replies(other) == [] and C.replies(None) == []
     for r in C.replies(doc):
         assert r["text"] != next(a["now"] for a in W.requests(doc) if a["slot"] == r["slot"])
-
-
-@pytest.mark.parametrize("args", [("MADHUBAN", "Madhuban Foods", MADHUBAN), ("TARANG", "Tarang Telecom", TARANG), ("VEGA", "Vega Motors", VEGA)])
-def test_the_watch_line_names_the_move_by_its_cell(args):
-    doc = doc_of(*args)
-    w = [t for s, t in by_slot(doc).items() if s.endswith(".why")]
-    assert all(t.startswith("It moved {") and t.endswith("the next quarterly results show whether that move goes on.") for t in w), w
