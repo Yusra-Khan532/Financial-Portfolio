@@ -40,6 +40,10 @@ def test_the_closest_question_line_is_carried_as_its_pair_so_the_document_frames
     p = explain.piece_of(line, "lead")
     assert p["kind"] == "faq" and p["text"].startswith("**Why did Vega Central Bank raise it?** Prices rose 5.2%") and p["framed"] == "closest_question"
     assert p["qa"] == [{"q": "Why did Vega Central Bank raise it?", "a": "Prices rose 5.2% in November 2026."}]
+    first = ('- Prices rose 5.2% in November 2026. FinLit answers this as: "Why did Vega Central Bank raise it?" (FinLit Learn: '
+             "Vega rates › Questions people ask › What is the Vega rate? · 18 Dec 2026, finlitventures.com/learn/economy/vega#faq)")
+    q = explain.piece_of(first, "lead")                                   # the answer-first form (the coordinator, 27 Dec 2026): the same pair
+    assert q["framed"] == "closest_question" and q["qa"] == p["qa"]
 
 
 # ------------------------------------------------------------------------------------------------ the coordinator's read of the 107 (E, G)

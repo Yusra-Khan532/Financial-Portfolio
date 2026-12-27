@@ -226,7 +226,7 @@ ANSWERED_AS = 'FinLit answers this as: "{ask}"'
 # The coordinator, 27 Dec 2026 (replacing the old frame): line one is never a frame. It is the FAQ's answer itself, with its subject
 # (answer_line); where the question asked differs from the FAQ's, the scope line says which question FinLit answers, in these words.
 CLOSEST_QUESTION = ANSWERED_AS             # the old name, kept for its importers: the frame's text lives here only
-_FRAMED = re.compile(r'^\s*(?:The closest question FinLit answers is|FinLit answers this as):\s*"[^"]{1,300}"\s*[.:]?\s*')
+_FRAMED = re.compile(r'^\s{0,3}(?:The closest question FinLit answers is|FinLit answers this as):\s{0,3}"[^\n]{1,300}?\?"\s{0,3}[.:]?\s{0,3}')   # its question may hold quotes
 
 
 def unframed(text: str) -> str:
