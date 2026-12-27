@@ -36,7 +36,8 @@ READY: List[Ready] = [
     Ready("large", "Large, established companies", "Market cap above ₹1,00,000 Cr", "basic", "everyday", _r(market_cap=(100000, None))),
     Ready("lowdebt", "Low debt", "Debt to equity below 0.5×", "basic", "everyday", _r(debt_to_equity=(None, 0.5))),
     Ready("div", "Dividend payers", "Dividend yield above 2%", "basic", "everyday", _r(dividend_yield=(2, None))),
-    Ready("roe", "High return on equity", "ROE above 15% and ROCE above 15%", "basic", "everyday", _r(roe=(15, None), roce=(15, None))),
+    # 27 Dec 2026 (coordinator, the ROCE change-over): return on equity alone, as its name promises; banks and lenders come in by themselves
+    Ready("roe", "High return on equity", "Return on equity above 15%.", "basic", "everyday", _r(roe=(15, None))),
     # Silver
     Ready("value", "Value picks", "P/E under 15× and P/B under 2×", "silver", "silver", _r(pe=(0.1, 15), pb=(0.1, 2))),
     Ready("garp", "Growth at a fair price", "PEG under 1.5, profit growth 5Y above 15%, ROE above 15%", "silver", "silver",

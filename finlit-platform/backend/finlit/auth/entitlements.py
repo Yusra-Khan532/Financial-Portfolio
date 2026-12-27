@@ -148,9 +148,14 @@ def strip_retired_score(section: str, data: Dict[str, Any]) -> Dict[str, Any]:
     peers: no peer's `overall` or IQ `band`."""
     if not isinstance(data, dict):
         return data
+    if section in ("summary", "ratios"):   # the ROCE change-over: once its switch is on, FinLit's figure is swapped in here for every plan
+        from .. import roce_switch
+        if roce_switch.served():
+            roce_switch.swap(section, data)
     if section == "summary":
         for k in RETIRED_SUMMARY_KEYS:
             data.pop(k, None)
+        data.pop("roceKeep", None)     # the ROCE kept beside the served one (snapshot.build): never served
         meta = data.get("meta")
         if isinstance(meta, dict):
             meta.pop("scoreModel", None)
@@ -203,7 +208,11 @@ def redact_section(section: str, data: Dict[str, Any], plan: str) -> Dict[str, A
                 group["keys"] = group["keys"][:2]
         one = data.get("oneOff")
         if isinstance(one, dict):   # the one-off line of a ratio this plan cannot see goes with the ratio (finlit/oneoff.py)
-            data["oneOff"] = {k: (v if {"peLeftOut": "pe"}.get(k, k) in latest else None) for k, v in one.items()}   # peLeftOut goes with the P/E
+            data["oneOff"] = {k: ({rk: rv for rk, rv in (v or {}).items() if rk in latest} if k == "ratios"   # each profit ratio's entry goes with it
+                                  else v if {"peLeftOut": "pe"}.get(k, k) in latest else None) for k, v in one.items()}   # peLeftOut goes with the P/E
+            if "items" in one:   # the list under the meters, made again from what this plan sees, so an item never names a ratio it can't
+                from ..oneoff import period_items
+                data["oneOff"]["items"] = period_items(data["oneOff"], latest)
     elif section == "stats":
         if not silver:  # the price-statistics charts are a Silver feature
             data.clear()

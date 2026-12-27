@@ -20,7 +20,7 @@ from . import jsonx
 from fastapi import APIRouter, Depends, Query, Request, Response
 from pydantic import BaseModel
 
-from . import indices, peerlabels
+from . import indices, peerlabels, roce_switch
 from .auth.routes import Ctx, admin_ctx
 from .auth.service import current
 from .background import etag_matches
@@ -303,7 +303,12 @@ class FlagIn(BaseModel):
 async def features(request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
     async with request.app.state.store.pool.acquire() as conn:
         rows = await conn.fetch("SELECT name, enabled, updated_at, updated_by FROM feature_flags ORDER BY name")
-    body = {"features": [{"name": r["name"], "enabled": r["enabled"], "updatedAt": r["updated_at"].isoformat(), "updatedBy": r["updated_by"]} for r in rows]}
+    body: Dict[str, Any] = {"features": [{"name": r["name"], "enabled": r["enabled"], "updatedAt": r["updated_at"].isoformat(), "updatedBy": r["updated_by"]} for r in rows]}
+    if any(r["name"] == roce_switch.NAME for r in rows):   # FinLit's own ROCE: how far the rows are, shown beside its switch
+        try:
+            body["roceSwitch"] = await roce_switch.status(request.app.state.store)
+        except Exception:   # nosec B110 - the switches are listed without it
+            pass
     return Response(content=jsonx.dumps(body), media_type="application/json", headers={"Cache-Control": PRIVATE})
 
 
@@ -311,10 +316,23 @@ async def features(request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
 async def set_feature(request: Request, name: str, body: FlagIn, ctx: Ctx = Depends(admin_ctx)) -> Response:
     from .p1_flags import P1_FLAGS, reset as p1_reset   # task #621: the phase 1 packs' switches
     from .world import flags as world_flags             # Global Desk Part 16: the desk's release switches
-    if name not in (FLAG, "macro_sectors", "ask_answer_v2", "ask_figure_check_hold", "world_desk", "learn_version_trim", "broker_link", "ai_outside", "ai_cards_open", "ask_trace", "deep_auto_publish", "learn_source_marks", "guard_visitor_room", "ask_explain") + P1_FLAGS + world_flags.NAMES:
+    if name not in (FLAG, "macro_sectors", "ask_answer_v2", "ask_figure_check_hold", "world_desk", "learn_version_trim", "broker_link", "ai_outside", "ai_cards_open", "ask_trace", "deep_auto_publish", "learn_source_marks", "guard_visitor_room", "ask_explain", roce_switch.NAME) + P1_FLAGS + world_flags.NAMES:
         return _bad("unknown_feature", 404)
-    async with request.app.state.store.pool.acquire() as conn:
-        await conn.execute("UPDATE feature_flags SET enabled = $2, updated_at = now(), updated_by = $3 WHERE name = $1", name, body.enabled, ctx.email)
+    scores_changed = None
+    if name == roce_switch.NAME:   # FinLit's own ROCE (migration 350): on only once the rows are ready; the score rows move with the switch
+        if body.enabled:
+            got = await roce_switch.check(request.app.state.store)
+            if not got["allowed"]:
+                return Response(content=jsonx.dumps({"status": "not_ready", "detail": got["reason"], "roceSwitch": got}), media_type="application/json",
+                                status_code=409, headers={"Cache-Control": "no-store"})
+        async with request.app.state.store.pool.acquire() as conn:
+            async with conn.transaction():   # the switch row and scores.roce change together, or neither does
+                await conn.execute("UPDATE feature_flags SET enabled = $2, updated_at = now(), updated_by = $3 WHERE name = $1", name, body.enabled, ctx.email)
+                scores_changed = await roce_switch.set_scores(conn, body.enabled)
+        roce_switch.reset()
+    else:
+        async with request.app.state.store.pool.acquire() as conn:
+            await conn.execute("UPDATE feature_flags SET enabled = $2, updated_at = now(), updated_by = $3 WHERE name = $1", name, body.enabled, ctx.email)
     _flag["at"] = 0.0
     from .macro_sectors import _flag as macro_flag
     macro_flag["at"] = 0.0
@@ -338,4 +356,5 @@ async def set_feature(request: Request, name: str, body: FlagIn, ctx: Ctx = Depe
     explainswitch.reset()
     from . import modelguard   # task #720: more room for visitors on one IPv4 address
     await modelguard.read_room(request.app.state.store)
-    return Response(content=jsonx.dumps({"name": name, "enabled": body.enabled}), media_type="application/json", headers={"Cache-Control": PRIVATE})
+    return Response(content=jsonx.dumps({"name": name, "enabled": body.enabled, **({"scoresChanged": scores_changed} if scores_changed is not None else {})}),
+                    media_type="application/json", headers={"Cache-Control": PRIVATE})

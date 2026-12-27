@@ -70,6 +70,7 @@ from . import fundjobs, sysctl, wake
 from . import options as options_api
 from .auth import routes as auth_routes
 from .mcp import server as mcp_server
+from . import roce_switch
 from .auth.entitlements import RETIRED_SECTIONS, has, redact_section, redact_universe, strip_retired_score, varies_by_plan, sees_all
 from .auth.mailer import ConsoleMailer, ResendMailer
 from .auth.service import cookie_name, current
@@ -1167,7 +1168,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             body = jsonx.dumps(strip_retired_score(name, jsonx.loads(hit[0])))
         except Exception:
             return hit
-        return body, '"' + hashlib.sha1(f"{hit[1]}|noiq".encode()).hexdigest()[:20] + '"'  # nosec B324 - cache validator
+        return body, '"' + hashlib.sha1(f"{hit[1]}|noiq{roce_switch.etag_part() if name in ('summary', 'ratios') else ''}".encode()).hexdigest()[:20] + '"'  # nosec B324 - cache validator
 
     async def peers_with_scores(request: Request, hit, started: float) -> Response:
         """Task #502 (dev pack 44, Part C D1): the peers section with the six companies' screener figures and FinLit Prism scores (finlit/peer_scores.py),
@@ -1193,6 +1194,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             hit = provider_end.mark_hit(name, hit, provider_end.today_ist())
         if name == "summary":
             hit = await with_isin(symbol, hit)        # task #183: the answer carries the company's ISIN (meta.isin)
+        if name in ("summary", "ratios"):   # the ROCE change-over: its switch read (at most every 20 s) before the section is served
+            await roce_switch.is_on(app.state.store.pool)
         if name in RETIRED_SECTIONS:
             hit = without_retired(name, hit)
         if name == "peers":
