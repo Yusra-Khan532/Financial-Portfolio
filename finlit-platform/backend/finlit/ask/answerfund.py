@@ -16,6 +16,7 @@ Rules (the coordinator's, 27 Dec 2026):
 Information only, not investment advice. Pure but for the reads: tested (tests/test_answer_fund.py)."""
 from __future__ import annotations
 
+import copy
 import logging
 import re
 import statistics
@@ -119,7 +120,7 @@ def asked(question: str, page_symbol: Optional[str] = None, page: Optional[str] 
     if _OVERLAP.search(q):
         return {**base, "shape": "overlap"} if len(names) == 2 else None
     if len(names) >= 2:
-        return {**base, "shape": "compare"}                # two named funds side by side: not built yet; the hook sends no document
+        return {**base, "shape": "compare"}                # two named funds side by side: returns, falls, cost, overlap; never a winner
     etf = any("bees" in n.lower() or re.search(r"\betf\b", n, re.I) for n in names) or bool(_PAGE_ETF.match(page or "") and not names)
     if etf and whats[:1] and whats[0] in ("premium", "liquidity"):
         return {**base, "shape": "etf", "what": whats[0]}
@@ -903,6 +904,121 @@ def overlap_doc(d: _Doc, a: Dict[str, Any], b: Dict[str, Any]) -> Dict[str, Any]
     return _doc(d, a["code"], names, blocks, follow)
 
 
+# ------------------------------------------------------------------------------------------------ two funds compared (MFD-06)
+_PERIODS = (("5y", "five years"), ("3y", "three years"), ("1y", "the last year"))
+
+
+def _fold(d: _Doc, part: _Doc, pre: str, fund: str = "") -> Dict[str, str]:
+    """One fund's cells and sources, worked out on their own, into the comparison: each cell id carries the fund's prefix ("a." or "b."), and
+    each source names its fund, so the two funds' NAV files are not two like lines."""
+    remap = {s["id"]: d.source(f"{s['name']}, {fund}" if fund and fund not in s["name"] else s["name"], **{k: v for k, v in s.items() if k not in ("id", "name")})
+             for s in part.sources}
+    for cid, c in part.cells.items():
+        c2 = copy.deepcopy(dict(c))
+        if c2.get("source") in remap:
+            c2["source"] = remap[c2["source"]]
+        if c2.get("derived"):
+            c2["derived"] = {**c2["derived"], "inputs": [pre + i for i in c2["derived"]["inputs"]]}
+        d.cells[pre + cid] = c2
+    return remap
+
+
+def _side(f: _Fund) -> Dict[str, Any]:
+    """A fund's returns, cost, falls and Sharpe ratio, as cells of its own document."""
+    r = f.returns()
+    ter, mter = f.cost_cells()
+    f.fall_points()
+    if "fall3y" not in f.d.cells and isinstance(f.row.get("fall3y"), (int, float)):     # an index fund: no fall against a median, its own largest fall still
+        f.put("fall3y", f.row["fall3y"], "pct", "largest fall, month-end NAVs, the last 3 years", f.nav_src)
+    sharpe = (f.x.get("risk") or {}).get("sharpe")
+    f.put("sharpe", sharpe, "num", "the last 3 years", f.nav_src) if isinstance(sharpe, (int, float)) else None
+    return {"r": r, "ter": ter, "mter": mter}
+
+
+def compare_doc(a: _Fund, b: _Fund) -> Optional[Dict[str, Any]]:
+    """Two funds side by side (the coordinator): whether they are of one category said first, returns side by side, falls, swings and cost, how
+    much they overlap where both portfolios are held; never a winner. Each fund's own medians stand beside it when the categories differ."""
+    _side(a), _side(b)
+    d = _Doc()
+    srcs = {"a": _fold(d, a.d, "a.", a.name), "b": _fold(d, b.d, "b.", b.name)}
+    c = d.cells
+    peer = lambda f: (f.row.get("checklist") or {}).get("peer")           # noqa: E731  "flexi-cap|Direct": category and plan
+    same = bool(peer(a)) and peer(a) == peer(b)
+    an, bn = a.name, b.name
+    both = [(k, words) for k, words in _PERIODS if f"a.r{k}" in c and f"b.r{k}" in c]
+    if not both:
+        return None
+    k, words = both[0]
+    day = a.ret_day if a.ret_day == b.ret_day else None
+    to = f" to {day}" if day else ""
+    a_year = "" if k == "1y" else " a year"
+    if same:
+        v = f"{an} and {bn} are both {a.size_cat} funds. Over {words}{to}, {an} returned {{a.r{k}}}{a_year} and {bn} {{b.r{k}}}"
+    else:
+        art = lambda w: ("an " if w[:1].lower() in "aeiou" else "a ") + w          # noqa: E731
+        v = f"{an} is {art(a.size_cat)} fund and {bn} {art(b.size_cat)} fund: unlike funds. Over {words}{to}, {an} returned {{a.r{k}}}{a_year} and {bn} {{b.r{k}}}"
+    v += ("; over the last year, {a.r1y} and {b.r1y}." if k != "1y" and "a.r1y" in c and "b.r1y" in c and len(v.split()) < 32 else ".")
+    plans = a.plan if a.plan == b.plan else f"{a.plan} and {b.plan}"
+    scope = f"{plans} plans, Growth option. Returns{to} from AMFI's NAVs; falls and the Sharpe ratio over three years, from month-end NAVs; costs from AMFI's file."
+    if not same:
+        scope += " Each fund is set against its own category's median."
+    if not day:
+        scope += f" The returns are to different days: {an}'s to {a.ret_day}, {bn}'s to {b.ret_day}."
+
+    def cell(cid: str, blank: str = "not held") -> Dict[str, Any]:
+        return {"cell": cid} if cid in c else {"blank": blank}
+    rows = [{"cells": {"fund": {"text": f.name}, **{p: cell(f"{x}.r{p}") for p in ("1y", "3y", "5y")}}} for x, f in (("a", a), ("b", b))]
+    if same and any(f"a.m{p}" in c for p in ("1y", "3y", "5y")):
+        rows.append({"cells": {"fund": {"text": f"Median {a.size_cat} fund"}, **{p: cell(f"a.m{p}", "not worked out") for p in ("1y", "3y", "5y")}}})
+    returns = {"kind": "table", "title": f"Returns side by side{to}", "rows": rows,
+               "columns": [{"key": "fund", "label": "Fund", "type": "text", "priority": 1}, {"key": "1y", "label": "1 year", "type": "percent", "priority": 1},
+                           {"key": "3y", "label": "3 years, a year", "type": "percent", "priority": 2}, {"key": "5y", "label": "5 years, a year", "type": "percent", "priority": 1}]}
+    risk_rows = [{"cells": {"fund": {"text": f.name}, "fall": cell(f"{x}.fall3y"), "dcap": cell(f"{x}.dcap", "not worked out for an index fund" if f.same_index else "not held"), "sharpe": cell(f"{x}.sharpe"), "ter": cell(f"{x}.ter")}}
+                 for x, f in (("a", a), ("b", b))]
+    if same and ("a.mfall" in c or "a.mter" in c):
+        risk_rows.append({"cells": {"fund": {"text": f"Median {a.size_cat} fund"}, "fall": cell("a.mfall", "not worked out"), "dcap": {"blank": "the measure itself"},
+                                    "sharpe": {"blank": "not worked out"}, "ter": cell("a.mter", "not worked out")}})
+    risk = {"kind": "table", "title": "Falls, swings and cost", "rows": risk_rows,
+            "columns": [{"key": "fund", "label": "Fund", "type": "text", "priority": 1}, {"key": "fall", "label": "Largest fall, 3 years", "type": "percent", "priority": 1},
+                        {"key": "dcap", "label": "In falls, against its category's median", "type": "percent", "priority": 2},
+                        {"key": "sharpe", "label": "Sharpe ratio, 3 years", "type": "number", "priority": 2}, {"key": "ter", "label": "Cost a year", "type": "percent", "priority": 1}]}
+    blocks: List[Optional[Dict[str, Any]]] = [{"kind": "verdict", "text": v}, {"kind": "scope", "text": scope}, returns]
+    if all(f"{x}.r{p}" in c for x in ("a", "b") for p in ("1y", "3y", "5y")):
+        blocks.append({"kind": "chart", "title": "Returns side by side", "form": "bar", "unit": "pct", "x": ["1 year", "3 years, a year", "5 years, a year"],
+                       "series": [{"name": f.name, "values": [c[f"{x}.r{p}"]["value"] for p in ("1y", "3y", "5y")]} for x, f in (("a", a), ("b", b))],
+                       "source": srcs["a"].get(a.nav_src, a.nav_src)})
+    blocks.append(risk)
+    if not same:
+        own = [{"claim": f"{f.name}: {{{x}.r5y}} a year over five years.",
+                "meaning": f"The median {f.cat} fund's was {{{x}.m5y}}: it was {compared(c[f'{x}.r5y']['value'] - c[f'{x}.m5y']['value'])} it."} for x, f in (("a", a), ("b", b))
+               if f"{x}.r5y" in c and f"{x}.m5y" in c]
+        if len(own) == 2:
+            blocks.append({"kind": "points", "title": "Each against its own category", "items": own})
+    ports = [(f.port or {}) for f in (a, b)]
+    if all(p.get("holdings") for p in ports) and all(no_isin_weight(p["holdings"], f.code) <= NO_ISIN_MAX for p, f in zip(ports, (a, b))):
+        ha, hb = shares_of(ports[0]["holdings"], a.code), shares_of(ports[1]["holdings"], b.code)
+        pct, n = pair_overlap(ha, hb)
+        days = {D.day(p.get("asOf")) for p in ports}
+        when = days.pop() if len(days) == 1 else None
+        src = d.source(str(ports[0].get("source") or "Monthly portfolio disclosure"), link=ports[0].get("sourceUrl") or a.link, date=ports[0].get("asOf"))
+        per = f"portfolios of {when}" if when else "each fund's latest portfolio"
+        d.put("ov", D.cell(round(pct, 1), "pct", per, src))
+        d.put("shared", D.cell(n, "count", per, src))
+        blocks.append({"kind": "keyfigures", "items": [{"name": "Overlap of the two portfolios", "cell": "ov"}, {"name": "Stocks both hold", "cell": "shared"}]})
+        blocks.append({"kind": "howtoread", "text": "Overlap counts each stock both funds hold at the smaller of its two weights and adds them up: the share of each fund "
+                                                   "that is the same holdings" + (f", in the portfolios of {when}." if when else ", in each fund's latest portfolio.")})
+    else:
+        gone, p = next((f, p) for p, f in zip(ports, (a, b)) if not p.get("holdings") or no_isin_weight(p["holdings"], f.code) > NO_ISIN_MAX)
+        why = (f"FinLit doesn't hold {gone.name}'s monthly portfolio yet." if not p.get("holdings")
+               else f"{gone.name}'s portfolio names too many of its shares without an ISIN, and FinLit matches stocks only by ISIN.")
+        blocks.append({"kind": "nothold", "text": f"How much the two overlap is not known: {why}"})
+    blocks.append({"kind": "howtoread", "text": "In falls: in the months the median fund of its category fell, the fund's average fall as a share of the median's; below a hundred, "
+                                               "it fell less. The Sharpe ratio is the return above a safe rate for each unit of ups and downs. Past figures say how each fund did, "
+                                               "not which will do better."})
+    follow = ([f"How much do {an} and {bn} overlap?"] if all(p.get("holdings") for p in ports) else []) + [f"How did {an} do in market falls?", f"What are {bn}'s top 10 holdings?"]
+    return _doc(d, a.code, f"{an} and {bn}", blocks, follow)
+
+
 async def holders_doc(gw: Any, pool: Any, symbol: str) -> Optional[Dict[str, Any]]:
     """The funds that hold the most of a stock, as a share of each fund (COM-33), from mf_screen_hold: one row per fund, its Direct Growth plan's
     name. The houses with no portfolio held for the newest month or the one before are named, from the same store (the coordinator, 1). The rupee
@@ -1018,10 +1134,13 @@ def etf_doc(d: _Doc, name: str, sym: str, etf: Dict[str, Any], what: str, questi
 
 
 # ------------------------------------------------------------------------------------------------ build
-async def _fund(gw: Any, d: _Doc, code: int, name: str, plan: str) -> Optional[_Fund]:
+async def _fund(gw: Any, d: _Doc, code: int, name: str, plan: str, need_detail: bool = True) -> Optional[_Fund]:
+    """`need_detail`: a comparison shows only the fund list's figures and the portfolio, so it goes on without the fund's own page read."""
     detail = await _read(gw, f"/api/mf/{code}", f"Fund {code}")
     if not isinstance(detail, dict):
-        return None
+        if need_detail:
+            return None
+        detail = {}
     lst = await _read(gw, "/api/mf", "Fund list", {"q": name[:80], "plans": detail.get("plan") or plan, "options": "Growth", "extra": "true", "size": 20})
     row = next((r for r in (lst or {}).get("items") or [] if r.get("code") == code), None)
     if row is None:
@@ -1043,8 +1162,6 @@ async def build(gw: Any, pool: Any, ask: Dict[str, Any], question: str, page_sym
     shape = ask.get("shape")
     if shape == "holds":
         return await holders_doc(gw, pool, ask.get("symbol") or "")
-    if shape == "compare":
-        return None
     page = page or ask.get("page")
     if shape == "etf":                                     # a BeES name is its NSE symbol: NIFTYBEES, BANKBEES, GOLDBEES
         for name in ask.get("names") or []:
@@ -1073,6 +1190,11 @@ async def build(gw: Any, pool: Any, ask: Dict[str, Any], question: str, page_sym
     if not found:
         return None
     d = _Doc()
+    if shape == "compare" and len(found) == 2:
+        pair = [await _fund(gw, _Doc(), int(v["code"]), v["fund"], v.get("plan") or ask.get("plan") or "Direct", need_detail=False) for v in found]
+        return compare_doc(pair[0], pair[1]) if pair[0] and pair[1] and pair[0].code != pair[1].code else None
+    if shape == "compare":
+        return None
     if shape == "overlap" and len(found) == 2:
         both = []
         for v in found:

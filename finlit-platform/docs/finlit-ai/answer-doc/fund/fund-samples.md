@@ -520,3 +520,133 @@ FinLit doesn't hold when they took over, so it can't say whether that changed: i
 Sources
 1. Mirae Asset Mutual Fund website, fund pages (miraeassetmf.co.in), 25 Nov 2026
 ```
+
+## Two funds compared (MFD-06)
+
+Built from the same reads of 27 Dec 2026. HDFC Flexi Cap, HDFC Mid Cap and ICICI Prudential Large Cap come from the fund list rows of that day; their portfolios are not held, so their overlap is said to be not known. Never a winner: the figures side by side, each against its category's median.
+
+## fund-compare-ppfas-hdfc-flexicap
+
+```
+Q: Compare Parag Parikh Flexi Cap and HDFC Flexi Cap on returns, risk and cost.
+
+Parag Parikh Flexi Cap Fund and HDFC Flexi Cap Fund are both flexi cap funds. Over five years to 24 Dec 2026, Parag Parikh Flexi Cap Fund returned 12.3% a year and HDFC Flexi Cap Fund 18.9%.
+
+Direct plans, Growth option. Returns to 24 Dec 2026 from AMFI's NAVs; falls and the Sharpe ratio over three years, from month-end NAVs; costs from AMFI's file.
+
+Returns side by side to 24 Dec 2026
+| Fund | 1 year | 3 years, a year | 5 years, a year |
+|---|---|---|---|
+| Parag Parikh Flexi Cap Fund | 0.3% | 11.1% | 12.3% |
+| HDFC Flexi Cap Fund | 7.0% | 14.8% | 18.9% |
+| Median flexi cap fund | 4.9% | 11.1% | 12.2% |
+
+Returns side by side
+- Parag Parikh Flexi Cap Fund: 0.3% (1 year) to 12.3% (5 years, a year)
+- HDFC Flexi Cap Fund: 7.0% (1 year) to 18.9% (5 years, a year)
+
+Falls, swings and cost
+| Fund | Largest fall, 3 years | In falls, against its category's median | Sharpe ratio, 3 years | Cost a year |
+|---|---|---|---|---|
+| Parag Parikh Flexi Cap Fund | −10.0% | 44% | 0.48 | 0.68% |
+| HDFC Flexi Cap Fund | −12.4% | 74% | 0.61 | 0.75% |
+| Median flexi cap fund | −16.6% | the measure itself | not worked out | 0.96% |
+
+How much the two overlap is not known: FinLit doesn't hold HDFC Flexi Cap Fund's monthly portfolio yet.
+
+In falls: in the months the median fund of its category fell, the fund's average fall as a share of the median's; below a hundred, it fell less. The Sharpe ratio is the return above a safe rate for each unit of ups and downs. Past figures say how each fund did, not which will do better.
+
+Sources
+1. AMFI NAV file, on FinLit's fund page, Parag Parikh Flexi Cap Fund, 24 Dec 2026
+2. FinLit fund list (AMFI NAVs, figures worked out by FinLit), Parag Parikh Flexi Cap Fund, 24 Dec 2026
+3. AMFI expense ratio (TER) file, Parag Parikh Flexi Cap Fund, 8 Nov 2026
+4. AMFI NAV file, on FinLit's fund page, HDFC Flexi Cap Fund, 24 Dec 2026
+5. FinLit fund list (AMFI NAVs, figures worked out by FinLit), HDFC Flexi Cap Fund, 24 Dec 2026
+6. AMFI expense ratio (TER) file, HDFC Flexi Cap Fund, 4 Nov 2026
+```
+
+## fund-compare-mirae-icici-largecap
+
+```
+Q: Compare Mirae Asset Large Cap and ICICI Prudential Large Cap on returns, risk and cost.
+
+Mirae Asset Large Cap Fund and ICICI Prudential Large Cap Fund are both large cap funds. Over five years to 24 Dec 2026, Mirae Asset Large Cap Fund returned 9.7% a year and ICICI Prudential Large Cap Fund 12.5%.
+
+Direct plans, Growth option. Returns to 24 Dec 2026 from AMFI's NAVs; falls and the Sharpe ratio over three years, from month-end NAVs; costs from AMFI's file.
+
+Returns side by side to 24 Dec 2026
+| Fund | 1 year | 3 years, a year | 5 years, a year |
+|---|---|---|---|
+| Mirae Asset Large Cap Fund | −0.1% | 8.7% | 9.7% |
+| ICICI Prudential Large Cap Fund | −2.5% | 9.3% | 12.5% |
+| Median large cap fund | 1.3% | 9.3% | 11.1% |
+
+Returns side by side
+- Mirae Asset Large Cap Fund: −0.1% (1 year) to 9.7% (5 years, a year)
+- ICICI Prudential Large Cap Fund: −2.5% (1 year) to 12.5% (5 years, a year)
+
+Falls, swings and cost
+| Fund | Largest fall, 3 years | In falls, against its category's median | Sharpe ratio, 3 years | Cost a year |
+|---|---|---|---|---|
+| Mirae Asset Large Cap Fund | −15.3% | 101% | 0.17 | 0.75% |
+| ICICI Prudential Large Cap Fund | −14.0% | 96% | 0.22 | 1.00% |
+| Median large cap fund | −15.1% | the measure itself | not worked out | 1.05% |
+
+How much the two overlap is not known: FinLit doesn't hold Mirae Asset Large Cap Fund's monthly portfolio yet.
+
+In falls: in the months the median fund of its category fell, the fund's average fall as a share of the median's; below a hundred, it fell less. The Sharpe ratio is the return above a safe rate for each unit of ups and downs. Past figures say how each fund did, not which will do better.
+
+Sources
+1. AMFI NAV file, on FinLit's fund page, Mirae Asset Large Cap Fund, 24 Dec 2026
+2. FinLit fund list (AMFI NAVs, figures worked out by FinLit), Mirae Asset Large Cap Fund, 24 Dec 2026
+3. AMFI expense ratio (TER) file, Mirae Asset Large Cap Fund, 6 Nov 2026
+4. AMFI NAV file, on FinLit's fund page, ICICI Prudential Large Cap Fund, 24 Dec 2026
+5. FinLit fund list (AMFI NAVs, figures worked out by FinLit), ICICI Prudential Large Cap Fund, 24 Dec 2026
+6. AMFI expense ratio (TER) file, ICICI Prudential Large Cap Fund, 5 Nov 2026
+```
+
+## fund-compare-ppfas-uti-nifty50
+
+```
+Q: Compare Parag Parikh Flexi Cap and UTI Nifty 50 Index Fund on returns, risk and cost.
+
+Parag Parikh Flexi Cap Fund is a flexi cap fund and UTI Nifty 50 Index Fund an index fund: unlike funds. Over five years to 24 Dec 2026, Parag Parikh Flexi Cap Fund returned 12.3% a year and UTI Nifty 50 Index Fund 9.3%.
+
+Direct plans, Growth option. Returns to 24 Dec 2026 from AMFI's NAVs; falls and the Sharpe ratio over three years, from month-end NAVs; costs from AMFI's file. Each fund is set against its own category's median.
+
+Returns side by side to 24 Dec 2026
+| Fund | 1 year | 3 years, a year | 5 years, a year |
+|---|---|---|---|
+| Parag Parikh Flexi Cap Fund | 0.3% | 11.1% | 12.3% |
+| UTI Nifty 50 Index Fund | −2.5% | 6.8% | 9.3% |
+
+Returns side by side
+- Parag Parikh Flexi Cap Fund: 0.3% (1 year) to 12.3% (5 years, a year)
+- UTI Nifty 50 Index Fund: −2.5% (1 year) to 9.3% (5 years, a year)
+
+Falls, swings and cost
+| Fund | Largest fall, 3 years | In falls, against its category's median | Sharpe ratio, 3 years | Cost a year |
+|---|---|---|---|---|
+| Parag Parikh Flexi Cap Fund | −10.0% | 44% | 0.48 | 0.68% |
+| UTI Nifty 50 Index Fund | −14.7% | not worked out for an index fund | 0.05 | 0.25% |
+
+Each against its own category
+- Parag Parikh Flexi Cap Fund: 12.3% a year over five years. The median flexi cap fund's was 12.2%: it was about level with it.
+- UTI Nifty 50 Index Fund: 9.3% a year over five years. The median Nifty 50 index fund's was 9.3%: it was about level with it.
+
+- Overlap of the two portfolios: 41.1%
+- Stocks both hold: 28
+
+Overlap counts each stock both funds hold at the smaller of its two weights and adds them up: the share of each fund that is the same holdings, in the portfolios of 30 Nov 2026.
+
+In falls: in the months the median fund of its category fell, the fund's average fall as a share of the median's; below a hundred, it fell less. The Sharpe ratio is the return above a safe rate for each unit of ups and downs. Past figures say how each fund did, not which will do better.
+
+Sources
+1. AMFI NAV file, on FinLit's fund page, Parag Parikh Flexi Cap Fund, 24 Dec 2026
+2. FinLit fund list (AMFI NAVs, figures worked out by FinLit), Parag Parikh Flexi Cap Fund, 24 Dec 2026
+3. AMFI expense ratio (TER) file, Parag Parikh Flexi Cap Fund, 8 Nov 2026
+4. AMFI NAV file, on FinLit's fund page, UTI Nifty 50 Index Fund, 24 Dec 2026
+5. FinLit fund list (AMFI NAVs, figures worked out by FinLit), UTI Nifty 50 Index Fund, 24 Dec 2026
+6. AMFI expense ratio (TER) file, UTI Nifty 50 Index Fund, 6 Nov 2026
+7. PPFAS Mutual Fund, monthly portfolio disclosure, 30 Nov 2026
+```

@@ -287,7 +287,7 @@ def test_no_document_when_a_read_fails_or_no_fund_is_found():
     assert asyncio.run(F.build(GW(fx), None, ask, "How has Parag Parikh Flexi Cap done?")) is None
     ask = F.asked("How has Axis Bluechip Fund done?")
     assert asyncio.run(F.build(GW(), None, ask, "How has Axis Bluechip Fund done?")) is None
-    assert asyncio.run(F.build(GW(), None, F.asked("Compare Parag Parikh Flexi Cap and HDFC Flexi Cap"), "")) is None
+    assert asyncio.run(F.build(GW(), None, F.asked("Compare Parag Parikh Flexi Cap and HDFC Flexi Cap"), "")) is None     # one of the two not found
 
 
 def test_overlap_rule_is_spreads_own():
@@ -392,3 +392,68 @@ def test_every_plan_gets_the_same_fund_document(q, tier, monkeypatch):
     assert doc == free and not any(b["kind"] == "plan" for b in doc["blocks"])
     assert all(OPEN.match(path) for path, _ in gw.reads), [p for p, _ in gw.reads if not OPEN.match(p)]
     assert not any(p.get("sort") == "score" or any(k.startswith("score") for k in p) for _, p in gw.reads)
+
+
+def test_who_holds_a_named_company_off_its_page(monkeypatch):
+    """COM-33 with the company named: "Which mutual funds hold the most of HDFC Bank?" is the who-holds answer for HDFC Bank, on any page."""
+    from finlit.ask import answersend
+    seen = []
+
+    async def named(gw, q, most):
+        return ["HDFCBANK"] if "HDFC Bank" in q else []
+
+    async def holders(gw, pool, sym):
+        seen.append(sym)
+        return None
+    monkeypatch.setattr(answersend.companies, "named_in", named)
+    monkeypatch.setattr(answersend.answerfund, "holders_doc", holders)
+    asyncio.run(answersend.build(GW(), "Which mutual funds hold the most of HDFC Bank?"))
+    asyncio.run(answersend.build(GW(), "Which mutual funds hold the most of this stock?", page_symbol="TCS"))
+    asyncio.run(answersend.build(GW(), "Which mutual funds hold the most of HDFC Bank?", page_symbol="TCS"))
+    assert seen == ["HDFCBANK", "TCS", "HDFCBANK"]
+
+
+# ------------------------------------------------------------------------------------------------ two funds compared (MFD-06)
+def _found(fx=FX):
+    fx = copy.deepcopy(fx)
+    for nm, code, full in (("HDFC Flexi Cap", 118955, "HDFC Flexi Cap Fund"), ("ICICI Prudential Large Cap", 120586, "ICICI Prudential Large Cap Fund"),
+                           ("HDFC Mid Cap", 118989, "HDFC Mid Cap Fund"), ("Mirae Asset Large Cap", 118825, "Mirae Asset Large Cap Fund")):
+        fx["search"][nm] = {"items": [{"name": full, "amc": "HDFC Mutual Fund", "variants": [{"code": code, "plan": "Direct", "option": "Growth Option"}]}]}
+    return GW(fx)
+
+
+WINNER = re.compile(r"\b(?:better|best|winner|wins?|beats?|beaten|outperform\w*|superior|prefer\w*|choose|pick)\b", re.I)
+
+
+def test_two_funds_of_one_category_side_by_side():
+    doc, text = run("Compare Parag Parikh Flexi Cap and HDFC Flexi Cap on returns, risk and cost.", gw=_found())
+    assert text.startswith("Parag Parikh Flexi Cap Fund and HDFC Flexi Cap Fund are both flexi cap funds. Over five years to 24 Dec 2026, "
+                           "Parag Parikh Flexi Cap Fund returned 12.3% a year and HDFC Flexi Cap Fund 18.9%")
+    assert "| Parag Parikh Flexi Cap Fund | 0.3% | 11.1% | 12.3% |" in text and "| HDFC Flexi Cap Fund | 7.0% | 14.8% | 18.9% |" in text
+    assert "| Median flexi cap fund | 4.9% | 11.1% | 12.2% |" in text                         # one category: one median beside both
+    assert "| Parag Parikh Flexi Cap Fund | −10.0% | 44% | 0.48 | 0.68% |" in text and "| Median flexi cap fund | −16.6% |" in text
+    assert "How much the two overlap is not known: FinLit doesn't hold HDFC Flexi Cap Fund's monthly portfolio yet." in text
+    assert not WINNER.search(text.replace("not which will do better", ""))
+    assert {s["name"].rsplit(", ", 1)[-1] for b in doc["blocks"] if b["kind"] == "sources" for s in b["items"]} == {"Parag Parikh Flexi Cap Fund", "HDFC Flexi Cap Fund"}
+    assert asyncio.run(F.build(_found(), None, F.asked("Compare Mirae Asset Large Cap and ICICI Prudential Large Cap"), "x"))["blocks"][0]["text"].startswith(
+        "Mirae Asset Large Cap Fund and ICICI Prudential Large Cap Fund are both large cap funds.")
+
+
+def test_two_funds_of_two_categories_each_against_its_own_median():
+    doc, text = run("Compare Parag Parikh Flexi Cap and HDFC Mid Cap on returns, risk and cost.", gw=_found())
+    assert text.startswith("Parag Parikh Flexi Cap Fund is a flexi cap fund and HDFC Mid Cap Fund a mid cap fund: unlike funds.")
+    assert "Median" not in "".join(r for r in text.splitlines() if r.startswith("|"))     # no one median for unlike funds
+    assert "- HDFC Mid Cap Fund: 19.3% a year over five years. The median mid cap fund's was 15.6%: it was well ahead of it." in text
+    assert not WINNER.search(text.replace("not which will do better", ""))
+
+
+def test_two_funds_both_held_show_their_overlap_by_the_one_rule():
+    doc, text = run("Compare Parag Parikh Flexi Cap and UTI Nifty 50 Index Fund on returns, risk and cost.")
+    ov = asyncio.run(F.build(GW(), None, F.asked("How much do Parag Parikh Flexi Cap and UTI Nifty 50 Index Fund overlap?"), "x"))
+    assert doc["cells"]["ov"]["value"] == ov["cells"]["ov"]["value"] == 41.1 and doc["cells"]["shared"]["value"] == ov["cells"]["shared"]["value"] == 28
+    assert "an index fund: unlike funds" in text and "| UTI Nifty 50 Index Fund | −14.7% | not worked out for an index fund | 0.05 | 0.25% |" in text
+    assert "How much do Parag Parikh Flexi Cap Fund and UTI Nifty 50 Index Fund overlap?" in [i["text"] for b in doc["blocks"] if b["kind"] == "followups" for i in b["items"]]
+
+
+def test_a_comparison_needs_two_different_funds_found():
+    assert asyncio.run(F.build(_found(), None, F.asked("Compare HDFC Flexi Cap and HDFC Flexi Cap Fund"), "x")) is None

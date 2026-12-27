@@ -116,7 +116,8 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
                 return doc
     # a fund, two funds' overlap, the funds that hold the page's stock, an ETF's price: before the company routes, which read "HDFC Flexi Cap"
     # as HDFC Bank. No document from it: none at all, never a company's
-    ask = answerfund.asked(question, page_symbol, page)    # `page`: the page the member asks from, so "this fund" on /funds/<code> is that fund
+    # `page`: the page the member asks from, so "this fund" on /funds/<code> is that fund; "which funds hold Titan" is Titan's, named or the page's
+    ask = answerfund.asked(question, named[0] if len(named) == 1 else page_symbol, page)
     if ask:
         doc = await answerfund.build(gw, pool, ask, question, page_symbol, levels, page=page)
         faults = answerdoc.validate(doc) if doc else []
