@@ -1,0 +1,2866 @@
+{
+ "schema": 1,
+ "doc_id": "K195",
+ "path": "/learn/knowledge/financial-instruments/fixed-deposits",
+ "title": "Fixed Deposits in India: Bank FDs, Corporate and NBFC Deposits, and Deposit Insurance",
+ "category": "Financial Instruments & Structured Products",
+ "sub": "What a fixed deposit is, how its interest and early exit are worked out, what is insured and what is not, how tax is taken, and what happened when a bank or company could not pay.",
+ "as_of": "2026-12-27",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "A fixed deposit is money left with a bank or company for a set time, at an interest rate agreed on the first day. A bank deposit is insured up to ₹5 lakh per depositor per bank; an NBFC or company deposit is not insured.",
+   "body_html": "<p>A fixed deposit, or FD, looks simple. Money goes in, a rate is printed on the receipt, and on a known date the money comes back with interest. The parts that surprise people sit around that promise: who has the money, what an early exit costs, how much is insured, and how much tax takes.</p>\n<p>Three kinds of institution take such deposits in India. Banks do, and their deposits carry insurance. A small group of finance companies and housing finance companies do, under RBI rules that ask for a rating but give no insurance. Other companies may do so under the Companies Act, on narrower terms.</p>\n<p>Breaking a deposit early changes the rate. A bank pays the rate for the time the money stayed, and may take a penalty that it told the depositor about at the start. A finance company locks the money in for three months, with a few exceptions, and after that pays little or no interest until six months are over.</p>\n<p>Interest is taxed at the person's own slab rate. Tax is also deducted at source once the year's interest crosses a limit, and that deduction is only a part payment. This page explains each of these in turn, with worked sums on made-up numbers. It then tells four real cases in which a bank or a company could not pay on time. It describes; it does not say where to put money.</p>\n"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "A fixed deposit is a loan by the depositor to a bank or company: the depositor gives up the use of the money for an agreed time and is owed the sum back with interest at an agreed rate.",
+   "body_html": "<p>RBI's name for it is a term deposit. Its directions for commercial banks describe an interest-bearing deposit received for a fixed period. They count recurring deposits, cumulative deposits, annuity deposits, reinvestment deposits and cash certificates in the same family.</p>\n<p>The word “deposit” can suggest that the money sits in a box with the owner's name on it. It does not. Once handed over, the money is the bank's or company's to use. A bank lends most of it out. The depositor holds a promise of repayment, written on a receipt or shown in an account. That is why the strength of the institution matters, and why deposit insurance exists.</p>\n<h3>The words on the receipt</h3>\n<ul>\n<li><b>Principal:</b> the sum placed.</li>\n<li><b>Tenure or term:</b> how long the money is locked in, from days to years.</li>\n<li><b>Contracted rate:</b> the yearly interest rate fixed on the first day. On a fixed rate deposit it does not move when market rates move. A bank may also offer a floating rate deposit, whose rate is tied to an outside market benchmark.</li>\n<li><b>Maturity date:</b> the day the money falls due.</li>\n<li><b>Maturity instruction:</b> what the bank does on that day, such as paying into an account or renewing.</li>\n<li><b>Payout choice:</b> interest paid out at intervals, or added to the deposit and paid at the end.</li></ul>\n<p>RBI asks a commercial bank to show the issue date, the period, the due date and the rate on the receipt. The bank also takes the maturity instruction in the application form itself. Where it has none, it sends a notice before the due date.</p>\n<h3>Where it sits among other products</h3>\n<p>A savings account can be emptied any day and earns a rate the bank can change. A fixed deposit trades that freedom for a rate that stays put. A bond is also a loan, but it can be sold to someone else, and its price moves. A debt fund holds many such loans and promises no rate at all. Post office and other government savings schemes have their own page, <a href=\"/learn/knowledge/financial-instruments/small-savings-schemes\">small savings schemes</a>. Certificates of deposit, despite the name, are a different product; see <a href=\"/learn/knowledge/financial-instruments/commercial-paper-and-certificates-of-deposit\">commercial paper and certificates of deposit</a>.</p>\n<p>Deposits are also the money that banks lend on. FinLit's page on <a href=\"/learn/economy/bank-credit-and-deposits\">bank credit and deposits</a> follows how fast deposits are growing against loans.</p>\n<p>One more word causes trouble: “corporate FD”. People use it for a deposit with a finance company, with a housing finance company, or with a manufacturer or builder. The law treats these differently. This page says “NBFC deposit”, “housing finance deposit” and “company deposit” to keep them apart. NBFC stands for non-banking financial company: a finance company that lends but is not a bank.</p>\n"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "A fixed deposit works in four steps: the rate is locked at the start, interest builds up or is paid out, the money may be taken out early at a cost, and on maturity it is repaid or renewed.",
+   "body_html": "<h3>Step 1: the rate is locked</h3>\n<p>A bank publishes a schedule of rates by tenure. The rate on the day the money goes in is the one that applies to the end. RBI's directions say a bank's rates are the same at all its branches and for all customers, and are not open to bargaining. Two deposits taken on the same day can earn different rates only for listed reasons: the tenure, the size once it reaches bulk level, or the lack of an early withdrawal option. For bulk deposits there is one more, tied to how the bank counts the money in its cash planning.</p>\n<p>Banks may also offer resident senior citizens a higher rate. It is a choice, not a duty, and the extra varies from bank to bank.</p>\n<h3>Step 2: interest builds up or is paid out</h3>\n<p>Take ₹1,00,000 at 7% a year for five years. If the interest is paid out each quarter, the depositor receives ₹1,750 every three months, or ₹35,000 in all, and the ₹1,00,000 comes back at the end.</p>\n<p>If the interest is left in, each quarter's interest joins the principal and earns interest too. With quarterly compounding the deposit grows to ₹1,41,478, so the interest is ₹41,478. The rate is the same. The difference is that the second depositor waited for the money.</p>\n<p>FinLit found no RBI rule that requires quarterly compounding for term deposits. IDFC FIRST Bank states simple interest up to 180 days and quarterly compounding beyond that. LIC Housing Finance states yearly compounding on its cumulative scheme. The rate card's small print says which.</p>\n<h3>Step 3: taking the money out early</h3>\n<p>At a bank the contracted rate falls away on an early exit. RBI's directions say interest is paid at the rate for the amount and period the money actually stayed. No interest is paid if that is less than seven days. On top of that a bank may charge a penalty, set by a policy its board approves. RBI prints no figure for it.</p>\n<p>An example with assumed rates: ₹2,00,000 is placed for three years at 7%, and taken out after exactly one year. The card rate for one year on the booking day was 6.5%, and this bank's penalty is 1 percentage point. The depositor is paid at 5.5% and receives ₹2,11,229. Without a penalty it would have been ₹2,13,320. At the contracted 7% it would have been ₹2,14,372. The early exit costs ₹3,143 of interest in all, of which ₹2,091 is the penalty itself.</p>\n<p>Two protections apply at commercial banks. An individual's term deposit of ₹1 crore or less, held alone or jointly, has to come with the early withdrawal option, leaving aside tax saver deposits, which follow their own scheme. And a penalty has to be explained when the deposit is taken: if the bank did not do that, it cannot levy one.</p>\n<h3>A loan instead of an exit</h3>\n<p>Some institutions lend against the deposit. An NBFC may, after three months, lend up to 75% of it at 2 percentage points above the deposit's own rate. On a ₹1,00,000 deposit at 7% that is up to ₹75,000, at 9%. The deposit keeps running. The limit is far lower at a company that has already failed to repay deposits. Which is cheaper depends on how long the money is needed and how far maturity is.</p>\n<h3>Step 4: maturity</h3>\n<p>On the due date the bank follows the instruction given at the start. If a bank deposit matures and nobody claims it, the money earns the savings rate or the old contracted rate, whichever is lower. If the due date is a holiday, the bank pays the contracted rate for the extra day.</p>\n<p>An NBFC tells the depositor of the maturity at least 14 days ahead, and may renew only with the depositor's express and voluntary consent. If it does not repay on a claim made at maturity, interest runs from the date of the claim until it pays, at the deposit's rate.</p>\n<h3>Joint deposits and a death</h3>\n<p>A deposit in two names often says “Either or Survivor”. At maturity one signature is enough. Before maturity a bank may need both. If one holder dies before maturity, the survivor can be paid at maturity. Being paid is not the same as owning: the bank makes it clear in writing that a survivor, like a nominee, receives the money as trustee of the dead depositor's legal heirs. An early exit needs the consent of the dead holder's legal heirs too. There is one way around it: a specific joint mandate, signed by all the holders at the start or at any later time, that lets the survivor break the deposit.</p>\n<p>A commercial bank's account form carries a clause that early closure on a depositor's death is free of penalty, even inside a lock-in. Splitting the deposit among claimants or joint holders brings no penalty either, if its period and total stay the same. An NBFC deposit can have one nominee. Nominees, claims and unclaimed money are covered in <a href=\"/learn/knowledge/market-concepts/nomination-transmission-and-unclaimed-investments\">nomination, transmission and unclaimed investments</a>.</p>\n"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "Fixed deposits are sorted by who takes the money (a bank, an NBFC, a housing finance company or another company), by how interest is paid, and by whether the money can come out early.",
+   "body_html": "<h3>By who takes the money</h3>\n<p>This is the difference that matters most, because it settles the insurance and the rulebook.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Point</th><th>Bank</th><th>NBFC</th><th>Housing finance company</th><th>Other company</th></tr></thead><tbody><tr><td>Rules made by</td><td>RBI</td><td>RBI</td><td>RBI</td><td>Parliament and the central government, under the Companies Act</td></tr><tr><td>Deposit insurance</td><td>₹5,00,000 per depositor per bank</td><td>None</td><td>None</td><td>None: not a bank</td></tr><tr><td>Shortest and longest term</td><td>Seven days; RBI's text gives no longest</td><td>At least 12 months, up to 60</td><td>Same as an NBFC</td><td>Set by rules FinLit has not read</td></tr><tr><td>Highest rate</td><td>No ceiling in the rules read</td><td>12.5% a year</td><td>12.5% a year</td><td>Set by rules FinLit has not read</td></tr><tr><td>Credit rating of deposits</td><td>Not asked for by the deposit rules</td><td>At least BBB-, renewed at least once a year</td><td>At least BBB-, renewed at least once a year</td><td>Asked for: with the invitation, and every year for public deposits</td></tr><tr><td>Early exit</td><td>A right up to ₹1 crore for individuals, tax saver deposits aside</td><td>After three months, at the company's choice unless its terms give a right; mostly shut once it fails to repay</td><td>Same as an NBFC</td><td>Set by rules FinLit has not read</td></tr><tr><td>Tax deducted once yearly interest is above</td><td>₹50,000, or ₹1,00,000 for a senior citizen</td><td>₹10,000</td><td>₹10,000</td><td>₹10,000</td></tr></tbody></table></div>\n<p>Only a few finance companies can take deposits from the public. An NBFC needs a certificate that allows it, and RBI says it has issued none to a new NBFC since 1997. A finance company without that certificate cannot take a public deposit, however well known it is. RBI's website carries the list of those that may. Individuals, partnership firms and other unincorporated bodies cannot take public deposits as a business.</p>\n<h3>By how interest is paid</h3>\n<ul>\n<li><b>Cumulative:</b> interest is added to the deposit and paid at the end.</li>\n<li><b>Non-cumulative:</b> interest is paid out monthly, quarterly, half-yearly or yearly. On the cards FinLit read, monthly payouts carry a slightly lower printed rate, because the money leaves sooner.</li>\n<li><b>Recurring deposit:</b> a fixed sum is added each month. RBI counts it as a term deposit.</li></ul>\n<h3>By whether the money can come out early</h3>\n<ul>\n<li><b>Callable:</b> can be closed early, on the bank's terms.</li>\n<li><b>Non-callable:</b> cannot be closed early. This is one of the grounds on which a bank may set a different rate. A commercial bank may offer it to an individual only above ₹1 crore. Nothing obliges a bank to refuse an exit above that line; it is free to agree one.</li>\n<li><b>Tax saver:</b> a term deposit of at least five years with a scheduled bank under a notified scheme, for people outside the default tax regime. Its lock-in comes from the scheme, which FinLit has not read.</li></ul>\n<h3>By size and by customer</h3>\n<p>Large single deposits are called bulk deposits and get their own rates. The line depends on the kind of bank.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Kind of bank</th><th>Bulk starts at</th></tr></thead><tbody><tr><td>Commercial banks and small finance banks</td><td>₹3 crore</td></tr><tr><td>Regional rural banks</td><td>₹1 crore</td></tr><tr><td>Urban co-operative banks: scheduled, in Tier 3 or Tier 4</td><td>₹1 crore</td></tr><tr><td>Other urban co-operative banks</td><td>₹15 lakh</td></tr><tr><td>Rural co-operative banks</td><td>₹15 lakh</td></tr></tbody></table></div>\n<p>Non-resident Indians have their own deposit accounts. An NRE term deposit runs for at least one year, and gets no senior citizen rate. This page does not go further into them.</p>\n<p>The rules quoted here for “banks” are the ones for commercial banks. Small finance banks, regional rural banks and co-operative banks have directions of their own. They are close in wording but are separate texts, and FinLit read them only for the bulk line.</p>\n"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "Fixed deposit sums need only a few formulas: the maturity value, the yearly yield, the rate after an early exit, the insured part, and what is left after tax and inflation.",
+   "body_html": "<p>All amounts and rates in this section are made up to show the working. They are not rates on offer.</p>\n<h3>Maturity value</h3>\n<p>Maturity value = principal × (1 + yearly rate ÷ n)<sup>n × years</sup>, where n is how many times a year interest is added.</p>\n<p>₹1,00,000 at 7% with interest added four times a year becomes ₹1,41,478 in five years.</p>\n<h3>Yearly yield</h3>\n<p>Yearly yield = (1 + yearly rate ÷ n)<sup>n</sup> − 1. It shows what a rate comes to after a year of compounding.</p>\n<p>At 7% with quarterly compounding, ₹1,00,000 becomes ₹1,07,186 in one year, a yield of 7.19%. Two cards that both print 7% can therefore pay different sums. A commercial bank may not advertise only the compounded yield: the simple yearly rate goes with it.</p>\n<h3>Rate after an early exit</h3>\n<p>Bank: rate paid = card rate for the time actually run − penalty. Card rate here means the one in force on the day of booking at the banks whose cards FinLit read. IDFC FIRST Bank uses the contracted rate instead if that is lower.</p>\n<p>NBFC: nothing between three and six months, then the rate for the time run less 2 percentage points. Suppose ₹1,00,000 is repaid after one year and the company's one-year rate is 7%. An NBFC pays 5%, or ₹5,000. A housing finance company takes off 1 point and pays 6%, or ₹6,000. The full 7% would have been ₹7,000.</p>\n<p>After four months the NBFC pays no interest at all. A housing finance company may pay an individual up to 4% a year: at that ceiling, four months on ₹1,00,000 earn ₹1,333.</p>\n<h3>The insured part</h3>\n<p>Insured part = the lower of ₹5,00,000 and everything one person holds at one bank in one capacity, principal and interest together, after the bank takes any dues.</p>\n<p>Suppose a deposit of ₹4,80,000 has earned ₹45,000 of interest. The bank owes ₹5,25,000. Insurance covers ₹5,00,000 and leaves ₹25,000 outside it. If the same person also owes the bank ₹1,00,000, the bank can set that off first. The claim becomes ₹4,25,000, all of it within the limit.</p>\n<p>Joint names change the count. A person's own deposit, a joint deposit in the order A and B, and another in the order B and A are three separate holdings for this purpose. Each has its own ₹5,00,000 limit: by FinLit's sum, up to ₹15,00,000 at one bank. Two joint deposits in the same order share one limit.</p>\n<h3>After tax and after inflation</h3>\n<p>Rate after tax = rate × (1 − slab rate). Real rate = (1 + rate) ÷ (1 + inflation) − 1.</p>\n<p>At 7% and a 30% slab, leaving out cess and surcharge, 4.9% remains. If prices rise by 5% a year, the 7% is worth 1.90% before tax in buying power. After tax the figure is -0.10%: the balance is larger in rupees but buys slightly less. <a href=\"/learn/economy/cpi-inflation\">CPI inflation</a> is the retail price measure RBI targets, and <a href=\"/learn/economy/money-arithmetic\">money arithmetic</a> gives the real return formula with another example.</p>\n"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "India's rules for fixed deposits come from three places: RBI for banks, NBFCs and housing finance companies, the Companies Act for other companies, and the Income-tax Act, 2025 for the tax on interest.",
+   "body_html": "<h3>Bank deposits</h3>\n<p>RBI rewrote its rulebook in November 2025. The directions on deposit rates for commercial banks replaced a 2016 text and carry most of its rules forward, among them the seven-day minimum, the uniform rate and the penalty that has to be told in advance. So these duties are older than the date beside them in the table below: that date is of the text FinLit read. What is new from 1 October 2026 is about bulk deposits. Their rates go on the bank's website at 10:00 am each business day, by 10:10 am at the latest, and may differ by how the bank counts the money in its liquidity planning.</p>\n<p>RBI's text sets no ceiling on what a bank may pay a resident. RBI's own policy rate, and why it moved in 2026, is on the page on <a href=\"/learn/economy/rbi-monetary-policy\">RBI monetary policy</a>.</p>\n<h3>NBFC and housing finance deposits</h3>\n<p>An NBFC with the right certificate may take public deposits of up to one and a half times its net owned funds, broadly its own capital. A housing finance company has the same cap, and a second one: its deposits, certain borrowings and National Housing Bank loans together stay within 12 times its net owned funds.</p>\n<p>Neither may take a public deposit that is repayable on demand. Both keep liquid assets of at least 15% of their public deposits, with at least 10% of the deposits in approved securities. Both need an investment grade rating for the deposits, BBB- or better, at least once a year. If the rating falls below that, the company stops taking and renewing deposits at once. Existing ones run on to their maturity.</p>\n<p>The first three months are a lock-in for both. The exceptions are the depositor's death, and an individual's medical emergency or a notified natural calamity. In such an emergency, the company may pay up to half of the principal or ₹5 lakh, whichever is lower. For a critical illness it may pay the full principal, and tiny deposits of up to ₹10,000 can also come back in full. None of these emergency payments carries interest.</p>\n<p>After three months an early exit is at the company's sole discretion. If the deposit's own terms allow it, though, the company has to repay on request. All this is for a company that repays on time; the next heading tells the other case. The two kinds of company differ on the interest.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Repaid early</th><th>NBFC now</th><th>Housing finance company now</th><th>NBFC under the draft</th></tr></thead><tbody><tr><td>After three months, up to six</td><td>No interest</td><td>Up to 4% a year for individuals; none for others</td><td>Up to 4% a year for individuals; none for others</td></tr><tr><td>After six months</td><td>2 points below the rate for the time run</td><td>1 point below the rate for the time run</td><td>1 point below the rate for the time run</td></tr><tr><td>After a depositor's death</td><td>After three months, the two lines above apply</td><td>Contracted rate up to repayment</td><td>Contracted rate up to repayment</td></tr></tbody></table></div>\n<p>The last column is a proposal. RBI published it on 2 December 2026 and took comments until 24 December 2026. It would start on 1 April 2027 if adopted. Until then the “NBFC now” column is the rule.</p>\n<h3>When the company has already failed to pay</h3>\n<p>RBI's rules call a company a “problem NBFC” in five situations. One is that it has refused or failed to meet, within five working days, a lawful demand to repay a matured deposit. The limits that follow bind housing finance companies too.</p>\n<p>After the first three months such a company may repay early only to meet an emergency. It may return a tiny deposit in full, or up to ₹10,000 of a larger one. A loan against the deposit has the same limits, at 2 percentage points above the deposit's rate. Repayment on a depositor's death stays outside these limits. So a depositor who wants to leave because the company is in trouble may find the early exit shut.</p>\n<h3>Company deposits</h3>\n<p>A company that is not a bank or an NBFC cannot take deposits from the public except as the Companies Act allows. Two doors are open. It may take deposits from its own members, after a resolution and a circular that shows its credit rating. Or, if it is a public company with a prescribed net worth or turnover, it may take them from others. The rating is then renewed every year of the deposit.</p>\n<p>By 30 April each year the company puts aside at least 20% of the deposits that mature in the next financial year, in a separate bank account. A secured deposit has a charge on the company's assets behind it. An unsecured one has to be called unsecured in the circular and the form.</p>\n<p>The penalty for breaking these rules, or for not repaying in time, falls on both the company and its officers. The company repays the deposit with interest and pays a fine. The fine is at least ₹1 crore or twice the deposit, whichever is lower, and at most ₹10 crore. An officer in default faces up to seven years in prison and a fine of ₹25 lakh to ₹2 crore. If the officer is proved to have acted knowingly or wilfully to deceive, the Act's section on fraud applies as well.</p>\n<p>The depositor has a remedy too. Someone not repaid on the agreed terms may apply to the National Company Law Tribunal. It can order the company to pay the sum due, or to make good a loss that the non-payment caused.</p>\n<p>The detailed limits sit in the Companies (Acceptance of Deposits) Rules, 2014. FinLit could not open the full rules on an official site, so it gives no figure from them.</p>\n<h3>Deposit insurance</h3>\n<p>The Deposit Insurance and Credit Guarantee Corporation (DICGC), owned by RBI, insures ₹5,00,000 per depositor per bank, a limit in effect since 4 February 2020. The bank pays the premium, and joining is compulsory. DICGC insured 1,950 banks on 31 March 2026: commercial banks, including foreign banks' branches, regional rural and local area banks, and co-operative banks. Primary co-operative societies are not insured.</p>\n<p>All of one person's savings, current, recurring and fixed deposits at every branch of a bank are added up for one limit. A sole proprietor's business account is added to that person's own accounts. Money held as a partner, a guardian, a director of a company, a trustee or a joint holder is counted apart. How fast the money comes, and how much of India's deposits is covered, is told on the page on <a href=\"/learn/economy/bank-failures-and-safeguards\">bank failures and safeguards</a>.</p>\n<p>Until 31 March 2026 each bank paid the same premium, 12 paise for every ₹100 of deposits. Since 1 April 2026 it is 8, 10, 11 or 12 paise by the bank's risk rating, with a discount of up to 25% for a long clean record. The rating is kept secret, so depositors cannot use it.</p>\n<h3>Tax on the interest</h3>\n<p>Interest is added to the person's income and taxed at the slab rate, year by year. It is taxed as it is received or as it builds up, by the method the person regularly keeps. The Income-tax Act, 2025 took over from the 1961 Act on 1 April 2026.</p>\n<p>Tax deducted at source, or TDS, comes first. A bank, co-operative bank or post office deducts 10% once the year's interest is above ₹50,000, or above ₹1,00,000 for a resident who is 60 or older at any time in the year. Other payers, such as NBFCs, housing finance companies and companies, deduct once it is above ₹10,000, whatever the person's age. Once the limit is crossed, tax is deducted on the whole interest, not only on the part above it. Without a PAN the rate is 20%.</p>\n<p>An example: a person under 60 earns ₹80,000 of bank interest and is in the 20% slab. The bank deducts ₹8,000. The tax due, before cess, is ₹16,000, so ₹8,000 is still to be paid. Interest of ₹12,000 from a bank would see no deduction; from an NBFC, ₹1,200 would go.</p>\n<h3>Form No. 121 and the two regimes</h3>\n<p>A nil tax bill does not stop the deduction by itself. The person has to tell the payer, in Form No. 121, that tax on the year's estimated income will be nil. Someone below 60 cannot use the form if that year's interest and similar income is above the amount on which no tax is charged. A resident of 60 or more is not held to that extra test. The estimate counts the rebate and other deductions. A false declaration can lead to prosecution.</p>\n<p>The default tax regime allows no deduction for deposit interest and none for a five-year deposit. A person who opts out of it can use two. A resident senior citizen can deduct up to ₹50,000 of interest on deposits with banks, co-operative banks and post offices; the section does not name NBFCs or companies. And a five-year deposit with a scheduled bank under the notified scheme counts towards the ₹1,50,000 limit for listed savings. For a person under 60 the interest deduction covers savings accounts only. Slabs, rebates and returns are in <a href=\"/learn/knowledge/market-concepts/taxing-your-investments\">taxing your investments</a>.</p>\n"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "Deposit insurance in the United Kingdom and the United States is built like India's, with one limit for each depositor at each bank, but the amounts and the way joint money is counted differ.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Country</th><th>Limit</th><th>Counted</th></tr></thead><tbody><tr><td>India</td><td>₹5,00,000, since 4 February 2020</td><td>Per depositor, per bank, in the same capacity</td></tr><tr><td>United Kingdom</td><td>£120,000, since 1 December 2025</td><td>Per depositor, per authorised firm</td></tr><tr><td>United States</td><td>$250,000, on a page last updated on 1 April 2024</td><td>Per depositor, per insured bank, for each ownership category</td></tr></tbody></table></div>\n<h3>The United Kingdom raised its limit in 2025</h3>\n<p>The UK limit had been £85,000 since 2017. The Prudential Regulation Authority, part of the Bank of England, first proposed £110,000. After the comments and newer inflation figures it settled on £120,000. It said the limits are to be reviewed as the economy and the financial system change.</p>\n<h3>The United States counts by type of ownership</h3>\n<p>In the United States a single account, a joint account and certain retirement accounts at the same bank are separate categories. In a joint account each co-owner is covered for $250,000. India also counts joint holdings apart from a person's own, but by a different test: the same names in the same order share one limit, whatever the number of people. So a joint deposit of two people in India carries ₹5,00,000 in all, not ₹5,00,000 each.</p>\n<h3>What one study found about a run in India</h3>\n<p>Insurance is meant to keep people calm. One study tested that on an Indian co-operative bank in March 2001. A large co-operative bank in the same city had failed, and depositors rushed to this one too, though the authors call it solvent and it had almost no dealings with the failed bank. The researchers had the record of each transaction at its head office, where 4,574 people held fixed deposits and 10,691 held savings or current accounts.</p>\n<p>They found that insurance helped only in part. In savings and current accounts, people above the limit, then ₹1,00,000, were much more likely to withdraw. For fixed deposits that link was weak, and in a fuller test it was too uncertain to count. In both groups, larger balances below the limit were more likely to leave, and people with a loan from the bank or a longer history with it were less likely to. Six months later, only about 10% of the savings and current account holders who had withdrawn were back at their old balance.</p>\n<p>The paper is a working paper of 2008 on one bank and one event. The limit is higher now and the payout rules have changed since, so it shows how people behaved then, not how they would now.</p>\n"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Fixed deposit cases in India show what a depositor can claim when the taker cannot pay: in two companies they shared with other creditors, in a third they waited on a tribunal's dates, and in one bank the insurer paid.",
+   "body_html": "<h3>Dewan Housing Finance Corporation Limited: small claims in full, larger ones in part</h3>\n<p>This housing finance company went into insolvency in December 2019, on RBI's application. In January 2020 the Supreme Court was told that nearly one lakh people had deposits with it.</p>\n<p><b>The first round.</b> Some depositors had asked the Court to lift High Court orders that stopped the company from paying them. They argued that the National Housing Bank Act and the RBI Act put deposits ahead of the claims of bond holders. On 31 January 2020 the Court did not decide that point. It said the depositors' claims were to be considered without being influenced by the High Court's orders, and left them free to raise every point before the creditors' committee, the administrator and the tribunal.</p>\n<p><b>The plan.</b> Deposit holders claimed ₹5,375 crore as a class and had about 6.18% of the vote. They voted against the plan of Piramal Capital and Housing Finance Limited. The committee approved the plan by 93.65% and the split of the money by 86.95%. A holder with an admitted claim of up to ₹2 lakh was to get all of it. For the part above ₹2 lakh, a holder was to get an amount equal to the liquidation value of the security kept for depositors. The company law tribunal approved the plan in June 2021 but suggested a second look at the split. About 89% of the committee refused.</p>\n<p><b>What the depositors said.</b> The two Acts require deposits to be repaid on their terms, in full. The money had been held in trust, and was not the company's.</p>\n<p><b>What the successful bidder said.</b> The Acts do not order full repayment. How the money is shared is for the creditors' committee, and depositors had been represented there.</p>\n<p><b>What was held.</b> On 1 April 2025, in 2025 INSC 421, the Supreme Court held that neither Act mandates full payment of deposits or gives depositors a right to it. An authority may order repayment of a deposit or part of it, and none had done so here. The Court found no legal fault in the appeal tribunal's decision and dismissed the depositors' appeals.</p>\n<p><b>Later steps.</b> FinLit read the depositors' and the bidder's submissions and paragraphs 90 to 99 and 111 of this judgment on 27 December 2026. FinLit could not search the Supreme Court's site, and a later order may exist.</p>\n<h3>Jaiprakash Associates Limited: more time, then a last date</h3>\n<p>This company had taken deposits before the Companies Act, 2013 changed the rules. Section 74, as it then stood, gave such companies a year to repay, and let them ask a tribunal for more time. In June 2016 the tribunal gave this one until 31 March 2017 to repay ₹1,079.31 crore plus interest.</p>\n<p><b>What a depositor said.</b> The time had been extended again and again since 2015. Nothing bound the company to use the money from its cement plants to repay depositors.</p>\n<p><b>What the company said.</b> It was selling the plants. Repayment would start around 25 March 2017 and finish by 30 March 2017.</p>\n<p><b>What was held.</b> On 2 March 2017 the National Company Law Appellate Tribunal, in Company Appeal (AT) No. 11 of 2016, noted that the company had paid no depositor since the June 2016 order. It left the date of 31 March 2017 in place, said a further extension was not desirable, and told the lower tribunal to close the company's petition. If the dues were not paid by then, the Registrar of Companies was to move to have the company, its directors and its officers in default punished. Depositors were free to sue for damages.</p>\n<p><b>Later steps.</b> FinLit found no official record of whether these depositors were paid. An insolvency case against the company was admitted on 3 June 2024. On 17 March 2026 a tribunal in Prayagraj approved a plan for it that had 93.81% of the creditors' vote. FinLit read that order in part on 27 December 2026 and does not say what it gives to any depositor. FinLit read the 2017 judgment in full on 27 December 2026. FinLit could not search the Supreme Court's site, and a later order may exist.</p>\n<h3>Jaypee Infratech Limited: the claim that was not filed</h3>\n<p>This company, a subsidiary of Jaiprakash Associates Limited, also had fixed deposits when it entered insolvency. A plan by NBCC (India) Limited, one of the bidders, promised holders with admitted claims, ₹29 crore in all, 100% of their principal within 90 days of approval. Holders of about ₹90 crore had filed no claim, and the plan ended the company's liability to them.</p>\n<p><b>What the depositors' representative said.</b> In the creditors' committee the representative asked that all claims received up to the approval of the plan be honoured.</p>\n<p><b>What the tribunal did.</b> In March 2020 it approved the plan but added that the bidder had to provide for depositors who had not claimed, whenever they came forward.</p>\n<p><b>What the bidder said.</b> The direction was unjustified and went beyond what an earlier Supreme Court judgment allows.</p>\n<p><b>What was held.</b> On 24 March 2021 the Supreme Court, in Civil Appeal No. 3395 of 2020, agreed with the bidder. Claims have to be filed within the time allowed. A bidder cannot be expected to provide for a depositor who did not do so. It set aside the tribunal's direction.</p>\n<p><b>Later steps.</b> The same judgment sent the plan as a whole back to the creditors, for other reasons, and allowed two bidders to file fresh ones. A different bidder's plan was approved on 7 March 2023, and the appeal tribunal dismissed two appeals against it on 21 February 2024. It also turned down an applicant who had filed no claim in the insolvency. What that later plan gave deposit holders is not in the parts FinLit read. FinLit read the pages on deposits and the closing part of the 2021 judgment, and the opening and the end of the 2024 one, on 27 December 2026. FinLit could not search the Supreme Court's site, and a later order may exist.</p>\n<h3>The Yashwant Co-operative Bank Ltd., Phaltan: a bank with insurance</h3>\n<p>RBI cancelled this Maharashtra bank's licence by an order of 18 May 2026. Banking business ended at the close of 19 May 2026, and the state was asked to appoint a liquidator.</p>\n<p><b>What depositors were due.</b> RBI had earlier put the bank under directions. By the bank's own data, about 99.02% of its depositors were within the insurance limit on the day those directions began, so they were entitled to their full money from DICGC. DICGC had already paid ₹106.96 crore by 20 April 2026, before the licence went, to those who had asked for it. The release does not say what those above the limit will get for the rest.</p>\n<p><b>Not a single event.</b> RBI cancelled the licence of Sarvodaya Co-operative Bank Ltd., Mumbai a week earlier. There about 98.36% were within the limit on the same basis, and DICGC had paid ₹26.72 crore by 31 March 2026.</p>\n<p><b>Later steps.</b> FinLit read RBI's releases of 12 and 19 May 2026, not the orders themselves. It has not looked for an appeal, and has not verified how far either liquidation has gone.</p>\n<h3>What the four have in common</h3>\n<p>A fixed rate did not decide what was paid once the money ran short. In the two insolvency cases it depended on the creditors' plan, the size of the claim and whether it was filed in time. In the third company it depended on dates a tribunal allowed. In the bank, the insurance limit decided it.</p>\n"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "Fixed deposits matter to savers who want a known sum, to anyone weighing a deposit against a bond or a debt fund, and to banks, which pay for the insurance behind them.",
+   "body_html": "<h3>For a saver</h3>\n<p>A fixed deposit gives a known sum. A person who needs a certain amount on a certain date can plan for it. The other side is that the rate does not rise if market rates do. New deposits may earn more, while old ones carry on at the old rate until they mature.</p>\n<p>RBI raised the repo rate to 6.00% on 4 December 2026, after a rise in October. Banks' average rate on fresh rupee term deposits was 5.82% in October 2026, up from 5.61% in September, while the average on all outstanding deposits was 6.57%. The two averages cover commercial banks other than regional rural and small finance banks. Old deposits keep the rate of the day they were booked, so the two averages differ. The page on <a href=\"/learn/economy/interest-rates-and-bond-yields\">interest rates and bond yields</a> follows deposit rates beside bond yields.</p>\n<h3>The same year, three products</h3>\n<p>After tax, products with similar names can differ in both the sum and the timing. The table uses made-up rates and ₹1,00,000 for one year, for a person in the 30% slab. Cess, surcharge, costs and losses are left out. The higher rate on the bond is an assumption, not a fact about bonds.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Product</th><th>Earned</th><th>Tax at 30%</th><th>Left</th><th>When the tax falls</th></tr></thead><tbody><tr><td>Bank FD at 7%</td><td>₹7,000</td><td>₹2,100</td><td>₹4,900</td><td>Each year, on the interest</td></tr><tr><td>NBFC or company deposit at 8%</td><td>₹8,000</td><td>₹2,400</td><td>₹5,600</td><td>Each year, on the interest</td></tr><tr><td>Corporate bond at 8%, interest only</td><td>₹8,000</td><td>₹2,400</td><td>₹5,600</td><td>Each year, on the interest</td></tr><tr><td>Debt fund up by 7.5%</td><td>₹7,500</td><td>₹2,250</td><td>₹5,250</td><td>Only when units are sold</td></tr></tbody></table></div>\n<p>Three points sit behind it. Interest from a deposit and interest from a bond are taxed the same way, at the slab rate. A debt fund bought on or after 1 April 2023 is also taxed at the slab rate, however long it is held, if it is a specified fund: more than 65% in debt and money market instruments. So none of the three has a lower rate on ordinary income.</p>\n<p>The gaps are elsewhere. One is timing. If ₹1,00,000 grows at 7% for five years and the 30% tax is paid each year, ₹1,27,022 is left. If the same growth is taxed only at the end, the value is ₹1,40,255, the gain ₹40,255, the tax ₹12,077, and ₹1,28,179 is left: ₹1,157 more, from delay alone.</p>\n<p>The other is a price gain. A listed bond held for more than 12 months and sold at a profit has that gain taxed at 12.5%. On a ₹4,000 gain that is ₹500, against ₹1,200 at the slab rate. A bond's price can also fall. A gain on an unlisted bond gets no such rate. The other two products have pages of their own: <a href=\"/learn/knowledge/financial-instruments/government-and-corporate-bonds\">government and corporate bonds</a>, and <a href=\"/learn/knowledge/mutual-funds/debt-mutual-funds\">debt mutual funds</a>.</p>\n<h3>For banks</h3>\n<p>Banks pay for the insurance behind their deposits. DICGC took in ₹29,947 crore of premium in 2025-26, paid ₹1,988 crore in claims, all for co-operative banks, and ended the year with a fund of ₹2,61,823 crore. That is 2.39% of the deposits it insures. Under the premium rates in force since April 2026, a bank with a better rating pays less.</p>\n"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "The risks of a fixed deposit are that the taker may not repay, that only part may be insured, that an early exit costs interest, that rates may rise after booking, and that inflation and tax may eat the gain.",
+   "body_html": "<h3>Who owes the money</h3>\n<p>A bank deposit above ₹5,00,000 depends, for the part above, on the bank. A deposit with an NBFC, a housing finance company or another company depends wholly on that company. The NBFC's own form has the depositor sign that the money is placed at own risk and volition, and says RBI takes no responsibility for the company's soundness or for repayment. Its advertisement says the deposits are not insured.</p>\n<p>A credit rating is an opinion about the chance of repayment. It can be cut, and it is not a promise by the rating agency. An NBFC whose rating falls below the floor stops taking deposits, but a person already inside waits for maturity. When a bond issue needs a rating is on the page on <a href=\"/learn/economy/credit-ratings-and-independent-directors\">credit ratings and independent directors</a>.</p>\n<h3>Money that is frozen for a time</h3>\n<p>Insurance does not mean the money is there the next day. When RBI puts a bank under directions, withdrawals can stop at once. That happened at Nagar Sahakari Bank Ltd., Maharajganj from the close of business on 4 December 2026. RBI said this was not a cancellation of the licence.</p>\n<h3>Early exit and lock-in</h3>\n<p>An early exit at a bank costs interest, and possibly a penalty. At a finance company there may be no exit for three months, no interest for the next three at an NBFC, and no right to leave unless the terms give one. Once a company has failed to repay deposits, even an emergency brings back only up to ₹10,000 of a larger deposit. LIC Housing Finance's page, for example, says early withdrawal is at its sole discretion and cannot be claimed as a right.</p>\n<h3>Rates and renewal</h3>\n<p>A long deposit locks a rate in both directions. If rates rise, the depositor is left with the old one. If they fall, the new deposit at maturity earns less. A renewal does not carry the old rate with it: Shriram Finance's page, for one, says the rate of the day of renewal applies.</p>\n<h3>Common misreadings</h3>\n<ul>\n<li><b>“An FD has no risk.”</b> The rate is fixed. The ability to pay it is not.</li>\n<li><b>“Insurance is ₹5 lakh per branch, or per account.”</b> It is per person per bank, all branches together, in one capacity.</li>\n<li><b>“Interest comes on top of the ₹5 lakh.”</b> It is inside the limit. In RBI's own example, ₹4,95,000 with ₹4,000 of interest is covered at ₹4,99,000.</li>\n<li><b>“RBI regulates it, so RBI stands behind it.”</b> RBI sets the rules. It does not promise repayment.</li>\n<li><b>“The bank deducted tax, so the tax is done.”</b> The deduction is 10%. The slab rate may be more, or less.</li>\n<li><b>“A senior citizen can always stop the deduction.”</b> Only when tax on the year's estimated income is nil, and only by giving the form.</li>\n<li><b>“A five-year deposit always saves tax.”</b> Not in the default regime.</li>\n<li><b>“The nominee or the survivor becomes the owner.”</b> The bank pays either of them as trustee of the legal heirs.</li></ul>\n<h3>Limits of this page</h3>\n<p>The rules move, and rate cards move faster. The drafts described here may change before they are adopted, or may not be adopted. The four cases were picked because the orders could be read, not because they are typical. FinLit found no figure for how often deposits are repaid late or not at all.</p>\n"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "Fixed deposit holders can follow a short list: the taker's rate card and rating, the maturity date and instruction, RBI's drafts and directions, and the year's total interest for tax.",
+   "body_html": "<h3>On a form or a rate card</h3>\n<ul>\n<li>The full legal name of the taker, and whether it is a bank, an NBFC, a housing finance company or another company.</li>\n<li>The date from which the rates apply, and the amount and age group the table is for.</li>\n<li>How often interest is added, and whether the printed figure is a yearly rate or a yield.</li>\n<li>The early exit terms: the penalty, any lock-in, and whether an exit is a right.</li>\n<li>The maturity instruction, the nominee, and for a joint deposit the mandate for the survivor.</li>\n<li>For a company or NBFC: the rating, its date, and the lines on insurance and on RBI's role.</li></ul>\n<h3>Rate cards on their dates</h3>\n<p>The table shows what five cards look like. It is in alphabetical order, the dates differ, and each rate is for a deposit of about one year, for customers below 60 unless said. It is not an offer or a ranking, and the cards may have changed since.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Taker</th><th>Kind</th><th>Dated</th><th>Rate for about one year</th><th>Early exit, by its own page</th></tr></thead><tbody><tr><td>Bajaj Finance</td><td>NBFC</td><td>12 December 2026</td><td>7.10% (12 to 17 months, at maturity)</td><td>Not in the first three months, with exceptions; no interest up to six; then 2 points less</td></tr><tr><td>HDFC Bank</td><td>Bank</td><td>16 December 2026</td><td>6.60%; seniors 7.10% (one year to under 15 months)</td><td>1 point below the booking day's rate for the time run</td></tr><tr><td>IDFC FIRST Bank</td><td>Bank</td><td>1 September 2026</td><td>6.50%; seniors 6.75% (one year to 370 days)</td><td>1% penalty; none for seniors below ₹3 crore or after a holder's death</td></tr><tr><td>LIC Housing Finance</td><td>Housing finance company</td><td>21 December 2026</td><td>7.05% (one year, up to ₹3 crore)</td><td>At its discretion; 3% a year for individuals after three and up to six months</td></tr><tr><td>Shriram Finance</td><td>NBFC</td><td>15 December 2026</td><td>7.25% (12 months)</td><td>Not read</td></tr></tbody></table></div>\n<h3>In the rules and the market</h3>\n<ul>\n<li>RBI's final text on early repayment by NBFCs and housing finance companies, after the drafts of 2 December 2026.</li>\n<li>RBI's next policy meeting, on 3 to 5 February 2027, and the monthly release on bank deposit rates.</li>\n<li>Any change to the ₹5,00,000 limit. FinLit found no official proposal to raise it.</li>\n<li>RBI's press releases, where directions on a bank and licence cancellations appear.</li>\n<li>The Union Budget, for the limits on deduction at source.</li>\n<li>From 1 April 2027, a no-deduction declaration can also be given to a depository for listed units, securities and dividends. It does not change the route for deposits.</li></ul>\n<p>RBI's website carries its list of NBFCs that may take deposits. Where a taker does not pay, the routes are in <a href=\"/learn/knowledge/market-concepts/investor-protection-and-grievance-redress\">investor protection and grievance redress</a>.</p>\n"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "Fixed deposit questions come back to four things: whether the money is insured, what leaving early costs, how tax is taken, and who is paid when something goes wrong.",
+   "body_html": "<p>Short answers follow, for the rules as FinLit read them on 27 December 2026.</p>\n<details class=\"kd-dd\"><summary>Is a fixed deposit insured, and for how much?</summary><div>\n<p>A fixed deposit with an insured bank is covered up to ₹5,00,000 for each depositor at each bank. That sum counts principal and interest together, and adds up the person's savings, current, recurring and fixed deposits at every branch. The part above it depends on the bank. A deposit with an NBFC, a housing finance company or any other company has no such cover.</p></div></details>\n<details class=\"kd-dd\"><summary>What does it cost to break a bank FD early?</summary><div>\n<p>Breaking a bank FD early costs part of the interest, not the principal. The bank pays its rate for the time the money stayed, instead of the contracted rate, and may take a penalty off that. Each bank's board approves its own penalty. If the bank did not tell the depositor about it when the deposit was taken, it cannot charge one. An exit within seven days earns nothing.</p></div></details>\n<details class=\"kd-dd\"><summary>Can a bank refuse to let an FD be withdrawn early?</summary><div>\n<p>A commercial bank has to allow early withdrawal of an individual's term deposit of ₹1 crore or less, whether it is held alone or jointly. Above ₹1 crore, or for a company or a firm, the bank may offer a deposit that cannot be closed early. The form says so if it is one. Tax saver deposits of five years follow their own scheme.</p></div></details>\n<details class=\"kd-dd\"><summary>How is a company or NBFC deposit different from a bank FD?</summary><div>\n<p>A company or NBFC deposit has no deposit insurance, so repayment rests on that company alone. An NBFC deposit runs for at least 12 months and up to 60, carries a credit rating, and cannot pay more than 12.5% a year. It is locked in for three months, with exceptions for a death or an emergency. Tax is deducted once the year's interest is above ₹10,000, against ₹50,000 at a bank.</p></div></details>\n<details class=\"kd-dd\"><summary>When does a bank deduct tax from FD interest?</summary><div>\n<p>A bank deducts tax from FD interest when the total for the year goes above ₹50,000, or above ₹1,00,000 for a resident of 60 or more. The rate is 10% on the whole interest, and 20% if there is no PAN. It is a part payment: the interest is taxed at the person's slab rate, and any difference is paid or refunded with the return.</p></div></details>\n<details class=\"kd-dd\"><summary>Which form stops tax being deducted from deposit interest?</summary><div>\n<p>Form No. 121 does this under the Income-tax Rules, 2026. It is a declaration to the bank or company that tax on the person's estimated income for the year will be nil. A low income or a rebate does not stop the deduction unless the form is given. A person below 60 also cannot use it if the year's interest and similar income is above the amount on which no tax is charged.</p></div></details>\n<details class=\"kd-dd\"><summary>How does FD interest compare with a bond or a debt fund once tax is paid?</summary><div>\n<p>FD interest and bond interest are taxed at the slab rate. So is the gain on a debt fund bought on or after 1 April 2023, if more than 65% of it is in debt and money market instruments. At the same earnings the tax is then the same. For a person in the 30% slab, ₹7,000 of FD interest leaves ₹4,900; ₹8,000 of bond interest leaves ₹5,600; a ₹7,500 gain in a debt fund leaves ₹5,250, before cess. These rates are made up. A fund's gain is taxed only when the units are sold. A listed bond sold at a profit after more than 12 months pays 12.5% on that profit. The fund side is told in full on the page on <a href=\"/learn/knowledge/mutual-funds/debt-mutual-funds\">debt mutual funds</a>.</p></div></details>\n<details class=\"kd-dd\"><summary>Who gets paid in a joint FD when one holder dies?</summary><div>\n<p>A joint FD marked “Either or Survivor” is paid to the survivor at maturity. Before maturity the bank needs the consent of the dead holder's legal heirs as well, unless all the holders had signed a mandate that lets the survivor close it early. At maturity no such mandate is needed. Whoever is paid, survivor or nominee, receives the money as trustee of the dead holder's legal heirs. The payment does not settle who owns it, and others may still claim their share. A nominee of a joint account comes in only after all the holders have died.</p></div></details>\n<details class=\"kd-dd\"><summary>What can a depositor do when an NBFC does not repay?</summary><div>\n<p>A depositor of an NBFC that does not repay can go to the National Company Law Tribunal, a consumer forum or a civil court, RBI says. The tribunal can order repayment in full or in part. An NBFC that may take deposits also comes under RBI's ombudsman scheme of 2026. The complaint goes to the company first. If no reply comes in 30 days, or a longer time that RBI sets, or the reply does not satisfy, it can go to the ombudsman within the next 90 days. Housing finance companies are outside that scheme. Their deposit form names the National Housing Bank's authorised officer, for a deposit not repaid, and the consumer forums. More is on the page on <a href=\"/learn/knowledge/market-concepts/investor-protection-and-grievance-redress\">investor protection and grievance redress</a>. If the company is already in insolvency, a claim has to be filed there within the time allowed.</p></div></details>\n<h3>Terms</h3>\n<ul>\n<li><b>Term deposit:</b> A deposit placed for a fixed period; the name RBI uses for a fixed deposit.</li>\n<li><b>Cumulative deposit:</b> A deposit whose interest is added to it and paid at maturity.</li>\n<li><b>Card rate:</b> The rate a bank or company prints in its schedule for a tenure.</li>\n<li><b>Bulk deposit:</b> A single large deposit with its own rates; at a commercial bank, ₹3 crore or more.</li>\n<li><b>Lock-in:</b> A period in which the money cannot normally be taken out.</li>\n<li><b>Callable deposit:</b> A deposit that can be closed before its maturity date.</li>\n<li><b>Public deposit:</b> Money a finance company takes from the public under RBI's rules.</li>\n<li><b>Net owned funds:</b> Broadly, a finance company's own capital after certain items are taken off.</li>\n<li><b>DICGC:</b> The Deposit Insurance and Credit Guarantee Corporation, which insures bank deposits in India.</li>\n<li><b>Form No. 121:</b> The declaration that asks a payer not to deduct tax because the year's tax will be nil.</li></ul>\n"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "Fixed deposit rules here come from RBI's directions, the Companies Act, the income-tax law of 2025 and 2026, the insurer's annual report and court orders, all read on 27 December 2026.",
+   "body_html": "<h3>How the page was made</h3>\n<p>Each rule and figure was checked against the text it cites. Every worked sum was computed in code from the inputs shown; the amounts and rates in them are made up. Rates of named banks and companies are copied from their own pages, on the dates printed there. The tables on Bajaj Finance's page and that page's own question-and-answer text gave different rates; the dated tables were used.</p>\n<h3>Dates to read with care</h3>\n<p>Many rules above are dated 1 October 2026 or 15 April 2026 because that is the date of the consolidated text. The duties in them are often older: the 2016 directions already had many of them. The RBI page of questions on deposit insurance prints 25 November 2008, but it states the limit of 2020, so it was edited later without a new date. The day on which DICGC published its annual report was not read; only the year is given.</p>\n<h3>What was not read or not found</h3>\n<ul>\n<li>The full Companies (Acceptance of Deposits) Rules, 2014. No open official copy was found. So this page gives no net worth or turnover mark, no term, no limit and no rate ceiling for company deposits.</li>\n<li>The Bank Term Deposit Scheme, 2006, which governs tax saver deposits. Only the Act's reference to a notified scheme was read.</li>\n<li>RBI's list of NBFCs that may take deposits: the file was not opened, so no count is given.</li>\n<li>Rate cards of State Bank of India and Bank of India: their pages could not be opened.</li>\n<li>Any RBI rule that term deposit interest is compounded each quarter. None was found.</li>\n<li>Any official proposal to raise the insurance limit. None was found.</li>\n<li>An official record of whether depositors of Jaiprakash Associates Limited were paid after March 2017.</li>\n<li>A court ruling on early withdrawal or on joint bank deposits, on a court's own site.</li>\n<li>The older text of the Income-tax Act, 1961. Where this page says a rule took over from it, it rests on the new Act's start date.</li>\n<li>RBI's orders on the two co-operative banks. The press releases were read.</li></ul>\n<p>The study of a bank run is a working paper of 2008. Its authors state that the views are theirs and not those of the agency that published it.</p>\n"
+  }
+ ],
+ "sources": [
+  {
+   "id": "rbi_cb_deposits",
+   "publisher": "Reserve Bank of India",
+   "document": "Reserve Bank of India (Commercial Banks - Interest Rate on Deposits) Directions, 2025",
+   "section": "RBI/DOR/2025-26/153; paras 6 to 43 and the endnotes",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13157",
+   "published": "2026-10-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_10296",
+   "publisher": "Reserve Bank of India",
+   "document": "Master Direction - Reserve Bank of India (Interest Rate on Deposits) Directions, 2016 (updated to 7 June 2024)",
+   "section": "Sections 7 and 14; the older directions, now replaced",
+   "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=10296",
+   "published": "2016-03-03",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_12690",
+   "publisher": "Reserve Bank of India",
+   "document": "RBI/2024-25/40: bulk deposit limit raised",
+   "section": "Paras 2-3, 5 and Commencement",
+   "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12690",
+   "published": "2024-06-07",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_ucb_dep",
+   "publisher": "Reserve Bank of India",
+   "document": "Reserve Bank of India (Urban Co-operative Banks - Interest Rate on Deposits) Directions, 2025",
+   "section": "RBI/DOR/2025-26/276; para 5(2)",
+   "url": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13029",
+   "published": "2026-10-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_sfb_dep",
+   "publisher": "Reserve Bank of India",
+   "document": "Reserve Bank of India (Small Finance Banks - Interest Rate on Deposits) Directions, 2025",
+   "section": "RBI/DOR/2025-26/184",
+   "url": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13125",
+   "published": "2026-10-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_rrb_dep",
+   "publisher": "Reserve Bank of India",
+   "document": "Reserve Bank of India (Regional Rural Banks - Interest Rate on Deposits) Directions, 2025",
+   "section": "Definitions: bulk deposit",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13054",
+   "published": "2026-10-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_13003",
+   "publisher": "Reserve Bank of India",
+   "document": "Reserve Bank of India (Rural Co-operative Banks - Interest Rate on Deposits) Directions, 2025",
+   "section": "RBI/DOR/2025-26/301; definitions",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13003",
+   "published": "2026-08-25",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_cb_rbc",
+   "publisher": "Reserve Bank of India",
+   "document": "Reserve Bank of India (Commercial Banks - Responsible Business Conduct) Directions, 2025",
+   "section": "Paras 173 to 180, 284, 285, 296 and 297",
+   "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13140&Mode=0",
+   "published": "2026-10-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_nbfc_deposits",
+   "publisher": "Reserve Bank of India",
+   "document": "Reserve Bank of India (Non-Banking Financial Companies - Acceptance of Public Deposits) Directions, 2025",
+   "section": "RBI/DOR/2025-26/346; paras 7 to 62",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12958",
+   "published": "2026-04-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_hfc",
+   "publisher": "Reserve Bank of India",
+   "document": "Reserve Bank of India (Housing Finance Companies) Directions, 2025",
+   "section": "Chapter VI, paras 75-103",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12939",
+   "published": "2026-10-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_pr64105",
+   "publisher": "Reserve Bank of India",
+   "document": "RBI invites public comments on the draft Amendment Directions for review of deposit acceptance norms for NBFCs and HFCs",
+   "section": "Press Release 2026-2027/1627",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64105",
+   "published": "2026-12-02",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_draft_nbfc",
+   "publisher": "Reserve Bank of India",
+   "document": "Draft NBFC - Acceptance of Public Deposits Amendment Directions, 2026",
+   "section": "Paras 4-5",
+   "url": "https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5237",
+   "published": "2026-12-02",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_draft_hfc",
+   "publisher": "Reserve Bank of India",
+   "document": "Draft Housing Finance Companies Fourth Amendment Directions, 2026",
+   "section": "Text",
+   "url": "https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5236",
+   "published": "2026-12-02",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_nbfc_faq_cm",
+   "publisher": "Reserve Bank of India",
+   "document": "All you wanted to know about NBFCs",
+   "section": "Questions 3, 20 to 22 and 26 to 33",
+   "url": "https://www.rbi.org.in/Commonperson/english/Scripts/FAQs.aspx?Id=1167",
+   "published": "2026-11-11",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_pr64080",
+   "publisher": "Reserve Bank of India",
+   "document": "Lending and Deposit Rates of Scheduled Commercial Banks - November 2026",
+   "section": "Press Release 2026-2027/1602",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64080",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_mpc_dec26",
+   "publisher": "Reserve Bank of India",
+   "document": "Governor's statement, 4 December 2026",
+   "section": "Paras 3 and 7",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64117",
+   "published": "2026-12-04",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_dep_faq",
+   "publisher": "Reserve Bank of India",
+   "document": "FAQs on deposit insurance",
+   "section": "Questions on cover, capacity, joint accounts and dues. The page prints 25 November 2008, but its text carries the ₹5 lakh limit of 2020, so it was edited later",
+   "url": "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=64",
+   "published": "2008-11-25",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dicgc_ar26",
+   "publisher": "Deposit Insurance and Credit Guarantee Corporation",
+   "document": "Annual Report 2025-26",
+   "section": "Chapters 1 and 2; tables",
+   "url": "https://www.dicgc.org.in/sites/default/files/2026-10/dicgc-annual-report-2025-26-english-version-compressed.pdf",
+   "published": "2026",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_pr62183",
+   "publisher": "Reserve Bank of India",
+   "document": "Risk-based Premium Framework for Deposit Insurance in India",
+   "section": "Press Release 2025-2026/2067",
+   "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62183",
+   "published": "2026-02-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ic_companies",
+   "publisher": "India Code",
+   "document": "Companies Act, 2013 (as on 1 September 2026)",
+   "section": "Sections 73, 74, 76 and 76A",
+   "url": "https://indiacode.gov.in/server/api/core/bitstreams/95902c38-5947-4457-a431-5062e234cab0/content",
+   "published": "2026-09-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ita25",
+   "publisher": "Parliament of India",
+   "document": "Income-tax Act, 2025 (No. 30 of 2025), text as passed by both Houses",
+   "section": "Sections 2, 76, 123, 153, 156, 197, 202, 276, 393, 397, 402; Schedule XV",
+   "url": "https://sansad.in/getFile/BillsTexts/LSBillTexts/PassedBothHouses/Income828202553007PM.pdf?source=legislation",
+   "published": "2025-08-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ic_fa26",
+   "publisher": "India Code",
+   "document": "Finance Act, 2026",
+   "section": "First Schedule Part II; s. 84",
+   "url": "https://indiacode.gov.in/server/api/core/bitstreams/a4f65070-0d51-4c64-87c9-7279ecd39cf0/content",
+   "published": "2026-03-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "itrules26",
+   "publisher": "Income Tax Department",
+   "document": "Income-tax Rules, 2026, G.S.R. 198(E)",
+   "section": "Rule 211 and Form No. 121",
+   "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "hdfc_rates",
+   "publisher": "HDFC Bank Limited",
+   "document": "Fixed deposit interest rates, December 2026",
+   "section": "Table for less than ₹3 crore, applicable from 16 December 2026; early withdrawal note 1",
+   "url": "https://www.hdfc.bank.in/fixed-deposit/fd-interest-rate",
+   "published": "2026-12-16",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "idfc_rates",
+   "publisher": "IDFC FIRST Bank Limited",
+   "document": "Interest Rates on Retail Term Deposits",
+   "section": "Tables and Important Notes, pdf pp. 1-2",
+   "url": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/interest-rate/Interest-Rates-on-Retail-Deposits-1st-September-2026.pdf",
+   "published": "2026-09-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bajaj_rates",
+   "publisher": "Bajaj Finance Limited",
+   "document": "FD interest rates",
+   "section": "Tables with effect from 12 December 2026; premature withdrawal table",
+   "url": "https://www.bajajfinserv.in/investments/fixed-deposit-interest-rates",
+   "published": "2026-12-12",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "shriram_rates",
+   "publisher": "Shriram Finance Limited",
+   "document": "Fixed deposit interest rates",
+   "section": "Table with effect from 15 December 2026",
+   "url": "https://www.shriramfinance.in/fixed-deposit-interest-and-charges",
+   "published": "2026-12-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "lichfl_sanchay",
+   "publisher": "LIC Housing Finance Limited",
+   "document": "Sanchay Public Deposit Scheme",
+   "section": "Rates effective 21 December 2026; early withdrawal table; note on insurance",
+   "url": "https://www.lichousing.com/sanchay-public-deposit",
+   "published": "2026-12-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sc_dhfl25",
+   "publisher": "Supreme Court of India",
+   "document": "Judgment 2025 INSC 421, Civil Appeal Nos. 1632-1634 of 2022 and connected appeals (Dewan Housing Finance Corporation Limited)",
+   "section": "The two sides' submissions, pdf pp. 27-28 and 37-40; paras 90 to 99 and 111",
+   "url": "https://api.sci.gov.in/supremecourt/2022/5046/5046_2022_9_1501_60698_Judgement_01-Apr-2025.pdf",
+   "published": "2025-04-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sc_dhfl20",
+   "publisher": "Supreme Court of India",
+   "document": "Judgment in Civil Appeal Nos. 654-660 of 2020 (deposit holders of Dewan Housing Finance Corporation Limited)",
+   "section": "Paras 1 to 16, read in full",
+   "url": "https://api.sci.gov.in/supremecourt/2019/41346/41346_2019_9_1501_20106_Judgement_31-Jan-2020.pdf",
+   "published": "2020-01-31",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nclat_b",
+   "publisher": "National Company Law Appellate Tribunal",
+   "document": "Judgment in Company Appeal (AT) No. 11 of 2016 (a depositor of Jaiprakash Associates Limited)",
+   "section": "Paras 1 to 17, read in full",
+   "url": "https://nclat.gov.in/sites/default/files/migration/upload/7633877745c669575e1681.pdf",
+   "published": "2017-03-02",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ibbi_jalA",
+   "publisher": "National Company Law Tribunal, Allahabad Bench (copy on the insolvency board's site)",
+   "document": "Order in IA (Plan) No. 11/2025 in CP (IB) No. 330/ALD/2018 (Jaiprakash Associates Limited)",
+   "section": "Paras 1 to 3, 70 and 87",
+   "url": "https://ibbi.gov.in/uploads/order/e04038035b27f7c3244a28698e8bc79b.pdf",
+   "published": "2026-03-17",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ibbi_jal",
+   "publisher": "Supreme Court of India (copy on the insolvency board's site)",
+   "document": "Judgment in Civil Appeal No. 3395 of 2020 and connected matters (Jaypee Infratech Limited)",
+   "section": "Pdf pp. 75, 105-106, 253-256, 361 and 364-373",
+   "url": "https://www.ibbi.gov.in/uploads/order/0fb1262c0473ece0b614ecc9d46fbb12.pdf",
+   "published": "2021-03-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ibbi_jil0",
+   "publisher": "National Company Law Appellate Tribunal (copy on the insolvency board's site)",
+   "document": "Judgment in Company Appeal (AT) (Insolvency) Nos. 548 and 559 of 2023 (Jaypee Infratech Limited)",
+   "section": "Opening and paras 81 to 85",
+   "url": "https://ibbi.gov.in/uploads/order/0ba40baf1b22441ce65dbecedd3f1015.pdf",
+   "published": "2024-02-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_yashwant",
+   "publisher": "Reserve Bank of India",
+   "document": "RBI cancels the licence of The Yashwant Co-operative Bank Ltd., Phaltan",
+   "section": "Press Release 2026-2027/288",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62766",
+   "published": "2026-05-19",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_sarvodaya",
+   "publisher": "Reserve Bank of India",
+   "document": "RBI cancels the licence of Sarvodaya Co-operative Bank Ltd., Mumbai",
+   "section": "Press Release 2026-2027/247",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62725",
+   "published": "2026-05-12",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_nagar",
+   "publisher": "Reserve Bank of India",
+   "document": "Directions - Nagar Sahakari Bank Ltd., Maharajganj, U.P.",
+   "section": "Press Release 2026-2027/1652",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64130",
+   "published": "2026-12-04",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "boe_120",
+   "publisher": "Bank of England (PRA)",
+   "document": "PRA confirms FSCS deposit limit to be increased to 120,000 pounds from 1 December",
+   "section": "News release",
+   "url": "https://www.bankofengland.co.uk/news/2025/november/pra-confirms-fscs-deposit-limit-to-be-increased-to-120000-from-1-december",
+   "published": "2025-11-18",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fdic_glance",
+   "publisher": "Federal Deposit Insurance Corporation (United States)",
+   "document": "Deposit Insurance At A Glance",
+   "section": "Coverage limits",
+   "url": "https://www.fdic.gov/resources/deposit-insurance/brochures/deposits-at-a-glance",
+   "published": "2024-04-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fdic_wp",
+   "publisher": "FDIC Center for Financial Research",
+   "document": "Understanding Bank Runs: The Importance of Depositor-Bank Relationships and Networks, Working Paper No. 2008-11",
+   "section": "Abstract; pdf pp. 2-11",
+   "url": "https://www.fdic.gov/analysis/cfr/working-papers/2008/2008-11.pdf",
+   "published": "2008-08",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_ios_faq",
+   "publisher": "Reserve Bank of India",
+   "document": "Frequently Asked Questions: Reserve Bank - Integrated Ombudsman Scheme, 2026",
+   "section": "Entities covered; questions 13 and 17",
+   "url": "https://www.rbi.org.in/Scripts/FAQDisplay.aspx?Id=153",
+   "published": "2026-07-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_mpcsched",
+   "publisher": "Reserve Bank of India",
+   "document": "Meeting Schedule of the Monetary Policy Committee for 2026-2027",
+   "section": "Press Release 2025-2026/2306",
+   "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62422",
+   "published": "2026-03-23",
+   "read": "2026-12-27"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "text": "RBI's directions for commercial banks count recurring, cumulative, annuity and reinvestment deposits and cash certificates as term deposits.",
+   "value": null,
+   "unit": null,
+   "source": "rbi_cb_deposits",
+   "locator": "Para 6(20)",
+   "as_of": "2026-10-01"
+  },
+  {
+   "id": "f2",
+   "text": "For a commercial bank, a bulk deposit is a single rupee term deposit of ₹3 crore or more.",
+   "value": 3,
+   "unit": "₹ crore",
+   "source": "rbi_cb_deposits",
+   "locator": "Para 6(2)",
+   "as_of": "2026-10-01"
+  },
+  {
+   "id": "f3",
+   "text": "For urban co-operative banks, bulk starts at ₹1 crore in scheduled banks of Tier 3 and Tier 4.",
+   "value": 1,
+   "unit": "₹ crore",
+   "source": "rbi_ucb_dep",
+   "locator": "Para 5(2)(i)",
+   "as_of": "2026-10-01"
+  },
+  {
+   "id": "f4",
+   "text": "For other urban co-operative banks, bulk starts at ₹15 lakh.",
+   "value": 15,
+   "unit": "₹ lakh",
+   "source": "rbi_ucb_dep",
+   "locator": "Para 5(2)(ii)",
+   "as_of": "2026-10-01"
+  },
+  {
+   "id": "f8",
+   "text": "A commercial bank credits savings account interest quarterly or more often. RBI's directions state no such interval for term deposits.",
+   "value": null,
+   "unit": null,
+   "source": "rbi_cb_deposits",
+   "locator": "Para 18",
+   "as_of": "2026-10-01"
+  },
+  {
+   "id": "f14",
+   "text": "Small finance banks use the same ₹3 crore bulk mark as commercial banks.",
+   "value": 3,
+   "unit": "₹ crore",
+   "source": "rbi_sfb_dep",
+   "locator": "Definitions",
+   "as_of": "2026-10-01"
+  },
+  {
+   "id": "f15",
+   "text": "For regional rural banks, bulk starts at ₹1 crore.",
+   "value": 1,
+   "unit": "₹ crore",
+   "source": "rbi_rrb_dep",
+   "locator": "Definitions",
+   "as_of": "2026-10-01"
+  },
+  {
+   "id": "f16",
+   "text": "For rural co-operative banks, bulk starts at ₹15 lakh.",
+   "value": 15,
+   "unit": "₹ lakh",
+   "source": "rbi_13003",
+   "locator": "Definitions",
+   "as_of": "2026-08-25"
+  },
+  {
+   "id": "f18",
+   "text": "In the application form for an NBFC deposit, the depositor signs that the money is placed at own risk and volition.",
+   "value": null,
+   "unit": null,
+   "source": "rbi_nbfc_deposits",
+   "locator": "Para 29(6)",
+   "as_of": "2026-04-15"
+  },
+  {
+   "id": "f19",
+   "text": "An NBFC's deposit form says RBI takes no responsibility for the company's soundness or for repayment.",
+   "value": null,
+   "unit": null,
+   "source": "rbi_nbfc_deposits",
+   "locator": "Para 29(5)",
+   "as_of": "2026-04-15"
+  },
+  {
+   "id": "f20",
+   "text": "After three months an NBFC may lend up to 75% of a deposit, at 2 percentage points above the deposit rate.",
+   "value": 75,
+   "unit": "%",
+   "source": "rbi_nbfc_deposits",
+   "locator": "Para 36(2)",
+   "as_of": "2026-04-15"
+  },
+  {
+   "id": "f21",
+   "text": "For a medical emergency or a notified natural calamity in the first three months, an NBFC may pay an individual, at request, up to half of the principal or ₹5 lakh, whichever is lower, without interest.",
+   "value": 50,
+   "unit": "%",
+   "source": "rbi_nbfc_deposits",
+   "locator": "Para 37(2)",
+   "as_of": "2026-04-15"
+  },
+  {
+   "id": "f22",
+   "text": "For a critical illness an NBFC may pay an individual, at request, the full principal in the first three months, without interest.",
+   "value": 100,
+   "unit": "%",
+   "source": "rbi_nbfc_deposits",
+   "locator": "Para 37",
+   "as_of": "2026-04-15"
+  },
+  {
+   "id": "f25",
+   "text": "RBI has issued no certificate to a new NBFC for public deposits since 1997.",
+   "value": 1997,
+   "unit": "year",
+   "source": "rbi_nbfc_faq_cm",
+   "locator": "Question 21",
+   "as_of": "2026-11-11"
+  },
+  {
+   "id": "f26",
+   "text": "RBI says DICGC deposit insurance is not available to depositors of deposit-taking NBFCs.",
+   "value": null,
+   "unit": null,
+   "source": "rbi_nbfc_faq_cm",
+   "locator": "Question 3",
+   "as_of": "2026-11-11"
+  },
+  {
+   "id": "f27",
+   "text": "RBI's FAQ of 11 November 2026 names the company law tribunal, consumer forums and civil courts as places to go when an NBFC does not repay.",
+   "value": null,
+   "unit": null,
+   "source": "rbi_nbfc_faq_cm",
+   "locator": "Questions on default",
+   "as_of": "2026-11-11"
+  },
+  {
+   "id": "f28",
+   "text": "Unincorporated bodies cannot take deposits even if they carry on financial business, RBI says.",
+   "value": null,
+   "unit": null,
+   "source": "rbi_nbfc_faq_cm",
+   "locator": "Question 20",
+   "as_of": "2026-11-11"
+  },
+  {
+   "id": "f29",
+   "text": "A housing finance company's deposits, certain borrowings and National Housing Bank loans together stay within 12 times its net owned funds.",
+   "value": 12,
+   "unit": "times",
+   "source": "rbi_hfc",
+   "locator": "Para 79",
+   "as_of": "2026-10-01"
+  },
+  {
+   "id": "f33",
+   "text": "DICGC's limit was unchanged in 2025-26: ₹5,00,000 per depositor per bank, in effect from 4 February 2020.",
+   "value": 500000,
+   "unit": "₹",
+   "source": "dicgc_ar26",
+   "locator": "Chapter 1, Appraisal and Prospects, pdf p. 20",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f34",
+   "text": "DICGC insured 1,950 banks on 31 March 2026.",
+   "value": 1950,
+   "unit": "banks",
+   "source": "dicgc_ar26",
+   "locator": "Chapter 1, Appraisal and Prospects, pdf p. 20",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f35",
+   "text": "DICGC paid or settled claims of ₹1,988 crore in 2025-26, all for co-operative banks.",
+   "value": 1988,
+   "unit": "₹ crore",
+   "source": "dicgc_ar26",
+   "locator": "Chapter 1, Appraisal and Prospects, pdf p. 21",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f38",
+   "text": "DICGC's insurance fund stood at ₹2,61,823 crore at the end of March 2026.",
+   "value": 261823,
+   "unit": "₹ crore",
+   "source": "dicgc_ar26",
+   "locator": "Chapter 1, Appraisal and Prospects, pdf p. 21",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f39",
+   "text": "DICGC's fund was 2.39% of insured deposits (the reserve ratio) at the end of March 2026.",
+   "value": 2.39,
+   "unit": "%",
+   "source": "dicgc_ar26",
+   "locator": "Chapter 1, Appraisal and Prospects, pdf p. 21",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f40",
+   "text": "DICGC's premium income in 2025-26 was ₹29,947 crore.",
+   "value": 29947,
+   "unit": "₹ crore",
+   "source": "dicgc_ar26",
+   "locator": "Chapter 1, Appraisal and Prospects, pdf p. 21",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f41",
+   "text": "Interest counts towards the ₹5 lakh limit: ₹4,95,000 plus ₹4,000 interest is fully covered at ₹4,99,000.",
+   "value": 499000,
+   "unit": "₹",
+   "source": "rbi_dep_faq",
+   "locator": "Example on interest",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f42",
+   "text": "A person's savings, current, fixed and recurring accounts in all branches of a bank are added up for one limit.",
+   "value": null,
+   "unit": null,
+   "source": "rbi_dep_faq",
+   "locator": "Question on branches",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f43",
+   "text": "Money held as a partner, guardian, director, trustee or joint holder is covered separately.",
+   "value": null,
+   "unit": null,
+   "source": "rbi_dep_faq",
+   "locator": "Question 10",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f44",
+   "text": "A sole proprietor's business account is added to the owner's personal accounts.",
+   "value": null,
+   "unit": null,
+   "source": "rbi_dep_faq",
+   "locator": "Question 10",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f45",
+   "text": "Joint accounts with the same names in the same order share one limit; a different order or group of names is covered separately.",
+   "value": null,
+   "unit": null,
+   "source": "rbi_dep_faq",
+   "locator": "Joint accounts",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f46",
+   "text": "A bank can take its dues out of a deposit first. Insurance covers what is left.",
+   "value": null,
+   "unit": null,
+   "source": "rbi_dep_faq",
+   "locator": "Question on set-off",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f48",
+   "text": "The insured bank pays the whole insurance premium.",
+   "value": null,
+   "unit": null,
+   "source": "rbi_dep_faq",
+   "locator": "Question on cost",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f49",
+   "text": "Until 31 March 2026 every bank paid 12 paise for each ₹100 of deposits.",
+   "value": 12,
+   "unit": "paise per ₹100",
+   "source": "rbi_pr62183",
+   "locator": "Background",
+   "as_of": "2026-02-06"
+  },
+  {
+   "id": "f51",
+   "text": "The declaration says that tax on the person's estimated income for the year will be nil.",
+   "value": 0,
+   "unit": "₹",
+   "source": "ita25",
+   "locator": "S. 393(6), pdf p. 438",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f52",
+   "text": "The deduction for listed savings, including a five-year term deposit with a scheduled bank under a notified scheme, is capped at ₹1,50,000 a year.",
+   "value": 150000,
+   "unit": "₹",
+   "source": "ita25",
+   "locator": "S. 123, pdf p. 181",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f55",
+   "text": "Interest is taxed as it is received or as it builds up, by the method the person keeps to.",
+   "value": null,
+   "unit": null,
+   "source": "ita25",
+   "locator": "S. 276(1), pdf p. 336",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f56",
+   "text": "For tax, a senior citizen is a resident who is 60 or older at any time in the year.",
+   "value": 60,
+   "unit": "years",
+   "source": "ita25",
+   "locator": "S. 2(100), pdf p. 42",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f58",
+   "text": "A listed bond is long-term once held for more than 12 months.",
+   "value": 12,
+   "unit": "months",
+   "source": "ita25",
+   "locator": "S. 2(101)(b)(i), pdf p. 42",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f59",
+   "text": "Long-term gains on listed bonds are taxed at 12.5%.",
+   "value": 12.5,
+   "unit": "%",
+   "source": "ita25",
+   "locator": "S. 197(1)(b), pdf p. 243",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f60",
+   "text": "Banks' average rate on outstanding rupee term deposits was 6.57% in October 2026.",
+   "value": 6.57,
+   "unit": "%",
+   "source": "rbi_pr64080",
+   "locator": "Deposit Rates",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f61",
+   "text": "Banks' average rate on fresh rupee term deposits was 5.82% in October 2026, up from 5.61% in September.",
+   "value": 5.82,
+   "unit": "%",
+   "source": "rbi_pr64080",
+   "locator": "Deposit Rates",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f62",
+   "text": "RBI raised the repo rate by half a percentage point to 6.00% on 4 December 2026.",
+   "value": 6.0,
+   "unit": "%",
+   "source": "rbi_mpc_dec26",
+   "locator": "Para 7",
+   "as_of": "2026-12-04"
+  },
+  {
+   "id": "f65",
+   "text": "HDFC Bank's table applicable from 16 December 2026 shows 6.60% for one year to under 15 months, below ₹3 crore.",
+   "value": 6.6,
+   "unit": "%",
+   "source": "hdfc_rates",
+   "locator": "Table: less than 3 Cr",
+   "as_of": "2026-12-16"
+  },
+  {
+   "id": "f66",
+   "text": "HDFC Bank's table applicable from 16 December 2026 shows 7.10% for senior citizens, for one year to under 15 months, below ₹3 crore.",
+   "value": 7.1,
+   "unit": "%",
+   "source": "hdfc_rates",
+   "locator": "Table: less than 3 Cr",
+   "as_of": "2026-12-16"
+  },
+  {
+   "id": "f68",
+   "text": "HDFC Bank pays 1 percentage point below its rate of the booking day for the time the money stayed when a deposit is broken early, with exceptions.",
+   "value": 1,
+   "unit": "percentage point",
+   "source": "hdfc_rates",
+   "locator": "Premature withdrawal note 1",
+   "as_of": "2026-12-16"
+  },
+  {
+   "id": "f69",
+   "text": "IDFC FIRST Bank's card from 1 September 2026 paid 6.50% for one year to 370 days, below ₹3 crore.",
+   "value": 6.5,
+   "unit": "%",
+   "source": "idfc_rates",
+   "locator": "Table, pdf p. 1",
+   "as_of": "2026-09-01"
+  },
+  {
+   "id": "f70",
+   "text": "IDFC FIRST Bank charges 1% for closing a deposit early.",
+   "value": 1,
+   "unit": "%",
+   "source": "idfc_rates",
+   "locator": "Important Notes, pdf p. 2",
+   "as_of": "2026-09-01"
+  },
+  {
+   "id": "f71",
+   "text": "IDFC FIRST Bank does not charge it to senior citizens with less than ₹3 crore, or after a holder's death.",
+   "value": null,
+   "unit": null,
+   "source": "idfc_rates",
+   "locator": "Important Notes, pdf p. 2",
+   "as_of": "2026-09-01"
+  },
+  {
+   "id": "f72",
+   "text": "IDFC FIRST Bank uses simple interest up to 180 days and quarterly compounding beyond that.",
+   "value": 180,
+   "unit": "days",
+   "source": "idfc_rates",
+   "locator": "Important Notes, pdf p. 2",
+   "as_of": "2026-09-01"
+  },
+  {
+   "id": "f74",
+   "text": "Bajaj Finance's table from 12 December 2026 shows 7.10% on 12 to 17 month deposits, paid at maturity, for customers below 60.",
+   "value": 7.1,
+   "unit": "%",
+   "source": "bajaj_rates",
+   "locator": "Table: customers below 60",
+   "as_of": "2026-12-12"
+  },
+  {
+   "id": "f76",
+   "text": "Shriram Finance paid 7.25% on 12 month deposits, with yearly interest or at maturity, from 15 December 2026.",
+   "value": 7.25,
+   "unit": "%",
+   "source": "shriram_rates",
+   "locator": "Resident table",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f78",
+   "text": "LIC Housing Finance paid 7.05% for one year, up to ₹3 crore, from 21 December 2026.",
+   "value": 7.05,
+   "unit": "%",
+   "source": "lichfl_sanchay",
+   "locator": "Cumulative table",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f79",
+   "text": "LIC Housing Finance pays individuals 3% a year on a deposit taken back after three and up to six months.",
+   "value": 3,
+   "unit": "%",
+   "source": "lichfl_sanchay",
+   "locator": "Pre-maturity withdrawal table",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f80",
+   "text": "LIC Housing Finance says early withdrawal is at its sole discretion and is not a right.",
+   "value": null,
+   "unit": null,
+   "source": "lichfl_sanchay",
+   "locator": "Pre-maturity withdrawal",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f81",
+   "text": "LIC Housing Finance prints on its deposit page that the deposits are not insured.",
+   "value": null,
+   "unit": null,
+   "source": "lichfl_sanchay",
+   "locator": "Note",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f84",
+   "text": "Fixed deposit holders of Dewan Housing Finance Corporation Limited claimed ₹5,375 crore as a class.",
+   "value": 5375,
+   "unit": "₹ crore",
+   "source": "sc_dhfl25",
+   "locator": "Para 90, pdf p. 125",
+   "as_of": "2025-04-01"
+  },
+  {
+   "id": "f85",
+   "text": "Fixed deposit holders of Dewan Housing Finance Corporation Limited had about 6.18% of the vote among its financial creditors.",
+   "value": 6.18,
+   "unit": "%",
+   "source": "sc_dhfl25",
+   "locator": "Para 90, pdf p. 125",
+   "as_of": "2025-04-01"
+  },
+  {
+   "id": "f86",
+   "text": "In the Dewan Housing Finance Corporation Limited plan, deposit holders with an admitted claim up to ₹2 lakh were to be repaid in full.",
+   "value": 2,
+   "unit": "₹ lakh",
+   "source": "sc_dhfl25",
+   "locator": "Para 90(i), pdf p. 125",
+   "as_of": "2025-04-01"
+  },
+  {
+   "id": "f87",
+   "text": "In the Dewan Housing Finance Corporation Limited plan, holders above ₹2 lakh were to get, for the part above it, an amount equal to the liquidation value of the security created for depositors.",
+   "value": null,
+   "unit": null,
+   "source": "sc_dhfl25",
+   "locator": "Para 90(ii), pdf p. 125",
+   "as_of": "2025-04-01"
+  },
+  {
+   "id": "f88",
+   "text": "The committee of creditors of Dewan Housing Finance Corporation Limited approved the split among creditors by 86.95%.",
+   "value": 86.95,
+   "unit": "%",
+   "source": "sc_dhfl25",
+   "locator": "Para 90, pdf p. 125",
+   "as_of": "2025-04-01"
+  },
+  {
+   "id": "f89",
+   "text": "The Supreme Court held that neither the National Housing Bank Act nor the RBI Act gives depositors a right to full payment.",
+   "value": null,
+   "unit": null,
+   "source": "sc_dhfl25",
+   "locator": "Para 95, pdf p. 129",
+   "as_of": "2025-04-01"
+  },
+  {
+   "id": "f90",
+   "text": "The Supreme Court was told in January 2020 that Dewan Housing Finance Corporation Limited had nearly one lakh depositors.",
+   "value": 100000,
+   "unit": "depositors",
+   "source": "sc_dhfl20",
+   "locator": "Para 15, pdf p. 10",
+   "as_of": "2020-01-31"
+  },
+  {
+   "id": "f91",
+   "text": "In June 2016 a tribunal gave Jaiprakash Associates Limited until 31 March 2017 to repay ₹1,079.31 crore of deposits plus interest.",
+   "value": 1079.31,
+   "unit": "₹ crore",
+   "source": "nclat_b",
+   "locator": "Para 1, pdf p. 1",
+   "as_of": "2016-06-17"
+  },
+  {
+   "id": "f92",
+   "text": "In March 2017 the appeal tribunal kept the date of 31 March 2017 for Jaiprakash Associates Limited and said a further extension was not desirable.",
+   "value": null,
+   "unit": null,
+   "source": "nclat_b",
+   "locator": "Para 12, pdf p. 11",
+   "as_of": "2017-03-02"
+  },
+  {
+   "id": "f93",
+   "text": "The plan for Jaypee Infratech Limited voted for in 2019 paid 100% of the principal of deposit holders with admitted claims, within 90 days of approval.",
+   "value": 100,
+   "unit": "%",
+   "source": "ibbi_jal",
+   "locator": "Para 131, pdf p. 253",
+   "as_of": "2021-03-24"
+  },
+  {
+   "id": "f94",
+   "text": "Holders of about ₹90 crore of Jaypee Infratech Limited deposits had not filed claims.",
+   "value": 90,
+   "unit": "₹ crore",
+   "source": "ibbi_jal",
+   "locator": "Plan summary, pdf p. 75",
+   "as_of": "2021-03-24"
+  },
+  {
+   "id": "f95",
+   "text": "The Supreme Court set aside a direction to provide for Jaypee Infratech Limited deposit holders who had made no claim.",
+   "value": null,
+   "unit": null,
+   "source": "ibbi_jal",
+   "locator": "Para 136, pdf p. 256",
+   "as_of": "2021-03-24"
+  },
+  {
+   "id": "f96",
+   "text": "RBI cancelled the licence of The Yashwant Co-operative Bank Ltd., Phaltan by an order of 18 May 2026.",
+   "value": null,
+   "unit": null,
+   "source": "rbi_yashwant",
+   "locator": "Opening",
+   "as_of": "2026-05-18"
+  },
+  {
+   "id": "f97",
+   "text": "About 99.02% of depositors of The Yashwant Co-operative Bank Ltd., Phaltan were within the insurance limit on the date RBI's directions were imposed, by the bank's data.",
+   "value": 99.02,
+   "unit": "%",
+   "source": "rbi_yashwant",
+   "locator": "Para 3",
+   "as_of": "2026-05-19"
+  },
+  {
+   "id": "f98",
+   "text": "DICGC had paid ₹106.96 crore to depositors of The Yashwant Co-operative Bank Ltd., Phaltan by 20 April 2026, before the licence was cancelled.",
+   "value": 106.96,
+   "unit": "₹ crore",
+   "source": "rbi_yashwant",
+   "locator": "Para 3",
+   "as_of": "2026-04-20"
+  },
+  {
+   "id": "f100",
+   "text": "About 98.36% of depositors of Sarvodaya Co-operative Bank Ltd., Mumbai were within the insurance limit on the date RBI's directions were imposed, by the bank's data.",
+   "value": 98.36,
+   "unit": "%",
+   "source": "rbi_sarvodaya",
+   "locator": "Para 3",
+   "as_of": "2026-05-12"
+  },
+  {
+   "id": "f101",
+   "text": "The United Kingdom covers £120,000 for each depositor at each firm from 1 December 2025.",
+   "value": 120000,
+   "unit": "£",
+   "source": "boe_120",
+   "locator": "Opening",
+   "as_of": "2025-12-01"
+  },
+  {
+   "id": "f102",
+   "text": "The earlier United Kingdom limit was £85,000, set in 2017.",
+   "value": 85000,
+   "unit": "£",
+   "source": "boe_120",
+   "locator": "Opening",
+   "as_of": "2025-11-18"
+  },
+  {
+   "id": "f103",
+   "text": "The United States covers $250,000 for each depositor, at each insured bank, for each kind of ownership.",
+   "value": 250000,
+   "unit": "US$",
+   "source": "fdic_glance",
+   "locator": "Coverage",
+   "as_of": "2024-04-01"
+  },
+  {
+   "id": "f104",
+   "text": "In a joint account the United States covers $250,000 for each co-owner.",
+   "value": 250000,
+   "unit": "US$",
+   "source": "fdic_glance",
+   "locator": "Table",
+   "as_of": "2024-04-01"
+  },
+  {
+   "id": "f105",
+   "text": "One study found that insurance only partly stopped a run on a solvent Indian co-operative bank in March 2001.",
+   "value": null,
+   "unit": null,
+   "source": "fdic_wp",
+   "locator": "Abstract, pdf p. 2",
+   "as_of": "2008-08-31"
+  },
+  {
+   "id": "f106",
+   "text": "In the Indian bank run study, savings and current account holders above the insurance limit were much more likely to withdraw; for fixed deposits the link was weak and not significant in the fuller test. In both groups larger balances below the limit were more likely to be withdrawn.",
+   "value": null,
+   "unit": null,
+   "source": "fdic_wp",
+   "locator": "Table 2; section 5",
+   "as_of": "2008-08-31"
+  },
+  {
+   "id": "f107",
+   "text": "The limit then was ₹1,00,000 and the authors note delays in paying claims.",
+   "value": 100000,
+   "unit": "₹",
+   "source": "fdic_wp",
+   "locator": "Section 2, pdf p. 9",
+   "as_of": "2008-08-31"
+  },
+  {
+   "id": "f108",
+   "text": "The data cover one bank, with accounts at its head office, from January 2000 to January 2002.",
+   "value": null,
+   "unit": null,
+   "source": "fdic_wp",
+   "locator": "Section 4, pdf p. 11",
+   "as_of": "2008-08-31"
+  },
+  {
+   "id": "n1",
+   "text": "IDFC FIRST Bank's card from 1 September 2026 shows 6.75% for senior citizens, for one year to 370 days, below ₹3 crore.",
+   "value": 6.75,
+   "unit": "%",
+   "source": "idfc_rates",
+   "locator": "Table, pdf p. 1",
+   "as_of": "2026-09-01"
+  },
+  {
+   "id": "n2",
+   "text": "Premium card rates for deposit insurance from 1 April 2026 are 8, 10, 11 and 12 paise per ₹100 of assessable deposits, by rating.",
+   "value": null,
+   "unit": null,
+   "source": "dicgc_ar26",
+   "locator": "Chapter 2, pdf p. 26",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "n3",
+   "text": "A bank with a long clean record can get a discount of up to 25% on its deposit insurance premium.",
+   "value": 25,
+   "unit": "%",
+   "source": "rbi_pr62183",
+   "locator": "Framework",
+   "as_of": "2026-02-06"
+  },
+  {
+   "id": "n4",
+   "text": "Deposits of up to ₹10,000 in total with one NBFC are called tiny deposits; for a listed emergency they can be paid back in full within three months, without interest.",
+   "value": 10000,
+   "unit": "₹",
+   "source": "rbi_nbfc_deposits",
+   "locator": "Paras 7 and 37(1)",
+   "as_of": "2026-04-15"
+  },
+  {
+   "id": "n5",
+   "text": "Piramal Capital and Housing Finance Limited's plan for Dewan Housing Finance Corporation Limited was approved by 93.65% of the committee of creditors.",
+   "value": 93.65,
+   "unit": "%",
+   "source": "sc_dhfl25",
+   "locator": "Para 90, pdf p. 124",
+   "as_of": "2025-04-01"
+  },
+  {
+   "id": "n6",
+   "text": "About 89% of the committee of creditors rejected a later resolution to treat Dewan Housing Finance Corporation Limited's deposit holders on par with other secured creditors.",
+   "value": 89,
+   "unit": "%",
+   "source": "sc_dhfl25",
+   "locator": "Para 92, pdf p. 126",
+   "as_of": "2025-04-01"
+  },
+  {
+   "id": "n7",
+   "text": "The appeals of the deposit holders of Dewan Housing Finance Corporation Limited were dismissed on 1 April 2025.",
+   "value": null,
+   "unit": null,
+   "source": "sc_dhfl25",
+   "locator": "Paras 99 and 111(4)",
+   "as_of": "2025-04-01"
+  },
+  {
+   "id": "n8",
+   "text": "Admitted claims of fixed deposit holders of Jaypee Infratech Limited were ₹29 crore.",
+   "value": 29,
+   "unit": "₹ crore",
+   "source": "ibbi_jal",
+   "locator": "Plan summary, pdf p. 75",
+   "as_of": "2021-03-24"
+  },
+  {
+   "id": "n9",
+   "text": "The plan for Jaiprakash Associates Limited had a creditors' vote of 93.81% and was approved by a tribunal on 17 March 2026.",
+   "value": 93.81,
+   "unit": "%",
+   "source": "ibbi_jalA",
+   "locator": "Paras 1, 70 and 87",
+   "as_of": "2026-03-17"
+  },
+  {
+   "id": "n10",
+   "text": "The insolvency case against Jaiprakash Associates Limited was admitted on 3 June 2024.",
+   "value": null,
+   "unit": null,
+   "source": "ibbi_jalA",
+   "locator": "Para 3",
+   "as_of": "2026-03-17"
+  },
+  {
+   "id": "n11",
+   "text": "DICGC had paid ₹26.72 crore to depositors of Sarvodaya Co-operative Bank Ltd., Mumbai by 31 March 2026.",
+   "value": 26.72,
+   "unit": "₹ crore",
+   "source": "rbi_sarvodaya",
+   "locator": "Para 3",
+   "as_of": "2026-05-12"
+  },
+  {
+   "id": "n12",
+   "text": "In the Indian bank run study 4,574 people held fixed deposits and 10,691 held savings or current accounts at the bank's head office.",
+   "value": 4574,
+   "unit": "depositors",
+   "source": "fdic_wp",
+   "locator": "Section 4, printed p. 14",
+   "as_of": "2008-08-31"
+  },
+  {
+   "id": "n13",
+   "text": "In the Indian bank run study, among savings and current account holders who withdrew in the run, only about 10% had their balance back at the earlier level after six months.",
+   "value": 10,
+   "unit": "%",
+   "source": "fdic_wp",
+   "locator": "Introduction, pdf p. 7; Table 7",
+   "as_of": "2008-08-31"
+  },
+  {
+   "id": "n14",
+   "text": "In a joint deposit with one of the holders dead, a bank may pay the survivor before maturity without the heirs' consent only on a specific joint mandate from the holders.",
+   "value": null,
+   "unit": null,
+   "source": "rbi_cb_rbc",
+   "locator": "Paras 178, 180 and 297",
+   "as_of": "2026-10-01"
+  },
+  {
+   "id": "n15",
+   "text": "The Bank of England said protection in the United Kingdom is per depositor, per authorised institution.",
+   "value": null,
+   "unit": null,
+   "source": "boe_120",
+   "locator": "Notes to editors",
+   "as_of": "2025-11-18"
+  },
+  {
+   "id": "n16",
+   "text": "An NBFC keeps liquid assets of at least 15% of its public deposits, with at least 10% of the deposits in approved securities.",
+   "value": 15,
+   "unit": "%",
+   "source": "rbi_nbfc_deposits",
+   "locator": "Paras 10 and 11",
+   "as_of": "2026-04-15"
+  },
+  {
+   "id": "n17",
+   "text": "Payment of deposit interest to a person with no PAN has tax deducted at the higher of the normal rate or 20%.",
+   "value": 20,
+   "unit": "%",
+   "source": "ita25",
+   "locator": "S. 397(2)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "n18",
+   "text": "For tax, a specified mutual fund is one with more than 65% of its money in debt and money market instruments.",
+   "value": 65,
+   "unit": "%",
+   "source": "ita25",
+   "locator": "S. 76",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "n19",
+   "text": "The Supreme Court's judgment on Dewan Housing Finance Corporation Limited carries the neutral citation 2025 INSC 421.",
+   "value": null,
+   "unit": null,
+   "source": "sc_dhfl25",
+   "locator": "First page",
+   "as_of": "2025-04-01"
+  },
+  {
+   "id": "n20",
+   "text": "The Supreme Court's judgment on Jaypee Infratech Limited was given in Civil Appeal No. 3395 of 2020 and connected matters.",
+   "value": null,
+   "unit": null,
+   "source": "ibbi_jal",
+   "locator": "First page",
+   "as_of": "2021-03-24"
+  },
+  {
+   "id": "n21",
+   "text": "Under RBI's ombudsman scheme of 2026 a complaint can be filed if the company has not replied in 30 days, or a longer time RBI sets, or the reply does not satisfy; it has to be made within 90 days after that.",
+   "value": 90,
+   "unit": "days",
+   "source": "rbi_ios_faq",
+   "locator": "Question 17",
+   "as_of": "2026-07-01"
+  },
+  {
+   "id": "n22",
+   "text": "RBI's ombudsman scheme of 2026 covers NBFCs authorised to accept deposits and leaves out housing finance companies.",
+   "value": null,
+   "unit": null,
+   "source": "rbi_ios_faq",
+   "locator": "Entities covered",
+   "as_of": "2026-07-01"
+  },
+  {
+   "id": "n23",
+   "text": "A housing finance company's deposit form says a depositor not repaid may apply to the authorised officer of the National Housing Bank, and names that bank and the consumer forums for poor service of the deposit.",
+   "value": null,
+   "unit": null,
+   "source": "rbi_hfc",
+   "locator": "Para 89(1) and (2)",
+   "as_of": "2026-10-01"
+  },
+  {
+   "id": "n24",
+   "text": "RBI's Monetary Policy Committee is to meet on 3, 4 and 5 February 2027.",
+   "value": null,
+   "unit": null,
+   "source": "rbi_mpcsched",
+   "locator": "Schedule",
+   "as_of": "2026-03-23"
+  },
+  {
+   "id": "n25",
+   "text": "An NBFC that has refused or failed to meet, within five working days, a lawful demand to repay matured public deposits is a problem NBFC; four other situations also make it one.",
+   "value": null,
+   "unit": null,
+   "source": "rbi_nbfc_deposits",
+   "locator": "Para 7(13)",
+   "as_of": "2026-04-15"
+  },
+  {
+   "id": "n26",
+   "text": "After three months a problem NBFC may, for an emergency, repay early only a tiny deposit in full or up to ₹10,000 of another, or lend within the same limits.",
+   "value": 10000,
+   "unit": "₹",
+   "source": "rbi_nbfc_deposits",
+   "locator": "Para 38",
+   "as_of": "2026-04-15"
+  },
+  {
+   "id": "n27",
+   "text": "A bank makes it clear in writing to a nominee or survivor that the payment is received as trustee of the dead depositor's legal heirs.",
+   "value": null,
+   "unit": null,
+   "source": "rbi_cb_rbc",
+   "locator": "Para 284(3)",
+   "as_of": "2026-10-01"
+  },
+  {
+   "id": "n28",
+   "text": "Shriram Finance's page says the rate that applies is the one prevailing on the date of deposit or renewal.",
+   "value": null,
+   "unit": null,
+   "source": "shriram_rates",
+   "locator": "Note",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "n29",
+   "text": "RBI took comments on its two drafts on NBFC and housing finance deposits until 24 December 2026.",
+   "value": null,
+   "unit": null,
+   "source": "rbi_pr64105",
+   "locator": "Press release",
+   "as_of": "2026-12-02"
+  },
+  {
+   "id": "n30",
+   "text": "RBI's 2016 directions already had the seven-day minimum, uniform rates and the rule that a penalty not told in advance is not levied.",
+   "value": null,
+   "unit": null,
+   "source": "rbi_10296",
+   "locator": "Sections 7 and 14",
+   "as_of": "2016-03-03"
+  },
+  {
+   "id": "n31",
+   "text": "RBI put Nagar Sahakari Bank Ltd., Maharajganj under directions from the close of business on 4 December 2026 and said this was not a cancellation of its licence.",
+   "value": null,
+   "unit": null,
+   "source": "rbi_nagar",
+   "locator": "Opening and para 4",
+   "as_of": "2026-12-04"
+  },
+  {
+   "id": "n32",
+   "text": "A different bidder's plan for Jaypee Infratech Limited was approved on 7 March 2023, and two appeals against it were dismissed on 21 February 2024.",
+   "value": null,
+   "unit": null,
+   "source": "ibbi_jil0",
+   "locator": "Opening and paras 83 and 85",
+   "as_of": "2024-02-21"
+  },
+  {
+   "id": "n33",
+   "text": "Form No. 121 is the declaration for no deduction of tax on deposit interest under the Income-tax Rules, 2026.",
+   "value": null,
+   "unit": null,
+   "source": "itrules26",
+   "locator": "Rule 211",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n34",
+   "text": "Bajaj Finance's page says early withdrawal is not permitted within three months, with exceptions, earns no interest up to six months, and 2 percentage points less after that.",
+   "value": null,
+   "unit": null,
+   "source": "bajaj_rates",
+   "locator": "Early withdrawal table",
+   "as_of": "2026-12-12"
+  },
+  {
+   "id": "n35",
+   "text": "The Bank of England first proposed £110,000 for the new UK limit.",
+   "value": 110000,
+   "unit": "£",
+   "source": "boe_120",
+   "locator": "News release",
+   "as_of": "2025-11-18"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "c1",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.0175,
+    "years": 20
+   },
+   "key": "",
+   "result": 141477.8196,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,41,478"
+  },
+  {
+   "id": "c2",
+   "fn": "less",
+   "args": {
+    "amount": 141477.82,
+    "minus": 100000
+   },
+   "key": "",
+   "result": 41477.82,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹41,478"
+  },
+  {
+   "id": "c3",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.0175,
+    "years": 4
+   },
+   "key": "",
+   "result": 107185.9031,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,07,186"
+  },
+  {
+   "id": "c4",
+   "fn": "absolute_return",
+   "args": {
+    "start": 100000,
+    "end": 107185.9
+   },
+   "key": "",
+   "result": 0.071859,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "7.19%"
+  },
+  {
+   "id": "c5",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 0.0175
+   },
+   "key": "",
+   "result": 1750.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,750"
+  },
+  {
+   "id": "c6",
+   "fn": "amount_for",
+   "args": {
+    "units": 20,
+    "per_unit": 1750
+   },
+   "key": "",
+   "result": 35000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹35,000"
+  },
+  {
+   "id": "c7",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 200000,
+    "annual_rate": 0.0175,
+    "years": 4
+   },
+   "key": "",
+   "result": 214371.8063,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,14,372"
+  },
+  {
+   "id": "c8",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 200000,
+    "annual_rate": 0.01625,
+    "years": 4
+   },
+   "key": "",
+   "result": 213320.3218,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,13,320"
+  },
+  {
+   "id": "c9",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 200000,
+    "annual_rate": 0.01375,
+    "years": 4
+   },
+   "key": "",
+   "result": 211228.9618,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,11,229"
+  },
+  {
+   "id": "c10",
+   "fn": "less",
+   "args": {
+    "amount": 214371.81,
+    "minus": 211228.96
+   },
+   "key": "",
+   "result": 3142.85,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹3,143"
+  },
+  {
+   "id": "c11",
+   "fn": "less",
+   "args": {
+    "amount": 213320.32,
+    "minus": 211228.96
+   },
+   "key": "",
+   "result": 2091.36,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,091"
+  },
+  {
+   "id": "c12",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 0.05
+   },
+   "key": "",
+   "result": 5000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹5,000"
+  },
+  {
+   "id": "c13",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 0.06
+   },
+   "key": "",
+   "result": 6000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹6,000"
+  },
+  {
+   "id": "c14",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 0.07
+   },
+   "key": "",
+   "result": 7000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹7,000"
+  },
+  {
+   "id": "c15",
+   "fn": "share_of",
+   "args": {
+    "amount": 4000,
+    "share": 0.3333333333333333
+   },
+   "key": "",
+   "result": 1333.3333,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,333"
+  },
+  {
+   "id": "c16",
+   "fn": "share_of",
+   "args": {
+    "amount": 100000,
+    "share": 0.75
+   },
+   "key": "",
+   "result": 75000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹75,000"
+  },
+  {
+   "id": "c17",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.07,
+     0.02
+    ]
+   },
+   "key": "",
+   "result": 0.09,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "9%"
+  },
+  {
+   "id": "c18",
+   "fn": "less",
+   "args": {
+    "amount": 0.065,
+    "minus": 0.01
+   },
+   "key": "",
+   "result": 0.055,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "5.5%"
+  },
+  {
+   "id": "c19",
+   "fn": "total",
+   "args": {
+    "values": [
+     480000,
+     45000
+    ]
+   },
+   "key": "",
+   "result": 525000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹5,25,000"
+  },
+  {
+   "id": "c20",
+   "fn": "less",
+   "args": {
+    "amount": 525000,
+    "minus": 500000
+   },
+   "key": "",
+   "result": 25000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹25,000"
+  },
+  {
+   "id": "c21",
+   "fn": "less",
+   "args": {
+    "amount": 525000,
+    "minus": 100000
+   },
+   "key": "",
+   "result": 425000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹4,25,000"
+  },
+  {
+   "id": "c22",
+   "fn": "amount_for",
+   "args": {
+    "units": 3,
+    "per_unit": 500000
+   },
+   "key": "",
+   "result": 1500000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹15,00,000"
+  },
+  {
+   "id": "c23",
+   "fn": "charge_at",
+   "args": {
+    "amount": 80000,
+    "rate": 0.1
+   },
+   "key": "",
+   "result": 8000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹8,000"
+  },
+  {
+   "id": "c24",
+   "fn": "charge_at",
+   "args": {
+    "amount": 80000,
+    "rate": 0.2
+   },
+   "key": "",
+   "result": 16000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹16,000"
+  },
+  {
+   "id": "c25",
+   "fn": "less",
+   "args": {
+    "amount": 16000,
+    "minus": 8000
+   },
+   "key": "",
+   "result": 8000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹8,000"
+  },
+  {
+   "id": "c26",
+   "fn": "charge_at",
+   "args": {
+    "amount": 12000,
+    "rate": 0.1
+   },
+   "key": "",
+   "result": 1200.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,200"
+  },
+  {
+   "id": "c27",
+   "fn": "after_charge",
+   "args": {
+    "amount": 0.07,
+    "charge": 0.3
+   },
+   "key": "",
+   "result": 0.049,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "4.9%"
+  },
+  {
+   "id": "c28",
+   "fn": "real_return",
+   "args": {
+    "nominal": 0.07,
+    "inflation": 0.05
+   },
+   "key": "",
+   "result": 0.019048,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "1.90%"
+  },
+  {
+   "id": "c29",
+   "fn": "real_return",
+   "args": {
+    "nominal": 0.049,
+    "inflation": 0.05
+   },
+   "key": "",
+   "result": -0.000952,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "-0.10%"
+  },
+  {
+   "id": "c30",
+   "fn": "charge_at",
+   "args": {
+    "amount": 7000,
+    "rate": 0.3
+   },
+   "key": "",
+   "result": 2100.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,100"
+  },
+  {
+   "id": "c31",
+   "fn": "less",
+   "args": {
+    "amount": 7000,
+    "minus": 2100.0
+   },
+   "key": "",
+   "result": 4900.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹4,900"
+  },
+  {
+   "id": "c32",
+   "fn": "charge_at",
+   "args": {
+    "amount": 8000,
+    "rate": 0.3
+   },
+   "key": "",
+   "result": 2400.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,400"
+  },
+  {
+   "id": "c33",
+   "fn": "less",
+   "args": {
+    "amount": 8000,
+    "minus": 2400.0
+   },
+   "key": "",
+   "result": 5600.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹5,600"
+  },
+  {
+   "id": "c34",
+   "fn": "charge_at",
+   "args": {
+    "amount": 7500,
+    "rate": 0.3
+   },
+   "key": "",
+   "result": 2250.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,250"
+  },
+  {
+   "id": "c35",
+   "fn": "less",
+   "args": {
+    "amount": 7500,
+    "minus": 2250.0
+   },
+   "key": "",
+   "result": 5250.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹5,250"
+  },
+  {
+   "id": "c36",
+   "fn": "charge_at",
+   "args": {
+    "amount": 4000,
+    "rate": 0.125
+   },
+   "key": "",
+   "result": 500.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹500"
+  },
+  {
+   "id": "c37",
+   "fn": "charge_at",
+   "args": {
+    "amount": 4000,
+    "rate": 0.3
+   },
+   "key": "",
+   "result": 1200.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,200"
+  },
+  {
+   "id": "c38",
+   "fn": "ratio",
+   "args": {
+    "part": 7500,
+    "whole": 100000
+   },
+   "key": "",
+   "result": 0.075,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "7.5%"
+  },
+  {
+   "id": "c39",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.049,
+    "years": 5
+   },
+   "key": "",
+   "result": 127021.5596,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,27,022"
+  },
+  {
+   "id": "c40",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.07,
+    "years": 5
+   },
+   "key": "",
+   "result": 140255.1731,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,40,255"
+  },
+  {
+   "id": "c41",
+   "fn": "less",
+   "args": {
+    "amount": 140255.17,
+    "minus": 100000
+   },
+   "key": "",
+   "result": 40255.17,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹40,255"
+  },
+  {
+   "id": "c42",
+   "fn": "charge_at",
+   "args": {
+    "amount": 40255.17,
+    "rate": 0.3
+   },
+   "key": "",
+   "result": 12076.551,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹12,077"
+  },
+  {
+   "id": "c43",
+   "fn": "less",
+   "args": {
+    "amount": 140255.17,
+    "minus": 12076.55
+   },
+   "key": "",
+   "result": 128178.62,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,28,179"
+  },
+  {
+   "id": "c44",
+   "fn": "less",
+   "args": {
+    "amount": 128178.62,
+    "minus": 127021.56
+   },
+   "key": "",
+   "result": 1157.06,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,157"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "A bank term deposit runs for at least seven days.",
+   "instrument": "RBI/DOR/2025-26/153, para 10(1)",
+   "effective": "2026-10-01",
+   "source": "rbi_cb_deposits",
+   "effective_basis": "consolidated",
+   "applies_to": "Commercial banks other than small finance, regional rural, local area and payments banks"
+  },
+  {
+   "id": "r2",
+   "rule": "A bank's deposit rates are the same at all its branches and for all customers, under a policy its board approves.",
+   "instrument": "RBI/DOR/2025-26/153, paras 7(1) and 7(2)",
+   "effective": "2026-10-01",
+   "source": "rbi_cb_deposits",
+   "effective_basis": "consolidated",
+   "applies_to": "Commercial banks other than small finance, regional rural, local area and payments banks"
+  },
+  {
+   "id": "r66",
+   "rule": "Deposit rates follow a schedule disclosed in advance on the bank's website.",
+   "instrument": "RBI/DOR/2025-26/153, para 7(3)",
+   "effective": "2026-10-01",
+   "source": "rbi_cb_deposits",
+   "effective_basis": "consolidated",
+   "applies_to": "Commercial banks other than small finance, regional rural, local area and payments banks"
+  },
+  {
+   "id": "r3",
+   "rule": "Bulk deposit rates go on the bank's website at 10:00 am each business day, at the latest by 10:10 am.",
+   "instrument": "RBI/DOR/2025-26/153, para 7(3), as amended in 2026",
+   "effective": "2026-10-01",
+   "source": "rbi_cb_deposits",
+   "effective_basis": "start",
+   "applies_to": "Commercial banks other than small finance, regional rural, local area and payments banks"
+  },
+  {
+   "id": "r4",
+   "rule": "Rates are not open to bargaining between depositor and bank.",
+   "instrument": "RBI/DOR/2025-26/153, para 7(5)",
+   "effective": "2026-10-01",
+   "source": "rbi_cb_deposits",
+   "effective_basis": "consolidated",
+   "applies_to": "Commercial banks other than small finance, regional rural, local area and payments banks"
+  },
+  {
+   "id": "r5",
+   "rule": "Term deposit rates differ only for tenor, bulk size, lack of an early withdrawal option or, for bulk deposits, the run-off rate the bank uses in its liquidity planning.",
+   "instrument": "RBI/DOR/2025-26/153, para 10",
+   "effective": "2026-10-01",
+   "source": "rbi_cb_deposits",
+   "effective_basis": "consolidated",
+   "applies_to": "Commercial banks other than small finance, regional rural, local area and payments banks"
+  },
+  {
+   "id": "r6",
+   "rule": "An individual's term deposit of ₹1 crore or less, held alone or jointly, comes with an early withdrawal facility. For others a bank may offer deposits without it.",
+   "instrument": "RBI/DOR/2025-26/153, para 10(3)",
+   "effective": "2026-10-01",
+   "source": "rbi_cb_deposits",
+   "effective_basis": "consolidated",
+   "applies_to": "Commercial banks other than small finance, regional rural, local area and payments banks"
+  },
+  {
+   "id": "r7",
+   "rule": "On early withdrawal, interest is paid at the rate for the amount and period the money stayed, not at the contracted rate.",
+   "instrument": "RBI/DOR/2025-26/153, para 11(1)",
+   "effective": "2026-10-01",
+   "source": "rbi_cb_deposits",
+   "effective_basis": "consolidated",
+   "applies_to": "Commercial banks other than small finance, regional rural, local area and payments banks"
+  },
+  {
+   "id": "r8",
+   "rule": "No interest is paid if a deposit is withdrawn before seven days.",
+   "instrument": "RBI/DOR/2025-26/153, para 11(2)",
+   "effective": "2026-10-01",
+   "source": "rbi_cb_deposits",
+   "effective_basis": "consolidated",
+   "applies_to": "Commercial banks other than small finance, regional rural, local area and payments banks"
+  },
+  {
+   "id": "r9",
+   "rule": "The parts of an early withdrawal penalty are told to the depositor when the deposit is taken. If not, no penalty is levied.",
+   "instrument": "RBI/DOR/2025-26/153, para 23",
+   "effective": "2026-10-01",
+   "source": "rbi_cb_deposits",
+   "effective_basis": "consolidated",
+   "applies_to": "Commercial banks other than small finance, regional rural, local area and payments banks"
+  },
+  {
+   "id": "r10",
+   "rule": "A bank may offer resident senior citizens higher, fixed rates on deposits of any size. It does not have to.",
+   "instrument": "RBI/DOR/2025-26/153, para 13",
+   "effective": "2026-10-01",
+   "source": "rbi_cb_deposits",
+   "effective_basis": "consolidated",
+   "applies_to": "Commercial banks other than small finance, regional rural, local area and payments banks"
+  },
+  {
+   "id": "r11",
+   "rule": "A matured deposit left unclaimed earns the savings rate or its contracted rate, whichever is lower.",
+   "instrument": "RBI/DOR/2025-26/153, para 16",
+   "effective": "2026-10-01",
+   "source": "rbi_cb_deposits",
+   "effective_basis": "consolidated",
+   "applies_to": "Commercial banks other than small finance, regional rural, local area and payments banks"
+  },
+  {
+   "id": "r12",
+   "rule": "If a deposit falls due on a non-business day, the bank pays the contracted rate up to the day it pays.",
+   "instrument": "RBI/DOR/2025-26/153, para 7(8)",
+   "effective": "2026-10-01",
+   "source": "rbi_cb_deposits",
+   "effective_basis": "consolidated",
+   "applies_to": "Commercial banks other than small finance, regional rural, local area and payments banks"
+  },
+  {
+   "id": "r13",
+   "rule": "Splitting a deposit at the request of a dead depositor's claimants or of joint holders brings no penalty, if its period and total do not change.",
+   "instrument": "RBI/DOR/2025-26/153, para 24",
+   "effective": "2026-10-01",
+   "source": "rbi_cb_deposits",
+   "effective_basis": "consolidated",
+   "applies_to": "Commercial banks other than small finance, regional rural, local area and payments banks"
+  },
+  {
+   "id": "r14",
+   "rule": "A bank cannot advertise only the compounded yield; the simple yearly rate goes with it.",
+   "instrument": "RBI/DOR/2025-26/153, para 43(4)",
+   "effective": "2026-10-01",
+   "source": "rbi_cb_deposits",
+   "effective_basis": "consolidated",
+   "applies_to": "Commercial banks other than small finance, regional rural, local area and payments banks"
+  },
+  {
+   "id": "r15",
+   "rule": "The bulk mark for commercial and small finance banks is ₹3 crore.",
+   "instrument": "RBI/2024-25/40",
+   "effective": "2024-06-07",
+   "source": "rbi_12690",
+   "effective_basis": "issue",
+   "applies_to": "Scheduled commercial banks other than regional rural banks, and small finance banks; ₹1 crore for local area banks"
+  },
+  {
+   "id": "r65",
+   "rule": "In an Either or Survivor deposit, early withdrawal by the survivor after one holder's death needs the heirs' consent, unless the holders gave a specific joint mandate.",
+   "instrument": "Commercial Banks - Responsible Business Conduct Directions, 2025, paras 178, 180 and 297",
+   "effective": "2026-10-01",
+   "source": "rbi_cb_rbc",
+   "effective_basis": "consolidated",
+   "applies_to": "Commercial banks"
+  },
+  {
+   "id": "r23",
+   "rule": "The account form carries a clause that, on a depositor's death, a term deposit can be closed early with no penalty, even in a lock-in. A joint deposit still needs the consents set for it.",
+   "instrument": "Commercial Banks - Responsible Business Conduct Directions, 2025, paras 296 and 297",
+   "effective": "2026-10-01",
+   "source": "rbi_cb_rbc",
+   "effective_basis": "consolidated",
+   "applies_to": "Commercial banks"
+  },
+  {
+   "id": "r69",
+   "rule": "A nominee or survivor paid after a depositor's death is told in writing that the money is received as trustee of the legal heirs.",
+   "instrument": "Commercial Banks - Responsible Business Conduct Directions, 2025, para 284(3)",
+   "effective": "2026-10-01",
+   "source": "rbi_cb_rbc",
+   "effective_basis": "consolidated",
+   "applies_to": "Commercial banks"
+  },
+  {
+   "id": "r27",
+   "rule": "An NBFC's public deposit runs for at least 12 months and up to 60 months.",
+   "instrument": "NBFC - Acceptance of Public Deposits Directions, 2025, para 16",
+   "effective": "2026-04-15",
+   "source": "rbi_nbfc_deposits",
+   "effective_basis": "consolidated",
+   "applies_to": "NBFCs whose certificate allows public deposits; the same duty binds housing finance companies"
+  },
+  {
+   "id": "r28",
+   "rule": "An NBFC cannot take a public deposit repayable on demand.",
+   "instrument": "NBFC - Acceptance of Public Deposits Directions, 2025, para 15",
+   "effective": "2026-04-15",
+   "source": "rbi_nbfc_deposits",
+   "effective_basis": "consolidated",
+   "applies_to": "NBFCs whose certificate allows public deposits; the same duty binds housing finance companies"
+  },
+  {
+   "id": "r29",
+   "rule": "An NBFC cannot pay more than 12.5% a year on public deposits.",
+   "instrument": "NBFC - Acceptance of Public Deposits Directions, 2025, para 19",
+   "effective": "2026-04-15",
+   "source": "rbi_nbfc_deposits",
+   "effective_basis": "consolidated",
+   "applies_to": "NBFCs whose certificate allows public deposits; housing finance companies have the same ceiling"
+  },
+  {
+   "id": "r30",
+   "rule": "An NBFC needs an investment grade rating for its deposits, renewed at least once a year. The lowest allowed is BBB-.",
+   "instrument": "NBFC - Acceptance of Public Deposits Directions, 2025, paras 12 and 14",
+   "effective": "2026-04-15",
+   "source": "rbi_nbfc_deposits",
+   "effective_basis": "consolidated",
+   "applies_to": "NBFCs whose certificate allows public deposits; the same duty binds housing finance companies"
+  },
+  {
+   "id": "r31",
+   "rule": "If the rating falls below that floor, the NBFC stops taking and renewing deposits at once; existing ones run to maturity.",
+   "instrument": "NBFC - Acceptance of Public Deposits Directions, 2025, para 18",
+   "effective": "2026-04-15",
+   "source": "rbi_nbfc_deposits",
+   "effective_basis": "consolidated",
+   "applies_to": "NBFCs whose certificate allows public deposits; the same duty binds housing finance companies"
+  },
+  {
+   "id": "r32",
+   "rule": "An NBFC's public deposits are capped at one and a half times its net owned funds.",
+   "instrument": "NBFC - Acceptance of Public Deposits Directions, 2025, para 17",
+   "effective": "2026-04-15",
+   "source": "rbi_nbfc_deposits",
+   "effective_basis": "consolidated",
+   "applies_to": "NBFCs whose certificate allows public deposits; the same duty binds housing finance companies"
+  },
+  {
+   "id": "r33",
+   "rule": "An NBFC keeps liquid assets of at least 15% of its public deposits, with at least 10% of the deposits in approved securities.",
+   "instrument": "NBFC - Acceptance of Public Deposits Directions, 2025, paras 10 and 11",
+   "effective": "2026-04-15",
+   "source": "rbi_nbfc_deposits",
+   "effective_basis": "consolidated",
+   "applies_to": "NBFCs whose certificate allows public deposits"
+  },
+  {
+   "id": "r34",
+   "rule": "An NBFC makes no loan against a public deposit and no early repayment in its first three months, except on a depositor's death or for an individual's listed emergency.",
+   "instrument": "NBFC - Acceptance of Public Deposits Directions, 2025, paras 35 and 37",
+   "effective": "2026-04-15",
+   "source": "rbi_nbfc_deposits",
+   "effective_basis": "consolidated",
+   "applies_to": "NBFCs whose certificate allows public deposits; the same duty binds housing finance companies"
+  },
+  {
+   "id": "r35",
+   "rule": "On a deposit repaid after three and before six months, an NBFC pays no interest.",
+   "instrument": "NBFC - Acceptance of Public Deposits Directions, 2025, para 40",
+   "effective": "2026-04-15",
+   "source": "rbi_nbfc_deposits",
+   "effective_basis": "consolidated",
+   "applies_to": "NBFCs whose certificate allows public deposits"
+  },
+  {
+   "id": "r36",
+   "rule": "On a deposit repaid after six months, an NBFC pays 2 percentage points less than its rate for the time run.",
+   "instrument": "NBFC - Acceptance of Public Deposits Directions, 2025, para 40",
+   "effective": "2026-04-15",
+   "source": "rbi_nbfc_deposits",
+   "effective_basis": "consolidated",
+   "applies_to": "NBFCs whose certificate allows public deposits"
+  },
+  {
+   "id": "r37",
+   "rule": "An NBFC's deposit advertisement states that the deposits are not insured.",
+   "instrument": "NBFC - Acceptance of Public Deposits Directions, 2025, para 31(9)",
+   "effective": "2026-04-15",
+   "source": "rbi_nbfc_deposits",
+   "effective_basis": "consolidated",
+   "applies_to": "NBFCs whose certificate allows public deposits; the same duty binds housing finance companies"
+  },
+  {
+   "id": "r38",
+   "rule": "An NBFC tells the depositor of a maturity at least 14 days ahead.",
+   "instrument": "NBFC - Acceptance of Public Deposits Directions, 2025, para 22",
+   "effective": "2026-04-15",
+   "source": "rbi_nbfc_deposits",
+   "effective_basis": "consolidated",
+   "applies_to": "NBFCs whose certificate allows public deposits; the same duty binds housing finance companies"
+  },
+  {
+   "id": "r39",
+   "rule": "An NBFC renews a matured deposit only with the depositor's express and voluntary consent.",
+   "instrument": "NBFC - Acceptance of Public Deposits Directions, 2025, para 17, second proviso",
+   "effective": "2026-04-15",
+   "source": "rbi_nbfc_deposits",
+   "effective_basis": "consolidated",
+   "applies_to": "NBFCs whose certificate allows public deposits; the same duty binds housing finance companies"
+  },
+  {
+   "id": "r68",
+   "rule": "A problem NBFC may repay early, after three months and for an emergency, a tiny deposit in full or up to ₹10,000 of another deposit. A loan against a deposit has the same limits.",
+   "instrument": "NBFC - Acceptance of Public Deposits Directions, 2025, paras 7(13), 35 and 38; Housing Finance Companies Directions, 2025, para 92",
+   "effective": "2026-04-15",
+   "source": "rbi_nbfc_deposits",
+   "effective_basis": "consolidated",
+   "applies_to": "Problem NBFCs; the same duty binds housing finance companies"
+  },
+  {
+   "id": "r40",
+   "rule": "A depositor of an NBFC can name one nominee.",
+   "instrument": "NBFC - Acceptance of Public Deposits Directions, 2025, para 50",
+   "effective": "2026-04-15",
+   "source": "rbi_nbfc_deposits",
+   "effective_basis": "consolidated",
+   "applies_to": "NBFCs whose certificate allows public deposits"
+  },
+  {
+   "id": "r41",
+   "rule": "On a deposit repaid after three and up to six months, a housing finance company pays an individual at most 4% a year, and others nothing.",
+   "instrument": "Housing Finance Companies Directions, 2025, para 93",
+   "effective": "2026-10-01",
+   "source": "rbi_hfc",
+   "effective_basis": "consolidated",
+   "applies_to": "Housing finance companies that may take public deposits"
+  },
+  {
+   "id": "r42",
+   "rule": "On a deposit repaid after six months, a housing finance company pays 1 percentage point less than its rate for the time run.",
+   "instrument": "Housing Finance Companies Directions, 2025, para 93",
+   "effective": "2026-10-01",
+   "source": "rbi_hfc",
+   "effective_basis": "consolidated",
+   "applies_to": "Housing finance companies that may take public deposits"
+  },
+  {
+   "id": "r43",
+   "rule": "A housing finance company keeps liquid assets of 15% of its public deposits, including approved securities of 10% of the deposits.",
+   "instrument": "Housing Finance Companies Directions, 2025, para 76",
+   "effective": "2025-07-01",
+   "source": "rbi_hfc",
+   "effective_basis": "start",
+   "applies_to": "Housing finance companies that may take public deposits"
+  },
+  {
+   "id": "r44",
+   "rule": "Repayment after a depositor's death carries the contracted rate up to the day of repayment at a housing finance company.",
+   "instrument": "Housing Finance Companies Directions, 2025, para 91, note",
+   "effective": "2026-10-01",
+   "source": "rbi_hfc",
+   "effective_basis": "consolidated",
+   "applies_to": "Housing finance companies that may take public deposits"
+  },
+  {
+   "id": "r45",
+   "rule": "A company cannot take deposits from the public except as the Companies Act allows.",
+   "instrument": "Companies Act, 2013, s. 73(1)",
+   "effective": "2026-09-01",
+   "source": "ic_companies",
+   "effective_basis": "consolidated",
+   "applies_to": "Companies, leaving out banks, NBFCs and others the Government names"
+  },
+  {
+   "id": "r46",
+   "rule": "A public company with the prescribed net worth or turnover may take deposits from people who are not its members.",
+   "instrument": "Companies Act, 2013, s. 76(1)",
+   "effective": "2026-09-01",
+   "source": "ic_companies",
+   "effective_basis": "consolidated",
+   "applies_to": "Companies, leaving out banks, NBFCs and others the Government names"
+  },
+  {
+   "id": "r47",
+   "rule": "A company that takes deposits from the public gets a credit rating at the time of the invitation and every year while they run.",
+   "instrument": "Companies Act, 2013, s. 76(1), first proviso",
+   "effective": "2026-09-01",
+   "source": "ic_companies",
+   "effective_basis": "consolidated",
+   "applies_to": "Companies, leaving out banks, NBFCs and others the Government names"
+  },
+  {
+   "id": "r48",
+   "rule": "By 30 April each year the company keeps at least 20% of the deposits that mature in the next financial year in a separate bank account.",
+   "instrument": "Companies Act, 2013, s. 73(2)(c)",
+   "effective": "2018-08-15",
+   "source": "ic_companies",
+   "effective_basis": "start",
+   "applies_to": "Companies, leaving out banks, NBFCs and others the Government names"
+  },
+  {
+   "id": "r49",
+   "rule": "A company that takes secured deposits creates a charge on its assets within 30 days, for at least the amount taken.",
+   "instrument": "Companies Act, 2013, s. 76(1), second proviso",
+   "effective": "2026-09-01",
+   "source": "ic_companies",
+   "effective_basis": "consolidated",
+   "applies_to": "Companies, leaving out banks, NBFCs and others the Government names"
+  },
+  {
+   "id": "r67",
+   "rule": "If a company does not repay a deposit or its interest on the agreed terms, the depositor may apply to the Tribunal for an order to pay the sum due, or for a loss caused by the non-payment.",
+   "instrument": "Companies Act, 2013, s. 73(4), with ss. 73(3) and 76(2)",
+   "effective": "2026-09-01",
+   "source": "ic_companies",
+   "effective_basis": "consolidated",
+   "applies_to": "Depositors of companies, leaving out banks, NBFCs and others the Government names"
+  },
+  {
+   "id": "r50",
+   "rule": "A company that breaks the deposit rules or does not repay in time is fined at least ₹1 crore or twice the deposit, whichever is lower, and at most ₹10 crore, besides paying the deposit and interest.",
+   "instrument": "Companies Act, 2013, s. 76A(a)",
+   "effective": "2018-02-09",
+   "source": "ic_companies",
+   "effective_basis": "start",
+   "applies_to": "Companies, leaving out banks, NBFCs and others the Government names"
+  },
+  {
+   "id": "r51",
+   "rule": "An officer in default faces up to seven years in prison and a fine of ₹25 lakh to ₹2 crore. The section on fraud also applies if the officer acted knowingly or wilfully to deceive.",
+   "instrument": "Companies Act, 2013, s. 76A(b)",
+   "effective": "2018-02-09",
+   "source": "ic_companies",
+   "effective_basis": "start",
+   "applies_to": "Companies, leaving out banks, NBFCs and others the Government names"
+  },
+  {
+   "id": "r52",
+   "rule": "Banks pay a deposit insurance premium of 8, 10, 11 or 12 paise per ₹100, by risk rating.",
+   "instrument": "Risk Based Premium framework, DICGC with RBI approval",
+   "effective": "2026-04-01",
+   "source": "dicgc_ar26",
+   "effective_basis": "start",
+   "applies_to": "Insured banks; local area and payments banks and some weaker urban co-operative banks stay at 12 paise"
+  },
+  {
+   "id": "r53",
+   "rule": "Banks keep their premium rating confidential.",
+   "instrument": "Risk-based Premium Framework, RBI press release",
+   "effective": "2026-04-01",
+   "source": "rbi_pr62183",
+   "effective_basis": "start",
+   "applies_to": "Insured banks"
+  },
+  {
+   "id": "r54",
+   "rule": "Tax is deducted from bank deposit interest once the year's total is above ₹50,000, or ₹1,00,000 for a resident senior citizen. It is deducted on the whole interest.",
+   "instrument": "Income-tax Act, 2025, s. 393(1), Table Sl. No. 5(ii) (in force from 1 April 2026)",
+   "effective": "2026-04-01",
+   "source": "ita25",
+   "effective_basis": "start",
+   "applies_to": "Banks, co-operative banks and post offices"
+  },
+  {
+   "id": "r55",
+   "rule": "Tax is deducted from other interest, including NBFC, housing finance and company deposits, once the year's total is above ₹10,000, whatever the person's age.",
+   "instrument": "Income-tax Act, 2025, s. 393(1), Table Sl. No. 5(iii) (in force from 1 April 2026)",
+   "effective": "2026-04-01",
+   "source": "ita25",
+   "effective_basis": "start",
+   "applies_to": "Payers such as NBFCs, housing finance companies and companies"
+  },
+  {
+   "id": "r56",
+   "rule": "The rate of tax deducted from a resident's interest is 10%.",
+   "instrument": "Finance Act, 2026, First Schedule, Part II, item 1(a)(i)",
+   "effective": "2026-04-01",
+   "source": "ic_fa26",
+   "effective_basis": "start",
+   "applies_to": "Residents who are not companies"
+  },
+  {
+   "id": "r57",
+   "rule": "Without a PAN, tax is deducted at the higher of the normal rate or 20%.",
+   "instrument": "Income-tax Act, 2025, s. 397(2)(b)(i) (in force from 1 April 2026)",
+   "effective": "2026-04-01",
+   "source": "ita25",
+   "effective_basis": "start",
+   "applies_to": "People from whom tax is deducted"
+  },
+  {
+   "id": "r58",
+   "rule": "A person whose tax on the year's estimated income will be nil can ask for no deduction, in Form No. 121. For those not resident and 60 or more, the year's income of this kind also has to be within the amount not charged to tax.",
+   "instrument": "Income-tax Rules, 2026, rule 211; Act s. 393(6)",
+   "effective": "2026-04-01",
+   "source": "itrules26",
+   "effective_basis": "start",
+   "applies_to": "Resident individuals and others listed in s. 393(6), not companies or firms"
+  },
+  {
+   "id": "r59",
+   "rule": "A senior citizen can deduct up to ₹50,000 of interest on any deposit with a bank, co-operative bank or post office.",
+   "instrument": "Income-tax Act, 2025, s. 153(2)(b) (in force from 1 April 2026)",
+   "effective": "2026-04-01",
+   "source": "ita25",
+   "effective_basis": "start",
+   "applies_to": "Resident individuals of 60 or more who have opted out of the default regime"
+  },
+  {
+   "id": "r60",
+   "rule": "Below 60, the interest deduction covers savings account interest up to ₹10,000, and leaves out fixed deposits.",
+   "instrument": "Income-tax Act, 2025, s. 153(2)(a) (in force from 1 April 2026)",
+   "effective": "2026-04-01",
+   "source": "ita25",
+   "effective_basis": "start",
+   "applies_to": "Individuals under 60 and Hindu undivided families who have opted out of the default regime"
+  },
+  {
+   "id": "r61",
+   "rule": "A five-year deposit with a scheduled bank under the notified scheme counts towards the ₹1,50,000 deduction.",
+   "instrument": "Income-tax Act, 2025, s. 123 and Schedule XV, para 1(s) (in force from 1 April 2026)",
+   "effective": "2026-04-01",
+   "source": "ita25",
+   "effective_basis": "start",
+   "applies_to": "Individuals and Hindu undivided families who have opted out of the default regime"
+  },
+  {
+   "id": "r62",
+   "rule": "The default tax regime does not allow the five-year deposit or the interest deductions.",
+   "instrument": "Income-tax Act, 2025, s. 202(2)(a)(xii) (in force from 1 April 2026)",
+   "effective": "2026-04-01",
+   "source": "ita25",
+   "effective_basis": "start",
+   "applies_to": "People who have not opted out under s. 202(4)"
+  },
+  {
+   "id": "r63",
+   "rule": "A gain on units of a specified debt fund bought on or after 1 April 2023 is always short-term, so taxed at slab rates.",
+   "instrument": "Income-tax Act, 2025, s. 76(2)(a) (in force from 1 April 2026)",
+   "effective": "2026-04-01",
+   "source": "ita25",
+   "effective_basis": "start",
+   "applies_to": "Units of a fund with more than 65% in debt and money market instruments",
+   "other_dates": "1 April 2023 is the purchase date from which the section counts units, not the start of this Act"
+  },
+  {
+   "id": "r64",
+   "rule": "A gain on an unlisted bond or debenture sold, redeemed or matured on or after 23 July 2024 is always short-term.",
+   "instrument": "Income-tax Act, 2025, s. 76(2)(b) (in force from 1 April 2026)",
+   "effective": "2026-04-01",
+   "source": "ita25",
+   "effective_basis": "start",
+   "applies_to": "Holders of unlisted bonds and debentures",
+   "other_dates": "23 July 2024 is the date of sale or redemption from which the section counts, not the start of this Act"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "NBFCs would pay individuals up to 4% a year on deposits repaid at their request after three and before six months, where they now pay nothing.",
+   "stage": "RBI draft of 2 December 2026; comments closed on 24 December 2026; not in force",
+   "announced": "2026-12-02",
+   "expected": "2027-04-01",
+   "source": "rbi_draft_nbfc"
+  },
+  {
+   "id": "a2",
+   "change": "On deposits repaid at the depositor's request after six months, NBFCs would pay 1 percentage point less than the rate for the time run, not 2 less.",
+   "stage": "RBI draft of 2 December 2026; comments closed on 24 December 2026; not in force",
+   "announced": "2026-12-02",
+   "expected": "2027-04-01",
+   "source": "rbi_draft_nbfc"
+  },
+  {
+   "id": "a3",
+   "change": "On early repayment after a depositor's death, NBFCs would pay the contracted rate up to the day of repayment.",
+   "stage": "RBI draft of 2 December 2026; comments closed on 24 December 2026; not in force",
+   "announced": "2026-12-02",
+   "expected": "2027-04-01",
+   "source": "rbi_draft_nbfc"
+  },
+  {
+   "id": "a4",
+   "change": "NBFC depositors could change their maturity instruction at any time. With no instruction, the money would go to their bank account.",
+   "stage": "RBI draft of 2 December 2026; comments closed on 24 December 2026; not in force",
+   "announced": "2026-12-02",
+   "expected": "2027-04-01",
+   "source": "rbi_draft_nbfc"
+  },
+  {
+   "id": "a5",
+   "change": "Housing finance companies would follow the NBFC paragraphs on early repayment and maturity instructions, in place of their own table.",
+   "stage": "RBI draft of 2 December 2026; comments closed on 24 December 2026; not in force",
+   "announced": "2026-12-02",
+   "expected": "2027-04-01",
+   "source": "rbi_draft_hfc"
+  },
+  {
+   "id": "a6",
+   "change": "A no-deduction declaration could also be given to a depository, for listed units, securities and dividends. Deposits are not part of it.",
+   "stage": "Enacted in the Finance Act, 2026, s. 84; not yet in force",
+   "announced": "2026-03-30",
+   "expected": "2027-04-01",
+   "source": "ic_fa26"
+  }
+ ],
+ "questions": [
+  {
+   "q": "Is a fixed deposit insured, and for how much?",
+   "bank_ids": []
+  },
+  {
+   "q": "What does it cost to break a bank FD early?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can a bank refuse to let an FD be withdrawn early?",
+   "bank_ids": []
+  },
+  {
+   "q": "How is a company or NBFC deposit different from a bank FD?",
+   "bank_ids": []
+  },
+  {
+   "q": "When does a bank deduct tax from FD interest?",
+   "bank_ids": []
+  },
+  {
+   "q": "Which form stops tax being deducted from deposit interest?",
+   "bank_ids": []
+  },
+  {
+   "q": "How does FD interest compare with a bond or a debt fund once tax is paid?",
+   "bank_ids": []
+  },
+  {
+   "q": "Who gets paid in a joint FD when one holder dies?",
+   "bank_ids": []
+  },
+  {
+   "q": "What can a depositor do when an NBFC does not repay?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/economy/bank-failures-and-safeguards",
+   "/learn/economy/bank-credit-and-deposits",
+   "/learn/economy/rbi-monetary-policy",
+   "/learn/economy/interest-rates-and-bond-yields"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "RBI's name for it is a term deposit."
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "Step 1: the rate is locked"
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "By who takes the money"
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Yearly yield = (1 + yearly rate ÷ n)"
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "RBI rewrote its rulebook in November 2025."
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "It would start on 1 April 2027 if adopted."
+  },
+  "tax": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "Tax deducted at source, or TDS, comes first."
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "small claims in full, larger ones in part"
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "The United Kingdom raised its limit in 2025"
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "The same year, three products"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "Money that is frozen for a time"
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "On a form or a rate card"
+  },
+  "live": {
+   "status": "not_applicable",
+   "reason": "FinLit holds no live feed of deposit rates; the page prints dated rate cards and links the pages that carry RBI's weekly and monthly figures."
+  }
+ },
+ "refresh": {
+  "rule": "Each quarter, reread RBI's directions on deposits for banks, NBFCs and housing finance companies, check whether the drafts of 2 December 2026 are final, reread the five dated rate cards, and look for a later step in the four cases; keep rate cards as dated examples, never a ranking.",
+  "every": "quarter",
+  "next_review": "2027-03-31",
+  "watch": [
+   "RBI directions on interest rates on deposits, public deposits of NBFCs and housing finance companies",
+   "RBI drafts of 2 December 2026 on early repayment, proposed for 1 April 2027",
+   "DICGC limit and annual report",
+   "Finance Bill, 2027: limits for tax deducted from interest",
+   "Companies (Acceptance of Deposits) Rules, 2014: an open official copy",
+   "Rate cards of the named banks and companies"
+  ]
+ },
+ "glossary": {
+  "Term deposit": "A deposit placed for a fixed period; the name RBI uses for a fixed deposit.",
+  "Cumulative deposit": "A deposit whose interest is added to it and paid at maturity.",
+  "Card rate": "The rate a bank or company prints in its schedule for a tenure.",
+  "Bulk deposit": "A single large deposit with its own rates; at a commercial bank, ₹3 crore or more.",
+  "Lock-in": "A period in which the money cannot normally be taken out.",
+  "Callable deposit": "A deposit that can be closed before its maturity date.",
+  "Public deposit": "Money a finance company takes from the public under RBI's rules.",
+  "Net owned funds": "Broadly, a finance company's own capital after certain items are taken off.",
+  "DICGC": "The Deposit Insurance and Credit Guarantee Corporation, which insures bank deposits in India.",
+  "Form No. 121": "The declaration that asks a payer not to deduct tax because the year's tax will be nil."
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-27",
+  "sources_reread": 42,
+  "calcs_recomputed": 44,
+  "findings": 25,
+  "fixed": 25,
+  "notes": 10,
+  "notes_open": [
+   "Later court orders in the three company cases could not be searched on the Supreme Court's site",
+   "the Companies (Acceptance of Deposits) Rules, 2014 and the Bank Term Deposit Scheme, 2006 were not read; the page says so",
+   "no amendment to rule 211 of the Income-tax Rules, 2026 was looked for"
+  ]
+ }
+}
