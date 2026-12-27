@@ -484,10 +484,12 @@ def _family(question: str, heading: str) -> bool:
     words = [w.lower().strip("'\u2019,.?") for w in html.unescape(str(question or "")).split()]
     words = [w.removesuffix("'s") for w in words]
     held = {w.lower().strip("'\u2019,.?").removesuffix("'s") for w in html.unescape(str(heading or "")).split()}
+    raw = html.unescape(str(question or "")).split()
+    stems = _stems(heading)
     for i, w in enumerate(words[:-1]):
-        if w in names:
+        if w in names and raw[i][:1].islower():                     # written in small letters: capitals are two_named's to read
             nxt = words[i + 1]
-            if (nxt not in held and nxt not in _STOP and nxt not in _VERBS and nxt[:5] not in _GENERAL | _BROAD | _GENERIC
+            if (nxt not in held and not (_stems(nxt) & stems) and nxt not in _STOP and nxt not in _VERBS and nxt[:5] not in _GENERAL | _BROAD | _GENERIC
                     and nxt not in _DOING and nxt not in _ASKING and nxt.isalpha() and len(nxt) > 2 and not nxt.endswith("ed")
                     and _glossary()[0].get(nxt[:5], 0) <= 25):          # a name word, rare in the Glossary: not "revenue" or "margin"
                 return True
