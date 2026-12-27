@@ -49,19 +49,19 @@ def test_employee_cost_share_for_it_and_material_cost_share_for_autos():
 
 def test_a_line_the_filing_does_not_print_gives_a_gap_never_a_guess():
     vals, gaps = RD.derive("fmcg", [_row(costOfMaterialsConsumed=None)])
-    assert vals == [] and gaps == {"gross_margin: cost of materials consumed not printed": 1}
+    assert vals == [] and gaps == {"gross_margin: cost of materials consumed not in the row read": 1}
     vals, gaps = RD.derive("it", [_row("ZZIT", employeeBenefitExpense=None)])
-    assert vals == [] and gaps == {"employee_cost_pct: employee benefits expense not printed": 1}
+    assert vals == [] and gaps == {"employee_cost_pct: employee benefits expense not in the row read": 1}
     vals, gaps = RD.derive("fmcg", [_row(revenueFromOperations=None)])
-    assert vals == [] and gaps.get("gross_margin: revenue from operations not printed") == 1
+    assert vals == [] and gaps.get("gross_margin: revenue from operations not in the row read") == 1
     # a line printed as zero counts as zero and the basis says so; a line not printed is a gap, never a nil (the coordinator, 24 Dec 2026)
     vals, _ = RD.derive("fmcg", [_row(purchasesOfStockInTrade=0, changesInInventories=0)])
     v = vals[0]
     assert v["value"] == round(100 * (4000 - 1500) / 4000, 2) and "purchases of stock-in-trade, changes in inventories: printed as zero" in v["basis"]
     vals, gaps = RD.derive("fmcg", [_row(purchasesOfStockInTrade=None)])
-    assert vals == [] and gaps == {"gross_margin: purchases of stock-in-trade not printed": 1}
+    assert vals == [] and gaps == {"gross_margin: purchases of stock-in-trade not in the row read": 1}
     vals, gaps = RD.derive("autos", [_row("ZZAUTO", changesInInventories=None)])
-    assert vals == [] and gaps == {"material_cost_pct: changes in inventories not printed": 1}
+    assert vals == [] and gaps == {"material_cost_pct: changes in inventories not in the row read": 1}
 
 
 def test_a_value_outside_its_plausible_range_or_a_revenue_of_zero_is_dropped_and_counted():
