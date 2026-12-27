@@ -9,6 +9,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from . import answerdoc as D
 from . import answerfill as F
+from . import answerasset
 from . import answerparts
 from . import companywords as W
 
@@ -162,6 +163,7 @@ def company(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
         return None
     key, _, rx, heading, means = t
     whole = answerparts.orders(who) if key == "orders" else answerparts.us(who, question) if key == "us" else None
+    whole = answerasset.loans(who) if key == "npa" else whole          # the ratios filed for each quarter come before a report's sentence on one of them
     if whole is not None:
         return whole
     if key == "orders":                                   # with no order book held in rupees, sentences around it do not answer

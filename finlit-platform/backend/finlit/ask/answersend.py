@@ -89,7 +89,9 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         if faults:
             log.warning("ask: the mix document is not sent: %s", "; ".join(faults[:3]))
         return answerdoc.with_sources(doc) if doc and not faults else None
-    if not named and answertopic.asked(question):          # crude oil, small companies' risks, a REIT: FinLit's own Learn pages answer it
+    # the one company named may be a REIT itself, on the list like any other: "what is a REIT, and how do Embassy's payouts compare?"
+    trust = len(named) == 1 and answertopic.asked(question) == "reit" and re.search(r"\bREIT\b|\btrust\b", str(await _listed(gw, named[0]) or ""), re.I)
+    if answertopic.asked(question) and (not named or trust):          # crude oil, small companies' risks, a REIT: FinLit's own Learn pages answer it
         if answertopic.asked(question) == "rural":
             doc = answertopic.rural(await _calls(pool, [s for s, _ in answertopic.RURAL]), tuple(levels))
         else:

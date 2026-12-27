@@ -283,3 +283,18 @@ def test_a_rise_of_three_months_inside_a_year_that_is_down_is_told_with_both():
     line = first(doc)
     assert D.validate(doc) == [], D.validate(doc)
     assert re.match(r"The Nifty IT index rose [\d.]+% from \d+ Sep 2026 to 24 Dec 2026, but is still [\d.]+% below a year earlier\. Over the year to 20 Dec 2026, 41 of 62 Indian IT shares fell\.", line), line
+
+
+async def test_a_reit_named_in_the_question_still_gets_the_reit_page():
+    """The trust is itself on FinLit's company list, so the question names one "company": the topic is answered all the same."""
+    from finlit.ask import answersend as S
+
+    class GW:
+        async def json(self, path, params=None, **k):
+            return {"rows": [["EMBASSY", "Embassy Office Parks REIT", None, True]]} if path.endswith("search-index") else None
+    S.companies._cache.update(at=0.0, names=[], symbols=set())
+    try:
+        doc = await S.build(GW(), "What is a REIT in India, and how have Embassy Office Parks REIT's payouts compared with a bank fixed deposit?", levels=PAID)
+        assert doc and doc["subject"]["id"] == "reit"
+    finally:
+        S.companies._cache.update(at=0.0, names=[], symbols=set())
