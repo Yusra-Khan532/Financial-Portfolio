@@ -33,7 +33,7 @@ DOCS = _docs()
 def test_there_are_example_documents_of_every_kind():
     assert len(DOCS) >= 50
     kinds = {o.kind for _, d in DOCS for o in S.offers(d)[1].values()}
-    assert kinds == {"level", "vs", "change", "share", "times", "pair"}
+    assert kinds == {"level", "vs", "change", "share", "times", "pair", "short"}
 
 
 @pytest.mark.parametrize("name,doc", DOCS, ids=[n for n, _ in DOCS])
@@ -63,7 +63,8 @@ def test_every_phrase_of_an_example_document_is_right(name, doc):
             assert basis in text or (basis in scope and {c.get("basis") for c in cells.values()} - {None} == {basis}), (slot, text)
         got = S.when(str(main["period"]).split(" against ")[0])
         if got and o.kind != "pair":
-            assert got.split(" ", 1)[1].split(",")[0] in text or o.kind in ("times",), (slot, text)
+            short = S.fy_quarter(str(main["period"]).split(" against ")[0])
+            assert got.split(" ", 1)[1].split(",")[0] in text or o.kind == "times" or (o.kind == "short" and f"in {short}" in text), (slot, text)
         if o.kind in ("vs", "change"):
             base = slot[2:].rsplit(".", 1)[0]
             early = "prev" if slot.endswith("prev") else "then"
@@ -183,3 +184,36 @@ def test_while_joins_one_company_or_one_measure_only():
            "f:b.np.now": S.Offer("f:b.np.now", "level", "z", ["c"], "np", "Beta")}
     assert any("joins figures" in f for f in S.own_words("{f:a.np.now}, while {f:b.rev.now}.", off))
     assert S.own_words("{f:a.np.now}, while {f:b.np.now}.", off) == []
+
+
+def _units(text, out, offer):
+    """Words as a reader takes them: a figure as shown is one, a period ("Q2 FY27") is one, a company's name is one."""
+    if offer.company:
+        text = text.replace(offer.company, "NAME")
+    for c in offer.cells:
+        text = text.replace(out["cells"][c]["display"], "FIG")
+    return len(re.sub(r"\bQ[1-4] FY\d{2}\b", "PERIOD", text).split())
+
+
+def test_the_short_phrase_for_line_one_names_measure_move_amount_and_period_in_at_most_twelve():
+    seen = 0
+    for _, doc in DOCS:
+        out, offers = S.offers(doc)
+        for slot, o in offers.items():
+            if o.kind != "short":
+                continue
+            seen += 1
+            text = S.render(out, o)
+            assert _units(text, out, o) <= 12, (slot, text)
+            assert re.search(r"\bin (?:Q[1-4] )?FY\d{2}$", text), (slot, text)
+            if slot.endswith(("short", "shortprev")) and " on the " in text:
+                verbs = re.compile(r"\b(rose|fell|narrowed|widened|turned)\b")
+                assert verbs.search(S.render(out, offers[slot.replace("short", "vs")])).group(1) == verbs.search(text).group(1), (slot, text)
+    assert seen > 100
+
+
+def test_quarters_are_named_the_indian_way():
+    assert S.fy_quarter("Sep 2026") == "Q2 FY27" and S.fy_quarter("Mar 2026") == "Q4 FY26" and S.fy_quarter("Jul\u2013Sep 2026") == "Q2 FY27"
+    assert S.fy_quarter("Dec 2025") == "Q3 FY26" and S.fy_quarter("FY26") == "FY26" and S.fy_quarter("Aug 2026") is None
+    out, offers = S.offers(_loss_doc(-50.0, -80.0))
+    assert S.render(out, offers["f:np.short"]) == "standalone net loss narrowed on the year to \u20b950 crore in Q2 FY27"

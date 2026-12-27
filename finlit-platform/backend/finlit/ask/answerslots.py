@@ -28,6 +28,9 @@ NAMES = {"rev": "Revenue", "oi": "Other income", "inc": "Total income", "exp": "
          "exc": "Exceptional items, before tax", "pbt": "Profit before tax", "pbx": "Profit before tax, without one-off items", "tax": "Tax",
          "np": "Net profit", "npc": "Net profit without discontinued operations", "eps": "Earnings per share", "debt": "Borrowings",
          "fcf": "Free cash flow", "taxs": "Tax as a share of profit before tax", "ois": "Other income as a share of profit before tax"}
+# the shorter everyday name of a line, for the short phrases of line one, used only where the document calls the line by its usual name
+SHORT = {"pbt": "pre-tax profit", "npm": "net margin", "exp": "expenses", "inc": "income", "fin": "interest costs", "taxs": "tax rate",
+         "pbx": "pre-tax profit without one-offs", "nii": "net interest income"}
 PROFITS = frozenset({"op", "nii", "pbt", "pbx", "np", "npc"})            # below zero these read as a loss (answerfill.PROFITS, without eps)
 LOSS = {"np": "net loss", "pbt": "loss before tax", "pbx": "loss before tax without one-off items", "op": "operating loss", "npc": "net loss without "
         "discontinued operations", "nii": "loss after interest"}
@@ -68,6 +71,37 @@ def when(period: str) -> Optional[str]:
         return f"in {p}"
     if re.fullmatch(rf"\d{{1,2}} (?:{_MON}) (?:19|20)\d\d", p):
         return f"on {p}"
+    return None
+
+
+def fy_quarter(period: str) -> Optional[str]:
+    """"Q2 FY27" for a quarter held as "Sep 2026" or "Jul–Sep 2026" (India's year ends in March); "FY26" as it is; None otherwise. For the short
+    phrases of line one."""
+    p = " ".join(str(period or "").split())
+    if re.fullmatch(r"FY\d{2}", p):
+        return p
+    m = re.fullmatch(rf"(?:(?:{_MON})[\u2013-])?({_MON}) ((?:19|20)\d\d)(?: quarter)?", p)
+    if not m:
+        return None
+    month = D.MONTHS.index(m.group(1)) + 1
+    if month % 3:
+        return None                                      # not a quarter's last month
+    year = int(m.group(2))
+    return f"Q{(month - 4) % 12 // 3 + 1} FY{(year + 1 if month >= 4 else year) % 100:02d}"
+
+
+def _gap(now: str, then: str) -> Optional[str]:
+    """"the year" when the earlier figure is a year before the later, "the quarter" when a quarter before; None otherwise."""
+    a, b = fy_quarter(now), fy_quarter(then)
+    if not a or not b:
+        return None
+    if a.startswith("FY") and b.startswith("FY"):
+        return "the year" if int(a[2:]) - int(b[2:]) == 1 else None
+    if a.startswith("Q") and b.startswith("Q"):
+        qa, ya = int(a[1]), int(a[-2:])
+        qb, yb = int(b[1]), int(b[-2:])
+        n = (ya * 4 + qa) - (yb * 4 + qb)
+        return "the year" if n == 4 else "the quarter" if n == 1 else None
     return None
 
 
@@ -148,9 +182,12 @@ class _Maker:
         n = self.lines.get(m) or NAMES.get(m)
         return _low(n) if n else None
 
-    def subject(self, base: str, loss: bool = False) -> Optional[str]:
+    def subject(self, base: str, loss: bool = False, short: bool = False) -> Optional[str]:
         """"consolidated net profit" / "Maruti Suzuki's standalone revenue" for a line's cells."""
-        n = LOSS.get(_measure(base)) if loss else self.name(base)
+        m = _measure(base)
+        n = LOSS.get(m) if loss else self.name(base)
+        if short and not loss and n and m in SHORT and n == _low(NAMES.get(m, "")):
+            n = SHORT[m]
         if not n:
             return None
         c = next((self.cells[f"{base}.{w}"] for w in ("now", "y", "then") if f"{base}.{w}" in self.cells), None)
@@ -166,6 +203,8 @@ class _Maker:
 
     def add(self, slot: str, kind: str, text: str, cells: Sequence[str], base: str, lead: bool = True) -> None:
         m = _measure(base)
+        if kind == "short" and m in ONE_OFF:
+            return                                               # a short phrase is for line one, which a one-off line never leads
         self.out[slot] = Offer(slot, kind, text, list(cells), m, self.who.get(_company_key(base), ""), lead and m not in ONE_OFF)
 
     def derive(self, cid: str, op: str, formula: str, inputs: Sequence[str], unit: str, period: str, **kw: Any) -> str:
@@ -187,8 +226,15 @@ class _Maker:
             lw = self.subject(base, loss=True)
             if lw:
                 self.add(f"f:{base}.{w}", "level", f"{lw} {_be(lw)} {{{size}}} {at}", [size], base)
+                q = fy_quarter(c.get("period"))
+                if q and w == "now":
+                    self.add(f"f:{base}.short", "short", f"{lw} {_be(lw)} {{{size}}} in {q}", [size], base)
             return
         self.add(f"f:{base}.{w}", "level", f"{who} {_be(who)} {{{cid}}} {at}", [cid], base)
+        q = fy_quarter(c.get("period"))
+        if q and w == "now":
+            sw = self.subject(base, short=True) or who
+            self.add(f"f:{base}.short", "short", f"{sw} {_be(sw)} {{{cid}}} in {q}", [cid], base)
 
     def versus(self, base: str, early: str) -> None:
         now, then = f"{base}.now", f"{base}.{early}"
@@ -221,6 +267,13 @@ class _Maker:
             else:
                 text = f"{who} turned to a profit of {{{sx}}} {a_at} from a loss of {{{sy}}} {b_at}"
             self.add(f"f:{base}.{tag}", "vs", text, [sx, sy], base)
+            gap, qa = _gap(a["period"], b["period"]), fy_quarter(a["period"])
+            if gap and qa:
+                short = (f"{lw} {verb} on {gap} to {{{sx}}} in {qa}" if x < 0 and y < 0 and x != y else
+                         f"{who} turned to a loss of {{{sx}}} in {qa}" if x < 0 <= y else
+                         f"{who} turned to a profit of {{{sx}}} in {qa}" if y < 0 <= x else "")
+                if short:
+                    self.add(f"f:{base}.short{'' if early == 'then' else 'prev'}", "short", short, [sx], base)
             return
         if x == y:
             self.add(f"f:{base}.{tag}", "vs", f"{who} {_be(who)} unchanged at {{{now}}} {a_at} against {b_at.removeprefix('in ').removeprefix('on ')}", [now], base)
@@ -238,6 +291,10 @@ class _Maker:
         by = self.derive(f"{base}.{q}by", "size", "the size of the change", [chg], self.cells[chg]["unit"], period)
         self.add(f"f:{base}.{tag}", "vs", f"{who} {verb} {{{by}}} to {{{now}}} {a_at} from {{{then}}} {b_at}", [by, now, then], base)
         self.add(f"f:{base}.change{'' if early == 'then' else 'prev'}", "change", f"{who} {verb} {{{by}}} {span}", [by], base)
+        gap, qa = _gap(a["period"], b["period"]), fy_quarter(a["period"])
+        if gap and qa:
+            sw = self.subject(base, short=True) or who
+            self.add(f"f:{base}.short{'' if early == 'then' else 'prev'}", "short", f"{sw} {verb} {{{by}}} on {gap} to {{{now}}} in {qa}", [by, now], base)
 
     def share(self, cid: str) -> None:
         base, w = _base(cid)
