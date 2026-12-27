@@ -11,9 +11,10 @@ import pytest
 
 from finlit.kpireg import service as S
 
-WRONG = [("TECHM", "deal_wins", "2026-09-30", 4270.0), ("CENTRALBK", "credit_cost", "2026-09-30", 0.47), ("CENTRALBK", "roe", "2026-09-30", 15.5)]
+WRONG = [("TECHM", "deal_wins", "2026-09-30", 4270.0), ("CENTRALBK", "credit_cost", "2026-09-30", 0.47), ("CENTRALBK", "roe", "2026-09-30", 15.5),
+         ("CENTRALBK", "nim", "2026-09-30", 3.07)]       # a rule reader's value from the FY26 snapshot (p.8), withdrawn on the same evidence
 UNPROVEN = [("EICHERMOT", "vol_2w", "2025-09-30", 327067.0)]
-RIGHT = [("CENTRALBK", "car", "2026-09-30", 17.68), ("EICHERMOT", "vol_2w", "2026-09-30", 376722.0), ("SUNPHARMA", "rnd_spend", "2026-09-30", 778.4),
+RIGHT = [("CENTRALBK", "car", "2026-09-30", 17.68), ("CENTRALBK", "nnpa", "2026-09-30", 0.31), ("CENTRALBK", "roa", "2026-09-30", 1.03), ("EICHERMOT", "vol_2w", "2026-09-30", 376722.0), ("SUNPHARMA", "rnd_spend", "2026-09-30", 778.4),
          ("BAJAJ-AUTO", "vol_cv", "2026-09-30", 264923.0)]
 
 

@@ -408,6 +408,8 @@ WITHDRAWN_FIGURES: Dict[Tuple[str, str, str, float], str] = {
                                                       "year's credit cost, not Q2 FY27's",
     ("CENTRALBK", "roe", "2026-09-30", 15.5): "the \"Half Year ended Sep'26\" column (p.15 of the presentation of 7 Dec 2026): the half year's "
                                               "return on equity, not Q2 FY27's",
+    ("CENTRALBK", "nim", "2026-09-30", 3.07): "\"Net Interest Margin: 3.07%\" in the snapshot \"For the Financial Year ended 31st Mar'2026\" (p.8 of "
+                                             "the presentation of 7 Dec 2026): FY26's margin, not Q2 FY27's",
 }
 
 
