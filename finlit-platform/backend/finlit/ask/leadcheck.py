@@ -133,8 +133,8 @@ def answers_asked(question: str, lead_question: str, lead_sentence: str = "") ->
     if places and not any(p in asked for p in places) and not (_US_ASKED.search(question) and set(places) <= {"us", "america", "american",
                                                                                                                   "united states"}):
         return False, "another place: " + places[0]
-    if not a:
-        return True, ""
+    if not a or not asked_not_answered(question, lead_question, lead_sentence):
+        return True, ""                                    # every asked word is there, after the equal list ("lowest bad loans" = "smallest gross NPA")
     lead = _stems(lead_question + " " + lead_sentence)
     df = _bank_df()
     rare = sorted(a, key=lambda w: (df[w], w))[:3]
@@ -150,3 +150,88 @@ def lead_answers(question: Optional[str], text: Optional[str]) -> Tuple[bool, st
     if not lead or not question:
         return True, ""
     return answers_asked(question, *lead)
+
+
+# ------------------------------------------------------------------------------------------------ not a pass: an asked word not answered
+# The coordinator, 27 Dec 2026, after 13 of 15 wrong leads passed the rule above (ROE answered by ROA, gold by silver ETFs, October 2025 by
+# 2026, "What is margin?" for margin funding): no list of opposites can be long enough. Every content word of the question has to stand in
+# the FAQ's question or its whole answer, or on a short list of equal words; if one is missing the verdict is at best "partial". A real
+# paraphrase this holds back is read by a person and pinned (PINS), void as soon as the FAQ's question changes. An answer that opens with
+# "The closest question FinLit answers is: ..." says itself that it is not the question asked: at best "partial" too, unless pinned.
+_NOT_CONTENT = _STOP - {"not"} | _GENERIC | set("change changed changes come comes came make makes made hold holds held use used uses done go goes "
+                                                 "went take takes took put puts work works happen happens happened through according via per across within without".split())
+# words that are the same point said otherwise (each group is one word for this check)
+_EQUAL = [{"lock-in", "locked", "lock", "lockin"}, {"lowest", "smallest", "least"}, {"highest", "largest", "biggest"},
+          {"bad-loans", "npa", "npas", "non-performing", "gross-npa"}, {"fii", "fiis", "fpi", "fpis", "foreign-investors", "foreign-investor"},
+          {"dii", "diis", "domestic-institutions"}, {"stock", "share", "equity-share"}, {"firm", "company"}, {"earn", "earns", "earning", "make-money"},
+          {"cost", "costs", "fee", "fees", "charge", "charges"}, {"big", "large", "size"}]
+_PHRASES = (("bad loans", "bad-loans"), ("gross npa", "gross-npa"), ("foreign investors", "foreign-investors"), ("foreign investor", "foreign-investor"),
+            ("domestic institutions", "domestic-institutions"), ("make money", "make-money"), ("equity share", "equity-share"))
+CLOSEST = "The closest question FinLit answers is:"
+# A real paraphrase a person read and pinned: (the question asked, the FAQ's own question) -> (the bank id, why it is the same point). The
+# FAQ's question is part of the key, so a pin is void as soon as the FAQ's question changes. The first four: the paraphrases the general rule
+# failed when it was tried (27 Dec 2026).
+PINS = {
+    ("How much did foreign investors (FIIs) buy or sell this month?", "Did foreign investors buy or sell in November 2026?"):
+        ("MKT-17", "the same flow for the latest month; FIIs are the foreign investors it names"),
+    ("What is the Magnificent Seven's share of the S&P 500's return?", "What are the Magnificent Seven, and how much of the index's return came from them?"):
+        ("F01", "the index is the S&P 500; its return's share is the point asked"),
+    ("Is Nazara a real-money gaming company?", "Does Nazara run real-money games?"):
+        ("F02", "running real-money games is being a real-money gaming company"),
+    ("Why did refiners' profits rise in Jul–Sep 2026?", "Why did oil company profits jump in Jul–Sep 2026?"):
+        ("F18", "the oil companies whose profits jumped are the refiners; a jump is a rise"),
+}
+
+
+def _words(text: str) -> Set[str]:
+    """Content words for this check: words with digits, a slash or an ampersand kept whole (P/E, F&O, 2025, 10-year), 'not' kept, phrases of
+    the equal list joined, plurals folded, each word mapped to its equal group's first member."""
+    t = " " + re.sub(r"[?,!;:()]", " ", re.sub(r"\s+", " ", (text or "").lower().replace("\u2019", "'"))) + " "
+    t = re.sub(r" +", " ", t)
+    for a, b in _PHRASES:
+        t = t.replace(f" {a} ", f" {b} ")
+    out = set()
+    for w in re.findall(r"[a-z0-9][a-z0-9&/'.-]{0,40}", t):
+        w = w.strip("'.-").replace("'s", "")
+        if not w or w in _NOT_CONTENT or (len(w) < 3 and not re.search(r"\d", w)):
+            continue
+        if len(w) > 4 and w.endswith("s") and not re.search(r"[\d/&]", w):
+            w = w[:-1]
+        out.add(next((sorted(g)[0] for g in _EQUAL if w in g or w + "s" in g), w))
+    return out
+
+
+def asked_not_answered(question: str, faq_question: str, faq_answer: str) -> list:
+    """The question's content words that neither the FAQ's question nor its whole answer carries (after the equal list). Pure: tested."""
+    return sorted(_words(question) - _words(faq_question + " " + faq_answer))
+
+
+def faq_whole(answer: str) -> Optional[Tuple[str, str]]:
+    """The leading FAQ as (its question, its whole answer as the lead line holds it), or None. Pure."""
+    for line in (answer or "").splitlines():
+        line = line.strip()
+        if not line.startswith("- "):
+            continue
+        m = _CITE.search(line)
+        if not m:
+            return None
+        body = line[2:]
+        b = re.match(r"\*\*(.{3,300}?)\*\* (.*)", body)
+        return m.group(1).strip(), (b.group(2) if b else body).split(" (FinLit Learn:")[0].strip()
+    return None
+
+
+def not_a_pass(question: Optional[str], text: Optional[str]) -> Optional[str]:
+    """Why the answer can be at best "partial" (an asked word not answered by the leading FAQ, or the closest-question opener), unless a
+    person pinned the pair; None when nothing holds it back. Pure: tested."""
+    if not question or not text:
+        return None
+    if text.lstrip().startswith(CLOSEST):
+        said = text.lstrip()[len(CLOSEST):].strip().split("\n")[0].strip()
+        faq_q = said.split("?")[0].strip() + "?" if "?" in said else said
+        return None if (question.strip(), faq_q) in PINS else "it answers the closest question, not the one asked"
+    lead = faq_whole(text)
+    if not lead or (question.strip(), lead[0]) in PINS:
+        return None
+    missing = asked_not_answered(question, *lead)
+    return f"asked word not answered: {', '.join(missing)}" if missing else None

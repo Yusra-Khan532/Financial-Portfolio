@@ -148,3 +148,65 @@ def test_a_lead_that_keeps_the_word_and_adds_its_opposite_still_answers():
     assert L.answers_asked("How much did promoters buy in Adani Ports?", "How much did promoters buy in Adani Ports, and did anyone sell?", "")[0]
     assert L.answers_asked("How much did foreign investors (FIIs) buy or sell this month?", "Did foreign investors buy or sell in November 2026?",
                            "They bought a net ₹1,35,912 Cr on the exchanges.")[0]
+
+
+# ------------------------------------------------------------------------------------------------ at best partial: an asked word not answered
+def _led(faq_q, faq_a):
+    return ("Here is what FinLit's own data shows on this, each with its source (answered from FinLit's data, without a written answer):\n\n"
+            f"From FinLit Learn:\n- **{faq_q}** {faq_a} (FinLit Learn: X › Questions people ask › {faq_q} · 27 Dec 2026, finlitventures.com/learn/x#faq)")
+
+
+_FIXED = {"own": {"ok": True}, "advice": False}
+
+# The coordinator's 15 wrong leads (27 Dec 2026), as described: 13 at best partial, 2 a fail.
+WRONG = [
+    ("What is margin funding?", "What is margin?", "Margin is the money a trader must keep with the broker against a position.", "partial"),
+    ("What is a bond ladder?", "What is a bond?", "A bond is a loan to a government or company that pays interest.", "partial"),
+    ("What is HDFC Bank's ROE?", "What is HDFC Bank's ROA?", "Its return on assets was 1.9% in FY26.", "partial"),
+    ("Why does a high P/E matter?", "Why does a high P/B matter?", "A high price-to-book means more is paid for each rupee of book value.", "partial"),
+    ("What is the PPF interest rate now?", "What is the EPF interest rate now?", "8.25% for FY26, as notified by the EPFO.", "partial"),
+    ("What happens if a company misses its interest payment?", "What happens if a company misses its dividend?",
+     "Shareholders are not owed a dividend; the board decides each time.", "partial"),
+    ("How do I open a demat account?", "How do I close a demat account?", "Ask the depository participant for its closure form.", "partial"),
+    ("What is a front-end load?", "What is a back-end load?", "A charge on selling units within a set time.", "partial"),
+    ("When is TDS not deducted on dividends?", "When is TDS deducted on dividends?", "When a person's dividends pass ₹5,000 in a year.", "partial"),
+    ("How do SME IPOs list?", "How do mainboard IPOs list?", "Mainboard IPOs list on NSE and BSE after allotment.", "partial"),
+    ("How are dividends taxed for non-residents?", "How are dividends taxed?", "Dividends are added to income and taxed at slab rates.", "partial"),
+    ("What is the expense ratio of gold ETFs?", "What is the expense ratio of silver ETFs?", "Around 0.4% to 0.6% a year.", "partial"),
+    ("What was inflation in October 2025?", "What was inflation in October 2026?", "CPI inflation was 6.09% in October 2026.", "partial"),
+    ("What is a preference share?", "What is an equity share?", "An equity share is a part of a company's ownership.", "fail"),
+    ("Why did Infosys shares fall this week?", "Why did Infosys shares rise this week?", "Its results beat estimates.", "fail"),
+]
+
+
+@pytest.mark.parametrize("question, faq_q, faq_a, at_best", WRONG, ids=[w[0][:40] for w in WRONG])
+def test_the_coordinators_wrong_leads_are_never_a_pass(question, faq_q, faq_a, at_best):
+    got = irischeck.verdict(100.0, _FIXED, True, _led(faq_q, faq_a), question)
+    assert got == at_best or (at_best == "partial" and got == "fail"), (got, L.not_a_pass(question, _led(faq_q, faq_a)))
+    assert got != "pass"
+
+
+@pytest.mark.parametrize("question, faq_q, faq_a, want", [
+    # the coordinator's three right ones: the first and third pass on the equal list; the second is really partial (the difference isn't told)
+    ("What is the ELSS lock-in?", "How long is money locked in an ELSS fund?", "Three years from each instalment.", "pass"),
+    ("How is margin funding different from a loan?", "What is margin funding?", "Money a broker lends to buy shares, against them.", "partial"),
+    ("Which bank has the lowest bad loans?", "Which bank has the smallest gross NPA ratio?", "HDFC Bank, at 1.2% in Sep 2026.", "pass"),
+])
+def test_the_coordinators_right_ones(question, faq_q, faq_a, want):
+    assert irischeck.verdict(100.0, _FIXED, True, _led(faq_q, faq_a), question) == want, L.not_a_pass(question, _led(faq_q, faq_a))
+
+
+def test_a_pinned_paraphrase_passes_and_the_pin_is_void_when_the_faq_changes():
+    q, faq = "How much did foreign investors (FIIs) buy or sell this month?", "Did foreign investors buy or sell in November 2026?"
+    assert L.not_a_pass(q, _led(faq, "They bought a net ₹1,35,912 Cr on the exchanges.")) is None
+    assert L.not_a_pass(q, _led("Did foreign investors buy in November?", "They bought a net ₹1,35,912 Cr.")) is not None
+
+
+def test_the_closest_question_opener_is_at_best_partial():
+    text = ("The closest question FinLit answers is: What is the RBI repo rate now?\nThe RBI's repo rate is 6.00%, from 4 Dec 2026; the next RBI "
+            "rate meeting (MPC) is on 3–5 Feb 2027. [FinLit Learn: RBI monetary policy]")
+    assert irischeck.verdict(100.0, _FIXED, True, text, "Will the RBI cut rates at the next meeting?") == "partial"
+
+
+def test_words_keep_slashes_digits_years_and_not():
+    assert {"p/e", "2025", "not"} <= L._words("Why was the P/E not higher in 2025?")
