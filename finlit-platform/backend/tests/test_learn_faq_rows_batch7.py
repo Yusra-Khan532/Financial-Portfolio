@@ -20,7 +20,7 @@ ROWS = [
     ("MAC-18", "B87", "How does global liquidity affect Indian stocks?", "foreign portfolio"),
     ("BNK-12", "B49", "How are NBFCs funded, and what happens when funding markets tighten?", "fund their lending mainly by borrowing"),
     ("REG-04", "B84", "How do I file a complaint against a broker or company through SCORES?", "within 21 calendar days"),
-    ("REG-13", "B58", "What is the FPI framework, and what are the investment limits per investor?", "12,199 were registered at 31 Mar 2026"),
+    ("REG-13", "B58", "What is the FPI framework, and what are the investment limits per investor?", "below 10% of a company's paid-up equity on a fully diluted basis"),
     ("REG-14", "B58", "What can a company do at GIFT City that it cannot do onshore?", "treated as a non-resident"),
     ("ESG-06", "B62", "What are ESG mutual funds in India, and how do they pick stocks?", "at least 80% of its assets"),
     ("ESG-11", "B62", "What is the EU carbon price now, and what drives it?", "FinLit holds no current EU carbon price"),
@@ -41,7 +41,7 @@ FACTS = {
     "REG-04": ["within one year of the cause", "Up to 10 files, 20 MB in all", "within 15 calendar days", "within 10 days",
                "(SEBI, FAQs on SCORES, Oct 2024)", "smartodr.in"],
     "REG-13": ["SWAGAT-FI", "₹8,80,835 crore in 2025-26", "15.0% of it was used", "3,602", "40.7%",
-               "FinLit holds no SEBI text on the limit for each investor"],
+               "regulation 20(7), as amended up to 7 Jul 2026", "within five trading days", "12,199 were registered at 31 Mar 2026"],
     "REG-14": ["11 foreign currencies", "its March 2024 description says", "set in the income tax law and changed by Union Budgets",
                "IFSCA Act, 2019"],
     "ESG-06": ["At least 65%", "BRSR", "paras 4.6.1 to 4.6.3", "voted on a resolution for ESG reasons"],
@@ -57,8 +57,8 @@ FACTS = {
     "MAC-03": ["China at 4.5%", "the US is at 2.3%", "the euro area 1.1%", "Japan 0.7%", "not final figures"],
 }
 SOURCES = {
-    "B87": ["Annual Report 2025-26, Chapter 6"], "B58": ["Annual Report 2025-26, Chapter 6", "International Financial Services Centres Authority presentation"],
-    "B84": ["Frequently Asked Questions on SCORES"], "B62": ["About the EU ETS"], "B94": ["NISM-Series-VIII: Equity Derivatives Certification Examination"],
+    "B87": ["Annual Report 2025-26, Chapter 6"], "B58": ["Annual Report 2025-26, Chapter 6", "International Financial Services Centres Authority presentation", "Foreign Portfolio Investors Regulations, 2019, as amended up to 7 Jul 2026"],
+    "B84": ["Frequently Asked Questions on SCORES"], "B93": ["optional T+0 rolling settlement cycle"], "B62": ["About the EU ETS"], "B94": ["NISM-Series-VIII: Equity Derivatives Certification Examination"],
     "B46": ["Equifax India"], "B53": ["Real Earnings, November 2026", "Labour cost index, third quarter of 2026"],
     "B54": ["Consumer price inflation, UK: November 2026", "Monetary Policy Summary and minutes, December 2026"],
     "B55": ["JGB interest rates, December 2026 (daily)", "FOMC statement"],
@@ -114,6 +114,12 @@ def test_reg14_gives_no_tax_rate_or_term_and_reg16_is_out():
     row = _faq_rows(_doc("B58"))["What can a company do at GIFT City that it cannot do onshore?"]
     assert not re.search(r"\d+ of \d+ years|\d+%|tax holiday|withholding|minimum alternate", row, re.I), row
     assert "What is MiFID II, and how does it affect research and costs in Europe?" not in _faq_rows(_doc("B73"))
+
+
+def test_reg02_names_the_optional_t0_cycle():
+    rows = _faq_rows(_doc("B93"))
+    row = rows["What is T+1 settlement, and how does it affect when I get my money?"]
+    assert "optional T+0 settlement cycle alongside T+1, which stays the standard cycle (circulars of 21 Mar 2024 and 10 Dec 2024)" in row
 
 
 def test_no_advice_words_in_the_rows():

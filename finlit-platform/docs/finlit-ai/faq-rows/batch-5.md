@@ -60,7 +60,7 @@ The Phillips curve is the observed link between unemployment and inflation: when
 ## REG-02: What is T+1 settlement, and how does it affect when I get my money?
 Page: B93, /learn/economy/ipo-open-offer-delisting-qip-bonus
 
-T+1 settlement means a trade is settled one working day after the trade day: for shares sold on a Monday, the exchange pays the money out to the broker on Tuesday. SEBI's investor material (as on 30 Sep 2022) says T+1 was introduced in phases from 25 Feb 2022, and that a broker must pass money or shares on to the client within 24 hours of the pay-out, so money from a Monday sale can reach the investor by Wednesday. FinLit holds no SEBI text giving the date the phase-in finished. What to watch: the pay-out date on the contract note, and the day the broker credits it.
+T+1 settlement means a trade is settled one working day after the trade day: for shares sold on a Monday, the exchange pays the money out to the broker on Tuesday. SEBI's investor material (as on 30 Sep 2022) says T+1 was introduced in phases from 25 Feb 2022, and that a broker must pass money or shares on to the client within 24 hours of the pay-out, so money from a Monday sale can reach the investor by Wednesday. FinLit holds no SEBI text giving the date the phase-in finished. SEBI has since added an optional T+0 settlement cycle alongside T+1, which stays the standard cycle (circulars of 21 Mar 2024 and 10 Dec 2024). What to watch: the pay-out date on the contract note, and the day the broker credits it.
 
 ## PFT-13: How does a floating home-loan rate change when the repo rate moves?
 Page: B90, /learn/economy/money-arithmetic
