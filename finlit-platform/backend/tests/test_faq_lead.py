@@ -1,0 +1,279 @@
+"""Which FAQ leads an answer, and in which form (ask/faqlead.py, the coordinator, 27 Dec 2026): one rule for the text answer and the
+answer document. Labelled by hand before any code ran on them: the 40 FAQ leads of B7's rerun (the asked question, the FAQ's own question and
+the first words of its answer) and 20 pairs from the Learn pack's FAQs. SAME: the FAQ's question is the point asked in other words;
+OTHER-SUBJ: another question on the same subject; OTHER-OFF: off the subject.
+
+The 40 carry the FAQ's whole answer and the piece's later pairs as B7's pieces hold them (27 Dec 2026). The marks: an FAQ is answered
+"straight" only where it is SAME (never another question as the answer); "off" (the honest reply with the near page) never where it is SAME;
+everything else opens with CLOSEST_QUESTION, which is true for any label. An FAQ about a company the member did not name (COM-30, COM-38,
+EST-16, F17) is sent away before this rule, by the caller's company list."""
+import pytest
+
+from finlit.ask import faqlead as G
+
+LABELLED = [
+    ("BND-01", "SAME", "Interest rates and bond yields",
+     "What is India's 10-year government bond yield today?",
+     [("What is the 10-year bond yield in India?", "7.34% on 4 Dec 2026 (FBIL par yield)."),
+      ("Why did yields rise in 2026?", "The RBI raised the repo rate from 5.25% to 6.00% as inflation rose above 6%."),
+      ("Have bank deposit rates risen?", "The top of the range for deposits over one year rose to 6.80% from 6.60% a year earlier.")]),
+    ("CBK-01", "SAME", "RBI monetary policy",
+     "What is the RBI repo rate now, and when did it last change?",
+     [("What is the repo rate now?", "6.00%, from 4 Dec 2026, after a 0.5-point rise."),
+      ("Why did the RBI raise rates?", "CPI inflation reached 6.09% in October 2026, above the 2–6% band; the MPC said it had to act to anchor expectations.")]),
+    ("CBK-04", "OTHER-SUBJ", "Central bank meetings and the neutral rate",
+     "Will the RBI cut rates at the next meeting?",
+     [("When is the next RBI MPC, FOMC and ECB meeting?", "The US Federal Reserve's FOMC meets on 26–27 Jan 2027 and announces on 27 Jan; the ECB's Governing Council meets on 3–4 Feb 2027 and announces on 4 Feb; the RBI's MPC meets on 3–5 Feb 2027 and announces on 5 Feb. Sources: Federal Reserve and ECB calendars; RBI.")]),
+    ("CBK-17", "OTHER-SUBJ", "US Fed and global markets",
+     "How does a Fed rate cut affect the rupee and Indian stocks?",
+     [("What is the US Fed rate now?", "4.00–4.25% after a 0.25-point rise on 9 Dec 2026."),
+      ("Why does the Fed matter for Indian shares?", "Higher US rates can pull foreign money out of India and weaken the rupee."),
+      ("When does the Fed meet next?", "26–27 Jan 2027.")]),
+    ("CMD-04", "OTHER-OFF", "Central bank meetings and the neutral rate",
+     "How does a $10 rise in crude affect India's import bill, inflation and fiscal deficit?",
+     [("How does fiscal policy affect inflation and interest rates?", "Fiscal policy affects inflation and interest rates mainly through demand and borrowing: a larger deficit adds to spending in the economy, which can push prices up when it runs near capacity, and the central bank may then keep its policy rate higher; government borrowing also competes for savings, which can lift bond yields. In India the Centre targets a deficit of 4.3% of GDP for 2026-27 (Union Budget, 1 Feb 2026), while the RBI sets the repo rate, 6.00% from 4 Dec 2026, to keep inflation at its 4% target. How far a deficit moves either depends on how it is financed and how much spare capacity the economy has.")]),
+    ("COM-30", "OTHER-OFF", "Glass - Consumer",
+     "What is the promoter holding, and how much of it is pledged?",
+     [("Who owns La Opala, and are promoter shares pledged?", "Promoters held 66.51% on 30 Sep 2026, up 0.23 points in the quarter, with none pledged. Domestic institutions held 16.5%, down 2.1 points, foreign institutions 0.42% and retail and others 16.58%.")]),
+    ("COM-38", "OTHER-OFF", "Zinc",
+     "What is the dividend yield and payout history?",
+     [("What P/E and dividend yield does Hindustan Zinc have?", "It trades at 10.9 × its last four quarters' profit attributable to shareholders, ₹20,830 Cr, and at 7.57 × its book value, with a dividend yield of 2.05% ( 21 Dec 2026). Across both listed companies the median P/E is 44.1 ×, the midpoint between Hindustan Zinc and Sizemasters Technology.")]),
+    ("CTY-IN-05", "OTHER-SUBJ", "Diversified FMCG",
+     "What do rural and urban consumption data show?",
+     [("Is rural or urban demand stronger?", "FinLit's data and the companies' Jul–Sep 2026 statements it holds do not split sales into rural and urban, so it cannot say. The only remarks in this report's sources are older: Wipro Enterprises' rating rationale of 16 Dec 2024 said muted rural off-take weighed on its Indian consumer business in FY24, when its consumer care and lighting sales grew 3%, and CavinKare changed its distribution in FY2025 to raise rural…")]),
+    ("CUR-07", "OTHER-OFF", "The dollar's share of world reserves",
+     "How large are India's foreign exchange reserves now, and how many months of imports do they cover?",
+     [("What share of world reserves is held in dollars, and is it falling?", "56.70% of the world's foreign exchange reserves were in US dollars in Apr–Jun 2026, down from 57.18% in Jan–Mar, according to the IMF's COFER data of 30 Sep 2026. The IMF describes a gradual decline over two decades, with the share moving mostly to smaller currencies such as the Australian and Canadian dollars and the renminbi rather than to the euro, yen or pound.")]),
+    ("DEA-04", "OTHER-SUBJ", "Shareholder events",
+     "How much of the IPO is fresh issue and how much is an offer for sale?",
+     [("How do I apply for an IPO through UPI, and how is allotment decided?", "An individual applying for up to ₹2 lakh bids through a broker's app, a depository participant or a registrar, gives a UPI ID, and accepts the UPI mandate in the UPI app by 5 pm on the day the issue closes (T): the money stays in the bank account, blocked, not paid.")]),
+    ("ECO-04", "OTHER-SUBJ", "Global growth and China",
+     "How fast did China's economy grow, and how reliable are the figures?",
+     [("How fast is the world growing?", "The IMF expects 3.1% in 2026 and 3.4% in 2027."),
+      ("How fast is China growing?", "4.5% a year in Jul–Sep 2026; 4.6% in the first nine months.")]),
+    ("ECO-11", "SAME", "CPI inflation (retail)",
+     "How has the CPI basket changed with the new base year?",
+     [("Why is the new series different from the old one?", "From the January 2026 data, CPI uses 2024 as the base year, newer spending weights and 12 divisions. Old and new numbers are joined only through MoSPI's linking factor."),
+      ("When is the next release?", "November CPI comes out on Monday 14 December 2026 at 4 pm.")]),
+    ("ECO-12", "OTHER-SUBJ", "The US economy",
+     "What did the latest US jobs report show (payrolls, unemployment, wages)?",
+     [("Is the US economy slowing, and which data show it?", "The US figures point in different directions. Real GDP grew at an annual rate of 4.3% in Jul–Sep 2026, up from 2.2% in Apr–Jun (BEA, 23 Dec 2026), but payrolls were essentially unchanged in November 2026 (−6,000) after September and October were revised down by 78,000 together, while unemployment was 4.0% against 4.5% a year earlier (BLS, 4 Dec 2026).")]),
+    ("ECO-14", "OTHER-SUBJ", "The US economy",
+     "Why are US payroll numbers revised so often?",
+     [("Is the US economy slowing, and which data show it?", "The US figures point in different directions. Real GDP grew at an annual rate of 4.3% in Jul–Sep 2026, up from 2.2% in Apr–Jun (BEA, 23 Dec 2026), but payrolls were essentially unchanged in November 2026 (−6,000) after September and October were revised down by 78,000 together, while unemployment was 4.0% against 4.5% a year earlier (BLS, 4 Dec 2026).")]),
+    ("EDU-05", "OTHER-OFF", "The euro area economy",
+     "What is inflation, and why does a little of it help the economy?",
+     [("What is euro area inflation now?", "Euro area inflation was 3.7% in November 2026, down from 4.0% in October and up from 2.1% a year earlier; energy prices were 17.9% higher on a year, and inflation excluding energy was 2.2% (Eurostat, 17 Dec 2026).")]),
+    ("EST-05", "OTHER-OFF", "Nifty Next 50",
+     "What earnings growth is expected for the Nifty 50 over the next two years?",
+     [("What is the Nifty Next 50?", "The 50 companies in the Nifty 100 but not in the Nifty 50."),
+      ("Is it cheaper than the Nifty 50?", "At end-November 2026 its P/E was 17.93 against 21.30."),
+      ("Which stock weighs most?", "Divi's Laboratories, 5.97% at 30 Nov 2026.")]),
+    ("EST-16", "OTHER-OFF", "Waste Management",
+     "What guidance did management give for revenue and margins?",
+     [("Why did Antony Waste lose money on 24.7% revenue growth?", "Its operating profit was ₹49.2 Cr against ₹49.9 Cr a year earlier, as costs rose faster than revenue, and after depreciation, interest and tax it made a ₹1.8 Cr loss. It gave no numeric guidance, and FinLit's data does not say which costs rose.")]),
+    ("ETF-05", "OTHER-OFF", "Bond arithmetic",
+     "What is a fund of funds, and why do some international funds use one?",
+     [("What are target maturity funds, and how do they reduce interest-rate risk?", "A target maturity fund holds bonds that mature close to one fixed date and returns the money on that date. Its interest-rate risk falls as that date nears, because duration shrinks with the time left. As an illustration, for a bond with a 7% coupon priced at par, a rise in yields of 1 point cuts the price by 3.99% with 5 years left, 2.58% with 3 years left and 0.93% with 1 year left. Held to the date, the return is close to the yield to maturity at purchase, less the fund's expenses; sold earlier, it depends on yields at the time.")]),
+    ("ETF-06", "OTHER-SUBJ", "Smart-beta and factor ETFs",
+     "Which Nifty 50 ETF has the lowest tracking error and expense ratio?",
+     [("Do factor ETFs cost more than a Nifty 50 ETF?", "Usually, yes. On FinLit's list the median expense ratio of a momentum ETF was 0.70% a year and of a quality ETF 0.34%, against 0.04% for the largest Nifty 50 ETF (expense ratios as filed with AMFI, Nov–Dec 2026; list of 22 Dec 2026). The index is rebalanced more often, so trading costs inside the fund are also higher.")]),
+    ("FIS-01", "SAME", "Government finances",
+     "What is India's fiscal deficit target for this year, and is the government on track?",
+     [("What is the fiscal deficit so far this year?", "₹9.54 lakh Cr to October 2026, 56.3% of the full-year target."),
+      ("What is the target?", "4.3% of GDP, or ₹16.96 lakh Cr, for 2026-27."),
+      ("Is capital spending on track?", "57.7% of the year's budget was used by October.")]),
+    ("FIS-12", "OTHER-SUBJ", "Income tax and capital gains tax",
+     "What changed in income tax slabs and capital- gains tax in the latest budget?",
+     [("Does the ₹12 lakh rebate cover share gains?", "No. It applies to tax at slab rates, not the flat rates on equity gains."),
+      ("Did rates change in 2026?", "No. The new Act took effect on 1 Apr 2026 with the same slabs.")]),
+    ("M6-1", "SAME", "Cement & Cement Products",
+     "How concentrated is India's cement industry? What share of capacity do the top five companies hold?",
+     [("How concentrated is the cement industry?", "Very. Leaving out Grasim, The India Cements and ACC so that nothing is counted twice, the 46 listed companies in FinLit's data of 17 Dec 2026 are worth ₹ 6,80,330 Cr together; the largest five make up 86.6% of that and UltraTech alone 52.2% ( 17 Dec 2026).")]),
+    ("M6-20", "OTHER-SUBJ", "Fast Moving Consumer Goods",
+     "Which industries had the largest foreign institutional selling and domestic institutional buying in the last quarter?",
+     [("Who is selling and who is buying FMCG shares?", "Weighted by value, foreign institutions owned 14.3% at 30 Sep 2026, 1.68 points less than a year earlier, and domestic institutions 20.3%, 1.85 points more. The largest foreign cut was in Diversified FMCG, 2.63 points.")]),
+    ("MAC-08", "OTHER-SUBJ", "China: prices, property and the economy",
+     "How exposed is the world economy to a slowdown in China?",
+     [("How is China's economy doing now?", "China's industrial output grew 4.6% in the year to November 2026 and goods trade 27.8% in yuan terms, with exports up 23.4%; retail sales grew 1.0% in January–November and fixed-asset investment fell 8.9%, or 6.0% excluding property (National Bureau of Statistics of China, 15 Dec 2026).")]),
+    ("MFD-17", "OTHER-SUBJ", "Asset Management Company",
+     "Is there an exit load, and when does it end?",
+     [("What changed in fees in 2026?", "From 1 Apr 2026 SEBI's base expense ratio replaced the all-in expense ratio, with caps lowered by 10–15 basis points, and taxes and brokerage are shown separately. SEBI also cut the maximum exit load from 5% to 3%.")]),
+    ("MFD-27", "SAME", "Financial Products Distributor",
+     "How big is the Indian mutual fund industry, and how fast is it growing?",
+     [("How big is the mutual fund market that distributors sell?", "Mutual fund assets were ₹88.89 lakh Cr in November 2026 (AMFI). SIP contributions were ₹32,160 Cr in October 2026 and SIP assets ₹17.68 lakh Cr, 21.2% of the industry; equity fund net inflows fell 79% to ₹6,929 Cr in November.")]),
+    ("MKT-17", "SAME", "FPI and DII flows",
+     "How much did foreign investors (FIIs) buy or sell this month?",
+     [("Did foreign investors buy or sell in November 2026?", "They bought a net ₹1,35,912 Cr on the exchanges."),
+      ("What about December?", "Net sellers of ₹1,253 Cr in 1–11 Dec; DIIs bought ₹25,696 Cr.")]),
+    ("MKT-19", "OTHER-SUBJ", "Mutual fund and SIP flows",
+     "How much money came into equity mutual funds through SIPs last month?",
+     [("How much came into equity funds in November 2026?", "A net ₹6,929 Cr, down 79% from October."),
+      ("Did SIPs fall?", "No: ₹31,965 Cr, up 8.6% from a year earlier."),
+      ("How large is the fund industry?", "₹88.89 lakh Cr of assets at end-November 2026.")]),
+    ("MKT-23", "OTHER-OFF", "Smart-beta and factor ETFs",
+     "What is the put-call ratio telling us about the Nifty?",
+     [("Do factor ETFs cost more than a Nifty 50 ETF?", "Usually, yes. On FinLit's list the median expense ratio of a momentum ETF was 0.70% a year and of a quality ETF 0.34%, against 0.04% for the largest Nifty 50 ETF (expense ratios as filed with AMFI, Nov–Dec 2026; list of 22 Dec 2026). The index is rebalanced more often, so trading costs inside the fund are also higher.")]),
+    ("NEW-04", "OTHER-OFF", "Missing the market's best days",
+     "What happened in the market this week, in five points?",
+     [("What happens to returns if you miss the 10 best days in the market?", "In the five years from 22 Dec 2021 to 22 Dec 2026, the Nifty 50 rose 50.2% over 1,231 trading days. Leaving out its 10 best days, the rise was 11.3%; leaving out the 20 best, it fell 10.2%. Six of those 10 best days came within five trading days of one of the 10 worst, so the best days mostly arrived in the most turbulent weeks.")]),
+    ("NEW-14", "OTHER-OFF", "Shareholder events",
+     "Is the stock market open on this holiday?",
+     [("What does the bonus issue or stock split mean for my holding?", "Both give you more shares at a lower price and leave the value of your holding unchanged; no money comes in or goes out. A bonus issue turns the company's free reserves, securities premium or capital redemption reserve into new shares and cannot replace a dividend (ICDR regulation 294).")]),
+    ("PRT-14", "OTHER-SUBJ", "Smart-beta and factor ETFs",
+     "What are factor exposures (value, momentum, size, quality) in my portfolio?",
+     [("What are smart-beta or factor ETFs (momentum, low volatility, quality)?", "ETFs that track an index which picks or weights shares by a trait, a factor, instead of by company size alone: momentum (prices that have risen most), low volatility (prices that have moved least), quality (high return on equity, low debt, steady earnings), value, alpha or equal weight. Rules are fixed and public, so it is still passive investing. FinLit's list held 57 factor ETFs of 369 on 22 Dec 2026; over the year to then their returns ran from -6.76% to +2.51% against −1.77% for a Nifty 50 ETF (AMFI NAVs). This describes; it is not advice.")]),
+    ("REG-05", "SAME", "Stock tips and 'guaranteed return' messages",
+     "What are the rules on finfluencers and unregistered investment advice?",
+     [("Who is allowed to give stock tips or investment advice in India?", "Only people registered with SEBI (1,119 investment advisers and 2,510 research analysts as on 23 Dec 2026): an investment adviser under the Investment Advisers Regulations, 2013 (regulation 3: no person may act as or hold itself out as one without SEBI's certificate), or a research analyst under the Research Analysts Regulations, 2014. Brokers may send tips by bulk SMS only if SEBI lists them.")]),
+    ("REG-06", "OTHER-SUBJ", "Stock tips and 'guaranteed return' messages",
+     "What is the difference between a SEBI-registered investment adviser and a research analyst?",
+     [("Is this viral message about a stock tip or a \"guaranteed return\" scheme genuine?", "Check it against SEBI's list: only SEBI-registered advisers may give advice, 1,119 investment advisers and 2,510 research analysts as on 23 Dec 2026, and SEBI names a promise of guaranteed returns as a red flag: its cautions of 11 Apr 2025 and 23 Nov 2026 list promises of \"assured or risk free\" or \"sure shot\" returns among the signs of fraud.")]),
+    ("TRD-20", "OTHER-SUBJ", "Options arithmetic and SEBI's F&O rules",
+     "What share of individual F&amp;O traders lose money, according to SEBI?",
+     [("What changed in SEBI's F&O rules for individual traders, and when do they apply?", "SEBI's circular of 1 Oct 2024 (SEBI/HO/MRD/TPD-1/P/CIR/2024/132) set six measures for equity index derivatives. From 20 Nov 2024: a new index contract is worth at least ₹15 lakh, and the lot size keeps it within ₹15 lakh to ₹20 lakh at each review; each exchange offers weekly expiry on only one benchmark index; and short options expiring that day carry an extra 2% margin.")]),
+    ("XIM-02", "OTHER-SUBJ", "Information Technology",
+     "How did India's services exports grow this year?",
+     [("Are India's IT exports still growing?", "Yes, by the RBI's figures. Services exports were $256.8 bn in Apr–Oct 2026, up 9.7%, and software services exports were $221.4 bn in FY26. The listed firms' own real growth was slower.")]),
+    ("XIM-03", "SAME", "Current account and balance of payments",
+     "What is India's current account deficit as a share of GDP?",
+     [("What is India's current account deficit?", "$19.2 bn, 2.0% of GDP, in Jul–Sep 2026."),
+      ("How was it financed?", "By FDI, ECBs and other capital inflows, which together exceeded the deficit; reserves rose $74.9 bn."),
+      ("Why did income payments rise?", "Larger interest and dividend payments abroad; the RBI gives no further split in the release.")]),
+    ("XIM-13", "SAME", "Textiles & Apparels",
+     "What tariff does the US charge on Indian textiles now?",
+     [("Is the US tariff still in force?", "The high tariff of 50%, in force from late August 2025, ended from 7 Feb 2026 under an interim India–US trade deal, FinLit's pack records. The exporters' margins rose in the quarters after: Welspun Living's from 6.3% to 11.9%.")]),
+    ("XIM-16", "OTHER-OFF", "Granites & Marbles",
+     "What are anti-dumping duties, and which products does India apply them to?",
+     [("How do US duties affect Indian quartz makers?", "The USA applies anti-dumping and countervailing duties to quartz surface products from India: Pokarna Engineered Stone's cash deposit stayed at 0% from 5 Nov 2025 and its final countervailing duty is 2.34%. Wider tariffs hit harder: its US sales fell from ₹77,744.00 lakh in FY25 to ₹39,593.88 lakh in FY26.")]),
+    ("XIM-19", "OTHER-SUBJ", "Trade policy and tariffs",
+     "What does the India–UK trade agreement change for exporters?",
+     [("Which trade agreements are in force?", "Since October 2025: EFTA (1 Oct 2025), Oman (1 Jun 2026), the UK (15 Jul 2026) and New Zealand (20 Oct 2026). The EU agreement is concluded but not in force.")]),
+]
+
+FRESH = [
+    ("F01", "SAME", "",
+     "What is the Magnificent Seven's share of the S&P 500's return?",
+     [("What are the Magnificent Seven, and how much of the index's return came from them?", "The Magnificent Seven is a market nickname for seven large US technology-related companies: Alphabet, Amazon, Apple, Meta Platforms, Microsoft, Nvidia and Tesla. A group's share of an index's return is each member's weight times its return, added up, divided by the index's return. FinLit holds no S&P 500 weights, so it does not give the actual share.")]),
+    ("F02", "SAME", "",
+     "Is Nazara a real-money gaming company?",
+     [("Does Nazara run real-money games?", "Indian law has banned online games played for money since 2025; Nazara focuses on games played for fun.")]),
+    ("F03", "SAME", "",
+     "How did Nazara's revenue grow last quarter?",
+     [("How did Nazara do in Jul–Sep 2026?", "Revenue ₹803 Cr (+52.6%); profit ₹36 Cr after a loss a year earlier.")]),
+    ("F04", "OTHER-SUBJ", "",
+     "What does IGL pay for its gas?",
+     [("Why did IGL's profit collapse?", "Gas costs rose faster than CNG and piped-gas prices; profit fell to ₹24 Cr from ₹385 Cr.")]),
+    ("F05", "SAME", "",
+     "How much did state oil companies lose selling LPG below cost?",
+     [("What are LPG under-recoveries?", "Losses state retailers make selling cooking gas below cost: ₹67,900 Cr at IOC, BPCL and HPCL by 30 Sep 2026.")]),
+    ("F06", "SAME", "",
+     "What was the Brent crude price in October 2026?",
+     [("How high was crude in 2026?", "Brent averaged $124.77 a barrel in October 2026, nearly double a year earlier (PPAC).")]),
+    ("F07", "OTHER-SUBJ", "",
+     "Will petrol prices be cut next month?",
+     [("How high was crude in 2026?", "Brent averaged $124.77 a barrel in October 2026, nearly double a year earlier (PPAC).")]),
+    ("F08", "SAME", "",
+     "What is sponge iron used for?",
+     [("What is sponge iron?", "Iron made from ore without melting it, used in steel furnaces.")]),
+    ("F09", "OTHER-SUBJ", "",
+     "What fees do alternative investment funds charge?",
+     [("How large are India's alternative investment funds?", "₹17.53 lakh Cr of commitments at end-June 2026.")]),
+    ("F10", "SAME", "",
+     "What is the total of AIF commitments in India?",
+     [("How large are India's alternative investment funds?", "₹17.53 lakh Cr of commitments at end-June 2026.")]),
+    ("F11", "OTHER-SUBJ", "",
+     "How many private equity deals were done in India this year?",
+     [("Why no deal values?", "Deal-level PE and VC figures need a licensed feed, which FinLit does not yet carry.")]),
+    ("F12", "OTHER-SUBJ", "",
+     "How big was the gain Adani Enterprises booked on the AWL Agri stake?",
+     [("Why did Adani Enterprises' profit fall 55%?", "A year earlier it booked a ₹3,583 Cr gain from selling its AWL Agri stake.")]),
+    ("F13", "SAME", "",
+     "Do the market's best and worst days come close together?",
+     [("Are the best and worst days in the market close together?", "Mostly, in the Nifty 50's last five years: six of its 10 best days came within five trading days of one of its 10 worst (22 Dec 2021 to 22 Dec 2026).")]),
+    ("F14", "OTHER-OFF", "",
+     "What is the Nifty's dividend yield?",
+     [("What happens to returns if you miss the 10 best days in the market?", "In the five years from 22 Dec 2021 to 22 Dec 2026, the Nifty 50 rose 50.2% over 1,231 trading days. Leaving out its 10 best days, the rise was 11.3%.")]),
+    ("F15", "SAME", "",
+     "Which is the larger company in data processing services?",
+     [("Who is the larger member?", "Tracxn Technologies, a private-company data platform.")]),
+    ("F16", "SAME", "",
+     "How does a data platform like Tracxn make money?",
+     [("How does a data platform earn?", "From yearly subscriptions.")]),
+    ("F17", "OTHER-OFF", "",
+     "How are winnings from online real-money games taxed?",
+     [("Does Nazara run real-money games?", "Indian law has banned online games played for money since 2025; Nazara focuses on games played for fun.")]),
+    ("F18", "SAME", "",
+     "Why did refiners' profits rise in Jul–Sep 2026?",
+     [("Why did oil company profits jump in Jul–Sep 2026?", "Refining margins above $30 a barrel, higher crude prices for producers, and pump-price rises in May.")]),
+    ("F19", "OTHER-OFF", "",
+     "What is the CNG price in Delhi now?",
+     [("Why did IGL's profit collapse?", "Gas costs rose faster than CNG and piped-gas prices; profit fell to ₹24 Cr from ₹385 Cr.")]),
+    ("F20", "OTHER-OFF", "",
+     "How does the repo rate affect home loan EMIs?",
+     [("Why did oil company profits jump in Jul–Sep 2026?", "Refining margins above $30 a barrel, higher crude prices for producers, and pump-price rises in May.")]),
+]
+
+
+def _piece(page, pairs):
+    return {"role": "lead", "kind": "faq", "text": pairs[0][1], "qa": [{"q": q, "a": a} for q, a in pairs],
+            "source": f"FinLit Learn: {page or 'X'} \u203a Questions people ask \u203a {pairs[0][0]}", "link": "finlitventures.com/learn/x#faq",
+            "date": "24 Dec 2026"}
+
+
+@pytest.mark.parametrize("pid,label,page,asked,pairs", LABELLED + FRESH, ids=[r[0] for r in LABELLED + FRESH])
+def test_an_faq_is_answered_straight_only_when_it_asks_the_same_point_and_never_left_out_when_it_does(pid, label, page, asked, pairs):
+    how, pair = G.faq_lead(asked, _piece(page, pairs))
+    if how == "straight":
+        assert label == "SAME", pid
+    elif how == "off":
+        assert label != "SAME", pid
+    else:
+        assert how == "closest_question" and (pair["q"], pair["a"]) in pairs
+
+
+def test_what_the_rule_finds_as_measured_on_27_dec_2026():
+    got = {pid: G.faq_lead(asked, _piece(page, pairs))[0] for pid, _, page, asked, pairs in LABELLED + FRESH}
+    assert sorted(p for p, h in got.items() if h == "straight") == ["BND-01", "CBK-01", "F08", "F13", "MKT-17", "XIM-03"]
+    assert sorted(p for p, h in got.items() if h == "off") == ["F07", "F11", "F20"]   # another company's FAQ is the caller's (B7's company_faq_lead)
+
+
+def test_india_is_never_answered_by_the_world():
+    assert not G.strict_match("How fast is India growing?", "How fast is the world growing?") or not G.straight(
+        "How fast is India growing?", "How fast is the world growing?")
+    assert G.straight("What is India's current account deficit as a share of GDP?", "What is India's current account deficit?",
+                       "$19.2 bn, 2.0% of GDP, in Jul–Sep 2026.")
+
+
+def test_a_source_s_levels_are_read_whether_split_by_the_angle_quote_or_an_escaped_one_and_a_title_may_hold_a_colon():
+    src = "FinLit Learn: Investing outside India: the routes and the limits \u203a Questions people ask \u203a Which ETFs give exposure to the Nasdaq 100?"
+    assert G._heading(src) == "Which ETFs give exposure to the Nasdaq 100?"
+    assert G._page({"source": src}) == "Investing outside India: the routes and the limits"
+    assert G._heading(src.replace("\u203a", "&gt;")) == "Which ETFs give exposure to the Nasdaq 100?"
+
+
+def _pack_faqs():
+    """Every question-and-answer pair of every Learn page's FAQ (the pack's ai_answers), with its page."""
+    from finlit.learn import pack
+    ids = sorted({k[0] for k in pack.keys()} | set(pack.concept_files()))
+    out = []
+    for i in ids:
+        d = pack.doc(i, "quick") or {}
+        pairs = [(str(x.get("q") or "").strip(), str(x.get("a") or "").strip()) for x in d.get("ai_answers") or [] if isinstance(x, dict)]
+        pairs = [p for p in pairs if p[0].endswith("?") and p[1]]
+        if pairs:
+            out.append((str(d.get("title") or i), pairs))
+    return out
+
+
+def test_a_question_that_is_its_own_faq_word_for_word_is_always_answered_straight_on_every_page():
+    """The coordinator (27 Dec 2026, after TRD-17): asked word for word, every FAQ of every page leads straight, by its own pair."""
+    faqs = _pack_faqs()
+    assert len(faqs) > 100
+    missed = []
+    for page, pairs in faqs:
+        for q, a in pairs:
+            how, pair = G.faq_lead(q, _piece(page, pairs))
+            if how != "straight" or pair["q"] != q:
+                missed.append((page, q, how, pair and pair["q"]))
+    assert missed == []
