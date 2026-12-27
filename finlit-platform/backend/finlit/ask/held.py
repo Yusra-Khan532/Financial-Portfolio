@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import html
 import logging
 import re
 import time
@@ -104,8 +105,26 @@ def _words(d: Optional[date]) -> str:
     return d.strftime("%d %b %Y").lstrip("0") if d else "an undated day"
 
 
+_TAG = re.compile(r"<[^<>]{0,200}>")
+# A trading call in an item's own words ("buy … now, target 500"): such an item is never repeated (the coordinator, 27 Dec 2026).
+_CALL = re.compile(r"\b(?:buy|sell|accumulate|book profits?|add)\b[^.;]{0,60}\b(?:now|target|tp|stop[- ]?loss|sl)\b|\btarget (?:price )?(?:of |at |to )?"
+                   r"(?:rs\.? ?|₹ ?|inr ?)?\d|\bmulti-?bagger\b|\bstrong (?:buy|sell)\b|\bbuy (?:call|rating|signal)\b", re.I)
+
+
 def _clean(s: Any) -> str:
-    return " ".join(str(s or "").split()).strip(" .;:-")
+    """Plain text: HTML entities decoded until none is left (a title escaped three times), tags removed, spaces collapsed."""
+    t = str(s or "")
+    for _ in range(4):
+        u = html.unescape(t)
+        if u == t:
+            break
+        t = u
+    return " ".join(_TAG.sub(" ", t).split()).strip(" .;:-")
+
+
+def calls_a_trade(item: Dict[str, Any]) -> bool:
+    """Whether the item's own words make a trading call; such an item is skipped and the next one used. Pure: tested."""
+    return bool(_CALL.search(" ".join(_clean(item.get(k)) for k in ("title", "line", "summary"))))
 
 
 def _text(item: Dict[str, Any], keys: Sequence[str] = ("title", "line", "summary")) -> str:
@@ -121,7 +140,12 @@ def _rating_rx():
 
 
 def _a(word: Optional[str]) -> str:
-    return "an" if word and word[0] in "aeiou" else "a"
+    """'a' or 'an'; an initialism by its first letter's sound ("an MD", "a CEO")."""
+    if not word:
+        return "a"
+    if len(word) <= 4 and word.isupper():
+        return "an" if word[0] in "AEFHILMNORSX" else "a"
+    return "an" if word[0].lower() in "aeiou" else "a"
 
 
 def _role_name(role: str) -> str:
@@ -341,7 +365,7 @@ async def _filings(gw: Any, q: str, kind: str, symbol: str, until: float, today:
     if not read.ok:
         return _failed(symbol, "exchange filings and news", calls)
     company = _company(read.items, symbol)
-    held = sorted((x for x in read.items if _day(x.get("date")) and matches(kind, x)), key=lambda x: _day(x.get("date")) or date.min, reverse=True)
+    held = sorted((x for x in read.items if _day(x.get("date")) and matches(kind, x) and not calls_a_trade(x)), key=lambda x: _day(x.get("date")) or date.min, reverse=True)
     if kind == "results_date":
         return _reply(_results_date(q, company, held, today, read), calls)
     if kind in ("agm", "board", "record_date"):
@@ -413,7 +437,7 @@ def _newest(about: str, item: Dict[str, Any], company: str, role: str = "", extr
     then the link."""
     d = _words(_day(item.get("date")))
     noun = "filing" if not _by(item, company) else "news item"
-    lead = f"The newest {noun} FinLit holds about {about}" if about else f"Its newest {noun}"
+    lead = f"The newest {noun} FinLit holds {about}" if about else f"Its newest {noun}"
     return f"{lead}, of {d}{_by(item, company)}, says: {_quote_line(item, company, role)}.{extra}{_link(item)}"
 
 
@@ -474,7 +498,7 @@ def _people(q: str, kind: str, company: str, held: List[Dict[str, Any]], read: R
     if role == "chief executive":
         role = "ceo"
     R = _role_name(role) if role else ""
-    about = f"{company}'s {R}" if role else f"{company}'s management and board"
+    about = f"for {company} that names {_a(R)} {R}" if role else f"for {company} about its management and board"
     if not held:
         return read.none_of(company, f"filing naming the {R}" if role else "management or board filing")
     fit = [x for x in held if _names_role(role, _text(x))] if role else held
@@ -603,7 +627,7 @@ async def _action(gw: Any, q: str, symbol: str, today: date) -> Dict[str, Any]:
         rows.append((d, f"{what}{extra}, ex-date {_words(d)}", "", "actions"))
     for x in read.items:
         d = _day(x.get("date"))
-        if not d or not matches("action", x) or (want and not re.search(_ACTION_WORDS[want], _text(x, ("category", "title", "line")), re.I)):
+        if not d or calls_a_trade(x) or not matches("action", x) or (want and not re.search(_ACTION_WORDS[want], _text(x, ("category", "title", "line")), re.I)):
             continue
         rows.append((d, f"{_subject(x)}{_about_other(x)}", _clean(x.get("link")), "filing"))
     rows.sort(key=lambda r: r[0], reverse=True)

@@ -31,6 +31,7 @@ NOT_HELD = re.compile(
     r"|\b(?:pay|salary|salaries|remuneration|compensation|perks|products?|employees?|staff|workers?)\b"
     r"|\b(?:finance minister|union budget|the budget|registrar of companies|startups?|government|the us)\b|(?<!from the )(?<!by the )(?<!from )(?<!by )\b(?:the rbi|rbi)\b(?! (?:penalt|fine|order|action|notice))"
     r"|\b(?:what did|has|did) sebi (?:change|announce|say|decide|do)\b|\bsebi'?s? (?:latest |last )?(?:board|meeting)\b"
+    r"|\b(?:ceo|cfo|coo|cto|md|chairman|chairperson|director|chief executive|chief \w{2,20} officer)'s\b"
     r"|\blose\b|\blost\b|\bloss(?:es)? (?:to|from)\b|\bpatents?\b|\blegal name\b|\bcomplex(?:es)?\b|\bstart(?:ed)? improving\b|\bshow in\b",
     re.I)
 

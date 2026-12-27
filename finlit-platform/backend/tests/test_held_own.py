@@ -144,14 +144,14 @@ def test_a_rating_filing_whose_held_text_gives_no_rating_says_so_and_quotes_the_
 
 def test_an_auditor_resignation_is_quoted_with_the_reason_only_as_filed():
     got = ask("Has Kestrel Forge's auditor resigned?")["text"]
-    assert got.startswith(f'The newest filing FinLit holds about {CO}\'s auditor, of 2 Nov 2026, says: "Resignation of Statutory Auditor".') and "Yes" not in got
+    assert got.startswith(f'The newest filing FinLit holds for {CO} that names an auditor, of 2 Nov 2026, says: "Resignation of Statutory Auditor".') and "Yes" not in got
     got = ask("Kestrel Forge ka auditor kyun gaya?")["text"]
     assert 'It gives this reason: "due to pre-occupation in other assignments".' in got
 
 
 def test_an_appointment_is_quoted_never_told_as_a_resignation():
     got = ask("Did Kestrel Forge's CFO resign?")["text"]
-    assert got.startswith(f'The newest filing FinLit holds about {CO}\'s CFO, of 15 Oct 2026, says: "Appointment of Mr. R. Iyer as Chief Financial Officer".')
+    assert got.startswith(f'The newest filing FinLit holds for {CO} that names a CFO, of 15 Oct 2026, says: "Appointment of Mr. R. Iyer as Chief Financial Officer".')
     assert "Yes" not in got and "resign" not in got.lower()
 
 
@@ -344,7 +344,7 @@ def test_a1_the_role_is_looked_for_in_every_held_filing_before_three_are_shown()
     feed = [P(11, "2026-12-24", "Appointment of Independent Director"), P(12, "2026-12-23", "Appointment of Company Secretary"),
             P(13, "2026-12-22", "Resignation of Independent Director"), P(14, "2026-12-21", "Appointment of Mr. S. Pai as Chief Financial Officer")]
     got = ask("Who is Kestrel Forge's new CFO?", GW(feed=feed))["text"]
-    assert got.startswith(f'The newest filing FinLit holds about {CO}\'s CFO, of 21 Dec 2026, says: "Appointment of Mr. S. Pai as Chief Financial Officer".')
+    assert got.startswith(f'The newest filing FinLit holds for {CO} that names a CFO, of 21 Dec 2026, says: "Appointment of Mr. S. Pai as Chief Financial Officer".')
     assert "holds no" not in got
 
 
@@ -359,7 +359,7 @@ def test_a1_the_role_is_looked_for_in_every_held_filing_before_three_are_shown()
 def test_a2_a_person_gets_no_verdict_only_the_newest_filing_naming_the_role_quoted(q, title):
     got = ask(q, GW(feed=[P(15, "2026-12-24", title)]))["text"]
     role = "CFO" if "CFO" in q else "CEO"
-    assert got == f'The newest filing FinLit holds about {CO}\'s {role}, of 24 Dec 2026, says: "{title}". Source: {LINK.format(15)}'
+    assert got == f'The newest filing FinLit holds for {CO} that names a {role}, of 24 Dec 2026, says: "{title}". Source: {LINK.format(15)}'
 
 
 def test_a3_never_yes_on_a_subsidiary_s_matter():
@@ -576,3 +576,25 @@ def test_no_person_legal_or_rating_reply_gives_a_verdict():
 def test_no_filing_naming_the_role_asked_says_so_and_quotes_no_other_role_s_filing():
     got = ask("Who is Kestrel Forge's CEO?")["text"]
     assert got == f"FinLit's copy of {CO}'s exchange filings and news (newest item 22 Dec 2026) holds no filing naming the CEO."
+
+
+def test_a_quoted_title_is_plain_text_and_an_item_making_a_trading_call_is_skipped():
+    feed = [F(30, "2026-12-26", "Kestrel Forge: buy the stock now, target 500", source="Tips Daily", category="News"),
+            F(31, "2026-12-25", "Order win &amp;amp;amp; &lt;b&gt;expansion&lt;/b&gt; plan")]
+    got = ask("What is the latest news on Kestrel Forge?", GW(feed=feed))["text"]
+    assert got.startswith(f"On 25 Dec 2026, {CO} said in an exchange filing: Order win & expansion plan.")
+    assert "target" not in got and "&amp;" not in got and "<b>" not in got
+    feed = [F(32, "2026-12-26", "Analyst: accumulate Kestrel Forge, target price Rs 500; CEO change seen", category="News", source="Tips Daily"),
+            P(33, "2026-12-20", "Appointment of &lt;i&gt;Mr. A. Rao&lt;/i&gt; as CEO")]
+    got = ask("Who is Kestrel Forge's CEO?", GW(feed=feed))["text"]
+    assert got.startswith(f'The newest filing FinLit holds for {CO} that names a CEO, of 20 Dec 2026, says: "Appointment of Mr. A. Rao as CEO".')
+    assert H.calls_a_trade({"title": "Board approves buyback at Rs 500 per share"}) is False
+
+
+def test_a_possessive_after_the_role_is_not_a_people_question():
+    assert held_kind("How is Wipro's new CEO's plan working for margins?", ["Wipro Ltd", "Wipro"]) is None
+    assert held_kind("Has Wipro got a new CEO?", ["Wipro Ltd", "Wipro"]) == "people"
+
+
+def test_an_initialism_takes_its_article_by_sound():
+    assert (H._a("MD"), H._a("CEO"), H._a("CFO"), H._a("auditor"), H._a("director")) == ("an", "a", "a", "an", "a")
