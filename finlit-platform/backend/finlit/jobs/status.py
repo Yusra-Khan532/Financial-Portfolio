@@ -15,7 +15,7 @@ from fastapi.responses import Response
 from .causes import CAUSE_TEXT, SYSTEM_CAUSES, cause_of, last_failure, public_reason
 from .due import JobState, sla_status
 from .pause import KEY as PAUSE_KEY, interpret
-from .registry import JOBS_RULE, Job, build_jobs, disabled_reason, limit_policy
+from .registry import JOBS_RULE, Job, build_jobs, disabled_reason
 from .schedule import fmt_ist, ist
 from .resources import WEIGHT_DAYS, WEIGHT_HEADROOM, WEIGHT_PERCENTILE, WEIGHT_RUNS, WEIGHTS_KEY, WEIGHTS_REFRESH_S, calibrate, recent_peaks
 from .signals import BEAT_KEY, CANARY_KEY, FRESH_KEY
@@ -103,33 +103,19 @@ def cpu_top(cpu: Mapping[str, Mapping[str, Any]], n: int = CPU_TOP) -> list:
 
 NEAR_LIMIT_SHARE = 0.70      # a run that used this share of the time limit is "close"
 NEAR_LIMIT_RUNS = 6          # the last runs looked at
-NEAR_LIMIT_RESERVE = 0.40    # a job that stops itself at --max-minutes is "close" once it used this share of the time left between that and its limit
-
-
-def near_limit_s(job: Job) -> float:
-    """From how many seconds a run counts as close to the limit: NEAR_LIMIT_SHARE of it. A job whose policy is its own deadline (--max-minutes) ends
-    itself there by design, so what matters is how far past its deadline it ran (27 Dec 2026: quotes stops itself at 7 of 10 minutes, exactly 70%,
-    so every full run was reported; 7.8 minutes is its deadline plus the slice in hand)."""
-    limit_s = job.max_runtime_min * 60.0
-    share = NEAR_LIMIT_SHARE * limit_s
-    if not (limit_policy(job) or "").startswith("deadline") or "--max-minutes" not in job.args:
-        return share
-    own = float(job.args[job.args.index("--max-minutes") + 1]) * 60.0
-    return max(share, own + NEAR_LIMIT_RESERVE * (limit_s - own))
 
 
 def near_limit(job: Job, runs: list) -> Optional[Dict[str, Any]]:
     """Early warning for a job that is not resumable: `runs` are the newest (status, duration_s) of its finished runs, newest first. It is close to its
-    limit when it hit the limit in one of the last three runs, or at least two of the recent runs used 70% or more of it (near_limit_s). Shown to the admin as a note
+    limit when it hit the limit in one of the last three runs, or at least two of the recent runs used 70% or more of it. Shown to the admin as a note
     BEFORE the job starts failing; never an alert by itself. Resumable jobs and the always-on lanes are not judged (running long is their design)."""
     if job.resumable or job.cls == "ondemand" or not job.max_runtime_min:
         return None
     limit_s = job.max_runtime_min * 60.0
     recent = [(st, float(d)) for st, d in runs[:NEAR_LIMIT_RUNS] if d is not None]
     timed_out = bool(recent) and recent[0][0] == "timeout"   # the NEWEST run hit the limit; a good run since then means whatever caused it is over
-    close = near_limit_s(job)
-    heavy = [d for _, d in recent if d >= close]
-    newest_heavy = bool(recent) and recent[0][1] >= close
+    heavy = [d for _, d in recent if d / limit_s >= NEAR_LIMIT_SHARE]
+    newest_heavy = bool(recent) and recent[0][1] / limit_s >= NEAR_LIMIT_SHARE
     if not timed_out and not (newest_heavy and len(heavy) >= 2):   # two heavy runs count only while the newest one is still heavy
         return None
     use = max((d for _, d in recent), default=0.0) / limit_s
