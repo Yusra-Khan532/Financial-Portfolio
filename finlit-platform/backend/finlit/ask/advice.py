@@ -495,3 +495,17 @@ def writer_may_answer(question: str, kinds: Sequence[str]) -> bool:
         return False                         # an act on money with nothing describing around it ("Put money in Nifty Bees?", "Average down?")
     return True
 
+
+
+# The limit line on slot answers (the coordinator, 27 Dec 2026): the outside writer now only picks held facts, and every slot answer about a
+# company or fund carries the advice document's limit line whenever the question is not a plain fact question, failing to the careful side.
+# The same words as the advice document's "nothold" block (ANSWER-FORMAT's answeradvice.py): one source from here on.
+LIMIT_LINE = ("This is not advice. FinLit doesn't know your goals, your other money or how much of a loss you could take; a SEBI-registered "
+              "investment adviser can look at those with you.")
+
+
+def slot_limit(question: str, kinds: Sequence[str]) -> Optional[str]:
+    """LIMIT_LINE unless the question is a plain fact question, which is exactly what the writer gate lets through (a describing form, a
+    describing kind or a finance word, no decision by any reader, none of the four signs); None for a plain fact. Anything in doubt carries the
+    line. Pure: tested."""
+    return None if writer_may_answer(question, kinds) else LIMIT_LINE

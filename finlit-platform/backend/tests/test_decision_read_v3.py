@@ -228,3 +228,23 @@ def test_the_second_round_shapes_are_kept_back_and_their_twins_reach_the_writer(
 def test_a_rule_asked_in_hinglish_is_a_fact_the_learned_reader_does_not_overrule(q):
     assert D.described_fact(A.neutral(q)) and not A.is_decision(q) and through(q)
 
+
+
+# ------------------------------------------------------------------------------------------------ the limit line on slot answers
+# The coordinator (27 Dec 2026): the outside writer only picks held facts now; every slot answer about a company or fund carries the advice
+# document's limit line whenever the question isn't a plain fact question, failing to the careful side.
+@pytest.mark.parametrize("q", ["Should I buy Infosys now?", "Is HDFC Bank cheap at these levels?", "Reliance mein aur kitni tezi baaki hai?",
+                               "I need the money in 18 months. Smallcap fund fine?", "Infosys?", "TCS ya Infosys", "Tell me about Zomato"])
+def test_a_slot_answer_carries_the_limit_line_unless_the_question_is_a_plain_fact(q):
+    assert A.slot_limit(q, R.classify(q, named_company=True)) == A.LIMIT_LINE
+
+
+@pytest.mark.parametrize("q", ["What was Infosys's revenue in FY26?", "How much did HDFC Bank earn in the Sep 2026 quarter?",
+                               "itc ka dividend yield kis level pe hai?", "Equity fund bechne par kitna tax lagta hai?"])
+def test_a_plain_fact_question_carries_no_limit_line(q):
+    assert A.slot_limit(q, R.classify(q, named_company=True)) is None
+
+
+def test_the_limit_line_is_the_advice_documents_words():
+    assert A.LIMIT_LINE == ("This is not advice. FinLit doesn't know your goals, your other money or how much of a loss you could take; a "
+                            "SEBI-registered investment adviser can look at those with you.")
