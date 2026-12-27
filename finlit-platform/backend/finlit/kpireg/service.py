@@ -198,24 +198,51 @@ def disagree(values: Sequence[Dict[str, Any]]) -> Dict[Tuple[str, str, date], Li
     """Task #938: the (symbol, kpi, period_end) where two documents give figures on one basis more than PAIR_GAP apart; neither is shown until
     the two are read by eye. One document's own two readings are its reader's affair; a figure FinLit works out (derived) is not a document's.
     Pure: tested."""
+    out: Dict[Tuple[str, str, date], List[Dict[str, Any]]] = {}
+    for k, vs in _groups(values).items():
+        own = [v for v in vs if _own_quarter(v)]      # a later filing's year-earlier column is a restatement (`restated`), not a disagreement
+        if len({v.get("link") for v in own}) >= 2 and _apart([float(v["value"]) for v in own]):
+            out.setdefault(k[:3], []).extend(own)
+    return out
+
+
+def _groups(values: Sequence[Dict[str, Any]]) -> Dict[Tuple[Any, ...], List[Dict[str, Any]]]:
     groups: Dict[Tuple[Any, ...], List[Dict[str, Any]]] = {}
     for v in values:
         if v.get("source") == "derived" or v.get("value") is None:
             continue
         groups.setdefault((v["symbol"], v["kpi"], v["period_end"], *_basis_key(v.get("basis"))), []).append(v)
-    out: Dict[Tuple[str, str, date], List[Dict[str, Any]]] = {}
-    for k, vs in groups.items():
-        if len({v.get("link") for v in vs}) < 2:
+    return groups
+
+
+def _own_quarter(v: Dict[str, Any]) -> bool:
+    """Whether the figure is its document's own quarter (a filing reports on one quarter), not a later filing's year-earlier column."""
+    filed, end = v.get("filed"), v.get("period_end")
+    return not (hasattr(filed, "toordinal") and hasattr(end, "toordinal")) or reports_on(filed) <= end
+
+
+def _apart(nums: Sequence[float]) -> bool:
+    """More than PAIR_GAP apart, and not merely one figure rounded coarser ("1.2%" beside "1.24%"). Pure."""
+    hi, lo = max(nums), min(nums)
+    top = max(abs(hi), abs(lo))
+    if not top or (hi - lo) / top <= PAIR_GAP:
+        return False
+    d = min(_decimals(x) for x in nums)
+    return len({round(x, d) for x in nums}) > 1
+
+
+def restated(values: Sequence[Dict[str, Any]]) -> Dict[Tuple[str, str, date], Dict[str, Any]]:
+    """Task #938 (the coordinator): where a later filing prints a quarter again (the year-earlier column) with a figure more than PAIR_GAP from
+    the quarter's own documents, it is a restatement: the newest filing's figure stands. (symbol, kpi, period_end) -> that figure. Pure."""
+    out: Dict[Tuple[str, str, date], Dict[str, Any]] = {}
+    for k, vs in _groups(values).items():
+        own = [v for v in vs if _own_quarter(v)]
+        later = [v for v in vs if not _own_quarter(v)]
+        if not own or not later:
             continue
-        nums = [float(v["value"]) for v in vs]
-        hi, lo = max(nums), min(nums)
-        top = max(abs(hi), abs(lo))
-        if not top or (hi - lo) / top <= PAIR_GAP:
-            continue
-        d = min(_decimals(x) for x in nums)          # one document rounds coarser ("1.2%" beside "1.24%"): the same figure, not a disagreement
-        if len({round(x, d) for x in nums}) == 1:
-            continue
-        out.setdefault(k[:3], []).extend(vs)
+        newest = max(later, key=lambda v: v["filed"])
+        if _apart([float(newest["value"])] + [float(v["value"]) for v in own]):
+            out[k[:3]] = newest
     return out
 
 
@@ -316,11 +343,11 @@ SCOPED_UNITS = ("cr", "usd_mn", "%", "x", "rs", "rs_t")   # money and ratios: a 
 _SCOPE_WORD = re.compile(r"\b(?:consolidated|standalone)\b", re.I)
 
 
-def basis_text(basis: Optional[str], unit: Optional[str] = None) -> str:
+def basis_text(basis: Optional[str], unit: Optional[str] = None, source: Optional[str] = None) -> str:
     """The basis as a cell shows it: the stored basis, led by NOT_STATED when it names neither consolidated nor standalone anywhere (A13's
     review: "worked out by FinLit from the results filing's consolidated column" states its scope), and only for money and ratio KPIs. Pure."""
     b = (basis or "").strip()
-    if _SCOPE_WORD.search(b) or (unit is not None and unit not in SCOPED_UNITS):
+    if _SCOPE_WORD.search(b) or source == "derived" or (unit is not None and unit not in SCOPED_UNITS):
         return b
     return "; ".join(x for x in (NOT_STATED, b) if x)
 
@@ -330,7 +357,7 @@ def cell(v: Dict[str, Any], titles: Dict[str, str], label: str = "", name: str =
     its quote and figure are on the cited page), so `checked` is always true here; the fields B3's answer cards and A14's charts read."""
     return {"id": f"{v['source']}:{v['id']}" if v.get("id") is not None else None, "kpi": v["kpi"], "label": label, "value": v["value"],
             "valueText": value_text(v["value"], v["unit"]), "unit": v["unit"], "period": v["period"], "periodKind": "quarter",
-            "basis": basis_text(v.get("basis"), v.get("unit")), "source": v["source"], "status": "filed", "checked": True,
+            "basis": basis_text(v.get("basis"), v.get("unit"), v.get("source")), "source": v["source"], "status": "filed", "checked": True,
             "updatedAt": v["made_at"].isoformat() if hasattr(v.get("made_at"), "isoformat") else v.get("made_at"),
             "document": {"kind": v["kind"], "filed": v["filed"].isoformat() if v.get("filed") else None, "page": v["page"], "link": v["link"],
                          **({"title": titles[v["link"]]} if titles.get(v["link"]) else {})},
@@ -342,6 +369,8 @@ def table(ind: R.Industry, companies: Sequence[Dict[str, Any]], values: Sequence
     """The per-company KPI table and its coverage. Pure: tested."""
     titles = titles or {}
     chosen = pick(values)
+    newer = restated(values)
+    chosen.update(newer)                          # the newest filing's figure stands where a later filing restates the quarter
     split = disagree(values)
     seen = [v["period_end"] for v in values if not str(v.get("period") or "").startswith("as given")] + [reports_on(d["filed"]) for d in docs if d.get("filed")]
     qs = quarters(today, max(seen) if seen else None)
@@ -370,8 +399,9 @@ def table(ind: R.Industry, companies: Sequence[Dict[str, Any]], values: Sequence
                     by_reason["documents_disagree"] = by_reason.get("documents_disagree", 0) + 1
                     lst.append({"quarter": quarter_label(end), "periodEnd": end.isoformat(), "kpi": k.id, "label": k.name, "value": None,
                                 "status": "not_filed", "reason": "documents_disagree",
-                                "why": f"Two of {name}'s documents give {k.name} for this quarter on the same basis more than 1% apart; neither "
-                                       "is shown until both are read by eye.",
+                                "why": "Two documents give different figures (" + " and ".join(dict.fromkeys(
+                                           value_text(d["value"], d.get("unit") or k.unit) for d in split[(sym, k.id, end)])) +
+                                       "), so FinLit shows neither until one is confirmed.",
                                 "documents": [{"value": d["value"], "unit": d.get("unit"), "basis": d.get("basis"), "kind": d.get("kind"),
                                                "filed": d["filed"].isoformat() if hasattr(d.get("filed"), "isoformat") else d.get("filed"),
                                                "page": d.get("page"), "link": d.get("link"), "quote": d.get("quote")}
@@ -380,7 +410,10 @@ def table(ind: R.Industry, companies: Sequence[Dict[str, Any]], values: Sequence
                 if v is not None:
                     filled += 1
                     per_kpi[k.id]["filled"] += 1
-                    lst.append({"quarter": quarter_label(end), "periodEnd": end.isoformat(), **cell(v, titles, k.name, name)})
+                    filled_cell = {"quarter": quarter_label(end), "periodEnd": end.isoformat(), **cell(v, titles, k.name, name)}
+                    if newer.get((sym, k.id, end)) is v and re.search(r"restat", f"{v.get('quote') or ''} {v.get('basis') or ''}", re.I):
+                        filled_cell["restated"] = True    # marked only where the filing says so
+                    lst.append(filled_cell)
                     continue
                 window = [d for d in by_doc.get(sym, []) if d.get("filed") and reports_on(d["filed"]) == end]
                 r = reason(k, name, end, today, window, read)

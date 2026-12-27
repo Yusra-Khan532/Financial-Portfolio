@@ -214,8 +214,9 @@ def test_two_documents_more_than_one_percent_apart_on_one_basis_show_neither_unt
     from finlit.kpireg import registry as R
     t = S.table(R.PHARMA, [{"symbol": "KAPPA", "name": "Kappa Pharma"}], [v(1350, "a"), v(1500, "b")], [], {}, date(2026, 12, 27))
     c = next(x for x in t["companies"][0]["kpis"]["us_revenue"] if x["quarter"] == "Q2 FY27")
-    assert c["value"] is None and c["reason"] == "documents_disagree" and "1%" in c["why"]
+    assert c["value"] is None and c["reason"] == "documents_disagree"
     assert sorted((d["link"], d["value"], d["page"]) for d in c["documents"]) == [("a", 1350, 3), ("b", 1500, 3)]   # both, for the eye check
+    assert c["why"] == "Two documents give different figures (₹1,350 Cr and ₹1,500 Cr), so FinLit shows neither until one is confirmed."
 
 
 def test_a_label_that_itself_holds_over_or_to_date_is_not_a_doubt_its_own_words_are_taken_out_first():
@@ -229,3 +230,37 @@ def test_a_label_that_itself_holds_over_or_to_date_is_not_a_doubt_its_own_words_
     filed = D.Spec("filed_td", D._p(r"andas\s+filed\s+to\s+date"), "count", 1.0, 3000.0, cumulative=True)
     assert [v["value"] for v in D.read_deck(["Q2 FY27\nANDAs filed to date 512\n"], FILED, (filed,))[0]] == [512.0]
     assert D.read_deck(["Q2 FY27\nANDAs filed to date ~512\n"], FILED, (filed,))[0] == []
+
+
+def test_a_year_earlier_column_restated_in_a_newer_filing_is_not_a_disagreement_the_newest_filing_stands():
+    """The coordinator (27 Dec 2026): a later filing printing the same quarter again (the year-earlier column of Q2 FY28's results giving Q2
+    FY27) with another figure is a restatement, not a disagreement: the newest filing's figure stands, marked restated only where the filing
+    says so. Made-up rows."""
+    from finlit.kpireg import service as S
+    from finlit.kpireg import registry as R
+    end = date(2026, 9, 30)
+
+    def v(value, link, filed, quote="US 1,350"):
+        return {"id": link, "symbol": "KAPPA", "kpi": "us_revenue", "period": "Q2 FY27", "period_end": end, "value": value, "unit": "cr",
+                "basis": "consolidated; us", "link": link, "source": "rules", "kind": "Investor presentation", "filed": filed, "page": 3,
+                "quote": quote, "made_at": None}
+    own, later = v(1350, "q2fy27", date(2026, 11, 2)), v(1420, "q2fy28", date(2027, 11, 3), "US (restated) 1,420 1,350")
+    assert S.disagree([own, later]) == {}
+    assert S.restated([own, later]) == {("KAPPA", "us_revenue", end): later}
+    t = S.table(R.PHARMA, [{"symbol": "KAPPA", "name": "Kappa Pharma"}], [own, later], [], {}, date(2027, 12, 27))
+    c = next(x for x in t["companies"][0]["kpis"]["us_revenue"] if x["quarter"] == "Q2 FY27")
+    assert c["value"] == 1420 and c["document"]["link"] == "q2fy28" and c["restated"] is True
+    unsaid = v(1420, "q2fy28", date(2027, 11, 3), "US 1,420 1,350")                      # the filing does not say "restated": stands, not marked
+    t = S.table(R.PHARMA, [{"symbol": "KAPPA", "name": "Kappa Pharma"}], [own, unsaid], [], {}, date(2027, 12, 27))
+    c = next(x for x in t["companies"][0]["kpis"]["us_revenue"] if x["quarter"] == "Q2 FY27")
+    assert c["value"] == 1420 and not c.get("restated")
+    assert S.restated([own, v(1352, "q2fy28", date(2027, 11, 3))]) == {}                 # within 1%: the usual pick
+
+
+def test_a_figure_finlit_worked_out_never_gets_basis_not_stated_and_constant_currency_growth_does():
+    from finlit.kpireg import service as S
+    base = {"id": 1, "kpi": "ebitda_margin", "value": 20.5, "unit": "%", "period": "Q2 FY27", "made_at": None, "kind": "Results filing",
+            "filed": date(2026, 11, 2), "page": 2, "link": "https://example.com/r.pdf", "quote": "x"}
+    assert S.cell({**base, "source": "derived", "basis": "worked out by FinLit: 100 x EBITDA / revenue"}, {})["basis"] == \
+        "worked out by FinLit: 100 x EBITDA / revenue"
+    assert S.cell({**base, "kpi": "cc_growth", "value": 7.2, "source": "rules", "basis": ""}, {})["basis"] == "basis not stated on the page"
