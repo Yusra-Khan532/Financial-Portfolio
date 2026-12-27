@@ -1,11 +1,11 @@
 """The answer document's contract (ask/answerdoc.py): one formatter, a check in words, plain text that reads well."""
 import copy
 import json
-import re
 from pathlib import Path
 
 import pytest
 
+from answer_rules import faults
 from finlit.ask import answerdoc as D
 
 SRC = {"id": "s1", "name": "Quarterly results", "date": "2026-10-20", "link": "/stocks/X"}
@@ -124,18 +124,22 @@ def test_every_example_reads_with_no_mark_left_and_a_mark_naming_no_cell_is_refu
             assert any("names no cell" in p for p in D.validate(d))
 
 
-def test_no_table_of_any_example_shows_more_than_six_rows_on_auto_a_table_of_periods_up_to_eight():
+def test_every_example_keeps_to_the_row_limit_and_names_its_sources_without_a_web_address():
     seen = 0
-    for f in sorted((Path(__file__).parents[2] / "docs" / "finlit-ai" / "answer-doc").glob("*.json")):
+    for f in sorted((Path(__file__).parents[2] / "docs" / "finlit-ai" / "answer-doc").rglob("*.json")):          # the fund documents too
         d = json.loads(f.read_text())
-        for b in d.get("blocks", []) if isinstance(d, dict) else []:
-            if b["kind"] == "table":
-                shown = [r for r in b["rows"] if not r.get("detail")]
-                first = [str(r["cells"][b["columns"][0]["key"]].get("text") or "") for r in shown]
-                periods = all(re.fullmatch(r"FY\d{2}|[A-Z][a-z]{2} \d{4}( quarter)?|\d{4}", t) for t in first)
-                assert len(shown) <= (8 if periods else 6), (f.name, b.get("title"), first)
-                seen += 1
-    assert seen > 50
+        if isinstance(d, dict) and "blocks" in d:
+            assert faults(d) == [], f.name
+            seen += 1
+    assert seen > 80
+
+
+def test_the_rules_find_a_long_table_an_address_and_an_empty_bracket():
+    row = {"cells": {"a": {"text": "x"}}}
+    table = {"kind": "table", "title": "T", "columns": [{"key": "a"}], "rows": [row] * 7}
+    assert faults({"blocks": [table]}) and not faults({"blocks": [{**table, "rows": [row] * 6 + [{**row, "detail": True}]}]})
+    for name, bad in (("AMFI fund performance (amfiindia.com/otherdata)", True), ("AMFI fund performance (, 23 Dec 2026", True), ("AMFI list (NAVs)", False)):
+        assert bool(faults({"blocks": [{"kind": "sources", "items": [{"name": name}]}]})) is bad
 
 
 def test_a_table_of_companies_keeps_six_the_ones_named_and_the_middle_among_them():

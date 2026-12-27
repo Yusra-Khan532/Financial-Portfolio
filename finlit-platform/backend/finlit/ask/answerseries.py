@@ -274,6 +274,9 @@ def _macro(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         two = any(r[1] in ("iip_mining", "iip_mfg", "iip_elec") for _, r in parts) and any(r[1] in ("iip_capital", "iip_infra", "iip_durables", "iip_nondurables") for _, r in parts)
         s.table(f"What rose fastest in {label(d, freq)}" if key != "iip" or v > 0 and parts[0][0] > 0 else f"The parts in {label(d, freq)}", ("Part", "Change on a year earlier"), [r for _, r in parts[:8 if key == "iip" else 6]],
                 "This shows output in two ways, by who made it and by the kind of goods, so the rows overlap." if two else "")
+        body = s.blocks[-1]["rows"]                        # past six, the part that moved most like the whole tells the least: the detailed answer has it
+        for i in sorted(range(1, len(body) - 1), key=lambda i: abs(parts[i][0] - v))[:max(0, len(body) - F.SHORT_ROWS)]:
+            body[i]["detail"] = True
     items: List[Dict[str, Any]] = [{"claim": a["how"][0], "meaning": a["how"][1], "source": s.src}]
     if key == "cpi":                                       # no target is told: FinLit has not read the notification that sets it
         repo = [p for p in points(((page.get("series") or {}).get("repo") or {}).get("points")) if p[0] <= d]
