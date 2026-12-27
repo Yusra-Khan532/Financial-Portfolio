@@ -48,7 +48,7 @@ from ..auth.entitlements import AI_QUESTIONS_BY_PLAN, sees_all
 from ..auth.routes import admin_ctx, fail, ip_of, limit, secure_ctx
 from ..auth.service import VIEW_AS_HEADER, Ctx, cookie_name, current
 from . import companies, pages, quota, routing, service, tools
-from . import writercheck
+from . import linegate, writercheck
 from .gateway import MemberGateway
 from . import nodata   # 21 Dec 2026: FinLit keeps no analysts' estimates (the fixed reply)
 from . import memory   # task #349 PR 2: question memory (stores what was asked; changes no answer)
@@ -1007,14 +1007,23 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             # task #771: what was read before the model, kept for the no-model rungs if every engine fails
             pre.update(messages=copy.deepcopy(messages), cards=[(card_tool, {"symbol": s}, g) for s, g in zip(want[:READ_FIRST], got)] + extra_reads,
                        named=named, want=want, page=page)
-            result = await engines.answer(eng, st, cfg, gw, messages, emit, prefetched, effort, client_for, budget=budget, spent=spent, max_tokens=room,
-                                          on_failure=heard)
+            # WRITER PR 2 (the coordinator, 27 Dec 2026): each line is held until it has passed the writer check, then shown (ask/linegate.py)
+            cards_now = [(card_tool, {"symbol": s}, g) for s, g in zip(want[:READ_FIRST], got)] + extra_reads
+            gate = None if checking else linegate.LineGate(
+                emit, lambda: memory.tool_results_of(messages, cards_now) + writercheck.conversation(messages, typed=[question]),
+                names=writer_names(memory.tool_results_of(messages, cards_now)), member=member_words(messages, question), fixed=FIXED_LINES,
+                general=lambda text: general_line_check(kind, list(want or named or []), memory.tool_results_of(messages, cards_now), text))
+            out_emit = gate or emit
+            result = await engines.answer(eng, st, cfg, gw, messages, out_emit, prefetched, effort, client_for, budget=budget, spent=spent,
+                                          max_tokens=room, on_failure=heard)
+            if gate is not None:
+                await gate.flush()
             if kind == "summary":
-                result = await stance_checked(result, messages, gw, emit)
+                result = await stance_checked(result, messages, gw, out_emit)
             else:
-                result = await disclosed_checked(result, messages, gw, emit, question, want)
-                result = await growth_checked(result, messages, gw, emit, question, want)
-            return {"result": result, "want": want, "named": named, "page": page, "kinds": kinds, "messages": messages, "shapeKind": shape_kind, "level": level,
+                result = await disclosed_checked(result, messages, gw, out_emit, question, want)
+                result = await growth_checked(result, messages, gw, out_emit, question, want)
+            return {"result": result, "gate": gate, "want": want, "named": named, "page": page, "kinds": kinds, "messages": messages, "shapeKind": shape_kind, "level": level,
                     "bank": label.as_dict() if label else None,
                     "cards": [(card_tool, {"symbol": s}, g) for s, g in zip(want[:READ_FIRST], got)] + extra_reads, "wnFigures": wn_figures}
 
@@ -1024,6 +1033,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         result: Optional[Dict[str, Any]] = None
         want: List[str] = []
         done_: Dict[str, Any] = {}
+        written = ""
+        held = False                          # WRITER PR 2: the answer's lines were held until checked (ask/linegate.py)
         err: Optional[Dict[str, str]] = None
         why: Optional[str] = None             # task #771: the first failure's reason (ask/ladder.REASONS), when the first engine did not answer
         task = asyncio.create_task(prepare())
@@ -1040,6 +1051,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                         yield sse("ping", {})
             done_ = task.result()
             result, want = done_["result"], done_["want"]
+            held = done_.get("gate") is not None
+            written = (result or {}).get("text") or ""      # as written, before any check: a held answer only added to keeps its "text" event
         except Exception as e:                  # every engine failed (ask/engine.py tried the stand-ins): the no-model rungs answer below
             why = fails[0] if fails else ladder.reason_of(e)
             if ladder.reason_of(e) == "failed":
@@ -1168,28 +1181,42 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             tidied = shape.tidy(result["text"])
             if tidied != result["text"]:
                 result["text"] = tidied
-                yield sse("replace", {"text": tidied})
+                if not held:                 # held: what is shown is the checked text, sent after the writer check below
+                    yield sse("replace", {"text": tidied})
         if result["text"] and result["stop"] not in ("withdrawn", "withheld"):  # task #867: the member's equal-weighted portfolio said so, with no stance
             said = risk.equal_mix_said(result["text"], memory.tool_results_of(done_.get("messages") or [], done_.get("cards") or []))
             if said != result["text"]:
                 result["text"] = said
-                yield sse("replace", {"text": said})
+                if not held:
+                    yield sse("replace", {"text": said})
         m = shape.measure(result["text"] or "")
         log.info("ask shape: style=%s kind=%s words=%s sections=%s points=%s figures=%s cited=%s problems=%s", "v2" if v2 else "v1", shape_kind,
                  m["words"], m["sections"], m["points"], m["figures"], m["citedFigures"], "; ".join(shape.problems(m, shape_kind, level)) or "-")
         # Task #762 (B4): every figure checked against what this answer read; with the switch on, a point whose figure was not found is left out.
         fc = await figure_check(store, result, done_, checking)
-        if fc and fc.get("replaced"):
+        if fc and fc.get("replaced") and not held:
             yield sse("replace", {"text": result["text"]})
         # WRITER PR 2 (the coordinator, 26 Dec 2026): the outside writer's answer checked against its evidence, always (ask/writercheck.py); after the
         # figure check, which measures the writer's own figures before anything is cut
         if result.get("text") and result.get("stop") not in ("withdrawn", "withheld", "refusal"):
             before = result["text"]
-            if writer_checked(result, done_, question, kind, checking):
+            changed = writer_checked(result, done_, question, kind, checking)
+            if held:
+                pass                                           # sent below, once, if the screen differs from the checked answer
+            elif changed:
                 if result["text"].startswith(before):          # only added to (the general label): the member sees it added, not rewritten
                     yield sse("text", {"text": result["text"][len(before):]})
                 else:
                     yield sse("replace", {"text": result["text"]})
+        if held:
+            gate = done_["gate"]
+            final, shown = (result.get("text") or "").strip(), gate.shown.strip()
+            if final != shown:
+                if shown and final.startswith(gate.shown) and final.startswith(written.strip()):   # only added to (the general label): added
+                    yield sse("text", {"text": final[len(gate.shown):]})
+                else:
+                    yield sse("replace", {"text": result.get("text") or ""})
+            log.info("ask: lines held until checked: %s", gate.summary())
         # Task #840 part 2 (D7): with the Console switch "ask_trace" on, what this answer read is kept so it can be replayed on the same data
         trace = None
         if not checking and result.get("text") and kind == "question":
@@ -1664,6 +1691,37 @@ def _page_of(name: str, args: Dict[str, Any]) -> Optional[Dict[str, str]]:
     return got[0] if got else None
 
 
+FIXED_LINES = (service.INCOMPLETE, service.CUT_SHORT, service.WITHDRAWN)
+
+
+def writer_names(reads: List[Any]) -> Dict[str, List[str]]:
+    """The company names (FinLit's company list, held in memory) of the symbols this answer read, for the writer check. Pure on the cache."""
+    syms = {str((a or {}).get("symbol") or "").upper() for _, a, _ in reads if isinstance(a, dict) and a.get("symbol")}
+    out: Dict[str, List[str]] = {s: [] for s in syms if s}
+    for key, sym, loose in companies._cache.get("names") or []:
+        if sym in out and not loose:
+            out[sym].append(key)
+    return out
+
+
+def member_words(messages: List[Dict[str, Any]], question: str) -> str:
+    """What the member typed in this conversation: the question and the earlier questions (plain user messages without FinLit's notes)."""
+    said = [question]
+    for m in messages or []:
+        c = m.get("content") if isinstance(m, dict) and m.get("role") == "user" else None
+        if isinstance(c, str) and question not in c:
+            said.append(c)
+    return "\n".join(x for x in said if x)
+
+
+def general_line_check(kind: str, named: List[str], reads: List[Any], text: str) -> Optional[bool]:
+    """For the line gate: None when the answer is not on writer_checked's general path, else whether `text` passes writercheck.general."""
+    names, symbols = companies._cache.get("names") or [], companies._cache.get("symbols") or set()
+    if kind != "question" or not names or not writercheck.is_general(named, [n for n, _, _ in reads]):
+        return None
+    return bool(writercheck.general(text, bool(companies.find(text, names, symbols, 1)))["ok"]) if text else True
+
+
 def writer_checked(result: Dict[str, Any], done_: Dict[str, Any], question: str, kind: str, checking: bool = False) -> bool:
     """WRITER PR 2 (the coordinator, 26 Dec 2026), always on for the outside writer (every engine of engines.answer is one):
     - the GENERAL path (a question with no company and nothing read from FinLit's data): the answer passes writercheck.general (no company, date,
@@ -1694,7 +1752,8 @@ def writer_checked(result: Dict[str, Any], done_: Dict[str, Any], question: str,
         return changed
     try:
         reads = memory.tool_results_of(done_.get("messages") or [], done_.get("cards") or []) + list(result.get("extraReads") or [])
-        evidence = reads + writercheck.conversation(done_.get("messages") or [])     # a follow-up's carried figures, the card, the notes
+        msgs = done_.get("messages") or []
+        evidence = reads + writercheck.conversation(msgs, typed=[question])   # FinLit's notes and carried figures; never what the member typed
         named = list(done_.get("want") or done_.get("named") or [])
         names, symbols = companies._cache.get("names") or [], companies._cache.get("symbols") or set()
         if kind == "question" and names and writercheck.is_general(named, [n for n, _, _ in reads]):
@@ -1707,11 +1766,11 @@ def writer_checked(result: Dict[str, Any], done_: Dict[str, Any], question: str,
                 log.info("ask: the general answer was refused (%s); %s instead", g["why"], "the Glossary entry" if text != writercheck.HONEST else "the honest line")
             changed, result["text"] = text != result["text"], text
             return changed
-        wc = writercheck.check(result["text"], evidence)
+        wc = writercheck.check(result["text"], evidence, names=writer_names(reads), member=member_words(msgs, question), fixed=FIXED_LINES)
         if not wc["cut"]:
             return False
         log.info("ask: the writer check cut %d sentence(s)%s: %s", len(wc["cut"]), ", the lead among them" if wc["leadCut"] else "",
-                 "; ".join(",".join(c["faults"][:2]) for c in wc["cut"][:6]))
+                 "; ".join(",".join(c["faults"][:2]) + " (" + "; ".join(c.get("why") or [])[:160] + ")" for c in wc["cut"][:6]))
         if wc["leadCut"]:
             lines = ladder.describe_only(ladder.facts_of(reads)[0])
             result["text"] = "\n".join([writercheck.COMPOSED, ""] + lines) if lines else writercheck.HONEST

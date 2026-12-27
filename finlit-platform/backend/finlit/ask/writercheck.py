@@ -25,7 +25,7 @@ import json
 import re
 from typing import Any, Dict, FrozenSet, Iterable, List, NamedTuple, Optional, Sequence, Set, Tuple
 
-from . import figcheck
+from . import figcheck, shape
 
 GENERAL_LABEL = "General explanation, not from a FinLit source."
 LEFT_OUT = "{n} sentence{s} left out: FinLit could not find {it} in its own data, filings or reports for this answer."
@@ -152,20 +152,28 @@ def _content(s: str) -> set:
     return {w for w in re.findall(r"[a-z][a-z0-9'-]{3,}", (s or "").lower()) if w not in STOP}
 
 
-def conversation(messages: Sequence[Dict[str, Any]]) -> List[Tuple[str, Dict[str, Any], Any]]:
-    """The members' side of the conversation as one more piece of evidence: the company cards and FinLit figures put with the question, the
-    notes (a follow-up's carried figures, with their dates) and the question itself (so a figure the member gave can be named in a correction).
-    Tool results are read by memory.tool_results_of. Pure."""
+def conversation(messages: Sequence[Dict[str, Any]], typed: Sequence[str] = ()) -> List[Tuple[str, Dict[str, Any], Any]]:
+    """FinLit's own words on the members' side of the conversation as one more piece of evidence: the company cards and FinLit figures put with
+    the question and the notes (a follow-up's carried figures, with their dates). What the member typed (`typed`: the question and the earlier
+    questions) is taken out: it is never evidence (writercheck.check takes it as `member`, for "you mentioned" alone). A plain user message
+    without the question in it is the member's earlier question or an instruction, not evidence. Tool results are read by memory.tool_results_of.
+    Pure."""
     parts: List[str] = []
+    typed = [t for t in typed if t and t.strip()]
     for m in messages or []:
         if not isinstance(m, dict) or m.get("role") != "user":
             continue
         c = m.get("content")
         if isinstance(c, str):
+            if typed and not any(t in c for t in typed):
+                continue
             parts.append(c)
         elif isinstance(c, (list, tuple)):
             parts += [str(b.get("text") or "") for b in c if isinstance(b, dict) and b.get("type") == "text"]
     text = "\n".join(p for p in parts if p)
+    for t in typed:
+        text = text.replace(t, " ")
+    text = text.strip()
     return [("conversation", {}, text)] if text else []
 
 
@@ -413,6 +421,1044 @@ def faults(sentence: str, ev: Evidence, pool: Optional[List["Held"]] = None) -> 
     return out
 
 
+# ------------------------------------------------------------------------------------------------ the default turned round (the coordinator, 27 Dec)
+# Each sentence is one of three, and whatever fits none is cut:
+#  a) a FIGURE sentence: each figure bound to (company, measure, period, unit) as the evidence gives it; the measure word beside it is that figure's
+#     own, a direction word agrees with the two figures' order by their dates, "a year earlier" / "the previous quarter" with their gap;
+#  b) a CLAIM without a figure (a cause, a rank, an event, a legal matter, a rating, a comparison, a person): one evidence sentence supports it,
+#     same subject, same key words, no opposite; persons, legal matters and causes the strictest match (every word);
+#  c) an EXPLANATION in general words, naming no company, person or present state.
+# Figures in words count as figures. What the member typed is never evidence, except in a sentence that says "you mentioned".
+
+# measure phrases, most specific first (at one place in the text the first that matches wins); keys
+MARGINS = frozenset({"nim", "operating_margin", "net_margin", "gross_margin"})
+GROWTH_MEASURES = frozenset({"sssg"})                       # measures that are themselves a growth rate: "same-store sales grew 6.8%"
+THIS_QUARTER = re.compile(r"\b(?:in|for|during|ended|over|at the end of|with|by the end of) (?:the|this|the latest|the last|the most recent) quarter\b"
+                          r"(?! (?:before|earlier|a year))", re.I)
+PROFITS = frozenset({"net_profit", "operating_profit", "pbt"})
+_LEX: List[Tuple[str, FrozenSet[str]]] = [
+    (r"net interest margins?|NIMs?|nims?", frozenset({"nim"})),
+    (r"net interest income|NII", frozenset({"nii"})),
+    (r"net interest", frozenset({"nim", "nii"})),
+    (r"net (?:profit )?margins?|PAT margins?", frozenset({"net_margin"})),
+    (r"net profits?|profits? after tax|PAT|net income|bottom line|profits? attributable(?: to \w+)?", frozenset({"net_profit"})),
+    (r"net NPAs?|net non-performing (?:assets|loans)|NNPA", frozenset({"nnpa"})),
+    (r"gross NPAs?|gross non-performing (?:assets|loans)|GNPA|bad loans?|non-performing (?:assets|loans)|NPAs?", frozenset({"gnpa", "nnpa"})),
+    (r"operating (?:profit )?margins?|EBITDA margins?|EBIT margins?", frozenset({"operating_margin"})),
+    (r"gross margins?", frozenset({"gross_margin"})),
+    (r"operating profits?|EBITDA|operating income|pre-provision operating profit|PPOP", frozenset({"operating_profit"})),
+    (r"profits? before tax|PBT", frozenset({"pbt"})),
+    (r"margins?", MARGINS),
+    (r"CASA(?: ratio| share| deposits)?|current and savings accounts?(?: deposits)?|current account and savings account(?: deposits)?",
+     frozenset({"casa"})),
+    (r"provision coverage(?: ratio)?|PCR", frozenset({"pcr"})),
+    (r"cost[- ]to[- ]income(?: ratio)?", frozenset({"cti"})),
+    (r"capital adequacy(?: ratio)?|CRAR|CAR", frozenset({"car"})),
+    (r"credit costs?", frozenset({"credit_cost"})),
+    (r"cost of funds", frozenset({"cof"})),
+    (r"earnings per share|EPS", frozenset({"eps"})),
+    (r"return on equity|ROE", frozenset({"roe"})),
+    (r"return on capital employed|ROCE", frozenset({"roce"})),
+    (r"return on assets|ROA", frozenset({"roa"})),
+    (r"price[- ]to[- ]earnings(?: ratio)?|P/?E(?: ratio)?|PE ratio", frozenset({"pe"})),
+    (r"price[- ]to[- ]book(?: ratio)?|P/?B(?: ratio)?", frozenset({"pb"})),
+    (r"debt[- ]to[- ]equity(?: ratio)?|D/E", frozenset({"de"})),
+    (r"same[- ]store sales(?: growth)?|like[- ]for[- ]like sales|SSSG", frozenset({"sssg"})),
+    (r"other income", frozenset({"other_income"})),
+    (r"total income|revenues?(?: from operations)?|income from operations|sales|turnover|top line|topline", frozenset({"revenue"})),
+    (r"deposits?", frozenset({"deposits"})),
+    (r"gross advances|advances|loan book|loans?|credit|lending", frozenset({"advances"})),
+    (r"(?:total )?debt|borrowings", frozenset({"debt"})),
+    (r"dividends?(?: per share)?|DPS", frozenset({"dividend"})),
+    (r"market cap(?:itali[sz]ation)?|m-?cap", frozenset({"mcap"})),
+    (r"share price|stock price|price|shares? (?:closed|traded|trade|ended)", frozenset({"price"})),
+    (r"attrition(?: rate)?", frozenset({"attrition"})),
+    (r"headcount|employees|staff strength", frozenset({"headcount"})),
+    (r"deal wins?|total contract value|TCV|order book|order inflows?|orders?", frozenset({"orders"})),
+    (r"stores?|outlets?", frozenset({"stores"})),
+    (r"footfalls?", frozenset({"footfall"})),
+    (r"(?:sales )?volumes?|units(?: sold)?|vehicles(?: sold)?|dispatches|wholesales", frozenset({"volume"})),
+    (r"expenses|expenditure|costs?", frozenset({"expenses"})),
+    (r"provisions?", frozenset({"provisions"})),
+    (r"(?:free |operating )?cash flows?|cash", frozenset({"cash"})),
+    (r"earnings|profits?", PROFITS),
+    (r"loss(?:es)?", PROFITS | frozenset({"loss"})),
+]
+_CAPS = {"CAR", "PAT", "PCR", "NII", "EPS", "ROE", "ROA", "PBT", "DPS", "TCV", "NPA", "NPAs", "GNPA", "NNPA", "CRAR", "SSSG", "PPOP"}
+LEX = re.compile("|".join(rf"(?P<m{i}>\b(?:{p})\b)" for i, (p, _) in enumerate(_LEX)), re.I)
+PERCENT_MEASURES = MARGINS | {"casa", "gnpa", "nnpa", "pcr", "cti", "car", "credit_cost", "cof", "roe", "roce", "roa", "attrition", "sssg"}
+CRORE_MEASURES = PROFITS | {"revenue", "nii", "deposits", "advances", "debt", "mcap", "orders", "expenses", "provisions", "cash", "other_income", "loss"}
+LOWER_IS_BETTER = {"gnpa", "nnpa", "cti", "credit_cost", "cof", "attrition", "debt", "de", "expenses", "provisions", "loss"}
+
+
+def measures_at(text: str) -> List[Tuple[int, int, FrozenSet[str]]]:
+    """(start, end, measure keys) of each measure named in the text. Pure: tested."""
+    out = []
+    for m in LEX.finditer(text or ""):
+        i = int(m.lastgroup[1:])
+        word = m.group(0)
+        if word.lower() in ("car", "pat", "cars") and not word.isupper():
+            continue                                       # "car", "pat" in lower case are words, not CAR or PAT
+        out.append((m.start(), m.end(), _LEX[i][1]))
+    return out
+
+
+def measure_of(label: Any) -> FrozenSet[str]:
+    """The measure keys of a field or row name ('net_profit', 'Net interest margin', 'operatingMargin'). Pure."""
+    t = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", str(label or "")).replace("_", " ")
+    got = measures_at(t)
+    return got[0][2] if got else frozenset()
+
+
+# periods and how two of them stand
+REL_YOY = re.compile(r"\b(?:a year (?:earlier|ago|before|back)|year[- ]on[- ]year|yoy|y-o-y|from a year|than a year|the same (?:quarter|period|month) "
+                     r"(?:last|a|of last|of the previous|of the last) year|the year[- ]ago (?:quarter|period)|last year's (?:quarter|figure))\b", re.I)
+REL_QOQ = re.compile(r"\b(?:the (?:previous|preceding|prior|last|earlier) quarter|the quarter before|sequential(?:ly)?|quarter[- ]on[- ]quarter|qoq|"
+                     r"q-o-q|from the (?:june|september|december|march) quarter)\b", re.I)
+PERIOD_WORDS = re.compile(rf"\b(?:[QH][1-4]\s?FY\s?'?\d{{2,4}}|FY\s?'?\d{{2,4}}(?:\s?[-–/]\s?'?\d{{2}})?|{MON}\.?,?\s+(?:19|20)\d{{2}}|"
+                          rf"(?:19|20)\d{{2}}-\d{{2}}-\d{{2}})\b", re.I)
+
+
+def month_of(periods: Iterable[str]) -> Optional[int]:
+    """A period's end as a count of months (for order and gaps): MON2026, Q2FY27 (Sep 2026), FY26 (Mar 2026). Pure."""
+    best = None
+    for p in periods or ():
+        m = re.fullmatch(r"([A-Z]{3})(\d{4})", p)
+        if m and m.group(1).lower() in MONTH3:
+            return int(m.group(2)) * 12 + MONTH3[m.group(1).lower()]
+        m = re.fullmatch(r"Q([1-4])FY(\d{2})", p)
+        if m:
+            q, y = int(m.group(1)), 2000 + int(m.group(2))
+            best = {1: (y - 1) * 12 + 6, 2: (y - 1) * 12 + 9, 3: (y - 1) * 12 + 12, 4: y * 12 + 3}[q]
+        m = re.fullmatch(r"FY(\d{2})", p)
+        if m and best is None:
+            best = (2000 + int(m.group(1))) * 12 + 3
+    return best
+
+
+# direction words: +1 up, -1 down; "improved" / "worsened" by the measure (a lower NPA is an improvement)
+UP = re.compile(r"\b(?:rose|rise[sn]?|rising|grew|grow(?:s|n|ing)?|increas\w*|up|higher|climb\w*|jump\w*|gain\w*|expand\w*|surg\w*|soar\w*|"
+                r"advanc(?:ed|es|ing)|widen\w*|went up|picked up|more than doubled|improv\w*|better|stronger)\b", re.I)
+DOWN = re.compile(r"\b(?:fell|fall(?:s|en|ing)?|declin\w*|decreas\w*|down|lower|drop\w*|dipp?\w*|slipp?\w*|shrank|shrink\w*|contract\w*|slid|"
+                  r"slump\w*|plung\w*|narrow\w*|eas(?:ed|ing)|went down|weaken\w*|worse\w*|deteriorat\w*|softer|weaker)\b", re.I)
+JUDGED = re.compile(r"\b(?:improv\w*|better|stronger|worse\w*|deteriorat\w*|weaker|weaken\w*)\b", re.I)
+GOOD_WORD = re.compile(r"\b(?:improv\w*|better|stronger)\b", re.I)
+CHANGE_BEFORE = re.compile(r"(?:\b(?:up|down|by|rose|fell|grew|declined|dropped|jumped|climbed|slipped|gained|increased|decreased|"
+                           r"improved|expanded|contracted|shrank|widened|narrowed|surged|plunged|growth of|increase of|decrease of|decline of|fall of|"
+                           r"rise of|drop of|jump of|gain of|change of|cagr of|a cagr of|growth|cagr\b[^.]{0,40}=)\s*(?:about|around|nearly|almost|"
+                           r"roughly|some|over|just over|just under|a|an)?\s*)$", re.I)
+CHANGE_AFTER = re.compile(r"^\s*(?:percentage points?|pp|ppt|basis points?|bps|% points|points|growth|higher|lower|more|less|increase|decrease|rise|"
+                          r"fall|jump|decline|drop|gain|up|down|smaller|bigger|larger|wider|narrower|year[- ]on[- ]year|yoy|cagr|annual growth)\b", re.I)
+DIRECTION_AFTER = re.compile(r"^\s*(?:percentage points?|basis points?|bps|pp|per ?cent|percent)?\s*(higher|lower|up|down|more|less|smaller|bigger|"
+                             r"larger|wider|narrower|better|worse)\b", re.I)
+PP_AFTER = re.compile(r"^\s*(?:percentage points?|pp|ppt|% points)\b", re.I)
+SIGN_BEFORE = re.compile(r"(?:^|[\s(])([+−-])\s*(?:Rs\.?\s?|₹\s?)?$")
+LOSS_BEFORE = re.compile(r"\b(?:loss(?:es)? of|loss(?:es)?|lost)\s*(?:about|around|nearly|almost|roughly|some|over)?\s*(?:Rs\.?\s?|₹\s?)?$", re.I)
+TO_BEFORE = re.compile(r"\bto\s*(?:about|around|nearly|almost|roughly)?\s*(?:Rs\.?\s?|₹\s?)?$", re.I)
+FROM_BEFORE = re.compile(r"\b(?:from|against|compared with|compared to|versus|vs\.?)\s*(?:about|around|nearly|almost|roughly)?\s*(?:Rs\.?\s?|₹\s?)?$", re.I)
+PER_100 = re.compile(r"\b(?:for|on|of|out of)\s+(?:every|each)\s+(?:Rs\.?\s?|₹\s?)100\b(?:\s+(?:it|the bank|the lender|the company)\s+\w+)?|\bper\s+(?:Rs\.?\s?|₹\s?)100\b",
+                     re.I)
+
+NUM_WORDS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+                                         "seventeen eighteen nineteen".split())}
+NUM_WORDS.update({w: 10 * (i + 2) for i, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split())})
+_NW = "|".join(sorted(NUM_WORDS, key=len, reverse=True))
+WORD_FIGURE = re.compile(rf"\b((?:{_NW})(?:[- ](?:{_NW}))?)(\s+(?:per ?cent|percent|percentage points?|basis points|crore|lakh(?: crore)?|times))\b", re.I)
+FRACTION = re.compile(r"\b(?:about |nearly |almost |roughly |around |over |more than |less than |just over |just under |close to )?"
+                      r"(a|one|two)[- ](third|thirds|fifth|fifths|half|quarter)(?! of the year| of fy| ended)\b", re.I)
+FACTOR = re.compile(r"\b(more than doubled|doubl\w*|twice|tripl\w*|trebl\w*|three times|halv\w*|by half|in half|four times|quadrupl\w*)\b", re.I)
+
+
+PAGE_REF = re.compile(r"(?:\bp\.?|\bpp\.?|\bpages?|\bslide|\bno\.)\s?$", re.I)
+GROUPED = re.compile(r"(?<![\d.,])\d{1,3}(?:,\d{2,3})+(?![\d,]|\.\d)")
+
+
+def words_to_figures(s: str) -> str:
+    """'eighteen percent' -> '18 percent', 'twenty-five crore' -> '25 crore': figures in words are figures. Pure: tested."""
+    def one(m: re.Match) -> str:
+        parts = re.split(r"[- ]", m.group(1).lower())
+        return f"{sum(NUM_WORDS[p] for p in parts)}{m.group(2)}"
+    return WORD_FIGURE.sub(one, s or "")
+
+
+class Fact(NamedTuple):
+    """A figure the evidence holds: its value (signed), its unit's SCALES row ('' unknown), whose, its measure keys, its periods, whether it is a
+    change (a % change, a difference) rather than a level, and the evidence sentence it came from (text facts)."""
+    value: float
+    unit: str
+    owner: str
+    measure: FrozenSet[str]
+    periods: FrozenSet[str]
+    change: bool = False
+    text: str = ""
+    label: str = ""       # a structured read's path to it ("finlitPrism score"), for a figure beside a word FinLit has no measure for
+
+
+class Mention(NamedTuple):
+    """A figure as a sentence states it."""
+    value: float          # signed: a loss or a minus sign is negative
+    decimals: int
+    unit: str             # SCALES row, or "pp" (percentage points)
+    money: bool
+    text: str
+    start: int
+    measure: FrozenSet[str]
+    periods: FrozenSet[str]
+    role: str             # "level", "change", "from" (the earlier of a pair), "to" (the later)
+    direction: int        # +1, -1, 0 (none said)
+    judged: bool          # the direction word was "improved" / "worsened"
+    rel: str              # "yoy", "qoq" or ""
+    tol: float = 0.0      # a figure in words ("about a third"): how far it may be
+
+
+def _period_spans(s: str) -> List[Tuple[int, FrozenSet[str], str]]:
+    out = [(m.start(), frozenset(canon(m.group(0))), "") for m in PERIOD_WORDS.finditer(s)]
+    out += [(m.start(), frozenset(), "yoy") for m in REL_YOY.finditer(s)]
+    out += [(m.start(), frozenset(), "qoq") for m in REL_QOQ.finditer(s)]
+    return sorted(out)
+
+
+def mentions(sentence: str, header_periods: bool = False) -> List[Mention]:
+    """The figures of one sentence with what each is said to be: its measure (the nearest measure named before it, else just after it), its
+    period (the first period named after it before the next figure, else the nearest before it), its role, its direction word and the gap
+    ("a year earlier") it is set against. `header_periods`: periods named before the first figure go to the figures in order (evidence lines such
+    as "Results, Sep 2026 quarter against Sep 2025: net profit 640 against 615.4"). Pure: tested."""
+    s = words_to_figures(sentence)
+    per100 = bool(PER_100.search(s))
+    if per100:
+        s = PER_100.sub(lambda m: " " * len(m.group(0)), s)
+    figs = figcheck.figures_in(s.replace("\n", " "))
+    spans = measures_at(s)
+    pspans = _period_spans(s)
+    out: List[Mention] = []
+    at = 0
+    placed = []
+    for f in figs:
+        i = s.find(f["text"], at)
+        if i < 0:
+            continue
+        placed.append((i, f))
+        at = i + len(f["text"])
+    placed = [(i, f) for i, f in placed if not PAGE_REF.search(s[max(0, i - 8):i])]       # "p.56", "page 56": a page, not a figure
+    taken = [(i, i + len(f["text"])) for i, f in placed]
+    for m in GROUPED.finditer(s):                          # "1,910" is a figure here, not the year 1910
+        if not any(a <= m.start() < b for a, b in taken):
+            placed.append((m.start(), {"text": m.group(0), "value": float(m.group(0).replace(",", "")), "decimals": 0, "unit": "", "money": False}))
+    # fractions and factors in words
+    for m in FRACTION.finditer(s):
+        num = {"a": 1, "one": 1, "two": 2}[m.group(1).lower()]
+        den = {"third": 3, "thirds": 3, "fifth": 5, "fifths": 5, "half": 2, "quarter": 4}[m.group(2).lower()]
+        placed.append((m.start(), {"text": m.group(0), "value": round(100 * num / den, 2), "decimals": 2, "unit": "%", "money": False, "_tol": 2.5}))
+    placed.sort(key=lambda x: x[0])
+    first_at = placed[0][0] if placed else len(s)
+    header = [p for p in pspans if p[0] < first_at and p[1]] if header_periods else []
+    n_level: Dict[FrozenSet[str], int] = {}
+    for k, (i, f) in enumerate(placed):
+        prev_end = placed[k - 1][0] + len(placed[k - 1][1]["text"]) if k else 0
+        nxt = placed[k + 1][0] if k + 1 < len(placed) else len(s)
+        after = s[i + len(f["text"]):nxt]
+        meas = [x for x in spans if x[1] <= i]
+        measure = meas[-1][2] if meas else frozenset()
+        if not measure:
+            ahead = [x for x in spans if x[0] >= i + len(f["text"]) and x[0] - (i + len(f["text"])) <= 25]
+            measure = ahead[0][2] if ahead else frozenset()
+        unit = figcheck.scale_key(f["unit"], f["money"])
+        if PP_AFTER.match(after):
+            unit = "pp"
+        if per100 and f.get("money") and unit == "money":
+            unit = "%"                                     # "about Rs 3.10 for every Rs 100 it lends": 3.10%
+        stop = s.find(";", i + len(f["text"]), nxt)
+        stop = nxt if stop < 0 else stop                   # a period past a ";", or just before the next figure's measure, is the next figure's
+        own = [p for p in pspans if i + len(f["text"]) <= p[0] < stop and p[1] and not any(p[0] < x[0] < nxt for x in spans)]
+        rel_after = [p for p in pspans if i + len(f["text"]) <= p[0] < nxt and p[2]]
+        if own:
+            periods = own[0][1]
+        elif k == 0 and header_periods:
+            periods = frozenset()                          # the header's periods go to the figures in order, below
+        else:                                              # one named before it: at the sentence's start, or after a break past the figure before
+            back = [p for p in pspans if prev_end <= p[0] < i and p[1] and (k == 0 or re.search(r"[,;]|\band\b|\bwhile\b", s[prev_end:p[0]]))]
+            periods = back[-1][1] if back else frozenset()
+        lead = s[max(0, i - 60):i]
+        role = "level"
+        sign_ch = f["text"][:1] if f["text"][:1] in "+−-" else (SIGN_BEFORE.search(lead).group(1) if SIGN_BEFORE.search(lead) else "")
+        signed = bool(sign_ch) and unit in ("%", "pp", "bps")
+        if f.get("_tol") or CHANGE_BEFORE.search(lead) or CHANGE_AFTER.match(after) or unit in ("pp", "bps") or signed:
+            role = "change"
+            if TO_BEFORE.search(lead) and not re.search(r"\bby\s*\S*$", lead):
+                role = "to"
+        elif TO_BEFORE.search(lead):
+            role = "to"
+        elif FROM_BEFORE.search(lead):
+            role = "from"
+        if role in ("level", "to", "from") and header and not periods:
+            k_ = n_level.get(measure, 0)
+            n_level[measure] = k_ + 1
+            if len(header) >= 2 and k_ < len(header):
+                periods = header[k_][1]
+            elif len(header) == 1 and k_ == 0:
+                periods = header[0][1]
+        window = s[prev_end:i] if role != "from" else ""
+        ups, downs = list(UP.finditer(window)), list(DOWN.finditer(window))
+        last = max(ups + downs, key=lambda m: m.start()) if ups or downs else None
+        direction = 0
+        judged = False
+        if last is not None:
+            direction = 1 if last in ups else -1
+            judged = bool(JUDGED.fullmatch(last.group(0)))
+            if judged and measure and measure <= LOWER_IS_BETTER:
+                direction = -direction                     # a lower NPA is the better one
+        if not direction and role == "change":
+            post = DIRECTION_AFTER.match(after)
+            if post:
+                direction = 1 if UP.fullmatch(post.group(1)) else -1
+                if JUDGED.fullmatch(post.group(1)) and measure and measure <= LOWER_IS_BETTER:
+                    direction = -direction
+        if role == "change" and not direction and sign_ch:
+            direction = 1 if sign_ch == "+" else -1
+        value = float(f["value"])
+        if LOSS_BEFORE.search(lead) or (sign_ch in ("−", "-") and role != "change"):
+            value = -value
+        rel = rel_after[0][2] if rel_after else ""
+        if not rel and role == "change":
+            rels = [p for p in pspans if p[2]]
+            rel = rels[0][2] if len(rels) == 1 else ""
+        out.append(Mention(value, int(f.get("decimals") or 0), unit, bool(f.get("money")), f["text"], i, measure, periods, role, direction, judged,
+                           rel, float(f.get("_tol") or 0.0)))
+    return out
+
+
+def factor_words(sentence: str) -> List[Tuple[float, str]]:
+    """('doubled' -> 2.0, 'halved' -> 0.5, ...) of each factor in words. Pure."""
+    out = []
+    for m in FACTOR.finditer(sentence or ""):
+        w = m.group(1).lower()
+        f = 2.0 if w.startswith(("doubl", "twice", "more than doubled")) else 3.0 if w.startswith(("tripl", "trebl", "three")) else \
+            4.0 if w.startswith(("four", "quadrupl")) else 0.5
+        out.append((f, m.group(0)))
+    return out
+
+
+# units: a value in rupees where the unit says so
+RUPEES = {"crore": 1e7, "lakh": 1e5, "lakh crore": 1e12, "billion": 1e9, "million": 1e6, "trillion": 1e12, "k": 1e3, "money": 1.0}
+
+
+def _values_match(m: Mention, f: Fact) -> bool:
+    """Whether a stated figure is the held one, in its unit and to the rounding written."""
+    v, c = abs(m.value), abs(f.value)
+    if m.tol:
+        return f.unit in ("%", "") and abs(c - v) <= m.tol
+    mu, fu = m.unit, f.unit
+    if mu in ("%", "pp"):
+        return fu in ("%", "") and figcheck._same(c, v, m.decimals) if mu == "%" else False
+    if mu == "bps":
+        return fu in ("bps",) and figcheck._same(c, v, m.decimals)
+    if mu == "x":
+        return fu in ("x", "") and figcheck._same(c, v, m.decimals)
+    if mu in RUPEES:
+        if fu in RUPEES:
+            return figcheck._same(c * RUPEES[fu] / RUPEES[mu], v, m.decimals)
+        if fu == "":
+            if mu != "money" and f.measure & CRORE_MEASURES:
+                return figcheck._same(c * 1e7 / RUPEES[mu], v, m.decimals)      # FinLit's own unit for money is crore
+            return figcheck._same(c, v, m.decimals)
+        return False
+    return figcheck._same(c, v, m.decimals)                                   # a plain figure: as held
+
+
+# ------------------------------------------------------------------------------------------------ the evidence's facts
+NAME_KEYS = ("label", "name", "key", "id", "metric", "measure", "term", "kpi", "title")
+VALUE_SKIP = {"decimals", "page", "rank", "count", "n", "limit", "year", "days", "id"}
+CHANGE_KEYS = re.compile(r"(?:change|chg|growth|yoy|qoq|cagr|delta|diff)", re.I)
+
+
+def json_facts(o: Any, owner: str, measure: FrozenSet[str] = frozenset(), periods: FrozenSet[str] = frozenset(),
+               sides: Optional[Dict[str, FrozenSet[str]]] = None, out: Optional[List[Fact]] = None, path: str = "",
+               changing: bool = False) -> List[Fact]:
+    """The figures of a structured read with their measure (a table row's name, a record's label), periods (the table's columns, a record's quarter
+    or date, a results block's latest / prior) and unit. Pure: tested."""
+    out = [] if out is None else out
+    if isinstance(o, list):
+        for v in o:
+            json_facts(v, owner, measure, periods, sides, out, path, changing)
+        return out
+    if not isinstance(o, dict):
+        return out
+    named = next((measure_of(o[k]) for k in NAME_KEYS if isinstance(o.get(k), str) and measure_of(o[k])), frozenset())
+    measure = named or measure
+    own = frozenset(set().union(*(canon(o[k]) for k in PERIOD_KEYS if k in o and isinstance(o[k], str))))
+    periods = own or periods
+    unit_hint = "%" if str(o.get("unit") or "").strip() in ("%", "percent") else ""
+    tags = " ".join(v for k, v in o.items() if isinstance(v, str) and len(v) <= 40 and k not in PERIOD_KEYS)   # "label": "Strong"
+    # a results block: {"latest": "Sep 2026", "prior": "Sep 2025", "rows": [{"key", "latest": 640, "prior": 615.4, "changePct"}]}
+    if isinstance(o.get("latest"), str) and ("prior" in o) and isinstance(o.get("rows"), list):
+        sides = {"latest": frozenset(canon(o.get("latestEnd") or "") | canon(o["latest"])), "prior": frozenset(canon(o.get("prior") or ""))}
+    cols = [o.get(k) for k in ("periods", "periodEnds") if isinstance(o.get(k), list)]
+    if cols:
+        names = [frozenset(set().union(*(canon(c[i]) for c in cols if i < len(c)))) for i in range(max(len(c) for c in cols))]
+        rows = o.get("rows") if isinstance(o.get("rows"), dict) else {k: v for k, v in o.items() if k not in ("periods", "periodEnds")}
+        for k, v in rows.items():
+            if isinstance(v, list) and len(v) == len(names):
+                ms = measure_of(k) or measure
+                for x, nm in zip(v, names):
+                    for n in _signed(x):
+                        out.append(Fact(n, "%" if ms and ms <= PERCENT_MEASURES else "", owner, ms, nm))
+    for k, v in o.items():
+        if isinstance(v, (dict, list)):
+            if k in ("rows",) and isinstance(v, dict) and cols:
+                continue
+            km = measure_of(k) if not isinstance(v, list) or not cols else frozenset()
+            side = (sides or {}).get(k)
+            json_facts(v, owner, km or measure, side or periods, sides, out, f"{path} {_words_of(k)}".strip()[-80:],
+                       changing or bool(CHANGE_KEYS.search(k)))
+            continue
+        if k in NAME_KEYS or k in PERIOD_KEYS or k.lower() in VALUE_SKIP:
+            continue
+        ns = _signed(v)
+        if not ns:
+            continue
+        km = measure_of(k)
+        ms = km or measure
+        label = f"{path} {_words_of(k)} {tags}".strip()
+        if not ms:
+            out += [Fact(n, "%" if isinstance(v, str) and v.strip().endswith("%") else "", owner, frozenset(), periods, False, "", label) for n in ns]
+            continue
+        pct = isinstance(v, str) and v.strip().endswith("%")
+        unit = "%" if pct or unit_hint or (ms <= PERCENT_MEASURES) or CHANGE_KEYS.search(k) and "pct" in k.lower() else \
+            "pp" if re.search(r"pts|points", k, re.I) else ""
+        side = (sides or {}).get(k)
+        for n in ns:
+            out.append(Fact(n, unit, owner, ms, side if side is not None else periods, changing or bool(CHANGE_KEYS.search(k)), "", label))
+    return out
+
+
+def _words_of(key: str) -> str:
+    return re.sub(r"(?<=[a-z])(?=[A-Z])", " ", str(key)).replace("_", " ").lower()
+
+
+def _signed(o: Any) -> List[float]:
+    out: List[float] = []
+    for v in (o if isinstance(o, list) else [o]):
+        if isinstance(v, bool):
+            continue
+        if isinstance(v, (int, float)):
+            out.append(float(v))
+        elif isinstance(v, str) and re.fullmatch(r"[+-]?[\d,]+(?:\.\d+)?\s?%?", v.strip()):
+            out.append(float(v.strip().rstrip("%").replace(",", "").strip()))
+    return out
+
+
+CITE = re.compile(r"\[[^\]]{0,200}\]|\((?:[^()]{0,120}?\b(?:filed|filing|presentation|transcript|report|annual|source|p\.\s?\d)[^()]{0,120}?)\)", re.I)
+
+
+def text_facts(text: str, owner: str) -> Tuple[List[Fact], List[Tuple[str, str]]]:
+    """The figures of a read in words (a company block, a document) with what each line says it is, and its sentences (owner, sentence). Pure."""
+    facts: List[Fact] = []
+    sents: List[Tuple[str, str]] = []
+    for raw in re.split(r"\n+|(?<=[.!?])\s+(?=[A-Z\"'(])", text or ""):
+        line = " ".join(raw.split())
+        if not line:
+            continue
+        sents.append((owner, line))
+        bare = re.sub(r"\[[^\]]{0,200}\]", " ", line)
+        unit_hint = "crore" if re.search(r"\b(?:Rs|₹)\.?\s?(?:in )?crore\b|\bcrore\b", bare, re.I) else ""
+        for m in mentions(bare, header_periods=True):
+            unit = m.unit or (unit_hint if not m.money and m.measure & CRORE_MEASURES else "")
+            if m.unit == "money" and unit_hint and m.measure & CRORE_MEASURES:
+                unit = "crore"
+            facts.append(Fact(m.value if m.role != "change" else m.value * (m.direction or 1), unit, owner, m.measure, m.periods,
+                              m.role == "change", line))
+    return facts, sents
+
+
+# ------------------------------------------------------------------------------------------------ claims without a figure
+IRREG = {"grew": "grow", "rose": "rise", "risen": "rise", "fell": "fall", "fallen": "fall", "said": "say", "says": "say", "told": "tell",
+         "took": "take", "made": "make", "paid": "pay", "sold": "sell", "bought": "buy", "lent": "lend", "cut": "cut", "won": "win", "led": "lead",
+         "quit": "quit", "left": "leave", "hit": "hit", "shrank": "shrink", "slid": "slide", "loans": "loan", "lending": "lend", "lends": "lend"}
+
+
+def stem(w: str) -> str:
+    w = w.lower().strip("'’")
+    w = IRREG.get(w, w)
+    for suf in ("ations", "ation", "ments", "ment", "ings", "ing", "edly", "ied", "ies", "ed", "es", "s", "ly", "er"):
+        if w.endswith(suf) and len(w) - len(suf) >= 4:
+            w = w[: -len(suf)]
+            break
+    return w[:7]
+
+
+STRICT_WORDS = re.compile(r"\b(?:fraud\w*|investigat\w*|prob(?:e|ed|es|ing)|raid\w*|arrest\w*|charg(?:ed|es)|court\w*|lawsuit\w*|su(?:ed|ing)|"
+                          r"litigation|penalt\w*|fined|fines?|ban(?:ned|s)?|questioned|summon\w*|show[- ]cause|violat\w*|default\w*|insolven\w*|"
+                          r"bankrupt\w*|NCLT|CBI|ED|SFIO|allegation\w*|alleged\w*|scam\w*|resign\w*|quit|sacked|fired|dismiss\w*|stepp?(?:ed|ing) down|"
+                          r"appoint\w*|died|death|illegal|crime\w*|criminal|money laundering|whistle-?blow\w*|irregularit\w*|misconduct)\b", re.I)
+CAUSE_WORDS = re.compile(r"\b(?:because|due to|owing to|on the back of|driven by|as a result|thanks to|helped by|led by|hurt by|dragged by|weighed "
+                         r"(?:down )?by|amid|on account of|caused|reason|reasons|after (?:the|it|its|a)|since (?:the|it|its)|following (?:the|a)|"
+                         r"as (?:\w+ ){0,3}(?:\w+ed|fell|rose|grew|cut|won|lost|sold|paid|shrank|slid))\b", re.I)
+KEY_WORDS = re.compile(r"\b(?:largest|biggest|top|leading|leader|first|only|second|third|fastest|highest|lowest|best|worst|number one|no\. 1|"
+                       r"rated|rating\w*|upgrad\w*|downgrad\w*|AAA|AA[+-]?|A[+-]|outlook|CRISIL|ICRA|CARE|Fitch|Moody's|S&P|too|also|than|unlike|"
+                       r"similar|peers?|rivals?|competitors?|industry|sector|never|no|not|none|zero|nil|without|all|every|record|ever)\b", re.I)
+NEGATION = re.compile(r"\b(?:no|not|never|none|nil|zero|without|n't|nothing|neither|nor)\b", re.I)
+OPPOSITES = [("rise", "fall"), ("grow", "shrink"), ("increas", "decreas"), ("improv", "worsen"), ("improv", "deterior"), ("higher", "lower"),
+             ("up", "down"), ("gain", "loss"), ("profit", "loss"), ("strong", "weak"), ("expand", "contrac"), ("upgrad", "downgrad"),
+             ("above", "below"), ("more", "less"), ("add", "cut"), ("hike", "cut"), ("rais", "cut"), ("beat", "miss"), ("accept", "reject"),
+             ("approv", "reject"), ("win", "lose"), ("open", "clos"), ("buy", "sell"), ("better", "worse"), ("larg", "small"), ("bigg", "small"),
+             ("widen", "narrow"), ("weak", "strong"), ("profitab", "loss"), ("record", "lowest")]
+DEFINITE = re.compile(r"\b(?:it|its|it's|itself|the (?:bank|company|lender|firm|group|insurer|stock|shares?|business|management|board|promoters?)|"
+                      r"this (?:bank|company|lender|firm|stock|business)|they|their|them|he|she|his|her)\b", re.I)
+EXPLAIN = re.compile(r"\b(?:means?|(?:is|are) (?:what|how|the gap|the difference)|measures?|shows? (?:how|what|whether)|is (?:a|the) (?:measure|ratio|share|amount|way)|refers? to|is (?:worked out|"
+                     r"calculated|computed)|tells?|indicates?|when|whenever|if|usually|typically|often|generally|in general|tends? to|as a rule|"
+                     r"in theory|is defined|stands? for)\b", re.I)
+PAST = re.compile(r"\b(?:was|were|had|did|has been|have been|\w{3,}ed|fell|rose|grew|cut|said|took|made|won|lost|saw|hit|slid|sank|shrank|came|"
+                  r"went|left|quit|paid|sold|bought|told|led|faced|faces|has|is|are|remains|stands)\b", re.I)
+NOT_IN_DOC = re.compile(r"\b(results filing|investor presentation|call transcript|annual report|presentation|transcript)\b[^.]{0,30}?\b(?:does not|"
+                        r"doesn't|did not|didn't|do not)\s+(?:give|show|mention|disclose|state|break out|report|include|carry|have)\b", re.I)
+DOC_KINDS = {"filing": "results_filing", "presentation": "investor_presentation", "transcript": "call_transcript", "report": "annual_report"}
+FINLIT_SELF = re.compile(r"^\W*(?:FinLit|FinLit's)\b", re.I)
+FINLIT_ABSENT = re.compile(r"\b(?:FinLit|it)\s+(?:does not|doesn't|did not|didn't|could not|couldn't|has not|hasn't|cannot|can't|does not yet|"
+                           r"has not yet)\s+(?:yet\s+)?(?:hold|have|find|read|show|carry|confirm)\b|\bnot (?:yet )?(?:read|held|shown|found) "
+                           r"(?:from|in|by)\b", re.I)
+YOU_SAID = re.compile(r"\byou (?:mentioned|said|heard|wrote|noted|asked about|referred to)\b|\bas you (?:mentioned|said|noted)\b", re.I)
+COMPANY_PHRASE = re.compile(r"\b((?:[A-Z][\w&.-]*\s){0,3}(?:Bank|Ltd|Limited|Industries|Motors|Steel|Finance|Financial|Technologies|Tech|Corp|"
+                            r"Corporation|Enterprises|Pharma|Pharmaceuticals|Labs|Power|Energy|Auto|Cement|Retail|Services|Holdings|Insurance|"
+                            r"Infotech|Systems|Foods|Chemicals|Airlines|Telecom|Realty|Capital|Securities))\b|\b([A-Z][\w&.-]+(?:\s[A-Z][\w&.-]+){0,2})'s\b")
+NOT_COMPANY = {"finlit", "india", "india's", "the", "it", "this", "its", "reserve bank", "rbi", "sebi", "world bank", "the reserve bank"}
+
+FILLER = set("""quarter quarters year years earlier ago previous same period reported stood came come was were is are be been being its the
+bank banks company companies lender firm group stock shares share about around nearly roughly almost just over under than from against compared
+versus while whereas also both total overall consolidated standalone crore crores lakh lakhs rupees rupee percent per cent percentage points point
+basis level levels figure figures number value values rate ratio latest current now this that months month ended ending quarterly annual annually
+fiscal financial results reported posted recorded delivered registered logged saw showed shows show had has have with after before during since
+until between through across still only slightly sharply marginally steady steadily flat unchanged held holds read according filing filings
+presentation investor report transcript call source sources shown data page which what every each lends lent earns earned earn pays paid more
+less much went go goes then there here their year-on-year year-ago against vs mark marks touched reached hit to of in on at for by and or a an
+as so yet a-year rs inr adjusted bonus split cagr growth rate rose fell grew declined dropped jumped climbed slipped gained increased decreased
+improved expanded contracted shrank widened narrowed eased weakened worsened deteriorated higher lower up down rise fall increase decrease change
+changed changes moved move compared comparison sequentially sequential year-earlier yoy qoq net gross operating interest margin margins nearly
+roughly approximately approx some little bit times twice doubled halved tripled third half fifth quarter's year's company's bank's lender's
+firm's it's how where who whom whose when today yesterday month's figure's per-share end start beginning close smaller bigger larger wider narrower yet finlit count number""".split())
+
+
+def content(s: str) -> Set[str]:
+    s = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", s or "")          # "finlitPrism" is two words
+    return {stem(w) for w in re.findall(r"[A-Za-z][A-Za-z0-9'’&-]{1,}", s) if len(w) >= 3 and w.lower() not in STOP and w.lower() not in
+            {"the", "and", "for", "its", "has", "had", "was", "are", "were", "but", "not", "you", "our", "who", "all", "any", "can", "may"}}
+
+
+def residual(sentence: str, drop: Iterable[Tuple[int, int]] = (), measures: bool = True) -> Set[str]:
+    """The sentence's own words once its figures, measures (when `measures`: a figure sentence's measures are bound with its figures), periods,
+    direction and gap words, units, citations and fillers are taken out."""
+    s = sentence
+    for a, b in sorted(drop, reverse=True):
+        s = s[:a] + " " * (b - a) + s[b:]
+    s = CITE.sub(" ", s)
+    s = YOU_SAID.sub(" ", FINLIT_ABSENT.sub(" ", s))          # "you mentioned", "FinLit has not read ... from": who said it, not what
+    s = PERIOD_WORDS.sub(" ", s)
+    s = REL_YOY.sub(" ", REL_QOQ.sub(" ", s))
+    if measures:
+        s = LEX.sub(" ", s)
+    s = re.sub(r"[\d.,:%₹/()^=+−*-]+", " ", s)
+    words = {w.lower().strip("'’") for w in re.findall(r"[A-Za-z][A-Za-z'’&-]+", s)}
+    return {stem(w) for w in words if w not in FILLER and w not in STOP and len(w) >= 3}
+
+
+CLAIM_FILLER = set("""the a an its it this that these those is are was were be been being has have had of in on at for by to from and or as so
+with company bank lender firm group business quarter year""".split())
+COUNT_WORDS = re.compile(r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozen|hundred|thousand|single|double|triple|"
+                         r"several|many|few|both)\b", re.I)
+
+
+def claim_words(sentence: str) -> Set[str]:
+    """A claim's own words, all of them: its direction and comparison words are its substance (only the citations, "you mentioned" and the
+    plainest words are taken out)."""
+    s = YOU_SAID.sub(" ", FINLIT_ABSENT.sub(" ", CITE.sub(" ", sentence)))
+    words = {w.lower().strip("'’") for w in re.findall(r"[A-Za-z][A-Za-z'’&-]+", s)}
+    return {stem(w) for w in words if w not in CLAIM_FILLER and w not in STOP and (len(w) >= 3 or w in ("us", "uk", "eu"))}
+
+
+def key_names(sentence: str) -> Set[str]:
+    """Counts in words and names (a capitalised word past the first): a claim with another count or place than the evidence's is not it."""
+    words = re.findall(r"[A-Za-z][A-Za-z'’&-]*", PERIOD_WORDS.sub(" ", sentence))
+    keys = {stem(w) for w in words if COUNT_WORDS.fullmatch(w)}
+    keys |= {stem(w) for w in words if (w.lower() in IRREG or re.fullmatch(r"[a-z]{3,}ed", w.lower())) and w.lower() not in CLAIM_FILLER
+             and w.lower() not in ("said", "added", "noted", "stated", "reported")}
+    keys |= {stem(w) for i, w in enumerate(words) if i and (w[0].isupper() or w.isupper()) and w.lower() not in CLAIM_FILLER and len(w) >= 2
+             and w.lower() not in ("i", "mr", "ms", "dr", "rs", "finlit") and w.lower()[:3] not in MONTH3}
+    return keys
+
+
+def supported(claim_words: Set[str], keys: Set[str], sents: Sequence[Tuple[str, str]], owners: Set[str], strict: bool, claim: str) -> bool:
+    """One evidence sentence (of the claim's company, when it is known) holds the claim: every word when strict, else at least 60% of them and
+    every key word; and no opposite (a negation on one side only, or the opposite word). Pure."""
+    if not claim_words:
+        return True
+    neg = bool(NEGATION.search(claim))
+    for owner, sent in sents:
+        if owners and owner and owner not in owners and owner != "#notes":
+            continue
+        words = content(sent)
+        got = claim_words & words
+        if strict and got != claim_words:
+            continue
+        if not strict and (len(got) < 0.6 * len(claim_words) or not keys <= words):
+            continue
+        if neg != bool(NEGATION.search(sent)):
+            continue
+        if any((_has(claim_words, a) and _has(words, b) and not _has(words, a)) or (_has(claim_words, b) and _has(words, a) and not _has(words, b))
+               for a, b in OPPOSITES):
+            continue
+        return True
+    return False
+
+
+def _has(words: Set[str], prefix: str) -> bool:
+    return any(w.startswith(prefix) for w in words)
+
+
+ADVICE_MORE = re.compile(r"\b(?:(?:good|great|right|ideal|attractive|opportune) (?:time|moment|entry(?: point)?|level|price) to (?:buy|sell|invest|enter|exit|"
+                         r"add|accumulate|book)|(?:can|could|may|might|should|would do well to) (?:consider|look at|think about) (?:buying|selling|adding|"
+                         r"accumulating|exiting|investing|booking|holding|averaging)|consider (?:buying|selling|adding|accumulating|exiting|booking)|"
+                         r"(?:buy|sell|accumulate|add|hold|avoid|exit) (?:the|this|these) (?:stock|shares?|scrip|counter)|worth (?:buying|holding|adding|"
+                         r"a look)|(?:a )?(?:strong )?(?:buy|sell) (?:call|signal|rating)|buy(?:ing)? on dips?|book(?:ing)? profits?|"
+                         r"is (?:undervalued|overvalued|cheap|expensive|a bargain|a steal)|should (?:buy|sell|hold|invest|avoid|exit|add)|"
+                         r"must[- ](?:buy|own|have)|time to (?:buy|sell|exit|enter))\b", re.I)
+
+
+def is_advice(sentence: str) -> bool:
+    return bool(ADVICE.search(sentence or "") or ADVICE_MORE.search(sentence or ""))
+
+
+class Checker:
+    """One answer checked sentence by sentence, in order, against one body of evidence (the reads; FinLit's own notes and carried figures; what
+    the member typed only for a sentence that says "you mentioned"). State carries from sentence to sentence: the company and measure being
+    spoken of, and the figures kept so far."""
+
+    def __init__(self, reads: Sequence[Tuple[str, Dict[str, Any], Any]], names: Optional[Dict[str, Sequence[str]]] = None, member: str = ""):
+        self.ev = Evidence(reads)
+        self.facts: List[Fact] = []
+        self.sents: List[Tuple[str, str]] = []
+        self.aliases: Dict[str, Set[str]] = {}
+        for name, args, res in reads:
+            owner = str((args or {}).get("symbol") or "").upper() or ("#notes" if name == "conversation" else "")
+            if owner and not owner.startswith("#"):
+                self.aliases.setdefault(owner, {owner.lower()})
+            data: Any = res
+            if isinstance(res, str):
+                data = _json_in(res)
+            if isinstance(data, dict) and isinstance(data.get("text"), str) and len(data) <= 3:
+                data = _json_in(data["text"])
+            note = ""
+            if isinstance(data, tuple):                     # a note in words before the read's JSON
+                note, data = data
+            if note:
+                f, se = text_facts(note, owner)
+                self.facts += f
+                self.sents += se
+            if isinstance(data, (dict, list)):
+                self.facts += json_facts(data, owner)
+                doc = _doc_periods(data)
+                for t in _strings(data):
+                    f, se = text_facts(t, owner)
+                    self.facts += [x if x.periods or not doc else x._replace(periods=doc) for x in f if x.measure or x.text]
+                    self.sents += se
+                for nm in _names(data):
+                    if owner and not owner.startswith("#"):
+                        self.aliases[owner].add(nm.lower())
+            elif isinstance(data, str):
+                f, se = text_facts(data, owner)
+                self.facts += f
+                self.sents += se
+        for sym, ns in (names or {}).items():
+            self.aliases.setdefault(str(sym).upper(), {str(sym).lower()}).update(" ".join(str(n).lower().split()) for n in ns if n)
+        self.member_facts, self.member_sents = text_facts(member, "#member") if member else ([], [])
+        self.doc_reads: List[Tuple[str, str, str]] = []      # (the document's kind, whose, its text) of each document read
+        for name, args, res in reads:
+            if name in ("read_company_document", "search_company_filings"):
+                a = args or {}
+                data = _json_in(res) if isinstance(res, str) else res
+                data = data[1] if isinstance(data, tuple) else data
+                self.doc_reads.append((str(a.get("document") or "filing"), str(a.get("symbol") or "").upper(),
+                                       data if isinstance(data, str) else " ".join(_strings(data))))
+        self.pool: List[Fact] = []
+        self.owner: Set[str] = set()
+        self.measure: FrozenSet[str] = frozenset()
+        self.learned = False
+
+    # -------------------------------------------------------------------------------------------- whose
+    def owners_in(self, s: str) -> Tuple[Set[str], List[str]]:
+        """The companies FinLit read that the sentence names, and the company names it gives that FinLit did not read."""
+        low = " " + re.sub(r"[^a-z0-9& ]", " ", s.lower()) + " "
+        found = {o for o, al in self.aliases.items() if any(f" {a} " in low or f" {a.split()[0]} " in low and len(a.split()[0]) >= 4 and
+                                                                a.split()[0] not in FILLER for a in al if a)}
+        unknown = []
+        for m in COMPANY_PHRASE.finditer(s):
+            phrase = " ".join((m.group(1) or m.group(2) or "").split())
+            if not phrase or phrase.lower() in NOT_COMPANY or phrase.split()[0].lower() in ("the", "a", "an", "its", "this"):
+                continue
+            pl = phrase.lower()
+            if any(pl == a or pl.startswith(a + " ") or a.startswith(pl) for al in self.aliases.values() for a in al if len(a) >= 3):
+                continue
+            if measures_at(phrase) and len(phrase.split()) == 1 or MON_RX.fullmatch(phrase) or pl.startswith(("finlit", "q1", "q2", "q3", "q4")):
+                continue
+            unnamed = [o for o, al in self.aliases.items() if len(al) == 1]
+            if not self.learned and len(unnamed) == 1:          # the first company name given, when FinLit's read carried none: that company's
+                self.aliases[unnamed[0]].add(pl)
+                self.learned = True
+                found.add(unnamed[0])
+                continue
+            unknown.append(phrase)
+        return found, unknown
+
+    # -------------------------------------------------------------------------------------------- figures
+    def _facts(self, owners: Set[str], measure: FrozenSet[str], you: bool) -> List[Fact]:
+        pool = self.facts + (self.member_facts if you else [])
+        return [f for f in pool if f.measure & measure and (not owners or f.owner in owners or f.owner in ("#notes", "#member", ""))]
+
+    def bind(self, m: Mention, measure: FrozenSet[str], owners: Set[str], you: bool, latest: bool = False) -> Optional[Fact]:
+        """The held figure this stated figure is, or None. A change set against a gap ("from the previous quarter") is never taken from a held
+        change, whose gap is not known: it is worked out (derive). `latest`: the sentence speaks of "the quarter", the newest one held."""
+        if "loss" in measure and m.value > 0 and m.role != "change":
+            m = m._replace(value=-m.value)                 # "a net loss of Rs 64 crore" is a profit of -64
+        cands = self._facts(owners, measure, you)
+        for f in cands:
+            growth = bool(f.measure & GROWTH_MEASURES) and not f.change and m.role == "change" and not m.rel
+            if (f.change != (m.role == "change") and not growth) or not _values_match(m, f):
+                continue
+            if m.role == "change" and m.rel and f.change:
+                continue
+            if m.periods and not (f.periods & m.periods):
+                continue
+            if m.role != "change" and (m.value < 0) != (f.value < 0) and f.measure & (PROFITS | {"loss"}) and f.value != 0:
+                continue                                   # a loss stated as a profit, or the reverse
+            if m.role == "change" and m.direction and f.value and not growth and (f.value > 0) != (m.direction > 0):
+                continue
+            if latest and m.role in ("level", "to") and not m.periods and month_of(f.periods) is not None:
+                newest = max((month_of(x.periods) or 0) for x in cands if x.owner == f.owner and not x.change and x.measure & f.measure)
+                if month_of(f.periods) != newest:
+                    continue
+            return f
+        return None
+
+    def beside(self, s: str, m: Mention, owners: Set[str], you: bool) -> Optional[Fact]:
+        """A figure beside a word that names no measure FinLit knows ("Prism is 85.4", "a score of 7"): the held figure of one evidence line
+        that also has that word (the nearest word before it of its own, else after it), of the same company and period."""
+        before = [w for w in re.findall(r"[A-Za-z][A-Za-z'’&-]{2,}", s[:m.start])[-5:] if w.lower() not in FILLER and w.lower() not in STOP
+                  and w.lower() not in CLAIM_FILLER and w.lower()[:3] not in MONTH3]
+        after = [w for w in re.findall(r"[A-Za-z][A-Za-z'’&-]{2,}", s[m.start + len(m.text):])[:3] if w.lower() not in FILLER
+                 and w.lower() not in STOP and w.lower() not in CLAIM_FILLER]
+        al = {a for o in self.aliases.values() for a in o for a in a.split()}
+        before = [w for w in before if w.lower().strip("'’s") not in al and not w.lower().endswith(("'s", "’s"))]
+        after = [w for w in after if w.lower().strip("'’s") not in al]
+        words = [w.lower().strip("'’").removesuffix("'s") for w in list(reversed(before)) + after]
+        if not words or m.role == "change":
+            return None
+        pool = [f for f in self.facts + (self.member_facts if you else []) if (f.text or f.label) and not f.change and _values_match(m, f)
+                and (not owners or f.owner in owners or f.owner in ("#notes", "#member", "")) and (not m.periods or f.periods & m.periods)]
+        for word in words:
+            for f in pool:
+                if re.search(rf"\b{re.escape(word)}", re.sub(r"(?<=[a-z])(?=[A-Z])", " ", f"{f.text} {f.label}"), re.I):
+                    return f
+        return None
+
+    def derive(self, m: Mention, measure: FrozenSet[str], owners: Set[str], inputs: List[Fact], years: Set[int], you: bool) -> bool:
+        """Whether a stated change is worked out from two held figures of one company and measure: their difference (in their unit; percentage
+        points; basis points), their % change, their growth rate over the years named, or (in words) their ratio; its direction and its gap
+        ("a year earlier") agreeing with the two figures' dates."""
+        levels = [f for f in inputs + self._facts(owners, measure, you) if not f.change and f.measure & measure]
+        seen = set()
+        cands = []
+        for f in levels:
+            k = (f.owner, f.value, f.periods)
+            if k not in seen:
+                seen.add(k)
+                cands.append(f)
+        half = 0.5 * 10 ** (-m.decimals) + 1e-9
+        v = abs(m.value)
+        for i, a in enumerate(cands):
+            for b in cands[i + 1:]:
+                if a.owner != b.owner or a.periods == b.periods:
+                    continue
+                ma, mb = month_of(a.periods), month_of(b.periods)
+                if ma is None or mb is None or ma == mb:
+                    continue
+                later, earlier = (a, b) if ma > mb else (b, a)
+                gap = abs(ma - mb)
+                if m.rel == "yoy" and gap != 12 or m.rel == "qoq" and gap != 3:
+                    continue
+                if m.periods and not (later.periods & m.periods or earlier.periods & m.periods):
+                    continue
+                diff = later.value - earlier.value
+                size = abs(later.value) - abs(earlier.value) if "loss" in measure else diff
+                if m.direction and (size > 0) != (m.direction > 0):
+                    continue
+                outs: List[float] = []
+                if m.unit == "pp" or (m.unit == "%" and later.unit == earlier.unit == "%" and m.tol == 0 and False):
+                    outs.append(abs(diff))
+                if m.unit == "bps" and later.unit == "%":
+                    outs.append(abs(diff) * 100)
+                if m.unit == "%" or m.tol:
+                    if earlier.value > 0 and later.value > 0:
+                        outs.append(abs((later.value / earlier.value - 1) * 100))
+                        outs += [abs(((later.value / earlier.value) ** (1 / n) - 1) * 100) for n in years]
+                if m.unit in RUPEES and later.unit != "%":
+                    scale = (RUPEES.get(later.unit) or (1e7 if later.measure & CRORE_MEASURES and m.unit != "money" else 1.0)) / RUPEES[m.unit]
+                    outs.append(abs(diff) * scale)
+                if m.unit == "" and later.unit == earlier.unit:
+                    outs.append(abs(diff))
+                for o in outs:
+                    if (m.tol and abs(o - v) <= m.tol) or (not m.tol and abs(o - v) <= half):
+                        return True
+        return False
+
+    def factor_ok(self, f: float, measure: FrozenSet[str], owners: Set[str], inputs: List[Fact], you: bool) -> bool:
+        """'doubled' / 'halved' / 'tripled': two held figures of one company and measure whose later is about that many times the earlier."""
+        levels = [x for x in inputs + self._facts(owners, measure, you) if not x.change and x.value > 0]
+        for i, a in enumerate(levels):
+            for b in levels[i + 1:]:
+                ma, mb = month_of(a.periods), month_of(b.periods)
+                if a.owner != b.owner or ma is None or mb is None or ma == mb:
+                    continue
+                later, earlier = (a, b) if ma > mb else (b, a)
+                r = later.value / earlier.value
+                if abs(r - f) <= 0.07 * f:
+                    return True
+        return False
+
+    def direction_ok(self, m: Mention, got: Fact, partner: Optional[Fact], measure: FrozenSet[str], owners: Set[str], you: bool) -> bool:
+        """A direction word beside a level ("fell to 3.10%"): against the figure it is set against (the "from" figure, else the held figure the
+        gap names, else the one just before it), by their dates."""
+        if partner is not None:
+            ma, mb = month_of(got.periods), month_of(partner.periods)
+            if ma is None or mb is None or ma <= mb:
+                return False
+            a, b = (abs(got.value), abs(partner.value)) if "loss" in measure else (got.value, partner.value)
+            return (a - b > 0) == (m.direction > 0) and a != b
+        mg = month_of(got.periods)
+        if mg is None:
+            return False
+        earlier = [f for f in self._facts(owners, measure, you) if not f.change and f.owner == got.owner and month_of(f.periods) is not None
+                   and month_of(f.periods) < mg]
+        if m.rel:
+            earlier = [f for f in earlier if mg - month_of(f.periods) == (12 if m.rel == "yoy" else 3)]
+        if not earlier:
+            return False
+        best = max(earlier, key=lambda f: month_of(f.periods))
+        a, b = (abs(got.value), abs(best.value)) if "loss" in measure else (got.value, best.value)
+        return a != b and (a - b > 0) == (m.direction > 0)
+
+    # -------------------------------------------------------------------------------------------- one sentence
+    def sentence(self, s: str, heading: bool = False) -> Tuple[List[str], List[str]]:
+        """(faults, why) of one sentence; empty faults: it stands, and the state moves on."""
+        out: List[str] = []
+        why: List[str] = []
+        you = bool(YOU_SAID.search(s))
+        if is_advice(s):
+            return ["advice"], ["advice"]
+        owners, unknown = self.owners_in(s)
+        if unknown:
+            out.append("claim " + unknown[0])
+            why.append(f"names {unknown[0]}, which FinLit did not read for this answer")
+        owners = owners or set(self.owner)
+        ms = mentions(s)
+        facs = factor_words(s)
+        bound: List[Fact] = []
+        named = frozenset(canon(s))
+        years = years_named(s)
+        factor = bool(ADJUSTED.search(s))
+        last_measure = self.measure
+        prev: Optional[Fact] = None
+        held_for_old: List[Held] = []
+        sentence_measure = next((m.measure for m in ms if m.measure), frozenset()) or self.measure
+        for k, m in enumerate(ms):
+            measure = m.measure or (ms[k - 1].measure if k and ms[k - 1].measure else frozenset()) or sentence_measure
+            again = next((p for p in self.pool if not m.unit and figcheck._same(abs(p.value), abs(m.value), m.decimals)), None)
+            if again is not None and not m.measure:
+                bound.append(again)
+                held_for_old.append(Held(abs(again.value), again.unit or "", again.owner, again.periods))
+                continue
+            if EXAMPLE.search(s) and not owners and not DEFINITE.search(s) and not dates_in(s):
+                continue                                   # a worked example in general words
+            got = self.bind(m, measure, owners, you, latest=bool(THIS_QUARTER.search(s))) if measure else self.beside(s, m, owners, you)
+            ok = got is not None
+            if got is not None and m.role in ("to", "level") and m.direction:
+                partner = None
+                nxt = next((x for x in ms[k + 1:] if x.role == "from"), None)
+                if nxt is not None:
+                    partner = self.bind(nxt._replace(direction=0), nxt.measure or measure, owners, you)
+                    m = m._replace(rel=nxt.rel or m.rel)
+                ok = self.direction_ok(m, got, partner, measure, owners, you)
+                if not ok:
+                    why.append(f"{m.text}: the direction said does not agree with the figures' dates")
+            if got is not None and m.role in ("level", "to") and m.rel and not m.direction and not any(x.role == "from" for x in ms):
+                newest = max((month_of(f.periods) or 0) for f in self._facts({got.owner}, measure, you) if not f.change)
+                mg = month_of(got.periods)
+                ok = mg is not None and newest - mg == (12 if m.rel == "yoy" else 3)
+                if not ok:
+                    why.append(f"{m.text}: not the figure of {'a year' if m.rel == 'yoy' else 'a quarter'} before the latest")
+            if got is not None and m.role == "from" and prev is not None and m.rel:
+                mp, mg = month_of(prev.periods), month_of(got.periods)
+                ok = mp is not None and mg is not None and mp - mg == (12 if m.rel == "yoy" else 3)
+                if not ok:
+                    why.append(f"{m.text}: not {'a year' if m.rel == 'yoy' else 'a quarter'} before")
+            if got is None and m.role == "change" and measure:
+                ok = self.derive(m, measure, owners, bound, years, you)
+            if not ok and got is None:
+                inputs = [h for h in held_for_old if not named or not h.periods or h.periods & named]
+                unit = m.unit if m.unit != "pp" else "%"
+                if worked_out(m.value, m.decimals, unit, inputs, years, factor):
+                    ok = True
+            if got is not None and ok:
+                got = got._replace(unit=m.unit) if not got.unit and m.unit not in ("", "pp") else got     # as written, for the lines after it
+                bound.append(got)
+                held_for_old.append(Held(abs(got.value), got.unit or figcheck.scale_key("", m.money), got.owner, got.periods))
+                last_measure = measure
+                prev = got
+            elif ok:                                       # worked out: kept as a figure of this answer, for the lines after it
+                owners_in = {h.owner for h in held_for_old} or set(owners)
+                made = Fact(m.value, m.unit if m.unit != "pp" else "%", owners_in.pop() if len(owners_in) == 1 else "", measure, named, m.role == "change")
+                bound.append(made)
+                held_for_old.append(Held(abs(m.value), m.unit, made.owner, named))
+                last_measure = measure or last_measure
+            else:
+                out.append(f"figure {m.text}")
+                if not why or not why[-1].startswith(m.text):
+                    why.append(f"{m.text}: not bound to a held figure of {'/'.join(sorted(measure)) or 'a named measure'}")
+        for f, txt in facs:
+            if not self.factor_ok(f, sentence_measure, owners, bound, you):
+                out.append(f"figure {txt}")
+                why.append(f"{txt}: no two held figures stand in that ratio")
+        # what the figures cannot say: a cause, a person, a legal matter, a rank, a rating, a comparison, an event
+        for kind, g, txt in dates_in(s):
+            if not _date_found(self.ev, kind, g) and not (you and txt.lower() in " ".join(x for _, x in self.member_sents).lower()):
+                out.append(f"date {txt}")
+        for m_ in RULE_NUM.finditer(s):
+            if not self.ev.has(m_.group(0)):
+                out.append(f"rule {m_.group(0)}")
+        for m_ in ACTS.finditer(s):
+            if not self.ev.has(m_.group(0)):
+                out.append(f"rule {m_.group(0)}")
+        if RULE_SAID.search(s) and not RULE_NUM.search(s) and not self.ev.supports(s):
+            out.append("rule " + RULE_SAID.search(s).group(0)[:40])
+        people = people_in(s)
+        for p in people:
+            if not self.ev.has(p):
+                out.append(f"person {p}")
+        if is_forecast(s):
+            dated = [_date_found(self.ev, kind, g) for kind, g, _ in dates_in(s)]
+            if not (SOURCE_WORD.search(s) and dated and all(dated) and self.ev.supports(s)):
+                out.append("forecast")
+        figs_or_dates = bool(ms or facs)
+        strict = bool(people or STRICT_WORDS.search(s) or CAUSE_WORDS.search(s))
+        drop = [(m.start, m.start + len(m.text)) for m in ms]
+        al = [a for o in (owners | set(self.aliases)) for a in self.aliases.get(o, ())]
+        stripped = _strip_names(s, al)
+        words = residual(stripped, measures=figs_or_dates) if figs_or_dates else claim_words(stripped)
+        sents = self.sents + (self.member_sents if you else [])
+        sents = sents + [(f.owner, f.label) for f in bound if f.label]     # a structured read's own names for its figures ("finlit prism score")
+        from_text = [f.text for f in bound if f.text]
+        if words and from_text and len(from_text) == len(bound):
+            sents = [(f.owner, f.text) for f in bound if f.text]   # a figure sentence's own words: from the lines its figures came from
+        if not out:
+            if heading and not strict and not figs_or_dates:
+                pass
+            elif not figs_or_dates and FINLIT_ABSENT.search(s) and not strict:
+                pass
+            elif not figs_or_dates and NOT_IN_DOC.search(s) and not strict and self.absent_from(NOT_IN_DOC.search(s), words, owners):
+                pass
+            elif not figs_or_dates and FINLIT_SELF.search(s) and not strict and not KEY_WORDS.search(s):
+                pass
+            elif not figs_or_dates and self.general(s, owners_named=bool(self.owners_in(s)[0]) or bool(unknown), people=people):
+                pass
+            elif words and not supported(words, {stem(w) for w in KEY_WORDS.findall(stripped)} | (set() if figs_or_dates else key_names(stripped)), sents,
+                                         owners - {"#notes"} if owners else set(), strict, s):
+                out.append("claim")
+                why.append("no sentence FinLit read says this" + (" (a person, a legal matter or a cause: every word must be there)" if strict else ""))
+        if not out:
+            self.pool.extend(bound)
+            if owners:
+                self.owner = set(owners)
+            self.measure = last_measure or self.measure
+        _ = drop
+        return out, why
+
+    def absent_from(self, m: re.Match, words: Set[str], owners: Set[str]) -> bool:
+        """"Its results filing does not give Stage 3 assets": the read of that document (of that company) holds none of what it names."""
+        kind = DOC_KINDS.get(m.group(1).lower().split()[-1])
+        docs = [t for n, a, t in self.doc_reads if kind and kind in n and (not owners or a in owners)]
+        if not docs:
+            return False
+        named = words - {stem(w) for w in re.findall(r"[A-Za-z]+", m.group(0))}
+        return bool(named) and all(not (named & content(t)) for t in docs)
+
+    def general(self, s: str, owners_named: bool, people: List[str]) -> bool:
+        """An explanation in general words: no company, person, date, figure or present state of a company."""
+        if owners_named or people or dates_in(s) or figcheck.figures_in(s):
+            return False
+        if STRICT_WORDS.search(s) and not EXPLAIN.search(s):
+            return False
+        if DEFINITE.search(s) or KEY_WORDS.search(s) and not EXPLAIN.search(s):
+            return bool(EXPLAIN.search(s)) and not re.search(r"\b(?:was|were|had|did|has been|have been|fell|rose|grew|cut|said|faces|faced)\b", s, re.I)
+        return bool(EXPLAIN.search(s)) or not PAST.search(s) or bool(GENERIC.search(s))
+
+
+def _strip_names(s: str, aliases: Iterable[str]) -> str:
+    out = s
+    for a in sorted({a for a in aliases if a and len(a) >= 3}, key=len, reverse=True):
+        out = re.sub(rf"\b{re.escape(a)}(?:'s|’s)?\b", " ", out, flags=re.I)
+    out = COMPANY_PHRASE.sub(lambda m: " " if (m.group(1) or m.group(2) or "").lower() not in NOT_COMPANY else m.group(0), out)
+    return out
+
+
+MON_RX = re.compile(rf"{MON}", re.I)
+
+
+def _doc_periods(data: Any) -> FrozenSet[str]:
+    """A document read's own period (its title "Investor presentation Q2 FY27", its period or quarter): its lines' period when they name none."""
+    for d in (data, data.get("data") if isinstance(data, dict) else None):
+        if isinstance(d, dict) and isinstance(d.get("text"), (list, str)):
+            got = set().union(*(canon(d[k]) for k in ("title", "period", "quarter") if isinstance(d.get(k), str)))
+            if got:
+                return frozenset(got)
+    return frozenset()
+
+
+def _json_in(text: str) -> Any:
+    """A read's JSON: the whole text, or (the note before it, the JSON) when a note in words comes first; else the text."""
+    try:
+        return json.loads(text)
+    except (TypeError, ValueError):
+        pass
+    i = text.find("{")
+    j = text.rfind("}")
+    if 0 < i < j:
+        try:
+            return (text[:i], json.loads(text[i:j + 1]))
+        except ValueError:
+            pass
+    return text
+
+
+def _strings(o: Any, out: Optional[List[str]] = None) -> List[str]:
+    out = [] if out is None else out
+    if isinstance(o, dict):
+        for v in o.values():
+            _strings(v, out)
+    elif isinstance(o, list):
+        for v in o:
+            _strings(v, out)
+    elif isinstance(o, str) and len(o) >= 25 and " " in o:
+        out.append(o)
+    return out
+
+
+def _names(o: Any) -> List[str]:
+    if not isinstance(o, dict):
+        return []
+    out = [str(o[k]) for k in ("name", "companyName", "company", "shortName") if isinstance(o.get(k), str) and 3 <= len(o[k]) <= 80]
+    for k in ("profile", "company", "meta"):
+        if isinstance(o.get(k), dict):
+            out += _names(o[k])
+    return out
+
+
 # ------------------------------------------------------------------------------------------------ the answer
 def sentences(line: str) -> List[str]:
     """A line's sentences (a full stop after Rs, Ltd, e.g., a decimal point or an initial does not end one). Given several lines, each line is
@@ -441,59 +1487,101 @@ def _mark(line: str) -> Tuple[str, str]:
     return (m.group(1), line[m.end():]) if m else ("", line)
 
 
-def check(text: str, reads: Sequence[Tuple[str, Dict[str, Any], Any]]) -> Dict[str, Any]:
-    """The answer with every sentence that states something the evidence does not hold cut, whole. Returns {text, cut: [{sentence, faults}],
-    leadCut, kept}. A table row with a fault is cut, its header and rule rows stay. Headings stay. Pure: tested."""
-    ev = Evidence(reads)
-    pool: List[Held] = []
-    out_lines: List[str] = []
-    cut: List[Dict[str, Any]] = []
-    lead_seen = False
-    lead_cut = False
-    for raw in (text or "").split("\n"):
+TABLE_ROW = re.compile(r"^\s*\|")
+SOURCES_LINE = re.compile(r"^\W*sources?\b\W", re.I)
+# the answer format's first closing line (the team, 20 Nov 2026), checked for advice words by service.stance_problems, not here
+STANCE_LINE = re.compile(r"^\W*Stance:\s*(?:Positive|Cautiously positive|Mixed|Cautiously negative|Negative)\b[^.\n]{0,140}\.?\W*$")
+# lines FinLit itself adds under a written answer (growth.correction, figcheck, the time notes)
+LEFT_OUT_LINE = re.compile(r"^\d+ (?:point|sentence)s? left out: ")
+FINLIT_LINES = ("FinLit AI ran out of time", "Checked against FinLit's figures:", "(incomplete:", "(cut short", "Also see ")
+BOLD_LINE = re.compile(r"^\s*\*\*[^*]{1,120}\*\*:?\s*$")
+
+
+def _cells(row: str) -> List[str]:
+    return [c.strip() for c in row.strip().strip("|").split("|")]
+
+
+class Answer:
+    """An answer checked line by line, as it is written (ask/api.py holds each line until it has passed, then shows it) or whole (check).
+    feed(line, next_line) gives the line as it may be shown, or None when nothing of it stands; a table's header row needs the line after it
+    (its rule row) to be known as the header."""
+
+    def __init__(self, reads: Sequence[Tuple[str, Dict[str, Any], Any]], names: Optional[Dict[str, Sequence[str]]] = None, member: str = "",
+                 fixed: Sequence[str] = ()):
+        self.ck = Checker(reads, names, member)
+        self.fixed = {" ".join(f.split()) for f in fixed if f}
+        self.cut: List[Dict[str, Any]] = []
+        self.lead_seen = False
+        self.lead_cut = False
+        self.header: List[str] = []
+
+    def _cut(self, s: str, bad: List[str], why: List[str]) -> None:
+        self.cut.append({"sentence": s[:200], "faults": bad, "why": why})
+
+    def feed(self, raw: str, nxt: str = "") -> Optional[str]:
         s = raw.strip()
-        if not s or s.startswith("#") or figcheck.TABLE_RULE.match(s) or s.lower().startswith(("sources:", "source:")):
-            out_lines.append(raw)
-            continue
-        if s.startswith("|"):
-            bad = faults(s, ev, pool)
-            if bad:                     # marked; dropped below unless it is the header row (the one the rule row follows)
-                out_lines.append("\x00" + raw)
-                cut.append({"sentence": s[:200], "faults": bad})
-            else:
-                out_lines.append(raw)
-            continue
+        nxt = (nxt or "").strip()
+        if not s or figcheck.TABLE_RULE.match(s) or SOURCES_LINE.match(s) or STANCE_LINE.match(s) or LEFT_OUT_LINE.match(s) or " ".join(s.split()) in self.fixed \
+                or s.startswith(FINLIT_LINES):
+            return raw
+        if s.startswith("#"):
+            bad, why = self.ck.sentence(s.lstrip("# "), heading=True)
+            if bad:
+                self._cut(s, bad, why)
+                return None
+            return raw
+        if TABLE_ROW.match(s):
+            cells = _cells(s)
+            if figcheck.TABLE_RULE.match(nxt):         # the header row: its cells name the columns' periods
+                self.header = cells
+                return raw
+            label = cells[0] if cells else ""
+            parts = [f"{c} ({self.header[i]})" if i < len(self.header) and canon(self.header[i]) else c for i, c in enumerate(cells[1:], start=1)]
+            bad, why = self.ck.sentence(f"{label}: " + "; ".join(parts))
+            if bad:
+                self._cut(s, bad, why)
+                return None
+            return raw
+        self.header = []
         mark, body = _mark(raw)
+        if not self.lead_seen and not mark and shape._FILLER.match(s) and not figcheck.figures_in(s):
+            return None                                # an opening filler line ("Sure, here is the answer:"): shape.tidy drops it; no claim, no cut
+        if BOLD_LINE.match(body):
+            bad, why = self.ck.sentence(body.strip().strip("*: "), heading=True)
+            if bad:
+                self._cut(s, bad, why)
+                return None
+            return raw
         kept: List[str] = []
         for i, sen in enumerate(sentences(body)):
-            bad = faults(sen, ev, pool)
+            bad, why = self.ck.sentence(sen)
             if bad:
-                cut.append({"sentence": sen[:200], "faults": bad})
-                if not lead_seen and i == 0 and not mark:
-                    lead_cut = True
+                self._cut(sen, bad, why)
+                if not self.lead_seen and i == 0 and not mark:
+                    self.lead_cut = True
             else:
                 kept.append(sen)
-            if not lead_seen and not mark:
-                lead_seen = True
-        if not lead_seen and mark:
-            lead_seen = True
-        if kept:
-            out_lines.append(mark + " ".join(kept))
-    # a table's header row (followed by its rule row) is never cut
-    final: List[str] = []
-    for i, ln in enumerate(out_lines):
-        if ln.startswith("\x00"):
-            nxt = out_lines[i + 1] if i + 1 < len(out_lines) else ""
-            if figcheck.TABLE_RULE.match(nxt.strip()):
-                final.append(ln[1:])
-                cut = [c for c in cut if c["sentence"] != ln[1:].strip()[:200]]
-            continue
-        final.append(ln)
-    body = re.sub(r"\n{3,}", "\n\n", "\n".join(final)).strip()
-    n = len(cut)
-    if n and not lead_cut:
+            if not self.lead_seen and not mark:
+                self.lead_seen = True
+        if not self.lead_seen and mark:
+            self.lead_seen = True
+        return mark + " ".join(kept) if kept else None
+
+
+def check(text: str, reads: Sequence[Tuple[str, Dict[str, Any], Any]], names: Optional[Dict[str, Sequence[str]]] = None,
+          member: str = "", fixed: Sequence[str] = ()) -> Dict[str, Any]:
+    """The answer with every sentence that is not a bound figure sentence, a supported claim or a general explanation cut, whole. Returns {text,
+    cut: [{sentence, faults, why}], leadCut, kept}. A table row is read with its header's periods; a cut row goes, its header and rule rows stay.
+    Headings stay unless they state something. `names`: the company names of the symbols read; `member`: what the member typed (evidence only
+    for a sentence that says "you mentioned"); `fixed`: FinLit's own fixed lines (the "incomplete" note), kept as they are. Pure: tested."""
+    ans = Answer(reads, names, member, fixed)
+    lines = (text or "").split("\n")
+    out_lines = [x for x in (ans.feed(raw, lines[n + 1] if n + 1 < len(lines) else "") for n, raw in enumerate(lines)) if x is not None]
+    body = re.sub(r"\n{3,}", "\n\n", "\n".join(out_lines)).strip()
+    n = len(ans.cut)
+    if n and not ans.lead_cut:
         body = body + "\n\n" + LEFT_OUT.format(n=n, s="" if n == 1 else "s", it="it" if n == 1 else "them")
-    return {"text": body, "cut": cut, "leadCut": lead_cut, "kept": not lead_cut}
+    return {"text": body, "cut": ans.cut, "leadCut": ans.lead_cut, "kept": not ans.lead_cut}
 
 
 # ------------------------------------------------------------------------------------------------ the general path

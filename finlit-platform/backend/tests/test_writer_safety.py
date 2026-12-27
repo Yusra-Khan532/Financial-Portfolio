@@ -209,7 +209,7 @@ async def test_through_the_app_no_web_tool_is_sent_and_a_faulty_reply_is_cut(app
             return FakeStream({"text": [self.text]})
 
     m = await signed_in(app, "safety-member@example.com", plan="gold")
-    rec = Recorder("Reliance Industries is a large company.\n- Its share price will rise 40% by June 2027.\n- Mr. Arjun Bhatt said so.")
+    rec = Recorder("FinLit read Reliance Industries' company card for this answer.\n- Its share price will rise 40% by June 2027.\n- Mr. Arjun Bhatt said so.")
     enable(app, rec)
     r, ev = await ask(m, "How is Reliance Industries doing?")
     assert r.status_code == 200 and rec.calls
