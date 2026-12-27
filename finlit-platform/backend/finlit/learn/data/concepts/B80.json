@@ -32,7 +32,8 @@
  "questions": [
   "Do the IEA, OPEC and EIA expect a surplus or deficit in the oil market next year?",
   "What does an oil surplus or deficit mean?",
-  "What is the difference between Brent and WTI, and why does the spread change?"
+  "What is the difference between Brent and WTI, and why does the spread change?",
+  "What is driving LNG and natural gas prices in Asia?"
  ],
  "ai_answers": [
   {
@@ -48,6 +49,11 @@
   {
    "q": "What is the difference between Brent and WTI, and why does the spread change?",
    "a": "Brent is crude oil from the North Sea, the price benchmark for much of the oil traded worldwide; WTI (West Texas Intermediate) is US crude priced at Cushing, Oklahoma.",
+   "src": "From Oil market surplus or deficit next year › Questions people ask · FinLit"
+  },
+  {
+   "q": "What is driving LNG and natural gas prices in Asia?",
+   "a": "Asian LNG prices follow the oil price that many long-term contracts are linked to, competition for spot cargoes among Asian and European buyers, winter weather and shipping routes; FinLit shows no Asian LNG price, so it gives no current reading.",
    "src": "From Oil market surplus or deficit next year › Questions people ask · FinLit"
   }
  ],
@@ -130,11 +136,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on the oil market balance.",
-   "body_html": "<details class=\"kd-dd\" open><summary>Do the IEA, OPEC and EIA expect a surplus or deficit in the oil market next year?</summary><div><p>The US EIA projects a surplus in 2027: world production of 108.2 million barrels a day against consumption of 104.4 million, 3.8 million more, after a deficit of 0.6 million in 2026. It sees inventories building by 3.4 million barrels a day in the first half of 2027 and Brent averaging $85 a barrel (Short-Term Energy Outlook, 8 Dec 2026; next on 12 Jan 2027). FinLit doesn't quote the IEA's or OPEC's monthly reports. These are the EIA's projections, not FinLit's.</p></div></details><details class=\"kd-dd\"><summary>What does an oil surplus or deficit mean?</summary><div><p>A surplus means the world produces more oil than it uses over a period, so stocks held in tanks and at sea rise (a stock build); a deficit means it uses more than it produces, so stocks fall (a draw). Agencies give it in million barrels a day. Rising stocks tend to weigh on prices, falling stocks to support them.</p></div></details><details class=\"kd-dd\"><summary>What is the difference between Brent and WTI, and why does the spread change?</summary><div><p>Brent is crude oil from the North Sea, the price benchmark for much of the oil traded worldwide; WTI (West Texas Intermediate) is US crude priced at Cushing, Oklahoma. The gap between them, the spread, changes with the cost of moving US oil to the coast and abroad, with how much the US produces and stores, and with events that hit one region's supply more than the other's. The EIA's Short-Term Energy Outlook of 8 Dec 2026 projects Brent. What to watch: US crude stocks and export volumes, which move WTI against Brent.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>Do the IEA, OPEC and EIA expect a surplus or deficit in the oil market next year?</summary><div><p>The US EIA projects a surplus in 2027: world production of 108.2 million barrels a day against consumption of 104.4 million, 3.8 million more, after a deficit of 0.6 million in 2026. It sees inventories building by 3.4 million barrels a day in the first half of 2027 and Brent averaging $85 a barrel (Short-Term Energy Outlook, 8 Dec 2026; next on 12 Jan 2027). FinLit doesn't quote the IEA's or OPEC's monthly reports. These are the EIA's projections, not FinLit's.</p></div></details><details class=\"kd-dd\"><summary>What does an oil surplus or deficit mean?</summary><div><p>A surplus means the world produces more oil than it uses over a period, so stocks held in tanks and at sea rise (a stock build); a deficit means it uses more than it produces, so stocks fall (a draw). Agencies give it in million barrels a day. Rising stocks tend to weigh on prices, falling stocks to support them.</p></div></details><details class=\"kd-dd\"><summary>What is the difference between Brent and WTI, and why does the spread change?</summary><div><p>Brent is crude oil from the North Sea, the price benchmark for much of the oil traded worldwide; WTI (West Texas Intermediate) is US crude priced at Cushing, Oklahoma. The gap between them, the spread, changes with the cost of moving US oil to the coast and abroad, with how much the US produces and stores, and with events that hit one region's supply more than the other's. The EIA's Short-Term Energy Outlook of 8 Dec 2026 projects Brent. What to watch: US crude stocks and export volumes, which move WTI against Brent.</p></div></details><details class=\"kd-dd\"><summary>What is driving LNG and natural gas prices in Asia?</summary><div><p>Asian LNG prices follow the oil price that many long-term contracts are linked to, competition for spot cargoes among Asian and European buyers, winter weather and shipping routes; FinLit shows no Asian LNG price, so it gives no current reading. Much LNG is sold under long-term contracts priced as a share of crude oil, so a rise in crude feeds through to them, often with a delay; spot cargoes go to the highest bidder, so a cold North Asian winter or a European rush to refill gas storage lifts spot prices. Routes matter too: Gulf LNG for India passes through the Strait of Hormuz, where tracked cargo traffic was nil on 3–5 Dec 2026 and the JMIC rated the threat Severe, FinLit's West Asia, Hormuz and shipping risk page records. In India, imported LNG competes with domestic gas, some of it priced by a government formula with a ceiling, FinLit's Gas industry page explains. What to watch: crude prices, North Asian weather and Hormuz shipping.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 273
+   "words": 448
   },
   {
    "no": 7,
