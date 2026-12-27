@@ -1075,6 +1075,10 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             gone = await listing_trading.status(app.state.store.pool, symbol)
             if gone:    # task #789: a listing that no longer trades says so on its page, with since when and why (absent for one that trades)
                 facts["notTrading"] = gone
+            from . import bsefilings
+            bse = (await bsefilings.for_symbols(app.state.store.pool, [symbol])).get(symbol)
+            if bse:     # task #946: a company listed only on BSE: up to which day its BSE filings are held (absent for one on NSE)
+                facts["bseFilings"] = bse
             body = jsonx.dumps(facts)
             try:
                 await redis.set(key, body, ex=1800)

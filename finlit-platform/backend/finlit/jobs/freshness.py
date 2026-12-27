@@ -447,6 +447,17 @@ def judge_weekly(key: str, label: str, jobs: List[str], newest: Any, today: date
     return ds
 
 
+def judge_bse_filings(m: Dict[str, Any], today: date) -> Dataset:
+    """Task #946: the filings of BSE-only companies, from the row the filing check keeps. No owning job: no run of ours brings what the source lacks, so
+    nothing is forced; stale alerts the team once and shows on the status page until they arrive again."""
+    from ..bsefilings import alarm_text
+    n = int(m.get("missingDays") or 0)
+    ds = Dataset("bse_filings", "Filings of BSE-only companies", [], expected=m.get("checkedTo"), actual=m.get("heldUntil"), lag=n, lagUnit="trading days")
+    ds.status = "stale" if m.get("state") == "missing" else "late" if n else "fresh"
+    ds.detail = alarm_text(m) or "the newest trading day with BSE-only filings beside NSE's"
+    return ds
+
+
 FUND_HOUSE_STALE_DAYS = 10    # a house's month is due by the 10th of the next month (SEBI); HDFC's factsheet comes two to three weeks after the month end
 
 
@@ -575,6 +586,7 @@ async def gather(store: Any, now: datetime) -> Dict[str, Any]:
         f["closes_day"] = await _one(conn, "WITH c AS (SELECT day, count(*) AS n FROM daily_candles WHERE day >= current_date - 21 GROUP BY day) "
                                            "SELECT max(day) FROM c WHERE n >= 0.9 * (SELECT max(n) FROM c)")
         f["news_newest"] = await _one(conn, "SELECT max(item_date) FROM feed_items WHERE kind = 'news'")
+        f["bse_filings"] = await _one(conn, "SELECT body FROM flows_meta WHERE key = 'bse-filings:held'")     # task #946 (finlit/bsefilings.py)
         f["leadership"] = await _one(conn, "SELECT max(as_of) FROM leadership")
         f["ownership_built"] = None     # the last COMPLETED run of the ownership job (an idle night changes no row, so row dates would look late)
         raw = await _one(conn, "SELECT value FROM mf_meta WHERE key = 'run:refresh-ownership'")
@@ -723,6 +735,10 @@ def evaluate_facts(f: Dict[str, Any], now: datetime, credentials: Optional[List[
     ds.append(judge_session("ready_lists", "Ready-made screens", ["presets", "candles"], f.get("lists_day"), exp, now, 8.0, 16.0,
                             "the close every ready-made list is built on"))
     ds.append(judge_weekly("news", "News and filings", ["calendars"], f.get("news_newest"), today, 3, 6))
+    bse = f.get("bse_filings")
+    bse = json.loads(bse) if isinstance(bse, str) else bse
+    if bse and bse.get("state") in ("missing", "arriving"):
+        ds.append(judge_bse_filings(bse, today))
     ds.append(judge_weekly("leadership", "Leadership labels", ["leadership"], f.get("leadership"), today, 9, 14))
     if f.get("ownership_built") is not None:
         ds.append(judge_age("ownership", "Ownership insights", ["ownership-insights"], f.get("ownership_built"), now, 40.0, 96.0))
