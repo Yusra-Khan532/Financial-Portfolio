@@ -37,3 +37,12 @@ def test_every_company_has_its_own_pe_and_the_ownership_of_24_dec_stays():
     assert f["refreshed"]["ownership"] == "2026-12-24T07:58:12+00:00"
     t = re.sub(r"\s+×", "×", " ".join(_text().split()))   # a live figure's span leaves a space before ×
     assert "Titagarh Rail Systems traded at 43.5×, Jupiter Wagons at 51.1× and Oriental Rail Infrastructure at 14.4×" in t
+
+
+def test_one_source_for_all_three_and_no_internal_names():
+    """Coordinator, 27 Dec 2026: all three companies' quarters are held, so no sentence says only one is; 'the team's pack' means nothing to a
+    reader (the analyst page of 11 Dec 2026 is named as FinLit's sub-industry page); Jupiter Wagons' two profit figures stand once, with one note."""
+    t = " ".join(_text().split())
+    assert "Only Oriental Rail" not in t and "as reported in their filings" not in t
+    assert "pack" not in t.replace("packaging", "").replace("packed", "")
+    assert t.count("₹46.2 Cr") == 1 and "FinLit has not read that filing's text, so the basis of the difference is not known here" in t
