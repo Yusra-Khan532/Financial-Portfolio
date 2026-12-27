@@ -79,8 +79,10 @@ def test_the_three_reports_say_what_the_filings_say():
     nbfc, hfc, fin = _text(NBFC), _text(HFC), _text(FIN)
     assert "Cholamandalam held 20.62%, SBFC Finance 31.27%" in nbfc and "Cholamandalam held 30%" not in nbfc
     assert "read only 44 of its 6,660 cells" in nbfc
-    assert "liquidity coverage ratio of 30%" not in hfc and "FinLit does not hold any of them yet; every cell is blank with its reason" in hfc and "holds none of its 450 cells" in hfc
-    assert "seven of its 566 companies, 68 of its 16,980 cells" in fin and "the seven lenders" in fin
+    assert "liquidity coverage ratio of 30%" not in hfc and "holds none of its 450 cells" in hfc
+    # The balance sheet section says what a reader can use; the counts are in Method (coordinator, 27 Dec 2026)
+    assert "This report gives no table of these ratios company by company." in hfc and "every cell is blank with its reason" not in hfc
+    assert "The first table gives seven lenders' own ratios" in fin and "68 of its 16,980 cells" in fin and "seven of its 566 companies" not in fin
     row = re.search(r"Cholamandalam Investment &amp; Finance\s+3\.25%\s+1\.8%\s+(\S+)", fin) or re.search(r"Cholamandalam Investment & Finance\s+3\.25%\s+1\.8%\s+(\S+)", fin)
     assert row and row.group(1) == "20.62%"
     assert not re.search(r"Sammaan Capital\s+–\s+–\s+–\s+–\s+30%", fin)
@@ -105,6 +107,7 @@ def test_the_general_insurance_report_no_longer_gives_niva_bupas_return_on_net_w
     gi = _text(GI)
     assert "return on net worth (1.19%, 3.05%)" not in gi
     assert "Go Digit's expense of management ratio (41.6%, 43.4%, 41.9%, 39%) and Niva Bupa's net commission ratio (19.3%, 17.98%)" in gi
-    assert "The registry holds 39 of the 270 cells it tracks" in gi
+    assert "The registry holds 39 of the 270 cells it tracks for the six companies" in gi
+    assert "The table gives the ratios held for four of the" in gi
     cov = json.loads((FACTS / f"{GI}.json").read_text(encoding="utf-8"))["kpis"]["coverage"]
     assert (cov["filled"], cov["companiesWithAValue"]) == (39, 4)
