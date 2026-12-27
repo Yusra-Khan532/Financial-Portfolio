@@ -53,7 +53,7 @@ def when(period: str) -> Optional[str]:
     phrases do not know: no phrase is offered for it."""
     p = " ".join(str(period or "").split())
     if re.fullmatch(rf"(?:{_MON}) (?:19|20)\d\d(?: quarter)?", p):
-        return f"in the {p.removesuffix(' quarter')} quarter"
+        return f"in the quarter ended {p.removesuffix(' quarter')}"          # "the Sep 2026 quarter" reads like a month (B7)
     if re.fullmatch(rf"(?:{_MON})[\u2013-](?:{_MON}) (?:19|20)\d\d", p):
         return f"in the {p} quarter"
     if re.fullmatch(r"FY\d{2}", p):
@@ -137,6 +137,11 @@ class _Maker:
         subj = doc.get("subject") or {}
         self.one = subj.get("kind") == "company"
         self.out: Dict[str, Offer] = {}
+        # the basis is said once, in the scope line, when every figure has the same one (B7: "consolidated" in every phrase is noise); in
+        # each phrase otherwise
+        bases = {c.get("basis") for c in self.cells.values() if isinstance(c, dict)} - {None}
+        scope = " ".join(str(b.get("text") or "") for b in doc.get("blocks") or [] if b.get("kind") == "scope")
+        self.say_basis = not (len(bases) == 1 and next(iter(bases)) in scope)
 
     def name(self, base: str) -> Optional[str]:
         m = _measure(base)
@@ -150,7 +155,7 @@ class _Maker:
             return None
         c = next((self.cells[f"{base}.{w}"] for w in ("now", "y", "then") if f"{base}.{w}" in self.cells), None)
         basis = (c or {}).get("basis")
-        n = f"{basis} {n}" if basis in D.BASES else n
+        n = f"{basis} {n}" if basis in D.BASES and self.say_basis else n
         k = _company_key(base)
         if k:
             co = self.who.get(k)
@@ -285,7 +290,7 @@ class _Maker:
             if not n or not at or op in ("difference", "change", "rest", "sum", "times") and not LEVELS.match(w):
                 continue
             basis = cs[0].get("basis")
-            n = f"{basis} {n}" if basis in D.BASES else n
+            n = f"{basis} {n}" if basis in D.BASES and self.say_basis else n
             if op == "growth" or (op == "size" and False):
                 parts = []
                 for k in keys:

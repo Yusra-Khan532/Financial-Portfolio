@@ -58,8 +58,9 @@ def test_every_phrase_of_an_example_document_is_right(name, doc):
         assert not re.search(r"\d", re.sub(r"\b(?:FY\d{2}|(?:19|20)\d\d)\b", "", rest)), (slot, text, rest)
         main = cells[o.cells[0]]
         basis = main.get("basis") or next((cells[i].get("basis") for i in (main.get("derived") or {}).get("inputs") or [] if i in cells), None)
-        if basis in D.BASES:
-            assert basis in text, (slot, text)
+        if basis in D.BASES:                        # in the phrase, or once in the scope line when every figure has it
+            scope = " ".join(b.get("text", "") for b in out["blocks"] if b["kind"] == "scope")
+            assert basis in text or (basis in scope and {c.get("basis") for c in cells.values()} - {None} == {basis}), (slot, text)
         got = S.when(str(main["period"]).split(" against ")[0])
         if got and o.kind != "pair":
             assert got.split(" ", 1)[1].split(",")[0] in text or o.kind in ("times",), (slot, text)
@@ -94,11 +95,11 @@ def _loss_doc(now, then):
 
 
 @pytest.mark.parametrize("now,then,says", [
-    (-50.0, -80.0, "standalone net loss narrowed to ₹50 crore in the Sep 2026 quarter from ₹80 crore in the Sep 2025 quarter"),
-    (-80.0, -50.0, "standalone net loss widened to ₹80 crore in the Sep 2026 quarter from ₹50 crore in the Sep 2025 quarter"),
-    (-50.0, 80.0, "standalone net profit turned to a loss of ₹50 crore in the Sep 2026 quarter from a profit of ₹80 crore in the Sep 2025 quarter"),
-    (50.0, -80.0, "standalone net profit turned to a profit of ₹50 crore in the Sep 2026 quarter from a loss of ₹80 crore in the Sep 2025 quarter"),
-    (120.0, 100.0, "standalone net profit rose 20.0% to ₹120 crore in the Sep 2026 quarter from ₹100 crore in the Sep 2025 quarter"),
+    (-50.0, -80.0, "standalone net loss narrowed to ₹50 crore in the quarter ended Sep 2026 from ₹80 crore in the quarter ended Sep 2025"),
+    (-80.0, -50.0, "standalone net loss widened to ₹80 crore in the quarter ended Sep 2026 from ₹50 crore in the quarter ended Sep 2025"),
+    (-50.0, 80.0, "standalone net profit turned to a loss of ₹50 crore in the quarter ended Sep 2026 from a profit of ₹80 crore in the quarter ended Sep 2025"),
+    (50.0, -80.0, "standalone net profit turned to a profit of ₹50 crore in the quarter ended Sep 2026 from a loss of ₹80 crore in the quarter ended Sep 2025"),
+    (120.0, 100.0, "standalone net profit rose 20.0% to ₹120 crore in the quarter ended Sep 2026 from ₹100 crore in the quarter ended Sep 2025"),
 ])
 def test_a_loss_is_said_as_a_loss_and_a_profit_as_a_profit(now, then, says):
     out, offers = S.offers(_loss_doc(now, then))
@@ -117,12 +118,12 @@ def test_a_pair_needs_the_same_basis_and_every_company():
                     {"kind": "sources", "items": [{"id": "s1", "name": "x", "link": "/stocks/A"}]}]}
     out, offers = S.offers(d)
     assert "f:pair.rev.now" not in offers and "f:pair.exc.now" not in offers and "f:pair.op.now" not in offers
-    assert S.render(out, offers["f:pair.np.now"]) == "consolidated net profit was ₹10 crore at Alpha and ₹9 crore at Beta in the Sep 2026 quarter"
-    assert S.render(out, offers["f:a.rev.now"]) == "Alpha's consolidated revenue was ₹100 crore in the Sep 2026 quarter"
+    assert S.render(out, offers["f:pair.np.now"]) == "consolidated net profit was ₹10 crore at Alpha and ₹9 crore at Beta in the quarter ended Sep 2026"
+    assert S.render(out, offers["f:a.rev.now"]) == "Alpha's consolidated revenue was ₹100 crore in the quarter ended Sep 2026"
 
 
 def test_periods_are_said_only_where_they_are_known():
-    assert S.when("Sep 2026") == "in the Sep 2026 quarter" and S.when("FY26") == "in FY26" and S.when("last 12 months") == "over the last 12 months"
+    assert S.when("Sep 2026") == "in the quarter ended Sep 2026" and S.when("FY26") == "in FY26" and S.when("last 12 months") == "over the last 12 months"
     assert S.when("Dec 2025 to Sep 2026") == "from Dec 2025 to Sep 2026" and S.when("a year before Jul\u2013Sep 2026") is None
 
 
