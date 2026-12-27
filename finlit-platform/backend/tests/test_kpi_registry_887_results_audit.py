@@ -175,9 +175,38 @@ def test_a_real_3_mt_and_a_real_400_stores_are_read():
 H6 = "Particulars Quarter ended Half year ended Year ended\n30.09.2026 30.06.2026 30.09.2025 30.09.2026 30.09.2025 31.03.2026\n"
 
 
+def test_a_row_whose_columns_of_one_date_disagree_keeps_only_the_proven_column():
+    # the half-year column repeats Q2 FY27's 3.1 (proven); the year-earlier columns disagree (NA against 5.0) and Q1 FY27 has no partner
+    got, checks = _got(BR.read, H6 + "Gross NPA Ratio 3.1% 5.0% NA 3.1% 5.0% NA\n")
+    assert got == {("gnpa", "Q2 FY27"): 3.1} and checks.get("gnpa: columns of one date disagree") == 1
+    got, _ = _got(BR.read, H6 + "Net NPA Ratio 0.9% 1.4% NA 0.9% 1.4% NA\n")
+    assert got == {("nnpa", "Q2 FY27"): 0.9}
+    # LCR is an average over the period: its half-year figure may differ, and the row reads whole
+    got, _ = _got(NR.read, H6 + "Liquidity Coverage Ratio (as per RBI guidelines) (refer note x) 287% 281% 346% 267% 346% 224%\n")
+    assert got == {("lcr", "Q2 FY27"): 287.0, ("lcr", "Q1 FY27"): 281.0, ("lcr", "Q2 FY26"): 346.0}
+    # a figure in the label ("Stage 3") is not the row's first figure
+    got, _ = _got(NR.read, H6 + "F Net NPA to Advances net of Stage 3 Provision Ratio (B/D) 2.85% 2.36% 3.07% 2.85% 3.07% 4.12%\n")
+    assert got == {("nnpa", "Q2 FY27"): 2.85, ("nnpa", "Q1 FY27"): 2.36, ("nnpa", "Q2 FY26"): 3.07}
+
+
+def test_the_coordinators_rows_with_words_after_the_figures_still_read():
+    for line, kpi, want in [("Provision Coverage Ratio 65.1 66.2 60.5 65.1 60.5 64.0 excluding technical write-offs", "pcr", 65.1),
+                            ("CRAR 12.1% 12.4% 11.9% 12.1% 11.9% 12.2% as per RBI norms", "car", 12.1),
+                            ("Capital Adequacy Ratio 20.62 21.1 19.5 20.62 19.5 20.0 including interim profit", "car", 20.62)]:
+        got, checks = _got(NR.read, H6 + line + "\n")
+        assert got.get((kpi, "Q2 FY27")) == want, (line, got, checks)
+
+
+def test_a_count_the_label_follows_is_not_a_list_number_and_a_part_of_the_bank_is_never_the_bank():
+    from finlit.kpireg import deck_results as DR
+    vals, _ = DR.read_pharma(["120 ANDAs & 12 NDAs pending approval with USFDA"], F)
+    assert any(v["kpi"] == "anda_pending" and v["value"] == 120 for v in vals), vals
+    from finlit.kpireg import bank_deck as BD
+    vals, _ = BD.read(["3yr CAGR FY23-26: Domestic Deposits – 8.2%; CASA Domestic – 8.9%; Overseas Deposits – 38.6%."], F)
+    assert not any(v["kpi"] == "casa" for v in vals), vals
+
+
 @pytest.mark.parametrize("fn,line,kpi", [
-    (BR.read, "Gross NPA Ratio 3.1% 5.0% NA 3.1% 5.0% NA", "gnpa"),
-    (BR.read, "Net NPA Ratio 0.9% 1.4% NA 0.9% 1.4% NA", "nnpa"),
     (BR.read, "Capital Adequacy Ratio (Refer Note 9) 17.0SU/u 17.4411/ 17.21% 17.05% 17.21% 17.30%", "car"),
     (IR.read, "Conservation Ratio Participating Life- Individual & group 81.4% 85.5% 85.9% 83.0% 85.5% 84.6%", "conservation"),
     (IR.read, "Conservation Ratio Non Participating Life 88.0% 87.1% 86.0% 87.5% 86.2% 86.9%", "conservation"),
@@ -198,3 +227,13 @@ def test_the_table_rows_that_agree_still_read_and_a_negative_ratio_keeps_its_sig
     assert got[("ronw", "Q2 FY27")] == -3.05 and got[("ronw", "Q1 FY27")] == -1.19
     assert BR._columns_disagree([date(2026, 9, 30), date(2025, 9, 30), date(2026, 9, 30)], [(1.0, True), (2.0, True), (1.0, True)]) is False
     assert BR._columns_disagree([date(2026, 9, 30), date(2026, 9, 30)], [(1.0, True), (None, False)]) is True
+
+
+def test_the_sources_entries_name_each_cells_document():
+    block = {"industry": "Banks", "symbol": "ZZBANK", "company": {"name": "ZZ Bank", "kpis": {
+        "gnpa": [_cell(document={"kind": "Results filing", "filed": "2026-10-24", "page": 15, "link": "https://x/r.pdf"})],
+        "nnpa": [_cell(kpi="nnpa", value=0.4, valueText="0.40%", document={"kind": "Results filing", "filed": "2026-10-24", "page": 15,
+                                                                         "link": "https://x/r.pdf"})]}}}
+    src = S.lender_sources(block)
+    assert src == {"https://x/r.pdf#page=15": {"id": "s1", "name": "ZZ Bank, results filing", "date": "2026-10-24", "page": 15,
+                                               "link": "https://x/r.pdf", "kind": "Results filing"}}

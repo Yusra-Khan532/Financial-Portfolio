@@ -288,14 +288,28 @@ _ROW_WORDS = re.compile(r"\b(?:times|crores?|cr|lakhs?|rs|inr|basel|iii?|ii|annu
 _ORDINAL = re.compile(r"\b\d{1,3}(?:st|nd|rd|th)\b", re.I)     # "13th month", "61st month": a count in words, never a column's figure
 
 
-def _sentence(rest: str) -> bool:
-    """Whether the text after a label (its dates and ordinals already taken out) is a sentence, not a row of figures: a word of three letters
-    or more, other than the words a row may carry, after its first figure ("was 303.84% as on"; "month and month were 67.58% and 48.33%").
-    Words before the first figure are the label running on ("to required solvency margin ratio 196% ..."). Pure: tested."""
-    m = re.search(r"\(?-?\d", rest or "")
-    if not m:
+_SAID = re.compile(r"\b(?:was|were|is|are|stood|stands)(?:\s+at)?\s*[:,]?\s*$", re.I)
+
+
+def _sentence(rest: str, ncols: Optional[int] = None) -> bool:
+    """Whether the text after a label (its dates and ordinals already taken out) is a sentence, not a row of figures (the coordinator's rule,
+    27 Dec 2026): a word of three letters or more, other than the words a row may carry, BETWEEN two figures ("month and month were 67.58% and
+    48.33%"); or "was", "were", "is", "stood at" right before the first figure ("Ratio was 303.84%"); or words after the last figure when the
+    figures are not exactly one per column. Words after the last figure of a full row ("65.1 66.2 excluding technical write-offs", "12.1%
+    12.4% as per RBI norms") and words before the first figure (the label running on) leave it a row. Pure: tested."""
+    text = rest or ""
+    nums = list(re.finditer(r"\(?-?\d[\d,]*(?:\.\d+)?\)?%?", text))
+    if not nums:
         return False
-    return bool(re.search(r"[A-Za-z]{3,}", _ROW_WORDS.sub(" ", rest[m.start():])))
+    if ncols and len(nums) > ncols:
+        nums = nums[-ncols:]                 # a figure in the label ("Stage 3", "CET 1") before the row's own
+    if _SAID.search(text[:nums[0].start()]):
+        return True
+    for a, b in zip(nums, nums[1:]):
+        if re.search(r"[A-Za-z]{3,}", _ROW_WORDS.sub(" ", text[a.end():b.start()])):
+            return True
+    after = _ROW_WORDS.sub(" ", text[nums[-1].end():])
+    return bool(re.search(r"[A-Za-z]{3,}", after)) and (ncols is None or len(nums) != ncols)
 
 
 def fit(vals: List[Tuple[Optional[float], bool]], ncols: int, head: str) -> Tuple[Optional[List[Tuple[Optional[float], bool]]], str]:
@@ -339,24 +353,30 @@ Label = Tuple[str, "re.Pattern[str]", float, float]
 # a ratio at the end of a period (NPA, capital, coverage, solvency): two columns of one date must give one figure ("H1 FY27" is "Q2 FY27"'s
 # quarter end); when they disagree the columns are not the head's, and nothing is read (the table-row audit, 27 Dec 2026: "3.1% 5.0% NA 3.1%
 # 5.0% NA", whose second column was the year-earlier quarter's)
-POINT_IN_TIME = {"gnpa", "nnpa", "car", "cet1", "pcr", "lcr", "debt_equity", "solvency", "stage1_pct", "stage2_pct", "ecl_pct"}
+POINT_IN_TIME = {"gnpa", "nnpa", "car", "cet1", "pcr", "debt_equity", "solvency", "stage1_pct", "stage2_pct", "ecl_pct"}   # not LCR: an average
+_HALF = re.compile(r"half[-\s]*year|six\s+months|\bh1\b|nine\s+months|\b9m\b", re.I)   # the head names a half-year (or nine-month) column
 # a figure the scan glued to letters ("17.0SU/u", "17.4411/"): not a figure the filing printed
 _GARBLED = re.compile(r"\d[A-Z]|\d\.\d{4,}|\d/(?!\d)(?!o)(?!a)")
 
 
+def _columns_proven(cols: Sequence[Optional[date]], vals: Sequence[Tuple[Optional[float], bool]]) -> Optional[List[bool]]:
+    """None when no two columns of one date disagree; else, per column, whether a column of the same date gives the same figure (only those
+    are kept: "3.1% 5.0% NA 3.1% 5.0% NA" keeps 3.1 for the quarter its half-year column repeats). Pure: tested."""
+    by: Dict[date, List[Optional[float]]] = {}
+    for end, (v, _) in zip(cols, vals):
+        if end is not None:
+            by.setdefault(end, []).append(v)
+
+    def agree(xs: List[Optional[float]]) -> bool:
+        return all((x is None) == (xs[0] is None) and (x is None or abs(x - xs[0]) <= 1e-9) for x in xs)
+    if all(agree(xs) for xs in by.values()):
+        return None
+    return [end is not None and len(by[end]) > 1 and agree(by[end]) and v is not None for end, (v, _) in zip(cols, vals)]
+
+
 def _columns_disagree(cols: Sequence[Optional[date]], vals: Sequence[Tuple[Optional[float], bool]]) -> bool:
     """Whether two columns of the same date give different figures (a blank against a figure counts). Pure: tested."""
-    seen: Dict[date, Optional[float]] = {}
-    for end, (v, _) in zip(cols, vals):
-        if end is None:
-            continue
-        if end not in seen:
-            seen[end] = v
-            continue
-        a = seen[end]
-        if (a is None) != (v is None) or (a is not None and v is not None and abs(a - v) > 1e-9):
-            return True
-    return False
+    return _columns_proven(cols, vals) is not None
 
 
 def read_table(pages: Sequence[Any], filed: Optional[date], labels: Sequence[Label], pairs: Sequence[Tuple[str, str]] = (),
@@ -400,7 +420,7 @@ def read_table(pages: Sequence[Any], filed: Optional[date], labels: Sequence[Lab
                 if not m or (skip and skip(kpi, ln, (m, mode))):
                     continue
                 rest = _ORDINAL.sub(" ", _DATE_IN_LINE.sub(" ", _wordless(ln[m.end():])))
-                if _sentence(rest):
+                if _sentence(rest, len(cols)):
                     drop(f"{kpi}: a sentence, not a row")
                     break
                 if _GARBLED.search(rest):
@@ -413,9 +433,10 @@ def read_table(pages: Sequence[Any], filed: Optional[date], labels: Sequence[Lab
                 if vals is None:
                     drop(f"{kpi}: {why}")
                     break
-                if kpi in POINT_IN_TIME and _columns_disagree(cols, vals):
+                proven = _columns_proven(cols, vals) if kpi in POINT_IN_TIME and _HALF.search(head[:1500]) else None
+                if proven is not None:
                     drop(f"{kpi}: columns of one date disagree")
-                    break
+                    vals = [(v, pct) if ok else (None, pct) for (v, pct), ok in zip(vals, proven)]
                 for end, (v, pct) in zip(cols[:3], vals[:3]):
                     if v is None:
                         continue

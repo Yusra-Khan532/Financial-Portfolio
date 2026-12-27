@@ -52,7 +52,10 @@ SPECS: Tuple[Spec, ...] = (
     Spec("roa", _p(r"(?:return\s+on\s+(?:average\s+)?(?:total\s+)?assets|\broaa?\b)" + _Q), "%", -5.0, 5.0, skip=_p(_AHEAD)),
     Spec("roe", _p(r"(?:return\s+on\s+(?:average\s+)?equity|\bro(?:a)?e\b)" + _Q), "%", -40.0, 45.0, skip=_p(r"tangible|\brotce\b|" + _AHEAD)),
 )
-SPECS = tuple(replace(x, lead=LEAD) for x in SPECS)      # every bank label: the whole bank's own line only
+# a part of the bank, wherever it is named on the line ("CASA Domestic", "NIM - Overseas"): never the whole bank's figure (the results-filing
+# audit, 27 Dec 2026: UCO Bank's "CASA Domestic – 8.9%", a growth rate)
+_PART = r"\bdomestic\b|\boverseas\b|\bforeign\s+offices?\b|\binternational\s+(?:operations|business|book)\b"
+SPECS = tuple(replace(x, lead=LEAD, skip=_p((x.skip.pattern + "|" if x.skip else "") + _PART)) for x in SPECS)      # every bank label: the whole bank's own line only
 LABELS = labels(SPECS)
 
 

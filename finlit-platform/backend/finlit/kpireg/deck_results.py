@@ -71,7 +71,8 @@ _VAGUE = re.compile(r"\baverage\b|\bavg\b|\bmonthly\b|\bper\s+month\b|\bover\s+\
 # Inc.", "... Private Limited") is never a count; a date that is not the quarter's end ("as on March" in a September quarter's filing) is
 # another period
 _BOUND = re.compile(r"[<>≥≤]\s*\d|\d\s*\+(?![\d(])|\d\s*k\b", re.I)      # ">100k", "1,800+": a bound, never the figure
-_LIST_NO = re.compile(r"^\s*\(?\d{1,3}\s*[.)]?\s+(?=[A-Z(])")
+_LIST_NO = re.compile(r"^\s*\(?\d{1,3}\s*[.)]\s+(?=[A-Z(])")             # "3. The ...", "2) The ...": always a list number
+_BARE_NO = re.compile(r"^\s*\d{1,3}\s+(?=[A-Z])")                          # "47 Pearl Cargo ...": one unless the label follows it
 _DURATION = re.compile(r"\b\d{1,3}\s+(?:months?|years?|weeks?|days?|hours?)\b", re.I)
 _COMPANY = re.compile(r"\b(?:inc|llc|ltd|limited|pvt|private|plc|gmbh|corp)\b\.?", re.I)
 _AS_ON = re.compile(r"\bas\s+(?:on|at|of)\s+(?:\d{1,2}(?:st|nd|rd|th)?\s+)?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)", re.I)
@@ -84,6 +85,19 @@ def _only_bracketed(text: str, spec: "Spec") -> bool:
     plain = _PERIODS.sub(" ", spec.label.sub(" ", text))
     outside = re.sub(r"\([^()]*\)", " ", plain)
     return bool(re.search(r"\(\s*[^()]*\d[^()]*\)", plain)) and not re.search(r"\d", outside)
+
+
+def _list_number(text: str, spec: "Spec") -> Optional["re.Match[str]"]:
+    """A list or note number opening a line ("3. The ...", "47 Pearl Cargo ..."), or None; a bare number the label follows at once is the
+    measure's own count ("120 ANDAs ... pending"), not a list number. Pure."""
+    m = _LIST_NO.match(text)
+    if m:
+        return m
+    m = _BARE_NO.match(text)
+    if m:
+        k = spec.label.search(text)
+        return None if k and k.start() == m.end() else m
+    return None
 
 
 def _sentence_doubt(text: str, own_q: Optional[date]) -> str:
@@ -420,7 +434,8 @@ def read_deck(pages: Sequence[Any], filed: Optional[date], specs: Sequence[Spec]
                     break
                 text = ln if row_form else next((s for s in _sentences(ln) if (k := spec.label.search(s)) and lead_ok(spec, s[:k.start()])), ln)
                 rest = spec.label.sub(" ", text)          # the label's own words ("Average ticket price", "Cumulative ANDAs") are the measure
-                if not row_form and (_VAGUE.search(rest) or (not spec.cumulative and _CUMULATIVE.search(rest))):
+                whole = spec.label.sub(" ", ln)          # the whole line: a sentence split on ";" must not hide its "CAGR" or "average"
+                if not row_form and (_VAGUE.search(rest) or _VAGUE.search(whole) or (not spec.cumulative and _CUMULATIVE.search(rest))):
                     drop(f"{spec.kpi}: not the quarter's own figure")
                     break
                 if bps and not row_form:
@@ -429,7 +444,9 @@ def read_deck(pages: Sequence[Any], filed: Optional[date], specs: Sequence[Spec]
                 if not row_form and (doubt := _sentence_doubt(text, own_q)):
                     drop(f"{spec.kpi}: {doubt}")
                     break
-                vals = row_vals if row_form else tokens_pct(_PERIODS.sub(" ", _DURATION.sub(" ", spec.label.sub(" ", _LIST_NO.sub(" ", text, count=1)))))
+                lead = _list_number(text, spec)
+                body = text[lead.end():] if lead else text
+                vals = row_vals if row_form else tokens_pct(_PERIODS.sub(" ", _DURATION.sub(" ", spec.label.sub(" ", body))))
                 vals = [x for x in vals if x[0] is not None]
                 if not row_form and vals and _only_bracketed(text, spec):
                     drop(f"{spec.kpi}: a figure in brackets")

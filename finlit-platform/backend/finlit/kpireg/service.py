@@ -532,6 +532,22 @@ def lender_answer_cells(block: Dict[str, Any]) -> Dict[str, Dict[str, Dict[str, 
     return out
 
 
+def lender_sources(block: Dict[str, Any], name: Optional[str] = None) -> Dict[str, Dict[str, Any]]:
+    """The answer doc's sources entries ({id, name, date, page, link, kind}) for a lender's cells, keyed by each cell's `source`, so a cell's
+    source can be replaced by its entry's id. Pure: tested."""
+    who = name or ((block.get("company") or {}).get("name")) or block.get("symbol") or ""
+    out: Dict[str, Dict[str, Any]] = {}
+    for kpi, by_q in lender_answer_cells(block).items():
+        for cell in by_q.values():
+            if cell["source"] in out:
+                continue
+            doc = next((c.get("document") or {} for c in ((block.get("company") or {}).get("kpis") or {}).get(kpi) or []
+                        if (c.get("period") or c.get("quarter")) == cell["period"]), {})
+            out[cell["source"]] = {"id": f"s{len(out) + 1}", "name": f"{who}, {(doc.get('kind') or 'filing').lower()}".strip(", "),
+                                   "date": doc.get("filed"), "page": doc.get("page"), "link": doc.get("link"), "kind": doc.get("kind")}
+    return out
+
+
 async def lender_cells(conn: Any, symbol: str, today: Optional[date] = None) -> Dict[str, Dict[str, Dict[str, Any]]]:
     """A lender's registry measures as answer-doc cells, by KPI and quarter (the read is company_table's, withdrawals applied)."""
     block = await company_table(conn, symbol, today)

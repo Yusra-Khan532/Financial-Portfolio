@@ -5,6 +5,7 @@ and counted. "Domestic" is its own measure (domestic NIM), never the bank's. CAR
 column ("-17 bps") is a difference, never a level, and never shifts a figure onto the wrong quarter. Made-up lines; no bank's figures."""
 from __future__ import annotations
 
+import re
 from datetime import date
 
 import pytest
@@ -30,7 +31,9 @@ def _kpis(text):
 def test_a_segments_or_a_subsidiarys_line_is_never_the_banks_own(line, kpi):
     got, checks = _kpis(H + line + "\n")
     assert not any(k == kpi for k, _ in got), (line, got)
-    if kpi != "car":                                # "car" in lower case is not the label at all (CAR only in capitals)
+    # "car" in lower case is not the label at all (CAR only in capitals); a part of the bank ("Domestic", "Foreign offices") is skipped
+    # wherever it stands on the line (27 Dec), before the words-before-the-label count
+    if kpi != "car" and not re.search(r"domestic|foreign\s+offices", line, re.I):
         assert checks.get(f"{kpi}: other words before the label") == 1, checks
 
 
