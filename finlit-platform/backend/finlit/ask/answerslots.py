@@ -341,7 +341,10 @@ class _Maker:
             cs = [self.cells[side[k]] for k in keys]
             if len({(c.get("period"), c.get("basis"), c.get("unit")) for c in cs}) != 1 or cs[0].get("unit") == "text":
                 continue
-            if any(not isinstance(c.get("value"), (int, float)) for c in cs) or (m in PROFITS and any(c["value"] < 0 for c in cs)):
+            if any(not isinstance(c.get("value"), (int, float)) for c in cs):
+                continue
+            if m in PROFITS and any(c["value"] < 0 for c in cs):
+                self.loss_pair(m, w, keys, side, cs)
                 continue
             n = self.name(m)
             op = (cs[0].get("derived") or {}).get("op")
@@ -372,6 +375,31 @@ class _Maker:
                 continue
             text = f"{n} {_be(n)} " + _join([f"{{{side[k]}}} at {self.who[k]}" for k in keys]) + f" {at}"
             self.add(f"f:pair.{m}.{w}", "pair", text, [side[k] for k in keys], m)
+
+    def loss_pair(self, m: str, w: str, keys: Sequence[str], side: Dict[str, str], cs: Sequence[Dict[str, Any]]) -> None:
+        """A comparison where a side made a loss: each company's profit or loss as its size, no percentage between them (the coordinator, 27 Dec
+        2026): "Reliance Industries made a net profit of ₹X; Vodafone Idea made a net loss of ₹Z in Q2 FY27". The quarter's level only."""
+        fq = fy_quarter(cs[0].get("period") or "")
+        if w != "now" or (cs[0].get("derived") or {}).get("op") is not None or not fq or m not in LOSS:
+            return
+        basis = cs[0].get("basis")
+        gain, loss = self.name(m), LOSS[m]
+        if not gain:
+            return
+        pre = f"{basis} " if basis in D.BASES and self.say_basis else ""
+        parts, used = [], []
+        for k, c in zip(keys, cs):
+            v = c["value"]
+            if v < 0:
+                size = self.derive(f"{k}.{m}.{w}.size", "size", "the size of the amount", [side[k]], c["unit"], c["period"])
+                parts.append(f"{self.who[k]} made a {pre}{loss} of {{{size}}}")
+                used.append(size)
+            elif v > 0:
+                parts.append(f"{self.who[k]} made a {pre}{gain} of {{{side[k]}}}")
+                used.append(side[k])
+            else:
+                return
+        self.add(f"f:pair.{m}.{w}.short", "pairshort", "; ".join(parts) + f" in {fq}", used, m)
 
 
 def _be(subject: str) -> str:
@@ -503,6 +531,31 @@ WHY_ASKED = re.compile(r"\bwhy\b|\breasons?\b|\bwhat (?:made|makes|drove|drives|
                        r"\b(?:do|did|done|doing|go|went|gone|fare|fared|quarter|results?|perform\w*)\b|\bresults\b", re.I)
 
 
+def _largest_part(doc: Dict[str, Any], first: "Offer") -> str:
+    """The bridge's largest part in the direction the profit moved, as arithmetic: "Higher interest cost took away the most from the profit
+    before tax: {fin.effby}." Only for line one's own company (a single-company document) and a profit line; "" without a bridge."""
+    if first.measure not in PROFITS or first.company and first.slot.startswith(("f:a.", "f:b.", "f:c.")):
+        return ""
+    cells = doc.get("cells") or {}
+    for b in doc.get("blocks") or []:
+        if b.get("kind") != "bridge" or not isinstance((b.get("total") or {}).get("cell"), str):
+            continue
+        total = cells.get(b["total"]["cell"]) or {}
+        t = total.get("value")
+        items = [(cells.get(x.get("cell")) or {}, x) for x in b.get("items") or [] if isinstance(x.get("cell"), str)]
+        items = [(c, x) for c, x in items if isinstance(c.get("value"), (int, float)) and isinstance(t, (int, float)) and t and c["value"] * t > 0]
+        if not items:
+            return ""
+        c, x = max(items, key=lambda cx: abs(cx[0]["value"]))
+        size = x["cell"] + "by" if x["cell"] + "by" in cells else None
+        name = D.said(str(x.get("name") or ""), cells)
+        what = D.said(str(b.get("title") or ""), cells).lower().replace("what moved ", "")
+        if not size or not name or not what.startswith("the "):
+            return ""
+        return f"{name} {'added' if t > 0 else 'took away'} the most {'to' if t > 0 else 'from'} {what}: {{{size}}}."
+    return ""
+
+
 def _without_one_offs(cells: Dict[str, Any], first: "Offer") -> str:
     """What the line led by looks like without the one-off items, when the document holds it (pbx: profit before tax less the exceptional
     items) and it tells a different story: the other direction, a loss that narrowed where it widened, or a move larger or smaller by more
@@ -601,7 +654,8 @@ def compose(doc: Dict[str, Any], written: str, asked: Sequence[str] = (), names:
     if beside:
         text = f"{text} {beside}"
     if not held and WHY_ASKED.search(str(question or "")):          # said only where the question asks why, or how the quarter went
-        text = f"{text} {NO_REASON}"
+        most = _largest_part(full, first)                            # the bridge's arithmetic, never a cause; the no-reason line only without it
+        text = f"{text} {most or NO_REASON}"
     if D.words_in(text, cells) > 45:
         return None, {"why": "line one longer than 45 words"}
     blocks = full["blocks"]

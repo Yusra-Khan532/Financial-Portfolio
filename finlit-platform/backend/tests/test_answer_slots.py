@@ -244,7 +244,9 @@ def test_line_one_is_the_short_figure_with_its_held_reason_then_why_then_the_one
 
 
 def test_no_held_reason_is_said_so():
-    got, _ = S.compose(_titan(reason=False), "{f:np.short}\n{b:table}", question="Why did Titan's profit rise?")
+    bare = _titan(reason=False)
+    bare["blocks"] = [b for b in bare["blocks"] if b["kind"] != "bridge"]
+    got, _ = S.compose(bare, "{f:np.short}\n{b:table}", question="Why did Titan's profit rise?")
     assert _verdict(got).endswith("in Q2 FY27. FinLit holds no stated reason.")
     for q in ("What was Titan's net profit?", "Compare Titan and Kalyan"):         # only where why, or how the quarter went, is asked
         got, _ = S.compose(_titan(reason=False), "{f:np.short}\n{b:table}", question=q)
@@ -313,6 +315,9 @@ def test_a_comparison_s_line_one_says_the_period_once_for_both_companies(path):
     names = [c["label"] for c in next(b for b in doc["blocks"] if b["kind"] == "table")["columns"] if c.get("key") in ("a", "b", "c")]
     for o in shorts:
         text = S.render(full, o)
+        if " made a " in text:                                   # a side made a loss: each one's size, no percentage between them
+            assert text.count(" FY") == 1 and "%" not in text and text.count(" made a ") == len(names), text
+            continue
         assert text.count(" FY") == 1 and text.count(" on the ") == 1 and re.search(r" on the (year|quarter) in Q[1-4] FY\d\d$", text), text
         assert D.words_in(text, full["cells"]) <= 30, text
         verb = None
@@ -339,7 +344,7 @@ def test_a_one_off_that_turns_the_story_is_said_in_line_one_from_the_document_s_
     got, info = S.compose(doc, "{f:np.short}\n{b:table}", S.asked_lines(q), question=q)
     assert got is not None, info
     assert _verdict(got) == ("Net loss widened on the year to ₹5,975 crore in Q2 FY27. Without one-off items, the loss before tax narrowed to "
-                             "₹5,499 crore from ₹5,565 crore. FinLit holds no stated reason.")
+                             "₹5,499 crore from ₹5,565 crore. Higher interest cost took away the most from the profit before tax: ₹567 crore.")
     assert {"pbx.sizenow", "pbx.sizethen"} <= set(D.refs(got["blocks"][0]["text"]))
     got, _ = S.compose(_titan(), "{f:np.short}\n{b:table}")          # no one-off cells held: nothing added
     assert "one-off" not in _verdict(got)
@@ -355,3 +360,28 @@ def test_nothing_the_writer_writes_around_its_slots_reaches_the_answer():
     shown = D.to_text(got).lower()
     for word in ("buy", "upside", "3,400", "25%", "19%", "kalyan", "dips", "soar", "analysts", "10,000", "advice", "great"):
         assert word not in shown, word
+
+
+def test_without_a_held_reason_line_one_gives_the_bridge_s_largest_part_as_arithmetic():
+    doc = _load("results-idea.json")
+    doc["private"] = False
+    q = "How did Vodafone Idea do last quarter?"
+    got, _ = S.compose(doc, "{f:np.short}\n{b:table}", S.asked_lines(q), question=q)
+    assert _verdict(got).endswith("Higher interest cost took away the most from the profit before tax: ₹567 crore.")
+    assert S.NO_REASON not in _verdict(got) and "because" not in _verdict(got)
+    got, _ = S.compose(_titan(reason=False), "{f:np.short}\n{b:table}", question="Why did Titan's profit rise?")
+    assert _verdict(got).endswith("Higher operating profit added the most to the profit before tax: ₹1,109 crore.")
+    d = _titan(reason=False)
+    d["blocks"] = [b for b in d["blocks"] if b["kind"] != "bridge"]
+    got, _ = S.compose(d, "{f:np.short}\n{b:table}", question="Why did Titan's profit rise?")
+    assert _verdict(got).endswith(S.NO_REASON)                       # neither a reason nor a bridge: only then
+
+
+def test_a_comparison_with_a_loss_gives_each_company_s_profit_or_loss_without_a_percentage_between_them():
+    doc = _load("comparison-reliance-itc-idea.json")
+    doc["private"] = False
+    q = "Compare the profits of Reliance, ITC and Vodafone Idea"
+    got, info = S.compose(doc, "{f:pair.np.now.short}\n{b:table}", S.asked_lines(q), question=q)
+    assert got is not None, info
+    assert _verdict(got) == ("Reliance Industries made a net profit of ₹25,548 crore; ITC made a net profit of ₹4,168 crore; Vodafone Idea made "
+                             "a net loss of ₹5,975 crore in Q2 FY27.")
