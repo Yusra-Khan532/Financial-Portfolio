@@ -16,7 +16,7 @@ const FIELDS: Field[] = [
   { key: ["riskometer", "risk"], label: "Riskometer" },
   { key: ["launchDate", "launch", "inceptionDate"], label: "Launch date" },
   { key: ["minInvestment", "minimumInvestment", "minimum"], label: "Minimum investment" },
-  { key: ["trackingError", "tracking_error"], label: "Tracking error", term: "Tracking error", fallback: "How far a fund drifts from the index it follows." },
+  { key: ["trackingError", "tracking_error"], label: "Tracking error", term: "Tracking error", fallback: "How much the gap between the fund's daily returns and its index's moves about, as a yearly figure." },
 ];
 const NOT_IN = "Not in the fund-house disclosures we have read for this ETF";
 

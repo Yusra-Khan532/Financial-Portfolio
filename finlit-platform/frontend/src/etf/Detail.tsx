@@ -150,7 +150,7 @@ export function EtfDetailPage() {
         {head("etf-p-risk")}
         <div className="etf-grid3">
           <div className="card etf-sec">
-            <div className="card-h"><h3>Volatility <GlossInfo name="Volatility" fallback={"How much the price swings, per year. Higher means a bumpier ride."} /></h3><span className="s">last year</span></div>
+            <div className="card-h"><h3>Volatility <GlossInfo name="Volatility" fallback={"How much the price moves from day to day, as a yearly figure. Higher means a bumpier ride."} /></h3><span className="s">last year</span></div>
             {d.risk.vol1y.value == null ? <p className="etf-big"><Blank why={d.risk.vol1y.why ?? "Not enough price history"} /></p> : <p className="etf-big">{pct(d.risk.vol1y.value, 1)}<small> a year</small></p>}
             <p className="etf-say">{volReading(d.risk.vol1y.value) ?? d.risk.vol1y.why}</p>
             {d.risk.vol1y.days != null && <p className="faint etf-small">From {d.risk.vol1y.days} daily price changes. Higher means a bumpier ride.</p>}
