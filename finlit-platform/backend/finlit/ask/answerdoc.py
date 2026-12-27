@@ -5,6 +5,7 @@ figure, table and chart; whoever writes the words writes only words and names a 
            private                                            false only for a document filled from public data alone; true, or not said, for one
                                                               that holds anything of the member's own: no writer is ever asked about it
     cell   {value, unit, period, basis, source, display}     display is made by show() alone, and validate() makes it again to compare
+           short                                              an amount in Rs crore without its unit, for a table whose column names the unit
            derived {formula, op, inputs}                      a figure FinLit worked out: its formula in plain words and its input cells;
                                                               validate() works it out again
     words  a string in which "{cell id}" stands for that cell's display text
@@ -74,7 +75,7 @@ def show(value: Any, unit: str, signed: bool = False, loss: bool = False) -> str
 
 # how a derived cell is worked out from its inputs' values, in order
 OPS: Dict[str, Callable[..., Any]] = {
-    "difference": lambda a, b: a - b, "sum": lambda *v: sum(v), "share": lambda a, b: a / b * 100, "growth": lambda a, b: (a / b - 1) * 100,
+    "difference": lambda a, b: a - b, "sum": lambda *v: sum(v), "share": lambda a, b: a / b * 100, "growth": lambda a, b: (a / b - 1) * 100, "times": lambda a, b: a / b,
     "size": abs, "change": lambda a, b: change(a, b, "-", "-")["value"]}       # type: ignore[index]
 CAUSAL = re.compile(r"\b(?:because|due to|owing to|thanks to|led by|driven by|as a result|caused by|on account of|resulted in)\b", re.I)
 
@@ -107,7 +108,15 @@ def cell(value: Any, unit: str, period: str, source: str, basis: Optional[str] =
         out["signed"] = True
     if loss:
         out["loss"] = True
-    return {**out, "display": show(value, unit, signed, loss)}
+    out["display"] = show(value, unit, signed, loss)
+    if unit == "inr_cr":
+        out["short"] = short(out["display"])
+    return out
+
+
+def short(display: str) -> str:
+    """An amount's display without its unit: "loss of \u20b91,404 crore" -> "loss of 1,404"."""
+    return display.replace(RUPEE, "").replace(" crore", "")
 
 
 def change(now: Optional[float], then: Optional[float], period: str, source: str, basis: Optional[str] = None) -> Optional[Dict[str, Any]]:
@@ -241,6 +250,8 @@ def _check_chart(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[str
         p.append("chart: no unit")
     if b.get("source") not in src:
         p.append("chart: no source")
+    if any(not isinstance(m, int) or not 0 <= m < len(x) or any((s.get("values") or [None] * len(x))[m] is None for s in series) for m in b.get("marks") or []):
+        p.append("chart: a mark on a bar that is not there")
     for s in series:
         vals = s.get("values") or []
         if len(vals) != len(x):
@@ -370,6 +381,8 @@ def validate(doc: Any) -> List[str]:
             made = show(c.get("value"), c["unit"], bool(c.get("signed")), bool(c.get("loss")))
         except (TypeError, ValueError):
             made = None
+        if c.get("short") is not None and c["short"] != short(str(c.get("display"))):
+            p.append(f"cell {cid}: its short form is not its display's")
         if made is None or made != c.get("display"):
             p.append(f"cell {cid}: display {c.get('display')!r} is not what the formatter makes ({made!r})")
         if "derived" in c:
@@ -482,7 +495,7 @@ def schema() -> Dict[str, Any]:
         block("table", ["columns", "rows"], title=text, note=text, columns=arr(column, 2, 5),
               rows=arr(obj(["cells"], good={"enum": list(GOOD)}, cells={"type": "object", "additionalProperties": value}), 2, 10)),
         block("chart", ["title", "form", "unit", "x", "series", "source"], title=text, form={"enum": ["bar", "line"]}, unit={"enum": list(UNITS)},
-              x={"type": "array", "minItems": 3, "items": text}, series=arr(series, 1, 3), source=text, note=text),
+              x={"type": "array", "minItems": 3, "items": text}, series=arr(series, 1, 3), source=text, note=text, marks={"type": "array", "items": {"type": "integer", "minimum": 0}}),
         block("points", ["title", "items"], title=text, items=arr(obj(["claim"], claim=text, meaning=text), 2, 5)),
         block("twosides", ["left", "right"], title=text, left=side, right=side),
         block("definition", ["text"], term=text, text=text, formula=text, example=text, source=text),
@@ -493,7 +506,7 @@ def schema() -> Dict[str, Any]:
         block("followups", ["items"], items=arr(obj(["text"], text=text), 2, 3)),
     ]
     one = obj(["value", "unit", "period", "basis", "source", "display"], value={"type": ["number", "string"]}, unit={"enum": list(UNITS)}, period=text,
-              basis={"enum": [None, *BASES]}, source=text, display=text, derived=obj(["formula", "op", "inputs"], formula=text, op={"enum": sorted(OPS)}, inputs=arr(ref, 1, 6)), signed={"type": "boolean"}, loss={"type": "boolean"})
+              basis={"enum": [None, *BASES]}, source=text, display=text, short=text, derived=obj(["formula", "op", "inputs"], formula=text, op={"enum": sorted(OPS)}, inputs=arr(ref, 1, 6)), signed={"type": "boolean"}, loss={"type": "boolean"})
     return {"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "FinLit answer document",
             **obj(["v", "type", "subject", "cells", "blocks"], v={"const": VERSION}, type={"enum": list(TYPES)}, private={"type": "boolean"},
                   subject=obj(["kind"], kind={"enum": ["company", "companies", "sector", "concept", "market", "general"]}, id=text, name=text),

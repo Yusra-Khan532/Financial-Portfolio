@@ -14,7 +14,7 @@ from typing import Any, AsyncIterator, Awaitable, Callable, Dict, Optional
 
 from starlette.responses import StreamingResponse
 
-from . import answerdoc, answerfill, answerplan, companies, explainswitch, routing
+from . import answercompare, answerdoc, answerfill, answerplan, companies, explainswitch, routing
 
 log = logging.getLogger("finlit.ask")
 READ_SECONDS = 8.0         # the document's reads, from the start of the answer
@@ -54,37 +54,52 @@ async def last_call(pool: Any, sym: str) -> Any:
 
 
 async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool: Any = None) -> Optional[Dict[str, Any]]:
-    """The question's document, or None: its type has no filler yet, it is not about one company, or a read failed."""
-    named = list(await companies.named_in(gw, question, 2))
-    if len(named) > 1 or not (named or (page_symbol and not routing.off_company(question))):
-        return None
-    if named:
-        sym = named[0].upper()
-    else:                       # the page's company as FinLit's own list writes it: what the browser sent never becomes part of an address
-        _, known = await companies.load(gw)
-        page = str(page_symbol).upper()
-        sym = next((s for s in known if s.upper() == page), "")
-        if not sym:
-            return None
+    """The question's document, or None: its type has no filler yet, it names no company on FinLit's list or more than three, or a read failed."""
+    named = [s.upper() for s in await companies.named_in(gw, question, answercompare.MOST + 1)]
     plan = answerplan.plan(question, ["company"])
-    if plan is None or plan["type"] != "results":
+    if plan is None or len(named) > answercompare.MOST or plan["type"] not in ("results", "comparison"):
         return None
+    page = ""
+    if page_symbol and not (named and plan["type"] == "results") and len(named) < 2 and not routing.off_company(question):
+        # the page's company as FinLit's own list writes it: what the browser sent never becomes part of an address
+        _, known = await companies.load(gw)
+        sent = str(page_symbol).upper()
+        page = next((s for s in known if s.upper() == sent), "")
+    syms = [page] * bool(page and page not in named) + named
+    if len(syms) > 1:
+        who = await asyncio.gather(*(_company(gw, s, pool, ratios=True) for s in syms))
+        doc = answercompare.compare(who, question, {w["symbol"]: w["next"] for w in who if w["next"]})
+    elif len(syms) == 1 and plan["type"] == "results":
+        c = await _company(gw, syms[0], pool, call=True)
+        doc = answerfill.results(c["symbol"], c["name"], c["fin"], c["registry"], question, c["lender"], plan["sides"], c["next"], c["call"])
+    else:
+        return None
+    faults = answerdoc.validate(doc) if doc else []
+    if faults:
+        log.warning("ask: the %s document for %s is not sent: %s", plan["type"], ", ".join(syms), "; ".join(faults[:3]))
+    return doc if doc and not faults else None
 
+
+async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, call: bool = False) -> Dict[str, Any]:
+    """What a filler needs about one company, read together; a part that cannot be read is None."""
     async def read(path: str, subject: str) -> Any:
         try:
             return await gw.json(path, subject=subject)
-        except Exception:                                  # a part not read is left out; the quarter itself is needed below
+        except Exception:                                  # a part not read is left out; without the quarter itself there is no document
             return None
-    fin, registry, stock, sector, nxt, call = await asyncio.gather(
+
+    async def nothing() -> None:
+        return None
+    fin, registry, stock, sector, nxt, rat, said = await asyncio.gather(
         read(f"/api/stocks/{sym}/financials", "The financial statements"), read(f"/api/kpi-registry/company/{sym}", "The KPI registry"),
-        read(f"/api/stocks/{sym}", f"The company {sym}"), read(f"/api/taxonomy/company/{sym}", "The classification"), next_results(pool, sym), last_call(pool, sym))
-    lender = KIND_OF.get(str((sector or {}).get("industry") or ""), False)
-    name = str(((stock or {}).get("profile") or {}).get("name") or sym)
-    doc = answerfill.results(sym, name, fin, registry, question, lender, plan["sides"], nxt, call)
-    faults = answerdoc.validate(doc) if doc else []
-    if faults:
-        log.warning("ask: the %s document for %s is not sent: %s", plan["type"], sym, "; ".join(faults[:3]))
-    return doc if doc and not faults else None
+        read(f"/api/stocks/{sym}", f"The company {sym}"), read(f"/api/taxonomy/company/{sym}", "The classification"), next_results(pool, sym),
+        read(f"/api/stocks/{sym}/ratios", "The ratios") if ratios else nothing(), last_call(pool, sym) if call else nothing())
+    industry = str((sector or {}).get("industry") or "")
+    name = " ".join(str(((stock or {}).get("profile") or {}).get("name") or sym).split())
+    for end in (" Limited", " Ltd.", " Ltd"):
+        name = name.removesuffix(end)
+    return {"symbol": sym, "name": name, "fin": fin, "registry": registry, "lender": KIND_OF.get(industry, False), "industry": industry, "next": nxt,
+            "ratios": rat, "call": said}
 
 
 def with_doc(resp: Any, make: Callable[[], Awaitable[Optional[Dict[str, Any]]]]) -> Any:

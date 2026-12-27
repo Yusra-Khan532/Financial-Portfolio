@@ -353,7 +353,7 @@ def findings(x: _Lines, when: str) -> List[Finding]:
                 short = f"before one-off items {head}" + (" before tax" if "there was" in head else "")
             text = f"Before one-off items, {head}. {body}."
             size = abs((v("exc") or 0) - (then("exc") or 0))
-            out.append(Finding(good, size, text, short, "Whether the next results hold another one-off item.", "What are exceptional items?", first=size >= MATERIAL * abs(a or 1), about="one-off", flips=flips))
+            out.append(Finding(good, size, text, short, "Whether the next results bring another one-off item.", "What are exceptional items?", first=size >= MATERIAL * abs(a or 1), about="one-off", flips=flips))
     e, n = pct("eps"), pct("npc") if v("npc") is not None else pct("np")
     if e is not None and n is not None and abs(e - n) >= 2 and not v("disc") and not then("disc"):
         out.append(Finding(e > n, abs(e - n) / 100 * abs(v("np") or 0), f"Profit for each share {'outran' if e > n else 'lagged'} the total. "
@@ -743,7 +743,7 @@ def _chart(x: _Lines) -> Optional[Dict[str, Any]]:
                     ones.setdefault(f"{word} {'gain' if o > 0 else 'charge' if f == 'exceptional_items' else 'loss'}", []).append(q["periods"][k])
         note = "Not like for like: " + "; ".join(f"a large {what} is inside {' and '.join(', '.join(ps).rsplit(', ', 1))}" for what, ps in ones.items()) + "." if ones else ""
     return {"kind": "chart", "title": title, "form": "bar", "unit": "inr_cr", "x": [q["periods"][k] if k is not None else _back(q["ends"][q["i"]], b) for k, b in zip(idx, back)],
-            "series": [{"name": name, "values": vals, "loss": True}], "source": x.src, **({"note": note} if note else {})}
+            "series": [{"name": name, "values": vals, "loss": True}], "source": x.src, "marks": [i for i, b in enumerate(back) if b in (0, 12) and vals[i] is not None], **({"note": note} if note else {})}
 
 
 # how to read a quarter of this kind of company: the method in plain words, with the Glossary entry it rests on
@@ -810,9 +810,9 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
         blocks["keyfigures"] = {"kind": "keyfigures", "items": [tile(k, extra.get(k, "")) for k in keys]}
     if len(rows) >= 2:
         # a phone keeps the name, the figure, the change and what it means; the earlier quarter's figure is the first to go
-        columns = [{"key": "name", "label": "Measure", "type": "text", "priority": 1}, {"key": "now", "label": now_p, "type": "number", "priority": 1}]
+        columns = [{"key": "name", "label": "Measure", "type": "text", "priority": 1}, {"key": "now", "label": now_p, "type": "number", "priority": 1, "unit": "\u20b9 crore"}]
         if main:
-            columns += [{"key": "then", "label": x.period(main), "type": "number", "priority": 4}, {"key": "chg", "label": "Change", "type": "number", "priority": 2}]
+            columns += [{"key": "then", "label": x.period(main), "type": "number", "priority": 4, "unit": "\u20b9 crore"}, {"key": "chg", "label": "Change", "type": "number", "priority": 2}]
         columns.append({"key": "means", "label": "What it means", "type": "text", "priority": 3})
         title = {"then": "against a year earlier", "prev": "against the quarter before"}.get(main or "", "")
         blocks["table"] = {"kind": "table", "title": f"The {now_p} quarter {title}".strip(), "columns": columns, "rows": [{"good": _good(r["key"]), "cells": {c["key"]: r["cells"][c["key"]] for c in columns}} for r in rows]}

@@ -14,7 +14,8 @@
    "period": "Sep 2026",
    "basis": "consolidated",
    "source": "s1",
-   "display": "₹970 crore"
+   "display": "₹970 crore",
+   "short": "970"
   },
   "rev.then": {
    "value": 1000.0,
@@ -22,7 +23,8 @@
    "period": "Sep 2025",
    "basis": "consolidated",
    "source": "s1",
-   "display": "₹1,000 crore"
+   "display": "₹1,000 crore",
+   "short": "1,000"
   },
   "rev.chg": {
    "value": -3.0,
@@ -48,7 +50,8 @@
    "basis": "consolidated",
    "source": "s1",
    "loss": true,
-   "display": "₹300 crore"
+   "display": "₹300 crore",
+   "short": "300"
   },
   "np.then": {
    "value": 365.85,
@@ -57,7 +60,8 @@
    "basis": "consolidated",
    "source": "s1",
    "loss": true,
-   "display": "₹366 crore"
+   "display": "₹366 crore",
+   "short": "366"
   },
   "np.chg": {
    "value": -18.0,
@@ -139,7 +143,8 @@
    "basis": "consolidated",
    "source": "s1",
    "loss": true,
-   "display": "₹320 crore"
+   "display": "₹320 crore",
+   "short": "320"
   },
   "np.qchg": {
    "value": -6.2,
@@ -227,13 +232,15 @@
      "key": "now",
      "label": "Sep 2026",
      "type": "number",
-     "priority": 1
+     "priority": 1,
+     "unit": "₹ crore"
     },
     {
      "key": "then",
      "label": "Sep 2025",
      "type": "number",
-     "priority": 4
+     "priority": 4,
+     "unit": "₹ crore"
     },
     {
      "key": "chg",
@@ -371,7 +378,11 @@
      "loss": true
     }
    ],
-   "source": "s1"
+   "source": "s1",
+   "marks": [
+    0,
+    4
+   ]
   },
   {
    "kind": "howtoread",
