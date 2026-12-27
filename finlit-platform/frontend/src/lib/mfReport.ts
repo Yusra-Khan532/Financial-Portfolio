@@ -78,6 +78,8 @@ export function kindOf(h: Pick<Holding, "assetClass" | "isin" | "industry">): Ki
 export type HRow = { i: number; rank: number; name: string; short: string; raw: string; industry: string | null; sector: string | null; isin: string | null; pct: number; valueLakh: number | null; kind: Kind; symbol: string | null };
 export type HoldingsModel = {
   rows: HRow[]; top: HRow[]; rest: HRow[]; count: number; top10: number; big: number; small: number; smallPct: number; totalPct: number;
+  /** cash and similar lines (TREPS, net receivables): never among the 10 largest, said in plain words (27 Dec 2026) */
+  cash: { n: number; pct: number };
   kinds: { kind: Kind; n: number; pct: number }[]; equity: { n: number; pct: number };
   industries: { name: string; pct: number; holdings: HRow[] }[];
 };
@@ -91,7 +93,10 @@ export function holdingsModel(p: Pick<Portfolio, "holdings" | "summary">): Holdi
       pct: h.pct as number, valueLakh: h.valueLakh ?? null, kind: kindOf(h), symbol: h.stockSymbol || null }))
     .sort((a, b) => b.pct - a.pct || a.name.localeCompare(b.name));
   rows.forEach((r, k) => { r.rank = k + 1; });
-  const top = rows.slice(0, 10), rest = rows.slice(10);
+  // 27 Dec 2026 (the coordinator, KC-2's checker): the 10 largest are the 10 largest holdings that are NOT cash, the basis of the backend's
+  // summary.top10Pct and of the similar-fund median printed beside it; cash lines stay in the full list (rest) and in By asset type
+  const top = rows.filter((r) => r.kind !== "cash").slice(0, 10), inTop = new Set(top), rest = rows.filter((r) => !inTop.has(r));
+  const cashRows = rows.filter((r) => r.kind === "cash");
   const small = rows.filter((r) => r.pct < 1);
   const kinds = KINDS.map((kind) => { const a = rows.filter((r) => r.kind === kind); return { kind, n: a.length, pct: r2(sum(a.map((r) => r.pct))) }; }).filter((k) => k.n > 0);
   const eq = rows.filter((r) => r.kind === "india" || r.kind === "abroad");
@@ -103,6 +108,7 @@ export function holdingsModel(p: Pick<Portfolio, "holdings" | "summary">): Holdi
   return {
     rows, top, rest, count: rows.length, top10: r2(sum(top.map((r) => r.pct))), big: rows.length - small.length, small: small.length, smallPct: r2(sum(small.map((r) => r.pct))),
     totalPct: r2(sum(rows.map((r) => r.pct))), kinds, equity: { n: eq.length, pct: r2(sum(eq.map((r) => r.pct))) },
+    cash: { n: cashRows.length, pct: r2(sum(cashRows.map((r) => r.pct))) },
     industries: inds.map((x) => ({ ...x, holdings: byInd.get(x.name) || [] })),
   };
 }

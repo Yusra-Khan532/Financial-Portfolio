@@ -28,8 +28,17 @@ export function sliceList(g: Grouped): Slice[] {
 }
 
 /** Sum of the n largest holdings' percentages. */
+/** Cash and similar lines (TREPS, net receivables): never counted among the largest holdings (27 Dec 2026: the backend's summary.top10Pct and the
+ *  similar-fund median leave them out; one basis everywhere). */
+export const isCashLine = (h: Pick<Holding, "assetClass">) => (h.assetClass || "").toLowerCase() === "cash";
+
+/** The n largest holdings that are not cash, largest first. */
+export function largestTen(holdings: Holding[], n = 10): Holding[] {
+  return holdings.filter((h) => typeof h.pct === "number" && !isCashLine(h)).sort((a, b) => (b.pct ?? 0) - (a.pct ?? 0)).slice(0, n);
+}
+
 export function topNPct(holdings: Holding[], n = 10): number | null {
-  const p = holdings.map((h) => h.pct).filter((x): x is number => typeof x === "number").sort((a, b) => b - a);
+  const p = holdings.filter((h) => !isCashLine(h)).map((h) => h.pct).filter((x): x is number => typeof x === "number").sort((a, b) => b - a);
   return p.length ? sumPct(p.slice(0, n)) : null;
 }
 

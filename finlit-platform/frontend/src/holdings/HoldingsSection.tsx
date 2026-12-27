@@ -4,7 +4,7 @@ import { CoLogo } from "../components/CoLogo";
 import { useId, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { dateIN, nf } from "../lib/format";
-import { arcPath, assetRows, classifyChanges, groupHoldings, SMALL_BELOW_PCT, industryRows, sliceFractions, sliceList, sortHoldings, topNPct, type ChangeKind, type SortDir } from "./logic";
+import { arcPath, assetRows, classifyChanges, groupHoldings, largestTen, SMALL_BELOW_PCT, industryRows, sliceFractions, sliceList, sortHoldings, topNPct, type ChangeKind, type SortDir } from "./logic";
 import { isPortfolio, type Holding, type PortfolioResult } from "./types";
 import "./holdings.css";
 import { ChartZoom } from "../components/ChartZoom";
@@ -89,9 +89,10 @@ function SmallTable({ rows, label }: { rows: Holding[]; label?: string }) {
   );
 }
 
-/** The 10 largest holdings as bars (the ETF page, task #134: the donut becomes bars), longest first, scaled to the largest. */
+/** The 10 largest holdings as bars (the ETF page, task #134: the donut becomes bars), longest first, scaled to the largest. Cash lines are not
+ *  holdings to rank (27 Dec 2026: the same basis as "Top 10 together", summary.top10Pct). */
 function TopBars({ rows }: { rows: Holding[] }) {
-  const top = [...rows].filter((h) => h.pct != null).sort((a, b) => (b.pct ?? 0) - (a.pct ?? 0)).slice(0, 10);
+  const top = largestTen(rows);
   const max = Math.max(1e-9, ...top.map((h) => h.pct ?? 0));
   return (
     <div className="hd-topbars">
