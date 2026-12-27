@@ -277,7 +277,7 @@ def test_the_asked_term_ends_its_phrase(q, want):
 
 @pytest.mark.parametrize("q", [
     # what is asked about is not held: a later term is never defined in its place
-    "What is alpha in a mutual fund's expense ratio?",
+    "What is a velmorite in a mutual fund's expense ratio?",  # invented, so no Glossary entry can hold it (#2816 added Alpha, 27 Dec 2026)
     "What is a zorvane, and how does it differ from a fixed deposit?",     # a made-up term, so no Glossary entry can ever hold it
     "What is quantitative tightening, and how fast is the Fed shrinking its balance sheet?",
 ])
@@ -290,6 +290,23 @@ def test_a_held_acronym_before_the_term_does_not_stop_its_meaning_leading():
     assert not nearest.opener_leads("What is Bajaj Finance's ROE?")          # a figure of a company: the gap leads, as before
 
 
+@pytest.mark.parametrize("q", [
+    # the coordinator, 27 Dec 2026: the asked phrase is taken whole; not held whole or by its last words, a term from the question's second
+    # half is never its answer. Invented terms, so that no Glossary entry can ever hold them.
+    "What is a copper kettle spread, and how does it compare to a fixed deposit?",
+    "What is a velvet ladder bond, and how does it differ from a fixed deposit?",
+    "What is the tangerine quarter effect, and why does it matter for the Nifty 50?",
+])
+def test_an_unheld_asked_phrase_of_any_length_is_not_answered_by_a_later_term(q):
+    assert nearest.glossary_term(q) is None
+
+
+def test_a_term_from_the_first_half_or_the_head_of_x_of_y_stays():
+    assert nearest.glossary_term("What is the minimum public shareholding rule, and who is exempt?")["term"] == "Public float"
+    assert nearest.glossary_term("What is the beta of a portfolio of 40% HDFC Bank and 60% Infosys against the Nifty 50?")["term"] == "Beta"
+    assert "Carried interest" in nearest.glossary_term('What are the "2 and 20" fees, hurdle rate and carried interest?')["term"]
+
+
 def test_the_joining_word_check_reads_words_and_is_quick_on_a_long_run_of_tabs():
     # CodeQL, train 39: the check after the asked phrase is read word by word, never by a pattern of space runs
     assert nearest._asks_on(", and how does it compare?") and nearest._asks_on("\n\twhat is it?") and nearest._asks_on(" and why?")
@@ -297,4 +314,14 @@ def test_the_joining_word_check_reads_words_and_is_quick_on_a_long_run_of_tabs()
     import time
     t = time.monotonic()
     assert not nearest._asks_on("\t" * 20000 + "x") and not nearest._asks_on(" " + "?" * 20000)
+    assert time.monotonic() - t < 0.5
+
+
+def test_x_of_y_is_read_by_words_and_is_quick_on_a_long_run_of_tabs():
+    # CodeQL, train 40: "X of Y" is cut word by word, never by a pattern of space runs
+    assert nearest._x_of("the beta of a portfolio") == "the beta" and nearest._x_of("beta") is None and nearest._x_of("of a portfolio") is None
+    assert nearest._x_of("the beta of") is None
+    import time
+    t = time.monotonic()
+    assert nearest._x_of("beta" + "\t" * 20000 + "x") is None and nearest._x_of("beta" + "\t" * 20000 + "of\tY") == "beta"
     assert time.monotonic() - t < 0.5

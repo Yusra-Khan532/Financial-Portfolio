@@ -186,9 +186,10 @@ def _match(question: str) -> Optional[Tuple[Dict[str, Any], int]]:
     - the term straight after its asking words wins over a longer one later ("What is a REIT ..., compared with a bank fixed deposit?"), but
       it must END its phrase: a held name carrying 's, or followed straight by another held name, hands the question on to the later one
       ("What is IPO grey market premium?": Grey market premium; "What are SEBI's fund categories: large cap, ...": Large cap);
-    - when nothing held follows the asking words and the asked phrase is short, the phrase must itself be a held name ("What is beta?",
-      "What is net interest margin for a bank?") or nothing is: a later term is never defined in the asked one's place ("What is a debenture,
-      and how does it compare to a fixed deposit?");
+    - when nothing held follows the asking words, the asked phrase (up to a mark, a joining word or a comparison) is taken whole: a held name
+      ("What is beta?", "What is net interest margin for a bank?"), or one ending it ("Bajaj Finance's ROE"); failing both, a term from the
+      question's second half is never defined in the asked one's place ("What is a dead cat bounce, and how does it compare to a fixed
+      deposit?" gives none), while one from its first half stays (the coordinator, 27 Dec 2026);
     - otherwise the longest name, the earliest among equals."""
     q = question or ""
     found: List[Tuple[int, int, Dict[str, Any], int]] = []            # (start, rank, term, end): each name where first found, none overlapping
@@ -232,12 +233,27 @@ def _match(question: str) -> Optional[Tuple[Dict[str, Any], int]]:
             last = [f for f in inside if not q[f[3]:end].strip(" '\"")]
             if last:
                 return _settle(q, last[0][2], last[0][0], q[last[0][0]:last[0][3]])   # "What is Bajaj Finance's ROE, ...": the phrase ends with it
-        elif (stop and 0 < len(phrase.split()) <= 2 and re.fullmatch(r"[A-Za-z][A-Za-z -]*", phrase.strip())
-              and (re.match(r"\s(?:in|for)\b", stop.group(0))
-                   or _asks_on(q[end:]))):
-            return None                                               # "What is a debenture, and how does it compare to ...": not held
+        elif re.search(r"[A-Za-z]{2}", phrase):
+            head = _x_of(phrase)
+            named = _whole_name(head) if head is not None and len(head.split()) <= 4 else None
+            if named is not None:
+                return _settle(q, named, w.end(), head)               # "What is the beta of a portfolio of ...": X of Y asks about X
+            later = max(found, key=lambda f: (f[1], -f[0]), default=None)
+            if later is not None and later[0] >= len(q) / 2:
+                return None                                           # what it asks about is not held, and the term the search would give
+                                                                      # comes from the question's second half ("What is a dead cat bounce,
+                                                                      # and how does it compare to a fixed deposit?"); one from its first
+                                                                      # half stays ("What is the minimum public shareholding rule, ...")
     best = max(found, key=lambda f: (f[1], -f[0]), default=None)
     return _settle(q, best[2], best[0], q[best[0]:best[3]]) if best else None
+
+
+def _x_of(phrase: str) -> Optional[str]:
+    """X of "X of Y" (words before the first "of" with words on both sides), else None. Read word by word, with no pattern over the
+    member's text (CodeQL, train 40). Pure: tested."""
+    ws = phrase.split()
+    cut = next((k for k, x in enumerate(ws) if x == "of" and 0 < k < len(ws) - 1), None)
+    return " ".join(ws[:cut]) if cut else None
 
 
 _ASKING_ON = frozenset({"how", "what", "why", "which", "is", "are", "does", "do"})
