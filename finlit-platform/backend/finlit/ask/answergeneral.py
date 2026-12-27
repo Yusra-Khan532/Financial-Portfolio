@@ -1581,6 +1581,11 @@ def page_holding(question: str) -> Optional[Dict[str, str]]:
     return None
 
 
+_BACK_REF = re.compile(r"^\s{0,3}(?:please\s|can you\s|could you\s)?(?:explain|simplify|expand on|elaborate on|tell me more about|say more about|"
+                       r"go deeper on|break down)\s(?:that|this|it|them|those|these)\b|"
+                       r"^\s{0,3}(?:please\s|can you\s|could you\s)?break\s(?:that|this|it|them)\sdown\b", re.I)
+
+
 def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") -> Optional[Dict[str, Any]]:
     """The honest document for what FinLit doesn't hold (the coordinator, 27 Dec 2026): line one says what is not held, by its subject
     (ladder's own line: the Glossary term the question asks about, or the X of a clean "What is X?", else no subject); the Glossary's
@@ -1589,8 +1594,8 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
     from . import ladder
     from .nearest import glossary_term
     q = " ".join(str(question or "").split())
-    if not q:
-        return None
+    if not q or _BACK_REF.match(q):
+        return None                                               # "Explain that to me" with nothing before it asks about no subject
     made = _Made()
     made.question = q
     subject = ladder.asked_subject(q)

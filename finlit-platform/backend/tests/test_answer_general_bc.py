@@ -133,3 +133,12 @@ def test_the_honest_document_names_the_figure_after_the_meaning():
     assert doc is not None and D.validate(doc) == []
     assert D.said(doc["blocks"][0]["text"], doc["cells"]).startswith("Repo rate: ")
     assert [b["text"] for b in doc["blocks"] if b["kind"] == "nothold"] == ["FinLit doesn't hold an answer on what the RBI repo rate is now."]
+
+
+@pytest.mark.parametrize("question", ["Explain that to me like I am a beginner.", "Can you break this down?", "Tell me more about it."])
+def test_a_back_reference_with_nothing_before_it_gets_no_honest_document(question):
+    assert G.honest(question, []) is None
+
+
+def test_explain_a_subject_still_gets_its_honest_document():
+    assert G.honest("Explain the put-call ratio telling us about the Nifty.", []) is not None
