@@ -1210,13 +1210,15 @@ def bank_kpis(who: Mapping[str, Any], ask: str, question: str = "") -> Optional[
     filed = {k: v[:KPI_QUARTERS] for k, v in filed.items()}
     ends = sorted({c["periodEnd"] for k in ids for c in filed[k] if c.get("periodEnd")}, reverse=True)[:KPI_QUARTERS]
 
+    # one precision for each measure: the registry's text drops a trailing zero ("0.60" is "0.6%"), so the most places any of its figures shows
+    places = {k: max((len(re.sub(r"[^\d.]", "", str(c.get("valueText") or "")).partition(".")[2]) for c in filed[k] if c.get("periodEnd") in ends), default=1) for k in ids}
+
     def put(k: str, c: Mapping[str, Any]) -> str:
         d = c.get("document") or {}
         link = f"/filing/{filing_id(d['link'])}/{int(d['page'])}" if d.get("link") and d.get("page") else f"/stocks/{sym}"
         src = doc.source(f"{name}, {d.get('kind') or 'company filing'}", link=link, date=d.get("filed"), page=int(d["page"]) if d.get("page") else None)
-        places = len(re.sub(r"[^\d.]", "", str(c.get("valueText") or "")).partition(".")[2])
         cid = f"{k}.{ends.index(c['periodEnd'])}"
-        return doc.put(cid, D.cell(float(c["value"]), "pct2" if places >= 2 else "pct", f"end of the quarter to {_month_end(c['periodEnd'])}", src))  # type: ignore[return-value]
+        return doc.put(cid, D.cell(float(c["value"]), "pct2" if places[k] >= 2 else "pct", f"end of the quarter to {_month_end(c['periodEnd'])}", src))  # type: ignore[return-value]
     for k in ids:
         for c in filed[k]:
             if c.get("periodEnd") in ends:
