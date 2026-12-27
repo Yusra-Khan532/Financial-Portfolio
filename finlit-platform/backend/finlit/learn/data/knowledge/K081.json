@@ -1,0 +1,3827 @@
+{
+ "schema": 1,
+ "doc_id": "K081",
+ "path": "/learn/knowledge/mutual-funds/portfolio-turnover-and-concentration",
+ "title": "Portfolio Turnover and Concentration",
+ "category": "Mutual Funds, ETFs & Fund Investing",
+ "sub": "How much of a fund was traded in a year, how much of it hangs on a few holdings, what the printed figures count and leave out, and the limits SEBI sets",
+ "as_of": "2026-12-27",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "Portfolio turnover shows how much of a fund was traded in a year; concentration shows how much hangs on a few holdings. The ten largest shares of DSP Focused Fund were 53.11% of net assets on 30 November 2026, by FinLit's sum from its file.",
+   "body_html": "<p>Think of a shop. Turnover asks how much buying and selling went on during the year, set against the stock on the shelves. Concentration asks how much of the shop's money sits in its few biggest lines. A shop can have a great many lines and still depend on two of them, and it can trade often or rarely in either case.</p><ul><li><b>Turnover uses the lower side.</b> A fund adds up its purchases and its sales over a year. The smaller total is divided by the fund's average assets.</li><li><b>Money that flows in or out can hide trading.</b> New money that goes into shares lifts purchases only. The lower side, sales, may stay small.</li><li><b>Several measures show concentration:</b> the number of holdings, the share of the ten largest, the largest industry and the effective number of holdings.</li><li><b>A long list is not the same as a wide spread.</b> Many small companies can fall together, and two funds with different counts can depend on their largest shares to the same degree.</li><li><b>No level is good or bad by itself.</b> A figure is described here, never graded. FinLit found no SEBI text that names a normal level of turnover.</li><li><b>In India</b> an equity scheme's investment in one entity is limited to 10% of net assets. Index funds, ETFs, sector and thematic schemes are outside that limit.</li></ul><p>Turnover looks back over a year. Concentration is a picture of one day. Neither says what comes next.</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "Portfolio turnover is the lower of a fund's purchases and sales in a year as a share of its average assets, and concentration is the degree to which the fund depends on its largest holdings.",
+   "body_html": "<h3>Portfolio turnover in one small example</h3><p>A fund has average assets of ₹1,000 crore. In a year it makes purchases of ₹400 crore and sales of ₹300 crore. The lower figure is ₹300 crore. Set against ₹1,000 crore, that is a turnover of 30%. The figures are invented.</p><p>The ratio says that trades worth 30% of the fund were matched by trades the other way. It does not say that 30% of the names changed. A fund can sell part of a share in March and add to the same share in August. Both trades count, and the list of names stays as it was.</p><p>“Assets” here means the money the fund looks after, its net assets. “Average” matters because a fund grows and shrinks during a year.</p><h3>Concentration in one small example</h3><p>Fund P has ten shares, each worth 10% of it. Fund Q has twenty shares: four at 15% each and sixteen at 2.5% each. Fund Q has twice as many names. Yet four of them make up most of the fund.</p><p>So a count alone is not enough. This page uses four measures side by side.</p><ul><li><b>Number of holdings:</b> how many different shares or bonds the fund has.</li><li><b>Top ten:</b> the ten largest holdings added together, as a share of net assets.</li><li><b>Largest industry:</b> all the shares of one line of business added together, such as banks.</li><li><b>Effective number of holdings:</b> how many holdings of equal size would give the same concentration. The section on formulas works it out.</li></ul><h3>What this page covers, and what it leaves to others</h3><p>This page is about one fund at a time. How many shares two funds have in common belongs to <a href=\"/learn/knowledge/mutual-funds/mutual-fund-portfolio-overlap\">portfolio overlap</a>, which also covers active share. Which index to set beside a fund belongs to <a href=\"/learn/knowledge/mutual-funds/benchmark-selection-and-peer-comparison\">choosing a benchmark</a>. How a person's whole savings are spread belongs to <a href=\"/learn/knowledge/corporate-finance/portfolio-diversification-and-asset-allocation\">diversification and asset allocation</a>.</p><p>The order in which a fund's papers can be read is on the page about <a href=\"/learn/knowledge/mutual-funds/how-to-analyse-a-mutual-fund\">analysing a mutual fund</a>. The people who make the trades are the subject of <a href=\"/learn/knowledge/mutual-funds/fund-manager-analysis\">fund manager analysis</a>.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "Turnover builds up trade by trade over a year, while concentration can change with a trade or with a move in prices, even on days when the fund trades nothing.",
+   "body_html": "<h3>How a year of trades becomes one figure</h3><ol><li>Add up everything the fund bought in the period, in rupees.</li><li>Add up everything it sold in the period, in rupees.</li><li>Take the smaller of the two totals.</li><li>Divide it by the fund's average assets in the same period.</li></ol><p>AMFI, the mutual fund industry's association, set out this method in a note of 29 October 2015. The period is the last one year. Overnight lending against securities, fixed deposits, margin deposits and units of other mutual funds are left out of the trades. Fixed income securities and equity derivatives are to be included. This is AMFI's guidance and not a SEBI rule.</p><p>SEBI uses the same method in one place, its format for a scheme's abridged annual report. There average assets means the average of daily net assets.</p><h3>Why the lower side is used</h3><p>Suppose investors put fresh money into a fund. The fund makes purchases with it. Nothing old was replaced, so counting those purchases as turnover would mislead. The same holds for sales made to pay investors who leave. Taking the lower side removes much of this effect.</p><p>But it can also hide real trading. Compare three invented funds. Each has average assets of ₹1,000 crore, and each traded ₹600 crore in all.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fund</th><th>Purchases</th><th>Sales</th><th>Turnover (lower side)</th><th>Both sides ÷ assets</th></tr></thead><tbody><tr><td>A, steady size</td><td>₹300 crore</td><td>₹300 crore</td><td>30%</td><td>60%</td></tr><tr><td>B, growing</td><td>₹500 crore</td><td>₹100 crore</td><td>10%</td><td>60%</td></tr><tr><td>C, shrinking</td><td>₹100 crore</td><td>₹500 crore</td><td>10%</td><td>60%</td></tr></tbody></table></div><p>Funds B and C show a third of Fund A's turnover, though each traded as much as Fund A. A low ratio can therefore mean little trading, or much trading in one direction. The two totals printed separately tell the cases apart. SEBI's format for the abridged annual report also asks for the “aggregate value” of purchases and sales, with its percentage of average assets. By FinLit's reading that counts both sides.</p><h3>How a fund becomes concentrated without a trade</h3><p>Weights move with prices. When one share rises faster than the rest of the fund, it becomes a larger part of it, though no unit of it was added. The same happens to an industry. The share of the ten largest can rise in a month in which the fund trades nothing.</p><p>New money works the other way round. If it goes into the smaller holdings, the large ones become a smaller part. If it is spread in the same proportions as before, the weights stay as they were.</p><h3>Why a large weight matters</h3><p>The larger a holding, the more a given move in its price moves the whole fund. The sum behind this is on the page about <a href=\"/learn/economy/magnificent-seven-index-concentration\">index concentration and the Magnificent Seven</a>. It works in both directions: a large holding that rises lifts the fund more, and one that falls pulls it down more.</p><p>The size of a fund's usual swings is a separate measure, <a href=\"/learn/knowledge/mutual-funds/standard-deviation-and-maximum-drawdown\">standard deviation</a>. A fund with few holdings often swings more than one with many of the same kind, but not always: a few steady companies can swing less than a long list of jumpy ones.</p><h3>What FinLit's own pages show</h3><p>FinLit read its own pages on 27 December 2026. The page of a fund prints the number of holdings and the share of the 10 largest. It takes both from the monthly portfolio file of the fund house. Every line of the file counts, so bonds, REITs and a line of cash or overnight lending are included. Below it stand bars for the industries, named by the exchange's classification, with shares listed abroad kept apart.</p><p>The fund screener has filters for the number of holdings, for the ten largest together and for the largest one. There cash is left out. The Mutual Fund Score also leaves cash out. It sets a fund's top ten beside the middle value of similar funds, and a lower share earns more points there. That is the method of the score, not a rule of SEBI. So one fund can show slightly different top tens in two places on FinLit when its cash line is large.</p><p>FinLit does not show portfolio turnover for any fund. Its page on the score lists turnover among the figures that are not available. The <a href=\"/learn/tools/mf-portfolio\">MF portfolio tool</a> looks at several funds together: it shows how much they share and how the money is spread.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "Portfolio turnover is printed in several forms that count different trades, and concentration can sit in one company, one group, one industry or one kind of share.",
+   "body_html": "<h3>The forms of turnover in fund documents</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Line</th><th>What it counts</th><th>Where it was read</th></tr></thead><tbody><tr><td>Turnover, one figure</td><td>The lower side of purchases and sales, over average assets</td><td>Most method notes</td></tr><tr><td>Purchases and sales, two figures</td><td>Each side on its own</td><td>DSP Mutual Fund's portfolio files</td></tr><tr><td>With and without arbitrage</td><td>The first counts shares held against futures, the second leaves them out</td><td>PPFAS Mutual Fund</td></tr><tr><td>Equity turnover and gross exposure turnover</td><td>The factsheets of Tata and Franklin Templeton label gross exposure “Equity + Debt + Derivatives”</td><td>SBI, Tata, quant and Franklin Templeton mutual funds</td></tr></tbody></table></div><p>Arbitrage means owning a share and at the same time having a futures contract that gains when the share falls. The pair earns a small gap in price. Such pairs run out and are replaced, so they create a great deal of trading without any change of view on a company.</p><p>A derivative is a contract whose value comes from a share or an index. Its full face value can be counted as traded though only a part of the money is put down.</p><h3>Turnover by kind of fund</h3><ul><li><b>Actively managed equity funds.</b> Here the ratio reflects both the choices of the fund and the money that comes and goes.</li><li><b><a href=\"/learn/knowledge/mutual-funds/index-funds\">Index funds</a> and ETFs.</b> They trade when the index changes, when money moves and when dividends are put to work. The method sheets of three houses call the ratio “Not applicable to Passive Funds”. DSP's files print it all the same.</li><li><b>Debt funds.</b> Bonds mature and are replaced. Money that comes back at maturity is not a sale in the market. A low or high ratio here has another meaning than in an equity fund.</li><li><b>Arbitrage funds.</b> Pairs of shares and futures are closed and opened again, so the ratio can run to several times the fund's assets.</li></ul><p>DSP Mutual Fund's investor page says that the ratio should not be used for debt funds, index funds or arbitrage funds. Nippon India Mutual Fund's page says that it suits two funds of the same peer category.</p><h3>Kinds of concentration</h3><ul><li><b>By company.</b> A few shares make up a large part of the fund.</li><li><b>By group.</b> Several companies have the same owners. A list of names does not show this, because each company has its own line.</li><li><b>By industry.</b> Many names, one line of business. Twelve banks at 2.5% each are 30% of a fund, though no single share is large.</li><li><b>By kind of share.</b> All the holdings are small companies, or all depend on the same export market.</li><li><b>By issuer, in debt funds.</b> A few borrowers owe the fund most of its money.</li></ul><p>Some funds are concentrated by design. A sector fund is tied to one line of business. A <a href=\"/learn/knowledge/mutual-funds/value-contra-and-focused-funds\">focused fund</a> may have at most 30 stocks. The page on <a href=\"/learn/economy/mutual-fund-categories\">mutual fund categories</a> lists what each category has to keep. Factor funds follow a rule that picks shares by one trait, and the page on <a href=\"/learn/economy/smart-beta-factor-etfs\">smart-beta and factor ETFs</a> covers them.</p><h3>Two terms that sound alike</h3><p>SEBI also uses the words “excessive portfolio turnover ratio” for distributors. That is about how fast investors' own money moves through a distributor, not about trades inside a fund. And a rule on one investor owning more than 25% of an open-ended scheme is about who owns the fund, not about what the fund owns.</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "The two sums behind this page are short: turnover divides the lower of purchases and sales by average assets, and the effective number of holdings divides one by the sum of the squared weights.",
+   "body_html": "<h3>Turnover</h3><p><b>Turnover = the lower of purchases and sales ÷ average assets.</b></p><p>Nippon India Mutual Fund's investor page gives purchases of ₹1,000 crore, sales of ₹800 crore and average assets of ₹1,200 crore. The lower side is ₹800 crore, so the ratio is 66.67%. DSP Mutual Fund's page gives purchases of ₹800 crore, sales of ₹900 crore and average assets of ₹1,600 crore, which is 50%. In the second case the purchases are the lower side.</p><p>Some houses print the ratio in per cent and some in times. A figure of 0.23 times is 23%. A figure of 1.78 times is 178%.</p><p>Dividing one by the ratio gives a rough idea of time. At a turnover of 25% every year, it would take 4 years to trade once the value of the whole fund. This is a rough aid only. In practice some holdings stay for a decade while others are replaced within weeks.</p><h3>What the printed lines of six funds show</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fund and date</th><th>Equity turnover</th><th>Gross exposure turnover</th></tr></thead><tbody><tr><td>SBI Small Cap Fund, 30 November 2026</td><td>0.23 times (23%)</td><td>0.68 times (68%)</td></tr><tr><td>Tata Small Cap Fund, 30 November 2026</td><td>5.21%</td><td>5.21%</td></tr><tr><td>SBI Arbitrage Fund, 30 November 2026</td><td>1.78 times (178%)</td><td>11.68 times (1,168%)</td></tr><tr><td>Tata Arbitrage Fund, 30 November 2026</td><td>275.95%</td><td>1,365.92%</td></tr><tr><td>quant Arbitrage Fund, 31 October 2026</td><td>1.43 times (143%)</td><td>13.47 times (1,347%)</td></tr><tr><td>Franklin India Arbitrage Fund, 30 October 2026</td><td>975.57%</td><td>1,321.61%</td></tr></tbody></table></div><p>The houses printed these figures; FinLit only turned times into per cent. In the four arbitrage funds the second line is 6.6 times, 4.9 times, 9.4 times and 1.4 times the first. The factsheets do not say how each house splits an arbitrage pair between the two lines. So the first line of one house cannot safely be set beside the first line of another. FinLit does not know the reason for the differences.</p><h3>The cost of turnover: what can be counted</h3><p>Two charges are the same for every fund house, because the law sets them. A delivery trade in shares carries securities transaction tax of 0.1% for the buyer and 0.1% for the seller. The buyer also pays stamp duty of 0.015%.</p><p>When purchases and sales are equal, a turnover of 100% costs 0.215% of the fund in tax and stamp duty: 0.1% plus 0.1% plus 0.015%. At a turnover of 40% it is 0.086%, or ₹86 a year for each ₹1,00,000 in the fund. The rates come from the Finance Acts and the Indian Stamp Act, and are dated in the India section.</p><p>The sum needs the two sides when they differ. Take the three invented funds again, and let all their trades be delivery trades in shares. Fund A pays ₹64.5 lakh, Fund B ₹67.5 lakh and Fund C ₹61.5 lakh. Fund B's turnover is only 10% against 30% for Fund A, yet it pays slightly more.</p><p>This sum leaves out brokerage, the exchanges' own charges, GST and the price effect. The price effect is the part a large order moves the price against itself while it is filled. None of the files read prints it. Brokerage charged above the base expense ratio is limited to 0.06% of a share trade, so at most 0.12% for each 100% of matched trades, or 0.048% at a turnover of 40%. That is the ceiling for this part, and not a usual rate.</p><h3>Top ten and largest industry</h3><p>The top ten is a plain sum of the ten largest weights. If 40 shares were all of the same size, the ten largest would be 25% of the shares' value. No fund with 40 shares can have a lower figure on that base. The distance above that floor shows how uneven the weights are.</p><p>The largest industry is the sum of the weights that carry the same industry name in the file. Houses use names of differing width. “Banks” is narrower than “Financial services”, so two sources can print different figures for one fund on one day.</p><h3>Effective number of holdings</h3><p><b>Square each weight, add the squares, and divide one by the total.</b></p><p>Take four shares at 40%, 30%, 20% and 10%. The squares are 0.16, 0.09, 0.04 and 0.01. They add up to 0.30. One divided by 0.30 is 3.3. So four uneven holdings are as concentrated as about three and a third equal ones.</p><p>The sum of squares is called the Herfindahl-Hirschman index. Squaring gives large holdings more say than small ones. The effective number can never be above the number of holdings, and it equals it only when all are of the same size.</p><p>Back to the two invented funds. Fund P has ten shares of 10%, and its squares add up to 0.10. Fund Q has four of 15% and sixteen of 2.5%, and its squares also add up to 0.10. Both have an effective number of 10. Their top tens differ: 100% for Fund P and 75% for Fund Q. Each measure sees something the other misses.</p><h3>Five funds on one day</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fund, 30 November 2026</th><th>Shares</th><th>Top ten</th><th>Largest industry</th><th>Sum of squares</th><th>Effective number</th></tr></thead><tbody><tr><td>DSP Focused Fund</td><td>30</td><td>53.11%</td><td>30.06%</td><td>0.0496</td><td>20.2</td></tr><tr><td>Parag Parikh Flexi Cap Fund</td><td>38</td><td>53.25%</td><td>22.38%</td><td>0.0496</td><td>20.2</td></tr><tr><td>DSP Small Cap Fund</td><td>85</td><td>27.01%</td><td>15.83%</td><td>0.0191</td><td>52.3</td></tr><tr><td>DSP Nifty 50 Index Fund</td><td>50</td><td>54.60%</td><td>31.46%</td><td>0.0444</td><td>22.5</td></tr><tr><td>DSP Nifty 50 Equal Weight Index Fund</td><td>50</td><td>22.62%</td><td>11.14%</td><td>0.0202</td><td>49.5</td></tr></tbody></table></div><p>FinLit worked these out from the houses' own month-end files. Top ten and industry are shares of net assets. The last two columns use weights within the share part only, so cash does not count. For the Parag Parikh fund, shares held for arbitrage and REIT units are left out. The industry is auto components in the DSP Small Cap Fund and banks in the other four. The figures belong to the whole portfolio, so they are the same for the direct and the regular plan.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "India limits how much an equity scheme invests in one entity and asks for turnover to be printed, but FinLit found no SEBI limit on turnover itself and none on one industry in an equity scheme.",
+   "body_html": "<h3>Limits on one company</h3><p>SEBI's Master Circular of 20 March 2026 sets the limits in paragraph 13.1. An equity investment in any one entity is at most 10% of the scheme's net assets. Index funds, ETFs, sector schemes and thematic schemes are outside this limit. It has been in force since 8 December 1999, first as part of the 1996 Regulations. “Any entity” took the place of “any company” on 1 November 2025.</p><p>A second limit looks at the company and not at the fund. All the schemes of one mutual fund together may own at most 10% of a company's paid-up capital with voting rights. This one is as old as the Regulations of 9 December 1996.</p><p>A third covers the sponsor, the firm behind the fund house. A scheme may not put money into unlisted or privately placed securities of the sponsor's group. Listed ones are limited to 25% of net assets. For equity index funds and ETFs on widely tracked indices the cap is 35%.</p><h3>Limits in debt funds</h3><p>In debt, the limit for one issuer is 10% of net assets, or 12% if the trustees and the board of the fund house agree beforehand. Within it, actively managed schemes other than credit risk funds have lower steps by credit rating: 10% for AAA, 8% for AA, and 6% for A and below. Government securities, treasury bills and overnight lending against them are outside.</p><p>A debt scheme also has a limit of 20% for one sector, with exceptions and extra room for housing finance. For one group it is 20%, or 25% with approval. Securities of public sector units, public financial institutions and public sector banks are outside the group limit.</p><h3>No sector limit found for equity schemes</h3><p>FinLit searched the Master Circular and the 2026 Regulations, as amended to 10 October 2026, for the word “sector” on 27 December 2026. The sector limit of paragraph 13.1 is for debt schemes. No limit was found on one industry's weight in an actively managed equity scheme. SEBI's circulars of 21 March to 26 October 2026 were not all read. A scheme's own document may set a limit, and it says how the money is to be split.</p><h3>When a fund ends up past a limit</h3><p>A share can rise until it is above 10% of a scheme, though nothing was added. SEBI calls this a passive breach: it does not come from an act or an omission of the fund house. The scheme has 30 business days to come back, and its investment committee can allow up to 60 more. Index funds, ETFs and overnight funds are outside this paragraph.</p><p>The timetable has applied since 1 July 2022 to the split of assets promised in the scheme document. SEBI's circular of 26 June 2025 made clear that it covers the limits on issuers, groups and sectors as well, in actively managed schemes. So a month-end file that shows a share a little above 10% does not by itself show that a rule was broken.</p><h3>Limits on the index an index fund follows</h3><p>An index fund copies its index, so SEBI limits the index. Since 10 January 2019 an equity index followed by an ETF or index fund needs at least 10 stocks. One stock may weigh at most 25%, or 35% in a sector or thematic index. The three largest together may weigh at most 65%. Funds that existed then had three months to comply. The fund house checks this at the end of every calendar quarter.</p><p>Since 1 July 2022 equity and debt index funds and ETFs also publish every month their exposure to the top 7 issuers or stocks, the top 7 groups and the top 4 sectors.</p><h3>Where turnover has to be printed</h3><ul><li><b>Portfolio file.</b> Since 19 September 2002 the portfolio of an equity-oriented scheme carries its turnover ratio as a footnote. The file was half-yearly then. It has been monthly since 1 October 2012, and is now due within 10 calendar days of the month-end by the general rule.</li><li><b>Scheme documents.</b> Since 1 May 2016 the <a href=\"/learn/knowledge/mutual-funds/scheme-documents-sid-kim-sai\">scheme information document and the key information memorandum</a> show the ratio, the top 10 holdings by issuer and the spread across sectors. The first also states the scheme's policy on turnover.</li><li><b>Abridged annual report.</b> Its format has the ratio and the aggregate value of purchases and sales, both against average assets.</li><li><b>Factsheet.</b> The items come from AMFI's guidance of 2015, which treated the factsheet as voluntary. SEBI's letter of 12 April 2024 to AMFI lists a “Monthly factsheet to be published by AMCs” among the points to be made clear to fund houses.</li></ul><p>SEBI's text gives the formula only in the format of the abridged report. FinLit found no SEBI formula for the ratio in a factsheet, and none that says how to count derivatives. How to open and read the monthly file is on the page about <a href=\"/learn/knowledge/mutual-funds/mutual-fund-portfolio-disclosure\">portfolio disclosure</a>.</p><h3>Taxes and charges on each trade</h3><p>Securities transaction tax began in 2004 at 0.075% on each side of a delivery trade in shares. It has stood at 0.1% on each side since 1 July 2012; just before that it was 0.125%. The Finance Ministry gave the same 0.1% in 2024. In this tax, the Finance Acts of 2024 and 2026 changed only the rates for derivatives. Stamp duty of 0.015% on a delivery transfer has applied since 1 July 2020 and is collected from the buyer.</p><p>Since 1 April 2026, brokerage above a scheme's base expense ratio is limited to 0.06% of the trade value for shares and 0.02% for derivatives. A higher amount counts inside the base ratio. Charges of the exchanges and clearing houses are outside the base ratio. SEBI's own fee of 0.0001% of share trades is laid on the broker.</p><p>How these pieces make up a fund's total cost is on the page about <a href=\"/learn/knowledge/mutual-funds/nav-aum-and-expense-ratio\">expense ratio</a>.</p><h3>Tax in the hands of the investor</h3><p>The income of a mutual fund registered with SEBI is exempt from income tax in the fund, under Schedule VII of the Income-tax Act, 2025. FinLit read the text as passed by both Houses. So a sale inside the fund does not by itself give the investor a tax bill. The investor's own tax arises on units redeemed or on amounts paid out, and is explained on the page about <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">mutual fund taxation</a>.</p><h3>A change announced for 2027</h3><p>SEBI's circular of 5 November 2026 changes how trades are paid for. From 1 April 2027 a scheme can settle the money for its purchases and sales of shares on a net basis. The shares still settle one by one, and transaction tax and stamp duty stay. The circular does not mention the turnover ratio. By FinLit's reading it changes neither the count of trades nor the tax on them.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "The US also works out turnover from the lower of purchases and sales, while limits on concentration differ between the US, the European Union and the UK.",
+   "body_html": "<h3>United States: turnover</h3><p>A US mutual fund divides the lesser of its purchases or sales by the average value of the securities it owned. The average is taken over 13 month-end points of its financial year. Securities with one year or less to run when they were bought are left out. FinLit read this in the form printed in the US regulator's release of 25 November 2022.</p><p>India's sum differs in more than one way. It divides by the fund's average net assets, cash included, and SEBI's format takes the average from daily figures. AMFI's method also counts equity derivatives, while the US form leaves out options that run for a year or less. So the same trades can give a different ratio in the two countries.</p><p>Under rules published on 26 January 2009 a US fund prints the rate near its fees. A sentence beside it says that a higher rate may indicate higher transaction costs and higher taxes. Money market funds may leave the rate out. The same release calls turnover “an imperfect measure of portfolio transaction costs”.</p><p>The remark on taxes does not carry over to India as it stands. It speaks of fund shares held in a taxable account in the US. In India the fund's own income is exempt, as the India section explains.</p><h3>United States: concentration</h3><p>US law has a definition of a “diversified” fund company. For at least 75% of its assets, no single issuer may stand above 5% of the total assets or 10% of the issuer's voting securities. Cash and government securities count towards the 75%. The other 25% of the assets is free of this test. The Act calls a fund that does not meet it non-diversified. FinLit read the Act as amended to 9 December 2026.</p><p>A second US idea is about industries. The regulator's release of 23 March 1998 speaks of a fund that concentrates when it puts more than 25% of its net assets in one industry or group of industries. Such a fund tells investors so in its prospectus. It is a duty to tell, not a cap.</p><h3>European Union and United Kingdom</h3><p>The European law for retail funds, called UCITS, starts at 5% of assets in one issuer. A member state may raise this to 10%, as long as all holdings above 5% together stay within 40% of the fund. A fund that copies an index may be allowed 20% in one issuer. In exceptional market conditions it may be 35% for a single issuer. FinLit read the copy kept by the UK's legislation website, which stops at 31 December 2020. Later European changes were not read.</p><p>The UK rulebook, last updated in November 2026, has the same 5%, 10% and 40% for UCITS funds, and 20% for companies of one group. For funds that copy an index it has 20%, or 35% for one body in exceptional market conditions.</p><p>The 40% rule limits the large holdings as a set. India's 10% limits each one alone, and FinLit found no such set limit for the shares of an actively managed equity scheme. The nearest Indian rule is the 65% for the three largest shares of an index that an index fund or ETF follows.</p><h3>What two studies of US funds found</h3><p>One study, a working paper of October 2014, covered 3,126 actively managed US equity funds from 1979 through 2011. It found that a fund did better against its benchmark after periods in which it had traded more than was usual for itself. It also states: “We do not find that higher-turnover funds perform better”. The two statements fit together. The first compares a fund with its own past, the second compares funds with each other.</p><p>Another study, dated May 2006, covered 2,339 US equity funds from 1984 to 2003. Funds that were concentrated in a few industries did better on average, after adjusting for risk and style. The most concentrated tenth had an average turnover of 103.37% a year, against 70% for the most spread-out tenth.</p><p>Both are averages of old US samples. They do not say what any single fund will do, and neither covers Indian funds.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Real figures on turnover and concentration show how counts mislead: funds with 38 and 30 shares can be equally concentrated, and a long list of small companies can fall further than a short one of large ones.",
+   "body_html": "<h3>30 November 2026: 38 shares and 30 shares, equally concentrated</h3><p><b>What the files show.</b> Parag Parikh Flexi Cap Fund had 38 shares, leaving out REIT units and shares held for arbitrage. DSP Focused Fund had 30. The ten largest made up 53.25% and 53.11% of net assets. The effective number, worked out on the part held in shares, came to 20.2 for the first and 20.2 for the second. The first fund kept more of its money outside shares, so on net assets the two numbers would not be the same.</p><p><b>Why the longer list is no less concentrated.</b> The eight smallest of the 38 shares together made up 0.92% of the first fund. They lengthen the list and hardly change the spread.</p><p><b>What differs.</b> The largest industry in both was banks, at 22.38% and 30.06% of net assets. So two funds with the same effective number can still differ by industry. The two were chosen because their counts differ and their effective numbers match. The figures describe one day and carry no verdict on either fund.</p><h3>30 November 2026: the same 50 shares, weighted in two ways</h3><p><b>What the files show.</b> Two index funds of DSP Mutual Fund had exactly the same 50 shares, which are the members of the <a href=\"/learn/indices/nifty-50\">Nifty 50</a>. One follows the usual index, where larger companies weigh more. The other follows an index that gives each share an equal weight. The top ten was 54.60% of net assets in the first and 22.62% in the second. The gap is 31.98 points.</p><p><b>What the effective number adds.</b> It was 22.5 for the first and 49.5 for the second. The second is just under its count of 50, because its weights were not exactly equal on that day. The largest single share weighed 11.08% in the first fund, which SEBI's 10% limit does not cover because it is an index fund. In the second it weighed 2.34%.</p><p><b>Turnover beside it.</b> The files print sales of 9.68% for the first and 24.13% for the second, and purchases of 34.73% and 36.12%. Equal weights drift as prices move, so trades are needed to bring them back. The files themselves give no reason for the figures.</p><h3>30 November 2026: a small fund whose purchases and sales were far apart</h3><p><b>What the file shows.</b> DSP Nifty Midcap 150 Index Fund had net assets of ₹19.67 crore. Its file prints 169.72% for purchases and 35.01% for sales, a gap of 134.71 points.</p><p><b>What the lower side does.</b> By AMFI's method the turnover is the lower figure, 35.01%. A reader who sees only that figure would not know that purchases came to more than the fund's whole average size. The file prints neither the period nor where the money came from. Purchases above sales have to be paid for with something other than sales, such as new money from investors, dividends or cash already in the fund.</p><p><b>What it teaches.</b> For a fund that is growing or shrinking, the two sides printed apart say more than the ratio.</p><h3>January to June 2022: 250 shares that fell further than 50</h3><p><b>What happened.</b> FinLit compared three index funds between 17 January and 20 June 2022, by AMFI's NAV history. A Nifty Smallcap 250 index fund went from ₹23.2413 to ₹17.0175 a unit, a change of −26.78%. A Nifty 500 index fund of the same house went from ₹17.834 to ₹14.7121, −17.51%. A Nifty 50 index fund of another house went from ₹144.6725 to ₹122.0512, −15.64%.</p><p><b>Why the count did not show it.</b> The fund that fell most follows five times as many shares as the one that fell least. All of them are small companies. Holdings of one kind can move together, however many there are.</p><p><b>How to read the window.</b> FinLit chose these dates because they show a fall. Another window can show another order. The first two are direct plans and the third is a regular plan, whose higher cost makes a small difference. No cause of the fall is claimed here.</p><h3>1998 to 2001: past the limit on one company's capital</h3><p><b>What happened.</b> The schemes of one mutual fund came to own 11.58% of one company's paid-up capital, where the limit is 10%. The excess lasted from 29 July 1998 to 1 September 1999. The fund house told SEBI that the purchases rested on “certain fundamental aspects of investment in that company”.</p><p><b>What was decided.</b> The Tribunal's order records that SEBI's adjudicating officer had set a penalty of ₹5 lakh on the fund house, on two counts, by an order of 9 October 2000. FinLit did not open that earlier order. The fund house appealed. In February 2001 the Securities Appellate Tribunal said that the finding on the limit “is based on facts and cannot be faulted”. It saw no ground for a penalty on the other count, which was about late payment on redemptions. It cut the total to ₹2.5 lakh and disposed of the appeal.</p><p><b>Where it stands.</b> FinLit read the Tribunal's order itself on 27 December 2026. It prints the month and no day. FinLit could not search the Supreme Court's site, and a later order may exist.</p><h3>October 2023: when 30 stocks were more than 30</h3><p><b>What happened.</b> A focused fund may have at most 30 stocks. SEBI looked at data for April 2019 to March 2023. Its letter of 19 October 2023 to AMFI says that three such funds had more than thirty stocks, for between one day and 88 days. Twelve focused funds had index futures or options.</p><p><b>Why that counted.</b> A contract on an index brings exposure to every share in the index. A count of the share lines alone would have missed it.</p><p><b>What changed after.</b> SEBI asked for the total exposure to stay within 30 stocks, and for funds beyond it to be brought back within one month of the letter. The letter names no fund.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "Turnover reaches the investor through costs that come out of the NAV, and concentration reaches the investor through swings that come from a few companies or one industry.",
+   "body_html": "<h3>Costs that build up</h3><p>Trading costs are paid from the fund's money. An investor never gets a bill for them, but the NAV is lower by that amount. A yearly cost also takes away the growth that the money would have earned later.</p><p>Here is an example with an assumed return of 10% a year before these costs. It counts tax and stamp duty only. At a turnover of 20% every year the cost is 0.043% a year. At 100% it is 0.215%. After ten years ₹1,00,000 grows to ₹2,58,362 in the first case and ₹2,54,349 in the second. The gap is ₹4,013.</p><p>The example treats both funds as earning the same before costs. In practice the point of a trade is to end up with something better, so real funds with different turnover will seldom earn the same. Whether a trade was worth its cost shows only in the return after all costs.</p><h3>What the printed costs show</h3><p>AMFI's table of expense ratios has a column for brokerage and one for transaction costs. For 30 November 2026, regular plans, it gives 0.01% for brokerage in DSP Small Cap Fund, 0.06% in DSP Large Cap Fund and 0.13% in Franklin India Multi Cap Fund. DSP's files print sales of 10.98% for the first and 56.24% for the second as the lower side. Franklin's factsheet of 30 October 2026 prints an equity turnover of 98.70% for the third.</p><p>In these three the higher ratio stands beside the higher brokerage. Three funds do not prove a rule. Brokerage also depends on the rate agreed with the broker, and the lower side does not count all trades.</p><p>For the industry, SEBI's paper of May 2023 gave the spending on brokerage and transaction costs in 2021-22 as ₹2,121 crore for 8 large fund houses, ₹1,066 crore for 10 medium ones and ₹279 crore for 24 small ones, ₹3,466 crore together. It said that some schemes had spent more on this than even the maximum expense limit. SEBI's paper of October 2025 put the brokerage of equity schemes other than arbitrage funds at 5 to 12 basis points for April 2023 to March 2024. For arbitrage funds it was 1.18 to 1.34. One basis point is 0.01%.</p><h3>What concentration does to an investor's path</h3><p>In a fund with few large holdings, news about one company can move the NAV on that day. In a fund with a long list of equal holdings it shows far less. News about a whole industry is different: it can move most of the shares in that industry at once, whether the fund has five of them or twenty-five.</p><p>Weights that differ widely from the index's own also raise the chance that a fund ends far from its index, in either direction. That distance is measured by tracking error, and the return earned for it by the information ratio. Both have pages of their own: <a href=\"/learn/knowledge/mutual-funds/tracking-error-and-tracking-difference\">tracking error</a> and <a href=\"/learn/knowledge/mutual-funds/sharpe-sortino-and-information-ratios\">information ratio</a>.</p><h3>What it does in the market</h3><p>A fund that owns a large part of a company's freely traded shares may need many days to leave without moving the price. This is one reason why size matters together with concentration: a 5% holding is easy to move in a small fund and may be hard in a very large one. SEBI's limit on a company's paid-up capital works on this side. It looks at all schemes of a house together.</p><p>Funds that follow the same index trade the same shares when the index changes. Their turnover then comes from the index and not from a view on a company.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "Turnover and concentration are simple figures with blind spots, and two of them can be compared only when they were worked out in the same way.",
+   "body_html": "<h3>Limits of the turnover figure</h3><ul><li><b>Flows blur it.</b> The lower side can look small when a fund grows or shrinks fast. The fund with the lowest figure is not always the one that traded least.</li><li><b>The count differs.</b> A line with derivatives cannot stand beside a line without them. An equity fund cannot stand beside an arbitrage or a debt fund.</li><li><b>It gives no reason.</b> The same figure can come from new ideas, from a change in the index, from a merger of companies or from investors who left.</li><li><b>It is late.</b> The figure covers the past year. A trade made eleven months ago counts as much as one made last week, and a burst of trading drops out only after a year.</li><li><b>It is not a cost.</b> It has to be multiplied by rates to become one, and part of the cost, the price effect, is not printed in the files read.</li><li><b>The unit can mislead.</b> A figure of 0.39 and a figure of 39% are the same.</li></ul><h3>Limits of the concentration figures</h3><ul><li><b>One day only.</b> The file shows the month-end. What the fund owned in the middle of the month is not in it.</li><li><b>Names are not groups.</b> Two companies of one business house are two lines. Added together they may be the largest holding.</li><li><b>Industry labels vary.</b> A company with several businesses gets one label.</li><li><b>The base varies.</b> A weight can be a share of net assets or of the share part only. In a fund with much cash the two differ.</li><li><b>Derivatives sit elsewhere.</b> A futures contract on an index can add exposure that the list of shares does not show, as the case of October 2023 did.</li><li><b>The effective number does not look at how shares move together.</b> Forty equal bank shares have an effective number of 40, though all of them are banks.</li></ul><h3>Wrong conclusions to avoid</h3><p>“Low turnover means low cost.” Often it does, but Fund B in this page's example had a third of Fund A's ratio and paid more in tax and stamp duty.</p><p>“High turnover means a bad fund.” The figure alone does not show it. DSP Mutual Fund's own page says that “one cannot state that a low portfolio turnover is better than a high portfolio turnover”.</p><p>“A turnover of 100% means that every share was replaced.” It does not. A part of the fund may have been traded several times and the rest not at all. Nippon India Mutual Fund's page makes the same point.</p><p>“More holdings, less risk.” Not always. Added holdings can spread the risk when they are large enough to matter and do not move fully in step with the rest. FINRA, a body that oversees US brokers, lists investments in the same industry among the causes of concentration, because they tend to move together.</p><p>“A share above 10% shows a breach.” Not by itself. Prices can carry it there, and index, sector and thematic schemes are outside that limit.</p>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "A record of turnover and concentration is most useful when each figure is written down with its date, its unit and what the fund house counted.",
+   "body_html": "<h3>What can be noted from the documents</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Figure</th><th>Where it stands</th><th>How often</th></tr></thead><tbody><tr><td>Turnover, with its unit and what it includes</td><td>Portfolio file or factsheet</td><td>Monthly</td></tr><tr><td>Purchases and sales, where printed apart</td><td>Portfolio file</td><td>Monthly, in the houses that print them</td></tr><tr><td>Net assets now and a year ago</td><td>Factsheet</td><td>Monthly</td></tr><tr><td>Number of holdings and top ten</td><td>Portfolio file</td><td>Monthly</td></tr><tr><td>Largest industry</td><td>Portfolio file</td><td>Monthly</td></tr><tr><td>Brokerage and transaction cost</td><td>AMFI's table of expense ratios</td><td>Daily figures</td></tr></tbody></table></div><p>Net assets belong in the list because they show whether a fund grew or shrank. That helps to read the lower side.</p><p>Setting a figure beside the same fund's own past avoids most problems of comparison, since the house's method usually stays the same. A jump is a question, not an answer: money may have come in, the index may have changed, or the house may have changed what it counts.</p><p>A comparison between two funds works only within one kind of fund, on one date and with the same line.</p><h3>Dates ahead</h3><ul><li><b>By the tenth of each month:</b> the portfolio files of the month before, by the general rule.</li><li><b>1 April 2027:</b> the start of net settlement of money for schemes' share trades.</li><li><b>The Union Budget and its Finance Act:</b> the rates of securities transaction tax.</li><li><b>SEBI's next Master Circular for mutual funds:</b> paragraph 3.11, paragraph 4.3 and paragraph 13.1.</li></ul>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "Questions on portfolio turnover and concentration mostly come down to two points: what was counted, and whether a long list of holdings really spreads the risk.",
+   "body_html": "<p>The answers below use the figures and dates given in the sections above.</p><details class=\"kd-dd\"><summary>What does the portfolio turnover ratio of a mutual fund tell an investor?</summary><div><p>The portfolio turnover ratio tells how much of the fund was traded in a year, by the lower of its purchases and sales against its average assets. It matters because every trade has a cost that comes out of the NAV. In tax and stamp duty alone, a ratio of 40% with equal purchases and sales costs 0.086% of the fund a year. The ratio does not say whether the trades were good ones, and it does not show how many names changed.</p></div></details><details class=\"kd-dd\"><summary>Is a high portfolio turnover ratio bad?</summary><div><p>A high portfolio turnover ratio is neither good nor bad by itself. It means that a larger part of the fund was traded both ways, which usually costs more, and that cost has to be earned back. An arbitrage fund has a very high ratio because of how it works. In an equity fund the return after all costs already includes the effect of the trades. SEBI's texts that FinLit read name no normal, high or low level.</p></div></details><details class=\"kd-dd\"><summary>Can portfolio turnover be above 100%?</summary><div><p>Portfolio turnover is above 100% when both purchases and sales in the year are larger than the fund's average assets. Tata Arbitrage Fund printed an equity turnover of 275.95% at 30 November 2026. It does not mean that every holding was replaced, because the same part of a fund can be traded several times.</p></div></details><details class=\"kd-dd\"><summary>Why does a fund print two turnover figures?</summary><div><p>Two turnover figures usually differ in what they count. Parag Parikh Flexi Cap Fund printed 42.38% with equity arbitrage and 19.94% without it at 30 November 2026. SBI, Tata, quant and Franklin Templeton print one line for equity and one for gross exposure. In the Tata and Franklin factsheets the second adds debt and derivatives. DSP prints purchases and sales apart.</p></div></details><details class=\"kd-dd\"><summary>Why does an index fund have any turnover at all?</summary><div><p>An index fund has turnover because it trades when its index changes, when investors bring or take out money, and when dividends are invested. DSP Nifty 50 Index Fund's file of 30 November 2026 prints 34.73% for purchases and 9.68% for sales. Three fund houses' method sheets call the ratio not applicable to passive funds.</p></div></details><details class=\"kd-dd\"><summary>What is concentration risk in a mutual fund?</summary><div><p>Concentration risk in a mutual fund is the risk that a few holdings, or many holdings of one kind, decide most of the result. It can sit in single companies, in one industry or in one size of company. It is not the same as the chance of a loss, since a widely spread fund can fall too.</p></div></details><details class=\"kd-dd\"><summary>How much of a fund is usually in its top 10 holdings?</summary><div><p>The top 10 share depends on the number of holdings and on how evenly they are weighted. In FinLit's five examples of 30 November 2026 it ran from 22.62% in an equal-weight index fund to 54.60% in a Nifty 50 index fund. Five funds are examples and not an average of the industry.</p></div></details><details class=\"kd-dd\"><summary>Does a fund with more stocks have less risk?</summary><div><p>A fund with more stocks does not always have less risk. Between 17 January and 20 June 2022 an index fund on 250 small companies lost more than one on 50 large ones: the changes were −26.78% and −15.64%. FinLit chose that window because it shows a fall. Extra stocks can help when they are large enough to count and do not move fully in step with the others.</p></div></details><details class=\"kd-dd\"><summary>What is the effective number of holdings?</summary><div><p>The effective number of holdings is the number of equal-sized holdings that would give the same concentration. It is one divided by the sum of the squared weights. Four shares at 40%, 30%, 20% and 10% have an effective number of 3.3. It is always between one and the actual count.</p></div></details><details class=\"kd-dd\"><summary>Is there a SEBI limit on concentration in equity funds?</summary><div><p>SEBI's limit on concentration in an equity scheme is 10% of net assets in any one entity. Index funds, ETFs, sector and thematic schemes are outside it. FinLit found no limit on one industry in an actively managed equity scheme in the Master Circular of 20 March 2026 or in the 2026 Regulations, read on 27 December 2026. SEBI's circulars of 21 March to 26 October 2026 were not all read.</p></div></details><details class=\"kd-dd\"><summary>Do trades inside a fund create tax for the investor in India?</summary><div><p>Trades inside a fund do not by themselves create income tax for the investor in India, because the income of a mutual fund registered with SEBI is exempt in the fund. The fund does pay securities transaction tax and stamp duty on its trades, and these lower the NAV. The investor's own tax arises on redemption or on amounts paid out.</p></div></details><h3>Terms</h3><ul><li><b>Portfolio turnover ratio:</b> The lower of a fund's purchases and sales in a year, divided by its average assets.</li><li><b>Equity turnover:</b> A turnover line for the share part of a fund. Houses do not explain in the same way what it includes.</li><li><b>Gross exposure turnover:</b> A second turnover line, which adds debt and derivatives to equity in the factsheets that explain it.</li><li><b>Top ten share:</b> The weights of the ten largest holdings added together.</li><li><b>Effective number of holdings:</b> One divided by the sum of the squared weights: how many equal holdings would be as concentrated.</li><li><b>Herfindahl-Hirschman index:</b> The sum of the squared weights. It is higher when a few holdings are large.</li><li><b>Passive breach:</b> A limit passed through prices, redemptions or other causes that are not an act or omission of the fund house.</li><li><b>Price effect:</b> The amount by which a large order moves the price against itself while it is filled.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "The figures on portfolio turnover and concentration come from fund houses' own files, SEBI and AMFI texts and Acts, read on 27 December 2026, with every sum worked out again by FinLit.",
+   "body_html": "<p><b>How the figures were made.</b> Weights, top tens, industries and effective numbers were worked out from the market values in the month-end portfolio files of DSP Mutual Fund and PPFAS Mutual Fund for 30 November 2026. The industry names are the houses' own. Turnover figures are those the houses printed. DSP's files print two figures, for purchases and for sales, without the period or the base; calling the lower one the turnover follows AMFI's method.</p><p><b>What the cost sum leaves out.</b> It counts securities transaction tax and stamp duty only. Brokerage, exchange charges, GST and the price effect are outside it, because no source read gives them for a single fund in a form that could be added. SEBI's fee on trades falls on the broker and is not in the sum. The exchanges' own websites were not opened.</p><p><b>What was searched and not found.</b> The Master Circular of 20 March 2026 was searched for “turnover” and “sector”, and so were the 2026 Regulations as amended to 10 October 2026, on 27 December 2026. Neither sets a level of turnover, and neither has a cap on one industry in an actively managed equity scheme. SEBI's circulars of 21 March to 26 October 2026 were not all read. For the rules on credit rating steps and on sector and group limits in debt schemes, the first date was not traced; the table shows the date of the text read.</p><p><b>Pages without a date.</b> Three houses' method sheets and one investor page print no date. They carry the day on which they were read. The European text is a copy that stops at 31 December 2020.</p><p><b>Studies.</b> Two are used, both on US funds. Their full texts were opened, and the parts on method and main results were read. No study of Indian funds was read for this page.</p><p><b>Education only.</b> Funds are named because their printed figures are used. No fund, house or share is recommended or judged, and nothing here is advice.</p>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "mc",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds as on March 20, 2026, HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026",
+   "section": "paras 3.11, 4.3, 4.5.6, 6.1.1, 6.7.3, 7.19.1, 13.1; formats pp. 580 to 583, 589, 620, 621, 648; whole text searched for “turnover” and “sector”",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "regs",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 2026 (amended up to October 10, 2026)",
+   "section": "regs 41, 66(9), 66(10); Sixth Schedule; whole text searched for “turnover” and “sector”",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792659909505.pdf",
+   "published": "2026-10-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "r96",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 1996 (last amended on November 1, 2025; now replaced)",
+   "section": "reg 1(2); Seventh Schedule with footnotes, pp. 128 to 132",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768571780322.pdf",
+   "published": "2025-11-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c2002",
+   "publisher": "SEBI",
+   "document": "Circular MFD/CIR/14/18337/2002, Portfolio Disclosures",
+   "section": "whole",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/cirmfd142002_h.html",
+   "published": "2002-09-19",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c2012",
+   "publisher": "SEBI",
+   "document": "Circular CIR/IMD/DF/21/2012, Steps to re-energise Mutual Fund Industry",
+   "section": "paras H and N.1",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1347547815927.pdf",
+   "published": "2012-09-13",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c2016",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF2/CIR/P/2016/42, Circular on Mutual Funds",
+   "section": "part B, para 1; applicability para 2",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1458300086490.pdf",
+   "published": "2016-03-18",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c2019",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF3/CIR/P/2019/011, Portfolio Concentration Norms for Equity ETFs and Index Funds",
+   "section": "whole",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2019/1547119165305.pdf",
+   "published": "2019-01-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c2022p",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DOF2/P/CIR/2022/69, Development of Passive Funds",
+   "section": "paras 2 and 3",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2022/1653307308174.pdf",
+   "published": "2022-05-23",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c2022r",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2022/39, Timelines for Rebalancing of Portfolios of Mutual Fund Schemes",
+   "section": "whole",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2022/1648639233807.pdf",
+   "published": "2022-03-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c2003",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/IMD/CIR No. 10/22701/03, minimum number of investors in schemes and plans",
+   "section": "whole",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/cirmf102003_h.html",
+   "published": "2003-12-12",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c26f",
+   "publisher": "SEBI",
+   "document": "Circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026, Categorization and rationalization of mutual fund schemes",
+   "section": "equity table, row 10",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/1772079826878.pdf",
+   "published": "2026-02-26",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "let",
+   "publisher": "SEBI",
+   "document": "Policy related Letters and Emails issued by SEBI as on March 20, 2026",
+   "section": "item 121, letter of October 19, 2023, pp. 137 and 138; item 143.5(b), letter of April 12, 2024",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/mar-2026/Policy%20related%20Letters%20and%20Emails%20issued%20by%20SEBI%20as%20on%20March%2020%202026_p.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "net",
+   "publisher": "SEBI",
+   "document": "Circular HO/24/13/(1)2026-IMD-POD-2/I/25242/2026, Framework for net settlement of funds",
+   "section": "paras 3, 9 and 14",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1793874209372.pdf",
+   "published": "2026-11-05",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "cp23",
+   "publisher": "SEBI",
+   "document": "Consultation Paper on Review of Total Expense Ratio charged by AMCs",
+   "section": "para 5.1.1, pp. 11 to 13",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2023/1684756281533.pdf",
+   "published": "2023-05-18",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "cp25",
+   "publisher": "SEBI",
+   "document": "Consultation paper on comprehensive review of SEBI (Mutual Funds) Regulations, 1996",
+   "section": "p. 6",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2025/1761660314120.pdf",
+   "published": "2025-10-28",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sat01",
+   "publisher": "Securities Appellate Tribunal, on the SEBI website",
+   "document": "Appeal No. 30/2000, Shriram Asset Management Co. Ltd v. SEBI, order",
+   "section": "whole order",
+   "url": "https://www.sebi.gov.in/satorders/ShriramAMC.html",
+   "published": "2001-02",
+   "read": "2026-12-27",
+   "date_note": "the order prints only the month: \"February, 2001\""
+  },
+  {
+   "id": "fee",
+   "publisher": "SEBI",
+   "document": "SEBI (Stock Brokers) Regulations, 2026",
+   "section": "reg. 41, table of fees, p. 44",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1767852346757.pdf",
+   "published": "2026-01-07",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "a14",
+   "publisher": "AMFI",
+   "document": "Best Practices Guidelines Circular No. 14/2007-08, Standardization of Fact Sheets and News Letters",
+   "section": "annexure, p. 6",
+   "url": "https://www.amfiindia.com/Themes/Theme1/downloads/circulars/SEBI/CU27-BP%2014%20Standardization%20-Fact%20Sheets%20Dt.October%2025,%202007.pdf",
+   "published": "2007-10-25",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "a61",
+   "publisher": "AMFI",
+   "document": "Best Practice Guidelines Circular No. 61/2015-16, Standardization of Information in Factsheets",
+   "section": "schedules 1 and 2 (scanned pages, read as pictures)",
+   "url": "https://www.amfiindia.com/Themes/Theme1/downloads/circulars/SEBI/CU81-AMFI%20BP%20Circular%20No.%2061%20dt.%2014-Sep-15-Standardization%20of%20information%20in%20Factsheets.pdf",
+   "published": "2015-09-14",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "a64",
+   "publisher": "AMFI",
+   "document": "Best Practice Guidelines Circular No. 64/2015-16, Clarification of Circular 61",
+   "section": "p. 3 (scanned pages, read as pictures)",
+   "url": "https://www.amfiindia.com/Themes/Theme1/downloads/circulars/SEBI/CU84-AMFI%20Best%20Practice%20Cir.%2064%20dt.%2029-Oct-15-Clarification%20of%20Cir%2061.pdf",
+   "published": "2015-10-29",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ftm",
+   "publisher": "Franklin Templeton Mutual Fund",
+   "document": "Calculation methodology for factsheet measures",
+   "section": "item 7",
+   "url": "https://franklintempletonprod.widen.net/s/wrwwtdlhhs/calculation-and-methodology",
+   "published": "2026-12-27",
+   "read": "2026-12-27",
+   "date_note": "no printed date; the day it was read"
+  },
+  {
+   "id": "axm",
+   "publisher": "Axis Mutual Fund",
+   "document": "Calculation methodology for factsheet measures",
+   "section": "item on turnover",
+   "url": "https://www.axismf.com/1/5/1423/1484/4575/Calculation_Methodology_aef9927378.pdf",
+   "published": "2026-12-27",
+   "read": "2026-12-27",
+   "date_note": "no printed date; the day it was read"
+  },
+  {
+   "id": "ppm",
+   "publisher": "PPFAS Mutual Fund",
+   "document": "Calculation methodology for factsheet measures",
+   "section": "item 7",
+   "url": "https://amc.ppfas.com/downloads/calculation-methodology.pdf",
+   "published": "2026-12-27",
+   "read": "2026-12-27",
+   "date_note": "no printed date; the day it was read"
+  },
+  {
+   "id": "ppfs",
+   "publisher": "PPFAS Mutual Fund",
+   "document": "Factsheet for November 2026",
+   "section": "p. 2",
+   "url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-November-2026.pdf?09122026",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ppn",
+   "publisher": "PPFAS Mutual Fund",
+   "document": "Parag Parikh Flexi Cap Fund, Monthly Portfolio Statement as on November 30, 2026 (spreadsheet)",
+   "section": "sheet PPFCF",
+   "url": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFCF_PPFAS_Monthly_Portfolio_Report_November_30_2026.xlsx?09122026",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dspn",
+   "publisher": "DSP Mutual Fund",
+   "document": "Month-end portfolios as on 30 November 2026 (equity workbook in a zip file)",
+   "section": "the sheet of each scheme, holdings and the lines on turnover",
+   "url": "https://www.dspim.com/media/pages/mandatory-disclosures/portfolio-disclosures/4e32342e92-1797836058/dsp-monthend-portfolio-as-on-30-november-2026.zip",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dspf",
+   "publisher": "DSP Mutual Fund",
+   "document": "Factsheet, August 31, 2026",
+   "section": "pp. 4 to 10",
+   "url": "https://www.dspim.com/media/pages/downloads/33cdbbf589-1791792494/dsp-factsheet-august-2026.pdf",
+   "published": "2026-08-31",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ftf",
+   "publisher": "Franklin Templeton Mutual Fund",
+   "document": "Factsheet as on October 30, 2026",
+   "section": "pp. 21, 24, 110, 114",
+   "url": "https://www.franklintempletonindia.com/download/en-in/fund-factsheets/156ab331-0352-408b-80e6-6bdde7b3c297/Factsheet-as-on-October-30-2026_web.pdf",
+   "published": "2026-10-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sbi",
+   "publisher": "SBI Mutual Fund",
+   "document": "All schemes factsheet, November 2026",
+   "section": "pp. 24, 28, 62",
+   "url": "https://www.sbimf.com/docs/default-source/scheme-factsheets/all-sbimf-schemes-factsheet-november-2026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "tata",
+   "publisher": "Tata Mutual Fund",
+   "document": "Factsheet, November 2026",
+   "section": "pp. 16, 34, 40, 163",
+   "url": "https://www.tatamutualfund.com/system/files/2026-12/TataMF%20Factsheet-November2026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "qua",
+   "publisher": "quant Mutual Fund",
+   "document": "Factsheet, November 2026 (data as on October 31, 2026)",
+   "section": "pp. 24, 72",
+   "url": "https://quantmutual.com/Admin/Factsheet/quant_Factsheet_-_November_2026.pdf",
+   "published": "2026-10-31",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ter",
+   "publisher": "AMFI",
+   "document": "Total expense ratio of mutual fund schemes, daily figures for November 2026 (spreadsheet)",
+   "section": "rows of 30 November 2026, regular plan",
+   "url": "https://www.amfiindia.com/api/populate-te-rdata-revised?MF_ID=All&Month=11-2026&strCat=-1&strType=-1&excel=true",
+   "published": "2026-11-30",
+   "read": "2026-12-27",
+   "date_note": "the full spreadsheet is in K080/src/ter_nov26.xlsx; the extract holds the schemes of three houses"
+  },
+  {
+   "id": "nv55",
+   "publisher": "AMFI",
+   "document": "NAV history report, fund house code 55, 17-Nov-2021 to 10-Feb-2022 and 06-May-2022 to 30-Jul-2022",
+   "section": "codes 147623 and 147625",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?mf=55&tp=1&frmdt=06-May-2022&todt=30-Jul-2022",
+   "published": "2022-07-30",
+   "read": "2026-12-27",
+   "date_note": "the first file has the same address with 17-Nov-2021 and 10-Feb-2022; the last date asked for is used"
+  },
+  {
+   "id": "nv27",
+   "publisher": "AMFI",
+   "document": "NAV history report, fund house code 27, 09-Nov-2021 to 02-Feb-2022 and 28-Apr-2022 to 22-Jul-2022",
+   "section": "code 100484",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?mf=27&tp=1&frmdt=28-Apr-2022&todt=22-Jul-2022",
+   "published": "2022-07-22",
+   "read": "2026-12-27",
+   "date_note": "the first file has the same address with 09-Nov-2021 and 02-Feb-2022; the last date asked for is used"
+  },
+  {
+   "id": "fa04",
+   "publisher": "Government of India",
+   "document": "The Finance (No. 2) Act, 2004",
+   "section": "section 98, Table, Sl. Nos. 1 and 2",
+   "url": "https://indiacode.gov.in/server/api/core/bitstreams/09598412-e2f1-4e34-9ce9-029cad811c6d/content",
+   "published": "2004-09-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fa12",
+   "publisher": "Government of India",
+   "document": "The Finance Act, 2012",
+   "section": "section 153, p. 77 of the file",
+   "url": "https://indiacode.gov.in/server/api/core/bitstreams/f446e88e-9190-4cd2-b09d-b5b122ca1d83/content",
+   "published": "2012-05-28",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "m24",
+   "publisher": "Ministry of Finance",
+   "document": "Memorandum explaining the provisions in the Finance (No. 2) Bill, 2024",
+   "section": "securities transaction tax",
+   "url": "https://www.indiabudget.gov.in/budget2024-25/doc/memo.pdf",
+   "published": "2024",
+   "read": "2026-12-27",
+   "date_note": "the file prints only the year"
+  },
+  {
+   "id": "fa24",
+   "publisher": "Government of India",
+   "document": "The Finance (No. 2) Act, 2024",
+   "section": "section 162",
+   "url": "https://indiacode.gov.in/server/api/core/bitstreams/556bf6b5-ea49-42db-a2e5-4f1a4c3c6b35/content",
+   "published": "2024-08-16",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fa26",
+   "publisher": "Government of India",
+   "document": "The Finance Act, 2026",
+   "section": "section 159",
+   "url": "https://indiacode.gov.in/server/api/core/bitstreams/a4f65070-0d51-4c64-87c9-7279ecd39cf0/content",
+   "published": "2026-03-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "stamp",
+   "publisher": "Government of India",
+   "document": "The Indian Stamp Act, 1899, as kept by India Code",
+   "section": "section 9A; Schedule I, Article 56A",
+   "url": "https://indiacode.gov.in/server/api/core/bitstreams/dc504bf4-89fc-4298-8ce6-edc6da5731d0/content",
+   "published": "2026-12-27",
+   "read": "2026-12-27",
+   "date_note": "no date of consolidation printed; the day it was read"
+  },
+  {
+   "id": "ita",
+   "publisher": "Government of India",
+   "document": "The Income-tax Bill, 2025 as passed by both Houses (the Income-tax Act, 2025, Act 30 of 2025)",
+   "section": "Schedule VII, Table, Sl. No. 20",
+   "url": "https://sansad.in/getFile/BillsTexts/LSBillTexts/PassedBothHouses/Income828202553007PM.pdf?source=legislation",
+   "published": "2025-08-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "us98",
+   "publisher": "US Securities and Exchange Commission, in the Federal Register",
+   "document": "Registration Form Used by Open-End Management Investment Companies, 63 FR 13916",
+   "section": "text on concentration; Item 4 Instruction 4; Form N-1A turnover instruction",
+   "url": "https://www.govinfo.gov/content/pkg/FR-1998-03-23/html/98-7070.htm",
+   "published": "1998-03-23",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "us09",
+   "publisher": "US Securities and Exchange Commission, in the Federal Register",
+   "document": "Enhanced Disclosure and New Prospectus Delivery Option, 74 FR 4546",
+   "section": "portfolio turnover rate, pp. 4554 and 4590",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2009-01-26/pdf/E9-1035.pdf",
+   "published": "2009-01-26",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "us22",
+   "publisher": "US Securities and Exchange Commission, in the Federal Register",
+   "document": "Tailored Shareholder Reports, 87 FR 72758",
+   "section": "Form N-1A, Item 13, Instruction 4",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2022-11-25/html/2022-23756.htm",
+   "published": "2022-11-25",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ica",
+   "publisher": "US Government Publishing Office",
+   "document": "Investment Company Act of 1940, as amended",
+   "section": "section 5(b)",
+   "url": "https://www.govinfo.gov/content/pkg/COMPS-1879/pdf/COMPS-1879.pdf",
+   "published": "2026-12-09",
+   "read": "2026-12-27",
+   "date_note": "the text prints that it is as amended through a law enacted on 9 December 2026"
+  },
+  {
+   "id": "coll",
+   "publisher": "UK Financial Conduct Authority",
+   "document": "Collective Investment Schemes sourcebook (COLL)",
+   "section": "COLL 5.2.11R, 5.2.31R",
+   "url": "https://api-handbook.fca.org.uk/files/sourcebook/COLL.pdf",
+   "published": "2026-11",
+   "read": "2026-12-27",
+   "date_note": "prints \"last updated in November 2026\", no day"
+  },
+  {
+   "id": "eu52",
+   "publisher": "European Union, text kept by legislation.gov.uk",
+   "document": "Directive 2009/65/EC (UCITS), Article 52",
+   "section": "paragraphs 1, 2 and 5",
+   "url": "https://www.legislation.gov.uk/eudr/2009/65/article/52",
+   "published": "2009-07-13",
+   "read": "2026-12-27",
+   "date_note": "date of the Directive; this copy stops at 31 December 2020"
+  },
+  {
+   "id": "eu53",
+   "publisher": "European Union, text kept by legislation.gov.uk",
+   "document": "Directive 2009/65/EC (UCITS), Article 53",
+   "section": "whole",
+   "url": "https://www.legislation.gov.uk/eudr/2009/65/article/53",
+   "published": "2009-07-13",
+   "read": "2026-12-27",
+   "date_note": "date of the Directive; this copy stops at 31 December 2020"
+  },
+  {
+   "id": "pst",
+   "publisher": "Seminar copy, University of Houston, Bauer College",
+   "document": "L. Pastor, R. Stambaugh, L. Taylor, Do Funds Make More When They Trade More?, draft of October 10, 2014",
+   "section": "abstract and section 1",
+   "url": "https://www.bauer.uh.edu/departments/finance/seminars/documents/Lubos-Pastor-turnover3.pdf",
+   "published": "2014-10-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ksz",
+   "publisher": "University of Texas at Austin, page of an author",
+   "document": "M. Kacperczyk, C. Sialm, L. Zheng, Industry Concentration and Mutual Fund Performance, forthcoming in Journal of Investment Management",
+   "section": "digest; sections 1 and 2, Table 1",
+   "url": "https://faculty.mccombs.utexas.edu/Clemens.Sialm/JOIM_final.pdf",
+   "published": "2006-05",
+   "read": "2026-12-27",
+   "date_note": "prints the month only"
+  },
+  {
+   "id": "nip",
+   "publisher": "Nippon India Mutual Fund",
+   "document": "Portfolio Turnover Ratio, investor education page",
+   "section": "whole",
+   "url": "https://mf.nipponindiaim.com/investoreducation/turnover-ratio",
+   "published": "2026-12-27",
+   "read": "2026-12-27",
+   "date_note": "no printed date; the day it was read"
+  },
+  {
+   "id": "dspq",
+   "publisher": "DSP Mutual Fund",
+   "document": "What is Portfolio Turnover Ratio? How to use it while investing in Mutual Funds?",
+   "section": "whole",
+   "url": "https://www.dspim.com/learn/articles/mutual-fund-advanced/what-is-portfolio-turnover-ratio-how-should-i-use-this-ratio-while-investing-in-a-mutual-fund",
+   "published": "2026-11",
+   "read": "2026-12-27",
+   "date_note": "prints \"Updated Nov 2026\""
+  },
+  {
+   "id": "fin",
+   "publisher": "FINRA, the US brokers' own regulatory body",
+   "document": "Concentrate on Concentration Risk",
+   "section": "whole",
+   "url": "https://www.finra.org/investors/insights/concentration-risk",
+   "published": "2022-06-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c2025j",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/PoD2/P/CIR/2025/92, Timelines for rebalancing of portfolios in cases of all passive breaches",
+   "section": "whole",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2025/1750938257248.pdf",
+   "published": "2025-06-26",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "finlit",
+   "publisher": "FinLit",
+   "document": "Portfolio Turnover and Concentration: assumptions, invented examples and counts used on this page",
+   "section": "invented examples; counts made from the fund houses' files; FinLit's own pages",
+   "url": "https://finlitventures.com/learn/knowledge/mutual-funds/portfolio-turnover-and-concentration",
+   "published": "2026-12-27",
+   "read": "2026-12-27",
+   "date_note": "this page; dated by the day it was written"
+  },
+  {
+   "id": "act101",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 1996, SEBI's older text with amendments noted up to 30 July 2002",
+   "section": "Seventh Schedule, clauses 1, 2 and 10; notes 87 and 94",
+   "url": "https://www.sebi.gov.in/acts/act101.html",
+   "published": "2002-07-30",
+   "read": "2026-12-27"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "text": "SEBI's Master Circular of 20 March 2026 gives the ratio in its format for the abridged annual report: the lower of sales or purchases, divided by average assets for the year or period. Average assets are average daily net assets.",
+   "value": null,
+   "unit": "definition",
+   "source": "mc",
+   "locator": "formats, Key Statistics, notes 3 and 4, pp. 582 and 583",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f2",
+   "text": "The same format also asks for the \"Aggregate Value of Purchase and Sale\" with its percentage of average assets. By FinLit's reading that counts both sides.",
+   "value": null,
+   "unit": "definition",
+   "source": "mc",
+   "locator": "formats, note 1.7, p. 580",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f3",
+   "text": "AMFI's 2007 guide gave turnover for equity funds as the lower of sales or purchases, divided by average assets for the last rolling 12 months.",
+   "value": null,
+   "unit": "definition",
+   "source": "a14",
+   "locator": "annexure, p. 6",
+   "as_of": "2007-10-25"
+  },
+  {
+   "id": "f4",
+   "text": "AMFI's 2015 note uses the lower of purchases or sales in the period over average assets for the period. The period is the last one year.",
+   "value": null,
+   "unit": "definition",
+   "source": "a64",
+   "locator": "p. 3",
+   "as_of": "2015-10-29"
+  },
+  {
+   "id": "f5",
+   "text": "AMFI's note of 29 October 2015 leaves out CBLO, repo, fixed deposits, margin deposits, mutual fund units and securities lending. It says to include fixed income securities and equity derivatives.",
+   "value": null,
+   "unit": "what counts",
+   "source": "a64",
+   "locator": "p. 3",
+   "as_of": "2015-10-29"
+  },
+  {
+   "id": "f6",
+   "text": "AMFI's circular of September 2015 names portfolio turnover for equity funds in its list but prints no formula beside it.",
+   "value": null,
+   "unit": "finding",
+   "source": "a61",
+   "locator": "schedules 1 and 2",
+   "as_of": "2015-09-14"
+  },
+  {
+   "id": "f7",
+   "text": "That circular treats the factsheet as voluntary.",
+   "value": null,
+   "unit": "finding",
+   "source": "a61",
+   "locator": "opening",
+   "as_of": "2015-09-14"
+  },
+  {
+   "id": "f11",
+   "text": "Nippon India Mutual Fund's investor page works an example: purchases of ₹1,000 crore, sales of ₹800 crore and average assets of ₹1,200 crore give 800 ÷ 1,200, or 66.667%.",
+   "value": "1000; 800; 1200; 66.667",
+   "unit": "%",
+   "source": "nip",
+   "locator": "example",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f12",
+   "text": "Nippon India Mutual Fund's page says that a ratio of 100% does not necessarily mean that all the securities were bought or sold.",
+   "value": 100,
+   "unit": "%",
+   "source": "nip",
+   "locator": "list of points",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f13",
+   "text": "DSP Mutual Fund's investor page takes purchases of ₹800 crore, sales of ₹900 crore and average assets of ₹1,600 crore, and gets 50%.",
+   "value": "800; 900; 1600; 50",
+   "unit": "%",
+   "source": "dspq",
+   "locator": "Computing portfolio turnover",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f14",
+   "text": "DSP Mutual Fund's page says that the ratio should not be used for debt funds, index funds or arbitrage funds.",
+   "value": null,
+   "unit": "finding",
+   "source": "dspq",
+   "locator": "When not to use the portfolio turnover ratio",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f15",
+   "text": "DSP Mutual Fund's page says that “one cannot state that a low portfolio turnover is better than a high portfolio turnover”.",
+   "value": null,
+   "unit": "finding",
+   "source": "dspq",
+   "locator": "Implications",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f16",
+   "text": "The US regulator's 1998 release describes a turnover rate of 200% as equal to a fund buying and selling its whole portfolio twice in a year.",
+   "value": 200,
+   "unit": "%",
+   "source": "us98",
+   "locator": "note 105",
+   "as_of": "1998-03-23"
+  },
+  {
+   "id": "f17",
+   "text": "A fund house's page says the ratio is best used between two funds of the same peer category.",
+   "value": null,
+   "unit": "finding",
+   "source": "nip",
+   "locator": "list of points",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f18",
+   "text": "In September 2002 SEBI asked for the turnover ratio as a footnote in the half-yearly portfolio of an equity-oriented scheme.",
+   "value": null,
+   "unit": "rule",
+   "source": "c2002",
+   "locator": "Equity-oriented Schemes",
+   "as_of": "2002-09-19"
+  },
+  {
+   "id": "f19",
+   "text": "From October 2012 a fund house puts each scheme's portfolio on its website by the tenth day of the next month, in the format of the half-yearly one.",
+   "value": null,
+   "unit": "rule",
+   "source": "c2012",
+   "locator": "para H.1 and H.2",
+   "as_of": "2012-09-13"
+  },
+  {
+   "id": "f20",
+   "text": "SEBI's present portfolio format asks for the turnover ratio as a footnote for equity-oriented schemes, with the industry of each security.",
+   "value": null,
+   "unit": "rule",
+   "source": "mc",
+   "locator": "Format 4C, note 5, p. 589",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f21",
+   "text": "SEBI's circular of March 2016 added a scheme's turnover ratio, its top 10 holdings by issuer and its spread across sectors to the scheme documents.",
+   "value": null,
+   "unit": "rule",
+   "source": "c2016",
+   "locator": "part B, para 1(b) and (d)",
+   "as_of": "2016-03-18"
+  },
+  {
+   "id": "f22",
+   "text": "The scheme document also states the policy on turnover. If a strategy has a significant effect on it, the document briefly discusses that effect and results such as \"higher brokerage and transaction cost\".",
+   "value": null,
+   "unit": "rule",
+   "source": "mc",
+   "locator": "SID format, section C, p. 620",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f23",
+   "text": "The scheme document has its own line for the portfolio turnover ratio.",
+   "value": null,
+   "unit": "rule",
+   "source": "mc",
+   "locator": "SID format, p. 621",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f24",
+   "text": "Equity and debt index funds and ETFs publish every month their exposure to the top 7 issuers or stocks, the top 7 groups and the top 4 sectors.",
+   "value": 7,
+   "unit": "names",
+   "source": "mc",
+   "locator": "para 4.5.6, p. 61",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f25",
+   "text": "A portfolio is now shown within 10 calendar days of the month-end by the general rule. Debt schemes and some passive schemes have dates of their own.",
+   "value": 10,
+   "unit": "days",
+   "source": "mc",
+   "locator": "para 6.1.1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f26",
+   "text": "SEBI's circular uses the words \"excessive portfolio turnover ratio\" for something else: a distributor whose investors' holdings turn over more than two times the industry average.",
+   "value": 2,
+   "unit": "times",
+   "source": "mc",
+   "locator": "para 6.7.3, p. 89",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f27",
+   "text": "SEBI's Master Circular of 20 March 2026 limits a scheme's investment in the shares of any one entity to 10% of its net assets. The limit does not apply to index funds, ETFs, sector or thematic schemes.",
+   "value": 10,
+   "unit": "% of net assets",
+   "source": "mc",
+   "locator": "para 13.1, item 1, p. 197",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f28",
+   "text": "That 10% limit entered the 1996 Regulations on 8 December 1999. The same clause left out index and sector schemes; ETFs were added to the exception on 5 March 2021.",
+   "value": 10,
+   "unit": "% of net assets",
+   "source": "r96",
+   "locator": "Seventh Schedule, clause 10, footnotes 389 to 391, pp. 130 to 131",
+   "as_of": "1999-12-08"
+  },
+  {
+   "id": "f29",
+   "text": "For debt, a scheme can hold up to 10% of net assets in one issuer, or 12% if the trustees and the board of the fund house agree beforehand.",
+   "value": 10,
+   "unit": "% of net assets",
+   "source": "mc",
+   "locator": "para 13.1, item 2, p. 197",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f30",
+   "text": "Inside that limit an actively managed scheme other than a credit risk fund has lower caps by rating: 10% for AAA, 8% for AA, and 6% for A and below.",
+   "value": 6,
+   "unit": "% of net assets",
+   "source": "mc",
+   "locator": "para 13.1, item 2(a)(ii), pp. 197 and 198",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f31",
+   "text": "All the schemes of a mutual fund together can own up to 10% of a company's paid-up capital carrying voting rights.",
+   "value": 10,
+   "unit": "% of paid-up capital",
+   "source": "mc",
+   "locator": "para 13.1, item 5, p. 199",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f32",
+   "text": "A scheme cannot buy unlisted or privately placed securities of its sponsor's group. Listed ones can go up to 25% of net assets, with a separate 35% cap for certain index funds and ETFs.",
+   "value": 25,
+   "unit": "% of net assets",
+   "source": "mc",
+   "locator": "para 13.1, item 6, p. 200",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f33",
+   "text": "A debt scheme can hold up to 20% of net assets in one group, or 25% with approval. Securities of public sector units, public financial institutions and public sector banks are outside the limit.",
+   "value": 20,
+   "unit": "% of net assets",
+   "source": "mc",
+   "locator": "para 13.1, item 7, pp. 200 and 201",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f34",
+   "text": "A debt scheme can hold up to 20% of net assets in one sector, with listed exceptions and extra room for housing finance.",
+   "value": 20,
+   "unit": "% of net assets",
+   "source": "mc",
+   "locator": "para 13.1, item 8, p. 201",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f35",
+   "text": "FinLit found no cap on the weight of one sector in an equity scheme in the investment limits of SEBI's Master Circular of 20 March 2026. The sector limit there is for debt schemes.",
+   "value": null,
+   "unit": "finding",
+   "source": "mc",
+   "locator": "para 13.1, items 1 to 10, pp. 197 to 203",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f36",
+   "text": "An index that an equity index fund or ETF follows needs at least 10 stocks. No stock can weigh more than 25%, or 35% in a sector or thematic index, and the top three together not more than 65%.",
+   "value": 10,
+   "unit": "stocks",
+   "source": "mc",
+   "locator": "para 4.3.1, p. 49",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f37",
+   "text": "The fund house checks these index limits at the end of every calendar quarter.",
+   "value": null,
+   "unit": "rule",
+   "source": "mc",
+   "locator": "para 4.3.2(b), p. 49",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f38",
+   "text": "After a passive breach a scheme other than an index fund, ETF or overnight fund has 30 business days to come back, or up to 60 more if its investment committee agrees.",
+   "value": "30; 60",
+   "unit": "business days",
+   "source": "mc",
+   "locator": "paras 3.11.1 to 3.11.3, pp. 41 to 43",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f39",
+   "text": "An open-ended scheme needs at least 20 investors, and one investor cannot hold more than 25% of it. This is about who owns the fund, not what the fund owns.",
+   "value": 20,
+   "unit": "investors",
+   "source": "mc",
+   "locator": "para 7.19.1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f40",
+   "text": "The category rule for a focused fund limits the number of stocks to 30.",
+   "value": 30,
+   "unit": "stocks",
+   "source": "c26f",
+   "locator": "table, row 10",
+   "as_of": "2026-02-26"
+  },
+  {
+   "id": "f41",
+   "text": "A scheme can charge brokerage above its base expense ratio up to 0.06% of the trade value for shares and 0.02% for derivatives. More than that counts inside the base ratio.",
+   "value": 0.06,
+   "unit": "% of trade value",
+   "source": "regs",
+   "locator": "reg 66(9), p. 57",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f42",
+   "text": "Regulatory levies and charges of the exchanges and clearing houses on a trade are outside the base expense ratio.",
+   "value": null,
+   "unit": "rule",
+   "source": "regs",
+   "locator": "reg 66(10), p. 57",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f43",
+   "text": "Securities transaction tax on a delivery trade in shares began at 0.075% for the buyer and 0.075% for the seller.",
+   "value": 0.075,
+   "unit": "%",
+   "source": "fa04",
+   "locator": "section 98, Table, Sl. Nos. 1 and 2",
+   "as_of": "2004-09-10"
+  },
+  {
+   "id": "f44",
+   "text": "The Finance Act, 2012 cut the tax on delivery trades from 0.125% to 0.1% from 1 July 2012, for the buyer and for the seller.",
+   "value": "0.125; 0.1",
+   "unit": "%",
+   "source": "fa12",
+   "locator": "section 153",
+   "as_of": "2012-07-01"
+  },
+  {
+   "id": "f45",
+   "text": "The Finance Ministry wrote in 2024 that the tax on delivery trades in shares is 0.1% on both purchase and sale.",
+   "value": 0.1,
+   "unit": "%",
+   "source": "m24",
+   "locator": "p. 46",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f46",
+   "text": "The Finance Act, 2026 changed only the row on derivatives, serial number 4. The rows on delivery trades were not touched.",
+   "value": null,
+   "unit": "finding",
+   "source": "fa26",
+   "locator": "section 159",
+   "as_of": "2026-03-30"
+  },
+  {
+   "id": "f47",
+   "text": "The Finance (No. 2) Act, 2024 also amended only serial number 4.",
+   "value": null,
+   "unit": "finding",
+   "source": "fa24",
+   "locator": "section 162",
+   "as_of": "2024-08-16"
+  },
+  {
+   "id": "f48",
+   "text": "Stamp duty on a delivery transfer of shares is 0.015%.",
+   "value": 0.015,
+   "unit": "%",
+   "source": "stamp",
+   "locator": "Schedule I, Article 56A(b)",
+   "as_of": "2020-07-01"
+  },
+  {
+   "id": "f49",
+   "text": "On a stock exchange trade the stamp duty is collected from the buyer.",
+   "value": null,
+   "unit": "rule",
+   "source": "stamp",
+   "locator": "section 9A(1)(a)",
+   "as_of": "2020-07-01"
+  },
+  {
+   "id": "f50",
+   "text": "SEBI's own fee on share trades is 0.0001%, on both purchase and sale. The rule puts it on the broker.",
+   "value": 0.0001,
+   "unit": "%",
+   "source": "fee",
+   "locator": "table of fees, cash segment, p. 44",
+   "as_of": "2026-01-07"
+  },
+  {
+   "id": "f51",
+   "text": "The income of a mutual fund registered with SEBI is exempt from income tax in the fund itself.",
+   "value": null,
+   "unit": "rule",
+   "source": "ita",
+   "locator": "Schedule VII, Table, Sl. No. 20",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f52",
+   "text": "SEBI's paper of May 2023 said that some schemes had spent more on brokerage and transaction costs than even the maximum expense limit. Its data are for 2021-22.",
+   "value": null,
+   "unit": "finding",
+   "source": "cp23",
+   "locator": "para 5.1.1.4, p. 12",
+   "as_of": "2022-03-31"
+  },
+  {
+   "id": "f53",
+   "text": "For 2021-22 it gave the spending on brokerage and transaction costs as ₹2,121 crore for 8 large fund houses, ₹1,066 crore for 10 medium ones and ₹279 crore for 24 small ones.",
+   "value": 2121,
+   "unit": "₹ crore",
+   "source": "cp23",
+   "locator": "para 5.1.1.2, p. 12",
+   "as_of": "2022-03-31"
+  },
+  {
+   "id": "f54",
+   "text": "SEBI's paper of October 2025 gave the brokerage of arbitrage funds as 1.18 to 1.34 basis points and of other equity schemes as 5 to 12 basis points, for April 2023 to March 2024. One basis point is 0.01%.",
+   "value": "1.18; 1.34; 5; 12",
+   "unit": "basis points",
+   "source": "cp25",
+   "locator": "p. 6",
+   "as_of": "2024-03-31"
+  },
+  {
+   "id": "f55",
+   "text": "DSP Small Cap Fund, regular plan: 0.01% for brokerage and 0.00% for transaction cost inside a total expense ratio of 1.70% on 30 November 2026.",
+   "value": "0.01; 0; 1.70",
+   "unit": "% of assets a year",
+   "source": "ter",
+   "locator": "row of the scheme",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f56",
+   "text": "DSP Large Cap Fund, regular plan: 0.06% for brokerage and 0.00% for transaction cost inside a total expense ratio of 2.01% on 30 November 2026.",
+   "value": "0.06; 0; 2.01",
+   "unit": "% of assets a year",
+   "source": "ter",
+   "locator": "row of the scheme",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f57",
+   "text": "Franklin India Multi Cap Fund, regular plan: 0.13% for brokerage and 0.01% for transaction cost inside a total expense ratio of 2.31% on 30 November 2026.",
+   "value": "0.13; 0.01; 2.31",
+   "unit": "% of assets a year",
+   "source": "ter",
+   "locator": "row of the scheme",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f59",
+   "text": "SBI Small Cap Fund prints 0.23 for equity turnover and 0.68 for gross exposure turnover at 30 November 2026, in times and not in per cent.",
+   "value": "0.23; 0.68",
+   "unit": "times",
+   "source": "sbi",
+   "locator": "p. 28, turnover lines",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f60",
+   "text": "SBI Contra Fund prints 0.16 for equity turnover and 1.39 for gross exposure turnover at 30 November 2026.",
+   "value": "0.16; 1.39",
+   "unit": "times",
+   "source": "sbi",
+   "locator": "p. 24, turnover lines",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f61",
+   "text": "SBI Arbitrage Fund prints 1.78 for equity turnover and 11.68 for gross exposure turnover at 30 November 2026.",
+   "value": "1.78; 11.68",
+   "unit": "times",
+   "source": "sbi",
+   "locator": "p. 62, turnover lines",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f62",
+   "text": "Tata Small Cap Fund prints 5.21% on both lines at 30 November 2026.",
+   "value": 5.21,
+   "unit": "%",
+   "source": "tata",
+   "locator": "p. 34, turnover lines",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f64",
+   "text": "Tata Arbitrage Fund prints 275.95% for equity turnover and 1365.92% for gross exposure turnover at 30 November 2026.",
+   "value": "275.95; 1365.92",
+   "unit": "%",
+   "source": "tata",
+   "locator": "p. 163, turnover lines",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f65",
+   "text": "quant Small Cap Fund prints 0.39 for equity turnover and 1.02 for gross exposure turnover at 31 October 2026.",
+   "value": "0.39; 1.02",
+   "unit": "times",
+   "source": "qua",
+   "locator": "p. 24, turnover lines",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f66",
+   "text": "quant Arbitrage Fund prints 1.43 for equity turnover and 13.47 for gross exposure turnover at 31 October 2026.",
+   "value": "1.43; 13.47",
+   "unit": "times",
+   "source": "qua",
+   "locator": "p. 72, turnover lines",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f67",
+   "text": "Franklin India Arbitrage Fund prints 975.57% for equity turnover and 1321.61% for gross exposure turnover at 30 October 2026.",
+   "value": "975.57; 1321.61",
+   "unit": "%",
+   "source": "ftf",
+   "locator": "p. 110, item 1",
+   "as_of": "2026-10-30"
+  },
+  {
+   "id": "f68",
+   "text": "The factsheets of Tata and Franklin Templeton mutual funds label gross exposure “Equity + Debt + Derivatives”.",
+   "value": null,
+   "unit": "what counts",
+   "source": "ftf",
+   "locator": "p. 110; Tata factsheet, p. 163",
+   "as_of": "2026-10-30"
+  },
+  {
+   "id": "f69",
+   "text": "SBI Mutual Fund's note says the last 12 months, with equity derivatives included, over average assets of the trailing twelve months.",
+   "value": null,
+   "unit": "what counts",
+   "source": "sbi",
+   "locator": "p. 28, note under turnover",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f70",
+   "text": "The same page heads the figure \"Ratio (Annualized)\".",
+   "value": null,
+   "unit": "finding",
+   "source": "sbi",
+   "locator": "p. 28",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f73",
+   "text": "PPFAS Mutual Fund prints two figures for Parag Parikh Flexi Cap Fund at 30 November 2026: 42.38% with equity arbitrage and 19.94% without it.",
+   "value": "42.38; 19.94",
+   "unit": "%",
+   "source": "ppfs",
+   "locator": "p. 2",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f75",
+   "text": "DSP Mutual Fund's August 2026 factsheet heads its turnover figure \"Last 12 months\".",
+   "value": 12,
+   "unit": "months",
+   "source": "dspf",
+   "locator": "p. 4",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f76",
+   "text": "DSP Focused Fund's portfolio file of 30 November 2026 prints two turnover figures: 38.64% for purchases and 40.24% for sales. The file prints neither the period nor the base.",
+   "value": "38.64; 40.24",
+   "unit": "%",
+   "source": "dspn",
+   "locator": "sheet of the scheme, Portfolio Turn Over Ratio",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f77",
+   "text": "DSP Small Cap Fund's portfolio file of 30 November 2026 prints two turnover figures: 14.75% for purchases and 10.98% for sales. The file prints neither the period nor the base.",
+   "value": "14.75; 10.98",
+   "unit": "%",
+   "source": "dspn",
+   "locator": "sheet of the scheme, Portfolio Turn Over Ratio",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f78",
+   "text": "DSP Large Cap Fund's portfolio file of 30 November 2026 prints two turnover figures: 68.32% for purchases and 56.24% for sales. The file prints neither the period nor the base.",
+   "value": "68.32; 56.24",
+   "unit": "%",
+   "source": "dspn",
+   "locator": "sheet of the scheme, Portfolio Turn Over Ratio",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f79",
+   "text": "DSP Nifty 50 Index Fund's portfolio file of 30 November 2026 prints two turnover figures: 34.73% for purchases and 9.68% for sales. The file prints neither the period nor the base.",
+   "value": "34.73; 9.68",
+   "unit": "%",
+   "source": "dspn",
+   "locator": "sheet of the scheme, Portfolio Turn Over Ratio",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f80",
+   "text": "DSP Nifty 50 Equal Weight Index Fund's portfolio file of 30 November 2026 prints two turnover figures: 36.12% for purchases and 24.13% for sales. The file prints neither the period nor the base.",
+   "value": "36.12; 24.13",
+   "unit": "%",
+   "source": "dspn",
+   "locator": "sheet of the scheme, Portfolio Turn Over Ratio",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f81",
+   "text": "DSP Nifty Midcap 150 Index Fund's portfolio file of 30 November 2026 prints two turnover figures: 169.72% for purchases and 35.01% for sales. The file prints neither the period nor the base.",
+   "value": "169.72; 35.01",
+   "unit": "%",
+   "source": "dspn",
+   "locator": "sheet of the scheme, Portfolio Turn Over Ratio",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f82",
+   "text": "DSP Focused Fund held 30 shares on 30 November 2026.",
+   "value": 30,
+   "unit": "shares",
+   "source": "dspn",
+   "locator": "equity holdings counted",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f86",
+   "text": "Parag Parikh Flexi Cap Fund held 38 shares on 30 November 2026, not counting its arbitrage shares and REIT units.",
+   "value": 38,
+   "unit": "shares",
+   "source": "ppn",
+   "locator": "equity holdings counted",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f90",
+   "text": "DSP Small Cap Fund held 85 shares on 30 November 2026.",
+   "value": 85,
+   "unit": "shares",
+   "source": "dspn",
+   "locator": "equity holdings counted",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f94",
+   "text": "DSP Nifty 50 Index Fund held 50 shares on 30 November 2026.",
+   "value": 50,
+   "unit": "shares",
+   "source": "dspn",
+   "locator": "equity holdings counted",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f98",
+   "text": "DSP Nifty 50 Equal Weight Index Fund held 50 shares on 30 November 2026.",
+   "value": 50,
+   "unit": "shares",
+   "source": "dspn",
+   "locator": "equity holdings counted",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f102",
+   "text": "DSP Nifty Midcap 150 Index Fund had net assets of ₹19.67 crore on 30 November 2026.",
+   "value": 19.67,
+   "unit": "₹ crore",
+   "source": "dspn",
+   "locator": "sheet of the scheme, GRAND TOTAL",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f106",
+   "text": "In the case decided by the Tribunal in February 2001, a mutual fund's holding under all its schemes reached 11.58% of one company's paid-up capital. The limit was 10%.",
+   "value": "11.58; 10",
+   "unit": "% of paid-up capital",
+   "source": "sat01",
+   "locator": "extract of the charges",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f107",
+   "text": "The order records that the excess ran from 29 July 1998 to 1 September 1999.",
+   "value": null,
+   "unit": "dates",
+   "source": "sat01",
+   "locator": "findings",
+   "as_of": "1999-09-01"
+  },
+  {
+   "id": "f108",
+   "text": "SEBI's adjudicating officer had set a penalty of ₹5 lakh on two counts, by order No. 49 of 9 October 2000, as the Tribunal's order of February 2001 records. The earlier order was not opened.",
+   "value": 5,
+   "unit": "₹ lakh",
+   "source": "sat01",
+   "locator": "opening",
+   "as_of": "2000-10-09"
+  },
+  {
+   "id": "f109",
+   "text": "The Tribunal said that the finding on the 10% limit “is based on facts and cannot be faulted”. It found no penalty justified for the other count, late payment on redemptions, and cut the total to ₹2.5 lakh.",
+   "value": 2.5,
+   "unit": "₹ lakh",
+   "source": "sat01",
+   "locator": "closing paragraph",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f111",
+   "text": "SEBI's letter of 19 October 2023 says that, in data for April 2019 to March 2023, three focused funds had more than thirty stocks, for one day to eighty-eight days.",
+   "value": "3; 88",
+   "unit": "funds; days",
+   "source": "let",
+   "locator": "item 121.1(a), p. 137",
+   "as_of": "2023-10-19"
+  },
+  {
+   "id": "f112",
+   "text": "The same letter says that twelve focused funds held index futures or options, which SEBI counted as exposure to more than 30 stocks.",
+   "value": 12,
+   "unit": "schemes",
+   "source": "let",
+   "locator": "item 121.1(b), p. 138",
+   "as_of": "2023-10-19"
+  },
+  {
+   "id": "f113",
+   "text": "SEBI's letter of 19 October 2023 asked for the funds to be brought back within one month.",
+   "value": 1,
+   "unit": "month",
+   "source": "let",
+   "locator": "item 121.5, p. 138",
+   "as_of": "2023-10-19"
+  },
+  {
+   "id": "f114",
+   "text": "On 10 January 2019 SEBI set limits on how concentrated an index can be before an equity index fund or ETF follows it.",
+   "value": null,
+   "unit": "rule",
+   "source": "c2019",
+   "locator": "paras 1 and 2",
+   "as_of": "2019-01-10"
+  },
+  {
+   "id": "f115",
+   "text": "Existing funds were given three months to meet them.",
+   "value": 3,
+   "unit": "months",
+   "source": "c2019",
+   "locator": "para 3(a)",
+   "as_of": "2019-01-10"
+  },
+  {
+   "id": "f118",
+   "text": "A US mutual fund divides the lesser of purchases or sales by the monthly average value of the securities it owned in its financial year, an average of 13 month-end points.",
+   "value": 13,
+   "unit": "points",
+   "source": "us22",
+   "locator": "Form N-1A, Item 13, Instruction 4(d)(i)",
+   "as_of": "2022-11-25"
+  },
+  {
+   "id": "f120",
+   "text": "Since the rules of 2009 a US fund prints its turnover rate beside its fees, with a sentence on higher costs and taxes. Money market funds can leave it out.",
+   "value": null,
+   "unit": "rule",
+   "source": "us09",
+   "locator": "p. 4590, Item 3",
+   "as_of": "2009-01-26"
+  },
+  {
+   "id": "f121",
+   "text": "The US regulator's release of 2009 calls turnover “an imperfect measure of portfolio transaction costs”.",
+   "value": null,
+   "unit": "finding",
+   "source": "us09",
+   "locator": "p. 4554",
+   "as_of": "2009-01-26"
+  },
+  {
+   "id": "f122",
+   "text": "The US release of 2009 records the comment that turnover rates vary significantly over time, with redemptions and unexpected inflows among the reasons.",
+   "value": null,
+   "unit": "finding",
+   "source": "us09",
+   "locator": "p. 4554",
+   "as_of": "2009-01-26"
+  },
+  {
+   "id": "f123",
+   "text": "A US fund calls itself diversified if, for at least 75% of its assets, no one issuer is above 5% of its assets or 10% of the issuer's voting securities. Cash and government securities count towards the 75%.",
+   "value": 75,
+   "unit": "% of assets",
+   "source": "ica",
+   "locator": "section 5(b)(1)",
+   "as_of": "2026-12-09"
+  },
+  {
+   "id": "f124",
+   "text": "In the US a fund that puts more than 25% of its net assets in one industry or group of industries is concentrating, and says so in its prospectus.",
+   "value": 25,
+   "unit": "% of net assets",
+   "source": "us98",
+   "locator": "Item 4, Instruction 4",
+   "as_of": "1998-03-23"
+  },
+  {
+   "id": "f125",
+   "text": "The European UCITS law starts at 5% in one issuer. A country may raise it to 10%, if the holdings above 5% together stay within 40% of the fund.",
+   "value": 40,
+   "unit": "% of assets",
+   "source": "eu52",
+   "locator": "Article 52(1) and (2)",
+   "as_of": "2020-12-31"
+  },
+  {
+   "id": "f126",
+   "text": "For a fund that copies an index, the law lets a country raise the limit to 20% in one issuer, and to 35% for one issuer in exceptional market conditions.",
+   "value": 20,
+   "unit": "% of assets",
+   "source": "eu53",
+   "locator": "Article 53",
+   "as_of": "2020-12-31"
+  },
+  {
+   "id": "f127",
+   "text": "The UK rulebook keeps the same 5%, 10% and 40% limits, with 20% for one group.",
+   "value": 40,
+   "unit": "% of scheme property",
+   "source": "coll",
+   "locator": "COLL 5.2.11R (4), (5) and (8), p. 102",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f128",
+   "text": "The UK rulebook allows an index-copying UCITS fund 20% in one body, and 35% for one body in exceptional market conditions.",
+   "value": 20,
+   "unit": "% of scheme property",
+   "source": "coll",
+   "locator": "COLL 5.2.31R, p. 118",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f129",
+   "text": "A working paper of October 2014 covered 3,126 actively managed US equity funds from 1979 through 2011. It found that a fund did better against its benchmark after it had traded more than was usual for that fund.",
+   "value": "3126",
+   "unit": "funds",
+   "source": "pst",
+   "locator": "section 1, p. 2",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f130",
+   "text": "The same paper adds: \"We do not find that higher-turnover funds perform better\".",
+   "value": null,
+   "unit": "finding",
+   "source": "pst",
+   "locator": "section 1, p. 4",
+   "as_of": "2014-10-10"
+  },
+  {
+   "id": "f132",
+   "text": "A study of 2006 covered 2,339 US equity funds from 1984 to 2003. Funds concentrated in a few industries did better on average, after adjusting for risk and style.",
+   "value": "2339",
+   "unit": "funds",
+   "source": "ksz",
+   "locator": "digest and section 1",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f133",
+   "text": "In that study the most concentrated tenth of funds had a yearly turnover of 103.37%, against 70% for the most spread-out tenth.",
+   "value": 103.37,
+   "unit": "%",
+   "source": "ksz",
+   "locator": "Table 1, p. 6",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f134",
+   "text": "FINRA lists investments in the same industry among the causes of concentration, because they tend to move together.",
+   "value": null,
+   "unit": "finding",
+   "source": "fin",
+   "locator": "Concentration due to correlated assets",
+   "as_of": "2022-06-15"
+  },
+  {
+   "id": "f135",
+   "text": "SEBI's circular of 5 November 2026 lets a scheme settle money for its share purchases and sales on a net basis from 1 April 2027. Securities still settle one by one, and transaction tax and stamp duty stay on delivery.",
+   "value": null,
+   "unit": "rule",
+   "source": "net",
+   "locator": "paras 3, 9 and 14",
+   "as_of": "2026-11-05"
+  },
+  {
+   "id": "f1001",
+   "text": "Franklin Templeton, Axis and PPFAS mutual funds' method sheets, none with a printed date, say that the turnover ratio is “Not applicable to Passive Funds”. They repeat AMFI's method.",
+   "value": null,
+   "unit": "quoted words",
+   "source": "ftm",
+   "locator": "item 7",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1002",
+   "text": "Axis Mutual Fund's sheet has the same words and leaves out TREPS too.",
+   "value": null,
+   "unit": "method",
+   "source": "axm",
+   "locator": "item 7",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1003",
+   "text": "PPFAS Mutual Fund's sheet has the same words.",
+   "value": null,
+   "unit": "method",
+   "source": "ppm",
+   "locator": "item 7",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1004",
+   "text": "A passive breach is one that does not arise from an act or omission of the fund house. SEBI's circular of 26 June 2025 gives examples: a corporate action, a sharp rise or fall in a share's price, a maturity, large redemptions.",
+   "value": null,
+   "unit": "meaning",
+   "source": "c2025j",
+   "locator": "paras 1 and 2",
+   "as_of": "2025-06-26"
+  },
+  {
+   "id": "f1005",
+   "text": "DSP Nifty 50 Index Fund and DSP Nifty 50 Equal Weight Index Fund held the same 50 shares on 30 November 2026, by ISIN.",
+   "value": 50,
+   "unit": "shares",
+   "source": "dspn",
+   "locator": "the two sheets, ISIN column",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f1006",
+   "text": "DSP Focused Fund's file of 30 November 2026 also has a line for overnight lending (TREPS and reverse repo) of 5.80% of net assets.",
+   "value": 5.8,
+   "unit": "% of net assets",
+   "source": "dspn",
+   "locator": "sheet of the scheme, serial number 31",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f1007",
+   "text": "The direct plan of a Nifty Smallcap 250 index fund had a NAV of 23.2413 on 17 January 2022 and 17.0175 on 20 June 2022.",
+   "value": "23.2413; 17.0175",
+   "unit": "rupees",
+   "source": "nv55",
+   "locator": "code 147623",
+   "as_of": "2022-06-20"
+  },
+  {
+   "id": "f1008",
+   "text": "The direct plan of a Nifty 500 index fund of the same house had a NAV of 17.834 on 17 January 2022 and 14.7121 on 20 June 2022.",
+   "value": "17.834; 14.7121",
+   "unit": "rupees",
+   "source": "nv55",
+   "locator": "code 147625",
+   "as_of": "2022-06-20"
+  },
+  {
+   "id": "f1009",
+   "text": "The regular plan of a Nifty 50 index fund of another house had a NAV of 144.6725 on 17 January 2022 and 122.0512 on 20 June 2022.",
+   "value": "144.6725; 122.0512",
+   "unit": "rupees",
+   "source": "nv27",
+   "locator": "code 100484",
+   "as_of": "2022-06-20"
+  },
+  {
+   "id": "f1010",
+   "text": "Franklin India Multi Cap Fund prints an equity turnover of 98.70% at 30 October 2026.",
+   "value": 98.7,
+   "unit": "%",
+   "source": "ftf",
+   "locator": "p. 21",
+   "as_of": "2026-10-30"
+  },
+  {
+   "id": "f1011",
+   "text": "Mutual fund units: a scheme with average assets of ₹1,000 crore, and purchases and sales of ₹300, ₹400, ₹500 or ₹100 crore. Invented figures, chosen for the examples.",
+   "value": "1000; 300; 400; 500; 100",
+   "unit": "₹ crore, invented",
+   "source": "finlit",
+   "locator": "examples of turnover",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1012",
+   "text": "Invented portfolios: ten shares of 10% each; four shares of 15% with sixteen of 2.5%; and thirty shares with twelve banks of 2.5% each.",
+   "value": "10; 15; 16; 2.5; 30",
+   "unit": "%, invented",
+   "source": "finlit",
+   "locator": "examples of concentration",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1013",
+   "text": "10% a year before the cost of trades: an assumed return for illustration, not a forecast. ₹1,00,000, 10 years, and turnover of 20% or 100% every year are assumptions too.",
+   "value": "10; 100000; 20; 100",
+   "unit": "assumptions",
+   "source": "finlit",
+   "locator": "example of the cost over time",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1014",
+   "text": "FinLit's fund page prints the number of lines in the fund house's monthly file and the share of the ten largest. A line of cash or overnight lending counts too. FinLit's fund screener and Mutual Fund Score leave cash out of the ten largest. Read on 27 December 2026.",
+   "value": 10,
+   "unit": "holdings",
+   "source": "finlit",
+   "locator": "FinLit's fund page, fund screener and Mutual Fund Score",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1015",
+   "text": "FinLit's fund screener has filters for the number of holdings, the ten largest together (under 30%, 30 to 50%, 50 to 70%, above 70%) and the largest holding.",
+   "value": "30; 50; 70",
+   "unit": "%",
+   "source": "finlit",
+   "locator": "FinLit's fund screener, portfolio filters",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1016",
+   "text": "In examples, a count of 40 shares or 200 shares, and a turnover of 25%, 40% or 50%, are chosen by FinLit.",
+   "value": "40; 200; 25; 50",
+   "unit": "chosen for examples",
+   "source": "finlit",
+   "locator": "examples",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1017",
+   "text": "FinLit's screener bands and score are described as they stood on 27 December 2026.",
+   "value": null,
+   "unit": "note",
+   "source": "finlit",
+   "locator": "FinLit's own pages",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f2002",
+   "text": "The US form leaves out of the turnover sum all securities, including options, that had one year or less to run when they were bought.",
+   "value": null,
+   "unit": "what counts",
+   "source": "us22",
+   "locator": "Form N-1A, Item 13, Instruction 4(d)(ii)",
+   "as_of": "2022-11-25"
+  },
+  {
+   "id": "f2001",
+   "text": "SEBI's letter of 12 April 2024 to AMFI lists a \"Monthly factsheet to be published by AMCs\" among the points AMFI has to include in its clarification to fund houses.",
+   "value": null,
+   "unit": "rule",
+   "source": "let",
+   "locator": "item 143.5(b)",
+   "as_of": "2024-04-12"
+  },
+  {
+   "id": "f2003",
+   "text": "SEBI's older text of the 1996 Regulations, with amendments noted up to 30 July 2002, has 15% of net assets as the limit for debt of one issuer, or 20% with approval. That clause came in on 8 December 1999.",
+   "value": 15,
+   "unit": "% of net assets",
+   "source": "act101",
+   "locator": "Seventh Schedule, clause 1, note 87",
+   "as_of": "2002-07-30"
+  },
+  {
+   "id": "f2004",
+   "text": "In the Mutual Fund Score, a top-ten share below the median of similar funds earns more points than one above it. Read in FinLit's scoring method on 27 December 2026.",
+   "value": null,
+   "unit": "finding",
+   "source": "finlit",
+   "locator": "Mutual Fund Score, ten largest holdings",
+   "as_of": "2026-12-27"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "t30",
+   "fn": "turnover",
+   "args": {
+    "purchases": 400,
+    "sales": 300,
+    "avg_assets": 1000
+   },
+   "key": null,
+   "result": 0.3,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "30%"
+  },
+  {
+   "id": "tA",
+   "fn": "turnover",
+   "args": {
+    "purchases": 300,
+    "sales": 300,
+    "avg_assets": 1000
+   },
+   "key": null,
+   "result": 0.3,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "30%"
+  },
+  {
+   "id": "tB",
+   "fn": "turnover",
+   "args": {
+    "purchases": 500,
+    "sales": 100,
+    "avg_assets": 1000
+   },
+   "key": null,
+   "result": 0.1,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "10%"
+  },
+  {
+   "id": "tC",
+   "fn": "turnover",
+   "args": {
+    "purchases": 100,
+    "sales": 500,
+    "avg_assets": 1000
+   },
+   "key": null,
+   "result": 0.1,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "10%"
+  },
+  {
+   "id": "gsum",
+   "fn": "total",
+   "args": {
+    "values": [
+     300,
+     300
+    ]
+   },
+   "key": null,
+   "result": 600.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹600 crore"
+  },
+  {
+   "id": "gAB",
+   "fn": "ratio",
+   "args": {
+    "part": 600,
+    "whole": 1000
+   },
+   "key": null,
+   "result": 0.6,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "60%"
+  },
+  {
+   "id": "tN",
+   "fn": "turnover",
+   "args": {
+    "purchases": 1000,
+    "sales": 800,
+    "avg_assets": 1200
+   },
+   "key": null,
+   "result": 0.6666666666666666,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "66.67%"
+  },
+  {
+   "id": "yr4",
+   "fn": "ratio",
+   "args": {
+    "part": 1,
+    "whole": 0.25
+   },
+   "key": null,
+   "result": 4.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "4 years"
+  },
+  {
+   "id": "c100",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.1,
+     0.1,
+     0.015
+    ]
+   },
+   "key": null,
+   "result": 0.21500000000000002,
+   "places": 3,
+   "pct": false,
+   "indian": false,
+   "text": "0.215%"
+  },
+  {
+   "id": "c40",
+   "fn": "charge_at",
+   "args": {
+    "amount": 0.4,
+    "rate": 0.00215
+   },
+   "key": null,
+   "result": 0.0008600000000000001,
+   "places": 3,
+   "pct": true,
+   "indian": false,
+   "text": "0.086%"
+  },
+  {
+   "id": "c40r",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 0.00086
+   },
+   "key": null,
+   "result": 86.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹86"
+  },
+  {
+   "id": "xA",
+   "fn": "total",
+   "args": {
+    "values": [
+     34.5,
+     30.0
+    ]
+   },
+   "key": null,
+   "result": 64.5,
+   "places": 1,
+   "pct": false,
+   "indian": true,
+   "text": "₹64.5 lakh"
+  },
+  {
+   "id": "xB",
+   "fn": "total",
+   "args": {
+    "values": [
+     57.5,
+     10.0
+    ]
+   },
+   "key": null,
+   "result": 67.5,
+   "places": 1,
+   "pct": false,
+   "indian": true,
+   "text": "₹67.5 lakh"
+  },
+  {
+   "id": "xC",
+   "fn": "total",
+   "args": {
+    "values": [
+     11.5,
+     50.0
+    ]
+   },
+   "key": null,
+   "result": 61.5,
+   "places": 1,
+   "pct": false,
+   "indian": true,
+   "text": "₹61.5 lakh"
+  },
+  {
+   "id": "brk",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.06,
+     0.06
+    ]
+   },
+   "key": null,
+   "result": 0.12,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.12%"
+  },
+  {
+   "id": "brk40",
+   "fn": "charge_at",
+   "args": {
+    "amount": 0.4,
+    "rate": 0.0012
+   },
+   "key": null,
+   "result": 0.00047999999999999996,
+   "places": 3,
+   "pct": true,
+   "indian": false,
+   "text": "0.048%"
+  },
+  {
+   "id": "c20",
+   "fn": "charge_at",
+   "args": {
+    "amount": 0.2,
+    "rate": 0.00215
+   },
+   "key": null,
+   "result": 0.00043000000000000004,
+   "places": 3,
+   "pct": true,
+   "indian": false,
+   "text": "0.043%"
+  },
+  {
+   "id": "dA",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.1,
+    "years": 10,
+    "ter_a": 0.00043,
+    "ter_b": 0.00215
+   },
+   "key": "value_a",
+   "result": 258362.11021797123,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,58,362"
+  },
+  {
+   "id": "dB",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.1,
+    "years": 10,
+    "ter_a": 0.00043,
+    "ter_b": 0.00215
+   },
+   "key": "value_b",
+   "result": 254349.0161891775,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,54,349"
+  },
+  {
+   "id": "dG",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.1,
+    "years": 10,
+    "ter_a": 0.00043,
+    "ter_b": 0.00215
+   },
+   "key": "gap",
+   "result": 4013.094028793741,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹4,013"
+  },
+  {
+   "id": "sbe",
+   "fn": "ratio",
+   "args": {
+    "part": 1.78,
+    "whole": 1
+   },
+   "key": null,
+   "result": 1.78,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "178%"
+  },
+  {
+   "id": "sbg",
+   "fn": "ratio",
+   "args": {
+    "part": 11.68,
+    "whole": 1
+   },
+   "key": null,
+   "result": 11.68,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "1,168%"
+  },
+  {
+   "id": "que",
+   "fn": "ratio",
+   "args": {
+    "part": 1.43,
+    "whole": 1
+   },
+   "key": null,
+   "result": 1.43,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "143%"
+  },
+  {
+   "id": "qug",
+   "fn": "ratio",
+   "args": {
+    "part": 13.47,
+    "whole": 1
+   },
+   "key": null,
+   "result": 13.47,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "1,347%"
+  },
+  {
+   "id": "sbx",
+   "fn": "ratio",
+   "args": {
+    "part": 11.68,
+    "whole": 1.78
+   },
+   "key": null,
+   "result": 6.561797752808989,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "6.6 times"
+  },
+  {
+   "id": "qux",
+   "fn": "ratio",
+   "args": {
+    "part": 13.47,
+    "whole": 1.43
+   },
+   "key": null,
+   "result": 9.41958041958042,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "9.4 times"
+  },
+  {
+   "id": "tax",
+   "fn": "ratio",
+   "args": {
+    "part": 1365.92,
+    "whole": 275.95
+   },
+   "key": null,
+   "result": 4.949882225040769,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "4.9 times"
+  },
+  {
+   "id": "frx",
+   "fn": "ratio",
+   "args": {
+    "part": 1321.61,
+    "whole": 975.57
+   },
+   "key": null,
+   "result": 1.3547054542472603,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "1.4 times"
+  },
+  {
+   "id": "sse",
+   "fn": "ratio",
+   "args": {
+    "part": 0.23,
+    "whole": 1
+   },
+   "key": null,
+   "result": 0.23,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "23%"
+  },
+  {
+   "id": "ssg",
+   "fn": "ratio",
+   "args": {
+    "part": 0.68,
+    "whole": 1
+   },
+   "key": null,
+   "result": 0.68,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "68%"
+  },
+  {
+   "id": "midd",
+   "fn": "less",
+   "args": {
+    "amount": 169.72,
+    "minus": 35.01
+   },
+   "key": null,
+   "result": 134.71,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "134.71 points"
+  },
+  {
+   "id": "hP",
+   "fn": "hhi",
+   "args": {
+    "weights": [
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1
+    ]
+   },
+   "key": null,
+   "result": 0.10000000000000002,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.10"
+  },
+  {
+   "id": "hQ",
+   "fn": "hhi",
+   "args": {
+    "weights": [
+     0.15,
+     0.15,
+     0.15,
+     0.15,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025
+    ]
+   },
+   "key": null,
+   "result": 0.1,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.10"
+  },
+  {
+   "id": "eP",
+   "fn": "ratio",
+   "args": {
+    "part": 1,
+    "whole": 0.1
+   },
+   "key": null,
+   "result": 10.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "10"
+  },
+  {
+   "id": "tpQ",
+   "fn": "top_n",
+   "args": {
+    "weights": [
+     0.15,
+     0.15,
+     0.15,
+     0.15,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025
+    ],
+    "n": 10
+   },
+   "key": null,
+   "result": 0.75,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "75%"
+  },
+  {
+   "id": "tpP",
+   "fn": "top_n",
+   "args": {
+    "weights": [
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1
+    ],
+    "n": 10
+   },
+   "key": null,
+   "result": 1.0,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "100%"
+  },
+  {
+   "id": "bk12",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025,
+     0.025
+    ]
+   },
+   "key": null,
+   "result": 0.30000000000000004,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "30%"
+  },
+  {
+   "id": "eq40",
+   "fn": "ratio",
+   "args": {
+    "part": 10,
+    "whole": 40
+   },
+   "key": null,
+   "result": 0.25,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "25%"
+  },
+  {
+   "id": "h4",
+   "fn": "hhi",
+   "args": {
+    "weights": [
+     0.4,
+     0.3,
+     0.2,
+     0.1
+    ]
+   },
+   "key": null,
+   "result": 0.30000000000000004,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.30"
+  },
+  {
+   "id": "e4",
+   "fn": "ratio",
+   "args": {
+    "part": 1,
+    "whole": 0.3
+   },
+   "key": null,
+   "result": 3.3333333333333335,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "3.3"
+  },
+  {
+   "id": "top_foc",
+   "fn": "top_n",
+   "args": {
+    "weights": [
+     0.10332475667947608,
+     0.09567655249029716,
+     0.06713755186931784,
+     0.046689112537682986,
+     0.0438159352820843,
+     0.042635220579509955,
+     0.03445240032145569,
+     0.0333720556588139,
+     0.03215936118203534,
+     0.03180172368481749,
+     0.03045771561004957,
+     0.03036188348221079,
+     0.029742797931526767,
+     0.026766463571874934,
+     0.024169813101266653,
+     0.023636519101269012,
+     0.022944755493901885,
+     0.02292728274576126,
+     0.02036825764078095,
+     0.0201108472571305,
+     0.01960860400996354,
+     0.019414903053582486,
+     0.019133445308994117,
+     0.01896589987743707,
+     0.017712114070675442,
+     0.017513267765148683,
+     0.015669124607099887,
+     0.014571735975412949,
+     0.014044123298430355,
+     0.0009145143474666426
+    ],
+    "n": 10
+   },
+   "key": null,
+   "result": 0.5310646702854908,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "53.11%"
+  },
+  {
+   "id": "ind_foc",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.10332475667947608,
+     0.09567655249029716,
+     0.06713755186931784,
+     0.03445240032145569
+    ]
+   },
+   "key": null,
+   "result": 0.30059126136054676,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "30.06%"
+  },
+  {
+   "id": "hh_foc",
+   "fn": "hhi",
+   "args": {
+    "weights": [
+     0.10990840902567296,
+     0.10177287615484537,
+     0.0714154259731351,
+     0.0496640518956735,
+     0.0466078013787601,
+     0.045351853833916336,
+     0.03664764019907856,
+     0.03549845807771459,
+     0.034208493069711556,
+     0.03382806760740853,
+     0.03239842195458947,
+     0.03229648359012781,
+     0.03163795111337067,
+     0.028471970522556886,
+     0.025709866539039738,
+     0.025142592083562402,
+     0.024406750645837694,
+     0.02438816456820095,
+     0.0216660833653617,
+     0.021392271293183558,
+     0.020858026084058637,
+     0.020651982879827974,
+     0.020352591195687608,
+     0.020174370095403973,
+     0.01884069549786667,
+     0.018629179092859542,
+     0.016667530722900357,
+     0.01550021862396435,
+     0.01493898749434436,
+     0.0009727854213391585
+    ]
+   },
+   "key": null,
+   "result": 0.049593082101233456,
+   "places": 4,
+   "pct": false,
+   "indian": false,
+   "text": "0.0496"
+  },
+  {
+   "id": "ef_foc",
+   "fn": "ratio",
+   "args": {
+    "part": 1,
+    "whole": 0.049593082101233456
+   },
+   "key": null,
+   "result": 20.16410268590926,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "20.2"
+  },
+  {
+   "id": "top_pp",
+   "fn": "top_n",
+   "args": {
+    "weights": [
+     0.08589698519112769,
+     0.05999078834621557,
+     0.0583072603174406,
+     0.05402775813010223,
+     0.05189011180004825,
+     0.049711528885379414,
+     0.048955209113204445,
+     0.04356534988262367,
+     0.04144108664296466,
+     0.038710209546756046,
+     0.031924150219206845,
+     0.03187352943182074,
+     0.03133207257012767,
+     0.030056065895346304,
+     0.028990574576383335,
+     0.028487895376943757,
+     0.02745547307891003,
+     0.020623399861662717,
+     0.014037948243647923,
+     0.012927492167269673,
+     0.012342390164696432,
+     0.011731207785798958,
+     0.011608838729408854,
+     0.009405545809433003,
+     0.006211904819186294,
+     0.005690312147672017,
+     0.004950131681853954,
+     0.004926909030455889,
+     0.0038729915902874588,
+     0.0024682994019205096,
+     0.002071700783853274,
+     0.0018981903971567874,
+     0.0016596919908917814,
+     0.001249049236247822,
+     0.001081063660617172,
+     0.0007878834894393995,
+     0.00035941415138661566,
+     0.0001008961967109636
+    ],
+    "n": 10
+   },
+   "key": null,
+   "result": 0.5324962878558626,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "53.25%"
+  },
+  {
+   "id": "ind_pp",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.08589698519112769,
+     0.05999078834621557,
+     0.048955209113204445,
+     0.028990574576383335
+    ]
+   },
+   "key": null,
+   "result": 0.22383355722693105,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "22.38%"
+  },
+  {
+   "id": "hh_pp",
+   "fn": "hhi",
+   "args": {
+    "weights": [
+     0.09843558044353316,
+     0.06874779200905907,
+     0.06681851523250304,
+     0.061914323532611636,
+     0.059464639683828716,
+     0.05696804363598579,
+     0.05610132199716099,
+     0.04992469169179429,
+     0.04749034449619222,
+     0.044360834519944395,
+     0.036584197338264186,
+     0.03652618730941658,
+     0.035905692651224584,
+     0.034443424128034326,
+     0.03322240040751265,
+     0.03264634388278568,
+     0.0314632163499198,
+     0.023633848517323024,
+     0.016087102248409178,
+     0.014814550153686394,
+     0.01414403936551592,
+     0.013443641184022508,
+     0.013303409613993768,
+     0.01077849658028986,
+     0.007118671920510463,
+     0.006520941077438869,
+     0.0056727146394137595,
+     0.005646102120188318,
+     0.004438341746157663,
+     0.002828603166873048,
+     0.00237411206819612,
+     0.0021752739414627187,
+     0.0019019613333040523,
+     0.0014313760407193633,
+     0.0012388691953795568,
+     0.0009028927899189452,
+     0.00041187872348069003,
+     0.00011562426394464957
+    ]
+   },
+   "key": null,
+   "result": 0.04958024088896956,
+   "places": 4,
+   "pct": false,
+   "indian": false,
+   "text": "0.0496"
+  },
+  {
+   "id": "ef_pp",
+   "fn": "ratio",
+   "args": {
+    "part": 1,
+    "whole": 0.04958024088896956
+   },
+   "key": null,
+   "result": 20.16932515998478,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "20.2"
+  },
+  {
+   "id": "top_sml",
+   "fn": "top_n",
+   "args": {
+    "weights": [
+     0.06264454462416096,
+     0.03090680961607474,
+     0.028510000186105937,
+     0.02544351017595282,
+     0.02199394272185754,
+     0.021450438204277018,
+     0.02063959439433892,
+     0.020193678000267314,
+     0.019658068885889054,
+     0.01864191639482355,
+     0.018355552940464336,
+     0.01726915955876727,
+     0.01631624548763608,
+     0.01568793588030268,
+     0.014762345543825033,
+     0.014170152706497222,
+     0.013925874570992928,
+     0.013571041992077905,
+     0.013481983723814286,
+     0.013094535610242293,
+     0.012904754555412666,
+     0.012342940221834513,
+     0.012035818436556019,
+     0.011853359428267537,
+     0.011121027883744323,
+     0.010696226993594009,
+     0.010655946338328177,
+     0.010549208006465208,
+     0.01051604261337094,
+     0.010303769058704391,
+     0.01002941789636005,
+     0.009989654202018177,
+     0.009985184839848326,
+     0.00963506130498608,
+     0.009595471497500447,
+     0.009475710449998506,
+     0.00946126374199627,
+     0.009449622721917695,
+     0.009293331335671,
+     0.009283678265327281,
+     0.009111036814949233,
+     0.009105956498960156,
+     0.009048978005850493,
+     0.00904154316783503,
+     0.00880319598402196,
+     0.008251575179935298,
+     0.00806185052084283,
+     0.00757484983225088,
+     0.007361053592681036,
+     0.007252534095452793,
+     0.007143225057904323,
+     0.0071094393117013075,
+     0.006771393863880617,
+     0.006756383198506792,
+     0.006584216412249832,
+     0.006544913283094757,
+     0.006536284735309428,
+     0.0064431283768122535,
+     0.006369184166107252,
+     0.00633521513375847,
+     0.006158860964017452,
+     0.006153226089946313,
+     0.005881722912328503,
+     0.005801471778351218,
+     0.005204522900522996,
+     0.005143216034586378,
+     0.0049126749607250695,
+     0.004804672424420783,
+     0.004734793406435995,
+     0.0046743042786881826,
+     0.004366646733906678,
+     0.004360946064808853,
+     0.004277146699035314,
+     0.004254466213407861,
+     0.004234398730268777,
+     0.004231795127069935,
+     0.004149255266092947,
+     0.0040852790019308026,
+     0.00365951468460402,
+     0.00327621635735798,
+     0.003239357043479798,
+     0.0024083705560864065,
+     0.0023128408769837907,
+     0.002106559369390387,
+     0.001080260345281021
+    ],
+    "n": 10
+   },
+   "key": null,
+   "result": 0.2700825032037478,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "27.01%"
+  },
+  {
+   "id": "ind_sml",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.06264454462416096,
+     0.03090680961607474,
+     0.02199394272185754,
+     0.012904754555412666,
+     0.01002941789636005,
+     0.008251575179935298,
+     0.007252534095452793,
+     0.004277146699035314
+    ]
+   },
+   "key": null,
+   "result": 0.15826072538828936,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "15.83%"
+  },
+  {
+   "id": "hh_sml",
+   "fn": "hhi",
+   "args": {
+    "weights": [
+     0.07073577692653833,
+     0.03489876418816628,
+     0.03219238044492317,
+     0.028729819505147573,
+     0.024834702454016186,
+     0.024220998347061685,
+     0.02330542513623936,
+     0.02280191373284143,
+     0.02219712480729676,
+     0.021049725039885354,
+     0.020726374594144326,
+     0.019499661552119074,
+     0.018423668142475893,
+     0.017714205435199783,
+     0.016669064921221315,
+     0.01600038386223956,
+     0.015724554517406265,
+     0.015323891406213003,
+     0.015223330282572407,
+     0.0147858389815076,
+     0.014571545615024509,
+     0.013937166777848177,
+     0.01359037683431715,
+     0.01338435123726055,
+     0.012557431014909982,
+     0.012077762415127738,
+     0.012032279069970822,
+     0.011911754307958936,
+     0.011874305239382066,
+     0.011634614219192173,
+     0.011324827585167523,
+     0.011279927972126727,
+     0.011274881342650095,
+     0.01087953550036912,
+     0.010834832233585563,
+     0.010699602728903067,
+     0.010683290069585325,
+     0.010670145483661433,
+     0.010493667344991688,
+     0.010482767474387054,
+     0.01028782748088113,
+     0.010282090986176353,
+     0.010217753093668775,
+     0.010209357964507856,
+     0.009940225619043133,
+     0.009317356917865558,
+     0.00910312723124968,
+     0.00855322504458705,
+     0.008311814667982406,
+     0.008189278683497708,
+     0.008065851180872028,
+     0.008027701633755815,
+     0.007645993896369633,
+     0.007629044438379763,
+     0.007434640417089545,
+     0.007390260856297655,
+     0.007380517836614061,
+     0.007275329309289315,
+     0.007191834390061814,
+     0.007153477883377159,
+     0.006954345631946373,
+     0.006947982951880669,
+     0.006641412151150278,
+     0.006550795700106118,
+     0.005876744305656061,
+     0.005807518983339882,
+     0.0055472009928285645,
+     0.005425248740459986,
+     0.0053463440783274255,
+     0.0052780421140858355,
+     0.004930647211816283,
+     0.004924210238572165,
+     0.004829587262549184,
+     0.004803977342618339,
+     0.0047813179232016985,
+     0.004778378035998696,
+     0.0046851772436768075,
+     0.00461293774097921,
+     0.004132181276798743,
+     0.0036993757526296973,
+     0.003657755652750373,
+     0.0027194381160217888,
+     0.0026115697276184956,
+     0.0023786446933199883,
+     0.001219787856465834
+    ]
+   },
+   "key": null,
+   "result": 0.01911502989679277,
+   "places": 4,
+   "pct": false,
+   "indian": false,
+   "text": "0.0191"
+  },
+  {
+   "id": "ef_sml",
+   "fn": "ratio",
+   "args": {
+    "part": 1,
+    "whole": 0.01911502989679277
+   },
+   "key": null,
+   "result": 52.314854091218855,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "52.3"
+  },
+  {
+   "id": "top_n50",
+   "fn": "top_n",
+   "args": {
+    "weights": [
+     0.11076190980003242,
+     0.09982757232621145,
+     0.07645205218597154,
+     0.05394754429674742,
+     0.04063114821775152,
+     0.039777112088962424,
+     0.03457358767451218,
+     0.03305182407147256,
+     0.031134036687800796,
+     0.025845202972261786,
+     0.024750243088639108,
+     0.024745527499131687,
+     0.022866322211429715,
+     0.021940266170163675,
+     0.017241224095016213,
+     0.01610553866564764,
+     0.015742266797594294,
+     0.014917210109778065,
+     0.013686184034368587,
+     0.01317149887413157,
+     0.01253960988013743,
+     0.012494168744884121,
+     0.012155675156242484,
+     0.012008634501602056,
+     0.011366714162655773,
+     0.011096125062920969,
+     0.010876207115893157,
+     0.010601931282543461,
+     0.01055949097697669,
+     0.010469894776335732,
+     0.010102936174667492,
+     0.009980588061447731,
+     0.009513916176195344,
+     0.009511001084499848,
+     0.009202344316741516,
+     0.00909903003753352,
+     0.00905230283241455,
+     0.007845197656506342,
+     0.007740768783414774,
+     0.007735453027970048,
+     0.007395673369462751,
+     0.007171897212837961,
+     0.007009938147755881,
+     0.006890162174267439,
+     0.006769271606895426,
+     0.006523375048581289,
+     0.006091512787692757,
+     0.005985969320717616,
+     0.005330845331150558,
+     0.004510932922796969
+    ],
+    "n": 10
+   },
+   "key": null,
+   "result": 0.5460019903217241,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "54.60%"
+  },
+  {
+   "id": "one_n50",
+   "fn": "top_n",
+   "args": {
+    "weights": [
+     0.11076190980003242,
+     0.09982757232621145,
+     0.07645205218597154,
+     0.05394754429674742,
+     0.04063114821775152,
+     0.039777112088962424,
+     0.03457358767451218,
+     0.03305182407147256,
+     0.031134036687800796,
+     0.025845202972261786,
+     0.024750243088639108,
+     0.024745527499131687,
+     0.022866322211429715,
+     0.021940266170163675,
+     0.017241224095016213,
+     0.01610553866564764,
+     0.015742266797594294,
+     0.014917210109778065,
+     0.013686184034368587,
+     0.01317149887413157,
+     0.01253960988013743,
+     0.012494168744884121,
+     0.012155675156242484,
+     0.012008634501602056,
+     0.011366714162655773,
+     0.011096125062920969,
+     0.010876207115893157,
+     0.010601931282543461,
+     0.01055949097697669,
+     0.010469894776335732,
+     0.010102936174667492,
+     0.009980588061447731,
+     0.009513916176195344,
+     0.009511001084499848,
+     0.009202344316741516,
+     0.00909903003753352,
+     0.00905230283241455,
+     0.007845197656506342,
+     0.007740768783414774,
+     0.007735453027970048,
+     0.007395673369462751,
+     0.007171897212837961,
+     0.007009938147755881,
+     0.006890162174267439,
+     0.006769271606895426,
+     0.006523375048581289,
+     0.006091512787692757,
+     0.005985969320717616,
+     0.005330845331150558,
+     0.004510932922796969
+    ],
+    "n": 1
+   },
+   "key": null,
+   "result": 0.11076190980003242,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "11.08%"
+  },
+  {
+   "id": "ind_n50",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.11076190980003242,
+     0.09982757232621145,
+     0.039777112088962424,
+     0.03305182407147256,
+     0.031134036687800796
+    ]
+   },
+   "key": null,
+   "result": 0.31455245497447964,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "31.46%"
+  },
+  {
+   "id": "hh_n50",
+   "fn": "hhi",
+   "args": {
+    "weights": [
+     0.11089500158934638,
+     0.09994752538812371,
+     0.0765439171641082,
+     0.05401236780161936,
+     0.040679970707612374,
+     0.03982490836686355,
+     0.034615131384393226,
+     0.033091539226381896,
+     0.031171447424567855,
+     0.025876258633138083,
+     0.02477998304296609,
+     0.024775261787194462,
+     0.022893798441693737,
+     0.02196662964916005,
+     0.017261941193239885,
+     0.01612489112140383,
+     0.015761182744960425,
+     0.014935134666953604,
+     0.01370262938751664,
+     0.013187325780296964,
+     0.012554677506898829,
+     0.012509181769463142,
+     0.012170281446074288,
+     0.012023064107013528,
+     0.01138037243497393,
+     0.01110945819469652,
+     0.0108892759937106,
+     0.010614670589829917,
+     0.010572179287885267,
+     0.010482475428224338,
+     0.010115075888177658,
+     0.009992580761157421,
+     0.009525348121794322,
+     0.009522429527317315,
+     0.009213401876810762,
+     0.009109963454905098,
+     0.009063180102258966,
+     0.00785462446573626,
+     0.00775007011064821,
+     0.0077447479677783745,
+     0.0074045600291790786,
+     0.007180514982561828,
+     0.007018361307059917,
+     0.006898441410460569,
+     0.006777405580678836,
+     0.00653121355244195,
+     0.006098832364774866,
+     0.00599316207650443,
+     0.005337250888304274,
+     0.00451635327113923
+    ]
+   },
+   "key": null,
+   "result": 0.04440630270172656,
+   "places": 4,
+   "pct": false,
+   "indian": false,
+   "text": "0.0444"
+  },
+  {
+   "id": "ef_n50",
+   "fn": "ratio",
+   "args": {
+    "part": 1,
+    "whole": 0.04440630270172656
+   },
+   "key": null,
+   "result": 22.51932584248044,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "22.5"
+  },
+  {
+   "id": "top_eqw",
+   "fn": "top_n",
+   "args": {
+    "weights": [
+     0.023388960276255307,
+     0.023384622906766666,
+     0.02331830775342793,
+     0.02299945732696952,
+     0.022829152843989873,
+     0.022615259589950823,
+     0.02213836402237323,
+     0.021888158741127615,
+     0.02181607237714697,
+     0.02180729010008319,
+     0.02126031554613952,
+     0.02123730239562954,
+     0.02118636518865962,
+     0.021159444821006977,
+     0.02104050769734323,
+     0.021003944747934846,
+     0.020988530955537193,
+     0.020959639056298805,
+     0.02095576768518498,
+     0.020832027193657777,
+     0.020793205944432992,
+     0.02078008629788057,
+     0.020347532267967847,
+     0.020273259296228464,
+     0.02019242650121287,
+     0.01995419379359706,
+     0.019948673505156972,
+     0.01959189798019457,
+     0.01958702292027345,
+     0.019260322213500883,
+     0.01921598067583601,
+     0.0192147260648269,
+     0.019185188937069535,
+     0.01914733553062321,
+     0.01911622117759725,
+     0.019095609711018993,
+     0.018909174515065064,
+     0.018840565215881098,
+     0.018692843731065455,
+     0.01821702354435281,
+     0.0178913982184452,
+     0.017778590765711682,
+     0.01747898965673592,
+     0.017442928551731178,
+     0.017402458385180133,
+     0.01722251132044475,
+     0.016896635072335315,
+     0.016664209421390252,
+     0.01653903508870978,
+     0.01623886044327271
+    ],
+    "n": 10
+   },
+   "key": null,
+   "result": 0.22618564593809112,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "22.62%"
+  },
+  {
+   "id": "one_eqw",
+   "fn": "top_n",
+   "args": {
+    "weights": [
+     0.023388960276255307,
+     0.023384622906766666,
+     0.02331830775342793,
+     0.02299945732696952,
+     0.022829152843989873,
+     0.022615259589950823,
+     0.02213836402237323,
+     0.021888158741127615,
+     0.02181607237714697,
+     0.02180729010008319,
+     0.02126031554613952,
+     0.02123730239562954,
+     0.02118636518865962,
+     0.021159444821006977,
+     0.02104050769734323,
+     0.021003944747934846,
+     0.020988530955537193,
+     0.020959639056298805,
+     0.02095576768518498,
+     0.020832027193657777,
+     0.020793205944432992,
+     0.02078008629788057,
+     0.020347532267967847,
+     0.020273259296228464,
+     0.02019242650121287,
+     0.01995419379359706,
+     0.019948673505156972,
+     0.01959189798019457,
+     0.01958702292027345,
+     0.019260322213500883,
+     0.01921598067583601,
+     0.0192147260648269,
+     0.019185188937069535,
+     0.01914733553062321,
+     0.01911622117759725,
+     0.019095609711018993,
+     0.018909174515065064,
+     0.018840565215881098,
+     0.018692843731065455,
+     0.01821702354435281,
+     0.0178913982184452,
+     0.017778590765711682,
+     0.01747898965673592,
+     0.017442928551731178,
+     0.017402458385180133,
+     0.01722251132044475,
+     0.016896635072335315,
+     0.016664209421390252,
+     0.01653903508870978,
+     0.01623886044327271
+    ],
+    "n": 1
+   },
+   "key": null,
+   "result": 0.023388960276255307,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "2.34%"
+  },
+  {
+   "id": "ind_eqw",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.023388960276255307,
+     0.02331830775342793,
+     0.021888158741127615,
+     0.02181607237714697,
+     0.02095576768518498
+    ]
+   },
+   "key": null,
+   "result": 0.1113672668331428,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "11.14%"
+  },
+  {
+   "id": "hh_eqw",
+   "fn": "hhi",
+   "args": {
+    "weights": [
+     0.023418739592986324,
+     0.023414396701067517,
+     0.023347997113879134,
+     0.023028740720343638,
+     0.022858219402110122,
+     0.022644053814676025,
+     0.022166551053619678,
+     0.021916027205741345,
+     0.021843849059884138,
+     0.021835055601040272,
+     0.02128738462757674,
+     0.021264342176238932,
+     0.021213340114944506,
+     0.021186385471712896,
+     0.021067296914798812,
+     0.021030687412673325,
+     0.02101525399511062,
+     0.020986325310097736,
+     0.020982449009872686,
+     0.020858550969346037,
+     0.02081968029208927,
+     0.020806543941326597,
+     0.02037343917451459,
+     0.0202990716368636,
+     0.020218135923831277,
+     0.019979599893315606,
+     0.019974072576328033,
+     0.01961684279725453,
+     0.019611961530304468,
+     0.019284844861312617,
+     0.019240446867068276,
+     0.019239190658662014,
+     0.019209615923611617,
+     0.019171714321411116,
+     0.0191405603529357,
+     0.019119922643404175,
+     0.01893325007423294,
+     0.018864553420244533,
+     0.018716643853323816,
+     0.018240217842329983,
+     0.017914177923400647,
+     0.017801226841842894,
+     0.017501244274426408,
+     0.017465137255663427,
+     0.01742461556164414,
+     0.01724443938451674,
+     0.016918148223906155,
+     0.01668542664372806,
+     0.016560092936451394,
+     0.0162595361023349
+    ]
+   },
+   "key": null,
+   "result": 0.020182011983589737,
+   "places": 4,
+   "pct": false,
+   "indian": false,
+   "text": "0.0202"
+  },
+  {
+   "id": "ef_eqw",
+   "fn": "ratio",
+   "args": {
+    "part": 1,
+    "whole": 0.020182011983589737
+   },
+   "key": null,
+   "result": 49.54907374017582,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "49.5"
+  },
+  {
+   "id": "pp8",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.002071700783853274,
+     0.0018981903971567874,
+     0.0016596919908917814,
+     0.001249049236247822,
+     0.001081063660617172,
+     0.0007878834894393995,
+     0.00035941415138661566,
+     0.0001008961967109636
+    ]
+   },
+   "key": null,
+   "result": 0.009207889906303815,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.92%"
+  },
+  {
+   "id": "eqd",
+   "fn": "less",
+   "args": {
+    "amount": 54.600199,
+    "minus": 22.618565
+   },
+   "key": null,
+   "result": 31.981634000000003,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "31.98 points"
+  },
+  {
+   "id": "f250",
+   "fn": "absolute_return",
+   "args": {
+    "start": 23.2413,
+    "end": 17.0175
+   },
+   "key": null,
+   "result": -0.2677905280685676,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "−26.78%"
+  },
+  {
+   "id": "f500",
+   "fn": "absolute_return",
+   "args": {
+    "start": 17.834,
+    "end": 14.7121
+   },
+   "key": null,
+   "result": -0.1750532690366715,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "−17.51%"
+  },
+  {
+   "id": "f50",
+   "fn": "absolute_return",
+   "args": {
+    "start": 144.6725,
+    "end": 122.0512
+   },
+   "key": null,
+   "result": -0.15636212825519724,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "−15.64%"
+  },
+  {
+   "id": "cp",
+   "fn": "total",
+   "args": {
+    "values": [
+     2121,
+     1066,
+     279
+    ]
+   },
+   "key": null,
+   "result": 3466.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹3,466 crore"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r5",
+   "rule": "A scheme invests at most 10% of its net assets in the shares of any one entity.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, Seventh Schedule, clause 10, with ETFs added to the exception on 5 March 2021 and 'any entity' in place of 'any company' from 1 November 2025; since 1 April 2026 under the 2026 Regulations, Master Circular 2026 para 13.1, item 1",
+   "effective": "1999-12-08",
+   "source": "r96",
+   "effective_basis": "start",
+   "applies_to": "a mutual fund scheme investing in equity; not index funds, ETFs, sector or thematic schemes",
+   "start_read": "footnote 389: \"Inserted by the SEBI (Mutual Funds) (Amendment) Regulations, 1999 w.e.f. 8-12-1999\"; the exception for index and sector schemes was in the same clause",
+   "other_dates": "5 March 2021: ETFs added to the exception. 1 November 2025: \"any entity\" in place of \"any company\". 1 April 2026: the 1996 Regulations gave way to the 2026 ones"
+  },
+  {
+   "id": "r8",
+   "rule": "All the schemes of a mutual fund together own at most 10% of a company's paid-up capital carrying voting rights.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, Seventh Schedule, clause 2; now Master Circular 2026 para 13.1, item 5, which since 1 November 2025 has the same share for the units of one issuer's REITs",
+   "effective": "1996-12-09",
+   "source": "r96",
+   "effective_basis": "start",
+   "applies_to": "\"No mutual fund under all its schemes\"; holdings in fund houses and trustee companies have a rule of their own",
+   "start_read": "reg 1(2): \"They shall come into force on the date of their publication in the Official Gazette.\"; the notification is dated 9 December 1996. No footnote dates the main clause later",
+   "other_dates": "1 November 2025: at most 10% of the units of one issuer's REITs added"
+  },
+  {
+   "id": "r6",
+   "rule": "A scheme holds at most 10% of its net assets in debt of one issuer, or 12% with prior approval of the trustees and the board of the fund house.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, Seventh Schedule, clause 1, which from 8 December 1999 had 15%, or 20% with approval; now Master Circular 2026 para 13.1, item 2",
+   "effective": "2016-02-12",
+   "source": "r96",
+   "effective_basis": "start",
+   "applies_to": "debt and money market instruments rated investment grade or better; not government securities, treasury bills, triparty repo on them, or debt ETFs",
+   "start_read": "footnote 370: substituted w.e.f. 12-02-2016",
+   "other_dates": "From 8 December 1999 the limit was 15%, or 20% with approval, by SEBI's older text. The footnote of 2016 does not print the wording it replaced"
+  },
+  {
+   "id": "r7",
+   "rule": "Within the issuer limit, an actively managed scheme holds at most 10% of net assets in AAA, 8% in AA and 6% in A or lower rated debt of one issuer.",
+   "instrument": "Master Circular 2026 para 13.1, item 2(a)(ii)",
+   "effective": "2026-03-20",
+   "source": "mc",
+   "effective_basis": "consolidated",
+   "applies_to": "actively managed mutual fund schemes other than credit risk funds; 2% more with approval, up to 12% in all",
+   "start_read": "known here through the consolidated text of 20 March 2026; the first date was not traced"
+  },
+  {
+   "id": "r9",
+   "rule": "A scheme cannot invest in unlisted or privately placed securities of the sponsor's group. Listed ones are capped at 25% of net assets.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, Seventh Schedule, clause 9, a cap for each scheme since 8 December 1999, with the exception for index funds and ETFs since 2 July 2024; now Master Circular 2026 para 13.1, item 6",
+   "effective": "1998-01-12",
+   "source": "r96",
+   "effective_basis": "start",
+   "applies_to": "a mutual fund scheme; equity ETFs and index funds on widely tracked indices follow the index, up to 35% of net assets",
+   "start_read": "footnote 384: inserted w.e.f. 12-1-1998",
+   "other_dates": "8 December 1999: the cap became one for each scheme. 2 July 2024: exception for equity ETFs and index funds"
+  },
+  {
+   "id": "r12",
+   "rule": "A debt scheme holds at most 20% of net assets in one sector. It holds at most 20% in one group, or 25% with approval.",
+   "instrument": "Master Circular 2026 para 13.1, items 7 and 8",
+   "effective": "2026-03-20",
+   "source": "mc",
+   "effective_basis": "consolidated",
+   "applies_to": "debt schemes, in debt and money market instruments; securities of public sector units, public financial institutions and public sector banks are outside the group limit, and housing finance has extra room",
+   "start_read": "known here through the consolidated text of 20 March 2026; the first date was not traced"
+  },
+  {
+   "id": "r15",
+   "rule": "After a passive breach of the SID's asset allocation, a scheme rebalances within 30 business days, or up to 60 more if its investment committee agrees.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2022/39 of 30 March 2022; now Master Circular 2026 paras 3.11.1 to 3.11.3",
+   "effective": "2022-07-01",
+   "source": "c2022r",
+   "effective_basis": "start",
+   "applies_to": "all schemes other than index funds, ETFs and overnight funds",
+   "start_read": "para 2: \"shall be effective from July 01, 2022\"",
+   "other_dates": "30 March 2022 is the date of the circular"
+  },
+  {
+   "id": "r20",
+   "rule": "In actively managed schemes the same rebalancing time covers passive breaches of the limits on one issuer, group or sector.",
+   "instrument": "SEBI circular SEBI/HO/IMD/PoD2/P/CIR/2025/92 of 26 June 2025; now Master Circular 2026 para 3.11.1",
+   "effective": "2025-06-26",
+   "source": "c2025j",
+   "effective_basis": "issue",
+   "applies_to": "actively managed mutual fund schemes, for \"all types of passive breaches\"",
+   "start_read": "the circular prints no separate start; dated by the circular"
+  },
+  {
+   "id": "r13",
+   "rule": "An index followed by an equity index fund or ETF has at least 10 stocks. One stock weighs at most 25%, or 35% in a sector or thematic index, and the top three together at most 65%.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF3/CIR/P/2019/011 of 10 January 2019; now Master Circular 2026 para 4.3",
+   "effective": "2019-01-10",
+   "source": "c2019",
+   "effective_basis": "issue",
+   "applies_to": "\"all ETFs/ Index Funds tracking equity indices\"",
+   "start_read": "no separate start is printed; dated by the circular",
+   "other_dates": "Existing funds had three months from the circular"
+  },
+  {
+   "id": "r14",
+   "rule": "Equity and debt index funds and ETFs publish monthly their top 7 issuers or stocks, top 7 groups and top 4 sectors.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DOF2/P/CIR/2022/69 of 23 May 2022, para 2(X); now Master Circular 2026 para 4.5.6",
+   "effective": "2022-07-01",
+   "source": "c2022p",
+   "effective_basis": "start",
+   "applies_to": "debt and equity ETFs and index funds, existing and new; gold and silver ETFs are not named",
+   "start_read": "para 3: \"shall come into force with effect from July 01, 2022 and shall also be applicable to all existing ETFs/ Index Funds\"",
+   "other_dates": "23 May 2022 is the date of the circular"
+  },
+  {
+   "id": "r1",
+   "rule": "An equity scheme's portfolio disclosure carries its turnover ratio as a footnote. At first this was the half-yearly portfolio only.",
+   "instrument": "SEBI circular MFD/CIR/14/18337/2002 of 19 September 2002; now Master Circular 2026, Format 4C, note 5(a)",
+   "effective": "2002-09-19",
+   "source": "c2002",
+   "effective_basis": "issue",
+   "applies_to": "\"Equity-oriented Schemes\"; debt schemes show an average maturity instead",
+   "start_read": "the circular prints no separate start; dated by the circular"
+  },
+  {
+   "id": "r2",
+   "rule": "A fund house puts each scheme's portfolio on its website every month, in the format of the half-yearly one. That brought the turnover footnote of equity schemes into the monthly file.",
+   "instrument": "SEBI circular CIR/IMD/DF/21/2012 of 13 September 2012, paras H.1 and H.2; now Master Circular 2026 para 6.1.1",
+   "effective": "2012-10-01",
+   "source": "c2012",
+   "effective_basis": "start",
+   "applies_to": "\"for all their schemes\"; passive schemes on permitted indices, debt schemes and Specialized Investment Funds now have dates of their own",
+   "start_read": "para N.1: \"All the paras except para D will become effective from October 1, 2012\"",
+   "other_dates": "13 September 2012 is the date of the circular. That the footnote became monthly is FinLit's reading of para H.2"
+  },
+  {
+   "id": "r3",
+   "rule": "The scheme information document and the key information memorandum show the scheme's turnover ratio, its top 10 holdings by issuer and its spread across sectors.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2016/42 of 18 March 2016, part B, para 1; now the SID and KIM formats of Master Circular 2026, pp. 621 and 648",
+   "effective": "2016-05-01",
+   "source": "c2016",
+   "effective_basis": "start",
+   "applies_to": "\"for existing scheme / new scheme, as applicable\"",
+   "start_read": "\"Para B and D will be effective from May 1, 2016\"",
+   "other_dates": "18 March 2016 is the date of the circular"
+  },
+  {
+   "id": "r4",
+   "rule": "The scheme information document states a policy on portfolio turnover, particularly for equity schemes. It briefly discusses the effect of a strategy on turnover where that is significant, and costs that follow.",
+   "instrument": "Master Circular 2026, SID format, section C, p. 620",
+   "effective": "2026-03-20",
+   "source": "mc",
+   "effective_basis": "consolidated",
+   "applies_to": "\"particularly for equity oriented schemes\"",
+   "start_read": "known here through the consolidated text of 20 March 2026; the first date was not traced"
+  },
+  {
+   "id": "r17",
+   "rule": "Brokerage charged above the base expense ratio is at most 0.06% of trade value for shares and 0.02% for derivatives. More than that counts inside the base ratio.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, reg 66(9)",
+   "effective": "2026-04-01",
+   "source": "regs",
+   "effective_basis": "start",
+   "applies_to": "mutual fund schemes, on the brokerage paid to carry out trades",
+   "start_read": "the 2026 Regulations are in force from 1 April 2026",
+   "other_dates": "Before it, 0.12% and 0.05% covered brokerage and transaction costs together (1996 Regulations, reg 52)"
+  },
+  {
+   "id": "r18",
+   "rule": "Securities transaction tax is 0.1% for the buyer and 0.1% for the seller on a delivery trade in shares.",
+   "instrument": "Finance (No. 2) Act, 2004, section 98, Table, Sl. Nos. 1 and 2, as amended by the Finance Act, 2012, section 153",
+   "effective": "2012-07-01",
+   "source": "fa12",
+   "effective_basis": "start",
+   "applies_to": "purchase and sale of equity shares on a recognised stock exchange settled by delivery",
+   "start_read": "section 153: with effect from the 1st day of July, 2012",
+   "other_dates": "The Finance (No. 2) Act, 2024 and the Finance Act, 2026 changed only the row on derivatives"
+  },
+  {
+   "id": "r19",
+   "rule": "Stamp duty on a delivery transfer of shares is 0.015%, collected from the buyer on an exchange trade.",
+   "instrument": "Indian Stamp Act, 1899, section 9A and Schedule I, Article 56A(b)",
+   "effective": "2020-07-01",
+   "source": "stamp",
+   "effective_basis": "start",
+   "applies_to": "transfer of a security other than a debenture on delivery basis",
+   "start_read": "footnotes: \"w.e.f.1-7-2020\""
+  },
+  {
+   "id": "r16",
+   "rule": "An open-ended scheme has at least 20 investors, and no one investor holds more than 25% of it.",
+   "instrument": "SEBI circular SEBI/IMD/CIR No. 10/22701/03 of 12 December 2003; now Master Circular 2026 para 7.19.1. Existing schemes had until 31 December 2004",
+   "effective": "2003-12-12",
+   "source": "c2003",
+   "effective_basis": "issue",
+   "applies_to": "open-ended schemes other than ETFs; close-ended and interval schemes have a paragraph of their own",
+   "start_read": "the circular applied to new schemes from its date",
+   "other_dates": "Existing open-ended schemes had until 31 December 2004"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "A scheme's money for purchases and sales of shares in one settlement cycle can be settled on a net basis, apart from a share both bought and sold in that cycle. The securities still settle one by one, and transaction tax and stamp duty stay as they are.",
+   "stage": "circular issued; not yet in force",
+   "announced": "2026-11-05",
+   "expected": "2027-04-01",
+   "source": "net"
+  }
+ ],
+ "questions": [
+  {
+   "q": "What does the portfolio turnover ratio of a mutual fund tell an investor?",
+   "bank_ids": [
+    "MFD-20"
+   ]
+  },
+  {
+   "q": "Is a high portfolio turnover ratio bad?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can portfolio turnover be above 100%?",
+   "bank_ids": []
+  },
+  {
+   "q": "Why does a fund print two turnover figures?",
+   "bank_ids": []
+  },
+  {
+   "q": "Why does an index fund have any turnover at all?",
+   "bank_ids": []
+  },
+  {
+   "q": "What is concentration risk in a mutual fund?",
+   "bank_ids": []
+  },
+  {
+   "q": "How much of a fund is usually in its top 10 holdings?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does a fund with more stocks have less risk?",
+   "bank_ids": []
+  },
+  {
+   "q": "What is the effective number of holdings?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is there a SEBI limit on concentration in equity funds?",
+   "bank_ids": []
+  },
+  {
+   "q": "Do trades inside a fund create tax for the investor in India?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/tools/mf-portfolio",
+   "/learn/economy/mutual-fund-categories",
+   "/learn/indices/nifty-50",
+   "/learn/economy/magnificent-seven-index-concentration",
+   "/learn/economy/smart-beta-factor-etfs"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "Set against ₹1,000 crore, that is a turnover of 30%."
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "A low ratio can therefore mean little trading, or much trading in one direction."
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "Several companies have the same owners."
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Square each weight, add the squares, and divide one by the total."
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "An equity investment in any one entity is at most 10% of the scheme's net assets."
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "From 1 April 2027 a scheme can settle the money for its purchases and sales of shares on a net basis."
+  },
+  "tax": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "So a sale inside the fund does not by itself give the investor a tax bill."
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "A US mutual fund divides the lesser of its purchases or sales by the average value of the securities it owned."
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "The eight smallest of the 38 shares together made up 0.92% of the first fund."
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "Trading costs are paid from the fund's money."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "A line with derivatives cannot stand beside a line without them."
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "Net assets belong in the list because they show whether a fund grew or shrank."
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "A comparison between two funds works only within one kind of fund, on one date and with the same line."
+  }
+ },
+ "glossary": {
+  "Portfolio turnover ratio": "The lower of a fund's purchases and sales in a year, divided by its average assets.",
+  "Equity turnover": "A turnover line for the share part of a fund. Houses do not explain in the same way what it includes.",
+  "Gross exposure turnover": "A second turnover line, which adds debt and derivatives to equity in the factsheets that explain it.",
+  "Top ten share": "The weights of the ten largest holdings added together.",
+  "Effective number of holdings": "One divided by the sum of the squared weights: how many equal holdings would be as concentrated.",
+  "Herfindahl-Hirschman index": "The sum of the squared weights. It is higher when a few holdings are large.",
+  "Passive breach": "A limit passed through prices, redemptions or other causes that are not an act or omission of the fund house.",
+  "Price effect": "The amount by which a large order moves the price against itself while it is filled."
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-27",
+  "sources_reread": 55,
+  "calcs_recomputed": 68,
+  "findings": 15,
+  "fixed": 15,
+  "notes": 8,
+  "notes_open": [
+   "The first dates of the debt rating steps, the debt sector and group limits and the turnover policy in scheme documents were not traced; the page says so.",
+   "The adjudication order of 9 October 2000 was not opened; the page says that it is told through the Tribunal's order.",
+   "The two US studies were read in their abstracts, methods and main results; the page says so.",
+   "SEBI's circulars of 21 March to 26 October 2026 were not all read; the page says so."
+  ]
+ },
+ "refresh": {
+  "rule": "Move every fund figure to one new month-end together: the portfolio files, the factsheets of the four houses and AMFI's expense table. Recount the weights with mine.py. The NAV window of 2022 and the order of 2001 stay as they are.",
+  "every": "year",
+  "next_review": "2027-04-15",
+  "watch": [
+   "The next Master Circular for Mutual Funds: paras 3.11, 4.3 and 13.1",
+   "Any SEBI circular on what the turnover ratio counts",
+   "The rates of securities transaction tax in each Finance Act, and of stamp duty in the Indian Stamp Act",
+   "The 0.06% and 0.02% limits on brokerage in reg 66(9)",
+   "Net settlement of funds from 1 April 2027",
+   "FinLit's own fund page, screener and score, if they start to show turnover"
+  ]
+ }
+}
