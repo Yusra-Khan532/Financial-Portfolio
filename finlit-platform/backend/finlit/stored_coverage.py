@@ -5,8 +5,9 @@ On 21 Dec 2026 484 of the top 2,500 companies by market cap had no stored report
 dropped them because INGEST_LIMIT=500 on the server made it keep only the top 500. Nothing showed it: the pages said "busy" and every job was green.
 
 What is measured (cheap SQL, no upstream call, a few primary-key look-ups per company):
-- of the first 1,000 and the first 2,500 companies in the store's own order (Store.RANKED: index members first, then market cap, the order the
-  nightly refresh and the prune use), how many have a stored report (its summary) and how many have its financials section as well;
+- of the first 1,000 and the first 2,500 companies in the nightly order (Store.ranked_live: index members first, then market cap; since 27 Dec 2026 a
+  company never built counts by its live market value unless the share-count check doubts it; the nightly refresh's order; prune keeps its own,
+  Store.RANKED), how many have a stored report (its summary) and how many have its financials section as well;
 - how many in the first 2,500 have no financials, with the 20 largest of them named;
 - for lenders other than banks (task #858, #1845): how many stored reports are on the basis with operating profit struck after interest and how
   many still wait for that rebuild (the same test as Store.REBUILD), so the count is a live number, not a log line.
@@ -56,13 +57,16 @@ async def measure(store: Any, now: Optional[datetime] = None) -> Dict[str, Any]:
     now = now or datetime.now(timezone.utc)
     top_max = max(TOPS)
     async with store.pool.acquire() as conn:
+        # 27 Dec 2026 (for #899, (a1)): ranked as the nightly order ranks (Store.ranked_live): a company never built counts by its live market value, so
+        # one that was never built is counted as missing in its place instead of falling outside the top sets unseen
+        doubted, live = await store.doubted_caps(conn)
         rows = await conn.fetch(
-            f"WITH ranked AS ({store.RANKED}) "  # nosec B608 - fixed SQL (code constants only)
-            "SELECT r.rn, r.symbol, co.name, "
+            f"WITH ranked AS ({store.ranked_live('$3', '$4')}) "  # nosec B608 - fixed SQL (code constants only)
+            "SELECT r.rn, r.symbol, co.name, r.live_size, "
             "EXISTS (SELECT 1 FROM snapshots s WHERE s.symbol = r.symbol AND s.statement = $1 AND s.section = 'summary') AS report, "
             "EXISTS (SELECT 1 FROM snapshots f WHERE f.symbol = r.symbol AND f.statement = $1 AND f.section = 'financials') AS fin "
             "FROM ranked r LEFT JOIN companies co ON co.symbol = r.symbol WHERE r.rn <= $2 ORDER BY r.rn",
-            STATEMENT, top_max, timeout=QUERY_S)
+            STATEMENT, top_max, doubted, live, timeout=QUERY_S)
         lend = await conn.fetchrow(
             f"WITH ranked AS ({store.RANKED}) "  # nosec B608 - fixed SQL (code constants only)
             f"SELECT count(*) FILTER (WHERE r.rn <= $2 AND coalesce((s.body::jsonb -> 'meta' ->> 'lenderOp')::int, 0) >= {LENDER_OP}) AS top_after, "
@@ -77,13 +81,18 @@ async def measure(store: Any, now: Optional[datetime] = None) -> Dict[str, Any]:
         part = [r for r in rows if r["rn"] <= top]
         stored = sum(1 for r in part if r["report"] and r["fin"])
         tops.append({"top": top, "companies": len(part), "reports": sum(1 for r in part if r["report"]), "stored": stored,
-                     "pct": round(100.0 * stored / len(part), 1) if part else None})
+                     "pct": round(100.0 * stored / len(part), 1) if part else None,
+                     # (a1): ranked by their live market value (no scores row: never built), and how many of those have no stored report
+                     "byLiveValue": sum(1 for r in part if r["live_size"]),
+                     "byLiveValueMissing": sum(1 for r in part if r["live_size"] and not (r["report"] and r["fin"]))})
     missing = [r for r in rows if not (r["report"] and r["fin"])]
     return {
         "at": now.isoformat(timespec="seconds"), "statement": STATEMENT,
         "tops": tops,
         "missing": {"top": top_max, "count": len(missing),
-                    "largest": [{"rank": r["rn"], "symbol": r["symbol"], "name": r["name"], "report": bool(r["report"])} for r in missing[:LARGEST]]},
+                    "largest": [{"rank": r["rn"], "symbol": r["symbol"], "name": r["name"], "report": bool(r["report"]), "byLiveValue": bool(r["live_size"])}
+                                for r in missing[:LARGEST]]},
+        "liveValues": {"used": live, "doubted": len(doubted)},
         "lenders": {"top": top_max,
                     "afterInterest": {"top": int(lend["top_after"] or 0), "all": int(lend["all_after"] or 0)},
                     "pending": {"top": int(lend["top_pending"] or 0), "all": int(lend["all_pending"] or 0)}},
