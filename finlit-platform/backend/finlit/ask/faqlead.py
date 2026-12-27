@@ -209,13 +209,14 @@ def straight(asked: str, held: str, answer: str = "") -> bool:
     or strict_match, never across India and the world."""
     if _said(asked) and _said(asked) == _said(held):
         return True
-    if swapped(asked, held) or bool(_NOT.search(asked)) != bool(_NOT.search(held)):
-        return False                                                # a word swapped, or "not" on one side only
-    if _places(asked) == _places(held) and _ways(asked) == _ways(held) and \
+    if bool(_NOT.search(asked)) == bool(_NOT.search(held)) and _places(asked) == _places(held) and _ways(asked) == _ways(held) and \
             set(re.findall(r"\d+(?:\.\d+)?", asked)) <= set(re.findall(r"\d+(?:\.\d+)?", held)):    # a figure asked the FAQ does not name: never
         from .ladder import part_not_held                           # B7 (the coordinator, 27 Dec 2026): the FAQ asks a part of the question
+        # (every word of the FAQ's question stands in the one asked, so no word is swapped: "duty" and "duties" are one)
         if part_not_held(asked, {"q": held, "a": answer}) is not None:   # in other words (BND-01, CBK-01): straight, the text and the document
             return True
+    if swapped(asked, held) or bool(_NOT.search(asked)) != bool(_NOT.search(held)):
+        return False                                                # a word swapped, or "not" on one side only
     x, y = _content(asked), _content(held)
     if not (x - y) <= _content(answer):
         return False                                                # every asked word the FAQ's question lacks stands in its answer

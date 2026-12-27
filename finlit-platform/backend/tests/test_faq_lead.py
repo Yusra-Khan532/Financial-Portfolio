@@ -47,7 +47,7 @@ LABELLED = [
     ("DEA-04", "OTHER-SUBJ", "Shareholder events",
      "How much of the IPO is fresh issue and how much is an offer for sale?",
      [("How do I apply for an IPO through UPI, and how is allotment decided?", "An individual applying for up to ₹2 lakh bids through a broker's app, a depository participant or a registrar, gives a UPI ID, and accepts the UPI mandate in the UPI app by 5 pm on the day the issue closes (T): the money stays in the bank account, blocked, not paid.")]),
-    ("ECO-04", "OTHER-SUBJ", "Global growth and China",
+    ("ECO-04", "SAME", "Global growth and China",     # relabelled by the coordinator's 09:02 read (27 Dec 2026, 1a): the first clause, reliability not held
      "How fast did China's economy grow, and how reliable are the figures?",
      [("How fast is the world growing?", "The IMF expects 3.1% in 2026 and 3.4% in 2027."),
       ("How fast is China growing?", "4.5% a year in Jul–Sep 2026; 4.6% in the first nine months.")]),
@@ -236,7 +236,7 @@ def test_what_the_rule_finds_as_measured_on_27_dec_2026():
     got = {pid: G.faq_lead(asked, _piece(page, pairs))[0] for pid, _, page, asked, pairs in LABELLED + FRESH}
     # the coordinator's one-sided class (27 Dec 2026) asked a word the FAQ's question and answer do not carry; his 09:02 read (point 1a) makes
     # a FAQ that asks a part of the question in other words straight: BND-01 ("government" inside the FAQ's own phrase) joins
-    assert sorted(p for p, h in got.items() if h == "straight") == ["BND-01", "F08", "F13", "MKT-17"]
+    assert sorted(p for p, h in got.items() if h == "straight") == ["BND-01", "ECO-04", "F08", "F13", "MKT-17"]
     # the subject rule (the coordinator, 27 Dec 2026, point C): MKT-23 (the put-call ratio, answered by factor ETFs' cost), NEW-14 (a market
     # holiday, answered by a bonus issue), F14 (another company's dividend yield) and EDU-05 (what inflation is, answered by euro area
     # inflation now) share no subject with their FAQ: off, never closest
