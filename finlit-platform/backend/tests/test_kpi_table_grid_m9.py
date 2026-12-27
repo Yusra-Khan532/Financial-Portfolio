@@ -154,7 +154,7 @@ async def test_q24_shaped_question_from_the_database_reads_the_company_report(se
         assert lines[1] == "| Company | Net profit | Change on a year | ROE | Gross NPA |"         # the light table (27 Dec 2026)
         assert lines[3] == "| ZZ Alpha Bank Ltd | ₹5,000 Cr | up 10.0% | 15.0% | 3% |"
         assert lines[5].split(" | ")[1:3] == ["₹3,000 Cr", "down 2.0%"] and len([l for l in lines if l.startswith("| ZZ")]) == 3
-        assert any("Results filing" in l and "filed 5 Nov 2026, p.4" in l for l in lines)
+        assert any("results filing: ZZ Alpha Bank (filed 5 Nov 2026, p.4)" in l for l in lines)
         # the same question over two quarters: the measures are the latest quarter's, so the whole question goes to the written answer
         async with seeded.pool.acquire() as c:
             assert await KT.kpi_table_card(c, q.replace("latest ", "") + " over the last two quarters", names, symbols, today=TODAY) is None
