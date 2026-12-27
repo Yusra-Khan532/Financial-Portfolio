@@ -150,17 +150,35 @@ def distinctive(key: str) -> bool:
     return any(w not in COMMON for w in key.split())
 
 
+# 27 Dec 2026: a rights entitlement or a partly paid share is listed beside its company ("Ola Electric Mobility Ltd-RE"): the same company, so it
+# never makes the company's short name ("ola electric") one of two
+_BESIDE = re.compile(r"[-\s](?:RE|PP)\d*\s*$")
+
+
+def beside(sym: str, name: str) -> bool:
+    return bool(re.search(r"-(?:RE|PP)\d*$", sym) or _BESIDE.search(name))
+
+
+def as_title(question: str, key: str) -> bool:
+    """Both words of a two-word name written with a capital ("Go Fashion results"), wherever it stands."""
+    return bool(re.search(r"\b" + r"\s+".join(f"{w[0].upper()}(?i:{re.escape(w[1:])})" for w in key.split()) + r"\b", question or ""))
+
+
 def index_from(rows: List[list]) -> Tuple[List[Tuple[str, str, bool]], set]:
     """(name key, symbol, loose) longest first; `loose` marks a short name (the first two words), matched only when distinctive."""
     names: List[Tuple[str, str, bool]] = []
     short: Dict[str, set] = {}
+    main = {name_key(str(r[1] or "")) for r in rows if not beside(str(r[0]).upper(), str(r[1] or ""))}
     for r in rows:
         sym, name = str(r[0]).upper(), str(r[1] or "")
         key = name_key(name)
         if key:
             names.append((key, sym, False))
             w = key.split()
-            if len(w) > 2 and len(w[0]) >= 3:              # "maruti suzuki india" is written "maruti suzuki"; "adani ports & special ..." "adani ports"
+            if beside(sym, name) and name_key(_BESIDE.sub("", name)) in main:
+                continue
+            # a first word of two letters only where nothing but "india" is left out ("go fashion"), and then it has to be written as a name (find)
+            if len(w) > 2 and (len(w[0]) >= 3 or len(w[0]) == 2 and w[2:] == ["india"]):              # "maruti suzuki india" is written "maruti suzuki"; "adani ports & special ..." "adani ports"
                 short.setdefault(" ".join(w[:2]), set()).add(sym)
     full = {k for k, _, _ in names}
     names += [(k, next(iter(v)), True) for k, v in short.items() if len(v) == 1 and k not in full and len(k) >= 8]   # only when no other company starts the same way
@@ -285,6 +303,8 @@ def find(question: str, names: List[Tuple[str, str, bool]], symbols: set, limit:
             hit = False
         elif hit and (loose or one) and key in ORDINARY and not written_as_name(question, key) and not written_with_ending(question, key):
             hit = False                                  # task #573: "margin bridge" is not Bridge Securities; task #628: a one-word whole name too
+        if hit and loose and len(key.split()[0]) == 2 and not as_title(question, key):
+            hit = False                                  # "go fashion shopping": the words, not Go Fashion (India)
         if hit and not meant(question, key, loose or one, loose):
             hit = False                                  # M9 Q5 "an Indian bank", M10 Q23 "Embassy Office Parks REIT": not the company
         if hit and key == "prudential" and " icici prudential " in exact and exact.count(" prudential ") == exact.count(" icici prudential "):

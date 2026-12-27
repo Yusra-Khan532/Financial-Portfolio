@@ -52,6 +52,7 @@
       "sector",
       "concept",
       "market",
+      "fund",
       "general"
      ]
     },
@@ -303,6 +304,7 @@
        },
        "plan": {
         "enum": [
+         "silver",
          "gold",
          "platinum"
         ]
@@ -437,7 +439,7 @@
        "items": {
         "type": "array",
         "minItems": 2,
-        "maxItems": 6,
+        "maxItems": 9,
         "items": {
          "type": "object",
          "additionalProperties": false,

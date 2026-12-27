@@ -97,7 +97,7 @@ def _sales(who: Dict[str, Any], doc: Any, facts: _Facts) -> Tuple[str, str]:
 
 def _margin(who: Dict[str, Any], doc: Any, facts: _Facts) -> Optional[Tuple[str, str, bool]]:
     """(the quarter's operating margin, a year earlier's, whether it fell)."""
-    q = F.quarter_of(who["fin"], None) if isinstance(who.get("fin"), dict) else None
+    q = F.quarter_of(who["fin"], None, who["symbol"]) if isinstance(who.get("fin"), dict) else None
     if q is not None:
         x = F._Lines(doc, q, who.get("lender") or "company", doc.source(f"{F.RESULTS_SRC}, {who['name']}", link=f"/stocks/{who['symbol']}#financials"))
         if x.main == "then" and x.v("opm") is not None and x.v("opm", "then") is not None:

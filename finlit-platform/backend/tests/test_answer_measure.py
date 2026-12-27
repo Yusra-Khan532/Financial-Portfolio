@@ -52,8 +52,9 @@ def test_every_company_gives_a_sound_document(sym, q):
 def test_the_answer_leads_with_the_measure_and_carries_the_reason_the_report_gives():
     doc = of(WHY, "DIXON")
     # a "why" is answered in line one, by the reason; our own reports are told, never quoted (both asked for on 27 Dec 2026, before this file was merged)
-    assert first(doc) == ("Thin margins come with the work. Dixon makes smartphones, televisions, lighting and appliances for other brands. Contract makers earn a few paise in the rupee. "
-                          "Its operating margin was 2.7% in the Sep 2026 quarter, after its phone incentive ended, against 3.8% a year earlier.")          # when, never why (the coordinator, 27 Dec)
+    # when, never why; the figure first and one sentence (the coordinator, 27 Dec 2026)
+    assert first(doc) == ("Dixon's operating margin was 2.7% in the Sep 2026 quarter, against 3.8% a year earlier, after its phone incentive ended; margins are thin in this work: it makes smartphones, "
+                          "televisions, lighting and appliances for other brands, which leaves a few paise in the rupee.")
     assert {"FinLit Learn: Consumer Durables, risks and who is most exposed", "FinLit Learn: Consumer Durables, policy and regulation"} <= {s["name"] for s in block(doc, "sources")["items"] if s["id"] in D.with_sources(doc)["blocks"][0]["sources"]}
     assert block(doc, "quote") is None
     told = next(b for b in doc["blocks"] if b.get("title") == "What lies behind the margin")

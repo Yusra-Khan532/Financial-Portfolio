@@ -309,7 +309,7 @@ def _check_table(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[str
 
 def _check_bridge(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[str]:
     """What each line added to a total or took from it: signed amounts in Rs crore that add up to it, give or take the last printed decimal."""
-    p = _items(2, 6, ("name", "cell"))(b, cells, src)
+    p = _items(2, 9, ("name", "cell"))(b, cells, src)
     total = b.get("total") if isinstance(b.get("total"), dict) else {}
     held = [cells.get(str(x.get("cell"))) for x in [*(b.get("items") or []), total] if isinstance(x, dict)]
     if not b.get("title") or not total.get("name"):
@@ -389,7 +389,7 @@ def _text_block(most: int, fields: Sequence[str] = ("text",)) -> Callable[..., L
     return check
 
 
-PLAN_NAMES = {"gold": "Gold", "platinum": "Platinum"}
+PLAN_NAMES = {"silver": "every paid plan", "gold": "Gold", "platinum": "Platinum"}
 
 
 def _check_plan(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[str]:
@@ -715,7 +715,7 @@ def schema() -> Dict[str, Any]:
         block("verdict", ["text"], text=text, quoted=obj(["source", "text"], source=text, text=text)), block("scope", ["text"], text=text), block("nothold", ["text"], text=text), block("plan", ["plan", "text"], plan={"enum": list(PLAN_NAMES)}, text=text),
         block("howtoread", ["text"], text=text, title=text, source=text),
         block("keyfigures", ["items"], items=arr(obj(["name", "cell"], name=text, cell=ref, change=ref, says=text, good={"enum": list(GOOD)}), 2, 4)),
-        block("bridge", ["title", "items", "total"], title=text, note=text, items=arr(obj(["name", "cell"], name=text, cell=ref), 2, 6), total=obj(["name", "cell"], name=text, cell=ref)),
+        block("bridge", ["title", "items", "total"], title=text, note=text, items=arr(obj(["name", "cell"], name=text, cell=ref), 2, 9), total=obj(["name", "cell"], name=text, cell=ref)),
         block("table", ["columns", "rows"], title=text, note=text, columns=arr(column, 2, 5),
               rows=arr(obj(["cells"], group=text, solo={"type": "boolean"}, when=text, best=text, detail={"type": "boolean"}, good={"enum": list(GOOD)}, cells={"type": "object", "additionalProperties": value}), 2, 10)),
         block("chart", ["title", "form", "unit", "x", "series", "source"], title=text, form={"enum": ["bar", "line"]}, unit={"enum": list(UNITS)},
@@ -734,7 +734,7 @@ def schema() -> Dict[str, Any]:
               basis={"enum": [None, *BASES]}, source=text, display=text, short=text, derived=obj(["formula", "op", "inputs"], formula=text, op={"enum": sorted(OPS)}, inputs=arr(ref, 1, 8)), signed={"type": "boolean"}, loss={"type": "boolean"})
     return {"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "FinLit answer document",
             **obj(["v", "type", "subject", "cells", "blocks"], v={"const": VERSION}, type={"enum": list(TYPES)}, private={"type": "boolean"},
-                  subject=obj(["kind"], kind={"enum": ["company", "companies", "sector", "concept", "market", "general"]}, id=text, name=text),
+                  subject=obj(["kind"], kind={"enum": ["company", "companies", "sector", "concept", "market", "fund", "general"]}, id=text, name=text),
                   links={"type": "object", "additionalProperties": {"type": "string", "pattern": "^/stocks/"}},
                   cells={"type": "object", "propertyNames": {"pattern": CELL_ID.pattern}, "additionalProperties": one},
                   blocks={"type": "array", "minItems": 1, "items": {"oneOf": blocks}})}

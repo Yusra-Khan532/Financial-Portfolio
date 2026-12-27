@@ -15,11 +15,13 @@ class Split(NamedTuple):
     says: str              # the one line
     other: str             # the listed company that holds what is not in this one, by its name on FinLit's list
     symbol: str
+    gone: str = ""         # the quarter whose result holds the gain on the separation, and what it came from
+    gain: str = ""
 
 
 SPLITS: Dict[str, Split] = {
     "TMCV": Split("", "Cars and Jaguar Land Rover are a separate listed company, Tata Motors Passenger Vehicles.", "Tata Motors Passenger Vehicles", "TMPV"),
-    "TMPV": Split("2025-09-30", "Trucks and buses are a separate listed company, Tata Motors Commercial Vehicles.", "Tata Motors Commercial Vehicles", "TMCV"),
+    "TMPV": Split("2025-09-30", "Trucks and buses are a separate listed company, Tata Motors Commercial Vehicles.", "Tata Motors Commercial Vehicles", "TMCV", "2025-09-30", "separating its trucks business"),
     # FinLit Learn, Diversified Metals (20 Dec 2026): the demerger took effect on 1 May 2026; the quarters from Dec 2025 are held without what left
     "VEDL": Split("2025-12-31", "Its aluminium, power, oil and gas, and iron and steel businesses became separate companies on 1 May 2026.", "Vedanta Aluminium Metal", "VAML"),
 }
@@ -28,6 +30,12 @@ SPLITS: Dict[str, Split] = {
 def own_from(symbol: Any) -> str:
     s = SPLITS.get(str(symbol or ""))
     return s.quarter if s else ""
+
+
+def left_at(symbol: str, end: Any) -> str:
+    """What the gain from a business that left came from, in the quarter that holds it: "separating its trucks business"; '' for any other."""
+    s = SPLITS.get(symbol)
+    return s.gain if s and s.gone and s.gone == str(end)[:10] else ""
 
 
 def left_between(ends: Sequence[Any], rows: Mapping[str, Any], then: Optional[int], now: int, material: float) -> Optional[int]:

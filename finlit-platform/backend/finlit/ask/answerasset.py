@@ -67,7 +67,7 @@ def loans(who: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
     ends = [str(c["periodEnd"])[:10] for c in gross if _basis(c) == basis][-QUARTERS:]
     if len(ends) < LEAST:
         return None
-    q = F.quarter_of(who.get("fin"), None) if isinstance(who.get("fin"), dict) else None
+    q = F.quarter_of(who.get("fin"), None, who["symbol"]) if isinstance(who.get("fin"), dict) else None
     if q and str(q["ends"][q["i"]])[:10] > ends[-1]:       # the newest results are out and this ratio of theirs is not held: an older one is not passed off as the latest
         return None
     doc, sym, name, whose = F._Doc(who["symbol"]), who["symbol"], who["name"], F.whose(who["name"])

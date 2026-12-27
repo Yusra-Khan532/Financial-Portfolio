@@ -630,7 +630,7 @@ async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Op
         read(f"/api/stocks/{sym}/price-1Y", "The price history") if more == "lately" else nothing(),
         read(f"/api/stocks/{sym}/peers", "The peers") if more in ("advice", "valuation") else nothing(),
         read(f"/api/stocks/{sym}/ownership-insights", "The ownership record") if more == "holders" else nothing())
-    q = answerfill.quarter_of(fin, answerfill.asked_quarter(quote)) if quote is not None else None
+    q = answerfill.quarter_of(fin, answerfill.asked_quarter(quote), sym) if quote is not None else None
     said = await reasons.reasons(pool, sym, q["ends"][q["i"]], answerfill.REASON_TOPICS) if q and QUOTES_ON else []          # never raises: [] when none is held
     words = await asyncio.to_thread(_words, sym, levels)
     more = False                                           # whether the reports' paid sections, closed to this member, say more of the company

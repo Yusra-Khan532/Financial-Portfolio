@@ -139,7 +139,7 @@
   },
   {
    "kind": "scope",
-   "text": "P/E on the profit of the last 12 months, as of 26 Dec 2026; the peers are the ones its FinLit report lists. FinLit doesn't hold its own P/E of past years, so this answers for its peers and not for its own history."
+   "text": "P/E on the profit of the last 12 months, as of 26 Dec 2026; the peers are the ones its FinLit report lists. This answers for its peers and not for its own history."
   },
   {
    "kind": "table",
@@ -327,6 +327,11 @@
   {
    "kind": "nothold",
    "text": "A P/E alone doesn't say whether a price is right."
+  },
+  {
+   "kind": "plan",
+   "plan": "gold",
+   "text": "Alpha (made up)'s P/E at its past year ends is part of the Gold and Platinum plans."
   },
   {
    "kind": "sources",
