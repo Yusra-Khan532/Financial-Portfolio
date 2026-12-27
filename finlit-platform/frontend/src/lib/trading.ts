@@ -10,6 +10,8 @@ export type Trading = {
   mtf?: { leverage: number } | null;               // already rounded down to one decimal by the server, and always above 1
   // task #789: the listing no longer trades (missing from the exchanges' whole-market list for weeks): since its last close, and why
   notTrading?: { since: string | null; missingSince: string; source: string } | null;
+  // task #948: this listing is a rights entitlement, no company: the company it belongs to and its dates, each null when not held
+  entitlement?: { symbol: string | null; company: string; firstTraded: string | null; lastTraded: string | null; exDate: string | null } | null;
 };
 
 export const useTrading = (symbol: string, enabled = true) => useQuery<Trading, ApiError>({

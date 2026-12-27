@@ -42,7 +42,7 @@ def test_every_part_of_the_site_is_still_linked_from_every_page():
 
 def test_pages_that_share_a_name_are_both_linked():
     _, block, body = split("about")
-    assert 'href="/pricing">Plans and pricing</a>' in block   # /plans is in the menu as "Plans"; /pricing keeps its own link
+    assert 'href="/pricing"' not in body                      # task #948: /pricing moved to /plans for good
     assert 'href="/plans"' in body
     own, block, _ = split("glossary")                            # the glossary's own text links the term "FinLit Prism"
     assert 'href="/glossary/finlit-prism">FinLit Prism</a>' in own and 'href="/prism">The FinLit Prism page</a>' in block

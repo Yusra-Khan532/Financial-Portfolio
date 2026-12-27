@@ -604,16 +604,6 @@ TEXT: Dict[str, PageText] = {
             ("Risk", ("Investments in securities markets carry market risks, including the loss of your capital, and the page asks you to read all related documents carefully before investing.",)),
         ),
         (("Terms of use", "/legal/terms"), ("Privacy notice", "/legal/privacy"),)),
-    "pricing": PageText(
-        "FinLit's Plans page sets Free beside Gold, Platinum and the two one-area plans, Mutual Fund + ETF and Equity Portfolio, in one table of tools grouped by area. Visitors open an area to see which tools and limits each plan includes. Paid plans read Launching soon, and anyone can start on Free without a card.",
-        (
-            ("Plans. Start free.", ("Under the title, a line says Free is where everyone starts, each one-area plan is built for one kind of investor, the combined plan joins the two, and Gold and Platinum add more tools.",)),
-            ("What each plan gives you", ("A table sets Free, Gold, Platinum, Mutual Fund + ETF and Equity Portfolio side by side; Free shows ₹0 and each paid plan reads Launching soon.", "Tools sit in areas: Discover, Company 360, Quant Lab, Track & manage, Follow the market, and Learn & connect; open one to see each plan's tools and limits.", "The last row offers Start free and Notify me.",)),
-            ("Combined plan", ("A card for Equity portfolio + mutual funds + ETFs: both one-area plans in one, plus All my investments, Full dashboard, Watchlists, Discussion forums and FinLit AI from Gold.",)),
-            ("About these plans", ("A fold-out note explains one-area plans, single tools marked Add-on that can be added on their own, and that paid plans will be yearly.",)),
-            ("Start on Free, no card needed.", ("Payments are not live yet: create a free account, then ask for a plan from the account page; the FinLit team switches it on and confirms by email.",)),
-        ),
-        ()),
 }
 
 

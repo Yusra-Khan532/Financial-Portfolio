@@ -1961,7 +1961,9 @@ def _search_body(rows) -> Tuple[bytes, bytes]:
     # stored classification (company_classification, task #192: placed for about 5,800 companies), else from NSE's quote pages (industry) or the older
     # mixed field mapped to its macro sector (" Industrials", "SERVICES", "Banks" -> Financial Services). A name that cannot be placed is unknown (-1),
     # never shown as a sector of its own. Before: 32 sector names (duplicates, stray spaces, one-company groups) and 3,248 companies without industry.
+    from .screener.trading import is_entitlement
     from .taxonomy import industry_name, macro_of, quote_pages
+    rows = [r for r in rows if not is_entitlement(r["symbol"])] + [r for r in rows if is_entitlement(r["symbol"])]      # task #948: no market value ranks them
     sec_of = [_get(r, "cls_macro") or macro_of(r["sector"]) for r in rows]
     counts: dict = {}
     for v in sec_of:
@@ -1989,7 +1991,7 @@ def _search_body(rows) -> Tuple[bytes, bytes]:
             row.append(r["nse_code"])
         out.append(row)
         sec.append(code.get(sector, -1) if sector else -1)          # -1: sector not known
-        mc.append(int(math.ceil(r["mcap"])) if r["mcap"] and r["mcap"] > 0 else 0)   # market value in rupees crore, rounded up (every band edge is a whole number, so the band is unchanged); 0: not known
+        mc.append(int(math.ceil(r["mcap"])) if r["mcap"] and r["mcap"] > 0 and not is_entitlement(r["symbol"]) else 0)   # market value in rupees crore, rounded up (every band edge is a whole number, so the band is unchanged); 0: not known
     body = dumps({"fields": ["symbol", "name", "bse", "ready", "nse"], "rows": out, "sectors": sectors, "sec": sec, "mc": mc, "isin": isin, "bseId": bse_id,
                   "industries": industries, "ind": ind})
     packed = gzip.compress(body, compresslevel=9, mtime=0)

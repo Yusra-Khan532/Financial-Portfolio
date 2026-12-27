@@ -187,6 +187,8 @@ export type IpoDetail = {
   anchors: { count: number; shares: number; amountCr: number; investors: { name: string; shares: number; amountCr: number | null }[] } | null;
 };
 export type IpoRecord = IpoRow & {
+  /** Task #948: what the issue is called alone: with its year (and board) when another issue has the same name. */
+  label?: string;
   url: string; isin: string | null; detail: IpoDetail | null; updatedAt: string | null; sources: IpoHistory["sources"]; note: string;
   /** NSE's consolidated book; `source` "InvestorGain" when NSE could not be read (28 Nov 2026): times by category only, no bids or demand. */
   /** When NSE, then InvestorGain, were last asked for the split by investor category (null: not asked yet). */

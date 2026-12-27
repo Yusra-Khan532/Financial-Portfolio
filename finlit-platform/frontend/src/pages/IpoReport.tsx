@@ -91,7 +91,7 @@ export function IpoReportPage() {
   const back = backTo(useLocation().state);
   const q = useIpoRecord(id), { data: r, isLoading, isError, error } = q;
   const kept = useKeptText(q, "this IPO");   // task #922: the server's own text until the data is in
-  useDocTitle(r ? `${r.name} IPO` : kept.title ?? "IPO report", r ? `${r.name} IPO: issue price, subscription by category, reservation, timetable, listing and offer documents.` : "IPO report");
+  useDocTitle(r ? r.label ?? `${r.name} IPO` : kept.title ?? "IPO report", r ? `${r.name} IPO: issue price, subscription by category, reservation, timetable, listing and offer documents.` : "IPO report");
   if (kept.view) return kept.view;
   if (isLoading) return <div className="wrap ir ll-route"><div className="skeleton" style={{ height: 520 }} role="status" aria-label="Loading the IPO report" /></div>;
   // task #922: only a 404 says we have no such IPO; a busy or failed server says so instead
@@ -105,7 +105,7 @@ export function IpoReportPage() {
   const meta = [r.board === "sme" ? "SME" : "Mainboard", ...(r.exchanges.length ? [r.exchanges.join(", ")] : []), r.sector, r.symbol].filter(Boolean).map(afterDot).join(" · ");
   return (
     <div className="wrap ir">
-      <PageHeader plan="free" title={`${r.name} IPO`} back={<><Link to={back.to}>← {back.label}</Link>{year && back.to !== `/ipo/year/${year}` && <> · <Link to={`/ipo/year/${year}`}>IPO list {year}</Link></>}</>}
+      <PageHeader plan="free" title={r.label ?? `${r.name} IPO`} back={<><Link to={back.to}>← {back.label}</Link>{year && back.to !== `/ipo/year/${year}` && <> · <Link to={`/ipo/year/${year}`}>IPO list {year}</Link></>}</>}
         description={<><span className={"ir-st " + r.status}>{STATUS_LABEL[r.status]}</span> {meta}</>}
         actions={r.companyPage && r.nse ? <Link className="ir-cta" to={`/stocks/${encodeURIComponent(r.nse)}`}>Company page →</Link> : undefined} />
 
