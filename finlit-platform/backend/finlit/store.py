@@ -34,6 +34,7 @@ LENDER_SECTORS_SQL = ", ".join("'" + s.replace("'", "''") + "'" for s in sorted(
 # (Store.LENDER_FLAGGED_KIND); until then only inside it and among the reports members use or opened
 LENDER_ALL_FROM = datetime(2026, 12, 26, 18, 30, tzinfo=timezone.utc)
 from .config import Settings, get_settings
+from .isin import SHARE_FIRST
 
 
 # Task #542: the house date is "4 Dec 2026". Company sections stored before it was fixed in snapshot.py say "As of 04 Dec 2026" (the
@@ -460,15 +461,15 @@ async def _with_own_codes(conn, records: List[tuple]) -> Tuple[List[tuple], Dict
     return [(r[0], r[1], *own[r[0]], *r[4:]) if r[0] in own else r for r in records], given
 
 
-# Each company's ISIN, the same way the search list finds it: Dhan's NSE instrument (the EQ series first), else its BSE instrument, else the fund
+# Each company's ISIN, the same way the search list finds it: Dhan's NSE instrument (the share first, isin.SHARE_FIRST), else its BSE instrument, else the fund
 # disclosure files' ISIN -> symbol list.
 COMPANY_ISIN_SQL = """
     SELECT c.symbol,
            COALESCE((SELECT n.isin FROM dhan_instruments n WHERE n.exch = 'NSE' AND n.symbol = c.nse_code AND c.nse_code <> '' AND n.isin IS NOT NULL
-                      ORDER BY (n.series = 'EQ') DESC, n.series LIMIT 1),
+                      ORDER BY <share first> LIMIT 1),
                     (SELECT b.isin FROM dhan_instruments b WHERE b.exch = 'BSE' AND b.security_id = c.bse_code AND c.bse_code <> '' AND b.isin IS NOT NULL LIMIT 1),
                     (SELECT min(d.isin) FROM disclosure_isin d WHERE d.symbol = c.symbol)) AS isin
-    FROM companies c WHERE c.symbol = ANY($1::text[])"""
+    FROM companies c WHERE c.symbol = ANY($1::text[])""".replace("<share first>", SHARE_FIRST.format("n"))   # nosec B608 - constants only
 
 
 
@@ -1883,8 +1884,8 @@ class Store:
                           COALESCE(NULLIF(m.macro_sector, ''), NULLIF(m.sector, ''), NULLIF(c.sector, '')) AS sector,
                           NULLIF(k.macro_sector, '') AS cls_macro, NULLIF(k.industry, '') AS cls_industry,
                           COALESCE(NULLIF(l.market_cap, 0), x.market_cap)::float8 AS mcap,
-                          COALESCE((SELECT n.isin FROM dhan_instruments n WHERE n.exch = 'NSE' AND n.symbol = c.nse_code AND c.nse_code <> '' AND n.isin IS NOT NULL
-                                     ORDER BY (n.series = 'EQ') DESC, n.series LIMIT 1),
+                          COALESCE((SELECT n.isin FROM dhan_instruments n WHERE n.exch = 'NSE' AND n.symbol IN (c.symbol, NULLIF(c.nse_code, '')) AND n.isin IS NOT NULL
+                                     ORDER BY (n.symbol = c.symbol) DESC, <share first> LIMIT 1),
                                    (SELECT b.isin FROM dhan_instruments b WHERE b.exch = 'BSE' AND b.security_id = c.bse_code AND c.bse_code <> '' AND b.isin IS NOT NULL LIMIT 1),
                                    (SELECT min(d.isin) FROM disclosure_isin d WHERE d.symbol = c.symbol)) AS isin,
                           (SELECT b.symbol FROM dhan_instruments b WHERE b.exch = 'BSE' AND b.security_id = c.bse_code AND c.bse_code <> ''
@@ -1895,9 +1896,16 @@ class Store:
                    LEFT JOIN LATERAL (SELECT market_cap FROM scores WHERE symbol = c.symbol AND market_cap > 0 ORDER BY updated_at DESC LIMIT 1) x ON true
                    LEFT JOIN LATERAL (SELECT macro_sector, sector FROM scores WHERE symbol = c.symbol AND model = 'v1'
                                       ORDER BY (statement = 'consolidated') DESC, updated_at DESC LIMIT 1) m ON true
-                   ORDER BY COALESCE(NULLIF(l.market_cap, 0), x.market_cap) DESC NULLS LAST, c.symbol""")  # biggest companies first: the order of the list is the ranking the search shows
+                   ORDER BY COALESCE(NULLIF(l.market_cap, 0), x.market_cap) DESC NULLS LAST, c.symbol""".replace("<share first>", SHARE_FIRST.format("n")))  # nosec B608 - constants only; biggest companies first: the order of the list is the ranking the search shows
         # 11 Dec 2026 (website-wide stalls): the list's shaping, its JSON and the level-9 gzip run in a worker thread, not on the event loop
-        body, packed = await asyncio.to_thread(_search_body, rows)
+        try:                # task #932: the old symbols and where each company is now
+            from . import renames
+            async with self.pool.acquire() as conn:
+                was = {old: m.now for old, m in (await renames.read(conn))[0].items()}
+        except Exception:
+            log.warning("search index: the old symbols could not be read; the list goes out without them", exc_info=True)
+            was = {}
+        body, packed = await asyncio.to_thread(_search_body, rows, was)
         etag = etag_for(body)
         try:
             await self.redis.hset(SEARCH_KEY, mapping={"body": body, "gzip": packed, "etag": etag.encode()})
@@ -2000,7 +2008,7 @@ def _get(row, name: str):
         return None
 
 
-def _search_body(rows) -> Tuple[bytes, bytes]:
+def _search_body(rows, was: Optional[Dict[str, str]] = None) -> Tuple[bytes, bytes]:
     """The search list's JSON and its gzip copy from the companies query (runs in a worker thread: Store.search_index)."""
     from .looplag import off_loop
     off_loop("search index body")
@@ -2038,6 +2046,7 @@ def _search_body(rows) -> Tuple[bytes, bytes]:
         sec.append(code.get(sector, -1) if sector else -1)          # -1: sector not known
         mc.append(int(math.ceil(r["mcap"])) if r["mcap"] and r["mcap"] > 0 else 0)   # market value in rupees crore, rounded up (every band edge is a whole number, so the band is unchanged); 0: not known
     body = dumps({"fields": ["symbol", "name", "bse", "ready", "nse"], "rows": out, "sectors": sectors, "sec": sec, "mc": mc, "isin": isin, "bseId": bse_id,
-                  "industries": industries, "ind": ind})
+                  "industries": industries, "ind": ind,
+                  **({"was": was} if was else {})})      # task #932: old symbol -> current one; the old rows stay for look-ups, the lists people see leave them out
     packed = gzip.compress(body, compresslevel=9, mtime=0)
     return body, packed
