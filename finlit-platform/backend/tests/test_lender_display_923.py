@@ -66,28 +66,38 @@ BI = next((k.applies[0] for k in FIN.kpis if k.id == "car" and k.applies), "Non 
 TODAY = date(2026, 12, 20)
 
 
-def _block(values, held):
-    body = S.table(FIN, [{"symbol": "ZZL", "name": "ZZ Lender", "basic_industry": BI}], values, [], {}, TODAY, None, held)
-    return {"symbol": "ZZL", "industry": FIN.name, "kpis": R.public(FIN)["kpis"], "company": body["companies"][0], "quarters": body["quarters"]}
+def _block(values):
+    body = S.table(FIN, [{"symbol": "ZZL", "name": "ZZ Lender", "basic_industry": BI}], values, [], {}, TODAY, None)
+    return {"symbol": "ZZL", "industry": FIN.name, "kpis": R.public(FIN)["kpis"], "company": body["companies"][0], "quarters": body["quarters"],
+            "held": body.get("held", [])}
 
 
-def test_the_hold_is_decided_from_the_whole_series_and_the_table_and_the_answer_both_leave_the_quarter_out_saying_it_is_held():
+def test_the_hold_is_decided_in_the_table_from_the_whole_series_and_the_answer_leaves_the_quarter_out_saying_it_is_held():
     rows = [_v("car", Q[0], 21.0, "standalone"), _v("car", Q[1], 20.8, "standalone"), _v("car", Q[2], 20.6, "standalone"),
             _v("car", Q[3], 20.9, "standalone"), _v("car", Q[4], 9.0, "standalone")]
-    held: list = []
-    keep, gone = S.withdraw(rows, held)
-    assert gone == [] and [r["period_end"] for r in keep] == Q[:3] and held[0]["points"] == 2.0
-    block = _block(keep, held)
+    keep, gone = S.withdraw(rows)
+    assert gone == [] and len(keep) == 5                                    # withdraw holds nothing: the table does
+    block = _block(keep)
+    assert len(block["held"]) == 1 and block["held"][0]["points"] == 2.1    # 10% of 20.9 is larger than 2 points
+    assert [q["periodEnd"] for q in block["quarters"]][0] == Q[4].isoformat()          # the held newest quarter stays in the window
     cells = {c["periodEnd"]: c for c in block["company"]["kpis"]["car"]}
     for end, side in ((Q[3], "after"), (Q[4], "before")):
         c = cells[end.isoformat()]
         assert c["value"] is None and c["reason"] == c["status"] == "held" and c["document"]["link"] == f"L{end.isoformat()}"
-        assert c["why"] == (f"FinLit isn't showing this figure: it is more than 2 points apart from the quarter {side}, and FinLit couldn't "
+        assert c["why"] == (f"FinLit isn't showing this figure: it is more than 2.1 points apart from the quarter {side}, and FinLit couldn't "
                             "confirm the reason in the filing.")
         assert "not read" not in c["why"] and not MEMBER_TEXT_WORKING.search(c["why"])
     answer = KC.card(block, ["car"])                                        # the ask path reads the same block: the held quarters are not in it
     text = "\n".join(answer["lines"] if isinstance(answer, dict) and "lines" in answer else [str(answer)])
     assert "9%" not in text and "20.9" not in text and "20.6" in text
+
+
+def test_the_capital_ratios_line_is_two_points_or_a_tenth_of_the_earlier_figure_whichever_is_larger():
+    assert S.move_line("car", 17.0) == 2.0 and S.move_line("car", 80.0) == 8.0 and S.move_line("gnpa", 80.0) == 2.0
+    mu = [{**_v("car", Q[3], 30.55, "standalone"), "symbol": "MUFIN"}, {**_v("car", Q[4], 27.73, "standalone"), "symbol": "MUFIN"}]
+    fino = [{**_v("car", Q[3], 82.58, "standalone"), "symbol": "FINOPB"}, {**_v("car", Q[4], 79.89, "standalone"), "symbol": "FINOPB"}]
+    assert S.move_holds(mu)[1] == [] and S.move_holds(fino)[1] == []        # 2.82 under 3.06; 2.69 under 8.26
+    assert len(S.move_holds([_v("car", Q[3], 17.0, "standalone"), _v("car", Q[4], 14.9, "standalone")])[1]) == 1
 
 
 def test_the_per_row_door_leaves_the_hold_to_the_whole_series():
@@ -123,7 +133,7 @@ def test_a_bank_with_consolidated_in_three_quarters_and_standalone_in_five_shows
 def test_gross_stage_3_carries_the_rbi_norms_figure_of_the_same_filing_as_a_sentence():
     st = [_v("gnpa", e, 3.25, "standalone") for e in Q]
     rbi = [{**_v(NR.RBI_GNPA, Q[4], 4.44, "standalone"), "link": f"L{Q[4].isoformat()}"}]
-    block = _block(st + rbi, [])
+    block = _block(st + rbi)
     cell = next(c for c in block["company"]["kpis"]["gnpa"] if c["periodEnd"] == Q[4].isoformat())
     assert cell["basisNote"] == "Standalone. The company also prints 4.44% on RBI's norms."
     other = next(c for c in block["company"]["kpis"]["gnpa"] if c["periodEnd"] == Q[3].isoformat())
@@ -140,13 +150,15 @@ def test_each_quarter_is_compared_by_the_row_the_table_would_show():
 
 
 def test_a_figure_read_right_by_eye_is_never_held_and_its_unchecked_neighbour_still_is():
-    mu = [{**_v("car", Q[3], 30.55, "standalone"), "symbol": "MUFIN"}, {**_v("car", Q[4], 27.73, "standalone"), "symbol": "MUFIN"}]
-    kept, holds = S.move_holds(mu)
+    es = [{**_v("gnpa", Q[3], 5.40, "standalone"), "symbol": "ESAFSFB"}, {**_v("gnpa", Q[4], 2.84, "standalone"), "symbol": "ESAFSFB"}]
+    kept, holds = S.move_holds(es)
     assert holds == [] and len(kept) == 2                                   # both in CHECKED
-    one = [{**_v("car", Q[2], 34.0, "standalone"), "symbol": "MUFIN"}, mu[0]]
+    one = [{**_v("gnpa", Q[2], 9.0, "standalone"), "symbol": "ESAFSFB"}, es[0]]
     kept, holds = S.move_holds(one)
-    assert len(holds) == 1 and [r["value"] for r in kept] == [30.55]        # the checked one shows, the other is held
-    assert all(len(w) >= 10 for w in S.CHECKED.values())                   # each says who checked and when
+    assert len(holds) == 1 and [r["value"] for r in kept] == [5.40]         # the checked one shows, the other is held
+    assert S.checked("ESAFSFB", "gnpa", Q[4], 2.84) == {"document": "results filing of 29 Oct 2026", "page": 5, "read": "2026-12-27"}
+    assert S.checked("ESAFSFB", "gnpa", Q[4].isoformat(), 2.840000001) and S.checked("ESAFSFB", "gnpa", Q[4], 2.85) is None
+    assert all(set(v) == {"document", "page", "read"} for v in S.CHECKED.values())
 
 
 def test_kept_helper_rows_never_touch_a_measures_coverage_and_the_note_holds_no_working_name():
