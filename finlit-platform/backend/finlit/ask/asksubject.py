@@ -27,7 +27,7 @@ SAME_AS = {"fii": ("foreign investor", "foreign portfolio", "fpi"), "fpi": ("for
 GENERAL = {"nifty", "sensex", "market", "markets", "india", "indian", "fund", "funds", "stock", "stocks", "share", "shares", "company",
            "companies", "price", "prices", "money", "rate", "rates", "year", "years", "month", "today", "now", "latest", "last", "next", "data",
            "figure", "figures", "investor", "investors", "economy", "much", "many", "change", "changed", "happen", "happened", "show", "shows",
-           "week", "point", "points", "five", "little", "help", "open", "charge", "charges", "expected", "growth", "grow", "telling", "big",
+           "week", "point", "points", "five", "little", "help", "open", "charge", "charges", "expected", "grow", "telling", "big",
            "rbi", "sebi", "us", "fed", "imf", "government", "country", "countries", "world", "global", "sector", "industry", "new", "high", "low"}
 _GENERIC_TERMS = {"peers", "trend", "account", "return", "returns", "growth", "margin", "debt", "profit", "revenue", "sales", "value", "risk",
                   "capital", "income", "equity", "fund", "funds", "stock", "share", "market", "index", "price", "rate", "yield", "tax", "cost"}
@@ -101,9 +101,14 @@ def subject(question: str) -> Subject:
     """The question's subject: its Glossary term's words (all must stand), else a name it gives, else its three rarest content words that are
     no general word (any one may stand); empty for none. Pure apart from the Glossary and the Learn pack: tested."""
     term = _glossary_term(question)
+    freq = _frequency()
+    rarest = min((w for w in words(question) if w.lower() not in GENERAL and len(w) > 2 and not w.isdigit()),
+                 key=lambda w: (freq.get(stem(w), 0), -len(w)), default=None)
+    if term and rarest is not None and stem(rarest) not in {stem(w) for w in term} and freq.get(stem(rarest), 0) < min(
+            freq.get(stem(w), 0) for w in term):          # the thing asked about is rarer than the term the sentence carries (CMD-04: crude)
+        term = ()
     if term:
         return Subject(tuple(stem(w) for w in term), False, SAME_AS.get(term[0].lower(), ()) if len(term) == 1 else ())
-    freq = _frequency()
     try:                                                  # a name the question gives (China, Germany, Taiwan) before any other word
         from .ontopic import subject_of
         names = [w for w in subject_of(question) if w not in GENERAL and len(w) > 2]
@@ -115,7 +120,7 @@ def subject(question: str) -> Subject:
     if not cands:
         return Subject(())
     rare = sorted(cands, key=lambda w: (freq.get(stem(w), 0), -len(w)))[:3]
-    return Subject(tuple(stem(w) for w in rare), True)
+    return Subject(tuple(stem(w) for w in rare), True)      # the rarest must stand, and one more of the next two when there are three
 
 
 def speaks_of(text: str, subj: "Subject") -> bool:
@@ -124,6 +129,46 @@ def speaks_of(text: str, subj: "Subject") -> bool:
     if not subj:
         return True
     have = {stem(w) for w in words(text)} | {stem(w.rstrip("s")) for w in words(text)}
-    hit = any(s in have for s in subj.words) if subj.any else all(s in have for s in subj.words)
+    if subj.any:                                          # the rarest must stand (the thing asked about), plus one more where three
+        hit = subj.words[0] in have and (len(subj.words) < 3 or any(s in have for s in subj.words[1:]))
+    else:
+        hit = all(s in have for s in subj.words)
     low = " ".join((text or "").lower().split())
     return hit or any(a in low for a in subj.also)
+
+
+PLACES = {"india": "india", "indian": "india", "us": "us", "usa": "us", "america": "us", "american": "us", "china": "china",
+          "chinese": "china", "japan": "japan", "japanese": "japan", "euro": "euro area", "europe": "euro area", "european": "euro area",
+          "uk": "uk", "britain": "uk", "british": "uk", "germany": "germany", "german": "germany", "taiwan": "taiwan", "korea": "korea",
+          "world": "world", "global": "world", "worldwide": "world"}
+
+
+def places(text: str) -> set:
+    """The countries (or the world) a text names."""
+    toks = re.findall(r"[A-Za-z]+", (text or "").replace("’", "'"))
+    return {PLACES[t.lower()] for t in toks if t.lower() in PLACES and (t.lower() != "us" or t == "US")}
+
+
+def place_clash(question: str, text: str) -> bool:
+    """Whether a text speaks of another country (or the world) than the one the question names (the coordinator: a line on world reserves is
+    not India's): the question names places, the text names some, and none is the question's."""
+    q, t = places(question), places(text)
+    return bool(q) and bool(t) and not (q & t)
+
+
+def a_part_for_the_whole(question: str, asked: str) -> bool:
+    """Whether a pair's question asks of a part where the member asked of the whole ("Are India's IT exports growing?" for "How did India's
+    services exports grow?"): the word before the question's head noun differs, the head noun the same."""
+    qraw = re.findall(r"[A-Za-z]+", question or "")
+    qw = [w.lower() for w in qraw]
+    raw = re.findall(r"[A-Za-z]+", asked or "")
+    aw = [w if (w.isupper() and len(w) > 1) else w.lower() for w in raw]           # "IT" is a word, not "it"
+    for k in range(1, len(qw)):
+        head, mod = qw[k], qw[k - 1]
+        if not qraw[k - 1].islower():                     # a name or acronym before the noun ("VCB policy rate") is no part of it
+            continue
+        if len(head) > 4 and head not in GENERAL and mod not in _STOP and mod not in GENERAL and len(mod) > 2 and head in aw:
+            j = aw.index(head)
+            if j and aw[j - 1].lower() != mod and aw[j - 1] not in _STOP and mod not in [x.lower() for x in aw]:
+                return True
+    return False
