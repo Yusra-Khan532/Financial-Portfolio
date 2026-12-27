@@ -112,7 +112,7 @@ export function QuarterSection({ f }: { f?: Financials }) {
         <HScroll className="" label="table"><table className="qtt qtt-sub"><thead><tr><th className="fp-l">Line</th>{cols.map((i, j) => j === 0
             ? <th key={i} className="latest">{q.periods[i]} (latest)<small className="qtt-subh">change vs last quarter · vs year ago</small></th>
             : <th key={i}>{q.periods[i]}{j === 1 ? " (last quarter)" : " (year ago)"}</th>)}</tr></thead>
-          <tbody>{lines.map(([k, v0, b]) => { const v = k === "Revenue" ? revenueForRatios(v0) : v0, nmQ = k === "Revenue" ? ratiosWhy(v0[last], v0[prev]) : "", nmY = k === "Revenue" ? ratiosWhy(v0[last], v0[yoy]) : "", qoq = prev >= 0 ? chg(v[last], v[prev]) : null, yoyC = yoy >= 0 ? chg(v[last], v[yoy]) : null;
+          <tbody>{lines.map(([k, v0, b]) => { const v = k === "Revenue" ? revenueForRatios(v0) : v0, nmQ = k === "Revenue" ? ratiosWhy(q, last, prev) : "", nmY = k === "Revenue" ? ratiosWhy(q, last, yoy) : "", qoq = prev >= 0 ? chg(v[last], v[prev]) : null, yoyC = yoy >= 0 ? chg(v[last], v[yoy]) : null;
             const part = (c: number | null, label: string, why: string) => c == null ? <span className="faint" title={why} aria-label={`${label}: no figure, ${why}`}>—</span> : <span className={"chg " + (c >= 0 ? "pos" : "neg")} title={label} aria-label={`${label} ${c >= 0 ? "+" : MINUS}${nf(Math.abs(c), 1)}%`}>{c >= 0 ? "+" : MINUS}{nf(Math.abs(c), 1)}%</span>;
             return <tr key={k} className={(b ? "sub" : "") + (k === "Revenue" || k === "Net profit" ? " hl" : "")}><td className="fp-l">{k}</td>{cols.map((i, j) => { const x = v0[i];
               return j === 0 ? <td key={i} className="latest">{x == null ? "—" : num(x, k.startsWith("EPS") ? 2 : 0)}

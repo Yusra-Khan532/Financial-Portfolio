@@ -544,6 +544,7 @@ REASONS: Dict[str, str] = {
     "base_le0": "Growth not defined: the earlier year was zero or negative (a swing from a loss is not growth).",
     "neg_revenue": "Not meaningful with negative revenue: the company reported a revenue below zero for this year (task #789).",
     "no_sales": "Not meaningful without revenue from operations: the company's results for this year hold none (task #940).",
+    "tiny_revenue": "Not meaningful on a revenue below ₹0.01 crore.",
     "gap": "The two years are not consecutive (period ends not 330-400 days apart).",
     "share_change": "The share count changed by more than 25% (or by more than 5% with a bonus or split): per-share growth is not comparable.",
     "partial": "The dividend year is not complete, or is not the same year as the results.",

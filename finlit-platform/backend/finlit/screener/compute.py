@@ -143,6 +143,10 @@ def quarter_block(qpl: Dict[str, Any], at: Optional[date] = None, tolerance_days
     out = _quarter_block_figures(qpl, at, tolerance_days)
     if no_ratio(out.get("q_revenue")):   # task #940: none on a zero revenue either (no revenue from operations)
         out.update(q_sales_yoy=None, q_sales_qoq=None, q_opm=None, q_npm=None)
+    if out:   # for the results page's reason only: this quarter carries rule 2b's flag (a zero without it is a rounded real revenue)
+        end = out.get("q_period_end")
+        if any(e.get("periodEnd") and _ymd(e["periodEnd"]) == end for e in no_sales_of(qpl).values()):
+            out["q_no_sales"] = 1.0
     return out
 
 
@@ -327,7 +331,7 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
 
     # ---------------- quarterly results
     qrev, qnp, qop, qeps = (_row(qpl, k) for k in ("revenue", "net_profit", "operating_profit", "eps"))
-    out.update(quarter_block(qpl))
+    out.update({k: v for k, v in quarter_block(qpl).items() if k != "q_no_sales"})
     # task #789: the last four quarters make a year only when they follow one another (a skipped quarter is no year: Allcargo, Dec 2025)
     year = consecutive_quarters(qpl.get("periodEnds"))
     out["ttm_revenue"] = sum(qrev[-4:]) if year and len(qrev) >= 4 and None not in qrev[-4:] else None  # type: ignore[arg-type]

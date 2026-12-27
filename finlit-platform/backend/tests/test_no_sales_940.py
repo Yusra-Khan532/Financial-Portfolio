@@ -7,6 +7,7 @@ from finlit.normalize import sanity, statements
 
 CR = 1e7
 RATIO = "not meaningful without revenue from operations"
+TINY = "not meaningful on a revenue below ₹0.01 crore"
 
 
 def raw(year, revenue, other, expenses=50.0, **more):
@@ -152,9 +153,33 @@ def test_the_results_page_names_the_reason():
     from datetime import date
     from finlit import results
     decl = results.Decl(date=date(2026, 7, 30), confirmed=True, company="Example Ltd")
-    row = results.build_row("X", decl, {"name": "Example Ltd"}, {"q_revenue": 0.0, "q_net_profit": 1.0, "q_sales_yoy": -100.0, "q_opm": 5.0}, date(2026, 6, 30), date(2026, 8, 1), None, [])
+    row = results.build_row("X", decl, {"name": "Example Ltd"}, {"q_revenue": 0.0, "q_net_profit": 1.0, "q_sales_yoy": -100.0, "q_opm": 5.0, "q_no_sales": 1.0}, date(2026, 6, 30), date(2026, 8, 1), None, [])
     assert row["revenue"] == 0 and row["revenueYoY"] is None and row["opm"] is None and row["ratiosWhy"] == RATIO
     assert results.not_judged_why({**row, "verdict": None}) == "No revenue from operations"
+    # a real revenue under about 50,000 rupees is stored as 0.00 without the flag: never called "no revenue"
+    row = results.build_row("X", decl, {"name": "Example Ltd"}, {"q_revenue": 0.0, "q_net_profit": 1.0, "q_sales_yoy": -100.0}, date(2026, 6, 30), date(2026, 8, 1), None, [])
+    assert row["revenueYoY"] is None and row["revenueNote"] == "revenue below ₹0.01 crore" and row["ratiosWhy"] == TINY
+    assert results.not_judged_why({**row, "verdict": None}) == "Revenue below ₹0.01 crore"
+
+
+def test_the_quarter_block_carries_the_flag_and_the_screener_does_not_store_it():
+    from finlit.screener import compute as sc
+    _, q = _tables()
+    rounded = {**{k: v for k, v in q.items() if k != "flagged"}, "rows": {**q["rows"], "revenue": [11.0, 0.0, 0.0, 0.0, 0.0], "operating_profit": [None] * 5}}
+    assert sc.quarter_block(q)["q_no_sales"] == 1.0 and "q_no_sales" not in sc.quarter_block(rounded)
+    assert sc.quarter_block(rounded)["q_sales_yoy"] is None
+    assert "q_no_sales" not in sc.compute({"financials": {"yearly": {}, "quarterly": {"pl": q}}, "ratios": {}})
+
+
+def test_the_advanced_charts_name_the_right_reason():
+    from datetime import date
+    from finlit.advanced import catalog, derive
+    pl, _ = _tables()
+    why = lambda t: derive.latest({"financials": {"yearly": {"pl": t}}}, {}, date(2026, 12, 27))["ax_miss"]  # noqa: E731
+    m = why(pl)
+    assert m["opm"] == m["g_rev"] == "no_sales"
+    m = why({k: v for k, v in pl.items() if k != "flagged"})
+    assert m["opm"] == m["g_rev"] == "tiny_revenue" and catalog.REASONS["tiny_revenue"] == "Not meaningful on a revenue below ₹0.01 crore."
 
 
 # ---------------------------------------------------------------------------------------------- said in plain words
