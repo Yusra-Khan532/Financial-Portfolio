@@ -16,5 +16,287 @@
   "old": "<td><b>All funds</b></td><td class=\"kd-r\"><b>−₹4,093 Cr</b></td></tr></tbody></table></div><p class=\"kd-xs kd-mut\" style=\"margin-top:6px\">Source: <a class=\"kd-lk2\" href=\"https://www.amfiindia.com\" target=\"_blank\" rel=\"noopener\">AMFI</a> monthly data, 10 Dec 2026.</p>",
   "new": "<td><b>All funds</b></td><td class=\"kd-r\"><b>−₹4,179 Cr</b></td></tr></tbody></table></div><p class=\"kd-xs kd-mut\" style=\"margin-top:6px\">Source: <a class=\"kd-lk2\" href=\"https://www.amfiindia.com\" target=\"_blank\" rel=\"noopener\">AMFI</a> monthly data, 10 Dec 2026. The rows are a selection: debt funds other than liquid funds, index funds, ETFs other than gold, overseas fund of funds, solution-oriented and close-ended schemes are not listed, so the rows do not add up to the total for all funds.</p>",
   "why": "AMFI's November 2026 report prints a Grand Total net of -4,178.72 crore (portal.amfiindia.com/spages/amnov2026repo.xls); the pack's -4,093 left out the close-ended ELSS row (net -86.01). FinLit's stored series already held AMFI's figure. The table's rows are a selection, so a line now says which categories are not listed."
+ },
+ {
+  "doc": "A-B-construction--construction--civil-construction|full",
+  "old": "60% of its record ₹1.48 lakh Cr of orders.",
+  "new": "63% of its record ₹1.48 lakh Cr of orders.",
+  "why": "L&T's Outcome of Board Meeting of 27 Oct 2026 (FinLit filing e773240b016d5d62, page 4): international orders of Rs 92,375 crore were 63% of the quarter's order inflow (Rs 147,665 crore, page 3); 60% is the half-year's share (Rs 153,077 crore of Rs 255,678 crore)."
+ },
+ {
+  "doc": "A-B-construction--construction--civil-construction|full",
+  "old": "<td>L&T orders</td><td>60% international</td>",
+  "new": "<td>L&T orders</td><td>63% international</td>",
+  "why": "L&T's Outcome of Board Meeting of 27 Oct 2026 (FinLit filing e773240b016d5d62, page 4): international orders of Rs 92,375 crore were 63% of the quarter's order inflow (Rs 147,665 crore, page 3); 60% is the half-year's share (Rs 153,077 crore of Rs 255,678 crore)."
+ },
+ {
+  "doc": "A-B-construction--construction--civil-construction|full",
+  "old": "record orders ₹1.48 lakh Cr (+28%), 60% international;",
+  "new": "record orders ₹1.48 lakh Cr (+28%), 63% international;",
+  "why": "L&T's Outcome of Board Meeting of 27 Oct 2026 (FinLit filing e773240b016d5d62, page 4): international orders of Rs 92,375 crore were 63% of the quarter's order inflow (Rs 147,665 crore, page 3); 60% is the half-year's share (Rs 153,077 crore of Rs 255,678 crore)."
+ },
+ {
+  "doc": "A-B-construction--construction--civil-construction|quick",
+  "old": "60% of its record ₹1.48 lakh Cr of orders.",
+  "new": "63% of its record ₹1.48 lakh Cr of orders.",
+  "why": "L&T's Outcome of Board Meeting of 27 Oct 2026 (FinLit filing e773240b016d5d62, page 4): international orders of Rs 92,375 crore were 63% of the quarter's order inflow (Rs 147,665 crore, page 3); 60% is the half-year's share (Rs 153,077 crore of Rs 255,678 crore)."
+ },
+ {
+  "doc": "A-B-construction--construction--civil-construction|quick",
+  "old": ": orders ₹1.48 lakh Cr (+28%), 60% international;",
+  "new": ": orders ₹1.48 lakh Cr (+28%), 63% international;",
+  "why": "L&T's Outcome of Board Meeting of 27 Oct 2026 (FinLit filing e773240b016d5d62, page 4): international orders of Rs 92,375 crore were 63% of the quarter's order inflow (Rs 147,665 crore, page 3); 60% is the half-year's share (Rs 153,077 crore of Rs 255,678 crore)."
+ },
+ {
+  "doc": "A-B-construction--construction--civil-construction|quick",
+  "old": "L&T's record orders were 60% international",
+  "new": "L&T's record orders were 63% international",
+  "why": "L&T's Outcome of Board Meeting of 27 Oct 2026 (FinLit filing e773240b016d5d62, page 4): international orders of Rs 92,375 crore were 63% of the quarter's order inflow (Rs 147,665 crore, page 3); 60% is the half-year's share (Rs 153,077 crore of Rs 255,678 crore)."
+ },
+ {
+  "doc": "A-I-construction--construction|full",
+  "old": "60% of its record ₹1.48 lakh Cr of orders.",
+  "new": "63% of its record ₹1.48 lakh Cr of orders.",
+  "why": "L&T's Outcome of Board Meeting of 27 Oct 2026 (FinLit filing e773240b016d5d62, page 4): international orders of Rs 92,375 crore were 63% of the quarter's order inflow (Rs 147,665 crore, page 3); 60% is the half-year's share (Rs 153,077 crore of Rs 255,678 crore)."
+ },
+ {
+  "doc": "A-I-construction--construction|full",
+  "old": "<td>L&T orders</td><td>60% international</td>",
+  "new": "<td>L&T orders</td><td>63% international</td>",
+  "why": "L&T's Outcome of Board Meeting of 27 Oct 2026 (FinLit filing e773240b016d5d62, page 4): international orders of Rs 92,375 crore were 63% of the quarter's order inflow (Rs 147,665 crore, page 3); 60% is the half-year's share (Rs 153,077 crore of Rs 255,678 crore)."
+ },
+ {
+  "doc": "A-I-construction--construction|full",
+  "old": "record orders ₹1.48 lakh Cr (+28%), 60% international;",
+  "new": "record orders ₹1.48 lakh Cr (+28%), 63% international;",
+  "why": "L&T's Outcome of Board Meeting of 27 Oct 2026 (FinLit filing e773240b016d5d62, page 4): international orders of Rs 92,375 crore were 63% of the quarter's order inflow (Rs 147,665 crore, page 3); 60% is the half-year's share (Rs 153,077 crore of Rs 255,678 crore)."
+ },
+ {
+  "doc": "A-I-construction--construction|quick",
+  "old": "60% of its record ₹1.48 lakh Cr of orders.",
+  "new": "63% of its record ₹1.48 lakh Cr of orders.",
+  "why": "L&T's Outcome of Board Meeting of 27 Oct 2026 (FinLit filing e773240b016d5d62, page 4): international orders of Rs 92,375 crore were 63% of the quarter's order inflow (Rs 147,665 crore, page 3); 60% is the half-year's share (Rs 153,077 crore of Rs 255,678 crore)."
+ },
+ {
+  "doc": "A-I-construction--construction|quick",
+  "old": ": orders ₹1.48 lakh Cr (+28%), 60% international;",
+  "new": ": orders ₹1.48 lakh Cr (+28%), 63% international;",
+  "why": "L&T's Outcome of Board Meeting of 27 Oct 2026 (FinLit filing e773240b016d5d62, page 4): international orders of Rs 92,375 crore were 63% of the quarter's order inflow (Rs 147,665 crore, page 3); 60% is the half-year's share (Rs 153,077 crore of Rs 255,678 crore)."
+ },
+ {
+  "doc": "A-I-construction--construction|quick",
+  "old": "L&T's record orders were 60% international",
+  "new": "L&T's record orders were 63% international",
+  "why": "L&T's Outcome of Board Meeting of 27 Oct 2026 (FinLit filing e773240b016d5d62, page 4): international orders of Rs 92,375 crore were 63% of the quarter's order inflow (Rs 147,665 crore, page 3); 60% is the half-year's share (Rs 153,077 crore of Rs 255,678 crore)."
+ },
+ {
+  "doc": "A-S-construction|full",
+  "old": "60% of its record ₹1.48 lakh Cr of orders.",
+  "new": "63% of its record ₹1.48 lakh Cr of orders.",
+  "why": "L&T's Outcome of Board Meeting of 27 Oct 2026 (FinLit filing e773240b016d5d62, page 4): international orders of Rs 92,375 crore were 63% of the quarter's order inflow (Rs 147,665 crore, page 3); 60% is the half-year's share (Rs 153,077 crore of Rs 255,678 crore)."
+ },
+ {
+  "doc": "A-S-construction|full",
+  "old": "<td>L&T orders</td><td>60% international</td>",
+  "new": "<td>L&T orders</td><td>63% international</td>",
+  "why": "L&T's Outcome of Board Meeting of 27 Oct 2026 (FinLit filing e773240b016d5d62, page 4): international orders of Rs 92,375 crore were 63% of the quarter's order inflow (Rs 147,665 crore, page 3); 60% is the half-year's share (Rs 153,077 crore of Rs 255,678 crore)."
+ },
+ {
+  "doc": "A-S-construction|full",
+  "old": "record orders ₹1.48 lakh Cr (+28%), 60% international;",
+  "new": "record orders ₹1.48 lakh Cr (+28%), 63% international;",
+  "why": "L&T's Outcome of Board Meeting of 27 Oct 2026 (FinLit filing e773240b016d5d62, page 4): international orders of Rs 92,375 crore were 63% of the quarter's order inflow (Rs 147,665 crore, page 3); 60% is the half-year's share (Rs 153,077 crore of Rs 255,678 crore)."
+ },
+ {
+  "doc": "A-S-construction|quick",
+  "old": "60% of its record ₹1.48 lakh Cr of orders.",
+  "new": "63% of its record ₹1.48 lakh Cr of orders.",
+  "why": "L&T's Outcome of Board Meeting of 27 Oct 2026 (FinLit filing e773240b016d5d62, page 4): international orders of Rs 92,375 crore were 63% of the quarter's order inflow (Rs 147,665 crore, page 3); 60% is the half-year's share (Rs 153,077 crore of Rs 255,678 crore)."
+ },
+ {
+  "doc": "A-S-construction|quick",
+  "old": ": orders ₹1.48 lakh Cr (+28%), 60% international;",
+  "new": ": orders ₹1.48 lakh Cr (+28%), 63% international;",
+  "why": "L&T's Outcome of Board Meeting of 27 Oct 2026 (FinLit filing e773240b016d5d62, page 4): international orders of Rs 92,375 crore were 63% of the quarter's order inflow (Rs 147,665 crore, page 3); 60% is the half-year's share (Rs 153,077 crore of Rs 255,678 crore)."
+ },
+ {
+  "doc": "A-S-construction|quick",
+  "old": "L&T's record orders were 60% international",
+  "new": "L&T's record orders were 63% international",
+  "why": "L&T's Outcome of Board Meeting of 27 Oct 2026 (FinLit filing e773240b016d5d62, page 4): international orders of Rs 92,375 crore were 63% of the quarter's order inflow (Rs 147,665 crore, page 3); 60% is the half-year's share (Rs 153,077 crore of Rs 255,678 crore)."
+ },
+ {
+  "doc": "A-I-utilities--other-utilities|quick",
+  "old": "₹191 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+21.9%</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\">1.9%</td><td class=\"kd-r\">₹1 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+214.3%</span>",
+  "new": "₹175 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+17.6%</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\">1.9%</td><td class=\"kd-r\">₹1 Cr</td><td class=\"kd-r\"><span class=\"kd-dn\">−74.6%</span>",
+  "why": "Race Eco Chain's row held its Apr-Jun 2026 quarter (revenue 191.1, net profit 1.1) under Jul-Sep 2026. FinLit's stored results give Jul-Sep 2026 revenue Rs 174.5 Cr against Rs 148.4 Cr a year earlier (+17.6%), operating margin 1.9%, net profit Rs 0.7 Cr against Rs 2.8 Cr (-74.6%); its results filing's pages are scanned without text. Group figures recomputed with the corrected row from the same stored data, which reproduce the old printed figures with the old row: revenue +24.9% (Rs 4,436 Cr), net profit of the profitable companies +6.7% (Rs 242 Cr), profit grew at 3 of 11, median sales growth 17.6%."
+ },
+ {
+  "doc": "A-I-utilities--other-utilities|quick",
+  "old": "<td class=\"kd-r\">175</td><td class=\"kd-r\">23.9×</td><td class=\"kd-r\">9.8%</td><td class=\"kd-r\"><span class=\"kd-up\">+21.9%</span>",
+  "new": "<td class=\"kd-r\">175</td><td class=\"kd-r\">23.9×</td><td class=\"kd-r\">9.8%</td><td class=\"kd-r\"><span class=\"kd-up\">+17.6%</span>",
+  "why": "Race Eco Chain's row held its Apr-Jun 2026 quarter (revenue 191.1, net profit 1.1) under Jul-Sep 2026. FinLit's stored results give Jul-Sep 2026 revenue Rs 174.5 Cr against Rs 148.4 Cr a year earlier (+17.6%), operating margin 1.9%, net profit Rs 0.7 Cr against Rs 2.8 Cr (-74.6%); its results filing's pages are scanned without text. Group figures recomputed with the corrected row from the same stored data, which reproduce the old printed figures with the old row: revenue +24.9% (Rs 4,436 Cr), net profit of the profitable companies +6.7% (Rs 242 Cr), profit grew at 3 of 11, median sales growth 17.6%."
+ },
+ {
+  "doc": "A-I-utilities--other-utilities|quick",
+  "old": "revenue rose 25.1% and net profit rose 8.0%. Profit grew at 4 of 11; the median company's sales grew 19.9%.",
+  "new": "revenue rose 24.9% and net profit rose 6.7%. Profit grew at 3 of 11; the median company's sales grew 17.6%.",
+  "why": "Race Eco Chain's row held its Apr-Jun 2026 quarter (revenue 191.1, net profit 1.1) under Jul-Sep 2026. FinLit's stored results give Jul-Sep 2026 revenue Rs 174.5 Cr against Rs 148.4 Cr a year earlier (+17.6%), operating margin 1.9%, net profit Rs 0.7 Cr against Rs 2.8 Cr (-74.6%); its results filing's pages are scanned without text. Group figures recomputed with the corrected row from the same stored data, which reproduce the old printed figures with the old row: revenue +24.9% (Rs 4,436 Cr), net profit of the profitable companies +6.7% (Rs 242 Cr), profit grew at 3 of 11, median sales growth 17.6%."
+ },
+ {
+  "doc": "A-I-utilities--other-utilities|quick",
+  "old": "<span class=\"kd-up\">+25.1%</span></b><span>₹4,452 Cr combined</span></div><div class=\"kd-tile\"><small>Net profit</small><b><span class=\"kd-up\">+8.0%</span></b><span>₹242 Cr combined",
+  "new": "<span class=\"kd-up\">+24.9%</span></b><span>₹4,436 Cr combined</span></div><div class=\"kd-tile\"><small>Net profit</small><b><span class=\"kd-up\">+6.7%</span></b><span>₹242 Cr combined",
+  "why": "Race Eco Chain's row held its Apr-Jun 2026 quarter (revenue 191.1, net profit 1.1) under Jul-Sep 2026. FinLit's stored results give Jul-Sep 2026 revenue Rs 174.5 Cr against Rs 148.4 Cr a year earlier (+17.6%), operating margin 1.9%, net profit Rs 0.7 Cr against Rs 2.8 Cr (-74.6%); its results filing's pages are scanned without text. Group figures recomputed with the corrected row from the same stored data, which reproduce the old printed figures with the old row: revenue +24.9% (Rs 4,436 Cr), net profit of the profitable companies +6.7% (Rs 242 Cr), profit grew at 3 of 11, median sales growth 17.6%."
+ },
+ {
+  "doc": "A-I-utilities--other-utilities|quick",
+  "old": "in Jul–Sep 2026 and profit +8.0%;",
+  "new": "in Jul–Sep 2026 and profit +6.7%;",
+  "why": "Race Eco Chain's row held its Apr-Jun 2026 quarter (revenue 191.1, net profit 1.1) under Jul-Sep 2026. FinLit's stored results give Jul-Sep 2026 revenue Rs 174.5 Cr against Rs 148.4 Cr a year earlier (+17.6%), operating margin 1.9%, net profit Rs 0.7 Cr against Rs 2.8 Cr (-74.6%); its results filing's pages are scanned without text. Group figures recomputed with the corrected row from the same stored data, which reproduce the old printed figures with the old row: revenue +24.9% (Rs 4,436 Cr), net profit of the profitable companies +6.7% (Rs 242 Cr), profit grew at 3 of 11, median sales growth 17.6%."
+ },
+ {
+  "doc": "A-I-utilities--other-utilities|quick",
+  "old": "Net profit, Jul–Sep 2026</small><b><span class=\"kd-up\">+8.0%</span>",
+  "new": "Net profit, Jul–Sep 2026</small><b><span class=\"kd-up\">+6.7%</span>",
+  "why": "Race Eco Chain's row held its Apr-Jun 2026 quarter (revenue 191.1, net profit 1.1) under Jul-Sep 2026. FinLit's stored results give Jul-Sep 2026 revenue Rs 174.5 Cr against Rs 148.4 Cr a year earlier (+17.6%), operating margin 1.9%, net profit Rs 0.7 Cr against Rs 2.8 Cr (-74.6%); its results filing's pages are scanned without text. Group figures recomputed with the corrected row from the same stored data, which reproduce the old printed figures with the old row: revenue +24.9% (Rs 4,436 Cr), net profit of the profitable companies +6.7% (Rs 242 Cr), profit grew at 3 of 11, median sales growth 17.6%."
+ },
+ {
+  "doc": "A-I-utilities--other-utilities|full",
+  "old": "Revenue +25.1%, profit +8.0%. Source: FinLit.",
+  "new": "Revenue +24.9%, profit +6.7%. Source: FinLit.",
+  "why": "Race Eco Chain's row held its Apr-Jun 2026 quarter (revenue 191.1, net profit 1.1) under Jul-Sep 2026. FinLit's stored results give Jul-Sep 2026 revenue Rs 174.5 Cr against Rs 148.4 Cr a year earlier (+17.6%), operating margin 1.9%, net profit Rs 0.7 Cr against Rs 2.8 Cr (-74.6%); its results filing's pages are scanned without text. Group figures recomputed with the corrected row from the same stored data, which reproduce the old printed figures with the old row: revenue +24.9% (Rs 4,436 Cr), net profit of the profitable companies +6.7% (Rs 242 Cr), profit grew at 3 of 11, median sales growth 17.6%."
+ },
+ {
+  "doc": "A-I-utilities--other-utilities|full",
+  "old": "Revenue +25.1%, net profit +8.0% on a year earlier, across 11 companies.",
+  "new": "Revenue +24.9%, net profit +6.7% on a year earlier, across 11 companies.",
+  "why": "Race Eco Chain's row held its Apr-Jun 2026 quarter (revenue 191.1, net profit 1.1) under Jul-Sep 2026. FinLit's stored results give Jul-Sep 2026 revenue Rs 174.5 Cr against Rs 148.4 Cr a year earlier (+17.6%), operating margin 1.9%, net profit Rs 0.7 Cr against Rs 2.8 Cr (-74.6%); its results filing's pages are scanned without text. Group figures recomputed with the corrected row from the same stored data, which reproduce the old printed figures with the old row: revenue +24.9% (Rs 4,436 Cr), net profit of the profitable companies +6.7% (Rs 242 Cr), profit grew at 3 of 11, median sales growth 17.6%."
+ },
+ {
+  "doc": "A-I-utilities--other-utilities|full",
+  "old": "<b>₹4,452 Cr</b><span><span class=\"kd-up\">+25.1%</span> YoY</span></div><div class=\"kd-tile\"><small>Net profit</small><b>₹242 Cr</b><span><span class=\"kd-up\">+8.0%</span> YoY</span></div><div class=\"kd-tile\"><small>Profit grew at</small><b>4 of 11</b>",
+  "new": "<b>₹4,436 Cr</b><span><span class=\"kd-up\">+24.9%</span> YoY</span></div><div class=\"kd-tile\"><small>Net profit</small><b>₹242 Cr</b><span><span class=\"kd-up\">+6.7%</span> YoY</span></div><div class=\"kd-tile\"><small>Profit grew at</small><b>3 of 11</b>",
+  "why": "Race Eco Chain's row held its Apr-Jun 2026 quarter (revenue 191.1, net profit 1.1) under Jul-Sep 2026. FinLit's stored results give Jul-Sep 2026 revenue Rs 174.5 Cr against Rs 148.4 Cr a year earlier (+17.6%), operating margin 1.9%, net profit Rs 0.7 Cr against Rs 2.8 Cr (-74.6%); its results filing's pages are scanned without text. Group figures recomputed with the corrected row from the same stored data, which reproduce the old printed figures with the old row: revenue +24.9% (Rs 4,436 Cr), net profit of the profitable companies +6.7% (Rs 242 Cr), profit grew at 3 of 11, median sales growth 17.6%."
+ },
+ {
+  "doc": "A-I-utilities--other-utilities|full",
+  "old": "revenue ₹191 Cr (<span class=\"kd-up\">+21.9%</span>), operating profit ₹4 Cr (–), net profit ₹1 Cr (<span class=\"kd-up\">+214.3%</span>).",
+  "new": "revenue ₹175 Cr (<span class=\"kd-up\">+17.6%</span>), operating profit ₹3 Cr (–), net profit ₹1 Cr (<span class=\"kd-dn\">−74.6%</span>).",
+  "why": "Race Eco Chain's row held its Apr-Jun 2026 quarter (revenue 191.1, net profit 1.1) under Jul-Sep 2026. FinLit's stored results give Jul-Sep 2026 revenue Rs 174.5 Cr against Rs 148.4 Cr a year earlier (+17.6%), operating margin 1.9%, net profit Rs 0.7 Cr against Rs 2.8 Cr (-74.6%); its results filing's pages are scanned without text. Group figures recomputed with the corrected row from the same stored data, which reproduce the old printed figures with the old row: revenue +24.9% (Rs 4,436 Cr), net profit of the profitable companies +6.7% (Rs 242 Cr), profit grew at 3 of 11, median sales growth 17.6%."
+ },
+ {
+  "doc": "A-S-utilities|quick",
+  "old": "₹191 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+21.9%</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\">1.9%</td><td class=\"kd-r\">₹1 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+214.3%</span>",
+  "new": "₹175 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+17.6%</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\">1.9%</td><td class=\"kd-r\">₹1 Cr</td><td class=\"kd-r\"><span class=\"kd-dn\">−74.6%</span>",
+  "why": "Race Eco Chain's row held its Apr-Jun 2026 quarter (revenue 191.1, net profit 1.1) under Jul-Sep 2026. FinLit's stored results give Jul-Sep 2026 revenue Rs 174.5 Cr against Rs 148.4 Cr a year earlier (+17.6%), operating margin 1.9%, net profit Rs 0.7 Cr against Rs 2.8 Cr (-74.6%); its results filing's pages are scanned without text. Group figures recomputed with the corrected row from the same stored data, which reproduce the old printed figures with the old row: revenue +24.9% (Rs 4,436 Cr), net profit of the profitable companies +6.7% (Rs 242 Cr), profit grew at 3 of 11, median sales growth 17.6%."
+ },
+ {
+  "doc": "A-S-utilities|quick",
+  "old": "<td class=\"kd-r\">175</td><td class=\"kd-r\">23.9×</td><td class=\"kd-r\">9.8%</td><td class=\"kd-r\"><span class=\"kd-up\">+21.9%</span>",
+  "new": "<td class=\"kd-r\">175</td><td class=\"kd-r\">23.9×</td><td class=\"kd-r\">9.8%</td><td class=\"kd-r\"><span class=\"kd-up\">+17.6%</span>",
+  "why": "Race Eco Chain's row held its Apr-Jun 2026 quarter (revenue 191.1, net profit 1.1) under Jul-Sep 2026. FinLit's stored results give Jul-Sep 2026 revenue Rs 174.5 Cr against Rs 148.4 Cr a year earlier (+17.6%), operating margin 1.9%, net profit Rs 0.7 Cr against Rs 2.8 Cr (-74.6%); its results filing's pages are scanned without text. Group figures recomputed with the corrected row from the same stored data, which reproduce the old printed figures with the old row: revenue +24.9% (Rs 4,436 Cr), net profit of the profitable companies +6.7% (Rs 242 Cr), profit grew at 3 of 11, median sales growth 17.6%."
+ },
+ {
+  "doc": "A-S-utilities|quick",
+  "old": "revenue rose 25.1% and net profit rose 8.0%. Profit grew at 4 of 11; the median company's sales grew 19.9%.",
+  "new": "revenue rose 24.9% and net profit rose 6.7%. Profit grew at 3 of 11; the median company's sales grew 17.6%.",
+  "why": "Race Eco Chain's row held its Apr-Jun 2026 quarter (revenue 191.1, net profit 1.1) under Jul-Sep 2026. FinLit's stored results give Jul-Sep 2026 revenue Rs 174.5 Cr against Rs 148.4 Cr a year earlier (+17.6%), operating margin 1.9%, net profit Rs 0.7 Cr against Rs 2.8 Cr (-74.6%); its results filing's pages are scanned without text. Group figures recomputed with the corrected row from the same stored data, which reproduce the old printed figures with the old row: revenue +24.9% (Rs 4,436 Cr), net profit of the profitable companies +6.7% (Rs 242 Cr), profit grew at 3 of 11, median sales growth 17.6%."
+ },
+ {
+  "doc": "A-S-utilities|quick",
+  "old": "<span class=\"kd-up\">+25.1%</span></b><span>₹4,452 Cr combined</span></div><div class=\"kd-tile\"><small>Net profit</small><b><span class=\"kd-up\">+8.0%</span></b><span>₹242 Cr combined",
+  "new": "<span class=\"kd-up\">+24.9%</span></b><span>₹4,436 Cr combined</span></div><div class=\"kd-tile\"><small>Net profit</small><b><span class=\"kd-up\">+6.7%</span></b><span>₹242 Cr combined",
+  "why": "Race Eco Chain's row held its Apr-Jun 2026 quarter (revenue 191.1, net profit 1.1) under Jul-Sep 2026. FinLit's stored results give Jul-Sep 2026 revenue Rs 174.5 Cr against Rs 148.4 Cr a year earlier (+17.6%), operating margin 1.9%, net profit Rs 0.7 Cr against Rs 2.8 Cr (-74.6%); its results filing's pages are scanned without text. Group figures recomputed with the corrected row from the same stored data, which reproduce the old printed figures with the old row: revenue +24.9% (Rs 4,436 Cr), net profit of the profitable companies +6.7% (Rs 242 Cr), profit grew at 3 of 11, median sales growth 17.6%."
+ },
+ {
+  "doc": "A-S-utilities|quick",
+  "old": "in Jul–Sep 2026 and profit +8.0%;",
+  "new": "in Jul–Sep 2026 and profit +6.7%;",
+  "why": "Race Eco Chain's row held its Apr-Jun 2026 quarter (revenue 191.1, net profit 1.1) under Jul-Sep 2026. FinLit's stored results give Jul-Sep 2026 revenue Rs 174.5 Cr against Rs 148.4 Cr a year earlier (+17.6%), operating margin 1.9%, net profit Rs 0.7 Cr against Rs 2.8 Cr (-74.6%); its results filing's pages are scanned without text. Group figures recomputed with the corrected row from the same stored data, which reproduce the old printed figures with the old row: revenue +24.9% (Rs 4,436 Cr), net profit of the profitable companies +6.7% (Rs 242 Cr), profit grew at 3 of 11, median sales growth 17.6%."
+ },
+ {
+  "doc": "A-S-utilities|quick",
+  "old": "Net profit, Jul–Sep 2026</small><b><span class=\"kd-up\">+8.0%</span>",
+  "new": "Net profit, Jul–Sep 2026</small><b><span class=\"kd-up\">+6.7%</span>",
+  "why": "Race Eco Chain's row held its Apr-Jun 2026 quarter (revenue 191.1, net profit 1.1) under Jul-Sep 2026. FinLit's stored results give Jul-Sep 2026 revenue Rs 174.5 Cr against Rs 148.4 Cr a year earlier (+17.6%), operating margin 1.9%, net profit Rs 0.7 Cr against Rs 2.8 Cr (-74.6%); its results filing's pages are scanned without text. Group figures recomputed with the corrected row from the same stored data, which reproduce the old printed figures with the old row: revenue +24.9% (Rs 4,436 Cr), net profit of the profitable companies +6.7% (Rs 242 Cr), profit grew at 3 of 11, median sales growth 17.6%."
+ },
+ {
+  "doc": "A-S-utilities|full",
+  "old": "Revenue +25.1%, profit +8.0%. Source: FinLit.",
+  "new": "Revenue +24.9%, profit +6.7%. Source: FinLit.",
+  "why": "Race Eco Chain's row held its Apr-Jun 2026 quarter (revenue 191.1, net profit 1.1) under Jul-Sep 2026. FinLit's stored results give Jul-Sep 2026 revenue Rs 174.5 Cr against Rs 148.4 Cr a year earlier (+17.6%), operating margin 1.9%, net profit Rs 0.7 Cr against Rs 2.8 Cr (-74.6%); its results filing's pages are scanned without text. Group figures recomputed with the corrected row from the same stored data, which reproduce the old printed figures with the old row: revenue +24.9% (Rs 4,436 Cr), net profit of the profitable companies +6.7% (Rs 242 Cr), profit grew at 3 of 11, median sales growth 17.6%."
+ },
+ {
+  "doc": "A-S-utilities|full",
+  "old": "Revenue +25.1%, net profit +8.0% on a year earlier, across 11 companies.",
+  "new": "Revenue +24.9%, net profit +6.7% on a year earlier, across 11 companies.",
+  "why": "Race Eco Chain's row held its Apr-Jun 2026 quarter (revenue 191.1, net profit 1.1) under Jul-Sep 2026. FinLit's stored results give Jul-Sep 2026 revenue Rs 174.5 Cr against Rs 148.4 Cr a year earlier (+17.6%), operating margin 1.9%, net profit Rs 0.7 Cr against Rs 2.8 Cr (-74.6%); its results filing's pages are scanned without text. Group figures recomputed with the corrected row from the same stored data, which reproduce the old printed figures with the old row: revenue +24.9% (Rs 4,436 Cr), net profit of the profitable companies +6.7% (Rs 242 Cr), profit grew at 3 of 11, median sales growth 17.6%."
+ },
+ {
+  "doc": "A-S-utilities|full",
+  "old": "<b>₹4,452 Cr</b><span><span class=\"kd-up\">+25.1%</span> YoY</span></div><div class=\"kd-tile\"><small>Net profit</small><b>₹242 Cr</b><span><span class=\"kd-up\">+8.0%</span> YoY</span></div><div class=\"kd-tile\"><small>Profit grew at</small><b>4 of 11</b>",
+  "new": "<b>₹4,436 Cr</b><span><span class=\"kd-up\">+24.9%</span> YoY</span></div><div class=\"kd-tile\"><small>Net profit</small><b>₹242 Cr</b><span><span class=\"kd-up\">+6.7%</span> YoY</span></div><div class=\"kd-tile\"><small>Profit grew at</small><b>3 of 11</b>",
+  "why": "Race Eco Chain's row held its Apr-Jun 2026 quarter (revenue 191.1, net profit 1.1) under Jul-Sep 2026. FinLit's stored results give Jul-Sep 2026 revenue Rs 174.5 Cr against Rs 148.4 Cr a year earlier (+17.6%), operating margin 1.9%, net profit Rs 0.7 Cr against Rs 2.8 Cr (-74.6%); its results filing's pages are scanned without text. Group figures recomputed with the corrected row from the same stored data, which reproduce the old printed figures with the old row: revenue +24.9% (Rs 4,436 Cr), net profit of the profitable companies +6.7% (Rs 242 Cr), profit grew at 3 of 11, median sales growth 17.6%."
+ },
+ {
+  "doc": "A-S-utilities|full",
+  "old": "revenue ₹191 Cr (<span class=\"kd-up\">+21.9%</span>), operating profit ₹4 Cr (–), net profit ₹1 Cr (<span class=\"kd-up\">+214.3%</span>).",
+  "new": "revenue ₹175 Cr (<span class=\"kd-up\">+17.6%</span>), operating profit ₹3 Cr (–), net profit ₹1 Cr (<span class=\"kd-dn\">−74.6%</span>).",
+  "why": "Race Eco Chain's row held its Apr-Jun 2026 quarter (revenue 191.1, net profit 1.1) under Jul-Sep 2026. FinLit's stored results give Jul-Sep 2026 revenue Rs 174.5 Cr against Rs 148.4 Cr a year earlier (+17.6%), operating margin 1.9%, net profit Rs 0.7 Cr against Rs 2.8 Cr (-74.6%); its results filing's pages are scanned without text. Group figures recomputed with the corrected row from the same stored data, which reproduce the old printed figures with the old row: revenue +24.9% (Rs 4,436 Cr), net profit of the profitable companies +6.7% (Rs 242 Cr), profit grew at 3 of 11, median sales growth 17.6%."
+ },
+ {
+  "doc": "A-I-automobile-and-auto-components--automobiles|quick",
+  "old": "₹1,302 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+22.7%</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\">5.5%</td><td class=\"kd-r\">₹15 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+110.6%</span>",
+  "new": "₹1,452 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+19.9%</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\">5.7%</td><td class=\"kd-r\">₹18 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+1130.9%</span>",
+  "why": "Landmark Cars' row held its Apr-Jun 2026 quarter under Jul-Sep 2026. Its results of 12 Nov 2026 (consolidated, Rs million, page 7) give Jul-Sep 2026 revenue from operations of 14,516.08 against 12,109.17 a year earlier (+19.9%) and profit of 184.88 against 15.02 (+1130.9%); operating margin 5.7% (profit before exceptional items and tax 250.23 + finance costs 217.59 + depreciation 394.15 - other income 30.44, the method that gives the old row's 5.5% for Apr-Jun's 13,023.58). Group totals recomputed from FinLit's stored data, which reproduce the old printed figures with the old row: revenue Rs 2,08,434 Cr (+28.9%), net profit Rs 16,686 Cr (+14.3%), median sales growth 23.7%; operating-profit tiles cover companies with a year-earlier operating figure, which the row lacks, so they stay. The change on the previous quarter is recomputed the same way (FinLit's stored quarters, Landmark's from the auto-dealer facts: Jul-Sep 1,451.6 against Apr-Jun 1,302.4), the method reproducing the old +7.7% and +6.8% with the old row: +7.8% and +6.9%."
+ },
+ {
+  "doc": "A-I-automobile-and-auto-components--automobiles|quick",
+  "old": "<td class=\"kd-r\">1,734</td><td class=\"kd-r\">47.8×</td><td class=\"kd-r\">6.4%</td><td class=\"kd-r\"><span class=\"kd-up\">+22.7%</span>",
+  "new": "<td class=\"kd-r\">1,734</td><td class=\"kd-r\">47.8×</td><td class=\"kd-r\">6.4%</td><td class=\"kd-r\"><span class=\"kd-up\">+19.9%</span>",
+  "why": "Landmark Cars' row held its Apr-Jun 2026 quarter under Jul-Sep 2026. Its results of 12 Nov 2026 (consolidated, Rs million, page 7) give Jul-Sep 2026 revenue from operations of 14,516.08 against 12,109.17 a year earlier (+19.9%) and profit of 184.88 against 15.02 (+1130.9%); operating margin 5.7% (profit before exceptional items and tax 250.23 + finance costs 217.59 + depreciation 394.15 - other income 30.44, the method that gives the old row's 5.5% for Apr-Jun's 13,023.58). Group totals recomputed from FinLit's stored data, which reproduce the old printed figures with the old row: revenue Rs 2,08,434 Cr (+28.9%), net profit Rs 16,686 Cr (+14.3%), median sales growth 23.7%; operating-profit tiles cover companies with a year-earlier operating figure, which the row lacks, so they stay. The change on the previous quarter is recomputed the same way (FinLit's stored quarters, Landmark's from the auto-dealer facts: Jul-Sep 1,451.6 against Apr-Jun 1,302.4), the method reproducing the old +7.7% and +6.8% with the old row: +7.8% and +6.9%."
+ },
+ {
+  "doc": "A-I-automobile-and-auto-components--automobiles|quick",
+  "old": "the median company's sales grew 23.8%.",
+  "new": "the median company's sales grew 23.7%.",
+  "why": "Landmark Cars' row held its Apr-Jun 2026 quarter under Jul-Sep 2026. Its results of 12 Nov 2026 (consolidated, Rs million, page 7) give Jul-Sep 2026 revenue from operations of 14,516.08 against 12,109.17 a year earlier (+19.9%) and profit of 184.88 against 15.02 (+1130.9%); operating margin 5.7% (profit before exceptional items and tax 250.23 + finance costs 217.59 + depreciation 394.15 - other income 30.44, the method that gives the old row's 5.5% for Apr-Jun's 13,023.58). Group totals recomputed from FinLit's stored data, which reproduce the old printed figures with the old row: revenue Rs 2,08,434 Cr (+28.9%), net profit Rs 16,686 Cr (+14.3%), median sales growth 23.7%; operating-profit tiles cover companies with a year-earlier operating figure, which the row lacks, so they stay. The change on the previous quarter is recomputed the same way (FinLit's stored quarters, Landmark's from the auto-dealer facts: Jul-Sep 1,451.6 against Apr-Jun 1,302.4), the method reproducing the old +7.7% and +6.8% with the old row: +7.8% and +6.9%."
+ },
+ {
+  "doc": "A-I-automobile-and-auto-components--automobiles|quick",
+  "old": "<span>₹2,08,285 Cr combined</span>",
+  "new": "<span>₹2,08,434 Cr combined</span>",
+  "why": "Landmark Cars' row held its Apr-Jun 2026 quarter under Jul-Sep 2026. Its results of 12 Nov 2026 (consolidated, Rs million, page 7) give Jul-Sep 2026 revenue from operations of 14,516.08 against 12,109.17 a year earlier (+19.9%) and profit of 184.88 against 15.02 (+1130.9%); operating margin 5.7% (profit before exceptional items and tax 250.23 + finance costs 217.59 + depreciation 394.15 - other income 30.44, the method that gives the old row's 5.5% for Apr-Jun's 13,023.58). Group totals recomputed from FinLit's stored data, which reproduce the old printed figures with the old row: revenue Rs 2,08,434 Cr (+28.9%), net profit Rs 16,686 Cr (+14.3%), median sales growth 23.7%; operating-profit tiles cover companies with a year-earlier operating figure, which the row lacks, so they stay. The change on the previous quarter is recomputed the same way (FinLit's stored quarters, Landmark's from the auto-dealer facts: Jul-Sep 1,451.6 against Apr-Jun 1,302.4), the method reproducing the old +7.7% and +6.8% with the old row: +7.8% and +6.9%."
+ },
+ {
+  "doc": "A-I-automobile-and-auto-components--automobiles|quick",
+  "old": "<span>₹16,682 Cr combined</span>",
+  "new": "<span>₹16,686 Cr combined</span>",
+  "why": "Landmark Cars' row held its Apr-Jun 2026 quarter under Jul-Sep 2026. Its results of 12 Nov 2026 (consolidated, Rs million, page 7) give Jul-Sep 2026 revenue from operations of 14,516.08 against 12,109.17 a year earlier (+19.9%) and profit of 184.88 against 15.02 (+1130.9%); operating margin 5.7% (profit before exceptional items and tax 250.23 + finance costs 217.59 + depreciation 394.15 - other income 30.44, the method that gives the old row's 5.5% for Apr-Jun's 13,023.58). Group totals recomputed from FinLit's stored data, which reproduce the old printed figures with the old row: revenue Rs 2,08,434 Cr (+28.9%), net profit Rs 16,686 Cr (+14.3%), median sales growth 23.7%; operating-profit tiles cover companies with a year-earlier operating figure, which the row lacks, so they stay. The change on the previous quarter is recomputed the same way (FinLit's stored quarters, Landmark's from the auto-dealer facts: Jul-Sep 1,451.6 against Apr-Jun 1,302.4), the method reproducing the old +7.7% and +6.8% with the old row: +7.8% and +6.9%."
+ },
+ {
+  "doc": "A-I-automobile-and-auto-components--automobiles|full",
+  "old": "<b>₹2,08,285 Cr</b>",
+  "new": "<b>₹2,08,434 Cr</b>",
+  "why": "Landmark Cars' row held its Apr-Jun 2026 quarter under Jul-Sep 2026. Its results of 12 Nov 2026 (consolidated, Rs million, page 7) give Jul-Sep 2026 revenue from operations of 14,516.08 against 12,109.17 a year earlier (+19.9%) and profit of 184.88 against 15.02 (+1130.9%); operating margin 5.7% (profit before exceptional items and tax 250.23 + finance costs 217.59 + depreciation 394.15 - other income 30.44, the method that gives the old row's 5.5% for Apr-Jun's 13,023.58). Group totals recomputed from FinLit's stored data, which reproduce the old printed figures with the old row: revenue Rs 2,08,434 Cr (+28.9%), net profit Rs 16,686 Cr (+14.3%), median sales growth 23.7%; operating-profit tiles cover companies with a year-earlier operating figure, which the row lacks, so they stay. The change on the previous quarter is recomputed the same way (FinLit's stored quarters, Landmark's from the auto-dealer facts: Jul-Sep 1,451.6 against Apr-Jun 1,302.4), the method reproducing the old +7.7% and +6.8% with the old row: +7.8% and +6.9%."
+ },
+ {
+  "doc": "A-I-automobile-and-auto-components--automobiles|full",
+  "old": "<b>₹16,682 Cr</b>",
+  "new": "<b>₹16,686 Cr</b>",
+  "why": "Landmark Cars' row held its Apr-Jun 2026 quarter under Jul-Sep 2026. Its results of 12 Nov 2026 (consolidated, Rs million, page 7) give Jul-Sep 2026 revenue from operations of 14,516.08 against 12,109.17 a year earlier (+19.9%) and profit of 184.88 against 15.02 (+1130.9%); operating margin 5.7% (profit before exceptional items and tax 250.23 + finance costs 217.59 + depreciation 394.15 - other income 30.44, the method that gives the old row's 5.5% for Apr-Jun's 13,023.58). Group totals recomputed from FinLit's stored data, which reproduce the old printed figures with the old row: revenue Rs 2,08,434 Cr (+28.9%), net profit Rs 16,686 Cr (+14.3%), median sales growth 23.7%; operating-profit tiles cover companies with a year-earlier operating figure, which the row lacks, so they stay. The change on the previous quarter is recomputed the same way (FinLit's stored quarters, Landmark's from the auto-dealer facts: Jul-Sep 1,451.6 against Apr-Jun 1,302.4), the method reproducing the old +7.7% and +6.8% with the old row: +7.8% and +6.9%."
+ },
+ {
+  "doc": "A-I-automobile-and-auto-components--automobiles|full",
+  "old": "revenue ₹1,302 Cr (<span class=\"kd-up\">+22.7%</span>), operating profit ₹72 Cr (–), net profit ₹15 Cr (<span class=\"kd-up\">+110.6%</span>).",
+  "new": "revenue ₹1,452 Cr (<span class=\"kd-up\">+19.9%</span>), operating profit ₹83 Cr (–), net profit ₹18 Cr (<span class=\"kd-up\">+1130.9%</span>).",
+  "why": "Landmark Cars' row held its Apr-Jun 2026 quarter under Jul-Sep 2026. Its results of 12 Nov 2026 (consolidated, Rs million, page 7) give Jul-Sep 2026 revenue from operations of 14,516.08 against 12,109.17 a year earlier (+19.9%) and profit of 184.88 against 15.02 (+1130.9%); operating margin 5.7% (profit before exceptional items and tax 250.23 + finance costs 217.59 + depreciation 394.15 - other income 30.44, the method that gives the old row's 5.5% for Apr-Jun's 13,023.58). Group totals recomputed from FinLit's stored data, which reproduce the old printed figures with the old row: revenue Rs 2,08,434 Cr (+28.9%), net profit Rs 16,686 Cr (+14.3%), median sales growth 23.7%; operating-profit tiles cover companies with a year-earlier operating figure, which the row lacks, so they stay. The change on the previous quarter is recomputed the same way (FinLit's stored quarters, Landmark's from the auto-dealer facts: Jul-Sep 1,451.6 against Apr-Jun 1,302.4), the method reproducing the old +7.7% and +6.8% with the old row: +7.8% and +6.9%."
+ },
+ {
+  "doc": "A-I-automobile-and-auto-components--automobiles|full",
+  "old": "On the previous quarter (Apr–Jun 2026), revenue moved +7.7% and operating profit +6.8%.",
+  "new": "On the previous quarter (Apr–Jun 2026), revenue moved +7.8% and operating profit +6.9%.",
+  "why": "Landmark Cars' row held its Apr-Jun 2026 quarter under Jul-Sep 2026. Its results of 12 Nov 2026 (consolidated, Rs million, page 7) give Jul-Sep 2026 revenue from operations of 14,516.08 against 12,109.17 a year earlier (+19.9%) and profit of 184.88 against 15.02 (+1130.9%); operating margin 5.7% (profit before exceptional items and tax 250.23 + finance costs 217.59 + depreciation 394.15 - other income 30.44, the method that gives the old row's 5.5% for Apr-Jun's 13,023.58). Group totals recomputed from FinLit's stored data, which reproduce the old printed figures with the old row: revenue Rs 2,08,434 Cr (+28.9%), net profit Rs 16,686 Cr (+14.3%), median sales growth 23.7%; operating-profit tiles cover companies with a year-earlier operating figure, which the row lacks, so they stay. The change on the previous quarter is recomputed the same way (FinLit's stored quarters, Landmark's from the auto-dealer facts: Jul-Sep 1,451.6 against Apr-Jun 1,302.4), the method reproducing the old +7.7% and +6.8% with the old row: +7.8% and +6.9%."
  }
 ]
