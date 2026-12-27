@@ -205,11 +205,11 @@ def read(pages: Sequence[Any], filed: Optional[date], labels: Sequence[Label], a
             drop("52(4) table: head taken from the standalone table, its order proven by its own statement")
         if not cols:
             blocks = column_blocks(page)
-            if blocks:
-                took = _read_blocks(n, page, top, m, who, blocks, filed, labels, at_date, unit, skip, got, seen, drop)
-                tables += took
-                if took:
-                    mentioned |= {k for k, pat in (loose or {}).items() if pat.search(page)}
+            took = (_read_blocks(n, page, top, m, who, blocks, filed, labels, at_date, unit, skip, got, seen, drop) if blocks else
+                    _read_grid(n, page, top, m, who, filed, labels, at_date, unit, skip, got, seen, drop))
+            tables += took
+            if took:
+                mentioned |= {k for k, pat in (loose or {}).items() if pat.search(page)}
             continue
 
         def short(ln: str) -> bool:
@@ -423,6 +423,91 @@ def _read_blocks(n: int, page: str, top: str, m: Any, who: Optional[str], blocks
             quote = f"{BR._ROMAN.sub('', ln)[:200]} | {end:%d %b %Y}: {blocks[[d for _, d, _ in blocks].index(end)][2][idx]}"
             got.setdefault((k, end, basis), {"kpi": k, "period": BR._label_of(end), "period_end": end, "value": v, "unit": unit.get(k, "%"),
                                              "page": n, "quote": quote, "basis": basis})
+    return 1
+
+
+_HEAD_BASIS = re.compile(r"^particu\s?lars\s+(standalone|consolidated)\b", re.I)
+_PCT_CELL = re.compile(r"^-?\d[\d,]*\.\d+\s*%$")
+
+
+def _read_grid(n: int, page: str, top: str, m: Any, who: Optional[str], filed: Optional[date], labels: Sequence[Label],
+               at_date: Sequence[str], unit: Dict[str, str], skip: Optional[Skip], got: Dict[Tuple[str, date, str], Dict[str, Any]],
+               seen: set, drop: Callable[[str], None]) -> int:
+    """The sector ratios as a grid (Shriram Finance's filing of 23 Oct 2026, p.15): each head date on a line of its own, then under "Sector
+    specific equivalent ratios" one "%" value a line, column by column, and only then the ratios' labels. Read only when every value is a
+    "%" cell, their number is the columns times the labels exactly, every label after them is this reader's, and the order is proven: the
+    head repeats a date (a half year's end is its second quarter's) and, read column by column, every label's values agree at each
+    repeated date. Returns 1 when read, else 0. Pure."""
+    raw = [re.sub(r"\s+", " ", ln).strip() for ln in page.splitlines()]
+    raw = [ln for ln in raw if ln]
+    sec = next((i for i, ln in enumerate(raw) if _SECTOR.search(ln)), None)
+    if sec is None:
+        return 0
+    part = next((i for i, ln in enumerate(raw[:sec]) if re.match(r"^particu\s?lars\b", ln, re.I)), None)
+    first_row = next((i for i, ln in enumerate(raw[:sec]) if part is not None and i > part and re.match(r"^[0-9Il]{1,2}\s+[A-Za-z]", ln)), None)
+    if part is None or first_row is None:
+        return 0
+    cols = [d for d in (block_date(ln) for ln in raw[part:first_row]) if d]
+    vals: List[str] = []
+    i = sec + 1
+    while i < len(raw) and _PCT_CELL.match(raw[i]):
+        vals.append(raw[i].replace(" ", ""))
+        i += 1
+
+    def grid_skip(kpi: str, line: str, hit: Any) -> bool:
+        return "ratio" not in line.lower() if kpi in ("gnpa", "nnpa") else bool(skip and skip(kpi, line, hit))
+    names: List[Tuple[str, str]] = []
+    while i < len(raw) and not re.match(r"^notes?\b", raw[i], re.I):
+        h = _hit(re.sub(r"(?:\s*[`'’]+)?\s*\d{0,2}\s*$", "", raw[i]), labels, at_date, grid_skip)
+        if not h:
+            break
+        names.append((h[0], raw[i]))
+        i += 1
+    if len(cols) < 2 or not vals or not names:
+        return 0
+    title = top[m.start():m.start() + 260]
+    st, co = bool(_STAND.search(title)), bool(_CONS.search(title))
+    hb = next((mo.group(1).lower() for mo in (_HEAD_BASIS.match(ln) for ln in raw[part:first_row]) if mo), None)
+    if st == co and hb:
+        st, co = hb == "standalone", hb == "consolidated"
+    if st == co:
+        drop("52(4) table: basis not printed")
+        return 0
+    named = set(companies(top[:m.start() + 260]))
+    if named and (who is None or named != {who}):
+        drop("52(4) table: another company's")
+        return 0
+    if len(vals) != len(cols) * len(names) or i < len(raw) and not re.match(r"^notes?\b", raw[i], re.I):
+        drop("52(4) table: the sector ratios' grid does not fit its labels")
+        return 0
+    if any(not BR._quarter_end(d) for d in cols) or (filed and any(d > filed for d in cols)):
+        drop("52(4) table: a column not a quarter's end before the filing")
+        return 0
+    k = len(names)
+    grid = [[vals[c * k + r] for c in range(len(cols))] for r in range(k)]          # column by column: row r, column c
+    repeated = [d for d in dict.fromkeys(cols) if cols.count(d) > 1]
+    agree = all(len({row[c] for c, d in enumerate(cols) if d == rd}) == 1 for row in grid for rd in repeated)
+    if not repeated or not agree:
+        drop("52(4) table: the sector ratios' grid order not proven")
+        return 0
+    basis = "standalone" if st else "consolidated"
+    for (kpi, ln), row in zip(names, grid):
+        seen.add(kpi)
+        if kpi not in at_date:
+            continue
+        lo, hi = next((lo, hi) for kk, _, lo, hi in labels if kk == kpi)
+        for c, end in enumerate(cols):
+            f = BR.tokens_pct(row[c])
+            if len(f) != 1 or f[0][0] is None:
+                drop(f"{kpi}: not one figure")
+                continue
+            v = f[0][0]
+            if not (lo <= v <= hi):
+                drop(f"{kpi}: outside the plausible range")
+                continue
+            quote = f"{BR._ROMAN.sub('', ln)[:200]} | {end:%d %b %Y}: {row[c]}"
+            got.setdefault((kpi, end, basis), {"kpi": kpi, "period": BR._label_of(end), "period_end": end, "value": v,
+                                               "unit": unit.get(kpi, "%"), "page": n, "quote": quote, "basis": basis})
     return 1
 
 

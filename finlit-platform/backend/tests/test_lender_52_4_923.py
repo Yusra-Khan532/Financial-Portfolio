@@ -261,3 +261,49 @@ def test_a_jumbled_head_with_no_line_found_in_its_own_statement_is_refused():
     vals, checks = N.read_52_4(["cover", HEAD + LINES, STATEMENT, other], FILED)
     assert not [v for v in vals if v["basis"] == "consolidated"]
     assert checks.get("52(4) table: a jumbled head that does not hold the standalone table's dates") == 1
+
+
+# ------------------------------------------------------------- the sector ratios as a grid, labels after the values (23 Oct 2026, p.15)
+_COLS = ["30.09.2026", "30.06.2026", "30.09.2025", "30.09.2026", "30.09.2025", "31.03.2026"]
+_GRID = [["33.24%", "4.65%", "2.31%", "51.48%", "303.84%"], ["34.17%", "4.64%", "2.33%", "50.99%", "262.54%"],
+         ["20.68%", "4.57%", "2.49%", "46.70%", "297.21%"], ["33.24%", "4.65%", "2.31%", "51.48%", "303.84%"],
+         ["20.68%", "4.57%", "2.49%", "46.70%", "297.21%"], ["20.40%", "4.58%", "2.33%", "50.34%", "323.17%"]]
+
+
+def _grid_page(grid=_GRID, basis="Standalone", labels_after="Capital adequacy ratio (%)`'\nGross NPA ratio (%) 7\nNet NPA ratio (%) 8\n"
+               "NPA provision coverage ratio (%) 9\nLiquidity coverage ratio (%) in\n"):
+    head = ("Example Finance Limited\nInformation as required by Regulation 52(4) of the Securities and Exchange Board of India (Listing "
+            "Obligations and Disclosure Requirements) Regulations,\n2015\nAnnexure I\nSr.\nno.\nParticulars " + basis + "\n"
+            "Quarter ended Half-year ended Year ended\n" + "".join(f"{c}\n(Unaudited)\n" for c in _COLS))
+    rows = ("I Debt-equity ratio (times) 1 2. I2 2.14 3.88 2.12 3.88 3.82\n15 Total debts 4 to total assets 0.67 0.67 0.78 0.67 0.78 0.78\n"
+            "19 Net profit margin (%)' 26.65% 25.68% 19.36% 26.17% 19.02% 20.75%\n20 Sector specific equivalent ratios\n")
+    return head + rows + "".join(v + "\n" for col in grid for v in col) + labels_after + "Notes\nI Debt-equity ratio = ...\n"
+
+
+def test_a_grid_of_ratios_read_column_by_column_when_the_repeated_dates_agree():
+    vals, checks = N.read_52_4([_grid_page()], date(2026, 10, 23))
+    got = _v(vals)
+    s26, j26, s25, m26 = date(2026, 9, 30), date(2026, 6, 30), date(2025, 9, 30), date(2026, 3, 31)
+    assert got[("car", s26)][:2] == (33.24, "standalone") and got[("car", j26)][0] == 34.17 and got[("car", m26)][0] == 20.40
+    assert got[("gnpa", s25)][0] == 4.57 and got[("nnpa", s26)][0] == 2.31 and got[("pcr", m26)][0] == 50.34
+    assert not [v for v in vals if v["kpi"] == "lcr"]
+    q = [v for v in vals if v["kpi"] == "gnpa" and v["period_end"] == s26][0]
+    assert q["quote"] == "Gross NPA ratio (%) 7 | 30 Sep 2026: 4.65%"
+
+
+def test_a_grid_whose_repeated_dates_disagree_or_that_does_not_fit_its_labels_is_not_read():
+    bad = [list(c) for c in _GRID]
+    bad[3][1] = "4.66%"                                   # the half year's column no longer agrees with its quarter's
+    vals, checks = N.read_52_4([_grid_page(bad)], date(2026, 10, 23))
+    assert not [v for v in vals if v["kpi"] in ("car", "gnpa", "nnpa", "pcr")]
+    assert checks.get("52(4) table: the sector ratios' grid order not proven") == 1
+    short = [list(c) for c in _GRID]
+    short[5] = short[5][:4]
+    vals, checks = N.read_52_4([_grid_page(short)], date(2026, 10, 23))
+    assert not [v for v in vals if v["kpi"] in ("car", "gnpa", "nnpa", "pcr")]
+    assert checks.get("52(4) table: the sector ratios' grid does not fit its labels") == 1
+
+
+def test_a_grid_with_no_basis_on_its_head_or_title_is_not_read():
+    vals, checks = N.read_52_4([_grid_page(basis="")], date(2026, 10, 23))
+    assert not [v for v in vals if v["kpi"] in ("car", "gnpa")] and checks.get("52(4) table: basis not printed") == 1
