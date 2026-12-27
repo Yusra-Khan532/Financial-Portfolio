@@ -51,3 +51,14 @@ same tests and the loaded-line guard.
   K071 "What does the riskometer mean?", K075 "What is the difference between point-to-point and rolling returns?" (checked in
   concepts/B91.json `ai_answers`). The reader gets a right first answer.
 - No text is changed for any of these.
+
+## B94 and the size of the library (KC-1's joint run, 27 Dec 2026, 02:45 UTC)
+
+KC-1's joint run of 20 K documents (K039-K053 and the five other pilots, on #2575 0174b9a3): 2,458 passed, 1 failed, 0 skipped. The
+failure is the guard test_learn_concepts.py::test_each_question_finds_its_own_answer_first_in_learn_search, B94's "What do delta,
+gamma, theta and vega tell me about an option?" (wants B94 in 3 of the first 6; it has the first two; its third, B94#faq~4, is pushed
+out by a paid-view FAQ of the amusement parks page; no K page is in the six). Cause: a word's weight falls as more pieces hold it.
+"option" is in 102 pieces without K pages and 204 with the 20; taking out K047, K048, K196, K040, K190 or K050-K053 brings it to
+191-196 and the test passes; K045 alone (198) does not. The line is near 197 pieces, and pages on options will cross it whoever writes
+them. My 199-document measurement fails the same test in every variant. Ruling (KC-PLAN): the text ("growth option") is not reworded;
+the pages are pushed with the failure written in commit and PR, are not counted, and wait with MFD-17 and the B91 cases for the owner.
