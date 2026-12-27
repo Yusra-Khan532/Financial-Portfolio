@@ -108,7 +108,7 @@ def quarter(sym, name):
     ("KWIL", "Kwality Wall's (India)", "came over from Hindustan Unilever when the demerger took effect on 1 Dec 2025", "/filing/3df7b9838022c167/2"),
     ("HINDUNILVR", "Hindustan Unilever", "Its ice cream business moved to a separate company, Kwality Wall's (India), on 1 Dec 2025, listed since 16 Feb 2026.", "/filing/3df7b9838022c167/2"),
     ("ENRIN", "Siemens Energy India", "the accounts count it from 7 Feb 2024, with the Dec 2024 quarter restated", "/filing/ca83e46c92f90985/4"),
-    ("SIEMENS", "Siemens", "Its energy business moved to a separate company, Siemens Energy India, under a scheme approved on 25 Mar 2025.", "/filing/ca83e46c92f90985/4")])
+    ("SIEMENS", "Siemens", "Its energy business moved to a separate company, Siemens Energy India, under a scheme approved on 25 Mar 2025. FinLit compares from the Jun 2025 quarter, the first to start after the approval.", "/filing/ca83e46c92f90985/4")])
 def test_a_separation_is_told_with_the_filing_page_it_was_read_on(sym, name, line, page):
     doc = quarter(sym, name)
     assert D.validate(doc) == [] and D.words_in(part(doc, "scope")["text"], doc["cells"]) <= 45

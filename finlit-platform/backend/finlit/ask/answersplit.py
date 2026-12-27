@@ -36,7 +36,7 @@ SPLITS: Dict[str, Split] = {
                         "2025-12-31", "separating its ice cream business", _KWIL, "still hold its ice cream business"),
     "ENRIN": Split("", "Siemens Limited's energy business came over under a scheme the company law tribunal approved on 25 Mar 2025; the accounts count it from 7 Feb 2024, with the Dec 2024 quarter restated.",
                    "Siemens Limited", "SIEMENS", filing=_ENRIN),
-    "SIEMENS": Split("2025-06-30", "Its energy business moved to a separate company, Siemens Energy India, under a scheme approved on 25 Mar 2025.", "Siemens Energy India", "ENRIN",
+    "SIEMENS": Split("2025-06-30", "Its energy business moved to a separate company, Siemens Energy India, under a scheme approved on 25 Mar 2025. FinLit compares from the Jun 2025 quarter, the first to start after the approval.", "Siemens Energy India", "ENRIN",
                      filing=_ENRIN, older="still hold its energy business"),
 }
 
