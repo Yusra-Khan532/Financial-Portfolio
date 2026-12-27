@@ -423,3 +423,72 @@ def test_an_answer_first_faq_that_holds_its_first_sentence_answers():
     assert explain._faq_holds(held)
     assert not explain._faq_holds("FinLit holds no official list of them. (FinLit Learn: China › Questions people ask › Q? · 27 Dec 2026, x)")
     assert not explain._faq_holds("FinLit holds no rate. (FinLit Learn: Garments › Growth drivers · 27 Dec 2026, x)")   # no FAQ: unchanged
+
+
+def test_cross_strait_is_taiwan_and_a_verb_is_no_head_noun():
+    # CTY-TW-04 (run 6): Taiwan's own FAQ answers "cross-strait tensions"; "tensions affect" is no part of "Taiwan affect"
+    from finlit.ask import asksubject as A
+    q, asked = "How would cross-strait tensions affect global chip supply?", "How would a conflict over Taiwan affect chip supply and markets?"
+    assert A.subject(q).words == ("taiwa",)
+    assert not A.place_clash(q, asked) and not A.a_part_for_the_whole(q, asked)
+    assert A.a_part_for_the_whole("How did India's services exports grow?", "Are India's IT exports growing?")      # the rule still stands
+    assert A.place_clash("How is China's economy doing?", "Japan's economy grew 1%.")                              # and the place rule
+
+
+def test_a_lone_letter_is_no_name():
+    # CTY-JP-03 (run 6): the typo "carry F trade" named no "F"; the FAQ asked word for word stays straight
+    from finlit.ask import faqlead as F
+    q, asked = "What happens to global markets if the yen carry F trade unwinds?", "What happens to global markets if the yen carry trade unwinds?"
+    assert not F.names_lacking(asked, q) and F.straight(q, asked, "")
+    assert F.names_lacking("How did Bajaj Finance do?", "How did TCS do?")                     # a real name is still a name
+
+
+def _desk_asks():
+    from finlit.ask import ladder
+    return [(ladder.events_lines, ladder.events_ask("Which data releases are due this week, and what is expected?")),
+            (ladder.policy_lines, ladder.policy_ask("When is the next RBI MPC, FOMC and ECB meeting?")),
+            (ladder.release_lines, ladder.release_ask("When is the next US CPI release?"))]
+
+
+def test_with_the_desk_closed_and_explain_on_the_reply_says_what_is_not_held(monkeypatch):
+    # the coordinator (27 Dec 2026, 19:48 and 20:29): world_desk is off for members; never a link to the calendar, a story page or the desk,
+    # never "the desk is not open"; behind the explained answers only
+    from finlit.ask import ladder
+    from finlit.ask.world import CLOSED
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    for lines, ask in _desk_asks():
+        assert ask, lines.__name__
+        got = lines(ask, None, CLOSED)
+        assert len(got) == 1 and got[0].startswith("- FinLit doesn't hold ") and "finlitventures.com/world" not in got[0], got
+        assert CLOSED not in got[0] and ladder._NOT_HELD_LINE.match(got[0])                  # still the uncounted reply
+    drv = ladder.world_lines({"kind": "driver", "code": "crude"}, None, CLOSED)
+    assert drv == ["- FinLit doesn't hold how this world driver reaches Indian companies."]
+
+
+def test_with_explain_off_the_closed_desk_reads_as_today(monkeypatch):
+    from finlit.ask import ladder
+    from finlit.ask.world import CLOSED
+    monkeypatch.delenv("ASK_EXPLAIN", raising=False)
+    for lines, ask in _desk_asks():
+        assert lines(ask, None, CLOSED) == [f"- {CLOSED} (finlitventures.com/world/calendar)"]
+
+
+def test_with_the_desk_open_the_calendar_still_links(monkeypatch):
+    from finlit.ask import ladder
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    ask = ladder.events_ask("Which data releases are due this week, and what is expected?")
+    ev = {"day": ask["from"], "at": ask["from"] + "T09:00:00Z", "importance": 3, "country": "US", "countryName": "United States",
+          "title": "Initial jobless claims", "prior": "220K"}
+    got = ladder.events_lines(ask, {"events": [ev]})
+    assert "(finlitventures.com/world/calendar)" in got[0] and "Initial jobless claims" in got[1]
+
+
+def test_the_questions_own_faq_is_not_cut_at_seventy_words():
+    # XIM-07 (run 6): the own FAQ's top-10 list fell past the 70-word cut and the reply gave only the total
+    from finlit.ask import ladder
+    body = " ".join(["The ten largest destinations were the United States, the UAE and China."] * 15)        # 180 words
+    own = {"text": body, "heading": "Which are India's top 10 export products and destinations?", "section": "Questions people ask",
+           "cite": "FinLit Learn: Exporting from India › Questions people ask › Which are India's top 10 export products and destinations?"}
+    other = dict(own, heading="What is an IEC?", cite="FinLit Learn: Exporting from India › Questions people ask › What is an IEC?")
+    assert "…" not in ladder.piece_lines([own], "Which are India's top 10 export products and destinations?")[0]
+    assert "…" in ladder.piece_lines([other], "Which are India's top 10 export products and destinations?")[0]

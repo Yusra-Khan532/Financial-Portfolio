@@ -80,6 +80,7 @@ PIECES = 3                       # FinLit Learn pieces in a no-model answer
 SECTION_LINES = 5                # FinLit Learn section leads in a no-model answer, from the industry docs the question names (OWN-AI, #873 M6)
 SECTION_DOCS = 4                 # Learn docs read for their section leads: the sub-industries named, the industry, its sub-industries (3 at most)
 TEXT_WORDS = 70                  # words of one Learn piece shown
+OWN_TEXT_WORDS = 200             # the question's own FAQ answer (XIM-07, run 6: its top-10 list was cut off at 70 words, leaving only the total)
 DATA_INTRO = "FinLit AI could not write a full answer just now, so here is what FinLit's own data shows on this, each with its source:"
 DATA_INTRO_NO_MODEL = "Here is what FinLit's own data shows on this, each with its source (answered from FinLit's data, without a written answer):"
 HAVE_INTRO = "FinLit doesn't hold an answer to this question"   # the coordinator, 27 Dec 2026 (12:22): never "does not hold a figure that answers this directly"
@@ -490,7 +491,9 @@ def piece_lines(pieces: Sequence[Dict[str, Any]], question: str = "") -> List[st
         words = (whole[:frame.start()] if frame else whole).split()
         if not words:
             continue
-        text = " ".join(words[:TEXT_WORDS]) + ("…" if len(words) > TEXT_WORDS else "") + (frame.group(0) if frame else "")
+        heading = " ".join(str(p.get("heading") or "").split())
+        cap = OWN_TEXT_WORDS if question and heading.endswith("?") and faq_is_the_question(question, heading) else TEXT_WORDS
+        text = " ".join(words[:cap]) + ("…" if len(words) > cap else "") + (frame.group(0) if frame else "")
         cite = p.get("cite") or " · ".join(str(x) for x in (p.get("doc"), p.get("heading"), p.get("as_of")) if x)
         link = str(p.get("link") or "")
         out.append(f"- {text} ({cite}" + (f", finlitventures.com{link}" if link.startswith("/") else "") + ")")
@@ -2640,12 +2643,26 @@ def world_ask(question: str) -> Optional[Dict[str, Any]]:
                                                                        "that", "this", "indian", "india", "companies", "sectors")]}
 
 
+DESK_UNHELD = ("a pre-open brief or evening wrap", "how this world driver reaches Indian companies", "the economic releases and meetings due",
+               "the central banks' meeting dates and decisions", "the release dates and readings of", "the latest world news stories")
+
+
+def desk_closed_line(what: str, old: str) -> str:
+    """While the world_desk switch is off (members cannot open the desk, its story pages, drivers or calendar), a reply with the explained
+    answers on says what FinLit doesn't hold, and never links those pages or says the desk is not open (the coordinator, 27 Dec 2026, 19:48 and
+    20:29); with them off, `old`, the line members see today. Pure apart from the switch: tested."""
+    assert what.startswith(DESK_UNHELD), what          # each one is in DESK_UNHELD, so _NOT_HELD_LINE leaves it uncounted, as before
+    from .explain import on
+    return f"- FinLit doesn't hold {what}." if on() else old
+
+
 def world_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], why: str = "") -> List[str]:
     """One driver's card (what it is, its reading, its channel rules: the ones the question's words name first, strong links before indirect
     ones) or the brief's headlines, each with its source; the desk closed, nothing stored or a failed read said so. Pure: tested."""
     from .world import CLOSED
     if why.startswith(CLOSED):
-        return [f"- {why} (finlitventures.com/world)"]
+        return [desk_closed_line("a pre-open brief or evening wrap" if ask["kind"] == "brief" else "how this world driver reaches Indian companies",
+                                 f"- {why} (finlitventures.com/world)")]
     if data is None:
         return ["- FinLit could not read its Global Desk right now, so nothing is given; nothing is guessed. Ask again in a few minutes."]
     if ask["kind"] == "brief":
@@ -3324,7 +3341,7 @@ def events_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], why: str =
     from .world import CLOSED
     span = ask["from"] if ask["from"] == ask["to"] else f"{ask['from']} to {ask['to']}"
     if why.startswith(CLOSED):
-        return [f"- {why} (finlitventures.com/world/calendar)"]
+        return [desk_closed_line(f"the economic releases and meetings due {ask['when']}", f"- {why} (finlitventures.com/world/calendar)")]
     if not isinstance(data, dict) or not isinstance(data.get("events"), list):
         return ["- FinLit could not read its economic calendar right now, so no events are given; nothing is guessed. Ask again in a few minutes."]
     evs = sorted((e for e in data["events"] if isinstance(e, dict) and ask["from"] <= str(e.get("day") or "") <= ask["to"] and e.get("importance") == 3),
@@ -3483,7 +3500,7 @@ def policy_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], why: str =
     tile. Pure: tested."""
     from .world import CLOSED
     if why.startswith(CLOSED):
-        return [f"- {why} (finlitventures.com/world/calendar)"]
+        return [desk_closed_line("the central banks' meeting dates and decisions", f"- {why} (finlitventures.com/world/calendar)")]
     items = (((data or {}).get("tiles") or {}).get("policy") or {}).get("items") if isinstance(data, dict) else None
     if not isinstance(items, list):
         return ["- FinLit could not read its economic calendar right now, so no meeting dates are given; nothing is guessed. Ask again in a few minutes."]
@@ -3575,7 +3592,7 @@ def release_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], why: str 
     calendar rows. Pure: tested."""
     from .world import CLOSED
     if why.startswith(CLOSED):
-        return [f"- {why} (finlitventures.com/world/calendar)"]
+        return [desk_closed_line(f"the release dates and readings of {ask['label']}", f"- {why} (finlitventures.com/world/calendar)")]
     if not isinstance(data, dict) or not isinstance(data.get("events"), list):
         return ["- FinLit could not read its economic calendar right now, so no release is given; nothing is guessed. Ask again in a few minutes."]
     now = now_iso or _dt.datetime.now(_dt.timezone.utc).isoformat()
@@ -3667,7 +3684,7 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
         if got.get("error"):                                # a desk not read is never "no story": said as not read, or closed as the desk says
             from .world import CLOSED
             why = str(got.get("text") or "")
-            line = (f"- {why} (finlitventures.com/world)" if why.startswith(CLOSED) else
+            line = (desk_closed_line("the latest world news stories", f"- {why} (finlitventures.com/world)") if why.startswith(CLOSED) else
                     "- FinLit could not read its Global Desk right now, so no story is given; nothing is guessed. Ask again in a few minutes.")
             return {"text": json.dumps({"tool": "get_desk_stories", "data": {"lines": [line]}}), "error": False}
         try:
@@ -4182,7 +4199,7 @@ _ONE_UNNAMED = re.compile(r"\b(?:the|this) (?:bank|company|stock|firm|lender|ins
 # data answer: B7's dry run (23 Dec 2026, the coordinator's (D)) graded N-fx and NEW-10 as fails where main gave the honest reply. The answer
 # becomes the honest reply, with what was found missing said first.
 _NOT_HELD_LINE = re.compile(r"^- (?:[^:]{0,40}: )?(?:FinLit could not read\b|FinLit's [\w&/ ]{1,40}? holds? no\b|FinLit's list of companies does not "
-                            r"name\b|The Global Desk is being prepared\b|The Trading Lab, where FinLit's Order Flow\b|"
+                            r"name\b|The Global Desk is being prepared\b|FinLit doesn't hold (?:" + "|".join(re.escape(x) for x in DESK_UNHELD) + r")|The Trading Lab, where FinLit's Order Flow\b|"
                             r"Your Equity portfolio and watchlists on FinLit are part of\b|Your (?:Equity portfolio|watchlists) on FinLit holds? no\b)")
 
 
