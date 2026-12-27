@@ -123,7 +123,7 @@ def served(companies: Dict[str, Dict[str, Any]], asked: Optional[List[str]] = No
         if method == "GET" and bare == "/api/feed" and str((params or {}).get("symbol") or "").upper() in companies:
             c = companies[str(params["symbol"]).upper()]
             kind = (params or {}).get("kind")
-            items = [dict(i, symbol=str(params["symbol"]).upper(), company=c["name"]) for i in c.get("feed") or [] if not kind or i.get("kind") == kind]
+            items = [dict(i, symbol=str(params["symbol"]).upper(), company=c["name"]) for i in c.get("feed") or [] if not kind or i.get("kind") in str(kind).split(",")]
             return {"items": items[: int((params or {}).get("limit") or 60)]}
         if method == "GET" and (bare == "/api/stocks/search-index" or _COMPANY_ROUTE.match(bare)):
             return {}                                             # a company route the set does not serve: not held
