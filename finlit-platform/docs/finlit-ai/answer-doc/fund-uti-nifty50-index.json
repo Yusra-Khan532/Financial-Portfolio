@@ -88,12 +88,28 @@
    "source": "s3",
    "display": "13.3%"
   },
+  "bench": {
+   "value": "Nifty 50 TRI",
+   "unit": "text",
+   "period": "benchmark",
+   "basis": null,
+   "source": "s4",
+   "display": "Nifty 50 TRI"
+  },
+  "risk": {
+   "value": "Very High",
+   "unit": "text",
+   "period": "risk-o-meter level",
+   "basis": null,
+   "source": "s4",
+   "display": "Very High"
+  },
   "terreg": {
    "value": 0.37,
    "unit": "pct2",
    "period": "a year, Regular plan, as of 6 Nov 2026",
    "basis": null,
-   "source": "s4",
+   "source": "s5",
    "display": "0.37%"
   },
   "nav": {
@@ -103,6 +119,30 @@
    "basis": null,
    "source": "s1",
    "display": "₹178.08"
+  },
+  "ter": {
+   "value": 0.25,
+   "unit": "pct2",
+   "period": "a year, as of 6 Nov 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "0.25%"
+  },
+  "mter": {
+   "value": 0.3,
+   "unit": "pct2",
+   "period": "a year, median of Nifty 50 index funds, Direct plans",
+   "basis": null,
+   "source": "s2",
+   "display": "0.30%"
+  },
+  "top10": {
+   "value": 54.7,
+   "unit": "pct",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "54.7%"
   },
   "k10": {
    "value": 10000,
@@ -117,7 +157,7 @@
    "unit": "pct2",
    "period": "share of the fund, 30 Nov 2026",
    "basis": null,
-   "source": "s5",
+   "source": "s6",
    "display": "11.09%"
   },
   "h2": {
@@ -125,7 +165,7 @@
    "unit": "pct2",
    "period": "share of the fund, 30 Nov 2026",
    "basis": null,
-   "source": "s5",
+   "source": "s6",
    "display": "10.00%"
   },
   "h3": {
@@ -133,7 +173,7 @@
    "unit": "pct2",
    "period": "share of the fund, 30 Nov 2026",
    "basis": null,
-   "source": "s5",
+   "source": "s6",
    "display": "7.66%"
   },
   "h4": {
@@ -141,7 +181,7 @@
    "unit": "pct2",
    "period": "share of the fund, 30 Nov 2026",
    "basis": null,
-   "source": "s5",
+   "source": "s6",
    "display": "5.40%"
   },
   "h5": {
@@ -149,7 +189,7 @@
    "unit": "pct2",
    "period": "share of the fund, 30 Nov 2026",
    "basis": null,
-   "source": "s5",
+   "source": "s6",
    "display": "4.07%"
   },
   "h6": {
@@ -157,7 +197,7 @@
    "unit": "pct2",
    "period": "share of the fund, 30 Nov 2026",
    "basis": null,
-   "source": "s5",
+   "source": "s6",
    "display": "3.98%"
   },
   "h7": {
@@ -165,7 +205,7 @@
    "unit": "pct2",
    "period": "share of the fund, 30 Nov 2026",
    "basis": null,
-   "source": "s5",
+   "source": "s6",
    "display": "3.46%"
   },
   "h8": {
@@ -173,7 +213,7 @@
    "unit": "pct2",
    "period": "share of the fund, 30 Nov 2026",
    "basis": null,
-   "source": "s5",
+   "source": "s6",
    "display": "3.31%"
   },
   "h9": {
@@ -181,7 +221,7 @@
    "unit": "pct2",
    "period": "share of the fund, 30 Nov 2026",
    "basis": null,
-   "source": "s5",
+   "source": "s6",
    "display": "3.12%"
   },
   "h10": {
@@ -189,7 +229,7 @@
    "unit": "pct2",
    "period": "share of the fund, 30 Nov 2026",
    "basis": null,
-   "source": "s5",
+   "source": "s6",
    "display": "2.59%"
   },
   "hcount": {
@@ -197,32 +237,16 @@
    "unit": "count",
    "period": "holdings without cash, 30 Nov 2026",
    "basis": null,
-   "source": "s5",
+   "source": "s6",
    "display": "51"
   },
-  "top10": {
-   "value": 54.7,
-   "unit": "pct",
-   "period": "share of the fund, 30 Nov 2026",
+  "nshares": {
+   "value": 50,
+   "unit": "count",
+   "period": "shares held, 30 Nov 2026",
    "basis": null,
-   "source": "s5",
-   "display": "54.7%"
-  },
-  "ter": {
-   "value": 0.25,
-   "unit": "pct2",
-   "period": "a year, as of 6 Nov 2026",
-   "basis": null,
-   "source": "s4",
-   "display": "0.25%"
-  },
-  "mter": {
-   "value": 0.3,
-   "unit": "pct2",
-   "period": "a year, median of Nifty 50 index funds, Direct plans",
-   "basis": null,
-   "source": "s2",
-   "display": "0.30%"
+   "source": "s6",
+   "display": "50"
   },
   "lump": {
    "value": 100000,
@@ -289,30 +313,30 @@
    "display": "₹29,285 crore",
    "short": "29,285"
   },
-  "aumrank": {
-   "value": "1st of 371",
-   "unit": "text",
-   "period": "by size, Direct plans",
+  "aumof": {
+   "value": 371,
+   "unit": "count",
+   "period": "index funds, Direct plans",
    "basis": null,
    "source": "s2",
-   "display": "1st of 371"
+   "display": "371"
   }
  },
  "blocks": [
   {
    "kind": "verdict",
-   "text": "UTI Nifty 50 Index Fund returned {r5y} a year over five years to 24 Dec 2026, about level with the median Nifty 50 index fund ({m5y}), and about level with it over the last year: {r1y} against {m1y}.",
+   "text": "UTI Nifty 50 Index Fund returned {r5y} a year over five years and {r1y} over the last year, to 24 Dec 2026, in line with the median Nifty 50 index fund over one year and five.",
    "sources": [
-    "s1",
-    "s2"
+    "s1"
    ]
   },
   {
    "kind": "scope",
-   "text": "Direct plan, Growth option. NAV {nav}. Compared with other Nifty 50 index funds, Direct plans, not with every index fund. The Regular plan returns less, because it costs more: {terreg} a year.",
+   "text": "Direct plan, Growth option. NAV {nav}. Compared with other Nifty 50 index funds, Direct plans, not with every index fund. Benchmark: {bench}. Risk level {risk}, by the fund house. The Regular plan returns less, because it costs more: {terreg} a year.",
    "sources": [
     "s1",
-    "s4"
+    "s4",
+    "s5"
    ]
   },
   {
@@ -417,6 +441,24 @@
    ]
   },
   {
+   "kind": "points",
+   "title": "What stands out",
+   "items": [
+    {
+     "claim": "It costs {ter} a year; the median costs {mter}.",
+     "meaning": "The median Nifty 50 index fund, Direct plans."
+    },
+    {
+     "claim": "Its ten largest holdings are {top10} of the fund."
+    }
+   ],
+   "sources": [
+    "s2",
+    "s5",
+    "s6"
+   ]
+  },
+  {
    "kind": "chart",
    "title": "What {k10} put in five years ago is worth now",
    "form": "line",
@@ -483,7 +525,7 @@
     "Sep 2026",
     "Oct 2026",
     "Nov 2026",
-    "Dec 2026"
+    "24 Dec 2026"
    ],
    "series": [
     {
@@ -562,7 +604,7 @@
   },
   {
    "kind": "table",
-   "title": "What it holds: the largest of its {hcount} holdings, 30 Nov 2026",
+   "title": "What it holds: the largest of its {hcount} holdings, {nshares} of them shares, 30 Nov 2026",
    "columns": [
     {
      "key": "name",
@@ -721,12 +763,44 @@
    ],
    "note": "The ten largest are {top10} of the fund.",
    "sources": [
-    "s5"
+    "s6"
+   ]
+  },
+  {
+   "kind": "chart",
+   "title": "Its largest sectors, 30 Nov 2026",
+   "form": "bar",
+   "unit": "pct",
+   "x": [
+    "Financial Services",
+    "Oil, Gas & Consumable Fuels",
+    "Information Technology",
+    "Automobile and Auto Components",
+    "Fast Moving Consumer Goods",
+    "Telecommunication"
+   ],
+   "series": [
+    {
+     "name": "Share of the fund",
+     "values": [
+      39.2,
+      9.2,
+      7.9,
+      6.4,
+      5.5,
+      5.4
+     ]
+    }
+   ],
+   "source": "s6",
+   "sources": [
+    "s6"
    ]
   },
   {
    "kind": "table",
    "title": "What costs take from {lump} in 20 years, at a made-up {gross} a year before costs",
+   "note": "Costs as of 6 Nov 2026, from AMFI's expense ratio file.",
    "columns": [
     {
      "key": "what",
@@ -805,7 +879,7 @@
    ],
    "sources": [
     "s2",
-    "s4"
+    "s5"
    ]
   },
   {
@@ -817,7 +891,7 @@
      "meaning": "The fund house's scheme page names it."
     },
     {
-     "claim": "It manages {aum}, the largest of the index funds ({aumrank}).",
+     "claim": "It manages {aum}, the largest of {aumof} index funds.",
      "meaning": "A quarterly average to 30 Sep 2026, all plans together."
     }
    ],
@@ -829,8 +903,7 @@
    "kind": "howtoread",
    "text": "Returns over three years or more are yearly rates. The median fund is the middle one of its group: half did better, half worse. Past returns don't tell what comes next.",
    "sources": [
-    "s1",
-    "s2"
+    "s1"
    ]
   },
   {
@@ -856,12 +929,18 @@
     },
     {
      "id": "s4",
+     "name": "AMFI fund performance (amfiindia.com/otherdata/fund-performance)",
+     "link": "https://www.amfiindia.com/otherdata/fund-performance",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "s5",
      "name": "AMFI expense ratio (TER) file",
      "link": "/funds/120716",
      "date": "2026-11-06"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "name": "UTI Mutual Fund, monthly portfolio disclosure",
      "link": "https://d3ce1o48hc5oli.cloudfront.net/utimf-job/portfolio/monthly-schemewise/NI_November_2026.xlsx",
      "date": "2026-11-30"
@@ -875,10 +954,7 @@
      "text": "What are UTI Nifty 50 Index Fund's top 10 holdings?"
     },
     {
-     "text": "How did UTI Nifty 50 Index Fund do in market falls?"
-    },
-    {
-     "text": "What does UTI Nifty 50 Index Fund cost over 20 years?"
+     "text": "What is the expense ratio of UTI Nifty 50 Index Fund?"
     }
    ]
   }

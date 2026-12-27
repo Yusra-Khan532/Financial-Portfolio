@@ -34,8 +34,9 @@ class GW:
                     return {"unavailable": "The fund house's monthly portfolio disclosure is not loaded yet."}
                 raise RuntimeError("not read")
             return copy.deepcopy(got)
-        if path == "/api/mf/search":
-            return copy.deepcopy(self.fx["search"].get(p["q"], {"items": []}))
+        if path == "/api/mf/search":                       # a name as the member writes it: the same words, "Fund" or not
+            key = next((k for k in self.fx["search"] if set(F._tokens(k)) == set(F._tokens(p["q"]))), None)
+            return copy.deepcopy(self.fx["search"][key]) if key else {"items": []}
         if path == "/api/mf":
             if p.get("tags") == "i_nifty50":
                 return {"items": copy.deepcopy(self.fx["nifty50"]), "peers": self.fx["peers"]}
@@ -154,8 +155,18 @@ def test_one_fund():
     assert "| 10 years, a year | 18.0% | not worked out | no rank |" in text
     assert "The Regular plan returns less, because it costs more: 1.29% a year." in text
     assert "| Median flexi cap fund | 0.96% |" in text and "made-up 10% a year" in text           # the category's median cost, not a round 1%
-    assert "this fund fell about 44% as much" in text                                         # down capture in plain words, its base named
-    assert "Nifty 500 TRI" in text and "best" not in text.lower()
+    assert "It fell about 44% as much as the median. In the months the median flexi cap fund fell, over three years." in text   # its base named
+    assert "In market falls: fell less than similar funds" in text and "Nothing in FinLit's figures" not in text            # one side only: plain points
+    assert "On 30 Nov 2026, 11.5% of the fund was outside shares." in text
+    kinds = [b["kind"] for b in doc["blocks"]]
+    assert kinds[:4] == ["verdict", "scope", "table", "points"] and doc["blocks"][3]["title"] == "What stands out" and len(doc["blocks"][3]["items"]) <= 3
+    charts = [b["title"] for b in doc["blocks"] if b["kind"] == "chart"]
+    assert charts == ["What {k10} put in five years ago is worth now", "Its largest sectors, 30 Nov 2026", "What its money is in, 30 Nov 2026"]
+    growth = next(b for b in doc["blocks"] if b["kind"] == "chart")
+    assert growth["x"][0] == "24 Dec 2021" and growth["x"][-1] == "24 Dec 2026"
+    assert "102 holdings, 56 of them shares" in text and "Costs as of 8 Nov 2026" in text and "the largest of 40 flexi cap funds" in text
+    assert "Why it trailed similar funds over the last year: FinLit doesn't hold the fund house's own explanation." in text
+    assert "Benchmark: Nifty 500 TRI. Risk level Very High, by the fund house." in text and "best" not in text.lower()
     hold = next(b for b in doc["blocks"] if b["kind"] == "table" and b["title"].startswith("What it holds"))
     assert len(hold["rows"]) == 10 and [bool(r.get("detail")) for r in hold["rows"]] == [False] * 6 + [True] * 4
     src = next(b for b in doc["blocks"] if b["kind"] == "sources")["items"]
@@ -192,8 +203,10 @@ def test_managers_when_held_say_what_finlit_cannot():
     fx = copy.deepcopy(FX)
     fx["facts"]["122639"]["facts"]["managers"] = {"value": ["Rajeev Thakkar", "Raunak Onkar"], "source": "PPFAS scheme page", "sourceUrl": "https://amc.ppfas.com/"}
     _, text = run("Has the fund manager of Parag Parikh Flexi Cap changed recently?", gw=GW(fx))
-    assert "is managed today by Rajeev Thakkar, Raunak Onkar" in text
-    assert "not when each one started, so it can't say whether that changed" in text
+    assert text.startswith("Rajeev Thakkar and Raunak Onkar manage Parag Parikh Flexi Cap Fund, by the fund house's page.")
+    _, text = run("Has the fund manager of Mirae Asset Large Cap Fund changed recently?")                   # as stored: read from Mirae's own page
+    assert text.startswith("Gaurav Misra, Neelesh Surana and Gaurav Khandelwal manage Mirae Asset Large Cap Fund, by the fund house's page read on 25 Nov 2026.")
+    assert "FinLit doesn't hold when they took over, so it can't say whether that changed" in text
 
 
 def test_overlap_by_the_one_rule():
@@ -222,24 +235,40 @@ def test_overlap_not_known_when_a_fund_names_its_shares_without_isin():
 
 def test_who_holds_a_stock():
     rows = [{"pct": 11.09, "as_of": "2026-11-30", "code": 120716, "name": "UTI Nifty 50 Index Fund", "category": "Other Scheme - Index Funds"},
+            {"pct": 9.72, "as_of": "2026-11-30", "code": 120503, "name": "UTI - Large Cap Fund", "category": "Equity Scheme - Large Cap Fund"},
             {"pct": 8.59, "as_of": "2026-11-30", "code": 122639, "name": "Parag Parikh Flexi Cap Fund", "category": "Equity Scheme - Flexi Cap Fund"},
             {"pct": 1.19, "as_of": "2026-11-30", "code": 119574, "name": "SBI Arbitrage Fund", "category": "Hybrid Scheme - Arbitrage Fund"}]
-    doc = D.with_sources(F.holders_from("HDFCBANK", rows, 3, FX["excluded"]))
+    funds = [{"amc": "HDFC Mutual Fund", "aum": 900000, "asof": None}, {"amc": "SBI Mutual Fund", "aum": 1200000, "asof": "2026-11-30"},
+             {"amc": "UTI Mutual Fund", "aum": 400000, "asof": "2026-11-30"}, {"amc": "Kotak Mahindra Mutual Fund", "aum": 600000, "asof": "2026-09-30"},
+             {"amc": "PPFAS Mutual Fund", "aum": 160000, "asof": "2026-10-31"}]
+    missing = F.houses_missing(funds)
+    assert missing == ([("HDFC", 900000.0), ("Kotak Mahindra", 600000.0)], True, "November or October 2026")
+    doc = D.with_sources(F.holders_from("HDFCBANK", "HDFC Bank", rows, 4, missing))
     assert D.validate(doc) == []
     text = D.to_text(doc)
-    assert text.startswith("3 fund families hold HDFCBANK in their latest portfolios. UTI Nifty 50 Index Fund holds the most of its own fund, 11.09%.")
-    assert "arbitrage fund buys a stock and sells its future" in text and "Zerodha" in text
-    assert F.holders_from("HDFCBANK", rows[:1], 1, []) is None
+    assert text.startswith("Among the funds whose portfolios FinLit holds, 4 funds hold HDFC Bank in their latest portfolios. "
+                           "UTI Nifty 50 Index Fund holds the most of its own fund, 11.09%.")
+    assert "| UTI Large Cap Fund | 9.72% |" in text and "HDFCBANK" not in text and "famil" not in text
+    assert "doesn't hold for November or October 2026 are not counted, largest first: HDFC and Kotak Mahindra." in text
+    assert "arbitrage fund buys a stock and sells its future" in text
+    alone = F.holders_from("HDFCBANK", "HDFC Bank", rows, 4, ([], False, ""))
+    assert D.to_text(alone).startswith("4 funds hold HDFC Bank")                          # no large house missing: no "Among ..."
+    assert F.holders_from("HDFCBANK", "HDFC Bank", rows[:1], 1, missing) is None
+    many = F.houses_missing([{"amc": f"House {i} Mutual Fund", "aum": 100 - i, "asof": None if i else "2026-11-30"} for i in range(10)])
+    assert F.named_list([h for h, _ in many[0]]) == "House 1, House 2, House 3, House 4, House 5, House 6 and 3 more"
 
 
 def test_etf_price_against_nav():
     doc, text = run("Why is Nifty BeES trading at a premium to its NAV?")
-    assert text.startswith("Nippon India ETF Nifty 50 BeES closed at ₹288.53, about at its NAV of ₹288.53, both of 24 Dec 2026.")
+    assert text.startswith("Nippon India ETF Nifty 50 BeES wasn't at a premium on 24 Dec 2026: it closed at ₹288.53, about at its NAV of ₹288.53.")
     fx = copy.deepcopy(FX)
     e = fx["etf"]["NIFTYBEES"]
     e["price"], e["nav"]["premium"], e["nav"]["date"] = 295.0, 2.24, "2026-12-23"
     _, text = run("Why is Nifty BeES trading at a premium to its NAV?", gw=GW(fx))
-    assert "2.24% above its NAV" in text and "These are not of the same day: the close is of 24 Dec 2026, the NAV of 23 Dec 2026." in text
+    assert text.startswith("Nippon India ETF Nifty 50 BeES was at a premium on 24 Dec 2026 (its NAV is of 23 Dec 2026): it closed at ₹295.00, 2.24% above its NAV of ₹288.53.")
+    assert "The close and the NAV are not of the same day." in text
+    _, text = run("Is Nifty BeES trading at a discount to its NAV?", gw=GW(fx))
+    assert text.startswith("Nippon India ETF Nifty 50 BeES wasn't at a discount on 24 Dec 2026 (its NAV is of 23 Dec 2026)")
     e["nav"]["held"] = True
     _, text = run("Why is Nifty BeES trading at a premium to its NAV?", gw=GW(fx))
     assert "being checked before FinLit shows it" in text
@@ -281,3 +310,85 @@ def test_the_answer_door_sends_the_fund_document_before_any_company_route(monkey
     doc = asyncio.run(answersend.build(GW(), "How has Parag Parikh Flexi Cap done?"))
     assert doc["subject"]["id"] == "122639" and D.validate(doc) == []
     assert asyncio.run(answersend.build(GW(), "Compare Parag Parikh Flexi Cap and HDFC Flexi Cap on returns, risk and cost.")) is None
+
+
+def test_falls_about_the_same_take_no_side():
+    """Mirae fell 101% as much and −15.3% against −15.1%: about the same, on neither side (the coordinator, 3)."""
+    doc, text = run("Tell me about Mirae Asset Large Cap Fund")
+    assert "In market falls: about the same as similar funds" in text and "Fell more" not in text
+    assert not any(b["kind"] == "twosides" for b in doc["blocks"])
+    assert "In falls it fell" not in text                                                        # nothing stands out in falls
+    assert "The Regular plan returns less, because it costs more: 1.68% a year." in text
+
+
+def test_an_index_fund_in_line_with_its_median():
+    _, text = run("How has UTI Nifty 50 Index Fund done?")
+    assert text.split("\n\n")[0] == ("UTI Nifty 50 Index Fund returned 9.3% a year over five years and −2.5% over the last year, to 24 Dec 2026, "
+                                      "in line with the median Nifty 50 index fund over one year and five.")
+    assert "the largest of 371 index funds" in text and "doesn't hold the fund house's own explanation" not in text
+
+
+def test_overlap_says_what_it_means():
+    doc, text = run("How much do Parag Parikh Flexi Cap and UTI Nifty 50 Index Fund overlap?")
+    assert text.split("\n\n")[0].endswith("(30 Nov 2026 portfolios), so about two-fifths of each fund is the same stocks.")
+    assert "never by name" not in next(b["text"] for b in doc["blocks"] if b["kind"] == "scope")
+    assert [F.fraction(p) for p in (10, 22, 26, 34, 41, 52, 64, 90)] == ["a tenth", "a fifth", "a quarter", "a third", "two-fifths", "half", "two-thirds", "nine-tenths"]
+
+
+def test_names_as_a_reader_writes_them():
+    assert F.tidy("UTI - Large Cap Fund") == "UTI Large Cap Fund"
+    assert F.tidy("ICICI Prudential Large Cap Fund (erstwhile Bluechip Fund)") == "ICICI Prudential Large Cap Fund"
+    assert F.holding_name("EQ - HDFC BANK LIMITED") == "HDFC Bank Limited" and F.holding_name("EQ - STATE BANK OF INDIA") == "State Bank of India"
+
+
+QUESTIONS = ["How has Parag Parikh Flexi Cap done?", "How has UTI Nifty 50 Index Fund done?", "Tell me about Mirae Asset Large Cap Fund",
+             "What are UTI Nifty 50 Index Fund's 1, 3, 5 and 10-year returns?", "What is the expense ratio of Mirae Asset Large Cap Fund?",
+             "How has Parag Parikh Flexi Cap done in market falls compared with its category?", "Has the fund manager of Parag Parikh Flexi Cap changed recently?",
+             "Has the fund manager of Mirae Asset Large Cap Fund changed recently?",
+             "How much do Parag Parikh Flexi Cap and UTI Nifty 50 Index Fund overlap?", "Why is Nifty BeES trading at a premium to its NAV?",
+             "How liquid is Nippon India ETF Nifty BeES?"]
+
+
+@pytest.mark.parametrize("q", QUESTIONS)
+def test_every_follow_up_is_answered(q):
+    """A next question offered must come back with a document (the coordinator, 4): each is run through asked() and build()."""
+    doc, _ = run(q)
+    follow = [x["text"] for b in doc["blocks"] if b["kind"] == "followups" for x in b["items"]]
+    assert len(follow) >= 2
+    for t in follow:
+        assert F.asked(t) is not None, t
+        got = asyncio.run(F.build(GW(), None, F.asked(t), t))
+        assert got is not None and D.validate(got) == [], t
+
+
+def test_this_fund_on_its_page(monkeypatch):
+    """body.page reaches the fund answer: "this fund" on /funds/122639 is Parag Parikh Flexi Cap (the coordinator, d)."""
+    from finlit.ask import answersend
+
+    async def none(*a, **k):
+        return []
+    monkeypatch.setattr(answersend.companies, "named_in", none)
+    doc = asyncio.run(answersend.build(GW(), "How has this fund done in market falls?", page="/funds/122639"))
+    assert doc["subject"]["id"] == "122639" and D.validate(doc) == []
+
+
+OPEN = re.compile(r"^/api/mf(?:/search|/\d+(?:/portfolio|/facts)?)?$|^/api/etf/[A-Z0-9&-]+$")
+
+
+@pytest.mark.parametrize("tier", ["basic", "gold", "platinum", "all"])
+@pytest.mark.parametrize("q", QUESTIONS)
+def test_every_plan_gets_the_same_fund_document(q, tier, monkeypatch):
+    """The plan test, as the other types have it. Every figure a fund answer shows is open to every member on the fund and ETF pages today
+    (/funds/<code> takes down capture from the fund list when the Gold score is locked); the only Gold part of those pages, the Mutual Fund
+    Score, is never read. So a Free and a Platinum member get the same document, with no line on what the plan leaves out."""
+    from finlit.ask import answersend
+
+    async def none(*a, **k):
+        return []
+    monkeypatch.setattr(answersend.companies, "named_in", none)
+    gw = GW()
+    doc = asyncio.run(answersend.build(gw, q, tier=tier))
+    free = asyncio.run(answersend.build(GW(), q, tier="basic"))
+    assert doc == free and not any(b["kind"] == "plan" for b in doc["blocks"])
+    assert all(OPEN.match(path) for path, _ in gw.reads), [p for p, _ in gw.reads if not OPEN.match(p)]
+    assert not any(p.get("sort") == "score" or any(k.startswith("score") for k in p) for _, p in gw.reads)

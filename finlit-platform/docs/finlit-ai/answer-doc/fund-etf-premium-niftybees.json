@@ -28,7 +28,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Nippon India ETF Nifty 50 BeES closed at {price}, about at its NAV of {enav}, both of 24 Dec 2026.",
+   "text": "Nippon India ETF Nifty 50 BeES wasn't at a premium on 24 Dec 2026: it closed at {price}, about at its NAV of {enav}.",
    "sources": [
     "s1",
     "s2"
@@ -71,10 +71,7 @@
      "text": "How liquid is Nippon India ETF Nifty 50 BeES?"
     },
     {
-     "text": "What is in Nippon India ETF Nifty 50 BeES?"
-    },
-    {
-     "text": "What is the difference between an ETF and an index fund?"
+     "text": "Is Nippon India ETF Nifty 50 BeES trading at a discount to its NAV?"
     }
    ]
   }

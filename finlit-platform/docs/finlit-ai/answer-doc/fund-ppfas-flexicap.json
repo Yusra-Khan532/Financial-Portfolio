@@ -136,12 +136,28 @@
    "source": "s3",
    "display": "18.0%"
   },
+  "bench": {
+   "value": "Nifty 500 TRI",
+   "unit": "text",
+   "period": "benchmark",
+   "basis": null,
+   "source": "s4",
+   "display": "Nifty 500 TRI"
+  },
+  "risk": {
+   "value": "Very High",
+   "unit": "text",
+   "period": "risk-o-meter level",
+   "basis": null,
+   "source": "s4",
+   "display": "Very High"
+  },
   "terreg": {
    "value": 1.29,
    "unit": "pct2",
    "period": "a year, Regular plan, as of 8 Nov 2026",
    "basis": null,
-   "source": "s4",
+   "source": "s5",
    "display": "1.29%"
   },
   "nav": {
@@ -151,6 +167,62 @@
    "basis": null,
    "source": "s1",
    "display": "₹95.64"
+  },
+  "gap1abs": {
+   "value": 4.6,
+   "unit": "pp",
+   "period": "1 year to 24 Dec 2026, against the median",
+   "basis": null,
+   "source": "s2",
+   "display": "4.6 percentage points"
+  },
+  "dcap": {
+   "value": 44,
+   "unit": "pctn",
+   "period": "the last 3 years, months the category median fell",
+   "basis": null,
+   "source": "s2",
+   "display": "44%"
+  },
+  "fall3y": {
+   "value": -9.97,
+   "unit": "pct",
+   "period": "largest fall, month-end NAVs, the last 3 years",
+   "basis": null,
+   "source": "s1",
+   "display": "−10.0%"
+  },
+  "mfall": {
+   "value": -16.62,
+   "unit": "pct",
+   "period": "largest fall, median of flexi cap funds, the last 3 years",
+   "basis": null,
+   "source": "s2",
+   "display": "−16.6%"
+  },
+  "ter": {
+   "value": 0.68,
+   "unit": "pct2",
+   "period": "a year, as of 8 Nov 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "0.68%"
+  },
+  "mter": {
+   "value": 0.96,
+   "unit": "pct2",
+   "period": "a year, median of flexi cap funds, Direct plans",
+   "basis": null,
+   "source": "s2",
+   "display": "0.96%"
+  },
+  "outside": {
+   "value": 11.5,
+   "unit": "pct",
+   "period": "outside shares, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "11.5%"
   },
   "k10": {
    "value": 10000,
@@ -165,7 +237,7 @@
    "unit": "pct2",
    "period": "share of the fund, 30 Nov 2026",
    "basis": null,
-   "source": "s5",
+   "source": "s6",
    "display": "8.59%"
   },
   "h2": {
@@ -173,7 +245,7 @@
    "unit": "pct2",
    "period": "share of the fund, 30 Nov 2026",
    "basis": null,
-   "source": "s5",
+   "source": "s6",
    "display": "6.00%"
   },
   "h3": {
@@ -181,7 +253,7 @@
    "unit": "pct2",
    "period": "share of the fund, 30 Nov 2026",
    "basis": null,
-   "source": "s5",
+   "source": "s6",
    "display": "5.83%"
   },
   "h4": {
@@ -189,7 +261,7 @@
    "unit": "pct2",
    "period": "share of the fund, 30 Nov 2026",
    "basis": null,
-   "source": "s5",
+   "source": "s6",
    "display": "5.40%"
   },
   "h5": {
@@ -197,7 +269,7 @@
    "unit": "pct2",
    "period": "share of the fund, 30 Nov 2026",
    "basis": null,
-   "source": "s5",
+   "source": "s6",
    "display": "5.19%"
   },
   "h6": {
@@ -205,7 +277,7 @@
    "unit": "pct2",
    "period": "share of the fund, 30 Nov 2026",
    "basis": null,
-   "source": "s5",
+   "source": "s6",
    "display": "4.97%"
   },
   "h7": {
@@ -213,7 +285,7 @@
    "unit": "pct2",
    "period": "share of the fund, 30 Nov 2026",
    "basis": null,
-   "source": "s5",
+   "source": "s6",
    "display": "4.90%"
   },
   "h8": {
@@ -221,7 +293,7 @@
    "unit": "pct2",
    "period": "share of the fund, 30 Nov 2026",
    "basis": null,
-   "source": "s5",
+   "source": "s6",
    "display": "4.36%"
   },
   "h9": {
@@ -229,7 +301,7 @@
    "unit": "pct2",
    "period": "share of the fund, 30 Nov 2026",
    "basis": null,
-   "source": "s5",
+   "source": "s6",
    "display": "4.14%"
   },
   "h10": {
@@ -237,7 +309,7 @@
    "unit": "pct2",
    "period": "share of the fund, 30 Nov 2026",
    "basis": null,
-   "source": "s5",
+   "source": "s6",
    "display": "3.87%"
   },
   "hcount": {
@@ -245,7 +317,7 @@
    "unit": "count",
    "period": "holdings without cash, 30 Nov 2026",
    "basis": null,
-   "source": "s5",
+   "source": "s6",
    "display": "102"
   },
   "top10": {
@@ -253,24 +325,16 @@
    "unit": "pct",
    "period": "share of the fund, 30 Nov 2026",
    "basis": null,
-   "source": "s5",
+   "source": "s6",
    "display": "53.2%"
   },
-  "ter": {
-   "value": 0.68,
-   "unit": "pct2",
-   "period": "a year, as of 8 Nov 2026",
+  "nshares": {
+   "value": 56,
+   "unit": "count",
+   "period": "shares held, 30 Nov 2026",
    "basis": null,
-   "source": "s4",
-   "display": "0.68%"
-  },
-  "mter": {
-   "value": 0.96,
-   "unit": "pct2",
-   "period": "a year, median of flexi cap funds, Direct plans",
-   "basis": null,
-   "source": "s2",
-   "display": "0.96%"
+   "source": "s6",
+   "display": "56"
   },
   "lump": {
    "value": 100000,
@@ -353,45 +417,13 @@
    "display": "₹1,47,064 crore",
    "short": "1,47,064"
   },
-  "aumrank": {
-   "value": "1st of 40",
-   "unit": "text",
-   "period": "by size, Direct plans",
+  "aumof": {
+   "value": 40,
+   "unit": "count",
+   "period": "flexi cap funds, Direct plans",
    "basis": null,
    "source": "s2",
-   "display": "1st of 40"
-  },
-  "dcap": {
-   "value": 44,
-   "unit": "pctn",
-   "period": "the last 3 years, months the category median fell",
-   "basis": null,
-   "source": "s2",
-   "display": "44%"
-  },
-  "fall3y": {
-   "value": -9.97,
-   "unit": "pct",
-   "period": "largest fall, month-end NAVs, the last 3 years",
-   "basis": null,
-   "source": "s1",
-   "display": "−10.0%"
-  },
-  "mfall": {
-   "value": -16.62,
-   "unit": "pct",
-   "period": "largest fall, median of flexi cap funds, the last 3 years",
-   "basis": null,
-   "source": "s2",
-   "display": "−16.6%"
-  },
-  "bench": {
-   "value": "Nifty 500 TRI",
-   "unit": "text",
-   "period": "benchmark",
-   "basis": null,
-   "source": "s6",
-   "display": "Nifty 500 TRI"
+   "display": "40"
   }
  },
  "blocks": [
@@ -405,10 +437,11 @@
   },
   {
    "kind": "scope",
-   "text": "Direct plan, Growth option. NAV {nav}. Compared with other flexi cap funds, Direct plans. The Regular plan returns less, because it costs more: {terreg} a year.",
+   "text": "Direct plan, Growth option. NAV {nav}. Compared with other flexi cap funds, Direct plans. Benchmark: {bench}. Risk level {risk}, by the fund house. The Regular plan returns less, because it costs more: {terreg} a year.",
    "sources": [
     "s1",
-    "s4"
+    "s4",
+    "s5"
    ]
   },
   {
@@ -513,6 +546,28 @@
    ]
   },
   {
+   "kind": "points",
+   "title": "What stands out",
+   "items": [
+    {
+     "claim": "Over the last year it was {gap1abs} behind the median.",
+     "meaning": "Over five years it was about level with the median flexi cap fund."
+    },
+    {
+     "claim": "In falls it fell about {dcap} as much as the median.",
+     "meaning": "The months the median flexi cap fund fell, over three years."
+    },
+    {
+     "claim": "It costs {ter} a year; the median costs {mter}.",
+     "meaning": "The median flexi cap fund, Direct plans."
+    }
+   ],
+   "sources": [
+    "s2",
+    "s5"
+   ]
+  },
+  {
    "kind": "chart",
    "title": "What {k10} put in five years ago is worth now",
    "form": "line",
@@ -579,7 +634,7 @@
     "Sep 2026",
     "Oct 2026",
     "Nov 2026",
-    "Dec 2026"
+    "24 Dec 2026"
    ],
    "series": [
     {
@@ -658,7 +713,7 @@
   },
   {
    "kind": "table",
-   "title": "What it holds: the largest of its {hcount} holdings, 30 Nov 2026",
+   "title": "What it holds: the largest of its {hcount} holdings, {nshares} of them shares, 30 Nov 2026",
    "columns": [
     {
      "key": "name",
@@ -817,12 +872,73 @@
    ],
    "note": "The ten largest are {top10} of the fund.",
    "sources": [
-    "s5"
+    "s6"
+   ]
+  },
+  {
+   "kind": "chart",
+   "title": "Its largest sectors, 30 Nov 2026",
+   "form": "bar",
+   "unit": "pct",
+   "x": [
+    "Financial Services",
+    "Information Technology",
+    "Listed abroad",
+    "Oil, Gas & Consumable Fuels",
+    "Automobile and Auto Components",
+    "Fast Moving Consumer Goods"
+   ],
+   "series": [
+    {
+     "name": "Share of the fund",
+     "values": [
+      29.0,
+      10.1,
+      9.4,
+      7.8,
+      7.3,
+      7.0
+     ]
+    }
+   ],
+   "source": "s6",
+   "sources": [
+    "s6"
+   ]
+  },
+  {
+   "kind": "chart",
+   "title": "What its money is in, 30 Nov 2026",
+   "form": "bar",
+   "unit": "pct",
+   "x": [
+    "Indian shares",
+    "Shares abroad",
+    "Debt and deposits",
+    "Cash",
+    "Other"
+   ],
+   "series": [
+    {
+     "name": "Share of the fund",
+     "values": [
+      79.1,
+      9.4,
+      3.0,
+      2.7,
+      5.8
+     ]
+    }
+   ],
+   "source": "s6",
+   "sources": [
+    "s6"
    ]
   },
   {
    "kind": "table",
    "title": "What costs take from {lump} in 20 years, at a made-up {gross} a year before costs",
+   "note": "Costs as of 8 Nov 2026, from AMFI's expense ratio file.",
    "columns": [
     {
      "key": "what",
@@ -901,7 +1017,7 @@
    ],
    "sources": [
     "s2",
-    "s4"
+    "s5"
    ]
   },
   {
@@ -913,7 +1029,7 @@
      "meaning": "The fund house's terms set the steps; after that none is charged."
     },
     {
-     "claim": "It manages {aum}, the largest of the flexi cap funds ({aumrank}).",
+     "claim": "It manages {aum}, the largest of {aumof} flexi cap funds.",
      "meaning": "A quarterly average to 30 Sep 2026, all plans together."
     }
    ],
@@ -922,32 +1038,30 @@
    ]
   },
   {
-   "kind": "twosides",
-   "title": "In market falls",
-   "left": {
-    "title": "Fell less than similar funds",
-    "points": [
-     "In the months the median flexi cap fund fell, over three years, this fund fell about {dcap} as much.",
-     "Its largest fall over three years was {fall3y}, against {mfall} for the median flexi cap fund."
-    ]
-   },
-   "right": {
-    "title": "Fell more than similar funds",
-    "points": [],
-    "emptyWhy": "Nothing in FinLit's figures on falls puts it on this side."
-   },
+   "kind": "points",
+   "title": "In market falls: fell less than similar funds",
+   "items": [
+    {
+     "claim": "It fell about {dcap} as much as the median.",
+     "meaning": "In the months the median flexi cap fund fell, over three years."
+    },
+    {
+     "claim": "Its largest fall over three years was {fall3y}.",
+     "meaning": "The median flexi cap fund's was {mfall}."
+    },
+    {
+     "claim": "On 30 Nov 2026, {outside} of the fund was outside shares."
+    }
+   ],
    "sources": [
     "s1",
-    "s2"
-   ],
-   "claims": false
+    "s2",
+    "s6"
+   ]
   },
   {
    "kind": "nothold",
-   "text": "Its benchmark's returns: FinLit names the benchmark, {bench}, but doesn't hold that index's total-return series, so the comparison is with similar funds.",
-   "sources": [
-    "s6"
-   ]
+   "text": "Why it trailed similar funds over the last year: FinLit doesn't hold the fund house's own explanation. Its benchmark's returns: FinLit doesn't hold the benchmark's total-return series, so the comparison is with similar funds."
   },
   {
    "kind": "howtoread",
@@ -980,21 +1094,21 @@
     },
     {
      "id": "s4",
+     "name": "AMFI fund performance (amfiindia.com/otherdata/fund-performance)",
+     "link": "https://www.amfiindia.com/otherdata/fund-performance",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "s5",
      "name": "AMFI expense ratio (TER) file",
      "link": "/funds/122639",
      "date": "2026-11-08"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "name": "PPFAS Mutual Fund, monthly portfolio disclosure",
      "link": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_November_30_2026.xls",
      "date": "2026-11-30"
-    },
-    {
-     "id": "s6",
-     "name": "AMFI fund performance (amfiindia.com/otherdata/fund-performance)",
-     "link": "https://www.amfiindia.com/otherdata/fund-performance",
-     "date": "2026-12-23"
     }
    ]
   },
@@ -1008,7 +1122,7 @@
      "text": "How did Parag Parikh Flexi Cap Fund do in market falls?"
     },
     {
-     "text": "What does Parag Parikh Flexi Cap Fund cost over 20 years?"
+     "text": "What is the expense ratio of Parag Parikh Flexi Cap Fund?"
     }
    ]
   }

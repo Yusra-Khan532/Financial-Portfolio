@@ -8,12 +8,28 @@
  },
  "private": false,
  "cells": {
+  "bench": {
+   "value": "Nifty 100 TRI",
+   "unit": "text",
+   "period": "benchmark",
+   "basis": null,
+   "source": "s3",
+   "display": "Nifty 100 TRI"
+  },
+  "risk": {
+   "value": "Very High",
+   "unit": "text",
+   "period": "risk-o-meter level",
+   "basis": null,
+   "source": "s3",
+   "display": "Very High"
+  },
   "ter": {
    "value": 0.75,
    "unit": "pct2",
    "period": "a year, as of 6 Nov 2026",
    "basis": null,
-   "source": "s3",
+   "source": "s5",
    "display": "0.75%"
   },
   "mter": {
@@ -112,6 +128,14 @@
    "basis": null,
    "source": "s2",
    "display": "5th of 32"
+  },
+  "terreg": {
+   "value": 1.68,
+   "unit": "pct2",
+   "period": "a year, Regular plan, as of 6 Nov 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "1.68%"
   }
  },
  "blocks": [
@@ -120,16 +144,21 @@
    "text": "Mirae Asset Large Cap Fund's Direct plan costs {ter} a year; the median large cap fund's Direct plan costs {mter}.",
    "sources": [
     "s2",
-    "s3"
+    "s5"
    ]
   },
   {
    "kind": "scope",
-   "text": "Direct plan, Growth option."
+   "text": "Direct plan, Growth option. Benchmark: {bench}. Risk level {risk}, by the fund house. The Regular plan returns less, because it costs more: {terreg} a year.",
+   "sources": [
+    "s3",
+    "s5"
+   ]
   },
   {
    "kind": "table",
    "title": "What costs take from {lump} in 20 years, at a made-up {gross} a year before costs",
+   "note": "Costs as of 6 Nov 2026, from AMFI's expense ratio file.",
    "columns": [
     {
      "key": "what",
@@ -208,7 +237,7 @@
    ],
    "sources": [
     "s2",
-    "s3"
+    "s5"
    ]
   },
   {
@@ -239,6 +268,12 @@
     },
     {
      "id": "s3",
+     "name": "AMFI fund performance (amfiindia.com/otherdata/fund-performance)",
+     "link": "https://www.amfiindia.com/otherdata/fund-performance",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "s5",
      "name": "AMFI expense ratio (TER) file",
      "link": "/funds/118825",
      "date": "2026-11-06"
@@ -249,13 +284,13 @@
    "kind": "followups",
    "items": [
     {
-     "text": "How has Mirae Asset Large Cap Fund done?"
+     "text": "What are Mirae Asset Large Cap Fund's top 10 holdings?"
     },
     {
-     "text": "Is there an exit load on Mirae Asset Large Cap Fund, and when does it end?"
+     "text": "How did Mirae Asset Large Cap Fund do in market falls?"
     },
     {
-     "text": "What does Mirae Asset Large Cap Fund hold?"
+     "text": "What are Mirae Asset Large Cap Fund's 1, 3, 5 and 10-year returns?"
     }
    ]
   }

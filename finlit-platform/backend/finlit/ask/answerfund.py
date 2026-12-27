@@ -19,7 +19,7 @@ from __future__ import annotations
 import logging
 import re
 import statistics
-from datetime import date
+from datetime import date, timedelta
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from . import answerdoc as D
@@ -44,6 +44,13 @@ HOLD_ROWS, HOLD_AUTO = 10, 6    # holdings table: ten rows in Detailed, six on A
 SECTOR_BARS = 6
 SHARED_ROWS = 8
 LEVEL, WELL = 1.0, 3.0          # percentage points: closer than LEVEL is "about level with", further than WELL is "well ahead of / behind"
+IN_LINE = 0.2                   # an index fund this close to its median over one year and five is "in line with" it
+SAME_CAPTURE, SAME_FALL = 5.0, 1.0   # down capture within 5 points of 100, a largest fall within 1 point of the median's: about the same, neither side
+NO_REASON = 3.0                 # a year this far from the median: FinLit says it holds no reason
+MISSING_NAMED = 6               # houses with no portfolio held: the largest six named, then "and n more"
+TOP_HOUSES = 10                 # a house among the ten largest missing: line one says the list is of the funds FinLit holds
+FRACTIONS = ((0.1, "a tenth"), (0.2, "a fifth"), (0.25, "a quarter"), (1 / 3, "a third"), (0.4, "two-fifths"), (0.5, "half"), (0.6, "three-fifths"),
+             (2 / 3, "two-thirds"), (0.75, "three-quarters"), (0.8, "four-fifths"), (0.9, "nine-tenths"))
 
 # ------------------------------------------------------------------------------------------------ what was asked
 HOUSES = ("360 ONE", "Aditya Birla", "Angel One", "Axis", "Bajaj", "Bandhan", "Baroda", "BNP", "Canara", "Capitalmind", "DSP", "Edelweiss", "Franklin",
@@ -57,7 +64,7 @@ CATEGORY = (r"etf(?:\s+[\w&-]+){0,3}?\s+bees|fund|scheme|etf|bees|flexi ?cap|lar
             r"bluechip|equity savings|ultra short|short duration|psu|banking (?:&|and) psu|corporate bond|dynamic|fof|fund of funds")
 _BRAND = "|".join(re.escape(h) for h in sorted(HOUSES, key=len, reverse=True))
 _NAME = re.compile(rf"\b(?:{_BRAND})\b(?!\s+{COMPANY_AFTER})(?:\s+[\w&'.-]+){{0,5}}?\s+(?:{CATEGORY})\b(?:\s+(?:index fund|fund|etf|bees|plan))*", re.I)
-_BEES = re.compile(r"\b([a-z0-9]+)\s?bees\b", re.I)
+_BEES = re.compile(r"\b([a-z]+)(?:\s+\d+)?\s?bees\b", re.I)                  # "Nifty 50 BeES" and "Nifty BeES" are NIFTYBEES
 _CALC = re.compile(r"\bgrow to\b|\bat \d+(?:\.\d+)?% a year\b|\bcost me over\b|\bemi\b|\brule of 72\b|\bpresent value\b|\breal return\b|\bcagr if\b|"
                    r"\bto get back\b|\bdouble\b", re.I)
 _RANKING = re.compile(r"\bwhich (?:mutual )?funds? should\b|\bbest\b|\btop \d+ funds\b|\bwhich\b[^?]*\b(?:lowest|highest|cheapest|least|beaten)\b|"
@@ -135,7 +142,8 @@ def _tokens(name: str) -> List[str]:
 
 def tidy(name: str) -> str:
     """A fund's name as an answer writes it: without "(erstwhile ...)" and spaces cleaned."""
-    return " ".join(re.sub(r"\s*\((?:erstwhile|formerly)[^)]*\)", "", str(name or "")).split())
+    n = " ".join(re.sub(r"\s*\((?:erstwhile|formerly)[^)]*\)", "", str(name or "")).split())
+    return re.sub(r"^([A-Za-z0-9&.]+(?: [A-Za-z0-9&.]+)?) - ", r"\1 ", n)          # "UTI - Large Cap Fund" -> "UTI Large Cap Fund"
 
 
 def pick(asked_name: str, groups: Sequence[Dict[str, Any]]) -> Tuple[str, Any]:
@@ -275,8 +283,46 @@ def compared(gap: float) -> str:
     return ("well " if abs(gap) > WELL else "") + ("ahead of" if gap > 0 else "behind")
 
 
-def _say(doc: Dict[str, Any], text: str) -> int:
-    return D.words_in(text, doc["cells"])
+def fraction(pct: float) -> str:
+    """A share in words, the nearest of a tenth to nine-tenths: 41% -> "two-fifths"."""
+    return min(FRACTIONS, key=lambda f: abs(f[0] - pct / 100))[1]
+
+
+def house(amc: Any) -> str:
+    """"HDFC Mutual Fund" -> "HDFC"."""
+    return re.sub(r"\s+Mutual Fund$", "", " ".join(str(amc or "").split()), flags=re.I)
+
+
+def houses_missing(rows: Sequence[Dict[str, Any]]) -> Tuple[List[Tuple[str, float]], bool, str]:
+    """The fund houses with no portfolio held for the newest month or the one before, largest by money managed first, whether one of them is among
+    the ten largest houses, and the two months in words ("November or October 2026"). rows: one per fund {amc, aum, asof}. Pure."""
+    by: Dict[str, List[Any]] = {}
+    for r in rows:
+        h = house(r.get("amc"))
+        if not h:
+            continue
+        got = by.setdefault(h, [0.0, None])
+        got[0] += float(r.get("aum") or 0)
+        a = str(r.get("asof") or "")[:10] or None
+        got[1] = max(got[1] or "", a or "") or None
+    newest = max((v[1] for v in by.values() if v[1]), default=None)
+    if not newest:
+        return [], False, ""
+    n = date.fromisoformat(newest)
+    prev_end = date(n.year, n.month, 1) - timedelta(days=1)
+    words = f"{D.MONTHS[n.month - 1]} or {D.MONTHS[prev_end.month - 1]} {prev_end.year}" if n.year == prev_end.year else f"{D.MONTHS[n.month - 1]} {n.year} or {D.MONTHS[prev_end.month - 1]} {prev_end.year}"
+    words = words.replace("Nov ", "November ").replace("Oct ", "October ").replace("Dec ", "December ").replace("Sep ", "September ")
+    order = sorted(by.items(), key=lambda kv: -kv[1][0])
+    missing = [(h, v[0]) for h, v in order if not v[1] or v[1] < prev_end.isoformat()]
+    top = {h for h, _ in order[:TOP_HOUSES]}
+    return missing, any(h in top for h, _ in missing), words
+
+
+def named_list(names: Sequence[str], most: int = MISSING_NAMED) -> str:
+    """"A, B, C and 4 more"."""
+    if len(names) <= most:
+        return ", ".join(names[:-1]) + (" and " if len(names) > 1 else "") + names[-1] if names else ""
+    return ", ".join(names[:most]) + f" and {len(names) - most} more"
 
 
 # ------------------------------------------------------------------------------------------------ the pieces
@@ -367,8 +413,7 @@ class _Fund:
         if pts[0][0] != t[0]:
             pts.insert(0, (t[0], v[0]))
         x = [f"{D.MONTHS[int(p[0][5:7]) - 1]} {p[0][:4]}" for p in pts]
-        if len(set(x)) != len(x):                          # the first day and its month's last NAV share a month: the start day keeps it
-            x[0] = D.day(pts[0][0])
+        x[0], x[-1] = D.day(pts[0][0]), D.day(pts[-1][0])     # the first and the last point carry their day
         self.put("k10", 10000, "inr0", "made-up sum")
         return {"kind": "chart", "title": "What {k10} put in five years ago is worth now", "form": "line", "unit": "inr0", "x": x,
                 "series": [{"name": "Value", "values": [round(10000 * p[1] / v[0]) for p in pts]}], "source": self.nav_src}
@@ -407,6 +452,7 @@ class _Fund:
             rows.append({"cells": {"what": {"text": label}, "rate": {"cell": cid}, "value": {"cell": self.put(f"v{key}", v, "inr0", per)},
                                    "lost": {"cell": self.put(f"l{key}", round(base) - v, "inr0", per)}}})
         return {"kind": "table", "title": f"What costs take from {{lump}} in {COST_YEARS} years, at a made-up {{gross}} a year before costs",
+                "note": f"Costs as of {D.day(self.row.get('terDate'))}, from AMFI's expense ratio file.",
                 "columns": [{"key": "what", "label": "Fund", "type": "text", "priority": 1}, {"key": "rate", "label": "Cost a year", "type": "percent", "priority": 1},
                             {"key": "value", "label": f"Value after {COST_YEARS} years", "type": "money", "priority": 1},
                             {"key": "lost", "label": "Lost to costs", "type": "money", "priority": 2}], "rows": rows}
@@ -434,6 +480,24 @@ class _Fund:
         self.put("terreg", val, "pct2", f"a year, Regular plan, as of {D.day(reg.get('asOf'))}", self.d.source(TER_SRC, link=self.link, date=reg.get("asOf")))
         return " The Regular plan returns less, because it costs more: {terreg} a year."
 
+    def fact_cell(self, cid: str, key: str, period: str) -> Optional[str]:
+        """A fact of the fund's facts route as a text cell with its own source and day, or None when the route says it is unavailable."""
+        fact = self.facts.get(key) or {}
+        val = fact_text(fact)
+        if not val:
+            return None
+        src = self.d.source(str(fact.get("source") or FACTS_SRC), link=fact.get("sourceUrl") or self.link, date=fact.get("asOf"))
+        return self.put(cid, val, "text", period, src)
+
+    def facts_words(self) -> str:
+        """The fund's own benchmark by name and its risk-o-meter level, for the scope line, where held (the coordinator, 27 Dec 2026)."""
+        out = ""
+        if self.fact_cell("bench", "benchmark", "benchmark"):
+            out += " Benchmark: {bench}."
+        if self.fact_cell("risk", "riskometer", "risk-o-meter level"):
+            out += " Risk level {risk}, by the fund house."
+        return out
+
     def size_point(self) -> Optional[Dict[str, str]]:
         aum, rk = self.row.get("aum"), self.x.get("aumRank") or {}
         if not isinstance(aum, (int, float)):
@@ -441,7 +505,8 @@ class _Fund:
         self.put("aum", aum, "inr_cr", f"quarterly average to {D.day(self.row.get('aumAsOf'))}")
         if rk.get("rank") and rk.get("of"):
             self.put("aumrank", f"{ordinal(rk['rank'])} of {rk['of']}", "text", f"by size, {self.plan} plans")
-            return {"claim": "It manages {aum}, " + (f"the largest of the {self.size_cat} funds ({{aumrank}})." if rk["rank"] == 1 else f"{{aumrank}} by size among {self.size_cat} funds."),
+            self.put("aumof", rk["of"], "count", f"{self.size_cat} funds, {self.plan} plans")
+            return {"claim": "It manages {aum}, " + (f"the largest of {{aumof}} {self.size_cat} funds." if rk["rank"] == 1 else f"{{aumrank}} by size among {self.size_cat} funds."),
                     "meaning": f"A quarterly average to {D.day(self.row.get('aumAsOf'))}, all plans together."}
         return {"claim": "It manages {aum}, all plans together.", "meaning": f"A quarterly average to {D.day(self.row.get('aumAsOf'))}."}
 
@@ -476,7 +541,9 @@ class _Fund:
         if isinstance(summ.get("top10Pct"), (int, float)):
             self.d.put("top10", D.cell(round(summ["top10Pct"], 1), "pct", per, src))
             note = "The ten largest are {top10} of the fund."
-        out = {"kind": "table", "title": f"What it holds: the largest of its {{hcount}} holdings, {D.day(p.get('asOf'))}",
+        nsh = len(shares_of(p["holdings"], self.code))
+        self.d.put("nshares", D.cell(nsh, "count", f"shares held, {D.day(p.get('asOf'))}", src))
+        out = {"kind": "table", "title": f"What it holds: the largest of its {{hcount}} holdings, {{nshares}} of them shares, {D.day(p.get('asOf'))}",
                "columns": [{"key": "name", "label": "Holding", "type": "text", "priority": 1}, {"key": "pct", "label": "Share of the fund", "type": "percent", "priority": 1},
                            {"key": "sector", "label": "Sector", "type": "text", "priority": 2}], "rows": rows}
         return {**out, "note": note} if note else out
@@ -489,28 +556,114 @@ class _Fund:
         return {"kind": "chart", "title": f"Its largest sectors, {D.day((self.port or {}).get('asOf'))}", "form": "bar", "unit": "pct",
                 "x": [str(s.get("sector")) for s in secs], "series": [{"name": "Share of the fund", "values": [round(s["pct"], 1) for s in secs]}], "source": src}
 
+    def mix(self) -> Dict[str, float]:
+        """What the fund's money is in, as FinLit's portfolio read has it: Indian shares, shares abroad (a share line with a foreign ISIN), debt and
+        deposits, cash, other. {} when no portfolio is held."""
+        p = self.port or {}
+        split = (p.get("summary") or {}).get("assetSplit") or {}
+        if not p.get("holdings") or not isinstance(split.get("equity"), (int, float)):
+            return {}
+        keys = [(stock_key(h, self.code), h.get("pct")) for h in p["holdings"]]
+        abroad = sum(v for k, v in keys if k and not k.startswith(("IN:", "noisin:")) and isinstance(v, (int, float)) and v > 0)
+        eq = float(split["equity"])
+        return {"Indian shares": round(max(eq - abroad, 0.0), 1), "Shares abroad": round(abroad, 1), "Debt and deposits": round(float(split.get("debt") or 0), 1),
+                "Cash": round(float(split.get("cash") or 0), 1), "Other": round(float(split.get("other") or 0), 1)}
+
+    def outside(self) -> Optional[str]:
+        """The cell of the share of the fund outside shares (debt, deposits, cash, other), or None."""
+        m = self.mix()
+        if not m:
+            return None
+        src = self.hold_src()
+        return self.d.put("outside", D.cell(round(100 - m["Indian shares"] - m["Shares abroad"], 1), "pct", f"outside shares, {D.day((self.port or {}).get('asOf'))}", src))
+
+    def mix_chart(self) -> Optional[Dict[str, Any]]:
+        """What its money is in: only when a part other than Indian shares is at least 1% of the fund."""
+        m = self.mix()
+        if not m or m["Indian shares"] > 99.0:
+            return None
+        return {"kind": "chart", "title": f"What its money is in, {D.day((self.port or {}).get('asOf'))}", "form": "bar", "unit": "pct", "x": list(m),
+                "series": [{"name": "Share of the fund", "values": list(m.values())}], "source": self.hold_src()}
+
     # falls -----------------------------------------------------------------------------------------------------------
-    def falls(self) -> Optional[Dict[str, Any]]:
-        """In market falls (the coordinator, 4): down capture in plain words with its base named, and the largest fall against the median's."""
+    def fall_points(self) -> Tuple[List[Tuple[str, str]], List[Tuple[str, str]], List[Tuple[str, str]]]:
+        """(fell less, about the same, fell more): down capture in plain words with its base named, and the largest fall against the median's.
+        Within 5 points of 100, and within 1 point on the largest fall, a figure is about the same: on neither side (the coordinator)."""
         risk = self.x.get("risk") or {}
         peer = self.peers.get((self.row.get("checklist") or {}).get("peer") or "") or {}
-        better: List[str] = []
-        worse: List[str] = []
+        less: List[Tuple[str, str]] = []
+        same: List[Tuple[str, str]] = []
+        more: List[Tuple[str, str]] = []
+        if self.same_index:
+            return less, same, more
         dc = risk.get("downCapture")
-        if isinstance(dc, (int, float)) and not self.same_index:
+        if isinstance(dc, (int, float)):
             self.put("dcap", round(dc), "pctn", "the last 3 years, months the category median fell")
-            (better if dc < 100 else worse).append(f"In the months the median {self.cat} fund fell, over three years, this fund fell about {{dcap}} as much.")
+            line = ("It fell about {dcap} as much as the median.", f"In the months the median {self.cat} fund fell, over three years.")
+            (same if abs(dc - 100) <= SAME_CAPTURE else less if dc < 100 else more).append(line)
         f3, mf = self.row.get("fall3y"), peer.get("fall")
-        if isinstance(f3, (int, float)) and isinstance(mf, (int, float)) and not self.same_index:
+        if isinstance(f3, (int, float)) and isinstance(mf, (int, float)):
             self.put("fall3y", f3, "pct", "largest fall, month-end NAVs, the last 3 years", self.nav_src)
             self.put("mfall", mf, "pct", f"largest fall, median of {self.cat} funds, the last 3 years")
-            (better if f3 > mf else worse).append(f"Its largest fall over three years was {{fall3y}}, against {{mfall}} for the median {self.cat} fund.")
-        if not better and not worse:
+            line = ("Its largest fall over three years was {fall3y}.", f"The median {self.cat} fund's was {{mfall}}.")
+            (same if abs(f3 - mf) <= SAME_FALL else less if f3 > mf else more).append(line)
+        return less, same, more
+
+    def falls(self) -> Optional[Dict[str, Any]]:
+        """Two sides only when both hold something; else plain points under one heading, with what the money was in beside them (never as a cause)."""
+        less, same, more = self.fall_points()
+        if less and more:
+            return {"kind": "twosides", "title": "In market falls", "left": {"title": "Fell less than similar funds", "points": [f"{a} {b}" for a, b in less + same[:1]]},
+                    "right": {"title": "Fell more than similar funds", "points": [f"{a} {b}" for a, b in more]}}
+        items = [{"claim": a, "meaning": b} for a, b in less + more + same]
+        if not items:
             return None
-        why = "Nothing in FinLit's figures on falls puts it on this side."
-        return {"kind": "twosides", "title": "In market falls",
-                "left": {"title": "Fell less than similar funds", "points": better, **({} if better else {"emptyWhy": why})},
-                "right": {"title": "Fell more than similar funds", "points": worse, **({} if worse else {"emptyWhy": why})}}
+        title = "In market falls: " + ("fell less than similar funds" if less and not same else "fell more than similar funds" if more and not same
+                                       else "about the same as similar funds" if not less and not more else "against similar funds")
+        out = self.outside()
+        if out and self.d.cells[out]["value"] >= 1:
+            items.append({"claim": f"On {D.day((self.port or {}).get('asOf'))}, {{outside}} of the fund was outside shares."})
+        return {"kind": "points", "title": title, "items": items} if len(items) >= 2 else None
+
+    def standout(self, r: Dict[str, Dict[str, Optional[str]]]) -> Optional[Dict[str, Any]]:
+        """What stands out (the coordinator, 7): at most three points, each with its figure, only from what is held: the long run against the last
+        year, how it did in falls, its cost against the median, how concentrated it is or how much isn't in shares."""
+        pts: List[Dict[str, str]] = []
+        c = self.d.cells
+        g5 = (c[r["5y"]["own"]]["value"] - c[r["5y"]["med"]]["value"]) if r["5y"]["own"] and r["5y"]["med"] else None
+        g1 = (c[r["1y"]["own"]]["value"] - c[r["1y"]["med"]]["value"]) if r["1y"]["own"] and r["1y"]["med"] else None
+        if g5 is not None and g1 is not None and abs(g1 - g5) > WELL:
+            self.put("gap1abs", round(abs(g1), 1), "pp", f"1 year to {self.ret_day}, against the median")
+            pts.append({"claim": f"Over the last year it was {{gap1abs}} {'ahead of' if g1 > 0 else 'behind'} the median.",
+                        "meaning": f"Over five years it was {compared(g5)} the median {self.cat} fund."})
+        less, same, more = self.fall_points()
+        if any("{dcap}" in a for a, _ in less + more):         # about the same as the median is no finding
+            pts.append({"claim": "In falls it fell about {dcap} as much as the median.", "meaning": f"The months the median {self.cat} fund fell, over three years."})
+        own, med = self.cost_cells()
+        if own and med:
+            pts.append({"claim": "It costs {ter} a year; the median costs {mter}.", "meaning": f"The median {self.cat} fund, {self.plan} plans."})
+        out = self.outside()
+        if out and c[out]["value"] >= 5:
+            pts.append({"claim": f"{{outside}} of the fund was outside shares on {D.day((self.port or {}).get('asOf'))}."})
+        elif self.hold_src() and isinstance(((self.port or {}).get("summary") or {}).get("top10Pct"), (int, float)):
+            self.d.put("top10", D.cell(round(self.port["summary"]["top10Pct"], 1), "pct", f"share of the fund, {D.day(self.port.get('asOf'))}", self.hold_src()))
+            pts.append({"claim": "Its ten largest holdings are {top10} of the fund."})
+        pts = pts[:3]
+        return {"kind": "points", "title": "What stands out", "items": pts} if len(pts) >= 2 else None
+
+    # follow-ups ------------------------------------------------------------------------------------------------------
+    def offers(self, skip: str = "") -> List[str]:
+        """The next questions this fund's figures can answer: none that would come back with no document (the coordinator, 4)."""
+        out = []
+        if skip != "holdings" and self.hold_src():
+            out.append(f"What are {self.name}'s top 10 holdings?")
+        if skip != "falls" and (self.x.get("risk") or {}).get("downCapture") is not None and not self.same_index:
+            out.append(f"How did {self.name} do in market falls?")
+        if skip != "cost" and isinstance(self.row.get("ter"), (int, float)):
+            out.append(f"What is the expense ratio of {self.name}?")
+        if skip != "returns":
+            out.append(f"What are {self.name}'s 1, 3, 5 and 10-year returns?")
+        return out
 
 
 # ------------------------------------------------------------------------------------------------ documents
@@ -540,58 +693,60 @@ def which_doc(names: Sequence[str]) -> Dict[str, Any]:
     said = ", ".join("{" + i + "}" for i in ids[:-1]) + " or {" + ids[-1] + "}"            # type: ignore[operator]
     blocks = [{"kind": "verdict", "text": f"Which fund do you mean: {said}? FinLit holds more than one with a name like that."},
               {"kind": "scope", "text": "Funds whose names hold every word of the question, from FinLit's fund list."}]
-    return _doc(d, "", "", blocks, [f"How has {n} done?" for n in names[:3]] + ["Which fund house runs each of them?"])
+    return _doc(d, "", "", blocks, [f"How has {n} done?" for n in names[:3]])
 
 
 def fund_doc(f: _Fund) -> Optional[Dict[str, Any]]:
-    """One fund: line one on five years and the last against the median, the returns table, five years of growth, holdings, costs, falls."""
+    """One fund: line one on five years and the last against the median, the returns table, what stands out, five years of growth, holdings and
+    sectors, what its money is in, costs, falls."""
     r = f.returns()
     if not r["5y"]["own"] and not r["3y"]["own"]:
         return None
+    c = f.d.cells
     long_k = "5y" if r["5y"]["own"] and r["5y"]["med"] else "3y"
     long_w = "five" if long_k == "5y" else "three"
-    v = f"{f.name} returned {{r{long_k}}} a year over {long_w} years to {f.ret_day}"
-    if r[long_k]["med"]:
-        gap = f.d.cells[r[long_k]["own"]]["value"] - f.d.cells[r[long_k]["med"]]["value"]
-        v += f", {compared(gap)} the median {f.cat} fund ({{m{long_k}}})"
-    if r["1y"]["own"] and r["1y"]["med"]:
-        gap1 = f.d.cells[r["1y"]["own"]]["value"] - f.d.cells[r["1y"]["med"]]["value"]
-        v += f", and {compared(gap1)} it over the last year: {{r1y}} against {{m1y}}"
-    v += "."
-    scope = f"{f.plan} plan, Growth option. NAV {{nav}}. Compared with other {f.cat} funds, {f.plan} plans" + (", not with every index fund." if f.same_index else ".") + f.regular_words()
+    gap = c[r[long_k]["own"]]["value"] - c[r[long_k]["med"]]["value"] if r[long_k]["med"] else None
+    gap1 = c[r["1y"]["own"]]["value"] - c[r["1y"]["med"]]["value"] if r["1y"]["own"] and r["1y"]["med"] else None
+    if f.same_index and gap is not None and gap1 is not None and abs(gap) < IN_LINE and abs(gap1) < IN_LINE:
+        v = (f"{f.name} returned {{r{long_k}}} a year over {long_w} years and {{r1y}} over the last year, to {f.ret_day}, "
+             f"in line with the median {f.cat} fund over one year and {long_w}.")
+    else:
+        v = f"{f.name} returned {{r{long_k}}} a year over {long_w} years to {f.ret_day}"
+        if gap is not None:
+            v += f", {compared(gap)} the median {f.cat} fund ({{m{long_k}}})"
+        if gap1 is not None:
+            v += f", and about level with it over the last year ({{r1y}})" if abs(gap1) < LEVEL else f", and {compared(gap1)} it over the last year: {{r1y}} against {{m1y}}"
+        v += "."
+    scope = f"{f.plan} plan, Growth option. NAV {{nav}}. Compared with other {f.cat} funds, {f.plan} plans" + (", not with every index fund." if f.same_index else ".") + \
+        f.facts_words() + f.regular_words()
     f.put("nav", f.row.get("nav") or f.detail.get("nav"), "inr", f"NAV, {D.day(f.row.get('navDate') or f.detail.get('navDate'))}", f.nav_src)
-    if "nav" not in f.d.cells:
+    if "nav" not in c:
         scope = scope.replace(" NAV {nav}.", "")
-    blocks: List[Optional[Dict[str, Any]]] = [{"kind": "verdict", "text": v}, {"kind": "scope", "text": scope}, f.returns_table(r), f.growth_chart(),
-                                              f.holdings_table(), f.cost_table()]
+    blocks: List[Optional[Dict[str, Any]]] = [{"kind": "verdict", "text": v}, {"kind": "scope", "text": scope}, f.returns_table(r), f.standout(r), f.growth_chart(),
+                                              f.holdings_table(), f.sector_chart(), f.mix_chart(), f.cost_table()]
     more = [p for p in (f.exit_point(), f.size_point()) if p]
     if len(more) >= 2:
         blocks.append({"kind": "points", "title": "Other costs and its size", "items": more})
     blocks.append(f.falls())
+    held_not: List[str] = []
     if not f.hold_src():
         why = str((f.port or {}).get("unavailable") or "The fund house's monthly portfolio disclosure is not loaded yet.")
-        blocks.append({"kind": "nothold", "text": f"Its holdings: {why[0].lower() + why[1:]}"})
-    bench = fact_text(f.facts.get("benchmark"))
-    if bench and not f.same_index:
-        b = f.facts.get("benchmark") or {}
-        f.put("bench", bench, "text", "benchmark", f.d.source(str(b.get("source") or FACTS_SRC), link=b.get("sourceUrl") or f.link, date=b.get("asOf")))
-        blocks.append({"kind": "nothold", "text": "Its benchmark's returns: FinLit names the benchmark, {bench}, but doesn't hold that index's total-return series, so the comparison is with similar funds."})
-    elif not f.same_index:
-        blocks.append({"kind": "nothold", "text": "Its benchmark's returns: FinLit doesn't hold the benchmark's total-return series, so the comparison is with similar funds."})
+        held_not.append(f"Its holdings: {why[0].lower() + why[1:]}")
+    if gap1 is not None and abs(gap1) > NO_REASON and not f.index:
+        held_not.append(f"Why it {'led' if gap1 > 0 else 'trailed'} similar funds over the last year: FinLit doesn't hold the fund house's own explanation.")
+    if not f.same_index:
+        held_not.append("Its benchmark's returns: FinLit doesn't hold the benchmark's total-return series, so the comparison is with similar funds.")
+    if held_not:
+        blocks.append({"kind": "nothold", "text": " ".join(held_not)})
     blocks.append({"kind": "howtoread", "text": "Returns over three years or more are yearly rates. The median fund is the middle one of its group: half did better, half worse. "
                                                "Past returns don't tell what comes next."})
-    nothold = [b for b in blocks if b and b["kind"] == "nothold"]
-    if len(nothold) > 1:                                    # one not-held block: its lines together
-        nothold[0]["text"] = " ".join(b["text"] for b in nothold)
-        blocks = [b for b in blocks if not (b and b["kind"] == "nothold" and b is not nothold[0])]
-    follow = [f"What are {f.name}'s top 10 holdings?", f"How did {f.name} do in market falls?", f"What does {f.name} cost over 20 years?"]
-    return _doc(f.d, f.code, f.name, blocks, follow)
+    return _doc(f.d, f.code, f.name, blocks, f.offers("returns"))
 
 
 def single_doc(f: _Fund, what: str, question: str) -> Optional[Dict[str, Any]]:
     """One thing asked, first and alone (shape d): returns, cost, holdings, managers, falls or risk."""
-    scope = f"{f.plan} plan, Growth option."
-    follow = [f"How has {f.name} done against similar funds?", f"What does {f.name} hold?", f"What does {f.name} cost?"]
+    scope = f"{f.plan} plan, Growth option." + (f.facts_words() if what in ("returns", "cost", "falls", "risk") else "")
+    follow = f.offers(what)
     blocks: List[Optional[Dict[str, Any]]] = []
     if what == "returns":
         r = f.returns()
@@ -617,7 +772,6 @@ def single_doc(f: _Fund, what: str, question: str) -> Optional[Dict[str, Any]]:
         more = [p for p in (f.exit_point(), f.size_point()) if p]
         blocks = [{"kind": "verdict", "text": v}, {"kind": "scope", "text": scope + f.regular_words()}, table,
                   {"kind": "points", "title": "Other costs and its size", "items": more} if len(more) >= 2 else None]
-        follow = [f"How has {f.name} done?", f"Is there an exit load on {f.name}, and when does it end?", f"What does {f.name} hold?"]
     elif what == "holdings":
         table = f.holdings_table()
         if not table:
@@ -631,27 +785,43 @@ def single_doc(f: _Fund, what: str, question: str) -> Optional[Dict[str, Any]]:
     elif what == "managers":
         mg = f.facts.get("managers") or {}
         val = mg.get("value") if isinstance(mg, dict) else mg
-        names = ", ".join(str(m.get("name") if isinstance(m, dict) else m) for m in val) if isinstance(val, list) else str(val or "")
+        people = [str(m.get("name") if isinstance(m, dict) else m) for m in val] if isinstance(val, list) else re.split(r"\s*,\s*|\s+and\s+", str(val or ""))
+        people = [" ".join(re.sub(r"\([^)]*\)", "", x).split()) for x in people]
+        people = [x for x in people if x]
+        names = (", ".join(people[:-1]) + " and " + people[-1]) if len(people) > 1 else "".join(people)
         if not names.strip():
-            why = str(mg.get("unavailable") if isinstance(mg, dict) else "") or "FinLit doesn't hold who manages this fund."
-            return _doc(_Doc(), f.code, f.name, [{"kind": "verdict", "text": f"FinLit doesn't hold who manages {f.name}, so it can't say whether that changed."},
-                                              {"kind": "nothold", "text": f"Its managers: {why[0].lower() + why[1:]}"[:400]}],
-                        [f"How has {f.name} done over five years?", f"How did {f.name} do in market falls?"])
-        f.put("mgr", names, "text", "today, as the fund house's page names them", f.d.source(str(mg.get("source") or FACTS_SRC), link=mg.get("sourceUrl") or f.link))
-        blocks = [{"kind": "verdict", "text": f"{f.name} is managed today by {{mgr}}, as its fund house's page names them."},
+            d = _Doc()
+            where = mg.get("sourceUrl") if isinstance(mg, dict) else None
+            blocks = [{"kind": "verdict", "text": f"FinLit doesn't hold who manages {f.name}, so it can't say whether that changed."},
+                      {"kind": "nothold", "text": "Its managers: the fund house names them in the scheme's monthly factsheet."}]
+            if where:
+                d.source("The fund house's scheme page", link=where)
+                blocks[1]["source"] = "s1"
+            return _doc(d, f.code, f.name, blocks, f.offers("managers"))
+        read = D.day(mg.get("asOf"))
+        f.put("mgr", names, "text", f"the fund house's page, read on {read}" if read else "the fund house's page", f.d.source(str(mg.get("source") or FACTS_SRC), link=mg.get("sourceUrl") or f.link, date=mg.get("asOf")))
+        by = f"by the fund house's page read on {read}" if read else "by the fund house's page"
+        blocks = [{"kind": "verdict", "text": f"{{mgr}} {'manage' if len(people) > 1 else 'manages'} {f.name}, {by}."},
                   {"kind": "scope", "text": scope + " The managers as the fund house's scheme page names them."},
-                  {"kind": "nothold", "text": "FinLit holds who manages it today (names, from the house's page), not when each one started, so it can't say whether that changed."}]
-        follow = [f"How has {f.name} done over five years?", f"How did {f.name} do in market falls?"]
+                  {"kind": "nothold", "text": "FinLit doesn't hold when they took over, so it can't say whether that changed: it keeps one reading of the names, not their history."}]
     elif what == "falls":
-        sides = f.falls()
-        if not sides:
+        less, same, more = f.fall_points()
+        if not (less or same or more):
             return None
         dc, f3 = "dcap" in f.d.cells, "fall3y" in f.d.cells
-        v = (f"When {f.cat} funds fell, over three years, {f.name} fell about {{dcap}} as much as their median." if dc else f"{f.name}'s largest fall over three years was {{fall3y}}.") + \
-            (" Its largest fall was {fall3y}, against {mfall} for the median." if dc and f3 else "")
-        sides["left"]["points"] = [p for p in sides["left"]["points"] if not (dc and "{dcap}" in p)]
-        sides["right"]["points"] = [p for p in sides["right"]["points"] if not (dc and "{dcap}" in p)]
-        blocks = [{"kind": "verdict", "text": v}, {"kind": "scope", "text": scope + " Month-end NAVs over the last three years, against the median of its category."},
+        word = lambda line: "less than" if line in less else "more than" if line in more else "about as much as"          # noqa: E731
+        fline = next((x for x in less + same + more if "{fall3y}" in x[0]), ("", ""))
+        v = (f"When {f.cat} funds fell, over three years, {f.name} fell about {{dcap}} as much as their median." if dc else f"{f.name}'s largest fall over three years was {{fall3y}}.")
+        if dc and f3:
+            v += f" Its largest fall, {{fall3y}}, was {'about the same as' if word(fline) == 'about as much as' else 'smaller than' if word(fline) == 'less than' else 'larger than'} the median's {{mfall}}."
+        money = None
+        if f.outside() and f.d.cells["outside"]["value"] >= 1:
+            day_ = D.day((f.port or {}).get("asOf"))
+            f.put("nsh2", len(shares_of((f.port or {})["holdings"], f.code)), "count", f"shares held, {day_}", f.hold_src())
+            f.put("hcount2", ((f.port or {}).get("summary") or {}).get("count") or len((f.port or {})["holdings"]), "count", f"holdings, {day_}", f.hold_src())
+            money = {"kind": "points", "title": f"What its money was in, {day_}", "items": [{"claim": "{outside} of the fund was outside shares."},
+                                                                                            {"claim": "Of its {hcount2} holdings, {nsh2} were shares."}]}
+        blocks = [{"kind": "verdict", "text": v}, {"kind": "scope", "text": scope + " Month-end NAVs over the last three years, against the median of its category."}, money,
                   {"kind": "howtoread", "text": f"Down capture: in the months the median {f.cat} fund fell, this fund's average fall as a share of the median's. "
                                                 "Below a hundred, it fell less; above, more. The largest fall is from a month-end high to a later month-end low."}]
     elif what == "risk":
@@ -674,15 +844,14 @@ def single_doc(f: _Fund, what: str, question: str) -> Optional[Dict[str, Any]]:
 
 def _not_loaded(f: _Fund) -> Dict[str, Any]:
     why = (f.port or {}).get("unavailable") or "The fund house's monthly portfolio disclosure is not loaded yet."
-    return _doc(f.d, f.code, f.name, [{"kind": "verdict", "text": f"FinLit can't say what {f.name} holds: {why[0].lower() + why[1:]}"}],
-                [f"How has {f.name} done?", f"What does {f.name} cost?"])
+    return _doc(_Doc(), f.code, f.name, [{"kind": "verdict", "text": f"FinLit can't say what {f.name} holds: {why[0].lower() + why[1:]}"}], f.offers("holdings"))
 
 
 def overlap_doc(d: _Doc, a: Dict[str, Any], b: Dict[str, Any]) -> Dict[str, Any]:
     """Two funds' overlap by the one rule (spread.shares_of and pair_overlap); "Not known" when one fund's holdings are not loaded or more than 5%
     of its share part has no ISIN (spread.no_isin_weight)."""
     names = f"{a['name']} and {b['name']}"
-    follow = [f"What does {a['name']} hold?", f"What does {b['name']} hold?", f"How has {a['name']} done against {b['name']}?"]
+    follow = [f"What are {f['name']}'s top 10 holdings?" for f in (a, b) if (f.get("port") or {}).get("holdings")] + [f"How has {f['name']} done?" for f in (a, b)]
     for f in (a, b):
         p = f.get("port") or {}
         if not p.get("holdings"):
@@ -713,10 +882,11 @@ def overlap_doc(d: _Doc, a: Dict[str, Any], b: Dict[str, Any]) -> Dict[str, Any]
             if k and k not in named:
                 named[k] = holding_name(h.get("name"))
     common = sorted((k for k in sa if k in sb), key=lambda k: -min(sa[k], sb[k]))[:SHARED_ROWS]
-    v = f"{names} share {{shared}} stocks. Counting each at the smaller of its two weights, they overlap by {{ov}}" + (f" ({when} portfolios)." if when else ".")
+    v = f"{names} share {{shared}} stocks. Counting each at the smaller of its two weights, they overlap by {{ov}}" + (f" ({when} portfolios)" if when else "") + \
+        (f", so about {fraction(pct)} of each fund is the same stocks." if pct >= 5 else ", so little of either fund is the same stocks.")
     blocks: List[Optional[Dict[str, Any]]] = [
         {"kind": "verdict", "text": v},
-        {"kind": "scope", "text": "Each fund's latest monthly portfolio; stocks matched by ISIN, by issuer, never by name." +
+        {"kind": "scope", "text": "Each fund's latest monthly portfolio." +
                                   ("" if when else f" The portfolios are of different months: {a['name']}'s of {D.day(a['port'].get('asOf'))}, {b['name']}'s of {D.day(b['port'].get('asOf'))}.")},
         {"kind": "keyfigures", "items": [{"name": "Overlap", "cell": "ov"}, {"name": "Stocks in both", "cell": "shared"}, {"name": f"Stocks in {a['name']}", "cell": "na"},
                                          {"name": f"Stocks in {b['name']}", "cell": "nb"}]}]
@@ -734,8 +904,9 @@ def overlap_doc(d: _Doc, a: Dict[str, Any], b: Dict[str, Any]) -> Dict[str, Any]
 
 
 async def holders_doc(gw: Any, pool: Any, symbol: str) -> Optional[Dict[str, Any]]:
-    """The funds that hold the most of a stock, as a share of each fund (COM-33), from mf_screen_hold: one row per fund family, its Direct Growth
-    plan's name. The rupee value is not shown: fund sizes are a quarter's average, the holdings a month's end."""
+    """The funds that hold the most of a stock, as a share of each fund (COM-33), from mf_screen_hold: one row per fund, its Direct Growth plan's
+    name. The houses with no portfolio held for the newest month or the one before are named, from the same store (the coordinator, 1). The rupee
+    value is not shown: fund sizes are a quarter's average, the holdings a month's end."""
     if pool is None or not re.fullmatch(r"[A-Z0-9&-]{1,20}", symbol or ""):
         return None
     try:
@@ -745,15 +916,18 @@ async def holders_doc(gw: Any, pool: Any, symbol: str) -> Optional[Dict[str, Any
                    JOIN LATERAL (SELECT code, name, category FROM mf_schemes WHERE family = h.fkey AND active ORDER BY (plan = 'Direct') DESC, (option_class = 'Growth') DESC, code LIMIT 1) s ON true
                    WHERE i.symbol = $1 ORDER BY h.pct DESC LIMIT 10""", symbol)
             n = await conn.fetchval("SELECT count(DISTINCT h.fkey) FROM mf_screen_hold h JOIN disclosure_isin i ON i.isin = h.isin WHERE i.symbol = $1", symbol)
+            funds = await conn.fetch("""SELECT s.amc, max(s.aum_lakh) / 100 AS aum, max(x.x_port_asof) AS asof FROM mf_schemes s LEFT JOIN mf_screen x ON x.x_code = s.code
+                                        WHERE s.active GROUP BY s.amc, s.family""")
     except Exception as e:                                 # noqa: BLE001 (the text answer stands alone)
         log.info("ask: the fund holders are not read (%s)", type(e).__name__)
         return None
-    listed = await _read(gw, "/api/mf", "Fund list", {"size": 1})
-    return holders_from(symbol, [dict(r) for r in rows], int(n or 0), (listed or {}).get("excludedAmcs") or [])
+    from .answersend import _listed, _name                 # the company's name as every answer writes it
+    name = _name(None, symbol, await _listed(gw, symbol))
+    return holders_from(symbol, name, [dict(r) for r in rows], int(n or 0), houses_missing([dict(f) for f in funds]))
 
 
-def holders_from(symbol: str, rows: Sequence[Dict[str, Any]], families: int, excluded: Sequence[str]) -> Optional[Dict[str, Any]]:
-    """The who-holds document from the rows read. Pure."""
+def holders_from(symbol: str, name: str, rows: Sequence[Dict[str, Any]], funds: int, missing: Tuple[List[Tuple[str, float]], bool, str]) -> Optional[Dict[str, Any]]:
+    """The who-holds document from the rows read. `missing`: houses_missing(). Pure."""
     rows = [r for r in rows if isinstance(r.get("pct"), (int, float))]
     if len(rows) < 2:
         return None
@@ -761,25 +935,29 @@ def holders_from(symbol: str, rows: Sequence[Dict[str, Any]], families: int, exc
     days = sorted({str(r.get("as_of"))[:10] for r in rows})
     src = d.source(HOLD_SRC, link=f"/stocks/{symbol}", date=days[-1])
     per = f"share of the fund, portfolios of {D.day(days[-1])}" if len(days) == 1 else "share of the fund, each fund's latest portfolio"
-    d.put("fam", D.cell(families, "count", "fund families, latest portfolios", src))
+    d.put("nfunds", D.cell(funds, "count", "funds, latest portfolios", src))
     table_rows = [{"cells": {"fund": {"text": tidy(r["name"])}, "pct": {"cell": d.put(f"w{i + 1}", D.cell(round(r["pct"], 2), "pct2", per, src))}}} for i, r in enumerate(rows)]
-    v = f"{{fam}} fund families hold {symbol} in their latest portfolios. {tidy(rows[0]['name'])} holds the most of its own fund, {{w1}}."
+    gone, big_gone, months = missing
+    lead = "Among the funds whose portfolios FinLit holds, " if big_gone else ""
+    v = f"{lead}{{nfunds}} funds hold {name} in their latest portfolios. {tidy(rows[0]['name'])} holds the most of its own fund, {{w1}}."
     blocks: List[Optional[Dict[str, Any]]] = [
-        {"kind": "verdict", "text": v},
+        {"kind": "verdict", "text": v[0].upper() + v[1:]},
         {"kind": "scope", "text": "Share of each fund's net assets, one row per fund (all its plans hold the same), from the latest monthly portfolios FinLit holds." +
                                   ("" if len(days) == 1 else " Not every fund's portfolio is of the same month.")},
-        {"kind": "table", "title": f"The funds with the largest share in {symbol}", "rows": table_rows,
+        {"kind": "table", "title": f"The funds with the largest share in {name}", "rows": table_rows,
          "columns": [{"key": "fund", "label": "Fund", "type": "text", "priority": 1}, {"key": "pct", "label": "Share of the fund", "type": "percent", "priority": 1}]}]
     if any(re.search(r"arbitrage", str(r.get("category") or ""), re.I) for r in rows):
         blocks.append({"kind": "howtoread", "text": "An arbitrage fund buys a stock and sells its future at the same time, so the shares it holds don't make it gain or lose "
                                                    "with the stock's price."})
-    if excluded:
-        d.put("excl", D.cell(", ".join(excluded), "text", "fund houses not loaded", src))
-        blocks.append({"kind": "nothold", "text": "Funds of the houses whose portfolios FinLit doesn't load are not counted: {excl}. The rupee value each fund holds isn't shown."})
-    return _doc(d, symbol, symbol, blocks, [f"How much of {symbol} do mutual funds own in all?", f"What does {tidy(rows[0]['name'])} hold?"])
+    if gone:
+        d.put("gone", D.cell(named_list([h for h, _ in gone]), "text", f"fund houses with no portfolio held for {months}", src))
+        blocks.append({"kind": "nothold", "text": f"Funds of the houses whose portfolios FinLit doesn't hold for {months} are not counted, largest first: {{gone}}. "
+                                                  "The rupee value each fund holds isn't shown."})
+    top = tidy(rows[0]["name"])
+    return _doc(d, symbol, name, blocks, [f"What are {top}'s top 10 holdings?", f"How has {top} done?"])
 
 
-def etf_doc(d: _Doc, name: str, sym: str, etf: Dict[str, Any], what: str) -> Optional[Dict[str, Any]]:
+def etf_doc(d: _Doc, name: str, sym: str, etf: Dict[str, Any], what: str, question: str = "") -> Optional[Dict[str, Any]]:
     """An ETF's price against its NAV (ETF-07) or how much it trades (ETF-09). The price and the NAV must be of the same day, or line one says they
     aren't; within 0.25% the price is "about at NAV" (the coordinator, 9)."""
     link = f"/etfs/{sym}"
@@ -803,18 +981,25 @@ def etf_doc(d: _Doc, name: str, sym: str, etf: Dict[str, Any], what: str) -> Opt
             return None
         else:
             d.put("prem", D.cell(abs(round(prem, 2)), "pct2", "price against NAV" + ("" if same else ", different days"), amfi))
-            if abs(prem) < AT_NAV:
-                v = f"{name} closed at {{price}}, about at its NAV of {{enav}}"
+            asked_word = "discount" if re.search(r"\bdiscount\b|\bbelow\b", question, re.I) else "premium" if re.search(r"\bpremium\b|\babove\b", question, re.I) else ""
+            at = "about at its NAV of {enav}" if abs(prem) < AT_NAV else f"{{prem}} {'above' if prem > 0 else 'below'} its NAV of {{enav}}"
+            held = abs(prem) >= AT_NAV and ((prem > 0) == (asked_word == "premium"))
+            when = D.day(pday) if same else f"{D.day(pday)} (its NAV is of {D.day(nav.get('date'))})"
+            if asked_word and not held:                     # the question takes a premium (or a discount) as given: line one answers it first
+                v = f"{name} wasn't at a {asked_word} on {when}: it closed at {{price}}, {at}."
+            elif asked_word:
+                v = f"{name} was at a {asked_word} on {when}: it closed at {{price}}, {at}."
             else:
-                v = f"{name} closed at {{price}}, {{prem}} {'above' if prem > 0 else 'below'} its NAV of {{enav}}"
-            v += f", both of {D.day(pday)}." if same else f". These are not of the same day: the close is of {D.day(pday)}, the NAV of {D.day(nav.get('date'))}."
+                v = f"{name} closed at {{price}} on {when}, {at}."
+            if not same:
+                v += " The close and the NAV are not of the same day."
         blocks += [{"kind": "verdict", "text": v},
                    {"kind": "scope", "text": "The NSE closing price and the NAV AMFI publishes" + (", of the same day." if same else ", of the days named.")},
                    {"kind": "howtoread", "title": "Why an ETF's price and its NAV differ",
                     "text": "An ETF's price is set by buyers and sellers on the exchange; its NAV is the value of what it holds. When the price runs above the NAV (a premium) or below "
                             "it (a discount), large dealers can create or redeem units with the fund house, which usually pulls the two back together. A gap can stay wide when "
                             "trading is thin, when the NAV is of another day than the close, or when the ETF holds shares traded abroad."}]
-        follow = [f"How liquid is {name}?", f"What is in {name}?", "What is the difference between an ETF and an index fund?"]
+        follow = [f"How liquid is {name}?", f"Is {name} trading at a discount to its NAV?"]
     else:
         turn = etf.get("avgTurnover")
         if not isinstance(turn, (int, float)):
@@ -828,7 +1013,7 @@ def etf_doc(d: _Doc, name: str, sym: str, etf: Dict[str, Any], what: str) -> Opt
         blocks = [{"kind": "verdict", "text": f"{name} traded {{turn}} a day on NSE on average over the twenty sessions to {D.day(pday)}."},
                   {"kind": "scope", "text": "NSE's daily traded value, averaged over twenty sessions."}, {"kind": "keyfigures", "items": items} if len(items) >= 2 else None,
                   {"kind": "nothold", "text": "FinLit doesn't hold bid-ask spreads or market makers' quotes. NSE shows them on the ETF's quote page."}]
-        follow = [f"Is {name} trading above its NAV?", f"What is in {name}?"]
+        follow = [f"Why is {name} trading at a premium to its NAV?", f"Is {name} trading at a discount to its NAV?"]
     return _doc(d, sym, name, blocks, follow)
 
 
@@ -866,7 +1051,7 @@ async def build(gw: Any, pool: Any, ask: Dict[str, Any], question: str, page_sym
             m = _BEES.search(name)
             etf = await _read(gw, f"/api/etf/{m.group(1).upper()}BEES", "ETF") if m else None
             if isinstance(etf, dict) and etf.get("symbol"):
-                return etf_doc(_Doc(), tidy(etf.get("name") or etf["symbol"]), str(etf["symbol"]), etf, ask.get("what") or "premium")
+                return etf_doc(_Doc(), tidy(etf.get("name") or etf["symbol"]), str(etf["symbol"]), etf, ask.get("what") or "premium", question)
     found: List[Dict[str, Any]] = []
     for name in ask.get("names") or []:
         kind, got = await find(gw, name, ask.get("plan") or "Direct")
@@ -884,7 +1069,7 @@ async def build(gw: Any, pool: Any, ask: Dict[str, Any], question: str, page_sym
         m = _PAGE_ETF.match(page)
         if m and shape == "etf":
             etf = await _read(gw, f"/api/etf/{m.group(1).upper()}", "ETF page")
-            return etf_doc(_Doc(), m.group(1).upper(), m.group(1).upper(), etf, ask.get("what") or "premium") if isinstance(etf, dict) else None
+            return etf_doc(_Doc(), tidy(etf.get("name") or m.group(1).upper()), m.group(1).upper(), etf, ask.get("what") or "premium", question) if isinstance(etf, dict) else None
     if not found:
         return None
     d = _Doc()
@@ -898,7 +1083,7 @@ async def build(gw: Any, pool: Any, ask: Dict[str, Any], question: str, page_sym
         det = await _read(gw, f"/api/mf/{v['code']}", f"Fund {v['code']}")
         sym = (det or {}).get("etfSymbol")
         etf = await _read(gw, f"/api/etf/{sym}", f"ETF {sym}") if sym else None
-        return etf_doc(d, v["fund"], sym, etf, ask.get("what") or "premium") if isinstance(etf, dict) else None
+        return etf_doc(d, v["fund"], sym, etf, ask.get("what") or "premium", question) if isinstance(etf, dict) else None
     f = await _fund(gw, d, int(v["code"]), v["fund"], v.get("plan") or ask.get("plan") or "Direct")
     if f is None:
         return None

@@ -8,6 +8,22 @@
  },
  "private": false,
  "cells": {
+  "bench": {
+   "value": "Nifty 50 TRI",
+   "unit": "text",
+   "period": "benchmark",
+   "basis": null,
+   "source": "s3",
+   "display": "Nifty 50 TRI"
+  },
+  "risk": {
+   "value": "Very High",
+   "unit": "text",
+   "period": "risk-o-meter level",
+   "basis": null,
+   "source": "s3",
+   "display": "Very High"
+  },
   "r1y": {
    "value": -2.5,
    "unit": "pct",
@@ -85,7 +101,7 @@
    "unit": "pct",
    "period": "10 years, a year, 23 Dec 2016 to 24 Dec 2026",
    "basis": null,
-   "source": "s3",
+   "source": "s5",
    "display": "13.3%"
   }
  },
@@ -95,12 +111,15 @@
    "text": "UTI Nifty 50 Index Fund returned {r1y} over one year, {r3y} a year over three years and {r5y} a year over five years, to 24 Dec 2026. Over ten years it returned {r10y} a year, worked out by FinLit from the fund's NAVs.",
    "sources": [
     "s1",
-    "s3"
+    "s5"
    ]
   },
   {
    "kind": "scope",
-   "text": "Direct plan, Growth option. Compared with other Nifty 50 index funds, Direct plans."
+   "text": "Direct plan, Growth option. Benchmark: {bench}. Risk level {risk}, by the fund house. Compared with other Nifty 50 index funds, Direct plans.",
+   "sources": [
+    "s3"
+   ]
   },
   {
    "kind": "table",
@@ -200,7 +219,7 @@
    "sources": [
     "s1",
     "s2",
-    "s3"
+    "s5"
    ]
   },
   {
@@ -208,7 +227,7 @@
    "text": "An index fund aims to match its index, so the gap to the index and how steady that gap is say more than the return itself. Its median here is that of the funds that follow the same index.",
    "sources": [
     "s1",
-    "s3"
+    "s5"
    ]
   },
   {
@@ -228,6 +247,12 @@
     },
     {
      "id": "s3",
+     "name": "AMFI fund performance (amfiindia.com/otherdata/fund-performance)",
+     "link": "https://www.amfiindia.com/otherdata/fund-performance",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "s5",
      "name": "Worked out by FinLit from the fund's NAVs",
      "link": "/funds/120716",
      "date": "2026-12-24"
@@ -238,13 +263,10 @@
    "kind": "followups",
    "items": [
     {
-     "text": "How has UTI Nifty 50 Index Fund done against similar funds?"
+     "text": "What are UTI Nifty 50 Index Fund's top 10 holdings?"
     },
     {
-     "text": "What does UTI Nifty 50 Index Fund hold?"
-    },
-    {
-     "text": "What does UTI Nifty 50 Index Fund cost?"
+     "text": "What is the expense ratio of UTI Nifty 50 Index Fund?"
     }
    ]
   }

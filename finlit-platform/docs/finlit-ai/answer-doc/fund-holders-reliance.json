@@ -4,14 +4,14 @@
  "subject": {
   "kind": "general",
   "id": "RELIANCE",
-  "name": "RELIANCE"
+  "name": "Reliance Industries"
  },
  "private": false,
  "cells": {
-  "fam": {
+  "nfunds": {
    "value": 9,
    "unit": "count",
-   "period": "fund families, latest portfolios",
+   "period": "funds, latest portfolios",
    "basis": null,
    "source": "s1",
    "display": "9"
@@ -88,19 +88,19 @@
    "source": "s1",
    "display": "0.30%"
   },
-  "excl": {
-   "value": "ASK, Abakkus, ITI, Lakshya, NJ, PGIM India, Samco, Taurus, Trust, Unifi, Zerodha",
+  "gone": {
+   "value": "HDFC, Kotak Mahindra, Edelweiss, Baroda BNP Paribas, Union, 360 ONE and 2 more",
    "unit": "text",
-   "period": "fund houses not loaded",
+   "period": "fund houses with no portfolio held for November or October 2026",
    "basis": null,
    "source": "s1",
-   "display": "ASK, Abakkus, ITI, Lakshya, NJ, PGIM India, Samco, Taurus, Trust, Unifi, Zerodha"
+   "display": "HDFC, Kotak Mahindra, Edelweiss, Baroda BNP Paribas, Union, 360 ONE and 2 more"
   }
  },
  "blocks": [
   {
    "kind": "verdict",
-   "text": "{fam} fund families hold RELIANCE in their latest portfolios. UTI Nifty 50 Index Fund holds the most of its own fund, {w1}.",
+   "text": "Among the funds whose portfolios FinLit holds, {nfunds} funds hold Reliance Industries in their latest portfolios. UTI Nifty 50 Index Fund holds the most of its own fund, {w1}.",
    "sources": [
     "s1"
    ]
@@ -111,7 +111,7 @@
   },
   {
    "kind": "table",
-   "title": "The funds with the largest share in RELIANCE",
+   "title": "The funds with the largest share in Reliance Industries",
    "rows": [
     {
      "cells": {
@@ -146,7 +146,7 @@
     {
      "cells": {
       "fund": {
-       "text": "UTI - Large Cap Fund"
+       "text": "UTI Large Cap Fund"
       },
       "pct": {
        "cell": "w4"
@@ -231,7 +231,7 @@
   },
   {
    "kind": "nothold",
-   "text": "Funds of the houses whose portfolios FinLit doesn't load are not counted: {excl}. The rupee value each fund holds isn't shown.",
+   "text": "Funds of the houses whose portfolios FinLit doesn't hold for November or October 2026 are not counted, largest first: {gone}. The rupee value each fund holds isn't shown.",
    "sources": [
     "s1"
    ]
@@ -251,10 +251,10 @@
    "kind": "followups",
    "items": [
     {
-     "text": "How much of RELIANCE do mutual funds own in all?"
+     "text": "What are UTI Nifty 50 Index Fund's top 10 holdings?"
     },
     {
-     "text": "What does UTI Nifty 50 Index Fund hold?"
+     "text": "How has UTI Nifty 50 Index Fund done?"
     }
    ]
   }

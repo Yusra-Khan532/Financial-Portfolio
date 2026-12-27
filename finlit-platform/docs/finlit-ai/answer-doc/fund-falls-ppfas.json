@@ -8,6 +8,22 @@
  },
  "private": false,
  "cells": {
+  "bench": {
+   "value": "Nifty 500 TRI",
+   "unit": "text",
+   "period": "benchmark",
+   "basis": null,
+   "source": "s3",
+   "display": "Nifty 500 TRI"
+  },
+  "risk": {
+   "value": "Very High",
+   "unit": "text",
+   "period": "risk-o-meter level",
+   "basis": null,
+   "source": "s3",
+   "display": "Very High"
+  },
   "dcap": {
    "value": 44,
    "unit": "pctn",
@@ -31,12 +47,36 @@
    "basis": null,
    "source": "s2",
    "display": "−16.6%"
+  },
+  "outside": {
+   "value": 11.5,
+   "unit": "pct",
+   "period": "outside shares, 30 Nov 2026",
+   "basis": null,
+   "source": "s4",
+   "display": "11.5%"
+  },
+  "nsh2": {
+   "value": 56,
+   "unit": "count",
+   "period": "shares held, 30 Nov 2026",
+   "basis": null,
+   "source": "s4",
+   "display": "56"
+  },
+  "hcount2": {
+   "value": 102,
+   "unit": "count",
+   "period": "holdings, 30 Nov 2026",
+   "basis": null,
+   "source": "s4",
+   "display": "102"
   }
  },
  "blocks": [
   {
    "kind": "verdict",
-   "text": "When flexi cap funds fell, over three years, Parag Parikh Flexi Cap Fund fell about {dcap} as much as their median. Its largest fall was {fall3y}, against {mfall} for the median.",
+   "text": "When flexi cap funds fell, over three years, Parag Parikh Flexi Cap Fund fell about {dcap} as much as their median. Its largest fall, {fall3y}, was smaller than the median's {mfall}.",
    "sources": [
     "s1",
     "s2"
@@ -44,7 +84,25 @@
   },
   {
    "kind": "scope",
-   "text": "Direct plan, Growth option. Month-end NAVs over the last three years, against the median of its category."
+   "text": "Direct plan, Growth option. Benchmark: {bench}. Risk level {risk}, by the fund house. Month-end NAVs over the last three years, against the median of its category.",
+   "sources": [
+    "s3"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "What its money was in, 30 Nov 2026",
+   "items": [
+    {
+     "claim": "{outside} of the fund was outside shares."
+    },
+    {
+     "claim": "Of its {hcount2} holdings, {nsh2} were shares."
+    }
+   ],
+   "sources": [
+    "s4"
+   ]
   },
   {
    "kind": "howtoread",
@@ -68,6 +126,18 @@
      "name": "FinLit fund list (AMFI NAVs, figures worked out by FinLit)",
      "link": "/funds/122639",
      "date": "2026-12-24"
+    },
+    {
+     "id": "s3",
+     "name": "AMFI fund performance (amfiindia.com/otherdata/fund-performance)",
+     "link": "https://www.amfiindia.com/otherdata/fund-performance",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "s4",
+     "name": "PPFAS Mutual Fund, monthly portfolio disclosure",
+     "link": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_November_30_2026.xls",
+     "date": "2026-11-30"
     }
    ]
   },
@@ -75,13 +145,13 @@
    "kind": "followups",
    "items": [
     {
-     "text": "How has Parag Parikh Flexi Cap Fund done against similar funds?"
+     "text": "What are Parag Parikh Flexi Cap Fund's top 10 holdings?"
     },
     {
-     "text": "What does Parag Parikh Flexi Cap Fund hold?"
+     "text": "What is the expense ratio of Parag Parikh Flexi Cap Fund?"
     },
     {
-     "text": "What does Parag Parikh Flexi Cap Fund cost?"
+     "text": "What are Parag Parikh Flexi Cap Fund's 1, 3, 5 and 10-year returns?"
     }
    ]
   }

@@ -172,14 +172,14 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Parag Parikh Flexi Cap Fund and UTI Nifty 50 Index Fund share {shared} stocks. Counting each at the smaller of its two weights, they overlap by {ov} (30 Nov 2026 portfolios).",
+   "text": "Parag Parikh Flexi Cap Fund and UTI Nifty 50 Index Fund share {shared} stocks. Counting each at the smaller of its two weights, they overlap by {ov} (30 Nov 2026 portfolios), so about two-fifths of each fund is the same stocks.",
    "sources": [
     "s1"
    ]
   },
   {
    "kind": "scope",
-   "text": "Each fund's latest monthly portfolio; stocks matched by ISIN, by issuer, never by name."
+   "text": "Each fund's latest monthly portfolio."
   },
   {
    "kind": "keyfigures",
@@ -368,13 +368,13 @@
    "kind": "followups",
    "items": [
     {
-     "text": "What does Parag Parikh Flexi Cap Fund hold?"
+     "text": "What are Parag Parikh Flexi Cap Fund's top 10 holdings?"
     },
     {
-     "text": "What does UTI Nifty 50 Index Fund hold?"
+     "text": "What are UTI Nifty 50 Index Fund's top 10 holdings?"
     },
     {
-     "text": "How has Parag Parikh Flexi Cap Fund done against UTI Nifty 50 Index Fund?"
+     "text": "How has Parag Parikh Flexi Cap Fund done?"
     }
    ]
   }

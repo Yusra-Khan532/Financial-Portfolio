@@ -136,6 +136,30 @@
    "source": "s3",
    "display": "14.2%"
   },
+  "bench": {
+   "value": "Nifty 100 TRI",
+   "unit": "text",
+   "period": "benchmark",
+   "basis": null,
+   "source": "s4",
+   "display": "Nifty 100 TRI"
+  },
+  "risk": {
+   "value": "Very High",
+   "unit": "text",
+   "period": "risk-o-meter level",
+   "basis": null,
+   "source": "s4",
+   "display": "Very High"
+  },
+  "terreg": {
+   "value": 1.68,
+   "unit": "pct2",
+   "period": "a year, Regular plan, as of 6 Nov 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "1.68%"
+  },
   "nav": {
    "value": 133.42,
    "unit": "inr",
@@ -144,109 +168,29 @@
    "source": "s1",
    "display": "₹133.42"
   },
-  "k10": {
-   "value": 10000,
-   "unit": "inr0",
-   "period": "made-up sum",
+  "dcap": {
+   "value": 101,
+   "unit": "pctn",
+   "period": "the last 3 years, months the category median fell",
    "basis": null,
    "source": "s2",
-   "display": "₹10,000"
+   "display": "101%"
   },
-  "h1": {
-   "value": 10.36,
-   "unit": "pct2",
-   "period": "share of the fund, 30 Nov 2026",
-   "basis": null,
-   "source": "s4",
-   "display": "10.36%"
-  },
-  "h2": {
-   "value": 9.76,
-   "unit": "pct2",
-   "period": "share of the fund, 30 Nov 2026",
-   "basis": null,
-   "source": "s4",
-   "display": "9.76%"
-  },
-  "h3": {
-   "value": 5.94,
-   "unit": "pct2",
-   "period": "share of the fund, 30 Nov 2026",
-   "basis": null,
-   "source": "s4",
-   "display": "5.94%"
-  },
-  "h4": {
-   "value": 5.37,
-   "unit": "pct2",
-   "period": "share of the fund, 30 Nov 2026",
-   "basis": null,
-   "source": "s4",
-   "display": "5.37%"
-  },
-  "h5": {
-   "value": 4.03,
-   "unit": "pct2",
-   "period": "share of the fund, 30 Nov 2026",
-   "basis": null,
-   "source": "s4",
-   "display": "4.03%"
-  },
-  "h6": {
-   "value": 3.81,
-   "unit": "pct2",
-   "period": "share of the fund, 30 Nov 2026",
-   "basis": null,
-   "source": "s4",
-   "display": "3.81%"
-  },
-  "h7": {
-   "value": 3.65,
-   "unit": "pct2",
-   "period": "share of the fund, 30 Nov 2026",
-   "basis": null,
-   "source": "s4",
-   "display": "3.65%"
-  },
-  "h8": {
-   "value": 3.42,
-   "unit": "pct2",
-   "period": "share of the fund, 30 Nov 2026",
-   "basis": null,
-   "source": "s4",
-   "display": "3.42%"
-  },
-  "h9": {
-   "value": 2.98,
-   "unit": "pct2",
-   "period": "share of the fund, 30 Nov 2026",
-   "basis": null,
-   "source": "s4",
-   "display": "2.98%"
-  },
-  "h10": {
-   "value": 2.74,
-   "unit": "pct2",
-   "period": "share of the fund, 30 Nov 2026",
-   "basis": null,
-   "source": "s4",
-   "display": "2.74%"
-  },
-  "hcount": {
-   "value": 73,
-   "unit": "count",
-   "period": "holdings without cash, 30 Nov 2026",
-   "basis": null,
-   "source": "s4",
-   "display": "73"
-  },
-  "top10": {
-   "value": 52.1,
+  "fall3y": {
+   "value": -15.31,
    "unit": "pct",
-   "period": "share of the fund, 30 Nov 2026",
+   "period": "largest fall, month-end NAVs, the last 3 years",
    "basis": null,
-   "source": "s4",
-   "display": "52.1%"
+   "source": "s1",
+   "display": "−15.3%"
+  },
+  "mfall": {
+   "value": -15.14,
+   "unit": "pct",
+   "period": "largest fall, median of large cap funds, the last 3 years",
+   "basis": null,
+   "source": "s2",
+   "display": "−15.1%"
   },
   "ter": {
    "value": 0.75,
@@ -263,6 +207,118 @@
    "basis": null,
    "source": "s2",
    "display": "1.05%"
+  },
+  "top10": {
+   "value": 52.1,
+   "unit": "pct",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "52.1%"
+  },
+  "k10": {
+   "value": 10000,
+   "unit": "inr0",
+   "period": "made-up sum",
+   "basis": null,
+   "source": "s2",
+   "display": "₹10,000"
+  },
+  "h1": {
+   "value": 10.36,
+   "unit": "pct2",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "10.36%"
+  },
+  "h2": {
+   "value": 9.76,
+   "unit": "pct2",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "9.76%"
+  },
+  "h3": {
+   "value": 5.94,
+   "unit": "pct2",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "5.94%"
+  },
+  "h4": {
+   "value": 5.37,
+   "unit": "pct2",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "5.37%"
+  },
+  "h5": {
+   "value": 4.03,
+   "unit": "pct2",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "4.03%"
+  },
+  "h6": {
+   "value": 3.81,
+   "unit": "pct2",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "3.81%"
+  },
+  "h7": {
+   "value": 3.65,
+   "unit": "pct2",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "3.65%"
+  },
+  "h8": {
+   "value": 3.42,
+   "unit": "pct2",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "3.42%"
+  },
+  "h9": {
+   "value": 2.98,
+   "unit": "pct2",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "2.98%"
+  },
+  "h10": {
+   "value": 2.74,
+   "unit": "pct2",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "2.74%"
+  },
+  "hcount": {
+   "value": 73,
+   "unit": "count",
+   "period": "holdings without cash, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "73"
+  },
+  "nshares": {
+   "value": 70,
+   "unit": "count",
+   "period": "shares held, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "70"
   },
   "lump": {
    "value": 100000,
@@ -352,30 +408,6 @@
    "basis": null,
    "source": "s2",
    "display": "5th of 32"
-  },
-  "dcap": {
-   "value": 101,
-   "unit": "pctn",
-   "period": "the last 3 years, months the category median fell",
-   "basis": null,
-   "source": "s2",
-   "display": "101%"
-  },
-  "fall3y": {
-   "value": -15.31,
-   "unit": "pct",
-   "period": "largest fall, month-end NAVs, the last 3 years",
-   "basis": null,
-   "source": "s1",
-   "display": "−15.3%"
-  },
-  "mfall": {
-   "value": -15.14,
-   "unit": "pct",
-   "period": "largest fall, median of large cap funds, the last 3 years",
-   "basis": null,
-   "source": "s2",
-   "display": "−15.1%"
   }
  },
  "blocks": [
@@ -389,9 +421,11 @@
   },
   {
    "kind": "scope",
-   "text": "Direct plan, Growth option. NAV {nav}. Compared with other large cap funds, Direct plans.",
+   "text": "Direct plan, Growth option. NAV {nav}. Compared with other large cap funds, Direct plans. Benchmark: {bench}. Risk level {risk}, by the fund house. The Regular plan returns less, because it costs more: {terreg} a year.",
    "sources": [
-    "s1"
+    "s1",
+    "s4",
+    "s5"
    ]
   },
   {
@@ -496,6 +530,24 @@
    ]
   },
   {
+   "kind": "points",
+   "title": "What stands out",
+   "items": [
+    {
+     "claim": "It costs {ter} a year; the median costs {mter}.",
+     "meaning": "The median large cap fund, Direct plans."
+    },
+    {
+     "claim": "Its ten largest holdings are {top10} of the fund."
+    }
+   ],
+   "sources": [
+    "s2",
+    "s5",
+    "s6"
+   ]
+  },
+  {
    "kind": "chart",
    "title": "What {k10} put in five years ago is worth now",
    "form": "line",
@@ -562,7 +614,7 @@
     "Sep 2026",
     "Oct 2026",
     "Nov 2026",
-    "Dec 2026"
+    "24 Dec 2026"
    ],
    "series": [
     {
@@ -641,7 +693,7 @@
   },
   {
    "kind": "table",
-   "title": "What it holds: the largest of its {hcount} holdings, 30 Nov 2026",
+   "title": "What it holds: the largest of its {hcount} holdings, {nshares} of them shares, 30 Nov 2026",
    "columns": [
     {
      "key": "name",
@@ -800,12 +852,44 @@
    ],
    "note": "The ten largest are {top10} of the fund.",
    "sources": [
-    "s4"
+    "s6"
+   ]
+  },
+  {
+   "kind": "chart",
+   "title": "Its largest sectors, 30 Nov 2026",
+   "form": "bar",
+   "unit": "pct",
+   "x": [
+    "Financial Services",
+    "Automobile and Auto Components",
+    "Information Technology",
+    "Oil, Gas & Consumable Fuels",
+    "Telecommunication",
+    "Fast Moving Consumer Goods"
+   ],
+   "series": [
+    {
+     "name": "Share of the fund",
+     "values": [
+      39.1,
+      7.8,
+      6.6,
+      6.5,
+      5.6,
+      5.0
+     ]
+    }
+   ],
+   "source": "s6",
+   "sources": [
+    "s6"
    ]
   },
   {
    "kind": "table",
    "title": "What costs take from {lump} in 20 years, at a made-up {gross} a year before costs",
+   "note": "Costs as of 6 Nov 2026, from AMFI's expense ratio file.",
    "columns": [
     {
      "key": "what",
@@ -905,25 +989,22 @@
    ]
   },
   {
-   "kind": "twosides",
-   "title": "In market falls",
-   "left": {
-    "title": "Fell less than similar funds",
-    "points": [],
-    "emptyWhy": "Nothing in FinLit's figures on falls puts it on this side."
-   },
-   "right": {
-    "title": "Fell more than similar funds",
-    "points": [
-     "In the months the median large cap fund fell, over three years, this fund fell about {dcap} as much.",
-     "Its largest fall over three years was {fall3y}, against {mfall} for the median large cap fund."
-    ]
-   },
+   "kind": "points",
+   "title": "In market falls: about the same as similar funds",
+   "items": [
+    {
+     "claim": "It fell about {dcap} as much as the median.",
+     "meaning": "In the months the median large cap fund fell, over three years."
+    },
+    {
+     "claim": "Its largest fall over three years was {fall3y}.",
+     "meaning": "The median large cap fund's was {mfall}."
+    }
+   ],
    "sources": [
     "s1",
     "s2"
-   ],
-   "claims": false
+   ]
   },
   {
    "kind": "nothold",
@@ -960,15 +1041,21 @@
     },
     {
      "id": "s4",
-     "name": "Mirae Asset Mutual Fund, monthly portfolio disclosure",
-     "link": "https://www.miraeassetmf.co.in/docs/default-source/portfolios/miiof_nov2026.xlsx",
-     "date": "2026-11-30"
+     "name": "AMFI fund performance (amfiindia.com/otherdata/fund-performance)",
+     "link": "https://www.amfiindia.com/otherdata/fund-performance",
+     "date": "2026-12-23"
     },
     {
      "id": "s5",
      "name": "AMFI expense ratio (TER) file",
      "link": "/funds/118825",
      "date": "2026-11-06"
+    },
+    {
+     "id": "s6",
+     "name": "Mirae Asset Mutual Fund, monthly portfolio disclosure",
+     "link": "https://www.miraeassetmf.co.in/docs/default-source/portfolios/miiof_nov2026.xlsx",
+     "date": "2026-11-30"
     }
    ]
   },
@@ -982,7 +1069,7 @@
      "text": "How did Mirae Asset Large Cap Fund do in market falls?"
     },
     {
-     "text": "What does Mirae Asset Large Cap Fund cost over 20 years?"
+     "text": "What is the expense ratio of Mirae Asset Large Cap Fund?"
     }
    ]
   }

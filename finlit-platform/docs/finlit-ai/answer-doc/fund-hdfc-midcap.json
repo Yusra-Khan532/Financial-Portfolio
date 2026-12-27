@@ -136,6 +136,30 @@
    "source": "s3",
    "display": "18.3%"
   },
+  "bench": {
+   "value": "Nifty Midcap 150 TRI",
+   "unit": "text",
+   "period": "benchmark",
+   "basis": null,
+   "source": "s4",
+   "display": "Nifty Midcap 150 TRI"
+  },
+  "risk": {
+   "value": "Very High",
+   "unit": "text",
+   "period": "risk-o-meter level",
+   "basis": null,
+   "source": "s4",
+   "display": "Very High"
+  },
+  "terreg": {
+   "value": 1.31,
+   "unit": "pct2",
+   "period": "a year, Regular plan, as of 4 Nov 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "1.31%"
+  },
   "nav": {
    "value": 230.81,
    "unit": "inr",
@@ -144,20 +168,44 @@
    "source": "s1",
    "display": "₹230.81"
   },
-  "k10": {
-   "value": 10000,
-   "unit": "inr0",
-   "period": "made-up sum",
+  "gap1abs": {
+   "value": 1.7,
+   "unit": "pp",
+   "period": "1 year to 24 Dec 2026, against the median",
    "basis": null,
    "source": "s2",
-   "display": "₹10,000"
+   "display": "1.7 percentage points"
+  },
+  "dcap": {
+   "value": 88,
+   "unit": "pctn",
+   "period": "the last 3 years, months the category median fell",
+   "basis": null,
+   "source": "s2",
+   "display": "88%"
+  },
+  "fall3y": {
+   "value": -16.21,
+   "unit": "pct",
+   "period": "largest fall, month-end NAVs, the last 3 years",
+   "basis": null,
+   "source": "s1",
+   "display": "−16.2%"
+  },
+  "mfall": {
+   "value": -20.27,
+   "unit": "pct",
+   "period": "largest fall, median of mid cap funds, the last 3 years",
+   "basis": null,
+   "source": "s2",
+   "display": "−20.3%"
   },
   "ter": {
    "value": 0.74,
    "unit": "pct2",
    "period": "a year, as of 4 Nov 2026",
    "basis": null,
-   "source": "s4",
+   "source": "s5",
    "display": "0.74%"
   },
   "mter": {
@@ -167,6 +215,14 @@
    "basis": null,
    "source": "s2",
    "display": "0.92%"
+  },
+  "k10": {
+   "value": 10000,
+   "unit": "inr0",
+   "period": "made-up sum",
+   "basis": null,
+   "source": "s2",
+   "display": "₹10,000"
   },
   "lump": {
    "value": 100000,
@@ -233,37 +289,13 @@
    "display": "₹1,05,346 crore",
    "short": "1,05,346"
   },
-  "aumrank": {
-   "value": "1st of 29",
-   "unit": "text",
-   "period": "by size, Direct plans",
+  "aumof": {
+   "value": 29,
+   "unit": "count",
+   "period": "mid cap funds, Direct plans",
    "basis": null,
    "source": "s2",
-   "display": "1st of 29"
-  },
-  "dcap": {
-   "value": 88,
-   "unit": "pctn",
-   "period": "the last 3 years, months the category median fell",
-   "basis": null,
-   "source": "s2",
-   "display": "88%"
-  },
-  "fall3y": {
-   "value": -16.21,
-   "unit": "pct",
-   "period": "largest fall, month-end NAVs, the last 3 years",
-   "basis": null,
-   "source": "s1",
-   "display": "−16.2%"
-  },
-  "mfall": {
-   "value": -20.27,
-   "unit": "pct",
-   "period": "largest fall, median of mid cap funds, the last 3 years",
-   "basis": null,
-   "source": "s2",
-   "display": "−20.3%"
+   "display": "29"
   }
  },
  "blocks": [
@@ -277,9 +309,11 @@
   },
   {
    "kind": "scope",
-   "text": "Direct plan, Growth option. NAV {nav}. Compared with other mid cap funds, Direct plans.",
+   "text": "Direct plan, Growth option. NAV {nav}. Compared with other mid cap funds, Direct plans. Benchmark: {bench}. Risk level {risk}, by the fund house. The Regular plan returns less, because it costs more: {terreg} a year.",
    "sources": [
-    "s1"
+    "s1",
+    "s4",
+    "s5"
    ]
   },
   {
@@ -384,6 +418,28 @@
    ]
   },
   {
+   "kind": "points",
+   "title": "What stands out",
+   "items": [
+    {
+     "claim": "Over the last year it was {gap1abs} behind the median.",
+     "meaning": "Over five years it was well ahead of the median mid cap fund."
+    },
+    {
+     "claim": "In falls it fell about {dcap} as much as the median.",
+     "meaning": "The months the median mid cap fund fell, over three years."
+    },
+    {
+     "claim": "It costs {ter} a year; the median costs {mter}.",
+     "meaning": "The median mid cap fund, Direct plans."
+    }
+   ],
+   "sources": [
+    "s2",
+    "s5"
+   ]
+  },
+  {
    "kind": "chart",
    "title": "What {k10} put in five years ago is worth now",
    "form": "line",
@@ -450,7 +506,7 @@
     "Sep 2026",
     "Oct 2026",
     "Nov 2026",
-    "Dec 2026"
+    "24 Dec 2026"
    ],
    "series": [
     {
@@ -530,6 +586,7 @@
   {
    "kind": "table",
    "title": "What costs take from {lump} in 20 years, at a made-up {gross} a year before costs",
+   "note": "Costs as of 4 Nov 2026, from AMFI's expense ratio file.",
    "columns": [
     {
      "key": "what",
@@ -608,7 +665,7 @@
    ],
    "sources": [
     "s2",
-    "s4"
+    "s5"
    ]
   },
   {
@@ -620,7 +677,7 @@
      "meaning": "The fund house's scheme page names it."
     },
     {
-     "claim": "It manages {aum}, the largest of the mid cap funds ({aumrank}).",
+     "claim": "It manages {aum}, the largest of {aumof} mid cap funds.",
      "meaning": "A quarterly average to 30 Sep 2026, all plans together."
     }
    ],
@@ -629,25 +686,22 @@
    ]
   },
   {
-   "kind": "twosides",
-   "title": "In market falls",
-   "left": {
-    "title": "Fell less than similar funds",
-    "points": [
-     "In the months the median mid cap fund fell, over three years, this fund fell about {dcap} as much.",
-     "Its largest fall over three years was {fall3y}, against {mfall} for the median mid cap fund."
-    ]
-   },
-   "right": {
-    "title": "Fell more than similar funds",
-    "points": [],
-    "emptyWhy": "Nothing in FinLit's figures on falls puts it on this side."
-   },
+   "kind": "points",
+   "title": "In market falls: fell less than similar funds",
+   "items": [
+    {
+     "claim": "It fell about {dcap} as much as the median.",
+     "meaning": "In the months the median mid cap fund fell, over three years."
+    },
+    {
+     "claim": "Its largest fall over three years was {fall3y}.",
+     "meaning": "The median mid cap fund's was {mfall}."
+    }
+   ],
    "sources": [
     "s1",
     "s2"
-   ],
-   "claims": false
+   ]
   },
   {
    "kind": "nothold",
@@ -684,6 +738,12 @@
     },
     {
      "id": "s4",
+     "name": "AMFI fund performance (amfiindia.com/otherdata/fund-performance)",
+     "link": "https://www.amfiindia.com/otherdata/fund-performance",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "s5",
      "name": "AMFI expense ratio (TER) file",
      "link": "/funds/118989",
      "date": "2026-11-04"
@@ -694,13 +754,10 @@
    "kind": "followups",
    "items": [
     {
-     "text": "What are HDFC Mid Cap Fund's top 10 holdings?"
-    },
-    {
      "text": "How did HDFC Mid Cap Fund do in market falls?"
     },
     {
-     "text": "What does HDFC Mid Cap Fund cost over 20 years?"
+     "text": "What is the expense ratio of HDFC Mid Cap Fund?"
     }
    ]
   }

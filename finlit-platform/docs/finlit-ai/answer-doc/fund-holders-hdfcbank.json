@@ -4,14 +4,14 @@
  "subject": {
   "kind": "general",
   "id": "HDFCBANK",
-  "name": "HDFCBANK"
+  "name": "HDFC Bank"
  },
  "private": false,
  "cells": {
-  "fam": {
+  "nfunds": {
    "value": 10,
    "unit": "count",
-   "period": "fund families, latest portfolios",
+   "period": "funds, latest portfolios",
    "basis": null,
    "source": "s1",
    "display": "10"
@@ -96,19 +96,19 @@
    "source": "s1",
    "display": "1.19%"
   },
-  "excl": {
-   "value": "ASK, Abakkus, ITI, Lakshya, NJ, PGIM India, Samco, Taurus, Trust, Unifi, Zerodha",
+  "gone": {
+   "value": "HDFC, Kotak Mahindra, Edelweiss, Baroda BNP Paribas, Union, 360 ONE and 2 more",
    "unit": "text",
-   "period": "fund houses not loaded",
+   "period": "fund houses with no portfolio held for November or October 2026",
    "basis": null,
    "source": "s1",
-   "display": "ASK, Abakkus, ITI, Lakshya, NJ, PGIM India, Samco, Taurus, Trust, Unifi, Zerodha"
+   "display": "HDFC, Kotak Mahindra, Edelweiss, Baroda BNP Paribas, Union, 360 ONE and 2 more"
   }
  },
  "blocks": [
   {
    "kind": "verdict",
-   "text": "{fam} fund families hold HDFCBANK in their latest portfolios. UTI Nifty 50 Index Fund holds the most of its own fund, {w1}.",
+   "text": "Among the funds whose portfolios FinLit holds, {nfunds} funds hold HDFC Bank in their latest portfolios. UTI Nifty 50 Index Fund holds the most of its own fund, {w1}.",
    "sources": [
     "s1"
    ]
@@ -119,7 +119,7 @@
   },
   {
    "kind": "table",
-   "title": "The funds with the largest share in HDFCBANK",
+   "title": "The funds with the largest share in HDFC Bank",
    "rows": [
     {
      "cells": {
@@ -174,7 +174,7 @@
     {
      "cells": {
       "fund": {
-       "text": "UTI - Large Cap Fund"
+       "text": "UTI Large Cap Fund"
       },
       "pct": {
        "cell": "w6"
@@ -249,7 +249,7 @@
   },
   {
    "kind": "nothold",
-   "text": "Funds of the houses whose portfolios FinLit doesn't load are not counted: {excl}. The rupee value each fund holds isn't shown.",
+   "text": "Funds of the houses whose portfolios FinLit doesn't hold for November or October 2026 are not counted, largest first: {gone}. The rupee value each fund holds isn't shown.",
    "sources": [
     "s1"
    ]
@@ -269,10 +269,10 @@
    "kind": "followups",
    "items": [
     {
-     "text": "How much of HDFCBANK do mutual funds own in all?"
+     "text": "What are UTI Nifty 50 Index Fund's top 10 holdings?"
     },
     {
-     "text": "What does UTI Nifty 50 Index Fund hold?"
+     "text": "How has UTI Nifty 50 Index Fund done?"
     }
    ]
   }
