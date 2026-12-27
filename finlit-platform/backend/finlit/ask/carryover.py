@@ -193,6 +193,18 @@ def last_answer(history: Sequence[Any]) -> str:
     return ""
 
 
+def earlier_answers(history: Sequence[Any], n: int = 6) -> List[str]:
+    """The assistant turns' texts, newest first, at most n: used only to compare a reply with (present.repeats), never as a source. Pure: tested."""
+    out: List[str] = []
+    for t in reversed(list(history or [])):
+        role = getattr(t, "role", None) if not isinstance(t, dict) else t.get("role")
+        if role == "assistant":
+            out.append(str((getattr(t, "content", None) if not isinstance(t, dict) else t.get("content")) or ""))
+            if len(out) >= n:
+                break
+    return out
+
+
 def card_fits(card: Optional[Dict[str, Any]], question: str, asked: str, history: Sequence[Any]) -> Optional[Dict[str, Any]]:
     """The answer card for a follow-up, or None when it must not be served: the same card as the previous answer ("Go deeper" asks the same
     question again; the ladder answers instead), or the full company explainer opened only by a borrowed subject for a narrow question ("Why

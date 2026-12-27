@@ -1086,7 +1086,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 # OWN-AI (M9/M10 C1 to C3; behind ASK_EXPLAIN): a follow-up with no subject of its own takes the member's last one
                 asked, back = await carried(request, gw, question, body)
                 fb = ({"rung": "clarify", "text": back, "calls": [], "tools": [], "pages": []} if back
-                      else await ladder.no_model(gw, asked, named=who, reads=reads))
+                      else await ladder.no_model(gw, asked, named=who, reads=reads, earlier=carryover.earlier_answers(body.history)))
             finally:
                 await gw.aclose()
             rung = fb["rung"]
@@ -1456,7 +1456,8 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
             elif phrase:    # COM-31: "this stock" with no company named and no company's page: ask which, never guess (no model, not counted)
                 fb = {"rung": "clarify", **clarify.which_one(phrase), "tools": []}
             else:
-                fb = await ladder.no_model(gw, question if kind == "summary" else asked, named=named, intro=ladder.DATA_INTRO_NO_MODEL)
+                fb = await ladder.no_model(gw, question if kind == "summary" else asked, named=named, intro=ladder.DATA_INTRO_NO_MODEL,
+                                           earlier=carryover.earlier_answers(body.history))
         finally:
             await gw.aclose()
         if fb["rung"] == "clarify":

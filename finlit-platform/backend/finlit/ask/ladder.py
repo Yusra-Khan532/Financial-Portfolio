@@ -3549,13 +3549,39 @@ def _only_company_card(used: Sequence[Tuple[str, Dict[str, Any]]]) -> Optional[s
 
 async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol: Optional[str] = None,
                    reads: Sequence[Tuple[str, Dict[str, Any], Any]] = (), intro: str = DATA_INTRO, seconds: float = FALLBACK_SECONDS,
-                   read_more: bool = True) -> Dict[str, Any]:
-    """Rungs 3 and 4: an answer without any model. {"text", "rung" ("data" | "have"), "calls", "tools", "pages"}. Never raises, never empty."""
+                   read_more: bool = True, earlier: Sequence[str] = ()) -> Dict[str, Any]:
+    """Rungs 3 and 4: an answer without any model. {"text", "rung" ("data" | "have"), "calls", "tools", "pages"}. Never raises, never empty.
+    Behind ASK_EXPLAIN (A14's audit of 27 Dec 2026, ask/present.py): the text goes out through present.tidy (F1 no fixed intro, F5 dates as
+    words, F9 no line cut at "…"); a reply that is one of the conversation's `earlier` answers again is answered once more without the card,
+    and when that is the same again, says nothing new is held (F8); a follow-up chip the reply already answers is dropped (F16). Switch off,
+    the reply is main's to the byte."""
+    args = dict(named=named, symbol=symbol, reads=reads, intro=intro, seconds=seconds, read_more=read_more)
+    res = await _no_model(gw, question, **args)
+    from . import explain
+    if not (explain.on() and isinstance(res, dict) and res.get("text")):
+        return res
+    from . import present
+    if earlier and present.repeats(str(res["text"]), earlier):
+        again = await _no_model(gw, question, cards=False, **args)
+        if again.get("text") and not present.repeats(str(again["text"]), earlier):
+            res = again
+        else:                               # nothing beyond the earlier answer: one plain line, no chips, no parts
+            res = {k: v for k, v in res.items() if k not in ("followups", "parts")}
+            res["text"] = present.nothing_new(str(res["text"]))
+    res = {**res, "text": present.tidy(str(res["text"]), (DATA_INTRO_NO_MODEL,))}
+    if isinstance(res.get("followups"), list):
+        res["followups"] = present.chips(res["followups"], res["text"])     # a list still, empty when every chip was answered
+    return res
+
+
+async def _no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol: Optional[str] = None,
+                    reads: Sequence[Tuple[str, Dict[str, Any], Any]] = (), intro: str = DATA_INTRO, seconds: float = FALLBACK_SECONDS,
+                    read_more: bool = True, cards: bool = True) -> Dict[str, Any]:
     until = time.monotonic() + seconds
     who = [x for x in [*named, *([symbol] if symbol else [])] if x]
     hidden: Optional[Dict[str, Any]] = None       # OWN-AI: the data answer the on-topic guard held back (its score and Learn links)
     try:
-        if card_hook is not None:                  # B3: the answer cards, when they are in
+        if card_hook is not None and cards:        # B3: the answer cards, when they are in (not when the card was the earlier answer: F8)
             try:
                 got = await asyncio.wait_for(card_hook(gw, question, symbol, list(reads)), timeout=max(0.5, until - time.monotonic()))
             except Exception:
