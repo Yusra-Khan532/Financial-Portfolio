@@ -701,9 +701,9 @@ def test_the_honest_document_keeps_the_pages_the_honest_reply_chose_and_never_a_
 
 def test_a_difference_asked_is_the_subject_and_each_term_it_names_has_its_meaning():
     doc = _hon("What is the difference between fiscal deficit, revenue deficit and primary deficit?")          # FIS-04
-    assert doc["blocks"][0]["text"] == ("FinLit doesn't hold a text on the difference between fiscal deficit, revenue deficit and primary "
-                                        "deficit.")
-    assert [b["term"] for b in doc["blocks"] if b["kind"] == "definition"] == ["Fiscal deficit", "Primary deficit"]
+    # the coordinator (27 Dec 2026, 16:01): every side held, as the side-by-side card finds them: the meanings side by side lead
+    assert doc["blocks"][0]["text"].startswith("Fiscal deficit: ")
+    assert [b["term"] for b in doc["blocks"] if b["kind"] == "definition"] == ["Revenue deficit", "Primary deficit"]
     doc = _hon("What is the difference between GDP and GVA, and why do they diverge?")                          # ECO-02: never "on GDP"
     assert doc["blocks"][0]["text"] == "FinLit doesn't hold a text on the difference between GDP and GVA."
 
@@ -834,8 +834,8 @@ def test_a_difference_whose_terms_are_all_held_puts_both_meanings_side_by_side()
     assert doc["blocks"][0]["text"] == ("EBITDA is earnings before interest, tax, depreciation and amortisation; the operating profit is profit "
                                         "from the core business: revenue minus operating costs, before interest, depreciation, tax and other income.")
     assert doc["blocks"][1]["text"] == "FinLit holds no text comparing them."
-    doc = _hon("What is the difference between fiscal deficit, revenue deficit and primary deficit?")     # one of three not held: not side by side
-    assert doc["blocks"][0]["text"].startswith("FinLit doesn't hold")
+    doc = _hon("What is the difference between fiscal deficit, revenue deficit and primary deficit?")     # all three held now (FIS-04)
+    assert doc["blocks"][0]["text"].startswith("Fiscal deficit: ") and doc["blocks"][-2]["text"] == "FinLit holds no text comparing them."
 
 
 def test_com_03_cmd_01_mfd_29():

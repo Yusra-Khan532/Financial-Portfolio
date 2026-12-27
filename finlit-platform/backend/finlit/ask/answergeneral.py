@@ -1403,6 +1403,16 @@ def reported_line(question: str) -> str:
     return f"FinLit doesn't hold {said}."
 
 
+def meanings_document(question: str) -> Optional[Dict[str, Any]]:
+    """The honest document when it leads with what the Glossary holds (a meaning, or the meanings side by side), never with what is not held:
+    the designed answer for a meaning asked when the FinLit-data pieces make none (EDU-02: no Learn line on the subject). None otherwise."""
+    doc = honest(question)
+    first = next((b for b in (doc or {}).get("blocks") or [] if b.get("kind") == "verdict"), None)
+    if not first or str(first.get("text") or "").startswith("FinLit "):
+        return None
+    return doc
+
+
 _CARD_HEADING = re.compile(r"^(?:key highlights|highlights|summary|overview)\b[^.]{0,80}:|\(FinLit Learn, Full report\)\s{0,2}$|"
                            r"\bside by side from the FinLit Glossary\b", re.I)
 
@@ -1807,6 +1817,10 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
         if D.words_in(meaning, {}) > 120:
             continue                                                # a meaning not shown is no source (M5-Q9's two terms)
         sid = made.source({"source": f"FinLit Glossary › {term['term']}", "link": f"/glossary#{term['id']}"})
+        if D.typed_figure(str(term["term"])) and not _meaning_asked(q, str(term["term"])):
+            continue                                                # TRD-03: "Moving average (50-day, 200-day)" as a term name stands only in line one
+        if D.typed_figure(meaning) and len(terms) > 1:
+            continue                                                # several terms (M5-Q9): a meaning with figures is not shown, as before
         if sid and D.typed_figure(meaning):
             meaning = made.named(meaning, sid, "")                  # PFT-05: "about 50% for needs": each figure a cell of the Glossary entry
             if D.typed_figure(meaning):
@@ -1844,6 +1858,8 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
         first = blocks[0]["text"] if _series(q) else asked_line
         blocks = [{"kind": "verdict", "text": first}, *defs,
                   *([{"kind": "nothold", "text": rest}] if rest and not rest.endswith("the other part asked.") and not _series(q) else [])]
+    elif not between and not several and len(defs) == 1 and "{held." in defs[0]["text"] and not _meaning_asked(q, str(defs[0]["term"])):
+        blocks = [{"kind": "verdict", "text": held_line(q, "", False)}, *defs]   # TRD-03: "which stocks crossed ...": the meaning follows, never leads
     elif not between and not several and len(defs) == 1:          # the coordinator's A2 (27 Dec 2026): a held term is never "not held"
         b = defs[0]
         first = _sentences(b["text"])[0].rstrip(".")

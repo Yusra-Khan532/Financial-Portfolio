@@ -186,3 +186,30 @@ def test_the_honest_reply_names_the_asked_part_when_it_has_no_subject():
     q = "Which Nifty 500 companies saw promoter pledging rise by more than 5 percentage points in the latest quarter?"
     assert ladder._have_line(q) == "FinLit doesn't hold which Nifty 500 companies saw promoter pledging rise in the latest quarter."
     assert ladder._have_line("What is the outlook for cement?") == "FinLit doesn't hold an answer to this question."   # as before
+
+
+@pytest.mark.parametrize("card,question,gives", [
+    ({"kind": "define", "text": "DuPont analysis: A way of splitting return on equity ..."}, "What is the DuPont breakdown of ROE?", True),
+    ({"kind": "terms", "text": "Fiscal deficit, Revenue deficit and Primary deficit, side by side from the FinLit Glossary. [FinLit Glossary]"},
+     "What is the difference between fiscal deficit, revenue deficit and primary deficit?", True),
+    ({"kind": "section", "text": "Key highlights: Banks (FinLit Learn, Full report)\n- ..."}, "How did the banking industry do?", True),
+    ({"kind": "economy", "text": "What do inflation expectation surveys show?\n\n- ..."}, "What do inflation expectation surveys show?", True),
+    ({"kind": "index_high", "text": "The Nifty 50 closed at 22,888.95 on 19 Oct 2026, 13.06% below ..."}, "How far is the Nifty from its 52-week high?", False),
+    ({"kind": "concept", "text": "The EMI on a loan of ₹50,00,000 at 8.5% a year for 20 years is about ₹43,391 a month."}, "What is the EMI?", False),
+    ({"kind": "compare", "text": "Both compare a futures price with today's price."}, "What is contango versus backwardation?", False),
+])
+def test_a_plain_card_gives_way_to_the_designed_answer_but_a_held_figure_stays(card, question, gives):
+    # the coordinator (27 Dec 2026, 16:01): explain on, a designed answer wins over a plain card, except a card with a held figure asked
+    assert G.card_gives_way(card, question) is gives
+
+
+def test_the_meanings_side_by_side_and_a_meaning_with_figures_are_designed_documents():
+    doc = G.honest("What is the difference between fiscal deficit, revenue deficit and primary deficit?", [])
+    assert D.validate(doc) == [] and D.said(doc["blocks"][0]["text"], doc["cells"]).startswith("Fiscal deficit: ")         # FIS-04
+    assert [b["term"] for b in doc["blocks"] if b["kind"] == "definition"][-2:] == ["Revenue deficit", "Primary deficit"]
+    assert doc["blocks"][-2] == {"kind": "nothold", "text": "FinLit holds no text comparing them."}
+    doc = G.honest("What is the 50/30/20 budgeting rule?", [])                                                           # PFT-05
+    assert D.validate(doc) == [] and D.said(doc["blocks"][0]["text"], doc["cells"]).startswith(
+        "50/30/20 budgeting rule: A simple way to split take-home pay: about 50% for needs")
+    assert G.meanings_document("What is the difference between revenue, EBITDA, operating profit and net profit?") is not None   # EDU-02
+    assert G.meanings_document("What is the outlook for cement?") is None
