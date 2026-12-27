@@ -760,7 +760,7 @@
   {
    "id": "s74",
    "publisher": "Supreme Court of India (hosted by SEBI)",
-   "document": "Order dated February 12, 2021, Franklin Templeton Trustee Services v. Amruta Garg and others",
+   "document": "Order dated February 12, 2021, appeals of Franklin Templeton's trustee company on the winding up of six debt schemes",
    "section": "paras 4, 5 and 39-42; the notice quoted at pp. 43-45",
    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2021/1626671804021.pdf",
    "published": "2021-02-12",
@@ -1147,7 +1147,7 @@
   {
    "id": "s118",
    "publisher": "Supreme Court of India",
-   "document": "Order dated July 24, 2024, Franklin Templeton Trustee Services v. Amruta Garg and others, Civil Appeal Nos. 498-501 of 2021",
+   "document": "Order dated July 24, 2024, appeals of Franklin Templeton's trustee company on the winding up of six debt schemes, Civil Appeal Nos. 498-501 of 2021",
    "section": "pages 5 and 6",
    "url": "https://api.sci.gov.in/supremecourt/2020/25496/25496_2020_2_102_54088_Order_24-Jul-2024.pdf",
    "published": "2024-07-24",
@@ -2183,7 +2183,7 @@
   },
   {
    "id": "f115",
-   "text": "Six Franklin Templeton debt schemes had assets of ₹25,648 crore on April 23, 2020, by the trustees' figures recorded in the Supreme Court's order of February 12, 2021 in Franklin Templeton Trustee Services v. Amruta Garg; the appeals were pending on November 30, 2026 by the fund house's document.",
+   "text": "Six Franklin Templeton debt schemes had assets of ₹25,648 crore on April 23, 2020, by the trustees' figures recorded in the Supreme Court's order of February 12, 2021 in the appeals of Franklin Templeton's trustee company; the appeals were pending on November 30, 2026 by the fund house's document.",
    "value": 25648,
    "unit": "₹ crore",
    "source": "s74",
@@ -2192,7 +2192,7 @@
   },
   {
    "id": "f116",
-   "text": "The Supreme Court's order of February 12, 2021 in Franklin Templeton Trustee Services v. Amruta Garg held that consent to winding up means a majority of the unitholders who took part in the poll. It decided only that question; the appeals were pending on November 30, 2026 by the fund house's document.",
+   "text": "The Supreme Court's order of February 12, 2021 in the appeals of Franklin Templeton's trustee company held that consent to winding up means a majority of the unitholders who took part in the poll. It decided only that question; the appeals were pending on November 30, 2026 by the fund house's document.",
    "value": null,
    "unit": null,
    "source": "s74",
@@ -2210,7 +2210,7 @@
   },
   {
    "id": "f118",
-   "text": "The Supreme Court's order of July 14, 2021 in Franklin Templeton Trustee Services v. Amruta Garg held that consent is not needed before the winding-up notice; it is sought after publication. The Court kept the appeals open; the appeals were pending on November 30, 2026 by the fund house's document.",
+   "text": "The Supreme Court's order of July 14, 2021 in the appeals of Franklin Templeton's trustee company held that consent is not needed before the winding-up notice; it is sought after publication. The Court kept the appeals open; the appeals were pending on November 30, 2026 by the fund house's document.",
    "value": null,
    "unit": null,
    "source": "s76",
@@ -2237,7 +2237,7 @@
   },
   {
    "id": "f123",
-   "text": "The Supreme Court's order of July 24, 2024 in Franklin Templeton Trustee Services v. Amruta Garg accepted the closure report on the winding up of the six debt schemes and sent ₹85.94 crore of unclaimed money to Franklin Templeton Mutual Fund; the appeals were pending on November 30, 2026 by the fund house's document.",
+   "text": "The Supreme Court's order of July 24, 2024 in the appeals of Franklin Templeton's trustee company accepted the closure report on the winding up of the six debt schemes and sent ₹85.94 crore of unclaimed money to Franklin Templeton Mutual Fund; the appeals were pending on November 30, 2026 by the fund house's document.",
    "value": 85.94,
    "unit": "₹ crore",
    "source": "s118",
@@ -2714,7 +2714,7 @@
   },
   {
    "id": "f176",
-   "text": "The Supreme Court's order of February 12, 2021 in Franklin Templeton Trustee Services v. Amruta Garg records, from the trustees' submissions, assets of ₹26,343 crore for the six schemes on January 15, 2021, against ₹25,648 crore on April 23, 2020; the appeals were pending on November 30, 2026 by the fund house's document.",
+   "text": "The Supreme Court's order of February 12, 2021 in the appeals of Franklin Templeton's trustee company records, from the trustees' submissions, assets of ₹26,343 crore for the six schemes on January 15, 2021, against ₹25,648 crore on April 23, 2020; the appeals were pending on November 30, 2026 by the fund house's document.",
    "value": 26343,
    "unit": "₹ crore",
    "source": "s74",
@@ -2723,7 +2723,7 @@
   },
   {
    "id": "f177",
-   "text": "The trustees' notice winding up the six Franklin Templeton debt schemes, as quoted in the Supreme Court's order of February 12, 2021 in Franklin Templeton Trustee Services v. Amruta Garg, cited a dramatic fall in liquidity in parts of the corporate bond market in the wake of Covid-19, redemption pressures from heightened risk aversion and mark-to-market losses after a rise in yields. These are the trustees' words, not a finding; the appeals were pending on November 30, 2026 by the fund house's document.",
+   "text": "The trustees' notice winding up the six Franklin Templeton debt schemes, as quoted in the Supreme Court's order of February 12, 2021 in the appeals of Franklin Templeton's trustee company, cited a dramatic fall in liquidity in parts of the corporate bond market in the wake of Covid-19, redemption pressures from heightened risk aversion and mark-to-market losses after a rise in yields. These are the trustees' words, not a finding; the appeals were pending on November 30, 2026 by the fund house's document.",
    "value": null,
    "unit": null,
    "source": "s74",
@@ -3137,7 +3137,7 @@
   },
   {
    "id": "f223",
-   "text": "The Supreme Court's order of July 24, 2024 in Franklin Templeton Trustee Services v. Amruta Garg says the appeals are to be listed again after the appeals before the Securities Appellate Tribunal are decided; both were pending on November 30, 2026 by the fund house's document.",
+   "text": "The Supreme Court's order of July 24, 2024 in the appeals of Franklin Templeton's trustee company says the appeals are to be listed again after the appeals before the Securities Appellate Tribunal are decided; both were pending on November 30, 2026 by the fund house's document.",
    "value": null,
    "unit": null,
    "source": "s118",
