@@ -1,8 +1,15 @@
 """Task #923 (the coordinator, 27 Dec 2026): a lender's measures shown on one basis across the quarters, the capital ratio always standalone,
 the other basis in the cell's note, and a move of more than 2 points in one quarter held for the eye on every path."""
+import re
 from datetime import date
 
+from finlit.ask import kpicards as KC
+from finlit.kpireg import nbfc_results as NR
+from finlit.kpireg import registry as R
 from finlit.kpireg import service as S
+
+# the member-text guard's pattern (a working name, a path, a module, a code identifier or a task number never reaches a page)
+MEMBER_TEXT_WORKING = re.compile(r"RESULTS-READER|ANSWER-FORMAT|coordinator|\bsession\b|kpireg|\.py\b|#\d+|\btask\s*\d+|\b[a-z]+_[a-z0-9_]+\b")
 
 Q = [date(2025, 9, 30), date(2025, 12, 31), date(2026, 3, 31), date(2026, 6, 30), date(2026, 9, 30)]
 
@@ -54,9 +61,70 @@ def test_quarters_not_next_to_each_other_are_not_compared():
     assert holds == [] and len(kept) == 2
 
 
-def test_a_held_value_is_left_out_on_every_path_and_its_document_reads_not_read_yet():
-    rows = [_v("car", Q[3], 20.9, "standalone"), _v("car", Q[4], 9.0, "standalone")]
-    assert S.shown(rows) == []
+FIN = R.for_classification("Finance", "Holding Company")
+BI = next((k.applies[0] for k in FIN.kpis if k.id == "car" and k.applies), "Non Banking Financial Company (NBFC)")
+TODAY = date(2026, 12, 20)
+
+
+def _block(values, held):
+    body = S.table(FIN, [{"symbol": "ZZL", "name": "ZZ Lender", "basic_industry": BI}], values, [], {}, TODAY, None, held)
+    return {"symbol": "ZZL", "industry": FIN.name, "kpis": R.public(FIN)["kpis"], "company": body["companies"][0], "quarters": body["quarters"]}
+
+
+def test_the_hold_is_decided_from_the_whole_series_and_the_table_and_the_answer_both_leave_the_quarter_out_saying_it_is_held():
+    rows = [_v("car", Q[0], 21.0, "standalone"), _v("car", Q[1], 20.8, "standalone"), _v("car", Q[2], 20.6, "standalone"),
+            _v("car", Q[3], 20.9, "standalone"), _v("car", Q[4], 9.0, "standalone")]
     held: list = []
     keep, gone = S.withdraw(rows, held)
-    assert keep == [] and len(held) == 1 and sorted(gone) == sorted([("car", f"L{Q[3].isoformat()}"), ("car", f"L{Q[4].isoformat()}")])
+    assert gone == [] and [r["period_end"] for r in keep] == Q[:3] and held[0]["points"] == 2.0
+    block = _block(keep, held)
+    cells = {c["periodEnd"]: c for c in block["company"]["kpis"]["car"]}
+    for end, side in ((Q[3], "after"), (Q[4], "before")):
+        c = cells[end.isoformat()]
+        assert c["value"] is None and c["reason"] == c["status"] == "held" and c["document"]["link"] == f"L{end.isoformat()}"
+        assert c["why"] == f"FinLit is holding this figure back until a person has checked it against the filing: it moves more than 2 points from the quarter {side}."
+        assert "not read" not in c["why"] and not MEMBER_TEXT_WORKING.search(c["why"])
+    answer = KC.card(block, ["car"])                                        # the ask path reads the same block: the held quarters are not in it
+    text = "\n".join(answer["lines"] if isinstance(answer, dict) and "lines" in answer else [str(answer)])
+    assert "9%" not in text and "20.9" not in text and "20.6" in text
+
+
+def test_the_per_row_door_leaves_the_hold_to_the_whole_series():
+    rows = [_v("car", Q[4], 9.0, "standalone")]                             # one quarter alone cannot be held or released
+    assert S.shown(rows) == rows
+
+
+def test_a_capital_ratio_move_passes_when_the_same_filings_net_worth_moves_the_same_way_by_15_percent():
+    def worth(end, crore, link="F"):
+        return {**_v(NR.NET_WORTH, end, crore, "standalone"), "unit": "crore", "link": link}
+    car = [_v("car", Q[2], 20.40, "standalone"), _v("car", Q[3], 34.17, "standalone")]
+    kept, holds = S.move_holds(car + [worth(Q[2], 65244.09), worth(Q[3], 108297.48)])        # Shriram Finance's capital raise
+    assert holds == [] and {r["period_end"] for r in kept if r["kpi"] == "car"} == {Q[2], Q[3]}
+    for w in ([worth(Q[2], 65244.09), worth(Q[3], 70000.0)],                                    # up 7%: not enough
+              [worth(Q[2], 108297.48), worth(Q[3], 65244.09)],                                  # net worth falls while the ratio rises
+              [worth(Q[2], 65244.09, "F1"), worth(Q[3], 108297.48, "F2")],                      # two filings, none printing both dates
+              [worth(Q[2], 65244.09), worth(Q[3], 108297.48), worth(Q[2], 65244.09, "G"), worth(Q[3], 66000.0, "G")]):   # filings disagree
+        assert len(S.move_holds(car + w)[1]) == 1, w
+    kept, holds = S.move_holds([_v("gnpa", Q[2], 1.0, "standalone"), _v("gnpa", Q[3], 4.0, "standalone"), worth(Q[2], 1.0), worth(Q[3], 9.0)])
+    assert len(holds) == 1                                                  # the release is the capital ratio's only
+
+
+def test_only_figures_in_percent_are_compared():
+    rows = [{**_v("gnpa", Q[2], 1000.0, "standalone"), "unit": "crore"}, {**_v("gnpa", Q[3], 3000.0, "standalone"), "unit": "crore"}]
+    assert S.move_holds(rows)[1] == []
+
+
+def test_a_bank_with_consolidated_in_three_quarters_and_standalone_in_five_shows_standalone():
+    vals = [_v("gnpa", e, 2.0, "standalone", sym="ZZB") for e in Q] + [_v("gnpa", e, 2.1, "consolidated", sym="ZZB") for e in Q[2:]]
+    assert {v["basis"] for v in S.one_basis(vals, Q)} == {"standalone"}
+
+
+def test_gross_stage_3_carries_the_rbi_norms_figure_of_the_same_filing_as_a_sentence():
+    st = [_v("gnpa", e, 3.25, "standalone") for e in Q]
+    rbi = [{**_v(NR.RBI_GNPA, Q[4], 4.44, "standalone"), "link": f"L{Q[4].isoformat()}"}]
+    block = _block(st + rbi, [])
+    cell = next(c for c in block["company"]["kpis"]["gnpa"] if c["periodEnd"] == Q[4].isoformat())
+    assert cell["basisNote"] == "Standalone. The company also prints 4.44% on RBI's norms."
+    other = next(c for c in block["company"]["kpis"]["gnpa"] if c["periodEnd"] == Q[3].isoformat())
+    assert other["basisNote"] == "Standalone."
+    assert NR.RBI_GNPA not in {k.id for k in FIN.kpis} and NR.NET_WORTH not in {k.id for k in FIN.kpis}     # never a figure of their own
