@@ -148,7 +148,8 @@ EQUAL_PHRASES = (("bad loans", "bad-loans"), ("gross npa", "gross-npa"), ("forei
 _NAME_OF = {w: min(g) for g in EQUAL_WORDS for w in g}
 # Words and phrases that ask nothing ("Explain what working capital means" = "What is working capital?"), and word forms read as one stem
 _ASKING = {"explain", "mean", "means", "meaning", "tell", "describe", "money"}
-_ASKING_PHRASES = re.compile(r"\b(?:do i pay|for me|how long)\b", re.I)
+_ASKING_PHRASES = re.compile(r"\b(?:do i pay|for me)\b", re.I)
+_LOCK_WORDS = re.compile(r"\b(?:lock-?in|locked|lock)\b", re.I)  # "how long" asks a duration, except beside a lock-in word
 _FORM = {"investor": "investor", "investors": "investor"}           # "invest", "invested", "investing" share a stem; an investor is not one
 
 
@@ -160,6 +161,8 @@ def _content(text: str) -> set:
     words of EQUAL_WORDS (and EQUAL_PHRASES) read as one, words that ask nothing left out, the when-words (this month, last week) left out, an aside in brackets left out."""
     out = set()
     text = _ASKING_PHRASES.sub(" ", re.sub(r"\([^)]*\)", " ", html.unescape(str(text or ""))))
+    if _LOCK_WORDS.search(text):
+        text = re.sub(r"\bhow long\b", " ", text, flags=re.I)        # "how long is money locked in" = "the lock-in"
     for a, b in EQUAL_PHRASES:
         text = re.sub(r"\b" + re.escape(a) + r"\b", b, text, flags=re.I)
     for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9&/+'-]*", text):
