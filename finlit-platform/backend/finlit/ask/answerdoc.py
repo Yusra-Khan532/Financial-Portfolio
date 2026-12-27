@@ -25,7 +25,7 @@ TYPES = ("results", "overview", "change", "comparison", "valuation", "sector", "
          "management", "advice", "howto", "figure", "report")
 BLOCKS = ("verdict", "scope", "keyfigures", "table", "bridge", "chart", "points", "twosides", "definition", "timeline", "quote", "howtoread", "watch",
           "nothold", "sources", "followups")
-UNITS = ("inr_cr", "inr", "inr0", "num", "pctn", "ppn", "pct", "pct2", "pp", "pp2", "pts2", "x", "count", "days", "text")
+UNITS = ("inr_cr", "inr", "inr0", "num", "pctn", "ppn", "pct", "pct2", "pp", "pp2", "pts2", "x", "x2", "count", "days", "text")
 COLUMN_TYPES = ("text", "money", "percent", "multiple", "number", "date")
 BASES = ("consolidated", "standalone")
 GOOD = ("up", "down", "none")                 # which way is good for a measure; the page colours a change only for up or down
@@ -57,20 +57,23 @@ def grouped(v: float, places: int) -> str:
 def show(value: Any, unit: str, signed: bool = False, loss: bool = False) -> str:
     """A cell's display text; the only place in an answer document where a number becomes text. `signed`: a change, "+5.6%". `loss`: a profit
     line, where below zero reads "loss of", never a bare minus. "pct2" is a ratio a filing prints to two decimals (net NPA 0.42%), where one
-    decimal would lose the change; every other percentage has one. "num", "pctn" and "ppn" are for a sum's own figures, written as given ("12%"). "pts2" is percentage points under a column head that says so."""
+    decimal would lose the change; every other percentage has one. "num", "pctn" and "ppn" are for a sum's own figures, written as given ("12%"). "pts2" is percentage points under a column head that says so. "x2" is a multiple whose second decimal a reader needs to redo a sum ("1.63 times").
+    Fewer than ten days have a decimal, or "1 day" would stand in every row."""
     if unit == "text":
         return " ".join(str(value).split())
     v = float(value)
-    places = {"inr_cr": 0 if abs(v) >= 100 else 1, "inr": 2, "inr0": 0, "pct": 1, "pct2": 2, "pp": 1, "pp2": 2, "pts2": 2, "x": 1, "count": 0, "days": 0, "num": 2, "pctn": 2, "ppn": 2}[unit]
+    places = {"inr_cr": 0 if abs(v) >= 100 else 1, "inr": 2, "inr0": 0, "pct": 1, "pct2": 2, "pp": 1, "pp2": 2, "pts2": 2, "x": 1, "x2": 2, "count": 0, "days": 1 if abs(v) < 10 and v != int(v) else 0, "num": 2, "pctn": 2, "ppn": 2}[unit]
     if unit == "count" and v != int(v):
         places = 1
     n = grouped(v, places)
+    if unit == "days":
+        n = n.removesuffix(".0")
     if unit == "inr_cr":                                   # "₹84 crore": a decimal only when it says something
         n = n.removesuffix(".0")
     if unit in ("num", "pctn", "ppn"):                     # as a person writes it: "12%", "8.5%", "8.04"
         n = n.rstrip("0").rstrip(".")
     zero = not re.search(r"[1-9]", n)
-    body = {"inr_cr": f"{RUPEE}{n} crore", "inr": f"{RUPEE}{n}", "inr0": f"{RUPEE}{n}", "pct": f"{n}%", "pct2": f"{n}%", "pp": f"{n} percentage points", "pp2": f"{n} percentage points", "pts2": n, "x": f"{n} times", "num": n, "pctn": f"{n}%", "ppn": "1 percentage point" if n == "1" else f"{n} percentage points",
+    body = {"inr_cr": f"{RUPEE}{n} crore", "inr": f"{RUPEE}{n}", "inr0": f"{RUPEE}{n}", "pct": f"{n}%", "pct2": f"{n}%", "pp": f"{n} percentage points", "pp2": f"{n} percentage points", "pts2": n, "x": f"{n} times", "x2": f"{n[:-1] if n.endswith('0') else n} times", "num": n, "pctn": f"{n}%", "ppn": "1 percentage point" if n == "1" else f"{n} percentage points",
             "count": n, "days": "1 day" if n == "1" else f"{n} days"}[unit]
     if zero:
         return "nil" if unit == "inr_cr" else body
@@ -323,6 +326,8 @@ def _check_chart(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[str
         p.append("chart: no source")
     if any(not isinstance(m, int) or not 0 <= m < len(x) or any((s.get("values") or [None] * len(x))[m] is None for s in series) for m in b.get("marks") or []):
         p.append("chart: a mark on a bar that is not there")
+    if b.get("at") is not None and (len(b["at"]) != len(x) or any(v <= u for u, v in zip(b["at"], b["at"][1:]))):
+        p.append("chart: its places on the time axis don't fit its periods")
     for s in series:
         vals = s.get("values") or []
         if len(vals) != len(x):
@@ -454,9 +459,15 @@ def _block_sources(b: Dict[str, Any], cells: Dict[str, Any]) -> List[str]:
     return list(dict.fromkeys(out))
 
 
+def _opens(text: str) -> bool:
+    """Whether a point opens with a short claim and goes on: "Costs outran income. Total expenses rose 9.6%, ..."."""
+    m = re.match(r"(.+?[.!?:]) (?=[A-Z0-9\u20b9\u201c])", text)
+    return bool(m) and len(m[1]) <= 90          # type: ignore[index]
+
+
 def with_sources(doc: Any) -> Any:
     """The document with each block's whole source list on it (`sources`, in the order of the list at the end), so that whoever draws a block shows
-    all of them. A block whose words are FinLit's own explanation and rest on no source has none."""
+    all of them: one rule for every block, with one source or several. A block whose words name no source of their own stands on the document's opening."""
     if not isinstance(doc, dict):
         return doc
     short_claims(doc.get("blocks") or [], doc.get("cells") or {})
@@ -475,6 +486,12 @@ def with_sources(doc: Any) -> Any:
                 b.pop("source", None)
             for x in b.get("items") or [] if b.get("kind") == "watch" else []:
                 x.pop("source", None)
+    opening = next((b.get("sources") for b in doc.get("blocks") or [] if b.get("kind") == "verdict"), None) or [i for i in order if i in cited or i not in known][:1]
+    for b in doc.get("blocks") or []:
+        if b.get("kind") == "twosides":                    # in one box every point opens with its claim, or none does
+            b["claims"] = all(_opens(said(p, doc.get("cells") or {})) for s in ("left", "right") for p in (b.get(s) or {}).get("points") or [])
+        if b.get("kind") in ("table", "chart", "points", "twosides", "watch", "howtoread") and not b.get("sources") and opening:
+            b["sources"] = list(opening)
     for b in doc.get("blocks") or []:                      # a report whose line was left out in the end is no source of this document
         if b.get("kind") == "sources":
             b["items"] = [x for x in b["items"] if x["id"] in cited or x["id"] not in known]
@@ -652,11 +669,11 @@ def schema() -> Dict[str, Any]:
         block("keyfigures", ["items"], items=arr(obj(["name", "cell"], name=text, cell=ref, change=ref, says=text, good={"enum": list(GOOD)}), 2, 4)),
         block("bridge", ["title", "items", "total"], title=text, note=text, items=arr(obj(["name", "cell"], name=text, cell=ref), 2, 6), total=obj(["name", "cell"], name=text, cell=ref)),
         block("table", ["columns", "rows"], title=text, note=text, columns=arr(column, 2, 5),
-              rows=arr(obj(["cells"], group=text, best=text, detail={"type": "boolean"}, good={"enum": list(GOOD)}, cells={"type": "object", "additionalProperties": value}), 2, 10)),
+              rows=arr(obj(["cells"], group=text, solo={"type": "boolean"}, when=text, best=text, detail={"type": "boolean"}, good={"enum": list(GOOD)}, cells={"type": "object", "additionalProperties": value}), 2, 10)),
         block("chart", ["title", "form", "unit", "x", "series", "source"], title=text, form={"enum": ["bar", "line"]}, unit={"enum": list(UNITS)},
-              x={"type": "array", "minItems": 3, "items": text}, series=arr(series, 1, 3), source=text, note=text, marks={"type": "array", "items": {"type": "integer", "minimum": 0}}),
+              x={"type": "array", "minItems": 3, "items": text}, series=arr(series, 1, 3), source=text, note=text, at={"type": "array", "items": {"type": "number", "minimum": 0}}, stacked={"type": "boolean"}, marks={"type": "array", "items": {"type": "integer", "minimum": 0}}),
         block("points", ["title", "items"], title=text, items=arr(obj(["claim"], claim=text, meaning=text, about=text, row=text, source=text, detail={"type": "boolean"}), 2, 5)),
-        block("twosides", ["left", "right"], title=text, left=side, right=side),
+        block("twosides", ["left", "right"], title=text, claims={"type": "boolean"}, left=side, right=side),
         block("definition", ["text"], term=text, text=text, formula=text, example=text, source=text),
         block("timeline", ["items"], title=text, items=arr(obj(["date", "what", "source"], date=text, what=text, why=text, source=text), 2, 6)),
         block("quote", ["items"], items=arr(obj(["text", "speaker", "source"], text=text, speaker=text, source=text, about=text), 1, 3)),

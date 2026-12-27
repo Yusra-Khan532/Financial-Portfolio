@@ -80,8 +80,8 @@ def files() -> dict:
     demo = ROOT.parent / "frontend" / "public" / "demo" / "RELIANCE"            # the site's own demo company, as saved on 29 Sep 2026
     docs["move-reliance"] = answermove.move("RELIANCE", "Reliance Industries", json.loads((demo / "price-1Y.json").read_text()), None,
                                             json.loads((demo / "events.json").read_text()), "Why did Reliance fall last month?")
-    docs["concept-pe"] = answerconcept.about("What is a P/E ratio, and how should I read it for an Indian bank versus an IT company?", {"TITAN": about["TITAN"]["ratios"], "HDFCBANK": about["HDFCBANK"]["ratios"]})
-    docs["concept-roe-roce"] = answerconcept.about("What is the difference between ROE and ROCE?")
+    docs["concept-pe"] = answerconcept.about("What is a P/E ratio, and how should I read it for an Indian bank versus an IT company?", {"TITAN": about["TITAN"]["ratios"], "HDFCBANK": about["HDFCBANK"]["ratios"], "INFY": ratios["INFY"]})
+    docs["concept-roe-roce"] = answerconcept.about("What is the difference between ROE and ROCE?", {"TITAN": about["TITAN"]["ratios"], "INFY": ratios["INFY"]})
     docs["concept-cement-earns"] = answerconcept.earns("cement", {}, companywords.company_words("ULTRACEMCO", PAID))
     brent = json.loads((ROOT / "tests" / "stress_launch" / "macro_live_2026-11-13.json").read_text())["series"]["brent_d"]["points"]          # as served on 13 Nov 2026
     for name, q in (("report-crude-oil", "What is happening with crude oil prices, and which Indian sectors does it affect?"), ("report-crude-oil-companies", "Which listed companies are most exposed to crude oil prices?"),

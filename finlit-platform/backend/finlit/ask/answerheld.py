@@ -152,7 +152,7 @@ def roe(who: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
             "when": {"text": h.names[n]}, "roe": {"cell": h.made(f"roe.y{n}", "share", "net profit as a share of shareholders' money at the year's end", [np, eq], "pct", n)},
             "kept": {"cell": h.made(f"kept.y{n}", "share", f"net profit as a share of {sales}", [np, rev], "pct", n)},
             "turn": {"cell": h.made(f"turn.y{n}", "share", f"{sales} as a share of total assets at the year's end", [rev, ta], "pct", n)},
-            "lev": {"cell": h.made(f"lev.y{n}", "times", "total assets over shareholders' money, at the year's end", [ta, eq], "x", n)}}})
+            "lev": {"cell": h.made(f"lev.y{n}", "times", "total assets over shareholders' money, at the year's end", [ta, eq], "x2", n)}}})
     z, a = good[-1], good[0]
     val = lambda k, n: float(h.doc.cells[f"{k}.y{n}"]["value"])          # noqa: E731
     latest = ((ratios or {}).get("latest") or {}).get("roe") or {}
@@ -195,6 +195,11 @@ def roe(who: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
     table = {"kind": "table", "title": f"What makes {F.whose(h.name)} ROE, {h.names[a]} to {h.names[z]}", "columns": [{"key": "when", "label": "Year", "type": "text", "priority": 1}, {"key": "roe", "label": "ROE", "type": "percent", "priority": 1},
              {"key": "kept", "label": f"Profit kept of {sales}", "type": "percent", "priority": 1}, {"key": "turn", "label": f"{sales.capitalize()} for assets", "type": "percent", "priority": 3},
              {"key": "lev", "label": "Assets to own money", "type": "multiple", "priority": 2}], "rows": rows}
+
+    def multiplied(n: int) -> float:
+        return round(val("kept", n), 1) * round(val("turn", n), 1) / 100 * round(val("lev", n), 2)
+    if any(abs(multiplied(n) - round(val("roe", n), 1)) > 0.1 for n in good):          # a reader's own sum misses only through the rounding of a small part
+        table["note"] = "The three parts multiply to ROE. They are rounded here, so your own sum can differ by a few tenths of a point."
     chart = {"kind": "chart", "form": "line", "unit": "pct", "title": f"ROE by year, {h.names[a]} to {h.names[z]}", "x": [h.names[n] for n in at], "series": [{"name": "ROE", "values": [val("roe", n) if n in good else None for n in at]}],
              "source": h.doc.cells[f"roe.y{z}"]["source"]} if len(good) >= 4 else None
     scope = f"{h.name}, years {h.names[a]} to {h.names[z]}" + (f"; {h.basis}" if h.basis else "") + ". Worked out on each year's closing balance sheet."

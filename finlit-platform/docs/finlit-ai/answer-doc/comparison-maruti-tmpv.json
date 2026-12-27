@@ -1706,6 +1706,8 @@
    "rows": [
     {
      "group": "Size and growth, last 12 months",
+     "solo": true,
+     "when": "last 12 months",
      "good": "none",
      "cells": {
       "name": {
@@ -1724,6 +1726,8 @@
     },
     {
      "group": "What it keeps, last 12 months",
+     "solo": true,
+     "when": "last 12 months",
      "best": "a",
      "good": "up",
      "cells": {
@@ -1782,6 +1786,8 @@
     },
     {
      "group": "Price, last 12 months",
+     "solo": true,
+     "when": "last 12 months",
      "good": "none",
      "cells": {
       "name": {
@@ -2024,6 +2030,10 @@
     {
      "measure": "Tata Motors PV: whether operating profit gets closer to covering interest and depreciation."
     }
+   ],
+   "sources": [
+    "s2",
+    "s4"
    ]
   },
   {

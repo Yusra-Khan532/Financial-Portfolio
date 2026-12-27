@@ -135,6 +135,10 @@ class _Series:
         return {"v": D.VERSION, "type": "figure", "subject": {"kind": "concept", "id": self.ask["key"], "name": name}, "private": False, "cells": self.doc.cells, "blocks": self.blocks}
 
 
+# As finlit/macro.py holds it, with the years it is set for; outside them, or with other figures on the page, nothing is said of a target.
+TARGET = (4.0, (2.0, 6.0), dt.date(2026, 4, 1), dt.date(2031, 3, 31))
+
+
 def moved(now: float, then: float, places: int = 2) -> str:
     a, b = round(now, places), round(then, places)
     return "up from" if a > b else "down from" if a < b else "the same as"
@@ -217,14 +221,15 @@ def _macro(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     if len(parts) >= 2:
         s.table(f"What rose fastest in {label(d, freq)}" if key != "iip" else f"The parts in {label(d, freq)}", ("Part", "Change on a year earlier"), [r for _, r in parts[:6]])
     items: List[Dict[str, Any]] = [{"claim": a["how"][0], "meaning": a["how"][1], "source": s.src}]
-    if key == "cpi" and page.get("targetWatch"):
-        t = page["targetWatch"]
-        s.put("aim", float(t["target"]), "pctn", "target")
-        s.put("top", float(t["band"][1]), "pctn", "target")
-        s.put("floor", float(t["band"][0]), "pctn", "target")
+    t = page.get("targetWatch") or {}
+    if key == "cpi" and t.get("target") == TARGET[0] and tuple(t.get("band") or ()) == TARGET[1] and TARGET[2] <= d <= TARGET[3]:
+        law = s.doc.source("Government gazette: the RBI's inflation target, on FinLit's India economy page", link="/macro", date="2026-03-25")
+        for cid, x in (("aim", t["target"]), ("top", t["band"][1]), ("floor", t["band"][0])):
+            s.doc.put(cid, D.cell(float(x), "pctn", f"{day(TARGET[2])} to {day(TARGET[3])}", law))
         lo_, hi_, aim = float(t["band"][0]), float(t["band"][1]), float(t["target"])
         where = "above the RBI's range" if v > hi_ else "below the RBI's range" if v < lo_ else "inside the RBI's range, above its target" if v > aim else "inside the RBI's range"
-        items.insert(0, {"claim": f"It is {where}.", "meaning": "The government has set the target at {aim}, and inflation has to stay between {floor} and {top}.", "source": s.src})
+        items.insert(0, {"claim": f"It is {where}.", "meaning": "The government has set the target at {aim}, and inflation has to stay between {floor} and {top}. "
+                         f"That is for {day(TARGET[2])} to {day(TARGET[3])}.", "source": law})
     if key == "cpi":
         food = next((r for _, r in parts if re.search(r"\bfood\b", r[0], re.I)), None)
         if food and s.doc.cells[food[1]]["value"] > 0:
@@ -377,8 +382,8 @@ def _levels(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         rows.append([name, f"now{n}", f"chg{n}", yid])
         kept = [p for p in pts if p[0] >= back(d, 1)]
         if kept:
-            base = kept[0][1]
-            charts.append((name, [(m, round(v / base * 100, 2)) for m, v in thinned(kept)]))
+            drawn = thinned(kept)
+            charts.append((name, [(m, round(v / drawn[0][1] * 100, 2)) for m, v in drawn]))          # the first point drawn is the hundred
     same = len(set(dates)) == 1
     s.blocks.append({"kind": "verdict", "text": ("In trading now on" if live else "At the close on") + f" {day(dates[0])}: " + " and ".join(said) + ("" if same else f" (the second on {day(dates[-1])})") + "."})
     s.blocks.append({"kind": "scope", "text": ("The market is open, so these levels are still moving." if live else "These are the levels at the last close FinLit holds.") + " An index level leaves out dividends."})
@@ -430,7 +435,8 @@ def _returns(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     long_up, long_down = ([t for n, t, up in lead if n and up is w] for w in (True, False))
     bits = ([year[0][1]] if year else []) + ([f"risen {', '.join(long_up[:-1]) + ' and ' + long_up[-1] if len(long_up) > 1 else long_up[0]}"] if long_up else []) + ([f"fallen {' and '.join(long_down)}"] if long_down else [])
     s.blocks.append({"kind": "verdict", "text": f"The {name} has " + (", and has ".join(bits) if bits else "a level of {now}") + f", up to its close on {day(d)}."})
-    s.blocks.append({"kind": "scope", "text": "These are changes in the index's level, without dividends, so a fund that follows it would have earned a little more before its costs."})
+    s.blocks.append({"kind": "scope", "text": "These are changes in the index's level, without dividends, so a fund that follows it would have earned a little more before its costs."
+                     + (f" The return over {' and '.join(f'{n} years' for n in short)} isn't held: FinLit's closes start on {day(pts[0][0])}." if short else "")})
     s.table(f"The {name}'s price return to {day(d)}", ("Period", "In all", "A year", "From"), rows, blank="A year or less")
     longest = back(d, max([1, *[n for n in s.ask["years"] if n not in short]]))
     shown = [p for p in pts if p[0] >= longest]
@@ -438,7 +444,7 @@ def _returns(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     s.blocks.append({"kind": "points", "title": "What to know", "items": [{"claim": "The yearly figure is an average path.", "meaning": "No single year has to look like it, and some of the years in between can be falls.", "source": s.src},
                      {"claim": "The start date matters.", "meaning": "A period that begins just after a fall looks better than one that begins at a high.", "source": s.src}]})
     if short:
-        s.blocks.append({"kind": "nothold", "text": f"FinLit's daily closes for the {name} start on {day(pts[0][0])}, so it doesn't show the {'longer periods' if len(short) > 1 else 'longest period'} asked for."})
+        s.blocks.append({"kind": "nothold", "text": f"FinLit's daily closes for the {name} start on {day(pts[0][0])}, so the return over {' and '.join(f'{n} years' for n in short)} isn't held."})
     return s.out(name, ("Is the Nifty 50 expensive now compared with its own history?", "Where did the Nifty 50 and Sensex close today?"))
 
 

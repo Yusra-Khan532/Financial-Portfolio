@@ -8,36 +8,20 @@
  },
  "private": false,
  "cells": {
-  "r10.0": {
-   "value": "33,000",
-   "unit": "text",
-   "period": "report of 18 Dec 2026",
-   "basis": null,
-   "source": "s2",
-   "display": "33,000"
-  },
-  "r10.1": {
-   "value": "35,200",
-   "unit": "text",
-   "period": "report of 18 Dec 2026",
-   "basis": null,
-   "source": "s2",
-   "display": "35,200"
-  },
-  "r12.0": {
+  "r11.0": {
    "value": "68%",
    "unit": "text",
    "period": "report of 18 Dec 2026",
    "basis": null,
-   "source": "s3",
+   "source": "s2",
    "display": "68%"
   },
-  "r12.1": {
+  "r11.1": {
    "value": "₹25,203 crore",
    "unit": "text",
    "period": "report of 18 Dec 2026",
    "basis": null,
-   "source": "s3",
+   "source": "s2",
    "display": "₹25,203 crore"
   },
   "r00.0": {
@@ -45,7 +29,7 @@
    "unit": "text",
    "period": "report of 18 Dec 2026",
    "basis": null,
-   "source": "s4",
+   "source": "s3",
    "display": "9.1%"
   },
   "r00.1": {
@@ -53,8 +37,16 @@
    "unit": "text",
    "period": "report of 18 Dec 2026",
    "basis": null,
-   "source": "s4",
+   "source": "s3",
    "display": "13.8%"
+  },
+  "why.0": {
+   "value": "68%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s4",
+   "display": "68%"
   },
   "q.op.now": {
    "value": 56616.0,
@@ -240,8 +232,10 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Reliance Industries earned {q.np.now} in the Sep 2026 quarter, up {q.np.by} on the year. Its price is {q.pe.now} a year's profit. Against it: its ROCE was {r00.0}, below the median of {r00.1}.",
+   "text": "Reliance Industries earned {q.np.now} in the Sep 2026 quarter, up {q.np.by} on the year, and the company said its oil-to-chemicals earnings rose {why.0} on refining margins. Its price is {q.pe.now} a year's profit. Against it: ROCE {r00.0}, below its industry's median.",
    "sources": [
+    "s2",
+    "s3",
     "s4",
     "s5",
     "s6"
@@ -256,23 +250,25 @@
    "left": {
     "title": "What stands for it",
     "points": [
-     "Reliance Industries runs the twin Jamnagar refineries, rated {r10.0} and {r10.1} thousand tonnes a year, and is India's largest fuel exporter; its results also hold retail stores and Jio.",
      "Sales in FY26 were {y.rev.times} the FY21 figure, and grew every year.",
-     "Reliance Industries said its oil-to-chemicals earnings rose {r12.0} to {r12.1} on refining margins."
+     "Reliance Industries said its oil-to-chemicals earnings rose {r11.0} to {r11.1} on refining margins."
     ]
    },
    "right": {
     "title": "What stands against it",
     "points": [
-     "Reliance Industries' ROCE was {r00.0}, below the median of {r00.1}."
+     "Reliance Industries' ROCE was {r00.0}, below {r00.1}, the median of the companies in FinLit's Energy report.",
+     "Its operating margin was {q.opm.now} in the Sep 2026 quarter, against {q.opm.then} a year earlier."
     ]
    },
    "sources": [
     "s2",
     "s3",
     "s4",
+    "s5",
     "s7"
-   ]
+   ],
+   "claims": false
   },
   {
    "kind": "table",
@@ -350,6 +346,10 @@
    "title": "What the decision depends on",
    "items": [
     {
+     "claim": "Whether its operating margin gets back to {q.opm.then}.",
+     "meaning": "It was {q.opm.now} in the Sep 2026 quarter: each further point of margin is one more rupee kept from every hundred of sales."
+    },
+    {
      "claim": "How much growth the price already counts on: it is {q.pe.now} a year's profit.",
      "meaning": "The more is paid for each rupee of profit, the more the profit has to grow to match it."
     },
@@ -359,6 +359,7 @@
     }
    ],
    "sources": [
+    "s5",
     "s6"
    ]
   },
@@ -384,19 +385,19 @@
    "items": [
     {
      "id": "s2",
-     "name": "FinLit Learn: Refineries & Marketing, company snapshots",
-     "date": "2026-12-18",
-     "link": "/learn/sectors/oil-gas-consumable-fuels/petroleum-products/refineries-marketing?view=full"
-    },
-    {
-     "id": "s3",
      "name": "FinLit Learn: Energy, growth drivers",
      "date": "2026-12-18",
      "link": "/learn/sectors/map/energy?view=full"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "name": "FinLit Learn: Energy, balance sheet and quality",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/map/energy?view=full"
+    },
+    {
+     "id": "s4",
+     "name": "FinLit Learn: Energy, company snapshots",
      "date": "2026-12-18",
      "link": "/learn/sectors/map/energy?view=full"
     },

@@ -106,11 +106,18 @@ class _Report:
 
     def line(self, key: str, sentence: str) -> str:
         """The sentence with its figures as cells, or '' when it cannot be carried: a cause it gives, or a figure left in the words."""
+        sentence = re.sub(r"^The median P/E of ([\d.]+) ?\u00d7 means [^.;]*\.$", r"At the middle company the share price is \1 times a year's profit.", sentence)
         if D.CAUSAL.search(sentence) or re.search(r"\bthis report\b|\bFinLit\b|\bthe pack\b|\bclassification\b|\bteam's\b", sentence):
             return ""
         m = D._PERIOD.search(sentence)
         self.n += 1
-        return W.as_cells(self.doc, sentence, m.group(0) if m else f"report of {D.day(self.as_of)}", self.source(key), f"t{self.n}.")
+        told = W.as_cells(self.doc, sentence.replace(" times a year's profit", "\u00d7 a year's profit"), m.group(0) if m else f"report of {D.day(self.as_of)}", self.source(key), f"t{self.n}.")
+        for cid in D.refs(told):                           # "83.7\u00d7" is read out as "83.7 times"; the figure stays as the report prints it
+            c = self.doc.cells[cid]
+            if str(c["value"]).endswith("\u00d7"):
+                self.doc.cells[cid] = D.cell(str(c["value"]).rstrip("\u00d7 "), "text", c["period"], c["source"])
+                told = told.replace("{" + cid + "}", "{" + cid + "} times")
+        return told
 
     def short(self, key: str, sentences: Sequence[str], most: int) -> str:
         """The first sentences that can be carried, up to a number of words; it stops at the first that cannot, so that none stands without the one before it."""
@@ -197,14 +204,14 @@ def _companies(r: _Report, levels: Sequence[str]) -> Tuple[List[Tuple[str, str, 
             if not re.search(r"\b(?:open|report)\b", said, re.I):          # a link's own words ("Open the company report") are no company's name
                 seen.setdefault(sym, said)
     out: List[Tuple[str, str, Optional[Dict[str, Any]]]] = []
-    for sym, name in list(seen.items())[:MOST_NAMES]:
+    for sym, name in list(seen.items())[:MOST_NAMES + SPARE]:
         try:
             out.append((sym, name, _kept(W.company_words(sym, levels).get("does"))))
         except Exception:                                  # noqa: BLE001 (one report that cannot be read leaves that company's line out)
             out.append((sym, name, None))
     bodies = {s: (n, b) for s, n, b in snaps}
     out = [(s, n, d or (_snapshot_line(r, *bodies[s]) if s in bodies else None)) for s, n, d in out]
-    return out, {name: f"/stocks/{sym}" for sym, name in list(seen.items())[:MOST_NAMES]}
+    return out, {name: f"/stocks/{sym}" for sym, name in list(seen.items())[:MOST_NAMES + SPARE]}
 
 
 def _watch(r: _Report) -> List[Dict[str, Any]]:
@@ -234,6 +241,7 @@ _MARGIN = re.compile(r"\b(?:combined )?operating margin (?:was|of) ([\d.]+%)(?:(
 
 
 SHOWN = 6
+SPARE = 2                       # so many more are read, for one whose business no report describes
 _WORDS = {3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight"}
 
 
@@ -328,16 +336,22 @@ def _numbers(r: _Report, text: str, sym: str, quarter: str) -> Dict[str, str]:
     return out
 
 
-def _largest(r: _Report, rows: Sequence[Dict[str, Any]], got: Sequence[Dict[str, str]]) -> bool:
+# companies every reader will look for in a sector, and that the exchange's classes put elsewhere
+ELSEWHERE = {"A-I-capital-goods--aerospace-defense": ("Mazagon Dock and Cochin Shipyard are in FinLit's shipbuilding report.", "A-B-capital-goods--industrial-manufacturing--ship-building-allied-services")}
+
+ELSEWHERE_LINKS = {"Mazagon Dock": "/stocks/MAZDOCK", "Cochin Shipyard": "/stocks/COCHINSHIP"}
+
+
+def _largest(r: _Report, rows: Sequence[Dict[str, Any]], got: Sequence[Dict[str, str]], named: Sequence[str] = ()) -> bool:
     """Whether the report proves that no listed company outside these rows is worth more than the smallest of them: it says its snapshots are the
-    largest by value, and none of the snapshots left out is worth more."""
+    largest by value, and none of the snapshots left out is worth more, but for those `named` as left out under the table."""
     body = r.body("cos")
     if not re.search(r"\blargest listed companies by (?:market )?value\b", _text(body)[:400]):
         return False
     shown, least = {x["cells"]["name"]["text"] for x in rows}, min(float(g["_"]) for g in got)
     for _, name, text in W._snapshots(body):
         m = _WORTH.search(_text(text))
-        if name not in shown and (not m or float((m[1] or m[2]).replace(",", "")) > least):
+        if name not in shown and name not in named and (not m or float((m[1] or m[2]).replace(",", "")) > least):
             return False
     return True
 
@@ -368,7 +382,8 @@ def _swung(r: _Report, rows: Sequence[Dict[str, Any]], snaps: Dict[str, str], co
 
 
 def _years(r: _Report) -> Optional[Dict[str, Any]]:
-    """A driver the report gives three years or more of, as bars; the years between that it doesn't give are named, never filled."""
+    """A driver the report gives three years or more of, as bars; the years between that it doesn't give are named, never filled. `at` is each
+    bar's place on the time axis, in years from the first."""
     for head, sents in _paras(r.body("drivers")):
         for s in sents:
             m = re.search(r"from \u20b9([\d,]+) Cr in FY(\d\d) to \u20b9([\d,]+) Cr in FY(\d\d) and (?:a record )?\u20b9([\d,]+) Cr in FY(\d\d)", s)
@@ -376,7 +391,7 @@ def _years(r: _Report) -> Optional[Dict[str, Any]]:
                 ys = [int(m[i]) for i in (2, 4, 6)]
                 gap = [f"FY{a + 1} to FY{b - 1}" if b - a > 2 else f"FY{a + 1}" for a, b in zip(ys, ys[1:]) if b - a > 1]
                 src = r.source("drivers")
-                return {"kind": "chart", "form": "bar", "unit": "inr_cr", "title": f"{head}, in the years FinLit holds", "x": [f"FY{y}" for y in ys],
+                return {"kind": "chart", "form": "bar", "unit": "inr_cr", "title": f"{head}, in the years FinLit holds", "x": [f"FY{y}" for y in ys], "at": [y - ys[0] for y in ys],
                         "series": [{"name": head, "values": [float(m[i].replace(",", "")) for i in (1, 3, 5)]}], "source": src, "sources": [src],
                         **({"note": f"{' and '.join(gap)} {'are' if 'to' in gap[0] or len(gap) > 1 else 'is'} not held."} if gap else {})}
     return None
@@ -420,10 +435,13 @@ def sector(question: str, levels: Sequence[str] = ("free",)) -> Optional[Dict[st
     snaps = {s: _text(t) for s, _, t in W._snapshots(r.body("cos"))}
     held = {sym: _numbers(r, snaps[sym], sym, size["quarter"]) for sym, _, _ in companies if sym in snaps}
     rows: List[Dict[str, Any]] = []
+    unknown: List[Tuple[str, Dict[str, str]]] = []
     for sym, who, does in companies:
         text = W.carried(r.doc, does, f"c{re.sub(r'[^a-z0-9]', '', sym.lower())}.") if does else ""
-        if not text and (held.get(sym) or {}).get("value"):          # large enough to be named here, though no report says what it makes: never left out in silence
-            rows.append({"cells": {"name": {"text": who}, "does": {"blank": "not in FinLit's reports"}}, "good": "none", "_": held[sym]})
+        if len(rows) == MOST_NAMES:
+            break
+        if not text and (held.get(sym) or {}).get("value"):          # large enough to be named here, though no report says what it makes: named under the table, never left out in silence
+            unknown.append((who, held[sym]))
         elif text and "{" not in text:
             rows.append({"cells": {"name": {"text": who}, "does": {"text": _bare(text, does["name"])}}, "good": "none", "_": held.get(sym) or {}})
             W.sourced(r.doc, does)
@@ -437,17 +455,25 @@ def sector(question: str, levels: Sequence[str] = ("free",)) -> Optional[Dict[st
             order = sorted(range(len(rows)), key=lambda i: -float(got[i]["_"]))
             rows, got = [rows[i] for i in order], [got[i] for i in order]
             count = _WORDS.get(len(rows), str(len(rows)))
-            title = f"Its {count.lower()} largest listed companies, by market value" if _largest(r, rows, got) else f"{count} of its listed companies, largest first"
+            unknown = [(w, g) for w, g in unknown if float(g["_"]) > float(got[-1]["_"])]
+            title = "The largest listed companies, by market value" if _largest(r, rows, got, [w for w, _ in unknown]) else f"{count} of its listed companies, largest first"
         for key, label, priority in (("value", "Market value", 2), ("growth", f"Sales growth, {size['quarter']}", 1), ("margin", f"Operating margin, {size['quarter']}", 3)):
             if sum(key in g for g in got) * 4 >= len(rows) * 3 and not (key == "margin" and hit[0].endswith(("--banks", "--finance", "--insurance"))):
                 columns.append({"key": key, "label": label, "type": "number", "priority": priority})
                 for x, g in zip(rows, got):
                     x["cells"][key] = {"cell": g[key]} if key in g else {"blank": "not held"}
+        beside = ELSEWHERE.get(hit[0])
+        note = " ".join([*(f"{w} ({{{g['value']}}}) is left out: FinLit doesn't hold what it makes." for w, g in unknown), *([beside[0]] if beside else [])])
         for x in rows[SHOWN:]:                             # six at first sight, the rest one press away
             x["detail"] = True
         swung = _swung(r, rows, snaps, companies) if any(c["key"] == "growth" for c in columns) else ""
-        blocks.append({"kind": "table", "title": title, "columns": columns, **({"note": swung} if swung else {}),
+        noted = " ".join(t for t in (swung, note) if t)
+        blocks.append({"kind": "table", "title": title, "columns": columns, **({"note": noted} if noted else {}),
                        "rows": rows, "source": r.source("overview")})
+        if beside:
+            other = pack.doc(beside[1], "full") or {}
+            aside = r.doc.source(f"FinLit Learn: {other.get('title')}", date=str(other.get("as_of"))[:10], link=f"{other.get('path')}?view=full")
+            blocks[-1]["sources"] = [r.source("overview"), aside]
     if len(drivers) >= 2 and len(risks) >= 2:
         blocks.append({"kind": "twosides", "left": {"title": "What drives it", "points": [_point(*d) for d in drivers]}, "right": {"title": "The main risks", "points": [_point(*x) for x in risks]}, "source": r.source("risk")})
     chart = _years(r) if "drivers" in r.open else None
@@ -461,10 +487,12 @@ def sector(question: str, levels: Sequence[str] = ("free",)) -> Optional[Dict[st
     used = {i for b in blocks for i in D._cell_ids(b)}
     cells = {k: c for k, c in r.doc.cells.items() if k in used}
     told_by = {c["source"] for c in cells.values()} | {b["source"] for b in blocks if b.get("source")} | {i["source"] for i in watch} | {W.sourced(r.doc, d) for _, w, d in companies if d and any(x["cells"]["name"]["text"] == w for x in rows)}
+    if len(rows) >= 3 and hit[0] in ELSEWHERE:
+        told_by.add(aside)
     if drivers:
         told_by.add(r.source("drivers"))
     shown = str(blocks)
     blocks += [{"kind": "sources", "items": [s for s in r.doc.sources if s["id"] in told_by]},
                {"kind": "followups", "items": [{"text": f"How were {F.whose(w)} latest results?"} for _, w, _ in companies[:2]] + [{"text": f"Compare {companies[0][1]} and {companies[1][1]}"}] if len(companies) > 1 else [{"text": "What is a P/E ratio?"}, {"text": "What is market value?"}]}]
-    links = {n: to for n, to in links.items() if n in shown}
+    links = {n: to for n, to in {**links, **ELSEWHERE_LINKS}.items() if n in shown}
     return D.with_sources({"v": D.VERSION, "type": "sector", "subject": {"kind": "market", "id": re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-"), "name": name[0].upper() + name[1:]}, "private": False, "cells": cells, "blocks": blocks, **({"links": links} if links else {})})

@@ -208,6 +208,16 @@ def _shown(d: Dict[str, Any], levels: Sequence[str]) -> List[Dict[str, Any]]:
     return [s for s in d.get("sections") or [] if s.get("key") in SECTIONS and not s.get("held") and s.get("access") in levels]
 
 
+_TONNES = re.compile(r"(?<![\d,.])(\d{1,3}(?:,\d{3})+)((?:, | and | to )(\d{1,3}(?:,\d{3})+))? thousand tonnes\b")
+
+
+def _millions(m: "re.Match[str]") -> str:
+    """"33,000 and 35,200 thousand tonnes" as people say it: "33 and 35.2 million tonnes", the same amounts."""
+    def of(n: str) -> str:
+        return f"{int(n.replace(',', '')) / 1000:.3f}".rstrip("0").rstrip(".")
+    return of(m[1]) + (m[2].replace(m[3], of(m[3])) if m[2] else "") + " million tonnes"
+
+
 def company_words(symbol: str, levels: Sequence[str] = ("free",)) -> Dict[str, Any]:
     """See the module. {"does": None, "said": [], "beside": []} when no report the member may read is about the company."""
     does: Optional[Dict[str, Any]] = None
@@ -265,6 +275,8 @@ def company_words(symbol: str, levels: Sequence[str] = ("free",)) -> Dict[str, A
     if pair and does:                                 # one name for one company: "L&T" is told as "Larsen & Toubro"
         for s in said + beside + facts:
             s["text"] = re.sub(rf"\b{pair[1]}&{pair[2]}\b(?! [A-Z])", does["name"], s["text"])
+    for w in [*said, *beside, *facts, *([does] if does else []), *([makes] if makes else [])]:
+        w["text"] = _TONNES.sub(_millions, w["text"])
     return {"does": does, "said": said, "beside": beside, "facts": facts, **({"makes": makes} if makes and does is None else {})}
 
 

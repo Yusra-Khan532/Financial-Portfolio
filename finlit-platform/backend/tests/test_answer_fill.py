@@ -546,3 +546,11 @@ def test_what_line_one_gives_beside_the_result_is_kept_for_the_word_writer_only_
 def FIVE_MORE(sym):
     held = json.loads((pathlib.Path(__file__).parent / "fixtures" / "answer_doc" / "about.json").read_text(encoding="utf-8"))
     return held[sym]["fin"]
+
+
+def test_a_chart_s_two_ends_within_two_percent_are_about_the_same():
+    fin = copy.deepcopy(FIVE["RELIANCE"])
+    for last, says in ((18_700.0, "Net profit is about the same as eight quarters ago, between "), (19_000.0, "Net profit went up from ")):          # the first is 18,540
+        fin["quarterly"]["pl"]["rows"]["net_profit"][-1] = last
+        doc = F.results("RELIANCE", "Reliance Industries", fin)
+        assert D.validate(doc) == [] and D.said(block(doc, "chart")["title"], doc["cells"]).startswith(says)

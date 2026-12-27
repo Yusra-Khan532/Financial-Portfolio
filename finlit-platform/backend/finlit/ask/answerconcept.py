@@ -136,6 +136,54 @@ def _close(doc: F._Doc, kind_id: str, name: str, blocks: Sequence[Optional[Dict[
             "blocks": [*kept, {"kind": "sources", "items": doc.sources}, {"kind": "followups", "items": [{"text": f} for f in follow]}]}
 
 
+PAIR = "return-on-equity-roe-return-on-capital-employed-roce"[:80]
+
+
+def wants_real(doc: Optional[Dict[str, Any]]) -> bool:
+    """Whether the idea is one shown on the known companies' own figures."""
+    return bool(doc) and doc["subject"]["id"] in ("price-to-earnings-ratio-p-e", PAIR)          # type: ignore[index]
+
+
+def _borrowing(doc: F._Doc) -> Dict[str, Any]:
+    """The same made-up business with and without borrowing: ROE moves and ROCE does not."""
+    src, rows = doc.source("FinLit's worked example, on made-up figures", link="/glossary#return-on-equity-roe"), []
+    put, before, rate, tax = 100.0, 20.0, 0.08, 0.25
+    for key, debt in (("no", 0.0), ("half", 50.0)):
+        interest, own = debt * rate, put - debt
+        profit = (before - interest) * (1 - tax)
+        for name, v, unit in (("own", own, "inr_cr"), ("debt", debt, "inr_cr"), ("ebit", before, "inr_cr"), ("int", interest, "inr_cr"), ("np", profit, "inr_cr"), ("roe", 100 * profit / own, "pctn"), ("roce", 100 * before / put, "pctn")):
+            doc.put(f"ex.{key}.{name}", D.cell(round(v, 4), unit, "a made-up example", src))
+    doc.put("ex.rate", D.cell(100 * rate, "pctn", "a made-up example", src))
+    doc.put("ex.tax", D.cell(100 * tax, "pctn", "a made-up example", src))
+    for name, label in (("own", "The owners' money"), ("debt", "Borrowed money"), ("ebit", "Profit before interest and tax"), ("int", "Interest paid"), ("np", "Net profit, after interest and tax"), ("roe", "ROE: net profit for the owners' money"),
+                        ("roce", "ROCE: profit before interest and tax for all the money")):
+        rows.append({"good": "none", "cells": {"name": {"text": label}, "a": {"cell": f"ex.no.{name}"}, "b": {"cell": f"ex.half.{name}"}}})
+    return {"kind": "table", "title": "The same made-up business, with and without borrowing", "columns": [{"key": "name", "label": "Figure", "type": "text", "priority": 1}, {"key": "a", "label": "Nothing borrowed", "type": "number", "priority": 1},
+                                                                                                          {"key": "b", "label": "Half borrowed", "type": "number", "priority": 1}], "rows": rows}
+
+
+def _both(doc: F._Doc, held: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """ROE and ROCE of the known companies that are no bank, for one span; None with fewer than two."""
+    rows, spans = [], set()
+    for sym, name, kind in REAL:
+        latest = (held.get(sym) or {}).get("latest") if isinstance(held.get(sym), dict) else None
+        got = {k: (latest or {}).get(k) or {} for k in ("roe", "roce")}
+        if kind == "Bank" or not all(isinstance(g.get("value"), (int, float)) and g.get("period") for g in got.values()):
+            continue
+        src = doc.source(f"FinLit company report, ratios, {name}", link=f"/stocks/{sym}#ratios")
+        for k, g in got.items():
+            spans.add(str(g["period"]))
+            doc.put(f"real.{sym.lower()}.{k}", D.cell(round(float(g["value"]), 1), "pct", "last 12 months" if g["period"] == "TTM" else str(g["period"]), src))
+        rows.append({"good": "none", "cells": {"name": {"text": name}, **{k: {"cell": f"real.{sym.lower()}.{k}"} for k in got}}})
+    if len(rows) < 2 or len(spans) != 1:
+        for cid in [c for c in doc.cells if c.startswith("real.")]:
+            doc.cells.pop(cid)
+        doc.sources[:] = [s for s in doc.sources if "company report" not in s["name"]]
+        return None
+    return {"kind": "table", "title": "Real companies" + (", last 12 months" if spans == {"TTM"} else f", {next(iter(spans))}"), "columns": [
+        {"key": "name", "label": "Company", "type": "text", "priority": 1}, {"key": "roe", "label": "ROE", "type": "number", "priority": 1}, {"key": "roce", "label": "ROCE", "type": "number", "priority": 1}], "rows": rows}
+
+
 def _real(doc: F._Doc, held: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     """The P/E today of companies everyone knows, the highest first; None with fewer than two held for the same span."""
     got = []
@@ -184,7 +232,7 @@ def term(t: Dict[str, Any], question: str = "", real: Optional[Dict[str, Any]] =
                   [f"Show {short} over five years for a company", f"Which other measures are read with {short}?"] if held else [f"Show me an example of {short} from a listed company", f"Why does {short} matter to an investor?"])
 
 
-def difference(a: Dict[str, Any], b: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+def difference(a: Dict[str, Any], b: Dict[str, Any], real: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
     """Two terms side by side, with a worked example of each that has one."""
     doc = F._Doc()
     pair = (a, b)
@@ -193,8 +241,10 @@ def difference(a: Dict[str, Any], b: Dict[str, Any]) -> Optional[Dict[str, Any]]
             flip = a.get("id") != ids[0]
             names = [_short_name(t) for t in pair]
             both = [_source(doc, t) for t in pair]
-            return _close(doc, f"{a['id']}-{b['id']}"[:80], f"{names[0]} and {names[1]}", [{"kind": "verdict", "text": lead, "sources": both},
-                          _table(f"{names[0]} and {names[1]}, side by side", (("name", "Question"), ("a", names[0]), ("b", names[1])), [(n, y, x) if flip else (n, x, y) for n, x, y in told])],
+            example, case = _borrowing(doc), _both(doc, real) if real else None
+            return _close(doc, PAIR, f"{names[0]} and {names[1]}", [{"kind": "verdict", "text": lead, "sources": both},
+                          {"kind": "scope", "text": "The example's figures are made up: interest is taken as {ex.rate} a year and tax as {ex.tax} of profit." + (" The real companies' are their own, for the span each table names." if case else "")},
+                          _table(f"{names[0]} and {names[1]}, side by side", (("name", "Question"), ("a", names[0]), ("b", names[1])), [(n, y, x) if flip else (n, x, y) for n, x, y in told]), example, case],
                           [f"What is {names[0]}?", f"What is {names[1]}?"])
     means = [_plain(t.get("meaning")) for t in pair]
     if a.get("id") == b.get("id") or not all(means):
@@ -230,7 +280,7 @@ def about(question: str, real: Optional[Dict[str, Any]] = None) -> Optional[Dict
     q = " ".join((question or "").split())
     pair = cards.two_terms(q)
     if pair and pair[0].get("id") != pair[1].get("id"):
-        return difference(*pair)
+        return difference(*pair, real)
     t = pair[0] if pair else cards.define_term(q)
     if t is None:
         m = _ASKS.search(q)

@@ -67,25 +67,25 @@
   "aim": {
    "value": 4.0,
    "unit": "pctn",
-   "period": "target",
+   "period": "1 Apr 2026 to 31 Mar 2031",
    "basis": null,
-   "source": "s1",
+   "source": "s2",
    "display": "4%"
   },
   "top": {
    "value": 6.0,
    "unit": "pctn",
-   "period": "target",
+   "period": "1 Apr 2026 to 31 Mar 2031",
    "basis": null,
-   "source": "s1",
+   "source": "s2",
    "display": "6%"
   },
   "floor": {
    "value": 2.0,
    "unit": "pctn",
-   "period": "target",
+   "period": "1 Apr 2026 to 31 Mar 2031",
    "basis": null,
-   "source": "s1",
+   "source": "s2",
    "display": "2%"
   }
  },
@@ -323,8 +323,8 @@
     },
     {
      "claim": "It is inside the RBI's range, above its target.",
-     "meaning": "The government has set the target at {aim}, and inflation has to stay between {floor} and {top}.",
-     "source": "s1"
+     "meaning": "The government has set the target at {aim}, and inflation has to stay between {floor} and {top}. That is for 1 Apr 2026 to 31 Mar 2031.",
+     "source": "s2"
     },
     {
      "claim": "Lower inflation doesn't mean lower prices.",
@@ -334,12 +334,13 @@
     {
      "claim": "The next inflation figure is due on 12 Jan 2027.",
      "meaning": "The date is from FinLit's economic calendar and can change.",
-     "source": "s2"
+     "source": "s3"
     }
    ],
    "sources": [
     "s1",
-    "s2"
+    "s2",
+    "s3"
    ]
   },
   {
@@ -352,6 +353,12 @@
     },
     {
      "id": "s2",
+     "name": "Government gazette: the RBI's inflation target, on FinLit's India economy page",
+     "link": "/macro",
+     "date": "2026-03-25"
+    },
+    {
+     "id": "s3",
      "name": "FinLit economic calendar",
      "link": "/world/calendar"
     }

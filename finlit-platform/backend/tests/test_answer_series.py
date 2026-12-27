@@ -214,3 +214,25 @@ async def test_no_reading_no_document():
                                "Why did the Nifty fall today?", "Where did Bank Nifty close today?", "Which stocks gain from a lower repo rate now?", "Is the Nifty 50 expensive now compared with its own history?"])
 def test_other_questions_are_left_alone(q):
     assert A.asked(q) is None
+
+
+async def test_the_inflation_target_has_its_own_source_and_the_years_it_is_set_for():
+    from finlit import macro
+    assert A.TARGET[:2] == (macro.TARGET, macro.BAND)
+    line = next(ln for ln in Path(macro.__file__).read_text().splitlines() if ln.startswith("TARGET, BAND"))
+    assert "1 April 2026 to 31 March 2031 (gazette, 25 March 2026)" in line          # where the years and the source are held
+    doc = await made("ECO-07")
+    assert "That is for 1 Apr 2026 to 31 Mar 2031." in D.to_text(doc) and "gazette" in D.to_text(doc)
+    old = page()          # another figure on the page than the one whose years are held: no target is told
+    old["targetWatch"] = {"target": 5.0, "band": [2.0, 6.0]}
+    assert "target" not in D.to_text(await made("ECO-07", **{"/api/macro": old}))
+
+
+async def test_both_indices_start_at_a_hundred_exactly():
+    chart = next(b for b in (await made("MKT-01"))["blocks"] if b["kind"] == "chart")
+    assert [x["values"][0] for x in chart["series"]] == [100.0, 100.0]
+
+
+async def test_a_period_not_held_is_said_under_line_one():
+    doc = await made("MKT-02")
+    assert "The return over 10 years isn't held: FinLit's closes start on 12 Dec 2017." in doc["blocks"][1]["text"] and D.to_text(doc).index("isn't held") < D.to_text(doc).index("| Period")

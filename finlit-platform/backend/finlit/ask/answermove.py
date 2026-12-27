@@ -25,6 +25,7 @@ _MATTERS = re.compile(r"\b(?:results?|financial|dividend|acqui\w+|credit rating|
 _REWRITES = re.compile(r"split|bonus|demerger|rights|consolidation", re.I)
 CLOSE_OF_DAY = "15:30"                     # a filing after the close bears on the next session
 MOST_POINTS_DRAWN = 60
+STALE_DAYS = 7                             # longer than any run of market holidays: an older last close is a store that stopped, not the newest price
 
 
 def asked_span(question: str) -> Tuple[str, int]:
@@ -79,8 +80,8 @@ def _filed(events: Any, rows: Sequence[Tuple[str, float]], a: int) -> List[Dict[
 
 
 @D.finished
-def move(sym: str, name: str, prices: Any, index: Any = None, events: Any = None, question: str = "") -> Optional[Dict[str, Any]]:
-    """The document for one share's move, or None when its prices do not cover the time asked, or when a split, bonus or demerger falls inside it
+def move(sym: str, name: str, prices: Any, index: Any = None, events: Any = None, question: str = "", today: Optional[date] = None) -> Optional[Dict[str, Any]]:
+    """The document for one share's move, or None when its prices do not cover the time asked or, with `today` given, ended more than a week before it, or when a split, bonus or demerger falls inside it
     (the closes on its two sides are not like for like)."""
     kind, n = asked_span(question)
     rows = _closes(prices)
@@ -88,6 +89,8 @@ def move(sym: str, name: str, prices: Any, index: Any = None, events: Any = None
         rows = rows[:-1]                     # the day's trading is not final
     if re.search(r"\b(?:yesterday|kal)\b", question or "", re.I) and isinstance(prices, dict) and prices.get("provisionalLastBar"):
         rows = rows[:-1]
+    if today and rows and (today - date.fromisoformat(rows[-1][0])).days > STALE_DAYS:
+        return None
     a = _start(rows, kind, n) if len(rows) > 2 else None
     if a is None:
         return None

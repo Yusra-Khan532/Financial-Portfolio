@@ -79,3 +79,10 @@ def test_why_a_margin_fell_is_a_question_about_results():
     assert P.plan("Why did Maruti Suzuki's operating margin fall over the year?", ["company"])["type"] == "results"
     assert P.plan("Why did HDFC Bank fall today?", ["company"])["type"] == "move"
     assert P.plan("Why did Infosys shares fall after its profit rose?", ["company"])["type"] == "move"
+
+
+def test_prices_that_stopped_are_never_told_as_the_newest():
+    last = date(2026, 9, 28)                                              # the last final close saved
+    now = M.move("RELIANCE", "Reliance Industries", PRICES, NIFTY, FILED, "Why did Reliance fall last month?", last + timedelta(days=5))
+    assert now["cells"]["px.now"]["period"] == now["cells"]["nx.now"]["period"] == "28 Sep 2026"          # the share and the market, to one day
+    assert M.move("RELIANCE", "Reliance Industries", PRICES, NIFTY, FILED, "Why did Reliance fall last month?", last + timedelta(days=8)) is None

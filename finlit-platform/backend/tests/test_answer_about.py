@@ -202,3 +202,28 @@ def test_a_merger_in_the_years_gives_both_amounts_in_line_one():
                                                               "\u20b931,833 crore to \u20b976,026 crore. HDFC Ltd merged into the bank in July 2023, so not all of the rise is growth.")
     assert "The years before and after FY24 are not like for like." in block(doc, "scope")["text"]
     assert any("merger" in s["name"] for s in block(doc, "sources")["items"])
+
+
+def test_a_quarter_is_told_with_its_one_time_gain_in_the_years_answer_too():
+    told = {**who("TITAN"), "words": W.company_words("TITAN", ("free", "paid"))}
+    text = D.to_text(A.change(told))
+    assert "In the Sep 2026 quarter its net profit rose 113.7% on a year earlier. The change is 54% without a one-time gain." in text
+
+
+def test_borrowings_many_times_higher_are_an_amount_and_never_the_first_risk():
+    doc = A.overview({**who("TITAN"), "words": W.company_words("TITAN", ("free", "paid"))})
+    text = D.to_text(doc)
+    assert D.validate(doc) == [] and "| Borrowings | \u20b911,378 crore | \u20b9164 crore | +\u20b911,214 crore |" in text and "see the amounts" not in text
+    assert "whether what is counted changed" in text and "Borrowings" not in block(doc, "twosides")["right"]["points"][0]
+
+
+def test_every_filing_line_one_names_has_its_line_and_its_link():
+    day = "2026-12-27"
+    filed = [{"date": f"2026-12-1{n}", "category": c, "description": "", "link": f"https://nsearchives.nseindia.com/{n}.pdf"} for n, c in ((5, "Change in Director(s)"), (4, "Change in Management"))]
+    doc = A.lately({**who("HDFCBANK"), "lender": "bank", "events": {"announcements": filed}}, day)
+    said, listed = D.said(doc["blocks"][0]["text"], doc["cells"]), {s["id"]: s for s in block(doc, "sources")["items"]}
+    assert D.validate(doc) == [] and "a change of director (15 Dec 2026) and a change in senior management (14 Dec 2026)" in said
+    assert [i["what"] for i in block(doc, "timeline")["items"]] == ["A change of director", "A change in senior management"] and doc["blocks"][2]["kind"] == "timeline"
+    assert {f["link"] for f in filed} < {listed[s]["link"] for s in doc["blocks"][0]["sources"]}
+    one = A.lately({**who("HDFCBANK"), "lender": "bank", "events": {"announcements": filed[:1]}}, day)          # one filing makes no list; its link stands with line one
+    assert D.validate(one) == [] and block(one, "timeline") is None and filed[0]["link"] in str(block(one, "sources"))

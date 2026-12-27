@@ -576,7 +576,8 @@
    },
    "sources": [
     "s5"
-   ]
+   ],
+   "claims": true
   },
   {
    "kind": "watch",

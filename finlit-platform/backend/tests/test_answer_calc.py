@@ -149,3 +149,39 @@ async def test_the_answer_door_sends_it(monkeypatch):
 def test_figures_are_written_as_given():
     assert [D.show(*x) for x in ((12, "pctn"), (8.5, "pctn"), (8.043, "num"), (1, "ppn"), (0.25, "ppn"), (26120.4, "inr0"), (100, "pctn"))] == \
         ["12%", "8.5%", "8.04", "1 percentage point", "0.25 percentage points", "\u20b926,120", "100%"]
+
+
+def picture(q):
+    return next(b for b in C.document(q)["blocks"] if b["kind"] == "chart")
+
+
+def test_prepaying_or_investing_leads_with_the_rate_at_which_both_are_equal():
+    doc = C.document(BANK["PFT-12"])
+    lead = D.said(doc["blocks"][0]["text"], doc["cells"])
+    assert "come out equal if the investment earns about 8.8% a year after tax" in lead and "ahead" not in lead          # leans to neither
+    assert (1 + 8.5 / 1200) ** 12 == pytest.approx(1.0884, abs=1e-4)
+    text = D.to_text(doc)
+    assert "\u20b926,109" in text and 259374 - 233265 == 26109          # the difference of the two amounts as shown
+    bars = picture(BANK["PFT-12"])["series"][0]["values"]
+    assert min(bars) < 0 < max(bars)                                        # both ways it can end
+
+
+def test_each_year_s_payments_split_into_interest_and_loan_and_clear_the_loan():
+    c = picture("What is the EMI on a \u20b950 lakh loan at 8.5% for 20 years?")
+    interest, loan = (s["values"] for s in c["series"])
+    assert c["stacked"] is True and len(c["x"]) == 20 and sum(loan) == pytest.approx(5e6, abs=20) and interest[0] > loan[0] and interest[-1] < loan[-1]
+    assert all(a + b == pytest.approx(interest[0] + loan[0], abs=2) for a, b in zip(interest, loan))
+    assert "worked out before the EMI is rounded" in D.to_text(C.document("What is the EMI on a \u20b950 lakh loan at 8.5% for 20 years?"))
+
+
+def test_the_last_point_of_a_picture_is_the_result():
+    for q, last in ((BANK["MFD-21"], result(BANK["MFD-21"])), (BANK["PFT-02"], 2e7)):
+        c = picture(q)
+        paid, worth = (s["values"] for s in c["series"])
+        assert worth[-1] * (1e7 if c["unit"] == "inr_cr" else 1) == pytest.approx(last, rel=0.005) and paid[-1] < worth[-1]
+    assert picture(BANK["PFT-03"])["series"][0]["values"][-1] == pytest.approx(0, abs=0.01)          # the money lasts to the last year and no longer
+
+
+def test_the_spread_s_picture_holds_its_two_limits():
+    v = picture(BANK["TRD-16"])["series"][0]["values"]
+    assert min(v) == -180 and max(v) == 320 and v == sorted(v)

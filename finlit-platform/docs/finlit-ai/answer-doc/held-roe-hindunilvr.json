@@ -94,12 +94,12 @@
    }
   },
   "lev.y0": {
-   "value": 1.4,
-   "unit": "x",
+   "value": 1.44,
+   "unit": "x2",
    "period": "FY21",
    "basis": "consolidated",
    "source": "s2",
-   "display": "1.4 times",
+   "display": "1.44 times",
    "derived": {
     "formula": "total assets over shareholders' money, at the year's end",
     "op": "times",
@@ -195,12 +195,12 @@
    }
   },
   "lev.y1": {
-   "value": 1.4,
-   "unit": "x",
+   "value": 1.44,
+   "unit": "x2",
    "period": "FY22",
    "basis": "consolidated",
    "source": "s2",
-   "display": "1.4 times",
+   "display": "1.44 times",
    "derived": {
     "formula": "total assets over shareholders' money, at the year's end",
     "op": "times",
@@ -296,12 +296,12 @@
    }
   },
   "lev.y2": {
-   "value": 1.5,
-   "unit": "x",
+   "value": 1.45,
+   "unit": "x2",
    "period": "FY23",
    "basis": "consolidated",
    "source": "s2",
-   "display": "1.5 times",
+   "display": "1.45 times",
    "derived": {
     "formula": "total assets over shareholders' money, at the year's end",
     "op": "times",
@@ -397,12 +397,12 @@
    }
   },
   "lev.y3": {
-   "value": 1.5,
-   "unit": "x",
+   "value": 1.53,
+   "unit": "x2",
    "period": "FY24",
    "basis": "consolidated",
    "source": "s2",
-   "display": "1.5 times",
+   "display": "1.53 times",
    "derived": {
     "formula": "total assets over shareholders' money, at the year's end",
     "op": "times",
@@ -498,12 +498,12 @@
    }
   },
   "lev.y4": {
-   "value": 1.6,
-   "unit": "x",
+   "value": 1.62,
+   "unit": "x2",
    "period": "FY25",
    "basis": "consolidated",
    "source": "s2",
-   "display": "1.6 times",
+   "display": "1.62 times",
    "derived": {
     "formula": "total assets over shareholders' money, at the year's end",
     "op": "times",
@@ -625,12 +625,12 @@
    }
   },
   "lev.y5": {
-   "value": 1.6,
-   "unit": "x",
+   "value": 1.64,
+   "unit": "x2",
    "period": "FY26",
    "basis": "consolidated",
    "source": "s2",
-   "display": "1.6 times",
+   "display": "1.64 times",
    "derived": {
     "formula": "total assets over shareholders' money, at the year's end",
     "op": "times",

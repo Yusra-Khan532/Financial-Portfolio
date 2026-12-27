@@ -413,6 +413,8 @@ def _titled(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
                 r["label"] = r["label"][: -len(t) - 2] + ("" if one else ", " + SPAN_WORDS[t])
             if one:
                 r["group"] = f"{g}, {t}"
+            if len(mine) == 1:                             # one row needs no heading over it: whoever draws it puts `when` beside its name instead
+                r["solo"], r["when"] = True, t
     return rows
 
 
@@ -693,7 +695,7 @@ def compare(who: Sequence[Dict[str, Any]], question: str = "", next_dates: Optio
         [{"key": "means", "label": "What it means", "type": "text", "priority": 3}]
     blocks: Dict[str, Any] = {
         "table": {"kind": "table", "title": f"{' and '.join(s.short for s in sides) if len(sides) == 2 else 'The three'} side by side", "columns": columns,
-                  "rows": [{"group": r["group"], **({"best": r["best"]} if r["best"] else {}), "good": r["good"], **({} if r["key"] in short else {"detail": True}), "cells": {"name": {"text": r["label"]}, **{s.letter: c for s, c in zip(sides, r["cells"])}, "means": {"text": r["means"]}}} for r in rows]},
+                  "rows": [{"group": r["group"], **({"solo": True, **({"when": r["when"]} if r.get("when") else {})} if r.get("solo") else {}), **({"best": r["best"]} if r["best"] else {}), "good": r["good"], **({} if r["key"] in short else {"detail": True}), "cells": {"name": {"text": r["label"]}, **{s.letter: c for s, c in zip(sides, r["cells"])}, "means": {"text": r["means"]}}} for r in rows]},
         "howtoread": how}
     if len(points) >= 2:
         blocks["points"] = {"kind": "points", "title": "What stands out", "items": points}

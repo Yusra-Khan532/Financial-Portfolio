@@ -963,7 +963,8 @@
    },
    "sources": [
     "s3"
-   ]
+   ],
+   "claims": true
   },
   {
    "kind": "sources",

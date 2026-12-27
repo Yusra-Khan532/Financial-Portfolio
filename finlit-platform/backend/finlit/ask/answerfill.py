@@ -206,6 +206,13 @@ class _Lines:
         a, b = self.v(key), self.v(key, when)
         return (a / b - 1) * 100 if a is not None and b is not None and a > 0 and b > 0 else None
 
+    def more(self, key: str) -> str:
+        """The cell id of a line's change as an amount, where the percent says little."""
+        cid = f"{key}.more"
+        now, then = self.c(key)[1:-1], self.c(key, "then")[1:-1]
+        self.d.cells.setdefault(cid, D.derive("difference", "the later amount less the earlier one", [now, then], self.d.cells, "inr_cr", f"{self.period('now')} against {self.period('then')}", signed=True))
+        return cid
+
     def chg(self, key: str, when: Optional[str] = None) -> Optional[str]:
         """The cell id of a line's signed change, or None when there is nothing to set it against."""
         when = when or self.main
@@ -809,7 +816,11 @@ def also(d: Any, words: Any, x: _Lines) -> str:
     if np is None or x.main != "then":
         return ""
     kind, told = companywords.lies(d, words, x.q["ends"][x.q["i"]], went(x), re.sub(r"[^\d,]", "", D.show(round(abs(np)), "inr_cr")), "also")
-    return told[0].upper() + told[1:] if kind == "against" and told else ""
+    if kind != "against" or not told:
+        return ""
+    if "treasury income" in told and (x.pct("oi") or 0) > 0:          # the table under it shows other income higher: never one without the other
+        return "Other income rose as a whole. " + told[0].upper() + told[1:]
+    return told[0].upper() + told[1:]
 
 
 def turned(x: _Lines) -> str:
@@ -952,7 +963,8 @@ def _chart(x: _Lines) -> Optional[Dict[str, Any]]:
         if ends[0] == ends[1]:
             title = f"{name} has {'stayed between' if high <= 1.25 * low else 'ranged from'} {at_end('low', low)} {'and' if high <= 1.25 * low else 'to'} {at_end('high', high)} over {n} quarters"
         else:                                              # the direction first: where it began and where it stands
-            title = f"{name} went {'up' if last > held[0] else 'down'} from {at_end('first', held[0])} to {at_end('last', last)} over {n} quarters"
+            title = f"{name} is about the same as {n} quarters ago, between {at_end('low', low)} and {at_end('high', high)}" if abs(last - held[0]) < 0.02 * abs(held[0]) else \
+                f"{name} went {'up' if last > held[0] else 'down'} from {at_end('first', held[0])} to {at_end('last', last)} over {n} quarters"
     more: List[str] = []
     if not note:
         ones: Dict[str, List[str]] = {}

@@ -170,3 +170,13 @@ async def test_a_business_this_file_does_not_explain_keeps_its_plain_answer(monk
     monkeypatch.setattr(S.companies, "named_in", named)
     assert (await S.build(GW(), CEMENT))["subject"]["id"] == "earns-cement"
     assert await S.build(GW(), "How does an airline company make money?") is None
+
+
+def test_roe_against_roce_is_worked_with_and_without_borrowing_and_shown_on_real_companies():
+    held = {s: {"latest": {"roe": {"value": a, "period": "TTM"}, "roce": {"value": b, "period": "TTM"}}} for s, a, b in (("TITAN", 38.51, 47.05), ("INFY", 31.03, 38.72), ("HDFCBANK", 13.0, 7.0))}
+    doc = C.about("What is the difference between ROE and ROCE?", held)
+    said = D.to_text(doc)
+    assert D.validate(doc) == [] and C.wants_real(doc)
+    assert "| ROE: net profit for the owners' money | 15% | 24% |" in said and "| ROCE: profit before interest and tax for all the money | 20% | 20% |" in said and "made up" in said
+    assert "| Infosys | 31.0% | 38.7% |" in said and "HDFC" not in said          # ROCE is not read for a bank
+    assert D.validate(C.about("What is the difference between ROE and ROCE?")) == []

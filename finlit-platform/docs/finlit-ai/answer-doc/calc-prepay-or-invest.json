@@ -40,8 +40,16 @@
    "source": "s1",
    "display": "10%"
   },
+  "be": {
+   "value": 8.8,
+   "unit": "pct",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s1",
+   "display": "8.8%"
+  },
   "kept": {
-   "value": 233264.711624,
+   "value": 233265,
    "unit": "inr0",
    "period": "a made-up example",
    "basis": null,
@@ -49,7 +57,7 @@
    "display": "₹2,33,265"
   },
   "inv": {
-   "value": 259374.24601,
+   "value": 259374,
    "unit": "inr0",
    "period": "a made-up example",
    "basis": null,
@@ -57,15 +65,15 @@
    "display": "₹2,59,374"
   },
   "v": {
-   "value": 26109.534386,
+   "value": 26109,
    "unit": "inr0",
    "period": "a made-up example",
    "basis": null,
    "source": "s1",
-   "display": "₹26,110"
+   "display": "₹26,109"
   },
   "if.0": {
-   "value": -54179.94197,
+   "value": -54180,
    "unit": "inr0",
    "period": "a made-up example",
    "basis": null,
@@ -73,26 +81,34 @@
    "display": "−₹54,180"
   },
   "if.1": {
-   "value": 77320.10921,
+   "value": -17373,
+   "unit": "inr0",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s1",
+   "display": "−₹17,373"
+  },
+  "if.2": {
+   "value": 26109,
+   "unit": "inr0",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s1",
+   "display": "₹26,109"
+  },
+  "if.3": {
+   "value": 77320,
    "unit": "inr0",
    "period": "a made-up example",
    "basis": null,
    "source": "s1",
    "display": "₹77,320"
-  },
-  "if.2": {
-   "value": -17372.211897,
-   "unit": "inr0",
-   "period": "a made-up example",
-   "basis": null,
-   "source": "s1",
-   "display": "−₹17,372"
   }
  },
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Prepaying gives a known saving at the loan's rate. Investing gives a return nobody knows. In a made-up example with {p} over {y} years, investing ends {v} ahead if it earns the assumed {g}.",
+   "text": "Prepaying and investing come out equal if the investment earns about {be} a year after tax, in a made-up example with a loan at {r}. Prepaying gives a known saving. Investing gives a return nobody knows.",
    "sources": [
     "s1"
    ]
@@ -178,6 +194,41 @@
    ]
   },
   {
+   "kind": "chart",
+   "form": "bar",
+   "unit": "inr0",
+   "title": "Investing less prepaying, by what the investment earns a year",
+   "x": [
+    "5%",
+    "6%",
+    "7%",
+    "8%",
+    "9%",
+    "10%",
+    "11%",
+    "12%"
+   ],
+   "series": [
+    {
+     "name": "Investing less prepaying",
+     "values": [
+      -70376.0,
+      -54180.0,
+      -36550.0,
+      -17373.0,
+      3471.0,
+      26109.0,
+      50677.0,
+      77320.0
+     ]
+    }
+   ],
+   "source": "s1",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
    "kind": "table",
    "title": "Step by step",
    "columns": [
@@ -195,6 +246,17 @@
     }
    ],
    "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "The loan's rate over a whole year, as it is charged each month: the return at which both are equal"
+      },
+      "v": {
+       "cell": "be"
+      }
+     }
+    },
     {
      "good": "none",
      "cells": {
@@ -221,7 +283,7 @@
      "good": "none",
      "cells": {
       "name": {
-       "text": "Investing less prepaying"
+       "text": "Investing less prepaying, at that return"
       },
       "v": {
        "cell": "v"
@@ -235,7 +297,7 @@
   },
   {
    "kind": "table",
-   "title": "What changes it most, one change at a time, largest first",
+   "title": "Where each one ends ahead: above nought investing, below nought prepaying",
    "columns": [
     {
      "key": "name",
@@ -255,7 +317,7 @@
      "good": "none",
      "cells": {
       "name": {
-       "text": "Investments earn four points less"
+       "text": "The investment earns six in a hundred a year"
       },
       "v": {
        "cell": "if.0"
@@ -266,7 +328,7 @@
      "good": "none",
      "cells": {
       "name": {
-       "text": "Investments earn two points more"
+       "text": "The investment earns eight in a hundred a year"
       },
       "v": {
        "cell": "if.1"
@@ -277,10 +339,21 @@
      "good": "none",
      "cells": {
       "name": {
-       "text": "Investments earn two points less"
+       "text": "The investment earns ten in a hundred a year"
       },
       "v": {
        "cell": "if.2"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "The investment earns twelve in a hundred a year"
+      },
+      "v": {
+       "cell": "if.3"
       }
      }
     }
@@ -305,6 +378,9 @@
      "claim": "Tax changes both sides.",
      "meaning": "Some home loan interest lowers tax under the old rules, and gains on investments are taxed. Neither is counted here."
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {

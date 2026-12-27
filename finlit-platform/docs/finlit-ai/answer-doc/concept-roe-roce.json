@@ -7,7 +7,178 @@
   "name": "ROE and ROCE"
  },
  "private": false,
- "cells": {},
+ "cells": {
+  "ex.no.own": {
+   "value": 100.0,
+   "unit": "inr_cr",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s3",
+   "display": "₹100 crore",
+   "short": "100"
+  },
+  "ex.no.debt": {
+   "value": 0.0,
+   "unit": "inr_cr",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s3",
+   "display": "nil",
+   "short": "nil"
+  },
+  "ex.no.ebit": {
+   "value": 20.0,
+   "unit": "inr_cr",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s3",
+   "display": "₹20 crore",
+   "short": "20"
+  },
+  "ex.no.int": {
+   "value": 0.0,
+   "unit": "inr_cr",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s3",
+   "display": "nil",
+   "short": "nil"
+  },
+  "ex.no.np": {
+   "value": 15.0,
+   "unit": "inr_cr",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s3",
+   "display": "₹15 crore",
+   "short": "15"
+  },
+  "ex.no.roe": {
+   "value": 15.0,
+   "unit": "pctn",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s3",
+   "display": "15%"
+  },
+  "ex.no.roce": {
+   "value": 20.0,
+   "unit": "pctn",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s3",
+   "display": "20%"
+  },
+  "ex.half.own": {
+   "value": 50.0,
+   "unit": "inr_cr",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s3",
+   "display": "₹50 crore",
+   "short": "50"
+  },
+  "ex.half.debt": {
+   "value": 50.0,
+   "unit": "inr_cr",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s3",
+   "display": "₹50 crore",
+   "short": "50"
+  },
+  "ex.half.ebit": {
+   "value": 20.0,
+   "unit": "inr_cr",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s3",
+   "display": "₹20 crore",
+   "short": "20"
+  },
+  "ex.half.int": {
+   "value": 4.0,
+   "unit": "inr_cr",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s3",
+   "display": "₹4 crore",
+   "short": "4"
+  },
+  "ex.half.np": {
+   "value": 12.0,
+   "unit": "inr_cr",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s3",
+   "display": "₹12 crore",
+   "short": "12"
+  },
+  "ex.half.roe": {
+   "value": 24.0,
+   "unit": "pctn",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s3",
+   "display": "24%"
+  },
+  "ex.half.roce": {
+   "value": 20.0,
+   "unit": "pctn",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s3",
+   "display": "20%"
+  },
+  "ex.rate": {
+   "value": 8.0,
+   "unit": "pctn",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s3",
+   "display": "8%"
+  },
+  "ex.tax": {
+   "value": 25.0,
+   "unit": "pctn",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s3",
+   "display": "25%"
+  },
+  "real.titan.roe": {
+   "value": 38.5,
+   "unit": "pct",
+   "period": "last 12 months",
+   "basis": null,
+   "source": "s4",
+   "display": "38.5%"
+  },
+  "real.titan.roce": {
+   "value": 47.0,
+   "unit": "pct",
+   "period": "last 12 months",
+   "basis": null,
+   "source": "s4",
+   "display": "47.0%"
+  },
+  "real.infy.roe": {
+   "value": 31.0,
+   "unit": "pct",
+   "period": "last 12 months",
+   "basis": null,
+   "source": "s5",
+   "display": "31.0%"
+  },
+  "real.infy.roce": {
+   "value": 38.7,
+   "unit": "pct",
+   "period": "last 12 months",
+   "basis": null,
+   "source": "s5",
+   "display": "38.7%"
+  }
+ },
  "blocks": [
   {
    "kind": "verdict",
@@ -15,6 +186,13 @@
    "sources": [
     "s1",
     "s2"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "The example's figures are made up: interest is taken as {ex.rate} a year and tax as {ex.tax} of profit. The real companies' are their own, for the span each table names.",
+   "sources": [
+    "s3"
    ]
   },
   {
@@ -125,6 +303,195 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "The same made-up business, with and without borrowing",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Figure",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "a",
+     "label": "Nothing borrowed",
+     "type": "number",
+     "priority": 1
+    },
+    {
+     "key": "b",
+     "label": "Half borrowed",
+     "type": "number",
+     "priority": 1
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "The owners' money"
+      },
+      "a": {
+       "cell": "ex.no.own"
+      },
+      "b": {
+       "cell": "ex.half.own"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Borrowed money"
+      },
+      "a": {
+       "cell": "ex.no.debt"
+      },
+      "b": {
+       "cell": "ex.half.debt"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Profit before interest and tax"
+      },
+      "a": {
+       "cell": "ex.no.ebit"
+      },
+      "b": {
+       "cell": "ex.half.ebit"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Interest paid"
+      },
+      "a": {
+       "cell": "ex.no.int"
+      },
+      "b": {
+       "cell": "ex.half.int"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Net profit, after interest and tax"
+      },
+      "a": {
+       "cell": "ex.no.np"
+      },
+      "b": {
+       "cell": "ex.half.np"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "ROE: net profit for the owners' money"
+      },
+      "a": {
+       "cell": "ex.no.roe"
+      },
+      "b": {
+       "cell": "ex.half.roe"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "ROCE: profit before interest and tax for all the money"
+      },
+      "a": {
+       "cell": "ex.no.roce"
+      },
+      "b": {
+       "cell": "ex.half.roce"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s3"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "Real companies, last 12 months",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Company",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "roe",
+     "label": "ROE",
+     "type": "number",
+     "priority": 1
+    },
+    {
+     "key": "roce",
+     "label": "ROCE",
+     "type": "number",
+     "priority": 1
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Titan Company"
+      },
+      "roe": {
+       "cell": "real.titan.roe"
+      },
+      "roce": {
+       "cell": "real.titan.roce"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Infosys"
+      },
+      "roe": {
+       "cell": "real.infy.roe"
+      },
+      "roce": {
+       "cell": "real.infy.roce"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s4",
+    "s5"
    ]
   },
   {
@@ -139,6 +506,21 @@
      "id": "s2",
      "name": "FinLit Glossary: Return on capital employed (ROCE)",
      "link": "/glossary#return-on-capital-employed-roce"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit's worked example, on made-up figures",
+     "link": "/glossary#return-on-equity-roe"
+    },
+    {
+     "id": "s4",
+     "name": "FinLit company report, ratios, Titan Company",
+     "link": "/stocks/TITAN#ratios"
+    },
+    {
+     "id": "s5",
+     "name": "FinLit company report, ratios, Infosys",
+     "link": "/stocks/INFY#ratios"
     }
    ]
   },

@@ -108,6 +108,7 @@
        "pp2",
        "pts2",
        "x",
+       "x2",
        "count",
        "days",
        "text"
@@ -515,6 +516,13 @@
            "type": "string",
            "minLength": 1
           },
+          "solo": {
+           "type": "boolean"
+          },
+          "when": {
+           "type": "string",
+           "minLength": 1
+          },
           "best": {
            "type": "string",
            "minLength": 1
@@ -628,6 +636,7 @@
          "pp2",
          "pts2",
          "x",
+         "x2",
          "count",
          "days",
          "text"
@@ -679,6 +688,16 @@
        "note": {
         "type": "string",
         "minLength": 1
+       },
+       "at": {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        }
+       },
+       "stacked": {
+        "type": "boolean"
        },
        "marks": {
         "type": "array",
@@ -775,6 +794,9 @@
        "title": {
         "type": "string",
         "minLength": 1
+       },
+       "claims": {
+        "type": "boolean"
        },
        "left": {
         "type": "object",

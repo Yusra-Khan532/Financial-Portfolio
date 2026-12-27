@@ -183,6 +183,75 @@
    ]
   },
   {
+   "kind": "chart",
+   "form": "line",
+   "unit": "inr0",
+   "title": "Paid in, and what it would be worth, at the end of each year",
+   "x": [
+    "Year 1",
+    "Year 2",
+    "Year 3",
+    "Year 4",
+    "Year 5",
+    "Year 6",
+    "Year 7",
+    "Year 8",
+    "Year 9",
+    "Year 10",
+    "Year 11",
+    "Year 12",
+    "Year 13",
+    "Year 14",
+    "Year 15"
+   ],
+   "series": [
+    {
+     "name": "Paid in",
+     "values": [
+      120000.0,
+      240000.0,
+      360000.0,
+      480000.0,
+      600000.0,
+      720000.0,
+      840000.0,
+      960000.0,
+      1080000.0,
+      1200000.0,
+      1320000.0,
+      1440000.0,
+      1560000.0,
+      1680000.0,
+      1800000.0
+     ]
+    },
+    {
+     "name": "Worth",
+     "values": [
+      128093.0,
+      272432.0,
+      435076.0,
+      618348.0,
+      824864.0,
+      1057570.0,
+      1319790.0,
+      1615266.0,
+      1948215.0,
+      2323391.0,
+      2746148.0,
+      3222522.0,
+      3759311.0,
+      4364180.0,
+      5045760.0
+     ]
+    }
+   ],
+   "source": "s1",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
    "kind": "table",
    "title": "Step by step",
    "columns": [
@@ -343,6 +412,9 @@
      "claim": "Prices rise too.",
      "meaning": "The money at the end will buy less than the same money today."
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {

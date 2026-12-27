@@ -98,3 +98,11 @@ def test_why_bad_loans_moved_is_told_only_where_a_report_says_it():
     assert D.validate(held) == [] and "wrote off old loans" in D.to_text(held) and "No report FinLit holds says why" not in D.to_text(held)
     for other in ({**line, "text": "Cedar Finance's gross bad loans were lower."}, {**line, "quarters": ["Jul\u2013Sep 2025"]}):          # the figure alone, or an older quarter's reason
         assert "No report FinLit holds says why they moved." in D.to_text(R.company(who((1.6, 1.5, 1.4, 1.3, 1.2), words={"said": [other]}), ASK))
+
+
+def test_a_reason_for_a_rise_never_stands_beside_a_fall():
+    line = {"text": "Cedar Finance's gross bad loans rose after a new rule on overdue loans.", "section": "cos", "title": "Company snapshots", "quarters": ["Jul\u2013Sep 2026"], "report": "Lenders", "date": "2026-12-20",
+            "link": "/learn/sectors/lenders?view=full"}
+    said = D.to_text(R.company(who((1.6, 1.5, 1.4, 1.3, 1.2), words={"said": [line]}), ASK))
+    assert "new rule" not in said and "No report FinLit holds says why they moved." in said
+    assert "new rule" in D.to_text(R.company(who((1.2, 1.3, 1.4, 1.5, 1.6), words={"said": [line]}), ASK))

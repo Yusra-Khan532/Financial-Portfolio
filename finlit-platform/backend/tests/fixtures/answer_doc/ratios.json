@@ -652,5 +652,47 @@
    "lenderRule": 2
   },
   "notes": []
+ },
+ "INFY": {
+  "latest": {
+   "pe": {
+    "value": 14.28,
+    "period": "TTM",
+    "rule": "override",
+    "note": "FinLit's P/E: market cap Rs 439,106 Cr divided by the last four quarters' net profit attributable to shareholders (Rs 30,747 Cr), the same basis as FinLit's industry reports and screener.",
+    "label": "P/E",
+    "unit": "x",
+    "better": "lower",
+    "group": "valuation",
+    "basis": "Consolidated, last 4 quarters, attributable profit"
+   },
+   "roe": {
+    "value": 31.03,
+    "period": "TTM",
+    "rule": "finedge",
+    "label": "ROE",
+    "unit": "%",
+    "better": "higher",
+    "group": "returns"
+   },
+   "roce": {
+    "value": 38.72,
+    "period": "TTM",
+    "rule": "finedge",
+    "label": "ROCE",
+    "unit": "%",
+    "better": "higher",
+    "group": "returns"
+   },
+   "debt_to_equity": {
+    "value": 0.0,
+    "period": "TTM",
+    "rule": "finedge",
+    "label": "Debt / equity",
+    "unit": "x",
+    "better": "lower",
+    "group": "leverage"
+   }
+  }
  }
 }

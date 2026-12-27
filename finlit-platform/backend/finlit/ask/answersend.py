@@ -390,7 +390,7 @@ async def _bases(gw: Any, sym: str, question: str) -> Optional[Dict[str, Any]]:
 async def _idea(gw: Any, question: str) -> Optional[Dict[str, Any]]:
     """A Glossary term; the P/E also with the figure of three known companies."""
     doc = answerconcept.about(question)
-    if not doc or doc["subject"]["id"] != "price-to-earnings-ratio-p-e":
+    if not answerconcept.wants_real(doc):
         return doc
     syms = [s for s, _, _ in answerconcept.REAL]
     got = await asyncio.gather(*(_read(gw, f"/api/stocks/{s}/ratios", "The ratios") for s in syms))

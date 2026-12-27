@@ -223,3 +223,11 @@ def test_a_change_with_a_one_time_gain_in_it_says_what_it_is_without_it():
     row = table(doc)["Net profit, change"]
     assert D.validate(doc) == [] and row["means"] == "Titan Company's change is 54% without a one-time gain."
     assert table(C.compare([whole("TITAN"), whole("DIXON")], ""))["Net profit, change"]["means"] == "Against the same quarter a year earlier."
+
+
+def test_a_heading_stands_over_two_rows_or_more_and_a_single_row_carries_its_time():
+    doc = compare("MARUTI", "TMPV")
+    rows = block(doc, "table")["rows"]
+    assert D.validate(doc) == [] and [r["when"] for r in rows if r["cells"]["name"]["text"] == "Sales"] == ["last 12 months"]
+    for r in rows:
+        assert bool(r.get("solo")) == (sum(o["group"] == r["group"] for o in rows) == 1)

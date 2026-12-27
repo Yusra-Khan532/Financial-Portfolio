@@ -206,7 +206,7 @@ def _crude(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict
     if _COMPANIES.search(question):
         return _crude_companies(m, p, levels, up, series, f"{now} a barrel in {month}, against {then} in {was}")
     if _SIMPLE.search(question):
-        return _crude_simply(m, p, up, now, then, month, was, abroad)
+        return _crude_simply(m, p, up, now, then, month, was, abroad, series)
     day = p.said("changed", r"(\d{1,2} \w{3}) Brent was (\$[\d.]+) a barrel")
     avg = p.said("changed", r"Brent averaged (\$\d+\.\d+)")
     brent, mean = m.cell(p, "brent.day", day[2], p.when(day[1])), m.cell(p, "brent.month", avg[1], month)
@@ -227,6 +227,8 @@ def _crude(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict
     points = points[:4] + ([refiners] if refiners else [])
     lead = f"Crude oil is {'much dearer' if _number(m.doc.cells['basket.now']['value']) > 1.25 * _number(m.doc.cells['basket.then']['value']) else 'dearer' if up else 'cheaper'} than a year ago: the crude India buys averaged {now} a barrel in {month}, against {then} in {was}. " + (
         "Oil producers gain; refiners, airlines and makers of paints and tyres face higher costs." if up else "Oil producers earn less a barrel; refiners, airlines and makers of paints and tyres face lower costs.")
+    if chart:                                              # line one is the month's average, so the newest day's price stands with the picture
+        chart["note"] = f"The newest daily price FinLit's page gives is {brent}, on {p.when(day[1])}. " + chart["note"]
     return m.close("crude-oil", "Crude oil", [
         {"kind": "verdict", "text": lead}, {"kind": "scope", "text": f"Prices in dollars a barrel; FinLit's Learn page of {D.day(p.as_of)}."},
         chart,
@@ -276,10 +278,10 @@ def _crude_companies(m: _Made, p: _Page, levels: Sequence[str], up: bool, series
         ["What is happening with crude oil prices, and which sectors does it affect?", "Explain crude oil prices to me as a beginner."])
 
 
-def _crude_simply(m: _Made, p: _Page, up: bool, now: str, then: str, month: str, was: str, abroad: str) -> Dict[str, Any]:
+def _crude_simply(m: _Made, p: _Page, up: bool, now: str, then: str, month: str, was: str, abroad: str, series: Dict[str, Any]) -> Dict[str, Any]:
     return m.close("crude-oil-simply", "Crude oil, simply", [
         {"kind": "verdict", "text": f"Crude oil is what petrol, diesel and jet fuel are made from. India buys most of it from abroad, so when the world price {'rises, many companies here pay more' if up else 'falls, many companies here pay less'} and a few that sell oil earn {'more' if up else 'less'}."},
-        {"kind": "scope", "text": f"FinLit's Learn page of {D.day(p.as_of)}."},
+        {"kind": "scope", "text": f"FinLit's Learn page of {D.day(p.as_of)}."}, _brent_chart(m, series),
         {"kind": "points", "title": "Step by step", "items": [
             {"claim": f"The price {'went up' if up else 'came down'}.", "meaning": f"A barrel cost India {now} on average in {month}. A year earlier, in {was}, it was {then}."},
             {"claim": "Most of it comes from other countries.", "meaning": f"{abroad} of the crude India used in {m.doc.cells['abroad']['period']} was bought abroad, so the world price is India's price too."},
@@ -471,7 +473,7 @@ def _it(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[st
         {"kind": "verdict", "text": f"{moved_by}Over {year}, {many} of {of} Indian IT shares fell. {'Growth at the largest companies was slow; ' if 'a year earlier' not in moved_by else ''}FinLit's reports don't say what moved the shares." if moved_by else
          f"Most Indian IT shares fell over {year}: {many} of {of}, the middle one by {by}. Growth at the largest companies was slow and margins were slightly {'thinner' if _number(thin[1]) < _number(thin[3]) else 'wider'}; FinLit's reports don't say which of these moved the shares."},
         {"kind": "scope", "text": f"Listed software and consulting companies large enough to compare; prices to {D.day(p.as_of)}."},
-        _four(m, p, year),
+        *_four_drawn(m, p, year),
         {"kind": "points", "title": "What their results show", "items": points},
         {"kind": "watch", "title": "What to watch next", "items": [{"measure": "Growth without the rupee's effect, at the largest companies.", "why": "It shows whether clients are buying more work."},
                                                                    {"measure": "What each company says it expects for the year.", "why": "A change there is the company's own view of demand."}]},
@@ -480,6 +482,18 @@ def _it(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[st
 
 
 _LARGEST_IT = (("Tata Consultancy Services", "TCS"), ("Infosys", "INFY"), ("HCL Technologies", "HCLTECH"), ("Wipro", "WIPRO"))
+
+
+def _four_drawn(m: _Made, p: _Page, year: str) -> List[Dict[str, Any]]:
+    """The four largest companies' share prices over the year as bars, then the table with their results."""
+    table = _four(m, p, year)
+    if not table:
+        return []
+    held = [(r["cells"]["name"]["text"], m.doc.cells[r["cells"]["price"]["cell"]]) for r in table["rows"]]
+    held.sort(key=lambda h: _number(str(h[1]["value"])) * (-1 if str(h[1]["value"]).startswith(D.MINUS) else 1))
+    values = [_number(str(c["value"])) * (-1 if str(c["value"]).startswith(D.MINUS) and _number(str(c["value"])) > 0 else 1) for _, c in held]
+    return [{"kind": "chart", "form": "bar", "unit": "pct", "title": f"The four largest companies' share prices over {year}, change in percent", "x": [n for n, _ in held], "series": [{"name": "Share price, one year", "values": values}],
+             "source": held[0][1]["source"]}, table]
 
 
 def _four(m: _Made, p: _Page, year: str) -> Optional[Dict[str, Any]]:

@@ -262,3 +262,20 @@ def test_the_last_month_and_the_results_tell_one_story():
     month, quarter = (json.loads((held / f"{k}-hdfcbank.json").read_text(encoding="utf-8")) for k in ("lately", "results"))
     text = [D.to_text(d.get("doc", d)) for d in (month, quarter)]
     assert all("Costs outran income." in t for t in text) and text[0].count("a change of director") == 1 and "Also filed" not in text[0]
+
+
+@pytest.mark.parametrize("sym, name", [("HINDUNILVR", "Hindustan Unilever"), ("ITC", "ITC"), ("DMART", "Avenue Supermarts")])
+def test_a_reader_who_multiplies_the_three_parts_shown_gets_the_roe_shown(sym, name):
+    doc = H.roe(live(sym, name))
+    shown = lambda cid: float(doc["cells"][cid]["display"].split()[0].rstrip("%"))          # noqa: E731
+    for cid in [c for c in doc["cells"] if c.startswith("roe.y")]:
+        n = cid[4:]
+        assert shown(f"kept.{n}") * shown(f"turn.{n}") / 100 * shown(f"lev.{n}") == pytest.approx(shown(cid), abs=0.3 if "rounded here" in D.to_text(doc) else 0.1), n
+    assert ("rounded here" in D.to_text(doc)) is (sym != "HINDUNILVR")          # DMart keeps 4.7% of sales: the rounding alone moves the product by one part in a hundred
+
+
+def test_a_few_days_are_told_with_a_decimal_so_a_change_can_be_seen():
+    assert [D.show(v, "days") for v in (0.72, 1.0, 1, 9.96, 10.4, 84)] == ["0.7 days", "1 day", "1 day", "10 days", "10 days", "84 days"]
+    doc = H.days(live("DMART", "Avenue Supermarts"))
+    held = [c["display"] for k, c in doc["cells"].items() if k.startswith("days.y")]
+    assert D.validate(doc) == [] and len(set(held)) > 2 and "1 day" not in held
