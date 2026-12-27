@@ -44,21 +44,43 @@ def _asked_pair(question: str, piece: Dict[str, Any]) -> Optional[Dict[str, Any]
     """An FAQ piece made of question-and-answer pairs ("qa", B7: words never changed): the piece as only the pair whose question is the one
     asked, its other pairs being answers to other questions; None when no pair is. A piece without pairs stands as it is."""
     pairs = [x for x in piece.get("qa") or [] if isinstance(x, dict) and str(x.get("q") or "").strip() and str(x.get("a") or "").strip()]
+    if not pairs and piece.get("kind") == "faq" and "qa" not in piece:
+        pairs = _pairs(piece)                             # no pairs given: made from the text as faqlead makes them (B7, ECO-04)
     if not pairs:
         return piece
     hit = next((x for x in pairs if _straight(question, str(x["q"]), str(x["a"]))), None)
     return None if hit is None else {**piece, "text": str(hit["a"]).strip(), "qa": None, "asked": str(hit["q"]).strip()}
 
 
+def _part_not_held(question: str, lead: Dict[str, Any]) -> str:
+    """The later clause a straight FAQ pair leaves unanswered (ladder.part_not_held: ECO-04's "how reliable are the figures?"), or ""."""
+    asked = str(lead.get("asked") or "")
+    if lead.get("kind") != "faq" or not asked.endswith("?"):
+        return ""
+    from .ladder import part_not_held
+    return part_not_held(question, {"q": asked, "a": _plain(lead)}) or ""
+
+
 def _answers(question: str, lead: Dict[str, Any]) -> bool:
     """A lead that answers the question asked: an FAQ whose own question is the one asked, or a definition of a term the question names."""
     heading = str(lead.get("asked") or "") or _heading(lead.get("source") or "")
+    if lead.get("kind") in ("fact", "series") and not heading.endswith("?"):
+        return _says_the_subject(question, _plain(lead))   # B7 (the coordinator's point 8, 27 Dec 2026): a section's lead that speaks of all of it
     if lead.get("kind") in ("faq", "formula", "fact") or (lead.get("kind") == "definition" and heading.endswith("?")):
         return heading.endswith("?") and _straight(question, heading, _plain(lead))   # a formula or fact under the asked question's heading too
     if lead.get("kind") == "definition":
         term = re.sub(r"\s*\([^)]*\)", "", heading).strip().lower()
         return bool(term) and term not in ("the terms used here",) and term in question.lower()
     return False
+
+
+def _says_the_subject(question: str, text: str) -> bool:
+    """Whether a fact line with no question of its own answers the question: every word of the question's subject (asksubject) stands in it
+    (FIS-12's capital-gains tax and MAC-04's IMF outlook are answered by the section's own lead line; ACC's fuel cost is not cement's
+    concentration)."""
+    from .asksubject import speaks_of, subject
+    subj = subject(question)
+    return bool(subj) and speaks_of(text, type(subj)(subj.words, False, subj.also))
 
 
 def _path(link: str) -> str:
@@ -236,7 +258,7 @@ def _line_one(lead: Dict[str, Any], question: str = "") -> Tuple[str, List[str]]
     line, rest = ss[0], ss[1:]
     while rest and len((line + " " + rest[0]).split()) <= LINE_ONE and (lead.get("kind") == "definition" or len(line.split()) < SHORT):
         line, rest = line + " " + rest[0], rest[1:]
-    if question and rest and not _formula_like(line) and _answering(question, rest[0]) > _answering(question, line) and len((line + " " + rest[0]).split()) <= LINE_ONE:
+    if question and rest and not _formula_like(line) and _answering(question, rest[0]) > _answering(question, line) and len((line + " " + rest[0]).split()) <= LINE_ONE:   # B7: the check's 45
         line, rest = line + " " + rest[0], rest[1:]   # the sentence that answers stays in line one (the coordinator, PRT-17: 50.2% and 11.3%)
     return line, rest
 
@@ -395,14 +417,15 @@ _BARE = re.compile(r"^[" + D.RUPEE + r"$€£−-]?\s?\d")
 _ASKS_WHAT = re.compile(r"^What (is|was|are|were) (the [^?,;]{3,60}?|[A-Z][^?,;]{2,60}?)(?: now| today| currently| at present)?\?$")
 
 
-def _with_subject(line: str, asked: str) -> str:
+def _with_subject(line: str, asked: str, question: str = "") -> str:
     """Line one is a sentence (the coordinator, 27 Dec 2026): an answer that opens with a bare figure ("$19.2 bn, 2.0% of GDP, …") takes its
     subject from the FAQ's own question when that is a plain "What is X?" ("What is India's current account deficit?" -> "India's current
     account deficit is $19.2 bn, …"); any other question leaves the line as it stands."""
     m = _ASKS_WHAT.match(str(asked or "").strip())
     if not _BARE.match(line or "") or not m or " and " in m.group(2):
         return line
-    subject = m.group(2)
+    from .faqlead import _subject_asked
+    subject = _subject_asked(question, asked) or m.group(2)    # B7: the FAQ asks a part of the question: what the member asked, more fully
     return subject[:1].upper() + subject[1:] + " " + m.group(1) + " " + line
 
 
@@ -520,7 +543,8 @@ def answers_asked(question: str, line: str, piece: Dict[str, Any]) -> bool:
 
 _SHARE_ASKED = re.compile(r"\b(?:what|which) (?:share|percentage|proportion|fraction|per ?cent)\b|\bhow many\b", re.I)
 _POSSESSED = re.compile(r"\b[A-Z][\w&.-]*(?:'s|\u2019s)\s(?:(?:largest|biggest|main|top|key|major|latest|own|current|five|ten|three)\s)*"
-                        r"([a-z][a-z-]{3,30})\b")
+                        r"(customers|clients|suppliers|competitors|rivals|owners|shareholders|promoters|products|brands|partners|buyers|"
+                        r"subsidiaries|plants|factories|executives|management|board|directors|lenders|creditors)\b")
 _NOW_ASKED = re.compile(r"\b(?:today|right now|now|currently|at present|this week)\b", re.I)
 _MONTH_YEAR = re.compile(r"\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|"
                          r"Nov(?:ember)?|Dec(?:ember)?) (20\d\d)\b")
@@ -657,8 +681,11 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
     if line:
         line = no_heading(line, lead)                             # "Finance, policy and regulation: ..." is no line one (the coordinator)
         held = str(lead.get("asked") or "") or _heading(lead.get("source") or "")
-        line = _with_subject(line, held)
-        line = answer_line(line, held) if held.endswith("?") else line    # They, It, Its ... take the FAQ's own subject, or no document
+        line = _with_subject(line, held, question)
+        line = answer_line(line, held, question) if held.endswith("?") else line    # They, It, Its ... take the FAQ's own subject, or no document
+        said = _sentences(line) if line else []
+        if len(line.split()) > LINE_ONE and len(said) > 1:      # B7: the subject put in front took a joined line past the check's 45 words
+            line, rest = said[0], said[1:] + list(rest)        # (CMD-12): the joined sentence goes back to the rest
         line = _with_period(line, held) if line else line
         if len(line.split()) > LINE_ONE and worked is None:      # the answering sentence joined made line one too long: the first stands
             line, rest = _line_one(lead)
@@ -686,6 +713,9 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
     blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": made.named(line, sid, str(lead.get("date") or "")), "sources": [sid]}]
     if D.CAUSAL.search(line):         # a cause in line one: only the page's own sentence, quoted from the page (answerdoc's rule, a5a7f74ac)
         blocks[0]["quoted"] = {"source": sid, "text": _plain(lead)}
+    rest_asked = _part_not_held(question, lead)
+    if rest_asked and "does not hold the other part asked" not in _plain(lead):   # the coordinator (27 Dec 2026, 1a and 3): the next line
+        blocks.append({"kind": "nothold", "text": f'FinLit does not hold the other part asked ("{rest_asked[:1].upper() + rest_asked[1:]}").'})
     if worked is not None:
         wsid = made.source(worked[1]) if worked[1] is not None else sid
         blocks.append({"kind": "definition", "term": "How it's worked out", "text": made.named(formula, wsid or sid, str(lead.get("date") or "")),

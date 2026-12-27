@@ -251,3 +251,51 @@ def test_the_on_topic_guard_reads_a_closest_line_with_its_question_first():
     line = '- Vegaland\'s exports grew 44.8% in November 2026. FinLit answers this as: "How fast are Vegaland\'s exports growing?" (FinLit Learn: x)'
     assert ladder._framed_first(line) == ('- The closest question FinLit answers is: "How fast are Vegaland\'s exports growing?" '
                                           "Vegaland's exports grew 44.8% in November 2026. (FinLit Learn: x)")
+
+
+def test_a_source_phrase_asks_no_other_thing_and_the_faq_is_reached():
+    q = "What is Vegaland's unemployment rate in the latest labour force survey?"
+    faq = {"doc": "Jobs", "heading": "What is Vegaland's unemployment rate?", "section": "Questions people ask", "text": "4.9% in October 2026."}
+    assert ladder.part_not_held(q, {"q": faq["heading"], "a": faq["text"]}) == ""
+    assert ladder.relevant([faq], q) == [faq]                                    # ECO-13: the page's own FAQ reaches the answer
+    assert ladder.part_not_held("What is Vegaland's unemployment rate among women?", {"q": faq["heading"], "a": faq["text"]}) is None
+    india = {"q": "What is India's unemployment rate?", "a": "4.9%."}
+    assert ladder.part_not_held("What is India's unemployment rate in the US?", india) is None       # another country is another question
+
+
+def test_a_learn_line_with_no_word_of_the_subject_never_leads_and_a_source_list_names_no_subject():
+    q = "How does a cut in the cash reserve ratio (CRR) affect Vegaland's banks?"
+    off = "- What the banks have said about it: no bank's estimate of loss provisions is held. (FinLit Learn: Banks › x · 18 Dec 2026, finlitventures.com/learn/x)"
+    on = "- A CRR cut frees cash banks must otherwise park with the central bank. (FinLit Learn: Vega › CRR · 18 Dec 2026, finlitventures.com/learn/v)"
+    got, gone = ladder.subject_lead(["From FinLit Learn:", off, on], q)
+    assert gone == [off] and got == ["From FinLit Learn:", on]
+    piece = {"doc": "IT Enabled Services", "heading": "Services exports", "text": "Services exports were $37.5 bn in October; one firm grew 4.8% in "
+             "constant currency. Sources: RBI, services trade for October 2026."}
+    assert ladder.relevant([piece], "Does the RBI intervene in the currency market, and how can you tell?") == []   # CUR-08
+
+
+def test_the_glossary_meaning_is_said_once():
+    gap = "Vegaflation, as FinLit's Glossary defines it: The rate at which Vega prices rise. [FinLit Glossary: Vegaflation] The nearest facts FinLit has follow."
+    lines = ["- Prices rose 5% in Vegaland.", "", "1. What it means", "- Vegaflation: The rate at which Vega prices rise. (FinLit Glossary: Vegaflation, x)",
+             "", "2. Context", "- Food drove it."]
+    assert ladder._meaning_once(gap, lines) == ["- Prices rose 5% in Vegaland.", "", "1. Context", "- Food drove it."]
+    other = ["- Prices rose.", "", "1. What it means", "- A rise in food prices is most of it.", "", "2. Context", "- Food drove it."]
+    assert ladder._meaning_once(gap, other) == other                              # a meaning of its own stays
+    assert ladder._meaning_once(None, lines) == lines
+
+
+def test_a_fund_s_own_term_asked_of_no_fund_is_asked_back_with_its_meaning():
+    from finlit.ask import clarify
+    assert clarify.unanchored("Is there an exit load, and when does it end?", [], None) == "exit load"
+    assert clarify.unanchored("What is an exit load?", [], None) is None                     # what the term means: answered
+    assert clarify.unanchored("Is there an exit load on liquid funds?", [], None) is None     # a kind of fund named
+    assert clarify.unanchored("Is there an exit load, and when does it end?", [], "VEGAFUND") is None   # asked from the fund's page
+    got = clarify.which_one("exit load")["text"]
+    assert got.startswith("Which fund do you mean? Each fund sets its own exit load") and "Exit load:" in got
+
+
+def test_a_faq_asking_a_part_of_the_question_is_written_for_it():
+    line = ("- **What is Vegaland's unemployment rate?** 4.9% in October 2026 for people 15 and above. (FinLit Learn: Jobs › Questions people ask › "
+            "What is Vegaland's unemployment rate? · 27 Dec 2026, finlitventures.com/learn/economy/jobs#faq)")
+    assert ladder.faq_answers("What is Vegaland's unemployment rate in the latest labour force survey?", ["From FinLit Learn:", line])
+    assert not ladder.faq_answers("How exposed is Vegaland's economy to a slowdown abroad?", ["From FinLit Learn:", line])

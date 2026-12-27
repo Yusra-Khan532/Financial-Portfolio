@@ -8,19 +8,19 @@ spec = importlib.util.spec_from_file_location("explain_reach", Path(__file__).re
 R = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(R)
 
-STOP = {"doc_id": "K900", "name": "Stop-loss orders: what they do", "slug": "/learn/knowledge/trading/stop-loss", "level": "knowledge",
-        "synonyms": ["stop loss", "stop-loss order"]}
+STOP = {"doc_id": "K900", "name": "Vega-stop orders: what they do", "slug": "/learn/knowledge/trading/vega-stop", "level": "knowledge",
+        "synonyms": ["vega stop", "vega-stop order"]}      # an invented order type: "stop-loss" is a Glossary entry now (27 Dec 2026)
 
 
 def test_each_verdict_on_the_learn_index_and_glossary_in_this_checkout(monkeypatch):
     assert R.reach("What is EPS?")["verdict"] == "CARD"                                   # the definition card answers first
     got = R.reach("What is the difference between a stock and a bond?")
     assert got["verdict"] == "SIDES" and got["found"] == "Stock (share) | Bond"
-    assert R.reach("What is the difference between profit and cash flow?")["verdict"] == "NOTHING"
+    assert R.reach("What is the difference between vegaflow and udaanyield?")["verdict"] == "NOTHING"   # "Profit" is an entry now
     assert R.reach("Why is the stock market down today?")["verdict"] == "-"               # today's news is data, not an explanation
-    assert R.reach("What is a stop-loss?")["verdict"] == "NOTHING"
+    assert R.reach("What is a vega-stop?")["verdict"] == "NOTHING"
     monkeypatch.setattr(G, "learn_pages", lambda: [STOP])                                 # a new page with its synonyms: now reached
-    got = R.reach("What is a stop-loss?")
+    got = R.reach("What is a vega-stop?")
     assert got["verdict"] == "PAGE" and got["found"].startswith("K900 ")
 
 

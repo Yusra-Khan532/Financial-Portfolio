@@ -157,17 +157,37 @@ _WHICH = {"company": "company", "companies": "companies", "stock": "company", "s
 _WHERE = {"fund": ("the fund's page", "/funds"), "funds": ("the funds' pages", "/funds"), "IPO": ("the IPO's page", "/ipo")}
 
 
+# MFD-17 (the coordinator, 27 Dec 2026): "Is there an exit load, and when does it end?" asks of one fund it never names; a fund's own terms are
+# set fund by fund, so it is asked back which fund, with what the term means from the Glossary.
+_FUND_TERM = re.compile(r"\b(?:is there|does it (?:have|charge)|do they charge|what is the|how much is the)\s{1,3}(?:an?\s{1,3}|the\s{1,3})?"
+                        r"(exit load|entry load|lock-in(?: period)?|expense ratio|minimum (?:sip|investment))\b(?!\s{1,3}(?:on|for|of|in)\s)", re.I)
+
+
 def unanchored(question: str, named: List[str], symbol: Optional[str]) -> Optional[str]:
     """The words that point at a company, fund or IPO ("this stock") when the question names none and was asked from no company's page, else None.
     A follow-up is not asked (its chat names the company). Pure: tested."""
     if named or symbol:
         return None
     m = _UNANCHORED.search(question or "")
-    return m.group(0) if m else None
+    if m:
+        return m.group(0)
+    f = _FUND_TERM.search(question or "")
+    if f and re.match(r"^\s{0,3}(?:is there|does it|do they)\b", question or "", re.I):
+        return f.group(1).lower()                         # a fund's own term asked of a fund the question never names
+    return None
 
 
 def which_one(phrase: str) -> Dict[str, Any]:
     """The short question back for an unanchored question, with the page to ask from. Pure: tested."""
+    if _FUND_TERM.search(f"is there an {phrase}"):     # a fund's own term: which fund, then what the term means (the Glossary's words)
+        text = (f"Which fund do you mean? Each fund sets its own {phrase}, and the question names none. Name the fund, or ask it from the fund's "
+                f"page on FinLit, and FinLit AI will answer from its data.")
+        try:
+            from .nearest import have_opener
+            meaning = have_opener(f"What is an {phrase}?")
+        except Exception:  # noqa: BLE001
+            meaning = None
+        return {"text": text + ("\n\n" + meaning if meaning else ""), "pages": [{"to": "/funds", "label": "Find it on FinLit"}]}
     noun = _WHICH.get(phrase.split()[-1].lower(), "company")
     where, to = _WHERE.get(noun, ("the company's page" if not noun.endswith("s") else "the companies' pages", "/screener"))
     text = (f"Which {noun} do you mean? The question says \"{phrase}\" but names none, and it was not asked from {where}. Name the {noun} in the question, or ask it "

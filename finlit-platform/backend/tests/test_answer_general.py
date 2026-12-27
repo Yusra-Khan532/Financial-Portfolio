@@ -223,14 +223,22 @@ WORLD = {"role": "lead", "kind": "faq", "text": "The IMF expects 3.1% in 2026 an
          "link": "finlitventures.com/learn/economy/global-growth-and-china#faq", "date": "24 Dec 2026"}
 
 
-def test_an_faq_of_another_question_opens_by_naming_the_closest_question_finlit_answers_then_its_answer():
+def test_an_faq_asking_the_first_part_is_straight_and_the_part_not_held_is_said():
     doc = G.general("How fast did China's economy grow, and how reliable are the figures?", [WORLD], [])
-    # the coordinator, 27 Dec 2026: line one is the nearest pair's answer with its subject; the scope line names the question answered
-    assert D.validate(doc) == [] and _kinds(doc) == ["verdict", "scope", "sources"]
-    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == "China: 4.5% a year in Jul–Sep 2026."
+    # the coordinator, 27 Dec 2026 (09:02, 1a): ECO-04's FAQ asks its first part in other words: line one is that pair's answer with its
+    # subject, no "FinLit answers this as" line, and the next line says which part is not held
+    assert D.validate(doc) == [] and _kinds(doc) == ["verdict", "scope", "nothold", "sources"]
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == "China's economy: 4.5% a year in Jul–Sep 2026."   # what was asked, more fully
+    assert doc["blocks"][1]["text"] == "From FinLit's Learn pages, as of 24 Dec 2026."
+    assert doc["blocks"][2]["text"] == 'FinLit does not hold the other part asked ("How reliable are the figures?").'
+    assert "IMF expects" not in D.to_text(doc) and "closest question" not in D.to_text(doc) and "answers this as" not in D.to_text(doc)
+
+
+def test_an_faq_of_another_question_opens_with_its_answer_and_names_the_question_in_the_scope_line():
+    doc = G.general("Is China's economy slowing?", [WORLD], [])   # another question on the subject: the frame only in the scope line
+    assert D.validate(doc) == [] and D.said(doc["blocks"][0]["text"], doc["cells"]) == "China: 4.5% a year in Jul–Sep 2026."
     assert doc["blocks"][1]["text"] == 'FinLit answers this as: "How fast is China growing?", from its Learn pages, as of 24 Dec 2026.'
-    assert "IMF expects" not in D.to_text(doc) and "closest question" not in D.to_text(doc)
-    assert "doesn't hold" not in D.to_text(doc)                    # no claim about what is not held: true for any label
+    assert "doesn't hold" not in D.to_text(doc) and "does not hold" not in D.to_text(doc)   # no claim about what is not held
 
 
 def test_no_closest_question_for_an_faq_naming_what_the_member_did_not_or_a_lead_that_is_no_faq():
@@ -884,3 +892,11 @@ def test_a_context_facts_page_heading_is_dropped_from_its_block():
     texts = [D.said(str(b.get("text") or ""), doc["cells"]) for b in doc["blocks"]]
     assert not any("growth drivers:" in t for t in texts)
     assert any(t.startswith("Paytm's distribution revenue rose 49%") for t in texts)
+
+
+def test_a_section_lead_answers_when_it_carries_every_word_of_the_subject():
+    tax = {"role": "lead", "kind": "fact", "text": "Equity gains in Vegaland are taxed at 20% within 12 months, under the budget's new slab table.",
+           "source": "FinLit Learn: Vega tax › Capital gains"}
+    assert G._answers("What changed in income tax slabs and capital gains in the latest budget?", tax)
+    fuel = {"role": "lead", "kind": "fact", "text": "Vega Cement's kiln fuel cost rose and its capacity use fell.", "source": "FinLit Learn: Cement › Risks"}
+    assert not G._answers("How concentrated is the cement industry? What share of capacity do the top five companies hold?", fuel)
