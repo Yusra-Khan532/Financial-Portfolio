@@ -22,21 +22,27 @@
   }
  ],
  "type": "quick",
- "as_of": "2026-12-23",
- "reviewed": "2026-12-23",
+ "as_of": "2026-12-26",
+ "reviewed": "2026-12-26",
  "glossary": {
   "Drawdown": "A fall from the highest close so far to a later low, as a percentage of that high.",
   "Correction": "A common name for a fall of 10% or more from a high, short of 20%.",
   "Price index": "An index that tracks share prices alone; dividends are left out."
  },
  "questions": [
-  "How often does the market fall 10% or more in a year?"
+  "How often does the market fall 10% or more in a year?",
+  "What is a bull market and a bear market?"
  ],
  "ai_answers": [
   {
    "q": "How often does the market fall 10% or more in a year?",
    "a": "In 3 of the last 5 calendar years (2022, 2024, 2026); 3 separate falls of 10% or more, each 15–17% deep (22 Dec 2021 to 22 Dec 2026).",
    "src": "From How often the market falls 10% › Year by year · FinLit, Nifty 50 closes"
+  },
+  {
+   "q": "What is a bull market and a bear market?",
+   "a": "A bull market is a long stretch in which share prices rise overall, and a bear market a long stretch in which they fall.",
+   "src": "From How often the market falls 10% › Questions people ask · FinLit"
   }
  ],
  "sections": [
@@ -104,11 +110,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on how often the market falls.",
-   "body_html": "<details class=\"kd-dd\" open><summary>How often does the market fall 10% or more in a year?</summary><div><p>In the Nifty 50's last five years (22 Dec 2021 to 22 Dec 2026), the index fell 10% or more from a high within the same calendar year in 3 of the 5 years: 2022 (-16.5%), 2024 (-10.9%) and 2026 (-15.6%, to 22 Dec). Counting across years, it had 3 falls of 10% or more from a high, of 16.5%, 15.8% and 15.6%. These are FinLit's figures from the index's daily closes; five years is a short record.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>How often does the market fall 10% or more in a year?</summary><div><p>Often, in the last five years: the market, by the Nifty 50 (22 Dec 2021 to 22 Dec 2026), fell 10% or more from a high within the same calendar year in 3 of the 5 years: 2022 (-16.5%), 2024 (-10.9%) and 2026 (-15.6%, to 22 Dec). Counting across years, it had 3 falls of 10% or more from a high, of 16.5%, 15.8% and 15.6%. These are FinLit's figures from the index's daily closes; five years is a short record.</p></div></details><details class=\"kd-dd\"><summary>What is a bull market and a bear market?</summary><div><p>A bull market is a long stretch in which share prices rise overall, and a bear market a long stretch in which they fall; there is no official line between them. A common rule of thumb calls a fall of 20% or more from a peak a bear market, and a fall of 10% to 20% a correction (FinLit Glossary). These are conventions; no exchange or regulator sets them. By that rule, the Nifty 50 had no bear market in the five years to 22 Dec 2026. Its deepest fall was 17.2%, from its peak close of 18,477.05 on 18 Oct 2021 to 15,293.50 on 17 Jun 2022, and it had three corrections in all (FinLit, from the Nifty 50's daily closes, 23 Dec 2020 to 22 Dec 2026). The labels are given after the fact; they describe what has happened, not what comes next.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 90
+   "words": 247
   },
   {
    "no": 6,
@@ -118,11 +124,11 @@
    "access": "free",
    "layer": "live",
    "lead": "Every figure is FinLit's, from the Nifty 50's daily closes as FinLit serves them, read on 23 Dec 2026.",
-   "body_html": "<ol class=\"kd-src\"><li>FinLit: Nifty 50 daily closes, 22 Dec 2021 to 22 Dec 2026, read 23 Dec 2026 (<a class=\"kd-lk2\" href=\"/learn/indices/nifty-50\">Nifty 50</a>)</li></ol>",
+   "body_html": "<ol class=\"kd-src\"><li>FinLit: Nifty 50 daily closes, 22 Dec 2021 to 22 Dec 2026, read 23 Dec 2026 (<a class=\"kd-lk2\" href=\"/learn/indices/nifty-50\">Nifty 50</a>)</li><li>FinLit: Nifty 50 daily closes, 23 Dec 2020 to 22 Dec 2026, read 26 Dec 2026, for the peak before the window (bull and bear markets)</li><li>FinLit Glossary: Bull market and bear market; Market correction; read 26 Dec 2026</li></ol>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 20
+   "words": 59
   }
  ]
 }
