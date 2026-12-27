@@ -509,13 +509,13 @@ def results_calls(cards: List[Dict[str, Any]], results: Dict[str, Sequence[Any]]
                 else:
                     unread = sum(1 for c in near if c.get("letterEarnings") is None)
                     if named:
-                        why = "two or more later calls' letters say they are the results call, so FinLit doesn't call any of them so."
+                        why = "two or more later calls' letters say they are about the results, so FinLit doesn't pick one as the results call."
                     elif unread:
                         why = "FinLit can't tell from the letter it holds which call was about the results."
                     elif near:
-                        why = "no later call's own letter says it is the results call, so FinLit doesn't call any of them so."
+                        why = "no later call's letter says it is about the results, so FinLit doesn't pick one as the results call."
                     else:
-                        why = "no call within 30 days after, so FinLit doesn't call any call the results call."
+                        why = "FinLit holds no call in the 30 days after it either."
                     unpicked[(sym, qend)] = f"No call within 10 days of the results filing of {_day(r0)}; {why}"
             if hit:
                 chosen[id(hit[0])] = (qend, hit[1], hit[2])

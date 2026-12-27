@@ -69,7 +69,7 @@ def test_one_call_named_in_its_own_letter_within_30_days_is_the_results_call_whe
     S.results_calls(other_q, {"ACME": [date(2026, 11, 5)]})
     assert not other_q[0]["resultsCall"]
     for says, why in ((None, "FinLit can't tell from the letter it holds which call was about the results"),
-                      (False, "no later call's own letter says it is the results call")):
+                      (False, "no later call's letter says it is about the results, so FinLit doesn't pick one as the results call.")):
         c = [_card("ACME", "2026-11-25", says=says)]                              # "Earnings call" by quarter alone is not enough
         S.results_calls(c, {"ACME": [date(2026, 11, 5)]})
         assert not c[0]["resultsCall"] and c[0]["kind"] == "Investor call"
@@ -260,3 +260,17 @@ def test_the_subject_lines_own_words_are_the_companys_never_the_exchanges_label(
                            None) == "Schedule of meet"
     assert not P.letter_earnings(S.subject_words("Eps Ltd has informed the Exchange about Schedule of meet", ""))
     assert P.letter_earnings(S.subject_words("Delta Ltd has informed the Exchange about Intimation of Earnings Call", None))
+
+
+def test_the_notes_for_a_quarter_left_without_a_results_call_read_as_the_coordinator_wrote_them():
+    two = [_card("ACME", "2026-11-25", says=True), _card("ACME", "2026-11-30", says=True)]
+    S.results_calls(two, {"ACME": [date(2026, 11, 5)]})
+    assert two[0]["resultsNote"] == ("No call within 10 days of the results filing of 5 Nov 2026; two or more later calls' letters say they are "
+                                     "about the results, so FinLit doesn't pick one as the results call.")
+    none = [_card("ACME", "2026-12-20")]
+    S.results_calls(none, {"ACME": [date(2026, 11, 5)]})
+    assert none[0]["resultsNote"] == ("No call within 10 days of the results filing of 5 Nov 2026; FinLit holds no call in the 30 days after it "
+                                      "either.")
+    unread = [_card("ACME", "2026-11-25")]
+    S.results_calls(unread, {"ACME": [date(2026, 11, 5)]})
+    assert unread[0]["resultsNote"].endswith("FinLit can't tell from the letter it holds which call was about the results.")
