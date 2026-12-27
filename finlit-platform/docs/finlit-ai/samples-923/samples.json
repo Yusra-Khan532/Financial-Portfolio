@@ -1,0 +1,3241 @@
+{
+ "1 COM-02 large (Reliance, group)": {
+  "v": 1,
+  "type": "measure",
+  "subject": {
+   "kind": "company",
+   "id": "RELIANCE",
+   "name": "Reliance Industries"
+  },
+  "private": false,
+  "cells": {
+   "b.0": {
+    "value": 560000.0,
+    "unit": "inr_cr",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "₹5,60,000 crore",
+    "short": "5,60,000"
+   },
+   "b.1": {
+    "value": 330000.0,
+    "unit": "inr_cr",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "₹3,30,000 crore",
+    "short": "3,30,000"
+   },
+   "b.2": {
+    "value": 150000.0,
+    "unit": "inr_cr",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "₹1,50,000 crore",
+    "short": "1,50,000"
+   },
+   "b.3": {
+    "value": 22000.0,
+    "unit": "inr_cr",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "₹22,000 crore",
+    "short": "22,000"
+   },
+   "b.4": {
+    "value": 40.0,
+    "unit": "inr_cr",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "₹40 crore",
+    "short": "40"
+   },
+   "b.total": {
+    "value": 1062040.0,
+    "unit": "inr_cr",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "₹10,62,040 crore",
+    "short": "10,62,040",
+    "derived": {
+     "formula": "the segments' revenue added up",
+     "op": "sum",
+     "inputs": [
+      "b.0",
+      "b.1",
+      "b.2",
+      "b.3",
+      "b.4"
+     ]
+    }
+   },
+   "b.0.share": {
+    "value": 52.7,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "52.7%",
+    "derived": {
+     "formula": "the segment's revenue as a part of the segments' total",
+     "op": "share",
+     "inputs": [
+      "b.0",
+      "b.total"
+     ]
+    }
+   },
+   "b.0.was": {
+    "value": 590000.0,
+    "unit": "inr_cr",
+    "period": "FY25",
+    "basis": "consolidated",
+    "source": "s2",
+    "display": "₹5,90,000 crore",
+    "short": "5,90,000"
+   },
+   "b.0.chg": {
+    "value": -5.1,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "−5.1%",
+    "derived": {
+     "formula": "the change on FY25",
+     "op": "growth",
+     "inputs": [
+      "b.0",
+      "b.0.was"
+     ]
+    }
+   },
+   "b.1.share": {
+    "value": 31.1,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "31.1%",
+    "derived": {
+     "formula": "the segment's revenue as a part of the segments' total",
+     "op": "share",
+     "inputs": [
+      "b.1",
+      "b.total"
+     ]
+    }
+   },
+   "b.1.was": {
+    "value": 300000.0,
+    "unit": "inr_cr",
+    "period": "FY25",
+    "basis": "consolidated",
+    "source": "s2",
+    "display": "₹3,00,000 crore",
+    "short": "3,00,000"
+   },
+   "b.1.chg": {
+    "value": 10.0,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "10.0%",
+    "derived": {
+     "formula": "the change on FY25",
+     "op": "growth",
+     "inputs": [
+      "b.1",
+      "b.1.was"
+     ]
+    }
+   },
+   "b.2.share": {
+    "value": 14.1,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "14.1%",
+    "derived": {
+     "formula": "the segment's revenue as a part of the segments' total",
+     "op": "share",
+     "inputs": [
+      "b.2",
+      "b.total"
+     ]
+    }
+   },
+   "b.2.was": {
+    "value": 132000.0,
+    "unit": "inr_cr",
+    "period": "FY25",
+    "basis": "consolidated",
+    "source": "s2",
+    "display": "₹1,32,000 crore",
+    "short": "1,32,000"
+   },
+   "b.2.chg": {
+    "value": 13.6,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "13.6%",
+    "derived": {
+     "formula": "the change on FY25",
+     "op": "growth",
+     "inputs": [
+      "b.2",
+      "b.2.was"
+     ]
+    }
+   },
+   "b.3.share": {
+    "value": 2.1,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "2.1%",
+    "derived": {
+     "formula": "the segment's revenue as a part of the segments' total",
+     "op": "share",
+     "inputs": [
+      "b.3",
+      "b.total"
+     ]
+    }
+   },
+   "b.3.was": {
+    "value": 25000.0,
+    "unit": "inr_cr",
+    "period": "FY25",
+    "basis": "consolidated",
+    "source": "s2",
+    "display": "₹25,000 crore",
+    "short": "25,000"
+   },
+   "b.3.chg": {
+    "value": -12.0,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "−12.0%",
+    "derived": {
+     "formula": "the change on FY25",
+     "op": "growth",
+     "inputs": [
+      "b.3",
+      "b.3.was"
+     ]
+    }
+   },
+   "b.4.was": {
+    "value": 35.0,
+    "unit": "inr_cr",
+    "period": "FY25",
+    "basis": "consolidated",
+    "source": "s2",
+    "display": "₹35 crore",
+    "short": "35"
+   },
+   "b.4.chg": {
+    "value": 14.3,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "14.3%",
+    "derived": {
+     "formula": "the change on FY25",
+     "op": "growth",
+     "inputs": [
+      "b.4",
+      "b.4.was"
+     ]
+    }
+   },
+   "g.0": {
+    "value": 700000.0,
+    "unit": "inr_cr",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s3",
+    "display": "₹7,00,000 crore",
+    "short": "7,00,000"
+   },
+   "g.1": {
+    "value": 340000.0,
+    "unit": "inr_cr",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s3",
+    "display": "₹3,40,000 crore",
+    "short": "3,40,000"
+   },
+   "g.total": {
+    "value": 1040000.0,
+    "unit": "inr_cr",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s3",
+    "display": "₹10,40,000 crore",
+    "short": "10,40,000",
+    "derived": {
+     "formula": "the segments' revenue added up",
+     "op": "sum",
+     "inputs": [
+      "g.0",
+      "g.1"
+     ]
+    }
+   },
+   "g.0.share": {
+    "value": 67.3,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s3",
+    "display": "67.3%",
+    "derived": {
+     "formula": "the segment's revenue as a part of the segments' total",
+     "op": "share",
+     "inputs": [
+      "g.0",
+      "g.total"
+     ]
+    }
+   },
+   "g.1.share": {
+    "value": 32.7,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s3",
+    "display": "32.7%",
+    "derived": {
+     "formula": "the segment's revenue as a part of the segments' total",
+     "op": "share",
+     "inputs": [
+      "g.1",
+      "g.total"
+     ]
+    }
+   }
+  },
+  "blocks": [
+   {
+    "kind": "verdict",
+    "text": "Oil to Chemicals was Reliance's largest segment in FY26, with {b.0.share} of the revenue its segments added up to ({b.0}). By region, India had {g.0.share} in FY26.",
+    "sources": [
+     "s1",
+     "s3"
+    ]
+   },
+   {
+    "kind": "scope",
+    "text": "From Reliance's own segment tables, as printed in its filings, for FY26. Each share is of the segments' revenue added up, before sales between segments are taken out. Consolidated: the whole group, its subsidiaries included."
+   },
+   {
+    "kind": "table",
+    "title": "Reliance's revenue by segment, FY26",
+    "columns": [
+     {
+      "key": "seg",
+      "label": "Segment",
+      "type": "text",
+      "priority": 1
+     },
+     {
+      "key": "rev",
+      "label": "Revenue",
+      "type": "money",
+      "priority": 1
+     },
+     {
+      "key": "share",
+      "label": "Share",
+      "type": "percent",
+      "priority": 1
+     },
+     {
+      "key": "chg",
+      "label": "Change on FY25",
+      "type": "percent",
+      "priority": 2
+     }
+    ],
+    "rows": [
+     {
+      "good": "none",
+      "cells": {
+       "seg": {
+        "text": "Oil to Chemicals"
+       },
+       "rev": {
+        "cell": "b.0"
+       },
+       "share": {
+        "cell": "b.0.share"
+       },
+       "chg": {
+        "cell": "b.0.chg"
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "seg": {
+        "text": "Retail"
+       },
+       "rev": {
+        "cell": "b.1"
+       },
+       "share": {
+        "cell": "b.1.share"
+       },
+       "chg": {
+        "cell": "b.1.chg"
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "seg": {
+        "text": "Digital Services"
+       },
+       "rev": {
+        "cell": "b.2"
+       },
+       "share": {
+        "cell": "b.2.share"
+       },
+       "chg": {
+        "cell": "b.2.chg"
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "seg": {
+        "text": "Oil and Gas"
+       },
+       "rev": {
+        "cell": "b.3"
+       },
+       "share": {
+        "cell": "b.3.share"
+       },
+       "chg": {
+        "cell": "b.3.chg"
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "seg": {
+        "text": "Others"
+       },
+       "rev": {
+        "cell": "b.4"
+       },
+       "share": {
+        "text": "less than a tenth of a percent"
+       },
+       "chg": {
+        "cell": "b.4.chg"
+       }
+      }
+     }
+    ],
+    "sources": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "kind": "chart",
+    "form": "bar",
+    "title": "Each segment's share of Reliance's revenue, FY26",
+    "unit": "pct",
+    "x": [
+     "Oil to Chemicals",
+     "Retail",
+     "Digital Services",
+     "Oil and Gas"
+    ],
+    "series": [
+     {
+      "name": "Share of revenue",
+      "values": [
+       52.7,
+       31.1,
+       14.1,
+       2.1
+      ]
+     }
+    ],
+    "source": "s1",
+    "sources": [
+     "s1"
+    ]
+   },
+   {
+    "kind": "table",
+    "title": "Reliance's revenue by geography, FY26",
+    "columns": [
+     {
+      "key": "seg",
+      "label": "Region",
+      "type": "text",
+      "priority": 1
+     },
+     {
+      "key": "rev",
+      "label": "Revenue",
+      "type": "money",
+      "priority": 1
+     },
+     {
+      "key": "share",
+      "label": "Share",
+      "type": "percent",
+      "priority": 1
+     }
+    ],
+    "rows": [
+     {
+      "good": "none",
+      "cells": {
+       "seg": {
+        "text": "India"
+       },
+       "rev": {
+        "cell": "g.0"
+       },
+       "share": {
+        "cell": "g.0.share"
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "seg": {
+        "text": "Outside India"
+       },
+       "rev": {
+        "cell": "g.1"
+       },
+       "share": {
+        "cell": "g.1.share"
+       }
+      }
+     }
+    ],
+    "sources": [
+     "s3"
+    ]
+   },
+   {
+    "kind": "points",
+    "title": "What changed on FY25",
+    "items": [
+     {
+      "claim": "Digital Services grew the most on FY25: {b.2.chg}.",
+      "source": "s1"
+     },
+     {
+      "claim": "Oil and Gas fell the most on FY25: {b.3.chg}.",
+      "source": "s1"
+     }
+    ],
+    "sources": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "kind": "sources",
+    "items": [
+     {
+      "id": "s1",
+      "name": "Reliance Industries, annual results, FY26",
+      "date": "2026-05-10",
+      "page": 12,
+      "link": "https://example.invalid/f.pdf"
+     },
+     {
+      "id": "s2",
+      "name": "Reliance Industries, annual results, FY25",
+      "date": "2026-05-10",
+      "page": 12,
+      "link": "https://example.invalid/f.pdf"
+     },
+     {
+      "id": "s3",
+      "name": "Reliance Industries, annual report, FY26",
+      "date": "2026-10-17",
+      "page": 214,
+      "link": "https://example.invalid/f.pdf"
+     }
+    ]
+   },
+   {
+    "kind": "followups",
+    "items": [
+     {
+      "text": "How were Reliance's latest results?"
+     },
+     {
+      "text": "How has Reliance changed over the last five years?"
+     },
+     {
+      "text": "Who owns Reliance?"
+     }
+    ]
+   }
+  ]
+ },
+ "2 COM-02 bank (HDFC Bank, group)": {
+  "v": 1,
+  "type": "measure",
+  "subject": {
+   "kind": "company",
+   "id": "HDFCBANK",
+   "name": "HDFC Bank"
+  },
+  "private": false,
+  "cells": {
+   "b.0": {
+    "value": 260000.0,
+    "unit": "inr_cr",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "₹2,60,000 crore",
+    "short": "2,60,000"
+   },
+   "b.1": {
+    "value": 120000.0,
+    "unit": "inr_cr",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "₹1,20,000 crore",
+    "short": "1,20,000"
+   },
+   "b.2": {
+    "value": 90000.0,
+    "unit": "inr_cr",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "₹90,000 crore",
+    "short": "90,000"
+   },
+   "b.3": {
+    "value": 100000.0,
+    "unit": "inr_cr",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "₹1,00,000 crore",
+    "short": "1,00,000"
+   },
+   "b.4": {
+    "value": 40000.0,
+    "unit": "inr_cr",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "₹40,000 crore",
+    "short": "40,000"
+   },
+   "b.total": {
+    "value": 610000.0,
+    "unit": "inr_cr",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "₹6,10,000 crore",
+    "short": "6,10,000",
+    "derived": {
+     "formula": "the segments' revenue added up",
+     "op": "sum",
+     "inputs": [
+      "b.0",
+      "b.1",
+      "b.2",
+      "b.3",
+      "b.4"
+     ]
+    }
+   },
+   "b.0.share": {
+    "value": 42.6,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "42.6%",
+    "derived": {
+     "formula": "the segment's revenue as a part of the segments' total",
+     "op": "share",
+     "inputs": [
+      "b.0",
+      "b.total"
+     ]
+    }
+   },
+   "b.0.was": {
+    "value": 220000.0,
+    "unit": "inr_cr",
+    "period": "FY25",
+    "basis": "consolidated",
+    "source": "s2",
+    "display": "₹2,20,000 crore",
+    "short": "2,20,000"
+   },
+   "b.0.chg": {
+    "value": 18.2,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "18.2%",
+    "derived": {
+     "formula": "the change on FY25",
+     "op": "growth",
+     "inputs": [
+      "b.0",
+      "b.0.was"
+     ]
+    }
+   },
+   "b.1.share": {
+    "value": 19.7,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "19.7%",
+    "derived": {
+     "formula": "the segment's revenue as a part of the segments' total",
+     "op": "share",
+     "inputs": [
+      "b.1",
+      "b.total"
+     ]
+    }
+   },
+   "b.1.was": {
+    "value": 110000.0,
+    "unit": "inr_cr",
+    "period": "FY25",
+    "basis": "consolidated",
+    "source": "s2",
+    "display": "₹1,10,000 crore",
+    "short": "1,10,000"
+   },
+   "b.1.chg": {
+    "value": 9.1,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "9.1%",
+    "derived": {
+     "formula": "the change on FY25",
+     "op": "growth",
+     "inputs": [
+      "b.1",
+      "b.1.was"
+     ]
+    }
+   },
+   "b.3.share": {
+    "value": 16.4,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "16.4%",
+    "derived": {
+     "formula": "the segment's revenue as a part of the segments' total",
+     "op": "share",
+     "inputs": [
+      "b.3",
+      "b.total"
+     ]
+    }
+   },
+   "b.3.was": {
+    "value": 80000.0,
+    "unit": "inr_cr",
+    "period": "FY25",
+    "basis": "consolidated",
+    "source": "s2",
+    "display": "₹80,000 crore",
+    "short": "80,000"
+   },
+   "b.3.chg": {
+    "value": 25.0,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "25.0%",
+    "derived": {
+     "formula": "the change on FY25",
+     "op": "growth",
+     "inputs": [
+      "b.3",
+      "b.3.was"
+     ]
+    }
+   },
+   "b.2.share": {
+    "value": 14.8,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "14.8%",
+    "derived": {
+     "formula": "the segment's revenue as a part of the segments' total",
+     "op": "share",
+     "inputs": [
+      "b.2",
+      "b.total"
+     ]
+    }
+   },
+   "b.2.was": {
+    "value": 85000.0,
+    "unit": "inr_cr",
+    "period": "FY25",
+    "basis": "consolidated",
+    "source": "s2",
+    "display": "₹85,000 crore",
+    "short": "85,000"
+   },
+   "b.2.chg": {
+    "value": 5.9,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "5.9%",
+    "derived": {
+     "formula": "the change on FY25",
+     "op": "growth",
+     "inputs": [
+      "b.2",
+      "b.2.was"
+     ]
+    }
+   },
+   "b.4.share": {
+    "value": 6.6,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "6.6%",
+    "derived": {
+     "formula": "the segment's revenue as a part of the segments' total",
+     "op": "share",
+     "inputs": [
+      "b.4",
+      "b.total"
+     ]
+    }
+   },
+   "b.4.was": {
+    "value": 36000.0,
+    "unit": "inr_cr",
+    "period": "FY25",
+    "basis": "consolidated",
+    "source": "s2",
+    "display": "₹36,000 crore",
+    "short": "36,000"
+   },
+   "b.4.chg": {
+    "value": 11.1,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "11.1%",
+    "derived": {
+     "formula": "the change on FY25",
+     "op": "growth",
+     "inputs": [
+      "b.4",
+      "b.4.was"
+     ]
+    }
+   }
+  },
+  "blocks": [
+   {
+    "kind": "verdict",
+    "text": "Retail Banking was HDFC Bank's largest segment in FY26, with {b.0.share} of the revenue its segments added up to ({b.0}).",
+    "sources": [
+     "s1"
+    ]
+   },
+   {
+    "kind": "scope",
+    "text": "From HDFC Bank's own segment tables, as printed in its filings, for FY26. Each share is of the segments' revenue added up, before sales between segments are taken out. Consolidated: the whole group, its subsidiaries included."
+   },
+   {
+    "kind": "table",
+    "title": "HDFC Bank's revenue by segment, FY26",
+    "columns": [
+     {
+      "key": "seg",
+      "label": "Segment",
+      "type": "text",
+      "priority": 1
+     },
+     {
+      "key": "rev",
+      "label": "Revenue",
+      "type": "money",
+      "priority": 1
+     },
+     {
+      "key": "share",
+      "label": "Share",
+      "type": "percent",
+      "priority": 1
+     },
+     {
+      "key": "chg",
+      "label": "Change on FY25",
+      "type": "percent",
+      "priority": 2
+     }
+    ],
+    "rows": [
+     {
+      "good": "none",
+      "cells": {
+       "seg": {
+        "text": "Retail Banking"
+       },
+       "rev": {
+        "cell": "b.0"
+       },
+       "share": {
+        "cell": "b.0.share"
+       },
+       "chg": {
+        "cell": "b.0.chg"
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "seg": {
+        "text": "Wholesale Banking"
+       },
+       "rev": {
+        "cell": "b.1"
+       },
+       "share": {
+        "cell": "b.1.share"
+       },
+       "chg": {
+        "cell": "b.1.chg"
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "seg": {
+        "text": "Insurance services"
+       },
+       "rev": {
+        "cell": "b.3"
+       },
+       "share": {
+        "cell": "b.3.share"
+       },
+       "chg": {
+        "cell": "b.3.chg"
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "seg": {
+        "text": "Treasury"
+       },
+       "rev": {
+        "cell": "b.2"
+       },
+       "share": {
+        "cell": "b.2.share"
+       },
+       "chg": {
+        "cell": "b.2.chg"
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "seg": {
+        "text": "Other Banking Operations"
+       },
+       "rev": {
+        "cell": "b.4"
+       },
+       "share": {
+        "cell": "b.4.share"
+       },
+       "chg": {
+        "cell": "b.4.chg"
+       }
+      }
+     }
+    ],
+    "sources": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "kind": "chart",
+    "form": "bar",
+    "title": "Each segment's share of HDFC Bank's revenue, FY26",
+    "unit": "pct",
+    "x": [
+     "Retail Banking",
+     "Wholesale Banking",
+     "Insurance services",
+     "Treasury",
+     "Other Banking Operations"
+    ],
+    "series": [
+     {
+      "name": "Share of revenue",
+      "values": [
+       42.6,
+       19.7,
+       16.4,
+       14.8,
+       6.6
+      ]
+     }
+    ],
+    "source": "s1",
+    "sources": [
+     "s1"
+    ]
+   },
+   {
+    "kind": "points",
+    "title": "What changed on FY25",
+    "items": [
+     {
+      "claim": "Insurance services grew the most on FY25: {b.3.chg}.",
+      "source": "s1"
+     },
+     {
+      "claim": "Treasury grew the least on FY25: {b.2.chg}.",
+      "source": "s1"
+     }
+    ],
+    "sources": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "kind": "sources",
+    "items": [
+     {
+      "id": "s1",
+      "name": "HDFC Bank, annual results, FY26",
+      "date": "2026-05-10",
+      "page": 12,
+      "link": "https://example.invalid/f.pdf"
+     },
+     {
+      "id": "s2",
+      "name": "HDFC Bank, annual results, FY25",
+      "date": "2026-05-10",
+      "page": 12,
+      "link": "https://example.invalid/f.pdf"
+     }
+    ]
+   },
+   {
+    "kind": "followups",
+    "items": [
+     {
+      "text": "How were HDFC Bank's latest results?"
+     },
+     {
+      "text": "How has HDFC Bank changed over the last five years?"
+     },
+     {
+      "text": "Who owns HDFC Bank?"
+     }
+    ]
+   }
+  ]
+ },
+ "3 COM-02 mid cap (Dixon, group)": {
+  "v": 1,
+  "type": "measure",
+  "subject": {
+   "kind": "company",
+   "id": "DIXON",
+   "name": "Dixon Technologies"
+  },
+  "private": false,
+  "cells": {
+   "b.0": {
+    "value": 36000.0,
+    "unit": "inr_cr",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "₹36,000 crore",
+    "short": "36,000"
+   },
+   "b.1": {
+    "value": 3500.0,
+    "unit": "inr_cr",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "₹3,500 crore",
+    "short": "3,500"
+   },
+   "b.2": {
+    "value": 1300.0,
+    "unit": "inr_cr",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "₹1,300 crore",
+    "short": "1,300"
+   },
+   "b.3": {
+    "value": 800.0,
+    "unit": "inr_cr",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "₹800 crore",
+    "short": "800"
+   },
+   "b.total": {
+    "value": 41600.0,
+    "unit": "inr_cr",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "₹41,600 crore",
+    "short": "41,600",
+    "derived": {
+     "formula": "the segments' revenue added up",
+     "op": "sum",
+     "inputs": [
+      "b.0",
+      "b.1",
+      "b.2",
+      "b.3"
+     ]
+    }
+   },
+   "b.0.share": {
+    "value": 86.5,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "86.5%",
+    "derived": {
+     "formula": "the segment's revenue as a part of the segments' total",
+     "op": "share",
+     "inputs": [
+      "b.0",
+      "b.total"
+     ]
+    }
+   },
+   "b.0.was": {
+    "value": 15000.0,
+    "unit": "inr_cr",
+    "period": "FY25",
+    "basis": "consolidated",
+    "source": "s2",
+    "display": "₹15,000 crore",
+    "short": "15,000"
+   },
+   "b.0.chg": {
+    "value": 140.0,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "140.0%",
+    "derived": {
+     "formula": "the change on FY25",
+     "op": "growth",
+     "inputs": [
+      "b.0",
+      "b.0.was"
+     ]
+    }
+   },
+   "b.1.share": {
+    "value": 8.4,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "8.4%",
+    "derived": {
+     "formula": "the segment's revenue as a part of the segments' total",
+     "op": "share",
+     "inputs": [
+      "b.1",
+      "b.total"
+     ]
+    }
+   },
+   "b.1.was": {
+    "value": 3800.0,
+    "unit": "inr_cr",
+    "period": "FY25",
+    "basis": "consolidated",
+    "source": "s2",
+    "display": "₹3,800 crore",
+    "short": "3,800"
+   },
+   "b.1.chg": {
+    "value": -7.9,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "−7.9%",
+    "derived": {
+     "formula": "the change on FY25",
+     "op": "growth",
+     "inputs": [
+      "b.1",
+      "b.1.was"
+     ]
+    }
+   },
+   "b.2.share": {
+    "value": 3.1,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "3.1%",
+    "derived": {
+     "formula": "the segment's revenue as a part of the segments' total",
+     "op": "share",
+     "inputs": [
+      "b.2",
+      "b.total"
+     ]
+    }
+   },
+   "b.2.was": {
+    "value": 1200.0,
+    "unit": "inr_cr",
+    "period": "FY25",
+    "basis": "consolidated",
+    "source": "s2",
+    "display": "₹1,200 crore",
+    "short": "1,200"
+   },
+   "b.2.chg": {
+    "value": 8.3,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "8.3%",
+    "derived": {
+     "formula": "the change on FY25",
+     "op": "growth",
+     "inputs": [
+      "b.2",
+      "b.2.was"
+     ]
+    }
+   },
+   "b.3.share": {
+    "value": 1.9,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "1.9%",
+    "derived": {
+     "formula": "the segment's revenue as a part of the segments' total",
+     "op": "share",
+     "inputs": [
+      "b.3",
+      "b.total"
+     ]
+    }
+   },
+   "b.3.was": {
+    "value": 850.0,
+    "unit": "inr_cr",
+    "period": "FY25",
+    "basis": "consolidated",
+    "source": "s2",
+    "display": "₹850 crore",
+    "short": "850"
+   },
+   "b.3.chg": {
+    "value": -5.9,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "consolidated",
+    "source": "s1",
+    "display": "−5.9%",
+    "derived": {
+     "formula": "the change on FY25",
+     "op": "growth",
+     "inputs": [
+      "b.3",
+      "b.3.was"
+     ]
+    }
+   }
+  },
+  "blocks": [
+   {
+    "kind": "verdict",
+    "text": "Mobile and EMS was Dixon's largest segment in FY26, with {b.0.share} of the revenue its segments added up to ({b.0}).",
+    "sources": [
+     "s1"
+    ]
+   },
+   {
+    "kind": "scope",
+    "text": "From Dixon's own segment tables, as printed in its filings, for FY26. Each share is of the segments' revenue added up, before sales between segments are taken out. Consolidated: the whole group, its subsidiaries included."
+   },
+   {
+    "kind": "table",
+    "title": "Dixon's revenue by segment, FY26",
+    "columns": [
+     {
+      "key": "seg",
+      "label": "Segment",
+      "type": "text",
+      "priority": 1
+     },
+     {
+      "key": "rev",
+      "label": "Revenue",
+      "type": "money",
+      "priority": 1
+     },
+     {
+      "key": "share",
+      "label": "Share",
+      "type": "percent",
+      "priority": 1
+     },
+     {
+      "key": "chg",
+      "label": "Change on FY25",
+      "type": "percent",
+      "priority": 2
+     }
+    ],
+    "rows": [
+     {
+      "good": "none",
+      "cells": {
+       "seg": {
+        "text": "Mobile and EMS"
+       },
+       "rev": {
+        "cell": "b.0"
+       },
+       "share": {
+        "cell": "b.0.share"
+       },
+       "chg": {
+        "cell": "b.0.chg"
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "seg": {
+        "text": "Consumer Electronics"
+       },
+       "rev": {
+        "cell": "b.1"
+       },
+       "share": {
+        "cell": "b.1.share"
+       },
+       "chg": {
+        "cell": "b.1.chg"
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "seg": {
+        "text": "Home Appliances"
+       },
+       "rev": {
+        "cell": "b.2"
+       },
+       "share": {
+        "cell": "b.2.share"
+       },
+       "chg": {
+        "cell": "b.2.chg"
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "seg": {
+        "text": "Lighting Products"
+       },
+       "rev": {
+        "cell": "b.3"
+       },
+       "share": {
+        "cell": "b.3.share"
+       },
+       "chg": {
+        "cell": "b.3.chg"
+       }
+      }
+     }
+    ],
+    "sources": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "kind": "chart",
+    "form": "bar",
+    "title": "Each segment's share of Dixon's revenue, FY26",
+    "unit": "pct",
+    "x": [
+     "Mobile and EMS",
+     "Consumer Electronics",
+     "Home Appliances",
+     "Lighting Products"
+    ],
+    "series": [
+     {
+      "name": "Share of revenue",
+      "values": [
+       86.5,
+       8.4,
+       3.1,
+       1.9
+      ]
+     }
+    ],
+    "source": "s1",
+    "sources": [
+     "s1"
+    ]
+   },
+   {
+    "kind": "points",
+    "title": "What changed on FY25",
+    "items": [
+     {
+      "claim": "Mobile and EMS grew the most on FY25: {b.0.chg}.",
+      "source": "s1"
+     },
+     {
+      "claim": "Consumer Electronics fell the most on FY25: {b.1.chg}.",
+      "source": "s1"
+     }
+    ],
+    "sources": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "kind": "sources",
+    "items": [
+     {
+      "id": "s1",
+      "name": "Dixon Technologies, annual results, FY26",
+      "date": "2026-05-10",
+      "page": 12,
+      "link": "https://example.invalid/f.pdf"
+     },
+     {
+      "id": "s2",
+      "name": "Dixon Technologies, annual results, FY25",
+      "date": "2026-05-10",
+      "page": 12,
+      "link": "https://example.invalid/f.pdf"
+     }
+    ]
+   },
+   {
+    "kind": "followups",
+    "items": [
+     {
+      "text": "How were Dixon's latest results?"
+     },
+     {
+      "text": "How has Dixon changed over the last five years?"
+     },
+     {
+      "text": "Who owns Dixon?"
+     }
+    ]
+   }
+  ]
+ },
+ "4 COM-37 large (Reliance: calendar, last dividend)": {
+  "v": 1,
+  "type": "figure",
+  "subject": {
+   "kind": "company",
+   "id": "RELIANCE",
+   "name": "Reliance Industries"
+  },
+  "private": false,
+  "cells": {
+   "div": {
+    "value": 5.5,
+    "unit": "inr",
+    "period": "ex-date 14 Aug 2026",
+    "basis": null,
+    "source": "s2",
+    "display": "₹5.50"
+   }
+  },
+  "blocks": [
+   {
+    "kind": "verdict",
+    "text": "Reliance's board meets for its results on 19 Jan 2027, by the results calendar. Its last results came on 17 Oct 2026. No record date is announced in its filings. Its last dividend was {div} a share, ex-date 14 Aug 2026.",
+    "sources": [
+     "s2"
+    ]
+   },
+   {
+    "kind": "scope",
+    "text": "Dates as Reliance announced them to the exchange, read on 27 Dec 2026. A date not yet announced is never guessed."
+   },
+   {
+    "kind": "table",
+    "title": "Reliance's dates",
+    "columns": [
+     {
+      "key": "what",
+      "label": "Event",
+      "type": "text",
+      "priority": 1
+     },
+     {
+      "key": "on",
+      "label": "Date",
+      "type": "date",
+      "priority": 1
+     },
+     {
+      "key": "from",
+      "label": "Where it is from",
+      "type": "text",
+      "priority": 2
+     }
+    ],
+    "rows": [
+     {
+      "good": "none",
+      "cells": {
+       "what": {
+        "text": "Board meeting for results"
+       },
+       "on": {
+        "text": "19 Jan 2027"
+       },
+       "from": {
+        "text": "Results calendar"
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "what": {
+        "text": "Last results meeting"
+       },
+       "on": {
+        "text": "17 Oct 2026"
+       },
+       "from": {
+        "text": "Results calendar or its notice"
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "what": {
+        "text": "Last dividend, ex-date"
+       },
+       "on": {
+        "text": "14 Aug 2026"
+       },
+       "from": {
+        "text": "Corporate actions"
+       }
+      }
+     }
+    ],
+    "sources": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "kind": "watch",
+    "items": [
+     {
+      "measure": "The board meeting's outcome",
+      "text": "What the board decides, a dividend included, is filed with the exchange that day."
+     }
+    ],
+    "sources": [
+     "s2"
+    ]
+   },
+   {
+    "kind": "sources",
+    "items": [
+     {
+      "id": "s1",
+      "name": "Results calendar, Reliance Industries, board meeting for results",
+      "link": "/results?symbol=RELIANCE"
+     },
+     {
+      "id": "s2",
+      "name": "FinLit company page, corporate actions, Reliance Industries",
+      "date": "2026-08-14",
+      "link": "/stocks/RELIANCE#events"
+     }
+    ]
+   },
+   {
+    "kind": "followups",
+    "items": [
+     {
+      "text": "How were Reliance's latest results?"
+     },
+     {
+      "text": "What dividends has Reliance paid?"
+     },
+     {
+      "text": "What is a record date?"
+     }
+    ]
+   }
+  ]
+ },
+ "5 COM-37 bank (HDFC Bank: own notice, record date)": {
+  "v": 1,
+  "type": "figure",
+  "subject": {
+   "kind": "company",
+   "id": "HDFCBANK",
+   "name": "HDFC Bank"
+  },
+  "private": false,
+  "cells": {
+   "div": {
+    "value": 22.0,
+    "unit": "inr",
+    "period": "ex-date 27 Jun 2026",
+    "basis": null,
+    "source": "s3",
+    "display": "₹22.00"
+   }
+  },
+  "blocks": [
+   {
+    "kind": "verdict",
+    "text": "HDFC Bank's board meets on 16 Jan 2027 to consider its results, by its own notice to the exchange. Its last results came on 18 Oct 2026. Its last dividend was {div} a share, ex-date 27 Jun 2026, record date 27 Jun 2026.",
+    "sources": [
+     "s3"
+    ]
+   },
+   {
+    "kind": "scope",
+    "text": "Dates as HDFC Bank announced them to the exchange, read on 27 Dec 2026. A date not yet announced is never guessed."
+   },
+   {
+    "kind": "table",
+    "title": "HDFC Bank's dates",
+    "columns": [
+     {
+      "key": "what",
+      "label": "Event",
+      "type": "text",
+      "priority": 1
+     },
+     {
+      "key": "on",
+      "label": "Date",
+      "type": "date",
+      "priority": 1
+     },
+     {
+      "key": "from",
+      "label": "Where it is from",
+      "type": "text",
+      "priority": 2
+     }
+    ],
+    "rows": [
+     {
+      "good": "none",
+      "cells": {
+       "what": {
+        "text": "Board meeting for results"
+       },
+       "on": {
+        "text": "16 Jan 2027"
+       },
+       "from": {
+        "text": "Its notice of 22 Dec 2026"
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "what": {
+        "text": "Last results meeting"
+       },
+       "on": {
+        "text": "18 Oct 2026"
+       },
+       "from": {
+        "text": "Results calendar or its notice"
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "what": {
+        "text": "Last dividend, ex-date and record date"
+       },
+       "on": {
+        "text": "27 Jun 2026"
+       },
+       "from": {
+        "text": "Corporate actions and its record-date filing"
+       }
+      }
+     }
+    ],
+    "sources": [
+     "s1",
+     "s2",
+     "s3"
+    ]
+   },
+   {
+    "kind": "watch",
+    "items": [
+     {
+      "measure": "The board meeting's outcome",
+      "text": "What the board decides, a dividend included, is filed with the exchange that day."
+     }
+    ],
+    "sources": [
+     "s3"
+    ]
+   },
+   {
+    "kind": "sources",
+    "items": [
+     {
+      "id": "s1",
+      "name": "HDFC Bank, notice of a board meeting, filed with the exchange",
+      "date": "2026-12-22",
+      "link": "https://example.invalid/n.pdf"
+     },
+     {
+      "id": "s2",
+      "name": "HDFC Bank, record date for the dividend, filed with the exchange",
+      "date": "2026-06-20",
+      "link": "https://example.invalid/rd.pdf"
+     },
+     {
+      "id": "s3",
+      "name": "FinLit company page, corporate actions, HDFC Bank",
+      "date": "2026-06-27",
+      "link": "/stocks/HDFCBANK#events"
+     }
+    ]
+   },
+   {
+    "kind": "followups",
+    "items": [
+     {
+      "text": "How were HDFC Bank's latest results?"
+     },
+     {
+      "text": "What dividends has HDFC Bank paid?"
+     },
+     {
+      "text": "What is a record date?"
+     }
+    ]
+   }
+  ]
+ },
+ "6 COM-37 mid cap (Dixon: nothing announced)": {
+  "v": 1,
+  "type": "figure",
+  "subject": {
+   "kind": "company",
+   "id": "DIXON",
+   "name": "Dixon Technologies"
+  },
+  "private": false,
+  "cells": {
+   "div": {
+    "value": 8.0,
+    "unit": "inr",
+    "period": "ex-date 19 Sep 2026",
+    "basis": null,
+    "source": "s1",
+    "display": "₹8.00"
+   }
+  },
+  "blocks": [
+   {
+    "kind": "verdict",
+    "text": "FinLit has no date for the next results yet: no notice of a board meeting for them is among its filings. Its last results came on 7 Nov 2026. Its last dividend was {div} a share, ex-date 19 Sep 2026.",
+    "sources": [
+     "s1"
+    ]
+   },
+   {
+    "kind": "scope",
+    "text": "Dates as Dixon announced them to the exchange, read on 27 Dec 2026. A date not yet announced is never guessed."
+   },
+   {
+    "kind": "table",
+    "title": "Dixon's dates",
+    "columns": [
+     {
+      "key": "what",
+      "label": "Event",
+      "type": "text",
+      "priority": 1
+     },
+     {
+      "key": "on",
+      "label": "Date",
+      "type": "date",
+      "priority": 1
+     },
+     {
+      "key": "from",
+      "label": "Where it is from",
+      "type": "text",
+      "priority": 2
+     }
+    ],
+    "rows": [
+     {
+      "good": "none",
+      "cells": {
+       "what": {
+        "text": "Last results meeting"
+       },
+       "on": {
+        "text": "7 Nov 2026"
+       },
+       "from": {
+        "text": "Results calendar or its notice"
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "what": {
+        "text": "Last dividend, ex-date"
+       },
+       "on": {
+        "text": "19 Sep 2026"
+       },
+       "from": {
+        "text": "Corporate actions"
+       }
+      }
+     }
+    ],
+    "sources": [
+     "s1"
+    ]
+   },
+   {
+    "kind": "sources",
+    "items": [
+     {
+      "id": "s1",
+      "name": "FinLit company page, corporate actions, Dixon Technologies",
+      "date": "2026-09-19",
+      "link": "/stocks/DIXON#events"
+     }
+    ]
+   },
+   {
+    "kind": "followups",
+    "items": [
+     {
+      "text": "How were Dixon's latest results?"
+     },
+     {
+      "text": "What dividends has Dixon paid?"
+     },
+     {
+      "text": "What is a record date?"
+     }
+    ]
+   }
+  ]
+ },
+ "7 COM-41 large (Reliance: five risks)": {
+  "v": 1,
+  "type": "report",
+  "subject": {
+   "kind": "company",
+   "id": "RELIANCE",
+   "name": "Reliance Industries"
+  },
+  "private": false,
+  "cells": {
+   "n": {
+    "value": 5,
+    "unit": "count",
+    "period": "annual report of 5 Aug 2026",
+    "basis": null,
+    "source": "s1",
+    "display": "5"
+   }
+  },
+  "blocks": [
+   {
+    "kind": "verdict",
+    "text": "Reliance's annual report of 5 Aug 2026 names {n} risks; the first three it lists are volatility in crude oil prices, changes in government policy on fuel pricing and competition in the telecom market.",
+    "sources": [
+     "s1"
+    ]
+   },
+   {
+    "kind": "scope",
+    "text": "From the risks section of Reliance's annual report of 5 Aug 2026, as FinLit read it, each risk checked on its page."
+   },
+   {
+    "kind": "table",
+    "title": "The risks Reliance names, in the order it lists them",
+    "columns": [
+     {
+      "key": "risk",
+      "label": "Risk, in its words",
+      "type": "text",
+      "priority": 1
+     },
+     {
+      "key": "says",
+      "label": "What it says it could affect",
+      "type": "text",
+      "priority": 2
+     }
+    ],
+    "rows": [
+     {
+      "good": "none",
+      "cells": {
+       "risk": {
+        "text": "Volatility in crude oil prices"
+       },
+       "says": {
+        "text": "could affect the margins of the oil to chemicals business"
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "risk": {
+        "text": "Changes in government policy on fuel pricing"
+       },
+       "says": {
+        "text": "may affect realisations in the domestic market"
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "risk": {
+        "text": "Competition in the telecom market"
+       },
+       "says": {
+        "text": "could put pressure on average revenue per user"
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "risk": {
+        "text": "Delays in commissioning the new energy giga factories"
+       },
+       "says": {
+        "text": "may defer the expected returns"
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "risk": {
+        "text": "Cyber attacks on the digital platforms"
+       },
+       "says": {
+        "text": "could disrupt services and harm customer trust"
+       }
+      }
+     }
+    ],
+    "sources": [
+     "s1"
+    ]
+   },
+   {
+    "kind": "nothold",
+    "text": "FinLit doesn't rank these risks or say how likely each is: they are the company's own list."
+   },
+   {
+    "kind": "sources",
+    "items": [
+     {
+      "id": "s1",
+      "name": "Reliance Industries, annual report, filed 5 Aug 2026",
+      "date": "2026-08-05",
+      "page": 2,
+      "link": "https://example.invalid/ar.pdf"
+     }
+    ]
+   },
+   {
+    "kind": "followups",
+    "items": [
+     {
+      "text": "How were Reliance's latest results?"
+     },
+     {
+      "text": "Who owns Reliance?"
+     },
+     {
+      "text": "How has Reliance changed over the last five years?"
+     }
+    ]
+   }
+  ]
+ },
+ "8 COM-41 bank (HDFC Bank: a held figure)": {
+  "v": 1,
+  "type": "report",
+  "subject": {
+   "kind": "company",
+   "id": "HDFCBANK",
+   "name": "HDFC Bank"
+  },
+  "private": false,
+  "cells": {
+   "n": {
+    "value": 3,
+    "unit": "count",
+    "period": "annual report of 5 Aug 2026",
+    "basis": null,
+    "source": "s1",
+    "display": "3"
+   },
+   "fig.0": {
+    "value": 1.42,
+    "unit": "pct2",
+    "period": "Sep 2026",
+    "basis": null,
+    "source": "s2",
+    "display": "1.42%"
+   }
+  },
+  "blocks": [
+   {
+    "kind": "verdict",
+    "text": "HDFC Bank's annual report of 5 Aug 2026 names {n} risks: deterioration in the credit quality of borrowers, changes in interest rates and failure of technology systems.",
+    "sources": [
+     "s1"
+    ]
+   },
+   {
+    "kind": "scope",
+    "text": "From the risks section of HDFC Bank's annual report of 5 Aug 2026, as FinLit read it, each risk checked on its page."
+   },
+   {
+    "kind": "table",
+    "title": "The risks HDFC Bank names, in the order it lists them",
+    "columns": [
+     {
+      "key": "risk",
+      "label": "Risk, in its words",
+      "type": "text",
+      "priority": 1
+     },
+     {
+      "key": "says",
+      "label": "What it says it could affect",
+      "type": "text",
+      "priority": 2
+     },
+     {
+      "key": "fig",
+      "label": "FinLit's figure",
+      "type": "number",
+      "priority": 2
+     }
+    ],
+    "rows": [
+     {
+      "good": "none",
+      "cells": {
+       "risk": {
+        "text": "Deterioration in the credit quality of borrowers"
+       },
+       "says": {
+        "text": "could increase loan losses and provisions"
+       },
+       "fig": {
+        "cell": "fig.0"
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "risk": {
+        "text": "Changes in interest rates"
+       },
+       "says": {
+        "text": "may compress the net interest margin"
+       },
+       "fig": {
+        "blank": "FinLit holds no figure for this risk."
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "risk": {
+        "text": "Failure of technology systems"
+       },
+       "says": {
+        "text": "could disrupt banking services to customers"
+       },
+       "fig": {
+        "blank": "FinLit holds no figure for this risk."
+       }
+      }
+     }
+    ],
+    "sources": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "kind": "howtoread",
+    "text": "FinLit's figure beside a risk is gross bad loans as a share of loans, for deterioration in the credit quality of borrowers. It shows where the risk would touch the accounts, not how likely it is.",
+    "sources": [
+     "s1"
+    ]
+   },
+   {
+    "kind": "nothold",
+    "text": "FinLit doesn't rank these risks or say how likely each is: they are the company's own list."
+   },
+   {
+    "kind": "sources",
+    "items": [
+     {
+      "id": "s1",
+      "name": "HDFC Bank, annual report, filed 5 Aug 2026",
+      "date": "2026-08-05",
+      "page": 2,
+      "link": "https://example.invalid/ar.pdf"
+     },
+     {
+      "id": "s2",
+      "name": "HDFC Bank, results filing, asset quality",
+      "date": "2026-10-18",
+      "link": "https://example.invalid/r.pdf"
+     }
+    ]
+   },
+   {
+    "kind": "followups",
+    "items": [
+     {
+      "text": "How were HDFC Bank's latest results?"
+     },
+     {
+      "text": "Who owns HDFC Bank?"
+     },
+     {
+      "text": "How has HDFC Bank changed over the last five years?"
+     }
+    ]
+   }
+  ]
+ },
+ "9 COM-41 mid cap (Dixon: figure and industry)": {
+  "v": 1,
+  "type": "report",
+  "subject": {
+   "kind": "company",
+   "id": "DIXON",
+   "name": "Dixon Technologies"
+  },
+  "private": false,
+  "cells": {
+   "n": {
+    "value": 3,
+    "unit": "count",
+    "period": "annual report of 5 Aug 2026",
+    "basis": null,
+    "source": "s1",
+    "display": "3"
+   },
+   "fig.0": {
+    "value": 78.0,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": null,
+    "source": "s2",
+    "display": "78.0%"
+   }
+  },
+  "blocks": [
+   {
+    "kind": "verdict",
+    "text": "Dixon's annual report of 5 Aug 2026 names {n} risks: dependence on a few large customers, shortage of semiconductor chips and competition from new entrants.",
+    "sources": [
+     "s1"
+    ]
+   },
+   {
+    "kind": "scope",
+    "text": "From the risks section of Dixon's annual report of 5 Aug 2026, as FinLit read it, each risk checked on its page, and FinLit's industry report, named apart."
+   },
+   {
+    "kind": "table",
+    "title": "The risks Dixon names, in the order it lists them",
+    "columns": [
+     {
+      "key": "risk",
+      "label": "Risk, in its words",
+      "type": "text",
+      "priority": 1
+     },
+     {
+      "key": "says",
+      "label": "What it says it could affect",
+      "type": "text",
+      "priority": 2
+     },
+     {
+      "key": "fig",
+      "label": "FinLit's figure",
+      "type": "number",
+      "priority": 2
+     }
+    ],
+    "rows": [
+     {
+      "good": "none",
+      "cells": {
+       "risk": {
+        "text": "Dependence on a few large customers"
+       },
+       "says": {
+        "text": "may affect revenue if any of them moves its orders"
+       },
+       "fig": {
+        "cell": "fig.0"
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "risk": {
+        "text": "Shortage of semiconductor chips"
+       },
+       "says": {
+        "text": "could disrupt production and delay deliveries"
+       },
+       "fig": {
+        "blank": "FinLit holds no figure for this risk."
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "risk": {
+        "text": "Competition from new entrants"
+       },
+       "says": {
+        "text": "could put pressure on our margins in consumer electronics"
+       },
+       "fig": {
+        "blank": "FinLit holds no figure for this risk."
+       }
+      }
+     }
+    ],
+    "sources": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "kind": "howtoread",
+    "text": "FinLit's figure beside a risk is share of revenue from its five largest customers, for dependence on a few large customers. It shows where the risk would touch the accounts, not how likely it is.",
+    "sources": [
+     "s1"
+    ]
+   },
+   {
+    "kind": "table",
+    "title": "Risks FinLit's industry report names for Electronics manufacturing services",
+    "columns": [
+     {
+      "key": "risk",
+      "label": "Risk",
+      "type": "text",
+      "priority": 1
+     },
+     {
+      "key": "says",
+      "label": "What the report says",
+      "type": "text",
+      "priority": 2
+     }
+    ],
+    "rows": [
+     {
+      "good": "none",
+      "cells": {
+       "risk": {
+        "text": "Thin margins on assembly work"
+       },
+       "says": {
+        "text": "Most of the value sits with the brand and the chip maker."
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "risk": {
+        "text": "Dependence on government incentives"
+       },
+       "says": {
+        "text": "Production-linked incentives end on fixed dates."
+       }
+      }
+     }
+    ],
+    "sources": [
+     "s3"
+    ]
+   },
+   {
+    "kind": "nothold",
+    "text": "FinLit doesn't rank these risks or say how likely each is: they are the company's own list."
+   },
+   {
+    "kind": "sources",
+    "items": [
+     {
+      "id": "s1",
+      "name": "Dixon Technologies, annual report, filed 5 Aug 2026",
+      "date": "2026-08-05",
+      "page": 2,
+      "link": "https://example.invalid/ar.pdf"
+     },
+     {
+      "id": "s2",
+      "name": "Dixon Technologies, annual report, customer concentration",
+      "date": "2026-08-05",
+      "link": "https://example.invalid/ar.pdf"
+     },
+     {
+      "id": "s3",
+      "name": "FinLit industry report, Electronics manufacturing services",
+      "date": "2026-11-30",
+      "link": "/learn/industries/ems"
+     }
+    ]
+   },
+   {
+    "kind": "followups",
+    "items": [
+     {
+      "text": "How were Dixon's latest results?"
+     },
+     {
+      "text": "Who owns Dixon?"
+     },
+     {
+      "text": "How has Dixon changed over the last five years?"
+     }
+    ]
+   }
+  ]
+ },
+ "10 hard: no annual report read (COM-41, Dixon)": {
+  "v": 1,
+  "type": "report",
+  "subject": {
+   "kind": "company",
+   "id": "DIXON",
+   "name": "Dixon Technologies"
+  },
+  "private": false,
+  "cells": {},
+  "blocks": [
+   {
+    "kind": "verdict",
+    "text": "FinLit hasn't read the risks section of Dixon's annual report yet. The risks below are those FinLit's industry report names for Electronics manufacturing services, not the company's own."
+   },
+   {
+    "kind": "scope",
+    "text": "From FinLit's industry report on Electronics manufacturing services."
+   },
+   {
+    "kind": "table",
+    "title": "Risks FinLit's industry report names for Electronics manufacturing services",
+    "columns": [
+     {
+      "key": "risk",
+      "label": "Risk",
+      "type": "text",
+      "priority": 1
+     },
+     {
+      "key": "says",
+      "label": "What the report says",
+      "type": "text",
+      "priority": 2
+     }
+    ],
+    "rows": [
+     {
+      "good": "none",
+      "cells": {
+       "risk": {
+        "text": "Thin margins on assembly work"
+       },
+       "says": {
+        "text": "Most of the value sits with the brand and the chip maker."
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "risk": {
+        "text": "Dependence on government incentives"
+       },
+       "says": {
+        "text": "Production-linked incentives end on fixed dates."
+       }
+      }
+     }
+    ],
+    "sources": [
+     "s1"
+    ]
+   },
+   {
+    "kind": "nothold",
+    "text": "FinLit doesn't rank these risks or say how likely each is."
+   },
+   {
+    "kind": "sources",
+    "items": [
+     {
+      "id": "s1",
+      "name": "FinLit industry report, Electronics manufacturing services",
+      "date": "2026-11-30",
+      "link": "/learn/industries/ems"
+     }
+    ]
+   },
+   {
+    "kind": "followups",
+    "items": [
+     {
+      "text": "How were Dixon's latest results?"
+     },
+     {
+      "text": "Who owns Dixon?"
+     },
+     {
+      "text": "How has Dixon changed over the last five years?"
+     }
+    ]
+   }
+  ]
+ },
+ "11 hard: Free plan (COM-43, Dixon)": {
+  "v": 1,
+  "type": "measure",
+  "subject": {
+   "kind": "company",
+   "id": "DIXON",
+   "name": "Dixon Technologies"
+  },
+  "private": true,
+  "cells": {
+   "hi": {
+    "value": 19100.0,
+    "unit": "inr",
+    "period": "52 weeks to 26 Dec 2026",
+    "basis": null,
+    "source": "s1",
+    "display": "₹19,100.00"
+   },
+   "lo": {
+    "value": 12800.0,
+    "unit": "inr",
+    "period": "52 weeks to 26 Dec 2026",
+    "basis": null,
+    "source": "s1",
+    "display": "₹12,800.00"
+   },
+   "px": {
+    "value": 15450.0,
+    "unit": "inr",
+    "period": "26 Dec 2026",
+    "basis": null,
+    "source": "s1",
+    "display": "₹15,450.00"
+   }
+  },
+  "blocks": [
+   {
+    "kind": "verdict",
+    "text": "Dixon's share price ranged from {lo} to {hi} over the 52 weeks to 26 Dec 2026, and stood at {px}.",
+    "sources": [
+     "s1"
+    ]
+   },
+   {
+    "kind": "scope",
+    "text": "From FinLit's quote of 26 Dec 2026."
+   },
+   {
+    "kind": "table",
+    "title": "How Dixon's share price moves",
+    "columns": [
+     {
+      "key": "m",
+      "label": "Measure",
+      "type": "text",
+      "priority": 1
+     },
+     {
+      "key": "v",
+      "label": "Figure",
+      "type": "number",
+      "priority": 1
+     }
+    ],
+    "rows": [
+     {
+      "good": "none",
+      "cells": {
+       "m": {
+        "text": "52-week high"
+       },
+       "v": {
+        "cell": "hi"
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "m": {
+        "text": "52-week low"
+       },
+       "v": {
+        "cell": "lo"
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "m": {
+        "text": "Price"
+       },
+       "v": {
+        "cell": "px"
+       }
+      }
+     }
+    ],
+    "sources": [
+     "s1"
+    ]
+   },
+   {
+    "kind": "nothold",
+    "text": "FinLit's price statistics (how much the price swings, and its deepest fall) are part of every paid plan. FinLit's beta is part of the Gold and Platinum plans."
+   },
+   {
+    "kind": "sources",
+    "items": [
+     {
+      "id": "s1",
+      "name": "FinLit quote, Dixon Technologies",
+      "date": "2026-12-26",
+      "link": "/stocks/DIXON"
+     }
+    ]
+   },
+   {
+    "kind": "followups",
+    "items": [
+     {
+      "text": "How were Dixon's latest results?"
+     },
+     {
+      "text": "Who owns Dixon?"
+     },
+     {
+      "text": "What is beta?"
+     }
+    ]
+   }
+  ]
+ },
+ "12 hard: record date past (COM-37, HDFC Bank, no notice)": {
+  "v": 1,
+  "type": "figure",
+  "subject": {
+   "kind": "company",
+   "id": "HDFCBANK",
+   "name": "HDFC Bank"
+  },
+  "private": false,
+  "cells": {
+   "div": {
+    "value": 22.0,
+    "unit": "inr",
+    "period": "ex-date 27 Jun 2026",
+    "basis": null,
+    "source": "s2",
+    "display": "₹22.00"
+   }
+  },
+  "blocks": [
+   {
+    "kind": "verdict",
+    "text": "No record date for a dividend is announced; its last dividend was {div} a share, ex-date 27 Jun 2026, record date 27 Jun 2026.",
+    "sources": [
+     "s2"
+    ]
+   },
+   {
+    "kind": "scope",
+    "text": "Dates as HDFC Bank announced them to the exchange, read on 27 Dec 2026. A date not yet announced is never guessed."
+   },
+   {
+    "kind": "table",
+    "title": "HDFC Bank's dates",
+    "columns": [
+     {
+      "key": "what",
+      "label": "Event",
+      "type": "text",
+      "priority": 1
+     },
+     {
+      "key": "on",
+      "label": "Date",
+      "type": "date",
+      "priority": 1
+     },
+     {
+      "key": "from",
+      "label": "Where it is from",
+      "type": "text",
+      "priority": 2
+     }
+    ],
+    "rows": [
+     {
+      "good": "none",
+      "cells": {
+       "what": {
+        "text": "Last results meeting"
+       },
+       "on": {
+        "text": "18 Oct 2026"
+       },
+       "from": {
+        "text": "Results calendar or its notice"
+       }
+      }
+     },
+     {
+      "good": "none",
+      "cells": {
+       "what": {
+        "text": "Last dividend, ex-date and record date"
+       },
+       "on": {
+        "text": "27 Jun 2026"
+       },
+       "from": {
+        "text": "Corporate actions and its record-date filing"
+       }
+      }
+     }
+    ],
+    "sources": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "kind": "sources",
+    "items": [
+     {
+      "id": "s1",
+      "name": "HDFC Bank, record date for the dividend, filed with the exchange",
+      "date": "2026-06-20",
+      "link": "https://example.invalid/rd.pdf"
+     },
+     {
+      "id": "s2",
+      "name": "FinLit company page, corporate actions, HDFC Bank",
+      "date": "2026-06-27",
+      "link": "/stocks/HDFCBANK#events"
+     }
+    ]
+   },
+   {
+    "kind": "followups",
+    "items": [
+     {
+      "text": "How were HDFC Bank's latest results?"
+     },
+     {
+      "text": "What dividends has HDFC Bank paid?"
+     },
+     {
+      "text": "What is a record date?"
+     }
+    ]
+   }
+  ]
+ },
+ "13 extra: a group whose own split isn't read (Reliance, company alone only)": {
+  "v": 1,
+  "type": "measure",
+  "subject": {
+   "kind": "company",
+   "id": "RELIANCE",
+   "name": "Reliance Industries"
+  },
+  "private": false,
+  "cells": {
+   "b.0": {
+    "value": 505114.0,
+    "unit": "inr_cr",
+    "period": "FY26",
+    "basis": "standalone",
+    "source": "s1",
+    "display": "₹5,05,114 crore",
+    "short": "5,05,114"
+   },
+   "b.1": {
+    "value": 23765.0,
+    "unit": "inr_cr",
+    "period": "FY26",
+    "basis": "standalone",
+    "source": "s1",
+    "display": "₹23,765 crore",
+    "short": "23,765"
+   },
+   "b.2": {
+    "value": 16880.0,
+    "unit": "inr_cr",
+    "period": "FY26",
+    "basis": "standalone",
+    "source": "s1",
+    "display": "₹16,880 crore",
+    "short": "16,880"
+   },
+   "b.3": {
+    "value": 1362.0,
+    "unit": "inr_cr",
+    "period": "FY26",
+    "basis": "standalone",
+    "source": "s1",
+    "display": "₹1,362 crore",
+    "short": "1,362"
+   },
+   "b.4": {
+    "value": 6.0,
+    "unit": "inr_cr",
+    "period": "FY26",
+    "basis": "standalone",
+    "source": "s1",
+    "display": "₹6 crore",
+    "short": "6"
+   },
+   "b.total": {
+    "value": 547127.0,
+    "unit": "inr_cr",
+    "period": "FY26",
+    "basis": "standalone",
+    "source": "s1",
+    "display": "₹5,47,127 crore",
+    "short": "5,47,127",
+    "derived": {
+     "formula": "the segments' revenue added up",
+     "op": "sum",
+     "inputs": [
+      "b.0",
+      "b.1",
+      "b.2",
+      "b.3",
+      "b.4"
+     ]
+    }
+   },
+   "b.0.share": {
+    "value": 92.3,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "standalone",
+    "source": "s1",
+    "display": "92.3%",
+    "derived": {
+     "formula": "the segment's revenue as a part of the segments' total",
+     "op": "share",
+     "inputs": [
+      "b.0",
+      "b.total"
+     ]
+    }
+   },
+   "b.0.was": {
+    "value": 512829.0,
+    "unit": "inr_cr",
+    "period": "FY25",
+    "basis": "standalone",
+    "source": "s2",
+    "display": "₹5,12,829 crore",
+    "short": "5,12,829"
+   },
+   "b.0.chg": {
+    "value": -1.5,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "standalone",
+    "source": "s1",
+    "display": "−1.5%",
+    "derived": {
+     "formula": "the change on FY25",
+     "op": "growth",
+     "inputs": [
+      "b.0",
+      "b.0.was"
+     ]
+    }
+   },
+   "b.1.share": {
+    "value": 4.3,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "standalone",
+    "source": "s1",
+    "display": "4.3%",
+    "derived": {
+     "formula": "the segment's revenue as a part of the segments' total",
+     "op": "share",
+     "inputs": [
+      "b.1",
+      "b.total"
+     ]
+    }
+   },
+   "b.1.was": {
+    "value": 20000.0,
+    "unit": "inr_cr",
+    "period": "FY25",
+    "basis": "standalone",
+    "source": "s2",
+    "display": "₹20,000 crore",
+    "short": "20,000"
+   },
+   "b.1.chg": {
+    "value": 18.8,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "standalone",
+    "source": "s1",
+    "display": "18.8%",
+    "derived": {
+     "formula": "the change on FY25",
+     "op": "growth",
+     "inputs": [
+      "b.1",
+      "b.1.was"
+     ]
+    }
+   },
+   "b.2.share": {
+    "value": 3.1,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "standalone",
+    "source": "s1",
+    "display": "3.1%",
+    "derived": {
+     "formula": "the segment's revenue as a part of the segments' total",
+     "op": "share",
+     "inputs": [
+      "b.2",
+      "b.total"
+     ]
+    }
+   },
+   "b.2.was": {
+    "value": 15000.0,
+    "unit": "inr_cr",
+    "period": "FY25",
+    "basis": "standalone",
+    "source": "s2",
+    "display": "₹15,000 crore",
+    "short": "15,000"
+   },
+   "b.2.chg": {
+    "value": 12.5,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "standalone",
+    "source": "s1",
+    "display": "12.5%",
+    "derived": {
+     "formula": "the change on FY25",
+     "op": "growth",
+     "inputs": [
+      "b.2",
+      "b.2.was"
+     ]
+    }
+   },
+   "b.3.share": {
+    "value": 0.2,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "standalone",
+    "source": "s1",
+    "display": "0.2%",
+    "derived": {
+     "formula": "the segment's revenue as a part of the segments' total",
+     "op": "share",
+     "inputs": [
+      "b.3",
+      "b.total"
+     ]
+    }
+   },
+   "b.3.was": {
+    "value": 1200.0,
+    "unit": "inr_cr",
+    "period": "FY25",
+    "basis": "standalone",
+    "source": "s2",
+    "display": "₹1,200 crore",
+    "short": "1,200"
+   },
+   "b.3.chg": {
+    "value": 13.5,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "standalone",
+    "source": "s1",
+    "display": "13.5%",
+    "derived": {
+     "formula": "the change on FY25",
+     "op": "growth",
+     "inputs": [
+      "b.3",
+      "b.3.was"
+     ]
+    }
+   },
+   "b.4.was": {
+    "value": 5.0,
+    "unit": "inr_cr",
+    "period": "FY25",
+    "basis": "standalone",
+    "source": "s2",
+    "display": "₹5 crore",
+    "short": "5"
+   },
+   "b.4.chg": {
+    "value": 20.0,
+    "unit": "pct",
+    "period": "FY26",
+    "basis": "standalone",
+    "source": "s1",
+    "display": "20.0%",
+    "derived": {
+     "formula": "the change on FY25",
+     "op": "growth",
+     "inputs": [
+      "b.4",
+      "b.4.was"
+     ]
+    }
+   }
+  },
+  "blocks": [
+   {
+    "kind": "verdict",
+    "text": "FinLit hasn't read Reliance's revenue by segment for the whole group, its subsidiaries included. The split of the company alone, without them, is in the detail below."
+   },
+   {
+    "kind": "scope",
+    "text": "From Reliance's own segment tables, as printed in its filings, for FY26. Each share is of the segments' revenue added up, before sales between segments are taken out. Standalone: the company's own business, without its subsidiaries."
+   },
+   {
+    "kind": "table",
+    "title": "Reliance's revenue by segment, FY26",
+    "columns": [
+     {
+      "key": "seg",
+      "label": "Segment",
+      "type": "text",
+      "priority": 1
+     },
+     {
+      "key": "rev",
+      "label": "Revenue",
+      "type": "money",
+      "priority": 1
+     },
+     {
+      "key": "share",
+      "label": "Share",
+      "type": "percent",
+      "priority": 1
+     },
+     {
+      "key": "chg",
+      "label": "Change on FY25",
+      "type": "percent",
+      "priority": 2
+     }
+    ],
+    "rows": [
+     {
+      "good": "none",
+      "cells": {
+       "seg": {
+        "text": "Oil to Chemicals"
+       },
+       "rev": {
+        "cell": "b.0"
+       },
+       "share": {
+        "cell": "b.0.share"
+       },
+       "chg": {
+        "cell": "b.0.chg"
+       }
+      },
+      "detail": true
+     },
+     {
+      "good": "none",
+      "cells": {
+       "seg": {
+        "text": "Oil and Gas"
+       },
+       "rev": {
+        "cell": "b.1"
+       },
+       "share": {
+        "cell": "b.1.share"
+       },
+       "chg": {
+        "cell": "b.1.chg"
+       }
+      },
+      "detail": true
+     },
+     {
+      "good": "none",
+      "cells": {
+       "seg": {
+        "text": "Others"
+       },
+       "rev": {
+        "cell": "b.2"
+       },
+       "share": {
+        "cell": "b.2.share"
+       },
+       "chg": {
+        "cell": "b.2.chg"
+       }
+      },
+      "detail": true
+     },
+     {
+      "good": "none",
+      "cells": {
+       "seg": {
+        "text": "Digital Services"
+       },
+       "rev": {
+        "cell": "b.3"
+       },
+       "share": {
+        "cell": "b.3.share"
+       },
+       "chg": {
+        "cell": "b.3.chg"
+       }
+      },
+      "detail": true
+     },
+     {
+      "good": "none",
+      "cells": {
+       "seg": {
+        "text": "Retail"
+       },
+       "rev": {
+        "cell": "b.4"
+       },
+       "share": {
+        "text": "less than a tenth of a percent"
+       },
+       "chg": {
+        "cell": "b.4.chg"
+       }
+      },
+      "detail": true
+     }
+    ],
+    "sources": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "kind": "sources",
+    "items": [
+     {
+      "id": "s1",
+      "name": "Reliance Industries, annual results, FY26",
+      "date": "2026-05-10",
+      "page": 12,
+      "link": "https://example.invalid/f.pdf"
+     },
+     {
+      "id": "s2",
+      "name": "Reliance Industries, annual results, FY25",
+      "date": "2026-05-10",
+      "page": 12,
+      "link": "https://example.invalid/f.pdf"
+     }
+    ]
+   },
+   {
+    "kind": "followups",
+    "items": [
+     {
+      "text": "How were Reliance's latest results?"
+     },
+     {
+      "text": "How has Reliance changed over the last five years?"
+     },
+     {
+      "text": "Who owns Reliance?"
+     }
+    ]
+   }
+  ]
+ }
+}
