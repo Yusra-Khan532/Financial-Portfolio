@@ -2,9 +2,15 @@
 place, and each reply is checked alone. A document leaves the filler with a plain line from code in every place, so an answer is whole before any
 writer runs, and a reply that fails its check changes nothing.
 
-    request  {slot, block, ask, limit, cells: [{id, period, display}], now}     now: the line that stands if no reply passes
+    request  {slot, block, ask, limit, cells: [cell], now}                      now: the line that stands if no reply passes
+             cell      {id, period, display, unit, value, measure, company?, direction?, against?, loss?}
+                       direction "up" | "down" | "flat" from the earlier figure `against` (a cell id; its value, not its size: a loss that grows
+                       goes down); loss "narrowed" | "widened" | "from a profit" | "to a profit" where either figure is a loss
              question                                                           the member's question, on the verdict's request when it is given
-    reply    {slot, text}                                                       a figure in text is "{cell id}", from this request's cells
+    reply    {slot, text}                                                       a figure in text is "{cell id}", from this request's cells;
+                                                                                "[e1]" names the evidence a line rests on, and is taken out
+    evidence(doc)  [{id, text, source, company}]                                the sentences the document holds: the company's own words and
+                                                                                its filings; the only ones a line that is no figure may rest on
 
 A document that may hold a member's own data (answerdoc.is_private: true, or not said) has no requests and takes no replies: it can never reach
 an outside writer, and the code's own lines stand.
@@ -13,6 +19,7 @@ Pure: tested (tests/test_answer_fill.py)."""
 from __future__ import annotations
 
 import copy
+import re
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from . import answerdoc as D
@@ -62,8 +69,70 @@ def _near(doc: Dict[str, Any], slot: str, kind: str, now: str) -> List[str]:
         parts = slot.split(".")
         item = doc["blocks"][int(parts[1])][parts[2]][int(parts[3])]
         own += [item[f] for f in ("cell", "change") if f in item] + [v["cell"] for v in (item.get("cells") or {}).values() if "cell" in v]
-    stems = {c.split(".")[0] for c in own}
-    return [c for c in doc["cells"] if c.split(".")[0] in stems]
+    stems = {c.rsplit(".", 1)[0] for c in own}
+    return [c for c in doc["cells"] if c in own or c.rsplit(".", 1)[0] in stems]
+
+
+_COMPANY = re.compile(r"^/stocks/([A-Za-z0-9&._-]+)")
+_WHEN = re.compile(r"\.(?:now|then|prev|chg|qchg|by|qby|times|ytimes|y\d?|sizenow|sizethen|sizeprev|eff|effby)$")
+
+
+def _measure(cid: str) -> str:
+    """The measure a cell is about: "a.np.chg" and "np.now" are both "np"."""
+    return re.sub(r"^[a-cqyz]\.", "", _WHEN.sub("", cid))
+
+
+def _sources(doc: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
+    return {s["id"]: s for b in doc["blocks"] if b["kind"] == "sources" for s in b["items"]}
+
+
+def _company(doc: Dict[str, Any], source: Optional[Dict[str, Any]]) -> str:
+    """The company a source is about: its own page's; a filing's is the document's one company."""
+    m = _COMPANY.match(str((source or {}).get("link") or ""))
+    return m.group(1) if m else doc["subject"].get("id", "") if doc["subject"].get("kind") == "company" and str((source or {}).get("link") or "").startswith("https://") else ""
+
+
+def _pair(cid: str, cells: Dict[str, Any]) -> Optional[Tuple[str, str]]:
+    """(the later figure's cell, the earlier one's) that a cell compares, or None when it compares nothing."""
+    d = cells[cid].get("derived") or {}
+    got = d.get("inputs") or []
+    if d.get("op") == "size" and len(got) == 1:
+        return _pair(got[0], cells)
+    if d.get("op") in ("growth", "change", "difference", "times") and len(got) == 2 and _measure(got[0]) == _measure(got[1]) and got[0].rsplit(".", 1)[0] == got[1].rsplit(".", 1)[0]:
+        return got[0], got[1]
+    if cid.endswith(".now"):
+        return next(((cid, cid[:-3] + w) for w in ("then", "prev") if cid[:-3] + w in cells), None)
+    return None
+
+
+def _facts(doc: Dict[str, Any], cid: str, sources: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
+    """A cell as its writer, and whoever checks the reply, needs it: nothing has to be read back from the display."""
+    cells = doc["cells"]
+    c = cells[cid]
+    out = {"id": cid, "period": c["period"], "display": c["display"], "unit": c["unit"], "value": c["value"], "measure": _measure(cid)}
+    who = _company(doc, sources.get(c["source"]))
+    if who:
+        out["company"] = who
+    pair = _pair(cid, cells)
+    a, b = (cells[i]["value"] for i in pair) if pair else (None, None)
+    if pair and isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        out["direction"], out["against"] = "up" if a > b else "down" if a < b else "flat", pair[1]
+        if a < 0 or b < 0:
+            out["loss"] = ("narrowed" if a > b else "widened" if a < b else "unchanged") if a < 0 and b < 0 else "from a profit" if a < 0 else "to a profit"
+    return out
+
+
+def evidence(doc: Dict[str, Any]) -> List[Dict[str, str]]:
+    """The sentences the document holds that a line may rest on; none for a private document."""
+    if D.is_private(doc):
+        return []
+    sources, out = _sources(doc), []
+    for b in doc["blocks"]:
+        for x in b["items"] if b["kind"] in ("quote", "timeline") else []:
+            s = sources.get(x["source"])
+            said = x["text"] if b["kind"] == "quote" else x["what"]
+            out.append({"id": f"e{len(out) + 1}", "text": said, "source": x["source"], "company": _company(doc, s), **({"about": x["about"]} if x.get("about") else {})})
+    return out
 
 
 def requests(doc: Dict[str, Any], question: str = "") -> List[Dict[str, Any]]:
@@ -71,10 +140,11 @@ def requests(doc: Dict[str, Any], question: str = "") -> List[Dict[str, Any]]:
     if D.is_private(doc):
         return []
     out: List[Dict[str, Any]] = []
+    sources = _sources(doc)
     for slot, block, kind in _places(doc):
         holder, key = _at(doc, slot)
         out.append({"slot": slot, "block": block, "ask": ASKS[kind], "limit": LIMITS[kind], "now": holder[key],
-                    "cells": [{"id": c, "period": doc["cells"][c]["period"], "display": doc["cells"][c]["display"]} for c in _near(doc, slot, kind, holder[key])],
+                    "cells": [_facts(doc, c, sources) for c in _near(doc, slot, kind, holder[key])],
                     **({"question": question} if question and kind == "verdict" else {})})
     return out
 
@@ -83,16 +153,20 @@ def fill(doc: Dict[str, Any], replies: Sequence[Dict[str, Any]]) -> Tuple[Dict[s
     """(the document with each sound reply in its place, [{slot, why}] for each reply left out). The document passed in is not changed."""
     asked = {r["slot"]: r for r in requests(doc)}
     out, refused = copy.deepcopy(doc), []
-    before = set(D.validate(doc))
+    before, known = set(D.validate(doc)), {e["id"] for e in evidence(doc)}
     for r in replies or []:
         slot = str((r or {}).get("slot") or "") if isinstance(r, dict) else ""
         text = " ".join(str(r.get("text") or "").split()) if slot else ""
         why: Optional[str] = None
         ask = asked.get(slot)
+        cited = re.findall(r"\[(e\d+)\]", text)
+        text = re.sub(r"\s*\[e\d+\]", "", text)
         if ask is None:
             why = "a private document takes no replies" if D.is_private(doc) else "no such place"
         elif not text:
             why = "empty"
+        elif set(cited) - known:
+            why = "rests on evidence that is not there"
         elif D.words_in(text, out["cells"]) > ask["limit"]:
             why = f"{D.words_in(text, out['cells'])} words, at most {ask['limit']}"
         elif set(D.refs(text)) - {c["id"] for c in ask["cells"]}:
