@@ -86,7 +86,7 @@ def test_the_calendar_alone_is_named_as_the_calendar_and_nothing_announced_is_sa
     doc = AF.dates(_who(calendar_ended=True), Q37, TODAY)
     assert D.validate(doc) == [], D.validate(doc)
     v = doc["blocks"][0]["text"]
-    assert v.startswith("FinLit has no date for the next results yet: no notice of a board meeting for them is among its filings.")
+    assert v.startswith("FinLit has no date for the next results yet: it found none in HDFC Bank's notices to the exchange up to 27 Dec 2026.")
     assert "calendar" not in v
     assert "No record date for the dividend is announced in its filings." in v
 
@@ -158,6 +158,8 @@ def test_market_share_is_said_not_held_first_then_the_share_of_the_listed_group_
     v = doc["blocks"][0]["text"]
     assert v.startswith("FinLit doesn't hold Asian Paints's market share") or v.startswith("FinLit doesn't hold Asian Paints' market share")
     assert "Among FinLit's 4 listed paint makers" in D.to_text(doc) and "not of the whole market" in D.to_text(doc)
+    assert "whole revenue from operations" in D.to_text(doc) and "other businesses included" in D.to_text(doc)
+    assert "FinLit can't tell how much of each company's revenue comes from other businesses" in D.to_text(doc)
     alone = AF.market_share(_paints(2), "market share?")
     assert D.validate(alone) == [] and [b["kind"] for b in alone["blocks"]] == ["verdict", "scope", "nothold", "sources", "followups"]
 
@@ -249,6 +251,8 @@ def test_each_of_the_thirteen_bank_questions_finds_its_answer():
     assert {k: AF.asked(bank[k]) for k in want} == want
     for q in ("Should I buy Reliance?", "What is market share?", "Why did the share price fall?", "What is a record date?"):
         assert AF.asked(q) is None, q
+    claimed = {k for k, q in bank.items() if AF.asked(q)}
+    assert claimed == set(want), sorted(claimed ^ set(want))        # nothing else in the bank: rules, markets, funds and other companies' answers
 
 
 def _two_bases(subs=None, with_cons=True):
@@ -344,3 +348,92 @@ def test_what_grew_most_leaves_out_a_segment_too_small_to_count():
         {**_cell(40.0, "FY26"), "basis": "consolidated"}, {**_cell(10.0, "FY25"), "basis": "consolidated"}]})
     t = D.to_text(AF.mix(who, "What are Reliance's segments?"))
     assert "Digital Services grew the most" in t and "Others grew" not in t
+
+
+NEAR_MISSES = [
+    "There is no adverse effect on the financial statements.",
+    "The matter could have an adverse impact on the company's operations.",
+    "The report has not been qualified in respect of this matter.",
+    "The company raised funds through a qualified institutional placement during the year.",
+    "Our report does not contain any qualified opinion.",
+    "We have not issued an adverse opinion.",
+    "Our opinion is not modified in respect of this matter.",
+    "No qualified opinion has been expressed by the statutory auditors.",
+    "The auditors were qualified chartered accountants appointed at the annual general meeting.",
+    "Adverse movements in commodity prices may affect margins.",
+    "Without qualifying our opinion, we draw attention to Note 42.",
+    "The disclaimer in the offer document does not form part of this report.",
+]
+
+
+def test_an_opinion_kind_is_named_only_where_the_auditor_names_it_as_an_opinion():
+    for t in NEAR_MISSES:
+        assert AF.opinion_kind([t]) is None, t
+    assert AF.opinion_kind(["We have issued an unmodified opinion on these statements."]) == "unmodified"
+    assert AF.opinion_kind(["In our opinion, an unqualified audit opinion is given."]) == "unmodified"
+    assert AF.opinion_kind(["Basis for Qualified Opinion. We draw attention to the matter."]) == "qualified"
+    assert AF.opinion_kind(["We do not express an opinion. Basis for Disclaimer of Opinion follows."]) == "disclaimer"
+    assert AF.opinion_kind(["We have issued an unmodified opinion.", "Basis for Qualified Opinion."]) is None      # two kinds: none named
+    assert AF.opinion_kind(["We have issued an unmodified opinion."], "conclusion") is None
+    assert AF.opinion_kind(["Our review gives an unmodified conclusion on the results."], "conclusion") == "unmodified"
+
+
+def test_a_near_miss_never_reaches_line_one_and_a_results_filing_gives_a_conclusion():
+    pages = ["Cover", "The matter could have an adverse impact on the company's operations. Our report does not contain any qualified opinion."]
+    art = {**ANNUAL, "pages": pages, "article": {"sections": {"auditor": [
+        {"point": "x", "page": 2, "quote": "The matter could have an adverse impact on the company's operations."},
+        {"point": "x", "page": 2, "quote": "Our report does not contain any qualified opinion."}]}}}
+    doc = AF.words(_co(annual=art, filings_since=date(2025, 1, 2)), "auditor", "Has the auditor qualified the accounts?")
+    v = doc["blocks"][0]["text"]
+    assert D.validate(doc) == [] and "adverse" not in v and "qualified" not in v and "don't name the kind of opinion" in v
+    assert v.endswith("No auditor's resignation or change is among its exchange filings since 2 Jan 2025.")
+    rpages = ["Cover", "Based on our review, nothing has come to our attention. We give an unmodified conclusion on the results."]
+    res = {"kind": "Results filing", "filed": "2026-10-20", "link": "https://example.invalid/r.pdf", "pages": rpages,
+           "article": {"sections": {"auditor": [{"point": "x", "page": 2, "quote": "We give an unmodified conclusion on the results."}]}}}
+    doc = AF.words(_co(results=res), "auditor", "Has the auditor qualified the accounts?")
+    v = doc["blocks"][0]["text"]
+    assert v.startswith("The auditor's limited review report in Dixon's results filing of 20 Oct 2026 gives an unmodified conclusion")
+    assert "opinion" not in v and v.endswith("exchange filings that FinLit holds.")
+
+
+def test_a_segment_read_before_but_blank_now_stops_the_shares_and_is_named():
+    who = _two_bases(subs=True)
+    retail = next(s for s in who["mix"]["mix"]["business"]["segments"] if s["segment"] == "Retail")
+    retail["years"][0] = {"share": None, "reason": "segment_not_printed"}
+    doc = AF.mix(who, "What are Reliance's business segments?")
+    assert D.validate(doc) == [], D.validate(doc)
+    v = doc["blocks"][0]["text"]
+    assert "FinLit hasn't read Retail for FY26, so no shares are worked out." in v and "of the revenue its segments added up to" not in v
+    assert not any(k.endswith(".share") for k in doc["cells"]) and "chart" not in [b["kind"] for b in doc["blocks"]]
+    table = next(b for b in doc["blocks"] if b["kind"] == "table")
+    assert [c["key"] for c in table["columns"]] == ["seg", "rev", "chg"]
+
+
+def test_the_chart_title_says_the_finding():
+    doc = AF.mix(_two_bases(subs=True), "What are Reliance's business segments?")
+    chart = next(b for b in doc["blocks"] if b["kind"] == "chart")
+    assert chart["title"] == "Oil to Chemicals brings in about half of Reliance's segment revenue, FY26"
+    assert [AF.about_part(x) for x in (97, 50.2, 33, 12)] == ["nearly all", "about half", "about a third", "the largest part"]
+
+
+def test_a_swing_question_leads_with_the_volatility_the_plan_shows_and_says_what_the_beta_means():
+    who = _co(stock=STOCK, stats=STATS, prism=PRISM)
+    gold = AF.volatility(who, Q43, "gold")["blocks"][0]["text"]
+    assert gold.startswith("Dixon's yearly volatility is {vol}.") and "{beta}: it moved more than the index; one means moving with it." in gold
+    assert AF.volatility(who, Q43, "basic")["blocks"][0]["text"].startswith("Dixon's share price ranged")
+    assert AF.volatility(who, "What is Dixon's 52-week range?", "gold")["blocks"][0]["text"].startswith("Dixon's share price ranged")
+
+
+def test_no_bank_question_is_claimed_both_by_what_management_said_and_by_the_facts():
+    import importlib
+    import json
+    import pathlib
+    try:
+        said = importlib.import_module("finlit.ask.answersaid")
+    except ImportError:            # the two answers land in either order; once both are in, this holds them apart
+        said = None
+    bank = json.loads((pathlib.Path(AF.__file__).parent / "qbank.json").read_text())["questions"]
+    both = [q["id"] for q in bank if said and said.asked(q["question"]) and AF.asked(q["question"])]
+    assert both == []
+    if said:
+        assert AF.asked("What did management say about the risks to the business?") is None

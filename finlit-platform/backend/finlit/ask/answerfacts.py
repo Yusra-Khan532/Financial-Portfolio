@@ -55,6 +55,15 @@ def _segment_name(s: str) -> str:
     return out if out and not re.search(r"\d", out) else ""
 
 
+_PARTS = ((95, "nearly all"), (80, "most"), (72, "about three-quarters"), (62, "about two-thirds"), (55, "over half"), (45, "about half"),
+          (38, "about two-fifths"), (30, "about a third"), (22, "about a quarter"), (17, "about a fifth"), (0, "the largest part"))
+
+
+def about_part(pct: float) -> str:
+    """A share in words for a chart's title, the finding said plainly ("about half"), the exact figure staying in the table. Pure: tested."""
+    return next(w for floor, w in _PARTS if pct >= floor)
+
+
 def _year_before(label: str, labels: Sequence[str]) -> Optional[str]:
     """The same period a year earlier among the labels ("FY26" -> "FY25", "Sep 2026" -> "Sep 2025", "Q2 FY27" -> "Q2 FY26"), or None."""
     m = re.search(r"(?:(?<=FY)(\d{2})|(\d{4}))(?!.*\d)", label)
@@ -113,11 +122,20 @@ def _kind_table(doc: Any, sym: str, name: str, short: str, part: Dict[str, Any],
         got.append((nm, doc.put(f"{tag}.{n}", D.cell(round(c["revenueCr"], 1), "inr_cr", period, src_of(c, period), b))))
     before = _year_before(period, labels)
     was = {nm: c for nm, c in _pick(part.get("segments") or [], key, labels.index(before), pick_basis)} if before else {}
-    doc.put(f"{tag}.total", D.derive("sum", "the segments' revenue added up", [c for _, c in got], doc.cells, "inr_cr", period))
+    # a segment read in the period before but blank in this one: its share would be of a smaller total, so no shares are worked out
+    have = {nm for nm, _ in got}
+    earlier = [lb for lb in (labels[i + 1] if i + 1 < len(labels) else None, before) if lb]
+    unread = sorted({nm for lb in earlier for nm, _c in _pick(part.get("segments") or [], key, labels.index(lb), pick_basis)} - have)
+    if not unread:
+        doc.put(f"{tag}.total", D.derive("sum", "the segments' revenue added up", [c for _, c in got], doc.cells, "inr_cr", period))
     rows, changed = [], False
     for nm, cid in sorted(got, key=lambda g: -doc.cells[g[1]]["value"]):
-        share = doc.put(f"{cid}.share", D.derive("share", "the segment's revenue as a part of the segments' total", [cid, f"{tag}.total"], doc.cells, "pct", period))
-        cells: Dict[str, Any] = {"seg": {"text": nm}, "rev": {"cell": cid}, "share": {"cell": share} if doc.cells[share]["value"] >= UNDER else {"text": LITTLE}}
+        cells: Dict[str, Any] = {"seg": {"text": nm}, "rev": {"cell": cid}}
+        if unread:
+            cells["share"] = {"blank": "No share: FinLit hasn't read every segment for this period."}
+        else:
+            share = doc.put(f"{cid}.share", D.derive("share", "the segment's revenue as a part of the segments' total", [cid, f"{tag}.total"], doc.cells, "pct", period))
+            cells["share"] = {"cell": share} if doc.cells[share]["value"] >= UNDER else {"text": LITTLE}
         old = was.get(nm)
         if old and old["revenueCr"] > 0 and (old.get("basis") == doc.cells[cid].get("basis")):
             pid = doc.put(f"{cid}.was", D.cell(round(old["revenueCr"], 1), "inr_cr", before, src_of(old, before), doc.cells[cid].get("basis")))
@@ -128,17 +146,21 @@ def _kind_table(doc: Any, sym: str, name: str, short: str, part: Dict[str, Any],
         rows.append({"good": "none", "cells": cells})
     head = "Segment" if kind == "business" else "Region"
     title = f"{F.whose(short)} revenue by {'segment' if kind == 'business' else 'geography'}, {period}"
-    cols = [{"key": "seg", "label": head, "type": "text", "priority": 1}, {"key": "rev", "label": "Revenue", "type": "money", "priority": 1},
-            {"key": "share", "label": "Share", "type": "percent", "priority": 1}]
+    cols = [{"key": "seg", "label": head, "type": "text", "priority": 1}, {"key": "rev", "label": "Revenue", "type": "money", "priority": 1}]
+    if unread:
+        for r in rows:
+            r["cells"].pop("share", None)
+    else:
+        cols.append({"key": "share", "label": "Share", "type": "percent", "priority": 1})
     if changed:
         cols.append({"key": "chg", "label": f"Change on {before}", "type": "percent", "priority": 2})
     else:
         for r in rows:
             r["cells"].pop("chg", None)
-    big = [r for r in rows if "cell" in r["cells"].get("chg", {}) and "cell" in r["cells"]["share"] and doc.cells[r["cells"]["share"]["cell"]]["value"] >= GREW_MIN]
+    big = [r for r in rows if "cell" in r["cells"].get("chg", {}) and "cell" in r["cells"].get("share", {}) and doc.cells[r["cells"]["share"]["cell"]]["value"] >= GREW_MIN]
     grew = max(big, key=lambda r: doc.cells[r["cells"]["chg"]["cell"]]["value"], default=None)
     return {"kind": "table", "title": title, "columns": cols, "rows": rows[:ROWS], "period": period, "basis": basis, "top": rows[0]["cells"],
-            "n": len(rows), "grew": grew["cells"] if grew else None, "before": before}
+            "n": len(rows), "grew": grew["cells"] if grew else None, "before": before, "unread": unread}
 
 
 def mix(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
@@ -169,12 +191,15 @@ def mix(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
     else:
         whose_ = f"{F.whose(short)} largest {kind_word}" + (" of the company alone, without its subsidiaries," if alone else "")
         verdict = (f"{lead['seg']['text']} was {whose_} in {first['period']}, with {{{lead['share']['cell']}}} of the revenue its {kind_word}s added "
-                   f"up to ({{{lead['rev']['cell']}}}).") if "cell" in lead["share"] else \
+                   f"up to ({{{lead['rev']['cell']}}}).") if "cell" in lead.get("share", {}) else \
             f"{lead['seg']['text']} was {whose_} in {first['period']}, with {{{lead['rev']['cell']}}} of revenue."
+    if first["unread"]:
+        miss = ", ".join(first["unread"][:-1]) + (" and " if len(first["unread"]) > 1 else "") + first["unread"][-1]
+        verdict += f" FinLit hasn't read {miss} for {first['period']}, so no shares are worked out."
     other = geo if first is biz else biz
     if other and (want_geo if other is geo else want_biz):
         top = other["top"]
-        if "cell" in top["share"]:
+        if "cell" in top.get("share", {}):
             verdict += f" By {'region' if other is geo else 'segment'}, {top['seg']['text']} had {{{top['share']['cell']}}} in {other['period']}."
     blocks: List[Optional[Dict[str, Any]]] = []
     nothold: List[str] = []
@@ -192,15 +217,16 @@ def mix(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
         verdict += " FinLit hasn't read its split by geography."
     for part in (biz, geo):
         if part:
-            blocks.append({k: v for k, v in part.items() if k not in ("period", "basis", "top", "n", "grew", "before")})
+            blocks.append({k: v for k, v in part.items() if k not in ("period", "basis", "top", "n", "grew", "before", "unread")})
     if biz and biz.get("grew") and not group_unread:
         g = biz["grew"]
         blocks.extend(_grew_points(doc, who, biz, g))
     if biz and biz["n"] >= 3 and not (group_unread and biz["basis"] != "consolidated"):
-        rows = [r for r in biz["rows"] if "cell" in r["cells"]["share"]]
+        rows = [r for r in biz["rows"] if "cell" in r["cells"].get("share", {})]
         if len(rows) >= 3:
             src = doc.cells[rows[0]["cells"]["rev"]["cell"]]["source"]
-            blocks.insert(1, {"kind": "chart", "form": "bar", "title": f"Each segment's share of {F.whose(short)} revenue, {biz['period']}", "unit": "pct",
+            top_pct = doc.cells[rows[0]["cells"]["share"]["cell"]]["value"]
+            blocks.insert(1, {"kind": "chart", "form": "bar", "title": f"{rows[0]['cells']['seg']['text']} brings in {about_part(top_pct)} of {F.whose(short)} segment revenue, {biz['period']}", "unit": "pct",
                               "x": [r["cells"]["seg"]["text"] for r in rows], "series": [{"name": "Share of revenue", "values": [doc.cells[r["cells"]["share"]["cell"]]["value"] for r in rows]}],
                               "source": src})
     basis = (biz or geo or {}).get("basis")
@@ -219,7 +245,7 @@ def _grew_points(doc: Any, who: Mapping[str, Any], biz: Dict[str, Any], g: Dict[
     it), never an explanation of FinLit's own. None when no change was worked out."""
     seg = g["seg"]["text"]
     items = [{"claim": f"{seg} grew the most on {biz['before']}: {{{g['chg']['cell']}}}.", "source": doc.cells[g["chg"]["cell"]]["source"]}]
-    rows = [r["cells"] for r in biz["rows"] if "cell" in r["cells"].get("chg", {}) and r["cells"] is not g and "cell" in r["cells"]["share"]
+    rows = [r["cells"] for r in biz["rows"] if "cell" in r["cells"].get("chg", {}) and r["cells"] is not g and "cell" in r["cells"].get("share", {})
             and doc.cells[r["cells"]["share"]["cell"]]["value"] >= GREW_MIN]
     if rows:
         low = min(rows, key=lambda c: doc.cells[c["chg"]["cell"]]["value"])
@@ -254,7 +280,7 @@ RECORD = re.compile(r"\brecord dates?\b|\bbook closure\b", re.I)
 _MEETING = re.compile(r"\bboard meeting\b|\bmeeting of the board\b", re.I)
 _FOR_RESULTS = re.compile(r"\b(?:financial |audited |unaudited )?results?\b", re.I)
 _NOT_NOTICE = re.compile(r"\boutcome\b|\bheld on\b(?!.*\bto be held\b)|\bconcluded\b|\bpostal ballot\b", re.I)
-_PERIOD_END = re.compile(r"\b(?:ended|ending|as (?:on|at))\b[^.;]{0,40}?(?:19|20)\d{2}", re.I)
+_PERIOD_END = re.compile(r"\b(?:quarter|half[- ]?year|year|period|(?:three|six|nine|twelve) months|months)\s+(?:ended|ending)\s+(?:on\s+)?[^;]{0,30}?(?:19|20)\d{2}\b", re.I)
 _CHANGED = re.compile(r"\bre-?scheduled\b|\bpostponed\b|\bpreponed\b|\bcancel\w*\b|\brevised date\b|\bchange in (?:the )?date\b", re.I)
 
 
@@ -291,7 +317,7 @@ def dates(who: Mapping[str, Any], question: str, today: Any) -> Optional[Dict[st
     the record date (the next, else the latest) from the company's exchange filings. The company's own notice is read first and named; the
     results calendar is the second source. Dates as announced, never guessed. `who`: symbol, name, short, `calendar` (the results calendar's
     dates for the company, past and coming), `filings` (its exchange filings of the last months: item_date, title, lead, category, link),
-    `calendar_ended` (true once the calendar no longer comes)."""
+    `filed_to` (the newest filing day FinLit has read for it)."""
     from ..myinvest.week import record_event
     sym, name, short = who["symbol"], who["name"], who.get("short") or who["name"]
     doc = F._Doc(sym)
@@ -318,10 +344,13 @@ def dates(who: Mapping[str, Any], question: str, today: Any) -> Optional[Dict[st
         rows.append({"good": "none", "cells": {"what": {"text": "Board meeting for results"}, "on": {"text": _when(cal[0])}, "from": {"text": "Results calendar"}}})
         srcs.append(sid)
     else:
-        verdict = "FinLit has no date for the next results yet: no notice of a board meeting for them is among its filings."
+        upto = who.get("filed_to") or today
+        verdict = f"FinLit has no date for the next results yet: it found none in {F.whose(short)} notices to the exchange up to {_when(upto)}."
     if past:
         verdict += f" Its last results came on {_when(past[0])}."
-        rows.append({"good": "none", "cells": {"what": {"text": "Last results meeting"}, "on": {"text": _when(past[0])}, "from": {"text": "Results calendar or its notice"}}})
+        by_notice = next((f for f, n in notices if n["on"] == past[0]), None)
+        rows.append({"good": "none", "cells": {"what": {"text": "Last results meeting"}, "on": {"text": _when(past[0])},
+                                               "from": {"text": f"Its notice of {_when(by_notice['item_date'])}" if by_notice else "Results calendar"}}})
     found: List[Tuple[Any, Dict[str, Any]]] = []
     said_rd, rd_row = "", None
     asks_rd = bool(RECORD.search(question or ""))
@@ -388,12 +417,28 @@ ASKS = {
                         re.compile(r"\brelated[- ]part(?:y|ies)\b|\brpts?\b", re.I)),
     "auditor": ("auditor", "the auditor's opinion", ("Auditor change",),
                 re.compile(r"\bauditors?\b|\baudit (?:opinion|qualification|report)\b|\bqualified (?:opinion|the accounts)\b", re.I)),
-    "risks": ("risks", "the risks it names", (), re.compile(r"\b(?:main |key |biggest )?risks?\b(?! free)", re.I)),
+    "risks": ("risks", "the risks it names", (), re.compile(r"\b(?:main |key |biggest )risks\b|\brisks? (?:to|facing|for) (?:the |this |its |\w+'s? )?(?:company|business|firm)\b|\brisk factors\b|\bbusiness risks?\b", re.I)),
     "management": ("governance", "who runs it", ("Management change",),
                    re.compile(r"\bwho (?:runs|manages|leads)\b|\bmanagement\b|\b(?:ceo|cfo|md|managing director|chairman|chairperson|board of directors)\b|\btrack record\b", re.I)),
 }
 MOST_QUOTES = 3                              # a quote block holds three; a second holds the rest, to six
-OPINION_KIND = re.compile(r"\b(unmodified|unqualified|qualified|adverse|disclaimer of opinion)\b", re.I)
+OPINION_KIND = re.compile(r"\b(unmodified|unqualified|qualified|adverse)\s+(?:audit\s+)?(opinion|conclusion)\b|\b(disclaimer)\s+of\s+(opinion|conclusion)\b", re.I)
+_NEGATED = re.compile(r"\b(?:not|no|never|nor|neither|without|any)\b[^.;]{0,40}$", re.I)
+_SAME = {"unqualified": "unmodified"}
+
+
+def opinion_kind(texts: Sequence[str], word: str = "opinion") -> Optional[str]:
+    """The kind of the auditor's opinion (or, in a results filing's limited review, its conclusion) as its own words name it: "unmodified",
+    "qualified", "adverse" or "disclaimer", only where the word stands as "<kind> opinion" (or "disclaimer of opinion"), not negated ("does not
+    contain any qualified opinion"); None when none is named, or two different kinds are. `word`: "opinion" or "conclusion". Pure: tested."""
+    kinds = set()
+    for t in texts:
+        for m in OPINION_KIND.finditer(t or ""):
+            kind, what = (m.group(1) or m.group(3)).lower(), (m.group(2) or m.group(4)).lower()
+            if what != word or _NEGATED.search(t[:m.start()]):
+                continue
+            kinds.add(_SAME.get(kind, kind))
+    return kinds.pop() if len(kinds) == 1 else None
 _REG = re.compile(r"\s*[,(\-]?\s*(?:(?:under|pursuant to|in terms of|as per)\s+)?(?:the\s+)?(?:regulation|reg\.|section|clause)s?\s*\d.*$", re.I)
 
 
@@ -560,7 +605,7 @@ def words(who: Mapping[str, Any], ask: str, question: str = "", plain: bool = Fa
     """COM-19, 25, 27, 28, 41: what the company's own annual report says on the topic, in its words, each quote checked on its page; the
     exchange filings of the kind as dated events; never a judgement ("material", "worth knowing", "clean"). `who`: symbol, name, short,
     `annual` (the newest annual report's checked article: kind, filed, link, article, pages), `results` (the newest results filing's, for the
-    auditor), `filings` (its exchange filings of the last two years: item_date, title, line, link), `call` (the newest call's article, for risks)."""
+    auditor), `filings` (its exchange filings FinLit holds: item_date, title, line, link), `filings_since` (the first filing day FinLit holds for it), `call` (the newest call's article, for risks)."""
     if ask == "risks" and not plain:
         return risks(who, question)
     sym, name, short = who["symbol"], who["name"], who.get("short") or who["name"]
@@ -589,20 +634,27 @@ def words(who: Mapping[str, Any], ask: str, question: str = "", plain: bool = Fa
         blocks.append({"kind": "timeline", "title": f"{F.whose(short)} filings on {about}", "items": events[:6]})
     # line one: what was read and what it says, or that nothing was read; never a judgement
     if ask == "auditor":
-        kind = next((m.group(1).lower() for q in quotes for m in [OPINION_KIND.search(q["text"])] if m), None)
+        review = kind_word == "results filing"            # a results filing's limited review gives a conclusion, never an opinion
+        word = "conclusion" if review else "opinion"
+        kind = opinion_kind([q["text"] for q in quotes], word)
         changes = [e for e in events if re.search(r"\bauditor", e["what"], re.I)]
+        report = f"The auditor's {'limited review report' if review else 'report'} in {F.whose(short)} {kind_word} of {when}"
         if quotes:
-            verdict = (f"The auditor's report in {F.whose(short)} {kind_word} of {when} gives an {kind} opinion, in the words quoted below." if kind in ("unmodified", "unqualified", "adverse")
-                       else f"The auditor's report in {F.whose(short)} {kind_word} of {when} gives a {kind}, in the words quoted below." if kind
-                       else f"Here is what the auditor's report in {F.whose(short)} {kind_word} of {when} says; its words don't name the kind of opinion.")
+            verdict = (f"{report} gives a disclaimer of {word}, in the words quoted below." if kind == "disclaimer" else
+                       f"{report} gives an {kind} {word}, in the words quoted below." if kind in ("unmodified", "adverse") else
+                       f"{report} gives a {kind} {word}, in the words quoted below." if kind else
+                       f"Here is what the auditor's {'limited review report' if review else 'report'} in {F.whose(short)} {kind_word} of {when} says; "
+                       f"its words don't name the kind of {word}.")
         else:
             verdict = f"FinLit hasn't read the auditor's report in {F.whose(short)} newest annual report."
+        since = who.get("filings_since")
+        held = f"since {_when(since)}" if since else "that FinLit holds"
         verdict += (f" Its exchange filings show an auditor's change, the latest on {changes[0]['date']}." if changes else
-                    " No auditor's resignation or change is among its exchange filings of the last two years.")
+                    f" No auditor's resignation or change is among its exchange filings {held}.")
     elif quotes:
         lead = {"contingent": f"{F.whose(short)} annual report of {when} lists these contingent liabilities, in its own words.",
                 "related_parties": f"{F.whose(short)} annual report of {when} describes its related-party transactions in these words.",
-                "risks": f"{F.whose(short)} annual report of {when} names these risks to its business; the first is quoted first.",
+                "risks": f"{F.whose(short)} annual report of {when} names these risks to its business, in its own words.",
                 "management": f"{F.whose(short)} annual report of {when} says this about its board and management."}[ask]
         verdict = lead
     else:
@@ -624,7 +676,8 @@ def words(who: Mapping[str, Any], ask: str, question: str = "", plain: bool = Fa
                "management": "FinLit doesn't hold a list of directors and managers, or a record of how they did."}[ask]
     blocks.append({"kind": "nothold", "text": nothold})
     scope = f"From {F.whose(short)} own documents: " + (f"its {kind_word} of {when}" if quotes else "its notices to the exchange") + \
-        (" and its notices to the exchange of the last two years." if quotes and events else ".")
+        ((f" and its notices to the exchange since {_when(who['filings_since'])}." if who.get("filings_since") else " and the notices to the exchange FinLit holds.")
+         if quotes and events else ".")
     return _finish("report", sym, name, doc, verdict, scope, blocks,
                    (f"How were {F.whose(short)} latest results?", f"Who owns {short}?", f"How has {short} changed over the last five years?"))
 
@@ -639,7 +692,7 @@ PEERS_MIN = 3
 def market_share(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
     """COM-05: market share is not held, said first; then the company's share of the revenue of the listed companies FinLit groups with it,
     named exactly that and worked from the revenue cells shown, the same year for all. `who["group"]`: {"name" ("listed paint makers"),
-    "rows": [{symbol, name, revenue_cr, period, link}]}. Without a group of at least PEERS_MIN on one year, the not-held answer alone."""
+    "rows": [{symbol, name, revenue_cr, period, link, basis, main_share (the percent of its revenue from this business, when its segments say)}]}. Without a group of at least PEERS_MIN on one year, the not-held answer alone."""
     sym, name, short = who["symbol"], who["name"], who.get("short") or who["name"]
     group = who.get("group") if isinstance(who.get("group"), dict) else {}
     doc = F._Doc(sym)
@@ -647,6 +700,9 @@ def market_share(who: Mapping[str, Any], question: str = "") -> Optional[Dict[st
     rows = [r for r in group.get("rows") or [] if _num(r.get("revenue_cr")) and r["revenue_cr"] > 0 and r.get("period")]  # type: ignore[union-attr]
     year = max((r["period"] for r in rows), default=None, key=lambda p: (len(str(p)), str(p)))
     rows = [r for r in rows if r["period"] == year]
+    # one basis for all: the group's (consolidated) where held, else every company's own
+    basis = "consolidated" if any(r.get("basis") == "consolidated" for r in rows) else (rows[0].get("basis") if rows else None)
+    rows = [r for r in rows if r.get("basis") == basis] if basis else rows
     mine = next((r for r in rows if r.get("symbol") == sym), None)
     not_held = (f"FinLit doesn't hold {F.whose(short)} market share: that needs every maker's sales, listed and unlisted, and FinLit holds "
                 "only the listed companies'.")
@@ -658,7 +714,7 @@ def market_share(who: Mapping[str, Any], question: str = "") -> Optional[Dict[st
     cids = []
     for i, r in enumerate(sorted(rows, key=lambda r: -r["revenue_cr"])):
         sid = doc.source(f"FinLit company report, yearly results, {r.get('name') or r['symbol']}", link=r.get("link") or f"/stocks/{r['symbol']}#financials")
-        cids.append((r, doc.put(f"r.{i}", D.cell(round(float(r["revenue_cr"]), 1), "inr_cr", year, sid))))
+        cids.append((r, doc.put(f"r.{i}", D.cell(round(float(r["revenue_cr"]), 1), "inr_cr", year, sid, basis if basis in D.BASES else None))))
     doc.put("r.n", D.cell(len(rows), "count", year, doc.cells[cids[0][1]]["source"]))
     doc.put("r.total", D.derive("sum", f"the revenue of FinLit's {len(rows)} {gname} added up", [c for _, c in cids], doc.cells, "inr_cr", year))
     table_rows = []
@@ -674,9 +730,15 @@ def market_share(who: Mapping[str, Any], question: str = "") -> Optional[Dict[st
         {"key": "share", "label": "Share of the group", "type": "percent", "priority": 1}], "rows": table_rows[:ROWS]}
     if mine not in [r for r, _ in cids[:ROWS]]:
         table["rows"] = table_rows[:ROWS - 1] + [next(t for (r, _), t in zip(cids, table_rows) if r is mine)]
-    scope = (f"This is a share of the listed companies' revenue, not of the whole market: unlisted makers and imports are not in it. Revenue from "
-             f"operations for {year}, as each company reported it.")
-    return _finish("measure", sym, name, doc, verdict, scope, [table, {"kind": "nothold", "text": "How the share moved over the years needs the same "
+    said = {"consolidated": "the whole group's, subsidiaries included", "standalone": "each company's own, without its subsidiaries"}.get(str(basis), "as each reported it")
+    other = [r.get("name") or r["symbol"] for r in rows if _num(r.get("main_share")) is not None and r["main_share"] < 50]
+    known = all(_num(r.get("main_share")) is not None for r in rows)
+    mix_line = (f" Most of {' and '.join(other)}'s revenue is from other businesses, which makes its share larger than its {gname[:-1] if gname.endswith('s') else gname} business." if other
+                else "" if known else " FinLit can't tell how much of each company's revenue comes from other businesses, so a company with a large other business looks bigger here than it is.")
+    scope = (f"A share of the listed companies' revenue, not of the whole market. Each company's whole revenue from operations for {year}, other "
+             f"businesses included, on one basis for all: {said}.")
+    return _finish("measure", sym, name, doc, verdict, scope, [table, {"kind": "howtoread", "text": ("Unlisted makers and imports are not in it." + mix_line).strip()},
+                                                               {"kind": "nothold", "text": "How the share moved over the years needs the same "
                    "group each year; a company that listed or merged changes the group, so FinLit sets out only the latest year."}],
                    (f"How were {F.whose(short)} latest results?", f"How has {short} changed over the last five years?", f"Who owns {short}?"))
 
@@ -812,9 +874,16 @@ def volatility(who: Mapping[str, Any], question: str, tier: str) -> Optional[Dic
         bs = doc.source(f"FinLit Prism report, {name}, technical", date=str(tech["asOf"])[:10], link=f"/prism/{sym}")
         doc.put("beta", D.cell(float(obs["beta"]), "x2", f"about six months to {_when(str(tech['asOf'])[:10])}", bs))
         rows.append({"good": "none", "cells": {"m": {"text": f"Beta against the {obs['benchmark']}"}, "v": {"cell": "beta"}}})
-        verdict += f" Its beta against the {obs['benchmark']} is {{beta}}."
+        b = float(obs["beta"])
+        verdict += f" Its beta against the {obs['benchmark']} is {{beta}}: " + (
+            "it moved more than the index; one means moving with it." if b > 1.05 else
+            "it moved less than the index; one means moving with it." if b < 0.95 else "it moved about with the index.")
     elif not opens(tier, BETA_GATE) and re.search(r"\bbeta\b|\bmarket\b|\bvolatil", question or "", re.I):
         locked.append(upsell("FinLit's beta", BETA_GATE))
+    if "vol" in doc.cells and re.search(r"\bvolatil|\bswings?\b|\bhow much (?:does|do) .* move", question or "", re.I):
+        lead = "{vol}"                                     # a question about swings leads with the swing where the plan shows it
+        rest = verdict.replace(f"{F.whose(short)} share price ranged", "It ranged").replace(", and stood at {px}", "")
+        verdict = f"{F.whose(short)} yearly volatility is {lead}. " + rest
     scope = f"From FinLit's quote of {on}" + (" and its price statistics" if "vol" in doc.cells or "dd" in doc.cells else "") + \
         (", and FinLit Prism's beta: how far the price has moved with its index over about the last six months of trading, the index chosen by the company's size."
          if "beta" in doc.cells else ".")
@@ -914,12 +983,25 @@ _VIEW = re.compile(r"\bwhy\b|\bshould\b|\bbuy\b(?! back)|\bsell\b(?!ing)|\bgood\
 _DEFINE = re.compile(r"^\s*[Ww]hat (?:is|are) (?!the\b|its\b|their\b|this\b|[A-Z][\w&.-]*(?:'s?|’s?)?\s)[a-z][a-z /-]*\?\s*$")
 
 
+# words that make a question about the market, a rule, a fund or many companies, never one company's own facts (tested over the question bank)
+_GENERAL = re.compile(r"\brules?\b|\bframework\b|\btaxed\b|\bsectors?\b|\beconom\w+\b|\bindustry\b|\bplatforms?\b|\bwhich stocks\b|"
+                      r"\b(?:indian |listed )?companies\b|\bmy portfolio\b|\boptions\b|\bfutures\b|\betfs?\b|\bnris?\b|\bpms\b|\bsips?\b|\bprospectus\b|"
+                      r"\bsebi\b|\bvalue at risk\b|\brisk premium\b|\bsharpe\b|\bcompare\b|\bguid(?:ance|ing)\b|\bmanagement (?:say|said)\b|"
+                      r"\bstandard deviation\b|\bflexi cap\b|\bfund industry\b|\besg\b|\bpick stocks\b|\bwhich (?:mutual )?funds\b", re.I)
+
+
 def asked(question: str) -> Optional[str]:
     """The answer a question about one company asks for: "mix", "dates", "share", "pay", "insiders", "institutions", "volatility", "redflags",
     or an own-words key of ASKS ("contingent", "related_parties", "auditor", "risks", "management"); None for any other question, or one that
     asks for a view or a definition. Pure: tested."""
     q = question or ""
-    if _DEFINE.match(q):                                   # "What is market share?": a term, for the Glossary, not a company's figure
+    try:                                                   # "what did management say about ..." is the call's answer (answersaid) first
+        from . import answersaid
+        if answersaid.asked(q):
+            return None
+    except ImportError:
+        pass
+    if _DEFINE.match(q) or _GENERAL.search(q):             # a term, a rule, a market or a fund: not one company's figure
         return None
     if FLAGS.search(q):
         return "redflags"
