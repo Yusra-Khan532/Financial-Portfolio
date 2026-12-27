@@ -23,7 +23,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from . import answerdoc as D
 from .faqlead import (CLOSEST_QUESTION, _GENERAL, _STOP, _heading, _page, _pairs, _plain, _sentences, _stems, asks_same,  # noqa: F401
                       faq_lead, strict_match)
-from .faqlead import shares_subject
+from .faqlead import ANSWERED_AS, answer_line, shares_subject, unframed
 from .faqlead import straight as _straight
 
 LINE_ONE = 45                                    # words, as every document's line one
@@ -230,9 +230,32 @@ def _names_subject(question: str, piece: Dict[str, Any]) -> bool:
     return bool(asked) and len(asked & _stems(said)) >= max(1, len(asked) / 2)
 
 
+def asked_rows(question: str, piece: Dict[str, Any]) -> Dict[str, Any]:
+    """A table of several events or things keeps only the rows the question names (the coordinator, 27 Dec 2026, E: COM-40 and DEA-16,
+    SEBI's rules on IPOs, open offers and delisting beside a question on a bonus issue or a QIP): a row whose name's words all stand in
+    the question. A table with no such row, or every row such, stands as it is."""
+    rows = [r for r in piece.get("rows") or [] if isinstance(r, (list, tuple)) and r]
+    if len(rows) < 3:
+        return piece
+    asked = _stems(question) | {w.lower() for w in re.findall(r"\b[A-Z][A-Z&]{1,6}\b", question)}
+    def named(label: str) -> bool:
+        words = _stems(label) | {w.lower() for w in re.findall(r"\b[A-Z][A-Z&]{1,6}\b", label)}
+        return bool(words) and words <= asked
+    keep = [r for r in rows[1:] if named(str(r[0]))]
+    if not keep or len(keep) == len(rows) - 1:
+        return piece
+    return {**piece, "rows": [rows[0], *keep], "asked_rows": True}
+
+
 def _table(piece: Dict[str, Any], made: _Made, sid: str) -> Optional[Dict[str, Any]]:
     rows = [r for r in piece.get("rows") or [] if isinstance(r, (list, tuple)) and r]
-    if not str(piece.get("date") or "").strip() or len(rows) < 3 or len({len(r) for r in rows}) != 1 or not 2 <= len(rows[0]) <= 5:
+    if piece.get("asked_rows") and len(rows) == 2 and str(piece.get("date") or "").strip():
+        head, row = rows[0], rows[1]                              # one row asked: said in words under the table's title
+        said = f"{row[0]}: " + "; ".join(f"{h} {v}" if i else str(v) for i, (h, v) in enumerate(zip(head[1:], row[1:])) if str(v).strip()) + "."
+        date = str(piece.get("date") or "")
+        return {"kind": "howtoread", "title": made.named(_whose(piece), sid, date), "text": made.named(said, sid, date), "source": sid}
+    least = 2 if piece.get("asked_rows") else 3                  # the rows asked: two or more stay a table
+    if not str(piece.get("date") or "").strip() or len(rows) < least or len({len(r) for r in rows}) != 1 or not 2 <= len(rows[0]) <= 5:
         return None                                              # a table carries its date, or is not shown
     head, body = rows[0], rows[1:1 + TABLE_ROWS]
     if not all(str(h).strip() for h in head):
@@ -397,7 +420,7 @@ def _new_figures(sentences: Sequence[str], said: str) -> List[str]:
 def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence[str] = (), other_company: bool = False) -> Optional[Dict[str, Any]]:
     """The answer document, or None: no lead piece, a lead with no sentence that answers within 45 words, a page with no link of its own, or a
     document the check refuses. The caller then keeps the composed text answer."""
-    pieces = [_dated(p) for p in pieces or [] if isinstance(p, dict) and str(p.get("text") or "").strip()]
+    pieces = [_dated({**p, "text": unframed(str(p.get("text") or ""))}) for p in pieces or [] if isinstance(p, dict) and str(p.get("text") or "").strip()]
     lead = next((p for p in pieces if p.get("role") == "lead"), None)
     own = next((p for p in pieces if p is not lead and faq_lead(question, p)[0] == "straight"), None)
     if own is not None and (lead is None or faq_lead(question, lead)[0] != "straight"):
@@ -422,8 +445,10 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
             formula, line = line, worked[0]
             rest = [x for x in rest if x != line]
     if line:
-        line = _with_subject(line, str(lead.get("asked") or "") or _heading(lead.get("source") or ""))
-        line = _with_period(line, str(lead.get("asked") or "") or _heading(lead.get("source") or ""))
+        held = str(lead.get("asked") or "") or _heading(lead.get("source") or "")
+        line = _with_subject(line, held)
+        line = answer_line(line, held) if held.endswith("?") else line    # They, It, Its ... take the FAQ's own subject, or no document
+        line = _with_period(line, held) if line else line
     if not sid or not line:
         return None
     made.fresh([line])
@@ -440,7 +465,7 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
     if worked is not None and worked[1] is not None:
         others = [p for p in others if p is not worked[1]]
     said_above = " ".join([line, *rest])
-    look = next((p for p in others if p.get("kind") == "table" and _about(question, p) and made.source(p)), None)
+    look = next((p for p in others if p.get("kind") == "table" and _about(question, p) and _table_subject(question, p) and made.source(p)), None)
     others = [p for p in others if p.get("kind") != "table" or p is look]       # a table not about the question is left out, not read as words
     defs = [p for p in others if p.get("kind") in ("definition", "formula") and p is not look and not _repeats(p, said_above, question, lead)]
     others = [p for p in others if p.get("kind") not in ("definition", "formula") or p in defs[:1]]
@@ -469,7 +494,7 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
             block["formula"] = made.named(formula, s, date)
         if D.words_in(block["text"], made.cells) + D.words_in(block.get("formula", ""), made.cells) <= 120:
             blocks.append(block)
-    table = _table(look, made, made.source(look) or "") if look is not None else None
+    table = _table(asked_rows(question, look), made, made.source(look) or "") if look is not None else None
     placed = table is None
     for p in others:
         if p is look or p in defs[:1]:
@@ -682,26 +707,32 @@ def on_subject(question: str, piece: Dict[str, Any]) -> bool:
 
 
 def neighbour(question: str, lead: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
-    """An FAQ lead whose question is not the one asked (faq_lead's "closest_question"): line one says which question FinLit answers
-    (CLOSEST_QUESTION), then that pair's answer, its words unchanged. None for any other lead, an FAQ that is off (faqlead), or a document
-    the check refuses."""
+    """An FAQ lead whose question is not the one asked (faq_lead's "closest_question"). Line one is that pair's answer itself, with its
+    subject (faqlead.answer_line); the scope line says which question FinLit answers (ANSWERED_AS); the rest of the answer follows, its
+    words unchanged (the coordinator, 27 Dec 2026: line one is never a frame). None for any other lead, an FAQ that is off (faqlead), a
+    line one whose subject cannot be read, or a document the check refuses."""
     how, pair = faq_lead(question, lead)
     if how != "closest_question" or pair is None or lead is None:
         return None
     made = _Made()
+    made.question = question
     sid, date = made.source(lead), str(lead.get("date") or "")
     if not sid or not date:
         return None
-    said = pair["a"]
-    b = _read({**lead, "text": said}, _sentences(said), made, sid, "FinLit's answer")
-    if b is None:
+    said = unframed(pair["a"])
+    line, rest = _line_one({**lead, "text": said}, question)
+    line = answer_line(_with_subject(line, pair["q"]), pair["q"]) if line else ""
+    line = _with_period(line, pair["q"]) if line else ""
+    if not line:
         return None
-    blocks = [{"kind": "verdict", "text": made.named(CLOSEST_QUESTION.format(ask=pair["q"]), sid, date), "sources": [sid]}]
-    if made.cells:
-        blocks.append({"kind": "scope", "text": f"From FinLit's Learn pages, as of {date}." if str(lead.get("source") or "").startswith("FinLit Learn:")
-                       else f"From FinLit's own pages, as of {date}."})
+    where = "its Learn pages" if str(lead.get("source") or "").startswith("FinLit Learn:") else "its own pages"
+    blocks = [{"kind": "verdict", "text": made.named(line, sid, date), "sources": [sid]},
+              {"kind": "scope", "text": ANSWERED_AS.format(ask=pair["q"]) + f", from {where}, as of {date}."}]
+    rest = made.fresh(_own_pair(rest))
+    b = _read({**lead, "text": said}, rest, made, sid, "What it means") if rest else None
+    blocks += [b] if b else []
     doc = {"v": D.VERSION, "type": "concept", "subject": {"kind": "concept", "id": _slug(pair["q"]), "name": pair["q"]}, "private": False,
-           "cells": made.cells, "blocks": [*blocks, b, {"kind": "sources", "items": made.sources}]}
+           "cells": made.cells, "blocks": [*blocks, {"kind": "sources", "items": made.sources}]}
     return doc if not D.validate(doc) else None
 
 

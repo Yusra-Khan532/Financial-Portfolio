@@ -94,7 +94,7 @@ def test_line_one_answers_the_question_asked_and_a_near_miss_keeps_the_plain_ans
                  "If yields fall 1%, how much does a bond with a duration of 3 years gain?",
                  "How much does a gold ETF gain when the rupee falls 1%?"):                        # another subject
         got = G.general(near, [LEAD, GLANCE], ASKS)                   # never the FAQ as its answer: plain, or shown as the closest question
-        assert got is None or D.said(got["blocks"][0]["text"], got["cells"]) == G.CLOSEST_QUESTION.format(ask=Q), near
+        assert got is None or got["blocks"][1]["text"].startswith(G.ANSWERED_AS.format(ask=Q)), near  # the coordinator, 27 Dec 2026: line one is the answer, the frame is the scope line
     assert G.general("If yields fall 1%, how much would a bond with a 7 years duration gain?", [LEAD, GLANCE], ASKS) is not None   # reworded
 
 
@@ -176,9 +176,9 @@ def test_an_faq_of_several_pairs_answers_by_the_pair_asked_and_only_that_one():
                  qa=[{"q": "How fast is the world growing?", "a": "The IMF expects 3.1% in 2026 and 3.4% in 2027."},
                      {"q": "How fast is China growing?", "a": "4.5% a year in Jul–Sep 2026."}])
     doc = G.general("How fast is China growing?", [glued, GLANCE], ASKS)
-    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == "4.5% a year in Jul–Sep 2026." and "IMF expects" not in D.to_text(doc)
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == "China: 4.5% a year in Jul–Sep 2026." and "IMF expects" not in D.to_text(doc)   # its subject
     other = G.general("How fast is India growing?", [glued, GLANCE], ASKS)            # no pair asks it: shown as the closest question
-    assert D.said(other["blocks"][0]["text"], other["cells"]).startswith('The closest question FinLit answers is: "How fast is ')
+    assert other["blocks"][1]["text"].startswith('FinLit answers this as: "How fast is ')  # the coordinator, 27 Dec 2026: line one is the answer, the frame is the scope line
 
 
 def _imf(**kw):
@@ -204,7 +204,7 @@ def test_a_table_sharing_only_general_words_is_no_closest_answer():
     for q in ("Is the world economy growing faster than markets expect?",        # growth, world, market only
               "How exposed is the world economy to a slowdown in China?"):       # one word of three
         got = G.general(q, [OFF, _imf()], [])                                    # plain, or the FAQ as the closest question: never the table
-        assert got is None or D.said(got["blocks"][0]["text"], got["cells"]) == G.CLOSEST_QUESTION.format(ask="How is China's economy doing now?"), q
+        assert got is None or got["blocks"][1]["text"].startswith(G.ANSWERED_AS.format(ask="How is China's economy doing now?")), q  # the coordinator, 27 Dec 2026: line one is the answer, the frame is the scope line
     bank = {**_imf(), "text": "Policy and regulation", "source": "FinLit Learn: Other Bank > Policy and regulation",
             "rows": [["Measure", "Date"], ["Repo rate raised", "4 Dec 2026"], ["Licence rules", "28 Nov 2025"]]}
     got = G.general("How is the People's Bank of China easing policy, and what tools does it use?", [OFF, bank], [])
@@ -225,10 +225,11 @@ WORLD = {"role": "lead", "kind": "faq", "text": "The IMF expects 3.1% in 2026 an
 
 def test_an_faq_of_another_question_opens_by_naming_the_closest_question_finlit_answers_then_its_answer():
     doc = G.general("How fast did China's economy grow, and how reliable are the figures?", [WORLD], [])
-    assert D.validate(doc) == [] and _kinds(doc) == ["verdict", "scope", "howtoread", "sources"]
-    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == 'The closest question FinLit answers is: "How fast is China growing?"'
-    block = doc["blocks"][2]                                       # the nearest pair, made as B7 makes them, its answer's words unchanged
-    assert D.said(block["text"], doc["cells"]) == "4.5% a year in Jul–Sep 2026." and "IMF expects" not in D.to_text(doc)
+    # the coordinator, 27 Dec 2026: line one is the nearest pair's answer with its subject; the scope line names the question answered
+    assert D.validate(doc) == [] and _kinds(doc) == ["verdict", "scope", "sources"]
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == "China: 4.5% a year in Jul–Sep 2026."
+    assert doc["blocks"][1]["text"] == 'FinLit answers this as: "How fast is China growing?", from its Learn pages, as of 24 Dec 2026.'
+    assert "IMF expects" not in D.to_text(doc) and "closest question" not in D.to_text(doc)
     assert "doesn't hold" not in D.to_text(doc)                    # no claim about what is not held: true for any label
 
 
@@ -514,10 +515,10 @@ def test_line_one_keeps_the_sentence_that_answers_the_question():
 def test_an_answer_with_no_period_takes_the_faq_questions():
     doc = G.general("How much did foreign investors (FIIs) buy or sell this month?",                # MKT-17
                     [_faqp("FPI and DII flows", "Did foreign investors buy or sell in November 2026?", "They bought a net ₹1,35,912 Cr on the exchanges.")], [])
-    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == "They bought a net ₹1,35,912 Cr on the exchanges in November 2026."
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == "Foreign investors bought a net ₹1,35,912 Cr on the exchanges in November 2026."   # its subject too
     q = "Did domestic institutions buy or sell in October 2026?"                                     # unseen: its own period stands, never twice
     doc2 = G.general(q, [_faqp("FPI and DII flows", q, "They bought a net ₹52,794 Cr in October 2026.")], [])
-    assert D.said(doc2["blocks"][0]["text"], doc2["cells"]) == "They bought a net ₹52,794 Cr in October 2026."
+    assert D.said(doc2["blocks"][0]["text"], doc2["cells"]) == "Domestic institutions bought a net ₹52,794 Cr in October 2026."
 
 
 # ---- point F: "What is X, explained with a simple example": the definition first, then the worked figure; result first only for a calculation
@@ -580,3 +581,31 @@ def test_with_nothing_on_the_subject_the_glossary_meaning_comes_first_then_what_
     assert doc["blocks"][1]["text"] == G.NOT_HELD and "factor" not in D.to_text(doc).lower()           # nothing made of the other FAQ
     assert G.general("Is the stock market open on this holiday?",                                         # NEW-14: no term, no document
                      [_faqp("Bonus issues", "What does the bonus issue or stock split mean for my holding?", "You get more shares.")], []) is None
+
+
+def test_a_table_beside_another_question_is_left_out_of_the_answer():
+    """E (the coordinator, 27 Dec 2026; COM-40, DEA-16): a table of IPOs and open offers is not shown beside a question on bonus shares."""
+    q = "What is a bonus issue?"
+    lead = _faqp("Corporate actions", q, "A bonus issue gives existing holders free shares out of the company's reserves, in a fixed ratio.")
+    ipo = _tab("Corporate actions", "Recent IPOs and open offers", [["Company", "Event"], ["Alpha Ltd", "IPO, 12 Dec 2026"],
+                                                                    ["Beta Ltd", "Open offer, 15 Dec 2026"], ["Gamma Ltd", "IPO, 18 Dec 2026"]], "27 Dec 2026")
+    doc = G.general(q, [lead, ipo], [])
+    assert doc is not None and "table" not in _kinds(doc) and "Alpha" not in D.to_text(doc)
+
+
+def test_a_table_of_several_events_keeps_only_the_rows_the_question_names():
+    """E (COM-40, DEA-16): SEBI's rules on IPOs, open offers and delisting are not shown beside a question on a bonus issue or a QIP."""
+    rules = _tab("Shareholder events", "What SEBI's rules say", [["Event", "SEBI's rule"], ["IPO application", "Retail minimum ₹10,000 to ₹15,000"],
+                                                                  ["Open offer", "At 25% of voting rights"], ["QIP", "Qualified institutional buyers only"],
+                                                                  ["Bonus issue", "Out of free reserves; never in place of a dividend"]], "27 Dec 2026")
+    q = "What is a QIP, and why do companies use it instead of a rights issue?"
+    lead = _faqp("Shareholder events", q, "A QIP sells new shares only to qualified institutional buyers, after a special resolution of shareholders.")
+    doc = G.general(q, [lead, rules], [])
+    assert "table" not in _kinds(doc)                                                   # one row asked: said in words
+    assert "QIP: Qualified institutional buyers only." in D.to_text(doc)
+    assert "Open offer" not in D.to_text(doc) and "IPO application" not in D.to_text(doc)
+    q2 = "What does the bonus issue or stock split mean for my holding?"
+    lead2 = _faqp("Shareholder events", q2, "Both give you more shares at a lower price and leave the value of your holding unchanged.")
+    doc2 = G.general(q2, [lead2, rules], [])
+    assert "Bonus issue: Out of free reserves; never in place of a dividend." in D.to_text(doc2) and "Open offer" not in D.to_text(doc2)
+    assert D.said(doc2["blocks"][0]["text"], doc2["cells"]).startswith("Both the bonus issue and stock split give you more shares")
