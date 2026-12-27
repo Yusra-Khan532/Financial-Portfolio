@@ -1,0 +1,332 @@
+{
+ "v": 1,
+ "type": "howto",
+ "subject": {
+  "kind": "concept",
+  "id": "calculation",
+  "name": "Calculation"
+ },
+ "private": false,
+ "cells": {
+  "p": {
+   "value": 100000.0,
+   "unit": "inr0",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s1",
+   "display": "₹1,00,000"
+  },
+  "y": {
+   "value": 10,
+   "unit": "count",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s1",
+   "display": "10"
+  },
+  "r": {
+   "value": 8.5,
+   "unit": "pctn",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s1",
+   "display": "8.5%"
+  },
+  "g": {
+   "value": 10.0,
+   "unit": "pctn",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s1",
+   "display": "10%"
+  },
+  "kept": {
+   "value": 233264.711624,
+   "unit": "inr0",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s1",
+   "display": "₹2,33,265"
+  },
+  "inv": {
+   "value": 259374.24601,
+   "unit": "inr0",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s1",
+   "display": "₹2,59,374"
+  },
+  "v": {
+   "value": 26109.534386,
+   "unit": "inr0",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s1",
+   "display": "₹26,110"
+  },
+  "if.0": {
+   "value": -54179.94197,
+   "unit": "inr0",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s1",
+   "display": "−₹54,180"
+  },
+  "if.1": {
+   "value": 77320.10921,
+   "unit": "inr0",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s1",
+   "display": "₹77,320"
+  },
+  "if.2": {
+   "value": -17372.211897,
+   "unit": "inr0",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s1",
+   "display": "−₹17,372"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Prepaying gives a known saving at the loan's rate. Investing gives a return nobody knows. In a made-up example with {p} over {y} years, investing ends {v} ahead if it earns the assumed {g}.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "The figures are made up to show the sum; your own will give another result."
+  },
+  {
+   "kind": "table",
+   "title": "What goes in",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Figure",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "v",
+     "label": "Value",
+     "type": "number",
+     "priority": 1
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Spare money today"
+      },
+      "v": {
+       "cell": "p"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Years left on the loan"
+      },
+      "v": {
+       "cell": "y"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Loan's interest rate a year"
+      },
+      "v": {
+       "cell": "r"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Return a year if invested, assumed"
+      },
+      "v": {
+       "cell": "g"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "definition",
+   "term": "How it is worked out",
+   "text": "The spare money grown at the loan's rate, month by month, against the same money grown at the assumed return.",
+   "source": "s1",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "Step by step",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Step",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "v",
+     "label": "Value",
+     "type": "number",
+     "priority": 1
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Worth of prepaying: loan and interest no longer owed"
+      },
+      "v": {
+       "cell": "kept"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Worth of investing at the assumed return"
+      },
+      "v": {
+       "cell": "inv"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Investing less prepaying"
+      },
+      "v": {
+       "cell": "v"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "What changes it most, one change at a time, largest first",
+   "columns": [
+    {
+     "key": "name",
+     "label": "If",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "v",
+     "label": "Investing less prepaying",
+     "type": "number",
+     "priority": 1
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Investments earn four points less"
+      },
+      "v": {
+       "cell": "if.0"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Investments earn two points more"
+      },
+      "v": {
+       "cell": "if.1"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Investments earn two points less"
+      },
+      "v": {
+       "cell": "if.2"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "What to know",
+   "items": [
+    {
+     "claim": "Prepaying has no market risk.",
+     "meaning": "The interest saved is certain while the rate stays the same."
+    },
+    {
+     "claim": "Investing keeps the money within reach.",
+     "meaning": "Money paid into a loan can't usually be taken back out."
+    },
+    {
+     "claim": "Tax changes both sides.",
+     "meaning": "Some home loan interest lowers tax under the old rules, and gains on investments are taxed. Neither is counted here."
+    }
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit tools and calculators",
+     "link": "/tools"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What is the EMI on a ₹50 lakh loan at 8.5% for 20 years?"
+    },
+    {
+     "text": "What is the real return after inflation?"
+    }
+   ]
+  }
+ ]
+}

@@ -12,16 +12,19 @@ from test_writer_company_block import BANK_REG, FIN  # noqa: E402
 from finlit.ask import (  # noqa: E402
     answerabout,
     answeradvice,
+    answercalc,
     answercompare,
     answerconcept,
     answerdoc,
     answerfill,
+    answerheld,
     answerholders,
     answermove,
     answermeasure,
     answerrank,
     answerreport,
     answersector,
+    answerseries,
     answertopic,
     answervalue,
     answerwords,
@@ -96,6 +99,17 @@ def files() -> dict:
     docs["ranking-made-up"] = answerrank.rank({"level": "basic_industry", "nse": "Private Sector Bank", "label": "private sector banks", "n": 4, "by": "marketCap"}, [
         {"symbol": k, "name": v[0], "marketCap": 1000 * v[1], "netProfit": None if k == "DELTA" else 100 * v[2], "profitYoY": None if k == "DELTA" else v[3], "periodEnd": "2026-09-30"} for k, v in made.items()], "2026-09-30")
     docs["sector-defence"] = answersector.sector("Explain India's defence and aerospace sector: the listed companies, what drives their orders, and the main risks.", PAID)
+    for name, q in (("calc-sip", "How much will a \u20b910,000 monthly SIP grow to in 15 years at 12% a year?"), ("calc-emi", "What is the EMI on a \u20b950 lakh loan at 8.5% for 20 years?"),
+                    ("calc-prepay-or-invest", "Should I prepay my home loan or invest the money?"), ("calc-bull-call-spread", "Calculate the payoff of a bull call spread at expiry.")):
+        docs[name] = answercalc.document(q)
+    docs["report-reits-and-invits"] = answertopic.topic("What are REITs and InvITs, and how do they pay investors?", PAID, {})
+    import test_answer_series as series          # made-up readings in the routes' own shape (only September 2026's inflation and the RBI's decisions are real)
+    for name, q in (("inflation", "ECO-07"), ("inflation-and-repo", "ECO-22"), ("repo-rate", "CBK-01"), ("rupee", "CUR-01"), ("indices", "MKT-01"), ("nifty-returns", "MKT-02")):
+        ask = answerseries.asked(series.BANK[q])
+        docs[f"series-{name}-made-up"] = answerseries.document(ask, {n: series.ANSWERS.get(path) for n, path, _ in answerseries.reads(ask, series.TODAY)}, series.TODAY)
+    real = json.loads((ROOT / "tests" / "fixtures" / "answer_doc" / "held.json").read_text())
+    for s, n, key in (("HINDUNILVR", "Hindustan Unilever", "roe"), ("DMART", "Avenue Supermarts", "days")):
+        docs[f"held-{key}-{s.lower()}"] = answerheld.make(key, {"symbol": s, "name": n, "lender": False, "words": None, **real[s]}, PAID, "")
     docs = {k: {n: v for n, v in answerdoc.with_sources(d).items() if n != "reason"} for k, d in docs.items()}          # as the page gets it
     return {"schema": answerdoc.schema(), **docs, "word-requests-itc": answerwords.requests(docs["results-itc"])}
 
