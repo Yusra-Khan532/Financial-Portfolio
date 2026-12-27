@@ -4892,8 +4892,18 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
     from . import explain
     if explain.on() and isinstance(got, dict) and isinstance(got.get("text"), str):
         from .answergeneral import member_words
-        got["text"] = member_words(got["text"])
+        got["text"] = _no_dash(member_words(got["text"]))
     return got
+
+
+def _no_dash(text: str) -> str:
+    """Line one is an answer, never a list point (the coordinator's ruling, 27 Dec 2026, 19:18: no leading "- " with the explained answers on;
+    the rest of the reply is unchanged, and a FAQ's question that leads stays). Pure: tested."""
+    lines = (text or "").split("\n")
+    at = next((i for i, x in enumerate(lines) if x.strip()), None)
+    if at is not None and lines[at].startswith("- "):
+        lines[at] = lines[at][2:]
+    return "\n".join(lines)
 
 
 

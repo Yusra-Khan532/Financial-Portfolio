@@ -285,7 +285,7 @@ async def test_the_nifty_pe_leads_from_the_feed_even_when_the_route_cannot_be_re
             return {"text": "{}", "error": False}
     got = await ladder.no_model(GW(), "What is the Nifty's P/E now, and how does it compare with its 10-year average?",
                                 intro=ladder.DATA_INTRO_NO_MODEL)
-    assert got["rung"] == "data" and got["text"].startswith("- The Nifty 50's P/E was 20.82 on 22 Dec 2026")
+    assert got["rung"] == "data" and got["text"].startswith("The Nifty 50's P/E was 20.82 on 22 Dec 2026")   # no dash: the ruling of 19:18
     assert "keeps five years of this history, not 10" in got["text"]
 
 
