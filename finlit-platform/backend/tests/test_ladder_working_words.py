@@ -20,6 +20,10 @@ CITE = " (FinLit Learn: Vega Textiles › Questions people ask · 24 Dec 2026, f
     ("- Vega Foods leads the category. The pack names twelve makers in all." + CITE, "- Vega Foods leads the category." + CITE),
     ("- Exports rose 8%. According to the pack, prices fell.", "- Exports rose 8%."),
     ("- Margins held. Totals are from aggregate.sum of the rows.", "- Margins held."),
+    # the coordinator's example: a sentence leaning on the dropped one goes with it; the next one standing on its own stays
+    ("- The rate is 40%, the pack notes. It fell later. Exports rose 8%.", "- Exports rose 8%."),
+    ("- The pack names three risks. These include debt. The two largest makers borrowed. Vega Foods did not.",
+     "- Vega Foods did not."),
 ])
 def test_working_words_are_cut_or_the_sentence_goes(line, want):
     assert ladder.without_working_words(line) == want

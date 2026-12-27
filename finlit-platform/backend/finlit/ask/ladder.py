@@ -451,6 +451,9 @@ _PACK_SAYS = re.compile(r",? (?:as recorded in|as stated in|according to|from|in
 _CITE_TAIL = re.compile(r"\((?:FinLit Learn|FinLit)[^()]{0,400}\)[ \t]{0,20}\.?[ \t]{0,20}")   # matched whole from the last "(FinLit"
 
 
+_LEANS = re.compile(r"(?:It|Its|They|Their|This|These|That|Those|He|She|Both|Such|The (?:two|former|latter))\b")
+
+
 def without_working_words(line: str) -> Optional[str]:
     """A line with FinLit's working words taken out: the pack's attribution cut, a sentence still holding one left out; None when no sentence
     is left. A line without one comes back as it is; its cite is never read. Pure: tested."""
@@ -462,7 +465,14 @@ def without_working_words(line: str) -> Optional[str]:
     body = _PACK_SAYS.sub("", body)
     head = "- " if body.startswith("- ") else ""
     parts = re.split(r"(?<=[.;])\s+(?=[A-Z0-9₹\"'(-])", body[len(head):])
-    kept = [x for x in parts if x.strip() and not _WORKING.search(x)]
+    kept: List[str] = []
+    dropped = False
+    for x in parts:                                  # a sentence leaning on a dropped one ("It fell later.") goes with it: its "it" would point
+        if not x.strip():                            # at whatever stands before (the coordinator's review, 27 Dec 2026)
+            continue
+        dropped = bool(_WORKING.search(x)) or (dropped and bool(_LEANS.match(x)))
+        if not dropped:
+            kept.append(x)
     if not kept or all(not re.search(r"[A-Za-z]{3}", x) for x in kept):
         return None
     out = head + " ".join(kept).strip()
