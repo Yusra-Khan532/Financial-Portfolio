@@ -650,6 +650,15 @@ def own_periods(question: str) -> bool:
     return bool(_OWN_PERIODS.search(q)) and not _OTHERS.search(q)
 
 
+def _held_kind() -> Any:
+    """OWN-AI's owners.held_kind (one table both sides import, the coordinator, 26 Dec 2026), or None before #2722 lands."""
+    try:
+        from .owners import held_kind
+    except ImportError:
+        return None
+    return held_kind
+
+
 def owns(question: str) -> bool:
     """The hand-off (the coordinator's ruling, 26 Dec 2026): with the switch on, the explainer owns every question that names one company once
     the guard, the advice rule and a card that matched the whole question have had their turn; the ladder's gathering never opens the reply.
@@ -674,6 +683,9 @@ def owns(question: str) -> bool:
     if _MINE.search(q) or _EXAMPLE.search(q) or (is_comparison(q) and not own_periods(q)) or advice_intent(q) or define_term(q) or term:
         return False
     if asked_no_line(q):                                # people, news, what was said, dates, holders...: the ladder's own evidence answers
+        return False
+    held = _held_kind()
+    if held is not None and held(q):                    # OWN-AI's held rung answers it from held filings, events and trades (#2722)
         return False
     if _PRICE.search(q) and claim_of(q) is None:
         return False

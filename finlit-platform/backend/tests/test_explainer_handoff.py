@@ -231,3 +231,14 @@ async def test_the_outlook_for_a_measure_opens_with_the_held_measure_then_says_n
     first = card["text"].split("\n")[0]
     assert first.startswith("Freshfield Power Ltd's") and "operating margin was 24.4%" in first, first
     assert X.no_outlook() in first and "doesn't hold" not in first
+
+
+def test_a_question_owners_held_kind_names_is_never_the_explainers(three, monkeypatch):
+    # one table both sides import (OWN-AI's finlit/ask/owners.py, #2722): when it names a held kind, the held rung answers
+    import sys
+    import types
+    fake = types.ModuleType("finlit.ask.owners")
+    fake.held_kind = lambda q: "people" if "CFO" in q else None
+    monkeypatch.setitem(sys.modules, "finlit.ask.owners", fake)
+    assert X.owns("Has Freshfield Power's CFO cut costs to lift profit?") is False
+    assert X.owns("Has Freshfield Power cut costs to lift profit?") is True
