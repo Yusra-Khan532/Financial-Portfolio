@@ -1021,6 +1021,9 @@ def _have_line(question: str, subject_said: bool = False) -> str:
             said = ""
         if said.startswith("FinLit doesn't hold "):
             return said                                             # the asked part, with its subject (M5-Q9: "which ... promoter pledging rise")
+    if phrase and not _glossary_named(question, phrase):            # "What is X?" not held: "an explanation of X" (the coordinator, 17:48, point 2)
+        from .answergeneral import explanation_line
+        return explanation_line(question, HAVE_SUBJECT.format(subject=phrase))
     return HAVE_SUBJECT.format(subject=phrase) if phrase else f"{HAVE_INTRO}."
 
 
@@ -4878,6 +4881,19 @@ def _bare_card(lines: Sequence[str], reads: Sequence[Tuple[str, Dict[str, Any], 
 async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol: Optional[str] = None,
                    reads: Sequence[Tuple[str, Dict[str, Any], Any]] = (), intro: str = DATA_INTRO, seconds: float = FALLBACK_SECONDS,
                    read_more: bool = True) -> Dict[str, Any]:
+    """Rungs 3 and 4 (_no_model); with the explained answers on, the member's text without FinLit's bookkeeping (the coordinator, 27 Dec
+    2026, 17:48, point 4: answergeneral.member_words)."""
+    got = await _no_model(gw, question, named=named, symbol=symbol, reads=reads, intro=intro, seconds=seconds, read_more=read_more)
+    from . import explain
+    if explain.on() and isinstance(got, dict) and isinstance(got.get("text"), str):
+        from .answergeneral import member_words
+        got["text"] = member_words(got["text"])
+    return got
+
+
+async def _no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol: Optional[str] = None,
+                    reads: Sequence[Tuple[str, Dict[str, Any], Any]] = (), intro: str = DATA_INTRO, seconds: float = FALLBACK_SECONDS,
+                    read_more: bool = True) -> Dict[str, Any]:
     """Rungs 3 and 4: an answer without any model. {"text", "rung" ("data" | "have"), "calls", "tools", "pages"}. Never raises, never empty.
     A general question the rungs did not answer (the honest reply, or Learn lines from other pages) is explained from its one Learn page and
     the Glossary (ask/general.py, OWN-AI, 26 Dec 2026), behind ASK_EXPLAIN, for a question naming no company."""
@@ -5058,7 +5074,7 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
         pass
     except _OnlyNotHeld as e:
         op = _have_opener(question)
-        text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL, opener=op)
+        text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL, opener=op, read_failed=True)   # the reads said only "not held"
         said = " ".join(x[2:].strip() for x in e.args[0])
         from .nearest import opener_leads
         if op and opener_leads(question):        # the meaning is the answer: it first, then what the reads could not give, then the rest

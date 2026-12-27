@@ -1356,6 +1356,25 @@ def _meaning_asked(question: str, term: str) -> bool:
 
 
 _AUX = r"(?:is|are|was|were|do|does|did|has|have|can|will|should)"
+_BASE_VERBS = frozenset("say take expect show mean raise get make pay matter affect reach lend borrow earn charge require allow tell tend "
+                        "intend aim keep spend collect predict see think define treat apply decide give lose owe invest buy sell depend differ "
+                        "grow protect handle calculate compare hold need plan want".split())   # plain verbs only: never "report", "price"
+
+
+def _third_person(rest: str) -> str:
+    """"the report say about X" -> "the report says about X": the first known base verb after the subject takes its -s; "" when none is
+    found within six words (the sentence would not be clean)."""
+    words = rest.split(" ")
+    for i, w in enumerate(words[:7]):
+        if i and w.lower() in _BASE_VERBS:
+            v = w.lower()
+            words[i] = "has" if v == "have" else (v[:-1] + "ies" if v.endswith("y") and v[-2:-1] not in "aeiou" else
+                                                  v + ("es" if v.endswith(("s", "sh", "ch", "x", "o")) else "s"))
+            return " ".join(words)
+    return ""
+
+
+_STRAY_LETTER = re.compile(r"(?<![\w'\u2019])(?![AI]\b)[A-Z](?![\w'\u2019&.-])")      # "the yen carry F trade": a typed slip, never echoed
 
 
 def reported(clause: str) -> str:
@@ -1370,7 +1389,12 @@ def reported(clause: str) -> str:
         return m.group(1)                                          # "the Nifty's P/E now", "the current interest rates on PPF ..."
     m = re.match(r"^((?i:how\s(?:quickly|fast|often|much|many|far|long|soon)(?:\s[^?]{1,60}?)??|what|which|where|when|who|why))\s(do|does)\s(.+)$", c)
     if m:
-        return f"{m.group(1)[:1].lower()}{m.group(1)[1:]} {m.group(3)}"        # "how quickly repo rate cuts reach ..."
+        rest = m.group(3)
+        if m.group(2) == "does":                                   # the coordinator (17:48, point 2): "what the report says", never "say"
+            rest = _third_person(rest)
+            if not rest:
+                return ""                                          # the verb is not found: the old sentence, never broken English
+        return f"{m.group(1)[:1].lower()}{m.group(1)[1:]} {rest}"        # "how quickly repo rate cuts reach ..."
     m = re.match(r"^((?i:how|when|where|why))\s(is|are|was|were)\s([^,?]{1,40}?)\s(\w{1,30}ed)\b(.*)$", c)
     if m:
         return f"{m.group(1).lower()} {m.group(3)} {m.group(2)} {m.group(4)}{m.group(5)}"   # "how crypto is taxed in India"
@@ -1395,8 +1419,8 @@ def reported_line(question: str) -> str:
     said = reported(first)
     unit = r"(?:\s?%|\s(?:percentage\spoints?|per\scent|points?|bp|basis\spoints?|crore|lakh|times|x))?"
     said = re.sub(r"\s(?:by\s|of\s)?(?:more|less|fewer)\sthan\s[\d.,]{1,20}" + unit, "", said)
-    said = re.sub(r"\s(?:above|below|over|under)\s(?:₹\s?)?[\d.,]{1,20}" + unit, "", said)   # M5-Q9: a threshold is no figure FinLit holds
-    if not said or D.typed_figure(said):
+    said = re.sub(r"\s(?:above|below|over|under)\s(?:₹\s?)?[\d.,]{1,20}" + unit + r"(?!\s(?:years?|months?|weeks?|days?|quarters?|sessions?)\b)", "", said)   # M5-Q9: a threshold is no figure FinLit holds
+    if not said or D.typed_figure(said) or _STRAY_LETTER.search(said):
         return ""                                                  # a figure in the line needs a source: none is named
     if not said:
         return ""
@@ -1459,6 +1483,33 @@ _PACK_NAME = re.compile(r"\b(?:FinLit's|the team's)\spack\b", re.I)
 _PACK = re.compile(r"\b(?:the|FinLit's|team's|data|our|its|a|this)\s(?:\w+\s)?pack\b(?!\s(?:of|and)\b)|\bpack\srecords\b", re.I)   # never the verb (DEA-03: "packs")
 
 
+# the coordinator (27 Dec 2026, 17:48, point 4): FinLit's own bookkeeping is never member text: how a job fills a figure ("the world-screen job
+# reads it every few minutes"), what the server lacks ("needs a market-data key on the server (Twelve Data)") or "nothing is guessed". The
+# lines that say them are on main and tested as they are; with the explained answers on, the member's text is cleaned here, in one place.
+_SCREEN_NONE = re.compile(r"FinLit's market screen holds no current ([^:;.\n]{1,60}?) figure(?:: (?:No figure stored yet; the [\w-]{1,30} job reads it"
+                          r"[^;(\n]{0,40}|Not connected yet: [^;(\n]{0,120}(?:\([^()\n]{0,40}\))?|[^;(\n]{0,120}on the server[^;(\n]{0,40}"
+                          r"(?:\([^()\n]{0,40}\))?))?", re.I)
+_COMMON_NAME = re.compile(r"(?:gold|silver|copper|platinum|palladium|bitcoin|ether|natural gas|crude oil|aluminium|zinc|nickel)$", re.I)
+_GUESSED = re.compile(r"[;,] nothing is guessed\b|\s{0,2}\bNothing is guessed\.|\bnothing is guessed[;,.]\s{0,2}", re.I)
+_RATE_WORD = re.compile(r"(?:yield|rate|ratio|spread|index|pmi)\b", re.I)
+
+
+def member_words(text: str) -> str:
+    """The member's text without FinLit's bookkeeping: "FinLit's market screen holds no current Gold figure: Not connected yet: ... (Twelve
+    Data); nothing is guessed (link)." is "FinLit has no current gold price (link)."; "; nothing is guessed" goes everywhere. Pure: tested."""
+    if not text:
+        return text
+
+    def none(m: "re.Match[str]") -> str:
+        label = m.group(1).strip()
+        named = label.lower() if _COMMON_NAME.match(label) else label
+        return f"FinLit has no current {named}" + ("" if _RATE_WORD.search(label) else " price")
+    out = _SCREEN_NONE.sub(none, text)
+    out = _GUESSED.sub(lambda m: "." if m.group(0).endswith(".") and not m.group(0).lstrip().startswith("Nothing") else "", out)
+    out = re.sub(r" {2,}", " ", out)
+    return re.sub(r" (?=[.,;)])", "", out).replace("..", ".")
+
+
 def no_pack(doc: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     """"Pack" is FinLit's own word for its gathered sources, never member text (the coordinator, 27 Dec 2026, 15:28, point 6: XIM-14's
     "..., FinLit's pack records."). ", as FinLit's pack records (them)" is dropped, "FinLit's pack" or "the team's pack" is "FinLit's
@@ -1468,7 +1519,7 @@ def no_pack(doc: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
 
     def fix(x: Any) -> Any:
         if isinstance(x, str):
-            return _PACK_NAME.sub("FinLit's sources", _PACK_CLAUSE.sub("", x))
+            return member_words(_PACK_NAME.sub("FinLit's sources", _PACK_CLAUSE.sub("", x)))
         if isinstance(x, list):
             return [fix(y) for y in x]
         if isinstance(x, dict):
@@ -1719,6 +1770,24 @@ def _lower_first(text: str) -> str:
     return text[:1].lower() + text[1:] if plain else text
 
 
+_TIME_WORDS = re.compile(r"\b(?:now|today|current(?:ly)?|latest|this (?:year|month|week|quarter)|right now|recent(?:ly)?)\b", re.I)
+
+
+def explanation_line(question: str, line: str) -> str:
+    """The coordinator (27 Dec 2026, 17:48, point 2): for "What is X?" (or "What is X, and ...") with X a thing to explain, not a figure of
+    now, line one is "FinLit doesn't hold an explanation of X." (VCS-12, CTY-KR-01, CUR-09, BND-05, CMD-19, REG-16); any other line stands."""
+    m = re.match(r"^FinLit doesn't hold (?:what )?(.{2,80}?)(?: is| are)?\.$", line or "")
+    q = " ".join(str(question or "").split())
+    if not m or m.group(1).startswith(("an explanation", "an answer", "a text", "a ranking", "how ", "which ", "whether ", "why ", "when ")):
+        return line
+    x = m.group(1)
+    w = re.match(r"^(?i:what)\s(?:is|are)\s(.{2,80}?)\s{0,2}(?:\?$|,\s{0,2}(?:and|but)\b)", q)
+    if not w or w.group(1).strip().lower() != x.strip().lower() or _TIME_WORDS.search(x) or "'s " in x or "\u2019s " in x \
+            or re.search(r"\b(?:top|biggest|largest|smallest|main|key|leading|best|worst|highest|lowest|most|least)\b", x, re.I):
+        return line
+    return f"FinLit doesn't hold an explanation of {x}."
+
+
 def held_line(question: str, phrase: str, between: bool = False) -> str:
     """Line one of the honest document (the coordinator, 27 Dec 2026, 12:12): "FinLit doesn't hold <subject>.", never the old "does not
     hold a figure that answers this directly ...; nothing is guessed."; a difference: "FinLit doesn't hold a text on <it>."; no subject read:
@@ -1746,16 +1815,25 @@ _PAGE_HOLDS = (
      "The mutual fund industry's assets (AUM) and SIP flows each month, with the month before, are"),
     ("results", r"\b(?:report|declare|announce)s?\s(?:their\s)?results\b[^?]{0,20}\b(?:this|next) week\b|\bresults? (?:calendar|dates?)\b",  # NEW-13
      "The days companies declare their quarterly results, this week and next, are"),
+    # the coordinator (27 Dec 2026, 17:48, point 1): MKT-14 and MKT-16 were "not held", though Sector Pulse shows each NSE sector's moves and
+    # state, and its Sector Rotation view which industries lead the market and which lag; on the Gold and Platinum plans
+    ("sector_map", r"\b(?:which|what) (?:nse |indian )?sectors?\b[^?]{0,40}\b(?:led|lagg?(?:ed|ing)|leaders?|laggards?|best|worst)\b",   # MKT-14
+     "Which industries lead the market, which lag, and which are changing places are", "Sector Rotation",
+     "/sectors/rotation", "Gold and Platinum plans"),
+    ("sector_map", r"\bsectors?\b[^?]{0,40}\b(?:relative strength|outperform\w*|underperform\w*|beat(?:ing)?)\b[^?]{0,30}\b(?:nifty|market|index)\b",
+     "Which industries lead the market, which lag, and which are changing places are", "Sector Rotation",   # MKT-16 (the page's own words)
+     "/sectors/rotation", "Gold and Platinum plans"),
 )
 
 
 def page_holding(question: str) -> Optional[Dict[str, str]]:
     """{"to", "label"} of the live FinLit page that shows what the question asks, else None. Pure apart from site_pages' list: tested."""
     from . import site_pages
-    for key, rx, what in _PAGE_HOLDS:
+    for key, rx, what, *own in _PAGE_HOLDS:
         page = site_pages.BY_KEY.get(key)
         if page is not None and re.search(rx, question or "", re.I):
-            return {"to": site_pages.link_of(page, {}), "label": page.title, "what": what}
+            label, to, plan = (own + ["", "", ""])[:3]
+            return {"to": to or site_pages.link_of(page, {}), "label": label or page.title, "what": what, "plan": plan}
     return None
 
 
@@ -1831,13 +1909,16 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
     one_term = len(terms) == 1 and not several and not _meaning_asked(q, str(terms[0].get("term") or ""))
     if not between and not _series_asked(q) and (rejected or one_term or verdict == "FinLit doesn't hold an answer to this question."):
         verdict = report(q) or verdict                            # the asked part with its subject (CUR-09, TRD-08, M5-Q9), never a term's name
+    if not terms:                                                    # no meaning held follows: "What is X?" unheld is its explanation
+        verdict = explanation_line(q, verdict)
     blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": verdict}]
     kind, name = "concept", subject
     page = page_holding(q)
     if page:                                                         # A4: the live page holds it; said, with its link, never "not held"
         sid = made.source({"source": f"FinLit: {page['label']}", "link": page["to"]})
-        blocks = [{"kind": "verdict", "text": f"{page['what']} on FinLit's {page['label']} page, kept up to date: finlitventures.com{page['to']}.",
-                   "sources": [sid]}]
+        plan = f" (on the {page['plan']})" if page.get("plan") else ""
+        blocks = [{"kind": "verdict", "text": f"{page['what']} on FinLit's {page['label']} page{plan}, kept up to date: "
+                                              f"finlitventures.com{page['to']}.", "sources": [sid]}]
         terms = []
     for term in terms:
         if not (str(term.get("term") or "").strip() and str(term.get("meaning") or "").strip() and term.get("id")):

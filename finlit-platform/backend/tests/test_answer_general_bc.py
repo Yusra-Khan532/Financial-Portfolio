@@ -144,7 +144,7 @@ def test_a_series_not_read_stays_not_read_and_the_meaning_follows():
      "FinLit doesn't hold what the related-party transaction rules require shareholders to approve."),
     ('How much "dry powder" (unspent capital) do global PE funds hold?', 'FinLit doesn\'t hold how much "dry powder" (unspent capital) global PE funds hold.'),
     ("Should I invest in a REIT or buy a flat?", "FinLit doesn't say whether to invest in a REIT or buy a flat."),   # advice: described, never given
-    ("What is the real effective exchange rate (REER), and is the rupee overvalued?", "FinLit doesn't hold the real effective exchange rate (REER)."),
+    ("What is the real effective exchange rate (REER), and is the rupee overvalued?", "FinLit doesn't hold an explanation of the real effective exchange rate (REER)."),
     ("Where is the highest call and put open interest for this week's Nifty expiry?",
      "FinLit doesn't hold where the highest call and put open interest is for this week's Nifty expiry."),
     ("Which Nifty 500 companies saw promoter pledging rise by more than 5 percentage points in the latest quarter?",
@@ -287,3 +287,48 @@ async def test_the_nifty_pe_leads_from_the_feed_even_when_the_route_cannot_be_re
                                 intro=ladder.DATA_INTRO_NO_MODEL)
     assert got["rung"] == "data" and got["text"].startswith("- The Nifty 50's P/E was 20.82 on 22 Dec 2026")
     assert "keeps five years of this history, not 10" in got["text"]
+
+
+@pytest.mark.parametrize("q", ["Which sectors led and lagged this week?", "Which sectors are gaining relative strength against the Nifty?"])
+def test_the_sector_questions_name_the_page_that_holds_them(q):
+    # the coordinator (27 Dec 2026, 17:48, point 1): MKT-14 and MKT-16 are held on Sector Pulse's Sector Rotation view, never "not held"
+    line = D.to_text(G.honest(q, [])).split("\n")[0]
+    assert "Sector Rotation page (on the Gold and Platinum plans)" in line and "finlitventures.com/sectors/rotation" in line
+    assert "doesn't hold" not in line
+
+
+@pytest.mark.parametrize("raw,said", [
+    ("- FinLit's market screen holds no current Gold figure: Not connected yet: this series needs a market-data key on the server (Twelve Data); "
+     "nothing is guessed (finlitventures.com/world/markets).", "- FinLit has no current gold price (finlitventures.com/world/markets)."),
+    ("- FinLit's market screen holds no current US 2-year yield figure: No figure stored yet; the world-markets job reads it every hour; nothing "
+     "is guessed (finlitventures.com/world/markets).", "- FinLit has no current US 2-year yield (finlitventures.com/world/markets)."),
+    ("- Rig counts: FinLit's calendar does not hold the weekly rig count; nothing is guessed.", "- Rig counts: FinLit's calendar does not hold the weekly rig count."),
+    ("It may not be in the filings. Nothing is guessed. The nearest figures", "It may not be in the filings. The nearest figures"),
+])
+def test_no_bookkeeping_reaches_the_member(raw, said):
+    # the coordinator (27 Dec 2026, 17:48, point 4): ALT-07, BND-03, CMD-11, CMD-06, ECO-16, NEW-12
+    assert G.member_words(raw) == said
+    for w in ("job reads", "on the server", "Twelve Data", "nothing is guessed", "Nothing is guessed"):
+        assert w not in G.member_words(raw)
+
+
+@pytest.mark.parametrize("q,line", [
+    ("What does the RBI's Financial Stability Report say about bad loans?",
+     "FinLit doesn't hold what the RBI's Financial Stability Report says about bad loans."),
+    ("How much does India expect to raise from disinvestment this year?",
+     "FinLit doesn't hold how much India expects to raise from disinvestment this year."),
+    ("How long does Pidilite take to collect cash from customers (working-capital days)?",
+     "FinLit doesn't hold how long Pidilite takes to collect cash from customers (working-capital days)."),
+    ("What happens to global markets if the yen carry F trade unwinds?", "FinLit doesn't hold an answer to this question."),
+    ("What do Korea's monthly exports say about E global trade?", "FinLit doesn't hold an answer to this question."),
+    ("How is the US deficit projected to change over 10 years?", "FinLit doesn't hold an answer to this question."),
+    ("What is an ESOP pool, and how big should it be?", "FinLit doesn't hold an explanation of an ESOP pool."),
+    ("What is MiFID II, and how does it affect research and costs in Europe?", "FinLit doesn't hold an explanation of MiFID II."),
+    ("What is the term premium, and why does it matter now?", "FinLit doesn't hold an explanation of the term premium."),
+    ("What are the current interest rates on PPF, SCSS and Sukanya Samriddhi?",
+     "FinLit doesn't hold the current interest rates on PPF, SCSS and Sukanya Samriddhi."),
+])
+def test_the_reported_line_is_clean_english_or_the_old_sentence(q, line):
+    # the coordinator (27 Dec 2026, 17:48, point 2): verb agreement, or the old sentence when it can't be built cleanly; "What is X" unheld
+    # is "an explanation of X"
+    assert D.to_text(G.honest(q, [])).split("\n")[0] == line
