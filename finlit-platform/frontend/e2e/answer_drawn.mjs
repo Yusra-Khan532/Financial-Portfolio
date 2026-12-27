@@ -14,6 +14,7 @@
 import { chromium } from "playwright";
 import fs from "node:fs";
 import { spawn } from "node:child_process";
+import { pathToFileURL } from "node:url";
 import { checkDoc, docText, lineText, periodLabel, periodRows } from "../src/lib/answerDoc.ts";
 
 const OUT = process.env.AD_OUT || ".answer-drawn";
@@ -21,9 +22,16 @@ const SHOTS = process.env.AD_SHOTS === "1", SCALE = Number(process.env.AD_SCALE 
 // the documents: a folder of answer documents (one per .json file, named by the file), or one JSON file {name: doc}; by default the filled examples
 // kept beside the contract (src/lib/__fixtures__/answerDocs, from docs/finlit-ai/answer-doc on claude/answer-format)
 const DOCS = process.env.AD_DOCS || new URL("../src/lib/__fixtures__/answerDocs", import.meta.url).pathname;
-const docs = fs.statSync(DOCS).isDirectory()
-  ? Object.fromEntries(fs.readdirSync(DOCS).filter((f) => f.endsWith(".json") && !f.startsWith("schema") && !f.startsWith("word-")).map((f) => [f.replace(/\.json$/, ""), JSON.parse(fs.readFileSync(`${DOCS}/${f}`, "utf8"))]))
-  : JSON.parse(fs.readFileSync(DOCS, "utf8"));
+// loaded as JSON modules, never read as file data, and with no check of the path before it is used (a folder is listed; a path that is no folder
+// is one JSON file)
+const asJson = async (path) => (await import(pathToFileURL(path).href, { with: { type: "json" } })).default;
+async function loadDocs(path) {
+  let names;
+  try { names = fs.readdirSync(path); } catch (e) { if (e && e.code === "ENOTDIR") return asJson(path); throw e; }
+  const keep = names.filter((f) => f.endsWith(".json") && !f.startsWith("schema") && !f.startsWith("word-"));
+  return Object.fromEntries(await Promise.all(keep.map(async (f) => [f.replace(/\.json$/, ""), await asJson(`${path}/${f}`)])));
+}
+const docs = await loadDocs(DOCS);
 const only = process.env.AD_ONLY ? process.env.AD_ONLY.split(",") : null;
 // the widths drawn: a phone and a laptop by default; AD_WIDTHS=360,390,1280 for others
 const WIDTHS = (process.env.AD_WIDTHS || "390,1280").split(",").map(Number).filter((w) => w >= 320);
