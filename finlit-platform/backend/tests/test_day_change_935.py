@@ -201,15 +201,15 @@ async def test_the_quote_job_leaves_the_change_out_and_brings_the_next_days(monk
 
     class Provider:
         async def get(self, *a, **k):
-            return {"SBCL": self.row}
+            return {"ZZSBCL": self.row}
     st = Store({"quote": {"price": 1165.4, "changePct": 1.0, "previousClose": 1153.9, "marketCapCr": 6712.7, "asOf": "2026-12-23T15:30:00+05:30", "actionDays": ["2026-12-24"]},
-                "profile": {"symbol": "SBCL"}, "keyMetrics": []})
+                "profile": {"symbol": "ZZSBCL"}, "keyMetrics": []})
     p = Provider()
     p.row = {"current_price": 392.1, "change": -66.35, "market_cap": 2258.5, "tradetime": "2026-12-24T14:02:39Z"}
-    await worker.refresh_quotes(p, st, [("SBCL", "consolidated")])
+    await worker.refresh_quotes(p, st, [("ZZSBCL", "consolidated")])
     assert st.s["quote"]["price"] == 392.1 and st.s["quote"]["changePct"] is None and "24 Dec 2026" in st.s["quote"]["changeNote"]
     p.row = {"current_price": 390.0, "change": 1.19, "market_cap": 390.0 * 17.28, "tradetime": "2026-12-28T10:02:39Z"}
-    await worker.refresh_quotes(p, st, [("SBCL", "consolidated")])
+    await worker.refresh_quotes(p, st, [("ZZSBCL", "consolidated")])
     assert st.s["quote"]["changePct"] == 1.19 and "changeNote" not in st.s["quote"] and st.s["quote"]["marketCapCr"] == 6739.2
 
 
