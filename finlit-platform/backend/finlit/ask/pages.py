@@ -324,7 +324,8 @@ _STOP = {"what", "does", "with", "from", "about", "this", "that", "latest", "inv
 # Words that mean the same thing in a company's documents (task #255): a question about "EV" finds the page that says "electric vehicles". Each group's
 # words are searched for together; a phrase counts as one word.
 SYNONYMS: List[Tuple[str, ...]] = [
-    ("ev", "evs", "electric vehicle", "electric vehicles", "electric mobility", "e-mobility", "two-wheeler electric", "electric models"),
+    ("ev", "evs", "electric vehicle", "electric vehicles", "electric mobility", "e-mobility", "two-wheeler electric", "electric models",
+     "electric-only", "electric scooter", "electric scooters", "electric two-wheeler", "electric two-wheelers", "electric makers"),
     ("capex", "capital expenditure", "capital investment", "investment", "investments", "capacity expansion", "capital spending"),
     ("order book", "orderbook", "order inflow", "order inflows", "orders", "order", "order pipeline"),
     ("guidance", "outlook", "target", "targets", "expect", "expected", "aspiration"),

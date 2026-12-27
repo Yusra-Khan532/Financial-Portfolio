@@ -3544,11 +3544,38 @@ def asked_words(question: str, named: str = "") -> set:
         words -= O._words(named)
     # only a MEASURE named decides (the coordinator, 27 Dec 2026): the one measure vocabulary (ask/pages.SYNONYMS), the on-topic test's
     # measures, and a sector asked for; a question that names none keeps main's reading (empty: every line may go out)
-    out = {w for w in words if w in O._MEASURES or w in _SECTOR_WORDS or _in_vocabulary(w)}
+    out = {w for w in words if (w in O._MEASURES or w in _SECTOR_WORDS or _in_vocabulary(w)) and w not in _MOVEMENT}
+    out |= {w for w in re.findall(r"[a-z]+", (question or "").lower()) if w in _LEADERS}
     from .pages import SYNONYMS                         # a measure said in several words ("electric vehicle", "bad loans"): its group's name
     low = " " + " ".join(re.findall(r"[a-z0-9&/-]+", (question or "").lower())) + " "
     out |= {grp[0] for grp in SYNONYMS for g in grp if " " in g and f" {g} " in low}
+    if particular(question, named):                     # "sector" does not decide when the question names something more particular
+        out -= _SECTOR_WORDS
     return out
+
+
+# a movement is not a measure ("a slowdown in China", "rising", "cut"): with nothing measured beside it, it decides nothing
+_MOVEMENT = frozenset("slowdown slowing slow slowed rise rising rose fall falling fell cut cuts cutting growth grow growing grew decline "
+                      "declining increase increasing decrease drop dropping jump surge crash rally recovery impact affect".split())
+# the leaders asked: a line naming the largest, the highest or who leads answers it (the coordinator: DEEP-autos)
+_LEADERS = frozenset({"leader", "leaders", "lead", "leading"})
+_LEADER_WORDS = ("largest", "biggest", "highest", "leads", "leader", "leaders", "leading", "top")
+# a broad subject keeps no line by itself (the owner's three questions); a particular one does (China, PLI, US generics)
+_BROAD = frozenset("bank banks fund funds mutual sector sectors industry industries market markets stock stocks share shares company companies "
+                   "indian india economy world government it fmcg psu psus".split())   # IT, FMCG: whole sectors
+_INDEX_WORDS = frozenset("nifty sensex midcap smallcap largecap bankex 50 100 200 500".split())
+
+
+def particular(question: str, named: str = "") -> set:
+    """The question's particular subject: its proper names and acronyms that are no index, no company it names (`named`), no broad group
+    (banks, mutual funds, sectors) and no measure. Pure: tested."""
+    from . import ontopic as O
+    out = set(O.subject_of(question)) | {w.lower() for w in re.findall(r"\b[A-Z]{2,5}s?\b", question or "")}
+    out = {w.rstrip("s") if len(w) > 3 and w.isupper() is False and w.endswith("s") else w for w in out}
+    out -= _BROAD | _INDEX_WORDS | O._MEASURES | O._NOT_SUBJECT
+    if named:
+        out -= O._words(named) | {w.lower() for w in re.findall(r"[A-Za-z]+", named)}
+    return {w for w in out if len(w) >= 2 and not _in_vocabulary(w)}
 
 
 _SECTOR_WORDS = frozenset({"sector", "industry"})
@@ -3584,8 +3611,6 @@ def speaks_of_asked(question: str, line: str, named: str = "") -> bool:
     a higher P/B?"). True when the question asks nothing beside its subject. Pure: tested."""
     from . import ontopic as O
     asked = asked_words(question, named)
-    if not asked:
-        return True
     body, _, cite = line.partition(_LEARN_LINE)
     # the citation's document and section name what the line is about ("GST collections › History"); its date and link do not
     where = re.split(r"\s·\s|,\s*finlitventures\.com", cite, maxsplit=1)[0]
@@ -3594,6 +3619,18 @@ def speaks_of_asked(question: str, line: str, named: str = "") -> bool:
     said = O._words(text)
     stems = {w[:5] for w in said}
     qlow = (question or "").lower()
+    own = particular(question, named)                   # a line naming the question's particular subject stays, whatever measure is asked
+    acr = {w for w in own if re.search(r"\b" + re.escape(w.upper()) + r"s?\b", question or "")}
+    if any(re.search(r"\b" + re.escape(w.upper()) + r"s?\b", text) for w in acr) or \
+            any(w in said or (len(w) >= 5 and w[:5] in stems) for w in own - acr):
+        return True
+    if not asked:
+        return True
+    if asked & _LEADERS and any(f" {w} " in low for w in _LEADER_WORDS):
+        return True
+    if "export" in asked and re.search(r"\bindia\b|\bindian\b", qlow) and (own or re.search(r"\b(?:chinese|china|us|american|japanese)\b", qlow)) \
+            and re.search(r"\bimports?\b", low):
+        return True                                     # another country's exports to India are India's imports
     for w in asked:
         if w in said or (len(w) >= 5 and w[:5] in stems):
             return True
@@ -3681,8 +3718,25 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             quick = True
         lines = describe_only(lines)
         lines, used = off_topic_search(lines, used, more if quick else reads, question, " ".join(who))
-        lines, not_asked = asked_learn_lines(lines, used, question, " ".join(who))
+        named_as = " ".join(who)
+        if who and gw is not None:                 # the named companies' own names: a company is never the question's particular subject
+            try:
+                from .companies import names_of
+                named_as += " " + " ".join(n for _, n in (await names_of(gw, who)).values())
+            except Exception:
+                log.warning("ask ladder: the named companies' names could not be read", exc_info=True)
+        lines, not_asked = asked_learn_lines(lines, used, question, named_as)
         if not_asked and not any(x.startswith("- ") for x in lines):
+            if len(set(who)) == 1 and gw is not None:  # a company's own figures answer what its statements hold (COM-15: its debt), never "not held"
+                from .valuecards import value_card
+                try:
+                    got = await asyncio.wait_for(value_card(gw, question, str(who[0])), timeout=max(0.5, until - time.monotonic()))
+                except Exception:
+                    log.warning("ask ladder: the company's own figures could not be read", exc_info=True)
+                    got = None
+                if isinstance(got, dict) and str(got.get("text") or "").strip():
+                    return {"rung": "data", "text": str(got["text"]).strip(), "calls": list(got.get("calls") or []),
+                            "tools": list(got.get("tools") or []), "pages": list(got.get("pages") or [])}
             hidden = {"score": 0.0, "pages": learn_pages(not_asked), "gap": unheld(question, not_asked)}   # nothing on what was asked: the honest reply
             raise _Unnamed()
         sym1 = _only_company_card(used)

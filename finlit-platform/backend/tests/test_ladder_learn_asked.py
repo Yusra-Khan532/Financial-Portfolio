@@ -103,3 +103,60 @@ def test_a_mixed_answer_keeps_its_line_on_the_point_and_drops_the_other():
 ])
 def test_the_measure_vocabulary_and_the_words_that_are_never_the_ask(q, line, kept):
     assert ladder.speaks_of_asked(q, f"- {line} (FinLit Learn: x › y · 18 Dec 2026, finlitventures.com/learn/x)") is kept, (q, ladder.asked_words(q))
+
+
+# the coordinator (27 Dec 2026, COM-15): when the Learn lines go for a named company's figure, the company's own statements answer, never
+# "FinLit does not hold"
+VEGA_LEARN = piece("Automobiles", "Company snapshots", "Vega Motors makes cars and SUVs in two plants and sells in 20 countries.",
+                   "/learn/sectors/automobiles#cos")
+
+
+class CompanyGW(GW):
+    async def json(self, path, params=None, **k):
+        if path == "/api/stocks/search-index":
+            return {"rows": [["VEGA", "Vega Motors Ltd"]]}
+        if path == "/api/stocks/VEGA":
+            return {"profile": {"name": "Vega Motors Ltd"}}
+        if path == "/api/stocks/VEGA/financials":
+            return {"meta": {"statement": "consolidated"},
+                    "yearly": {"bs": {"periods": ["FY25", "FY26"], "rows": {"borrowings": [210.0, 220.0], "cash": [40.0, 60.0]}}}}
+        if path == "/api/stocks/VEGA/ratios":
+            return {"latest": {"interest_coverage": {"value": 6.2, "unit": "x", "period": "FY26"}}}
+        return await super().json(path, params, **k)
+
+
+async def test_a_named_company_s_figure_is_answered_from_its_statements_when_the_learn_lines_go(monkeypatch):
+    from finlit.ask import companies as C
+    monkeypatch.delenv(explain.ENV, raising=False)
+    C._cache.update(at=0.0, names=[], symbols=set(), codes={})
+    got = await ladder.no_model(CompanyGW([VEGA_LEARN]), "How much debt does Vega Motors have, and can it service it?", named=["VEGA"],
+                                intro=ladder.DATA_INTRO_NO_MODEL)
+    assert VEGA_LEARN["text"] not in got["text"] and "does not hold" not in got["text"], got["text"]
+    assert "Borrowings" in got["text"] and "220" in got["text"], got["text"]
+    C._cache.update(at=0.0, names=[], symbols=set(), codes={})
+
+
+# the coordinator's rework (27 Dec 2026): a line naming the question's PARTICULAR subject stays (China, PLI, US generics), a broad one keeps
+# nothing by itself (Nifty 50, banks, sectors, IT); a movement is no measure; leaders = the largest / highest; electric makers = EV; another
+# country's exports to India = India's imports
+@pytest.mark.parametrize("q,line,kept", [
+    ("How exposed is the world economy to a slowdown in China?", "China's property investment fell 22.1% in Jan–Nov 2026.", True),
+    ("How do production-linked incentive (PLI) schemes work, and which sectors benefit?",
+     "The PLI scheme for pharmaceuticals pays for extra output made in India.", True),
+    ("What share of Indian pharma companies' revenue comes from US generics, and how has it changed?",
+     "The US tariff of 100% covers patented drugs and leaves generics out.", True),
+    ("Which IT services companies grew revenue fastest in the latest quarter?", "TCS is worth ₹9,02,713 Cr at 17.5 times earnings.", False),
+    ("How is the automobile industry doing in the latest quarter: revenue, margins and the leaders?",
+     "Bajaj Auto earns the highest ROE of the large makers and Mahindra is the largest by value.", True),
+    ("What is the electric vehicle share of two-wheeler sales in India?", "The electric-only makers still earn no profit.", True),
+    ("How do Chinese steel exports affect Indian steel prices and companies?", "India's steel imports rose 28.9% to 4.90 Mt.", True),
+    ("Which sectors am I missing?", "Missing the ten best days of the market halves the return.", False),
+])
+def test_the_particular_subject_movements_leaders_and_imports(q, line, kept):
+    assert ladder.speaks_of_asked(q, f"- {line} (FinLit Learn: Notes › Facts · 18 Dec 2026, finlitventures.com/learn/x)") is kept, \
+        (q, ladder.asked_words(q), ladder.particular(q))
+
+
+def test_a_company_named_is_never_the_particular_subject():
+    assert ladder.particular("How much debt does Vega Motors have?", "VEGA Vega Motors Ltd") == set()
+    assert ladder.particular("Why did Japanese stocks rally, and what are the TSE reforms?") >= {"tse"}

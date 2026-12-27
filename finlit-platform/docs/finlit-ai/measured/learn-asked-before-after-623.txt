@@ -1,6 +1,4 @@
-The data rung's "speaks of what was asked" check (claude/learn-asked), replayed on the 623-question bank's stored replies of main run 8605 (switched off): every data-rung answer that changes.
-
-EVERY CHANGE (OUT = taken out, STAYS = kept, first two kept lines shown):
+The data rung's "speaks of what was asked" check (claude/learn-asked), replayed on the 623-question bank's stored replies of main run 8605 (switched off): every data-rung answer that changes. The replay has no resolved companies: a COM-bucket question names its company, and MCX is a listed company.
 
 CMD-21 [graded pass today] -> honest not-held reply
 Q: How do commodity futures on MCX work, and what are the margins?
@@ -20,10 +18,6 @@ Q: What is the portfolio turnover ratio, and why does it matter?
 CBK-14 [graded fail today] -> honest not-held reply
 Q: How does a cut in the cash reserve ratio (CRR) affect banks and lending?
   OUT: - What the banks have said about it. No bank's estimate of the extra provisions it expects under the expected-credit-loss rules is in FinLit's file yet. Today's cushion is known for one bank and for t
-
-CMD-14 [graded fail today] -> honest not-held reply
-Q: How do Chinese steel exports affect Indian steel prices and companies?
-  OUT: - Ferrous Metals, demand and market size: India used 99.4 Mt of finished steel in Apr–Oct 2026, 7.5% more than a year earlier, and made 99.2 Mt of crude steel (+2.6%); imports rose 28.9% to 4.90 Mt. (
 
 M6-19 [graded gap today] -> honest not-held reply
 Q: Which sectors' valuations are highest and lowest against their own five-year history today?
@@ -53,12 +47,6 @@ Q: How will the monsoon affect food inflation and rural demand?
   STAYS: - How Monsoon and IMD reaches Indian companies, from FinLit's driver library, reviewed by FinLit team on 2026-12-07: channel rules, an expos
   STAYS: - What it is: Rainfall and the India Meteorological Department's forecasts, which reach farm output, rural demand and food prices.
 
-DEEP-autos [graded pass today] -> kept lines
-Q: How is the automobile industry doing in the latest quarter: revenue, margins and the leaders?
-  OUT: - Automobiles, scale and peers: Bajaj Auto earns the highest ROE of the large companies at 35.7%, against a median of 12.3% for companies worth ₹100 Cr or more; Mahindra & Mahindra is the largest by v
-  STAYS: - Automobiles, profitability and margins: Operating margin narrowed at 9 of the 11 largest makers in Jul–Sep 2026; Hyundai Motor India's fel
-  STAYS: - Automobiles, the latest quarter in numbers: Jul–Sep 2026 revenue of the 16 companies with five quarters of results rose 30.5% to ₹3,01,822
-
 ETF-13 [graded pass today] -> kept lines
 Q: Why have some international funds stopped taking new money in India?
   OUT: - **What happened to children's and retirement funds?** They stopped taking new money in February 2026 and are being merged; life cycle funds replace them. Which category saves tax? ELSS, under the ol
@@ -71,12 +59,6 @@ Q: What is India's fiscal deficit target for this year, and is the government on
   OUT: - Because a sovereign rating judges whether a government can and will repay its debt on time, and the deficit is what it borrows each year. A deficit adds to debt, servicing the debt takes a share of 
   STAYS: - ₹9.54 lakh Cr to October 2026, 56.3% of the full-year target. What is the target? 4.3% of GDP, or ₹16.96 lakh Cr, for 2026-27. Is capital 
 
-FIS-15 [graded pass today] -> kept lines
-Q: How do production-linked incentive (PLI) schemes work, and which sectors benefit?
-  OUT: - Organised against unorganised: FinLit holds no official figure that splits India's IT market into listed, organised and unorganised firms, nor an official count of all IT companies; the RBI and NASS
-  OUT: - Schemes. FinLit's scheme table, read on 23 Dec 2026, links 3 central schemes to pharmaceuticals and none to biotechnology alone: the PLI scheme for pharmaceuticals and the PLI scheme for critical ke
-  STAYS: - Market-share moves: The fact file gives each company's share of value only for today and no sector revenue total by year, so who gained or
-
 M6-10 [graded pass today] -> kept lines
 Q: Which IT services companies grew revenue fastest in the latest quarter, and which shrank?
   OUT: - IT - Software, scale and peers: TCS is worth ₹9,02,713 Cr, 32.5% of the group, at 17.5× earnings with a 43.4% ROE; among companies worth ₹100 Cr or more the median P/E is 22.0× and the median ROE 13
@@ -84,16 +66,9 @@ Q: Which IT services companies grew revenue fastest in the latest quarter, and w
 
 M6-17 [graded pass today] -> kept lines
 Q: What is the electric vehicle share of two-wheeler sales in India, and which listed companies lead it?
-  OUT: - 2/3 Wheelers, scale and peers: Bajaj Auto earns the highest ROE of the large makers at 35.7% and TVS Motor 33.7%, while the electric-only makers Ather Energy (−5.5%) and Ola Electric (−49.1%) still 
   OUT: - 2/3 Wheelers, risks and who is most exposed: Margins already narrowed at all four large engine makers in Jul–Sep 2026; a post-festive slowdown, input costs, electric price competition, export market
   STAYS: - 2/3 Wheelers, demand and market size: 33.85 lakh two-wheelers were registered in November 2026, up 28% and an all-time monthly record; ele
-  STAYS: - 2/3 Wheelers, growth drivers: Rural demand, exports, electric models and premium motorcycles drive growth: rural registrations rose 33.8% 
-
-MAC-08 [graded pass today] -> kept lines
-Q: How exposed is the world economy to a slowdown in China?
-  OUT: - China's property investment fell 22.1% in January–November 2026 from a year earlier, to 6,076.1 billion yuan; sales of newly built buildings fell 14.7% by value, new construction starts fell 24.8% b
-  OUT: - China's industrial output grew 4.6% in the year to November 2026 and goods trade 27.8% in yuan terms, with exports up 23.4%; retail sales grew 1.0% in January–November and fixed-asset investment fel
-  STAYS: - Advanced economies grow about 2% in 2026; emerging economies slow to 3.7% as the Middle East contracts, then recover to 4.4% in 2027. Sour
+  STAYS: - 2/3 Wheelers, scale and peers: Bajaj Auto earns the highest ROE of the large makers at 35.7% and TVS Motor 33.7%, while the electric-only 
 
 MFD-23 [graded pass today] -> kept lines
 Q: How are equity and debt mutual funds taxed now?
@@ -116,8 +91,3 @@ BND-18 [graded partial today] -> kept lines
 Q: Compare a bank fixed deposit, a corporate bond and a debt fund after tax.
   OUT: - Deals, mergers, demergers and IPOs: FinLit's file holds no dated corporate actions for banks (mergers, demergers, stake sales, IPOs); they need the exchanges' corporate-action filings in the fact bu
   STAYS: - 12 terms used in this report, from net interest margin to expected credit loss. Net interest income Interest a bank earns on loans and bon
-
-M6-13 [graded fail today] -> kept lines
-Q: What share of Indian pharma companies' revenue comes from US generics, and how has it changed?
-  OUT: - Pharmaceuticals & Biotechnology, Risks and who is most exposed: US tariff rules. The Section 232 tariff of 100% covers specified patented drugs and leaves generics out, as of its widening on 29 Sep 
-  STAYS: - Revenue of the 25 largest drugmakers rose 12.7% in Jul–Sep 2026 to ₹1,04,943 Cr while their net profit fell 8.6%, as one-time items and lo
