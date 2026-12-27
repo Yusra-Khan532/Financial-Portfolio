@@ -18,6 +18,7 @@ RETRY_STEPS_MIN = (30, 60, 120)        # after the 1st, 2nd, 3rd and later failu
 HELD_RETRY_MIN = 120                   # a job held after max_attempts failures is still retried this often
 HELD_MAX_WAIT_MIN = 180                # whatever retry time is stored, a failed or held job is never left waiting longer than this after its last attempt
 DEGRADED_RETRY_MIN = 240               # a job that finished degraded (essential step ok, an optional one not) is tried again after this long, without counting a failure
+DEGRADED_RETRY_SLA_SHARE = 0.5         # ... but never after more than this share of the job's own promise in hours (degraded_retry_min)
 NIGHT_RETRY_MIN = 30                   # in the night shift (23:00 to 08:00 IST) a failed job is tried again after at most this long ...
 NIGHT_HELD_RETRY_MIN = 60              # ... and a held one after at most this long, so nothing is left undone by the morning
 YIELD_RETRY_MIN = 2                    # a resumable job that reached its time cap yields and continues after this long
@@ -25,6 +26,15 @@ YIELD_RETRY_MIN = 2                    # a resumable job that reached its time c
 
 def retry_delay_min(failures: int) -> int:
     return RETRY_STEPS_MIN[min(max(failures, 1), len(RETRY_STEPS_MIN)) - 1]
+
+
+def degraded_retry_min(job: Job) -> float:
+    """How long a degraded job waits for its next try: DEGRADED_RETRY_MIN, but inside its own promise when that is shorter (27 Dec 2026, for #899:
+    offload-dispatch, promised every 2 hours, ended degraded at 04:11 IST because one runner had not delivered; the 4-hour wait held back every pass
+    of the job, so it was reported overdue from 06:11 and nothing it does (sending, expiring) ran until 08:11)."""
+    if job.sla.kind != "hours" or not job.sla.hours:
+        return DEGRADED_RETRY_MIN
+    return min(DEGRADED_RETRY_MIN, max(job.interval_min or 0, job.sla.hours * 60 * DEGRADED_RETRY_SLA_SHARE))
 
 
 def effective_retry_at(st: "JobState", now: Optional[datetime] = None) -> Optional[datetime]:

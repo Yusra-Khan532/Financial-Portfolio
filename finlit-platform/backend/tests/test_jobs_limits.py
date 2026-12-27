@@ -72,6 +72,18 @@ def test_a_job_close_to_its_limit_is_reported_before_it_fails():
     assert NEAR_LIMIT_SHARE == 0.70
 
 
+def test_a_job_that_stops_itself_is_judged_by_how_far_past_its_own_deadline_it_ran():
+    """27 Dec 2026: quotes stops itself at 7 of its 10 minutes, exactly the 70% of the warning, so every full run was reported."""
+    quotes = next(j for j in JOBS if j.name == "quotes")
+    assert limit_policy(quotes).startswith("deadline") and quotes.max_runtime_min == 10
+    assert near_limit(quotes, [("ok", 467), ("ok", 460), ("ok", 455)]) is None         # its deadline plus the slice in hand
+    w = near_limit(quotes, [("ok", 500), ("ok", 495), ("ok", 455)])                    # 8.2 minutes: 40% of the reserve is used
+    assert w and w["usePct"] == 83
+    assert near_limit(quotes, [("timeout", 600), ("ok", 460)])["timedOut"]             # a run that hit the limit is always reported
+    test = next(j for j in JOBS if j.name == "doc-search-test")                        # 29.8 of 35 minutes with a deadline of 25: still reported
+    assert near_limit(test, [("ok", 1785), ("ok", 1770)])
+
+
 def test_resumable_jobs_and_always_on_lanes_are_never_judged():
     assert near_limit(_job(resumable=True), [("timeout", 1200), ("timeout", 1200)]) is None
     assert near_limit(Job("d", ("x",), cls="ondemand"), [("timeout", 1200)]) is None
