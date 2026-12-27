@@ -274,6 +274,31 @@ SATURDAY_NIGHT = TimeRule(_saturday_night, _saturday_night_next,
                           "starts only on Saturday night, 23:00 IST to 01:00 on Sunday (once a week; the reports come back for Sunday)")
 
 
+# Task #951 (27 Dec 2026, the owner's admin strip: "world-gdelt is overdue ... waiting: lab-flow needs the memory to itself"). Dhan's market feed
+# (/marketfeed/quote and /marketfeed/ltp) answers HTTP 502 on days without a session: measured on Sunday 27 Dec, to any caller, while its /profile
+# answered normally. lab-flow's closing snapshot fell due on the 25 Dec exchange holiday, failed, and its retries ran all weekend (19 in a row), each
+# taking the run-alone turn (180 MB measured) that light jobs such as world-gdelt wait behind; dhan-check failed the same way on Sunday. The jobs that
+# read the live feed now start only on a trading day (Monday to Friday, not a listed exchange holiday: finedge_capture.exchange_holidays, the one
+# list), retries included; nothing is skipped, since a day without a session has no snapshot to take, and Monday's first run reads the feed again.
+def _session_day(t: datetime) -> bool:
+    from ..finedge_capture import exchange_holidays   # lazy: the registry is imported by every process; the list reads the environment
+    return t.weekday() < 5 and t.date() not in exchange_holidays()
+
+
+def _session_day_next(t: datetime) -> datetime:
+    if _session_day(t):
+        return t
+    for k in range(1, 15):
+        c = (t + timedelta(days=k)).replace(hour=0, minute=0, second=0, microsecond=0)
+        if _session_day(c):
+            return c
+    return t + timedelta(days=1)
+
+
+SESSION_DAYS = TimeRule(_session_day, _session_day_next,
+                        "starts only on trading days, Monday to Friday and not an exchange holiday (Dhan's market feed answers HTTP 502 on other days)")
+
+
 @dataclass(frozen=True)
 class Job:
     name: str
@@ -516,7 +541,7 @@ LIMIT_POLICY: Dict[str, str] = {
     "universe": "fixed: one provider list, Sundays only",
     "indices": "fixed: one membership list per index; measured about 6 s",
     "integrity": "fixed: a sample of at most 40 companies, one provider call each; measured about 25 s",
-    "data-checks": "deadline: no new company after --max-minutes 6 (limit 12); 20 companies, 20 funds and at most 20 corporate actions, a few stored rows each and at most 3 Upstox calls a company when a token is set; read-only",
+    "data-checks": "deadline: no new company after --max-minutes 6 (limit 12); 20 companies, 20 funds and at most 20 corporate actions, a few stored rows each and at most 3 Upstox calls a company when a token is set; then every company's share count (task #935), 100 at a time for at most 3 of those minutes; read-only",
     "logos": "measured: about 132 s against a 30-minute limit; the early warning watches it",
     "macro": "measured: about 50 s against a 20-minute limit; the early warning watches it",
     "macro-outlook": "database: scores 35 sectors from tables already held, no provider calls; measured about 5 s",
@@ -586,7 +611,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         Job("alerts-live", ("check-alerts", "--kind", "live"), priority=5, max_runtime_min=10, weight_mb=160, honours_pause=False, stall_min=10,
             interval_min=15, interval_market=True, visitor_gate="alerts", prerequisites=("quotes",), catchup=False, what="member price alerts during market hours"),
         Job("lab-flow", ("refresh-lab-flow",), priority=6, max_runtime_min=4, weight_mb=90, honours_pause=False, stall_min=4,
-            interval_min=3, interval_market=True, daily_at=(15, 40), day_rule=_weekdays, catchup=False,
+            interval_min=3, interval_market=True, daily_at=(15, 40), day_rule=_weekdays, time_rule=SESSION_DAYS, catchup=False,
             gate=Gate("DHAN_CLIENT_ID", "Dhan is not set up (DHAN_CLIENT_ID empty)", kind="set"),
             what="Trading Lab Order Flow: change, futures open interest and build-up, VWAP and pivot zone of every F&O stock, every 3 minutes in market hours plus the closing snapshot (docs/TRADING-LAB.md)"),
         # weight_mb 320 (was 90): the server measured a peak of about 287 MB on 11 Dec 2026 (job_runs.peak_rss_mb), plus 10% for the sampling gap
@@ -1021,7 +1046,9 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "for the EPS the company printed (basic and diluted, consolidated or standalone, with its page), kept only when the filing's own "
                  "profit and share figures bear it out, beside the provider's figure, never over it; then the stored financials section of each "
                  "company read gets its epsReported block afresh; newest first, 20 documents at a time; database only; resumable"),
-        Job("results-reader", ("results-reader", "--max-minutes", "8", "--limit", "120", "--batch", "10"), cls="light", priority=63,
+        # --limit 600 (26 Dec 2026, task #923): 120 filings took 16 s and 9.7 s on the server (24 and 26 Dec), the time went on waiting for a turn; one
+        # filing's pages are in memory at a time, so the peak (86 MB measured) does not grow with the limit; --max-minutes 8 still ends a slow run
+        Job("results-reader", ("results-reader", "--max-minutes", "8", "--limit", "600", "--batch", "10"), cls="light", priority=63,
             max_runtime_min=12, weight_mb=170, stall_min=10, interval_min=60, sla=Sla("hours", 24), resumable=True, catchup=True, max_attempts=5,
             probe="results-reader", min_gap_min=30,
             what="Results reader (task #923, docs/finlit-ai/RESULTS-READER.md): each kept results filing read by rules, no model, for its "
@@ -1193,7 +1220,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="the company report PDFs an administrator asked for in Console > Data source: FinEdge, the FinLit Data platform and the comparison (report_job.py)"),
         # Launch pipeline L9 (task #675): three read-only data checks, once a night after the integrity audit's lane opens (finlit/datachecks.py).
         Job("data-checks", ("audit-data-checks", "--max-minutes", "6"), cls="audit", priority=64, max_runtime_min=12, weight_mb=80, windows=(W("NIGHT", 20),),
-            sla=Sla("hours", 30), what="L9 data checks: 20 companies against a second source, splits and bonuses end to end, last-updated dates (Console > Data health)"),
+            sla=Sla("hours", 30), what="L9 data checks: 20 companies against a second source, splits and bonuses end to end, last-updated dates, every company's market value against the share count held (Console > Data health)"),
         Job("integrity", ("audit-integrity",), cls="audit", priority=63, max_runtime_min=25, weight_mb=190, ok_exit=(0, 1), windows=night_morning, sla=Sla("hours", 30),
             what="nightly data integrity sample"),
         Job("logos", ("refresh-logos",), priority=80, max_runtime_min=30, weight_mb=170, windows=(W("NIGHT", 20),), sla=Sla("hours", 60), what="company and fund-house logos"),
@@ -1416,7 +1443,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="FPI flows by sector: NSDL's fortnightly sector-wise report, the fortnights not yet read (about 13 months kept), newest first, a few pages a run"),
         Job("history-probe", ("history-probe",), priority=85, max_runtime_min=15, weight_mb=180, windows=(W("NIGHT", 144),), sla=Sla("hours", 400),
             what="read-only count of yearly statements per source"),
-        Job("dhan-check", ("dhan-check",), priority=85, max_runtime_min=5, weight_mb=100, windows=(W("NIGHT", 144), W("MORNING", 144)), sla=Sla("hours", 400),
+        Job("dhan-check", ("dhan-check",), priority=85, max_runtime_min=5, weight_mb=100, windows=(W("NIGHT", 144), W("MORNING", 144)), time_rule=SESSION_DAYS, sla=Sla("hours", 400),
             gate=Gate("DHAN_CLIENT_ID", "Dhan is not set up (DHAN_CLIENT_ID empty)", kind="set"), what="proves the Dhan credentials work"),
         Job("canary", ("canary",), priority=7, max_runtime_min=10, weight_mb=220, honours_pause=False, windows=(W("MORNING", 10), W("AFTER_CLOSE", 10, (19, 0))),
             sla=Sla("hours", 30), owns=("canary",), what="re-fetches a few reference companies from the provider and compares them with what we hold"),

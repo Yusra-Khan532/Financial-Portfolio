@@ -30,6 +30,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import html as htmllib
+import inspect
 import json
 import logging
 import os
@@ -37,7 +38,9 @@ import re
 import time
 from dataclasses import dataclass, field, replace
 from datetime import date, datetime, timedelta, timezone
-from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
+from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Tuple
+
+import asyncpg
 
 from ..report_format import day_text, fmt_unit, time_ist
 from . import companies as C
@@ -71,6 +74,11 @@ LIVE_SECONDS = 6 * 3600              # a card built on a question keeps its copy
 TOP = 500                            # the plan: "the 500 most-asked questions precomputed nightly"
 LOG_DAYS = 90
 LOOKUP_SECONDS = 6.0                 # a card not ready in time is left to the written answer
+# A1 (the coordinator, 24 Dec 2026): the 6 s is the whole chain's, in order. A card may use what is left of it, less EXPLAINER_SECONDS kept back for
+# the company explainer at the end of the chain, and never more than CARD_MAX_SECONDS: a card that matched and reads several routes on a busy server
+# (a comparison of four companies, reads slowed by swap) still answers, and a stalled one leaves the cards after it, and the explainer, their turn.
+CARD_MAX_SECONDS = 4.0
+EXPLAINER_SECONDS = 1.5
 LABEL = "Answer card: FinLit's documents and data, no AI model"
 ENGINE = "card"
 GLOSSARY_SOURCE = "FinLit Glossary"
@@ -138,25 +146,59 @@ def _gkey(s: str) -> str:
 
 
 def glossary_index() -> Dict[str, Dict[str, Any]]:
+    """Every name an entry may be asked by -> the entry. An entry's own name (and its name without brackets) is taken first, then the short forms
+    in aliases, then the short forms in its name's brackets, so an exact name never loses to another entry's alias ("Other income", "Stock (share)"; the
+    coordinator's live fault of 26 Dec 2026: "What is a stock?" gave Inventory)."""
     if not _GLOSS:
         from .pages import glossary_terms
         idx: Dict[str, Dict[str, Any]] = {}
-        for t in glossary_terms():
-            for name in [t.get("term", ""), *(t.get("aliases") or [])]:
-                k = _gkey(name)
-                if len(k) >= 2:
-                    idx.setdefault(k, t)
-                    bare = _gkey(re.sub(r"\s*\([^)]*\)\s*", " ", name))   # "Accounts receivable (debtors)" is also "accounts receivable"
-                    if len(bare) >= 2:
-                        idx.setdefault(bare, t)
+        terms = glossary_terms()
+
+        def put(name: str, t: Dict[str, Any]) -> None:
+            k = _gkey(name)
+            if len(k) >= 2:
+                idx.setdefault(k, t)
+                bare = _gkey(re.sub(r"\s*\([^)]*\)\s*", " ", name))   # "Accounts receivable (debtors)" is also "accounts receivable"
+                if len(bare) >= 2:
+                    idx.setdefault(bare, t)
+        for t in terms:
+            put(t.get("term", ""), t)
+        for t in terms:
+            for name in t.get("aliases") or []:
+                put(name, t)
+        for t in terms:                          # the short forms in a name's brackets only fill gaps ("Nifty 500, Midcap 150, Smallcap 250")
+            for short in re.findall(r"\(([^()]*)\)", t.get("term", "")):
+                put(short, t)
         _GLOSS["idx"] = idx
     return _GLOSS["idx"]
+
+
+# Everyday words with a commoner investor meaning than the entry an alias would give (the coordinator, 26 Dec 2026): the entry a beginner means,
+# or None for no card. "Inventory" only when the question says inventory, stock-in-trade or stock on the balance sheet. A rule that a one-word
+# question never reaches a multi-word entry through part of its name was measured on every Glossary form and lost 100+ right answers ("Sharpe",
+# "Cash", "Breakout"), so the words are listed here instead.
+EVERYDAY = {"stock": "Stock (share)", "stocks": "Stock (share)", "security": "Securities", "securities": "Securities", "interest": None,
+            "gross margin": "Gross profit margin", "term deposit": "Fixed deposit", "industry breadth": "Stocks rising (industry breadth)",
+            "leverage ratio": "Leverage multiple",
+            # OWN-AI's list (26 Dec 2026, every one-word alias that resolved to another entry): the investor meaning, or no card for a plain
+            # word or a site label that an alias would have turned into a neighbouring entry
+            "profit": "Net income (net profit, PAT)", "turnover": "Revenue (sales)", "call": "Option (call and put)", "put": "Option (call and put)",
+            **{w: None for w in ("investing", "financing", "offer", "carry", "promote", "sponsor", "retention", "gap", "average", "strong", "healthy",
+                                 "terms", "pipeline", "sovereign", "investments", "reserves", "acquirer", "issuer", "mom", "employees", "seasonal",
+                                 "queries", "ranked", "confirmed", "fading", "gaining", "weakening", "washout", "thrust", "stretched", "delisting",
+                                 "price", "tax", "credit")}}
+INVENTORY = re.compile(r"\bstock[- ]in[- ]trade\b|\bstocks? (?:on|in) (?:the|a|its) balance sheet\b", re.I)
 
 
 def term_of(text: str) -> Optional[Dict[str, Any]]:
     """The Glossary entry whose name or alias is exactly this text (an article or 'ratio' around it is allowed). Pure over the data file: tested."""
     t = re.sub(r"^(?:an?|the)\s+", "", (text or "").strip().strip("?.!\"' ").lower())
     idx = glossary_index()
+    if INVENTORY.search(t):
+        return idx.get(_gkey("inventory"))
+    if t in EVERYDAY:
+        name = EVERYDAY[t]
+        return idx.get(_gkey(name)) if name else None
     for cand in (t, re.sub(r"\s+ratio$", "", t), t + " ratio", re.sub(r"s$", "", t)):
         hit = idx.get(_gkey(cand))
         if hit:
@@ -165,7 +207,7 @@ def term_of(text: str) -> Optional[Dict[str, Any]]:
 
 
 _DEFINE = [re.compile(p, re.I) for p in (
-    r"^(?:what|wat|wht)(?:'s|\s+is|\s+are)\s+(?:an?\s+|the\s+)?(?:meaning\s+of\s+|term\s+|concept\s+of\s+)?(?P<t>[^?]{2,60}?)"
+    r"^(?:what|wat|wht)(?:'s|\s+is|\s+are)\s+(?:an?\s+|the\s+)?(?:meaning\s+of\s+|term\s+(?!deposits?\b|loans?\b|insurance\b|plans?\b|sheets?\b|structure\b|life\b|premium\b)|concept\s+of\s+)?(?P<t>[^?]{2,60}?)"
     r"(?:\s*,?\s*(?:and\s+)?(?:how\s+(?:is\s+it|are\s+they|is\s+this)\s+(?:calculated|measured|computed|worked\s+out|read)|how\s+does\s+it\s+work|"
     r"why\s+(?:does\s+it|do\s+they|is\s+it)\s+(?:matter|important)|explained\s+(?:simply|in\s+plain\s+words)|in\s+plain\s+words|"
     r"(?:explained\s+)?with\s+an?\s+(?:simple\s+|investing\s+|real\s+|everyday\s+)?example))?\s*\??$",
@@ -1531,6 +1573,12 @@ async def library_card(conn: Any, question: str, levels: Sequence[str]) -> Optio
     p = faq_match(question, lib, levels)
     if p is not None:
         return passes_guard(faq_card(p, lib))
+    from .sectorcard import sector_ask, sector_card      # train-36 item 4 (M9 O2, Q7): two or more parts of one sector's doc
+    sa = sector_ask(question, lib)
+    if sa is not None:
+        got = passes_guard(await sector_card(conn, sa[0], sa[1], levels))
+        if got is not None:
+            return got
     s = section_ask(question, lib)
     if s is not None:
         return passes_guard(await section_card(conn, s[0], s[1], levels))
@@ -1797,6 +1845,34 @@ def _live_only(question: str) -> bool:
     return bool(asks_group_growth(question or ""))
 
 
+async def passes_guard_async(got: Any) -> Optional[Dict[str, Any]]:
+    return passes_guard(await got)
+
+
+async def _step(name: str, make: Callable[[], Any], seconds: float = CARD_MAX_SECONDS) -> Optional[Dict[str, Any]]:
+    """A1 (the coordinator, 24 Dec 2026): one card of card_for's chain, in its own try. A card that fails is logged by name and gives no card,
+    so the next one is tried (card_lookup's single try turned any card's fault into no card at all, with nothing saying which); a card taking more
+    than a second is logged with its time, so the live log shows which card stalls, and a card that runs past its share gives way to the next
+    when its share of the lookup's time (`seconds`, from card_for) runs out. The whole lookup's limit (card_lookup's wait) is never caught here: its cancellation still ends the chain. The log line holds the card's name,
+    the error's class and the time, never the member's question."""
+    t0 = time.monotonic()
+    try:
+        got = make()
+        if inspect.isawaitable(got):
+            got = await asyncio.wait_for(got, seconds)
+        return got
+    except asyncio.TimeoutError:     # this card's own share of the time (a cancellation of the whole lookup is never caught here)
+        log.warning("ask cards: the %s card took longer than its %.1f s; the next card is tried", name, seconds)
+        return None
+    except Exception as e:
+        log.warning("ask cards: the %s card failed (%s); the next card is tried", name, type(e).__name__)
+        return None
+    finally:
+        took = time.monotonic() - t0
+        if took > 1.0:
+            log.info("ask cards: the %s card took %.1f s", name, took)
+
+
 async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], page_symbol: Optional[str] = None,
                    sector_ok: Optional[bool] = None) -> Optional[Dict[str, Any]]:
     """The card for a question, or None: a kept document card first (nightly, or from an earlier ask of the same tier), then the Glossary, the live
@@ -1813,55 +1889,58 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
     except Exception:
         card = None
     fresh = card is None
+    # A1 (the coordinator, 24 Dec 2026, from the owner's M9 run: the right company was found, yet no card answered): each card in its own try
+    # (_step), so one card's fault never sinks the cards after it, and the live log names a card that fails or stalls. Each card's share of the
+    # lookup's time: what is left of LOOKUP_SECONDS, less EXPLAINER_SECONDS kept for the explainer at the end, at most CARD_MAX_SECONDS.
+    deadline = time.monotonic() + LOOKUP_SECONDS
+
+    def share(last: bool = False) -> float:
+        left = deadline - time.monotonic() - (0.0 if last else EXPLAINER_SECONDS)
+        return max(0.05, min(CARD_MAX_SECONDS, left))
     if card is None:
-        card = passes_guard(_calc_card(question))
+        card = await _step("calc", lambda: passes_guard(_calc_card(question)), share())
     from . import pagecards as PG
     if card is None and page_symbol and PG.doc_first(question):    # B3 (23 Dec 2026): "What are the contingent liabilities?" on a page
-        card = await page_card(gw, question, page_symbol, store)
+        card = await _step("page document", lambda: page_card(gw, question, page_symbol, store), share())
         if card is not None:
             words = (PG.doc_ask(question) or ("", (), ""))[2]
             card = with_meaning(card, glossary_card(question) or (glossary_card(f"What is {words}?") if words else None))
     if card is None:                          # B3 (23 Dec 2026, PFT-17): old against new tax regime, the formula and the steps (ask/taxcards.py)
         from .taxcards import regime_card
-        card = passes_guard(regime_card(question))
+        card = await _step("tax regime", lambda: passes_guard(regime_card(question)), share())
     if card is None:
-        card = await glossary_answer(gw, question)
+        card = await _step("glossary", lambda: glossary_answer(gw, question), share())
     if card is None and page_symbol:          # B3 (22 Dec 2026): figures FinLit holds only for a company, for the page's company (ask/pagecards.py)
-        card = await page_card(gw, question, page_symbol, store)
+        card = await _step("page", lambda: page_card(gw, question, page_symbol, store), share())
     if card is None:                          # B3 (23 Dec 2026): institutions' holding of one named company, no page needed
-        card = await holders_card(gw, question)
+        card = await _step("holders", lambda: holders_card(gw, question), share())
     if card is None:
-        card = await live_card(gw, question, store, sector_ok)
+        card = await _step("live", lambda: live_card(gw, question, store, sector_ok), share())
     if card is None and page_symbol:          # B3 (23 Dec 2026): a figure asked of the page's company ("What is the bank's debt to equity?")
-        try:
-            card = await page_figures_card(gw, question, page_symbol)
-        except Exception as e:       # a route that does not answer: the ladder goes on
-            log.warning("ask cards: the page figures were not read (%s)", type(e).__name__)
-            card = None
+        card = await _step("page figures", lambda: page_figures_card(gw, question, page_symbol), share())
     if card is None:                          # B3 (23 Dec 2026, CMD-10): gold or silver against the Nifty, over the span FinLit holds both
-        card = await versus_card(gw, question)
-    if card is None:                          # B7 (25 Dec 2026, A2): a broad company ask, explained from FinLit's figures (ask/companyexplain.py; switch on)
-        try:                                  # B3's review: a fault inside the explainer never sinks the chain (A1, each card in its own try)
-            from .companyexplain import company_card
-            card = passes_guard(await company_card(gw, store, question, page_symbol))
-        except Exception as e:
-            log.warning("ask cards: the company explainer was not read (%s)", type(e).__name__)
-            card = None
+        card = await _step("versus", lambda: versus_card(gw, question), share())
     if card is None:                          # B3 (22 Dec 2026): a company's latest quarterly results, figures and the filing's checked words
-        card = await results_card(gw, store, question, page_symbol)
+        card = await _step("results", lambda: results_card(gw, store, question, page_symbol), share())
     if card is None:                          # B3 (22 Dec 2026): debt, one measure against peers, P/E against its own past (ask/valuecards.py)
-        card = await value_card(gw, question, page_symbol)
+        card = await _step("value", lambda: value_card(gw, question, page_symbol), share())
     if card is None:
-        async with store.pool.acquire() as conn:
-            card = await kpi_card(gw, conn, question)
-            if card is None:
-                card = await profile_card(gw, question, page_symbol)      # COM (B3, 22 Dec 2026): what a company does, its revenue mix
-            if card is None:
-                card = await ipo_card(gw, conn, question)
-            if card is None:
-                card = await group_growth_card(gw, conn, question)    # M6-10 (B3, 23 Dec 2026): a group's revenue growth, latest quarter        # M6-25 (B3, 23 Dec 2026): one sector's IPOs of a year, from FinLit's IPO records
-            if card is None:
-                card = await library_card(conn, question, levels)
+        try:
+            async with store.pool.acquire() as conn:
+                card = await _step("kpi", lambda: kpi_card(gw, conn, question), share())
+                if card is None:
+                    card = await _step("profile", lambda: profile_card(gw, question, page_symbol), share())   # COM (B3, 22 Dec 2026): what a company does, its mix
+                if card is None:
+                    card = await _step("ipo", lambda: ipo_card(gw, conn, question), share())   # M6-25 (B3, 23 Dec 2026): one sector's IPOs of a year
+                if card is None:
+                    card = await _step("group growth", lambda: group_growth_card(gw, conn, question), share())   # M6-10 (B3, 23 Dec 2026): a group's revenue growth
+                if card is None:
+                    card = await _step("library", lambda: library_card(conn, question, levels), share())
+        except (asyncpg.exceptions.PostgresError, asyncpg.exceptions.InterfaceError, OSError) as e:   # the pool not reached: the written answer
+            log.warning("ask cards: the store was not reached for the KPI, profile, IPO, group and library cards (%s)", type(e).__name__)
+    if card is None:                          # B7 (25 Dec 2026, A2): a broad company ask, explained from FinLit's figures (ask/companyexplain.py; switch
+        from .companyexplain import company_card   # on); last, with the time kept back for it (the coordinator's order for A1)
+        card = await _step("company explainer", lambda: passes_guard_async(company_card(gw, store, question, page_symbol)), share(last=True))
     if fresh and card is not None and card.get("shared"):
         try:
             await store.redis.set(key, json.dumps(card), ex=LIVE_SECONDS)
