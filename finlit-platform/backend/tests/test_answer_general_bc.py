@@ -537,3 +537,9 @@ async def test_the_exchanges_faq_asks_no_company_back():
         assert await ladder.company_faq_lead(GW(), [bse], "How did results go?", time.monotonic() + 5)
     finally:
         C.named_in = orig
+
+
+def test_member_words_keep_an_ellipsis():
+    # test_company_default: "TCS ..." became "TCS.." with the explained answers on
+    assert G.member_words("In the Sep 2026 quarter, TCS ...") == "In the Sep 2026 quarter, TCS ..."
+    assert G.member_words("It rose . Done.. next") == "It rose. Done. next"

@@ -1509,7 +1509,8 @@ def member_words(text: str) -> str:
     out = _ISO_DAY.sub(_day_words, out)                       # run 6 (NEW-12): "28 Dec 2026", never "2026-12-28", in any member line
     out = "\n".join(_whole_brackets(x) for x in out.split("\n"))
     out = re.sub(r" {2,}", " ", out)
-    return re.sub(r" (?=[.,;)])", "", out).replace("..", ".")
+    out = re.sub(r" (?=[,;)]|\.(?!\.))", "", out)            # an ellipsis ("TCS ...") keeps its space and its three dots
+    return re.sub(r"(?<!\.)\.\.(?!\.)", ".", out)
 
 
 _ISO_DAY = re.compile(r"(?<![\w/-])(20\d{2})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])(?![\w/-])")
