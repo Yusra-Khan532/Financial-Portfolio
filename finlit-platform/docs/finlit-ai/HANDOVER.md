@@ -22,7 +22,35 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
-## 26 Dec 2026, 21:30 UTC (03:00 IST 27 Dec): train 36A2 in test, matching by meaning measured (read first)
+## 27 Dec 2026, 00:55 UTC (06:25 IST): the 23 are live, the answer presentation system is the first priority (read first)
+
+Newer than the sections below where they differ.
+- **The owner's first priority (27 Dec):** how an answer is PRESENTED, "make a full system", so that FinLit AI can be compared with Multibagg. The
+  look is settled by a side-by-side test of both products ("we will have a comparing test with multibag"), not yet approved or refused. The plan:
+  `ANSWER-PRESENTATION.md`, the pattern `answer-look-sample.html`. ANSWER-FORMAT (#2732) makes the answer's data, A14 (claude/answer-draw) draws it,
+  B7 writes the words (claude/composer-words). Results first, then comparison, why it moved, should I buy, valuation, one concept.
+- **Test plan:** about ten questions asked of both on the same day through one browser-extension prompt, laptop and phone screenshots, scored for
+  correct, reason given, easy to read, tables, charts and sources; only once the owner can open the new answers on the site.
+- **Live:** ec26509 since 06:04 IST (train 35 and the search group's eight; the owner's "Yes, go first"). Main is 565abee8 (one document on top).
+  Jobs container on ec26509 since 00:46:51 UTC. Proven: the withdrawn bank figures are gone; the approved AI wording is on the Privacy page.
+- **Hold:** nothing else of ours before #2598 (price change; 21:30 IST proposed, not confirmed), with one exception: #2736.
+- **The red "Leaked secrets" check** is a false alarm from one closed branch (three measure names in a demo file). Our sessions can't delete a branch
+  (403). #2736 (5bab048e) records that one commit and file in .gitleaksignore; its check is green. It has to be on main before #2598, or #2598
+  doesn't deploy. A PR already open takes the line at its next push, not at a re-run.
+- **28 wrong figures from results filings are live** (LICI, CHOLAFIN, SAMMAANCAP and others; one more is unproven). A13 prepares the withdrawal on its
+  own, reader fixes after it. The owner is asked whether it may land this morning; without a yes it waits for #2598.
+- **Trains:** 36A4 (#2224, 922a11d5, 26 PRs) is all green and is the fallback. Train 37 (#2210) = main + #2598 + #2706, result by 20:20 IST. 36B is
+  built locally on #2598 with 36A4 and the newer approvals.
+- **#2706 is needed before Monday 09:15 IST.** The price provider's market-feed calls have answered 502 since about 25 Dec; C2 is finding out why.
+- **Approved, waiting:** #2714 8274907b, #2718 (one unseen set still to pass), #2722 f1ef65af, #2723 (conflicts, being merged), #2727 7fe530d2, #2728
+  3cf36c02, #2730 (one round later), #2731 5b98ca1f, #2735 7eeab762.
+- **Not approved:** #2734 (the company's stated reasons): 13 of 14 lines that must not come out did. It stays off until it fails closed.
+- **Both switches stay OFF** (own AI's better answers; the outside writer) until their unseen sets pass. The writer also needs the positive gate:
+  it runs only for a question recognised as describing.
+- **Knowledge Centre:** 14 of 199 past every check, none published.
+- **Closed on the owner's word:** TRAIN, TRAIN2, A3-even-2, A3 odd, CI speed.
+
+## 26 Dec 2026, 21:30 UTC (03:00 IST 27 Dec): train 36A2 in test, matching by meaning measured
 
 Newer than the two sections below where they differ.
 - **Live and main:** 6cb245d5; nothing merged. **The MERGE HOLD for #2598 stands** and the owner's answer is still awaited. Train 35 is green and
