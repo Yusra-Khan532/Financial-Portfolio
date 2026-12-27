@@ -384,3 +384,45 @@ def test_trd_17_its_own_faq_asked_word_for_word_makes_a_document_and_its_source_
     assert D.said(doc["blocks"][0]["text"], doc["cells"]).startswith("An option seller collects a premium")
     src = doc["blocks"][-1]["items"][0]["name"]
     assert src == f"FinLit Learn: Volatility spikes and option sellers \u203a Questions people ask \u203a {q}" and "&" not in src
+
+
+def test_a_fraction_and_a_range_are_one_figure():
+    """CBK-10 (B7, 27 Dec 2026): "1¾–2¼%" left its "1" typed."""
+    m = G._Made()
+    t = m.named("ECB staff estimate 1¾–2¼% nominal; an RBI Bulletin article puts India's real rate at 1.4–1.9%.", "s1", "24 Dec 2026")
+    assert D.typed_figure(t) is None and [c["value"] for c in m.cells.values()] == ["1¾–2¼%", "1.4–1.9%"]
+
+
+def test_a_cell_the_page_leaves_blank_says_so_and_a_piece_cut_off_is_left_out():
+    """TRD-17 (B7): the section table's own blank cell; ESG-03 and EDU-24: a non-lead piece cut with "…" fails no document."""
+    q = "Why do option sellers lose money in a sudden spike in volatility?"
+    a = "An option seller collects a premium and owes the option's payoff, so the seller loses when the option's price rises."
+    lead = {"role": "lead", "kind": "faq", "text": a, "qa": [{"q": q, "a": a}], "date": "24 Dec 2026",
+            "source": f"FinLit Learn: Volatility spikes and option sellers › Questions people ask › {q}", "link": "finlitventures.com/learn/v#faq"}
+    table = {"role": "context", "kind": "table", "text": "Why sellers lose", "date": "24 Dec 2026", "link": "finlitventures.com/learn/v#why",
+             "source": "FinLit Learn: Volatility spikes and option sellers › Why sellers lose",
+             "rows": [["Put sold on 4 Apr 2025", "Points", "Times premium"], ["Premium on 4 Apr 2025", "358", "1.0"], ["Next close", "1,002", "2.8"],
+                      ["Put price if volatility had not risen", "", "827"]]}
+    cut = {"role": "context", "kind": "fact", "text": "India VIX spikes in five years… ESG ratings in FinLit Not", "date": "24 Dec 2026",
+           "link": "finlitventures.com/learn/v#glance", "source": "FinLit Learn: Volatility spikes and option sellers › At a glance"}
+    doc = G.general(q, [lead, table, cut])
+    assert doc is not None and D.validate(doc) == []
+    rows = next(b for b in doc["blocks"] if b["kind"] == "table")["rows"]
+    assert rows[-1]["cells"]["a"] == {"blank": G.BLANK}
+    assert "ESG ratings" not in D.to_text(doc)
+
+
+def test_a_glossary_piece_whose_term_line_one_explains_or_the_answer_never_uses_is_left_out():
+    """MFD-04 and PFT-14 (B7): the Glossary's NAV under a line one that says what NAV is; a Glossary term the answer never names."""
+    q = "How is an EMI worked out?"
+    a = "An EMI (equated monthly instalment) is the same payment each month that pays off a loan with its interest over the loan's term."
+    lead = {"role": "lead", "kind": "faq", "text": a, "qa": [{"q": q, "a": a}], "date": "24 Dec 2026",
+            "source": f"FinLit Learn: Loans › Questions people ask › {q}", "link": "finlitventures.com/learn/loans#faq"}
+    emi = {"role": "meaning", "kind": "definition", "text": "An instalment of the same amount paid every month on a loan.", "date": "24 Dec 2026",
+           "source": "FinLit Glossary › EMI (equated monthly instalment)", "link": "finlitventures.com/glossary#emi"}
+    nav = {"role": "meaning", "kind": "definition", "text": "The value of one unit of a fund.", "date": "24 Dec 2026",
+           "source": "FinLit Glossary › NAV", "link": "finlitventures.com/glossary#nav"}
+    for extra in (emi, nav):
+        doc = G.general(q, [lead, extra])
+        assert doc is not None and not any(b["kind"] == "definition" for b in doc["blocks"])
+    assert not G._explained("tenure", "", a) and G._explained("EMI", "equated monthly instalment", a)

@@ -26,11 +26,13 @@ from .faqlead import (CLOSEST_QUESTION, _GENERAL, _STOP, _heading, _page, _pairs
 from .faqlead import straight as _straight
 
 LINE_ONE = 45                                    # words, as every document's line one
-LINE_ONE_WHOLE = 60                              # a first sentence with no clean cut stands whole up to this (the coordinator, 27 Dec 2026)
+LINE_ONE_WHOLE = 60
+BLANK = "Not given on the page"                              # a cell the page itself leaves blank (TRD-17's "Put price if volatility had not risen")                              # a first sentence with no clean cut stands whole up to this (the coordinator, 27 Dec 2026)
 SHORT = 6                                        # "Very." "Usually, yes." "No.": a first sentence this short is read with the next
 HOW_MOST = 110                                   # words in one "how to read it" block (answerdoc's limit)
 _SENT = re.compile(r"(?<=[.!?])\s+(?=[A-Z₹0-9\"'(])")
-_FIG = re.compile(r"[" + D.RUPEE + r"]?\d[\d,.]*\s?(?:%|crore|lakh|bn|billion|million|trillion)?(?![\w])")
+_FRAC = "¼½¾⅓⅔⅛⅜⅝⅞"                                 # "1¾–2¼%": a fraction is part of its figure, and a range is one figure
+_FIG = re.compile(r"[" + D.RUPEE + r"]?\d[\d,.]*[" + _FRAC + r"]?(?:[–-]\d[\d,.]*[" + _FRAC + r"]?)?\s?(?:%|crore|lakh|bn|billion|million|trillion)?(?![\w])")
 _HOST = re.compile(r"^(?:https?://)?(?:www\.)?finlitventures\.com", re.I)
 
 
@@ -226,11 +228,14 @@ def _table(piece: Dict[str, Any], made: _Made, sid: str) -> Optional[Dict[str, A
     if not str(piece.get("date") or "").strip() or len(rows) < 3 or len({len(r) for r in rows}) != 1 or not 2 <= len(rows[0]) <= 5:
         return None                                              # a table carries its date, or is not shown
     head, body = rows[0], rows[1:1 + TABLE_ROWS]
+    if not all(str(h).strip() for h in head):
+        return None                                              # a column with no name: the page leaves such a table out, and so do we
     keys = ["name"] + [chr(ord("a") + i) for i in range(len(head) - 1)]
     date = str(piece.get("date") or "")
     return {"kind": "table", "title": made.named(_whose(piece), sid, date),
             "columns": [{"key": k, "label": str(h).strip(), "type": "text", "priority": i + 1} for i, (k, h) in enumerate(zip(keys, head))],
-            "rows": [{"good": "none", "cells": {k: {"text": made.named(str(v), sid, date)} for k, v in zip(keys, r)}} for r in body],
+            "rows": [{"good": "none", "cells": {k: ({"text": made.named(str(v), sid, date)} if str(v).strip() else {"blank": BLANK})
+                                                for k, v in zip(keys, r)}} for r in body],
             "sources": [sid], **({"note": made.count(len(rows) - 1 - TABLE_ROWS, sid, date) + (" more row on the page" if len(rows) - 1 - TABLE_ROWS == 1 else
                                                                                        " more rows on the page")} if len(rows) - 1 > TABLE_ROWS else {})}
 
@@ -315,14 +320,33 @@ def _with_subject(line: str, asked: str) -> str:
     return subject[:1].upper() + subject[1:] + " " + m.group(1) + " " + line
 
 
+def _explained(term: str, other: str, text: str) -> bool:
+    """Whether the words above already say what the term is: the term, or its other name in brackets, followed by is / are / means / stands
+    for, or with the other name beside it ("NAV (net asset value)", "an EMI, the equal monthly instalment")."""
+    for t in [x for x in (term, other) if x]:
+        if re.search(r"\b" + re.escape(t) + r"\b(?:\s*\([^)]{2,60}\))?(?:,\s*(?:or|the|a|an)\b[^,.;]{2,60},?)?\s+(?:is|are|means|stands for|refers to)\b",
+                     text, re.I):
+            return True
+        if term and other and re.search(re.escape(term) + r"\s*\(\s*" + re.escape(other) + r"\s*\)|" + re.escape(other) + r"\s*\(\s*" + re.escape(term)
+                                        + r"\s*\)", text, re.I):
+            return True
+    return False
+
+
 def _repeats(p: Dict[str, Any], said: str, question: str, lead: Dict[str, Any]) -> bool:
-    """A definition that adds nothing (the coordinator, 27 Dec 2026): its term is the one the asked FAQ already answers, or half its words are
-    said above already."""
-    term = re.sub(r"\s*\([^)]*\)", "", _heading(p.get("source") or "")).strip().lower()
-    if lead.get("kind") == "faq" and term and term in question.lower():
+    """A definition left out (the coordinator, 27 Dec 2026): a Glossary piece whose term the words above already explain, or that the answer
+    never uses; any definition every one of whose own words stands above already (with words of its own left, it may be the only place the term is explained)."""
+    heading = _heading(p.get("source") or "")
+    other = (re.findall(r"\(([^)]{2,60})\)", heading) or [""])[0].strip()
+    term = re.sub(r"\s*\([^)]*\)", "", heading).strip()
+    glossary = _shown_name(p.get("source")).startswith("FinLit Glossary")
+    if term and glossary and (_explained(term, other, said) or not re.search(r"\b(?:" + "|".join(re.escape(x) for x in (term, other) if x) + r")\b", said, re.I)):
         return True
     own = _stems(_plain(p)) - _GENERAL
-    return bool(own) and len(own & _stems(said)) >= 0.5 * len(own)
+    return bool(own) and own <= _stems(said)
+
+
+_CUT_OFF = re.compile(r"\u2026|\.\.\.|\bNot\s*$")
 
 
 def _new_figures(sentences: Sequence[str], said: str) -> List[str]:
@@ -378,7 +402,8 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
         wsid = made.source(worked[1]) if worked[1] is not None else sid
         blocks.append({"kind": "definition", "term": "How it's worked out", "text": made.named(formula, wsid or sid, str(lead.get("date") or "")),
                        "source": wsid or sid})
-    others = [p for p in pieces if p is not lead and p.get("kind") != "faq"]       # another question's pair never stands as a block
+    others = [p for p in pieces if p is not lead and p.get("kind") != "faq"       # another question's pair never stands as a block, and a
+              and not _CUT_OFF.search(str(p.get("text") or ""))]                    # piece cut off in the middle is left out, not the document
     if worked is not None and worked[1] is not None:
         others = [p for p in others if p is not worked[1]]
     said_above = " ".join([line, *rest])

@@ -234,7 +234,9 @@ def test_an_faq_is_answered_straight_only_when_it_asks_the_same_point_and_never_
 
 def test_what_the_rule_finds_as_measured_on_27_dec_2026():
     got = {pid: G.faq_lead(asked, _piece(page, pairs))[0] for pid, _, page, asked, pairs in LABELLED + FRESH}
-    assert sorted(p for p, h in got.items() if h == "straight") == ["BND-01", "CBK-01", "F08", "F13", "MKT-17", "XIM-03"]
+    # the coordinator's one-sided class (27 Dec 2026): BND-01 (government), CBK-01 (RBI, last change) and XIM-03 (as a share) ask a word their
+    # FAQ's question and answer do not carry, so they open with the closest question, the safe form
+    assert sorted(p for p, h in got.items() if h == "straight") == ["F08", "F13", "MKT-17"]
     assert sorted(p for p, h in got.items() if h == "off") == ["F07", "F11", "F20"]   # another company's FAQ is the caller's (B7's company_faq_lead)
 
 
@@ -242,7 +244,7 @@ def test_india_is_never_answered_by_the_world():
     assert not G.strict_match("How fast is India growing?", "How fast is the world growing?") or not G.straight(
         "How fast is India growing?", "How fast is the world growing?")
     assert G.straight("What is India's current account deficit as a share of GDP?", "What is India's current account deficit?",
-                       "$19.2 bn, 2.0% of GDP, in Jul–Sep 2026.")
+                       "$19.2 bn, a 2.0% share of GDP, in Jul–Sep 2026.")                        # India and India: straight
 
 
 def test_a_source_s_levels_are_read_whether_split_by_the_angle_quote_or_an_escaped_one_and_a_title_may_hold_a_colon():
@@ -314,3 +316,32 @@ def test_the_nearest_pair_is_the_one_naming_the_question_s_own_acronym():
              ("Did SIPs fall?", "No: ₹31,965 Cr, up 8.6% from a year earlier.")]
     how, pair = G.faq_lead("How much money came into equity mutual funds through SIPs last month?", _piece("Mutual fund flows", pairs))
     assert how == "closest_question" and pair["q"] == "Did SIPs fall?"
+
+
+MORE_SWAPS = [   # the coordinator's three classes (27 Dec 2026) and OWN-AI's IT case
+    ("What does a high P/E mean?", "What does a high P/B mean?"),
+    ("What is the limit for 80C?", "What is the limit for 80D?"),
+    ("When is TDS not deducted?", "When is TDS deducted?"),
+    ("Which fertilizer companies grew fastest?", "Which IT companies grew fastest?"),
+    ("When does T+1 settlement apply?", "When does T+2 settlement apply?"),
+]
+
+
+@pytest.mark.parametrize("asked,held", MORE_SWAPS)
+def test_a_short_name_or_a_not_on_one_side_is_never_straight_either_way_round(asked, held):
+    for a, h in ((asked, held), (held, asked)):
+        how, pair = G.faq_lead(a, _piece("X", [(h, "An answer.")]))
+        assert how == "closest_question" and pair["q"] == h
+
+
+@pytest.mark.parametrize("asked,held,answer", [
+    ("What is a preference share?", "What is a share?", "A share is a unit of a company's ownership."),
+    ("What is margin funding?", "What is margin?", "Margin is the money a trader puts down to take a position."),
+    ("What is a bond ladder?", "What is a bond?", "A bond is a loan to a company or a government."),
+    ("What happens when a stock is sold short?", "What happens when a stock is sold?", "The seller is paid on T+1."),
+])
+def test_an_asked_word_the_faq_question_lacks_must_stand_in_its_answer(asked, held, answer):
+    how, _ = G.faq_lead(asked, _piece("X", [(held, answer)]))
+    assert how == "closest_question"
+    said = answer + " A preference share, margin funding, a bond ladder and a short sale are explained here too."
+    assert G.straight(asked, held, said)                                       # the answer speaks of it: straight
