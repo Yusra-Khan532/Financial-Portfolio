@@ -9,7 +9,7 @@ of 27 Dec 2026). Where both were right on different bases, each place now names 
   income 54.64, total income 43,001.55, Rs crore), not a figure FinLit's data cannot explain.
 - Varun Beverages: its Rs 6,607.6 Cr is revenue net of excise duty; FinLit's Rs 6,816 Cr is before it (results of 30 Oct 2026).
 - D.B. Corp: its Rs 614 Cr equals FinLit's total income for the quarter (revenue from operations Rs 581 Cr plus other income Rs 33 Cr in
-  FinLit's data; FinLit holds no copy of its results filing).
+  FinLit's data; its results filing of 15 Oct 2026 is listed but hasn't been read by FinLit yet).
 """
 from __future__ import annotations
 
@@ -55,7 +55,7 @@ def test_varun_beverages_reported_revenue_is_named_as_net_of_excise():
 
 
 def test_db_corps_reported_revenue_is_named_as_total_income():
-    # FinLit holds no D.B. Corp results filing; FinLit's own data give revenue from operations Rs 581 Cr plus other income Rs 33 Cr = Rs 614 Cr
+    # D.B. Corp's results filing of 15 Oct 2026 hasn't been read by FinLit yet; FinLit's own data give revenue from operations Rs 581 Cr plus other income Rs 33 Cr = Rs 614 Cr
     t = _text("A-B-media-entertainment-publication--media--print-media")
     assert "₹614 Cr (−3.3%), the company's figure, which equals FinLit's total income for the quarter" in t
     assert "reported revenue of ₹614 Cr (its own figure, equal to FinLit's total income including other income)" in t
