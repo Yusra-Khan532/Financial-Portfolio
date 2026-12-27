@@ -263,7 +263,7 @@ def test_the_reported_line_only_where_nothing_found_speaks_of_the_subject():
     assert D.said(G.honest(q, [])["blocks"][0]["text"], {}) == "FinLit doesn't hold an answer to this question."      # the feed route
     ask = ladder.value_ask(q)
     lines = ladder.value_lines(ask, None, ladder._value_learn())
-    assert lines[0].startswith("- The Nifty 50's P/E was 20.82 on 22 Dec 2026") and "not 10" in lines[1]               # what it holds leads
+    assert lines[0].startswith("- The Nifty 50's P/E was 20.82 on 22 Dec 2026") and "not 10" in lines[0]               # what it holds leads; the reach in line one (run 6)
     page = [{"to": "/learn/sectors/materials/cement", "label": "FinLit Learn: Cement"}]
     q2 = "How quickly do repo rate cuts reach home-loan and deposit rates?"
     assert D.said(G.honest(q2, page)["blocks"][0]["text"], {}) == "FinLit doesn't hold an answer to this question."   # a page found
@@ -286,7 +286,8 @@ async def test_the_nifty_pe_leads_from_the_feed_even_when_the_route_cannot_be_re
     got = await ladder.no_model(GW(), "What is the Nifty's P/E now, and how does it compare with its 10-year average?",
                                 intro=ladder.DATA_INTRO_NO_MODEL)
     assert got["rung"] == "data" and got["text"].startswith("The Nifty 50's P/E was 20.82 on 22 Dec 2026")   # no dash: the ruling of 19:18
-    assert "keeps five years of this history, not 10" in got["text"]
+    line_one = got["text"].split("\n")[0]
+    assert "FinLit holds five years of this history, not 10, so no 10-year average is given." in line_one   # run 6: in line one
 
 
 @pytest.mark.parametrize("q", ["Which sectors led and lagged this week?", "Which sectors are gaining relative strength against the Nifty?"])
@@ -394,3 +395,31 @@ def test_a_long_answer_is_cut_but_its_frame_never():
     line = ladder.piece_lines([p], "Is my bank deposit insured, and up to how much?")[0]
     assert 'FinLit answers this as: "How much of my bank deposit is insured in India?" (FinLit Learn:' in line
     assert line.count("FinLit answers this as") == 1 and "in…" not in line
+
+
+def test_this_weeks_sector_question_says_the_week_is_held():
+    # run 6 (the coordinator, 19:37, d): MKT-14 asks "this week"; the Rotation page ranks each week with the places moved on the week
+    line = D.to_text(G.honest("Which sectors led and lagged this week?", [])).split("\n")[0]
+    assert "places each moved on the week" in line and "doesn't hold" not in line
+
+
+@pytest.mark.parametrize("raw,said", [
+    ("FinLit doesn't hold factor exposures (value.", "FinLit doesn't hold factor exposures."),            # PRT-14: a bracket cut open
+    ("A ratio (e.g. P/E) rose.", "A ratio (e.g. P/E) rose."),                                            # a closed bracket stays
+    ("Banks › Growth drivers · 2026-12-17, finlitventures.com/x", "Banks › Growth drivers · 17 Dec 2026, finlitventures.com/x"),
+    ("this week (2026-12-28 to 2027-01-03)", "this week (28 Dec 2026 to 3 Jan 2027)"),                    # NEW-12: no ISO date
+    ("finlitventures.com/data/2026-12-28.csv", "finlitventures.com/data/2026-12-28.csv"),                # a link's own date is the link's
+])
+def test_member_lines_close_their_brackets_and_write_dates_in_words(raw, said):
+    assert G.member_words(raw) == said
+
+
+def test_an_answer_first_faq_that_holds_its_first_sentence_answers():
+    # XIM-13 (run 6): a later "does not hold the rate" in an answer-first FAQ line says only what it leaves out; its first sentence answers
+    from finlit.ask import explain
+    held = ('The India–US interim trade agreement of 7 Feb 2026 lowered US tariffs on Indian goods. FinLit\'s file does not hold the rate. '
+            'FinLit answers this as: "What tariff does the US charge on Indian garments now?" (FinLit Learn: Garments › Questions people ask '
+            '› What tariff does the US charge on Indian garments now? · 27 Dec 2026, x)')
+    assert explain._faq_holds(held)
+    assert not explain._faq_holds("FinLit holds no official list of them. (FinLit Learn: China › Questions people ask › Q? · 27 Dec 2026, x)")
+    assert not explain._faq_holds("FinLit holds no rate. (FinLit Learn: Garments › Growth drivers · 27 Dec 2026, x)")   # no FAQ: unchanged

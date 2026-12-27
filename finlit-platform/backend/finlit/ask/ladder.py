@@ -3252,8 +3252,12 @@ def value_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], learn: Opti
                        f"finlitventures.com{learn[1]}).")
     if not out:
         return [f"- FinLit could not read the {ask['name']}'s valuation right now, so no P/E is given; nothing is guessed. Ask again in a few minutes."]
-    if ask.get("long"):
-        out.append(f"- FinLit's index feed keeps five years of this history, not {ask['long']}; no {ask['long']}-year average is given.")
+    if ask.get("long"):        # run 6 (MKT-07): line one itself says the reach held, in plain words, never a later part alone
+        held = f"FinLit holds five years of this history, not {ask['long']}, so no {ask['long']}-year average is given"
+        if "; over the five years FinLit holds, its median" in out[0]:
+            out[0] = out[0].replace("; over the five years FinLit holds, its median", f"; {held}. Over those five years its median", 1)
+        else:
+            out[0] = f"{out[0]} {held[0].upper()}{held[1:]}."
     return out
 
 

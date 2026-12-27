@@ -62,9 +62,9 @@ def _faq_holds(body: str) -> bool:
     """A Learn FAQ written for a question whose answer opens with what FinLit holds: a later "FinLit holds no RBI text on ..." in it says
     only what the answer leaves out (WRITER, the coordinator's 21 bare "From FinLit Learn:" replies, 27 Dec 2026: ALT-11, CBK-17, ...)."""
     m = _WRITTEN_FAQ.match(body)
-    if not m:
+    if not m and not _FAQ_CITE.search(body):        # XIM-13 (run 6): an answer-first FAQ line, read off its cite, is read the same way
         return False
-    first = re.split(r"(?<=[.;])\s", body[m.end():].strip(), maxsplit=1)[0]
+    first = re.split(r"(?<=[.;])\s", body[m.end():].strip() if m else body.strip(), maxsplit=1)[0]
     return bool(first) and not _NOT_HELD.search(first)
 
 

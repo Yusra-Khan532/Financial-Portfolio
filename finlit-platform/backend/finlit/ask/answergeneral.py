@@ -1506,8 +1506,36 @@ def member_words(text: str) -> str:
         return f"FinLit has no current {named}" + ("" if _RATE_WORD.search(label) else " price")
     out = _SCREEN_NONE.sub(none, text)
     out = _GUESSED.sub(lambda m: "." if m.group(0).endswith(".") and not m.group(0).lstrip().startswith("Nothing") else "", out)
+    out = _ISO_DAY.sub(_day_words, out)                       # run 6 (NEW-12): "28 Dec 2026", never "2026-12-28", in any member line
+    out = "\n".join(_whole_brackets(x) for x in out.split("\n"))
     out = re.sub(r" {2,}", " ", out)
     return re.sub(r" (?=[.,;)])", "", out).replace("..", ".")
+
+
+_ISO_DAY = re.compile(r"(?<![\w/-])(20\d{2})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])(?![\w/-])")
+_MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+
+def _day_words(m: "re.Match[str]") -> str:
+    return f"{int(m.group(3))} {_MONTHS[int(m.group(2)) - 1]} {m.group(1)}"
+
+
+def _whole_brackets(line: str) -> str:
+    """A bracket opened and not closed before its sentence ends is dropped whole (run 6, PRT-14: "FinLit doesn't hold factor exposures
+    (value." -> "FinLit doesn't hold factor exposures."); a closed bracket, or one closed later in the line, stays. Pure: tested."""
+    out, i = line, 0
+    while True:
+        at = out.find("(", i)
+        if at < 0:
+            return out
+        close = out.find(")", at)
+        stop = next((k for k in range(at, len(out)) if out[k] == "." and (k + 1 == len(out) or out[k + 1] in " \n")
+                     and not re.search(r"\b(?:e\.g|i\.e|etc|vs|no|Rs|approx)$", out[at:k], re.I)), -1)
+        if stop >= 0 and (close < 0 or close > stop) and "(" not in out[at + 1:stop]:
+            out = out[:at].rstrip() + out[stop:]
+            i = at
+        else:
+            i = at + 1
 
 
 def no_pack(doc: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
@@ -1818,7 +1846,8 @@ _PAGE_HOLDS = (
     # the coordinator (27 Dec 2026, 17:48, point 1): MKT-14 and MKT-16 were "not held", though Sector Pulse shows each NSE sector's moves and
     # state, and its Sector Rotation view which industries lead the market and which lag; on the Gold and Platinum plans
     ("sector_map", r"\b(?:which|what) (?:nse |indian )?sectors?\b[^?]{0,40}\b(?:led|lagg?(?:ed|ing)|leaders?|laggards?|best|worst)\b",   # MKT-14
-     "Which industries lead the market, which lag, and which are changing places are", "Sector Rotation",
+     # run 6 (the coordinator, 19:37, d): "this week" is held: the page ranks each week and shows the places each group moved on the week
+     "Which industries lead the market and which lag, ranked each week with the places each moved on the week, are", "Sector Rotation",
      "/sectors/rotation", "Gold and Platinum plans"),
     ("sector_map", r"\bsectors?\b[^?]{0,40}\b(?:relative strength|outperform\w*|underperform\w*|beat(?:ing)?)\b[^?]{0,30}\b(?:nifty|market|index)\b",
      "Which industries lead and lag the average industry group are", "Sector Rotation",   # MKT-16: the page's yardstick, never the Nifty
