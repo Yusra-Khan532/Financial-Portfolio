@@ -66,8 +66,8 @@ async def test_q21_the_five_largest_banks_one_row_each_and_one_sentence_on_the_d
     assert lines[3] == "| HDFC Bank Ltd | 39.40% | down 8.99 pts | 43.63% | up 7.37 pts |"
     assert lines[6].split(" | ")[2] == "unchanged"
     direction = next(l for l in lines if l.startswith("- Over the year"))
-    assert direction == ("- Over the year to Sep 2026, foreign institutions' share fell in 3 of the 5 shown and rose in 1; domestic institutions' "
-                         "share rose in 4 and fell in 1. [FinLit shareholding pattern]")
+    assert direction == ("- Over the year to Sep 2026, foreign institutions' share fell in three of the five shown, rose in one and was unchanged "
+                         "in one; domestic institutions' share rose in four and fell in one. [FinLit shareholding pattern]")
     mf = next(l for l in lines if "Mutual funds" in l)
     assert mf.startswith("- Mutual funds are part of the domestic institutions") and "on their own" in mf
     assert c["kind"] == "group_holders" and len(c["pages"]) == 3
@@ -78,7 +78,7 @@ async def test_a_company_whose_pattern_is_not_read_is_named_and_the_rest_stand()
     c = await GH.group_holders_card(_gw(own), Conn(), Q21)
     assert "| State Bank of India |" not in c["text"] and "Not shown: State Bank of India (its shareholding pattern was not read)." in c["text"]
     assert c["text"].startswith("Foreign and domestic institutions in the 5 largest banks")     # the five chosen, never "the 4 largest"
-    assert "fell in 2 of the 4 shown and rose in 1" in c["text"]                          # HDFC and ICICI down, Kotak unchanged, Axis up
+    assert "fell in two of the four shown, rose in one and was unchanged in one" in c["text"]                          # HDFC and ICICI down, Kotak unchanged, Axis up
 
 
 async def test_fewer_than_two_patterns_is_no_card():
@@ -160,4 +160,13 @@ async def test_a_company_whose_heads_changed_is_shown_but_its_year_is_not_counte
     assert ("- ICICI Bank Ltd: in Mar 2026 its shareholding pattern moved holders between heads for one quarter (foreign institutions down 9.38 "
             "points, retail and others up 16.22, reversed the next quarter), so its change in the year is not like for like. "
             "[FinLit shareholding pattern]") in lines
-    assert "fell in 2 of the 4 like for like and rose in 1" in c["text"]          # HDFC, SBI down, Kotak unchanged, Axis up: ICICI not counted
+    assert "fell in two of the four like for like, rose in one and was unchanged in one" in c["text"]          # HDFC, SBI down, Kotak unchanged, Axis up: ICICI not counted
+
+
+def test_the_direction_reads_all_and_none_in_words():
+    assert GH.direction("Sep 2026", [-8.99, -5.10, -0.73], [7.37, 6.53, 1.66], 3, True) == (
+        "- Over the year to Sep 2026, foreign institutions' share fell in all three like for like; domestic institutions' share rose in all three. "
+        "[FinLit shareholding pattern]")
+    assert GH.direction("Sep 2026", [-1.0, 0.0, 0.8], [2.4, 0.6, -0.4], 3, False) == (
+        "- Over the year to Sep 2026, foreign institutions' share fell in one of the three shown, rose in one and was unchanged in one; domestic "
+        "institutions' share rose in two and fell in one. [FinLit shareholding pattern]")

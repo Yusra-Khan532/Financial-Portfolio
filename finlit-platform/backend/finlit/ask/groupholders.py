@@ -70,6 +70,28 @@ def _latest(own: Any, key: str) -> Optional[Dict[str, Any]]:
     return None
 
 
+WORDS = {0: "none", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
+
+
+def direction(as_of: str, fii: List[float], dii: List[float], n: int, some_left_out: bool) -> str:
+    """One sentence on how the holdings moved over the year, in words ("fell in all three", "rose in one and was unchanged in one"). Pure: tested."""
+    def moved(vals: List[float], first: str, second: str, of: str) -> str:
+        a = sum(1 for d in vals if (d <= -0.005 if first == "fell" else d >= 0.005))
+        b = sum(1 for d in vals if (d >= 0.005 if first == "fell" else d <= -0.005))
+        same = len(vals) - a - b
+        if a == len(vals):
+            return f"{first} in all {WORDS.get(a, a)}{of}"
+        if b == len(vals):
+            return f"{second} in all {WORDS.get(b, b)}{of}"
+        parts = [f"{first} in {WORDS.get(a, a)}{' of the ' + WORDS.get(len(vals), str(len(vals))) + of if of else ''}"] if a else []
+        parts += [f"{second} in {WORDS.get(b, b)}"] if b else []
+        parts += [f"was unchanged in {WORDS.get(same, same)}"] if same else []
+        return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + f" and {parts[-1]}"
+    of = " like for like" if some_left_out else " shown"
+    return (f"- Over the year to {as_of}, foreign institutions' share {moved(fii, 'fell', 'rose', of)}; domestic institutions' share "
+            f"{moved(dii, 'rose', 'fell', '')}. [FinLit shareholding pattern]")
+
+
 async def group_holders_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]]:
     """The card, or None (not this ask, no group members with a market value, or fewer than two patterns read)."""
     if conn is None or not asks_group_holders(question):
@@ -128,17 +150,10 @@ async def group_holders_card(gw: Any, conn: Any, question: str) -> Optional[Dict
     if gone:
         lines.append(f"Not shown: {', '.join(gone)} (its shareholding pattern was not read).")
 
-    def counts(key: str) -> str:
-        up = sum(1 for d in moves[key] if d >= 0.005)
-        down = sum(1 for d in moves[key] if d <= -0.005)
-        return up, down
-    fu, fd = counts("fii")
-    du, dd = counts("dii")
     lines += changed
     counted = len(held) - len(changed)
     if counted >= 1:
-        lines.append(f"- Over the year to {as_of}, foreign institutions' share fell in {fd} of the {counted} {'like for like' if changed else 'shown'} "
-                     f"and rose in {fu}; domestic institutions' share rose in {du} and fell in {dd}. [FinLit shareholding pattern]")
+        lines.append(direction(as_of, moves["fii"], moves["dii"], counted, bool(changed)))
     if re.search(r"\b(?:mutual funds?|mfs?)\b", q):
         lines.append("- Mutual funds are part of the domestic institutions; the shareholding pattern FinLit holds does not show them on their own. "
                      "[FinLit shareholding pattern]")
