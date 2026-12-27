@@ -1,22 +1,20 @@
-# RESULTS-READER: where it stands (27 Dec 2026, about 12:30Z)
+# RESULTS-READER: where it stands (27 Dec 2026, about 10:35Z)
 
-Owns the company facts answers (the coordinator, 27 Dec). Running in the background: the separation-line scan of ITC Hotels' stored deck.
+Owns the company facts answers (the coordinator, 27 Dec). Stopped: the list is finished. Nothing running, no further runs or reads.
 
-## Pushed, waiting
-- **#2852** company facts (draft, base `claude/answer-format`): final head a870eb50. Approved on 179d014c; the cap is now in (the ten largest
-  by market value plus the company asked about, at most eleven reads, a member without the year left out and named, never below four).
-  Waits for green CI. When #2847 lands first: keep both hooks in answersend.build, facts first.
-- **#2859** fund answer (draft, base `claude/answer-format`, carries on from #2850): head b789246c. The 27 Dec review points 1 to 4 are done.
-  Every fund question of the bank is pinned in a test (8 documents on a fund page, 3 on an ETF page). Samples: `docs/finlit-ai/answer-doc/fund/`.
-- **#2860** bank ratios (draft, base `claude/923-answer-facts`): head 45dcfe8e. BNK-06 (NPA and PCR), BNK-08 (CASA), BNK-09 (CRAR and
-  common equity tier one, no exemption needed). BNK-07 is answered by the existing comparison.
-- **#2849** week ahead: passed to TRAIN3 by the coordinator.
+## Approved (the coordinator, 27 Dec), landing order
+1. #2732 (ANSWER-FORMAT's answer contract, `claude/answer-format`)
+2. #2847 (A12b's management answer)
+3. **#2852** company facts: `claude/923-answer-facts` at a870eb50b. On #2847 landing first: keep both hooks in answersend.build, facts first.
+4. **#2860** bank ratios BNK-06/08/09: `claude/923-bank-ratios-answer` at 45dcfe8e (base `claude/923-answer-facts`).
+5. **#2859** fund answer (carries on from #2850): `claude/923-fund-answer` at 4461b81c0. Samples: `docs/finlit-ai/answer-doc/fund/`.
 
-## Waiting on the coordinator
-- OWN-16's wording (not in the bank, the docs or task #923).
-- Separation lines: ITC Hotels is being read from FinLit's stored copy. Siemens Energy India and Kwality Wall's have no stored link in the
-  repo, so I asked for one index read each, or their filing ids.
+## Handed over
+- Separation lines (Siemens Energy India, Kwality Wall's; ITC Hotels none found) are with ANSWER-FORMAT. Kwality Wall's listed on 16 Feb 2026,
+  not on the demerger date (1 Dec 2025).
+- #2849 week ahead: with TRAIN3.
 
-## Next
-1. Separation lines to the coordinator (page, date, link); ANSWER-FORMAT adds them on top. 2. OWN-16 once its wording comes.
-3. #923 lender ratios wait on #2752 (`claude/923-lender-ratios` f77d5c63; the pinned `claude/923-lender-owner-run` stays).
+## When woken
+- Merge main into the branches above once #2732 lands, in the landing order.
+- OWN-16 only if ANSWER-FORMAT sends its wording.
+- #923 lender ratios still wait on #2752 (`claude/923-lender-ratios` f77d5c63; the pinned `claude/923-lender-owner-run` stays untouched).
