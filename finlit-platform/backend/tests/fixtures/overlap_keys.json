@@ -1,0 +1,14 @@
+{
+  "about": "27 Dec 2026: one stock-matching rule for fund overlap, tested on both sides: backend/finlit/mfportfolio/spread.py stock_key (My mutual funds) and frontend/src/lib/fundOverlap.ts stockKey (the compare page). key null = not a stock. FUND is the fund code the line belongs to.",
+  "fund": 111,
+  "cases": [
+    {"why": "Indian ordinary share: keyed by issuer", "h": {"name": "Bharti Airtel Limited", "isin": "INE397D01024", "assetClass": "equity", "pct": 4.1}, "key": "IN:397D"},
+    {"why": "its partly paid share: the same issuer, one stock", "h": {"name": "Bharti Airtel Limited (Partly Paid)", "isin": "IN9397D01014", "assetClass": "equity", "pct": 0.6}, "key": "IN:397D"},
+    {"why": "share listed abroad: its own ISIN", "h": {"name": "Alphabet Inc A", "isin": "US02079K3059", "assetClass": "equity", "pct": 2.0}, "key": "US02079K3059"},
+    {"why": "no ISIN: never matched by name, stays the fund's own", "h": {"name": "HDFC Bank Limited", "isin": null, "assetClass": "equity", "pct": 1.0}, "key": "noisin:111:hdfc bank limited"},
+    {"why": "a derivative among the shares: not a stock", "h": {"name": "Nifty 50 Index Futures", "isin": null, "assetClass": "equity", "pct": -2.0}, "key": null},
+    {"why": "a company's bond filed as a share: not a stock", "h": {"name": "HDFC Bank NCD", "isin": "INE040A08AB1", "assetClass": "equity", "pct": 0.5}, "key": null},
+    {"why": "cash: not a stock", "h": {"name": "TREPS", "isin": null, "assetClass": "cash", "pct": 5.0}, "key": null},
+    {"why": "debt: not a stock", "h": {"name": "7.18% GOI 2033", "isin": "IN0020230085", "assetClass": "debt", "pct": 3.0}, "key": null}
+  ]
+}

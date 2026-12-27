@@ -62,6 +62,23 @@ def by_isin(holdings: Optional[List[Dict[str, Any]]]) -> Tuple[Optional[List[Dic
     return out, unmatched
 
 
+def stock_key(h: Dict[str, Any], fund_code: Any) -> Optional[str]:
+    """27 Dec 2026 (the coordinator): one matching rule for overlap on both pages, the compare page's (frontend/src/lib/fundOverlap.ts stockKey; both
+    are tested on tests/fixtures/overlap_keys.json). A share line is matched by its issuer: an Indian ordinary or partly paid share (IN + E or 9 +
+    4-character issuer + 01) is keyed "IN:<issuer>", so Bharti Airtel's fully paid INE397D01024 and partly paid IN9397D01014 are one stock; a share
+    listed abroad by its own ISIN. A line with no usable ISIN is never matched by name: it stays the fund's own. A derivative line, a non-equity line
+    and an Indian ISIN that is not a share (bond, paper, preference, fund unit) are not stocks (None). Pure: tested."""
+    from ..disclosure_parsers.model import DERIVATIVE
+    if h.get("assetClass") != "equity" or DERIVATIVE.search(h.get("name") or ""):
+        return None
+    isin = (h.get("isin") or "").strip().upper()
+    if re.fullmatch(r"[A-Z]{2}[A-Z0-9]{9}\d", isin):
+        if isin.startswith("IN"):
+            return "IN:" + isin[3:7] if isin[2] in "E9" and isin[7:9] == "01" else None
+        return isin
+    return f"noisin:{fund_code}:{(h.get('name') or '').strip().lower()}"
+
+
 def master_names(funds: List[Dict[str, Any]], names: Dict[str, str]) -> int:
     """Task #389 (fault 10): every holding line with an ISIN the listed-company master knows (disclosure_isin -> companies) takes the master's name
     ("EQ - BHARTI AIRTEL LTD." and "ITC LTD" arrive as the fund files wrote them, some cut short: "EQ - ADANI PORTS AND SPECIAL ECONO"); the fund file's
@@ -227,8 +244,8 @@ def spread(funds: List[Dict[str, Any]], size_of: Callable[[Optional[str], Option
     def eq_map(f):
         m: Dict[str, float] = {}
         for h in f["holdings"]:
-            if h.get("assetClass") == "equity":
-                k = h.get("isin") or h.get("name")
+            k = stock_key(h, f["code"])
+            if k is not None and isinstance(h.get("pct"), (int, float)) and h["pct"] > 0:   # a short leg or a negative line is not a holding
                 m[k] = m.get(k, 0.0) + h["pct"]
         return m
 
