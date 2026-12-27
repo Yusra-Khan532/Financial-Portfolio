@@ -292,6 +292,8 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                 else await member_rows(pool, limit, only))
         qs = [(r["id"], r["question"], None, [], []) for r in rows]
         by_id = {r["id"]: r for r in rows}
+        from . import companies
+        await companies.ensure(pool)        # the company finder for the lead rules (leadcheck: another company), as the serve path reads names
         from . import engine as engines
         cfg = await engines.setting(pool)
         grader, o_model = bankcheck.grader_for(engine, engines.keys(st)), engines.openai_model(st, cfg)
@@ -307,6 +309,7 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                 got = await ask_one(http, {"question": question, "variant": style, "check": True, "engine": engine, **({"cards": True} if cards else {})})
                 seconds = round(time.monotonic() - started, 1)
                 info = ((got.get("done") or {}).get("check") or {})
+                got["doc"] = got.get("doc") or answershape.doc_of(got.get("done"))     # the doc event, or a document carried in done
                 if got.get("doc"):      # an answer document is graded from its blocks, on the same points as a text (answershape.doc_text)
                     info = {**info, "doc": got["doc"]}
                 graded_text = answershape.doc_text(got["doc"], answershape.followups_of(info)) if got.get("doc") else got["text"]

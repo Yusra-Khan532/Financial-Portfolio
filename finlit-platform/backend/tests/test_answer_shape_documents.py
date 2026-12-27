@@ -391,3 +391,114 @@ def test_the_closest_question_offered_is_read_whole_when_it_quotes_a_name():
     assert L.closest_offered(t) == 'Is the "China plus one" shift helping Indian specialty chemical makers?'
     assert L.closest_offered('The closest question FinLit answers is: "How fast is China growing?" 4.5% a year.') == "How fast is China growing?"
     assert L.closest_offered("FinLit's net profit rose.") is None
+
+
+# ---- the coordinator's second read (27 Dec 2026): another company by the finder, every part asked, line one holds the asked thing
+_INDEX = [["TMPV", "Tata Motors Passenger Vehicles Ltd"], ["TMCV", "Tata Motors Commercial Vehicles Ltd"], ["BAJFINANCE", "Bajaj Finance Ltd"],
+          ["BAJAJFINSV", "Bajaj Finserv Ltd"], ["HDFCBANK", "HDFC Bank Ltd"], ["HDFCLIFE", "HDFC Life Insurance Company Ltd"],
+          ["ADANIPOWER", "Adani Power Ltd"], ["ADANIGREEN", "Adani Green Energy Ltd"], ["TITAN", "Titan Company Ltd"], ["LAOPALA", "La Opala RG Ltd"]]
+
+
+@pytest.fixture
+def finder(monkeypatch):
+    from finlit.ask import companies
+    names, symbols = companies.index_from(_INDEX)
+    monkeypatch.setitem(companies._cache, "names", names)
+    monkeypatch.setitem(companies._cache, "symbols", symbols)
+
+
+@pytest.mark.parametrize("question, faq", [
+    ("What were the highlights of Tata Motors' latest quarterly results?", "What were the highlights of Tata Motors Passenger Vehicles' latest quarterly results?"),
+    ("How much does Bajaj Finance lend?", "How much does Bajaj Finserv lend?"),
+    ("What is HDFC Bank's net profit?", "What is HDFC Life's net profit?"),
+    ("How much power does Adani Power sell?", "How much power does Adani Green sell?"),
+])
+def test_another_company_by_the_finder_is_a_fail_even_under_a_longer_name(finder, question, faq):
+    from finlit.ask import leadcheck as L
+    ok, why = L.answers_asked(question, faq, "")
+    assert not ok and why.startswith("another company"), why
+    doc = _general("Revenue rose 12% in Jul–Sep 2026.", "A page", faq=faq,
+                   blocks=[{"kind": "howtoread", "title": "What it means", "text": "Sales grew faster than costs.", "source": "s1"}])
+    assert _verdict(question, doc) == "fail"
+
+
+@pytest.mark.parametrize("question, faq", [
+    ("What does Titan do, and where does most of its revenue come from?", "What does Titan do, and where does its revenue come from?"),
+    ("What were the highlights of Tata Motors Passenger Vehicles' latest results?", "What were the highlights of Tata Motors Passenger Vehicles' latest quarterly results?"),
+])
+def test_the_same_company_by_the_finder_is_not_another(finder, question, faq):
+    from finlit.ask import leadcheck as L
+    assert L.answers_asked(question, faq, "")[0]
+
+
+@pytest.mark.parametrize("question, parts", [
+    ("What are the FDI caps for insurance, defence and banking?", ["insurance", "defence", "banking"]),
+    ("How is the automobile industry doing in the latest quarter: revenue, margins and the leaders?", ["revenue", "margins", "leaders"]),
+    ("What did the RBI project for growth and inflation in its latest policy?", ["growth", "inflation"]),
+    ("Compare Maruti Suzuki and Tata Motors on revenue, profit and debt.", ["revenue", "profit", "debt"]),
+    ("What is the tax on equity, debt and gold funds?", ["equity", "debt", "gold funds"]),
+    ("How exposed are banks to real estate, NBFCs and unsecured loans?", ["real estate", "NBFCs", "unsecured loans"]),
+    ("How much did India export to the US, the UAE and China?", ["US", "UAE", "China"]),
+    ("What is the outlook for steel, cement and power?", ["steel", "cement", "power"]),
+    # near misses: no list of parts
+    ("How and why do companies split their shares?", []),
+    ("What is a P/E ratio, and how should I read it?", []),
+    ("What are revenue and margins?", []),
+    ("Why did Infosys shares fall, and what did management say?", []),
+    ("How much did foreign investors buy or sell this month?", []),
+    ("What is the difference between a SIP and a lump sum?", ["SIP", "lump sum"]),
+    ("What is the repo rate now, and when did it last change?", []),
+    ("Which sectors gain most from higher infrastructure spending?", []),
+    ("What is compounding, explained with a simple example?", []),
+    ("Is China facing deflation, and why?", []),
+    ("How do listed managers like Blackstone and KKR make money?", ["Blackstone", "KKR"]),
+    ("What happens to my shares if the company delists?", []),
+])
+def test_the_parts_a_question_lists(question, parts):
+    from finlit.ask import leadcheck as L
+    assert L.asked_parts(question) == parts
+
+
+def test_a_question_whose_listed_parts_are_not_all_answered_is_at_most_partial():
+    question = "What are the FDI caps for insurance, defence and banking?"
+    one = _general("Foreign ownership of insurers of up to 100% is allowed since February 2026.", "General insurance", faq=question,
+                   blocks=[{"kind": "howtoread", "title": "What it means", "text": "Foreign partners already hold large stakes.", "source": "s1"}])
+    assert _verdict(question, one) == "partial"
+    every = _general("Up to 100% in insurance since February 2026, 74% in defence and 74% in private banks.", "FDI", faq=question,
+                     blocks=[{"kind": "howtoread", "title": "What it means", "text": "Above these, the government must approve.", "source": "s1"}])
+    assert _verdict(question, every) == "pass"
+    named = _general("Up to 100% in insurance since February 2026; FinLit does not hold the defence and banking caps yet.", "FDI", faq=question,
+                     blocks=[{"kind": "howtoread", "title": "What it means", "text": "Above these, the government must approve.", "source": "s1"}])
+    assert _verdict(question, named) == "pass"
+
+
+def test_line_one_must_hold_the_asked_thing():
+    from finlit.ask import leadcheck as L
+    q = "What happens to returns if you miss the 10 best days in the market?"
+    rise = _general("In the five years to 22 Dec 2026, the Nifty 50 rose 50.2%.", "Best days", faq=q,
+                    blocks=[{"kind": "howtoread", "title": "What it means", "text": "Leaving out its 10 best days, the rise was 11.3%.", "source": "s1"}])
+    assert L.line_one_misses(q, A.doc_text(rise)) == "line one does not hold the asked thing: 10" and _verdict(q, rise) == "partial"
+    held = _general("Leaving out its 10 best days in the five years to 22 Dec 2026, the Nifty 50's 50.2% rise became 11.3%.", "Best days", faq=q,
+                    blocks=[{"kind": "howtoread", "title": "What it means", "text": "The best days came in the most turbulent weeks.", "source": "s1"}])
+    assert L.line_one_misses(q, A.doc_text(held)) is None and _verdict(q, held) == "pass"
+
+
+def test_a_question_about_now_needs_a_date_in_line_one():
+    from finlit.ask import leadcheck as L
+    q = "How much did foreign investors (FIIs) buy or sell this month?"
+    faq = "Did foreign investors buy or sell in November 2026?"
+    assert L.line_one_misses(q, A.doc_text(_general("They bought a net ₹1,35,912 Cr on the exchanges.", "Flows", faq=faq))) is not None
+    assert L.line_one_misses(q, A.doc_text(_general("They bought a net ₹1,35,912 Cr in November 2026.", "Flows", faq=faq))) is None
+    assert L.line_one_misses("What is the Nifty 50's P/E?", "The Nifty 50's P/E was 22.1 on 24 Dec 2026.") is None     # an index's name is no figure
+
+
+def test_a_long_learn_page_title_never_hides_that_the_lead_is_an_faq():
+    from finlit.ask import leadcheck as L
+    q = "What happens to returns if you miss the 10 best days in the market?"
+    page = "Missing the market's best days: what five years of the Nifty 50 show about staying invested through the worst weeks"
+    doc = _general("In the five years to 22 Dec 2026, the Nifty 50 rose 50.2%.", page, faq=q)
+    doc["cells"] = {"x": {"value": 1, "unit": "count", "period": "as of 27 Dec 2026", "basis": None, "source": "s1", "display": "1"}}
+    doc["blocks"][0]["text"] += " {x}"
+    t = A.doc_text(doc)
+    assert "› Questions people ask" in t.split("\n")[0]
+    assert L.faq_whole(t)[0] == q and L.line_one_misses(q, t) == "line one does not hold the asked thing: 10"

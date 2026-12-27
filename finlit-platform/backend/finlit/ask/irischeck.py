@@ -118,9 +118,11 @@ def my_money_off_subject(question: Optional[str], text: Optional[str]) -> bool:
 def verdict(score: Optional[float], fixed: Dict[str, Any], answered: bool, text: Optional[str] = None, question: Optional[str] = None,
             engine: Optional[str] = None, named: Optional[Sequence[str]] = None) -> str:
     v = _verdict(score, fixed, answered, text, question, engine, named)
-    if v == "pass" and question and text:
-        from .leadcheck import not_a_pass     # the coordinator, 27 Dec 2026: an asked word the leading FAQ leaves out is at best "partial"
-        if not_a_pass(question, text):
+    if v == "pass" and question and text and engine != CLARIFY_ENGINE:      # a clarify is judged by whether the prompt needed one
+        from .leadcheck import line_one_misses, not_a_pass, parts_not_answered
+        # the coordinator, 27 Dec 2026: an asked word the leading FAQ leaves out, a part the question lists left unanswered, or a line one that
+        # does not hold the asked thing is at best "partial"
+        if not_a_pass(question, text) or parts_not_answered(question, text) or line_one_misses(question, text):
             return "partial"
     return v
 

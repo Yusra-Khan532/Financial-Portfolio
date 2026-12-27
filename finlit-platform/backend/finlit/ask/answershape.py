@@ -240,7 +240,7 @@ def _badge(ids: Sequence[object], listed: Dict[str, Dict[str, object]], cells: D
         c = cells.get(cid)
         if isinstance(c, dict) and c.get("period") and str(c["period"]) not in periods:
             periods.append(str(c["period"]))
-    bits = [str(first.get("name") or "a source")[:100], str(first.get("date") or ""), *periods[:2]]
+    bits = [str(first.get("name") or "a source")[:105 if asked else 100], str(first.get("date") or ""), *periods[:2]]   # an FAQ's page, kept whole
     return "[" + ", ".join(b for b in bits if b)[:155] + "]"
 
 

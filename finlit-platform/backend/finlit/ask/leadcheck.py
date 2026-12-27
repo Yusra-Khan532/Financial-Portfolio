@@ -98,7 +98,7 @@ def _bank_df() -> Counter:
     return _df
 
 
-# An answer document's verdict that is a Learn FAQ's answer, as the graders' text writes it (answershape.doc_text): its question in bold, the
+# An answer document's verdict that is a Learn FAQ's answer, as the graders' text of a document writes it (doc_text): its question in bold, the
 # answer, and the badge naming the page's "Questions people ask".
 _DOC_FAQ = re.compile(r"^\*\*(.{3,300}?)\*\* (.{1,2000}?) \[FinLit Learn: [^\]\n]{1,160}? › Questions people ask[^\]\n]{0,60}\]$")
 
@@ -138,14 +138,24 @@ def answers_asked(question: str, lead_question: str, lead_sentence: str = "") ->
         return False, f"a swapped word: {sw[0]} answered by {sw[1]}"
     a = _stems(question) - _GENERIC
     lq = _stems(lead_question) - _GENERIC
+    named = _other_company(question, lead_question)       # by the company finder, before any share of words can pass it
+    if named:
+        return False, named
     if lq and ((lq <= a and len(lq) >= 2) or (a and len(a & lq) / len(a) >= 0.8)):
         return True, ""
+    if named == "":                                       # the finder saw the same companies: the name rule below is not needed
+        return _rest(question, lead_question, lead_sentence, a, asked)
     other = [n for n in _names(lead_question) if n.lower() not in asked]
     given = {w for w in re.findall(r"\b[A-Z][\w&]{1,30}\b", question or "")}
     if other and given and re.search(r"\b(?:" + "|".join(map(re.escape, sorted(given))) + r")\b(?: [A-Z][\w&]{1,30}){1,3}", lead_question):
         other = []                                         # the same company under its fuller name
     if other:
         return False, "another company: " + " ".join(sorted(other))
+    return _rest(question, lead_question, lead_sentence, a, asked)
+
+
+def _rest(question: str, lead_question: str, lead_sentence: str, a: Set[str], asked: str) -> Tuple[bool, str]:
+    """answers_asked after the company test: another place, then another measure."""
     places = [p.lower() for p in _PLACES.findall(lead_question)]
     if places and not any(p in asked for p in places) and not (_US_ASKED.search(question) and set(places) <= {"us", "america", "american",
                                                                                                                   "united states"}):
@@ -159,6 +169,26 @@ def answers_asked(question: str, lead_question: str, lead_sentence: str = "") ->
     if cover >= 0.3 and any(w in lead for w in rare):
         return True, ""
     return False, f"another measure: {', '.join(rare)} not in it"
+
+
+def _other_company(question: str, lead_question: str) -> Optional[str]:
+    """By FinLit's company finder (ask/companies.find, the site's own name index, as the serve path reads a question; the coordinator, 27 Dec
+    2026): "" when the FAQ names exactly the companies the question names, a reason when it names another one (a longer name of another
+    company too: Bajaj Finance / Bajaj Finserv, HDFC Bank / HDFC Life; and since a demerger, "Tata Motors" answered by one of its two
+    companies), None when no index is loaded or the FAQ names no company (the name rule below reads it then)."""
+    from . import companies
+    names, symbols = companies._cache.get("names"), companies._cache.get("symbols")
+    if not names:
+        return None
+    lead = set(companies.find(lead_question, names, symbols, limit=4))      # type: ignore[arg-type]
+    if not lead:
+        return None
+    asked = set(companies.find(question, names, symbols, limit=4))          # type: ignore[arg-type]
+    if companies.demerger_note(question) and lead:
+        return "another company: since the demerger the question's name is two companies, the FAQ one of them (" + ", ".join(sorted(lead)) + ")"
+    if lead - asked:
+        return "another company: " + ", ".join(sorted(lead - asked))
+    return ""
 
 
 def lead_answers(question: Optional[str], text: Optional[str]) -> Tuple[bool, str]:
@@ -316,4 +346,99 @@ def denies_what_it_shows(question: Optional[str], text: Optional[str]) -> Option
         shared = asked & (_stems(body) - _GENERIC)
         if shared and _FIGURE.search(body) and len(shared) * 3 >= len(asked):
             return "it says FinLit does not hold it, yet shows " + ", ".join(sorted(shared))
+    return None
+
+
+# ------------------------------------------------------------------------------------------------ every part asked
+# The coordinator, 27 Dec 2026 (REG-12: FDI caps for insurance, defence and banking, answered for insurance alone): a question that lists its
+# parts ("for insurance, defence and banking", "revenue, margins and the leaders") gets full marks only when each part is answered or named as
+# not held. A list is two or more short items joined by commas and a last "and", after a preposition or a colon; a WH-word or a clause is no
+# item ("how and why", "What is X, and how is Y?"). The answer is read without its source badges and without the FAQ question it restates.
+_ITEM = r"(?:(?:the|its|their) )?(?:[a-z0-9][\w&'/-]{0,24} ?){1,3}"
+_LIST_HEAD = re.compile(r"(?:\b(?:for|of|on|in|to|across|between|about|like|including)|:) (" + _ITEM + r"(?:, " + _ITEM + r"){0,5},? and " + _ITEM + r")", re.I)
+_ITEM_ENDS = set("in on of for to from with at by over since during this last next its their make makes made earn earns do does did is are was were "
+                 "has have get gets grow grows give gives".split())
+_NOT_ITEM = re.compile(r"^(?:how|why|what|when|where|who|which|whether|is|are|was|were|do|does|did|can|could|would|will|should|may|might|has|have|"
+                       r"given|on|in|at|to|for|of|by|with|from|it|its|my|your|our|their|this|that)\b|\b(?:which|what|how|why|when|where|who)\b", re.I)
+_UNHELD_PART = re.compile(r"\b(?:not held|holds no|does not hold|doesn't hold|not (?:yet )?(?:published|stated|given|covered))\b", re.I)
+
+
+def asked_parts(question: Optional[str]) -> list:
+    """The parts a question lists ("insurance", "defence", "banking"), or [] when it lists none. Pure: tested."""
+    q = re.sub(r"\([^)]{0,60}\)", " ", question or "").rstrip("?. ")
+    m = _LIST_HEAD.search(q)
+    if not m:
+        return []
+    items = [x.strip() for x in re.split(r",? and |, ", m.group(1)) if x.strip()]
+    items = [re.sub(r"^(?:the|its|their|a|an) ", "", x, flags=re.I) for x in items]
+    if items:                                          # the last item ends where the list does ("inflation in its latest policy", "KKR make money")
+        words = items[-1].split()
+        cut = next((i for i, w in enumerate(words) if i and w.lower() in _ITEM_ENDS), len(words))
+        items[-1] = " ".join(words[:cut])
+    if len(items) < 2 or any(_NOT_ITEM.match(x) or len(x.split()) > 3 for x in items):
+        return []
+    return items
+
+
+def parts_not_answered(question: Optional[str], text: Optional[str]) -> list:
+    """The parts a question lists that its answer neither carries nor names as not held. Pure: tested."""
+    parts = asked_parts(question)
+    if not parts or not text:
+        return []
+    lead = faq_whole(text)
+    body = _BADGE.sub(" ", text)
+    if lead:
+        body = body.replace(f"**{lead[0]}**", " ")
+    body = "\n".join(x for x in body.splitlines() if not re.match(r"^\**sources?\s?:", x.strip(), re.I))
+    have = {w[:4] for w in _stems(body) if len(w) >= 4} | {w for w in _stems(body) if len(w) < 4}
+    out = []
+    for part in parts:                                 # a word of the part, by its first four letters ("banking" = "banks")
+        words = {w[:4] if len(w) >= 4 else w for w in (_stems(part) - _GENERIC or _stems(part))}
+        if words and not words & have:
+            out.append(part)
+    if out and _UNHELD_PART.search(body):        # a part named as not held counts as answered
+        out = [p for p in out if not re.search(r"\b" + re.escape(p.split()[-1][:5]), body, re.I)]
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ line one holds the asked thing
+# The coordinator, 27 Dec 2026: "direct" is full only when line one holds the asked thing. PRT-17 asks what missing the 10 best days does to
+# returns; line one gives the index's whole rise, and the answer to "10 best days" comes only below. MKT-17 asks about this month; line one
+# gives no month. Read: a figure the question gives (other than an index's name, "Nifty 50") must stand in line one, and a question about the
+# present (this month, this week, today, now, the latest quarter) needs a date or a period in line one. Line one is a leading FAQ's answer
+# (without its question), else the answer's first line.
+_INDEX_NAME = re.compile(r"\b(?:nifty(?: next| midcap| smallcap| bank| it)? \d{2,3}|sensex(?: \d{2})?|s&p \d{3}|nasdaq(?:-| )?\d{3}|bse \d{3}|"
+                         r"dow(?: jones)? \d{2}|nikkei \d{3}|ftse \d{3})\b", re.I)
+_ASKED_FIGURE = re.compile(r"(?<![\w.,])\$?(\d{1,4})(?!\d)(?! ?(?:%|percent))(?= ?(?:best|worst|biggest|largest|days?|weeks?|months?|years?|stocks?|"
+                           r"companies|funds?|lakh|crore|basis points|bps|per ?cent|rise|fall|drop|jump|cut|hike))", re.I)
+_NOW_ASK = re.compile(r"\b(?:this|last) (?:month|week|quarter|year)\b|\btoday\b|\bthe latest (?:quarter|month)\b|\bso far this\b|"
+                      r"\b(?:what|where|how much|how many|how large|how big|how high|how low) (?:is|are|was|were|does|do)\b[^?,]{0,60}?\b(?:right )?now\b", re.I)
+_PERIOD = re.compile(r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]* (?:\d{1,2}, )?20\d{2}\b|\b\d{1,2} (?:jan|feb|mar|apr|may|jun|jul|aug|"
+                     r"sep|sept|oct|nov|dec)[a-z]* 20\d{2}\b|\bfy ?\d{2,4}\b|\bq[1-4]\b|\b20\d{2}(?:-\d{2})?\b|\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[–-]"
+                     r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* 20\d{2}\b", re.I)
+
+
+def line_one(text: Optional[str]) -> str:
+    """The answer's line one: a leading FAQ's answer without its question, else its first line of content (the fixed no-model intro and a
+    heading line ending in ":" left out; badges left out)."""
+    lead = faq_whole(text or "")
+    if lead:
+        return _FIRST.split(_BADGE.sub(" ", lead[1]).strip(), maxsplit=1)[0]
+    from .ontopic import _body
+    first = next((x for x in _body(text or "") if not x.rstrip().endswith(":") and not x.lower().startswith("key highlights:")), "")
+    return _BADGE.sub(" ", first).strip()
+
+
+def line_one_misses(question: Optional[str], text: Optional[str]) -> Optional[str]:
+    """Why line one does not hold the asked thing (a figure the question gives, or a date for a question about now), or None. Pure: tested."""
+    if not question or not text:
+        return None
+    one = line_one(text)
+    q = _INDEX_NAME.sub(" ", question)
+    figures = _ASKED_FIGURE.findall(q)
+    for n in figures if len(figures) == 1 and not re.search(r"\d, \d", q) else []:      # one asked figure; a list ("3, 5 and 10 years") is not one
+        if not re.search(r"(?<![\d.,])" + re.escape(n) + r"(?![\d,]\d)", _INDEX_NAME.sub(" ", one)):
+            return f"line one does not hold the asked thing: {n}"
+    if _NOW_ASK.search(question) and not _PERIOD.search(one):
+        return "line one does not say when: the question asks about now"
     return None
