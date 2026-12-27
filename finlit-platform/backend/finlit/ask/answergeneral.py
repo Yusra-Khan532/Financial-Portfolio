@@ -15,6 +15,7 @@ No filler: one held sentence gives that sentence and its page, nothing more. A f
 document names every figure by its cell), dated as the page is. Pure: tests/test_answer_general.py."""
 from __future__ import annotations
 
+import html
 import re
 from datetime import datetime
 from typing import Any, Dict, List, Optional, Sequence, Tuple
@@ -83,6 +84,11 @@ def _show(text: str) -> str:
     return text.translate(_SHOW)
 
 
+def _shown_name(source: Any) -> str:
+    """A source as the member reads it: its levels split by "›", never by an escaped "&gt;" (the coordinator, 27 Dec 2026)."""
+    return re.sub(r"\s+>\s+", " \u203a ", html.unescape(" ".join(str(source or "").split())))
+
+
 class _Made:
     """The document being made: its sources (one per page) and the text cells of the figures its words carry."""
 
@@ -105,7 +111,7 @@ class _Made:
         return out
 
     def source(self, piece: Dict[str, Any]) -> Optional[str]:
-        name, link = str(piece.get("source") or "").strip(), _path(piece.get("link") or "")
+        name, link = _shown_name(piece.get("source")), _path(piece.get("link") or "")
         if not name or not link or link.rstrip("/") in ("/glossary", "/learn", "/stocks", ""):
             return None
         for s in self.sources:

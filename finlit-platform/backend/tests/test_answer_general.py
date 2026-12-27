@@ -368,3 +368,19 @@ def test_a_cause_in_line_one_stands_only_as_the_page_s_own_sentence_quoted_from_
     assert D.said(doc["blocks"][0]["text"], doc["cells"]) == "Bond prices fall when rates rise because new bonds pay more."
     figure = dict(p, text="Bond prices fell 2% because new bonds pay more.")
     assert G.general(q, [figure]) is None                                  # a cause beside a figure: the check refuses, the text answer stays
+
+
+def test_trd_17_its_own_faq_asked_word_for_word_makes_a_document_and_its_source_reads_with_the_angle_quote():
+    """B7's TRD-17 piece as held (27 Dec 2026): an escaped source, the question in bold in front of the answer."""
+    q = "Why do option sellers lose money in a sudden spike in volatility?"
+    a = ("An option seller collects a premium and owes the option's payoff, so the seller loses when the option's price rises. A spike hits both "
+         "things that raise it: the market moves sharply toward or past the strike, and the volatility priced into options jumps. On 7 Apr 2025 "
+         "India VIX rose 65.6%, from 13.76 to 22.79, as the Nifty 50 fell 3.24%.")
+    p = {"role": "lead", "kind": "faq", "text": f"**{q}** {a}", "qa": [{"q": q, "a": a}], "date": "24 Dec 2026",
+         "source": f"FinLit Learn: Volatility spikes and option sellers &gt; Questions people ask &gt; {q}",
+         "link": "finlitventures.com/learn/economy/volatility-spikes-and-option-sellers#faq"}
+    doc = G.general(q, [p])
+    assert doc is not None and D.validate(doc) == []
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]).startswith("An option seller collects a premium")
+    src = doc["blocks"][-1]["items"][0]["name"]
+    assert src == f"FinLit Learn: Volatility spikes and option sellers \u203a Questions people ask \u203a {q}" and "&" not in src
