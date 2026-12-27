@@ -572,7 +572,8 @@
    "kind": "verdict",
    "text": "HDFC Bank's net interest income was {y.nii.now} in FY26 and {y.nii.then} in FY21. HDFC Ltd merged into the bank in July 2023, so the years before and after FY24 are not like for like and not all of the rise is growth.",
    "sources": [
-    "s3"
+    "s3",
+    "s5"
    ]
   },
   {
@@ -781,7 +782,8 @@
    "title": "What to know about those years",
    "items": [
     {
-     "claim": "HDFC Bank is India's largest private bank, lending across homes, cars, cards, small businesses and companies.",
+     "claim": "What HDFC Bank does.",
+     "meaning": "HDFC Bank is India's largest private bank, lending across homes, cars, cards, small businesses and companies.",
      "about": "business"
     },
     {
@@ -796,6 +798,7 @@
     }
    ],
    "sources": [
+    "s1",
     "s2",
     "s4"
    ]

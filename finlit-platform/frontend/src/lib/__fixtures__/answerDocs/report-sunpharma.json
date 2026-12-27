@@ -77,12 +77,20 @@
    "source": "s3",
    "display": "₹1,269 crore",
    "short": "1,269"
+  },
+  "india.by": {
+   "value": 17.3,
+   "unit": "pct",
+   "period": "Jul–Sep 2026 against a year earlier",
+   "basis": null,
+   "source": "s1",
+   "display": "17.3%"
   }
  },
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Sun Pharma's US sales fell {usd.by} in dollars, to {usd}, in Jul–Sep 2026.",
+   "text": "Sun Pharma's US sales fell {usd.by} in dollars, to {usd}, in Jul–Sep 2026; its sales of medicines in India rose {india.by}. FinLit holds no reason for the fall.",
    "sources": [
     "s1"
    ]

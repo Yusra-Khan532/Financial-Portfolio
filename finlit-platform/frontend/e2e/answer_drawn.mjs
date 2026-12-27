@@ -13,7 +13,7 @@
 import { chromium } from "playwright";
 import fs from "node:fs";
 import { spawn } from "node:child_process";
-import { checkDoc, docText } from "../src/lib/answerDoc.ts";
+import { checkDoc, docText, lineText, periodLabel, periodRows } from "../src/lib/answerDoc.ts";
 
 const OUT = process.env.AD_OUT || ".answer-drawn";
 const SHOTS = process.env.AD_SHOTS === "1", SCALE = Number(process.env.AD_SCALE || 1);
@@ -66,8 +66,14 @@ try {
     if (!checked.doc) { failures.push({ view: name, why: ["the document fails the contract: " + checked.dropped.join("; ")] }); continue; }
     // a block left out is a failure of every view of the document: the member doesn't see what was asked
     const lost = checked.dropped.map((d) => "block left out: " + d);
-    // "Auto" draws at most six rows of a table: a table with more than six rows not marked `detail` fails by name
-    for (const t of (doc.blocks || []).filter((b) => b.kind === "table")) { const n = (t.rows || []).filter((r) => !r.detail).length; if (n > 6) lost.push(`a table with ${n} rows not marked detail: "${t.title || ""}"`); }
+    // "Auto" draws at most six rows of a table, or eight of a table over time (its rows all periods: the newest eight, the rest under
+    // "n earlier years in Detailed"; the coordinator, 27 Dec 2026): a table with more rows not marked `detail` fails by name
+    const nameOf = (t, r) => { const x = r.cells[t.columns[0].key]; return !x ? "" : x.cell ? checked.doc.cells[x.cell].display : x.text ? lineText(x.text, checked.doc.cells) : x.blank; };
+    const caps = checked.doc.blocks.filter((b) => b.kind === "table").map((t) => periodRows(t.rows.map((r) => nameOf(t, r))).cap);
+    checked.doc.blocks.filter((b) => b.kind === "table").forEach((t, k) => { const n = t.rows.filter((r) => !r.detail).length;
+      if (n > 6 && caps[k] === 6) lost.push(`a table with ${n} rows not marked detail: "${t.title || ""}"`); });
+    // a chart of names (not periods): each name and each value must be drawn (the coordinator's point 6, ranking-made-up)
+    const named = checked.doc.blocks.filter((b) => b.kind === "chart" && b.form === "bar" && !b.x.every(periodLabel)).map((b) => ({ title: b.title, x: b.x }));
     current = { doc, checked: checked.doc };
     const question = asked || `Drawn check: ${name}`;
     for (const width of [390, 1280]) for (const theme of ["light", "dark"]) {
@@ -90,7 +96,7 @@ try {
       const figs = [];
       for (const t of (current.checked.blocks || []).filter((b) => b.kind === "table")) for (const r of t.rows.filter((r) => !r.detail))
         for (const c of t.columns.slice(1)) { const x = r.cells[c.key]; if (x && x.cell) { const cl = current.checked.cells[x.cell]; figs.push(cl.short || cl.display, cl.display); } }
-      const why = await p.evaluate((figs) => {
+      const why = await p.evaluate(({ figs, caps, named }) => {
         const out = [];
         const doc = [...document.querySelectorAll(".ans-doc")].pop();
         if (!doc) return ["no document drawn (missing verdict)"];
@@ -117,7 +123,9 @@ try {
         for (const li of doc.querySelectorAll(".ans-src li:not(.ans-more)")) if (!li.querySelector("a[href]")) out.push(`a source that is not a link: "${li.textContent.trim().slice(0, 60)}"`);
         for (const c of doc.querySelectorAll(".ans-chart")) {
           if (!c.querySelector("figcaption .ans-cn")) out.push(`a figure with no source: chart "${c.querySelector("figcaption")?.textContent}"`);
-          const box = c.querySelector("svg").getBoundingClientRect();
+          const svg = c.querySelector(".ans-chart-box > svg");
+          if (!svg) continue;                                                        // a chart of names lying on its side: HTML, measured with the text
+          const box = svg.getBoundingClientRect();
           const labels = [...c.querySelectorAll("svg text")].map((t) => ({ t: t.textContent, r: t.getBoundingClientRect() }));
           for (const l of labels) if (l.r.left < box.left - 1 || l.r.right > box.right + 1) out.push(`cut word: chart label "${l.t}" runs past the chart`);
           for (let i = 0; i < labels.length; i++) for (let j = i + 1; j < labels.length; j++) {
@@ -174,7 +182,7 @@ try {
         }
         // nothing under 14 px but the small source numbers (the coordinator's point 9) and table headings (12 px semibold everywhere, task #542)
         for (const el of doc.querySelectorAll("*")) {
-          if (el.closest(".ans-cn, .ans-n, .ans-sr, thead") || !el.childNodes.length || ![...el.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim())) continue;
+          if (el.closest(".ans-cn, .ans-n, .ans-sr, thead, .ans-lab") || !el.childNodes.length || ![...el.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim())) continue;
           const fs = parseFloat(getComputedStyle(el).fontSize);
           if (fs < 13.9 && getComputedStyle(el).display !== "none" && el.getBoundingClientRect().width) out.push(`text under 14 px (${fs}px): "${el.textContent.trim().slice(0, 30)}"`);
         }
@@ -182,13 +190,52 @@ try {
         const panel = doc.closest('section[aria-label="FinLit AI assistant"]'), bub = doc.closest(".bub");
         if (panel && bub && !panel.classList.contains("full") && panel.getBoundingClientRect().width < 600 && bub.getBoundingClientRect().width < panel.getBoundingClientRect().width - 30)
           out.push(`the answer uses ${Math.round(bub.getBoundingClientRect().width)} of ${Math.round(panel.getBoundingClientRect().width)} px`);
-        // on Auto no table shows more than six rows
-        for (const w of doc.querySelectorAll(".ans-tblw")) for (const t of w.querySelectorAll(":scope > table")) {
+        // on Auto no table shows more than six rows (eight periods of a table over time)
+        [...doc.querySelectorAll(".ans-tblw")].forEach((w, k) => { for (const t of w.querySelectorAll(":scope > table")) {
           if (getComputedStyle(t).display === "none") continue;
           const trs = [...t.querySelectorAll("tbody > tr")];
           const n = trs.some((r) => r.matches(".ans-nrow")) ? trs.filter((r) => r.matches(".ans-nrow")).length : trs.filter((r) => !r.matches(".ans-grp, .ans-mrow, .ans-mrow2")).length;
-          if (n > 6) out.push(`a table shows ${n} rows on Auto: "${w.querySelector("figcaption")?.textContent || ""}"`);
+          if (n > (caps[k] ?? 6)) out.push(`a table shows ${n} rows on Auto: "${w.querySelector("figcaption")?.textContent || ""}"`);
+        } });
+        // every value of a table has a visible label for its column: a head standing directly above it, its own small label, or the row's line
+        // naming it ("Sep 2025: 42,344"); in a pair line the line's head names the figure (the coordinator's point (b), 27 Dec 2026)
+        const shown = (e) => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && !e.closest(".ans-sr"); };
+        for (const w of doc.querySelectorAll(".ans-tblw")) for (const t of w.querySelectorAll(":scope > table")) {
+          if (getComputedStyle(t).display === "none") continue;
+          // the head of the value's own column: shown, above it, and as wide as its column (a short head floating over a stacked, full-width
+          // value is no head of it: "ROE ROCE" once over a list of paragraphs says nothing about which is which)
+          const headRow = [...(t.querySelector("thead tr")?.children ?? [])];
+          const cap = w.querySelector("figcaption")?.textContent || "";
+          for (const td of t.querySelectorAll("tbody td")) {
+            if (!shown(td) || !td.textContent.trim() || td.closest(".ans-mrow, .ans-mrow2")) continue;
+            const r = td.getBoundingClientRect(), lab = td.querySelector(".ans-lab");
+            if (lab && shown(lab)) continue;
+            if (td.closest("tr.ans-pair") && td === td.parentElement.querySelector("td")) continue;
+            const h = headRow[td.cellIndex], hr = h && shown(h) ? h.getBoundingClientRect() : null;
+            if (hr && hr.bottom <= r.top + 1 && Math.min(hr.right, r.right) - Math.max(hr.left, r.left) >= r.width * 0.5) continue;
+            out.push(`a table value with no label for its column: "${td.textContent.trim().slice(0, 40)}" in "${cap.slice(0, 40)}"`);
+          }
+          for (const u of t.querySelectorAll(".ans-mrow .ans-under, .ans-mrow2 .ans-under")) {
+            if (!shown(u) || u.matches(".ans-opt, .ans-drop") && /^[^:]{2,90}: /.test(u.textContent)) continue;
+            const lab = u.querySelector(".ans-lab");
+            if (!lab || !shown(lab)) out.push(`a table value with no label for its column: "${u.textContent.trim().slice(0, 40)}" in "${cap.slice(0, 40)}"`);
+          }
+          // the first column's head stands over its rows: its text starts where theirs does (the coordinator's point (c))
+          const h0 = t.querySelector("thead th:first-child"), r0 = t.querySelector("tbody tr:not(.ans-grp):not(.ans-mrow) > th");
+          if (!t.matches(".ans-measures, .ans-pairs") && h0 && r0 && shown(h0) && shown(r0) && h0.textContent.trim()) {
+            const left = (e) => { const g = document.createRange(); g.selectNodeContents(e); return g.getClientRects()[0]?.left ?? e.getBoundingClientRect().left; };
+            if (Math.abs(left(h0) - left(r0)) > 2) out.push(`the first column's head is not over its rows: "${h0.textContent.trim()}" starts ${Math.round(left(h0) - left(r0))}px from them`);
+          }
         }
+        // a chart of names: every name and its value drawn
+        doc.querySelectorAll(".ans-chart").forEach((c) => {
+          const want = named.find((x) => (c.querySelector("figcaption")?.textContent || "").startsWith(x.title));
+          if (!want) return;
+          const texts = [...c.querySelectorAll(".ans-chart-box svg text, .ans-hb-name, .ans-hb-v")].filter(shown).map((e) => e.textContent.replace(/\s+/g, " ").trim());
+          for (const x of want.x) if (!texts.includes(x)) out.push(`a bar with no name: "${x}" in "${want.title}"`);
+          const values = c.querySelectorAll(".ans-chart-box svg text.ans-v, .ans-hb-v");
+          if ([...values].filter(shown).length < want.x.length) out.push(`a bar with no value in "${want.title}"`);
+        });
         // one table block, one table: the phone's label-above drawing replaces the table, never stands beside it
         for (const w of doc.querySelectorAll(".ans-tblw")) { const shown = [...w.querySelectorAll(":scope > table")].filter((t) => getComputedStyle(t).display !== "none"); if (shown.length !== 1) out.push(`a table block shows ${shown.length} tables: "${w.querySelector("figcaption")?.textContent || ""}"`); }
         // two cells' words never run together ("last 12 monthsThe share price…"): words columns under a row each on a line of their own
@@ -207,7 +254,7 @@ try {
         const norm = (t) => t.replace(/\s+/g, " ").trim();
         for (let k = 0; k < figs.length; k += 2) if (!seen.some((v) => v === norm(figs[k]) || v === norm(figs[k + 1]))) out.push(`a table figure not drawn: "${figs[k + 1]}"`);
         return [...new Set(out)];
-      }, figs);
+      }, { figs, caps, named });
       if (errs.length) why.push(...errs.map((e) => "page error: " + e));
       why.push(...lost);
       // every follow-up of the document is drawn as a chip (a request, "Explain … as a beginner.", as much as a question)

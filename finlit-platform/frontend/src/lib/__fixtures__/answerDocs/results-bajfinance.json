@@ -985,6 +985,7 @@
     },
     {
      "good": "none",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Tax"
@@ -1058,7 +1059,7 @@
    "left": {
     "title": "What went well",
     "points": [
-     "Income outran costs. Total expenses rose {exp.by}, while total income rose {inc.by}.",
+     "Income outran costs on a year earlier. Total expenses rose {exp.by}, while total income rose {inc.by}.",
      "Profit rose on the year and on the quarter. It was {np.by} higher than a year earlier and {np.qby} higher than in the Jun 2026 quarter."
     ]
    },

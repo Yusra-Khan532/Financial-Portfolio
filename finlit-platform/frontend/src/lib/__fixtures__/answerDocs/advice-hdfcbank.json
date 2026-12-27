@@ -508,9 +508,6 @@
     {
      "measure": "Tax as a share of profit before tax.",
      "why": "Tax took {q.taxs.now} of the profit this quarter."
-    },
-    {
-     "measure": "Whether net interest income keeps growing faster than expenses."
     }
    ],
    "sources": [
@@ -524,12 +521,6 @@
   {
    "kind": "sources",
    "items": [
-    {
-     "id": "s1",
-     "name": "FinLit Learn: Private Sector Bank, company snapshots",
-     "date": "2026-12-18",
-     "link": "/learn/sectors/financial-services/banks/private-sector-bank?view=full"
-    },
     {
      "id": "s2",
      "name": "FinLit Learn: Private Sector Bank, how companies here make money",

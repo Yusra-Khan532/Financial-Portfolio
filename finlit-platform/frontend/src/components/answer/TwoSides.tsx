@@ -10,8 +10,8 @@ function Col({ s, k, ids }: { s: Side; k: "g" | "r"; ids?: string[] | null }) {
 
 /** Two lists side by side (one above the other in a narrow answer): went well / did not. The headings say which; their colour only echoes it. */
 export function TwoSides({ b }: { b: T }) {
-  // the block's own sources, once: on its title, else on the first side's heading
+  // the block's own sources: on its title; with no title, on both sides' headings, so neither side reads as unsourced
   const own = b.sources;
   return <div className="ans-twow">{b.title && <h4 className="ans-h">{b.title}{own && <Cites ids={own} />}</h4>}<div className="ans-two">
-    <Col s={b.left} k="g" ids={own ? (b.title ? null : own) : undefined} /><Col s={b.right} k="r" ids={own ? null : undefined} /></div></div>;
+    <Col s={b.left} k="g" ids={own ? (b.title ? null : own) : undefined} /><Col s={b.right} k="r" ids={own ? (b.title ? null : own) : undefined} /></div></div>;
 }

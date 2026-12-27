@@ -13,7 +13,7 @@
    "unit": "text",
    "period": "report of 18 Dec 2026",
    "basis": null,
-   "source": "s2",
+   "source": "s3",
    "display": "33"
   },
   "r12.1": {
@@ -21,7 +21,7 @@
    "unit": "text",
    "period": "report of 18 Dec 2026",
    "basis": null,
-   "source": "s2",
+   "source": "s3",
    "display": "34 million"
   },
   "r00.0": {
@@ -37,7 +37,7 @@
    "unit": "text",
    "period": "Jul–Sep 2025",
    "basis": null,
-   "source": "s3",
+   "source": "s2",
    "display": "₹670 crore"
   },
   "q.rev.now": {
@@ -419,7 +419,7 @@
    "title": "What to watch next",
    "items": [
     {
-     "measure": "Whether other income recovers.",
+     "measure": "How much other income is left without fair-value gains.",
      "why": "It made up {q.ois.now} of profit before tax this quarter."
     },
     {
@@ -444,15 +444,15 @@
    "items": [
     {
      "id": "s2",
-     "name": "FinLit Learn: Consumer Durables, growth drivers",
-     "date": "2026-12-18",
-     "link": "/learn/sectors/consumer-durables?view=full"
-    },
-    {
-     "id": "s3",
      "name": "FinLit Learn: Consumer Electronics, growth drivers",
      "date": "2026-12-21",
      "link": "/learn/sectors/consumer-durables/consumer-durables/consumer-electronics?view=full"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit Learn: Consumer Durables, growth drivers",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/consumer-durables?view=full"
     },
     {
      "id": "s4",

@@ -2625,19 +2625,31 @@
    ]
   },
   {
+   "kind": "howtoread",
+   "title": "What lies behind the quarter",
+   "text": "ITC's revenue includes the cigarette excise from 1 Feb 2026: net revenue was {say0.0} ({say0.1}) and cigarette segment profit fell {say0.2}, the company said.",
+   "source": "s9",
+   "sources": [
+    "s9"
+   ]
+  },
+  {
    "kind": "points",
    "title": "What stands out",
    "items": [
     {
-     "claim": "Reliance Industries: higher operating profit added the most: {a.op.effby}, more than the whole {a.pbt.effby} rise in profit before tax.",
+     "claim": "Reliance Industries: higher operating profit added the most.",
+     "meaning": "That was {a.op.effby}, more than the whole {a.pbt.effby} rise in profit before tax.",
      "about": "bridge"
     },
     {
-     "claim": "ITC: lower operating profit took away the most: {b.op.effby} of the {b.pbt.effby} fall in profit before tax.",
+     "claim": "ITC: lower operating profit took away the most.",
+     "meaning": "That was {b.op.effby} of the {b.pbt.effby} fall in profit before tax.",
      "about": "bridge"
     },
     {
-     "claim": "Vodafone Idea: higher interest cost took away the most: {c.fin.effby}, more than the whole {c.pbt.effby} rise in the loss before tax.",
+     "claim": "Vodafone Idea: higher interest cost took away the most.",
+     "meaning": "That was {c.fin.effby}, more than the whole {c.pbt.effby} rise in the loss before tax.",
      "about": "bridge"
     },
     {
@@ -2655,15 +2667,6 @@
     "s2",
     "s4",
     "s6"
-   ]
-  },
-  {
-   "kind": "howtoread",
-   "title": "What lies behind the quarter",
-   "text": "ITC's revenue includes the cigarette excise from 1 Feb 2026: net revenue was {say0.0} ({say0.1}) and cigarette segment profit fell {say0.2}, the company said.",
-   "source": "s9",
-   "sources": [
-    "s9"
    ]
   },
   {

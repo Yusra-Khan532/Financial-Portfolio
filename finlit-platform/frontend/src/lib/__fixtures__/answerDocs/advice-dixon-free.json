@@ -380,7 +380,7 @@
    "title": "What to watch next",
    "items": [
     {
-     "measure": "Whether other income recovers.",
+     "measure": "How much of the profit comes from other income.",
      "why": "It made up {q.ois.now} of profit before tax this quarter."
     },
     {

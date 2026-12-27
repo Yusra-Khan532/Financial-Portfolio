@@ -125,6 +125,15 @@
    "display": "₹129 crore",
    "short": "129"
   },
+  "q.oi.now": {
+   "value": 351.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s4",
+   "display": "₹351 crore",
+   "short": "351"
+  },
   "q.fin.now": {
    "value": 155.0,
    "unit": "inr_cr",
@@ -195,6 +204,22 @@
     ]
    }
   },
+  "q.ois.now": {
+   "value": 108.7,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s4",
+   "display": "108.7%",
+   "derived": {
+    "formula": "other income as a share of profit before tax",
+    "op": "share",
+    "inputs": [
+     "q.oi.now",
+     "q.pbt.now"
+    ]
+   }
+  },
   "q.below.now": {
    "value": 780.0,
    "unit": "inr_cr",
@@ -228,6 +253,40 @@
     ]
    }
   },
+  "q.op.eff": {
+   "value": 513.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s4",
+   "signed": true,
+   "display": "+₹513 crore",
+   "short": "+513",
+   "derived": {
+    "formula": "this quarter less the other quarter",
+    "op": "difference",
+    "inputs": [
+     "q.op.now",
+     "q.op.then"
+    ]
+   }
+  },
+  "q.op.effby": {
+   "value": 513.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s4",
+   "display": "₹513 crore",
+   "short": "513",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "q.op.eff"
+    ]
+   }
+  },
   "q.pbt.chg": {
    "value": 150.4,
    "unit": "pct",
@@ -249,7 +308,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Eternal told the exchange on 4 Dec 2026: Acquisition of shares of Vivish Technologies Private Limited and sale of shares of Adonmo Private Limited. Eternal's latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier.",
+   "text": "Eternal told the exchange on 4 Dec 2026: Acquisition of shares of Vivish Technologies Private Limited and sale of shares of Adonmo Private Limited. In the Sep 2026 quarter its net profit rose {q.np.by} on a year earlier, and higher operating profit added {q.op.effby}.",
    "sources": [
     "s4"
    ]
@@ -406,15 +465,16 @@
    "title": "What to watch next",
    "items": [
     {
+     "measure": "How much of the profit comes from other income.",
+     "why": "It made up {q.ois.now} of profit before tax this quarter."
+    },
+    {
      "measure": "Tax as a share of profit before tax.",
      "why": "Tax took {q.taxs.now} of the profit this quarter."
     },
     {
      "measure": "Whether operating profit gets closer to covering interest and depreciation.",
      "why": "It covered {q.cov.now} of them this quarter."
-    },
-    {
-     "measure": "The number of shares, and profit for each one."
     }
    ],
    "sources": [
@@ -428,12 +488,6 @@
   {
    "kind": "sources",
    "items": [
-    {
-     "id": "s1",
-     "name": "FinLit Learn: E-Retail/ E-Commerce, company snapshots",
-     "date": "2026-12-21",
-     "link": "/learn/sectors/consumer-services/retailing/e-retail-e-commerce?view=full"
-    },
     {
      "id": "s2",
      "name": "General Updates, filed with the exchange",

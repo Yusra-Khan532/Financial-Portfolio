@@ -121,7 +121,7 @@
   },
   {
    "kind": "scope",
-   "text": "The crude India buys averaged {basket.now} a barrel in Oct 2026, against {basket.then} in Oct 2025. Profit is each industry's, Jul–Sep 2026 against a year earlier.",
+   "text": "The crude India buys averaged {basket.now} a barrel in Oct 2026, against {basket.then} in Oct 2025. Profit is each industry's as a whole.",
    "sources": [
     "s1"
    ]
@@ -150,7 +150,7 @@
     },
     {
      "key": "np",
-     "label": "Industry's profit",
+     "label": "Industry's profit, Jul–Sep 2026, on a year earlier",
      "type": "text",
      "priority": 2
     }

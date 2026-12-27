@@ -10,7 +10,7 @@
 // heading. A change is coloured only where its row says which way is good, and only with its sign; the best value of a comparison is the
 // server's `best`. Never a sideways scroll, never a cut word.
 import { Fragment, useLayoutEffect, useRef, type ReactNode } from "react";
-import { bestOf, phoneColumns, toneOf, wordsOnly, type Cell, type Column, type Row, type TCell, type Table } from "../../lib/answerDoc";
+import { bestOf, periodRows, periodYear, phoneColumns, toneOf, wordsOnly, type Cell, type Column, type Row, type TCell, type Table } from "../../lib/answerDoc";
 import { Cites, Fig, Words, srcOf, useDepth, useDoc } from "./Words";
 
 const SHORT = 14;
@@ -19,10 +19,17 @@ export function AnswerTable({ b }: { b: Table }) {
   const doc = useDoc();
   const depth = useDepth();
   const rowsAll = b.rows;
-  const rows = depth.detailed ? rowsAll : rowsAll.filter((r) => !r.detail);
-  const hidden = rowsAll.length - rows.length;
   const textOfCell = (x: TCell | undefined, c?: Column): string => (!x ? "" : "cell" in x ? (c?.unit && doc.cells[x.cell].short) || doc.cells[x.cell].display
     : "text" in x ? x.text.map((r) => ("t" in r ? r.t : doc.cells[r.cell]?.display ?? "")).join("") : x.blank);
+  // Auto: the rows not marked `detail`; a table over time keeps up to eight periods (a missing year breaks the reading), the newest ones, and
+  // says how many earlier ones wait in "Detailed" (the coordinator, 27 Dec 2026)
+  const per = periodRows(rowsAll.map((r) => textOfCell(r.cells[b.columns[0].key])));
+  const shownAll = depth.detailed ? rowsAll : rowsAll.filter((r) => !r.detail);
+  const ys = shownAll.map((r) => periodYear(textOfCell(r.cells[b.columns[0].key])));
+  const newestLast = !(ys[0] > ys[ys.length - 1]);
+  const rows = depth.detailed || shownAll.length <= per.cap || per.cap === 6 ? shownAll : newestLast ? shownAll.slice(-per.cap) : shownAll.slice(0, per.cap);
+  const hidden = rowsAll.length - rows.length;
+  const earlier = !depth.detailed && per.cap === 8 && shownAll.length > per.cap;
   // short cells everywhere but the names: the table is one of figures, whatever its columns' declared type
   const compact = b.columns.slice(1).every((c) => rows.every((r) => { const x = r.cells[c.key]; return !x || "cell" in x || "blank" in x || textOfCell(x).length <= SHORT; }));
   const words = wordsOnly(b) && !compact;
@@ -38,8 +45,11 @@ export function AnswerTable({ b }: { b: Table }) {
   const ph = phoneColumns(tbl, allShort ? 3 : 2);
   // by key: `tbl` may hold copies of the columns (a short text column read as a figure)
   const keep = b.columns.filter((c) => ph.keep.some((k) => k.key === c.key)), under = b.columns.filter((c) => ph.under.some((k) => k.key === c.key));
-  const money = figCols.filter((c) => c.unit);
-  const shared = allShort && money.length && new Set(money.map((c) => c.unit)).size === 1 ? money[0].unit : undefined;
+  // one unit over the figures ("₹ crore"), written once in the first head, only when every figure column but the changes has it: a unit that
+  // only some columns carry ("₹ crore" over percent columns) stays in those columns' own figures
+  const money = figCols.filter((c) => c.unit), plain = figCols.filter((c) => !isChange(c));
+  const shared = allShort && money.length && new Set(money.map((c) => c.unit)).size === 1 && plain.every((c) => c.unit === money[0].unit) ? money[0].unit : undefined;
+  const shortIn = (c: Column) => !!shared && c.unit === shared && usesShort(c);
   // the column a phone may move to the row's line below (a results table's earlier period); a comparison's companies are never moved
   const optional = allShort && !pairs && doc.type !== "comparison" ? keep.slice(1).filter((c) => figCols.includes(c)).sort((a, c) => c.priority - a.priority)[0]?.key : undefined;
   const optCol = b.columns.find((c) => c.key === optional);
@@ -69,7 +79,7 @@ export function AnswerTable({ b }: { b: Table }) {
     return () => { live = false; ro.disconnect(); };
   }, [optional, alt, rows.length]);
   const srcs = srcOf(b, rows.flatMap((r) => Object.values(r.cells).flatMap((x) => ("cell" in x ? [doc.cells[x.cell].source] : []))));
-  const cls = (c: Column) => [compact || c.type !== "text" ? "n" : "", !words && under.includes(c) ? "m" : "",
+  const cls = (c: Column) => [c.key !== b.columns[0].key && (compact || c.type !== "text") ? "n" : "", !words && under.includes(c) ? "m" : "",
     !keep.includes(c) && !under.includes(c) && !(doc.type === "comparison" && figCols.includes(c)) ? "wide-only" : "",
     c.key === optional ? "fit-optional" : ""].filter(Boolean).join(" ") || undefined;
   const clsIn = (c: Column) => (cls(c) ?? "").replace("wide-only", "").trim() || undefined;   // the phone's own drawings show every figure column
@@ -81,12 +91,14 @@ export function AnswerTable({ b }: { b: Table }) {
     if ("text" in x) return { body: <>{mark}<Words l={x.text} links /></>, tone: "" };
     const cl: Cell = doc.cells[x.cell];
     const tone = isChange(c) ? toneOf(cl, r.good) : "";
-    return { body: <>{mark}<Fig k={x.cell} short={usesShort(c)} abbr /></>, tone };
+    return { body: <>{mark}<Fig k={x.cell} short={shortIn(c)} abbr /></>, tone };
   };
-  const td = (r: Row, c: Column, best?: string, inPhone = false) => {
+  // a column's name as a small label of its own, where no head stands above the value (a phone's stacked row, a line under the row)
+  const lab = (c: Column) => <span className="ans-lab" aria-hidden="true">{c.label}</span>;
+  const td = (r: Row, c: Column, best?: string, inPhone = false, labelled = false) => {
     const { body, tone } = cellOf(r, c, best);
     const k = [inPhone ? clsIn(c) : cls(c), tone, best === c.key ? "is-best" : ""].filter(Boolean).join(" ") || undefined;
-    return <td key={c.key} className={k} data-l={c.label}>{body}</td>;
+    return <td key={c.key} className={k} data-l={c.label}>{(labelled || words) && lab(c)}{body}</td>;
   };
   // group heads, once per run of rows (a group whose rows all wait for "Detailed" has no head)
   const groupHeads = (span: number) => { let last: string | undefined; return (r: Row) => { if (!r.group || r.group === last) return null; last = r.group;
@@ -105,7 +117,7 @@ export function AnswerTable({ b }: { b: Table }) {
         <tr className={means.length ? "has-m" : hasOpt ? "has-o" : undefined}>{b.columns.map((c, j) => j === 0
           ? <th key={c.key} scope="row">{cellOf(r, c).body}</th> : td(r, c, best))}</tr>
         {(means.length > 0 || hasOpt) && <tr className={"ans-mrow" + (means.length ? "" : dropCols.some((c) => r.cells[c.key]) ? " drop-only" : " opt-only")}><td colSpan={keep.length}>{opt}
-          {under.map((c) => (r.cells[c.key] ? <div key={c.key} className="ans-under">{cellOf(r, c).body}</div> : null))}</td></tr>}
+          {under.map((c) => (r.cells[c.key] ? <div key={c.key} className="ans-under">{lab(c)}{cellOf(r, c).body}</div> : null))}</td></tr>}
       </Fragment>;
     })}</tbody>
   </table>;
@@ -120,7 +132,7 @@ export function AnswerTable({ b }: { b: Table }) {
         {g2(r)}
         <tr className="ans-nrow"><th colSpan={figCols.length} scope="colgroup">{cellOf(r, b.columns[0]).body}</th></tr>
         <tr className={means.length ? "has-m" : undefined}>{figCols.map((c) => td(r, c, best, true))}</tr>
-        {means.length > 0 && <tr className="ans-mrow2"><td colSpan={figCols.length}>{under.map((c) => (r.cells[c.key] ? <div key={c.key} className="ans-under">{cellOf(r, c).body}</div> : null))}</td></tr>}
+        {means.length > 0 && <tr className="ans-mrow2"><td colSpan={figCols.length}>{under.map((c) => (r.cells[c.key] ? <div key={c.key} className="ans-under">{lab(c)}{cellOf(r, c).body}</div> : null))}</td></tr>}
       </Fragment>;
     })}</tbody>
   </table> : null;
@@ -133,13 +145,14 @@ export function AnswerTable({ b }: { b: Table }) {
       {g3(r)}
       <tr className="ans-nrow"><th colSpan={3} scope="colgroup">{cellOf(r, b.columns[0]).body}</th></tr>
       {firsts.map((c) => { const ch = b.columns.find((x) => x.key === pairOf.get(c.key));
-        return <tr key={c.key} className="ans-pair"><th scope="row">{c.label}</th>{td(r, c, bestOf(r), true)}{ch ? td(r, ch, undefined, true) : <td />}</tr>; })}
+        return <tr key={c.key} className="ans-pair"><th scope="row">{c.label}</th>{td(r, c, bestOf(r), true)}{ch ? td(r, ch, undefined, true, true) : <td />}</tr>; })}
     </Fragment>)}</tbody>
   </table> : null;
   return <figure ref={box} className={"ans-tblw" + (pairs ? " has-pairs" : "")}>
     {b.title && <figcaption className="ans-h">{b.title}<Cites ids={srcs} /></figcaption>}
     {main}{measures}{paired}
-    {hidden > 0 && depth.onDetailed && <p className="ans-more-rows"><button type="button" onClick={depth.onDetailed}>{hidden} more {hidden === 1 ? "row" : "rows"} in Detailed</button></p>}
+    {hidden > 0 && depth.onDetailed && <p className="ans-more-rows"><button type="button" onClick={depth.onDetailed}>{earlier && hidden === shownAll.length - rows.length
+      ? `${hidden} earlier ${hidden === 1 ? per.unit.replace(/s$/, "") : per.unit}` : `${hidden} more ${hidden === 1 ? "row" : "rows"}`} in Detailed</button></p>}
     {b.note && <p className="ans-cap"><Words l={b.note} /></p>}
   </figure>;
 }

@@ -1025,7 +1025,7 @@
   "say1.0": {
    "value": "30.4%",
    "unit": "text",
-   "period": "Jul–Sep 2026",
+   "period": "FY26",
    "basis": null,
    "source": "s3",
    "display": "30.4%"
@@ -1037,14 +1037,24 @@
    "basis": null,
    "source": "s3",
    "display": "18.5%"
+  },
+  "why.0": {
+   "value": "27%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "27%"
   }
  },
  "blocks": [
   {
    "kind": "verdict",
-   "text": "ITC's net profit fell {np.by} to {np.now} in the Sep 2026 quarter. Lower operating profit took away the most: {op.effby} of the {pbt.effby} fall in profit before tax.",
+   "text": "ITC's net profit fell {np.by} to {np.now} in the Sep 2026 quarter, as its cigarette segment profit fell {why.0} after the excise of 1 Feb 2026. Lower operating profit took away the most: {op.effby} of the {pbt.effby} fall in profit before tax.",
    "sources": [
-    "s1"
+    "s1",
+    "s2",
+    "s5"
    ]
   },
   {
@@ -1219,6 +1229,7 @@
     },
     {
      "good": "up",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Profit before tax, without one-off items"
@@ -1239,6 +1250,7 @@
     },
     {
      "good": "none",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Tax"
@@ -1316,6 +1328,29 @@
    ]
   },
   {
+   "kind": "points",
+   "title": "What lies behind the quarter",
+   "items": [
+    {
+     "claim": "ITC's revenue includes the cigarette excise from 1 Feb 2026.",
+     "meaning": "Net revenue was {say0.0} ({say0.1}) and cigarette segment profit fell {say0.2}, the company said.",
+     "about": "report",
+     "source": "s2"
+    },
+    {
+     "claim": "ITC's yearly margin was {say1.0} in FY26, against {say1.1} in Jul–Sep 2026.",
+     "meaning": "The excise year has not yet run a full financial year through its accounts.",
+     "about": "report",
+     "source": "s3"
+    }
+   ],
+   "sources": [
+    "s2",
+    "s3",
+    "s5"
+   ]
+  },
+  {
    "kind": "twosides",
    "left": {
     "title": "What went well",
@@ -1327,32 +1362,12 @@
    "right": {
     "title": "What did not",
     "points": [
-     "Sales rose but operating profit fell. Sales were {rev.by} higher and operating profit {op.by} lower.",
+     "Sales rose but operating profit fell on a year earlier. Sales were {rev.by} higher and operating profit {op.by} lower.",
      "Profit fell on the year and on the quarter. It was {np.by} lower than a year earlier and {np.qby} lower than in the Jun 2026 quarter."
     ]
    },
    "sources": [
     "s1"
-   ]
-  },
-  {
-   "kind": "points",
-   "title": "What lies behind the quarter",
-   "items": [
-    {
-     "claim": "ITC's revenue includes the cigarette excise from 1 Feb 2026: net revenue was {say0.0} ({say0.1}) and cigarette segment profit fell {say0.2}, the company said.",
-     "about": "report",
-     "source": "s2"
-    },
-    {
-     "claim": "ITC's yearly margin was {say1.0} in FY26, against {say1.1} in Jul–Sep 2026: the excise year has not yet run a full financial year through its accounts.",
-     "about": "report",
-     "source": "s3"
-    }
-   ],
-   "sources": [
-    "s2",
-    "s3"
    ]
   },
   {
@@ -1442,6 +1457,12 @@
      "id": "s4",
      "name": "FinLit Glossary: Operating profit",
      "link": "/glossary/operating-profit"
+    },
+    {
+     "id": "s5",
+     "name": "FinLit Learn: Fast Moving Consumer Goods, risks and who is most exposed",
+     "date": "2026-12-20",
+     "link": "/learn/sectors/map/fast-moving-consumer-goods?view=full"
     }
    ]
   },

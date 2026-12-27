@@ -137,7 +137,8 @@
      "key": "fc",
      "label": "Foreign: change in points",
      "type": "text",
-     "priority": 2
+     "priority": 2,
+     "changeOf": "f"
     },
     {
      "key": "d",
@@ -149,7 +150,8 @@
      "key": "dc",
      "label": "Indian: change in points",
      "type": "text",
-     "priority": 2
+     "priority": 2,
+     "changeOf": "d"
     }
    ],
    "rows": [

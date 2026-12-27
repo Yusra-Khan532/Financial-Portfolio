@@ -711,6 +711,7 @@
    "kind": "verdict",
    "text": "Reliance Industries runs the Jamnagar refining complex, petrochemical plants, a retail chain and Jio's telecom business. Its sales in FY26 were {y.rev.times} the FY21 figure, and its net profit rose {y.np.by}. Its operating margin is about the same: {y.opm.now}.",
    "sources": [
+    "s1",
     "s3"
    ]
   },
@@ -950,7 +951,7 @@
    "left": {
     "title": "What got stronger",
     "points": [
-     "Sales grew from FY21 to FY26. They rose in every one of the {y.n.steps} years, to {y.rev.times} the FY21 figure."
+     "Sales grew from FY21 to FY26. They rose in every one of the {y.n.steps} years."
     ]
    },
    "right": {

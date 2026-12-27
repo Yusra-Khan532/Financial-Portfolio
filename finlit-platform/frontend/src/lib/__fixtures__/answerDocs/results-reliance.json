@@ -800,14 +800,23 @@
    "loss": true,
    "display": "₹26,994 crore",
    "short": "26,994"
+  },
+  "why.0": {
+   "value": "68%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "68%"
   }
  },
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Reliance Industries' net profit rose {np.by} to {np.now} in the Sep 2026 quarter. Higher operating profit added the most: {op.effby}, more than the whole {pbt.effby} rise in profit before tax.",
+   "text": "Reliance Industries' net profit rose {np.by} to {np.now} in the Sep 2026 quarter, and the company said its oil-to-chemicals earnings rose {why.0} on refining margins. Higher operating profit added the most: {op.effby}, more than the whole {pbt.effby} rise in profit before tax.",
    "sources": [
-    "s1"
+    "s1",
+    "s3"
    ]
   },
   {
@@ -961,6 +970,7 @@
     },
     {
      "good": "none",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Tax"
@@ -995,7 +1005,7 @@
        "cell": "np.chg"
       },
       "means": {
-       "text": "What is left for shareholders."
+       "text": "What is left for shareholders. It is less than the profit after tax: usually a part belongs to other owners of group companies."
       }
      }
     }
@@ -1046,7 +1056,7 @@
    "right": {
     "title": "What did not",
     "points": [
-     "Less of each rupee of sales was kept. Operating profit rose {op.by}, while revenue rose {rev.by}."
+     "Less of each rupee of sales was kept than a year earlier. Operating profit rose {op.by}, while revenue rose {rev.by}."
     ]
    },
    "sources": [
@@ -1089,6 +1099,7 @@
     3,
     7
    ],
+   "note": "Other income was far above its usual size in Jun 2025; FinLit doesn't hold what it was.",
    "sources": [
     "s1"
    ]
@@ -1135,6 +1146,12 @@
      "id": "s2",
      "name": "FinLit Glossary: Operating profit",
      "link": "/glossary/operating-profit"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit Learn: Energy, company snapshots",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/map/energy?view=full"
     }
    ]
   },

@@ -5,7 +5,7 @@
 // plain text stays, as before). It never formats a cell: `display` is final; a chart's `value` is only placed, and named in its labels. Pure.
 
 export const DOC_VERSION = 1;
-export type Unit = "inr_cr" | "inr" | "pct" | "pct2" | "pp" | "pp2" | "x" | "count" | "days" | "text";
+export type Unit = "inr_cr" | "inr" | "pct" | "pct2" | "pp" | "pp2" | "pts2" | "x" | "count" | "days" | "text";
 export type Derived = { formula: string; op: string; inputs: string[] };
 export type Cell = { value: number | string; unit: Unit; period: string; basis: string | null; source: string; display: string; short?: string;
   derived?: Derived; signed?: boolean; loss?: boolean };
@@ -111,15 +111,15 @@ export function chartValue(v: number | null, unit: Unit, loss = false, whole = f
   if (v == null) return "not held";
   const a = Math.abs(v);
   const n = unit === "inr_cr" ? grp(a, a < 100 ? 1 : 0) : unit === "inr" ? grp(a, 2) : unit === "pct" || unit === "pp" || unit === "x" ? grp(a, 1)
-    : unit === "pct2" || unit === "pp2" ? grp(a, 2) : grp(a, 0);
+    : unit === "pct2" || unit === "pp2" || unit === "pts2" ? grp(a, 2) : grp(a, 0);
   const body = unit === "inr_cr" ? (whole ? `₹${n}\u00a0crore` : n) : unit === "inr" ? `₹${n}`
     : n + (unit === "pct" || unit === "pct2" ? "%" : unit === "pp" || unit === "pp2" ? "\u00a0pp" : unit === "x" ? "×" : unit === "days" ? "\u00a0days" : "");
   return v < 0 ? (loss ? `loss of ${body}` : `−${body}`) : body;
 }
-export const UNIT_CAPTION: Record<Unit, string> = { inr_cr: "₹ crore", inr: "₹", pct: "%", pct2: "%", pp: "percentage points", pp2: "percentage points", x: "times", count: "", days: "days", text: "" };
+export const UNIT_CAPTION: Record<Unit, string> = { inr_cr: "₹ crore", inr: "₹", pct: "%", pct2: "%", pp: "percentage points", pp2: "percentage points", pts2: "points", x: "times", count: "", days: "days", text: "" };
 
 // ---- the check ----------------------------------------------------------------------------------------------------------------------------
-const UNITS: Unit[] = ["inr_cr", "inr", "pct", "pct2", "pp", "pp2", "x", "count", "days", "text"];
+const UNITS: Unit[] = ["inr_cr", "inr", "pct", "pct2", "pp", "pp2", "pts2", "x", "count", "days", "text"];
 const arr = (x: unknown): unknown[] => (Array.isArray(x) ? x : []);
 const goodOf = (x: unknown): Good | undefined => (x === "up" || x === "down" || x === "none" ? x : undefined);
 const rec = (x: unknown): Record<string, unknown> => (x && typeof x === "object" && !Array.isArray(x) ? x as Record<string, unknown> : {});
@@ -317,6 +317,24 @@ export function phoneColumns(t: Table, figures: number): { keep: Column[]; under
   const [name, ...rest] = t.columns;
   const figs = rest.filter((c) => c.type !== "text").sort((a, b) => a.priority - b.priority).slice(0, figures);
   return { keep: [name, ...rest.filter((c) => figs.includes(c))], under: rest.filter((c) => c.type === "text") };
+}
+/** A period's label ("FY24", "Q2 FY27", "Jul–Sep 2026", "Sep 2025", "2024-25", "H1 FY26", "TTM"): a row of a table over time. */
+export const periodLabel = (t: string): boolean => periodRe.test(t.trim().replace(/\s(?:quarter|half|year)$/i, ""));
+const periodRe =
+  /^(?:(?:Q[1-4]|H[12]|9M)\s?)?FY\s?'?\d{2}(?:\d{2})?(?:[–-]\d{2,4})?$|^(?:(?:\d{1,2}\s)?[A-Z][a-z]{2,8}(?:[–-][A-Z][a-z]{2,8})?\s)?(?:19|20)\d{2}(?:[–-]\d{2,4})?$|^(?:TTM|LTM|last 12 months)$/i;
+/** A period's year, for order: "FY24" → 2024, "Sep 2025" → 2025.75; NaN when none is read. */
+export const periodYear = (t: string): number => {
+  const fy = /FY\s?'?(\d{2,4})/i.exec(t); if (fy) return (fy[1].length === 2 ? 2000 + Number(fy[1]) : Number(fy[1])) + (/^Q([1-4])/i.exec(t.trim()) ? Number(/^Q([1-4])/i.exec(t.trim())![1]) / 4 - 1 : 0);
+  const y = /((?:19|20)\d{2})/.exec(t); if (!y) return NaN;
+  const m = /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*(?:\s(?:19|20)\d{2}|\s*$|\s(?:quarter|half|year))/i.exec(t) ?? /[–-](Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/i.exec(t);
+  return Number(y[1]) + (m ? "janfebmaraprmayjunjulaugsepoctnovdec".indexOf(m[1].toLowerCase()) / 36 : 0);
+};
+/** The rows of a table over time: a table whose every row is named by a period. Such a table keeps up to eight periods on Auto (a missing year
+ *  breaks the reading); others, six. `unit` says what "n earlier …" counts. */
+export function periodRows(names: string[]): { cap: number; unit: string } {
+  const all = names.length > 0 && names.every(periodLabel);
+  if (!all) return { cap: 6, unit: "rows" };
+  return { cap: 8, unit: names.every((n) => /^FY|^(?:19|20)\d{2}(?:[–-]\d{2,4})?$/i.test(n.trim())) ? "years" : names.every((n) => /^Q[1-4]|^[A-Z][a-z]{2,8}[–-]/.test(n.trim())) ? "quarters" : "periods" };
 }
 /** A table of words only (no figure column): it stacks on a phone. */
 export const wordsOnly = (t: Table) => t.columns.every((c) => c.type === "text" || c.type === "date");

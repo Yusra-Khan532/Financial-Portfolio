@@ -11,7 +11,7 @@
   "r13.0": {
    "value": "₹4,192 crore",
    "unit": "text",
-   "period": "report of 18 Dec 2026",
+   "period": "FY22",
    "basis": null,
    "source": "s2",
    "display": "₹4,192 crore"
@@ -19,7 +19,7 @@
   "r13.1": {
    "value": "₹54,364 crore",
    "unit": "text",
-   "period": "report of 18 Dec 2026",
+   "period": "FY26",
    "basis": null,
    "source": "s2",
    "display": "₹54,364 crore"
@@ -27,7 +27,7 @@
   "r13.2": {
    "value": "89.8%",
    "unit": "text",
-   "period": "report of 18 Dec 2026",
+   "period": "FY26",
    "basis": null,
    "source": "s2",
    "display": "89.8%"
@@ -134,6 +134,22 @@
     ]
    }
   },
+  "q.opm.now": {
+   "value": 3.1,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s5",
+   "display": "3.1%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "q.op.now",
+     "q.rev.now"
+    ]
+   }
+  },
   "q.tax.now": {
    "value": 198.0,
    "unit": "inr_cr",
@@ -177,22 +193,6 @@
    "source": "s5",
    "display": "₹351 crore",
    "short": "351"
-  },
-  "q.ois.now": {
-   "value": 108.7,
-   "unit": "pct",
-   "period": "Sep 2026",
-   "basis": "consolidated",
-   "source": "s5",
-   "display": "108.7%",
-   "derived": {
-    "formula": "other income as a share of profit before tax",
-    "op": "share",
-    "inputs": [
-     "q.oi.now",
-     "q.pbt.now"
-    ]
-   }
   },
   "q.fin.now": {
    "value": 155.0,
@@ -264,22 +264,6 @@
     ]
    }
   },
-  "q.opm.now": {
-   "value": 3.1,
-   "unit": "pct",
-   "period": "Sep 2026",
-   "basis": "consolidated",
-   "source": "s5",
-   "display": "3.1%",
-   "derived": {
-    "formula": "operating profit as a share of revenue",
-    "op": "share",
-    "inputs": [
-     "q.op.now",
-     "q.rev.now"
-    ]
-   }
-  },
   "q.opm.then": {
    "value": 1.8,
    "unit": "pct",
@@ -293,6 +277,22 @@
     "inputs": [
      "q.op.then",
      "q.rev.then"
+    ]
+   }
+  },
+  "q.ois.now": {
+   "value": 108.7,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s5",
+   "display": "108.7%",
+   "derived": {
+    "formula": "other income as a share of profit before tax",
+    "op": "share",
+    "inputs": [
+     "q.oi.now",
+     "q.pbt.now"
     ]
    }
   },
@@ -357,7 +357,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Eternal earned {q.np.now} in the Sep 2026 quarter, up {q.np.by} on the year. Its price is {q.pe.now} a year's profit. The main point against it is its other income: {q.ois.now} of the Sep 2026 quarter's profit before tax.",
+   "text": "Eternal earned {q.np.now} in the Sep 2026 quarter, up {q.np.by} on the year. Its price is {q.pe.now} a year's profit. Against it: without other income it would have made a loss before tax.",
    "sources": [
     "s5",
     "s6"
@@ -380,10 +380,11 @@
    "right": {
     "title": "What stands against it",
     "points": [
-     "{q.oi.now} of the Sep 2026 quarter's profit before tax, {q.ois.now}, came from other income and not from what it sells."
+     "Without other income it would have made a loss before tax in the Sep 2026 quarter. That income was {q.oi.now}, more than the whole {q.pbt.now} of profit before tax."
     ]
    },
    "sources": [
+    "s1",
     "s2",
     "s5"
    ]
@@ -486,15 +487,16 @@
    "title": "What to watch next",
    "items": [
     {
+     "measure": "How much of the profit comes from other income.",
+     "why": "It made up {q.ois.now} of profit before tax this quarter."
+    },
+    {
      "measure": "Tax as a share of profit before tax.",
      "why": "Tax took {q.taxs.now} of the profit this quarter."
     },
     {
      "measure": "Whether operating profit gets closer to covering interest and depreciation.",
      "why": "It covered {q.cov.now} of them this quarter."
-    },
-    {
-     "measure": "The number of shares, and profit for each one."
     }
    ],
    "sources": [

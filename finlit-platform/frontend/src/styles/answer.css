@@ -58,6 +58,7 @@
 .ans-doc table.ans-tbl tbody th { font-weight: 600; }
 .ans-doc table.ans-tbl .n { text-align: right !important; font-variant-numeric: tabular-nums; }
 .ans-doc table.ans-tbl .ans-mrow { display: none; }
+.ans-doc table.ans-tbl .ans-lab { display: none; }   /* a wide answer's heads stand above every column */
 @container ans (min-width: 621px) { .ans-doc table.ans-tbl .n .ans-fig { white-space: nowrap; } }   /* a wide answer has room: a figure on one line; a narrow one may wrap between its words */
 .ans-doc table.ans-tbl td.m { color: var(--muted); }
 .ans-doc table.ans-tbl tbody tr:last-child > * { border-bottom: 0; }
@@ -139,6 +140,10 @@
   .ans-doc table.ans-tbl .ans-mrow > td { padding: 0 0 10px; color: var(--muted); border-bottom: 1px solid var(--border); }
   .ans-doc table.ans-tbl tbody tr.ans-mrow:last-child > td { border-bottom: 0; }
   .ans-doc table.ans-tbl th, .ans-doc table.ans-tbl td { padding-left: 6px; padding-right: 6px; }
+  .ans-doc table.ans-tbl tr > :first-child { padding-left: 0; }   /* the first column's head stands over its rows, at the left edge */
+  /* a column's name, where no head stands above its value (a stacked row, a line under the row): small, as a table heading (task #542) */
+  .ans-doc table.ans-tbl .ans-lab { display: block; margin-bottom: 1px; color: var(--muted); font-size: var(--fs-12); font-weight: 600; line-height: 1.4; }
+  .ans-doc table.ans-pairs .ans-lab { white-space: normal; }
   /* a comparison of three or more: the companies once at the top, each measure a small heading, its values side by side under it */
   
   .ans-doc table.ans-measures thead th { vertical-align: bottom; }
@@ -150,19 +155,11 @@
   .ans-doc table.ans-measures td.is-best { white-space: nowrap; }   /* "higher" stays on the figure's line */
   /* a table of words only stacks: each row a block, each cell under its column's name */
   .ans-doc table.ans-tbl.txt, .ans-doc table.ans-tbl.txt thead, .ans-doc table.ans-tbl.txt tbody, .ans-doc table.ans-tbl.txt tr { display: block; }
-  .ans-doc table.ans-tbl.txt thead tr { display: flex; flex-wrap: wrap; gap: 2px 14px; padding: 0 0 8px; border-bottom: 1px solid var(--border-strong); }
-  .ans-doc table.ans-tbl.txt thead th { display: inline; padding: 0; border: 0; }
-  .ans-doc table.ans-tbl.txt thead th:nth-child(n+3), .ans-doc table.ans-tbl.txt td:nth-child(n+3) { color: var(--muted); }   /* the second words column set apart by colour */
+  .ans-doc table.ans-tbl.txt thead { display: none; }   /* each value carries its column's name instead: heads over a stacked list say nothing */
   .ans-doc table.ans-tbl.txt tr { padding: 10px 0; border-bottom: 1px solid var(--border); }
   .ans-doc table.ans-tbl.txt tbody tr:last-child { border-bottom: 0; }
   .ans-doc table.ans-tbl.txt :is(th, td) { display: block; padding: 0; border: 0; }
-  .ans-doc table.ans-tbl.txt td { margin-top: 4px; }
-  .ans-doc table.ans-tbl.txt td::before { content: none; }   /* the heads stand once at the top; no label repeated in every row */
-  .ans-doc table.ans-tbl.txt tr:has(> td.txt-fig) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: baseline; }
-  .ans-doc table.ans-tbl.txt tr:has(> td.txt-fig) > :is(th, td) { grid-column: 1 / -1; }
-  .ans-doc table.ans-tbl.txt tr:has(> td.txt-fig) > th { grid-column: 1; grid-row: 1; }
-  .ans-doc table.ans-tbl.txt tr:has(> td.txt-fig) > td.txt-fig { grid-column: 2; grid-row: 1; margin-top: 0; text-align: right !important; font-weight: 600; }
-  .ans-doc table.ans-tbl.txt tr:has(> td.txt-fig) > td::before { content: none; }   /* the words explain themselves; the figure sits on the name's line */
+  .ans-doc table.ans-tbl.txt td { margin-top: 8px; }   /* every value the same weight; its small label says which column it is */
 }
 
 
@@ -228,3 +225,12 @@
   .ans-doc .pp-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .ans-doc .pp-short { display: inline; }
 }
+
+/* a chart of names lying on its side (a phone): each name and its value on one line, its bar under them; the one the answer names in green */
+.ans-doc .ans-hbars { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.ans-hb { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name v" "track track"; row-gap: 4px; column-gap: 12px; align-items: baseline; }
+.ans-hb-name { grid-area: name; } .ans-hb-v { grid-area: v; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ans-hb-track { grid-area: track; position: relative; height: 12px; }
+.ans-hb-track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: var(--ui-r-mark); background: color-mix(in srgb, var(--gold) 32%, var(--s2)); }
+:where(:root:not([data-theme="light"])) .ans-hb-track i { background: color-mix(in srgb, var(--gain) 26%, var(--s2)); }
+.ans-hb.on .ans-hb-track i { background: var(--gain); } .ans-hb.on.lossbar .ans-hb-track i { background: var(--loss); }

@@ -13,6 +13,10 @@ import BANK from "../../lib/__fixtures__/answerDocs/results-made-up-bank-with-ra
 import CMP2 from "../../lib/__fixtures__/answerDocs/comparison-maruti-tmpv.json";
 import CMP3 from "../../lib/__fixtures__/answerDocs/comparison-reliance-itc-idea.json";
 import MARUTI from "../../lib/__fixtures__/answerDocs/results-maruti.json";
+import ROE from "../../lib/__fixtures__/answerDocs/concept-roe-roce.json";
+import DIXM from "../../lib/__fixtures__/answerDocs/measure-dixon-margin.json";
+import OWNERS from "../../lib/__fixtures__/answerDocs/measure-reliance-owners.json";
+import RANK from "../../lib/__fixtures__/answerDocs/ranking-made-up.json";
 import { checkDoc, lineText } from "../../lib/answerDoc";
 import { Assistant, OPEN_AI } from "../Assistant";
 import { AnswerDocView } from "./AnswerDocView";
@@ -79,7 +83,9 @@ describe("the drawn answer", () => {
     const np = rows.find((r) => r.querySelector("th")?.textContent === "Net loss")!;
     expect([...np.querySelectorAll("td.n")].map((c) => c.textContent.replace(/\u00a0/g, " "))).toEqual(["5,975", "5,524", "loss wider by ₹451 crore"]);
     expect(np.nextElementSibling?.classList.contains("ans-mrow")).toBe(true);
-    expect(np.nextElementSibling?.querySelector(".ans-under:not(.ans-opt)")?.textContent).toBe(np.querySelector("td.m")?.textContent);
+    const means = np.nextElementSibling?.querySelector(".ans-under:not(.ans-opt)");
+    expect(means?.querySelector(".ans-lab")?.textContent).toBe("What it means");      // under the row, the value carries its column's name
+    expect(means?.textContent).toBe("What it means" + np.querySelector("td.m")?.textContent);
     expect(np.nextElementSibling?.querySelector(".ans-opt")?.textContent).toMatch(/^Sep 2025: /);   // the earlier period, shown there only while its column is dropped
   });
   it("with short forms a phone keeps three figures, the earlier period only while the row fits", () => {
@@ -235,7 +241,10 @@ describe("Auto and Detailed", () => {
     const { container } = draw(BANKS);
     const pairs = container.querySelector("table.ans-pairs")!;
     const first = pairs.querySelector("tr.ans-pair")!;
-    expect([...first.children].map((c) => c.textContent)).toEqual(["Foreign investors", "29.0%", "−0.77"]);
+    expect([...first.children].map((c) => c.querySelector(".ans-fig")?.textContent ?? c.textContent)).toEqual(["Foreign investors", "29.0%", "−0.77"]);
+    // the change carries its column's name: no bare number under no head
+    expect(first.children[2].querySelector(".ans-lab")?.textContent).toBe("Foreign: change in points");
+    expect(first.children[1].querySelector(".ans-lab")).toBeNull();                    // the line's head names the figure
   });
 });
 
@@ -246,6 +255,67 @@ describe("percentage points in a table", () => {
     expect(f.querySelector(".pp-long")?.textContent).toMatch(/percentage points$/);
     expect(f.querySelector(".pp-short")?.textContent).toMatch(/\u00a0?pts$/);
     expect(f.querySelector(".pp-short")?.getAttribute("aria-hidden")).toBe("true");
+  });
+});
+
+describe("the coordinator's points of 27 Dec 2026", () => {
+  it("a table of words: on a phone each value carries its column's name, both the same weight", () => {
+    const { container } = draw(ROE);
+    const t = container.querySelector("table.ans-tbl.txt")!;
+    const row = t.querySelector("tbody tr")!;
+    expect([...row.querySelectorAll("td .ans-lab")].map((l) => l.textContent)).toEqual(["ROE", "ROCE"]);
+    expect(row.querySelector("th .ans-lab")).toBeNull();                                // the row's own name needs none
+  });
+  it("the first column's head is never a figure head; one unit over the figures only when they all carry it", () => {
+    const { container } = draw(DIXM);
+    const heads = [...container.querySelectorAll(".ans-tbl.ans-main thead th")];
+    expect(heads[0].textContent).toBe("Period");                                        // not "₹ crore" over percent columns
+    expect(heads[0].classList.contains("n")).toBe(false);
+    const fy21 = [...container.querySelectorAll(".ans-tbl.ans-main tbody tr")].find((r) => r.querySelector("th")?.textContent === "FY21")!;
+    expect(fy21.textContent).toContain("₹6,448\u00a0crore");                              // its own unit, in full, under "Sales"
+    const o = draw(OWNERS).container.querySelector(".ans-tbl.ans-main thead th")!;
+    expect(o.textContent).toBe("Holder"); expect(o.classList.contains("n")).toBe(false);
+  });
+  it("a table over time keeps up to eight periods on Auto, the newest; more wait under 'n earlier years'", () => {
+    const d = structuredClone(DIXM) as typeof DIXM;
+    const t = d.blocks.find((b) => b.kind === "table") as unknown as { rows: { cells: Record<string, unknown>; detail?: boolean }[]; columns: { key: string }[] };
+    expect(draw(d).container.querySelectorAll(".ans-tbl.ans-main tbody tr:not(.ans-mrow)")).toHaveLength(8);
+    cleanup();
+    const k = t.columns[0].key;
+    const more = ["FY19", "FY20"].map((y) => ({ ...t.rows[0], cells: { ...t.rows[0].cells, [k]: { text: y } } }));
+    t.rows.unshift(...more);
+    const onDetailed = vi.fn();
+    const { container } = render(<MemoryRouter><AnswerDocView doc={checkDoc(d).doc!} detailed={false} onDetailed={onDetailed} /></MemoryRouter>);
+    const names = [...container.querySelectorAll(".ans-tbl.ans-main tbody tr:not(.ans-mrow) > th")].map((x) => x.textContent);
+    expect(names).toHaveLength(8);
+    expect(names[0]).toBe("FY21");                                                      // the newest eight
+    expect(container.querySelector(".ans-more-rows button")?.textContent).toBe("2 earlier periods in Detailed");
+    fireEvent.click(container.querySelector(".ans-more-rows button")!);
+    expect(onDetailed).toHaveBeenCalled();
+    cleanup();
+    const all = render(<MemoryRouter><AnswerDocView doc={checkDoc(d).doc!} detailed /></MemoryRouter>).container;
+    expect(all.querySelectorAll(".ans-tbl.ans-main tbody tr:not(.ans-mrow) > th")).toHaveLength(10);   // Detailed: every period
+  });
+  it("a chart of companies: every bar named and valued, the one line 1 names marked", () => {
+    const { container } = draw(RANK);
+    const c = container.querySelector(".ans-chart")!;
+    const texts = [...c.querySelectorAll("svg text, .ans-hb-name, .ans-hb-v")].map((x) => x.textContent);
+    for (const n of ["Alpha (made up)", "Beta (made up)", "Gamma (made up)", "1,100", "1,200", "950"]) expect(texts).toContain(n);
+    const on = [...c.querySelectorAll(".ans-bar.on, .ans-hb.on")];
+    expect(on).toHaveLength(1);
+    expect(on[0].textContent).toContain("1,200");                                       // Beta, which line 1 names first
+  });
+  it("two sides with the block's sources and no title: the badges on both sides", () => {
+    const { container } = draw(BANK);
+    const sides = [...container.querySelectorAll(".ans-side")];
+    const ts = (BANK.blocks as { kind: string; sources?: string[]; title?: string }[]).find((b) => b.kind === "twosides");
+    if (ts?.sources && !ts.title) for (const s of sides) expect(s.querySelector(".ans-h .ans-cn")).not.toBeNull();
+    else expect(sides.length).toBe(2);
+  });
+  it("a points change written as a bare figure (unit 'pts2') is kept, not dropped", () => {
+    const d = checkDoc(OWNERS);
+    expect(d.dropped).toEqual([]);
+    expect(Object.values(d.doc!.cells).some((c) => c.unit === "pts2" && c.display === "+0.43")).toBe(true);
   });
 });
 

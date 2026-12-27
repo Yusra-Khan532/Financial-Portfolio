@@ -560,6 +560,14 @@
     ]
    }
   },
+  "say0.0": {
+   "value": "2.7%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s4",
+   "display": "2.7%"
+  },
   "say1.0": {
    "value": "2.7%",
    "unit": "text",
@@ -568,37 +576,32 @@
    "source": "s5",
    "display": "2.7%"
   },
-  "say2.0": {
-   "value": "2.7%",
-   "unit": "text",
-   "period": "Jul–Sep 2026",
-   "basis": null,
-   "source": "s6",
-   "display": "2.7%"
-  },
-  "say2.1": {
+  "say1.1": {
    "value": "3.7%",
    "unit": "text",
    "period": "Jul–Sep 2026",
    "basis": null,
-   "source": "s6",
+   "source": "s5",
    "display": "3.7%"
   },
-  "say2.2": {
+  "say1.2": {
    "value": "₹80 crore",
    "unit": "text",
    "period": "Jul–Sep 2026",
    "basis": null,
-   "source": "s6",
+   "source": "s5",
    "display": "₹80 crore"
   }
  },
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Dixon makes smartphones, televisions, lighting and appliances for other brands. Contract makers earn a few paise in the rupee. Its operating margin was {aq.opm.now} in the Sep 2026 quarter, against {aq.opm.then} a year earlier.",
+   "text": "A thin margin comes with the work. Dixon makes smartphones, televisions, lighting and appliances for other brands. Contract makers earn a few paise in the rupee. Its operating margin was {aq.opm.now} in the Sep 2026 quarter, against {aq.opm.then} a year earlier.",
    "sources": [
-    "s2"
+    "s2",
+    "s4",
+    "s5",
+    "s6"
    ]
   },
   {
@@ -819,25 +822,21 @@
    "title": "What lies behind the margin",
    "items": [
     {
-     "claim": "Contract manufacturers such as Dixon Technologies (India), Amber Enterprises India and PG Electroplast make phones, TVs, ACs and parts for other brands; their margins are thin and they need very large volumes, so their revenue is large against their profit.",
+     "claim": "Dixon's phone incentive has ended.",
+     "meaning": "Its operating margin was {say0.0} in Jul–Sep 2026, FinLit's report of 11 Dec 2026 notes.",
      "about": "report",
      "source": "s4"
     },
     {
-     "claim": "Dixon's phone incentive has ended, and its operating margin was {say1.0} in Jul–Sep 2026, FinLit's report of 11 Dec 2026 notes.",
+     "claim": "Contract makers earn a few paise in the rupee.",
+     "meaning": "So a small cost rise or a lost order hits profit hard: Dixon's operating margin was {say1.0} and Amber's {say1.1} in Jul–Sep 2026, and Amber made a loss of {say1.2}.",
      "about": "report",
      "source": "s5"
-    },
-    {
-     "claim": "Contract makers earn a few paise in the rupee, so a small cost rise or a lost order hits profit hard: Dixon's operating margin was {say2.0} and Amber's {say2.1} in Jul–Sep 2026, and Amber made a loss of {say2.2}.",
-     "about": "report",
-     "source": "s6"
     }
    ],
    "sources": [
     "s4",
-    "s5",
-    "s6"
+    "s5"
    ]
   },
   {
@@ -879,24 +878,18 @@
     },
     {
      "id": "s4",
-     "name": "FinLit Learn: Consumer Durables, how companies here make money",
-     "date": "2026-12-18",
-     "link": "/learn/sectors/consumer-durables?view=full"
-    },
-    {
-     "id": "s5",
      "name": "FinLit Learn: Consumer Durables, policy and regulation",
      "date": "2026-12-18",
      "link": "/learn/sectors/consumer-durables/consumer-durables?view=full"
     },
     {
-     "id": "s6",
+     "id": "s5",
      "name": "FinLit Learn: Consumer Durables, risks and who is most exposed",
      "date": "2026-12-18",
      "link": "/learn/sectors/consumer-durables/consumer-durables?view=full"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "name": "FinLit Learn: Consumer Electronics, company snapshots",
      "date": "2026-12-21",
      "link": "/learn/sectors/consumer-durables/consumer-durables/consumer-electronics?view=full"

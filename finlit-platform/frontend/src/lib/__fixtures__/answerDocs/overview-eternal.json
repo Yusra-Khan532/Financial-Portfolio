@@ -189,47 +189,6 @@
    "display": "₹351 crore",
    "short": "351"
   },
-  "q.ois.now": {
-   "value": 108.7,
-   "unit": "pct",
-   "period": "Sep 2026",
-   "basis": "consolidated",
-   "source": "s2",
-   "display": "108.7%",
-   "derived": {
-    "formula": "other income as a share of profit before tax",
-    "op": "share",
-    "inputs": [
-     "q.oi.now",
-     "q.pbt.now"
-    ]
-   }
-  },
-  "q.oi.then": {
-   "value": 352.0,
-   "unit": "inr_cr",
-   "period": "Sep 2025",
-   "basis": "consolidated",
-   "source": "s2",
-   "display": "₹352 crore",
-   "short": "352"
-  },
-  "q.ois.then": {
-   "value": 272.9,
-   "unit": "pct",
-   "period": "Sep 2025",
-   "basis": "consolidated",
-   "source": "s2",
-   "display": "272.9%",
-   "derived": {
-    "formula": "other income as a share of profit before tax",
-    "op": "share",
-    "inputs": [
-     "q.oi.then",
-     "q.pbt.then"
-    ]
-   }
-  },
   "q.fin.now": {
    "value": 155.0,
    "unit": "inr_cr",
@@ -297,6 +256,22 @@
     "op": "size",
     "inputs": [
      "q.np.chg"
+    ]
+   }
+  },
+  "q.ois.now": {
+   "value": 108.7,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "108.7%",
+   "derived": {
+    "formula": "other income as a share of profit before tax",
+    "op": "share",
+    "inputs": [
+     "q.oi.now",
+     "q.pbt.now"
     ]
    }
   },
@@ -563,6 +538,7 @@
    "kind": "verdict",
    "text": "Eternal runs Zomato, the food delivery app, and Blinkit, the largest listed quick commerce app. It had sales of {y.rev.now} in FY26. In the Sep 2026 quarter its net profit rose {q.np.by} on a year earlier: higher operating profit added {q.op.effby}.",
    "sources": [
+    "s1",
     "s2",
     "s4"
    ]
@@ -576,12 +552,13 @@
    "title": "What to know first",
    "items": [
     {
-     "claim": "Eternal's sales went from {y.rev.then} to {y.rev.now}, FY22 to FY26; it made a net profit of {y.np.sizenow}, but FY22 held a large one-off item.",
-     "about": "years"
+     "claim": "Eternal's sales went from {y.rev.then} to {y.rev.now}, FY22 to FY26.",
+     "about": "years",
+     "meaning": "It made a net profit of {y.np.sizenow}, but FY22 held a large one-off item."
     },
     {
-     "claim": "In the latest quarter, profit leaned less on other income.",
-     "meaning": "That income was {q.ois.now} of profit before tax, against {q.ois.then} a year earlier.",
+     "claim": "In the latest quarter, without other income it would have made a loss before tax.",
+     "meaning": "That income was {q.oi.now}, more than the whole {q.pbt.now} of profit before tax.",
      "about": "finding"
     }
    ],
@@ -602,7 +579,7 @@
      "name": "P/E, last 12 months",
      "cell": "q.pe.now",
      "good": "none",
-     "says": "very high: profit is small beside the price"
+     "says": "profit is small beside the price"
     },
     {
      "name": "Debt against equity, last 12 months",
@@ -764,7 +741,7 @@
     "title": "Strengths",
     "points": [
      "Sales grew from FY22 to FY26. They rose in every one of the {y.n.steps} years, from {y.rev.then} to {y.rev.now}.",
-     "In the Sep 2026 quarter: operating profit moved far more than sales. Sales were {q.rev.by} higher and operating profit {q.op.by} higher."
+     "In the Sep 2026 quarter: operating profit grew far faster than sales. Sales were {q.rev.by} higher and operating profit {q.op.by} higher."
     ]
    },
    "right": {
@@ -784,15 +761,16 @@
    "title": "What to watch next",
    "items": [
     {
+     "measure": "How much of the profit comes from other income.",
+     "why": "It made up {q.ois.now} of profit before tax this quarter."
+    },
+    {
      "measure": "Tax as a share of profit before tax.",
      "why": "Tax took {q.taxs.now} of the profit this quarter."
     },
     {
      "measure": "Whether operating profit gets closer to covering interest and depreciation.",
      "why": "It covered {q.cov.now} of them this quarter."
-    },
-    {
-     "measure": "The number of shares, and profit for each one."
     }
    ],
    "sources": [

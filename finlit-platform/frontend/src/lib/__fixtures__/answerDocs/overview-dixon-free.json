@@ -597,8 +597,8 @@
    "title": "What to know first",
    "items": [
     {
-     "claim": "Dixon Technologies' sales in FY26 were {y.rev.times} the FY21 figure, and its net profit {y.np.times}.",
-     "meaning": "Its operating margin fell to {y.opm.now}, from {y.opm.then}.",
+     "claim": "Dixon Technologies' sales in FY26 were {y.rev.times} the FY21 figure.",
+     "meaning": "Its net profit was {y.np.times}. Its operating margin fell to {y.opm.now}, from {y.opm.then}.",
      "about": "years"
     },
     {
@@ -783,13 +783,13 @@
    "left": {
     "title": "Strengths",
     "points": [
-     "Sales grew from FY21 to FY26. They rose in every one of the {y.n.steps} years, to {y.rev.times} the FY21 figure."
+     "Sales grew from FY21 to FY26. They rose in every one of the {y.n.steps} years."
     ]
    },
    "right": {
     "title": "Risks",
     "points": [
-     "In the Sep 2026 quarter: sales moved far more than operating profit. Sales were {q.rev.by} higher and operating profit {q.op.by} higher."
+     "In the Sep 2026 quarter: operating profit grew far more slowly than sales. Sales were {q.rev.by} higher and operating profit {q.op.by} higher."
     ]
    },
    "sources": [
@@ -802,7 +802,7 @@
    "title": "What to watch next",
    "items": [
     {
-     "measure": "Whether other income recovers.",
+     "measure": "How much of the profit comes from other income.",
      "why": "It made up {q.ois.now} of profit before tax this quarter."
     },
     {

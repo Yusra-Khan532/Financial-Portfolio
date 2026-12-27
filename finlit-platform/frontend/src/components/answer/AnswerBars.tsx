@@ -4,8 +4,10 @@
 // at its line's right end (a long name wraps, never cut), a gap where a value is not held. Periods under it: all where they fit, else the first,
 // the marked and the last, the last one right-aligned; none ever cut by the edge. Every value is in its tooltip and in a list a screen reader
 // reads; the source number and unit under it, then the chart's note.
+// A chart of companies (or any names, not periods): every bar named and valued, the highlight on the one the answer's first line names (none if
+// it names none); where the names don't fit under their bars (a phone), the bars lie on their side, each name, value and bar on its own line.
 import { useEffect, useRef, useState } from "react";
-import { UNIT_CAPTION, chartValue, type Chart } from "../../lib/answerDoc";
+import { UNIT_CAPTION, chartValue, lineText, periodLabel, type Chart } from "../../lib/answerDoc";
 import { ChartZoom } from "../ChartZoom";
 import { Cites, Words, nb, useDoc } from "./Words";
 
@@ -59,7 +61,9 @@ export function AnswerBars({ b }: { b: Chart }) {
   const endW = line ? Math.max(...b.series.map((_, si) => Math.max(endT[si].length * CHB, ...names[si].map((t) => t.length * CHB)))) + 26 : 0;
   const gutter = line ? Math.min(W * (named2 ? 0.46 : 0.3), endW) : 0;
   const PW = W - gutter;
-  const H = narrow ? 172 : 204, TOP = line ? 12 : 22, BOT = 28, plotH = H - TOP - BOT;
+  // a marked bar below zero has its value under it, so the plot leaves a line of room above the periods
+  const lowMark = !line && b.series[0].values.some((v) => v != null && v < 0);
+  const H = narrow ? 172 : 204, TOP = line ? 12 : 22, BOT = lowMark ? 46 : 28, plotH = H - TOP - BOT;
   const all = b.series.flatMap((s) => s.values.filter((v): v is number => v != null));
   let lo = Math.min(...all), hi = Math.max(...all);
   if (!line) { lo = Math.min(0, lo); hi = Math.max(0, hi); } else { const pad = (hi - lo) * 0.12 || Math.abs(hi) * 0.1 || 1; lo -= pad; hi += pad; }
@@ -67,11 +71,18 @@ export function AnswerBars({ b }: { b: Chart }) {
   const y = (v: number) => TOP + ((hi - v) / span) * plotH;
   const band = (PW - LG) / n, cx = (i: number) => LG + band * i + band / 2;
   const last = b.series[0].values.reduce<number>((m, v, i) => (v != null ? i : m), n - 1);
+  // names, not periods: the bar the verdict names first is the one marked
+  const cat = !line && !b.x.every(periodLabel);
+  const said = cat ? lineText(doc.blocks[0]?.kind === "verdict" ? doc.blocks[0].text : undefined, doc.cells) : "";
+  const firstNamed = cat ? b.x.map((x, i) => [said.indexOf(x), i] as const).filter(([at]) => at >= 0).sort((a, c) => a[0] - c[0])[0]?.[1] : undefined;
   // the marked bars: the chart's own marks; for a "how it changed" answer, which sets the first year against the latest, the first and the last
-  const marks = new Set(line ? [] : b.marks?.length ? b.marks : doc.type === "change" ? [b.series[0].values.findIndex((v) => v != null), last] : [last]);
+  const marks = new Set(line ? [] : b.marks?.length ? b.marks : cat ? (firstNamed != null ? [firstNamed] : [])
+    : doc.type === "change" ? [b.series[0].values.findIndex((v) => v != null), last] : [last]);
   const label = (i: number) => (narrow || n > 6 ? shortX(b.x[i]) : b.x[i]);
   const room = Math.max(...b.x.map((_, i) => label(i).length)) * CH + 12;
   const wanted = band >= room ? b.x.map((_, i) => i) : [...new Set([0, ...[...marks].sort((a, c) => a - c), n - 1])];
+  // names that don't fit under their bars, or values wider than their slot: the bars lie on their side
+  const lying = cat && (band < room || b.series[0].values.some((v) => chartValue(v, b.unit, b.series[0].loss).length * CHB > band - 4));
   const named: number[] = [];
   for (const i of wanted) { if (named.length && (i - named[named.length - 1]) * band < room) { if (i === n - 1) named[named.length - 1] = i; continue; } named.push(i); }
   const xAnchor = (i: number) => { const half = (label(i).length * CH) / 2; return cx(i) + half > PW ? ["end", PW] as const : cx(i) - half < LG ? ["start", LG] as const : ["middle", cx(i)] as const; };
@@ -99,6 +110,13 @@ export function AnswerBars({ b }: { b: Chart }) {
   return <figure className="ans-chart">
     <figcaption className="ans-h">{nb(b.title)}{UNIT_CAPTION[b.unit] && <span className="ans-unit"> · <span className="nobr">{UNIT_CAPTION[b.unit]}</span></span>}<Cites ids={b.sources?.length ? b.sources : [b.source]} always /></figcaption>
     <ChartZoom label={b.title}><div ref={box} className="ans-chart-box">
+      {lying ? (() => { const vs = b.series[0].values, top = Math.max(...vs.map((v) => Math.abs(v ?? 0))) || 1;
+        return <ul className="ans-hbars" aria-label={b.title}>{b.x.map((x, i) => { const v = vs[i];
+          return <li key={i} className={"ans-hb" + (marks.has(i) ? " on" : "") + (v != null && v < 0 && b.series[0].loss ? " lossbar" : "")} title={tip(i)}>
+            <span className="ans-hb-name">{x}</span>
+            <span className="ans-hb-v">{v == null ? "not held" : chartValue(v, b.unit, b.series[0].loss)}</span>
+            <span className="ans-hb-track" aria-hidden="true">{v != null && <i style={{ width: `max(3px, ${(Math.abs(v) / top) * 100}%)` }} />}</span>
+          </li>; })}</ul>; })() :
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={b.title}>
         {(!line || (lo < 0 && hi > 0)) && <line className="ans-base" x1={LG} x2={PW} y1={y(0)} y2={y(0)} />}
         {!line ? b.series[0].values.map((v, i) => {
@@ -109,14 +127,22 @@ export function AnswerBars({ b }: { b: Chart }) {
             onMouseEnter={() => setPick(i)} onMouseLeave={() => setPick(null)} onClick={() => setPick((p) => (p === i ? null : i))}>
             <title>{tip(i)}</title>
             <rect x={x} y={top} width={bw} height={h} rx={3} />
-            {on && (() => { const wide = t.length * CHB > band - 4;     // wider than its slot: anchored to its bar's outer edge, never over the neighbour
-              const anchor = wide && i === 0 ? "start" : wide && i === n - 1 ? "end" : "middle";
-              const tx = anchor === "start" ? Math.max(LG, x) : anchor === "end" ? Math.min(PW, x + bw) : valueAt(t, cx(i));
-              // a value that reaches over a neighbour's bar is lifted above that bar's top, never drawn into it
-              const w = t.length * CHB, l = anchor === "start" ? tx : anchor === "end" ? tx - w : tx - w / 2, rgt = l + w;
-              const over = b.series[0].values.flatMap((u, j) => { if (j === i || u == null) return []; const bx = cx(j) - bw / 2; return bx < rgt && bx + bw > l ? [Math.min(y(u), y(0))] : []; });
-              const ty = neg ? y(0) - 7 : Math.min(top - 7, ...over.map((o) => o - 7));
-              return <text className="ans-v" x={tx} y={Math.max(13, ty)} textAnchor={anchor}>{t}</text>; })()}{/* a loss's value above the base line, clear of the periods */}
+            {(on || cat) && (() => {
+              // a value wider than its slot may stand centred, from its bar's left edge or to its right edge; a value that reaches over a neighbour's
+              // bar is lifted above that bar's top, never drawn into it; of the three, the one nearest its own bar; a loss's value stands under its
+              // own red bar, above the periods; the outer edges first for the first and last bars
+              const w = t.length * CHB, wide = w > band - 4, base = neg ? y(v) + 15 : top - 7;
+              const tries = (wide ? (i === 0 ? ["start", "middle"] : i === n - 1 ? ["end", "middle"] : ["middle", "start", "end"]) : ["middle"]) as ("start" | "middle" | "end")[];
+              const at = tries.map((anchor) => {
+                const tx = anchor === "start" ? Math.max(LG, x) : anchor === "end" ? Math.min(PW, x + bw) : valueAt(t, cx(i));
+                const l = anchor === "start" ? tx : anchor === "end" ? tx - w : tx - w / 2, rgt = l + w;
+                const over = b.series[0].values.flatMap((u, j) => { if (j === i || u == null || (neg && u >= 0)) return []; const bx = cx(j) - bw / 2;
+                  return bx < rgt && bx + bw > l ? [neg ? y(u) : Math.min(y(u), y(0))] : []; });
+                // a loss's value under its own bar, below any neighbour loss it reaches; a profit's above, over any neighbour it reaches
+                return { anchor, tx, ty: neg ? Math.max(base, ...over.map((o) => o + 15)) : Math.min(base, ...over.map((o) => o - 7)), fits: l >= LG - 1 && rgt <= PW + 1 };
+              });
+              const best = at.filter((c) => c.fits).sort((c, d) => (neg ? c.ty - d.ty : d.ty - c.ty))[0] ?? at[0];
+              return <text className="ans-v" x={best.tx} y={Math.max(13, best.ty)} textAnchor={best.anchor}>{t}</text>; })()}
           </g>;
         }) : b.series.map((s, si) => {
           const pts = s.values.map((v, i) => (v == null ? null : [cx(i), y(v)] as const));
@@ -136,7 +162,7 @@ export function AnswerBars({ b }: { b: Chart }) {
         {lows.map((l) => { const t = chartValue(l.v, b.unit, b.series[l.si].loss); return <text key={"l" + l.si} className="ans-end val" x={valueAt(t, cx(l.i))} y={y(l.v) + 18} textAnchor="middle">{t}</text>; })}
         {starts.map((e) => <text key={"s" + e.si} className="ans-end val" x={LG - 6} y={e.y + 5} textAnchor="end">{e.lines[0]}</text>)}
         {named.map((i) => { const [anchor, x] = xAnchor(i); return <text key={i} className="ans-x" x={x} y={H - 8} textAnchor={anchor}>{label(i)}</text>; })}
-      </svg>
+      </svg>}
     </div></ChartZoom>
     <p className="ans-tip" aria-live="polite">{pick != null ? tip(pick) : ""}</p>
     {line && !named2 && b.series.length > 1 && <ul className="ans-legend">{b.series.map((s, si) => <li key={si}><svg width="22" height="10" aria-hidden="true" className={"ans-line s" + si}><path d="M1,5H21" /></svg>{s.name}</li>)}</ul>}

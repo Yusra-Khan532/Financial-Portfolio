@@ -71,12 +71,146 @@
    "basis": null,
    "source": "s1",
    "display": "12.8%"
+  },
+  "tcs.price": {
+   "value": "−22.6%",
+   "unit": "text",
+   "period": "the year to 20 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "−22.6%"
+  },
+  "tcs.cc": {
+   "value": "2.8%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "2.8%"
+  },
+  "tcs.rev": {
+   "value": "+11.2%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "+11.2%"
+  },
+  "tcs.opm": {
+   "value": "25.7%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "25.7%"
+  },
+  "infy.price": {
+   "value": "−32.5%",
+   "unit": "text",
+   "period": "the year to 20 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "−32.5%"
+  },
+  "infy.cc": {
+   "value": "1.5%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "1.5%"
+  },
+  "infy.rev": {
+   "value": "+10.7%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "+10.7%"
+  },
+  "infy.opm": {
+   "value": "23.7%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "23.7%"
+  },
+  "hcltech.price": {
+   "value": "−13.0%",
+   "unit": "text",
+   "period": "the year to 20 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "−13.0%"
+  },
+  "hcltech.cc": {
+   "value": "2.6%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "2.6%"
+  },
+  "hcltech.rev": {
+   "value": "+11.5%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "+11.5%"
+  },
+  "hcltech.opm": {
+   "value": "21.0%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "21.0%"
+  },
+  "wipro.price": {
+   "value": "−29.1%",
+   "unit": "text",
+   "period": "the year to 20 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "−29.1%"
+  },
+  "wipro.cc": {
+   "value": "0.6%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "0.6%"
+  },
+  "wipro.rev": {
+   "value": "+9.1%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "+9.1%"
+  },
+  "wipro.opm": {
+   "value": "19.6%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "19.6%"
   }
+ },
+ "links": {
+  "Tata Consultancy Services": "/stocks/TCS",
+  "Infosys": "/stocks/INFY",
+  "HCL Technologies": "/stocks/HCLTECH",
+  "Wipro": "/stocks/WIPRO"
  },
  "blocks": [
   {
    "kind": "verdict",
-   "text": "FinLit's reports don't give a reason for the move. Most Indian IT shares fell over the year to 20 Dec 2026: {fell} of {of}, and the middle one lost {mid}. The results behind them show slow growth at the largest companies and slightly thinner margins.",
+   "text": "Most Indian IT shares fell over the year to 20 Dec 2026: {fell} of {of}, the middle one by {mid}. Growth at the largest companies was slow and margins were slightly thinner; FinLit's reports don't say which of these moved the shares.",
    "sources": [
     "s1"
    ]
@@ -84,6 +218,123 @@
   {
    "kind": "scope",
    "text": "Listed software and consulting companies large enough to compare; prices to 20 Dec 2026."
+  },
+  {
+   "kind": "table",
+   "title": "The four largest: the share price over the year, and results for Jul–Sep 2026",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Company",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "price",
+     "label": "Share price, one year",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "cc",
+     "label": "Growth without the rupee's effect",
+     "type": "text",
+     "priority": 2
+    },
+    {
+     "key": "rev",
+     "label": "Growth in rupees",
+     "type": "text",
+     "priority": 2
+    },
+    {
+     "key": "opm",
+     "label": "Operating margin",
+     "type": "text",
+     "priority": 2
+    }
+   ],
+   "rows": [
+    {
+     "cells": {
+      "name": {
+       "text": "Tata Consultancy Services"
+      },
+      "price": {
+       "cell": "tcs.price"
+      },
+      "cc": {
+       "cell": "tcs.cc"
+      },
+      "rev": {
+       "cell": "tcs.rev"
+      },
+      "opm": {
+       "cell": "tcs.opm"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Infosys"
+      },
+      "price": {
+       "cell": "infy.price"
+      },
+      "cc": {
+       "cell": "infy.cc"
+      },
+      "rev": {
+       "cell": "infy.rev"
+      },
+      "opm": {
+       "cell": "infy.opm"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "HCL Technologies"
+      },
+      "price": {
+       "cell": "hcltech.price"
+      },
+      "cc": {
+       "cell": "hcltech.cc"
+      },
+      "rev": {
+       "cell": "hcltech.rev"
+      },
+      "opm": {
+       "cell": "hcltech.opm"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Wipro"
+      },
+      "price": {
+       "cell": "wipro.price"
+      },
+      "cc": {
+       "cell": "wipro.cc"
+      },
+      "rev": {
+       "cell": "wipro.rev"
+      },
+      "opm": {
+       "cell": "wipro.opm"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "points",

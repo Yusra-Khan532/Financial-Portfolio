@@ -24,12 +24,20 @@
    "source": "s3",
    "display": "1"
   },
+  "why.0": {
+   "value": "68%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "68%"
+  },
   "q.op.now": {
    "value": 56616.0,
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s5",
+   "source": "s6",
    "loss": true,
    "display": "₹56,616 crore",
    "short": "56,616"
@@ -39,7 +47,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s5",
+   "source": "s6",
    "loss": true,
    "display": "₹45,885 crore",
    "short": "45,885"
@@ -49,7 +57,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s5",
+   "source": "s6",
    "signed": true,
    "display": "+23.4%",
    "derived": {
@@ -66,7 +74,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s5",
+   "source": "s6",
    "display": "₹3,32,861 crore",
    "short": "3,32,861"
   },
@@ -75,7 +83,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s5",
+   "source": "s6",
    "display": "₹2,58,898 crore",
    "short": "2,58,898"
   },
@@ -84,7 +92,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s5",
+   "source": "s6",
    "signed": true,
    "display": "+28.6%",
    "derived": {
@@ -101,7 +109,7 @@
    "unit": "pct",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s5",
+   "source": "s6",
    "display": "17.0%",
    "derived": {
     "formula": "operating profit as a share of revenue",
@@ -117,7 +125,7 @@
    "unit": "pct",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s5",
+   "source": "s6",
    "display": "17.7%",
    "derived": {
     "formula": "operating profit as a share of revenue",
@@ -133,7 +141,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s5",
+   "source": "s6",
    "loss": true,
    "display": "₹25,548 crore",
    "short": "25,548"
@@ -143,7 +151,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s5",
+   "source": "s6",
    "loss": true,
    "display": "₹18,165 crore",
    "short": "18,165"
@@ -153,7 +161,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s5",
+   "source": "s6",
    "signed": true,
    "display": "+40.6%",
    "derived": {
@@ -170,7 +178,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s5",
+   "source": "s6",
    "display": "40.6%",
    "derived": {
     "formula": "the size of the change",
@@ -185,7 +193,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s5",
+   "source": "s6",
    "loss": true,
    "display": "₹38,613 crore",
    "short": "38,613"
@@ -195,7 +203,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s5",
+   "source": "s6",
    "loss": true,
    "display": "₹29,124 crore",
    "short": "29,124"
@@ -205,7 +213,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s5",
+   "source": "s6",
    "signed": true,
    "display": "+32.6%",
    "derived": {
@@ -221,10 +229,11 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Reliance Industries told the exchange on 23 Dec 2026: Network{f0.0} Media & Investments Limited has become a direct subsidiary of the Company. Reliance Industries' latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier.",
+   "text": "Reliance Industries told the exchange on 23 Dec 2026: Network{f0.0} Media & Investments Limited has become a direct subsidiary of the Company. In the Sep 2026 quarter its net profit rose {q.np.by} on a year earlier: its oil-to-chemicals earnings rose {why.0} on refining margins.",
    "sources": [
     "s2",
-    "s5"
+    "s5",
+    "s6"
    ]
   },
   {
@@ -371,13 +380,13 @@
        "cell": "q.np.chg"
       },
       "means": {
-       "text": "What is left for shareholders."
+       "text": "What is left for shareholders. It is less than the profit after tax: usually a part belongs to other owners of group companies."
       }
      }
     }
    ],
    "sources": [
-    "s5"
+    "s6"
    ]
   },
   {
@@ -390,7 +399,7 @@
     }
    ],
    "sources": [
-    "s5"
+    "s6"
    ]
   },
   {
@@ -400,12 +409,6 @@
   {
    "kind": "sources",
    "items": [
-    {
-     "id": "s1",
-     "name": "FinLit Learn: Oil, Gas & Consumable Fuels, company snapshots",
-     "date": "2026-12-20",
-     "link": "/learn/sectors/oil-gas-consumable-fuels?view=full"
-    },
     {
      "id": "s2",
      "name": "General Updates, filed with the exchange",
@@ -426,6 +429,12 @@
     },
     {
      "id": "s5",
+     "name": "FinLit Learn: Energy, company snapshots",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/map/energy?view=full"
+    },
+    {
+     "id": "s6",
      "name": "FinLit company report, quarterly results, Reliance Industries, quarter ended 30 Sep 2026",
      "link": "/stocks/RELIANCE#financials"
     }
