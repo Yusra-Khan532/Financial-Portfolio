@@ -29,6 +29,8 @@ ROWS = [
     ("BNK-16", "B49", "Is my bank deposit insured, and up to how much?", "covered by the Deposit Insurance and Credit Guarantee Corporation (DICGC) up to ₹5 lakh"),
     ("DEA-18", "B93", "How do tender-offer and open-market buybacks differ, and how are they taxed now?", "A tender-offer buyback takes shares from all holders in proportion"),
     ("PFT-18", "B82", "How are dividends, interest and F&O profits taxed?", "Dividends and interest are added to your other income and taxed at your slab rate"),
+    ("PFT-20", "B82", "What is tax-loss harvesting, and is it allowed in India?", "Tax-loss harvesting means selling an investment that has fallen in value"),
+    ("CUR-09", "B75", "What is the real effective exchange rate (REER), and what does it say about the rupee?", "The real effective exchange rate (REER) is"),
     ("REG-06", "B84", "What is the difference between a SEBI-registered investment adviser and a research analyst?", "A SEBI-registered investment adviser gives advice"),
 ]
 FACTS = {
@@ -37,7 +39,10 @@ FACTS = {
                "(DICGC Annual Report 2025-26)"],
     "DEA-18": ["from 1 Apr 2025 to 31 Jul 2026", "from 1 Aug 2026", "less than 15% of the company's paid-up capital and free reserves",
                "as amended up to 6 Jul 2026", "announced in the Budget of 1 Feb 2026", "about 30% in effect for non-corporate promoters"],
-    "PFT-18": ["that page doesn't say how F&O profits are classed, so FinLit gives no rate for them", "about ₹15,600", "0.05% on futures"],
+    "PFT-18": ["FinLit's F&O Academy describes F&O gains and losses as generally treated as non-speculative business income",
+               "carried forward for up to eight years against business income", "about ₹15,600", "0.05% on futures"],
+    "PFT-20": ["FinLit holds no record of India's rules on setting off capital losses", "if the rules allow the set-off", "12.5% above ₹1.25 lakh"],
+    "CUR-09": ["FinLit shows no REER index for the rupee", "36.1%", "(Federal Reserve H.10)"],
     "REG-06": ["as amended up to 25 Nov 2025", "trading calls are not investment advice", "as amended up to 10 Oct 2026", "1,119", "2,510"],
     "BND-05": ["FinLit has no estimate of it", "about 0.8 points", "but no term premium"],
     "BNK-11": ["(15 − 6) ÷ (12 − 6) = 1.5 times book", "(10 − 6) ÷ (12 − 6) = 0.67 times", "provision coverage ratio"],
@@ -111,7 +116,11 @@ def test_two_part_rows_name_what_finlit_has_no_figure_for_in_line_one():
         _, doc_id, q, _ = next(r for r in ROWS if r[0] == rid)
         a = next(x for x in _doc(doc_id)["ai_answers"] if x["q"] == q)["a"]
         assert needle in a, rid
-    assert "What is the real effective exchange rate (REER), and is the rupee overvalued?" not in _faq_rows(_doc("B75"))   # CUR-09 waits: its question trips task #872's no-verdict check
+    assert "What is the real effective exchange rate (REER), and is the rupee overvalued?" not in _faq_rows(_doc("B75"))   # CUR-09's page question leaves out task #872's valuation label
+    for rid in ("CUR-09", "PFT-20"):
+        _, doc_id, q, _ = next(r for r in ROWS if r[0] == rid)
+        row = _faq_rows(_doc(doc_id))[q]
+        assert not re.search(r"\b(over-?valued|under-?valued|fairly valued|attractively valued)\b", q + " " + row, re.I), rid
 
 
 def test_no_advice_words_in_the_rows():
