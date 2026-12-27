@@ -40,10 +40,11 @@ def test_a_charge_raises_the_p_e_and_says_so_neutrally():
     assert "Lowered" not in oneoff.line(e)                  # a charge makes P/E higher: the same neutral opening for every case
 
 
-def test_jsw_dulux_roce_on_another_basis_gets_no_line():
+def test_jsw_dulux_roce_on_another_basis_is_unproven_with_no_amounts_and_no_line():
     # FY26: exceptional Rs 1,845.9 Cr inside EBIT Rs 2,377.6 Cr; the page shows the provider's 19.28%, which neither of FinLit's bases gives
     pl, bs = y(1845.9, 2365.48, 12.12, 2451.64, None, assets=3795.32, cl=1143.15)
-    assert oneoff.roce_entry(pl, bs, 19.28) is None
+    e = oneoff.roce_entry(pl, bs, 19.28)
+    assert e == {"kind": "gain", "level": "unproven"} and oneoff.line(e) is None
     own = round((2365.48 + 12.12) / (3795.32 - 1143.15) * 100, 2)                          # FinLit's own basis: 89.65%
     assert oneoff.roce_entry(pl, bs, own) == {"kind": "gain", "level": "most", "exceptionalCr": 1845.9, "period": "FY26", "pbtWithoutCr": 519.58}
 
@@ -71,16 +72,36 @@ def test_a_loss_turned_into_a_profit_is_a_gain_whatever_its_share():
     assert e["kind"] == "gain" and e["level"] == "most" and e["pbtWithoutCr"] == -20.0 and "a loss of ₹20 crore" in oneoff.line(e)
 
 
-def test_a_missing_quarter_or_exceptional_row_gives_nothing():
-    assert oneoff.pe_entry(q([1078.0, None, 1611.0, -462.0], IDEA_Q["rows"]["profit_before_tax"], IDEA_Q["rows"]["net_profit"]), IDEA_PE, IDEA_MCAP) is None
+def test_a_missing_quarter_or_exceptional_row_is_unknown_never_free_of_one_offs():
+    # the test can't be made: "unknown", no line (an answer may use the figure but never says it is free of one-off items)
+    unknown = {"level": "unknown"}
+    assert oneoff.pe_entry(q([1078.0, None, 1611.0, -462.0], IDEA_Q["rows"]["profit_before_tax"], IDEA_Q["rows"]["net_profit"]), IDEA_PE, IDEA_MCAP) == unknown
     three = {"periods": Q4[1:], "rows": {k: v[1:] for k, v in IDEA_Q["rows"].items()}}
-    assert oneoff.pe_entry(three, IDEA_PE, IDEA_MCAP) is None
-    assert oneoff.pe_entry({"periods": Q4, "rows": {"profit_before_tax": [1, 1, 1, 1], "net_profit": [1, 1, 1, 1]}}, 10.0, 40.0) is None
+    assert oneoff.pe_entry(three, IDEA_PE, IDEA_MCAP) == unknown
+    assert oneoff.pe_entry({"periods": Q4, "rows": {"profit_before_tax": [1, 1, 1, 1], "net_profit": [1, 1, 1, 1]}}, 10.0, 40.0) == unknown
+    pl, bs = y(None, 400.0, 100.0, 2000.0, 500.0, assets=3000.0, cl=1000.0)
+    assert oneoff.roce_entry(pl, bs, 25.0) == unknown and oneoff.line(unknown) is None
+    assert oneoff.pe_entry(None, None, IDEA_MCAP) is None and oneoff.roce_entry(None, None, None) is None   # no figure shown: nothing to say
+
+
+def test_a_company_with_nothing_at_15_percent_gives_none():
+    assert _level([5.0, 0.0, 0.0, 0.0]) is None
+    pl, bs = y(10.0, 400.0, 100.0, 2000.0, 500.0, assets=3000.0, cl=1000.0)            # 10 of EBIT 500
+    assert oneoff.roce_entry(pl, bs, 25.0) is None and oneoff.roce_entry(pl, bs, 12.0) is None   # checked, nothing: None on either basis
 
 
 def test_no_line_unless_our_inputs_give_the_figure_shown_within_one_percent():
-    assert oneoff.pe_entry(IDEA_Q, round(IDEA_PE * 1.02, 2), IDEA_MCAP) is None        # a P/E of another basis or date
-    assert oneoff.pe_entry(IDEA_Q, None, IDEA_MCAP) is None and oneoff.pe_entry(IDEA_Q, IDEA_PE, None) is None
+    unproven = {"kind": "gain", "level": "unproven"}
+    assert oneoff.pe_entry(IDEA_Q, round(IDEA_PE * 1.02, 2), IDEA_MCAP) == unproven    # a P/E of another basis or date
+    assert oneoff.pe_entry(IDEA_Q, IDEA_PE, None) == unproven and oneoff.line(unproven) is None
+    assert oneoff.pe_entry(IDEA_Q, None, IDEA_MCAP) is None                             # no P/E shown
+
+
+def test_vodafone_idea_roce_of_38_percent_is_unproven():
+    # FY26 stored: exceptional Rs 58,607 Cr, profit before tax Rs 34,548 Cr, finance costs Rs 21,495 Cr; negative equity; the page's 38.47%
+    # is the provider's own, which neither FinLit basis gives (EBIT 56,043 / 1,51,949 = 36.9%)
+    pl, bs = y(58607.0, 34548.0, 21495.0, -35758.0, 149455.0, assets=191638.0, cl=39689.0)
+    assert oneoff.roce_entry(pl, bs, 38.47) == {"kind": "gain", "level": "unproven"}
 
 
 def test_roce_gain_on_finlits_own_basis_and_a_lender_without_roce():
@@ -98,6 +119,9 @@ def test_a_plan_that_cannot_see_a_ratio_does_not_get_its_line():
             "oneOff": {"pe": {"kind": "gain"}, "roce": {"kind": "gain"}}}
     out = redact_section("ratios", data, "free")
     assert "roce" not in out["latest"] and out["oneOff"] == {"pe": {"kind": "gain"}, "roce": None}
+    for hidden in ({"kind": "gain", "level": "unproven"}, {"level": "unknown"}):          # the plan redaction drops both new states too
+        data["oneOff"] = {"pe": {"level": "unknown"}, "roce": hidden}
+        assert redact_section("ratios", data, "free")["oneOff"] == {"pe": {"level": "unknown"}, "roce": None}
 
 
 def test_a_small_p_e_shown_to_two_decimals_is_judged_by_its_rounding():
@@ -106,12 +130,26 @@ def test_a_small_p_e_shown_to_two_decimals_is_judged_by_its_rounding():
     mcap = round(0.535 * sum(kiri["rows"]["net_profit"]), 2)
     e = oneoff.pe_entry(kiri, 0.54, mcap)
     assert e["kind"] == "gain" and e["exceptionalCr"] == 5881.23 and e["pbtWithoutCr"] == 105.85     # 98% of profit before tax
-    assert oneoff.pe_entry(kiri, 0.56, mcap) is None
+    assert oneoff.pe_entry(kiri, 0.56, mcap) == {"kind": "gain", "level": "unproven"}
 
 
 def test_the_report_ratios_section_carries_the_field(reliance_bundle):
     from finlit.snapshot import build
     s = build(reliance_bundle)
     assert set(s["ratios"]["oneOff"]) == {"pe", "roce"}
-    assert s["ratios"]["oneOff"] == {"pe": None, "roce": None}       # the recorded Reliance quarters carry no one-off at half its profit
+    assert s["ratios"]["oneOff"] == {"pe": None, "roce": None}       # the recorded Reliance quarters carry no one-off at 15% of its profit
     assert "pe" in s["ratios"]["latest"]                               # nothing renamed, no figure changed
+
+
+def test_a_row_dropped_as_all_zero_is_nil_only_where_the_provider_sent_zero():
+    # the statements drop an all-zero row, so a missing row is "reported as nil" only if the raw quarters carry 0 (the recorded Reliance case)
+    no_row = {"periods": Q4, "rows": {"profit_before_tax": [50.0, 50.0, 50.0, 50.0], "net_profit": [40.0, 40.0, 40.0, 40.0]}}
+    raw = [{"period_end": f"2026-0{m}-30", "exceptionalItemsBeforeTax": 0} for m in (3, 6, 9)] + [{"period_end": "2025-12-31", "exceptionalItemsBeforeTax": 0}]
+    latest = {"pe": {"value": 10.0}}
+    assert oneoff.one_off(None, no_row, None, latest, 1600.0, None, raw)["pe"] is None                    # checked: nothing
+    assert oneoff.one_off(None, no_row, None, latest, 1600.0, None, None)["pe"] == {"level": "unknown"}     # no raw rows: can't tell
+    unsent = [{k: v for k, v in r.items() if k != "exceptionalItemsBeforeTax"} for r in raw]
+    assert oneoff.one_off(None, no_row, None, latest, 1600.0, None, unsent)["pe"] == {"level": "unknown"}  # not reported
+    pl = {"periods": ["FY26"], "rows": {"profit_before_tax": [400.0], "finance_costs": [100.0]}}
+    _, bs = y(0.0, 0.0, 0.0, 2000.0, 500.0, assets=3000.0, cl=1000.0)
+    assert oneoff.one_off(pl, None, bs, {"roce": {"value": 25.0}}, None, [{"period_end": "2026-03-31", "exceptionalItemsBeforeTax": 0}])["roce"] is None

@@ -210,7 +210,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     _history_ends(ratio_view, pl)              # #899: each ratio year's end date, so the page shows "year to Sep 2026" beside a non-March year
     # 27 Dec 2026 (coordinator; ANSWER-FORMAT on Vodafone Idea): whether one-off items are inside the P/E and the ROCE shown, on their own inputs
     # (finlit/oneoff.py); the figures are never changed, the page adds one line beside each
-    ratio_view["oneOff"] = oneoff.one_off(pl, pl_q, bs, ratio_view.get("latest") or {}, market_cap)
+    ratio_view["oneOff"] = oneoff.one_off(pl, pl_q, bs, ratio_view.get("latest") or {}, market_cap, pl_rows, pl_q_rows)
 
     metrics: Dict[str, Optional[float]] = {k: v["value"] for k, v in ratio_view["latest"].items()}
     metrics.update({k: v for k, v in computed.items() if v is not None})
