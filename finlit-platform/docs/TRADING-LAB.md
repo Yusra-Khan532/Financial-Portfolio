@@ -91,7 +91,7 @@ pick ranking label, the trade plan (entry, exits, R:R, size) and the "conviction
 
 Steps (one PR each):
 
-1. **Engine** (this PR): `lab/flow.py`, job `lab-flow` every 3 minutes in market hours plus the closing snapshot, migration 144
+1. **Engine** (this PR): `lab/flow.py`, job `lab-flow` every 3 minutes in market hours plus the closing snapshot, migration 144 (task #951, 27 Dec 2026: it starts only on trading days, retries included, `SESSION_DAYS` in `jobs/registry.py`; Dhan's market feed answers HTTP 502 on weekends and exchange holidays, and the 25 Dec closing snapshot's retries took the run-alone turn all weekend)
    (`fno_futures`, `fno_oi_daily`), `GET /api/lab/flow`. One Dhan quote call per snapshot covers every F&O share and its current and next futures
    contract; OI change is against the previous close of the same contracts (stored by the engine; a missing day is filled once from Dhan's daily
    history); pivots only when FinLit's stored previous day matches the quote's previous close. Formulas in the module's docstring.

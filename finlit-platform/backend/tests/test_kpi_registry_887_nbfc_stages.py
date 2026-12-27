@@ -87,7 +87,7 @@ def test_figures_outside_the_plausible_range_are_dropped():
 def test_the_job_reads_lenders_presentations_with_this_reader():
     fin = [(rid, kinds) for ind, rid, _, kinds in S.READERS if ind == "Finance"]
     assert fin == [(S.NR.READER, (R.RESULTS,)), (ND.READER, (R.DECK, "Investor day"))]
-    assert ND.READER == "nbfc-deck-1" and S.SAMPLE_LABELS[ND.READER] == ND.LABELS
+    assert ND.READER == "nbfc-deck-2" and S.SAMPLE_LABELS[ND.READER] == ND.LABELS
 
 
 def test_a_results_figure_comes_before_the_presentations_for_stage_3():
