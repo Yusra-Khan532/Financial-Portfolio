@@ -31,14 +31,42 @@ def _at(rows: Dict[str, Any], key: str, i: Optional[int]) -> Optional[float]:
     return B._num(vals[i]) if i is not None and 0 <= i < len(vals) else None
 
 
-def quarter_of(fin: Any) -> Optional[Dict[str, Any]]:
+_QTR = re.compile(r"\bq([1-4])(?:\s*[-,]?\s*(?:of\s+)?fy\s*'?(\d{4}|\d{2}))?\b", re.I)
+_MONTH = re.compile(r"\b(mar(?:ch)?|june?|sept?(?:ember)?|dec(?:ember)?)\b(?:[ -]*(?:quarter\s*)?(?:of\s*)?((?:19|20)\d{2}))?", re.I)
+_YEARLY = re.compile(r"\b(?:annual|yearly|full[- ]year|half[- ]year\w*|h[12]\b|nine months|9m\b|fy\s*'?\d{2,4}|last year's|previous quarter|quarter before last)", re.I)
+_MONTH_NO = {"mar": 3, "jun": 6, "sep": 9, "dec": 12}
+
+
+def asked_quarter(question: str) -> Any:
+    """The quarter a question names: None (it names none: the newest), (month, year or None), or "other" for a period that is no single
+    quarter this filler can answer (a full year, a half year). Pure."""
+    q = question or ""
+    m = _QTR.search(q)
+    if m:
+        month = {1: 6, 2: 9, 3: 12, 4: 3}[int(m.group(1))]
+        fy = int(m.group(2)) if m.group(2) else None
+        fy = fy + 2000 if fy is not None and fy < 100 else fy
+        return month, (None if fy is None else fy if month == 3 else fy - 1)
+    m = _MONTH.search(q)
+    if m and not _YEARLY.search(q):
+        return _MONTH_NO[m.group(1)[:3].lower()], int(m.group(2)) if m.group(2) else None
+    return "other" if _YEARLY.search(q) else None
+
+
+def quarter_of(fin: Any, asked: Any = None) -> Optional[Dict[str, Any]]:
     """The newest quarter with a revenue or a net profit, and the quarter it is set against: the same one a year earlier, else the one just
-    before, else none. None when no quarter is held."""
+    before, else none. `asked` (asked_quarter) picks the quarter the question names. None when that quarter is not held."""
     q = ((fin or {}).get("quarterly") or {}).get("pl") if isinstance(fin, dict) else None
     if not isinstance(q, dict):
         return None
     periods, ends, rows = q.get("periods") or [], q.get("periodEnds") or [], q.get("rows") or {}
     held = [i for i in range(min(len(periods), len(ends))) if ends[i] and (_at(rows, "revenue", i) is not None or _at(rows, "net_profit", i) is not None)]
+    if asked == "other":
+        return None
+    if asked is not None:
+        month, year = asked
+        held = held[:next((n + 1 for n in range(len(held) - 1, -1, -1) if int(str(ends[held[n]])[5:7]) == month
+                           and year in (None, int(str(ends[held[n]])[:4]))), 0)]
     if not held:
         return None
     i = held[-1]
@@ -278,10 +306,18 @@ def _sides(d: _Doc, rows: Sequence[Dict[str, Any]], q: Dict[str, Any], titles: T
     return out
 
 
+def _back(end: Any, months: int) -> str:
+    """'Dec 2025' for the quarter `months` before a quarter's end."""
+    e = date.fromisoformat(str(end)[:10])
+    n = e.year * 12 + e.month - 1 - months
+    return f"{D.MONTHS[n % 12]} {n // 12}"
+
+
 def _chart(d: _Doc, q: Dict[str, Any], src: str) -> Optional[Dict[str, Any]]:
     """Net profit over the last 8 quarters, with a gap where a quarter is not held, and the one-offs inside it named."""
-    lo = max(0, q["i"] - CHART_QUARTERS + 1)
-    idx = list(range(lo, q["i"] + 1))
+    at = {B._gap(q["ends"][q["i"]], q["ends"][k]): k for k in range(q["i"] + 1) if q["ends"][k]}
+    back = [n for n in range(3 * (CHART_QUARTERS - 1), -1, -3) if n <= max(at)]
+    idx = [at.get(n) for n in back]
     np_ = [_at(q["rows"], "net_profit", k) for k in idx]
     held = [v for v in np_ if v is not None]
     if len(held) < 3 or np_[-1] is None:
@@ -297,10 +333,10 @@ def _chart(d: _Doc, q: Dict[str, Any], src: str) -> Optional[Dict[str, Any]]:
     ones: Dict[str, List[str]] = {}
     for k, v in zip(idx, np_):
         for f, word in (("exceptional_items", "one-off"), ("discontinued_profit", "discontinued-operations")):
-            o = _at(q["rows"], f, k)
+            o = _at(q["rows"], f, k) if k is not None else None
             if o and v is not None and abs(o) >= MATERIAL * abs(v):
                 ones.setdefault(f"{word} {'gain' if o > 0 else 'charge' if f == 'exceptional_items' else 'loss'}", []).append(q["periods"][k])
-    out = {"kind": "chart", "title": title, "form": "bar", "unit": "inr_cr", "x": [q["periods"][k] for k in idx],
+    out = {"kind": "chart", "title": title, "form": "bar", "unit": "inr_cr", "x": [q["periods"][k] if k is not None else _back(q["ends"][q["i"]], n) for k, n in zip(idx, back)],
            "series": [{"name": "Net profit", "values": np_, "loss": True}], "source": src}
     if ones:
         out["note"] = "Not like for like: " + "; ".join(f"a large {what} is inside {' and '.join(', '.join(ps).rsplit(', ', 1))}" for what, ps in ones.items()) + "."
@@ -329,7 +365,7 @@ def _method(d: _Doc, lender: bool, one_off: bool) -> Optional[Dict[str, Any]]:
 def results(sym: str, name: str, fin: Any, registry: Any = None, question: str = "", lender: bool = False,
             sides: Tuple[str, str] = ("What went well", "What did not"), next_results: Optional[str] = None) -> Optional[Dict[str, Any]]:
     """The document for a quarter's results, whole and checked; None when no quarter is held (the answer then takes another road)."""
-    q = quarter_of(fin)
+    q = quarter_of(fin, asked_quarter(question))
     if q is None:
         return None
     d = _Doc()

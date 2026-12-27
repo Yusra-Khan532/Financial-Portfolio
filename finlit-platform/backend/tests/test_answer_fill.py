@@ -165,3 +165,23 @@ def test_the_example_files_the_page_is_drawn_against_are_current():
     import answer_doc_examples as X
     for name, body in X.files().items():
         assert json.loads((X.OUT / f"{name}.json").read_text(encoding="utf-8")) == json.loads(json.dumps(body)), f"{name}: run scripts/answer_doc_examples.py"
+
+
+@pytest.mark.parametrize("q,now", [
+    ("ITC's latest results", "Sep 2026"), ("ITC Q1 FY27 results", "Jun 2026"), ("ITC results for the March 2026 quarter", "Mar 2026"),
+    ("How was ITC's June quarter?", "Jun 2026"), ("ITC Q3 results", "Dec 2025"), ("ITC Q4 FY 2025 results", "Mar 2025")])
+def test_the_quarter_the_question_names_is_the_one_answered(q, now):
+    doc = results("ITC", question=q)
+    assert D.validate(doc) == [] and doc["cells"]["np.now"]["period"] == now and now in block(doc, "verdict")["text"]
+
+
+@pytest.mark.parametrize("q", ["ITC Q1 FY20 results", "ITC FY26 annual results", "ITC results for September 2019", "ITC H1 results"])
+def test_a_period_not_held_gets_no_other_quarter_s_document(q):
+    assert results("ITC", question=q) is None
+
+
+def test_a_quarter_missing_from_the_middle_is_a_gap_on_the_chart():
+    keep = [i for i in range(12) if i != 9]                                # Mar 2026 is not held
+    ch = block(results("RELIANCE", cut("RELIANCE", keep)), "chart")
+    assert ch["x"] == ["Dec 2024", "Mar 2025", "Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"]
+    assert ch["series"][0]["values"][5] is None and "seven quarters" in ch["title"]

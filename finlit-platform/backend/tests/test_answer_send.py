@@ -1,0 +1,145 @@
+"""The `doc` event (ask/answersend.py): beside the text on every path with the switch on, and not one byte changed with it off."""
+import asyncio
+import json
+
+import pytest
+from starlette.responses import JSONResponse, StreamingResponse
+from test_answer_fill import FIVE
+
+from finlit.ask import answerdoc as D
+from finlit.ask import answersend as S
+
+CHUNKS = [b'event: meta\ndata: {"cached": false}\n\n', b'event: text\ndata: {"text": "hello"}\n\n', b'event: done\ndata: {"engine": "card"}\n\n']
+
+
+def resp(chunks=CHUNKS, closed=None):
+    async def gen():
+        try:
+            for c in chunks:
+                yield c
+        finally:
+            if closed is not None:
+                closed.append(True)
+    return StreamingResponse(gen(), media_type="text/event-stream")
+
+
+async def read(r):
+    return [c async for c in r.body_iterator]
+
+
+async def some():
+    return {"v": 1}
+
+
+async def test_off_the_response_is_handed_back_untouched_and_nothing_is_read(monkeypatch):
+    monkeypatch.delenv("ASK_EXPLAIN", raising=False)
+    r = resp()
+    inner = r.body_iterator
+    called = []
+
+    async def make():
+        called.append(1)
+    got = S.with_doc(r, make)
+    assert got is r and got.body_iterator is inner and await read(got) == CHUNKS and called == []
+
+
+async def test_on_the_document_comes_just_before_done(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    got = await read(S.with_doc(resp(), some))
+    assert got == CHUNKS[:2] + [b'event: doc\ndata: {"v": 1}\n\n'] + CHUNKS[2:]
+
+
+@pytest.mark.parametrize("done", [{"engine": "refusal"}, {"engine": "guard"}, {"engine": "clarify"}, {"engine": "x", "error": True}])
+async def test_a_refusal_or_a_question_back_has_no_document(monkeypatch, done):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    chunks = CHUNKS[:2] + [b"event: done\ndata: " + json.dumps(done).encode() + b"\n\n"]
+    assert await read(S.with_doc(resp(chunks), some)) == chunks
+
+
+async def test_a_late_or_failed_document_never_holds_or_breaks_the_answer(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    monkeypatch.setattr(S, "WAIT_SECONDS", 0.05)
+
+    async def slow():
+        await asyncio.sleep(30)
+
+    async def broken():
+        raise RuntimeError("down")
+    assert await read(S.with_doc(resp(), slow)) == CHUNKS and await read(S.with_doc(resp(), broken)) == CHUNKS
+
+
+async def test_a_member_who_leaves_closes_the_answer_s_own_stream(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    closed = []
+    got = S.with_doc(resp(closed=closed), some)
+    async for _ in got.body_iterator:
+        break
+    await got.body_iterator.aclose()
+    assert closed == [True]
+
+
+async def test_a_plain_reply_is_left_alone(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    r = JSONResponse({"detail": "x"}, status_code=429)
+    assert S.with_doc(r, some) is r
+
+
+class GW:
+    def __init__(self, fail=()):
+        self.fail = fail
+
+    async def json(self, path, params=None, **k):
+        if any(f in path for f in self.fail):
+            raise RuntimeError("down")
+        if path.endswith("/financials"):
+            return FIVE[path.split("/")[3]]
+        if path.startswith("/api/taxonomy"):
+            return {"industry": "Banks" if "HDFC" in path else "Diversified"}
+        return {"profile": {"name": "ITC Ltd"}} if path == "/api/stocks/ITC" else None
+
+
+async def test_a_results_question_about_one_company_is_filled(monkeypatch):
+    async def named(gw, q, limit=2):
+        return [s for s in ("ITC", "HDFCBANK") if s in q]
+    monkeypatch.setattr(S.companies, "named_in", named)
+    doc = await S.build(GW(), "How were ITC results this quarter?")
+    assert D.validate(doc) == [] and doc["subject"]["name"] == "ITC Ltd"
+    assert (await S.build(GW(fail=("kpi-registry",)), "ITC results this quarter?"))["type"] == "results"
+    assert await S.build(GW(fail=("financials",)), "ITC results this quarter?") is None
+    assert (await S.build(GW(), "How were its latest results?", "ITC"))["subject"]["id"] == "ITC"
+    for q in ("ITC and HDFCBANK results", "Should I buy ITC?", "How were the latest results?"):
+        assert await S.build(GW(), q) is None, q
+
+
+# ------------------------------------------------------------------------------------------------ end to end
+from test_ask import FakeClient, ask, enable, pg  # noqa: E402
+from test_auth import app, signed_in  # noqa: E402,F401
+from test_integration import ingested, store  # noqa: E402,F401
+
+RESULTS_Q = "What were Reliance Industries' latest quarterly results?"
+
+
+@pg
+@pytest.mark.parametrize("depth", [None, "deep"])
+async def test_a_results_question_sends_its_document_when_on_and_nothing_new_when_off(app, ingested, monkeypatch, depth):  # noqa: F811
+    m = await signed_in(app, "doc@example.com", plan="gold")
+    kw = {"depth": depth} if depth else {}
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    r, ev = await ask(m, RESULTS_Q, **kw)
+    names = [e for e, _ in ev]
+    assert r.status_code == 200 and names.count("doc") == 1 and names.index("doc") == len(names) - 2 and names[-1] == "done"
+    doc = dict(ev)["doc"]
+    assert D.validate(doc) == [] and doc["type"] == "results" and doc["subject"]["id"] == "RELIANCE"
+    monkeypatch.delenv("ASK_EXPLAIN")
+    r, ev = await ask(m, RESULTS_Q, **kw)
+    assert r.status_code == 200 and "doc" not in [e for e, _ in ev]
+
+
+@pg
+async def test_the_written_answer_carries_the_document_too(app, ingested, monkeypatch):  # noqa: F811
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    enable(app, FakeClient([{"text": ["The quarter is described here from the figures read."]}] * 6))
+    m = await signed_in(app, "doc2@example.com", plan="gold")
+    r, ev = await ask(m, RESULTS_Q, depth="deep")
+    names = [e for e, _ in ev]
+    assert r.status_code == 200 and names[-2:] == ["doc", "done"] and ev[-1][1]["engine"] not in ("card", "finlit-data")

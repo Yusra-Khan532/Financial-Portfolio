@@ -48,7 +48,7 @@ from ..auth.entitlements import AI_QUESTIONS_BY_PLAN, sees_all
 from ..auth.routes import admin_ctx, fail, ip_of, limit, secure_ctx
 from ..auth.service import VIEW_AS_HEADER, Ctx, cookie_name, current
 from . import companies, pages, quota, routing, service, tools
-from . import companyblock, evidence
+from . import answersend, companyblock, evidence
 from .gateway import MemberGateway
 from . import nodata   # 21 Dec 2026: FinLit keeps no analysts' estimates (the fixed reply)
 from . import memory   # task #349 PR 2: question memory (stores what was asked; changes no answer)
@@ -338,7 +338,23 @@ async def advice_refusals(request: Request, days: int = 30, ctx: Ctx = Depends(a
 
 
 @router.post("")
-async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   # signed in, Origin + CSRF checked
+async def ask_with_doc(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   # signed in, Origin + CSRF checked
+    """The answer, with its answer document beside the text when the new answers are on (ask/answersend.py); off, ask()'s own response."""
+    resp = await ask(request, body, ctx)
+
+    async def make() -> Optional[Dict[str, Any]]:
+        if body.kind != "question":
+            return None
+        gw = gateway_of(request, request.app.state.settings, ctx)
+        try:
+            asked, back = await carried(request, gw, body.question.strip(), body)
+            return None if back else await answersend.build(gw, asked, body.symbol)
+        finally:
+            await gw.aclose()
+    return answersend.with_doc(resp, make)
+
+
+async def ask(request: Request, body: AskIn, ctx: Ctx):
     st = request.app.state.settings
     no_key = not any_key(st)      # task #771: no engine has a key: answered from FinLit's own data without a model (it used to be a 503)
     store = request.app.state.store
