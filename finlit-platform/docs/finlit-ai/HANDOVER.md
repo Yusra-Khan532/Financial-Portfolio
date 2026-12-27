@@ -22,7 +22,27 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
-## 27 Dec 2026, 08:27 UTC (13:57 IST): 36B green, the true count of designed answers, closed sites (read first)
+## 27 Dec 2026, 08:52 UTC (14:22 IST): plan line and split companies in the answers, train 40 rebuilt (read first)
+
+Newer than the sections below where they differ.
+- **Answer documents (#2732, c09247e05):** an answer now says which part belongs to the Gold and Platinum plans (`ask/answergate.py`) and compares nothing from
+  before a company split (`ask/answersplit.py`). Nine points went back: old quarters still drawn for Tata Motors Passenger Vehicles, ITC's margin (the
+  cigarette excise counted in sales since 1 Feb 2026), all samples to be rebuilt from one command, plan tests for five types. The next head is the one to draw and mark.
+- **Drawing (#2756, e98dd3d02):** 16 types looked at, over the target except the sector answer on a phone. A results answer on a phone: 3,000 px, up to 3,500 with a
+  one-off; no explanation goes to hit a number.
+- **The outside writer's PR (WRITER):** the 12 prose tests and the 25 flips are approved with fixed points. Counting goes by what the member got: an answer from
+  FinLit's own text is served, a links-only reply is unanswered and stays visible. No path may reach the free writer; that has to be proven for every route.
+- **What management said (A12b, #2847):** line one carries the quote's own figure; both halves of a question; reported is not guided; one product is never the company.
+- **Company facts (RESULTS-READER, 821a4208):** read, approved but for two points; it claims exactly its 13 bank questions.
+- **Found live:** the Week ahead can take a quarter's end for a results call's day (#2849, first version missed four of eleven sentences); "ICICI Prudential Life"
+  read as ICICI Bank (small PR from ANSWER-FORMAT). Both early in train 41.
+- **Train 40 (local):** 24712a689, tree bebec3901, with #2816 at 8644d3f2c; website tests pass, server tests running. **Train 41** also takes #2823 once its new head is
+  green (a source nobody had read at first hand came out). #2702 merges main after 36B; its red leak check is the old ignore list, not a leak.
+- **Knowledge Centre:** of 67 written pages 33 carry no closed-host source, 34 do; the strict number follows. Also closed: ccilindia.com, api.worldbank.org.
+  rbiretaildirect.org.in is allowed for that portal's own service only.
+- **The owner ran the bank check** (END, 12 documents); the full text is asked for. A12b's count script (db993d9f) is read and joins the queue last.
+
+## 27 Dec 2026, 08:27 UTC (13:57 IST): 36B green, the true count of designed answers, closed sites
 
 Newer than the sections below where they differ.
 - **Tonight's group is ready.** Train 36B (e91b7e886, landing tree 22b5a7b5): every check green, all 35 heads unchanged. Train 40 (d23ffa18) green; it takes
