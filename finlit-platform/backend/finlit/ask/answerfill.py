@@ -13,7 +13,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from datetime import date
-from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from . import answerdoc as D
 from . import answersplit
@@ -694,6 +694,16 @@ ROWS = {"bank": ("nii", "rev", "oi", "exp", "exc", "pbt", "pbx", "tax", "disc", 
 SHORT_ROWS = 6                      # what the short answer's table shows at most; the rest stands in the detailed one
 _LAST = ("npc", "rev", "tax", "fin", "oi", "disc", "exc", "pbx", "min")          # the first to go on a lender's table
 _LAST_COMPANY = ("npc", "tax", "opm", "pbx", "disc", "pbt", "min")
+
+
+def short_table(rows: List[Dict[str, Any]], named: Sequence[str], values: Mapping[str, Optional[float]], mid: float) -> List[Dict[str, Any]]:
+    """A table of companies cut to six rows for the short answer; the others are marked `detail` and stand in the detailed one. A company without
+    the figure goes first, then the nearest to the middle. `values`: the peers by name; those in `named` (the ones the words speak of) stay."""
+    free = [r for r in rows if r["cells"]["name"].get("text") in values and r["cells"]["name"]["text"] not in named]
+    gap = lambda r: -1.0 if values[r["cells"]["name"]["text"]] is None else abs(float(values[r["cells"]["name"]["text"]] or 0) - mid)          # noqa: E731
+    for r in sorted(free, key=gap)[:max(0, len(rows) - SHORT_ROWS)]:
+        r["detail"] = True
+    return rows
 
 
 def _more(x: _Lines, keys: Sequence[str], carded: Sequence[str] = ()) -> set:

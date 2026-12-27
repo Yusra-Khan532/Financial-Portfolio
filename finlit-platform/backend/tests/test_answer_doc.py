@@ -1,6 +1,7 @@
 """The answer document's contract (ask/answerdoc.py): one formatter, a check in words, plain text that reads well."""
 import copy
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -115,6 +116,30 @@ def test_every_example_reads_with_no_mark_left_and_a_mark_naming_no_cell_is_refu
             assert D.validate(d) == [] and not [w for w in D._strings(d["blocks"]) if "{" in D.said(w, d["cells"])] and "{" not in D.to_text(d), f.name
             d["blocks"][-1]["items"][0]["text"] = "What is {no.such}?"
             assert any("names no cell" in p for p in D.validate(d))
+
+
+def test_no_table_of_any_example_shows_more_than_six_rows_on_auto_a_table_of_periods_up_to_eight():
+    seen = 0
+    for f in sorted((Path(__file__).parents[2] / "docs" / "finlit-ai" / "answer-doc").glob("*.json")):
+        d = json.loads(f.read_text())
+        for b in d.get("blocks", []) if isinstance(d, dict) else []:
+            if b["kind"] == "table":
+                shown = [r for r in b["rows"] if not r.get("detail")]
+                first = [str(r["cells"][b["columns"][0]["key"]].get("text") or "") for r in shown]
+                periods = all(re.fullmatch(r"FY\d{2}|[A-Z][a-z]{2} \d{4}( quarter)?|\d{4}", t) for t in first)
+                assert len(shown) <= (8 if periods else 6), (f.name, b.get("title"), first)
+                seen += 1
+    assert seen > 50
+
+
+def test_a_table_of_companies_keeps_six_the_ones_named_and_the_middle_among_them():
+    from finlit.ask import answerfill as F
+    value = {"P1": 60.0, "P2": 41.0, "P3": 35.0, "P4": 33.5, "P5": None, "P6": 20.0, "P7": 34.0}
+    rows = [{"cells": {"name": {"text": n}}} for n in ("Own", *value, "Middle of the peers")]
+    F.short_table(rows, ("P1", "P6"), value, 34.5)
+    assert [r["cells"]["name"]["text"] for r in rows if r.get("detail")] == ["P3", "P5", "P7"]          # none held, then the two nearest the middle
+    few = [{"cells": {"name": {"text": n}}} for n in ("Own", "P1", "P2", "P3", "P4", "Middle of the peers")]
+    assert not any(r.get("detail") for r in F.short_table(few, (), value, 34.5))
 
 
 def test_a_table_column_without_a_label_is_refused_here_as_on_the_page():
