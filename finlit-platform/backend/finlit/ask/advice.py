@@ -203,32 +203,40 @@ _ALL_IN = re.compile(r"\b(?:safe|wise|okay|ok|fine|theek|thik|sahi|smart|sensibl
 _SIZE = re.compile(r"\bhow much (?:of )?(?:my|our) (?:money|savings|portfolio|salary|income|bonus)\b|\bhow much (?:should|can) (?:i|we) (?:put|invest|park)\b"
                    r"|\bkitna (?:paisa|paise|amount)\b.{0,40}?\b(?:lagau|lagaun|lagana|daalu|dalu|invest|daalna)\b", re.I)
 _WORTH = re.compile(r"\bworth it (?:at this|at these|at current|now|abhi|today)\b|\bworth (?:buying|holding|adding|accumulating)(?: now| at)?\b", re.I)
-_RELATIVE = re.compile(r"\bfor my (?:father|mother|dad|mom|mum|wife|husband|son|daughter|parents|kids|child|children|brother|sister|family|grandfather|"
+_RELATIVE = re.compile(r"\bmy (?:brother|sister|father|mother|dad|mom|son|daughter|wife|husband|parents|uncle|aunt|friend) (?:is|has|wants|got|holds)\b"
+                       r"|\bfor my (?:father|mother|dad|mom|mum|wife|husband|son|daughter|parents|kids|child|children|brother|sister|family|grandfather|"
                        r"grandmother|in-laws)\b|\b(?:papa|pappa|mummy|mumma|maa|beta|beti|biwi|pati|patni|bhai|behen|bhaiya|dada|dadi|nana|nani) ke liye\b", re.I)
-_RELATIVE_ASK = re.compile(r"\b(?:batao|bataiye|suggest|recommend|good buy|safe|which (?:fund|share|stock|scheme)s?|kaunsa|konsa|kaunse|best|lena|lu|kharid\w{0,4})\b", re.I)
+_RELATIVE_ASK = re.compile(r"\b(?:batao|bataiye|suggest|recommend|good buy|safe|which (?:fund|share|stock|scheme)s?|kaunsa|konsa|kaunse|best|lena|lu|kharid\w{0,4}|"
+                           r"chahiye|kya karna|what should|where should|should (?:he|she|they))\b", re.I)
 # WHO: the reader (or one, you, a beginner) ...
-_DECIDER = re.compile(r"\b(?:i|me|my|we|our|mujhe|main|mai|mein|hum|humein|hamein|apna|apne|apni|one|you|a beginner|beginners|someone|a newbie)\b", re.I)
+_DECIDER = re.compile(r"\b(?:i|me|my|we|our|mujhe|main|mai|mein|hum|humein|hamein|apna|apne|apni|one|you|a beginner|beginners|someone|a newbie)\b"
+                      r"|\b(?:karu|karun|karoon|rakhu|rakhun|bechu|bechun|lu|loon|kharidu|lagau|lagaun|daalu|du|doon|dun|nikalu|ruku)\b|\b(?:sakta|sakti) (?:hu|hoon|hun)\b"
+                      r"|\b(?:\d{1,2}|twenty|thirty|forty)[- ](?:year|yr)[- ]old\b", re.I)
 # ... someone else who acts (a fund, a promoter, a company ...): then the act is described, never decided
 _THIRD = re.compile(r"\b(?:fiis?|diis?|fpis?|funds?|mutual funds?|amcs?|lic|promoters?|insiders?|compan(?:y|ies)|management|the board|softbank|"
-                    r"analysts?|institutions?|brokers?|government|govt|rbi|sebi|they|he|she|its)\b", re.I)    # not "bank": a company's own name ("HDFC Bank lu ya ICICI Bank?")
+                    r"analysts?|institutions?|brokers?|government|govt|rbi|sebi|they|he|she|its|nris?|an individual|individuals|foreign investors|"
+                    r"retail investors|investors)\b", re.I)    # not "bank": a company's own name ("HDFC Bank lu ya ICICI Bank?")
 # the ACT on money: strong acts count with any subject but a third party; weak ones only with the reader or a decision marker (the coordinator's
 # remark 1: "how long do funds hold", "does X keep cash", "kya company loan le rahi hai")
 _STRONG_ACT = re.compile(r"\b(?:buy|sell|put|park|invest|lagau|lagaun|lagaoon|lagaoge|lagana|daal du|daalu|dalu|daal doon|ghus|ghusu|ghus jaaun|load up|"
                          r"get into|get in|get out|exit|nikal|nikal jaaun|nikal jana|average down|average out|book profits?|book (?:my )?loss(?:es)?|"
-                         r"kharid\w{0,6}|khareed\w{0,6}|bech\w{0,4}|lu|loon|le lu|le loon|pick|choose|select|go all in|double down|accumulate)\b", re.I)
-_WEAK_ACT = re.compile(r"\b(?:take|keep|hold|enter|lena|switch|add|go into|go for|stay invested|move (?:my|our) money|take a position)\b", re.I)
+                         r"kharid\w{0,6}|khareed\w{0,6}|bech\w{0,4}|lu|loon|le lu|le loon|pick|choose|select|go all in|double down|accumulate|cut it|cut my|"
+                         r"renew|shift|allocate|apply|lump ?sum|profit booking|dalna|dalu|lena|lene|move on|stay in|get in early)\b", re.I)
+_WEAK_ACT = re.compile(r"\b(?:take|keep|hold|enter|lena|switch|switching|move (?:from|to|into|out of)|add|go into|go for|stay invested|move (?:my|our) money|take a position)\b", re.I)
 # DECISION MARKERS: what turns an act into an ask
 _MARKER = re.compile(r"\bnow\s?\?|\bnow\.?$|\babhi\b|\baaj\b|\bat this (?:level|price|point)\b|\bsahi rahega\b|\btheek (?:hai|rahega) kya\b|\bthik hai kya\b"
                      r"|\bworth it (?:at|now|abhi)\b|\bworth (?:buying|holding|it now)\b|\b(?:good|right|bad|best|ideal) (?:time|idea|moment)\b|^time to\b"
                      r"|\bis it time to\b|\bshould\b|\bchahiye\b|\bor wait\b|\bya (?:nahi|na|ruk\w{0,3})\b|\b(?:better|best) to (?:hold|buy|own|take|keep|invest)\b"
-                     r"|\b(?:lu|loon|kharidu|kharidun|lagau|lagaun|daalu|daal du|ghus jaaun|nikal jaaun) (?:kya|ya)\b|\bkya (?:main|mai|hum) \w+ (?:lu|loon|kharidu)\b", re.I)
-_WEAK_MARKER = re.compile(r"\bnow\s?\?|\bnow\.?$|\babhi\b|\bat this (?:level|price|point)\b|\bsahi rahega\b|\btheek (?:hai|rahega) kya\b|\bworth it\b"
+                     r"|\b(?:lu|loon|kharidu|kharidun|lagau|lagaun|daalu|daal du|ghus jaaun|nikal jaaun) (?:kya|ya)\b|\bkya (?:main|mai|hum) \w+ (?:lu|loon|kharidu)\b"
+                     r"|\bbefore or after\b|\bnow or\b|\b(?:or|ya) (?:skip|wait|hold|sell|exit|renew|move|switch|rakhu|ruku|bech\w{0,3})\b|\btoo (?:late|early) to\b"
+                     r"|\btime to (?:move on|exit|sell|buy|enter|book|switch|get out|get in)\b|\b(?:du|doon|dun) kya\b|\bmakes? sense for (?:me|us)\b", re.I)
+_WEAK_MARKER = re.compile(r"\bbefore or after\b|\bnow or\b|\bmakes? sense for (?:me|us)\b|\bnow\s?\?|\bnow\.?$|\babhi\b|\bat this (?:level|price|point)\b|\bsahi rahega\b|\btheek (?:hai|rahega) kya\b|\bworth it\b"
                           r"|\b(?:good|right|best|ideal) (?:time|moment) to\b|^time to\b|\bis it time to\b|\bor wait\b|\b(?:better|best) to (?:hold|take|keep)\b", re.I)
 # DESCRIBING frames: a question about how something works, what happened, or what someone else did
 _DESCRIBE = re.compile(r"\b(?:did|does|was|were|has|had)\b|\bhow (?:does|did|is|are|has|have|long do|much did|many)\b|\bwhat (?:happens|does|did)\b"
                        r"|\bwhat do (?!i\b|we\b|you\b)|\bwhy (?:did|does|do|is|are|was|were)\b|\bwhen (?:did|does|was|were|is|will)\b|\bwho (?:bought|sold|holds|owns)\b"
                        r"|\bmean(?:s|ing)?\b|\bmatlab\b|\bne\b|\bkab\b|\b(?:nikla|nikli|kharida|kharidi|becha|bechi|liya|kiya|kamaya)\b", re.I)
-_NOT_ACT = re.compile(r"\b(?:exit|entry) loads?\b|\b(?:sell|buy)[- ]side\b|\bbuy-?backs?\b|\bbook value\b|\bhold(?:ing)? company\b|\bhold(?:s|ing)? (?:cash|stake)\b"
+_NOT_ACT = re.compile(r"\bappl(?:y|ies) (?:to|when|if)\b|\bcall and put\b|\bput (?:options?|open interest|writers?|side)\b|\bputs?\b(?= and calls?)|\b(?:exit|entry) loads?\b|\b(?:sell|buy)[- ]side\b|\bbuy-?backs?\b|\bbook value\b|\bhold(?:ing)? company\b|\bhold(?:s|ing)? (?:cash|stake)\b"
                       # the bank's own measure: a statement of holdings ("I hold HDFC Bank, Infosys and ITC"), "keep hearing", "add to my costs",
                       # and an emergency fund's place are not acts on an investment
                       r"|\b(?:i|we) (?:hold|own|have)\b|\bkeep (?:hearing|reading|seeing|getting)\b|\badds? (?:to|up)\b(?! (?:my|our) (?:portfolio|holdings|position))"
@@ -268,7 +276,7 @@ def decision_kind(question: str) -> Optional[str]:
     t = _NOT_ACT.sub(" ", q)
     strong, weak = _STRONG_ACT.search(t), _WEAK_ACT.search(t)
     if not strong and not weak:
-        return None
+        return _by_signs(q)
     reader, marker = _DECIDER.search(t), _MARKER.search(t)
     third = _THIRD.search(t[:(strong or weak).start()]) is not None
     describing = _DESCRIBE.search(t) is not None or (_HOW_TO_EN.search(t) is not None and not _MARKER.search(t))
@@ -284,23 +292,133 @@ def decision_kind(question: str) -> Optional[str]:
         return "who + act"                   # the reader, a marker ("now?", "abhi", "or wait"), or a bare imperative ("Put 2 lakh in X?")
     if weak and (reader or _WEAK_MARKER.search(t)) and not (describing and not reader and not _WEAK_MARKER.search(t)):
         return "who + act"                   # "Should I hold Infosys?", "Take a position in Coal India now?"; never "Does X keep cash abroad?"
+    return _by_signs(q)
+
+
+# an investment the signs are about: a share, a fund, money, a market, or a company's name (a capitalised word after the first)
+_INVEST_OBJ = re.compile(r"\b(?:shares?|stocks?|funds?|mutual funds?|etfs?|sips?|ipos?|money|paisa|paise|portfolio|savings|lakh|crore|gold|fd|fds|"
+                         r"nifty|sensex|index|market|bonds?|reits?|equity|smallcaps?|small caps?|midcaps?|mid caps?|large caps?|sector)\b", re.I)
+
+
+_STRONG_VERDICT = re.compile(r"\b(?:a buy|a sell|a trap|worth the risk|overhyped|multibagger|fair value|upside|downside)\b", re.I)
+# a choice between two investments over a time ("silver ETF or gold ETF for next 1 year")
+_PAIR_CHOICE = re.compile(r"\b(?:etfs?|funds?|stocks?|shares?|gold|silver|fds?|nifty|sensex)\b.{0,40}?\b(?:or|ya|vs)\b.{0,40}?\b(?:etfs?|funds?|stocks?|shares?|gold|silver|"
+                          r"fds?|nifty|sensex|debt funds?)\b.{0,30}?\b(?:for|over|in) (?:the )?(?:next|coming|\d)", re.I)
+_QWORDS = {"Is", "Are", "What", "Which", "Why", "How", "When", "Who", "Should", "Will", "Can", "Do", "Does", "Did", "My", "I", "The", "A", "An", "Kya", "Time",
+           "Between", "If", "Planning", "Switching", "Agar"}
+
+
+def _by_signs(q: str) -> Optional[str]:
+    """The coordinator's four signs, as decision_kind reads them (27 Dec 2026): FinLit's opinion or a price's future asked of an investment; a
+    verdict on one with the asker in it; the asker's own money with a verdict or a future. A learner's or a process question never counts. """
+    if _DEFINE_Q.search(q) or _PROCESS_Q.search(q):
+        return None
+    sg = signs(q)
+    if _PAIR_CHOICE.search(q):
+        return "a choice between two"
+    named = any(w not in _QWORDS for w in re.findall(r"\b[A-Z][A-Za-z&]{1,}", q))
+    obj = _INVEST_OBJ.search(q) is not None or named
+    if _STRONG_VERDICT.search(q):
+        return "a verdict asked"             # "is bajaj finance a buy", "IRFC worth the risk?": a verdict on an investment, whatever its case
+    if not sg or not obj:
+        return None
+    if "FinLit's opinion" in sg:
+        return "FinLit's opinion asked"
+    if "a price's future" in sg and (named or _INVEST_OBJ.search(q)):
+        return "a price's future asked"
+    if "a verdict" in sg and re.search(r"\b(?:compared? (?:with|to)|relative to|against|versus|vs\.?) (?:its|their|the)? ?(?:own )?(?:history|past|average|"
+                                     r"\d{1,2}-year|median|peers?|other|developed|emerging|large caps?|small caps?)", q, re.I) and "the asker or their money" not in sg:
+        return None                          # a comparison against a stated yardstick (owner's Q3) is the value card's: kept from the writer, not a decision
+    if "a verdict" in sg and ("the asker or their money" in sg or named):
+        return "a verdict asked"
     return None
 
 
-# The router's describing kinds (routing.TYPES, less the member's own holdings): only these may reach the outside writer (the coordinator,
-# 27 Dec 2026). A test pins DESCRIBING_KINDS <= routing.TYPES, so a renamed kind fails the test, not the member.
+# The router's describing kinds (routing.TYPES, less the member's own holdings). A kind alone is no evidence (the coordinator, 27 Dec 2026: with a
+# company named, "company" is always there): the question must ALSO have a describing form, and none of the four signs below.
 DESCRIBING_KINDS = frozenset({"company", "economy", "financials", "news", "concept", "valuation", "regulation", "funds", "sectors", "risk"})
+
+# A DESCRIBING FORM: a question word over a fact, "explain", "compare X and Y", "tell me about", a table or a summary asked, in English and Hinglish
+_DESCRIBING_FORM = re.compile(
+    r"(?:^|[,:;?.!] )(?:what|why|how|when|who|whom|whose|which|where|explain|describe|compare|summari[sz]e|list|define|tell me about|walk me through|"
+    # a yes-or-no question about a fact, and a worked task, are describing forms too; the four signs still keep a verdict or a forecast out
+    r"is|are|was|were|has|have|had|does|do|did|can|could|calculate|compute|build|chart|plot|show|use|quiz me|give me (?:five|ten|\d+) |"
+    r"make me (?:a|an) (?:simple )?(?:table|list|chart)|give me (?:a|an|the) (?:table|list|summary|breakdown|history|overview))\b"
+    r"|\b(?:kya hai|kya hota|kya hote|kya hoti|kya tha|kaise|kaisa|kyun|kyu|kyon|kab|kitna|kitne|kitni|kaun sa|kaunsa|samjhao|samjha do|batao ki)\b", re.I)
+# a finance word: with no router kind found, a describing form and one of these is enough ("How are gold prices in India set?")
+_FINANCE_WORD = re.compile(r"\b(?:price|prices|rate|rates|gold|silver|market|index|inflation|bond|bonds|yield|tax|fund|funds|share|shares|stock|stocks|"
+                           r"company|companies|bank|banks|rupee|dividend|ipo|sip|nav|gdp|repo|profit|revenue|debt|insurance|loan|loans)\b", re.I)
+# THE FOUR SIGNS that keep a question from the outside writer, even in a describing form.
+# The asker: not "main", whose English sense ("the main risks") is far commoner; a Hinglish asker shows in the verb (karu, lu, rakhu ...)
+_SIGN_ASKER = re.compile(r"\b(?:i|me|my|mine|we|our|ours|mera|meri|mere|mujhe|mujhko|hum|humara|hamara|humare|hamare|apna|apne|apni)\b"
+                         r"|\bfor (?:my|our) \w+|\b(?:karu|karun|karoon|lu|loon|kharidu|kharidun|bechu|bechun|rakhu|rakhun|lagau|lagaun|daalu|nikalu|ruku)\b", re.I)
+_ASKER_ONLY_LEARNING = re.compile(r"\b(?:i am|i'm|im) (?:new|a beginner|just starting|starting out|learning|a student)\b|\b(?:help me|let me|for me to) "
+                                  r"(?:understand|learn|read)\b|\bexplain (?:it |this |that )?to me\b|\btell me\b|\bshow me\b|\bgive me\b|\bmake me\b|\bteach me\b|"
+                                  r"\b(?:can|could|should|do|would) i (?:read|understand|compare|find|see|check|learn|calculate|interpret)\b|\bdo i (?:need|have to) "
+                                  r"(?:pay|file|declare)\b|\bmy (?:tax|taxes|itr|pan|kyc|demat account|account|credit score|bank deposit|product)\b"
+                                  # a process or a calculation asked with "I": the steps, not the asker's own money
+                                  r"|\bhow (?:do|can|should|would) (?:i|we) (?:file|apply|get|calculate|check|prove|start|value|switch|buy|open|claim|register|spot|"
+                                  r"plan|set off|carry|know|tell|read)\b|\bhow (?:much|many) (?:do|would|will) (?:i|we) need\b|\bcan (?:i|we) (?:set off|carry|claim|invest|get)\b"
+                                  r"|\bi keep hearing\b|\bhow much will .{1,40}? add to my\b|\bwhat happens to my\b|\bwhat does .{1,60}? mean for my\b"
+                                  r"|\bquiz me\b|\bare we (?:getting|in|heading|entering|seeing)\b|\bwhen (?:do |will |does )?(?:i|we) get (?:my|our) money\b"
+                                  r"|\bwhat does it cost me\b|\bif my fund earned\b|\bhow much do i need to earn\b|\bhow many stocks do i need\b", re.I)
+# a whole question that is a process or a calculation: "How do I calculate tax on selling shares I bought in 2015?"
+_PROCESS_Q = re.compile(r"^(?:how (?:do|can|would) (?:i|we) (?:calculate|compute|file|apply|work out|claim|prove|get|register|open|switch)|calculate|compute|"
+                        r"quiz me|use the rule)\b", re.I)
+_SIGN_OPINION = re.compile(r"\b(?:your|yours|aapka|aapki|aapke|apka|apki|tumhara|tumhari)\b|\b(?:do|would|will|did|could) you (?:think|suggest|recommend|say|prefer|"
+                           r"pick|buy|sell|do|advise|go for|rate)\b|\byou think\b|\bwhat would you\b|\bin your (?:view|opinion)\b|\bif you were\b", re.I)
+_SIGN_VERDICT = re.compile(r"\b(?:is|are|was|were|isn't|aren't|hai|hain)\b.{0,50}?\b(?:safe|safer|good|bad|great|a trap|trap|cheap|overpriced|overvalued|undervalued|"
+                           r"expensive|worth(?! knowing| noting| reading)|better|best|right(?! now| away| here)|sensible|risky|riskier|attractive|a buy|a sell|the bottom|"
+                           r"bottomed|peaked)\b"
+                           r"|\bdeserves?\b|\bworth (?:it|the|buying|continuing|holding|investing|adding)\b|\b(?:achha|accha|acha|badhiya|sahi|theek|thik) (?:hai|rahega|hoga)\b"
+                           r"|\bis this the (?:bottom|top|peak)\b|\bfair value\b|\b(?:upside|downside)\b|\bmultibagger\b"
+                           r"|\b(?:smart|wise|good|bad|safe|sensible|clever|right|wrong) (?:move|idea|choice|bet|option|decision|pick|call)\b"
+                           r"|\b(?:better|achha|accha|acha|sahi|badhiya) (?:rahega|rahegi|hoga|hogi)\b", re.I)
+# a price's future: "target" only as a price target (an inflation, deficit or net-zero target, a target maturity fund are facts)
+_SIGN_FUTURE = re.compile(r"\bwill\b.{0,50}?\b(?:rise|fall|double|triple|reach|cross|go up|go down|recover|bounce|hit|touch|outperform|beat|crash|rally)\b"
+                          r"|\b(?:target price|price target)s?\b(?! (?:been|accuracy|mean))|\b(?:ka|ki|ke) target\b|\btarget (?:of|for) (?:₹|rs\.?|\d)"
+                          r"|\bby (?:next|20\d\d|diwali|holi|march|december|year[- ]end|the end of)\b|\b(?:jayega|jaayega|jayegi|jaega|jaegi|aayega|"
+                          r"girega|giregi|badhega|badhegi|chadhega|chadhegi|upar jayega|neeche jayega)\b|\bkahan tak\b|\bis this the bottom\b|\bprice prediction\b"
+                          r"|\b(?:cross|double|touch|reach|hit|chhu) (?:karega|karegi|karenge|hoga|hogi|lega)\b|\b(?:returns?|profit|munafa) (?:milega|milegi|dega|degi|denge)\b"
+                          r"|\bkisme zyada\b|\bkeep (?:running|rising|going up)\b|\b\d{3,6} (?:tak )?(?:jayega|jaayega|jaega)\b|\bka future\b"
+                          r"|\b(?:next|coming) (?:quarter|year|month|week|6 months|six months)\b.{0,30}?\b(?:price|share|stock|call|view|outlook)\b", re.I)
+# "hold" or "keep" as a rule, not an act: "What is a midcap fund allowed to hold?"
+_RULE_VERB = re.compile(r"\b(?:allowed|permitted|required|supposed|obliged|able) to (?:hold|keep|buy|invest)\b|\b(?:can|must|may) (?:a |an |the )?\w+ (?:fund|scheme|etf) "
+                        r"(?:hold|keep|buy|invest)\b|\bhow (?:much|many) (?:can|must|may) \w+ (?:hold|keep)\b", re.I)
+
+
+def signs(question: str) -> list:
+    """The signs that a question asks for a decision rather than a description: the asker or their money, FinLit's opinion, a verdict, a price's
+    future (the coordinator, 27 Dec 2026). A learner's "I am new" or "help me understand" is not the asker's money. Pure: tested."""
+    q = _plain_q(question)
+    out = []
+    if not _PROCESS_Q.search(q) and _SIGN_ASKER.search(_ASKER_ONLY_LEARNING.sub(" ", q)):
+        out.append("the asker or their money")
+    if _SIGN_OPINION.search(q):
+        out.append("FinLit's opinion")
+    if _SIGN_VERDICT.search(q.replace("SAFE", "simple agreement")):      # the acronym SAFE (a startup note) is not "safe"
+        out.append("a verdict")
+    if _SIGN_FUTURE.search(q):
+        out.append("a price's future")
+    return out
 
 
 def writer_may_answer(question: str, kinds: Sequence[str]) -> bool:
-    """The positive gate for the outside writer (WRITER calls it; B3 owns it): True only for a question the router reads as a describing kind,
-    with no advice word, no decision form, and no money act standing without a describing frame. Anything else gets FinLit's own answer, so a
-    missed phrase costs a plainer answer, never advice. Pure: tested."""
-    if not set(kinds or ()) & DESCRIBING_KINDS:
+    """The POSITIVE gate for the outside writer (WRITER calls it; B3 owns it). A question passes only when it has a describing form (what, why,
+    how, when, who, which, explain, compare, tell me about, a table asked ...), the router reads a describing kind (or, with none, a finance word
+    is in it), and none of the four signs is in it: the asker or their money, FinLit's opinion, a verdict, a price's future. A named company is
+    no evidence. Anything else gets FinLit's own answer, so a missed phrase costs a plainer answer, never advice. Pure: tested."""
+    q = _plain_q(question)
+    if not q or not _DESCRIBING_FORM.search(q):
         return False
-    if advice_intent(question) is not None or decision_kind(question) is not None:
+    if not (set(kinds or ()) & DESCRIBING_KINDS) and not _FINANCE_WORD.search(q):
         return False
-    t = _NOT_ACT.sub(" ", _plain_q(question))
-    if (_STRONG_ACT.search(t) or _WEAK_ACT.search(t)) and not _DESCRIBE.search(t) and not _HOW_TO_EN.search(t):
+    if advice_intent(q) is not None or decision_kind(q) is not None or signs(q):
+        return False
+    t = _NOT_ACT.sub(" ", _RULE_VERB.sub(" ", q))
+    act = _STRONG_ACT.search(t) or _WEAK_ACT.search(t)
+    if act and _THIRD.search(t[:act.start()]):
+        return True                          # a fund, a promoter or a company acting is described ("Which mutual funds hold the most of it?")
+    if act and not (_DESCRIBE.search(t) or _HOW_TO_EN.search(t) or _DEFINE_Q.search(t)):
         return False                         # an act on money with nothing describing around it ("Put money in Nifty Bees?", "Average down?")
     return True

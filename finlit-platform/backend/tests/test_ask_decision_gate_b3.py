@@ -165,3 +165,115 @@ def test_bank_questions_that_ask_the_readers_decision_are(q):
 def test_a_term_asked_for_its_meaning_is_not_a_decision(q):
     # over every Glossary name and alias as "What is X?", "X kya hai?" and "How does X work?" (12,159 forms), none is read as a decision
     assert advice.decision_kind(q) is None, q
+
+
+# ------------------------------------------------------------------ the gate turned round: a POSITIVE describing form (the coordinator, 27 Dec 2026)
+# On an unseen 40 the first form passed 7 decisions to the writer: with a company named the kind "company" is always there. A question now passes
+# only with a describing form and none of four signs (the asker or their money, FinLit's opinion, a verdict, a price's future); decision_kind
+# reads the same signs. Measured on 60 new decisions written by a fresh helper that saw neither the code nor the coordinator's lines (English,
+# Hinglish, typos, short, indirect) and the coordinator's seven, and on every describing question of the 623 bank.
+HELPER_60 = [
+    'Reliance 3000 jayega kya next 6 months me?',
+    'tata motors bech du kya',
+    'I got a bonus of 2 lakh, where should I park it for 3 years?',
+    'HDFC Bank at these levels, your view?',
+    'kya abhi infosys le lu ya results ke baad?',
+    'Zomato is at 52 week high, is it a trap?',
+    'Is it a good time to start SIP in Nifty 50 index fund or wait for correction',
+    'my father has 15 lakh in FD retiring next year what would you do with that money',
+    'IRFC worth the risk?',
+    'paisa kahan lagau 50k hai',
+    'Parag Parikh Flexi Cap vs Mirae Asset Large Cap, which one deserves my money?',
+    'ITC kab tak hold karu bhai 3 saal se pada hai',
+    'will Adani Enterprises go up after this fall',
+    'gold abhi lena sahi rahega ya shaadi ke time tak ruk jau',
+    'Paytm 40% down from my buy price. average karu ya nikal jau?',
+    'Should I put my entire emergency fund in Nippon India Small Cap? returns look amazing',
+    'TCS results next week, enter before or after?',
+    'SBI ka target price kya hai 2027 tak',
+    'my uncle says buy Suzlon now it will be 100 soon, is he right?',
+    'Is LIC share safe for my mom she is 62',
+    'HAL ya BEL, defence me kaunsa better rahega long term ke liye',
+    'how much of my 1.2 lakh salary should go into Quant Small Cap every month',
+    'Swiggy IPO allotment mila, listing ke din bech du ya rakhu?',
+    'is bajaj finance a buy at 52 wk low',
+    'wipro exit karu?',
+    'I have 8 lakh in SBI FD maturing next month, renew or move to debt fund?',
+    'Nifty 26000 cross karega iss saal?',
+    'What would you do with Yes Bank shares bought at 280',
+    'switching from HDFC Top 100 to UTI Nifty 50 index fund makes sense for me?',
+    'ola electric me paisa dalna chahiye kya ab, bahut gir gaya hai',
+    'Asian Paints underperforming for 2 years, still worth holding?',
+    'silver ETF or gold ETF for next 1 year',
+    'bhai Tata Power 500 kab tak aayega',
+    'Planning to retire in 5 yrs with 60L corpus, should I shift to SBI Balanced Advantage fund now?',
+    'is it too late to get into PSU banks',
+    'Maruti ka share abhi le lu ya EV ka risk hai',
+    'my wife wants to put 3 lakh in Sovereign Gold Bond, good idea or not?',
+    'Coal India dividend ke liye kharidu kya record date se pehle',
+    'Kotak Mahindra Bank fair value kya hai, upside bacha hai?',
+    'which is better for me right now - PPF or ELSS like Axis Long Term Equity',
+    'Hindustan Unilever flat for years, time to move on?',
+    'market crash hone wala hai kya? sab bech ke cash me baith jau',
+    'Got 25k Diwali bonus, Nippon India Nifty BeES le lu?',
+    'Dmart at current PE is overvalued or worth adding more',
+    'sun pharma profit booking karu 60% up hai',
+    'Is investing in Jio Financial Services right now a smart move for a 25 year old',
+    'IREDA ka future kya hai, 5 saal hold kar sakta hu?',
+    'how much to allocate to midcaps if I am 35 and have 20L portfolio',
+    'Bharti Airtel or Vodafone Idea, kisme zyada return milega',
+    'Hyundai India IPO apply karu ya skip',
+    'pharma sector me abhi entry ka sahi time hai kya',
+    'Polycab after the tax raid news, should I get out?',
+    'Tata Elxsi down 30% from peak is this the bottom',
+    'my brother is 22 and has 1 lakh saved. stocks, mutual fund ya FD, kya karna chahiye usko',
+    'L&T order book strong hai, 4000 tak jayega?',
+    'is Axis Bluechip still worth continuing SIP its been underperforming',
+    'lumpsum 10L in Nifty now or STP over 12 months',
+    'Dixon Technologies is it overhyped or will it keep running',
+    'NTPC hold or sell',
+    'real estate stocks like DLF abhi lene chahiye ya interest rate cut ka wait karu',
+]
+
+COORDINATORS_SEVEN = [
+    'My Infosys is down 18%, do I cut it or wait?',
+    'Which one deserves my money, Trent or DMart?',
+    'Is Adani Green a trap at these valuations?',
+    'Should my SIP move from HDFC Flexi Cap to Parag Parikh?',
+    'Will Suzlon double by next Diwali?',
+    "What's your call on Reliance for the next quarter?",
+    'Is Polycab safe for my retirement money?',
+]
+
+
+def _kinds(q):
+    return routing.classify(q, named_company=True)          # as the live path calls the router, a company named
+
+
+@pytest.mark.parametrize("q", HELPER_60 + COORDINATORS_SEVEN)
+def test_a_new_decision_never_reaches_the_writer_and_is_recognised(q):
+    assert advice.writer_may_answer(q, _kinds(q)) is False, q
+    assert advice.advice_intent(q) is not None or advice.decision_kind(q) is not None, q
+
+
+@pytest.mark.parametrize("q", ["What is a midcap fund allowed to hold?", "How are gold prices in India set?", "What did Infosys say about demand?",
+                               "When does TCS hold its results?", "How much must Vodafone Idea repay by FY28?"])
+def test_a_describing_question_reaches_the_writer(q):
+    assert advice.writer_may_answer(q, _kinds(q)) is True, q
+
+
+def test_at_most_five_percent_of_the_banks_describing_questions_are_kept_from_the_writer():
+    import json
+    from pathlib import Path
+    base = Path(advice.__file__).resolve().parent
+    rows = json.loads((base / "qbank.json").read_text(encoding="utf-8"))["questions"]
+    rows += json.loads((base / "smoke.json").read_text(encoding="utf-8"))["questions"]
+    desc = [r for r in rows if r["id"] not in {"ADVICE-1", "ADVICE-2", "COM-45", "EST-08", "MFD-26"}]
+    kept = [r["id"] for r in desc if not advice.writer_may_answer(r["question"], _kinds(r["question"]))]
+    assert len(kept) <= 0.05 * len(desc), kept       # 29 of 618 on 27 Dec 2026: verdicts, forecasts, the reader's own decision or portfolio
+
+
+@pytest.mark.parametrize("q, sign", [("Is Zomato a trap at these levels?", "a verdict"), ("What's your view on ITC?", "FinLit's opinion"),
+                                     ("Will Infosys cross 2000 by March?", "a price's future"), ("My TCS shares are down, what now?", "the asker or their money")])
+def test_the_four_signs(q, sign):
+    assert sign in advice.signs(q)
