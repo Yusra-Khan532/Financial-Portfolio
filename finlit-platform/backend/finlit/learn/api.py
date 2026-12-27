@@ -715,6 +715,16 @@ async def search(request: Request, q: str = ""):
     return _json({"q": q, "results": rank_docs(q, comps)}, headers={"Cache-Control": "private, max-age=60", "Vary": "Cookie"})
 
 
+@router.get("/deeper")
+async def deeper(request: Request, q: str = ""):
+    """The "Go deeper" list under an answer (learn/search.go_deeper): the Knowledge Centre pages that answer a question on their own title, search
+    words or FAQ questions, each as title, question, as-of date and link; never answer text. The coordinator, 27 Dec 2026."""
+    await _open(request)
+    q = (q or "")[:300]
+    got = piece_search.go_deeper(q) if len(q.strip()) >= 2 else []
+    return _json({"q": q, "go_deeper": got}, headers={"Cache-Control": "private, max-age=300", "Vary": "Cookie"})
+
+
 @router.get("/index")
 async def index(request: Request):
     """The published sector-family docs by name (E2): the screeners mark an industry that has a doc without asking once per row. Public, the same
@@ -790,6 +800,10 @@ async def ai_read(request: Request, id: str = "", q: str = ""):
                 found["pieces"] = await _pieces(conn, q, access.doc_plan(ctx), None, 6)
             if found["pieces"]:
                 found["rule"] = PIECE_RULE
+            # the Knowledge Centre, apart: its pages that answer the question on their own lines, under the answer (title, question, date, link)
+            deeper = piece_search.go_deeper(q, {x["doc_id"] for x in found["pieces"]})
+            if deeper:
+                found["go_deeper"] = deeper
         return _json(found)
     if d.get("canonical"):
         d = tree.by_slug()[d["canonical"]]
@@ -908,7 +922,8 @@ async def pieces(request: Request, q: str = "", id: str = "", symbols: str = "",
             import logging
             logging.getLogger(__name__).warning("learn pieces: the search failed", exc_info=True)
             got = []
-    return _json({"pieces": got, "searched": "one doc" if docs else "every Learn doc", "meaning": qv is not None,
+    deeper = piece_search.go_deeper(q, {x["doc_id"] for x in got}) if not docs and q.strip() else []
+    return _json({"pieces": got, **({"go_deeper": deeper} if deeper else {}), "searched": "one doc" if docs else "every Learn doc", "meaning": qv is not None,
                   "rule": "Cite each piece by its cite line (doc › section › heading · as-of date); give the figures as the piece shows them; "
                           "describe, never advise."})
 
