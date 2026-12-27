@@ -64,6 +64,19 @@ ROWS: Dict[str, Settled] = {
     # "Paid up capital ... Post Sub-division/Split 12,88,21,695", Rs 2 each: split Rs 5 to Rs 2, record date 27 Nov. Shown: 111 Cr on 5.15 crore
     "VGL": Settled(full=128821695, day=date(2026, 12, 2), until=date(2027, 3, 31), price=21.56,
                    link="https://nsearchives.nseindia.com/corporate/AARVEEDEN_02122026160830_Letter_of_Confirmation_signed.pdf"),
+    # "the allotment of 96840000 Equity Shares ... 5 new for every 1 existing": 1,93,68,000 before, 11,62,08,000 after; bonus, record date 8 Dec. The filing
+    # names the new shares only, the total is theirs and the ones they were given on. Shown in the lists: 408 Cr at 45.15
+    "CKKRETAIL": Settled(full=116208000, day=date(2026, 12, 9), until=date(2027, 3, 31), price=45.15,
+                         link="https://nsearchives.nseindia.com/corporate/CKKRETAIL_09122026125048_Outcome.pdf"),
+    # Sobhagya Mercantile (BSE only): "has approved the allotment of 10,39,90,000 Equity Shares ... 10 for every 1 existing", record date 18 Dec: 1,03,99,000
+    # before, 11,43,89,000 after. Read in a broker's copy of the filing of 21 Dec, not in the filing itself: BSE does not answer from here. Shown: 235 Cr
+    "512014": Settled(full=114389000, day=date(2026, 12, 21), until=date(2027, 3, 31), price=226.35,
+                      link="https://www.jmfinancialservices.in/market-news-and-insights/1755135"),
+    # Not settled, so nothing is shown. Mittal Life Style: 10 shares of Re 1 into 1 of Rs 10, record date 15 Dec, not traded since the 14th; its filing gives
+    # the count after it once as 4,40,00,000 and, by the capital in the same line, as 4,44,00,000. Shown: 395 Cr, about ten times too much
+    "MITTAL": Settled(full=None, day=date(2026, 7, 28), until=date(2027, 3, 31), link="https://nsearchives.nseindia.com/corporate/MITTAL_28072026170444_R_30_Outcome_Consolidation_signed.pdf"),
+    # JOJO (BSE only): split Rs 5 to Re 1, record date 11 Dec, after a 1:1 bonus in October; no notice with the count after both found. Shown in the lists: 716 Cr
+    "JOJO": Settled(full=None, day=date(2026, 11, 30), until=date(2027, 3, 31), link="https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=42f4409b-2024-4837-814f-887abb8e3ef8.pdf"),
 }
 
 
