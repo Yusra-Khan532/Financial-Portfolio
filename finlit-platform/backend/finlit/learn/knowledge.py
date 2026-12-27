@@ -640,6 +640,58 @@ def _is_label(tok: str) -> bool:
     return bare and (bool(YEAR.match(n)) or (n.isdigit() and int(n) <= 12))
 
 
+# Case titles (the coordinator, 27 Dec 2026): a judgment or order whose title names a private person is cited by its neutral citation or case
+# number, never by the person's name, and that includes a company named after a living person ("SEBI v. <Name> Trading Academy Pvt. Ltd.").
+# Every "X v. Y" title in a source, a fact or the text is listed, and passes only when each party is on this short list of institutions and of
+# companies not named after a living person, or is described in lower case ("a trading academy company and another"). A name is added
+# here only after a person has checked whom it names.
+CASE_PARTIES_ALLOWED = (
+    "SEBI", "Securities and Exchange Board of India", "Union of India", "State of ", "Reserve Bank of India", "RBI", "NSDL", "CDSL",
+    "National Securities Depository", "Central Depository Services", "Commissioner of Income", "Income Tax Officer", "Income-tax Officer",
+    "Deputy Commissioner", "Assistant Commissioner", "Principal Commissioner", "Registrar of Companies", "Association of Mutual Funds",
+    "AMFI", "BSE", "National Stock Exchange", "Adjudicating Officer", "Whole Time Member", "Canbank", "Franklin Templeton", "Shriram Asset Management", "Opee Stock Link", "Bhagwati Developers",
+    "Peerless General Finance",
+)
+_CASE_V = re.compile(r"(?<=\s)(?:v\.|vs\.|Vs\.)\s")   # lower-case "v." only: "Chapter V." and "A versus B" in prose are not titles
+_PARTY_LEFT = re.compile(r"((?:[A-Z][\w&.'()-]*)(?:\s+(?:[A-Z][\w&.'()-]*|and|of|&|for))*)\s*$")
+_PARTY_RIGHT = re.compile(r"^\s*([\w&.'-]+(?:\s+(?:[A-Z][\w&.'-]*|of|for))*)")
+
+
+def _party_ok(party: str) -> bool:
+    party = party.strip(" ,;:()")
+    if not party or party[0].islower():
+        return True
+    return any(party.startswith(a) for a in CASE_PARTIES_ALLOWED)
+
+
+def case_title_faults(doc: Dict[str, Any]) -> List[str]:
+    """Each "X v. Y" title in the document whose parties are not on CASE_PARTIES_ALLOWED (or described in lower case). Pure: tested."""
+    texts: List[Tuple[str, str]] = []
+    for s in doc.get("sources") or []:
+        texts.append((f"source {s.get('id')}", " ".join(str(s.get(k) or "") for k in ("document", "section", "title", "locator"))))
+    for f in doc.get("facts") or []:
+        texts.append((f"fact {f.get('id')}", str(f.get("text") or "")))
+    for sec in doc.get("sections") or []:
+        texts.append((f"section {sec.get('key')}", _html.unescape(re.sub(r"<[^>]+>", " ", sec.get("body_html") or ""))))
+    out, seen = [], set()
+    for where, t in texts:
+        t = re.sub(r"\s+", " ", t)
+        for m in _CASE_V.finditer(t):
+            left = _PARTY_LEFT.search(t[max(0, m.start() - 120):m.start()])
+            right = _PARTY_RIGHT.search(t[m.end():m.end() + 120])
+            lp = re.split(r"\s+(?:and|&)\s+", (left.group(1) if left else "").split(" in ")[-1])
+            rp = (right.group(1) if right else "").split(" and ")[0].split(" & ")[0]
+            bad = [p for p in lp + [rp] if not _party_ok(p)]
+            if bad:
+                title = t[max(0, m.start() - 60):m.end() + 60].strip()
+                key = (where, tuple(bad))
+                if key not in seen:
+                    seen.add(key)
+                    out.append(f"case_title: {where} cites '{title}': a party ({', '.join(bad)}) is not on the allowed list of institutions"
+                               f" and companies; cite the case by its neutral citation or number, the party described in lower case")
+    return out
+
+
 _TERMS_LIST = re.compile(r"<h3>\s*Terms\s*</h3>\s*<ul>(.*?)</ul>", re.S)
 
 
@@ -673,7 +725,7 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
           require_reviewed: bool = True) -> Tuple[List[str], List[str], Dict[str, Any]]:
     """The P5 audit of one K document. Returns (errors, warnings, stats); the document passes with no error. Each error names its rule:
     section, depth, figure, source_date, fact_source, calc, advice, provider, other_site, closed_site, link, must_link, duplicate, as_of, rules, changes,
-    questions, aspects, reviewed, refresh, schema, rule_date, rule_scope, instrument, glossary."""
+    questions, aspects, reviewed, refresh, schema, rule_date, rule_scope, instrument, glossary, case_title."""
     err: List[str] = []
     warn: List[str] = []
     today = today or date.today()
@@ -885,6 +937,7 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
             err.append(f"rules: {r.get('id')} effective_basis is 'start' (the day it took effect), 'consolidated' (the date of the text carrying"
                        f" it), 'issue' (the circular's date; it prints no separate start) or 'count' (FinLit's count of a period the instrument sets)")
     err += glossary_faults(doc)
+    err += case_title_faults(doc)
     ierr, iwarn = instrument_faults(doc, instruments())
     err += ierr
     warn += iwarn
