@@ -37,7 +37,9 @@ Newer than the sections below where they differ.
 - **Found live:** the Week ahead can take a quarter's end for a results call's day (#2849, first version missed four of eleven sentences); "ICICI Prudential Life"
   read as ICICI Bank (small PR from ANSWER-FORMAT). Both early in train 41.
 - **Train 40 (local):** 24712a689, tree bebec3901, with #2816 at 8644d3f2c; website tests pass, server tests running. **Train 41** also takes #2823 once its new head is
-  green (a source nobody had read at first hand came out). #2702 merges main after 36B; its red leak check is the old ignore list, not a leak.
+  green (a source nobody had read at first hand came out). #2702 is in 36B and lands with it (nothing to merge after); its own red leak check is the old ignore list, the train's is green.
+- **#2829's head is now 60feec86** (one more withdrawn figure: Central Bank of India's margin for Jul-Sep 2026 was FY26's). Whole-evening trees: c3b4b3d75 without R1 and R2,
+  e1adad647 with them (#796, 14:26 IST). **#2834 is not approved at 0a3bbce7:** "What about buying Zomato?" passed as a plain fact; B3 has the cure.
 - **Knowledge Centre:** of 67 written pages 33 carry no closed-host source, 34 do; the strict number follows. Also closed: ccilindia.com, api.worldbank.org.
   rbiretaildirect.org.in is allowed for that portal's own service only.
 - **The owner ran the bank check** (END, 12 documents); the full text is asked for. A12b's count script (db993d9f) is read and joins the queue last.
