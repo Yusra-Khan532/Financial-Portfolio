@@ -183,8 +183,9 @@ async def test_the_value_card_reads_a_peers_pe_from_the_peers_table_when_its_own
     assert "| Berger Paints (I) Ltd (BERGEPAINT) | 40.34× | as of 23 Dec 2026 |" in lines
     assert "| Kansai Nerolac Paints Ltd (KANSAINER) | 23.61× | as of 23 Dec 2026 |" in lines
     assert "Not shown: SHALPAINTS (FinLit's report has no figure for it)." in lines
-    assert any(l.startswith("Source: ") and "FinLit company report, peers table" in l for l in lines)
-    assert any(l.startswith("- Against its peers: the P/E now is higher than 2 of the 2 peers shown") for l in lines)
+    src = next(l for l in lines if l.startswith("Source: "))
+    assert src.count("peers table") == 1 and src.endswith("FinLit company report, peers table of ASIANPAINT")    # once; the dates are in the rows
+    assert "- Against its peers: the P/E now is higher than 2 of the 2 peers shown [FinLit company reports, ratios and peers table]" in lines
 
 
 async def test_a_peers_own_report_wins_over_the_peers_table(_names):

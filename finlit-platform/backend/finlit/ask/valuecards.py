@@ -212,7 +212,7 @@ async def peer_rows(gw: Any, sym: str, syms: Sequence[str], key: str, peers: Any
             rows[i] = rows[i] or {"symbol": s, "name": name, "figures": {}, "missing": [key]}
             continue
         when = cards._day_of(got.get("as_of"))
-        src = f"FinLit company report, peers table of {sym}" + (f" · {when}" if when else "")
+        src = f"FinLit company report, peers table of {sym}"         # one source line; each row's date is in its Period
         rows[i] = {"symbol": s, "name": name, "missing": [],
                    "figures": {key: (cards.LABELS.get(key) or key, cards.fmt_unit(float(v), PEER_TABLE_UNITS[key]), f"as of {when}" if when else "", src)}}
     return rows
@@ -239,8 +239,9 @@ async def valuation_lines(gw: Any, sym: str) -> List[str]:
         theirs = [x for x in (_num(r["figures"]["pe"][1]) for r in rows[1:] if "pe" in r["figures"]) if x is not None]
         if own is not None and theirs:
             above = sum(1 for x in theirs if own > x)
+            table = any("peers table" in r["figures"]["pe"][3] for r in rows[1:] if "pe" in r["figures"])
             lines.append(f"- Against its peers: the P/E now is higher than {above} of the {len(theirs)} peers shown "
-                         f"[FinLit company reports, ratios]")
+                         f"[FinLit company reports, ratios{' and peers table' if table else ''}]")
     return lines
 
 
