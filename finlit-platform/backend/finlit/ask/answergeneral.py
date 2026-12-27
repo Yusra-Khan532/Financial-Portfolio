@@ -89,9 +89,19 @@ def asks_same(asked: str, held: str) -> bool:
     return _ways(asked) == _ways(held)
 
 
+def _asked_pair(question: str, piece: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """An FAQ piece made of question-and-answer pairs ("qa", B7: words never changed): the piece as only the pair whose question is the one
+    asked, its other pairs being answers to other questions; None when no pair is. A piece without pairs stands as it is."""
+    pairs = [x for x in piece.get("qa") or [] if isinstance(x, dict) and str(x.get("q") or "").strip() and str(x.get("a") or "").strip()]
+    if not pairs:
+        return piece
+    hit = next((x for x in pairs if asks_same(question, str(x["q"]))), None)
+    return None if hit is None else {**piece, "text": str(hit["a"]).strip(), "qa": None, "asked": str(hit["q"]).strip()}
+
+
 def _answers(question: str, lead: Dict[str, Any]) -> bool:
     """A lead that answers the question asked: an FAQ whose own question is the one asked, or a definition of a term the question names."""
-    heading = _heading(lead.get("source") or "")
+    heading = str(lead.get("asked") or "") or _heading(lead.get("source") or "")
     if lead.get("kind") == "faq":
         return heading.endswith("?") and asks_same(question, heading)
     if lead.get("kind") == "definition":
@@ -228,6 +238,10 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
     document the check refuses. The caller then keeps the composed text answer."""
     pieces = [_dated(p) for p in pieces or [] if isinstance(p, dict) and str(p.get("text") or "").strip()]
     lead = next((p for p in pieces if p.get("role") == "lead"), None)
+    if lead is not None and lead.get("kind") == "faq":
+        asked = _asked_pair(question, lead)
+        pieces = [asked if p is lead else p for p in pieces] if asked else pieces
+        lead = asked
     if lead is None or not _answers(question, lead):
         return None
     made = _Made()

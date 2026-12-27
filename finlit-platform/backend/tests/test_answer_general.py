@@ -164,3 +164,12 @@ def test_a_section_s_table_comes_first_and_its_words_follow_under_the_same_headi
 def test_a_raw_date_is_printed_as_the_pages_print_it():
     doc = G.general(Q, [dict(LEAD, date="2026-12-08"), GLANCE], ASKS)
     assert next(b for b in doc["blocks"] if b["kind"] == "scope")["text"] == "From FinLit's Learn pages, dated 8 Dec 2026 to 18 Dec 2026."
+
+
+def test_an_faq_of_several_pairs_answers_by_the_pair_asked_and_only_that_one():
+    glued = dict(LEAD, text="The IMF expects 3.1% in 2026 and 3.4% in 2027. How fast is China growing? 4.5% a year in Jul–Sep 2026.",
+                 qa=[{"q": "How fast is the world growing?", "a": "The IMF expects 3.1% in 2026 and 3.4% in 2027."},
+                     {"q": "How fast is China growing?", "a": "4.5% a year in Jul–Sep 2026."}])
+    doc = G.general("How fast is China growing?", [glued, GLANCE], ASKS)
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == "4.5% a year in Jul–Sep 2026." and "IMF expects" not in D.to_text(doc)
+    assert G.general("How fast is India growing?", [glued, GLANCE], ASKS) is None
