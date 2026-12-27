@@ -966,7 +966,10 @@ def asked_subject(question: str) -> str:
     if not re.match(r"^(?:what|which)\s+(?:is|are|was|were)\s", q, re.I):
         return ""
     from .faqlead import subject_of
-    phrase = re.sub(r"\s+(?:now|today)$", "", subject_of(q), flags=re.I).strip()
+    phrase = subject_of(q).strip()
+    for end in (" now", " today"):                              # plain string code (CodeQL: no "\s+...$" pattern)
+        if phrase.lower().endswith(end):
+            phrase = phrase[:-len(end)].strip()
     if not phrase or "," in phrase or phrase.lower() in _PHRASE_VAGUE or phrase.split()[-1].lower() in _PHRASE_END \
             or phrase.split()[0].lower().endswith("ing"):    # "driving LNG prices" is no subject
         return ""
@@ -1000,18 +1003,18 @@ def _glossary_named(question: str, phrase: str) -> bool:
     return bool(t) and str(t.get("term") or "").strip() == phrase
 
 
-def _have_line(question: str) -> str:
+def _have_line(question: str, subject_said: bool = False) -> str:
     """The honest reply's line one with the explained answers on: what is not held, by its subject, in one sentence."""
     phrase = asked_subject(question)
     if phrase and _glossary_named(question, phrase):         # FinLit holds a Glossary term's meaning: never "doesn't hold implied volatility"
         from .faqlead import subject_of
         whole = subject_of(" ".join((question or "").split()))
         stems = lambda t: {w.lower()[:5] for w in re.findall(r"[A-Za-z]{3,}", t)} - {"the"}      # noqa: E731
-        phrase = whole if whole and stems(whole) > stems(re.sub(r"\([^)]*\)", "", phrase)) and "," not in whole else ""
+        phrase = whole if whole and stems(whole) > stems(re.sub(r"\([^)]{0,300}\)", "", phrase)) and "," not in whole else ""
     if phrase and re.match(r"[A-Z][a-z]+\b", phrase) and not re.match(r"(?:India|Indian|Nifty|Sensex|Basel|SEBI|RBI)\b", phrase):
         phrase = phrase[:1].lower() + phrase[1:]                    # a Glossary term is a common noun: "implied volatility (IV)"
-    if not phrase and not re.match(r"\s{0,3}what\s(?:is|are|was|were)\b", question or "", re.I):
-        try:                                                        # "What is X": the old line stands (test_ask_771); a ruling is asked
+    if not phrase and not subject_said and not re.match(r"\s{0,3}what\b", question or "", re.I):
+        try:                                                        # "What ...": the old line stands (test_ask_771, test_relevance_gate_own); a ruling is asked
             from .answergeneral import reported_line
             said = reported_line(question)
         except Exception:  # noqa: BLE001
@@ -1054,7 +1057,7 @@ def have_text(question: str, named: Sequence[str], written: bool = True,
         from .nearest import opener_leads
         # the gap names what was asked, as the plain have reply does; the meaning leads only when it is the answer, and otherwise follows the
         # gap as what the term means (the composer's own heading), so the reply stays an honest gap that explains
-        said = kept or gap or _have_line(question)
+        said = kept or gap or _have_line(question, bool(gap))
         lines = [opener, said] if opener_leads(question) else [said, "", HEADINGS[0], opener, ""]
         if links:
             lines += ["The nearest figures FinLit has are on these pages:"]
@@ -1062,12 +1065,12 @@ def have_text(question: str, named: Sequence[str], written: bool = True,
         lines.append(HAVE_AGAIN if written else HAVE_NARROW)
         return "\n".join(lines), links
     if _explain.on():   # one sentence on what is not held; "could not read it just now" never stands where no read failed
-        lines = [(kept or _have_line(question)) + (" The nearest figures FinLit has are on these pages:" if links else "")]
+        lines = [(kept or _have_line(question, bool(gap))) + (" The nearest figures FinLit has are on these pages:" if links else "")]
         lines += [f"- {x['label']}: finlitventures.com{x['to']}" for x in links]
         lines.append(HAVE_AGAIN if written else HAVE_NARROW)
         return "\n".join(lines), links
     lines = [f"{kept} The nearest figures FinLit has are on these pages:" if kept else
-             f"{_have_line(question)} It may not be in the filings and data FinLit keeps, or FinLit could not read it just now. "
+             f"{_have_line(question, bool(gap))} It may not be in the filings and data FinLit keeps, or FinLit could not read it just now. "
              "Nothing is guessed. "
              "The nearest figures FinLit has are on these pages:"]
     lines += [f"- {x['label']}: finlitventures.com{x['to']}" for x in links]
