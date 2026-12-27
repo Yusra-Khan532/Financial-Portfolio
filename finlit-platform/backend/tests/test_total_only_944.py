@@ -196,3 +196,44 @@ def test_the_proof_names_what_the_live_answer_holds_and_the_queue_takes_these_re
     assert "neither part" in P.lines_for("X", {}, None)[0] and len(P.DEFAULT) * 4 <= P.LINES
     assert nosales_queue.shows_other_income({"yearly": {"pl": _stored()}}) and not nosales_queue.latest_wrong({"yearly": {"pl": _stored()}})
     assert not nosales_queue.shows_other_income({"yearly": {"pl": sanity.guard_pl(_stored())[0]}}), "once corrected in the store it is not queued again"
+
+
+async def test_the_queue_command_never_queues_from_half_a_list(monkeypatch):
+    import contextlib
+    import json
+    from finlit import nosales_queue as Q
+    names = [f"ZZ{i:03d}" for i in range(250)]
+    given = []
+
+    class Conn:
+        async def fetch(self, sql, *args):
+            assert "OFFSET" not in sql
+            if not args:
+                return [{"symbol": s, "statement": "consolidated"} for s in names]
+            given.extend(args[0])
+            return [{"symbol": s, "statement": t, "body": json.dumps({"yearly": {"pl": _stored()}})} for s, t in zip(*args)]
+
+        async def fetchrow(self, sql):
+            return {"n": 0, "mid": None, "slow": None, "calls": None}
+
+    class Store:
+        low = []
+
+        class pool:
+            @staticmethod
+            @contextlib.asynccontextmanager
+            async def acquire():
+                yield Conn()
+
+        async def enqueue_low(self, sym, statement):
+            self.low.append(sym)
+            return True
+    monkeypatch.setattr(Q, "PAUSE_S", 0)
+    st = Store()
+    got = await Q.run(st, go=True)
+    assert given == names and len(st.low) == 250 and "stoppedEarly" not in got, "each report read once"
+    now = iter([0.0, 1.0, 2.0, Q.LIMIT_S + 1])
+    monkeypatch.setattr(Q, "clock", lambda: next(now))
+    st.low.clear()
+    got = await Q.run(st, go=True)
+    assert got["stoppedEarly"] == "stopped early, 200 of 250 read, nothing queued" and not st.low

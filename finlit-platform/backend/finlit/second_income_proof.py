@@ -7,12 +7,14 @@ Looks only: one income-statement answer a company (at most MOST companies, throu
 stored report. Nothing is written. At most about 40 lines, with no token and no address in them."""
 from __future__ import annotations
 
+import time
 from typing import Any, Dict, List, Optional, Sequence
 
 from . import jsonx, upstox
 
 DEFAULT = ("LENSKART", "NESTLEIND", "HYUNDAI", "HEGRAPHITE", "DLF", "NAUKRI", "SBILIFE", "KARURVYSYA")
-MOST, LINES = 8, 40
+MOST, LINES, LIMIT_S = 8, 40, 120.0
+clock = time.monotonic
 CR = upstox.CRORE
 
 
@@ -44,8 +46,12 @@ async def run(store: Any, settings: Any, symbols: Optional[Sequence[str]] = None
     if not up.enabled:
         return ["no second-source token on this server: nothing asked"]
     out: List[str] = []
+    started = clock()
     try:
-        for sym in list(symbols or DEFAULT)[:MOST]:
+        for i, sym in enumerate(list(symbols or DEFAULT)[:MOST]):
+            if clock() - started > LIMIT_S:
+                out.append(f"stopped early, {i} companies read")
+                break
             try:
                 c: Dict[str, Any] = dict(await store.company(sym) or {})
                 inst = await up.resolve(sym, [n for n in (c.get("name"), c.get("nse_code")) if n], c.get("isin"))
