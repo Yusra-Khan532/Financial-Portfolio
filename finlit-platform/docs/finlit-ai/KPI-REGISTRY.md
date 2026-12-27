@@ -367,3 +367,28 @@ A withdrawal uncovered an AI-read "LTM DEAL WINS, $ MILLION … 4,270" shown as 
 The paths that read `kpi_rule_values` directly were audited by eye, all their live values. **ops-generic-1** (operating figures for companies no registry reader covers) had 8 of its 10 live values wrong, so every value it reads is withheld by reader (`service.WITHHELD_READERS`) until it is rebuilt with the presentation readers' rules and 60 random values read by eye find none wrong. **BRSR** (brsr-1): 45 of 48 right. NTPCGREEN's two water figures are 1,000 times too small ("6,50,139" read under "in Kilo-Litre"), and NATIONALUM's fatalities line holds no fatalities label (`OTHER_READERS_FIGURES`). Annual-report geography holds no live value.
 
 One door for every read: `service.shown(rows, reader)`, used by the registry's tables (through `withdraw`), `ops_results.table` (the ops route, which the report fact builder calls) and `industry_facts.esg` (the ESG route, which the report fact builder calls). A guard test fails when new code selects values from `kpi_rule_values` without passing them through `shown` or `withdraw`. Nothing is deleted, and the jobs keep running. An ops table left empty shows nothing in a report: no table, no heading.
+
+## The lenders' Regulation 52(4) table, read by its own shape (task #923, 27 Dec 2026)
+
+`kpireg/lender_ratios.py`, called from `nbfc_results.read_52_4`, reads gross and net Stage 3, the capital ratio, provision coverage and
+debt-equity from the 52(4) table that lenders print with their results; `read_table` reads only what it leaves. Reader `nbfc-results-4`, held
+back (`service.WITHHELD_READERS`) until 60 random values pass by eye.
+
+- **Two layouts.** Rows (a label, then one figure per date) and column blocks (every label first, then each column as a block:
+  "For the quarter ended / 30 June 2026 / 3.20 / Nil / ..."). In blocks nothing is paired by counting from the top, since a PDF loses label
+  lines. Only two anchors are used: the last labels against each block's last values (every one printed with %), and only when every line
+  under "Sector specific equivalent ratio" is a label the reader sees; and the first numbered label against each block's first value.
+- **Basis.** The table's title must say standalone or consolidated, or it isn't read. Both are kept, each named. A table whose title or
+  page head names another company (a subsidiary's page) is never read as the filer's.
+- **Never a guessed figure.** A figure split by a scan's space ("0.5 2%") is never joined. Two lines that disagree are both dropped. A line
+  whose words are there but whose label a scan broke is recorded as "line not read", never "not in it"; only a table that truly lacks the
+  line gives "not in it" (`not_printed`).
+- **Held for the eye** (listed in checks): net above gross; a capital ratio under 10%; standalone and consolidated gross more than 3 points
+  apart.
+- **Scope.** The 40 largest lenders by market value (NBFC, housing finance, financial institution, microfinance). Bajaj Finserv, Jio
+  Financial and Aditya Birla Capital are left out for now: they are holding companies whose own 52(4) tables are not a lender's.
+- **The dry run.** `scripts/lender_52_4_dryrun.py` reads the 40 companies' stored results filings on the server: SELECT only on
+  `document_pages`, in a read-only session with a 60 s statement timeout, one filing at a time (stops past 100 MB over its start or after
+  5 minutes), with the reader carried inline. It prints one JSON line per value, one per filing with its gaps, and the kept documents of the
+  companies with no named results filing, then "END, n filings". After a reader file changes, `scripts/build_lender_52_4_dryrun.py` brings the
+  inline copy up to date; a test fails while they differ.
