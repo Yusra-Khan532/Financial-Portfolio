@@ -7,7 +7,7 @@ import pytest
 
 from finlit import dhan
 from finlit.config import Settings
-from test_integration import ingested, store  # noqa: F401  (fixtures)
+from test_integration import ingested, make_settings, store  # noqa: F401  (fixtures)
 
 HEADER = "EXCH_ID,SEGMENT,SECURITY_ID,ISIN,INSTRUMENT,UNDERLYING_SECURITY_ID,UNDERLYING_SYMBOL,SYMBOL_NAME,DISPLAY_NAME,INSTRUMENT_TYPE,SERIES,LOT_SIZE,SM_EXPIRY_DATE,STRIKE_PRICE,OPTION_TYPE,TICK_SIZE,EXPIRY_FLAG,BRACKET_FLAG,COVER_FLAG,ASM_GSM_FLAG,ASM_GSM_CATEGORY,BUY_SELL_INDICATOR,BUY_CO_MIN_MARGIN_PER,BUY_CO_SL_RANGE_MAX_PERC,BUY_CO_SL_RANGE_MIN_PERC,BUY_BO_MIN_MARGIN_PER,BUY_BO_PROFIT_RANGE_MAX_PERC,BUY_BO_PROFIT_RANGE_MIN_PERC,MTF_LEVERAGE,SM_UPPER_LIMIT,SM_LOWER_LIMIT,SM_FREEZE_QTY"
 
@@ -376,3 +376,72 @@ async def test_dhan_saying_invalid_token_with_a_400_renews_the_token_once_and_th
     c = dhan.DhanClient(Settings(dhan_client_id="1000000001", dhan_pin="123456", dhan_totp_secret="JBSWY3DPEHPK3PXP"), http=httpx.AsyncClient(transport=httpx.MockTransport(h)))
     assert await c.daily("2885", "NSE_EQ", date(2026, 10, 1), date(2026, 11, 4)) == []
     assert calls == {"gen": 2, "hist": 2}
+
+
+# ------------------------------------------------------------------ what a failure keeps (#899, 27 Dec 2026: /marketfeed 502 since 25 Dec)
+
+async def test_a_gateway_502_names_its_content_type_and_server_and_never_the_token_or_body(monkeypatch):
+    async def no_wait(_s):
+        return None
+    monkeypatch.setattr(dhan.asyncio, "sleep", no_wait)
+    calls = []
+
+    def h(req):
+        calls.append(req.url.path)
+        return httpx.Response(502, headers={"content-type": "text/html; charset=utf-8", "server": "awselb/2.0"}, text="<html>SECRET-PAGE 502 Bad Gateway</html>")
+    c = dhan.DhanClient(Settings(dhan_client_id="1000000001", dhan_access_token="TOKEN-XYZ"), http=httpx.AsyncClient(transport=httpx.MockTransport(h)))
+    with pytest.raises(dhan.DhanError) as e:
+        await c.ltp({"NSE_EQ": [2885]})
+    text = str(e.value)
+    assert text == "/marketfeed/ltp: HTTP 502 (not Dhan's JSON: text/html, server awselb/2.0)"
+    assert len(calls) == 4                                                    # retried three times before giving up, as before
+    assert "TOKEN-XYZ" not in text and "SECRET-PAGE" not in text and "1000000001" not in text
+
+
+async def test_dhan_s_own_json_error_is_still_named_by_its_code(monkeypatch):
+    async def no_wait(_s):
+        return None
+    monkeypatch.setattr(dhan.asyncio, "sleep", no_wait)
+
+    def h(req):
+        return httpx.Response(502, json={"errorCode": "DH-908", "errorMessage": "internal server error"})
+    c = dhan.DhanClient(Settings(dhan_client_id="1000000001", dhan_access_token="P"), http=httpx.AsyncClient(transport=httpx.MockTransport(h)))
+    with pytest.raises(dhan.DhanError, match=r"^/marketfeed/quote: HTTP 502 \(DH-908: internal server error\)$"):
+        await c.quotes([("NSE_EQ", "2885")])
+
+
+async def test_a_failed_check_keeps_what_it_proved_before_the_failure(monkeypatch):
+    async def no_wait(_s):
+        return None
+    monkeypatch.setattr(dhan.asyncio, "sleep", no_wait)
+
+    async def instruments():
+        return [{"exch": "NSE", "symbol": "RELIANCE", "security_id": "2885"}] + [{"exch": "NSE", "symbol": f"S{i}", "security_id": str(i)} for i in range(5)]
+    monkeypatch.setattr(dhan, "fetch_instruments", instruments)
+
+    def h(req):
+        if req.url.path == "/v2/profile":
+            return httpx.Response(200, json={"tokenValidity": "28/12/2026 06:00", "activeSegment": "Equity", "dataPlan": "Active", "dataValidity": "2027-01-20 10:00:00.0"})
+        return httpx.Response(502, headers={"content-type": "text/html"}, text="bad gateway")
+    s = Settings(dhan_client_id="1000000001", dhan_access_token="TOKEN-XYZ")
+    monkeypatch.setattr(dhan, "DhanClient", lambda settings, redis=None, _C=dhan.DhanClient: _C(settings, redis, http=httpx.AsyncClient(transport=httpx.MockTransport(h))))
+    with pytest.raises(dhan.CheckFailed) as e:
+        await dhan.check(s)
+    assert isinstance(e.value, dhan.DhanError) and e.value.step == "ltp" and str(e.value).startswith("/marketfeed/ltp: HTTP 502")
+    assert e.value.partial["token"] == "ok" and e.value.partial["account"]["dataPlan"] == "Active" and e.value.partial["instruments"] == 6
+    assert "TOKEN-XYZ" not in json.dumps(e.value.partial) and "TOKEN-XYZ" not in str(e.value)   # the token itself is never kept, only "ok"
+
+
+async def test_the_failed_dhan_check_run_record_keeps_the_step_and_the_data_plan(store, monkeypatch):  # noqa: F811
+    async def check(settings=None, redis=None):
+        raise dhan.CheckFailed("/marketfeed/ltp: HTTP 502 (not Dhan's JSON: text/html)", "ltp",
+                               {"configured": True, "token": "ok", "account": {"dataPlan": "Active", "dataValidity": "2027-01-20 10:00:00.0"}, "instruments": 5200})
+    monkeypatch.setattr(dhan, "check", check)
+    from finlit import worker
+    from finlit.mf import _meta
+    assert await worker.main(["dhan-check"], settings=make_settings()) == 1
+    async with store.pool.acquire() as conn:
+        rec = await _meta(conn, "run:dhan-check")
+    assert {k: rec[k] for k in ("status", "error", "step", "token", "data_plan", "data_valid_until", "instruments")} == {
+        "status": "failed", "error": "/marketfeed/ltp: HTTP 502 (not Dhan's JSON: text/html)", "step": "ltp", "token": "ok", "data_plan": "Active",
+        "data_valid_until": "2027-01-20 10:00:00.0", "instruments": 5200}
