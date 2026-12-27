@@ -10,7 +10,10 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import HDFC from "../../lib/__fixtures__/answerDocs/results-hdfcbank.json";
 import IDEA from "../../lib/__fixtures__/answerDocs/results-idea.json";
 import BANK from "../../lib/__fixtures__/answerDocs/results-made-up-bank-with-ratios.json";
-import { checkDoc } from "../../lib/answerDoc";
+import CMP2 from "../../lib/__fixtures__/answerDocs/comparison-maruti-tmpv.json";
+import CMP3 from "../../lib/__fixtures__/answerDocs/comparison-reliance-itc-idea.json";
+import MARUTI from "../../lib/__fixtures__/answerDocs/results-maruti.json";
+import { checkDoc, lineText } from "../../lib/answerDoc";
 import { Assistant, OPEN_AI } from "../Assistant";
 import { AnswerDocView } from "./AnswerDocView";
 
@@ -30,11 +33,14 @@ describe("the drawn answer", () => {
   it("draws the blocks in order, the verdict first, the follow-ups left to the panel", () => {
     const { container } = draw(HDFC);
     const kinds = [...container.querySelectorAll(".ans-doc > .ans-b")].map((b) => b.className.replace("ans-b ans-b-", ""));
-    expect(kinds).toEqual(["verdict", "scope", "keyfigures", "table", "twosides", "chart", "howtoread", "watch", "sources"]);
-    expect(container.querySelector(".ans-verdict")?.textContent).toBe("HDFC Bank's net profit rose 5.6% to ₹20,700\u00a0crore in the Sep 2026 quarter. The core lending income grew, but costs grew faster than income.");
+    expect(kinds).toEqual((HDFC.blocks as { kind: string }[]).map((b) => b.kind).filter((k) => k !== "followups"));
+    expect(kinds[0]).toBe("verdict");
+    const d = checkDoc(HDFC).doc!, v = d.blocks[0];
+    expect(container.querySelector(".ans-verdict")?.textContent).toBe(v.kind === "verdict" ? lineText(v.text, d.cells) : "");
+    expect(container.querySelector(".ans-verdict")?.textContent).toMatch(/^HDFC Bank's net profit rose 5\.6% to ₹20,700\u00a0crore/);
   });
   it("never a placeholder, never a web address in the drawn text", () => {
-    for (const d of [HDFC, IDEA, BANK]) {
+    for (const d of [HDFC, IDEA, BANK, MARUTI, CMP2, CMP3]) {
       const { container, unmount } = draw(d);
       expect(container.textContent).not.toMatch(/\{[a-z][a-z0-9_.]*\}|https?:|www\.|finlitventures\.com/);
       unmount();
@@ -70,15 +76,15 @@ describe("the drawn answer", () => {
     const rows = [...container.querySelectorAll(".ans-tbl tbody tr:not(.ans-mrow)")];
     const tax = rows.find((r) => r.querySelector("th")?.textContent === "Tax")!;
     expect(tax.querySelector(".ans-blank")?.textContent).toBe("not comparable");
-    const np = rows.find((r) => r.querySelector("th")?.textContent === "Net profit")!;
-    expect([...np.querySelectorAll("td.n")].map((c) => c.textContent)).toEqual(["loss of ₹5,975\u00a0crore", "loss of ₹5,524\u00a0crore", "loss wider by ₹451\u00a0crore"]);
+    const np = rows.find((r) => r.querySelector("th")?.textContent === "Net loss")!;
+    expect([...np.querySelectorAll("td.n")].map((c) => c.textContent.replace(/\u00a0/g, " "))).toEqual(["5,975", "5,524", "loss wider by ₹451 crore"]);
     expect(np.nextElementSibling?.classList.contains("ans-mrow")).toBe(true);
     expect(np.nextElementSibling?.textContent).toBe(np.querySelector("td.m")?.textContent);
   });
-  it("on a phone the lowest-priority figure column waits for a wide answer; the name and kept figures stay together", () => {
+  it("with short forms a phone keeps three figures, the earlier period only while the row fits", () => {
     const { container } = draw(HDFC);
     const heads = [...container.querySelectorAll(".ans-tbl thead th")].map((h) => `${h.textContent}:${h.className}`);
-    expect(heads).toEqual(["Measure:", "Sep 2026:n", "Sep 2025:n wide-only", "Change:n", "What it means:m"]);
+    expect(heads).toEqual(["₹ crore:", "Sep 2026:n", "Sep 2025:n fit-optional", "Change:n", "What it means:m"]);   // the earlier period only while it fits
   });
   it("two sides: a short side's reason as a quiet line, not a bullet", () => {
     const { container } = draw(BANK);
@@ -91,9 +97,47 @@ describe("the drawn answer", () => {
     const chart = container.querySelector(".ans-chart")!;
     const c = (IDEA.blocks.find((b) => b.kind === "chart") as { series: { values: (number | null)[] }[]; note?: string });
     expect(chart.querySelectorAll(".ans-bar").length).toBe(c.series[0].values.filter((v) => v != null).length);
-    expect(chart.querySelectorAll(".ans-bar.on").length).toBe(1);
+    expect(chart.querySelectorAll(".ans-bar.on").length).toBe((c as { marks?: number[] }).marks?.length ?? 1);
     expect(chart.querySelector(".ans-cap .ans-cn")?.textContent).toBe("1");
     if (c.note) expect(chart.textContent).toContain(c.note.slice(0, 30));
+  });
+});
+
+describe("the newer blocks", () => {
+  it("a results table: the ₹ crore short form under the unit in the head; the change coloured by the row's good", () => {
+    const { container } = draw(MARUTI);
+    const heads = [...container.querySelectorAll(".ans-tbl thead th")].map((h) => h.textContent);
+    expect(heads[0]).toBe("₹ crore");
+    const np = [...container.querySelectorAll(".ans-tbl tbody tr:not(.ans-mrow)")].find((r) => r.querySelector("th")?.textContent === "Net profit")!;
+    expect([...np.querySelectorAll("td.n")].map((c) => c.textContent)).toEqual(["2,466", "3,349", "−26.4%"]);
+    expect(np.querySelector("td.bad")?.textContent).toBe("−26.4%");
+    const rev = [...container.querySelectorAll(".ans-tbl tbody tr:not(.ans-mrow)")].find((r) => r.querySelector("th")?.textContent === "Revenue")!;
+    expect(rev.querySelector("td.good, td.bad")).toBeNull();                       // good "none": plain
+  });
+  it("the bridge: each part a bar either side of zero with its amount, the total last", () => {
+    const { container } = draw(MARUTI);
+    const rows = [...container.querySelectorAll(".ans-bridge .ans-br")];
+    expect(rows.at(-1)!.classList.contains("total")).toBe(true);
+    expect(rows.every((r) => r.querySelector(".ans-br-track i.neg, .ans-br-track i.pos"))).toBe(true);
+    expect(rows[0].querySelector(".ans-br-v")?.textContent).toMatch(/^−₹533/);
+  });
+  it("a comparison: group headings in order; three companies also drawn as measure headings for a phone", () => {
+    const { container } = draw(CMP3);
+    expect([...container.querySelectorAll(".ans-tbl.has-measures tr.ans-grp th")].map((t) => t.textContent))
+      .toEqual(["Size and growth", "What it keeps", "Strength", "Price", "The latest quarter"]);
+    const m = container.querySelector("table.ans-measures")!;
+    expect([...m.querySelectorAll("thead th")].map((t) => t.textContent)).toEqual(["Reliance Industries", "ITC", "Vodafone Idea"]);
+    expect(m.querySelector("tr.ans-nrow th")?.textContent).toBe("Sales, last 12 months");
+    expect(container.textContent).not.toMatch(/\{[a-z][a-z0-9_.]*\}/);
+  });
+  it("two companies: one line per measure, no best marked until the contract says they rank", () => {
+    const { container } = draw(CMP2);
+    expect(container.querySelector("table.ans-measures")).toBeNull();
+    expect(container.querySelector(".is-best, .ans-best")).toBeNull();
+  });
+  it("a line chart names each series at its end, with its stroke as the key", () => {
+    const { container } = draw(CMP2);
+    expect([...container.querySelectorAll(".ans-chart text.ans-end")].map((t) => [...t.querySelectorAll("tspan")].map((x) => x.textContent).join(" "))).toEqual(["Maruti Suzuki", "Tata Motors PV"]);
   });
 });
 

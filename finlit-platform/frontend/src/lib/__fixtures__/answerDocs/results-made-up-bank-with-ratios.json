@@ -14,7 +14,8 @@
    "period": "Sep 2026",
    "basis": "consolidated",
    "source": "s1",
-   "display": "₹970 crore"
+   "display": "₹970 crore",
+   "short": "970"
   },
   "rev.then": {
    "value": 1000.0,
@@ -22,7 +23,8 @@
    "period": "Sep 2025",
    "basis": "consolidated",
    "source": "s1",
-   "display": "₹1,000 crore"
+   "display": "₹1,000 crore",
+   "short": "1,000"
   },
   "rev.chg": {
    "value": -3.0,
@@ -48,7 +50,8 @@
    "basis": "consolidated",
    "source": "s1",
    "loss": true,
-   "display": "₹300 crore"
+   "display": "₹300 crore",
+   "short": "300"
   },
   "np.then": {
    "value": 365.85,
@@ -57,7 +60,8 @@
    "basis": "consolidated",
    "source": "s1",
    "loss": true,
-   "display": "₹366 crore"
+   "display": "₹366 crore",
+   "short": "366"
   },
   "np.chg": {
    "value": -18.0,
@@ -75,14 +79,6 @@
      "np.then"
     ]
    }
-  },
-  "casa.now": {
-   "value": 38.0,
-   "unit": "pct2",
-   "period": "Sep 2026",
-   "basis": null,
-   "source": "s2",
-   "display": "38.00%"
   },
   "nim.now": {
    "value": 3.1,
@@ -117,6 +113,14 @@
     ]
    }
   },
+  "casa.now": {
+   "value": 38.0,
+   "unit": "pct2",
+   "period": "Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "38.00%"
+  },
   "np.by": {
    "value": 18.0,
    "unit": "pct",
@@ -139,7 +143,8 @@
    "basis": "consolidated",
    "source": "s1",
    "loss": true,
-   "display": "₹320 crore"
+   "display": "₹320 crore",
+   "short": "320"
   },
   "np.qchg": {
    "value": -6.2,
@@ -207,7 +212,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Sahyadri Bank's net profit fell {np.by} to {np.now} in the Sep 2026 quarter. Profit fell on both counts."
+   "text": "Sahyadri Bank's net profit fell {np.by} to {np.now} in the Sep 2026 quarter. Net interest margin fell by {nim.by} to {nim.now}: it kept less of each rupee it lent."
   },
   {
    "kind": "scope",
@@ -227,13 +232,15 @@
      "key": "now",
      "label": "Sep 2026",
      "type": "number",
-     "priority": 1
+     "priority": 1,
+     "unit": "₹ crore"
     },
     {
      "key": "then",
      "label": "Sep 2025",
      "type": "number",
-     "priority": 4
+     "priority": 4,
+     "unit": "₹ crore"
     },
     {
      "key": "chg",
@@ -250,6 +257,7 @@
    ],
    "rows": [
     {
+     "good": "none",
      "cells": {
       "name": {
        "text": "Interest earned"
@@ -269,6 +277,7 @@
      }
     },
     {
+     "good": "up",
      "cells": {
       "name": {
        "text": "Net profit"
@@ -288,25 +297,7 @@
      }
     },
     {
-     "cells": {
-      "name": {
-       "text": "CASA ratio"
-      },
-      "now": {
-       "cell": "casa.now"
-      },
-      "then": {
-       "blank": "not held"
-      },
-      "chg": {
-       "blank": "not held"
-      },
-      "means": {
-       "text": "Current and savings account deposits as a share of total deposits."
-      }
-     }
-    },
-    {
+     "good": "up",
      "cells": {
       "name": {
        "text": "Net interest margin"
@@ -324,6 +315,26 @@
        "text": "Net interest income as a share of average interest-earning assets."
       }
      }
+    },
+    {
+     "good": "up",
+     "cells": {
+      "name": {
+       "text": "CASA ratio"
+      },
+      "now": {
+       "cell": "casa.now"
+      },
+      "then": {
+       "blank": "not held"
+      },
+      "chg": {
+       "blank": "not held"
+      },
+      "means": {
+       "text": "Current and savings account deposits as a share of total deposits."
+      }
+     }
     }
    ]
   },
@@ -337,8 +348,8 @@
    "right": {
     "title": "What did not",
     "points": [
-     "Profit fell on both counts. It was {np.by} lower than a year earlier and {np.qby} lower than in the Jun 2026 quarter.",
-     "Net interest margin weakened. It moved down by {nim.by}, while interest earned fell {rev.by}."
+     "Net interest margin fell: it kept less of each rupee it lent. It fell by {nim.by} to {nim.now}, while interest earned fell {rev.by}.",
+     "Profit fell on the year and on the quarter. It was {np.by} lower than a year earlier and {np.qby} lower than in the Jun 2026 quarter."
     ]
    }
   },
@@ -367,7 +378,11 @@
      "loss": true
     }
    ],
-   "source": "s1"
+   "source": "s1",
+   "marks": [
+    0,
+    4
+   ]
   },
   {
    "kind": "howtoread",
@@ -380,7 +395,8 @@
    "title": "What to watch next",
    "items": [
     {
-     "measure": "Net interest margin in the next results."
+     "measure": "Net interest margin in the next results.",
+     "why": "It stood at {nim.now} this quarter."
     },
     {
      "measure": "Bad loans (gross NPA) in the results filing."

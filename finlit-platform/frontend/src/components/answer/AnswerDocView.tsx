@@ -4,6 +4,7 @@
 import type { AnswerDoc, Block } from "../../lib/answerDoc";
 import { AnswerBars } from "./AnswerBars";
 import { AnswerTable } from "./AnswerTable";
+import { Bridge } from "./Bridge";
 import { Definition } from "./Definition";
 import { HowToRead } from "./HowToRead";
 import { KeyFigures } from "./KeyFigures";
@@ -25,6 +26,7 @@ function One({ b }: { b: Block }) {
     case "scope": return <Scope b={b} />;
     case "nothold": return <NotHold b={b} />;
     case "keyfigures": return <KeyFigures b={b} />;
+    case "bridge": return <Bridge b={b} />;
     case "table": return <AnswerTable b={b} />;
     case "chart": return <AnswerBars b={b} />;
     case "points": return <Points b={b} />;

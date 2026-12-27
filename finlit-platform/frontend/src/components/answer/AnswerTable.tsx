@@ -1,38 +1,93 @@
 // A table of the answer (section 3, `table`; the coordinator's phone rule of 27 Dec 2026). Wide: every column. Narrow (a phone, or the side panel):
-// it STAYS a table: the row's name and its figure columns kept by priority (three where the cells carry their short form under a unit in the
-// column's head, as "44,464" under "₹ crore"; two with full displays), and "What it means" in its own full-width row under the row. A table of
-// words only stacks. It is a real table at every width, so its columns line up by themselves; words inside a long figure ("loss wider by ₹434
-// crore") may wrap, a number never parts from its unit. Never a sideways scroll, never a cut word.
-import { Fragment } from "react";
-import { phoneColumns, wordsOnly, type Column, type TCell, type Table } from "../../lib/answerDoc";
+// it STAYS a table: the row's name and its figure columns kept by priority (three where the cells carry their short form under the column's unit,
+// "44,464" under "₹ crore"; two with full displays), and "What it means" in its own full-width row under the row. A comparison of three or more
+// companies turns each measure into a small heading with the companies' values side by side under it. A table of words only stacks. Rows of a
+// group sit under its heading. A change is coloured only where its row says which way is good, and only with its sign; in a comparison the best
+// value is marked by weight and a word, only where the table says the companies may be ranked. Never a sideways scroll, never a cut word.
+import { Fragment, useLayoutEffect, useRef } from "react";
+import { bestOf, phoneColumns, toneOf, wordsOnly, type Cell, type Column, type Row, type TCell, type Table } from "../../lib/answerDoc";
 import { Cites, Fig, Words, useDoc } from "./Words";
 
 export function AnswerTable({ b }: { b: Table }) {
   const doc = useDoc();
   const figCols = b.columns.filter((c, j) => j > 0 && c.type !== "text");
-  const usesShort = (c: Column) => !!c.unit && b.rows.every((r) => { const x = r.cells[c.key]; return !x || !("cell" in x) || !!doc.cells[x.cell].short; });
-  const allShort = figCols.length > 0 && figCols.every(usesShort);
+  // a column draws its cells' short form when it carries a unit and every ₹ crore cell in it has one (a percent's display is already short)
+  const usesShort = (c: Column) => !!c.unit && b.rows.every((r) => { const x = r.cells[c.key]; if (!x || !("cell" in x)) return true; const cl = doc.cells[x.cell]; return cl.unit !== "inr_cr" || !!cl.short; });
+  const allShort = figCols.length > 0 && figCols.every((c) => !c.unit || usesShort(c));
   const { keep, under } = phoneColumns(b, allShort ? 3 : 2);
-  const money = figCols.filter((c) => c.type === "money");
+  // the third figure column on a phone ("the earlier period too when it fits", the coordinator): shown only while the row fits; measured here
+  const optional = allShort ? keep.slice(1).filter((c) => c.type !== "text").sort((a, c) => c.priority - a.priority)[0]?.key : undefined;
+  const tbl = useRef<HTMLTableElement | null>(null);
+  useLayoutEffect(() => {
+    const t = tbl.current, wrap = t?.parentElement;
+    if (!t || !wrap || !optional) return;
+    const fit = () => { t.classList.remove("tight"); if (t.scrollWidth > wrap.clientWidth + 1) t.classList.add("tight"); };
+    fit();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(fit);
+    ro.observe(wrap);
+    return () => ro.disconnect();
+  }, [optional]);
+  const money = figCols.filter((c) => c.unit);
   const shared = allShort && money.length && new Set(money.map((c) => c.unit)).size === 1 ? money[0].unit : undefined;
   const words = wordsOnly(b);
+  const measures = doc.type === "comparison" && figCols.length >= 3;          // three companies or more: a measure heading on a phone
+  const isChange = (c: Column) => c.key === "chg" || /^change\b/i.test(c.label);
   const srcs = b.rows.flatMap((r) => Object.values(r.cells).flatMap((x) => ("cell" in x ? [doc.cells[x.cell].source] : [])));
-  const cls = (c: Column) => [c.type !== "text" ? "n" : "", !words && under.includes(c) ? "m" : "", !keep.includes(c) && !under.includes(c) ? "wide-only" : ""].filter(Boolean).join(" ") || undefined;
-  const cell = (c: Column, x: TCell | undefined) => (!x ? "" : "cell" in x ? <Fig k={x.cell} short={usesShort(c)} /> : "text" in x ? x.text : <span className="ans-blank">{x.blank}</span>);
+  const cls = (c: Column) => [c.type !== "text" ? "n" : "", !words && under.includes(c) ? "m" : "", !measures && !keep.includes(c) && !under.includes(c) ? "wide-only" : "",
+    c.key === optional ? "fit-optional" : ""].filter(Boolean).join(" ") || undefined;
+  const cellOf = (r: Row, c: Column, best?: string) => {
+    const x: TCell | undefined = r.cells[c.key];
+    if (!x) return { body: "" as React.ReactNode, tone: "" };
+    if ("text" in x) return { body: <Words l={x.text} />, tone: "" };
+    if ("blank" in x) return { body: <span className="ans-blank">{x.blank}</span>, tone: "" };
+    const cl: Cell = doc.cells[x.cell];
+    const tone = isChange(c) ? toneOf(cl, r.good) : "";
+    return { body: <>{<Fig k={x.cell} short={usesShort(c)} />}{best === c.key && <span className="ans-best"> {r.good === "down" ? "lower" : "higher"}</span>}</>, tone };
+  };
+  const td = (r: Row, c: Column, best?: string, extra = "") => {
+    const { body, tone } = cellOf(r, c, best);
+    const k = [cls(c), tone, best === c.key ? "is-best" : "", extra].filter(Boolean).join(" ") || undefined;
+    return <td key={c.key} className={k} data-l={c.label}>{body}</td>;
+  };
+  let lastGroup: string | undefined;
+  const groupRow = (r: Row, span: number) => {
+    if (!r.group || r.group === lastGroup) return null;
+    lastGroup = r.group;
+    return <tr className="ans-grp"><th colSpan={span} scope="colgroup">{r.group}</th></tr>;
+  };
+  const main = <table ref={tbl} className={"ans-tbl" + (words ? " txt" : "") + (measures ? " has-measures" : "")}>
+    <thead><tr>{b.columns.map((c, j) => <th key={c.key} scope="col" className={cls(c)}>{j === 0 && shared ? shared : c.label}</th>)}</tr></thead>
+    <tbody>{b.rows.map((r, i) => {
+      const means = !words ? under.map((c) => r.cells[c.key]).filter(Boolean) : [];
+      const best = bestOf(b, r, doc.cells);
+      return <Fragment key={i}>
+        {groupRow(r, b.columns.length)}
+        <tr className={means.length ? "has-m" : undefined}>{b.columns.map((c, j) => j === 0
+          ? <th key={c.key} scope="row">{cellOf(r, c).body}</th> : td(r, c, best))}</tr>
+        {means.length > 0 && <tr className="ans-mrow"><td colSpan={keep.length}>{under.map((c) => <Fragment key={c.key}>{cellOf(r, c).body}</Fragment>)}</td></tr>}
+      </Fragment>;
+    })}</tbody>
+  </table>;
+  lastGroup = undefined;
+  // the phone drawing of a comparison of three or more: the companies once at the top, each measure a small heading, its values under it
+  const cols = figCols;
+  const narrow = measures ? <table className="ans-tbl ans-measures">
+    <thead><tr>{cols.map((c) => <th key={c.key} scope="col" className="n">{c.label}</th>)}</tr></thead>
+    <tbody>{b.rows.map((r, i) => {
+      const best = bestOf(b, r, doc.cells);
+      const means = under.map((c) => r.cells[c.key]).filter(Boolean);
+      return <Fragment key={i}>
+        {groupRow(r, cols.length)}
+        <tr className="ans-nrow"><th colSpan={cols.length} scope="colgroup">{cellOf(r, b.columns[0]).body}</th></tr>
+        <tr className={means.length ? "has-m" : undefined}>{cols.map((c) => td(r, c, best))}</tr>
+        {means.length > 0 && <tr className="ans-mrow2"><td colSpan={cols.length}>{under.map((c) => <Fragment key={c.key}>{cellOf(r, c).body}</Fragment>)}</td></tr>}
+      </Fragment>;
+    })}</tbody>
+  </table> : null;
   return <figure className="ans-tblw">
     {b.title && <figcaption className="ans-h">{b.title}<Cites ids={srcs} /></figcaption>}
-    <table className={"ans-tbl" + (words ? " txt" : "")}>
-      <thead><tr>{b.columns.map((c, j) => <th key={c.key} scope="col" className={cls(c)}>{j === 0 && shared ? shared : c.label}</th>)}</tr></thead>
-      <tbody>{b.rows.map((r, i) => {
-        const means = !words ? under.map((c) => r.cells[c.key]).filter(Boolean) : [];
-        return <Fragment key={i}>
-          <tr className={means.length ? "has-m" : undefined}>{b.columns.map((c, j) => j === 0
-            ? <th key={c.key} scope="row">{cell(c, r.cells[c.key])}</th>
-            : <td key={c.key} className={cls(c)} data-l={c.label}>{cell(c, r.cells[c.key])}</td>)}</tr>
-          {means.length > 0 && <tr className="ans-mrow" aria-hidden="false"><td colSpan={keep.length}>{under.map((c) => <Fragment key={c.key}>{cell(c, r.cells[c.key])}</Fragment>)}</td></tr>}
-        </Fragment>;
-      })}</tbody>
-    </table>
+    {main}{narrow}
     {b.note && <p className="ans-cap"><Words l={b.note} /></p>}
   </figure>;
 }

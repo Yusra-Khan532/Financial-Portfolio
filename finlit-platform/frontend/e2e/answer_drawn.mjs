@@ -87,6 +87,8 @@ try {
         }
         if (/\w…|\.\.\.(?!\w)/.test(doc.innerText)) out.push("cut word: an ellipsis in the answer's text");
         if (/https?:\/\/|www\.|finlitventures\.com/i.test(doc.innerText)) out.push("a web address in the answer's text");
+        const raw = /\{[a-z][a-z0-9_.]*\}/.exec(doc.innerText);
+        if (raw) out.push(`a raw placeholder in the text: "${raw[0]}"`);
         for (const b of doc.querySelectorAll(":scope > .ans-b")) if (!b.textContent.trim() && !b.querySelector("svg")) out.push(`empty block: ${b.className}`);
         const figures = doc.querySelectorAll(".ans-fig").length;
         const foot = doc.querySelector(".ans-src");
@@ -108,6 +110,16 @@ try {
           const t = f.textContent.replace(/\s+/g, " ").trim();
           if (/^[−+-]?₹?[\d,.]+ ?(crore|Cr|lakh|%|pp|×)?$/.test(t) && f.getClientRects().length > 1 && !f.querySelector(".ans-dernote")) out.push(`cut word: figure "${t}" wraps`);
         }
+        // nothing under 14 px but the small source numbers (the coordinator's point 9)
+        for (const el of doc.querySelectorAll("*")) {
+          if (el.closest(".ans-cn, .ans-n, .ans-sr") || !el.childNodes.length || ![...el.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim())) continue;
+          const fs = parseFloat(getComputedStyle(el).fontSize);
+          if (fs < 13.9 && getComputedStyle(el).display !== "none" && el.getBoundingClientRect().width) out.push(`text under 14 px (${fs}px): "${el.textContent.trim().slice(0, 30)}"`);
+        }
+        // the answer takes the panel's whole width (12 px sides); only the question is a bubble (point 2)
+        const panel = doc.closest('section[aria-label="FinLit AI assistant"]'), bub = doc.closest(".bub");
+        if (panel && bub && !panel.classList.contains("full") && panel.getBoundingClientRect().width < 600 && bub.getBoundingClientRect().width < panel.getBoundingClientRect().width - 30)
+          out.push(`the answer uses ${Math.round(bub.getBoundingClientRect().width)} of ${Math.round(panel.getBoundingClientRect().width)} px`);
         // a table of figures stays a table at every width: its figures beside the row's name, never stacked under it
         for (const tr of doc.querySelectorAll(".ans-tbl:not(.txt) tbody tr:not(.ans-mrow)")) {
           const name = tr.querySelector("th")?.getBoundingClientRect();

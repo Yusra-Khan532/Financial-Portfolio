@@ -6,9 +6,13 @@ import IDEA from "./__fixtures__/answerDocs/results-idea.json";
 import BANK from "./__fixtures__/answerDocs/results-made-up-bank-with-ratios.json";
 import ITC from "./__fixtures__/answerDocs/results-itc.json";
 import TMPV from "./__fixtures__/answerDocs/results-tmpv.json";
-import { chartValue, checkDoc, dateText, docText, lineOf, lineText, phoneColumns, safeLink, tidy, type Table } from "./answerDoc";
+import MARUTI from "./__fixtures__/answerDocs/results-maruti.json";
+import CMP2 from "./__fixtures__/answerDocs/comparison-maruti-tmpv.json";
+import CMP3 from "./__fixtures__/answerDocs/comparison-reliance-itc-idea.json";
+import CMPB from "./__fixtures__/answerDocs/comparison-hdfcbank-bajfinance.json";
+import { bestOf, chartValue, checkDoc, dateText, docText, lineOf, lineText, phoneColumns, safeLink, tidy, toneOf, type Bridge, type Cell, type Table } from "./answerDoc";
 
-const REAL = { HDFC, IDEA, BANK, ITC, TMPV };
+const REAL = { HDFC, IDEA, BANK, ITC, TMPV, MARUTI, CMP2, CMP3, CMPB };
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
 const SRC = { kind: "sources", items: [{ id: "s1", name: "Quarterly results", link: "/stocks/X" }, { id: "s2", name: "FinLit Glossary: P/E", link: "/glossary/pe" }] };
 const CELLS = { "np.now": { value: 770, unit: "inr_cr", period: "Sep 2026", basis: "consolidated", source: "s1", display: "₹770 crore" },
@@ -120,7 +124,7 @@ describe("words and links", () => {
 describe("cells are never formatted here; a chart's own values are", () => {
   it("the display is drawn as the server wrote it", () => {
     const d = checkDoc(IDEA).doc!;
-    expect(docText(d)).toContain("loss of ₹5,975 crore");
+    expect(docText(d)).toContain("loss of ₹5,975\u00a0crore");
     expect(Object.values(d.cells).every((c) => (IDEA.cells as Record<string, { display: string }>)[Object.keys(d.cells).find((k) => d.cells[k] === c)!].display === c.display)).toBe(true);
   });
   it("chart values: short under their caption, whole in the tooltip, 'loss of' below zero on a loss series, a gap 'not held'", () => {
@@ -136,8 +140,56 @@ describe("cells are never formatted here; a chart's own values are", () => {
 describe("a phone keeps a table a table", () => {
   const t = checkDoc(HDFC).doc!.blocks.find((b) => b.kind === "table") as Table;
   it("the name, figure columns by priority, and 'What it means' under the row", () => {
-    expect(phoneColumns(t, 2).keep.map((c) => c.key)).toEqual(["name", "now", "chg"]);
+    expect(phoneColumns(t, 2).keep.map((c) => c.key)).toEqual(["name", "now", "chg"]);   // priority: now 1, change 2, then 4
     expect(phoneColumns(t, 3).keep.map((c) => c.key)).toEqual(["name", "now", "then", "chg"]);
     expect(phoneColumns(t, 2).under.map((c) => c.key)).toEqual(["means"]);
+  });
+});
+
+describe("the newer parts of the contract", () => {
+  it("a bridge: 2 to 6 signed parts and a total, each a held figure", () => {
+    const d = checkDoc(MARUTI).doc!;
+    const br = d.blocks.find((b) => b.kind === "bridge") as Bridge;
+    expect(br.items.map((i) => i.name)).toEqual(["Lower other income", "Lower operating profit", "Higher depreciation", "Higher interest cost"]);
+    expect(br.total.name).toBe("Change in profit before tax");
+  });
+  it("words inside a table cell keep their figures (never a raw placeholder)", () => {
+    const d = checkDoc(CMP2).doc!;
+    expect(docText(d)).not.toMatch(/\{[a-z][a-z0-9_.]*\}/);
+  });
+  it("rows keep their group and which way is good", () => {
+    const t = checkDoc(CMP3).doc!.blocks.find((b) => b.kind === "table") as Table;
+    expect([...new Set(t.rows.map((r) => r.group))]).toEqual(["Size and growth", "What it keeps", "Strength", "Price", "The latest quarter"]);
+    expect(t.rows.find((r) => /Debt against equity/.test(lineText((r.cells.name as { text: never }).text, {})))!.good).toBe("down");
+  });
+  it("a change is coloured only with its sign, and only where up or down is good", () => {
+    const c = (display: string) => ({ display } as Cell);
+    expect(toneOf(c("+6.2%"), "up")).toBe("good");
+    expect(toneOf(c("−26.4%"), "up")).toBe("bad");
+    expect(toneOf(c("+0.2 pp"), "down")).toBe("bad");
+    expect(toneOf(c("+6.2%"), "none")).toBe("");
+    expect(toneOf(c("loss wider by ₹451 crore"), "down")).toBe("");
+  });
+  it("the best value is named only where the table may be ranked", () => {
+    const d = checkDoc(CMP2).doc!;
+    const t = d.blocks.find((b) => b.kind === "table") as Table;
+    const margin = t.rows.find((r) => /^Operating margin, last 12/.test(lineText((r.cells.name as { text: never }).text, d.cells)))!;
+    const debt = t.rows.find((r) => /^Debt against equity/.test(lineText((r.cells.name as { text: never }).text, d.cells)))!;
+    expect(bestOf(t, margin, d.cells)).toBeUndefined();                              // the contract doesn't say yet that these rank
+    const ranked = { ...t, ranks: true };
+    expect(bestOf(ranked, margin, d.cells)).toBe("a");
+    expect(bestOf(ranked, debt, d.cells)).toBe("a");                                // lower is better for debt
+    expect(bestOf(ranked, { ...margin, rank: false }, d.cells)).toBeUndefined();
+    expect(bestOf(ranked, { ...margin, good: "none" }, d.cells)).toBeUndefined();
+  });
+});
+
+describe("a title may hold a figure", () => {
+  it("is filled in; naming a cell the document lacks leaves the block out", () => {
+    const d = checkDoc(IDEA).doc!;
+    const ch = d.blocks.find((b) => b.kind === "chart");
+    expect(ch && ch.kind === "chart" && ch.title).toMatch(/^Operating profit has stayed between ₹[\d,]+\u00a0crore and ₹[\d,]+\u00a0crore/);
+    const c = checkDoc(doc(V, { kind: "chart", title: "Between {np.gone} and more", form: "bar", unit: "inr_cr", x: ["a", "b", "c"], series: [{ name: "N", values: [1, 2, 3] }], source: "s1" }));
+    expect(c.doc!.blocks.map((b) => b.kind)).toEqual(["verdict", "sources"]);
   });
 });

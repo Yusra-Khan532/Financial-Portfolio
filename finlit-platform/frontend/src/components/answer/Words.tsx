@@ -15,12 +15,17 @@ export function SourceName({ s }: { s: Source }) {
     : <a className="ans-a" href={s.link} target="_blank" rel="noopener noreferrer">{label}<span className="ans-sr"> (opens in a new tab)</span></a>;
 }
 
-/** Small source numbers. With one source in the whole answer they are left out of the text (it is named once at the foot and under the chart). */
+/** A block's small source number: its main source (named in full on tap). With one source in the whole answer it is left out of the text (that
+ *  source is named once at the foot and under the chart), unless `always`. */
 export function Cites({ ids, always = false }: { ids: (string | undefined)[]; always?: boolean }) {
   const doc = useDoc();
   const [open, setOpen] = useState<string | null>(null);
   const id = useId();
-  const list = [...new Set(ids.filter((x): x is string => !!x && doc.sources.has(x)))];
+  // one number per block (the coordinator's point 8): the source most of the block's figures come from; every source is listed at the foot
+  const held = ids.filter((x): x is string => !!x && doc.sources.has(x));
+  const count = new Map<string, number>();
+  held.forEach((x) => count.set(x, (count.get(x) ?? 0) + 1));
+  const list = held.length ? [[...count.entries()].sort((a, c) => c[1] - a[1])[0][0]] : [];
   if (!list.length || (!always && doc.sources.size < 2)) return null;
   const s = open ? doc.sources.get(open) : undefined;
   return <span className="ans-cite">{list.map((k) => { const src = doc.sources.get(k)!;
@@ -66,6 +71,6 @@ export function Claimed({ l }: { l: Line }) {
   return <Words l={l} />;
 }
 
-/** Every source a block's lines draw on, once each (for one small number set on its heading). */
+/** Every source a block's lines draw on, as often as they do (the most frequent becomes its one small number). */
 export const sourcesOf = (doc: AnswerDoc, lines: (Line | undefined)[], extra: (string | undefined)[] = []): string[] =>
-  [...new Set([...lines.flatMap((l) => (l ?? []).flatMap((r) => ("cell" in r && doc.cells[r.cell] ? [doc.cells[r.cell].source] : []))), ...extra.filter((x): x is string => !!x)])];
+  [...lines.flatMap((l) => (l ?? []).flatMap((r) => ("cell" in r && doc.cells[r.cell] ? [doc.cells[r.cell].source] : []))), ...extra.filter((x): x is string => !!x)];

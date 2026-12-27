@@ -15,15 +15,19 @@ export type Source = { id: string; n: number; name: string; date?: string; page?
 export type Run = { t: string } | { cell: string };
 export type Line = Run[];
 
-export type TCell = { cell: string } | { text: string } | { blank: string };
+export type TCell = { cell: string } | { text: Line } | { blank: string };
 export type Column = { key: string; label: string; type: "text" | "money" | "percent" | "multiple" | "number" | "date"; unit?: string; priority: number };
 
 export type Verdict = { kind: "verdict"; text: Line };
 export type Scope = { kind: "scope"; text: Line };
 export type NotHold = { kind: "nothold"; text: Line };
 export type HowToRead = { kind: "howtoread"; title?: string; text: Line; source?: string };
-export type KeyFigures = { kind: "keyfigures"; items: { name: string; cell: string; change?: string; says?: Line }[] };
-export type Table = { kind: "table"; title?: string; note?: Line; columns: Column[]; rows: { cells: Record<string, TCell> }[] };
+export type Good = "up" | "down" | "none";
+export type KeyFigures = { kind: "keyfigures"; items: { name: string; cell: string; change?: string; says?: Line; good?: Good }[] };
+export type Bridge = { kind: "bridge"; title: string; items: { name: string; cell: string }[]; total: { name: string; cell: string }; note?: Line };
+export type Row = { cells: Record<string, TCell>; group?: string; good?: Good; rank?: boolean };
+/** `ranks`: whether values may be ranked across the columns (companies of one kind); unset, nothing is ranked. */
+export type Table = { kind: "table"; title?: string; note?: Line; columns: Column[]; rows: Row[]; ranks?: boolean };
 export type Chart = { kind: "chart"; title: string; form: "bar" | "line"; unit: Unit; x: string[]; series: { name: string; values: (number | null)[]; loss?: boolean }[];
   source: string; note?: Line; marks?: number[] };
 export type Points = { kind: "points"; title: string; items: { claim: Line; meaning?: Line }[] };
@@ -35,7 +39,7 @@ export type Quote = { kind: "quote"; items: { text: string; speaker: string; sou
 export type Watch = { kind: "watch"; title?: string; items: { measure: Line; why?: Line; date?: string }[] };
 export type Sources = { kind: "sources"; items: Source[] };
 export type Followups = { kind: "followups"; items: string[] };
-export type Block = Verdict | Scope | NotHold | HowToRead | KeyFigures | Table | Chart | Points | TwoSides | Definition | Timeline | Quote | Watch | Sources | Followups;
+export type Block = Verdict | Scope | NotHold | HowToRead | KeyFigures | Bridge | Table | Chart | Points | TwoSides | Definition | Timeline | Quote | Watch | Sources | Followups;
 export type AnswerDoc = { v: number; type: string; subject: { kind: string; id?: string; name?: string }; cells: Record<string, Cell>; sources: Map<string, Source>; blocks: Block[] };
 export type Checked = { doc: AnswerDoc | null; dropped: string[] };
 
@@ -67,6 +71,13 @@ export function lineOf(x: unknown, cells: Record<string, Cell>, max = 1200): Lin
   if (out.length && "t" in out[out.length - 1]) out[out.length - 1] = { t: (out[out.length - 1] as { t: string }).t.trimEnd() };
   const kept = out.filter((r) => !("t" in r) || r.t);
   return kept.length ? kept : null;
+}
+/** A title or name of the document as text: "{op.low}" becomes that cell's display; null when it names a cell the document doesn't hold. */
+export function textOf(x: unknown, cells: Record<string, Cell>, max = 200): string | null {
+  const s = str(x, max);
+  let bad = false;
+  const out = s.replace(PH, (_m, k: string) => { if (!cells[k]) { bad = true; return ""; } return cells[k].display; });
+  return bad ? null : tidy(out);
 }
 /** The line as plain text, every cell as its display. */
 export const lineText = (l: Line | undefined, cells: Record<string, Cell>): string =>
@@ -106,6 +117,7 @@ export const UNIT_CAPTION: Record<Unit, string> = { inr_cr: "₹ crore", inr: "�
 // ---- the check ----------------------------------------------------------------------------------------------------------------------------
 const UNITS: Unit[] = ["inr_cr", "inr", "pct", "pct2", "pp", "pp2", "x", "count", "days", "text"];
 const arr = (x: unknown): unknown[] => (Array.isArray(x) ? x : []);
+const goodOf = (x: unknown): Good | undefined => (x === "up" || x === "down" || x === "none" ? x : undefined);
 const rec = (x: unknown): Record<string, unknown> => (x && typeof x === "object" && !Array.isArray(x) ? x as Record<string, unknown> : {});
 
 function checkCells(raw: unknown, sources: Map<string, Source>, why: (s: string) => void): Record<string, Cell> {
@@ -131,107 +143,121 @@ function checkBlock(raw: unknown, cells: Record<string, Cell>, sources: Map<stri
   const L = (x: unknown, max?: number) => lineOf(x, cells, max);
   const opt = (x: unknown, max?: number) => (x == null ? undefined : L(x, max) ?? undefined);
   const src = (x: unknown) => (sources.has(str(x, 40)) ? str(x, 40) : undefined);
-  switch (kind) {
-    case "verdict": {
-      const text = L(b.text, 600);
-      if (!text) return no("no words, or a figure the document doesn't hold");
-      return wordCount(lineText(text, cells)) > 45 ? no("over 45 words") : { kind, text };
-    }
-    case "scope": case "nothold": { const text = L(b.text, 400); return text ? { kind, text } : no("no words"); }
-    case "howtoread": {
-      const text = L(b.text, 900);
-      return text ? { kind, title: str(b.title, 120).trim() || undefined, text, source: src(b.source) } : no("no words");
-    }
-    case "keyfigures": {
-      const items = arr(b.items).map((i) => {
-        const r = rec(i), cell = str(r.cell, 60), change = str(r.change, 60), name = str(r.name, 60).trim();
-        return name && cells[cell] ? { name, cell, change: cells[change] ? change : undefined, says: opt(r.says, 200) } : null;
-      }).filter((i): i is NonNullable<typeof i> => !!i);
-      return items.length >= 2 && items.length <= 4 ? { kind, items } : no("2 to 4 figures, each a cell the document holds");
-    }
-    case "table": {
-      const columns = arr(b.columns).map((c): Column | null => {
-        const r = rec(c), type = str(r.type, 10) as Column["type"];
-        return str(r.key, 40) && str(r.label, 60).trim() && ["text", "money", "percent", "multiple", "number", "date"].includes(type) && Number.isInteger(r.priority)
-          ? { key: str(r.key, 40), label: str(r.label, 60).trim(), type, unit: str(r.unit, 30).trim() || undefined, priority: r.priority as number } : null;
-      }).filter((c): c is Column => !!c);
-      if (columns.length !== arr(b.columns).length || columns.length < 2 || columns.length > 5) return no("2 to 5 columns, each with a key, label, type and priority");
-      const rows: Table["rows"] = [];
-      for (const r of arr(b.rows)) {
-        const cs = rec(rec(r).cells), out: Record<string, TCell> = {};
-        for (const col of columns) {
-          const c = rec(cs[col.key]);
-          if (str(c.cell, 60)) { if (!cells[str(c.cell, 60)]) return no(`a row names cell ${str(c.cell, 60)}, which the document doesn't hold`); out[col.key] = { cell: str(c.cell, 60) }; }
-          else if (str(c.text, 300).trim()) out[col.key] = { text: tidy(str(c.text, 300)) };
-          else if (str(c.blank, 40).trim()) out[col.key] = { blank: str(c.blank, 40).trim() };
-        }
-        const first = out[columns[0].key];
-        if (!first || "blank" in first) return no("a row with no name");
-        rows.push({ cells: out });
+  // a title or name may hold a figure too ("between {op.low} and {op.high}"); one naming a cell the document lacks leaves the block out
+  let badName = false;
+  const TT = (x: unknown, max = 160): string => { if (x == null || x === "") return ""; const t = textOf(x, cells, max); if (t == null) { badName = true; return ""; } return t; };
+  const res = ((): Block | null | undefined => {
+    switch (kind) {
+      case "verdict": {
+        const text = L(b.text, 600);
+        if (!text) return no("no words, or a figure the document doesn't hold");
+        return wordCount(lineText(text, cells)) > 45 ? no("over 45 words") : { kind, text };
       }
-      if (rows.length < 2 || rows.length > 10) return no("2 to 10 rows");
-      return { kind, title: str(b.title, 120).trim() || undefined, note: opt(b.note, 300), columns, rows };
+      case "scope": case "nothold": { const text = L(b.text, 400); return text ? { kind, text } : no("no words"); }
+      case "howtoread": {
+        const text = L(b.text, 900);
+        return text ? { kind, title: TT(b.title, 120) || undefined, text, source: src(b.source) } : no("no words");
+      }
+      case "keyfigures": {
+        const items = arr(b.items).map((i) => {
+          const r = rec(i), cell = str(r.cell, 60), change = str(r.change, 60), name = TT(r.name, 80);
+          return name && cells[cell] ? { name, cell, change: cells[change] ? change : undefined, says: opt(r.says, 200), good: goodOf(r.good) } : null;
+        }).filter((i): i is NonNullable<typeof i> => !!i);
+        return items.length >= 2 && items.length <= 4 ? { kind, items } : no("2 to 4 figures, each a cell the document holds");
+      }
+      case "table": {
+        const columns = arr(b.columns).map((c): Column | null => {
+          const r = rec(c), type = str(r.type, 10) as Column["type"];
+          return str(r.key, 40) && str(r.label, 60).trim() && ["text", "money", "percent", "multiple", "number", "date"].includes(type) && Number.isInteger(r.priority)
+            ? { key: str(r.key, 40), label: TT(r.label, 80) || str(r.label, 60).trim(), type, unit: str(r.unit, 30).trim() || undefined, priority: r.priority as number } : null;
+        }).filter((c): c is Column => !!c);
+        if (columns.length !== arr(b.columns).length || columns.length < 2 || columns.length > 5) return no("2 to 5 columns, each with a key, label, type and priority");
+        const rows: Row[] = [];
+        for (const r of arr(b.rows)) {
+          const cs = rec(rec(r).cells), out: Record<string, TCell> = {};
+          for (const col of columns) {
+            const c = rec(cs[col.key]);
+            if (str(c.cell, 60)) { if (!cells[str(c.cell, 60)]) return no(`a row names cell ${str(c.cell, 60)}, which the document doesn't hold`); out[col.key] = { cell: str(c.cell, 60) }; }
+            else if (str(c.text, 400).trim()) { const t = L(c.text, 400); if (!t) return no("a cell's words name a figure the document doesn't hold"); out[col.key] = { text: t }; }
+            else if (str(c.blank, 40).trim()) out[col.key] = { blank: str(c.blank, 40).trim() };
+          }
+          const first = out[columns[0].key];
+          if (!first || "blank" in first) return no("a row with no name");
+          const rr = rec(r);
+          rows.push({ cells: out, ...(str(rr.group, 60).trim() ? { group: str(rr.group, 60).trim() } : {}), ...(goodOf(rr.good) ? { good: goodOf(rr.good) } : {}), ...(rr.rank === false ? { rank: false } : {}) });
+        }
+        if (rows.length < 2 || rows.length > 10) return no("2 to 10 rows");
+        if (badName) return no("a title or name names a figure the document doesn't hold");
+        return { kind, title: TT(b.title, 140) || undefined, note: opt(b.note, 300), columns, rows, ...(typeof b.ranks === "boolean" ? { ranks: b.ranks } : {}) };
+      }
+      case "bridge": {
+        const part = (x: unknown) => { const r = rec(x), name = TT(r.name, 100), cell = str(r.cell, 60); return name && cells[cell] && typeof cells[cell].value === "number" ? { name, cell } : null; };
+        const items = arr(b.items).map(part).filter((i): i is NonNullable<typeof i> => !!i), total = part(b.total), title = TT(b.title, 160);
+        if (!title || !total || items.length < 2 || items.length > 6 || items.length !== arr(b.items).length) return no("a title, 2 to 6 parts and a total, each a figure the document holds");
+        return { kind, title, items, total, note: opt(b.note, 300) };
+      }
+      case "chart": {
+        const x = arr(b.x).map((p) => str(p, 24).trim());
+        const series = arr(b.series).slice(0, 3).map((s) => {
+          const r = rec(s);
+          return { name: TT(r.name, 80), values: arr(r.values).map((v) => (typeof v === "number" && Number.isFinite(v) ? v : null)), ...(r.loss === true ? { loss: true } : {}) };
+        }).filter((s) => s.name && s.values.length === x.length && s.values.some((v) => v != null));
+        const title = TT(b.title, 160), source = src(b.source);
+        if (x.length < 3 || x.some((p) => !p)) return no("fewer than 3 points");
+        if (!series.length || !title || !source || !UNITS.includes(b.unit as Unit)) return no("no series, title, unit or source the list holds");
+        const marks = arr(b.marks).filter((i): i is number => Number.isInteger(i) && (i as number) >= 0 && (i as number) < x.length);
+        return { kind, title, form: b.form === "line" ? "line" : "bar", unit: b.unit as Unit, x, series, source, note: opt(b.note, 300), ...(marks.length ? { marks } : {}) };
+      }
+      case "points": {
+        const items = arr(b.items).map((i) => { const r = rec(i), claim = L(r.claim, 300); return claim ? { claim, meaning: opt(r.meaning, 300) } : null; })
+          .filter((i): i is NonNullable<typeof i> => !!i);
+        const title = TT(b.title, 160);
+        return title && items.length >= 2 && items.length <= 5 ? { kind, title, items } : no("a title and 2 to 5 points");
+      }
+      case "twosides": {
+        const side = (x: unknown): Side | null => {
+          const r = rec(x), title = TT(r.title, 80);
+          const points = arr(r.points).map((p) => L(p, 400)).filter((p): p is Line => !!p);
+          const emptyWhy = opt(r.emptyWhy, 300);
+          if (!title || points.length > 4 || points.length !== arr(r.points).length) return null;
+          return points.length >= 2 || emptyWhy ? { title, points, emptyWhy } : null;      // both filled, or the short one says why
+        };
+        const left = side(b.left), right = side(b.right);
+        return left && right && !badName ? { kind, title: TT(b.title, 140) || undefined, left, right } : no("each side needs 2 to 4 points, or says why it has fewer");
+      }
+      case "definition": {
+        const text = L(b.text, 900);
+        if (!text) return no("no words");
+        const d: Definition = { kind, term: TT(b.term, 80) || undefined, text, formula: opt(b.formula, 200), example: opt(b.example, 600), source: src(b.source) };
+        return wordCount([d.text, d.formula, d.example].map((l) => lineText(l, cells)).join(" ")) > 120 ? no("over 120 words") : d;
+      }
+      case "timeline": {
+        const items = arr(b.items).map((i) => {
+          const r = rec(i), what = L(r.what, 300), source = src(r.source), date = str(r.date, 30).trim();
+          return what && source && date ? { date: dateText(date), what, why: opt(r.why, 300), source } : null;
+        }).filter((i): i is NonNullable<typeof i> => !!i);
+        return items.length >= 2 && items.length <= 6 ? { kind, title: TT(b.title, 140) || undefined, items } : no("2 to 6 dated events, each with its source");
+      }
+      case "quote": {
+        const items = arr(b.items).map((i) => { const r = rec(i), source = src(r.source); return str(r.text, 600).trim() && str(r.speaker, 80).trim() && source
+          ? { text: str(r.text, 600).trim(), speaker: str(r.speaker, 80).trim(), source } : null; }).filter((i): i is NonNullable<typeof i> => !!i);
+        return items.length >= 1 && items.length <= 3 ? { kind, items } : no("a quote needs its words, speaker and source");
+      }
+      case "watch": {
+        const items = arr(b.items).map((i) => { const r = rec(i), measure = L(r.measure, 300); return measure ? { measure, why: opt(r.why, 300), date: str(r.date, 30).trim() ? dateText(str(r.date, 30)) : undefined } : null; })
+          .filter((i): i is NonNullable<typeof i> => !!i)
+          .filter((i) => !/₹\s?\d|\bprice (?:level|target)\b|\btarget price\b/i.test(lineText(i.measure, cells)));     // never a price level
+        return items.length >= 1 && items.length <= 3 ? { kind, title: TT(b.title, 140) || undefined, items } : no("1 to 3 measures to watch");
+      }
+      case "sources": return sources.size ? { kind, items: [...sources.values()] } : no("no sources");
+      case "followups": {
+        const items = [...new Set(arr(b.items).map((i) => tidy(str(rec(i).text, 200))).filter(Boolean))].slice(0, 3);
+        return items.length >= 2 ? { kind, items } : no("fewer than 2 questions");
+      }
+      default: return undefined;                                            // a kind this page doesn't know: drawn as nothing, by the contract
     }
-    case "chart": {
-      const x = arr(b.x).map((p) => str(p, 24).trim());
-      const series = arr(b.series).slice(0, 3).map((s) => {
-        const r = rec(s);
-        return { name: str(r.name, 60).trim(), values: arr(r.values).map((v) => (typeof v === "number" && Number.isFinite(v) ? v : null)), ...(r.loss === true ? { loss: true } : {}) };
-      }).filter((s) => s.name && s.values.length === x.length && s.values.some((v) => v != null));
-      const title = str(b.title, 140).trim(), source = src(b.source);
-      if (x.length < 3 || x.some((p) => !p)) return no("fewer than 3 points");
-      if (!series.length || !title || !source || !UNITS.includes(b.unit as Unit)) return no("no series, title, unit or source the list holds");
-      const marks = arr(b.marks).filter((i): i is number => Number.isInteger(i) && (i as number) >= 0 && (i as number) < x.length);
-      return { kind, title, form: b.form === "line" ? "line" : "bar", unit: b.unit as Unit, x, series, source, note: opt(b.note, 300), ...(marks.length ? { marks } : {}) };
-    }
-    case "points": {
-      const items = arr(b.items).map((i) => { const r = rec(i), claim = L(r.claim, 300); return claim ? { claim, meaning: opt(r.meaning, 300) } : null; })
-        .filter((i): i is NonNullable<typeof i> => !!i);
-      const title = str(b.title, 140).trim();
-      return title && items.length >= 2 && items.length <= 5 ? { kind, title, items } : no("a title and 2 to 5 points");
-    }
-    case "twosides": {
-      const side = (x: unknown): Side | null => {
-        const r = rec(x), title = str(r.title, 60).trim();
-        const points = arr(r.points).map((p) => L(p, 400)).filter((p): p is Line => !!p);
-        const emptyWhy = opt(r.emptyWhy, 300);
-        if (!title || points.length > 4 || points.length !== arr(r.points).length) return null;
-        return points.length >= 2 || emptyWhy ? { title, points, emptyWhy } : null;      // both filled, or the short one says why
-      };
-      const left = side(b.left), right = side(b.right);
-      return left && right ? { kind, title: str(b.title, 120).trim() || undefined, left, right } : no("each side needs 2 to 4 points, or says why it has fewer");
-    }
-    case "definition": {
-      const text = L(b.text, 900);
-      if (!text) return no("no words");
-      const d: Definition = { kind, term: str(b.term, 60).trim() || undefined, text, formula: opt(b.formula, 200), example: opt(b.example, 600), source: src(b.source) };
-      return wordCount([d.text, d.formula, d.example].map((l) => lineText(l, cells)).join(" ")) > 120 ? no("over 120 words") : d;
-    }
-    case "timeline": {
-      const items = arr(b.items).map((i) => {
-        const r = rec(i), what = L(r.what, 300), source = src(r.source), date = str(r.date, 30).trim();
-        return what && source && date ? { date: dateText(date), what, why: opt(r.why, 300), source } : null;
-      }).filter((i): i is NonNullable<typeof i> => !!i);
-      return items.length >= 2 && items.length <= 6 ? { kind, title: str(b.title, 120).trim() || undefined, items } : no("2 to 6 dated events, each with its source");
-    }
-    case "quote": {
-      const items = arr(b.items).map((i) => { const r = rec(i), source = src(r.source); return str(r.text, 600).trim() && str(r.speaker, 80).trim() && source
-        ? { text: str(r.text, 600).trim(), speaker: str(r.speaker, 80).trim(), source } : null; }).filter((i): i is NonNullable<typeof i> => !!i);
-      return items.length >= 1 && items.length <= 3 ? { kind, items } : no("a quote needs its words, speaker and source");
-    }
-    case "watch": {
-      const items = arr(b.items).map((i) => { const r = rec(i), measure = L(r.measure, 300); return measure ? { measure, why: opt(r.why, 300), date: str(r.date, 30).trim() ? dateText(str(r.date, 30)) : undefined } : null; })
-        .filter((i): i is NonNullable<typeof i> => !!i)
-        .filter((i) => !/₹\s?\d|\bprice (?:level|target)\b|\btarget price\b/i.test(lineText(i.measure, cells)));     // never a price level
-      return items.length >= 1 && items.length <= 3 ? { kind, title: str(b.title, 120).trim() || undefined, items } : no("1 to 3 measures to watch");
-    }
-    case "sources": return sources.size ? { kind, items: [...sources.values()] } : no("no sources");
-    case "followups": {
-      const items = [...new Set(arr(b.items).map((i) => tidy(str(rec(i).text, 200))).filter(Boolean))].slice(0, 3);
-      return items.length >= 2 ? { kind, items } : no("fewer than 2 questions");
-    }
-    default: return undefined;                                            // a kind this page doesn't know: drawn as nothing, by the contract
-  }
+  })();
+  return res && badName ? no("a title or name names a figure the document doesn't hold") : res;
 }
 
 /** The document as the page may draw it, or null (then the answer's text is drawn as before), with the reasons for each part left out. */
@@ -276,12 +302,13 @@ export const wordsOnly = (t: Table) => t.columns.every((c) => c.type === "text" 
 /** The document as plain text, for copy, share and history (the server's own text is what the graders read). */
 export function docText(doc: AnswerDoc): string {
   const c = doc.cells, T = (l?: Line) => lineText(l, c);
-  const cellT = (x: TCell | undefined) => (!x ? "" : "cell" in x ? c[x.cell].display : "text" in x ? x.text : x.blank);
+  const cellT = (x: TCell | undefined) => (!x ? "" : "cell" in x ? c[x.cell].display : "text" in x ? T(x.text) : x.blank);
   const out: string[] = [];
   for (const b of doc.blocks) {
     switch (b.kind) {
       case "verdict": case "scope": case "nothold": out.push(T(b.text)); break;
       case "howtoread": out.push([b.title, T(b.text)].filter(Boolean).join("\n")); break;
+      case "bridge": out.push([b.title, ...b.items.map((i) => `${i.name}: ${c[i.cell].display}`), `${b.total.name}: ${c[b.total.cell].display}`].join("\n")); break;
       case "keyfigures": out.push(b.items.map((i) => `${i.name}: ${c[i.cell].display}${i.change ? ` (${c[i.change].display})` : ""}${i.says ? `, ${T(i.says)}` : ""}`).join("\n")); break;
       case "table": out.push([b.title, b.columns.map((x) => x.label).join(" | "), ...b.rows.map((r) => b.columns.map((x) => cellT(r.cells[x.key])).join(" | ")), T(b.note)].filter(Boolean).join("\n")); break;
       case "chart": out.push([b.title, ...b.series.map((s) => `${s.name}: ${b.x.map((p, i) => `${p} ${chartValue(s.values[i], b.unit, s.loss, true)}`).join(", ")}`), T(b.note)].filter(Boolean).join("\n")); break;
@@ -296,4 +323,23 @@ export function docText(doc: AnswerDoc): string {
     }
   }
   return out.filter(Boolean).join("\n\n");
+}
+
+/** The colour a change wears: only where the row or tile says which way is good, and only for a change that carries its sign ("+6.2%",
+ *  "−26.4%"); a change in words ("loss wider by ₹451 crore") and "none" stay plain. Colour is never the only carrier: the sign and words say it. */
+export function toneOf(c: Cell | undefined, good: Good | undefined): "good" | "bad" | "" {
+  if (!c || !good || good === "none") return "";
+  const m = /^\s*([+−-])\s*[\d₹]/.exec(c.display);
+  if (!m) return "";
+  return (m[1] === "+") === (good === "up") ? "good" : "bad";
+}
+
+/** The best value of a comparison row: only where the table says its columns may be ranked, the row doesn't forbid it, and the row says which
+ *  way is good; the highest for up, the lowest for down, by value (blanks and words skipped); none on a tie. */
+export function bestOf(t: Table, row: Row, cells: Record<string, Cell>): string | undefined {
+  if (t.ranks !== true || row.rank === false || (row.good !== "up" && row.good !== "down")) return undefined;
+  const vals = t.columns.slice(1).flatMap((c) => { const x = row.cells[c.key]; const v = x && "cell" in x ? cells[x.cell].value : undefined; return typeof v === "number" && c.type !== "text" ? [[c.key, v] as const] : []; });
+  if (vals.length < 2) return undefined;
+  const best = vals.reduce((a, b) => ((row.good === "up" ? b[1] > a[1] : b[1] < a[1]) ? b : a));
+  return vals.filter((v) => v[1] === best[1]).length === 1 ? best[0] : undefined;
 }
