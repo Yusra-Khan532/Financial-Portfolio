@@ -261,6 +261,23 @@ _SHARE = re.compile(r"\bwhat (?:part|share|portion|fraction)\b|\bof every (?:100
                     r"\b(?:what|how much) (?:percent|percentage|%) of\b|\bpercentage of\b|\bkitne (?:percent|pratishat)\b|\bkitna hissa\b|"
                     r"\bhar (?:100|sau) rupaye\b")
 AMOUNTS = frozenset({"revenue", "operating_profit", "net_profit", "borrowings", "eps"})
+# The mirror (the coordinator, 27 Dec 2026, 30 fresh questions): an AMOUNT asked ("total earnings", "total assets of", "total deposits",
+# "how much money", "kitna paisa") never gets a ratio measure; a loss in a year to defaults is a flow, never the bad-loan stock. Literal words,
+# bounded gaps (CodeQL).
+_AMOUNT_ASKED = re.compile(r"\btotal\b|\bkul\b|\bhow much (?:money|cash|rupees)\b|\bhow many rupees\b|\bkitn[aei] paisa\b|\bkitne paise\b|"
+                           r"\bhow big (?:is|are) (?:its|the)\b|\b(?:assets|deposits|advances|loan book|income|borrowings) (?:of|at)\b|"
+                           r"\bsize of (?:its|the)\b")
+_FLOW = re.compile(r"\b(?:in|per|each|every) (?:a )?(?:year|quarter)\b(?! (?:earlier|ago|back|before))|\blos(?:e|es|t|ing) (?:to|on)\b|"
+                   r"\bwrit(?:e|es|ten|ing) off\b|\bwrite-offs?\b")
+STOCKS = frozenset({"gnpa", "nnpa"})
+# "total" inside a ratio ("capital against total risky assets", "earnings on total assets", "a part of total deposits") asks the ratio
+_IN_RATIO = re.compile(r"\bagainst\b|\bas a (?:share|part|percentage|percent|%) of\b|\b(?:share|part|portion|proportion|fraction) of\b|"
+                       r"\bratio\b|\bper\b|\bon (?:its |the )?total\b|\bfor every\b")
+# a results line said by its own name in a short question ("dcb profit q2", "net profit q2 fy27"): that line, before the model; the longest
+# name first, and only in a short question, where the name is the whole ask
+RESULT_NAMES = (("operating profit", "operating_profit"), ("operating margin", "operating_margin"), ("earnings per share", "eps"),
+                ("net profit", "net_profit"), ("total income", "revenue"), ("borrowings", "borrowings"), ("revenue", "revenue"), ("sales", "revenue"),
+                ("profit", "net_profit"), ("eps", "eps"))
 # income set against costs ("is income growing faster than its costs", "cost to income", "is the cushion shrinking"): a comparison of two lines
 # that no one measure of a bank's file answers (set B, 27 Dec 2026: it got revenue). Bounded gaps between literals only (CodeQL).
 _JAWS = re.compile(r"\b(?:income|revenue|sales|earnings|kamai)\b.{0,40}?\b(?:faster|slower|tez|zyada tez)\b.{0,30}?\b(?:costs?|expenses?|kharch\w*)\b|"
@@ -284,6 +301,11 @@ def match(question: str, industry: str, held: Optional[Iterable[str]] = None, dr
     q = words(question, drop)
     ranked = idx.score(q)
     mid = decide(ranked, known=known_share(idx, q))
+    own = {w for w in re.findall(r"[a-z0-9]+", low) if w not in _STOP and w not in set(drop or ()) and not any(c.isdigit() for c in w)}
+    if own:                                               # a short typed form that is a results line's own name, and nothing else, leads
+        ids = {m["id"] for m in entries(industry)}
+        named = next((i for n, i in RESULT_NAMES if set(n.split()) == own and i in ids), None)
+        mid = named or mid
     if mid is None and q and len(set(q)) <= 4:          # a short typed form said exactly as one measure's own phrasing
         mid = _exact(industry).get(frozenset(q))
     items = entries(industry)
@@ -291,6 +313,10 @@ def match(question: str, industry: str, held: Optional[Iterable[str]] = None, dr
         return {"id": None, "ranked": ranked[:3], "why": "no clear match"}
     if share and mid in AMOUNTS:                         # a share asked never gets an amount line (the coordinator, set B, 27 Dec 2026)
         return {"id": None, "ranked": ranked[:3], "why": "a share asked; no amount answers it"}
+    if not share and _AMOUNT_ASKED.search(low) and not _IN_RATIO.search(low) and kind_of(industry, mid) == "registry":
+        return {"id": None, "ranked": ranked[:3], "why": "an amount asked; no ratio answers it"}
+    if mid in STOCKS and _FLOW.search(low):
+        return {"id": None, "ranked": ranked[:3], "why": "a flow in a period asked; the bad-loan stock does not answer it"}
     qual = qualified(question, mid, items)
     if qual:
         return {"id": None, "ranked": ranked[:3], "why": f"qualified: {qual}"}

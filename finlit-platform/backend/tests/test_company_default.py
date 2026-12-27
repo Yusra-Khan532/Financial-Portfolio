@@ -511,3 +511,31 @@ def test_the_definition_and_cite_matches_stay_linear_on_long_runs_of_spaces():
     assert time.monotonic() - t0 < 0.5
     assert X.concept_term("What   does   operating leverage mean?  I saw it") == "operating leverage"
     assert X._fit("A meaning. (FinLit Glossary: Net income, finlitventures.com/glossary#net-income)  ").endswith("(FinLit Glossary: Net income, finlitventures.com/glossary#net-income)")
+
+
+@pytest.mark.parametrize("question", ["Sahyog Bank profit q2", "sahyog bank net profit q2 fy27"])
+async def test_a_terse_bank_profit_question_leads_with_its_net_profit_on_the_full_path(three, monkeypatch, question):
+    # the coordinator (27 Dec 2026): terse forms must still answer with net profit end to end; "total earnings" may not get a ratio
+    names, symbols = companies.index_from([["SBANK", "Sahyog Bank Ltd"]])
+
+    async def load(gw):
+        return names, symbols
+    monkeypatch.setattr(companies, "load", load)
+    gw = GW({"/api/stocks/SBANK": {"profile": {"name": "Sahyog Bank Ltd"}}, "/api/stocks/SBANK/financials": FELL,
+             "/api/kpi-registry/company/SBANK": BANK_BLOCK, "/api/taxonomy/company/SBANK": {"industry": "Banks"}})
+    card = await X.default_card(gw, question, "SBANK", own=True)
+    first = card["text"].split("\n")[0]
+    assert "net profit" in first.lower() and "return on assets" not in first.lower(), first
+
+
+async def test_a_total_asked_of_a_bank_never_opens_with_a_ratio(three, monkeypatch):
+    names, symbols = companies.index_from([["SBANK", "Sahyog Bank Ltd"]])
+
+    async def load(gw):
+        return names, symbols
+    monkeypatch.setattr(companies, "load", load)
+    gw = GW({"/api/stocks/SBANK": {"profile": {"name": "Sahyog Bank Ltd"}}, "/api/stocks/SBANK/financials": FELL,
+             "/api/kpi-registry/company/SBANK": BANK_BLOCK, "/api/taxonomy/company/SBANK": {"industry": "Banks"}})
+    card = await X.default_card(gw, "Sahyog Bank total earnings q2", "SBANK", own=True)
+    first = card["text"].split("\n")[0].lower()
+    assert not any(r in first for r in ("return on assets", "net interest margin", "casa", "gross npa")), first

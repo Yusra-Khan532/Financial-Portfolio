@@ -156,3 +156,26 @@ def test_a_share_asked_never_gets_an_amount_and_make_or_lose_money_is_net_profit
     assert M.match("Did Sahyadri Bank make money or lose money last year?", "Banks", drop=drop)["id"] == "net_profit"
     assert M.match("How much profit did Sahyadri Bank make?", "Banks", drop=drop)["id"] == "net_profit"      # an amount asked: the amount
     assert M.match("what share of deposits is low-cost current and savings money at Sahyadri Bank", "Banks", drop=drop)["id"] == "casa"
+
+
+def test_an_amount_asked_never_gets_a_ratio_and_a_yearly_loss_is_not_the_stock():
+    # the coordinator (27 Dec 2026, 30 fresh questions): the mirror of the share rule; invented names, with near misses
+    drop = ["sahyadri", "bank"]
+    for q in ("total earnings q2", "Sahyadri Bank ki total kamai q2", "total assets of Sahyadri Bank", "total deposits of Sahyadri Bank",
+              "how much money does Sahyadri Bank hold in deposits", "Sahyadri Bank ke paas kitna paisa hai", "how big are the advances of Sahyadri Bank"):
+        assert M.kind_of("Banks", M.match(q, "Banks", drop=drop)["id"]) != "registry", q
+    for q in ("earnings on total assets at Sahyadri Bank", "Sahyadri Bank's capital against total risky assets",
+              "low cost funds as a part of total deposits at Sahyadri Bank"):                     # "total" inside a ratio: the ratio
+        assert M.kind_of("Banks", M.match(q, "Banks", drop=drop)["id"]) == "registry", q
+    q = "how many rupees of every hundred lent does Sahyadri Bank lose to defaults in a year"
+    assert M.match(q, "Banks", drop=drop)["id"] not in ("gnpa", "nnpa")                            # a flow in a year, never the stock
+    assert M.match("Sahyadri Bank bad loans %", "Banks", drop=drop)["id"] == "gnpa"
+    assert M.match("Sahyadri Bank gross bad loans compared with a year earlier", "Banks", drop=drop)["id"] in ("gnpa", None)
+
+
+def test_a_short_form_that_is_a_results_line_s_own_name_leads():
+    for q, d, mid in (("dcb profit q2", ["dcb"], "net_profit"), ("rbl net profit q2 fy27", ["rbl"], "net_profit"),
+                      ("sahyadri revenue q2", ["sahyadri"], "revenue"), ("dcb eps", ["dcb"], "eps")):
+        assert M.match(q, "Banks", drop=d)["id"] == mid, q
+    for q, mid in (("profit per share", "eps"), ("how much profit does it make on its assets", "roa")):   # more than the name: the model
+        assert M.match(q, "Banks")["id"] == mid, q
