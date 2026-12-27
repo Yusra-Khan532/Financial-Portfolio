@@ -42,23 +42,25 @@ def _q24_card(measures=MEASURES):
                          mids=["net_profit", "roe"])
 
 
-def test_q24_five_rows_a_column_each_and_every_cell_cited():
+def test_q24_the_answer_first_then_a_light_table_with_the_sources_under_it():
+    # The coordinator (27 Dec 2026, reading row 24 of the owner's 35): the answer needs a first line and a lighter table. Until then this test
+    # pinned a table whose heads carried the period and the source ("Net profit, Q2 FY27 [FinLit company report, results]") and a "filed in"
+    # column; now the first line is worked out from the figures, the heads are short, the sources go under the table. Same figures, same rows.
     c = _q24_card()
     lines = c["text"].splitlines()
-    assert lines[0] == ("Gross NPA, net profit and ROE of private sector banks, the 5 largest by market value (FinLit's nightly listing quotes) "
-                        "(Q2 FY27): each company's own figures, copied from its filings (FinLit KPI registry), and from its FinLit company report:")
-    assert lines[1] == ("| Company | Gross NPA, Q2 FY27 | Change on Q1 FY27 | Net profit, Q2 FY27 [FinLit company report, results] | "
-                        "Change on a year earlier | ROE [FinLit company report, ratios] | Gross NPA filed in |")
-    assert lines[2] == "|---|---|---|---|---|---|---|"
+    assert lines[0] == ("Of the five largest private sector banks by market value, HDFC Bank earned the most in the Sep 2026 quarter (₹18,641 "
+                        "crore, of the four with a figure) and its profit grew fastest (11.2%, of the three with a figure); ICICI Bank earns the "
+                        "most on its shareholders' money (ROE 17.9%, of the four with a figure).")
+    assert lines[1] == "| Company | Net profit | Change on a year | ROE | Gross NPA |" and lines[2] == "|---|---|---|---|---|"
     rows = lines[3:8]
     assert [r.split(" | ")[0][2:] for r in rows] == ["HDFC Bank Ltd", "ICICI Bank Ltd", "Kotak Mahindra Bank Ltd", "Axis Bank Ltd", "Yes Bank Ltd"]
-    assert rows[0] == ("| HDFC Bank Ltd | 1.24% | -0.06 pts | ₹18,641 Cr | up 11.2% | 14.6% | Results filing, filed 18 Oct 2026, p.6 |")
-    assert rows[2].split(" | ")[4] == "down 2.1%"
-    assert rows[3].split(" | ")[4] == "not worked out (a loss in one of the two quarters, or not held)"
-    yes = rows[4].split(" | ")
-    assert yes[3] == "₹803 Cr (Q1 FY27)" and yes[5] == "not in FinLit's company report"        # another quarter is named; a blank says so
-    assert all(r.count(" | ") == 6 for r in rows) and len(rows) == 5
+    assert rows[0] == "| HDFC Bank Ltd | ₹18,641 Cr | up 11.2% | 14.6% | 1.24% |"
+    assert rows[2].split(" | ")[2] == "down 2.1%" and rows[3].split(" | ")[2] == "not worked out"
+    assert rows[4] == "| Yes Bank Ltd | ₹803 Cr (Jun 2026) | up 18.3% | not held | 1.6% |"          # another quarter is named; a blank says so
     assert not any(l.startswith("|") for l in lines[8:])                                       # exactly five rows
+    assert lines[8] == ("Net profit: the Sep 2026 quarter, and its change on the same quarter a year earlier; ROE: return on equity. "
+                        "[FinLit company report, results and ratios]")
+    assert lines[9].startswith("Gross NPA, Q2 FY27: copied from each company's results filing: HDFC Bank (filed 18 Oct 2026, p.6); ICICI Bank")
     assert lines[-1].startswith("- What Gross NPA measures: ") and c["kind"] == "kpi_table"
     import re
     assert re.search(r"(?:^\|.*\|[ \t]*(?:\n|\Z)){7}", c["text"], re.M)       # the M9 set's Q24 shape: a header, a rule and five rows
@@ -102,9 +104,9 @@ def test_a_measure_for_named_companies_too_and_none_held_gives_the_kpi_table_alo
     vals = [_v(s, "gnpa", ENDS[0], GNPA[s][0]) for s in ("HDFCBANK", "ICICIBANK")]
     c = KT.table_card(_block(PRIVATE, vals), ["gnpa"], 1, ("named", None), "these companies", named=["ICICIBANK", "HDFCBANK"],
                       measures=MEASURES, mids=["roe"])
-    assert c["text"].splitlines()[1] == ("| Company | Gross NPA, Q2 FY27 | Change on Q1 FY27 | ROE [FinLit company report, ratios] | "
-                                         "Gross NPA filed in |")
-    assert c["text"].splitlines()[3].startswith("| ICICI Bank Ltd | 1.67% | not worked out (one quarter not filed) | 17.9% |")
+    # the light table (the coordinator, 27 Dec 2026): short heads, the sources under it
+    assert c["text"].splitlines()[1] == "| Company | ROE | Gross NPA |"
+    assert c["text"].splitlines()[3] == "| ICICI Bank Ltd | 17.9% | 1.67% |"
     assert _q24_card(measures={}) is None                    # a measure asked and none held: no half card, the written answer
 
 
@@ -149,10 +151,10 @@ async def test_q24_shaped_question_from_the_database_reads_the_company_report(se
         async with seeded.pool.acquire() as c:
             card = await KT.kpi_table_card(c, q, names, symbols, today=TODAY)
         lines = card["text"].splitlines()
-        assert lines[1].startswith("| Company | Gross NPA, Q2 FY27 | Change on Q1 FY27 | Net profit, Q2 FY27 [FinLit company report, results] | "
-                                   "Change on a year earlier | ROE [FinLit company report, ratios] |")
-        assert lines[3] == "| ZZ Alpha Bank Ltd | 3% | +0.2 pts | ₹5,000 Cr | up 10.0% | 15.0% | Results filing, filed 5 Nov 2026, p.4 |"
-        assert lines[5].split(" | ")[3:5] == ["₹3,000 Cr", "down 2.0%"] and len([l for l in lines if l.startswith("| ZZ")]) == 3
+        assert lines[1] == "| Company | Net profit | Change on a year | ROE | Gross NPA |"         # the light table (27 Dec 2026)
+        assert lines[3] == "| ZZ Alpha Bank Ltd | ₹5,000 Cr | up 10.0% | 15.0% | 3% |"
+        assert lines[5].split(" | ")[1:3] == ["₹3,000 Cr", "down 2.0%"] and len([l for l in lines if l.startswith("| ZZ")]) == 3
+        assert any("results filing: ZZ Alpha Bank (filed 5 Nov 2026, p.4)" in l for l in lines)
         # the same question over two quarters: the measures are the latest quarter's, so the whole question goes to the written answer
         async with seeded.pool.acquire() as c:
             assert await KT.kpi_table_card(c, q.replace("latest ", "") + " over the last two quarters", names, symbols, today=TODAY) is None

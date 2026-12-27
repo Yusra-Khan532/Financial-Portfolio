@@ -285,15 +285,19 @@ async def get_quota(request: Request):
                          "summary": quota.status(quota.allowance(ctx, "summary"), ns, m)}, headers=NO_STORE)   # task #228: AI summaries, counted apart
 
 
+def member_gw(request: Request, st, ctx: Ctx) -> "MemberGateway":
+    """The member's own gateway into the site's routes (their plan applies), as the advice path reads the company with."""
+    return MemberGateway(request.app, request.headers.get("host", "localhost"), ip_of(request), cookie_name=cookie_name(st),
+                         cookie=request.cookies.get(cookie_name(st), ""), csrf=ctx.csrf or "",
+                         origin=request.headers.get("origin") or f"{request.url.scheme}://{request.headers.get('host', 'localhost')}",
+                         view_as=request.headers.get(VIEW_AS_HEADER))
+
+
 async def advice_company(request: Request, st, ctx: Ctx, question: str, page_symbol: Optional[str]) -> Optional[str]:
     """Task #621: the company an advice question is about, for the fixed reply's link: one the question names, else the page's company. At most
     2 seconds; none found (or the list unreadable) gives the reply without a company."""
     try:
-        gw = MemberGateway(request.app, request.headers.get("host", "localhost"), ip_of(request), cookie_name=cookie_name(st),
-                           cookie=request.cookies.get(cookie_name(st), ""), csrf=ctx.csrf or "",
-                           origin=request.headers.get("origin") or f"{request.url.scheme}://{request.headers.get('host', 'localhost')}",
-                           view_as=request.headers.get(VIEW_AS_HEADER))
-        named = await asyncio.wait_for(companies.named_in(gw, question, 1), 2.0)
+        named = await asyncio.wait_for(companies.named_in(member_gw(request, st, ctx), question, 1), 2.0)
     except Exception:
         named = []
     return (named[0] if named else None) or (page_symbol or None)
@@ -456,7 +460,11 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 if refused:
                     await served(store, "refusal", checking)
                 return quota.status(cap, await used_safe(store.pool, ctx.user_id, month, kind), month)
-            return _led_by(answered, sym.upper(), fixed["text"], refusal_done, settle)
+            async def held() -> Optional[Dict[str, Any]]:
+                """What FinLit holds on the company from its own cards, when the facts question is not answered (ask/heldfacts.py)."""
+                from . import heldfacts
+                return await heldfacts.held_facts(member_gw(request, st, ctx), store, sym)
+            return _led_by(answered, sym.upper(), fixed["text"], refusal_done, settle, held)
         n_a = await used_safe(store.pool, ctx.user_id, month, kind)
         fixed = advice.reply_for(sym)
         await advice_log(store.pool, question, rule, ctx.plan, sym, body.page)
@@ -1299,11 +1307,15 @@ def ist_today():
 
 
 def _led_by(resp: Any, symbol: str, refusal_text: str, refusal_done: Dict[str, Any],
-            settle: Optional[Callable[[bool], Awaitable[Dict[str, Any]]]] = None) -> Any:
-    """The facts answer to an advice question, with one not-advice line after its first figure (ask/nearest.with_not_advice), in its text and
+            settle: Optional[Callable[[bool], Awaitable[Dict[str, Any]]]] = None,
+            held: Optional[Callable[[], Awaitable[Optional[Dict[str, Any]]]]] = None) -> Any:
+    """The facts answer to an advice question, with one not-advice line after the facts (ask/nearest.with_not_advice), in its text and
     in every "replace" event (a fallback or a figure check rewrites the whole bubble: B7's review, point 1). When the facts could not be read (a
     have reply: FinLit holds no figure on it, or an error) the fixed refusal is given instead, as before this change, with the refusal's own
     done.check. `settle(refused)` gives back a question the inner answer took and returns the quota for the meta event.
+    `held()`: when the facts could not be read, what FinLit holds on the company from its own cards (ask/heldfacts.py: its latest quarter, its
+    P/E against its past and peers), given first with the not-advice line last (row 10 of the owner's 35, the coordinator, 27 Dec 2026:
+    substance first, the limit last); the fixed refusal only when it holds nothing or cannot be read.
     The answer is read whole before anything is sent: a no-model answer comes in one piece anyway; a written answer (the writer, W1) to an
     advice question is shown when complete, not streamed, which is accepted for this one path (B7's review, point 5). Any other response as
     it is."""
@@ -1320,7 +1332,22 @@ def _led_by(resp: Any, symbol: str, refusal_text: str, refusal_done: Dict[str, A
         meta = next((d for e, d in events if e == "meta"), None) or {}
         done = next((d for e, d in events if e == "done"), {})
         refused = bool(done.get("fallback") == "have" or done.get("error") or not any(e == "text" for e, _ in events))
-        status = (await settle(refused)) if settle else {}
+        facts: Optional[Dict[str, Any]] = None
+        if refused and held is not None:
+            try:
+                facts = await held()
+            except Exception as e:      # the company's cards not read: the fixed refusal, as before
+                log.warning("ask advice: the held facts were not read (%s)", type(e).__name__)
+                facts = None
+        status = (await settle(refused and not facts)) if settle else {}
+        if refused and facts:
+            check = refusal_done.get("check")
+            yield sse("meta", {**meta, **status, "cached": False})
+            yield sse("text", {"text": with_not_advice(str(facts["text"]), symbol)})
+            yield sse("done", {"disclaimer": refusal_done.get("disclaimer"), "sources": list(facts.get("sources") or []),
+                               "pages": list(facts.get("pages") or []), "engine": "card", "counted": False,
+                               **({"check": {**check, "engine": "card", "stop": "card"}} if isinstance(check, dict) else {})})
+            return
         if refused:
             yield sse("meta", {**meta, **status, "cached": False})
             yield sse("text", {"text": refusal_text})

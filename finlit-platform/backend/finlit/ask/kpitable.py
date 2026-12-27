@@ -157,12 +157,47 @@ def asks_table(question: str) -> bool:
                                                        or RANK.search(q))
 
 
-_SHORT = {"due": "not due yet", "no_document": "no filing kept yet", "not_read": "filing not read yet", "not_printed": "not printed in the filing",
-          "not_applicable": "not reported by this kind of company"}
+# The registry's blank reasons. "not_printed" (A13 renames it "not_found"; both are read alike) means FinLit's reader found nothing in the
+# filing: A13 counted 1,768 such blanks on 27 Dec 2026 and none was checked against the page (Bajaj Finance and SBI Cards print these ratios
+# by law). So a member is never told a company "did not print" a figure: it is "not found in the filing by FinLit" (the coordinator, #2771).
+NOT_FOUND = ("not_printed", "not_found")
+_SHORT = {"due": "not due yet", "no_document": "no filing kept yet", "not_read": "filing not read yet", "not_printed": "not found in the filing by FinLit",
+          "not_found": "not found in the filing by FinLit", "not_applicable": "not reported by this kind of company"}
+
+
+def _not_found(cell: Optional[Dict[str, Any]]) -> bool:
+    """FinLit's reader found nothing in a filing it keeps: decided by the reason code alone, never by the registry's words."""
+    return bool(cell) and str(cell.get("reason") or "") in NOT_FOUND
 
 
 def _blank(cell: Dict[str, Any]) -> str:
     return _SHORT.get(str(cell.get("reason") or ""), "not in FinLit's filings")
+
+
+def _unread(cell: Optional[Dict[str, Any]]) -> bool:
+    """A blank that is FinLit's: a filing it keeps, not read yet."""
+    return bool(cell) and str(cell.get("reason") or "") == "not_read"
+
+
+def no_change(new: Optional[Dict[str, Any]], old: Optional[Dict[str, Any]]) -> str:
+    """Why the change on the quarter before is not worked out, from the blank quarter: "not read yet" when FinLit has not read a filing it
+    keeps, "not found in its filing" when its reader found nothing there, "not filed" only when no filing is kept (the coordinator's read of
+    #2771). Pure: tested."""
+    blanks = [c for c in (new, old) if not _filed(c)]
+    if any(_unread(c) for c in blanks):
+        return "not worked out (one quarter not read yet)"
+    if any(_not_found(c) for c in blanks):
+        return "not worked out (one quarter not found in its filing)"
+    return "not worked out (one quarter not filed)"
+
+
+def kept_in(cell: Optional[Dict[str, Any]]) -> Optional[str]:
+    """For a blank cell: the filing FinLit keeps and looked in, for the "filed in" column ("Results filing, filed 17 Oct 2026 (not found by
+    FinLit)" or "(not read yet)"), or None when it keeps none. Pure: tested."""
+    if not cell or _filed(cell) or not (cell.get("document") or {}).get("kind"):
+        return None
+    where = KC.cite({"document": {k: v for k, v in (cell.get("document") or {}).items() if k != "page"}})
+    return where + (" (not read yet)" if _unread(cell) else " (not found by FinLit)" if _not_found(cell) else "")
 
 
 def _newest(row: Dict[str, Any], kpi: str) -> Optional[float]:
@@ -279,9 +314,10 @@ def grid(rows: Sequence[Dict[str, Any]], kpis: Sequence[str], defs: Dict[str, Di
                 got = ((r.get("kpis") or {}).get(k) or [])
                 new = got[0] if got else None
                 old = got[1] if len(got) > 1 else None
-                cells += [cell(new), _change(new, old) if _filed(new) and _filed(old) else "not worked out (one quarter not filed)"]
-                if _filed(new):
-                    cites.append(KC.cite(new) if len(kpis) == 1 else f"{name(k)}: {KC.cite(new)}")
+                cells += [cell(new), _change(new, old) if _filed(new) and _filed(old) else no_change(new, old)]
+                where = KC.cite(new) if _filed(new) else kept_in(new)
+                if where:
+                    cites.append(where if len(kpis) == 1 else f"{name(k)}: {where}")
             m = (measures or {}).get(r["symbol"]) or {}
             for mid in mids:
                 if mid == "net_profit":
@@ -303,8 +339,11 @@ def grid(rows: Sequence[Dict[str, Any]], kpis: Sequence[str], defs: Dict[str, Di
             filed = [c for c in got if _filed(c)]
             if len(filed) >= 2:
                 ch = _change(filed[0], filed[-1]) + (f" (since {filed[-1]['quarter']})" if filed[-1]["quarter"] != qs[-1] else "")
-            else:
-                ch = "not worked out (fewer than two quarters filed)"
+            else:                      # whose blank it is: not read yet, not found by FinLit's reader, or no filing kept
+                blanks = [c for c in got if not _filed(c)]
+                ch = ("not worked out (quarters not read yet)" if any(_unread(c) for c in blanks) else
+                      "not worked out (quarters not found in their filings)" if any(_not_found(c) for c in blanks) else
+                      "not worked out (fewer than two quarters filed)")
             cites: List[str] = []
             kind = None
             for c in filed:
@@ -312,6 +351,8 @@ def grid(rows: Sequence[Dict[str, Any]], kpis: Sequence[str], defs: Dict[str, Di
                 k0 = (c.get("document") or {}).get("kind")
                 cites.append((d if k0 != kind else d.split(", filed ", 1)[-1]) + f" ({c['quarter']})")
                 kind = k0
+            if not cites:              # nothing filed: the newest filing FinLit keeps and looked in, never "no filing kept" when it keeps one
+                cites = [x for x in (kept_in(c) for c in got) if x][:1]
             out.append(f"| {r.get('name') or r['symbol']} | " + " | ".join(cell(c) for c in got) + f" | {ch} | " + ("; ".join(cites) or "no filing kept")
                        + " |")
     return out
@@ -355,15 +396,25 @@ def table_card(block: Dict[str, Any], kpis: Sequence[str], n_quarters: int, orde
         rows = sorted([r for r in rows if (caps or {}).get(r["symbol"])], key=lambda r: -float((caps or {})[r["symbol"]]))[:DEFAULT_GROUP]
         note = f"the {len(rows)} largest by market value (FinLit's nightly listing quotes)"
     rows = rows[:MOST_COMPANIES]
-    for k in kpis:
-        if sum(1 for r in rows if _newest(r, k) is not None) < 2:
-            return None
     mids = list(mids) if len(qs) == 1 and not side else []
     for m in mids:
         if sum(1 for r in rows if ((measures or {}).get(r["symbol"]) or {}).get(m) is not None) < 2:
             return None
+    # Row 24 of the owner's 35 (the coordinator, 27 Dec 2026): companies chosen by size, with the company measures asked held, keep their table
+    # when a KPI is filed by fewer than two of them (the live registry holds one gross NPA among the five largest private banks): each blank
+    # cell gives its reason. Companies chosen by the KPI itself, or with no company measure beside it, still need two filed figures.
+    by_size = how == "size" or (how == "named" and not named)
+    for k in kpis:
+        if sum(1 for r in rows if _newest(r, k) is not None) < 2 and not (by_size and mids):
+            return None
     names = " and ".join((defs.get(k) or {}).get("name") or k for k in kpis)
     span = qs[0] if len(qs) == 1 else f"{qs[0]} back to {qs[-1]}"
+    if mids and not side:                  # row 24 (the coordinator, 27 Dec 2026): the answer first, a light table, the sources under it
+        lines = light_table(rows, kpis, defs, qs, measures or {}, mids, label, how == "size" or (how == "named" and not named))
+        pages = [{"to": f"/stocks/{r['symbol']}", "label": f"{r['symbol']} company report"} for r in rows[:3]]
+        slug = re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
+        return {"kind": "kpi_table", "text": "\n".join(lines), "pages": pages, "sources": ["search_documents"], "shared": False,
+                "subject": {"kind": "sector", "id": slug[:80]}}
     if not side:
         every = [(defs.get(k) or {}).get("name") or k for k in kpis] + [{"net_profit": "net profit", "roe": "ROE"}[m] for m in mids]
         names = ", ".join(every[:-1]) + f" and {every[-1]}" if len(every) > 1 else every[0]
@@ -480,3 +531,276 @@ async def kpi_table_card(conn: Any, question: str, names: List[Tuple[str, str, b
                 measures[r["symbol"]] = m
     return table_card(block, kpis, quarters_asked(question), order, label, caps, named if grp is None else None, side=side, measures=measures,
                       mids=mids)
+
+
+# ------------------------------------------------------------------------------------------------ the N largest of any kind (row 24, general)
+# The coordinator (27 Dec 2026, row 24 of the owner's 35): "the N largest companies of a kind on these measures" is an ordinary question, for
+# any industry. With no KPI asked, or an industry the registry does not cover: the group's members (FinLit's NSE classification), the N largest
+# by market value (the nightly listing quotes, with their date), and the company measures asked from each one's FinLit company report.
+COMPANY_WORDS = r"(?:companies|company|makers|manufacturers|producers|firms|stocks|shares|players)"
+_GROUP_PHRASE = re.compile(r"\b((?:[a-z&]+ ){0,2}[a-z&]+) " + COMPANY_WORDS + r"\b")
+_NAME_STOP = {"&", "and", "of", "other", "products", "product", "the", "-", "/", "allied", "services"}
+
+
+def _stem(w: str) -> str:
+    w = w.lower().strip(".,/-")
+    return w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w
+
+
+def _name_stems(name: str) -> set:
+    return {_stem(w) for w in re.split(r"[\s/,-]+", name) if w and w.lower() not in _NAME_STOP}
+
+
+def any_group(question: str) -> Optional[Tuple[str, str, str, Tuple[int, int]]]:
+    """(level, NSE name, label, span): a group kpitable already knows, else an NSE basic industry or industry the question names before a word
+    for companies ("paint companies" -> Paints), only when exactly one name matches (never a guess between Iron & Steel and Iron & Steel
+    Products). Pure: tested."""
+    known = group_of(question)
+    if known is not None:
+        return known
+    from .. import taxonomy
+    q = norm(question)
+    idx = taxonomy.levels_index()
+    for m in _GROUP_PHRASE.finditer(q):
+        words = [w for w in m.group(1).split() if w not in ALLOWED or w in ("it",)]
+        if not words:
+            continue
+        want = {_stem(w) for w in words}
+        for level, key, rows in (("basic_industry", "basic_industry", idx["basic_industries"]), ("industry", "industry", idx["industries"])):
+            hits = {r[key] for r in rows if want and want <= _name_stems(r[key])}
+            if len(hits) == 1:
+                name = hits.pop()
+                return level, name, f"{' '.join(words)} {m.group(0).rsplit(' ', 1)[-1]}", m.span()
+            if len(hits) > 1:
+                return None
+    return None
+
+
+def asks_largest(question: str) -> bool:
+    """The N largest of a group on company measures, with no KPI word and nothing else asked. Pure: tested."""
+    q = norm(question)
+    bare = q
+    for _, rx in MEASURES:                   # ROE is a bank KPI word too: a company measure asked is not a KPI asked
+        bare = rx.sub(" ", bare)
+    if not q or len(question) > 200 or OTHER.search(q) or KC.ANY.search(bare) or not (SIZE.search(q) or top_of_group(question)):
+        return False
+    grp = any_group(question)
+    mids = measures_asked(q)
+    if grp is None or not mids:
+        return False
+    rest = q[:grp[3][0]] + " " + q[grp[3][1]:]
+    for k, rx in MEASURES:
+        rest = rx.sub(" ", rest)
+    return not [w for w in rest.split() if w not in ALLOWED and w not in ("by", "with", "their", "on")]
+
+
+def _cap_text(v: float) -> str:
+    from ..report_format import fmt_unit
+    return fmt_unit(float(v), "Cr")
+
+
+async def largest_card(conn: Any, question: str) -> Optional[Dict[str, Any]]:
+    """The table for asks_largest, or None (no group, fewer than two companies with a market value, or a measure asked held for fewer than two)."""
+    if conn is None or not asks_largest(question):
+        return None
+    level, nse, label, _ = any_group(question)          # type: ignore[misc]
+    q = norm(question)
+    mids = measures_asked(q)
+    n = (order_asked(question)[1] if order_asked(question)[0] == "size" else None) or top_of_group(question) or DEFAULT_GROUP
+    n = max(2, min(int(n), MOST_COMPANIES))
+    col = "basic_industry" if level == "basic_industry" else "industry"
+    members = await conn.fetch(f"SELECT c.symbol, coalesce(co.name, c.symbol) AS name FROM company_classification c "      # nosec B608 - column from a fixed pair
+                               f"LEFT JOIN companies co ON co.symbol = c.symbol WHERE c.{col} = $1", nse)
+    name_of = {r["symbol"]: r["name"] for r in members}
+    if len(name_of) < 2:
+        return None
+    caps = {r["symbol"]: (float(r["market_cap"]), r.get("updated_at")) for r in await conn.fetch(
+        "SELECT symbol, market_cap, updated_at FROM listing_quotes WHERE symbol = ANY($1::text[]) AND market_cap IS NOT NULL", list(name_of))}
+    top = sorted(caps, key=lambda s: -caps[s][0])[:n]
+    if len(top) < 2:
+        return None
+    measures: Dict[str, Dict[str, Any]] = {}
+    for r in await conn.fetch(
+            "SELECT DISTINCT ON (symbol) symbol, roe, (metrics->>'q_net_profit')::float8 AS np, (metrics->>'q_profit_yoy')::float8 AS yoy, "
+            "(metrics->>'q_period_end')::float8 AS qend FROM scores WHERE model = 'v1' AND symbol = ANY($1::text[]) "
+            "ORDER BY symbol, (statement = 'consolidated') DESC, updated_at DESC", top):
+        m = measures_of(dict(r))
+        if m:
+            measures[r["symbol"]] = m
+    for m in mids:
+        if sum(1 for s in top if (measures.get(s) or {}).get(m) is not None) < 2:
+            return None
+    ends = {m.get("period_end") for m in measures.values() if m.get("period_end")}
+    latest = max(ends) if ends else None
+    when = max((caps[s][1] for s in top if caps[s][1] is not None), default=None)
+    day = KC._when(when.date().isoformat() if hasattr(when, "date") else when) if when else ""
+    head = ["Company", "Market value"]
+    for m in mids:
+        head += ["Net profit", "Change on a year"] if m == "net_profit" else ["ROE"]
+    level_word = "basic industry" if level == "basic_industry" else "industry"
+    # the answer first (the coordinator's read of #2784, point 5), as light_table opens; the caption goes under the table
+    one = first_line([{"symbol": s, "name": name_of.get(s) or s} for s in top], measures, mids, label, True, latest)
+    lines = ([one] if one else []) + ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+    for s in top:
+        m = measures.get(s) or {}
+        cells = [str(name_of.get(s) or s), _cap_text(caps[s][0])]
+        for mid in mids:
+            if mid == "net_profit":
+                np_, yoy, end = m.get("net_profit"), m.get("net_profit_yoy"), m.get("period_end")
+                other = f" ({quarter_label(end)})" if np_ is not None and end and latest and end != latest else ""
+                cells.append(_rupees_cr(np_) + other if np_ is not None else "not in FinLit's company report")
+                cells.append((f"up {yoy:.1f}%" if yoy >= 0 else f"down {abs(yoy):.1f}%") if np_ is not None and yoy is not None
+                             else "not worked out (a loss in one of the two quarters, or not held)")
+            else:
+                cells.append(f"{m['roe']:.1f}%" if m.get("roe") is not None else "not in FinLit's company report")
+        lines.append("| " + " | ".join(cells) + " |")
+    what = (["net profit: the " + _month_quarter(latest) + ", and its change on the same quarter a year earlier"] if "net_profit" in mids else []) + \
+        (["ROE: return on equity"] if "roe" in mids else [])
+    lines.append(f"The {len(top)} largest {label} (NSE {level_word}: {nse}) by market value (FinLit's nightly listing quotes"
+                 + (f", {day}" if day else "") + "); " + "; ".join(what) + ". [FinLit company report, results and ratios]")
+    pages = [{"to": f"/stocks/{s}", "label": f"{s} company report"} for s in top[:3]]
+    slug = re.sub(r"[^a-z0-9]+", "-", nse.lower()).strip("-")
+    return {"kind": "largest", "text": "\n".join(lines), "pages": pages, "sources": ["get_ratios", "get_financials"], "shared": False,
+            "subject": {"kind": "sector", "id": slug[:80]}}
+
+
+NUMBER_WORD = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
+
+
+def _month_quarter(d: Optional[date]) -> str:
+    return f"{d:%b %Y} quarter" if d else "latest quarter"
+
+
+def _and(items: Sequence[str]) -> str:
+    items = list(items)
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + f" and {items[-1]}"
+
+
+def first_line(rows: Sequence[Dict[str, Any]], measures: Dict[str, Dict[str, Any]], mids: Sequence[str], label: str, by_size: bool,
+               latest: Optional[date]) -> Optional[str]:
+    """The answer first (row 24, the coordinator's words): who earned the most, whose profit grew fastest, who earns the most on its
+    shareholders' money, each over the companies with a figure only ("of the four with a figure"), never over a blank. Pure: tested."""
+    n = len(rows)
+    head = f"Of the {NUMBER_WORD.get(n, n)} largest {label} by market value" if by_size else f"Of these {NUMBER_WORD.get(n, n)} {label}"
+    nm = lambda r: str(r.get("name") or r["symbol"]).replace(" Ltd", "").replace(" Limited", "")     # noqa: E731
+
+    def over(vals: Sequence[Any]) -> str:
+        k = len(vals)
+        return "" if k == n else f", of the {NUMBER_WORD.get(k, k)} with a figure"
+    clauses: List[str] = []
+    most_sym = None
+    if "net_profit" in mids:
+        got = [r for r in rows if (measures.get(r["symbol"]) or {}).get("net_profit") is not None
+               and (measures.get(r["symbol"]) or {}).get("period_end") == latest]
+        if len(got) >= 2:
+            top = max(got, key=lambda r: measures[r["symbol"]]["net_profit"])
+            most_sym = top["symbol"]
+            clauses.append(f"{nm(top)} earned the most in the {_month_quarter(latest)} "
+                           f"({_rupees_cr(measures[top['symbol']]['net_profit']).replace(' Cr', ' crore')}{over(got)})")
+        grew = [r for r in got if (measures.get(r["symbol"]) or {}).get("net_profit_yoy") is not None]
+        if len(grew) >= 2:
+            fast = max(grew, key=lambda r: measures[r["symbol"]]["net_profit_yoy"])
+            y = measures[fast["symbol"]]["net_profit_yoy"]
+            who = "its" if fast["symbol"] == most_sym else f"{nm(fast)}'s"         # never the same name twice in one sentence
+            clauses.append(f"{who} profit grew fastest ({y:.1f}%{over(grew)})" if y > 0 else f"{who} profit fell least ({y:.1f}%{over(grew)})")
+    roe_part = None
+    if "roe" in mids:
+        got = [r for r in rows if (measures.get(r["symbol"]) or {}).get("roe") is not None]
+        if len(got) >= 2:
+            top = max(got, key=lambda r: measures[r["symbol"]]["roe"])
+            roe_part = f"{nm(top)} earns the most on its shareholders' money (ROE {measures[top['symbol']]['roe']:.1f}%{over(got)})"
+    if not clauses and not roe_part:
+        return None
+    body = " and ".join(clauses)
+    return f"{head}, " + (f"{body}; {roe_part}" if body and roe_part else body or roe_part) + "."
+
+
+def light_table(rows: Sequence[Dict[str, Any]], kpis: Sequence[str], defs: Dict[str, Dict[str, Any]], qs: Sequence[str],
+                measures: Dict[str, Dict[str, Any]], mids: Sequence[str], label: str, by_size: bool) -> List[str]:
+    """Row 24's answer (the coordinator, 27 Dec 2026): the first line from the figures held, then a table with short heads (Company, Net
+    profit, Change on a year, ROE, then each KPI), sorted as chosen (by market value), the sources under it; a KPI cell FinLit could not read
+    says "not read yet" and ONE line below names whose filings hold the figure. Pure: tested."""
+    name = lambda k: (defs.get(k) or {}).get("name") or k            # noqa: E731
+    nm = lambda r: str(r.get("name") or r["symbol"])                 # noqa: E731
+    ends = {m.get("period_end") for m in measures.values() if m and m.get("period_end")}
+    latest = max(ends) if ends else None
+    out: List[str] = []
+    one = first_line(rows, measures, mids, label, by_size, latest)
+    if one:
+        out.append(one)
+    head = ["Company"] + [{"net_profit": "Net profit", "roe": "ROE"}[m] if m == "roe" else "Net profit" for m in mids if m in ("net_profit", "roe")]
+    if "net_profit" in mids:
+        head.insert(head.index("Net profit") + 1, "Change on a year")
+    head += [name(k) for k in kpis]
+    out += ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+    unread: Dict[Tuple[str, str], List[str]] = {}
+    other: List[str] = []
+    none_kept: List[str] = []
+    filed_from: List[str] = []
+    for r in rows:
+        m = measures.get(r["symbol"]) or {}
+        cells = [nm(r)]
+        for mid in mids:
+            if mid == "net_profit":
+                np_, yoy, end = m.get("net_profit"), m.get("net_profit_yoy"), m.get("period_end")
+                elsewhere = f" ({_month_quarter(end).replace(' quarter', '')})" if np_ is not None and end and latest and end != latest else ""
+                cells.append(_rupees_cr(np_) + elsewhere if np_ is not None else "not held")
+                cells.append((f"up {yoy:.1f}%" if yoy >= 0 else f"down {abs(yoy):.1f}%") if np_ is not None and yoy is not None else "not worked out")
+            elif mid == "roe":
+                cells.append(f"{m['roe']:.1f}%" if m.get("roe") is not None else "not held")
+        for k in kpis:
+            got = ((r.get("kpis") or {}).get(k) or [])
+            c = got[0] if got else None
+            if _filed(c):
+                cells.append(str(c["valueText"]))
+                filed_from.append((nm(r).replace(" Ltd", ""), c))
+            elif c and (_not_found(c) or _unread(c)) and (c.get("document") or {}).get("kind"):
+                # decided by the reason code alone (the coordinator, #2784 point 6): FinLit's reader found nothing, or has not read the filing
+                cells.append("not read yet" if _unread(c) else "not found yet")
+                d = c.get("document") or {}
+                required = bool((defs.get(k) or {}).get("requiredByFormat"))
+                unread.setdefault((k, "unread" if _unread(c) else "required" if required else "not found", str(d.get("kind") or "filing").lower(),
+                                   KC._when(d.get("filed")) or ""), []).append(nm(r).replace(" Ltd", ""))
+            else:
+                cells.append(_blank(c or {}))
+                if c and str(c.get("reason") or "") == "no_document":
+                    none_kept.append(nm(r).replace(" Ltd", ""))
+                elif c and c.get("why"):
+                    other.append(f"{nm(r)}: {' '.join(str(c['why']).split())}")
+        out.append("| " + " | ".join(cells) + " |")
+    if "net_profit" in mids or "roe" in mids:
+        parts = []
+        if "net_profit" in mids:
+            parts.append(f"Net profit: the {_month_quarter(latest)}, and its change on the same quarter a year earlier")
+        if "roe" in mids:
+            parts.append("ROE: return on equity")
+        out.append("; ".join(parts) + ". [FinLit company report, results and ratios]")
+    if filed_from:
+        kinds = {str((c.get("document") or {}).get("kind") or "filing") for _, c in filed_from}
+        one_kind = kinds.pop().lower() if len(kinds) == 1 else None
+
+        def where(c: Dict[str, Any]) -> str:
+            d = c.get("document") or {}
+            bits = ([] if one_kind else [str(d.get("kind") or "filing")]) + [f"filed {KC._when(d.get('filed'))}" if d.get("filed") else ""]
+            bits += [f"p.{d['page']}"] if d.get("page") else []
+            return ", ".join(b for b in bits if b)
+        out.append(f"{_and([name(k) for k in kpis])}, {qs[0]}: copied from each company's {one_kind or 'filing'}: "
+                   + "; ".join(f"{who} ({where(c)})" for who, c in filed_from) + ". [FinLit KPI registry]")
+    for (k, why, kind, when), who in unread.items():
+        whose, many = _and(who), len(who) > 1
+        docs = f"{whose}'s {kind}{'s' if many else ''}" + (f" of {when}" if when else "")
+        if why == "required":            # a rule makes the company print it there: the filing holds it, FinLit hasn't read it
+            out.append(f"{docs} hold{'' if many else 's'} the {name(k)}, which the filing's format requires; FinLit hasn't read "
+                       f"{'them' if many else 'it'} there yet. [FinLit KPI registry]")
+        elif why == "unread":
+            out.append(f"FinLit hasn't read {docs} yet. [FinLit KPI registry]")
+        else:
+            out.append(f"FinLit hasn't found the {name(k)} in {docs}. [FinLit KPI registry]")
+    if none_kept:
+        out.append(f"FinLit keeps no {qs[0]} filing for {_and(none_kept)} yet. [FinLit KPI registry]")
+    out += [f"- {x} [FinLit KPI registry]" for x in other]
+    for k in kpis:
+        d = (defs.get(k) or {}).get("definition")
+        if d:
+            out.append(f"- What {name(k)} measures: {d} [FinLit KPI registry]")
+    return out

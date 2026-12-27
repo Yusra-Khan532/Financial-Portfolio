@@ -7,7 +7,7 @@ A card whose parts do not explain (answershape.problems) is left as it was: the 
 from __future__ import annotations
 
 import re
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Sequence
 
 from . import answershape as A
 
@@ -130,7 +130,7 @@ def _named(term: str) -> str:
     return t
 
 
-def define_parts(t: Dict[str, Any], idx: Dict[str, Dict[str, Any]], source: str) -> Optional[A.Parts]:
+def define_parts(t: Dict[str, Any], idx: Dict[str, Dict[str, Any]], source: str, asked: Sequence[str] = ()) -> Optional[A.Parts]:
     """A Glossary entry as Parts: the lead is its meaning; "What it means" is why it matters; Context is how it is read, its formula and what
     FinLit does with it (the worked example fills a place left empty); the follow-ups ask for the entries its own words name."""
     term = str(t.get("term") or "").strip()
@@ -143,12 +143,12 @@ def define_parts(t: Dict[str, Any], idx: Dict[str, Dict[str, Any]], source: str)
         context.append(f"How it is read: {' '.join(str(t['how']).split())} {src}")
     if t.get("formula"):
         context.append(f"Formula: {' '.join(str(t['formula']).split())} {src}")
-    if t.get("finlit"):
-        context.append(f"On FinLit: {' '.join(str(t['finlit']).split())} {src}")
     ex = t.get("example")
-    if ex and len(context) < 3:
+    if ex:      # the worked example always goes in (row 05 of the owner's 35: the most useful line for a beginner); "On FinLit" gives way first
         steps = [" ".join(str(x).split()) for x in ex] if isinstance(ex, list) else [" ".join(str(ex).split())]
         context.append("Example: " + " ".join(steps) + f" {src}")
+    if t.get("finlit"):
+        context.append(f"On FinLit: {' '.join(str(t['finlit']).split())} {src}")
     why = " ".join(str(t.get("why") or "").split())
     named = [e for e in _mentioned(t, idx, most=2, fill=False)]
     fu = [f"What is {_named(str(e.get('term') or ''))}?" for e in named]
@@ -163,7 +163,8 @@ def define_parts(t: Dict[str, Any], idx: Dict[str, Dict[str, Any]], source: str)
         missing["meaning"] = "No note on why it matters is held for this term."
     if not context:
         missing["context"] = "No worked reading is held for this term."
-    return A.Parts(lead=f"{term}: {meaning} {src}", meaning=[why] if why else [], context=context[:3], followups=fu[:3], missing=missing)
+    return A.Parts(lead=f"{term}: {meaning} {src}", lead_points=list(asked), meaning=[why] if why else [], context=context[:3], followups=fu[:3],
+                   missing=missing)    # asked: the lines answering the part asked "for" (M9 Q5), with the lead
 
 
 # ------------------------------------------------------------------------------------------------ breadth: the market's day (MKT-13 and the rest)
