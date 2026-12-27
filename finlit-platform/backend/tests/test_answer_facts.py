@@ -275,13 +275,13 @@ def test_institutions_say_mutual_funds_are_inside_the_indian_institutions():
     assert "Mutual funds" not in D.to_text(plain)
 
 
-def test_each_of_the_fifteen_bank_questions_finds_its_answer():
+def test_each_of_the_sixteen_bank_questions_finds_its_answer():
     import json
     import pathlib
     bank = {q["id"]: q["question"] for q in json.loads((pathlib.Path(AF.__file__).parent / "qbank.json").read_text())["questions"]}
     want = {"COM-02": "mix", "COM-05": "share", "COM-19": "contingent", "COM-25": "management", "COM-26": "pay", "COM-27": "related_parties",
             "COM-28": "auditor", "COM-31": "institutions", "COM-32": "insiders", "COM-37": "dates", "COM-41": "risks", "COM-43": "volatility",
-            "COM-44": "redflags", "BNK-08": "casa", "BNK-09": "capital"}
+            "COM-44": "redflags", "BNK-06": "npa", "BNK-08": "casa", "BNK-09": "capital"}
     assert {k: AF.asked(bank[k]) for k in want} == want
     for q in ("Should I buy Reliance?", "What is market share?", "Why did the share price fall?", "What is a record date?"):
         assert AF.asked(q) is None, q
@@ -856,3 +856,31 @@ def test_the_group_is_the_ten_largest_by_market_value_and_the_company_itself(mon
     assert sorted(reads) == sorted(names[:10]) and not top["added"]
     t = D.to_text(AF.market_share({"symbol": "CO03", "name": "Co03", "short": "Co03", "group": top}, "market share?"))
     assert "Among the ten largest listed companies FinLit covers in Paints, Co03 had 10.0% of their combined revenue in FY26." in t
+
+
+
+NPA = {"gnpa": [_kcell("gnpa", "2026-09-30", 1.58, "1.58%", kind="Results filing", page=6), _kcell("gnpa", "2026-06-30", 1.67, "1.67%", kind="Results filing", filed="2026-07-19", page=6)],
+       "nnpa": [_kcell("nnpa", "2026-09-30", 0.39, "0.39%", kind="Results filing", page=6), _kcell("nnpa", "2026-06-30", 0.41, "0.41%", kind="Results filing", filed="2026-07-19", page=6)],
+       "pcr": [_kcell("pcr", "2026-09-30", 75.4, "75.4%", kind="Investor presentation", page=21)]}
+
+
+def test_bnk06_gross_and_net_npa_and_the_provision_coverage():
+    """BNK-06 from the registry's bank rows (#923): gross and net NPA from the results filing, the PCR from the bank's presentation, each linked."""
+    q = "What are ICICI Bank's gross and net NPAs, and its provision coverage?"
+    assert AF.asked(q) == "npa"
+    doc = AF.answer(_bank(NPA), "npa", q, "basic", date(2026, 12, 27))
+    assert D.validate(doc) == []
+    text = D.to_text(doc)
+    assert text.startswith("HDFC Bank's gross NPA was 1.58% and its net NPA 0.39% at the end of Sep 2026; its provisions covered 75.4% of its bad loans "
+                           "(provision coverage ratio).")
+    assert "with or without technical write-offs" in text and "| Quarter to Jun 2026 | 1.67% | 0.41% | not read |" in text
+    assert "Gross and net NPA: A non-performing asset (NPA) is a loan unpaid for 90 days or more." in text
+    assert "HDFC Bank, Investor presentation" in text and "HDFC Bank, Results filing" in text
+    no_pcr = AF.answer(_bank({k: v for k, v in NPA.items() if k != "pcr"}), "npa", q, "basic", date(2026, 12, 27))
+    t = D.to_text(no_pcr)
+    assert D.validate(no_pcr) == [] and t.startswith("HDFC Bank's gross NPA was 1.58% and its net NPA 0.39% at the end of Sep 2026.")
+    assert "FinLit hasn't read HDFC Bank's provision coverage ratio for Sep 2026 from its filings" in t
+    none = AF.answer(_bank({}), "npa", q, "basic", date(2026, 12, 27))
+    assert D.to_text(none).startswith("FinLit hasn't read HDFC Bank's gross NPA from its filings yet.")
+    for q in ("What is an NPA?", "Which bank has the lowest NPA?", "What is the put-call ratio (PCR) of Nifty?"):
+        assert AF.asked(q) != "npa", q

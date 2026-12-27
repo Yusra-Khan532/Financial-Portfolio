@@ -1154,9 +1154,10 @@ def institutions(who: Mapping[str, Any], question: str = "") -> Optional[Dict[st
 # ------------------------------------------------------------------------------------------------ BNK-08, BNK-09: a bank's CASA ratio and capital
 CASA = re.compile(r"\bcasa\b|\bcurrent (?:and|&) savings? accounts?\b", re.I)
 CAPITAL = re.compile(r"\bcrar\b|\bcet ?1\b|\bcapital adequacy\b|\bcommon equity tier\b|\bhow much capital\b|\btier ?(?:1|one) capital\b|\bcapital ratios?\b", re.I)
-BANK_KPIS = {"casa": ("casa",), "capital": ("car", "cet1")}
+ASSETQ = re.compile(r"\bnpas?\b|\bnon[- ]performing\b|\bprovision(?:ing)? coverage\b|\basset quality\b|\bbad loans\b", re.I)   # never a bare "PCR": the put-call ratio too
+BANK_KPIS = {"casa": ("casa",), "capital": ("car", "cet1"), "npa": ("gnpa", "nnpa", "pcr")}
 KPI_QUARTERS = 5
-GLOSSARY_TERM = {"casa": "CASA ratio", "car": "Capital adequacy ratio", "cet1": "CET1"}
+GLOSSARY_TERM = {"casa": "CASA ratio", "car": "Capital adequacy ratio", "cet1": "CET1", "gnpa": "Net NPA", "nnpa": "Net NPA", "pcr": "Provision coverage ratio"}
 WORDS_FOR = {"cet1": "common equity tier one ratio"}
 
 
@@ -1215,14 +1216,15 @@ def bank_kpis(who: Mapping[str, Any], ask: str, question: str = "") -> Optional[
     label = {k: (v[0].lower() + v[1:] if v[1:2].islower() else v) for k, v in label.items()}     # "capital adequacy ratio (CRAR)", "CASA ratio"
     head = dict(label)                                     # the table's column keeps the registry's name ("CET1 ratio")
     label = {k: WORDS_FOR.get(k, v) for k, v in label.items()}                                  # words name no figure: "CET1" reads as one
-    gloss = [t for t in (term_of(GLOSSARY_TERM[k]) for k in ids) if t]
+    gloss = list({t["id"]: t for t in (term_of(GLOSSARY_TERM[k]) for k in ids) if t}.values())        # "Gross and net NPA" is one term for two
     how = None
     if gloss:
         src = doc.source(spelled("FinLit Glossary: " + " and ".join(t["term"] for t in gloss)), link=f"/glossary#{gloss[0]['id']}")   # every term quoted is named
         how = {"kind": "howtoread", "text": spelled(" ".join(f"{t['term']}: {t['meaning']} {t['why']}" for t in gloss)), "source": src}
     first = ids[0]
-    follow = [f"How much capital does {short} hold above the minimum?" if ask == "casa" else f"What is {F.whose(short)} CASA ratio?",
-              f"What are {F.whose(short)} business segments?"]
+    others = {"capital": f"How much capital does {short} hold above the minimum?", "casa": f"What is {F.whose(short)} CASA ratio?",
+              "npa": f"What are {F.whose(short)} gross and net NPAs?"}
+    follow = [t for k, t in others.items() if k != ask][:2]
     scope = f"{F.whose(name)} own figures as printed in its filings, quarter by quarter, at each quarter's end; each figure links to its page."
     if f"{first}.0" not in doc.cells:
         where = " and ".join(str(x).lower() for x in (defs.get(first) or {}).get("filedIn") or []) or "its filings"
@@ -1241,6 +1243,17 @@ def bank_kpis(who: Mapping[str, Any], ask: str, question: str = "") -> Optional[
     blocks: List[Optional[Dict[str, Any]]] = [table]
     if ask == "casa":
         v = f"{F.whose(short)} CASA ratio was {{casa.0}} at the end of {when}" + (f", against {{casa.{year_ago}}} a year earlier." if year_ago is not None else ".")
+        blocks.append(how)
+    elif ask == "npa":                                     # BNK-06: gross and net NPA from the results filing, the PCR as the bank states it
+        v = f"{F.whose(short)} gross NPA was {{gnpa.0}}" + (" and its net NPA {nnpa.0}" if "nnpa.0" in doc.cells else "") + f" at the end of {when}" + \
+            ("; its provisions covered {pcr.0} of its bad loans (provision coverage ratio)." if "pcr.0" in doc.cells else ".")
+        if "pcr.0" in doc.cells:
+            scope += " The provision coverage ratio is as the bank states it, with or without technical write-offs."
+        else:
+            blocks.append({"kind": "nothold", "text": f"FinLit hasn't read {F.whose(short)} provision coverage ratio for {when} from its filings; banks print it in "
+                                                      "their investor presentation, not in the results filing."})
+        if "nnpa.0" not in doc.cells:
+            blocks.append({"kind": "nothold", "text": f"FinLit hasn't read {F.whose(short)} net NPA for {when} from its filings yet."})
         blocks.append(how)
     else:
         v = f"{F.whose(short)} capital adequacy ratio (CRAR) was {{car.0}} at the end of {when}" + (", and its common equity tier one ratio {cet1.0}." if "cet1.0" in doc.cells else ".")
@@ -1312,12 +1325,12 @@ def asked(question: str) -> Optional[str]:
         pass
     if _DEFINE.match(q) or _GENERAL.search(q) or _HOW_DONE.search(q):             # a term, a rule, a market or a fund: not one company's figure
         return None
-    if CASA.search(q) or CAPITAL.search(q):                # a bank's own ratio: "why does it matter" is how it is read (the Glossary answers it)
+    if CASA.search(q) or CAPITAL.search(q) or ASSETQ.search(q):   # a bank's own ratio: "why does it matter" is how it is read (the Glossary answers it)
         from .pagecards import KPI_WHY
         rest = KPI_WHY.sub(" ", q.lower())
         if _VIEW.search(rest) or _RANKS.search(rest):
             return None
-        return "casa" if CASA.search(q) else "capital"
+        return "casa" if CASA.search(q) else "capital" if CAPITAL.search(q) else "npa"
     if FLAGS.search(q):
         return "redflags"
     if INSIDERS.search(q) and not re.search(r"\bshould\b|\bwhy\b", q, re.I):          # "did the promoters buy": what was filed, not a view
