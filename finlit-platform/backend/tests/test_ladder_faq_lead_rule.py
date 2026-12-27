@@ -261,3 +261,14 @@ def test_a_source_phrase_asks_no_other_thing_and_the_faq_is_reached():
     assert ladder.part_not_held("What is Vegaland's unemployment rate among women?", {"q": faq["heading"], "a": faq["text"]}) is None
     india = {"q": "What is India's unemployment rate?", "a": "4.9%."}
     assert ladder.part_not_held("What is India's unemployment rate in the US?", india) is None       # another country is another question
+
+
+def test_a_learn_line_with_no_word_of_the_subject_never_leads_and_a_source_list_names_no_subject():
+    q = "How does a cut in the cash reserve ratio (CRR) affect Vegaland's banks?"
+    off = "- What the banks have said about it: no bank's estimate of loss provisions is held. (FinLit Learn: Banks › x · 18 Dec 2026, finlitventures.com/learn/x)"
+    on = "- A CRR cut frees cash banks must otherwise park with the central bank. (FinLit Learn: Vega › CRR · 18 Dec 2026, finlitventures.com/learn/v)"
+    got, gone = ladder.subject_lead(["From FinLit Learn:", off, on], q)
+    assert gone == [off] and got == ["From FinLit Learn:", on]
+    piece = {"doc": "IT Enabled Services", "heading": "Services exports", "text": "Services exports were $37.5 bn in October; one firm grew 4.8% in "
+             "constant currency. Sources: RBI, services trade for October 2026."}
+    assert ladder.relevant([piece], "Does the RBI intervene in the currency market, and how can you tell?") == []   # CUR-08

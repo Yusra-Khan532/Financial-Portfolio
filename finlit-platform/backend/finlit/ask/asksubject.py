@@ -21,7 +21,7 @@ class Subject(NamedTuple):
 
 
 SAME_AS = {"fii": ("foreign investor", "foreign portfolio", "fpi"), "fpi": ("foreign investor", "foreign portfolio", "fii"),
-           "dii": ("domestic institution",), "mf": ("mutual fund",), "gdp": ("gross domestic product",), "cpi": ("consumer price",),
+           "dii": ("domestic institution",), "mf": ("mutual fund",), "gdp": ("gross domestic product", "india grow", "india grew", "economy grew", "economy grow"), "cpi": ("consumer price",),
            "sip": ("systematic investment",), "etf": ("exchange-traded fund", "exchange traded fund")}
 
 GENERAL = {"nifty", "sensex", "market", "markets", "india", "indian", "fund", "funds", "stock", "stocks", "share", "shares", "company",
