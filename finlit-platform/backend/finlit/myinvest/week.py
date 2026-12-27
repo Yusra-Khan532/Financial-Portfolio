@@ -79,9 +79,16 @@ def dates_in(text: str) -> List[date]:
     return out
 
 
+# the period a meeting or a record date is about, not its day: "results for the quarter ended December 31, 2026" filed on 24 Dec named 31 Dec
+# as a con call's day on the Week ahead (task #923, 27 Dec 2026)
+PERIOD_END = re.compile(r"\b(?:quarter|half[- ]?year|year|period|(?:three|six|nine|twelve) months|months)\s+(?:ended|ending)\s+(?:on\s+)?"
+                        r"[^;]{0,30}?(?:19|20)\d{2}\b", re.I)
+
+
 def after(text: str, filed: date) -> Optional[date]:
-    """The first date the words name after the filing day (a board meeting "held on" the filing day is not the event)."""
-    later = sorted(d for d in dates_in(text) if filed < d <= filed + timedelta(days=400))
+    """The first date the words name after the filing day (a board meeting "held on" the filing day is not the event), leaving out the end of
+    the period the filing is about ("for the quarter ended December 31, 2026")."""
+    later = sorted(d for d in dates_in(PERIOD_END.sub(" ", text)) if filed < d <= filed + timedelta(days=400))
     return later[0] if later else None
 
 
