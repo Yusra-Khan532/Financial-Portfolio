@@ -1101,10 +1101,13 @@ class Supervisor:
         moment hours ago is not coming because a job waits for it (_memory_steady's own reason).
         25 Dec 2026, live from 15:01 UTC: one 361 MB reading made every job of 130 to 360 MB wait for its weight to be free at that moment, the
         website kept all but 0 to 83 MB, and the jobs above 361 MB gave way to a late one that was itself waiting. 54 jobs waited and none
-        started, with nothing running. Now such a job takes the run-alone turn, one at a time, as the bigger ones already did."""
-        since = [f for t, f in self._idle_free if t >= self._last_busy]
+        started, with nothing running. Now such a job takes the run-alone turn, one at a time, as the bigger ones already did.
+        27 Dec 2026, live from 08:56 UTC: 34 jobs waited and none started again. A job that starts and ends between two readings is never seen running,
+        so the good reading from before it (filing-lines, a few seconds) counted for as long as nothing ran. Only the readings of the last
+        ALONE_IDLE_START_S count now."""
+        since = [(t, f) for t, f in self._idle_free if t >= self._last_busy]
         if not self.running and now.timestamp() - self._last_busy >= ALONE_IDLE_START_S and len(since) >= 2:
-            return max(since)
+            return max([f for t, f in since if t >= now.timestamp() - ALONE_IDLE_START_S] or [since[-1][1]])
         return self.idle_max_mb()
 
     async def refresh_weights(self, now: datetime, force: bool = False) -> None:
