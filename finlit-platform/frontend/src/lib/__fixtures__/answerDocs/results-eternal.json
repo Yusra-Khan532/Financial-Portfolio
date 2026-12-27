@@ -903,16 +903,6 @@
    "source": "s2",
    "display": "₹24,138 crore"
   },
-  "np.first": {
-   "value": 59.0,
-   "unit": "inr_cr",
-   "period": "Dec 2024",
-   "basis": "consolidated",
-   "source": "s1",
-   "loss": true,
-   "display": "₹59 crore",
-   "short": "59"
-  },
   "np.last": {
    "value": 125.0,
    "unit": "inr_cr",
@@ -922,6 +912,16 @@
    "loss": true,
    "display": "₹125 crore",
    "short": "125"
+  },
+  "np.was": {
+   "value": 65.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹65 crore",
+   "short": "65"
   },
   "lies.0": {
    "value": "79%",
@@ -1021,6 +1021,7 @@
    "rows": [
     {
      "good": "none",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Revenue"
@@ -1041,6 +1042,7 @@
     },
     {
      "good": "up",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Operating profit"
@@ -1122,6 +1124,7 @@
     },
     {
      "good": "up",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Net profit"
@@ -1208,7 +1211,7 @@
   },
   {
    "kind": "chart",
-   "title": "Net profit went up from {np.first} to {np.last} over eight quarters",
+   "title": "Net profit was {np.last}, against {np.was} a year earlier",
    "form": "bar",
    "unit": "inr_cr",
    "x": [

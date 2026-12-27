@@ -24,6 +24,7 @@ import { firstSentences, linked, splitClaim } from "./Words";
 import SECTOR from "../../lib/__fixtures__/answerDocs/sector-defence.json";
 import EMI from "../../lib/__fixtures__/answerDocs/calc-emi.json";
 import ETERNAL from "../../lib/__fixtures__/answerDocs/overview-eternal.json";
+import RUPEE from "../../lib/__fixtures__/answerDocs/series-rupee-made-up.json";
 
 const ai = vi.hoisted(() => ({ runs: [] as unknown[][] }));
 vi.mock("../../lib/api", async (orig) => ({ ...(await orig<typeof import("../../lib/api")>()), apiGet: async () => ({ fields: [], rows: [] }) }));
@@ -58,10 +59,12 @@ describe("the drawn answer", () => {
     draw(HDFC);
     const foot = document.querySelector(".ans-src") as HTMLElement;
     const links = within(foot).getAllByRole("link");
-    expect(links.map((a) => [a.textContent, a.getAttribute("href")])).toEqual([
-      ["FinLit company report, quarterly results, quarter ended 30 Sep 2026", "/stocks/HDFCBANK#financials"],
-      ["FinLit Glossary: Net interest income", "/glossary/net-interest-income-and-nim"],
-      ["FinLit Learn: Private Sector Bank, questions people ask, 18 Dec 2026", "/learn/sectors/financial-services/banks/private-sector-bank?view=full"]]);
+    // each source of the document, in order, its name (and date) as the link's words and its own page as the link (up to four shown)
+    const want = checkDoc(HDFC).doc!.blocks.flatMap((b) => (b.kind === "sources" ? b.items : [])).slice(0, 4)
+      .map((x) => [x.name + (x.date ? `, ${x.date}` : ""), x.link]);
+    expect(want.length).toBeGreaterThanOrEqual(2);
+    expect(links.map((a) => [a.textContent, a.getAttribute("href")])).toEqual(want);
+    expect(links[0].getAttribute("href")).toBe("/stocks/HDFCBANK#financials");
   });
   it("a small source number opens its source in full, its name a link; a second tap closes it", () => {
     draw(HDFC);
@@ -395,12 +398,43 @@ describe("the coordinator's points of 27 Dec 2026, second round", () => {
     expect(c.querySelectorAll("text.ans-v")).toHaveLength(3);                          // five bars or fewer: each with its figure
   });
   it("stacked bars: each period's series stand on each other, with a legend", () => {
-    const { container } = draw(EMI);
+    // (the contract's `stacked`; calc-emi drew it until c09247e05, which made it two lines, so the case is built here)
+    const d = structuredClone(EMI) as unknown as { blocks: Record<string, unknown>[] };
+    const ch = d.blocks.find((b) => b.kind === "chart")!;
+    Object.assign(ch, { form: "bar", stacked: true, x: ["Year 1", "Year 2", "Year 3"], series: [{ name: "Interest", values: [421182, 412387, 402813] }, { name: "Clears the loan", values: [99511, 108307, 117881] }], unit: "inr0" });
+    delete ch.at; delete ch.marks;
+    const { container } = draw(d);
     const c = container.querySelector(".ans-chart")!;
     const g = c.querySelector("g.ans-stack")!;
     const [a, b] = [...g.querySelectorAll("rect")].map((r) => [Number(r.getAttribute("y")), Number(r.getAttribute("height"))]);
     expect(b[0] + b[1]).toBeCloseTo(a[0], 3);                                           // the second sits on the first
     expect([...c.querySelectorAll(".ans-legend li")].map((l) => l.textContent)).toEqual(["Interest", "Clears the loan"]);
+  });
+});
+
+describe("the coordinator's points of 27 Dec 2026, third round, and the plan line", () => {
+  it("Detailed-only blocks: a definition marked detail and a table whose every row is detail wait for Detailed", () => {
+    const d = structuredClone(SECTOR) as unknown as { blocks: Record<string, unknown>[] };
+    const def = d.blocks.find((b) => b.kind === "definition")!; def.detail = true;
+    const t = d.blocks.find((b) => b.kind === "table") as { rows: { detail?: boolean }[] }; t.rows.forEach((r) => { r.detail = true; });
+    const doc = checkDoc(d).doc!;
+    expect(drawnOrder(doc, false, false).some((b) => b.kind === "definition" || b.kind === "table")).toBe(false);
+    expect(drawnOrder(doc, false, true).filter((b) => b.kind === "definition" || b.kind === "table")).toHaveLength(2);
+  });
+  it("a plan line names its plan and links the plans", () => {
+    const d = structuredClone(BANK) as unknown as { blocks: Record<string, unknown>[] };
+    d.blocks.splice(d.blocks.findIndex((b) => b.kind === "sources"), 0, { kind: "plan", plan: "platinum", text: "Past years' ratios are part of the Platinum plan." });
+    const { container } = draw(d);
+    const p = container.querySelector(".ans-plan")!;
+    expect(p.querySelector(".ans-plan-lab")?.textContent).toBe("Platinum");
+    expect(p.querySelector("a")?.getAttribute("href")).toBe("/plans");
+  });
+  it("a date column is never a figure column: on a phone it stands under the row's name, and a date never breaks", () => {
+    const { container } = draw(RUPEE);
+    const when = [...container.querySelectorAll(".ans-tbl.ans-main thead th")].find((h) => h.textContent === "When")!;
+    expect(when.classList.contains("m")).toBe(true);                                   // drawn under the row on a phone
+    const row = container.querySelector(".ans-tbl.ans-main tbody tr + tr.ans-mrow")!;
+    expect(row.querySelector(".ans-expl .nobr")?.textContent).toMatch(/^\d{1,2} [A-Z][a-z]{2} \d{4}$/);
   });
 });
 

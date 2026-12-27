@@ -38,10 +38,13 @@ export function AnswerTable({ b }: { b: Table }) {
   // short cells everywhere but the names: the table is one of figures, whatever its columns' declared type
   // (a column of figures may hold a few words where a figure can't be given, "not like for like": it stays a column of figures)
   const figLike = (c: Column) => { const xs = rows.map((r) => r.cells[c.key]).filter(Boolean);
-    return xs.filter((x) => "cell" in x).length * 2 >= xs.length && xs.every((x) => !("text" in x) || textOfCell(x).length <= 24); };
+    return xs.filter((x) => "cell" in x).length * 2 >= xs.length && xs.every((x) => !("text" in x) || textOfCell(x).length <= 30); };
   const compact = b.columns.slice(1).every((c) => figLike(c) || rows.every((r) => { const x = r.cells[c.key]; return !x || "cell" in x || "blank" in x || textOfCell(x).length <= SHORT; }));
   const words = wordsOnly(b) && !compact;
-  const figCols = b.columns.filter((c, j) => j > 0 && (compact || c.type !== "text"));
+  // a column of dates ("24 Dec 2026"): never a figure column; on a phone it stands under the row's name, quieter, so a date never breaks
+  const isDate = (t: string) => /^(?:\d{1,2} )?[A-Z][a-z]{2,8} (?:19|20)\d{2}$/.test(t.trim());
+  const dateCols = b.columns.slice(1).filter((c) => rows.some((r) => r.cells[c.key]) && rows.every((r) => { const x = r.cells[c.key]; return !x || "blank" in x || ("text" in x && isDate(textOfCell(x))); }));
+  const figCols = b.columns.filter((c, j) => j > 0 && (compact || c.type !== "text") && !dateCols.includes(c));
   const isChange = (c: Column) => c.key === "chg" || /^change\b/i.test(c.label) || !!c.changeOf;
   // a figure column and the change column that follows it (the contract's `changeOf`, or a head that says "change")
   const pairOf = new Map<string, string>();
@@ -49,7 +52,7 @@ export function AnswerTable({ b }: { b: Table }) {
   const pairs = compact && pairOf.size > 0 && figCols.length > 3;
   const usesShort = (c: Column) => !!c.unit && rows.every((r) => { const x = r.cells[c.key]; if (!x || !("cell" in x)) return true; const cl = doc.cells[x.cell]; return cl.unit !== "inr_cr" || !!cl.short; });
   const allShort = figCols.length > 0 && (compact || figCols.every((c) => !c.unit || usesShort(c)));
-  const tbl: Table = compact ? { ...b, columns: b.columns.map((c, j) => (j > 0 && c.type === "text" ? { ...c, type: "number" as const } : c)) } : b;
+  const tbl: Table = compact ? { ...b, columns: b.columns.map((c, j) => (j > 0 && c.type === "text" && !dateCols.includes(c) ? { ...c, type: "number" as const } : c)) } : b;
   const ph = phoneColumns(tbl, allShort ? 3 : 2);
   // by key: `tbl` may hold copies of the columns (a short text column read as a figure)
   const keep = b.columns.filter((c) => ph.keep.some((k) => k.key === c.key)), under = b.columns.filter((c) => ph.under.some((k) => k.key === c.key));
@@ -103,7 +106,7 @@ export function AnswerTable({ b }: { b: Table }) {
     if (!x) return { body: "", tone: "" };
     if ("blank" in x) return { body: <span className="ans-blank">{x.blank}</span>, tone: "" };
     const mark = best === c.key ? <span className="ans-best" title={r.good === "down" ? "lower" : "higher"}><span aria-hidden="true">{r.good === "down" ? "↓" : "↑"}</span><span className="ans-sr">{r.good === "down" ? "lower" : "higher"}, </span> </span> : null;
-    if ("text" in x) return { body: <>{mark}<Words l={x.text} links /></>, tone: "" };
+    if ("text" in x) return { body: <>{mark}{isDate(textOfCell(x)) ? <span className="nobr">{textOfCell(x)}</span> : <Words l={x.text} links />}</>, tone: "" };
     const cl: Cell = doc.cells[x.cell];
     const tone = isChange(c) ? toneOf(cl, r.good) : "";
     return { body: <>{mark}<Fig k={x.cell} short={shortIn(c)} abbr /></>, tone };

@@ -10,6 +10,7 @@ import { Definition } from "./Definition";
 import { HowToRead } from "./HowToRead";
 import { KeyFigures } from "./KeyFigures";
 import { NotHold } from "./NotHold";
+import { Plan } from "./Plan";
 import { Points } from "./Points";
 import { Quote } from "./Quote";
 import { Scope } from "./Scope";
@@ -38,6 +39,7 @@ function One({ b }: { b: Block }) {
     case "howtoread": return <HowToRead b={b} />;
     case "watch": return <Watch b={b} />;
     case "sources": return <SourceFoot b={b} />;
+    case "plan": return <Plan b={b} />;
     default: return null;
   }
 }
@@ -61,8 +63,10 @@ function useNarrow(): [React.RefObject<HTMLDivElement | null>, boolean] {
 
 /** The blocks in the order they are drawn. Results on a narrow answer: why comes first (the coordinator, 27 Dec 2026): line one, the cards,
  *  what moved the profit, what went well and what did not, and only then the table; a wide answer keeps the document's order. */
-export function drawnOrder(doc: AnswerDoc, narrow: boolean): Block[] {
-  const blocks = doc.blocks.filter((b) => b.kind !== "followups");
+export function drawnOrder(doc: AnswerDoc, narrow: boolean, detailed = true): Block[] {
+  // a block for "Detailed" only (a definition marked `detail`, a table whose every row is `detail`) is left out of the short answer
+  const later = (b: Block) => !detailed && ((b.kind === "definition" && !!b.detail) || (b.kind === "table" && b.rows.every((r) => r.detail)));
+  const blocks = doc.blocks.filter((b) => b.kind !== "followups" && !later(b));
   if (!narrow || doc.type !== "results") return blocks;
   const tables = blocks.filter((b) => b.kind === "table"), rest = blocks.filter((b) => b.kind !== "table");
   const after = Math.max(rest.findIndex((b) => b.kind === "twosides"), rest.findIndex((b) => b.kind === "bridge"), rest.findIndex((b) => b.kind === "keyfigures"));
@@ -73,7 +77,7 @@ export function drawnOrder(doc: AnswerDoc, narrow: boolean): Block[] {
 export function AnswerDocView({ doc, detailed = true, onDetailed }: { doc: AnswerDoc; detailed?: boolean; onDetailed?: () => void }) {
   const [ref, narrow] = useNarrow();
   return <DocCtx.Provider value={doc}><DepthCtx.Provider value={{ detailed, onDetailed }}><NarrowCtx.Provider value={narrow}>
-    <div ref={ref} className="ans-doc" data-type={doc.type}>{drawnOrder(doc, narrow).map((b) => <div key={doc.blocks.indexOf(b)} className={"ans-b ans-b-" + b.kind}><One b={b} /></div>)}</div>
+    <div ref={ref} className="ans-doc" data-type={doc.type}>{drawnOrder(doc, narrow, detailed).map((b) => <div key={doc.blocks.indexOf(b)} className={"ans-b ans-b-" + b.kind}><One b={b} /></div>)}</div>
   </NarrowCtx.Provider></DepthCtx.Provider></DocCtx.Provider>;
 }
 

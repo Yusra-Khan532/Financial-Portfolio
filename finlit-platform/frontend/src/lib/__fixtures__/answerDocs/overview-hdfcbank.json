@@ -766,6 +766,46 @@
    ]
   },
   {
+   "kind": "chart",
+   "title": "Net profit was the highest of the eight quarters shown",
+   "form": "bar",
+   "unit": "inr_cr",
+   "x": [
+    "Dec 2024",
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "series": [
+    {
+     "name": "Net profit",
+     "values": [
+      17656.61,
+      18834.88,
+      16257.91,
+      19610.67,
+      19806.63,
+      20350.76,
+      19244.71,
+      20700.03
+     ],
+     "loss": true
+    }
+   ],
+   "source": "s3",
+   "marks": [
+    3,
+    7
+   ],
+   "sources": [
+    "s3"
+   ]
+  },
+  {
    "kind": "twosides",
    "left": {
     "title": "Strengths",

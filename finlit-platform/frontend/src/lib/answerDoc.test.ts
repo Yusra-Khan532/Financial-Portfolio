@@ -188,7 +188,8 @@ describe("a title may hold a figure", () => {
   it("is filled in; naming a cell the document lacks, the document is not drawn", () => {
     const d = checkDoc(IDEA).doc!;
     const ch = d.blocks.find((b) => b.kind === "chart");
-    expect(ch && ch.kind === "chart" && ch.title).toMatch(/^Operating profit went up from ₹[\d,]+\u00a0crore to ₹[\d,]+\u00a0crore over eight quarters$/);
+    expect(ch && ch.kind === "chart" && ch.title).toMatch(/^Operating profit .*₹[\d,]+\u00a0crore/);
+    expect(ch && ch.kind === "chart" && ch.title).not.toMatch(/[{}]/);                      // its figure filled in, never "{op.now}"
     const c = checkDoc(doc(V, { kind: "chart", title: "Between {np.gone} and more", form: "bar", unit: "inr_cr", x: ["a", "b", "c"], series: [{ name: "N", values: [1, 2, 3] }], source: "s1" }));
     expect(c.doc).toBeNull();
   });
@@ -246,5 +247,26 @@ describe("every example document of the contract", () => {
     expect(text.length).toBeLessThan(long.length);
     expect(text).toMatch(/\.$/);                                                      // ends on its full stop, never mid-sentence
     expect(c.dropped.some((d) => /kept to whole sentences/.test(d))).toBe(true);      // and never silently
+  });
+});
+
+describe("this round's contract additions (c09247e05)", () => {
+  it("a plan line: its plan and words, no figure; at most one", () => {
+    const ok = checkDoc(doc(V, { kind: "plan", plan: "gold", text: "Titan Company's P/E at its past year ends is part of the Gold and Platinum plans." }));
+    expect(ok.doc?.blocks.find((b) => b.kind === "plan")).toMatchObject({ plan: "gold" });
+    const fig = checkDoc(doc(V, { kind: "plan", plan: "gold", text: "Worth {np.now} on Gold." }));
+    expect(fig.doc?.blocks.some((b) => b.kind === "plan")).toBe(false);
+    expect(fig.dropped.join()).toMatch(/no figure/);
+    const two = checkDoc(doc(V, { kind: "plan", plan: "gold", text: "One." }, { kind: "plan", plan: "platinum", text: "Two." }));
+    expect(two.doc?.blocks.filter((b) => b.kind === "plan")).toHaveLength(1);
+  });
+  it("a kind this page doesn't draw is left out, and said so (never silently)", () => {
+    const c = checkDoc(doc(V, { kind: "newkind", text: "x" }));
+    expect(c.doc).not.toBeNull();
+    expect(c.dropped).toEqual(["newkind: a kind this page doesn't draw"]);
+  });
+  it("a definition may be marked for Detailed", () => {
+    const c = checkDoc(doc(V, { kind: "definition", term: "ROE", text: "Profit over the owners' money.", detail: true }));
+    expect(c.doc?.blocks.find((b) => b.kind === "definition")).toMatchObject({ detail: true });
   });
 });

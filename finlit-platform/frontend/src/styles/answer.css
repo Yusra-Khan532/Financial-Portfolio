@@ -257,3 +257,12 @@
 .ans-doc .use-list > table.ans-measures tr:not(.ans-mrow2) > td { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 3px 0; border: 0; text-align: right !important; }
 .ans-doc .use-list > table.ans-measures tr:not(.ans-nrow):not(.ans-grp) { padding-bottom: 8px; border-bottom: 1px solid var(--border); }
 .ans-doc .use-list > table.ans-measures .ans-lab.ans-lab-list { display: inline; margin: 0; text-align: left; white-space: normal; }
+@container ans (max-width: 620px) {
+  /* a words table on a phone: each value under the other, its column's name run in, bold ("ROE: Net profit ÷ …"), one line saved a value */
+  .ans-doc table.ans-tbl.txt td > .ans-lab { display: inline; margin: 0; color: var(--text); font-size: inherit; font-weight: 700; line-height: inherit; }
+  .ans-doc table.ans-tbl.txt td > .ans-lab::after { content: ": "; }
+  .ans-doc table.ans-tbl.txt td { margin-top: 4px; }
+}
+/* a plan line: quiet, one line, the plan named as the site's other plan lines do */
+.ans-plan { color: var(--muted); }
+.ans-plan-lab { display: inline-block; margin-right: 4px; padding: 0 8px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill); color: var(--text); font-weight: 600; }

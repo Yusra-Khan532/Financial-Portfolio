@@ -318,6 +318,24 @@ try {
           if (!shown(cell) || !cell.textContent.includes(name) || [...cell.querySelectorAll("a")].some((a) => a.textContent.trim() === name)) continue;
           out.push(`a linked company drawn without its link: "${name}"`); break;
         }
+        // a date in a table never breaks ("24 Dec" / "2026")
+        for (const cell of doc.querySelectorAll(".ans-tbl tbody :is(th, td)")) {
+          if (!shown(cell)) continue;
+          const tw3 = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+          for (let nd = tw3.nextNode(); nd; nd = tw3.nextNode()) for (const m of nd.textContent.matchAll(/\b\d{1,2}[ \u00a0][A-Z][a-z]{2}[ \u00a0](?:19|20)\d{2}\b/g)) {
+            const g = document.createRange(); g.setStart(nd, m.index); g.setEnd(nd, m.index + m[0].length);
+            if (new Set([...g.getClientRects()].filter((x) => x.width > 1).map((x) => Math.round(x.top))).size > 1) out.push(`a date broken across lines: "${m[0]}"`);
+          }
+        }
+        // a words table on a phone: each value's column name run in, on the value's own line, not a line of its own above it
+        if (narrowW) for (const td of doc.querySelectorAll(".ans-tbl.txt td")) {
+          const lab = td.querySelector(":scope > .ans-lab"); if (!lab || !shown(lab)) continue;
+          const after = [...td.childNodes].find((n) => n !== lab && n.textContent.trim());
+          if (!after) continue;
+          const g = document.createRange(); g.selectNodeContents(after);
+          const first = [...g.getClientRects()].find((x) => x.width > 1);
+          if (first && first.top >= lab.getBoundingClientRect().bottom - 2) out.push(`a words table's column name on a line of its own: "${lab.textContent}"`);
+        }
         // a chart of names: every name and its value drawn
         doc.querySelectorAll(".ans-chart").forEach((c) => {
           const want = named.find((x) => (c.querySelector("figcaption")?.textContent || "").startsWith(x.title));
@@ -346,6 +364,12 @@ try {
         for (let k = 0; k < figs.length; k += 2) if (!seen.some((v) => v === norm(figs[k]) || v === norm(figs[k + 1]))) out.push(`a table figure not drawn: "${figs[k + 1]}"`);
         return [...new Set(out)];
       }, { figs, caps, named, charts, links, type: current.checked.type, narrowW: width < 600 });
+      // the question bubble's save star stands beside the question's last word, never alone on a line
+      const starAlone = await p.evaluate(() => { const bub = [...document.querySelectorAll(".bub.me")].pop(), star = bub?.querySelector(".aif-save"); if (!bub || !star) return false;
+        const tw = document.createTreeWalker(bub, NodeFilter.SHOW_TEXT); let last = null; for (let n = tw.nextNode(); n; n = tw.nextNode()) if (n.textContent.trim() && !star.contains(n)) last = n;
+        if (!last) return false; const g = document.createRange(); g.selectNodeContents(last); const rs = [...g.getClientRects()].filter((x) => x.width > 1); if (!rs.length) return false;
+        return star.getBoundingClientRect().top >= rs[rs.length - 1].bottom - 2; });
+      if (starAlone) why.push("the question's save star on a line of its own");
       if (errs.length) why.push(...errs.map((e) => "page error: " + e));
       why.push(...lost);
       // every follow-up of the document is drawn as a chip (a request, "Explain … as a beginner.", as much as a question)

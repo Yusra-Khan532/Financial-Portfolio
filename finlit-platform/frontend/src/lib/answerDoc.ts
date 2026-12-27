@@ -35,14 +35,16 @@ export type Points = { kind: "points"; sources?: string[]; title: string; items:
 export type Side = { title: string; points: Line[]; emptyWhy?: Line };
 /** `claims`: true, every point opens with a short claim (bold); false, none is bold; unset, the page decides as one form for the whole block */
 export type TwoSides = { kind: "twosides"; sources?: string[]; title?: string; left: Side; right: Side; claims?: boolean };
-export type Definition = { kind: "definition"; sources?: string[]; term?: string; text: Line; formula?: Line; example?: Line; source?: string };
+export type Definition = { kind: "definition"; sources?: string[]; term?: string; text: Line; formula?: Line; example?: Line; source?: string; /** "Detailed" only */ detail?: boolean };
+/** One line saying a part of the answer is on a plan ("… is part of the Gold and Platinum plans"); no figure in it, just before the sources. */
+export type Plan = { kind: "plan"; sources?: string[]; plan: "gold" | "platinum"; text: Line };
 export type Timeline = { kind: "timeline"; sources?: string[]; title?: string; items: { date: string; what: Line; why?: Line; source: string }[] };
 export type Quote = { kind: "quote"; sources?: string[]; items: { text: string; speaker: string; source: string }[] };
 export type Watch = { kind: "watch"; sources?: string[]; title?: string; items: { measure: Line; why?: Line; date?: string }[] };
 export type Sources = { kind: "sources"; items: Source[] };
 export type Followups = { kind: "followups"; items: string[] };
 /** `sources`: the ids of all the sources a block rests on, in the list's order (none: FinLit's own explanation). */
-export type Block = (Verdict | Scope | NotHold | HowToRead | KeyFigures | Bridge | Table | Chart | Points | TwoSides | Definition | Timeline | Quote | Watch | Sources | Followups) & { sources?: string[] };
+export type Block = (Verdict | Scope | NotHold | HowToRead | KeyFigures | Bridge | Table | Chart | Points | TwoSides | Definition | Timeline | Quote | Watch | Sources | Followups | Plan) & { sources?: string[] };
 export type AnswerDoc = { v: number; type: string; subject: { kind: string; id?: string; name?: string }; cells: Record<string, Cell>; sources: Map<string, Source>; blocks: Block[];
   /** names that lead to a FinLit page where they appear in a table cell or a sentence ("Oil India" → /stocks/OIL) */ links: Map<string, string> };
 export type Checked = { doc: AnswerDoc | null; dropped: string[] };
@@ -257,7 +259,8 @@ function checkBlock(raw: unknown, cells: Record<string, Cell>, sources: Map<stri
       case "definition": {
         const text = L(b.text, 900);
         if (!text) return no("no words");
-        const d: Definition = { kind, term: TT(b.term, 80) || undefined, text, formula: opt(b.formula, 200), example: opt(b.example, 600), source: src(b.source) };
+        const d: Definition = { kind, term: TT(b.term, 80) || undefined, text, formula: opt(b.formula, 200), example: opt(b.example, 600), source: src(b.source),
+          ...(b.detail === true ? { detail: true } : {}) };
         return wordCount([d.text, d.formula, d.example].map((l) => lineText(l, cells)).join(" ")) > 120 ? no("over 120 words") : d;
       }
       case "timeline": {
@@ -287,7 +290,14 @@ function checkBlock(raw: unknown, cells: Record<string, Cell>, sources: Map<stri
       if (items.length < arr(b.items).length) why(`followups: ${arr(b.items).length - items.length} question(s) left out`);
         return items.length >= 2 ? { kind, items } : no("fewer than 2 questions");
       }
-      default: return undefined;                                            // a kind this page doesn't know: drawn as nothing, by the contract
+      case "plan": {
+        const text = L(b.text, 300);
+        if (!text || (b.plan !== "gold" && b.plan !== "platinum")) return no("a plan line needs its plan and words");
+        if (text.some((r) => "cell" in r)) return no("a plan line holds no figure");
+        return { kind, plan: b.plan, text };
+      }
+      // a kind this page doesn't know: drawn as nothing, by the contract, but never silently (the guard test and the drawn check name it)
+      default: why(`${kind || "a block"}: a kind this page doesn't draw`); return undefined;
     }
   })();
   if (res && badName) return no("a title or name names a figure the document doesn't hold");
@@ -324,7 +334,7 @@ function checkAll(raw: unknown, dropped: string[]): Checked {
   for (const raw of d.blocks.slice(0, 24)) {
     const b = checkBlock(raw, cells, sources, why);
     if (!b) continue;
-    if (["verdict", "scope", "sources", "keyfigures", "followups"].includes(b.kind) && blocks.some((x) => x.kind === b.kind)) { why(`${b.kind}: twice`); continue; }
+    if (["verdict", "scope", "sources", "keyfigures", "followups", "plan"].includes(b.kind) && blocks.some((x) => x.kind === b.kind)) { why(`${b.kind}: twice`); continue; }
     blocks.push(b);
   }
   if (blocks[0]?.kind !== "verdict") return { doc: null, dropped: [...dropped, "the verdict is not first"] };
@@ -372,6 +382,7 @@ export function docText(doc: AnswerDoc): string {
     switch (b.kind) {
       case "verdict": case "scope": case "nothold": out.push(T(b.text)); break;
       case "howtoread": out.push([b.title, T(b.text)].filter(Boolean).join("\n")); break;
+      case "plan": out.push(T(b.text)); break;
       case "bridge": out.push([b.title, ...b.items.map((i) => `${i.name}: ${c[i.cell].display}`), `${b.total.name}: ${c[b.total.cell].display}`].join("\n")); break;
       case "keyfigures": out.push(b.items.map((i) => `${i.name}: ${c[i.cell].display}${i.change ? ` (${c[i.change].display})` : ""}${i.says ? `, ${T(i.says)}` : ""}`).join("\n")); break;
       case "table": out.push([b.title, b.columns.map((x) => x.label).join(" | "), ...b.rows.map((r) => b.columns.map((x) => cellT(r.cells[x.key])).join(" | ")), T(b.note)].filter(Boolean).join("\n")); break;
