@@ -33,7 +33,7 @@ import datetime as _dt
 from datetime import datetime
 from typing import Any, Awaitable, Callable, Dict, List, Optional, Sequence, Tuple
 
-from .faqlead import CLOSEST_QUESTION, straight as _faqlead_straight     # the one FAQ framing rule (WRITER, #2836)
+from .faqlead import CLOSEST_QUESTION, answer_line, straight as _faqlead_straight     # the one FAQ framing rule (WRITER, #2836)
 
 log = logging.getLogger("finlit.ask.ladder")
 
@@ -414,7 +414,8 @@ def piece_text(p: Dict[str, Any], question: str = "") -> str:
             # question asked never leads as if it were: it opens with the closest-question sentence, faqlead's words, so the member sees
             # which question is answered ("Is my bank deposit insured, and up to how much?" ← "How much of my bank deposit is insured in India?")
             if is_asked(question, heading) or faq_reached(question, heading, p.get("link")):
-                return f"{CLOSEST_QUESTION.format(ask=heading)} {bare}"
+                said = (answer_line(bare, heading) or bare).rstrip()  # the coordinator (27 Dec 2026): line one is the answer, which question
+                return f"{said}{'' if said.endswith(('.', '?', '!')) else '.'} {CLOSEST_QUESTION.format(ask=heading)}"   # it answers after it
     return bare
 
 
@@ -4462,6 +4463,7 @@ def faq_lead_lines(lines: Sequence[str], question: str) -> Tuple[List[str], List
             out.append(line)
             facts_before = facts_before or (line.startswith("- ") and not line.rstrip().endswith(":"))
             continue
+        line = _framed_first(line)                        # a reached FAQ's answer-first line (piece_text) is judged as its pair, framed once
         cut = _cite_at(line)
         cite = line[cut:]
         source = cite.strip().lstrip("(").rstrip(".").rstrip(")").split(" · ")[0].split(", finlitventures")[0].strip()

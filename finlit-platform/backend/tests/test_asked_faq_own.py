@@ -72,10 +72,11 @@ def test_the_word_gate_keeps_a_faq_asked_by_one_clause():
 
 
 def test_a_reached_faq_that_is_not_the_question_never_leads_as_if_it_were():
-    # the coordinator, 27 Dec 2026: reached (a clause of the question, or nearly its words) is not asked; such a FAQ opens with faqlead's
-    # closest-question sentence, and only the question asked, word for word, is led by its heading in bold
-    closest = 'The closest question FinLit answers is: "'
-    assert ladder.piece_text(GOLD, GOLD_Q) == f'{closest}{GOLD_H}" {GOLD["text"]}'
+    # the coordinator, 27 Dec 2026: reached (a clause of the question, or nearly its words) is not asked; such a FAQ opens with its answer
+    # and says which question it answers after it (faqlead's ANSWERED_AS, the scope position); only the question asked, word for word, is
+    # led by its heading in bold
+    from finlit.ask.faqlead import ANSWERED_AS
+    assert ladder.piece_text(GOLD, GOLD_Q) == f"**{GOLD_H}** {GOLD['text']}"      # CMD-12's FAQ asks a part of it in other words (09:02, 1a)
     assert ladder.piece_text(GOLD, GOLD_H.upper()) == f"**{GOLD_H}** {GOLD['text']}"          # the question itself, case aside
     assert ladder.piece_text(GOLD, "What is the GST on gold jewellery?") == GOLD["text"]      # not reached: its own lead stays
     for q, h in (("Is my bank deposit insured, and up to how much?", "How much of my bank deposit is insured in India?"),          # BNK-16
@@ -84,9 +85,9 @@ def test_a_reached_faq_that_is_not_the_question_never_leads_as_if_it_were():
                  ("What were the highlights of Tata Motors' latest quarterly results?",
                   "What were the highlights of Tata Motors Passenger Vehicles' latest quarterly results?")):
         line = ladder.piece_text({"heading": h, "section": "Questions people ask", "text": "Up to ₹5 lakh per depositor per bank."}, q)
-        assert line.startswith(f'{closest}{h}" Up to') and "**" not in line, q
+        assert line == f"Up to ₹5 lakh per depositor per bank. {ANSWERED_AS.format(ask=h)}" and "**" not in line, q
         assert not ladder.faq_is_the_question(q, h)
-    assert ladder.CLOSEST_QUESTION == 'The closest question FinLit answers is: "{ask}"'      # faqlead's words, one sentence for both
+    assert ladder.CLOSEST_QUESTION == ANSWERED_AS == 'FinLit answers this as: "{ask}"'      # faqlead's words, one sentence for both
 
 
 def test_the_question_asked_is_faqleads_straight_without_another_name():
