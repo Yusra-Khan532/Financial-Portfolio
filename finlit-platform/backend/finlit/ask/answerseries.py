@@ -219,6 +219,10 @@ def _macro(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     was = f"{moved(v, pv)} {old} in {label(pd, freq)}" + (f" and {moved(v, year[1])} {ago} a year earlier" if year else "")
     if year and moved(v, pv) == moved(v, year[1]) and v != pv:
         was = f"{moved(v, pv)} {old} in {label(pd, freq)} and {ago} a year earlier"
+    if year and v == year[1]:                              # the same figure is not said twice
+        was = f"the same as in {label(pd, freq)} and a year earlier" if v == pv else f"{moved(v, pv)} {old} in {label(pd, freq)} and the same as a year earlier"
+    elif v == pv:
+        was = f"the same as in {label(pd, freq)}" + (f" and {moved(v, year[1])} {ago} a year earlier" if year else "")
     if key in ("gdp", "iip"):
         said = ("shrank" if key == "gdp" else "fell") if v < 0 else "grew"
         if v < 0:
@@ -237,7 +241,7 @@ def _macro(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         if key == "gdp":
             text += " FinLit doesn't hold what drove it."
     elif key == "fx_reserves":
-        text = f"India's foreign exchange reserves were US${{now}} billion on {day(d)}, {moved(v, pv)} US${{prev}} billion on {day(pd)}" + (f" and {moved(v, year[1])} US${{year}} billion a year earlier." if year else ".")
+        text = f"India's foreign exchange reserves were US${{now}} billion on {day(d)}, {moved(v, pv)} US${{prev}} billion on {day(pd)}" + (f" and {moved(v, year[1])} US${{year}} billion a year earlier" if year else "") + "; FinLit can't say how many months of imports they cover."
     else:
         text = f"{a['say']} was {s.words('now', v, label(d, freq))} in {label(d, freq)}, {was}."
     parts = []
