@@ -53,7 +53,7 @@ _PHRASES = sorted(((p, k) for k, ps in MEASURE_WORDS.items() for p in ps), key=l
 # a measure word followed by one of these names another, finer measure ("sales growth", "same-store sales", "revenue per room"): no contradiction
 _FINER_AFTER = re.compile(r"^[ -](?:growth|volume|volumes|mix|per\b|realisation|realization|share|ratio|run-rate|guidance|target|margin|yield|"
                           r"of (?:the )?(?:segment|division|business|unit))", re.I)
-_FINER_BEFORE = re.compile(r"(?:same[- ]store|like[- ]for[- ]like|segment|export|exports|domestic|retail|branded|volume|segmental|digital|online|"
+_FINER_BEFORE = re.compile(r"(?:days of|months of|weeks of|times|% of|per ?cent of|share of|ratio of|multiple of|same[- ]store|like[- ]for[- ]like|segment|export|exports|domestic|retail|branded|volume|segmental|digital|online|"
                            r"[A-Z][a-z]+ (?:division|segment)|its \w+ business)[ -]$", re.I)
 
 UP = re.compile(r"\b(?:ros[e]|rises?|rising|risen|grew|grow(?:s|ing|n)?|increas\w*|up|higher|climb\w*|jump\w*|improv\w*|expand\w*|gain\w*|"
@@ -78,7 +78,11 @@ MULTIPLES = {"double": 2.0, "doubled": 2.0, "twice": 2.0, "two times": 2.0, "tri
              "four times": 4.0, "quadrupled": 4.0, "halved": 0.5}
 _FRACTION = re.compile(r"\b(" + "|".join(sorted(map(re.escape, FRACTIONS), key=len, reverse=True)) + r")\b(?! percentage)", re.I)
 _MULTIPLE = re.compile(r"\b(" + "|".join(sorted(map(re.escape, MULTIPLES), key=len, reverse=True)) + r")\b(?![- ](?:stack|digit|decker|edged|check))", re.I)
-NEGATION = re.compile(r"\b(?:not|no|never|neither|nor|without|n't)\b", re.I)
+NEGATION = re.compile(r"\b(?:not|no|never|neither|nor|without|n't|as against|rather than|instead of|unlike|other than|as opposed to)\b", re.I)
+# a line that defines a measure or says how to read one (the coordinator, 27 Dec 2026): it must cite its Glossary or Learn sentence
+DEFINES = re.compile(r"^(?!(?:here|there|this|that|it|these|those|what|which|who|so|now|below|above)\b)(?:an? |the )?[A-Za-z][\w /&+()'-]{1,60}? (?:is|are|means|measures|refers to|is defined as|is worked out as|"
+                     r"is calculated as|is the share|tells|shows how)\b|\b(?:a higher|a lower|a rising|a falling|higher|lower)\b[^.;]{0,60}\b"
+                     r"(?:means|signals|suggests|indicates|shows|tells)\b", re.I)
 SAID_BY = re.compile(r"\b(?:said|says|told|added|stated|noted|explained|according to)\b", re.I)
 EVENT = re.compile(r"\b(?:announc\w*|approv\w*|acquir\w*|launch\w*|sign\w*|won|commission\w*|appoint\w*|resign\w*|declar\w*|merg\w*|bought|sold|"
                    r"opened|closed|raised|issued|completed|filed|received|awarded|entered|exited|recommend\w*)\b", re.I)
@@ -91,12 +95,30 @@ decreased declined higher lower up down nearly almost about around roughly close
 per points percentage rs inr""".split())
 
 
+# irregular forms and the plainest synonyms, so a sentence said in other everyday words is still the same sentence
+IRREGULAR = {"bought": "buy", "sold": "sell", "sale": "sell", "sales": "sell", "took": "take", "taken": "take", "rose": "rise", "risen": "rise",
+             "fell": "fall", "fallen": "fall", "grew": "grow", "grown": "grow", "won": "win", "paid": "pay", "made": "make", "began": "begin",
+             "begun": "begin", "kept": "keep", "led": "lead", "met": "meet", "spent": "spend", "built": "build", "held": "hold", "gave": "give",
+             "given": "give", "saw": "see", "seen": "see", "cut": "cut", "raise": "increas", "raised": "increas", "raises": "increas", "hike": "increas",
+             "hiked": "increas", "again": "further", "purchase": "buy", "purchased": "buy", "firm": "company", "firms": "company"}
+
+
 def stem(w: str) -> str:
     w = w.lower().strip("'’").removesuffix("'s").removesuffix("’s")
-    for suf in ("ations", "ation", "ments", "ment", "ings", "ing", "ies", "ied", "ed", "es", "ly", "s"):
+    if w in IRREGULAR:
+        return IRREGULAR[w]
+    if w.endswith("ies") and len(w) > 4:
+        w = w[:-3] + "y"
+    elif w.endswith("s") and not w.endswith("ss") and len(w) > 3:
+        w = w[:-1]
+    for suf in ("ation", "ment", "ing", "ied", "ed", "ly"):
         if w.endswith(suf) and len(w) - len(suf) >= 3:
-            w = w[: -len(suf)] + ("y" if suf in ("ies", "ied") else "")
+            w = w[: -len(suf)] + ("y" if suf == "ied" else "")
             break
+    if len(w) > 3 and w.endswith("e"):
+        w = w[:-1]
+    if len(w) > 3 and w[-1] == w[-2] and w[-1] not in "aeiouls":       # "slipped" -> "slip"
+        w = w[:-1]
     return w[:7]
 
 
@@ -153,6 +175,12 @@ def _period_fits(stated: Set[Tuple[str, int, int]], held: Set[Tuple[str, int, in
 
 
 # ------------------------------------------------------------------------------------------------ the cells a line names
+# an id's own word for a standard measure ("ebitda", "pat", "sales")
+ID_WORDS = {"revenue": "rev", "sales": "rev", "turnover": "rev", "ebitda": "op", "ebit": "op", "pat": "np", "netprofit": "np", "profit": "np",
+            "ebitdam": "opm", "ebitdamargin": "opm", "opmargin": "opm", "pbt": "pbt", "borrowings": "debt", "interest": "fin", "finance": "fin",
+            "depreciation": "dep"}
+
+
 def measure_of(cid: str, f: Dict[str, Any], facts: Dict[str, Dict[str, Any]]) -> str:
     """The standard measure a cell is about ("np", "rev", ...), or "" for one the table does not know; a worked-out cell is its first input's
     (a margin, "share", is its own measure only when its id says so)."""
@@ -160,6 +188,9 @@ def measure_of(cid: str, f: Dict[str, Any], facts: Dict[str, Dict[str, Any]]) ->
     for t in toks:
         if t in MEASURE_WORDS:
             return t
+    for t in toks:
+        if t in ID_WORDS:
+            return ID_WORDS[t]
     d = f.get("derived") or {}
     if d.get("op") in CHANGE_OPS and d.get("inputs") and d["inputs"][0] in facts and d["inputs"][0] != cid:
         return measure_of(d["inputs"][0], facts[d["inputs"][0]], facts)
@@ -167,9 +198,14 @@ def measure_of(cid: str, f: Dict[str, Any], facts: Dict[str, Dict[str, Any]]) ->
     return next((t for t in re.split(r"[._]", m) if t in MEASURE_WORDS), "")
 
 
-def is_change(f: Dict[str, Any]) -> bool:
+_RATE_ID = re.compile(r"(?:^|[._])(?:\w*gr|\w*growth|yoy|qoq|chg|change|\w*cagr)(?:$|[._])")
+
+
+def is_change(f: Dict[str, Any], cid: str = "") -> bool:
+    """A change: worked out from two figures, in percentage points, signed, or a percentage whose own id names it a growth rate ("volgr")."""
     d = f.get("derived") or {}
-    return d.get("op") in CHANGE_OPS or f.get("unit") in ("pp", "pp2") or bool(f.get("signed"))
+    return (d.get("op") in CHANGE_OPS or f.get("unit") in ("pp", "pp2") or bool(f.get("signed"))
+            or (f.get("unit") in ("pct", "pct2") and bool(_RATE_ID.search(cid.lower()))))
 
 
 def direction_of(cid: str, facts: Dict[str, Dict[str, Any]]) -> Optional[int]:
@@ -397,7 +433,7 @@ class Checker:
 
     def _level_change_check(self, line: Line, cid: str, f: Dict[str, Any], lead: str) -> None:
         tail = lead[-40:]
-        chg = is_change(f)
+        chg = is_change(f, cid)
         if re.search(r"\bby\s*(?:about |around |nearly |almost |some |roughly )?$", tail, re.I) and not chg and f.get("unit") not in ("count", "days"):
             line.faults.append(f"{{{cid}}}: said as a change (\"by\"), but it is a level")
         elif re.search(r"\b(?:to|at|stood at|was|were|of)\s*(?:about |around |nearly |almost |some |roughly )?$", tail, re.I) and chg:
@@ -508,8 +544,26 @@ class Checker:
             if bool(NEGATION.search(plain)) != bool(any(NEGATION.search(c["text"]) for c in cited)):
                 line.faults.append("says the opposite of the cited sentence (a not, no or never)")
         elif not line.refs and not line.attached:
-            if self.companies_named(plain) or SAID_BY.search(plain) or EVENT.search(plain) or periods_in(plain):
+            if DEFINES.search(plain) and not self.companies_named(plain) and not SAID_BY.search(plain):
+                own = self.glossary_sentence(plain)
+                if own:
+                    line.cites.append(own)          # the Glossary's own sentence, or it but for filler words: its badge, not a cut
+                else:
+                    line.faults.append("a definition with no Glossary or Learn sentence cited")
+            elif self.companies_named(plain) or SAID_BY.search(plain) or EVENT.search(plain) or periods_in(plain):
                 line.faults.append("a claim with no sentence cited")
+
+    def glossary_sentence(self, plain: str) -> Optional[str]:
+        """The id of FinLit's own sentence (a Glossary or Learn line) that this uncited line is, but for filler words; None when there is none."""
+        mine = [w for w in dict.fromkeys(words(plain)) if w not in SOFT_STEMS]
+        for eid, e in self.evidence.items():
+            if e.get("kind") != "finlit":
+                continue
+            theirs = [w for w in dict.fromkeys(words(e["text"])) if w not in SOFT_STEMS]
+            if mine and set(mine) <= set(theirs) and len(set(theirs) - set(mine)) <= 1 and \
+                    bool(NEGATION.search(plain)) == bool(NEGATION.search(e["text"])):
+                return eid
+        return None
 
     def _name_stems(self) -> Set[str]:
         return {w for ns in self.names.values() for n in ns for w in words(n)} | {s.lower()[:7] for s in self.names}

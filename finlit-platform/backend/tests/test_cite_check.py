@@ -55,7 +55,7 @@ RIGHT = [
     "Managing director Ravi Sahu said orders from power utilities were the highest in the company's history [e2].",
     "The board approved a new plant at Cuttack [e3].",
     "Wire volume is the length of wire sold in the period, in thousand kilometres [e4].",
-    "A higher net margin means more of each rupee of sales is kept as profit.",
+    "Here is how the two quarters compare.",
     "Sales were 2,410 crore in the quarter.",                                       # typed: exactly one cell holds it
     "Consolidated net profit was {kalcab.np.q2fy27}.",
 ]
@@ -76,6 +76,8 @@ WRONG = [
     ("Sales were 2,500 crore in the quarter.", "no held figure fits"),
     ("Kalinga Cables won a large order from a railway company.", "a claim with no sentence cited"),
     ("Net profit was {kalcab.np.q3fy27}.", "no such figure"),
+    ("A higher net margin means more of each rupee of sales is kept as profit.", "a definition with no Glossary or Learn sentence cited"),
+    ("Wire volume is the weight of copper bought in the period.", "a definition with no Glossary or Learn sentence cited"),
     ("Net profit was nearly double the year before's {kalcab.np.q2fy26} at {kalcab.np.q2fy27}.", "not 2.00"),
     ("Managing director Ravi Sahu said orders from power utilities were not the highest in the company's history [e2].", "the opposite"),
 ]
@@ -126,3 +128,8 @@ def test_a_private_document_holds_nothing_to_cite():
 def test_how_often_figures_were_typed_and_could_not_be_attached():
     got = C.check_lines(_doc(), [RIGHT[0], "Sales were 2,500 crore in the quarter.", "Sales were 2,410 crore in the quarter."], NAMES)
     assert C.uncited_share(got) == pytest.approx(1 / 3)
+
+
+def test_an_uncited_definition_that_is_the_glossary_sentence_gets_its_badge_not_a_cut():
+    line = C.check_lines(_doc(), ["Wire volume is the length of wire sold in the period, in thousand kilometres."], NAMES)[0]
+    assert line.faults == [] and line.cites == ["e4"]
