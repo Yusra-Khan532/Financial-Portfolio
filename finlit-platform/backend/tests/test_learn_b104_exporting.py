@@ -56,13 +56,17 @@ def test_the_iec_answer_is_the_dgfts_own_requirements_and_says_what_finlit_does_
 
 def test_rodtep_is_listed_by_tariff_item_and_drawback_and_duty_are_said_to_be_not_held():
     assert "Appendix 4R" in WHOLE and "Appendix 4RE" in WHOLE and "1 May 2026" in WHOLE
-    # the coordinator's review: 31 Mar 2026 is past, so the answer's first line says it is the last extension held, and that the
-    # notification setting the present end date has not been found; no later date without a held text
+    # the coordinator's review: line one answers the question (how the rate is listed, and that FinLit lacks the drawback schedule);
+    # line two dates it: 31 Mar 2026 is past, so it is the last extension held, and the notification setting the present end date has
+    # not been found; no later date without a held text
     rod = next(x["a"] for x in DOC["ai_answers"] if x["q"].startswith("Which export incentives"))
-    assert answers_first(rod).startswith("The last extension of RoDTEP (Remission of Duties and Taxes on Exported Products) that FinLit holds ran to 31 Mar 2026")
-    assert "FinLit hasn't found the notification that sets the present end date" in answers_first(rod)
+    first, second = answers.sentences(rod)[:2]
+    assert first.startswith("Under RoDTEP (Remission of Duties and Taxes on Exported Products) the rate for a product is listed against its tariff item")
+    assert "Appendix 4R" in first and "Appendix 4RE" in first
+    assert "duty drawback has its own schedule, which FinLit doesn't have" in first
+    assert second.startswith("The last extension of RoDTEP that FinLit holds ran to 31 Mar 2026")
+    assert "FinLit hasn't found the notification that sets the present end date" in second
     assert not re.search(r"\b20(2[7-9])\b|31 Mar(ch)? 2027", WHOLE)
-    assert "FinLit does not have the duty drawback schedule" in WHOLE
     assert "FinLit does not have the tariff schedule or any product's duty rate" in WHOLE
 
 
