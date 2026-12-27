@@ -112,3 +112,9 @@ async def test_an_industry_line_naming_its_makers_or_an_agency_sharing_a_symbol_
 def test_without_names_takes_out_only_the_names():
     assert ladder.without_names("Vega Holidays runs four parks on holiday weekends", ["vega holidays"]) == "runs four parks on holiday weekends"
     assert ladder.without_names("The BLS counts jobs", ["BLS"]) == "the counts jobs"
+
+
+async def test_a_question_asking_which_companies_keeps_their_lines(switch):
+    line = "- Vega Glass is the largest of the listed glass makers by market value. (FinLit Learn: Glass › Peers · 18 Dec 2026, finlitventures.com/learn/x#p)"
+    got, gone = await ladder.company_line_lead(GW([]), ["From FinLit Learn:", line], "Which glass companies gained market share?", 0.0)
+    assert gone == [] and got == ["From FinLit Learn:", line]

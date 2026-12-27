@@ -4574,6 +4574,9 @@ async def company_faq_lead(gw: Any, lines: Sequence[str], question: str, until: 
     return bool(theirs) and not ours
 
 
+_ASKS_COMPANIES = re.compile(r"\b(?:compan(?:y|ies)|stocks|firms|makers|players|leaders|lenders|banks|insurers|who)\b", re.I)
+
+
 async def company_line_lead(gw: Any, lines: Sequence[str], question: str, until: float) -> Tuple[List[str], List[str]]:
     """A line about a company never leads a question that names none (the coordinator, 27 Dec 2026: "holiday" is not Wonderla Holidays): the
     line that would lead goes while it names a listed company (companies.named_in, the finder's own rule: the full name or the symbol) and
@@ -4582,8 +4585,8 @@ async def company_line_lead(gw: Any, lines: Sequence[str], question: str, until:
     the name and stands. An unreadable company list keeps the lines. Returns (lines, taken out)."""
     out = list(lines)
     gone: List[str] = []
-    if gw is None:
-        return out, gone
+    if gw is None or _ASKS_COMPANIES.search(question or ""):
+        return out, gone                                  # a question that asks which companies: their lines are the answer (M6-28)
     from .asksubject import speaks_of_question, subject
     subj = subject(question)
     if not subj:
