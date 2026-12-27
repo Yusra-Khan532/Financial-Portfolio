@@ -234,7 +234,11 @@ async def value_card(gw: Any, question: str, page_symbol: Optional[str] = None) 
     else:
         return None
     from . import cards
-    stock = await gw.json(f"/api/stocks/{sym}", subject=f"The company {sym}")
+    from .tools import ToolError
+    try:
+        stock = await gw.json(f"/api/stocks/{sym}", subject=f"The company {sym}")
+    except ToolError:          # read only for the display name: a summary that cannot be read never sinks the card; the symbol stands in
+        stock = None
     name = ((stock or {}).get("profile") or {}).get("name") or sym
     pages = [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}]
     q = norm(question)

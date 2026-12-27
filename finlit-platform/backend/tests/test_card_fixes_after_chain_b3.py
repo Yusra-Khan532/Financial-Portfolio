@@ -35,3 +35,24 @@ async def test_a_basis_not_held_for_the_named_company_gives_the_glossarys_card(h
     card = await B.basis_card(_gw(**held), "Explain the difference between standalone and consolidated results, using Tata Steel as the example.")
     assert card and card["kind"] == "define"
     assert card["text"].startswith("Consolidated and standalone results: Standalone results cover only the listed company itself.")
+
+
+async def test_the_value_card_survives_a_company_summary_that_cannot_be_read():
+    # the local run of the 35 on the live data pack (row 03): the summary is read only for the company's display name, and a read that fails
+    # must never sink the card while the P/E is held; the symbol stands in for the name
+    from finlit.ask import companies, valuecards as V
+    from test_value_valuation_m9q3 import gw as full_gw
+    companies._cache.update(at=0.0, names=[], symbols=set())
+    g = full_gw()
+    real_json = g.json
+
+    async def no_summary(path, params=None, **kw):
+        if path == "/api/stocks/ASIANPAINT":
+            from finlit.ask.tools import ToolError
+            raise ToolError("not stored")
+        return await real_json(path, params, **kw)
+    g.json = no_summary
+    c = await V.value_card(g, "Is Asian Paints expensive right now compared with its own history and its peers?")
+    assert c and c["text"].splitlines()[0].startswith("ASIANPAINT (ASIANPAINT): its P/E against its own past and its peers")
+    assert any(l.startswith("- P/E now: 70.00× (TTM)") for l in c["text"].splitlines())
+    companies._cache.update(at=0.0, names=[], symbols=set())
