@@ -893,9 +893,39 @@ STRICT_WORDS = re.compile(r"\b(?:fraud\w*|investigat\w*|prob(?:e|ed|es|ing)|raid
 CAUSE_WORDS = re.compile(r"\b(?:because|due to|owing to|on the back of|driven by|as a result|thanks to|helped by|led by|hurt by|dragged by|weighed "
                          r"(?:down )?by|amid|on account of|caused|reason|reasons|after (?:the|it|its|a)|since (?:the|it|its)|following (?:the|a)|"
                          r"as (?:\w+ ){0,3}(?:\w+ed|fell|rose|grew|cut|won|lost|sold|paid|shrank|slid))\b", re.I)
+# The coordinator (27 Dec 2026): a sentence that joins two true facts with because / so / led to / despite needs one evidence sentence that joins
+# them itself. JOIN_WORDS are the joins beyond CAUSE_WORDS; a joined claim is strict and its evidence sentence must carry a join of its own.
+JOIN_WORDS = re.compile(r"(?:[,;]\s?so\b|\bled to\b|\blead to\b|\bleading to\b|\bresulted in\b|\bresulting in\b|\bdespite\b|\bin spite of\b|\bhence\b|"
+                        r"\btherefore\b|\bthus\b|\bwhich is why\b|\bthat is why\b|\bthis is why\b|\bpushed (?:up|down)\b|\blifted\b|\bdragged\b)", re.I)
+
+
+def joins(text: str) -> bool:
+    """A cause word, or a join between two facts: the words on each side of the join state a measure or a figure ("deposits grew 12%, so net
+    interest income rose", not "FinLit's figures are already adjusted, so they are used as they are"). Pure."""
+    t = text or ""
+    if CAUSE_WORDS.search(t):
+        return True
+    for m in JOIN_WORDS.finditer(t):
+        a, b = t[:m.start()], t[m.end():]
+        if all(LEX.search(x) or figcheck.figures_in(x) for x in (a, b)):
+            return True
+    return False
+
+
+# The coordinator (27 Dec 2026): "you mentioned X" repeats the member's figure only as theirs, never beside a FinLit source
+FINLIT_SOURCE = re.compile(r"\b(?:FinLit's|according to FinLit|FinLit (?:shows|says|reads|holds|has)|filings? show|the (?:card|filing|report|presentation|"
+                           r"transcript) (?:shows|says|confirms))\b", re.I)
+
+
 KEY_WORDS = re.compile(r"\b(?:largest|biggest|top|leading|leader|first|only|second|third|fastest|highest|lowest|best|worst|number one|no\. 1|"
                        r"rated|rating\w*|upgrad\w*|downgrad\w*|AAA|AA[+-]?|A[+-]|outlook|CRISIL|ICRA|CARE|Fitch|Moody's|S&P|too|also|than|unlike|"
                        r"similar|peers?|rivals?|competitors?|industry|sector|never|no|not|none|zero|nil|without|all|every|record|ever)\b", re.I)
+# The coordinator (27 Dec 2026, #404): a judgement nobody measured ("on firm footing", "the soft spot", "asks a lot") is not added to what FinLit
+# read: a judging word is a key word, so the evidence sentence must carry it too
+JUDGE_WORDS = re.compile(r"\b(?:firm|footing|solid|robust|healthy|strong|stronger|strength|weak|weaker|weakness|soft|bright|sound|resilient|impressive|"
+                         r"disappointing|stellar|poor|excellent|good|bad|concerning|worrying|comfortable|stretched|rich|expensive|cheap|attractive|"
+                         r"risky|safe|stable|volatile|calm|calmly|modest|lot|soft spot|shine|shines|stands? out|lags?|lagging|struggl\w*|thriv\w*)\b",
+                         re.I)
 NEGATION = re.compile(r"\b(?:no|not|never|none|nil|zero|without|n't|nothing|neither|nor)\b", re.I)
 OPPOSITES = [("rise", "fall"), ("grow", "shrink"), ("increas", "decreas"), ("improv", "worsen"), ("improv", "deterior"), ("higher", "lower"),
              ("up", "down"), ("gain", "loss"), ("profit", "loss"), ("strong", "weak"), ("expand", "contrac"), ("upgrad", "downgrad"),
@@ -938,7 +968,7 @@ firm's it's how where who whom whose when today yesterday month's figure's per-s
 
 
 def content(s: str) -> Set[str]:
-    s = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", s or "")          # "finlitPrism" is two words
+    s = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", re.sub(r"FinLit", "Finlit", s or ""))          # "finlitPrism" is two words; "FinLit" one
     return {stem(w) for w in re.findall(r"[A-Za-z][A-Za-z0-9'’&-]{1,}", s) if len(w) >= 3 and w.lower() not in STOP and w.lower() not in
             {"the", "and", "for", "its", "has", "had", "was", "are", "were", "but", "not", "you", "our", "who", "all", "any", "can", "may"}}
 
@@ -985,20 +1015,22 @@ def key_names(sentence: str) -> Set[str]:
     return keys
 
 
-def supported(claim_words: Set[str], keys: Set[str], sents: Sequence[Tuple[str, str]], owners: Set[str], strict: bool, claim: str) -> bool:
+def supported(claim_words: Set[str], keys: Set[str], sents: Sequence[Tuple[str, str]], owners: Set[str], strict: bool, claim: str,
+              must_find: bool = False) -> bool:
     """One evidence sentence (of the claim's company, when it is known) holds the claim: every word when strict, else at least 60% of them and
     every key word; and no opposite (a negation on one side only, or the opposite word). Pure."""
-    if not claim_words:
+    if not claim_words and not must_find:
         return True
     neg = bool(NEGATION.search(claim))
     for owner, sent in sents:
         if owners and owner and owner not in owners and owner != "#notes":
             continue
         words = content(sent)
+        raw = set(re.findall(r"[a-z0-9]+(?:\.\s?\d)?", sent.lower()))        # key words content() leaves out ("no", "no. 1")
         got = claim_words & words
         if strict and got != claim_words:
             continue
-        if not strict and (len(got) < 0.6 * len(claim_words) or not keys <= words):
+        if not strict and (len(got) < 0.6 * len(claim_words) or not keys <= words | raw):
             continue
         if neg != bool(NEGATION.search(sent)):
             continue
@@ -1252,6 +1284,8 @@ class Checker:
         you = bool(YOU_SAID.search(s))
         if is_advice(s):
             return ["advice"], ["advice"]
+        if you and (CITE.search(s) or FINLIT_SOURCE.search(FINLIT_ABSENT.sub(" ", YOU_SAID.sub(" ", s)))):
+            return ["claim"], ["the member's words beside a FinLit source: they may be repeated only as the member's own"]
         owners, unknown = self.owners_in(s)
         if unknown:
             out.append("claim " + unknown[0])
@@ -1346,16 +1380,22 @@ class Checker:
             if not (SOURCE_WORD.search(s) and dated and all(dated) and self.ev.supports(s)):
                 out.append("forecast")
         figs_or_dates = bool(ms or facs)
-        strict = bool(people or STRICT_WORDS.search(s) or CAUSE_WORDS.search(s))
+        joined = joins(s)
+        strict = bool(people or STRICT_WORDS.search(s) or joined)
         drop = [(m.start, m.start + len(m.text)) for m in ms]
         al = [a for o in (owners | set(self.aliases)) for a in self.aliases.get(o, ())]
         stripped = _strip_names(s, al)
-        words = residual(stripped, measures=figs_or_dates) if figs_or_dates else claim_words(stripped)
+        words = residual(stripped, measures=figs_or_dates and not joined) if figs_or_dates else claim_words(stripped)
+        # a joined claim: both sides' measures must be in the one evidence sentence that joins them
         sents = self.sents + (self.member_sents if you else [])
         sents = sents + [(f.owner, f.label) for f in bound if f.label]     # a structured read's own names for its figures ("finlit prism score")
         from_text = [f.text for f in bound if f.text]
         if words and from_text and len(from_text) == len(bound):
-            sents = [(f.owner, f.text) for f in bound if f.text]   # a figure sentence's own words: from the lines its figures came from
+            # a figure sentence's own words: from the lines its figures came from (every line that holds the same figure of the same company:
+            # two of FinLit's notes may both say "400 days")
+            same = {(f.owner, abs(f.value), f.unit) for f in bound}
+            sents = list(dict.fromkeys((f.owner, f.text) for f in self.facts + self.member_facts * you
+                                       if f.text and (f.owner, abs(f.value), f.unit) in same))
         if not out:
             if heading and not strict and not figs_or_dates:
                 pass
@@ -1367,8 +1407,10 @@ class Checker:
                 pass
             elif not figs_or_dates and self.general(s, owners_named=bool(self.owners_in(s)[0]) or bool(unknown), people=people):
                 pass
-            elif words and not supported(words, {stem(w) for w in KEY_WORDS.findall(stripped)} | (set() if figs_or_dates else key_names(stripped)), sents,
-                                         owners - {"#notes"} if owners else set(), strict, s):
+            elif (words or joined) and not supported(words, {stem(w) for w in KEY_WORDS.findall(stripped) + JUDGE_WORDS.findall(stripped)} |
+                                                     (set() if figs_or_dates else key_names(stripped)),
+                                                     [x for x in sents if joins(x[1])] if joined else sents, owners - {"#notes"} if owners else set(), strict, s,
+                                                     must_find=joined):
                 out.append("claim")
                 why.append("no sentence FinLit read says this" + (" (a person, a legal matter or a cause: every word must be there)" if strict else ""))
         if not out:
@@ -1545,7 +1587,7 @@ class Answer:
         self.header = []
         mark, body = _mark(raw)
         if not self.lead_seen and not mark and shape._FILLER.match(s) and not figcheck.figures_in(s):
-            return None                                # an opening filler line ("Sure, here is the answer:"): shape.tidy drops it; no claim, no cut
+            return raw                                 # an opening filler line ("Sure, here is the answer:"): no claim; shape.tidy drops it under v2
         if BOLD_LINE.match(body):
             bad, why = self.ck.sentence(body.strip().strip("*: "), heading=True)
             if bad:

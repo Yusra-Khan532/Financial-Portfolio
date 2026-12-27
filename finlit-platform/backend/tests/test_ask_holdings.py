@@ -265,7 +265,9 @@ async def test_a_holder_gets_the_relation_event_before_the_words_and_the_writer_
     await put_state(app, uid, [h("RELIANCE", 40, 2400, owned=True)], lists=[{"id": "a", "name": "Energy", "symbols": ["RELIANCE"]}])
     await alert(app, uid)
     await clear_cache(app)
-    client = FakeClient([{"text": ["You hold 40 shares of Reliance; at ₹2,950 they are worth ₹1,18,000."]}])
+    # WRITER PR 2 (the coordinator, 27 Dec 2026): the writer check cuts a sentence nothing FinLit read holds, so the scripted reply states
+    # what the company card it reads holds; the writer is never sent the holdings (asserted below), so the old reply is cut (pinned below)
+    client = FakeClient([{"text": ["Reliance's sales compounded at 14.6% a year over 5 years."]}])
     enable(app, client)
     r, ev = await ask_q(m)
     assert r.status_code == 200 and ev[-1][0] == "done"
@@ -429,3 +431,16 @@ async def test_member_a_never_sees_member_bs_holdings_funds_etfs_lists_or_alerts
     assert "relation" not in [e for e, _ in ev] and "<member_relation" not in sent(client)
     for secret in ("B secret list", "B's Fund", "BETF", "99 shares", "1,234"):
         assert secret not in blob
+
+
+@pg
+async def test_the_writer_s_holdings_line_is_cut_as_it_was_never_sent_the_holdings(app):
+    # WRITER PR 2: the old reply of the test above; the holdings stay home, so a written holdings line holds nothing FinLit sent
+    m, uid = await member(app, "hold-6b@example.com")
+    await closes(app, {"RELIANCE": 2950})
+    await put_state(app, uid, [h("RELIANCE", 40, 2400, owned=True)])
+    await clear_cache(app)
+    enable(app, FakeClient([{"text": ["You hold 40 shares of Reliance; at ₹2,950 they are worth ₹1,18,000."]}]))
+    r, ev = await ask_q(m)
+    assert r.status_code == 200 and ev[-1][0] == "done"
+    assert not any(e in ("text", "replace") and "1,18,000" in d["text"] for e, d in ev)

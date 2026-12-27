@@ -66,7 +66,9 @@ async def ask_q(m, q="prism score?", **kw):
 @pg
 async def test_the_same_question_two_hours_later_shows_the_since_event_before_the_words_and_never_sends_it(app):
     await store_prism(app, final=71, label="Strong")
-    client = FakeClient([{"text": ["Since you last asked (…): FinLit Prism rose."]}])
+    # WRITER PR 2 (the coordinator, 27 Dec 2026): the writer check cuts a sentence nothing FinLit read holds, so the scripted reply states
+    # what the FinLit Prism read holds; the since facts are never sent to the writer (asserted below), so its own since line is cut (pinned below)
+    client = FakeClient([{"text": ["Reliance's FinLit Prism reads 71 (Strong)."]}])
     enable(app, client)
     m = await signed_in(app, "since-1@example.com", plan="gold")
     await earlier(app, await uid_of(m))
@@ -390,3 +392,15 @@ def test_the_since_line_is_said_once():
     for t in ("Since you last asked (18 Dec 2026): no change.\n- Point", "No earlier question.\n- Since then the price rose"):
         assert ask_api.shape.one_since(t) == t
     assert "shape.one_since(linked)" in inspect.getsource(ask_api)
+
+
+@pg
+async def test_a_since_line_the_writer_was_never_sent_is_cut(app):
+    # WRITER PR 2: the old reply of the first test; the since facts stay home, so the writer's own "Since you last asked" holds nothing it read
+    await store_prism(app, final=71, label="Strong")
+    enable(app, FakeClient([{"text": ["Since you last asked (…): FinLit Prism rose."]}]))
+    m = await signed_in(app, "since-1b@example.com", plan="gold")
+    await earlier(app, await uid_of(m))
+    r, ev = await ask_q(m)
+    assert r.status_code == 200 and ev[-1][0] == "done"
+    assert not any(e in ("text", "replace") and "FinLit Prism rose" in d["text"] for e, d in ev)

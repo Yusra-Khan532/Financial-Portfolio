@@ -312,7 +312,9 @@ async def summary(c, symbol="RELIANCE"):
 async def test_ai_summaries_have_their_own_ten_a_month_apart_from_the_questions(app):
     """Task #228, team note of 19 Nov 2026: "give limit for this AI summarize limit to 10 keeping it seperate from chatbot question limit"."""
     await store_prism(app)
-    client = FakeClient([{"text": ["Reliance's business reads as strong: margins are wide and borrowing is low."]}, {"text": ["Second."]},
+    # WRITER PR 2 (the coordinator, 27 Dec 2026): a summary of FinLit's own card adds no judgement the card does not make, so the scripted
+    # summary is the card's own words (its Fundamental and growth line)
+    client = FakeClient([{"text": ["Sales and profit have grown steadily, with sound margins."]}, {"text": ["Second."]},
                          {"text": ["P/E is price over earnings."]}])
     enable(app, client)
     m = await signed_in(app, "sum@example.com", plan="gold")
@@ -342,7 +344,9 @@ async def test_ai_summaries_have_their_own_ten_a_month_apart_from_the_questions(
 @pg
 async def test_a_repeated_summary_of_the_same_card_comes_from_the_cache_and_basic_has_none(app):
     await store_prism(app)
-    client = FakeClient([{"text": ["Reliance's business reads as strong."]}])
+    # WRITER PR 2 (the coordinator, 27 Dec 2026): a summary of FinLit's own card adds no judgement the card does not make, so the scripted
+    # summary is the card's own words (its Fundamental and growth line)
+    client = FakeClient([{"text": ["Sales and profit have grown steadily, with sound margins."]}])
     enable(app, client)
     m = await signed_in(app, "sumc@example.com", plan="silver")
     _, ev1 = await summary(m)

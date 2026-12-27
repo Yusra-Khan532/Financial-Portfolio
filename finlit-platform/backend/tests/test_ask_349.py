@@ -136,12 +136,16 @@ def test_C_an_earlier_turn_over_4000_characters_is_cut_not_refused():
 
 @pg
 async def test_C_a_follow_up_after_an_answer_over_4000_characters_is_answered(app):  # noqa: F811
-    client = FakeClient([{"text": ["TCS has no borrowings."]}])
+    # WRITER PR 2 (the coordinator, 27 Dec 2026): the writer check cuts a sentence nothing FinLit read holds, so the scripted reply states
+    # a general explanation: the follow-up names no company and nothing is read, so it is on the general path, which names no company and
+    # carries the general label (test E); the old reply, which names TCS and holds what nothing read holds, is pinned below as cut
+    said = "Debt is money a company has borrowed and must pay back, with interest."
+    client = FakeClient([{"text": [said]}])
     enable(app, client)
     m = await signed_in(app, "c349@example.com", plan="silver")
     history = [{"role": "user", "content": "How is TCS doing?"}, {"role": "assistant", "content": "- Sales rose 12%. " * 400}]
     r, ev = await ask(m, "And its debt?", history=history)
-    assert r.status_code == 200 and ev[-1][0] == "done" and texts(ev) == "TCS has no borrowings."
+    assert r.status_code == 200 and ev[-1][0] == "done" and texts(ev) == said + "\n\n" + GENERAL_LABEL
     assert len(client.calls[0]["messages"][1]["content"]) == ask_api.TURN_CHARS
 
 
@@ -355,3 +359,13 @@ async def test_cache_the_tools_payload_is_byte_identical_for_every_kind_of_quest
 
 async def _quiet(e: str, d: Dict[str, Any]) -> None:
     return None
+
+
+@pg
+async def test_C_the_old_reply_that_nothing_read_holds_is_cut(app):  # noqa: F811
+    # WRITER PR 2: "TCS has no borrowings." with nothing read about TCS's debt is not shown
+    enable(app, FakeClient([{"text": ["TCS has no borrowings."]}]))
+    m = await signed_in(app, "c349b@example.com", plan="silver")
+    history = [{"role": "user", "content": "How is TCS doing?"}, {"role": "assistant", "content": "- Sales rose 12%. " * 400}]
+    r, ev = await ask(m, "And its debt?", history=history)
+    assert r.status_code == 200 and ev[-1][0] == "done" and "TCS has no borrowings." not in texts(ev)

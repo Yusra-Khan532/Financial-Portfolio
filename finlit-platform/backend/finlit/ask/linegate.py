@@ -16,7 +16,7 @@ from __future__ import annotations
 import time
 from typing import Any, Awaitable, Callable, Dict, List, Optional, Sequence, Tuple
 
-from . import shape, writercheck
+from . import writercheck
 
 STATUS = "Checking each line against what FinLit read"
 
@@ -101,8 +101,6 @@ class LineGate:
         if self.ans.lead_cut:
             self.dead = True
             return
-        if out and not out.lstrip().startswith("|"):
-            out = shape.tidy(out)                          # the line as shape.tidy leaves it in the whole answer ("• x" -> "- x", "**1. Growth**" -> "1. Growth")
         if out is not None and (out or self.shown):       # the line break goes before a line: the screen ends where the text ends
             piece = ("\n" if self.shown else "") + out
             self.shown += piece

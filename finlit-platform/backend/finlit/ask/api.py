@@ -1020,6 +1020,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 await gate.flush()
             if kind == "summary":
                 result = await stance_checked(result, messages, gw, out_emit)
+                result = summary_kept(result, messages, cards_now, question, checking)
             else:
                 result = await disclosed_checked(result, messages, gw, out_emit, question, want)
                 result = await growth_checked(result, messages, gw, out_emit, question, want)
@@ -1712,6 +1713,25 @@ def member_words(messages: List[Dict[str, Any]], question: str) -> str:
         if isinstance(c, str) and question not in c:
             said.append(c)
     return "\n".join(x for x in said if x)
+
+
+def summary_kept(result: Optional[Dict[str, Any]], messages: List[Any], cards: List[Any], question: str, checking: bool) -> Optional[Dict[str, Any]]:
+    """WRITER PR 2 (the coordinator, 27 Dec 2026): a summary of FinLit's own card whose opening the writer check cuts is never shown empty or half:
+    it is marked unfit, so the card's own figures from FinLit's data answer it (task #771's no-model rung) and it is not counted."""
+    if checking or not result or not (result.get("text") or "").strip() or result.get("unfit"):
+        return result
+    try:
+        reads = memory.tool_results_of(messages, cards)
+        wc = writercheck.check(result["text"], reads + writercheck.conversation(messages, typed=[question]), names=writer_names(reads),
+                               fixed=FIXED_LINES)
+    except Exception:
+        log.warning("ask: the summary's writer check could not be done; the card's own figures answer", exc_info=True)
+        return {**result, "text": "", "unfit": True}
+    if wc["leadCut"] or not wc["text"].strip():
+        log.info("ask: the summary lost its opening to the writer check (%s); the card's own figures answer",
+                 "; ".join(",".join(c["faults"][:2]) for c in wc["cut"][:4]))
+        return {**result, "text": "", "unfit": True}
+    return result
 
 
 def general_line_check(kind: str, named: List[str], reads: List[Any], text: str) -> Optional[bool]:

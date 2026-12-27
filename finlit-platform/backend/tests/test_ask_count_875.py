@@ -82,7 +82,9 @@ class _Drag(FakeStream):
 
     def __aiter__(self):
         async def gen():
-            yield NS(type="text", text="TCS's revenue grew 6% in FY2026 [results filing].")
+            # WRITER PR 2 (the coordinator, 27 Dec 2026): a line this answer's reads hold (FinLit's own note), ended, so it is shown once checked;
+            # the old line ("TCS's revenue grew 6% in FY2026") is in no read and is cut (test_ask_figcheck_762 and the writer tests pin that)
+            yield NS(type="text", text="FinLit holds no investor presentation for TCS filed in the last 400 days.\n")
             await asyncio.sleep(30)
         return gen()
 

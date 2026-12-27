@@ -256,3 +256,34 @@ def test_the_member_s_words_count_only_in_a_you_mentioned_sentence():
     msgs = [{"role": "user", "content": f"Earlier figures: CASA ratio 38.00% (Q2 FY27).\n\n{QUESTION}"}]
     notes = W.conversation(msgs, typed=[QUESTION])
     assert notes and "0.10%" not in notes[0][2] and "Vikram" not in notes[0][2] and "38.00%" in notes[0][2]
+
+
+# The coordinator (27 Dec 2026): two true facts joined by because / so / led to / despite need one evidence sentence that joins them itself
+JOINED_CALL = ("In its call of 23 Oct 2026, the bank said net interest income rose 14% in Q2 FY27. Separately, it said deposits grew 12% over the year. "
+               "The bank said its net profit rose on the back of lower provisions.")
+JOINED = [("read_company_document", {"symbol": "SAHYBANK", "document": "call_transcript"}, JOINED_CALL)] + BANK[:1]
+
+
+@pytest.mark.parametrize("sentence", [
+    "Net interest income rose 14% in Q2 FY27 because deposits grew 12% over the year.",
+    "Deposits grew 12% over the year, so net interest income rose 14% in Q2 FY27.",
+    "Deposit growth of 12% over the year led to net interest income rising 14% in Q2 FY27.",
+    "Net interest income rose 14% in Q2 FY27 despite deposits growing 12% over the year.",
+])
+def test_two_true_facts_joined_without_an_evidence_sentence_that_joins_them_are_cut(sentence):
+    r = W.check(f"{BANK_LEAD}\n- {sentence}", JOINED)
+    assert [c["sentence"] for c in r["cut"]] == [sentence], r["cut"]
+
+
+def test_a_join_the_evidence_itself_makes_stands():
+    for sentence in ("The bank said its net profit rose on the back of lower provisions.", "Net interest income rose 14% in Q2 FY27.",
+                     "Deposits grew 12% over the year."):
+        r = W.check(f"{BANK_LEAD}\n- {sentence}", JOINED)
+        assert r["cut"] == [], (sentence, r["cut"])
+
+
+def test_the_member_s_figure_is_never_put_beside_a_finlit_source():
+    for sentence in ("You mentioned a gross NPA of 0.10% [FinLit company page].", "You mentioned a gross NPA of 0.10%, which FinLit's card shows.",
+                     "As you said, the gross NPA is 0.10%, according to FinLit."):
+        r = W.check(f"{BANK_LEAD}\n- {sentence}", BANK, member=QUESTION)
+        assert [c["sentence"] for c in r["cut"]] == [sentence], r["cut"]
