@@ -390,10 +390,24 @@ def with_document(handler):
     return answered
 
 
+def explain_on() -> bool:
+    """Whether the explained answers are on (ASK_EXPLAIN): the honest document only then, as WRITER built it."""
+    from . import explain
+    return explain.on()
+
+
 def general_document(reply: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     """WRITER's general answer document (ask/answergeneral.py), last in the order, from the pieces of the FinLit-data reply just composed: no
     second search, and the same line one as the text (the one FAQ-lead rule, faqlead, framed both). None (the text stands as it is) for no
     reply, a reply without pieces, or a document the check refuses. Never raises. Pure: tested."""
+    if reply and reply.get("honest"):                   # WRITER's honest document: what is not held, the Glossary's meanings, links on the subject
+        try:
+            from . import answergeneral
+            make = getattr(answergeneral, "honest", None)
+            return make(str(reply.get("question") or ""), list(reply.get("links") or [])) if make else None
+        except Exception:  # noqa: BLE001
+            log.warning("ask: the honest document could not be made; the text stands", exc_info=True)
+            return None
     if not reply or not reply.get("pieces"):
         return None
     try:
@@ -1630,6 +1644,8 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
                 if kind == "question" and fb.get("rung") == "data" and fb.get("pieces") and not named:   # the general document (with_document):
                     # never for a question naming a company: that one is ANSWER-FORMAT's document, or the text (COM-01, COM-07)
                     request.state.general_reply = {"question": asked, "pieces": fb["pieces"], "followups": fb.get("followups") or []}
+                elif kind == "question" and fb.get("rung") == "have" and not named and explain_on():     # the honest reply: its document
+                    request.state.general_reply = {"question": asked, "honest": True, "links": list(fb.get("pages") or [])}
         finally:
             await gw.aclose()
         if fb["rung"] == "clarify":
