@@ -163,3 +163,35 @@ async def test_the_holders_card_stands_with_no_summary_and_takes_the_name_from_t
     assert PG.holder_lines(own, "How much of ITC do institutions hold?")
     c = await cards.holders_card(g, "How much of ITC do institutions hold?")
     assert c and c["text"].startswith("ITC Ltd (ITC): what institutions hold")
+
+
+async def test_the_value_card_reads_a_peers_pe_from_the_peers_table_when_its_own_report_is_not_held(_names):
+    # row 03 on the live data pack: the peers' own ratios are not held, but the company's peers table shows each peer's P/E with its date;
+    # the peers stand from that table, named as the table names them, the date said; a peer with no P/E there is named under the table
+    from finlit.ask import valuecards as V
+    from test_value_valuation_m9q3 import gw as full_gw
+    g = full_gw()
+    g.answers["/api/stocks/ASIANPAINT/peers"] = {
+        "symbols": ["BERGEPAINT", "KANSAINER", "SHALPAINTS"],
+        "items": [{"symbol": "BERGEPAINT", "name": "Berger Paints (I) Ltd", "pe": 40.34}, {"symbol": "KANSAINER", "name": "Kansai Nerolac Paints Ltd"},
+                  {"symbol": "SHALPAINTS", "name": "Shalimar Paints Ltd", "pe": None}],
+        "figures": {"BERGEPAINT": {"pe": 40.34, "as_of": "2026-12-23"}, "KANSAINER": {"pe": 23.61, "as_of": "2026-12-23"},
+                    "SHALPAINTS": {"pe": None, "as_of": "2026-12-19"}}}
+    g = _without(g, "/api/stocks/BERGEPAINT/ratios", "/api/stocks/KANSAINER/ratios", "/api/stocks/SHALPAINTS/ratios")
+    c = await V.value_card(g, "Is Asian Paints expensive right now compared with its own history and its peers?")
+    lines = c["text"].splitlines()
+    assert "| Berger Paints (I) Ltd (BERGEPAINT) | 40.34× | as of 23 Dec 2026 |" in lines
+    assert "| Kansai Nerolac Paints Ltd (KANSAINER) | 23.61× | as of 23 Dec 2026 |" in lines
+    assert "Not shown: SHALPAINTS (FinLit's report has no figure for it)." in lines
+    assert any(l.startswith("Source: ") and "FinLit company report, peers table" in l for l in lines)
+    assert any(l.startswith("- Against its peers: the P/E now is higher than 2 of the 2 peers shown") for l in lines)
+
+
+async def test_a_peers_own_report_wins_over_the_peers_table(_names):
+    from finlit.ask import valuecards as V
+    from test_value_valuation_m9q3 import gw as full_gw
+    g = full_gw()
+    g.answers["/api/stocks/ASIANPAINT/peers"] = dict(g.answers["/api/stocks/ASIANPAINT/peers"],
+                                                     figures={"BERGEPAINT": {"pe": 1.0, "as_of": "2026-12-23"}})
+    c = await V.value_card(g, "Is Asian Paints expensive right now compared with its own history and its peers?")
+    assert "55.20" in c["text"] and "| 1.00× |" not in c["text"] and "peers table" not in c["text"]

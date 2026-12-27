@@ -187,6 +187,37 @@ def peers_table(rows: List[Dict[str, Any]], key: str) -> List[str]:
     return lines
 
 
+# The measures the company's peers table shows for each peer, with the unit a company report gives them (the peers section's "figures").
+PEER_TABLE_UNITS = {"pe": "x", "roe": "%", "debt_to_equity": "x"}
+
+
+async def peer_rows(gw: Any, sym: str, syms: Sequence[str], key: str, peers: Any) -> List[Optional[Dict[str, Any]]]:
+    """company_figures for the company and each peer; a peer whose own report is not held, or holds no such figure, takes it from the company's
+    peers table (the coordinator, 27 Dec 2026: a missing extra never sinks a card), named as the table names it and its date said. A peer the
+    table holds no figure for keeps its own row (named under the table). Never a figure the table does not show."""
+    from . import cards
+    rows = [await cards.company_figures(gw, s, [key]) for s in [sym] + list(syms)]
+    table = (peers or {}).get("figures") if isinstance(peers, dict) else None
+    named = {str(i.get("symbol") or "").upper(): str(i.get("name") or "").strip() for i in ((peers or {}).get("items") or []) if isinstance(i, dict)}
+    if not isinstance(table, dict) or key not in PEER_TABLE_UNITS:
+        return rows
+    for i, s in enumerate(syms, start=1):
+        if rows[i] is not None and key in rows[i]["figures"]:
+            continue
+        got = table.get(s) if isinstance(table.get(s), dict) else {}
+        v = got.get(key)
+        name = (rows[i] or {}).get("name") if rows[i] and rows[i].get("name") != s else None
+        name = name or named.get(s) or C.display_name(s) or s
+        if not isinstance(v, (int, float)) or isinstance(v, bool):
+            rows[i] = rows[i] or {"symbol": s, "name": name, "figures": {}, "missing": [key]}
+            continue
+        when = cards._day_of(got.get("as_of"))
+        src = f"FinLit company report, peers table of {sym}" + (f" · {when}" if when else "")
+        rows[i] = {"symbol": s, "name": name, "missing": [],
+                   "figures": {key: (cards.LABELS.get(key) or key, cards.fmt_unit(float(v), PEER_TABLE_UNITS[key]), f"as of {when}" if when else "", src)}}
+    return rows
+
+
 async def valuation_lines(gw: Any, sym: str) -> List[str]:
     """M9 Q3: the P/E now and each year held (pe_lines), then the peers' P/E side by side and how many of them the P/E now is above; [] when FinLit
     holds no P/E for the company. Never a verdict."""
@@ -200,7 +231,7 @@ async def valuation_lines(gw: Any, sym: str) -> List[str]:
     except Exception:          # no peers held: the company's own years stand
         peers = None
     syms = [s for s in ((peers or {}).get("symbols") or []) if isinstance(s, str) and s.upper() != sym][:MOST_PEERS]
-    rows = [r for r in [await cards.company_figures(gw, s, ["pe"]) for s in [sym] + syms] if r is not None] if syms else []
+    rows = [r for r in await peer_rows(gw, sym, syms, "pe", peers) if r is not None] if syms else []
     if rows and rows[0]["symbol"] == sym and "pe" in rows[0]["figures"] and len(rows) > 1:
         rows = [dict(r, figures={k: (("P/E",) + tuple(v[1:])) if k == "pe" else v for k, v in r["figures"].items()}) for r in rows]
         lines += [""] + peers_table(rows, "pe")
@@ -262,7 +293,7 @@ async def value_card(gw: Any, question: str, page_symbol: Optional[str] = None) 
         syms = [s for s in ((peers or {}).get("symbols") or []) if isinstance(s, str) and s.upper() != sym][:MOST_PEERS]
         if not syms:
             return None
-        rows = [await cards.company_figures(gw, s, [key]) for s in [sym] + syms]
+        rows = await peer_rows(gw, sym, syms, key, peers)
         if rows[0] is None or key not in rows[0]["figures"]:
             return None                                # the company's own figure is blank: the written answer says why
         rows = [r for r in rows if r is not None]
