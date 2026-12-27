@@ -28,9 +28,25 @@ from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tupl
 from . import bank_results as BR
 from .bank_results import Label
 
-REG52 = re.compile(r"regulation\s*52\s*\(\s*4\s*\)", re.I)
-_STAND = re.compile(r"\bfor\s+(?:the\s+)?standalone\b", re.I)
-_CONS = re.compile(r"\bfor\s+(?:the\s+)?consolidated\b", re.I)
+
+def _spaced(word: str) -> str:
+    """A word's pattern that a scan's spaces inside it do not break ("Regul ati on", "Standa lone"). Pure."""
+    return r"\s?".join(re.escape(c) for c in word)
+
+
+REG52 = re.compile(_spaced("regulation") + r"\s*52\s*\(\s*4\s*\)", re.I)
+_STAND = re.compile(r"\bfor\s+(?:the\s+)?" + _spaced("standalone") + r"\b", re.I)
+_CONS = re.compile(r"\bfor\s+(?:the\s+)?" + _spaced("consolidated") + r"\b", re.I)
+_MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december")
+_MONTH_SPACED = re.compile(r"\b(" + "|".join(_spaced(mo) for mo in _MONTHS) + r")\b", re.I)
+_YEAR_SPACED = re.compile(r"\b2\s?0\s?(\d)\s?(\d)\b")
+
+
+def unspace_dates(line: str) -> str:
+    """A head line's dates with a scan's spaces taken out of the month and the year ("31 Ma rch 20 2 5" -> "31 March 2025"); no digit
+    changed, nothing else touched. Pure."""
+    line = _MONTH_SPACED.sub(lambda mo: re.sub(r"\s", "", mo.group(0)), line)
+    return _YEAR_SPACED.sub(lambda mo: f"20{mo.group(1)}{mo.group(2)}", line)
 _VERB = re.compile(r"\b(?:was|were|is|are|stood\s+at|at)\s*$", re.I)
 _WORD = re.compile(r"[A-Za-z]{3,}")
 _DECIMAL = re.compile(r"(?<![\w.,])\d{1,3}\.\d{1,2}%?(?![\w.,%])")
@@ -59,7 +75,7 @@ def _head_dates(head: str) -> List[date]:
     """The columns' dates: the head's line with the most dates (two at least; a title's own date is on another line). Pure."""
     best: List[date] = []
     for ln in head.splitlines():
-        ds = [d for _, d in BR.dates_in(ln)]
+        ds = [d for _, d in BR.dates_in(unspace_dates(ln))]
         if len(ds) >= 2 and len(ds) > len(best):
             best = ds
     return best
@@ -89,9 +105,11 @@ def _figures(line: str, m: Any) -> Tuple[str, List[Tuple[Optional[float], bool]]
 
 
 def read(pages: Sequence[Any], filed: Optional[date], labels: Sequence[Label], at_date: Sequence[str], unit: Dict[str, str],
-         skip: Optional[Skip] = None) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
+         skip: Optional[Skip] = None, loose: Optional[Dict[str, "re.Pattern[str]"]] = None) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
     """The 52(4) table's values: (values, checks). `labels` as the shared reader's; `at_date`: the kpis that are ratios at a date (the rest
-    of the labels are flow ratios, read only when they fill every column); `unit`: a kpi's unit when not "%". Pure: tested."""
+    of the labels are flow ratios, read only when they fill every column); `unit`: a kpi's unit when not "%"; `loose`: a kpi's words in any
+    spelling a scan leaves ("Capital to risk-we ighted asset s ratio"): a table whose line has them but not the label says the line was
+    not read, never that the ratio is not in it. Pure: tested."""
     checks: Dict[str, int] = {}
 
     def drop(why: str) -> None:
@@ -103,6 +121,7 @@ def read(pages: Sequence[Any], filed: Optional[date], labels: Sequence[Label], a
     seen: set = set()
     clash: set = set()
     tables = 0
+    mentioned: set = set()
     for n, page in enumerate(texts, 1):
         top = page[:700]
         m = REG52.search(top)
@@ -117,7 +136,10 @@ def read(pages: Sequence[Any], filed: Optional[date], labels: Sequence[Label], a
         if not cols:
             blocks = column_blocks(page)
             if blocks:
-                tables += _read_blocks(n, page, top, m, who, blocks, filed, labels, at_date, unit, skip, got, seen, drop)
+                took = _read_blocks(n, page, top, m, who, blocks, filed, labels, at_date, unit, skip, got, seen, drop)
+                tables += took
+                if took:
+                    mentioned |= {k for k, pat in (loose or {}).items() if pat.search(page)}
             continue
 
         def short(ln: str) -> bool:
@@ -142,6 +164,7 @@ def read(pages: Sequence[Any], filed: Optional[date], labels: Sequence[Label], a
             continue
         basis = "standalone" if st else "consolidated"
         tables += 1
+        mentioned |= {k for k, pat in (loose or {}).items() if pat.search(page)}
         even = len({cols.count(d) for d in dates}) == 1
         for ln in lines[first:]:
             h = _hit(ln, labels, at_date, skip)
@@ -192,7 +215,7 @@ def read(pages: Sequence[Any], filed: Optional[date], labels: Sequence[Label], a
                                      "page": n, "quote": BR._ROMAN.sub("", ln)[:300], "basis": basis})
     for k in at_date:
         if tables and k not in seen:
-            drop(f"52(4) table: {k} not in it")
+            drop(f"52(4) table: {k} line not read" if k in mentioned else f"52(4) table: {k} not in it")
     return _sane(got, drop), checks
 
 

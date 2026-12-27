@@ -178,3 +178,20 @@ def test_a_block_date_line_mends_a_scans_colon_and_spaces_only():
     from finlit.kpireg import lender_ratios as LR
     assert LR.block_date("30 :June 2026") == date(2026, 6, 30) and LR.block_date("30June2025") == date(2025, 6, 30)
     assert LR.block_date("31 March 2026 and 30 June 2026") is None and LR.block_date("Revenue 30 June 2026 100") is None
+
+
+def test_a_scans_spaces_in_the_title_and_the_head_dates_are_read_through_never_in_a_figure():
+    from finlit.kpireg import lender_ratios as LR
+    assert LR.unspace_dates("31 March 2026 31 Ma rch 20 2 5") == "31 March 2026 31 March 2025"
+    scanned = (HEAD.replace("Regulation 52 (4)", "Regul ati on 52 (4)").replace("for Standalone", "for Standa lone")
+               .replace("30 September 2025 30 September 2025", "30 Sep tember 20 2 5 30 September 2025"))
+    vals, checks = N.read_52_4([scanned + LINES.replace("0.53% 0.77%", "0.5 3% 0.77%")], FILED)
+    got = _v(vals)
+    assert got[("gnpa", date(2025, 9, 30))][0] == 1.59 and got[("car", date(2026, 9, 30))][0] == 20.33
+    assert ("nnpa", date(2026, 9, 30)) not in got and checks.get("nnpa: 3 figures for 4 columns of 2 dates") == 1   # "0.5 3%" never joined
+
+
+def test_a_line_a_scan_broke_is_not_read_and_never_called_not_in_the_table():
+    vals, checks = N.read_52_4([HEAD + LINES.replace("Capital to risk-weighted assets ratio", "Capital to risk-we ighted asset s ratio")], FILED)
+    assert "car" not in {v["kpi"] for v in vals}
+    assert checks.get("52(4) table: car line not read") == 1 and "52(4) table: car not in it" not in checks
