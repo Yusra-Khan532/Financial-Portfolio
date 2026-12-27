@@ -299,9 +299,14 @@ def merge_parts(old: Optional[dict], new: dict, parts: Sequence[str], name: str,
 
 # ------------------------------------------------------------------------------------------------ database
 async def feed_for(conn, symbol: str, since: date) -> Dict[str, Any]:
-    rows = await conn.fetch("SELECT item_date, category, title, link FROM feed_items WHERE symbol = $1 AND kind IN ('document', 'result') AND link IS NOT NULL AND item_date >= $2 "
-                            "ORDER BY item_date DESC LIMIT 400", symbol, since)
-    return {"announcements": [{"date": r["item_date"].isoformat(), "category": r["category"] or "", "description": r["title"], "link": r["link"]} for r in rows]}
+    """The company's stored filings. Task #899: each also carries its own words, "text" and "words" (finlit/filing_words.py); the readers of
+    `announcements` (core.collect_sources) read only date, category, description and link, so what they pick and how they title it is unchanged."""
+    from ..filing_words import filing_words
+    rows = await conn.fetch("SELECT item_date, category, title, link, lead, lead_src, auto FROM feed_items WHERE symbol = $1 AND kind IN ('document', 'result') "
+                            "AND link IS NOT NULL AND item_date >= $2 ORDER BY item_date DESC LIMIT 400", symbol, since)
+    return {"announcements": [{"date": r["item_date"].isoformat(), "category": r["category"] or "", "description": r["title"], "link": r["link"],
+                               **(filing_words(r["category"], r["title"], r["lead"], r["lead_src"]) if r["auto"] else {"text": None, "words": "none"})}
+                              for r in rows]}
 
 
 async def candidates(conn, top: int, symbols: Optional[List[str]] = None) -> List[dict]:
