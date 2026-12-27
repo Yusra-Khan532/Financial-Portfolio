@@ -79,9 +79,24 @@ def dates_in(text: str) -> List[date]:
     return out
 
 
+# the period a meeting or a record date is about, not its day: "results for the quarter ended December 31, 2026" filed on 24 Dec named 31 Dec
+# as a con call's day on the Week ahead (task #923, 27 Dec 2026)
+_MONTH = r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?"
+_YEAR = r"(?:,?\s*(?:19|20)\d{2}(?!\d))?"
+# one date FORM after "ended"/"ending", each with its year or without, never a run of words up to some year: "the quarter ended 31 December on
+# January 22, 2027" kept 22 Jan only once the pattern stopped at "December" (the coordinator's eleven sentences, 27 Dec 2026)
+_ENDED_ON = (r"(?:\d{1,2}(?:st|nd|rd|th)?[\s,-]*(?:of\s+)?" + _MONTH + _YEAR +              # 31 December 2026, 31st Dec, 31-Dec-2026
+             r"|" + _MONTH + r"[\s,]*\d{1,2}(?!\d)(?:st|nd|rd|th)?" + _YEAR +                # December 31, 2026, December, 31 2026, Dec 31
+             r"|" + _MONTH + r"[\s,]*(?:19|20)\d{2}(?!\d)" +                                  # December 2026
+             r"|\d{1,2}[./-]\d{1,2}(?:[./-](?:19|20)?\d{2})?(?!\d))")                        # 31.12.2026, 31/12/26, 31.12
+PERIOD_END = re.compile(r"\b(?:quarter|half[- ]?year|year|period|(?:three|six|nine|twelve) months|months|Q[1-4]|H[12])\s+(?:ended|ending)\s+"
+                        r"(?:on\s+)?(?:the\s+)?" + _ENDED_ON, re.I)
+
+
 def after(text: str, filed: date) -> Optional[date]:
-    """The first date the words name after the filing day (a board meeting "held on" the filing day is not the event)."""
-    later = sorted(d for d in dates_in(text) if filed < d <= filed + timedelta(days=400))
+    """The first date the words name after the filing day (a board meeting "held on" the filing day is not the event), leaving out the end of
+    the period the filing is about ("for the quarter ended December 31, 2026")."""
+    later = sorted(d for d in dates_in(PERIOD_END.sub(" ", text)) if filed < d <= filed + timedelta(days=400))
     return later[0] if later else None
 
 

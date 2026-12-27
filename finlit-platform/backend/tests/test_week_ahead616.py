@@ -125,3 +125,29 @@ async def test_bad_symbols_and_unknown_fields_are_refused(app, today):  # noqa: 
     c = await signed_in(app, "week616c@example.com")
     assert (await c.post(URL, json={"symbols": ["LT; DROP"]})).status_code == 422
     assert (await c.post(URL, json={"symbols": [], "x": 1})).status_code == 422
+
+
+def test_the_end_of_the_period_a_filing_is_about_is_never_its_day():
+    con = ("X Limited has informed the Exchange about Schedule of Analyst or Institutional Investor meeting: earnings conference call to discuss "
+           "the financial results for the quarter ended December 31, 2026 on January 22, 2027.")
+    assert wk.after(con, date(2026, 12, 24)) == date(2027, 1, 22)
+    assert wk.after("Call for the quarter and nine months ending 31.12.2026, to be held on 20/01/2027", date(2026, 12, 24)) == date(2027, 1, 20)
+    assert wk.after("Results for the quarter ended December 31, 2026: call details to follow", date(2026, 12, 24)) is None
+    assert wk.after("Record date for the interim dividend for the financial year ending March 31, 2027 is 9-Jan-2027.", date(2026, 12, 24)) == date(2027, 1, 9)
+    assert wk.after("the record date, as on 9th January, 2027", date(2026, 12, 24)) == date(2027, 1, 9)
+    on = date(2027, 1, 22)
+    for said in ("results for the quarter ended 31 December on January 22, 2027",            # the period's end with no year
+                 "results for the quarter ended December 31 on 22 January 2027",
+                 "quarter ended 31.12.26 on 22/01/2027",
+                 "Q3 ended December 31, 2026 on January 22, 2027",
+                 "results for the quarter ended Dec 31, 2026 on Jan 22, 2027",
+                 "results for the quarter and nine months ended Dec 31, 2026 on Jan 22, 2027",
+                 "results for the quarter ended December, 31 2026 on January 22, 2027",
+                 "results for the quarter ended December 2026 on 22 January 2027",
+                 "results for the half year ended 31st December, 2026 on 22-Jan-2027",
+                 "H1 ended 31-12-2026, call on 22.01.2027",
+                 "results for the period ending on the 31st of December 2026, on 22nd January, 2027"):
+        assert wk.after(said, date(2026, 12, 24)) == on, said
+    rows = [{"id": 1, "symbol": "X", "company": "X Ltd", "item_date": date(2026, 12, 24), "link": "l", "title": "Analysts/Institutional Investor Meet/Con. Call Updates",
+             "lead": con}]
+    assert wk.pick_meets(rows)["meets"][0]["on"] == "2027-01-22"
