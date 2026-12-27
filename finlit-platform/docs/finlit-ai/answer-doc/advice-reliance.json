@@ -300,7 +300,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "FinLit describes and doesn't advise, so this is no yes or no. For Reliance Industries: sales grew from FY21 to FY26. Against it: it owes more."
+   "text": "FinLit describes and doesn't advise. The price is {q.pe.now} a year's profit. Net profit rose {q.np.by} on the year in the Sep 2026 quarter. For it: sales grew from FY21 to FY26. Against it: it owes more."
   },
   {
    "kind": "scope",

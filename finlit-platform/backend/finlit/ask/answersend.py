@@ -10,7 +10,7 @@ import asyncio
 import json
 import logging
 import re
-from typing import Any, AsyncIterator, Awaitable, Callable, Dict, Optional, Sequence
+from typing import Any, AsyncIterator, Awaitable, Callable, Dict, List, Optional, Sequence
 
 from starlette.responses import StreamingResponse
 
@@ -203,7 +203,9 @@ async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Op
 
 
 def with_doc(resp: Any, make: Callable[[], Awaitable[Optional[Dict[str, Any]]]]) -> Any:
-    """The answer's stream with its document before `done`. Any response that is no stream, and every response with the switch off, as it is."""
+    """The answer's stream with its document before `done`, and the document's own words as its text: one answer, never two. The text the old
+    path writes is held back until it is known whether a document comes; without one it goes out as it was written. Any response that is no
+    stream, and every response with the switch off, as it is."""
     if not explainswitch.on() or not isinstance(resp, StreamingResponse) or resp.media_type != "text/event-stream":
         return resp
     inner = resp.body_iterator
@@ -212,14 +214,45 @@ def with_doc(resp: Any, make: Callable[[], Awaitable[Optional[Dict[str, Any]]]])
         async def filled() -> Optional[Dict[str, Any]]:
             return await asyncio.wait_for(make(), READ_SECONDS)
         task = asyncio.ensure_future(filled())
+        held: List[Any] = []
+        sent = False                                       # the document went out while the old path was still writing
         try:
             async for chunk in inner:
                 raw = chunk if isinstance(chunk, (bytes, bytearray)) else str(chunk).encode()
+                if raw.startswith((b"event: text\n", b"event: replace\n")) and not (task.done() and _none(task)):
+                    # a second piece of text means a writer at work (a fixed reply is one piece, then `done`): a ready document need not wait for it
+                    if held and not sent and task.done():
+                        doc = task.result()
+                        text = _text(doc)
+                        if text:
+                            sent = True
+                            yield f"event: text\ndata: {json.dumps({'text': text}, ensure_ascii=False)}\n\n".encode()
+                            yield f"event: doc\ndata: {json.dumps(doc, ensure_ascii=False)}\n\n".encode()
+                    if sent:
+                        held = []
+                    else:
+                        held.append(chunk)
+                    continue
+                if sent:
+                    yield _of_document(raw) if raw.startswith(b"event: done\n") else chunk
+                    continue
                 if raw.startswith(b"event: done\n"):
                     doc = await _ready(task, raw)
+                    text = _text(doc)
+                    if text:
+                        held, chunk = [f"event: text\ndata: {json.dumps({'text': text}, ensure_ascii=False)}\n\n".encode()], _of_document(raw)
+                    for h in held:
+                        yield h
+                    held = []
                     if doc is not None:
                         yield f"event: doc\ndata: {json.dumps(doc, ensure_ascii=False)}\n\n".encode()
+                elif held and (raw.startswith(b"event: error\n") or (task.done() and _none(task))):
+                    for h in held:
+                        yield h
+                    held = []
                 yield chunk
+            for h in held:                                 # a stream that ended with no `done`: what was written is not lost
+                yield h
         finally:
             task.cancel()
             await asyncio.gather(task, return_exceptions=True)
@@ -228,6 +261,27 @@ def with_doc(resp: Any, make: Callable[[], Awaitable[Optional[Dict[str, Any]]]])
                 await close()
     resp.body_iterator = stream()
     return resp
+
+
+def _none(task: "asyncio.Future[Any]") -> bool:
+    """Whether a finished task made no document."""
+    return task.cancelled() or task.exception() is not None or task.result() is None
+
+
+def _text(doc: Optional[Dict[str, Any]]) -> str:
+    """The document in reading order, for the copy button, the history, a saved question, a screen reader and an older open page."""
+    try:
+        return answerdoc.to_text(doc).strip() if doc and doc.get("blocks") else ""
+    except Exception:                                      # noqa: BLE001
+        log.warning("ask: a document could not be written out as text", exc_info=True)
+        return ""
+
+
+def _of_document(done: bytes) -> bytes:
+    """`done` for a text that is the document's: the check of the old text's figures does not speak of this one."""
+    said = json.loads(done.split(b"data: ", 1)[1])
+    said.pop("figureCheck", None)
+    return f"event: done\ndata: {json.dumps(said, ensure_ascii=False)}\n\n".encode()
 
 
 async def _ready(task: "asyncio.Future[Any]", done: bytes) -> Optional[Dict[str, Any]]:

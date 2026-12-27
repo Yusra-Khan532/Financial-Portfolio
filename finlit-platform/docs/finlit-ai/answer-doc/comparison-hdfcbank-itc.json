@@ -1499,7 +1499,7 @@
      "name": "ITC",
      "values": [
       100.0,
-      399.8,
+      null,
       106.3,
       103.9,
       99.9,
@@ -1510,7 +1510,11 @@
     }
    ],
    "source": "s1",
-   "note": "Each company's net profit in Dec 2024 is set at a hundred, so the lines show growth, not size. ITC's Mar 2025 holds a large one-off gain or charge."
+   "marks": [
+    0,
+    7
+   ],
+   "note": "Each company's net profit in Dec 2024 is set at a hundred, so the lines show growth, not size. ITC's Mar 2025 holds a large one-off gain or charge. It is left out, as a gap."
   },
   {
    "kind": "points",

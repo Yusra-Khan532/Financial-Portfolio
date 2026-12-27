@@ -13,6 +13,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from . import answerdoc as D
 from . import answerfill as F
+from . import companywords as W
 from .answerplan import BLOCKS
 
 MOST = 3                                       # a name, three companies and what it means: five columns, the most a table holds
@@ -25,6 +26,7 @@ GROUPS = ("Size and growth", "What it keeps", "Strength", "Price", "The latest q
 GIVE_WAY = ("opm.then", "roa", "cover", "nii.chg", "nnpa", "casa", "pb", "np.chg")
 SPAN = {"TTM": "last 12 months", "5Y": "over 5 years", "3Y": "over 3 years"}
 NOT_LIKE = "not like for like"
+NO_DEBT = "almost none"                                 # what "0.0 times" says
 METHOD = {
     "bank": ("How to compare two banks", "net-interest-income-and-nim", "Net interest income",
              "Size says little about strength. Compare how fast net interest income grows, then bad loans, and only then the profit: a bank can grow "
@@ -55,6 +57,8 @@ class _Side:
         held = [v for v in bs.get("total_equity") or [] if isinstance(v, (int, float))]
         self.sunk = bool(held) and held[-1] < 0                                    # it owes more than it owns: no ratio to equity means anything
         self.registry, self.industry = who.get("registry"), who.get("industry")
+        self.told = who.get("words") or {}
+        self.does = self.told.get("does")                          # what it does, from FinLit's own report (companywords)
         self.q = F.quarter_of(who.get("fin"), asked)
         self.x: F._Lines = None                                                  # type: ignore[assignment]
 
@@ -180,7 +184,7 @@ def _row(key: str, group: int, label: str, cells: List[Dict[str, Any]], means: s
 
 
 def _value(s: _Side, c: Dict[str, Any]) -> Optional[float]:
-    return s.own.cells[c["cell"][2:]]["value"] if "cell" in c else None
+    return s.own.cells[c["cell"][2:]]["value"] if "cell" in c else 0.0 if c.get("text") == NO_DEBT else None
 
 
 def _more(sides: Sequence[_Side], cells: Sequence[Dict[str, Any]], say: str, plain: str, low: bool = False) -> str:
@@ -207,6 +211,23 @@ def _times(sides: Sequence[_Side], cells: Sequence[Dict[str, Any]], what: str, p
 TOPICS = ((re.compile(r"\bbusiness(?:es)?\b", re.I), BUSINESS), (re.compile(r"\b(?:growth|grow\w*|growing)\b", re.I), GROUPS[0]),
           (re.compile(r"\b(?:profitab\w*|margins?|returns?)\b", re.I), GROUPS[1]), (re.compile(r"\b(?:debt|borrow\w*|leverage|asset quality|bad loans)\b", re.I), GROUPS[2]),
           (re.compile(r"\b(?:valuations?|p/?e|expensive|cheap\w*|price)\b", re.I), GROUPS[3]))
+
+
+# the question's own word for a group, as its heading
+WORDS = ((BUSINESS, re.compile(r"\bbusiness(?:es)?\b", re.I), "Business"), (GROUPS[0], re.compile(r"\bgr[eo]w\w*", re.I), "Growth"),
+         (GROUPS[1], re.compile(r"\bprofitab\w*", re.I), "Profitability"), (GROUPS[1], re.compile(r"\bmargins?\b", re.I), "Margins"), (GROUPS[1], re.compile(r"\breturns?\b", re.I), "Returns"),
+         (GROUPS[2], re.compile(r"\b(?:asset quality|bad loans)\b", re.I), "Asset quality"), (GROUPS[2], re.compile(r"\b(?:debt|borrow\w*|leverage)\b", re.I), "Debt"),
+         (GROUPS[3], re.compile(r"\bvaluations?\b", re.I), "Valuation"))
+
+
+def _headed(rows: List[Dict[str, Any]], question: str) -> List[Dict[str, Any]]:
+    """The groups under the words the question used for them."""
+    for g in (BUSINESS, *GROUPS):
+        said = next((w for of, rx, w in WORDS if of == g and rx.search(question or "")), None)
+        for r in rows if said else ():
+            if r["group"] == g or r["group"].startswith(g + ", "):
+                r["group"] = f"{said}{r['group'][len(g):]}"
+    return rows
 
 
 def asked_topics(question: str) -> List[str]:
@@ -247,7 +268,14 @@ def _table(sides: Sequence[_Side], kind: str, doc: F._Doc, topics: Sequence[str]
         periods = {s.own.cells[c["cell"][2:]]["period"] for s, c in zip(sides, cells) if "cell" in c}
         if len(periods) == 1:                              # two different years are not set side by side
             p = next(iter(periods))
-            rows.append(_row(key, group, f"{label}, {p[0].lower() + p[1:] if p.startswith('As of') else p}", cells, _more(sides, cells, say, plain, low), good))
+            means = _more(sides, cells, say, plain, low)
+            if key == "pe" and any((_value(s, c) or 0) > 100 for s, c in zip(sides, cells)):
+                means = "Where it is very high, profit is small beside the price."
+            for i, (s, c) in enumerate(zip(sides, cells)):
+                if key == "debt_to_equity" and "cell" in c and abs(_value(s, c) or 0) < 0.05:
+                    s.own.cells.pop(c["cell"][2:], None)
+                    cells[i] = {"text": NO_DEBT}
+            rows.append(_row(key, group, f"{label}, {p[0].lower() + p[1:] if p.startswith('As of') else p}", cells, means, good))
     # ---- size and growth
     if kind == "company":
         got = yearly("rev")
@@ -303,13 +331,19 @@ def _table(sides: Sequence[_Side], kind: str, doc: F._Doc, topics: Sequence[str]
     was = next((s for s in sides if s.x.v("disc", "then")), None)       # a year-earlier profit that is not like for like is said where it is compared
     rows.append(_row("np.chg", 4, "Net profit, change", [s.chg("np") for s in sides], f"{F.whose(was.short)} year-earlier result held {was.ref('disc', 'then')} from discontinued operations."
                      if was else "Against the same quarter a year earlier.", "up"))
-    if BUSINESS in topics and all(s.industry for s in sides):
+    if BUSINESS in topics and any(s.does for s in sides):
+        for s in sides:
+            if s.does:
+                W.sourced(doc, s.does)
+        rows.insert(0, {"key": "business", "group": BUSINESS, "label": "What it does", "cells": [{"text": _doing(s)} if s.does else {"text": s.industry} if s.industry else {"blank": "not held"} for s in sides],
+                        "means": "Different businesses keep different shares of what they sell.", "good": "none"})
+    elif BUSINESS in topics and all(s.industry for s in sides) and len({s.industry for s in sides}) > 1:
         rows.insert(0, {"key": "business", "group": BUSINESS, "label": "Industry", "cells": [{"text": s.industry} for s in sides], "means": "The industry the exchange lists each one under.", "good": "none"})
     if GROUPS[0] in topics and kind == "company" and any(s.x.at["then"] is not None for s in sides):
         rows.insert([r["group"] for r in rows].index(GROUPS[0]) + 1 if any(r["group"] == GROUPS[0] for r in rows) else 0,
                     _row("rev.chg", 0, "Sales, latest quarter", [s.chg("rev") for s in sides], "Growth of the latest quarter's sales on the same quarter a year earlier.", "up"))
     named = {"revenue_cagr_5y": GROUPS[0], "debt_to_equity": GROUPS[2]}                    # a thing the question names is answered, or said not to be held
-    rows = [r for r in rows if r["key"] == "business" or named.get(r["key"]) in topics or sum("cell" in c or c.get("blank") == "none, a loss" for c in r["cells"]) >= 2 and any("cell" in c for c in r["cells"])]
+    rows = [r for r in rows if r["key"] == "business" or named.get(r["key"]) in topics or sum("cell" in c or "text" in c or c.get("blank") == "none, a loss" for c in r["cells"]) >= 2 and any("cell" in c for c in r["cells"])]
     if topics:                                                 # the question's own order, then the rest
         order = [*topics, *(g for g in (BUSINESS, *GROUPS) if g not in topics)]
         rows.sort(key=lambda r: order.index(r["group"]))
@@ -319,6 +353,14 @@ def _table(sides: Sequence[_Side], kind: str, doc: F._Doc, topics: Sequence[str]
         if len(rows) > F.MOST_ROWS and not (key == "opm.then" and len(rows) <= F.MOST_ROWS):
             rows = [r for r in rows if r["key"] != key]
     return _titled(rows[:F.MOST_ROWS])
+
+
+def _doing(s: _Side) -> str:
+    """What the company does without its name: "Makes cars and SUVs"."""
+    text = str(s.does["text"]).removeprefix(str(s.does["name"])).strip()
+    text = re.sub(r"^\S+ (?=(?:is|makes|runs|sells|provides)\b)", "", text) if text == s.does["text"] else text
+    text = re.sub(r"^is (?=an? |the |India)", "", text).rstrip(".")
+    return text[:1].upper() + text[1:]
 
 
 def _titled(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
@@ -488,6 +530,7 @@ def _picture(sides: Sequence[_Side], kind: str, doc: F._Doc) -> Optional[Dict[st
     """Two or three lines over the quarters all of them hold: the operating margin, or for lenders and mixed kinds the net profit with the first
     quarter as 100, so size is never compared on one axis."""
     q0 = sides[0].q or {}
+    left: List[str] = []                               # one-off quarters left out of an indexed line: "ITC's Mar 2025"
     lines: List[List[Optional[float]]] = []
     back: List[int] = []
     for s in sides:
@@ -497,9 +540,15 @@ def _picture(sides: Sequence[_Side], kind: str, doc: F._Doc) -> Optional[Dict[st
             pairs = [(F._at(q["rows"], "operating_profit", k), F._at(q["rows"], "revenue", k)) for k in idx]
             vals = [round(a / b * 100, 1) if a is not None and b is not None and b > 0 else None for a, b in pairs]
         else:
-            if any(v is None or v <= 0 for v in np) or F._lonely(np) is not None:
+            # a quarter bent by a large one-off flattens every other point: it is left out, with a gap and a note
+            odd = [i for i, (k, v) in enumerate(zip(idx, np)) if k is not None and v and max(abs(F._at(q["rows"], f, k) or 0) for f in ("exceptional_items", "discontinued_profit")) >= F.MATERIAL * abs(v)]
+            if 0 in odd or len(np) - 1 in odd or len(np) - len(odd) < 4:
+                odd = []
+            np = [None if i in odd else v for i, v in enumerate(np)]
+            left += [f"{F.whose(s.short)} {q['periods'][idx[i]]}" for i in odd]                                      # type: ignore[index]
+            if any((v is None and i not in odd) or (v is not None and v <= 0) for i, v in enumerate(np)) or F._lonely(np) is not None:
                 return None
-            vals = [round(v / np[0] * 100, 1) for v in np]                                                            # type: ignore[operator]
+            vals = [round(v / np[0] * 100, 1) if v is not None else None for v in np]                                 # type: ignore[operator]
         lines.append(vals)
     if len({len(v) for v in lines}) != 1 or any(v[-1] is None or v[0] is None or sum(x is not None for x in v) < 3 for v in lines):
         return None
@@ -516,12 +565,14 @@ def _picture(sides: Sequence[_Side], kind: str, doc: F._Doc) -> Optional[Dict[st
             q = s.q or {}
             idx, _, np = F._series(q, "net_profit")
             odd = [q["periods"][k] for k, v in zip(idx, np) if k is not None and v and
-                   max(abs(F._at(q["rows"], f, k) or 0) for f in ("exceptional_items", "discontinued_profit")) >= F.MATERIAL * abs(v)]
+                   max(abs(F._at(q["rows"], f, k) or 0) for f in ("exceptional_items", "discontinued_profit")) >= F.MATERIAL * abs(v) and f"{F.whose(s.short)} {q['periods'][k]}" not in left]
             if odd:
                 note += f" {F.whose(s.short)} {' and '.join(', '.join(odd).rsplit(', ', 1))} holds a large one-off gain or charge."
+    if left:
+        note += f" {' and '.join(', '.join(left).rsplit(', ', 1))} holds a large one-off gain or charge. It is left out, as a gap."
     src = doc.source("FinLit company report, quarterly results, " + ", ".join(s.short for s in sides), link=f"/stocks/{sides[0].sym}#financials")
     return {"kind": "chart", "title": title, "form": "line", "unit": "pct" if kind == "company" else "count", "x": x,
-            "series": [{"name": s.short, "values": v} for s, v in zip(sides, lines)], "source": src, "note": note}
+            "series": [{"name": s.short, "values": v} for s, v in zip(sides, lines)], "source": src, "marks": [0, len(x) - 1], "note": note}
 
 
 def _next(sides: Sequence[_Side], rows: Sequence[Dict[str, Any]], kind: str) -> List[str]:
@@ -566,7 +617,7 @@ def compare(who: Sequence[Dict[str, Any]], question: str = "", next_dates: Optio
     if kind == "nbfc":                                 # a bank beside a finance company: one name for what both keep after interest
         for s in sides:
             s.x.names["nii"] = "Income after interest paid"
-    rows = _table(sides, kind, doc, topics)
+    rows = _headed(_table(sides, kind, doc, topics), question)
     if len(rows) < 2:
         return None
     points = _points(sides, rows)
@@ -607,6 +658,12 @@ def compare(who: Sequence[Dict[str, Any]], question: str = "", next_dates: Optio
         blocks["points"] = {"kind": "points", "title": "What stands out", "items": points}
     if picture:
         blocks["chart"] = picture
+    behind = [(s, w) for s in sides for w in W.behind(s.told, (s.q or {})["ends"][(s.q or {})["i"]], ("profit",), 1)][:3]
+    if behind:                                            # what FinLit's own reports say lies behind each one's quarter
+        blocks["quote"] = {"kind": "quote", "title": "What lies behind the quarter", "items": [{"text": w["text"], "speaker": f"{s.short}: FinLit's report on {w['report']}, {D.day(w['date'])}", "source": W.sourced(doc, w)} for s, w in behind]}
+        for i in points:
+            if any(i["claim"].startswith(s.short + ":") for s, _ in behind) and F.UNKNOWN in i.get("meaning", ""):
+                i["meaning"] = i["meaning"].replace(F.UNKNOWN, "what lies behind it is below")
     if watch:
         blocks["watch"] = {"kind": "watch", "title": "What to watch next", "items": watch[:3]}
     names = " and ".join(s.name for s in sides[:2])

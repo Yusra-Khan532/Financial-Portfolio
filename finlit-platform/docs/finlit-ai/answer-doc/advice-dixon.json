@@ -202,6 +202,58 @@
     ]
    }
   },
+  "q.np.now": {
+   "value": 343.66,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹344 crore",
+   "short": "344"
+  },
+  "q.np.then": {
+   "value": 670.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹670 crore",
+   "short": "670"
+  },
+  "q.np.chg": {
+   "value": -48.7,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "−48.7%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "q.np.now",
+     "q.np.then"
+    ]
+   }
+  },
+  "q.np.by": {
+   "value": 48.7,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "48.7%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "q.np.chg"
+    ]
+   }
+  },
   "q.pe.now": {
    "value": 48.8,
    "unit": "x",
@@ -238,7 +290,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "FinLit describes and doesn't advise, so this is no yes or no. For Dixon Technologies: sales grew from FY21 to FY26. Against it: sales moved far more than operating profit."
+   "text": "FinLit describes and doesn't advise. The price is {q.pe.now} a year's profit. Net profit fell {q.np.by} on the year in the Sep 2026 quarter. For it: sales grew from FY21 to FY26. Against it: sales moved far more than operating profit."
   },
   {
    "kind": "scope",

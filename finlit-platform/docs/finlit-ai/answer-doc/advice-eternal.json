@@ -198,6 +198,58 @@
    "display": "₹625 crore",
    "short": "625"
   },
+  "q.np.now": {
+   "value": 125.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹125 crore",
+   "short": "125"
+  },
+  "q.np.then": {
+   "value": 65.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹65.0 crore",
+   "short": "65.0"
+  },
+  "q.np.chg": {
+   "value": 92.3,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+92.3%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "q.np.now",
+     "q.np.then"
+    ]
+   }
+  },
+  "q.np.by": {
+   "value": 92.3,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "92.3%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "q.np.chg"
+    ]
+   }
+  },
   "q.below.now": {
    "value": 780.0,
    "unit": "inr_cr",
@@ -283,7 +335,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "FinLit describes and doesn't advise, so this is no yes or no. For Eternal: sales grew from FY22 to FY26. Against it: more cash went out than came in, in {y.n.below} of {y.n.years} years."
+   "text": "FinLit describes and doesn't advise. The price is {q.pe.now} a year's profit. Net profit rose {q.np.by} on the year in the Sep 2026 quarter. For it: sales grew from FY22 to FY26. Against it: tax took more."
   },
   {
    "kind": "scope",

@@ -8,6 +8,22 @@
  },
  "private": false,
  "cells": {
+  "f0.0": {
+   "value": "18",
+   "unit": "text",
+   "period": "23 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "18"
+  },
+  "f1.0": {
+   "value": "1",
+   "unit": "text",
+   "period": "17 Dec 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "1"
+  },
   "q.op.now": {
    "value": 56616.0,
    "unit": "inr_cr",
@@ -205,7 +221,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Reliance Industries' latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier. The newest filing of note is from 22 Dec 2026, below."
+   "text": "Reliance Industries told the exchange on 23 Dec 2026: Network{f0.0} Media & Investments Limited has become a direct subsidiary of the Company. Reliance Industries' latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier."
   },
   {
    "kind": "scope",
@@ -216,18 +232,18 @@
    "title": "What the company filed, newest first",
    "items": [
     {
-     "date": "2026-12-22",
-     "what": "Credit Rating",
+     "date": "2026-12-23",
+     "what": "Network{f0.0} Media & Investments Limited has become a direct subsidiary of the Company",
      "source": "s1"
     },
     {
-     "date": "2026-12-11",
-     "what": "Press Release",
+     "date": "2026-12-17",
+     "what": "Reliance in partnership with ONGC Videsh and Repsol signs agreement with PDVSA for Carabobo {f1.0} Centro Norte project",
      "source": "s2"
     },
     {
-     "date": "2026-12-01",
-     "what": "Action(s) taken or orders passed",
+     "date": "2026-12-11",
+     "what": "Gas Migration Dispute Settlement Agreement with RIL restores Govt. with principal and interest at current exchange rate",
      "source": "s3"
     }
    ]
@@ -364,28 +380,28 @@
   },
   {
    "kind": "nothold",
-   "text": "This is from the company's own filings and FinLit's figures. Press reports are not read, and routine notices are left out."
+   "text": "Also filed, with only a heading to show, newest of each kind: credit rating (22 Dec 2026), action(s) taken or orders passed (1 Dec 2026). This is from the company's own filings and FinLit's figures. Press reports are not read, and routine notices are left out."
   },
   {
    "kind": "sources",
    "items": [
     {
      "id": "s1",
-     "name": "Credit Rating, filed with the exchange",
-     "date": "2026-12-22",
-     "link": "https://nsearchives.nseindia.com/corporate/Bparekh_22122026213401_RIL_SELetter_22122026.pdf"
+     "name": "General Updates, filed with the exchange",
+     "date": "2026-12-23",
+     "link": "https://nsearchives.nseindia.com/corporate/kavinavora_23122026203937_SE_23122026.pdf"
     },
     {
      "id": "s2",
-     "name": "Press Release, filed with the exchange",
-     "date": "2026-12-11",
-     "link": "https://nsearchives.nseindia.com/corporate/kavinavora_11122026120916_SE_11122026MR_signed.pdf"
+     "name": "Updates, filed with the exchange",
+     "date": "2026-12-17",
+     "link": "https://nsearchives.nseindia.com/corporate/kavinavora_17122026081958_17122026.pdf"
     },
     {
      "id": "s3",
-     "name": "Action(s) taken or orders passed, filed with the exchange",
-     "date": "2026-12-01",
-     "link": "https://nsearchives.nseindia.com/corporate/Bparekh_01122026162251_RIL_SE_011226.pdf"
+     "name": "Press Release, filed with the exchange",
+     "date": "2026-12-11",
+     "link": "https://nsearchives.nseindia.com/corporate/kavinavora_11122026120916_SE_11122026MR_signed.pdf"
     },
     {
      "id": "s4",

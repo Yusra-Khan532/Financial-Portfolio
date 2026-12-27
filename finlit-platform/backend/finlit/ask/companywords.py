@@ -306,9 +306,13 @@ def sourced(doc: Any, w: Dict[str, Any]) -> str:
 def carried(doc: Any, w: Dict[str, Any], stem: str) -> str:
     """A report's sentence for a place where figures are cells: each of its figures becomes one, as printed, with its period and the report as its
     source. '' when one of them cannot be told apart from the words."""
-    src, period = sourced(doc, w), (w["quarters"] or [f"report of {D.day(w['date'])}"])[0]
+    return as_cells(doc, w["text"], (w["quarters"] or [f"report of {D.day(w['date'])}"])[0], sourced(doc, w), stem)
+
+
+def as_cells(doc: Any, words: str, period: str, src: str, stem: str) -> str:
+    """A sentence with each figure in it made a cell, as printed; '' when a figure is left over."""
     keep: List[str] = []
-    text = D._PERIOD.sub(lambda m: keep.append(m.group(0)) or f"\x00{chr(0xE000 + len(keep) - 1)}\x00", w["text"])
+    text = D._PERIOD.sub(lambda m: keep.append(m.group(0)) or f"\x00{chr(0xE000 + len(keep) - 1)}\x00", words)
     made: Dict[str, Any] = {}
 
     def cell(m: "re.Match[str]") -> str:

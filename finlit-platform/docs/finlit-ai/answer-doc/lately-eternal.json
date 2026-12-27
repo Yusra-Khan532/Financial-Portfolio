@@ -249,7 +249,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Eternal's latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier. The newest filing of note is from 25 Dec 2026, below."
+   "text": "Eternal told the exchange on 4 Dec 2026: Acquisition of shares of Vivish Technologies Private Limited and sale of shares of Adonmo Private Limited. Eternal's latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier."
   },
   {
    "kind": "scope",
@@ -417,13 +417,13 @@
    "items": [
     {
      "id": "s1",
-     "name": "The order received from Deputy Commissioner of State Tax, Pune, Maharashtra, filed with the exchange",
+     "name": "General Updates, filed with the exchange",
      "date": "2026-12-25",
      "link": "https://nsearchives.nseindia.com/corporate/ZOMATO_25122026102247_EternaltaxDec2026signed.pdf"
     },
     {
      "id": "s2",
-     "name": "Acquisition of shares of Vivish Technologies Private Limited and sale of shares of Adonmo Private Limited, filed with the exchange",
+     "name": "General Updates, filed with the exchange",
      "date": "2026-12-04",
      "link": "https://nsearchives.nseindia.com/corporate/ZOMATO_04122026120709_signedUpdateonAcquisitionandSale.pdf"
     },

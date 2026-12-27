@@ -87,6 +87,30 @@ def test_lately_lists_the_filings_of_note_in_their_own_words_newest_first():
     assert A.filed_words({"category": "Allotment", "description": "X Limited has informed the Exchange regarding Allotment of 242242 Shares."}) == "Allotment"
 
 
+def test_a_filing_is_told_by_what_it_says_and_a_bare_heading_is_not_a_line():
+    def said(cat, desc, **more):
+        return A.filing({"category": cat, "description": desc, **more})[0]
+    assert said("Credit Rating", "X Limited has informed the Exchange about Credit Rating") == ""
+    assert said("Updates", "Please find attached a media statement issued by the Company.") == ""
+    assert said("General Updates", "Pursuant to the inter-se transfer of 78,55,68,919 shares amongst the promoters, Network18 Media & Investments Limited has become a direct subsidiary of the Company.") == "Network18 Media & Investments Limited has become a direct subsidiary of the Company"
+    assert said("Updates", "word " * 60) == ""                                                                          # cut by the exchange: never shown as if whole
+    says = {"category": "Order", "description": "X Limited has informed the Exchange about Order", "text": "The company won an order of \u20b9450 crore from NTPC.", "words": "pdf"}
+    assert A.filing(says) == ("The company won an order of \u20b9450 crore from NTPC.", "Order", True) and A.filing({**says, "words": "none"})[0] == "" == A.filing({k: v for k, v in says.items() if k != "words"})[0]
+
+
+def test_line_one_names_the_filing_that_matters_most_and_a_figure_in_it_keeps_its_date_and_source():
+    link = "https://nsearchives.nseindia.com/a.pdf"
+    rows = [{"date": "2026-12-24", "category": "Credit Rating", "description": "X has informed the Exchange about Credit Rating", "link": link},
+            {"date": "2026-12-23", "category": "Updates", "description": "Radisys Shanghai, a step-down subsidiary, is wound up.", "link": link},
+            {"date": "2026-12-20", "category": "Order", "description": "", "text": "The company won an order worth \u20b9450 crore.", "words": "exchange", "link": link}]
+    doc = A.lately(who("DIXON", events={"announcements": rows}), TODAY)
+    assert D.validate(doc) == [] and "below" not in first(doc) and first(doc).startswith("Dixon Technologies told the exchange on 23 Dec 2026: Radisys")
+    items = block(doc, "timeline")["items"]
+    cell = next(c for c in doc["cells"].values() if c["display"] == "\u20b9450 crore")
+    assert D.said(items[1]["what"], doc["cells"]) == "The filing says: The company won an order worth \u20b9450 crore." and cell["period"] == "20 Dec 2026"
+    assert "credit rating (24 Dec 2026)" in block(doc, "nothold")["text"]
+
+
 def test_lately_tells_the_share_price_only_when_it_is_recent():
     days = [f"2026-{m:02d}-{d:02d}" for m in (11, 12) for d in range(1, 29)][:-3]
     p = {"series": {"t": days, "c": [100.0 + i for i in range(len(days))]}}

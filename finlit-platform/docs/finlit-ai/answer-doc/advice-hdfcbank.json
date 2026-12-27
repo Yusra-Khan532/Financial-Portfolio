@@ -265,7 +265,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "FinLit describes and doesn't advise, so this is no yes or no. For HDFC Bank: profit rose on the year and on the quarter. Against it: costs outran income."
+   "text": "FinLit describes and doesn't advise. The price is {q.pe.now} a year's profit. Net profit rose {q.np.by} on the year in the Sep 2026 quarter. For it: profit rose on the year and on the quarter. Against it: costs outran income."
   },
   {
    "kind": "scope",
@@ -420,12 +420,6 @@
      "id": "s2",
      "name": "FinLit company report, ratios, HDFC Bank",
      "link": "/stocks/HDFCBANK#ratios"
-    },
-    {
-     "id": "s3",
-     "name": "FinLit Learn: General Insurance, growth drivers (HDFC Limited's merger into the bank, 1 July 2023)",
-     "date": "2026-12-21",
-     "link": "/learn/sectors/financial-services/insurance/general-insurance?view=full"
     }
    ]
   },

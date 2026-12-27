@@ -224,7 +224,7 @@ def _check_table(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[str
             p.append(f"table row {i + 1}: a cell with no column")
         for k in keys:
             v = got.get(k)
-            if r.get("best") is not None and k == keys[0] and (r.get("good") not in ("up", "down") or "cell" not in (got.get(r["best"]) or {})):
+            if r.get("best") is not None and k == keys[0] and (r.get("good") not in ("up", "down") or not {"cell", "text"} & set(got.get(r["best"]) or {})):
                 p.append(f"table row {i + 1}: a best value on a row that is not ranked")
             if not isinstance(v, dict) or not (v.get("cell") or v.get("text") or v.get("blank")):
                 p.append(f"table row {i + 1}, {k}: empty with no reason")

@@ -37,3 +37,15 @@ def test_no_document_without_years():
     w = who("TITAN")
     w["fin"] = {"yearly": {}, "quarterly": HELD["TITAN"]["fin"]["quarterly"]}
     assert V.advice(w) is None
+
+
+def test_line_one_carries_the_price_the_quarter_and_both_sides():
+    from test_answer_about import who
+
+    from finlit.ask import answeradvice as A
+    w = who("TITAN")
+    doc = A.advice(w, "Should I buy Titan?")
+    line = D.said(doc["blocks"][0]["text"], doc["cells"])
+    assert "60.4 times a year's profit" in line and "rose 113.7%" in line and "For it:" in line and "Against it:" in line and len(line.split()) <= 45
+    w["ratios"]["valuationHistory"] = {"periods": ["FY23", "FY24", "FY25", "FY26"], "rows": {"pe": [80.1, None, 61.0, 64.4]}}
+    assert A._history(w) == (61.0, 80.1, "FY23 to FY26") and A._history(who("DIXON")) is None and D.validate(A.advice(w, "Should I buy Titan?")) == []

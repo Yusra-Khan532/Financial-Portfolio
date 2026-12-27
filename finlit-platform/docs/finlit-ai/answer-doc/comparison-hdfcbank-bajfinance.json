@@ -1692,6 +1692,10 @@
     }
    ],
    "source": "s1",
+   "marks": [
+    0,
+    7
+   ],
    "note": "Each company's net profit in Dec 2024 is set at a hundred, so the lines show growth, not size."
   },
   {

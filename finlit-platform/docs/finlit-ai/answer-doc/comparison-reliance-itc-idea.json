@@ -819,14 +819,6 @@
    "source": "s5",
    "display": "33.0%"
   },
-  "b.debt_to_equity.now": {
-   "value": 0.0,
-   "unit": "x",
-   "period": "last 12 months",
-   "basis": null,
-   "source": "s5",
-   "display": "0.0 times"
-  },
   "b.fin.y1": {
    "value": 19.47,
    "unit": "inr_cr",
@@ -2409,7 +2401,7 @@
        "cell": "a.debt_to_equity.now"
       },
       "b": {
-       "cell": "b.debt_to_equity.now"
+       "text": "almost none"
       },
       "c": {
        "blank": "not held"
@@ -2583,6 +2575,10 @@
     }
    ],
    "source": "s1",
+   "marks": [
+    0,
+    7
+   ],
    "note": "Percent of sales left after running costs, each quarter."
   },
   {

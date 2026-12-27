@@ -164,3 +164,24 @@ def test_the_answer_never_says_which_one_to_own():
     import re
     for pair in itertools.combinations(NAMES, 2):
         assert not re.search(r"\b(?:better|best|buy|sell|hold|prefer|winner|should|attractive|cheap)\b", D.to_text(compare(*pair)), re.I), pair
+
+
+def test_what_each_does_comes_from_the_report_and_no_debt_is_said_in_words():
+    from test_answer_about import who
+
+    from finlit.ask import companywords as W
+    sides = [{**who(s), "words": W.company_words(s, ("free", "paid")), "industry": "Automobiles"} for s in ("MARUTI", "TMPV")]
+    for w in sides:
+        w["ratios"] = RATIOS[w["symbol"]]
+    doc = C.compare(sides, "Compare the business, growth, profitability and debt of Maruti and Tata Motors")
+    said = D.to_text(doc)
+    assert D.validate(doc) == [] and "| What it does | Makes Maruti Suzuki cars and SUVs |" in said and "| Debt against equity | almost none |" in said and "0.0 times" not in said
+    assert "commodity" in said and [b["marks"] for b in doc["blocks"] if b["kind"] == "chart"] == [[0, 7]]
+
+
+def test_a_one_off_quarter_is_a_gap_in_the_line_and_not_a_spike():
+    from test_answer_about import who
+    doc = C.compare([who("HDFCBANK"), who("ITC")], "Compare HDFC Bank and ITC")
+    chart = next(b for b in doc["blocks"] if b["kind"] == "chart")
+    itc = next(s for s in chart["series"] if s["name"] == "ITC")["values"]
+    assert itc[1] is None and max(v for v in itc if v is not None) < 120 and "Mar 2025" in chart["note"] and "gap" in chart["note"]

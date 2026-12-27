@@ -246,13 +246,14 @@ async def test_tata_motors_is_two_listed_companies_and_both_are_answered(monkeyp
     async def load(gw):
         return S.companies.index_from([[k, v] for k, v in full.items()])
     monkeypatch.setattr(S.companies, "load", load)
-    doc = await S.build(Listed(), "Compare Maruti Suzuki and Tata Motors: business, growth, profitability and debt.")
+    doc = await S.build(Listed(), "Compare Maruti Suzuki and Tata Motors: business, growth, profitability and debt.", levels=("free", "paid"))
     text = D.to_text(doc)
     assert D.validate(doc) == [] and "| Measure | Maruti Suzuki | Tata Motors PV |" in text and "Tata Motors split in two: cars" in text
     aside = [p for b in doc["blocks"] if b["kind"] == "points" for p in b["items"] if p.get("about") == "aside"]
     assert len(aside) == 1 and aside[0]["claim"].startswith("Tata Motors CV had sales of ")                      # the truck maker in one part, under the table
     groups = list(dict.fromkeys(r["group"].split(",")[0] for b in doc["blocks"] if b["kind"] == "table" for r in b["rows"]))
-    assert groups[:4] == ["What each does", "Size and growth", "What it keeps", "Strength"]                      # the four things the question names, in its order
+    # the four things the question names, in its order and in its own words (asked for on 27 Dec 2026, before this file was merged)
+    assert groups[:4] == ["Business", "Growth", "Profitability", "Debt"]
     assert "| Sales growth, 5 years | 21.1% | not like for like |" in text
     alone = await S.build(Listed(), "How were Tata Motors results?")
     assert alone["type"] == "comparison" and "Tata Motors CV" in D.to_text(alone)
@@ -309,3 +310,74 @@ async def test_a_lender_s_filed_ratio_is_shown_only_when_it_was_read_by_eye(monk
         got = await S.build(Bank(), "How were the bank's latest quarterly results?")
         assert got["type"] == "results" and ("gnpa.now" in got["cells"]) is shown and "nim.now" not in got["cells"]            # Kotak's NIM is not on the list
     assert sum(len(q) for c in S.answerlenders._read().values() for q in c.values()) == 316
+
+
+# ------------------------------------------------------------------------------------------------ one answer, not two
+def whole():
+    from test_answer_about import who
+
+    from finlit.ask import answerabout as A
+    return A.overview(who("TITAN"))
+
+
+OLD = [b'event: status\ndata: {"text": "Reading"}\n\n', b'event: text\ndata: {"text": "No plain-words reading "}\n\n', b'event: text\ndata: {"text": "of these figures is held."}\n\n',
+       b'event: replace\ndata: {"text": "No earlier period, peer or driver is held."}\n\n', b'event: done\ndata: {"engine": "card", "figureCheck": {"ok": 1}, "pages": []}\n\n']
+
+
+async def test_with_a_document_the_text_is_the_document_s_own_words_and_the_old_text_never_leaves(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    doc = whole()
+
+    async def make():
+        return doc
+    got = await read(S.with_doc(resp(OLD), make))
+    kinds = [c.split(b"\n", 1)[0].decode()[7:] for c in got]
+    assert kinds == ["status", "text", "doc", "done"]
+    said = json.loads(got[1].split(b"data: ", 1)[1])["text"]
+    assert said == D.to_text(doc).strip() and b"is held" not in b"".join(got) and b"figureCheck" not in got[3] and b'"pages": []' in got[3]
+
+
+@pytest.mark.parametrize("end", [None, "fail", "slow"])
+async def test_without_a_document_the_written_text_goes_out_whole_and_in_order(monkeypatch, end):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    monkeypatch.setattr(S, "WAIT_SECONDS", 0.01)
+
+    async def make():
+        if end == "fail":
+            raise RuntimeError("down")
+        if end == "slow":
+            await asyncio.sleep(5)
+        return None
+    assert await read(S.with_doc(resp(OLD), make)) == OLD
+
+
+async def test_a_refusal_keeps_its_own_words_and_a_cut_stream_loses_none(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    doc = whole()
+
+    async def make():
+        return doc
+    refused = [*OLD[:3], b'event: done\ndata: {"engine": "refusal"}\n\n']
+    assert await read(S.with_doc(resp(refused), make)) == refused
+    assert await read(S.with_doc(resp(OLD[:3]), make)) == OLD[:3]
+    failed = [*OLD[:3], b'event: error\ndata: {"message": "x"}\n\n']
+    assert await read(S.with_doc(resp(failed), make)) == failed
+
+
+async def test_a_ready_document_does_not_wait_for_a_long_writer(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    doc, seen = whole(), []
+
+    async def make():
+        return doc
+
+    async def slow():
+        for c in OLD:
+            await asyncio.sleep(0.01)
+            seen.append(c)
+            yield c
+    r = StreamingResponse(slow(), media_type="text/event-stream")
+    got = []
+    async for c in S.with_doc(r, make).body_iterator:
+        got.append((c.split(b"\n", 1)[0].decode()[7:], len(seen)))
+    assert got == [("status", 1), ("text", 3), ("doc", 3), ("done", 5)]                 # out with the second piece, and nothing of the old text after it

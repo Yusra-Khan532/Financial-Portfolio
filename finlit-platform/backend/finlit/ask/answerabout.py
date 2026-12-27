@@ -373,7 +373,7 @@ class _Base:
                 used.update(new)
                 todo += new
         cells = {k: v for k, v in self.doc.cells.items() if k in used}
-        told = ({self.y.joined_src} if self.y.joined_src else set()) | ({self.does_src} if self.does and self.words.get("does") else set()) | {c["source"] for c in cells.values()} | {b.get("source") for b in blocks.values() if b} | {i.get("source") for b in blocks.values() if b for i in b.get("items") or [] if isinstance(i, dict)}
+        told = ({self.y.joined_src} if self.y.joined_src and self.y.joined in str([verdict, blocks]) else set()) | ({self.does_src} if self.does and self.words.get("does") else set()) | {c["source"] for c in cells.values()} | {b.get("source") for b in blocks.values() if b} | {i.get("source") for b in blocks.values() if b for i in b.get("items") or [] if isinstance(i, dict)}
         body = [blocks[k] for k in BLOCKS[kind] if blocks.get(k)]
         return {"v": D.VERSION, "type": kind, "subject": {"kind": "company", "id": self.who["symbol"], "name": self.name}, "private": False, "cells": cells,
                 "blocks": [{"kind": "verdict", "text": verdict}, {"kind": "scope", "text": scope}, *body, *([blocks["nothold"]] if blocks.get("nothold") else []),
@@ -523,6 +523,39 @@ def _said(key: str, v: float) -> Dict[str, str]:
     return {"says": "almost no debt"} if key == "debt_to_equity" and abs(v) < 0.05 else {}
 
 
+_ROUTINE = re.compile(r"\b(?:investor (?:meet|conference)|analysts?|con\.? ?call|transcript|audio recording|registrar|newspaper|trading window|esop|esos|stock options?|loss of share|duplicate|"
+                      r"record of|book closure|corporate office|institutional investors?|investor presentation|stock units?)\b", re.I)
+_LEADS = re.compile(r"\b(?:acqui\w+|subsidiary|merger|amalgamation|demerger|scheme|settlement|agreement|partnership|orders? (?:worth|won)|contracts?|dividend|buy ?back|bonus|split|results|"
+                    r"fund rais\w+|penalty|default|resign\w*|appoint\w*|approv\w+|public offer|stake|plant|capacity)\b", re.I)
+_OPENS = re.compile(r"^(?:(?:this is to inform|we wish to inform|we (?:hereby )?inform|please note|kindly note)(?: you)? that\s*[,:]?\s*|please find (?:attached|enclosed) .{0,60}?\btitled\s+|(?:a )?(?:press|media) release (?:dated .{6,20}?, )?titled\s+|pursuant to .{5,120}?, (?=[A-Z][a-z]))", re.I)
+
+
+def filing(f: Dict[str, Any]) -> Tuple[str, str, bool]:
+    """(what the filing says in its own words or '', its category, whether the words are the filing's text and not its title). The text the filing
+    gives (`text`, with `words` naming where it was read) comes before its title; a title that only repeats its category says nothing."""
+    cat = " ".join(str(f.get("category") or "").split())
+    own = " ".join(str(f.get("text") or "").split()) if f.get("words") in ("exchange", "pdf") else ""
+    if own and own.endswith((".", "!")) and len(own.split()) <= 45:
+        return own, cat, True
+    text = " ".join(str(f.get("description") or "").split())
+    if not text or "\u2026" in text or "..." in text or "{" in text:
+        return "", cat, False
+    said = _OPENS.sub("", _TOLD.sub("", text, count=1)).strip(" '\"")
+    said = _OPENS.sub("", said)
+    first = re.split(r"(?<=[a-z)])\. (?=[A-Z])", said)[0].strip(" .")
+    bare = re.sub(r"\W+", " ", first).lower().replace(" of the company", "").strip()
+    whole = first != text or text.endswith(".") or len(text.split()) <= 25                    # a long title with no end was cut by the exchange
+    if len(first.split()) < 4 or len(first.split()) > 36 or not whole or bare in re.sub(r"\W+", " ", cat).lower() or re.match(r"(?:general )?updates?\b|disclosure under|this is further|in continuation|update to disclosure", bare) or \
+            re.search(r"please find|attached|enclosed|\bregulation \d", first, re.I):
+        return "", cat, False
+    return first[0].upper() + first[1:], cat, False
+
+
+def _head(cat: str) -> str:
+    """A category inside a sentence: "Credit Rating" is a credit rating, "ESG" stays."""
+    return " ".join(w if w.isupper() and len(w) > 1 else w.lower() for w in cat.split())
+
+
 def filed_words(f: Dict[str, Any]) -> str:
     """What a filing says in one line: its own words when they are plain and hold no figure, else its category."""
     cat, text = " ".join(str(f.get("category") or "").split()), " ".join(str(f.get("description") or "").split())
@@ -540,13 +573,23 @@ def lately(who: Dict[str, Any], today: str, question: str = "", prices: Any = No
     days = {"sessions": 1 if n == 1 else 7, "months": 0}[kind] or round(n * 30.5)
     since = (date.fromisoformat(today) - timedelta(days=days)).isoformat()
     events = who.get("events") if isinstance(who.get("events"), dict) else {}
-    items, seen = [], set()
+    items: List[Dict[str, Any]] = []
+    seen, titles = set(), []
     for f in sorted((f for f in events.get("announcements") or [] if isinstance(f, dict)), key=lambda f: str(f.get("date")), reverse=True):
-        day, what = str(f.get("date") or "")[:10], filed_words(f)
-        if not (since <= day <= today) or not what or not str(f.get("link") or "").startswith("https://") or not M._MATTERS.search(f"{f.get('category')} {what}") or what.lower() in seen:
+        day, (what, cat, says) = str(f.get("date") or "")[:10], filing(f)
+        if not (since <= day <= today) or not str(f.get("link") or "").startswith("https://") or _ROUTINE.search(f"{cat} {what or f.get('description') or ''}"):
+            continue
+        if not what:                                          # only its category is known: told in one closing line
+            if M._MATTERS.search(cat) and cat.lower() not in [c.lower() for c, _ in titles]:
+                titles.append((cat, day))
+            continue
+        if what.lower() in seen or not (says or _LEADS.search(what) or M._MATTERS.search(f"{cat} {what}")):
             continue
         seen.add(what.lower())
-        items.append({"date": day, "what": what, "source": b.doc.source(f"{what}, filed with the exchange", date=day, link=f["link"])})
+        src = b.doc.source(f"{cat or 'Filing'}, filed with the exchange", date=day, link=f["link"])
+        told = W.as_cells(b.doc, what, D.day(day), src, f"f{len(items)}.")
+        if told:
+            items.append({"date": day, "what": f"The filing says: {told}" if says else told, "source": src, "lead": bool(_LEADS.search(what))})
     if b.s.q is None or x.v("np") is None:
         return None
     parts = [b.quarter()]
@@ -566,13 +609,22 @@ def lately(who: Dict[str, Any], today: str, question: str = "", prices: Any = No
         parts.append(f"The share price {F._moved(chg['value'])} {{px.by}} between {D.day(rows[at][0])} and {D.day(rows[-1][0])}" if chg["value"] else f"The share price did not change between {D.day(rows[at][0])} and {D.day(rows[-1][0])}")
     ended = D.day(b.s.q["ends"][b.s.q["i"]])
     parts[0] = f"{F.whose(b.name)} latest results are for the {x.period('now')} quarter: {parts[0].split(' quarter ', 1)[1]}"
-    parts.append(f"The newest filing of note is from {D.day(items[0]['date'])}, below" if items else f"No filing of note came in from {D.day(since)} to {D.day(today)}")
+    items = sorted(sorted(items, key=lambda i: not i["lead"])[:MOST_FILED], key=lambda i: i["date"], reverse=True)
+    top = next((i for i in items if i.pop("lead")), items[0]) if items else None
+    for i in items:
+        i.pop("lead", None)
+    if top:                                                    # what happened comes first: the filing that says most, then the quarter
+        said = top["what"].removeprefix("The filing says: ").rstrip(".")
+        parts.insert(0, f"{b.name} told the exchange on {D.day(top['date'])}: {said}")
+    elif titles:
+        heads = ", ".join(dict.fromkeys(_head(c) for c, _ in titles[:3]))
+        parts.append(f"Its filings since {D.day(since)} show only their headings: {heads}")
+    else:
+        parts.append(f"No filing of note came in from {D.day(since)} to {D.day(today)}")
     blocks: Dict[str, Any] = {"watch": b.watch(who.get("next"))}
     room = {**b.doc.cells, **{f"q.{k}": c for k, c in b.s.own.cells.items()}}
     if len(items) >= 2:
         blocks["timeline"] = {"kind": "timeline", "title": "What the company filed, newest first", "items": items[:MOST_FILED]}
-    elif items:
-        parts[-1] = f"One filing of note came in: {items[0]['what'][0].lower() + items[0]['what'][1:]}, on {D.day(items[0]['date'])}"
     if x.main:
         got = [r for r in F._rows(x) if r["key"] in ("rev", "nii", "op", "pbt", "np")][:5]
         cols = (("name", "Measure", "text", 1, 0), ("now", x.period("now"), "number", 1, 1), ("then", x.period(x.main), "number", 4, 1), ("chg", "Change", "number", 2, 0), ("means", "What it means", "text", 3, 0))
@@ -582,8 +634,11 @@ def lately(who: Dict[str, Any], today: str, question: str = "", prices: Any = No
             blocks["table"] = {"kind": "table", "title": f"The {x.period('now')} quarter against {'a year earlier' if x.main == 'then' else 'the quarter before'}",
                                "columns": [{"key": k, "label": w, "type": t, "priority": p, **({"unit": "\u20b9 crore"} if u else {})} for k, w, t, p, u in cols],
                                "rows": [{"good": "down" if r["cells"]["name"].get("text") in F.LOSSES.values() else F._good(r["key"]), "cells": {k: own(r["cells"][k]) for k, *_ in cols}} for r in got]}
-    blocks["nothold"] = {"kind": "nothold", "text": "This is from the company's own filings and FinLit's figures. Press reports are not read, and routine notices are left out."}
-    if D.words_in(". ".join(p for p in parts if p), room) > F.VERDICT_WORDS and len(parts) > 2:
-        parts.pop()                                          # the filings stand right below
+    also = ", ".join(f"{_head(c)} ({D.day(d)})" for c, d in titles[:5])
+    blocks["nothold"] = {"kind": "nothold", "text": (f"Also filed, with only a heading to show, newest of each kind: {also}. " if also else "") + "This is from the company's own filings and FinLit's figures. Press reports are not read, and routine notices are left out."}
+    while D.words_in(". ".join(p for p in parts if p), room) > F.VERDICT_WORDS and len(parts) > 1:
+        parts.pop()                                          # the results stand in the table right below
+    if top and D.words_in(parts[0], room) > F.VERDICT_WORDS:
+        parts[0] = f"{b.name} filed {top['what'].split(',')[0][0].lower()}{top['what'].split(',')[0][1:]}"
     follow = [f"What went well and what did not in {F.whose(b.name)} latest results?", f"Why did {b.name} move this month?", f"Tell me about {b.name}"]
     return b.finish("lately", ". ".join(p for p in parts if p) + ".", f"{b.name}, filings from {D.day(since)} to {D.day(today)}; results for the quarter ended {ended}, {b.s.q['basis']}.", blocks, follow)
