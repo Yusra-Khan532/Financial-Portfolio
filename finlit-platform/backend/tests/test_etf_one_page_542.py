@@ -30,7 +30,8 @@ class _Redis:
         return self.hot
 
 
-@pytest.mark.parametrize("hot,used", [(json.dumps({"code": 140084, "etfSymbol": "NIFTYBEES"}).encode(), True), (json.dumps({"code": 140084}).encode(), False)])
+@pytest.mark.parametrize("hot,used", [(json.dumps({"code": 140084, "etfSymbol": "NIFTYBEES", "pageTitle": "x"}).encode(), True), (json.dumps({"code": 140084}).encode(), False),
+                                       (json.dumps({"code": 140084, "etfSymbol": None}).encode(), False)])      # task #922: a page built before it had its name
 async def test_a_hot_page_built_before_the_etf_link_is_rebuilt(monkeypatch, hot, used):
     """A finished page kept from the night before (no etfSymbol) would keep the ETF on the fund layout for up to 36 hours; it is rebuilt instead."""
     built = []
