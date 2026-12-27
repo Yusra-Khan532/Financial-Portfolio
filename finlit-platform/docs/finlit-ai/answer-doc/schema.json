@@ -286,6 +286,38 @@
       "additionalProperties": false,
       "required": [
        "kind",
+       "plan",
+       "text"
+      ],
+      "properties": {
+       "kind": {
+        "const": "plan"
+       },
+       "sources": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "plan": {
+        "enum": [
+         "gold",
+         "platinum"
+        ]
+       },
+       "text": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "kind",
        "text"
       ],
       "properties": {

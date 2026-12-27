@@ -1052,8 +1052,7 @@
      "name": "Net loss, Sep 2026",
      "cell": "np.sizenow",
      "good": "down",
-     "change": "np.chg",
-     "says": "the largest loss in eight quarters"
+     "change": "np.chg"
     },
     {
      "name": "Revenue, Sep 2026",

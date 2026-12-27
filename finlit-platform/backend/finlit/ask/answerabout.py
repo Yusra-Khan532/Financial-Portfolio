@@ -15,6 +15,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from . import answercompare as C
 from . import answerdoc as D
 from . import answerfill as F
+from . import answersplit
 from . import companywords as W
 from . import answermove as M
 from .answerplan import BLOCKS
@@ -65,6 +66,8 @@ class _Years:
                 rows[k] = [F._at(t.get("rows") or {}, k, at.get(str(e)[:10])) for e in ends]
         now = int(str(ends[-1])[:4])
         base = [i for i, e in enumerate(ends[:-1]) if 2 <= now - int(str(e)[:4]) <= YEARS and F._at(rows, "revenue", i) is not None]
+        if not base and n == 2 and F._at(rows, "revenue", 0) is not None:          # a company listed after a split: two years are all there is
+            base = [0]
         if not base:
             return
         known = JOINED.get(who["symbol"]) if whole else None
@@ -79,7 +82,8 @@ class _Years:
         x.vs, x.span = f"in {periods[base[0]]}", "year"
         self.x, self.count, self.first, self.last = x, now - int(str(ends[base[0]])[:4]), periods[base[0]], periods[-1]
         gone = [abs(F._at(rows, "discontinued_profit", i) or 0) >= F.MATERIAL * abs(F._at(rows, "net_profit", i) or 1) for i in range(base[0], n)]
-        self.split = any(gone)                          # a business sold, closed or separated: sales and profit are not like for like
+        self.short = n == 2 and base[0] == 0 and who["symbol"] in answersplit.SPLITS          # FinLit's own report counts its newest year alone as comparable
+        self.split = any(gone) or self.short                          # a business sold, closed or separated: sales and profit are not like for like
         self.bent = any(abs(x.v("exc", w) or 0) >= F.MATERIAL * abs(x.v("pbt", w) or 1) for w in ("now", "then"))
 
         self.joined = self._joined(ends, rows, base[0], n)
@@ -280,7 +284,7 @@ def _trend(y: _Years, table: bool = False) -> List[Tuple[bool, float, str]]:
         out.append((False, 2 if far and table else 5.2, y.unsure_words(table) if far else f"It owes more than it did. Borrowings were {x.c('debt')} in {y.last}; most of the rise came in one year, {leap}, and FinLit's figures don't say why." if leap else
                     f"Borrowings grew faster than sales. They went from {x.c('debt', 'then')} to {x.c('debt')}" + ("." if y.times("rev") and not table else f", while sales {y.moved('rev', True)}.")))
     debt, was, eq = x.v("debt"), x.v("debt", "then"), x.v("op")
-    if not faster and debt is not None and was is not None and eq and not unsure_debt(y.who) and max(debt, was) >= eq and abs(debt - was) >= 0.25 * max(was, 1):
+    if not y.split and not faster and debt is not None and was is not None and eq and not unsure_debt(y.who) and max(debt, was) >= eq and abs(debt - was) >= 0.25 * max(was, 1):
         out.append((debt < was, 5.5 if debt >= MANY * max(was, 1) else 3, f"It {'owes less' if debt < was else 'owes more'}. Borrowings were {x.c('debt')} in {y.last} and {x.c('debt', 'then')} in {y.first}, against an operating profit of {x.c('op')} in {y.last}."))
     rows = x.q["rows"].get("free_cash_flow") or []
     held = [(i, rows[i]) for i in range(x.q["j"], x.q["i"] + 1) if i < len(rows) and rows[i] is not None]
@@ -342,7 +346,7 @@ def _table(y: _Years) -> Optional[Dict[str, Any]]:
         if x.v(k) is None or x.v(k, "then") is None:
             continue
         plain = k == "fcf" and min(x.v(k) or 0, x.v(k, "then") or 0) <= 0
-        bent = bool(y.joined) or k == "np" and (y.split or y.bent)
+        bent = bool(y.joined) or y.split or k == "np" and y.bent
         note = means[k] if y.joined else "One of the two years holds a large one-off item or a business sold, so they are not like for like." if bent else means[k]
         name = "Sales" if k == "rev" and x.kind == "company" else x.names[k]
         rows.append({"good": "none" if bent or plain or k in ("rev", "oi", "exp", "fin") else "down" if k == "debt" else "up", "cells": {
@@ -529,6 +533,8 @@ def _story(b: _Base) -> str:
     """Sales, profit and margin over the years, in one or two sentences."""
     y, x = b.y, b.y.x
     top, word = ("rev", "sales") if x.kind == "company" else ("nii", "net interest income" if x.kind == "bank" else "income after interest")
+    if y.short:
+        return f"{b.name} had {word} of {x.c(top)} in {y.last}, and {y.profit()}. {y.first}, the only other year held, is not like for like with it."
     if y.split:
         return f"A business was sold or separated after {y.first}, so the years are not like for like. In {y.last} {b.short} had {word} of {x.c(top)} and {y.profit()}."
     p = x.pct(top)
@@ -576,7 +582,7 @@ def change(who: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             verdict += more
     if y.joined and NOT_ALIKE.sub("", y.joined) not in verdict:
         points.append({"claim": y.joined, "about": "joined"})
-    low = "" if y.joined else y.low()
+    low = "" if y.joined or y.split else y.low()
     if low:
         head, _, rest = low.partition(": ")
         points.append({"claim": head + ".", "meaning": y.words(rest[0].upper() + rest[1:]), "about": "base"})

@@ -120,6 +120,7 @@ def dividends(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, 
     told = [p for p, _ in years if (paid.get(p) or 0) > 0 or p in worked]
     any_paid = len(told) * 2 >= len(years)                 # a column mostly empty says nothing: what is held then stands in the first line
     rows: List[Dict[str, Any]] = []
+    newest_ = years[-1][0]
     for i, (p, v) in enumerate(years):
         before = years[i - 1] if i and int(years[i - 1][0][2:]) + 1 == int(p[2:]) else None                          # a year with no dividend on record is no base
         change: Dict[str, Any] = {"blank": "first year shown" if not i else "none declared the year before"}
@@ -132,7 +133,7 @@ def dividends(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, 
                 e = f"e.{p.lower()}"
                 doc.put(e, D.cell(worked[p], "inr", p, doc.source(f"FinLit company report, yearly results, {name}", link=f"/stocks/{sym}#financials"), basis))
                 doc.put(f"p.{p.lower()}", D.derive("share", "the year's dividend divided by its profit a share", [f"d.{p.lower()}", e], doc.cells, "pct", p))
-            row["payout"] = {"cell": f"p.{p.lower()}"} if p in worked else {"cell": doc.put(f"p.{p.lower()}", D.cell(round(part, 1), "pct", p, rat(), basis))} if part is not None and part > 0 else {"blank": "not held"}
+            row["payout"] = {"cell": f"p.{p.lower()}"} if p in worked else {"cell": doc.put(f"p.{p.lower()}", D.cell(round(part, 1), "pct", p, rat(), basis))} if part is not None and part > 0 else {"blank": "Gold plan" if who.get("shut") and p != newest_ else "not held"}
         rows.append({"good": "none", "cells": row})
     newest = years[-1][0]
     if not any_paid and (paid.get(newest) or 0) > 0:

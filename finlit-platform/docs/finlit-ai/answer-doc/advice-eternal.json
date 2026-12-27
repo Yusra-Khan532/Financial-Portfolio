@@ -510,7 +510,7 @@
    "items": [
     {
      "claim": "Whether profit holds up without other income of this size.",
-     "meaning": "It brought {q.oi.now} in the Sep 2026 quarter, {q.ois.now} of profit before tax. FinLit doesn't hold what it is made of."
+     "meaning": "It brought {q.oi.now} in the Sep 2026 quarter, {q.ois.now} of profit before tax. FinLit's figures don't show what it is made of."
     },
     {
      "claim": "How much growth the price already counts on: it is {q.pe.now} a year's profit.",

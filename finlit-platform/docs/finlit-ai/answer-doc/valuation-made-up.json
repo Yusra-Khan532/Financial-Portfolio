@@ -159,7 +159,7 @@
     },
     {
      "key": "sales_cagr",
-     "label": "Sales growth a year, 5 years",
+     "label": "Sales growth a year, up to 5 years",
      "type": "number",
      "priority": 2
     },

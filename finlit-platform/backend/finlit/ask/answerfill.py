@@ -16,6 +16,7 @@ from datetime import date
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from . import answerdoc as D
+from . import answersplit
 from . import companyblock as B
 from .answerplan import BLOCKS
 from . import companywords
@@ -59,7 +60,7 @@ def asked_quarter(question: str) -> Any:
     """The quarter a question names: None (it names none: the newest), (month, year or None), or "other" for a period that is no single
     quarter this filler can answer (a full year, a half year). Pure."""
     q = question or ""
-    m = _QTR.search(q)
+    m = max(_QTR.finditer(q), key=lambda g: (int(g[2] or 0) % 2000, int(g[1])), default=None)          # two quarters named: the later one is the answer's
     if m:
         month = {1: 6, 2: 9, 3: 12, 4: 3}[int(m.group(1))]
         fy = int(m.group(2)) if m.group(2) else None
@@ -88,9 +89,14 @@ def quarter_of(fin: Any, asked: Any = None) -> Optional[Dict[str, Any]]:
     if not held:
         return None
     i = held[-1]
+    own = answersplit.own_from((fin.get("meta") or {}).get("symbol"))
+    whole = next((k for k in range(len(ends)) if str(ends[k])[:10] >= own), 0) if own and str(ends[i])[:10] >= own else 0
+    if whole:                                              # the quarters before the split still hold what left: none of them is a base, or a bar
+        periods, ends, rows = periods[whole:], ends[whole:], {k: v[whole:] if isinstance(v, list) else v for k, v in rows.items()}
+        i, held = i - whole, [k - whole for k in held if k >= whole]
     gaps = {B._gap(ends[i], ends[k]): k for k in held[:-1]}
     against = "year" if 12 in gaps else "quarter" if 3 in gaps else None
-    return {"periods": periods, "ends": ends, "rows": rows, "i": i, "j": gaps[12] if against == "year" else gaps.get(3), "against": against, "before": gaps.get(3),
+    return {"periods": periods, "ends": ends, "rows": rows, "i": i, "j": gaps[12] if against == "year" else gaps.get(3), "against": against, "before": gaps.get(3), "cut": bool(whole) and against != "year",
             "basis": str((fin.get("meta") or {}).get("statement") or "consolidated")}
 
 
@@ -204,7 +210,9 @@ class _Lines:
         """The change in percent, only between two positive figures."""
         when = when or self.main or "then"
         a, b = self.v(key), self.v(key, when)
-        return (a / b - 1) * 100 if a is not None and b is not None and a > 0 and b > 0 else None
+        if a is None or b is None or a <= 0 or b <= 0 or (self.span == "quarter" and a / b >= D.FAR):          # from next to nothing, a percent says nothing
+            return None
+        return (a / b - 1) * 100
 
     def more(self, key: str) -> str:
         """The cell id of a line's change as an amount, where the percent says little."""
@@ -871,6 +879,11 @@ def _verdict(name: str, x: _Lines, found: Sequence[Finding], moved: str = "", ca
                 lead += f", which held {x.c('disc', str(x.main))} from discontinued operations"
     elif was is not None and x.pct("np") is not None and round(x.pct("np") or 0, 1):
         lead = f"{whose(name)} net profit {_moved(x.pct('np') or 0)} {x.by('np')} to {x.c('np')} in the {period} quarter" + ("" if x.main == "then" else ", against the quarter before")
+        if abs(x.v("disc", str(x.main)) or 0) >= MATERIAL * abs(was) and not x.v("disc") and x.pct("npc") is not None:          # what left was inside the other quarter's profit
+            whole = f"{lead}{' on a year earlier' if x.main == 'then' else ''}, which held {x.c('disc', str(x.main))} from discontinued operations; without them it {_moved(x.pct('npc') or 0)} {x.by('npc')}"
+            return next(t for t in (f"{whole}. {moved}.", f"{whole}.") if ". ." not in t and D.words_in(t, x.d.cells) <= VERDICT_WORDS)
+    elif was is not None and was > 0 and x.pct("np") is None:
+        lead = f"{name} made a net profit of {x.c('np')} in the {period} quarter, against {x.c('np', str(x.main))} {x.vs}"
     elif was is not None and was < 0:
         lead = f"{name} made a net profit of {x.c('np')} in the {period} quarter, after a {x.c('np', str(x.main))} {x.vs}"
     else:
@@ -1081,6 +1094,9 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
     _, _, seen = _series(q, "net_profit")
     held = [v for v in seen if v is not None]
     word = ("largest loss" if held[-1] == min(held) else "") if held and held[-1] < 0 else "highest" if held and held[-1] == max(held) else "lowest"          # "the lowest" of a loss would read as the smallest
+    alone = [(_at(q["rows"], "net_profit", k) or 0) - (_at(q["rows"], "discontinued_profit", k) or 0) for k in range(max(0, q["i"] - 7), q["i"] + 1) if _at(q["rows"], "net_profit", k) is not None]
+    if word and held and alone[-1] != (max(alone) if word == "highest" else min(alone)):
+        word = ""                                          # the place is only the work of a business since gone in the other quarters
     place = f"the {word} in {NUMBERS[len(held)]} quarters" if word and len(held) >= 4 and seen[-1] is not None \
         and held[-1] in (max(held), min(held)) and max(held) != min(held) else ""
     keys = [k for k in (("np", "nii", "pbt") if kind == "bank" else ("np", "nii", "rev") if kind == "nbfc" else ("np", "rev", "op")) if x.v(k) is not None]
@@ -1142,7 +1158,11 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
         blocks["watch"] = {"kind": "watch", "title": "What to watch next", "items": [{"measure": w, **({"why": look[w]} if look.get(w) else {}), **when} for w in order[:3]]}
     text = f"{name}, quarter ended {ended}" + (f", against the quarter ended {D.day(q['ends'][x.at[main]])} ({'a year earlier' if main == 'then' else 'the quarter before'})" if main else "") + f"; {q['basis']}"
     if main == "prev":
-        text += ". FinLit does not hold the same quarter a year earlier"
+        said = answersplit.SPLITS[sym].says.rstrip(".") if q.get("cut") and sym in answersplit.SPLITS else ""
+        text += f". {said}; quarters before {q['periods'][0]} still hold them" if said else ". FinLit does not hold the same quarter a year earlier"
+    left = answersplit.left_between(q["ends"], q["rows"], x.at[main], q["i"], MATERIAL) if main else None
+    if left is not None and not q.get("cut"):
+        text += f". A business was sold or separated in the {q['periods'][left]} quarter, so the two may not be fully like for like"
     asks = [f.ask for f in found if f.ask and not f.good] + [f.ask for f in found if f.ask]
     follow = list(dict.fromkeys(asks))[:1] + [f"How has {whose(name)} net profit changed over five years?", f"How is {name} valued against its own history?"]
     cause = companywords.cause(d, words, q["ends"][q["i"]], went(x)) if main == "then" and x.v("np") is not None else ""

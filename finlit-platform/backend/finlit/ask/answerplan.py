@@ -100,8 +100,15 @@ _NOT_HELD = re.compile(r"\b(?:implied volatility|put-?call|open interest|options
                        r"earnings (?:surprises?|estimates?)|(?:eps|analysts?'?|earnings|revenue) estimates?|estimate revisions?|target prices?|price targets?|analysts?)\b", re.I)
 
 
-def not_held(question: str) -> bool:
+# what a lender's margin is made of, and what cement or steel makers earn and spend on a tonne: no document sets these out, and a page of other figures is no answer
+_MADE_OF = re.compile(r"\b(?:margins?|nim) bridge\b|\bbridge\b.{0,30}\bmargins?\b|\byields? on (?:advances|loans|assets)\b|\bcost of (?:funds|deposits)\b", re.I)
+_A_TONNE = re.compile(r"\b(?:per|a) (?:metric )?ton(?:ne)?s?\b|\breali[sz]ations?\b", re.I)
+
+
+def not_held(question: str, named: int = 1) -> bool:
     """A question on what FinLit does not hold about a company: it keeps its plain answer, which says so."""
+    if _MADE_OF.search(question or "") or (named > 1 and _A_TONNE.search(question or "")):
+        return True
     return bool(_NOT_HELD.search(question or "")) and not advice_intent(question or "")
 
 

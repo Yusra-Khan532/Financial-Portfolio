@@ -48,6 +48,7 @@ class _Side:
     """One company's lines, with its cells under its own letter in the shared document."""
 
     def __init__(self, doc: F._Doc, letter: str, who: Dict[str, Any], asked: Any) -> None:
+        self.more = bool(who.get("more"))
         self.sym, self.name, self.kind = who["symbol"], who["name"], who.get("lender") or "company"
         self.short = who.get("short") or self.name
         self.letter, self.doc, self.own = letter, doc, F._Doc(who["symbol"])
@@ -256,12 +257,16 @@ def _short(rows: Sequence[Dict[str, Any]], topics: Sequence[str]) -> set:
 
 def _one_name(b: Optional[Dict[str, Any]], sides: Sequence[_Side]) -> None:
     """One name for one company in one answer: the report's longer name is told as the short one the table uses."""
+    to: Dict[str, str] = {}
+    for s in sides:
+        for long in (str((s.told.get("does") or {}).get("name") or s.name), f"{s.short} India", s.name):
+            to[long] = to[f"{s.short}: {long}"] = s.short
+    to.update({s.short: s.short for s in sides})
+    rx = re.compile("|".join(re.escape(k) for k in sorted(to, key=len, reverse=True)))
     for i in (b or {}).get("items") or ([b] if b else []):
         for f in ("claim", "meaning", "text"):
-            for s in sides if isinstance(i.get(f), str) else ():
-                for long in sorted({s.name, str((s.told.get("does") or {}).get("name") or s.name), f"{s.short} India"}, key=len, reverse=True):
-                    if long != s.short:
-                        i[f] = i[f].replace(f"{s.short}: {long}", s.short).replace(long, s.short)
+            if isinstance(i.get(f), str) and to:
+                i[f] = rx.sub(lambda m: to[m[0]], i[f])          # one pass, the longest name first: "Tata Motors" is never found inside "Tata Motors Passenger Vehicles"
 
 
 def _headed(rows: List[Dict[str, Any]], question: str) -> List[Dict[str, Any]]:
@@ -745,7 +750,8 @@ def compare(who: Sequence[Dict[str, Any]], question: str = "", next_dates: Optio
         held = got.get("items") or ([{**D.claimed(got["text"], doc.cells, f"{behind[0][0].short}, in FinLit's report"), "about": "report", "source": got["source"]}] if got.get("text") else [])
         held = held + [s.because() for s in reasoned]
         if silent:
-            held.append({"claim": f"{' and '.join(silent)}: no reason is held.", "meaning": f"FinLit's reports don't say what lies behind {'its' if len(silent) == 1 else 'their'} quarter. The parts that moved {'it' if len(silent) == 1 else 'them'} are in the points below."})
+            shut = any(s.more for s in sides if s.short in silent)          # a report may give it on another plan: only what is true of the figures is said
+            held.append({"claim": f"{' and '.join(silent)}: {'no reason is held' if not shut else 'the figures don' + chr(39) + 't show the reason'}.", "meaning": f"{'' if shut else 'FinLit' + chr(39) + 's reports don' + chr(39) + 't say what lies behind ' + ('its' if len(silent) == 1 else 'their') + ' quarter. '}The parts that moved {'it' if len(silent) == 1 else 'them'} are in the points below."})
         if len(held) >= 2:
             blocks["told"] = {"kind": "points", "title": "What lies behind the quarter", "items": held[:5]}
     if watch:

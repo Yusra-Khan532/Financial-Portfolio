@@ -24,7 +24,7 @@ VERSION = 1
 TYPES = ("results", "overview", "change", "comparison", "valuation", "sector", "concept", "move", "lately", "ranking", "measure",
          "management", "advice", "howto", "figure", "report", "fund")
 BLOCKS = ("verdict", "scope", "keyfigures", "table", "bridge", "chart", "points", "twosides", "definition", "timeline", "quote", "howtoread", "watch",
-          "nothold", "sources", "followups")
+          "nothold", "plan", "sources", "followups")
 UNITS = ("inr_cr", "inr", "inr0", "num", "pctn", "ppn", "pct", "pct2", "pp", "pp2", "pts2", "x", "x2", "count", "days", "text")
 COLUMN_TYPES = ("text", "money", "percent", "multiple", "number", "date")
 BASES = ("consolidated", "standalone")
@@ -149,11 +149,16 @@ def short(display: str) -> str:
     return display.replace(RUPEE, "").replace(" crore", "")
 
 
+FAR = 11                   # from this many times the earlier figure up, the change is told in words: "+11,311.8%" says only that the base was next to nothing
+
+
 def change(now: Optional[float], then: Optional[float], period: str, source: str, basis: Optional[str] = None) -> Optional[Dict[str, Any]]:
     """The change between two figures in Rs crore. A percent only between two positive figures; with a loss on either side, what happened in
     words, with its size in rupees where both are losses. None when either is not held."""
     if now is None or then is None:
         return None
+    if now > 0 and then > 0 and now / then >= FAR:
+        return cell("up from a very small figure", "text", period, source, basis)
     if now > 0 and then > 0:
         return cell(round((now / then - 1) * 100, 1), "pct", period, source, basis, signed=True)
     if now < 0 and then < 0:
@@ -384,8 +389,23 @@ def _text_block(most: int, fields: Sequence[str] = ("text",)) -> Callable[..., L
     return check
 
 
+PLAN_NAMES = {"gold": "Gold", "platinum": "Platinum"}
+
+
+def _check_plan(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[str]:
+    """What the member's plan leaves out, in one line that names the plan: no figure, and never that FinLit has none."""
+    p = _text_block(45)(b, cells, src)
+    text = str(b.get("text") or "")
+    if PLAN_NAMES.get(str(b.get("plan")), "\0") not in text:
+        p.append("plan: the line doesn't name its plan")
+    if refs(text) or re.search(r"\b(?:not held|doesn't hold|don't hold|holds no)\b", text):
+        p.append("plan: a figure, or a claim that FinLit has none")
+    return p
+
+
 CHECKS: Dict[str, Callable[..., List[str]]] = {
     "verdict": _text_block(45), "scope": _text_block(45), "howtoread": _text_block(110), "nothold": _text_block(60),
+    "plan": _check_plan,
     "definition": _text_block(120, ("text", "detail", "formula", "example")),
     "keyfigures": _items(2, 4, ("name", "cell")), "table": _check_table, "bridge": _check_bridge, "chart": _check_chart, "points": _check_points,
     "twosides": _check_sides, "timeline": _items(2, 6, ("date", "what", "source")), "quote": _items(1, 3, ("text", "speaker", "source")),
@@ -626,7 +646,7 @@ def _table_text(b: Dict[str, Any], cells: Dict[str, Any]) -> List[str]:
 def _block_text(b: Dict[str, Any], cells: Dict[str, Any]) -> List[str]:
     k, s = b["kind"], lambda t: said(t, cells)       # noqa: E731
     head = [s(b["title"])] if b.get("title") else []
-    if k in ("verdict", "scope", "howtoread", "nothold"):
+    if k in ("verdict", "scope", "howtoread", "nothold", "plan"):
         return head + [s(b["text"])]
     if k == "keyfigures":
         return head + ["- " + x["name"] + ": " + s("{" + x["cell"] + "}") + (f" ({s('{' + x['change'] + '}')})" if x.get("change") else "")
@@ -692,7 +712,7 @@ def schema() -> Dict[str, Any]:
                  priority={"type": "integer", "minimum": 1})
     series = obj(["name", "values"], name=text, values={"type": "array", "items": {"type": ["number", "null"]}}, loss={"type": "boolean"})
     blocks = [
-        block("verdict", ["text"], text=text, quoted=obj(["source", "text"], source=text, text=text)), block("scope", ["text"], text=text), block("nothold", ["text"], text=text),
+        block("verdict", ["text"], text=text, quoted=obj(["source", "text"], source=text, text=text)), block("scope", ["text"], text=text), block("nothold", ["text"], text=text), block("plan", ["plan", "text"], plan={"enum": list(PLAN_NAMES)}, text=text),
         block("howtoread", ["text"], text=text, title=text, source=text),
         block("keyfigures", ["items"], items=arr(obj(["name", "cell"], name=text, cell=ref, change=ref, says=text, good={"enum": list(GOOD)}), 2, 4)),
         block("bridge", ["title", "items", "total"], title=text, note=text, items=arr(obj(["name", "cell"], name=text, cell=ref), 2, 6), total=obj(["name", "cell"], name=text, cell=ref)),

@@ -264,7 +264,7 @@ def measure(who: Sequence[Dict[str, Any]], question: str) -> Optional[Dict[str, 
         each = "; ".join(f"{F.whose(o.short)} {'operating' if line == 'opm' else 'net profit'} margin was " + (f"{{{c['cell']}}}" if "cell" in c else "below zero") + (f", against {{{w['cell']}}} a year earlier" if "cell" in w else "")
                          for o, c in zip(ones, now) for w in [o.quarter("then", line)])
         lead = f"{head}. In the {x.period('now')} quarter {each}."
-        unsaid = " FinLit's reports give no reason for the gap."
+        unsaid = " FinLit's figures don't show why." if any(o.who.get("more") for o in ones) else " FinLit's reports give no reason for the gap."
         if len(vals) == len(ones) and hi != lo and not any(re.search(rf"{re.escape(ones[i].short.split()[0])}.*\b(?:higher|better|more)\b", s["text"]) for s in behind) and D.words_in(lead + unsaid, {}) <= F.VERDICT_WORDS:
             lead += unsaid
     reason = next((m.group(1) for s in behind for m in [_REASON.match(s["text"])] if m), "") if _WHY.search(question) and not two else ""
@@ -290,7 +290,7 @@ def measure(who: Sequence[Dict[str, Any]], question: str) -> Optional[Dict[str, 
             first.add(W.sourced(doc, {**ended[0], "text": told_}))
             behind = [s for s in behind if s is not ended[0]] or behind
     if _WHY.search(question) and not behind:
-        lead += " FinLit holds no stated reason for it."
+        lead += " FinLit's figures don't show why." if any(o.who.get("more") for o in ones) else " FinLit holds no stated reason for it."
     # what lies in the figures themselves
     if key == "margin":
         for o in ones:
