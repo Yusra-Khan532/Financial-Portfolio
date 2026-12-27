@@ -3,8 +3,9 @@
 After Christmas (Friday 25 Dec 2026, an NSE holiday) the candles job waited all weekend for "the exchange's 2026-12-25 candles", which would never
 come, and the data was called stale: jobs/schedule.expected_session and its copy prism_candles.expected_session skipped weekends only. Both now use
 the one list (finedge_capture.exchange_holidays), and so do freshness's "the session before" and the sector job. A day NOT in the list is still a
-session, so a day that is really missing keeps warning. The 2027 cases give NSE's 2027 holidays (circular of 22 Dec 2026, as published) the way an
-operator can without a code change, FINEDGE_CAPTURE_HOLIDAYS; 29 Oct 2027 has a Muhurat session and is never given."""
+session, so a day that is really missing keeps warning. NSE's 2027 weekday holidays (circular of 22 Dec 2026, as two published copies give it) are in
+the code's list; 29 Oct 2027 has a Muhurat session and stays a session. A day an operator gives in FINEDGE_CAPTURE_HOLIDAYS counts for every reader
+too (the example is Wed 27 Jan 2027, a day in no list)."""
 from __future__ import annotations
 
 from datetime import date, datetime, timedelta, timezone
@@ -23,7 +24,17 @@ Y2027 = "2027-01-26,2027-03-10,2027-03-22,2027-03-26,2027-04-14,2027-04-15,2027-
 
 @pytest.fixture
 def holidays_2027(monkeypatch):
-    monkeypatch.setenv("FINEDGE_CAPTURE_HOLIDAYS", Y2027)
+    """The code's list alone: nothing given in the environment."""
+    monkeypatch.delenv("FINEDGE_CAPTURE_HOLIDAYS", raising=False)
+
+
+def test_the_code_list_holds_nse_2027_weekday_holidays_and_not_the_muhurat_day(holidays_2027):
+    want = {date.fromisoformat(d) for d in Y2027.split(",")}
+    got = FC.exchange_holidays()
+    assert want <= got and date(2026, 12, 25) in got and all(d.weekday() < 5 for d in want)
+    assert date(2027, 10, 29) not in got                                             # Diwali Laxmi Pujan: a Muhurat session, so a session
+    assert got == want | {date(2026, 12, 25)}                                        # nothing else, and nothing taken from a source not named
+    assert "22 Dec 2026" in FC.EXCHANGE_HOLIDAYS_SOURCE and "Muhurat" in FC.EXCHANGE_HOLIDAYS_SOURCE
 
 
 def at(s: str) -> datetime:
@@ -52,11 +63,14 @@ def test_a_weekday_not_in_the_list_is_still_expected_so_a_missing_day_keeps_warn
 
 
 def test_christmas_is_in_the_one_list_and_a_given_day_counts_everywhere(monkeypatch):
+    monkeypatch.delenv("FINEDGE_CAPTURE_HOLIDAYS", raising=False)
     assert date(2026, 12, 25) in FC.exchange_holidays()
-    assert S.expected_session(at("2027-01-26T17:00")) == date(2027, 1, 26)         # not given: Republic Day 2027 is still expected (not in the list)
-    monkeypatch.setenv("FINEDGE_CAPTURE_HOLIDAYS", "2027-01-26")                   # given without a code change: no session, for every reader
-    assert S.expected_session(at("2027-01-26T17:00")) == date(2027, 1, 25) and P.expected_session(at("2027-01-26T17:00")) == date(2027, 1, 25)
-    assert sector_job.trading_day_on_or_before(date(2027, 1, 26)) == date(2027, 1, 25) and F._prev_weekday(date(2027, 1, 27)) == date(2027, 1, 25)
+    assert S.expected_session(at("2027-01-27T17:00")) == date(2027, 1, 27)         # not given: Wed 27 Jan 2027 is a session (in no list)
+    assert FC.market_hours(at("2027-01-27T11:00")) is True
+    monkeypatch.setenv("FINEDGE_CAPTURE_HOLIDAYS", "2027-01-27")                   # given without a code change: no session, for every reader
+    assert S.expected_session(at("2027-01-27T17:00")) == date(2027, 1, 25) and P.expected_session(at("2027-01-27T17:00")) == date(2027, 1, 25)
+    assert sector_job.trading_day_on_or_before(date(2027, 1, 27)) == date(2027, 1, 25) and F._prev_weekday(date(2027, 1, 28)) == date(2027, 1, 25)
+    assert FC.market_hours(at("2027-01-27T11:00")) is False and "2027-01-27" in sector_job.listed_holidays().split(",")
 
 
 def test_freshness_expects_the_session_before_a_holiday_not_the_holiday():
