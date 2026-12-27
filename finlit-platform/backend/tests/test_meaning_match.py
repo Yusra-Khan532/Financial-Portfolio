@@ -97,7 +97,6 @@ def test_wired_a_bank_question_is_matched_by_meaning_and_its_name_wins_first():
     assert X.match_measures("Testco Bank's retail NIM", blk, "Testco Bank Ltd", "TESTBANK") == []          # a qualifier: never the plain measure
 
 
-
 def test_results_lines_and_the_not_a_measure_class():
     # the coordinator's causes 1 to 4, by class: a results line a bank files, a question mostly of unknown words, and "not a measure"
     assert M.match("what is left of income after running costs", "Banks")["id"] == "operating_profit"
@@ -119,7 +118,6 @@ async def test_a_results_line_meant_at_a_bank_leads_with_the_quarter_not_another
     got = await X.special_items(GW(), "what is left of Testco Bank's income after running costs?", "Testco Bank Ltd", "TESTBANK", {}, "measure",
                                 {}, True)
     assert got == []                                    # nothing special: the quarter's results lead
-
 
 
 def test_short_typed_forms_own_money_and_income_left_both_ways():
