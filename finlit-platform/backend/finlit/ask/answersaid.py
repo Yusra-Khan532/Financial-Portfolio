@@ -305,7 +305,7 @@ class _Call:
         sp = self.speakers
         for n, page in enumerate(self.pages, 1):
             for _, s in _sentences(page):
-                if words.search(s) and 6 <= len(s.split()) <= 80 and s.rstrip()[-1:] not in ("?", ",", ";", ":", "-") and not _BOILER.search(s) and not _LEANS.search(s.strip()):
+                if words.search(s) and 6 <= len(s.split()) <= 80 and s.rstrip()[-1:] in (".", "!", "\u201d", '"') and not _BOILER.search(s) and not _LEANS.search(s.strip()):
                     who = sp.at(n, s)
                     pos = sp.where(n, s)
                     if who in sp.askers:
@@ -317,7 +317,7 @@ class _Call:
                     opening_part = not who and 0 <= pos < sp.opening_end      # before the first question: the management's opening remarks
                     if role is not None and not who and not opening_part:   # no speaker found: whose words they are is not known
                         continue
-                    s = re.sub(r"^Management:\s*", "", s.strip())
+                    s = _LABEL.sub("", s.strip())           # the turn's own label ("Management:", "Asha Rao:") is not their words
                     out.append({"point": "", "quote": s.strip(), "page": n, "section": "transcript", "opening": opening_part, "name": who,
                                 "hits": len(words.findall(s)) + 3 * (len(strong.findall(s)) if strong else 0)})
         return sorted(out, key=lambda p: -p["hits"])
@@ -360,6 +360,29 @@ def carry(d: F._Doc, text: str, period: str, src: str, key: str) -> str:
     hold = D._PERIOD.findall(text)
     out = "".join(_SAID_FIGURE.sub(put, part) + (hold[i] if i < len(hold) else "") for i, part in enumerate(left))
     return out
+
+
+def _trend(d: F._Doc, who: Dict[str, Any], kid: str, label: str) -> Optional[Dict[str, Any]]:
+    """A measure by quarter as the company printed it (FinLit's KPI registry: each value with the filing, page and line it was read from), for a
+    question that asks its trend ("the bank's credit cost trend"); the last five quarters held, oldest first. None when fewer than two are held."""
+    filed = (((who.get("registry") or {}).get("company") or {}).get("kpis") or {}) if isinstance(who.get("registry"), dict) else {}
+    by_end: Dict[str, Dict[str, Any]] = {}
+    for c in filed.get(kid) or []:
+        doc = (c or {}).get("document") or {} if isinstance(c, dict) else {}
+        if isinstance(c, dict) and c.get("value") is not None and c.get("periodEnd") and str(doc.get("link") or "").startswith("https://"):
+            by_end.setdefault(str(c["periodEnd"]), c)
+    held = [by_end[k] for k in sorted(by_end)][-5:]
+    if len(held) < 2:
+        return None
+    parts = []
+    for n, c in enumerate(held):
+        doc = c["document"]
+        src = d.source(str(doc.get("title") or doc.get("kind") or "Company filing"), date=str(doc.get("filed") or "")[:10], page=doc.get("page"), link=doc["link"])
+        period = str(c.get("quarter") or c.get("period") or c["periodEnd"])
+        cid = d.put(f"trend.{kid}{n}", D.cell(float(c["value"]), "pct2", period, src))
+        parts.append(f"{period} {{{cid}}}")
+    return {"claim": f"{label} by quarter, as the company printed it: " + ", ".join(parts) + ".", "meaning": "From the company's own filings, beside what the management said.",
+            "about": "trend"}
 
 
 VOLUME_KPIS = (("volume_growth", "Volume growth"), ("underlying_volume_growth", "Underlying volume growth"))
@@ -515,12 +538,23 @@ def _notes(subject: str, question: str, seen: Sequence[str], heading: str, whole
         out.append(MISSING["capex"][1] + ", and didn't say how it's funded" if no_figure else "didn't say how its capex plan is funded")
     elif no_figure:
         out.append(MISSING[subject][1])
+    if subject == "volprice" and re.search(r"\bacquisitions?\b|\binorganic\b", question, re.I) and not _ACQUIRES.search(whole or " ".join(seen)):
+        out.append("didn't mention acquisitions")        # only when no one on the whole call did (as for funding)
+    horizon = _HORIZON.search(question)
+    if subject == "capex" and horizon and not any(_FUTURE_TIME.search(t) and on_subject("capex", t) for t in seen):
+        span = re.sub(r"^the next (\w+) years$", r"\1-year", horizon.group(0).lower()).replace("the coming years", "longer-term").replace("the medium term", "medium-term")
+        out.insert(0, f"gave no {span} capex plan")          # "gave no three-year capex plan": short, so the rest of line one keeps both parts
     if _ASKS_GUIDANCE.search(question) and subject in ("credit", "margins", "demand", "guidance") and not any(_FORWARD.search(t) for t in seen):
         out.insert(0, "gave no guidance" + ("" if subject == "guidance" else f" on {heading}"))
     return " and ".join(out)
 
 
 _FUNDS = re.compile(r"\b(?:fund(?:ed|ing|s)?|financ\w+|accruals?|debt|borrow\w*|equity|internal cash|cash flows?|QIP|rais(?:e|ed|ing))\b", re.I)
+_ACQUIRES = re.compile(r"\bacqui\w+|\binorganic\b|\bM&A\b|\bbuy-?outs?\b|\btakeovers?\b", re.I)
+# a question's time span for a plan ("for the next three years"), and a sentence that names a time ahead
+_HORIZON = re.compile(r"\bthe next (?:two|three|four|five|few|\d+) years\b|\bthe coming years\b|\bthe medium term\b", re.I)
+_FUTURE_TIME = re.compile(r"\bnext (?:two|three|four|five|few|\d+) years\b|\bcoming years\b|\bmedium term\b|\bover the next\b|\bby FY ?\d{2}\b|\bFY ?2[89]\b|\bFY ?3\d\b|"
+                          r"\b20(?:2[89]|3\d)\b", re.I)
 _ANY_FUNDING = re.compile(r"\b(?:debt|cash ?flows?|borrow\w*|equity|accruals?|fund(?:ed|ing)|QIP|loans?)\b", re.I)
 _ASKS_FUNDING = re.compile(r"\bfund\w*|\bfinanc\w*|\bpa(?:y|id) for\b", re.I)
 _ASKS_GUIDANCE = re.compile(r"\bguid\w*|\boutlook\b|\bexpect\w*|\bforecast\w*|\bgoing forward\b", re.I)
@@ -662,6 +696,8 @@ def _line_one(call: "_Call", d: F._Doc, subject: str, said_by: str, top: Dict[st
     clause = ""
     if first and (cause or (fig and _digits(fig) not in _digits(say))):
         clause = first["text"] if cause or not say else _clause_with(first["text"], fig)
+    if first and not say and not clause:                   # no point of FinLit's words: the first quote itself, after "said"
+        clause = _FILLER.sub("", first["text"])
     base = f"On {when}, {mgmt} {notes}" if notes else f"On {when}, {said_by}"
     joiner = f"; {its} said that " if notes else " said that "
 
@@ -748,7 +784,17 @@ def company(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
     if lead_p is not None and not asked_word.search(found[0]["quote"]):
         found.remove(lead_p)
         found.insert(0, lead_p)
-        lead_by, _ = _who(found[0]["name"], role, short, bool(found[0].get("opening")))
+    ahead = next((p for p in found if _FORWARD.search(p["quote"])), None) if _ASKS_GUIDANCE.search(question) else None
+    if ahead is not None and not _FORWARD.search(found[0]["quote"]):   # guidance asked: what the management said of the period ahead leads
+        found.remove(ahead)
+        found.insert(0, ahead)
+    found.sort(key=lambda p: D.words_in(p["quote"], {}) > QUOTE_WORDS)     # what can be quoted whole leads line one; the order kept otherwise
+    if _ASKS_GUIDANCE.search(question) and not _FORWARD.search(found[0]["quote"]):
+        ahead = next((p for p in found if _FORWARD.search(p["quote"]) and D.words_in(p["quote"], {}) <= QUOTE_WORDS), None)
+        if ahead is not None:
+            found.remove(ahead)
+            found.insert(0, ahead)
+    lead_by, _ = _who(found[0]["name"], role, short, bool(found[0].get("opening")))
     # the question's second part (how the capex plan is funded), or the outlook's second guidance (the margin beside revenue growth): the point
     # that answers it, when the first does not
     also = next((p for p in found if _ASKS_FUNDING.search(question) and subject == "capex" and _FUNDS.search(p["quote"]) and not _FUNDS.search(found[0]["quote"])), None)
@@ -805,13 +851,16 @@ def company(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
             _, by = _who(p["name"], role, short, bool(p.get("opening")))
             items.append({"claim": claim, "meaning": f"\u201c{p['quote']}\u201d ({by})" if plain else f"Their words, with figures, are on the page given in the source ({by}).",
                           "about": "said", "detail": True, "source": d.source(f"{name}: earnings call transcript", date=call.filed, page=p["page"], link=call.link)})
+    trend = _trend(d, who, "credit_cost", "Credit cost") if subject == "credit" and re.search(r"\btrend\b|\bover (?:the )?(?:last|past)\b|\bby quarter\b", question, re.I) else None
+    if trend:                                              # the question's other half: the trend, from the filings
+        items.insert(0, trend)
     vol = _volume(d, who) if subject in ("demand", "volprice") else None
     if vol:
         items.append(vol)
     fig = _figures(d, who)
     if fig:
         items.append(fig)
-    if len(items) >= 2:
+    if len(items) >= 2 or trend:
         blocks.append({"kind": "points", "title": f"What else the call said, and what the figures show", "items": items[:5]})
     return _close(d, who, "management", blocks, src, short)
 

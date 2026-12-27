@@ -496,3 +496,62 @@ def test_didnt_say_how_its_funded_only_when_the_whole_call_holds_no_word_of_fund
     for elsewhere in ("Analyst One: What is the net debt at the end of the half?", "Asha Rao: Our return on equity improved again this half."):
         lead = blocks(S.company(_call([plan, elsewhere]), q), "verdict")[0]["text"]
         assert "funded" not in lead and lead.startswith("On the call of 28 Oct 2026 (Q2 FY27), Kappa's management gave no figure for its capex plan")
+
+
+def test_com10_says_when_no_one_on_the_call_mentioned_acquisitions():
+    q = "Is the company's growth coming from volume, price or acquisitions?"
+    said = "Vikram Sen: Volumes grew 6% and we took a price increase of about 3% in the quarter."
+    pts = {"margins": [{"point": "Volumes grew 6%, with a price increase of about 3%", "page": 3, "quote": said[12:]}]}
+    assert "didn't mention acquisitions" in blocks(S.company(_call([said], pts), q), "verdict")[0]["text"]
+    lead = blocks(S.company(_call([said, "Analyst One: Any plans for acquisitions in the south?"], pts), q), "verdict")[0]["text"]
+    assert "acquisitions" not in lead
+
+
+def test_com17_says_when_no_plan_was_given_for_the_years_asked():
+    q = "What is the company's capex plan for the next three years, and how will it be funded?"
+    done = "Vikram Sen: On the capex front, the Rs 400 crore programme is nearly complete and was funded from internal accruals."
+    pts = {"capex": [{"point": "The Rs 400 crore programme is nearly complete and was funded from internal accruals", "page": 3, "quote": done[12:]}]}
+    doc = S.company(_call([done], pts), q)
+    assert D.validate(doc) == [] and "Kappa's management gave no three-year capex plan; its chief financial officer said" in blocks(doc, "verdict")[0]["text"]
+    ahead = done + " Over the next three years we plan capex of Rs 900 crore across two plants."
+    assert "capex plan" not in blocks(S.company(_call([ahead], pts), q), "verdict")[0]["text"]
+
+
+def test_bnk10_the_trend_from_the_filings_stands_beside_what_was_said():
+    q = "What is the bank's credit cost trend, and what is management guiding?"
+    said = "Vikram Sen: Credit costs were low at 48 basis points in the quarter across the book."
+    w = _call([said], {"guidance": [{"point": "Credit costs were low at 48 basis points", "page": 3, "quote": said[12:]}]})
+    doc_ = {"link": "https://nsearchives.nseindia.com/corporate/KAPPA_deck.pdf", "title": "Kappa Foods: investor presentation", "filed": "2026-10-28", "page": 9}
+    w["registry"] = {"company": {"kpis": {"credit_cost": [{"value": v, "periodEnd": e, "quarter": qn, "document": doc_} for v, e, qn in
+                                                          ((0.52, "2026-03-31", "Q4 FY26"), (0.50, "2026-06-30", "Q1 FY27"), (0.48, "2026-09-30", "Q2 FY27"))]}}}
+    doc = S.company(w, q)
+    assert D.validate(doc) == []
+    assert any(p["about"] == "trend" for b in blocks(doc, "points") for p in b["items"])
+    assert "Q4 FY26 0.52%, Q1 FY27 0.50%, Q2 FY27 0.48%" in D.to_text(doc)
+    assert not blocks(S.company(_call([said], {"guidance": [{"point": "Credit costs were low at 48 basis points", "page": 3, "quote": said[12:]}]}), q), "points")
+
+
+def test_a_quote_is_a_whole_sentence_ending_in_its_stop():
+    said = "Asha Rao: We don't see any credit cost impact from the new rules on our book"
+    w = _call([said])
+    doc = S.company(w, "What did management say about credit cost on the last call?")
+    assert not blocks(doc, "quote")
+
+
+def test_guidance_asked_puts_the_period_ahead_first_and_with_no_point_line_one_quotes_it():
+    q = "What is the bank's credit cost trend, and what is management guiding?"
+    now = "Asha Rao: Overall it was a strong quarter across all key metrics, including credit cost and growth."
+    ahead = "Asha Rao: And we are reasonably comfortable with the credit cost outlook for FY28."
+    doc = S.company(_call([now + " " + ahead]), q)
+    v = blocks(doc, "verdict")[0]
+    assert D.validate(doc) == [] and blocks(doc, "quote")[0]["items"][0]["text"] == ahead[10:]
+    assert v["text"].endswith("said \u201cwe are reasonably comfortable with the credit cost outlook for FY28.\u201d") and v["quoted"]["text"] == ahead[10:]
+
+
+def test_line_one_leads_with_a_sentence_short_enough_to_quote():
+    q = "What is the bank's credit cost trend, and what is management guiding?"
+    long = ("Asha Rao: Overall I would just say that the first half shows that we will keep growing the book in every segment, in every city and in every "
+            "product line that we run, while credit costs and the cost of funds and the opex all stay where we have guided them for the year as a whole and beyond.")
+    ahead = "Asha Rao: And we are reasonably comfortable with the credit cost outlook for FY28."
+    doc = S.company(_call([long + " " + ahead]), q)
+    assert D.validate(doc) == [] and blocks(doc, "quote")[0]["items"][0]["text"] == ahead[10:] and "quoted" in blocks(doc, "verdict")[0]
