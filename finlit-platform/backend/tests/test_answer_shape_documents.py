@@ -502,3 +502,10 @@ def test_a_long_learn_page_title_never_hides_that_the_lead_is_an_faq():
     t = A.doc_text(doc)
     assert "› Questions people ask" in t.split("\n")[0]
     assert L.faq_whole(t)[0] == q and L.line_one_misses(q, t) == "line one does not hold the asked thing: 10"
+
+
+def test_an_institution_on_the_offered_questions_page_is_the_same_subject():
+    question = "What is the RBI repo rate now, and when did it last change?"
+    doc = _general('The closest question FinLit answers is: "What is the repo rate now?"', "RBI monetary policy", faq="What is the repo rate now?",
+                   blocks=[{"kind": "howtoread", "title": "What it means", "text": "6.00%, from 4 Dec 2026, after a 0.5-point rise.", "source": "s1"}])
+    assert _verdict(question, doc) == "partial"          # the closest question, at most partial; never a fail for "another subject"

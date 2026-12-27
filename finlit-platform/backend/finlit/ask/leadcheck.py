@@ -286,7 +286,8 @@ def not_a_pass(question: Optional[str], text: Optional[str]) -> Optional[str]:
 # The coordinator, 27 Dec 2026, on B7's 107 general documents: "Direct must fail when line one, or the closest question offered, doesn't share the
 # question's subject" (XIM-07: India's top 10 exports answered with buffalo meat; ETF-06, CTY-IN-04, XIM-16, CMD-04, CUR-07, COM-30, BNK-05). The
 # question offered is read by the same rule as a leading FAQ's question (another measure, company or place is a fail), and an institution the
-# question names (the RBI, SEBI, the IMF) must stand in it too: "Are NBFCs' bad loans rising?" is not the RBI's Financial Stability Report.
+# question names (the RBI, SEBI, the IMF) must stand in it or on its page: "Are NBFCs' bad loans rising?" on the NBFC page is not the RBI's
+# Financial Stability Report, while "What is the repo rate now?" on the RBI monetary policy page is the RBI's repo rate (CBK-01).
 _INSTITUTION = re.compile(r"\b(?:rbi|sebi|amfi|imf|nse|bse|mospi|irdai|pfrda|npci|cbdt|cbic|gst council|opec|world bank|ecb|fomc|fed|federal reserve|"
                           r"financial stability report|world economic outlook|mpc)\b", re.I)
 _SAME_INSTITUTION = {"federal reserve": "fed", "fomc": "fed", "mpc": "rbi"}
@@ -318,7 +319,7 @@ def closest_answers(question: Optional[str], text: Optional[str]) -> Tuple[bool,
     ok, why = answers_asked(question, offered, "")
     if not ok:
         return False, "the closest question offered: " + why
-    lost = sorted(_institutions(question) - _institutions(offered))
+    lost = sorted(_institutions(question) - _institutions(offered) - _institutions(text or ""))   # in the question offered or on its page
     return (False, f"the closest question offered: another subject: {lost[0]} not in it") if lost else (True, "")
 
 
