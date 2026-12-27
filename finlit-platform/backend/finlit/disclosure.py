@@ -404,6 +404,12 @@ async def refresh(store, settings=None, *, client: Optional[httpx.AsyncClient] =
             except Exception as exc:
                 log.warning("fund facts step %s failed: %r", name, exc)
                 out[name] = {"status": "failed", "why": f"{type(exc).__name__}: {str(exc)[:160]}"}
+        try:     # task #655: AMFI's half-yearly size list, asked for only while the last half-year's is not held. Not one of the run's facts: its failure is
+            from .mfflags import caplist                         # noted beside the summary and never turns the run partial (the list held stays in use)
+            size_list = await caplist.step(store, client, today)
+        except Exception as exc:
+            log.warning("AMFI size list not read: %r", exc)
+            size_list = {"status": "failed", "why": f"{type(exc).__name__}: {str(exc)[:160]}"}
     finally:
         if own:
             await client.aclose()
@@ -411,7 +417,7 @@ async def refresh(store, settings=None, *, client: Optional[httpx.AsyncClient] =
     # 'partial' = some steps ok, some not. The essential step is the scheme master (every other figure hangs on its scheme list): the worker treats a
     # partial run with it ok as degraded, never as failed. The expense ratios and fund sizes already held are kept and keep being served, each with its
     # date (`serving` below), until a later run replaces them.
-    summary = {"status": "ok" if statuses == {"ok"} else ("failed" if "ok" not in statuses else "partial"), **out}
+    summary = {"status": "ok" if statuses == {"ok"} else ("failed" if "ok" not in statuses else "partial"), **out, "sizeList": size_list}
     if any(v.get("status") != "ok" for v in out.values()):
         try:
             async with store.pool.acquire() as conn:

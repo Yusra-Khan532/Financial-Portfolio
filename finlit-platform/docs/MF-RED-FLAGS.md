@@ -21,7 +21,7 @@ figure; they never show a threshold and never say buy, sell, hold, switch or exi
 |---|---|
 | `mf_flag_thresholds` | Every Amber / Red / Watch trigger and setting, one row per (flag ID, asset class, level, param). Filled at start-up from `defaults.py` with `ON CONFLICT DO NOTHING` (`store.migrate` seeds): a row the team changed is never overwritten. Asset class is the most specific that has a row: the sub-category key (e.g. `small-cap`), then `equity` / `hybrid` / `debt` / `liquid` / `fof` / `passive`, then `active` / `passive`, then `all`. |
 | `mf_red_flags` | One row per scheme family from the latest run: `flags` (ID, title, level, critical, the fund's value, data date, sentence; Critical first, then Red, Amber, Watch in the rulebook's order), `not_enough` (rules the fund is too young for), counts. |
-| `mf_flag_history` | Values FinLit did not keep before (direct TER, benchmark, managers, category, large / mid / small mix per portfolio month), one row each time a value is first seen or changes. Insert-only. |
+| `mf_flag_history` | Values FinLit did not keep before (direct TER, benchmark, managers, category, and `mix_amfi`, the large / mid / small mix per portfolio month by AMFI's list; `mix`, recorded 12-27 Dec 2026 by live market cap, is no longer read), one row each time a value is first seen or changes. Insert-only. |
 | `mf_meta` `mfflags:run`, `mfflags:backtest` | Counts of the latest run per category and per rule; the 5-year back-test. |
 
 ## API
@@ -47,8 +47,20 @@ figure; they never show a threshold and never say buy, sell, hold, switch or exi
 
 * Return and risk rules are read at the latest complete month-end and re-read each night (the same ruler as the screener).
 * The equity portfolio rules (E1-E15) skip index funds and ETFs: SEBI exempts index-replicating schemes from those caps.
-* E1 size buckets use FinLit's full-market-cap rank (top 100 large, 101-250 mid, 251 on small; clause 2.7 of the Master Circular), not AMFI's
-  half-yearly list, and run only when 90% of the equity weight is matched to a ranked company.
+* E1 and E2 read AMFI's half-yearly list of large, mid and small companies, as the rulebook says (`caplist.py`; one step of the nightly `refresh-facts`,
+  which asks AMFI only while the last half-year's list is not held; kept in `mf_meta` `amfi:caplist`). Until 27 Dec 2026 they used today's market-cap
+  rank: 19 of the 26 funds shown below their mandate then were not. A list is used for the portfolios after its date; in the first month (January, July)
+  the list before it counts too and the milder answer stands, because SEBI gives schemes a month to follow a new list. E1 is Red only when the fund is
+  below the minimum even if every company missing from the list (listed since, or abroad) had the size it lacks, and runs only when 90% of the equity is
+  on the list. With no list for the month E1 answers "not loaded yet".
+* REITs count towards the least equity of E1 and H1, and towards the size split: SEBI's circular of 28 Nov 2025 makes them equity-related from 1 Jan
+  2026, and AMFI's list has them. InvITs stay out. H1's upper edge reads shares alone (REIT units bought before 2026 may sit outside equity), and so does
+  H2 (tax treatment looks at shares).
+* C6 leaves out a free allowance ("not more than 12% of the original cost: Nil") and an old entry or sales load still in AMFI's text (`exitload.py`).
+  The Mutual Fund Score and the screener read the text with their own reader (`mfscore/exitload.py`), which this task does not change.
+* R4 is not read for liquid, overnight and money market funds while the risk-free rate is a fixed 6%: their return over the T-bill is a few hundredths of
+  a point, so the 6% would decide the answer (14 of 16 overnight funds were Red on it). PXY and P1 cover them.
+* M5 needs 3 other active schemes with a 3-year rank (`min_others`, FinLit's own setting, in the table): one other scheme is always 0% or 100%.
 * Sortino counts months below 0 as downside. The risk-free rate is the configured 6% (row `RF`); the T-bill series is not stored.
 * Equity and hybrid excess return against the benchmark TRI is not worked out (no TRI series); debt is measured against the category median, as the
   rulebook says.

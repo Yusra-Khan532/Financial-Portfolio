@@ -245,7 +245,7 @@ def scheme(code, family, plan, category="Equity Scheme - Large Cap Fund", **kw):
 
 def empty_data(schemes):
     return {"schemes": schemes, "monthly": {}, "launch": {}, "ters": {}, "exits": {}, "bench": {}, "managers": {}, "aum_m": {}, "ports": {}, "etf": {},
-            "cap_rank": {}, "loss": {}, "prism": {}, "history": {}}
+            "cap_lists": [], "loss": {}, "prism": {}, "history": {}}
 
 
 def test_the_job_reads_the_direct_growth_option_and_a_one_plan_etfs_only_ter():
