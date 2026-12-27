@@ -1,0 +1,25 @@
+/** Task #666: a page the server sent with its text shows that text at once instead of the opening logo, and keeps it until the
+ *  page has its own data. The one switch, and the kinds of page that have it, is TEXT_FIRST in public/theme-init.js, which runs before anything is
+ *  painted; the app only reads what it set on <html>. */
+import { serverPage, type ServerPage } from "./serverPage";
+
+const mark = () => (typeof document === "undefined" ? null : document.documentElement.getAttribute("data-text-first"));
+
+/** The server's text this page opened with, when it is on screen already and stays until the data is in; null everywhere else. */
+export const textFirst = (path: string): ServerPage | null => (mark() === "page" ? serverPage(path) : null);
+
+/** The reader has gone on to another page inside the app: that one opens as pages always do. */
+export function pageLeft(): void {
+  if (mark() === "page") document.documentElement.setAttribute("data-text-first", "on");
+}
+
+let first = true;
+/** Once, for the page the visit opened with: the reader may have scrolled its text before the app was there, so the app must not put it back at the top. */
+export function keepsFirstPlace(path: string): boolean {
+  const was = first; first = false;
+  return was && textFirst(path) !== null;
+}
+/** Tests only. */
+export const forgetFirstPlace = (): void => { first = true; };
+
+export const TEXT_KINDS = /^\/(stocks\/[^/]+|(funds|ipo)\/\d+|glossary\/[^/]+|learn\/(sectors|economy|indices|tools)\/.+?)\/?$/;

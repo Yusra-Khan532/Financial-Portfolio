@@ -21,6 +21,7 @@ import "@fontsource-variable/inter/wght.css";
 import "./styles/rupee.css";   // S6 (task #666): the rupee sign from its own small file (after the font's sheet, so it wins)
 import { aliasInter } from "./lib/interAlias";
 import { keepServerPage } from "./lib/serverPage";
+import { TEXT_KINDS } from "./lib/textFirst";
 import "./lib/title";   // reads the canonical address the server sent before any navigation (one address per page)
 import "@fontsource-variable/source-serif-4/wght.css";
 import "./styles/typescale.css";
@@ -103,6 +104,7 @@ const client = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFoc
 
 aliasInter();   // task #631 DS3: plain "Inter" is the same variable build as "Inter Variable"
 keepServerPage();   // task #758: the server's text for this page, shown if the app cannot load its own data (lib/serverPage)
+if (TEXT_KINDS.test(window.location.pathname)) document.documentElement.setAttribute("data-text-first", "page");
 startVitals();  // task #672: real-visitor page speed, one page load in five, first-party only (lib/vitals.ts)
 const draw = () => createRoot(document.getElementById("root")!).render(
   <StrictMode>

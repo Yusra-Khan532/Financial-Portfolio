@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { ServerPage } from "../lib/serverPage";
 
 /** Task #758: the server's own text for this company (lib/serverPage), shown when the live report cannot be: a fresh copy of the kept nodes,
  *  never HTML built from strings. */
 export function ServerCopy({ page }: { page: ServerPage }) {
   const box = useRef<HTMLDivElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {   // before the paint: where the text is on screen already (task #666) it never blinks
     const el = box.current; if (!el) return;
     const copy = document.createElement("div");   // the page already has its <main>: a second one inside it would be two "main" landmarks
     for (const a of page.node.attributes) copy.setAttribute(a.name, a.value);
@@ -28,4 +28,12 @@ export function WaitingWithText({ page, after = 0, card }: { page: ServerPage; a
     return () => clearTimeout(t);
   }, [after]);
   return <>{card(shown)}{shown && <ServerCopy page={page} />}</>;
+}
+
+/** Task #666: the page opened with the server's text, so the text stays exactly where it is until the page has its data. Nothing is put above it: what the
+ *  wait is about is said to screen readers, and shown over the foot of the screen once it lasts (`note` after `after` ms). */
+export function TextWhileLoading({ page, note, after = 4000 }: { page: ServerPage; note: ReactNode; after?: number }) {
+  const [late, setLate] = useState(after <= 0);
+  useEffect(() => { if (after <= 0) { setLate(true); return; } const t = setTimeout(() => setLate(true), after); return () => clearTimeout(t); }, [after]);
+  return <><ServerCopy page={page} /><div className={late ? "prep-toast text-late" : "ll-sr"} role="status">{late && <i aria-hidden="true" />}{note}</div></>;
 }

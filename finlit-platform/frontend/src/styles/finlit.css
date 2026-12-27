@@ -791,3 +791,14 @@ footer.band { padding-block: 0; border-top: 1px solid rgba(255,255,255,.08); }
 
 /* task #923: "provider figures as of <day>" (components/ProviderMark.tsx): one quiet line, the warning tone, never a banner */
 .provider-mark { margin: 8px 0; padding: 8px 12px; border-left: 3px solid var(--warn); background: var(--warn-soft); color: var(--text); font-size: var(--fs-14); line-height: 1.45; border-radius: 4px; }
+
+/* LAB: the server's text in place of the second loading logo */
+html[data-text-first="page"] main > * { animation: none; }
+html[data-text-first="page"] .ph { animation: none; }
+.prep-toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 40; max-width: min(560px, calc(100vw - 32px)); background: var(--s2); color: var(--text); border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill); padding: 9px 16px; font-size: var(--fs-13); box-shadow: var(--lift); display: flex; gap: 10px; align-items: center; }
+.prep-toast i { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex: none; }
+.prep-toast.text-late { width: max-content; }   /* two lines on a phone, not five over the text */
+html[data-text-first="page"] [data-seo] { overflow-wrap: break-word; }
+html[data-text-first="page"] [data-seo] :is(h1, h2, h3) { font-family: inherit; }
+html[data-text-first="page"] [data-seo] table { width: 100%; }
+html[data-text-first="page"] [data-seo] :is(th, td) { white-space: normal; padding: 8px 6px; }
