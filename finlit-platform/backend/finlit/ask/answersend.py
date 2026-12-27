@@ -32,6 +32,7 @@ from . import (
     answerconcept,
     answerdebt,
     answerdoc,
+    answerfacts,
     answerfill,
     answergate,
     answerheld,
@@ -168,6 +169,11 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         behind = None
     if behind and not answerplan.elsewhere(question):      # what makes its ROE, how long customers take to pay, its cash, how it earns
         plan = {"type": "held", "blocks": (), "sides": ("", "")}
+    fact = answerfacts.asked(question) if len(named) < 2 and (named or page_symbol) else None
+    if fact:                                               # one company's facts (its segments, dates, risks, auditor ...): their own document
+        doc = await _facts(gw, pool, named, page_symbol, question, fact, levels, tier, one)
+        if doc:
+            return doc
     if plan is None or len(named) > answercompare.MOST or plan["type"] not in FILLED or (plan["type"] == "move" and not (MOVE_ON and named)):
         return None
     page = ""
@@ -296,6 +302,86 @@ async def _read(gw: Any, path: str, subject: str, params: Optional[Dict[str, Any
         return await (gw.json(path, params, subject=subject) if params else gw.json(path, subject=subject))
     except Exception:                                      # noqa: BLE001
         return None
+
+
+_STORE_ASKS = frozenset({"dates", "pay", "risks", "redflags", *answerfacts.ASKS})       # what needs FinLit's own documents and filings, not a route
+
+
+async def _facts_store(pool: Any, sym: str, fact: str) -> Optional[Dict[str, Any]]:
+    """The company's documents and filings an answer of answerfacts reads: its newest checked annual report, results filing and call (each
+    with its pages' text), its exchange filings of the last two years, the first day FinLit holds a filing of it, the last day filings were
+    read, and its results calendar. None when they cannot be read: the answer is then left to the plain path, never "not read"."""
+    from datetime import timedelta
+
+    from ..calendars import SOURCE_RESULTS, today_ist
+    from ..myinvest.week import FILING_SOURCE
+    if pool is None:
+        return None
+
+    def js(v: Any, empty: Any) -> Any:
+        return v if isinstance(v, (dict, list)) else json.loads(v or json.dumps(empty))
+    today, out = today_ist(), {}
+    try:
+        async with pool.acquire() as conn:
+            for key, kind in (("annual", "Annual report"), ("results", "Results filing"), ("call", "Call transcript")):
+                r = await conn.fetchrow("SELECT a.link, a.filed, a.article, d.pages FROM doc_articles a JOIN document_pages d ON d.link = a.link "
+                                        "WHERE a.symbol = $1 AND a.kind = $2 AND a.status = 'ok' AND a.filed IS NOT NULL ORDER BY a.filed DESC LIMIT 1", sym, kind)
+                out[key] = {"kind": kind, "filed": r["filed"].isoformat(), "link": r["link"], "article": js(r["article"], {}), "pages": js(r["pages"], [])} if r else None
+            rows = await conn.fetch("SELECT item_date, title, line, category, lead, link FROM feed_items WHERE symbol = $1 AND source = $2 AND item_date BETWEEN $3 AND $4 "
+                                    "ORDER BY item_date DESC, id DESC LIMIT 400", sym, FILING_SOURCE, today - timedelta(days=730), today)
+            out["filings"] = [dict(x) for x in rows]
+            out["filings_since"] = await conn.fetchval("SELECT min(item_date) FROM feed_items WHERE symbol = $1 AND source = $2", sym, FILING_SOURCE)
+            out["filed_to"] = await conn.fetchval("SELECT max(item_date) FROM feed_items WHERE auto AND source = $1 AND item_date BETWEEN $2 AND $3",
+                                                  FILING_SOURCE, today - timedelta(days=30), today)
+            if fact == "dates":
+                out["calendar"] = [x["item_date"] for x in await conn.fetch("SELECT DISTINCT item_date FROM feed_items WHERE kind = 'result' AND symbol = $1 "
+                                                                              "AND source = $2 AND item_date >= $3", sym, SOURCE_RESULTS, today - timedelta(days=400))]
+    except Exception as e:                                 # noqa: BLE001 (the question then keeps its plain answer)
+        log.info("ask: the documents of %s are not read (%s)", sym, type(e).__name__)
+        return None
+    return out
+
+
+async def _facts(gw: Any, pool: Any, named: Sequence[str], page_symbol: Optional[str], question: str, fact: str, levels: Sequence[str], tier: str,
+                 one: Callable[..., Awaitable[Dict[str, Any]]]) -> Optional[Dict[str, Any]]:
+    """The document of answerfacts for one company's question, with the reads it needs and only those, a part the plan leaves out never read;
+    None when the company or a read it can't stand without is missing, so the plain path answers."""
+    from ..calendars import today_ist
+    sym = named[0] if named else ""
+    if not sym and page_symbol:                            # the page's company as FinLit's own list writes it, never as sent
+        _, known = await companies.load(gw)
+        sym = next((s for s in known if s.upper() == str(page_symbol).upper()), "")
+    if not sym:
+        return None
+    c = await one(gw, sym, pool, more={"institutions": "holders", "dates": "dividends"}.get(fact, ""), levels=levels)
+    who: Dict[str, Any] = dict(c)
+    if fact in _STORE_ASKS:
+        store = await _facts_store(pool, sym, fact)
+        if store is None:
+            return None
+        who.update(store)
+    if fact == "mix":
+        who["mix"] = await _read(gw, f"/api/company-mix/{sym}", f"The revenue mix of {sym}")
+        if who["mix"] is None:
+            return None
+        who.update({k: v for k, v in ((await _facts_store(pool, sym, fact)) or {}).items() if k in ("results", "call")})
+    elif fact == "insiders":
+        body = await _read(gw, f"/api/insider/{sym}", "The insider trades")
+        if not isinstance(body, dict):
+            return None
+        who["insider"], who["insider_since"] = body, body.get("since")
+    elif fact == "volatility":
+        if answerfacts.opens(tier, answerfacts.STATS_GATE):
+            who["stats"] = await _read(gw, f"/api/stocks/{sym}/stats", "The price statistics")
+        if answerfacts.opens(tier, answerfacts.BETA_GATE):
+            who["prism"] = await _read(gw, "/api/prism/reports/latest", f"FinLit Prism for {sym}", {"symbol": sym})
+    elif fact == "redflags" and answerfacts.opens(tier, answerfacts.CHECKS_GATE):
+        who["checks"] = await _read(gw, f"/api/stocks/{sym}/checks", "The accounting checks")
+    doc = await asyncio.to_thread(answerfacts.answer, who, fact, question, tier, today_ist())
+    faults = answerdoc.validate(doc) if doc else []
+    if faults:
+        log.warning("ask: the facts document is not sent: %s", "; ".join(faults[:3]))
+    return answerdoc.with_sources(doc) if doc and not faults else None
 
 
 # since the Tata Motors demerger the commercial vehicle company carries the old name alone: told apart by what it makes

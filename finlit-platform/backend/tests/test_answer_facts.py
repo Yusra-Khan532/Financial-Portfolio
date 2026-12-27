@@ -454,3 +454,46 @@ def test_no_bank_question_is_claimed_both_by_what_management_said_and_by_the_fac
     assert both == []
     if said:
         assert AF.asked("What did management say about the risks to the business?") is None
+
+
+def _send(monkeypatch, store, reads):
+    """The send path with FinLit's reads faked: what each read was asked for is kept in `reads`."""
+    import asyncio
+
+    from finlit.ask import answersend as S
+
+    async def named(*_):
+        return ["DIXON"]
+
+    async def company(_gw, sym, *_, **__):
+        return {**_co(), "stock": STOCK}
+
+    async def read(_gw, path, _subject, params=None):
+        reads.append(path)
+        return {"/api/stocks/DIXON/stats": STATS, "/api/prism/reports/latest": PRISM}.get(path)
+
+    async def facts_store(*_):
+        return store
+    monkeypatch.setattr(S.companies, "named_in", named)
+    monkeypatch.setattr(S, "_company", company)
+    monkeypatch.setattr(S, "_read", read)
+    monkeypatch.setattr(S, "_facts_store", facts_store)
+    return lambda q, tier="gold": asyncio.run(S.build(None, q, tier=tier))
+
+
+def test_the_send_path_gives_the_facts_document_and_reads_only_what_the_plan_opens(monkeypatch):
+    reads = []
+    build = _send(monkeypatch, {"annual": ANNUAL, "filings": FILINGS, "filings_since": date(2025, 1, 2)}, reads)
+    doc = build("What are the main risks to Dixon's business?")
+    assert D.validate(doc) == [] and doc["blocks"][0]["text"].startswith("Dixon's annual report of 5 Aug 2026 names")
+    free = build("How volatile is Dixon's stock (beta, 52-week range) compared with the market?", tier="basic")
+    assert D.validate(free) == [] and free["private"] and reads == []                 # a part the plan leaves out is never read
+    assert any(b["kind"] == "plan" and b["plan"] == "gold" for b in free["blocks"]) and "24.6" not in D.to_text(free)
+    gold = build("How volatile is Dixon's stock (beta, 52-week range) compared with the market?")
+    assert reads == ["/api/stocks/DIXON/stats", "/api/prism/reports/latest"] and "| Beta against the Nifty 50 | 1.12 |" in D.to_text(gold)
+
+
+def test_the_send_path_leaves_it_to_the_plain_answer_when_the_documents_cant_be_read(monkeypatch):
+    build = _send(monkeypatch, None, [])
+    doc = build("What are the main risks to Dixon's business?")
+    assert doc is None or not doc["blocks"][0]["text"].startswith("FinLit hasn't read")

@@ -917,7 +917,7 @@ def volatility(who: Mapping[str, Any], question: str, tier: str) -> Optional[Dic
         verdict += ", and stood at {px}"
         rows.append({"good": "none", "cells": {"m": {"text": "Price"}, "v": {"cell": "px"}}})
     verdict += "."
-    locked: List[str] = []
+    locked: List[Tuple[str, str]] = []
     st = who.get("stats") if isinstance(who.get("stats"), dict) else {}
     if opens(tier, STATS_GATE) and st.get("available") and not st.get("locked"):                                       # type: ignore[union-attr]
         ss = doc.source(f"FinLit price statistics, {name}", date=str(st.get("to") or "")[:10], link=f"/stocks/{sym}#stats")    # type: ignore[union-attr]
@@ -930,7 +930,7 @@ def volatility(who: Mapping[str, Any], question: str, tier: str) -> Optional[Dic
             doc.put("dd", D.cell(abs(float(dd["pct"])), "pct", f"since {_when(str(st.get('from'))[:10])}", ss))      # type: ignore[union-attr]
             rows.append({"good": "none", "cells": {"m": {"text": "Deepest fall from a high"}, "v": {"cell": "dd"}}})
     elif not opens(tier, STATS_GATE):
-        locked.append(upsell("FinLit's price statistics (how much the price swings, and its deepest fall)", STATS_GATE, many=True))
+        locked.append((upsell("FinLit's price statistics (how much the price swings, and its deepest fall)", STATS_GATE, many=True), STATS_GATE))
     pr = who.get("prism") if isinstance(who.get("prism"), dict) else {}
     obs, tech = (pr.get("observations") or {}), (pr.get("technical") or {})                                             # type: ignore[union-attr]
     if opens(tier, BETA_GATE) and _num(obs.get("beta")) is not None and obs.get("benchmark") and tech.get("asOf"):
@@ -942,7 +942,7 @@ def volatility(who: Mapping[str, Any], question: str, tier: str) -> Optional[Dic
             "it moved more than the index; one means moving with it." if b > 1.05 else
             "it moved less than the index; one means moving with it." if b < 0.95 else "it moved about with the index.")
     elif not opens(tier, BETA_GATE) and re.search(r"\bbeta\b|\bmarket\b|\bvolatil", question or "", re.I):
-        locked.append(upsell("FinLit's beta", BETA_GATE))
+        locked.append((upsell("FinLit's beta", BETA_GATE), BETA_GATE))
     if "vol" in doc.cells and re.search(r"\bvolatil|\bswings?\b|\bhow much (?:does|do) .* move", question or "", re.I):
         lead = "{vol}"                                     # a question about swings leads with the swing where the plan shows it
         rest = verdict.replace(f"{F.whose(short)} share price ranged", "It ranged").replace(", and stood at {px}", "")
@@ -953,8 +953,8 @@ def volatility(who: Mapping[str, Any], question: str, tier: str) -> Optional[Dic
     table = {"kind": "table", "title": f"How {F.whose(short)} share price moves", "columns": [{"key": "m", "label": "Measure", "type": "text", "priority": 1},
              {"key": "v", "label": "Figure", "type": "number", "priority": 1}], "rows": rows}
     blocks: List[Optional[Dict[str, Any]]] = [table if len(rows) >= 3 else None]
-    if locked:
-        blocks.append({"kind": "nothold", "text": " ".join(locked)})
+    for line, gate in locked:                              # a part every paid plan opens is a plain line; a Gold one is the contract's plan line
+        blocks.append({"kind": "plan", "plan": gate, "text": line} if gate in D.PLAN_NAMES else {"kind": "nothold", "text": line})
     out = _finish("measure", sym, name, doc, verdict, scope, blocks,
                   (f"How were {F.whose(short)} latest results?", f"Who owns {short}?", "What is beta?"))
     out["private"] = True                                  # what a plan opens is never cached for another person
@@ -1006,7 +1006,7 @@ def redflags(who: Mapping[str, Any], question: str, tier: str) -> Optional[Dict[
             blocks.append({"kind": "howtoread", "text": "These scores are worked out by formula from the reported statements. They point to figures worth "
                            "reading in the annual report; they don't show that anything is wrong, and the auditor's report is the company's own check."})
     elif not opens(tier, CHECKS_GATE) and who.get("checks") is not False:          # False: the page's switch is off, so the page shows nothing
-        blocks.append({"kind": "nothold", "text": upsell("FinLit's accounting checks (the Piotroski, Beneish and Altman scores)", CHECKS_GATE, many=True)})
+        blocks.append({"kind": "plan", "plan": CHECKS_GATE, "text": upsell("FinLit's accounting checks (the Piotroski, Beneish and Altman scores)", CHECKS_GATE, many=True)})
     last = {"kind": "nothold", "text": "FinLit doesn't call accounts clean, or find red flags of its own: it gives the auditor's words and the scores."}
     if not doc.sources:                                    # nothing read: the answer stands on where FinLit looked
         last["source"] = doc.source(f"{name}, filings", link=f"/stocks/{sym}#filings")
@@ -1085,3 +1085,30 @@ def asked(question: str) -> Optional[str]:
     if own:
         return own
     return "mix" if SEGMENTS.search(q) else None
+
+
+# ------------------------------------------------------------------------------------------------ one entry for the answer's builder
+def answer(who: Mapping[str, Any], ask: str, question: str, tier: str, today: Any) -> Optional[Dict[str, Any]]:
+    """The document for a question asked() named, from what the builder gathered about the company (`who`), or None when there is nothing to
+    build it from. `tier`: the member's access tier, or "all" (see opens()); `today`: the day in India. Pure: tested."""
+    if ask == "mix":
+        return mix(who, question)
+    if ask == "dates":
+        return dates(who, question, today)
+    if ask == "share":
+        return market_share(who, question)
+    if ask == "pay":
+        return pay(who, question)
+    if ask == "insiders":
+        return insiders(who, question)
+    if ask == "institutions":
+        return institutions(who, question)
+    if ask == "volatility":
+        return volatility(who, question, tier)
+    if ask == "redflags":
+        return redflags(who, question, tier)
+    if ask == "risks":
+        return risks(who, question)
+    if ask in ASKS:
+        return words(who, ask, question)
+    return None
