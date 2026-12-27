@@ -126,6 +126,36 @@ def _places(text: str) -> set:
     return {k for k, v in (("india", {"india", "indian", "india's"}), ("world", {"world", "global", "worldwide"})) if words & v}
 
 
+_ABROAD = (("us", r"\bU\.?S\.?A?\b|\b[Uu]nited [Ss]tates\b|\bAmerica[n]?\b|\bFed\b|\b[Ff]ederal [Rr]eserve\b"), ("japan", r"\bjapan(?:ese)?\b|\bboj\b"),
+           ("china", r"\bchin(?:a|ese)\b|\bpboc\b"), ("uk", r"\bU\.?K\.?\b|\bbritain\b|\bbritish\b|\bbank of england\b"),
+           ("euro", r"\beuro area\b|\beurozone\b|\beurope(?:an)?\b|\becb\b"), ("germany", r"\bgerman[y]?\b"))
+
+
+def abroad(text: str) -> set:
+    """The places other than India a text names (the US, Japan, China, the UK, the euro area, Germany): "What is the repo rate in Japan?" is
+    never answered by the RBI's repo rate, nor the US 10-year yield by India's (the coordinator, 27 Dec 2026)."""
+    t = html.unescape(str(text or ""))
+    return {k for k, pat in _ABROAD if re.search(pat, t if k in ("us", "uk") else t.lower(), 0 if k in ("us", "uk") else re.I)}
+
+
+_HOME = re.compile(r"\bIndia(?:'s)?\b|\bRBI\b|\bSEBI\b|\bMPC\b|\bNSE\b|\bBSE\b")
+
+
+def same_place(question: str, held: str, answer: str = "", page: str = "") -> bool:
+    """A closest question about the same place: every place abroad the question names stands in the FAQ (its answer too), and an FAQ about a
+    place abroad answers a question naming none only when it is about India as well (CBK-04: the next RBI, FOMC and ECB meetings), never
+    the US duties on Indian quartz makers for India's own (XIM-16)."""
+    asked, there = abroad(question), abroad(f"{held} {page}")
+    if not asked <= abroad(f"{held} {answer} {page}"):
+        return False
+    return not there - asked or bool(_HOME.search(f"{held} {page}"))
+
+
+# A word that is true of everything the FAQ's question speaks of, passed over by this short named list only (the coordinator, 27 Dec
+# 2026: "India's 10-year government bond yield" is "the 10-year bond yield in India"); "for NRIs" is never on it.
+_GOES_WITHOUT_SAYING = {"gover": ("bond yield", "g-sec", "gsec", "gilt")}
+
+
 def _said(text: str) -> str:
     return " ".join(re.findall(r"[a-z0-9&]+", html.unescape(str(text or "")).lower()))
 
@@ -212,9 +242,10 @@ def straight(asked: str, held: str, answer: str = "") -> bool:
     if swapped(asked, held) or bool(_NOT.search(asked)) != bool(_NOT.search(held)):
         return False                                                # a word swapped, or "not" on one side only
     x, y = _content(asked), _content(held)
+    x = {w for w in x if not any(p in held.lower() for p in _GOES_WITHOUT_SAYING.get(w, ()))}
     if not (x - y) <= _content(answer):
         return False                                                # every asked word the FAQ's question lacks stands in its answer
-    if _places(asked) != _places(held) or _ways(asked) != _ways(held):
+    if _places(asked) != _places(held) or _ways(asked) != _ways(held) or abroad(asked) != abroad(held):
         return False
     if not set(re.findall(r"\d+(?:\.\d+)?", asked)) <= set(re.findall(r"\d+(?:\.\d+)?", held)):
         return False                                                # a figure asked that the FAQ's question does not name
@@ -222,7 +253,88 @@ def straight(asked: str, held: str, answer: str = "") -> bool:
     return bool(x) and bool(y) and len(x & y) >= 0.75 * len(y) or asks_same(asked, held) or strict_match(asked, held, answer)
 
 
-CLOSEST_QUESTION = 'The closest question FinLit answers is: "{ask}"'
+ANSWERED_AS = 'FinLit answers this as: "{ask}"'
+# The coordinator, 27 Dec 2026 (replacing the old frame): line one is never a frame. It is the FAQ's answer itself, with its subject
+# (answer_line); where the question asked differs from the FAQ's, the scope line says which question FinLit answers, in these words.
+CLOSEST_QUESTION = ANSWERED_AS             # the old name, kept for its importers: the frame's text lives here only
+_FRAMED = re.compile(r'^\s*(?:The closest question FinLit answers is|FinLit answers this as):\s*".{1,300}?[?.]"\s*[.:]?\s*')
+
+
+def unframed(text: str) -> str:
+    """An FAQ answer with any frame it already carries taken off, so that it is never framed twice (REG-06, XIM-25)."""
+    return _FRAMED.sub("", str(text or ""), count=1)
+
+
+_PRONOUN = re.compile(r"^(They|It|This|These|Both|Its|Their|He|She|His|Her)\b\s*", re.I)
+_AUX = r"(?:did|do|does|has|have|had|is|are|was|were|will|can|could|should|would)"
+_VERBS = set("buy buys sell sells rise rises fall falls grow grows do does report reports pay pays cost costs earn earns make makes lose loses "
+            "gain gains run runs change changes charge charges apply applies get gets hold holds own owns trade trades move moves cut cuts "
+            "raise raises hike hikes mean means work works show shows say says expect expects beat beats miss misses go goes "
+            "come comes add adds take takes give gives help helps hurt hurts affect affects allow allows need needs keep keeps stay stays "
+            "turn turns become becomes face faces lead leads lag lags drop drops jump jumps slow slows recover recovers pass passes".split())
+
+
+_DOING = set("growing rising falling slowing doing performing trading moving changing paying selling buying going coming working losing gaining "
+             "earning recovering improving shrinking expanding weakening strengthening".split())
+_COMPARE = set("cheaper costlier dearer higher lower bigger smaller larger safer riskier better worse faster slower stronger weaker "
+               "still finally".split())
+
+
+def subject_of(held: str) -> str:
+    """The subject of an FAQ's own question, by rule ("Did foreign investors buy or sell in November 2026?" -> "foreign investors"; "What
+    does the bonus issue or stock split mean for my holding?" -> "the bonus issue or stock split"; "What is India's current account deficit?"
+    -> "India's current account deficit"), or "" when no subject of at most eight words can be read."""
+    q = html.unescape(str(held or "")).strip().rstrip("?").strip()
+    m = re.match(r"^(?:(?:why|how(?:\s+(?:fast|much|many|big|large|high|low|long|often|well))?|what|when|where|which|who)\s+)?" + _AUX
+                 + r"\s+(.+)$", q, re.I)
+    if not m:
+        return ""
+    words = m.group(1).split()
+    out: List[str] = []
+    for w in words:
+        if (out and (w.lower() in _DOING or w.lower() in _COMPARE)) or w.lower().strip(",") in _VERBS or w.lower() in ("in", "on", "for", "to", "at", "by", "from", "since", "after", "before", "now", "today", "done", "against", "over", "with", "about", "into", "like", "versus", "vs",
+                                                          "so", "than", "more", "less", "still", "finally", "really"):
+            break
+        out.append(w)
+    else:
+        if re.match(r"^(?:what|which|who|when|where)\s+(?:is|are|was|were)\b", q, re.I):
+            out = words                                              # "What is X?": all of it
+        else:
+            return ""
+    text = " ".join(out).strip()
+    return text if text and len(out) <= 8 else ""
+
+
+_BARE_FIGURE = re.compile(r"^[₹$€£−-]?\s?\d")
+
+
+def answer_line(line: str, held: str) -> str:
+    """Line one with its subject (the coordinator, 27 Dec 2026): a sentence opening with They, It, This, Both, Its or Their takes the FAQ's
+    own subject ("They bought a net ₹1,35,912 Cr" -> "Foreign investors bought a net ₹1,35,912 Cr"); "" when that subject cannot be read, for
+    such a line never stands alone. Under "What is X?", a line opening with a figure becomes "X is <figure> ..."."""
+    what = re.match(r"^\s*(?:what|how much|how many)\s+(is|was|are|were)\b", html.unescape(str(held or "")), re.I)
+    if what and _BARE_FIGURE.match(line or ""):                     # "What is X?" answered "6.00%, from 4 Dec 2026" -> "X is 6.00%, ..."
+        subject = subject_of(held)
+        if subject and " and " not in subject:
+            return subject[:1].upper() + subject[1:] + " " + what.group(1).lower() + " " + line.strip()
+        return line
+    if _BARE_FIGURE.match(line or ""):                              # "How fast is China growing?" -> "China: 4.5% a year in Jul–Sep 2026."
+        subject = subject_of(held)
+        return subject[:1].upper() + subject[1:] + ": " + line.strip() if subject else line
+    m = _PRONOUN.match(line or "")
+    if not m:
+        return line
+    subject = subject_of(held)
+    if not subject:
+        return ""
+    word = m.group(1).lower()
+    if word in ("its", "their", "his", "her"):
+        own = re.match(r"^(.+?(?:'s|s'))\s", subject)               # "Varun Beverages' profit": its owner is Varun Beverages'
+        subject = own.group(1) if own else subject + ("'" if subject.endswith("s") else "'s")
+    elif word == "both":
+        subject = "Both " + re.sub(r"^the\s+", "the ", subject).replace(" or ", " and ")
+    subject = subject[:1].upper() + subject[1:]
+    return subject + " " + line[m.end():]
 # The coordinator, 27 Dec 2026: an FAQ lead whose question is not the one asked opens with this sentence, true whether its answer is the
 # point asked in other words or another question: it says which question is answered and claims nothing about what is not held.
 
@@ -252,6 +364,152 @@ def _marks(text: str) -> set:
     return {w.rstrip("s").lower() for w in re.findall(r"\b[A-Z][A-Z&]{1,5}s?\b", html.unescape(str(text or ""))) if w.rstrip("s").isupper()}
 
 
+# ---- the subject and the names (the coordinator, 27 Dec 2026, after the 107 general documents): a closest question shares the asked
+# question's subject, never only Nifty, market, India or fund; a capitalised name in one question that the other lacks is never straight,
+# and between two named subjects never closest either (Tata Motors / Tata Motors Passenger Vehicles, Bajaj Finance / Bajaj Finserv).
+_BROAD = {w[:5] for w in "nifty sensex market markets stock stocks share shares fund funds investor investors invest investing investment "
+          "company companies member members money return returns india indian today year years month week".split()}
+_GENERIC = {w[:5] for w in "help helps some use used using one two three four five six seven eight nine ten happen happens happened lose loses "
+            "according expected expect had has tell telling tells show shows say says way ways best top big bigger much many often still really "
+            "kind kinds type types thing things part parts point points well good work works working mean means right product products".split()}
+_RARITY: Dict[str, Any] = {}
+
+
+def _glossary() -> Tuple[Dict[str, int], List[str]]:
+    """How many of FinLit's Glossary terms use each stem (fewer: a more particular word), and the Glossary's names of two words or more,
+    longest first. Read once; empty when the Glossary cannot be read, and then the subject rule falls back to the question's words."""
+    if "df" not in _RARITY:
+        df: Dict[str, int] = {}
+        names: List[str] = []
+        try:
+            from .pages import glossary_terms
+            for t in glossary_terms():
+                for w in _stems(" ".join(str(t.get(k) or "") for k in ("term", "meaning", "why", "how"))):
+                    df[w] = df.get(w, 0) + 1
+                for n in [t.get("term", ""), *(t.get("aliases") or [])]:
+                    k = " ".join(re.findall(r"[a-z0-9/&-]+", re.sub(r"\([^)]*\)", " ", str(n)).lower()))
+                    if " " in k:
+                        names.append(k)
+        except Exception:                                           # noqa: BLE001  a Glossary that cannot be read leaves the rule on words
+            pass
+        _RARITY["df"], _RARITY["names"] = df, sorted(set(names), key=len, reverse=True)
+    return _RARITY["df"], _RARITY["names"]
+
+
+def subject_terms(question: str) -> List[str]:
+    """The Glossary names of two words or more that the question uses ("put-call ratio", "repo rate", "tracking error")."""
+    low = " " + " ".join(re.findall(r"[a-z0-9/&-]+", html.unescape(str(question or "")).lower())) + " "
+    return [k for k in _glossary()[1] if f" {k} " in low]
+
+
+_COMPARE_ASKED = re.compile(r"\b(?:difference between|differ(?:s|ent)? from|compare[sd]?|comparison|versus|vs\.?|better than)\b", re.I)
+_COMPARE_SAID = re.compile(r"\b(?:differ\w*|unlike|whereas|while|versus|vs\.?|compared|than|both|neither|either|same as)\b", re.I)
+
+
+def shares_subject(question: str, held: str, answer: str = "", page: str = "") -> bool:
+    """Whether an FAQ pair speaks of the question's subject (the coordinator, 27 Dec 2026): every word of one of the Glossary names the
+    question uses ("What is the put-call ratio telling us?" is not "Do factor ETFs cost more?" though both say "ratio");
+    else, on its other words (a near miss such as "call option" / "put option" shares "buyer pay"), the question's most particular word
+    (the one fewest Glossary terms use), or half its words, or a pair whose own question asks only words of the question asked. Words any page shares (Nifty, market, India, fund, growth) never count."""
+    said_text = f"{held} {answer} {page}"
+    said, eq = _stems(said_text), _content(said_text)
+    first = [x[0].lower() for x in re.findall(r"[A-Za-z][A-Za-z'-]*", said_text)]
+    spelt = {"".join(first[i:i + n]) for n in range(2, 6) for i in range(len(first) - n + 1)}
+
+    def has(w: str) -> bool:
+        bare = w[2:] if w.startswith("un") else w[3:] if w.startswith("non") else w
+        return (w in said or bool(_content(w) & eq) or (bare != w and any(x.startswith(bare[:4]) for x in said))
+                or (2 <= len(w) <= 5 and w.isalpha() and w in spelt))          # AIF: "alternative investment funds"
+    terms = [t for t in subject_terms(question) if _stems(t) - _BROAD - _GENERAL]   # "Nifty 50" alone is no subject
+    if _COMPARE_ASKED.search(question or "") and not _COMPARE_SAID.search(said_text):
+        return False                                                # a difference asked: the pair compares too (REG-06: an adviser and an analyst)
+    if {n for n in _names(question) if n[:5] not in _BROAD | _GENERAL} & (_names(said_text) | eq):
+        return True                                                 # a name the question gives, in the pair (China, Nazara)
+    if any(all(has(w) for w in _stems(t)) for t in terms):
+        return True                                                 # a Glossary name the question uses, every word of it
+    words = _stems(question) - _GENERAL - _BROAD - _GENERIC - {w for t in terms for w in _stems(t)}
+    own = _content(held) - {w for w in _content(held) if w[:5] in _GENERAL | _BROAD | _GENERIC}
+    if own and own <= _content(question):
+        return True                                                 # the pair asks a part of what was asked ("Who is the larger member?")
+    x, y = _content(question), _content(held)
+    if min(len(x), len(y)) >= 1 and len(x & y) >= max(1, min(len(x), len(y)) - 1) and len(x ^ y) <= 2:
+        return True                                                 # a near miss: the same question with one word swapped (ROE / ROA)
+    if not words:
+        return False                                                # nothing particular asked, or only a Glossary name the pair lacks
+    df = _glossary()[0]
+    rare = min(words, key=lambda x: (df.get(x, 0), x))
+    shared = sum(map(has, words))
+    if len(words) == 2:
+        return shared == 2                                          # two words are the subject together: "services exports", not exports
+    return has(rare) or (shared >= 2 and 2 * shared >= len(words))
+
+
+_MONTHS_DAYS = {"jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec", "mon", "tue", "wed", "thu", "fri", "sat", "sun"}
+_CLAUSE = re.compile(r"(?:^|[?.:;!]\s+|,\s+|\s[-–—]\s+|\(\s*)$")
+
+
+def _names(text: str) -> set:
+    """The capitalised names and acronyms of a question (OWN-AI's rule, 27 Dec 2026): a word that opens the question or a clause of it is no
+    name, "'s" is taken off, India is left out; each as its equal-word name where it has one (NPA = bad loans)."""
+    text = html.unescape(str(text or ""))
+    out = set()
+    for m in re.finditer(r"[A-Z][A-Za-z0-9&'-]*", text):
+        if _CLAUSE.search(text[:m.start()]):
+            continue
+        w = m.group(0).removesuffix("'s").removesuffix("’s").strip("'-")
+        if re.fullmatch(r"[A-Z][A-Z&]+s", w):
+            w = w[:-1]                                              # NBFCs: the acronym NBFC
+        if not w or w.lower() in ("india", "indian", "i") or (w.lower() in _STOP and not w.isupper()) or w.lower()[:3] in _MONTHS_DAYS:
+            continue
+        low = w.lower()
+        out.add(_NAME_OF.get(low) or _NAME_OF.get(low.rstrip("s")) or low.rstrip("s") if w.isupper() else _NAME_OF.get(low) or low)
+    return out
+
+
+def names_lacking(question: str, heading: str) -> set:
+    """The names of an FAQ's question that the question asked does not carry, case aside and read by the equal words (OWN-AI's
+    ladder._heading_names, made the shared rule): non-empty means the FAQ is about something the member did not name."""
+    asked = _content(question) | {w.lower().strip("'\u2019-") for w in re.findall(r"[A-Za-z0-9&'\u2019-]+", html.unescape(str(question or "")))}
+    asked |= {w.rstrip("s") for w in asked} | {w.removesuffix("'s") for w in asked}
+    return {n for n in _names(heading) if n not in asked and n.rstrip("s") not in asked}
+
+
+def _family(question: str, heading: str) -> bool:
+    """A question in small letters naming another member of a family the FAQ's question names: "how did bajaj finserv do?" beside "How did
+    Bajaj Finance do?", "what does siemens energy make?" beside "What does Siemens make?". The word after the shared name is a name word the
+    FAQ's question lacks (no stop word, verb or general word, and few Glossary terms use it: "Nazara's revenue" is no other company)."""
+    names = [n for n in _names(heading) if not re.search(r"\b" + re.escape(n.upper()) + r"s?\b", heading)]
+    if not names:
+        return False
+    words = [w.lower().strip("'\u2019,.?") for w in html.unescape(str(question or "")).split()]
+    words = [w.removesuffix("'s") for w in words]
+    held = {w.lower().strip("'\u2019,.?").removesuffix("'s") for w in html.unescape(str(heading or "")).split()}
+    raw = html.unescape(str(question or "")).split()
+    stems = _stems(heading)
+    for i, w in enumerate(words[:-1]):
+        if w in names and raw[i][:1].islower():                     # written in small letters: capitals are two_named's to read
+            nxt = words[i + 1]
+            if (nxt not in held and not (_stems(nxt) & stems) and nxt not in _STOP and nxt not in _VERBS and nxt[:5] not in _GENERAL | _BROAD | _GENERIC
+                    and nxt not in _DOING and nxt not in _ASKING and nxt.isalpha() and len(nxt) > 2 and not nxt.endswith("ed")
+                    and _glossary()[0].get(nxt[:5], 0) <= 25):          # a name word, rare in the Glossary: not "revenue" or "margin"
+                return True
+    return False
+
+
+def two_named(question: str, heading: str, answer: str = "") -> bool:
+    """The question names a subject and the FAQ's question another: both give a name in capitals and small letters, and one has such a name
+    the other lacks (Bajaj Finserv, HDFC Life, Tata Motors Passenger Vehicles, either way round; a name the member gives may stand in the
+    FAQ's answer instead: "the AWL Agri stake"). Never closest. An acronym alone (SIP or EMI, ROE or ROA) is a near miss, still the
+    closest question."""
+    def proper(names: set, text: str) -> set:
+        return {n for n in names if re.search(r"\b" + re.escape(n) + r"\b", text, re.I) and not re.search(r"\b" + re.escape(n.upper()) + r"s?\b", text)}
+    if _family(question, heading):
+        return True
+    mine, theirs = proper(_names(question), question), proper(_names(heading), heading)
+    return bool(mine) and bool(theirs) and bool(proper(names_lacking(question, heading), heading)
+                                                | proper(names_lacking(f"{heading} {answer}", question), question))
+
+
 def faq_lead(question: str, piece: Optional[Dict[str, Any]]) -> Tuple[str, Optional[Dict[str, str]]]:
     """How an FAQ leads the answer to a question, one rule for the text answer and the document (the coordinator, 27 Dec 2026):
     ("straight", pair) when a pair's question is the one asked (asks_same or strict_match);
@@ -262,13 +520,19 @@ def faq_lead(question: str, piece: Optional[Dict[str, Any]]) -> Tuple[str, Optio
     pairs = [{"q": str(x["q"]).strip(), "a": str(x["a"]).strip()} for x in _pairs(piece)]
     if not pairs:
         return "", None
-    hit = next((x for x in pairs if straight(question, x["q"], x["a"])), None)
+    hit = next((x for x in pairs if straight(question, x["q"], x["a"]) and not names_lacking(question, x["q"])
+                and not names_lacking(x["q"], question)), None)
     if hit is not None:
-        return "straight", hit
+        return "straight", hit                                      # a name on one side only is never straight (COM-07)
     want = _stems(question) - _GENERAL                              # the pair nearest the question, the first on a tie; a pair that names
     marks = _marks(question)                                        # the question's own acronym (SIP, NRI, EMI) before any other (MKT-19)
-    near = max(pairs, key=lambda x: (len(marks & _marks(x["q"] + " " + x["a"])), len(want & _stems(x["q"] + " " + x["a"])), -pairs.index(x)))
     said = " ".join(x["q"] + " " + x["a"] for x in pairs) + " " + _page(piece)
-    if not near["q"].endswith("?") or not (want & _stems(said)):
+    if not (want & _stems(said)):
         return "off", None                                          # not one word of the question in it
+    page = _page(piece)
+    able = [x for x in pairs if x["q"].endswith("?") and not two_named(question, x["q"], x["a"]) and same_place(question, x["q"], x["a"], page)
+            and shares_subject(question, x["q"], x["a"], page)]
+    if not able:
+        return "off", None                                          # no pair on the question's subject, or each about another named subject
+    near = max(able, key=lambda x: (len(marks & _marks(x["q"] + " " + x["a"])), len(want & _stems(x["q"] + " " + x["a"])), -pairs.index(x)))
     return "closest_question", near

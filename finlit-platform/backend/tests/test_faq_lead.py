@@ -236,8 +236,15 @@ def test_what_the_rule_finds_as_measured_on_27_dec_2026():
     got = {pid: G.faq_lead(asked, _piece(page, pairs))[0] for pid, _, page, asked, pairs in LABELLED + FRESH}
     # the coordinator's one-sided class (27 Dec 2026): BND-01 (government), CBK-01 (RBI, last change) and XIM-03 (as a share) ask a word their
     # FAQ's question and answer do not carry, so they open with the closest question, the safe form
-    assert sorted(p for p, h in got.items() if h == "straight") == ["F08", "F13", "MKT-17"]
-    assert sorted(p for p, h in got.items() if h == "off") == ["F07", "F11", "F20"]   # another company's FAQ is the caller's (B7's company_faq_lead)
+    # BND-01: "government" beside a 10-year bond yield is passed over by the coordinator's short named list (27 Dec 2026, 09:07)
+    assert sorted(p for p, h in got.items() if h == "straight") == ["BND-01", "F08", "F13", "MKT-17"]
+    # the subject rule (the coordinator, 27 Dec 2026, point C): MKT-23 (the put-call ratio, answered by factor ETFs' cost), NEW-14 (a market
+    # holiday, answered by a bonus issue), F14 (another company's dividend yield) and EDU-05 (what inflation is, answered by euro area
+    # inflation now) share no subject with their FAQ: off, never closest
+    # and (09:07) EST-05 (the Nifty Next 50 is not the Nifty 50's earnings), NEW-04 (nothing particular asked), REG-06 (a difference asked,
+    # no comparison held) and XIM-16 (US duties on quartz makers for India's own duties)
+    assert sorted(p for p, h in got.items() if h == "off") == ["EDU-05", "EST-05", "F07", "F11", "F14", "F20", "MKT-23", "NEW-04", "NEW-14",
+                                                               "REG-06", "XIM-16"]
 
 
 def test_india_is_never_answered_by_the_world():
@@ -395,3 +402,127 @@ def test_one_equal_word_list_is_public_for_the_grader():
     assert {"tax", "taxed", "taxation", "taxes"} in G.EQUAL_WORDS and ("bad loans", "bad-loans") in G.EQUAL_PHRASES
     assert not any({"cost", "fee"} <= g for g in G.EQUAL_WORDS) and not any({"big", "large"} <= g for g in G.EQUAL_WORDS)
     assert not hasattr(G, "_EQUAL")
+
+
+# ---- the subject and the names (the coordinator, 27 Dec 2026, point C, a follow-up to #2836)
+
+def _one(q, a="An answer.", page="X"):
+    return {"role": "lead", "kind": "faq", "text": a, "qa": [{"q": q, "a": a}], "source": f"FinLit Learn: {page} \u203a Questions people ask \u203a {q}",
+            "link": "finlitventures.com/learn/x#faq", "date": "24 Dec 2026"}
+
+
+COMPANIES = [("Tata Motors", "Tata Motors Passenger Vehicles"), ("Bajaj Finance", "Bajaj Finserv"), ("HDFC Bank", "HDFC Life"),
+             ("Adani Power", "Adani Green"), ("Siemens", "Siemens Energy")]
+
+
+@pytest.mark.parametrize("one,other", COMPANIES)
+def test_two_companies_are_never_straight_or_closest_either_way_round(one, other):
+    for a, b in ((one, other), (other, one)):
+        asked = f"What were the highlights of {a}' latest quarterly results?" if a.endswith("s") else f"What were the highlights of {a}'s latest quarterly results?"
+        held = f"What were the highlights of {b}' latest quarterly results?" if b.endswith("s") else f"What were the highlights of {b}'s latest quarterly results?"
+        how, _ = G.faq_lead(asked, _one(held, "Revenue rose 8%.", b))
+        assert how == "off", (asked, held)
+        assert not G.straight(asked, held) or G.names_lacking(asked, held) or G.names_lacking(held, asked)
+
+
+def test_names_lacking_is_the_shared_name_rule():
+    assert G.names_lacking("What were the highlights of Tata Motors' latest quarterly results?",
+                           "What were the highlights of Tata Motors Passenger Vehicles' latest quarterly results?") == {"passenger", "vehicles"}
+    assert G.names_lacking("Why did Varun Beverages' margins fall?", "Why did Varun Beverages' margins fall?") == set()   # "s'" is a name's own
+    assert G.names_lacking("How did gross bad loans move?", "How did gross NPAs move?") == set()                        # read by the equal words
+    assert G.names_lacking("What did FPIs do in November 2026?", "What did foreign investors do in November 2026?") == set()   # a month is no name
+    assert G.names_lacking("Which IT companies grew fastest?", "Which fertilizer companies grew fastest?") == set()
+    assert G.names_lacking("Which fertilizer companies grew fastest?", "Which IT companies grew fastest?") == {"it"}
+
+
+@pytest.mark.parametrize("asked,held,answer", [
+    ("What is the put-call ratio telling us about the Nifty?", "Do factor ETFs cost more than a Nifty 50 ETF?",                    # MKT-23
+     "Yes: their expense ratios run 0.3% to 0.5% against about 0.05% for a Nifty 50 ETF."),
+    ("Which are India's top 10 export products and destinations?", "How much buffalo meat and poultry does India export?",       # XIM-07
+     "India exported 14,19,650.98 tonnes of buffalo meat worth $5,098.54 million and poultry products worth $317.79 million in FY26."),
+    ("Is the stock market open on this holiday?", "What does the bonus issue or stock split mean for my holding?",              # NEW-14
+     "Both give you more shares at a lower price and leave the value of your holding unchanged."),
+    ("How is private investment (capex) trending in India?", "How large are India's alternative investment funds?",             # CTY-IN-04
+     "₹17.53 lakh Cr of commitments at end-June 2026."),
+    ("How did India's services exports grow this year?", "Which markets are growing fastest for engineering exports?",          # XIM-02
+     "Oman, up 127.6% in Apr–Oct 2026."),
+])
+def test_a_closest_question_must_share_the_subject_never_only_nifty_market_india_or_fund(asked, held, answer):
+    assert G.faq_lead(asked, _one(held, answer))[0] == "off"
+
+
+@pytest.mark.parametrize("asked,held,answer", [
+    ("Is this viral message about a stock tip or a \"guaranteed return\" scheme genuine?",                                              # NEW-16
+     "Is a stock tip or \"guaranteed return\" message genuine?", "Almost never: SEBI-registered advisers do not promise returns."),
+    ("How do microfinance lenders' collection problems show up in their results?",                                                    # BNK-15
+     "How do microfinance problems show up in the results?", "In credit costs and stage 3 loans."),
+    ("How exposed is the world economy to a slowdown in China?", "How is China's economy doing now?", "Industrial output grew 4.6%."),  # MAC-08
+    ("What is the total of AIF commitments in India?", "How large are India's alternative investment funds?",                          # an acronym
+     "₹17.53 lakh Cr of commitments at end-June 2026."),
+])
+def test_the_same_subject_in_other_words_stays_the_closest_question(asked, held, answer):
+    """NEW-16 and BNK-15 read as the same question but ask a word the FAQ's question and answer lack (viral, lenders): the one-sided class
+    the coordinator ruled for #2836 stays the closest question, never off. (BND-01 is straight by the short named list.)"""
+    assert G.faq_lead(asked, _one(held, answer))[0] == "closest_question"
+
+
+# ---- line one with its subject; the frame in the scope line, never twice (the coordinator, 27 Dec 2026)
+
+@pytest.mark.parametrize("line,held,want", [
+    ("They bought a net ₹1,35,912 Cr on the exchanges.", "Did foreign investors buy or sell in November 2026?",                     # MKT-17
+     "Foreign investors bought a net ₹1,35,912 Cr on the exchanges."),
+    ("Both give you more shares at a lower price.", "What does the bonus issue or stock split mean for my holding?",
+     "Both the bonus issue and stock split give you more shares at a lower price."),
+    ("It grew 4.6% in the year to November 2026.", "How fast is China's industrial output growing?",
+     "China's industrial output grew 4.6% in the year to November 2026."),
+    ("Its P/E was 17.93 against 21.30.", "Is the Nifty Next 50 cheaper than the Nifty 50?", "The Nifty Next 50's P/E was 17.93 against 21.30."),
+    ("Their margins fell.", "Why did Varun Beverages' profit fall?", "Varun Beverages' margins fell."),
+    ("6.00%, from 4 Dec 2026, after a 0.5-point rise.", "What is the repo rate now?", "The repo rate is 6.00%, from 4 Dec 2026, after a 0.5-point rise."),
+    ("$19.2 bn, 2.0% of GDP.", "What is India's current account deficit?", "India's current account deficit is $19.2 bn, 2.0% of GDP."),
+    ("Real GDP grew 8.2% in Jul–Sep 2026.", "How fast did India's GDP grow?", "Real GDP grew 8.2% in Jul–Sep 2026."),            # stands as it is
+    ("4.5% a year in Jul–Sep 2026.", "How fast is China growing?", "China: 4.5% a year in Jul–Sep 2026."),                         # a bare figure
+])
+def test_line_one_never_stands_without_its_subject(line, held, want):
+    assert G.answer_line(line, held) == want
+
+
+def test_a_pronoun_whose_subject_cannot_be_read_gives_no_line():
+    assert G.answer_line("They did.", "Explain the market to me") == ""
+
+
+def test_the_frame_is_one_scope_line_and_never_twice():
+    assert G.ANSWERED_AS.format(ask="Who may advise?") == 'FinLit answers this as: "Who may advise?"'
+    assert G.CLOSEST_QUESTION == G.ANSWERED_AS
+    for framed in ('The closest question FinLit answers is: "Who may advise?" Only SEBI-registered people.',      # REG-06, XIM-25
+                   'FinLit answers this as: "Who may advise?" Only SEBI-registered people.'):
+        assert G.unframed(framed) == "Only SEBI-registered people."
+    assert G.unframed("Only SEBI-registered people.") == "Only SEBI-registered people."
+
+
+@pytest.mark.parametrize("asked,held,answer,page,want", [      # the coordinator's pairs (27 Dec 2026, 09:11)
+    ("What is the repo rate?", "What is the repo rate now?", "6.00%, from 4 Dec 2026.", "RBI monetary policy", "straight"),
+    ("how did bajaj finserv do last quarter?", "How did Bajaj Finance do last quarter?", "Profit rose 22%.", "Bajaj Finance", "off"),
+    ("what does siemens energy make?", "What does Siemens make?", "Trains and factory automation.", "Siemens", "off"),
+    ("What is the reverse repo rate?", "What is the repo rate now?", "6.00%, from 4 Dec 2026.", "RBI monetary policy", "not straight"),
+    ("How are gold ETFs taxed?", "How are silver ETFs taxed?", "At slab rate if held under 24 months.", "ETFs", "not straight"),
+    ("What is the repo rate in Japan?", "What is the repo rate now?", "6.00%, from 4 Dec 2026.", "RBI monetary policy", "off"),
+    ("What is the US 10-year bond yield?", "What is the 10-year bond yield in India?", "6.6% on 24 Dec 2026.", "Interest rates and bond yields", "off"),
+    ("How do I open a demat account?", "How do I close a demat account?", "Submit a closure form to your DP.", "Demat accounts", "not straight"),
+    ("What is India's 10-year government bond yield today?", "What is the 10-year bond yield in India?", "6.6% on 24 Dec 2026.",
+     "Interest rates and bond yields", "straight"),                                                                                   # BND-01
+    ("What earnings growth is expected for the Nifty 50 over the next two years?", "What is the Nifty Next 50?",                     # EST-05
+     "The 50 companies in the Nifty 100 but not in the Nifty 50.", "Nifty Next 50", "off"),
+    ("What happened in the market this week, in five points?", "What happens to returns if you miss the 10 best days in the market?",  # NEW-04
+     "In five years the Nifty 50 rose 50.2%; leaving out its 10 best days, 11.3%.", "Missing the market's best days", "off"),
+    ("What is the difference between a SEBI-registered investment adviser and a research analyst?",                                  # REG-06
+     'Is this viral message about a stock tip or a "guaranteed return" scheme genuine?',
+     "Check it against SEBI's list: only SEBI-registered advisers may give advice, 1,119 investment advisers and 2,510 research analysts.",
+     "Scams and tips", "off"),
+    ("What are anti-dumping duties, and which products does India apply them to?", "How do US duties affect Indian quartz makers?",  # XIM-16
+     "The US Department of Commerce applies anti-dumping duties on quartz surfaces from India.", "Granites & Marbles", "off"),
+    ("Will the RBI cut rates at the next meeting?", "When is the next RBI MPC, FOMC and ECB meeting?", "The MPC meets on 4–6 Feb 2027.",
+     "Central bank meetings", "closest_question"),                                                                    # India's as well
+])
+def test_the_coordinators_pairs(asked, held, answer, page, want):
+    how, _ = G.faq_lead(asked, _one(held, answer, page))
+    assert how != "straight" if want == "not straight" else how == want
