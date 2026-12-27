@@ -80,6 +80,7 @@ class _Years:
         src = self.own.source(f"FinLit company report, yearly results, {who['name']}, {periods[base[0]]} to {periods[-1]}", link=f"/stocks/{who['symbol']}#financials")
         x = F._Lines(self.own, q, who.get("lender") or "company", src)
         x.vs, x.span = f"in {periods[base[0]]}", "year"
+        x.share()
         self.x, self.count, self.first, self.last = x, now - int(str(ends[base[0]])[:4]), periods[base[0]], periods[-1]
         gone = [abs(F._at(rows, "discontinued_profit", i) or 0) >= F.MATERIAL * abs(F._at(rows, "net_profit", i) or 1) for i in range(base[0], n)]
         self.short = n == 2 and base[0] == 0 and who["symbol"] in answersplit.SPLITS          # FinLit's own report counts its newest year alone as comparable
@@ -151,7 +152,7 @@ class _Years:
         """The operating margin's best year in the span, when the newest is two points or more under it: its period; the cell is opm.peak."""
         x, at = self.x, range(self.x.q["j"], self.x.q["i"] + 1)
         kept = {i: 100 * o / r for i in at for o, r in [(F._at(x.q["rows"], "operating_profit", i), F._at(x.q["rows"], "revenue", i))] if o is not None and r}
-        if x.kind != "company" or self.split or len(kept) < 3 or x.at["now"] not in kept or x.v("opm") is None:
+        if x.kind != "company" or self.split or x.taxed("then") or len(kept) < 3 or x.at["now"] not in kept or x.v("opm") is None:
             return ""
         best = max(kept, key=lambda i: kept[i])
         if kept[best] - kept[x.at["now"]] < 2:
@@ -209,7 +210,7 @@ def what_it_does(stock: Any, name: str) -> str:
 def _kept(x: Any) -> int:
     """1 when the operating margin is clearly higher than in the earlier year, -1 when lower, 0 when about the same (or not held)."""
     m, w = x.v("opm"), x.v("opm", "then")
-    if m is None or w is None or not (abs(m - w) >= 1 or abs(m - w) >= 0.3 and abs(m - w) >= 0.1 * w):
+    if m is None or w is None or x.taxed("then") or not (abs(m - w) >= 1 or abs(m - w) >= 0.3 and abs(m - w) >= 0.1 * w):
         return 0
     return 1 if m > w else -1
 
@@ -439,7 +440,7 @@ class _Base:
         x = self.s.x
         got = F.bridge(x) if self.s.q is not None and x.main else None
         now, was = (x.v("np"), x.v("np", x.main)) if got else (None, None)
-        if got is None or now is None or was is None or (x.d.cells["pbt.eff"]["value"] > 0) != (now > was):
+        if got is None or now is None or was is None or (x.d.cells[got[0]["total"]["cell"]]["value"] > 0) != (now > was):
             return ""
         return self.s.words(got[1].split(", but ")[0]) + "."            # the part that went the profit's way; the rest stands on its side below
 
@@ -512,6 +513,8 @@ class _Base:
                 todo += new
         cells = {k: v for k, v in self.doc.cells.items() if k in used}
         told = ({self.y.joined_src} if self.y.joined_src and (NOT_ALIKE.sub("", self.y.joined) or self.y.since) in str([verdict, blocks]) else set()) | ({self.does_src} if self.does and (self.words.get("does") or self.words.get("makes")) else set()) | {c["source"] for c in cells.values()} | {b.get("source") for b in blocks.values() if b} | {i.get("source") for b in blocks.values() if b for i in b.get("items") or [] if isinstance(i, dict)}
+        if ((self.y.x and self.y.x.wide) or self.s.x.wide) and D.words_in(f"{scope} {F.SHARES}.", {}) <= F.VERDICT_WORDS:
+            scope += f" {F.SHARES}."
         body = [blocks[k] for k in BLOCKS[kind] if blocks.get(k)]
         D.short_claims(body, cells)
         return {"v": D.VERSION, "type": kind, "subject": {"kind": "company", "id": self.who["symbol"], "name": self.name}, "private": False, "cells": cells,
@@ -534,7 +537,7 @@ def _story(b: _Base) -> str:
     y, x = b.y, b.y.x
     top, word = ("rev", "sales") if x.kind == "company" else ("nii", "net interest income" if x.kind == "bank" else "income after interest")
     if y.short:
-        return f"{b.name} had {word} of {x.c(top)} in {y.last}, and {y.profit()}. {y.first}, the only other year held, is not like for like with it."
+        return f"{b.name} had {word} of {x.c(top)} in {y.last} and made {y.profit()}. {y.first}, the only other year held, is not like for like with it."
     if y.split:
         return f"A business was sold or separated after {y.first}, so the years are not like for like. In {y.last} {b.short} had {word} of {x.c(top)} and {y.profit()}."
     p = x.pct(top)
@@ -557,8 +560,10 @@ def _story(b: _Base) -> str:
     m, w = x.v("opm"), x.v("opm", "then")
     if x.kind != "company" or m is None or w is None:
         return lead + "."
+    if x.taxed("then"):                                    # what its sales count changed in between: no word on which way the margin went
+        return lead + f". Its sales count a duty from {x.taxed('then')}, so its margins are not like for like."
     if not _kept(x):
-        return lead + f". Its operating margin is about the same: {x.c('opm')}."
+        return lead + f". Its operating margin is about the same as in {y.first}: {x.c('opm')}."
     return lead + f". Its operating margin {'rose' if m > w else 'fell'} to {x.c('opm')}, from {x.c('opm', 'then')}."
 
 
@@ -848,7 +853,8 @@ def lately(who: Dict[str, Any], today: str, question: str = "", prices: Any = No
     blocks["nothold"] = {"kind": "nothold", "text": "This is from the company's own filings and FinLit's figures. Press reports are not read, and routine notices are left out."}
     room |= {f"q.{k}": c for k, c in b.s.own.cells.items()}
     tail = full.removeprefix(bare)
-    for told in (f"{b.quarter()}{tail}", *([b.quarter() + tail.replace(", and the company said ", ": ")] if ", and the company said " in tail else []),
+    for told in (f"{b.quarter()}{tail}", *([b.quarter() + tail.replace(", and the company said ", ", and it said "), b.quarter().replace(" on a year earlier", " on the year") + tail.replace(", and the company said ", "; it said ")]
+                   if ", and the company said " in tail else []),
                  *([b.quarter() + f", and {_low(moved[1], b.name)} {moved[2]}"] if moved else []), bare):            # the shorter way to say it, and only then without what moved it
         if D.words_in(". ".join(p for p in parts if p), room) > F.VERDICT_WORDS:
             parts = [told if p == full else p for p in parts]

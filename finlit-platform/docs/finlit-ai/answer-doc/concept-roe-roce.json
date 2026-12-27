@@ -373,7 +373,8 @@
       "b": {
        "cell": "ex.half.ebit"
       }
-     }
+     },
+     "detail": true
     },
     {
      "good": "none",
@@ -387,7 +388,8 @@
       "b": {
        "cell": "ex.half.int"
       }
-     }
+     },
+     "detail": true
     },
     {
      "good": "none",

@@ -117,7 +117,7 @@ def _bad_loans(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
     who prints them. None for any other company, and as soon as one of the figures is held."""
     if who.get("lender") not in ("bank", "nbfc") or not isinstance(who.get("fin"), dict):
         return None
-    q = F.quarter_of(who["fin"], None)
+    q = F.quarter_of(who["fin"], None, who["symbol"])
     if q is None:
         return None
     doc, sym, name = F._Doc(who["symbol"]), who["symbol"], who["name"]

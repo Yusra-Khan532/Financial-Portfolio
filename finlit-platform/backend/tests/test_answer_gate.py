@@ -114,6 +114,8 @@ def test_the_line_names_its_plan_and_holds_no_figure():
     out = G.closed(doc, ["ITC's P/E at its past year ends"])
     assert [b["kind"] for b in out["blocks"]] == ["verdict", "plan", "sources"] and [f for f in D.validate(out) if f.startswith("plan")] == []
     assert G.closed(out, ["more"]) == out and G.closed(doc, []) is doc
+    silver = {**out, "blocks": [out["blocks"][0], {"kind": "plan", "plan": "silver", "text": f"The price statistics are part of {part_of('silver')}."}, out["blocks"][2]]}
+    assert [f for f in D.validate(silver) if f.startswith("plan")] == []          # what every paid plan opens, in the page's own words for it
     for bad in ("It is closed.", "FinLit doesn't hold it on the Gold plan.", "It was 14 times on the Gold plan."):
         broken = copy.deepcopy(out)
         broken["blocks"][1]["text"] = bad
@@ -126,3 +128,42 @@ async def test_the_api_passes_the_member_s_own_tier(monkeypatch):
     assert 'tier="all" if sees_all(ctx) else ctx.plan' in call and "showcase=" in call and "access_levels(doc_plan(ctx))" in call
     key = src[src.index("def cache_key("):][:1400]
     assert "plan_key(ctx)" in key.split("kind =")[-1]          # the kept answer is one plan's
+
+
+# ------------------------------------------------------------------------------------------------ the other types, before anything is switched on
+OTHERS = {"concept": "What is the difference between ROE and ROCE?", "lately": "What happened with Titan in the last month?",
+          "management": "Who runs Titan?", "fund": "How has Parag Parikh Flexi Cap Fund done?"}
+
+
+@pytest.mark.parametrize("kind", list(OTHERS))
+async def test_what_the_other_types_say_to_each_plan(kind, monkeypatch):
+    """A Free, a Gold and a Platinum member: Gold and Platinum read alike with no line on a plan; Free is told once when Gold's says more, and is never
+    told that FinLit holds nothing where a plan is the reason. A type that has no document yet is None for all three (its plain answer stands)."""
+    async def names(gw, syms):
+        return {}
+
+    async def one(plan):
+        monkeypatch.setattr(S.companies, "_cache", {"at": 0.0, "names": [], "symbols": set(), "codes": {}})
+        monkeypatch.setattr(S.companies, "names_of", names)
+        return await S.build(Site(plan), OTHERS[kind], levels=access_levels(DOC_PLAN[plan]), tier=tier_of(plan))
+    free, gold, plat = [await one(p) for p in ("free", "gold", "platinum")]
+    assert gold == plat and (free is None) == (gold is None)
+    if gold is None:
+        assert kind == "fund", kind          # funds have no document of their own yet
+        return
+    assert D.validate(free) == D.validate(gold) == [] and plan_lines(gold) == [] and len(plan_lines(free)) <= 1
+    text = D.to_text(free)
+    if text != D.to_text(gold):
+        assert plan_lines(free), kind
+    assert not any(D.show(v, "x") in text for v in SECRET)
+
+
+async def test_a_ranking_is_one_and_the_same_for_every_plan_that_opens_the_results(monkeypatch):
+    from test_answer_rank import FIVE, Page, Pool
+    docs = []
+    for plan in ("free", "gold", "platinum"):
+        monkeypatch.setattr(S.companies, "_cache", {"at": 0.0, "names": [], "symbols": set(), "codes": {}})
+        docs.append(await S.build(Page(), FIVE, pool=Pool(), levels=access_levels(DOC_PLAN[plan]), tier=tier_of(plan)))
+    assert docs[0] == docs[1] == docs[2] and docs[0]["type"] == "ranking" and plan_lines(docs[0]) == []
+    # where the page's own gate closes the list there is no half a ranking and no word that FinLit holds none: the plain answer stands
+    assert await S.build(Page(locked=True), FIVE, pool=Pool(), levels=("free",), tier="free") is None

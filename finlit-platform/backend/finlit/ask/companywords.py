@@ -319,6 +319,37 @@ def behind(words: Any, end: Any, topics: Sequence[str] = ("profit", "sales"), mo
 _GAIN = re.compile(r"\b(?:included|includes|excluding|without) an? (?:non-operating |larger |smaller )?((?:fair-value |investment )?gain)\b", re.I)
 
 
+# a duty that sits inside the sales a company reports: from then on its sales and its margin count something they did not count before
+_DUTY = r"(?:excise|duty|duties|cess)"
+_INSIDE = re.compile(rf"\brevenue includes (?:the )?[^.;]{{0,40}}\b{_DUTY}\b|\b{_DUTY}\b[^.;]{{0,80}}\b(?:sits |is )?(?:inside|included in)\b[^.;]{{0,40}}\b(?:revenue|sales)\b", re.I)
+_SINCE = re.compile(rf"\b{_DUTY}\b(?: duty)?(?: began on| of| from| since) (\d{{1,2}} [A-Z][a-z]{{2}} \d{{4}})")
+
+
+def told_since(texts: Sequence[str]) -> Tuple[str, str]:
+    """("2026-02-01", "1 Feb 2026"): the day a duty came into the sales a company reports, by what is told of that company; ('', '') when nothing
+    says so. Both halves must be told: that the duty is inside its sales, and since when."""
+    if not any(_INSIDE.search(t) for t in texts):
+        return "", ""
+    days = {m[1] for t in texts for m in [_SINCE.search(t)] if m}
+    if len(days) != 1:                                     # two days told: which one is the duty's is not guessed
+        return "", ""
+    said = days.pop()
+    d, m, y = said.split()
+    return (f"{y}-{D.MONTHS.index(m) + 1:02d}-{int(d):02d}", said) if m in D.MONTHS else ("", "")
+
+
+@lru_cache(maxsize=4096)
+def _counted(symbol: str, digest: str) -> Tuple[str, str]:
+    words = company_words(symbol, ("free", "paid"))
+    return told_since([w["text"] for w in [*words["said"], *words["beside"]]])
+
+
+def counted(symbol: str) -> Tuple[str, str]:
+    """The same for a company on FinLit's list. It says how a figure on the page is to be read, so it does not hang on the member's plan: a margin
+    that fell on paper must not be told to anyone as a margin that fell."""
+    return _counted(symbol, pack.overlay_digest()) if symbol else ("", "")
+
+
 def gains(words: Any) -> Dict[str, Tuple[str, Dict[str, Any]]]:
     """{"Jul-Sep 2025": ("a fair-value gain", the sentence)}: the quarters whose profit a report says held a gain on an investment."""
     out: Dict[str, Tuple[str, Dict[str, Any]]] = {}
