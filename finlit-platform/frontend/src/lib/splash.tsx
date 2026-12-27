@@ -6,6 +6,7 @@
 // (landing/OpeningAnimation.tsx), so the visitor sees one animation, not two in a row. INTRO_GRACE_MS is only the safety net if it never starts.
 import { useEffect } from "react";
 import { introPending } from "../landing/introState";
+import { noLogoWait } from "./textFirst";
 
 /** How long the mark needs, from the start of the page load, to be fully drawn and held for a moment (the loop fades it out only after 2.2 s). */
 export const SPLASH_MIN_MS = 2000;
@@ -15,9 +16,9 @@ export const FADE_MS = LOGO_FADE_MS + 250;
 /** On the landing page with the opening animation to come: how long the splash waits for it before going the usual way. */
 export const INTRO_GRACE_MS = 2500;
 
-export function splashWait(sinceLoadMs: number, opts: { reduced?: boolean; seen?: boolean; intro?: boolean } = {}): number {
+export function splashWait(sinceLoadMs: number, opts: { reduced?: boolean; seen?: boolean; intro?: boolean; /** task #666: the server sent the page's text, which waits under the logo */ text?: boolean } = {}): number {
   if (opts.intro) return Math.max(INTRO_GRACE_MS, SPLASH_MIN_MS - sinceLoadMs);
-  return opts.reduced || opts.seen ? 0 : Math.max(0, SPLASH_MIN_MS - sinceLoadMs);
+  return opts.reduced || opts.seen || opts.text ? 0 : Math.max(0, SPLASH_MIN_MS - sinceLoadMs);
 }
 
 /** The opening animation has the screen: the splash goes at once, without its fade (the animation's cover is already over the page). */
@@ -42,7 +43,7 @@ export function finishSplash(now: number = typeof performance !== "undefined" ? 
     boot.classList.add("ll-out");
     try { sessionStorage.setItem("finlit-splash", "1"); } catch { /* private mode: it plays again next time */ }
     setTimeout(() => boot.remove(), reduced ? 0 : FADE_MS);
-  }, splashWait(now, { reduced, seen, intro }));
+  }, splashWait(now, { reduced, seen, intro, text: noLogoWait(location.pathname) }));
 }
 
 /** Rendered once at the top of the app: when the site is ready, hand over from the opening animation. */

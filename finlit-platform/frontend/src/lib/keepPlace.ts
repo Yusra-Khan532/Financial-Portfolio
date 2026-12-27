@@ -2,8 +2,9 @@
 // address at the top of the page) to leave the place alone for ONE navigation it is about to make, and to run its own placing instead.
 // Discover's view tabs use it: picked while the tabs are stuck at the top, the new view opens with the tabs at the top; picked from higher up, the
 // page stays where it is. The request names the path it is for, so a click that does not change the address cannot leave it waiting for a later one.
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { useLocation, useNavigationType } from "react-router";
+import { keepsFirstPlace, pageLeft } from "./textFirst";
 
 type Keep = { path: string; place: () => void };
 let pending: Keep | null = null;
@@ -31,10 +32,13 @@ export function keepPlacePending(path: string): boolean {
 export function useRouteTop(): void {
   const { pathname, hash, key } = useLocation(), how = useNavigationType();
   useBackPlace(pathname, key);
+  const openedAt = useRef(pathname);
+  useLayoutEffect(() => { if (pathname !== openedAt.current) pageLeft(); }, [pathname]);   // before the new page is painted, so it fades in
   useEffect(() => {
+    const opened = keepsFirstPlace(window.location.pathname);
     const keep = takeKeepPlace(pathname); if (keep) { keep(); return; }
     if (how === "POP" && restorePlace(pathname, key)) return;
-    if (!hash) window.scrollTo({ top: 0 });
+    if (!hash && !opened) window.scrollTo({ top: 0 });
   }, [pathname, hash]);   // eslint-disable-line react-hooks/exhaustive-deps -- the place is set once per new address, as before
 }
 
