@@ -1,0 +1,88 @@
+"""The coordinator (27 Dec 2026, live on 25 Dec with the explained answers off as on): a Learn line of the open search goes out only when it
+speaks of what was ASKED, not only of the subject the question names. Nothing on the point: the honest reply, with the nearest page. Three
+questions from the owner's run and ten near misses whose right lines stay. Learn pieces are invented for the test."""
+import pytest
+
+from finlit.ask import explain, ladder
+
+
+def piece(doc, heading, text, link):
+    return {"doc": doc, "heading": heading, "section": heading, "as_of": "2026-12-18", "text": text,
+            "cite": f"FinLit Learn: {doc} › {heading} · 18 Dec 2026", "link": link}
+
+
+class GW:
+    def __init__(self, pieces):
+        self.pieces = pieces
+
+    async def json(self, path, params=None, **k):
+        if path == "/api/learn/pieces":
+            return {"pieces": self.pieces}
+        return {}
+
+
+NIFTY_FALLS = piece("Nifty 50", "History", "The Nifty 50 fell 38% between January and March 2020 and recovered within the year.",
+                    "/learn/indices/nifty-50#hist")
+NIFTY_DEBT = piece("Nifty 50", "Balance sheets", "Debt of Nifty 50 companies outside banks fell to 0.4 times equity in FY26 from 0.6 times in FY23.",
+                   "/learn/indices/nifty-50#debt")
+BANK_EARNS = piece("Banks", "How a bank earns", "A bank earns the gap between the interest on its loans and the interest it pays on deposits.",
+                   "/learn/sectors/financial-services/banks#earn")
+BANK_HOLDERS = piece("Banks", "Who owns banks", "Mutual funds held 18% of listed private banks in September 2026 and foreign investors held 41%.",
+                     "/learn/sectors/financial-services/banks#owners")
+BEST_DAYS = piece("Investing", "Missing the market's best days", "Missing the ten best days of the market in a decade halves the return.",
+                  "/learn/basics/investing#best")
+SECTORS = piece("Sectors", "Sector weights", "Financial services, IT and energy are the three largest sectors of the Nifty 50 by weight.",
+                "/learn/sectors#weights")
+
+NIFTY_YEARS = piece("Nifty 50", "History", "Over the last three years the Nifty 50 fell more than 10% twice, and most of its companies recovered.",
+                    "/learn/indices/nifty-50#hist")
+BANK_YEAR = piece("Banks", "How a bank earns", "Indian banks earn mostly the gap between the rates on their loans and on deposits this year.",
+                  "/learn/sectors/financial-services/banks#earn")
+THREE = [("Which Nifty 50 companies have reduced their debt the most over the last three years?", NIFTY_YEARS),
+         ("How are mutual funds and foreign investors positioned in Indian banks this year?", BANK_YEAR),
+         ("Which sectors am I missing?", BEST_DAYS)]
+TEN = [("How much debt do Nifty 50 companies carry against equity?", NIFTY_DEBT),
+       ("How are mutual funds and foreign investors positioned in Indian banks this year?", BANK_HOLDERS),
+       ("Which sectors carry the most weight in the Nifty 50?", SECTORS),
+       ("How do banks earn money?", BANK_EARNS),
+       ("How much did the Nifty 50 fall in 2020?", NIFTY_FALLS),
+       ("How much does missing the market's best days cut the return?", BEST_DAYS),
+       ("How much of the banks do foreign investors own?", BANK_HOLDERS),
+       ("Has debt of Nifty 50 companies come down?", NIFTY_DEBT),
+       ("What does a bank earn on its loans?", BANK_EARNS),
+       ("Which are the largest sectors by weight?", SECTORS)]
+
+
+@pytest.fixture(params=["off", "on"])
+def switch(request, monkeypatch):
+    if request.param == "on":
+        monkeypatch.setenv(explain.ENV, "on")
+    else:
+        monkeypatch.delenv(explain.ENV, raising=False)
+
+
+@pytest.mark.parametrize("q,p", THREE)
+async def test_a_learn_line_only_on_the_subject_named_does_not_go_out(switch, q, p):
+    got = await ladder.no_model(GW([p]), q, intro=ladder.DATA_INTRO_NO_MODEL)
+    assert p["text"] not in got["text"], got["text"]
+    assert got["rung"] == "have" and "/learn" in str(got["pages"])           # the honest reply, with the nearest Learn page
+
+
+@pytest.mark.parametrize("q,p", TEN)
+async def test_a_learn_line_on_what_was_asked_goes_out(switch, q, p):
+    got = await ladder.no_model(GW([p]), q, intro=ladder.DATA_INTRO_NO_MODEL)
+    assert got["rung"] == "data" and p["text"].split(" ")[0] in got["text"], got["text"]
+
+
+def test_what_a_question_asks_beside_its_subject():
+    assert ladder.asked_words("Which Nifty 50 companies have reduced their debt the most over the last three years?") == {"debt"}
+    assert ladder.asked_words("How are mutual funds and foreign investors positioned in Indian banks this year?") >= {"fund", "fii"}
+    assert ladder.asked_words("Which sectors am I missing?") == {"sector"}
+
+
+def test_a_mixed_answer_keeps_its_line_on_the_point_and_drops_the_other():
+    lines = ["From FinLit Learn:", f"- {NIFTY_FALLS['text']} ({NIFTY_FALLS['cite']}, finlitventures.com{NIFTY_FALLS['link']})",
+             f"- {NIFTY_DEBT['text']} ({NIFTY_DEBT['cite']}, finlitventures.com{NIFTY_DEBT['link']})"]
+    kept, gone = ladder.asked_learn_lines(lines, [("search_documents", {"query": "x"})],
+                                          "Which Nifty 50 companies have reduced their debt the most over the last three years?")
+    assert kept == [lines[0], lines[2]] and gone == [lines[1]]

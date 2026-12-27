@@ -3527,6 +3527,66 @@ def off_topic_search(lines: List[str], used: List[Tuple[str, Dict[str, Any]]], r
     return lines, used
 
 
+# The coordinator (27 Dec 2026, live on 25 Dec, the switch off as on): "Which Nifty 50 companies have reduced their debt the most over the last
+# three years?" got two Learn lines on past falls of the Nifty 50; "How are mutual funds and foreign investors positioned in Indian banks this
+# year?" got how a bank earns money; "Which sectors am I missing?" got "Missing the market's best days". A Learn line of the open search may go
+# out only when it speaks of what was ASKED, not only of the subject named: the question's own finance words (debt; funds, foreign investors;
+# sectors), or, when it has none, its own words. Nothing left on the point: the honest reply with the nearest page.
+_LEARN_LINE = "(FinLit Learn:"
+
+
+def asked_words(question: str, named: str = "") -> set:
+    """What a question asks about, beside the subject it names: its finance words and measures (ask/ontopic), else its own words. Pure: tested."""
+    from . import ontopic as O
+    words = O._words(question) - O.subject_of(question) - O._NOT_SUBJECT - O._GENERIC - O._FRAME - _ASKED_STOP
+    words -= {w for w in words if w.isdigit()}
+    if named:
+        words -= O._words(named)
+    fin = words & (O._FINANCE | O._MEASURES)
+    return fin or words
+
+
+_ASKED_STOP = frozenset("am is are was were be been do does did i me my we our you your they it its the a an of in on for to and or".split())
+
+
+def speaks_of_asked(question: str, line: str, named: str = "") -> bool:
+    """Whether a Learn line holds a word of what the question asks (asked_words, compared as 5-letter stems on the line's own text, its Learn
+    citation left out). True when the question asks nothing beside its subject. Pure: tested."""
+    from . import ontopic as O
+    asked = asked_words(question, named)
+    if not asked:
+        return True
+    text = line.split(_LEARN_LINE, 1)[0]
+    said = O._words(text)
+    stems = {w[:5] for w in said}
+    return bool(asked & said) or any(w[:5] in stems for w in asked if len(w) >= 5)
+
+
+def asked_learn_lines(lines: List[str], used: List[Tuple[str, Dict[str, Any]]], question: str,
+                      named: str = "") -> Tuple[List[str], List[str]]:
+    """`lines` without the open search's Learn lines that do not speak of what was asked (a Learn FAQ written for this very question stays, as
+    do the sections of an industry the question names), and the lines taken out (for the honest reply's nearest page). Pure: tested."""
+    if not question or not any(n == "search_documents" and not (a or {}).get("industry_doc") for n, a in used) or faq_answers(question, lines):
+        return list(lines), []
+    out: List[str] = []
+    gone: List[str] = []
+    for x in lines:
+        if x.startswith("- ") and _LEARN_LINE in x and not speaks_of_asked(question, x, named):
+            gone.append(x)
+            continue
+        out.append(x)
+    if not gone:
+        return list(lines), []
+    tidy: List[str] = []                       # a "From FinLit Learn:" heading with nothing left under it goes too
+    for i, x in enumerate(out):
+        if x == "From FinLit Learn:" and not any(y.startswith("- ") for y in out[i + 1:i + 2] or [""]):
+            continue
+        tidy.append(x)
+    while tidy and not tidy[-1].strip():
+        tidy.pop()
+    return tidy, gone
+
+
 class _OnlyNotHeld(Exception):
     """Raised inside no_model when every line says a read found nothing or could not be read: the honest reply, with those lines first."""
 
@@ -3577,6 +3637,10 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             quick = True
         lines = describe_only(lines)
         lines, used = off_topic_search(lines, used, more if quick else reads, question, " ".join(who))
+        lines, not_asked = asked_learn_lines(lines, used, question, " ".join(who))
+        if not_asked and not any(x.startswith("- ") for x in lines):
+            hidden = {"score": 0.0, "pages": learn_pages(not_asked), "gap": None}      # nothing on what was asked: the honest reply, nearest page
+            raise _Unnamed()
         sym1 = _only_company_card(used)
         if sym1:                                   # B7 (the coordinator's ruling, 25 Dec 2026): the one-company default, switch on only
             from .companyexplain import default_card
