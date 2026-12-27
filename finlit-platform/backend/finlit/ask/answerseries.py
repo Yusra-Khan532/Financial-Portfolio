@@ -132,9 +132,21 @@ class _Series:
                 (d0, v0), (d1, v1) = series[0][1][0], series[0][1][-1]
                 self.put("ch.first", v0, unit, label(d0, freq))
                 self.put("ch.last", v1, unit, label(d1, freq))
-                title = F.ran(ran, v0, v1, "{ch.first}".join(around), "{ch.last}".join(around), f", {label(d0, freq)} to {label(d1, freq)}")
+                a, b = (self.words(c, v, label(d, freq)) for c, d, v in (("ch.first", d0, v0), ("ch.last", d1, v1)))
+                if self.ask["key"] in ("gdp", "iip") and (v0 < 0) != (v1 < 0):          # beside a fall, growth is called growth
+                    a, b = (t if v < 0 else "growth of " + t for t, v in ((a, v0), (b, v1)))
+                title = F.ran(ran, v0, v1, a.join(around), b.join(around), f", {label(d0, freq)} to {label(d1, freq)}")
             self.blocks.append({"kind": "chart", "form": "line", "unit": unit, "title": title, "x": [label(d, freq) for d in xs],
                                 "series": [{"name": n, "values": [dict(p).get(d) for d in xs]} for n, p in series], "source": self.src, **({"note": note} if note else {})})
+
+    def words(self, cid: str, v: float, period: str) -> str:
+        """A reading inside a sentence, where one below zero is never a bare minus: growth is "a fall of 0.9%", inflation "0.5% below zero"."""
+        key = self.ask["key"]
+        if v < 0:
+            self.put(cid + ".size", abs(v), self.doc.cells[cid]["unit"], period)
+        if key in ("gdp", "iip") and v < 0:
+            return f"a fall of {{{cid}.size}}"
+        return f"{{{cid}.size}} below zero" if v < 0 else f"{{{cid}}}"
 
     def out(self, name: str, follow: Sequence[str]) -> Dict[str, Any]:
         self.blocks += [{"kind": "sources", "items": self.doc.sources}, {"kind": "followups", "items": [{"text": t} for t in follow]}]
@@ -203,9 +215,10 @@ def _macro(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         s.put("year", year[1], unit, label(year[0], freq))
     if key == "unemployment":
         s.put("age", 15, "count", "the survey's own definition")
-    was = f"{moved(v, pv)} {{prev}} in {label(pd, freq)}" + (f" and {moved(v, year[1])} {{year}} a year earlier" if year else "")
+    old, ago = s.words("prev", pv, label(pd, freq)), s.words("year", year[1], label(year[0], freq)) if year else ""
+    was = f"{moved(v, pv)} {old} in {label(pd, freq)}" + (f" and {moved(v, year[1])} {ago} a year earlier" if year else "")
     if year and moved(v, pv) == moved(v, year[1]) and v != pv:
-        was = f"{moved(v, pv)} {{prev}} in {label(pd, freq)} and {{year}} a year earlier"
+        was = f"{moved(v, pv)} {old} in {label(pd, freq)} and {ago} a year earlier"
     if key in ("gdp", "iip"):
         said = ("shrank" if key == "gdp" else "fell") if v < 0 else "grew"
         if v < 0:
@@ -226,7 +239,7 @@ def _macro(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     elif key == "fx_reserves":
         text = f"India's foreign exchange reserves were US${{now}} billion on {day(d)}, {moved(v, pv)} US${{prev}} billion on {day(pd)}" + (f" and {moved(v, year[1])} US${{year}} billion a year earlier." if year else ".")
     else:
-        text = f"{a['say']} was {{now}} in {label(d, freq)}, {was}."
+        text = f"{a['say']} was {s.words('now', v, label(d, freq))} in {label(d, freq)}, {was}."
     parts = []
     for k, name in PARTS.get(key, ()):
         got = dict(points(((page.get("series") or {}).get(k) or {}).get("points"))).get(d)
@@ -268,7 +281,7 @@ def _macro(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         nom = dict(points(((page.get("series") or {}).get("gdp_nominal") or {}).get("points"))).get(d)
         if nom is not None:
             s.put("nominal", nom, "pct2", label(d, freq))
-            items.insert(0, {"claim": "Before taking out the rise in prices, growth was {nominal}.", "meaning": "The gap between the two is roughly how much prices rose across the economy.", "source": s.src})
+            items.insert(0, {"claim": f"Before taking out the rise in prices, growth was {s.words('nominal', nom, label(d, freq))}.", "meaning": "The gap between the two is roughly how much prices rose across the economy.", "source": s.src})
     due = _next(s, data.get("due"))
     if due:
         items.append(due)

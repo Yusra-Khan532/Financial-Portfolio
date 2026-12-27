@@ -290,3 +290,17 @@ async def test_a_year_ago_that_is_the_lowest_is_one_row_and_one_equal_to_the_lat
     rows = lambda doc: [r["cells"]["c0"]["text"] for r in next(b for b in doc["blocks"] if b["kind"] == "table")["rows"]]          # noqa: E731
     assert rows(await made("ECO-05", **output(13.2, -0.9))) == ["Latest", "The one before", "Lowest since Oct 2024"]
     assert "A year earlier" in rows(await made("ECO-05", **output(-0.9, -0.9)))
+
+
+async def test_no_sentence_or_title_has_a_minus_for_a_reading_below_zero():
+    def titles(doc):
+        return D.said(next(b for b in doc["blocks"] if b["kind"] == "chart")["title"], doc["cells"])
+    p = output(13.2, -0.9)
+    p["/api/macro"]["series"]["iip"]["points"][-24][1] = -0.9
+    doc = await made("ECO-05", **p)
+    assert D.validate(doc) == [] and titles(doc) == "Industrial production (IIP) went up from a fall of 0.9% to growth of 13.2%, Oct 2024 to Sep 2026"
+    w = page()
+    w["series"]["wpi"] = line("wpi", ends((2024, 10), 24), [-0.5] + [1.0] * 10 + [-0.2] + [1.5] * 10 + [0.3, -0.7])
+    doc = await made("What was India's WPI inflation last month?", **{"/api/macro": w})
+    assert D.validate(doc) == [] and "\u2212" not in lead(doc) + titles(doc)
+    assert "inflation was 0.70% below zero in Sep 2026, down from 0.30% in Aug 2026" in lead(doc) and "from 0.50% below zero to 0.70% below zero" in titles(doc)

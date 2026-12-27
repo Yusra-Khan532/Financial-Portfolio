@@ -210,7 +210,7 @@ def _of_ytm(i: Mapping[str, float]) -> Sum:
     v = ytm(p, c, y)
     side = "below" if p < 100 else "above" if p > 100 else "at"
     return Sum("The bond's yield to maturity is about {v} a year: {p} paid today, a coupon of {c} a year, and {h} back after {y} years.",
-               [("p", "Price", p, "inr"), ("h", "Face value, paid back at the end", 100, "inr0"), ("c", "Coupon a year", c, "pctn"), ("y", "Years left", y, "count")],
+               [("p", "Price", p, "inr0" if p == int(p) else "inr"), ("h", "Face value, paid back at the end", 100, "inr0"), ("c", "Coupon a year", c, "pctn"), ("y", "Years left", y, "count")],
                [("cy", "Current yield: coupon over price", c / p * 100, "pct2"), ("sum", "All coupons and the face value, added up", c * y + 100, "inr"), ("v", "Yield to maturity", v, "pct2")],
                "The one yearly rate at which all the coupons and the face value, brought back to today, add up to the price. It is found by trying rates until they do.",
                [("Price two rupees lower", ytm(p - 2, c, y)), ("Price two rupees higher", ytm(p + 2, c, y)), ("Coupon one point higher", ytm(p, c + 1, y))], ("Yield to maturity", "pct2"),
@@ -339,7 +339,7 @@ def _dilution() -> Sum:
 def _position() -> Sum:
     c, x, e, s = 100000.0, 1.0, 200.0, 190.0
     qty = lambda xx=x, ss=s: c * xx / 100 / (e - ss)          # noqa: E731
-    return Sum("Traders work it out backwards: first the loss they could bear on one trade, then how many shares that allows. In a made-up example it comes to {v} shares.",
+    return Sum("Traders work backwards to the number of shares to buy: first the loss they could bear on one trade, then how many shares that allows. In a made-up example it comes to {v} shares.",
                [("c", "Capital", c, "money"), ("x", "Share of it that may be lost, chosen by the trader", x, "pctn"), ("e", "Buying price", e, "inr"), ("s", "Price at which the trade is closed (stop)", s, "inr")],
                [("loss", "Most to lose on the trade", c * x / 100, "money"), ("per", "Loss on each share at the stop", e - s, "inr"), ("v", "Shares: the first over the second", qty(), "count"), ("cost", "Cost of those shares", qty() * e, "money")], "The rupees that may be lost, divided by the loss on each share.",
                [("Twice the share of capital", qty(xx=2 * x)), ("A stop half as far away", qty(ss=195.0)), ("A stop twice as far away", qty(ss=180.0))], ("Shares", "count"),
@@ -368,7 +368,7 @@ def _rupee() -> Sum:
 def _implied() -> Sum:
     s, c, p = 1500.0, 34.0, 32.0
     move = lambda t, ss=s: t / ss * 100          # noqa: E731
-    return Sum("Traders read it from the price of a call and a put together, at the strike nearest the share price. In a made-up example that points to a move of about {v}, up or down.", [("s", "Share price", s, "inr"), ("c", "Price of the call", c, "inr"), ("p", "Price of the put", p, "inr")],
+    return Sum("Traders read the move that options expect from the price of a call and a put together, at the strike nearest the share price. In a made-up example that points to a move of about {v}, up or down.", [("s", "Share price", s, "inr"), ("c", "Price of the call", c, "inr"), ("p", "Price of the put", p, "inr")],
                [("t", "The two together (a straddle)", c + p, "inr"), ("v", "Move priced in: that over the share price", move(c + p), "pct")], "The price of the call plus the price of the put, divided by the share price.",
                [("Both options a half dearer", move((c + p) * 1.5)), ("Both options a half cheaper", move((c + p) * 0.5))], ("Move priced in", "pct"),
                [("It has a size and no direction.", "It says how much is being paid for a move, not which way it will go."), ("It covers every day until the options expire.", "Results day is only one of them, so an expiry close to it tells more."), ("Option prices often fall after results.", "The unknown is gone, so the options can lose value even when the share moves.")], ("What is implied volatility?", "What is a call option?"),
@@ -408,7 +408,7 @@ def _risk() -> Sum:
 def _crash() -> Sum:
     a, b, fa, fb = 60.0, 40.0, 50.0, 5.0
     v = lambda x=a, m=fa: x * m / 100 - (100 - x) * fb / 100          # noqa: E731
-    return Sum("It is worked out holding by holding: each one's share of the portfolio times what it did in those months. In a made-up example the portfolio falls {v}.",
+    return Sum("A portfolio's fall in a crisis is worked out holding by holding: each one's share of the portfolio times what it did in those months. In a made-up example the portfolio falls {v}.",
                [("a", "Share of the portfolio in shares", a, "pctn"), ("b", "Share in deposits", b, "pctn"), ("fa", "Fall in the shares, made up", fa, "pctn"), ("fb", "Rise in the deposits, made up", fb, "pctn")],
                [("one", "Taken off by the shares", a * fa / 100, "ppn"), ("two", "Added by the deposits", b * fb / 100, "ppn"), ("v", "Fall in the portfolio", v(), "pct"), ("up", "Rise then needed to get back", v() / (100 - v()) * 100, "pct")],
                "Each holding's share times its own rise or fall, all added up.",
