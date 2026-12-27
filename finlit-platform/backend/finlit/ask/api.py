@@ -36,7 +36,7 @@ import logging
 import re
 import time
 from datetime import datetime
-from typing import Any, AsyncIterator, Awaitable, Callable, Dict, List, Literal, Optional, Tuple
+from typing import Any, AsyncIterator, Awaitable, Callable, Dict, List, Literal, Optional, Set, Tuple
 
 anthropic = lazy("anthropic")   # loaded on first use, not at the website's start (finlit/lazymod.py, 18 Dec 2026)
 openai = lazy("openai")   # loaded on first use, not at the website's start (finlit/lazymod.py, 18 Dec 2026)
@@ -901,13 +901,28 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             # builder FinLit's own AI uses too): the About line, the quarter against a year earlier, the industry's registry measures with both
             # periods, filing and meaning, the last dividend, and the Glossary meaning of the terms the question names. Read with the cards.
             block_syms = want[:READ_FIRST] if kind == "question" and wn is None else []
+            block_done: Set[str] = set()
+
+            async def block_read(i: int, s: str) -> Optional[Dict[str, Any]]:
+                b = await companyblock.read(gw, s, question, terms=i == 0, until=until)
+                block_done.add(s)          # finished in time, whether or not FinLit holds anything for it
+                return b
             both = await within([tools.run(gw, card_tool, {"symbol": s}) for s in want[:READ_FIRST]] + ([tools.run(gw, "get_news_and_filings", feed_args)] if subj else [])
-                                + [companyblock.read(gw, s, question, terms=i == 0, until=until) for i, s in enumerate(block_syms)], until)
+                                + [block_read(i, s) for i, s in enumerate(block_syms)], until)
             got = [g or LATE for g in both[:len(want[:READ_FIRST])]]
             feed = both[len(want[:READ_FIRST])] if subj else None
             co_blocks = [b for b in both[len(want[:READ_FIRST]) + (1 if subj else 0):] if b]
             cards = [g["text"] for g in got if not g["error"]]
             co_text = [companyblock.render(b) for b in co_blocks]
+            # The coordinator (27 Dec 2026): a block not read inside the pre-read's time is never left out in silence. The writer is told by
+            # name, in its first message, that FinLit's figures for that company were not read in time and must be read with the tools, with
+            # no figure from memory; each one is logged and counted (ask:served:<day> "block_late").
+            late = [s for s in block_syms if s not in block_done]
+            for s in late:
+                log.warning("ask: the company block for %s was not read inside the pre-read's time", s)
+            if late:
+                await served(store, "block_late", checking=checking)
+            late_text = [companyblock.late(s) for s in late]
             if kind == "question" and wn is None:
                 if want:              # a second company the question names that FinLit does not hold is said so by name (set 5 Q12)
                     unheld = companyblock.unheld_names(question, [b["name"] for b in co_blocks])
@@ -920,7 +935,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                             co_text.append(companyblock.not_held(cand))
                 if not co_blocks:     # no company block: the Glossary meanings of the terms the question names, on their own
                     co_text.append(companyblock.render_terms(companyblock.terms_of(question)))
-            card = "\n".join(cards + [t for t in co_text if t]) or None
+            card = "\n".join(cards + [t for t in co_text if t] + late_text) or None
             # the block's figures count as read for the figure check (memory.tool_results_of), like the card they sit beside
             co_reads = [("get_company_block", {"symbol": b["symbol"]}, {"text": t, "error": False}) for b, t in zip(co_blocks, co_text)] + \
                 [("lookup_glossary", {}, {"text": t, "error": False}) for t in co_text[len(co_blocks):] if t]

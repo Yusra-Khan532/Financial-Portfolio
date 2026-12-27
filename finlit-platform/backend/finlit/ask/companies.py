@@ -18,7 +18,9 @@ from typing import Dict, List, Optional, Tuple, Sequence
 from ..mcp.gateway import Gateway, ToolError
 
 TTL = 3600.0
-_cache: Dict[str, object] = {"at": 0.0, "names": [], "symbols": set(), "codes": {}}
+# "at": when load() last read the whole list (time.monotonic()); None means never: a list ensure() filled from the companies table alone is not a
+# load, so load() reads the whole list before it trusts it (the coordinator, 27 Dec 2026: 0.0 read as "just loaded" on a machine up under an hour)
+_cache: Dict[str, object] = {"at": None, "names": [], "symbols": set(), "codes": {}}
 _TAIL = re.compile(r"\b(limited|ltd|the|corporation|corp|company|inc|plc)\b\.?", re.I)    # never "india": "Coal India" must not become "coal"
 _WORD = re.compile(r"[a-z0-9&]+")
 
@@ -161,9 +163,15 @@ def index_from(rows: List[list]) -> Tuple[List[Tuple[str, str, bool]], set]:
 
 
 async def load(gw: Gateway) -> Tuple[List[Tuple[str, str, bool]], set]:
-    if time.monotonic() - float(_cache["at"]) < TTL and _cache["names"]:
+    at = _cache.get("at")
+    if at is not None and time.monotonic() - float(at) < TTL and _cache["names"]:     # type: ignore[arg-type]
         return _cache["names"], _cache["symbols"]     # type: ignore[return-value]
-    idx = await gw.json("/api/stocks/search-index", subject="The company list")
+    try:
+        idx = await gw.json("/api/stocks/search-index", subject="The company list")
+    except ToolError:
+        if at is None and _cache["names"]:            # the whole list cannot be read: ensure()'s names, not "no company"; tried again next time
+            return _cache["names"], _cache["symbols"]     # type: ignore[return-value]
+        raise
     names, symbols = index_from(idx.get("rows") or [])
     _cache.update(at=time.monotonic(), names=names, symbols=symbols, codes=codes_from(idx.get("rows") or []))
     return names, symbols
@@ -176,6 +184,7 @@ async def ensure(pool, seconds: float = 2.0) -> bool:
     True when an index is there. Never raises."""
     if _cache.get("names"):
         return True
+    _cache["at"] = None     # what follows is the names alone, never a whole load (see _cache)
     try:
         async def read():
             async with pool.acquire() as conn:
