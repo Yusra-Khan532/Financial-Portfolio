@@ -533,7 +533,7 @@ export const PAGE_FAQS: PageFaq[] = [
    },
    {
     "q": "How is the downside deviation worked out?",
-    "a": "Each return less the MAR; every shortfall is squared and the periods above the MAR count as zero; the sum is divided by all n periods, the standard, and square-rooted. You can choose to divide by only the periods below the MAR, which gives a larger downside deviation and a lower ratio."
+    "a": "Each return less the MAR; every shortfall is squared and the periods above the MAR count as zero; the sum is divided by all n periods, the standard, and square-rooted. You can choose to divide by only the periods below the MAR, which gives a larger downside deviation, which pulls the ratio towards zero: lower when the ratio is above zero, higher (less negative) when it is below."
    },
    {
     "q": "What minimum acceptable return (MAR) should I use?",
@@ -541,7 +541,7 @@ export const PAGE_FAQS: PageFaq[] = [
    },
    {
     "q": "Why is the Sortino ratio higher than the Sharpe ratio for the same returns?",
-    "a": "When part of the swing is upward, Sortino does not count it as risk while Sharpe does. The result card shows the Sharpe ratio on the same returns beside it."
+    "a": "With the same rate, an average return above it and every period counted, it always is: Sortino's downside deviation counts only the shortfalls below the MAR, so it is never larger than the standard deviation Sharpe divides by. The gap alone does not show how much of the swing is upward. The result card shows the Sharpe ratio on the same returns beside it."
    },
    {
     "q": "Why do I see no Sortino ratio?",
