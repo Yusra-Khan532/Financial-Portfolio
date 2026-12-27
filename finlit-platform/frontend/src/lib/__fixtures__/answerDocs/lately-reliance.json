@@ -37,7 +37,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s6",
+   "source": "s8",
    "loss": true,
    "display": "₹56,616 crore",
    "short": "56,616"
@@ -47,7 +47,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s6",
+   "source": "s8",
    "loss": true,
    "display": "₹45,885 crore",
    "short": "45,885"
@@ -57,7 +57,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s6",
+   "source": "s8",
    "signed": true,
    "display": "+23.4%",
    "derived": {
@@ -74,7 +74,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s6",
+   "source": "s8",
    "display": "23.4%",
    "derived": {
     "formula": "the size of the change",
@@ -89,7 +89,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s6",
+   "source": "s8",
    "display": "₹3,32,861 crore",
    "short": "3,32,861"
   },
@@ -98,7 +98,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s6",
+   "source": "s8",
    "display": "₹2,58,898 crore",
    "short": "2,58,898"
   },
@@ -107,7 +107,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s6",
+   "source": "s8",
    "signed": true,
    "display": "+28.6%",
    "derived": {
@@ -124,7 +124,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s6",
+   "source": "s8",
    "display": "28.6%",
    "derived": {
     "formula": "the size of the change",
@@ -139,7 +139,7 @@
    "unit": "pct",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s6",
+   "source": "s8",
    "display": "17.0%",
    "derived": {
     "formula": "operating profit as a share of revenue",
@@ -155,7 +155,7 @@
    "unit": "pct",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s6",
+   "source": "s8",
    "display": "17.7%",
    "derived": {
     "formula": "operating profit as a share of revenue",
@@ -171,7 +171,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s6",
+   "source": "s8",
    "loss": true,
    "display": "₹25,548 crore",
    "short": "25,548"
@@ -181,7 +181,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s6",
+   "source": "s8",
    "loss": true,
    "display": "₹18,165 crore",
    "short": "18,165"
@@ -191,7 +191,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s6",
+   "source": "s8",
    "signed": true,
    "display": "+40.6%",
    "derived": {
@@ -208,7 +208,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s6",
+   "source": "s8",
    "display": "40.6%",
    "derived": {
     "formula": "the size of the change",
@@ -223,7 +223,7 @@
    "unit": "inr_cr",
    "period": "Jun 2026",
    "basis": "consolidated",
-   "source": "s6",
+   "source": "s8",
    "loss": true,
    "display": "₹20,946 crore",
    "short": "20,946"
@@ -233,7 +233,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Jun 2026",
    "basis": "consolidated",
-   "source": "s6",
+   "source": "s8",
    "signed": true,
    "display": "+22.0%",
    "derived": {
@@ -250,7 +250,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Jun 2026",
    "basis": "consolidated",
-   "source": "s6",
+   "source": "s8",
    "display": "22.0%",
    "derived": {
     "formula": "the size of the change",
@@ -265,7 +265,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s6",
+   "source": "s8",
    "loss": true,
    "display": "₹38,613 crore",
    "short": "38,613"
@@ -275,7 +275,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s6",
+   "source": "s8",
    "loss": true,
    "display": "₹29,124 crore",
    "short": "29,124"
@@ -285,7 +285,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s6",
+   "source": "s8",
    "signed": true,
    "display": "+32.6%",
    "derived": {
@@ -305,7 +305,7 @@
    "sources": [
     "s2",
     "s5",
-    "s6"
+    "s8"
    ]
   },
   {
@@ -314,7 +314,7 @@
   },
   {
    "kind": "timeline",
-   "title": "What the company filed, newest first",
+   "title": "What the company filed",
    "items": [
     {
      "date": "2026-12-23",
@@ -330,12 +330,24 @@
      "date": "2026-12-11",
      "what": "“Gas Migration Dispute Settlement Agreement with RIL restores Govt. with principal and interest at current exchange rate”",
      "source": "s4"
+    },
+    {
+     "date": "2026-12-22",
+     "what": "A credit rating",
+     "source": "s6"
+    },
+    {
+     "date": "2026-12-01",
+     "what": "A notice headed “Action(s) taken or orders passed”",
+     "source": "s7"
     }
    ],
    "sources": [
     "s2",
     "s3",
-    "s4"
+    "s4",
+    "s6",
+    "s7"
    ]
   },
   {
@@ -458,7 +470,7 @@
     }
    ],
    "sources": [
-    "s6"
+    "s8"
    ]
   },
   {
@@ -477,8 +489,9 @@
     ]
    },
    "sources": [
-    "s6"
-   ]
+    "s8"
+   ],
+   "claims": true
   },
   {
    "kind": "watch",
@@ -490,12 +503,12 @@
     }
    ],
    "sources": [
-    "s6"
+    "s8"
    ]
   },
   {
    "kind": "nothold",
-   "text": "Also filed, with only a heading to show, newest of each kind: a credit rating (22 Dec 2026) and a notice headed “Action(s) taken or orders passed” (1 Dec 2026). This is from the company's own filings and FinLit's figures. Press reports are not read, and routine notices are left out."
+   "text": "FinLit holds only the heading of a credit rating (22 Dec 2026) and a notice headed “Action(s) taken or orders passed” (1 Dec 2026). This is from the company's own filings and FinLit's figures. Press reports are not read, and routine notices are left out."
   },
   {
    "kind": "sources",
@@ -526,6 +539,18 @@
     },
     {
      "id": "s6",
+     "name": "Credit Rating, filed with the exchange",
+     "date": "2026-12-22",
+     "link": "https://nsearchives.nseindia.com/corporate/Bparekh_22122026213401_RIL_SELetter_22122026.pdf"
+    },
+    {
+     "id": "s7",
+     "name": "Action(s) taken or orders passed, filed with the exchange",
+     "date": "2026-12-01",
+     "link": "https://nsearchives.nseindia.com/corporate/Bparekh_01122026162251_RIL_SE_011226.pdf"
+    },
+    {
+     "id": "s8",
      "name": "FinLit company report, quarterly results, Reliance Industries, quarter ended 30 Sep 2026",
      "link": "/stocks/RELIANCE#financials"
     }

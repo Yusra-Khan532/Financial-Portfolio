@@ -23,6 +23,14 @@
    "basis": null,
    "source": "s3",
    "display": "16.6 times"
+  },
+  "real.infy": {
+   "value": 14.3,
+   "unit": "x",
+   "period": "last 12 months",
+   "basis": null,
+   "source": "s4",
+   "display": "14.3 times"
   }
  },
  "blocks": [
@@ -97,6 +105,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {
@@ -150,11 +161,26 @@
        "cell": "real.hdfcbank"
       }
      }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Infosys"
+      },
+      "kind": {
+       "text": "IT company"
+      },
+      "pe": {
+       "cell": "real.infy"
+      }
+     }
     }
    ],
    "sources": [
     "s2",
-    "s3"
+    "s3",
+    "s4"
    ]
   },
   {
@@ -209,11 +235,17 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {
    "kind": "howtoread",
-   "text": "Compare P/E with the company's own history and its industry."
+   "text": "Compare P/E with the company's own history and its industry.",
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "sources",
@@ -232,6 +264,11 @@
      "id": "s3",
      "name": "FinLit company report, ratios, HDFC Bank",
      "link": "/stocks/HDFCBANK#ratios"
+    },
+    {
+     "id": "s4",
+     "name": "FinLit company report, ratios, Infosys",
+     "link": "/stocks/INFY#ratios"
     }
    ]
   },

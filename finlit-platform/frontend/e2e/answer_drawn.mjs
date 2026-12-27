@@ -8,7 +8,8 @@
 //   node --experimental-strip-types e2e/answer_drawn.mjs              start vite here, draw the filled example documents (src/lib/__fixtures__/answerDocs)
 //   AD_DOCS=path/to/folder-or-docs.json node --experimental-strip-types e2e/answer_drawn.mjs     draw these documents instead
 // Env: AD_BASE=http://127.0.0.1:5183 (a running dev server), AD_OUT=.answer-drawn (report + screenshots), AD_SHOTS=1 (every view, not only
-//      failures), AD_SCALE=2 (screenshots at 2x for people; 1 for the check alone), AD_ONLY=results-hdfcbank (some documents, by name).
+//      failures), AD_SCALE=2 (screenshots at 2x for people; 1 for the check alone), AD_ONLY=results-hdfcbank (some documents, by name),
+//      AD_WIDTHS=360,390,1280 (the widths drawn; 390 and 1280 by default).
 // Every /api call is answered here (a Gold member; /api/ask streams the document); nothing reaches a server.
 import { chromium } from "playwright";
 import fs from "node:fs";
@@ -24,6 +25,8 @@ const docs = fs.statSync(DOCS).isDirectory()
   ? Object.fromEntries(fs.readdirSync(DOCS).filter((f) => f.endsWith(".json") && !f.startsWith("schema") && !f.startsWith("word-")).map((f) => [f.replace(/\.json$/, ""), JSON.parse(fs.readFileSync(`${DOCS}/${f}`, "utf8"))]))
   : JSON.parse(fs.readFileSync(DOCS, "utf8"));
 const only = process.env.AD_ONLY ? process.env.AD_ONLY.split(",") : null;
+// the widths drawn: a phone and a laptop by default; AD_WIDTHS=360,390,1280 for others
+const WIDTHS = (process.env.AD_WIDTHS || "390,1280").split(",").map(Number).filter((w) => w >= 320);
 let base = (process.env.AD_BASE || "").replace(/\/$/, ""), server = null;
 if (!base) {
   base = "http://127.0.0.1:5183";
@@ -65,7 +68,7 @@ try {
     const checked = checkDoc(doc);
     if (!checked.doc) { failures.push({ view: name, why: ["the document fails the contract: " + checked.dropped.join("; ")] }); continue; }
     // a block left out is a failure of every view of the document: the member doesn't see what was asked
-    const lost = checked.dropped.map((d) => "block left out: " + d);
+    const lost = checked.dropped.map((d) => "left out or cut: " + d);
     // "Auto" draws at most six rows of a table, or eight of a table over time (its rows all periods: the newest eight, the rest under
     // "n earlier years in Detailed"; the coordinator, 27 Dec 2026): a table with more rows not marked `detail` fails by name
     const nameOf = (t, r) => { const x = r.cells[t.columns[0].key]; return !x ? "" : x.cell ? checked.doc.cells[x.cell].display : x.text ? lineText(x.text, checked.doc.cells) : x.blank; };
@@ -73,10 +76,13 @@ try {
     checked.doc.blocks.filter((b) => b.kind === "table").forEach((t, k) => { const n = t.rows.filter((r) => !r.detail).length;
       if (n > 6 && caps[k] === 6) lost.push(`a table with ${n} rows not marked detail: "${t.title || ""}"`); });
     // a chart of names (not periods): each name and each value must be drawn (the coordinator's point 6, ranking-made-up)
-    const named = checked.doc.blocks.filter((b) => b.kind === "chart" && b.form === "bar" && !b.x.every(periodLabel)).map((b) => ({ title: b.title, x: b.x }));
+    const named = checked.doc.blocks.filter((b) => b.kind === "chart" && b.form === "bar" && !b.stacked && !b.x.every(periodLabel)).map((b) => ({ title: b.title, x: b.x }));
+    // charts: the true places (`at`), five bars or fewer each with its figure, a line's point count
+    const charts = checked.doc.blocks.filter((b) => b.kind === "chart").map((b) => ({ title: b.title, n: b.x.length, at: b.at ?? null, line: b.form === "line", stacked: !!b.stacked }));
+    const links = [...checked.doc.links.keys()];
     current = { doc, checked: checked.doc };
     const question = asked || `Drawn check: ${name}`;
-    for (const width of [390, 1280]) for (const theme of ["light", "dark"]) {
+    for (const width of WIDTHS) for (const theme of ["light", "dark"]) {
       const tag = `${name}-${width}-${theme}`;
       const ctx = await contextFor(width, theme);
       const p = await ctx.newPage();
@@ -94,9 +100,12 @@ try {
       await p.waitForTimeout(250);
       // every figure of the document's tables (rows Auto shows) must be visible somewhere in the drawn answer
       const figs = [];
-      for (const t of (current.checked.blocks || []).filter((b) => b.kind === "table")) for (const r of t.rows.filter((r) => !r.detail))
+      // (a narrow results answer leaves out on Auto the rows its cards already give: those wait in Detailed)
+      const carded = new Set(width < 600 && current.checked.type === "results" ? current.checked.blocks.flatMap((b) => (b.kind === "keyfigures" ? b.items.map((i) => i.cell) : [])) : []);
+      const inCards = (t, r) => t.columns.slice(1).some((c) => r.cells[c.key]?.cell && carded.has(r.cells[c.key].cell));
+      for (const t of (current.checked.blocks || []).filter((b) => b.kind === "table")) for (const r of t.rows.filter((r) => !r.detail && !inCards(t, r)))
         for (const c of t.columns.slice(1)) { const x = r.cells[c.key]; if (x && x.cell) { const cl = current.checked.cells[x.cell]; figs.push(cl.short || cl.display, cl.display); } }
-      const why = await p.evaluate(({ figs, caps, named }) => {
+      const why = await p.evaluate(({ figs, caps, named, charts, links, type, narrowW }) => {
         const out = [];
         const doc = [...document.querySelectorAll(".ans-doc")].pop();
         if (!doc) return ["no document drawn (missing verdict)"];
@@ -253,6 +262,62 @@ try {
           const br = b0.getBoundingClientRect();
           if (br.top >= last.bottom - 2) out.push(`a source badge on a line of its own: after "${host.textContent.replace(/\s+/g, " ").trim().slice(0, 40)}"`);
         }
+        // the coordinator's points of 27 Dec 2026 (07:09), each a rule:
+        // results on a phone: why comes first, the table after what went well and what didn't (or after the bars, or the cards)
+        if (narrowW && type === "results") {
+          const kinds = [...doc.querySelectorAll(":scope > .ans-b")].map((b) => b.className.replace(/^ans-b ans-b-/, ""));
+          const t = kinds.indexOf("table"), why2 = Math.max(kinds.indexOf("twosides"), kinds.indexOf("bridge"), kinds.indexOf("keyfigures"));
+          if (t >= 0 && why2 > t) out.push("results on a phone: the table stands before the reasons");
+        }
+        // one box, one form: every point of a two-sided block opens bold, or none does
+        for (const w of doc.querySelectorAll(".ans-twow")) {
+          const lis = [...w.querySelectorAll(".ans-side li")].filter(shown), bold = lis.filter((li) => li.firstElementChild?.tagName === "B" && li.textContent.trim().startsWith(li.firstElementChild.textContent.trim()));
+          if (bold.length && bold.length < lis.length) out.push(`a two-sided box mixes forms: ${bold.length} of ${lis.length} points open bold`);
+        }
+        doc.querySelectorAll(".ans-chart").forEach((c) => {
+          const cap = c.querySelector("figcaption")?.textContent || "", ch = charts.find((x) => cap.startsWith(x.title));
+          const svg = c.querySelector(".ans-chart-box > svg");
+          if (!ch || !svg) return;
+          const box = svg.getBoundingClientRect();
+          if (ch.line) {
+            // a phone's line takes the width: no values standing in the plot's left or right margin
+            if (narrowW && [...svg.querySelectorAll("text.ans-end")].some((t) => { const r = t.getBoundingClientRect(); return r.right > box.right - 40 || r.left < box.left + 40; }))
+              out.push(`a phone line chart keeps its end values beside the plot: "${ch.title}"`);
+            // no dots on a line of more than 24 points but its last
+            if (ch.n > 24) { const dots = [...svg.querySelectorAll("circle")].filter((d) => getComputedStyle(d).fillOpacity !== "0" && getComputedStyle(d).fill !== "transparent" && getComputedStyle(d).fill !== "rgba(0, 0, 0, 0)");
+              if (dots.length > (svg.querySelectorAll(".ans-line").length || 1)) out.push(`a line of ${ch.n} points draws ${dots.length} dots: "${ch.title}"`); }
+            return;
+          }
+          const bars = [...svg.querySelectorAll("g.ans-bar rect, g.ans-stack > g:first-child rect")].map((r) => { const x = r.getBoundingClientRect(); return x.left + x.width / 2; });
+          // bars at their true places on the time axis
+          if (ch.at && bars.length === ch.n) {
+            const span = bars[bars.length - 1] - bars[0], tot = ch.at[ch.at.length - 1] - ch.at[0];
+            if (ch.at.some((a, i) => Math.abs(bars[0] + ((a - ch.at[0]) / tot) * span - bars[i]) > 3)) out.push(`bars not at their true places: "${ch.title}"`);
+          }
+          // five bars or fewer: each with its figure
+          if (ch.n <= 5 && !ch.stacked && svg.querySelectorAll("text.ans-v").length < bars.length) out.push(`a bar with no figure (five bars or fewer): "${ch.title}"`);
+        });
+        // a short figure is never broken: not after its sign, not inside "loss of 1,851"
+        for (const f of doc.querySelectorAll(".ans-fig")) {
+          const t = (f.querySelector(".pp-long") && getComputedStyle(f.querySelector(".pp-long")).display === "none" ? f.querySelector(".pp-short").textContent : f.textContent).replace(/\s+/g, " ").trim();
+          if (!shown(f) || f.querySelector(".ans-dernote") || t.length > 18) continue;
+          const g = document.createRange(); g.selectNodeContents(f);
+          const tops = new Set([...g.getClientRects()].filter((x) => x.width > 1).map((x) => Math.round(x.top)));
+          if (tops.size > 1) out.push(`a figure broken across lines: "${t}"`);
+        }
+        // a group heading over a single shown row
+        for (const t of doc.querySelectorAll(".ans-tblw > table")) {
+          if (getComputedStyle(t).display === "none") continue;
+          const trs = [...t.querySelectorAll("tbody > tr")];
+          const nrows = trs.some((r) => r.matches(".ans-nrow"));
+          trs.forEach((tr, k) => { if (!tr.matches(".ans-grp")) return; let n = 0; for (let j = k + 1; j < trs.length && !trs[j].matches(".ans-grp"); j++) if (nrows ? trs[j].matches(".ans-nrow") : !trs[j].matches(".ans-mrow, .ans-mrow2")) n++;
+            if (n < 2) out.push(`a group heading over a single row: "${tr.textContent.trim()}"`); });
+        }
+        // a company the document links is a link where its name is drawn in a table ("Data Patterns (India)" too)
+        for (const name of links) for (const cell of doc.querySelectorAll(".ans-tbl tbody :is(th, td)")) {
+          if (!shown(cell) || !cell.textContent.includes(name) || [...cell.querySelectorAll("a")].some((a) => a.textContent.trim() === name)) continue;
+          out.push(`a linked company drawn without its link: "${name}"`); break;
+        }
         // a chart of names: every name and its value drawn
         doc.querySelectorAll(".ans-chart").forEach((c) => {
           const want = named.find((x) => (c.querySelector("figcaption")?.textContent || "").startsWith(x.title));
@@ -280,7 +345,7 @@ try {
         const norm = (t) => t.replace(/\s+/g, " ").trim();
         for (let k = 0; k < figs.length; k += 2) if (!seen.some((v) => v === norm(figs[k]) || v === norm(figs[k + 1]))) out.push(`a table figure not drawn: "${figs[k + 1]}"`);
         return [...new Set(out)];
-      }, { figs, caps, named });
+      }, { figs, caps, named, charts, links, type: current.checked.type, narrowW: width < 600 });
       if (errs.length) why.push(...errs.map((e) => "page error: " + e));
       why.push(...lost);
       // every follow-up of the document is drawn as a chip (a request, "Explain … as a beginner.", as much as a question)

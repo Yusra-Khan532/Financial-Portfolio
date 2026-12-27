@@ -175,6 +175,91 @@
    ]
   },
   {
+   "kind": "chart",
+   "form": "bar",
+   "unit": "inr0",
+   "title": "What each year's payments go to",
+   "x": [
+    "Year 1",
+    "Year 2",
+    "Year 3",
+    "Year 4",
+    "Year 5",
+    "Year 6",
+    "Year 7",
+    "Year 8",
+    "Year 9",
+    "Year 10",
+    "Year 11",
+    "Year 12",
+    "Year 13",
+    "Year 14",
+    "Year 15",
+    "Year 16",
+    "Year 17",
+    "Year 18",
+    "Year 19",
+    "Year 20"
+   ],
+   "series": [
+    {
+     "name": "Interest",
+     "values": [
+      421182.0,
+      412387.0,
+      402813.0,
+      392394.0,
+      381053.0,
+      368710.0,
+      355276.0,
+      340655.0,
+      324741.0,
+      307420.0,
+      288569.0,
+      268051.0,
+      245720.0,
+      221415.0,
+      194961.0,
+      166169.0,
+      134832.0,
+      100726.0,
+      63604.0,
+      23202.0
+     ]
+    },
+    {
+     "name": "Clears the loan",
+     "values": [
+      99511.0,
+      108307.0,
+      117881.0,
+      128300.0,
+      139641.0,
+      151984.0,
+      165418.0,
+      180039.0,
+      195953.0,
+      213274.0,
+      232125.0,
+      252643.0,
+      274974.0,
+      299279.0,
+      325733.0,
+      354525.0,
+      385862.0,
+      419968.0,
+      457090.0,
+      497492.0
+     ]
+    }
+   ],
+   "stacked": true,
+   "source": "s1",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
    "kind": "table",
    "title": "Step by step",
    "columns": [
@@ -218,7 +303,7 @@
      "good": "none",
      "cells": {
       "name": {
-       "text": "Paid altogether"
+       "text": "Paid altogether, worked out before the EMI is rounded"
       },
       "v": {
        "cell": "all"
@@ -324,6 +409,9 @@
      "claim": "Most home loans here have a rate that can change.",
      "meaning": "When it does, the bank changes the EMI, the number of months, or both."
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {

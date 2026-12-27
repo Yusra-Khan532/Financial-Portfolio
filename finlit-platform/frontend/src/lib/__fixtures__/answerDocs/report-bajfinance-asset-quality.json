@@ -301,6 +301,9 @@
      "claim": "The lender prints them itself.",
      "meaning": "Look in its results filing and its investor presentation each quarter."
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {
@@ -310,6 +313,9 @@
     {
      "measure": "Gross and net bad loans in the next results filing."
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {

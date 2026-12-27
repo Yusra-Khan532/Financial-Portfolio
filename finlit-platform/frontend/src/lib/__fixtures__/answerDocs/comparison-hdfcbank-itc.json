@@ -1372,6 +1372,8 @@
    "rows": [
     {
      "group": "Size and growth, last 12 months",
+     "solo": true,
+     "when": "last 12 months",
      "good": "none",
      "cells": {
       "name": {
@@ -1390,6 +1392,8 @@
     },
     {
      "group": "What it keeps, last 12 months",
+     "solo": true,
+     "when": "last 12 months",
      "good": "up",
      "cells": {
       "name": {
@@ -1408,6 +1412,8 @@
     },
     {
      "group": "Price, last 12 months",
+     "solo": true,
+     "when": "last 12 months",
      "good": "none",
      "cells": {
       "name": {
@@ -1578,6 +1584,10 @@
     {
      "measure": "ITC: whether the operating margin recovers."
     }
+   ],
+   "sources": [
+    "s2",
+    "s4"
    ]
   },
   {

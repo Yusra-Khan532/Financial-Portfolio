@@ -19,7 +19,11 @@ import OWNERS from "../../lib/__fixtures__/answerDocs/measure-reliance-owners.js
 import RANK from "../../lib/__fixtures__/answerDocs/ranking-made-up.json";
 import { checkDoc, lineText } from "../../lib/answerDoc";
 import { Assistant, OPEN_AI } from "../Assistant";
-import { AnswerDocView } from "./AnswerDocView";
+import { AnswerDocView, drawnOrder } from "./AnswerDocView";
+import { firstSentences, linked, splitClaim } from "./Words";
+import SECTOR from "../../lib/__fixtures__/answerDocs/sector-defence.json";
+import EMI from "../../lib/__fixtures__/answerDocs/calc-emi.json";
+import ETERNAL from "../../lib/__fixtures__/answerDocs/overview-eternal.json";
 
 const ai = vi.hoisted(() => ({ runs: [] as unknown[][] }));
 vi.mock("../../lib/api", async (orig) => ({ ...(await orig<typeof import("../../lib/api")>()), apiGet: async () => ({ fields: [], rows: [] }) }));
@@ -132,8 +136,11 @@ describe("the newer blocks", () => {
   });
   it("a comparison: group headings in order; three companies also drawn as measure headings for a phone", () => {
     const { container } = draw(CMP3);
-    expect([...container.querySelectorAll(".ans-tbl.ans-main tr.ans-grp th")].map((t) => t.textContent!.split(",")[0]))
-      .toEqual(["Size and growth", "What it keeps", "Strength", "Price", "The latest quarter"]);
+    // a heading for each group of two rows or more, in order; a group of one row has none (the coordinator, 27 Dec 2026)
+    const t3 = CMP3.blocks.find((b) => b.kind === "table") as unknown as { rows: { group?: string; solo?: boolean; detail?: boolean }[] };
+    const groups = [...new Set(t3.rows.map((r) => r.group))].filter((g): g is string => !!g && t3.rows.filter((r) => r.group === g).length >= 2 && !t3.rows.find((r) => r.group === g)?.solo);
+    expect([...container.querySelectorAll(".ans-tbl.ans-main tr.ans-grp th")].map((t) => t.textContent)).toEqual(groups);
+    expect(groups.length).toBeGreaterThanOrEqual(3);
     const m = container.querySelector("table.ans-measures")!;
     expect([...m.querySelectorAll("thead th")].map((t) => t.textContent)).toEqual(["Reliance Industries", "ITC", "Vodafone Idea"]);
     expect(m.querySelector("tr.ans-nrow th")?.textContent).toMatch(/^Sales/);
@@ -149,7 +156,9 @@ describe("the newer blocks", () => {
   it("a line chart: each line's first and last values at its ends; on a narrow answer the names in a legend with each line's stroke", () => {
     const { container } = draw(CMP2);
     const c = CMP2.blocks.find((b) => b.kind === "chart") as { series: { name: string; values: (number | null)[] }[] };
-    const ends = [...container.querySelectorAll(".ans-chart text.ans-end")].map((t) => t.textContent);
+    // at its ends on a wide answer; above the plot, at its left and right, on a narrow one (jsdom draws 320 px)
+    const ends = [...container.querySelectorAll(".ans-chart text.ans-end, .ans-chart .ans-ends li")].map((t) => t.textContent);
+    expect(container.querySelectorAll(".ans-chart .ans-ends-first li")).toHaveLength(c.series.length);
     for (const s of c.series) {
       const vals = s.values.filter((v): v is number => v != null);
       expect(ends).toContain(`${vals.at(-1)!.toFixed(1)}%`);
@@ -334,6 +343,64 @@ describe("the coordinator's points of 27 Dec 2026", () => {
     const d = checkDoc(OWNERS);
     expect(d.dropped).toEqual([]);
     expect(Object.values(d.doc!.cells).some((c) => c.unit === "pts2" && c.display === "+0.43")).toBe(true);
+  });
+});
+
+describe("the coordinator's points of 27 Dec 2026, second round", () => {
+  it("results on a narrow answer: line one, the cards, the bars, both sides, then the table; a wide one keeps the document's order", () => {
+    const d = checkDoc(HDFC).doc!;
+    const kinds = (n: boolean) => drawnOrder(d, n).map((b) => b.kind);
+    expect(kinds(false)).toEqual(d.blocks.filter((b) => b.kind !== "followups").map((b) => b.kind));
+    const k = kinds(true);
+    expect(k[0]).toBe("verdict");
+    expect(k.indexOf("table")).toBeGreaterThan(Math.max(k.indexOf("twosides"), k.indexOf("bridge"), k.indexOf("keyfigures")));
+    expect(k.slice().sort()).toEqual(kinds(false).slice().sort());                     // nothing lost, nothing added
+  });
+  it("a claim is the words up to a short label's colon, else the first sentence, across figures", () => {
+    const d = checkDoc(HDFC).doc!;
+    expect(splitClaim([{ t: "Order timing and one buyer: the ministry buys most of it." }])?.[0]).toEqual([{ t: "Order timing and one buyer:" }]);
+    const cell = Object.keys(d.cells)[0];
+    const sp = splitClaim([{ t: "Revenue rose " }, { cell }, { t: ". It was the best quarter." }]);
+    expect(sp?.[0]).toEqual([{ t: "Revenue rose " }, { cell }, { t: "." }]);
+    expect(splitClaim([{ t: "One sentence only." }])).toBeNull();
+  });
+  it("a two-sided box: every point bold or none", () => {
+    const { container } = draw(SECTOR);
+    const lis = [...container.querySelectorAll(".ans-side li")];
+    const bold = lis.filter((li) => li.firstElementChild?.tagName === "B");
+    expect(bold.length === 0 || bold.length === lis.length).toBe(true);
+  });
+  it("a long text's first two sentences, for Auto", () => {
+    const long = [{ t: "One. Two. Three. Four is here and runs on for a while so that the text is long enough to be cut. ".repeat(5) }];
+    expect(lineText(firstSentences(long, 2)!, {})).toBe("One. Two.");
+    expect(firstSentences([{ t: "One. Two. Three." }], 2)).toBeNull();
+  });
+  it("a linked name that ends in a bracket is linked too", () => {
+    const { container } = render(<MemoryRouter>{linked("Data Patterns (India) and Bharat Dynamics", new Map([["Data Patterns (India)", "/stocks/DATAPATTNS"], ["Bharat Dynamics", "/stocks/BDL"]]))}</MemoryRouter>);
+    expect([...container.querySelectorAll("a")].map((a) => [a.textContent, a.getAttribute("href")])).toEqual([["Data Patterns (India)", "/stocks/DATAPATTNS"], ["Bharat Dynamics", "/stocks/BDL"]]);
+  });
+  it("a short figure is whole (never broken after its sign or inside 'loss of'); a long one may wrap between words", () => {
+    const { container } = draw(ETERNAL);
+    const figs = [...container.querySelectorAll(".ans-fig")];
+    const short = figs.find((f) => f.textContent === "+₹50,172\u00a0crore" || f.textContent === "loss of\u00a01,851");
+    expect(short?.classList.contains("whole")).toBe(true);
+    expect(figs.filter((f) => f.textContent!.length > 18).every((f) => !f.classList.contains("whole"))).toBe(true);
+  });
+  it("bars at their true places (`at`): FY19 six years before FY25, FY26 one after", () => {
+    const { container } = draw(SECTOR);
+    const c = [...container.querySelectorAll(".ans-chart")].find((x) => x.textContent!.includes("Exports"))!;
+    const xs = [...c.querySelectorAll("g.ans-bar rect")].map((r) => Number(r.getAttribute("x")) + Number(r.getAttribute("width")) / 2);
+    expect(xs).toHaveLength(3);
+    expect((xs[1] - xs[0]) / (xs[2] - xs[1])).toBeCloseTo(6, 1);
+    expect(c.querySelectorAll("text.ans-v")).toHaveLength(3);                          // five bars or fewer: each with its figure
+  });
+  it("stacked bars: each period's series stand on each other, with a legend", () => {
+    const { container } = draw(EMI);
+    const c = container.querySelector(".ans-chart")!;
+    const g = c.querySelector("g.ans-stack")!;
+    const [a, b] = [...g.querySelectorAll("rect")].map((r) => [Number(r.getAttribute("y")), Number(r.getAttribute("height"))]);
+    expect(b[0] + b[1]).toBeCloseTo(a[0], 3);                                           // the second sits on the first
+    expect([...c.querySelectorAll(".ans-legend li")].map((l) => l.textContent)).toEqual(["Interest", "Clears the loan"]);
   });
 });
 

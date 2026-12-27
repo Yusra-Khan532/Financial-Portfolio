@@ -11,7 +11,7 @@
 // server's `best`. Never a sideways scroll, never a cut word.
 import { Fragment, useLayoutEffect, useRef, type ReactNode } from "react";
 import { bestOf, periodRows, periodYear, phoneColumns, toneOf, wordsOnly, type Cell, type Column, type Row, type TCell, type Table } from "../../lib/answerDoc";
-import { Cites, Fig, Words, srcOf, useDepth, useDoc } from "./Words";
+import { Cites, Fig, Words, srcOf, useDepth, useDoc, useNarrow } from "./Words";
 
 const SHORT = 14;
 
@@ -24,7 +24,12 @@ export function AnswerTable({ b }: { b: Table }) {
   // Auto: the rows not marked `detail`; a table over time keeps up to eight periods (a missing year breaks the reading), the newest ones, and
   // says how many earlier ones wait in "Detailed" (the coordinator, 27 Dec 2026)
   const per = periodRows(rowsAll.map((r) => textOfCell(r.cells[b.columns[0].key])));
-  const shownAll = depth.detailed ? rowsAll : rowsAll.filter((r) => !r.detail);
+  // a narrow results answer on Auto leaves out the rows its cards already give (net profit, net interest income, profit before tax): they
+  // wait in "Detailed" (the coordinator, 27 Dec 2026)
+  const narrow = useNarrow();
+  const carded = new Set(doc.type === "results" ? doc.blocks.flatMap((x) => (x.kind === "keyfigures" ? x.items.map((i) => i.cell) : [])) : []);
+  const inCards = (r: Row) => b.columns.slice(1).some((c) => { const x = r.cells[c.key]; return !!x && "cell" in x && carded.has(x.cell); });
+  const shownAll = depth.detailed ? rowsAll : rowsAll.filter((r) => !r.detail && !(narrow && inCards(r)));
   const ys = shownAll.map((r) => periodYear(textOfCell(r.cells[b.columns[0].key])));
   const newestLast = !(ys[0] > ys[ys.length - 1]);
   const rows = depth.detailed || shownAll.length <= per.cap || per.cap === 6 ? shownAll : newestLast ? shownAll.slice(-per.cap) : shownAll.slice(0, per.cap);
@@ -58,13 +63,14 @@ export function AnswerTable({ b }: { b: Table }) {
   const optCol = b.columns.find((c) => c.key === optional);
   // the figure columns a phone has no room for: each written in the row's line below ("Borrowings: ₹458 crore"), so no figure goes missing
   const dropCols = doc.type === "comparison" || pairs ? [] : figCols.filter((c) => !keep.includes(c));
-  const alt = !words && figCols.length >= 1 && !pairs;
+  // the label-above drawing, for a row of several figures that can't fit; one figure beside a long name stays beside it
+  const alt = !words && figCols.length >= 2 && !pairs;
   const box = useRef<HTMLElement | null>(null);
   useLayoutEffect(() => {
     const wrap = box.current, t = wrap?.querySelector<HTMLTableElement>(":scope > table.ans-main");
     if (!t || !wrap || (!optional && !alt)) return;
     const fit = () => {
-      wrap.classList.remove("use-measures"); t.classList.remove("tight", "squeeze");
+      wrap.classList.remove("use-measures", "use-list"); t.classList.remove("tight", "squeeze");
       if (optional && t.scrollWidth > wrap.clientWidth + 1) t.classList.add("tight");
       // the row names' room for two words a line gives way before the table changes its drawing
       if (t.scrollWidth > wrap.clientWidth + 1) t.classList.add("squeeze");
@@ -73,6 +79,10 @@ export function AnswerTable({ b }: { b: Table }) {
         const lines = (th: Element) => { const cs = getComputedStyle(th), lh = parseFloat(cs.lineHeight) || 20;
           return Math.round((th.getBoundingClientRect().height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) / lh); };
         if ([...t.querySelectorAll("tbody th[scope=row]")].some((th) => lines(th) >= 4) || t.scrollWidth > wrap.clientWidth + 1) wrap.classList.add("use-measures");
+        // a very narrow answer where even the measures' values can't stand side by side whole: each value on its own line, its column's name
+        // beside it (no figure is ever broken to fit, no sideways scroll)
+        const m = wrap.querySelector<HTMLTableElement>(":scope > table.ans-measures");
+        if (m && wrap.classList.contains("use-measures") && m.scrollWidth > wrap.clientWidth + 1) wrap.classList.add("use-list");
       }
     };
     fit();
@@ -106,10 +116,16 @@ export function AnswerTable({ b }: { b: Table }) {
   const td = (r: Row, c: Column, best?: string, inPhone = false, labelled: boolean | string = false) => {
     const { body, tone } = cellOf(r, c, best);
     const k = [inPhone ? clsIn(c) : cls(c), tone, best === c.key ? "is-best" : ""].filter(Boolean).join(" ") || undefined;
-    return <td key={c.key} className={k} data-l={c.label}>{(labelled || words) && lab(c, typeof labelled === "string" ? labelled : c.label)}{body}</td>;
+    // "list": the label is drawn only in the narrowest drawing, where the values stand one under another
+    return <td key={c.key} className={k} data-l={c.label}>{labelled === "list" ? <span className="ans-lab ans-lab-list" aria-hidden="true">{c.label}</span>
+      : (labelled || words) && lab(c, typeof labelled === "string" ? labelled : c.label)}{body}</td>;
   };
+  // a row's name; a solo row's `when` ("last 12 months") beside it, quieter
+  const nameOf = (r: Row) => <>{cellOf(r, b.columns[0]).body}{r.when && <span className="ans-when"> {r.when}</span>}</>;
   // group heads, once per run of rows (a group whose rows all wait for "Detailed" has no head)
+  // (nor has a group with one row shown: a heading over a single row says nothing the row doesn't; a `solo` row has none either)
   const groupHeads = (span: number) => { let last: string | undefined; return (r: Row) => { if (!r.group || r.group === last) return null; last = r.group;
+    if (r.solo || rows.filter((x) => x.group === r.group).length < 2) return null;
     return <tr className="ans-grp"><th colSpan={span} scope="colgroup">{r.group}</th></tr>; }; };
   const g1 = groupHeads(b.columns.length);
   const main = <table className={"ans-tbl ans-main" + (words ? " txt" : "")}>
@@ -123,7 +139,7 @@ export function AnswerTable({ b }: { b: Table }) {
       return <Fragment key={i}>
         {g1(r)}
         <tr className={means.length ? "has-m" : hasOpt ? "has-o" : undefined}>{b.columns.map((c, j) => j === 0
-          ? <th key={c.key} scope="row">{cellOf(r, c).body}</th> : td(r, c, best))}</tr>
+          ? <th key={c.key} scope="row">{nameOf(r)}</th> : td(r, c, best))}</tr>
         {(means.length > 0 || hasOpt) && <tr className={"ans-mrow" + (means.length ? "" : dropCols.some((c) => r.cells[c.key]) ? " drop-only" : " opt-only")}><td colSpan={keep.length}>{opt}
           {under.map((c) => (r.cells[c.key] ? <div key={c.key} className="ans-under ans-expl">{cellOf(r, c).body}</div> : null))}</td></tr>}
       </Fragment>;
@@ -138,8 +154,8 @@ export function AnswerTable({ b }: { b: Table }) {
       const means = under.map((c) => r.cells[c.key]).filter(Boolean);
       return <Fragment key={i}>
         {g2(r)}
-        <tr className="ans-nrow"><th colSpan={figCols.length} scope="colgroup">{cellOf(r, b.columns[0]).body}</th></tr>
-        <tr className={means.length ? "has-m" : undefined}>{figCols.map((c) => td(r, c, best, true))}</tr>
+        <tr className="ans-nrow"><th colSpan={figCols.length} scope="colgroup">{nameOf(r)}</th></tr>
+        <tr className={means.length ? "has-m" : undefined}>{figCols.map((c) => td(r, c, best, true, "list"))}</tr>
         {means.length > 0 && <tr className="ans-mrow2"><td colSpan={figCols.length}>{under.map((c) => (r.cells[c.key] ? <div key={c.key} className="ans-under ans-expl">{cellOf(r, c).body}</div> : null))}</td></tr>}
       </Fragment>;
     })}</tbody>
@@ -155,7 +171,7 @@ export function AnswerTable({ b }: { b: Table }) {
       <th scope="col" className="n"><span className="ans-sr">Figure</span></th><th scope="col" className="n">{chHead ?? "Change"}</th></tr></thead>
     <tbody>{rows.map((r, i) => <Fragment key={i}>
       {g3(r)}
-      <tr className="ans-nrow"><th colSpan={3} scope="colgroup">{cellOf(r, b.columns[0]).body}</th></tr>
+      <tr className="ans-nrow"><th colSpan={3} scope="colgroup">{nameOf(r)}</th></tr>
       {firsts.map((c) => { const ch = b.columns.find((x) => x.key === pairOf.get(c.key));
         return <tr key={c.key} className="ans-pair"><th scope="row">{c.label}</th>{td(r, c, bestOf(r), true)}{ch ? td(r, ch, undefined, true, chHead ? false : pairLabel(c, ch)) : <td />}</tr>; })}
     </Fragment>)}</tbody>

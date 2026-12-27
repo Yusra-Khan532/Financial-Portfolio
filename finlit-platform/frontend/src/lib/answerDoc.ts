@@ -5,7 +5,7 @@
 // plain text stays, as before). It never formats a cell: `display` is final; a chart's `value` is only placed, and named in its labels. Pure.
 
 export const DOC_VERSION = 1;
-export type Unit = "inr_cr" | "inr" | "pct" | "pct2" | "pp" | "pp2" | "pts2" | "inr0" | "num" | "pctn" | "ppn" | "x" | "count" | "days" | "text";
+export type Unit = "inr_cr" | "inr" | "pct" | "pct2" | "pp" | "pp2" | "pts2" | "inr0" | "num" | "pctn" | "ppn" | "x" | "x2" | "count" | "days" | "text";
 export type Derived = { formula: string; op: string; inputs: string[] };
 export type Cell = { value: number | string; unit: Unit; period: string; basis: string | null; source: string; display: string; short?: string;
   derived?: Derived; signed?: boolean; loss?: boolean };
@@ -26,13 +26,15 @@ export type Good = "up" | "down" | "none";
 export type KeyFigures = { kind: "keyfigures"; sources?: string[]; items: { name: string; cell: string; change?: string; says?: Line; good?: Good }[] };
 export type Bridge = { kind: "bridge"; sources?: string[]; title: string; items: { name: string; cell: string }[]; total: { name: string; cell: string }; note?: Line };
 /** `best`: the column of a comparison row to mark, named by the server only where the row can be ranked (one industry, up or down good, values differ). */
-export type Row = { cells: Record<string, TCell>; group?: string; good?: Good; best?: string; /** shown only on "Detailed" */ detail?: boolean };
+export type Row = { cells: Record<string, TCell>; group?: string; good?: Good; best?: string; /** shown only on "Detailed" */ detail?: boolean;
+  /** the only row of its group: no group heading over it; `when` ("last 12 months") stands beside its name */ solo?: boolean; when?: string };
 export type Table = { kind: "table"; sources?: string[]; title?: string; note?: Line; columns: Column[]; rows: Row[] };
 export type Chart = { kind: "chart"; sources?: string[]; title: string; form: "bar" | "line"; unit: Unit; x: string[]; series: { name: string; values: (number | null)[]; loss?: boolean }[];
-  source: string; note?: Line; marks?: number[] };
+  source: string; note?: Line; marks?: number[]; /** each point's place on the time axis, in years from the first */ at?: number[]; /** a bar's series stand on each other */ stacked?: boolean };
 export type Points = { kind: "points"; sources?: string[]; title: string; items: { claim: Line; meaning?: Line; source?: string; detail?: boolean }[] };
 export type Side = { title: string; points: Line[]; emptyWhy?: Line };
-export type TwoSides = { kind: "twosides"; sources?: string[]; title?: string; left: Side; right: Side };
+/** `claims`: true, every point opens with a short claim (bold); false, none is bold; unset, the page decides as one form for the whole block */
+export type TwoSides = { kind: "twosides"; sources?: string[]; title?: string; left: Side; right: Side; claims?: boolean };
 export type Definition = { kind: "definition"; sources?: string[]; term?: string; text: Line; formula?: Line; example?: Line; source?: string };
 export type Timeline = { kind: "timeline"; sources?: string[]; title?: string; items: { date: string; what: Line; why?: Line; source: string }[] };
 export type Quote = { kind: "quote"; sources?: string[]; items: { text: string; speaker: string; source: string }[] };
@@ -57,9 +59,20 @@ const keepUnit = (t: string) => t.replace(/(\d) (crore|Cr|lakh|pp|bn|percentage)
 export const tidy = (t: string): string => keepUnit(t.replace(WEB, "").replace(/\(\s*\)/g, "").replace(/\s+([,.;:])/g, "$1").replace(/\s+/g, " ").trim());
 export const wordCount = (t: string): number => (t.trim() ? t.trim().split(/\s+/).length : 0);
 
+/** Text past its limit: whole sentences only, never a cut word or a sentence without its end; and never silently (the check records it). */
+let onCut: ((s: string) => void) | null = null;
+export function whole(x: unknown, max: number): string {
+  const s = typeof x === "string" ? x : "";
+  if (s.length <= max) return s;
+  const head = s.slice(0, max + 1);
+  const end = Math.max(...[...head.matchAll(/[.!?](?=\s|$)/g)].map((m) => m.index!));
+  const kept = end > 0 ? s.slice(0, end + 1) : "";
+  onCut?.(`text past its ${max} characters, kept to whole sentences: "…${s.slice(Math.max(0, max - 30), max)}…"`);
+  return kept;
+}
 /** A string of the document as a line: "{np.now}" becomes a cell run. Null when it names a cell the document doesn't hold, or holds no words. */
 export function lineOf(x: unknown, cells: Record<string, Cell>, max = 1200): Line | null {
-  const s = str(x, max);
+  const s = whole(x, max);
   if (!s.trim()) return null;
   const out: Line = [];
   let at = 0;
@@ -78,7 +91,7 @@ export function lineOf(x: unknown, cells: Record<string, Cell>, max = 1200): Lin
 }
 /** A title or name of the document as text: "{op.low}" becomes that cell's display; null when it names a cell the document doesn't hold. */
 export function textOf(x: unknown, cells: Record<string, Cell>, max = 200): string | null {
-  const s = str(x, max);
+  const s = whole(x, max);
   let bad = false;
   const out = s.replace(PH, (_m, k: string) => { if (!cells[k]) { bad = true; return ""; } return cells[k].display; });
   return bad ? null : tidy(out);
@@ -113,15 +126,15 @@ export function chartValue(v: number | null, unit: Unit, loss = false, whole = f
   if (v == null) return "not held";
   const a = Math.abs(v);
   const n = unit === "inr_cr" ? grp(a, a < 100 ? 1 : 0) : unit === "inr" ? grp(a, 2) : unit === "pct" || unit === "pp" || unit === "x" ? grp(a, 1)
-    : unit === "pct2" || unit === "pp2" || unit === "pts2" ? grp(a, 2) : unit === "num" || unit === "pctn" || unit === "ppn" ? asIs(a) : grp(a, 0);
+    : unit === "pct2" || unit === "pp2" || unit === "pts2" || unit === "x2" ? grp(a, 2) : unit === "num" || unit === "pctn" || unit === "ppn" ? asIs(a) : grp(a, 0);
   const body = unit === "inr_cr" ? (whole ? `₹${n}\u00a0crore` : n) : unit === "inr" || unit === "inr0" ? `₹${n}`
-    : n + (unit === "pct" || unit === "pct2" || unit === "pctn" ? "%" : unit === "pp" || unit === "pp2" || unit === "ppn" ? "\u00a0pp" : unit === "x" ? "×" : unit === "days" ? "\u00a0days" : "");
+    : n + (unit === "pct" || unit === "pct2" || unit === "pctn" ? "%" : unit === "pp" || unit === "pp2" || unit === "ppn" ? "\u00a0pp" : unit === "x" || unit === "x2" ? "×" : unit === "days" ? "\u00a0days" : "");
   return v < 0 ? (loss ? `loss of ${body}` : `−${body}`) : body;
 }
-export const UNIT_CAPTION: Record<Unit, string> = { inr_cr: "₹ crore", inr: "₹", pct: "%", pct2: "%", pp: "percentage points", pp2: "percentage points", pts2: "points", inr0: "₹", num: "", pctn: "%", ppn: "percentage points", x: "times", count: "", days: "days", text: "" };
+export const UNIT_CAPTION: Record<Unit, string> = { inr_cr: "₹ crore", inr: "", pct: "%", pct2: "%", pp: "percentage points", pp2: "percentage points", pts2: "points", inr0: "", num: "", pctn: "%", ppn: "percentage points", x: "times", x2: "times", count: "", days: "days", text: "" };
 
 // ---- the check ----------------------------------------------------------------------------------------------------------------------------
-const UNITS: Unit[] = ["inr_cr", "inr", "pct", "pct2", "pp", "pp2", "pts2", "inr0", "num", "pctn", "ppn", "x", "count", "days", "text"];
+const UNITS: Unit[] = ["inr_cr", "inr", "pct", "pct2", "pp", "pp2", "pts2", "inr0", "num", "pctn", "ppn", "x", "x2", "count", "days", "text"];
 const arr = (x: unknown): unknown[] => (Array.isArray(x) ? x : []);
 const goodOf = (x: unknown): Good | undefined => (x === "up" || x === "down" || x === "none" ? x : undefined);
 const rec = (x: unknown): Record<string, unknown> => (x && typeof x === "object" && !Array.isArray(x) ? x as Record<string, unknown> : {});
@@ -130,15 +143,15 @@ function checkCells(raw: unknown, sources: Map<string, Source>, why: (s: string)
   const out: Record<string, Cell> = {};
   for (const [k, v] of Object.entries(rec(raw))) {
     const c = rec(v);
-    const display = str(c.display, 80).trim(), source = str(c.source, 40), period = str(c.period, 60).trim();
+    const display = whole(c.display, 80).trim(), source = str(c.source, 40), period = str(c.period, 60).trim();
     if (!KEY.test(k) || !display || !period || !sources.has(source) || !UNITS.includes(c.unit as Unit) || !(typeof c.value === "number" || typeof c.value === "string")) {
       why(`cell ${k}: no display, period or source the list holds`);
       continue;                                                       // never a figure without its period and source
     }
     const d = rec(c.derived);
     out[k] = { value: c.value as number | string, unit: c.unit as Unit, period, basis: typeof c.basis === "string" ? c.basis : null, source, display,
-      ...(str(c.short, 60).trim() ? { short: str(c.short, 60).trim() } : {}), ...(c.signed === true ? { signed: true } : {}), ...(c.loss === true ? { loss: true } : {}),
-      ...(str(d.formula, 200).trim() ? { derived: { formula: str(d.formula, 200).trim(), op: str(d.op, 20), inputs: arr(d.inputs).map((i) => str(i, 60)).filter((i) => KEY.test(i)) } } : {}) };
+      ...(whole(c.short, 60).trim() ? { short: whole(c.short, 60).trim() } : {}), ...(c.signed === true ? { signed: true } : {}), ...(c.loss === true ? { loss: true } : {}),
+      ...(whole(d.formula, 200).trim() ? { derived: { formula: whole(d.formula, 200).trim(), op: str(d.op, 20), inputs: arr(d.inputs).map((i) => str(i, 60)).filter((i) => KEY.test(i)) } } : {}) };
   }
   return out;
 }
@@ -175,8 +188,8 @@ function checkBlock(raw: unknown, cells: Record<string, Cell>, sources: Map<stri
       case "table": {
         const columns = arr(b.columns).map((c): Column | null => {
           const r = rec(c), type = str(r.type, 10) as Column["type"];
-          return str(r.key, 40) && str(r.label, 60).trim() && ["text", "money", "percent", "multiple", "number", "date"].includes(type) && Number.isInteger(r.priority)
-            ? { key: str(r.key, 40), label: TT(r.label, 80) || str(r.label, 60).trim(), type, unit: str(r.unit, 30).trim() || undefined, priority: r.priority as number,
+          return str(r.key, 40) && whole(r.label, 60).trim() && ["text", "money", "percent", "multiple", "number", "date"].includes(type) && Number.isInteger(r.priority)
+            ? { key: str(r.key, 40), label: TT(r.label, 80) || whole(r.label, 60).trim(), type, unit: str(r.unit, 30).trim() || undefined, priority: r.priority as number,
             ...(str(r.changeOf, 40) ? { changeOf: str(r.changeOf, 40) } : {}) } : null;
         }).filter((c): c is Column => !!c);
         if (columns.length !== arr(b.columns).length || columns.length < 2 || columns.length > 5) return no("2 to 5 columns, each with a key, label, type and priority");
@@ -187,27 +200,28 @@ function checkBlock(raw: unknown, cells: Record<string, Cell>, sources: Map<stri
             const c = rec(cs[col.key]);
             if (str(c.cell, 60)) { if (!cells[str(c.cell, 60)]) return no(`a row names cell ${str(c.cell, 60)}, which the document doesn't hold`); out[col.key] = { cell: str(c.cell, 60) }; }
             else if (str(c.text, 400).trim()) { const t = L(c.text, 400); if (!t) return no("a cell's words name a figure the document doesn't hold"); out[col.key] = { text: t }; }
-            else if (str(c.blank, 40).trim()) out[col.key] = { blank: str(c.blank, 40).trim() };
+            else if (whole(c.blank, 40).trim()) out[col.key] = { blank: whole(c.blank, 40).trim() };
           }
           const first = out[columns[0].key];
           if (!first || "blank" in first) return no("a row with no name");
           const rr = rec(r);
           const best = str(rr.best, 40);
           rows.push({ cells: out, ...(str(rr.group, 80).trim() ? { group: TT(rr.group, 120) } : {}), ...(goodOf(rr.good) ? { good: goodOf(rr.good) } : {}),
-            ...(best && columns.some((c, j) => j > 0 && c.key === best) && out[best] && !("blank" in out[best]) ? { best } : {}), ...(rr.detail === true ? { detail: true } : {}) });
+            ...(best && columns.some((c, j) => j > 0 && c.key === best) && out[best] && !("blank" in out[best]) ? { best } : {}), ...(rr.detail === true ? { detail: true } : {}),
+            ...(rr.solo === true ? { solo: true } : {}), ...(TT(rr.when, 60) ? { when: TT(rr.when, 60) } : {}) });
         }
         if (rows.length < 2 || rows.length > 10) return no("2 to 10 rows");
         if (badName) return no("a title or name names a figure the document doesn't hold");
-        return { kind, title: TT(b.title, 140) || undefined, note: opt(b.note, 300), columns, rows };
+        return { kind, title: TT(b.title, 140) || undefined, note: opt(b.note, 500), columns, rows };
       }
       case "bridge": {
         const part = (x: unknown) => { const r = rec(x), name = TT(r.name, 100), cell = str(r.cell, 60); return name && cells[cell] && typeof cells[cell].value === "number" ? { name, cell } : null; };
         const items = arr(b.items).map(part).filter((i): i is NonNullable<typeof i> => !!i), total = part(b.total), title = TT(b.title, 160);
         if (!title || !total || items.length < 2 || items.length > 6 || items.length !== arr(b.items).length) return no("a title, 2 to 6 parts and a total, each a figure the document holds");
-        return { kind, title, items, total, note: opt(b.note, 300) };
+        return { kind, title, items, total, note: opt(b.note, 500) };
       }
       case "chart": {
-        const x = arr(b.x).map((p) => str(p, 24).trim());
+        const x = arr(b.x).map((p) => whole(p, 60).trim());
         const series = arr(b.series).slice(0, 3).map((s) => {
           const r = rec(s);
           return { name: TT(r.name, 80), values: arr(r.values).map((v) => (typeof v === "number" && Number.isFinite(v) ? v : null)), ...(r.loss === true ? { loss: true } : {}) };
@@ -216,7 +230,11 @@ function checkBlock(raw: unknown, cells: Record<string, Cell>, sources: Map<stri
         if (x.length < 3 || x.some((p) => !p)) return no("fewer than 3 points");
         if (!series.length || !title || !source || !UNITS.includes(b.unit as Unit)) return no("no series, title, unit or source the list holds");
         const marks = arr(b.marks).filter((i): i is number => Number.isInteger(i) && (i as number) >= 0 && (i as number) < x.length);
-        return { kind, title, form: b.form === "line" ? "line" : "bar", unit: b.unit as Unit, x, series, source, note: opt(b.note, 300), ...(marks.length ? { marks } : {}) };
+        // `at`: each point's place in years from the first, rising; otherwise the points stand evenly
+        const at = arr(b.at).filter((v): v is number => typeof v === "number" && Number.isFinite(v) && v >= 0);
+        const atOk = at.length === x.length && at.every((v, i) => i === 0 || v > at[i - 1]);
+        return { kind, title, form: b.form === "line" ? "line" : "bar", unit: b.unit as Unit, x, series, source, note: opt(b.note, 500), ...(marks.length ? { marks } : {}),
+          ...(atOk ? { at } : {}), ...(b.stacked === true && b.form !== "line" ? { stacked: true } : {}) };
       }
       case "points": {
         const items = arr(b.items).map((i) => { const r = rec(i), claim = L(r.claim, 300); return claim ? { claim, meaning: opt(r.meaning, 300), source: src(r.source), ...(r.detail === true ? { detail: true } : {}) } : null; })
@@ -234,7 +252,7 @@ function checkBlock(raw: unknown, cells: Record<string, Cell>, sources: Map<stri
           return points.length >= 1 || emptyWhy ? { title, points, emptyWhy } : null;      // a side with points, or an empty side that says why (the contract: one point is enough)
         };
         const left = side(b.left), right = side(b.right);
-        return left && right && !badName ? { kind, title: TT(b.title, 140) || undefined, left, right } : no("each side needs 1 to 4 points, or says why it has none");
+        return left && right && !badName ? { kind, title: TT(b.title, 140) || undefined, left, right, ...(typeof b.claims === "boolean" ? { claims: b.claims } : {}) } : no("each side needs 1 to 4 points, or says why it has none");
       }
       case "definition": {
         const text = L(b.text, 900);
@@ -257,7 +275,7 @@ function checkBlock(raw: unknown, cells: Record<string, Cell>, sources: Map<stri
         return items.length >= 1 && items.length <= 3 ? { kind, items } : no("a quote needs its words, speaker and source");
       }
       case "watch": {
-        const items = arr(b.items).map((i) => { const r = rec(i), measure = L(r.measure, 300); return measure ? { measure, why: opt(r.why, 300), date: str(r.date, 30).trim() ? dateText(str(r.date, 30)) : undefined } : null; })
+        const items = arr(b.items).map((i) => { const r = rec(i), measure = L(r.measure, 300); return measure ? { measure, why: opt(r.why, 300), date: whole(r.date, 30).trim() ? dateText(whole(r.date, 30)) : undefined } : null; })
           .filter((i): i is NonNullable<typeof i> => !!i)
         .filter((i) => { const bad = priceLevel(lineText(i.measure, cells) + " " + lineText(i.why, cells)); if (bad) why(`watch: a price level left out ("${lineText(i.measure, cells).slice(0, 60)}")`); return !bad; });
         return items.length >= 1 && items.length <= 3 ? { kind, title: TT(b.title, 140) || undefined, items } : no("1 to 3 measures to watch");
@@ -281,17 +299,21 @@ function checkBlock(raw: unknown, cells: Record<string, Cell>, sources: Map<stri
 /** The document as the page may draw it, or null (then the answer's text is drawn as before), with the reasons for each part left out. */
 export function checkDoc(raw: unknown): Checked {
   const dropped: string[] = [];
+  onCut = (t) => dropped.push(t);                                       // a text cut to whole sentences is told, never silent
+  try { return checkAll(raw, dropped); } finally { onCut = null; }
+}
+function checkAll(raw: unknown, dropped: string[]): Checked {
   const why = (s: string) => dropped.push(s);
   const d = rec(raw);
   if (d.v !== DOC_VERSION || !Array.isArray(d.blocks)) return { doc: null, dropped: ["not a version-1 document"] };
   const srcBlock = rec(d.blocks.find((b) => rec(b).kind === "sources"));
   const sources = new Map<string, Source>();
   for (const s of arr(srcBlock.items)) {
-    const r = rec(s), id = str(r.id, 40), name = tidy(str(r.name, 200));
+    const r = rec(s), id = str(r.id, 40), name = tidy(whole(r.name, 200));
     if (!id || !name || sources.has(id)) { why("a source without its id or name"); continue; }
     const link = safeLink(r.link);
     if (!link) why(`source ${id}: no link FinLit may open`);
-    sources.set(id, { id, n: sources.size + 1, name, date: str(r.date, 30).trim() ? dateText(str(r.date, 30)) : undefined, page: Number.isInteger(r.page) ? r.page as number : undefined, link });
+    sources.set(id, { id, n: sources.size + 1, name, date: whole(r.date, 30).trim() ? dateText(whole(r.date, 30)) : undefined, page: Number.isInteger(r.page) ? r.page as number : undefined, link });
   }
   const cells = checkCells(d.cells, sources, why);
   // every "{cell id}" anywhere in the blocks must name a cell the document holds; one that doesn't, and the document is not drawn at all
@@ -323,7 +345,7 @@ export function phoneColumns(t: Table, figures: number): { keep: Column[]; under
 /** A period's label ("FY24", "Q2 FY27", "Jul–Sep 2026", "Sep 2025", "2024-25", "H1 FY26", "TTM"): a row of a table over time. */
 export const periodLabel = (t: string): boolean => periodRe.test(t.trim().replace(/\s(?:quarter|half|year)$/i, ""));
 const periodRe =
-  /^(?:(?:Q[1-4]|H[12]|9M)\s?)?FY\s?'?\d{2}(?:\d{2})?(?:[–-]\d{2,4})?$|^(?:(?:\d{1,2}\s)?[A-Z][a-z]{2,8}(?:[–-][A-Z][a-z]{2,8})?\s)?(?:19|20)\d{2}(?:[–-]\d{2,4})?$|^(?:TTM|LTM|last 12 months)$/i;
+  /^(?:(?:Q[1-4]|H[12]|9M)\s?)?FY\s?'?\d{2}(?:\d{2})?(?:[–-]\d{2,4})?$|^(?:(?:\d{1,2}\s)?[A-Z][a-z]{2,8}(?:[–-][A-Z][a-z]{2,8})?\s)?(?:19|20)\d{2}(?:[–-]\d{2,4})?$|^(?:TTM|LTM|last 12 months)$|^(?:year|month|quarter) \d{1,2}$/i;
 /** A period's year, for order: "FY24" → 2024, "Sep 2025" → 2025.75; NaN when none is read. */
 export const periodYear = (t: string): number => {
   const fy = /FY\s?'?(\d{2,4})/i.exec(t); if (fy) return (fy[1].length === 2 ? 2000 + Number(fy[1]) : Number(fy[1])) + (/^Q([1-4])/i.exec(t.trim()) ? Number(/^Q([1-4])/i.exec(t.trim())![1]) / 4 - 1 : 0);

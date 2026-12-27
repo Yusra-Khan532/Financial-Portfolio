@@ -1,6 +1,7 @@
 // FinLit AI's drawn answer (docs/finlit-ai/ANSWER-PRESENTATION.md sections 5.6 and 6; the look of docs/finlit-ai/answer-look-sample.html in FinLit's
 // own tokens): one component per block of the closed list, in the document's order, from a document lib/answerDoc.checkDoc has already checked.
 // The follow-up questions are drawn by the panel's own chips.
+import { useLayoutEffect, useRef, useState } from "react";
 import type { AnswerDoc, Block } from "../../lib/answerDoc";
 import { AnswerBars } from "./AnswerBars";
 import { AnswerTable } from "./AnswerTable";
@@ -17,7 +18,7 @@ import { Timeline } from "./Timeline";
 import { TwoSides } from "./TwoSides";
 import { Verdict } from "./Verdict";
 import { Watch } from "./Watch";
-import { DepthCtx, DocCtx } from "./Words";
+import { DepthCtx, DocCtx, NarrowCtx } from "./Words";
 import "../../styles/answer.css";
 
 function One({ b }: { b: Block }) {
@@ -41,10 +42,39 @@ function One({ b }: { b: Block }) {
   }
 }
 
+/** A narrow answer (a phone, or the side panel: 620 px and under, as the styles' container queries), measured before it is painted. */
+function useNarrow(): [React.RefObject<HTMLDivElement | null>, boolean] {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [narrow, setNarrow] = useState(false);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const read = () => { const w = el.getBoundingClientRect().width; if (w > 0) setNarrow(w <= 620); };
+    read();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return [ref, narrow];
+}
+
+/** The blocks in the order they are drawn. Results on a narrow answer: why comes first (the coordinator, 27 Dec 2026): line one, the cards,
+ *  what moved the profit, what went well and what did not, and only then the table; a wide answer keeps the document's order. */
+export function drawnOrder(doc: AnswerDoc, narrow: boolean): Block[] {
+  const blocks = doc.blocks.filter((b) => b.kind !== "followups");
+  if (!narrow || doc.type !== "results") return blocks;
+  const tables = blocks.filter((b) => b.kind === "table"), rest = blocks.filter((b) => b.kind !== "table");
+  const after = Math.max(rest.findIndex((b) => b.kind === "twosides"), rest.findIndex((b) => b.kind === "bridge"), rest.findIndex((b) => b.kind === "keyfigures"));
+  if (after < 0) return blocks;
+  return [...rest.slice(0, after + 1), ...tables, ...rest.slice(after + 1)];
+}
+
 export function AnswerDocView({ doc, detailed = true, onDetailed }: { doc: AnswerDoc; detailed?: boolean; onDetailed?: () => void }) {
-  return <DocCtx.Provider value={doc}><DepthCtx.Provider value={{ detailed, onDetailed }}>
-    <div className="ans-doc" data-type={doc.type}>{doc.blocks.filter((b) => b.kind !== "followups").map((b, i) => <div key={i} className={"ans-b ans-b-" + b.kind}><One b={b} /></div>)}</div>
-  </DepthCtx.Provider></DocCtx.Provider>;
+  const [ref, narrow] = useNarrow();
+  return <DocCtx.Provider value={doc}><DepthCtx.Provider value={{ detailed, onDetailed }}><NarrowCtx.Provider value={narrow}>
+    <div ref={ref} className="ans-doc" data-type={doc.type}>{drawnOrder(doc, narrow).map((b) => <div key={doc.blocks.indexOf(b)} className={"ans-b ans-b-" + b.kind}><One b={b} /></div>)}</div>
+  </NarrowCtx.Provider></DepthCtx.Provider></DocCtx.Provider>;
 }
 
 export const docFollowups = (doc: AnswerDoc): string[] => doc.blocks.flatMap((b) => (b.kind === "followups" ? b.items : []));

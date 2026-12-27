@@ -236,7 +236,24 @@
 .ans-hb { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name v" "track track"; row-gap: 4px; column-gap: 12px; align-items: baseline; }
 .ans-hb-name { grid-area: name; } .ans-hb-v { grid-area: v; font-weight: 600; font-variant-numeric: tabular-nums; }
 .ans-hb-track { grid-area: track; position: relative; height: 12px; }
-.ans-hb-track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: var(--ui-r-mark); background: color-mix(in srgb, var(--gold) 32%, var(--s2)); }
+.ans-hb-track i { position: absolute; top: 0; bottom: 0; border-radius: var(--ui-r-mark); background: color-mix(in srgb, var(--gold) 32%, var(--s2)); }
 :where(:root:not([data-theme="light"])) .ans-hb-track i { background: color-mix(in srgb, var(--gain) 26%, var(--s2)); }
 .ans-hb.on .ans-hb-track i { background: var(--gain); } .ans-hb.on.lossbar .ans-hb-track i { background: var(--loss); }
 .ans-chart circle.ans-hit { fill: transparent; stroke: none; }   /* a dense line's points: hover targets, no dot */
+/* a narrow line chart: the first and last values above the plot, at its left and right, the line below at the full width */
+.ans-ends { display: flex; justify-content: space-between; gap: 12px; margin: 2px 0 -4px; }
+.ans-doc .ans-ends ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ans-ends-last { text-align: right; } .ans-ends li { display: flex; align-items: center; gap: 6px; } .ans-ends-last li { justify-content: flex-end; }
+.ans-hb-track.two::before { content: ""; position: absolute; left: var(--z); top: -3px; bottom: -3px; border-left: 1px solid var(--border-strong); }   /* the zero line */
+.ans-hb-track i.neg { background: color-mix(in srgb, var(--loss) 45%, var(--s2)); }   /* a fall: told by its sign and side as well as colour */
+.ans-fig.whole { white-space: nowrap; }   /* a short figure stays whole: never a break after its sign or inside "loss of 1,851" */
+.ans-doc table.ans-tbl .ans-when { color: var(--muted); font-weight: 400; }
+/* the narrowest drawing of a table (AnswerTable measures it): each value on a line of its own, its column's name at the left, the value at the right */
+.ans-doc table.ans-tbl .ans-lab.ans-lab-list { display: none; }
+.ans-doc .use-list > table.ans-measures, .ans-doc .use-list > table.ans-measures tbody, .ans-doc .use-list > table.ans-measures tr { display: block; }
+.ans-doc .use-list > table.ans-measures thead { display: none; }
+.ans-doc .use-list > table.ans-measures tr > th { display: block; }
+.ans-doc .use-list > table.ans-measures tr.ans-mrow2 > td { display: block; padding: 0 0 4px; text-align: left !important; }
+.ans-doc .use-list > table.ans-measures tr:not(.ans-mrow2) > td { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 3px 0; border: 0; text-align: right !important; }
+.ans-doc .use-list > table.ans-measures tr:not(.ans-nrow):not(.ans-grp) { padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.ans-doc .use-list > table.ans-measures .ans-lab.ans-lab-list { display: inline; margin: 0; text-align: left; white-space: normal; }

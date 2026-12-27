@@ -1200,7 +1200,8 @@
    },
    "sources": [
     "s1"
-   ]
+   ],
+   "claims": true
   },
   {
    "kind": "chart",

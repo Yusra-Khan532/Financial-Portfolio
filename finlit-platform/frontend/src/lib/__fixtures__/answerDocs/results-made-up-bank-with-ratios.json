@@ -363,7 +363,8 @@
    "sources": [
     "s1",
     "s2"
-   ]
+   ],
+   "claims": true
   },
   {
    "kind": "chart",

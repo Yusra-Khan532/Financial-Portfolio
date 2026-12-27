@@ -220,6 +220,33 @@
    "text": "Listed software and consulting companies large enough to compare; prices to 20 Dec 2026."
   },
   {
+   "kind": "chart",
+   "form": "bar",
+   "unit": "pct",
+   "title": "The four largest companies' share prices over the year to 20 Dec 2026, change in percent",
+   "x": [
+    "HCL Technologies",
+    "Tata Consultancy Services",
+    "Wipro",
+    "Infosys"
+   ],
+   "series": [
+    {
+     "name": "Share price, one year",
+     "values": [
+      -13.0,
+      -22.6,
+      -29.1,
+      -32.5
+     ]
+    }
+   ],
+   "source": "s1",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
    "kind": "table",
    "title": "The four largest: the share price over the year, and results for Jul–Sep 2026",
    "columns": [
@@ -373,6 +400,9 @@
      "measure": "What each company says it expects for the year.",
      "why": "A change there is the company's own view of demand."
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {

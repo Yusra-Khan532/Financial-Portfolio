@@ -2465,6 +2465,8 @@
     },
     {
      "group": "Price, last 12 months",
+     "solo": true,
+     "when": "last 12 months",
      "good": "none",
      "cells": {
       "name": {
@@ -2691,6 +2693,10 @@
     {
      "measure": "Vodafone Idea: whether operating profit gets closer to covering interest and depreciation."
     }
+   ],
+   "sources": [
+    "s2",
+    "s4"
    ]
   },
   {

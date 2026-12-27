@@ -8,6 +8,9 @@ export const DocCtx = createContext<AnswerDoc | null>(null);
 /** The panel's answer length: on "Detailed" rows and points marked `detail` are drawn; otherwise a quiet line offers them (switching to Detailed). */
 export const DepthCtx = createContext<{ detailed: boolean; onDetailed?: () => void }>({ detailed: true });
 export const useDepth = () => useContext(DepthCtx);
+/** A narrow answer (620 px and under), measured by the answer itself. */
+export const NarrowCtx = createContext(false);
+export const useNarrow = () => useContext(NarrowCtx);
 /** The sources a block's small numbers come from: its own list when the contract gives one (none at all: FinLit's own explanation), else
  *  those of the figures and items it draws on. */
 export const srcOf = (b: { sources?: string[] }, fallback: (string | undefined)[]): (string | undefined)[] => b.sources ?? fallback;
@@ -61,14 +64,18 @@ export function Fig({ k, short = false, abbr = false }: { k: string; short?: boo
   const c: Cell | undefined = doc.cells[k];
   if (!c) return null;
   // the server's display as written; only its number and unit are bound so a line never ends between them ("₹5,961" / "crore")
-  const text = (short && c.short ? c.short : c.display).replace(/([\d%]) (crore|lakh|Cr|pp|percentage|days|times)\b/g, "$1\u00a0$2");
+  const text = (short && c.short ? c.short : c.display).replace(/([\d%]) (crore|lakh|Cr|pp|percentage|days|times)\b/g, "$1\u00a0$2")
+    .replace(/\b(of|by|to|from) (?=[−+-]?₹?\d)/g, "$1\u00a0");                        // "loss of 1,851" never parts from its number
+  // a figure of up to 18 characters ("+₹50,172 crore", "loss of 1,851") is never broken, not even after its sign; a longer one wraps between
+  // its words only (the coordinator, 27 Dec 2026)
+  const cls = "ans-fig" + (text.length <= 18 ? " whole" : "");
   // in a table on a phone, "−0.7 percentage points" is written "−0.7 pts" (the full words stay for a screen reader)
   const pts = abbr && /\bpercentage\u00a0?\s?points?\b/.test(text) ? text.replace(/percentage(\u00a0|\s)points?/, "pts") : null;
   const shown = pts ? <><span className="pp-long">{nb(text)}</span><span className="pp-short" aria-hidden="true">{nb(pts)}</span></> : nb(text);
-  if (!c.derived) return <span className="ans-fig">{shown}</span>;
+  if (!c.derived) return <span className={cls}>{shown}</span>;
   // a truly inline control (a <button> is a box a line may break after, "6.3%" / "."): Enter or Space opens it like a button
   const toggle = () => setOpen((o) => !o);
-  return <span className="ans-fig ans-der">
+  return <span className={cls + " ans-der"}>
     <span role="button" tabIndex={0} className="ans-derb" aria-expanded={open} title={`Worked out by FinLit: ${c.derived.formula}`} onClick={toggle}
       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } }}>{shown}</span>
     {open && <span className="ans-dernote" role="note">Worked out by FinLit: {c.derived.formula}</span>}
@@ -84,13 +91,43 @@ export function Words({ l, cite = false, links = false }: { l?: Line; cite?: boo
 }
 
 /** A point whose first sentence is its claim: that sentence in bold, the rest plain (as "The core business grew. Net interest income rose …"). */
-export function Claimed({ l }: { l: Line }) {
-  const first = l[0];
-  if (first && "t" in first) {
-    const m = /^(.+?[.!?])(\s+)(.*)$/s.exec(first.t);
-    if (m && (m[3] || l.length > 1)) return <><b>{nb(m[1])}</b>{m[2]}<Words l={[...(m[3] ? [{ t: m[3] }] : []), ...l.slice(1)]} /></>;
+/** A point's opening claim: the words up to a short label's colon ("Order timing and one buyer:"), else its first sentence, across figures
+ *  ("Revenue rose {rev.by}."); null when the point has no such opening and more after it. */
+export function splitClaim(l: Line): [Line, Line] | null {
+  const head: Line = [];
+  for (let k = 0; k < l.length; k++) {
+    const r = l[k];
+    if (!("t" in r)) { head.push(r); continue; }
+    const sofar = head.reduce((n, x) => n + ("t" in x ? x.t.length : 6), 0);
+    const colon = /^([^.!?:]*?):(\s+)([\s\S]*)$/.exec(r.t), stop = /^([\s\S]*?[.!?])(\s+)([\s\S]*)$/.exec(r.t);
+    const lead = colon && sofar + colon[1].length <= 80 && (!stop || colon[1].length < stop[1].length) ? [colon[1] + ":", colon[2], colon[3]] : stop ? [stop[1], stop[2], stop[3]] : null;
+    if (!lead) { head.push(r); continue; }
+    const tail: Line = [...(lead[2] ? [{ t: lead[2] }] : []), ...l.slice(k + 1)];
+    return tail.length ? [[...head, { t: lead[0] }], [{ t: lead[1] }, ...tail]] : null;
   }
-  return <Words l={l} />;
+  return null;
+}
+/** A long text's first `n` sentences, across figures; null when it is short (`n` + 1 sentences or fewer, or under `min` characters). */
+export function firstSentences(l: Line, n: number, min = 400): Line | null {
+  const len = l.reduce((t, r) => t + ("t" in r ? r.t.length : 8), 0);
+  const ends = l.reduce((t, r) => t + ("t" in r ? (r.t.match(/[.!?](?=\s|$)/g) ?? []).length : 0), 0);
+  if (len < min || ends <= n + 1) return null;
+  const out: Line = [];
+  let seen = 0;
+  for (const r of l) {
+    if (!("t" in r)) { out.push(r); continue; }
+    const re = /[.!?](?=\s|$)/g;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(r.t))) { if (++seen === n) { out.push({ t: r.t.slice(0, m.index + 1) }); return out; } }
+    out.push(r);
+  }
+  return null;
+}
+/** A point drawn with its claim in bold (`bold`), or plain. */
+export function Claimed({ l, bold = true }: { l: Line; bold?: boolean }) {
+  const sp = bold ? splitClaim(l) : null;
+  if (!sp) return <Words l={l} />;
+  return <><b><Words l={sp[0]} /></b><Words l={sp[1]} /></>;
 }
 
 /** Every source a block's lines draw on, as often as they do (the most frequent becomes its one small number). */
@@ -101,7 +138,8 @@ export const sourcesOf = (doc: AnswerDoc, lines: (Line | undefined)[], extra: (s
 export function linked(text: string, links: Map<string, string>): ReactNode {
   if (!links.size) return nb(text);
   const names = [...links.keys()].sort((a, b) => b.length - a.length).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  const re = new RegExp(`\\b(${names.join("|")})\\b`, "g");
+  // a name is whole at both ends, as a word is; one ending in a bracket ("Data Patterns (India)") too, which a \b after ")" would miss
+  const re = new RegExp(`(?<![\\w])(${names.join("|")})(?![\\w])`, "g");
   const out: ReactNode[] = [];
   let at = 0, k = 0;
   const seen = new Set<string>();

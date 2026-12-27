@@ -43,6 +43,52 @@
    "text": "FinLit's Learn page of 13 Dec 2026."
   },
   {
+   "kind": "chart",
+   "form": "line",
+   "unit": "count",
+   "title": "Brent crude, average for each month, in dollars a barrel",
+   "x": [
+    "Oct 2025",
+    "Nov 2025",
+    "Dec 2025",
+    "Jan 2026",
+    "Feb 2026",
+    "Mar 2026",
+    "Apr 2026",
+    "May 2026",
+    "Jun 2026",
+    "Jul 2026",
+    "Aug 2026",
+    "Sep 2026",
+    "Oct 2026"
+   ],
+   "series": [
+    {
+     "name": "Brent",
+     "values": [
+      64.54,
+      63.8,
+      62.54,
+      66.6,
+      70.89,
+      103.13,
+      117.29,
+      107.14,
+      85.4,
+      83.76,
+      91.08,
+      114.16,
+      123.93
+     ]
+    }
+   ],
+   "source": "s2",
+   "note": "Brent is the price the world follows. The crude India buys is a different mix, so its price is close to this but not the same.",
+   "sources": [
+    "s2"
+   ]
+  },
+  {
    "kind": "points",
    "title": "Step by step",
    "items": [
@@ -89,6 +135,11 @@
      "name": "FinLit Learn: Crude oil and India",
      "date": "2026-12-13",
      "link": "/learn/economy/crude-oil-and-india"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit economy page: Brent crude, daily (U.S. EIA), averaged by month",
+     "link": "/macro"
     }
    ]
   },

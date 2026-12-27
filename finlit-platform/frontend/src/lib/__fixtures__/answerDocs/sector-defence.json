@@ -25,12 +25,12 @@
    "display": "₹1,722.6 crore"
   },
   "t9.0": {
-   "value": "83.7×",
+   "value": "83.7",
    "unit": "text",
    "period": "report of 20 Dec 2026",
    "basis": null,
    "source": "s2",
-   "display": "83.7×"
+   "display": "83.7"
   },
   "t17.0": {
    "value": "₹10,746 crore",
@@ -224,14 +224,6 @@
    "source": "s5",
    "display": "₹18,746 crore"
   },
-  "nsigmaadv.m": {
-   "value": "20.7%",
-   "unit": "text",
-   "period": "Jul–Sep 2026",
-   "basis": null,
-   "source": "s5",
-   "display": "20.7%"
-  },
   "nastramicro.v": {
    "value": "₹16,812 crore",
    "unit": "text",
@@ -280,12 +272,36 @@
    "source": "s5",
    "display": "38.2%"
   },
+  "napollo.v": {
+   "value": "₹15,596 crore",
+   "unit": "text",
+   "period": "on 20 Dec 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "₹15,596 crore"
+  },
+  "napollo.g": {
+   "value": "72.3%",
+   "unit": "text",
+   "period": "Jul–Sep 2026 against a year earlier",
+   "basis": null,
+   "source": "s5",
+   "display": "72.3%"
+  },
+  "napollo.m": {
+   "value": "28.6%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "28.6%"
+  },
   "t28.0": {
    "value": "22.0%",
    "unit": "text",
    "period": "Jul–Sep 2026",
    "basis": null,
-   "source": "s6",
+   "source": "s7",
    "display": "22.0%"
   },
   "t29.0": {
@@ -293,7 +309,7 @@
    "unit": "text",
    "period": "1 Oct 2026",
    "basis": null,
-   "source": "s6",
+   "source": "s7",
    "display": "₹68,717 crore"
   }
  },
@@ -331,7 +347,7 @@
   },
   {
    "kind": "table",
-   "title": "Its eight largest listed companies, by market value",
+   "title": "The largest listed companies, by market value",
    "columns": [
     {
      "key": "name",
@@ -364,7 +380,7 @@
      "priority": 3
     }
    ],
-   "note": "Data Patterns (India)'s quarter was weak after a strong year. Zen Technologies' revenue swings with orders.",
+   "note": "Data Patterns (India)'s quarter was weak after a strong year. Zen Technologies' revenue swings with orders. One quarter's sales can swing a lot, as at Apollo Micro Systems. Sigma Advanced Systems ({nsigmaadv.v}) is left out: FinLit doesn't hold what it makes. Mazagon Dock and Cochin Shipyard are in FinLit's shipbuilding report.",
    "rows": [
     {
      "cells": {
@@ -469,26 +485,6 @@
     {
      "cells": {
       "name": {
-       "text": "Sigma Advanced Systems"
-      },
-      "does": {
-       "blank": "not in FinLit's reports"
-      },
-      "value": {
-       "cell": "nsigmaadv.v"
-      },
-      "growth": {
-       "blank": "not held"
-      },
-      "margin": {
-       "cell": "nsigmaadv.m"
-      }
-     },
-     "good": "none"
-    },
-    {
-     "cells": {
-      "name": {
        "text": "Astra Microwave Products"
       },
       "does": {
@@ -504,8 +500,7 @@
        "cell": "nastramicro.m"
       }
      },
-     "good": "none",
-     "detail": true
+     "good": "none"
     },
     {
      "cells": {
@@ -527,11 +522,33 @@
      },
      "good": "none",
      "detail": true
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Apollo Micro Systems"
+      },
+      "does": {
+       "text": "Makes defence electronics."
+      },
+      "value": {
+       "cell": "napollo.v"
+      },
+      "growth": {
+       "cell": "napollo.g"
+      },
+      "margin": {
+       "cell": "napollo.m"
+      }
+     },
+     "good": "none",
+     "detail": true
     }
    ],
    "sources": [
     "s1",
-    "s5"
+    "s5",
+    "s6"
    ]
   },
   {
@@ -549,13 +566,14 @@
      "Order timing and one buyer: The Ministry of Defence buys most of what the industry makes, so its signing schedule sets revenue.",
      "Execution and delivery: Revenue comes only when equipment is delivered and accepted, and penalties apply to delays. Kalyani Strategic Systems' revenue fell to {t5.0} in FY26 from {t5.1}, which ICRA tied to delays in receiving and executing expected orders.",
      "Margins on fixed-price contracts: Under fixed-price contracts the maker carries cost increases until escalation clauses apply; CareEdge Ratings says Munitions India's margins remain vulnerable to input costs in its fixed-price defence contracts.",
-     "Valuation: The median P/E of {t9.0} means prices assume years of growth."
+     "Valuation: At the middle company the share price is {t9.0} times a year's profit."
     ]
    },
    "sources": [
     "s2",
     "s3"
-   ]
+   ],
+   "claims": true
   },
   {
    "kind": "chart",
@@ -566,6 +584,11 @@
     "FY19",
     "FY25",
     "FY26"
+   ],
+   "at": [
+    0,
+    6,
+    7
    ],
    "series": [
     {
@@ -597,7 +620,7 @@
     }
    ],
    "sources": [
-    "s6"
+    "s7"
    ]
   },
   {
@@ -635,6 +658,12 @@
     },
     {
      "id": "s6",
+     "name": "FinLit Learn: Ship Building & Allied Services",
+     "date": "2026-12-21",
+     "link": "/learn/sectors/capital-goods/industrial-manufacturing/ship-building-allied-services?view=full"
+    },
+    {
+     "id": "s7",
      "name": "FinLit Learn: Aerospace & Defense, what to watch next",
      "date": "2026-12-20",
      "link": "/learn/sectors/capital-goods/aerospace-defense?view=full"
@@ -664,6 +693,9 @@
   "Garden Reach Shipbuilders & Engineers": "/stocks/GRSE",
   "Sigma Advanced Systems": "/stocks/SIGMAADV",
   "Astra Microwave Products": "/stocks/ASTRAMICRO",
-  "Zen Technologies": "/stocks/ZENTEC"
+  "Zen Technologies": "/stocks/ZENTEC",
+  "Apollo Micro Systems": "/stocks/APOLLO",
+  "Mazagon Dock": "/stocks/MAZDOCK",
+  "Cochin Shipyard": "/stocks/COCHINSHIP"
  }
 }

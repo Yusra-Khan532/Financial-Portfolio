@@ -178,6 +178,53 @@
    ]
   },
   {
+   "kind": "chart",
+   "form": "line",
+   "unit": "inr0",
+   "title": "Profit or loss for each unit on the last day, by where the index ends",
+   "x": [
+    "23,600",
+    "23,700",
+    "23,800",
+    "23,900",
+    "24,000",
+    "24,100",
+    "24,200",
+    "24,300",
+    "24,400",
+    "24,500",
+    "24,600",
+    "24,700",
+    "24,800",
+    "24,900"
+   ],
+   "series": [
+    {
+     "name": "Profit or loss",
+     "values": [
+      -180.0,
+      -180.0,
+      -180.0,
+      -180.0,
+      -180.0,
+      -80.0,
+      20.0,
+      120.0,
+      220.0,
+      320.0,
+      320.0,
+      320.0,
+      320.0,
+      320.0
+     ]
+    }
+   ],
+   "source": "s1",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
    "kind": "table",
    "title": "Step by step",
    "columns": [
@@ -305,6 +352,9 @@
      "claim": "Costs are left out.",
      "meaning": "Brokerage, taxes and exchange charges lower every figure here."
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {

@@ -224,3 +224,27 @@ describe("follow-ups and sources", () => {
     expect(checkDoc(d).doc!.sources.get("s1")!.date).toBe("13 Dec 2026");
   });
 });
+
+// The two sides kept together (the coordinator, 27 Dec 2026): every example document of the contract, as copied from claude/answer-format
+// (src/lib/__fixtures__/answerDocs), passes this page's check whole: none refused, no block or item left out, no text cut. A refused document
+// would leave the member the plain text answer (the panel test "a document that fails the contract leaves the text as it was"), never an empty
+// box, but still less than FinLit holds, so it fails here first.
+describe("every example document of the contract", () => {
+  const all = import.meta.glob<{ default: unknown }>("./__fixtures__/answerDocs/*.json", { eager: true });
+  const names = Object.keys(all).filter((k) => !/\/(schema|word-)[^/]*$/.test(k));
+  it("is a full set", () => { expect(names.length).toBeGreaterThanOrEqual(70); });
+  it.each(names)("%s draws whole: not refused, nothing left out, nothing cut", (k) => {
+    const c = checkDoc(all[k].default);
+    expect(c.dropped).toEqual([]);
+    expect(c.doc).not.toBeNull();
+  });
+  it("text past a limit keeps whole sentences only, and the check says so", () => {
+    const long = "First sentence here. " + "Second sentence runs on and on. ".repeat(40);
+    const c = checkDoc(doc(V, { kind: "howtoread", text: long.trim(), source: "s1" }));
+    const t = c.doc?.blocks.find((b) => b.kind === "howtoread");
+    const text = t && t.kind === "howtoread" ? lineText(t.text, c.doc!.cells) : "";
+    expect(text.length).toBeLessThan(long.length);
+    expect(text).toMatch(/\.$/);                                                      // ends on its full stop, never mid-sentence
+    expect(c.dropped.some((d) => /kept to whole sentences/.test(d))).toBe(true);      // and never silently
+  });
+});

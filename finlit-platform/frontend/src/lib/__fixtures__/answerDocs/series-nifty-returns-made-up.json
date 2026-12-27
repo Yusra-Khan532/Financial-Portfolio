@@ -96,7 +96,7 @@
   },
   {
    "kind": "scope",
-   "text": "These are changes in the index's level, without dividends, so a fund that follows it would have earned a little more before its costs."
+   "text": "These are changes in the index's level, without dividends, so a fund that follows it would have earned a little more before its costs. The return over 10 years isn't held: FinLit's closes start on 12 Dec 2017."
   },
   {
    "kind": "table",
@@ -346,7 +346,7 @@
   },
   {
    "kind": "nothold",
-   "text": "FinLit's daily closes for the Nifty 50 start on 12 Dec 2017, so it doesn't show the longest period asked for."
+   "text": "FinLit's daily closes for the Nifty 50 start on 12 Dec 2017, so the return over 10 years isn't held."
   },
   {
    "kind": "sources",

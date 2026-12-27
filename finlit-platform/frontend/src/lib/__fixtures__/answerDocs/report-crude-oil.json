@@ -142,8 +142,9 @@
     }
    ],
    "source": "s2",
-   "note": "Brent is the price the world follows. The crude India buys is a different mix, so its price is close to this but not the same.",
+   "note": "The newest daily price FinLit's page gives is {brent.day}, on 8 Dec 2026. Brent is the price the world follows. The crude India buys is a different mix, so its price is close to this but not the same.",
    "sources": [
+    "s1",
     "s2"
    ]
   },
@@ -268,6 +269,9 @@
      "measure": "Whether petrol and diesel prices move with it.",
      "why": "That decides who bears the cost: the fuel sellers or their customers."
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {
