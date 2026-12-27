@@ -10,8 +10,9 @@
 
 from __future__ import annotations
 
+import re
 from datetime import date
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 
 from .normalize.common import parse_date
 
@@ -57,6 +58,23 @@ def _share_counts(yearly_pl: dict, quarterly_pl: dict) -> List[dict]:
     if y:
         out.append({"sharesPeriod": y[0], "sharesEnd": y[1], "sharesCr": y[2], "sharesSource": "the latest annual accounts (diluted shares)"})
     return out
+
+
+def _share_action_since(events: Any, end: Any) -> bool:
+    """Task #935, C5: a bonus or split on record after `end` (the newest held count's period end): in the corporate actions, or a notice of its record
+    date or allotment among the announcements; a notice that one is only planned does not count. Pure: tested."""
+    day = parse_date(end) if end else None
+    if not day or not isinstance(events, dict):
+        return False
+    for a in events.get("actions") or []:
+        d = parse_date(a.get("date"))
+        if a.get("type") in ("bonus", "split") and d and d > day:
+            return True
+    for a in events.get("announcements") or []:
+        d, text = parse_date(a.get("date")), str(a.get("description") or "")
+        if d and d > day and re.search(r"record date|allotment", text, re.I) and re.search(r"\bbonus\b|\bsplit\b|sub-?\s?division", text, re.I):
+            return True
+    return False
 
 
 def _aligned_latest(table: dict, *keys: str):
@@ -149,7 +167,7 @@ def run(sections: Dict[str, dict], today: Optional[date] = None) -> dict:
     #   - a WARNING naming the counts otherwise, while any held count agrees within 60%: the latest quarter's count explaining a stale year's
     #     (the report is shown with the data note, as task #935's ex-day branch also does), or a quarterly cell that disagrees while the year's
     #     agrees (a quarterly cell is less reliable than the year's, so a company the year's count passes is never refused because of its quarter);
-    #   - CRITICAL only when no held count explains the gap, which a unit slip (10x, 100x) never does against either count.
+    #   - CRITICAL only when no held count and no bonus or split on record since explains the gap, which a unit slip (10x, 100x) never does against either count.
     counts = _share_counts(pl, (sections.get("financials", {}).get("quarterly", {}) or {}).get("pl", {}))
     market_cap = quote.get("marketCapCr")
     if price and counts and market_cap:
@@ -157,11 +175,14 @@ def run(sections: Dict[str, dict], today: Optional[date] = None) -> dict:
         newest_gap, newest = gaps[0]
         best_gap = min(g for g, _ in gaps)
         named = "; ".join(f"{c['sharesPeriod']} count ({c['sharesSource']}): {g:.1f}%" for g, c in gaps)
-        severity = CRITICAL if best_gap > 60 else WARNING
+        # task #935, C5: a bonus or split since the newest held count makes that count the old one (a 2:1 bonus is 67% apart, a 10:1 split 90%)
+        action = best_gap > 60 and _share_action_since(sections.get("events"), newest["sharesEnd"])
+        severity = CRITICAL if best_gap > 60 and not action else WARNING
         # A 10x or 100x gap means a crore/lakh/rupee unit slip somewhere.
         explains = newest_gap <= 25 < max(g for g, _ in gaps)
         check("market_cap_consistent", max(g for g, _ in gaps) <= 25, severity,
-              f"Price × shares differs from market cap ({named})." + (" The latest quarter's share count explains it." if explains else ""),
+              f"Price × shares differs from market cap ({named})." + (" The latest quarter's share count explains it." if explains else
+                                                                               " A bonus or split since that count may explain it." if action else ""),
               value=round(newest_gap, 2), sharesPeriod=newest["sharesPeriod"],
               sharesCr=newest["sharesCr"], sharesSource=newest["sharesSource"],
               counts=[{**c, "gap": round(g, 2)} for g, c in gaps])
