@@ -3633,7 +3633,8 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
                             shaped = {**shaped, "parts": _drop_in_parts(question, shaped["parts"])}
                 return {"rung": "data", "text": text, "calls": used, "tools": [n for n, _ in used], "pages": shown_pages(links, lines),
                         **({"onTopic": round(score, 3)} if score is not None else {}),
-                        **({"parts": shaped["parts"], "followups": shaped["followups"]} if shaped else {})}
+                        **({"parts": shaped["parts"], "followups": shaped["followups"]} if shaped else {}),
+                        **({"pieces": shaped["pieces"]} if shaped and shaped.get("pieces") else {})}   # for the general document, built once
             hidden = {"score": round(score, 3), "pages": learn_pages(lines) + links, "gap": gap}      # no line on the question's subject and topic: the honest reply instead
     except _Unnamed:
         pass

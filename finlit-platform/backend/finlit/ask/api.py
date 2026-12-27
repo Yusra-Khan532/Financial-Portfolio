@@ -342,11 +342,38 @@ def with_document(handler):
     """The answer with its answer document beside the text when the new answers are on (ask/answersend.py); off, the handler's own response."""
     @functools.wraps(handler)
     async def answered(request: Request, body: AskIn, ctx: Ctx):
+        request.state.general_reply = None              # the FinLit-data reply's question and pieces, once composed (data_answer)
+        request.state.general_ready = ready = asyncio.Event()
         resp = await handler(request, body, ctx)
+        from . import explainswitch
+        data_reply = bool(getattr(resp, "finlit_data", False)) and explainswitch.on()
+        if data_reply:                                  # a FinLit-data reply is known by its `done` (or the stream's end): the general document
+            inner = resp.body_iterator                  # waits for it, never longer; a written answer's stream is never held for it
+
+            async def watched() -> AsyncIterator[Any]:
+                try:
+                    async for chunk in inner:
+                        raw = chunk if isinstance(chunk, (bytes, bytearray)) else str(chunk).encode()
+                        if raw.startswith((b"event: done\n", b"event: error\n")):
+                            ready.set()
+                        yield chunk
+                finally:
+                    ready.set()
+                    close = getattr(inner, "aclose", None)
+                    if close is not None:
+                        await close()
+            resp.body_iterator = watched()
 
         async def make() -> Optional[Dict[str, Any]]:
             if body.kind != "question":
                 return None
+            doc = await company_side()
+            if doc is not None or not data_reply:       # ANSWER-FORMAT's documents first (company, report, calculator, series, concept)
+                return doc
+            await ready.wait()
+            return general_document(request.state.general_reply)
+
+        async def company_side() -> Optional[Dict[str, Any]]:
             from ..learn.access import doc_plan
             from ..learn.search import access_levels
             gw = gateway_of(request, request.app.state.settings, ctx)
@@ -361,6 +388,20 @@ def with_document(handler):
                 await gw.aclose()
         return answersend.with_doc(resp, make)
     return answered
+
+
+def general_document(reply: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """WRITER's general answer document (ask/answergeneral.py), last in the order, from the pieces of the FinLit-data reply just composed: no
+    second search, and the same line one as the text (the one FAQ-lead rule, faqlead, framed both). None (the text stands as it is) for no
+    reply, a reply without pieces, or a document the check refuses. Never raises. Pure: tested."""
+    if not reply or not reply.get("pieces"):
+        return None
+    try:
+        from . import answergeneral
+        return answergeneral.general(str(reply.get("question") or ""), list(reply["pieces"]), list(reply.get("followups") or []))
+    except Exception:  # noqa: BLE001
+        log.warning("ask: the general answer document could not be made; the text stands", exc_info=True)
+        return None
 
 
 @router.post("")
@@ -1519,6 +1560,8 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
                 fb = {"rung": "clarify", **clarify.which_one(phrase), "tools": []}
             else:
                 fb = await ladder.no_model(gw, question if kind == "summary" else asked, named=named, intro=ladder.DATA_INTRO_NO_MODEL)
+                if kind == "question" and fb.get("rung") == "data" and fb.get("pieces"):   # for the general document (with_document)
+                    request.state.general_reply = {"question": asked, "pieces": fb["pieces"], "followups": fb.get("followups") or []}
         finally:
             await gw.aclose()
         if fb["rung"] == "clarify":
@@ -1546,7 +1589,9 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
                                          "kind": None, "stop": "clarify" if fb["rung"] == "clarify" else "fallback", "usage": {},
                                          "fallback": fb["rung"], "reason": reason, **shaped_check(fb)}} if checking else {}),
                            **({"upgrade": True} if upgrade else {})})
-    return StreamingResponse(gen(), media_type="text/event-stream", headers={**STREAM_HEADERS})
+    resp = StreamingResponse(gen(), media_type="text/event-stream", headers={**STREAM_HEADERS})
+    resp.finlit_data = True                         # with_document: this reply may carry the general document, built from its own pieces
+    return resp
 
 
 def shaped_done(fb: Dict[str, Any]) -> Dict[str, Any]:

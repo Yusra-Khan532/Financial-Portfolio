@@ -410,6 +410,9 @@ _STEPS = re.compile(r"^(?:\d{1,2}[.)] |step \d{1,2}\b)|\bfirst\b.{0,120}\bthen\b
 _DATED = re.compile(r"\b(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? \d{4}|FY ?\d{2,4}|Q[1-4] FY ?\d{2,4}|(?:19|20)\d{2})\b")
 
 
+_FRAMED = re.compile(r'The closest question FinLit answers is: "([^"]{3,300}\?)"\s{1,3}')
+
+
 def piece_of(line: str, role: str) -> Dict[str, Any]:
     """One shown line as data: {"role", "kind", "text", "source", "link", "date", "doc"} (and "rows" for a table row). Pure: tested."""
     raw = str(line or "")
@@ -458,6 +461,10 @@ def piece_of(line: str, role: str) -> Dict[str, Any]:
         except ValueError:
             pass
     if kind == "faq":
+        m = _FRAMED.match(text)
+        if m:                                    # the data rung's closest-question line (faqlead): its pair, so the document frames it once
+            out["text"] = text = f"**{m.group(1)}** {text[m.end():].strip()}"
+            out["framed"] = "closest_question"
         out["qa"] = faq_pairs(text, source)
     return out
 
