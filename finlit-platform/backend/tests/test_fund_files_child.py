@@ -104,5 +104,40 @@ async def test_a_large_upload_answers_at_once_and_the_row_moves_to_its_result(ap
     assert await app.state.store.redis.get(F.READ_LOCK) is None                            # and the lock is let go
 
 
+def test_the_childs_result_crosses_as_json_and_comes_back_identical_on_the_hdfc_factsheet():
+    """bandit B301 (27 Dec 2026): nothing the child writes is unpickled. The JSON round trip of the reader's stats on HDFC's September factsheet gives
+    the identical result: every portfolio and holding, dates and None included."""
+    import gzip
+    from finlit.disclosure_parsers import houses_e
+    from test_holdings_r4a_281 import _Page
+    raw = json.load(gzip.open(FX / "hdfc_flexicap_factsheet_2026_09.json.gz", "rt"))
+    ports = houses_e.read_pages([_Page(d) for d in raw], date(2026, 9, 30), "HDFC Mutual Fund, monthly factsheet", "https://files.hdfcfund.com/x.pdf")
+    assert ports and any(h.qty is None for p in ports for h in p.holdings)                      # None values are in it
+    stats = {"sheets": 1, "rejected": [], "unmapped": [{"scheme": "X", "why": "no scheme with this name"}], "failures": [], "errors": [],
+             "reader": "factsheet PDF reader", "parsed": [("hdfc|Equity Scheme - Flexi Cap Fund|hdfc flexi cap fund", p) for p in ports]}
+    back = F.stats_from_json(json.loads(json.dumps(F.stats_to_json(stats))))
+    assert back == stats and back["parsed"][0][1].as_of == date(2026, 9, 30)
+
+
+def test_the_index_crosses_as_json_and_matches_the_same():
+    idx = P.Index()
+    idx.add(152655, "SBI Automotive Opportunities Fund - Direct Plan - Growth", "SBI Mutual Fund", "sbi|auto|sbi automotive opportunities fund")
+    idx.add(152657, "SBI Automotive Opportunities Fund - Regular Plan - Growth", "SBI Mutual Fund", "sbi|auto|sbi automotive opportunities fund", active=False)
+    back = F.index_from_json(json.loads(json.dumps(F.index_to_json(idx))))
+    assert vars(back) == vars(idx)
+    assert back.resolve(["SBI Automotive Opportunities Fund"]) == idx.resolve(["SBI Automotive Opportunities Fund"])
+
+
+def test_a_child_result_larger_than_the_cap_is_not_read(tmp_path, monkeypatch):
+    monkeypatch.setattr(F, "RESULT_MAX_BYTES", 10)
+    st = asyncio.run(F.read_in_child(_sbi(tmp_path), F.house_of("sbi"), date(2026, 9, 30), "sbi.xlsx", P.Index()))
+    assert st["reader"] == "limit" and "larger than" in st["limit"] and st["parsed"] == []
+
+
+def test_log_lines_carry_no_line_break_from_a_file_or_a_child():
+    assert F._one_line("a\r\nFAKE LOG LINE\nb" + "x" * 300) == "a  FAKE LOG LINE b" + "x" * 182
+    assert "\n" not in F._one_line("x\n" * 50) and len(F._one_line("y" * 500)) == 200
+
+
 from test_auth import app  # noqa: E402,F401  (fixture)
 from test_integration import ingested, store  # noqa: E402,F401  (fixtures)

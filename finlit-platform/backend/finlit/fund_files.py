@@ -164,9 +164,65 @@ READ_LOCK = "fund-files:reading"
 BUSY = "Another fund house file is being read now. Wait for it to finish (a few minutes at most), then upload this one again."
 
 
+RESULT_MAX_BYTES = 64 * 1024 * 1024    # the child's result file is never read past this size
+
+
+def _one_line(text) -> str:
+    """Text from a file or a child process, fit for one log line (no line breaks, at most 200 characters): CodeQL's log-injection rule, as #2753."""
+    return str(text).replace("\r", " ").replace("\n", " ")[:200]
+
+
+def index_to_json(idx) -> dict:
+    """The matching index, as plain JSON (sets as lists; by_code's integer keys as text), for the reader child: no pickle crosses the boundary."""
+    out: dict = {}
+    for k, v in vars(idx).items():
+        if isinstance(v, set):
+            out[k] = sorted(v)
+        elif isinstance(v, dict):
+            out[k] = {str(kk): (sorted(vv) if isinstance(vv, set) else vv) for kk, vv in v.items()}
+    return out
+
+
+def index_from_json(d: dict):
+    """The inverse of index_to_json."""
+    from collections import defaultdict
+    from . import portfolios as P
+    idx = P.Index()
+    for k, v in d.items():
+        cur = getattr(idx, k, None)
+        if isinstance(cur, set):
+            setattr(idx, k, set(v))
+        elif k == "by_code":
+            idx.by_code = {int(kk): vv for kk, vv in v.items()}
+        elif isinstance(cur, defaultdict) and cur.default_factory is set:
+            setattr(idx, k, defaultdict(set, {kk: set(vv) for kk, vv in v.items()}))
+        elif isinstance(cur, defaultdict):
+            setattr(idx, k, defaultdict(cur.default_factory, v))
+        elif isinstance(cur, dict):
+            setattr(idx, k, dict(v))
+    return idx
+
+
+def stats_to_json(stats: dict) -> dict:
+    """The reader's stats as plain JSON: each parsed (family, Portfolio) as [family, the portfolio's fields] with its date as ISO text."""
+    import dataclasses
+    out = {k: v for k, v in stats.items() if k != "parsed"}
+    out["parsed"] = [[fam, {**dataclasses.asdict(p), "as_of": p.as_of.isoformat()}] for fam, p in stats.get("parsed", [])]
+    return out
+
+
+def stats_from_json(d: dict) -> dict:
+    """The inverse of stats_to_json: the same dict back, portfolios and holdings rebuilt, dates and None as they were."""
+    from .disclosure_parsers.model import Holding, Portfolio
+    out = {k: v for k, v in d.items() if k != "parsed"}
+    out["parsed"] = [(fam, Portfolio(**{**p, "as_of": date.fromisoformat(p["as_of"]), "holdings": [Holding(**h) for h in p["holdings"]]}))
+                     for fam, p in d.get("parsed", [])]
+    return out
+
+
 def child_main(argv: List[str]) -> int:
-    """The child: lower its priority, cap its memory and time, read the file, write the stats. python -m finlit.fund_files <in> <out> <mb> <s>."""
-    import pickle
+    """The child: lower its priority, cap its memory and time, read the file, write the stats. python -m finlit.fund_files <in> <out> <mb> <s>.
+    In and out are JSON (27 Dec 2026, bandit B301: the child reads a file a person uploaded, so nothing it writes is unpickled)."""
     import resource
     inp, out, mb, secs = argv[0], argv[1], int(argv[2]), int(argv[3])
     try:
@@ -175,23 +231,22 @@ def child_main(argv: List[str]) -> int:
         pass
     resource.setrlimit(resource.RLIMIT_AS, (mb * 1024 * 1024, mb * 1024 * 1024))
     resource.setrlimit(resource.RLIMIT_CPU, (secs, secs + 5))
-    with open(inp, "rb") as fh:
-        path, key, month, file_name, idx = pickle.load(fh)
-    stats = read_file(path, house_of(key), month, file_name, idx)
-    with open(out, "wb") as fh:
-        pickle.dump(stats, fh)
+    with open(inp, encoding="utf-8") as fh:
+        job = json.load(fh)
+    stats = read_file(job["path"], house_of(job["house"]), date.fromisoformat(job["month"]), job["file"], index_from_json(job["index"]))
+    with open(out, "w", encoding="utf-8") as fh:
+        json.dump(stats_to_json(stats), fh, default=str)
     return 0
 
 
 async def read_in_child(path: str, house: House, month: date, file_name: str, idx, mb: int = CHILD_MEM_MB, seconds: int = CHILD_SECONDS) -> dict:
     """read_file in a child process (see CHILD_MEM_MB). A child that runs out of memory or time, or fails, gives stats with the reason in `limit`."""
-    import pickle
     import sys
     tmp = tempfile.mkdtemp(prefix="fundread_")
-    inp, out = os.path.join(tmp, "in.pkl"), os.path.join(tmp, "out.pkl")
+    inp, out = os.path.join(tmp, "in.json"), os.path.join(tmp, "out.json")
     try:
-        with open(inp, "wb") as fh:
-            pickle.dump((path, house.key, month, file_name, idx), fh)
+        with open(inp, "w", encoding="utf-8") as fh:
+            json.dump({"path": path, "house": house.key, "month": month.isoformat(), "file": file_name, "index": index_to_json(idx)}, fh)
         proc = await asyncio.create_subprocess_exec(sys.executable, "-m", "finlit.fund_files", inp, out, str(mb), str(seconds),
                                                     stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.PIPE,
                                                     cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # the folder that holds finlit/
@@ -206,10 +261,13 @@ async def read_in_child(path: str, house: House, month: date, file_name: str, id
             why = None if proc.returncode == 0 else ("it needed more than %d MB" % mb if b"MemoryError" in (err or b"")
                                                       else f"the reader stopped ({(err or b'').decode(errors='replace').strip().splitlines()[-1:] or ['exit ' + str(proc.returncode)]})")
         if why is None and os.path.exists(out):
-            with open(out, "rb") as fh:
-                return pickle.load(fh)
+            if os.path.getsize(out) > RESULT_MAX_BYTES:
+                why = f"its result was larger than {RESULT_MAX_BYTES // (1024 * 1024)} MB"
+            else:
+                with open(out, encoding="utf-8") as fh:
+                    return stats_from_json(json.load(fh))
         why = why or "the reader gave no result"
-        log.warning("fund-house file %s %s not read: %s", house.key, file_name, why)
+        log.warning("fund-house file %s %s not read: %s", house.key, _one_line(file_name), _one_line(why))
         return {"sheets": 0, "rejected": [], "unmapped": [], "failures": [], "errors": [f"Not read: {why}."], "parsed": [], "reader": "limit", "limit": why}
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -407,9 +465,9 @@ async def upload(request: Request, body: UploadIn, ctx: Ctx = Depends(admin_ctx)
         async def read_in_background():
             try:
                 res = await read_kept(store.pool, fid, house, month, body.name, data, kind)
-                log.info("fund-house file %s %s %s: %s, %s stored", house.key, body.month, body.name, res["status"], res["stored"])
+                log.info("fund-house file %s %s %s: %s, %s stored", house.key, body.month, _one_line(body.name), res["status"], res["stored"])
             except Exception as exc:
-                log.warning("fund-house file %s %s not read", house.key, body.name, exc_info=True)
+                log.warning("fund-house file %s %s not read", house.key, _one_line(body.name), exc_info=True)
                 async with store.pool.acquire() as conn:
                     await conn.execute("UPDATE fund_house_files SET status = 'not read', result = $2::jsonb WHERE id = $1", fid,
                                        json.dumps({"status": "not read", "why": f"The file is kept, but reading it failed ({type(exc).__name__}). Nothing was stored."}))
@@ -426,7 +484,7 @@ async def upload(request: Request, body: UploadIn, ctx: Ctx = Depends(admin_ctx)
         result = await store_file(store.pool, house, month, body.name, data, kind, who)
     finally:
         await redis.delete(READ_LOCK)
-    log.info("fund-house file %s %s %s: %s, %s stored", house.key, body.month, body.name, result["status"], result["stored"])
+    log.info("fund-house file %s %s %s: %s, %s stored", house.key, body.month, _one_line(body.name), result["status"], result["stored"])
     return JSONResponse(result, status_code=201, headers=NO_STORE)
 
 
