@@ -1,0 +1,279 @@
+{
+ "v": 1,
+ "type": "report",
+ "subject": {
+  "kind": "market",
+  "id": "bank-owners",
+  "name": "Who owns the banks"
+ },
+ "private": false,
+ "cells": {
+  "f0": {
+   "value": "29.0%",
+   "unit": "text",
+   "period": "30 Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "29.0%"
+  },
+  "f0.chg": {
+   "value": "−0.77",
+   "unit": "text",
+   "period": "the year to 30 Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "−0.77"
+  },
+  "d0": {
+   "value": "33.5%",
+   "unit": "text",
+   "period": "30 Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "33.5%"
+  },
+  "d0.chg": {
+   "value": "+1.67",
+   "unit": "text",
+   "period": "the year to 30 Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "+1.67"
+  },
+  "f1": {
+   "value": "39.1%",
+   "unit": "text",
+   "period": "30 Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "39.1%"
+  },
+  "f1.chg": {
+   "value": "−2.02",
+   "unit": "text",
+   "period": "the year to 30 Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "−2.02"
+  },
+  "d1": {
+   "value": "40.5%",
+   "unit": "text",
+   "period": "30 Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "40.5%"
+  },
+  "d1.chg": {
+   "value": "+2.89",
+   "unit": "text",
+   "period": "the year to 30 Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "+2.89"
+  },
+  "f2": {
+   "value": "9.3%",
+   "unit": "text",
+   "period": "30 Sep 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "9.3%"
+  },
+  "f2.chg": {
+   "value": "+1.53",
+   "unit": "text",
+   "period": "the year to 30 Sep 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "+1.53"
+  },
+  "d2": {
+   "value": "20.0%",
+   "unit": "text",
+   "period": "30 Sep 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "20.0%"
+  },
+  "d2.chg": {
+   "value": "−0.72",
+   "unit": "text",
+   "period": "the year to 30 Sep 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "−0.72"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Foreign investors' share of India's listed banks slipped to {f0} over the year, while that of Indian institutions, which include mutual funds, rose to {d0}. The fall was in private banks; in state-owned banks foreign investors' share rose.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "Shares held at 30 Sep 2026, weighted by each bank's value, against a year earlier."
+  },
+  {
+   "kind": "table",
+   "title": "Who holds the banks",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Banks",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "f",
+     "label": "Foreign investors",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "fc",
+     "label": "Foreign: change in points",
+     "type": "text",
+     "priority": 2,
+     "changeOf": "f"
+    },
+    {
+     "key": "d",
+     "label": "Indian institutions",
+     "type": "text",
+     "priority": 2
+    },
+    {
+     "key": "dc",
+     "label": "Indian: change in points",
+     "type": "text",
+     "priority": 2,
+     "changeOf": "d"
+    }
+   ],
+   "rows": [
+    {
+     "cells": {
+      "name": {
+       "text": "All listed banks"
+      },
+      "f": {
+       "cell": "f0"
+      },
+      "fc": {
+       "cell": "f0.chg"
+      },
+      "d": {
+       "cell": "d0"
+      },
+      "dc": {
+       "cell": "d0.chg"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Private banks"
+      },
+      "f": {
+       "cell": "f1"
+      },
+      "fc": {
+       "cell": "f1.chg"
+      },
+      "d": {
+       "cell": "d1"
+      },
+      "dc": {
+       "cell": "d1.chg"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "State-owned banks"
+      },
+      "f": {
+       "cell": "f2"
+      },
+      "fc": {
+       "cell": "f2.chg"
+      },
+      "d": {
+       "cell": "d2"
+      },
+      "dc": {
+       "cell": "d2.chg"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "How to read it",
+   "items": [
+    {
+     "claim": "A share can fall without selling.",
+     "meaning": "These are parts of the whole, so a price move or new shares can shift them too."
+    },
+    {
+     "claim": "In state-owned banks the government holds most.",
+     "meaning": "That leaves less for either group, so small changes there matter more than they look."
+    },
+    {
+     "claim": "Mutual funds are not shown apart.",
+     "meaning": "They are counted with insurers and other Indian institutions here."
+    }
+   ]
+  },
+  {
+   "kind": "nothold",
+   "text": "FinLit doesn't hold the money that flowed into or out of bank shares each month, for foreign investors or for mutual funds."
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit Learn: Banks",
+     "date": "2026-12-17",
+     "link": "/learn/sectors/financial-services/banks"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit Learn: Private Sector Bank",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/financial-services/banks/private-sector-bank"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit Learn: Public Sector Bank",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/financial-services/banks/public-sector-bank"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "Who owns HDFC Bank?"
+    },
+    {
+     "text": "What is a foreign institutional investor?"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,312 @@
+{
+ "v": 1,
+ "type": "ranking",
+ "subject": {
+  "kind": "market",
+  "id": "private-sector-banks",
+  "name": "Private sector banks"
+ },
+ "private": false,
+ "cells": {
+  "alpha.cap": {
+   "value": 52000.0,
+   "unit": "inr_cr",
+   "period": "latest on FinLit",
+   "basis": null,
+   "source": "s1",
+   "display": "₹52,000 crore",
+   "short": "52,000"
+  },
+  "alpha.np": {
+   "value": 1100.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 quarter",
+   "basis": null,
+   "source": "s1",
+   "loss": true,
+   "display": "₹1,100 crore",
+   "short": "1,100"
+  },
+  "alpha.npg": {
+   "value": 24.0,
+   "unit": "pct",
+   "period": "Sep 2026 quarter",
+   "basis": null,
+   "source": "s1",
+   "signed": true,
+   "display": "+24.0%"
+  },
+  "beta.cap": {
+   "value": 41000.0,
+   "unit": "inr_cr",
+   "period": "latest on FinLit",
+   "basis": null,
+   "source": "s1",
+   "display": "₹41,000 crore",
+   "short": "41,000"
+  },
+  "beta.np": {
+   "value": 1200.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 quarter",
+   "basis": null,
+   "source": "s1",
+   "loss": true,
+   "display": "₹1,200 crore",
+   "short": "1,200"
+  },
+  "beta.npg": {
+   "value": 18.0,
+   "unit": "pct",
+   "period": "Sep 2026 quarter",
+   "basis": null,
+   "source": "s1",
+   "signed": true,
+   "display": "+18.0%"
+  },
+  "delta.cap": {
+   "value": 33000.0,
+   "unit": "inr_cr",
+   "period": "latest on FinLit",
+   "basis": null,
+   "source": "s1",
+   "display": "₹33,000 crore",
+   "short": "33,000"
+  },
+  "gamma.cap": {
+   "value": 25000.0,
+   "unit": "inr_cr",
+   "period": "latest on FinLit",
+   "basis": null,
+   "source": "s1",
+   "display": "₹25,000 crore",
+   "short": "25,000"
+  },
+  "gamma.np": {
+   "value": 950.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 quarter",
+   "basis": null,
+   "source": "s1",
+   "loss": true,
+   "display": "₹950 crore",
+   "short": "950"
+  },
+  "gamma.npg": {
+   "value": 9.0,
+   "unit": "pct",
+   "period": "Sep 2026 quarter",
+   "basis": null,
+   "source": "s1",
+   "signed": true,
+   "display": "+9.0%"
+  },
+  "alpha.npgs": {
+   "value": 24.0,
+   "unit": "pct",
+   "period": "Sep 2026 quarter",
+   "basis": null,
+   "source": "s1",
+   "display": "24.0%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "alpha.npg"
+    ]
+   }
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Beta (made up) earned the most of the four largest private sector banks, {beta.np}, and Alpha (made up)'s profit grew the fastest, by {alpha.npgs}. That is over the three whose Sep 2026 quarter FinLit has read; Delta (made up)'s is not in yet.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "Private sector banks as the NSE classifies them; results for the Sep 2026 quarter, as filed."
+  },
+  {
+   "kind": "table",
+   "title": "The four largest private sector banks",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Company",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "cap",
+     "label": "Market value",
+     "type": "money",
+     "priority": 2
+    },
+    {
+     "key": "np",
+     "label": "Net profit",
+     "type": "money",
+     "priority": 1
+    },
+    {
+     "key": "npg",
+     "label": "Change on a year earlier",
+     "type": "percent",
+     "priority": 1
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Alpha (made up)"
+      },
+      "cap": {
+       "cell": "alpha.cap"
+      },
+      "np": {
+       "cell": "alpha.np"
+      },
+      "npg": {
+       "cell": "alpha.npg"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Beta (made up)"
+      },
+      "cap": {
+       "cell": "beta.cap"
+      },
+      "np": {
+       "cell": "beta.np"
+      },
+      "npg": {
+       "cell": "beta.npg"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Delta (made up)"
+      },
+      "cap": {
+       "cell": "delta.cap"
+      },
+      "np": {
+       "blank": "not read yet"
+      },
+      "npg": {
+       "blank": "not read yet"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Gamma (made up)"
+      },
+      "cap": {
+       "cell": "gamma.cap"
+      },
+      "np": {
+       "cell": "gamma.np"
+      },
+      "npg": {
+       "cell": "gamma.npg"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "chart",
+   "form": "bar",
+   "title": "Net profit, Sep 2026 quarter",
+   "unit": "inr_cr",
+   "x": [
+    "Alpha (made up)",
+    "Beta (made up)",
+    "Gamma (made up)"
+   ],
+   "series": [
+    {
+     "name": "Net profit",
+     "values": [
+      1100.0,
+      1200.0,
+      950.0
+     ]
+    }
+   ],
+   "source": "s1",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "What stands out",
+   "items": [
+    {
+     "claim": "Alpha (made up) is the largest by market value, but Beta (made up) earns more.",
+     "meaning": "Net profit was {alpha.np} at Alpha (made up). A market value also holds what buyers expect of later years."
+    },
+    {
+     "claim": "The order is by market value.",
+     "meaning": "That is what all of a company's shares are worth at the present price. It says how large each company is on the stock market, not how good its results were."
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "nothold",
+   "text": "FinLit hasn't read Delta (made up)'s figures for this quarter yet, so the lines above leave it out. The results filing on the exchange has them once declared."
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit results page, Sep 2026 quarter",
+     "link": "/results/quarter"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "How were Alpha (made up)'s latest results?"
+    },
+    {
+     "text": "How were Beta (made up)'s latest results?"
+    },
+    {
+     "text": "Compare Alpha (made up) and Beta (made up)"
+    }
+   ]
+  }
+ ],
+ "links": {
+  "Alpha (made up)": "/stocks/ALPHA",
+  "Beta (made up)": "/stocks/BETA",
+  "Delta (made up)": "/stocks/DELTA",
+  "Gamma (made up)": "/stocks/GAMMA"
+ }
+}

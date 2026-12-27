@@ -1,0 +1,656 @@
+{
+ "BAJFINANCE": {
+  "latest": {
+   "pb": {
+    "period": "As of 24 Dec 2026",
+    "unit": "x",
+    "value": 5.41
+   },
+   "pe": {
+    "basis": "Consolidated, last 4 quarters, attributable profit",
+    "period": "TTM",
+    "unit": "x",
+    "value": 30.74
+   },
+   "profit_cagr_5y": {
+    "period": "5Y",
+    "unit": "%",
+    "value": 33.89
+   },
+   "revenue_cagr_5y": {
+    "period": "5Y",
+    "unit": "%",
+    "value": 25.18
+   },
+   "roa": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 3.39
+   },
+   "roce": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 10.77
+   },
+   "roe": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 17.61
+   }
+  },
+  "meta": {
+   "generatedAt": "2026-12-26T22:54:56+00:00",
+   "statement": "consolidated",
+   "symbol": "BAJFINANCE"
+  },
+  "notes": []
+ },
+ "HDFCBANK": {
+  "latest": {
+   "pb": {
+    "period": "As of 24 Dec 2026",
+    "unit": "x",
+    "value": 2.2
+   },
+   "pe": {
+    "basis": "Consolidated, last 4 quarters, attributable profit",
+    "period": "TTM",
+    "unit": "x",
+    "value": 16.58
+   },
+   "profit_cagr_5y": {
+    "period": "5Y",
+    "unit": "%",
+    "value": 19.02
+   },
+   "revenue_cagr_5y": {
+    "period": "5Y",
+    "unit": "%",
+    "value": 22.08
+   },
+   "roa": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 1.55
+   },
+   "roe": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 13.27
+   }
+  },
+  "meta": {
+   "generatedAt": "2026-12-26T22:55:02+00:00",
+   "statement": "consolidated",
+   "symbol": "HDFCBANK"
+  },
+  "notes": []
+ },
+ "IDEA": {
+  "latest": {
+   "interest_coverage": {
+    "period": "TTM",
+    "unit": "x",
+    "value": 2.74
+   },
+   "pe": {
+    "basis": "Consolidated, last 4 quarters, attributable profit",
+    "period": "TTM",
+    "unit": "x",
+    "value": 3.18
+   },
+   "revenue_cagr_5y": {
+    "period": "5Y",
+    "unit": "%",
+    "value": 1.36
+   },
+   "roa": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 18.72
+   },
+   "roce": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 38.47
+   }
+  },
+  "meta": {
+   "generatedAt": "2026-12-24T00:39:07+00:00",
+   "statement": "consolidated",
+   "symbol": "IDEA"
+  },
+  "notes": []
+ },
+ "ITC": {
+  "latest": {
+   "debt_to_equity": {
+    "period": "TTM",
+    "unit": "x",
+    "value": 0.0
+   },
+   "interest_coverage": {
+    "period": "TTM",
+    "unit": "x",
+    "value": 198.77
+   },
+   "pb": {
+    "period": "As of 24 Dec 2026",
+    "unit": "x",
+    "value": 5.19
+   },
+   "pe": {
+    "basis": "Consolidated, last 4 quarters, attributable profit",
+    "period": "TTM",
+    "unit": "x",
+    "value": 19.61
+   },
+   "profit_cagr_5y": {
+    "period": "5Y",
+    "unit": "%",
+    "value": 9.47
+   },
+   "revenue_cagr_5y": {
+    "period": "5Y",
+    "unit": "%",
+    "value": 11.09
+   },
+   "roa": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 19.6
+   },
+   "roce": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 33.01
+   },
+   "roe": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 26.44
+   }
+  },
+  "meta": {
+   "generatedAt": "2026-12-26T05:13:02+00:00",
+   "statement": "consolidated",
+   "symbol": "ITC"
+  },
+  "notes": [
+   "Profit from discontinued operations is excluded from return on equity, return on assets, net margin and P/E for FY25 (a one-off such as a demerger gain does not repeat). The reported net profit is unchanged in the statements."
+  ]
+ },
+ "MARUTI": {
+  "latest": {
+   "debt_to_equity": {
+    "period": "TTM",
+    "unit": "x",
+    "value": 0.0
+   },
+   "interest_coverage": {
+    "period": "TTM",
+    "unit": "x",
+    "value": 65.49
+   },
+   "pb": {
+    "period": "As of 24 Dec 2026",
+    "unit": "x",
+    "value": 3.81
+   },
+   "pe": {
+    "basis": "Consolidated, last 4 quarters, attributable profit",
+    "period": "TTM",
+    "unit": "x",
+    "value": 30.89
+   },
+   "profit_cagr_5y": {
+    "period": "5Y",
+    "unit": "%",
+    "value": 27.31
+   },
+   "revenue_cagr_5y": {
+    "period": "5Y",
+    "unit": "%",
+    "value": 21.1
+   },
+   "roa": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 8.69
+   },
+   "roce": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 15.21
+   },
+   "roe": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 12.34
+   }
+  },
+  "meta": {
+   "generatedAt": "2026-12-26T04:04:44+00:00",
+   "statement": "consolidated",
+   "symbol": "MARUTI"
+  },
+  "notes": []
+ },
+ "RELIANCE": {
+  "latest": {
+   "debt_to_equity": {
+    "period": "TTM",
+    "unit": "x",
+    "value": 0.41
+   },
+   "interest_coverage": {
+    "period": "TTM",
+    "unit": "x",
+    "value": 5.2
+   },
+   "pb": {
+    "period": "As of 24 Dec 2026",
+    "unit": "x",
+    "value": 1.76
+   },
+   "pe": {
+    "basis": "Consolidated, last 4 quarters, attributable profit",
+    "period": "TTM",
+    "unit": "x",
+    "value": 20.24
+   },
+   "profit_cagr_5y": {
+    "period": "5Y",
+    "unit": "%",
+    "value": 10.46
+   },
+   "revenue_cagr_5y": {
+    "period": "5Y",
+    "unit": "%",
+    "value": 17.21
+   },
+   "roa": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 3.61
+   },
+   "roce": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 9.1
+   },
+   "roe": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 8.69
+   }
+  },
+  "meta": {
+   "generatedAt": "2026-12-25T22:58:35+00:00",
+   "statement": "consolidated",
+   "symbol": "RELIANCE"
+  },
+  "notes": []
+ },
+ "TMPV": {
+  "latest": {
+   "debt_to_equity": {
+    "period": "TTM",
+    "unit": "x",
+    "value": 0.76
+   },
+   "interest_coverage": {
+    "period": "TTM",
+    "unit": "x",
+    "value": 0.17
+   },
+   "pb": {
+    "period": "As of 24 Dec 2026",
+    "unit": "x",
+    "value": 0.87
+   },
+   "revenue_cagr_5y": {
+    "period": "5Y",
+    "unit": "%",
+    "value": 6.08
+   },
+   "roa": {
+    "period": "TTM",
+    "unit": "%",
+    "value": -0.43
+   },
+   "roce": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 0.21
+   },
+   "roe": {
+    "period": "TTM",
+    "unit": "%",
+    "value": -1.46
+   }
+  },
+  "meta": {
+   "generatedAt": "2026-12-26T06:44:02+00:00",
+   "statement": "consolidated",
+   "symbol": "TMPV"
+  },
+  "notes": [
+   "Profit from discontinued operations is excluded from return on equity, return on assets, net margin and P/E for FY25, FY26 (a one-off such as a demerger gain does not repeat). The reported net profit is unchanged in the statements."
+  ]
+ },
+ "TMCV": {
+  "latest": {
+   "dividend_payout": {
+    "value": 48.6,
+    "period": "FY26",
+    "rule": "override",
+    "label": "Dividend payout",
+    "unit": "%",
+    "better": null,
+    "group": "shareholder"
+   },
+   "interest_coverage": {
+    "value": 6.14,
+    "period": "TTM",
+    "rule": "finedge",
+    "label": "Interest coverage",
+    "unit": "x",
+    "better": "higher",
+    "group": "liquidity"
+   },
+   "roe": {
+    "value": 23.79,
+    "period": "TTM",
+    "rule": "finedge",
+    "label": "ROE",
+    "unit": "%",
+    "better": "higher",
+    "group": "returns"
+   },
+   "gross_margin": {
+    "value": 33.24,
+    "period": "TTM",
+    "rule": "finedge",
+    "label": "Gross margin",
+    "unit": "%",
+    "better": "higher",
+    "group": "margins"
+   },
+   "ebit_margin": {
+    "value": 6.32,
+    "period": "TTM",
+    "rule": "finedge",
+    "label": "EBIT margin",
+    "unit": "%",
+    "better": "higher",
+    "group": "margins"
+   },
+   "ebitda_margin": {
+    "value": 8.61,
+    "period": "TTM",
+    "rule": "finedge",
+    "label": "EBITDA margin",
+    "unit": "%",
+    "better": "higher",
+    "group": "margins"
+   },
+   "current_ratio": {
+    "value": 0.76,
+    "period": "TTM",
+    "rule": "finedge",
+    "label": "Current ratio",
+    "unit": "x",
+    "better": "higher",
+    "group": "liquidity"
+   },
+   "debt_to_equity": {
+    "value": 0.38,
+    "period": "TTM",
+    "rule": "finedge",
+    "label": "Debt / equity",
+    "unit": "x",
+    "better": "lower",
+    "group": "leverage"
+   },
+   "cash_conversion_cycle": {
+    "value": -54.0,
+    "period": "TTM",
+    "rule": "finedge",
+    "label": "Cash conversion cycle",
+    "unit": "days",
+    "better": "lower",
+    "group": "efficiency"
+   },
+   "rota": {
+    "value": 6.3,
+    "period": "TTM",
+    "rule": "finedge",
+    "label": "Return on tangible assets",
+    "unit": "%",
+    "better": "higher",
+    "group": "returns"
+   },
+   "net_margin": {
+    "value": 3.57,
+    "period": "TTM",
+    "rule": "finedge",
+    "label": "Net margin",
+    "unit": "%",
+    "better": "higher",
+    "group": "margins"
+   },
+   "debt_to_assets": {
+    "value": 0.09,
+    "period": "TTM",
+    "rule": "finedge",
+    "label": "Debt / assets",
+    "unit": "x",
+    "better": "lower",
+    "group": "leverage"
+   },
+   "roce": {
+    "value": 24.73,
+    "period": "TTM",
+    "rule": "finedge",
+    "label": "ROCE",
+    "unit": "%",
+    "better": "higher",
+    "group": "returns"
+   },
+   "effective_tax_rate": {
+    "value": 36.34,
+    "period": "TTM",
+    "rule": "finedge",
+    "label": "Effective tax rate",
+    "unit": "%",
+    "better": null,
+    "group": "margins"
+   },
+   "asset_turnover": {
+    "value": 1.62,
+    "period": "TTM",
+    "rule": "finedge",
+    "label": "Asset turnover",
+    "unit": "x",
+    "better": "higher",
+    "group": "efficiency"
+   },
+   "roa": {
+    "value": 5.79,
+    "period": "TTM",
+    "rule": "finedge",
+    "label": "ROA",
+    "unit": "%",
+    "better": "higher",
+    "group": "returns"
+   },
+   "pretax_margin": {
+    "value": 5.29,
+    "period": "TTM",
+    "rule": "finedge",
+    "label": "Pre-tax margin",
+    "unit": "%",
+    "better": "higher",
+    "group": "margins"
+   },
+   "operating_margin": {
+    "value": 8.0,
+    "period": "TTM",
+    "rule": "finedge",
+    "label": "Operating margin",
+    "unit": "%",
+    "better": "higher",
+    "group": "margins"
+   },
+   "pe": {
+    "value": 23.38,
+    "period": "TTM",
+    "rule": "override",
+    "note": "FinLit's P/E: market cap Rs 147,643 Cr divided by the last four quarters' net profit attributable to shareholders (Rs 6,315 Cr), the same basis as FinLit's industry reports and screener.",
+    "label": "P/E",
+    "unit": "x",
+    "better": "lower",
+    "group": "valuation",
+    "basis": "Consolidated, last 4 quarters, attributable profit"
+   },
+   "pb": {
+    "value": 9.66,
+    "period": "As of 24 Dec 2026",
+    "rule": "finedge",
+    "label": "P/B",
+    "unit": "x",
+    "better": "lower",
+    "group": "valuation"
+   },
+   "ps": {
+    "value": 1.55,
+    "period": "As of 24 Dec 2026",
+    "rule": "finedge",
+    "label": "P/S",
+    "unit": "x",
+    "better": "lower",
+    "group": "valuation"
+   },
+   "pfcf": {
+    "value": 45.3,
+    "period": "As of 24 Dec 2026",
+    "rule": "finedge",
+    "label": "P/FCF",
+    "unit": "x",
+    "better": "lower",
+    "group": "valuation"
+   },
+   "market_cap": {
+    "value": 147643.02,
+    "period": "Today",
+    "rule": "finedge",
+    "label": "Market cap",
+    "unit": "Cr",
+    "better": null,
+    "group": "valuation"
+   },
+   "opm": {
+    "value": 9.08,
+    "period": "FY26",
+    "rule": "fallback",
+    "label": "Operating margin (statements)",
+    "unit": "%",
+    "better": "higher",
+    "group": "margins"
+   },
+   "npm": {
+    "value": 3.61,
+    "period": "FY26",
+    "rule": "fallback",
+    "label": "Net margin (statements)",
+    "unit": "%",
+    "better": "higher",
+    "group": "margins"
+   },
+   "sales_growth_latest": {
+    "value": 41.9,
+    "period": "FY26",
+    "rule": "fallback",
+    "label": "Sales growth (latest year)",
+    "unit": "%",
+    "better": "higher",
+    "group": "growth"
+   },
+   "profit_growth_latest": {
+    "value": -5.16,
+    "period": "FY26",
+    "rule": "fallback",
+    "label": "Profit growth (latest year)",
+    "unit": "%",
+    "better": "higher",
+    "group": "growth"
+   },
+   "dividend_yield": {
+    "value": 1.0,
+    "period": "TTM",
+    "rule": "fallback",
+    "note": "FinEdge sends no dividend yield; worked out by FinLit as the dividends FinEdge lists for the last 12 months divided by the price.",
+    "label": "Dividend yield",
+    "unit": "%",
+    "better": "higher",
+    "group": "shareholder"
+   },
+   "cfo_to_pat": {
+    "value": 494.42,
+    "period": "FY26",
+    "rule": "fallback",
+    "label": "Cash conversion (CFO/PAT)",
+    "unit": "%",
+    "better": "higher",
+    "group": "quality"
+   },
+   "exceptional_share": {
+    "value": -31.8,
+    "period": "Latest",
+    "rule": "fallback",
+    "label": "One-off items / pre-tax profit",
+    "unit": "%",
+    "better": "lower",
+    "group": "quality"
+   },
+   "sales_cagr": {
+    "value": 41.9,
+    "period": "1Y",
+    "rule": "fallback",
+    "label": "Sales CAGR",
+    "unit": "%",
+    "better": "higher",
+    "group": "growth"
+   },
+   "profit_cagr": {
+    "value": -5.16,
+    "period": "1Y",
+    "rule": "fallback",
+    "label": "Profit CAGR",
+    "unit": "%",
+    "better": "higher",
+    "group": "growth"
+   },
+   "ev_ebitda": {
+    "value": 13.3,
+    "period": "TTM",
+    "rule": "fallback",
+    "note": "FinEdge sends no EV/EBITDA; worked out by FinLit as (market cap + borrowings - cash) divided by FinEdge's trailing-twelve-month EBITDA.",
+    "label": "EV/EBITDA",
+    "unit": "x",
+    "better": "lower",
+    "group": "valuation"
+   }
+  },
+  "meta": {
+   "symbol": "TMCV",
+   "statement": "consolidated",
+   "generatedAt": "2026-12-26T16:18:20+00:00",
+   "version": 6,
+   "lenderOp": 1,
+   "lenderRule": 2
+  },
+  "notes": []
+ }
+}

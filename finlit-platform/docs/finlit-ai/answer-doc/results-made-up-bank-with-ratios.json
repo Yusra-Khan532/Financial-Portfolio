@@ -1,0 +1,461 @@
+{
+ "v": 1,
+ "type": "results",
+ "subject": {
+  "kind": "company",
+  "id": "SAHYBANK",
+  "name": "Sahyadri Bank"
+ },
+ "private": false,
+ "cells": {
+  "rev.now": {
+   "value": 970.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹970 crore",
+   "short": "970"
+  },
+  "rev.then": {
+   "value": 1000.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹1,000 crore",
+   "short": "1,000"
+  },
+  "rev.chg": {
+   "value": -3.0,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "−3.0%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "rev.now",
+     "rev.then"
+    ]
+   }
+  },
+  "np.now": {
+   "value": 300.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹300 crore",
+   "short": "300"
+  },
+  "np.then": {
+   "value": 365.85,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹366 crore",
+   "short": "366"
+  },
+  "np.chg": {
+   "value": -18.0,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "−18.0%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "np.now",
+     "np.then"
+    ]
+   }
+  },
+  "nim.now": {
+   "value": 3.1,
+   "unit": "pct2",
+   "period": "Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "3.10%"
+  },
+  "nim.then": {
+   "value": 3.42,
+   "unit": "pct2",
+   "period": "Sep 2025",
+   "basis": null,
+   "source": "s2",
+   "display": "3.42%"
+  },
+  "nim.chg": {
+   "value": -0.32,
+   "unit": "pp2",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": null,
+   "source": "s2",
+   "signed": true,
+   "display": "−0.32 percentage points",
+   "derived": {
+    "formula": "this quarter's figure less the other quarter's",
+    "op": "difference",
+    "inputs": [
+     "nim.now",
+     "nim.then"
+    ]
+   }
+  },
+  "casa.now": {
+   "value": 38.0,
+   "unit": "pct2",
+   "period": "Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "38.00%"
+  },
+  "np.by": {
+   "value": 18.0,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "18.0%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "np.chg"
+    ]
+   }
+  },
+  "np.prev": {
+   "value": 320.0,
+   "unit": "inr_cr",
+   "period": "Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹320 crore",
+   "short": "320"
+  },
+  "np.qchg": {
+   "value": -6.2,
+   "unit": "pct",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "−6.2%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "np.now",
+     "np.prev"
+    ]
+   }
+  },
+  "np.qby": {
+   "value": 6.2,
+   "unit": "pct",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "6.2%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "np.qchg"
+    ]
+   }
+  },
+  "nim.by": {
+   "value": 0.32,
+   "unit": "pp2",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": null,
+   "source": "s2",
+   "display": "0.32 percentage points",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "nim.chg"
+    ]
+   }
+  },
+  "rev.by": {
+   "value": 3.0,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "3.0%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "rev.chg"
+    ]
+   }
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Sahyadri Bank's net profit fell {np.by} to {np.now} in the Sep 2026 quarter. Net interest margin fell by {nim.by} to {nim.now}: it kept less of each rupee it lent.",
+   "sources": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "Sahyadri Bank, quarter ended 30 Sep 2026, against the quarter ended 30 Sep 2025 (a year earlier); consolidated."
+  },
+  {
+   "kind": "table",
+   "title": "The Sep 2026 quarter against a year earlier",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Measure",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "now",
+     "label": "Sep 2026",
+     "type": "number",
+     "priority": 1,
+     "unit": "₹ crore"
+    },
+    {
+     "key": "then",
+     "label": "Sep 2025",
+     "type": "number",
+     "priority": 4,
+     "unit": "₹ crore"
+    },
+    {
+     "key": "chg",
+     "label": "Change",
+     "type": "number",
+     "priority": 2
+    },
+    {
+     "key": "means",
+     "label": "What it means",
+     "type": "text",
+     "priority": 3
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Interest earned"
+      },
+      "now": {
+       "cell": "rev.now"
+      },
+      "then": {
+       "cell": "rev.then"
+      },
+      "chg": {
+       "cell": "rev.chg"
+      },
+      "means": {
+       "text": "Interest from loans and investments, before paying depositors."
+      }
+     }
+    },
+    {
+     "good": "up",
+     "cells": {
+      "name": {
+       "text": "Net profit"
+      },
+      "now": {
+       "cell": "np.now"
+      },
+      "then": {
+       "cell": "np.then"
+      },
+      "chg": {
+       "cell": "np.chg"
+      },
+      "means": {
+       "text": "What is left for shareholders."
+      }
+     }
+    },
+    {
+     "good": "up",
+     "cells": {
+      "name": {
+       "text": "Net interest margin"
+      },
+      "now": {
+       "cell": "nim.now"
+      },
+      "then": {
+       "cell": "nim.then"
+      },
+      "chg": {
+       "cell": "nim.chg"
+      },
+      "means": {
+       "text": "Net interest income as a share of average interest-earning assets."
+      }
+     }
+    },
+    {
+     "good": "up",
+     "cells": {
+      "name": {
+       "text": "CASA ratio"
+      },
+      "now": {
+       "cell": "casa.now"
+      },
+      "then": {
+       "blank": "not held"
+      },
+      "chg": {
+       "blank": "not held"
+      },
+      "means": {
+       "text": "Current and savings account deposits as a share of total deposits."
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "kind": "twosides",
+   "left": {
+    "title": "What went well",
+    "points": [],
+    "emptyWhy": "Nothing stood out as better than a year earlier."
+   },
+   "right": {
+    "title": "What did not",
+    "points": [
+     "Net interest margin fell: it kept less of each rupee it lent. It fell by {nim.by} to {nim.now}, while interest earned fell {rev.by}.",
+     "Profit fell on the year and on the quarter. It was {np.by} lower than a year earlier and {np.qby} lower than in the Jun 2026 quarter."
+    ]
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "kind": "chart",
+   "title": "Net profit was the lowest of the three quarters shown",
+   "form": "bar",
+   "unit": "inr_cr",
+   "x": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "series": [
+    {
+     "name": "Net profit",
+     "values": [
+      365.85,
+      null,
+      null,
+      320.0,
+      300.0
+     ],
+     "loss": true
+    }
+   ],
+   "source": "s1",
+   "marks": [
+    0,
+    4
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "howtoread",
+   "title": "How to read a bank's results",
+   "text": "A bank pays for money and lends it out at a higher rate, so read net interest income first. Then look at bad loans, and only then at profit. Profit can look good for a while even when loans are going bad.",
+   "source": "s3",
+   "sources": [
+    "s3"
+   ]
+  },
+  {
+   "kind": "watch",
+   "title": "What to watch next",
+   "items": [
+    {
+     "measure": "Net interest margin in the next results.",
+     "why": "It stood at {nim.now} this quarter."
+    },
+    {
+     "measure": "Bad loans (gross NPA) in the results filing."
+    }
+   ],
+   "sources": [
+    "s2"
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit company report, quarterly results, quarter ended 30 Sep 2026",
+     "link": "/stocks/SAHYBANK#financials"
+    },
+    {
+     "id": "s2",
+     "name": "Investor presentation",
+     "date": "2026-10-22",
+     "page": 8,
+     "link": "/stocks/SAHYBANK#financials"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit Glossary: Net interest income",
+     "link": "/glossary/net-interest-income-and-nim"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "How has Sahyadri Bank's net profit changed over five years?"
+    },
+    {
+     "text": "How is Sahyadri Bank valued against its own history?"
+    }
+   ]
+  }
+ ]
+}

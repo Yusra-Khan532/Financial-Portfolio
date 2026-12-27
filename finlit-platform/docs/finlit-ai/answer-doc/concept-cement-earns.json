@@ -1,0 +1,213 @@
+{
+ "v": 1,
+ "type": "concept",
+ "subject": {
+  "kind": "concept",
+  "id": "earns-cement",
+  "name": "Cement and cement products"
+ },
+ "private": false,
+ "cells": {
+  "real.0": {
+   "value": "13.8%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "13.8%"
+  },
+  "real.1": {
+   "value": "35.94 Mt",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "35.94 Mt"
+  },
+  "real.2": {
+   "value": "71%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "71%"
+  },
+  "real.3": {
+   "value": "66%",
+   "unit": "text",
+   "period": "the earlier figure beside Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "66%"
+  },
+  "real.4": {
+   "value": "₹974",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "₹974"
+  },
+  "real.5": {
+   "value": "₹60",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "₹60"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "A cement company sells tonnes: what it earns on each one is the price it gets less what it costs to make and deliver. Fuel, power and freight are the large costs, so they decide most of it."
+  },
+  {
+   "kind": "scope",
+   "text": "The real case is UltraTech Cement's newest quarter in FinLit's report."
+  },
+  {
+   "kind": "definition",
+   "term": "Profit per tonne",
+   "text": "Profit per tonne is the operating profit on each tonne sold, before interest, depreciation and tax. Filings call it EBITDA per tonne, and the price per tonne realisation.",
+   "source": "s1",
+   "formula": "Profit per tonne = price per tonne − cost per tonne",
+   "example": "A maker gets ₹5,000 for a tonne. Fuel and power take ₹1,400, freight ₹1,200, raw materials ₹800, staff and the rest ₹800: ₹4,200 in all. Profit per tonne = ₹5,000 − ₹4,200 = ₹800.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "What moves each part",
+   "columns": [
+    {
+     "key": "part",
+     "label": "Part",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "is",
+     "label": "What it is",
+     "type": "text",
+     "priority": 2
+    },
+    {
+     "key": "moves",
+     "label": "What moves it",
+     "type": "text",
+     "priority": 3
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "part": {
+       "text": "Price"
+      },
+      "is": {
+       "text": "It is set region by region, as cement is costly to move."
+      },
+      "moves": {
+       "text": "Rises when a region's plants run close to full; softens when new plants open faster than demand."
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "part": {
+       "text": "Fuel and power"
+      },
+      "is": {
+       "text": "The kiln needs a great deal of heat."
+      },
+      "moves": {
+       "text": "Coal, pet coke and power prices, and power made from the kiln's own waste heat."
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "part": {
+       "text": "Freight"
+      },
+      "is": {
+       "text": "Bags go by road or rail to the market."
+      },
+      "moves": {
+       "text": "Distance from plant to buyer, and diesel."
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "part": {
+       "text": "Raw materials"
+      },
+      "is": {
+       "text": "Limestone is mostly the maker's own; fly ash and slag are bought."
+      },
+      "moves": {
+       "text": "How much fly ash or slag is ground in with the clinker."
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "part": {
+       "text": "Staff, upkeep and the rest"
+      },
+      "is": {
+       "text": "Much of it is paid whether the plant runs or not."
+      },
+      "moves": {
+       "text": "How full the plants run: the same cost over more tonnes is less on each."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "howtoread",
+   "title": "A real case: UltraTech Cement, Jul–Sep 2026",
+   "text": "Domestic grey cement volumes rose {real.0} to {real.1}, capacity use was {real.2} against {real.3}, and EBITDA per tonne {real.4} (+{real.5}).",
+   "source": "s2",
+   "sources": [
+    "s2"
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit Learn: Cement and cement products",
+     "link": "/learn/sectors/construction-materials/cement-cement-products"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit Learn: Cement & Cement Products, company snapshots",
+     "date": "2026-12-17",
+     "link": "/learn/sectors/construction-materials/cement-cement-products?view=full"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "How did UltraTech Cement's latest quarter go?"
+    },
+    {
+     "text": "What moves cement prices in India?"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,395 @@
+"""What FinLit's own industry reports say about one company (the coordinator, 27 Dec 2026): what it does in one line, and whole sentences about it
+from the report's company snapshots, results, margins, balance sheet, risks and what to watch, each with its report, section, date and link.
+
+    company_words(symbol, levels) -> {"does": {...} | None, "said": [{text, section, title, report, date, link, quarters, live}]}
+
+Rules: a sentence is the report's own, whole, and about this company alone (its snapshot, or a sentence that opens with its name and links no other
+company); one that holds a figure that moves with the share price (class "lv") is left out, as the written value is of the day the report was written;
+"does" may lose a tail about value ("..., and is worth ..."), never a word of what it says before it; a held section is never read, and a section is
+read only at the access levels the member's plan opens (learn/search.access_levels; the snapshots are "paid"), so nobody is told what their plan
+does not show. The reports are read one at a time when a company is asked for; only the list of which report covers which company is kept.
+Pure over the report files: tested (tests/test_company_words.py)."""
+from __future__ import annotations
+
+import html
+import re
+from functools import lru_cache
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+from ..learn import pack
+from . import answerdoc as D
+
+SECTIONS = ("cos", "quarter", "profit", "bs", "money", "drivers", "policy", "risk", "watch")
+_H3 = re.compile(r"<h3[^>]*>(.*?)</h3>(.*?)(?=<h3|\Z)", re.S)
+_LINK = re.compile(r'<a [^>]*href="/stocks/([^"#?]+)[^"]*"[^>]*>(.*?)</a>', re.S)
+_LIVE = re.compile(r'<span class="lv"[^>]*>(.*?)</span>', re.S)
+_OPEN = re.compile(r"^\s*(?:Open (?:the|its)|Its company report|See (?:the|its)|Full figures)\b.{0,90}\breport\b", re.I)
+_LABEL = re.compile(r"^(?:What it (?:does|is|makes|sells)|The business|Business)\s*[.:]\s*", re.I)
+_ENDS = re.compile(r"(?<!\bLtd)(?<!\bCo)(?<!\bInc)(?<!\bNo)(?<!\bRs)(?<!\bSt)(?<!\bDr)(?<!\bMr)(?<!\bvs)(?<=[.!?])\s+(?=[A-Z\u20b9\u201c0-9])")
+_QUARTER = re.compile(r"\b(Jan|Apr|Jul|Oct)[\u2013-](Mar|Jun|Sep|Dec) (20\d\d)\b")
+# where a line about the business turns to its value, its size or its source
+_TAIL = re.compile(r"(?:[,;]\s*|\s+)(?:and\s+)?(?:it\s+)?(?:(?:is|was|are)\s+)?worth\b.*$|[,;]?\s*(?:as|by|in|from) (?:FinLit's|the) (?:report|Quick view)\b[^,;]*|"
+                   r"[,;]\s*(?:and\s+)?(?:it is\s+)?the (?:sub-industry|sector|industry|group|macro sector)'s (?:\w+[ -]){0,3}(?:largest|biggest|smallest)\b.*$|"
+                   r"[,;]?\s*(?:and (?:is )?)?(?:the|one of the|one of \w+) [^,;]{0,60}\b(?:here|of the (?:group|sector|sub-industry|industry))\b.*$|"
+                   r"[,;]?\s*\(?(?:as|by|in|from)? ?the (?:team's|pack's) [\w' ]+\)?|\s*\((?:company website|annual report[^)]*)\)|"
+                   r"[,;]?\s*and is (?:the|India's) \w+(?: \w+)? company by value.*$|[,;]?\s*FinLit's [\w ]*(?:report|pack|review) (?:says|notes|states)|"
+                   r"[,;]?\s*(?:the Quick view (?:states|says|notes)|FinLit's (?:report|Quick view)(?: of [\w ]+)? (?:states|says))\b", re.I)
+_NOT_BUSINESS = re.compile(r"\b(?:FinLit|sources?|here|classif\w+|this group|the (?:group|sector|macro sector)\b(?! of)|sub-industry|lost money|small company|revenue|sales (?:rose|fell|grew)|profit|loss(?:es)?|margins?|shares? (?:rose|fell|moved)|market value|worth|snapshot|quarters?|yearly|"
+                           r"do(?:es)? not|not describe|Quick view|P/E|NSE class\w*)\b", re.I)
+_BUSINESS = re.compile(r"\b(?:mak(?:e|es|er|ers|ing)|sell(?:s|er|ing)?|produc\w+|manufactur\w+|provid\w+|suppl\w+|runs?|running|operat\w+|build\w*|own(?:s|er|ing)?|publish\w*|lend\w*|insur\w+|"
+                       r"bank\w*|trad(?:es|er|ing)|distribut\w+|develop\w*|design\w*|offers?|mines?|miner|mining|refin\w+|generat\w+|transmi\w+|invest\w*|holds?|holding|manag\w+|retail\w*|chain|"
+                       r"brands?|service\w*|arm|hotels?|hospitals?|hospital|platform|exchange|broker\w*|carr(?:y|ies)|ships?|shipping|yard|agency|contractor|software|exports?|import\w*|process\w*|"
+                       r"spins?|weaves?|grows?|earns?|rents?|leas\w+|constructs?|explor\w+|drills?|teach\w*|trains?|school\w*|restaurants?|airline|port|ports|utility|dealer|packag\w+|assembl\w+|"
+                       r"describes itself|calls itself|unit|subsidiary)\b", re.I)
+_PRAISE = re.compile(r"\b(?:leading|best|premier|renowned|world.class|finest|trusted)\b", re.I)
+
+
+def _flat(body: str) -> str:
+    """Words without tags; a live figure keeps its place as a mark, so its sentence is known."""
+    text = re.sub(r"<table.*?</table>", " ", body, flags=re.S)
+    text = _LIVE.sub(lambda m: "\u27e6" + m.group(1) + "\u27e7", text)
+    text = re.sub(r"</(?:p|li|h\d|div|dt|dd)>", "\n", text)
+    return html.unescape(re.sub(r"<[^>]+>", "", text))
+
+
+def _split(text: str) -> List[str]:
+    out = []
+    for para in text.split("\n"):
+        out += [s.strip() for s in _ENDS.split(" ".join(para.split())) if s.strip()]
+    return out
+
+
+def _symbol(raw: str) -> str:
+    return html.unescape(raw).upper().rstrip(",.;:)")
+
+
+def _snapshots(body: str) -> List[Tuple[str, str, str]]:
+    """(symbol, name, the snapshot's own HTML) for each company of the "cos" section: the company its heading links, else the one its last "open
+    the company report" link and its live figures name."""
+    out = []
+    for head, text in _H3.findall(body):
+        name = html.unescape(re.sub(r"<[^>]+>", "", head)).split(" \u00b7 ")[0].strip()
+        name = re.sub(r"^\d{1,3}\. ", "", re.sub(r"\s*\((?!India\b)[^)]*\)$", "", name))
+        m = _LINK.search(head)
+        links = [(s, t) for s, t in _LINK.findall(text)]
+        opens = {_symbol(s) for s, t in links if "report" in t.lower()}
+        live = {_symbol(s) for s in re.findall(r'data-lv="c:([^":]+):', text)}
+        # with no link in the heading, everything that names a company must name the same one: a part about several is nobody's snapshot
+        only = opens | live
+        sym = _symbol(m.group(1)) if m else next(iter(only)) if len(only) == 1 else ""
+        if sym and name and not re.match(r"(?:The (?:next|other|rest|water|largest|smaller|unlisted)|Unlisted|Other|Beyond)\b", name) and " in more detail" not in name:
+            out.append((sym, name, text))
+    return out
+
+
+@lru_cache(maxsize=1)
+def _seed_index() -> Dict[str, Tuple[str, ...]]:
+    out: Dict[str, List[str]] = {}
+    for doc_id, path in pack._deep_files().items():
+        for sym in _linked(path.read_text(encoding="utf-8")):
+            out.setdefault(sym, []).append(doc_id)
+    return {k: tuple(v) for k, v in out.items()}
+
+
+def _linked(raw: str) -> set:
+    return {_symbol(s) for s in re.findall(r"/stocks/([^\"'\\\s<>?#/]+)", raw)}
+
+
+@lru_cache(maxsize=4)
+def _laid_index(digest: str) -> Dict[str, Tuple[str, ...]]:
+    """The same for the reports the nightly run has published over the repo's, by their digest."""
+    out: Dict[str, List[str]] = {}
+    for doc_id, d in pack.OVERLAY.items():
+        for sym in _linked(" ".join(str(s.get("body_html") or "") for s in d.get("sections") or [])):
+            out.setdefault(sym, []).append(doc_id)
+    return {k: tuple(v) for k, v in out.items()}
+
+
+_LEVEL = {"A-B": 0, "A-I": 1, "A-S": 2, "A-M": 3}
+
+
+def reports_of(symbol: str) -> List[str]:
+    """The reports that link this company, the narrowest group first."""
+    held = set(_seed_index().get(symbol, ())) | set(_laid_index(pack.overlay_digest()).get(symbol, ()))
+    return sorted(held, key=lambda i: (_LEVEL.get(i[:3], 9), i))
+
+
+def business_line(text: str, name: str) -> str:
+    """What the company does, from the opening of its snapshot: "A maker of plywood, worth ..." becomes "Century Plyboards is a maker of plywood.";
+    '' when the opening does not say, or says it with a figure or in praise."""
+    for s in _split(text)[:2]:
+        said = re.sub(r",? worth \u20b9\u27e6[^\u27e7]*\u27e7 Cr, (?=(?:is|was|makes|sells|runs|provides)\b)", " ", _LABEL.sub("", s))
+        said = re.sub(r" and (?:a (?:third|quarter|half)|the largest company)[^,;.]*\b(?:group|sector)\b[^,;.]*,", ",", said)
+        said = _TAIL.sub("", said).strip(" ,;.")
+        if not said or "\u27e6" in said or _NOT_BUSINESS.search(said) or _PRAISE.search(said) or _QUARTER.search(said) or D.typed_figure(said) or not _BUSINESS.search(said) or not 3 <= len(said.split()) <= 45:
+            continue
+        if re.search(r"\b(?:that|which|and|or|is|the|of|by|in|to|with|a|an)$", said):
+            continue
+        first = said.split()[0]
+        if re.match(r"(?:An?|The)\b", said) and not re.match(r"^(?:An?|The) .{0,40}?\b(?:is|was|makes|sells|runs)\b", said):
+            said = f"{name} is {said[0].lower() + said[1:]}"
+        elif re.match(r"(?:India|[A-Z][a-z]+)(?:'s|\u2019s) (?:largest|second|third|oldest|biggest|only|state)", said):
+            said = f"{name} is {said}"
+        elif re.fullmatch(r"It|The company", first):
+            said = name + said[len(first):]
+        elif re.fullmatch(r"[A-Z][a-z]+s,?", first) and first.lower().rstrip(",") in _VERBS:
+            said = f"{name} {said[0].lower() + said[1:]}"
+        elif not re.search(r"\b(?:is|are|was|makes?|sells?|runs?|provides?|" + "|".join(_VERBS) + r")\b", said):
+            continue
+        if not said.lower().startswith(re.sub(r"^The ", "", name).split()[0].lower()) and not said.startswith("The " + name.split()[0]):
+            continue                                                    # a line that opens with something else does not stand alone
+        return said + "."
+    return ""
+
+
+_VERBS = ("makes sells runs provides produces publishes builds owns operates supplies offers distributes manufactures develops designs mines refines generates transmits lends insures "
+          "invests holds manages retails trades exports imports processes spins weaves grows earns rents leases constructs explores drills teaches trains carries ships packages assembles "
+          "collects transports brews distils bottles prints buys arranges lets hires installs moves imports breeds hatches crushes mills casts forges tests treats stores delivers serves "
+          "handles finances writes broadcasts creates organises organizes licenses franchises").split()
+
+
+def _names(d: Dict[str, Any], symbol: str, name: str) -> List[str]:
+    """What this company is called in the report: its heading, the words linked to its page, and its first word when no other company starts with it."""
+    texts: Dict[str, set] = {}
+    for s in d.get("sections") or []:
+        for raw, t in _LINK.findall(str(s.get("body_html") or "")):
+            t = html.unescape(re.sub(r"<[^>]+>", "", t)).strip()
+            if "report" not in t.lower() and len(t) > 2:
+                texts.setdefault(_symbol(raw), set()).add(t)
+    mine = {name, *texts.get(symbol, set())} - {""}
+    heads = {n for _, n, _ in _snapshots(next((str(s.get("body_html") or "") for s in d.get("sections") or [] if s.get("key") == "cos"), ""))}
+    others = {t.split()[0].lower() for k, v in texts.items() if k != symbol for t in v} | {n.split()[0].lower() for n in heads if n != name}
+    pair = re.fullmatch(r"([A-Z])\w+ (?:&|and) ([A-Z])\w+", name)          # "Larsen & Toubro" is written "L&T" too
+    if pair:
+        mine.add(f"{pair[1]}&{pair[2]}")
+    first = name.split()[0] if name else ""
+    if len(first) >= 4 and first.lower() not in others and first.lower() not in _COMMON:
+        mine.add(first)
+    return sorted(mine, key=len, reverse=True)
+
+
+_COMMON = frozenset("india indian national bharat general united first asian global modern standard international royal star sun home food steel power gold super new city state bank union central".split())
+
+
+def _about(sentence: str, names: Sequence[str]) -> bool:
+    """A sentence that opens with the company's name, and not with a longer name that starts the same way."""
+    n = next((n for n in names if sentence.startswith(n)), "")
+    return bool(n) and bool(re.match(r"(?:'s\b|\u2019s\b|'|,)|\s+(?:\(|[a-z0-9\u20b9])", sentence[len(n):]))
+
+
+_THIN = re.compile(r"(?:'s|\u2019s) (?:was|were|is|are|fell|rose|held|has|had|went|ran|stayed|peaked|also)\b|^.{3,50}? \(\d|\bthe team's\b|\bhere\b|\b(?:this|the) (?:group|sum|total)\b|\bthe \d+ companies\b|"
+                   r"\bfact file\b|\bthis report\b|\b(?:above|below)[.,]|\bfar the largest\b|\bcarr(?:y|ies) the (?:most|least)\b", re.I)
+
+
+def _others(d: Dict[str, Any], symbol: str, names: Sequence[str]) -> Any:
+    """A pattern of every other company the report names, by its full name or the words it is linked by."""
+    texts = set()
+    for s in d.get("sections") or []:
+        for raw, t in _LINK.findall(str(s.get("body_html") or "")):
+            t = html.unescape(re.sub(r"<[^>]+>", "", t)).strip()
+            if _symbol(raw) != symbol and "report" not in t.lower() and len(t) > 2:
+                texts |= {t, t.split()[0]} if len(t.split()[0]) > 4 and t.split()[0].lower() not in _COMMON else {t}
+    mine = " ".join(names)
+    texts = {t for t in texts if t not in mine}
+    return re.compile(r"\b(?:" + "|".join(sorted(map(re.escape, texts), key=len, reverse=True)) + r")\b") if texts else None
+
+
+def _alone(sentence: str, name: str) -> str:
+    """A snapshot's sentence that can stand by itself: "Its other income fell" is told with the company's name."""
+    s = re.sub(r"^Its\b", _whose(name), sentence)
+    return re.sub(r"^(?:It|The company)\b(?!')", name, s)
+
+
+def _whose(name: str) -> str:
+    return name + ("'" if name.endswith("s") else "'s")
+
+
+def _shown(d: Dict[str, Any], levels: Sequence[str]) -> List[Dict[str, Any]]:
+    return [s for s in d.get("sections") or [] if s.get("key") in SECTIONS and not s.get("held") and s.get("access") in levels]
+
+
+def company_words(symbol: str, levels: Sequence[str] = ("free",)) -> Dict[str, Any]:
+    """See the module. {"does": None, "said": [], "beside": []} when no report the member may read is about the company."""
+    does: Optional[Dict[str, Any]] = None
+    said: List[Dict[str, Any]] = []
+    beside: List[Dict[str, Any]] = []                 # sentences that name it with others: "Contract manufacturers such as Dixon, Amber and PG ..."
+    facts: List[Dict[str, Any]] = []                  # what the report's opening says of it by name: read for its figures, never told as a sentence
+    seen: set = set()
+    for doc_id in reports_of(symbol):
+        d = pack.doc(doc_id, "full")
+        if not d or not re.fullmatch(r"/learn/[\w/-]+", str(d.get("path") or "")):
+            continue
+        parts = _shown(d, levels)
+        cos = next((s for s in d.get("sections") or [] if s.get("key") == "cos"), None)
+        mine = [(n, h) for s, n, h in _snapshots(str((cos or {}).get("body_html") or "")) if s == symbol]
+        base = {"report": str(d.get("title") or ""), "date": str(d.get("as_of") or "")[:10], "link": f"{d['path']}?view=full"}
+        names = _names(d, symbol, mine[0][0] if mine else "")
+        others = _others(d, symbol, names)
+        whole = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, names)) + r")(?!\w)") if names else None
+        for s in [s for s in d.get("sections") or [] if s.get("key") in ("key", "overview", "faq") and not s.get("held") and s.get("access") in levels] if whole else ():
+            for x in _split(_flat(str(s.get("body_html") or ""))):
+                if whole.search(x) and "\u27e6" not in x and not (others and others.search(x)):
+                    facts.append({"text": x, "section": s["key"], "title": str(s.get("title") or ""), "quarters": [f"{a}\u2013{b} {y}" for a, b, y in _QUARTER.findall(x)], **base})
+        for s in parts:
+            key = s["key"]
+            if key == "cos":
+                got = [_alone(x, n) for n, h in mine for x in _split(_flat(h))]
+                if mine:
+                    line = business_line(_flat(mine[0][1]), mine[0][0])
+                    # the narrowest report's line, unless a wider one says clearly more ("is the largest private bank" says little)
+                    if line and len(line.split()) <= 30 and (does is None or len(does["text"].split()) < 9 < len(line.split())):
+                        does = {"text": line, "section": key, "title": str(s.get("title") or ""), "name": mine[0][0], **base}
+            else:
+                got = [x for x in _split(_flat(str(s.get("body_html") or ""))) if _about(x, names)]
+            told: List[str] = []                                        # a snapshot's sentence with no quarter of its own is about the one named before it
+            for x in got:
+                own = [f"{a}\u2013{b} {y}" for a, b, y in _QUARTER.findall(x)]
+                told = own or (told if key == "cos" and not re.search(r"\bFY\d\d\b", x) else [])
+                if "\u27e6" in x or _OPEN.match(x) or x in seen or not 5 <= len(x.split()) <= 60 or not x.endswith((".", "!")) or "FinLit's sources do" in x or _THIN.search(x) or (others and others.search(x)):
+                    continue
+                seen.add(x)
+                said.append({"text": x, "section": key, "title": str(s.get("title") or ""), "quarters": told, **base})
+            for x in _split(_flat(str(s.get("body_html") or ""))) if key != "cos" and whole else ():
+                if whole.search(x) and x not in seen and "\u27e6" not in x and not _OPEN.match(x) and 8 <= len(x.split()) <= 45 and x.endswith(".") and "FinLit's sources do" not in x and \
+                        not re.search(r"\bthe team's\b|\bhere\b|\b(?:this|the) group\b|\bthis report\b|\b(?:above|below)[.,]|\bFinLit's report of\b", x):
+                    seen.add(x)
+                    beside.append({"text": x, "section": key, "title": str(s.get("title") or ""), "quarters": [f"{a}\u2013{b} {y}" for a, b, y in _QUARTER.findall(x)], **base})
+    pair = re.fullmatch(r"([A-Z])\w+ (?:&|and) ([A-Z])\w+", does["name"]) if does else None
+    if pair and does:                                 # one name for one company: "L&T" is told as "Larsen & Toubro"
+        for s in said + beside + facts:
+            s["text"] = re.sub(rf"\b{pair[1]}&{pair[2]}\b(?! [A-Z])", does["name"], s["text"])
+    return {"does": does, "said": said, "beside": beside, "facts": facts}
+
+
+# ------------------------------------------------------------------------------------------------ into an answer document
+_SPAN = {"03": "Jan\u2013Mar", "06": "Apr\u2013Jun", "09": "Jul\u2013Sep", "12": "Oct\u2013Dec"}
+_CUE = re.compile(r"\b(?:after (?:a|an|the|\u20b9|smaller|larger|higher|lower|its)|because|due to|owing to|as (?:its|the|higher|lower)|on (?:higher|lower|weaker|stronger|refining|better)|cited|named|linked to|"
+                  r"includes?|included|excluding|excise|moderated|held a one-off|follows)", re.I)
+_TOPIC = {"profit": re.compile(r"\b(?:profit|loss|lost|margin|earned)\b", re.I), "sales": re.compile(r"\b(?:revenue|sales|demand|sold)\b", re.I)}
+_FIGURE = re.compile(r"[\u20b9$]?[+\u2212-]?\d[\d,]*(?:\.\d+)?(?:\s?(?:%|\u00d7|(?:lakh )?Cr\b|crore\b|lakh\b|million\b|billion\b|bn\b|Mt\b|points?\b|times\b))?")
+
+
+def quarter_name(end: Any) -> str:
+    """"Jul-Sep 2026" from a quarter's end, as the reports write it."""
+    iso = str(end)[:10]
+    return f"{_SPAN[iso[5:7]]} {iso[:4]}" if iso[5:7] in _SPAN else ""
+
+
+def behind(words: Any, end: Any, topics: Sequence[str] = ("profit", "sales"), most: int = 2) -> List[Dict[str, Any]]:
+    """The sentences that say what lies behind this very quarter's result, those on the first topic first; never one about another quarter, and
+    never two that rest on the same figures."""
+    q = quarter_name(end)
+    out: List[Dict[str, Any]] = []
+    held = [w for w in (words or {}).get("said") or [] if q and w["quarters"] and w["quarters"][0] == q and w["section"] in ("cos", "quarter", "profit", "money", "risk") and _CUE.search(w["text"])]
+
+    def rank(w: Dict[str, Any]) -> Tuple[int, bool, int, int]:
+        t = next((i for i, k in enumerate(topics) if _TOPIC[k].search(w["text"])), len(topics))
+        return t, bool(re.search(r"\bFY\d\d\b", w["text"])), -len(_CUE.findall(w["text"])), len(w["text"])
+    seen: set = set()
+    for w in sorted(held, key=rank):
+        figs = set(re.findall(r"\d[\d,.]*\d", _QUARTER.sub("", w["text"])))
+        if rank(w)[0] == len(topics) or (figs and len(figs & seen) * 2 > len(figs)):
+            continue
+        seen |= figs
+        out.append(w)
+    return out[:most]
+
+
+_AFTER = (re.compile(r"\bnet profit\b(?:[^.;]|\.(?=\d))*?\b(rose|grew|jumped|fell|dropped|declined)\b(?:[^.;]|\.(?=\d))*?\b(after (?:[^.;,]|[.,](?=\d))+)", re.I), re.compile(r"\bmade a (loss) (after (?:[^.;,]|[.,](?=\d))+)", re.I))
+
+
+def cause(doc: Any, words: Any, end: Any, went: str, stem: str = "why") -> str:
+    """What a report says the quarter's net profit came after, as words that follow the result in the same sentence: "after a smaller fair-value
+    gain on its stake than a year earlier". `went`: "up", "down" or "loss", as FinLit's own figure has it; '' when no report says one that way."""
+    for w in behind(words, end, ("profit",), 3):
+        for rx in _AFTER:
+            m = rx.search(w["text"])
+            if m and {"rose": "up", "grew": "up", "jumped": "up", "loss": "loss"}.get(m[1].lower(), "down") == went and len(m[2].split()) <= 20:
+                told = carried(doc, {**w, "text": m[2]}, f"{stem}.")
+                if told:
+                    return told
+    return ""
+
+
+def risks(words: Any, most: int = 2) -> List[Dict[str, Any]]:
+    """What the report's risk section says of this company by name, newest quarter's first."""
+    held = [w for w in (words or {}).get("said") or [] if w["section"] == "risk" and not D.CAUSAL.search(w["text"]) and not re.search(r"\bmost exposed\b|\bnot exposed\b|\bless so\b|\bmoved less\b", w["text"]) and len(w["text"].split()) <= 34]
+    out: List[Dict[str, Any]] = []
+    for w in sorted(held, key=lambda w: (not re.search(r"\b(?:exposed|depends?|rel(?:y|ies)|most of|only|thin)\b", w["text"]), len(w["text"]))):
+        mine = set(re.findall(r"\b[A-Za-z]{5,}\b", w["text"]))
+        if all(len(mine & set(re.findall(r"\b[A-Za-z]{5,}\b", o["text"]))) < 5 for o in out):        # the same thing is not told twice
+            out.append(w)
+    return out[:most]
+
+
+def topics_of(w: Dict[str, Any]) -> List[str]:
+    return [k for k, rx in _TOPIC.items() if rx.search(w["text"])]
+
+
+def sourced(doc: Any, w: Dict[str, Any]) -> str:
+    """The report's section as a source of an answer document."""
+    return doc.source(f"FinLit Learn: {w['report']}, {w['title'][0].lower() + w['title'][1:]}" if w["title"] else f"FinLit Learn: {w['report']}", date=w["date"], link=w["link"])
+
+
+def carried(doc: Any, w: Dict[str, Any], stem: str) -> str:
+    """A report's sentence for a place where figures are cells: each of its figures becomes one, as printed, with its period and the report as its
+    source. '' when one of them cannot be told apart from the words."""
+    return as_cells(doc, w["text"], (w["quarters"] or [f"report of {D.day(w['date'])}"])[0], sourced(doc, w), stem)
+
+
+def told(doc: Any, title: str, held: Sequence[Tuple[str, Dict[str, Any]]], stem: str = "say") -> Optional[Dict[str, Any]]:
+    """What FinLit's own reports say, as the answer's own words with their source: never in quotation marks, which are for a company's filing.
+    `held`: (a company's name to put first, or '', the sentence)."""
+    items = []
+    for n, (who, w) in enumerate(held):
+        line = carried(doc, w, f"{stem}{n}.")
+        if line:
+            whole = f"{who}: {line}" if who and not w["text"].startswith(who.split()[0]) else line
+            items.append({"line": whole, **D.claimed(whole, doc.cells, f"{who}, in FinLit's report" if who else "How FinLit's report puts it"), "about": "report", "source": sourced(doc, w)})
+    if not items:
+        return None
+    if len(items) == 1:
+        return {"kind": "howtoread", "title": title, "text": items[0]["line"], "source": items[0]["source"]}
+    if len({i["claim"] for i in items}) < len(items):      # the same lead twice says nothing
+        for n, i in enumerate(items):
+            if any(o["claim"] == i["claim"] for o in items[:n]):
+                i["claim"] = "The same report adds." if [o["source"] for o in items[:n]] == [i["source"]] * n else "Another of its reports adds."
+    return {"kind": "points", "title": title, "items": [{k: v for k, v in i.items() if k != "line"} for i in items]}
+
+
+_DATED = re.compile(r"\bFY\s?\d|\b(?:19|20)\d\d\b", re.I)
+
+
+def _when(words: str, a: int, z: int, period: str) -> str:
+    """The period the figure at words[a:z] belongs to: the one it is tied to ("22.0% in Jul-Sep 2026"), else the last one named before it, else the
+    sentence's own. A figure given only as the earlier one of a pair says so, and never carries the later one's date."""
+    dates = [m for m in D._PERIOD.finditer(words) if _DATED.search(m.group(0))]
+    own = next((m for m in dates if m.start() >= z and re.fullmatch(r"\)?,? (?:(?:in|for|at|on|by|of|during|at the end of) )?(?:the )?", words[z:m.start()])), None)
+    if own:
+        return own.group(0)
+    past = [m for m in dates if m.end() <= a and not re.match(r"\d{1,2}\s", m.group(0))]
+    base = past[-1].group(0) if past else period
+    if re.match(r"\)? (?:a year (?:earlier|before|ago)|the year before)\b", words[z:]):
+        return f"a year before {base}"
+    if re.search(r"\b(?:from|against|down from|up from) $", words[:a]):
+        return f"the earlier figure beside {base}"
+    return base
+
+
+def as_cells(doc: Any, words: str, period: str, src: str, stem: str) -> str:
+    """A sentence with each figure in it made a cell, as printed, on its own period; '' when a figure is left over."""
+    keep: List[str] = []
+    text = D._PERIOD.sub(lambda m: keep.append(m.group(0)) or f"\x00{chr(0xE000 + len(keep) - 1)}\x00", words)
+    made: Dict[str, Any] = {}
+    spans = [m.span() for m in _FIGURE.finditer(D._PERIOD.sub(lambda m: "\x00" * len(m.group(0)), words))]          # the same figures, where they stand in the sentence
+
+    def cell(m: "re.Match[str]") -> str:
+        cid = f"{stem}{len(made)}"
+        made[cid] = D.cell(re.sub(r"\bCr\b", "crore", m.group(0)), "text", _when(words, *spans[len(made)], period), src)
+        return "{" + cid + "}"
+    text = _FIGURE.sub(cell, text)
+    text = re.sub("\x00(.)\x00", lambda m: keep[ord(m.group(1)) - 0xE000], text)
+    if D.typed_figure(text):
+        return ""
+    doc.cells.update(made)
+    return text
