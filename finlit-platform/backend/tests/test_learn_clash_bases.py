@@ -59,3 +59,14 @@ def test_db_corps_reported_revenue_is_named_as_total_income():
     t = _text("A-B-media-entertainment-publication--media--print-media")
     assert "₹614 Cr (−3.3%), the company's figure, which equals FinLit's total income for the quarter" in t
     assert "reported revenue of ₹614 Cr (its own figure, equal to FinLit's total income including other income)" in t
+
+
+def test_redington_profit_bases_are_named_from_its_filing():
+    # Results of 4 Nov 2026 (consolidated, Rs crore, page 3): profit for the quarter 422.51 after an exceptional impairment of 80.33 on its
+    # Turkish subsidiary Arena; attributable to shareholders 541.32, non-controlling interests (118.81); note 5: the impairment's effect on
+    # the shareholders' profit is 39.68, so 541.32 + 39.68 = 581.00 before it.
+    assert round(541.32 + 39.68) == 581 and round(541.32 - 118.81, 2) == 422.51
+    t = _text("A-B-services--commercial-services-supplies--trading-distributors")
+    assert "matches neither" not in t and "FinLit's data does not say why they differ" not in t
+    assert "₹581 Cr is the shareholders' share before an exceptional impairment of its Turkish subsidiary Arena" in t
+    assert "₹423 Cr is the whole group's profit after it, including the minority shareholders' share, which was a loss" in t
