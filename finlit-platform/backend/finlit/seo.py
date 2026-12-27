@@ -25,7 +25,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from .screener.catalog import visitor_count
 from .normalize.glossary import TERMS
 from .report_format import day_text
-from . import datastory, seo_md, seo_pages, share_pictures
+from . import datastory, entitlements, seo_md, seo_pages, share_pictures
 from .learn import crawlhtml
 from .screener import trading
 
@@ -168,7 +168,6 @@ PUBLIC: Dict[str, Page] = {
                  "Long-form articles on investing, finance and markets", "Explainers, myth-busters and thought pieces on investing, in plain language; never a recommendation.", "Blog"),
     "faq": Page("FinLit FAQs: Scores, Data, Plans and Privacy | FinLit", "Answers to common questions about how FinLit scores companies, where the data comes from, plans and how your data is handled.", "Frequently asked questions", "Answers about scores, data, plans and privacy.", "FAQ"),
     "plans": Page("FinLit Plans and Pricing: Free to Platinum | FinLit", "Compare FinLit plans: what is free and what Mutual Fund + ETF, Equity Portfolio, Gold and Platinum add, with every feature listed.", "Plans and pricing", "What each FinLit plan includes.", "Plans"),
-    "pricing": Page("FinLit Plans and Pricing: Free to Platinum | FinLit", "Compare FinLit plans: what is free and what Mutual Fund + ETF, Equity Portfolio, Gold and Platinum add, with every feature listed.", "Plans and pricing", "What each FinLit plan includes.", "Plans"),
     "services": Page("Portfolio Review and Financial Planning Services | FinLit", "Portfolio reviews and financial planning conversations with the FinLit team. Information and education, not investment advice.", "Services", "Portfolio reviews and planning conversations.", "Services"),
     "about": Page("About FinLit Ventures: Who We Are and Why | FinLit", "FinLit Ventures builds free, plain-English financial research for Indian investors. Who we are, what we publish and how we work.", "About FinLit Ventures", ABOUT_FIRST, "About"),
     "why-we-exist": Page("Why FinLit Exists: Financial Research in Plain English", "Why FinLit Ventures was started: to make company filings and prices readable for everyone, with the working shown.", "Why we exist", "Why FinLit was started.", "Why we exist"),
@@ -271,6 +270,7 @@ REDIRECTS: Dict[str, str] = {
     "premium/fundamentals": "/research",     # Company financials -> the Company report (its Financials section carries a company's financials)
     # task #449 Gold check (29 Nov 2026): the stock page's "Open Sector Rotation" link (task #390, PR #963) pointed here; the page is /sectors/rotation
     "sector-rotation": "/sectors/rotation",
+    "pricing": "/plans",                     # task #948: one page at two addresses, both open to search; every menu uses /plans
     # task #640: the two Learn doc families have no page of their own; their bare addresses open the Learn hub
     "learn/sectors": "/learn",
     "learn/economy": "/learn",
@@ -1250,6 +1250,8 @@ DESC_MAX_COMPANY = 155
 
 
 def render_company(base: str, symbol: str, name: str, sector: Optional[str], facts: Optional[Dict[str, Any]] = None, group: Optional[Dict[str, str]] = None) -> Rendered:
+    if trading.is_entitlement(symbol):
+        return render_entitlement(base, symbol.upper(), name, (facts or {}).get("entitlement") or {})
     sym = symbol.upper()
     f = facts or {}
     missing = str(f.get("missing") or "")      # task #663: no figures at all, and why (seofacts.why_none)
@@ -2117,7 +2119,8 @@ def render_ipo(base: str, ig_id: int, r: Dict[str, Any]) -> Rendered:
     name = str(r.get("name") or "").strip() or f"IPO {ig_id}"
     path = f"ipo/{ig_id}"
     board = "SME" if str(r.get("board") or "").lower() == "sme" else "mainboard"
-    title = _title(f"{name} IPO: Price Band, Dates and Subscription | {BRAND}", f"{name} IPO: Dates and Price Band | {BRAND}", f"{name} IPO | {BRAND}")
+    called = str(r.get("label") or f"{name} IPO")       # task #948: with the year, and the board when that is not enough, where two issues share a name
+    title = _title(f"{called}: Price Band, Dates and Subscription | {BRAND}", f"{called}: Dates and Price Band | {BRAND}", f"{called} | {BRAND}")
     opened, closed, listed_on = (say_day(_day(r.get(k))) for k in ("openDate", "closeDate", "listingDate"))
     lo, hi, issue = _num(r.get("priceLow")), _num(r.get("priceHigh")), _num(r.get("issuePrice"))
     band = f"price band {_rs(lo)} to {_rs(hi)}" if lo and hi and lo != hi else (f"issue price {_rs(issue or hi or lo)}" if (issue or hi or lo) else "")
@@ -2125,7 +2128,7 @@ def render_ipo(base: str, ig_id: int, r: Dict[str, Any]) -> Rendered:
     lp = _num(r.get("listingPrice")) if r.get("status") == "listed" else None
     facts = [x for x in (f"bidding {opened} to {closed}" if opened and closed else "", band, f"issue size ₹{inr(size, 2 if size < 100 else 0)} crore" if size else "",
                          f"subscribed {sub:.2f} times" if sub else "", f"listed on {listed_on} at {_rs(lp)}" if lp and listed_on else "") if x]
-    desc = _clip(f"{name} IPO ({board}" + (f", {r['sector']}" if r.get("sector") else "") + "): " + (", ".join(facts) + ". " if facts else "")
+    desc = _clip(f"{called.replace(' (SME)', '').replace(' (mainboard)', '')} ({board}" + (f", {r['sector']}" if r.get("sector") else "") + "): " + (", ".join(facts) + ". " if facts else "")
                  + "Timetable, subscription by category, listing and offer documents.")
     more, own, used = ipo_facts(r)
     # task #913: the first paragraph answers "what is this IPO, when, at what price?" in full sentences (it was the name and the board alone)
@@ -2139,10 +2142,10 @@ def render_ipo(base: str, ig_id: int, r: Dict[str, Any]) -> Rendered:
     paras = [" ".join(said)] + more + [Heading("What the page shows"),
         "The page shows the timetable, the subscription of each investor category, the reservation, the listing and the offer documents, each with its source."]
     year = str(r.get("openDate") or r.get("listingDate") or "")[:4]        # task #921 (PR D): its year's page, by the rule of ipoyears.years_of
-    ld = [_crumbs(base, [("IPO", "/ipo")] + ([(f"IPO list {year}", f"/ipo/year/{year}")] if IPO_YEAR.match(year) else []) + [(f"{name} IPO", "/" + path)])]
+    ld = [_crumbs(base, [("IPO", "/ipo")] + ([(f"IPO list {year}", f"/ipo/year/{year}")] if IPO_YEAR.match(year) else []) + [(called, "/" + path)])]
     card = share_pictures.ipo(ig_id, name, r, *(_day(r.get(k)) for k in ("openDate", "closeDate", "listingDate")))
     return Rendered(200, _head(base, path, title, desc, True, ld, "article", share_pictures.address(card)),
-                    _body(f"{name} IPO", paras, NAV, path, lead=own + f"<p>{_e(IPO_NOTE)}</p>", lead_links=used), "index", title, card=card)
+                    _body(called, paras, NAV, path, lead=own + f"<p>{_e(IPO_NOTE)}</p>", lead_links=used), "index", title, card=card)
 
 
 MONTH_NAMES = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
@@ -2332,6 +2335,25 @@ def render_superinvestor(base: str, key: str, name: str, tracked: bool, by_name:
 def timeline_moved(symbol: str) -> Rendered:
     """Task #752: one company's News sentiments (/timeline/<SYMBOL>) is News & filings for that company over 90 days (a 301)."""
     return moved(f"/news?co={quote(symbol.upper(), safe='')}&range=90")
+
+
+def render_entitlement(base: str, sym: str, name: str, about: Dict[str, Any]) -> Rendered:
+    """A rights entitlement (/stocks/NATCO-RE, task #948): what it is in words, its dates as far as FinLit holds them, and the company it belongs to. No
+    company's page: out of search, and never a market value (the provider's figure beside it is the company's or none at all). `about`: entitlements.about."""
+    of, parent = str(about.get("company") or short_name(entitlements.plain_name(name))), about.get("symbol")
+    first, last, ex = (say_day(_day(about.get(k))) for k in ("firstTraded", "lastTraded", "exDate"))
+    title, h1 = f"{of} Rights Entitlement ({sym}) | {BRAND}", f"{of}: rights entitlement ({sym})"
+    what = f"{sym} is a rights entitlement of {of}: a temporary right to buy new shares of the company in its rights issue, not a company."
+    paras = [what, "It is credited to the shareholders of the company, can be used to apply for the new shares or traded for a few days, and ends with the issue."]
+    if first and last:
+        paras.append(f"FinLit holds closing prices of it for {first} only." if first == last else f"FinLit holds closing prices of it from {first} to {last}.")
+    if ex:
+        paras.append(f"The rights issue's ex-date was {ex}.")
+    paras += ["It has no market value of its own, so none is shown.", SITE_NOTE]
+    trail = [("Research", "/research")] + ([(of, f"/stocks/{parent}")] if parent else []) + [(f"Rights entitlement {sym}", f"/stocks/{sym}")]
+    link = f'<p>The company\'s own page: <a href="/stocks/{_e(str(parent))}">{_e(of)}</a>.</p>' if parent else ""
+    return Rendered(200, _head(base, f"stocks/{sym}", title, _fit(what, "Information only."), False, [_crumbs(base, trail)]),
+                    _body(h1, paras, NAV, f"stocks/{sym}", lead=link, lead_links=(f"/stocks/{parent}",) if parent else ()), "noindex", title)
 
 
 def render_prism(base: str, symbol: str, name: str) -> Rendered:
@@ -2578,8 +2600,6 @@ def sitemap_rows(base: str, companies: List[Tuple[str, Optional[date]]], today: 
                      lastmod))
 
     for p in PUBLIC:
-        if p == "pricing":
-            continue                                  # the same page as /plans, which is the one listed
         add(p, hub_day.get(p), "weekly" if p in ("", "news", "news/journal", "results", "ipo", "fii-dii", "macro") else "monthly", "1.0" if not p else "0.8")
     for slug, changed in journal:                     # task #535: each published News Journal post, dated by its last change
         if JOURNAL_POST.match(f"news/journal/{slug}"):

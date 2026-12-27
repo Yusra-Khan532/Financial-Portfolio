@@ -16,7 +16,7 @@ import logging
 import re
 import time
 from datetime import date, datetime, timedelta, timezone
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Iterable, List, Optional
 
 from fastapi import APIRouter, HTTPException, Path, Request
 from fastapi.responses import Response
@@ -192,6 +192,39 @@ MORE_ALL_SQL = ("SELECT ig_id, detail -> 'people' AS people, detail -> 'objects'
 _records: Dict[str, Any] = {"t": 0.0, "rows": None, "more": None, "task": None, "lock": None}
 
 
+NAMESAKES_SQL = "SELECT ig_id, name, board, open_date, listing_date FROM ipo_gmp WHERE lower(name) = lower($1)"
+
+
+def label(r: Any, others: Iterable[Any]) -> str:
+    """What one issue is called where it stands alone (its page's heading and title, task #948): "CFF Fluid Control IPO", and with its year when another issue
+    on record has the same name ("CFF Fluid Control IPO 2025"), and its board when both opened in one year ("Fabtech Technologies IPO 2025 (SME)"). Pure."""
+    def key(x: Any) -> str:
+        return " ".join(str(x["name"] or "").lower().split())
+
+    def year(x: Any) -> str:
+        d = x["open_date"] or x["listing_date"]
+        return str(d.year) if d else ""
+
+    def board(x: Any) -> str:
+        return "SME" if str(x["board"] or "").lower() == "sme" else "mainboard"
+    name = " ".join(str(r["name"] or f"IPO {r['ig_id']}").split()) + ("" if not r["name"] else " IPO")
+    same = [x for x in others if x["ig_id"] != r["ig_id"] and key(x) == key(r)]
+    if not same or not r["name"]:
+        return name
+    y = year(r)
+    name += f" {y}" if y else ""
+    return name + (f" ({board(r)})" if any(year(x) == y for x in same) else "")
+
+
+async def _namesakes(conn: Any, r: Any) -> List[Any]:
+    """The issues on record with this one's name. Never raises: without them the page is called by the name alone."""
+    try:
+        return list(await conn.fetch(NAMESAKES_SQL, r["name"]))
+    except Exception:
+        log.warning("IPO %s: issues of the same name not read", r["ig_id"], exc_info=True)
+        return []
+
+
 def page_record(r: Dict[str, Any], more: Optional[Dict[str, Any]], today: date) -> Dict[str, Any]:
     """The record the crawler page of one IPO renders: the IPO report's row plus the offer document's details (task #665, part 8)."""
     rec = row(dict(r), today)
@@ -245,11 +278,11 @@ async def crawler_record(store, ig_id: int) -> Optional[Dict[str, Any]]:
     not hold is looked up on its own, so a new issue has its page before the next rebuild."""
     rows = await held_rows(store)
     if rows is not None and ig_id in rows:
-        return page_record(rows[ig_id], (_records["more"] or {}).get(ig_id), _today())
+        return {**page_record(rows[ig_id], (_records["more"] or {}).get(ig_id), _today()), "label": label(rows[ig_id], rows.values())}
     async with store.pool.acquire() as conn:
         r = await conn.fetchrow(ROWS_SQL, ig_id)
         more = await conn.fetchrow(MORE_SQL, ig_id) if r else None
-    return page_record(dict(r), dict(more) if more else None, _today()) if r else None
+    return {**page_record(dict(r), dict(more) if more else None, _today()), "label": label(r, (rows or {}).values())} if r else None
 
 
 @router.get("/api/ipos/history")
@@ -272,11 +305,12 @@ async def record(request: Request, ig_id: int = Path(..., ge=1, le=10_000_000)) 
     async with request.app.state.store.pool.acquire() as conn:
         r = await conn.fetchrow(ROWS_SQL, ig_id)
         full = await conn.fetchrow(FULL_SQL, ig_id)
+        same = await _namesakes(conn, r) if r else []
     if not r or not full:
         raise HTTPException(status_code=404, detail="No IPO with that id")
     base = row(dict(r), _today())
     det = _j(full["detail"]) or {}
-    body = {**base, "url": r["url"], "isin": r["isin"], "detail": det or None, "nseBook": _j(full["nse_book"]),
+    body = {**base, "label": label(r, same), "url": r["url"], "isin": r["isin"], "detail": det or None, "nseBook": _j(full["nse_book"]),
             "bookAskedAt": full["nse_checked_at"].isoformat() if full["nse_checked_at"] else None, "gmpHistory": _j(full["history"]) or [],
             "updatedAt": r["fetched_at"].isoformat() if r["fetched_at"] else None, "sources": SOURCES,
             "note": "GMP (grey market premium) is an informal, unofficial grey-market price, as InvestorGain recorded it; it is not an exchange figure."}

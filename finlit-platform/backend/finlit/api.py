@@ -1074,6 +1074,9 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             gone = await listing_trading.status(app.state.store.pool, symbol)
             if gone:    # task #789: a listing that no longer trades says so on its page, with since when and why (absent for one that trades)
                 facts["notTrading"] = gone
+            if listing_trading.is_entitlement(symbol):      # task #948: what the page is, and the company it belongs to
+                from . import entitlements
+                facts["entitlement"] = await entitlements.about(app.state.store.pool, symbol)
             body = jsonx.dumps(facts)
             try:
                 await redis.set(key, body, ex=1800)

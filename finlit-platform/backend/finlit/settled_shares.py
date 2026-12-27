@@ -14,6 +14,9 @@ A settled row turns into "checking" by itself, never back into the provider's fi
   - when the price is far from the price it was settled at (PRICE_LOW to PRICE_HIGH times): a split or bonus since then changes the count.
 The provider's own P/B, P/S, P/E and P/FCF of such a company rest on its share count too, so they are not shown; FinLit works them out.
 To end a row, delete it: the provider's figure is used again from the next quote.
+
+Task #948 (27 Dec 2026): a rights entitlement (NATCO-RE) is no company and has no market value. The provider multiplies the company's share count or
+sends one all the same (Rs 16,491 Cr beside NATCO-RE), so every such listing is answered here too: no market value, with the words that say so.
 """
 from __future__ import annotations
 
@@ -23,10 +26,13 @@ from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, Optional, Tuple
 
+from .screener.trading import is_entitlement
+
 IST = timezone(timedelta(hours=5, minutes=30))
 PRICE_LOW, PRICE_HIGH = 0.6, 1.7      # a 1:1 bonus halves the price; a real move of this size is worth a look as well
 REWORK = "Being worked out again on the share count from the company's filing."
 CHECKING = "Not available, being checked: the share count behind this company's market value could not be settled from its filings yet."
+NO_COMPANY = "A rights entitlement has no market value of its own: it is a temporary right to buy shares, not a company."
 MULTIPLES = ("pe", "pb", "ps", "pfcf", "ev_ebitda")
 
 
@@ -89,11 +95,13 @@ def _lakh(n: int) -> str:
 
 
 def covers(symbol: Any) -> bool:
-    return str(symbol or "").upper() in ROWS
+    return str(symbol or "").upper() in ROWS or is_entitlement(symbol)
 
 
 def value(symbol: Any, price: Any, today: Optional[date] = None) -> Optional[Tuple[Optional[float], str, str]]:
-    """(market value in Rs crore or None, "filing" | "checking", the words beside it) for a company with a row, else None. Pure."""
+    """(market value in Rs crore or None, "filing" | "checking" | "entitlement", the words beside it) for a company with a row and a rights entitlement, else None. Pure."""
+    if is_entitlement(symbol):
+        return None, "entitlement", NO_COMPANY
     r = ROWS.get(str(symbol or "").upper())
     if r is None:
         return None
@@ -165,7 +173,7 @@ def guard_body(section: str, body: bytes, etag: str, symbol: Any, summary: Optio
     new = json.loads(bytes(body))
     if section == "summary":
         on_summary(new, symbol, today)
-        checking = (new.get("profile") or {}).get("marketCapSource") == "checking"
+        checking = (new.get("profile") or {}).get("marketCapSource") in ("checking", "entitlement")
         for m in new.get("keyMetrics") or []:
             if isinstance(m, dict) and m.get("key") in MULTIPLES and (checking or not built(old.get("profile"), symbol)):
                 m["value"] = None
@@ -180,7 +188,7 @@ def guard_body(section: str, body: bytes, etag: str, symbol: Any, summary: Optio
                     new.setdefault("blanks", {})[k] = REWORK
             if isinstance(latest.get("market_cap"), dict):
                 latest["market_cap"].update(value=cap, rule="filing", note=words)
-        elif source == "checking":
+        elif source != "filing":
             on_ratios(new, symbol, price, today)
     if new == old:
         return body, etag

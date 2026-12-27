@@ -29,7 +29,8 @@ from datetime import date, datetime
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 from zoneinfo import ZoneInfo
 
-from . import seo
+from . import entitlements, seo
+from .screener.trading import is_entitlement
 
 log = logging.getLogger(__name__)
 IST = ZoneInfo("Asia/Kolkata")
@@ -232,6 +233,12 @@ async def page(app: Any, symbol: str) -> Optional[tuple]:
         return None
     hit, value = seo.recall(sym)
     if hit:
+        return value
+    if is_entitlement(sym):
+        async with app.state.store.pool.acquire() as conn:
+            row = await conn.fetchrow("SELECT name, sector FROM companies WHERE symbol = $1", sym)
+        value = (row["name"], None, {"entitlement": await entitlements.about(app.state.store.pool, sym, row["name"]) or {}}, None) if row else None
+        seo.remember(sym, value)    # type: ignore[arg-type]
         return value
     async with app.state.store.pool.acquire() as conn:
         row = await conn.fetchrow("SELECT name, sector, has_consolidated FROM companies WHERE symbol = $1", sym)
