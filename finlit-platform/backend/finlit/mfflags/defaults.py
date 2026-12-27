@@ -203,4 +203,11 @@ D: List[Row] = [
     ("M6", "all", "red", "change_below", -35, ""),
     ("M9", "all", "amber", "months", 12, "a category change in the last N months"),
     ("M9", "all", "red", "months", 6, ""),
+    # ------------------------------------------------------------------------------------------- the level shown (owner, 27 Dec 2026)
+    # Red is for serious problems only: a broken limit or long underperformance. Not in the rulebook, whose triggers above stay as written; set a row to 0
+    # to show the rulebook's own level again.
+    *((rid, "all", "param", "red_shows_as_amber", 1, "cost, size, spread, outflow and manager-load rules are Amber at most")
+      for rid in ("A1", "A3", "A4", "A5", "A7", "R1", "I4", "I5", "C1", "C6", "M3", "M5")),
+    ("C5", "all", "param", "one_level_softer", 1, "distributor commission: Red shows as Amber, Amber is not shown"),
+    ("E4", "sectoral-thematic", "param", "one_level_softer", 1, "a sector fund's index itself has large single-stock weights"),
 ]

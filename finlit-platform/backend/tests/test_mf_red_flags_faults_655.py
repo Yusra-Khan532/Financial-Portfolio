@@ -208,8 +208,53 @@ def test_a_fixed_risk_free_rate_never_flags_an_overnight_fund():
 def test_one_other_scheme_is_not_a_track_record():
     def res(n_other):
         weak = [fund(f"w{i}", by=navs(84, 0.001, i), managers=["A. Rao"]) for i in range(n_other)]
-        return engine.evaluate(universe([*peers(20), *weak, fund("mine", by=navs(84, 0.03, 77), managers=["A. Rao"])]))
+        return engine.evaluate(universe([*peers(20), *weak, fund("mine", by=navs(84, 0.03, 77), managers=["A. Rao"])], as_written=True))
     assert "M5" not in flags_of(res(1), "mine") and "M5" not in flags_of(res(2), "mine")
     assert flags_of(res(3), "mine")["M5"]["level"] == "red"
     assert config.default_thresholds().get("M5", "param", "min_others") == 3
     assert not any(p in ("large_rank", "mid_rank") for _, _, _, p, _, _ in defaults.D)
+
+
+# ---------------------------------------------------------------------------------------------- the owner's choice of 27 Dec 2026: Red for serious problems only
+
+SOFT = {"A1", "A3", "A4", "A5", "A7", "R1", "I4", "I5", "C1", "C5", "C6", "M3", "M5"}
+
+
+def test_cost_size_and_flow_rules_are_amber_at_most_and_a_row_set_to_0_brings_the_rulebooks_level_back():
+    f = lambda **k: fund("f", exit_pct=3.0, exit_days=365, aum_m={ANCHOR: 30.0}, **k)   # noqa: E731
+    fl = flags_of(engine.evaluate(universe([*peers(), f()])), "f")
+    assert fl["C6"]["level"] == fl["A1"]["level"] == "amber"
+    U = universe([*peers(), f()])
+    U.T.v[("C6", "all", "param", "red_shows_as_amber")] = 0
+    fl = flags_of(engine.evaluate(U), "f")
+    assert fl["C6"]["level"] == "red" and fl["A1"]["level"] == "amber"
+    rows = {(r[0], r[1]) for r in defaults.D if r[3] in ("red_shows_as_amber", "one_level_softer")}
+    assert rows == {(i, "all") for i in SOFT} | {("E4", "sectoral-thematic")}
+
+
+def test_distributor_commission_shows_one_level_softer():
+    def c5(gap):
+        r = engine.evaluate(universe([*peers(), fund("f", ter_direct=0.6, ter_regular=0.6 + gap)]))
+        return flags_of(r, "f").get("C5", {}).get("level")
+    assert (c5(1.6), c5(1.1), c5(0.5)) == ("amber", None, None)
+
+
+def test_a_single_stock_weight_is_softer_only_for_sector_funds():
+    def e4(ckey, w):
+        r = e1([(1, "e", w)] + spread(2, 30, 95 - w), ckey)
+        return {x["id"]: x for x in r["flags"]}.get("E4")
+    assert e4("flexi-cap", 12.0)["level"] == "red" and e4("flexi-cap", 12.0)["critical"] and e4("flexi-cap", 8.5)["level"] == "amber"
+    s = e4("sectoral-thematic", 12.0)
+    assert s["level"] == "amber" and not s["critical"] and e4("sectoral-thematic", 8.5) is None
+
+
+def test_long_underperformance_stays_red_and_only_reds_shown_count_for_a_fund_of_funds():
+    fl = flags_of(engine.evaluate(universe([*peers(), fund("lag", by=navs(84, 0.002, 1))])), "lag")
+    assert fl["P1"]["level"] == "red"
+    small = fund("small", by=navs(84, 0.012, 3), aum_m={ANCHOR: 30.0})                                    # Red by the rulebook's size trigger, Amber as shown
+    fof = fund("fof", "fof-domestic", "other", ports=[{"mk": ANCHOR, "as_of": "2026-11-30", "holdings": [["Small Fund", "INF000000001", None, "o", 95.0]]}])
+    U = universe([*peers(), small, fof], isin_fkey={"INF000000001": "small"})
+    res = engine.evaluate(U)
+    assert flags_of(res, "small")["A1"]["level"] == "amber" and "H8" not in flags_of(res, "fof")
+    W = universe([*peers(), small, fof], as_written=True, isin_fkey={"INF000000001": "small"})
+    assert flags_of(engine.evaluate(W), "fof")["H8"]["level"] == "red"

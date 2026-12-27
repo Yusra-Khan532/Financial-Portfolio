@@ -311,6 +311,20 @@ def levels_at(U: Universe, f: Fund, a: int) -> Dict[str, Tuple[str, float, str]]
     return U._lv[k]
 
 
+def shown(U: Universe, f: Fund, hits: List[Hit]) -> List[Hit]:
+    """The levels as FinLit shows them (owner, 27 Dec 2026: Red is for serious problems only). The rulebook's triggers decide the level first; then, by the
+    table's settings, a rule with `red_shows_as_amber` is Amber at most, and one with `one_level_softer` shows its Red as Amber and its Amber not at all."""
+    cl, out = f.classes(), []
+    for h in hits:
+        softer = U.T.get(h.id, "param", "one_level_softer", cl)
+        if softer and h.level == "amber":
+            continue
+        if h.level == "red" and (softer or U.T.get(h.id, "param", "red_shows_as_amber", cl)):
+            h.level = "amber"
+        out.append(h)
+    return out
+
+
 def nav_hits_at(U: Universe, f: Fund, a: int) -> Dict[str, Hit]:
     """The NAV rules at month-end a, with the persistence filter: Red only when Red held at 2 of the last 3 month-end checks."""
     now = levels_at(U, f, a)
@@ -324,7 +338,7 @@ def nav_hits_at(U: Universe, f: Fund, a: int) -> Dict[str, Hit]:
             if held < need:
                 lv = "amber"
         out[rid] = Hit(rid, lv, val, C.month_last(a).isoformat(), txt)
-    return out
+    return {h.id: h for h in shown(U, f, list(out.values()))}
 
 
 def nav_hits(U: Universe, f: Fund) -> Dict[str, Hit]:
@@ -1003,8 +1017,7 @@ def evaluate(U: Universe) -> Dict[str, dict]:
     for f in funds:
         ag = age_years(f, U.run)
         hits: List[Hit] = []
-        if not (ag is not None and ag < 1):
-            hits += list(nav_hits(U, f).values())
+        nav = [] if ag is not None and ag < 1 else list(nav_hits(U, f).values())      # already at the level shown
         hits += aum_hits(U, f, quarterly)
         hits += cost_hits(U, f, cat_ter, index_ter)
         hits += other_hits(U, f)
@@ -1012,12 +1025,12 @@ def evaluate(U: Universe) -> Dict[str, dict]:
         hits += amc_hits(U, f, amc)
         h2, short = history_hits(U, f)
         hits += h2
-        first[f.fkey] = hits
+        first[f.fkey] = nav + shown(U, f, hits)
         shorts[f.fkey] = not_enough(U, f) + short
     # portfolio rules last: H8 needs to know which underlying schemes carry a Red flag
     red_funds = {k for k, hs in first.items() if any(h.level == "red" for h in hs)}
     for f in funds:
-        first[f.fkey] += portfolio_hits(U, f, pairs, copy, red_funds)
+        first[f.fkey] += shown(U, f, portfolio_hits(U, f, pairs, copy, red_funds))
     return {k: {"flags": [h.out() for h in order(dedupe(hs))], "notEnough": shorts[k]} for k, hs in first.items()}
 
 

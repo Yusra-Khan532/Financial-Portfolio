@@ -60,6 +60,10 @@ figure; they never show a threshold and never say buy, sell, hold, switch or exi
   The Mutual Fund Score and the screener read the text with their own reader (`mfscore/exitload.py`), which this task does not change.
 * R4 is not read for liquid, overnight and money market funds while the risk-free rate is a fixed 6%: their return over the T-bill is a few hundredths of
   a point, so the 6% would decide the answer (14 of 16 overnight funds were Red on it). PXY and P1 cover them.
+* Red is for serious problems only (owner, 27 Dec 2026): a broken limit or long underperformance. The rulebook's triggers are kept as written and decide
+  the level first; two settings in the table then soften what is shown. `red_shows_as_amber` (A1, A3, A4, A5, A7, R1, I4, I5, C1, C6, M3, M5): Amber at
+  most. `one_level_softer` (C5; E4 for sector / thematic funds): Red shows as Amber, Amber is not shown. Set a row to 0 to go back. Estimate on 866 live
+  funds: Red about 14% (55% before, 51% with the faults alone fixed), Amber about 62%, so the Amber triggers still need their own round.
 * M5 needs 3 other active schemes with a 3-year rank (`min_others`, FinLit's own setting, in the table): one other scheme is always 0% or 100%.
 * Sortino counts months below 0 as downside. The risk-free rate is the configured 6% (row `RF`); the T-bill series is not stored.
 * Equity and hybrid excess return against the benchmark TRI is not worked out (no TRI series); debt is measured against the category median, as the
