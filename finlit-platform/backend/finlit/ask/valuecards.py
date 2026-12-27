@@ -261,7 +261,8 @@ async def valuation_lines(gw: Any, sym: str, name: str = "") -> List[str]:
         peers = None
     # one set with the page (the coordinator, 27 Dec 2026): the company page's "Cheap or expensive?" card counts every peer of the peers answer
     # with a P/E, read from that answer; so does this card, and a peer's own report only fills what the peers answer does not hold
-    syms = [s for s in ((peers or {}).get("symbols") or []) if isinstance(s, str) and s.upper() != sym][:MOST_ROWS - 1]
+    listed = [s for s in ((peers or {}).get("symbols") or []) if isinstance(s, str) and s.upper() != sym]
+    syms = listed[:MOST_ROWS - 1]
     table = (peers or {}).get("figures") if isinstance((peers or {}).get("figures"), dict) else {}
     items = {str(i.get("symbol") or "").upper(): i for i in ((peers or {}).get("items") or []) if isinstance(i, dict)}
     named = {k: str(i.get("name") or "").strip() for k, i in items.items()}
@@ -293,6 +294,13 @@ async def valuation_lines(gw: Any, sym: str, name: str = "") -> List[str]:
             dates.append(str(t["as_of"]))
         rows.append(row)
     peers_pe = [r["pe"] for r in rows[1:] if r["pe"] is not None and r["pe"] > 0]
+    for s in listed[MOST_ROWS - 1:]:                      # beyond the table's ten rows: counted, from the peers answer alone, as the page counts them
+        item = items.get(s) or {}
+        t = table.get(s) if isinstance(table.get(s), dict) else {}
+        v = item.get("pe") if "pe" in item else t.get("pe")
+        if isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0:
+            peers_pe.append(float(v))
+    more = len(peers_pe) > len([r for r in rows[1:] if r["pe"] is not None and r["pe"] > 0])
     vh = (ratios or {}).get("valuationHistory") or {}
     pairs = [(p, v) for p, v in zip(vh.get("periods") or [], (vh.get("rows") or {}).get("pe") or []) if isinstance(v, (int, float)) and v > 0][-5:]
     parts = []
@@ -301,7 +309,8 @@ async def valuation_lines(gw: Any, sym: str, name: str = "") -> List[str]:
         span = f"{min(peers_pe):.1f} to {max(peers_pe):.1f} times"
         word = NUMBER_WORD.get(n, str(n))
         every = "both" if n == 2 else f"all {word}"
-        rel = (f"above {every} peers shown" if k == n else f"below {every} peers shown" if k == 0 else f"above {k} of the {word} peers shown")
+        seen = "with a P/E" if more else "shown"
+        rel = (f"above {every} peers {seen}" if k == n else f"below {every} peers {seen}" if k == 0 else f"above {k} of the {word} peers {seen}")
         if n == 1:
             rel = f"{'above' if k else 'below'} the one peer shown"
         parts.append(f"{rel} ({span})")
@@ -321,7 +330,8 @@ async def valuation_lines(gw: Any, sym: str, name: str = "") -> List[str]:
         gone = [str(r["name"]) for r in rows[1:] if not (r["pe"] is not None and r["pe"] > 0)]
         if gone:
             lines.append(f"Not shown: {', '.join(gone)} (no P/E held: a loss, or no figure).")
-        lines.append(f"Peers' median P/E: {_median(peers_pe):.1f} times, over the {len(peers_pe)} peer{'' if len(peers_pe) == 1 else 's'} with a P/E.")
+        lines.append(f"Peers' median P/E: {_median(peers_pe):.1f} times, over the {len(peers_pe)} peer{'' if len(peers_pe) == 1 else 's'} with a P/E"
+                     + (f"; the table shows the first {NUMBER_WORD.get(len(syms), len(syms))} its report lists." if more else "."))
         when = ""
         if dates:
             days = sorted({cards._day_of(x) for x in dates if cards._day_of(x)})

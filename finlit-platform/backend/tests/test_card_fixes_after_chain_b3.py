@@ -233,3 +233,22 @@ async def test_the_peers_are_the_pages_set_every_peer_with_a_pe_and_the_median_s
     assert "Peers' median P/E: 33.5 times, over the 5 peers with a P/E." in lines
     assert "Not shown: Shalimar Paints Ltd, Kamdhenu Ventures Ltd (no P/E held: a loss, or no figure)." in lines
 
+
+
+async def test_ten_rows_at_most_and_the_median_counts_every_peer_with_a_pe(_names):
+    # the coordinator, 27 Dec 2026: "Show ten rows, and when there are more, say how many the median counts." Eleven peers with a P/E: the
+    # table holds the company and nine peers, the median and the range count all eleven, as the page's card does.
+    from finlit.ask import valuecards as V
+    from test_value_valuation_m9q3 import gw as full_gw
+    g = full_gw()
+    pes = [10.0, 12.0, 14.0, 16.0, 18.0, 20.0, 22.0, 24.0, 26.0, 28.0, 30.0]
+    syms = [f"PEER{i}" for i in range(11)]
+    g.answers["/api/stocks/ASIANPAINT/peers"] = {
+        "symbols": syms, "items": [{"symbol": s, "name": f"Peer {i} Ltd", "pe": p, "roe": 10.0} for i, (s, p) in enumerate(zip(syms, pes))],
+        "figures": {s: {"pe": p, "roe": 10.0, "sales_cagr": 5.0, "as_of": "2026-12-23"} for s, p in zip(syms, pes)}}
+    c = await V.value_card(g, "Is Asian Paints expensive right now compared with its own history and its peers?")
+    lines = c["text"].splitlines()
+    rows = [l for l in lines if l.startswith("| ") and not l.startswith("| Company")]
+    assert len(rows) == 10                                                     # the company and nine peers
+    assert lines[0].startswith("Asian Paints trades at 70.0 times its yearly profit, above all 11 peers with a P/E (10.0 to 30.0 times)")
+    assert "Peers' median P/E: 20.0 times, over the 11 peers with a P/E; the table shows the first 9 its report lists." in lines
