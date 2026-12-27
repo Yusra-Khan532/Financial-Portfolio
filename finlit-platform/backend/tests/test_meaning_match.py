@@ -134,7 +134,7 @@ def test_short_typed_forms_own_money_and_income_left_both_ways():
         got = M.match(q, "Banks", drop=drop)
         assert got["id"] is None and got["why"] == "the member's own money", q
     assert M.match("what is left of income after running costs", "Banks")["id"] == "operating_profit"
-    assert M.match("out of every 100 rupees of income how much is left after costs", "Banks")["id"] == "operating_profit"
+    assert M.match("out of every 100 rupees of income how much is left after costs", "Banks")["id"] is None     # a share: never an amount
 
 
 def test_a_measure_meant_in_other_words_is_a_positive_sign_for_the_explainer():
@@ -144,3 +144,17 @@ def test_a_measure_meant_in_other_words_is_a_positive_sign_for_the_explainer():
     assert X.own_sign("is Sahyadri Bank earning enough on its loans after paying depositors")
     assert X.own_sign("Sahyadri Bank bad loans %")
     assert not X.own_sign("Who is Sahyadri Bank's new CFO?") and not X.own_sign("Sahyadri Bank ka malik kaun hai")
+
+
+def test_a_share_asked_never_gets_an_amount_and_make_or_lose_money_is_net_profit():
+    # the coordinator's set B (27 Dec 2026), its three wrong ones in invented names, with near misses
+    drop = ["sahyadri", "bank"]
+    for q in ("After paying staff and running costs, what part of every 100 rupees of income does Sahyadri Bank keep?",
+              "Is Sahyadri Bank's income growing faster than its costs, or is the cushion shrinking?",
+              "har 100 rupaye ki income mein se Sahyadri Bank kitna bachata hai",
+              "what percentage of income does Sahyadri Bank earn as profit"):
+        got = M.match(q, "Banks", drop=drop)
+        assert M.kind_of("Banks", got["id"]) != "results", (q, got)
+    assert M.match("Did Sahyadri Bank make money or lose money last year?", "Banks", drop=drop)["id"] == "net_profit"
+    assert M.match("How much profit did Sahyadri Bank make?", "Banks", drop=drop)["id"] == "net_profit"      # an amount asked: the amount
+    assert M.match("what share of deposits is low-cost current and savings money at Sahyadri Bank", "Banks", drop=drop)["id"] == "casa"

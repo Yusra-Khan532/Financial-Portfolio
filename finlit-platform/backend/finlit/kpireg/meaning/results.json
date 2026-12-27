@@ -53,15 +53,12 @@
     "profit before provisions and tax",
     "pre provision profit",
     "kharche ke baad kitni income bachi",
-    "har 100 rupaye ki income mein kharche ke baad kitna bachta hai",
-    "out of every 100 of income how much is left after running costs",
     "operating profit last qtr",
     "provision se pehle ka munafa",
-    "out of every 100 rupees of income how much is left after costs",
-    "per 100 rupees of income what is left after expenses",
     "kaam kaaj se kitna munafa",
     "tax aur byaaj se pehle kitna kamaya",
-    "dhande ki kamai kitni"
+    "dhande ki kamai kitni",
+    "kharcha nikal ke kitna bacha"
    ],
    "confused_with": [
     "net_profit",
@@ -118,16 +115,16 @@
     "final profit for the quarter",
     "what did it earn after provisions and tax",
     "profit that finally belongs to shareholders",
-    "munafaa kitna raha",
     "net profit last qtr",
-    "profit q2",
     "kitna kamaya is quarter",
     "nafa kitna hua",
     "profit",
     "profit last quarter",
-    "quarterly profit",
-    "profit kitna",
-    "net profit q2"
+    "did it make money or lose money",
+    "did it make a profit or a loss last year",
+    "profit hua ya loss",
+    "paisa kamaya ya gawaya",
+    "did it lose money last year"
    ],
    "confused_with": [
     "operating_profit",

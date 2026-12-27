@@ -255,6 +255,19 @@ _OWN_MONEY = re.compile(r"\b(?:my|mera|meri|mere|i|i've|i'm|we|our|mujhe|maine)\
                         r"cards?)\b.{0,20}?\b(?:of mine|mera|meri|mere)\b", re.I)
 
 
+# The coordinator (set B, 27 Dec 2026): "what part of every 100 rupees of income does it keep" got operating profit, an amount. A question that
+# asks a SHARE never gets an amount line: the share's own measure answers it, or none does. Literal words only.
+_SHARE = re.compile(r"\bwhat (?:part|share|portion|fraction)\b|\bof every (?:100|hundred)\b|\bper (?:100|hundred)\b|\bout of every\b|"
+                    r"\b(?:what|how much) (?:percent|percentage|%) of\b|\bpercentage of\b|\bkitne (?:percent|pratishat)\b|\bkitna hissa\b|"
+                    r"\bhar (?:100|sau) rupaye\b")
+AMOUNTS = frozenset({"revenue", "operating_profit", "net_profit", "borrowings", "eps"})
+# income set against costs ("is income growing faster than its costs", "cost to income", "is the cushion shrinking"): a comparison of two lines
+# that no one measure of a bank's file answers (set B, 27 Dec 2026: it got revenue). Bounded gaps between literals only (CodeQL).
+_JAWS = re.compile(r"\b(?:income|revenue|sales|earnings|kamai)\b.{0,40}?\b(?:faster|slower|tez|zyada tez)\b.{0,30}?\b(?:costs?|expenses?|kharch\w*)\b|"
+                   r"\b(?:costs?|expenses?|kharch\w*)\b.{0,40}?\b(?:faster|slower|tez)\b.{0,30}?\b(?:income|revenue|sales|kamai)\b|"
+                   r"\bcost[- ]to[- ]income\b|\bcushion\b.{0,30}?\bshrink\w*\b")
+
+
 def match(question: str, industry: str, held: Optional[Iterable[str]] = None, drop: Iterable[str] = ()) -> Dict[str, Any]:
     """{"id": the measure that leads or None, "ranked": [(score, id), ...top 3], "why": None | "no clear match" | "qualified: retail" |
     "no meaning file"}. `held`: the ids the company holds a figure for (results lines and registry measures); a measure not held can still
@@ -264,6 +277,10 @@ def match(question: str, industry: str, held: Optional[Iterable[str]] = None, dr
         return {"id": None, "ranked": [], "why": "no meaning file"}
     if _OWN_MONEY.search(" ".join((question or "").split())):
         return {"id": None, "ranked": [], "why": "the member's own money"}
+    low = " ".join((question or "").lower().split())
+    share = bool(_SHARE.search(low))
+    if _JAWS.search(low):
+        return {"id": None, "ranked": [], "why": "two growth rates set against each other; no one measure answers it"}
     q = words(question, drop)
     ranked = idx.score(q)
     mid = decide(ranked, known=known_share(idx, q))
@@ -272,6 +289,8 @@ def match(question: str, industry: str, held: Optional[Iterable[str]] = None, dr
     items = entries(industry)
     if mid is None or mid == "_none":
         return {"id": None, "ranked": ranked[:3], "why": "no clear match"}
+    if share and mid in AMOUNTS:                         # a share asked never gets an amount line (the coordinator, set B, 27 Dec 2026)
+        return {"id": None, "ranked": ranked[:3], "why": "a share asked; no amount answers it"}
     qual = qualified(question, mid, items)
     if qual:
         return {"id": None, "ranked": ranked[:3], "why": f"qualified: {qual}"}
