@@ -294,24 +294,57 @@ def shown_pages(links: Sequence[Dict[str, str]], lines: Sequence[str]) -> List[D
     return [x for x in links if not str(x.get("to") or "").startswith("/learn/") or cited(str(x["to"]))]
 
 
+# OWN-AI (the coordinator's C2, 27 Dec 2026; B7's go-ahead the same day): the word gate missed pages that answer in other words. "What was
+# India's GDP growth last quarter, and what drove it?" (ECO-01) never counted GDP (under four letters), and its answering FAQ ("How fast did
+# India grow in Jul-Sep 2026?") carries neither "growth" nor "quarter". So: an acronym the question writes in capitals (GDP, LRS, FTA) is one
+# of its words, matched whole (each counts as a hit, but all count as one word towards the half needed, so a comparison of four schemes
+# is not held to all four); and a closed list of word families reads "growth" in "grow", "drove" in "drivers" and "quarter" in a quarter
+# written as months (never a general cut: "month" is not "mon"). Words saying when stay counted: Fed and IMF pages answer "next year" in
+# those words, and leaving them out let sector pages through on one word (the 623, 27 Dec 2026).
+_GATE_FAMILY = {"growth": r"grow", "grew": r"grow", "growing": r"grow", "grows": r"grow", "grown": r"grow",
+                "drove": r"driv", "drives": r"driv", "driven": r"driv", "driving": r"driv", "drivers": r"driv", "driver": r"driv",
+                "quarter": r"quarter|\b(?:jan|apr|jul|oct)\w*\s?[\u2013-]\s?(?:mar|jun|sep|dec)\b",
+                "quarterly": r"quarter|\b(?:jan|apr|jul|oct)\w*\s?[\u2013-]\s?(?:mar|jun|sep|dec)\b"}
+_GATE_ACRONYM = re.compile(r"(?<![A-Za-z0-9])([A-Z]{2,5})s?(?![A-Za-z0-9])")
+
+
+def gate_words(question: str) -> Dict[str, str]:
+    """The question's own words the word gate counts, each with the pattern a piece must carry: words of four letters or more that are not
+    common (by their family where the closed list has one, else as written), keyed in lower case; and the acronyms it writes in capitals,
+    matched whole and keyed in capitals ("ETFs" is "ETF"). Pure: tested."""
+    q = question or ""
+    acronyms = {a.lower() for a in _GATE_ACRONYM.findall(q) if a not in ("US", "UK", "EU", "OK")}
+    out = {w: _GATE_FAMILY.get(w, re.escape(w)) for w in _WORD.findall(q.lower())
+           if w not in _COMMON and w not in acronyms and not (w.endswith("s") and w[:-1] in acronyms)}
+    out.update({a.upper(): r"\b" + re.escape(a) + r"s?\b" for a in acronyms})       # in capitals: gate_need counts them as one word
+    return out
+
+
+def gate_need(words: Dict[str, str]) -> int:
+    """How many of the gate's words a piece must carry: half, counting the acronyms (in capitals) as one word however many, so a comparison
+    of PPF, EPF, NPS and ELSS is not held to all four, while each acronym a piece carries still counts. Pure: tested."""
+    n = sum(1 for w in words if not w.isupper()) + (1 if any(w.isupper() for w in words) else 0)
+    return (n + 1) // 2
+
+
 def relevant(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, Any]]:
     """OWN-AI (docs/finlit-ai/NO-KEY-READINESS.md W1, measured 22 Dec 2026: 330 of 549 no-model piece lists held no piece on the question's
     own words): the pieces carrying at least half of the question's own words (the same rule the drill measures, drill.on_topic), in their
     order. A question with no words of its own (or none given) keeps every piece. Pure: tested."""
     rows = [p for p in pieces if isinstance(p, dict)]
-    words = {w for w in _WORD.findall((question or "").lower()) if w not in _COMMON}
+    words = gate_words(question)
     if not words:
         return rows
-    need = (len(words) + 1) // 2
+    need = gate_need(words)
 
     def hits(p: Dict[str, Any]) -> int:
         body = f"{p.get('doc') or ''} {p.get('heading') or ''} {p.get('cite') or ''} {p.get('text') or ''}".lower()
-        return sum(1 for w in words if w in body)
+        return sum(1 for rx in words.values() if re.search(rx, body))
 
     def named_in_title(p: Dict[str, Any]) -> bool:     # the recall check: the question's name or acronym and two of its words in the title
         title = f"{p.get('doc') or ''} {p.get('heading') or ''}".lower()
         return (any(re.search(r"\b" + re.escape(a) + r"\b", title) for a in anchors)
-                and sum(1 for w in words if re.search(r"\b" + re.escape(single.get(w, w)), title)) >= 2)
+                and sum(1 for w, rx in words.items() if re.search(rx if w.isupper() else r"\b" + re.escape(single.get(w, w)), title)) >= 2)
     anchors = anchors_of(question)
     single = {a.lower(): a[:-1].lower() for a in _ANCHOR.findall((question or "").strip()) if _PLURAL_ACRONYM.fullmatch(a)}   # "nbfcs" -> "nbfc"
     if my_money(question):          # the member's own money: an industry report's pieces are not on it (PFT-01), unless written for it
