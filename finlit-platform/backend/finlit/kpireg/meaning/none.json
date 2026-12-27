@@ -1,0 +1,55 @@
+{
+ "industry": "*",
+ "written": "B7, 26 Dec 2026: questions that name no measure FinLit reads, by general class only (the coordinator's cause 3), never from a question list: a rate the company offers customers, the member's own money, counts of branches or cards, news and penalties, share-price moves, forecasts and advice",
+ "measures": [
+  {
+   "id": "_none",
+   "plain": "Not a measure FinLit reads from the company's results or the KPI registry.",
+   "asks": [
+    "is my money safe in my account",
+    "any penalty from the regulator",
+    "latest news about it",
+    "was it fined",
+    "why is the share price falling",
+    "stock went up today",
+    "target price",
+    "will profit grow next year",
+    "what will results be next quarter",
+    "forecast for next year",
+    "should i buy the shares",
+    "is it a good investment",
+    "kya share kharidna chahiye",
+    "share ka bhav kya hai"
+   ]
+  },
+  {
+   "id": "_none",
+   "for": [
+    "Banks"
+   ],
+   "plain": "Not a measure FinLit reads from the company's results or the KPI registry.",
+   "asks": [
+    "what interest rate does it pay on fixed deposits",
+    "what is its home loan rate",
+    "savings account interest rate offered",
+    "what rate will i get on a deposit",
+    "my loan emi with them",
+    "my account balance",
+    "can i open an account online",
+    "mera fd kitne din mein mature hoga",
+    "how many branches does it have",
+    "how many atms",
+    "how many credit cards has it issued",
+    "number of customers added this month",
+    "what is the fd rate for one year",
+    "current car loan rate",
+    "what is its mclr now",
+    "recurring deposit rate",
+    "credit card interest charged",
+    "best rate for senior citizens",
+    "personal loan interest",
+    "kitne byaaj dar par loan milega"
+   ]
+  }
+ ]
+}
