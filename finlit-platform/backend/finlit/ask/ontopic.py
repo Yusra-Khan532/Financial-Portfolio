@@ -39,7 +39,9 @@ def honest_gap(answer: str) -> bool:
     (ladder.UNHELD) or "does not keep" (ask/nodata). They repeat the question, so they scored as direct, and the head-to-head overstated FinLit's
     own path. Pure: tested."""
     from .ladder import HAVE_INTRO, UNHELD
-    leads = (HAVE_INTRO, UNHELD.split("{")[0].rstrip(), "FinLit does not keep")
+    # an answer document's not-held verdict ("FinLit doesn't hold a direct answer to this. The closest it holds is ..."; B3, 27 Dec 2026) is one
+    # too: graded as a gap, or as a fail when a block below holds the asked measure (leadcheck.denies_what_it_shows, read first)
+    leads = (HAVE_INTRO, UNHELD.split("{")[0].rstrip(), "FinLit does not keep", "FinLit doesn't hold a direct answer", "FinLit does not hold a direct answer")
     body = _body(answer)
     return bool(body) and body[0].lower().startswith(tuple(x.lower() for x in leads))
 

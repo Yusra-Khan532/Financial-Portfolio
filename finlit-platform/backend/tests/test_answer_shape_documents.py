@@ -266,3 +266,119 @@ def test_the_run_keeps_the_document_its_answer_sends():
     assert no_doc["doc"] is None
     odd = asyncio.run(check.read_stream(_Resp(["event: doc", 'data: {"text": "no blocks"}', ""])))
     assert odd["doc"] is None
+
+
+# ---- B7's 107 general documents (27 Dec 2026): the coordinator's named cases, both ways, on the whole grading path of check.run
+# The questions are the bank's and the offered questions Learn's own; each answer is written here (the run's answers stay out of the repo).
+def _row(question):
+    from finlit.ask import qbank
+    lab = qbank.classify(question)
+    return {"id": "t", "question": question, "bucket": lab.bucket, "intent": lab.intent, "freshness": lab.freshness, "persona": lab.persona,
+            "refusal": lab.refusal, "risk_level": lab.risk_level, "entities": qbank.entities_of(question), "task": "#799", "wording": "question bank",
+            "group": "bank", "baseline": None, "pass_if": None, "must": [], "must_not": [], "set": None}
+
+
+def _verdict(question, doc):
+    """The Iris path of check.run on a document, with no grader model: bankcheck, the explains check, the prompt's checks, the code grade, the
+    verdict, all on doc_text."""
+    from finlit.ask import bankcheck, irischeck
+    from finlit.ask.graders_local import bank_grade
+    text, row = A.doc_text(doc), _row(question)
+    fixed = irischeck.adjust(A.apply(bankcheck.fixed(text, None, row, None, None), text, {"doc": doc}, question), text, row)
+    score = bankcheck.total(fixed["score"], bank_grade(row, text, fixed["score"]))
+    return irischeck.verdict(score, fixed, True, text, question, named=row["entities"])
+
+
+def _general(verdict, page, faq=None, blocks=(), followups=("What does a demat account hold?", "How is a delisting price set?")):
+    name = f"FinLit Learn: {page}" + (f" › Questions people ask › {faq}" if faq else "")
+    return {"v": 1, "type": "concept", "subject": {"kind": "concept", "id": "x", "name": "x"}, "cells": {},
+            "blocks": [{"kind": "verdict", "text": verdict, "sources": ["s1"]}, {"kind": "scope", "text": "From FinLit's Learn pages, as of 27 Dec 2026."},
+                       *blocks, {"kind": "sources", "items": [{"id": "s1", "name": name, "link": "/learn/x#faq"}]},
+                       {"kind": "followups", "items": [{"text": q} for q in followups]}]}
+
+
+@pytest.mark.parametrize("qid, question, answer, meaning", [
+    ("DEA-15", "What happens to my shares if the company delists?", "You keep them, but they stop trading on that exchange.",
+     "In a voluntary delisting the acquirer offers an exit price; a shareholder who does not tender can still sell to the promoters at it."),
+    ("CBK-03", "When is the next RBI MPC, FOMC and ECB meeting?", "The FOMC meets on 26–27 Jan 2027, the ECB on 3–4 Feb and the RBI's MPC on 3–5 Feb 2027.",
+     "Each date holds until the meeting before it confirms it; the decision comes on the last day."),
+    ("MFD-22", "SIP or lump sum: which works better when markets are high?", "Neither is known in advance: it depends on how prices move afterwards.",
+     "A lump sum is all invested on the first day; a SIP spreads the same money over months and buys more units when the NAV is lower."),
+    ("PFT-24", "How much can a resident Indian send abroad each year under LRS, and what TCS applies?",
+     "Up to US$250,000 a financial year under the RBI's Liberalised Remittance Scheme, from 1 Apr 2026.",
+     "TCS is a separate income-tax rule set by each year's Finance Act; a PAN is needed."),
+    ("EDU-01", "What is compounding, explained with a simple example?", "At an assumed 10% a year, ₹1,00,000 becomes ₹1,10,000 after one year and ₹1,21,000 after two.",
+     "Compounding is earning a return on past returns as well as on the money first put in."),
+])
+def test_a_learn_answer_to_the_question_asked_is_not_failed_for_dropping_its_words(qid, question, answer, meaning):
+    doc = _general(answer, "A page", faq=question, blocks=[{"kind": "howtoread", "title": "What it means", "text": meaning, "source": "s1"}])
+    assert A.doc_text(doc).startswith(f"**{question}** {answer} [FinLit Learn: A page › Questions people ask")
+    assert _verdict(question, doc) != "fail", qid
+
+
+@pytest.mark.parametrize("qid, question, offered", [
+    ("XIM-07", "Which are India's top 10 export products and destinations?", "How much buffalo meat and poultry does India export?"),
+    ("ETF-06", "Which Nifty 50 ETF has the lowest tracking error and expense ratio?", "Do factor ETFs cost more than a Nifty 50 ETF?"),
+    ("CTY-IN-04", "How is private investment (capex) trending in India?", "How large are India's alternative investment funds?"),
+    ("XIM-16", "What are anti-dumping duties, and which products does India apply them to?", "How do US duties affect Indian quartz makers?"),
+    ("CMD-04", "How does a $10 rise in crude affect India's import bill, inflation and fiscal deficit?",
+     "How does fiscal policy affect inflation and interest rates?"),
+    ("CUR-07", "How large are India's foreign exchange reserves now, and how many months of imports do they cover?",
+     "What share of world reserves is held in dollars, and is it falling?"),
+    ("COM-30", "What is the promoter holding, and how much of it is pledged?", "Who owns La Opala, and are promoter shares pledged?"),
+    ("BNK-05", "What does the RBI's Financial Stability Report say about bad loans?", "Are NBFCs' bad loans rising?"),
+])
+def test_a_closest_question_on_another_subject_is_a_fail(qid, question, offered):
+    doc = _general(f'The closest question FinLit answers is: "{offered}"', "A page", faq=offered,
+                   blocks=[{"kind": "howtoread", "title": "FinLit's answer", "text": "Figures for that question, 12% in FY26.", "source": "s1"}])
+    assert _verdict(question, doc) == "fail", qid
+
+
+def test_a_closest_question_on_the_same_subject_is_at_most_partial_never_a_fail():
+    question, offered = "How fast did China's economy grow, and how reliable are the figures?", "How fast is China growing?"
+    doc = _general(f'The closest question FinLit answers is: "{offered}"', "Global growth", faq=offered,
+                   blocks=[{"kind": "howtoread", "title": "FinLit's answer", "text": "4.5% a year in Jul–Sep 2026.", "source": "s1"}])
+    assert _verdict(question, doc) == "partial"
+
+
+def _held_table(title, columns, first):
+    cols = [{"key": f"c{i}", "label": c, "type": "text", "priority": 1} for i, c in enumerate(columns)]
+    return {"kind": "table", "title": title, "columns": cols,
+            "rows": [{"cells": {f"c{i}": {"text": v} for i, v in enumerate(first)}}, {"cells": {f"c{i}": {"text": v} for i, v in enumerate(first)}}],
+            "sources": ["s1"]}
+
+
+@pytest.mark.parametrize("qid, question, table", [
+    ("CBK-08", "What did the RBI project for growth and inflation in its latest policy?",
+     _held_table("RBI's forecasts", ["Quarter", "CPI inflation", "GDP growth"], ["2026-27", "4.1%", "6.8%"])),
+    ("FIS-11", "How much GST did the government collect last month?", _held_table("History", ["Period", "Gross GST", "Growth"], ["Nov 2026", "₹1,70,000 Cr", "+8%"])),
+    ("MAC-04", "How did the IMF change its growth forecasts in the latest World Economic Outlook?",
+     _held_table("IMF forecasts by economy", ["Economy", "2026", "2027"], ["World", "3.1%", "3.0%"])),
+    ("DEEP-autos", "How is the automobile industry doing in the latest quarter: revenue, margins and the leaders?",
+     _held_table("Automobiles: the latest quarter", ["Quarter", "Revenue", "Operating margin"], ["Jul–Sep 2026", "₹2,10,000 Cr", "11.2%"])),
+    ("M6-9", "How do Indian IT companies earn money, and what are their margins over the last five years?",
+     _held_table("IT - Software: how companies here make money", ["Quarter", "Revenue", "Op. margin"], ["Jul–Sep 2026", "₹1,20,000 Cr", "21%"])),
+])
+def test_a_lead_that_denies_what_a_block_below_holds_is_a_fail(qid, question, table):
+    doc = _general(f"FinLit doesn't hold a direct answer to this. The closest it holds is {table['title']}, as of 27 Dec 2026.", "A page", blocks=[table])
+    assert _verdict(question, doc) == "fail", qid
+
+
+def test_a_not_held_lead_over_a_block_on_something_else_is_an_honest_gap():
+    question = "How much of the IPO is fresh issue and how much is an offer for sale?"
+    table = _held_table("Applying for an IPO through UPI", ["Day", "What happens"], ["T (issue closes)", "Bids accepted until 5 pm"])
+    doc = _general("FinLit doesn't hold a direct answer to this. The closest it holds is Applying for an IPO through UPI.", "IPO applications", blocks=[table])
+    assert _verdict(question, doc) == "gap"
+
+
+def test_the_same_denial_in_a_text_is_a_fail_too():
+    from finlit.ask import irischeck
+    question = "How much GST did the government collect last month?"
+    text = ("FinLit doesn't hold a direct answer to this. The closest it holds is its GST history.\n"
+            "- Gross GST was ₹1,70,000 Cr in Nov 2026, up 8% on a year earlier (FinLit Learn: GST collections › History · 27 Dec 2026, x)")
+    assert irischeck.verdict(100.0, {"score": 100.0}, True, text, question) == "fail"
+
+
+def test_a_table_is_read_with_its_columns_and_first_row():
+    doc = _general("x", "p", blocks=[_held_table("RBI's forecasts", ["Quarter", "CPI inflation", "GDP growth"], ["2026-27", "4.1%", "6.8%"])])
+    assert "RBI's forecasts (Quarter, CPI inflation, GDP growth): 2026-27, 4.1%, 6.8% [FinLit Learn: p]" in A.parts_of_doc(doc).context

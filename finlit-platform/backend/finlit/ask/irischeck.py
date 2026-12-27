@@ -133,6 +133,10 @@ def _verdict(score: Optional[float], fixed: Dict[str, Any], answered: bool, text
         return "fail"
     if engine == CLARIFY_ENGINE:               # a clarify is judged by whether the prompt needed one, never by its wording or score
         return "pass" if clarify_is_right(question or "", named) else "fail"
+    if question and text:
+        from .leadcheck import denies_what_it_shows      # the coordinator, 27 Dec 2026: "FinLit doesn't hold it" over a block that holds it
+        if denies_what_it_shows(question, text):
+            return "fail"
     if honest_gap(text):
         return GAP
     if question and text:                      # the hand-read of 22 Dec 2026: no line on the question's subject and topic is a fail
@@ -141,6 +145,9 @@ def _verdict(score: Optional[float], fixed: Dict[str, Any], answered: bool, text
             return "fail"
         from .leadcheck import lead_answers   # the coordinator, 27 Dec 2026: an FAQ lead that answers another question is a fail
         if not lead_answers(question, text)[0]:
+            return "fail"
+        from .leadcheck import closest_answers  # the coordinator, 27 Dec 2026: the closest question offered must share the question's subject
+        if not closest_answers(question, text)[0]:
             return "fail"
     if s >= rule["pass"] and not fixed.get("advice") and (fixed.get("own") or {}).get("ok", True):
         return "pass"

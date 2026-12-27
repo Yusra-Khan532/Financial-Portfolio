@@ -66,7 +66,10 @@ def test_the_answer_check_and_the_smoke_set_carry_it():
     it in each record and never as a problem (report-only)."""
     root = pathlib.Path(A.__file__).resolve().parent
     check = (root / "check.py").read_text(encoding="utf-8")
-    assert check.count('fixed = answershape.apply(fixed, got["text"], info, question)') == 2
+    # B3, 27 Dec 2026: both paths now grade `graded_text`, which is the member's text for a text answer and answershape.doc_text(doc) for an
+    # answer sent as a document (so a document is graded on the same points); the call and its place after the own-data check are unchanged
+    assert check.count('fixed = answershape.apply(fixed, graded_text, info, question)') == 2
+    assert check.index("own_apply(fixed, got[\"text\"]") < check.index('fixed = answershape.apply(fixed, graded_text, info, question)')
     smoke = (root / "smoke.py").read_text(encoding="utf-8")
     assert '"explains": explains(' in smoke
 

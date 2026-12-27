@@ -98,8 +98,23 @@ def _bank_df() -> Counter:
     return _df
 
 
+# An answer document's verdict that is a Learn FAQ's answer, as the graders' text writes it (answershape.doc_text): its question in bold, the
+# answer, and the badge naming the page's "Questions people ask".
+_DOC_FAQ = re.compile(r"^\*\*(.{3,300}?)\*\* (.{1,2000}?) \[FinLit Learn: [^\]\n]{1,160}? › Questions people ask[^\]\n]{0,60}\]$")
+
+
+def _doc_faq(answer: str) -> Optional[Tuple[str, str]]:
+    """(the FAQ's question, its whole answer) when the answer's first line is a document's FAQ verdict; None otherwise. Pure."""
+    first = next((x.strip() for x in (answer or "").splitlines() if x.strip()), "")
+    m = _DOC_FAQ.match(first)
+    return (m.group(1).strip(), m.group(2).strip()) if m else None
+
+
 def faq_lead(answer: str) -> Optional[Tuple[str, str]]:
     """The FAQ that leads the answer, as (its question, its first sentence), or None when the first line is not an FAQ. Pure."""
+    doc = _doc_faq(answer)
+    if doc:
+        return doc[0], _FIRST.split(doc[1], maxsplit=1)[0]
     for line in (answer or "").splitlines():
         line = line.strip()
         if not line.startswith("- "):
@@ -205,6 +220,9 @@ def asked_not_answered(question: str, faq_question: str, faq_answer: str) -> lis
 
 def faq_whole(answer: str) -> Optional[Tuple[str, str]]:
     """The leading FAQ as (its question, its whole answer as the lead line holds it), or None. Pure."""
+    doc = _doc_faq(answer)
+    if doc:
+        return doc
     for line in (answer or "").splitlines():
         line = line.strip()
         if not line.startswith("- "):
@@ -232,3 +250,67 @@ def not_a_pass(question: Optional[str], text: Optional[str]) -> Optional[str]:
         return None
     missing = asked_not_answered(question, *lead)
     return f"asked word not answered: {', '.join(missing)}" if missing else None
+
+
+# ------------------------------------------------------------------------------------------------ the closest question offered
+# The coordinator, 27 Dec 2026, on B7's 107 general documents: "Direct must fail when line one, or the closest question offered, doesn't share the
+# question's subject" (XIM-07: India's top 10 exports answered with buffalo meat; ETF-06, CTY-IN-04, XIM-16, CMD-04, CUR-07, COM-30, BNK-05). The
+# question offered is read by the same rule as a leading FAQ's question (another measure, company or place is a fail), and an institution the
+# question names (the RBI, SEBI, the IMF) must stand in it too: "Are NBFCs' bad loans rising?" is not the RBI's Financial Stability Report.
+_INSTITUTION = re.compile(r"\b(?:rbi|sebi|amfi|imf|nse|bse|mospi|irdai|pfrda|npci|cbdt|cbic|gst council|opec|world bank|ecb|fomc|fed|federal reserve|"
+                          r"financial stability report|world economic outlook|mpc)\b", re.I)
+_SAME_INSTITUTION = {"federal reserve": "fed", "fomc": "fed", "mpc": "rbi"}
+
+
+def _institutions(text: str) -> Set[str]:
+    return {_SAME_INSTITUTION.get(m.lower(), m.lower()) for m in _INSTITUTION.findall(text or "")}
+
+
+def closest_offered(text: Optional[str]) -> Optional[str]:
+    """The question an answer offers in its place ("The closest question FinLit answers is: \"...\""), or None. Pure."""
+    first = next((x.strip() for x in (text or "").splitlines() if x.strip()), "")
+    if not first.startswith(CLOSEST):
+        return None
+    said = first[len(CLOSEST):].strip()
+    m = re.match(r"[\"“]([^\"”\n]{3,300})[\"”]", said)
+    return (m.group(1) if m else said.split("?")[0] + "?").strip()
+
+
+def closest_answers(question: Optional[str], text: Optional[str]) -> Tuple[bool, str]:
+    """(False, why) when the closest question an answer offers is on another subject; (True, "") otherwise, and for an answer offering none, or
+    a pinned pair. Pure: tested."""
+    offered = closest_offered(text)
+    if not offered or not question or (question.strip(), offered) in PINS:
+        return True, ""
+    ok, why = answers_asked(question, offered, "")
+    if not ok:
+        return False, "the closest question offered: " + why
+    lost = sorted(_institutions(question) - _institutions(offered))
+    return (False, f"the closest question offered: another subject: {lost[0]} not in it") if lost else (True, "")
+
+
+# ------------------------------------------------------------------------------------------------ denies what it shows
+# The coordinator, 27 Dec 2026 (CBK-08, FIS-11, MAC-04, DEEP-autos, M6-9): a first line that says FinLit doesn't hold the answer while a line
+# below holds the asked measure with its figures is a fail: the answer tells the reader the opposite of what it shows.
+_DENIES = re.compile(r"\bfinlit (?:doesn't|does not|didn't|did not) (?:hold|have|find)\b|\bfinlit holds no\b|\bnot held by finlit\b", re.I)
+_FIGURE = re.compile(r"\d(?:[\d,.]{0,20})\s?(?:%|cr\b|crore|lakh|bn\b|billion|tonnes|\$)|[₹$]\s?\d", re.I)
+_BADGE = re.compile(r"\[[^\]\n]{0,200}\]|\(FinLit Learn:[^)\n]{0,300}\)")
+
+
+def denies_what_it_shows(question: Optional[str], text: Optional[str]) -> Optional[str]:
+    """Why the answer denies what it shows (its first line says FinLit does not hold it, and a later line carries a figure and at least a third
+    of the question's own words, the source badges left out), or None. Pure: tested."""
+    lines = [x.strip() for x in (text or "").splitlines() if x.strip()]
+    if not question or len(lines) < 2 or not _DENIES.search(lines[0]):
+        return None
+    asked = _stems(question) - _GENERIC
+    if not asked:
+        return None
+    for line in lines[1:]:
+        if re.match(r"^\**sources?\s?:", line, re.I):
+            continue
+        body = _BADGE.sub(" ", line)
+        shared = asked & (_stems(body) - _GENERIC)
+        if shared and _FIGURE.search(body) and len(shared) * 3 >= len(asked):
+            return "it says FinLit does not hold it, yet shows " + ", ".join(sorted(shared))
+    return None

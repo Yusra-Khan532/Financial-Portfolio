@@ -199,6 +199,14 @@ def followup_problems(question: str, followups: Sequence[str]) -> List[str]:
 # "Context" count by what the blocks hold, never by a heading; the follow-ups are the document's own list. What a document really lacks (no
 # follow-ups, nothing that says what the figures mean for a reader) still costs the same marks as in a text.
 _REF = re.compile(r"\{([a-z][a-z0-9_.]*)\}")
+_FAQ_MARK = " › Questions people ask › "                     # a Learn FAQ's source name: "FinLit Learn: <page> › Questions people ask › <question>"
+CLOSEST = "The closest question FinLit answers is:"             # the same opener leadcheck reads
+
+
+def _faq_asked(ids: Sequence[object], listed: Dict[str, Dict[str, object]]) -> str:
+    """The question of the Learn FAQ a block's first source is, or "" when it is not one."""
+    first = next((listed[str(i)] for i in ids or () if str(i) in listed), None)
+    return str(first.get("name") or "").partition(_FAQ_MARK)[2].strip() if first else ""
 _MEANING_BLOCKS = ("howtoread", "definition")             # blocks whose words say what a figure or a term means
 _CONTEXT_BLOCKS = ("table", "chart", "bridge", "timeline", "quote", "twosides", "points")     # sourced facts beyond the lead
 
@@ -223,7 +231,10 @@ def _badge(ids: Sequence[object], listed: Dict[str, Dict[str, object]], cells: D
     names = [listed[str(i)] for i in ids or () if str(i) in listed]
     if not names:
         return ""
-    first = names[0]
+    first = dict(names[0])
+    page, _, asked = str(first.get("name") or "").partition(_FAQ_MARK)
+    if asked:
+        first["name"] = page[:80] + _FAQ_MARK.rstrip(" ›")
     periods = []
     for cid in _REF.findall(str(text or "")):
         c = cells.get(cid)
@@ -255,6 +266,10 @@ def parts_of_doc(doc: Dict[str, object], followups: Optional[Sequence[str]] = No
         if k == "verdict" and not lead:
             q = b.get("quoted") if isinstance(b.get("quoted"), dict) else {}
             lead = " ".join(said(b.get("text"), src + ([q["source"]] if q.get("source") else [])).split())
+            faq = _faq_asked(src, listed)
+            text = _filled(b.get("text"), cells)
+            if lead and faq and not text.startswith(CLOSEST) and faq.lower() not in text.lower():
+                lead = f"**{faq}** {lead}"      # a Learn FAQ's answer leads as it does in a text answer: its own question in bold, then the answer
         elif k == "keyfigures":
             for x in b.get("items") or []:
                 ref = "{" + str(x.get("cell") or "") + "}"
@@ -276,7 +291,19 @@ def parts_of_doc(doc: Dict[str, object], followups: Optional[Sequence[str]] = No
             for side in (b.get("left"), b.get("right")):
                 for x in (side or {}).get("points") or []:
                     context.append(said(x, src))
-        elif k in ("table", "chart", "bridge"):
+        elif k == "table":      # its title, its columns and its first row, so what it holds is read (the asked measure, its figures)
+            cols = [c for c in b.get("columns") or [] if isinstance(c, dict)]
+            rows = [r for r in b.get("rows") or [] if isinstance(r, dict)]
+            head = str(b.get("title") or b.get("note") or "table")
+            if cols:
+                head += " (" + ", ".join(str(c.get("label") or "") for c in cols) + ")"
+            if cols and rows:
+                cells_of = rows[0].get("cells") if isinstance(rows[0].get("cells"), dict) else {}
+                vals = [cells_of.get(str(c.get("key"))) or {} for c in cols]
+                head += ": " + ", ".join(t for t in (_filled("{" + v["cell"] + "}" if v.get("cell") else v.get("text") or v.get("blank"), cells)
+                                                     for v in vals if isinstance(v, dict)) if t)
+            context.append(said(head, src))
+        elif k in ("chart", "bridge"):
             context.append(said(b.get("title") or b.get("note") or k, src + ([b["source"]] if b.get("source") else [])))
         elif k == "watch":
             for x in b.get("items") or []:
