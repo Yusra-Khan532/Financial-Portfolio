@@ -182,8 +182,10 @@ EVERYDAY = {"stock": "Stock (share)", "stocks": "Stock (share)", "security": "Se
             "leverage ratio": "Leverage multiple",
             # OWN-AI's list (26 Dec 2026, every one-word alias that resolved to another entry): the investor meaning, or no card for a plain
             # word or a site label that an alias would have turned into a neighbouring entry
-            "profit": "Net income (net profit, PAT)", "turnover": "Revenue (sales)", "call": "Option (call and put)", "put": "Option (call and put)",
-            **{w: None for w in ("investing", "financing", "offer", "carry", "promote", "sponsor", "retention", "gap", "average", "strong", "healthy",
+            # "profit" and "investing" left the list when each got its own Glossary entry (AI-CONTENT and the coordinator, 26 Dec 2026): the
+            # entry under the word's own name is the answer, so no neighbouring entry needs keeping out
+            "turnover": "Revenue (sales)", "call": "Option (call and put)", "put": "Option (call and put)",
+            **{w: None for w in ("financing", "offer", "carry", "promote", "sponsor", "retention", "gap", "average", "strong", "healthy",
                                  "terms", "pipeline", "sovereign", "investments", "reserves", "acquirer", "issuer", "mom", "employees", "seasonal",
                                  "queries", "ranked", "confirmed", "fading", "gaining", "weakening", "washout", "thrust", "stretched", "delisting",
                                  "price", "tax", "credit")}}
