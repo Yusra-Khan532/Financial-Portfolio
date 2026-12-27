@@ -284,3 +284,9 @@ async def test_an_index_whose_last_close_is_older_says_its_own_day():
     level = {"marketOpen": False, "items": [dict(ANSWERS["/api/indices"]["items"][0]), {**ANSWERS["/api/indices"]["items"][1], "date": "2026-12-23"}]}
     doc = await made("MKT-01", **{"/api/indices": level})
     assert D.validate(doc) == [] and lead(doc) == "The Nifty 50 closed at 26,150.40 on 24 Dec 2026, up 0.42%, and the Sensex at 85,410.15 on 23 Dec 2026, the last close FinLit holds, down 0.10%."
+
+
+async def test_a_year_ago_that_is_the_lowest_is_one_row_and_one_equal_to_the_latest_keeps_its_own():
+    rows = lambda doc: [r["cells"]["c0"]["text"] for r in next(b for b in doc["blocks"] if b["kind"] == "table")["rows"]]          # noqa: E731
+    assert rows(await made("ECO-05", **output(13.2, -0.9))) == ["Latest", "The one before", "Lowest since Oct 2024"]
+    assert "A year earlier" in rows(await made("ECO-05", **output(-0.9, -0.9)))

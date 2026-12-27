@@ -249,7 +249,7 @@ def _macro(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     whole = len(seen) == len(pts)                          # the line starts where FinLit's record does: the extreme is of what is held, not of all time
     since = f"{'FinLit holds, ' if whole else ''}since {label(seen[0][0], 'M' if freq == 'D' and whole else freq)}"
     s.blocks.append({"kind": "scope", "text": f"{a['what']} The figures are the official ones." + (f" The latest is the {top} {since}." if top else "")})
-    rows: List[List[str]] = [["Latest", "now", label(d, freq)], ["The one before", "prev", label(pd, freq)], *([["A year earlier", "year", label(year[0], freq)]] if year else []),
+    rows: List[List[str]] = [["Latest", "now", label(d, freq)], ["The one before", "prev", label(pd, freq)], *([["A year earlier", "year", label(year[0], freq)]] if year and (year not in (hi, lo) or year[1] == v) else []),
                              *[[f"{w} {since}", s.put(k, p[1], unit, label(p[0], freq)), label(p[0], freq)] for w, k, p in (("Highest", "hi", hi), ("Lowest", "lo", lo)) if p[1] != v or hi[1] == lo[1]]]
     s.table("The latest beside earlier readings", ("Reading", "Reserves, US$ billion" if key == "fx_reserves" else a["name"].split(",")[0], "When"), rows)
     s.line(a["head"], unit, freq, [(a["name"].split(",")[0], seen)], "The line starts away from zero, so small changes look larger." if key == "fx_reserves" else "", ran=a["name"].split(",")[0], around=("US$", " billion") if key == "fx_reserves" else ("", ""))
@@ -372,7 +372,7 @@ def _daily(s: _Series, pts: Points, unit: str, name: str, lead: str, scope: str,
     top = _extreme(v, hi[1], lo[1]) if year else ""
     s.blocks.append({"kind": "verdict", "text": lead.format(day=day(d), was=f"{moved(v, pv)} {{prev}} on {day(pd)}" + (f". A year earlier it was {{year}}, so {costs} {{chg}} {'more' if v >= year[1] else 'less'}" if year else "") + (f". The latest is the {top} in a year" if top else ""))})
     s.blocks.append({"kind": "scope", "text": scope})
-    s.table("The latest beside earlier readings", ("Reading", col, "When"), [["Latest", "now", day(d)], ["The day before", "prev", day(pd)], *([["A year earlier", "year", day(year[0])]] if year and year not in (hi, lo) else []),          # that day is then the highest or lowest row, told once
+    s.table("The latest beside earlier readings", ("Reading", col, "When"), [["Latest", "now", day(d)], ["The day before", "prev", day(pd)], *([["A year earlier", "year", day(year[0])]] if year and (year not in (hi, lo) or year[1] == v) else []),          # that day is then the highest or lowest row, told once
             *[[f"{w} in a year", s.put(k, p[1], unit, day(p[0])), day(p[0])] for w, k, p in (("Highest", "hi", hi), ("Lowest", "lo", lo)) if (p[1] != v or not top)]])
     s.line(title, unit, "M", [(name, thinned(pts)[-months - 1:])], ("Each point is the month's last reading." + (f" {note}" if note else "")), ran=title)
     s.blocks.append({"kind": "points", "title": "What to know", "items": [{"claim": c, "meaning": m, "source": s.src} for c, m in items]})
