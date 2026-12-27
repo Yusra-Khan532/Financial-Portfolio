@@ -483,3 +483,126 @@ def _cause_stands(slots: Sequence[Tuple[str, str]], offered: Dict[str, Offer], e
         if not any(CAUSE_SAID.search(s["text"]) and re.search(r"\b(?:" + rx + r")", s["text"], re.I) for s in sents):
             return False
     return True
+
+
+# ------------------------------------------------------------------------------------------------ the answer: line one, why, one thing, the rest
+KEPT = ("scope", "nothold", "sources", "followups")                  # code's own blocks: always kept, in their place
+NO_REASON = "FinLit holds no stated reason."
+_WHY = re.compile(r"^(?:What lies behind|What is behind)", re.I)
+
+
+def blocks_offered(doc: Dict[str, Any]) -> Dict[str, int]:
+    """{"table": 2, "chart": 3, "chart2": 5, "why": 4, ...}: the document's blocks a writer may choose, by name, to their place in the document. The
+    "why" block is the one that says what lies behind the result (FinLit's report, told()), else the company's own words (the quote block)."""
+    out: Dict[str, int] = {}
+    seen: Dict[str, int] = {}
+    for i, b in enumerate(doc.get("blocks") or []):
+        k = b.get("kind")
+        if k in ("verdict",) + KEPT:
+            continue
+        seen[k] = seen.get(k, 0) + 1
+        out[k if seen[k] == 1 else f"{k}{seen[k]}"] = i
+        if "why" not in out and k in ("howtoread", "points") and _WHY.match(str(b.get("title") or "")):
+            out["why"] = i
+    if "why" not in out:
+        q = next((i for i, b in enumerate(doc.get("blocks") or []) if b.get("kind") == "quote"), None)
+        if q is not None:
+            out["why"] = q
+    return out
+
+
+def _block_cells(b: Dict[str, Any]) -> List[str]:
+    return [c for c in D._cell_ids(b)]
+
+
+def _own(cells: Dict[str, Any], ids: Sequence[str]) -> set:
+    return D._own_figures(list(ids), cells)
+
+
+def compose(doc: Dict[str, Any], written: str, asked: Sequence[str] = (), names: Optional[Dict[str, str]] = None) -> Tuple[Optional[Dict[str, Any]], Dict[str, Any]]:
+    """The writer's choice made into an answer document (the coordinator's frame B, 27 Dec 2026): line one is the short phrase of the figure the
+    writer names first, with the reason FinLit holds for it (doc["reason"], kept by answerfill from companywords.cause) or "FinLit holds no
+    stated reason."; then the why block; then the first block the writer names (the one thing to look at); then the others it names, in its
+    order; then scope, what is not held, sources and follow-ups, as the document has them. The writer's own words go nowhere else.
+
+    (None, {"why": ...}) when the answer cannot be built: a slot that does not exist, no figure for line one, a line one that is not of what
+    was asked (`asked`: the lines the question asks about, "np", ...), a part asked with nothing that answers it, or fewer than two slots left.
+    A fact told twice is cut where it repeats (a table excepted). The caller then sends the composed answer."""
+    full, offered = offers(doc, names)
+    menu = blocks_offered(full)
+    cells = full["cells"]
+    slots = SLOT.findall(str(written or ""))
+    bad = [f"{k}:{v}" for k, v in slots if (k == "f" and f"f:{v}" not in offered) or (k == "b" and v not in menu) or k not in ("f", "b")]
+    if bad:
+        return None, {"why": "unknown slot", "slots": bad}
+    figs = [offered[f"f:{v}"] for k, v in slots if k == "f"]
+    first = next((o for o in figs if o.kind == "short" and o.lead), None) or next((o for o in figs if o.lead), None)
+    if first is None:
+        return None, {"why": "no figure for line one"}
+    if asked and first.measure not in asked:
+        return None, {"why": "line one is not of what was asked", "asked": list(asked), "led": first.measure}
+    reason = full.get("reason") if isinstance(full.get("reason"), dict) else None
+    line = render_slot(first)
+    if reason and reason.get("text") and first.measure in ("np", "pbt", "op") and reason.get("measure", "np") == first.measure:
+        text = f"{line}, {reason['text']}"
+    else:
+        text = f"{line}. {NO_REASON}" if not (reason and reason.get("text")) else line
+    text = text[0].upper() + text[1:]
+    text = text if text.endswith(".") else text + "."
+    if D.words_in(text, cells) > 45:
+        return None, {"why": "line one longer than 45 words"}
+    blocks = full["blocks"]
+    picked = list(dict.fromkeys(v for k, v in slots if k == "b" and v != "why"))
+    order = ([menu["why"]] if "why" in menu else []) + [menu[v] for v in picked if menu[v] != menu.get("why")]
+    told = _own(cells, first.cells)
+    out_blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": text}]
+    cut: List[str] = []
+    for kind in ("scope",):
+        out_blocks += [copy.deepcopy(b) for b in blocks if b.get("kind") == kind]
+    for i in order:
+        b = copy.deepcopy(blocks[i])
+        if b["kind"] not in ("table", "chart", "bridge"):           # one point per fact: what line one said is not said again
+            b = _without(b, told, cells)
+            if b is None:
+                cut.append(f"block {i}: only repeats line one")
+                continue
+            told |= _own(cells, _block_cells(b))
+        out_blocks.append(b)
+    out_blocks += [copy.deepcopy(b) for b in blocks if b.get("kind") in KEPT and b.get("kind") != "scope"]
+    if len(out_blocks) - sum(1 for b in out_blocks if b["kind"] in KEPT) < 2:
+        return None, {"why": "fewer than two slots left"}
+    shown = {_measure(_base(c)[0]) for b in out_blocks for c in _block_cells(b)} | {first.measure}
+    blank = " ".join(str(b.get("text") or "") for b in out_blocks if b["kind"] == "nothold").lower()
+    missing = [m for m in asked if m not in shown and (NAMES.get(m) or m).lower() not in blank]
+    if missing:
+        return None, {"why": "a part asked has nothing that answers it", "missing": missing}
+    result = {**{k: v for k, v in full.items() if k not in ("blocks", "reason")}, "blocks": out_blocks}
+    faults = D.validate(result)
+    if faults:
+        return None, {"why": "the document check", "faults": faults[:5]}
+    return result, {"led": first.slot, "blocks": [b["kind"] for b in out_blocks], "cut": cut, "reason": bool(reason and reason.get("text"))}
+
+
+def render_slot(o: Offer) -> str:
+    """A slot's phrase with its cells still as marks: the document keeps "{cell}", so the page and validate() read it like any designed answer."""
+    return o.text
+
+
+def _repeats(item: Dict[str, Any], told: set, cells: Dict[str, Any]) -> bool:
+    """An item whose figures were all told already (an item with no figure repeats nothing)."""
+    ids = [c for v in item.values() if isinstance(v, str) for c in D.refs(v)] + ([item["cell"]] if item.get("cell") else [])
+    own = _own(cells, ids)
+    return bool(own) and own <= told
+
+
+def _without(b: Dict[str, Any], told: set, cells: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """A block without the items that only repeat facts already told; None when nothing of its own is left."""
+    if b["kind"] in ("keyfigures", "points") and isinstance(b.get("items"), list):
+        keep = [x for x in b["items"] if not _repeats(x, told, cells)]
+        least = 2
+        if len(keep) < least:
+            return None if len(keep) < len(b["items"]) else b
+        b["items"] = keep
+        return b
+    ids = _own(cells, _block_cells(b))
+    return None if ids and ids <= told else b

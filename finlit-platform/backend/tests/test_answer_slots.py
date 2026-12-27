@@ -217,3 +217,61 @@ def test_quarters_are_named_the_indian_way():
     assert S.fy_quarter("Dec 2025") == "Q3 FY26" and S.fy_quarter("FY26") == "FY26" and S.fy_quarter("Aug 2026") is None
     out, offers = S.offers(_loss_doc(-50.0, -80.0))
     assert S.render(out, offers["f:np.short"]) == "standalone net loss narrowed on the year to \u20b950 crore in Q2 FY27"
+
+
+# ------------------------------------------------------------------------------------------------ the answer: line one, why, one thing, the rest
+def _titan(reason=True):
+    with open(os.path.join(HERE, "..", "..", "docs", "finlit-ai", "answer-doc", "results-titan.json"), encoding="utf-8") as f:
+        d = json.load(f)
+    d["private"] = False
+    if reason:
+        d["reason"] = {"text": "after a larger gain on an investment than a year earlier", "measure": "np"}
+    return d
+
+
+def _verdict(doc):
+    return D.said(doc["blocks"][0]["text"], doc["cells"])
+
+
+def test_line_one_is_the_short_figure_with_its_held_reason_then_why_then_the_one_thing_then_the_rest():
+    got, info = S.compose(_titan(), "{f:np.short}\n{b:bridge}\n{b:table}")
+    assert got is not None, info
+    assert re.fullmatch(r"Net profit (rose|fell) [\d.]+% on the year to ₹[\d,]+ crore in Q2 FY27, after a larger gain on an investment than a "
+                        r"year earlier\.", _verdict(got)), _verdict(got)
+    kinds = [b["kind"] for b in got["blocks"]]
+    assert kinds[:5] == ["verdict", "scope", "howtoread", "bridge", "table"] and kinds[-2:] == ["sources", "followups"]
+    assert got["blocks"][2]["title"].startswith("What lies behind") and D.validate(got) == [] and "reason" not in got
+
+
+def test_no_held_reason_is_said_so():
+    got, _ = S.compose(_titan(reason=False), "{f:np.short}\n{b:table}")
+    assert _verdict(got).endswith("in Q2 FY27. FinLit holds no stated reason.")
+
+
+@pytest.mark.parametrize("written,asked,why", [
+    ("{f:np.short}\n{b:radar}", (), "unknown slot"),
+    ("{f:np.huge}\n{b:table}", (), "unknown slot"),
+    ("{b:table}", (), "no figure for line one"),
+    ("{f:np.short}\n{b:table}", ("rev",), "not of what was asked"),
+    ("{f:np.short}\n{b:howtoread}", ("np", "debt"), "nothing that answers"),
+])
+def test_an_answer_that_cannot_be_built_falls_back_to_the_composed_one(written, asked, why):
+    got, info = S.compose(_titan(), written, asked)
+    assert got is None and why in info["why"], info
+
+
+def test_fewer_than_two_slots_fall_back():
+    d = _titan()
+    d["blocks"] = [b for b in d["blocks"] if not str(b.get("title") or "").startswith("What lies behind") and b["kind"] != "quote"]
+    got, info = S.compose(d, "{f:np.short}")
+    assert got is None and "fewer than two" in info["why"]
+
+
+def test_a_fact_line_one_told_is_not_told_again():
+    got, info = S.compose(_titan(), "{f:np.short}\n{b:keyfigures}\n{b:table}")
+    assert got is not None, info
+    told = D._own_figures([c for c in D.refs(got["blocks"][0]["text"])], got["cells"])
+    for b in got["blocks"][1:]:
+        if b["kind"] == "keyfigures":
+            for x in b["items"]:
+                assert not (D._own_figures([x["cell"]], got["cells"]) <= told), x
