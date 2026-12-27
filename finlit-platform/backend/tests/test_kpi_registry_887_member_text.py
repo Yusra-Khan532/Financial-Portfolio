@@ -46,7 +46,7 @@ def test_a_required_ratio_read_and_not_found_says_so_without_contradiction():
     k = next(k for k in R.BANKS.kpis if k.required)
     r = S.reason(k, "ABC Bank", Q2, TODAY, [_doc(R.RESULTS)], {"r": "rules"})
     assert r["reason"] == "not_found" and r["required"] is True
-    assert r["why"] == "FinLit hasn't read this figure from the results filing of 19 Oct 2026 yet. The filing's format requires it, so it's in there."
+    assert r["why"] == "FinLit hasn't read this figure from the results filing of 19 Oct 2026 yet. The filing's format requires this line, so the filing should hold it."
     assert "may be printed" not in r["why"]
 
 

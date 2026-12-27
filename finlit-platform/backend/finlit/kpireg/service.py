@@ -135,7 +135,7 @@ def reason(kpi: R.Kpi, name: str, end: date, today: date, docs: Sequence[Dict[st
     # the field, never by reading the words (the coordinator, 27 Dec 2026). `why` is the member's own text: no working names.
     if kpi.required and d["kind"] == R.RESULTS:
         return {"reason": "not_found", "required": True, "why": f"FinLit hasn't read this figure from the results filing of {d['filed']:%d %b %Y} "
-                f"yet. The filing's format requires it, so it's in there.", "document": _doc(d)}
+                f"yet. The filing's format requires this line, so the filing should hold it.", "document": _doc(d)}
     if all(x["kind"] == R.RESULTS for x in done):
         on = f"{d['filed']:%d %b %Y}"
         if kpi.id in {k for _, k in RDV.FORMULAS}:          # worked out from the filing's own lines: its note says when
