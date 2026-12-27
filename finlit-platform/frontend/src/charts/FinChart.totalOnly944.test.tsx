@@ -1,7 +1,12 @@
 // @vitest-environment jsdom
 import { render } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { FinChart } from "./FinChart";
+
+vi.mock("../lib/ui", async (orig) => ({ ...(await orig<object>()), useThemeKey: () => "light" }));
+// a chart draws only once it has a width
+vi.stubGlobal("ResizeObserver", class { constructor(private f: (e: unknown[]) => void) {} observe() { this.f([{ contentRect: { width: 900 } }]); } disconnect() {} });
+vi.stubGlobal("matchMedia", () => ({ matches: true }));   // reduced motion: drawn at once
 
 const t = (revenue: (number | null)[]) => ({ unit: "Cr", period: "yearly", periods: ["FY24", "FY25", "FY26"], periodEnds: [], rows: { revenue, net_profit: [10, 20, 30] } }) as never;
 
