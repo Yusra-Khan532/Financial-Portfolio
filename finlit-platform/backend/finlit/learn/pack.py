@@ -5,6 +5,10 @@ The pack's docs/*.json are kept in one compact file, data/docs.jsonl.xz (scripts
 only when it is asked for, and the last 64 parsed docs are kept. The stored shape is the pack's own: {doc_id, path, title, level, view, eb, sub,
 meta, bc, type, as_of, reviewed, glossary, questions, ai_answers, sections: [{no, key, title, short, access, layer, lead, body_html, blocks, lenses,
 lens_notes, words}]}. The returned dicts are shared: callers copy what they change.
+
+The pack's ai_answers are short phrases written with the pack (27 Dec 2026: 590 answers, 212 of them not a whole sentence), and nothing shows
+them today. Before any page, API or FinLit AI path shows them, rebuild them from each doc's own FAQ with finlit/learn/answers.py (as
+scripts/learn_answers.py does for the concept docs) and extend tests/test_learn_answers.py to the pack.
 """
 from __future__ import annotations
 

@@ -41,27 +41,27 @@
  "ai_answers": [
   {
    "q": "How do I apply for an IPO through UPI, and how is allotment decided?",
-   "a": "An individual applying for up to ₹2 lakh bids through a broker's app, a depository participant or a registrar, gives a UPI ID, and accepts the UPI mandate in the UPI app by 5 pm on the day the issue closes (T): the money stays in the bank account, blocked, not paid. The basis of allotment is approve",
+   "a": "An individual applying for up to ₹2 lakh bids through a broker's app, a depository participant or a registrar, gives a UPI ID, and accepts the UPI mandate in the UPI app by 5 pm on the day the issue closes (T): the money stays in the bank account, blocked, not paid. The basis of allotment is approved by T+1, unallotted money is unblocked and shares credited by T+2, and the shares list on T+3 (SEBI's ICDR master circular, updated 9 Feb 2026).",
    "src": "From Shareholder events › Questions people ask · FinLit"
   },
   {
    "q": "What is an open offer, and when must an acquirer make one in India?",
-   "a": "An open offer is an acquirer's offer to acquire shares from all public shareholders at a set price. Under the SEBI (Substantial Acquisition of Shares and Takeovers) Regulations, 2011, an acquirer must make one when its holding with persons acting with it reaches 25% of the voting rights (regulation ",
+   "a": "An open offer is an acquirer's offer to acquire shares from all public shareholders at a set price. Under the SEBI (Substantial Acquisition of Shares and Takeovers) Regulations, 2011, an acquirer must make one when its holding with persons acting with it reaches 25% of the voting rights (regulation 3(1)); when, already holding 25% or more, it acquires more than 5% in a financial year (3(2)); or when it takes control, whatever its holding (regulation 4).",
    "src": "From Shareholder events › Questions people ask · FinLit"
   },
   {
    "q": "What happens to my shares if the company delists?",
-   "a": "You still own them, but they no longer trade on that exchange. In a voluntary delisting the acquirer offers an exit price, either found by reverse book building (shareholders bid at or above a floor price, and the delisting succeeds only if the acquirer reaches 90% of the shares) or fixed at least 1",
+   "a": "You still own them, but they no longer trade on that exchange. In a voluntary delisting the acquirer offers an exit price, either found by reverse book building (shareholders bid at or above a floor price, and the delisting succeeds only if the acquirer reaches 90% of the shares) or fixed at least 15% above the floor price: on a floor of ₹100, at least ₹115.",
    "src": "From Shareholder events › Questions people ask · FinLit"
   },
   {
    "q": "What is a QIP, and why do companies use it instead of a rights issue?",
-   "a": "A QIP (qualified institutions placement) sells new shares only to qualified institutional buyers such as mutual funds, insurers and banks, after a special resolution of shareholders (ICDR regulation 172). Its floor price is the average of the weekly high and low closing prices over the two weeks bef",
+   "a": "A QIP (qualified institutions placement) sells new shares only to qualified institutional buyers such as mutual funds, insurers and banks, after a special resolution of shareholders (ICDR regulation 172). Its floor price is the average of the weekly high and low closing prices over the two weeks before the relevant date, and the discount can be at most 5% (regulation 176): on assumed weekly closes of ₹510 and ₹490, then ₹520 and ₹500, the floor is ₹505.00 and the lowest price ₹479.75.",
    "src": "From Shareholder events › Questions people ask · FinLit"
   },
   {
    "q": "What does the bonus issue or stock split mean for my holding?",
-   "a": "Both give you more shares at a lower price and leave the value of your holding unchanged; no money comes in or goes out. A bonus issue turns the company's free reserves, securities premium or capital redemption reserve into new shares and cannot replace a dividend (ICDR regulation 294); a split divi",
+   "a": "Both give you more shares at a lower price and leave the value of your holding unchanged; no money comes in or goes out. A bonus issue turns the company's free reserves, securities premium or capital redemption reserve into new shares and cannot replace a dividend (ICDR regulation 294); a split divides each share into shares of lower face value.",
    "src": "From Shareholder events › Questions people ask · FinLit"
   }
  ],
