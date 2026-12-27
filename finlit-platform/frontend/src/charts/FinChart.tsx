@@ -51,14 +51,14 @@ export function FinChart({ kind, pl, bs, cf, ql }: { kind: FinKind; pl: Table; b
       const gRev = vgrad(s, css("--c1"), 0.45, 0.18), gGold = vgrad(s, css("--c1"), 1, 0.55), gNp = gRev, gLoss = vgrad(s, css("--loss"), 0.9, 0.4);
       const ru = axisUnit(Math.max(rmx, nmx)), nu = ru;   // round tops (5,000 not 4,873); one unit for both panels, rupees crore until a lakh crore
       axisText(0, 10, `REVENUE · ${capFirst(ru.label)}`, "start", css("--muted"), 600); axisText(0, botT - 10, `NET PROFIT · ${capFirst(nu.label)}`, "start", css("--muted"), 600); axisText(W, botT - 10, "NET MARGIN %", "end", css("--c2"), 600);
-      [0, 0.5, 1].forEach((f) => { const yy = 20 + (1 - f) * (topH - 20); el("line", { x1: pl_, x2: W - pr, y1: yy, y2: yy, stroke: css("--border"), "stroke-dasharray": "3 5" }, s); axisText(pl_ - 8, yy + 4, trimZeros(nf((rmx * f) / ru.div, ru.digits)), "end"); });
+      [0, 0.5, 1].forEach((f) => { const yy = 20 + (1 - f) * (topH - 20); el("line", { x1: pl_, x2: W - pr, y1: yy, y2: yy, stroke: css("--border"), "stroke-dasharray": "3 5" }, s); if (known.some(Boolean)) axisText(pl_ - 8, yy + 4, trimZeros(nf((rmx * f) / ru.div, ru.digits)), "end"); });
       [0, 0.5, 1].forEach((f) => { const yy = botT + (1 - f) * botH; el("line", { x1: pl_, x2: W - pr, y1: yy, y2: yy, stroke: css("--border"), "stroke-dasharray": "3 5" }, s); axisText(pl_ - 8, yy + 4, trimZeros(nf((nmx * f) / nu.div, nu.digits)), "end"); });
-      [0, 0.5, 1].forEach((f) => axisText(W - pr + 8, botT + (1 - f) * botH + 4, trimZeros(nf(mmx * f, 1)), "start", css("--faint")));
+      if (margin.some((m) => m != null)) [0, 0.5, 1].forEach((f) => axisText(W - pr + 8, botT + (1 - f) * botH + 4, trimZeros(nf(mmx * f, 1)), "start", css("--faint")));
       let ml = "";
       labels.forEach((lab, i) => {
         const cx = pl_ + step * (i + 0.5), last = i === n - 1, rh = (rev[i] / rmx) * (topH - 20);
         if (known[i]) el("rect", { x: cx - bw / 2, y: topH - rh, width: bw, height: Math.max(0, rh), rx: 6, fill: last ? gGold : gRev }, s);
-        if (!small || last) axisText(cx, topH - rh - 7, known[i] ? nf(rev[i] / ru.div, ru.digits) : "—", "middle", last ? css("--gold") : css("--muted"), 600);
+        if (!small || last || !known[i]) axisText(cx, topH - rh - 7, known[i] ? nf(rev[i] / ru.div, ru.digits) : "—", "middle", last ? css("--gold") : css("--muted"), 600);
         const nh = (Math.abs(np[i]) / nmx) * botH;
         el("rect", { x: cx - bw / 2, y: botT + botH - nh, width: bw, height: Math.max(0, nh), rx: 6, fill: np[i] < 0 ? gLoss : last ? gGold : gNp }, s);
         if (margin[i] != null) ml += `${i && margin[i - 1] != null ? "L" : "M"}${cx},${botT + (1 - Math.max(0, margins[i]) / mmx) * botH}`;

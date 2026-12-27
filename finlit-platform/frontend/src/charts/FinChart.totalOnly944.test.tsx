@@ -20,4 +20,9 @@ describe("the statements chart", () => {
     expect([...svg.querySelectorAll("text")].map((x) => x.textContent)).toContain("—");
     expect(full.querySelectorAll("rect").length - svg.querySelectorAll("rect").length).toBe(1);
   });
+  it("has no scale for a revenue and a margin that are not known at all", () => {
+    const words = [...draw([null, null, null]).querySelectorAll("text")].map((x) => x.textContent);
+    expect(words.filter((x) => x === "—").length).toBe(3);
+    expect(words.filter((x) => /^[\d.,]+$/.test(x || "")).length).toBe(3);   // the scale of net profit alone
+  });
 });
