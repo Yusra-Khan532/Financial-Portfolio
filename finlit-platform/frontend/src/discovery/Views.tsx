@@ -186,7 +186,7 @@ export function EventPage({ k }: { k: string }) {
   const s = stat(rows);
   return <>
     <Crumb trail={[[VIEW_PATH["what-changed"], "What changed"]]} here={e.t} />
-    <div className="dsc-dh"><div><h1 className="ui-title dsc-th1">{e.t}</h1><p>{s.n} companies {e.d} in the last {b.days} days. Sorted by how many such filings each made.</p></div><div className="dsc-dha"><Jump /></div></div>
+    <div className="dsc-dh"><div><h1 className="ui-title dsc-th1">{e.t}</h1><p>{s.n} {s.n === 1 ? "company" : "companies"} made at least one exchange filing in the last {b.days} days that FinLit sorts under {e.t}. Sorted by how many such filings each made.</p></div><div className="dsc-dha"><Jump /></div></div>
     <FourKpis rows={rows} />
     <FeedPanel title="Latest of these filings" list={feed.list} filtered={feed.filtered} total={(b.efil[k] ?? []).length} />
     <CompanyTable title={"Companies with " + e.t.toLowerCase()} base={rows} defaultSort="ev" event={k} />

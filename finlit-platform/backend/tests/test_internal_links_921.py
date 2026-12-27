@@ -170,7 +170,7 @@ async def test_the_pages_are_served_with_their_lists_and_without_them_when_not_a
 THEMES = {"solar-technology": {"label": "Solar Technology", "broad": False, "n": 20}, "nuclear-energy": {"label": "Nuclear Energy", "broad": False, "n": 1}}
 LEVELS = board.sector_pages({"rows": [{"s": f"ZZ{i}", "n": f"Example {i} Ltd", "th": "Solar Technology", "st": "Operating", "mac": "Industrials", "sc": "Capital Goods" if i < 14 else "Construction",
                                        "ind": ("Electrical Equipment" if i < 7 else "Industrial Products") if i < 14 else "Construction"} for i in range(20)], "themes": []})
-GROUPS = {k: {"label": label, "did": did, "days": 90, "n": 6, "filings": 9, "latest": [], "sectors": [("Industrials", 6)], "companies": []} for k, (label, did) in board.GROUPS.items()}
+GROUPS = {k: {"label": label, "search": k not in board.GROUPS_NOT_FOR_SEARCH, "days": 90, "n": 6, "filings": 9, "latest": [], "sectors": [("Industrials", 6)], "companies": []} for k, label in board.GROUPS.items()}
 TOPICS = {g.split("/")[1]: {"label": g, "n": 6, "figures": 2, "tones": {}, "keywords": [], "verify": [], "sectors": [], "from": None, "to": None} for g in seo.discover_groups() if g.startswith("calls/")}
 VIEWS = {"changes": lambda: seo.render_changes(BASE, GROUPS), "sectors": lambda: seo.render_sectors_view(BASE, LEVELS),
          "calls": lambda: seo.render_calls(BASE, {"companies": 6, "days": 400, "newest": None, "topics": TOPICS}),
@@ -248,7 +248,7 @@ def test_every_page_type_of_the_sitemap_is_reached_by_links_from_the_home_page()
                           learn=tuple((x, day) for x in learn) if dated else learn, etfs=tuple((r["symbol"], day) for r in rows(3)), ipos=((1913, day),),
                           stories={s.slug: day for s in datastory.STORIES}, themes=tuple((s, day) for s, t in THEMES.items() if seo.theme_indexed(t)),
                           sectors=tuple((k, day) for k, s in LEVELS.items() if seo.sector_indexed(s)),
-                          views=tuple((k, day) for k in seo.discover_looked_up()))
+                          views=tuple((k, day) for k in seo.discover_looked_up() if k.split("/")[-1] not in board.GROUPS_NOT_FOR_SEARCH))
     listed = [html.unescape(u).removeprefix(BASE) or "/" for u in re.findall(r"<loc>([^<]+)</loc>", xml)]
     assert len(listed) > 1500 and any(x.startswith("/funds/") for x in listed) and any(x.startswith("/ipo/") for x in listed)
     seen = walk()

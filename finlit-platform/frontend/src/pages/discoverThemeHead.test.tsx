@@ -61,9 +61,9 @@ describe("the list views, a filing group's and a call topic's own title", () => 
   const B = { ...BOARD, days: 90, rows: [ev({ order: 2 }), ev({ order: 1, legal: 1 }), ev({})] } as unknown as Board;
   const C = { companies: 1367, buckets: [{ name: "Call: Margins & Profitability", label: "Margins & Profitability", companies: 952 }, { name: "Call: Demand", label: "Demand", companies: 1 }] } as unknown as SrcData;
   it("uses the words the server sends", () => {
-    expect(headOf("/discover/changes/order", B)).toEqual(["Order wins: Filings of the Last 90 Days", "2 listed Indian companies on FinLit Discover filed an order or contract win in the last 90 days. Information only."]);
-    expect(headOf("/discover/changes/legal", B)[1]).toMatch(/^1 listed Indian company on FinLit Discover received an order, penalty or notice/);
-    expect(headOf("/discover/changes/rating", B)[1]).toMatch(/^No company on FinLit Discover had a credit rating action/);
+    expect(headOf("/discover/changes/order", B)).toEqual(["Order wins: Filings of the Last 90 Days", "2 listed Indian companies on FinLit Discover made at least one exchange filing in the last 90 days that FinLit sorts under Order wins. Information only."]);
+    expect(headOf("/discover/changes/legal", B)[1]).toMatch(/^1 listed Indian company on FinLit Discover made at least one exchange filing in the last 90 days that FinLit sorts under Legal and regulatory\./);
+    expect(headOf("/discover/changes/rating", B)[1]).toMatch(/^No company on FinLit Discover made an exchange filing in the last 90 days that FinLit sorts under Credit ratings\./);
     expect(headOf("/discover/changes", B)[0]).toBe("What Changed: Filings of Listed Indian Companies");
     expect(headOf("/discover/sectors", B)).toEqual(["NSE Sectors and Industries: Listed Indian Companies", "3 listed Indian companies on FinLit Discover by NSE macro sector, sector and industry. Information only."]);
     expect(headOf("/discover/calls", B, C)).toEqual(["Indian Earnings Calls by Topic", "The newest earnings calls of 1,367 listed Indian companies, sorted into 2 topics. Information only."]);

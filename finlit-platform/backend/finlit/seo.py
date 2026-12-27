@@ -2008,20 +2008,20 @@ def _of_sectors(rows: List[Tuple[str, int]], levels: Dict[str, Dict[str, Any]]) 
 
 
 def group_indexed(g: Dict[str, Any]) -> bool:
-    return g["n"] >= THEME_MIN
+    """A filing group or a call topic with enough companies; two groups never (board.GROUPS_NOT_FOR_SEARCH)."""
+    return g["n"] >= THEME_MIN and g.get("search", True)
 
 
 def render_group(base: str, key: str, g: Dict[str, Any], levels: Dict[str, Dict[str, Any]]) -> Rendered:
     """One filing group of What changed (/discover/changes/<key>), from board.group_pages: who filed, how often, the newest filings with the exchange's document,
     and the companies A to Z."""
     name, n, path = g["label"], g["n"], f"discover/changes/{key}"
-    if n:
-        what = f"{n:,} listed Indian {'company' if n == 1 else 'companies'} on FinLit Discover {g['did']} in the last {g['days']} days."
-    else:
-        what = f"No company on FinLit Discover {g['did']} in the last {g['days']} days."
+    who = f"{n:,} listed Indian {'company' if n == 1 else 'companies'}" if n else "No company"
+    # a filing is sorted by its words, and can be sorted wrongly or say the opposite (a penalty set aside): what was filed, never that it happened
+    what = f"{who} on FinLit Discover made {'at least one' if n else 'an'} exchange filing in the last {g['days']} days that FinLit sorts under {name}."
     lines = [what]
     if n:
-        lines.append(f"They made {g['filings']:,} such exchange {'filing' if g['filings'] == 1 else 'filings'}. FinLit sorts each filing by NSE's category and the words of its headline.")
+        lines.append(f"They made {g['filings']:,} such exchange {'filing' if g['filings'] == 1 else 'filings'}. FinLit sorts each filing by NSE's category and the words of its headline, so one can be sorted wrongly.")
     lead = ""
     if g["latest"]:
         lead += "<h2>The newest filings</h2><ul>" + "".join(f'<li>{_e(say_day(_day(d)))}: <a href="/stocks/{_e(s)}">{_e(c)}</a>' + (f' (<a href="{_e(u)}" rel="nofollow noopener">filing</a>)' if u else "") + "</li>"

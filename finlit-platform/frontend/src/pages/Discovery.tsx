@@ -49,7 +49,7 @@ function viewHead(pathname: string, board: Board | undefined, calls: SrcData | u
     if (brief) return [brief.t, `${brief.t} from full company briefs. ${INFO}`];
     if (!e || !board) return null;
     const n = board.rows.filter((r) => r.ev[at]).length;
-    return [`${e.t}: Filings of the Last ${board.days} Days`, `${n ? `${nf(n)} listed Indian ${n === 1 ? "company" : "companies"}` : "No company"} on FinLit Discover ${e.d} in the last ${board.days} days. ${INFO}`];
+    return [`${e.t}: Filings of the Last ${board.days} Days`, `${n ? `${nf(n)} listed Indian ${n === 1 ? "company" : "companies"}` : "No company"} on FinLit Discover made ${n ? "at least one" : "an"} exchange filing in the last ${board.days} days that FinLit sorts under ${e.t}. ${INFO}`];
   }
   if (view === "calls") {
     if (!calls) return null;

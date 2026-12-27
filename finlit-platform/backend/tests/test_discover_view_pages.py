@@ -30,7 +30,7 @@ def test_a_filing_group_says_its_own_stored_figures():
     r = seo.render_group(BASE, "order", GROUPS["order"], LEVELS)
     t = words(r)
     assert r.robots == "index" and r.title == "Order wins: Filings of the Last 90 Days | FinLit" and r.body.count("<h1>") == 1 and "<h1>Order wins</h1>" in r.body
-    assert "6 listed Indian companies on FinLit Discover filed an order or contract win in the last 90 days." in t and "They made 9 such exchange filings." in t
+    assert "6 listed Indian companies on FinLit Discover made at least one exchange filing in the last 90 days that FinLit sorts under Order wins." in t and "They made 9 such exchange filings." in t and "can be sorted wrongly" in t
     assert '22 Dec 2026: <a href="/stocks/ZZ01">Example &lt;1&gt; Ltd</a> (<a href="https://nsearchives.nseindia.com/corporate/x.pdf" rel="nofollow noopener">filing</a>)' in r.body
     assert "javascript:" not in r.body and "made-up person" not in r.body                    # a filing's headline can name a person: not repeated here
     assert '<a href="/discover/sectors/industrials">Industrials</a> (6)' in r.body and re.findall(r'<li><a href="/stocks/(ZZ\d+)">', r.body) == sorted(r["s"] for r in ROWS[:6])
@@ -39,9 +39,20 @@ def test_a_filing_group_says_its_own_stored_figures():
 def test_a_small_or_empty_group_is_open_but_not_indexed():
     one, none = seo.render_group(BASE, "rating", GROUPS["rating"], LEVELS), seo.render_group(BASE, "mna", GROUPS["mna"], LEVELS)
     assert one.robots == none.robots == "noindex" and one.follow and none.follow and '"noindex, follow"' in one.head and "canonical" not in one.head
-    assert "1 listed Indian company on FinLit Discover had a credit rating action" in words(one) and "No company on FinLit Discover bought" in words(none) and "A to Z" not in words(none)
+    assert "1 listed Indian company on FinLit Discover made at least one exchange filing" in words(one) and "No company on FinLit Discover made an exchange filing" in words(none) and "A to Z" not in words(none)
     text = seo.render_changes(BASE, GROUPS).body
     assert '<a href="/discover/changes/order">Order wins</a>: 6 companies, 9 filings' in text and "<li>Credit ratings: 1 company, 1 filing</li>" in text
+
+
+def test_two_groups_are_never_for_search_and_no_group_says_a_filing_came_true():
+    for k in ("management", "legal"):
+        g = {**GROUPS[k], "n": 200}
+        r = seo.render_group(BASE, k, g, LEVELS)
+        assert not seo.group_indexed(g) and r.robots == "noindex" and '"noindex, follow"' in r.head
+        text = seo.render_changes(BASE, {**GROUPS, k: g}).body
+        assert f"<li>{g['label']}: 200 companies" in text and f"/discover/changes/{k}" not in text
+    for k, g in GROUPS.items():
+        assert not re.search(r"\b(received|won|bought|sold|raised|signed|penalty|had a)\b", words(seo.render_group(BASE, k, g, LEVELS))), k
 
 
 def test_the_sectors_view_lists_every_level_and_links_those_in_search():
@@ -83,8 +94,8 @@ def test_an_account_page_still_says_nofollow():
 def test_the_words_are_the_pages_own():
     model = (FRONT / "src" / "discovery" / "model.ts").read_text(encoding="utf-8")
     assert tuple(board.GROUPS) == board.EVENTS
-    for k, (label, did) in board.GROUPS.items():
-        assert f'k: "{k}", t: "{label}", d: "{did}"' in model
+    for k, label in board.GROUPS.items():
+        assert f'k: "{k}", t: "{label}"' in model
     page = (FRONT / "src" / "pages" / "Discovery.tsx").read_text(encoding="utf-8")
     for s in ("Filings of the Last ${board.days} Days", "What Changed: Filings of Listed Indian Companies", "NSE Sectors and Industries: Listed Indian Companies", "Indian Earnings Calls by Topic", "${t.label}: Indian Earnings Calls"):
         assert s in page, s
@@ -131,6 +142,52 @@ async def test_nothing_read_yet_is_no_failure_and_not_for_search(views):
         r = await views.get(f"/discover/{p}")
         assert r.status_code == 200 and r.headers["x-robots-tag"].startswith("noindex") and "No company" not in r.text, p
     CACHE.clear()
+
+
+BOT = {"user-agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"}
+
+
+async def opens(site, path):  # noqa: F811
+    """A reader still gets the page (the app draws it), out of no error page; a crawler is asked to come back. Never a 500."""
+    r, bot = await site.get(path), await site.get(path, headers=BOT)
+    assert r.status_code == 200 and '<div id="root">' in r.text and "not found" not in r.text.lower(), path
+    assert bot.status_code == 503 and bot.headers["retry-after"], path
+
+
+async def test_calls_that_cannot_be_read_leave_the_page_open(views, monkeypatch):
+    async def broken(store, source="calls"):
+        raise OSError("the database is busy")
+    monkeypatch.setattr(sources, "topic_pages", broken)
+    for p in ("/discover/calls", "/discover/calls/margins-and-profitability"):
+        await opens(views, p)
+    assert (await views.get("/discover/changes/order", headers=BOT)).status_code == 200
+
+
+async def test_a_board_that_cannot_be_read_leaves_the_pages_open(views, monkeypatch):
+    async def broken(store, **kw):
+        raise OSError("the database is busy")
+    monkeypatch.setattr(board, "board", broken)
+    for p in ("/discover/changes", "/discover/changes/order", "/discover/sectors", "/discover/calls", "/discover/sectors/industrials"):
+        await opens(views, p)
+    assert (await views.get("/discover", headers=BOT)).status_code == 200
+
+
+async def test_a_board_of_an_old_shape_takes_only_the_groups_with_it(views):
+    views.board["b"] = {**BOARD, "efil": {"order": [{"symbol": "ZZ01"}]}}                     # a filing without the fields the groups read
+    for p in ("/discover/changes", "/discover/changes/order"):
+        await opens(views, p)
+    for p in ("/discover/sectors", "/discover/sectors/industrials", "/discover/calls"):
+        assert (await views.get(p, headers=BOT)).status_code == 200, p
+
+
+async def test_the_last_good_copy_stands_in(views, monkeypatch):
+    assert "Order wins: Filings" in (await views.get("/discover/changes/order")).text
+
+    async def broken(app):
+        raise OSError("the database is busy")
+    monkeypatch.setattr(api, "group_pages", broken)
+    r = await views.get("/discover/changes/order", headers=BOT)
+    assert r.status_code == 200 and "Order wins: Filings" in r.text
 
 
 async def test_topics_are_counted_as_the_page_counts_them(store):  # noqa: F811
