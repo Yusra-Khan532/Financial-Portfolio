@@ -90,6 +90,19 @@ AR_DAYS = 200                           # the stored feed read for them: an annu
 META_AR_CURSOR = "doc-history:ar-cursor"   # flows_meta: how far their index has read the stored feed
 
 
+# Task #899 (the coordinator's GO of 27 Dec 2026, after D.B. Corp): a company of Rs 500 crore or more outside the 500 largest and outside the KPI
+# registry's industries had no results filing kept at all (465 companies on 27 Dec: auto components, textiles, commercial services, media ...), so
+# FinLit AI and the reported-EPS block said "FinLit holds no results filing" for a quarter whose filing FinLit lists. Now their results filings of
+# the newest 2 quarters are kept too: only results filings; the newest quarter for every one of them first, then the older quarter, so that each soon
+# has one; only from what is left of a run once everything else the job reads has had its turn (the 500 largest, the registry companies, point 9's
+# annual reports); the same polite fetcher and request budget; the first refusal stops them for the run; and they wait while the disk is at or above
+# AR_DISK_STOP, as point 9 does. The pace, the hours, the disk stop and STORE_CAP_MB are unchanged. DOC_HISTORY_WIDE=0 leaves them out.
+WIDE_FLOOR_CR = 500                     # market value floor, Rs crore (listing_quotes.market_cap)
+WIDE_KINDS = ("Results filing",)
+WIDE_DAYS = 200                         # the stored feed read for them: the newest 2 quarters and the weeks their filings take
+META_WIDE_CURSOR = "doc-history:wide-cursor"   # flows_meta: how far their index has read the stored feed
+
+
 def env_int(name: str, default: int) -> int:
     try:
         return max(0, int(os.environ.get(name, default)))
@@ -378,6 +391,65 @@ async def ar_index(store: Any, ar: List[str], today: date) -> Dict[str, Any]:
         rep["added"] = await save_rows(conn, found)
         cur["feedId"] = rows[-1]["id"] if len(rows) >= FEED_BATCH else top_id
         await _set_meta(conn, META_AR_CURSOR, cur)
+    return rep
+
+
+async def wide_extras(conn: Any, uni: List[str], extras: List[str]) -> List[str]:
+    """Task #899: the companies of WIDE_FLOOR_CR or more outside `uni` (the n largest) and outside `extras` (the registry companies), largest
+    first. Database only; empty when DOC_HISTORY_WIDE=0."""
+    if env_int("DOC_HISTORY_WIDE", 1) == 0:
+        return []
+    rows = await conn.fetch("SELECT c.symbol FROM companies c JOIN listing_quotes q ON q.symbol = c.symbol WHERE q.market_cap >= $3 "
+                            "AND NOT (c.symbol = ANY($1::text[])) AND NOT (c.symbol = ANY($2::text[])) ORDER BY q.market_cap DESC, c.symbol",
+                            uni, extras, WIDE_FLOOR_CR)
+    return [r["symbol"] for r in rows]
+
+
+def wide_wanted(row: Dict[str, Any], today: date) -> bool:
+    """A history row a company of the Rs 500 crore set keeps: a results filing of the newest 2 quarters. Pure."""
+    return row["kind"] in WIDE_KINDS and (row["fy"], row["quarter"]) in registry_periods(today)
+
+
+def wide_disk() -> Optional[str]:
+    """The reason the Rs 500 crore set's results filings are not read now (the disk at or above AR_DISK_STOP, as point 9), else None."""
+    from .jobs.resources import disk_percent
+    pct = disk_percent("/")
+    return (f"the disk is {pct:.0f}% full (the results filings of the companies of Rs {WIDE_FLOOR_CR} crore or more outside the 500 largest wait "
+            f"below {AR_DISK_STOP:.0f}%)") if pct is not None and pct >= AR_DISK_STOP else None
+
+
+WIDE_REOPEN_SQL = """
+UPDATE doc_history SET state = 'pending', reason = NULL
+WHERE state = 'skipped' AND symbol = ANY($1::text[]) AND kind = ANY($2::text[]) AND (fy * 10 + quarter) = ANY($3::int[])
+  AND reason LIKE 'no longer among the % largest companies'
+"""
+
+
+async def wide_index(store: Any, wide: List[str], today: date) -> Dict[str, Any]:
+    """Their results filings of the newest 2 quarters from the stored feed (database only; BSE-code rows mapped), with its own cursor. A filing
+    of theirs an earlier run set aside because the company was not among the 500 largest is wanted again (WIDE_REOPEN_SQL); no other skip is undone."""
+    rep: Dict[str, Any] = {"feed": 0, "added": 0, "reopened": 0}
+    if not wide:
+        return rep
+    periods = [fy * 10 + q for fy, q in registry_periods(today)]
+    async with store.pool.acquire() as conn:
+        cur = await _meta(conn, META_WIDE_CURSOR)
+        last = int(cur.get("feedId") or 0)
+        top_id = int(await conn.fetchval("SELECT coalesce(max(id), 0) FROM feed_items") or 0)
+        rows = await conn.fetch("SELECT id, kind, symbol, title, category, link, item_date FROM feed_items WHERE id > $1 AND id <= $4 "
+                                "AND kind IN ('document', 'result') AND symbol = ANY($2::text[]) AND link LIKE 'https://%' "
+                                "AND item_date >= current_date - $3::int ORDER BY id LIMIT $5", last, wide, WIDE_DAYS, top_id, FEED_BATCH)
+        found = [c for r in rows if (c := candidate(r["symbol"], r["category"], r["title"] or "", r["link"], r["item_date"], "feed", today,
+                                                    feed_kind=r["kind"])) and wide_wanted(c, today)]
+        found += [c for r in await bse_rows(conn, last, top_id, wide, WIDE_DAYS)
+                  if (c := candidate(r["nse"], r["category"], r["title"] or "", r["link"], r["item_date"], "feed", today, feed_kind=r["kind"]))
+                  and wide_wanted(c, today)]
+        rep["feed"] = len(found)
+        rep["added"] = await save_rows(conn, found)
+        done = await conn.execute(WIDE_REOPEN_SQL, wide, list(WIDE_KINDS), periods)
+        rep["reopened"] = int(str(done).split()[-1]) if str(done).split()[-1].isdigit() else 0
+        cur["feedId"] = rows[-1]["id"] if len(rows) >= FEED_BATCH else top_id
+        await _set_meta(conn, META_WIDE_CURSOR, cur)
     return rep
 
 
@@ -681,6 +753,17 @@ LIMIT $5
 """
 
 
+# task #899: the results filings of the Rs 500 crore set, newest quarter for every company first (largest first), then the older quarter
+WIDE_TODO_SQL = """
+SELECT h.link, h.symbol, h.kind, h.title, h.filed, h.fy, h.quarter, h.attempts FROM doc_history h
+JOIN unnest($1::text[]) WITH ORDINALITY AS u(symbol, rank) ON u.symbol = h.symbol
+WHERE (h.state = 'pending' OR (h.state = 'failed' AND h.attempts < $2 AND h.tried_at < now() - make_interval(days => 3 * h.attempts)))
+  AND h.kind = ANY($3::text[]) AND (h.fy * 10 + h.quarter) = ANY($4::int[])
+ORDER BY h.fy DESC, h.quarter DESC, u.rank, h.filed DESC
+LIMIT $5
+"""
+
+
 # point 9: the newest annual report of the companies outside the 500 largest, the largest first
 AR_TODO_SQL = """
 SELECT h.link, h.symbol, h.kind, h.title, h.filed, h.fy, h.quarter, h.attempts FROM doc_history h
@@ -692,11 +775,13 @@ LIMIT $4
 """
 
 
-async def todo_rows(conn: Any, uni: List[str], extras: List[str], limit: int, today: date, ar: Optional[List[str]] = None) -> List[Dict[str, Any]]:
+async def todo_rows(conn: Any, uni: List[str], extras: List[str], limit: int, today: date, ar: Optional[List[str]] = None,
+                    wide: Optional[List[str]] = None) -> List[Dict[str, Any]]:
     """The run's filings to read, in order: every pending filing of the 500 largest first (TODO_SQL, up to `limit`); the registry companies
     outside them only in what is left of `limit` (REGISTRY_TODO_SQL), each marked `registry`; then, only with point 9's switch on (`ar`), the
-    newest annual reports of the companies outside the 500 largest in what is left after both (AR_TODO_SQL), each marked `ar`. Tested (the
-    order is the coordinator's condition)."""
+    newest annual reports of the companies outside the 500 largest in what is left after both (AR_TODO_SQL), each marked `ar`; last of all (task
+    #899), the results filings of the Rs 500 crore set in what is left after all of them (WIDE_TODO_SQL), each marked `wide`. Tested (the order is
+    the coordinator's condition)."""
     todo = [dict(r) for r in await conn.fetch(TODO_SQL, uni, MAX_ATTEMPTS, NEW_DAYS, limit)]
     left = limit - len(todo)
     if left > 0 and extras:
@@ -706,6 +791,11 @@ async def todo_rows(conn: Any, uni: List[str], extras: List[str], limit: int, to
     if left > 0 and ar:
         seen = {r["link"] for r in todo}
         todo += [dict(r, ar=True) for r in await conn.fetch(AR_TODO_SQL, ar, MAX_ATTEMPTS, ar_year(today), left) if r["link"] not in seen]
+    left = limit - len(todo)
+    if left > 0 and wide:
+        seen = {r["link"] for r in todo}
+        periods = [fy * 10 + q for fy, q in registry_periods(today)]
+        todo += [dict(r, wide=True) for r in await conn.fetch(WIDE_TODO_SQL, wide, MAX_ATTEMPTS, list(WIDE_KINDS), periods, left) if r["link"] not in seen]
     return todo
 
 
@@ -811,17 +901,20 @@ async def run(store: Any, limit: int = 300, max_minutes: float = 25.0, symbols: 
     extras: List[str] = []
     ar: List[str] = []
     ar_rep: Dict[str, Any] = {"switch": "off"}
+    wide: List[str] = []
     if not symbols:                             # a company no longer among the largest: its unread filings are left, with the reason
         async with store.pool.acquire() as conn:
             extras = await registry_extras(conn, uni)
+            wide = await wide_extras(conn, uni, extras)     # task #899: their results filings of the newest 2 quarters are never marked skipped below
             if await ar_on(conn):               # point 9: their newest annual report is wanted, so it is never marked skipped below
                 ar = await ar_extras(conn, uni)
                 ar_rep = {"switch": "on", "companies": len(ar)}
             fy_ar = ar_year(today)
-            await conn.execute("UPDATE doc_history SET state = 'skipped', reason = $2 WHERE state IN ('pending', 'failed') AND NOT (symbol = ANY($1::text[])) "
-                               "AND NOT (symbol = ANY($3::text[]) AND kind = 'Annual report' AND fy = $4)",
-                               uni + extras, f"no longer among the {n} largest companies", ar, fy_ar)
             periods = [fy * 10 + q for fy, q in registry_periods(today)]
+            await conn.execute("UPDATE doc_history SET state = 'skipped', reason = $2 WHERE state IN ('pending', 'failed') AND NOT (symbol = ANY($1::text[])) "
+                               "AND NOT (symbol = ANY($3::text[]) AND kind = 'Annual report' AND fy = $4) "
+                               "AND NOT (symbol = ANY($5::text[]) AND kind = ANY($6::text[]) AND (fy * 10 + quarter) = ANY($7::int[]))",
+                               uni + extras, f"no longer among the {n} largest companies", ar, fy_ar, wide, list(WIDE_KINDS), periods)
             await conn.execute("UPDATE doc_history SET state = 'skipped', reason = $4 WHERE state IN ('pending', 'failed') AND symbol = ANY($1::text[]) "
                                "AND NOT (kind = ANY($2::text[]) AND (fy * 10 + quarter) = ANY($3::int[])) "
                                "AND NOT (symbol = ANY($5::text[]) AND kind = 'Annual report' AND fy = $6)", extras, list(REGISTRY_KINDS), periods,
@@ -852,6 +945,19 @@ async def run(store: Any, limit: int = 300, max_minutes: float = 25.0, symbols: 
                 log.exception("doc-history: annual-report index (point 9) failed")
                 ar_rep["index"] = {"error": type(e).__name__}
     rep["annualOutside"] = ar_rep
+    wide_rep: Dict[str, Any] = {"companies": len(wide), "floorCrore": WIDE_FLOOR_CR} if wide else {"companies": 0}
+    if wide:
+        why = wide_disk()
+        if why:                                 # task #899: they wait below AR_DISK_STOP, as point 9 does
+            wide_rep["waiting"] = why
+            wide = []
+        else:
+            try:
+                wide_rep["index"] = await wide_index(store, wide, today)
+            except Exception as e:              # never stops the read of the others
+                log.exception("doc-history: index of the Rs 500 crore set failed")
+                wide_rep["index"] = {"error": type(e).__name__}
+    rep["resultsOutside"] = wide_rep
     stop = disk_full()
     mb = await store_mb(store)
     cap = env_int("DOC_HISTORY_STORE_CAP_MB", STORE_CAP_MB)
@@ -873,18 +979,23 @@ async def run(store: Any, limit: int = 300, max_minutes: float = 25.0, symbols: 
                 log.warning("doc-history: NSE annual-report listing: %s", type(e).__name__)
                 rep["nseAnnualReports"] = {"error": type(e).__name__}
             async with store.pool.acquire() as conn:
-                todo = await todo_rows(conn, uni, extras, limit, today, ar)
+                todo = await todo_rows(conn, uni, extras, limit, today, ar, wide)
             rep["todo"] = len(todo)
             rep["registryTodo"] = sum(1 for r in todo if r.get("registry"))
             if ar_rep["switch"] == "on":
                 ar_rep.update(todo=sum(1 for r in todo if r.get("ar")), read=0)
+            if wide:
+                wide_rep.update(todo=sum(1 for r in todo if r.get("wide")), read=0)
             registry_stop: Optional[str] = None
             ar_stop: Optional[str] = None
+            wide_stop: Optional[str] = None
             for row in todo:
                 if row.get("registry") and registry_stop:
                     continue                    # the first refusal on a registry company stopped them for this run
                 if row.get("ar") and ar_stop:
                     continue                    # point 9: the same, for the annual reports outside the 500 largest
+                if row.get("wide") and wide_stop:
+                    continue                    # task #899: the same, for the Rs 500 crore set's results filings
 
                 if time.monotonic() >= deadline:
                     stop = f"reached its {max_minutes:g}-minute run; the next run continues"
@@ -909,6 +1020,10 @@ async def run(store: Any, limit: int = 300, max_minutes: float = 25.0, symbols: 
                     if row.get("ar"):           # point 9, lower still: the same
                         ar_stop = str(e)[:160]
                         ar_rep["stopped"] = ar_stop
+                        continue
+                    if row.get("wide"):         # task #899, the lowest: the same
+                        wide_stop = str(e)[:160]
+                        wide_rep["stopped"] = wide_stop
                         continue
                     # Live 7 Dec 2026: NSE's archive refused robots.txt once and the whole run ended after one file. As filing_text does: robots.txt
                     # refused leaves that host for this run (the file is not blamed); a refused file is kept as failed and the host is asked for the
@@ -938,6 +1053,8 @@ async def run(store: Any, limit: int = 300, max_minutes: float = 25.0, symbols: 
                 rep["registryRead"] += 1 if row.get("registry") else 0
                 if row.get("ar"):
                     ar_rep["read"] += 1
+                if row.get("wide"):
+                    wide_rep["read"] += 1
                 rep[{"kept": "kept", "letter": "letters", "scan": "scans"}.get(state, "failed")] += 1
                 if rep["read"] % 10 == 0:                # a line now and then: the supervisor sees the run is alive (stall_min)
                     print(json.dumps({"progress": {k: rep[k] for k in ("read", "kept", "letters", "scans", "failed")}}), flush=True)
@@ -1065,7 +1182,7 @@ async def status(store: Any, today: Optional[date] = None) -> Dict[str, Any]:
                                    "announcement list, asked a few companies a night" + (f" (last answer: refused, {nse.get('refused')})" if nse.get("refused") else "")
                                    + ". The history fills to 8 quarters as new filings are kept: nothing is removed before it is 8 quarters old.")},
         "lastRun": {k: last.get(k) for k in ("at", "minutes", "read", "kept", "letters", "scans", "failed", "todo", "requests", "stoppedBecause", "yielded",
-                                             "storeMb", "nseAsked", "nseRefused", "refused", "hostsLeft", "registryCompanies", "registryRead", "annualOutside",
+                                             "storeMb", "nseAsked", "nseRefused", "refused", "hostsLeft", "registryCompanies", "registryRead", "annualOutside", "resultsOutside",
                                              "nseAnnualReports")} if last else None,
         "lastIndex": (last or {}).get("index"),
         "rules": {"hours": "starts only 21:30 to 08:30 IST, and at weekends", "lane": "the last bulk job; each run reads for at least "
