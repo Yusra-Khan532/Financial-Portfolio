@@ -25,4 +25,10 @@ describe("the one-off mark beside a P/E or ROCE (#2778)", () => {
     expect(oneOffMarkText(r({ pe: { level: "most", kind: "gain", line: "x" } }, { roce: e("ROCE", 12) }), "pe")).toBeNull();
     expect(render(<OneOffMark r={r({ pe: null })} k="pe" />).container.innerHTML).toBe("");
   });
+  it("marks a P/E that leaves out a sold business's profit, when nothing else is said about it (#2786)", () => {
+    const left = { kind: "profit" as const, amountCr: 1435.2, period: "the four quarters to Sep 2026", line: "Profit from …" };
+    expect(oneOffMarkText(r({ pe: null, peLeftOut: left }), "pe")).toBe("Sold business left out");
+    expect(oneOffMarkText(r({ pe: { level: "most", kind: "gain", line: "x" }, peLeftOut: left }), "pe")).toBe("Mostly one-off items");
+    expect(oneOffMarkText(r({ pe: null, peLeftOut: left }), "roce")).toBeNull();
+  });
 });

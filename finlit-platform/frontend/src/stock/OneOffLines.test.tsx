@@ -27,4 +27,12 @@ describe("OneOffLines (#2754 PR 2)", () => {
     expect(render(<OneOffLines r={ratios(undefined)} />).container.innerHTML).toBe("");
     expect(render(<OneOffLines r={ratios({ pe: { level: "most", kind: "gain", line: IDEA_LINE } }, entry("roce", "ROCE", 12))} />).container.innerHTML).toBe("");
   });
+  it("joins the left-out line to the P/E's, and shows it alone when nothing is inside", () => {
+    const left = "Profit from a business it has sold or closed (₹50.54 crore in the four quarters to Sep 2026) is left out of this figure.";
+    const out = render(<OneOffLines r={ratios({ pe: null, roce: null, peLeftOut: { kind: "profit", amountCr: 50.54, period: "the four quarters to Sep 2026", line: left } })} />);
+    expect([...out.container.querySelectorAll(".oneoff-lines li")].map((li) => li.textContent)).toEqual([`P/E ${left}`]);
+    cleanup();
+    const both = render(<OneOffLines r={ratios({ pe: { level: "some", kind: "gain", line: IDEA_LINE }, peLeftOut: { kind: "profit", amountCr: 50.54, period: "x", line: left } })} />);
+    expect(both.container.querySelector(".oneoff-lines li")!.textContent).toBe(`P/E ${IDEA_LINE} ${left}`);
+  });
 });

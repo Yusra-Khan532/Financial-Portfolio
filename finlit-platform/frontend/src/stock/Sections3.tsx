@@ -12,7 +12,7 @@ import { MINUS, fmtUnit, houseDate, nf, num } from "../lib/format";
 import { Fragment } from "react";
 import { NotMeaningful, ReadingCell, ReadingFilter, ReadingMobileRow, useRatioReadings } from "./RatioReading";
 import type { Peers, Ratios, Segments, Summary } from "../lib/api";
-import { OneOffMark, notRated, peNotCompared } from "./oneOffMark";
+import { OneOffMark, notRated, peNotCompared, peNotComparedWithPast } from "./oneOffMark";
 import { metric } from "./derive";
 import { useClassification } from "../lib/taxonomy";
 import { useUI } from "../lib/ui";
@@ -168,7 +168,7 @@ function ValuationHistory({ r }: { r: Ratios }) {
       <div className="vh-top">
         <div className="vh-k"><span className="label">{name} in {vh.periods[vh.periods.length - 1]}</span><b>{nf(now, 1)}×</b></div>
         <div className="vh-k"><span className="label">{vh.periods.length}-year average</span><b>{nf(mean, 1)}×</b></div>
-        {k === "pe" && peNotCompared(r) ? <div className="vh-k vh-nc"><span className="label">Versus its history</span><span className="faint">{peNotCompared(r)}</span></div> :
+        {k === "pe" && peNotComparedWithPast(r) ? <div className="vh-k vh-nc"><span className="label">Versus its history</span><span className="faint">{peNotComparedWithPast(r)}</span></div> :
         <div className={"vh-k " + (diff > 10 ? "hi" : diff < -10 ? "lo" : "")}><span className="label">Versus its history<SimpleDot tone={diff > 10 ? "warn" : diff < -10 ? "good" : "info"}>{diff > 10 ? `Investors are paying more than usual for each rupee of ${k === "pe" ? "profit" : k === "pb" ? "book value" : "sales"} — about ${nf(Math.abs(diff), 0)}% above this company's own average.` : diff < -10 ? `Investors are paying less than usual — about ${nf(Math.abs(diff), 0)}% below this company's own average.` : "The price is close to what investors have usually paid for this company."}</SimpleDot></span><b>{diff >= 0 ? "▲ " : "▼ "}{nf(Math.abs(diff), 0)}% {diff >= 0 ? "above" : "below"}</b></div>}
       </div>
       </div>
@@ -183,6 +183,10 @@ function ValuationHistory({ r }: { r: Ratios }) {
 /** The meter's plain sentence; for a figure made mostly of one-off items it says so (#2778). */
 export function sayOf(m: (typeof METERS)[number], r: Ratios): string {
   const x = r.latest[m.key].value;
+  if (notRated(r, m.key) === "most" && r.oneOff?.[m.key as "pe" | "roce"]?.kind === "charge") {   // a charge cut the profit: no one-off is left in it
+    if (m.key === "pe") return `You pay ₹${nf(x, 1)} for every ₹1 of last year's profit, after a large one-off charge.`;
+    if (m.key === "roce") return `It earned ₹${nf(x, 1)} for every ₹100 of all capital used, after a large one-off charge.`;
+  }
   if (notRated(r, m.key) === "most") {
     if (m.key === "pe") return `You pay ₹${nf(x, 1)} for every ₹1 of last year's profit, most of it one-off.`;
     if (m.key === "roce") return `It earned ₹${nf(x, 1)} for every ₹100 of all capital used, most of it from one-off items.`;
@@ -192,8 +196,10 @@ export function sayOf(m: (typeof METERS)[number], r: Ratios): string {
 
 export function OneOffLines({ r }: { r: Ratios }) {
   const items = (["pe", "roce"] as const).flatMap((k) => {
-    const e = r.oneOff?.[k], shown = r.latest[k];
-    return e?.line && shown ? [{ k, label: shown.label, line: e.line }] : [];
+    const shown = r.latest[k];
+    // the P/E's line can name both: one-off items inside it, and profit from a business sold or closed left out of it (never both for one item)
+    const text = [r.oneOff?.[k]?.line, k === "pe" ? r.oneOff?.peLeftOut?.line : undefined].filter(Boolean).join(" ");
+    return text && shown ? [{ k, label: shown.label, line: text }] : [];
   });
   if (!items.length) return null;
   return <ul className="oneoff-lines" aria-label="One-off items inside these ratios">{items.map((x) => <li key={x.k} id={`oneoff-${x.k}`}><b>{x.label}</b> {x.line}</li>)}</ul>;

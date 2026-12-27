@@ -5,12 +5,17 @@ Rs 57,491 Cr in the Jan-Mar 2026 quarter; without it the company made a loss. Th
 each of the two, whether one-off items are inside it, so the page (and FinLit AI) can add one line beside it.
 
     one_off(pl, pl_q, bs, latest, market_cap) -> {"pe": entry or None, "roce": entry or None}
-    entry = {"kind": "gain" | "charge", "level": "some" | "most", "exceptionalCr": X, "period": "...", "pbtWithoutCr": Y}
+    entry = {"kind": "gain" | "charge", "level": "some" | "most", "basis": B, "exceptionalCr": X, "period": "...", "pbtWithoutCr": Y}
+          B, the profit or capital that gives the figure shown: P/E "reported" or "continuing" (without profit from discontinued operations,
+          as the page puts it when that is material); ROCE "assets_less_current_liabilities" or "equity_plus_borrowings". Profit before tax
+          is the continuing operations' in the statements, so "without it" holds on either P/E basis.
           | {"kind": "gain" | "charge", "level": "unproven"}   one-off items at or over 15% on the figure's own period, but our inputs don't give
                                                                the figure shown: no amounts and no line; an answer never leads with it
           | {"level": "unknown"}                               the test can't be made (a missing exceptional row or quarter): no line; an
                                                                answer may use the figure but never says it is free of one-off items
     None has one meaning: checked, nothing at or over 15% (or no figure shown).
+    one_off also gives "peLeftOut": {"kind": "profit" | "loss", "amountCr", "period"} where the P/E shown is on the continuing basis (profit
+    from a business sold or closed left out of it, snapshot._adjust_for_discontinued), else None; its line is left_out_line().
 
 The test, on the figure's own inputs (the stored statements, as the page's ratios are built from them):
   P/E  - the last four quarters: exceptional items E and profit before tax P, all four quarters present (a nil or missing exceptional row for
@@ -21,7 +26,8 @@ The test, on the figure's own inputs (the stored statements, as the page's ratio
   The level (coordinator, 27 Dec 2026), one rule for the page and for FinLit AI's answers:
     "some" - 15% up to 50%: the figure is shown with the line beside it, on the page and in answers;
     "most" - 50% or more, or a loss without them: the page still shows the figure with the line (never hidden), but an answer does not use it
-             in its first line, a ranking or a comparison (the cell says "mostly one-off items" and the line gives the figure and the amounts).
+             in its first line, a ranking or a comparison (the cell says "mostly one-off items", or for a charge "large one-off charge inside":
+             the profit left holds no one-off, a charge cut it; the line gives the figure and the amounts).
   The line is given only where these inputs reproduce the figure shown within 1% (P/E: market value / the four quarters' net profit; ROCE:
   EBIT over total assets less current liabilities, FinLit's own basis, or over equity plus borrowings): where the figure rests on another
   basis (a provider's own, another period) the level is "unproven", with no amounts.
@@ -72,6 +78,36 @@ def _value(latest: Dict[str, Any], key: str) -> Optional[float]:
     return float(v) if isinstance(v, (int, float)) else None
 
 
+def _disc(pl_q: Optional[dict]) -> float:
+    """The last four quarters' profit from discontinued operations (a blank quarter counts as none, as snapshot._adjust_for_discontinued does)."""
+    return sum(x or 0 for x in _rows(pl_q, "discontinued_profit")[-4:])
+
+
+def _pe_basis(pl_q: Optional[dict], pe: float, market_cap: Optional[float]) -> Optional[str]:
+    """Which profit gives the P/E shown: "reported" (market value / the four quarters' net profit) or "continuing" (the same without profit
+    from discontinued operations, as the page puts it when that profit is material), or None (another basis or date)."""
+    np_ = _rows(pl_q, "net_profit")[-4:]
+    if not market_cap or len(np_) < 4 or None in np_:
+        return None
+    d = _disc(pl_q)
+    for name, profit in (("reported", sum(np_)), ("continuing", sum(np_) - d)):
+        if (name == "reported" or d) and profit > 0 and _close(market_cap / profit, pe):
+            return name
+    return None
+
+
+def left_out(pl_q: Optional[dict], pe: Optional[float], market_cap: Optional[float]) -> Optional[Dict[str, Any]]:
+    """Profit (or a loss) from a business sold or closed that the P/E shown leaves out, or None: given only where the figure is on the
+    continuing basis (the page's own rule, snapshot._adjust_for_discontinued), so the line never says "left out" of a figure that holds it.
+    {"kind": "profit" | "loss", "amountCr", "period"}. Pure."""
+    if pe is None or pe <= 0 or _pe_basis(pl_q, pe, market_cap) != "continuing":
+        return None
+    d = _disc(pl_q)
+    periods = list((pl_q or {}).get("periods") or [])[-4:]
+    return {"kind": "profit" if d > 0 else "loss", "amountCr": round(abs(d), 2),
+            "period": f"the four quarters to {periods[-1]}" if periods else "the last four quarters"}
+
+
 def pe_entry(pl_q: Optional[dict], pe: Optional[float], market_cap: Optional[float]) -> Optional[Dict[str, Any]]:
     """The P/E's one-off items over the last four quarters, or None. Pure."""
     exc, pbt, np_ = _rows(pl_q, "exceptional_items")[-4:], _rows(pl_q, "profit_before_tax")[-4:], _rows(pl_q, "net_profit")[-4:]
@@ -84,9 +120,10 @@ def pe_entry(pl_q: Optional[dict], pe: Optional[float], market_cap: Optional[flo
     found = _kind(e, p)
     if not found:
         return None
-    if not market_cap or sum(np_) <= 0 or not _close(market_cap / sum(np_), pe):
+    basis = _pe_basis(pl_q, pe, market_cap)
+    if not basis:
         return {"kind": found[0], "level": "unproven"}
-    return {"kind": found[0], "level": found[1], "exceptionalCr": round(abs(e), 2), "period": f"the four quarters to {periods[-1]}" if periods else "the last four quarters",
+    return {"kind": found[0], "level": found[1], "basis": basis, "exceptionalCr": round(abs(e), 2), "period": f"the four quarters to {periods[-1]}" if periods else "the last four quarters",
             "pbtWithoutCr": round(p - e, 2)}
 
 
@@ -103,15 +140,16 @@ def roce_entry(pl: Optional[dict], bs: Optional[dict], roce: Optional[float]) ->
     ebit = pbt[-1] + f
     caps = []                                              # the two capital bases a ROCE on the page is built on
     if assets and cl and assets[-1] is not None and cl[-1] is not None:
-        caps.append(assets[-1] - cl[-1])                   # FinLit's own (snapshot._fill_profitability): total assets less current liabilities
+        caps.append(("assets_less_current_liabilities", assets[-1] - cl[-1]))   # FinLit's own (snapshot._fill_profitability)
     if eq and eq[-1] is not None:
-        caps.append(eq[-1] + ((debt[-1] if debt else None) or 0.0))   # equity plus borrowings (the glossary's worked example)
+        caps.append(("equity_plus_borrowings", eq[-1] + ((debt[-1] if debt else None) or 0.0)))   # the glossary's worked example
     found = _kind(exc[-1], ebit)
     if not found:
         return None
-    if not any(c > 0 and _close(ebit / c * 100, roce) for c in caps):
+    basis = next((name for name, c in caps if c > 0 and _close(ebit / c * 100, roce)), None)
+    if not basis:
         return {"kind": found[0], "level": "unproven"}    # the provider's own ROCE (another basis or period): no amounts
-    return {"kind": found[0], "level": found[1], "exceptionalCr": round(abs(exc[-1]), 2), "period": periods[-1], "pbtWithoutCr": round(pbt[-1] - exc[-1], 2)}
+    return {"kind": found[0], "level": found[1], "basis": basis, "exceptionalCr": round(abs(exc[-1]), 2), "period": periods[-1], "pbtWithoutCr": round(pbt[-1] - exc[-1], 2)}
 
 
 def _num(v: Any) -> Optional[float]:
@@ -168,6 +206,7 @@ def one_off(pl: Optional[dict], pl_q: Optional[dict], bs: Optional[dict], latest
             out[key] = {"level": "unknown"}
         else:
             out[key] = pe_entry(table, shown, market_cap) if key == "pe" else roce_entry(table, bs, shown)
+    out["peLeftOut"] = left_out(pl_q, _value(latest, "pe"), market_cap)
     return out
 
 
@@ -185,6 +224,11 @@ def _cr(v: float) -> str:
     return "₹" + whole + (f".{frac}" if frac else "") + " crore"
 
 
+def crore_text(v: float) -> str:
+    """An amount as the page's lines write it: "₹1,435 crore", "₹50.54 crore", "₹9 lakh" (no sign). Pure."""
+    return _cr(v)
+
+
 def line(entry: Optional[Dict[str, Any]]) -> Optional[str]:
     """The one line beside the ratio, the same neutral opening for every case (coordinator's wording). Pure."""
     if not entry or entry.get("level") not in ("some", "most"):
@@ -196,7 +240,16 @@ def line(entry: Optional[Dict[str, Any]]) -> Optional[str]:
             f"Without it, profit before tax would have been {without}.")
 
 
+def left_out_line(entry: Optional[Dict[str, Any]]) -> Optional[str]:
+    """The line for profit from a business sold or closed that the P/E leaves out (coordinator's wording). Pure."""
+    if not entry:
+        return None
+    what = "Profit" if entry["kind"] == "profit" else "A loss"
+    return f"{what} from a business it has sold or closed ({_cr(entry['amountCr'])} in {entry['period']}) is left out of this figure."
+
+
 def with_lines(one: Dict[str, Any]) -> Dict[str, Any]:
     """The entries with their page line added ("line"), for "some" and "most" only: the page shows the text as given, so the wording lives here
     once, for the page and for FinLit AI. Pure."""
-    return {k: ({**v, "line": line(v)} if line(v) else v) for k, v in (one or {}).items()}
+    say = {"peLeftOut": left_out_line}
+    return {k: ({**v, "line": say.get(k, line)(v)} if say.get(k, line)(v) else v) for k, v in (one or {}).items()}

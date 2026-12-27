@@ -28,7 +28,7 @@ BIOCON_MCAP, BIOCON_PE = 70321.3, 155.54
 
 def test_vodafone_idea_p_e_is_made_by_a_gain_and_would_be_a_loss_without_it():
     e = oneoff.pe_entry(IDEA_Q, IDEA_PE, IDEA_MCAP)
-    assert e == {"kind": "gain", "level": "most", "exceptionalCr": 59718.0, "period": "the four quarters to Sep 2026", "pbtWithoutCr": -22740.0}
+    assert e == {"kind": "gain", "level": "most", "basis": "reported", "exceptionalCr": 59718.0, "period": "the four quarters to Sep 2026", "pbtWithoutCr": -22740.0}
     assert oneoff.line(e) == ("One-off items are inside this figure: a gain of ₹59,718 crore in the four quarters to Sep 2026. "
                               "Without it, profit before tax would have been a loss of ₹22,740 crore.")
 
@@ -46,7 +46,7 @@ def test_jsw_dulux_roce_on_another_basis_is_unproven_with_no_amounts_and_no_line
     e = oneoff.roce_entry(pl, bs, 19.28)
     assert e == {"kind": "gain", "level": "unproven"} and oneoff.line(e) is None
     own = round((2365.48 + 12.12) / (3795.32 - 1143.15) * 100, 2)                          # FinLit's own basis: 89.65%
-    assert oneoff.roce_entry(pl, bs, own) == {"kind": "gain", "level": "most", "exceptionalCr": 1845.9, "period": "FY26", "pbtWithoutCr": 519.58}
+    assert oneoff.roce_entry(pl, bs, own) == {"kind": "gain", "level": "most", "basis": "assets_less_current_liabilities", "exceptionalCr": 1845.9, "period": "FY26", "pbtWithoutCr": 519.58}
 
 
 def _level(exc, pbt=(50.0, 50.0, 0.0, 0.0)):
@@ -107,7 +107,7 @@ def test_vodafone_idea_roce_of_38_percent_is_unproven():
 def test_roce_gain_on_finlits_own_basis_and_a_lender_without_roce():
     pl, bs = y(300.0, 400.0, 100.0, 2000.0, 500.0, assets=3000.0, cl=1000.0)          # EBIT 500 on 2,000 capital: 25%
     e = oneoff.roce_entry(pl, bs, 25.0)
-    assert e == {"kind": "gain", "level": "most", "exceptionalCr": 300.0, "period": "FY26", "pbtWithoutCr": 100.0}
+    assert e == {"kind": "gain", "level": "most", "basis": "assets_less_current_liabilities", "exceptionalCr": 300.0, "period": "FY26", "pbtWithoutCr": 100.0}
     got = oneoff.one_off(pl, IDEA_Q, bs, {"pe": {"value": IDEA_PE}}, IDEA_MCAP)        # a lender: no ROCE shown, so only the P/E line
     assert got["roce"] is None and got["pe"]["kind"] == "gain"
 
@@ -136,8 +136,8 @@ def test_a_small_p_e_shown_to_two_decimals_is_judged_by_its_rounding():
 def test_the_report_ratios_section_carries_the_field(reliance_bundle):
     from finlit.snapshot import build
     s = build(reliance_bundle)
-    assert set(s["ratios"]["oneOff"]) == {"pe", "roce"}
-    assert s["ratios"]["oneOff"] == {"pe": None, "roce": None}       # the recorded Reliance quarters carry no one-off at 15% of its profit
+    assert set(s["ratios"]["oneOff"]) == {"pe", "roce", "peLeftOut"}
+    assert s["ratios"]["oneOff"] == {"pe": None, "roce": None, "peLeftOut": None}       # the recorded Reliance quarters carry no one-off at 15% of its profit
     assert "pe" in s["ratios"]["latest"]                               # nothing renamed, no figure changed
 
 
@@ -203,3 +203,70 @@ def test_the_page_line_rides_with_some_and_most_only():
     assert got["pe"]["line"] == oneoff.line(oneoff.pe_entry(IDEA_Q, IDEA_PE, IDEA_MCAP)) and got["pe"]["level"] == "most"
     assert got["roce"] == {"kind": "gain", "level": "unproven"}                 # no amounts, no line
     assert oneoff.with_lines({"pe": None, "roce": {"level": "unknown"}}) == {"pe": None, "roce": {"level": "unknown"}}
+
+
+# Discontinued operations (coordinator, 27 Dec 2026): the page's own 15% rule now runs on the four quarters alone
+DBOL_Q = {"periods": Q4, "rows": {"exceptional_items": [0.0, 0.0, 0.0, 0.0], "profit_before_tax": [22.0, 60.0, 0.0, 38.0],
+                                  "net_profit": [16.9, 46.27, 36.79, 29.13], "discontinued_profit": [0.0, 0.0, 50.54, 0.0]}}   # DBOL's stored quarters
+NO_YEARS = {"periods": ["FY26"], "rows": {"net_profit": [130.0]}}                     # no annual discontinued line: the old gate never ran
+
+
+def _view(pe):
+    return {"history": {"periods": ["FY26"], "rows": {}}, "latest": {"pe": {"value": pe}}, "notes": []}
+
+
+def test_a_discontinued_profit_in_the_quarters_only_now_leaves_the_p_e():
+    from finlit import snapshot
+    mcap = round(9.86 * 129.09, 2)
+    view = _view(9.86)
+    snapshot._adjust_for_discontinued(view, NO_YEARS, DBOL_Q, {}, mcap)
+    assert view["latest"]["pe"]["value"] == round(mcap / (129.09 - 50.54), 2)                  # 16.2: continuing profit only
+    assert view["latest"]["pe"]["note"] == ("FinLit used profit from continuing operations only: profit from a business it has sold or closed "
+                                            "(₹50.54 crore in the four quarters to Sep 2026) is left out.")
+    one = oneoff.with_lines(oneoff.one_off(None, DBOL_Q, None, view["latest"], mcap))
+    assert one["pe"] is None and one["peLeftOut"] == {"kind": "profit", "amountCr": 50.54, "period": "the four quarters to Sep 2026",
+                                                       "line": "Profit from a business it has sold or closed (₹50.54 crore in the four quarters to Sep 2026) is left out of this figure."}
+
+
+def test_a_continuing_loss_removes_the_p_e_with_its_reason_and_a_discontinued_loss_is_worded_as_a_loss():
+    from finlit import snapshot
+    lossy = {**DBOL_Q, "rows": {**DBOL_Q["rows"], "discontinued_profit": [0.0, 0.0, 140.0, 0.0]}}
+    view = _view(9.86)
+    snapshot._adjust_for_discontinued(view, NO_YEARS, lossy, {}, 1272.83)
+    assert "pe" not in view["latest"] and view["notes"][-1] == ("No P/E: without profit from a business it has sold or closed (₹140 crore in the four quarters to Sep 2026), the last four quarters' profit is a loss of ₹10.91 crore.")
+    loss_q = {**DBOL_Q, "rows": {**DBOL_Q["rows"], "discontinued_profit": [0.0, 0.0, -40.0, 0.0]}}
+    mcap = round(10.0 * 129.09, 2)
+    view = _view(10.0)
+    snapshot._adjust_for_discontinued(view, NO_YEARS, loss_q, {}, mcap)
+    assert view["latest"]["pe"]["value"] == round(mcap / 169.09, 2)
+    assert oneoff.left_out_line(oneoff.left_out(loss_q, view["latest"]["pe"]["value"], mcap)).startswith("A loss from a business it has sold or closed (₹40 crore")
+
+
+def test_an_annual_line_with_quarters_under_15_percent_changes_nothing():
+    from finlit import snapshot
+    from finlit.normalize import statements
+    years = statements.with_continuing({"periods": ["FY26"], "rows": {"net_profit": [100.0], "discontinued_profit": [40.0]}})   # material in the year
+    small = {**DBOL_Q, "rows": {**DBOL_Q["rows"], "discontinued_profit": [0.0, 0.0, 15.0, 0.0]}}                             # 11.6% of 129.09
+    view = _view(9.86)
+    snapshot._adjust_for_discontinued(view, years, small, {}, round(9.86 * 129.09, 2))
+    assert view["latest"]["pe"] == {"value": 9.86}
+    assert oneoff.one_off(None, small, None, view["latest"], round(9.86 * 129.09, 2))["peLeftOut"] is None
+
+
+def test_the_exceptional_line_names_its_basis_and_both_lines_go_together():
+    # one-off gain inside, discontinued profit left out: the P/E on the continuing basis; profit before tax is the continuing operations' already
+    q = {"periods": Q4, "rows": {"exceptional_items": [0.0, 30.0, 0.0, 0.0], "profit_before_tax": [20.0, 50.0, 20.0, 20.0],
+                                 "net_profit": [15.0, 40.0, 15.0, 15.0], "discontinued_profit": [0.0, 0.0, 0.0, 40.0]}}
+    mcap = 10.0 * (85.0 - 40.0)
+    one = oneoff.with_lines(oneoff.one_off(None, q, None, {"pe": {"value": 10.0}}, mcap))
+    assert one["pe"]["basis"] == "continuing" and one["pe"]["level"] == "some" and one["pe"]["pbtWithoutCr"] == 80.0
+    assert one["peLeftOut"]["line"].startswith("Profit from a business it has sold or closed (₹40 crore") and "inside" not in one["peLeftOut"]["line"]
+
+
+def test_the_left_out_line_goes_with_the_p_e_under_a_plan():
+    data = {"latest": {"pe": {"value": 16.2}}, "groups": [], "history": {"rows": {}}, "valuationHistory": {"rows": {}, "periods": []},
+            "oneOff": {"pe": None, "roce": None, "peLeftOut": {"kind": "profit", "amountCr": 50.54, "period": "x"}}}
+    assert redact_section("ratios", data, "free")["oneOff"]["peLeftOut"]["amountCr"] == 50.54
+    data["latest"] = {}
+    data["oneOff"]["peLeftOut"] = {"kind": "profit", "amountCr": 50.54, "period": "x"}
+    assert redact_section("ratios", data, "free")["oneOff"]["peLeftOut"] is None
