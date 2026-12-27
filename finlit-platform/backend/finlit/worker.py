@@ -2713,8 +2713,12 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             try:
                 res = await dhan.check(settings, store.redis)
             except dhan.DhanError as e:
-                await record_run(store, args.cmd, {"status": "failed", "error": str(e)})
-                print({"status": "failed", "error": str(e)})
+                got = getattr(e, "partial", None) or {}
+                failed = {"status": "failed", "error": str(e), "step": getattr(e, "step", None), "token": got.get("token"),   # what was proved before the failure:
+                          "data_plan": (got.get("account") or {}).get("dataPlan"), "data_valid_until": (got.get("account") or {}).get("dataValidity"),   # is the Data API plan active?
+                          "instruments": got.get("instruments")}
+                await record_run(store, args.cmd, failed)
+                print(failed)
                 return 1
             ok = bool(res.get("configured")) and res.get("ltp") is not None
             await record_run(store, args.cmd, {"status": "ok" if ok else "incomplete", "mode": res.get("mode"), "data_plan": (res.get("account") or {}).get("dataPlan"),
