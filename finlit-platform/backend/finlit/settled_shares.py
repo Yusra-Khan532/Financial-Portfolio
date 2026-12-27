@@ -115,8 +115,8 @@ def count(symbol: Any, price: Any, today: Optional[date] = None) -> Optional[Tup
     got = value(symbol, price, today)
     if got is None:
         return None
-    r = ROWS[str(symbol).upper()]
-    return (r.full / 1e7 if got[1] == "filing" and r.full else None), got[2]
+    r = ROWS.get(str(symbol).upper())      # value() may answer for a listing without a row: no count then, only its words
+    return (r.full / 1e7 if r and r.full and got[1] == "filing" else None), got[2]
 
 
 def built(profile: Any, symbol: Any) -> bool:

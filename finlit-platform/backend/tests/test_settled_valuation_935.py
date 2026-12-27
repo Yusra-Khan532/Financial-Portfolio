@@ -48,6 +48,16 @@ def test_every_other_company_keeps_its_accounts_count_and_has_no_note():
     assert S.count("ZZOTHER", 100.0) is None
 
 
+def test_a_listing_value_answers_for_without_a_row_has_no_count_and_raises_nothing(monkeypatch):
+    real = S.value
+    monkeypatch.setattr(S, "value", lambda sym, price, today=None: (None, "none", "No market value of its own.") if sym == "ZZ-RE" else real(sym, price, today))
+    assert "ZZ-RE" not in S.ROWS and S.count("ZZ-RE", 12.0) == (None, "No market value of its own.")
+    c = dcf.company_inputs(*report("ZZ-RE", 12.0, 500.0))
+    assert c["shares"]["implied"] is None and c["marketCap"] is None and any("No market value of its own." in n for n in c["notes"])
+    assert datachecks.shares_of("ZZ-RE", 12.0, report("ZZ-RE")[1])["shares_cr"] is None
+    assert S.count("ZZSET", 2910.0)[0] == pytest.approx(58.9922)
+
+
 def test_the_nightly_check_takes_the_settled_count_and_says_where_it_is_from():
     _, fin = report("ZZSET")
     ex = {"day": "2026-12-24", "close": 2910.0, "exch": "NSE"}
@@ -88,6 +98,9 @@ async def test_the_nightly_count_check_is_quiet_on_a_settled_count_and_speaks_wh
         await _wipe(conn)
         try:
             await _put(conn, "ZZSET", 2910.0, 171667.3, 2.95, 2.95)
+            await _put(conn, "ZZ-RE", 12.0, 24.0, 2.0, 2.0)                      # answered by value() without a row: the run goes on
+            real = S.value
+            monkeypatch.setattr(S, "value", lambda sym, price, today=None: (None, "none", "No market value of its own.") if sym == "ZZ-RE" else real(sym, price, today))
             assert (await sharecheck.run(conn, today, pause_s=0))["findings"] == []
             await conn.execute("UPDATE listing_quotes SET market_cap = 8583.4 WHERE symbol = 'ZZSET'")
             (f,) = (await sharecheck.run(conn, today + timedelta(days=1), pause_s=0))["findings"]
