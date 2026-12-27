@@ -1133,15 +1133,45 @@ async def refresh(store, settings=None, only: Optional[Sequence[str]] = None, mo
             except Exception as exc:
                 log.warning("disclosure adapter %s failed", ad.key, exc_info=True)
                 out["amc"][ad.key] = {"status": "error", "why": who_answered(exc)}
+        if out["amc"]:
+            try:                   # a house that found nothing newer than most houses is said so, never "ok" (27 Dec 2026)
+                async with pool.acquire() as conn:
+                    stored = {r["amc"]: r["latest"] for r in await conn.fetch("SELECT amc, max(as_of) AS latest FROM disclosure_portfolios GROUP BY amc")}
+                latest = {ad.key: max((d for amc, d in stored.items() if ad.amc_re.search(amc or "")), default=None) for ad in ADAPTERS if ad.key in out["amc"]}
+                mark_behind(out["amc"], latest)
+            except Exception:
+                log.warning("the newest-month check of the fund houses failed", exc_info=True)
     finally:
         if own:
             await client.aclose()
     results = [v.get("status") for v in [*out["steps"].values(), *out["amc"].values()]]
     if not results or all(s in ("error", "refused") for s in results):
         out["status"] = "failed"
-    elif any(s in ("error", "refused", "partial") for s in results):
+    elif any(s in ("error", "refused", "partial", BEHIND) for s in results):
         out["status"] = "partial"
     return out
+
+
+BEHIND = "nothing newer found"
+
+
+def mark_behind(amc: Dict[str, dict], latest: Dict[str, Optional[date]]) -> List[str]:
+    """27 Dec 2026 (the coordinator): 360 ONE's files moved to a new host and The Wealth Company's November files carried a December upload date; both
+    readers said "ok" while finding nothing newer. A house whose newest stored month is older than most houses' newest month (or that has none) is
+    marked "nothing newer found" with both months named, never "ok", so a reader that stopped finding files shows itself. An error stays an error.
+    Returns the houses marked. Pure: tested."""
+    months = [d for d in latest.values() if d]
+    if not months:
+        return []
+    common = max(set(months), key=lambda d: (months.count(d), d))
+    marked = []
+    for key, res in amc.items():
+        have = latest.get(key)
+        if res.get("status") == "ok" and (have is None or have < common):
+            res["status"] = BEHIND
+            res["why"] = (f"newest month stored {have:%b %Y}" if have else "no month stored") + f"; most fund houses have {common:%b %Y}"
+            marked.append(key)
+    return marked
 
 
 # ------------------------------------------------------------------------------------------------------------- reports

@@ -265,8 +265,10 @@ async def list_jm(client: httpx.AsyncClient, months: List[date]) -> List[FileRef
 # -------------------------------------------------------------------------------------------------------------- 360 ONE
 # The downloads page embeds its document groups as JSON ('Monthly Portfolio 2026' -> fileName 'September', fileUrl on the house's S3 bucket);
 # one workbook per month for every scheme, named IN_MF_MONTHLY_PORTFOLIO_<Mon><yyyy>_....
+# 27 Dec 2026: from October 2026 the files are on x-docket.360.one (IN_MF_MONTHLY_PORTFOLIO_Nov2026_Final_5f472efaad.xls); both hosts are read, and the
+# month still comes from the file name
 list_oneamc = page_lister("oneamc", "https://www.360.one/asset/mutual-funds/downloads/",
-                          r'(https://s3\.ap-south-1\.amazonaws\.com/x-web-s3\.360\.one/IN_MF_MONTHLY_PORTFOLIO_[A-Za-z0-9_]+\.xlsx?)')
+                          r'(https://(?:s3\.ap-south-1\.amazonaws\.com/x-web-s3\.360\.one|x-docket\.360\.one)/IN_MF_MONTHLY_PORTFOLIO_[A-Za-z0-9_]+\.xlsx?)')
 
 
 # -------------------------------------------------------------------------------------------------------------- Quantum
@@ -292,7 +294,11 @@ JIO_SITE = "https://www.jioblackrockamc.com/"
 
 async def _jio_action_id(client: httpx.AsyncClient) -> str:
     html = await get_text(client, JIO_PAGE, headers=BROWSER)
-    for src in sorted(set(re.findall(r'(/_next/static/chunks/app/[^"]*?/page-[0-9a-f]+\.js)', html)), key=lambda x: "l2Id" not in x):
+    # 27 Dec 2026: the site's new build names its scripts /_next/static/chunks/<hash>.js (no /app/.../page- path), so every script the page loads is
+    # searched, the old page chunks first; the action (getDisclosureL3Data) is the same public call the page makes in a visitor's browser
+    old = sorted(set(re.findall(r'(/_next/static/chunks/app/[^"]*?/page-[0-9a-f]+\.js)', html)), key=lambda x: "l2Id" not in x)
+    every = [x for x in sorted(set(re.findall(r'(/_next/static/chunks/[^"\\\s]+\.js)', html))) if x not in old]
+    for src in old + every:
         js = await get_text(client, urljoin(JIO_SITE, src), headers=BROWSER)
         m = re.search(r'createServerReference\)\("([0-9a-f]{20,})",[^)]*?"getDisclosureL3Data"\)', js)
         if m:
@@ -332,8 +338,11 @@ async def list_jio(client: httpx.AsyncClient, months: List[date]) -> List[FileRe
 # -------------------------------------------------------------------------------------------------------------- The Wealth Company
 # Next.js page 'Portfolio documents > Monthly' carries its download list (25 a page, newest first, ?page=N) in the page's own data: one xlsx per scheme,
 # named 'Monthly - The Wealth Company Arbitrage Fund - Sep 30, 2026', with uploadDate the month-end.
+_MONTH_NO = {m: i for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), 1)}
 WEALTHCO_PAGE = "https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/monthly/"
-_WEALTHCO_ROW = re.compile(r'"uploadDate":"(\d{4})-(\d{2})-\d{2}"[^{}]*?"name":"Monthly\s*-\s*(.+?)\s*-\s*[A-Za-z]{3,9}\.?\s*\d{1,2},?\s*\d{4}[^"]*"'
+# 27 Dec 2026: the month is the one in the file's name ('... - Nov 30, 2026'); uploadDate is the day it was put up (the November files carry
+# 2026-12-08), which made the reader take November's files for December's and skip them while it said "ok"
+_WEALTHCO_ROW = re.compile(r'"uploadDate":"\d{4}-\d{2}-\d{2}"[^{}]*?"name":"Monthly\s*-\s*(.+?)\s*-\s*([A-Za-z]{3,9})\.?\s*\d{1,2},?\s*(\d{4})[^"]*"'
                            r'[^{}]*?"attachment":\{[^{}]*?"url":"([^"]+)"')
 
 
@@ -347,8 +356,11 @@ async def list_wealthco(client: httpx.AsyncClient, months: List[date]) -> List[F
         if not rows:
             break
         older = False
-        for y, mo, name, path in rows:
-            d = _eom(date(int(y), int(mo), 1))
+        for name, mon, y, path in rows:
+            mo = _MONTH_NO.get(mon[:3].lower())
+            if not mo:
+                continue
+            d = _eom(date(int(y), mo, 1))
             if d < oldest:
                 older = True
             url = urljoin(WEALTHCO_PAGE, path)
