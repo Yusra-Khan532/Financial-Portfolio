@@ -31,8 +31,7 @@ def sort_one(question, pieces):
         return "plain-off", "no lead piece", None
     how, _ = G.faq_lead(question, lead)
     if how == "off":
-        return "faq-off", f"the FAQ names what the question does not: {', '.join(G.names_other(question, G._heading(lead.get('source') or '')))} " \
-                          f"[{_lead_of(pieces)}]", None
+        return "faq-off", f"no word of the question in the FAQ or its page [{_lead_of(pieces)}]", None
     on = G.on_subject(question, lead)
     head = G._heading(lead.get("source") or "") or "(no heading)"
     if on:

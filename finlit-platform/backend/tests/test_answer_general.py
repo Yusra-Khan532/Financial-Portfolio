@@ -98,7 +98,9 @@ def test_line_one_answers_the_question_asked_and_a_near_miss_keeps_the_plain_ans
 
 def test_a_lead_that_is_no_answer_to_the_question_keeps_the_plain_answer():
     fact = dict(GLANCE, role="lead")
-    assert G.general(Q, [fact, LEAD], ASKS) is None                                          # a page's fact list answers no question
+    assert G.general(Q, [fact], ASKS) is None                                                # a page's fact list answers no question
+    doc = G.general(Q, [fact, LEAD], ASKS)                       # the coordinator (27 Dec 2026): the FAQ that answers what was asked leads
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == "If yields fall 1%, a bond with a duration of 7 years gains about 7%."
     terms = _p("lead", "definition", "Duration is a bond's sensitivity to yields.", "The terms used here", "terms")
     assert G.general("What is duration?", [terms], ASKS) is None                              # "The terms used here" names no term
     term = _p("lead", "definition", "Duration is a bond's sensitivity to yields.", "Duration", "duration")
@@ -231,7 +233,7 @@ def test_an_faq_of_another_question_opens_by_naming_the_closest_question_finlit_
 def test_no_closest_question_for_an_faq_naming_what_the_member_did_not_or_a_lead_that_is_no_faq():
     opala = {**WORLD, "text": "Promoters held 66.51% on 30 Sep 2026, with none pledged.",
              "source": "FinLit Learn: Glass - Consumer > Questions people ask > Who owns La Opala, and are promoter shares pledged?"}
-    assert G.general("What is the promoter holding, and how much of it is pledged?", [opala], []) is None   # B7's rule 1: another company's FAQ
+    assert G.general("What is the promoter holding, and how much of it is pledged?", [opala], [], other_company=True) is None   # B7's rule 1
     fact = {**WORLD, "kind": "fact"}
     assert G.general("How fast did China's economy grow, and how reliable are the figures?", [fact], []) is None
 
@@ -291,3 +293,45 @@ def test_a_formula_under_the_asked_question_s_own_heading_leads_and_an_escaped_s
     assert G._heading(f["source"]) == q and G._page(f) == "Valuation basics"
     doc = G.general(q, [f])
     assert doc is not None and D.said(doc["blocks"][0]["text"], doc["cells"]).startswith("The price-to-earnings ratio is")
+
+
+# The coordinator's seven rules after the ten documents (27 Dec 2026)
+
+SIP = "FinLit Learn: Goal planning › Questions people ask › How much must I save each month for ₹50 lakh in 10 years?"
+
+
+def test_a_calculation_asked_opens_with_the_result_and_the_formula_follows_under_how_it_is_worked_out():
+    q = "How much must I save each month for ₹50 lakh in 10 years?"
+    p = {"role": "lead", "kind": "formula", "source": SIP, "link": "finlitventures.com/learn/goal-planning#q", "date": "24 Dec 2026",
+         "text": "Monthly saving = goal × i ÷ ((1 + i)^n − 1), with i the monthly return and n the months. About ₹20,217 a month at an assumed "
+                 "12% a year, or ₹33,955 at 8%."}
+    doc = G.general(q, [p])
+    assert doc is not None and D.validate(doc) == []
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]).startswith("About ₹20,217 a month")
+    how = next(b for b in doc["blocks"] if b["kind"] == "definition")
+    assert how["term"] == "How it's worked out" and "goal × i" in D.said(how["text"], doc["cells"])
+
+
+def test_an_answer_opening_with_a_bare_figure_takes_its_subject_from_the_faq_s_own_question():
+    assert G._with_subject("$19.2 bn, 2.0% of GDP, in Jul–Sep 2026.", "What is India's current account deficit?") == \
+        "India's current account deficit is $19.2 bn, 2.0% of GDP, in Jul–Sep 2026."
+    assert G._with_subject("6.00%, from 4 Dec 2026.", "What is the repo rate now?") == "The repo rate is 6.00%, from 4 Dec 2026."
+    assert G._with_subject("No. It applies to tax at slab rates.", "Does the rebate cover share gains?") == "No. It applies to tax at slab rates."
+    assert G._with_subject("4.5% a year.", "How fast is China growing?") == "4.5% a year."          # no plain "What is X?": as it stands
+
+
+def test_another_question_s_pair_never_stands_as_a_block_and_no_definition_repeats_the_answer():
+    q = "What is NAV, and does a low NAV make a fund cheap?"
+    faq = {"role": "lead", "kind": "faq", "source": "FinLit Learn: Mutual funds › Questions people ask › " + q, "link": "finlitventures.com/learn/mf#q",
+           "date": "24 Dec 2026", "text": "NAV is the value of one unit of a fund. A low NAV does not make a fund cheap. What is an exit load? A fee "
+                                          "for leaving early."}
+    gloss = {"role": "meaning", "kind": "definition", "source": "FinLit Glossary › NAV", "link": "finlitventures.com/glossary#nav",
+             "date": "24 Dec 2026", "text": "NAV is the value of one unit of a mutual fund."}
+    doc = G.general(q, [faq, gloss])
+    text = D.to_text(doc)
+    assert "A low NAV does not make a fund cheap." in text and "exit load" not in text     # every part asked; the other pair left out
+    assert not any(b["kind"] == "definition" for b in doc["blocks"])                       # the Glossary's NAV says nothing new
+
+
+def test_a_block_whose_figures_all_stand_above_is_left_out():
+    assert G._new_figures(["Prices rose 0.6% and food fell 3.7%.", "Core prices rose 1.2%."], "CPI rose 0.6%; food −3.7%.") == ["Core prices rose 1.2%."]

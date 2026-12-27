@@ -15,12 +15,14 @@ No filler: one held sentence gives that sentence and its page, nothing more. A f
 document names every figure by its cell), dated as the page is. Pure: tests/test_answer_general.py."""
 from __future__ import annotations
 
-import html
 import re
 from datetime import datetime
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from . import answerdoc as D
+from .faqlead import (CLOSEST_QUESTION, _GENERAL, _STOP, _heading, _page, _pairs, _plain, _sentences, _stems, asks_same,  # noqa: F401
+                      faq_lead, strict_match)
+from .faqlead import straight as _straight
 
 LINE_ONE = 45                                    # words, as every document's line one
 LINE_ONE_WHOLE = 60                              # a first sentence with no clean cut stands whole up to this (the coordinator, 27 Dec 2026)
@@ -29,78 +31,6 @@ HOW_MOST = 110                                   # words in one "how to read it"
 _SENT = re.compile(r"(?<=[.!?])\s+(?=[A-Z₹0-9\"'(])")
 _FIG = re.compile(r"[" + D.RUPEE + r"]?\d[\d,.]*\s?(?:%|crore|lakh|bn|billion|million|trillion)?(?![\w])")
 _HOST = re.compile(r"^(?:https?://)?(?:www\.)?finlitventures\.com", re.I)
-
-
-_BOLD_ASK = re.compile(r"^\*\*([^*]{1,300}?)\*\*\s*")
-
-
-def _plain(piece: Dict[str, Any]) -> str:
-    """A piece's words without the page's own question in front of them ("**How does X work?** X is …": the question is the heading)."""
-    text = " ".join(str(piece.get("text") or "").split())
-    m = _BOLD_ASK.match(text)
-    if m and m.group(1).strip().endswith("?"):
-        text = text[m.end():]
-    ask = _heading(piece.get("source") or "")
-    if ask.endswith("?") and text.startswith(ask):
-        text = text[len(ask):].lstrip()
-    return text.replace("**", "")
-
-
-_CITE_LINE = re.compile(r"^Sources?:|^[A-Z][^.;:]{0,80}(?:, [^.;:,]{1,80}){1,4}, (?:19|20)\d{2}\.?$")
-_VERB = re.compile(r"\b(?:is|are|was|were|has|have|had|meets|meet|comes|come|lists|grew|fell|rose|made|says|said|holds|gives|takes|pays)\b")
-
-
-def _sentences(text: str) -> List[str]:
-    """The sentences that say something: a page's citation line ("Sources: …", "US Federal Reserve, FOMC, 2027.") is its source, already
-    listed, and no sentence of the answer."""
-    out = [s.strip() for s in _SENT.split(" ".join(str(text or "").split())) if s.strip()]
-    return [s for s in out if not (_CITE_LINE.search(s) and (s.startswith("Source") or not _VERB.search(s)))]
-
-
-_ORIGIN = re.compile(r"^\s*FinLit (?:Learn|Glossary|data|pages?)\s*:\s*", re.I)
-
-
-def _levels(source: str) -> str:
-    """A source's path with its levels split by ">": B7's pieces carry " \u203a " (and an escaped one " &gt; " reads the same); the origin
-    ("FinLit Learn: ") is taken off by name, never at the first colon, since a page title can hold one ("Investing outside India: the routes")."""
-    text = html.unescape(str(source or "")).replace("\u203a", ">")
-    return _ORIGIN.sub("", text, count=1) if _ORIGIN.match(text) else text.split(":", 1)[-1]
-
-
-def _heading(source: str) -> str:
-    """"FinLit Learn: Bond arithmetic > Questions people ask > What is YTM?" -> "What is YTM?"; the Glossary's term; "" for none. A source
-    carried HTML-escaped (" &gt; ") reads the same."""
-    tail = _levels(source)
-    return tail.split(">")[-1].strip()
-
-
-_STOP = set("what which when where does about with from that this have will there their much many most more than into over under year years "
-            "today latest now last next india indian finlit learn the and for are how why who is it its of to in on a an do did can could would "
-            "should my me i you your our".split())
-_DIRECTION = [{"rise", "rises", "rising", "rose", "up", "increase", "increases", "gain", "gains", "higher", "hike", "hikes", "strong", "stronger",
-               "buy", "buying", "above", "more", "inflow", "inflows"},
-              {"fall", "falls", "falling", "fell", "down", "decrease", "decreases", "lose", "loses", "lower", "cut", "cuts", "weak", "weaker",
-               "sell", "selling", "below", "less", "outflow", "outflows"}]
-
-
-def _stems(text: str) -> set:
-    return {w.lower()[:5] for w in re.findall(r"[A-Za-z][A-Za-z0-9'-]{2,}", text or "") if w.lower() not in _STOP}
-
-
-def _ways(text: str) -> Tuple[bool, bool]:
-    words = set(re.findall(r"[a-z]+", str(text or "").lower()))
-    return bool(words & _DIRECTION[0]), bool(words & _DIRECTION[1])
-
-
-def asks_same(asked: str, held: str) -> bool:
-    """Whether the page's own question is the question asked (the coordinator, 27 Dec 2026: line one answers the question ASKED): the same
-    subject (three in four of the larger's content words shared), the same condition (the same figures named) and the same direction."""
-    x, y = _stems(asked), _stems(held)
-    if not x or not y or len(x & y) < 0.75 * max(len(x), len(y)):
-        return False
-    if set(re.findall(r"\d[\d.,]*", asked)) != set(re.findall(r"\d[\d.,]*", held)):
-        return False
-    return _ways(asked) == _ways(held)
 
 
 def _asked_pair(question: str, piece: Dict[str, Any]) -> Optional[Dict[str, Any]]:
@@ -224,14 +154,7 @@ def _about(question: str, piece: Dict[str, Any]) -> bool:
     return bool(_stems(question) & _stems(said))
 
 
-_GENERAL = {w[:5] for w in "growth grow grew sector sectors market markets economy economic economies rate rates price prices india indian world "
-            "global change changed changes higher lower gain gains most least affect affects effect index data figure figures latest new".split()}
 _NAMED = re.compile(r"\b[A-Z]{2,}\b|(?<=[a-z,;:] )[A-Z][a-z]+")
-
-
-def _page(piece: Dict[str, Any]) -> str:
-    """"FinLit Learn: Central bank meetings and the neutral rate > Meeting calendar" -> "Central bank meetings and the neutral rate"."""
-    return _levels(piece.get("source") or "").split(">")[0].strip()
 
 
 def _whose(piece: Dict[str, Any]) -> str:
@@ -296,30 +219,125 @@ def _dated(piece: Dict[str, Any]) -> Dict[str, Any]:
         return piece
 
 
-def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence[str] = ()) -> Optional[Dict[str, Any]]:
+_FORMULA = re.compile(r"[÷×=^Σ√]|\bdivided by\b|\(1 \+ [a-z]\)|\b[a-z] [×x*] [a-z]\b")
+_WORKED = re.compile(r"[" + D.RUPEE + r"$]\s?\d|\d[\d,.]*\s?(?:%|crore|lakh)")
+
+
+def _formula_like(text: str) -> bool:
+    """A formula, not its result ("goal × i ÷ ((1 + i)^n − 1)"): a member asked a calculation wants the result first."""
+    return bool(_FORMULA.search(text or ""))
+
+
+def _same_page(p: Dict[str, Any], lead: Dict[str, Any]) -> bool:
+    return bool(_page(p)) and _page(p) == _page(lead)
+
+
+def _worked(rest: Sequence[str], near: Sequence[Dict[str, Any]]) -> Optional[Tuple[str, Optional[Dict[str, Any]]]]:
+    """The page's worked figure for a formula lead: the first held sentence, of the lead or of a piece of the same page, that states an amount
+    and is no formula itself; with the piece it comes from (None: the lead's own)."""
+    for x in rest:
+        if _WORKED.search(x) and not _formula_like(x) and len(x.split()) <= LINE_ONE:
+            return x, None
+    for p in near:
+        for x in _sentences(_plain(p)):
+            if _WORKED.search(x) and not _formula_like(x) and len(x.split()) <= LINE_ONE:
+                return x, p
+    return None
+
+
+def _own_pair(rest: Sequence[str]) -> List[str]:
+    """The lead's answer only: a later sentence that asks a question opens another pair, which is another question's answer (BND-20)."""
+    out: List[str] = []
+    for x in rest:
+        if x.rstrip().endswith("?"):
+            break
+        out.append(x)
+    return out
+
+
+_BARE = re.compile(r"^[" + D.RUPEE + r"$€£−-]?\s?\d")
+_ASKS_WHAT = re.compile(r"^What (is|was|are|were) (the [^?,;]{3,60}?|[A-Z][^?,;]{2,60}?)(?: now| today| currently| at present)?\?$")
+
+
+def _with_subject(line: str, asked: str) -> str:
+    """Line one is a sentence (the coordinator, 27 Dec 2026): an answer that opens with a bare figure ("$19.2 bn, 2.0% of GDP, …") takes its
+    subject from the FAQ's own question when that is a plain "What is X?" ("What is India's current account deficit?" -> "India's current
+    account deficit is $19.2 bn, …"); any other question leaves the line as it stands."""
+    m = _ASKS_WHAT.match(str(asked or "").strip())
+    if not _BARE.match(line or "") or not m or " and " in m.group(2):
+        return line
+    subject = m.group(2)
+    return subject[:1].upper() + subject[1:] + " " + m.group(1) + " " + line
+
+
+def _repeats(p: Dict[str, Any], said: str, question: str, lead: Dict[str, Any]) -> bool:
+    """A definition that adds nothing (the coordinator, 27 Dec 2026): its term is the one the asked FAQ already answers, or half its words are
+    said above already."""
+    term = re.sub(r"\s*\([^)]*\)", "", _heading(p.get("source") or "")).strip().lower()
+    if lead.get("kind") == "faq" and term and term in question.lower():
+        return True
+    own = _stems(_plain(p)) - _GENERAL
+    return bool(own) and len(own & _stems(said)) >= 0.5 * len(own)
+
+
+def _new_figures(sentences: Sequence[str], said: str) -> List[str]:
+    """No figure twice (the coordinator, 27 Dec 2026): a sentence whose figures all stand above already is left out."""
+    seen = set(re.findall(r"\d[\d,.]*\d|\d", said))
+    out = []
+    for x in sentences:
+        figs = set(re.findall(r"\d[\d,.]*\d|\d", x))
+        if figs and figs <= seen:
+            continue
+        out.append(x)
+        seen |= figs
+    return out
+
+
+def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence[str] = (), other_company: bool = False) -> Optional[Dict[str, Any]]:
     """The answer document, or None: no lead piece, a lead with no sentence that answers within 45 words, a page with no link of its own, or a
     document the check refuses. The caller then keeps the composed text answer."""
     pieces = [_dated(p) for p in pieces or [] if isinstance(p, dict) and str(p.get("text") or "").strip()]
     lead = next((p for p in pieces if p.get("role") == "lead"), None)
+    own = next((p for p in pieces if p is not lead and faq_lead(question, p)[0] == "straight"), None)
+    if own is not None and (lead is None or faq_lead(question, lead)[0] != "straight"):
+        lead = own                    # the coordinator, 27 Dec 2026: the FAQ that answers every part asked leads, before a definition
     first = lead
     if lead is not None and lead.get("kind") == "faq":
         asked = _asked_pair(question, lead)
         pieces = [asked if p is lead else p for p in pieces] if asked else pieces
         lead = asked
     if lead is None or not _answers(question, lead):
-        return closest(question, pieces) or neighbour(question, first)
+        # an FAQ about a company the member did not name never leads (B7's company_faq_lead, the caller's, on the gateway's company list)
+        return closest(question, pieces) or (None if other_company else neighbour(question, first))
     made = _Made()
     sid = made.source(lead)
     line, rest = _line_one(lead)
+    rest = _own_pair(rest)
+    worked = None
+    if line and _formula_like(line):  # a calculation: the result leads, the formula follows under "How it's worked out" (the coordinator)
+        worked = _worked(rest, [p for p in pieces if p is not lead and _same_page(p, lead)])
+        if worked is not None:
+            formula, line = line, worked[0]
+            rest = [x for x in rest if x != line]
+    if line:
+        line = _with_subject(line, str(lead.get("asked") or "") or _heading(lead.get("source") or ""))
     if not sid or not line:
         return None
     made.fresh([line])
     rest = made.fresh(rest)
     blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": made.named(line, sid, str(lead.get("date") or "")), "sources": [sid]}]
-    others = [p for p in pieces if p is not lead]
+    if worked is not None:
+        wsid = made.source(worked[1]) if worked[1] is not None else sid
+        blocks.append({"kind": "definition", "term": "How it's worked out", "text": made.named(formula, wsid or sid, str(lead.get("date") or "")),
+                       "source": wsid or sid})
+    others = [p for p in pieces if p is not lead and p.get("kind") != "faq"]       # another question's pair never stands as a block
+    if worked is not None and worked[1] is not None:
+        others = [p for p in others if p is not worked[1]]
+    said_above = " ".join([line, *rest])
     look = next((p for p in others if p.get("kind") == "table" and _about(question, p) and made.source(p)), None)
     others = [p for p in others if p.get("kind") != "table" or p is look]       # a table not about the question is left out, not read as words
-    defs = [p for p in others if p.get("kind") in ("definition", "formula") and p is not look]
+    defs = [p for p in others if p.get("kind") in ("definition", "formula") and p is not look and not _repeats(p, said_above, question, lead)]
+    others = [p for p in others if p.get("kind") not in ("definition", "formula") or p in defs[:1]]
     if rest:                                                     # the lead's own further sentences: read first, under its heading
         b = _read(lead, rest, made, sid, "What it means")
         blocks += [b] if b else []
@@ -349,7 +367,8 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
         if same and not placed:                                  # the section's table, then its words under the same heading
             blocks.append(table)
             placed = True
-        b = _read(p, made.fresh(_sentences(_plain(p))), made, s) if s else None
+        b = _read(p, _new_figures(made.fresh(_sentences(_plain(p))), said_above), made, s) if s else None
+        said_above += " " + " ".join(_sentences(_plain(p)))
         if b and same and b["kind"] == "howtoread":
             b.pop("title", None)
         blocks += [b] if b else []
@@ -412,104 +431,9 @@ def on_subject(question: str, piece: Dict[str, Any]) -> bool:
     return bool(asked) and len(asked & _stems(said)) >= max(1, len(asked) / 2)
 
 
-CLOSEST_QUESTION = 'The closest question FinLit answers is: "{ask}"'
-# The coordinator, 27 Dec 2026: an FAQ lead whose question is not the one asked opens with this sentence, true whether its answer is the
-# point asked in other words or another question: it says which question is answered and claims nothing about what is not held.
-
-_MONTHS = set("january february march april may june july august september october november december jan feb mar apr jun jul aug sep sept oct "
-              "nov dec monday tuesday wednesday thursday friday saturday sunday".split())
-_HOME = {"india", "indian", "india's", "us", "uk", "usa", "i"}
-_TITLE = re.compile(r"(?<![\w'])([A-Z][a-z][\w'&-]*)")
-
-
-def names_other(question: str, faq_question: str) -> List[str]:
-    """The names an FAQ's question carries that the question asked does not: its title-case words after the first, months, days and home
-    names left aside ("Who owns La Opala?" for "What is the promoter holding?": La, Opala). An FAQ about a company or thing the member did not
-    name never leads (B7's rule 1, the coordinator, 27 Dec 2026). Acronyms are left out: RBI, FOMC and SEBI are subjects, not companies."""
-    asked = {w.lower().removesuffix("'s").rstrip("'") for w in re.findall(r"[A-Za-z][\w'&-]*", question or "")}
-    out = []
-    for m in _TITLE.finditer(faq_question or ""):
-        w = m.group(1).removesuffix("'s").rstrip("'")
-        if m.start() == 0 or w.lower() in _MONTHS or w.lower() in _HOME or w.lower() in asked:
-            continue
-        out.append(w)
-    return out
-
-
-def strict_match(asked: str, held: str, answer: str = "") -> bool:
-    """The FAQ's question is the question asked, by words alone (measured on 39 hand-labelled pairs and 20 fresh ones, 27 Dec 2026): three in
-    four of the FAQ question's own content words stand in the question, two in five of the question's in the FAQ's; every figure the question
-    names is the FAQ's; the same direction; and of the question's words the FAQ's question lacks (an aside in brackets left out), at most one
-    is missing from its answer too ("What fees do AIFs charge?" is not "How large are AIFs?" though the words meet)."""
-    asked = re.sub(r"\([^)]*\)", " ", asked or "")
-    x, y = _stems(asked) - _GENERAL - _WHEN, _stems(held) - _GENERAL - _WHEN
-    if not x or not y:
-        return False
-    shared = len(x & y)
-    figures = set(re.findall(r"\d+(?:\.\d+)?", asked)) <= set(re.findall(r"\d+(?:\.\d+)?", held))
-    unsaid = (x - y) - _stems(answer)
-    return shared / len(y) >= 0.75 and shared / len(x) >= 0.4 and figures and _ways(asked) == _ways(held) and len(unsaid) <= 1
-
-
-_WHEN = {"month", "week", "quart", "today"}
-
-
-def _places(text: str) -> set:
-    """India or the world, which the content words leave aside: "How fast is India growing?" is not "How fast is the world growing?"."""
-    words = set(re.findall(r"[a-z]+", str(text or "").lower()))
-    return {k for k, v in (("india", {"india", "indian", "india's"}), ("world", {"world", "global", "worldwide"})) if words & v}
-
-
-def _straight(asked: str, held: str, answer: str = "") -> bool:
-    """The page's own question is the one asked: asks_same or strict_match, never across India and the world."""
-    return _places(asked) == _places(held) and (asks_same(asked, held) or strict_match(asked, held, answer))
-
-
-def faq_lead(question: str, piece: Optional[Dict[str, Any]]) -> Tuple[str, Optional[Dict[str, str]]]:
-    """How an FAQ leads the answer to a question, one rule for the text answer and the document (the coordinator, 27 Dec 2026):
-    ("straight", pair) when a pair's question is the one asked (asks_same or strict_match);
-    ("off", None) when the nearest pair's question names a company or thing the question does not (names_other): the honest reply with the
-    near page, as is an FAQ sharing no content word with the question in any pair or its page title (the coordinator's floor: on the 60 labelled
-    pairs it loses no SAME); else ("closest_question", pair): CLOSEST_QUESTION, then that pair's answer. ("", None) for a piece that is no FAQ or has no pair."""
-    if piece is None or piece.get("kind") != "faq":
-        return "", None
-    pairs = [{"q": str(x["q"]).strip(), "a": str(x["a"]).strip()} for x in _pairs(piece)]
-    if not pairs:
-        return "", None
-    hit = next((x for x in pairs if _straight(question, x["q"], x["a"])), None)
-    if hit is not None:
-        return "straight", hit
-    want = _stems(question) - _GENERAL                              # the pair nearest the question, the first on a tie
-    near = max(pairs, key=lambda x: (len(want & _stems(x["q"] + " " + x["a"])), -pairs.index(x)))
-    said = " ".join(x["q"] + " " + x["a"] for x in pairs) + " " + _page(piece)
-    if not near["q"].endswith("?") or names_other(question, near["q"]) or not (want & _stems(said)):
-        return "off", None                                          # another company's FAQ, or not one word of the question in it
-    return "closest_question", near
-
-
-def _pairs(piece: Dict[str, Any]) -> List[Dict[str, str]]:
-    """An FAQ piece's question-and-answer pairs: B7's "qa" when given; else made as B7 makes them, words unchanged: the first question is the
-    page's heading, and each later sentence ending in "?" opens the next pair."""
-    given = [x for x in piece.get("qa") or [] if isinstance(x, dict) and str(x.get("q") or "").strip() and str(x.get("a") or "").strip()]
-    if given:
-        return given
-    out: List[Dict[str, str]] = []
-    ask, said = _heading(piece.get("source") or ""), []
-    for x in _sentences(_plain(piece)):
-        if x.endswith("?"):
-            if said:
-                out.append({"q": ask, "a": " ".join(said)})
-            ask, said = x, []
-        else:
-            said.append(x)
-    if said:
-        out.append({"q": ask, "a": " ".join(said)})
-    return [x for x in out if x["q"].endswith("?")]
-
-
 def neighbour(question: str, lead: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     """An FAQ lead whose question is not the one asked (faq_lead's "closest_question"): line one says which question FinLit answers
-    (CLOSEST_QUESTION), then that pair's answer, its words unchanged. None for any other lead, an FAQ that is off (names_other), or a document
+    (CLOSEST_QUESTION), then that pair's answer, its words unchanged. None for any other lead, an FAQ that is off (faqlead), or a document
     the check refuses."""
     how, pair = faq_lead(question, lead)
     if how != "closest_question" or pair is None or lead is None:

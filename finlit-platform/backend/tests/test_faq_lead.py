@@ -1,14 +1,15 @@
-"""Which FAQ leads an answer, and in which form (answergeneral.faq_lead, the coordinator, 27 Dec 2026): one rule for the text answer and the
+"""Which FAQ leads an answer, and in which form (ask/faqlead.py, the coordinator, 27 Dec 2026): one rule for the text answer and the
 answer document. Labelled by hand before any code ran on them: the 40 FAQ leads of B7's rerun (the asked question, the FAQ's own question and
 the first words of its answer) and 20 pairs from the Learn pack's FAQs. SAME: the FAQ's question is the point asked in other words;
 OTHER-SUBJ: another question on the same subject; OTHER-OFF: off the subject.
 
 The 40 carry the FAQ's whole answer and the piece's later pairs as B7's pieces hold them (27 Dec 2026). The marks: an FAQ is answered
 "straight" only where it is SAME (never another question as the answer); "off" (the honest reply with the near page) never where it is SAME;
-everything else opens with CLOSEST_QUESTION, which is true for any label."""
+everything else opens with CLOSEST_QUESTION, which is true for any label. An FAQ about a company the member did not name (COM-30, COM-38,
+EST-16, F17) is sent away before this rule, by the caller's company list."""
 import pytest
 
-from finlit.ask import answergeneral as G
+from finlit.ask import faqlead as G
 
 LABELLED = [
     ("BND-01", "SAME", "Interest rates and bond yields",
@@ -234,21 +235,13 @@ def test_an_faq_is_answered_straight_only_when_it_asks_the_same_point_and_never_
 def test_what_the_rule_finds_as_measured_on_27_dec_2026():
     got = {pid: G.faq_lead(asked, _piece(page, pairs))[0] for pid, _, page, asked, pairs in LABELLED + FRESH}
     assert sorted(p for p, h in got.items() if h == "straight") == ["BND-01", "CBK-01", "F08", "F13", "MKT-17", "XIM-03"]
-    assert sorted(p for p, h in got.items() if h == "off") == ["COM-30", "COM-38", "EST-16", "F07", "F11", "F17", "F20"]
-
-
-def test_another_company_s_faq_never_leads_and_acronyms_months_and_home_names_are_no_company():
-    assert G.names_other("What is the promoter holding?", "Who owns La Opala, and are promoter shares pledged?") == ["La", "Opala"]
-    assert G.names_other("How much did FIIs buy this month?", "Did foreign investors buy or sell in November 2026?") == []
-    assert G.names_other("Will the RBI cut rates?", "When is the next RBI MPC, FOMC and ECB meeting?") == []
-    assert G.names_other("What are the rules on finfluencers?", "Who is allowed to give stock tips or investment advice in India?") == []
-    assert G.names_other("How did Adani Enterprises' profit fall?", "Why did Adani Enterprises' profit fall 55%?") == []
+    assert sorted(p for p, h in got.items() if h == "off") == ["F07", "F11", "F20"]   # another company's FAQ is the caller's (B7's company_faq_lead)
 
 
 def test_india_is_never_answered_by_the_world():
-    assert not G.strict_match("How fast is India growing?", "How fast is the world growing?") or not G._straight(
+    assert not G.strict_match("How fast is India growing?", "How fast is the world growing?") or not G.straight(
         "How fast is India growing?", "How fast is the world growing?")
-    assert G._straight("What is India's current account deficit as a share of GDP?", "What is India's current account deficit?",
+    assert G.straight("What is India's current account deficit as a share of GDP?", "What is India's current account deficit?",
                        "$19.2 bn, 2.0% of GDP, in Jul–Sep 2026.")
 
 
@@ -257,3 +250,30 @@ def test_a_source_s_levels_are_read_whether_split_by_the_angle_quote_or_an_escap
     assert G._heading(src) == "Which ETFs give exposure to the Nasdaq 100?"
     assert G._page({"source": src}) == "Investing outside India: the routes and the limits"
     assert G._heading(src.replace("\u203a", "&gt;")) == "Which ETFs give exposure to the Nasdaq 100?"
+
+
+def _pack_faqs():
+    """Every question-and-answer pair of every Learn page's FAQ (the pack's ai_answers), with its page."""
+    from finlit.learn import pack
+    ids = sorted({k[0] for k in pack.keys()} | set(pack.concept_files()))
+    out = []
+    for i in ids:
+        d = pack.doc(i, "quick") or {}
+        pairs = [(str(x.get("q") or "").strip(), str(x.get("a") or "").strip()) for x in d.get("ai_answers") or [] if isinstance(x, dict)]
+        pairs = [p for p in pairs if p[0].endswith("?") and p[1]]
+        if pairs:
+            out.append((str(d.get("title") or i), pairs))
+    return out
+
+
+def test_a_question_that_is_its_own_faq_word_for_word_is_always_answered_straight_on_every_page():
+    """The coordinator (27 Dec 2026, after TRD-17): asked word for word, every FAQ of every page leads straight, by its own pair."""
+    faqs = _pack_faqs()
+    assert len(faqs) > 100
+    missed = []
+    for page, pairs in faqs:
+        for q, a in pairs:
+            how, pair = G.faq_lead(q, _piece(page, pairs))
+            if how != "straight" or pair["q"] != q:
+                missed.append((page, q, how, pair and pair["q"]))
+    assert missed == []
