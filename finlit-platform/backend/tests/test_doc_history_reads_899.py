@@ -38,6 +38,10 @@ async def _yes():
     return True
 
 
+async def _no():
+    return False
+
+
 def _jobs(flag: bool = True, second: bool = False) -> list:
     R = by_name({})
     dh = dataclasses.replace(R["doc-history"], steps_aside_for_urgent=flag)
@@ -265,3 +269,155 @@ async def test_a_job_with_time_to_spare_still_waits_for_the_share(store, monkeyp
 
 def test_the_floor_is_small_and_inside_the_share():
     assert DH.MIN_FIRST_FILES == 2 and DH.MIN_FIRST_FILES * DH.GAP_S < DH.MIN_SLICE_MIN * 60 and DH.URGENT_WITHIN_MIN > DH.MIN_SLICE_MIN
+
+
+# ------------------------------------------------------------------------------------------------ only jobs that could start now hold it back
+SUN_1228 = datetime(2026, 12, 27, 12, 28, tzinfo=IST)   # Sunday, no night or morning window open: a late job waits for a quiet moment
+
+
+async def _held(sup) -> str:
+    return (await sup.state.load_all())["doc-history"].state_reason or ""
+
+
+async def _at(jobs, now, free=0, visitor=False, prep=None):
+    sup, clock = make(jobs, now=now.astimezone(timezone.utc), free=free, probes={"doc-history": _yes, "filing-lines": _yes})
+    sup.signals.visitor = visitor
+    clock.advance(seconds=600)
+    await sup.state.ensure(sup.jobs, clock.now())
+    st = await sup.state.load_all()
+    s = st["doc-history"]
+    s.last_success_at = s.last_attempt_at = clock.now() - timedelta(hours=20)
+    s.last_status = "ok"
+    await sup.state.save(s)
+    if prep:
+        await prep(sup, clock)
+    return sup, clock
+
+
+@pytest.mark.asyncio
+async def test_world_gold_late_while_visitors_are_on_the_site_does_not_hold_it_back():
+    """06:58Z live: world-gold late (a 30-hour promise), "waiting for a quiet moment (visitors are on the site)". Its verdict is not due, so it
+    cannot start now and does not hold doc-history back: doc-history goes on to its own turn."""
+    wg = by_name({})["world-gold"]
+
+    async def late(sup, clock):
+        s = (await sup.state.load_all())["world-gold"]
+        s.last_success_at = s.last_attempt_at = clock.now() - timedelta(hours=wg.sla.hours, minutes=20)   # 20 minutes past its promise
+        s.last_status = "ok"
+        await sup.state.save(s)
+    sup, clock = await _at([by_name({})["doc-history"], wg], SUN_1228, visitor=True, prep=late)
+    await sup.step()
+    st = await sup.state.load_all()
+    assert "quiet moment" in st["world-gold"].state_reason
+    assert "would need the memory during this job's run" not in await _held(sup)
+    for _ in range(15):
+        clock.advance(seconds=60)
+        await sup.step()
+    assert "doc-history" in sup.runner.started
+
+
+@pytest.mark.asyncio
+async def test_a_light_job_in_its_retry_pause_does_not_hold_it_back():
+    fl = by_name({})["filing-lines"]
+
+    async def failed(sup, clock):
+        s = (await sup.state.load_all())["filing-lines"]
+        s.last_success_at = clock.now() - timedelta(minutes=110)                       # 10 minutes from its promise
+        s.last_attempt_at = clock.now() - timedelta(minutes=1)
+        s.last_status, s.consecutive_failures = "failed", 1
+        s.retry_at = clock.now() + timedelta(minutes=30)                               # in its retry pause
+        await sup.state.save(s)
+    sup, clock = await _at([by_name({})["doc-history"], fl], NOW, prep=failed)
+    await sup.step()
+    assert "would need the memory during this job's run" not in await _held(sup)
+    for _ in range(15):
+        clock.advance(seconds=60)
+        await sup.step()
+    assert sup.runner.started[0] == "doc-history"
+
+
+@pytest.mark.asyncio
+async def test_held_back_at_most_an_hour_then_it_starts_anyway():
+    """filing-lines is urgent and due but cannot start (both light places are taken by long runs): doc-history waits for it, but not for ever: after
+    FIRST_BEFORE_MAX_WAIT_S it starts anyway (its run's two-file floor still holds)."""
+    from finlit.jobs.supervisor import FIRST_BEFORE_MAX_WAIT_S
+    longs = [light(f"long{i}", 1 + i, weight_mb=10, max_runtime_min=300, interval_min=24 * 60) for i in range(2)]
+
+    async def near(sup, clock):
+        s = (await sup.state.load_all())["filing-lines"]
+        s.last_success_at = s.last_attempt_at = clock.now() - timedelta(minutes=100)
+        s.last_status = "ok"
+        await sup.state.save(s)
+    sup, clock = await _at([by_name({})["doc-history"], by_name({})["filing-lines"], *longs], NOW, free=900, prep=near)
+    started_at = None
+    for minute in range(90):
+        await sup.step()
+        for h in sup.runner.handles:
+            if h.rc is None:
+                h.activity = clock.now().timestamp()
+        if "doc-history" in sup.runner.started and started_at is None:
+            started_at = minute
+        if minute == 5:
+            assert "filing-lines would need the memory" in await _held(sup)
+        clock.advance(seconds=60)
+    assert "filing-lines" not in sup.runner.started                                    # it never got a light place
+    assert FIRST_BEFORE_MAX_WAIT_S == 3600 and started_at is not None and 59 <= started_at <= 62
+
+
+TRACE: list = []
+WAITS = __import__('re').compile(r'^waiting for (doc-history|memory|the CPU)|^waiting: .*needs the memory')   # dochistory.WAIT_SQL's reasons
+# run lengths in minutes: the world jobs a minute, news-sentiment and technicals their long runs, the other light jobs two minutes
+RUN_0658 = {"world-screen": 1, "world-wire": 1, "world-news": 1, "news-sentiment": 30, "technicals": 15, "commodity-history": 10, "doc-history": 25}
+LIVE_0658 = {                                                                             # /api/jobs/status at 06:58Z: the waiting list, last success
+    "news-sentiment": 30, "technicals": 4, "commodity-history": 10, "concalls": 5, "company-docs": 4.7, "connection-map": 10, "ai-cost-rollup": 10,
+    "filing-lines": 1.9, "doc-articles": 6, "doc-kpis": 6, "kpi-registry": 6, "company-mix": 6, "reported-eps": 6, "results-reader": 6,
+    "world-screen": 0.9, "world-wire": 0.9, "world-news": 0.9, "doc-history": 2}
+
+
+@pytest.mark.asyncio
+async def test_the_live_list_of_06_58z_replayed():
+    """The jobs that waited at 06:58Z (news-sentiment holding the run-alone turn, 600 MB), each with its hours since its last success, at the
+    container's 387 MB best and about 0 free between runs. doc-history (due, Sunday: its hours) starts within the replay, and at its start no
+    waiting job is urgent for it, so its run keeps its share instead of stepping aside after two files."""
+    R = by_name({})
+    jobs = [R[n] for n in LIVE_0658]
+    sup, clock = make(jobs, now=SUN_1228.astimezone(timezone.utc), free=387,
+                      probes={**{j.probe: _no for j in jobs if j.probe}, "doc-history": _yes, "filing-lines": _yes})   # work waits for these two only
+    clock.advance(seconds=600)
+    await sup.state.ensure(sup.jobs, clock.now())
+    st = await sup.state.load_all()
+    for n, h in LIVE_0658.items():
+        st[n].last_success_at = st[n].last_attempt_at = clock.now() - timedelta(hours=h)
+        st[n].last_status = "ok"
+        await sup.state.save(st[n])
+    seen, dh_start, cut, stop = 0, None, None, None
+    for minute in range(240):
+        sup.resources.free_mb = max(0, 387 - sum(sup.weight_mb(r.job) for r in sup.running.values()))   # 387 MB with nothing running, less the jobs
+        await sup.step()
+        for name in sup.runner.started[seen:]:
+            if name == "doc-history" and dh_start is None:
+                dh_start = minute
+                states = await sup.state.load_all()
+                waiting = [n for n, s in states.items() if s.state == "waiting" and n != "doc-history"]
+                cut = [n for n in waiting if urgent_waiting(sup.jobs[n], states[n], clock.now())]
+        seen = len(sup.runner.started)
+        if dh_start is not None and stop is None and "doc-history" in sup.running:   # while it reads: would a waiting job end the run?
+            states = await sup.state.load_all()
+            if any(s.state == "waiting" and n != "doc-history" and WAITS.search(s.state_reason or "") and urgent_waiting(sup.jobs[n], s, clock.now())
+                   for n, s in states.items()):
+                stop = minute - dh_start
+        if minute % 20 == 0:
+            TRACE.append((minute, (await sup.state.load_all())["doc-history"].state_reason))
+        for h in sup.runner.handles:
+            h.__dict__.setdefault("t0", clock.now().timestamp())
+            if h.rc is None:
+                h.activity = clock.now().timestamp()
+                if clock.now().timestamp() - h.t0 >= RUN_0658.get(h.job.name, 2) * 60:
+                    h.finish(0)
+        clock.advance(seconds=60)
+    assert dh_start is not None, "\n".join(f"{m}: {r[:150]}" for m, r in TRACE)
+    assert cut == [] or dh_start >= 60, (dh_start, cut)                                # nothing urgent waits, or it waited its hour and the floor holds
+    read_min = min(stop if stop is not None else 25, 25)                                # until a waiting job turns urgent, or its 25-minute run
+    assert read_min >= 1                                                               # never the 8 to 20 seconds of 26 and 27 Dec
+    print(f"doc-history starts after {dh_start} min; urgent waiting at its start: {cut}; it reads {read_min} min before a waiting job is urgent "
+          f"(about {max(2, read_min * 60 // 8)} files at 8 s a file)")
