@@ -3,7 +3,6 @@ puts the other side in the same breath, a row's "What it means" reads the measur
 meaning, and every line is checked before it is offered. Invented companies and figures only."""
 import copy
 
-import pytest
 
 from finlit.ask import answerdoc as D
 from finlit.ask import answerfill as F
