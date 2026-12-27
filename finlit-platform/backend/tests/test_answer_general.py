@@ -983,3 +983,20 @@ def test_a_forecast_asked_says_finlit_doesnt_forecast_with_dates_from_the_held_c
                                                                "decisions are due on 27 Jan 2027 (Fed), 4 Feb 2027 (ECB) and 5 Feb 2027 (RBI).")
     assert G.forecast("When is the next RBI MPC meeting?", [cal]) is None                     # a date asked, no forecast: the FAQ answers it
     assert G.forecast("Will the RBI cut rates?", [_faq("Q?", "**Q?** Inflation was 5.4% in November 2026.")]) is None   # no date held, no line
+
+
+def test_a_closest_questions_line_names_its_group_and_what_is_not_held():
+    # the coordinator, 27 Dec 2026 (12:12, ruling 4): XIM-06 and M6-20
+    exports = "Taiwan's exports grew 44.8% in November 2026 from a year earlier, to US$92.73 billion."
+    assert G._neighbour_named(exports, "What were Taiwan's export orders last month, and how much came from AI servers and chips?",
+                              "How fast are Taiwan's exports growing, and how much is driven by AI servers and chips?", exports, "Taiwan") == \
+        "Taiwan's exports grew 44.8% in November 2026 from a year earlier, to US$92.73 billion; FinLit doesn't hold Taiwan's export orders."
+    fmcg = "Weighted by value, foreign institutions owned 14.3% at 30 Sep 2026."
+    assert G._neighbour_named(fmcg, "Which industries had the largest foreign institutional selling in the last quarter?",
+                              "Who is selling and who is buying FMCG shares?", fmcg, "Fast Moving Consumer Goods") == \
+        "In FMCG, weighted by value, foreign institutions owned 14.3% at 30 Sep 2026."
+    target = "The fiscal deficit so far this year is ₹9.54 lakh crore, 56.3% of the full-year target."
+    assert G._neighbour_named(target, "What is India's fiscal deficit target for this year, and is the government on track?",
+                              "How is the fiscal deficit tracking?", target, "Fiscal deficit") == target           # the target is said: nothing added
+    cpi = "From the January 2026 data, CPI uses 2024 as the base year."
+    assert G._neighbour_named(cpi, "How has the CPI basket changed with the new base year?", "What changed in the CPI?", cpi, "Inflation") == cpi

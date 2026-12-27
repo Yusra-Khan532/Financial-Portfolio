@@ -1228,6 +1228,30 @@ def on_subject(question: str, piece: Dict[str, Any]) -> bool:
     return bool(asked) and len(asked & _stems(said)) >= max(1, len(asked) / 2)
 
 
+_WHEN_WORDS = re.compile(r"\s(?:last|this|next|in the (?:last|latest)|over the last)\s(?:month|week|year|quarter|meeting)s?\b.*$", re.I)
+
+
+def _neighbour_named(line: str, question: str, held: str, said: str, page: str = "") -> str:
+    """The coordinator's ruling 4 (27 Dec 2026, 12:12) for a closest question's line one: it names the pair's own subject when the pair asks
+    of one group the line leaves unnamed ("In FMCG, ...": M6-20), and what was asked and isn't held ("Taiwan's exports grew ...; FinLit
+    doesn't hold Taiwan's export orders.": XIM-06) when a word of the asked subject stands nowhere in the answer; within 45 words."""
+    caps = [t for t in dict.fromkeys(re.findall(r"\b[A-Z]{2,6}\b", held)) if t not in line and (re.search(rf"\b{t}\b", page) or t == "".join(w[0] for w in page.split() if w[:1].isupper()))]   # the page's own group
+    if len(caps) == 1 and len(re.findall(r"\b[A-Z]{2,6}\b", held)) == 1:
+        first = line.split()[0] if line.split() else ""
+        lower = line[:1].lower() + line[1:] if first[:1].isupper() and first[1:2].islower() and first not in _PROPER else line
+        line = f"In {caps[0]}, {lower}"
+    subject = _WHEN_WORDS.sub("", subject_of(re.split(r",\s|;\s", question)[0].rstrip("?") + "?")).strip()
+    if re.search(r"\b\w+(?:ed|ing)\b", subject):
+        subject = ""                                              # "the CPI basket changed": no subject that reads as one
+    plain = lambda t: _stems(re.sub(r"(?:'s|\u2019s)\b", "", t))                                     # noqa: E731
+    missing = plain(subject) - _GENERAL - plain(f"{said} {line}") - _stems("India Indian the")
+    if subject and missing and len(missing) < len(_stems(subject) - _GENERAL):
+        longer = line.rstrip(".") + f"; FinLit doesn't hold {subject}."
+        if len(longer.split()) <= LINE_ONE:
+            line = longer
+    return line
+
+
 def neighbour(question: str, lead: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     """An FAQ lead whose question is not the one asked (faq_lead's "closest_question"). Line one is that pair's answer itself, with its
     subject (faqlead.answer_line); the scope line says which question FinLit answers (ANSWERED_AS); the rest of the answer follows, its
@@ -1248,6 +1272,7 @@ def neighbour(question: str, lead: Optional[Dict[str, Any]]) -> Optional[Dict[st
     if line and not re.search(r"\d", line) and not _answering(question, line):
         line = ""                                                 # ECO-14: "The US figures point in different directions." answers nothing asked
     line = _with_period(line, pair["q"]) if line else ""
+    line = _neighbour_named(line, question, pair["q"], " ".join([said, *rest]), _page(lead)) if line else ""
     if not line:
         return None
     where = "its Learn pages" if str(lead.get("source") or "").startswith("FinLit Learn:") else "its own pages"
