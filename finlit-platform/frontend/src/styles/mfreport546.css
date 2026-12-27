@@ -168,6 +168,8 @@
 .msr .msr-secb { padding: 12px 32px 32px 80px; }
 .msr .msr-lead { font-size: var(--fs-20); font-weight: 600; line-height: 1.35; letter-spacing: -.01em; margin-bottom: 24px; max-width: 34em; text-wrap: pretty; }
 .msr .msr-lead span { display: block; font-size: var(--fs-13); font-weight: 400; color: var(--msr-t2); letter-spacing: 0; margin-top: 4px; }
+/* 27 Dec 2026 (the coordinator, PR #2781's pictures): the cash note under the Lead stood tight on the figures below it; it keeps the Lead's own gap */
+.msr .msr-cashnote { margin-bottom: 24px; }
 
 /* figure rows: one ruled strip */
 .msr .msr-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--msr-bds); border: 1px solid var(--msr-bds); border-radius: var(--r-ctl); overflow: hidden; margin-bottom: 16px; }

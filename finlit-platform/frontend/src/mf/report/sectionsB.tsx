@@ -82,7 +82,7 @@ export function HoldingsSec({ r }: { r: Report }) {
   const src = `${house(p)} monthly portfolio disclosure${p.asOf ? `, as of ${dateIN(p.asOf)}` : ""}`;
   return (<>
     <Lead t={`${holdingsHead(m.count, m.cash.n)}. The 10 largest make up ${nf(m.top10, 2)}% of the fund.`} sub={m.small ? `The ${m.small} smallest, each below 1%, make up ${nf(m.smallPct, 2)}%.` : "Every holding is 1% of the fund or more."} />
-    {m.cash.n > 0 && <p className="msr-small msr-muted">Cash and similar ({m.cash.n === 1 ? "one line" : `${m.cash.n} lines`}, such as tri-party repo and net receivables), {nf(m.cash.pct, 2)}% of the fund, is not counted among the holdings or the 10 largest. It is in By asset type and in the full list below, marked as cash.</p>}
+    {m.cash.n > 0 && <p className="msr-small msr-muted msr-cashnote">Cash and similar ({m.cash.n === 1 ? "one line" : `${m.cash.n} lines`}, such as tri-party repo and net receivables), {nf(m.cash.pct, 2)}% of the fund, is not counted among the holdings or the 10 largest. It is in By asset type and in the full list below, marked as cash.</p>}
     <div className="msr-figs msr-three">
       <Fig label="Holdings" value={String(m.count)} sub={`${m.big} are 1% or more`} />
       <Fig label="10 largest together" value={`${nf(m.top10, 2)}%`} sub={tm ? `similar-fund median ${nf(tm.peer!, 1)}%` : r.score?.locked ? "the similar-fund median is part of Gold" : "of the fund"} />

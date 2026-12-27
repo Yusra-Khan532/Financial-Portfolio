@@ -355,11 +355,49 @@ async def run(store: Any, key: str, max_minutes: float = 20.0, limit: int = 200,
 
 
 # ---------------------------------------------------------------------------------------------------- the page's read (never writes)
-def view(r: Optional[Dict[str, Any]]) -> Dict[str, Any]:
-    """The card's answer from a stored row: the four blocks, the date of the figures and the footer; or why there is no card. Pure: tested."""
+_COUNT_RE = re.compile(r"(?<![\d.,])(\d{1,4})\s+(?:(\w+)\s+)?(?:holdings|stocks|companies|securities)\b", re.I)
+_TOP_RE = re.compile(r"\b(?:top|largest|biggest)\s+(?:10|ten)\b|\b(?:10|ten)\s+(?:largest|biggest)\b", re.I)
+_PCT_RE = re.compile(r"(\d{1,3}(?:\.(\d+))?)\s*%")
+_NOT_A_COUNT = {"largest", "biggest", "top"}
+
+
+def disagrees(line: str, page: Optional[Dict[str, Any]]) -> bool:
+    """27 Dec 2026 (the coordinator): a stored summary written before the page's figures changed (e.g. "72 holdings" when the page now counts 69
+    securities, without cash) would contradict the page. Does this line name a number of holdings, or a top-10 share, other than the page's own
+    (summary.count, summary.top10Pct of the fund's current portfolio)? A share counts as the same when the page's figure, rounded to the decimals the
+    line uses, is that share. Any other number is left alone. No page figures: nothing disagrees. Pure: tested."""
+    if not page:
+        return False
+    n = page.get("count")
+    if isinstance(n, int):
+        for m in _COUNT_RE.finditer(line):
+            before = line[max(0, m.start() - 12):m.start()].lower()
+            if (m.group(2) or "").lower() in _NOT_A_COUNT or re.search(r"\b(top|largest|biggest)\s*$", before):
+                continue
+            if int(m.group(1)) != n:
+                return True
+    t = page.get("top10Pct")
+    top = _TOP_RE.search(line)
+    if isinstance(t, (int, float)) and top:
+        pcts = list(_PCT_RE.finditer(line))
+        after = [p for p in pcts if p.start() >= top.start()] or pcts
+        if after:
+            p = after[0]
+            d = len(p.group(2) or "")
+            if round(float(t), d) != round(float(p.group(1)), d):
+                return True
+    return False
+
+
+def view(r: Optional[Dict[str, Any]], page: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """The card's answer from a stored row: the four blocks, the date of the figures and the footer; or why there is no card. A line that names a
+    number of holdings or a top-10 share other than the page's own (`page`: the current portfolio's summary) is left out; a block left empty hides the
+    card, as an incomplete card always has. Pure: tested."""
     body = r.get("body") if r else None
     if isinstance(body, str):
         body = json.loads(body)
+    if body and page:
+        body = {**body, **{k: [x for x in (body.get(k) or []) if not disagrees(str(x), page)] for k in BLOCKS}}
     if not body or not all(body.get(k) for k in BLOCKS):
         return {"unavailable": NOT_WRITTEN}
     return {"strengths": body["s"][:PER_BLOCK], "weaknesses": body["w"][:PER_BLOCK], "opportunities": body["o"][:PER_BLOCK], "threats": body["t"][:PER_BLOCK],
@@ -388,5 +426,12 @@ async def ai_swot_route(request: Request, code: str) -> Response:
                 sib = await conn.fetchrow(GROWTH_SIBLING_SQL, [c])
                 read = sib["code"] if sib else c
             r = await conn.fetchrow("SELECT body FROM mf_ai_swot WHERE code = $1", read)
-        return {"code": c, **view(dict(r) if r else None)}
+        page = None
+        if r and r["body"]:
+            from . import portfolios
+            try:                                       # the page's own figures, so the card never contradicts them (27 Dec 2026)
+                page = ((await portfolios.get_portfolio(request.app.state.store.pool, read)) or {}).get("summary")
+            except Exception:
+                log.warning("portfolio unavailable for the summary check of %s", read, exc_info=True)
+        return {"code": c, **view(dict(r) if r else None, page)}
     return await cached_json(request, "aiswot", str(c), build)
