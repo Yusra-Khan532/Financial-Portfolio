@@ -77,7 +77,7 @@ INPUT_SECTIONS = ("financials", "ratios", "ownership", "events", "stats", "price
 INPUT_TTL = 8 * 86400   # renewed every time the quote job reads them
 # The same cuts made inside Postgres (j = the section parsed), so a cache miss does not pull the whole report across the wire either.
 INPUT_CUT_SQL = ("CASE section "
-                 "WHEN 'ratios' THEN jsonb_build_object('latest', j -> 'latest', 'history', j -> 'history', 'valuationHistory', j -> 'valuationHistory')::text "
+                 "WHEN 'ratios' THEN jsonb_build_object('latest', j -> 'latest', 'history', j -> 'history', 'valuationHistory', j -> 'valuationHistory', 'roceProvider', j -> 'roceProvider')::text "
                  "WHEN 'stats' THEN jsonb_build_object('volatility', jsonb_build_object('current', j #> '{volatility,current}'), 'drawdown', jsonb_build_object('max', j #> '{drawdown,max}'))::text "
                  "WHEN 'events' THEN jsonb_build_object('actions', j -> 'actions', 'dividendsByFY', j -> 'dividendsByFY')::text "
                  "WHEN 'price' THEN jsonb_build_object('daily', jsonb_build_object('t', j #> '{daily,t}', 'c', j #> '{daily,c}', 'v', j #> '{daily,v}', 'h', j #> '{daily,h}', 'l', j #> '{daily,l}'), 'technical', j -> 'technical')::text "
@@ -157,7 +157,7 @@ def cut_input(name: str, body: Any) -> Any:
     """A stored section as the screener figures read it (the same cut INPUT_CUT_SQL makes in the database)."""
     g = (lambda d, k: d.get(k) if isinstance(d, dict) else None)
     if name == "ratios":
-        return {k: g(body, k) for k in ("latest", "history", "valuationHistory")}
+        return {k: g(body, k) for k in ("latest", "history", "valuationHistory", "roceProvider")}   # roceProvider: the ROCE change-over (finlit_roce)
     if name == "stats":
         return {"volatility": {"current": g(g(body, "volatility"), "current")}, "drawdown": {"max": g(g(body, "drawdown"), "max")}}
     if name == "events":
