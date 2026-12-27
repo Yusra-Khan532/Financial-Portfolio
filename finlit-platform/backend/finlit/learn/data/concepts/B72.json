@@ -31,7 +31,8 @@
  },
  "questions": [
   "Are emerging markets expected to do better than developed markets next year?",
-  "I keep hearing \"soft landing\". What does it mean, and are we getting one?"
+  "I keep hearing \"soft landing\". What does it mean, and are we getting one?",
+  "Has the euro area entered a technical recession?"
  ],
  "ai_answers": [
   {
@@ -42,6 +43,11 @@
   {
    "q": "I keep hearing \"soft landing\". What does it mean, and are we getting one?",
    "a": "A soft landing is an economy slowing enough to bring inflation down without falling into recession; whether one is under way is a judgement, and FinLit doesn't forecast it.",
+   "src": "From Emerging and developed economies next year › Questions people ask · FinLit"
+  },
+  {
+   "q": "Has the euro area entered a technical recession?",
+   "a": "A technical recession is usually taken to mean two quarters in a row in which real GDP falls from the quarter before; whether the euro area is in one now FinLit can't say, because Eurostat's latest quarterly figures aren't on FinLit.",
    "src": "From Emerging and developed economies next year › Questions people ask · FinLit"
   }
  ],
@@ -96,11 +102,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on emerging and developed economies next year.",
-   "body_html": "<details class=\"kd-dd\" open><summary>Are emerging markets expected to do better than developed markets next year?</summary><div><p>For economic growth, the IMF's October 2026 projections say yes: emerging market and developing economies are projected to grow 4.4% in 2027, against 1.8% for advanced economies, a gap of 2.6 percentage points (IMF, World Economic Outlook, October 2026, Table 1.1 (published 13 Oct 2026)). That is a projection of output, not of share prices: FinLit holds no forecast of market returns and makes none, and the IMF warns its own risk scenario would mean lower growth.</p></div></details><details class=\"kd-dd\"><summary>I keep hearing \"soft landing\". What does it mean, and are we getting one?</summary><div><p>A soft landing is an economy slowing enough to bring inflation down without falling into recession; whether one is under way is a judgement, and FinLit doesn't forecast it. The signs usually looked for are inflation falling towards the central bank's target, unemployment staying low and growth slowing but staying positive. In the US, the Federal Reserve's statement of 9 Dec 2026 said economic activity is expanding at a strong pace and inflation remains elevated, and it raised its rate to 4–4¼%. The IMF's projections above give its own view of next year's growth. What to watch: inflation, unemployment and GDP growth together, quarter by quarter.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>Are emerging markets expected to do better than developed markets next year?</summary><div><p>For economic growth, the IMF's October 2026 projections say yes: emerging market and developing economies are projected to grow 4.4% in 2027, against 1.8% for advanced economies, a gap of 2.6 percentage points (IMF, World Economic Outlook, October 2026, Table 1.1 (published 13 Oct 2026)). That is a projection of output, not of share prices: FinLit holds no forecast of market returns and makes none, and the IMF warns its own risk scenario would mean lower growth.</p></div></details><details class=\"kd-dd\"><summary>I keep hearing \"soft landing\". What does it mean, and are we getting one?</summary><div><p>A soft landing is an economy slowing enough to bring inflation down without falling into recession; whether one is under way is a judgement, and FinLit doesn't forecast it. The signs usually looked for are inflation falling towards the central bank's target, unemployment staying low and growth slowing but staying positive. In the US, the Federal Reserve's statement of 9 Dec 2026 said economic activity is expanding at a strong pace and inflation remains elevated, and it raised its rate to 4–4¼%. The IMF's projections above give its own view of next year's growth. What to watch: inflation, unemployment and GDP growth together, quarter by quarter.</p></div></details><details class=\"kd-dd\"><summary>Has the euro area entered a technical recession?</summary><div><p>A technical recession is usually taken to mean two quarters in a row in which real GDP falls from the quarter before; whether the euro area is in one now FinLit can't say, because Eurostat's latest quarterly figures aren't on FinLit. The label is a rule of thumb, not an official finding: two small falls count, while a sharp fall in one quarter does not. What to watch: Eurostat's quarterly GDP release and its later revisions.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 209
+   "words": 293
   },
   {
    "no": 5,
