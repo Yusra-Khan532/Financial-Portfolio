@@ -1,0 +1,743 @@
+{
+ "v": 1,
+ "type": "report",
+ "subject": {
+  "kind": "market",
+  "id": "bank-owners",
+  "name": "Who owns the banks"
+ },
+ "private": false,
+ "cells": {
+  "f0": {
+   "value": "29.0%",
+   "unit": "text",
+   "period": "30 Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "29.0%"
+  },
+  "f0.chg": {
+   "value": "−0.77",
+   "unit": "text",
+   "period": "the year to 30 Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "−0.77"
+  },
+  "d0": {
+   "value": "33.5%",
+   "unit": "text",
+   "period": "30 Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "33.5%"
+  },
+  "d0.chg": {
+   "value": "+1.67",
+   "unit": "text",
+   "period": "the year to 30 Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "+1.67"
+  },
+  "f1": {
+   "value": "39.1%",
+   "unit": "text",
+   "period": "30 Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "39.1%"
+  },
+  "f1.chg": {
+   "value": "−2.02",
+   "unit": "text",
+   "period": "the year to 30 Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "−2.02"
+  },
+  "d1": {
+   "value": "40.5%",
+   "unit": "text",
+   "period": "30 Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "40.5%"
+  },
+  "d1.chg": {
+   "value": "+2.89",
+   "unit": "text",
+   "period": "the year to 30 Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "+2.89"
+  },
+  "f2": {
+   "value": "9.3%",
+   "unit": "text",
+   "period": "30 Sep 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "9.3%"
+  },
+  "f2.chg": {
+   "value": "+1.53",
+   "unit": "text",
+   "period": "the year to 30 Sep 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "+1.53"
+  },
+  "d2": {
+   "value": "20.0%",
+   "unit": "text",
+   "period": "30 Sep 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "20.0%"
+  },
+  "d2.chg": {
+   "value": "−0.72",
+   "unit": "text",
+   "period": "the year to 30 Sep 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "−0.72"
+  },
+  "hdfcbank.fii": {
+   "value": 39.4,
+   "unit": "pct2",
+   "period": "30 Sep 2026",
+   "basis": null,
+   "source": "s4",
+   "display": "39.40%"
+  },
+  "hdfcbank.fii.then": {
+   "value": 48.39,
+   "unit": "pct2",
+   "period": "Sep 2025",
+   "basis": null,
+   "source": "s4",
+   "display": "48.39%"
+  },
+  "hdfcbank.fii.chg": {
+   "value": -8.99,
+   "unit": "pts2",
+   "period": "the year to 30 Sep 2026",
+   "basis": null,
+   "source": "s4",
+   "signed": true,
+   "display": "−8.99",
+   "derived": {
+    "formula": "the share now less the share a year earlier",
+    "op": "difference",
+    "inputs": [
+     "hdfcbank.fii",
+     "hdfcbank.fii.then"
+    ]
+   }
+  },
+  "hdfcbank.dii": {
+   "value": 43.63,
+   "unit": "pct2",
+   "period": "30 Sep 2026",
+   "basis": null,
+   "source": "s4",
+   "display": "43.63%"
+  },
+  "hdfcbank.dii.then": {
+   "value": 36.26,
+   "unit": "pct2",
+   "period": "Sep 2025",
+   "basis": null,
+   "source": "s4",
+   "display": "36.26%"
+  },
+  "hdfcbank.dii.chg": {
+   "value": 7.37,
+   "unit": "pts2",
+   "period": "the year to 30 Sep 2026",
+   "basis": null,
+   "source": "s4",
+   "signed": true,
+   "display": "+7.37",
+   "derived": {
+    "formula": "the share now less the share a year earlier",
+    "op": "difference",
+    "inputs": [
+     "hdfcbank.dii",
+     "hdfcbank.dii.then"
+    ]
+   }
+  },
+  "icicibank.fii": {
+   "value": 50.44,
+   "unit": "pct2",
+   "period": "30 Sep 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "50.44%"
+  },
+  "icicibank.dii": {
+   "value": 41.78,
+   "unit": "pct2",
+   "period": "30 Sep 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "41.78%"
+  },
+  "kotakbank.fii": {
+   "value": 24.65,
+   "unit": "pct2",
+   "period": "30 Sep 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "24.65%"
+  },
+  "kotakbank.fii.then": {
+   "value": 29.75,
+   "unit": "pct2",
+   "period": "Sep 2025",
+   "basis": null,
+   "source": "s6",
+   "display": "29.75%"
+  },
+  "kotakbank.fii.chg": {
+   "value": -5.1,
+   "unit": "pts2",
+   "period": "the year to 30 Sep 2026",
+   "basis": null,
+   "source": "s6",
+   "signed": true,
+   "display": "−5.10",
+   "derived": {
+    "formula": "the share now less the share a year earlier",
+    "op": "difference",
+    "inputs": [
+     "kotakbank.fii",
+     "kotakbank.fii.then"
+    ]
+   }
+  },
+  "kotakbank.dii": {
+   "value": 38.54,
+   "unit": "pct2",
+   "period": "30 Sep 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "38.54%"
+  },
+  "kotakbank.dii.then": {
+   "value": 32.01,
+   "unit": "pct2",
+   "period": "Sep 2025",
+   "basis": null,
+   "source": "s6",
+   "display": "32.01%"
+  },
+  "kotakbank.dii.chg": {
+   "value": 6.53,
+   "unit": "pts2",
+   "period": "the year to 30 Sep 2026",
+   "basis": null,
+   "source": "s6",
+   "signed": true,
+   "display": "+6.53",
+   "derived": {
+    "formula": "the share now less the share a year earlier",
+    "op": "difference",
+    "inputs": [
+     "kotakbank.dii",
+     "kotakbank.dii.then"
+    ]
+   }
+  },
+  "axisbank.fii": {
+   "value": 41.16,
+   "unit": "pct2",
+   "period": "30 Sep 2026",
+   "basis": null,
+   "source": "s7",
+   "display": "41.16%"
+  },
+  "axisbank.fii.then": {
+   "value": 41.89,
+   "unit": "pct2",
+   "period": "Sep 2025",
+   "basis": null,
+   "source": "s7",
+   "display": "41.89%"
+  },
+  "axisbank.fii.chg": {
+   "value": -0.73,
+   "unit": "pts2",
+   "period": "the year to 30 Sep 2026",
+   "basis": null,
+   "source": "s7",
+   "signed": true,
+   "display": "−0.73",
+   "derived": {
+    "formula": "the share now less the share a year earlier",
+    "op": "difference",
+    "inputs": [
+     "axisbank.fii",
+     "axisbank.fii.then"
+    ]
+   }
+  },
+  "axisbank.dii": {
+   "value": 44.54,
+   "unit": "pct2",
+   "period": "30 Sep 2026",
+   "basis": null,
+   "source": "s7",
+   "display": "44.54%"
+  },
+  "axisbank.dii.then": {
+   "value": 42.88,
+   "unit": "pct2",
+   "period": "Sep 2025",
+   "basis": null,
+   "source": "s7",
+   "display": "42.88%"
+  },
+  "axisbank.dii.chg": {
+   "value": 1.66,
+   "unit": "pts2",
+   "period": "the year to 30 Sep 2026",
+   "basis": null,
+   "source": "s7",
+   "signed": true,
+   "display": "+1.66",
+   "derived": {
+    "formula": "the share now less the share a year earlier",
+    "op": "difference",
+    "inputs": [
+     "axisbank.dii",
+     "axisbank.dii.then"
+    ]
+   }
+  },
+  "indusindbk.fii": {
+   "value": 30.47,
+   "unit": "pct2",
+   "period": "30 Sep 2026",
+   "basis": null,
+   "source": "s8",
+   "display": "30.47%"
+  },
+  "indusindbk.fii.then": {
+   "value": 34.32,
+   "unit": "pct2",
+   "period": "Sep 2025",
+   "basis": null,
+   "source": "s8",
+   "display": "34.32%"
+  },
+  "indusindbk.fii.chg": {
+   "value": -3.85,
+   "unit": "pts2",
+   "period": "the year to 30 Sep 2026",
+   "basis": null,
+   "source": "s8",
+   "signed": true,
+   "display": "−3.85",
+   "derived": {
+    "formula": "the share now less the share a year earlier",
+    "op": "difference",
+    "inputs": [
+     "indusindbk.fii",
+     "indusindbk.fii.then"
+    ]
+   }
+  },
+  "indusindbk.dii": {
+   "value": 41.29,
+   "unit": "pct2",
+   "period": "30 Sep 2026",
+   "basis": null,
+   "source": "s8",
+   "display": "41.29%"
+  },
+  "indusindbk.dii.then": {
+   "value": 31.95,
+   "unit": "pct2",
+   "period": "Sep 2025",
+   "basis": null,
+   "source": "s8",
+   "display": "31.95%"
+  },
+  "indusindbk.dii.chg": {
+   "value": 9.34,
+   "unit": "pts2",
+   "period": "the year to 30 Sep 2026",
+   "basis": null,
+   "source": "s8",
+   "signed": true,
+   "display": "+9.34",
+   "derived": {
+    "formula": "the share now less the share a year earlier",
+    "op": "difference",
+    "inputs": [
+     "indusindbk.dii",
+     "indusindbk.dii.then"
+    ]
+   }
+  }
+ },
+ "links": {
+  "HDFC Bank": "/stocks/HDFCBANK",
+  "ICICI Bank": "/stocks/ICICIBANK",
+  "Kotak Mahindra Bank": "/stocks/KOTAKBANK",
+  "Axis Bank": "/stocks/AXISBANK",
+  "IndusInd Bank": "/stocks/INDUSINDBK"
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Foreign investors' share of India's listed banks slipped to {f0} over the year, while that of Indian institutions, which include mutual funds, rose to {d0}. The fall was in private banks, the largest of those shown at HDFC Bank: from {hdfcbank.fii.then} to {hdfcbank.fii}.",
+   "sources": [
+    "s1",
+    "s4"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "Shares held at 30 Sep 2026, weighted by each bank's value, against a year earlier."
+  },
+  {
+   "kind": "table",
+   "title": "Who holds the banks",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Banks",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "f",
+     "label": "Foreign investors",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "fc",
+     "label": "Foreign: change in points",
+     "type": "text",
+     "priority": 2,
+     "changeOf": "f"
+    },
+    {
+     "key": "d",
+     "label": "Indian institutions",
+     "type": "text",
+     "priority": 2
+    },
+    {
+     "key": "dc",
+     "label": "Indian: change in points",
+     "type": "text",
+     "priority": 2,
+     "changeOf": "d"
+    }
+   ],
+   "rows": [
+    {
+     "cells": {
+      "name": {
+       "text": "All listed banks"
+      },
+      "f": {
+       "cell": "f0"
+      },
+      "fc": {
+       "cell": "f0.chg"
+      },
+      "d": {
+       "cell": "d0"
+      },
+      "dc": {
+       "cell": "d0.chg"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Private banks"
+      },
+      "f": {
+       "cell": "f1"
+      },
+      "fc": {
+       "cell": "f1.chg"
+      },
+      "d": {
+       "cell": "d1"
+      },
+      "dc": {
+       "cell": "d1.chg"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "State-owned banks"
+      },
+      "f": {
+       "cell": "f2"
+      },
+      "fc": {
+       "cell": "f2.chg"
+      },
+      "d": {
+       "cell": "d2"
+      },
+      "dc": {
+       "cell": "d2.chg"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "Five large private banks, one by one",
+   "note": "ICICI Bank's Mar 2026 filing put some holders under other heads, so its year is not compared.",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Bank",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "f",
+     "label": "Foreign investors",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "fc",
+     "label": "Foreign: change in points",
+     "type": "text",
+     "priority": 2,
+     "changeOf": "f"
+    },
+    {
+     "key": "d",
+     "label": "Indian institutions",
+     "type": "text",
+     "priority": 2
+    },
+    {
+     "key": "dc",
+     "label": "Indian: change in points",
+     "type": "text",
+     "priority": 2,
+     "changeOf": "d"
+    }
+   ],
+   "rows": [
+    {
+     "cells": {
+      "name": {
+       "text": "HDFC Bank"
+      },
+      "f": {
+       "cell": "hdfcbank.fii"
+      },
+      "fc": {
+       "cell": "hdfcbank.fii.chg"
+      },
+      "d": {
+       "cell": "hdfcbank.dii"
+      },
+      "dc": {
+       "cell": "hdfcbank.dii.chg"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "ICICI Bank"
+      },
+      "f": {
+       "cell": "icicibank.fii"
+      },
+      "fc": {
+       "text": "not like for like"
+      },
+      "d": {
+       "cell": "icicibank.dii"
+      },
+      "dc": {
+       "text": "not like for like"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Kotak Mahindra Bank"
+      },
+      "f": {
+       "cell": "kotakbank.fii"
+      },
+      "fc": {
+       "cell": "kotakbank.fii.chg"
+      },
+      "d": {
+       "cell": "kotakbank.dii"
+      },
+      "dc": {
+       "cell": "kotakbank.dii.chg"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Axis Bank"
+      },
+      "f": {
+       "cell": "axisbank.fii"
+      },
+      "fc": {
+       "cell": "axisbank.fii.chg"
+      },
+      "d": {
+       "cell": "axisbank.dii"
+      },
+      "dc": {
+       "cell": "axisbank.dii.chg"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "IndusInd Bank"
+      },
+      "f": {
+       "cell": "indusindbk.fii"
+      },
+      "fc": {
+       "cell": "indusindbk.fii.chg"
+      },
+      "d": {
+       "cell": "indusindbk.dii"
+      },
+      "dc": {
+       "cell": "indusindbk.dii.chg"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s4",
+    "s5",
+    "s6",
+    "s7",
+    "s8"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "How to read it",
+   "items": [
+    {
+     "claim": "Foreign investors hold less and Indian institutions more in all four that can be compared.",
+     "meaning": "They are HDFC Bank, Kotak Mahindra Bank, Axis Bank and IndusInd Bank. The filings show who held the shares, not why."
+    },
+    {
+     "claim": "A share can fall without selling.",
+     "meaning": "These are parts of the whole, so a price move or new shares can shift them too."
+    },
+    {
+     "claim": "In state-owned banks the government holds most.",
+     "meaning": "That leaves less for either group, so small changes there matter more than they look."
+    },
+    {
+     "claim": "Mutual funds are not shown apart.",
+     "meaning": "They are counted with insurers and other Indian institutions here."
+    }
+   ],
+   "sources": [
+    "s1",
+    "s4"
+   ]
+  },
+  {
+   "kind": "nothold",
+   "text": "FinLit doesn't hold the money that flowed into or out of bank shares each month, for foreign investors or for mutual funds."
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit Learn: Banks",
+     "date": "2026-12-17",
+     "link": "/learn/sectors/financial-services/banks"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit Learn: Private Sector Bank",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/financial-services/banks/private-sector-bank"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit Learn: Public Sector Bank",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/financial-services/banks/public-sector-bank"
+    },
+    {
+     "id": "s4",
+     "name": "FinLit company report, ownership, HDFC Bank, Sep 2026",
+     "link": "/stocks/HDFCBANK#ownership"
+    },
+    {
+     "id": "s5",
+     "name": "FinLit company report, ownership, ICICI Bank, Sep 2026",
+     "link": "/stocks/ICICIBANK#ownership"
+    },
+    {
+     "id": "s6",
+     "name": "FinLit company report, ownership, Kotak Mahindra Bank, Sep 2026",
+     "link": "/stocks/KOTAKBANK#ownership"
+    },
+    {
+     "id": "s7",
+     "name": "FinLit company report, ownership, Axis Bank, Sep 2026",
+     "link": "/stocks/AXISBANK#ownership"
+    },
+    {
+     "id": "s8",
+     "name": "FinLit company report, ownership, IndusInd Bank, Sep 2026",
+     "link": "/stocks/INDUSINDBK#ownership"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "Who owns HDFC Bank?"
+    },
+    {
+     "text": "What is a foreign institutional investor?"
+    }
+   ]
+  }
+ ]
+}

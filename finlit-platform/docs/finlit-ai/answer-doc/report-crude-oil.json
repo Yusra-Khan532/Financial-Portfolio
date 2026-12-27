@@ -1,0 +1,341 @@
+{
+ "v": 1,
+ "type": "report",
+ "subject": {
+  "kind": "market",
+  "id": "crude-oil",
+  "name": "Crude oil"
+ },
+ "private": false,
+ "cells": {
+  "basket.now": {
+   "value": "$119.91",
+   "unit": "text",
+   "period": "Oct 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "$119.91"
+  },
+  "basket.then": {
+   "value": "$65.08",
+   "unit": "text",
+   "period": "Oct 2025",
+   "basis": null,
+   "source": "s1",
+   "display": "$65.08"
+  },
+  "abroad": {
+   "value": "88.7%",
+   "unit": "text",
+   "period": "Oct 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "88.7%"
+  },
+  "brent.day": {
+   "value": "$101.36",
+   "unit": "text",
+   "period": "8 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "$101.36"
+  },
+  "brent.month": {
+   "value": "$123.93",
+   "unit": "text",
+   "period": "Oct 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "$123.93"
+  },
+  "bill": {
+   "value": "$19.5 bn",
+   "unit": "text",
+   "period": "Oct 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "$19.5 bn"
+  },
+  "bill.chg": {
+   "value": "87.5%",
+   "unit": "text",
+   "period": "Oct 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "87.5%"
+  },
+  "refiners.up": {
+   "value": "59.4%",
+   "unit": "text",
+   "period": "Jul–Sep 2026 against a year earlier",
+   "basis": null,
+   "source": "s4",
+   "display": "59.4%"
+  },
+  "grm.now": {
+   "value": "$32.53",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s8",
+   "display": "$32.53"
+  },
+  "grm.then": {
+   "value": "$10.78",
+   "unit": "text",
+   "period": "a year before Jul–Sep 2026",
+   "basis": null,
+   "source": "s8",
+   "display": "$10.78"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Crude oil is much dearer than a year ago: the crude India buys averaged {basket.now} a barrel in Oct 2026, against {basket.then} in Oct 2025. Oil producers gain; refiners, airlines and makers of paints and tyres face higher costs.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "Prices in dollars a barrel; FinLit's Learn page of 13 Dec 2026."
+  },
+  {
+   "kind": "chart",
+   "form": "line",
+   "unit": "count",
+   "title": "Brent crude, average for each month, in dollars a barrel",
+   "x": [
+    "Oct 2025",
+    "Nov 2025",
+    "Dec 2025",
+    "Jan 2026",
+    "Feb 2026",
+    "Mar 2026",
+    "Apr 2026",
+    "May 2026",
+    "Jun 2026",
+    "Jul 2026",
+    "Aug 2026",
+    "Sep 2026",
+    "Oct 2026"
+   ],
+   "series": [
+    {
+     "name": "Brent",
+     "values": [
+      64.54,
+      63.8,
+      62.54,
+      66.6,
+      70.89,
+      103.13,
+      117.29,
+      107.14,
+      85.4,
+      83.76,
+      91.08,
+      114.16,
+      123.93
+     ]
+    }
+   ],
+   "source": "s2",
+   "note": "The newest daily price FinLit's page gives is {brent.day}, on 8 Dec 2026. Brent is the price the world follows. The crude India buys is a different mix, so its price is close to this but not the same.",
+   "sources": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "Where a dearer barrel is felt",
+   "columns": [
+    {
+     "key": "who",
+     "label": "Business",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "how",
+     "label": "What it does there",
+     "type": "text",
+     "priority": 1
+    }
+   ],
+   "rows": [
+    {
+     "cells": {
+      "who": {
+       "text": "Oil producers"
+      },
+      "how": {
+       "text": "They sell crude, so each barrel brings in more."
+      }
+     }
+    },
+    {
+     "cells": {
+      "who": {
+       "text": "Refiners and fuel sellers"
+      },
+      "how": {
+       "text": "They buy crude. They earn less if petrol and diesel prices don't rise with it."
+      }
+     }
+    },
+    {
+     "cells": {
+      "who": {
+       "text": "Airlines"
+      },
+      "how": {
+       "text": "Jet fuel is made from crude and is one of their largest costs."
+      }
+     }
+    },
+    {
+     "cells": {
+      "who": {
+       "text": "Paint makers"
+      },
+      "how": {
+       "text": "Solvents and resins are made from oil."
+      }
+     }
+    },
+    {
+     "cells": {
+      "who": {
+       "text": "Tyre makers"
+      },
+      "how": {
+       "text": "Synthetic rubber and carbon black are made from oil."
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "What is behind it",
+   "items": [
+    {
+     "claim": "Reports put the high price down to supply.",
+     "meaning": "They name the West Asia conflict and disruption to shipping through Hormuz."
+    },
+    {
+     "claim": "The daily price has come down since.",
+     "meaning": "Brent, the price the world follows, was {brent.day} on 8 Dec 2026, against an average of {brent.month} in Oct 2026."
+    },
+    {
+     "claim": "India buys {abroad} of the crude it uses from abroad.",
+     "meaning": "The bill for it was {bill} in Oct 2026, up {bill.chg} on a year earlier."
+    },
+    {
+     "claim": "The rupee counts too.",
+     "meaning": "Crude is paid for in dollars, so a weaker rupee makes the same barrel cost more here."
+    },
+    {
+     "claim": "Refiners' profit rose {refiners.up} all the same in Jul–Sep 2026.",
+     "meaning": "They earned more on each barrel they turned into fuel. Bharat Petroleum's margin was {grm.now} a barrel, against {grm.then} a year earlier."
+    }
+   ],
+   "sources": [
+    "s1",
+    "s2",
+    "s4",
+    "s8"
+   ]
+  },
+  {
+   "kind": "watch",
+   "title": "What to watch next",
+   "items": [
+    {
+     "measure": "The Indian basket's average for each month.",
+     "why": "It is what refiners here pay."
+    },
+    {
+     "measure": "Whether petrol and diesel prices move with it.",
+     "why": "That decides who bears the cost: the fuel sellers or their customers."
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit Learn: Crude oil and India",
+     "date": "2026-12-13",
+     "link": "/learn/economy/crude-oil-and-india"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit economy page: Brent crude, daily (U.S. EIA), averaged by month",
+     "link": "/macro"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit Learn: Oil Exploration & Production",
+     "date": "2026-12-11",
+     "link": "/learn/sectors/oil-gas-consumable-fuels/oil/oil-exploration-production"
+    },
+    {
+     "id": "s4",
+     "name": "FinLit Learn: Refineries & Marketing",
+     "date": "2026-12-11",
+     "link": "/learn/sectors/oil-gas-consumable-fuels/petroleum-products/refineries-marketing"
+    },
+    {
+     "id": "s5",
+     "name": "FinLit Learn: Airline",
+     "date": "2026-12-11",
+     "link": "/learn/sectors/services/transport-services/airline"
+    },
+    {
+     "id": "s6",
+     "name": "FinLit Learn: Paints",
+     "date": "2026-12-11",
+     "link": "/learn/sectors/consumer-durables/consumer-durables/paints"
+    },
+    {
+     "id": "s7",
+     "name": "FinLit Learn: Tyres & Rubber Products",
+     "date": "2026-12-11",
+     "link": "/learn/sectors/automobile-and-auto-components/auto-components/tyres-rubber-products"
+    },
+    {
+     "id": "s8",
+     "name": "FinLit Learn: Refineries & Marketing",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/oil-gas-consumable-fuels/petroleum-products/refineries-marketing"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "Which listed companies are most exposed to crude oil prices?"
+    },
+    {
+     "text": "Explain crude oil prices to me as a beginner."
+    }
+   ]
+  }
+ ]
+}

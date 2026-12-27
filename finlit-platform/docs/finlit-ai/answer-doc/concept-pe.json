@@ -1,0 +1,287 @@
+{
+ "v": 1,
+ "type": "concept",
+ "subject": {
+  "kind": "concept",
+  "id": "price-to-earnings-ratio-p-e",
+  "name": "Price-to-earnings ratio (P/E)"
+ },
+ "private": false,
+ "cells": {
+  "real.titan": {
+   "value": 60.4,
+   "unit": "x",
+   "period": "last 12 months",
+   "basis": null,
+   "source": "s2",
+   "display": "60.4 times"
+  },
+  "real.hdfcbank": {
+   "value": 16.6,
+   "unit": "x",
+   "period": "last 12 months",
+   "basis": null,
+   "source": "s3",
+   "display": "16.6 times"
+  },
+  "real.infy": {
+   "value": 14.3,
+   "unit": "x",
+   "period": "last 12 months",
+   "basis": null,
+   "source": "s4",
+   "display": "14.3 times"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "The P/E ratio tells you how many rupees people pay for each rupee a company earns in a year. It says more about an IT company than about a bank, which needs a second measure beside it."
+  },
+  {
+   "kind": "scope",
+   "text": "The real companies' figures are for the last 12 months, at the latest price."
+  },
+  {
+   "kind": "definition",
+   "term": "Price-to-earnings ratio (P/E)",
+   "text": "Share price divided by earnings per share; it shows how much investors pay for each rupee of annual earnings.",
+   "source": "s1",
+   "formula": "P/E = Share price ÷ EPS",
+   "example": "Share price: ₹600. Earnings per share (EPS) over the last four quarters: ₹40. P/E = ₹600 ÷ ₹40 = 15.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "How to read it",
+   "columns": [
+    {
+     "key": "kind",
+     "label": "Company",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "tells",
+     "label": "What P/E tells you",
+     "type": "text",
+     "priority": 2
+    },
+    {
+     "key": "with",
+     "label": "What to read with it",
+     "type": "text",
+     "priority": 3
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "kind": {
+       "text": "IT company"
+      },
+      "tells": {
+       "text": "A lot: it owes little, and most of its profit arrives as cash."
+      },
+      "with": {
+       "text": "Growth in sales, and the operating margin."
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "kind": {
+       "text": "Bank or finance company"
+      },
+      "tells": {
+       "text": "Less: one bad year of loans can cut the profit sharply and make the P/E jump."
+      },
+      "with": {
+       "text": "Price-to-book (P/B), bad loans and return on assets."
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "Real companies, at the latest price",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Company",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "kind",
+     "label": "Kind",
+     "type": "text",
+     "priority": 2
+    },
+    {
+     "key": "pe",
+     "label": "P/E",
+     "type": "multiple",
+     "priority": 1
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Titan Company"
+      },
+      "kind": {
+       "text": "Consumer company"
+      },
+      "pe": {
+       "cell": "real.titan"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "HDFC Bank"
+      },
+      "kind": {
+       "text": "Bank"
+      },
+      "pe": {
+       "cell": "real.hdfcbank"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Infosys"
+      },
+      "kind": {
+       "text": "IT company"
+      },
+      "pe": {
+       "cell": "real.infy"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s2",
+    "s3",
+    "s4"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "What a high or a low P/E can mean",
+   "columns": [
+    {
+     "key": "kind",
+     "label": "It can mean",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "one",
+     "label": "One reading",
+     "type": "text",
+     "priority": 2
+    },
+    {
+     "key": "two",
+     "label": "Another reading",
+     "type": "text",
+     "priority": 3
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "kind": {
+       "text": "A high P/E can mean"
+      },
+      "one": {
+       "text": "People expect profit to grow quickly."
+      },
+      "two": {
+       "text": "Or that profit has just fallen, for now."
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "kind": {
+       "text": "A low P/E can mean"
+      },
+      "one": {
+       "text": "People expect slow growth or trouble."
+      },
+      "two": {
+       "text": "Or that last year's profit held a one-off gain."
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "howtoread",
+   "text": "Compare P/E with the company's own history and its industry.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit Glossary: Price-to-earnings ratio (P/E)",
+     "link": "/glossary#price-to-earnings-ratio-p-e"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit company report, ratios, Titan Company",
+     "link": "/stocks/TITAN#ratios"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit company report, ratios, HDFC Bank",
+     "link": "/stocks/HDFCBANK#ratios"
+    },
+    {
+     "id": "s4",
+     "name": "FinLit company report, ratios, Infosys",
+     "link": "/stocks/INFY#ratios"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "Show P/E over five years for a company"
+    },
+    {
+     "text": "Which other measures are read with P/E?"
+    }
+   ]
+  }
+ ]
+}
