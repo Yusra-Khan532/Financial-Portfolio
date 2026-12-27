@@ -163,6 +163,15 @@ DAY1_TODO = """SELECT ig_id, nse, bse, isin, listing_date FROM ipo_gmp
     ORDER BY listing_date DESC"""
 DAY1_SAVE = """UPDATE ipo_gmp SET day1_open = $2, day1_high = $3, day1_low = $4, day1_close = $5, day1_src = $6, day1_checked_at = now() WHERE ig_id = $1"""
 DAY1_MISS = "UPDATE ipo_gmp SET day1_checked_at = now() WHERE ig_id = $1"
+# Issues whose planned listing day has come and which InvestorGain does not show as listed (Sobo Films Holdings, on BSE since 16 Dec 2026, task #931). Only one with
+# a code of its own (NSE symbol, BSE code or ISIN) can be looked for; asked once a day, for 30 days, from the day after (InvestorGain normally has it by then,
+# with the codes and the last figures). The day comes from the timetable, the price from the exchange.
+DUE_TODO = """SELECT ig_id, nse, bse, isin, issue_price, (detail -> 'timetable' ->> 'listing')::date AS listing_date FROM ipo_gmp
+    WHERE NOT listed AND COALESCE(nse, bse, isin) IS NOT NULL AND COALESCE(detail -> 'issue' ->> 'withdrawn', 'false') <> 'true'
+      AND (detail -> 'timetable' ->> 'listing')::date BETWEEN $1::date - 30 AND $1::date - 1
+      AND (day1_checked_at IS NULL OR day1_checked_at < now() - interval '1 day')"""
+DUE_SAVE = """UPDATE ipo_gmp SET listed = true, listing_date = $2, listing_price = $3, listing_pct = $4, day1_open = $3, day1_high = $5, day1_low = $6, day1_close = $7,
+    day1_src = $8, day1_checked_at = now() WHERE ig_id = $1 AND NOT listed"""
 LAST_ROWS = "SELECT ig_id, nse, bse, isin, last_px FROM ipo_gmp WHERE listed"
 # issues with no latest close that have not been looked for in the newest day's files yet (added after it was read)
 LACKING_COUNT = """SELECT count(*) FROM ipo_gmp
@@ -185,18 +194,44 @@ def by_date(rows: Iterable[Dict[str, Any]]) -> List[Tuple[date, List[Dict[str, A
     return sorted(g.items(), key=lambda kv: kv[0], reverse=True)
 
 
+async def list_due(store, files: Files, today: date, stop: float) -> int:
+    """Mark an issue listed when the exchange's own file for its planned listing day has its code with an opening price. Matched by code only, never by name.
+    Not in the file: nothing is claimed. An exchange whose file is not out yet: asked again next run."""
+    async with store.pool.acquire() as conn:
+        rows = [dict(r) for r in await conn.fetch(DUE_TODO, today)]
+    n = 0
+    for d, group in by_date(rows):
+        if time.monotonic() > stop:
+            break
+        nse = await files.nse_day(d) if any(r["nse"] for r in group) else None
+        bse = await files.bse_day(d) if any(r["bse"] or r["isin"] for r in group) else None
+        async with store.pool.acquire() as conn:
+            for r in group:
+                got = pick(r, nse, bse)
+                if got and got[0][0]:
+                    (o, h, lo, c), src = got
+                    issue = float(r["issue_price"])
+                    await conn.execute(DUE_SAVE, r["ig_id"], d, o, round((o - issue) / issue * 100, 2), h, lo, c, src)
+                    n += 1
+                elif (nse is not None or not r["nse"]) and (bse is not None or not (r["bse"] or r["isin"])):
+                    await conn.execute(DAY1_MISS, r["ig_id"])
+        files.nse.pop(d, None), files.bse.pop(d, None)         # one day's files at a time in memory
+    return n
+
+
 async def refresh(store, max_dates: int = 60, pause_s: float = 1.0, max_minutes: float = 10.0, http=None, today: Optional[date] = None, ca_limit: int = 150,
                   ca_client=None) -> Dict[str, Any]:
     """Day-1 prices for listed IPOs that have none yet (newest listing dates first, at most `max_dates` dates a run), then the latest close of every
     listed IPO from the newest NSE and BSE files. Nothing stored is removed; a day that cannot be read is tried again next run."""
     import httpx
-    out = {"dates": 0, "day1": 0, "missing": 0, "files": 0, "latest": 0, "latestDate": None}
+    out = {"listedByExchange": 0, "dates": 0, "day1": 0, "missing": 0, "files": 0, "latest": 0, "latestDate": None}
     stop = time.monotonic() + max_minutes * 60
     own = http is None
     http = http or httpx.AsyncClient(timeout=60, follow_redirects=True)
     files = Files(http, pause_s)
     today = today or date.today()
     try:
+        out["listedByExchange"] = await list_due(store, files, today, stop)
         async with store.pool.acquire() as conn:
             todo = [dict(r) for r in await conn.fetch(DAY1_TODO)]
         for d, rows in by_date(todo)[:max_dates]:
