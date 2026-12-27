@@ -33,6 +33,8 @@ import datetime as _dt
 from datetime import datetime
 from typing import Any, Awaitable, Callable, Dict, List, Optional, Sequence, Tuple
 
+from .faqlead import CLOSEST_QUESTION, answer_line, straight as _faqlead_straight     # the one FAQ framing rule (WRITER, #2836)
+
 log = logging.getLogger("finlit.ask.ladder")
 
 FAILED_KEY = "ask:failed:{day}"
@@ -292,29 +294,64 @@ def shown_pages(links: Sequence[Dict[str, str]], lines: Sequence[str]) -> List[D
     return [x for x in links if not str(x.get("to") or "").startswith("/learn/") or cited(str(x["to"]))]
 
 
+# OWN-AI (the coordinator's C2, 27 Dec 2026; B7's go-ahead the same day): the word gate missed pages that answer in other words. "What was
+# India's GDP growth last quarter, and what drove it?" (ECO-01) never counted GDP (under four letters), and its answering FAQ ("How fast did
+# India grow in Jul-Sep 2026?") carries neither "growth" nor "quarter". So: an acronym the question writes in capitals (GDP, LRS, FTA) is one
+# of its words, matched whole (each counts as a hit, but all count as one word towards the half needed, so a comparison of four schemes
+# is not held to all four); and a closed list of word families reads "growth" in "grow", "drove" in "drivers" and "quarter" in a quarter
+# written as months (never a general cut: "month" is not "mon"). Words saying when stay counted: Fed and IMF pages answer "next year" in
+# those words, and leaving them out let sector pages through on one word (the 623, 27 Dec 2026).
+_GATE_FAMILY = {"growth": r"grow", "grew": r"grow", "growing": r"grow", "grows": r"grow", "grown": r"grow",
+                "drove": r"driv", "drives": r"driv", "driven": r"driv", "driving": r"driv", "drivers": r"driv", "driver": r"driv",
+                "quarter": r"quarter|\b(?:jan|apr|jul|oct)\w*\s?[\u2013-]\s?(?:mar|jun|sep|dec)\b",
+                "quarterly": r"quarter|\b(?:jan|apr|jul|oct)\w*\s?[\u2013-]\s?(?:mar|jun|sep|dec)\b"}
+_GATE_ACRONYM = re.compile(r"(?<![A-Za-z0-9])([A-Z]{2,5})s?(?![A-Za-z0-9])")
+
+
+def gate_words(question: str) -> Dict[str, str]:
+    """The question's own words the word gate counts, each with the pattern a piece must carry: words of four letters or more that are not
+    common (by their family where the closed list has one, else as written), keyed in lower case; and the acronyms it writes in capitals,
+    matched whole and keyed in capitals ("ETFs" is "ETF"). Pure: tested."""
+    q = question or ""
+    acronyms = {a.lower() for a in _GATE_ACRONYM.findall(q) if a not in ("US", "UK", "EU", "OK")}
+    out = {w: _GATE_FAMILY.get(w, re.escape(w)) for w in _WORD.findall(q.lower())
+           if w not in _COMMON and w not in acronyms and not (w.endswith("s") and w[:-1] in acronyms)}
+    out.update({a.upper(): r"\b" + re.escape(a) + r"s?\b" for a in acronyms})       # in capitals: gate_need counts them as one word
+    return out
+
+
+def gate_need(words: Dict[str, str]) -> int:
+    """How many of the gate's words a piece must carry: half, counting the acronyms (in capitals) as one word however many, so a comparison
+    of PPF, EPF, NPS and ELSS is not held to all four, while each acronym a piece carries still counts. Pure: tested."""
+    n = sum(1 for w in words if not w.isupper()) + (1 if any(w.isupper() for w in words) else 0)
+    return (n + 1) // 2
+
+
 def relevant(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, Any]]:
     """OWN-AI (docs/finlit-ai/NO-KEY-READINESS.md W1, measured 22 Dec 2026: 330 of 549 no-model piece lists held no piece on the question's
     own words): the pieces carrying at least half of the question's own words (the same rule the drill measures, drill.on_topic), in their
     order. A question with no words of its own (or none given) keeps every piece. Pure: tested."""
     rows = [p for p in pieces if isinstance(p, dict)]
-    words = {w for w in _WORD.findall((question or "").lower()) if w not in _COMMON}
+    words = gate_words(question)
     if not words:
         return rows
-    need = (len(words) + 1) // 2
+    need = gate_need(words)
 
     def hits(p: Dict[str, Any]) -> int:
         body = f"{p.get('doc') or ''} {p.get('heading') or ''} {p.get('cite') or ''} {p.get('text') or ''}".lower()
-        return sum(1 for w in words if w in body)
+        return sum(1 for rx in words.values() if re.search(rx, body))
 
     def named_in_title(p: Dict[str, Any]) -> bool:     # the recall check: the question's name or acronym and two of its words in the title
         title = f"{p.get('doc') or ''} {p.get('heading') or ''}".lower()
         return (any(re.search(r"\b" + re.escape(a) + r"\b", title) for a in anchors)
-                and sum(1 for w in words if re.search(r"\b" + re.escape(single.get(w, w)), title)) >= 2)
+                and sum(1 for w, rx in words.items() if re.search(rx if w.isupper() else r"\b" + re.escape(single.get(w, w)), title)) >= 2)
     anchors = anchors_of(question)
     single = {a.lower(): a[:-1].lower() for a in _ANCHOR.findall((question or "").strip()) if _PLURAL_ACRONYM.fullmatch(a)}   # "nbfcs" -> "nbfc"
     if my_money(question):          # the member's own money: an industry report's pieces are not on it (PFT-01), unless written for it
         rows = [p for p in rows if not str(p.get("link") or "").startswith("/learn/sectors/") or written_for(p, question)]
-    return [p for p in rows if hits(p) >= need or named_in_title(p)]
+    # a FAQ written for the question or one of its clauses (faq_reached) is on it, whatever words its answer repeats ("15% since 13 May 2026: a
+    # 10% basic customs duty ..." answers "What is the import duty on gold, and how much gold does India import?")
+    return [p for p in rows if hits(p) >= need or named_in_title(p) or faq_reached(question, p.get("heading"), p.get("link"))]
 
 
 # OWN-AI (the coordinator, 24 Dec 2026, from B7's 623 run): PFT-01 "How big should my emergency fund be, and where should I keep it?" led with
@@ -371,9 +408,30 @@ def piece_text(p: Dict[str, Any], question: str = "") -> str:
             return f"**{heading}** {bare}"
         if question:
             from ..learn.search import is_asked
-            if is_asked(question, heading):
+            if faq_is_the_question(question, heading):
                 return f"**{heading}** {bare}"
+            # OWN-AI (the coordinator, 27 Dec 2026): a FAQ reached for the question (nearly its words, or one of its clauses) that is not the
+            # question asked never leads as if it were: it opens with the closest-question sentence, faqlead's words, so the member sees
+            # which question is answered ("Is my bank deposit insured, and up to how much?" ← "How much of my bank deposit is insured in India?")
+            if is_asked(question, heading) or faq_reached(question, heading, p.get("link")):
+                said = (answer_line(bare, heading) or bare).rstrip()  # the coordinator (27 Dec 2026): line one is the answer, which question
+                return f"{said}{'' if said.endswith(('.', '?', '!')) else '.'} {CLOSEST_QUESTION.format(ask=heading)}"   # it answers after it
     return bare
+
+
+
+
+def faq_is_the_question(question: str, heading: Any) -> bool:
+    """A FAQ heading that is the question asked: word for word (case, spacing and the final "?" aside), or faqlead's straight rule, without a
+    name or acronym in capitals that the question lacks ("Tata Motors Passenger Vehicles" for "Tata Motors"). Pure: tested."""
+    def norm(x: Any) -> str:
+        return " ".join(re.findall(r"[a-z0-9&%₹.]+", str(x or "").lower())).rstrip(".")
+    if norm(question) and norm(question) == norm(heading):
+        return True
+    if not _faqlead_straight(str(question or ""), str(heading or "")):
+        return False
+    low_q = str(question or "").lower()
+    return all(re.search(r"\b" + re.escape(x) + r"\b", low_q) for x in _heading_names(" ".join(str(heading or "").split())))
 
 
 _LED = re.compile(r"\*\*([^*\n]{3,300}?\?)\*\* ")
@@ -487,7 +545,10 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                     d2 = e2.get("data") if e2 else None
                     if n2 == "search_documents" and isinstance(d2, dict) and not d2.get("sections") and isinstance(d2.get("learn"), list):
                         plain = plain_pieces(d2["learn"])
-                        mine = [x for x in plain if written_for(x, question)]      # none when no question is given
+                        mine = [x for x in plain if written_for(x, question)]
+                        if not mine:      # a FAQ reached by a clause leads; the pieces on the question's subject still follow it (M6-1)
+                            reached = [x for x in plain if isinstance(x, dict) and faq_reached(question, x.get("heading"), x.get("link"))]
+                            mine = reached + [x for x in relevant(plain, question) if x not in reached] if reached else []
                         if mine or by_word:
                             first = piece_lines(mine or relevant(plain, question), question or str((a2 or {}).get("query") or ""))
                         if first:
@@ -1058,6 +1119,18 @@ ECONOMY_DOCS: Tuple[Tuple[re.Pattern, str, Tuple[Tuple[re.Pattern, Tuple[str, ..
         # collections only: "what do high-frequency indicators (GST, e-way bills, power) say about demand" (ECO-17) is not answered by how to
         # read the GST figure (B7's dry run, 23 Dec 2026)
         (re.compile(r"\bcollections?\b|\bmop[- ]up\b", re.I), ("read",)),
+    )),
+    # OWN-AI (the coordinator's C2, 27 Dec 2026, B7's reach list): "How are equity and debt mutual funds taxed now?" (MFD-23) read fund flows
+    # and fund categories, while the income-tax doc's "What it covers" says it ("gains on listed shares and equity mutual funds are taxed at
+    # flat rates set by how long they were held; gains on debt funds bought on or after 1 April 2023 ... at slab rates") and its "Tax on
+    # investment gains" gives the rates. Only tax on what that doc covers: mutual funds, shares and their gains, the slabs and the regimes;
+    # never GST, a REIT's or a bond's distributions, a company's tax, shares held abroad (taxed otherwise; reported in Schedule FA), the
+    # grandfathering of old gains, or a comparison with PMS or AIFs: the doc's rates would answer those wrongly or in part (the 623, 27 Dec 2026).
+    (re.compile(r"\b(?:tax(?:ed|es|ation)?|ltcg|stcg)\b", re.I), "/learn/economy/income-tax-and-capital-gains", (
+        (re.compile(r"^(?!.*\b(?:gst|reits?|invits?|bonds?|nri|dividend distribution|corporate tax|us|u\.s(?=\.)|american|foreign|overseas|abroad|international|global|schedule fa|lrs|grandfather\w*|pms|aifs?|compare\w*|versus|vs)\b).*\b(?:(?:equity|debt|hybrid|mutual|index)"
+                    r" funds?|mutual funds?|shares?|stocks?|capital gains?|ltcg|stcg)\b", re.I | re.S), ("what", "cg")),
+        (re.compile(r"^(?!.*\b(?:gst|reits?|invits?|bonds?|nri|corporate tax|us|u\.s(?=\.)|foreign|overseas|abroad|schedule fa)\b).*\b(?:income[- ]tax|tax slabs?|slab rates?|tax regimes?|"
+                    r"(?:old|new) regime|rebate)\b", re.I | re.S), ("glance", "slabs")),
     )),
 )
 
@@ -2922,7 +2995,7 @@ async def monthly_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
 # OWN-AI (train 25, 23 Dec 2026): Indian index levels and returns with no model. "Where did the Nifty 50 and Sensex close today?" (MKT-01),
 # "What is India VIX now, and what does a high reading mean?" (MKT-21) and "How much has the Nifty returned this year, and over 3, 5 and 10
 # years?" (MKT-02) were "not held", though FinLit's index prices (/api/indices: each index's level, day move and date, Dhan's live level in
-# the session, else FinEdge's close; India VIX among them) and daily closes (/api/indices/<code>/history, five years) are public. Levels with
+# the session, else FinEdge's close; India VIX among them) and daily closes (/api/indices/<code>/history, as many years as asked) are public. Levels with
 # their source and time; returns worked from the closes, price only (dividends are not in an index's level), and a span longer than the history
 # held is said as not held. The distance from a high and the trend stay with the index cards (cards.index_high_ask, index_trend_ask).
 INDEX_NAMES: Tuple[Tuple[str, str, str], ...] = (       # (pattern, code, name), the longer names first
@@ -3042,12 +3115,22 @@ def index_return_lines(ask: Dict[str, Any], hist: Optional[Dict[str, Any]]) -> L
     return out
 
 
+def history_years(ask: Dict[str, Any]) -> int:
+    """The years of daily closes to ask for: the longest span asked and one more (a span starts on the last close on or before its first
+    day), at least the route's five, at most what it serves (indices.MAX_YEARS). The coordinator, 27 Dec 2026 (MKT-02): asking for five
+    said ten years was not held though the route reaches further; the reply and the series document now ask for the same reach, and a
+    span is said as not held only when the closes do not reach it. Pure: tested."""
+    from ..indices import MAX_YEARS
+    return max(5, min(MAX_YEARS, max([int(n) for n in ask.get("years") or [0]]) + 1))
+
+
 async def index_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
     """The index prices or one index's history, then the lines; a failed read is said, never guessed."""
     try:
         if ask["kind"] == "level":
             return index_level_lines(ask, await gw.json("/api/indices", None, subject="FinLit's index prices"))
-        return index_return_lines(ask, await gw.json(f"/api/indices/{ask['code']}/history", {"years": 5}, subject="FinLit's index history"))
+        return index_return_lines(ask, await gw.json(f"/api/indices/{ask['code']}/history", {"years": history_years(ask)},
+                                                     subject="FinLit's index history"))
     except Exception:
         return (index_level_lines(ask, None) if ask["kind"] == "level" else
                 [f"- FinLit could not read its index history right now, so no return is given; nothing is guessed. Ask again in a few minutes."])
@@ -3654,6 +3737,7 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
 
     async def pieces() -> Dict[str, Any]:
         got = opened = None
+        cap = PIECES
         if doc:      # task #866: a question naming one industry reads that industry's own doc first (the open search ranked other docs first)
             # AI-CONTENT (23 Dec 2026, h2h M6-14): a Learn answer written for this very question (a concept doc's FAQ whose heading is the
             # member's question, word for word) comes before the industry doc: "Which Indian pharma companies received USFDA warning letters
@@ -3664,8 +3748,26 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
                 gw.json("/api/learn/pieces", {"q": question[:200], "id": doc, "limit": PIECES}),
                 gw.json("/api/learn/pieces", {"q": question[:200], "symbols": "", "limit": PIECES}), return_exceptions=True)
             opened = open_read if isinstance(open_read, dict) else None
-            if any(written_for(p, question) for p in (opened or {}).get("pieces") or []):
+            found = [p for p in (opened or {}).get("pieces") or [] if isinstance(p, dict)]
+            asked = [p for p in found if not written_for(p, question) and faq_reached(question, p.get("heading"), p.get("link"))]
+            if any(written_for(p, question) for p in found):
                 got = opened
+            elif asked:
+                # OWN-AI (the coordinator, 27 Dec 2026): a FAQ asked by a clause of the question, or nearly, leads; the industry doc's own
+                # pieces follow it, never dropped ("What tariff does the US charge on Indian textiles now?": the 10% on Indian goods since
+                # July 2026, then the textiles doc's "the 50% ended from 7 Feb 2026", so a member who remembers 50% reads both). Not marked
+                # as the industry's doc: every piece stays under the on-topic guard.
+                # The asked FAQ's own page-mates from the open read stay beside it ("Is my bank deposit insured, and up to how much?": the
+                # DICGC's ₹5 lakh, then what the cover leaves out, from the same page); the industry doc's pieces have room after them.
+                theirs = [p for p in (doc_read.get("pieces") or [] if isinstance(doc_read, dict) else []) if isinstance(p, dict)]
+                pages = {p.get("doc") for p in asked}
+                mates = [p for p in found if p not in asked and p.get("doc") in pages]
+                seen, joined = set(), []
+                for p in asked + mates + theirs:
+                    if (p.get("heading"), p.get("text")) not in seen:
+                        seen.add((p.get("heading"), p.get("text")))
+                        joined.append(p)
+                got, cap = {"pieces": joined}, PIECES + len(asked)
             else:
                 got = doc_read if isinstance(doc_read, dict) else None
                 if (got or {}).get("pieces"):
@@ -3674,7 +3776,7 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
                     got = opened    # the doc had nothing: the open read already made is the open search (a doc is set only with no company named)
         if not (got or {}).get("pieces") and not (doc and opened is not None):
             got = await gw.json("/api/learn/pieces", {"q": question[:200], "symbols": ",".join(named[:CARD_READS]), "limit": PIECES})
-        return {"text": json.dumps({"tool": "search_documents", "data": {"learn": list((got or {}).get("pieces") or [])[:PIECES]}}), "error": False}
+        return {"text": json.dumps({"tool": "search_documents", "data": {"learn": list((got or {}).get("pieces") or [])[:cap]}}), "error": False}
     topics = section_topics(question) if not named else []
     docs = sub_docs(question, doc) if topics or (not named and _SECTION_WORDS.search(question or "")) else []
     econ = dict(economy_docs(question)) if not named else {}
@@ -3721,6 +3823,84 @@ def written_for(piece: Any, question: str) -> bool:
     def norm(x: Any) -> str:
         return " ".join(str(x or "").lower().split()).rstrip("?").strip()
     return isinstance(piece, dict) and bool(norm(question)) and norm(piece.get("heading")) == norm(question)
+
+
+# OWN-AI (the coordinator, 27 Dec 2026, from WRITER's 252 not-held list: "an FAQ whose own question is the one asked must always win"): a
+# member's question often joins two asks ("Why is copper called a barometer of the economy, and what is it signalling?"), and a Learn FAQ
+# answers one of them ("Why is copper called a barometer of the economy?"). The question and the heading are each read whole and by their
+# clauses (cut at ", and", ";", "?", ":" or " and what/why/how ..."); a clause of either that is the other's, or nearly (learn.search.is_asked:
+# alike by FAQ_LEAD with three search words shared at least), makes the FAQ one asked. A clause of fewer than two search words never stands
+# alone ("and why does it matter"), so a FAQ is never taken for one on a shared tail.
+_ASK_WORDS = frozenset({"what", "why", "how", "which", "who", "when", "where", "is", "are", "does", "do", "did", "can", "could", "will",
+                        "would", "has", "have"})
+
+
+def asked_parts(text: str) -> List[str]:
+    """A question whole, then each of its clauses of two search words or more (learn.search.words_of): cut after a word ending in ";", "?" or
+    ":", at "and", "or" or "but" after a comma, and at "and" before a question word. Split on words, never by a backtracking pattern (CodeQL).
+    Pure: tested."""
+    from ..learn.search import words_of
+    words = str(text or "").split()
+    whole = " ".join(words).rstrip(" ?.")
+    if not whole:
+        return []
+    clauses: List[List[str]] = [[]]
+    for i, w in enumerate(words):
+        nxt = words[i + 1].lower() if i + 1 < len(words) else ""
+        low = w.lower()
+        if low in ("and", "or", "but") and clauses[-1] and clauses[-1][-1].endswith(","):
+            clauses.append([])
+            continue
+        if low == "and" and nxt in _ASK_WORDS and clauses[-1]:
+            clauses.append([])
+            continue
+        clauses[-1].append(w)
+        if w.endswith((";", "?", ":")):
+            clauses.append([])
+    out = [whole]
+    for c in clauses:
+        part = " ".join(c).strip(" ?.,;:")
+        if part and part not in out and len(words_of(part)) >= 2:
+            out.append(part)
+    return out
+
+
+def _heading_names(head: str) -> set:
+    """The names and acronyms a FAQ heading carries ("IT", "Taiwan's" as "taiwan"), lower case: capitalised words that do not open the heading
+    or a clause of it, and words in capitals, without India (FinLit's own country, never a subject that tells two FAQs apart)."""
+    out, opens = set(), True
+    for w in head.split():
+        bare = w.strip("\"'()[],;:?!.")
+        if bare.endswith(("'s", "’s")):
+            bare = bare[:-2]
+        if bare and (len(bare) >= 2 and bare.isupper() or (not opens and bare[:1].isupper())):
+            out.add(bare.lower())
+        opens = w.endswith(("?", ".", ";", ":"))
+    return out - _COMMON
+
+
+def faq_reached(question: str, heading: Any, link: Any = None) -> bool:
+    """A Learn FAQ (its heading a question) written for this question or for one of its clauses: a clause of the heading is a clause of the
+    question, case and spacing aside, or nearly (learn.search.is_asked). Never one on another subject: a name or acronym in the heading that the
+    question does not carry ("Which IT companies grew fastest?" for "Which fertilizer companies grew fastest?", alike by three of five words),
+    nor, when the question names an industry (industry_doc), another industry's report (its `link` outside that industry's pages); the question
+    word for word is always asked. Pure: tested."""
+    from ..learn.search import is_asked
+    head = " ".join(str(heading or "").split())
+    if not head.endswith("?") or not str(question or "").strip():
+        return False
+    low_q = str(question).lower()
+    if " ".join(low_q.split()).rstrip(" ?") == head.lower().rstrip(" ?"):
+        return True                     # the question word for word (written_for): always asked, whatever the doc
+    if any(not re.search(r"\b" + re.escape(n) + r"\b", low_q) for n in _heading_names(head)):
+        return False
+    if isinstance(link, str) and link.startswith("/learn/sectors/"):
+        ind = industry_doc(question)
+        if ind and not re.split(r"[?#]", link, maxsplit=1)[0].rstrip("/").startswith(ind.rstrip("/")):
+            return False
+    mine, theirs = asked_parts(question), asked_parts(head)
+    low = {x.lower() for x in theirs}
+    return any(a.lower() in low or any(is_asked(a, b) for b in theirs) for a in mine)
 
 
 def engine_of(rung: str) -> str:
@@ -4283,6 +4463,7 @@ def faq_lead_lines(lines: Sequence[str], question: str) -> Tuple[List[str], List
             out.append(line)
             facts_before = facts_before or (line.startswith("- ") and not line.rstrip().endswith(":"))
             continue
+        line = _framed_first(line)                        # a reached FAQ's answer-first line (piece_text) is judged as its pair, framed once
         cut = _cite_at(line)
         cite = line[cut:]
         source = cite.strip().lstrip("(").rstrip(".").rstrip(")").split(" · ")[0].split(", finlitventures")[0].strip()
@@ -4641,7 +4822,8 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
         said = " ".join(x[2:].strip() for x in e.args[0])
         from .nearest import opener_leads
         if op and opener_leads(question):        # the meaning is the answer: it first, then what the reads could not give, then the rest
-            first, rest = text.split("\n", 1)
+            cut = text.split("\n", op.count("\n") + 1)       # the opener is one line per term asked (a list of terms: several)
+            first, rest = "\n".join(cut[:-1]), cut[-1]
             return {"rung": "have", "text": first + "\n" + said + "\n" + rest, "calls": [], "tools": [], "pages": links}
         return {"rung": "have", "text": said + "\n" + text, "calls": [], "tools": [], "pages": links}
     except Exception:
