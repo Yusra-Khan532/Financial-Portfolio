@@ -195,3 +195,31 @@ def test_a_line_a_scan_broke_is_not_read_and_never_called_not_in_the_table():
     vals, checks = N.read_52_4([HEAD + LINES.replace("Capital to risk-weighted assets ratio", "Capital to risk-we ighted asset s ratio")], FILED)
     assert "car" not in {v["kpi"] for v in vals}
     assert checks.get("52(4) table: car line not read") == 1 and "52(4) table: car not in it" not in checks
+
+
+SHORTQ = ("Example Finance Limited\nDisclosure in compliance with Regulation 52 (4) of the SEBI (Listing Obligation and Disclosure Requirements) "
+          "Regulation , 2015 for Standalone financial results\nParticulars\n1. Debi-Equity ratio (Debt securities+Borrowings)+Deposits\n"
+          "2. Outstanding redeemable preference shares (quantity and value)\n6. Net Profit after lax (Rs in crore)\n9. Net profit margin\n"
+          "10. Sector specific equivalent ratio . as applicable\n(A) Gross NPA (stage 3 asset, gross) ratio\n(BJ Net NPA (stage 3 asset, net) ratio\n"
+          "(CJ Capita l to risk-weighted assets ratio (Calculated as per RBI guidelines)\n(D) Liquidity Coverage Ratio (Calculated as per RBI guideli nes)\n"
+          "Note :\nFor the quarter ended\n31 December 2025\n4.580.52\n25.35%\n248.30%\nFor the nine months\nended\n31 December 2025\n3.13\nNil\n"
+          "12,964.37\n24.95%\n1.56%\n0.61%\n21.45%\n251.87%\nFor the quarter ended\n31 December 2024\n3,705.81\n24.07%\n260.78%\n"
+          "For the nine months\nended\n31 December 2024\n3.08\nNil\n12,721 06\n29.17%\n1.41%\n0.61%\n21 .57%\n281 .75%\n")
+
+
+def test_short_quarter_blocks_and_ocrd_list_marks_never_shift_a_value():
+    # 3 Feb 2026's shape: each quarter's block prints only its flows; the nine months' blocks print every line; "(BJ" and "(CJ" are list marks
+    vals, checks = N.read_52_4([SHORTQ], date(2026, 2, 3))
+    got = _v(vals)
+    d25, d24 = date(2025, 12, 31), date(2024, 12, 31)
+    assert got[("gnpa", d25)][0] == 1.56 and got[("gnpa", d24)][0] == 1.41 and got[("nnpa", d25)][0] == 0.61
+    assert got[("car", d25)][0] == 21.45 and ("car", d24) not in got and checks.get("car: not one figure") == 1     # "21 .57%" never joined
+    assert "debt_equity" not in {v["kpi"] for v in vals} and checks.get("52(4) table: debt_equity line not read") == 1   # "Debi-Equity"
+
+
+def test_a_label_under_the_sector_ratios_that_the_reader_cannot_see_stops_every_pairing_from_the_end():
+    # had "(BJ Net NPA" been invisible, gnpa would have taken the capital ratio's 21.45% (the shift this rule exists for)
+    hidden = SHORTQ.replace("(BJ Net NPA (stage 3 asset, net) ratio", "(BJ Nel N PA (stage 3 asset, net) rat io")
+    vals, checks = N.read_52_4([hidden], date(2026, 2, 3))
+    assert not [v for v in vals if v["kpi"] in ("gnpa", "nnpa", "car")]
+    assert checks.get("52(4) table: a line under the sector ratios not read") == 1

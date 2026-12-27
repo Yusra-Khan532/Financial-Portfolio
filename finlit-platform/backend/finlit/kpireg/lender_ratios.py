@@ -219,8 +219,11 @@ def read(pages: Sequence[Any], filed: Optional[date], labels: Sequence[Label], a
     return _sane(got, drop), checks
 
 
+_SECTOR = re.compile(_spaced("sector") + r"\s*" + _spaced("specific"), re.I)
 _BLOCK_HEAD = re.compile(r"^for\s+the\s+(quarter|half[\s-]*year|year|nine\s+months)(?:\s+ended)?\s*$", re.I)
-_VALUE = re.compile(r"^\(?-?\d[\d,]*(?:\.\d+)?\s*%?\)?$|^(?:nil|not\s+applicable|n\.?a\.?|-)$", re.I)
+# one cell of a column block, one line each: a figure, also one a scan damaged ("4.580.52", "21 .57%": counted as a cell, never read as a
+# figure, since a value must give exactly one figure), or a cell of words ("Nil", "Not Applicable", a scan's "Not Aooticabte")
+_VALUE = re.compile(r"^\(?-?\d[\d.,\s]*%?\s*\)?$|^(?:nil|n\.?a\.?|-|not\s+[a-z]{6,14})$", re.I)
 
 
 def block_date(line: str) -> Optional[date]:
@@ -281,9 +284,15 @@ def _read_blocks(n: int, page: str, top: str, m: Any, who: Optional[str], blocks
         drop("52(4) table: another company's")
         return 0
     basis = "standalone" if st else "consolidated"
+    full = max(len(v) for _, _, v in blocks)
     if len({len(v) for _, _, v in blocks}) != 1:
-        drop("52(4) table: column blocks of unequal length")
-        return 0
+        # Bajaj Finance's filing of 3 Feb 2026: each quarter's block prints only the period's flows (5 values), the nine months' block every
+        # line (14). Only the full blocks are read, and only when at least two hold every line; a short block is never paired by position.
+        short = [(k, d, v) for k, d, v in blocks if len(v) < full]
+        blocks = [(k, d, v) for k, d, v in blocks if len(v) == full]
+        if len(blocks) < 2 or any(k == "quarter" for k, _, _ in blocks) or not all(k == "quarter" for k, _, _ in short):
+            drop("52(4) table: column blocks of unequal length")
+            return 0
     if any(not BR._quarter_end(d) for _, d, _ in blocks) or (filed and any(d > filed for _, d, _ in blocks)):
         drop("52(4) table: a column block's date not a quarter's end before the filing")
         return 0
@@ -291,24 +300,37 @@ def _read_blocks(n: int, page: str, top: str, m: Any, who: Optional[str], blocks
     # each label line as printed (never joined: a label without figures is the rule here), a scan's space inside a word read through
     # ("Capita l to risk"), and a Stage 3 label taken as the ratio only when its line says "ratio" (its figures must still carry "%")
     lines = [re.sub(r"(?<=[a-z]) (?=[a-z]\b)", "", re.sub(r"\s+", " ", ln).strip()) for ln in body.splitlines()]
-    items = [ln for ln in lines if re.match(r"^(?:\(?[A-Za-z]{1,2}[).\]]|\d{1,2}[.)])\s", ln)]
+    lines = [ln for ln in lines if ln and not re.match(r"^note\s*[:.·]?\s*$", ln, re.I)]
+    cut = next((i for i, ln in enumerate(lines) if re.match(r"^for\s+the\s+(?:quarter|half|year|nine)", ln, re.I)), len(lines))
+    lines = lines[:cut]                       # the labels end where the first column block begins
 
     def block_skip(kpi: str, line: str, hit: Any) -> bool:
         return "ratio" not in line.lower() if kpi in ("gnpa", "nnpa") else bool(skip and skip(kpi, line, hit))
-    hits = [(_hit(ln, labels, at_date, block_skip), ln) for ln in items]
+    if len(blocks) < 2:
+        drop("52(4) table: fewer than two column blocks")
+        return 0
+    # the tail: EVERY line after the table's "Sector specific equivalent ratio" line must be one of this reader's labels (an OCR'd "(BJ" or
+    # "Capita l" read through), or nothing is paired from the end: a label the reader cannot see would shift every value (3 Feb 2026, p.7)
+    sec = next((i for i, ln in enumerate(lines) if _SECTOR.search(ln)), None)
     tail: List[Tuple[str, str]] = []
-    for h, ln in reversed(hits):
-        if not h:
-            break
-        tail.insert(0, (h[0], ln))
+    if sec is not None:
+        hits = [(_hit(ln, labels, at_date, block_skip), ln) for ln in lines[sec + 1:]]
+        if hits and all(h for h, _ in hits):
+            tail = [(h[0], ln) for h, ln in hits]
+        elif hits:
+            drop("52(4) table: a line under the sector ratios not read")
     pairs: List[Tuple[str, str, int]] = []                   # (kpi, label line, index in a block)
     size = len(blocks[0][2])
-    if tail and all(v[size - len(tail):] and all(x.endswith("%") for x in v[size - len(tail):]) for _, _, v in blocks):
+    if tail and all(all(x.endswith("%") for x in v[size - len(tail):]) for _, _, v in blocks):
         pairs += [(k, ln, size - len(tail) + i) for i, (k, ln) in enumerate(tail)]
     elif tail:
         drop("52(4) table: the last values of a column block are not the ratios' (%)")
-    if hits and hits[0][0] and hits[0][0][0] not in {k for k, _ in tail} and all(not v[0].endswith("%") for _, _, v in blocks):
-        pairs.append((hits[0][0][0], hits[0][1], 0))
+    # the head: the first numbered line after "Particulars", when it is this reader's and each block's first value is a plain number
+    part = next((i for i, ln in enumerate(lines) if re.match(r"^particu\s?lars\b", ln, re.I)), None)
+    first = next((ln for ln in lines[part + 1:] if re.match(r"^\d{1,2}[.)]\s", ln)), None) if part is not None else None
+    h0 = _hit(first, labels, at_date, block_skip) if first else None
+    if h0 and h0[0] not in {k for k, _ in tail} and all(not v[0].endswith("%") for _, _, v in blocks):
+        pairs.append((h0[0], first, 0))
     for k, ln, idx in pairs:
         seen.add(k)
         if k not in at_date:

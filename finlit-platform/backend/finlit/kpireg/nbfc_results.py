@@ -51,7 +51,7 @@ LOOSE = {"gnpa": re.compile(r"g\s?r\s?o\s?s\s?s[^\n]{0,40}(?:n\s?p\s?a|s\s?t\s?a
          "nnpa": re.compile(r"\bn\s?e\s?t\s+(?:n\s?p\s?a|s\s?t\s?a\s?g\s?e)", re.I),
          "car": re.compile(r"c\s?a\s?p\s?i\s?t\s?a\s?l[^\n]{0,20}r\s?i\s?s\s?k|\bc\s?r\s?a\s?r\b|capital\s+adequacy", re.I),
          "pcr": re.compile(r"p\s?r\s?o\s?v\s?i\s?s\s?i\s?o\s?n[^\n]{0,10}c\s?o\s?v\s?e\s?r", re.I),
-         "debt_equity": re.compile(r"d\s?e\s?b\s?t\s?-?\s?(?:t\s?o\s+)?e\s?q\s?u\s?i\s?t\s?y", re.I)}
+         "debt_equity": re.compile(r"d\s?e\s?b\s?\w\s?-?\s?(?:t\s?o\s+)?e\s?q\s?u\s?i\s?t", re.I)}     # a scan's "Debi-Equity" too
 AT_DATE = ("gnpa", "nnpa", "car", "pcr", "debt_equity")   # ratios at the end of a period; the liquidity coverage ratio is an average
 
 
