@@ -7,22 +7,28 @@ would move without it. That source's quarterly "revenue" is total income, other 
 A stored report holds the quarterly and yearly rows its fundamental part was scored on and the notes of what was recovered from where, so nothing is
 asked from any provider and nothing is written. The fundamental part is worked out again with Prism's own score_company, first unchanged (it must give
 the stored part, else the report is counted as "not comparable" and left out), then with the sales of those quarters left out as missing data; the
-other parts do not read quarterly sales, so the score moves by the difference times the part's weight. Read twenty at a time."""
+other parts do not read quarterly sales, so the score moves by the difference times the part's weight. Read twenty at a time, on
+from the last report read, so each is unpacked once; with a pause between, and an end after LIMIT_S seconds (it then prints what it has)."""
 from __future__ import annotations
 
+import asyncio
 import re
 import sys
+import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from . import jsonx
 
 BATCH, NAMES = 20, 25
+PAUSE_S, LIMIT_S = 0.2, 300.0
+clock = time.monotonic
 SAME = 0.05      # points of the final score
 NOTE = re.compile(r"^Upstox quarterly \((\w+), crore\): recovered periods (.*?)\. Annual/quarterly labels")
 PERIOD = re.compile(r"(\d{4})-(\d{2})-\d{2}(?: \[([^\]]*)\])?")
 SQL = ("SELECT symbol, statement, final, report -> 'financialHistory' AS history, report -> 'rating' AS rating, report #> '{inputMeta,dataRecovery}' AS notes "
-       "FROM prism_reports WHERE report #>> '{inputMeta,dataRecovery}' LIKE '%Upstox quarterly%' ORDER BY symbol, statement OFFSET $1 LIMIT $2")
+       "FROM prism_reports WHERE (symbol, statement) > ($1, $2) AND report #>> '{inputMeta,dataRecovery}' LIKE '%Upstox quarterly%' "
+       "ORDER BY symbol, statement LIMIT $3")
 
 
 def engine() -> Any:
@@ -83,12 +89,19 @@ async def run(store: Any) -> Dict[str, Any]:
     score = prism.score_company
     rows: List[Dict[str, Any]] = []
     read = unusable = unused = 0
+    last, early, started = ("", ""), False, clock()
     while True:
+        if read:
+            await asyncio.sleep(PAUSE_S)
+        if clock() - started > LIMIT_S:
+            early = True
+            break
         async with store.pool.acquire() as conn:
-            got = await conn.fetch(SQL, read, BATCH)
+            got = await conn.fetch(SQL, *last, BATCH)
         if not got:
             break
         read += len(got)
+        last = (got[-1]["symbol"], got[-1]["statement"])
         for r in got:
             history, rating, notes = (jsonx.loads(r[k]) if isinstance(r[k], (str, bytes)) else r[k] for k in ("history", "rating", "notes"))
             quarters = quarters_with_sales(notes)
@@ -108,4 +121,4 @@ async def run(store: Any) -> Dict[str, Any]:
             final = float(r["final"]) + (after - before) * weight
             rows.append({"symbol": r["symbol"], "before": float(r["final"]), "after": final, "label": prism.label(float(r["final"])), "labelAfter": prism.label(final),
                          "all": {str(q["period"]) for q in history["quarterly"] if q.get("sales") is not None} <= set(quarters)})
-    return summary(rows, read, unusable, unused)
+    return {**({"stoppedEarly": f"stopped early, {read} read"} if early else {}), **summary(rows, read, unusable, unused)}
