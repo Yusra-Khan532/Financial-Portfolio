@@ -296,3 +296,70 @@ def test_b_a_budget_or_an_unnamed_acquisition_is_not_a_reason_for_the_quarter():
     assert _res("Revenue rose 9% versus the budget for the quarter, driven by higher volumes from the railways.") == []
     assert _res("Revenue rose 12% in the quarter, driven by the acquired entity's volumes from the railways.") == []
     assert _res("Revenue rose 9% in the quarter, driven by higher volumes from the railways and exports.") != []
+
+
+# ---------------------------------------------------------------- the coordinator's third review (27 Dec 2026)
+
+def test_another_quarter_named_by_its_month_is_out_unless_it_is_what_this_quarter_is_compared_with():
+    for wrong in ("In the June 2026 quarter, EBITDA margin declined year-on-year due to higher steel prices and freight costs.",
+                  "Revenue for the quarter ended March 31, 2026 rose 11% year-on-year, driven by higher axle volumes.",
+                  "Pipes segment volumes in August 2026 were up 18% year on year, driven by execution of city gas distribution orders."):
+        assert _res(wrong) == [], wrong
+    def one(s):
+        got = R.pick([{"link": RES, "kind": "Results filing", "filed": "2026-11-05", "page": 4, "text": s}], QE, list(R.TOPICS), {},
+                     "Kestrel Forge Ltd")
+        return (got[0].get("direction"), got[0].get("against")) if got else None
+    assert one("Revenue rose 11% from ₹860 crore in the quarter ended June 30, 2026, driven by higher axle volumes.") == ("up", "quarter")
+    assert one("Revenue rose 11% over the September 2025 quarter, driven by higher axle volumes from the railways.") == ("up", "year")
+    assert one("Revenue rose 11% in the September 2026 quarter, driven by higher axle volumes from the railways.") == ("up", None)
+    assert one("Other income declined 31% YoY in the second quarter of FY27, as the year-ago quarter included a one-time dividend.") == ("down", "year")
+
+
+def test_the_measure_must_be_the_subject_and_the_company_s():
+    for wrong in ("The order book rose 40% in the quarter due to railway wins, which supports revenue visibility.",
+                  "Our customers' sales grew 12% in the quarter, driven by festive demand for passenger vehicles.",
+                  "Deferred tax expense increased in the quarter due to the reversal of MAT credit at the subsidiary.",
+                  "Rail Components EBIT margin contracted by 210 bps YoY in Q2 FY27 due to higher input costs and freight.",
+                  "Revenue in one of our smaller businesses declined 18% YoY during the quarter, owing to deferment of export shipments."):
+        assert _res(wrong) == [], wrong
+    for right in ("EBITDA margin for the quarter came down to 11.4% from 13.9% last year, largely due to natural rubber prices.",
+                  "Other income for the quarter fell to ₹31 crore from ₹88 crore in the corresponding quarter of the previous year owing to the "
+                  "absence of dividend from a subsidiary.",
+                  "Revenue from operations declined 6% sequentially owing to a planned shutdown at the Pune plant for upgrades.",
+                  "Other expenses rose to ₹96 crore in the September 2026 quarter from ₹81 crore a year ago, largely on account of higher power "
+                  "and fuel costs.",
+                  "Raw material cost per tonne came down by ₹4,100 quarter on quarter in Q2 FY27, reflecting the decline in coking coal prices.",
+                  "Freight costs witnessed a decline of 9% YoY during the quarter ended September 30, 2026, as a larger share of dispatches moved "
+                  "by rail."):
+        got = R.pick([{"link": RES, "kind": "Results filing", "filed": "2026-11-05", "page": 4, "text": right}], QE, list(R.TOPICS), {},
+                     "Kestrel Forge Ltd")
+        assert [g["text"] for g in got] == [right] and got[0]["scope"] == "company", right
+    got = R.pick([{"link": RES, "kind": "Results filing", "filed": "2026-11-05", "page": 4,
+                   "text": "Revenue was higher by 9.2% YoY in the quarter, driven by higher axle volumes from the railways."}], QE, ["sales"], {},
+                 "Kestrel Forge Ltd")
+    assert got[0]["direction"] == "up" and got[0]["against"] == "year"
+
+
+def test_as_with_a_clause_is_a_cause_and_its_other_uses_are_not():
+    assert _res("Revenue rose 12% in the quarter, as against 9% for the industry.") == []
+    assert _res("Revenue rose 9% in the quarter, as we had guided, driven by higher volumes.") == []
+    assert _res("Revenue rose 8% in the quarter, as customers may have advanced purchases ahead of the price increase.") == []
+
+
+def test_more_ways_companies_write_a_cause_a_direction_and_a_comparison():
+    def one(s, co="Kestrel Forge Ltd"):
+        got = R.pick([{"link": RES, "kind": "Results filing", "filed": "2026-11-05", "page": 4, "text": s}], QE, list(R.TOPICS), {}, co)
+        return (got[0]["topic"], got[0].get("direction"), got[0].get("against")) if got else None
+    assert one("Gross Stage 3 assets declined to 2.9% as on 30 September 2026 from 3.4% at the end of June, attributed to stronger recoveries "
+               "in the MSME loan book.", "Kestrel Finance Ltd") == ("bad loans", "down", "quarter")
+    assert one("Provisions for the September 2026 quarter rose to Rs 88 crore from Rs 61 crore in the June quarter, as we built an additional "
+               "overlay on the agri portfolio.", "Kestrel Finance Ltd") == ("bad loans", "up", "quarter")
+    assert one("Credit cost for Q2FY27 moderated to 1.6% from 2.3% in the year-ago quarter, largely due to lower slippages from the two-wheeler "
+               "portfolio.", "Kestrel Finance Ltd") == ("bad loans", "down", "year")
+    assert one("Operating profit stood higher at Rs 212 crore for the period under review, up 18% over Q2 last year, owing to operating "
+               "leverage.") == ("operating profit", "up", "year")
+    assert one("Pipes segment revenue softened 9% vs Q1FY27 this quarter because heavy monsoon rains delayed dispatches to water projects.") \
+        == ("sales", "down", "quarter")
+    assert one("Raw material cost as a percentage of sales fell by 210 basis points y-o-y in the September 2026 quarter, helped by softer "
+               "steel billet prices.") == ("costs", "down", "year")
+    assert _res("Revenue rose 9% in the quarter because of higher volumes, though not because of pricing.") == []    # a negated cause
