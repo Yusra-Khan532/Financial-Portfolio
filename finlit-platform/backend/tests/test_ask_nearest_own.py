@@ -236,3 +236,20 @@ def test_the_not_advice_line_goes_after_the_first_figure_or_first_without_one():
     assert got[got.index(line) - 1] == "- Price: ₹4,124" and got.count(line) == 1
     assert nearest.with_not_advice("No figure here.", "TCS").startswith(line)
     assert len(line.split()) <= 8
+
+
+def test_the_term_the_question_asks_about_wins_over_a_longer_one_later():
+    # the coordinator, 27 Dec 2026 (B7's trace of the owner's 35): "What is X" defines X; the others only if there is room
+    q = "What is a REIT in India, and how have Embassy Office Parks REIT's payouts compared with a bank fixed deposit?"
+    assert "REIT" in nearest.glossary_term(q)["term"]
+    assert nearest.glossary_term("What is a fixed deposit, and how does it compare with a REIT?")["term"] == "Fixed deposit"
+    assert nearest.glossary_term("How have REIT payouts compared with a bank fixed deposit?")["term"] == "Fixed deposit"   # nothing asked: longest
+    assert "ROE" in nearest.glossary_term("What is Bajaj Finance's ROE?")["term"]
+
+
+def test_an_acronym_is_matched_only_as_written():
+    # B7's question: _index compiles an acronym without re.I, so a plain word in lower case never names it
+    assert nearest.glossary_term("How are car and two-wheeler makers doing?") is None or "adequacy" not in nearest.glossary_term(
+        "How are car and two-wheeler makers doing?")["term"].lower()
+    assert nearest.glossary_term("Should I start a sip this month?") is None or "systematic" not in nearest.glossary_term(
+        "Should I start a sip this month?")["term"].lower()

@@ -83,8 +83,9 @@ def _index() -> List[Tuple[re.Pattern, Dict[str, Any], int]]:
 
 
 def glossary_term(question: str) -> Optional[Dict[str, Any]]:
-    """The most specific Glossary term the question names: the longest name or alias found as whole words (a term's own name or acronym before
-    an acronym inside another term's name), the earliest in the question among equals. Pure: tested."""
+    """The Glossary term the question asks about: the one right after its asking words ("What is a REIT ...") before any other; otherwise the
+    most specific it names, the longest name or alias found as whole words (a term's own name or acronym before an acronym inside another
+    term's name), the earliest in the question among equals. Pure: tested."""
     got = _match(question)
     return got[0] if got else None
 
@@ -122,15 +123,21 @@ _OF_NAMED = re.compile(r"^[^?,;]{0,60}?\b(?:of|for|at|in)\s+(?:the\s+)?(?-i:[A-Z
 
 
 def _match(question: str) -> Optional[Tuple[Dict[str, Any], int]]:
+    """The term the question names and where: the one it asks about ("What is a REIT ..., compared with a bank fixed deposit?": REIT, right
+    after the asking words) before any other, however long (the coordinator, 27 Dec 2026, B7's trace); otherwise the longest name, the earliest
+    among equals."""
     q = question or ""
     best: Optional[Tuple[int, int, Dict[str, Any]]] = None
+    asked: Optional[Tuple[int, int, Dict[str, Any]]] = None
     for pat, t, n in _index():
-        if best and n < best[0]:
-            break                                                     # sorted longest first: nothing shorter can win
-        m = pat.search(q)
-        if m and (best is None or m.start() < best[1]):
-            best = (n, m.start(), t)
-    return (best[2], best[1]) if best else None
+        for m in pat.finditer(q):
+            if _MEANING.search(q[:m.start()]) and (asked is None or n > asked[0] or (n == asked[0] and m.start() < asked[1])):
+                asked = (n, m.start(), t)
+            if best is None or n > best[0] or (n == best[0] and m.start() < best[1]):
+                best = (n, m.start(), t)
+            break                                                     # the first place a name is found is where it counts
+    got = asked or best
+    return (got[2], got[1]) if got else None
 
 
 def _clip(text: str, n: int = OPENER_WORDS) -> str:
