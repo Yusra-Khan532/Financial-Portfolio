@@ -14,7 +14,7 @@ from finlit.jobs.signals import BEAT_KEY
 
 # PR #2847 (task #938), the coordinator's point 5: of the newest call transcript of each of the 200 largest companies (by listing_quotes.market_cap),
 # how many fall in "FinLit can't tell from the transcript it holds whose words they are" for a subject: the subject is spoken of, but no checked
-# article point and no sentence that is surely the management's speaks of it. The speaker logic is answersaid.py's at bf9ba3e64 (branch
+# article point and no sentence that is surely the management's speaks of it. The speaker logic is answersaid.py's at 42c317fff (branch
 # claude/a12b-answer-said), copied below unchanged, since the server does not have it yet. Read only, from stored transcripts; no site is asked.
 # Prints counts and symbols only, never a transcript's words; a progress line every 50 companies, and END last. Nothing is written.
 # About 0.35 s a call (0.59 s at most) on ten stored transcripts, so some 70 s for the 200 besides the reads.
@@ -85,6 +85,9 @@ _ASKER = re.compile(r"(?:question|questions) (?:is |comes )?from (?:the line of 
 _LEANS = re.compile(r"^(?:(?:And|But|So),?\s+(?:similarly|likewise|correspondingly|this|that|these|those|it)\b|Also|Similarly|Likewise|Corresponding|Correspondingly|This|That|These|Those|It|They|Here|There|Which|As a result|Hence|Thus)\b", re.I)
 
 
+_LABEL = re.compile(r"^(?:Management|(?:M[rs]s?\.?\s+|Dr\.?\s+)?[A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,3}):\s+")
+
+
 _SENT = re.compile(r"(?<=[.?!])\s+(?=[A-Z\"“(])")
 
 
@@ -123,7 +126,7 @@ _HEADER = re.compile(r"[^.?!]{0,140}?\bPage \d+ of \d+\b\s*", re.I)
 
 
 _BOILER = re.compile(r"\bsafe harbo(?:u)?r\b|\bforward[- ]looking\b|\bladies and gentlemen\b|\bwelcome to\b|\bthank you\b|\bnext question\b|"
-                     r"\bplease go ahead\b|\bline (?:is|has been) (?:open|unmuted)\b|\bjoin(?:ing)? us\b", re.I)
+                     r"\bplease go ahead\b|\bline (?:is|has been) (?:open|unmuted)\b|\bjoin(?:ing)? us\b|\bplease visit\b|\bfor further (?:updates|queries)\b|\bwww\.|@\w+\.\w", re.I)
 
 
 def _flat(t: Any) -> str:
@@ -269,6 +272,7 @@ class _Call:
                     continue
                 page = int(x["page"]) if str(x.get("page") or "").isdigit() else 0
                 full = whole(self.pages, str(x.get("quote") or ""), page)
+                full = _LABEL.sub("", full) if full else full    # the turn's own label ("Management:", "Asha Rao:") is not their words
                 if full:
                     out.append({"point": _flat(x.get("point")), "quote": full, "page": page, "section": sec})
         return out
@@ -281,7 +285,7 @@ class _Call:
         sp = self.speakers
         for n, page in enumerate(self.pages, 1):
             for _, s in _sentences(page):
-                if words.search(s) and 6 <= len(s.split()) <= 80 and not s.rstrip().endswith("?") and not _BOILER.search(s) and not _LEANS.search(s.strip()):
+                if words.search(s) and 6 <= len(s.split()) <= 80 and s.rstrip()[-1:] not in ("?", ",", ";", ":", "-") and not _BOILER.search(s) and not _LEANS.search(s.strip()):
                     who = sp.at(n, s)
                     pos = sp.where(n, s)
                     if who in sp.askers:
@@ -380,4 +384,5 @@ async def m():
 
 
 asyncio.run(m())
+
 
