@@ -14,6 +14,7 @@ from datetime import date
 from typing import Dict, List, Optional
 
 from .normalize.common import parse_date
+from .normalize.sanity import total_only_of
 
 CRITICAL, WARNING = "critical", "warning"
 
@@ -115,7 +116,8 @@ def run(sections: Dict[str, dict], today: Optional[date] = None) -> dict:
 
     # ---- statements present and plausible
     revenue = _latest(pl, "revenue")
-    check("has_revenue", revenue is not None and (revenue > 0 or is_bank), WARNING, "No positive revenue in the latest year.")
+    only = bool(total_only_of(pl)) and revenue is None     # task #944: its total income is known and its revenue is not; that is no company without one
+    check("has_revenue", only or (revenue is not None and (revenue > 0 or is_bank)), WARNING, "No positive revenue in the latest year.")
     profit, income = _latest(pl, "net_profit"), _latest(pl, "total_income")
     if profit is not None and income:
         check("profit_below_income", profit <= income * 1.05 or profit < 0, WARNING,

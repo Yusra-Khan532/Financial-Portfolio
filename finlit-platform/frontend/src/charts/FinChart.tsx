@@ -40,7 +40,9 @@ export function FinChart({ kind, pl, bs, cf, ql }: { kind: FinKind; pl: Table; b
       const t = kind === "pl" ? pl : ql, labels = t.periods, n = labels.length;
       // one value per period even when a line is missing (a row the provider does not report would otherwise draw NaN)
       const rev = labels.map((_, i) => v0(get(t, "revenue")[i])), np = labels.map((_, i) => v0(get(t, "net_profit")[i]));
-      const margins = rev.map((r, i) => (r && Number.isFinite(np[i] / r) ? (np[i] / r) * 100 : 0));
+      // tasks #940 and #944: a period whose revenue is not known (or is nil) has no bar, no margin and a dash, never "0" and "0.0%"
+      const known = labels.map((_, i) => get(t, "revenue")[i] != null);
+      const margin = rev.map((r, i) => (r > 0 && get(t, "net_profit")[i] != null ? (np[i] / r) * 100 : null)), margins = margin.map((m) => m ?? 0);
       const H = Math.max(small ? 320 : 360, fill ?? 0); s.setAttribute("viewBox", `0 0 ${W} ${H}`); s.style.height = H + "px";
       const pl_ = 50, pr = 46, step = (W - pl_ - pr) / n, bw = Math.min(54, step * 0.52), topH = H * 0.44, botT = topH + 40, botH = H - botT - 28;
       const rmx = niceTicks(Math.max(...rev, 1)).top, nmx = niceTicks(Math.max(...np.map(Math.abs), 1)).top, mmx = Math.max(...margins.map(Math.abs), 1) * 1.2;
@@ -55,16 +57,16 @@ export function FinChart({ kind, pl, bs, cf, ql }: { kind: FinKind; pl: Table; b
       let ml = "";
       labels.forEach((lab, i) => {
         const cx = pl_ + step * (i + 0.5), last = i === n - 1, rh = (rev[i] / rmx) * (topH - 20);
-        el("rect", { x: cx - bw / 2, y: topH - rh, width: bw, height: Math.max(0, rh), rx: 6, fill: last ? gGold : gRev }, s);
-        if (!small || last) axisText(cx, topH - rh - 7, nf(rev[i] / ru.div, ru.digits), "middle", last ? css("--gold") : css("--muted"), 600);
+        if (known[i]) el("rect", { x: cx - bw / 2, y: topH - rh, width: bw, height: Math.max(0, rh), rx: 6, fill: last ? gGold : gRev }, s);
+        if (!small || last) axisText(cx, topH - rh - 7, known[i] ? nf(rev[i] / ru.div, ru.digits) : "—", "middle", last ? css("--gold") : css("--muted"), 600);
         const nh = (Math.abs(np[i]) / nmx) * botH;
         el("rect", { x: cx - bw / 2, y: botT + botH - nh, width: bw, height: Math.max(0, nh), rx: 6, fill: np[i] < 0 ? gLoss : last ? gGold : gNp }, s);
-        ml += `${i ? "L" : "M"}${cx},${botT + (1 - Math.max(0, margins[i]) / mmx) * botH}`;
+        if (margin[i] != null) ml += `${i && margin[i - 1] != null ? "L" : "M"}${cx},${botT + (1 - Math.max(0, margins[i]) / mmx) * botH}`;
         axisText(cx, H - 6, lab.replace(/^(\w{3}) 20(\d\d)$/, "$1 $2"), "middle", last ? css("--gold") : css("--faint"), last ? 700 : 400);
       });
-      drawIn(el("path", { d: ml, fill: "none", stroke: css("--c2"), "stroke-width": 2.4, "stroke-linejoin": "round" }, s), first);
-      labels.forEach((_, i) => el("circle", { cx: pl_ + step * (i + 0.5), cy: botT + (1 - Math.max(0, margins[i]) / mmx) * botH, r: 4.5, fill: css("--c2"), stroke: css("--s1"), "stroke-width": 2 }, s));
-      hoverBands(n, pl_, step, H, (i, d) => { line(d, labels[i], "faint"); line(d, `Revenue ₹${cr(rev[i])} Cr`, "", "b"); line(d, `Net profit ₹${num(np[i], 0)} Cr · Margin ${nf(margins[i], 1)}%`, "muted"); });
+      if (ml) drawIn(el("path", { d: ml, fill: "none", stroke: css("--c2"), "stroke-width": 2.4, "stroke-linejoin": "round" }, s), first);
+      labels.forEach((_, i) => margin[i] != null && el("circle", { cx: pl_ + step * (i + 0.5), cy: botT + (1 - Math.max(0, margins[i]) / mmx) * botH, r: 4.5, fill: css("--c2"), stroke: css("--s1"), "stroke-width": 2 }, s));
+      hoverBands(n, pl_, step, H, (i, d) => { line(d, labels[i], "faint"); line(d, known[i] ? `Revenue ₹${cr(rev[i])} Cr` : "Revenue —", "", "b"); line(d, `Net profit ₹${num(np[i], 0)} Cr · Margin ${margin[i] == null ? "—" : nf(margins[i], 1) + "%"}`, "muted"); });
     } else if (kind === "bs") {
       const labels = bs.periods, n = labels.length, H = Math.max(320, fill ?? 0); s.setAttribute("viewBox", `0 0 ${W} ${H}`); s.style.height = H + "px";
       const pl_ = 50, pr = 16, pt = 22, pb = 28, step = (W - pl_ - pr) / n, bw = Math.min(64, step * 0.56);

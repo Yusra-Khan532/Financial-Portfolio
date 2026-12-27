@@ -16,6 +16,7 @@ from .analytics.indicators import ema, rsi
 from . import mailpolicy, member_mail
 from .auth.mailer import Mailer
 from .feed import shown_title
+from .normalize.sanity import total_only_of, with_no_sales
 
 log = logging.getLogger("finlit.alertengine")
 
@@ -64,10 +65,9 @@ METRICS: Dict[str, M] = {
     # task #272: a filing Discover sorts as one of its eight kinds (order win, capacity, ...), for one stock or a whole list (filingalerts.py)
     "discover_filing": dict(label="A filing Discover sorts as…", unit="", live=False, tier="silver", ops=("event",)),
 }
-# the parts of the stored financials and ownership reports the alerts read, cut inside the database (a full report is ~40 KB, this ~1 KB)
-SNAP_SQL = ("SELECT symbol, section, CASE WHEN section = 'financials' THEN jsonb_build_object('quarterly', jsonb_build_object('pl', jsonb_build_object("
-            "'rows', jsonb_build_object('net_profit', j #> '{quarterly,pl,rows,net_profit}', 'revenue', j #> '{quarterly,pl,rows,revenue}'), "
-            "'periods', j #> '{quarterly,pl,periods}', 'periodEnds', j #> '{quarterly,pl,periodEnds}')))::text "
+# the parts of the stored financials and ownership reports the alerts read, cut inside the database (a full report is ~40 KB, this ~2 KB: the
+# whole quarterly table, because whether its first line is a revenue is told by its other lines, task #944)
+SNAP_SQL = ("SELECT symbol, section, CASE WHEN section = 'financials' THEN jsonb_build_object('quarterly', jsonb_build_object('pl', j #> '{quarterly,pl}'))::text "
             "ELSE jsonb_build_object('series', jsonb_build_object('promoters', j #> '{series,promoters}', 'fii', j #> '{series,fii}'))::text END AS body "
             "FROM (SELECT symbol, section, statement, body::jsonb AS j FROM snapshots WHERE symbol = ANY($1::text[]) AND section IN ('financials', 'ownership')) x "
             "ORDER BY (statement = 'consolidated') DESC")
@@ -204,13 +204,15 @@ async def load_values(conn, symbols: List[str], needed: set) -> Dict[str, Dict[s
             except ValueError:
                 continue
             if r["section"] == "financials":
-                rows = ((body.get("quarterly") or {}).get("pl") or {}).get("rows") or {}
+                qpl = with_no_sales((body.get("quarterly") or {}).get("pl") or {})
+                rows = qpl.get("rows") or {}
                 for key, col in (("net_profit", "q_net_profit"), ("revenue", "q_revenue")):
                     vals = [x for x in rows.get(key) or [] if x is not None]
                     out[r["symbol"]][col] = float(vals[-1]) if vals else None
+                if (qpl.get("periods") or [None])[-1] in total_only_of(qpl):     # its revenue is not known: never an older quarter's in its place
+                    out[r["symbol"]]["q_revenue"] = None
                 g = quarter_gap(rows)
                 if g:
-                    qpl = (body.get("quarterly") or {}).get("pl") or {}
                     g["period"] = (qpl.get("periods") or [None])[-1]
                     g["end"] = (qpl.get("periodEnds") or [None])[-1]
                 out[r["symbol"]]["rev_profit_gap"] = g["gap"] if g else None

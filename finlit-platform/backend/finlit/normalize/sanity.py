@@ -364,7 +364,8 @@ def with_no_sales(table: Any) -> Any:
 
 
 def no_sales_section(fin: Dict[str, Any]) -> Dict[str, Any]:
-    """A stored financials section with rule 2b alone on its yearly and quarterly profit and loss."""
+    """A stored financials section with rules 2b and 2c alone on its yearly and quarterly profit and loss: for every reader that takes the stored
+    bytes from the table itself and not through store.get_section (tests/test_total_only_944.py lists them)."""
     return {**fin, **{k: {**fin[k], "pl": with_no_sales(fin[k]["pl"])} for k in ("yearly", "quarterly") if isinstance(fin.get(k), dict) and fin[k].get("pl")}}
 
 

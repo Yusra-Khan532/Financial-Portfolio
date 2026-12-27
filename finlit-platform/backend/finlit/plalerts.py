@@ -13,6 +13,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from .alertengine import deliver, watchlist_symbols
 from .auth.mailer import Mailer
+from .normalize.sanity import no_sales_section
 from .plflags import CASES, pl_flags, period_views, titled
 
 log = logging.getLogger("finlit.plalerts")
@@ -115,7 +116,7 @@ async def auto_pl_flags(pool, mailer: Mailer, site_url: str, today: Optional[dat
                 continue
             seen.add(r["symbol"])
             try:
-                data = json.loads(r["body"])
+                data = no_sales_section(json.loads(r["body"]))     # tasks #940 and #944: these are the stored bytes
                 lend = r["symbol"] in lenders
                 flags[r["symbol"]] = fresh_flags(data, today, lend)
                 views[r["symbol"]] = period_views((data.get("yearly") or {}).get("pl"), (data.get("quarterly") or {}).get("pl"), lend)

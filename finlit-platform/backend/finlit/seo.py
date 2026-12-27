@@ -24,7 +24,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from .screener.catalog import visitor_count
 from .normalize.glossary import TERMS
-from .normalize.sanity import NO_SALES_RATIOS, TOTAL_ONLY, TOTAL_ONLY_RATIOS, unsold_of
+from .normalize.sanity import NO_SALES_RATIOS, TOTAL_ONLY, TOTAL_ONLY_RATIOS, no_sales_section, unsold_of
 from .report_format import day_text
 from . import datastory, seo_md, seo_pages, share_pictures
 from .learn import crawlhtml
@@ -1041,7 +1041,8 @@ def company_facts(sections: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             metrics[m["key"]] = {"v": _num(m["value"]), "p": m.get("period")}
     out["metrics"] = metrics
     fin = sections.get("financials") or {}
-    q = ((fin.get("quarterly") or {}).get("pl") or {}) if isinstance(fin, dict) else {}
+    fin = no_sales_section(fin) if isinstance(fin, dict) else {}     # tasks #940 and #944: the crawler page reads the stored bytes
+    q = (fin.get("quarterly") or {}).get("pl") or {}
     per, rows = q.get("periods") or [], q.get("rows") or {}
     if len(per) >= 5:
         def pair(key: str) -> Optional[List[Optional[float]]]:

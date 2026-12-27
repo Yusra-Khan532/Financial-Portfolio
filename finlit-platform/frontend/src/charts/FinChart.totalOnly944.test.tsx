@@ -1,0 +1,18 @@
+// @vitest-environment jsdom
+import { render } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { FinChart } from "./FinChart";
+
+const t = (revenue: (number | null)[]) => ({ unit: "Cr", period: "yearly", periods: ["FY24", "FY25", "FY26"], periodEnds: [], rows: { revenue, net_profit: [10, 20, 30] } }) as never;
+
+/** Tasks #940 and #944: a period whose revenue is not known is a dash on the chart, never "0" with a margin of "0.0%". */
+describe("the statements chart", () => {
+  const draw = (rev: (number | null)[]) => { const { container } = render(<FinChart kind="pl" pl={t(rev)} bs={t(rev)} cf={t(rev)} ql={t(rev)} />); return container.querySelector("svg")!; };
+  it("draws no bar and no margin for an unknown revenue", () => {
+    const svg = draw([100, null, 200]), full = draw([100, 150, 200]);
+    expect(full.querySelectorAll("circle").length).toBe(3);
+    expect(svg.querySelectorAll("circle").length).toBe(2);
+    expect([...svg.querySelectorAll("text")].map((x) => x.textContent)).toContain("—");
+    expect(full.querySelectorAll("rect").length - svg.querySelectorAll("rect").length).toBe(1);
+  });
+});

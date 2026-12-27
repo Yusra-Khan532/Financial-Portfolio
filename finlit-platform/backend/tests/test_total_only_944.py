@@ -266,3 +266,80 @@ def test_the_profit_and_loss_flags_never_call_a_lenders_total_income_revenue():
     assert plflags.prepare(t, True)["rows"]["revenue"] == [100.0, 150.0]
     known = {**t, "flagged": [{"period": p, "rule": "total_only"} for p in t["periods"]]}
     assert plflags.prepare(known, True)["rows"]["revenue"] == [None, None]
+
+
+# ---------------------------------------------------------------------------------------------- the readers that take the stored bytes themselves
+Q5 = ["Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"]
+E5 = ["2025-09-30", "2025-12-31", "2026-03-31", "2026-06-30", "2026-09-30"]
+
+
+def _late():
+    """Four full quarters and a newest one of the second source, stored before rule 2c: 150 of total income stands as revenue."""
+    return {"period": "quarterly", "periods": Q5, "periodEnds": E5, "rows": {
+        "revenue": [100.0, 101.0, 102.0, 103.0, 150.0], "other_income": [1.0, 1.0, 1.0, 1.0, None], "total_income": [101.0, 102.0, 103.0, 104.0, None],
+        "expenses": [80.0, 80.0, 80.0, 80.0, None], "tax": [5.0, 5.0, 5.0, 5.0, None], "eps": [1.0, 1.0, 1.0, 1.0, None], "net_profit": [10.0, 10.0, 10.0, 10.0, 12.0]}}
+
+
+class _Rows:
+    def __init__(self, *answers):
+        self.answers = list(answers)
+
+    async def fetch(self, *_a):
+        return self.answers.pop(0)
+
+
+async def test_an_alert_never_fires_on_a_total_income_nor_on_an_older_quarters_revenue():
+    import json
+    from finlit import alertengine
+    row = {"symbol": "X", "section": "financials", "body": json.dumps({"quarterly": {"pl": _late()}})}
+    got = (await alertengine.load_values(_Rows([row]), ["X"], {"q_revenue", "q_net_profit", "rev_profit_gap"}))["X"]
+    assert got["q_revenue"] is None and got["rev_profit_gap"] is None and got["q_net_profit"] == 12.0
+
+
+async def test_the_members_question_on_sales_is_told_what_is_known():
+    from finlit.ask import myexposure
+    rep = [{"symbol": "X", "statement": "consolidated", "generated_at": None, "qpl": _late(), "unit": "Cr"}]
+    got = (await myexposure.quarter_facts(_Rows(rep, []), ["X"], "revenue"))["X"]
+    assert got["status"] == "no_data" and got["why"].startswith("Sep 2026: total income was ₹150") and "latest" not in got
+    assert (await myexposure.quarter_facts(_Rows(rep, []), ["X"], "net_profit"))["X"]["quarterEnd"] == "2026-09-30"
+
+
+def test_the_portfolio_page_gives_the_reason_and_the_total_income():
+    from finlit import portfolio_overview as po
+    t = _late()
+    sliced = {"periods": t["periods"], "ends": t["periodEnds"], "flagged": None, "rows": {k: t["rows"].get(k) for k in po.PL_ROWS}}
+    got = po._statement(sliced, False)
+    assert got["revenue"]["value"] is None and "total income was ₹150" in got["revenue"]["why"] and got["net_profit"]["value"] == 12.0
+
+
+def test_the_crawler_page_the_glossary_and_the_quality_check_read_the_rule_too():
+    from finlit import glossary_examples, quality, seo
+    fin = {"quarterly": {"pl": _late()}, "yearly": {}}
+    q = seo.company_facts({"summary": {"profile": {"name": "X Ltd"}}, "financials": fin})["quarter"]
+    assert q["revenue"][0] is None and q["noSales"] == {"income": 150.0, "only": True}
+    y = {"periods": ["FY26"], "periodEnds": ["2026-03-31"], "rows": {"revenue": [9.0], "net_profit": [1.0]}}
+    assert glossary_examples.Co("X", "X", "S", "consolidated", {}, {"yearly": {"pl": y}}).row("pl", "revenue") is None
+    assert quality.total_only_of(sanity.with_no_sales(y))
+
+
+READS_STORED_BYTES = {     # file -> how it applies rules 2b and 2c, or why it needs none
+    "alertengine.py": "with_no_sales", "plalerts.py": "no_sales_section", "portfolio_overview.py": "with_no_sales", "glossary_examples.py": "no_sales_section",
+    "forecast/job.py": "no_sales_section", "ask/promises.py": "no_sales_section", "ask/myexposure.py": "with_no_sales", "results.py": "guard_quarterly_pl",
+    "learn/nightfacts.py": "guard_quarterly_pl", "learn/figures.py": "guard_quarterly_pl",
+    "store.py": "guard_body",                                    # get_section
+    "nosales_queue.py": "total_only_columns", "second_income_proof.py": None,   # they look for these very rows
+    "integrity.py": None,          # the sums inside one year: a year without expenses is "not checked"
+    "sharecheck.py": None, "jobs/canary.py": None, "repeps/service.py": None,     # share counts and EPS only
+    "worker.py": None, "ask/kpis.py": None, "ingest_status.py": None, "stored_coverage.py": None}     # which reports are there, not their figures
+
+
+def test_every_reader_of_the_stored_financials_is_known_and_applies_the_rule():
+    """A new file that reads the stored financials itself must be added here with what it does, so none calls a total income revenue."""
+    import re
+    from pathlib import Path
+    root = Path(sanity.__file__).resolve().parents[1]
+    found = {str(p.relative_to(root)): p.read_text(encoding="utf-8") for p in root.rglob("*.py")}
+    readers = {k for k, s in found.items() if "FROM snapshots" in s and "'financials'" in s}
+    assert readers == set(READS_STORED_BYTES)
+    for k, how in READS_STORED_BYTES.items():
+        assert how is None or re.search(rf"\b{how}\b", found[k]), k
