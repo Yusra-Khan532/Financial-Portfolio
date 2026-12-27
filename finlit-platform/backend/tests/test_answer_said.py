@@ -225,7 +225,7 @@ def test_line_one_says_first_when_the_call_gives_no_amount_or_no_figure():
     w = who()
     w["call"] = {**w["call"], "article": {}, "pages": pages}
     lead = blocks(S.company(w, "What is Kappa's capex plan and how is it funded?"), "verdict")[0]["text"]
-    assert "gave no amount for its capex plan" in lead
+    assert "gave no figure for its capex plan" in lead
     bank = PAGES[:2] + ["Vikram Sen: The credit cost will stay within our comfort range as the book seasons over the coming quarters."]
     w["call"] = {**w["call"], "pages": bank}
     assert "gave no credit-cost figure" in blocks(S.company(w, "What is Kappa's management guiding on credit cost?"), "verdict")[0]["text"]
@@ -317,3 +317,86 @@ async def test_build_reads_the_company_through_the_readers_own_one_so_the_plans_
     monkeypatch.setattr(A, "_read", site)
     doc = await S.build(None, None, "KAPPA", "What did management say about demand on the last earnings call?", ("free",), one)
     assert read == ["KAPPA"] and doc["type"] == "management"
+
+
+def _call(pages, sections=None):
+    w = who()
+    w["call"] = {**w["call"], "article": {"sections": sections or {}}, "pages": PAGES[:2] + pages}
+    return w
+
+
+def test_rule1_line_one_carries_the_figure_asked_for_and_never_says_less_than_its_first_quote():
+    q = "What did Kappa's management say about credit cost on the last call?"
+    said = "Vikram Sen: Credit costs came in at 52 basis points for the quarter on the whole book."
+    with_fig = S.company(_call([said], {"guidance": [{"point": "Credit costs were 52 basis points", "page": 3, "quote": said[12:]}]}), q)
+    assert D.validate(with_fig) == [] and "52 basis points" in D.to_text(with_fig).split("\n")[0]
+    bare = S.company(_call([said], {"guidance": [{"point": "Credit costs were contained", "page": 3, "quote": said[12:]}]}), q)
+    v = blocks(bare, "verdict")[0]
+    assert D.validate(bare) == [] and "52 basis points" in v["text"] and v["quoted"]["text"] == blocks(bare, "quote")[0]["items"][0]["text"]
+
+
+def test_rule2_a_two_part_question_gets_both_parts_or_says_which_the_call_did_not_give():
+    q = "What is Kappa's capex plan and how is it funded?"
+    none = S.company(_call(["Vikram Sen: We are adding new capacity with a second packing line at the Pune plant this year."]), q)
+    assert "gave no figure for its capex plan, and didn't say how it's funded" in blocks(none, "verdict")[0]["text"]
+    amount = "Vikram Sen: The new plant will cost Rs 400 crore and should start in Q3 FY28."
+    unfunded = S.company(_call([amount], {"capex": [{"point": "The new plant will cost Rs 400 crore", "page": 3, "quote": amount[12:]}]}), q)
+    assert "didn't say how its capex plan is funded; it said that the new plant will cost" in blocks(unfunded, "verdict")[0]["text"]
+    funds = "Asha Rao: The whole plant will be paid for from internal accruals, with no new debt at all."
+    both = S.company(_call([amount + " " + funds], {"capex": [{"point": "The new plant will cost Rs 400 crore", "page": 3, "quote": amount[12:]},
+                                                             {"point": "It is to be paid for from internal accruals, with no new debt", "page": 3, "quote": funds[10:]}]}), q)
+    lead = blocks(both, "verdict")[0]["text"]
+    assert D.validate(both) == [] and "didn't say" not in lead and "internal accruals" in lead and "{" in lead      # the amount a cell
+
+
+def test_rule3_reported_is_not_guided():
+    said = "Vikram Sen: Credit costs were low at 48 basis points in the quarter across the book."
+    doc = S.company(_call([said], {"guidance": [{"point": "Credit costs were low at 48 basis points", "page": 3, "quote": said[12:]}]}),
+                    "What is Kappa's management guiding on credit cost?")
+    assert blocks(doc, "verdict")[0]["text"].startswith("On the call of 28 Oct 2026 (Q2 FY27), Kappa's chief financial officer gave no guidance on credit cost; it said that credit costs were low at")
+    ahead = said + " We expect credit costs to stay within that range through the next year."
+    doc = S.company(_call([ahead], {"guidance": [{"point": "Credit costs were low at 48 basis points", "page": 3, "quote": said[12:]}]}),
+                    "What is Kappa's management guiding on credit cost?")
+    assert "gave no guidance" not in blocks(doc, "verdict")[0]["text"]
+
+
+def test_rule4_a_quote_is_on_the_subject_and_stands_alone():
+    assert not S.on_subject("capex", "We are also investing in our brand and in customer acquisition this year.")
+    assert S.on_subject("capex", "We are investing in a new plant and more capacity at the Nashik site.")
+    assert S.leans("We are seeing better across most of these portfolios on the slippages, so it's not mix.")
+    assert not S.leans("Demand in rural markets was firm, and these markets will grow again next year.")
+
+
+def test_rule5_one_products_share_is_never_told_as_the_companys():
+    said = "Asha Rao: How much market share we can get for the new molecule is linked with the final clinical outcome we will get."
+    doc = S.company(_call([said]), "Is Kappa gaining or losing market share?")
+    assert blocks(doc, "verdict")[0]["text"] == "On the call of 28 Oct 2026 (Q2 FY27), Kappa's management gave no figure for its market share."
+    assert not blocks(doc, "quote")
+
+
+def test_rule6_a_point_below_never_only_points_at_a_page_nor_repeats_a_quote():
+    for q in ("What did management say about demand on the last earnings call?", "What is Kappa's capex plan and how is it funded?"):
+        doc = S.company(who(), q)
+        shown = {i["text"] for b in blocks(doc, "quote") for i in b["items"]}
+        for b in blocks(doc, "points"):
+            for p in b["items"]:
+                assert "its page is in the source" not in p["meaning"] and not any(t in p["meaning"] for t in shown)
+
+
+def test_rule7_pdf_spacing_is_mended_by_moving_spaces_only():
+    vocab = S.vocabulary("the the the both both we we we into in in to to to broad-based results")
+    for raw, good in (("Against this, th e market grew", "Against this, the market grew"), ("Overall , the price held", "Overall, the price held"),
+                      ("growth is 2% YoY .in constant currency", "growth is 2% YoY. in constant currency"), ("w e saw b oth", "we saw both"),
+                      ("we went in to the market", "we went in to the market")):          # "in" and "to" both stand as words: never joined
+        out = S.mend(raw, vocab)
+        assert out == good and out.replace(" ", "") == raw.replace(" ", "")
+
+
+def test_rule8_a_part_too_long_is_shortened_at_a_clause_not_dropped():
+    assert S._fit("The prepaid price change has played out, and the company is now looking at all the other levers it has for growth", 9) == "The prepaid price change has played out."
+    long = ("Vikram Sen: The price increase taken across the whole portfolio in the second quarter has fully played out in the market, "
+            "and we are now looking at all the other levers for steady growth over the coming quarters.")
+    doc = S.company(_call([long], {"margins": [{"point": "The price increase taken across the portfolio in the second quarter has fully played out, and the company is now looking at all the other levers for steady growth", "page": 3, "quote": long[12:]}]}),
+                    "Is Kappa's growth coming from volume or price?")
+    lead = blocks(doc, "verdict")[0]["text"]
+    assert "gave no split between volume and price; it said that the price increase" in lead and D.words_in(lead, doc["cells"]) <= 45
