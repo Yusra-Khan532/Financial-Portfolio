@@ -103,8 +103,10 @@ async def test_never_ahead_of_a_job_in_its_deadline_hours():
 
 
 @pytest.mark.asyncio
-async def test_the_reason_while_a_late_job_keeps_the_turn():
-    """A late bulk job waits for the bulk lane (a long bulk run holds it): deep-auto does not take the memory turn from it, and says why."""
+async def test_a_late_job_waiting_for_the_bulk_lane_does_not_keep_the_turn():
+    """A late bulk job waits for the bulk LANE (a long bulk run holds it), not for memory: it loses nothing when deep-auto, a light job that never
+    needs the bulk lane, takes the memory turn, so deep-auto takes it (27 Dec 2026, the coordinator: the lane can be held all of 23:00 to 01:00).
+    Changed from this PR's own first version, which let such a job keep the turn."""
     running = bulk("long-bulk", 5, weight_mb=0, max_runtime_min=120, interval_min=7 * 24 * 60)        # fits: its weight plus the bulk reserve
     late = bulk("late-bulk", 50, weight_mb=0, max_runtime_min=30, interval_min=60, sla=Sla("hours", 2))
     sup, clock = make([_deep(), running, late], now=SAT_23.astimezone(timezone.utc) - timedelta(minutes=12), free=300)
@@ -126,7 +128,27 @@ async def test_the_reason_while_a_late_job_keeps_the_turn():
     states = await sup.state.load_all()
     assert states["late-bulk"].state == "waiting" and "bulk jobs run one at a time" in states["late-bulk"].state_reason
     reason = states["deep-auto"].state_reason
-    assert "its weekly window is open, but late-bulk" in reason and "keeps the turn" in reason, reason
+    assert "keeps the turn" not in reason and "runs alone" in reason, reason               # it holds the memory turn itself
+    assert sup.jobs["deep-auto"].cls == "light"                                        # it never needs the bulk lane
+
+
+@pytest.mark.asyncio
+async def test_the_reason_while_a_late_job_waiting_for_memory_keeps_the_turn():
+    """A late light job that could start but for memory keeps the turn: deep-auto waits and says why."""
+    late = light("late-light", 20, weight_mb=150, max_runtime_min=10, interval_min=60, sla=Sla("hours", 2))
+    sup, clock = make([_deep(), late], now=SAT_23.astimezone(timezone.utc), free=100)
+    clock.advance(seconds=600)
+    await sup.state.ensure(sup.jobs, clock.now())
+    await _best_300(sup, clock)
+    s = (await sup.state.load_all())["late-light"]
+    s.last_success_at = s.last_attempt_at = clock.now() - timedelta(hours=5)
+    s.last_status = "ok"
+    await sup.state.save(s)
+    await sup.step()
+    states = await sup.state.load_all()
+    assert states["late-light"].state_reason.startswith("waiting for memory")
+    reason = states["deep-auto"].state_reason
+    assert "its weekly window is open, but late-light" in reason and "keeps the turn" in reason, reason
 
 
 @pytest.mark.asyncio

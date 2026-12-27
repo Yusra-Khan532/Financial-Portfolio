@@ -484,7 +484,7 @@ class Supervisor:
             # 27 Dec 2026 (#899): its one weekly chance (TimeRule.weekly_chance), never ahead of a late job or one in its deadline hours
             weekly = job.name in plan.weekly and not raised
             if weekly:
-                ahead = [n for n in plan.weekly_ahead if n != job.name and n not in self.running]
+                ahead = [n for n in plan.weekly_ahead if n != job.name and n not in self.running and self._only_memory_stops(n, plan)]
                 if ahead:
                     self._alone_since.pop(job.name, None)
                     return (f"waiting for memory: {int(avail)} MB free, needs about {need} MB; its weekly window is open, but {', '.join(ahead)} "
@@ -726,6 +726,27 @@ class Supervisor:
             if name in plan.late_due and why.startswith("waiting for memory"):
                 return name
         return None
+
+    def _only_memory_stops(self, name: str, plan: Plan) -> bool:
+        """For deep-auto's weekly turn (#899, the coordinator): True when the job `name` could start now but for memory. Looked at this tick: its
+        reason is "waiting for memory" (as _late_waiting tests). Not looked at yet: its lane (bulk, audit, light places, its group) is free; a
+        prerequisite is already left out (plan.weekly_ahead), and a window, retry time, hold or switch makes its verdict not due. A late job
+        waiting for a lane loses nothing when a light job takes the memory turn, so it does not keep it."""
+        if name in self.running or any(j.name == name for j in plan.start):
+            return False
+        if name in plan.blocked:
+            return plan.blocked[name].startswith("waiting for memory")
+        job = self.jobs[name]
+        busy = [r.job for r in self.running.values()] + list(plan.start)
+        if job.cls == "bulk" and sum(1 for j in busy if j.cls == "bulk") >= self.cfg.bulk_concurrency:
+            return False
+        if job.cls == "audit" and sum(1 for j in busy if j.cls == "audit") >= self.cfg.audit_cap:
+            return False
+        if job.cls == "light" and sum(1 for j in busy if j.cls == "light") >= self.cfg.light_cap:
+            return False
+        if job.group and any(j.group == job.group and j.name != name for j in busy):
+            return False
+        return True
 
     def _late_memory_wait(self, plan: Plan, now: datetime) -> Optional[str]:
         """The first job with a time promise, past it, that is waiting for memory now (None if there is none)."""
