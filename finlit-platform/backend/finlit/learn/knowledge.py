@@ -106,7 +106,8 @@ OTHER_SITES = re.compile(r"multibagg|\bvalue ?research\b|\bmorningstar\b|\bmoney
                          r"\bet ?money\b|\btickertape\b|\btrendlyne\b", re.I)
 # sites closed to FinLit's fetching (finlit-platform/CLAUDE.md): they refuse automated clients, so no document may rest on them, whether a page
 # once loaded or not (coordinator, 24 Dec 2026: NSE; BSE, CRISIL and NITI Aayog before it)
-CLOSED_HOSTS = ("nseindia.com", "bseindia.com", "bse.com", "crisil.com", "niti.gov.in")  # each with its subdomains (nsearchives.nseindia.com)
+CLOSED_HOSTS = ("nseindia.com", "bseindia.com", "bse.com", "crisil.com", "niti.gov.in")  # the owner's list, always closed, with subdomains
+CLOSED = DATA / "knowledge_closed_hosts.csv"  # every host closed to FinLit's fetching, and the sources that stand on one (27 Dec 2026)
 NUM = re.compile(r"(?<![\w.])[−\-+]?(?:₹\s?)?\d[\d,]*(?:\.\d+)?(?:\s?(?:%|×|x\b|Cr\b|crore|lakh|bn|billion|mn|million|pp|points?|bps))?")
 YEAR = re.compile(r"^(?:18|19|20)\d\d$")
 DATE_RX = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -135,6 +136,33 @@ def instruments(path: Optional[Path] = None) -> Dict[str, Dict[str, str]]:
         return {}
     with p.open(newline="", encoding="utf-8") as fh:
         return {instrument_key(r["url"]): r for r in csv.DictReader(fh)}
+
+
+def closed_hosts(path: Optional[Path] = None) -> Tuple[Tuple[str, ...], Dict[str, str]]:
+    """The closed-host list (data/knowledge_closed_hosts.csv): the hosts, each with its subdomains (the owner's list always among them), and
+    the standing sources, address prefix -> reason: read openly before the host closed, or allowed by a ruling (eCFR's API)."""
+    p = path or CLOSED
+    hosts, standing = list(CLOSED_HOSTS), {}
+    if p.exists():
+        with p.open(newline="", encoding="utf-8") as fh:
+            for r in csv.DictReader(line for line in fh if not line.startswith("#")):
+                v = (r.get("value") or "").strip()
+                if r.get("kind") == "host" and v:
+                    hosts.append(v.lower())
+                elif r.get("kind") == "standing" and v:
+                    standing[v] = (r.get("why") or "").strip()
+    return tuple(dict.fromkeys(hosts)), standing
+
+
+def closed_site_faults(raw: str, path: Optional[Path] = None) -> List[str]:
+    """Every address in a document on a closed host fails, unless it is a standing source (its prefix and reason in the list)."""
+    hosts, standing = closed_hosts(path)
+    err = []
+    for u in dict.fromkeys(re.findall(r"https?://[^\s\"'<>\\]+", raw)):
+        host = (urlsplit(u).hostname or "").lower()
+        if any(host == h or host.endswith("." + h) for h in hosts) and not any(u.startswith(k) for k in standing):
+            err.append(f"closed_site: rests on or links a site closed to FinLit's fetching: {u}")
+    return err
 
 
 def _cites_now(r: Dict[str, Any], row: Dict[str, str]) -> bool:
@@ -808,10 +836,7 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
         err.append(f'provider: names an AI model or its maker: "{m.group(0)}"')
     for m in OTHER_SITES.finditer(raw):
         err.append(f'other_site: names another investing site: "{m.group(0)}"')
-    for u in re.findall(r"https?://[^\s\"'<>]+", raw):
-        host = (urlsplit(u).hostname or "").lower()
-        if any(host == h or host.endswith("." + h) for h in CLOSED_HOSTS):
-            err.append(f"closed_site: rests on or links a site closed to FinLit's fetching: {u}")
+    err += closed_site_faults(raw)
 
     # sources: each dated (published and read), each used
     srcs = {s.get("id"): s for s in doc.get("sources") or []}

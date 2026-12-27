@@ -286,6 +286,31 @@ def test_a_source_or_link_on_a_closed_site_fails():
         assert not errors_with(d, "closed_site"), url
 
 
+def test_the_closed_host_list_fails_every_closed_host_but_a_standing_source(tmp_path):
+    """One list of closed hosts (data/knowledge_closed_hosts.csv, the coordinator, 27 Dec 2026): a source on any of them fails the audit,
+    subdomains included, unless the list marks that address as standing with its reason (read openly before the host closed, or a ruling)."""
+    hosts, standing = knowledge.closed_hosts()
+    for h in ("pib.gov.in", "imf.org", "indiaratings.co.in", "eur-lex.europa.eu", "bbhub.io", "nseindia.com"):
+        assert h in hosts, h
+    assert standing and all(len(why) >= 20 for why in standing.values())
+    for url in ("https://www.pib.gov.in/PressReleasePage.aspx?PRID=1", "https://static.pib.gov.in/WriteReadData/x.pdf",
+                "https://www.imf.org/en/Publications/WEO", "https://data.imf.org/x", "https://www.ecfr.gov/current/title-17"):
+        d = good()
+        d["sources"][0]["url"] = url
+        assert errors_with(d, "closed_site"), url
+    for url in ("https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-17.xml?part=270",
+                "https://data.imf.org/en/news/imf%20data%20brief%20december%2021", "https://www.rbi.org.in/x?ref=pib.gov.in"):
+        d = good()
+        d["sources"][0]["url"] = url
+        assert not errors_with(d, "closed_site"), url
+    p = tmp_path / "closed.csv"
+    p.write_text("# a note\nkind,value,closed_on,why\nhost,example.org,2026-12-27,a refusal on record\n"
+                 "standing,https://example.org/kept.pdf,2026-12-27,read openly before the refusal\n", encoding="utf-8")
+    assert knowledge.closed_site_faults('"https://www.example.org/a.pdf"', p)
+    assert not knowledge.closed_site_faults('"https://example.org/kept.pdf"', p)
+    assert knowledge.closed_site_faults('"https://www.nseindia.com/x"', p)  # the owner's list holds without the file
+
+
 def test_an_empty_announced_list_is_stated_on_the_page():
     d = good()
     d["announced_changes"] = []
