@@ -181,6 +181,20 @@ def _settle(q: str, t: Dict[str, Any], at: int, written: str) -> Optional[Tuple[
     return (named, at) if named else None
 
 
+# OWN-AI (the coordinator's C3, 27 Dec 2026, ESG-05): a Glossary entry that describes one of FinLit's own features ("Red flags: FinLit screener
+# filters for warning signs ...", "Company size", "Stock stages") is not the general idea its plain name also means: "What governance red
+# flags matter most for Indian companies?" is not asking about the screener's filters. Such an entry is found in passing only when the
+# question names FinLit or its screener, or the entry's own name carries FinLit; asked whole ("What is the Mutual Fund Score?") it stays.
+_FINLIT = re.compile(r"\bfinlit\b|\bscreener\b", re.I)
+
+
+def _feature_elsewhere(t: Dict[str, Any], question: str) -> bool:
+    """A FinLit-feature entry (its meaning opens with FinLit) named in a question that does not name FinLit or its screener. Pure: tested."""
+    meaning = str(t.get("meaning") or "").lstrip()
+    name = str(t.get("term") or "")
+    return meaning.startswith("FinLit") and "finlit" not in name.lower() and not _FINLIT.search(question or "")
+
+
 def _match(question: str) -> Optional[Tuple[Dict[str, Any], int]]:
     """The term the question names and where (the coordinator, 27 Dec 2026):
     - the term straight after its asking words wins over a longer one later ("What is a REIT ..., compared with a bank fixed deposit?"), but
@@ -195,6 +209,8 @@ def _match(question: str) -> Optional[Tuple[Dict[str, Any], int]]:
     found: List[Tuple[int, int, Dict[str, Any], int]] = []            # (start, rank, term, end): each name where first found, none overlapping
     for pat, t, n in _index():
         m = pat.search(q)
+        if m and _feature_elsewhere(t, q):
+            continue
         if m and not any(m.start() < f[3] and f[0] < m.end() for f in found):
             found.append((m.start(), n, t, m.end()))
     found.sort(key=lambda f: f[0])
@@ -273,13 +289,55 @@ def _clip(text: str, n: int = OPENER_WORDS) -> str:
     return " ".join(words[:n]) + ("…" if len(words) > n else "")
 
 
+# OWN-AI (the coordinator's C3, 27 Dec 2026, PEQ-12): "What are IRR, TVPI, DPI and PME, and why can IRR mislead?" asks for several terms;
+# each held one is given in the question's order, up to LIST_TERMS, and those the Glossary does not hold are named.
+LIST_TERMS = 4
+_LIST_END = re.compile(r"[?;:]|,\s*(?:and\s+|but\s+)?(?=(?:how|what|why|which|when|where|who|is|are|does|do|can|should)\b)|"
+                       r"\s(?:and|or)\s+(?=(?:how|what|why|which|when|where|who|is|are|does|do|can|should)\b)", re.I)
+
+
+def asked_list(question: str) -> List[str]:
+    """The items of a list the question asks about ("What are IRR, TVPI, DPI and PME, ..." -> IRR, TVPI, DPI, PME); [] for one item. Pure:
+    tested."""
+    q = question or ""
+    w = _WHAT.search(q)
+    if not w:
+        return []
+    end = _LIST_END.search(q, w.end())
+    part = q[w.end():end.start() if end else len(q)]
+    items = [x.strip(" '\"") for x in re.split(r",\s*(?:and\s+|or\s+)?|\s+(?:and|or)\s+", part)]
+    items = [re.sub(r"^(?:an?|the)\s+", "", x, flags=re.I) for x in items if x]
+    return items if len(items) >= 2 and all(0 < len(x.split()) <= 5 for x in items) else []
+
+
+def _meaning_line(t: Dict[str, Any]) -> str:
+    return f"- {t['term']}: {_clip(t['meaning'])} (FinLit Glossary: {t['term']}, finlitventures.com/glossary/{t.get('id')})"
+
+
 def have_opener(question: str) -> Optional[str]:
-    """The line a have-reply opens with: the Glossary's own meaning of the term the question names, cited. None with no term, no meaning, or
-    a line that would read as advice. Pure: tested."""
+    """The line a have-reply opens with: the Glossary's own meaning of the term the question names, cited; for a list of terms, each held one
+    in the question's order (up to LIST_TERMS) and a line naming those not held. None with no term, no meaning, or a line that would read as
+    advice. Pure: tested."""
+    items = asked_list(question)
+    if items:
+        held, missing = [], []
+        for x in items[:LIST_TERMS]:
+            # a noun the list shares rides on its last item ("large cap, mid cap and small cap funds"): the item without it is tried too
+            t = _whole_name(x) or (_whole_name(x.rsplit(" ", 1)[0]) if " " in x else None)
+            if t and str(t.get("meaning") or "").strip() and not _feature_elsewhere(t, question) and t not in held:
+                held.append(t)
+            elif not t:
+                missing.append(x)
+        if held:
+            lines = [_meaning_line(t) for t in held]
+            if missing:
+                lines.append(f"- FinLit's Glossary holds no entry for {', '.join(missing[:-1]) + ' or ' if len(missing) > 1 else ''}{missing[-1]} yet.")
+            lines = [x for x in lines if not reads_like_advice(x)]
+            return "\n".join(lines) if lines else None
     t = glossary_term(question)
     if not t or not str(t.get("meaning") or "").strip():
         return None
-    line = f"- {t['term']}: {_clip(t['meaning'])} (FinLit Glossary: {t['term']}, finlitventures.com/glossary/{t.get('id')})"
+    line = _meaning_line(t)
     return None if reads_like_advice(line) else line
 
 
