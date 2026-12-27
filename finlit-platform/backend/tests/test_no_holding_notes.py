@@ -71,7 +71,7 @@ def test_a_pack_with_nothing_for_meaning_or_context_prints_neither_heading():
 async def test_the_honest_does_not_hold_line_is_the_one_exception(monkeypatch):
     monkeypatch.delenv(explain.ENV, raising=False)
     got = await ladder.no_model(LearnGW([]), "What is the implied volatility of Vega Foods options before results?", intro=ladder.DATA_INTRO_NO_MODEL)
-    assert got["rung"] == "have" and "does not hold" in got["text"]
+    assert got["rung"] == "have" and "doesn't hold" in got["text"]   # the coordinator (27 Dec 2026): one honest sentence on every path, "FinLit doesn't hold …"; the check stays
     clean(got["text"])
 
 
