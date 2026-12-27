@@ -69,7 +69,7 @@ def show(value: Any, unit: str, signed: bool = False, loss: bool = False) -> str
         n = n.removesuffix(".0")
     zero = not re.search(r"[1-9]", n)
     body = {"inr_cr": f"{RUPEE}{n} crore", "inr": f"{RUPEE}{n}", "pct": f"{n}%", "pct2": f"{n}%", "pp": f"{n} percentage points", "pp2": f"{n} percentage points", "pts2": n, "x": f"{n} times",
-            "count": n, "days": f"{n} days"}[unit]
+            "count": n, "days": "1 day" if n == "1" else f"{n} days"}[unit]
     if zero:
         return "nil" if unit == "inr_cr" else body
     if loss and v < 0:
