@@ -146,9 +146,37 @@ def _jumpy():
                        {"key": "dii", "label": "Domestic institutions (DII)", "value": 41.78, "change1yPts": -3.28}]}
 
 
+def _series(fii, dii, public):
+    return {"periods": ["Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "asOf": "Sep 2026", "comparedWith": "Sep 2025",
+            "series": {"fii": fii, "dii": dii, "public": public},
+            "latest": [{"key": "fii", "label": "Foreign institutions (FII)", "value": fii[-1], "change1yPts": round(fii[-1] - fii[0], 2)},
+                       {"key": "dii", "label": "Domestic institutions (DII)", "value": dii[-1], "change1yPts": round(dii[-1] - dii[0], 2)}]}
+
+
 def test_a_quarter_where_holders_moved_between_heads_is_not_like_for_like():
-    assert GH.head_change(_jumpy()) == ("Mar 2026", -9.38, 16.22)
+    # the coordinator's read of #2784 (point 1): only when the heads moving the other way moved by a like amount in the same quarter, and both
+    # came back within 3 points the next quarter. ICICI: retail and others +16.22 against institutions -16.16, back by 1.48 and 1.53.
+    got = GH.head_change(_jumpy())
+    assert got == {"kind": "heads", "quarter": "Mar 2026", "head": "retail and others", "step": 16.22, "others": "institutions", "back": -16.16}
     assert GH.head_change(OWN["HDFCBANK"]) is None
+
+
+def test_a_one_way_block_sale_is_a_real_move():
+    sale = _series([30.0, 30.2, 24.0, 24.1, 24.3], [40.0, 40.1, 40.3, 40.2, 40.4], [30.0, 29.7, 35.7, 35.7, 35.3])     # 6 points out, never back
+    assert GH.head_change(sale) is None
+
+
+def test_a_jump_in_the_latest_quarter_cannot_be_called_reversed():
+    late = _series([30.0, 30.2, 30.1, 30.3, 23.9], [40.0, 40.1, 40.3, 40.2, 40.4], [30.0, 29.7, 29.6, 29.5, 35.7])
+    assert GH.head_change(late) == {"kind": "latest", "quarter": "Sep 2026", "head": "foreign institutions", "step": -6.4}
+
+
+async def test_the_latest_quarters_large_step_is_said_in_its_row_and_counted():
+    late = _series([30.0, 30.2, 30.1, 30.3, 23.9], [40.0, 40.1, 40.3, 40.2, 40.4], [30.0, 29.7, 29.6, 29.5, 35.7])
+    c = await GH.group_holders_card(_gw(dict(OWN, AXISBANK=late)), Conn(), Q21)
+    axis = next(l for l in c["text"].splitlines() if l.startswith("| Axis Bank Ltd"))
+    assert axis == "| Axis Bank Ltd | 23.90% | down 6.10 pts; a large step in the latest quarter: 6.40 points | 40.40% | up 0.40 pts |"
+    assert "like for like" not in c["text"]                                                     # counted as the real move it may be
 
 
 async def test_a_company_whose_heads_changed_is_shown_but_its_year_is_not_counted():
@@ -157,8 +185,8 @@ async def test_a_company_whose_heads_changed_is_shown_but_its_year_is_not_counte
     lines = c["text"].splitlines()
     icici = next(l for l in lines if l.startswith("| ICICI Bank Ltd"))
     assert icici == "| ICICI Bank Ltd | 50.44% | not like for like | 41.78% | not like for like |"
-    assert ("- ICICI Bank Ltd: in Mar 2026 its shareholding pattern moved holders between heads for one quarter (foreign institutions down 9.38 "
-            "points, retail and others up 16.22, reversed the next quarter), so its change in the year is not like for like. "
+    assert ("- ICICI Bank Ltd: in Mar 2026 its shareholding pattern moved holders between heads for one quarter (retail and others up 16.22 "
+            "points, institutions down 16.16, both back within 3 points the next quarter), so its change in the year is not like for like. "
             "[FinLit shareholding pattern]") in lines
     assert "fell in two of the four like for like, rose in one and was unchanged in one" in c["text"]          # HDFC, SBI down, Kotak unchanged, Axis up: ICICI not counted
 

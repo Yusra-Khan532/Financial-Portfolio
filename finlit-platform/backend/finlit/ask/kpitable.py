@@ -636,14 +636,11 @@ async def largest_card(conn: Any, question: str) -> Optional[Dict[str, Any]]:
     day = KC._when(when.date().isoformat() if hasattr(when, "date") else when) if when else ""
     head = ["Company", "Market value"]
     for m in mids:
-        head += ([f"Net profit, {quarter_label(latest) if latest else 'latest quarter'} {RESULTS_SRC}", "Change on a year earlier"]
-                 if m == "net_profit" else [MEASURE_HEAD[m]])
-    every = [{"net_profit": "Net profit", "roe": "ROE"}[m] for m in mids]
-    names = (", ".join(every[:-1]) + f" and {every[-1]}") if len(every) > 1 else every[0]
+        head += ["Net profit", "Change on a year"] if m == "net_profit" else ["ROE"]
     level_word = "basic industry" if level == "basic_industry" else "industry"
-    lines = [f"{names} of the {len(top)} largest {label} (NSE {level_word}: {nse}) by market value (FinLit's nightly listing quotes"
-             + (f", {day}" if day else "") + "), from each one's FinLit company report:",
-             "| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+    # the answer first (the coordinator's read of #2784, point 5), as light_table opens; the caption goes under the table
+    one = first_line([{"symbol": s, "name": name_of.get(s) or s} for s in top], measures, mids, label, True, latest)
+    lines = ([one] if one else []) + ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for s in top:
         m = measures.get(s) or {}
         cells = [str(name_of.get(s) or s), _cap_text(caps[s][0])]
@@ -657,6 +654,10 @@ async def largest_card(conn: Any, question: str) -> Optional[Dict[str, Any]]:
             else:
                 cells.append(f"{m['roe']:.1f}%" if m.get("roe") is not None else "not in FinLit's company report")
         lines.append("| " + " | ".join(cells) + " |")
+    what = (["net profit: the " + _month_quarter(latest) + ", and its change on the same quarter a year earlier"] if "net_profit" in mids else []) + \
+        (["ROE: return on equity"] if "roe" in mids else [])
+    lines.append(f"The {len(top)} largest {label} (NSE {level_word}: {nse}) by market value (FinLit's nightly listing quotes"
+                 + (f", {day}" if day else "") + "); " + "; ".join(what) + ". [FinLit company report, results and ratios]")
     pages = [{"to": f"/stocks/{s}", "label": f"{s} company report"} for s in top[:3]]
     slug = re.sub(r"[^a-z0-9]+", "-", nse.lower()).strip("-")
     return {"kind": "largest", "text": "\n".join(lines), "pages": pages, "sources": ["get_ratios", "get_financials"], "shared": False,
@@ -753,10 +754,13 @@ def light_table(rows: Sequence[Dict[str, Any]], kpis: Sequence[str], defs: Dict[
             if _filed(c):
                 cells.append(str(c["valueText"]))
                 filed_from.append((nm(r).replace(" Ltd", ""), c))
-            elif c and _in_filing(c):
-                cells.append("not read yet")
+            elif c and (_not_found(c) or _unread(c)) and (c.get("document") or {}).get("kind"):
+                # decided by the reason code alone (the coordinator, #2784 point 6): FinLit's reader found nothing, or has not read the filing
+                cells.append("not read yet" if _unread(c) else "not found yet")
                 d = c.get("document") or {}
-                unread.setdefault((str(d.get("kind") or "filing").lower(), KC._when(d.get("filed")) or ""), []).append(nm(r).replace(" Ltd", ""))
+                required = bool((defs.get(k) or {}).get("requiredByFormat"))
+                unread.setdefault((k, "unread" if _unread(c) else "required" if required else "not found", str(d.get("kind") or "filing").lower(),
+                                   KC._when(d.get("filed")) or ""), []).append(nm(r).replace(" Ltd", ""))
             else:
                 cells.append(_blank(c or {}))
                 if c and str(c.get("reason") or "") == "no_document":
@@ -782,11 +786,16 @@ def light_table(rows: Sequence[Dict[str, Any]], kpis: Sequence[str], defs: Dict[
             return ", ".join(b for b in bits if b)
         out.append(f"{_and([name(k) for k in kpis])}, {qs[0]}: copied from each company's {one_kind or 'filing'}: "
                    + "; ".join(f"{who} ({where(c)})" for who, c in filed_from) + ". [FinLit KPI registry]")
-    for (kind, when), who in unread.items():
-        whose = _and(who)
-        out.append(f"{whose}'s {kind}{'s' if len(who) > 1 else ''}" + (f" of {when}" if when else "")
-                   + f" hold{'' if len(who) > 1 else 's'} the {name(kpis[0])}; FinLit has not read {'them' if len(who) > 1 else 'it'} yet. "
-                   f"[FinLit KPI registry]")
+    for (k, why, kind, when), who in unread.items():
+        whose, many = _and(who), len(who) > 1
+        docs = f"{whose}'s {kind}{'s' if many else ''}" + (f" of {when}" if when else "")
+        if why == "required":            # a rule makes the company print it there: the filing holds it, FinLit hasn't read it
+            out.append(f"{docs} hold{'' if many else 's'} the {name(k)}, which the filing's format requires; FinLit hasn't read "
+                       f"{'them' if many else 'it'} there yet. [FinLit KPI registry]")
+        elif why == "unread":
+            out.append(f"FinLit hasn't read {docs} yet. [FinLit KPI registry]")
+        else:
+            out.append(f"FinLit hasn't found the {name(k)} in {docs}. [FinLit KPI registry]")
     if none_kept:
         out.append(f"FinLit keeps no {qs[0]} filing for {_and(none_kept)} yet. [FinLit KPI registry]")
     out += [f"- {x} [FinLit KPI registry]" for x in other]

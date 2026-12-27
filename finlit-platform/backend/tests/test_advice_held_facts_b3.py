@@ -80,7 +80,7 @@ async def test_held_facts_give_the_latest_quarter_then_the_pe_against_its_past()
     text = got["text"]
     assert text.startswith("Tata Motors Ltd (TMCV): its latest quarterly results")
     assert text.index("its latest quarterly results") < text.index("times its yearly profit")
-    assert "trades at 24.0 times its yearly profit" in text and "its own 3-year middle (20.0 times, FY24 to FY26)" in text   # above or below, never a word on it
+    assert "trades at 24.0 times its yearly profit" in text and "its own 3-year median (20.0 times, FY24 to FY26)" in text   # above or below, never a word on it
     assert {"to": "/stocks/TMCV", "label": "TMCV company report"} in got["pages"] and len(got["pages"]) <= 4
     assert "get_financials" in got["sources"] and "get_ratios" in got["sources"]
 

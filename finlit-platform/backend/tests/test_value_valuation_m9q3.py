@@ -67,10 +67,10 @@ async def test_the_card_pe_against_its_own_years_and_its_peers_never_a_verdict(q
     c = await V.value_card(gw(), q)
     lines = c["text"].splitlines()
     assert lines[0] == ("Asian Paints trades at 70.0 times its yearly profit, above both peers shown (38.4 to 55.2 times) and 6% above its own "
-                        "five-year middle (66.0 times, FY22 to FY26).")
+                        "five-year median (66.0 times, FY22 to FY26).")
     assert "| Company | P/E |" in lines
     assert lines.index("| Asian Paints Ltd | 70.0× |") < lines.index("| Berger Paints India Ltd | 55.2× |") < lines.index("| Kansai Nerolac Paints Ltd | 38.4× |")
-    assert "Peers' middle (median P/E): 46.8 times." in lines
+    assert "Peers' median P/E: 46.8 times." in lines
     low = c["text"].lower()
     assert all(w not in low for w in ("expensive", "cheap", "undervalued", "overvalued", "attractive"))
     assert c["kind"] == "value" and c["subject"] == {"kind": "company", "id": "ASIANPAINT"}

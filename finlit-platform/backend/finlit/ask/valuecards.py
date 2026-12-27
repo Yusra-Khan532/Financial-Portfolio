@@ -245,8 +245,8 @@ def _num_of(env: Dict[str, Any], key: str) -> Optional[float]:
 
 async def valuation_lines(gw: Any, sym: str, name: str = "") -> List[str]:
     """M9 Q3, as the coordinator set it for row 03 (27 Dec 2026): the answer first ("Asian Paints trades at 48.9 times its yearly profit, above
-    all four peers shown (23.6 to 40.3 times)", with its own five-year middle when FinLit holds its P/E by year), then a table sorted from the
-    highest P/E with five-year sales growth and ROE beside it, the peers' middle, the dates once under the table, where it stands on growth and
+    all four peers shown (23.6 to 40.3 times)", with its own five-year median when FinLit holds its P/E by year), then a table sorted from the
+    highest P/E with five-year sales growth and ROE beside it, the peers' median, the dates once under the table, where it stands on growth and
     return on equity beside the same peers, and the limit once, last. Never cheap, expensive or attractive. [] when FinLit holds no P/E."""
     from . import cards
     ratios = await gw.json(f"/api/stocks/{sym}/ratios", subject="The ratios")
@@ -301,7 +301,7 @@ async def valuation_lines(gw: Any, sym: str, name: str = "") -> List[str]:
         mid = _median([v for _, v in pairs])
         d = (pe_now / mid - 1) * 100
         yrs = "five-year" if len(pairs) == 5 else f"{len(pairs)}-year"
-        parts.append(f"{abs(d):.0f}% {'above' if d >= 0 else 'below'} its own {yrs} middle ({mid:.1f} times, {pairs[0][0]} to {pairs[-1][0]})")
+        parts.append(f"{abs(d):.0f}% {'above' if d >= 0 else 'below'} its own {yrs} median ({mid:.1f} times, {pairs[0][0]} to {pairs[-1][0]})")
     lines = [f"{short} trades at {pe_now:.1f} times its yearly profit" + (", " + " and ".join(parts) if parts else "") + "."]
     shown = sorted([r for r in rows if r["pe"] is not None and r["pe"] > 0], key=lambda r: -r["pe"])
     if len(shown) > 1:
@@ -313,7 +313,7 @@ async def valuation_lines(gw: Any, sym: str, name: str = "") -> List[str]:
         gone = [str(r["name"]) for r in rows[1:] if not (r["pe"] is not None and r["pe"] > 0)]
         if gone:
             lines.append(f"Not shown: {', '.join(gone)} (no P/E held: a loss, or no figure).")
-        lines.append(f"Peers' middle (median P/E): {_median(peers_pe):.1f} times.")
+        lines.append(f"Peers' median P/E: {_median(peers_pe):.1f} times.")
         when = ""
         if dates:
             days = sorted({cards._day_of(x) for x in dates if cards._day_of(x)})

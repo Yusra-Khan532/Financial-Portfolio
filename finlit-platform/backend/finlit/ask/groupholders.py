@@ -37,30 +37,41 @@ def _pts(d: Optional[float]) -> str:
     return "unchanged" if abs(d) < 0.005 else f"{'up' if d > 0 else 'down'} {abs(d):.2f} pts"
 
 
-JUMP = 5.0          # points in one quarter: a step this large in the year, in foreign, domestic or "retail and others", is holders changing heads
+JUMP = 5.0          # points in one quarter: a step this large, in foreign, domestic or "retail and others", is looked at
+BACK = 3.0          # points: how close to where they were both sides must come back the next quarter for a move between heads
+LABEL = {"fii": "foreign institutions", "dii": "domestic institutions", "public": "retail and others"}
 
 
-def head_change(own: Any) -> Optional[tuple]:
-    """(the quarter, foreign institutions' step, retail and others' step) when, over the year's five quarters, one quarter moved holders between
-    heads (a step of JUMP points or more in foreign, domestic or retail and others: the live ICICI Bank pattern of Mar 2026, foreign -9.38 and
-    retail +16.22, reversed the next quarter); else None. A move in steady steps is a real move (HDFC Bank's). Pure: tested."""
+def head_change(own: Any) -> Optional[Dict[str, Any]]:
+    """The coordinator's read of #2784 (point 1). In the first quarter of the year with a step of JUMP points or more: when the heads moving the
+    other way moved by a like amount in that quarter (within a quarter of it) and both came back within BACK points the next quarter, holders
+    moved between heads (the live ICICI Bank pattern of Mar 2026: retail and others +16.22 against institutions -16.16, back by 1.48 and 1.53):
+    {"kind": "heads", ...}. A step in the latest quarter cannot have come back yet: {"kind": "latest", ...}, said in its row, counted. Anything
+    else (a one-way block sale, a fresh issue) is a real move: None. Pure: tested."""
     per = list((own or {}).get("periods") or [])[-5:]
-    ser = (own or {}).get("series") or {}
-    first = None                         # the first quarter the heads changed in
-    for key in ("fii", "dii", "public"):
-        vals = list(ser.get(key) or [])[-5:]
-        for i in range(1, min(len(vals), len(per))):
-            a, b = vals[i - 1], vals[i]
-            if isinstance(a, (int, float)) and isinstance(b, (int, float)) and abs(b - a) >= JUMP and (first is None or i < first):
-                first = i
-    if first is None:
-        return None
-    i = first
+    ser = {k: list(((own or {}).get("series") or {}).get(k) or [])[-5:] for k in LABEL}
+    n = min([len(per)] + [len(v) for v in ser.values() if v])
 
-    def step(key: str) -> float:
-        vals = list(ser.get(key) or [])[-5:]
-        return round(float(vals[i]) - float(vals[i - 1]), 2) if i < len(vals) and isinstance(vals[i], (int, float)) and isinstance(vals[i - 1], (int, float)) else 0.0
-    return per[i], step("fii"), step("public")
+    def ok(k: str, i: int) -> bool:
+        return i < len(ser[k]) and isinstance(ser[k][i], (int, float)) and isinstance(ser[k][i - 1], (int, float))
+    for i in range(1, n):
+        steps = {k: round(float(ser[k][i]) - float(ser[k][i - 1]), 2) for k in LABEL if ok(k, i)}
+        if not steps or max(abs(v) for v in steps.values()) < JUMP:
+            continue
+        head = max(steps, key=lambda k: abs(steps[k]))
+        step = steps[head]
+        if i == n - 1:
+            return {"kind": "latest", "quarter": per[i], "head": LABEL[head], "step": step}
+        others = [k for k, v in steps.items() if k != head and v * step < 0]
+        back = round(sum(steps[k] for k in others), 2)
+        like = bool(others) and abs(back + step) <= abs(step) / 4
+        came = ok(head, i + 1) and all(ok(k, i + 1) for k in others) and abs(float(ser[head][i + 1]) - float(ser[head][i - 1])) <= BACK and \
+            abs(sum(float(ser[k][i + 1]) - float(ser[k][i - 1]) for k in others)) <= BACK
+        if like and came:
+            group = "institutions" if set(others) == {"fii", "dii"} else " and ".join(LABEL[k] for k in others)
+            return {"kind": "heads", "quarter": per[i], "head": LABEL[head], "step": step, "others": group, "back": back}
+        return None
+    return None
 
 
 def _latest(own: Any, key: str) -> Optional[Dict[str, Any]]:
@@ -133,18 +144,23 @@ async def group_holders_card(gw: Any, conn: Any, question: str) -> Optional[Dict
     changed: List[str] = []
     for s in held:
         cells = [str(name_of.get(s) or s)]
-        jump = head_change(owns[s])
+        hc = head_change(owns[s])
+        heads = bool(hc) and hc["kind"] == "heads"
         for key in ("fii", "dii"):
             x = _latest(owns[s], key)
             d = x.get("change1yPts") if x and isinstance(x.get("change1yPts"), (int, float)) else None
-            cells += [f"{float(x['value']):.2f}%" if x else "not held", "not like for like" if jump and d is not None else _pts(d)]
-            if d is not None and not jump:
+            change = "not like for like" if heads and d is not None else _pts(d)
+            if hc and hc["kind"] == "latest" and (LABEL[key] == hc["head"] or (key == "fii" and hc["head"] == LABEL["public"])):
+                who = "" if LABEL[key] == hc["head"] else f"{hc['head']} "
+                change += f"; a large step in the latest quarter: {who}{abs(hc['step']):.2f} points"
+            cells += [f"{float(x['value']):.2f}%" if x else "not held", change]
+            if d is not None and not heads:
                 moves[key].append(float(d))
-        if jump:
-            q, f, r = jump
-            changed.append(f"- {name_of.get(s) or s}: in {q} its shareholding pattern moved holders between heads for one quarter (foreign institutions "
-                           f"{'down' if f < 0 else 'up'} {abs(f):.2f} points, retail and others {'up' if r >= 0 else 'down'} {abs(r):.2f}, reversed the "
-                           f"next quarter), so its change in the year is not like for like. [FinLit shareholding pattern]")
+        if heads:
+            changed.append(f"- {name_of.get(s) or s}: in {hc['quarter']} its shareholding pattern moved holders between heads for one quarter "
+                           f"({hc['head']} {'up' if hc['step'] > 0 else 'down'} {abs(hc['step']):.2f} points, {hc['others']} "
+                           f"{'up' if hc['back'] > 0 else 'down'} {abs(hc['back']):.2f}, both back within 3 points the next quarter), so its change "
+                           f"in the year is not like for like. [FinLit shareholding pattern]")
         lines.append("| " + " | ".join(cells) + " |")
     gone = [str(name_of.get(s) or s) for s in top if s not in held]
     if gone:

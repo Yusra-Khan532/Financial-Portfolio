@@ -137,7 +137,7 @@ async def test_the_value_card_stands_with_no_peers(_names):
     from test_value_valuation_m9q3 import gw as full_gw
     g = _without(full_gw(), "/api/stocks/ASIANPAINT/peers")
     c = await V.value_card(g, "Is Asian Paints expensive right now compared with its own history and its peers?")
-    assert c and c["text"].splitlines()[0] == ("Asian Paints trades at 70.0 times its yearly profit, 6% above its own five-year middle (66.0 "
+    assert c and c["text"].splitlines()[0] == ("Asian Paints trades at 70.0 times its yearly profit, 6% above its own five-year median (66.0 "
                                                "times, FY22 to FY26).")
 
 

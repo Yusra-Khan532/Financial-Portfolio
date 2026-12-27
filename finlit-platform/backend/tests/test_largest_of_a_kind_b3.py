@@ -41,8 +41,8 @@ def test_companies_chosen_by_their_kpi_still_need_two_filed():
     assert _card({"KOTAKBANK"}, order=("high", None)) is None             # "highest gross NPA" with one filed figure is no ranking
 
 
-# The live registry's blank for HDFC Bank's gross NPA (read 27 Dec 2026): the line IS in the results filing, FinLit could not read it by rules.
-# The table said "not printed in the filing" and "no filing kept": both wrong. The cell says the figure is in the filing, and names it.
+# The live registry's blank for HDFC Bank's gross NPA (read 27 Dec 2026). The table said "not printed in the filing" and "no filing kept": both
+# wrong. Decided by the reason code alone (#2771, the coordinator's second read): "not found in the filing by FinLit", and the filing is named.
 UNREAD = {"quarter": "Q2 FY27", "periodEnd": "2026-09-30", "kpi": "gnpa", "label": "Gross NPA", "value": None, "status": "not_filed",
           "reason": "not_printed", "why": "Not read from the results filing of 17 Oct 2026: its format requires Gross NPA, so FinLit could not read the "
                                           "line by rules; the figure is in the filing.",
@@ -53,14 +53,13 @@ NOT_PRINTED = {"quarter": "Q2 FY27", "kpi": "casa", "value": None, "status": "no
 
 
 def test_a_line_in_the_filing_that_finlit_could_not_read_is_never_called_not_printed():
-    assert KT._blank(UNREAD) == "in the results filing of 17 Oct 2026, not read by FinLit yet"
-    assert KT._blank(NOT_PRINTED) == "not printed in the filing"                        # a figure the company really leaves out keeps its words
+    assert KT._blank(UNREAD) == "not found in the filing by FinLit" and KT._blank(NOT_PRINTED) == "not found in the filing by FinLit"
     assert KT._blank({"reason": "no_document"}) == "no filing kept yet"
 
 
 def test_the_filed_in_column_names_the_filing_a_blank_cell_was_looked_for_in():
-    assert KT.kept_in(UNREAD) == "Results filing, filed 17 Oct 2026 (not read yet)"
-    assert KT.kept_in(NOT_PRINTED) == "Investor presentation, filed 24 Oct 2026"           # looked in, and the company does not print it
+    assert KT.kept_in(UNREAD) == "Results filing, filed 17 Oct 2026 (not found by FinLit)"
+    assert KT.kept_in(NOT_PRINTED) == "Investor presentation, filed 24 Oct 2026 (not found by FinLit)"
     assert KT.kept_in({"reason": "no_document"}) is None
 
 
@@ -106,12 +105,16 @@ def test_largest_is_read_only_with_a_size_a_group_and_a_company_measure():
 async def test_the_n_largest_paint_companies_with_their_latest_quarter_and_roe():
     c = await KT.largest_card(_Conn(PAINTS, PCAP, PSCORE), "Make a table of the three largest paint companies with their net profit and ROE")
     lines = c["text"].splitlines()
-    assert lines[0] == ("Net profit and ROE of the 3 largest paint companies (NSE basic industry: Paints) by market value (FinLit's nightly listing "
-                        "quotes, 26 Dec 2026), from each one's FinLit company report:")
-    assert lines[1] == ("| Company | Market value | Net profit, Q2 FY27 [FinLit company report, results] | Change on a year earlier | "
-                        "ROE [FinLit company report, ratios] |")
+    # the answer first (the coordinator's read of #2784, point 5), the caption under the table
+    assert lines[0] == ("Of the three largest paint companies by market value, Asian Paints earned the most in the Sep 2026 quarter (₹1,100 crore) "
+                        "and Berger Paints (I)'s profit grew fastest (4.2%, of the two with a figure); Asian Paints earns the most on its "
+                        "shareholders' money (ROE 22.3%).")
+    assert lines[1] == "| Company | Market value | Net profit | Change on a year | ROE |"
     assert lines[3] == "| Asian Paints Ltd | ₹2.37 L Cr | ₹1,100 Cr | down 8.0% | 22.3% |"           # FinLit's house style for lakh crore
     assert lines[5].startswith("| Kansai Nerolac Paints Ltd | ₹14,439 Cr | ₹120 Cr | not worked out")
+    assert lines[6] == ("The 3 largest paint companies (NSE basic industry: Paints) by market value (FinLit's nightly listing quotes, 26 Dec 2026); "
+                        "net profit: the Sep 2026 quarter, and its change on the same quarter a year earlier; ROE: return on equity. "
+                        "[FinLit company report, results and ratios]")
     assert c["kind"] == "largest" and [p["to"] for p in c["pages"]] == ["/stocks/ASIANPAINT", "/stocks/BERGEPAINT", "/stocks/KANSAINER"]
 
 
@@ -127,14 +130,14 @@ async def test_the_card_chain_gives_it_for_an_industry_the_registry_does_not_cov
     gw = FakeGateway({"/api/stocks/search-index": {"rows": [[s, n] for s, n in PAINTS]}})
     c = await cards.kpi_card(gw, _Conn(PAINTS, PCAP, PSCORE), "Make a table of the three largest paint companies with their net profit and ROE")
     companies._cache.update(at=0.0, names=[], symbols=set(), codes={})
-    assert c and c["kind"] == "largest" and c["text"].startswith("Net profit and ROE of the 3 largest paint companies")
+    assert c and c["kind"] == "largest" and c["text"].startswith("Of the three largest paint companies by market value")
 
 
 def test_unread_cells_say_not_read_yet_and_one_line_names_whose_filings_hold_the_figure():
     def filed(v):
         return {"quarter": "Q2 FY27", "kpi": "gnpa", "value": v, "valueText": f"{v:.2f}%", "unit": "%", "status": "filed",
                 "document": {"kind": "Results filing", "filed": "2026-10-24", "page": 15}}
-    block = {"kpis": [{"id": "gnpa", "name": "Gross NPA", "definition": "Gross non-performing assets as a % of gross advances."}],
+    block = {"kpis": [{"id": "gnpa", "name": "Gross NPA", "definition": "Gross non-performing assets as a % of gross advances.", "requiredByFormat": True}],
              "quarters": [{"quarter": "Q2 FY27"}, {"quarter": "Q1 FY27"}],
              "companies": [{"symbol": s, "name": n, "kpis": {"gnpa": [UNREAD]}} for s, n in
                            (("HDFCBANK", "HDFC Bank Ltd"), ("ICICIBANK", "ICICI Bank Ltd"), ("AXISBANK", "Axis Bank Ltd"))]
@@ -142,8 +145,13 @@ def test_unread_cells_say_not_read_yet_and_one_line_names_whose_filings_hold_the
     caps = {"HDFCBANK": 4.0, "ICICIBANK": 3.0, "KOTAKBANK": 2.0, "AXISBANK": 1.0}
     c = KT.table_card(block, ["gnpa"], 1, ("size", 5), "private sector banks", caps, measures=MEASURES, mids=["net_profit", "roe"])
     lines = c["text"].splitlines()
-    assert lines[3].endswith("| not read yet |") and lines[5].endswith("| 1.04% |")
-    assert ("HDFC Bank, ICICI Bank and Axis Bank's results filings of 17 Oct 2026 hold the Gross NPA; FinLit has not read them yet. "
-            "[FinLit KPI registry]") in lines
+    assert lines[3].endswith("| not found yet |") and lines[5].endswith("| 1.04% |")       # by the reason code alone (#2784 point 6)
+    assert ("HDFC Bank, ICICI Bank and Axis Bank's results filings of 17 Oct 2026 hold the Gross NPA, which the filing's format requires; FinLit "
+            "hasn't read them there yet. [FinLit KPI registry]") in lines
+    # a KPI no rule requires there: never "holds", only that FinLit hasn't found it
+    block["kpis"][0]["requiredByFormat"] = False
+    c2 = KT.table_card(block, ["gnpa"], 1, ("size", 5), "private sector banks", caps, measures=MEASURES, mids=["net_profit", "roe"])
+    assert ("FinLit hasn't found the Gross NPA in HDFC Bank, ICICI Bank and Axis Bank's results filings of 17 Oct 2026. [FinLit KPI registry]"
+            in c2["text"].splitlines()) and " hold" not in c2["text"]
     assert sum("17 Oct 2026" in l for l in lines) == 1 and "Gross NPA, Q2 FY27: copied from each company's results filing: Kotak Mahindra Bank " \
         "(filed 24 Oct 2026, p.15). [FinLit KPI registry]" in lines
