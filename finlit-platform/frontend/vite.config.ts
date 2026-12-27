@@ -7,6 +7,7 @@ import { SHARDS, shardOf } from "./src/lib/glossaryShard";
 import { counts } from "./src/lib/glossaryPack";
 import type { Term } from "./src/lib/glossary";
 import { landingFiles, type BuiltFile } from "./src/landing/r926/files";
+import { logoBackground, logoFirst } from "./src/lib/logoFirst";
 
 // Build identity: APP_VERSION / GIT_COMMIT (set by the Docker build, which has no .git) -> git short sha -> timestamp.
 // It is compiled into the bundle (__APP_VERSION__) and written to dist/version.json, which the server sends with no-cache.
@@ -43,7 +44,9 @@ const themeInit = (): Plugin => {
       handler(html, ctx) {
         if (!building) return html;
         write(ctx.bundle as unknown as Out);
-        return html.replace(/(<script src=")([^"]*?)theme-init\.js(")/, (_m, a, at, b) => `${a}${at}${fileName}${b}`);
+        const page = html.replace(/(<script src=")([^"]*?)theme-init\.js(")/, (_m, a, at, b) => `${a}${at}${fileName}${b}`);
+        const sheet = (name: string) => readFileSync(new URL(`./src/styles/${name}.css`, import.meta.url), "utf8");
+        return logoFirst(page, sheet("logo-loader"), logoBackground(sheet("luxe"), sheet("site-green")));   // task #666: the logo does not wait for the style sheet
       },
     },
     generateBundle: {
