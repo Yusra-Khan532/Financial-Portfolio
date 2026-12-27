@@ -165,3 +165,22 @@ def test_an_honest_reply_is_handed_to_writer_s_honest_document(monkeypatch):
     assert got == {"v": 1, "type": "concept"} and seen == {"q": "Is the Vega market open on this holiday?", "links": [{"to": "/learn/x", "label": "X"}]}
     monkeypatch.delattr(answergeneral, "honest")
     assert api.general_document({"question": "q", "honest": True, "links": []}) is None      # before WRITER's head is merged: the text stands
+
+
+@pg
+async def test_when_a_builder_answers_named_funds_the_honest_document_is_never_made(app, ingested, monkeypatch):  # noqa: F811
+    # the coordinator's A3 (27 Dec 2026, 12:33): a named fund or company never gets "FinLit doesn't hold"; when the names resolve, the
+    # builders run first and their document is sent (MFD-06's two funds, COM-05's company)
+    from finlit.ask import answersend
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    made = []
+    monkeypatch.setattr(answergeneral, "honest", lambda q, links=(): made.append(q) or None, raising=False)
+
+    async def build(gw, asked, symbol, pool, levels):
+        return {"v": 1, "type": "fund", "subject": {"kind": "fund", "id": "ppfas-flexi", "name": "Parag Parikh Flexi Cap"}, "private": False,
+                "cells": {}, "blocks": [{"kind": "verdict", "text": "Parag Parikh Flexi Cap returned 14.2% a year over five years."}]}
+    monkeypatch.setattr(answersend, "build", build)
+    m = await signed_in(app, "funds@example.com", plan="gold")
+    r, ev = await ask(m, "Compare Parag Parikh Flexi Cap and HDFC Flexi Cap on returns, risk and cost.")
+    assert r.status_code == 200 and dict(ev).get("doc", {}).get("type") == "fund"
+    assert made == []                                                                    # never the honest document over the builder's
