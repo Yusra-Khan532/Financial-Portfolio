@@ -69,5 +69,5 @@ def rsi_of(sym: str, name: str, prices: Any) -> Optional[Dict[str, Any]]:
     late = bool(prices.get("provisionalLastBar"))
     return _finish("measure", sym, name, doc, first, f"The RSI over {{n}} trading days, on daily closes to {day}{', which was not yet the final close' if late else ''}.",
                    [chart, {"kind": "points", "title": "What to know", "items": points} if len(points) >= 2 else None,
-                    {"kind": "howtoread", "title": "How to read an RSI", "text": "It runs from nought to a hundred and compares the days a share rose with the days it fell, over the last {n} trading days. The more the rises outweigh the falls, the higher it is.", "source": how}],
+                    {"kind": "howtoread", "title": "How to read an RSI", "text": "It runs from zero to a hundred and compares the days a share rose with the days it fell, over the last {n} trading days. The more the rises outweigh the falls, the higher it is.", "source": how}],
                    (f"Why did {name} move in the last month?", f"What went well and what did not in {F.whose(name)} latest results?", f"How is {name} valued against its own history?"))
