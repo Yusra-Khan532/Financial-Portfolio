@@ -288,3 +288,53 @@ async def test_the_second_copy_is_exact_made_once_and_can_be_put_back(store):  #
         assert await conn.fetchval("SELECT count(*) FROM second_share_copy_936") == 43                                  # the first copy stands
         await conn.execute("\n".join(line[5:] for line in text.splitlines() if line.startswith("--   ")))
         assert await now() == before
+
+
+@pytest.mark.integration
+async def test_with_task_935_the_step_holds_nothing_back_on_the_page_or_in_the_list(store, monkeypatch):  # noqa: F811
+    """Together with the rules for a bonus or split and for the newest share count (#2738): after the first own price, 32% below, the market value of a
+    mixed share is there on the page and in the list, on its own count; another company's same step is held back as before."""
+    from finlit import jsonx, worker
+    from finlit.screener import listing
+    await _shares(store)
+    held = {"price": 23.87, "previousClose": 23.93, "marketCapCr": 46.06, "asOf": "2026-12-24T13:55:32+05:30", "volume": 25502}
+    for s in ("JISLDVREQS", "TCS"):
+        await store.save_snapshot(s, "consolidated", {"summary": {"meta": {"symbol": s, "generatedAt": "2026-12-24T14:00:00+05:30"}, "profile": {}, "quote": dict(held), "range52": {"high": 22.0, "low": 15.1}}})
+    async with store.pool.acquire() as conn:
+        await conn.execute("INSERT INTO listing_quotes (symbol, price, market_cap, high52, traded_at) SELECT s, 23.87, 46.06, 42.81, '2026-12-24T13:55:32+05:30' FROM unnest(ARRAY['JISLDVREQS', 'TCS']) s")
+
+    class Both(_Dhan):
+        async def quotes(self, ids):
+            one = (await super().quotes(ids))[("NSE_EQ", "25684")]
+            return {("NSE_EQ", "25684"): one, ("NSE_EQ", "11536"): {**one, "last_price": 16.4, "net_change": -7.4}}      # from 23.80: 31% down in a day
+    await worker.refresh_quotes(_Provider(), store, [("JISLDVREQS", "consolidated"), ("TCS", "consolidated")], dhan_client=Both(16.24))
+
+    async def quote(s):
+        return jsonx.loads((await store.get_section(s, "consolidated", "summary"))[0])["quote"]
+    mine, other = await quote("JISLDVREQS"), await quote("TCS")
+    right = round(46.06 * 16.24 / 23.87, 2)
+    assert (mine["price"], mine["marketCapCr"], mine.get("capHold")) == (16.24, right, None)
+    assert other["price"] == 16.4 and other["marketCapCr"] is None and other["capHold"]["why"] == "jump"
+    monkeypatch.setattr(listing, "MIN_QUOTES", 1)
+    monkeypatch.setattr(listing, "MIN_SHARE", 0)
+
+    async def same(client, store):
+        return 0
+    monkeypatch.setattr(worker, "refresh_universe", same)
+
+    class Old(_Provider):                                                      # the list: the ordinary share's price beside another count
+        async def get(self, path, params=None, **k):
+            return {s: {"current_price": 23.80, "change": -0.3, "volume": 39436, "market_cap": 1700.0, "high52": 42.81, "low52": 22.9, "tradetime": "2026-12-28T15:30:00"} for s in ("JISLDVREQS", "TCS")}
+    for dhan_now in (_Dhan(16.24), _Dhan(None)):                               # and once more on a day Dhan does not answer
+        await listing.refresh_listing(Old(), store, force=True, dhan_client=dhan_now)
+        async with store.pool.acquire() as conn:
+            r = await conn.fetchrow("SELECT price::float8 AS price, market_cap::float8 AS cap, high52::float8 AS high, low52::float8 AS low, cap_hold FROM listing_quotes WHERE symbol = 'JISLDVREQS'")
+            assert (r["price"], round(r["cap"], 2), r["high"], r["low"], r["cap_hold"]) == (16.24, right, 22.0, 15.1, None)
+            assert await conn.fetchval("SELECT market_cap::float8 FROM listing_quotes WHERE symbol = 'TCS'") == 1700.0
+
+
+def test_the_codes_the_provider_sends_since_27_dec_are_put_right_too():
+    """JISLDVREQS came with no NSE code and BSE 500219 on 26 Dec, and with NSE JISLJALEQS and BSE 570004 a day later."""
+    rows = [("JISLDVREQS", "n", "JISLJALEQS", "570004", True)]
+    assert own_codes(rows, NSE, BSE, LISTED) == {"JISLDVREQS": ("JISLDVREQS", "570004")}
+    assert own_codes([("JISLDVREQS", "n", "JISLJALEQS", "500219", True)], NSE, BSE, LISTED) == {"JISLDVREQS": ("JISLDVREQS", "570004")}

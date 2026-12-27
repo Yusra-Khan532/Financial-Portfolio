@@ -582,8 +582,16 @@ def one_market_cap(summary: Dict[str, Any]) -> None:
     cap shows three values: 17.83 L Cr (page header), 17.90 L Cr (screener), 18,08,624 crore (page meta description)") the key metric marked "Today"
     does too. It is what the company page's description and questions (seo.py), the PDF and FinLit AI's company card read, and it had kept the
     figure of the day the report was built while the header moved with the price. A key metric with any other period is left as it is."""
-    from . import settled_shares
+    from . import capmove, settled_shares
     if settled_shares.on_summary(summary, (summary.get("profile") or {}).get("symbol")):      # task #935: a share count settled from the company's filing
+        return
+    hold = (summary.get("quote") or {}).get("capHold")
+    if hold:                                                                                  # task #935: the days of a bonus or split
+        if isinstance(summary.get("profile"), dict):
+            capmove.on_profile(summary["profile"], hold)
+        for m in summary.get("keyMetrics") or []:
+            if isinstance(m, dict) and m.get("key") == "market_cap":
+                m["value"] = None
         return
     cap = (summary.get("quote") or {}).get("marketCapCr")
     if not cap:
@@ -591,6 +599,9 @@ def one_market_cap(summary: Dict[str, Any]) -> None:
     if isinstance(summary.get("profile"), dict):
         summary["profile"].pop("marketCapNote", None)        # a row that ended: its words go with it
         summary["profile"]["marketCapCr"], summary["profile"]["marketCapSource"] = cap, "quote"
+        old_count = capmove.count_note(summary["quote"])
+        if old_count:
+            summary["profile"]["marketCapNote"] = old_count
     for m in summary.get("keyMetrics") or []:
         if isinstance(m, dict) and m.get("key") == "market_cap" and m.get("period") == "Today":
             m["value"] = cap
@@ -679,6 +690,8 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
         except Exception:
             log.exception("latest prices were not shared")
 
+    from . import capmove
+
     async def one(symbol: str, statement: str):
         nonlocal updated
         cached = await store.get_section(symbol, statement, "summary")
@@ -686,7 +699,7 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
             return
         summary = jsonx.loads(cached[0])
         old = summary.get("quote") or {}
-        live = batch.get(symbol)
+        live, caps = batch.get(symbol), {}
         if live is not None:
             from .dhan import plausible
             if symbol not in mixed and not plausible(live, old):      # a mixed share's held price may be the other share's; its Dhan match is its own symbol
@@ -697,8 +710,7 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
                 if symbol in mixed:
                     old = old if old.get("ownShare") else market.first_own(old)
                     live["ownShare"] = True
-                if old.get("marketCapCr") and old.get("price"):       # shares do not change intraday: market cap moves with the price
-                    live["marketCapCr"] = round(old["marketCapCr"] * live["price"] / old["price"], 2)
+                caps = capmove.moved(old, live["price"], live.get("asOf"))     # shares do not change intraday: the value moves with the price, but not over a bonus or split
                 if old.get("high52") and live.get("high") and live["high"] > old["high52"]:
                     live["high52"] = live["high"]
                 if old.get("low52") and live.get("low") and live["low"] < old["low52"]:
@@ -715,7 +727,11 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
                 # but older price; it is never written over the price held (stale with its own time is right, an older price is wrong)
                 log.warning("quote fallback for %s is not newer than the price held (%s vs %s); kept", symbol, live.get("asOf"), old.get("asOf"))
                 return
-            live = market.newest_count(live, live, old)      # task #935: a fallback without a market value moves the held one, never leaves it beside a new price
+            live = market.newest_count(live, live, old)
+            caps = {k: live[k] for k in capmove.CAP_KEYS if live.get(k) is not None}
+            if old.get("actionDays"):
+                caps.setdefault("actionDays", old["actionDays"])
+            # task #935: a fallback without a market value moves the held one, never leaves it beside a new price
         if not live.get("price"):
             return
         nonlocal priced_n
@@ -725,7 +741,7 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
             trade_days[d] = trade_days.get(d, 0) + 1
         if old.get("price") == live["price"]:   # unchanged price: nothing to rewrite (the trade time alone is not worth a write)
             return
-        summary["quote"] = {**old, **{k: v for k, v in live.items() if v is not None}}
+        summary["quote"] = capmove.lay({**old, **{k: v for k, v in live.items() if v is not None}}, caps)
         if live.get("changePct") is None:   # a closing price comes without a day's change: never the change of an earlier price beside it
             from .livequote import keep_change
             keep_change(summary["quote"], old, live)

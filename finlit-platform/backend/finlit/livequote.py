@@ -106,8 +106,8 @@ def overlay(base: Optional[dict], live: Optional[dict]) -> Optional[dict]:
     q = {**base, **{k: v for k, v in live.items() if v is not None}}
     if live.get("changePct") is None:   # task #616 rework: a latest price with no day's change (Dhan after the close) keeps a consistent change
         keep_change(q, base, live)
-    if base.get("marketCapCr") and base.get("price"):
-        q["marketCapCr"] = round(base["marketCapCr"] * live["price"] / base["price"], 2)
+    from . import capmove
+    capmove.lay(q, capmove.moved(base, live["price"], live.get("asOf")))      # task #935: held back across a bonus or split, never moved with the price
     if base.get("high52") and live.get("high") and live["high"] > base["high52"]:
         q["high52"] = live["high"]
     if base.get("low52") and live.get("low") and live["low"] < base["low52"]:
