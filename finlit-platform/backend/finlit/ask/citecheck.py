@@ -61,7 +61,7 @@ UP = re.compile(r"\b(?:ros[e]|rises?|rising|risen|grew|grow(?:s|ing|n)?|increas\
 DOWN = re.compile(r"\b(?:fell|fall(?:s|ing|en)?|drop\w*|declin\w*|decreas\w*|down|lower|slid\w*|shrank|shrunk|shrink\w*|contract\w*|dipp?\w*|"
                   r"slump\w*|plung\w*|eas(?:ed|ing)|went down|weaken\w*|worse\w*|deteriorat\w*|weaker|slow(?:ed|ing|s)?|decelerat\w*|halv\w*)\b", re.I)
 WIDEN, NARROW = re.compile(r"\bwiden\w*\b", re.I), re.compile(r"\bnarrow\w*\b", re.I)
-CAUSE_SAID = re.compile(r"\b(?:because|due to|led to|lead to|leads to|the main reason|explains? (?:most|much|all|part|half)|owing to|thanks to|led by|driven by|as a result|caused by|on account of|resulted in|reasons?|"
+CAUSE_SAID = re.compile(r"\b(?:because|due to|led to|lead to|leads to|led \w+(?: \w+)? to|prompted|forced|caused|the main reason|explains? (?:most|much|all|part|half)|owing to|thanks to|led by|driven by|as a result|caused by|on account of|resulted in|reasons?|"
                         r"credit(?:s|ed)? \w+(?: \w+){0,6} (?:for|with)|attribut\w*|blam\w*|helped by|on the back of|boosted by|hurt by|"
                         r"weighed (?:on|down)|lifted by|pulled down|dragged|hit by|offset by|since)\b", re.I)
 _STANDALONE, _GROUP = re.compile(r"\bstand-?alone\b", re.I), re.compile(r"\b(?:consolidated|group|groupwide|group-wide)\b", re.I)
@@ -86,11 +86,13 @@ DEFINES = re.compile(r"^(?!(?:here|there|this|that|it|these|those|what|which|who
                      r"(?:means|signals|suggests|indicates|shows|tells)\b", re.I)
 # what a claim's cited sentence must hold, beyond ordinary words (the coordinator, 27 Dec 2026): a plan stays a plan; a rank or comparison
 # stands in the sentence
-PLAN = re.compile(r"\b(?:expect\w*|aim\w*|plan\w*|intend\w*|target\w*|hop(?:e|es|ed|ing)|propos\w*|will|would|shall|seek\w*|look(?:s|ing)? to|"
+PLAN = re.compile(r"\b(?:expect\w*|aim(?:s|ed|ing)?|plan(?:s|ned|ning)?|intend\w*|target(?:s|ed|ing)?|hop(?:e|es|ed|ing)|propos\w*|will|would|shall|seek\w*|look(?:s|ing)? to|"
                   r"guid\w*|outlook|likely|envisag\w*|anticipat\w*|forecast\w*|subject to|pending|to be)\b", re.I)
 RANK = re.compile(r"\b(?:largest|biggest|highest|lowest|smallest|fastest|slowest|strongest|weakest|best|worst|record|leading|top|"
                   r"first(?! (?:half|quarter|nine|six|three)\b)|(?:the )?only (?:company|maker|player|firm|one|listed)|sole|unmatched|unique|"
                   r"second-largest|second-biggest)\b", re.I)
+MOVED = re.compile(r"\b(?:rose|rises?|risen|fell|falls?|fallen|grew|grows?|grown|increased|decreased|declined|dropped|jumped|climbed|slipped|"
+                   r"shrank|shrunk|expanded|contracted|improved|deteriorated|doubled|halved|surged|plunged|slumped|widened|narrowed)\b", re.I)
 TITLES = set("""ceo cfo coo cto md cmd chairman chairperson chair director officer managing chief executive financial operating president founder
 promoter head vice whole-time wholetime joint group""".split())
 _PROPER = re.compile(r"(?<=[\w,;)%] )([A-Z][A-Za-z&'-]+)")
@@ -416,6 +418,13 @@ class Checker:
     def _measure_check(self, line: Line, cid: str, f: Dict[str, Any], lead: str, before: str) -> None:
         mine = measure_of(cid, f, self.facts)
         named = _measure_named(lead) or _measure_named(before)[-1:]
+        if re.search(r"\b(?:an? )?operating\s*$", lead, re.I) and mine in ("np", "rev", "pbt"):
+            line.faults.append(f"{{{cid}}}: named as operating profit or loss, but it is {MEASURE_WORDS[mine][0]}")
+            return
+        loose = self._modifier_not_held(cid, f, lead)
+        if loose:
+            line.faults.append(f"{{{cid}}}: named as {loose}, which this figure is not")
+            return
         if not named:
             return
         k = named[-1][2]                                            # the name nearest before the figure
@@ -436,6 +445,36 @@ class Checker:
         if mine in ("opm", "npm") and k in ("op", "np") and re.search(r"margin", lead, re.I):
             return
         line.faults.append(f"{{{cid}}}: named as {MEASURE_WORDS[k][0]}, but it is {MEASURE_WORDS[mine][0]}")
+
+    def _modifier_not_held(self, cid: str, f: Dict[str, Any], lead: str) -> Optional[str]:
+        """A word right before a measure's name ("B2C revenue", "container revenue") beside a figure that is the plain measure itself: the
+        words name a part of it, a wrong figure under a right number, unless the figure's id or measure carries the word (the coordinator, 27
+        Dec 2026: cut by default, not by a list)."""
+        m = re.search(r"([A-Za-z][A-Za-z0-9&'\u2019-]*) (revenue|revenues|sales|income|profit|ebitda|turnover|orders?|volumes?)"
+                      r"(?: (?!growth|margin|share|mix|per\b)\w+)?\s*"
+                      r"(?:was|were|of|at|stood at|came to|came in at|reached|rose to|fell to|grew to|totalled|is|:)?\s*"
+                      r"(?:about |around |nearly |almost |some |roughly )?$", lead, re.I)
+        if not m:
+            return None
+        mod, noun = m.group(1), m.group(2).lower()
+        lm = re.sub(r"['\u2019]s?$", "", mod.lower())
+        plain_words = STOP | SOFT | {"net", "total", "gross", "overall", "reported", "quarterly", "annual", "consolidated", "standalone", "group",
+                                     "headline", "core", "operating", "top-line", "topline", "half-yearly", "yearly", "its", "their", "her",
+                                     "whose", "combined", "aggregate", "underlying", "adjusted", "comparable", "recurring", "q1", "q2", "q3", "q4",
+                                     "quarter-on-quarter", "year-on-year", "yoy", "qoq", "sequential", "y-o-y", "q-o-q", "on-year", "on-quarter"}
+        head = lead[:m.end(1)]
+        by_name = any(re.search(r"(?<![A-Za-z])" + re.escape(n) + r"(?:['\u2019]s?)?$", head, re.I)
+                      for sym, ns in self.names.items() for n in list(ns) + [sym] if n)
+        if lm in plain_words or by_name or periods_in(mod) or lm[:3] in _MON or re.fullmatch(r"fy\d+|\d+", lm):
+            return None
+        k = ID_WORDS.get(noun.rstrip("s"), ID_WORDS.get(noun)) or ("rev" if noun.startswith(("revenue", "turnover", "sales")) else
+                                                                  "op" if noun == "ebitda" else "np" if noun == "profit" else "")
+        if not k or measure_of(cid, f, self.facts) != k:
+            return None                                     # the figure is not the plain measure: its own checks read it
+        toks = [t for t in re.split(r"[._\s]+", (cid + " " + str(f.get("measure") or "")).lower()) if t]
+        if any(t.startswith(lm[:3]) or lm.startswith(t) and len(t) >= 2 and t not in (k, "q2fy27") for t in toks[1:]):
+            return None
+        return f"{mod} {noun}"
 
     def _finer_not_held(self, cid: str, f: Dict[str, Any], before: str, name: str, after: str) -> Optional[str]:
         """A finer measure named beside a figure ("same-store sales growth", "export revenue") that the figure's id and measure do not carry: a
@@ -459,7 +498,8 @@ class Checker:
             if w == "growth" and is_change(f, cid) or w == "margin" and f.get("unit") in ("pct", "pct2") or \
                     w == "share" and (d == "share" or f.get("unit") in ("pct", "pct2")) or w in ("of",) or has(w):
                 return None
-            if w in ("volume", "volumes", "realisation", "realization", "per", "mix", "yield"):
+            k = next((x for _, _, x in _measure_named(name) if x), "")
+            if w in ("volume", "volumes", "realisation", "realization", "per", "mix", "yield") and k and measure_of(cid, f, self.facts) == k:
                 return f"{name.strip()} {w}"
         return None
 
@@ -495,7 +535,7 @@ class Checker:
         stated = periods_in(D.REF.sub(" ", clause))
         if not stated or not held:
             return
-        others = set().union(*(_cell_period(self.facts.get(r) or {}) for r in refs if r != cid)) if len(refs) > 1 else set()
+        others = set().union(*(_cell_period(self.facts.get(r) or {}, self.facts) for r in refs if r != cid)) if len(refs) > 1 else set()
         alone = {p for p in stated if not _period_fits({p}, others)} if others else stated
         if alone and not _period_fits(alone, held):
             line.faults.append(f"{{{cid}}}: said for {self._period_words(alone)}, but it is {f.get('period')}")
@@ -515,7 +555,8 @@ class Checker:
         shown = str(f.get("display") or "")
         unit = _UNIT_AFTER.match(trail)
         if unit and (re.search(r"%|crore|times|percentage points|days|\u20b9", shown) or f.get("unit") in ("count", "pts2")):
-            if not (f.get("unit") == "count" and re.match(r" ?(?:million|mn|lakh|crore)\b", trail, re.I) is None):
+            if not (f.get("unit") == "count" and re.match(r" ?(?:million|mn|lakh|crore|thousand)\b", trail, re.I) and
+                    not re.search(r"million|lakh|crore|mn\b|thousand", shown, re.I)):
                 line.faults.append(f"{{{cid}}}: \"{unit.group(0).strip()}\" written after a figure shown as {shown}")
                 return
         if _UNIT_BEFORE.search(before) and shown.startswith(D.RUPEE):
@@ -526,7 +567,7 @@ class Checker:
     def _level_change_check(self, line: Line, cid: str, f: Dict[str, Any], lead: str) -> None:
         tail = lead[-40:]
         chg = is_change(f, cid)
-        if re.search(r"\bby\s*(?:about |around |nearly |almost |some |roughly )?$", tail, re.I) and not chg and f.get("unit") not in ("count", "days"):
+        if re.search(r"\bby\s*(?:about |around |nearly |almost |some |roughly )?$", tail, re.I) and not chg and f.get("unit") != "days":
             line.faults.append(f"{{{cid}}}: said as a change (\"by\"), but it is a level")
         elif re.search(r"\b(?:to|at|stood at|was|were|of|had|has|have|reached|totalled|totaled|numbered|ended (?:the \w+ )?with)\s*"
                        r"(?:about |around |nearly |almost |some |roughly )?$", tail, re.I) and chg:
@@ -545,8 +586,8 @@ class Checker:
     def _direction_check(self, line: Line, clause: str, refs: List[str]) -> None:
         plain = D.REF.sub(" ", clause)
         loss = re.search(r"\bloss", plain, re.I)
-        ups = len(UP.findall(plain)) + (len(NARROW.findall(plain)) if loss else len(WIDEN.findall(plain)))
-        downs = len(DOWN.findall(plain)) + (len(WIDEN.findall(plain)) if loss else len(NARROW.findall(plain)))
+        ups = len(UP.findall(plain)) + len(WIDEN.findall(plain))
+        downs = len(DOWN.findall(plain)) + len(NARROW.findall(plain))
         if bool(ups) == bool(downs):
             return
         said = 1 if ups else -1
@@ -556,9 +597,23 @@ class Checker:
                 got = self._level_pair_direction(cid, refs)
             if got is None or got == 0:
                 continue
+            if loss and self._a_loss(cid):
+                got = -got                                  # the loss's size moved the other way from the figure
             if got != said:
                 line.faults.append(f"{{{cid}}}: said to {'rise' if said > 0 else 'fall'}, but it {'rose' if got > 0 else 'fell'}")
                 return
+
+    def _a_loss(self, cid: str) -> bool:
+        """The figure, or the figure a change is worked out from, is a loss now (below zero)."""
+        f = self.facts.get(cid) or {}
+        d = f.get("derived") or {}
+        if d.get("op") == "size" and d.get("inputs"):
+            return self._a_loss(d["inputs"][0])
+        if d.get("op") in ("growth", "change", "difference") and d.get("inputs"):
+            v = (self.facts.get(d["inputs"][0]) or {}).get("value")
+            return isinstance(v, (int, float)) and v < 0
+        v = f.get("value")
+        return isinstance(v, (int, float)) and v < 0
 
     def _level_pair_direction(self, cid: str, refs: List[str]) -> Optional[int]:
         """Two levels of one measure in one clause ("rose to X from Y"): the newer against the older, by their periods."""
@@ -649,6 +704,14 @@ class Checker:
                 line.faults.append("says the opposite of the cited sentence (a not, no or never)")
             if PLAN.search(plain) and not any(PLAN.search(c["text"]) for c in cited):
                 line.faults.append(f"a plan (\"{PLAN.search(plain).group(0)}\") that the cited sentence does not state")
+            done = re.search(r"\b(?:has|have|had)\s+(?:now\s+|already\s+)?\w+(?:ed|en|t|un|up)\b|\b(?:started|completed|commissioned|built|set up|"
+                             r"launched|opened|finished|refinanced|listed|bought|acquired|raised|began|begun)\b", plain, re.I)
+            if done and not PLAN.search(plain) and not re.search(r"\bapprov", plain, re.I):
+                for c in cited:
+                    if (PLAN.search(c["text"]) or re.search(r"\bapprov\w*|\bboard\b", c["text"], re.I)) and not re.search(
+                            r"\b(?:has|have|had) (?:\w+ed|\w+en)\b|\b(?:completed|commissioned|started|began|launched|opened)\b", c["text"], re.I):
+                        line.faults.append(f"a plan or approval said as done (\"{done.group(0)}\")")
+                        break
             for c in cited:                                 # a plan, hope or approval stays one: "expects" never becomes "has"
                 for clause in re.split(r"[,;:]| and | but ", c["text"]):
                     if PLAN.search(clause) and not PLAN.search(plain):
@@ -665,7 +728,8 @@ class Checker:
                     line.faults.append("a definition with no Glossary or Learn sentence cited")
             elif not self.companies_named(plain) and self._about_glossary(plain):
                 line.faults.append("a definition with no Glossary or Learn sentence cited")
-            elif self.companies_named(plain) or EVENT.search(plain) or periods_in(plain) or (
+            elif self.companies_named(plain) or EVENT.search(plain) or (periods_in(plain) and not is_heading(line.raw, loose=True)) or \
+                    re.search(r"\bthe (?:company|firm|group|board|management|promoters?)\b", plain, re.I) and (PLAN.search(plain) or done_verb(plain)) or (
                     SAID_BY.search(plain) and (self._proper_nouns(plain) or NUMBER.search(plain))):
                 line.faults.append("a claim with no sentence cited")
 
@@ -721,7 +785,7 @@ class Checker:
                 s_up, s_down = bool(UP.search(src)), bool(DOWN.search(src))
                 if (up and not down and s_down and not s_up) or (down and not up and s_up and not s_down):
                     line.faults.append("the direction is the opposite of the cited sentence's")
-                elif (up or down) and not (s_up or s_down):
+                elif MOVED.search(plain) and not (s_up or s_down):
                     line.faults.append("a direction that is not in the source")
 
     def _about_glossary(self, plain: str) -> bool:
@@ -777,10 +841,20 @@ SOFT_STEMS = {stem(w) for w in SOFT}
 _HEADING = re.compile(r"^(?:#{1,6} .+|\*\*[^*]{1,80}\*\*:?|[A-Z][^.!?]{0,60}:)$")
 
 
-def is_heading(text: str) -> bool:
-    """A heading or a label ("**Sahyadri Bank's quarter**", "## Results", "What changed:"): it names, it claims nothing."""
+def is_heading(text: str, loose: bool = False) -> bool:
+    """A heading or a label ("**Sahyadri Bank's quarter**", "## Results", "What changed:"): it names, it claims nothing. `loose`: also a short
+    line with no full stop and no verb ("Q2 FY27 at a glance")."""
     t = " ".join(str(text or "").split())
-    return bool(_HEADING.match(t)) and len(t.split()) <= 10
+    if bool(_HEADING.match(t)) and len(t.split()) <= 10:
+        return True
+    return loose and len(t.split()) <= 8 and not re.search(r"[.!?]$", t) and not D.REF.search(t) and not (
+        UP.search(t) or DOWN.search(t) or EVENT.search(t) or SAID_BY.search(t) or PLAN.search(t) or done_verb(t) or
+        re.search(r"\b(?:is|are|was|were|has|have|had)\b", t, re.I))
+
+
+def done_verb(text: str) -> bool:
+    return bool(re.search(r"\b(?:has|have|had)\s+\w+(?:ed|en)\b|\b(?:started|completed|commissioned|built|set up|launched|opened|refinanced|"
+                          r"listed|acquired|raised)\b", text, re.I))
 
 
 def _near_stem(a: str, b: str) -> bool:

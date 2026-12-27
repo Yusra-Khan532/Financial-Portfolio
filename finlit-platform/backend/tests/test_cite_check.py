@@ -196,3 +196,41 @@ def test_narrow_wording_read_as_it_is_meant():
     assert not any("worked out" in f for f in faults("The CFO expects copper prices to settle in the second half [e4]."))
     assert faults("With that, on to what management said on the call.") == []
     assert any("said as a level" in f for f in faults("Kalinga had {kalcab.np.growth.size} of net profit at the end of Q2 FY27."))
+
+
+def test_a_part_of_a_measure_named_beside_the_whole_is_cut_by_default():
+    # not a list of known parts: any word before the name that the figure's id does not carry
+    assert any("Utility revenue" in f for f in faults("Utility revenue was {kalcab.rev.q2fy27} in Q2 FY27."))
+    assert faults("Kalinga Cables' revenue was {kalcab.rev.q2fy27} in Q2 FY27.") == []
+    assert faults("Quarterly revenue was {kalcab.rev.q2fy27} in Q2 FY27.") == []
+    assert any("operating" in f for f in faults("Kalinga Cables reported an operating {kalcab.np.q2fy27} in Q2 FY27."))
+
+
+def test_a_plan_paraphrased_as_done_is_cut_and_a_plant_is_no_plan():
+    assert any("said as done" in f for f in faults("The CFO has seen copper prices settle [e4]."))
+    assert any("said as done" in f for f in faults("Kalinga Cables has built the new plant at Cuttack [e3]."))
+
+
+def test_an_uncited_plan_of_the_company_is_a_claim_and_a_short_label_is_not():
+    assert any("no sentence cited" in f for f in faults("The company plans to list its wire arm next year."))
+    assert faults("Q2 FY27 at a glance") == []
+
+
+def test_a_count_shown_bare_takes_its_scale_word_and_a_level_said_by_is_cut():
+    doc = _doc()
+    doc["cells"]["kalcab.km.q2fy27"] = D.cell(48.6, "count", "Q2 FY27", SRC, "consolidated")
+    got = lambda t: C.check_lines(doc, [t], NAMES)[0].faults        # noqa: E731
+    assert got("Kalinga Cables sold {kalcab.km.q2fy27} thousand kilometres of wire in Q2 FY27.") == []
+    assert any("said as a change" in f for f in got("Wire sold grew by {kalcab.km.q2fy27} thousand kilometres in the quarter."))
+
+
+def test_a_loss_that_shrank_is_a_figure_that_rose():
+    doc = _doc()
+    cells = doc["cells"]
+    cells["kalcab.np.q2fy27"] = D.cell(-50.0, "inr_cr", "Q2 FY27", SRC, "consolidated")
+    cells["kalcab.np.q2fy26"] = D.cell(-80.0, "inr_cr", "Q2 FY26", SRC, "consolidated")
+    cells["kalcab.np.diff"] = D.derive("difference", "the change", ["kalcab.np.q2fy27", "kalcab.np.q2fy26"], cells, "inr_cr", "Q2 FY27")
+    cells["kalcab.np.diff.size"] = D.derive("size", "its size", ["kalcab.np.diff"], cells, "inr_cr", "Q2 FY27")
+    got = lambda t: C.check_lines(doc, [t], NAMES)[0].faults        # noqa: E731
+    assert got("The net loss shrank by {kalcab.np.diff.size} from a year ago.") == []
+    assert got("The net loss widened by {kalcab.np.diff.size} from a year ago.")
