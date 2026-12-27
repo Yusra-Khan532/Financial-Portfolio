@@ -147,7 +147,14 @@ def test_management_changes_come_from_the_filings_with_the_rule_left_out_of_the_
 
 def test_nothing_read_is_no_document_and_asks_are_told_apart():
     none = AF.words(_co(), "contingent", "contingent liabilities?")
-    assert D.validate(none) == [] and none["blocks"][0]["text"] == "FinLit hasn't read what Dixon's newest annual report says on contingent liabilities, litigation and guarantees."
+    assert D.validate(none) == [] and none["blocks"][0]["text"] == "FinLit hasn't read the contingent liabilities note of Dixon's newest annual report yet."
+    listed = AF.words(_co(filings=[{"item_date": date(2026, 8, 5), "category": "Annual Report", "title": "Annual Report 2025-26", "link": "https://example.invalid/ar26.pdf"},
+                                   {"item_date": date(2026, 8, 1), "title": "Intimation of the annual report's dispatch", "link": "https://example.invalid/x.pdf"}]),
+                      "risks", "What are the main risks to its business?")
+    t = D.to_text(listed)
+    assert D.validate(listed) == [] and listed["blocks"][0]["text"] == "FinLit hasn't read the risks section of Dixon's newest annual report yet."
+    assert "FinLit hasn't read the filing of 5 Aug 2026 yet." in t and "https://example.invalid/ar26.pdf" in str(listed)
+    assert AF.listed_report(_co(annual={"filed": "2026-08-05"}, filings=[{"item_date": date(2026, 8, 5), "title": "Annual Report", "link": "l"}])) is None
     assert "notes to the accounts" in D.to_text(none) and len(none["cells"]) == 0
     assert AF.asked_words("What are the contingent liabilities, and are any of them material?") == "contingent"
     assert AF.asked_words("Are there related-party transactions worth knowing about?") == "related_parties"
@@ -192,7 +199,7 @@ def test_insider_trades_newest_first_and_none_read_is_never_no_trade():
     assert D.validate(doc) == [], D.validate(doc)
     v = doc["blocks"][0]["text"]
     assert v.startswith("The latest trade FinLit has read: Rahul Sharma (promoter) sold") and "19 Dec 2026" in D.to_text(doc)
-    assert "could not be read as a form" in D.to_text(doc)
+    assert "Some insider filings can't be read by FinLit yet, so a trade can be missing." in D.to_text(doc)
     none = AF.insiders(_co(insider={"rows": [], "reader": INS["reader"]}, insider_since=date(2026, 11, 28)), "insiders?")
     assert D.validate(none) == [], D.validate(none)
     assert none["blocks"][0]["text"] == ("FinLit has read no insider or takeover-code trade in Dixon's filings since 28 Nov 2026. That is what "
@@ -230,7 +237,7 @@ def test_red_flags_lead_with_the_auditors_words_and_give_the_scores_as_scores_by
     gold = AF.redflags(_co(annual=ANNUAL, checks=CHECKS), Q44, "gold")
     assert D.validate(gold) == [], D.validate(gold)
     t = D.to_text(gold)
-    assert gold["blocks"][0]["text"].startswith("The auditor's report in Dixon's annual report of 5 Aug 2026 gives an unmodified opinion")
+    assert gold["blocks"][0]["text"].startswith("FinLit doesn't call accounts clean or find red flags itself; the auditor's report in Dixon's annual report of 5 Aug 2026 gives an unmodified opinion")
     assert "Piotroski F-score" in t and "−2.41" in t and "doesn't call accounts clean" in t and "no red flag" not in t.lower()
     free = AF.redflags(_co(annual=ANNUAL, checks=None), Q44, "basic")
     t = D.to_text(free)
@@ -238,7 +245,7 @@ def test_red_flags_lead_with_the_auditors_words_and_give_the_scores_as_scores_by
     off = AF.redflags(_co(annual=ANNUAL, checks=False), Q44, "basic")
     assert "part of" not in D.to_text(off)
     nothing = AF.redflags(_co(checks=False), Q44, "basic")
-    assert D.validate(nothing) == [] and nothing["blocks"][0]["text"].startswith("FinLit hasn't read the auditor's report")
+    assert D.validate(nothing) == [] and nothing["blocks"][0]["text"].startswith("FinLit doesn't call accounts clean or find red flags itself, and it hasn't read the auditor's report")
 
 
 def test_institutions_say_mutual_funds_are_inside_the_indian_institutions():
@@ -595,3 +602,54 @@ def test_the_listed_group_is_whole_on_one_year_and_one_basis_or_there_is_none(mo
     part = {"symbol": "RELIANCE", "name": "Reliance Industries", "short": "Reliance",
             "group": {"name": "x", "rows": [*group["rows"][:3], {**group["rows"][3], "period": "FY25"}]}}
     assert "Among" not in AF.market_share(part)["blocks"][0]["text"]                         # the builder, too, never shares out a part
+
+
+def test_the_figure_asked_leads_and_a_beta_the_plan_leaves_out_is_said_first():
+    who = _co(stock=STOCK, stats=STATS, prism=PRISM)
+    gold = AF.volatility(who, "What is Dixon's beta?", "gold")["blocks"][0]["text"]
+    assert gold.startswith("Dixon's beta against the Nifty 50 is {beta}: it moved more than the index")
+    paid = AF.volatility(who, "What is Dixon's beta?", "silver")
+    assert D.validate(paid) == [] and paid["blocks"][0]["text"].startswith("FinLit's beta for Dixon is part of the Gold and Platinum plans. Its share price ranged")
+    high = AF.volatility(who, "What is the 52 week high of Dixon?", "basic")["blocks"][0]["text"]
+    assert high.startswith("Dixon's 52-week high is {hi}, over the 52 weeks to 26 Dec 2026; its low was {lo}.")
+    assert "| Deepest fall from a high, over the last five years | 38.2% |" in D.to_text(AF.volatility(who, Q43, "gold"))
+
+
+@pytest.mark.parametrize("question, meant", [("What are the main risks in small-cap stocks?", False), ("How volatile is the Nifty?", False),
+                                             ("Have FIIs been buying Indian shares?", False), ("Who runs the RBI?", False), ("What does an auditor do?", False),
+                                             ("What are the main risks?", True), ("Any red flags?", True), ("Who's the auditor?", True),
+                                             ("How volatile is the stock?", True), ("Is this stock volatile compared with the market?", True)])
+def test_on_a_page_the_company_is_meant_only_when_a_word_points_to_it_or_nothing_else_is_asked_about(question, meant):
+    assert AF.page_meant(question) is meant and AF.asked(question)
+
+
+@pytest.mark.parametrize("question, ask", [("Did the promoters of Titan buy shares recently?", "insiders"), ("When is ITC's dividend date?", "dates"),
+                                           ("When does ITC report?", "dates"), ("How much is Infosys' CEO paid?", "pay"),
+                                           ("What is the 52 week high of SBI?", "volatility"), ("What is TCS's beta?", "volatility")])
+def test_the_questions_once_missed_are_routed(question, ask):
+    assert AF.asked(question) == ask
+
+
+def test_on_a_page_the_send_path_answers_for_the_page_only_when_it_is_meant(monkeypatch):
+    import asyncio
+
+    from finlit.ask import answersend as S
+    asked = []
+
+    async def none(*_):
+        return []
+
+    async def load(*_):
+        return None, {"DIXON": "Dixon Technologies"}
+
+    def answer(who, fact, *_):
+        asked.append(fact)
+        return None
+    _send(monkeypatch, {}, [])
+    monkeypatch.setattr(S.companies, "named_in", none)
+    monkeypatch.setattr(S.companies, "load", load)
+    monkeypatch.setattr(S.answerfacts, "answer", answer)
+    asyncio.run(S.build(None, "How volatile is the Nifty?", page_symbol="DIXON"))
+    assert asked == []
+    asyncio.run(S.build(None, "How volatile is the stock?", page_symbol="DIXON"))
+    assert asked == ["volatility"]

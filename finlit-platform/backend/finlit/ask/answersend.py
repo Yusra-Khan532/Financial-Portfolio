@@ -169,7 +169,7 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         behind = None
     if behind and not answerplan.elsewhere(question):      # what makes its ROE, how long customers take to pay, its cash, how it earns
         plan = {"type": "held", "blocks": (), "sides": ("", "")}
-    fact = answerfacts.asked(question) if len(named) < 2 and (named or page_symbol) else None
+    fact = answerfacts.asked(question) if len(named) == 1 or (not named and page_symbol and answerfacts.page_meant(question)) else None
     if fact:                                               # one company's facts (its segments, dates, risks, auditor ...): their own document
         doc = await _facts(gw, pool, named, page_symbol, question, fact, levels, tier, one)
         if doc:
