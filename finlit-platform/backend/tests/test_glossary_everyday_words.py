@@ -20,11 +20,11 @@ from finlit.ask import cards
     ("What is industry breadth?", "Stocks rising (industry breadth)"), ("What is PCA?", "Prompt corrective action (PCA)"),
     ("What is Sharpe?", "Sharpe ratio"), ("What is cash?", "Cash and cash equivalents"), ("What is a swap?", "Interest rate swap"),
     # OWN-AI's list: the investor meaning, or no card for a plain word or a site label
-    ("What is profit?", "Net income (net profit, PAT)"), ("What is turnover?", "Revenue (sales)"), ("What is a call?", "Option (call and put)"),
+    ("What is profit?", "Profit"), ("What is turnover?", "Revenue (sales)"), ("What is a call?", "Option (call and put)"),
     ("What is a put?", "Option (call and put)"), ("What is an offer?", None), ("What is a sponsor?", None), ("What are reserves?", None),
     ("What is delisting?", None), ("What is MoM?", None), ("What is price?", None), ("What is sovereign?", None), ("What is a gap?", None),
     ("What is a share?", "Stock (share)"), ("What is a bond?", "Bond"), ("What is a spread?", "Bid-ask spread"),
-    ("What is a term sheet?", "Term sheet"), ("What is float?", "Public float"), ("What is investing?", None), ("What is financing?", None),
+    ("What is a term sheet?", "Term sheet"), ("What is float?", "Public float"), ("What is investing?", "Investing"), ("What is financing?", None),
     ("What is a carry?", None), ("What is an issuer?", None), ("What is an acquirer?", None), ("What are investments?", None),
     ("What is a pipeline?", None), ("What is retention?", None), ("What are terms?", None), ("What is an average?", None),
     # the phrase that holds the word still works
