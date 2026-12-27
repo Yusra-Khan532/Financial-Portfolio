@@ -87,3 +87,20 @@ def test_the_ownership_screen_reads_a_pathological_question_fast_and_parses_t2_t
     q = "In the Nifty 50, which companies saw FII holding rise\tby  more than\n2 percentage points between June 2025 and September 2026?"
     got = ladder.ownership_ask(q)
     assert got and got["where"] == "fii>2" and got["index"]
+
+
+def test_the_meaning_checks_collapse_whitespace_once_and_read_a_run_of_tabs_fast_and_the_same():
+    """CodeQL on #2697 (26 Dec 2026): asks_meaning's two tails and _asked_term's "what is the" check matched a \\s run on the member's text;
+    the text is collapsed once now. A run of tabs or spaces reads fast, and a question with odd whitespace answers as with single spaces."""
+    label = next(iter(dict(ladder.SUBJECTS)))
+    for run in ("\t" * 20000, " " * 20000, "\t \n" * 7000):
+        t = time.perf_counter()
+        ladder.asks_meaning(f"What is {label}{run}of", label)
+        ladder.asks_meaning(f"What does {label}{run}ratio{run}mean", label)
+        ladder._asked_term(f"{run}what is{run}the{run}x", named=True)
+        assert time.perf_counter() - t < 0.2
+    for a, b in ((f"What is the {label}\t of  TCS?", f"What is the {label} of TCS?"),
+                 (f"What does {label}\t\tmean?", f"What does {label} mean?")):
+        assert ladder.asks_meaning(a, label) == ladder.asks_meaning(b, label)
+    assert ladder._asked_term("What  is\tthe promoter holding?", named=True) is None
+    assert ladder._asked_term("What is the promoter holding?", named=True) is None
