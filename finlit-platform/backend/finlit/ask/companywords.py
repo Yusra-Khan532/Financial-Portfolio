@@ -281,6 +281,8 @@ def behind(words: Any, end: Any, topics: Sequence[str] = ("profit", "sales"), mo
     q = quarter_name(end)
     out: List[Dict[str, Any]] = []
     held = [w for w in (words or {}).get("said") or [] if q and w["quarters"] and w["quarters"][0] == q and w["section"] in ("cos", "quarter", "profit", "money", "risk") and _CUE.search(w["text"])]
+    name = str(((words or {}).get("does") or {}).get("name") or "").split(" ")[0]          # what the company said of its own business, told in a sector's drivers
+    held += [w for w in (words or {}).get("beside") or [] if q and name and w["quarters"][:1] == [q] and w["section"] == "drivers" and re.search(rf", {re.escape(name)} said on \d", w["text"])]
 
     def rank(w: Dict[str, Any]) -> Tuple[int, bool, int, int]:
         t = next((i for i, k in enumerate(topics) if _TOPIC[k].search(w["text"])), len(topics))

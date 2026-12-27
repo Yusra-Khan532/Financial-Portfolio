@@ -855,6 +855,54 @@
     ]
    }
   },
+  "say0.0": {
+   "value": "79%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "79%"
+  },
+  "say0.1": {
+   "value": "₹20,940 crore",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "₹20,940 crore"
+  },
+  "say0.2": {
+   "value": "308",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "308"
+  },
+  "say0.3": {
+   "value": "2,751,",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "2,751,"
+  },
+  "say0.4": {
+   "value": "77.6%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "77.6%"
+  },
+  "say0.5": {
+   "value": "₹24,138 crore",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "₹24,138 crore"
+  },
   "np.low": {
    "value": 25.0,
    "unit": "inr_cr",
@@ -1109,6 +1157,15 @@
    ]
   },
   {
+   "kind": "howtoread",
+   "title": "What lies behind the quarter",
+   "text": "Blinkit's net order value rose {say0.0} to {say0.1} in Jul–Sep 2026 and it added {say0.2} dark stores to reach {say0.3} Eternal said on 21 Oct 2026; Eternal's revenue rose {say0.4} to {say0.5}.",
+   "source": "s2",
+   "sources": [
+    "s2"
+   ]
+  },
+  {
    "kind": "twosides",
    "left": {
     "title": "What went well",
@@ -1173,9 +1230,9 @@
    "kind": "howtoread",
    "title": "How to read a quarter",
    "text": "Sales show size, not strength, so see how much of them is kept as operating profit. Interest, depreciation and tax come out after that. Before trusting the last line, check whether a one-off item has bent it.",
-   "source": "s2",
+   "source": "s3",
    "sources": [
-    "s2"
+    "s3"
    ]
   },
   {
@@ -1209,6 +1266,12 @@
     },
     {
      "id": "s2",
+     "name": "FinLit Learn: Consumer Services, growth drivers",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/consumer-services?view=full"
+    },
+    {
+     "id": "s3",
      "name": "FinLit Glossary: Operating profit",
      "link": "/glossary/operating-profit"
     }

@@ -183,3 +183,10 @@ def test_a_gain_inside_other_income_is_named_beside_its_quarter_and_on_the_bars(
     assert "How much other income is left without fair-value gains." in D.to_text(d) and "recovers. It made" not in D.to_text(d)
     plain = F.results("DIXON", "Dixon Technologies", who("DIXON")["fin"])
     assert "How much of the profit comes from other income." in D.to_text(plain) and "Whether other income recovers" not in D.to_text(plain)
+
+
+def test_what_the_company_said_of_its_own_growth_lies_behind_the_sales():
+    w = W.company_words("ETERNAL", ALL)
+    d = F.results("ETERNAL", "Eternal", who("ETERNAL")["fin"], words=w)
+    assert D.validate(d) == [] and "Blinkit's net order value rose 79% to \u20b920,940 crore in Jul\u2013Sep 2026 and it added 308 dark stores to reach 2,751, Eternal said on 21 Oct 2026" in D.to_text(d)
+    assert "Blinkit" not in D.to_text(F.results("ETERNAL", "Eternal", who("ETERNAL")["fin"], words=W.company_words("ETERNAL", ("free",))))

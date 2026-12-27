@@ -65,3 +65,26 @@ def test_it_is_sent_through_the_one_door(monkeypatch):
     monkeypatch.setattr(S.companies, "named_in", none)
     doc = asyncio.run(S.build(None, DEFENCE, levels=ALL))
     assert doc["type"] == "sector" and D.validate(doc) == [] and all(b.get("sources") for b in doc["blocks"] if b["kind"] in ("verdict", "table", "twosides", "watch"))
+
+
+def test_line_one_gives_the_size_the_growth_and_a_risk_and_the_table_the_largest_with_their_figures():
+    doc = X.sector(DEFENCE, ALL)
+    assert D.said(block(doc, "verdict")["text"], doc["cells"]) == (
+        "The aerospace and defence industry makes what India's armed forces fly, sail, fire and see with. The sector's 33 listed companies are worth \u20b99,51,752 crore; sales grew 23.3% in "
+        "Jul\u2013Sep 2026, at a 22.0% operating margin. A main risk is order timing and one buyer.")
+    t = block(doc, "table")
+    rows = {r["cells"]["name"]["text"]: {k: D.said("{" + c["cell"] + "}", doc["cells"]) if "cell" in c else c.get("text") for k, c in r["cells"].items()} for r in t["rows"]}
+    assert rows["Bharat Electronics"] == {"name": "Bharat Electronics", "does": "State-owned, makes radars, missile systems and other defence electronics.", "value": "\u20b93,09,204 crore", "growth": "26.5%", "margin": "27.9%"}
+    assert "Astra Microwave Products" in rows and "Zen Technologies" in rows and not any("company report" in n for n in rows)
+    worth = [float(re.sub(r"[^\d.]", "", r["value"])) for r in rows.values()]
+    assert worth == sorted(worth, reverse=True)
+    assert all(len(s.split()) <= 34 for s in re.split(r"(?<=[.])\s", block(doc, "definition")["text"]))
+    c = block(doc, "chart")
+    assert c["x"] == ["FY19", "FY25", "FY26"] and c["series"][0]["values"] == [10746.0, 23622.0, 38424.0] and c["note"] == "FY20 to FY24 are not held."
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_growth_and_margin_are_of_the_newest_quarter_over_when_the_report_was_written(name):
+    doc = X.sector(f"Explain the {name} sector in India", ALL)
+    when = {c["period"][:12] for k, c in doc["cells"].items() if k in ("size.growth", "size.margin") or k.endswith((".g", ".m")) and k.startswith("n")}
+    assert when <= {"Jul\u2013Sep 2026"}, when
