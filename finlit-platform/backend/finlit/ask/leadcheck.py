@@ -271,9 +271,12 @@ def closest_offered(text: Optional[str]) -> Optional[str]:
     first = next((x.strip() for x in (text or "").splitlines() if x.strip()), "")
     if not first.startswith(CLOSEST):
         return None
-    said = first[len(CLOSEST):].strip()
-    m = re.match(r"[\"“]([^\"”\n]{3,300})[\"”]", said)
-    return (m.group(1) if m else said.split("?")[0] + "?").strip()
+    said = _BADGE.sub(" ", first[len(CLOSEST):]).strip()
+    if said[:1] in "\"“":                   # quoted: up to its last closing quote (the question may quote a name: "China plus one")
+        end = max(said.rfind("\""), said.rfind("”"))
+        if end > 0:
+            return said[1:end].strip()
+    return (said.split("?")[0] + "?").strip()
 
 
 def closest_answers(question: Optional[str], text: Optional[str]) -> Tuple[bool, str]:

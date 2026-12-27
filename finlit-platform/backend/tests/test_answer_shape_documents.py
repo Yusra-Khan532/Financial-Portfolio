@@ -382,3 +382,12 @@ def test_the_same_denial_in_a_text_is_a_fail_too():
 def test_a_table_is_read_with_its_columns_and_first_row():
     doc = _general("x", "p", blocks=[_held_table("RBI's forecasts", ["Quarter", "CPI inflation", "GDP growth"], ["2026-27", "4.1%", "6.8%"])])
     assert "RBI's forecasts (Quarter, CPI inflation, GDP growth): 2026-27, 4.1%, 6.8% [FinLit Learn: p]" in A.parts_of_doc(doc).context
+
+
+def test_the_closest_question_offered_is_read_whole_when_it_quotes_a_name():
+    from finlit.ask import leadcheck as L
+    t = ('The closest question FinLit answers is: "Is the "China plus one" shift helping Indian specialty chemical makers?" '
+         '[FinLit Learn: Specialty Chemicals › Questions people ask]')
+    assert L.closest_offered(t) == 'Is the "China plus one" shift helping Indian specialty chemical makers?'
+    assert L.closest_offered('The closest question FinLit answers is: "How fast is China growing?" 4.5% a year.') == "How fast is China growing?"
+    assert L.closest_offered("FinLit's net profit rose.") is None
