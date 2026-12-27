@@ -211,7 +211,8 @@ def _of_ytm(i: Mapping[str, float]) -> Sum:
                "The one yearly rate at which all the coupons and the face value, brought back to today, add up to the price. It is found by trying rates until they do.",
                [("Price two rupees lower", ytm(p - 2, c, y)), ("Price two rupees higher", ytm(p + 2, c, y)), ("Coupon one point higher", ytm(p, c + 1, y))], ("Yield to maturity", "pct2"),
                [(f"The price is {side} the face value.", {"below": "So the yield is higher than the coupon: the buyer also gains the difference at the end.", "above": "So the yield is lower than the coupon: the buyer loses the difference at the end.", "at": "So the yield and the coupon are the same."}[side]),
-                ("It holds only if the bond is kept to the end.", "Sold earlier, the return depends on the price that day. It also assumes that the issuer pays in full, and that coupons earn the same rate.")], ("What is a bond's duration?", "What is a credit rating?"), note="Coupons are taken as paid once a year.")
+                ("It holds only if the bond is kept to the end.", "Sold earlier, the return depends on the price that day. It also assumes that the issuer pays in full, and that coupons earn the same rate.")], ("What is a bond's duration?", "What is a credit rating?"), note="Coupons are taken as paid once a year.",
+               drawn=_chart("What the buyer pays and gets, year by year", ["Today", *(f"Year {n}" for n in _years(y, 1))], [("Paid or received", [-p, *([c] * (y - 1)), c + 100])], "inr", "bar", note="The price is paid today, so it stands below nought. The last year brings the coupon and the face value."))
 
 
 def _of_duration(i: Mapping[str, float]) -> Sum:
@@ -295,7 +296,8 @@ def _no_cost() -> Sum:
                "The monthly rate at which the instalments, brought back to today, add up to what is really borrowed. The year's rate is twelve times that.",
                [("No discount lost, fee only", rate(0.0)), ("Twice the discount lost", rate(off * 2)), ("The same costs over twelve months", rate(off, 12))], ("True rate a year", "pct"),
                [("Look for the price for paying at once.", "If it is lower, the difference is interest under another name."), ("The same cost over fewer months is a higher rate.", "The money is borrowed for less time."), ("Tax can add a little.", "Tax may be charged on the interest part of a card's instalments, which this example leaves out.")],
-               ("What is the EMI on a \u20b950 lakh loan at 8.5% for 20 years?", "What is a credit score?"))
+               ("What is the EMI on a \u20b950 lakh loan at 8.5% for 20 years?", "What is a credit score?"),
+               drawn=_chart("What is really borrowed, and what is paid back", ["Really borrowed", "Paid back in instalments", "Cost of borrowing"], [("Amount", [price - off - fee, price, off + fee])], form="bar"))
 
 
 def _fund_cost() -> Sum:
@@ -316,7 +318,8 @@ def _cover() -> Sum:
     return Sum("Term cover is worked out from what a family would have to pay without your income. In a made-up example it comes to about {v}.", [("inc", "Family spending a year", inc, "money"), ("y", "Years it is needed", years, "count"), ("loan", "Loans still to repay", loan, "money"), ("goals", "Other goals, such as education", goals, "money"), ("have", "Savings and cover already held", have, "money")],
                [("spend", "Spending over those years", inc * years, "money"), ("need", "All that must be paid", inc * years + loan + goals, "money"), ("v", "Cover: that, less what is already held", v(), "money")], "Yearly spending times the years, plus loans and goals, less what is already saved.",
                [("Five more years of spending", v(n=years + 5)), ("A tenth more spending a year", v(a=inc * 1.1)), ("The loan already repaid", v(ln=0.0))], ("Cover", "money"),
-               [("This is one simple way.", "It takes prices and the money's own growth as cancelling out, so it is a rough figure."), ("The need changes with time.", "It falls as loans are repaid and children grow up, and rises with a new loan."), ("Term cover pays only on death in the term.", "It has no value at the end, which is why it costs less than plans that also save.")], ("What is term insurance?", "What is a claim settlement ratio?"))
+               [("This is one simple way.", "It takes prices and the money's own growth as cancelling out, so it is a rough figure."), ("The need changes with time.", "It falls as loans are repaid and children grow up, and rises with a new loan."), ("Term cover pays only on death in the term.", "It has no value at the end, which is why it costs less than plans that also save.")], ("What is term insurance?", "What is a claim settlement ratio?"),
+               drawn=_chart("What the cover is made of", ["Spending over those years", "Loans still to repay", "Other goals", "Already held", "Cover"], [("Amount", [inc * years, loan, goals, -have, v()])], form="bar", note="What is already held comes off, so it stands below nought."))
 
 
 def _dilution() -> Sum:
@@ -365,7 +368,8 @@ def _implied() -> Sum:
                [("t", "The two together (a straddle)", c + p, "inr"), ("v", "Move priced in: that over the share price", move(c + p), "pct")], "The price of the call plus the price of the put, divided by the share price.",
                [("Both options a half dearer", move((c + p) * 1.5)), ("Both options a half cheaper", move((c + p) * 0.5))], ("Move priced in", "pct"),
                [("It has a size and no direction.", "It says how much is being paid for a move, not which way it will go."), ("It covers every day until the options expire.", "Results day is only one of them, so an expiry close to it tells more."), ("Option prices often fall after results.", "The unknown is gone, so the options can lose value even when the share moves.")], ("What is implied volatility?", "What is a call option?"),
-               note="FinLit doesn't hold this figure for a company here.")
+               note="FinLit doesn't hold this figure for a company here.",
+               drawn=_chart("The share price today, and after a move of that size either way", ["After a fall", "Today", "After a rise"], [("Share price", [s - c - p, s, s + c + p])], "inr", "bar"))
 
 
 def flows_rate(flows: List[Tuple[float, float]]) -> float:

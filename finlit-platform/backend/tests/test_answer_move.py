@@ -86,3 +86,14 @@ def test_prices_that_stopped_are_never_told_as_the_newest():
     now = M.move("RELIANCE", "Reliance Industries", PRICES, NIFTY, FILED, "Why did Reliance fall last month?", last + timedelta(days=5))
     assert now["cells"]["px.now"]["period"] == now["cells"]["nx.now"]["period"] == "28 Sep 2026"          # the share and the market, to one day
     assert M.move("RELIANCE", "Reliance Industries", PRICES, NIFTY, FILED, "Why did Reliance fall last month?", last + timedelta(days=8)) is None
+
+
+async def test_the_day_it_is_asked_reaches_the_filler(monkeypatch):
+    from finlit.ask import answersend as A
+
+    async def read(gw, path, *_):
+        return PRICES if "price-1Y" in path else NIFTY if "indices" in path else FILED if "events" in path else {"name": "Reliance Industries"}
+    monkeypatch.setattr(A, "_read", read)
+    for day, there in ((date(2026, 10, 1), True), (date(2026, 12, 27), False)):
+        monkeypatch.setattr(A, "_today", lambda d=day: d)
+        assert (await A._moved(None, "RELIANCE", "Why did Reliance fall last month?") is not None) is there

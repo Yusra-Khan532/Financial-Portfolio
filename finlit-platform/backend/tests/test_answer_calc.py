@@ -185,3 +185,14 @@ def test_the_last_point_of_a_picture_is_the_result():
 def test_the_spread_s_picture_holds_its_two_limits():
     v = picture(BANK["TRD-16"])["series"][0]["values"]
     assert min(v) == -180 and max(v) == 320 and v == sorted(v)
+
+
+def test_what_is_paid_and_what_is_received_are_drawn():
+    bond = picture(BANK["BND-23"])["series"][0]["values"]
+    assert bond == [-98.0, 7.0, 7.0, 7.0, 7.0, 107.0] and sum(bond[1:]) == 135
+    cover = picture(BANK["PFT-10"])["series"][0]["values"]
+    assert sum(cover[:-1]) == pytest.approx(cover[-1], abs=0.02) and cover[-2] < 0
+    got, paid, cost = picture(BANK["PFT-14"])["series"][0]["values"]
+    assert paid - got == cost > 0
+    low, now, high = picture(BANK["EST-20"])["series"][0]["values"]
+    assert now - low == high - now == 66

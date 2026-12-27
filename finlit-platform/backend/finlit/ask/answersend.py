@@ -410,7 +410,7 @@ async def _moved(gw: Any, sym: str, question: str) -> Optional[Dict[str, Any]]:
     prices, events, index, stock = await asyncio.gather(
         _read(gw, f"/api/stocks/{sym}/price-1Y", "The price history"), _read(gw, f"/api/stocks/{sym}/events", "The filings"),
         _read(gw, "/api/indices/NIF50/history", "FinLit's index history", {"years": 2}), _read(gw, f"/api/stocks/{sym}", f"The company {sym}"))
-    return answermove.move(sym, _name(stock, sym), prices, index, events, question)
+    return answermove.move(sym, _name(stock, sym), prices, index, events, question, _today())
 
 
 def _words(sym: str, levels: Sequence[str]) -> Dict[str, Any]:
