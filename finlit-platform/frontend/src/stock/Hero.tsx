@@ -143,7 +143,8 @@ export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (
     </div></span>
   );
   const asOf = s.quote.asOf ? new Date(s.quote.asOf) : null;
-  const macro = useClassification(p.symbol).data?.macro_sector ?? null;   // NSE's macro sector (task #192), not the provider's mixed field
+  const level = useClassification(p.symbol), macro = level.data?.macro_sector ?? null;   // NSE's macro sector (task #192), not the provider's mixed field
+  const macroComing = level.isLoading && level.failureCount === 0;   // task #666: the code after it shows once its place is known, instead of jumping right
   const top = useRef<HTMLElement>(null);
   const lay = useReportLayout(top);   // task #532 L1, L2: Full view (default) or Side by side, written on .co-report
   const side = lay.shown === "side";
@@ -151,7 +152,7 @@ export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (
   return (
     <section className="band hero" id="hero" aria-label={`${p.name} research report`} ref={top}>
       <div className="wrap">
-        <div className="crumbs"><Link to="/research">Research</Link><span>›</span>{macro && <><span title="Macro sector (NSE)">{macro}</span><span>›</span></>}<span style={{ color: "var(--text)" }}>{p.nse || p.symbol}</span>
+        <div className="crumbs"><Link to="/research">Research</Link><span>›</span>{macro && <><span title="Macro sector (NSE)">{macro}</span><span>›</span></>}<span style={{ color: "var(--text)", visibility: macroComing ? "hidden" : undefined }}>{p.nse || p.symbol}</span>
           <LayoutPick value={lay.layout} onPick={lay.setLayout} hidden={!lay.wide} /></div>
         {/* Task #216 (README 2.1, header option D): four rows. 1: logo, name, the dots, price with the day's change, four buttons with a label under each
             icon (no Download). 2: Rating · Against peers · Market cap · Listed as. 3: NSE's four levels, Macro sector › Sector › Industry › Basic industry.

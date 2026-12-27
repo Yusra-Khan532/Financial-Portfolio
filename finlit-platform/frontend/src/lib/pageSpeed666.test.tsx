@@ -138,8 +138,23 @@ describe("the early answer is the page's own request", () => {
       expect(f).toHaveBeenCalledTimes(3);
     });
   });
+  // The report's own hook lives in lib/api beside apiGet, so it is checked at the network: one request in all, the early one, also for a changed symbol.
+  it.each([["TCS", "TCS"], ["M%26M", "M&M"], ["tatamotors", "TMPV"]])("a company report: /stocks/%s asks once, for %s", async (at, symbol) => {
+    const { apiGet, useSummary } = await vi.importActual<typeof import("./api")>("./api");
+    const { startEarly } = await vi.importActual<typeof import("./earlyStore")>("./earlyStore");
+    const f = vi.fn(async (_url: string) => new Response(JSON.stringify({ meta: { symbol } }), { status: 200 })); vi.stubGlobal("fetch", f);
+    try {
+      const path = earlyAnswer(`/stocks/${at}`)!;
+      expect(path).toBe(`/api/stocks/${encodeURIComponent(symbol)}`);
+      startEarly(path, apiGet(path));
+      const Page = () => <p>{useSummary(symbol).data?.meta.symbol ?? "waiting"}</p>;
+      show(<Page />);
+      await waitFor(() => expect(screen.getByText(symbol)).toBeTruthy());
+      expect(f).toHaveBeenCalledTimes(1);
+    } finally { vi.unstubAllGlobals(); }
+  });
   it("asks nothing for any other address", () => {
-    for (const p of ["/", "/funds", "/funds/compare", "/funds/screener", "/funds/120586/similar", "/ipo", "/ipo/all", "/ipo/0", "/superinvestors", "/learn", "/learn/sectors", "/learn/fno-academy/greeks", "/stocks/TCS"]) expect(earlyAnswer(p), p).toBeNull();
+    for (const p of ["/", "/funds", "/funds/compare", "/funds/screener", "/funds/120586/similar", "/ipo", "/ipo/all", "/ipo/0", "/superinvestors", "/learn", "/learn/sectors", "/learn/fno-academy/greeks", "/stocks", "/stocks/TCS/annual-report"]) expect(earlyAnswer(p), p).toBeNull();
   });
 });
 

@@ -20,6 +20,16 @@
   setTimeout(show, 10000);
   // "Desktop site" chosen in the phone Menu (lib/mobileNav.ts): lay the page out 1180px wide before the first paint, so the desktop site shows
   try { if (localStorage.getItem("finlit-desktop-site") === "1") { var vp = document.querySelector('meta[name="viewport"]'); if (vp) vp.setAttribute("content", "width=1180"); } } catch (e) {}
+  // Asks for script and style files as the page starts, exactly as the build's own loader asks for them (without crossOrigin the browser fetches a sheet twice).
+  var ask = function (files) {
+    for (var i = 0; i < files.length; i++) {
+      var ml = document.createElement("link"), css = /\.css$/.test(files[i]);
+      ml.rel = css ? "preload" : "modulepreload"; if (css) ml.as = "style";
+      ml.crossOrigin = "";
+      ml.href = files[i];
+      document.head.appendChild(ml);
+    }
+  };
   // The landing page's main picture is the product tour's poster (the dark recording's on the light page, the light one's on the dark: pages/Home.tsx
   // TOURS). Asked for here, it arrives with the page's code instead of after it has run (S6, task #666: about a second sooner on a phone).
   try {
@@ -30,15 +40,19 @@
       document.head.appendChild(pl);
       // The landing page's own script and style files (task #926): the build writes their addresses here (vite.config.ts), so they arrive with the main
       // script instead of being asked for after it has run.
-      var files = [/*landing-files*/];
-      for (var i = 0; i < files.length; i++) {
-        var ml = document.createElement("link"), css = /\.css$/.test(files[i]);
-        ml.rel = css ? "preload" : "modulepreload"; if (css) ml.as = "style";
-        ml.crossOrigin = "";   // as the build's own loader asks for them: without it the browser fetches the style sheet twice
-        ml.href = files[i];
-        document.head.appendChild(ml);
-      }
+      ask([/*landing-files*/]);
     }
+    // The same for the kinds of page people open first (src/lib/pageKinds.ts): [address, files] each, written into the page by the build. Not from the start, where they
+    // slowed the main script down and the logo stayed for them: from the moment the style sheet is in, so that they follow the main script on the line; a kind
+    // with large files (a third value) once every file the page itself names, its style sheet and its scripts, is in.
+    var list = document.querySelector('meta[name="page-files"]'), pages = list ? JSON.parse(list.content) : [], mine = null;
+    for (var k = 0; k < pages.length; k++) if (new RegExp(pages[k][0]).test(location.pathname)) mine = pages[k];
+    if (mine) document.addEventListener("load", function (e) {
+      if (!mine || !/^(module)?preload$/.test(e.target.rel)) return;
+      e.target.setAttribute("data-in", "");
+      if (mine[2] ? document.querySelector('link[rel="modulepreload"]:not([data-in]), link[as="style"]:not([data-in])') : e.target.getAttribute("as") !== "style") return;
+      ask(mine[1]); mine = null;
+    }, true);
   } catch (e) {}
   // The member's palette, saved as ready-made variables by the app, so the first paint is already in their colours.
   try {
