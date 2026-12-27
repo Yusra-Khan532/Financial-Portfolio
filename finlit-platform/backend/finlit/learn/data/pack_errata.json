@@ -22,5 +22,29 @@
   "old": "</span><span>Next release <b>Compliance by Aug 2026</b></span><span>Source: SEBI, AMFI</span>",
   "new": "</span><span>Source: SEBI, AMFI</span>",
   "why": "The 'Next release' line printed 'Compliance by Aug 2026', a date already past (KC-1, 26 Dec 2026). The rule in force is SEBI's Master Circular for Mutual Funds of 20 Mar 2026, in force since 1 Apr 2026; no source gives a next scheduled release for the category rules, so the line goes."
+ },
+ {
+  "doc": "B36|quick",
+  "old": "but most deductions such as 80C and HRA are not allowed.",
+  "new": "but most deductions, such as those under section 123 of the Income-tax Act, 2025 (earlier 80C) and HRA, are not allowed.",
+  "why": "The Income-tax Act, 2025 (No. 30 of 2025) replaced the Income-tax Act, 1961 (section 536(1)); the old regime's ₹1.5 lakh deduction is now its section 123 with Schedule XV (as passed, Gazette of 21 Aug 2025, p. 159; amendments checked on India Code up to Act No. 21 of 2026, read 26 Dec 2026). The coordinator, 26 Dec 2026: name section 123 and keep 80C beside it."
+ },
+ {
+  "doc": "B36|quick",
+  "old": "<td>80C, HRA and home-loan interest count only in the old regime</td>",
+  "new": "<td>Section 123 (earlier 80C), HRA and home-loan interest count only in the old regime</td>",
+  "why": "The Income-tax Act, 2025 (No. 30 of 2025) replaced the Income-tax Act, 1961 (section 536(1)); the old regime's ₹1.5 lakh deduction is now its section 123 with Schedule XV (as passed, Gazette of 21 Aug 2025, p. 159; amendments checked on India Code up to Act No. 21 of 2026, read 26 Dec 2026). The coordinator, 26 Dec 2026: name section 123 and keep 80C beside it."
+ },
+ {
+  "doc": "B36|quick",
+  "old": "<td>The new regime gives no 80C deduction for premiums.</td>",
+  "new": "<td>The new regime gives no section 123 (earlier 80C) deduction for premiums.</td>",
+  "why": "The Income-tax Act, 2025 (No. 30 of 2025) replaced the Income-tax Act, 1961 (section 536(1)); the old regime's ₹1.5 lakh deduction is now its section 123 with Schedule XV (as passed, Gazette of 21 Aug 2025, p. 159; amendments checked on India Code up to Act No. 21 of 2026, read 26 Dec 2026). The coordinator, 26 Dec 2026: name section 123 and keep 80C beside it."
+ },
+ {
+  "doc": "D06|quick",
+  "old": "Under the old regime, up to ₹1.5 lakh a year under Section 80C; the new regime has no 80C deduction;",
+  "new": "Under the old regime, up to ₹1.5 lakh a year under section 123 of the Income-tax Act, 2025 (earlier Section 80C); the new regime has no such deduction;",
+  "why": "The Income-tax Act, 2025 (No. 30 of 2025) replaced the Income-tax Act, 1961 (section 536(1)); the old regime's ₹1.5 lakh deduction is now its section 123 with Schedule XV (as passed, Gazette of 21 Aug 2025, p. 159; amendments checked on India Code up to Act No. 21 of 2026, read 26 Dec 2026). The coordinator, 26 Dec 2026: name section 123 and keep 80C beside it."
  }
 ]
