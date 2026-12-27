@@ -87,7 +87,7 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         faults = answerdoc.validate(doc) if doc else []
         if faults:
             log.warning("ask: the mix document is not sent: %s", "; ".join(faults[:3]))
-        return doc if doc and not faults else None
+        return answerdoc.with_sources(doc) if doc and not faults else None
     if not named and answertopic.asked(question):          # crude oil, small companies' risks, a REIT: FinLit's own Learn pages answer it
         if answertopic.asked(question) == "rural":
             doc = answertopic.rural(await _calls(pool, [s for s, _ in answertopic.RURAL]), tuple(levels))
@@ -102,7 +102,7 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         faults = answerdoc.validate(doc) if doc else []
         if faults:
             log.warning("ask: the sector document is not sent: %s", "; ".join(faults[:3]))
-        return doc if doc and not faults else None
+        return answerdoc.with_sources(doc) if doc and not faults else None
     if not named and answerrank.asked(question):           # "the five largest private banks and how their latest results compare"
         return await _ranked(gw, pool, question)
     held = answerholders.asked(question) if len(named) < 2 else None
@@ -135,7 +135,7 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         doc = None
         if len(syms) == 1:
             c = await _company(gw, syms[0], pool, ratios=held == "dividends", more=held or "", levels=levels)
-            doc = answerholders.dividends(c) if held == "dividends" else answerholders.holders(c, question)
+            doc = answerholders.dividends(c, question) if held == "dividends" else answerholders.holders(c, question)
     elif plan["type"] == "valuation":
         doc = None
         if len(syms) == 1:
@@ -202,8 +202,7 @@ async def _mix(gw: Any, named: Sequence[str], question: str, levels: Sequence[st
         latest = rat.get("latest") or {}
         num = lambda k: (latest.get(k) or {}).get("value") if isinstance((latest.get(k) or {}).get("value"), (int, float)) else None   # noqa: E731
         c = cls if isinstance(cls, dict) else {}
-        listed = (companies._cache.get("codes") or {}).get(sym)          # the name on FinLit's company list (symbol -> (symbol, name))
-        return {"symbol": sym, "name": answermix.short(listed[1] if listed and listed[0] == sym else sym), "sector": c.get("sector"), "industry": c.get("industry"),
+        return {"symbol": sym, "name": _name(None, sym, await _listed(gw, sym)), "sector": c.get("sector"), "industry": c.get("industry"),
                 "basic_industry": c.get("basic_industry"), "market_cap": num("market_cap"), "roe": num("roe"), "debt_to_equity": num("debt_to_equity"),
                 "report": str((rat.get("meta") or {}).get("generatedAt") or "")[:10] or None}
     held = [h for h in await asyncio.gather(*(one(s) for s in named[:answermix.MOST])) if h]
@@ -227,6 +226,9 @@ async def _read(gw: Any, path: str, subject: str, params: Optional[Dict[str, Any
 MEANT = {"TMCV": "Tata Motors Commercial Vehicles"}
 
 
+SHOUTED = {"IRCTC", "HUDCO", "NLCINDIA"}                    # names that are written in capitals
+
+
 def _name(stock: Any, sym: str, listed: str = "") -> str:
     """The company's name: its page's, else the company list's; its code only when neither is there."""
     if sym in MEANT:
@@ -234,7 +236,10 @@ def _name(stock: Any, sym: str, listed: str = "") -> str:
     name = " ".join(str(((stock or {}).get("profile") or {}).get("name") or listed or sym).split())
     for end in (" Limited", " Ltd.", " Ltd", " (India)"):               # "Dixon Technologies (India) Limited" is known as Dixon Technologies
         name = name.removesuffix(end)
-    return name
+    if name == sym and sym not in SHOUTED:                 # only a code was held: the name FinLit's own reports use for it
+        does = (_words(sym, ("free", "paid")).get("does") or {}).get("name")
+        name = str(does or name)
+    return " ".join(w.capitalize() if w.isalpha() and w.isupper() and len(w) >= 6 and w not in SHOUTED else w for w in name.split())          # "ETERNAL" is Eternal; ITC and TCS stay
 
 
 async def _listed(gw: Any, sym: str) -> str:
@@ -253,6 +258,9 @@ async def _series(gw: Any, key: Optional[str]) -> Dict[str, Any]:
     if key == "small":
         small, nifty = await asyncio.gather(*(_read(gw, f"/api/indices/{code}/history", "FinLit's index history", {"years": 5}) for code in ("NIFSMA250", "NIF50")))
         return {"small": (small or {}).get("rows"), "nifty": (nifty or {}).get("rows")}
+    if key == "it":
+        got = await _read(gw, "/api/indices/NIFIT/history", "FinLit's index history", {"years": 2})
+        return {"it": (got or {}).get("rows")}
     return {}
 
 

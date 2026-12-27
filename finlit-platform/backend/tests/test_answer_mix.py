@@ -54,14 +54,14 @@ def test_every_document_is_valid_private_and_starts_with_its_verdict_then_scope(
 def test_c31_says_what_the_mix_leans_on_with_each_industrys_risk_line():
     d = _doc(C31)
     text = D.to_text(d)
-    assert text.splitlines()[0] == ("These three companies are in three different sectors, but all three are large companies, each worth ₹3,70,277 "
-                                    "crore or more, so a fall in the whole market would touch them all.")
+    assert text.splitlines()[0] == (                                    # the coordinator, 27 Dec: line one answers what was asked, the main risks
+        "The main risks are each industry's own: deposit costs, unsecured-loan stress and the new loss rules for HDFC Bank; a US slowdown, AI price cuts "
+        "and a stronger rupee for Infosys; slower volumes, input costs and more tobacco tax for ITC.")
     sides = next(b for b in d["blocks"] if b["kind"] == "twosides")
-    assert sides["left"]["title"] == "What this mix spreads" and sides["right"]["title"] == "What it leans on"
-    assert sides["right"]["points"] == [
-        "HDFC Bank (Banks): Deposit costs, unsecured-loan stress and the new loss rules are the risks to watch.",
-        "Infosys (IT - Software): A US slowdown, AI price cuts and a stronger rupee would show first.",
-        "ITC (Diversified FMCG): Slower volumes, input costs and more tobacco tax would show first."]
+    assert sides["left"] == {"title": "What this mix spreads", "points": ["These three companies are in three different sectors."]}
+    assert sides["right"]["title"] == "What it leans on" and [D.said(p, d["cells"]) for p in sides["right"]["points"]] == [
+        "All three are large companies, each worth ₹3,70,277 crore or more, so a fall in the whole market would touch them all."]
+    assert text.count("Deposit costs") + text.count("deposit costs") == 1                       # a fact is said once
     assert [f["text"] for f in d["blocks"][-1]["items"]][0] == "Tell me the amounts"
 
 
@@ -73,7 +73,7 @@ def test_c31_on_a_plan_that_opens_no_risk_section_keeps_the_side_and_says_why():
 def test_c32_does_not_repeat_c31_and_says_finlit_chooses_no_investments():
     d = _doc(C32)
     text = D.to_text(d)
-    assert text.startswith("FinLit doesn't choose investments.")
+    assert text.startswith("In general terms, a mix is spread more widely when") and "FinLit doesn't choose investments" in d["blocks"][-3]["text"]          # the answer first
     assert "Deposit costs" not in text and "twosides" not in [b["kind"] for b in d["blocks"]]       # C3.1's lines are not said again
     assert "Healthcare (7.4%), Automobile and Auto Components (7.3%) and Oil, Gas & Consumable Fuels (6.8%)" in text
 
@@ -110,7 +110,7 @@ async def test_the_answer_document_is_built_from_the_companies_routes():
                                                        "meta": {"generatedAt": "2026-12-27T01:25:13+00:00"}}
     d = await answersend.build(FakeGateway(routes), C31, None, None, GOLD)
     companies._cache.update(at=0.0, names=[], symbols=set(), codes={})
-    assert d is not None and d["private"] is True and D.to_text(d).startswith("These three companies are in three different sectors")
+    assert d is not None and d["private"] is True and D.to_text(d).startswith("The main risks are each industry's own: deposit costs")
 
 
 # The local run of the 35 (27 Dec 2026): with a company FinLit has not classified, the verdict counted "2 sectors" (a typed figure) and with
@@ -128,3 +128,18 @@ def test_a_company_with_no_sector_is_named_never_counted(q, missing):
     assert "0 sectors" not in text and "2 sectors" not in text
     if q != C32:
         assert "isn't in FinLit's classification" in text or "aren't in FinLit's classification" in text
+
+
+def test_no_sector_reads_not_held_while_one_company_is_not_classified():
+    """The coordinator, 27 Dec: "Fast Moving Consumer Goods: not held" beside an unclassified ITC was a false statement."""
+    for q in (C32, C33):
+        text = D.to_text(M.mix(M.carried(q, [C31]), _unclassified("ITC"), GOLD))
+        assert "not held" not in text and "they're not in" not in text and "none of these companies is in" not in text
+    assert "| Fast Moving Consumer Goods | 5.3% | not known for ITC |" in text and "FinLit can't say which sectors are missing" in text.splitlines()[0]
+    assert "main risks are each industry's own" not in D.to_text(M.mix(C31, _unclassified("ITC"), GOLD))          # the risks of two are not the mix's
+
+
+def test_a_company_is_named_as_it_writes_itself():
+    from finlit.ask.answersend import _name
+    assert _name(None, "ETERNAL", "ETERNAL Ltd") == "Eternal" and _name(None, "TATASTEEL", "Tata Steel Ltd") == "Tata Steel"
+    assert [_name(None, s, n) for s, n in (("ITC", "ITC Ltd"), ("IRCTC", "IRCTC"), ("MRF", "MRF Ltd"))] == ["ITC", "IRCTC", "MRF"]

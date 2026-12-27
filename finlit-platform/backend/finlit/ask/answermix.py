@@ -166,6 +166,24 @@ def _sectors(held: Sequence[Dict[str, Any]]) -> List[str]:
     return out
 
 
+_TOLD_AS = re.compile(r"^(.+?) (?:are the risks to watch|would show first|are the main risks|matter most|come first)\.$")
+
+
+def _leading(held: Sequence[Dict[str, Any]], levels: Sequence[str]) -> str:
+    """"The main risks are each industry's own: deposit costs and unsecured-loan stress for HDFC Bank; ...", every one from the lead of FinLit
+    Learn's report on that industry; '' when one of the companies has no such line, for a risk of only some would read as the whole."""
+    parts = []
+    for h in held:
+        line = risk_line(industry_doc(h), levels)
+        m = _TOLD_AS.match(line[0]) if line else None
+        if not m or D.typed_figure(m[1]):
+            return ""
+        keep = m[1] if m[1][:2].isupper() or re.match(r"(?:A|An) [A-Z]", m[1]) else m[1][0].lower() + m[1][1:]
+        parts.append(f"{re.sub('^A ', 'a ', keep)} for {h['name']}")
+    text = f"The main risks are each industry's own: {'; '.join(parts)}."
+    return text if len(text.split()) <= F.VERDICT_WORDS else ""
+
+
 def _risks(held: Sequence[Dict[str, Any]], levels: Sequence[str]) -> Optional[Dict[str, Any]]:
     doc = F._Doc()
     rows = []
@@ -202,7 +220,8 @@ def _risks(held: Sequence[Dict[str, Any]], levels: Sequence[str]) -> Optional[Di
                                              doc.source(f"FinLit company report, ratios: {least['name']}", date=least.get("report"),
                                                         link=f"/stocks/{least['symbol']}")))
         big = f", but all {word} are large companies, each worth {{{low}}} or more, so a fall in the whole market would touch them all"
-    verdict = {"kind": "verdict", "text": f"{spread}{big}."}
+    first = _leading(held, levels)                       # the question asks for the risks: they come before where the companies are filed
+    verdict = {"kind": "verdict", "text": first or f"{spread}{big}."}
     table = _table("The companies in this mix", (("name", "Company", "text"), ("ind", "Industry (NSE)", "text"), ("cap", "Market value", "money"),
                                                  ("roe", "Return on equity", "percent"), ("de", "Debt against equity", "multiple")), rows)
     spreads, leans, missing = [], [], []
@@ -223,6 +242,10 @@ def _risks(held: Sequence[Dict[str, Any]], levels: Sequence[str]) -> Optional[Di
              "left": {"title": "What this mix spreads", "points": spread_points[:4], **({} if spread_points else {"emptyWhy": "All the companies are in one sector."})},
              "right": {"title": "What it leans on", "points": leans[:4],
                        **({} if leans else {"emptyWhy": "FinLit's reports on these industries hold no risk line open to your plan."})}}
+    if first:                                              # the industries' risks are in line one and the industries in the table: neither is told again
+        sides = {**(sides or {}), "left": {"title": "What this mix spreads", "points": [f"{spread}."]}, "right": {"title": "What it leans on", "points": [
+            f"All {word} are large companies, each worth {{mix.smallest}} or more, so a fall in the whole market would touch them all."]}} if big else \
+            {"kind": "howtoread", "title": "What this mix spreads", "text": f"{spread}."}
     gap = {"kind": "nothold", "text": f"FinLit Learn holds no risk line on the industry of {_and(missing)} open to your plan."} if missing and leans else None
     if not spread_points and not leans:            # nothing to set on either side: no empty block, one line says why
         sides = None
@@ -244,7 +267,7 @@ def _diversify(held: Sequence[Dict[str, Any]], levels: Sequence[str]) -> Optiona
     doc = F._Doc()
     m, rest, _ = _not_held(held, levels)
     blocks: List[Optional[Dict[str, Any]]] = [
-        {"kind": "verdict", "text": "FinLit doesn't choose investments. In general terms, a mix is spread more widely when it holds companies in more "
+        {"kind": "verdict", "text": "In general terms, a mix is spread more widely when it holds companies in more "
                                     "sectors, of more sizes, and more than one kind of asset."},
         _scope(held, "what a mix is spread across, in general terms; the sectors from the Nifty 500's page on FinLit Learn.")]
     funds = doc.source("FinLit Learn: Mutual fund categories explained", link="/learn/economy/mutual-fund-categories")
@@ -253,7 +276,10 @@ def _diversify(held: Sequence[Dict[str, Any]], levels: Sequence[str]) -> Optiona
                                                "holds at least a quarter in each.", "source": funds},
            {"claim": "More than one kind of asset.", "meaning": "Shares, bonds and gold respond to different things; a Multi Asset fund, by its rules, "
                                                               "holds at least a tenth in each of three.", "source": funds}]
-    if m and rest:
+    unc = _unclassified(held)
+    if unc:                                                # no sector is called absent while one company's own is not known
+        pts[0]["meaning"] += f" {unc[0].upper() + unc[1:]}, so the sectors missing here can't be named."
+    if m and rest and not unc:
         src = doc.source(f"FinLit Learn: {m[1]}", date=m[3], link=m[2])
         top = rest[:3]
         for i, (s, w) in enumerate(top):
@@ -261,8 +287,8 @@ def _diversify(held: Sequence[Dict[str, Any]], levels: Sequence[str]) -> Optiona
         pts[0]["meaning"] += " The largest sectors of the Nifty 500 that none of these companies is in: " + \
             _and([f"{s} ({{ns{i}}})" for i, (s, _) in enumerate(top)]) + "."
     blocks.append({"kind": "points", "title": "What a mix is spread across", "items": pts})
-    if not m:
-        blocks.append({"kind": "nothold", "text": "The Nifty 500's sector weights are in a part of FinLit Learn your plan doesn't open."})
+    blocks.append({"kind": "nothold", "text": "FinLit doesn't choose investments: this is how spreading works, not what to buy."
+                   + ("" if m else " The Nifty 500's sector weights are in a part of FinLit Learn your plan doesn't open.")})
     return _close(blocks, doc, [h["name"] for h in held], ["Which sectors am I missing?", "What are the main risks in this mix?"])
 
 
@@ -289,18 +315,22 @@ def _missing(held: Sequence[Dict[str, Any]], levels: Sequence[str]) -> Optional[
     src = doc.source(f"FinLit Learn: {m[1]}", date=m[3], link=m[2])
     when = f"weight in the Nifty 500, {D.day(m[3])}"
     doc.cells["mine"] = D.cell(round(mine_w, 2), "pct", when, src)
-    for i, (s, w) in enumerate(rest[:3]):
+    unknown = _and([h["name"] for h in held if not h.get("sector")])
+    for i, (s, w) in enumerate(rest[:3] if not unknown else []):
         doc.cells[f"top{i}"] = D.cell(w, "pct", when, src)
     verdict = {"kind": "verdict", "text": f"These companies are in {_and(sectors)}, which together weigh {{mine}} of the Nifty 500. The largest "
                                           f"sectors they're not in are " + _and([f"{s} ({{top{i}}})" for i, (s, _) in enumerate(rest[:3])]) + "."
                                           + (f" {unc[0].upper() + unc[1:]}." if unc else "")}
+    if unknown:
+        verdict["text"] = (f"{_and([h['name'] for h in held if h.get('sector')])} {'is' if len([h for h in held if h.get('sector')]) == 1 else 'are'} in {_and(sectors)}, {{mine}} of the Nifty 500 by weight. "
+                           f"{unc[0].upper() + unc[1:]}, so FinLit can't say which sectors are missing.")
     rows = []
     shown = [x for x in m[0] if x[0] in sectors] + rest[:max(0, 10 - len([x for x in m[0] if x[0] in sectors]))]
     shown = [x for x in m[0] if x in shown]                                   # in the page's own order, the heaviest first
     for i, (s, w) in enumerate(shown):
         cid = f"w{i}"
         doc.cells[cid] = D.cell(w, "pct", when, src)
-        rows.append([s, "{" + cid + "}", "held" if s in sectors else "not held"])
+        rows.append([s, "{" + cid + "}", "held" if s in sectors else f"not known for {unknown}" if unknown else "not held"])
     left = [x for x in m[0] if x not in shown]
     note = ""
     if left:
