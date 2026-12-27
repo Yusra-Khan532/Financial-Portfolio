@@ -1638,7 +1638,7 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
             elif back:      # two companies the member's last question named, and "its": asked back once, never guessed
                 fb = {"rung": "clarify", "text": back, "pages": [], "tools": []}
             elif phrase:    # COM-31: "this stock" with no company named and no company's page: ask which, never guess (no model, not counted)
-                fb = {"rung": "clarify", **clarify.which_one(phrase), "tools": []}
+                fb = {"rung": "clarify", **clarify.which_one(phrase, question), "tools": []}
             else:
                 fb = await ladder.no_model(gw, question if kind == "summary" else asked, named=named, intro=ladder.DATA_INTRO_NO_MODEL)
                 if kind == "question" and fb.get("rung") == "data" and fb.get("pieces") and not named:   # the general document (with_document):

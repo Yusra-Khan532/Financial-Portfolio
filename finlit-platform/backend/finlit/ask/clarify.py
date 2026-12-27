@@ -154,13 +154,31 @@ _UNANCHORED = re.compile(r"\b(?:this|that|these|those)\s+(company|companies|stoc
                          re.I)
 _WHICH = {"company": "company", "companies": "companies", "stock": "company", "stocks": "companies", "share": "company", "shares": "companies",
           "scheme": "fund", "schemes": "funds", "fund": "fund", "funds": "funds", "bank": "bank", "insurer": "insurer", "ipo": "IPO"}
-_WHERE = {"fund": ("the fund's page", "/funds"), "funds": ("the funds' pages", "/funds"), "IPO": ("the IPO's page", "/ipo")}
+_WHERE = {"ETF": ("the ETF's page", "/etfs"), "fund": ("the fund's page", "/funds"), "funds": ("the funds' pages", "/funds"), "IPO": ("the IPO's page", "/ipo")}
 
 
 # MFD-17 (the coordinator, 27 Dec 2026): "Is there an exit load, and when does it end?" asks of one fund it never names; a fund's own terms are
 # set fund by fund, so it is asked back which fund, with what the term means from the Glossary.
 _FUND_TERM = re.compile(r"\b(?:is there|does it (?:have|charge)|do they charge|what is the|how much is the)\s{1,3}(?:an?\s{1,3}|the\s{1,3})?"
                         r"(exit load|entry load|lock-in(?: period)?|expense ratio|minimum (?:sip|investment))\b(?!\s{1,3}(?:on|for|of|in)\s)", re.I)
+
+
+# The coordinator's A1 (27 Dec 2026, 12:33): "the company's", "the bank's", "the fund's", "the stock", "the IPO", "the deal" point at one the
+# question never names just as "this company" does (COM-10, BNK-08, MFD-11, DEA-08 ...): asked which one, never "not held". "A company's",
+# "a listed company", "a bank" are general (DEA-19, REG-07, BNK-11) and never match; nor do "the stock market", "the share of", "the central bank".
+_THE_ONE = re.compile(r"(?<!\bif\s)(?<!\bwhen\s)(?<!\bonce\s)\b(?:the|this|that)\s(company|bank|fund|stock|ETF|IPO|deal|merger|buyback|scheme|insurer)(?:'s|\u2019s)?\b"
+                      r"(?!\s(?:market|markets|exchange|exchanges|industry|industries|sector|rate|index|indices|house|houses|universe)\b)")
+_THIS_KIND = re.compile(r"\bthis\s(?:[a-z]{3,12}\s(?:or\s)?){1,3}(ETF|fund)\b")     # ETF-12: "this sector or thematic ETF"
+# One company's own items asked with no company named and no name at all in the question (COM-19, 26, 27, 28, 29, 32, 37, 38, 44)
+_ONE_ITEM = re.compile(r"\bthe\s(CEO|auditor|contingent liabilities|dividend yield|next results|record date|latest annual report|last earnings call)\b"
+                       r"(?!\s(?:of\s(?:a|an|any|every)|season|seasons)\b)"
+                       r"|^\s{0,3}(?:have|did)\s(insiders|promoters)\b|^\s{0,3}are there (?:any\s)?(related-party transactions)\b"
+                       r"|\bwhat did (management) say\b", re.I)
+_NAME = re.compile(r"(?<!^)(?<![.?!]\s)\b[A-Z][a-z]{2,}")      # a capitalised word past the first: a name the question gives
+_DEFINES = re.compile(r"^\s{0,3}(?:what is|what are|how does|how do)\s(?!the\b)|\bwhy (?:does|do) (?:it|this|they) matter\b|"
+                      r"^\s{0,3}how does the \w+ work\b", re.I)
+_WHICH_OF = {"company": "company", "bank": "bank", "fund": "fund", "stock": "stock", "etf": "ETF", "ipo": "IPO", "deal": "deal",
+             "merger": "deal", "buyback": "buyback", "scheme": "fund", "insurer": "insurer"}
 
 
 def unanchored(question: str, named: List[str], symbol: Optional[str]) -> Optional[str]:
@@ -171,14 +189,36 @@ def unanchored(question: str, named: List[str], symbol: Optional[str]) -> Option
     m = _UNANCHORED.search(question or "")
     if m:
         return m.group(0)
+    t = _THE_ONE.search(question or "") or _THIS_KIND.search(question or "")
+    if t:
+        return t.group(0)
+    i = _ONE_ITEM.search(question or "")
+    if i and not _NAME.search(question or ""):
+        g = next(x for x in i.groups() if x)
+        return f"the {g}" if i.group(0).lower().startswith("the ") else g     # whose CEO, auditor, results: one company's, never named
     f = _FUND_TERM.search(question or "")
     if f and re.match(r"^\s{0,3}(?:is there|does it|do they)\b", question or "", re.I):
         return f.group(1).lower()                         # a fund's own term asked of a fund the question never names
     return None
 
 
-def which_one(phrase: str) -> Dict[str, Any]:
-    """The short question back for an unanchored question, with the page to ask from. Pure: tested."""
+def which_one(phrase: str, question: str = "") -> Dict[str, Any]:
+    """The short question back for an unanchored question, with the page to ask from. With a definition part asked ("What is merger arbitrage,
+    and ...", "..., and why does it matter?"), the Glossary's meaning leads (the coordinator, 27 Dec 2026: DEA-14, BNK-08). Pure: tested."""
+    meaning = None
+    if question and _DEFINES.search(question):
+        try:
+            from .nearest import have_opener
+            meaning = have_opener(question)
+        except Exception:  # noqa: BLE001
+            meaning = None
+    got = _which_one(phrase)
+    if meaning:
+        got = {**got, "text": meaning + "\n\n" + got["text"]}
+    return got
+
+
+def _which_one(phrase: str) -> Dict[str, Any]:
     if _FUND_TERM.search(f"is there an {phrase}"):     # a fund's own term: which fund, then what the term means (the Glossary's words)
         text = (f"Which fund do you mean? Each fund sets its own {phrase}, and the question names none. Name the fund, or ask it from the fund's "
                 f"page on FinLit, and FinLit AI will answer from its data.")
@@ -188,7 +228,8 @@ def which_one(phrase: str) -> Dict[str, Any]:
         except Exception:  # noqa: BLE001
             meaning = None
         return {"text": text + ("\n\n" + meaning if meaning else ""), "pages": [{"to": "/funds", "label": "Find it on FinLit"}]}
-    noun = _WHICH.get(phrase.split()[-1].lower(), "company")
+    last = re.sub(r"(?:'s|\u2019s)$", "", phrase.split()[-1]).lower()
+    noun = _WHICH.get(last) or _WHICH_OF.get(last, "company")
     where, to = _WHERE.get(noun, ("the company's page" if not noun.endswith("s") else "the companies' pages", "/screener"))
     text = (f"Which {noun} do you mean? The question says \"{phrase}\" but names none, and it was not asked from {where}. Name the {noun} in the question, or ask it "
             f"from {where} on FinLit, and FinLit AI will answer from its data.")
