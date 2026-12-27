@@ -4,7 +4,9 @@
 .mf-list .mf-main.mf-full { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 
 /* 2. quick screens: "one horizontal row of chips, plus 'What are these?'. One active chip at a time, shown filled green" */
-.mf-freq-bar { display: grid; gap: 8px; }
+/* the one column may shrink to the bar: a phone's unwrapped chips row no longer widens it, so "What are these?" opens no wider than the bar (26 Dec 2026:
+   617 px in a 336 px bar at 390 px) */
+.mf-freq-bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .mf-freq-bar .mf-freq-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .mf-freq-bar .mf-freq-k { margin-right: 2px; }
 .mf-list .mf-freq-bar .mf-freq-b[aria-pressed="true"] { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
@@ -15,7 +17,9 @@
    a desktop, and a phone's scrolling row has neither */
 .mf-list .fbar .mf-freq-bar { padding: 0 0 12px; }
 .mf-list .fb-phone .mf-freq-bar { padding: 0; border-bottom: 0; }
-.fb-phone .mf-freq-bar .mf-freq-row { flex-wrap: nowrap; }
+/* on a phone the chips row scrolls by itself, not the whole strip, so the box under it opens in view (it opened at left −614 px inside the strip) */
+.fb-phone .mf-freq-bar .mf-freq-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.fb-phone .mf-freq-bar .mf-freq-row::-webkit-scrollbar { display: none; }
 .fb-phone .mf-freq-bar .mf-freq-k { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* the chips speak for themselves on a phone */
 .fb-phone .mf-freq-bar .mf-freq-b, .fb-phone .mf-freq-bar .mf-freq-about { flex: none; min-height: 44px; }
 

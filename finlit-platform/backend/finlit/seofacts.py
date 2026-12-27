@@ -29,7 +29,7 @@ from datetime import date, datetime
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 from zoneinfo import ZoneInfo
 
-from . import seo
+from . import seo, settled_shares
 
 log = logging.getLogger(__name__)
 IST = ZoneInfo("Asia/Kolkata")
@@ -272,9 +272,12 @@ async def with_next_results(conn, sym: str, facts: dict) -> dict:
 async def with_identity(app, sym: str, facts: dict) -> dict:
     """Task #663: the company's ISIN and full name, added the way the API adds them to the summary it serves (api.with_isin): stored reports and
     kept facts carry neither the ISIN nor a name the provider cut at 35 characters (task #657). Each list is read once an hour per process."""
-    from . import company_names, isin as isin_mod
+    from . import company_names, isin as isin_mod, renames
     out = dict(facts)
     try:
+        olds = renames.formerly(await renames.held(app), sym)        # task #932: the symbols it had before
+        if olds:
+            out["formerly"] = olds
         if not out.get("isin"):
             code = (await isin_mod.symbol_isins(app)).get(sym)
             if code:
@@ -307,8 +310,9 @@ async def company_facts(conn, sym: str, consolidated: bool) -> tuple:
         sections = {}
         for r in rows:
             if r["statement"] == statement:
-                body = r["body"]
-                sections[r["section"]] = redact_section(r["section"], json.loads(body if isinstance(body, str) else bytes(body)), ANON.plan)
+                body = r["body"] if isinstance(r["body"], (bytes, bytearray)) else str(r["body"]).encode()
+                body, _ = settled_shares.guard_body(r["section"], bytes(body), "", sym)      # task #935: read past store.get_section, so its guard is laid here
+                sections[r["section"]] = redact_section(r["section"], json.loads(body), ANON.plan)
         facts = seo.company_facts(sections)
     try:
         from . import sector_api

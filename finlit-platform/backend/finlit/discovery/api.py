@@ -10,6 +10,7 @@ from __future__ import annotations
 import asyncio
 import gzip
 import json
+import logging
 import re
 from typing import Annotated, Any, Dict, List, Optional, Tuple
 
@@ -20,6 +21,7 @@ from pydantic import BaseModel, Field, StringConstraints
 from . import keywords as K
 from . import service
 
+log = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/discovery", tags=["discovery"])
 # Task #728 (14 Dec 2026): the board is the same for every visitor and was built again for each one (2 to 8.7 s measured from the US, the server's CPU
 # each time). It is now kept in the website process (finlit/hotcache.py): 10 minutes, as long as the browser and the page already keep it, then served
@@ -73,32 +75,53 @@ async def _kept_board(app: Any) -> Tuple[bytes, bytes]:
 Pages = Dict[str, Dict[str, Any]]
 
 
-async def _page_figures(app: Any, build: bool) -> Tuple[Optional[Pages], Optional[Pages]]:
-    """(board.theme_pages, board.sector_pages) from the kept board, worked out once per built board. None when the board holds no company (its data is
-    not there: a page then has no figure to state). `build` False: never builds a board; the last ones this process worked out, or None."""
+async def _page_figures(app: Any, part: str, build: bool = True) -> Optional[Pages]:
+    """board.theme_pages, sector_pages or group_pages (`part`) of the kept board, all worked out once per built board. None when the board holds no
+    company (its data is not there: a page then has no figure to state). One that cannot be worked out raises when it is asked for, and leaves the
+    others as they are. `build` False: never builds a board; the last ones this process worked out, or None."""
     from . import board
     from ..hotcache import CACHE
     last = getattr(app.state, "discover_pages", None)
     kept = (await _kept_board(app)) if build else CACHE.peek(await _board_key(app, "board"), stale=True)
-    if not kept:
-        return last[1] if last else (None, None)
-    body = kept[0]
-    if last is None or last[0] is not body:
-        def work():
-            b = json.loads(body)
-            return (board.theme_pages(b), board.sector_pages(b)) if b.get("rows") else (None, None)
+    if kept and (last is None or last[0] is not kept[0]):
+        body = kept[0]
+
+        def work() -> Dict[str, Any]:
+            b, out = json.loads(body), {}
+            for name, cut in (("themes", board.theme_pages), ("sectors", board.sector_pages), ("groups", board.group_pages)):
+                try:
+                    out[name] = cut(b) if b.get("rows") else None
+                except Exception as e:
+                    log.warning("discover: the %s pages' figures could not be worked out", name, exc_info=True)
+                    out[name] = e
+            return out
         last = app.state.discover_pages = (body, await asyncio.to_thread(work))
-    return last[1]
+    got = last[1][part] if last else None
+    if isinstance(got, Exception):
+        raise LookupError(f"discover: no figures for the {part} pages") from got
+    return got
 
 
 async def theme_pages(app: Any, build: bool = True) -> Optional[Pages]:
     """The theme pages' own figures (/discover/themes/<slug>)."""
-    return (await _page_figures(app, build))[0]
+    return await _page_figures(app, "themes", build)
 
 
 async def sector_pages(app: Any, build: bool = True) -> Optional[Pages]:
     """The sector and industry pages' own figures (/discover/sectors/..., /discover/industries/<slug>)."""
-    return (await _page_figures(app, build))[1]
+    return await _page_figures(app, "sectors", build)
+
+
+async def group_pages(app: Any) -> Optional[Pages]:
+    """The filing groups' own figures (/discover/changes/<key>)."""
+    return await _page_figures(app, "groups")
+
+
+async def topic_pages(app: Any) -> Dict[str, Any]:
+    """The Earnings calls view's and its topics' own figures (sources.topic_pages), read once per data version and kept like the board."""
+    from . import sources
+    from ..hotcache import CACHE
+    return await CACHE.get(await _board_key(app, "topics"), BOARD_TTL, lambda: sources.topic_pages(app.state.store), stale=BOARD_STALE)
 
 
 @router.get("/board")
