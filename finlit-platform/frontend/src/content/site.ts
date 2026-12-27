@@ -37,12 +37,22 @@ export const PRICING = [
 
 export const FOUNDER = {
   name: "Nishant Jain",
-  role: "Independent Equity Investor & Researcher",
+  role: "Founder, Independent Equity Investor & Researcher",
   credentials: ["B.Tech, IIT Kanpur", "Minor in Finance, IIT Kanpur", "CFA Level I Cleared", "NISM Certified Research Analyst"],
   bio: "Nishant studied engineering at IIT Kanpur, with a minor in finance. He looks for good businesses at sensible prices, keeps each position small enough that one mistake does not hurt, and thinks in years rather than weeks. These are his credentials, not a SEBI registration: FinLit is not registered with SEBI or AMFI.",
   linkedin: "https://www.linkedin.com/in/nishant-jain-1464071ab/",
   photo: `${import.meta.env.BASE_URL}team/nishant.webp`,
 };
+
+/** Task #784: the co-founders, named publicly with their agreement (the owner, 27 Dec 2026). The search data names the same people with the same titles:
+ *  backend/finlit/seo.py COFOUNDERS (backend/tests/test_team_784.py keeps the two equal). Add nobody without their yes; never invent a credential. */
+export const COFOUNDERS = [
+  { name: "Pranshu Mishra", role: "Co-founder and Chief Technology Officer (CTO)", background: "JEC, AI Engineer" },
+  { name: "Chinmay Jain", role: "Co-founder and Chief Operating Officer (COO)", background: "NIT Allahabad" },
+  { name: "Rochak Jain", role: "Co-founder and Chief Business Officer (CBO)", background: "IIT Roorkee, IIM Bangalore" },
+  { name: "Vedant Borse", role: "Co-founder and Chief Marketing Officer (CMO)", background: "SCMS Pune" },
+  { name: "Yusra Khan", role: "Co-founder, Product & Analytics", background: "IIT Kanpur" },
+];
 
 export const PILLARS = [
   { title: "Research", icon: "notes", text: "We read the numbers behind a company: how it earns, how much debt it carries, and whether the price asks too much." },

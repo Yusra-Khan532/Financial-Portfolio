@@ -7,7 +7,7 @@ latest quarterly results); the price check reuses the nightly market-wide quote 
 Checks (each gives checked / bad counts, a few examples and a plain-words message):
   price        our stored price is present and within 20% of the provider's latest quote
   basis        the latest quarter in our stored report is not older than the provider's latest quarter (a stale statement basis)
-  identities   profit and loss adds up (revenue less expenses is operating profit) and the EPS sign follows the profit
+  identities   profit and loss adds up (profit before tax and operating profit, in the statement's own layout) and the EPS sign follows the profit
   declared     results declared more than 3 days ago must not still read "report being updated"
   risk         price history exists, so the risk figures (volatility, worst fall) must exist
 
@@ -26,11 +26,15 @@ log = logging.getLogger("finlit.integrity")
 
 SAMPLE = 40                  # companies per night, one provider call each
 PRICE_TOLERANCE = 0.20       # stored price within 20% of the provider's quote
-IDENTITY_TOLERANCE = 0.15    # operating profit vs revenue less expenses, as a share of revenue
+IDENTITY_TOLERANCE = 0.001   # a sum of the profit and loss, as a share of revenue or income (351 stored years on 27 Dec 2026: all within it)
+WRITE_BACK = 0.05            # provisions written back can lift a bank's profit over its operating profit, by at most this share of income
+BANK_TOLERANCE = 0.01        # a bank's profit before tax holds the associates' and minority shares, a line the stored table does not have: at most this share of income
+ROUNDING = 0.05              # Rs crore: each line is rounded to 0.01, and a sum has up to five of them
 DECLARED_GRACE_DAYS = 3
 MIN_BARS_FOR_RISK = 250      # a year of daily prices
 META_LAST, META_CURSOR = "integrity:last", "integrity:cursor"
 EXAMPLES = 5
+KEEP = 100                   # the names kept of each check's findings (`all`)
 LEVELS = ("green", "amber", "red")
 
 
@@ -64,22 +68,92 @@ def check_basis(ours_latest: Any, provider_latest: Any, slack_days: int = 10) ->
     return None
 
 
-def check_identities(table: Dict[str, Any], tolerance: float = IDENTITY_TOLERANCE) -> List[str]:
-    """Problems in a profit-and-loss table ({'periods': [...], 'rows': {key: [...]}}): operating profit vs revenue less expenses, EPS sign vs profit."""
-    rows, periods, out = (table or {}).get("rows") or {}, (table or {}).get("periods") or [], []
+def check_identities(table: Dict[str, Any], lender: bool = False) -> List[str]:
+    """The problems read_identities() finds in a profit-and-loss table, newest period first."""
+    return [x for y in read_identities(table, lender) for x in y["problems"]]
+
+
+def read_identities(table: Dict[str, Any], lender: bool = False) -> List[Dict[str, Any]]:
+    """Each period of a profit-and-loss table as {period, layout, problems, notChecked}: `notChecked` is the reason its sums could not be read (then it is
+    neither right nor wrong), else None. The table ({'periods': [...], 'rows': {key: [...]}}), newest period first: the profit before tax, the operating profit
+    and the sign of the EPS. Corrected 27 Dec 2026 (task #675): the rule took revenue less expenses for the operating profit, but the expenses of a results
+    statement include finance costs and depreciation and FinLit's operating profit is struck before them (normalize/statements.py), so every company with
+    heavy interest or depreciation was reported.
+
+    Which layout a period has is read from its own profit before tax, never guessed from the operating profit:
+      inside   total income - expenses + exceptional items = profit before tax (Ind AS results): operating profit = revenue - (expenses - finance costs - depreciation)
+      outside  the finance costs and depreciation come off as well: operating profit = revenue - expenses
+    A lender's operating profit is struck after its finance costs (task #789); that is accepted for a company FinLit treats as a lender only.
+    Two statements have a line the stored table does not hold, so they are held to what can be said:
+      a bank      (a lender without a depreciation line) operating profit is before provisions, which are in the expenses but not listed: it may not be
+                  under total income - expenses (less WRITE_BACK), nor over total income - interest; profit before tax ties within BANK_TOLERANCE;
+                  a larger gap is "not checked", with its size, while the bank's exceptional items are not stored, and wrong when they are
+      an insurer  (total income is its revenue, no other income, no operating profit) the policyholders' surplus is not listed: not checked, but for the EPS sign
+    Each sum must hold within the rounding of its lines. A period without the lines a sum needs is not checked, with the reason."""
+    rows, periods = (table or {}).get("rows") or {}, (table or {}).get("periods") or []
+    years: List[Dict[str, Any]] = []
 
     def col(k: str, i: int) -> Optional[float]:
         a = rows.get(k) or []
         v = a[i] if i < len(a) else None
         return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
 
-    for i, per in enumerate(periods):
+    def ties(a: float, b: float, base: float) -> bool:
+        return abs(a - b) <= ROUNDING + IDENTITY_TOLERANCE * abs(base)
+
+    for i in range(len(periods) - 1, -1, -1):
+        per, out, sums = periods[i], [], 0
+        why: Optional[str] = None
         rev, exp, op, eps, np_ = col("revenue", i), col("expenses", i), col("operating_profit", i), col("eps", i), col("net_profit", i)
-        if rev and exp is not None and op is not None and abs(op - (rev - exp)) > tolerance * abs(rev):
-            out.append(f"{per}: operating profit {op:g} but revenue {rev:g} less expenses {exp:g} is {rev - exp:g}")
+        fin, dep, other, exc = (col(k, i) or 0.0 for k in ("finance_costs", "depreciation", "other_income", "exceptional_items"))
+        income, pbt = col("total_income", i), col("profit_before_tax", i)
+        insurer = income is not None and rev is not None and ties(income, rev, rev) and col("other_income", i) is None and op is None
+        bank = lender and col("depreciation", i) is None and income is not None and exp is not None
+        if income is None and rev is not None:
+            income = rev + other
+        outside = False
+        if None not in (income, exp, pbt) and not insurer:
+            sums += 1
+            due = income - exp + exc
+            if bank and abs(pbt - due) <= BANK_TOLERANCE * abs(income):
+                pass
+            elif bank and col("exceptional_items", i) is None:     # read by hand on 27 Dec 2026: State Bank FY24, Kotak FY25, Axis FY23 and three more, all right
+                why = (f"a bank's exceptional items are not stored, and its profit before tax is {abs(pbt - due):,.2f} crore {'over' if pbt > due else 'under'} "
+                       "its stored lines")
+            elif not ties(pbt, due, income):
+                outside = ties(pbt, due - fin - dep, income)
+                if not outside:
+                    out.append(f"{per}: profit before tax {pbt:g} but total income {income:g} less expenses {exp:g} and exceptional items {exc:g} is {due:.2f}"
+                               + (" (none are listed)" if col("exceptional_items", i) is None else ""))
+        if op is not None and exp is not None and (rev or bank):
+            sums += 1
+        if bank and op is not None and not any(ties(op, (rev or 0.0) - exp + dep + x, rev or 0.0) for x in (fin, 0.0)):
+            low, high = income - exp, income - fin
+            if not (low - ROUNDING - WRITE_BACK * abs(income) <= op <= high + ROUNDING):
+                out.append(f"{per}: operating profit {op:g} is not between total income less expenses ({low:.2f}) and total income less interest ({high:.2f})")
+        elif rev and exp is not None and op is not None:
+            due = rev - exp + (0.0 if outside else fin + dep)
+            if not (ties(op, due, rev) or (lender and ties(op, due - (0.0 if outside else fin), rev))):
+                twice = " (its revenue is its other income shown again)" if other and ties(rev, other, rev) and ties(income or 0.0, other, rev) else ""
+                parts = "" if outside or not (fin or dep) else f", with finance costs {fin:g} and depreciation {dep:g} added back,"
+                out.append(f"{per}: operating profit {op:g} but revenue {rev:g} less expenses {exp:g}{parts} is {due:.2f}{twice}")
         if eps and np_ and (eps > 0) != (np_ > 0):
             out.append(f"{per}: EPS {eps:g} has the opposite sign to profit {np_:g}")
-    return out
+        if insurer:
+            why = "an insurer's statement: the policyholders' surplus is not stored"
+        elif not sums:
+            why = "no expenses are stored" if exp is None else "neither a profit before tax nor an operating profit is stored to compare"
+        layout = "insurer" if insurer else "bank" if bank else "not known" if why else "outside" if outside else "lender" if lender else "ordinary"
+        years.append({"period": per, "layout": layout, "problems": out, "notChecked": why})
+    return years
+
+
+def identities_line(years: List[Dict[str, Any]]) -> Tuple[Optional[str], Optional[str]]:
+    """(the problem of one company in one line, why some of its periods were not checked). A company with no period checked and no problem has the second only."""
+    found = [x for y in years for x in y["problems"]]
+    left = [y for y in years if y["notChecked"]]
+    return ((found[0] + (f" (and {len(found) - 1} more)" if len(found) > 1 else "")) if found else None,
+            (f"{len(left)} of {len(years)} years: {left[0]['notChecked']}" if left else None))
 
 
 def check_declared(declared_on: Optional[date], quarter_end: Optional[date], stored_latest: Any, today: date, grace: int = DECLARED_GRACE_DAYS) -> Optional[str]:
@@ -121,7 +195,8 @@ def make_check(key: str, checked: int, bad_items: List[str]) -> Dict[str, Any]:
     bad = len(bad_items)
     level = grade(checked, bad) if checked else "green"
     text = msg.format(bad=bad, checked=checked) if bad else (OK_TEXT.format(checked=checked) if checked else "Nothing to check yet.")
-    return {"key": key, "label": label, "level": level, "checked": checked, "bad": bad, "message": text, "examples": bad_items[:EXAMPLES]}
+    return {"key": key, "label": label, "level": level, "checked": checked, "bad": bad, "message": text, "examples": bad_items[:EXAMPLES],
+            "all": bad_items[:KEEP]}
 
 
 def overall(checks: List[Dict[str, Any]]) -> str:
@@ -201,9 +276,12 @@ async def audit(store, client, sample: int = SAMPLE, today: Optional[date] = Non
         except Exception as exc:   # the declarations feed is optional for the rest of the audit
             log.warning("integrity: declared check skipped (%s)", type(exc).__name__)
         picks, cursor = await _next_sample(conn, sample)
+    unread: List[str] = []       # companies with periods the profit-and-loss check could not read, and why
     for sym, statement in picks:
         async with store.pool.acquire() as conn:
             fin = await conn.fetchval("SELECT body FROM snapshots WHERE symbol = $1 AND statement = $2 AND section = 'financials'", sym, statement)
+            bank = await conn.fetchval("SELECT body::jsonb -> 'dataQuality' ->> 'isBank' FROM snapshots WHERE symbol = $1 AND statement = $2 AND section = 'summary'",
+                                       sym, statement)
             met = await conn.fetchrow(
                 "SELECT metrics->>'volatility' AS v, metrics->>'max_drawdown' AS d, (SELECT count(*) FROM price_daily p WHERE p.symbol = $1) AS bars "
                 "FROM scores WHERE symbol = $1 AND statement = $2 AND model = 'v1' ORDER BY updated_at DESC LIMIT 1", sym, statement)
@@ -216,8 +294,16 @@ async def audit(store, client, sample: int = SAMPLE, today: Optional[date] = Non
             if w:
                 res["risk"][1].append(f"{sym}: {w}")
         if ypl:
-            res["identities"][0] += 1
-            res["identities"][1] += [f"{sym} {x}" for x in check_identities(ypl)[:2]]
+            years = read_identities(ypl, lender=bank == "true")
+            problem, left = identities_line(years)
+            if problem or any(not y["notChecked"] for y in years):     # a company none of whose years could be read is not "fine"
+                res["identities"][0] += 1
+            if problem:     # one line a company: the message counts companies
+                res["identities"][1].append(f"{sym} {problem}")
+            if left:
+                unread.append(f"{sym} {left}")
+        else:
+            unread.append(f"{sym}: no yearly profit and loss is stored")
         path, params, timeout = bundle_requests(sym, statement)["pl_quarterly"]
         try:
             theirs = latest_period_end(await client.get(path, params, timeout))
@@ -229,6 +315,9 @@ async def audit(store, client, sample: int = SAMPLE, today: Optional[date] = Non
         if w:
             res["basis"][1].append(f"{sym}: {w}")
     checks = [make_check(k, v[0], v[1]) for k, v in res.items()]
+    if unread:
+        c = next(c for c in checks if c["key"] == "identities")
+        c["notChecked"], c["message"] = unread, f"{c['message']} Not checked, in part or whole: {len(unread)} (for example {unread[0]})."
     out = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "level": overall(checks), "sampled": len(picks), "checks": checks}
     async with store.pool.acquire() as conn:
         await _meta_set(conn, META_LAST, out)
