@@ -1,0 +1,2868 @@
+{
+ "schema": 1,
+ "doc_id": "K058",
+ "path": "/learn/knowledge/mutual-funds/exchange-traded-funds-etfs",
+ "title": "Exchange-Traded Funds (ETFs)",
+ "category": "Mutual Funds, ETFs & Fund Investing",
+ "sub": "How an ETF differs from an index fund, how new units keep its price near NAV, why a premium can last, how to look up liquidity, and what a daily reset does to leveraged and inverse funds.",
+ "as_of": "2026-12-27",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "An exchange-traded fund is a fund that copies an index or a metal and whose units trade on a stock exchange like shares. India had 374 of them on 30 November 2026, with ₹12,47,974.75 crore in them (AMFI).",
+   "body_html": "<p>Two prices matter in an ETF. One is the NAV, the value of what a unit holds. The other is the market price, which buyers and sellers make through the day. The whole design of an ETF is there to keep the two close. This page tells how that works, and what happens on the days when it does not.</p><ul><li><b>Against an index fund.</b> Both can copy the same index. The index fund deals with its investors at the day's NAV. The ETF is traded at a market price, through a broker, from a demat account.</li><li><b>What keeps the price near NAV.</b> Large firms called market makers can create new units or cancel old ones in big blocks. When the price is above NAV they can gain by creating and selling, and that selling presses on the price.</li><li><b>Why a premium can stay.</b> If new units cannot be made, that pressure is missing. In September 2026 one ETF on foreign shares closed 66.7% above its NAV, by its fund house's own table.</li><li><b>Liquidity.</b> It rests on the quotes in the units and on how easily the securities inside can be traded, not on the day's volume alone.</li><li><b>Leveraged and inverse ETFs.</b> They aim at a multiple of one day's move, or its opposite. Over longer times the result can drift far from that multiple. FinLit found none in India.</li></ul><p>SEBI's rules ask for at least two market makers for each ETF, a live value on the exchange, and a way out through the fund house when the units trade too thinly. They do not promise that price and NAV will be equal. All made-up figures below are marked as assumed. The page describes; it suggests no fund and no trade.</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "India's fund regulations of 2026 describe an ETF by two marks: it holds the shares or bonds of an index in the same proportion as the index, and its units must be listed and traded on an exchange.",
+   "body_html": "<p>That definition has two halves. The first half makes an ETF a copying fund: nobody picks its shares. The second half sets it apart from other funds, because its units live on the exchange. Gold ETFs and silver ETFs have definitions of their own, since a metal is not an index of securities.</p><h3>Four words to know first</h3><ul><li><b>NAV</b>, net asset value, is what one unit is worth: everything the fund owns, less what it owes, divided by the number of units. The fund house publishes it for each business day.</li><li><b>Market price</b> is what a buyer pays a seller for a unit at a given second.</li><li><b>Premium</b> means that the price is above NAV. <b>Discount</b> means that it is below.</li><li><b>iNAV</b>, indicative NAV, is a running estimate of NAV during trading hours, shown on the exchange.</li></ul><h3>A small picture</h3><p>Think of a sealed box with one share of each of a hundred companies, cut into many equal slips. Each slip is a unit. Anyone can add up the prices of the shares and say what a slip should be worth: that is NAV. But slips are also passed from hand to hand in a market. If many people want slips and few are for sale, a slip can cost more than its part of the box.</p><p>What stops this from going far is a workshop that can seal new boxes. Bring the shares, and it gives fresh slips. Bring back enough slips, and it opens a box and returns the shares. That workshop is the fund house, and the people who may use it are mostly market makers. Much of this page is about that workshop, and about days when its door is closed.</p><h3>Where ETFs stand among funds</h3><p>An ETF is a mutual fund by law, run by an asset management company and watched by trustees. FinLit's page on <a href=\"/learn/sectors/financial-services/capital-markets/asset-management-company\">asset management companies</a> covers the listed firms that run such funds. SEBI places index funds and ETFs on one line of its list of schemes, which is laid out in <a href=\"/learn/knowledge/mutual-funds/mutual-fund-categories-in-india\">mutual fund categories in India</a>.</p><p>An ETF can be started with little: ₹10 crore for a debt or hybrid ETF and ₹5 crore for others. The usual rule that one investor may not own more than 25% of a scheme does not apply to ETFs, since a market maker may own many units for a while.</p><p>A fund of funds is a further layer. It is an ordinary fund that owns units of an ETF, so that people without a demat account can come in. It values those units at the exchange's closing price. If the ETF stands above its NAV, that premium is inside the fund of fund's own NAV.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "An ETF works through two doors: small investors trade existing units with each other on the exchange, while market makers and very large investors can have new units made, or old ones cancelled, at the fund house.",
+   "body_html": "<h3>The first door: the exchange</h3><p>A person who wants units places an order through a broker, as for a share. The smallest trade is one unit. In ICICI Prudential Nifty 100 ETF one unit was worth about ₹26.50 on 30 September 2026. The units come from someone who is selling, often a market maker. No money goes to the fund and no new unit is made. The fund does not even see the trade.</p><h3>The second door: creation units</h3><p>At the fund house, units are made and cancelled only in blocks called <b>creation units</b>. The four papers read here print the size of the block, and show how much it can differ:</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Scheme</th><th>Units in one block</th><th>Value of one block</th><th>Date of the value</th></tr></thead><tbody><tr><td>Nippon India ETF Nifty 50 BeES</td><td>50,000</td><td>₹1,38,87,350</td><td>30 September 2025</td></tr><tr><td>ICICI Prudential Nifty 100 ETF</td><td>2,50,000</td><td>₹66,26,150</td><td>30 September 2026</td></tr><tr><td>ICICI Prudential Gold ETF</td><td>1,10,000</td><td>₹1,38,35,943</td><td>30 September 2026</td></tr><tr><td>Motilal Oswal Nasdaq Q50 ETF</td><td>6,00,000</td><td>₹5,13,50,940</td><td>30 September 2025</td></tr></tbody></table></div><p>SEBI opens this door to two groups. Market makers may come with any number of blocks. Everyone else needs a single transaction above ₹25 crore. At the values printed above, that is about 38 blocks of the Nifty 100 ETF or 18 of the Nifty 50 one. For most people, then, the exchange is the only door.</p><h3>Creation, step by step</h3><ol><li>The market maker collects the <b>basket</b>: the shares of the index in the right numbers, or metal for a gold or silver ETF.</li><li>It hands the basket to the fund. A small amount of cash settles the difference between the basket and the value of the units.</li><li>The fund house issues one block of new units to the market maker.</li><li>The market maker sells those units on the exchange, one at a time or by the thousand, to whoever wants them.</li></ol><p>The cash part is there because a basket never matches exactly: the fund also has dividends due, some cash and some bills. In ICICI Prudential's own example for the Nifty 100 ETF, the basket was worth ₹65,61,511.17 and the units ₹66,26,150, so ₹64,638.83 was settled in cash. In its gold ETF the sum ran the other way. One kilogram of gold cost ₹1,47,61,296 and the block ₹1,38,35,943. The cash part was minus ₹9,25,353, which FinLit reads as money owed to the person who brings the gold.</p><p>Redemption is the same path backwards. Units go in, the basket comes out, and the units are cancelled.</p><h3>How this pulls the price towards NAV</h3><p>Suppose units trade 1% above the value of the basket. A market maker can collect a basket for ₹66,26,150, turn it into a block and pass the units on at 1% more. The gross gain is ₹66,261.50. Take 0.15% for trading costs and taxes, ₹9,939, and about ₹56,322 is left. The 1% and the 0.15% are assumed.</p><p>The gain is the reason to act, and the act has a side effect. The market maker is adding units to a market that was short of them. That presses the price down, towards NAV. As the gap shrinks, so does the gain, until the costs eat it. So a small gap can remain without anyone having failed.</p><p>When units trade below the value of the basket, the same firm can do the reverse. It collects cheap units on the exchange, hands in a block, receives the basket and sells that. Units leave the market, and the pressure on the price is upwards. This two-way trade is called <b>arbitrage</b>.</p><h3>How the block is paid for</h3><p>SEBI asks fund houses to make exchange in kind possible for market makers, basket against units, on a best effort basis. Cash is the other way; Nippon India's note names both. For ETFs on Indian shares a house may also let a market maker settle units and basket on a net basis, without paying the full value first. That lowers the money tied up in each round, which makes narrow gaps worth closing.</p><p>An order at the fund house is not priced at the evening NAV. It gets an <b>intra-day NAV</b>, built on the prices at which the basket was in fact bought or sold. The daily cut-off time, which matters so much in ordinary funds, does not apply. In this way the cost of one large order falls on the one who gave it and not on everyone else in the fund.</p><h3>The running value: iNAV</h3><p>A market maker, or anyone else, needs to know what a unit is worth at noon and not only at night. For that the exchange shows the iNAV. How fresh it is depends on what is inside:</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>What the ETF holds</th><th>How the iNAV is kept up</th></tr></thead><tbody><tr><td>Shares</td><td>Within 15 seconds of the market</td></tr><tr><td>Debt, or debt and shares together</td><td>At least four times a day, with 90 minutes or more between the two in the middle</td></tr><tr><td>Gold or silver</td><td>On the latest price available; it may stand still or move</td></tr><tr><td>A foreign index</td><td>On the latest data available; it may stand still while the foreign market is shut</td></tr></tbody></table></div><h3>Where the pull stops</h3><p>Arbitrage is an opportunity and not an order. In the texts of SEBI read here, a market maker is asked to quote. None of them says that it has to bring the price back to NAV; that is FinLit's reading. The pull also needs a working second door. If the basket cannot be had, or the fund cannot take money, the gap can stay open for months, as the case studies show.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "ETFs in India differ first by what they hold, and equity ETFs are the largest group, with 73.0% of the money in ETFs on 30 November 2026; after that by where the assets trade and by how the index is built.",
+   "body_html": "<h3>By what they hold</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Kind of ETF, 30 November 2026</th><th>Schemes</th><th>Money, ₹ crore</th><th>Folios</th></tr></thead><tbody><tr><td>Equity</td><td>283</td><td>9,10,893.72</td><td>1,96,32,410</td></tr><tr><td>Gold</td><td>26</td><td>1,69,192.53</td><td>1,33,37,265</td></tr><tr><td>Debt</td><td>40</td><td>94,500.12</td><td>17,24,136</td></tr><tr><td>Silver</td><td>20</td><td>67,353.63</td><td>56,26,889</td></tr><tr><td>Investing overseas</td><td>4</td><td>6,018.35</td><td>7,44,319</td></tr><tr><td>Hybrid (shares and debt)</td><td>1</td><td>16.41</td><td>965</td></tr><tr><td>All</td><td>374</td><td>12,47,974.75</td><td>4,10,65,984</td></tr></tbody></table></div><p>The count is AMFI's. FinLit's own ETF list, used on other pages, counts ETFs on the exchange on another day, so its total differs. AMFI's row for overseas ETFs has four schemes, while some ETFs on foreign indices may be counted elsewhere.</p><ul><li><b>Equity ETFs</b> follow a share index. SEBI keeps such an index from being too narrow: 10 stocks or more, a ceiling of 25% on any one of them (35% for a sector or theme), and 65% for the three largest together.</li><li><b>Gold and silver ETFs</b> keep at least 95% in the metal and in instruments linked to it. There is no index of securities; the price of the metal in India is the yardstick.</li><li><b>Debt ETFs</b> follow a bond index. Among them, overnight and liquid ETFs hold very short paper and are used to park money. How bond prices move is told in <a href=\"/learn/knowledge/mutual-funds/debt-mutual-funds\">debt mutual funds</a>.</li><li><b>ETFs on foreign indices</b> hold shares listed abroad. They bring currency moves, clocks that do not match, and limits on sending money out.</li></ul><h3>By how the index is built</h3><p>A plain index weighs companies by size. A factor index picks or weighs them by a trait such as momentum or low volatility. FinLit's page on <a href=\"/learn/economy/smart-beta-factor-etfs\">smart beta and factor ETFs</a> counts them, sets out their returns and tells about thin trading in some of them.</p><h3>ETF and index fund: the same index, two ways in</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Question</th><th>Index fund</th><th>ETF</th></tr></thead><tbody><tr><td>Whose hands do units come from?</td><td>The fund house issues them</td><td>A holder or market maker on the exchange</td></tr><tr><td>Which price applies?</td><td>NAV of the day, known after the close</td><td>The price at the moment of the trade</td></tr><tr><td>What is needed?</td><td>A folio with the house</td><td>A broker and a demat account</td></tr><tr><td>How small can the first step be?</td><td>₹25 as a monthly instalment in UTI Nifty 50 Index Fund (growth)</td><td>One unit, about ₹26.50 in ICICI Prudential Nifty 100 ETF on 30 September 2026</td></tr><tr><td>Can price and NAV part ways?</td><td>No: the deal is at NAV</td><td>Yes, both ways</td></tr><tr><td>Who takes the units back?</td><td>The fund house, at NAV</td><td>Someone on the exchange; the house only in special cases</td></tr><tr><td>What does it cost?</td><td>The expense ratio</td><td>The expense ratio, the broker, and the gap between bid and ask</td></tr></tbody></table></div><p>The money inside is run in the same way. What differs is the last step, between the fund and the person. An index fund takes that step at NAV every day, so its investors never meet a premium. An ETF hands it to a market, which is faster and works in single units, but which can ask more than NAV or pay less.</p><p>A regular monthly sum shows the difference well. ICICI Prudential's Nifty 100 ETF offers no systematic plan with the house. Some brokers may have a standing order of their own; FinLit did not read their terms. The other side of the choice, how an index fund copies its index and what it costs, belongs to the page on index funds.</p><h3>Leveraged and inverse ETFs</h3><p>Two more kinds exist abroad. A <b>leveraged ETF</b> aims at a multiple of what its index does in one day, such as twice or three times. An <b>inverse ETF</b> aims at the opposite of the day's move; some aim at twice the opposite. Most of them <b>reset</b> each day: at the end of the day the fund adjusts its position so that tomorrow starts again at the full multiple. The metrics section works out what this does over time.</p><p>India has no such ETF that FinLit could find. No scheme name in AMFI's tracking table for November 2026 carries the word leveraged or inverse. The rules behind that are told in the India section.</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "Four sums tell most of what an ETF holder needs to understand: the premium over NAV, the gap between bid and ask, the depth of the order book and, for leveraged funds abroad, the effect of the daily reset.",
+   "body_html": "<h3>Premium and discount</h3><b>Premium</b> = (price − NAV) ÷ NAV. At an NAV of ₹100 and a price of ₹105 the premium is 5%. A result below zero is a discount. During the day the iNAV takes the place of NAV.<p>What does a premium of 5% do to the one who pays it? With assumed prices, four endings are possible:</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>What happens next</th><th>Sale price</th><th>Result for a person who paid ₹105</th></tr></thead><tbody><tr><td>NAV unchanged, premium gone</td><td>₹100</td><td>−4.76%</td></tr><tr><td>NAV up 10%, premium gone</td><td>₹110</td><td>+4.76%</td></tr><tr><td>NAV up 10%, premium still 5%</td><td>₹115.50</td><td>+10%</td></tr><tr><td>NAV unchanged, premium still 5%</td><td>₹105</td><td>0%</td></tr></tbody></table></div><p>So a premium does no harm while it stays the same, takes something away when it narrows and adds when it widens. The person who pays it is relying on the next person paying it too. A discount has the same logic. If units taken at NAV are sold at 1% below it after NAV has risen 10%, the sale brings ₹108.90 for each ₹100 and the result is 8.90%, not 10%.</p><h3>The gap between bid and ask</h3><p>The <b>bid</b> is the best price that a buyer offers; the <b>ask</b> is the best price at which someone will sell. The distance between the two is the <b>spread</b>. Say the quotes are ₹99.90 and ₹100.10. The spread is ₹0.20, or 0.2% of the middle price of ₹100.</p><p>A person who puts ₹10,000 in at the ask and leaves at once at the bid gets ₹9,980.02 back. The round trip has cost ₹19.98 before any broker's charge. It is not billed as a charge. It is paid once on each round trip, so it weighs more on someone who trades often than on someone who stays for years.</p><h3>Depth</h3><p>A narrow spread can be a thin one. Suppose sellers offer 500 units at ₹100.10, 500 at ₹100.60 and 1,000 at ₹101.50, while the iNAV is ₹100. An order for 2,000 units at whatever price is on offer takes all three. It costs ₹2,01,850, or ₹100.925 a unit, which is 0.925% above the iNAV. The first quote alone would have suggested a far smaller cost. The order book here is invented.</p><p>This is why the kind of order matters. A <b>market order</b> takes whatever is on offer. A <b>limit order</b> names the worst price accepted; it can stay unfilled.</p><h3>Tracking difference, on NAV</h3><b>Tracking difference</b> is the fund's yearly return less that of its index. AMFI shows it for each ETF. Over the year to 30 November 2026 the Nifty 50 ETFs of Nippon India, SBI and UTI were 0.03, 0.05 and 0.04 points behind. Two ETFs on American indices were further behind: Motilal Oswal Nasdaq 100 ETF by 0.54 points and its Nasdaq Q50 ETF by 1.37.<p>These figures compare NAV with the index. The holder's own result runs from the price paid to the price received. A change in the premium between those two days comes on top, and it can be many times larger than the tracking gap.</p><h3>The daily reset, in numbers</h3><p>An assumed index starts at 100, rises 10% on the first day and falls back to 100 on the second. Costs are left out.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fund</th><th>After day one</th><th>After day two</th><th>Index over the two days</th></tr></thead><tbody><tr><td>Index itself</td><td>110</td><td>100</td><td>0%</td></tr><tr><td>Twice the daily move</td><td>120.00</td><td>98.18</td><td>0%</td></tr><tr><td>Opposite of the daily move</td><td>90.00</td><td>98.18</td><td>0%</td></tr><tr><td>Twice the opposite</td><td>80.00</td><td>94.55</td><td>0%</td></tr></tbody></table></div><p>The index is back where it began and every fund has lost. The reason is plain arithmetic. The fall on day two is 9.09% of 110. The double fund loses twice that share, 18.18%, but on 120, a larger sum than it started with. Gains are followed by losses on a bigger base, and losses by gains on a smaller one.</p><p>The more an index swings, the more this eats. If it goes 2% up and back ten times in 20 days, the double fund ends at 99.22 and a triple one at 97.67, with the index unchanged. This wearing down is what people mean when they say that such funds lose value over time.</p><p>The reset can also help. If the index gains 1% on each of ten days it stands at 110.46. The double fund stands at 121.90, which is more than twice the gain, and the opposite fund at 90.44. A steady trend helps, and swings hurt. So the loss is a tendency in uneven markets and not a law. What is true in every case is that the multiple is meant for one day.</p><p>Resetting also forces trades. A double fund with assets of 100 has exposure of 200. After a rise of 10% it has assets of 120 and exposure of 220, and it needs 240. It has to add 20 of exposure after a rise, and to cut after a fall. Those trades cost money, and they always follow the market.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "SEBI's rules ask each fund house to have at least two market makers for each ETF, a running value on the exchange and a way out through the house in thin markets, and leave the price itself to trading.",
+   "body_html": "<p>Most of these rules began with SEBI's circular of 23 May 2022 on passive funds, in force since 1 July 2022, and now stand in the Master Circular for Mutual Funds of 20 March 2026. The table after this text gives each start date that FinLit could read.</p><h3>Whom each rule binds</h3><ul><li><b>The fund house</b> has to appoint at least two market makers for each ETF, and they have to be members of an exchange. It needs a written policy on market making, built on a framework that SEBI prints as an annexure.</li><li><b>The market maker</b> may deal with the house only in full blocks. SEBI's annexure names what the house's policy should ask of it: quotes on both sides for at least 75% of market hours, and trades honoured at the price and quantity quoted. This is a framework for the house's own policy and agreement. It is not a promise to investors that a quote will always be there.</li><li><b>The scheme</b> may pay market makers, inside its expense limit. The pay has to be linked to the liquidity they bring. Its principles have to be shown on the house's site and in the scheme document. Motilal Oswal's document names volumes, the bid and ask gap and the stock of units kept.</li><li><b>Exchanges</b> may add payments of their own, called liquidity enhancement schemes.</li></ul><h3>The ₹25 crore line, twice</h3><p>The same figure has two uses, and they are easy to confuse. In ordinary times it is a <b>floor</b>: an investor who wants to deal with the fund house directly needs a transaction above ₹25 crore. SEBI's letters kept certain provident, gratuity and superannuation funds outside this line, the last one until 28 February 2026; SEBI's collection of its letters as on 20 March 2026 holds no later one. In thin markets it is a <b>ceiling</b>: redemptions with the house of up to ₹25 crore are open to any investor, without exit load, in any one of three cases.</p><ol><li>The closing price has been more than 1% below that day's NAV for seven trading days running.</li><li>There have been no quotes on the exchange for three trading days running.</li><li>Bids on the exchange have added up to less than half a creation unit a day, averaged over seven trading days running. For a block of 2,50,000 units, half is 1,25,000.</li></ol><p>Requests received by 3:00 pm get that day's closing NAV. The house has to watch for these cases and say so on its site when one arises. All three look at a price that is too low, at missing quotes or at thin bids. FinLit found no matching trigger for a price above NAV in the paragraphs on ETFs.</p><h3>How far the price may move in a day</h3><p>An exchange lets a price move only within a band. Until September 2026 the band of an ETF stood on its NAV of two trading days earlier, with 20% either way. That held the price near NAV by force, though it also left it tied to an old value.</p><p>Since 7 September 2026 the band stands on the last closing price. SEBI's circular of June 2026 gives the reason: the old base lagged, and a fixed band did not suit the way different assets move.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Kind of ETF</th><th>First band</th><th>How it can widen</th></tr></thead><tbody><tr><td>Equity and debt</td><td>10%</td><td>By 5 points at a time, twice in one direction, up to 20%</td></tr><tr><td>Gold and silver</td><td>6%</td><td>By 3 points; past 9% when world prices have moved more than that</td></tr><tr><td>Overnight and liquid</td><td>5%</td><td>Fixed</td></tr></tbody></table></div><p>Each widening waits 15 minutes, or 5 in the last half hour. Gold and silver ETFs also get a call auction before the market opens, because their metals trade round the clock elsewhere.</p><p>The new base has a side effect. Suppose NAV stays at ₹100 and the price closes 20% up two days running. Tied to NAV, the ceiling stays at ₹120. Tied to the last close, it is ₹120 on the first day and ₹144 on the second. From 1 April 2027 the base is to be NAV again, this time of the day before.</p><h3>What it may hold and charge</h3><p>At least 95% of an equity or debt ETF has to be in its index. Tracking error may not pass 2% a year, and for debt ETFs the yearly gap may not pass 1.25%. The base expense ratio is capped at 0.90% a year, with levies and trading costs on top.</p><h3>Money for foreign shares</h3><p>Overseas ETFs have a limit of their own, set for the industry and for each house. FinLit's page on <a href=\"/learn/economy/investing-outside-india-routes-and-limits\">investing outside India</a> gives the amounts and lists the ETFs on foreign indices.</p><p>On 19 March 2024 SEBI wrote to AMFI, the industry body, that about 95% of the industry's limit was used. It advised AMFI to inform the houses to stop subscriptions meant for overseas ETFs from 1 April 2024. SEBI's collection of such letters as on 20 March 2026 still lists that email. AMFI's report for November 2026 prints a dash for money in and out of its four overseas ETFs.</p><h3>Leveraged and inverse ETFs in India</h3><p>FinLit found no SEBI text that names them. The Master Circular of 20 March 2026, the regulations of 2026 and SEBI's collection of policy letters were searched. What follows is therefore FinLit's reading and not SEBI's words. An ETF has to hold the securities of its index in the index's own proportion, which leaves no place for twice the index or its opposite. A scheme's total exposure may not pass 100% of its net assets, and borrowing is for short needs that the regulations list, up to 20% of net assets, apart from borrowing within a day.</p><h3>How the holder is taxed</h3><p>The Income-tax Act, 2025, in force since 1 April 2026, looks at what the ETF owns.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>ETF</th><th>Sold within 12 months</th><th>Sold later</th></tr></thead><tbody><tr><td>Indian shares, at least 65%</td><td>20%</td><td>12.5% on the part above ₹1,25,000 a tax year</td></tr><tr><td>Debt, over 65%, units acquired since 1 April 2023</td><td>Slab rate</td><td>Slab rate</td></tr><tr><td>Gold, silver, foreign shares (FinLit's reading)</td><td>Slab rate</td><td>12.5%, without the ₹1,25,000 allowance</td></tr></tbody></table></div><p>Cess and any surcharge come on top. Take an assumed gain of ₹2,00,000 on units kept for more than 12 months. In an ETF on Indian shares ₹75,000 is taxed, which gives ₹9,375. In a gold ETF the whole gain is taxed, which gives ₹25,000. The 12 months in the last row come from listing: an index fund on the same foreign shares is not listed and needs 24 months.</p><p>ICICI Prudential's document for its gold ETF prints the same treatment as the table. For an overseas ETF one house printed something else. Motilal Oswal's scheme document of November 2025 gives its Nasdaq Q50 ETF the rates of Indian share funds for 2025-26: 20%, then 12.5% above ₹1.25 lakh. FinLit reads the Act differently, and a reading is not a ruling. A tax adviser can say which applies to a given case.</p><h3>What is announced</h3><p>One change is the NAV base for price bands from April 2027. Another starts on 7 January 2027 and does not apply before: by SEBI's circular of 16 December 2026, vaults that store the bullion of ETFs will come under its framework for vault managers from that day. A third was approved by SEBI's Board on 22 December 2026 and concerns who may store the metal of gold and silver ETFs; it is told on the page on <a href=\"/learn/economy/sebi-board-meeting-decisions\">SEBI board decisions</a> and is not in force.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "American rules make many ETFs show their premiums to investors, and both American and European texts provide for leveraged funds under conditions, while SEBI's texts read here do not name such funds.",
+   "body_html": "<h3>United States: show the premium</h3><p>A rule of the Securities and Exchange Commission (SEC), published in October 2019, asks each ETF that relies on it to keep a page on its site. The page shows the last NAV, the market price and the premium or discount between them. It also shows the middle spread between bid and ask over the last 30 calendar days.</p><p>If the premium or discount is wider than 2% for more than seven trading days running, the fund has to say so and discuss what it reasonably believes to be behind it. The SEC gives closed foreign markets as an example of such a reason. FinLit found no duty of this kind for Indian houses in SEBI's paragraphs on ETFs.</p><h3>United States: a limit on multiples</h3><p>Leveraged and inverse funds are sold there. The Financial Industry Regulatory Authority (FINRA), which oversees brokers, wrote in June 2009 that funds with a daily reset are typically unsuitable for retail investors who mean to keep them past one trading session, in volatile markets above all. A later answer on its site adds the other side. FINRA does not hold all such funds to be unsuitable for all retail customers, and a firm has to weigh each customer's case. Both statements are about what brokers may recommend.</p><p>A rule of 2020 on derivatives in effect limits new funds of this kind to 200% of the index's daily return, or of its opposite. Funds already above that on 28 October 2020 have an exception, on conditions.</p><h3>European Union: a name with a duty behind it</h3><p>Guidelines of the European Securities and Markets Authority (ESMA) from 2014 tie the label \"UCITS ETF\" to at least one market maker that works to keep the price from straying far from NAV. A leveraged index fund should tell in its prospectus how the leverage is reached and how its result may differ from the multiple over the medium to long term.</p><p>If the exchange price varies significantly from NAV, investors who bought on the exchange should be able to sell units straight back to the fund. India's three cases do a similar job, with numbers in place of the word \"significantly\", and none of them is about a price above NAV.</p><h3>One study of the mechanism</h3><p>A working paper of December 2017, issued by the European Systemic Risk Board, looked at US corporate bond ETFs of two issuers. Bonds are hard to trade in a hurry, so the basket is a burden. The firms that create units in the US have no legal duty to do so. When market volatility rose by one standard deviation, their arbitrage fell by about 10%. Firms with too many bonds of their own at times used the ETF to unload them, whatever the price gap said.</p><p>The authors found no case in which the mechanism failed altogether. The paper is about American bond ETFs and says nothing on Indian ones.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Question</th><th>India</th><th>United States</th><th>European Union</th></tr></thead><tbody><tr><td>Market makers</td><td>At least two for each ETF</td><td>Not looked at here</td><td>At least one, for the label</td></tr><tr><td>Premium shown by the fund</td><td>No duty found</td><td>Daily, with a reason past 2% for over seven trading days</td><td>Not looked at here</td></tr><tr><td>Way out through the fund for small holders</td><td>Three cases, up to ₹25 crore</td><td>Not looked at here</td><td>When price strays significantly from NAV</td></tr><tr><td>Leveraged and inverse</td><td>Not named in the texts read</td><td>Daily target up to 200% in effect</td><td>Allowed, with a warning in the prospectus</td></tr></tbody></table></div>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "One Indian ETF on foreign shares closed 66.7% above its NAV on 8 September 2026, by its fund house's own table; four other events show how doors close, metals run short and daily resets bite.",
+   "body_html": "<h3>September 2026: a price of ₹195.77 for ₹117.43 of assets</h3><p>Motilal Oswal Nasdaq Q50 ETF follows an index of American companies. In a note of 9 September 2026 the house printed this table of four trading days. The premiums are worked out by FinLit; the house calls its figures illustrative and approximate.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Date</th><th>NAV</th><th>Closing price</th><th>Premium</th></tr></thead><tbody><tr><td>3 September 2026</td><td>₹118.83</td><td>₹141.73</td><td>19.3%</td></tr><tr><td>4 September 2026</td><td>₹118.7371</td><td>₹141.93</td><td>19.5%</td></tr><tr><td>7 September 2026</td><td>₹118.7326</td><td>₹164.09</td><td>38.2%</td></tr><tr><td>8 September 2026</td><td>₹117.4334</td><td>₹195.77</td><td>66.7%</td></tr></tbody></table></div><p>From 4 to 8 September the price rose 37.9% while NAV fell 1.1%. So the rise did not come from the value of the shares inside.</p><p>The house named two things. First, the price band had changed on 7 September from a NAV base to a base on the last close. Under the old rule the highest possible price on 8 September would have been ₹142.48. Under the new one it was ₹196.91. Second, limits on overseas investment had restricted new units while demand stayed strong; the note says that such an imbalance may contribute to a premium.</p><p>The table adds a third point by itself. The premium was already above 19% before the band changed. The old ceiling sat 20% above an earlier NAV, so the price may have been pressed against it; that is FinLit's inference. The change of band did not create the shortage of units.</p><p>Someone who paid ₹195.77 and later sold at that day's NAV would lose 40.0%. Whether that happened to anyone, and what the premium did after 8 September, no paper read here tells. One more line is worth keeping. The scheme document of November 2025 had expected that large premiums \"will not sustain\", because of arbitrage. That sentence takes a working second door for granted.</p><h3>2022 to 2024: the door for overseas money closes twice</h3><p>On 28 January 2022 SEBI advised AMFI to inform fund houses to stop subscriptions meant for overseas securities; overseas ETFs could go on. In June 2022, by Mirae Asset's account, it let houses resume within the room they had under their limits. By a notice of September 2022, Motilal Oswal took up direct creation again in its Nasdaq 100 and Nasdaq Q50 ETFs, through market makers only.</p><p>Mirae Asset stopped direct creation orders from investors in three overseas ETFs after 5 January 2024. It wanted to avoid passing its own overseas limit. Market makers were outside the stop, and units went on trading on the exchange. Then came SEBI's email of March 2024: US$951 million of the US$1 billion for overseas ETFs was used, and houses were to be told to stop such subscriptions from 1 April 2024.</p><p>What did prices do? FinLit has no exchange prices for these ETFs, so it made an estimate from AMFI's NAVs, explained in the sources section. It carries noise of about 4 points.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Month or day (FinLit's estimate of the premium)</th><th>Mirae Asset NYSE FANG+ ETF</th><th>Mirae Asset S&amp;P 500 Top 50 ETF</th></tr></thead><tbody><tr><td>April 2024, middle of the month's days</td><td>about 17%</td><td>about 12%</td></tr><tr><td>October 2024</td><td>near zero</td><td>near zero</td></tr><tr><td>December 2024</td><td>about 18%</td><td>about 19%</td></tr><tr><td>August 2026, old band</td><td>about 20%</td><td>about 19%</td></tr><tr><td>October 2026, new band</td><td>about 51%</td><td>about 53%</td></tr><tr><td>24 December 2026, one day</td><td>about 41%</td><td>about 35%</td></tr></tbody></table></div><p>Two readings follow, if the estimates hold. Premiums came, went and came back, so a premium that fades once can return. And under the old band the estimates stopped near its ceiling of 20%. Why the premiums faded in 2024 no paper read here says, and FinLit offers no cause.</p><h3>October 2025: silver costs more in India</h3><p>ICICI Prudential stopped new lump sums and new plans in its Silver ETF fund of fund from 14 October 2025. Its note gave the reason: demand had surged, there were worries about supply, and silver in India traded 5% to 12% above the price at which it could be imported. Existing plans went on, and the ETF itself could still be traded on the exchange.</p><p>This premium had another root: the metal itself was dear at home. The note speaks of a premium of the domestic price over the ETF's indicative NAV, which affects new money in the fund of fund. That compares the metal's price with a value; the price of the unit is another matter. By FinLit's estimate, made with the NAV method used above for overseas ETFs, the unit showed no clear premium over its closing NAV from 1 to 13 October 2025, the days before the stop. SEBI's Master Circular of 20 March 2026 now has funds value gold and silver at spot prices published by Indian exchanges. The note said the stop was temporary. FinLit did not find the date on which the fund opened again.</p><h3>2026: limits on large orders in a gold ETF</h3><p>After 5 June 2026 ICICI Prudential Gold ETF restricted direct subscriptions above ₹25 crore from large investors, though not from market makers. The scheme document of 25 November 2026 still carried the line. The house also stopped fresh subscriptions into its Gold ETF fund of fund from 16 October 2026. Neither paper read gives a reason, and the scheme document points to an addendum that FinLit did not read.</p><p>The background is known, but the link is not. The Reserve Bank's report of June 2026 records that money into gold ETFs swung from a net ₹24,039 crore in January 2026 to a net outflow of ₹725 crore in May. The lesson is narrow. A house can shut one door and leave others open, and the scheme document says which.</p><h3>December 2008 to April 2009: both sides of a bet lose</h3><p>FINRA's notice of June 2009 gives two American examples, from 1 December 2008 to 30 April 2009:</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Index</th><th>Index moved</th><th>Fund on a multiple</th><th>Fund on the opposite</th></tr></thead><tbody><tr><td>Dow Jones U.S. Oil &amp; Gas</td><td>+2%</td><td>Twice: −6%</td><td>Twice the opposite: −26%</td></tr><tr><td>Russell 1000 Financial Services</td><td>about +8%</td><td>Three times: −53%</td><td>Three times the opposite: −90%</td></tr></tbody></table></div><p>Both indices rose over the five months, and all four funds fell. FINRA puts it down to compounding of daily results. The period was a stormy one, and a calm rise would have looked different, as the sums in the metrics section show. The notice named no single fund.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "For a small investor an ETF turns a fund into something that trades in single units all day, and passes on a job that the fund house does elsewhere: checking that the price is close to the value.",
+   "body_html": "<h3>What changes for the person</h3><p>In an ordinary fund the price is never in question. Everyone who comes or goes on a day gets that day's NAV. In an ETF each person gets a price of their own, and two people who trade a minute apart can get different ones. The price can be above or below NAV. The tool to judge it, the iNAV, is on the exchange's own page.</p><p>The gain is reach and speed. One unit is enough. The order is filled while the market is open, not at an unknown value at night. The scheme is spared the work of taking in and paying out many small sums, because those trades happen between people.</p><h3>What changes for those who stay</h3><p>In an ordinary fund heavy buying and selling by some can cost the others, since the fund has to trade. In an ETF the small trades never touch the fund. Large orders at the house bring their own basket or pay the real trading prices. So the cost of coming and going falls mostly on those who come and go. This is an effect of the design, not a promise that costs are lower in every ETF.</p><h3>What changes for the market</h3><p>An ETF joins two markets, the one for its units and the one for its basket. Orders in one travel to the other through market makers. When many people want units, shares or metal are bought to make them. When units flood back, baskets are sold.</p><p>The size is no longer small. In November 2026 a net ₹16,486.25 crore went into Indian ETFs. Gold took ₹9,076.77 crore and silver ₹9,278.28 crore, together ₹18,355.05 crore and so more than the total. Equity ETFs lost ₹824.53 crore and debt ETFs ₹1,043.28 crore. A month is one month; the Reserve Bank's report shows how fast gold flows turned earlier in the year.</p><h3>What a premium does to others</h3><p>A premium reaches people who never trade an ETF. A fund of funds values its units at the exchange's closing price. If that price is 40% above NAV, so is the value of what it holds. A person who joins such a fund of funds pays for the premium without seeing the word, and a person who leaves receives it.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "An ETF carries the full risk of what it holds, and adds risks of its own: a price away from value, quotes that thin out, and a mechanism that depends on firms with no duty to use it.",
+   "body_html": "<ul><li><b>Market risk stays.</b> If the index falls by a third, the ETF falls by about as much. Copying is not shelter.</li><li><b>A premium can shrink.</b> Then the holder loses although the index has not moved. At a premium of 66.7%, a return to NAV would take 40.0% of the money.</li><li><b>A premium can also last.</b> FinLit's monthly estimates for two overseas ETFs stayed between about 12% and 21% from December 2024 to August 2026. The same method put Motilal Oswal Nasdaq 100 ETF near zero from May to September 2025. Neither how long one lasts nor how it ends can be read from the past.</li><li><b>The value itself can be stale.</b> With a foreign market shut, the iNAV may stand still. A gap to a stale value is partly a guess about news.</li></ul><h3>When the makers of units step back</h3><p>ICICI Prudential's scheme document for its Nifty 100 ETF warns that there is no assurance of an active market in the units, and that trading can be halted. It also names a change in trading rules as something that can disturb arbitrage and widen the gap. The study of American bond ETFs found less arbitrage just when markets shook. If that holds elsewhere, the pull towards NAV can be weak when a holder may want it most.</p><h3>Three things that shut the second door</h3><ol><li><b>A legal or house limit.</b> Overseas ETFs are the example: money cannot go out, so baskets cannot be formed.</li><li><b>A basket that is hard to find.</b> Scarce metal, or bonds that seldom trade.</li><li><b>A decision of the house</b> to stop or limit direct orders for a time.</li></ol><p>Where no one can have new units made, sellers of old units are the only supply. The price then rests on how much people want units, and can move away from NAV.</p><h3>Limits of the safety window</h3><p>The window with the fund house opens only for prices below NAV or for missing quotes and bids. It pays the closing NAV of the day, so the holder still carries that day's fall. And it needs seven trading days, or three, before it opens at all. It does nothing for someone who has paid a premium.</p><h3>Leveraged and inverse funds</h3><p>For anyone who meets such a fund in a foreign account, the main risk is a mistaken idea of the time it is built for. A fund that doubles each day does not double a year. In a market that swings, both the double fund and its opposite can lose. The position also moves twice or three times as fast on a bad day.</p><h3>Limits of this page</h3><p>Exchange pages with quotes and volumes are closed to FinLit's automated reading. So no spread, volume or order book of a real ETF is shown here, and none is called easy or hard to trade. The premium table for one ETF is the fund house's, for four days in one month.</p>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "To judge how easily an ETF trades and how fair its price is, a reader can look up five things: the quotes, the iNAV, the value traded, the scheme document and the notices of the fund house.",
+   "body_html": "<h3>Where each figure is found</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>What</th><th>Where</th><th>What it tells</th></tr></thead><tbody><tr><td>Best bid and ask, and the units offered at each</td><td>The exchange's page for the ETF, or a broker's screen</td><td>Spread and depth, the direct cost of a trade</td></tr><tr><td>iNAV</td><td>The exchange's page, and some houses' own sites</td><td>Value during the day, to set beside the price</td></tr><tr><td>Value traded each day</td><td>The exchange's page</td><td>How busy the units are; a low figure alone does not settle it</td></tr><tr><td>Closing NAV</td><td>AMFI and the fund house</td><td>The base for the day's premium</td></tr><tr><td>Tracking error and difference</td><td>AMFI's table</td><td>How well the fund copies, on NAV</td></tr><tr><td>Block size, market makers, expense limit</td><td>The scheme document</td><td>Who can make new units and in what size</td></tr><tr><td>Stops and limits on new units</td><td>Notices of the fund house</td><td>Whether the second door is open</td></tr></tbody></table></div><p>FinLit's page on <a href=\"/learn/tools/mutual-funds-etfs\">mutual funds and ETFs</a> shows what its ETF tab holds: price against NAV, value traded and expense ratio for each ETF. The guide to the <a href=\"/learn/tools/etf-portfolio\">ETF portfolio tool</a> explains how premiums and near-duplicates show up across several ETFs held together.</p><h3>Questions that sort a premium</h3><ol><li>Is the value fresh? A foreign market may be shut, or the metal's price old.</li><li>Is the gap new, or has it been there for weeks?</li><li>Can new units be made? A notice of a stop answers this.</li><li>Do other ETFs on the same index show the same gap?</li></ol><h3>Dates and papers</h3><ul><li><b>7 January 2027:</b> the day from which SEBI's framework for vault managers covers the bullion of ETFs.</li>\n<li><b>1 April 2027:</b> the day from which SEBI's circular puts the price band back on NAV.</li><li><b>AMFI's monthly report:</b> money in and out by kind of ETF. A figure in place of the dash in the overseas row would be news.</li><li><b>SEBI's letters and circulars</b> on overseas limits, and any notification on vault managers.</li></ul>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "In one breath: an ETF is a copying fund that trades like a share, its price stays near NAV because new units can be made, and a premium can last when they cannot.",
+   "body_html": "<p>Each answer rests on the sections above, where the dates and papers are given.</p><details class=\"kd-dd\"><summary>How does an ETF differ from an index fund?</summary><div><p>An ETF is traded on the exchange at a market price, through a broker and a demat account, while an index fund deals with its investors directly at the day's NAV. Both can copy the same index. The ETF works in single units all day, and its price can stand above or below NAV. The index fund takes small fixed sums, and its price is always NAV.</p></div></details><details class=\"kd-dd\"><summary>How do creation and redemption keep an ETF's price near its NAV?</summary><div><p>Market makers can swap a basket of the ETF's securities for new units at the fund house, and swap units back for the basket. If the price is above NAV, they can gain by creating units and bringing them to the market, which presses the price down. If it is below, they gather units, hand them in and trade the basket away, which presses it up. Costs leave a small gap, and no text read here obliges them to close it.</p></div></details><details class=\"kd-dd\"><summary>Why would an ETF trade at a 5% premium to its NAV?</summary><div><p>A premium of 5% means that people pay ₹105 for units worth ₹100, so the question is why new units do not fill the gap. The house may have stopped creating units, as with overseas ETFs under a limit. The value may be old, because a foreign market is shut. Or few units may be on offer just then. Notices and the iNAV help here. If the premium goes and NAV stays, the one who paid it loses 4.76%.</p></div></details><details class=\"kd-dd\"><summary>How can the liquidity of an ETF be checked?</summary><div><p>The liquidity of an ETF shows in its live quotes: how wide the gap between bid and ask is, and how many units stand at each price. The exchange's page has both, with the iNAV and the value traded. The scheme document names the market makers and the size of a block. Low volume alone does not settle it, because a market maker can bring new units if the basket trades well.</p></div></details><details class=\"kd-dd\"><summary>What are leveraged and inverse ETFs, and why can they lose value over time?</summary><div><p>Leveraged ETFs aim at a multiple of an index's move in one day, and inverse ETFs at its opposite. Most reset daily. When an index swings, gains and losses fall on changing sums, and value wears away. An index that rises 10% and returns to its start leaves a double fund at 98.18 out of 100, before costs. In a steady trend the reset can help. FinLit found no such ETF in India.</p></div></details><details class=\"kd-dd\"><summary>Does an ETF need a demat account?</summary><div><p>Yes, to trade its units on the exchange. ICICI Prudential's Nifty 100 ETF, for one, issues units in demat form only. People without such an account sometimes use a fund of funds that owns the ETF.</p></div></details><details class=\"kd-dd\"><summary>What is iNAV?</summary><div><p>The iNAV is a running estimate of what one unit is worth while the market is open. For share ETFs it follows the market within 15 seconds. For debt ETFs it comes at least four times a day. For gold, silver and foreign indices it uses the latest price there is, so it can stand still.</p></div></details><details class=\"kd-dd\"><summary>Can units be given back to the fund house?</summary><div><p>Only in some cases. An investor needs a transaction above ₹25 crore, unless one of SEBI's three cases of thin trading has arisen; then redemptions of up to ₹25 crore are open. Otherwise units are sold on the exchange.</p></div></details><details class=\"kd-dd\"><summary>Is a premium on an overseas ETF covered by SEBI's window with the house?</summary><div><p>No. The window looks at prices more than 1% below NAV, at missing quotes and at thin bids. A price above NAV does not open it. FinLit found no trigger for that side in the paragraphs on ETFs.</p></div></details><details class=\"kd-dd\"><summary>How are gold and overseas ETFs taxed?</summary><div><p>On FinLit's reading of the Income-tax Act, 2025, gains within 12 months are taxed at the slab rate and later gains at 12.5%, without the ₹1,25,000 allowance of share funds. One house printed other rates for an overseas ETF. A tax adviser can settle a given case.</p></div></details><h3>Glossary</h3><p>Words this page uses, with a short meaning for each.</p><ul><li><b>Authorised participant:</b> A firm that may create and redeem ETF units with the fund house; SEBI's texts use the word beside market maker.</li><li><b>Market maker:</b> A member of an exchange, appointed by the fund house, that quotes prices for units on both sides.</li><li><b>Creation unit:</b> The block of units in which an ETF makes and cancels units at the fund house.</li><li><b>Basket:</b> The securities or metal that stand behind one creation unit.</li><li><b>Arbitrage:</b> Gaining from two prices for the same thing by trading in both at once.</li><li><b>iNAV:</b> A running estimate of the value of one unit during trading hours.</li><li><b>Premium:</b> How far the price stands above NAV, as a share of NAV.</li><li><b>Discount:</b> How far the price stands below NAV, as a share of NAV.</li><li><b>Bid and ask:</b> The best price offered by a buyer, and the best price asked by a seller.</li><li><b>Spread:</b> The distance between bid and ask.</li><li><b>Depth:</b> How many units are on offer at each price near the best one.</li><li><b>Price band:</b> The range within which an exchange lets a price move in a day.</li><li><b>Leveraged ETF:</b> A fund that aims at a multiple of an index's move in one day.</li><li><b>Inverse ETF:</b> A fund that aims at the opposite of an index's move in one day.</li><li><b>Daily reset:</b> The adjustment at the end of each day that brings such a fund back to its full multiple.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "This page rests on SEBI's own circulars and regulations, AMFI's tables, papers of five fund houses, the Income-tax Act and official American and European texts, read or read again on 27 December 2026.",
+   "body_html": "<h3>How the premium estimate was made</h3><p>Exchange prices were not open to FinLit, so premiums of two Mirae Asset ETFs were estimated from AMFI's NAV history. A fund of funds has to value its ETF units at the exchange's closing price. Its NAV divided by the NAV of the ETF therefore moves with the premium. FinLit took the direct plan of each fund of fund and the ETF of the same house. The base is the middle ratio of June 2022 to December 2023; a day's ratio above it is read as premium.</p><p>In that base period 90% of days lay within about 4 points of the middle. The method assumes that the ETF had no lasting premium in those months; if it had one, the estimates are too low. It treats the fund of fund as if it held only the ETF. It ignores its cash and costs and the different hours at which the two NAVs are struck. Results are rounded to whole points. These figures are estimates and not market prices. The scheme names were matched in AMFI's NAV file of 24 December 2026.</p><h3>The fund house's table</h3><p>In the case of September 2026, NAV and closing prices are the house's own. Its text gives one NAV for 7 September 2026 and its table another; the table was used, and it agrees with AMFI's NAV history for all four days.</p><h3>How schemes were picked</h3><p>No scheme is named for its merit. Four were picked for the size of their blocks, one each on the Nifty 50, the Nifty 100, gold and foreign shares, because their papers opened to a plain request. The three Nifty 50 ETFs in the tracking lines are examples from AMFI's table; two more rows read there, of ICICI Prudential and Tata, show 0.03 and 0.05 points.</p><p>The two Mirae Asset ETFs were chosen because each has a fund of fund with NAVs back to June 2022, and the house's notice of 2024 names both. ICICI Prudential Silver ETF was worked out in the same way for the case of October 2025. Two more were worked out and are not in the table: the Motilal Oswal ETF named in the section on risks and Mirae Asset Hang Seng TECH ETF. Their estimates for 24 December 2026 were lower, about 10% and 27%.</p><h3>Assumed figures</h3><p>The 1% gap, the 0.15% cost, the order book, the two days at the band, the tax example and the index paths are inventions with round numbers. Every result was worked out in code.</p><h3>The tax sections</h3>\n<p>The Finance Act, 2026, Ordinance No. 2 of 2026 and Act No. 21 of 2026 were searched for the sections used here, and no change to them was found.</p>\n<h3>What was not found or not read</h3><ul><li>SEBI's circulars of 21 March to 26 October 2026 were not all read. From those months FinLit read the June and August circulars on ETF price bands in full. For the weeks from 27 October to 23 December 2026 it went through the titles on SEBI's circular list.</li><li>No spread, volume, order book or iNAV of a real ETF, and no exchange price beyond the four days in the house's table.</li><li>The start of the ₹25 crore line in its present form: two circulars of 2022 on it were not opened, so the rule carries the date of the Master Circular.</li><li>The Reserve Bank's own papers on overseas limits. The house's note calls them RBI limits; the amounts here are from SEBI.</li><li>The addendum of June 2026 on ICICI Prudential's gold ETF, and any later lifting of the stop in its silver fund of fund.</li><li>Broker's charges, stamp duty and the transaction tax on ETF units.</li><li>An official paper with a cause for the premiums of 2024.</li></ul>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "mc26",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds, 20 March 2026",
+   "section": "paras 3.8.5, 4.2, 4.3, 4.5, 7.19.4, 7.20.1, 9.4.4, 10.9.1, 10.10.1, 13.11.2 and 13.18.1; Annexure 2",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "regs26",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 2026 (amended up to 10 October 2026)",
+   "section": "regulations 2(1)(p), 29(3), 42(1) and (2) and 66(7)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792659909505.pdf",
+   "published": "2026-10-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "let",
+   "publisher": "SEBI",
+   "document": "Policy related letters and emails issued by SEBI, as on 20 March 2026",
+   "section": "items 70, 140 and 191, printed pages 69, 161 and 269",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/mar-2026/Policy%20related%20Letters%20and%20Emails%20issued%20by%20SEBI%20as%20on%20March%2020%202026_p.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pas22",
+   "publisher": "SEBI",
+   "document": "Circular on Development of Passive Funds, SEBI/HO/IMD/DOF2/P/CIR/2022/69",
+   "section": "parts II and IV to VIII; para 3 on the start date",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2022/1653307308174.pdf",
+   "published": "2022-05-23",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "band",
+   "publisher": "SEBI",
+   "document": "Norms for base price, price bands, call auction in pre-open session and close-out procedure for ETFs, HO/47/11/11(1)2026-MRD-POD3/I/13804/2026",
+   "section": "paras 2 to 8",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2026/1781524158363.pdf",
+   "published": "2026-06-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ext",
+   "publisher": "SEBI",
+   "document": "Extension of timeline for the ETF price band circular, HO/47/11/11(1)2026-MRD-POD3/I/19839/2026",
+   "section": "para 3",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787914585756.pdf",
+   "published": "2026-08-28",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pr22",
+   "publisher": "SEBI",
+   "document": "SEBI Board Meeting, PR No.85/2026",
+   "section": "item G, page 16",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798102768606.pdf",
+   "published": "2026-12-22",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "amfi",
+   "publisher": "AMFI",
+   "document": "Monthly report, November 2026",
+   "section": "ETF rows",
+   "url": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "trk",
+   "publisher": "AMFI",
+   "document": "Tracking error and tracking difference of ETFs and index funds",
+   "section": "one-year tracking difference rows, November 2026",
+   "url": "https://www.amfiindia.com/otherdata/tracking-error",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nav",
+   "publisher": "AMFI",
+   "document": "NAV history of each scheme",
+   "section": "ETF and fund of fund rows named in the fact, 1 June 2022 to 24 December 2026",
+   "url": "https://www.amfiindia.com/net-asset-value/nav-history",
+   "published": "2026-12-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ita",
+   "publisher": "Parliament of India (Gazette)",
+   "document": "The Income-tax Act, 2025 (No. 30 of 2025)",
+   "section": "sections 2(101), 76, 196, 197 and 198",
+   "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf",
+   "published": "2025-08-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fa26",
+   "publisher": "Government of India, Gazette of India",
+   "document": "The Finance Act, 2026 (No. 4 of 2026)",
+   "section": "sections 35 to 122, searched for the sections used here: none amended",
+   "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf",
+   "published": "2026-03-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ord",
+   "publisher": "Ministry of Law and Justice, Gazette of India",
+   "document": "The Income-tax (Amendment) Ordinance, 2026 (No. 2 of 2026)",
+   "section": "section 2: Schedule IV only",
+   "url": "https://indiacode.gov.in/server/api/core/bitstreams/0cc736fe-55a6-460c-b8ed-a9dd6931d155/content",
+   "published": "2026-06-05",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "act21",
+   "publisher": "Ministry of Law and Justice, on India Code",
+   "document": "The Taxation and Other Laws (Amendment) Act, 2026 (No. 21 of 2026)",
+   "section": "sections 3 to 6, searched for the sections used here: none amended",
+   "url": "https://indiacode.gov.in/server/api/core/bitstreams/86723d62-11db-47af-ac08-46dd6a635dd1/content",
+   "published": "2026-08-17",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "mospike",
+   "publisher": "Motilal Oswal Mutual Fund",
+   "document": "Understanding the Recent Spike in trading price of International ETFs",
+   "section": "page 1; the house calls its figures illustrative and approximate",
+   "url": "https://www.motilaloswalmf.com/content/dam/motilal-mf/downloads/mf/leafletsbrochures/2026/sep/Understanding%20the%20spike%20in%20trading%20pricing%20of%20Int.%20ETF.pdf",
+   "published": "2026-09-09",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "more22",
+   "publisher": "Motilal Oswal Mutual Fund",
+   "document": "Notice cum addendum: reopening of subscriptions under designated schemes",
+   "section": "page 1",
+   "url": "https://www.motilaloswalmf.com/CMS/assets/uploads/Documents/2135e-addendum-2-6-.pdf",
+   "published": "2022-09-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "mosid",
+   "publisher": "Motilal Oswal Mutual Fund",
+   "document": "Scheme Information Document, Motilal Oswal Nasdaq Q 50 ETF",
+   "section": "pages 33, 37, 38, 51 to 53 and 82",
+   "url": "https://www.motilaloswalmf.com/content/dam/motilal-mf/downloads/mf/sid/2025/nov/4ab38-sid_motilal-oswal-nasdaq-q-50-etf.pdf",
+   "published": "2025-11-28",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "mirae24",
+   "publisher": "Mirae Asset Mutual Fund",
+   "document": "Notice cum addendum No. 02/2024: temporary suspension of subscription in overseas schemes",
+   "section": "pages 1 and 2",
+   "url": "https://www.miraeassetmf.co.in/docs/default-source/addendum-2019/ad-no-02--temporary-suspension-of-subscription-in-overseas-schemes-of-mirae-asset-mutual-fund.pdf?sfvrsn=d499ee53_2",
+   "published": "2024-01-04",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "icsil",
+   "publisher": "ICICI Prudential Mutual Fund",
+   "document": "Frequently asked questions about the inflow suspension, ICICI Prudential Silver ETF Fund of Fund",
+   "section": "page 1",
+   "url": "https://www.icicipruamc.com/blob/sebi-repo/Advertisements/2025/October/Filing%20date%2016-10-2025/Release%20date%2014-10-2025/Advertisement/Annexure%206-%20FAQs%20on%20ICICI%20Prudential%20Silver%20ETF.pdf",
+   "published": "2025-10-14",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "icgold",
+   "publisher": "ICICI Prudential Mutual Fund",
+   "document": "Scheme Information Document, ICICI Prudential Gold ETF",
+   "section": "pages 5, 6, 9, 55 and 76",
+   "url": "https://portal.amfiindia.com/spages/4728.pdf",
+   "published": "2026-11-25",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "icoct",
+   "publisher": "ICICI Prudential Mutual Fund",
+   "document": "Notice-cum-addendum No. 012/10/2026, ICICI Prudential Gold ETF FOF",
+   "section": "page 1",
+   "url": "https://www.icicipruamc.com/blob/announcements/ICICI_012_Notice%20cum%20Addendum_15%20Oct%202026%202.pdf",
+   "published": "2026-10-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ic100",
+   "publisher": "ICICI Prudential Mutual Fund",
+   "document": "Scheme Information Document, ICICI Prudential Nifty 100 ETF",
+   "section": "pages 7, 9, 10, 32, 39, 40, 59, 60, 64 and 65",
+   "url": "https://portal.amfiindia.com/spages/7179.pdf",
+   "published": "2026-11-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nbees",
+   "publisher": "Nippon India Mutual Fund",
+   "document": "Nippon India ETF Nifty 50 BeES, product note",
+   "section": "page 2",
+   "url": "https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-Sep-2025.pdf",
+   "published": "2025-09-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sidut",
+   "publisher": "UTI Mutual Fund",
+   "document": "Scheme Information Document, UTI Nifty 50 Index Fund",
+   "section": "pages 6, 7 and 52",
+   "url": "https://portal.amfiindia.com/spages/345.pdf",
+   "published": "2026-11-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "finra09",
+   "publisher": "FINRA (United States)",
+   "document": "Regulatory Notice 09-31, Non-Traditional ETFs",
+   "section": "opening summary and examples",
+   "url": "https://www.finra.org/rules-guidance/notices/09-31",
+   "published": "2009-06-11",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "finrafaq",
+   "publisher": "FINRA (United States)",
+   "document": "Non-Traditional ETF FAQ",
+   "section": "answers on suitability; no release date printed, the page's footer prints 2026",
+   "url": "https://www.finra.org/rules-guidance/key-topics/etf/non-traditional-etf-faq",
+   "published": "2026",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "finraetp",
+   "publisher": "FINRA (United States)",
+   "document": "Exchange-Traded Funds and Products",
+   "section": "passages on prices, spreads and liquidity; no release date printed, the page's footer prints 2026",
+   "url": "https://www.finra.org/investors/investing/investment-products/exchange-traded-funds-and-products",
+   "published": "2026",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sec19",
+   "publisher": "SEC, in the Federal Register",
+   "document": "Exchange-Traded Funds, rule 6c-11, 84 FR 57162",
+   "section": "rule 6c-11(c)(1); printed pages 57191 and 57192",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2019-10-24/html/2019-21250.htm",
+   "published": "2019-10-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sec20",
+   "publisher": "SEC, in the Federal Register",
+   "document": "Use of Derivatives by Registered Investment Companies, rule 18f-4, 85 FR 83162",
+   "section": "printed page 83170 and compounding discussion",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2020-12-21/pdf/2020-24781.pdf",
+   "published": "2020-12-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "esma14",
+   "publisher": "ESMA",
+   "document": "Guidelines on ETFs and other UCITS issues, ESMA/2014/937EN",
+   "section": "paras 12, 13, 15 and 21 to 23; definition of a UCITS ETF",
+   "url": "https://www.esma.europa.eu/sites/default/files/library/2015/11/esma-2014-0011-01-00_en_0.pdf",
+   "published": "2014-08-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "esrb",
+   "publisher": "European Systemic Risk Board",
+   "document": "Working Paper 59, ETF arbitrage under liquidity mismatch, by Kevin Pan and Yao Zeng",
+   "section": "abstract; printed pages 1, 3 and 4",
+   "url": "https://www.esrb.europa.eu/pub/pdf/wp/esrb.wp59.en.pdf",
+   "published": "2017-12",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fsr26",
+   "publisher": "RBI",
+   "document": "Financial Stability Report, June 2026, chapter I",
+   "section": "para 1.45 and footnote 16",
+   "url": "https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?UrlPage=&ID=1324",
+   "published": "2026-06-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "calc",
+   "publisher": "FinLit",
+   "document": "FinLit's own calculations and premium estimates for this document",
+   "section": "method told in this section",
+   "url": "https://finlitventures.com/learn/knowledge/mutual-funds/exchange-traded-funds-etfs",
+   "published": "2026-12-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c17",
+   "publisher": "SEBI",
+   "document": "Categorization and Rationalization of Mutual Fund Schemes, SEBI/HO/IMD/DF3/CIR/P/2017/114",
+   "section": "cited by number; its rule was read as para 3.8.5 of the Master Circular of 20 March 2026",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2017/1509103633344.pdf",
+   "published": "2017-10-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "conc19",
+   "publisher": "SEBI",
+   "document": "Portfolio Concentration Norms for Equity Exchange Traded Funds (ETFs) and Index Funds, SEBI/HO/IMD/DF3/CIR/P/2019/011",
+   "section": "cited by number; its text was read as para 4.3 of the Master Circular of 20 March 2026",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2019/1547119165305.pdf",
+   "published": "2019-01-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "egr",
+   "publisher": "SEBI",
+   "document": "Framework for Electronic Gold Receipts and vaulting services, HO/47/16/13(18)2026-MRD-POD1/I/27778/2026",
+   "section": "paras 1 to 4, page 1",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797421603889.pdf",
+   "published": "2026-12-16",
+   "read": "2026-12-27"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f001",
+   "text": "SEBI's regulations define an ETF as a scheme that invests in the securities of an index in the same proportion as the index, and whose units must be listed and traded on an exchange.",
+   "value": null,
+   "unit": "",
+   "source": "regs26",
+   "locator": "regulation 2(1)(p), page 3",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f002",
+   "text": "An equity or debt ETF must keep at least 95% of its assets in the securities of its index.",
+   "value": 95,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 3.8.5, page 39",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f003",
+   "text": "Gold and silver ETFs must keep at least 95% in the metal and in instruments linked to it that SEBI allows. The metal is valued at polled spot prices published by recognised Indian exchanges.",
+   "value": 95,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 4.2.2, page 45; valuation: para 10.9.1, page 183",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f004",
+   "text": "An equity index tracked by an ETF needs at least 10 stocks. No stock may pass 25% of a broad index or 35% of a sector or theme index, and the top three may not pass 65%.",
+   "value": 10,
+   "unit": "stocks",
+   "source": "mc26",
+   "locator": "para 4.3.1(a) and (b), page 49",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f006",
+   "text": "A new debt or hybrid ETF must raise at least ₹10 crore and any other ETF ₹5 crore. The usual cap of 25% on one investor's holding does not apply to ETFs.",
+   "value": 10,
+   "unit": "₹ crore",
+   "source": "mc26",
+   "locator": "paras 7.20.1 (page 145), 4.5.8(e) (page 62) and 7.19.4 (page 144)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f007",
+   "text": "An ETF unit normally changes hands on the exchange, between holders and market makers. An index fund unit is issued and taken back by the fund house.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 4.5.1, pages 57 to 59; index fund side: sidut pages 6 to 8",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f008",
+   "text": "The ETF buyer pays the market price of that moment. The index fund buyer gets the day's NAV, known only after the market closes.",
+   "value": null,
+   "unit": "",
+   "source": "sidut",
+   "locator": "pages 6 to 8; ETF side: ic100 pages 39 and 40",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "f009",
+   "text": "ICICI Prudential Nifty 100 ETF issues units in demat form only, so its holders need a demat account. An index fund can be held in a folio with the fund house.",
+   "value": null,
+   "unit": "",
+   "source": "ic100",
+   "locator": "ic100 pages 64 and 65; index fund side: sidut pages 6, 7 and 52",
+   "as_of": "2026-11-24"
+  },
+  {
+   "id": "f010",
+   "text": "On the exchange the smallest trade is one unit. ICICI Prudential Nifty 100 ETF had an NAV near ₹26.50 on 30 September 2026.",
+   "value": 26.5,
+   "unit": "₹",
+   "source": "ic100",
+   "locator": "pages 7 and 60",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f011",
+   "text": "ICICI Prudential Nifty 100 ETF offers no systematic investment plan with the house. FinLit did not read any broker's own standing order service.",
+   "value": null,
+   "unit": "",
+   "source": "ic100",
+   "locator": "page 9, special facilities: \"Not available\"",
+   "as_of": "2026-11-24"
+  },
+  {
+   "id": "f012",
+   "text": "UTI Nifty 50 Index Fund takes a systematic investment plan from ₹25 an instalment in the growth option.",
+   "value": 25,
+   "unit": "₹",
+   "source": "sidut",
+   "locator": "page 6",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "f013",
+   "text": "Both kinds of fund pay their expenses out of the scheme. An ETF investor also pays the broker and crosses the gap between the buying and the selling quote.",
+   "value": null,
+   "unit": "",
+   "source": "icgold",
+   "locator": "broker's charge: icgold page 5 (exit through the exchange); bid and ask gap: finraetp; put together by FinLit",
+   "as_of": "2026-11-25"
+  },
+  {
+   "id": "f014",
+   "text": "The base expense ratio of an ETF or index fund may not pass 0.90% a year.",
+   "value": 0.9,
+   "unit": "%",
+   "source": "regs26",
+   "locator": "regulation 66(7)(b)(i), page 56",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f016",
+   "text": "Over one year to 30 November 2026, the Nifty 50 ETFs of Nippon India, SBI and UTI ended 0.03, 0.05 and 0.04 points behind their index, measured on NAV.",
+   "value": 0.05,
+   "unit": "points",
+   "source": "trk",
+   "locator": "rows Nippon India ETF Nifty 50 BeES, SBI Nifty 50 ETF and UTI Nifty 50 ETF, one-year column",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f017",
+   "text": "Those gaps are measured on NAV. What an ETF investor earns runs from the price paid to the price got, so a change in premium adds to it or takes away.",
+   "value": null,
+   "unit": "",
+   "source": "calc",
+   "locator": "reasoning",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f018",
+   "text": "ETFs on foreign indices were further behind over the same year, on NAV: 0.54 points for Motilal Oswal Nasdaq 100 ETF and 1.37 for Motilal Oswal Nasdaq Q50 ETF.",
+   "value": 1.37,
+   "unit": "points",
+   "source": "trk",
+   "locator": "rows of the two schemes, one-year column",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f021",
+   "text": "Units with at least 65% in Indian listed shares are taxed as equity oriented: 20% on gains within 12 months where securities transaction tax is paid.",
+   "value": 20,
+   "unit": "%",
+   "source": "ita",
+   "locator": "section 196 of the Income-tax Act, 2025 (earlier section 111A), pages 220 and 221",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f022",
+   "text": "Held longer than 12 months, gains on those units are taxed at 12.5% above ₹1,25,000 in a tax year.",
+   "value": 12.5,
+   "unit": "%",
+   "source": "ita",
+   "locator": "section 198 of the Income-tax Act, 2025 (earlier section 112A), pages 222 and 223",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f023",
+   "text": "A debt ETF with over 65% in debt and money market instruments, bought from 1 April 2023, gives a short-term gain at any holding period. It is taxed at the slab rate.",
+   "value": 65,
+   "unit": "%",
+   "source": "ita",
+   "locator": "section 76 of the Income-tax Act, 2025 (earlier section 50AA), pages 123 and 124",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f024",
+   "text": "FinLit's reading: gold, silver and overseas ETFs are listed securities outside both groups. After 12 months the gain is taxed at 12.5%, without the ₹1,25,000 allowance; before that, at the slab rate.",
+   "value": 12.5,
+   "unit": "%",
+   "source": "ita",
+   "locator": "sections 2(101) (page 20) and 197 (page 221), earlier sections 2(42A) and 112; a reading",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f025",
+   "text": "ICICI Prudential Gold ETF prints the same: 12.5% without indexation after 12 months, the slab rate before.",
+   "value": 12.5,
+   "unit": "%",
+   "source": "icgold",
+   "locator": "page 76, tax table",
+   "as_of": "2026-11-25"
+  },
+  {
+   "id": "f026",
+   "text": "For its Nasdaq Q50 ETF, Motilal Oswal printed other rates for 2025-26: 12.5% above ₹1.25 lakh after 12 months and 20% before. FinLit's reading of the Act in force since 1 April 2026 differs.",
+   "value": 20,
+   "unit": "%",
+   "source": "mosid",
+   "locator": "page 82, tax table",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f027",
+   "text": "An index fund on foreign shares is not listed, so on FinLit's reading it needs 24 months for the 12.5% rate, against 12 for an ETF on the same index.",
+   "value": 24,
+   "unit": "months",
+   "source": "ita",
+   "locator": "section 2(101), page 20; a reading",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f028",
+   "text": "No change to sections 2(101), 72, 76, 196, 197 or 198 of the Income-tax Act, 2025 was found in the Finance Act, 2026, Ordinance No. 2 of 2026 or Act No. 21 of 2026.",
+   "value": null,
+   "unit": "",
+   "source": "act21",
+   "locator": "whole Act searched; also fa26 sections 35 to 122 and ord section 2",
+   "as_of": "2026-08-17",
+   "also": [
+    "fa26",
+    "ord"
+   ]
+  },
+  {
+   "id": "f029",
+   "text": "New ETF units are made and cancelled in large blocks called creation units. Each scheme prints its size.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "paras 4.2.12 (pages 47 and 48) and 4.5.1 (page 57)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f030",
+   "text": "A creation unit of Nippon India ETF Nifty 50 BeES was 50,000 units. At an NAV of ₹277.747 that basket was worth ₹1,38,87,350.",
+   "value": 50000,
+   "unit": "units",
+   "source": "nbees",
+   "locator": "page 2",
+   "as_of": "2025-09-30"
+  },
+  {
+   "id": "f031",
+   "text": "ICICI Prudential Nifty 100 ETF uses 2,50,000 units, worth ₹66,26,150 on 30 September 2026.",
+   "value": 250000,
+   "unit": "units",
+   "source": "ic100",
+   "locator": "pages 7 and 60",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f032",
+   "text": "ICICI Prudential Gold ETF uses 1,10,000 units, worth ₹1,38,35,943 on 30 September 2026, near the price of one kilogram of gold.",
+   "value": 110000,
+   "unit": "units",
+   "source": "icgold",
+   "locator": "pages 5 and 55",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f033",
+   "text": "Motilal Oswal Nasdaq Q50 ETF uses 6,00,000 units, worth ₹5,13,50,940 on 30 September 2025.",
+   "value": 600000,
+   "unit": "units",
+   "source": "mosid",
+   "locator": "pages 51 to 53",
+   "as_of": "2025-09-30"
+  },
+  {
+   "id": "f034",
+   "text": "Market makers deal with the fund house only in multiples of a creation unit, whatever the amount. Any other investor needs a transaction above ₹25 crore to deal with the house directly. SEBI's letters kept certain provident, gratuity and superannuation funds outside this line until 28 February 2026.",
+   "value": 25,
+   "unit": "₹ crore",
+   "source": "mc26",
+   "locator": "paras 4.5.1(a), page 57, and 4.5.2(a), page 59; letters: let item 191, page 269",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f035",
+   "text": "₹25 crore is about 38 creation units of ICICI Prudential Nifty 100 ETF, or 18 of Nippon India ETF Nifty 50 BeES, at the values printed.",
+   "value": 38,
+   "unit": "creation units",
+   "source": "calc",
+   "locator": "calc.py: 25 crore / 66,26,150 and / 1,38,87,350",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f036",
+   "text": "In a creation in kind, the market maker hands over the basket of securities and settles a small cash balance. The house gives units.",
+   "value": null,
+   "unit": "",
+   "source": "ic100",
+   "locator": "definitions, pages 59 and 60",
+   "as_of": "2026-11-24"
+  },
+  {
+   "id": "f037",
+   "text": "SEBI asks fund houses to make creation and redemption in kind possible for market makers on a best effort basis. Nippon India's note also names cash.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 4.5.1(c), page 57; cash: nbees page 2",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f038",
+   "text": "The cash part of one ICICI Prudential Nifty 100 ETF creation unit was ₹64,638.83: value of units ₹66,26,150.00 less basket ₹65,61,511.17.",
+   "value": 64638.83,
+   "unit": "₹",
+   "source": "ic100",
+   "locator": "illustration, page 60",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f039",
+   "text": "For the gold ETF the cash part ran the other way: one kilogram cost ₹1,47,61,296 and the units ₹1,38,35,943, so the house owed ₹9,25,353.",
+   "value": -925353,
+   "unit": "₹",
+   "source": "icgold",
+   "locator": "illustration, page 55; \"the house owed\" is a reading of the minus sign",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f040",
+   "text": "A direct order is priced on an intra-day NAV, built on the prices at which the securities or metal of the basket were actually bought or sold.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 9.4.4(a), page 166",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f041",
+   "text": "The daily cut-off time for NAV does not apply to these direct orders.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 4.5.2(b)(ii), page 59",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f042",
+   "text": "For ETFs on Indian shares a house may let a market maker settle units and basket on a net basis, without paying the full value first.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 4.5.1(e), pages 58 and 59",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f043",
+   "text": "ICICI Prudential Nifty 100 ETF named 13 authorised participants or market makers, and ICICI Prudential Gold ETF seven.",
+   "value": 13,
+   "unit": "firms",
+   "source": "ic100",
+   "locator": "page 10; gold ETF: icgold page 9",
+   "as_of": "2026-11-25"
+  },
+  {
+   "id": "f044",
+   "text": "Worked example: units trade 1% above value. A market maker creates one block worth ₹66,26,150 and sells it, a gross gain of ₹66,261.50 before costs.",
+   "value": 66261.5,
+   "unit": "₹",
+   "source": "calc",
+   "locator": "calc.py, on the printed block value; the 1% is assumed",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f045",
+   "text": "With an assumed 0.15% for trading costs and taxes, ₹9,939 goes and about ₹56,322 is left. Such selling pushes the price towards NAV.",
+   "value": 56322,
+   "unit": "₹",
+   "source": "calc",
+   "locator": "calc.py; the cost is assumed",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f046",
+   "text": "When units trade below NAV the trade runs backwards: buy units, hand them in, take the basket and sell it. Units are cancelled.",
+   "value": null,
+   "unit": "",
+   "source": "ic100",
+   "locator": "definitions and redemption, pages 59 and 60; order of steps is reasoning",
+   "as_of": "2026-11-24"
+  },
+  {
+   "id": "f047",
+   "text": "The texts of SEBI read here ask market makers to quote. None of them says that a market maker has to bring the price back to NAV. This is FinLit's reading.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 4.5.1, pages 57 to 59, and Annexure 2, page 352; a FinLit reading",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f048",
+   "text": "The indicative NAV, or iNAV, is the value of one unit worked out during trading hours from current prices of what the ETF holds.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 4.5.9(a), pages 62 and 63",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f049",
+   "text": "For equity ETFs the iNAV on the exchange may lag by at most 15 seconds.",
+   "value": 15,
+   "unit": "seconds",
+   "source": "mc26",
+   "locator": "para 4.5.9(a)(i), page 63",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f050",
+   "text": "For debt and hybrid ETFs the iNAV comes at least four times a day: at opening, at closing and twice between, with at least 90 minutes between two of them.",
+   "value": 4,
+   "unit": "times a day",
+   "source": "mc26",
+   "locator": "para 4.5.9(a)(ii), page 63",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f051",
+   "text": "For gold and silver ETFs it uses the latest price available, so it may stand still or move.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 4.5.9, page 63; para 4.2.8, pages 46 and 47",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f052",
+   "text": "For ETFs on foreign indices it may stand still while the foreign market is shut. It then misses news since that market closed.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 4.5.9, page 63; second sentence is reasoning",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f053",
+   "text": "A premium is the price above NAV as a share of NAV. At an NAV of ₹100 and a price of ₹105, the premium is 5%.",
+   "value": 5,
+   "unit": "%",
+   "source": "calc",
+   "locator": "calc.py, made-up prices",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f054",
+   "text": "A buyer at a 5% premium who sells when it is gone loses 4.76% if NAV has not moved.",
+   "value": -4.76,
+   "unit": "%",
+   "source": "calc",
+   "locator": "calc.py: 100/105 - 1",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f055",
+   "text": "If NAV rises 10% and the 5% premium goes, that buyer earns 4.76%, not 10%.",
+   "value": 4.76,
+   "unit": "%",
+   "source": "calc",
+   "locator": "calc.py: 110/105 - 1",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f056",
+   "text": "If the premium stays at 5%, the buyer earns what NAV earns. The premium costs money when it shrinks and adds when it widens.",
+   "value": null,
+   "unit": "",
+   "source": "calc",
+   "locator": "reasoning",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f057",
+   "text": "The most common check on a premium is new supply. When new units cannot be made, only holders who sell can meet demand.",
+   "value": null,
+   "unit": "",
+   "source": "calc",
+   "locator": "reasoning from mc26 para 4.5.1 and mospike page 1",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f058",
+   "text": "SEBI caps overseas ETF holdings of mutual funds at US$1 billion for the industry and US$300 million for each house. Other overseas securities have their own limits of US$7 billion and US$1 billion.",
+   "value": 7,
+   "unit": "US$ billion",
+   "source": "mc26",
+   "locator": "para 13.11.2, page 211",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f059",
+   "text": "By email of 28 January 2022 SEBI advised AMFI to inform all fund houses to stop subscriptions meant for overseas securities. Investment in overseas ETFs could continue.",
+   "value": null,
+   "unit": "",
+   "source": "let",
+   "locator": "item 70, page 69 (printed page number)",
+   "as_of": "2022-01-28"
+  },
+  {
+   "id": "f060",
+   "text": "By 29 February 2024 mutual funds had used US$951 million of the US$1 billion allowed for overseas ETFs, which SEBI put at approximately 95%.",
+   "value": 951,
+   "unit": "US$ million",
+   "source": "let",
+   "locator": "item 140, para 140.2, page 161 (printed page number)",
+   "as_of": "2024-02-29"
+  },
+  {
+   "id": "f061",
+   "text": "By email of 19 March 2024 SEBI advised AMFI to inform the fund houses to stop subscriptions meant for overseas ETFs from 1 April 2024. The email is addressed to AMFI, and SEBI's collection as on 20 March 2026 still lists it.",
+   "value": null,
+   "unit": "",
+   "source": "let",
+   "locator": "item 140, para 140.3, page 161 (printed page number)",
+   "as_of": "2024-03-19"
+  },
+  {
+   "id": "f062",
+   "text": "AMFI's report for November 2026 prints a dash for money in and for money out of the four ETFs investing overseas. They held ₹6,018.35 crore in 7,44,319 folios.",
+   "value": 6018.35,
+   "unit": "₹ crore",
+   "source": "amfi",
+   "locator": "ETFs investing overseas row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f063",
+   "text": "A premium can be partly a matter of clocks: while a foreign market is shut, the value in NAV or iNAV can stand still and the price in India goes on moving. The US regulator names closed foreign markets as an example of a reason for a lasting premium or discount.",
+   "value": null,
+   "unit": "",
+   "source": "sec19",
+   "locator": "printed pages 57191 and 57192, note on reasons for a premium; static iNAV: mc26 para 4.5.9(a)(iv), page 63",
+   "as_of": "2019-10-24"
+  },
+  {
+   "id": "f064",
+   "text": "In October 2025 ICICI Prudential wrote that silver in India traded 5% to 12% above the price at which it could be imported, and tied this to worries about supply.",
+   "value": 12,
+   "unit": "%",
+   "source": "icsil",
+   "locator": "page 1",
+   "as_of": "2025-10-14"
+  },
+  {
+   "id": "f065",
+   "text": "A scheme document of November 2025 for the Nasdaq Q50 ETF expected that large premiums or discounts \"will not sustain\", because of arbitrage. The house's own table of September 2026 shows closing prices that work out to 66.7% above NAV.",
+   "value": 66.7,
+   "unit": "%",
+   "source": "mosid",
+   "locator": "mosid pages 37 and 38; premium computed from mospike page 1",
+   "as_of": "2026-09-08"
+  },
+  {
+   "id": "f066",
+   "text": "A large holder who redeems with the house is paid on the value of the basket, not on the price of the unit on the exchange.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 9.4.4, page 166",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f067",
+   "text": "Fund houses have to watch for closing prices more than 1% below NAV for seven trading days running. FinLit found no such trigger for a price above NAV in paras 4.2 and 4.5 of the Master Circular.",
+   "value": 1,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 4.5.3, pages 59 and 60; paras 4.2 and 4.5 read",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f068",
+   "text": "A fund of funds values the ETF units it holds at the closing price on the exchange, so a premium on the ETF passes into the fund of fund's own NAV.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 10.10.1, page 183; second half is FinLit's inference",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f069",
+   "text": "Motilal Oswal Nasdaq Q50 ETF closed at ₹141.93 on 4 September 2026 against an NAV of ₹118.7371, which is 19.5% above.",
+   "value": 19.5,
+   "unit": "%",
+   "source": "mospike",
+   "locator": "table, page 1; premium computed",
+   "as_of": "2026-09-04"
+  },
+  {
+   "id": "f070",
+   "text": "On 7 September 2026 it closed at ₹164.09 against an NAV of ₹118.7326, which is 38.2% above.",
+   "value": 38.2,
+   "unit": "%",
+   "source": "mospike",
+   "locator": "table, page 1; premium computed; the text of the note prints ₹118.7371 as the NAV of that day, AMFI's NAV history has ₹118.7326",
+   "as_of": "2026-09-07"
+  },
+  {
+   "id": "f071",
+   "text": "On 8 September 2026 it closed at ₹195.77 against an NAV of ₹117.4334, which is 66.7% above.",
+   "value": 66.7,
+   "unit": "%",
+   "source": "mospike",
+   "locator": "table, page 1; premium computed",
+   "as_of": "2026-09-08"
+  },
+  {
+   "id": "f072",
+   "text": "In those two sessions the price rose 37.9% while NAV fell 1.1%.",
+   "value": 37.9,
+   "unit": "%",
+   "source": "calc",
+   "locator": "calc.py on the house table, 4 to 8 September",
+   "as_of": "2026-09-08"
+  },
+  {
+   "id": "f073",
+   "text": "The house named two things: the price band had moved from NAV to the last closing price, and limits on overseas investment had restricted new units while demand stayed strong.",
+   "value": null,
+   "unit": "",
+   "source": "mospike",
+   "locator": "page 1",
+   "as_of": "2026-09-09"
+  },
+  {
+   "id": "f074",
+   "text": "A buyer at ₹195.77 would lose 40.0% if the price went back to that day's NAV.",
+   "value": -40.0,
+   "unit": "%",
+   "source": "calc",
+   "locator": "calc.py: 117.4334/195.77 - 1",
+   "as_of": "2026-09-08"
+  },
+  {
+   "id": "f075",
+   "text": "For 8 September 2026 the house worked out a highest possible price of ₹142.48 under the old rule and ₹196.91 under the new one.",
+   "value": 196.91,
+   "unit": "₹",
+   "source": "mospike",
+   "locator": "table, page 1",
+   "as_of": "2026-09-08"
+  },
+  {
+   "id": "f076",
+   "text": "FinLit's estimate of a premium from AMFI NAVs: a fund of funds values its ETF at the market close, so its NAV divided by the ETF's NAV moves with the premium. The base is the middle ratio of June 2022 to December 2023.",
+   "value": null,
+   "unit": "",
+   "source": "nav",
+   "locator": "direct plan of the fund of fund against the ETF of the same house; prem2.py",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f077",
+   "text": "In the base period 90% of days lay within about 4 points of the middle for the two Mirae Asset ETFs. That is the size of the noise.",
+   "value": 4,
+   "unit": "points",
+   "source": "calc",
+   "locator": "prem2.py: middle 90% of days -3.1 to 3.8 (NYSE FANG+) and -1.8 to 2.7 (S&P 500 Top 50)",
+   "as_of": "2023-12-31"
+  },
+  {
+   "id": "f078",
+   "text": "FinLit's estimate for April 2024: a middle premium of about 17% for Mirae Asset NYSE FANG+ ETF and about 12% for Mirae Asset S&P 500 Top 50 ETF.",
+   "value": 17.2,
+   "unit": "%",
+   "source": "calc",
+   "locator": "prem2.py, codes 148927/148928 and 149169/149170, April 2024",
+   "as_of": "2024-04-30"
+  },
+  {
+   "id": "f079",
+   "text": "FinLit's estimate: near zero for both in October 2024, then about 18% and 19% in December 2024.",
+   "value": 18.7,
+   "unit": "%",
+   "source": "calc",
+   "locator": "prem2.py, monthly medians: -1.0 and -1.2 in October, 18.2 and 18.7 in December",
+   "as_of": "2024-12-31"
+  },
+  {
+   "id": "f080",
+   "text": "FinLit's estimate for August 2026, the last month of the old band: about 20% and 19%, next to the old ceiling of 20% above the NAV used as base.",
+   "value": 19.6,
+   "unit": "%",
+   "source": "calc",
+   "locator": "prem2.py, medians 19.6 and 19.4; ceiling: band para 2",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f081",
+   "text": "FinLit's estimate for October 2026, after the change of band: about 51% and 53%.",
+   "value": 53.0,
+   "unit": "%",
+   "source": "calc",
+   "locator": "prem2.py, October 2026",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f083",
+   "text": "FinLit's estimate for 24 December 2026: about 41% for Mirae Asset NYSE FANG+ ETF and 35% for Mirae Asset S&P 500 Top 50 ETF.",
+   "value": 41.4,
+   "unit": "%",
+   "source": "calc",
+   "locator": "prem2.py, last day: 41.4 and 35.2",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f085",
+   "text": "ICICI Prudential stopped fresh lump sums and new plans in its Silver ETF fund of fund from 14 October 2025. It named short supply of silver and the local premium.",
+   "value": null,
+   "unit": "",
+   "source": "icsil",
+   "locator": "page 1",
+   "as_of": "2025-10-14"
+  },
+  {
+   "id": "f086s",
+   "text": "By FinLit's NAV method the ICICI Prudential Silver ETF stood between 0.9% below and 0.1% above its closing NAV on the trading days from 1 to 13 October 2025. That is an estimate, within the method's noise of about 4 points.",
+   "value": null,
+   "unit": "%",
+   "source": "calc",
+   "locator": "prem2.py, codes 149464/149775",
+   "as_of": "2025-10-13"
+  },
+  {
+   "id": "f086",
+   "text": "Old systematic plans went on, and the ETF itself still traded on the exchange.",
+   "value": null,
+   "unit": "",
+   "source": "icsil",
+   "locator": "page 1",
+   "as_of": "2025-10-14"
+  },
+  {
+   "id": "f087",
+   "text": "ICICI Prudential Gold ETF restricted direct subscriptions above ₹25 crore after 5 June 2026. Market makers are outside the restriction. The scheme document gives no reason and points to an addendum, which FinLit did not read.",
+   "value": 25,
+   "unit": "₹ crore",
+   "source": "icgold",
+   "locator": "page 6",
+   "as_of": "2026-06-05"
+  },
+  {
+   "id": "f088",
+   "text": "The same house stopped fresh subscriptions into its Gold ETF fund of fund from 16 October 2026. The notice gives no reason. Existing instalments went on.",
+   "value": null,
+   "unit": "",
+   "source": "icoct",
+   "locator": "page 1",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f089",
+   "text": "Money into gold ETFs fell from a net ₹24,039 crore in January 2026 to a net outflow of ₹725 crore in May 2026.",
+   "value": 24039,
+   "unit": "₹ crore",
+   "source": "fsr26",
+   "locator": "footnote 16 to para 1.45",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f090",
+   "text": "Mirae Asset stopped taking direct creation orders from investors in its NYSE FANG+, S&P 500 Top 50 and Hang Seng TECH ETFs after 5 January 2024, to avoid passing its overseas limit. Market makers were outside the stop.",
+   "value": null,
+   "unit": "",
+   "source": "mirae24",
+   "locator": "pages 1 and 2",
+   "as_of": "2024-01-04"
+  },
+  {
+   "id": "f091",
+   "text": "Mirae Asset said the units would go on trading on the exchanges during the stop.",
+   "value": null,
+   "unit": "",
+   "source": "mirae24",
+   "locator": "page 2",
+   "as_of": "2024-01-04"
+  },
+  {
+   "id": "f092",
+   "text": "Motilal Oswal reopened direct creation in its Nasdaq 100 and Nasdaq Q50 ETFs from 19 September 2022, through market makers only.",
+   "value": null,
+   "unit": "",
+   "source": "more22",
+   "locator": "page 1",
+   "as_of": "2022-09-15"
+  },
+  {
+   "id": "f093",
+   "text": "Until September 2026 an ETF's price band stood on its NAV of two trading days before, with a fixed 20% either way, or 5% for overnight ETFs.",
+   "value": 20,
+   "unit": "%",
+   "source": "band",
+   "locator": "para 2, page 1",
+   "as_of": "2026-06-15"
+  },
+  {
+   "id": "f094",
+   "text": "Since 7 September 2026 the base is the closing price of the day before, taken as the average price of the last 30 minutes weighted by volume.",
+   "value": 30,
+   "unit": "minutes",
+   "source": "band",
+   "locator": "paras 4.1 and 4.2, page 2; start: ext para 3",
+   "as_of": "2026-08-28"
+  },
+  {
+   "id": "f095",
+   "text": "Equity and debt ETFs now start with a band of 10%. It can widen by 5 points at a time, twice in one direction, to 20%.",
+   "value": 10,
+   "unit": "%",
+   "source": "band",
+   "locator": "para 5.1, pages 2 and 3",
+   "as_of": "2026-06-15"
+  },
+  {
+   "id": "f096",
+   "text": "Each widening waits 15 minutes after trades near the edge of the band, or 5 minutes in the last half hour of trading.",
+   "value": 15,
+   "unit": "minutes",
+   "source": "band",
+   "locator": "paras 5.1.2 and 5.3.3, pages 2 and 3",
+   "as_of": "2026-06-15"
+  },
+  {
+   "id": "f097",
+   "text": "Gold and silver ETFs start at 6% and widen by 3 points. Past 9% the exchange may widen further when world prices have moved more than that.",
+   "value": 6,
+   "unit": "%",
+   "source": "band",
+   "locator": "para 5.3, pages 3 and 4",
+   "as_of": "2026-06-15"
+  },
+  {
+   "id": "f098",
+   "text": "Overnight and liquid ETFs keep a fixed band of 5%.",
+   "value": 5,
+   "unit": "%",
+   "source": "band",
+   "locator": "para 5.2.1, page 3",
+   "as_of": "2026-06-15"
+  },
+  {
+   "id": "f099",
+   "text": "Gold and silver ETFs also get a call auction before the market opens.",
+   "value": null,
+   "unit": "",
+   "source": "band",
+   "locator": "para 7, page 5",
+   "as_of": "2026-06-15"
+  },
+  {
+   "id": "f100",
+   "text": "SEBI's circular of June 2026 sets the closing NAV of the day before as the base from 1 April 2027, after exchanges and fund houses have settled the practical problems.",
+   "value": null,
+   "unit": "",
+   "source": "band",
+   "locator": "para 4.4, page 2",
+   "as_of": "2026-06-15"
+  },
+  {
+   "id": "f101",
+   "text": "A fund house has to appoint at least two market makers for each ETF, who are members of a stock exchange.",
+   "value": 2,
+   "unit": "market makers",
+   "source": "mc26",
+   "locator": "para 4.5.1(a), page 57; Annexure 2 para 1.1.1, page 352: for each ETF",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f102",
+   "text": "SEBI's framework for the house's own policy names these duties of a market maker: quotes on both sides for at least 75% of market hours, and trades honoured at the price and quantity quoted.",
+   "value": 75,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "Annexure 2, paras 1.2.1 and 1.2.2, page 352; policy: para 4.5.1(b), page 57",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f103",
+   "text": "A fund may pay market makers out of the scheme, within its expense limit. Such pay has to be linked to how much trading in the units they bring about.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 4.5.1(d), page 57",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f104",
+   "text": "Exchanges may add their own payments through liquidity enhancement schemes.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 4.5.1, page 58",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f105",
+   "text": "The principles of this pay have to be shown on the house's site and in the scheme document. Motilal Oswal's document names volumes, the bid and ask gap and the stock of units kept.",
+   "value": null,
+   "unit": "",
+   "source": "mosid",
+   "locator": "page 33; duty: mc26 para 4.5.1, page 58",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f106",
+   "text": "The gap between the best buying and selling quote is a cost. At ₹99.90 and ₹100.10, a buyer who sells at once loses 0.2%, about ₹20 on ₹10,000.",
+   "value": 0.2,
+   "unit": "%",
+   "source": "calc",
+   "locator": "calc.py, made-up quotes",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f107",
+   "text": "Low trading in the units does not always mean that they are hard to trade. A market maker can bring new units if the securities in the basket trade well. This is FinLit's reasoning.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "reasoning from para 4.5.1, pages 57 and 58",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f108",
+   "text": "That second source fails when the basket is hard to buy: foreign shares over the limit, scarce metal, or thinly traded bonds.",
+   "value": null,
+   "unit": "",
+   "source": "calc",
+   "locator": "reasoning from mospike, icsil and esrb",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f109",
+   "text": "Holders may redeem up to ₹25 crore with the house, without exit load, in any of three cases that SEBI lists.",
+   "value": 25,
+   "unit": "₹ crore",
+   "source": "mc26",
+   "locator": "para 4.5.3, page 59",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f110",
+   "text": "The three cases: a close more than 1% below NAV for seven trading days running; no quotes for three trading days running; or total bids below half a creation unit a day, averaged over seven trading days.",
+   "value": 7,
+   "unit": "trading days",
+   "source": "mc26",
+   "locator": "para 4.5.3(a), page 59",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f111",
+   "text": "Such requests are taken until 3:00 pm at that day's closing NAV, and the house must say on its site when a case arises.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 4.5.3(b) and (c), pages 59 and 60",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f112",
+   "text": "A reader can look up the live quotes and value traded on the exchange, the iNAV there, and the creation unit, market makers and expense ratio in the scheme document.",
+   "value": null,
+   "unit": "",
+   "source": "ic100",
+   "locator": "pages 7, 9, 10 and 32; iNAV: mc26 para 4.5.9",
+   "as_of": "2026-11-24"
+  },
+  {
+   "id": "f113",
+   "text": "AMFI's site shows each ETF's closing NAV and its tracking error and tracking difference.",
+   "value": null,
+   "unit": "",
+   "source": "trk",
+   "locator": "table; NAV page: nav source",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f114",
+   "text": "FINRA, a US regulator of brokers, tells investors to compare an ETF's price with published estimates of its value and to consider order types other than market orders.",
+   "value": null,
+   "unit": "",
+   "source": "finraetp",
+   "locator": "passage on trading prices",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f115",
+   "text": "For US ETFs the SEC makes each fund show on its site its premium or discount and the middle bid-ask gap over the last 30 days.",
+   "value": 30,
+   "unit": "calendar days",
+   "source": "sec19",
+   "locator": "rule 6c-11(c), website disclosure",
+   "as_of": "2019-10-24"
+  },
+  {
+   "id": "f116",
+   "text": "FinLit found no duty on Indian fund houses to publish an ETF's own history of premiums or of its bid and ask gap in paras 4.2 and 4.5 of the Master Circular.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "paras 4.2 and 4.5 read, with a word search of the circular for premium, discount and bid-ask",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f117",
+   "text": "A leveraged ETF aims for a multiple of an index's move in one day. An inverse ETF aims for the opposite. Most reset each day.",
+   "value": null,
+   "unit": "",
+   "source": "finra09",
+   "locator": "whole notice",
+   "as_of": "2009-06-11"
+  },
+  {
+   "id": "f118",
+   "text": "Example: an index at 100 rises 10%, then falls back to 100. A 2x daily fund ends at 98.18 and an inverse fund also at 98.18, before costs.",
+   "value": 98.18,
+   "unit": "",
+   "source": "calc",
+   "locator": "calc.py, days +10% and -9.09%",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f119",
+   "text": "A 2x inverse fund on the same path ends at 94.55, though the index has gone nowhere.",
+   "value": 94.55,
+   "unit": "",
+   "source": "calc",
+   "locator": "calc.py",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f120",
+   "text": "If the index swings 2% up and back ten times over 20 days, a 2x fund ends at 99.22 and a 3x fund at 97.67.",
+   "value": 97.67,
+   "unit": "",
+   "source": "calc",
+   "locator": "calc.py",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f121",
+   "text": "Resetting can also help. If the index gains 1% a day for ten days it is up 10.46%, and the 2x fund up 21.90%, more than double.",
+   "value": 21.9,
+   "unit": "%",
+   "source": "calc",
+   "locator": "calc.py",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f122",
+   "text": "A 2x fund must buy after a rise and sell after a fall to keep its multiple. With assets of 100 and a 10% rise, it must add 20 of exposure.",
+   "value": 20,
+   "unit": "",
+   "source": "calc",
+   "locator": "calc.py: assets 120, exposure 220, needed 240",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f123",
+   "text": "FINRA wrote in June 2009 that such funds are typically unsuitable for retail investors who mean to keep them past one trading session, in volatile markets above all.",
+   "value": null,
+   "unit": "",
+   "source": "finra09",
+   "locator": "opening summary",
+   "as_of": "2009-06-11"
+  },
+  {
+   "id": "f124",
+   "text": "FINRA later wrote that it does not hold all such funds to be unsuitable for all retail customers, and that firms have to weigh each customer's case.",
+   "value": null,
+   "unit": "",
+   "source": "finrafaq",
+   "locator": "answers on suitability",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f125",
+   "text": "From December 2008 to April 2009 the Dow Jones U.S. Oil & Gas Index gained 2%. A 2x fund on it fell 6% and a -2x fund fell 26%.",
+   "value": -26,
+   "unit": "%",
+   "source": "finra09",
+   "locator": "example, 1 December 2008 to 30 April 2009",
+   "as_of": "2009-04-30"
+  },
+  {
+   "id": "f126",
+   "text": "Over the same months the Russell 1000 Financial Services Index rose 8%, a 3x fund fell 53% and a -3x fund fell 90%.",
+   "value": -90,
+   "unit": "%",
+   "source": "finra09",
+   "locator": "example, 1 December 2008 to 30 April 2009",
+   "as_of": "2009-04-30"
+  },
+  {
+   "id": "f127",
+   "text": "A US rule of 2020 in effect limits the daily target of leveraged and inverse funds to 200% of the index's return or its opposite. Funds already above that on 28 October 2020 have an exception, on conditions.",
+   "value": 200,
+   "unit": "%",
+   "source": "sec20",
+   "locator": "printed page 83170",
+   "as_of": "2020-12-21"
+  },
+  {
+   "id": "f128",
+   "text": "In the European Union the prospectus of a leveraged index fund should tell how the leverage is reached and how its result may differ from the multiple over the medium to long term.",
+   "value": null,
+   "unit": "",
+   "source": "esma14",
+   "locator": "para 13, page 6",
+   "as_of": "2014-08-01"
+  },
+  {
+   "id": "f129",
+   "text": "India's regulations define an ETF by holding an index's securities in the index's own proportion. FinLit reads this as leaving no room for a multiple of the index or its opposite.",
+   "value": null,
+   "unit": "",
+   "source": "regs26",
+   "locator": "regulation 2(1)(p), page 3; a reading",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f130",
+   "text": "A scheme's total exposure may not pass 100% of its net assets. Borrowing is allowed for short needs that the regulations list, up to 20% of net assets, and within a day to bridge the timing of inflows and outflows.",
+   "value": 100,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 13.18.1; borrowing: regs26 regulation 42(1) and (2), page 36",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f131",
+   "text": "FinLit found no SEBI text that names leveraged or inverse ETFs, neither to allow nor to ban them. Read for it: the Master Circular of 20 March 2026, the 2026 Regulations and SEBI's collection of policy letters.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "word search of the Master Circular, the 2026 Regulations and the policy letters; one web search limited to SEBI's site",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f132",
+   "text": "No scheme name in AMFI's tracking difference table for November 2026 carries the word leveraged or inverse.",
+   "value": null,
+   "unit": "",
+   "source": "trk",
+   "locator": "all scheme names in the table searched, 27 December 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f133",
+   "text": "India had 374 ETFs on 30 November 2026, with ₹12,47,974.75 crore and 4,10,65,984 folios.",
+   "value": 1247974.75,
+   "unit": "₹ crore",
+   "source": "amfi",
+   "locator": "ETF sub total",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f134",
+   "text": "Equity ETFs held 73.0% of that: ₹9,10,893.72 crore in 283 schemes.",
+   "value": 910893.72,
+   "unit": "₹ crore",
+   "source": "amfi",
+   "locator": "equity ETF row; share computed",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f135",
+   "text": "Gold ETFs held ₹1,69,192.53 crore in 26 schemes and 1,33,37,265 folios.",
+   "value": 169192.53,
+   "unit": "₹ crore",
+   "source": "amfi",
+   "locator": "gold ETF row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f136",
+   "text": "Silver ETFs held ₹67,353.63 crore in 20 schemes and 56,26,889 folios.",
+   "value": 67353.63,
+   "unit": "₹ crore",
+   "source": "amfi",
+   "locator": "silver ETF row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f137",
+   "text": "Debt ETFs held ₹94,500.12 crore in 40 schemes, and one hybrid ETF held ₹16.41 crore.",
+   "value": 94500.12,
+   "unit": "₹ crore",
+   "source": "amfi",
+   "locator": "debt and hybrid ETF rows",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f138",
+   "text": "Net money into ETFs was ₹16,486.25 crore in November 2026.",
+   "value": 16486.25,
+   "unit": "₹ crore",
+   "source": "amfi",
+   "locator": "ETF sub total",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f139",
+   "text": "Gold took ₹9,076.77 crore and silver ₹9,278.28 crore of net money, while equity ETFs lost ₹824.53 crore and debt ETFs ₹1,043.28 crore.",
+   "value": 9278.28,
+   "unit": "₹ crore",
+   "source": "amfi",
+   "locator": "ETF rows",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f140",
+   "text": "Tracking error of an equity, gold or silver ETF may not pass 2% a year. Debt ETFs are held to a tracking difference of 1.25%.",
+   "value": 2,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 4.5.4, page 60",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f141",
+   "text": "When an index changes at its review, an equity ETF has seven calendar days to match it.",
+   "value": 7,
+   "unit": "calendar days",
+   "source": "mc26",
+   "locator": "para 4.5.5, page 61",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f142",
+   "text": "On 22 December 2026 SEBI's Board approved that custodians use only vault managers registered with SEBI for the gold or silver of gold and silver ETFs.",
+   "value": null,
+   "unit": "",
+   "source": "pr22",
+   "locator": "item G, page 16",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f143",
+   "text": "In the US, a fund whose premium or discount passes 2% for more than seven trading days running must say so on its site and give the likely reasons.",
+   "value": 2,
+   "unit": "%",
+   "source": "sec19",
+   "locator": "rule 6c-11(c), website disclosure",
+   "as_of": "2019-10-24"
+  },
+  {
+   "id": "f144",
+   "text": "In the EU, a fund may be called a \"UCITS ETF\" only if at least one market maker works to keep its price close to NAV.",
+   "value": 1,
+   "unit": "market maker",
+   "source": "esma14",
+   "locator": "definition, page 3; name: para 15",
+   "as_of": "2014-08-01"
+  },
+  {
+   "id": "f145",
+   "text": "EU guidelines say that investors who bought on the exchange should be able to sell units straight back to the fund if the exchange price varies significantly from NAV.",
+   "value": null,
+   "unit": "",
+   "source": "esma14",
+   "locator": "para 23, page 7",
+   "as_of": "2014-08-01"
+  },
+  {
+   "id": "f146",
+   "text": "One study of US corporate bond ETFs found that authorised participants have no legal duty to do this trading, and that their own stock of bonds can pull them away from it.",
+   "value": null,
+   "unit": "",
+   "source": "esrb",
+   "locator": "abstract; pages 3 and 8",
+   "as_of": "2017-12-01"
+  },
+  {
+   "id": "f147",
+   "text": "In that study a rise in market volatility by one standard deviation went with about 10% less of this trading.",
+   "value": 10,
+   "unit": "%",
+   "source": "esrb",
+   "locator": "printed page 4",
+   "as_of": "2017-12-01"
+  },
+  {
+   "id": "f148",
+   "text": "The authors found no case in which the mechanism failed completely. Their data are US corporate bond ETFs of two issuers, not Indian ETFs.",
+   "value": null,
+   "unit": "",
+   "source": "esrb",
+   "locator": "printed page 4",
+   "as_of": "2017-12-01"
+  },
+  {
+   "id": "x01",
+   "text": "Assumed for the example: units trade 1% above the value of the basket, and trading costs and taxes come to 0.15%.",
+   "value": 0.15,
+   "unit": "%",
+   "source": "calc",
+   "locator": "an assumption chosen for the example, not a market figure",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "x02",
+   "text": "Assumed order book: sellers offer 500 units at ₹100.10, 500 at ₹100.60 and 1,000 at ₹101.50, and the iNAV is ₹100. An order for 2,000 units takes all three.",
+   "value": 2000,
+   "unit": "units",
+   "source": "calc",
+   "locator": "an assumption chosen for the example, not a market figure",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "x03",
+   "text": "Assumed for the band example: NAV stays at ₹100 and the price closes at a band of 20% two days running.",
+   "value": 20,
+   "unit": "%",
+   "source": "calc",
+   "locator": "an assumption chosen for the example, not a market figure",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "x04",
+   "text": "Assumed for the tax example: a gain of ₹2,00,000 on units kept for over 12 months, no other such gain in the year, before cess and surcharge.",
+   "value": 200000,
+   "unit": "₹",
+   "source": "calc",
+   "locator": "an assumption chosen for the example, not a market figure",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "x05",
+   "text": "Assumed index paths for the daily reset: up 10% and back to the start; 2% up and back, ten times over 20 days; 1% up on each of ten days. Costs are left out.",
+   "value": 10,
+   "unit": "%",
+   "source": "calc",
+   "locator": "an assumption chosen for the example, not a market figure",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "x06",
+   "text": "Assumed: NAV rises 10%, units bought at NAV are sold at 1% below NAV.",
+   "value": 1,
+   "unit": "%",
+   "source": "calc",
+   "locator": "an assumption chosen for the example, not a market figure",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "x08",
+   "text": "AMFI's report for November 2026 counts 1,96,32,410 folios in equity ETFs, 17,24,136 in debt ETFs, 1,33,37,265 in gold, 56,26,889 in silver and 965 in the hybrid one.",
+   "value": 19632410,
+   "unit": "folios",
+   "source": "amfi",
+   "locator": "ETF rows, folios column",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "x09",
+   "text": "Mirae Asset's notice of January 2024 records that SEBI, by a letter of 17 June 2022, let fund houses resume overseas subscriptions within the room they had under their limits.",
+   "value": null,
+   "unit": "",
+   "source": "mirae24",
+   "locator": "notice, first page",
+   "as_of": "2024-01-04"
+  },
+  {
+   "id": "x10",
+   "text": "FinLit's monthly middle estimates for the two Mirae Asset ETFs lay between about 12% and 21% in every month from December 2024 to August 2026. By the same method Motilal Oswal Nasdaq 100 ETF was near zero from May to September 2025.",
+   "value": 20.7,
+   "unit": "%",
+   "source": "calc",
+   "locator": "prem2.py, monthly medians: lowest 12.1, highest 20.7; codes 114984/145552, May to September 2025: 0.4, -1.5, 0.1, 0.3 and 0.3",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "x07",
+   "text": "On 3 September 2026 Motilal Oswal Nasdaq Q50 ETF closed at ₹141.73 against an NAV of ₹118.83, which is 19.3% above.",
+   "value": 19.3,
+   "unit": "%",
+   "source": "mospike",
+   "locator": "table, page 1; premium computed",
+   "as_of": "2026-09-03"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "c01",
+   "fn": "amount_for",
+   "args": {
+    "units": 50000,
+    "per_unit": 277.747
+   },
+   "result": 13887350.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,38,87,350"
+  },
+  {
+   "id": "c02",
+   "fn": "amount_for",
+   "args": {
+    "units": 110000,
+    "per_unit": 125.7813
+   },
+   "result": 13835943.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,38,35,943"
+  },
+  {
+   "id": "c03",
+   "fn": "ratio",
+   "args": {
+    "part": 250000000,
+    "whole": 6626150
+   },
+   "result": 37.729299819653946,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "38"
+  },
+  {
+   "id": "c04",
+   "fn": "ratio",
+   "args": {
+    "part": 250000000,
+    "whole": 13887350
+   },
+   "result": 18.00199462100401,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "18"
+  },
+  {
+   "id": "c05",
+   "fn": "less",
+   "args": {
+    "amount": 6626150,
+    "minus": 6561511.17
+   },
+   "result": 64638.830000000075,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹64,638.83"
+  },
+  {
+   "id": "c06",
+   "fn": "less",
+   "args": {
+    "amount": 14761296,
+    "minus": 13835943
+   },
+   "result": 925353.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹9,25,353"
+  },
+  {
+   "id": "c07",
+   "fn": "share_of",
+   "args": {
+    "amount": 6626150,
+    "share": 0.01
+   },
+   "result": 66261.5,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹66,261.50"
+  },
+  {
+   "id": "c08",
+   "fn": "charge_at",
+   "args": {
+    "amount": 6626150,
+    "rate": 0.0015
+   },
+   "result": 9939.225,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹9,939"
+  },
+  {
+   "id": "c09",
+   "fn": "less",
+   "args": {
+    "amount": 66261.5,
+    "minus": 9939.225
+   },
+   "result": 56322.275,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹56,322"
+  },
+  {
+   "id": "c10",
+   "fn": "absolute_return",
+   "args": {
+    "start": 100,
+    "end": 105
+   },
+   "result": 0.050000000000000044,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "5%"
+  },
+  {
+   "id": "c11",
+   "fn": "absolute_return",
+   "args": {
+    "start": 105,
+    "end": 100
+   },
+   "result": -0.04761904761904767,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "4.76%"
+  },
+  {
+   "id": "c12",
+   "fn": "absolute_return",
+   "args": {
+    "start": 105,
+    "end": 110
+   },
+   "result": 0.04761904761904767,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "4.76%"
+  },
+  {
+   "id": "c48",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 110,
+    "annual_rate": 0.05,
+    "years": 1
+   },
+   "result": 115.5,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹115.50"
+  },
+  {
+   "id": "c49",
+   "fn": "ratio",
+   "args": {
+    "part": 10,
+    "whole": 110
+   },
+   "result": 0.09090909090909091,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "9.09%"
+  },
+  {
+   "id": "c50",
+   "fn": "ratio",
+   "args": {
+    "part": 20,
+    "whole": 110
+   },
+   "result": 0.18181818181818182,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "18.18%"
+  },
+  {
+   "id": "c13",
+   "fn": "after_charge",
+   "args": {
+    "amount": 110,
+    "charge": 0.01
+   },
+   "result": 108.9,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹108.90"
+  },
+  {
+   "id": "c14",
+   "fn": "absolute_return",
+   "args": {
+    "start": 100,
+    "end": 108.9
+   },
+   "result": 0.08899999999999997,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "8.90%"
+  },
+  {
+   "id": "c16",
+   "fn": "amount_for",
+   "args": {
+    "units": 99.9000999000999,
+    "per_unit": 99.9
+   },
+   "result": 9980.01998001998,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹9,980.02"
+  },
+  {
+   "id": "c17",
+   "fn": "less",
+   "args": {
+    "amount": 10000,
+    "minus": 9980.02
+   },
+   "result": 19.979999999999563,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹19.98"
+  },
+  {
+   "id": "c18",
+   "fn": "total",
+   "args": {
+    "values": [
+     50050,
+     50300,
+     101500
+    ]
+   },
+   "result": 201850.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,01,850"
+  },
+  {
+   "id": "c19",
+   "fn": "ratio",
+   "args": {
+    "part": 201850,
+    "whole": 2000
+   },
+   "result": 100.925,
+   "places": 3,
+   "pct": false,
+   "indian": false,
+   "text": "₹100.925"
+  },
+  {
+   "id": "c20",
+   "fn": "absolute_return",
+   "args": {
+    "start": 100,
+    "end": 100.925
+   },
+   "result": 0.00924999999999998,
+   "places": 3,
+   "pct": true,
+   "indian": false,
+   "text": "0.925%"
+  },
+  {
+   "id": "c21",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100,
+    "annual_rate": 0.2,
+    "years": 1
+   },
+   "result": 120.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "₹120"
+  },
+  {
+   "id": "c22",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100,
+    "annual_rate": 0.2,
+    "years": 2
+   },
+   "result": 144.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "₹144"
+  },
+  {
+   "id": "c23",
+   "fn": "absolute_return",
+   "args": {
+    "start": 118.7371,
+    "end": 141.93
+   },
+   "result": 0.1953298505690304,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "19.5%"
+  },
+  {
+   "id": "c24",
+   "fn": "absolute_return",
+   "args": {
+    "start": 118.7326,
+    "end": 164.09
+   },
+   "result": 0.38201302759309574,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "38.2%"
+  },
+  {
+   "id": "c25",
+   "fn": "absolute_return",
+   "args": {
+    "start": 117.4334,
+    "end": 195.77
+   },
+   "result": 0.6670725704952765,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "66.7%"
+  },
+  {
+   "id": "c26",
+   "fn": "absolute_return",
+   "args": {
+    "start": 141.93,
+    "end": 195.77
+   },
+   "result": 0.37934192911998865,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "37.9%"
+  },
+  {
+   "id": "c27",
+   "fn": "absolute_return",
+   "args": {
+    "start": 118.7371,
+    "end": 117.4334
+   },
+   "result": -0.010979719060007276,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "1.1%"
+  },
+  {
+   "id": "c28",
+   "fn": "absolute_return",
+   "args": {
+    "start": 195.77,
+    "end": 117.4334
+   },
+   "result": -0.40014608979925426,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "40.0%"
+  },
+  {
+   "id": "c29",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100,
+    "annual_rate": 0.2,
+    "years": 1
+   },
+   "result": 120.0,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "120.00"
+  },
+  {
+   "id": "c30",
+   "fn": "after_charge",
+   "args": {
+    "amount": 120,
+    "charge": 0.18181818181818182
+   },
+   "result": 98.18181818181817,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "98.18"
+  },
+  {
+   "id": "c31",
+   "fn": "after_charge",
+   "args": {
+    "amount": 100,
+    "charge": 0.1
+   },
+   "result": 90.0,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "90.00"
+  },
+  {
+   "id": "c32",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 90,
+    "annual_rate": 0.09090909090909091,
+    "years": 1
+   },
+   "result": 98.18181818181817,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "98.18"
+  },
+  {
+   "id": "c33",
+   "fn": "after_charge",
+   "args": {
+    "amount": 100,
+    "charge": 0.2
+   },
+   "result": 80.0,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "80.00"
+  },
+  {
+   "id": "c34",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 80,
+    "annual_rate": 0.18181818181818182,
+    "years": 1
+   },
+   "result": 94.54545454545455,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "94.55"
+  },
+  {
+   "id": "c35",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100,
+    "annual_rate": -0.0007843137254901489,
+    "years": 10
+   },
+   "result": 99.21844865891046,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "99.22"
+  },
+  {
+   "id": "c36",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100,
+    "annual_rate": -0.0023529411764705577,
+    "years": 10
+   },
+   "result": 97.67181664022829,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "97.67"
+  },
+  {
+   "id": "c37",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100,
+    "annual_rate": 0.01,
+    "years": 10
+   },
+   "result": 110.46221254112045,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "110.46"
+  },
+  {
+   "id": "c38",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100,
+    "annual_rate": 0.02,
+    "years": 10
+   },
+   "result": 121.89944199947573,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "121.90"
+  },
+  {
+   "id": "c39",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100,
+    "annual_rate": -0.01,
+    "years": 10
+   },
+   "result": 90.43820750088044,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "90.44"
+  },
+  {
+   "id": "c40",
+   "fn": "ratio",
+   "args": {
+    "part": 910893.72,
+    "whole": 1247974.75
+   },
+   "result": 0.729897556020264,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "73.0%"
+  },
+  {
+   "id": "c41",
+   "fn": "less",
+   "args": {
+    "amount": 200000,
+    "minus": 125000
+   },
+   "result": 75000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹75,000"
+  },
+  {
+   "id": "c42",
+   "fn": "charge_at",
+   "args": {
+    "amount": 75000,
+    "rate": 0.125
+   },
+   "result": 9375.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹9,375"
+  },
+  {
+   "id": "c43",
+   "fn": "charge_at",
+   "args": {
+    "amount": 200000,
+    "rate": 0.125
+   },
+   "result": 25000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹25,000"
+  },
+  {
+   "id": "c44",
+   "fn": "share_of",
+   "args": {
+    "amount": 250000,
+    "share": 0.5
+   },
+   "result": 125000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,25,000"
+  },
+  {
+   "id": "c45",
+   "fn": "less",
+   "args": {
+    "amount": 240,
+    "minus": 220
+   },
+   "result": 20.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "20"
+  },
+  {
+   "id": "c46",
+   "fn": "total",
+   "args": {
+    "values": [
+     9076.77,
+     9278.28
+    ]
+   },
+   "result": 18355.050000000003,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹18,355.05 crore"
+  },
+  {
+   "id": "c47",
+   "fn": "absolute_return",
+   "args": {
+    "start": 118.83,
+    "end": 141.73
+   },
+   "result": 0.19271227804426494,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "19.3%"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r01",
+   "rule": "A fund house appoints at least two market makers for each ETF, who are members of the stock exchanges, and they deal with it only in multiples of a creation unit.",
+   "instrument": "circular SEBI/HO/IMD/DOF2/P/CIR/2022/69, part II; now Master Circular of 20 March 2026, para 4.5.1(a)",
+   "effective": "2022-07-01",
+   "source": "pas22",
+   "applies_to": "asset management companies, for their ETFs, existing ones included",
+   "effective_basis": "start",
+   "start_read": "circular of 23 May 2022, para 3, page 13: 'shall come into force with effect from July 01, 2022'"
+  },
+  {
+   "id": "r02",
+   "rule": "Pay to market makers is charged to the scheme within its expense limit and is linked to the liquidity they bring; its principles are shown on the house's site and in the scheme document.",
+   "instrument": "circular SEBI/HO/IMD/DOF2/P/CIR/2022/69, part II; now Master Circular of 20 March 2026, para 4.5.1(d)",
+   "effective": "2022-07-01",
+   "source": "pas22",
+   "applies_to": "asset management companies that pay incentives to market makers of their ETFs",
+   "effective_basis": "start",
+   "start_read": "circular of 23 May 2022, para 3, page 13: 'shall come into force with effect from July 01, 2022'"
+  },
+  {
+   "id": "r03",
+   "rule": "A direct purchase or redemption with the fund house is open to investors only above ₹25 crore; market makers are outside this threshold.",
+   "instrument": "Master Circular of 20 March 2026, para 4.5.2(a)",
+   "effective": "2026-03-20",
+   "source": "mc26",
+   "applies_to": "investors dealing in ETF units directly with the fund house, market makers apart",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r04",
+   "rule": "Direct orders in ETF units are priced on an intra-day NAV built on the prices at which the basket was actually traded.",
+   "instrument": "Master Circular of 20 March 2026, para 9.4.4",
+   "effective": "2026-03-20",
+   "source": "mc26",
+   "applies_to": "authorised participants and large investors dealing in ETF units directly with the fund house",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r05",
+   "rule": "Units worth up to ₹25 crore can be redeemed with the fund house, without exit load, if the closing price is over 1% below NAV for 7 trading days running, or there are no quotes for 3 trading days running, or bids average less than half a creation unit a day over 7 trading days.",
+   "instrument": "circular SEBI/HO/IMD/DOF2/P/CIR/2022/69, part VIII; now Master Circular of 20 March 2026, para 4.5.3",
+   "effective": "2022-07-01",
+   "source": "pas22",
+   "applies_to": "investors of ETFs, for redemptions up to ₹25 crore",
+   "effective_basis": "start",
+   "start_read": "circular of 23 May 2022, para 3, page 13: 'shall come into force with effect from July 01, 2022'"
+  },
+  {
+   "id": "r06",
+   "rule": "The iNAV is shown on the exchange all through trading hours: within 15 seconds of the market for equity ETFs, at least four times a day for debt ETFs, and on the latest data available for gold, silver and foreign-index ETFs.",
+   "instrument": "circular SEBI/HO/IMD/DOF2/P/CIR/2022/69, part VII; now Master Circular of 20 March 2026, para 4.5.9",
+   "effective": "2022-07-01",
+   "source": "pas22",
+   "applies_to": "ETFs listed in India, by type",
+   "effective_basis": "start",
+   "start_read": "circular of 23 May 2022, para 3, page 13: 'shall come into force with effect from July 01, 2022'"
+  },
+  {
+   "id": "r07",
+   "rule": "A fund of funds values ETF units at their closing price on the exchange.",
+   "instrument": "circular SEBI/HO/IMD/DOF2/P/CIR/2022/69, part VI; now Master Circular of 20 March 2026, para 10.10.1",
+   "effective": "2022-07-01",
+   "source": "pas22",
+   "applies_to": "funds of funds investing in ETFs",
+   "effective_basis": "start",
+   "start_read": "circular of 23 May 2022, para 3, page 13: 'shall come into force with effect from July 01, 2022'"
+  },
+  {
+   "id": "r08",
+   "rule": "An index fund or ETF keeps at least 95% of total assets in securities of the index it replicates or tracks.",
+   "instrument": "circular SEBI/HO/IMD/DF3/CIR/P/2017/114; now Master Circular of 20 March 2026, para 3.8.5",
+   "effective": "2017-10-06",
+   "source": "c17",
+   "applies_to": "open ended index funds and ETFs",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r09",
+   "rule": "A gold or silver ETF keeps at least 95% of net assets in the metal and in instruments linked to it that SEBI allows.",
+   "instrument": "Master Circular of 20 March 2026, para 4.2.2",
+   "effective": "2026-03-20",
+   "source": "mc26",
+   "applies_to": "gold ETFs and silver ETFs",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r10",
+   "rule": "The index of an equity index fund or ETF has at least 10 stocks; no stock weighs over 25% (35% in a sectoral or thematic index) and the top three together not over 65%.",
+   "instrument": "circular SEBI/HO/IMD/DF3/CIR/P/2019/011; now Master Circular of 20 March 2026, para 4.3",
+   "effective": "2019-01-10",
+   "source": "conc19",
+   "applies_to": "equity index funds and equity ETFs",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r11",
+   "rule": "Tracking error over one rolling year is at most 2%.",
+   "instrument": "circular SEBI/HO/IMD/DOF2/P/CIR/2022/69, part V(A); now Master Circular of 20 March 2026, para 4.5.4",
+   "effective": "2022-07-01",
+   "source": "pas22",
+   "applies_to": "index funds and ETFs other than debt index funds and debt ETFs",
+   "effective_basis": "start",
+   "start_read": "circular of 23 May 2022, para 3, page 13: 'shall come into force with effect from July 01, 2022'"
+  },
+  {
+   "id": "r12",
+   "rule": "For debt index funds and ETFs the yearly gap to the index (tracking difference), averaged over one year, may be at most 1.25%.",
+   "instrument": "circular SEBI/HO/IMD/DOF2/P/CIR/2022/69, part V(B); now Master Circular of 20 March 2026, para 4.5.4",
+   "effective": "2022-07-01",
+   "source": "pas22",
+   "applies_to": "debt ETFs and index funds",
+   "effective_basis": "start",
+   "start_read": "circular of 23 May 2022, para 3, page 13: 'shall come into force with effect from July 01, 2022'"
+  },
+  {
+   "id": "r13",
+   "rule": "The price band of an ETF stands on the closing price of the day before. It starts at 10% for equity and debt ETFs and can widen to 20%; at 6% for gold and silver ETFs; and is fixed at 5% for overnight and liquid ETFs.",
+   "instrument": "circular HO/47/11/11(1)2026-MRD-POD3/I/13804/2026, paras 4 and 5; start moved from 1 September 2026 by circular HO/47/11/11(1)2026-MRD-POD3/I/19839/2026, para 3",
+   "effective": "2026-09-07",
+   "source": "ext",
+   "applies_to": "stock exchanges, for ETFs traded on them",
+   "effective_basis": "start",
+   "start_read": "circular of 28 August 2026, para 3: 'come into effect from 7th September 2026'",
+   "other_dates": "1 September 2026 was the first start date, before the extension"
+  },
+  {
+   "id": "r14",
+   "rule": "ETF units are listed on a recognised stock exchange.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, regulations 2(1)(p) and 29(3)",
+   "effective": "2026-04-01",
+   "source": "regs26",
+   "applies_to": "exchange traded funds",
+   "effective_basis": "start",
+   "start_read": "SEBI (Mutual Funds) Regulations, 2026, regulation 1(2): in force from 1 April 2026"
+  },
+  {
+   "id": "r15",
+   "rule": "The base expense ratio of an index fund or ETF is at most 0.90% a year; levies and trading costs come on top.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, regulation 66(7)(b)(i)",
+   "effective": "2026-04-01",
+   "source": "regs26",
+   "applies_to": "index fund schemes and exchange traded funds",
+   "effective_basis": "start",
+   "start_read": "SEBI (Mutual Funds) Regulations, 2026, regulation 1(2): in force from 1 April 2026"
+  },
+  {
+   "id": "r16",
+   "rule": "A scheme's total exposure through shares, debt, derivatives and other permitted assets is at most 100% of its net assets.",
+   "instrument": "Master Circular of 20 March 2026, para 13.18.1",
+   "effective": "2026-03-20",
+   "source": "mc26",
+   "applies_to": "mutual fund schemes",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r17",
+   "rule": "Overseas ETF holdings of mutual funds are at most US$1 billion for the industry and US$300 million for each mutual fund.",
+   "instrument": "Master Circular of 20 March 2026, para 13.11.2",
+   "effective": "2026-03-20",
+   "source": "mc26",
+   "applies_to": "mutual funds investing in overseas ETFs",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "t1",
+   "rule": "Short-term gains on units of an equity oriented fund, where securities transaction tax is charged, are taxed at 20%.",
+   "instrument": "Income-tax Act, 2025, section 196 (earlier section 111A of the 1961 Act)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "assessees with short-term capital gains on a unit of an equity oriented fund",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  },
+  {
+   "id": "t2",
+   "rule": "Long-term gains on units of an equity oriented fund, where securities transaction tax is paid on transfer, are taxed at 12.5% above ₹1,25,000 a tax year.",
+   "instrument": "Income-tax Act, 2025, section 198 (earlier section 112A of the 1961 Act)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "assessees with long-term capital gains on a unit of an equity oriented fund",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  },
+  {
+   "id": "t3",
+   "rule": "Gains on a specified mutual fund (over 65% in debt and money market instruments) bought on or after 1 April 2023 are short-term however long it is held, and are taxed at the investor's slab rate.",
+   "instrument": "Income-tax Act, 2025, section 76 (earlier section 50AA of the 1961 Act)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "units of a specified mutual fund acquired on or after 1 April 2023",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026",
+   "other_dates": "1 April 2023 is the purchase date in the section"
+  },
+  {
+   "id": "t4",
+   "rule": "Units of a fund that is neither equity oriented nor a specified mutual fund are long-term after 12 months if listed on an exchange, after 24 months if not, and then taxed at 12.5% before cess, with no indexation.",
+   "instrument": "Income-tax Act, 2025, sections 2(101), 72 and 197 (earlier sections 2(42A), 48 and 112)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "capital assets not covered by section 76; listed securities",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "The base price of an ETF's price band is to be its closing NAV of the day before, in place of the closing price (para 4.4 of the June 2026 circular).",
+   "stage": "notified, effective later",
+   "announced": "2026-06-15",
+   "expected": "2027-04-01",
+   "source": "band"
+  },
+  {
+   "id": "a2",
+   "change": "Custodians are to use only SEBI-registered vault managers for the gold or silver of gold and silver ETFs (change to regulation 15 of the Custodian Regulations).",
+   "stage": "approved by the board, not notified",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "pr22"
+  },
+  {
+   "id": "a3",
+   "change": "SEBI's framework for vault managers will cover bullion that stands behind exchange traded funds and bullion derivatives, beside Electronic Gold Receipts. Fund houses are among those told to change their systems.",
+   "stage": "notified, effective later",
+   "announced": "2026-12-16",
+   "expected": "2027-01-07",
+   "source": "egr"
+  }
+ ],
+ "questions": [
+  {
+   "q": "How does an ETF differ from an index fund?",
+   "bank_ids": [
+    "ETF-01"
+   ]
+  },
+  {
+   "q": "How do creation and redemption keep an ETF's price near its NAV?",
+   "bank_ids": [
+    "ETF-02"
+   ]
+  },
+  {
+   "q": "Why would an ETF trade at a 5% premium to its NAV?",
+   "bank_ids": [
+    "ETF-07"
+   ]
+  },
+  {
+   "q": "How can the liquidity of an ETF be checked?",
+   "bank_ids": [
+    "ETF-09"
+   ]
+  },
+  {
+   "q": "What are leveraged and inverse ETFs, and why can they lose value over time?",
+   "bank_ids": [
+    "ETF-04"
+   ]
+  },
+  {
+   "q": "Does an ETF need a demat account?",
+   "bank_ids": []
+  },
+  {
+   "q": "What is iNAV?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can units be given back to the fund house?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is a premium on an overseas ETF covered by SEBI's window with the house?",
+   "bank_ids": []
+  },
+  {
+   "q": "How are gold and overseas ETFs taxed?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/economy/smart-beta-factor-etfs",
+   "/learn/tools/etf-portfolio",
+   "/learn/tools/mutual-funds-etfs",
+   "/learn/economy/investing-outside-india-routes-and-limits",
+   "/learn/economy/sebi-board-meeting-decisions",
+   "/learn/sectors/financial-services/capital-markets/asset-management-company"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "That definition has two halves."
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "The fund house issues one block of new units to the market maker."
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "A plain index weighs companies by size."
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "= (price − NAV) ÷ NAV."
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "has to appoint at least two market makers for each ETF, and they have to be members of an exchange."
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "From 1 April 2027 the base is to be NAV again, this time of the day before."
+  },
+  "tax": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "looks at what the ETF owns."
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "The page shows the last NAV, the market price and the premium or discount between them."
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "From 4 to 8 September the price rose 37.9% while NAV fell 1.1%."
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "An ETF joins two markets, the one for its units and the one for its basket."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "A premium can also last."
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "Is the value fresh?"
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "price against NAV, value traded and expense ratio for each ETF."
+  }
+ },
+ "refresh": {
+  "rule": "Redo the premium estimates and AMFI's ETF rows each quarter; re-read the scheme documents, tax notes and house notices twice a year and on any notified change.",
+  "every": "quarter",
+  "next_review": "2027-03-27",
+  "watch": [
+   "The price band's base from 1 April 2027",
+   "Any new SEBI letter or circular on overseas ETF limits",
+   "Notification of the custodian change; the vault framework's start on 7 January 2027",
+   "Any change to paras 4.5.1 to 4.5.9 or 9.4.4 of the Master Circular",
+   "Whether money in the overseas row of AMFI's report returns",
+   "A paper of a fund house on premiums after September 2026"
+  ]
+ },
+ "glossary": {
+  "Authorised participant": "A firm that may create and redeem ETF units with the fund house; SEBI's texts use the word beside market maker.",
+  "Market maker": "A member of an exchange, appointed by the fund house, that quotes prices for units on both sides.",
+  "Creation unit": "The block of units in which an ETF makes and cancels units at the fund house.",
+  "Basket": "The securities or metal that stand behind one creation unit.",
+  "Arbitrage": "Gaining from two prices for the same thing by trading in both at once.",
+  "iNAV": "A running estimate of the value of one unit during trading hours.",
+  "Premium": "How far the price stands above NAV, as a share of NAV.",
+  "Discount": "How far the price stands below NAV, as a share of NAV.",
+  "Bid and ask": "The best price offered by a buyer, and the best price asked by a seller.",
+  "Spread": "The distance between bid and ask.",
+  "Depth": "How many units are on offer at each price near the best one.",
+  "Price band": "The range within which an exchange lets a price move in a day.",
+  "Leveraged ETF": "A fund that aims at a multiple of an index's move in one day.",
+  "Inverse ETF": "A fund that aims at the opposite of an index's move in one day.",
+  "Daily reset": "The adjustment at the end of each day that brings such a fund back to its full multiple."
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-27",
+  "sources_reread": 36,
+  "calcs_recomputed": 49,
+  "findings": 29,
+  "fixed": 29,
+  "notes": 9,
+  "notes_open": []
+ }
+}
