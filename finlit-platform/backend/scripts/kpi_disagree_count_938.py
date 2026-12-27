@@ -72,13 +72,21 @@ def pick(values):
 
 def settle(values, chosen):
     """The PR's service.settle: on the shown figure's basis only, a later filing's figure stands (restatement or confirmation); otherwise two
-    of the quarter's own documents apart blank the cell. Returns (blanked {key: own docs}, later figures that stand {key: row})."""
+    of the quarter's own documents apart blank the cell. Returns (blanked {key: own docs}, later figures that stand {key: row}, the keys with a
+    dispute or restatement on another basis only, which change nothing)."""
     groups = {}
     for v in values:
         if v.get("source") == "derived" or v.get("value") is None:
             continue
         groups.setdefault((v["symbol"], v["kpi"], v["period_end"], *basis_key(v.get("basis"))), []).append(v)
-    split, newer = {}, {}
+    split, newer, other = {}, {}, set()
+    for g, vs in groups.items():                  # the coordinator: a dispute or restatement on ANOTHER basis than the shown figure's, counted apart
+        k = g[:3]
+        if k in chosen and g[3:] != basis_key(chosen[k].get("basis")):
+            own = [v for v in vs if own_quarter(v)]
+            later = [v for v in vs if not own_quarter(v)]
+            if (len({v.get("link") for v in own}) >= 2 and apart(own)) or (own and later and apart([max(later, key=lambda v: v["filed"])] + own)):
+                other.add(k)
     for k, shown in chosen.items():
         vs = groups.get((*k, *basis_key(shown.get("basis"))), [])
         own = [v for v in vs if own_quarter(v)]
@@ -91,7 +99,7 @@ def settle(values, chosen):
                 continue
         if dispute:
             split[k] = own
-    return split, newer
+    return split, newer, other
 
 
 async def long_jobs():
@@ -115,7 +123,7 @@ async def m():
     c = await asyncpg.connect(os.environ["DATABASE_URL"], server_settings={"default_transaction_read_only": "on", "statement_timeout": "300000"})
     today = date.today()
     since = today - timedelta(days=S.QUARTERS * 92 + 200)
-    total_filled = total_blank = total_restated = 0
+    total_filled = total_blank = total_restated = total_other = 0
     kinds, by_kpi, examples = Counter(), Counter(), []
     try:
         for ind in R.INDUSTRIES:
@@ -130,8 +138,9 @@ async def m():
                 qs = S.quarters(today, max([v["period_end"] for v in vals], default=None))
                 chosen = pick(vals)
                 live = {k for k in chosen if k[2] in qs}
-                split, newer = settle(vals, chosen)
+                split, newer, other = settle(vals, chosen)
                 total_restated += sum(1 for k in newer if k in live)
+                total_other += sum(1 for k in other if k in live)
                 filled += len(live)
                 hit = [k for k in split if k in live]
                 blank += len(hit)
@@ -149,6 +158,7 @@ async def m():
         await c.close()
     print(f"ALL: {total_blank} of {total_filled} filled cells would go blank; in {total_restated} a later filing's figure would stand "
           "(a restatement, or the confirmation of a disagreement)")
+    print(f"apart: {total_other} filled cells have a dispute or restatement on another basis than the figure shown; they change nothing")
     print("by measure:", dict(by_kpi.most_common()))
     print("by document kinds:", dict(kinds.most_common()))
     print("ten examples (symbol, measure, quarter end, [value, kind, filed, page, quote, link]):")
