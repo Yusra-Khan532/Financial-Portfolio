@@ -435,6 +435,37 @@ def plain_pieces(pieces: Any) -> List[Any]:
     return out
 
 
+# The coordinator (27 Dec 2026): the published deep reports still carry FinLit's own working words (101 of 268 say "pack", 198 "fact file",
+# 75 "fact builder"); until they are cleaned, such a sentence must not become a line of an answer. A trailing attribution to the pack
+# (", FinLit's pack records", "as recorded in FinLit's pack v44") is cut, removing words only; a sentence still holding a working word goes,
+# and so does a line left with no sentence. Literal words, bounded gaps (CodeQL).
+_WORKING = re.compile(r"\b(?:the|FinLit's|team's|our|this|its) pack(?:'s)?\b|\bpack(?:'s)? (?:words|text|names|records|says|v\d{1,4})\b|"
+                      r"\bfact files?\b|\bfact builder\b|\baggregate\.|\bregistry is not built\b|\bstored on FinLit when\b", re.I)
+_PACK_SAYS = re.compile(r",? (?:as recorded in|as stated in|according to|from|in|per) FinLit's pack(?: v\d{1,4})?(?: of \d{1,2} [A-Z][a-z]{2} \d{4})?"
+                        r"(?=[.;,]|$)|,? FinLit's pack (?:records|says|notes|shows)(?=[.;,]|$)")
+_CITE_TAIL = re.compile(r"\((?:FinLit Learn|FinLit)[^()]{0,400}\)[ \t]{0,20}\.?[ \t]{0,20}")   # matched whole from the last "(FinLit"
+
+
+def without_working_words(line: str) -> Optional[str]:
+    """A line with FinLit's working words taken out: the pack's attribution cut, a sentence still holding one left out; None when no sentence
+    is left. A line without one comes back as it is; its cite is never read. Pure: tested."""
+    at = line.rfind("(FinLit")
+    cut = len(line[:at].rstrip()) if at >= 0 and _CITE_TAIL.fullmatch(line, at) else len(line)
+    body, cite = line[:cut], line[cut:]
+    if not _WORKING.search(body):
+        return line
+    body = _PACK_SAYS.sub("", body)
+    head = "- " if body.startswith("- ") else ""
+    parts = re.split(r"(?<=[.;])\s+(?=[A-Z0-9₹\"'(-])", body[len(head):])
+    kept = [x for x in parts if x.strip() and not _WORKING.search(x)]
+    if not kept or all(not re.search(r"[A-Za-z]{3}", x) for x in kept):
+        return None
+    out = head + " ".join(kept).strip()
+    if not out.rstrip().endswith((".", ";", "…", ":", ")")):
+        out = out.rstrip(" ,;") + "."
+    return out + cite
+
+
 def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "") -> Tuple[List[str], List[Tuple[str, Dict[str, Any]]]]:
     """The readable facts of what an answer read (memory.tool_results_of), and the reads they came from. Company cards and Learn pieces (also
     inside a document search) become lines; other reads are left to their page links. Pure: tested."""
@@ -501,6 +532,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
             if got:
                 lines += ([""] if lines else []) + ["From FinLit Learn:"] + got
                 used.append((name, args))
+    lines = [y for y in (without_working_words(x) for x in lines) if y is not None]   # FinLit's working words never reach an answer
     return lines, used
 
 

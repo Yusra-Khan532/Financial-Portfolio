@@ -1,0 +1,22 @@
+FinLit's working words out of answer lines (claude/working-words), replayed on the 623-question bank's stored replies of main run 8605.
+Before the guard: 4 of 623 replies held one ('pack' 7 times, 'fact file' 2, 'fact builder' 1). After: none. Every changed line is listed;
+no reply graded pass loses its answer (XIM-13 keeps its tariff sentence, COM-42 its value-chain line, FIS-15 two of its three points).
+
+===== BND-18 (graded partial): Compare a bank fixed deposit, a corporate bond and a debt fund after tax.
+  before: - Deals, mergers, demergers and IPOs: FinLit's file holds no dated corporate actions for banks (mergers, demergers, stake sales, IPOs); they need the exchanges' corporate-action filings in the fact builder Taxes and duties: FinLit's file holds no official figures on the taxes and duties that apply t
+  after:  (line left out)
+  points left: 1
+===== COM-42 (graded pass): Why did the stock fall 8% today?
+  before: - The value chain. Upstream sit the producers of polymer resins, at home and abroad. In the pack's words, PVC, CPVC and polyethylene prices follow global markets, polymer prices set most of a maker's costs, and selling prices follow polymer costs with a lag of weeks. The pack names fittings, CPVC an
+  after:  - The value chain. Upstream sit the producers of polymer resins, at home and abroad. Pipes then pass through distributors and dealers to plumbers, builders… (FinLit Learn: Plastic Products - Industrial › The industry today › The industry today (part 2) · 24 Dec 2026, finlitventures.com/learn/sectors
+  points left: 3
+===== FIS-15 (graded pass): How do production-linked incentive (PLI) schemes work, and which sectors benefit?
+  before: - Market-share moves: The fact file gives each company's share of value only for today and no sector revenue total by year, so who gained or lost share cannot be shown without working out new figures. Deals, mergers, demergers and IPOs: No dated merger, demerger, acquisition or listing for this sect
+  after:  (line left out)
+  points left: 2
+===== XIM-13 (graded pass): What tariff does the US charge on Indian textiles now?
+  before: - The high tariff of 50%, in force from late August 2025, ended from 7 Feb 2026 under an interim India–US trade deal, FinLit's pack records. The exporters' margins rose in the quarters after: Welspun Living's from 6.3% to 11.9%. (FinLit Learn: Textiles & Apparels › Questions people ask › Is the US t
+  after:  - The high tariff of 50%, in force from late August 2025, ended from 7 Feb 2026 under an interim India–US trade deal. The exporters' margins rose in the quarters after: Welspun Living's from 6.3% to 11.9%. (FinLit Learn: Textiles & Apparels › Questions people ask › Is the US tariff still in force? ·
+  before: - FinLit company data: market values and ratios of 21 Dec 2026; results to Jul–Sep 2026; shareholding at 30 Sep 2026 against 30 Sep 2025, from FinLit's pack v44 of 11 Dec 2026. FinLit Ventures, data of 21 Dec 2026. Garment exports for October 2026 and April to October 2026: Apparel Export Promotion 
+  after:  - FinLit company data: market values and ratios of 21 Dec 2026; results to Jul–Sep 2026; shareholding at 30 Sep 2026 against 30 Sep 2025. FinLit Ventures, data of 21 Dec 2026. Garment exports for October 2026 and April to October 2026: Apparel Export Promotion Council (AEPC), statement of 15 Nov 202
+  points left: 3
