@@ -22,7 +22,29 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
-## 27 Dec 2026, 07:15 UTC (12:45 IST): all designed answers read and looked at, the FAQ rule, tonight's order (read first)
+## 27 Dec 2026, 07:55 UTC (13:25 IST): first real count of designed answers, 36B rebuilt, two new builders (read first)
+
+Newer than the sections below where they differ.
+- **The real count, through POST /api/ask on a test database: 42 of 623 questions carry a designed answer today, 139 with the general document wired in**
+  (B7, claude/general-send, not merged). The 133 and 156 to 180 below were offline counts of builders without a caller. Company questions can't be counted
+  there (the database holds a few companies); ANSWER-FORMAT counts them on real data. The branch lands only after B3's grader reads documents and the coordinator
+  has read the 55 answers whose mark fell.
+- **The grader (#2840):** an answer that leaves out a word of the question is at best partial; another product, company or place in the lead is a fail. The bank
+  goes 221, 206, 185 passes on the same answers: that is the honest line, never quoted outside. One list of equal words, in `ask/faqlead.py` (#2836).
+- **Two answer types had no builder:** D16 builds the FUND answer (`ask/answerfund.py`), A12b WHAT MANAGEMENT SAID (`ask/answersaid.py`), both on #2732's branch.
+- **Drawing (#2756, d43d5fdc8):** the calculations and series were looked at; faults sent. A chart's last value equals line one's; dates never break on a phone;
+  gains and losses stand on two sides of a zero line; rows that stand in the cards are left to Detailed.
+- **Train 36B is e91b7e886** (one example line in a test changed, #2719 at 350b714b): its CI runs again; fallback 0c770ba4 plus that line. The whole evening rehearsed:
+  tree 6632028acadd, the same at the search team's side. #2830 and #2829 land behind 36B and before their group; #2776 stays the last commit on main. Every
+  head for tonight has to be on #796 before 20:15 IST. **Nobody pushes to a pull request that is in 36B, 39 or 40 without asking the coordinator.**
+- **Train 40 gets a new head for #2816** (its text read from pib.gov.in is taken out: that site had refused on 22 Dec, so it is closed for all of FinLit). The same
+  for #2823 and #2838.
+- **Approved for train 41 since:** #2825, #2811, #2740 (merge commit), #2837, #2839, #2838 after #2801, #2828, #2841 (four points; the ROCE switch, off), #2836 (next
+  head), #2840 after it, #2834 (merge commit, the base of the slot PR). C2 re-cuts #2826 and #2833 by cherry-pick; the branches themselves never land.
+- **"High return on equity" is return on equity alone, above 15%,** for every company, lenders included (1,187 to 1,295 companies).
+- **Slot PR:** 103 of 4,377 tests fail under the new cut; WRITER sorts them by group before editing one. A safety check never rests on a cache that may be cold.
+
+## 27 Dec 2026, 07:15 UTC (12:45 IST): all designed answers read and looked at, the FAQ rule, tonight's order
 
 Newer than the sections below where they differ.
 - **Designed answers: 156 to 180 of the 623** (the 133 below counted mostly company questions). The union by question id settles once `ask/faqlead.py` is in;
