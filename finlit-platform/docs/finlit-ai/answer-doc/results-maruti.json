@@ -6,6 +6,7 @@
   "id": "MARUTI",
   "name": "Maruti Suzuki"
  },
+ "private": false,
  "cells": {
   "rev.now": {
    "value": 53355.5,

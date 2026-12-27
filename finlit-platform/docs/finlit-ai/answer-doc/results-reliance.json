@@ -6,6 +6,7 @@
   "id": "RELIANCE",
   "name": "Reliance Industries"
  },
+ "private": false,
  "cells": {
   "rev.now": {
    "value": 332861.0,

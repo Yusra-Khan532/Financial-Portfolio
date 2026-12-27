@@ -6,6 +6,7 @@
   "id": "TMPV",
   "name": "Tata Motors Passenger Vehicles"
  },
+ "private": false,
  "cells": {
   "rev.now": {
    "value": 96920.0,

@@ -6,6 +6,7 @@
   "id": "SAHYBANK",
   "name": "Sahyadri Bank"
  },
+ "private": false,
  "cells": {
   "rev.now": {
    "value": 970.0,

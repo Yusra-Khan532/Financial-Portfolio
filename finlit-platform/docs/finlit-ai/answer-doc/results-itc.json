@@ -6,6 +6,7 @@
   "id": "ITC",
   "name": "ITC"
  },
+ "private": false,
  "cells": {
   "rev.now": {
    "value": 30578.4,

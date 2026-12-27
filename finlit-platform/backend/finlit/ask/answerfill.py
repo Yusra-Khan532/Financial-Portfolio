@@ -700,7 +700,7 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
     follow = list(dict.fromkeys(asks))[:1] + [f"How has {whose(name)} net profit changed over five years?", f"How is {name} valued against its own history?"]
     verdict = _verdict(name, x, found)
     body = [blocks[k] for k in BLOCKS["results"] if blocks.get(k)]
-    return {"v": D.VERSION, "type": "results", "subject": {"kind": "company", "id": sym, "name": name}, "cells": d.cells,
+    return {"v": D.VERSION, "type": "results", "subject": {"kind": "company", "id": sym, "name": name}, "private": False, "cells": d.cells,
             "blocks": [{"kind": "verdict", "text": verdict}, {"kind": "scope", "text": text + "."}, *body, {"kind": "sources", "items": d.sources},
                        {"kind": "followups", "items": [{"text": t} for t in follow[:3]]}]}
 

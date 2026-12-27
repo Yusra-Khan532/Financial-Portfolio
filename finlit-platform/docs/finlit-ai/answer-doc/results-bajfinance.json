@@ -6,6 +6,7 @@
   "id": "BAJFINANCE",
   "name": "Bajaj Finance"
  },
+ "private": false,
  "cells": {
   "rev.now": {
    "value": 24546.37,

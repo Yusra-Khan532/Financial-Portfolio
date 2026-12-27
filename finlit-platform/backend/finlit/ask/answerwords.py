@@ -3,7 +3,11 @@ place, and each reply is checked alone. A document leaves the filler with a plai
 writer runs, and a reply that fails its check changes nothing.
 
     request  {slot, block, ask, limit, cells: [{id, period, display}], now}     now: the line that stands if no reply passes
+             question                                                           the member's question, on the verdict's request when it is given
     reply    {slot, text}                                                       a figure in text is "{cell id}", from this request's cells
+
+A document that may hold a member's own data (answerdoc.is_private: true, or not said) has no requests and takes no replies: it can never reach
+an outside writer, and the code's own lines stand.
 
 Pure: tested (tests/test_answer_fill.py)."""
 from __future__ import annotations
@@ -62,13 +66,16 @@ def _near(doc: Dict[str, Any], slot: str, kind: str, now: str) -> List[str]:
     return [c for c in doc["cells"] if c.split(".")[0] in stems]
 
 
-def requests(doc: Dict[str, Any]) -> List[Dict[str, Any]]:
-    """What the writer is asked for, place by place."""
-    out = []
+def requests(doc: Dict[str, Any], question: str = "") -> List[Dict[str, Any]]:
+    """What the writer is asked for, place by place; nothing for a private document."""
+    if D.is_private(doc):
+        return []
+    out: List[Dict[str, Any]] = []
     for slot, block, kind in _places(doc):
         holder, key = _at(doc, slot)
         out.append({"slot": slot, "block": block, "ask": ASKS[kind], "limit": LIMITS[kind], "now": holder[key],
-                    "cells": [{"id": c, "period": doc["cells"][c]["period"], "display": doc["cells"][c]["display"]} for c in _near(doc, slot, kind, holder[key])]})
+                    "cells": [{"id": c, "period": doc["cells"][c]["period"], "display": doc["cells"][c]["display"]} for c in _near(doc, slot, kind, holder[key])],
+                    **({"question": question} if question and kind == "verdict" else {})})
     return out
 
 
@@ -83,7 +90,7 @@ def fill(doc: Dict[str, Any], replies: Sequence[Dict[str, Any]]) -> Tuple[Dict[s
         why: Optional[str] = None
         ask = asked.get(slot)
         if ask is None:
-            why = "no such place"
+            why = "a private document takes no replies" if D.is_private(doc) else "no such place"
         elif not text:
             why = "empty"
         elif D.words_in(text, out["cells"]) > ask["limit"]:

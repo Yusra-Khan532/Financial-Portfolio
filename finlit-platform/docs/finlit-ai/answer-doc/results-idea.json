@@ -6,6 +6,7 @@
   "id": "IDEA",
   "name": "Vodafone Idea"
  },
+ "private": false,
  "cells": {
   "rev.now": {
    "value": 11884.0,

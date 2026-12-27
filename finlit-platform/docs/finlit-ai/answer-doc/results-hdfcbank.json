@@ -6,6 +6,7 @@
   "id": "HDFCBANK",
   "name": "HDFC Bank"
  },
+ "private": false,
  "cells": {
   "rev.now": {
    "value": 95131.63,

@@ -1,7 +1,9 @@
 """The answer document (docs/finlit-ai/ANSWER-PRESENTATION.md, sections 2, 3 and 5.1): an answer is a list of typed blocks. Code fills every
 figure, table and chart; whoever writes the words writes only words and names a figure by its cell, "{np.now}", never by typing it.
 
-    doc    {v, type, subject, cells: {id: cell}, blocks: [block]}
+    doc    {v, type, subject, private, cells: {id: cell}, blocks: [block]}
+           private                                            false only for a document filled from public data alone; true, or not said, for one
+                                                              that holds anything of the member's own: no writer is ever asked about it
     cell   {value, unit, period, basis, source, display}     display is made by show() alone, and validate() makes it again to compare
            derived {formula, op, inputs}                      a figure FinLit worked out: its formula in plain words and its input cells;
                                                               validate() works it out again
@@ -31,6 +33,11 @@ RUPEE = "\u20b9"
 # a figure typed into the words: a digit that is no part of a period (Q2 FY27, Sep 2026, 30 Sep 2026, 2026) or of a name (52-week, 5-year)
 _PERIOD = re.compile(r"\bQ[1-4](?:\s?FY\s?\d{2,4})?\b|\bFY\s?\d{2,4}(?:-\d{2,4})?\b|\b(?:\d{1,2}\s+)?(?:" + "|".join(MONTHS)
                      + r")[a-z]*\s+(?:19|20)\d{2}\b|\b(?:19|20)\d{2}\b|\b\d{1,2}[- ](?:year|quarter|month|week|day)s?\b|\bNifty \d+\b", re.I)
+
+
+def is_private(doc: Any) -> bool:
+    """Whether a document may hold a member's own data. Only a plain false says it does not."""
+    return not (isinstance(doc, dict) and doc.get("private") is False)
 
 
 # ------------------------------------------------------------------------------------------------ the one formatter
@@ -311,6 +318,8 @@ def validate(doc: Any) -> List[str]:
         p.append(f"version {doc.get('v')}, this is {VERSION}")
     if doc.get("type") not in TYPES:
         p.append(f"unknown type {doc.get('type')}")
+    if not isinstance(doc.get("private", True), bool):
+        p.append("private is not true or false")
     cells, blocks = doc.get("cells") or {}, doc.get("blocks") or []
     kinds = [b.get("kind") if isinstance(b, dict) else None for b in blocks]
     if any(k not in BLOCKS for k in kinds):
@@ -466,7 +475,7 @@ def schema() -> Dict[str, Any]:
     one = obj(["value", "unit", "period", "basis", "source", "display"], value={"type": ["number", "string"]}, unit={"enum": list(UNITS)}, period=text,
               basis={"enum": [None, *BASES]}, source=text, display=text, derived=obj(["formula", "op", "inputs"], formula=text, op={"enum": sorted(OPS)}, inputs=arr(ref, 1, 6)), signed={"type": "boolean"}, loss={"type": "boolean"})
     return {"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "FinLit answer document",
-            **obj(["v", "type", "subject", "cells", "blocks"], v={"const": VERSION}, type={"enum": list(TYPES)},
+            **obj(["v", "type", "subject", "cells", "blocks"], v={"const": VERSION}, type={"enum": list(TYPES)}, private={"type": "boolean"},
                   subject=obj(["kind"], kind={"enum": ["company", "companies", "sector", "concept", "market", "general"]}, id=text, name=text),
                   cells={"type": "object", "propertyNames": {"pattern": CELL_ID.pattern}, "additionalProperties": one},
                   blocks={"type": "array", "minItems": 1, "items": {"oneOf": blocks}})}

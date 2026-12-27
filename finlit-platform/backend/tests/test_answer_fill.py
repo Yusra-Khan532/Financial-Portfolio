@@ -285,3 +285,22 @@ def test_an_empty_side_names_only_the_lines_that_were_held():
     bank = F.results("SAHYBANK", "Sahyadri Bank", BANK_FIN, BANK_REG, lender="bank")
     assert block(bank, "twosides")["left"]["emptyWhy"].startswith("FinLit set income and profit against")
     assert "sales, costs, tax and profit" in block(results("RELIANCE"), "twosides")["right"]["emptyWhy"]
+
+
+@pytest.mark.parametrize("said", [True, None, "no", 0, "missing"])
+def test_a_document_with_a_member_s_own_data_never_reaches_a_writer(said):
+    doc = results("ITC")
+    assert doc["private"] is False and W.requests(doc)
+    slot = W.requests(doc)[0]["slot"]
+    if said == "missing":                                                  # not said is private too
+        del doc["private"]
+    else:
+        doc["private"] = said
+    out, refused = W.fill(doc, [{"slot": slot, "text": "ITC sold more, yet earned less."}])
+    assert W.requests(doc) == [] and out == doc and "private" in refused[0]["why"]
+
+
+def test_the_verdict_s_request_carries_the_question():
+    asks = W.requests(results("ITC"), "What about ITC's margin?")
+    assert asks[0]["question"] == "What about ITC's margin?" and not any("question" in a for a in asks[1:])
+    assert not any("question" in a for a in W.requests(results("ITC")))
