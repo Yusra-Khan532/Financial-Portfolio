@@ -211,6 +211,10 @@ def straight(asked: str, held: str, answer: str = "") -> bool:
         return True
     if swapped(asked, held) or bool(_NOT.search(asked)) != bool(_NOT.search(held)):
         return False                                                # a word swapped, or "not" on one side only
+    if _places(asked) == _places(held) and _ways(asked) == _ways(held):
+        from .ladder import part_not_held                           # B7 (the coordinator, 27 Dec 2026): the FAQ asks a part of the question
+        if part_not_held(asked, {"q": held, "a": answer}) is not None:   # in other words (BND-01, CBK-01): straight, the text and the document
+            return True
     x, y = _content(asked), _content(held)
     if not (x - y) <= _content(answer):
         return False                                                # every asked word the FAQ's question lacks stands in its answer

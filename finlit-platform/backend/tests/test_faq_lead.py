@@ -234,9 +234,9 @@ def test_an_faq_is_answered_straight_only_when_it_asks_the_same_point_and_never_
 
 def test_what_the_rule_finds_as_measured_on_27_dec_2026():
     got = {pid: G.faq_lead(asked, _piece(page, pairs))[0] for pid, _, page, asked, pairs in LABELLED + FRESH}
-    # the coordinator's one-sided class (27 Dec 2026): BND-01 (government), CBK-01 (RBI, last change) and XIM-03 (as a share) ask a word their
-    # FAQ's question and answer do not carry, so they open with the closest question, the safe form
-    assert sorted(p for p, h in got.items() if h == "straight") == ["F08", "F13", "MKT-17"]
+    # the coordinator's one-sided class (27 Dec 2026) asked a word the FAQ's question and answer do not carry; his 09:02 read (point 1a) makes
+    # a FAQ that asks a part of the question in other words straight: BND-01 ("government" inside the FAQ's own phrase) joins
+    assert sorted(p for p, h in got.items() if h == "straight") == ["BND-01", "F08", "F13", "MKT-17"]
     # the subject rule (the coordinator, 27 Dec 2026, point C): MKT-23 (the put-call ratio, answered by factor ETFs' cost), NEW-14 (a market
     # holiday, answered by a bonus issue), F14 (another company's dividend yield) and EDU-05 (what inflation is, answered by euro area
     # inflation now) share no subject with their FAQ: off, never closest
@@ -448,7 +448,6 @@ def test_a_closest_question_must_share_the_subject_never_only_nifty_market_india
 
 
 @pytest.mark.parametrize("asked,held,answer", [
-    ("What is India's 10-year government bond yield today?", "What is the 10-year bond yield in India?", "6.6% on 24 Dec 2026."),      # BND-01
     ("Is this viral message about a stock tip or a \"guaranteed return\" scheme genuine?",                                              # NEW-16
      "Is a stock tip or \"guaranteed return\" message genuine?", "Almost never: SEBI-registered advisers do not promise returns."),
     ("How do microfinance lenders' collection problems show up in their results?",                                                    # BNK-15
@@ -458,9 +457,17 @@ def test_a_closest_question_must_share_the_subject_never_only_nifty_market_india
      "₹17.53 lakh Cr of commitments at end-June 2026."),
 ])
 def test_the_same_subject_in_other_words_stays_the_closest_question(asked, held, answer):
-    """BND-01, NEW-16 and BNK-15 read as the same question but ask a word the FAQ's question and answer lack (government, viral, lenders):
-    the one-sided class the coordinator ruled for #2836 opens with the closest question; the subject rule keeps them there, never off."""
+    """NEW-16 and BNK-15 read as the same question but ask a word the FAQ's question and answer lack (viral, lenders), at the head of what
+    is asked: the one-sided class the coordinator ruled for #2836 opens with the closest question; the subject rule keeps them there, never off."""
     assert G.faq_lead(asked, _one(held, answer))[0] == "closest_question"
+
+
+def test_a_faq_asking_a_part_of_the_question_in_other_words_is_straight():
+    """The coordinator (27 Dec 2026, 09:02, point 1a): BND-01's FAQ asks the same question in other words, "government" standing inside its
+    phrase: straight, with no "FinLit answers this as" line. "Margin funding" is not "margin": a word at the head never counts."""
+    assert G.faq_lead("What is India's 10-year government bond yield today?",
+                      _one("What is the 10-year bond yield in India?", "6.6% on 24 Dec 2026."))[0] == "straight"
+    assert not G.straight("What is margin funding?", "What is margin?", "Margin is the money a trader puts down to take a position.")
 
 
 # ---- line one with its subject; the frame in the scope line, never twice (the coordinator, 27 Dec 2026)
