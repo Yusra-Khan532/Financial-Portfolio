@@ -1,0 +1,95 @@
+/* FinLit AI's drawn answer (components/answer/, docs/finlit-ai/ANSWER-PRESENTATION.md section 6). Tokens only, so light and dark follow the site;
+   phone first, laid out by the answer's own width (a container), never the screen's. The verdict is the largest text, one serif line; all under
+   it is quieter sans. Never a sideways scroll, never text cut with an ellipsis: words wrap. */
+.ans-doc { container: ans / inline-size; display: grid; gap: 14px; min-width: 0; color: var(--text); font: 400 var(--fs-14)/1.5 var(--sans); overflow-wrap: break-word; }
+.ans-b { min-width: 0; }
+.aif .bub.bot:has(.ans-doc) { width: 100%; box-sizing: border-box; }   /* a container has no width of its own: the answer takes the bubble's whole allowed width */
+.ans-b-scope { margin-top: -8px; }
+.ans-doc p { margin: 0; }
+.ans-doc ul, .ans-doc ol { margin: 0; padding-left: 1.15em; }
+.ans-doc ul { list-style: disc; }
+.ans-doc li + li { margin-top: 4px; }
+.ans-doc li::marker { color: var(--gold); }
+.ans-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.ans-verdict { font: 400 var(--fs-18)/1.4 var(--serif); color: var(--text); }
+@container ans (min-width: 560px) { .ans-verdict { font-size: var(--fs-20); } }
+.ans-scope { display: flex; flex-wrap: wrap; color: var(--muted); font-size: var(--fs-12); line-height: 1.5; }
+.ans-scope span:not(:last-child)::after { content: "·"; margin: 0 6px; color: var(--faint); }   /* the dot ends a line, never starts one */
+.ans-h { margin: 0 0 6px; font: 600 var(--fs-13)/1.35 var(--sans); color: var(--text); letter-spacing: normal; text-transform: none; }
+.ans-means, .ans-when { color: var(--muted); }
+.ans-when { font-size: var(--fs-12); }
+.good { color: var(--gain); }
+.bad, .loss { color: var(--loss); }
+
+/* key figures */
+.ans-doc .ans-tiles { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ans-tiles[data-n="3"] > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@container ans (min-width: 560px) { .ans-doc .ans-tiles { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); } .ans-tiles[data-n="3"] > li:last-child:nth-child(odd) { grid-column: auto; } }
+.ans-doc .ans-tile { margin: 0; display: grid; gap: 2px; align-content: start; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); }
+.ans-tile-name { font-size: var(--fs-12); color: var(--muted); line-height: 1.35; }
+.ans-tile-per { display: block; color: var(--faint); }
+.ans-tile-fig { font: 600 var(--fs-18)/1.25 var(--sans); font-variant-numeric: tabular-nums; color: var(--text); }
+.ans-tile-ch { font-size: var(--fs-12); font-weight: 600; color: var(--muted); line-height: 1.35; }
+.ans-tile-ch.good { color: var(--gain); } .ans-tile-ch.bad { color: var(--loss); }
+.ans-tile-says { font-size: var(--fs-12); color: var(--muted); line-height: 1.4; }
+
+/* tables (text-align is !important against finlit-premium.css's site-wide `:is(th, td) { text-align: center !important }`, as ask-ai.css does): a table of 3 or fewer columns stays a table at any width; a wider one becomes one card per row in a narrow answer */
+.ans-doc .ans-tblw { margin: 0; min-width: 0; }
+.ans-doc table.ans-tbl { width: 100%; border-collapse: collapse; font-size: var(--fs-13); line-height: 1.4; font-variant-numeric: tabular-nums; }
+.ans-doc table.ans-tbl th, .ans-doc table.ans-tbl td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left !important; vertical-align: top; color: var(--text); font: inherit; letter-spacing: normal; text-transform: none; background: transparent; position: static; border-radius: 0; white-space: normal; }
+.ans-doc table.ans-tbl thead th { font-size: var(--fs-12); font-weight: 600; color: var(--muted); background: var(--s2); }
+.ans-doc table.ans-tbl tbody th { font-weight: 600; }
+.ans-doc table.ans-tbl .num { text-align: right !important; white-space: nowrap; }
+.ans-doc table.ans-tbl td.lo { color: var(--muted); }
+.ans-doc table.ans-tbl td.good { color: var(--gain); } .ans-doc table.ans-tbl td.bad, .ans-doc table.ans-tbl td.loss { color: var(--loss); }
+.ans-doc table.ans-tbl tbody tr:last-child > * { border-bottom: 0; }
+:root .ans-doc table.ans-tbl tbody tr > :is(th, td), :root .ans-doc table.ans-tbl tbody tr:hover > :is(th, td) { background: transparent; background-image: none; box-shadow: none; }   /* the site's striping and row hover (a gold bar, a tint, patchy in dark) are for lists one picks from, not an answer */   /* the site's row hover (a gold bar, a tint) is for lists one picks from, not an answer */
+@container ans (max-width: 520px) {
+  .ans-doc table.ans-tbl.wide thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ans-doc table.ans-tbl.wide, .ans-doc table.ans-tbl.wide tbody { display: block; }
+  .ans-doc table.ans-tbl.wide tr { display: grid; gap: 3px; padding: 10px 12px; margin: 0 0 8px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); }
+  .ans-doc table.ans-tbl.wide tr:last-child { margin-bottom: 0; }
+  .ans-doc table.ans-tbl.wide tbody th[scope="row"] { justify-self: stretch; padding: 0 0 3px; border: 0; font-size: var(--fs-14); text-align: left !important; white-space: normal; }
+  .ans-doc table.ans-tbl.wide td { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0; border: 0; text-align: right !important; }
+  .ans-doc table.ans-tbl.wide td::before { content: attr(data-label); flex: 1 1 auto; min-width: 0; text-align: left; color: var(--muted); font-weight: 400; white-space: normal; }
+  .ans-doc table.ans-tbl.wide td.lo { display: block; padding-top: 3px; text-align: left !important; white-space: normal; }
+  .ans-doc table.ans-tbl.wide td.lo::before { content: none; }
+}
+@container ans (max-width: 360px) { .ans-doc table.ans-tbl:not(.wide) th, .ans-doc table.ans-tbl:not(.wide) td { padding: 6px 5px; } .ans-doc table.ans-tbl:not(.wide) .num { white-space: normal; } }
+
+/* points, two sides, boxes */
+.ans-points li b, .ans-watch li b { font-weight: 600; }
+.ans-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@container ans (max-width: 440px) { .ans-two { grid-template-columns: minmax(0, 1fr); } }
+.ans-side { padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); }
+.ans-empty { color: var(--muted); font-size: var(--fs-13); }
+.ans-box { padding: 10px 12px; border-left: 3px solid var(--gold); border-radius: 0 var(--r-ctl) var(--r-ctl) 0; background: var(--s1); }
+.ans-not { padding: 10px 12px; border: 1px dashed var(--border-strong); border-radius: var(--r-ctl); color: var(--muted); }
+.ans-not .ans-h { color: var(--muted); }
+.ans-def p + p { margin-top: 8px; }
+.ans-formula { padding: 8px 10px; border-radius: var(--r-ctl); background: var(--s2); font-size: var(--fs-13); }
+.ans-tag { display: block; margin-bottom: 2px; font: 700 var(--fs-12)/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.ans-doc .ans-time { list-style: none; padding: 0 0 0 12px; display: grid; gap: 10px; border-left: 2px solid var(--border-strong); }
+.ans-time li { display: grid; gap: 1px; margin: 0; }
+.ans-date { font-size: var(--fs-12); font-weight: 600; color: var(--muted); }
+.ans-quote { margin: 0; }
+.ans-quote blockquote { margin: 0; padding-left: 12px; border-left: 3px solid var(--gold); font: italic 400 var(--fs-16)/1.5 var(--serif); }
+.ans-quote figcaption { margin-top: 4px; font-size: var(--fs-12); color: var(--muted); }
+.ans-doc .ans-steps { list-style: decimal; }
+
+/* sources: small numbers in the text, the full source on tap; the list closed at the foot */
+.ans-cite { white-space: normal; }
+.ans-cn { position: relative; display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 3px; border-radius: var(--ui-r-pill); border: 1px solid var(--border-strong);
+  background: var(--s2); color: var(--muted); font: 600 var(--fs-12)/1 var(--sans); vertical-align: 1px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.ans-cn::after { content: ""; position: absolute; inset: -9px -5px; }
+.ans-cn:hover, .ans-cn.on { border-color: var(--gold); color: var(--text); }
+.ans-cn:focus-visible { outline: 2px solid var(--focus, var(--gold)); outline-offset: 2px; }
+.ans-srccard { display: block; margin: 6px 0 2px; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s2); color: var(--muted);
+  font: 400 var(--fs-12)/1.45 var(--sans); text-align: left; white-space: normal; }
+.ans-srccard b { color: var(--text); margin-right: 4px; }
+.ans-open { color: var(--text-link, var(--gold-deep)); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.ans-sources summary { cursor: pointer; width: fit-content; font-size: var(--fs-12); font-weight: 600; color: var(--muted); }
+.ans-sources summary:focus-visible { outline: 2px solid var(--focus, var(--gold)); outline-offset: 2px; }
+.ans-sources ol { margin-top: 6px; font-size: var(--fs-12); color: var(--muted); }
+.ans-chart { min-width: 0; }
