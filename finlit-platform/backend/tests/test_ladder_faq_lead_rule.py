@@ -162,7 +162,7 @@ def test_the_subject_is_the_glossary_term_or_the_rarest_word():
     assert not asksubject.speaks_of("The median expense ratio was 0.70%.", asksubject.Subject(("put-c", "ratio")))
 
 
-def test_the_rarest_word_must_stand_and_a_place_or_a_part_must_match():
+def test_two_of_the_three_rarest_must_stand_and_a_place_or_a_part_must_match():
     s = asksubject.Subject(("crude", "bill", "fisca"), True)
     assert not asksubject.speaks_of("Fiscal policy affects inflation through the deficit.", s)        # the thing asked about is crude
     assert asksubject.speaks_of("A rise in crude lifts the import bill.", s)
@@ -197,3 +197,14 @@ def test_a_later_clause_is_asked_too_and_a_generic_verb_is_no_subject(monkeypatc
     assert not asksubject.speaks_of_question("Housing stayed below 3%.", q, s)
     f = asksubject.subject("How does a rate cut affect the rupee and stocks?")
     assert "affec" not in f.words and asksubject.speaks_of("Higher rates abroad can weaken the rupee.", f)
+
+
+def test_two_of_three_plural_stems_and_doing_is_no_subject(monkeypatch):
+    monkeypatch.setattr(asksubject, "_glossary_term", lambda q: ())
+    monkeypatch.setattr(asksubject, "_frequency", lambda: {"gain": 1, "spend": 2, "infra": 3, "secto": 50, "highe": 40, "slab": 1, "budge": 4, "autom": 2})
+    s = asksubject.subject("Which sectors gain most from higher infrastructure spending?")
+    assert asksubject.speaks_of("Infrastructure spending: what it means for sectors", s)            # spend and infra stand, gain need not
+    assert not asksubject.speaks_of("Sectors that gain from a weak currency", s)                       # one of three is not enough
+    assert asksubject.stem("slabs") == asksubject.stem("slab") and asksubject.stem("class") == "class"
+    d = asksubject.subject("How is the automobile industry doing in the latest quarter?")
+    assert "doing" not in d.words

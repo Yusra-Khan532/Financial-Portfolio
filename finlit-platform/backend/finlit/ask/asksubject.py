@@ -35,7 +35,7 @@ _STOP = set("what which when where does about with from that this have will ther
             "are how why who is it its of to in on a an do did can could would should my me i you your our between explain explained example "
             "simple tell give list compare some top item items way ways kind kinds use uses used or nor according sudden suddenly often usually really "
             "actually currently recently mostly typically generally exactly also still ever just even so affect affects affected work works get gets "
-            "getting got make makes mean means matter matters drive drives drove driven driving".split())
+            "getting got make makes mean means matter matters drive drives drove driven driving doing done".split())
 _WORD = re.compile(r"[A-Za-z][A-Za-z0-9&'/-]{1,}")
 
 
@@ -43,6 +43,8 @@ def stem(word: str) -> str:
     w = word.lower().strip("'")
     if len(w) > 4 and w.endswith("ies"):                 # "duties" is "duty", "economies" "economy"
         w = w[:-3] + "y"
+    elif len(w) > 3 and w.endswith("s") and not w.endswith(("ss", "us", "is")):     # "slabs" is "slab"
+        w = w[:-1]
     return w[:5] if len(w) > 4 else w
 
 
@@ -139,7 +141,7 @@ def subject(question: str) -> Subject:
     return Subject(tuple(stem(w) for w in rare), True)
 
 
-_FIRST_CLAUSE = re.compile(r",? and (?=what|why|how|which|when|who|where|is|are|do|does|did|can)|[,;:?] (?=what|why|how|which|when|who|where)", re.I)      # the rarest must stand, and one more of the next two when there are three
+_FIRST_CLAUSE = re.compile(r",? and (?=what|why|how|which|when|who|where|is|are|do|does|did|can)|[,;:?] (?=what|why|how|which|when|who|where)", re.I)
 
 
 def speaks_of(text: str, subj: "Subject") -> bool:
@@ -148,8 +150,8 @@ def speaks_of(text: str, subj: "Subject") -> bool:
     if not subj:
         return True
     have = {stem(w) for w in words(text)} | {stem(w.rstrip("s")) for w in words(text)}
-    if subj.any:                                          # the rarest must stand (the thing asked about), plus one more where three
-        hit = subj.words[0] in have and (len(subj.words) < 3 or any(s in have for s in subj.words[1:]))
+    if subj.any:                                          # two of the three rarest words stand; with fewer, the rarest (the thing asked about)
+        hit = sum(s in have for s in subj.words) >= 2 if len(subj.words) >= 3 else subj.words[0] in have
     else:
         hit = all(s in have for s in subj.words)
     low = " ".join((text or "").lower().split())
