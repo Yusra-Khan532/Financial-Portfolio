@@ -35,6 +35,7 @@ PROFITS = frozenset({"op", "nii", "pbt", "pbx", "np", "npc"})            # below
 LOSS = {"np": "net loss", "pbt": "loss before tax", "pbx": "loss before tax without one-off items", "op": "operating loss", "npc": "net loss without "
         "discontinued operations", "nii": "loss after interest"}
 ONE_OFF = frozenset({"exc", "pbx", "disc", "npc"})                       # never paired, never the lead (the coordinator's rulings)
+RATIOS = {"taxs", "ois", "fins", "cov"}                  # a ratio of two lines: never line one
 LEVELS = re.compile(r"^(?:now|then|prev|peak|low|high|y\d*)$")
 _MON = "|".join(D.MONTHS)
 
@@ -203,7 +204,7 @@ class _Maker:
 
     def add(self, slot: str, kind: str, text: str, cells: Sequence[str], base: str, lead: bool = True) -> None:
         m = _measure(base)
-        if kind == "short" and (m in ONE_OFF or m in ("taxs", "ois", "fins", "cov")):     # a ratio of two lines does not lead
+        if kind == "short" and (m in ONE_OFF or m in RATIOS):     # a ratio of two lines does not lead
             return                                               # a short phrase is for line one, which a one-off line never leads
         self.out[slot] = Offer(slot, kind, text, list(cells), m, self.who.get(_company_key(base), ""), lead and m not in ONE_OFF)
 
@@ -358,6 +359,14 @@ class _Maker:
                                   + (f" {{{size}}}" if c["value"] else ""), self.who[k], size))
                 text = f"{n} " + _join([f"{p} at {co}" for p, co, _ in parts]) + f" {at}"
                 self.add(f"f:pair.{m}.{w}", "pair", text, [s for _, _, s in parts], m)
+                now, _, then = cs[0]["period"].partition(" against ")
+                gap, fq = _gap(now, then), fy_quarter(now)
+                if gap and fq and m not in RATIOS:            # line one of a comparison: the period said once for both companies
+                    short = SHORT.get(m) or self.name(m)
+                    short = f"{basis} {short}" if basis in D.BASES and self.say_basis else short
+                    said = [p if i == 0 or p.split()[0] != parts[i - 1][0].split()[0] else p.split(" ", 1)[-1] for i, (p, _, _) in enumerate(parts)]
+                    text = f"{short} " + _join([f"{p} at {co}" for p, (_, co, _) in zip(said, parts)]) + f" on {gap} in {fq}"
+                    self.add(f"f:pair.{m}.{w}.short", "pairshort", text, [s for _, _, s in parts], m)
                 continue
             if op == "size" or not LEVELS.match(w) and op not in (None, "share"):
                 continue
@@ -539,7 +548,7 @@ def compose(doc: Dict[str, Any], written: str, asked: Sequence[str] = (), names:
     if bad:
         return None, {"why": "unknown slot", "slots": bad}
     figs = [offered[f"f:{v}"] for k, v in slots if k == "f"]
-    first = next((o for o in figs if o.kind == "short" and o.lead), None) or next((o for o in figs if o.lead), None)
+    first = next((o for o in figs if o.kind in ("short", "pairshort") and o.lead), None) or next((o for o in figs if o.lead), None)
     if first is None:
         return None, {"why": "no figure for line one"}
     if asked and first.measure not in asked:
@@ -617,7 +626,7 @@ def listing(doc: Dict[str, Any], names: Optional[Dict[str, str]] = None) -> Tupl
     if D.is_private(doc):
         return [], []
     full, offered = offers(doc, names)
-    figs = [f"{{{o.slot}}}  {render(full, o)}" for o in offered.values() if o.kind == "short" and o.lead]
+    figs = [f"{{{o.slot}}}  {render(full, o)}" for o in offered.values() if o.kind in ("short", "pairshort") and o.lead]
     menu = []
     for name, i in blocks_offered(full).items():
         b = full["blocks"][i]

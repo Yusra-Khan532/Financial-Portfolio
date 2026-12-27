@@ -33,7 +33,7 @@ DOCS = _docs()
 def test_there_are_example_documents_of_every_kind():
     assert len(DOCS) >= 50
     kinds = {o.kind for _, d in DOCS for o in S.offers(d)[1].values()}
-    assert kinds == {"level", "vs", "change", "share", "times", "pair", "short"}
+    assert kinds == {"level", "vs", "change", "share", "times", "pair", "short", "pairshort"}
 
 
 @pytest.mark.parametrize("name,doc", DOCS, ids=[n for n, _ in DOCS])
@@ -64,7 +64,7 @@ def test_every_phrase_of_an_example_document_is_right(name, doc):
         got = S.when(str(main["period"]).split(" against ")[0])
         if got and o.kind != "pair":
             short = S.fy_quarter(str(main["period"]).split(" against ")[0])
-            assert got.split(" ", 1)[1].split(",")[0] in text or o.kind == "times" or (o.kind == "short" and f"in {short}" in text), (slot, text)
+            assert got.split(" ", 1)[1].split(",")[0] in text or o.kind == "times" or (o.kind in ("short", "pairshort") and f"in {short}" in text), (slot, text)
         if o.kind in ("vs", "change"):
             base = slot[2:].rsplit(".", 1)[0]
             early = "prev" if slot.endswith("prev") else "then"
@@ -294,3 +294,36 @@ def test_a_private_document_is_never_composed_by_a_writer():
     d = _titan()
     d["private"] = True
     assert S.compose(d, "{f:np.short}\n{b:table}") == (None, {"why": "a private document"})
+
+
+def _load(name):
+    with open(os.path.join(HERE, "..", "..", "docs", "finlit-ai", "answer-doc", name), encoding="utf-8") as f:
+        return json.load(f)
+
+
+@pytest.mark.parametrize("path", [p for p in EXAMPLES if os.path.basename(p).startswith("comparison")], ids=os.path.basename)
+def test_a_comparison_s_line_one_says_the_period_once_for_both_companies(path):
+    doc = _load(os.path.basename(path))
+    doc["private"] = False
+    full, offered = S.offers(doc)
+    shorts = [o for o in offered.values() if o.kind == "pairshort"]
+    names = [c["label"] for c in next(b for b in doc["blocks"] if b["kind"] == "table")["columns"] if c.get("key") in ("a", "b", "c")]
+    for o in shorts:
+        text = S.render(full, o)
+        assert text.count(" FY") == 1 and text.count(" on the ") == 1 and re.search(r" on the (year|quarter) in Q[1-4] FY\d\d$", text), text
+        assert D.words_in(text, full["cells"]) <= 30, text
+        verb = None
+        for n, cid in zip(names, o.cells):                       # each company's move as its figure has it; a verb left out is the one before
+            g = full["cells"][full["cells"][cid]["derived"]["inputs"][0]]["value"]
+            m = re.search(r"(?:(rose|fell) )?[\d.]+% at " + re.escape(n) + r"\b", text)
+            assert m, (n, text)
+            verb = m.group(1) or verb
+            assert verb == ("rose" if g > 0 else "fell"), (n, g, text)
+
+
+def test_a_comparison_answer_leads_with_both_companies_in_one_line():
+    doc = _load("comparison-hdfcbank-itc.json")
+    doc["private"] = False
+    got, info = S.compose(doc, "{f:pair.rev.chg.short}\n{b:table}\n{b:chart}", S.asked_lines("Compare HDFC Bank and ITC revenue"))
+    assert got is not None, info
+    assert _verdict(got) == "Revenue rose 9.4% at HDFC Bank and 43.9% at ITC on the year in Q2 FY27. FinLit holds no stated reason."
