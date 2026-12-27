@@ -48,7 +48,9 @@ const WEB = /\b(?:https?:\/\/|www\.)\S+|\b(?:[a-z0-9-]+\.)+(?:com|in|org|net|gov
 const KEY = /^[a-z][a-z0-9_.]*$/;
 const PH = /\{([a-z][a-z0-9_.]*)\}/g;
 const str = (x: unknown, max = 1200): string => (typeof x === "string" ? x : "").slice(0, max);
-const keepUnit = (t: string) => t.replace(/(\d) (crore|Cr|lakh|pp|bn|percentage)\b/g, "$1\u00a0$2").replace(/\bone-off\b/g, "one\u2011off").replace(/\bOne-off\b/g, "One\u2011off");   // "one-off" never breaks at its hyphen
+const ISO = /\b((?:19|20)\d\d)-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\b/g;
+// a figure kept with its unit at a line end; a date written "2026-09-25" read as "25 Sep 2026" (a date, not a figure: the audit's F5)
+const keepUnit = (t: string) => t.replace(/(\d) (crore|Cr|lakh|pp|bn|percentage)\b/g, "$1\u00a0$2").replace(ISO, (m) => dateText(m));
 /** Words as drawn: one line, no web address (section 6), a figure kept with its unit at a line end. */
 export const tidy = (t: string): string => keepUnit(t.replace(WEB, "").replace(/\(\s*\)/g, "").replace(/\s+([,.;:])/g, "$1").replace(/\s+/g, " ").trim());
 export const wordCount = (t: string): number => (t.trim() ? t.trim().split(/\s+/).length : 0);

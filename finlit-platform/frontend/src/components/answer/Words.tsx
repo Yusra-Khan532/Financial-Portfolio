@@ -1,10 +1,17 @@
 // The shared parts of a drawn answer: the document in context, words with their cells in place (a figure FinLit worked out shows how on tap),
 // and the small source numbers (a tap shows the source in full, its name a working link; never a web address in the text).
-import { createContext, useContext, useId, useState } from "react";
+import { Fragment, createContext, useContext, useId, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import type { AnswerDoc, Cell, Line, Source } from "../../lib/answerDoc";
 
 export const DocCtx = createContext<AnswerDoc | null>(null);
+
+/** Text with its hyphenated words ("one-off", "2026-12-22") kept whole at a line end by CSS, with the font's own hyphen (its non-breaking
+ *  hyphen draws too wide in the house font, the coordinator, 27 Dec 2026). */
+export function nb(text: string): ReactNode {
+  const parts = text.split(/(\S*\w-\w\S*)/);
+  return parts.length === 1 ? text : parts.map((p, i) => (i % 2 ? <span key={i} className="nobr">{p}</span> : <Fragment key={i}>{p}</Fragment>));
+}
 export const useDoc = () => useContext(DocCtx)!;
 
 /** A source's name as a link FinLit may open: its own page in the app, a filing in a new tab; plain text when there is no safe link. */
@@ -43,12 +50,12 @@ export function Fig({ k, short = false }: { k: string; short?: boolean }) {
   if (!c) return null;
   // the server's display as written; only its number and unit are bound so a line never ends between them ("₹5,961" / "crore")
   const text = (short && c.short ? c.short : c.display).replace(/([\d%]) (crore|lakh|Cr|pp|percentage|days|times)\b/g, "$1\u00a0$2");
-  if (!c.derived) return <span className="ans-fig">{text}</span>;
+  if (!c.derived) return <span className="ans-fig">{nb(text)}</span>;
   // a truly inline control (a <button> is a box a line may break after, "6.3%" / "."): Enter or Space opens it like a button
   const toggle = () => setOpen((o) => !o);
   return <span className="ans-fig ans-der">
     <span role="button" tabIndex={0} className="ans-derb" aria-expanded={open} title={`Worked out by FinLit: ${c.derived.formula}`} onClick={toggle}
-      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } }}>{text}</span>
+      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } }}>{nb(text)}</span>
     {open && <span className="ans-dernote" role="note">Worked out by FinLit: {c.derived.formula}</span>}
   </span>;
 }
@@ -57,7 +64,7 @@ export function Fig({ k, short = false }: { k: string; short?: boolean }) {
 export function Words({ l, cite = false }: { l?: Line; cite?: boolean }) {
   const doc = useDoc();
   if (!l) return null;
-  return <>{l.map((r, i) => ("t" in r ? <span key={i}>{r.t}</span> : <Fig key={i} k={r.cell} />))}
+  return <>{l.map((r, i) => ("t" in r ? <span key={i}>{nb(r.t)}</span> : <Fig key={i} k={r.cell} />))}
     {cite && <Cites ids={l.flatMap((r) => ("cell" in r ? [doc.cells[r.cell]?.source] : []))} />}</>;
 }
 
@@ -66,7 +73,7 @@ export function Claimed({ l }: { l: Line }) {
   const first = l[0];
   if (first && "t" in first) {
     const m = /^(.+?[.!?])(\s+)(.*)$/s.exec(first.t);
-    if (m && (m[3] || l.length > 1)) return <><b>{m[1]}</b>{m[2]}<Words l={[...(m[3] ? [{ t: m[3] }] : []), ...l.slice(1)]} /></>;
+    if (m && (m[3] || l.length > 1)) return <><b>{nb(m[1])}</b>{m[2]}<Words l={[...(m[3] ? [{ t: m[3] }] : []), ...l.slice(1)]} /></>;
   }
   return <Words l={l} />;
 }

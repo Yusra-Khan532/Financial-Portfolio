@@ -12,8 +12,8 @@ export function Bridge({ b }: { b: B }) {
     const v = doc.cells[i.cell].value as number, pct = (Math.abs(v) / max) * 50;
     return <li key={i.cell} className={"ans-br" + (total ? " total" : "")}>
       <span className="ans-br-name">{i.name}</span>
-      <span className="ans-br-track" aria-hidden="true"><i className={v < 0 ? "neg" : "pos"} style={v < 0 ? { right: "50%", width: `${pct}%` } : { left: "50%", width: `${pct}%` }} /></span>
       <span className="ans-br-v"><Fig k={i.cell} /></span>
+      <span className="ans-br-track" aria-hidden="true"><i className={v < 0 ? "neg" : "pos"} style={v < 0 ? { right: "50%", width: `${pct}%` } : { left: "50%", width: `${pct}%` }} /></span>
     </li>;
   };
   return <figure className="ans-bridge">

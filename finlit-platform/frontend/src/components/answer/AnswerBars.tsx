@@ -7,7 +7,7 @@
 import { useEffect, useRef, useState } from "react";
 import { UNIT_CAPTION, chartValue, type Chart } from "../../lib/answerDoc";
 import { ChartZoom } from "../ChartZoom";
-import { Cites, Words } from "./Words";
+import { Cites, Words, nb, useDoc } from "./Words";
 
 function useWidth(): [React.RefObject<HTMLDivElement | null>, number] {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -42,6 +42,7 @@ function wrap(name: string, room: number): string[] {
 }
 
 export function AnswerBars({ b }: { b: Chart }) {
+  const doc = useDoc();
   const [box, width] = useWidth();
   const [pick, setPick] = useState<number | null>(null);
   const W = Math.max(240, width), narrow = W < 560, n = b.x.length, line = b.form === "line";
@@ -53,10 +54,10 @@ export function AnswerBars({ b }: { b: Chart }) {
   const startT = line ? b.series.map((s, si) => vText(si, firstOf(s.values))) : [];
   const endT = line ? b.series.map((s, si) => vText(si, lastOf(s.values))) : [];
   const named2 = line && !narrow;
-  const names = line ? b.series.map((s) => (named2 ? wrap(s.name, Math.min(W * 0.3, 160)) : [])) : [];
+  const names = line ? b.series.map((s) => (named2 ? wrap(s.name, Math.min(W * 0.34, 190)) : [])) : [];
   const LG = line ? Math.max(...startT.map((t) => t.length)) * CHB + 10 : 0;
   const endW = line ? Math.max(...b.series.map((_, si) => Math.max(endT[si].length * CHB, ...names[si].map((t) => t.length * CHB)))) + 26 : 0;
-  const gutter = line ? Math.min(W * (named2 ? 0.42 : 0.3), endW) : 0;
+  const gutter = line ? Math.min(W * (named2 ? 0.46 : 0.3), endW) : 0;
   const PW = W - gutter;
   const H = narrow ? 172 : 204, TOP = line ? 12 : 22, BOT = 28, plotH = H - TOP - BOT;
   const all = b.series.flatMap((s) => s.values.filter((v): v is number => v != null));
@@ -66,7 +67,8 @@ export function AnswerBars({ b }: { b: Chart }) {
   const y = (v: number) => TOP + ((hi - v) / span) * plotH;
   const band = (PW - LG) / n, cx = (i: number) => LG + band * i + band / 2;
   const last = b.series[0].values.reduce<number>((m, v, i) => (v != null ? i : m), n - 1);
-  const marks = new Set(line ? [] : b.marks?.length ? b.marks : [last]);
+  // the marked bars: the chart's own marks; for a "how it changed" answer, which sets the first year against the latest, the first and the last
+  const marks = new Set(line ? [] : b.marks?.length ? b.marks : doc.type === "change" ? [b.series[0].values.findIndex((v) => v != null), last] : [last]);
   const label = (i: number) => (narrow || n > 6 ? shortX(b.x[i]) : b.x[i]);
   const room = Math.max(...b.x.map((_, i) => label(i).length)) * CH + 12;
   const wanted = band >= room ? b.x.map((_, i) => i) : [...new Set([0, ...[...marks].sort((a, c) => a - c), n - 1])];
@@ -87,9 +89,15 @@ export function AnswerBars({ b }: { b: Chart }) {
     return list;
   };
   const ends = place((si) => lastOf(b.series[si].values), (si) => [endT[si], ...names[si]]);
-  const starts = place((si) => firstOf(b.series[si].values), (si) => [startT[si]]);
+  const startsAll = place((si) => firstOf(b.series[si].values), (si) => [startT[si]]);
+  // equal first values ("100" for every line indexed to a hundred) are written once
+  const starts = startsAll.filter((e, k) => !startsAll.slice(0, k).some((o) => o.lines[0] === e.lines[0] && Math.abs(o.y - e.y) < 24));
+  // a line's lowest point, when it is below zero, is written beside it
+  const lows = line ? b.series.flatMap((s, si) => { const vs = s.values.map((v, i) => [v, i] as const).filter((x): x is readonly [number, number] => x[0] != null);
+    const m = vs.reduce((a, c) => (c[0] < a[0] ? c : a), vs[0]); return m && m[0] < 0 && m[1] !== lastOf(s.values) && m[1] !== firstOf(s.values) ? [{ si, i: m[1], v: m[0] }] : []; }) : [];
+  const endY = (si: number) => { const i = lastOf(b.series[si].values); return i >= 0 ? y(b.series[si].values[i] as number) : TOP; };
   return <figure className="ans-chart">
-    <figcaption className="ans-h">{b.title}</figcaption>
+    <figcaption className="ans-h">{nb(b.title)}{UNIT_CAPTION[b.unit] && <span className="ans-unit"> · {UNIT_CAPTION[b.unit]}</span>}<Cites ids={[b.source]} always /></figcaption>
     <ChartZoom label={b.title}><div ref={box} className="ans-chart-box">
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={b.title}>
         {(!line || (lo < 0 && hi > 0)) && <line className="ans-base" x1={LG} x2={PW} y1={y(0)} y2={y(0)} />}
@@ -113,7 +121,12 @@ export function AnswerBars({ b }: { b: Chart }) {
             {pts.map((p, i) => p && <g key={i} onMouseEnter={() => setPick(i)} onMouseLeave={() => setPick(null)} onClick={() => setPick((q) => (q === i ? null : i))}>
               <title>{tip(i)}</title><circle cx={p[0]} cy={p[1]} r={i === n - 1 ? 3.5 : 2.5} /></g>)}</g>;
         })}
-        {ends.map((e) => <text key={"e" + e.si} className="ans-end" x={PW + 8} y={e.y + 5}>{e.lines.map((t, k) => <tspan key={k} x={PW + 8} dy={k ? 16 : 0} className={k ? "nm" : "val"}>{t}</tspan>)}</text>)}
+        {ends.map((e) => <g key={"e" + e.si}>
+          {Math.abs(e.y - endY(e.si)) > 3 && <path className="ans-leader" d={`M${PW + 1},${endY(e.si)}L${PW + 6},${e.y}`} />}{/* a thin leader when the label had to move */}
+          <text className="ans-end" x={PW + 8} y={e.y + 5}>{e.lines.map((t, k) => <tspan key={k} x={k === 1 && e.lines.length === 2 && (endT[e.si].length + t.length) * CHB + 14 < gutter ? undefined : PW + 8}
+            dx={k === 1 && e.lines.length === 2 && (endT[e.si].length + t.length) * CHB + 14 < gutter ? 6 : undefined}
+            dy={k && !(k === 1 && e.lines.length === 2 && (endT[e.si].length + t.length) * CHB + 14 < gutter) ? 16 : 0} className={k ? "nm" : "val"}>{t}</tspan>)}</text></g>)}
+        {lows.map((l) => { const t = chartValue(l.v, b.unit, b.series[l.si].loss); return <text key={"l" + l.si} className="ans-end val" x={valueAt(t, cx(l.i))} y={y(l.v) + 18} textAnchor="middle">{t}</text>; })}
         {starts.map((e) => <text key={"s" + e.si} className="ans-end val" x={LG - 6} y={e.y + 5} textAnchor="end">{e.lines[0]}</text>)}
         {named.map((i) => { const [anchor, x] = xAnchor(i); return <text key={i} className="ans-x" x={x} y={H - 8} textAnchor={anchor}>{label(i)}</text>; })}
       </svg>
@@ -121,7 +134,7 @@ export function AnswerBars({ b }: { b: Chart }) {
     <p className="ans-tip" aria-live="polite">{pick != null ? tip(pick) : ""}</p>
     {line && !named2 && <ul className="ans-legend">{b.series.map((s, si) => <li key={si}><svg width="22" height="10" aria-hidden="true" className={"ans-line s" + si}><path d="M1,5H21" /></svg>{s.name}</li>)}</ul>}
     <ul className="ans-sr">{b.x.map((_, i) => <li key={i}>{tip(i)}</li>)}</ul>
-    <p className="ans-cap">{UNIT_CAPTION[b.unit]}{UNIT_CAPTION[b.unit] ? " " : ""}<Cites ids={[b.source]} always /></p>
+    
     {b.note && <p className="ans-cap"><Words l={b.note} /></p>}
   </figure>;
 }

@@ -3,6 +3,7 @@
    container: the side panel is narrow even on a desktop), never the screen's. The verdict is the largest text, one serif paragraph; all under it
    is quieter sans. Never a sideways scroll, never text cut with an ellipsis: words wrap, a figure keeps its unit. */
 .ans-doc { container: ans / inline-size; display: grid; gap: 18px; min-width: 0; color: var(--text); font: 400 var(--fs-16)/1.55 var(--sans); overflow-wrap: break-word; }
+.ans-doc table.ans-tbl { overflow-wrap: normal; }   /* a word in a table never splits; a table that can't fit takes the label-above drawing */
 /* the answer is not a bubble: it takes the panel's whole width (12 px sides) on the light surface, its boxes on surface 2; only the question is a bubble */
 .aif .bub.bot:has(.ans-doc), .aif.full .bub.bot:has(.ans-doc) { width: 100%; max-width: none; box-sizing: border-box; padding: 18px 16px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s1); color: var(--text); box-shadow: none; }
 .aif.full .bub.bot:has(.ans-doc) { padding: 24px; }
@@ -140,12 +141,14 @@
   .ans-doc table.ans-tbl th, .ans-doc table.ans-tbl td { padding-left: 6px; padding-right: 6px; }
   /* a comparison of three or more: the companies once at the top, each measure a small heading, its values side by side under it */
   .ans-doc table.ans-tbl.has-measures { display: none; }
-  .ans-doc table.ans-measures { display: table; table-layout: fixed; }
+  .ans-doc .ans-tblw:has(> table.has-measures) > table.ans-measures { display: table; }   /* a comparison: always the measure-heading drawing on a phone */
   .ans-doc table.ans-measures thead th { vertical-align: bottom; }
   .ans-doc table.ans-measures tr.ans-nrow > th { padding: 12px 0 2px; border-bottom: 0; font-weight: 600; text-align: left !important; }
   .ans-doc table.ans-measures tr.has-m > td { border-bottom: 0; padding-bottom: 2px; }
   .ans-doc table.ans-measures tr.ans-mrow2 > td { padding: 0 0 10px; color: var(--muted); }
-  .ans-doc table.ans-measures .ans-best { display: block; }
+  .ans-doc .use-measures > table.ans-tbl:not(.ans-measures) { display: none; }
+  .ans-doc .use-measures > table.ans-measures { display: table; }
+  .ans-doc table.ans-measures td.is-best { white-space: nowrap; }   /* "higher" stays on the figure's line */
   /* a table of words only stacks: each row a block, each cell under its column's name */
   .ans-doc table.ans-tbl.txt, .ans-doc table.ans-tbl.txt thead, .ans-doc table.ans-tbl.txt tbody, .ans-doc table.ans-tbl.txt tr { display: block; }
   .ans-doc table.ans-tbl.txt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -160,11 +163,27 @@
 /* what moved the profit: sideways bars either side of zero, the total last */
 .ans-bridge { margin: 0; display: grid; gap: 8px; }
 .ans-doc .ans-bridge ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
-.ans-br { display: grid; grid-template-columns: minmax(0, 1fr) minmax(90px, 36%) auto; align-items: center; column-gap: 12px; }
+.ans-br { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(90px, 36%); grid-template-areas: "name v track"; align-items: center; column-gap: 12px; }
+.ans-br-name { grid-area: name; } .ans-br-v { grid-area: v; } .ans-br-track { grid-area: track; }
 .ans-br.total { padding-top: 8px; border-top: 1px solid var(--border-strong); font-weight: 600; }
 .ans-br-track { position: relative; height: 12px; }
 .ans-br-track::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 1px solid var(--border-strong); }
 .ans-br-track i { position: absolute; top: 0; bottom: 0; border-radius: var(--ui-r-mark); }
 .ans-br-track i.pos { background: var(--gain); } .ans-br-track i.neg { background: var(--loss); }
 .ans-br-v { text-align: right; font-variant-numeric: tabular-nums; }
-@container ans (max-width: 420px) { .ans-br { grid-template-columns: minmax(0, 1fr) minmax(48px, 22%) auto; column-gap: 8px; } }   /* one line still: name, bar, amount */
+@container ans (max-width: 520px) { .ans-br { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name v" "track track"; row-gap: 4px; } }   /* a phone: label and amount on one line, the bar under them at full width */
+
+.nobr { white-space: nowrap; }
+.ans-more button { padding: 0; border: 0; background: none; font: inherit; color: var(--text); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ans-more button:focus-visible { outline: 2px solid var(--focus, var(--gold)); outline-offset: 2px; }
+.ans-doc ol > li.ans-more { list-style: none; }
+.ans-under + .ans-under { margin-top: 4px; }   /* two words columns under a row: each on its own line, never run together */
+.ans-time { margin-top: 10px !important; }   /* a gap between the timeline's heading and its first date */
+
+.ans-unit { color: var(--muted); font-weight: 400; }
+.ans-leader { stroke: var(--border-strong); fill: none; }
+/* tiles of one height, their figures on one line and level with each other, also when a name wraps */
+.ans-doc .ans-tiles { grid-template-rows: auto auto auto; }
+.ans-tiles > li { grid-row: span 3; grid-template-rows: subgrid; row-gap: 2px; }
+.ans-tile-fig { align-self: end; }
+@container ans (max-width: 620px) { .ans-tiles > li { grid-row: auto; grid-template-rows: none; } .ans-doc .ans-tiles { grid-template-rows: none; } .ans-tile-fig { align-self: center; } }

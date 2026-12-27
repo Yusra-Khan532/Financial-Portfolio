@@ -18,16 +18,29 @@ export function AnswerTable({ b }: { b: Table }) {
   // the third figure column on a phone ("the earlier period too when it fits", the coordinator): shown only while the row fits; measured here
   const optional = allShort ? keep.slice(1).filter((c) => c.type !== "text").sort((a, c) => c.priority - a.priority)[0]?.key : undefined;
   const tbl = useRef<HTMLTableElement | null>(null);
+  // a narrow answer whose row names wrap to three lines or more takes the label-above drawing (the measure on its own line, its values under it)
+  const alt = !wordsOnly(b) && figCols.length >= 1;
   useLayoutEffect(() => {
     const t = tbl.current, wrap = t?.parentElement;
-    if (!t || !wrap || !optional) return;
-    const fit = () => { t.classList.remove("tight"); if (t.scrollWidth > wrap.clientWidth + 1) t.classList.add("tight"); };
+    if (!t || !wrap || (!optional && !alt)) return;
+    const fit = () => {
+      wrap.classList.remove("use-measures"); t.classList.remove("tight");
+      if (optional && t.scrollWidth > wrap.clientWidth + 1) t.classList.add("tight");
+      // only then, with the earlier period dropped if it had to go: a name on three lines or more, or a row that still doesn't fit
+      if (alt && wrap.clientWidth <= 620 && getComputedStyle(t).display !== "none") {
+        const lines = (th: Element) => { const cs = getComputedStyle(th), lh = parseFloat(cs.lineHeight) || 20;
+          return Math.round((th.getBoundingClientRect().height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) / lh); };
+        if ([...t.querySelectorAll("tbody th[scope=row]")].some((th) => lines(th) >= 3) || t.scrollWidth > wrap.clientWidth + 1) wrap.classList.add("use-measures");
+      }
+    };
     fit();
-    if (typeof ResizeObserver === "undefined") return;
+    let live = true;
+    void document.fonts?.ready.then(() => { if (live) fit(); });              // measured again once the house font has loaded
+    if (typeof ResizeObserver === "undefined") return () => { live = false; };
     const ro = new ResizeObserver(fit);
     ro.observe(wrap);
-    return () => ro.disconnect();
-  }, [optional]);
+    return () => { live = false; ro.disconnect(); };
+  }, [optional, alt]);
   const money = figCols.filter((c) => c.unit);
   const shared = allShort && money.length && new Set(money.map((c) => c.unit)).size === 1 ? money[0].unit : undefined;
   const words = wordsOnly(b);
@@ -65,14 +78,14 @@ export function AnswerTable({ b }: { b: Table }) {
         {groupRow(r, b.columns.length)}
         <tr className={means.length ? "has-m" : undefined}>{b.columns.map((c, j) => j === 0
           ? <th key={c.key} scope="row">{cellOf(r, c).body}</th> : td(r, c, best))}</tr>
-        {means.length > 0 && <tr className="ans-mrow"><td colSpan={keep.length}>{under.map((c) => <Fragment key={c.key}>{cellOf(r, c).body}</Fragment>)}</td></tr>}
+        {means.length > 0 && <tr className="ans-mrow"><td colSpan={keep.length}>{under.map((c) => r.cells[c.key] ? <div key={c.key} className="ans-under">{cellOf(r, c).body}</div> : null)}</td></tr>}
       </Fragment>;
     })}</tbody>
   </table>;
   lastGroup = undefined;
   // the phone drawing of a comparison of three or more: the companies once at the top, each measure a small heading, its values under it
   const cols = figCols;
-  const narrow = measures ? <table className="ans-tbl ans-measures">
+  const narrow = measures || alt ? <table className="ans-tbl ans-measures">
     <thead><tr>{cols.map((c) => <th key={c.key} scope="col" className="n">{c.label}</th>)}</tr></thead>
     <tbody>{b.rows.map((r, i) => {
       const best = bestOf(r);
@@ -81,7 +94,7 @@ export function AnswerTable({ b }: { b: Table }) {
         {groupRow(r, cols.length)}
         <tr className="ans-nrow"><th colSpan={cols.length} scope="colgroup">{cellOf(r, b.columns[0]).body}</th></tr>
         <tr className={means.length ? "has-m" : undefined}>{cols.map((c) => td(r, c, best))}</tr>
-        {means.length > 0 && <tr className="ans-mrow2"><td colSpan={cols.length}>{under.map((c) => <Fragment key={c.key}>{cellOf(r, c).body}</Fragment>)}</td></tr>}
+        {means.length > 0 && <tr className="ans-mrow2"><td colSpan={cols.length}>{under.map((c) => r.cells[c.key] ? <div key={c.key} className="ans-under">{cellOf(r, c).body}</div> : null)}</td></tr>}
       </Fragment>;
     })}</tbody>
   </table> : null;

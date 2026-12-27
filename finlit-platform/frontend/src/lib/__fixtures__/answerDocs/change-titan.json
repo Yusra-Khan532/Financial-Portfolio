@@ -8,13 +8,45 @@
  },
  "private": false,
  "cells": {
-  "own.promoters": {
-   "value": 52.9,
-   "unit": "pct",
+  "q.op.now": {
+   "value": 2984.0,
+   "unit": "inr_cr",
    "period": "Sep 2026",
-   "basis": null,
-   "source": "s1",
-   "display": "52.9%"
+   "basis": "consolidated",
+   "source": "s3",
+   "loss": true,
+   "display": "₹2,984 crore",
+   "short": "2,984"
+  },
+  "q.op.then": {
+   "value": 1875.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "loss": true,
+   "display": "₹1,875 crore",
+   "short": "1,875"
+  },
+  "q.pbt.now": {
+   "value": 3001.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "loss": true,
+   "display": "₹3,001 crore",
+   "short": "3,001"
+  },
+  "q.pbt.then": {
+   "value": 1521.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "loss": true,
+   "display": "₹1,521 crore",
+   "short": "1,521"
   },
   "q.np.now": {
    "value": 2393.0,
@@ -65,6 +97,74 @@
     "op": "size",
     "inputs": [
      "q.np.chg"
+    ]
+   }
+  },
+  "q.op.eff": {
+   "value": 1109.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "signed": true,
+   "display": "+₹1,109 crore",
+   "short": "+1,109",
+   "derived": {
+    "formula": "this quarter less the other quarter",
+    "op": "difference",
+    "inputs": [
+     "q.op.now",
+     "q.op.then"
+    ]
+   }
+  },
+  "q.op.effby": {
+   "value": 1109.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "₹1,109 crore",
+   "short": "1,109",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "q.op.eff"
+    ]
+   }
+  },
+  "q.pbt.eff": {
+   "value": 1480.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "signed": true,
+   "display": "+₹1,480 crore",
+   "short": "+1,480",
+   "derived": {
+    "formula": "this quarter less the other quarter",
+    "op": "difference",
+    "inputs": [
+     "q.pbt.now",
+     "q.pbt.then"
+    ]
+   }
+  },
+  "q.pbt.effby": {
+   "value": 1480.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "₹1,480 crore",
+   "short": "1,480",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "q.pbt.eff"
     ]
    }
   },
@@ -290,48 +390,6 @@
     ]
    }
   },
-  "y.op.times": {
-   "value": 4.8,
-   "unit": "x",
-   "period": "FY26 against FY21",
-   "basis": "consolidated",
-   "source": "s2",
-   "display": "4.8 times",
-   "derived": {
-    "formula": "the FY26 figure divided by the FY21 one",
-    "op": "times",
-    "inputs": [
-     "y.op.now",
-     "y.op.then"
-    ]
-   }
-  },
-  "y.opm.chg": {
-   "value": 1.5,
-   "unit": "pp",
-   "period": "FY26 against FY21",
-   "basis": "consolidated",
-   "source": "s2",
-   "signed": true,
-   "display": "+1.5 percentage points",
-   "derived": {
-    "formula": "this year's share less the other year's",
-    "op": "difference",
-    "inputs": [
-     "y.opm.now",
-     "y.opm.then"
-    ]
-   }
-  },
-  "y.debt.now": {
-   "value": 11378.0,
-   "unit": "inr_cr",
-   "period": "FY26",
-   "basis": "consolidated",
-   "source": "s2",
-   "display": "₹11,378 crore",
-   "short": "11,378"
-  },
   "y.debt.then": {
    "value": 164.2,
    "unit": "inr_cr",
@@ -341,21 +399,230 @@
    "display": "₹164 crore",
    "short": "164"
   },
-  "y.debt.times": {
-   "value": 69.3,
-   "unit": "x",
-   "period": "FY26 against FY21",
+  "y.rev.y1": {
+   "value": 28798.71,
+   "unit": "inr_cr",
+   "period": "FY22",
    "basis": "consolidated",
    "source": "s2",
-   "display": "69.3 times",
+   "display": "₹28,799 crore",
+   "short": "28,799"
+  },
+  "y.op.y1": {
+   "value": 3341.12,
+   "unit": "inr_cr",
+   "period": "FY22",
+   "basis": "consolidated",
+   "source": "s2",
+   "loss": true,
+   "display": "₹3,341 crore",
+   "short": "3,341"
+  },
+  "y.opm.y1": {
+   "value": 11.6,
+   "unit": "pct",
+   "period": "FY22",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "11.6%",
    "derived": {
-    "formula": "the FY26 figure divided by the FY21 one",
-    "op": "times",
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
     "inputs": [
-     "y.debt.now",
-     "y.debt.then"
+     "y.op.y1",
+     "y.rev.y1"
     ]
    }
+  },
+  "y.np.y1": {
+   "value": 2171.95,
+   "unit": "inr_cr",
+   "period": "FY22",
+   "basis": "consolidated",
+   "source": "s2",
+   "loss": true,
+   "display": "₹2,172 crore",
+   "short": "2,172"
+  },
+  "y.debt.y1": {
+   "value": 518.18,
+   "unit": "inr_cr",
+   "period": "FY22",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹518 crore",
+   "short": "518"
+  },
+  "y.rev.y2": {
+   "value": 40575.0,
+   "unit": "inr_cr",
+   "period": "FY23",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹40,575 crore",
+   "short": "40,575"
+  },
+  "y.op.y2": {
+   "value": 4879.0,
+   "unit": "inr_cr",
+   "period": "FY23",
+   "basis": "consolidated",
+   "source": "s2",
+   "loss": true,
+   "display": "₹4,879 crore",
+   "short": "4,879"
+  },
+  "y.opm.y2": {
+   "value": 12.0,
+   "unit": "pct",
+   "period": "FY23",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "12.0%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "y.op.y2",
+     "y.rev.y2"
+    ]
+   }
+  },
+  "y.np.y2": {
+   "value": 3250.0,
+   "unit": "inr_cr",
+   "period": "FY23",
+   "basis": "consolidated",
+   "source": "s2",
+   "loss": true,
+   "display": "₹3,250 crore",
+   "short": "3,250"
+  },
+  "y.debt.y2": {
+   "value": 2195.0,
+   "unit": "inr_cr",
+   "period": "FY23",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹2,195 crore",
+   "short": "2,195"
+  },
+  "y.rev.y3": {
+   "value": 51084.0,
+   "unit": "inr_cr",
+   "period": "FY24",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹51,084 crore",
+   "short": "51,084"
+  },
+  "y.op.y3": {
+   "value": 5292.0,
+   "unit": "inr_cr",
+   "period": "FY24",
+   "basis": "consolidated",
+   "source": "s2",
+   "loss": true,
+   "display": "₹5,292 crore",
+   "short": "5,292"
+  },
+  "y.opm.y3": {
+   "value": 10.4,
+   "unit": "pct",
+   "period": "FY24",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "10.4%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "y.op.y3",
+     "y.rev.y3"
+    ]
+   }
+  },
+  "y.np.y3": {
+   "value": 3496.0,
+   "unit": "inr_cr",
+   "period": "FY24",
+   "basis": "consolidated",
+   "source": "s2",
+   "loss": true,
+   "display": "₹3,496 crore",
+   "short": "3,496"
+  },
+  "y.debt.y3": {
+   "value": 7838.0,
+   "unit": "inr_cr",
+   "period": "FY24",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹7,838 crore",
+   "short": "7,838"
+  },
+  "y.rev.y4": {
+   "value": 60456.0,
+   "unit": "inr_cr",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹60,456 crore",
+   "short": "60,456"
+  },
+  "y.op.y4": {
+   "value": 5694.0,
+   "unit": "inr_cr",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s2",
+   "loss": true,
+   "display": "₹5,694 crore",
+   "short": "5,694"
+  },
+  "y.opm.y4": {
+   "value": 9.4,
+   "unit": "pct",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "9.4%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "y.op.y4",
+     "y.rev.y4"
+    ]
+   }
+  },
+  "y.np.y4": {
+   "value": 3337.0,
+   "unit": "inr_cr",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s2",
+   "loss": true,
+   "display": "₹3,337 crore",
+   "short": "3,337"
+  },
+  "y.debt.y4": {
+   "value": 10286.0,
+   "unit": "inr_cr",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹10,286 crore",
+   "short": "10,286"
+  },
+  "y.debt.now": {
+   "value": 11378.0,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹11,378 crore",
+   "short": "11,378"
   },
   "y.n.steps": {
    "value": 5,
@@ -465,7 +732,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Titan Company's sales in FY26 were {y.rev.times} the FY21 figure, and its net profit {y.np.times}. It keeps more of each rupee of sales: {y.opm.now}, against {y.opm.then}."
+   "text": "Titan Company's sales in FY26 were {y.rev.times} the FY21 figure, and its net profit {y.np.times}. Its operating margin rose to {y.opm.now}, from {y.opm.then}."
   },
   {
    "kind": "scope",
@@ -473,139 +740,160 @@
   },
   {
    "kind": "table",
-   "title": "FY26 against FY21",
+   "title": "Year by year, FY21 to FY26",
    "columns": [
     {
-     "key": "name",
-     "label": "Measure",
+     "key": "year",
+     "label": "Year",
      "type": "text",
      "priority": 1
     },
     {
-     "key": "now",
-     "label": "FY26",
+     "key": "rev",
+     "label": "Sales",
      "type": "number",
      "priority": 1,
      "unit": "₹ crore"
     },
     {
-     "key": "then",
-     "label": "FY21",
-     "type": "number",
-     "priority": 2,
-     "unit": "₹ crore"
-    },
-    {
-     "key": "chg",
-     "label": "Change",
-     "type": "number",
+     "key": "opm",
+     "label": "Operating margin",
+     "type": "percent",
      "priority": 2
     },
     {
-     "key": "means",
-     "label": "What it means",
-     "type": "text",
-     "priority": 3
+     "key": "np",
+     "label": "Net profit",
+     "type": "number",
+     "priority": 1,
+     "unit": "₹ crore"
+    },
+    {
+     "key": "debt",
+     "label": "Borrowings",
+     "type": "number",
+     "priority": 2,
+     "unit": "₹ crore"
     }
    ],
    "rows": [
     {
      "good": "none",
      "cells": {
-      "name": {
-       "text": "Sales"
+      "year": {
+       "text": "FY21"
       },
-      "now": {
-       "cell": "y.rev.now"
-      },
-      "then": {
+      "rev": {
        "cell": "y.rev.then"
       },
-      "chg": {
-       "cell": "y.rev.times"
-      },
-      "means": {
-       "text": "What it sold in the year; businesses bought are counted."
-      }
-     }
-    },
-    {
-     "good": "up",
-     "cells": {
-      "name": {
-       "text": "Operating profit"
-      },
-      "now": {
-       "cell": "y.op.now"
-      },
-      "then": {
-       "cell": "y.op.then"
-      },
-      "chg": {
-       "cell": "y.op.times"
-      },
-      "means": {
-       "text": "What is left after running costs."
-      }
-     }
-    },
-    {
-     "good": "up",
-     "cells": {
-      "name": {
-       "text": "Operating margin"
-      },
-      "now": {
-       "cell": "y.opm.now"
-      },
-      "then": {
+      "opm": {
        "cell": "y.opm.then"
       },
-      "chg": {
-       "cell": "y.opm.chg"
-      },
-      "means": {
-       "text": "Operating profit as a share of sales."
-      }
-     }
-    },
-    {
-     "good": "up",
-     "cells": {
-      "name": {
-       "text": "Net profit"
-      },
-      "now": {
-       "cell": "y.np.now"
-      },
-      "then": {
+      "np": {
        "cell": "y.np.then"
       },
-      "chg": {
-       "cell": "y.np.times"
-      },
-      "means": {
-       "text": "What is left for shareholders."
+      "debt": {
+       "cell": "y.debt.then"
       }
      }
     },
     {
-     "good": "down",
+     "good": "none",
      "cells": {
-      "name": {
-       "text": "Borrowings"
+      "year": {
+       "text": "FY22"
       },
-      "now": {
+      "rev": {
+       "cell": "y.rev.y1"
+      },
+      "opm": {
+       "cell": "y.opm.y1"
+      },
+      "np": {
+       "cell": "y.np.y1"
+      },
+      "debt": {
+       "cell": "y.debt.y1"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "year": {
+       "text": "FY23"
+      },
+      "rev": {
+       "cell": "y.rev.y2"
+      },
+      "opm": {
+       "cell": "y.opm.y2"
+      },
+      "np": {
+       "cell": "y.np.y2"
+      },
+      "debt": {
+       "cell": "y.debt.y2"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "year": {
+       "text": "FY24"
+      },
+      "rev": {
+       "cell": "y.rev.y3"
+      },
+      "opm": {
+       "cell": "y.opm.y3"
+      },
+      "np": {
+       "cell": "y.np.y3"
+      },
+      "debt": {
+       "cell": "y.debt.y3"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "year": {
+       "text": "FY25"
+      },
+      "rev": {
+       "cell": "y.rev.y4"
+      },
+      "opm": {
+       "cell": "y.opm.y4"
+      },
+      "np": {
+       "cell": "y.np.y4"
+      },
+      "debt": {
+       "cell": "y.debt.y4"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "year": {
+       "text": "FY26"
+      },
+      "rev": {
+       "cell": "y.rev.now"
+      },
+      "opm": {
+       "cell": "y.opm.now"
+      },
+      "np": {
+       "cell": "y.np.now"
+      },
+      "debt": {
        "cell": "y.debt.now"
-      },
-      "then": {
-       "cell": "y.debt.then"
-      },
-      "chg": {
-       "cell": "y.debt.times"
-      },
-      "means": {
-       "text": "What it owes to lenders."
       }
      }
     }
@@ -650,11 +938,8 @@
      "about": "pace"
     },
     {
-     "claim": "Promoters hold the largest part of the company, {own.promoters}.",
-     "about": "owners"
-    },
-    {
      "claim": "In the Sep 2026 quarter its net profit rose {q.np.by} on a year earlier.",
+     "meaning": "Higher operating profit added the most: {q.op.effby} of the {q.pbt.effby} rise in profit before tax.",
      "about": "quarter"
     }
    ]
@@ -665,25 +950,19 @@
     "title": "What got stronger",
     "points": [
      "Sales grew from FY21 to FY26. They rose in every one of the {y.n.steps} years, to {y.rev.times} the FY21 figure.",
-     "It keeps more of each rupee of sales. Operating profit rose {y.op.by} while sales rose {y.rev.by}, FY21 to FY26.",
+     "Its operating margin is higher. Operating profit rose {y.op.by} while sales rose {y.rev.by}, FY21 to FY26.",
      "Profit grew faster than sales. Net profit rose {y.np.by} and sales rose {y.rev.by}, FY21 to FY26."
     ]
    },
    "right": {
     "title": "What got weaker",
-    "points": [
-     "It owes more. Borrowings were {y.debt.now} in FY26 and {y.debt.then} in FY21, against an operating profit of {y.op.now} in FY26."
-    ]
+    "points": [],
+    "emptyWhy": "Nothing stood out here in the years and the quarter FinLit holds."
    }
   },
   {
    "kind": "sources",
    "items": [
-    {
-     "id": "s1",
-     "name": "FinLit company report, shareholding, Titan Company",
-     "link": "/stocks/TITAN#ownership"
-    },
     {
      "id": "s2",
      "name": "FinLit company report, yearly results, Titan Company, FY21 to FY26",

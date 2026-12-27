@@ -37,30 +37,42 @@ const sse = (ev, data) => `event: ${ev}\ndata: ${JSON.stringify(data)}\n\n`;
 fs.mkdirSync(OUT, { recursive: true });
 const failures = [], views = [];
 const browser = await chromium.launch();
+// one browser, one context per width and theme for the whole run (each serves the document being drawn), a fresh page per view: every check kept
+const ctxs = new Map();
+let current = null;
+async function contextFor(width, theme) {
+  const key = `${width}-${theme}`;
+  if (ctxs.has(key)) return ctxs.get(key);
+  const ctx = await browser.newContext({ viewport: { width, height: width < 600 ? 844 : 900 }, deviceScaleFactor: SCALE });
+  await ctx.addInitScript((t) => { try { localStorage.setItem("finlit-theme", t); localStorage.setItem("finlit-cookies", "declined"); } catch { /* private mode */ } }, theme);
+  await ctx.route("**/api/**", async (route) => {
+    const u = new URL(route.request().url());
+    if (u.pathname === "/api/ask" && route.request().method() === "POST")
+      return route.fulfill({ status: 200, headers: { "content-type": "text/event-stream" },
+        body: sse("meta", { limit: 500, used: 1, left: 499 }) + sse("text", { text: docText(current.checked) }) + sse("done", { disclaimer: "", sources: [], doc: current.doc, engine: "card" }) });
+    if (u.pathname === "/api/auth/me") return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(ME) });
+    return route.fulfill({ status: 404, contentType: "application/json", body: '{"detail":"not in the drawn check"}' });
+  });
+  ctxs.set(key, ctx);
+  return ctx;
+}
 try {
   for (const [name, doc] of Object.entries(docs)) {
     if (only && !only.includes(name)) continue;
     const checked = checkDoc(doc);
     if (!checked.doc) { failures.push({ view: name, why: ["the document fails the contract: " + checked.dropped.join("; ")] }); continue; }
-    if (checked.dropped.length) failures.push({ view: name, why: checked.dropped.map((d) => "block left out: " + d) });
+    // a block left out is a failure of every view of the document: the member doesn't see what was asked
+    const lost = checked.dropped.map((d) => "block left out: " + d);
+    current = { doc, checked: checked.doc };
     const question = `Drawn check: ${name}`;
     for (const width of [390, 1280]) for (const theme of ["light", "dark"]) {
       const tag = `${name}-${width}-${theme}`;
-      const ctx = await browser.newContext({ viewport: { width, height: width < 600 ? 844 : 900 }, deviceScaleFactor: SCALE });
-      await ctx.addInitScript((t) => { try { localStorage.setItem("finlit-theme", t); localStorage.setItem("finlit-cookies", "declined"); } catch { /* private mode */ } }, theme);
-      await ctx.route("**/api/**", async (route) => {
-        const u = new URL(route.request().url());
-        if (u.pathname === "/api/ask" && route.request().method() === "POST")
-          return route.fulfill({ status: 200, headers: { "content-type": "text/event-stream" },
-            body: sse("meta", { limit: 500, used: 1, left: 499 }) + sse("text", { text: docText(checked.doc) }) + sse("done", { disclaimer: "", sources: [], doc, engine: "card" }) });
-        if (u.pathname === "/api/auth/me") return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(ME) });
-        return route.fulfill({ status: 404, contentType: "application/json", body: '{"detail":"not in the drawn check"}' });
-      });
+      const ctx = await contextFor(width, theme);
       const p = await ctx.newPage();
       const errs = [];
       p.on("pageerror", (e) => errs.push(String(e).slice(0, 160)));
       await p.goto(base + "/", { waitUntil: "domcontentloaded", timeout: 60000 });
-      await p.waitForTimeout(2000);
+      await p.locator('button:has-text("AI")').first().waitFor({ timeout: 20000 });
       const gotIt = p.locator('button:has-text("Got it")');
       if (await gotIt.count()) await gotIt.first().click().catch(() => {});
       await p.locator('button:has-text("AI")').first().click();
@@ -68,7 +80,7 @@ try {
       await box.fill(question);
       await box.press("Enter");
       await p.locator(".ans-doc").last().waitFor({ timeout: 15000 }).catch(() => {});
-      await p.waitForTimeout(600);
+      await p.waitForTimeout(250);
       const why = await p.evaluate(() => {
         const out = [];
         const doc = [...document.querySelectorAll(".ans-doc")].pop();
@@ -93,9 +105,9 @@ try {
         const figures = doc.querySelectorAll(".ans-fig").length;
         const foot = doc.querySelector(".ans-src");
         if (figures && !foot) out.push("a figure with no source: the answer shows no sources");
-        for (const li of doc.querySelectorAll(".ans-src li")) if (!li.querySelector("a[href]")) out.push(`a source that is not a link: "${li.textContent.trim().slice(0, 60)}"`);
+        for (const li of doc.querySelectorAll(".ans-src li:not(.ans-more)")) if (!li.querySelector("a[href]")) out.push(`a source that is not a link: "${li.textContent.trim().slice(0, 60)}"`);
         for (const c of doc.querySelectorAll(".ans-chart")) {
-          if (!c.querySelector(".ans-cap .ans-cn")) out.push(`a figure with no source: chart "${c.querySelector("figcaption")?.textContent}"`);
+          if (!c.querySelector("figcaption .ans-cn")) out.push(`a figure with no source: chart "${c.querySelector("figcaption")?.textContent}"`);
           const box = c.querySelector("svg").getBoundingClientRect();
           const labels = [...c.querySelectorAll("svg text")].map((t) => ({ t: t.textContent, r: t.getBoundingClientRect() }));
           for (const l of labels) if (l.r.left < box.left - 1 || l.r.right > box.right + 1) out.push(`cut word: chart label "${l.t}" runs past the chart`);
@@ -105,6 +117,18 @@ try {
           }
         }
         // a figure broken across lines ("₹1,00,696" / "crore")
+        // no single word split across two lines anywhere in the answer ("percenta" / "ge points")
+        const walker = document.createTreeWalker(doc, NodeFilter.SHOW_TEXT);
+        for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+          const el = n.parentElement;
+          if (!el || el.closest("svg, .ans-sr") || getComputedStyle(el).display === "none") continue;
+          for (const m of n.textContent.matchAll(/[^\s\u00a0]+/g)) {
+            if (m[0].length < 2) continue;
+            const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+            const rects = [...r.getClientRects()].filter((x) => x.width > 0);
+            if (rects.length > 1 && Math.abs(rects[0].top - rects[rects.length - 1].top) > 4 && !/[-\u2011–—/]/.test(m[0])) out.push(`cut word: "${m[0]}" splits across two lines`);
+          }
+        }
         // (a figure of words, "loss wider by ₹434 crore", may wrap between its words; a bare figure, "₹11,884 crore" or "+6.2%", never)
         for (const f of doc.querySelectorAll(".ans-fig")) {
           const t = f.textContent.replace(/\s+/g, " ").trim();
@@ -120,6 +144,13 @@ try {
         const panel = doc.closest('section[aria-label="FinLit AI assistant"]'), bub = doc.closest(".bub");
         if (panel && bub && !panel.classList.contains("full") && panel.getBoundingClientRect().width < 600 && bub.getBoundingClientRect().width < panel.getBoundingClientRect().width - 30)
           out.push(`the answer uses ${Math.round(bub.getBoundingClientRect().width)} of ${Math.round(panel.getBoundingClientRect().width)} px`);
+        // one table block, one table: the phone's label-above drawing replaces the table, never stands beside it
+        for (const w of doc.querySelectorAll(".ans-tblw")) { const shown = [...w.querySelectorAll(":scope > table")].filter((t) => getComputedStyle(t).display !== "none"); if (shown.length !== 1) out.push(`a table block shows ${shown.length} tables: "${w.querySelector("figcaption")?.textContent || ""}"`); }
+        // two cells' words never run together ("last 12 monthsThe share price…"): words columns under a row each on a line of their own
+        for (const td of doc.querySelectorAll(".ans-mrow td, .ans-mrow2 td")) {
+          const parts = [...td.querySelectorAll(":scope > .ans-under")];
+          for (let k = 1; k < parts.length; k++) if (parts[k].getBoundingClientRect().top < parts[k - 1].getBoundingClientRect().bottom - 1) out.push(`two cells' words run together: "${td.textContent.trim().slice(0, 50)}"`);
+        }
         // a table of figures stays a table at every width: its figures beside the row's name, never stacked under it
         for (const tr of doc.querySelectorAll(".ans-tbl:not(.txt) tbody tr:not(.ans-mrow)")) {
           const name = tr.querySelector("th")?.getBoundingClientRect();
@@ -128,6 +159,7 @@ try {
         return out;
       });
       if (errs.length) why.push(...errs.map((e) => "page error: " + e));
+      why.push(...lost);
       // the whole answer, tall: free the panel's height and shoot the answer bubble (the launch note, which comes up late, put away first)
       if (why.length || SHOTS) {
         const later = p.locator('button:has-text("Got it")');
@@ -146,7 +178,7 @@ try {
       }
       views.push({ view: tag, ok: !why.length });
       if (why.length) failures.push({ view: tag, why: [...new Set(why)].slice(0, 12) });
-      await ctx.close();
+      await p.close();
     }
   }
 } finally {

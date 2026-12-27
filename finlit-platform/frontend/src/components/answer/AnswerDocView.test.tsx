@@ -83,7 +83,7 @@ describe("the drawn answer", () => {
   });
   it("with short forms a phone keeps three figures, the earlier period only while the row fits", () => {
     const { container } = draw(HDFC);
-    const heads = [...container.querySelectorAll(".ans-tbl thead th")].map((h) => `${h.textContent}:${h.className}`);
+    const heads = [...container.querySelectorAll(".ans-tbl:not(.ans-measures) thead th")].map((h) => `${h.textContent}:${h.className}`);
     expect(heads).toEqual(["₹ crore:", "Sep 2026:n", "Sep 2025:n fit-optional", "Change:n", "What it means:m"]);   // the earlier period only while it fits
   });
   it("two sides: a short side's reason as a quiet line, not a bullet", () => {
@@ -92,13 +92,13 @@ describe("the drawn answer", () => {
     expect(empty?.closest("li")).toBeNull();
     expect(empty?.textContent?.length).toBeGreaterThan(10);
   });
-  it("a chart: its gaps stay gaps, the latest is marked with its value, its source number and note under it", () => {
+  it("a chart: its gaps stay gaps, the latest is marked with its value, its source number beside its title, its note under it", () => {
     const { container } = draw(IDEA);
     const chart = container.querySelector(".ans-chart")!;
     const c = (IDEA.blocks.find((b) => b.kind === "chart") as { series: { values: (number | null)[] }[]; note?: string });
     expect(chart.querySelectorAll(".ans-bar").length).toBe(c.series[0].values.filter((v) => v != null).length);
     expect(chart.querySelectorAll(".ans-bar.on").length).toBe((c as { marks?: number[] }).marks?.length ?? 1);
-    expect(chart.querySelector(".ans-cap .ans-cn")?.textContent).toBe("1");
+    expect(chart.querySelector("figcaption .ans-cn")?.textContent).toBe("1");
     if (c.note) expect(chart.textContent).toContain(c.note.slice(0, 30));
   });
 });
@@ -106,7 +106,7 @@ describe("the drawn answer", () => {
 describe("the newer blocks", () => {
   it("a results table: the ₹ crore short form under the unit in the head; the change coloured by the row's good", () => {
     const { container } = draw(MARUTI);
-    const heads = [...container.querySelectorAll(".ans-tbl thead th")].map((h) => h.textContent);
+    const heads = [...container.querySelectorAll(".ans-tbl:not(.ans-measures) thead th")].map((h) => h.textContent);
     expect(heads[0]).toBe("₹ crore");
     const np = [...container.querySelectorAll(".ans-tbl tbody tr:not(.ans-mrow)")].find((r) => r.querySelector("th")?.textContent === "Net profit")!;
     expect([...np.querySelectorAll("td.n")].map((c) => c.textContent)).toEqual(["2,466", "3,349", "−26.4%"]);
@@ -147,6 +147,40 @@ describe("the newer blocks", () => {
       expect(ends).toContain(`${vals[0].toFixed(1)}%`);
     }
     expect([...container.querySelectorAll(".ans-chart .ans-legend li")].map((l) => l.textContent)).toEqual(c.series.map((s) => s.name));
+  });
+});
+
+describe("this round's points", () => {
+  it("a long source list shows its first three and 'All N sources', which opens the rest", () => {
+    const { container } = draw(CMP3);
+    const n = (CMP3.blocks.find((b) => b.kind === "sources") as { items: unknown[] }).items.length;
+    const foot = container.querySelector(".ans-src") as HTMLElement;
+    expect(foot.querySelectorAll("li:not(.ans-more)").length).toBe(3);
+    fireEvent.click(within(foot).getByRole("button", { name: `All ${n} sources` }));
+    expect(foot.querySelectorAll("li:not(.ans-more) a").length).toBe(n);
+  });
+  it("a hyphenated word keeps the font's own hyphen, kept whole by CSS", () => {
+    const { container } = draw(CMP2);
+    expect(container.textContent).not.toContain("\u2011");
+    expect([...container.querySelectorAll(".nobr")].some((s) => /^one-off/.test(s.textContent!))).toBe(true);
+  });
+  it("the chart's unit sits in its title line, with its source number beside it", () => {
+    const { container } = draw(HDFC);
+    const cap = container.querySelector(".ans-chart figcaption")!;
+    expect(cap.querySelector(".ans-unit")?.textContent).toBe(" · ₹ crore");
+    expect(cap.querySelector(".ans-cn")).not.toBeNull();
+  });
+  it("the bridge: label and amount first, the bar after them (under them on a phone)", () => {
+    const { container } = draw(MARUTI);
+    const row = container.querySelector(".ans-br")!;
+    expect([...row.children].map((c) => c.className)).toEqual(["ans-br-name", "ans-br-v", "ans-br-track"]);
+  });
+  it("two words columns under a row each stand on their own line", () => {
+    const d = { ...CMP2, blocks: CMP2.blocks.map((b) => (b.kind === "table" ? { ...b, columns: [...(b as { columns: object[] }).columns, { key: "note", label: "Note", type: "text", priority: 4 }],
+      rows: (b as { rows: { cells: object }[] }).rows.map((r) => ({ ...r, cells: { ...r.cells, note: { text: "last 12 months" } } })) } : b)) };
+    const { container } = draw(d);
+    const under = container.querySelector(".ans-mrow td, .ans-mrow2 td")!;
+    expect(under.querySelectorAll(":scope > .ans-under").length).toBe(2);
   });
 });
 

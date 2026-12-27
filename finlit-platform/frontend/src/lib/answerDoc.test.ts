@@ -116,6 +116,9 @@ describe("words and links", () => {
     const c = checkDoc(doc(V));
     expect([...c.doc!.sources.values()].map((s) => [s.n, s.link])).toEqual([[1, "/stocks/X"], [2, "/glossary/pe"]]);
   });
+  it("a date written 2026-09-25 inside words reads as one", () => {
+    expect(tidy("Credit Rating, filed with the exchange, 2026-09-25")).toBe("Credit Rating, filed with the exchange, 25 Sep 2026");
+  });
   it("a watch date as a date", () => {
     expect(dateText("2027-01-16")).toBe("16 Jan 2027");
     expect(dateText("mid-January 2027")).toBe("mid-January 2027");

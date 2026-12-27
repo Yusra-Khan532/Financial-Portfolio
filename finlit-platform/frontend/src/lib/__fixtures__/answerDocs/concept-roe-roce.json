@@ -1,0 +1,125 @@
+{
+ "v": 1,
+ "type": "concept",
+ "subject": {
+  "kind": "concept",
+  "id": "return-on-equity-roe-return-on-capital-employed-roce",
+  "name": "ROE and ROCE"
+ },
+ "private": false,
+ "cells": {},
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "ROE: profit after tax divided by average shareholders' equity; it measures profit generated from owners' funds. ROCE: EBIT divided by capital employed; it measures operating return on long-term capital."
+  },
+  {
+   "kind": "table",
+   "title": "ROE and ROCE, side by side",
+   "columns": [
+    {
+     "key": "name",
+     "label": "",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "a",
+     "label": "ROE",
+     "type": "text",
+     "priority": 2
+    },
+    {
+     "key": "b",
+     "label": "ROCE",
+     "type": "text",
+     "priority": 3
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "What it is"
+      },
+      "a": {
+       "text": "Profit after tax divided by average shareholders' equity; it measures profit generated from owners' funds."
+      },
+      "b": {
+       "text": "EBIT divided by capital employed; it measures operating return on long-term capital."
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Worked out as"
+      },
+      "a": {
+       "text": "ROE % = Net profit ÷ Average shareholders' equity, as a percentage"
+      },
+      "b": {
+       "text": "ROCE % = EBIT ÷ (Shareholders' equity + Debt), as a percentage"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Why it matters"
+      },
+      "a": {
+       "text": "It shows whether owners' money is being used well; a business that earns more on each rupee can grow without asking for more."
+      },
+      "b": {
+       "text": "Unlike ROE, it cannot be boosted by borrowing, so it is a fairer test of the business itself."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "definition",
+   "term": "Return on equity (ROE)",
+   "text": "ROE, worked through once.",
+   "source": "s1",
+   "example": "Net profit for the year: ₹120 Cr. Shareholders' equity: ₹900 Cr at the start of the year, ₹1,100 Cr at the end. Average equity: (₹900 Cr + ₹1,100 Cr) ÷ 2 = ₹1,000 Cr. ROE by the formula: ₹120 Cr ÷ ₹1,000 Cr × 100 = 12.0%."
+  },
+  {
+   "kind": "definition",
+   "term": "Return on capital employed (ROCE)",
+   "text": "ROCE, worked through once.",
+   "source": "s2",
+   "example": "Profit before interest and tax (EBIT): ₹300 Cr. Shareholders' equity ₹1,200 Cr and debt ₹300 Cr: ₹1,500 Cr together. ROCE by the formula: ₹300 Cr ÷ ₹1,500 Cr × 100 = 20.0%."
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit Glossary: Return on equity (ROE)",
+     "link": "/glossary#return-on-equity-roe"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit Glossary: Return on capital employed (ROCE)",
+     "link": "/glossary#return-on-capital-employed-roce"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What is ROE?"
+    },
+    {
+     "text": "What is ROCE?"
+    }
+   ]
+  }
+ ]
+}
