@@ -3853,7 +3853,21 @@ def _bare_card(lines: Sequence[str], reads: Sequence[Tuple[str, Dict[str, Any], 
 async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol: Optional[str] = None,
                    reads: Sequence[Tuple[str, Dict[str, Any], Any]] = (), intro: str = DATA_INTRO, seconds: float = FALLBACK_SECONDS,
                    read_more: bool = True) -> Dict[str, Any]:
-    """Rungs 3 and 4: an answer without any model. {"text", "rung" ("data" | "have"), "calls", "tools", "pages"}. Never raises, never empty."""
+    """Rungs 3 and 4: an answer without any model. {"text", "rung" ("data" | "have"), "calls", "tools", "pages"}. Never raises, never empty.
+    A general question the rungs did not answer (the honest reply, or Learn lines from other pages) is explained from its one Learn page and
+    the Glossary (ask/general.py, OWN-AI, 26 Dec 2026), behind ASK_EXPLAIN, for a question naming no company."""
+    res = await _rungs(gw, question, named=named, symbol=symbol, reads=reads, intro=intro, seconds=seconds, read_more=read_more)
+    from . import explain, general
+    until = time.monotonic() + general.SECONDS
+    who = [x for x in [*named, *([symbol] if symbol else [])] if x]
+    if who or not explain.on():
+        return res
+    return await general.instead(gw, question, res, until)
+
+
+async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: Optional[str] = None,
+                 reads: Sequence[Tuple[str, Dict[str, Any], Any]] = (), intro: str = DATA_INTRO, seconds: float = FALLBACK_SECONDS,
+                 read_more: bool = True) -> Dict[str, Any]:
     until = time.monotonic() + seconds
     who = [x for x in [*named, *([symbol] if symbol else [])] if x]
     hidden: Optional[Dict[str, Any]] = None       # OWN-AI: the data answer the on-topic guard held back (its score and Learn links)
