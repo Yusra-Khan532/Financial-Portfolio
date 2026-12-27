@@ -483,7 +483,10 @@ def is_decision(question: str, name: Optional[str] = None) -> bool:
         return False
     # class (c) of the coordinator's unseen 40: a company's own fact, proven by form, is not overruled by the learned reader unless a sign stands;
     # nor is an open overview of a company ("Tell me about Zomato"), whose only content is the name, which must never tip the reader
-    learned = not ((decisionread.described_fact(n) or open_overview(n, name)) and not signs(q))
+    overview = open_overview(n, name)
+    if overview and not _signs_beside(n, name):
+        return False                         # a real name and nothing else: no reader is asked about the words of a name
+    learned = not (decisionread.described_fact(n) and not signs(q))
     return advice_intent(q) is not None or decision_kind(q) is not None or decisionread.is_decision(n, learned=learned)
 
 
@@ -498,10 +501,10 @@ def writer_may_answer(question: str, kinds: Sequence[str], name: Optional[str] =
         return False
     if not overview and not (set(kinds or ()) & DESCRIBING_KINDS) and not _FINANCE_WORD.search(q):
         return False
+    if overview:                             # a real name and nothing else: the words of its name are never acts or signs ("Bajaj Holdings & Investment")
+        return not _signs_beside(question, name) and not is_decision(question, name)
     if is_decision(question, name) or signs(_plain_q(neutral(question))):
         return False
-    if overview:
-        return True                          # a real name and nothing else: the words of its name are never acts ("Bajaj Holdings & Investment")
     t = _NOT_ACT.sub(" ", _RULE_VERB.sub(" ", q))
     act = _STRONG_ACT.search(t) or _WEAK_ACT.search(t)
     if act and _THIRD.search(t[:act.start()]):
@@ -558,11 +561,27 @@ def is_name(text: str, name: Optional[str] = None) -> bool:
     return " " not in t and len(t) >= 3 and t.upper() in symbols
 
 
-def open_overview(question: str, name: Optional[str] = None) -> bool:
-    """Whether a question asks an open overview of a real name, by its form: the words beside the form are wholly a name (is_name). Pure, given
-    the loaded index: tested."""
+def overview_name(question: str, name: Optional[str] = None) -> Optional[str]:
+    """The name an open overview asks about (the words beside the form, when they are wholly a name: is_name), or None. Pure, given the loaded
+    index: tested."""
     m = _OPEN_ABOUT.match(_plain_q(question).lower())
-    return bool(m) and is_name(next(g for g in m.groups() if g), name)
+    said = next((g for g in m.groups() if g), None) if m else None
+    return said if said and is_name(said, name) else None
+
+
+def open_overview(question: str, name: Optional[str] = None) -> bool:
+    """Whether a question asks an open overview of a real name, by its form. Pure, given the loaded index: tested."""
+    return overview_name(question, name) is not None
+
+
+def _signs_beside(question: str, name: Optional[str] = None) -> list:
+    """The signs of a question, with an open overview's name taken out first: the words of a name are never signs ("Worth Investment &
+    Trading Co", "Future Supply Chain Solutions")."""
+    said = overview_name(question, name)
+    q = _plain_q(question)
+    if said:
+        q = re.sub(re.escape(said), "the company", q, count=1, flags=re.I)
+    return signs(q)
 
 
 def slot_limit(question: str, kinds: Sequence[str], name: Optional[str] = None) -> Optional[str]:

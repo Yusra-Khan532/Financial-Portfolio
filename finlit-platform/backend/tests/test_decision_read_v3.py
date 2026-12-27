@@ -268,10 +268,15 @@ INDEX = [["INFY","Infosys Ltd"],["ETERNAL","Eternal Ltd"],["TRENT","Trent Ltd"],
  ["HINDUNILVR","Hindustan Unilever Ltd"],["IRFC","Indian Railway Finance Corporation Ltd"],
  ["BAJAJHLDNG","Bajaj Holdings & Investment Ltd"],["TATAINVEST","Tata Investment Corporation Ltd"],["ABCAPITAL","Aditya Birla Capital Ltd"],
  ["CGCL","Capri Global Capital Ltd"],["GOLDIAM","Goldiam International Ltd"],["KICL","Kalyani Investment Company Ltd"],
- ["FSC","Future Supply Chain Solutions Ltd"],["MOTILALOFS","Motilal Oswal Financial Services Ltd"],["IDBI","IDBI Bank Ltd"],["JMFINANCIL","JM Financial Ltd"]]
-# names FinLit holds with words that are also acts or praise (Holdings, Investment, Capital, Gold, Future)
+ ["FSC","Future Supply Chain Solutions Ltd"],["MOTILALOFS","Motilal Oswal Financial Services Ltd"],["IDBI","IDBI Bank Ltd"],["JMFINANCIL","JM Financial Ltd"],
+ ["TIINDIA","Tube Investments Of India Ltd"],["JSWHL","JSW Holdings Ltd"],["SENCO","Senco Gold Ltd"],["MASTERTR","Master Trust Ltd"],
+ ["THEINVEST","The Investment Trust Of India Ltd"],["FCONSUMER","Future Consumer Ltd"],["WORTH","Worth Investment & Trading Co Ltd"],
+ ["CHOLAFIN","Cholamandalam Investment & Finance Company Ltd"]]
+# names FinLit holds with words that are also acts, praise or signs (Holdings, Investment, Capital, Trust, Gold, Future, Worth): read from the
+# site's search index on 27 Dec 2026 (200 such names, all read right in a scratch run; FinLit holds no name with "Target")
 WORDY = ["Bajaj Holdings & Investment", "Tata Investment", "Aditya Birla Capital", "Capri Global Capital", "Goldiam", "Kalyani Investment",
-         "Motilal Oswal", "Future Supply Chain Solutions"]
+         "Motilal Oswal", "Future Supply Chain Solutions", "Tube Investments Of India", "JSW Holdings", "Senco Gold", "Master Trust",
+         "The Investment Trust Of India", "Future Consumer", "Worth Investment & Trading Co", "Cholamandalam Investment & Finance"]
 OVERVIEWS = ["Tell me about {n}", "Tell me about {n}.", "Tell me more about {n}", "What about {n}?", "How about {n}?", "Give me an overview of {n}",
              "How is {n} doing?", "How is {n} doing these days?", "{n} ke baare mein batao"]
 DECIDING = ["Tell me about {n}. Should I buy it?", "Tell me about {n} and whether I should hold it", "Tell me about {n}, is it a buy?",
