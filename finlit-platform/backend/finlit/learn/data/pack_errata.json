@@ -904,5 +904,11 @@
   "old": "<td>₹772 Cr, −1.7%</td><td>₹46.2 Cr, +1.8%</td>",
   "new": "<td>₹772 Cr, −1.7%</td><td>₹47.9 Cr, +2.8%</td>",
   "why": "Jupiter Wagons' Jul-Sep 2026 profit was printed as Rs 46.2 Cr (+1.8%), a figure no source FinLit can read gives: its results filing of 13 Nov 2026 is listed but its text is not readable in FinLit's store. FinLit's stored results give Rs 47.9 Cr against Rs 46.6 Cr a year earlier (+2.8%), the figure the Railway Wagons report uses, so the page gives the same."
+ },
+ {
+  "doc": "A-B-capital-goods--industrial-manufacturing--railway-wagons|quick",
+  "old": "<td>₹111 Cr, +74%</td>",
+  "new": "<td>₹111 Cr, +72%</td>",
+  "why": "Texmaco Rail & Engineering's Jul-Sep 2026 profit growth was printed as +74%; FinLit's stored consolidated results (batch financials, read 27 Dec 2026) give net profit of Rs 111.33 Cr against Rs 64.63 Cr a year earlier, +72.3%. Its revenue, Rs 868 Cr (-31%), and profit, Rs 111 Cr, match and stay."
  }
 ]

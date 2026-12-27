@@ -95,3 +95,4 @@ def test_the_road_assets_page_gives_highway_infrastructures_jul_sep():
 def test_railway_wagons_page_gives_jupiters_profit_as_finlits_results_do():
     q = _text("A-B-capital-goods--industrial-manufacturing--railway-wagons", "quick")
     assert "<td>₹47.9 Cr, +2.8%</td>" in q and "46.2" not in q
+    assert "<td>₹111 Cr, +72%</td>" in q and "+74%" not in q          # Texmaco: stored 111.33 against 64.63
