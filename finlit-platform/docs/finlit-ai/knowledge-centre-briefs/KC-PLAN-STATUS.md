@@ -95,3 +95,5 @@ The owner's pause came first, so none of these has gone out:
 ## After the pause (09:33 UTC)
 
 KC-2 reported five more full runs, which make 13 for KC-2. Its open questions are unchanged: the dea.gov.in ruling (the coordinator ruled at 08:49 that a 503 is a fault, and the two papers may be asked for once more tomorrow), the 6% safe rate, the go-ahead for the five light pages, the heavier pages, the 24 Dec browser-style requests and K117's synonyms. It has not been answered, because the coordinator asked that no lane be written to during the pause.
+
+#2720 was merged at 18:22 UTC on 27 Dec, during the pause. This session no longer watches it. Nothing was done here.
