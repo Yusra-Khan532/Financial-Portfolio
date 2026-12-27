@@ -28,8 +28,30 @@ _FIG = re.compile(r"[" + D.RUPEE + r"]?\d[\d,.]*\s?(?:%|crore|lakh|bn|billion|mi
 _HOST = re.compile(r"^(?:https?://)?(?:www\.)?finlitventures\.com", re.I)
 
 
+_BOLD_ASK = re.compile(r"^\*\*([^*]{1,300}?)\*\*\s*")
+
+
+def _plain(piece: Dict[str, Any]) -> str:
+    """A piece's words without the page's own question in front of them ("**How does X work?** X is …": the question is the heading)."""
+    text = " ".join(str(piece.get("text") or "").split())
+    m = _BOLD_ASK.match(text)
+    if m and m.group(1).strip().endswith("?"):
+        text = text[m.end():]
+    ask = _heading(piece.get("source") or "")
+    if ask.endswith("?") and text.startswith(ask):
+        text = text[len(ask):].lstrip()
+    return text.replace("**", "")
+
+
+_CITE_LINE = re.compile(r"^Sources?:|^[A-Z][^.;:]{0,80}(?:, [^.;:,]{1,80}){1,4}, (?:19|20)\d{2}\.?$")
+_VERB = re.compile(r"\b(?:is|are|was|were|has|have|had|meets|meet|comes|come|lists|grew|fell|rose|made|says|said|holds|gives|takes|pays)\b")
+
+
 def _sentences(text: str) -> List[str]:
-    return [s.strip() for s in _SENT.split(" ".join(str(text or "").split())) if s.strip()]
+    """The sentences that say something: a page's citation line ("Sources: …", "US Federal Reserve, FOMC, 2027.") is its source, already
+    listed, and no sentence of the answer."""
+    out = [s.strip() for s in _SENT.split(" ".join(str(text or "").split())) if s.strip()]
+    return [s for s in out if not (_CITE_LINE.search(s) and (s.startswith("Source") or not _VERB.search(s)))]
 
 
 def _heading(source: str) -> str:
@@ -138,7 +160,7 @@ class _Made:
 
 def _line_one(lead: Dict[str, Any]) -> Tuple[str, List[str]]:
     """(line one, the lead's other sentences): its first sentence, joined by the next while within LINE_ONE words."""
-    ss = _sentences(lead.get("text") or "")
+    ss = _sentences(_plain(lead))
     if not ss or len(ss[0].split()) > LINE_ONE:
         return "", ss
     line, rest = ss[0], ss[1:]
@@ -219,7 +241,7 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
         if not s:
             continue
         date = str(p.get("date") or "")
-        ss = made.fresh(_sentences(p["text"]))
+        ss = made.fresh(_sentences(_plain(p)))
         if not ss:
             continue
         ff = [x for x in ss if re.search(r"\bdivided by\b|=|÷|×", x)] if p.get("kind") == "formula" else []
@@ -230,15 +252,22 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
             block["formula"] = made.named(formula, s, date)
         if D.words_in(block["text"], made.cells) + D.words_in(block.get("formula", ""), made.cells) <= 120:
             blocks.append(block)
-    if look is not None:
-        t = _table(look, made, made.source(look) or "")
-        blocks += [t] if t else []
+    table = _table(look, made, made.source(look) or "") if look is not None else None
+    placed = table is None
     for p in others:
         if p is look or p in defs[:1]:
             continue
         s = made.source(p)
-        b = _read(p, made.fresh(_sentences(p["text"])), made, s) if s else None
+        same = table is not None and s is not None and s == made.source(look)
+        if same and not placed:                                  # the section's table, then its words under the same heading
+            blocks.append(table)
+            placed = True
+        b = _read(p, made.fresh(_sentences(_plain(p))), made, s) if s else None
+        if b and same and b["kind"] == "howtoread":
+            b.pop("title", None)
         blocks += [b] if b else []
+    if not placed:
+        blocks.append(table)
     if made.cells:                                               # the figures' dates, said once: every document with figures has its scope
         dates = sorted({str(p.get("date")) for p in pieces if p.get("date")}, key=_day)
         learn = all(str(x["name"]).startswith("FinLit Learn:") for x in made.sources)

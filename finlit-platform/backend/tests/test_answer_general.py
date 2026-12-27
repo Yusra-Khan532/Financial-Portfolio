@@ -137,3 +137,25 @@ def test_a_table_without_its_date_or_about_something_else_is_left_out():
     for t in (undated, other):
         doc = G.general(Q, [LEAD, t, GLANCE], ASKS)
         assert "table" not in _kinds(doc) and "Banks" not in D.to_text(doc)
+
+
+def test_the_page_s_own_question_in_front_of_its_answer_is_its_heading_not_line_one():
+    bold = dict(LEAD, text="**" + Q + "** " + LEAD["text"])
+    doc = G.general(Q, [bold, GLANCE], ASKS)
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == "If yields fall 1%, a bond with a duration of 7 years gains about 7%."
+    assert "**" not in D.to_text(doc)
+
+
+def test_a_page_s_citation_line_is_its_source_not_a_sentence_of_the_answer():
+    cited = dict(GLANCE, text="Longer bonds move more. Sources: RBI and SEBI. Reserve Bank of India, Handbook of Statistics, 2026. Higher coupons "
+                 "move less.")
+    text = D.to_text(G.general(Q, [LEAD, cited], ASKS))
+    assert "Sources: RBI" not in text and "Handbook of Statistics" not in text and "Higher coupons move less" in text
+
+
+def test_a_section_s_table_comes_first_and_its_words_follow_under_the_same_heading():
+    table = _p("context", "table", "Duration in practice", "Duration in practice", "practice", rows=_rows(3))
+    words = _p("context", "fact", "Each row is a bond priced at par. A longer duration means a larger move.", "Duration in practice", "practice")
+    doc = G.general(Q, [LEAD, table, words], ASKS)
+    i = _kinds(doc).index("table")
+    assert doc["blocks"][i + 1]["kind"] in ("points", "howtoread") and doc["blocks"][i + 1].get("title") in (None, "Duration in practice")
