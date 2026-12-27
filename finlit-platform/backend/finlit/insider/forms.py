@@ -194,6 +194,8 @@ _MODE = (
     (re.compile(r"encumbrance|pledge", re.I), "encumbrance"),
     (re.compile(r"transmission", re.I), "transmission"),
 )
+HOWS = tuple(dict.fromkeys([k for _, k in _HOW] + ["other"]))       # the kinds a row's "how" takes (the route's filter checks against them)
+MODES = tuple(dict.fromkeys(k for _, k in _MODE))                   # the modes a row's "mode" takes
 _CATEGORY = (
     (re.compile(r"promoter\s*group|member\s+of\s+(?:the\s+)?promoter", re.I), "promoter_group"),
     (re.compile(r"immediate\s+relative|relative\s+of", re.I), "immediate_relative"),

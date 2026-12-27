@@ -230,9 +230,11 @@ def test_the_not_advice_line_names_the_company_and_carries_no_advice_wording():
     assert not re.search(r"\b(?:buy|sell|hold|target|best stock|accumulate|exit)\b", line, re.I)
 
 
-def test_the_not_advice_line_goes_after_the_first_figure_or_first_without_one():
+def test_the_not_advice_line_goes_last_after_the_facts():
+    # The coordinator, 27 Dec 2026 (row 10 of the owner's 35): substance first, the limit LAST, for every should-I answer. Until then this test
+    # pinned the line right after the first figure (24 Dec 2026, so it would not read as a refusal); the order changed, the rest did not.
     line = nearest.not_advice_line("TCS")
     got = nearest.with_not_advice("Here is what FinLit has:\n\n**TCS**\n- Price: ₹4,124\n- P/E 29.4x", "TCS").split("\n")
-    assert got[got.index(line) - 1] == "- Price: ₹4,124" and got.count(line) == 1
-    assert nearest.with_not_advice("No figure here.", "TCS").startswith(line)
+    assert got[-1] == line and got[-3] == "- P/E 29.4x" and got[-2] == "" and got.count(line) == 1
+    assert nearest.with_not_advice("No figure here.", "TCS") == "No figure here.\n\n" + line
     assert len(line.split()) <= 8

@@ -204,8 +204,12 @@ async def results_card(gw: Any, store: Any, question: str, page_symbol: Optional
     idx = per.index(shown.group(1)) if shown and shown.group(1) in per else len(per) - 1
     nfig = len(lines)
     lines += quote_lines(await latest_filing(store, sym, ends[idx] if idx < len(ends) else None))
-    stock = await gw.json(f"/api/stocks/{sym}", subject=f"The company {sym}")
-    name = ((stock or {}).get("profile") or {}).get("name") or sym
+    from .tools import ToolError
+    try:
+        stock = await gw.json(f"/api/stocks/{sym}", subject=f"The company {sym}")
+    except ToolError:          # read only for the name: a summary not read never sinks the card (the coordinator, 27 Dec 2026)
+        stock = None
+    name = ((stock or {}).get("profile") or {}).get("name") or C.display_name(sym) or sym     # else FinLit's company list, else the symbol
     text = "\n".join([f"{name} ({sym}): its latest quarterly results, from its FinLit company report and its results filing:"] + lines)
     card = {"kind": "results", "text": text, "pages": [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}],
             "sources": ["get_financials", "search_documents"], "shared": False, "subject": {"kind": "company", "id": sym}}
