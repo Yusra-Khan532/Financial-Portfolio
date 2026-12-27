@@ -1,0 +1,509 @@
+{
+ "v": 1,
+ "type": "howto",
+ "subject": {
+  "kind": "company",
+  "id": "ALPHAPNT",
+  "name": "Alpha Paints"
+ },
+ "private": false,
+ "cells": {
+  "fcf": {
+   "value": 100.0,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹100 crore",
+   "short": "100"
+  },
+  "f.fy22": {
+   "value": 40.0,
+   "unit": "inr_cr",
+   "period": "FY22",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹40 crore",
+   "short": "40"
+  },
+  "f.fy23": {
+   "value": 60.0,
+   "unit": "inr_cr",
+   "period": "FY23",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹60 crore",
+   "short": "60"
+  },
+  "f.fy24": {
+   "value": 50.0,
+   "unit": "inr_cr",
+   "period": "FY24",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹50 crore",
+   "short": "50"
+  },
+  "f.fy25": {
+   "value": 80.0,
+   "unit": "inr_cr",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹80 crore",
+   "short": "80"
+  },
+  "f.fy26": {
+   "value": 100.0,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹100 crore",
+   "short": "100"
+  },
+  "cap": {
+   "value": 2900.0,
+   "unit": "inr_cr",
+   "period": "on 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "₹2,900 crore",
+   "short": "2,900"
+  },
+  "owed": {
+   "value": 200.0,
+   "unit": "inr_cr",
+   "period": "end of FY26",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "₹200 crore",
+   "short": "200"
+  },
+  "kept": {
+   "value": 100.0,
+   "unit": "inr_cr",
+   "period": "end of FY26",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "₹100 crore",
+   "short": "100"
+  },
+  "whole": {
+   "value": 3000.0,
+   "unit": "inr_cr",
+   "period": "worked out from these figures",
+   "basis": null,
+   "source": "s1",
+   "display": "₹3,000 crore",
+   "short": "3,000"
+  },
+  "r": {
+   "value": 12.0,
+   "unit": "pctn",
+   "period": "an assumption",
+   "basis": null,
+   "source": "s4",
+   "display": "12%"
+  },
+  "later": {
+   "value": 5.0,
+   "unit": "pctn",
+   "period": "an assumption",
+   "basis": null,
+   "source": "s4",
+   "display": "5%"
+  },
+  "n": {
+   "value": 10,
+   "unit": "count",
+   "period": "an assumption",
+   "basis": null,
+   "source": "s4",
+   "display": "10"
+  },
+  "g": {
+   "value": 14.5,
+   "unit": "pct",
+   "period": "worked out on these assumptions",
+   "basis": null,
+   "source": "s4",
+   "display": "14.5%"
+  },
+  "if.0": {
+   "value": 16.7,
+   "unit": "pct",
+   "period": "worked out on these assumptions",
+   "basis": null,
+   "source": "s4",
+   "display": "16.7%"
+  },
+  "if.1": {
+   "value": 12.2,
+   "unit": "pct",
+   "period": "worked out on these assumptions",
+   "basis": null,
+   "source": "s4",
+   "display": "12.2%"
+  },
+  "if.2": {
+   "value": 15.7,
+   "unit": "pct",
+   "period": "worked out on these assumptions",
+   "basis": null,
+   "source": "s4",
+   "display": "15.7%"
+  },
+  "if.3": {
+   "value": 20.2,
+   "unit": "pct",
+   "period": "worked out on these assumptions",
+   "basis": null,
+   "source": "s4",
+   "display": "20.2%"
+  },
+  "pg": {
+   "value": 14.2,
+   "unit": "pct",
+   "period": "the last five years",
+   "basis": null,
+   "source": "s1",
+   "display": "14.2%"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "At today's price, Alpha Paints would need its free cash flow to grow about {g} a year for {n} years. That is for a return of {r} a year, with growth of {later} after that.",
+   "sources": [
+    "s4"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "A reverse DCF on Alpha Paints' own figures as of 26 Dec 2026; consolidated. The return and the later growth are FinLit's example, not a forecast."
+  },
+  {
+   "kind": "table",
+   "title": "What goes in",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Figure",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "v",
+     "label": "Value",
+     "type": "number",
+     "priority": 1
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Market value of its shares"
+      },
+      "v": {
+       "cell": "cap"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Borrowings"
+      },
+      "v": {
+       "cell": "owed"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Cash held"
+      },
+      "v": {
+       "cell": "kept"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "What the whole business is priced at"
+      },
+      "v": {
+       "cell": "whole"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Free cash flow, FY26"
+      },
+      "v": {
+       "cell": "fcf"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Return wanted a year, assumed"
+      },
+      "v": {
+       "cell": "r"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Growth a year after that, assumed"
+      },
+      "v": {
+       "cell": "later"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+   ]
+  },
+  {
+   "kind": "definition",
+   "term": "How it is worked out",
+   "text": "The yearly growth at which all the free cash flow still to come, brought back to today at the return wanted, adds up to what the business is priced at.",
+   "source": "s4",
+   "sources": [
+    "s4"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "The growth in the price, if one thing changes",
+   "columns": [
+    {
+     "key": "name",
+     "label": "If",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "v",
+     "label": "Growth a year",
+     "type": "number",
+     "priority": 1
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Return wanted one point higher"
+      },
+      "v": {
+       "cell": "if.0"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Return wanted one point lower"
+      },
+      "v": {
+       "cell": "if.1"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Growth afterwards one point lower"
+      },
+      "v": {
+       "cell": "if.2"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Starting from the average free cash flow of FY22 to FY26"
+      },
+      "v": {
+       "cell": "if.3"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s4"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "Alpha Paints' free cash flow, FY22 to FY26",
+   "columns": [
+    {
+     "key": "year",
+     "label": "Year",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "v",
+     "label": "Free cash flow",
+     "type": "money",
+     "priority": 1
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "year": {
+       "text": "FY22"
+      },
+      "v": {
+       "cell": "f.fy22"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "year": {
+       "text": "FY23"
+      },
+      "v": {
+       "cell": "f.fy23"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "year": {
+       "text": "FY24"
+      },
+      "v": {
+       "cell": "f.fy24"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "year": {
+       "text": "FY25"
+      },
+      "v": {
+       "cell": "f.fy25"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "year": {
+       "text": "FY26"
+      },
+      "v": {
+       "cell": "f.fy26"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s2"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "What to know",
+   "items": [
+    {
+     "claim": "Its net profit grew {pg} a year over the last five years.",
+     "meaning": "Profit and free cash flow are not the same, but it shows the pace the business has kept so far."
+    },
+    {
+     "claim": "Its free cash flow has swung from year to year.",
+     "meaning": "The answer hangs on the year it starts from. FY26 was {fcf}; the table above has the others."
+    },
+    {
+     "claim": "It says what the price assumes, not what will happen.",
+     "meaning": "The return wanted and the later growth are choices. Another pair gives another answer."
+    }
+   ],
+   "sources": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "kind": "nothold",
+   "text": "FinLit doesn't give a value of its own for Alpha Paints, and this isn't one."
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit company report, ratios, Alpha Paints",
+     "link": "/stocks/ALPHAPNT#ratios"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit company report, cash flows, Alpha Paints, FY22 to FY26",
+     "link": "/stocks/ALPHAPNT#financials"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit company report, balance sheet, Alpha Paints, FY26",
+     "link": "/stocks/ALPHAPNT#financials"
+    },
+    {
+     "id": "s4",
+     "name": "FinLit DCF and reverse valuation calculator",
+     "link": "/dcf-calculator"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What is a DCF?"
+    },
+    {
+     "text": "How is Alpha Paints valued against its own history?"
+    },
+    {
+     "text": "How has Alpha Paints changed over the last five years?"
+    }
+   ]
+  }
+ ]
+}

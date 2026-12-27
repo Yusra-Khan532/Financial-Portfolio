@@ -1,0 +1,355 @@
+{
+ "v": 1,
+ "type": "measure",
+ "subject": {
+  "kind": "company",
+  "id": "RELIANCE",
+  "name": "Reliance Industries"
+ },
+ "private": false,
+ "cells": {
+  "promoters.now": {
+   "value": 50.44,
+   "unit": "pct2",
+   "period": "Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "50.44%"
+  },
+  "promoters.then": {
+   "value": 50.01,
+   "unit": "pct2",
+   "period": "Sep 2025",
+   "basis": null,
+   "source": "s1",
+   "display": "50.01%"
+  },
+  "promoters.chg": {
+   "value": 0.43,
+   "unit": "pts2",
+   "period": "Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "signed": true,
+   "display": "+0.43",
+   "derived": {
+    "formula": "the holding now less the holding a year earlier",
+    "op": "difference",
+    "inputs": [
+     "promoters.now",
+     "promoters.then"
+    ]
+   }
+  },
+  "dii.now": {
+   "value": 21.72,
+   "unit": "pct2",
+   "period": "Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "21.72%"
+  },
+  "dii.then": {
+   "value": 20.33,
+   "unit": "pct2",
+   "period": "Sep 2025",
+   "basis": null,
+   "source": "s1",
+   "display": "20.33%"
+  },
+  "dii.chg": {
+   "value": 1.39,
+   "unit": "pts2",
+   "period": "Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "signed": true,
+   "display": "+1.39",
+   "derived": {
+    "formula": "the holding now less the holding a year earlier",
+    "op": "difference",
+    "inputs": [
+     "dii.now",
+     "dii.then"
+    ]
+   }
+  },
+  "fii.now": {
+   "value": 16.67,
+   "unit": "pct2",
+   "period": "Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "16.67%"
+  },
+  "fii.then": {
+   "value": 18.65,
+   "unit": "pct2",
+   "period": "Sep 2025",
+   "basis": null,
+   "source": "s1",
+   "display": "18.65%"
+  },
+  "fii.chg": {
+   "value": -1.98,
+   "unit": "pts2",
+   "period": "Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "signed": true,
+   "display": "−1.98",
+   "derived": {
+    "formula": "the holding now less the holding a year earlier",
+    "op": "difference",
+    "inputs": [
+     "fii.now",
+     "fii.then"
+    ]
+   }
+  },
+  "public.now": {
+   "value": 11.07,
+   "unit": "pct2",
+   "period": "Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "11.07%"
+  },
+  "public.then": {
+   "value": 10.91,
+   "unit": "pct2",
+   "period": "Sep 2025",
+   "basis": null,
+   "source": "s1",
+   "display": "10.91%"
+  },
+  "public.chg": {
+   "value": 0.16,
+   "unit": "pts2",
+   "period": "Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "signed": true,
+   "display": "+0.16",
+   "derived": {
+    "formula": "the holding now less the holding a year earlier",
+    "op": "difference",
+    "inputs": [
+     "public.now",
+     "public.then"
+    ]
+   }
+  },
+  "government.now": {
+   "value": 0.09,
+   "unit": "pct2",
+   "period": "Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "0.09%"
+  },
+  "government.then": {
+   "value": 0.09,
+   "unit": "pct2",
+   "period": "Sep 2025",
+   "basis": null,
+   "source": "s1",
+   "display": "0.09%"
+  },
+  "government.chg": {
+   "value": 0.0,
+   "unit": "pts2",
+   "period": "Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "signed": true,
+   "display": "0.00",
+   "derived": {
+    "formula": "the holding now less the holding a year earlier",
+    "op": "difference",
+    "inputs": [
+     "government.now",
+     "government.then"
+    ]
+   }
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Reliance Industries' promoters hold {promoters.now} of its shares, up from {promoters.then} a year earlier. None of those shares are pledged for loans.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "From its shareholding filing for the quarter to Sep 2026, beside Sep 2025."
+  },
+  {
+   "kind": "table",
+   "title": "Who owns Reliance Industries, Sep 2026",
+   "columns": [
+    {
+     "key": "who",
+     "label": "Holder",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "now",
+     "label": "Sep 2026",
+     "type": "percent",
+     "priority": 1
+    },
+    {
+     "key": "then",
+     "label": "Sep 2025",
+     "type": "percent",
+     "priority": 2
+    },
+    {
+     "key": "change",
+     "label": "Change, points",
+     "type": "percent",
+     "priority": 1,
+     "changeOf": "now"
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "who": {
+       "text": "Promoters"
+      },
+      "now": {
+       "cell": "promoters.now"
+      },
+      "then": {
+       "cell": "promoters.then"
+      },
+      "change": {
+       "cell": "promoters.chg"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "who": {
+       "text": "Indian institutions"
+      },
+      "now": {
+       "cell": "dii.now"
+      },
+      "then": {
+       "cell": "dii.then"
+      },
+      "change": {
+       "cell": "dii.chg"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "who": {
+       "text": "Foreign institutions"
+      },
+      "now": {
+       "cell": "fii.now"
+      },
+      "then": {
+       "cell": "fii.then"
+      },
+      "change": {
+       "cell": "fii.chg"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "who": {
+       "text": "Retail and others"
+      },
+      "now": {
+       "cell": "public.now"
+      },
+      "then": {
+       "cell": "public.then"
+      },
+      "change": {
+       "cell": "public.chg"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "who": {
+       "text": "Government"
+      },
+      "now": {
+       "cell": "government.now"
+      },
+      "then": {
+       "cell": "government.then"
+      },
+      "change": {
+       "cell": "government.chg"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "What stands out",
+   "items": [
+    {
+     "claim": "No promoter share is pledged as security for a loan.",
+     "meaning": "Where shares are pledged, a lender may sell them if the price falls a long way."
+    },
+    {
+     "claim": "Foreign institutions hold less than a year ago: {fii.now} of the shares, against {fii.then}.",
+     "meaning": "The filing shows the holding at the quarter's end, not why it changed."
+    },
+    {
+     "claim": "Indian institutions hold more than a year ago: {dii.now} of the shares, against {dii.then}."
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit company report, ownership, Reliance Industries, Sep 2026",
+     "link": "/stocks/RELIANCE#ownership"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What dividends has Reliance Industries paid?"
+    },
+    {
+     "text": "How were Reliance Industries' latest results?"
+    },
+    {
+     "text": "What are Reliance Industries' strengths and risks?"
+    }
+   ]
+  }
+ ]
+}

@@ -14,6 +14,9 @@ issue, a bonus after the quarter's end). For the same reason no figure is ever c
     own words, added to the held count, gives the count behind the market value. Such a company is listed apart, not as a difference;
   - which figures of the company's page come from the same count, and which are the provider's own;
   - since when it stands: the same finding stays one row, with its first date, until one of its counts changes.
+Step C4: a market value on an OLD share count (listing_quotes.shares_day more than OLD_COUNT_DAYS back: a company no daily file covers) agrees with the
+accounts' equally old count, so new shares would never show as a difference. For these an allotment in the kept filings since that day, of MIN_ISSUE of the
+count or more, is a finding of its own: a person reads the filing and adds the company to settled_shares.ROWS.
 Reads stored data only, a few companies at a time with a pause, the largest first, inside the job's own time limit. A run that ends at its limit is
 continued the next night from the company it stopped at, so the smaller ones get their turn; a company not reached keeps its last finding. Limit: a wrong count that the provider also puts in its quarterly figures shows only where a filing count is held.
 """
@@ -23,12 +26,14 @@ import asyncio
 import json
 import re
 import time
-from datetime import date
+from datetime import date, timedelta
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 KEY = "shares"
 LABEL = "Market value against the share count held, every company"
 TOL = 0.10            # as datachecks.MCAP_TOL: small issues and stock options move a count a little between two filings
+OLD_COUNT_DAYS = 14   # as capmove: a daily file gives a new count every day
+MIN_ISSUE = 0.01      # new shares under 1% of the count (stock options) are not worth a line
 FIT = 0.01            # an announced number of shares "adds up" within 1%
 SAME = 0.01           # a count that moved less than this since last night is the same finding
 BATCH, PAUSE_S = 100, 0.2
@@ -166,7 +171,10 @@ def row(d: Dict[str, Any], why: Dict[str, Any], latest: Any, today: date, before
 
 # ---------------------------------------------------------------- reading the database (read-only)
 
-LIST_SQL = "SELECT symbol, price::float8 AS price, market_cap::float8 AS market_cap FROM listing_quotes WHERE price > 0 AND market_cap > 0 ORDER BY market_cap DESC, symbol"
+ISSUES_SQL = ("SELECT f.symbol, f.item_date, concat_ws(' ', f.title, f.summary) AS text, f.link FROM feed_items f JOIN listing_quotes q ON q.symbol = f.symbol "
+              "WHERE q.shares_day < $1 AND q.price > 0 AND q.market_cap > 0 AND f.item_date > q.shares_day AND concat_ws(' ', f.title, f.summary) ~* '\\mallot(ment|ted)\\M' "
+              "ORDER BY f.symbol, f.item_date")
+LIST_SQL = "SELECT symbol, price::float8 AS price, market_cap::float8 AS market_cap, shares_day FROM listing_quotes WHERE price > 0 AND market_cap > 0 ORDER BY market_cap DESC, symbol"
 COUNT_SQL = ("WITH pick AS (SELECT DISTINCT ON (symbol) symbol, statement FROM snapshots WHERE symbol = ANY($1::text[]) AND section = 'financials' "
              "ORDER BY symbol, (statement = 'consolidated') DESC) "
              "SELECT p.symbol, j #> '{quarterly,pl,rows,diluted_shares_cr}' AS q, j #> '{quarterly,pl,periodEnds}' AS qe, "
@@ -179,6 +187,22 @@ FILING_SQL = ("SELECT DISTINCT ON (symbol) symbol, period_end, row->>'shares' AS
 PART_SQL = ("SELECT body::jsonb #> $3::text[] FROM snapshots WHERE symbol = $1 AND section = $2 ORDER BY (statement = 'consolidated') DESC LIMIT 1")
 
 
+def missing_issue(r: Dict[str, Any], issues: List[Dict[str, Any]], today: date, before: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
+    """The finding for a company whose old count lacks shares allotted since, or None. Each number of shares counts once (filed at both exchanges). Pure."""
+    count = r["market_cap"] / r["price"]
+    seen: Dict[int, Dict[str, Any]] = {n: i for i in issues for n in allotted(i["text"])}
+    new = sum(seen) / CR
+    if not new or new / count < MIN_ISSUE:
+        return None
+    last = max(seen.values(), key=lambda i: i["item_date"])
+    d = {"symbol": r["symbol"], "marketCap": r["market_cap"], "price": r["price"], "implied": count, "gap": count / (count + new) - 1,
+         "held": {"cr": count + new, "day": last["item_date"], "source": "filing", "link": None}}
+    f = row(d, {"text": "", "link": last["link"]}, None, today, before)
+    f["message"] = (f"{r['symbol']} market value ₹{r['market_cap']:,.0f} Cr rests on the share count of {r['shares_day']} ({count:,.3f} crore); {sum(seen):,} shares were allotted "
+                    f"since, the last on {last['item_date']}, and are not in it ({d['gap'] * 100:+.1f}%). Read the filing and settle the count. Since {f['since']}")
+    return f
+
+
 async def run(conn: Any, today: date, previous: Optional[Dict[str, Any]] = None, budget_s: float = 180.0, pause_s: float = PAUSE_S) -> Dict[str, Any]:
     """The check over every company with a price and a market value, as one entry of datachecks' `checks`. Reads only."""
     t0 = _clock()
@@ -187,6 +211,9 @@ async def run(conn: Any, today: date, previous: Optional[Dict[str, Any]] = None,
     listed = listed[start:] + listed[:start]
     shown = {f["symbol"]: f for f in (previous or {}).get("findings") or [] if isinstance(f, dict) and f.get("symbol")}
     known = {**{s: {k: f.get(k) for k in KEEP} for s, f in shown.items()}, **((previous or {}).get("known") or {})}
+    issues: Dict[str, List[Dict[str, Any]]] = {}
+    for i in await conn.fetch(ISSUES_SQL, today - timedelta(days=OLD_COUNT_DAYS)):
+        issues.setdefault(i["symbol"], []).append(dict(i))
     rows: List[Dict[str, Any]] = []
     compared = from_filing = no_count = reached = 0
     for i in range(0, len(listed), BATCH):
@@ -198,6 +225,11 @@ async def run(conn: Any, today: date, previous: Optional[Dict[str, Any]] = None,
         filings = {r["symbol"]: dict(r) for r in await conn.fetch(FILING_SQL, syms)}
         for r in part:
             sym, c = r["symbol"], counts.get(r["symbol"])
+            lacks = missing_issue(r, issues[sym], today, known.get(sym)) if sym in issues else None
+            if lacks:
+                rows.append(lacks)
+                compared += 1
+                continue
             held = held_count(filings.get(sym), newest_of(c["q"], c["qe"]) if c else None, newest_of(c["y"], c["ye"]) if c else None)
             if held is None:
                 no_count += 1
