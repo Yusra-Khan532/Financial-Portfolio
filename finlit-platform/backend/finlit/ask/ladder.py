@@ -1847,8 +1847,8 @@ def mf_flow_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]]) -> List[s
     if not items:
         return [f"- FinLit's AMFI category report holds no category flows for {_month_name(data.get('month'))}; nothing is guessed ({page})."]
     month = _month_name(data.get("month"))
-    def named(rows: List[Dict[str, Any]]) -> str:
-        return ", ".join(f"{r['name']} ({_cr(r['netFlow'])})" for r in rows)
+    def named(rows: List[Dict[str, Any]]) -> str:     # an outflow's amount without its minus: "outflows came from" already says it
+        return ", ".join(f"{r['name']} ({_cr(abs(r['netFlow']))})" for r in rows)
     ins = sorted((i for i in items if i["netFlow"] > 0), key=lambda i: -i["netFlow"])[:MF_FLOW_SHOWN]
     outs = sorted((i for i in items if i["netFlow"] < 0), key=lambda i: i["netFlow"])[:MF_FLOW_SHOWN]
     parts = []
@@ -1882,13 +1882,41 @@ def options_ask(question: str, named: Sequence[str] = ()) -> Optional[Dict[str, 
     if named or not _OC.search(q) or _OC_NOT.search(q) or _CONCEPT_ASK.search(q):
         return None
     u = next((k for k, rx in _OC_UNDERLYING if re.search(rx, q, re.I)), None)
-    return {"u": u or "NIFTY", "said": u is not None}
+    means = bool(re.search(r"\b(?:telling|tell|says?|signal\w*|indicat\w*|mean\w*|read)\b", q, re.I))
+    return {"u": u or "NIFTY", "said": u is not None, **({"means": True} if means else {})}
 
 
 def _top_oi(rows: List[Dict[str, Any]], side: str) -> Optional[Dict[str, Any]]:
     got = [r for r in rows if isinstance(r, dict) and isinstance(r.get(side), dict) and isinstance(r[side].get("oi"), int)
            and isinstance(r.get("strike"), (int, float))]
     return max(got, key=lambda r: (r[side]["oi"], -r["strike"]), default=None)
+
+
+def _member_day(x: Any) -> str:
+    """"2026-12-30" -> "30 Dec 2026"; anything else as given."""
+    d = _day(x)
+    return datetime.strptime(d, "%Y-%m-%d").strftime("%d %b %Y").lstrip("0") if d else str(x or "")
+
+
+def _member_time(x: Any) -> str:
+    """"2026-12-27T15:30:00+05:30" -> "27 Dec 2026, 3:30 pm IST" (the chain's time is India's); a date alone as a day."""
+    m = re.match(r"(\d{4}-\d{2}-\d{2})[T ](\d{2}):(\d{2})", str(x or ""))
+    if not m:
+        return _member_day(x)
+    h, mi = int(m.group(2)), m.group(3)
+    return f"{_member_day(m.group(1))}, {h % 12 or 12}:{mi} {'am' if h < 12 else 'pm'} IST"
+
+
+# What the put-call ratio says, for a question on what it is telling (MKT-23): the Glossary's own words when it holds the term.
+_PCR_MEANS = ("Above 1, more put than call contracts are open; puts are bought both as a hedge and as a bet on a fall, so the ratio on its own "
+              "says little about where the index goes.")
+
+
+def _pcr_means() -> str:
+    from .pages import glossary_terms
+    t = next((x for x in glossary_terms() if str(x.get("term") or "").startswith("Put-call ratio")), None)
+    how = str((t or {}).get("how") or "").strip()
+    return f"Above 1, more put than call contracts are open. {how}" if how else _PCR_MEANS
 
 
 def options_lines(ask: Dict[str, Any], chain: Optional[Dict[str, Any]], why: str = "") -> List[str]:
@@ -1899,20 +1927,21 @@ def options_lines(ask: Dict[str, Any], chain: Optional[Dict[str, Any]], why: str
         return [f"- FinLit could not read the {name} option chain{': ' + why if why else ' right now'}; nothing is guessed ({page})."]
     calls, puts = _top_oi(chain["rows"], "ce"), _top_oi(chain["rows"], "pe")
     if not calls and not puts:
-        return [f"- FinLit's option chain holds no open interest yet for the {name} expiry of {chain.get('expiry')}; nothing is guessed ({page})."]
+        return [f"- FinLit's option chain holds no open interest yet for the {name} expiry of {_member_day(chain.get('expiry'))}; nothing is "
+                f"guessed ({page})."]
     summ = chain.get("summary") or {}
-    when = str(chain.get("asOf") or "")[:16].replace("T", " ")
-    head = f"{name} options expiring {chain.get('expiry')}" + ("" if ask.get("said") else " (no index was named, so the Nifty 50's nearest expiry)")
+    when = _member_time(chain.get("asOf"))
+    head = f"{name} options expiring {_member_day(chain.get('expiry'))}" + ("" if ask.get("said") else " (no index was named, so the Nifty 50's nearest expiry)")
     bits = []
     if calls:
         bits.append(f"the highest call open interest is at the {calls['strike']:,g} strike ({calls['ce']['oi']:,})")
     if puts:
         bits.append(f"the highest put open interest at the {puts['strike']:,g} strike ({puts['pe']['oi']:,})")
-    line = f"- {head}, from FinLit's option chain (Dhan's data, read {when} IST" + ("" if chain.get("marketOpen") else ", market closed") + "): " + \
+    line = f"- {head}, from FinLit's option chain (Dhan's data, read {when}" + ("" if chain.get("marketOpen") else ", market closed") + "): " + \
         " and ".join(bits) + "."
     pcr, mp, spot = summ.get("pcrOi"), (summ.get("maxPain") or {}).get("strike"), chain.get("spot")
     if isinstance(pcr, (int, float)):
-        line += f" The put-call ratio by open interest is {pcr:.2f}."
+        line += f" The put-call ratio by open interest is {pcr:.2f}." + (f" {_pcr_means()}" if ask.get("means") else "")
     if isinstance(mp, (int, float)):
         line += f" Max pain, the expiry level at which option buyers together would be paid least on today's open interest, is {mp:,g}."
     if isinstance(spot, (int, float)):
@@ -1929,9 +1958,13 @@ async def options_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
         if not first:
             return options_lines(ask, None, "no open expiry was listed")
         chain = await gw.json("/api/options/chain", {"u": ask["u"], "expiry": first}, subject="The option chain")
-    except Exception as e:                       # ToolError: the option chain is part of the Gold plan, or the provider did not answer
-        why = str(e).strip().rstrip(".")[:160]
-        return options_lines(ask, None, why[:1].lower() + why[1:] if why else "")
+    except Exception as e:     # the plan's own reason only ("The option chain is part of the Gold plan"); a provider's or a timeout's text never
+        why = str(e).strip()
+        if not why.endswith("It is not included in this member's plan."):
+            return options_lines(ask, None)
+        why = why.removesuffix("It is not included in this member's plan.").strip().rstrip(".")[:160]
+        return options_lines(ask, None, (why[:1].lower() + why[1:] + ", which this member's plan does not include") if why else
+                             "it is not included in this member's plan")
     return options_lines(ask, chain if isinstance(chain, dict) else None)
 
 
