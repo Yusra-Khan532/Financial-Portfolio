@@ -34,6 +34,13 @@ ROWS = [
     ("MFD-09", "B91", "Is an index fund better than an active large-cap fund over 10 years?", "FinLit has no ten-year record comparing index funds with active large-cap funds"),
     ("FIS-16", "B85", "Which sectors gain most from higher infrastructure spending?", "Higher infrastructure spending reaches construction and engineering firms first"),
     ("PEQ-09", "B71", "Why has PE fundraising slowed, and which strategies are still raising?", "Private equity fundraising slows when funds return less cash"),
+    ("XIM-12", "B57", "How dependent is India on China for electronics components and APIs?", "India bought 29.5% of its integrated-circuit imports from China"),
+    ("XIM-15", "B66", "How would a 25% tariff affect Indian exporters of auto parts?", "A 25% tariff raises what buyers pay for Indian auto parts"),
+    ("XIM-24", "B80", "How have Red Sea disruptions changed shipping times and costs?", "When ships avoid the Red Sea they sail round Africa's Cape of Good Hope"),
+    ("CMD-15", "B85", "What is the outlook for lithium and other battery metals?", "Battery-metal prices turn on how fast electric-car and grid-storage demand grows"),
+    ("CTY-EM-04", "B58", "How do Gulf economies' sovereign wealth funds invest in India and abroad?", "Gulf sovereign wealth funds invest in India as direct investors"),
+    ("TRD-22", "B93", "What is the short-selling and pledge-margin framework in India?", "naked short selling is banned"),
+    ("TRD-23", "B94", "How do US options and futures trading hours and settlement differ from India's?", "9:15 to 15:30 IST"),
 ]
 FACTS = {
     "XIM-07": ["$55.87 billion", "$53.98 billion", "$36.63 billion", "$87.31 billion", "$37.36 billion", "$19.47 billion",
@@ -57,6 +64,16 @@ FACTS = {
     "FIS-16": ["57.7% of its capital spending target for 2026-27 by October 2026", "FinLit names these channels, not gainers"],
     "PEQ-09": ["$68.1 billion in 2025", "($19.6 billion)", "($18.6 billion)", "($13.3 billion)", "($8.2 billion)", "filed 27 Feb 2026",
                "FinLit holds no industry fundraising total"],
+    "XIM-12": ["$8.94 billion of $30.32 billion", "17.6%", "($3.41 billion)", "($3.33 billion)", "23.0%", "read 27 Dec 2026",
+               "FinLit holds no import figures for active pharmaceutical ingredients"],
+    "XIM-15": ["$100 costs a US buyer $125", "$112.50", "$24.0 billion in FY26, up 5%", "FinLit holds no split of those exports by country"],
+    "XIM-24": ["FinLit holds no freight-rate or transit-time series", "Substantial", "24 Aug 2026"],
+    "CMD-15": ["FinLit holds no lithium, nickel or cobalt price or projection", "lithium iron phosphate"],
+    "CTY-EM-04": ["SWAGAT-FI", "under 10% of a company's equity", "$3.86 billion of equity in Apr–Sep 2026", "FinLit holds no figure for their holdings"],
+    "TRD-22": ["30 Dec 2024", "20 Dec 2007", "may not square off intraday", "by the end of trading that day", "publish them weekly",
+               "FinLit holds no SEBI text on the pledge-margin framework"],
+    "TRD-23": ["index contracts settled in cash", "by delivery of the shares", "FinLit holds no official text on US trading hours",
+               "last Tuesday of the month from 1 Sep 2025", "26 May 2025"],
 }
 SOURCES = {
     "B66": ["tradestat, Export, Commodity-wise (two-digit HS chapters), 2025-26", "tradestat, Export, Country-wise, 2025-26"],
@@ -70,11 +87,21 @@ LINKS = {
     "B56": ["world-economic-outlook-october-2026"],
     "B71": ["d48618d10k.htm"],
     "B91": ["feb-2026/1772079826878.pdf", "mar-2026/1774024028162.pdf"],
+    "B57": ["eidb/commodity_wise_all_countries_import"],
+    "B93": ["dec-2024/RE_Chapter%201%20-%20Trading%20-%20NEW_p.pdf"],
 }
 # Answered already, named for WRITER's routing (no second row, which would only compete with the first in the Learn search).
 HELD = {"MKT-27": ("B59", "What is the difference between price-return and total-return indices?"),
         "CTY-JP-03": ("B55", "What happens to global markets if the yen carry trade unwinds?"),
         "CTY-TW-04": ("B57", "How would a conflict over Taiwan affect chip supply and markets?")}
+# Answered on pack pages (B01-B41), whose text the pack step owns: named for routing.
+HELD_PACK = {"FIS-14": ("B37", ["Who decides GST rates?", "57th Council meeting on 8 Oct 2026"]),
+             "XIM-20": ("B33", ["Which trade agreements are in force?", "India's 17th trade pact in force"])}
+# Left out, with the reason (the coordinator's rule: no bare "not held" row).
+LEFT_OUT = {"XIM-17": "China's export-control texts: mofcom.gov.cn closed to FinLit's fetches; nothing held",
+            "CUR-06": "the PBOC's fixing notice: pbc.gov.cn disallows it in robots.txt; nothing held",
+            "VCS-14": "the Registrar filing rules: mca.gov.in and indiacode closed; nothing held",
+            "VCS-17": "no held data on time from first funding to listing or sale"}
 
 ALL = REWRITES + ROWS
 
@@ -175,3 +202,20 @@ def test_the_practice_questions_are_finlits_own_and_their_arithmetic_holds():
     assert round((c1 + 2 * c2) / (c1 + c2), 2) == 1.91 and round((c1 + 2 * c2) / (c1 + c2) / 1.1, 2) == 1.74
     assert round(120 / 1500 * 1500 / 1000 * 1000 / 600, 2) == 0.20 and round(200 / 1095 * 365 + 36.5 - 120 / 1095 * 365, 1) == 63.2
     assert round(1.118 ** 10, 2) == 3.05 and round(1.11 ** 10, 2) == 2.84
+
+
+@pytest.mark.parametrize("rid", sorted(HELD_PACK))
+def test_the_pack_pages_already_answer_these(rid):
+    import lzma
+    doc_id, needles = HELD_PACK[rid]
+    with lzma.open(pack.DATA / "docs.jsonl.xz", "rt", encoding="utf-8") as f:
+        line = next(x for x in f if x.startswith(f"{doc_id}|quick\t"))
+    d = json.loads(line.split("\t", 1)[1])
+    text = _text(" ".join((s.get("lead") or "") + " " + (s.get("body_html") or "") for s in d["sections"]))
+    for n in needles:
+        assert n in text, (rid, n)
+
+
+def test_left_out_ids_have_no_row_and_a_reason():
+    ids = {r[0] for r in ALL}
+    assert not ids & set(LEFT_OUT) and all(LEFT_OUT.values())
