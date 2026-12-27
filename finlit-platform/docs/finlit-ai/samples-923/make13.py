@@ -39,8 +39,16 @@ def mixbody(segs, basis="consolidated"):
                                                                                          for n, (a, b) in segs]}}, "missing": {"geography": {"reason": "not_printed"}}}
 
 
+OWN = {"RELIANCE": (50.10, 0.00, 19.60, 1.20, 19.20, -1.40, 11.00, 0.20, 0.10, 0.00), "HDFCBANK": (0.0, 0.0, 35.80, 4.10, 48.10, -3.90, 16.00, -0.20, 0.10, 0.00),
+       "STYLAMIND": (54.60, 0.00, 9.80, 2.30, 4.20, -0.60, 31.40, -1.70, 0.00, 0.00)}          # made up, each company's own (HDFC Bank has no promoters)
+
+
 def holders(sym, name):
     h = copy.deepcopy(HELD)
+    p, pc, d, dc, f, fc, r, rc, g, gc = OWN[sym]
+    h["insights"]["table"] = [{"key": "promoters", "label": "Promoters", "now": p, "change_1y": pc}, {"key": "dii", "label": "Domestic institutions", "now": d, "change_1y": dc},
+                              {"key": "fii", "label": "Foreign institutions", "now": f, "change_1y": fc}, {"key": "public", "label": "Retail & others", "now": r, "change_1y": rc},
+                              {"key": "government", "label": "Government", "now": g, "change_1y": gc}]
     return {"symbol": sym, "name": name, **h}
 
 
@@ -53,7 +61,7 @@ READER = {"files": {"none": 125, "failed": 5, "not_form": 729, "no_text": 32, "o
 companies = {
     "large": ({"symbol": "RELIANCE", "name": "Reliance Industries", "short": "Reliance", "subsidiaries": True, "filings_since": date(2025, 1, 2),
                "mix": mixbody([("Oil to Chemicals (O2C)", (560000.0, 590000.0)), ("Retail", (330000.0, 300000.0)), ("Digital Services", (150000.0, 132000.0)), ("Oil and Gas", (22000.0, 25000.0))]),
-               "group": {"name": "listed oil refiners", "rows": [{"symbol": s, "name": n, "revenue_cr": v, "period": "FY26", "basis": "consolidated", "main_share": m} for s, n, v, m in (
+               "group": {"industry": "Refineries & Marketing", "rows": [{"symbol": s, "name": n, "revenue_cr": v, "period": "FY26", "basis": "consolidated", "main_share": m} for s, n, v, m in (
                    ("RELIANCE", "Reliance Industries", 1040000.0, 52.0), ("IOC", "Indian Oil", 860000.0, 90.0), ("BPCL", "Bharat Petroleum", 500000.0, 95.0), ("HINDPETRO", "Hindustan Petroleum", 450000.0, 96.0))]},
                "annual": annual({"contingent": ["Claims against the company not acknowledged as debts relate mainly to income tax and customs matters under appeal."],
                                  "related_parties": ["Transactions with related parties were entered into in the ordinary course of business and on an arm's length basis."],
@@ -101,7 +109,7 @@ docs = {}
 for kind, (who, tier) in companies.items():
     short = who["short"]
     d37 = {**who, "filings": who.get("filings_dates", who.get("filings", []))}
-    run = {"COM-02": lambda q: AF.mix(who, q), "COM-05": lambda q: AF.market_share(who, q), "COM-19": lambda q: AF.words(who, "contingent", q),
+    run = {"COM-02": lambda q: AF.mix(who, q), "COM-05": lambda q: AF.market_share({**who, "main": AF.main_part(who.get("mix"))}, q), "COM-19": lambda q: AF.words(who, "contingent", q),
            "COM-25": lambda q: AF.words(who, "management", q), "COM-26": lambda q: AF.pay(who, q), "COM-27": lambda q: AF.words(who, "related_parties", q),
            "COM-28": lambda q: AF.words(who, "auditor", q), "COM-31": lambda q: AF.institutions(holders(who["symbol"], who["name"]), q),
            "COM-32": lambda q: AF.insiders(who, q), "COM-37": lambda q: AF.dates(d37, q, TODAY), "COM-41": lambda q: AF.words(who, "risks", q),

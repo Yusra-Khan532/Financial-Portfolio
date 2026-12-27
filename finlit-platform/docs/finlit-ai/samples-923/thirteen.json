@@ -97,6 +97,7 @@
      "period": "FY26",
      "basis": "consolidated",
      "source": "s1",
+     "signed": true,
      "display": "−5.1%",
      "derived": {
       "formula": "the change on FY25",
@@ -138,7 +139,8 @@
      "period": "FY26",
      "basis": "consolidated",
      "source": "s1",
-     "display": "10.0%",
+     "signed": true,
+     "display": "+10.0%",
      "derived": {
       "formula": "the change on FY25",
       "op": "growth",
@@ -179,7 +181,8 @@
      "period": "FY26",
      "basis": "consolidated",
      "source": "s1",
-     "display": "13.6%",
+     "signed": true,
+     "display": "+13.6%",
      "derived": {
       "formula": "the change on FY25",
       "op": "growth",
@@ -220,6 +223,7 @@
      "period": "FY26",
      "basis": "consolidated",
      "source": "s1",
+     "signed": true,
      "display": "−12.0%",
      "derived": {
       "formula": "the change on FY25",
@@ -522,281 +526,37 @@
   "question": "What is Reliance's market share, and how has it changed?",
   "doc": {
    "v": 1,
-   "type": "measure",
+   "type": "figure",
    "subject": {
     "kind": "company",
     "id": "RELIANCE",
     "name": "Reliance Industries"
    },
    "private": false,
-   "cells": {
-    "r.0": {
-     "value": 1040000.0,
-     "unit": "inr_cr",
-     "period": "FY26",
-     "basis": "consolidated",
-     "source": "s1",
-     "display": "₹10,40,000 crore",
-     "short": "10,40,000"
-    },
-    "r.1": {
-     "value": 860000.0,
-     "unit": "inr_cr",
-     "period": "FY26",
-     "basis": "consolidated",
-     "source": "s2",
-     "display": "₹8,60,000 crore",
-     "short": "8,60,000"
-    },
-    "r.2": {
-     "value": 500000.0,
-     "unit": "inr_cr",
-     "period": "FY26",
-     "basis": "consolidated",
-     "source": "s3",
-     "display": "₹5,00,000 crore",
-     "short": "5,00,000"
-    },
-    "r.3": {
-     "value": 450000.0,
-     "unit": "inr_cr",
-     "period": "FY26",
-     "basis": "consolidated",
-     "source": "s4",
-     "display": "₹4,50,000 crore",
-     "short": "4,50,000"
-    },
-    "r.n": {
-     "value": 4,
-     "unit": "count",
-     "period": "FY26",
-     "basis": null,
-     "source": "s1",
-     "display": "4"
-    },
-    "r.total": {
-     "value": 2850000.0,
-     "unit": "inr_cr",
-     "period": "FY26",
-     "basis": "consolidated",
-     "source": "s1",
-     "display": "₹28,50,000 crore",
-     "short": "28,50,000",
-     "derived": {
-      "formula": "the revenue of FinLit's 4 listed oil refiners added up",
-      "op": "sum",
-      "inputs": [
-       "r.0",
-       "r.1",
-       "r.2",
-       "r.3"
-      ]
-     }
-    },
-    "r.0.share": {
-     "value": 36.5,
-     "unit": "pct",
-     "period": "FY26",
-     "basis": "consolidated",
-     "source": "s1",
-     "display": "36.5%",
-     "derived": {
-      "formula": "the company's revenue as a part of the listed oil refiners' revenue added up",
-      "op": "share",
-      "inputs": [
-       "r.0",
-       "r.total"
-      ]
-     }
-    },
-    "r.1.share": {
-     "value": 30.2,
-     "unit": "pct",
-     "period": "FY26",
-     "basis": "consolidated",
-     "source": "s2",
-     "display": "30.2%",
-     "derived": {
-      "formula": "the company's revenue as a part of the listed oil refiners' revenue added up",
-      "op": "share",
-      "inputs": [
-       "r.1",
-       "r.total"
-      ]
-     }
-    },
-    "r.2.share": {
-     "value": 17.5,
-     "unit": "pct",
-     "period": "FY26",
-     "basis": "consolidated",
-     "source": "s3",
-     "display": "17.5%",
-     "derived": {
-      "formula": "the company's revenue as a part of the listed oil refiners' revenue added up",
-      "op": "share",
-      "inputs": [
-       "r.2",
-       "r.total"
-      ]
-     }
-    },
-    "r.3.share": {
-     "value": 15.8,
-     "unit": "pct",
-     "period": "FY26",
-     "basis": "consolidated",
-     "source": "s4",
-     "display": "15.8%",
-     "derived": {
-      "formula": "the company's revenue as a part of the listed oil refiners' revenue added up",
-      "op": "share",
-      "inputs": [
-       "r.3",
-       "r.total"
-      ]
-     }
-    }
-   },
+   "cells": {},
    "blocks": [
     {
      "kind": "verdict",
-     "text": "FinLit doesn't hold Reliance's market share: that needs the whole market's figures, unlisted companies' included, and FinLit holds only the listed companies'. Among FinLit's {r.n} listed oil refiners, Reliance had {r.0.share} of their revenue in FY26.",
-     "sources": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
+     "text": "FinLit doesn't hold Reliance's market share: that needs the whole market's figures, unlisted companies' included, and FinLit holds only the listed companies'."
     },
     {
      "kind": "scope",
-     "text": "A share of the listed companies' revenue, not of the whole market. Each company's whole revenue from operations for FY26, other businesses included, on one basis for all: the whole group's, subsidiaries included."
-    },
-    {
-     "kind": "table",
-     "title": "Share of the revenue of FinLit's {r.n} listed oil refiners, FY26",
-     "columns": [
-      {
-       "key": "co",
-       "label": "Company",
-       "type": "text",
-       "priority": 1
-      },
-      {
-       "key": "rev",
-       "label": "Revenue",
-       "type": "money",
-       "priority": 1
-      },
-      {
-       "key": "share",
-       "label": "Share of the group",
-       "type": "percent",
-       "priority": 1
-      }
-     ],
-     "rows": [
-      {
-       "good": "none",
-       "cells": {
-        "co": {
-         "text": "Reliance Industries"
-        },
-        "rev": {
-         "cell": "r.0"
-        },
-        "share": {
-         "cell": "r.0.share"
-        }
-       }
-      },
-      {
-       "good": "none",
-       "cells": {
-        "co": {
-         "text": "Indian Oil"
-        },
-        "rev": {
-         "cell": "r.1"
-        },
-        "share": {
-         "cell": "r.1.share"
-        }
-       }
-      },
-      {
-       "good": "none",
-       "cells": {
-        "co": {
-         "text": "Bharat Petroleum"
-        },
-        "rev": {
-         "cell": "r.2"
-        },
-        "share": {
-         "cell": "r.2.share"
-        }
-       }
-      },
-      {
-       "good": "none",
-       "cells": {
-        "co": {
-         "text": "Hindustan Petroleum"
-        },
-        "rev": {
-         "cell": "r.3"
-        },
-        "share": {
-         "cell": "r.3.share"
-        }
-       }
-      }
-     ],
-     "sources": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "kind": "howtoread",
-     "text": "Unlisted makers and imports are not in it.",
-     "sources": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
+     "text": "About Reliance Industries."
     },
     {
      "kind": "nothold",
-     "text": "How the share moved over the years needs the same group each year; a company that listed or merged changes the group, so FinLit sets out only the latest year."
+     "text": "Reliance has several businesses, so its revenue beside a group's would not be a share of one market; its segments show how much each brings in.",
+     "sources": [
+      "s1"
+     ]
     },
     {
      "kind": "sources",
      "items": [
       {
        "id": "s1",
-       "name": "FinLit company report, yearly results, Reliance Industries",
-       "link": "/stocks/RELIANCE#financials"
-      },
-      {
-       "id": "s2",
-       "name": "FinLit company report, yearly results, Indian Oil",
-       "link": "/stocks/IOC#financials"
-      },
-      {
-       "id": "s3",
-       "name": "FinLit company report, yearly results, Bharat Petroleum",
-       "link": "/stocks/BPCL#financials"
-      },
-      {
-       "id": "s4",
-       "name": "FinLit company report, yearly results, Hindustan Petroleum",
-       "link": "/stocks/HINDPETRO#financials"
+       "name": "FinLit company report, Reliance Industries",
+       "link": "/stocks/RELIANCE"
       }
      ]
     },
@@ -804,13 +564,13 @@
      "kind": "followups",
      "items": [
       {
+       "text": "What are Reliance's business segments and how much does each bring in?"
+      },
+      {
        "text": "How were Reliance's latest results?"
       },
       {
-       "text": "How has Reliance changed over the last five years?"
-      },
-      {
-       "text": "Who owns Reliance?"
+       "text": "Who are Reliance's peers?"
       }
      ]
     }
@@ -860,7 +620,7 @@
      "items": [
       {
        "id": "s1",
-       "name": "Reliance Industries, annual report, filed 5 Aug 2026",
+       "name": "Reliance Industries, annual report",
        "date": "2026-08-05",
        "link": "https://example.invalid/ar.pdf"
       }
@@ -946,7 +706,7 @@
      "items": [
       {
        "id": "s1",
-       "name": "Reliance Industries, annual report, filed 5 Aug 2026",
+       "name": "Reliance Industries, annual report",
        "date": "2026-08-05",
        "link": "https://example.invalid/ar.pdf"
       },
@@ -1014,7 +774,7 @@
      "items": [
       {
        "id": "s1",
-       "name": "Reliance Industries, annual report, filed 5 Aug 2026",
+       "name": "Reliance Industries, annual report",
        "date": "2026-08-05",
        "link": "https://example.invalid/ar.pdf"
       }
@@ -1080,7 +840,7 @@
      "items": [
       {
        "id": "s1",
-       "name": "Reliance Industries, annual report, filed 5 Aug 2026",
+       "name": "Reliance Industries, annual report",
        "date": "2026-08-05",
        "link": "https://example.invalid/ar.pdf"
       }
@@ -1146,7 +906,7 @@
      "items": [
       {
        "id": "s1",
-       "name": "Reliance Industries, annual report, filed 5 Aug 2026",
+       "name": "Reliance Industries, annual report",
        "date": "2026-08-05",
        "link": "https://example.invalid/ar.pdf"
       }
@@ -1182,29 +942,29 @@
    "private": false,
    "cells": {
     "promoters.now": {
-     "value": 50.44,
+     "value": 50.1,
      "unit": "pct2",
      "period": "Sep 2026",
      "basis": null,
      "source": "s1",
-     "display": "50.44%"
+     "display": "50.10%"
     },
     "promoters.then": {
-     "value": 50.01,
+     "value": 50.1,
      "unit": "pct2",
      "period": "Sep 2025",
      "basis": null,
      "source": "s1",
-     "display": "50.01%"
+     "display": "50.10%"
     },
     "promoters.chg": {
-     "value": 0.43,
+     "value": 0.0,
      "unit": "pts2",
      "period": "Sep 2026",
      "basis": null,
      "source": "s1",
      "signed": true,
-     "display": "+0.43",
+     "display": "0.00",
      "derived": {
       "formula": "the holding now less the holding a year earlier",
       "op": "difference",
@@ -1215,29 +975,29 @@
      }
     },
     "dii.now": {
-     "value": 21.72,
+     "value": 19.6,
      "unit": "pct2",
      "period": "Sep 2026",
      "basis": null,
      "source": "s1",
-     "display": "21.72%"
+     "display": "19.60%"
     },
     "dii.then": {
-     "value": 20.33,
+     "value": 18.4,
      "unit": "pct2",
      "period": "Sep 2025",
      "basis": null,
      "source": "s1",
-     "display": "20.33%"
+     "display": "18.40%"
     },
     "dii.chg": {
-     "value": 1.39,
+     "value": 1.2,
      "unit": "pts2",
      "period": "Sep 2026",
      "basis": null,
      "source": "s1",
      "signed": true,
-     "display": "+1.39",
+     "display": "+1.20",
      "derived": {
       "formula": "the holding now less the holding a year earlier",
       "op": "difference",
@@ -1248,29 +1008,29 @@
      }
     },
     "fii.now": {
-     "value": 16.67,
+     "value": 19.2,
      "unit": "pct2",
      "period": "Sep 2026",
      "basis": null,
      "source": "s1",
-     "display": "16.67%"
+     "display": "19.20%"
     },
     "fii.then": {
-     "value": 18.65,
+     "value": 20.6,
      "unit": "pct2",
      "period": "Sep 2025",
      "basis": null,
      "source": "s1",
-     "display": "18.65%"
+     "display": "20.60%"
     },
     "fii.chg": {
-     "value": -1.98,
+     "value": -1.4,
      "unit": "pts2",
      "period": "Sep 2026",
      "basis": null,
      "source": "s1",
      "signed": true,
-     "display": "−1.98",
+     "display": "−1.40",
      "derived": {
       "formula": "the holding now less the holding a year earlier",
       "op": "difference",
@@ -1281,29 +1041,29 @@
      }
     },
     "public.now": {
-     "value": 11.07,
+     "value": 11.0,
      "unit": "pct2",
      "period": "Sep 2026",
      "basis": null,
      "source": "s1",
-     "display": "11.07%"
+     "display": "11.00%"
     },
     "public.then": {
-     "value": 10.91,
+     "value": 10.8,
      "unit": "pct2",
      "period": "Sep 2025",
      "basis": null,
      "source": "s1",
-     "display": "10.91%"
+     "display": "10.80%"
     },
     "public.chg": {
-     "value": 0.16,
+     "value": 0.2,
      "unit": "pts2",
      "period": "Sep 2026",
      "basis": null,
      "source": "s1",
      "signed": true,
-     "display": "+0.16",
+     "display": "+0.20",
      "derived": {
       "formula": "the holding now less the holding a year earlier",
       "op": "difference",
@@ -1314,20 +1074,20 @@
      }
     },
     "government.now": {
-     "value": 0.09,
+     "value": 0.1,
      "unit": "pct2",
      "period": "Sep 2026",
      "basis": null,
      "source": "s1",
-     "display": "0.09%"
+     "display": "0.10%"
     },
     "government.then": {
-     "value": 0.09,
+     "value": 0.1,
      "unit": "pct2",
      "period": "Sep 2025",
      "basis": null,
      "source": "s1",
-     "display": "0.09%"
+     "display": "0.10%"
     },
     "government.chg": {
      "value": 0.0,
@@ -1550,7 +1310,7 @@
     },
     {
      "kind": "nothold",
-     "text": "Many insider filings FinLit fetched could not be read as a form, so a trade can be missing.",
+     "text": "Some insider filings can't be read by FinLit yet, so a trade can be missing.",
      "sources": [
       "s1"
      ]
@@ -1691,7 +1451,7 @@
      "kind": "watch",
      "items": [
       {
-       "measure": "The board meeting's outcome",
+       "measure": "What to watch: the results themselves, on 19 Jan 2027",
        "text": "What the board decides, a dividend included, is filed with the exchange that day."
       }
      ],
@@ -1841,7 +1601,7 @@
      "items": [
       {
        "id": "s1",
-       "name": "Reliance Industries, annual report, filed 5 Aug 2026",
+       "name": "Reliance Industries, annual report",
        "date": "2026-08-05",
        "page": 6,
        "link": "https://example.invalid/ar.pdf"
@@ -1929,7 +1689,7 @@
    "blocks": [
     {
      "kind": "verdict",
-     "text": "Reliance's yearly volatility is {vol}. It ranged from {lo} to {hi} over the 52 weeks to 26 Dec 2026. Its beta against the Nifty 50 is {beta}: it moved less than the index; one means moving with it.",
+     "text": "Reliance's yearly volatility is {vol}. Its share price ranged from {lo} to {hi} over the 52 weeks to 26 Dec 2026. Its beta against the Nifty 50 is {beta}: it moved less than the index; one means moving with it.",
      "sources": [
       "s1",
       "s2",
@@ -2006,7 +1766,7 @@
        "good": "none",
        "cells": {
         "m": {
-         "text": "Deepest fall from a high"
+         "text": "Deepest fall from a high, over the last five years"
         },
         "v": {
          "cell": "dd"
@@ -2111,7 +1871,7 @@
    "blocks": [
     {
      "kind": "verdict",
-     "text": "The auditor's report in Reliance's annual report of 5 Aug 2026 gives an unmodified opinion, in the words quoted below. No auditor's resignation or change is among its exchange filings since 2 Jan 2025."
+     "text": "FinLit doesn't call accounts clean or find red flags itself; the auditor's report in Reliance's annual report of 5 Aug 2026 gives an unmodified opinion, in the words quoted below. No auditor's resignation or change is among its exchange filings since 2 Jan 2025."
     },
     {
      "kind": "scope",
@@ -2209,15 +1969,11 @@
      ]
     },
     {
-     "kind": "nothold",
-     "text": "FinLit doesn't call accounts clean, or find red flags of its own: it gives the auditor's words and the scores."
-    },
-    {
      "kind": "sources",
      "items": [
       {
        "id": "s1",
-       "name": "Reliance Industries, annual report, filed 5 Aug 2026",
+       "name": "Reliance Industries, annual report",
        "date": "2026-08-05",
        "link": "https://example.invalid/ar.pdf"
       },
@@ -2343,7 +2099,8 @@
      "period": "FY26",
      "basis": "consolidated",
      "source": "s1",
-     "display": "18.2%",
+     "signed": true,
+     "display": "+18.2%",
      "derived": {
       "formula": "the change on FY25",
       "op": "growth",
@@ -2384,7 +2141,8 @@
      "period": "FY26",
      "basis": "consolidated",
      "source": "s1",
-     "display": "9.1%",
+     "signed": true,
+     "display": "+9.1%",
      "derived": {
       "formula": "the change on FY25",
       "op": "growth",
@@ -2425,7 +2183,8 @@
      "period": "FY26",
      "basis": "consolidated",
      "source": "s1",
-     "display": "25.0%",
+     "signed": true,
+     "display": "+25.0%",
      "derived": {
       "formula": "the change on FY25",
       "op": "growth",
@@ -2466,7 +2225,8 @@
      "period": "FY26",
      "basis": "consolidated",
      "source": "s1",
-     "display": "5.9%",
+     "signed": true,
+     "display": "+5.9%",
      "derived": {
       "formula": "the change on FY25",
       "op": "growth",
@@ -2787,7 +2547,7 @@
     },
     {
      "kind": "nothold",
-     "text": "Some markets have an official count, kept by the body that collects it; FinLit doesn't hold those counts.",
+     "text": "HDFC Bank has several businesses, so its revenue beside a group's would not be a share of one market; its segments show how much each brings in.",
      "sources": [
       "s1"
      ]
@@ -2806,13 +2566,13 @@
      "kind": "followups",
      "items": [
       {
+       "text": "What are HDFC Bank's business segments and how much does each bring in?"
+      },
+      {
        "text": "How were HDFC Bank's latest results?"
       },
       {
        "text": "Who are HDFC Bank's peers?"
-      },
-      {
-       "text": "How has HDFC Bank changed over the last five years?"
       }
      ]
     }
@@ -2862,7 +2622,7 @@
      "items": [
       {
        "id": "s1",
-       "name": "HDFC Bank, annual report, filed 5 Aug 2026",
+       "name": "HDFC Bank, annual report",
        "date": "2026-08-05",
        "link": "https://example.invalid/ar.pdf"
       }
@@ -2900,7 +2660,7 @@
    "blocks": [
     {
      "kind": "verdict",
-     "text": "FinLit hasn't read what HDFC Bank's newest annual report says on who runs it. Its exchange filing of 5 Oct 2026 records: appointment of Mr S Iyer as Group Head, Retail Assets."
+     "text": "FinLit hasn't read the corporate governance report of HDFC Bank's newest annual report yet. Its exchange filing of 5 Oct 2026 records: appointment of Mr S Iyer as Group Head, Retail Assets."
     },
     {
      "kind": "scope",
@@ -2974,7 +2734,7 @@
      "items": [
       {
        "id": "s1",
-       "name": "HDFC Bank, annual report, filed 5 Aug 2026",
+       "name": "HDFC Bank, annual report",
        "date": "2026-08-05",
        "link": "https://example.invalid/ar.pdf"
       }
@@ -3012,7 +2772,7 @@
    "blocks": [
     {
      "kind": "verdict",
-     "text": "FinLit hasn't read what HDFC Bank's newest annual report says on related-party transactions."
+     "text": "FinLit hasn't read the related-party note of HDFC Bank's newest annual report yet."
     },
     {
      "kind": "scope",
@@ -3095,7 +2855,7 @@
      "items": [
       {
        "id": "s1",
-       "name": "HDFC Bank, annual report, filed 5 Aug 2026",
+       "name": "HDFC Bank, annual report",
        "date": "2026-08-05",
        "link": "https://example.invalid/ar.pdf"
       }
@@ -3130,96 +2890,30 @@
    },
    "private": false,
    "cells": {
-    "promoters.now": {
-     "value": 50.44,
-     "unit": "pct2",
-     "period": "Sep 2026",
-     "basis": null,
-     "source": "s1",
-     "display": "50.44%"
-    },
-    "promoters.then": {
-     "value": 50.01,
-     "unit": "pct2",
-     "period": "Sep 2025",
-     "basis": null,
-     "source": "s1",
-     "display": "50.01%"
-    },
-    "promoters.chg": {
-     "value": 0.43,
-     "unit": "pts2",
-     "period": "Sep 2026",
-     "basis": null,
-     "source": "s1",
-     "signed": true,
-     "display": "+0.43",
-     "derived": {
-      "formula": "the holding now less the holding a year earlier",
-      "op": "difference",
-      "inputs": [
-       "promoters.now",
-       "promoters.then"
-      ]
-     }
-    },
-    "dii.now": {
-     "value": 21.72,
-     "unit": "pct2",
-     "period": "Sep 2026",
-     "basis": null,
-     "source": "s1",
-     "display": "21.72%"
-    },
-    "dii.then": {
-     "value": 20.33,
-     "unit": "pct2",
-     "period": "Sep 2025",
-     "basis": null,
-     "source": "s1",
-     "display": "20.33%"
-    },
-    "dii.chg": {
-     "value": 1.39,
-     "unit": "pts2",
-     "period": "Sep 2026",
-     "basis": null,
-     "source": "s1",
-     "signed": true,
-     "display": "+1.39",
-     "derived": {
-      "formula": "the holding now less the holding a year earlier",
-      "op": "difference",
-      "inputs": [
-       "dii.now",
-       "dii.then"
-      ]
-     }
-    },
     "fii.now": {
-     "value": 16.67,
+     "value": 48.1,
      "unit": "pct2",
      "period": "Sep 2026",
      "basis": null,
      "source": "s1",
-     "display": "16.67%"
+     "display": "48.10%"
     },
     "fii.then": {
-     "value": 18.65,
+     "value": 52.0,
      "unit": "pct2",
      "period": "Sep 2025",
      "basis": null,
      "source": "s1",
-     "display": "18.65%"
+     "display": "52.00%"
     },
     "fii.chg": {
-     "value": -1.98,
+     "value": -3.9,
      "unit": "pts2",
      "period": "Sep 2026",
      "basis": null,
      "source": "s1",
      "signed": true,
-     "display": "−1.98",
+     "display": "−3.90",
      "derived": {
       "formula": "the holding now less the holding a year earlier",
       "op": "difference",
@@ -3229,30 +2923,63 @@
       ]
      }
     },
-    "public.now": {
-     "value": 11.07,
+    "dii.now": {
+     "value": 35.8,
      "unit": "pct2",
      "period": "Sep 2026",
      "basis": null,
      "source": "s1",
-     "display": "11.07%"
+     "display": "35.80%"
     },
-    "public.then": {
-     "value": 10.91,
+    "dii.then": {
+     "value": 31.7,
      "unit": "pct2",
      "period": "Sep 2025",
      "basis": null,
      "source": "s1",
-     "display": "10.91%"
+     "display": "31.70%"
     },
-    "public.chg": {
-     "value": 0.16,
+    "dii.chg": {
+     "value": 4.1,
      "unit": "pts2",
      "period": "Sep 2026",
      "basis": null,
      "source": "s1",
      "signed": true,
-     "display": "+0.16",
+     "display": "+4.10",
+     "derived": {
+      "formula": "the holding now less the holding a year earlier",
+      "op": "difference",
+      "inputs": [
+       "dii.now",
+       "dii.then"
+      ]
+     }
+    },
+    "public.now": {
+     "value": 16.0,
+     "unit": "pct2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "16.00%"
+    },
+    "public.then": {
+     "value": 16.2,
+     "unit": "pct2",
+     "period": "Sep 2025",
+     "basis": null,
+     "source": "s1",
+     "display": "16.20%"
+    },
+    "public.chg": {
+     "value": -0.2,
+     "unit": "pts2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "signed": true,
+     "display": "−0.20",
      "derived": {
       "formula": "the holding now less the holding a year earlier",
       "op": "difference",
@@ -3263,20 +2990,20 @@
      }
     },
     "government.now": {
-     "value": 0.09,
+     "value": 0.1,
      "unit": "pct2",
      "period": "Sep 2026",
      "basis": null,
      "source": "s1",
-     "display": "0.09%"
+     "display": "0.10%"
     },
     "government.then": {
-     "value": 0.09,
+     "value": 0.1,
      "unit": "pct2",
      "period": "Sep 2025",
      "basis": null,
      "source": "s1",
-     "display": "0.09%"
+     "display": "0.10%"
     },
     "government.chg": {
      "value": 0.0,
@@ -3343,16 +3070,16 @@
        "good": "none",
        "cells": {
         "who": {
-         "text": "Promoters"
+         "text": "Foreign institutions"
         },
         "now": {
-         "cell": "promoters.now"
+         "cell": "fii.now"
         },
         "then": {
-         "cell": "promoters.then"
+         "cell": "fii.then"
         },
         "change": {
-         "cell": "promoters.chg"
+         "cell": "fii.chg"
         }
        }
       },
@@ -3370,23 +3097,6 @@
         },
         "change": {
          "cell": "dii.chg"
-        }
-       }
-      },
-      {
-       "good": "none",
-       "cells": {
-        "who": {
-         "text": "Foreign institutions"
-        },
-        "now": {
-         "cell": "fii.now"
-        },
-        "then": {
-         "cell": "fii.then"
-        },
-        "change": {
-         "cell": "fii.chg"
         }
        }
       },
@@ -3434,11 +3144,11 @@
      "title": "What stands out",
      "items": [
       {
-       "claim": "Foreign institutions hold less than a year ago: {fii.now} of the shares, against {fii.then}.",
+       "claim": "Indian institutions hold more than a year ago: {dii.now} of the shares, against {dii.then}.",
        "meaning": "The filing shows the holding at the quarter's end, not why it changed."
       },
       {
-       "claim": "Indian institutions hold more than a year ago: {dii.now} of the shares, against {dii.then}."
+       "claim": "Foreign institutions hold less than a year ago: {fii.now} of the shares, against {fii.then}."
       }
      ],
      "sources": [
@@ -3609,7 +3319,7 @@
     },
     {
      "kind": "nothold",
-     "text": "Many insider filings FinLit fetched could not be read as a form, so a trade can be missing."
+     "text": "Some insider filings can't be read by FinLit yet, so a trade can be missing."
     },
     {
      "kind": "sources",
@@ -3755,7 +3465,7 @@
      "kind": "watch",
      "items": [
       {
-       "measure": "The board meeting's outcome",
+       "measure": "What to watch: the results themselves, on 16 Jan 2027",
        "text": "What the board decides, a dividend included, is filed with the exchange that day."
       }
      ],
@@ -3917,7 +3627,7 @@
      "items": [
       {
        "id": "s1",
-       "name": "HDFC Bank, annual report, filed 5 Aug 2026",
+       "name": "HDFC Bank, annual report",
        "date": "2026-08-05",
        "page": 4,
        "link": "https://example.invalid/ar.pdf"
@@ -4003,7 +3713,7 @@
    "blocks": [
     {
      "kind": "verdict",
-     "text": "HDFC Bank's yearly volatility is {vol}. It ranged from {lo} to {hi} over the 52 weeks to 26 Dec 2026.",
+     "text": "HDFC Bank's yearly volatility is {vol}. Its share price ranged from {lo} to {hi} over the 52 weeks to 26 Dec 2026.",
      "sources": [
       "s1",
       "s2"
@@ -4079,7 +3789,7 @@
        "good": "none",
        "cells": {
         "m": {
-         "text": "Deepest fall from a high"
+         "text": "Deepest fall from a high, over the last five years"
         },
         "v": {
          "cell": "dd"
@@ -4146,7 +3856,7 @@
    "blocks": [
     {
      "kind": "verdict",
-     "text": "The auditor's report in HDFC Bank's annual report of 5 Aug 2026 gives an unmodified opinion, in the words quoted below. No auditor's resignation or change is among its exchange filings since 2 Jan 2025."
+     "text": "FinLit doesn't call accounts clean or find red flags itself; the auditor's report in HDFC Bank's annual report of 5 Aug 2026 gives an unmodified opinion, in the words quoted below. No auditor's resignation or change is among its exchange filings since 2 Jan 2025."
     },
     {
      "kind": "scope",
@@ -4171,15 +3881,11 @@
      "text": "FinLit's accounting checks (the Piotroski, Beneish and Altman scores) are part of the Gold and Platinum plans."
     },
     {
-     "kind": "nothold",
-     "text": "FinLit doesn't call accounts clean, or find red flags of its own: it gives the auditor's words and the scores."
-    },
-    {
      "kind": "sources",
      "items": [
       {
        "id": "s1",
-       "name": "HDFC Bank, annual report, filed 5 Aug 2026",
+       "name": "HDFC Bank, annual report",
        "date": "2026-08-05",
        "link": "https://example.invalid/ar.pdf"
       }
@@ -4327,7 +4033,7 @@
    "blocks": [
     {
      "kind": "verdict",
-     "text": "FinLit hasn't read what Stylam's newest annual report says on contingent liabilities, litigation and guarantees."
+     "text": "FinLit hasn't read the contingent liabilities note of Stylam's newest annual report yet."
     },
     {
      "kind": "scope",
@@ -4382,7 +4088,7 @@
    "blocks": [
     {
      "kind": "verdict",
-     "text": "FinLit hasn't read what Stylam's newest annual report says on who runs it."
+     "text": "FinLit hasn't read the corporate governance report of Stylam's newest annual report yet."
     },
     {
      "kind": "scope",
@@ -4492,7 +4198,7 @@
    "blocks": [
     {
      "kind": "verdict",
-     "text": "FinLit hasn't read what Stylam's newest annual report says on related-party transactions."
+     "text": "FinLit hasn't read the related-party note of Stylam's newest annual report yet."
     },
     {
      "kind": "scope",
@@ -4547,7 +4253,7 @@
    "blocks": [
     {
      "kind": "verdict",
-     "text": "FinLit hasn't read the auditor's report in Stylam's newest annual report. FinLit holds none of its exchange filings yet, so it can't say whether its auditor changed."
+     "text": "FinLit hasn't read the auditor's report in Stylam's newest annual report yet. FinLit holds none of its exchange filings yet, so it can't say whether its auditor changed."
     },
     {
      "kind": "scope",
@@ -4600,154 +4306,22 @@
    "private": false,
    "cells": {
     "promoters.now": {
-     "value": 50.44,
+     "value": 54.6,
      "unit": "pct2",
      "period": "Sep 2026",
      "basis": null,
      "source": "s1",
-     "display": "50.44%"
+     "display": "54.60%"
     },
     "promoters.then": {
-     "value": 50.01,
+     "value": 54.6,
      "unit": "pct2",
      "period": "Sep 2025",
      "basis": null,
      "source": "s1",
-     "display": "50.01%"
+     "display": "54.60%"
     },
     "promoters.chg": {
-     "value": 0.43,
-     "unit": "pts2",
-     "period": "Sep 2026",
-     "basis": null,
-     "source": "s1",
-     "signed": true,
-     "display": "+0.43",
-     "derived": {
-      "formula": "the holding now less the holding a year earlier",
-      "op": "difference",
-      "inputs": [
-       "promoters.now",
-       "promoters.then"
-      ]
-     }
-    },
-    "dii.now": {
-     "value": 21.72,
-     "unit": "pct2",
-     "period": "Sep 2026",
-     "basis": null,
-     "source": "s1",
-     "display": "21.72%"
-    },
-    "dii.then": {
-     "value": 20.33,
-     "unit": "pct2",
-     "period": "Sep 2025",
-     "basis": null,
-     "source": "s1",
-     "display": "20.33%"
-    },
-    "dii.chg": {
-     "value": 1.39,
-     "unit": "pts2",
-     "period": "Sep 2026",
-     "basis": null,
-     "source": "s1",
-     "signed": true,
-     "display": "+1.39",
-     "derived": {
-      "formula": "the holding now less the holding a year earlier",
-      "op": "difference",
-      "inputs": [
-       "dii.now",
-       "dii.then"
-      ]
-     }
-    },
-    "fii.now": {
-     "value": 16.67,
-     "unit": "pct2",
-     "period": "Sep 2026",
-     "basis": null,
-     "source": "s1",
-     "display": "16.67%"
-    },
-    "fii.then": {
-     "value": 18.65,
-     "unit": "pct2",
-     "period": "Sep 2025",
-     "basis": null,
-     "source": "s1",
-     "display": "18.65%"
-    },
-    "fii.chg": {
-     "value": -1.98,
-     "unit": "pts2",
-     "period": "Sep 2026",
-     "basis": null,
-     "source": "s1",
-     "signed": true,
-     "display": "−1.98",
-     "derived": {
-      "formula": "the holding now less the holding a year earlier",
-      "op": "difference",
-      "inputs": [
-       "fii.now",
-       "fii.then"
-      ]
-     }
-    },
-    "public.now": {
-     "value": 11.07,
-     "unit": "pct2",
-     "period": "Sep 2026",
-     "basis": null,
-     "source": "s1",
-     "display": "11.07%"
-    },
-    "public.then": {
-     "value": 10.91,
-     "unit": "pct2",
-     "period": "Sep 2025",
-     "basis": null,
-     "source": "s1",
-     "display": "10.91%"
-    },
-    "public.chg": {
-     "value": 0.16,
-     "unit": "pts2",
-     "period": "Sep 2026",
-     "basis": null,
-     "source": "s1",
-     "signed": true,
-     "display": "+0.16",
-     "derived": {
-      "formula": "the holding now less the holding a year earlier",
-      "op": "difference",
-      "inputs": [
-       "public.now",
-       "public.then"
-      ]
-     }
-    },
-    "government.now": {
-     "value": 0.09,
-     "unit": "pct2",
-     "period": "Sep 2026",
-     "basis": null,
-     "source": "s1",
-     "display": "0.09%"
-    },
-    "government.then": {
-     "value": 0.09,
-     "unit": "pct2",
-     "period": "Sep 2025",
-     "basis": null,
-     "source": "s1",
-     "display": "0.09%"
-    },
-    "government.chg": {
      "value": 0.0,
      "unit": "pts2",
      "period": "Sep 2026",
@@ -4759,8 +4333,107 @@
       "formula": "the holding now less the holding a year earlier",
       "op": "difference",
       "inputs": [
-       "government.now",
-       "government.then"
+       "promoters.now",
+       "promoters.then"
+      ]
+     }
+    },
+    "public.now": {
+     "value": 31.4,
+     "unit": "pct2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "31.40%"
+    },
+    "public.then": {
+     "value": 33.1,
+     "unit": "pct2",
+     "period": "Sep 2025",
+     "basis": null,
+     "source": "s1",
+     "display": "33.10%"
+    },
+    "public.chg": {
+     "value": -1.7,
+     "unit": "pts2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "signed": true,
+     "display": "−1.70",
+     "derived": {
+      "formula": "the holding now less the holding a year earlier",
+      "op": "difference",
+      "inputs": [
+       "public.now",
+       "public.then"
+      ]
+     }
+    },
+    "dii.now": {
+     "value": 9.8,
+     "unit": "pct2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "9.80%"
+    },
+    "dii.then": {
+     "value": 7.5,
+     "unit": "pct2",
+     "period": "Sep 2025",
+     "basis": null,
+     "source": "s1",
+     "display": "7.50%"
+    },
+    "dii.chg": {
+     "value": 2.3,
+     "unit": "pts2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "signed": true,
+     "display": "+2.30",
+     "derived": {
+      "formula": "the holding now less the holding a year earlier",
+      "op": "difference",
+      "inputs": [
+       "dii.now",
+       "dii.then"
+      ]
+     }
+    },
+    "fii.now": {
+     "value": 4.2,
+     "unit": "pct2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "4.20%"
+    },
+    "fii.then": {
+     "value": 4.8,
+     "unit": "pct2",
+     "period": "Sep 2025",
+     "basis": null,
+     "source": "s1",
+     "display": "4.80%"
+    },
+    "fii.chg": {
+     "value": -0.6,
+     "unit": "pts2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "signed": true,
+     "display": "−0.60",
+     "derived": {
+      "formula": "the holding now less the holding a year earlier",
+      "op": "difference",
+      "inputs": [
+       "fii.now",
+       "fii.then"
       ]
      }
     }
@@ -4829,6 +4502,23 @@
        "good": "none",
        "cells": {
         "who": {
+         "text": "Retail and others"
+        },
+        "now": {
+         "cell": "public.now"
+        },
+        "then": {
+         "cell": "public.then"
+        },
+        "change": {
+         "cell": "public.chg"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "who": {
          "text": "Indian institutions"
         },
         "now": {
@@ -4858,40 +4548,6 @@
          "cell": "fii.chg"
         }
        }
-      },
-      {
-       "good": "none",
-       "cells": {
-        "who": {
-         "text": "Retail and others"
-        },
-        "now": {
-         "cell": "public.now"
-        },
-        "then": {
-         "cell": "public.then"
-        },
-        "change": {
-         "cell": "public.chg"
-        }
-       }
-      },
-      {
-       "good": "none",
-       "cells": {
-        "who": {
-         "text": "Government"
-        },
-        "now": {
-         "cell": "government.now"
-        },
-        "then": {
-         "cell": "government.then"
-        },
-        "change": {
-         "cell": "government.chg"
-        }
-       }
       }
      ],
      "sources": [
@@ -4903,11 +4559,14 @@
      "title": "What stands out",
      "items": [
       {
-       "claim": "Foreign institutions hold less than a year ago: {fii.now} of the shares, against {fii.then}.",
+       "claim": "Indian institutions hold more than a year ago: {dii.now} of the shares, against {dii.then}.",
        "meaning": "The filing shows the holding at the quarter's end, not why it changed."
       },
       {
-       "claim": "Indian institutions hold more than a year ago: {dii.now} of the shares, against {dii.then}."
+       "claim": "Retail and other holders hold less than a year ago: {public.now} of the shares, against {public.then}."
+      },
+      {
+       "claim": "Foreign institutions hold less than a year ago: {fii.now} of the shares, against {fii.then}."
       }
      ],
      "sources": [
@@ -4968,7 +4627,7 @@
     },
     {
      "kind": "nothold",
-     "text": "Many insider filings FinLit fetched could not be read as a form, so a trade can be missing.",
+     "text": "Some insider filings can't be read by FinLit yet, so a trade can be missing.",
      "sources": [
       "s1"
      ]
@@ -5070,7 +4729,7 @@
    "blocks": [
     {
      "kind": "verdict",
-     "text": "FinLit hasn't read what Stylam's newest annual report says on the risks it names."
+     "text": "FinLit hasn't read the risks section of Stylam's newest annual report yet."
     },
     {
      "kind": "scope",
@@ -5267,7 +4926,7 @@
    "blocks": [
     {
      "kind": "verdict",
-     "text": "FinLit hasn't read the auditor's report in Stylam's newest annual report. FinLit holds none of its exchange filings yet, so it can't say whether its auditor changed."
+     "text": "FinLit doesn't call accounts clean or find red flags itself, and it hasn't read the auditor's report in Stylam's newest annual report yet. FinLit holds none of its exchange filings yet, so it can't say whether its auditor changed."
     },
     {
      "kind": "scope",
@@ -5280,7 +4939,7 @@
     },
     {
      "kind": "nothold",
-     "text": "FinLit doesn't call accounts clean, or find red flags of its own: it gives the auditor's words and the scores.",
+     "text": "A company prints the auditor's report in its annual report, before the accounts.",
      "sources": [
       "s1"
      ]
