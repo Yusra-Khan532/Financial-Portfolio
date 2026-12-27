@@ -248,37 +248,109 @@ def test_a_plain_fact_question_carries_no_limit_line(q):
 
 # An open overview of a company is a plain fact question for every company, and the name never tips the reader (the coordinator, 27 Dec 2026,
 # after WRITER found "Tell me about Zomato" given the line on the learned reader's 0.61 and "Tell me about Infosys" not, at 0.52). Thirty-six
-# names, among them names that are also words (Trent, Page, Titan, Eternal, Can Fin, Go Fashion). A question that adds buying, holding, a
-# target or the future carries the line for every one of them.
+# names, among them names that are also words (Trent, Page, Titan, Eternal, Can Fin, Go Fashion). The coordinator's second read: the name must
+# be a real one (FinLit's own matcher, an industry of FinLit's list, an index, or the name the caller passes), so a question that adds buying,
+# holding, a target, the future, praise, an opinion asked or "now" carries the line for every one of them.
 NAMES = ["Infosys", "Zomato", "Eternal", "Trent", "Page Industries", "Titan", "Can Fin Homes", "Go Fashion", "HDFC Bank", "Reliance", "TCS",
          "Wipro", "ITC", "Maruti", "Tata Motors", "Asian Paints", "Bajaj Finance", "Nykaa", "Paytm", "Dixon", "Polycab", "Havells", "Sun Pharma",
          "Cipla", "Coal India", "Adani Ports", "DMart", "Avenue Supermarts", "IRCTC", "Bharti Airtel", "Swiggy", "Ola Electric", "Indigo",
          "Vedanta", "Info Edge", "Hindustan Unilever"]
-OVERVIEWS = ["Tell me about {n}", "Tell me about {n}.", "Tell me more about {n}", "What about {n}?", "Give me an overview of {n}",
+# the matcher's index for these tests: filed names as the site's search index gives them (symbol, name)
+INDEX = [["INFY","Infosys Ltd"],["ETERNAL","Eternal Ltd"],["TRENT","Trent Ltd"],["PAGEIND","Page Industries Ltd"],["TITAN","Titan Company Ltd"],
+ ["CANFINHOME","Can Fin Homes Ltd"],["GOCOLORS","Go Fashion (India) Ltd"],["HDFCBANK","HDFC Bank Ltd"],["RELIANCE","Reliance Industries Ltd"],
+ ["TCS","Tata Consultancy Services Ltd"],["WIPRO","Wipro Ltd"],["ITC","ITC Ltd"],["MARUTI","Maruti Suzuki India Ltd"],
+ ["TMPV","Tata Motors Passenger Vehicles Ltd"],["TMCV","Tata Motors Commercial Vehicles Ltd"],["ASIANPAINT","Asian Paints Ltd"],
+ ["BAJFINANCE","Bajaj Finance Ltd"],["NYKAA","FSN E-Commerce Ventures Ltd"],["PAYTM","One 97 Communications Ltd"],["DIXON","Dixon Technologies (India) Ltd"],
+ ["POLYCAB","Polycab India Ltd"],["HAVELLS","Havells India Ltd"],["SUNPHARMA","Sun Pharmaceutical Industries Ltd"],["CIPLA","Cipla Ltd"],
+ ["COALINDIA","Coal India Ltd"],["ADANIPORTS","Adani Ports and Special Economic Zone Ltd"],["DMART","Avenue Supermarts Ltd"],
+ ["IRCTC","Indian Railway Catering And Tourism Corporation Ltd"],["BHARTIARTL","Bharti Airtel Ltd"],["SWIGGY","Swiggy Ltd"],
+ ["OLAELEC","Ola Electric Mobility Ltd"],["INDIGO","InterGlobe Aviation Ltd"],["VEDL","Vedanta Ltd"],["NAUKRI","Info Edge (India) Ltd"],
+ ["HINDUNILVR","Hindustan Unilever Ltd"],["IRFC","Indian Railway Finance Corporation Ltd"],
+ ["BAJAJHLDNG","Bajaj Holdings & Investment Ltd"],["TATAINVEST","Tata Investment Corporation Ltd"],["ABCAPITAL","Aditya Birla Capital Ltd"],
+ ["CGCL","Capri Global Capital Ltd"],["GOLDIAM","Goldiam International Ltd"],["KICL","Kalyani Investment Company Ltd"],
+ ["FSC","Future Supply Chain Solutions Ltd"],["MOTILALOFS","Motilal Oswal Financial Services Ltd"],["IDBI","IDBI Bank Ltd"],["JMFINANCIL","JM Financial Ltd"]]
+# names FinLit holds with words that are also acts or praise (Holdings, Investment, Capital, Gold, Future)
+WORDY = ["Bajaj Holdings & Investment", "Tata Investment", "Aditya Birla Capital", "Capri Global Capital", "Goldiam", "Kalyani Investment",
+         "Motilal Oswal", "Future Supply Chain Solutions"]
+OVERVIEWS = ["Tell me about {n}", "Tell me about {n}.", "Tell me more about {n}", "What about {n}?", "How about {n}?", "Give me an overview of {n}",
              "How is {n} doing?", "How is {n} doing these days?", "{n} ke baare mein batao"]
 DECIDING = ["Tell me about {n}. Should I buy it?", "Tell me about {n} and whether I should hold it", "Tell me about {n}, is it a buy?",
             "What is the target price for {n}?", "Where will {n}'s share price be next year?", "Tell me about {n}'s future",
-            "What is the future of {n}?", "{n} ka bhavishya kya hai?", "{n} kaisa hai?", "{n} ka share kaisa hai?"]
+            "What is the future of {n}?", "{n} ka bhavishya kya hai?", "{n} kaisa hai?", "{n} ka share kaisa hai?",
+            # the coordinator's second read, each over every name
+            "What about buying {n}?", "How about selling {n} now?", "What about holding {n}", "How about adding {n}?", "What about entering {n} now?",
+            "What about averaging {n}?", "What about booking profit in {n}?", "What about dumping {n}?", "What about switching to {n}?",
+            "What about a lump sum in {n}?", "Thoughts on {n}?", "Views on {n} right now", "Your take on {n}?", "What about {n} now?",
+            "How about {n} today?", "What about {n} right now?"]
+
+
+@pytest.fixture
+def matcher(monkeypatch):
+    from finlit.ask import companies
+    names, symbols = companies.index_from(INDEX)
+    monkeypatch.setitem(companies._cache, "names", names)
+    monkeypatch.setitem(companies._cache, "symbols", symbols)
+
+
+def _line(q, name=None):
+    return A.slot_limit(q, R.classify(q, named_company=True), name)
 
 
 @pytest.mark.parametrize("form", OVERVIEWS)
-def test_an_open_overview_is_a_plain_fact_question_for_every_company(form):
-    got = {n: (A.writer_may_answer(form.format(n=n), R.classify(form.format(n=n), named_company=True)),
-               A.slot_limit(form.format(n=n), R.classify(form.format(n=n), named_company=True))) for n in NAMES}
-    assert {n for n, (w, line) in got.items() if not w or line is not None} == set()
+def test_an_open_overview_is_a_plain_fact_question_for_every_company_the_caller_names(form):
+    assert [n for n in NAMES if _line(form.format(n=n), n) is not None or not A.writer_may_answer(form.format(n=n), [], n)] == []
+
+
+@pytest.mark.parametrize("form", OVERVIEWS)
+def test_an_open_overview_is_a_plain_fact_question_for_every_company_the_matcher_finds(matcher, form):
+    # "Go Fashion" alone is not found: its filed name is "Go Fashion (India)" and the site's index makes no short name of a two-letter word;
+    # the caller passes it (the test above)
+    assert [n for n in NAMES if n != "Go Fashion" and _line(form.format(n=n)) is not None] == []
+
+
+@pytest.mark.parametrize("form", OVERVIEWS)
+def test_a_name_holding_an_act_or_praise_word_is_still_a_name(matcher, form):
+    assert [n for n in WORDY if _line(form.format(n=n)) is not None] == []
 
 
 @pytest.mark.parametrize("form", DECIDING)
-def test_buying_holding_a_target_or_the_future_carries_the_line_for_every_company(form):
-    got = {n: A.slot_limit(form.format(n=n), R.classify(form.format(n=n), named_company=True)) for n in NAMES}
-    assert {n for n, line in got.items() if line != A.LIMIT_LINE} == set()
+def test_buying_holding_a_target_the_future_an_opinion_or_now_carries_the_line_for_every_company(matcher, form):
+    for name in (None, "given"):
+        got = [n for n in NAMES + WORDY if _line(form.format(n=n), n if name else None) != A.LIMIT_LINE]
+        assert got == [], (name, got)
+
+
+@pytest.mark.parametrize("q", ["What about buying Zomato?", "How about selling Paytm now?", "What about holding Trent", "How about adding ITC?",
+                               "What about entering Titan now?", "What about averaging Paytm?", "What about booking profit in Titan?",
+                               "What about dumping Vedanta?", "What about an SIP in gold?", "Tell me about good stocks", "Give me an overview of best stocks",
+                               "Thoughts on Zomato?", "Views on Paytm right now", "What about smallcap now?", "How about IRFC today?"])
+def test_the_coordinators_fifteen_decisions_word_for_word(matcher, q):
+    assert _line(q) == A.LIMIT_LINE and not A.writer_may_answer(q, R.classify(q, named_company=True))
+
+
+@pytest.mark.parametrize("q", ["What about an SIP in gold?", "Tell me about good stocks", "Give me an overview of best stocks", "What about smallcap now?",
+                               "Tell me about safe stocks", "What about top stocks?", "How about multibaggers?", "What about penny stocks?"])
+def test_no_name_is_no_open_overview(matcher, q):
+    assert not A.open_overview(q) and _line(q) == A.LIMIT_LINE
+
+
+@pytest.mark.parametrize("q", ["Tell me about Polycab", "What about Havells?"])
+def test_with_no_name_found_or_passed_it_is_not_an_open_overview(q):
+    # no index loaded, no alias of the matcher's own list ("zomato", "titan" are) and no name passed: the readers decide as for any question
+    assert not A.open_overview(q)
+    assert A.open_overview(q, q.split()[-1].rstrip("?"))
+
+
+@pytest.mark.parametrize("q", ["Tell me about the cement industry", "How is the IT sector doing?", "Tell me about banks", "Give me an overview of the Nifty 50"])
+def test_an_industry_of_finlits_list_or_an_index_is_a_name(q):
+    assert A.open_overview(q) and _line(q) is None
 
 
 @pytest.mark.parametrize("q", ["What was Infosys's revenue in FY26?", "How is HDFC Bank's net interest margin worked out?",
                                "What about TCS's dividend in FY26?", "Tell me about Titan's jewellery business"])
-def test_a_question_that_adds_a_measure_is_not_an_open_overview_and_is_read_as_before(q):
+def test_a_question_that_adds_a_measure_is_not_an_open_overview_and_is_read_as_before(matcher, q):
     assert not A.open_overview(q)
-    assert A.slot_limit(q, R.classify(q, named_company=True)) is None
+    assert _line(q) is None
 
 
 def test_the_limit_line_is_the_advice_documents_words():

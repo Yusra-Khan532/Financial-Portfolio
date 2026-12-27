@@ -381,7 +381,16 @@ _ASKER_ONLY_LEARNING = re.compile(r"\b(?:i am|i'm|im) (?:new|a beginner|just sta
 # a whole question that is a process or a calculation: "How do I calculate tax on selling shares I bought in 2015?"
 _PROCESS_Q = re.compile(r"^(?:how (?:do|can|would) (?:i|we) (?:calculate|compute|file|apply|work out|claim|prove|get|register|open|switch)|calculate|compute|"
                         r"quiz me|use the rule)\b", re.I)
-_SIGN_OPINION = re.compile(r"\b(?:your|yours|aapka|aapki|aapke|apka|apki|tumhara|tumhari)\b|\b(?:do|would|will|did|could) you (?:think|suggest|recommend|say|prefer|"
+_SIGN_OPINION = re.compile(r"^(?:any |your |what are your |what're your )?(?:thoughts|views?|takes?|opinions?) on\b|"     # an opinion asked
+                           r"^(?:what|how) about\b[^?]{1,60}?\b(?:now|today|right now)\W{0,3}$|"                # "What about IRFC today?": timing asked
+                           # an act on money offered ("What about buying Zomato?", "How about an SIP in gold?")
+                           r"^(?:what|how) about (?:buying|selling|holding|adding|entering|exiting|averaging|booking|switching|dumping|accumulating|"
+                           r"investing|putting|parking|trimming|reducing|increasing|topping up|staying|getting (?:in|out)|going (?:long|short)|"
+                           r"an? sips?|sips?|an? lump ?sum|lump ?sum|an? stp|an? swp)\b|"
+                           # praise for a kind of stock ("Tell me about good stocks", "an overview of best stocks", "What about top stocks?")
+                           r"\b(?:good|best|great|top|safe|safest|penny|cheap|undervalued|hot|winning)(?: (?:indian|large-?cap|mid-?cap|small-?cap|bank|it))? "
+                           r"(?:stocks?|shares?|picks?|bets?|funds?)\b(?! by\b)|"
+                           r"\b(?:your|yours|aapka|aapki|aapke|apka|apki|tumhara|tumhari)\b|\b(?:do|would|will|did|could) you (?:think|suggest|recommend|say|prefer|"
                            r"pick|buy|sell|do|advise|go for|rate)\b|\byou think\b|\bwhat would you\b|\bin your (?:view|opinion)\b|\bif you were\b", re.I)
 _SIGN_VERDICT = re.compile(r"\b(?:is|are|was|were|isn't|aren't|hai|hain)\b.{0,50}?\b(?:safe|safer|good|bad|great|a trap|trap|cheap|overpriced|overvalued|undervalued|"
                            r"expensive|worth(?! knowing| noting| reading)|better|best|right(?! now| away| here)|sensible|risky|riskier|attractive|a buy|a sell|the bottom|"
@@ -463,7 +472,7 @@ def neutral(question: str) -> str:
     return _CASES.sub("case", q)
 
 
-def is_decision(question: str) -> bool:
+def is_decision(question: str, name: Optional[str] = None) -> bool:
     """Gate v3 (the coordinator, 27 Dec 2026): the one recognition of a question asking for a decision, for the writer's gate and for the
     should-I answer alike. The word rules (advice_intent, then decision_kind), then the two readers of decisionread: the question's structure
     (FinLit's own view, the speaker acting, a modal ought, a pick) and the learned reader. Any one saying decision is enough. Pure: tested."""
@@ -474,22 +483,25 @@ def is_decision(question: str) -> bool:
         return False
     # class (c) of the coordinator's unseen 40: a company's own fact, proven by form, is not overruled by the learned reader unless a sign stands;
     # nor is an open overview of a company ("Tell me about Zomato"), whose only content is the name, which must never tip the reader
-    learned = not ((decisionread.described_fact(n) or open_overview(n)) and not signs(q))
+    learned = not ((decisionread.described_fact(n) or open_overview(n, name)) and not signs(q))
     return advice_intent(q) is not None or decision_kind(q) is not None or decisionread.is_decision(n, learned=learned)
 
 
-def writer_may_answer(question: str, kinds: Sequence[str]) -> bool:
+def writer_may_answer(question: str, kinds: Sequence[str], name: Optional[str] = None) -> bool:
     """The POSITIVE gate for the outside writer (WRITER calls it; B3 owns it). A question passes only when it has a describing form (what, why,
     how, when, who, which, explain, compare, tell me about, a table asked ...), the router reads a describing kind (or, with none, a finance word
     is in it), and none of the four signs is in it: the asker or their money, FinLit's opinion, a verdict, a price's future. A named company is
     no evidence. Anything else gets FinLit's own answer, so a missed phrase costs a plainer answer, never advice. Pure: tested."""
     q = _plain_q(question)
-    if not q or not (_DESCRIBING_FORM.search(q) or open_overview(q)):     # an open overview in any language is a describing form
+    overview = open_overview(q, name)
+    if not q or not (_DESCRIBING_FORM.search(q) or overview):     # an open overview of a real name, in any language, is a describing form
         return False
-    if not (set(kinds or ()) & DESCRIBING_KINDS) and not _FINANCE_WORD.search(q):
+    if not overview and not (set(kinds or ()) & DESCRIBING_KINDS) and not _FINANCE_WORD.search(q):
         return False
-    if is_decision(question) or signs(_plain_q(neutral(question))):
+    if is_decision(question, name) or signs(_plain_q(neutral(question))):
         return False
+    if overview:
+        return True                          # a real name and nothing else: the words of its name are never acts ("Bajaj Holdings & Investment")
     t = _NOT_ACT.sub(" ", _RULE_VERB.sub(" ", q))
     act = _STRONG_ACT.search(t) or _WEAK_ACT.search(t)
     if act and _THIRD.search(t[:act.start()]):
@@ -509,27 +521,52 @@ LIMIT_LINE = ("This is not advice. FinLit doesn't know your goals, your other mo
 
 # An open overview of a company ("Tell me about Infosys", "How is ITC doing?", "Infosys ke baare mein batao") is a plain fact question for every company
 # (the coordinator, 27 Dec 2026): its only content is the name, so the learned reader is not asked (it gave 0.61 to Zomato and 0.52 to Infosys,
-# and a name must never tip it). The name is at most four plain words, with no possessive, figure or slash, and nothing may follow it but a
-# "these days" or a "please": a question that adds buying, holding, a target or the future is read by every reader as before. "Zomato kaisa
-# hai?" is not one: in Hinglish it as often asks whether the share is good.
-_NAME = r"(?:the )?[a-z][a-z&.-]{0,24}(?: [a-z][a-z&.-]{0,24}){0,3}"
-_WHEN_TAIL = r"(?: (?:these days|lately|now|today|right now|in short|in brief|please))?(?:, please)?[?.!]?"
+# and a name must never tip it). The coordinator's second read: the "name" must be a real NAME, or the form lets decisions through ("What about
+# buying Zomato?", "Tell me about good stocks"). A name is what FinLit's own company matcher holds and it uses up ALL the words (a filed name,
+# a short name, an alias, the symbol), an industry of FinLit's own list (ask/ownreports), an index, or the name the caller passes (the page's or
+# the router's company); with none of these it is not an open overview. So an act on money ("buying", "an SIP in"), a praise word ("good",
+# "best") or any other word beside the name is never one. "Thoughts on X", "views on X" and "your take on X" ask an opinion and carry the line;
+# so do "What about X now?" and "How about X today?". "Zomato kaisa hai?" is not one: in Hinglish it as often asks whether the share is good.
+_NAME = r"(?:the )?[a-z0-9][a-z0-9&.-]{0,30}(?: [a-z0-9&][a-z0-9&.-]{0,30}){0,6}"
+_TAIL = r"(?: (?:these days|lately|in short|in brief|please))?(?:, please)?[?.!]?"
 _OPEN_ABOUT = re.compile(
     r"^(?:(?:please|can you|could you|pls) )?(?:tell me (?:more |a bit |something )?about|what about|how about|talk (?:to me )?about|"
-    r"give me (?:an? |the )?(?:overview|summary|rundown|snapshot) of|(?:an? |the )?(?:overview|summary|snapshot) of|thoughts on|views on|"
-    r"your (?:take|view|views|thoughts) on) " + _NAME + _WHEN_TAIL + r"$"
-    r"|^how (?:is|are) " + _NAME + r" doing" + _WHEN_TAIL + r"$"
-    r"|^" + _NAME + r" (?:ke|ki|k) (?:baare|bare|baarey|barey) (?:mein|mai|me|main) (?:kuch )?(?:batao|bataiye|bataye|batayein|bata do|bataao|btao)"
+    r"give me (?:an? |the )?(?:overview|summary|rundown|snapshot) of|(?:an? |the )?(?:overview|summary|snapshot) of) (?P<a>" + _NAME + r")" + _TAIL + r"$"
+    r"|^how (?:is|are) (?P<b>" + _NAME + r") doing" + _TAIL + r"$"
+    r"|^(?P<c>" + _NAME + r") (?:ke|ki|k) (?:baare|bare|baarey|barey) (?:mein|mai|me|main) (?:kuch )?(?:batao|bataiye|bataye|batayein|bata do|bataao|btao)"
     r"(?: na| please)?[?.!]?$")
+_INDICES = {"nifty", "nifty 50", "sensex", "bank nifty", "nifty bank", "nifty next 50", "nifty midcap 100", "nifty smallcap 100", "nifty it", "nifty 500"}
 
 
-def open_overview(question: str) -> bool:
-    """Whether a question asks an open overview of a company by its form alone (never by the name). Pure: tested."""
-    return bool(_OPEN_ABOUT.match(_plain_q(question).lower()))
+def is_name(text: str, name: Optional[str] = None) -> bool:
+    """Whether `text` is wholly a name: the one the caller passes, else one FinLit's company matcher holds (its loaded name index: a filed or
+    short name, an alias, the symbol), an industry of FinLit's own list, or an index. Pure, given the loaded index."""
+    from . import companies
+    from .ownreports import INDUSTRIES, WIDE
+    t = companies.norm(re.sub(r"^the ", "", (text or "").strip(), flags=re.I))
+    if not t:
+        return False
+    if name:
+        return t in {companies.norm(name), companies.name_key(name)} or t.upper() == str(name).upper()
+    if t in _INDICES:
+        return True
+    if any(re.fullmatch(r"(?:" + rx.pattern + r")(?: (?:sector|industry|companies|stocks|shares))?", t, re.I) for _, _, rx in INDUSTRIES + WIDE):
+        return True
+    names, symbols = companies._cache.get("names") or [], companies._cache.get("symbols") or set()
+    if t in companies.ALIASES or any(k == t for k, _, _ in names):           # type: ignore[union-attr]
+        return True
+    return " " not in t and len(t) >= 3 and t.upper() in symbols
 
 
-def slot_limit(question: str, kinds: Sequence[str]) -> Optional[str]:
+def open_overview(question: str, name: Optional[str] = None) -> bool:
+    """Whether a question asks an open overview of a real name, by its form: the words beside the form are wholly a name (is_name). Pure, given
+    the loaded index: tested."""
+    m = _OPEN_ABOUT.match(_plain_q(question).lower())
+    return bool(m) and is_name(next(g for g in m.groups() if g), name)
+
+
+def slot_limit(question: str, kinds: Sequence[str], name: Optional[str] = None) -> Optional[str]:
     """LIMIT_LINE unless the question is a plain fact question, which is exactly what the writer gate lets through (a describing form, a
     describing kind or a finance word, no decision by any reader, none of the four signs); None for a plain fact. Anything in doubt carries the
-    line. Pure: tested."""
-    return None if writer_may_answer(question, kinds) else LIMIT_LINE
+    line. `name`: the company the caller knows the question is about (the page's or the router's), for an open overview. Pure: tested."""
+    return None if writer_may_answer(question, kinds, name) else LIMIT_LINE
