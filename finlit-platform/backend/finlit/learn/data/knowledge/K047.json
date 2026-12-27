@@ -53,8 +53,8 @@
    "key": "global",
    "title": "Global context",
    "access": "paid",
-   "lead": "Other markets treat the same two questions by law: how much of a fund may sit in one company, and whether a fund with value in its name has to own what the name says.",
-   "body_html": "<h3>Few stocks: the American and the European way</h3><p>The United States sorts funds by how they spread their money, not by a count of stocks. A \"diversified\" fund keeps at least 75% of its assets where no single company is above 5% of the fund or 10% of that company's votes. A \"non-diversified\" fund is any other management company. A fund needs a vote of its own shareholders to move from the first kind to the second. India's focused category works with a number of stocks instead.</p><p>The European Union limits weights. The figures below are from the text of its directive for retail funds (UCITS) as it stood on 31 December 2020; later changes were not read. A fund may put 5% in one issuer. A member country may raise that to 10%, but then all holdings above 5% together may not pass 40% of assets.</p><p>Set beside that European test, the four Indian focused funds would pass one half easily. Their holdings above 5% added up to 31.33% at Nippon India, 29.28% at UTI, 29.04% at Tata and 26.61% at DSP. On the other half, DSP's largest holding of 10.33% was above the 10% line. The European rule does not apply to them; the comparison only gives a sense of scale.</p><h3>The word value in a name</h3><p>In 2023 the American regulator extended its fund names rule to words such as \"value\" and \"growth\". A fund with such a word adopts a policy to keep at least 80% of its assets in what the name suggests. Fund groups under $1 billion had until 11 December 2026, and larger ones until 11 June 2026. India's 80% is a different thing: it is a minimum in shares, and does not say that 80% has to be in value shares.</p><h3>What research abroad says about value</h3><p>The figures here are about foreign markets and about shares, not about Indian funds.</p><ul><li>A Federal Reserve Board staff paper finds that American value shares beat growth shares by 0.53% a month from July 1926 to December 2010. For January 1990 to December 2010 it finds 0.29% a month, too little to be told apart from chance. From July 1963 to December 2010 the figure is 0.55%. It is a preliminary paper and gives its authors' views, not the Board's.</li><li>Members of a New York Fed advisory panel spoke in May 2021 of \"cumulative returns close to zero since 1990\" for the American value premium. They linked the poor run in the pandemic to shocks to profits, discount rates and volatility, and to the different industries that value and growth companies sit in.</li><li>A box in the BIS Quarterly Review of February 2022 says growth shares beat value shares by nearly 40% in the course of 2020, and that investors turned back towards value from early 2021. It finds growth shares almost twice as sensitive to interest rates.</li></ul><p>These are the views of their authors and members. No study by the RBI or SEBI of a value premium in Indian shares or funds was found by web search on 26 December 2026, so none of this is carried over to India.</p>"
+   "lead": "American rules touch the same two ideas: they sort funds by how widely the money is spread, and they ask a fund with value in its name to own mostly what the name says.",
+   "body_html": "<h3>Few stocks: the American way</h3><p>The United States sorts funds by how they spread their money, not by a count of stocks. A \"diversified\" fund keeps at least 75% of its assets where no single company is above 5% of the fund or 10% of that company's votes. A \"non-diversified\" fund is any other management company. A fund needs a vote of its own shareholders to move from the first kind to the second. India's focused category works with a number of stocks instead.</p><h3>The word value in a name</h3><p>In 2023 the American regulator extended its fund names rule to words such as \"value\" and \"growth\". A fund with such a word adopts a policy to keep at least 80% of its assets in what the name suggests. Fund groups under $1 billion had until 11 December 2026, and larger ones until 11 June 2026. India's 80% is a different thing: it is a minimum in shares, and does not say that 80% has to be in value shares.</p><h3>What research abroad says about value</h3><p>The figures here are about foreign markets and about shares, not about Indian funds.</p><ul><li>A Federal Reserve Board staff paper finds that American value shares beat growth shares by 0.53% a month from July 1926 to December 2010. For January 1990 to December 2010 it finds 0.29% a month, too little to be told apart from chance. From July 1963 to December 2010 the figure is 0.55%. It is a preliminary paper and gives its authors' views, not the Board's.</li><li>Members of a New York Fed advisory panel spoke in May 2021 of \"cumulative returns close to zero since 1990\" for the American value premium. They linked the poor run in the pandemic to shocks to profits, discount rates and volatility, and to the different industries that value and growth companies sit in.</li><li>A box in the BIS Quarterly Review of February 2022 says growth shares beat value shares by nearly 40% in the course of 2020, and that investors turned back towards value from early 2021. It finds growth shares almost twice as sensitive to interest rates.</li></ul><p>These are the views of their authors and members. No study by the RBI or SEBI of a value premium in Indian shares or funds was found by web search on 26 December 2026, so none of this is carried over to India.</p>"
   },
   {
    "key": "cases",
@@ -96,7 +96,7 @@
    "title": "Sources and methodology",
    "access": "free",
    "lead": "Built from scheme documents, factsheets and portfolio files of fund houses, AMFI's lists and NAV records, SEBI's circulars and the law, read up to 26 December 2026.",
-   "body_html": "<p>Method. Every fact comes from a listed source or is FinLit's calculation from one, with the date the source prints.</p><p>Scheme documents. The investment strategy sections of 24 value, 8 contra and 28 focused fund documents on AMFI's portal were searched for words. A count tells how many documents name a term. It does not tell how much weight the manager gives it. Sundaram Focused Fund's document is dated 31 March 2023, so its present wording was not read.</p><p>Holdings, overlap and concentration. Computed from the portfolio files of Nippon India, Tata, DSP, UTI and Quantum for 30 November 2026. Overlap follows SEBI's method: for each share in both funds, the smaller of the two weights, added up. The number of equal holdings uses only the part of the fund in shares, scaled to one. Units of funds and REITs are not counted as stocks. The UTI Nifty 500 Index Fund file lists 498 companies and three REITs. Among the portfolios read in full, only DSP Value Fund and UTI Nifty 500 Index Fund held any, and none held futures or options.</p><p>Returns. From the NAVs on AMFI's record, Regular plan, growth option, at each month-end. The month-end NAV is the last one each fund printed in the calendar month. With the last weekday of the month instead, no count changes, and of the figures printed only those for March 2024 move, by 0.01 point. The rule is printed in full in the metrics section. Both index funds are Regular plans too. The Nifty 500 one is Motilal Oswal's, whose NAVs start in September 2019.</p><p>Money in and out. FinLit's sums of AMFI's monthly figures.</p><h3>Not covered, and why</h3><p>The overlap between a value and a contra fund of one house could not be measured, because the full portfolios of the two houses that have both were not found in a form that could be opened. P/E and P/B by scheme were found in one factsheet only. The European limits are from the directive as it stood on 31 December 2020. The British rules on spread could not be opened and are left out.</p><p>The worked examples use amounts assumed by FinLit and say so.</p>"
+   "body_html": "<p>Method. Every fact comes from a listed source or is FinLit's calculation from one, with the date the source prints.</p><p>Scheme documents. The investment strategy sections of 24 value, 8 contra and 28 focused fund documents on AMFI's portal were searched for words. A count tells how many documents name a term. It does not tell how much weight the manager gives it. Sundaram Focused Fund's document is dated 31 March 2023, so its present wording was not read.</p><p>Holdings, overlap and concentration. Computed from the portfolio files of Nippon India, Tata, DSP, UTI and Quantum for 30 November 2026. Overlap follows SEBI's method: for each share in both funds, the smaller of the two weights, added up. The number of equal holdings uses only the part of the fund in shares, scaled to one. Units of funds and REITs are not counted as stocks. The UTI Nifty 500 Index Fund file lists 498 companies and three REITs. Among the portfolios read in full, only DSP Value Fund and UTI Nifty 500 Index Fund held any, and none held futures or options.</p><p>Returns. From the NAVs on AMFI's record, Regular plan, growth option, at each month-end. The month-end NAV is the last one each fund printed in the calendar month. With the last weekday of the month instead, no count changes, and of the figures printed only those for March 2024 move, by 0.01 point. The rule is printed in full in the metrics section. Both index funds are Regular plans too. The Nifty 500 one is Motilal Oswal's, whose NAVs start in September 2019.</p><p>Money in and out. FinLit's sums of AMFI's monthly figures.</p><h3>Not covered, and why</h3><p>The overlap between a value and a contra fund of one house could not be measured, because the full portfolios of the two houses that have both were not found in a form that could be opened. P/E and P/B by scheme were found in one factsheet only. The European Union's limits are left out, because its law site gave no text when FinLit asked for it. The British rules on spread could not be opened and are left out.</p><p>The worked examples use amounts assumed by FinLit and say so.</p>"
   }
  ],
  "sources": [
@@ -458,15 +458,6 @@
    "section": "section 5(b), page 24; section 13(a), page 46; dated by the last amendment it includes",
    "url": "https://www.govinfo.gov/content/pkg/COMPS-1879/pdf/COMPS-1879.pdf",
    "published": "2026-12-09",
-   "read": "2026-12-26"
-  },
-  {
-   "id": "uc",
-   "publisher": "legislation.gov.uk (The National Archives, United Kingdom)",
-   "document": "Directive 2009/65/EC (UCITS), article 52, text as it stood on 31 December 2020",
-   "section": "article 52(1) and (2)",
-   "url": "https://www.legislation.gov.uk/eudr/2009/65/article/52",
-   "published": "2009-07-13",
    "read": "2026-12-26"
   },
   {
@@ -1921,24 +1912,6 @@
    "as_of": "2026-12-09"
   },
   {
-   "id": "f137",
-   "text": "European retail (UCITS) funds may hold 5% in one issuer; a country may raise that to 10%, but then all holdings above 5% together may not pass 40% of assets.",
-   "value": 40,
-   "unit": "% of assets",
-   "source": "uc",
-   "locator": "article 52(1) and (2)",
-   "as_of": "2020-12-31"
-  },
-  {
-   "id": "f138",
-   "text": "Against that European test, holdings above 5% came to 31.33% in Nippon India Focused, 29.28% in UTI Focused, 29.04% in Tata Focused and 26.61% in DSP Focused, all under 40%. DSP's largest holding, 10.33%, was above the 10% line.",
-   "value": "26.61 to 31.33",
-   "unit": "% of net assets",
-   "source": "calc",
-   "locator": "comparison only, the rule does not apply in India; portfolio files of the four houses",
-   "as_of": "2026-11-30"
-  },
-  {
    "id": "f139",
    "text": "Four of the actively managed funds read had a holding just above 10% of net assets: DSP Focused Fund (HDFC Bank 10.33%), Tata Value Fund (ICICI Bank 10.21%), ICICI Prudential Value Fund (ICICI Bank 10.19%, HDFC Bank 10.15%) and DSP Flexi Cap Fund (HDFC Bank 10.01%). The files do not say how the weights got there.",
    "value": 10.33,
@@ -3258,7 +3231,7 @@
   "global": {
    "status": "covered",
    "section": "global",
-   "evidence": "The European Union limits weights."
+   "evidence": "The United States sorts funds by how they spread their money, not by a count of stocks."
   },
   "cases": {
    "status": "covered",
@@ -3291,8 +3264,8 @@
   "date": "2026-12-27",
   "sources_reread": 71,
   "calcs_recomputed": 37,
-  "findings": 29,
-  "fixed": 29,
+  "findings": 30,
+  "fixed": 30,
   "notes": 10,
   "notes_open": []
  },
