@@ -147,7 +147,9 @@ const READS: [keyof MfSpread["readings"], string][] = [["together", "Mutual fund
 export const notLoadedLine = (n?: number) => (n ? ` Holdings of ${n} ${n === 1 ? "fund" : "funds"} not loaded yet: left out.` : "");
 /** 27 Dec 2026 (the coordinator): a fund whose holdings list has no ISINs (HDFC's factsheet) is left out of every overlap figure, and named. */
 export const NO_ISIN_WHY = "Its holdings list has no ISINs, so FinLit can't match them yet.";
-export const noIsinLine = (n?: number) => (n ? ` ${n} ${n === 1 ? "fund lists" : "funds list"} holdings without ISINs, so FinLit can't match them yet: left out.` : "");
+export const noIsinLine = (n?: number) => (n ? ` ${n} ${n === 1 ? "fund has more than 5% of its shares" : "funds have more than 5% of their shares"} without an ISIN in the file, so FinLit can't match them yet: left out.` : "");
+/** "23% of its shares have no ISIN in the file" (27 Dec 2026, the coordinator: left out and named with the weight). */
+export const noIsinWhyOf = (sp: MfSpread, code: number) => { const p = sp.coverage.noIsinPct?.[String(code)]; return p != null ? `${p}% of its shares have no ISIN in the file, so FinLit can't match them yet.` : NO_ISIN_WHY; };
 /** 27 Dec 2026: Asset mix counts only the funds whose split is loaded. */
 export const splitLine = (n?: number) => (n ? ` ${n === 1 ? "1 fund's split is" : `${n} funds' splits are`} not loaded yet: left out.` : "");
 export function readingTiles(sp: MfSpread) {
@@ -241,7 +243,7 @@ export function pairRead(sp: MfSpread, a: number, b: number) {
   const ov = sp.overlap.find((o) => (o.a === a && o.b === b) || (o.a === b && o.b === a));
   const same = [fa.category === fb.category ? "the same category" : "different categories", fa.amc === fb.amc ? "the same fund house" : "different fund houses"];
   const noIsin = (sp.coverage.noIsin ?? []).find((c) => c === a || c === b);
-  const shared = !ov && noIsin != null ? `${mixName(noIsin === a ? fa : fb)}: ${NO_ISIN_WHY} Shared stocks are not known.` : !ov ? "One of them has no holdings loaded, so shared stocks are not known." : ov.n === 0 ? "They hold none of the same stocks."
+  const shared = !ov && noIsin != null ? `${mixName(noIsin === a ? fa : fb)}: ${noIsinWhyOf(sp, noIsin)} Shared stocks are not known.` : !ov ? "One of them has no holdings loaded, so shared stocks are not known." : ov.n === 0 ? "They hold none of the same stocks."
     : `They keep ${ov.pct > 0 && ov.pct < 0.5 ? "less than 1" : Math.round(ov.pct)}% of their money in the same ${countOf(ov.n, "stock")}.`;
   return { a: mixName(fa), b: mixName(fb), v, fig: corr2(v), words: pairWords(v), more: `${shared} ${cap1(same[0])}, ${same[1]}.` };
 }
@@ -296,7 +298,7 @@ export function SharedSection({ sp }: { sp: MfSpread }) {
       sub="One card per pair of funds whose holdings are loaded.">
       <div className="mfm-cards" id="mfm-pairs">{cap.shown.map((o) => <div key={`${o.a}-${o.b}`} className="mfm-card"><p className="mfm-pt">{nm(o.a)} · {capFirst(nm(o.b))}</p><p className="mfm-rw"><b>{pc(o.pct)}</b> <span>in {countOf(o.n, "stock")}</span></p></div>)}
         {sp.coverage.missing.map((c) => <div key={c} className="mfm-card dashed"><p className="mfm-pt">{nm(c)}</p><p className="mfm-rl">Its monthly holdings are not loaded yet, so the stocks it shares are not known.</p></div>)}
-        {(sp.coverage.noIsin ?? []).map((c) => <div key={`ni-${c}`} className="mfm-card dashed"><p className="mfm-pt">{nm(c)}</p><p className="mfm-rl">{NO_ISIN_WHY} So the stocks it shares are not known.</p></div>)}
+        {(sp.coverage.noIsin ?? []).map((c) => <div key={`ni-${c}`} className="mfm-card dashed"><p className="mfm-pt">{nm(c)}</p><p className="mfm-rl">{noIsinWhyOf(sp, c)} So the stocks it shares are not known.</p></div>)}
         {th.theme && th.funds.length > 1 && <div className="mfm-card theme"><p className="mfm-pt">Same theme twice</p><p className="mfm-rw"><b>{th.theme}</b> <span>{th.funds.map(nm).map(afterDot).join(" · ")}</span></p>
           {corr(th.funds[0], th.funds[1]) != null && <p className="mfm-rl">They move together {corr2(corr(th.funds[0], th.funds[1])!)}.</p>}</div>}</div>
       {cap.capped && <ShowAll n={cards.length} noun="pair" open={all} onToggle={() => setAll(!all)} controls="mfm-pairs" className="mfm-showall" />}

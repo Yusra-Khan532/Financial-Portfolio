@@ -19,9 +19,11 @@ def test_bharti_airtel_fully_and_partly_paid_overlap_as_one_stock_and_a_name_alo
     def H(name, isin, pct, cls="equity"):
         return {"name": name, "isin": isin, "pct": pct, "assetClass": cls, "stockSymbol": None, "industry": None}
     a = {"code": 1, "name": "A Fund", "amc": "A", "category": "Flexi Cap", "assetSplit": {"equity": 100}, "series": None,
-         "holdings": [H("Bharti Airtel Limited", "INE397D01024", 4), H("HDFC Bank Limited", None, 6), H("Nifty 50 Index Futures", None, 3)]}
+         "holdings": [H("Bharti Airtel Limited", "INE397D01024", 4), H("Infosys Limited", "INE009A01021", 50), H("HDFC Bank Limited", None, 2),
+                      H("Nifty 50 Index Futures", None, 3)]}     # 2 of 56 share points without an ISIN: under 5%, so the fund stays in
     b = {"code": 2, "name": "B Fund", "amc": "B", "category": "Large Cap", "assetSplit": {"equity": 100}, "series": None,
-         "holdings": [H("Bharti Airtel Limited (Partly Paid)", "IN9397D01014", 1.5), H("HDFC Bank Limited", None, 5), H("Nifty 50 Index Futures", None, 2)]}
+         "holdings": [H("Bharti Airtel Limited (Partly Paid)", "IN9397D01014", 1.5), H("Tata Consultancy Services Limited", "INE467B01029", 40),
+                      H("HDFC Bank Limited", None, 1.5), H("Nifty 50 Index Futures", None, 2)]}
     out = spread([a, b], lambda isin, sym: None)
     assert len(out["overlap"]) == 1
     assert out["overlap"][0]["pct"] == pytest.approx(1.5) and out["overlap"][0]["n"] == 1   # min(4, 1.5) on Bharti Airtel only
@@ -42,7 +44,7 @@ def test_one_known_fund_and_one_not_loaded_overlap_is_not_known_never_low_and_no
     and count in the overall word; now it is "Not known", without a level, and the fund is counted as not loaded."""
     out = spread([_f(1, [_h("INE040A01034", 10.0), _h("INE009A01021", 8.0)]), _f(120152, None)], lambda *_: None)
     ov = out["readings"]["overlap"]
-    assert ov == {"word": "Not known", "level": None, "top": None, "notLoaded": 1, "noIsin": []}
+    assert ov == {"word": "Not known", "level": None, "top": None, "notLoaded": 1, "noIsin": [], "noIsinPct": {}}
     assert out["overlap"] == [] and out["coverage"]["missing"] == [120152]
     known = [r["level"] for k, r in out["readings"].items() if r["level"] is not None]
     assert "overlap" not in [k for k, r in out["readings"].items() if r["level"] is not None]
@@ -105,3 +107,20 @@ def test_asset_mix_counts_only_funds_whose_split_is_loaded_and_is_not_known_with
     assert r["equityShare"] == 0.4 and r["word"] == "Balanced" and r["notLoaded"] == 1   # 40% of the fund whose split is known, not 70%
     none = spread([no_split, {**_f(3, None), "assetSplit": None}], lambda *_: None)["readings"]["assets"]
     assert none == {"word": "Not known", "level": None, "equityShare": None, "notLoaded": 2}
+
+
+@pytest.mark.parametrize("case", FX["weights"], ids=[c["why"][:40] for c in FX["weights"]])
+def test_the_no_isin_weight_rule_shared_with_the_compare_page(case):
+    """By weight: share lines without a usable ISIN above 5% of the share part leave the fund out of the overlap, named with the weight."""
+    from finlit.mfportfolio.spread import NO_ISIN_MAX, no_isin_weight
+    assert NO_ISIN_MAX == FX["noIsinMax"]
+    w = no_isin_weight(case["h"] if "h" in case else case["holdings"], FX["fund"])
+    assert w == pytest.approx(case["share"])
+    hs = [{**h, "stockSymbol": None, "industry": None} for h in case["holdings"]]
+    other = _f(2, [_h("INE040A01034", 30.0), _h("US02079K3059", 10.0)])
+    out = spread([_f(FX["fund"], hs), other], lambda *_: None)
+    assert (FX["fund"] in out["coverage"]["noIsin"]) is case["leftOut"]
+    if case["leftOut"]:
+        assert out["overlap"] == [] and out["coverage"]["noIsinPct"] == {str(FX["fund"]): round(case["share"] * 100)}
+    else:
+        assert len(out["overlap"]) == 1

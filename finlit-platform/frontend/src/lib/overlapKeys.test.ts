@@ -17,10 +17,10 @@ describe("the shared overlap matching rule (compare page side)", () => {
     const P = (holdings: Holding[]) => ({ asOf: "2026-11-30", previousAsOf: null, source: "s", sourceUrl: null, holdings, exited: [],
       summary: { count: holdings.length, top10Pct: null, assetSplit: { equity: null, debt: null, cash: null, other: null }, industries: [] } });
     const o = computeOverlap([
-      { code: 1, name: "A", portfolio: P([H("Bharti Airtel Limited", "INE397D01024", 4), H("HDFC Bank Limited", null, 6)]) },
-      { code: 2, name: "B", portfolio: P([H("Bharti Airtel Limited (Partly Paid)", "IN9397D01014", 1.5), H("HDFC Bank Limited", null, 5)]) },
+      { code: 1, name: "A", portfolio: P([H("Bharti Airtel Limited", "INE397D01024", 4), H("Infosys Limited", "INE009A01021", 50), H("HDFC Bank Limited", null, 2)]) },
+      { code: 2, name: "B", portfolio: P([H("Bharti Airtel Limited (Partly Paid)", "IN9397D01014", 1.5), H("Tata Consultancy Services Limited", "INE467B01029", 40), H("HDFC Bank Limited", null, 1.5)]) },
     ]);
-    expect(o.pairs[0].pct).toBeCloseTo(1.5, 6);        // min(4, 1.5) on Bharti Airtel; HDFC Bank has no ISIN in either, so it is never matched by name
+    expect(o.pairs[0].pct).toBeCloseTo(1.5, 6);        // min(4, 1.5) on Bharti Airtel; HDFC Bank has no ISIN in either (under 5% of each), so it is never matched by name
     expect(o.pairs[0].common).toBe(1);
   });
 });
@@ -73,11 +73,31 @@ describe("My mutual funds: a fund without ISINs, and Asset mix with a split not 
   it("the tiles say why, never a 0% or a default share", async () => {
     const { readingTiles } = await import("../mf/pack/MfMix");
     const t = Object.fromEntries(readingTiles(sp as never).map((x) => [x.k, x]));
-    expect([t.overlap.word, t.overlap.fig, t.overlap.line]).toEqual(["Not known", "–", "Not known. 1 fund lists holdings without ISINs, so FinLit can't match them yet: left out."]);
+    expect([t.overlap.word, t.overlap.fig, t.overlap.line]).toEqual(["Not known", "–", "Not known. 1 fund has more than 5% of its shares without an ISIN in the file, so FinLit can't match them yet: left out."]);
     expect([t.assets.word, t.assets.fig, t.assets.line]).toEqual(["Not known", "–", "Not known. 2 funds' splits are not loaded yet: left out."]);
   });
   it("the pair read names the fund without ISINs instead of saying none are shared", async () => {
     const { pairText } = await import("../mf/pack/MfMix");
     expect(pairText(sp as never, 1, 118955)).toContain("Its holdings list has no ISINs, so FinLit can't match them yet. Shared stocks are not known.");
+  });
+});
+
+type WCase = { why: string; holdings: Case["h"][]; share: number; leftOut: boolean };
+const W = JSON.parse(readFileSync(join(process.cwd(), "..", "backend", "tests", "fixtures", "overlap_keys.json"), "utf8")) as { fund: number; noIsinMax: number; weights: WCase[] };
+
+describe("the no-ISIN weight rule (compare page side), shared with My mutual funds", () => {
+  for (const c of W.weights) it(c.why, async () => {
+    const { NO_ISIN_MAX, noIsinShare } = await import("./fundOverlap");
+    expect(NO_ISIN_MAX).toBe(W.noIsinMax);
+    expect(noIsinShare(c.holdings, W.fund)).toBeCloseTo(c.share, 9);
+    const H = (h: Case["h"]): Holding => ({ ...h, industry: null, qty: null, valueLakh: null, stockSymbol: null, prevPct: null, change: null } as Holding);
+    const P = (holdings: Holding[]) => ({ asOf: "2026-11-30", previousAsOf: null, source: "s", sourceUrl: null, holdings, exited: [],
+      summary: { count: holdings.length, top10Pct: null, assetSplit: { equity: null, debt: null, cash: null, other: null }, industries: [] } });
+    const o = computeOverlap([{ code: W.fund, name: "X", portfolio: P(c.holdings.map(H)) },
+      { code: 2, name: "Y", portfolio: P([H({ name: "HDFC Bank Limited", isin: "INE040A01034", assetClass: "equity", pct: 30 }), H({ name: "Alphabet Inc A", isin: "US02079K3059", assetClass: "equity", pct: 10 })]) }]);
+    const x = o.funds.find((f) => f.code === W.fund)!;
+    expect(x.state === "missing").toBe(c.leftOut);
+    if (c.leftOut) expect(x.why).toBe(`${Math.round(c.share * 100)}% of its shares have no ISIN in the file, so FinLit can't match them yet.`);
+    else expect(o.pairs).toHaveLength(1);
   });
 });
