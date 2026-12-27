@@ -216,6 +216,15 @@ const IND_HEAD = (first: string) => <>
   <tr className="dsc-cols"><th scope="col">{first}</th><th scope="col" className="r dsc-gs">Companies</th><th scope="col">Largest specific theme <I k="largest" /></th>
   <th scope="col" className="r dsc-gs">3-month median <I k="median" /></th><th scope="col" className="r">Long-term uptrend <I k="uptrend" /></th>
   <th scope="col" className="dsc-gs">Sector Rotation <I k="corner" /></th><th scope="col">Sector Pulse <I k="pulse" /></th></tr></>;
+/** The highest level above with exactly these companies (backend board.sector_pages `same`): a macro sector with one sector, a sector with one industry. */
+export function sameList(all: DRow[], rows: DRow[], mac: string | null, sct?: string | null): { kind: string; name: string; to: string } | null {
+  const is = (list: DRow[]) => list.length === rows.length && rows.every((r) => r.mac === mac);
+  if (!mac || !rows.length) return null;
+  if (is(all.filter((r) => r.mac === mac))) return { kind: "macro sector", name: mac, to: macroPath(mac) };
+  return sct && rows.every((r) => r.sct === sct) && is(all.filter((r) => r.mac === mac && r.sct === sct)) ? { kind: "sector", name: sct, to: sectorPath(mac, sct) } : null;
+}
+const SameAs = ({ at }: { at: ReturnType<typeof sameList> }) => at && <> The same companies as in the {at.kind} <Link to={at.to}>{at.name}</Link>.</>;
+
 /** A macro sector page (/discover/sectors/<macro>) or a sector page (/discover/sectors/<macro>/<sector>). */
 export function MacroPage({ m, sc }: { m: string; sc?: string }) {
   const c = useDsc();
@@ -229,7 +238,7 @@ export function MacroPage({ m, sc }: { m: string; sc?: string }) {
   const indRows = (list: DRow[]) => count(list, (r) => r.ind).map(([i]) => [i, list.filter((r) => r.ind === i)] as [string, DRow[]]);
   return <>
     <Crumb trail={sc ? [[VIEW_PATH.sectors, "Sectors"], [macroPath(m), m]] : [[VIEW_PATH.sectors, "Sectors"]]} here={name} />
-    <div className="dsc-dh"><div><p className="dsc-kind">{sc ? "Sector" : "Macro sector"} · NSE</p><h2>{name}</h2><p>{lead}</p></div><div className="dsc-dha"><Jump /></div></div>
+    <div className="dsc-dh"><div><p className="dsc-kind">{sc ? "Sector" : "Macro sector"} · NSE</p><h1 className="ui-title dsc-th1">{name}</h1><p>{lead}{sc && <SameAs at={sameList(c.d.rows, rows, m)} />}</p></div><div className="dsc-dha"><Jump /></div></div>
     <FourKpis rows={rows} />
     <div className="dsc-panel dsc-mb"><h3>{sc ? "Industries in this sector" : "Sectors and industries"}</h3>
       <div className="dsc-tw dsc-stick" ref={box}><table className="dsc-ind"><thead>{IND_HEAD(sc ? "Industry" : "Sector › industry")}</thead>
@@ -254,7 +263,7 @@ export function IndustryPage({ ind }: { ind: string }) {
   const trail: [string, string][] = [[VIEW_PATH.sectors, "Sectors"], ...(mac ? [[macroPath(mac), mac] as [string, string]] : []), ...(mac && sct ? [[sectorPath(mac, sct), sct] as [string, string]] : [])];
   return <>
     <Crumb trail={trail} here={ind} />
-    <div className="dsc-dh"><div><p className="dsc-kind">Industry · NSE</p><h2>{ind}</h2><p>{rows.length} {rows.length === 1 ? "company" : "companies"}, placed in {tl.length} {tl.length === 1 ? "theme" : "themes"}.</p></div><div className="dsc-dha"><Jump /></div></div>
+    <div className="dsc-dh"><div><p className="dsc-kind">Industry · NSE</p><h1 className="ui-title dsc-th1">{ind}</h1><p>{rows.length} {rows.length === 1 ? "company" : "companies"}, placed in {tl.length} {tl.length === 1 ? "theme" : "themes"}.<SameAs at={sameList(c.d.rows, rows, mac, sct)} /></p></div><div className="dsc-dha"><Jump /></div></div>
     <FourKpis rows={rows} />
     <div className="dsc-two">
       <div className="dsc-panel dsc-endp"><h3>This industry today</h3>

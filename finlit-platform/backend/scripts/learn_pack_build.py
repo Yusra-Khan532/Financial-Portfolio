@@ -8,7 +8,8 @@ page keys) and data/doc_list_non_tree.csv, and writes into finlit/learn/data/:
                         the macro, sector and industry docs share much of their text, which xz finds and gzip's 32 KB window does not)
     docs_manifest.json  the pack version, the number of files, the SHA-256 of the uncompressed lines and every page's address and page key
     doc_list_non_tree.csv  the pack's list of the economy, index and tool-guide docs, as given
-A new pack replaces the earlier one in full: run this again on it, then run the Learn tests. The pack is read as data only; none of its scripts run.
+A new pack replaces the earlier one in full: run this again on it, then run the Learn tests. The corrections in data/pack_errata.json
+(scripts/learn_pack_errata.py) are applied on the way; one whose old text a new pack no longer has stops the build, to be reviewed. The pack is read as data only; none of its scripts run.
 """
 from __future__ import annotations
 
@@ -48,6 +49,8 @@ def build(pack: Path, version: str) -> dict:
     if ix.exists():
         for k, v in json.loads(ix.read_text(encoding="utf-8")).items():
             keys[v["path"].split("?")[0]] = k
+    import learn_pack_errata                    # the corrections to the pack's text (data/pack_errata.json), applied again on a rebuild
+    lines, _done = learn_pack_errata.apply(lines, learn_pack_errata.load_errata())
     raw = ("\n".join(lines) + "\n").encode("utf-8")
     (OUT / "docs.jsonl.xz").write_bytes(lzma.compress(raw, preset=9 | lzma.PRESET_EXTREME))
     manifest = {"pack": version, "files": len(lines), "pages": len(paths), "sha256": hashlib.sha256(raw).hexdigest(),

@@ -2280,11 +2280,20 @@ async def _export(store, out_dir: str, max_minutes: Optional[float], clock, disk
             manifest = await _tier_manifest(conn, tier, t, stamp)
             left = t["counts"]
             interim = left["toCapture"] > 0
+            ended = interim and force is None and await capture_over(conn)
+            if ended:                                         # #899: nothing more can be asked; this is the tier's export, and it says what it lacks
+                interim = False
+                manifest.update(finished=False, notCaptured=left["toCapture"],
+                                note=(f"The capture has ended (FinEdge can no longer be asked): {left['toCapture']} requests of tier {tier} were never captured "
+                                      "(planFiles gives each one, state pending). It holds every answer of the tier stored, with matching counts."))
             if interim:
+                still = (await tiers_left(conn)).get(tier, {}).get("open", 0) if force is None else 0
                 manifest.update(finished=False, partial=True, pendingAtExport=left["pending"], leftToCapture=left["toCapture"],
                                 note=(f"INTERIM: {left['toCapture']} requests of tier {tier} were still to be captured when this was written, and {left['refreshing']} "
                                       "answers already held were waiting to be refreshed. It holds every answer of the tier stored at that moment, with matching "
                                       "counts; planFiles gives each request's state. A complete export follows once nothing is left to capture."))
+                if still:
+                    manifest.update(stillOpen=still, note=manifest["note"] + f" Still open: {still} (a window that is not over yet; asked again once it is).")
             if t.get("kind") == "final":
                 manifest["final"] = True
             mname = f"manifest_tier{tier}_{stamp}.json"
@@ -2295,9 +2304,11 @@ async def _export(store, out_dir: str, max_minutes: Optional[float], clock, disk
                      "countsMatch": manifest["countsMatch"], "max_id": t["max_id"], "files": [x["file"] for x in manifest["files"]],
                      "planFiles": [x["file"] for x in manifest["planFiles"]], "finedge_mode_left_at": manifest["finedge_mode_left_at"]}
             if interim:                                       # never counted as the tier's export: that one is still due (_due_tiers reads `tiers`)
-                summary.setdefault("interim", {})[key] = {**entry, "partial": True, "pendingAtExport": left["pending"], "leftToCapture": left["toCapture"]}
+                summary.setdefault("interim", {})[key] = {**entry, "partial": True, "pendingAtExport": left["pending"], "leftToCapture": left["toCapture"],
+                                                          **({"stillOpen": manifest["stillOpen"]} if manifest.get("stillOpen") else {})}
             else:
-                summary.setdefault("tiers", {})[key] = {**entry, **({"final": True} if manifest.get("final") else {})}
+                summary.setdefault("tiers", {})[key] = {**entry, **({"final": True} if manifest.get("final") else {}),
+                                                        **({"notCaptured": manifest["notCaptured"]} if manifest.get("notCaptured") else {})}
                 summary.get("interim", {}).pop(key, None)
                 summary.update(created_at=manifest["created_at"], countsMatch=all(v["countsMatch"] for v in summary["tiers"].values()))
             await set_meta(conn, META_EXPORT, summary)
@@ -2403,20 +2414,65 @@ async def partial_due(store, now: Optional[datetime] = None) -> List[int]:
     return sorted(due)
 
 
-async def _due_tiers(conn, summary: Dict[str, Any]) -> List[int]:
-    """Ready tiers never exported, or holding answers newer than their last export that is at least a day old."""
+async def _due_tiers(conn, summary: Dict[str, Any], now: Optional[datetime] = None) -> List[int]:
+    """Ready tiers never exported, or holding answers newer than their last export that is at least a day old. Also (for #899) a tier
+    that still has requests to capture but can no longer be finished by waiting: the capture can no longer ask (capture_over), or every request left
+    has a window that is not over yet (the market-wide weekly windows: a new one each week, so such a tier may never read 0; not a PARTIAL_TIERS
+    tier, which has its own partial export). Those are written on
+    the same day rule, as an interim export that says so (_export)."""
+    now = now or datetime.now(timezone.utc)
     out = []
     for tier in await tiers_ready(conn):
         last = (summary.get("tiers") or {}).get(str(tier))
         if not last:
             out.append(tier)
             continue
-        if datetime.now(timezone.utc) - datetime.fromisoformat(last["created_at"]) < timedelta(days=1):
+        if now - datetime.fromisoformat(last["created_at"]) < timedelta(days=1):
             continue
-        if await conn.fetchval("SELECT EXISTS (SELECT 1 FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key WHERE p.tier = $1 AND r.id > $2)",
-                               tier, int(last.get("max_id") or 0)):
+        if await _newer_answers(conn, tier, last):
             out.append(tier)
-    return out
+    over = await capture_over(conn, now)
+    for tier, left in (await tiers_left(conn, now)).items():
+        if tier in out or left["toCapture"] == 0 or not (over or (left["open"] == left["toCapture"] and tier not in PARTIAL_TIERS)):
+            continue                                      # a PARTIAL_TIERS tier still open has its own partial export (partial_due)
+        if not await conn.fetchval("SELECT EXISTS (SELECT 1 FROM finedge_raw w JOIN finedge_plan p ON p.req_key = w.req_key WHERE p.tier = $1)", tier):
+            continue
+        entries = [e for e in ((summary.get("tiers") or {}).get(str(tier)), (summary.get("interim") or {}).get(str(tier))) if e]
+        last = max(entries, key=lambda e: e["created_at"]) if entries else None
+        if last and (now - datetime.fromisoformat(last["created_at"]) < timedelta(days=1) or not await _newer_answers(conn, tier, last)):
+            continue
+        out.append(tier)
+    return sorted(out)
+
+
+async def _newer_answers(conn, tier: int, last: Dict[str, Any]) -> bool:
+    return bool(await conn.fetchval("SELECT EXISTS (SELECT 1 FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key WHERE p.tier = $1 AND r.id > $2)",
+                                    tier, int(last.get("max_id") or 0)))
+
+
+async def tiers_left(conn, now: Optional[datetime] = None) -> Dict[int, Dict[str, int]]:
+    """Per tier: the requests still to capture (pending, not a re-check, not a dataset in platform mode, as tiers_ready counts them) and how many of
+    them have a window that is not over yet (its to-date, or to-year, is today or later in IST)."""
+    today = (now or datetime.now(timezone.utc)).astimezone(IST).date()
+    skip = await _skipped_prefixes(conn)
+    rows = await conn.fetch(
+        "SELECT p.tier, count(*) AS left, count(*) FILTER (WHERE p.meta ? 'to_key' AND ("
+        "((p.meta->>'fmt') = 'date' AND (p.params->>(p.meta->>'to_key'))::text >= $2) OR "
+        "((p.meta->>'fmt') = 'year' AND (p.params->>(p.meta->>'to_key'))::text >= $3))) AS open "
+        "FROM finedge_plan p WHERE p.state = 'pending' AND NOT p.recheck AND NOT (p.path LIKE ANY($1::text[])) GROUP BY p.tier",
+        skip, today.isoformat(), str(today.year))
+    return {int(r["tier"]): {"toCapture": int(r["left"]), "open": int(r["open"])} for r in rows}
+
+
+async def capture_over(conn, now: Optional[datetime] = None) -> bool:
+    """True once the capture can no longer ask: past its own last request time (CAPTURE_STOPS_AT less STOP_MARGIN_S), or its latest run met
+    FinEdge's plan-ended refusal (META_LAST)."""
+    from .flows import get_meta
+    now = now or datetime.now(timezone.utc)
+    if (CAPTURE_STOPS_AT - now).total_seconds() <= STOP_MARGIN_S:
+        return True
+    last = await get_meta(conn, META_LAST) or {}
+    return PLAN_ENDED_NOTE in str(last.get("stop") or "") or bool((last.get("run") or {}).get("key_refused"))
 
 
 async def export_due(store) -> bool:
