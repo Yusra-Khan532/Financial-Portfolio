@@ -95,6 +95,13 @@ Reply with: counts (sources, facts, rules, announced changes, cases, gaps, pages
 - `effective_basis` now has four values: "start" (the printed start date), "consolidated" (the date of the text carrying the rule),
   "issue" (the circular's own date, where it prints no separate start date: "with immediate effect", "from the date of this circular", "from the date of issuance" or nothing) and "count" (FinLit's count of a period the instrument sets).
 
+## Circulars of 21 March to 26 October 2026 (the coordinator's ruling, 26 Dec 2026)
+
+No lane holds a list of SEBI's circulars for these months, and none is to be built by reading listing pages one after another (eight
+pages in a row is paging, by hand or not). A rule rests on its instrument's own current consolidated text and that text's "updated as
+on" (or "amended up to") date. Where there is none, the document states the gap: "SEBI's circulars of 21 March to 26 October 2026 were
+not all read." If a rule matters and has no consolidated text, look for that one instrument by its own address only.
+
 ## Two more primary routes (KC-3, 24 Dec 2026)
 - egazette.gov.in fails certificate checks in curl, but its PDFs open through the web-fetch tool with TLS checks on. Never disable
   verification to reach it; where neither route opens a notification, use another primary source or state the gap.
