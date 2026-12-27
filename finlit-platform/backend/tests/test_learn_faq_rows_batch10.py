@@ -6,6 +6,8 @@ import json
 import re
 from pathlib import Path
 
+import pytest
+
 from finlit.learn import pack
 
 TEXTS = Path(__file__).resolve().parents[2] / "docs" / "finlit-ai" / "faq-rows" / "batch-10.md"
@@ -41,23 +43,23 @@ ROWS = [
     ("XIM-16", "B66", "What are anti-dumping duties, and which products does India apply them to?", "Anti-dumping duties are extra import duties"),
 ]
 FACTS = {
-    "CMD-04": ["146.6 million tonnes of crude in April–October 2026 (PPAC)", "about $18.4 billion", "₹95.51 a dollar (PPAC)", "88.7%",
+    "CMD-04": ["146.6 million tonnes of crude in April–October 2026 (PPAC)", "about 1.83 billion barrels", "about $18.3 billion", "about ₹1.75 lakh crore", "₹95.51 a dollar (PPAC)", "88.7%",
                "FinLit gives no estimate of either"],
     "CMD-07": ["nil on 3–5 Dec 2026", "FinLit shows no Asian LNG price"],
     "CMD-09": ["$698.59 billion on 4 Dec 2026", "$95.93 billion", "FinLit has no world total of central-bank gold purchases"],
     "CMD-11": ["$3,821 an ounce", "no silver price", "0.931 ÷ 0.83 ≈ 1.12"],
     "CMD-14": ["11.5% until 20 Apr 2027", "12% from 21 Apr 2025", "$223.82–$415 a tonne", "65.8% higher"],
-    "BND-18": ["bought from 1 Apr 2023", "about 4.8%", "about 5.5%", "about 5.2%", "₹5 lakh"],
-    "BNK-04": ["15.1%", "19.3%", "also includes home and vehicle loans", "FinLit has no figure for their bad-loan rate"],
+    "BND-18": ["After tax the gap between the three narrows", "bought from 1 Apr 2023", "about 4.8%", "about 5.5%", "about 5.2%", "₹5 lakh"],
+    "BNK-04": ["FinLit has no figure for their bad-loan rate"],
     "CBK-16": ["Since October 2019", "6.00% from 4 Dec 2026", "6.11% from 5.88%", "FinLit has no series measuring how long transmission takes"],
     "CTY-KR-01": ["FinLit holds no record of the Value-up programme's terms or results", "since 31 Mar 2023"],
-    "CTY-KR-05": ["an economic stake of 12%", "FinLit holds no Korean company or valuation data"],
+    "CTY-KR-05": ["through holding companies and cross-shareholdings", "an economic stake of 12%", "FinLit holds no Korean company or valuation data"],
     "CTY-EM-03": ["FinLit gives no country ranking", "$698.59 billion on 4 Dec 2026"],
     "CTY-US-04": ["FinLit holds no study of how markets moved around past elections"],
     "MAC-22": ["23.4% in yuan terms in the year to November 2026", "FinLit makes no forecast"],
     "MAC-27": ["FinLit holds no population projections"],
     "ETF-08": ["as amended up to 10 Oct 2026, regulation 2", "FinLit holds no official terms for sovereign gold bonds", "as on 12 Nov 2021"],
-    "ETF-13": ["master circular of 27 Jun 2024, para 12.19", "12 Dec 2025", "US$300 million"],
+    "ETF-13": ["Master Circular for Mutual Funds, 20 Mar 2026, para 13.11.2", "US$50 million", "US$300 million"],
     "ETF-14": ["US$250,000", "updated 6 Apr 2023", "FinLit shows no table of the costs or of the 2026-27 TCS rates", "₹10,000 each way"],
     "ALT-06": ["₹69,426", "about ₹6.74 lakh", "about 5.6%", "about ₹56 lakh", "₹1.63 crore", "₹1.34 crore"],
     "ALT-13": ["regulation 23(2), as amended up to 3 Sep 2025", "from 1 Apr 2027", "regulations 66 and 43", "12.5% above ₹1.25 lakh"],
@@ -153,3 +155,21 @@ def test_no_pointer_words_and_no_valuation_labels():
         row = _faq_rows(_doc(doc_id))[q]
         assert not POINTER.search(row), (rid, POINTER.search(row).group(0))
         assert not re.search(r"\b(over-?valued|under-?valued|fairly valued|attractively valued)\b", q + " " + row, re.I), rid
+
+
+# The coordinator's read of 27 Dec 2026: figures and words that left the rows, and B58's overseas limits now cited from the 2026 master circular.
+GONE = {"CMD-04": ["$18.4 billion", "1.84 billion", "₹1.76 lakh"], "BND-18": ["differ less than they seem"],
+        "BNK-04": ["15.1%", "19.3%", "home and vehicle loans"], "CTY-KR-05": ["chains of cross-shareholdings"]}
+
+
+@pytest.mark.parametrize("rid", sorted(GONE))
+def test_the_coordinators_changes_hold(rid):
+    doc_id, q = next((d, q) for r, d, q, _ in ROWS if r == rid)
+    ans = _faq_rows(_doc(doc_id))[q]
+    assert not [w for w in GONE[rid] if w in ans], rid
+
+
+def test_b58_cites_the_2026_master_circular_not_the_2024_one():
+    text = json.dumps(_doc("B58"), ensure_ascii=False)
+    assert "27 Jun 2024" not in text and "para 12.19" not in text
+    assert "1774024028162.pdf" in text and text.count("20 Mar 2026, para 13.11.2") >= 4
