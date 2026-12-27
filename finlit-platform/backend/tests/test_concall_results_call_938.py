@@ -11,11 +11,12 @@ from datetime import date
 import pytest
 
 from finlit.ask import concalls as AC
+from finlit.concall import parse as P
 from finlit.concall import service as S
 
 
-def _card(sym, day, quarter="Q2 FY27", kind="Earnings call"):
-    return {"id": f"{sym}|{day}", "symbol": sym, "date": day, "kind": kind, "quarter": quarter, "upcoming": False}
+def _card(sym, day, quarter="Q2 FY27", kind="Earnings call", says=None):
+    return {"id": f"{sym}|{day}", "symbol": sym, "date": day, "kind": kind, "quarter": quarter, "upcoming": False, "letterEarnings": says}
 
 
 def test_the_call_on_the_results_day_or_within_ten_days_is_the_one_results_call():
@@ -52,20 +53,42 @@ def test_with_no_results_day_held_the_letters_own_kind_stays_and_the_note_says_w
 
 
 def test_one_call_named_in_its_own_letter_within_30_days_is_the_results_call_when_the_window_is_empty():
-    """The coordinator's rule 1: no call within 10 days; exactly one call within 30 days after the results whose own letter names it as the
-    quarter's earnings call: that one. Two such: none (evidence, not nearness)."""
-    one = [_card("ACME", "2026-11-25"), _card("ACME", "2026-11-28", kind="Investor call")]
+    """The coordinator's rule 1: no call within 10 days; exactly one call within 30 days after the results whose own letter's words say it
+    is the quarter's earnings call (letterEarnings true): that one. Two such: none (evidence, not nearness). Not read yet (None) or the
+    letter does not say so (False): never picked, and the note says why."""
+    one = [_card("ACME", "2026-11-25", says=True), _card("ACME", "2026-11-28", kind="Investor call", says=False)]
     S.results_calls(one, {"ACME": [date(2026, 11, 5)]})
     assert [(c["date"], c["resultsHow"]) for c in one if c["resultsCall"]] == [("2026-11-25", "named in its letter, within 30 days")]
-    two = [_card("ACME", "2026-11-25"), _card("ACME", "2026-11-30")]
+    two = [_card("ACME", "2026-11-25", says=True), _card("ACME", "2026-11-30", says=True)]
     S.results_calls(two, {"ACME": [date(2026, 11, 5)]})
     assert not any(c["resultsCall"] for c in two) and {c["kind"] for c in two} == {"Investor call"}
-    late = [_card("ACME", "2026-12-08")]                                          # 33 days after: outside
+    late = [_card("ACME", "2026-12-08", says=True)]                               # 33 days after: outside
     S.results_calls(late, {"ACME": [date(2026, 11, 5)]})
     assert not late[0]["resultsCall"]
-    other_q = [_card("ACME", "2026-11-25", quarter="Q1 FY27")]                    # its letter names another quarter
+    other_q = [_card("ACME", "2026-11-25", quarter="Q1 FY27", says=True)]         # its letter names another quarter
     S.results_calls(other_q, {"ACME": [date(2026, 11, 5)]})
     assert not other_q[0]["resultsCall"]
+    for says, why in ((None, "1 not read yet for this"), (False, "no later call's own letter says it is the results call")):
+        c = [_card("ACME", "2026-11-25", says=says)]                              # "Earnings call" by quarter alone is not enough
+        S.results_calls(c, {"ACME": [date(2026, 11, 5)]})
+        assert not c[0]["resultsCall"] and c[0]["kind"] == "Investor call"
+        assert "5 Nov 2026" in c[0]["resultsNote"] and why in c[0]["resultsNote"]
+
+
+def test_a_letters_own_words_decide_letter_earnings_never_the_quarter_name_alone():
+    """The coordinator's near misses (27 Dec 2026), made-up letters."""
+    assert P.letter_earnings("Intimation of Q2 FY27 investor meet with analysts on November 20, 2026.") is False
+    assert P.letter_earnings("Schedule of analyst / investor meet: one-on-one meetings on November 20, 2026.") is False
+    assert P.letter_earnings("Q2 FY27 Earnings Conference Call") is True                         # a transcript's first page
+    assert P.letter_earnings("An earnings call will be held on November 12, 2026 to discuss the financial results for the quarter ended "
+                             "September 30, 2026.") is True
+    assert P.letter_earnings("a conference call to discuss the unaudited financial results for the quarter and half year ended 30 September 2026") is True
+    both = ("Date: November 2, 2026. Schedule: (1) Earnings conference call to discuss the financial results for the quarter ended "
+            "September 30, 2026 on November 12, 2026 at 4:00 PM. (2) Participation in XYZ Securities' investor conference on November 20, 2026.")
+    L = P.read_letter(both, "schedule", date(2026, 11, 2))
+    assert L.letter_earnings is True and L.call_date == date(2026, 11, 12)       # the results call, not the broker's conference
+    assert P.read_letter("Date: November 2, 2026. Q2 FY27 investor meet on November 20, 2026.", "schedule",
+                         date(2026, 11, 2)).letter_earnings is False
 
 
 def test_a_later_board_meeting_is_never_a_results_day_only_a_revised_results_filing_or_the_calendar_is():
@@ -185,3 +208,33 @@ async def test_the_page_and_its_counts_mark_one_results_call_per_company_and_qua
     assert [(x["resultsCall"], x["kind"]) for x in acme] == [(False, "Investor call"), (True, "Earnings call")]
     assert acme[1]["resultsDay"] == r_day.isoformat()
     assert body["resultsCalls"]["after"]["withTwoOrMore"] == 0 and body["resultsCalls"]["windowDays"] == 10
+
+
+@pytest.mark.integration
+async def test_the_job_judges_stored_transcripts_words_without_fetching_and_marks_those_with_no_kept_text(app):
+    from finlit.ask import docstore
+    kept = "https://nsearchives.nseindia.com/corporate/ACME_tr_kept.pdf"
+    plain = "https://nsearchives.nseindia.com/corporate/BETA_tr_meet.pdf"
+    gone = "https://nsearchives.nseindia.com/corporate/GAMMA_tr_gone.pdf"
+    async with app.state.store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM concall_docs")
+        for link, sym in ((kept, "ACME"), (plain, "BETA"), (gone, "GAMMA")):
+            await conn.execute("INSERT INTO concall_docs (link, symbol, kind, title, filed, call_date, earnings, quarter, status, tries, read_at) "
+                               "VALUES ($1, $2, 'transcript', 't', $3, $3, true, 'Q2 FY27', 'read', 1, now())", link, sym, date(2026, 11, 20))
+    await docstore.put_pages(app.state.store, kept, "ACME", "Call transcript", "t", date(2026, 11, 20), ["Q2 FY27 Earnings Conference Call", "p2"])
+    await docstore.put_pages(app.state.store, plain, "BETA", "Call transcript", "t", date(2026, 11, 20), ["Q2 FY27 Investor Meet with analysts", "p2"])
+    fetched = []
+
+    async def pages_of(link):
+        fetched.append(link)
+        raise S.asyncio.TimeoutError()
+
+    res = await S.run(app.state.store, pages_of=pages_of)
+    assert not set(fetched) & {kept, plain, gone}                                 # judged from the kept text only: nothing fetched
+    async with app.state.store.pool.acquire() as conn:
+        got = {r["link"]: (r["letter_earnings"], r["why"]) for r in await conn.fetch("SELECT link, letter_earnings, why FROM concall_docs")}
+    assert got[kept][0] is True and got[plain][0] is False
+    assert got[gone] == (None, S.NO_STORED_TEXT)                                  # no kept text: never judged on nothing
+    assert res["letterWordsJudged"] == 2 and res["letterWordsToJudge"] == 0
+    again = await S.run(app.state.store, pages_of=pages_of)
+    assert again["letterWordsJudged"] == 0

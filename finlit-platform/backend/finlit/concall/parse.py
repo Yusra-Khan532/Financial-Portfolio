@@ -130,6 +130,23 @@ class Letter:
     audio: List[str] = field(default_factory=list)
     links: List[str] = field(default_factory=list)
     quarter: Optional[str] = None
+    letter_earnings: bool = False   # task #938: the letter's own words say the call is about the quarter's results or earnings (`letter_earnings`)
+
+
+# Task #938 (the coordinator, 27 Dec 2026): what makes a letter's own words name the call as the results / earnings call. Naming the quarter
+# ("Q2 FY27 investor meet") or "analyst / investor meet" alone is not enough; the words must say earnings or results.
+_SAYS_EARNINGS = re.compile(
+    r"\bearnings?\s+(?:conference\s+|con\.?\s*)?call|\bearnings?\s+con(?:ference)?\s*call|\bresults?\s+(?:conference\s+)?call|"
+    r"\bpost[- ]results?\s+(?:conference\s+|investor\s+|analyst\s+)?(?:call|meet)|"
+    r"\bdiscuss\w*\s+(?:the\s+)?(?:company'?s\s+)?(?:un)?(?:audited\s+)?(?:standalone\s+(?:and|&)\s+consolidated\s+)?financial\s+results|"
+    r"\bdiscuss\w*\s+(?:the\s+)?(?:operational\s+(?:and|&)\s+)?financial\s+performance\s+(?:of|for)\s+(?:the\s+)?(?:Q[1-4]|quarter|half)|"
+    r"\b(?:on|for)\s+(?:the\s+)?Q[1-4]\s*(?:&\s*H[12]\s*)?(?:FY\s*'?\s*\d{2,4}(?:\s*[-–]\s*\d{2})?\s+)?(?:results|earnings)\b", re.I)
+
+
+def letter_earnings(text: str) -> bool:
+    """Task #938: whether a letter's (or a transcript's first page's) own words say the call is about the company's results or earnings for a
+    quarter ("earnings call", "to discuss the financial results for the quarter ended ..."). Pure."""
+    return bool(_SAYS_EARNINGS.search(" ".join((text or "").split())))
 
 
 _EARNINGS = re.compile(r"earnings|financial results|unaudited|audited|results? (?:for|of) the (?:quarter|half|year|period)|quarterly results|"
@@ -263,6 +280,7 @@ def read_letter(text: str, kind: str, filed: Optional[date] = None) -> Letter:
     if out.call_date and filed and kind == "schedule" and ((filed - out.call_date).days > 3 or (out.call_date - filed).days > 120):
         out.call_date, out.call_time = None, None
     out.quarter = quarter_of(body, out.call_date, filed)
+    out.letter_earnings = letter_earnings(body)
     return out
 
 
