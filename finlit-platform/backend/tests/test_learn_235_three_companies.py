@@ -41,8 +41,9 @@ def test_every_company_has_its_own_pe_and_the_ownership_of_24_dec_stays():
 
 def test_one_source_for_all_three_and_no_internal_names():
     """Coordinator, 27 Dec 2026: all three companies' quarters are held, so no sentence says only one is; 'the team's pack' means nothing to a
-    reader (the analyst page of 11 Dec 2026 is named as FinLit's sub-industry page); Jupiter Wagons' two profit figures stand once, with one note."""
+    reader (the analyst page of 11 Dec 2026 is named as FinLit's sub-industry page); Jupiter Wagons' profit stands as FinLit's figure, unchecked against a filing FinLit cannot read."""
     t = " ".join(_text().split())
     assert "Only Oriental Rail" not in t and "as reported in their filings" not in t
     assert "pack" not in t.replace("packaging", "").replace("packed", "")
-    assert t.count("₹46.2 Cr") == 1 and "FinLit has not read that filing's text, so the basis of the difference is not known here" in t
+    assert "₹46.2 Cr" not in t      # a figure without a source FinLit can read does not stand (coordinator, 27 Dec)
+    assert "Jupiter Wagons filed its results on 13 Nov 2026; FinLit hasn't been able to read that filing, so its ₹47.9 Cr isn't checked against it yet." in t
