@@ -766,3 +766,21 @@ def test_no_knowledge_synonym_takes_another_pages_own_search_words(monkeypatch):
     monkeypatch.setattr(api, "_syn", lambda: {s: ([] if s in k_slugs else w) for s, w in real.items()})
     taken = [(q, first(q), now[q]) for q in sorted(qs) if now[q] != first(q)]
     assert not taken, f"a K synonym changes the first result (query, without K synonyms, with them): {taken}"
+
+
+def test_a_printed_terms_list_must_match_the_glossary():
+    """KC-2 (27 Dec 2026): K081's printed terms list kept an old definition after only 'glossary' was changed, and the audit passed."""
+    d = good()
+    d["glossary"] = {"Turnover": "The lower of purchases and sales, over average assets."}
+    faq = next(s for s in d["sections"] if s["key"] == "faq")
+    base = faq["body_html"]
+    faq["body_html"] = base + "<h3>Terms</h3><ul><li><b>Turnover:</b> the lower of purchases and sales, over average assets</li></ul>"
+    assert not knowledge.glossary_faults(d)
+    faq["body_html"] = base + "<h3>Terms</h3><ul><li><b>Turnover:</b> how much of the portfolio was replaced in a year.</li></ul>"
+    assert any("reads differently" in e for e in knowledge.glossary_faults(d))
+    assert any(e.startswith("glossary:") for e in knowledge.audit(d)[0])
+    faq["body_html"] = base + "<h3>Terms</h3><ul><li><b>Churn:</b> trading.</li></ul>"
+    got = knowledge.glossary_faults(d)
+    assert any("not in the printed terms list" in e for e in got) and any("not in 'glossary'" in e for e in got)
+    faq["body_html"] = base
+    assert not knowledge.glossary_faults(d)   # no printed list: not checked
