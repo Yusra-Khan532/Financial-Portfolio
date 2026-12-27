@@ -1007,3 +1007,18 @@ def test_in_its_latest_policy_is_where_the_figure_comes_from():
     text = "The RBI expects inflation above 6% in Oct–Mar and growth of 7.5% for the year; it raised both in December."
     assert G._says_the_subject("What did the RBI project for growth and inflation in its latest policy?", text)
     assert G._POLICY_TAIL.sub("?", "What is in the RBI's latest policy?") == "What is in the RBI's latest policy?"   # the policy is the subject
+
+
+def test_line_one_names_the_group_together_and_the_later_part_not_held():
+    # the coordinator, 27 Dec 2026 (12:12, ruling 4): M6-6 and FIS-14
+    npa = "Gross NPA at public sector banks was 1.69% and net NPA 0.33% in Sep 2026."
+    assert G._together(npa, "Compare gross and net NPA of the five largest public sector banks over the last five quarters.") == (
+        "Gross NPA at public sector banks was 1.69% and net NPA 0.33% in Sep 2026; these are for the public sector banks together, and "
+        "FinLit doesn't hold them bank by bank here.")
+    assert G._together(npa, "How have public sector banks' NPAs changed?") == npa                          # the group asked: nothing added
+    assert G._together("SBI's gross NPA was 1.6%.", "Compare NPA of the five largest public sector banks.") == "SBI's gross NPA was 1.6%."
+    held = "Here is what FinLit holds on GST rates and the GST Council: rates on everyday items, as of 13 Dec 2026."
+    assert G._and_not_held(held, "How does the GST council change rates, and what changed at the last meeting?", held + " Cement 28% 18%") == (
+        "Here is what FinLit holds on GST rates and the GST Council: rates on everyday items, as of 13 Dec 2026; FinLit doesn't hold what "
+        "changed at the last GST council meeting.")
+    assert G._and_not_held(held, "What are the GST rates on everyday items?", held) == held                   # one part: nothing added

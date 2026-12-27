@@ -868,6 +868,7 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
         return closest(question, pieces) or not_held(question, pieces)   # another subject or another measure leads: never line one
     if not sid or not line:
         return None
+    line = _together(line, question)                              # M6-6: the group together, never bank by bank
     made.fresh([line])
     rest = made.fresh(rest)
     blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": made.named(line, sid, str(lead.get("date") or "")), "sources": [sid]}]
@@ -1126,6 +1127,46 @@ def _table_subject(question: str, piece: Dict[str, Any]) -> bool:
     return shares_subject(question, _heading(piece.get("source") or ""), words, _page(piece))
 
 
+_BODY = re.compile(r"\b(?:the\s)?(GST [Cc]ouncil|MPC|FOMC|Monetary Policy Committee|Governing Council|board|council|committee)\b")
+
+
+_EACH_OF = re.compile(r"\b(?:the\s)?(?:(?:two|three|four|five|six|seven|eight|nine|ten|\d{1,2})\s(?:largest|biggest|top|leading)|top\s(?:\d{1,2}|"
+                      r"two|three|four|five|ten)|each(?:\sof\sthe)?|individual)\s((?:[a-z-]{2,20}\s){0,3}?(banks|lenders|insurers|companies|NBFCs|funds|AMCs))\b")
+
+
+def _together(line: str, question: str) -> str:
+    """The coordinator's ruling 4 (27 Dec 2026, 12:12): asked of each of a group's largest members, a line one that holds the group as a
+    whole says so (M6-6: "...; these are for the public sector banks together, and FinLit doesn't hold them bank by bank here."). Only when
+    the line speaks of that group and names no member."""
+    m = _EACH_OF.search(question or "")
+    if not m:
+        return line
+    group, kind = m.group(1).strip(), m.group(2)
+    if not re.search(rf"\b{re.escape(group)}\b", line, re.I):
+        return line
+    one = {"companies": "company", "NBFCs": "NBFC", "AMCs": "AMC"}.get(kind, kind[:-1])
+    longer = line.rstrip(".") + f"; these are for the {group} together, and FinLit doesn't hold them {one} by {one} here."
+    return longer if len(longer.split()) <= LINE_ONE else line
+
+
+def _and_not_held(line: str, question: str, shown: str) -> str:
+    """The coordinator's ruling 4 (27 Dec 2026, 12:12): a line one that says what is held also names the later part that isn't, within 45
+    words (FIS-14: "...; FinLit doesn't hold what changed at the last GST Council meeting."). A meeting the question's first part names
+    by its body is named with it."""
+    later = later_part(question)
+    if not later or _covered(later, question, shown):
+        return line
+    said = part_line(later, question)
+    if not said.startswith("FinLit doesn't hold an answer on "):
+        return line
+    what = said[len("FinLit doesn't hold an answer on "):].rstrip(".")
+    body = _BODY.search(re.split(r",\s(?:and|but)\s", question)[0])
+    if body and re.search(r"\bthe (?:last|latest|next) meeting\b", what):
+        what = re.sub(r"\bthe (last|latest|next) meeting\b", lambda m: f"the {m.group(1)} {body.group(1)} meeting", what, count=1)
+    longer = line.rstrip(".") + f"; FinLit doesn't hold {what}."
+    return longer if len(longer.split()) <= LINE_ONE else line
+
+
 def closest(question: str, pieces: Sequence[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     """No sentence answers, but a table whose title, page or header names the question's subject is held (the coordinator, 27 Dec 2026):
     line one is made from the table (table_line): the asked or newest row in one sentence. When no such sentence can be made, line one says
@@ -1141,6 +1182,7 @@ def closest(question: str, pieces: Sequence[Dict[str, Any]]) -> Optional[Dict[st
             continue
         title = _whose(p)
         line = table_line(question, p) or f"Here is what FinLit holds on {title[:1].lower() + title[1:] if not title[:2].isupper() else title}, as of {date}."
+        line = _and_not_held(line, question, " ".join([line, str(p.get("text") or ""), *(str(c) for r in (p.get("rows") or []) for c in r)]))
         blocks = [{"kind": "verdict", "text": made.named(line, sid, date), "sources": [sid]}]
         if made.cells:
             blocks.append({"kind": "scope", "text": f"From FinLit's Learn pages, as of {date}." if str(p.get("source") or "").startswith("FinLit Learn:")
